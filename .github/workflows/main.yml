@@ -5,8 +5,44 @@ on:
   workflow_dispatch:
 
 jobs:
-  prueba:
+  probar_gemini:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Comprobar funcionamiento
-        run: echo "YouTube Autopilot funcionando correctamente"
+      - name: Conectar con Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          import urllib.request
+
+          url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+
+          datos = {
+              "contents": [{
+                  "parts": [{
+                      "text": "Escribe una curiosidad sobre animales en español, en 3 frases."
+                  }]
+              }]
+          }
+
+          solicitud = urllib.request.Request(
+              url,
+              data=json.dumps(datos).encode(),
+              headers={
+                  "Content-Type": "application/json",
+                  "x-goog-api-key": os.environ["GEMINI_API_KEY"]
+              },
+              method="POST"
+          )
+
+          with urllib.request.urlopen(solicitud) as respuesta:
+              resultado = json.load(respuesta)
+
+          texto = resultado["candidates"][0]["content"]["parts"][0]["text"]
+          print("RESPUESTA DE GEMINI:")
+          print(texto)
+          PY
+ 
