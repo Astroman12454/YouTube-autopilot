@@ -5,25 +5,25 @@ on:
   workflow_dispatch:
 
 jobs:
-  probar_gemini:
+  generar_guion:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Conectar con Gemini
+      - name: Generar documental Pokemon
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python3 - <<'PY'
           import os
           import json
+          import sys
           import urllib.request
           import urllib.error
-          import sys
 
           api_key = os.environ.get("GEMINI_API_KEY", "")
 
           if not api_key:
-              print("ERROR: No se encuentra GEMINI_API_KEY")
+              print("ERROR: Falta GEMINI_API_KEY")
               sys.exit(1)
 
           modelo = "gemini-3.1-flash-lite"
@@ -33,16 +33,63 @@ jobs:
               f"v1beta/models/{modelo}:generateContent"
           )
 
+          prompt = """
+          Actua como un guionista profesional
+          de documentales de naturaleza.
+
+          Crea un YouTube Short de 30 a 60 segundos
+          sobre Pikachu, imaginando que es un animal
+          real que vive en la naturaleza.
+
+          ESTILO:
+          - Documental de fauna cinematografico.
+          - Narracion seria, inmersiva y natural.
+          - Explicaciones biologicas imaginarias.
+          - Nada de lenguaje infantil.
+          - No menciones videojuegos ni entrenadores.
+          - Distingue la ficcion de hechos reales.
+          - Duracion aproximada de 45 segundos.
+
+          DEVUELVE EXACTAMENTE ESTAS SECCIONES:
+
+          TITULO:
+          Un titulo llamativo de maximo 70 caracteres.
+
+          GANCHO:
+          Una frase que atrape al espectador
+          durante los primeros 3 segundos.
+
+          NARRACION:
+          Un texto de entre 90 y 115 palabras.
+
+          ESCENAS:
+          Describe 6 escenas cinematograficas
+          de Pikachu en su habitat natural.
+          Cada escena debe tener una duracion
+          aproximada y una descripcion visual.
+
+          DESCRIPCION:
+          Una descripcion optimizada para YouTube.
+          Indica que es una recreacion ficticia
+          de un Pokemon realizada con IA.
+
+          HASHTAGS:
+          Incluye 5 hashtags relevantes.
+
+          Todo el contenido debe estar en español.
+          No inventes datos reales sobre animales.
+          """
+
           datos = {
               "contents": [{
                   "parts": [{
-                      "text": (
-                          "Escribe una curiosidad sorprendente "
-                          "sobre animales en español. "
-                          "Utiliza tres frases."
-                      )
+                      "text": prompt
                   }]
-              }]
+              }],
+              "generationConfig": {
+                  "temperature": 0.8,
+                  "maxOutputTokens": 1800
+              }
           }
 
           solicitud = urllib.request.Request(
@@ -57,19 +104,28 @@ jobs:
 
           try:
               with urllib.request.urlopen(
-                  solicitud, timeout=30
+                  solicitud, timeout=60
               ) as respuesta:
                   resultado = json.load(respuesta)
 
-              texto = (
-                  resultado["candidates"][0]
-                  ["content"]["parts"][0]["text"]
+              texto = "".join(
+                  parte.get("text", "")
+                  for parte in (
+                      resultado["candidates"][0]
+                      ["content"]["parts"]
+                  )
               )
 
-              print("CONEXION EXITOSA")
-              print("Modelo:", modelo)
-              print("RESPUESTA DE GEMINI:")
+              if not texto.strip():
+                  raise ValueError(
+                      "Gemini no devolvio un guion"
+                  )
+
+              print("GUION GENERADO CORRECTAMENTE")
+              print("MODELO:", modelo)
+              print("--------------------------")
               print(texto)
+              print("--------------------------")
 
           except urllib.error.HTTPError as error:
               print("ERROR HTTP:", error.code)
@@ -84,22 +140,25 @@ jobs:
                       "error", {}
                   ).get("message", "Sin detalle")
 
-                  print("MENSAJE DE GOOGLE:")
-                  print(mensaje.replace(api_key, "[OCULTO]"))
-
+                  print(
+                      mensaje.replace(
+                          api_key, "[OCULTO]"
+                      )
+                  )
               except json.JSONDecodeError:
                   print("Respuesta no disponible")
 
               sys.exit(1)
 
           except Exception as error:
-              print("ERROR DE CONEXION:")
               print(
+                  "ERROR:",
                   str(error).replace(
                       api_key, "[OCULTO]"
                   )
               )
               sys.exit(1)
           PY
+
 
  
