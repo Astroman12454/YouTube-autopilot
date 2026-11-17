@@ -17,32 +17,89 @@ jobs:
           import os
           import json
           import urllib.request
+          import urllib.error
+          import sys
 
-          url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+          api_key = os.environ.get("GEMINI_API_KEY", "")
+
+          if not api_key:
+              print("ERROR: No se encuentra GEMINI_API_KEY")
+              sys.exit(1)
+
+          modelo = "gemini-3.5-flash-lite"
+
+          url = (
+              "https://generativelanguage.googleapis.com/"
+              f"v1beta/models/{modelo}:generateContent"
+          )
 
           datos = {
               "contents": [{
                   "parts": [{
-                      "text": "Escribe una curiosidad sobre animales en español, en 3 frases."
+                      "text": (
+                          "Escribe una curiosidad sorprendente "
+                          "sobre animales en español. "
+                          "Utiliza tres frases."
+                      )
                   }]
               }]
           }
 
           solicitud = urllib.request.Request(
               url,
-              data=json.dumps(datos).encode(),
+              data=json.dumps(datos).encode("utf-8"),
               headers={
                   "Content-Type": "application/json",
-                  "x-goog-api-key": os.environ["GEMINI_API_KEY"]
+                  "x-goog-api-key": api_key
               },
               method="POST"
           )
 
-          with urllib.request.urlopen(solicitud) as respuesta:
-              resultado = json.load(respuesta)
+          try:
+              with urllib.request.urlopen(
+                  solicitud, timeout=30
+              ) as respuesta:
+                  resultado = json.load(respuesta)
 
-          texto = resultado["candidates"][0]["content"]["parts"][0]["text"]
-          print("RESPUESTA DE GEMINI:")
-          print(texto)
+              texto = (
+                  resultado["candidates"][0]
+                  ["content"]["parts"][0]["text"]
+              )
+
+              print("CONEXION EXITOSA")
+              print("Modelo:", modelo)
+              print("RESPUESTA DE GEMINI:")
+              print(texto)
+
+          except urllib.error.HTTPError as error:
+              print("ERROR HTTP:", error.code)
+
+              cuerpo = error.read().decode(
+                  "utf-8", errors="replace"
+              )
+
+              try:
+                  detalle = json.loads(cuerpo)
+                  mensaje = detalle.get(
+                      "error", {}
+                  ).get("message", "Sin detalle")
+
+                  print("MENSAJE DE GOOGLE:")
+                  print(mensaje.replace(api_key, "[OCULTO]"))
+
+              except json.JSONDecodeError:
+                  print("Respuesta no disponible")
+
+              sys.exit(1)
+
+          except Exception as error:
+              print("ERROR DE CONEXION:")
+              print(
+                  str(error).replace(
+                      api_key, "[OCULTO]"
+                  )
+              )
+              sys.exit(1)
           PY
+
  
