@@ -9,7 +9,7 @@ from collections import defaultdict
 from datetime import datetime,timezone
 from statistics import median
 from pathlib import Path
-import argparse,html,json,math,re
+import argparse,csv,html,json,math,re
 
 NETWORKS=("youtube","tiktok","instagram")
 COUNT_METRICS=("views","reactions","comments","shares","saves","reach",
@@ -227,6 +227,7 @@ def main():
     ap.add_argument("--editorials",default="publisher/editorials")
     ap.add_argument("--output",required=True)
     ap.add_argument("--html",required=True)
+    ap.add_argument("--csv-dir",required=False)
     args=ap.parse_args()
     records=[]
     for file in sorted(Path(args.snapshots).glob("*.json")):
@@ -239,5 +240,26 @@ def main():
     result=analyze(records,ed)
     Path(args.output).write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     Path(args.html).write_text(render_html(result),encoding="utf-8")
+    if args.csv_dir:
+        d=Path(args.csv_dir);d.mkdir(parents=True,exist_ok=True)
+        with (d/"orynax_posts.csv").open("w",newline="",encoding="utf-8-sig") as stream:
+            w=csv.writer(stream)
+            w.writerow(["episode_id","platform","post_id","status","date_published","topics","hashtags",
+                        "views","likes","comments","shares","saves","reach","impressions",
+                        "like_rate_pct","comment_rate_pct","view_growth","metrics_updated_at","external_url"])
+            for p in result["posts"]:
+                m=p["metrics"];v=p["rates"]
+                w.writerow([p["episode_id"],p["platform"],p["post_id"],p["status"],p["sent_at"],
+                            ";".join(p["topics"]),";".join(p["hashtags"]),
+                            *[m.get(k) for k in ("views","reactions","comments","shares","saves","reach","impressions")],
+                            v["like_per_view"],v["comment_per_view"],p["view_growth_since_first_snapshot"],
+                            p["metrics_updated_at"],p["external_link"]])
+        with (d/"orynax_cohorts.csv").open("w",newline="",encoding="utf-8-sig") as stream:
+            w=csv.writer(stream);w.writerow(["platform","dimension","value","videos","median_views",
+                    "median_like_rate_pct","median_comment_rate_pct","evidence"])
+            for dimension in ("topics","hashtags"):
+                for platform,rows in result[dimension].items():
+                    for item in rows:w.writerow([platform,dimension,item["name"],item["posts"],
+                          item["median_views"],item["median_like_rate"],item["median_comment_rate"],item["evidence"]])
     print("ORYNAX analysis:",len(result["posts"]),"tracked network posts")
 if __name__=="__main__":main()
