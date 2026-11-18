@@ -78,6 +78,48 @@ def _mix(files: list[Path], starts: list[float], video_s: float, dest: Path) -> 
     return dest
 
 
+def segment_bounds(word_counts: list[int], timed: list[tuple[float, float, str]], total_s: float) -> list[tuple[float, float]]:
+    """Inicio y fin (s) de cada segmento a partir de las marcas por palabra. Función pura."""
+    bounds, idx = [], 0
+    for n in word_counts:
+        a, b = idx, idx + n - 1
+        start = max(timed[a][0] - 0.05, 0.0) if a < len(timed) else total_s
+        end = min(timed[min(b, len(timed) - 1)][1] + 0.12, total_s)
+        bounds.append((start, end))
+        idx += n
+    # cortes sin solaparse: el fin de uno no pasa del inicio del siguiente
+    fixed = []
+    for k, (st, en) in enumerate(bounds):
+        nxt = bounds[k + 1][0] if k + 1 < len(bounds) else total_s
+        fixed.append((st, max(min(en, nxt), st + 0.2)))
+    return fixed
+
+
+def _cut(src: Path, start: float, end: float, dest: Path) -> Path:
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-ss", f"{start:.3f}", "-to", f"{end:.3f}",
+                    "-af", "afade=t=in:d=0.02,areverse,afade=t=in:d=0.04,areverse", str(dest)],
+                   check=True, capture_output=True, timeout=120)
+    return dest
+
+
+def _single_call_segments(sb, cfg, work_dir: Path, usable: list, allow_fallback: bool, log, cached: dict):
+    from .subtitles import word_timings
+
+    full_text = " ".join(seg["text"] for seg in usable)
+    full = work_dir / "narration_single.wav"
+    if cached.get("single_call") and full.exists() and cached.get("engines"):
+        used = cached["engines"][0]
+    else:
+        full, used = synthesize(sb, cfg, full, allow_fallback, log, text=full_text)
+    timed, method = word_timings(full, full_text, cfg, log, use_whisper=used != "silence")
+    counts = [len(seg["text"].split()) for seg in usable]
+    bounds = segment_bounds(counts, timed, audio_duration(full))
+    files = [_cut(full, st, en, work_dir / f"seg_{i + 1:02d}_{seg['scene_id']}.wav")
+             for i, (seg, (st, en)) in enumerate(zip(usable, bounds))]
+    log.log("voice_single_call", engine=used, cut=method, bounds=[(round(a, 2), round(b, 2)) for a, b in bounds])
+    return files, used, method
+
+
 def build_narration(sb: dict, cfg: dict, work_dir: Path, scene_starts: dict[str, float], video_s: float,
                     allow_fallback: bool, log, state) -> NarrationResult:
     segments = sb["narration"].get("segments") or []
@@ -104,19 +146,26 @@ def build_narration(sb: dict, cfg: dict, work_dir: Path, scene_starts: dict[str,
 
     cached = state.data["stages"].get("voice", {})
     engines, files, durations = [], [], []
-    engine = None
-    for i, seg in enumerate(usable):
-        dest = work_dir / f"seg_{i + 1:02d}_{seg['scene_id']}.wav"
-        if cached.get("mode") == "segments" and dest.exists() and i < len(cached.get("engines", [])):
-            used = cached["engines"][i]
-        else:
-            dest, used = synthesize(sb, cfg, dest, allow_fallback, log, text=seg["text"], engine=engine)
-        engine = engine or used
-        engines.append(used)
-        files.append(dest)
-        durations.append(audio_duration(dest))
-        state.mark_stage("voice", mode="segments", engines=engines, done=False)
-    state.mark_stage("voice", mode="segments", engines=engines)
+    if cfg["voice"].get("single_call", True):
+        # Una sola petición TTS por vídeo (cuota gratuita: 10 peticiones/día por modelo) y corte por segmentos
+        files, used, cut_method = _single_call_segments(sb, cfg, work_dir, usable, allow_fallback, log, cached)
+        engines = [used] * len(files)
+        durations = [audio_duration(f) for f in files]
+        state.mark_stage("voice", mode="segments", engines=engines, single_call=True, cut=cut_method)
+    else:
+        engine = None
+        for i, seg in enumerate(usable):
+            dest = work_dir / f"seg_{i + 1:02d}_{seg['scene_id']}.wav"
+            if cached.get("mode") == "segments" and dest.exists() and i < len(cached.get("engines", [])):
+                used = cached["engines"][i]
+            else:
+                dest, used = synthesize(sb, cfg, dest, allow_fallback, log, text=seg["text"], engine=engine)
+            engine = engine or used
+            engines.append(used)
+            files.append(dest)
+            durations.append(audio_duration(dest))
+            state.mark_stage("voice", mode="segments", engines=engines, done=False)
+        state.mark_stage("voice", mode="segments", engines=engines)
 
     wanted = [seg.get("start_s", scene_starts[seg["scene_id"]] + SEGMENT_LEAD_S) for seg in usable]
     factor = fit_tempo(durations, wanted, video_s)

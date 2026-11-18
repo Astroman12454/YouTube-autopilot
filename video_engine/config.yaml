@@ -30,6 +30,7 @@ providers:
 
 voice:
   provider: gemini          # gemini | silent
+  single_call: true         # 1 petición TTS por vídeo; se corta por segmentos con Whisper
   model: gemini-3.8-flash-tts   # confirmado: funcionó en Actions (18-11-2026)
   fallback_model: gemini-3.8-flash-lite-tts
   voice_name: Charon

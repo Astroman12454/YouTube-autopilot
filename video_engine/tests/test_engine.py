@@ -163,3 +163,13 @@ def test_fit_tempo_resolves_small_overflow():
     f = fit_tempo(durs, wanted, 48.0)
     assert 1.0 < f <= 1.10
     assert fit_tempo([5, 5], [0.25, 8.25], 16) == 1.0
+
+
+def test_segment_bounds_no_overlap():
+    from video_engine.narration import segment_bounds
+
+    timed = [(i * 0.5, i * 0.5 + 0.4, f"w{i}") for i in range(10)]
+    b = segment_bounds([4, 3, 3], timed, 5.0)
+    assert len(b) == 3
+    assert all(b[k][1] <= b[k + 1][0] + 1e-9 for k in range(2))
+    assert b[0][0] == 0.0 and b[-1][1] <= 5.0
