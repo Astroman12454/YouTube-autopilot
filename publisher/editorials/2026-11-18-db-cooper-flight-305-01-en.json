@@ -1,0 +1,42 @@
+{
+  "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
+  "brand": "ORYNAX",
+  "language": "en",
+  "editorial_approved": false,
+  "case_name": "D. B. Cooper — Flight 305 (1971)",
+  "verified_summary": "On November 24, 1971, a man using the name Dan Cooper hijacked a flight in the Pacific Northwest, demanded cash and parachutes, then disappeared after jumping from the aircraft. His identity remains unknown.",
+  "sources": [
+    "https://www.fbi.gov/history/cases-and-criminals/db-cooper-hijacking",
+    "https://www.fbi.gov/history/artifacts/d-b-cooper-plane-ticket",
+    "https://www.fbi.gov/contact-us/field-offices/seattle/news/press-releases/update-on-investigation-of-1971-hijacking-by-d.b.-cooper"
+  ],
+  "hooks": {
+    "youtube": "D. B. Cooper: The Hijacker Who Vanished With $200,000",
+    "tiktok": "He took $200,000 and vanished from a plane. ✈️",
+    "instagram": "D. B. Cooper: America's Vanishing Hijacker"
+  },
+  "hashtags": {
+    "youtube": [
+      "#DBCooper",
+      "#TrueCrime",
+      "#Shorts"
+    ],
+    "tiktok": [
+      "#DBCooper",
+      "#UnsolvedMystery",
+      "#TrueCrimeTok",
+      "#Orynax"
+    ],
+    "instagram": [
+      "#DBCooper",
+      "#UnsolvedCases",
+      "#CrimeHistory",
+      "#IllustratedDocumentary",
+      "#Orynax"
+    ]
+  },
+  "editorial_notes": [
+    "Draft only: final narrator/visuals must be reviewed against the original official sources before approval.",
+    "Illustrated, non-graphic reconstruction; disclose synthetic imagery."
+  ]
+}
