@@ -1,0 +1,94 @@
+name: ORYNAX - Safe Automated Publishing Pipeline
+on:
+  workflow_run:
+    workflows: ["Video Engine"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: 'Rendered English episode ID'
+        required: true
+        type: string
+        default: '2026-11-18-db-cooper-flight-305-01-en'
+      execute:
+        description: 'Schedule approved video on all 3 networks (default false)'
+        required: true
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - 'publisher/autopilot_publish.py'
+      - 'publisher/publication_gate.py'
+      - 'publisher/test_autopilot_publish.py'
+      - '.github/workflows/orynax-autopilot-publish.yml'
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: orynax-publisher-exclusive
+  cancel-in-progress: false
+jobs:
+  orchestrate:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gate unit tests
+        run: python3 -m unittest discover -s publisher -p 'test_*publish*.py' -v
+      - name: Fetch final render manifest and video
+        run: git fetch --depth=1 origin renders
+      - name: Prepare and optionally distribute eligible episode
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          ORYNAX_PUBLISH_ENABLED: ${{ vars.ORYNAX_PUBLISH_ENABLED || 'NO' }}
+          EP_INPUT: ${{ inputs.episode_id }}
+          EXECUTE_INPUT: ${{ inputs.execute && 'YES' || 'NO' }}
+        run: |
+          python3 - <<'PY'
+          import json,os,pathlib,re,subprocess
+          def git(*a):return subprocess.run(["git",*a],check=True,capture_output=True).stdout
+          ep=os.getenv("EP_INPUT") or ""
+          if not ep:
+              names=git("ls-tree","-r","--name-only","origin/renders").decode().splitlines()
+              ids=sorted({m.group(1) for n in names if (m:=re.fullmatch(r"renders_out/([a-z0-9-]+-en)/manifest.json",n))})
+              # Only select the latest finished episode with matching editorial brief.
+              ids=[i for i in ids if pathlib.Path(f"publisher/editorials/{i}.json").is_file()]
+              if not ids:
+                  print("No matching editorial brief; nothing to process")
+                  pathlib.Path("/tmp/orynax-publish-results.json").write_text('{"status":"NO_ELIGIBLE_EPISODE"}')
+                  raise SystemExit(0)
+              ep=ids[-1]
+          if not re.fullmatch(r"[a-z0-9][a-z0-9-]{4,100}-en",ep):raise SystemExit("Bad episode ID")
+          pathlib.Path("/tmp/manifest.json").write_bytes(git("show",f"origin/renders:renders_out/{ep}/manifest.json"))
+          pathlib.Path("/tmp/final.mp4").write_bytes(git("show",f"origin/renders:renders_out/{ep}/final.mp4"))
+          pathlib.Path("/tmp/episode-id").write_text(ep)
+          PY
+          if [ -f /tmp/episode-id ]; then
+            EP=$(cat /tmp/episode-id)
+            APPROVAL="publisher/approvals/$EP.json"
+            # Automated schedule only if global switch is YES and specific approval exists.
+            EXECUTE=NO
+            if [ "$ORYNAX_PUBLISH_ENABLED" = "YES" ] && [ -f "$APPROVAL" ]; then EXECUTE=YES; fi
+            if [ "$EXECUTE_INPUT" = "YES" ] && [ "$ORYNAX_PUBLISH_ENABLED" = "YES" ]; then EXECUTE=YES; fi
+            ARGS=""
+            if [ "$EXECUTE" = "YES" ]; then ARGS="--execute"; fi
+            python3 publisher/autopilot_publish.py \
+              --episode-id "$EP" \
+              --manifest /tmp/manifest.json \
+              --editorial "publisher/editorials/$EP.json" \
+              --video /tmp/final.mp4 \
+              --approval "$APPROVAL" \
+              --output /tmp/orynax-publish-results.json $ARGS
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orynax-publish-control-result
+          path: /tmp/orynax-publish-results.json
+          retention-days: 30
