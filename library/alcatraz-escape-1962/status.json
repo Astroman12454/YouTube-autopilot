@@ -1,1 +1,10 @@
-{"state": "storyboarded", "episode_id": "2026-11-19-alcatraz-escape-1962-01-en", "storyboard": "storyboards/2026-11-19-alcatraz-escape-1962-01-en.json", "notes": "Storyboard por Claude (19/11/2026). Pendiente de render."}
+{
+  "state": "rendered",
+  "episode_id": "2026-11-19-alcatraz-escape-1962-01-en",
+  "storyboard": "storyboards/2026-11-19-alcatraz-escape-1962-01-en.json",
+  "notes": "Storyboard y render por Claude (19/11/2026). Pendiente de control de calidad de ChatGPT.",
+  "ready_for_publish": true,
+  "music": "mystery",
+  "duration_s": 50.28,
+  "render": "renders/renders_out/2026-11-19-alcatraz-escape-1962-01-en/"
+}
