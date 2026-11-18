@@ -36,7 +36,7 @@ def video_post_query(platform, data, video_url, channel_id, save_to_draft=True):
             "text: "+graphql_string(data["text"])+" "
             "channelId: "+graphql_string(channel_id)+" "
             "schedulingType: automatic mode: addToQueue "
-            "saveToDraft: "+("true" if save_to_draft else "false")+" "
+            "saveToDraft: "+("true" if save_to_draft else "false")+" needsApproval: false "
             "aiAssisted: true "
             "metadata: { "+meta+" } "
             "assets: [{ video: { url: "+graphql_string(video_url)+" } }] "

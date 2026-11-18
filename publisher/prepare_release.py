@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 CHANNELS = {"youtube": "Orynax", "tiktok": "orynaxx", "instagram": "orynaxx"}
 LIMITS = {"youtube": 5000, "tiktok": 2200, "instagram": 2196}
 EPISODE = "2026-11-18-jarabo-drycleaner-01-en"  # backward-compatible example only
-DISCLAIMER = "Dramatized 3D reconstruction. Illustrative scenes, not original footage."
+DISCLAIMER = "AI-generated illustrated reconstruction. Scenes are interpretations, not archival footage."
 
 def counted_length(channel, text):
     return len(text.encode("utf-16-le")) // 2 + (text.count("\n") if channel == "instagram" else 0)
@@ -60,7 +60,7 @@ def prepare(manifest, episode_id, editorial=None, video_url=""):
         raise ValueError("Invalid YouTube title")
     has_video = validate_video_url(video_url)
     texts = {
-        "youtube": f"{summary}\n\nA short cinematic 3D look at {name}.\n\n{DISCLAIMER}\n\n{' '.join(tags['youtube'])}",
+        "youtube": f"{summary}\n\nAn illustrated historical documentary about {name}.\n\n{DISCLAIMER}\n\n{' '.join(tags['youtube'])}",
         "tiktok": f"{hooks['tiktok']}\n{summary}\n{DISCLAIMER}\n{' '.join(tags['tiktok'])}",
         "instagram": f"{hooks['instagram']}\n\n{summary}\n\n{DISCLAIMER}\n\nSave this Reel to revisit the case.\n{' '.join(tags['instagram'])}",
     }

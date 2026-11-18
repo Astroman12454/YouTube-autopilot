@@ -1,0 +1,28 @@
+name: ORYNAX - Daily Source-First Crime Research
+on:
+  schedule:
+    - cron: "10 7 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'publisher/research_scout.py'
+      - 'publisher/test_research_scout.py'
+      - '.github/workflows/orynax-research.yml'
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test official-source restrictions
+        run: python3 -m unittest discover -s publisher -p 'test_research_scout.py' -v
+      - name: Collect FBI historical research leads
+        run: python3 publisher/research_scout.py --output-dir /tmp/orynax-research
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orynax-official-source-research-inbox
+          path: /tmp/orynax-research/
+          retention-days: 14
