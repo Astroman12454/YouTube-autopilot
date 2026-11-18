@@ -32,7 +32,8 @@ def post_status(post_id,api_key):
     if post.get("id")!=post_id or post.get("status") not in KNOWN:
         raise RuntimeError("Buffer post status missing or ambiguous")
     return {"post_id":post_id,"status":post["status"],
-            "channel_id":post.get("channelId"),"due_at":post.get("dueAt"),\n            "scheduling_type":post.get("schedulingType"),"external_link":post.get("externalLink")}
+            "channel_id":post.get("channelId"),"due_at":post.get("dueAt"),
+            "scheduling_type":post.get("schedulingType"),"external_link":post.get("externalLink")}
 
 def verify_posts(posts,api_key):
     out={}
