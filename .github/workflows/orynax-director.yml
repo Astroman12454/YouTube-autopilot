@@ -25,7 +25,9 @@ jobs:
       - name: Install engine schema validator
         run: python3 -m pip install --disable-pip-version-check 'jsonschema>=4.20,<5'
       - name: Run source-grounding tests
-        run: PYTHONPATH=. python3 -m unittest discover -s publisher -p 'test_storyboard_candidates.py' -v
+        run: |
+          PYTHONPATH=. python3 -m unittest discover -s publisher -p 'test_storyboard_candidates.py' -v
+          PYTHONPATH=publisher python3 -m unittest discover -s publisher -p 'test_director_queue.py' -v
       - name: Select a case not already storyboarded
         run: |
           git fetch --depth=1 origin +refs/heads/feature/director:refs/remotes/origin/feature/director
@@ -43,12 +45,12 @@ jobs:
           else:print("No new verified-source case left; no duplicate storyboards.")
           PY
       - name: Retrieve FBI source packet
-        if: env.CASE_ID != ''
+        if: github.event_name != 'push' && env.CASE_ID != ''
         run: |
           mkdir -p /tmp/orynax-autodirector
           python3 publisher/research_scout.py --output-dir /tmp/orynax-autodirector
       - name: Generate candidate with two source checks and actual engine validation
-        if: env.CASE_ID != ''
+        if: github.event_name != 'push' && env.CASE_ID != ''
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_TEXT_MODEL: ${{ vars.ORYNAX_GEMINI_TEXT_MODEL || 'gemini-3.8-flash' }}
@@ -57,7 +59,7 @@ jobs:
             --research-packet "/tmp/orynax-autodirector/$CASE_ID.json" \
             --output "/tmp/orynax-autodirector/new-storyboard.json"
       - name: Publish validated CANDIDATE to director branch (not main)
-        if: env.CASE_ID != ''
+        if: github.event_name != 'push' && env.CASE_ID != ''
         run: |
           EP=$(python3 -c 'import json;print(json.load(open("/tmp/orynax-autodirector/new-storyboard.json"))["episode_id"])')
           git config user.name "orynax-director-bot"
