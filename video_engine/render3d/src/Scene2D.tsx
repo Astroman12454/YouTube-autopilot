@@ -837,6 +837,66 @@ const InsertExtrasV3: React.FC<{ props: string[] }> = ({ props }) => (
   </g>
 );
 
+
+/* ----------------------------------------------- museo (marcos sin obra real) */
+const MuseumGallery: React.FC<{ t: number; empty: boolean }> = ({ t, empty }) => (
+  <g>
+    <defs>
+      <linearGradient id="musW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3a3328" /><stop offset="1" stopColor="#221d17" /></linearGradient>
+      <radialGradient id="spot" cx="0.5" cy="0" r="0.9"><stop offset="0" stopColor="rgba(255,226,170,.55)" /><stop offset="1" stopColor="rgba(255,226,170,0)" /></radialGradient>
+      <linearGradient id="gilt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#d8b465" /><stop offset="0.5" stopColor="#8a6a2c" /><stop offset="1" stopColor="#c9a24f" /></linearGradient>
+    </defs>
+    <rect width={W} height={GROUND} fill="url(#musW)" />
+    <rect y={GROUND - 60} width={W} height={60} fill="#4a3a28" stroke={INK} strokeWidth={4} />
+    {[[90, 420, 380, 480], [560, 380, 420, 560], [140, 1000, 300, 230], [640, 1040, 300, 220]].map(([x, y, w, h], i) => (
+      <g key={i}>
+        <ellipse cx={x + w / 2} cy={y - 40} rx={w * 0.75} ry={h * 0.95} fill="url(#spot)" opacity={0.6 + 0.08 * Math.sin(t * 0.7 + i)} />
+        <rect x={x} y={y} width={w} height={h} fill="url(#gilt)" stroke={INK} strokeWidth={6} />
+        <rect x={x + 26} y={y + 26} width={w - 52} height={h - 52} fill={empty && i < 2 ? "#3a3328" : "#4b4636"} stroke="#5a4520" strokeWidth={6} />
+        {!(empty && i < 2) && (
+          <g opacity={0.8}>
+            {/* paisaje abstracto genérico, no una obra real */}
+            <rect x={x + 26} y={y + 26 + (h - 52) * 0.55} width={w - 52} height={(h - 52) * 0.45} fill="#5d6a4a" />
+            <circle cx={x + w * 0.7} cy={y + h * 0.35} r={Math.min(w, h) * 0.08} fill="#c9a86a" />
+          </g>
+        )}
+        {empty && i < 2 && <path d={`M ${x + 40} ${y + 40} L ${x + w - 40} ${y + h - 40}`} stroke="rgba(0,0,0,.25)" strokeWidth={3} />}
+      </g>
+    ))}
+    {/* cordón de seguridad */}
+    <path d={`M 40 1300 Q 290 1360 540 1300 Q 790 1360 1040 1300`} fill="none" stroke="#7d2f2a" strokeWidth={14} />
+    {[40, 540, 1040].map((x) => <g key={x}><rect x={x - 10} y={1240} width={20} height={150} fill="#b9975b" stroke={INK} strokeWidth={4} /><circle cx={x} cy={1236} r={18} fill="#d8b465" stroke={INK} strokeWidth={4} /></g>)}
+  </g>
+);
+
+const SecurityDesk: React.FC<{ t: number }> = ({ t }) => (
+  <g>
+    <rect width={W} height={GROUND} fill="#1f2328" />
+    {/* monitores en blanco y negro con estática */}
+    {[0, 1, 2, 3, 4, 5].map((i) => {
+      const x = 150 + (i % 3) * 270, y = 360 + Math.floor(i / 3) * 230;
+      return (
+        <g key={i}>
+          <rect x={x} y={y} width={240} height={190} rx={14} fill="#2e3237" stroke={INK} strokeWidth={6} />
+          <rect x={x + 16} y={y + 16} width={208} height={150} fill={`rgb(${120 + ((i * 37 + Math.floor(t * 12)) % 30)},${125 + ((i * 37 + Math.floor(t * 12)) % 30)},${130 + ((i * 37 + Math.floor(t * 12)) % 30)})`} />
+          <rect x={x + 16} y={y + 16 + ((t * 80 + i * 30) % 150)} width={208} height={8} fill="rgba(255,255,255,.25)" />
+          <rect x={x + 40} y={y + 100} width={160} height={50} fill="rgba(0,0,0,.25)" />
+        </g>
+      );
+    })}
+    <circle cx={900} cy={300} r={14} fill={Math.floor(t * 2) % 2 ? "#ff3a3a" : "#5a1414"} />
+  </g>
+);
+const GuardDesk: React.FC = () => (
+  <g>
+    <rect x={-20} y={1220} width={1120} height={44} fill="#5a4a3a" stroke={INK} strokeWidth={8} />
+    <rect x={0} y={1264} width={1080} height={380} fill="#3d3329" stroke={INK} strokeWidth={8} />
+    <rect x={160} y={1180} width={220} height={44} fill="#efe6cf" stroke={INK} strokeWidth={4} transform="rotate(-4 270 1200)" />
+    <g transform="translate(760 1190)"><rect x={-60} y={-40} width={120} height={50} rx={10} fill="#2a2a2a" stroke={INK} strokeWidth={4} />
+      <circle cx={-30} cy={-15} r={8} fill="#7cd67c" /><circle cx={0} cy={-15} r={8} fill="#d6c47c" /></g>
+  </g>
+);
+
 /* ------------------------------------------------------------------ escena */
 export const Scene2D: React.FC<SceneProps> = (props) => {
   const frame = useCurrentFrame();
@@ -888,6 +948,8 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "prison_corridor" && <PrisonCorridor t={t} />}
           {props.setting === "newsroom" && <Newsroom t={t} />}
           {props.setting === "police_station" && <PoliceStation t={t} />}
+          {props.setting === "museum_gallery_night" && <MuseumGallery t={t} empty={(props.props ?? []).includes("empty_frames")} />}
+          {props.setting === "security_desk_night" && <SecurityDesk t={t} />}
           {props.setting === "aircraft_cabin_1971" && <Cabin t={t} />}
           {props.setting === "runway_dusk" && <Runway t={t} />}
           {props.setting === "sky_night" && <SkyNight t={t} total={total} />}
@@ -896,8 +958,8 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "gas_station_1934" && <GasStation t={t} />}
           {props.setting === "riverbank_1980" && <Riverbank t={t} props={props.props ?? []} />}
           {props.setting === "ticket_counter_1971" && <Counter1971 t={t} />}
-          {["shop_day", "interior_night", "investigation_office_1980", "nursery_exterior_1932", "courtroom", "house_interior", "newsroom", "police_station", "pharmacy_1982", "gas_station_1934", "ticket_counter_1971"].includes(props.setting) && (
-            <rect y={GROUND} width={W} height={H - GROUND} fill={({ shop_day: "#5a4733", nursery_exterior_1932: "#1e2618", courtroom: "#3a2618", house_interior: "#4a3524", newsroom: "#8a8068", police_station: "#55605a", pharmacy_1982: "#9a9a8c", gas_station_1934: "#6a5236", ticket_counter_1971: "#7c6f5c" } as Record<string, string>)[props.setting] ?? "#16120f"} />
+          {["shop_day", "interior_night", "investigation_office_1980", "nursery_exterior_1932", "museum_gallery_night", "security_desk_night", "courtroom", "house_interior", "newsroom", "police_station", "pharmacy_1982", "gas_station_1934", "ticket_counter_1971"].includes(props.setting) && (
+            <rect y={GROUND} width={W} height={H - GROUND} fill={({ shop_day: "#5a4733", nursery_exterior_1932: "#1e2618", museum_gallery_night: "#5a4632", security_desk_night: "#2a2d31", courtroom: "#3a2618", house_interior: "#4a3524", newsroom: "#8a8068", police_station: "#55605a", pharmacy_1982: "#9a9a8c", gas_station_1934: "#6a5236", ticket_counter_1971: "#7c6f5c" } as Record<string, string>)[props.setting] ?? "#16120f"} />
           )}
         </g>
         <g transform={tf(zoomFg)}>
@@ -911,6 +973,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "courtroom" && <CourtTable />}
           {props.setting === "newsroom" && <NewsDesk />}
           {props.setting === "police_station" && <StationDesk />}
+          {props.setting === "security_desk_night" && <GuardDesk />}
         </g>
       </svg>
       <Grain seed={7} />

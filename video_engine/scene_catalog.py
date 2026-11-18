@@ -17,15 +17,17 @@ SETTINGS = {
     "aircraft_cabin_1971", "runway_dusk", "sky_night", "ticket_counter_1971", "pharmacy_1982",
     "nursery_exterior_1932", "gas_station_1934", "riverbank_1980", "investigation_office_1980",
     "courtroom", "car_night", "house_interior", "prison_corridor", "newsroom", "police_station",
+    "museum_gallery_night", "security_desk_night",
 }
 INSERT_PROPS = {"folded_suit", "telephone", "medicine_bottle", "sealed_bottle", "cash_stack", "blank_note",
                 "parachutes", "newspaper", "handcuffs", "gavel", "fingerprint_card"}
-SETTING_PROPS = {"ladder", "police_car", "cash_stack"}
+SETTING_PROPS = {"ladder", "police_car", "cash_stack", "empty_frames"}
 BOARD_SHOTS = {"evidence_board", "title_card", "document", "calendar", "map", "timeline"}
 SCENE_SHOTS = {"reconstruction_3d"}
 
 # palabra clave → escenario (se prueba en orden; el primero que aparezca en el nombre pedido gana)
 ALIASES = [
+    ("security", "security_desk_night"), ("guard", "security_desk_night"),
     ("gas", "gas_station_1934"), ("fuel", "gas_station_1934"),
     ("court", "courtroom"), ("trial", "courtroom"), ("judge", "courtroom"),
     ("prison", "prison_corridor"), ("jail", "prison_corridor"), ("cell", "prison_corridor"), ("penitent", "prison_corridor"),
@@ -45,7 +47,8 @@ ALIASES = [
     ("office", "investigation_office_1980"), ("bureau", "investigation_office_1980"), ("fbi", "investigation_office_1980"),
     ("lab", "investigation_office_1980"), ("interrog", "police_station"),
     ("street", "street_night"), ("alley", "street_night"), ("city", "street_night"), ("town", "street_night"),
-    ("bank", "shop_day"), ("museum", "shop_day"),
+    ("bank", "shop_day"), ("museum", "museum_gallery_night"), ("gallery", "museum_gallery_night"),
+    ("guard", "security_desk_night"), ("security", "security_desk_night"), ("cctv", "security_desk_night"),
 ]
 NEUTRAL = "interior_night"
 
