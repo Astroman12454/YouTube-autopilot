@@ -224,7 +224,7 @@
       "order": 1,
       "duration_s": 4,
       "required": true,
-      "shot_type": "document",
+      "shot_type": "title_card",
       "character_action": "Illustrated historical investigation case file with animated text",
       "camera": {
         "shot": "insert",
@@ -235,14 +235,7 @@
       },
       "visual_prompt": "Illustrated 2D vertical frame, neutral documentary source card, paper grain, readable typography, no fabricated artifacts",
       "board": {
-        "title": "CASE FILE / 01",
-        "lines": [
-          "Thirteen artworks were seiz",
-          "from a Boston museum",
-          "in 1990",
-          "Source: FBI case archive",
-          "Illustrative summary"
-        ]
+        "text": "Thirteen artworks were seize"
       },
       "evidence_basis": {
         "claim_ids": [
@@ -258,7 +251,7 @@
       "order": 2,
       "duration_s": 4,
       "required": true,
-      "shot_type": "document",
+      "shot_type": "calendar",
       "character_action": "Illustrated historical investigation case file with animated text",
       "camera": {
         "shot": "insert",
@@ -269,14 +262,12 @@
       },
       "visual_prompt": "Illustrated 2D vertical frame, neutral documentary source card, paper grain, readable typography, no fabricated artifacts",
       "board": {
-        "title": "CASE FILE / 02",
-        "lines": [
-          "Two men dressed as",
-          "police officers rang the",
-          "night bell",
-          "Source: FBI case archive",
-          "Illustrative summary"
-        ]
+        "title": "DOCUMENTED CASE DATE",
+        "date": {
+          "month": "MAR",
+          "day": "18",
+          "year": "1990"
+        }
       },
       "evidence_basis": {
         "claim_ids": [
@@ -292,7 +283,7 @@
       "order": 3,
       "duration_s": 4,
       "required": true,
-      "shot_type": "document",
+      "shot_type": "evidence_board",
       "character_action": "Illustrated historical investigation case file with animated text",
       "camera": {
         "shot": "insert",
@@ -303,13 +294,30 @@
       },
       "visual_prompt": "Illustrated 2D vertical frame, neutral documentary source card, paper grain, readable typography, no fabricated artifacts",
       "board": {
-        "title": "CASE FILE / 03",
-        "lines": [
-          "The intruders tied up",
-          "security guards in the",
-          "museum basement",
-          "Source: FBI case archive",
-          "Illustrative summary"
+        "title": "EVIDENCE / SOURCE",
+        "items": [
+          {
+            "type": "note",
+            "text": "The intruders tied up securi"
+          },
+          {
+            "type": "document",
+            "text": "FBI case archive"
+          },
+          {
+            "type": "photo_placeholder",
+            "text": "Illustrative case file"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
         ]
       },
       "evidence_basis": {
@@ -360,7 +368,7 @@
       "order": 5,
       "duration_s": 4,
       "required": true,
-      "shot_type": "document",
+      "shot_type": "evidence_board",
       "character_action": "Illustrated historical investigation case file with animated text",
       "camera": {
         "shot": "insert",
@@ -371,13 +379,30 @@
       },
       "visual_prompt": "Illustrated 2D vertical frame, neutral documentary source card, paper grain, readable typography, no fabricated artifacts",
       "board": {
-        "title": "CASE FILE / 05",
-        "lines": [
-          "The stolen art was",
-          "valued at over five",
-          "hundred million",
-          "Source: FBI case archive",
-          "Illustrative summary"
+        "title": "EVIDENCE / SOURCE",
+        "items": [
+          {
+            "type": "note",
+            "text": "The stolen art was valued"
+          },
+          {
+            "type": "document",
+            "text": "FBI case archive"
+          },
+          {
+            "type": "photo_placeholder",
+            "text": "Illustrative case file"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
         ]
       },
       "evidence_basis": {
@@ -428,7 +453,7 @@
       "order": 7,
       "duration_s": 4,
       "required": true,
-      "shot_type": "document",
+      "shot_type": "evidence_board",
       "character_action": "Illustrated historical investigation case file with animated text",
       "camera": {
         "shot": "insert",
@@ -439,13 +464,30 @@
       },
       "visual_prompt": "Illustrated 2D vertical frame, neutral documentary source card, paper grain, readable typography, no fabricated artifacts",
       "board": {
-        "title": "CASE FILE / 07",
-        "lines": [
-          "The museum displayed empty",
-          "frames starting in nineteen",
-          "ninety four",
-          "Source: FBI case archive",
-          "Illustrative summary"
+        "title": "EVIDENCE / SOURCE",
+        "items": [
+          {
+            "type": "note",
+            "text": "The museum displayed empty f"
+          },
+          {
+            "type": "document",
+            "text": "FBI case archive"
+          },
+          {
+            "type": "photo_placeholder",
+            "text": "Illustrative case file"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
         ]
       },
       "evidence_basis": {
@@ -496,7 +538,7 @@
       "order": 9,
       "duration_s": 4,
       "required": true,
-      "shot_type": "document",
+      "shot_type": "evidence_board",
       "character_action": "Illustrated historical investigation case file with animated text",
       "camera": {
         "shot": "insert",
@@ -507,13 +549,30 @@
       },
       "visual_prompt": "Illustrated 2D vertical frame, neutral documentary source card, paper grain, readable typography, no fabricated artifacts",
       "board": {
-        "title": "CASE FILE / 09",
-        "lines": [
-          "Stolen items are listed",
-          "in the National Stolen",
-          "Art File",
-          "Source: FBI case archive",
-          "Illustrative summary"
+        "title": "EVIDENCE / SOURCE",
+        "items": [
+          {
+            "type": "note",
+            "text": "Stolen items are listed in"
+          },
+          {
+            "type": "document",
+            "text": "FBI case archive"
+          },
+          {
+            "type": "photo_placeholder",
+            "text": "Illustrative case file"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
         ]
       },
       "evidence_basis": {
@@ -530,7 +589,7 @@
       "order": 10,
       "duration_s": 4,
       "required": true,
-      "shot_type": "document",
+      "shot_type": "title_card",
       "character_action": "Illustrated historical investigation case file with animated text",
       "camera": {
         "shot": "insert",
@@ -541,14 +600,7 @@
       },
       "visual_prompt": "Illustrated 2D vertical frame, neutral documentary source card, paper grain, readable typography, no fabricated artifacts",
       "board": {
-        "title": "CASE FILE / 10",
-        "lines": [
-          "The museum offers a",
-          "ten million dollar reward",
-          "for art",
-          "Source: FBI case archive",
-          "Illustrative summary"
-        ]
+        "text": "The museum offers a ten"
       },
       "evidence_basis": {
         "claim_ids": [
