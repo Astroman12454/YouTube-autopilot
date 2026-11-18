@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026-11-18-jarabo-drycleaner-04-en",
+  "status": "succeeded",
+  "ready_for_publish": true,
+  "warnings": [],
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s02",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s03",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s04",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s05",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s06",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s07",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s08",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s09",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s10",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s11",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    }
+  ],
+  "qa": {
+    "checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "45.23s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"
+  },
+  "disclosure": {
+    "synthetic_media": true
+  },
+  "plan": {
+    "provider": "render3d",
+    "resolution": "720p",
+    "video_seconds": 44.0,
+    "est_total_usd": 0.02,
+    "est_with_retries_usd": 0.02,
+    "limit_usd": 0.5
+  },
+  "timing": {
+    "mode": "audio_led",
+    "voice": "gemini-3.8-flash-tts",
+    "scenes": {
+      "s01": 3.94,
+      "s02": 5.47,
+      "s03": 4.54,
+      "s04": 2.41,
+      "s05": 6.03,
+      "s06": 2.21,
+      "s07": 4.79,
+      "s08": 5.81,
+      "s09": 2.2,
+      "s10": 5.15,
+      "s11": 2.63
+    },
+    "total_s": 45.18
+  },
+  "cost": {
+    "currency": "USD",
+    "estimated": 0.02,
+    "actual_estimated": 0.0
+  },
+  "voice": {
+    "mode": "segments",
+    "engines": [
+      "gemini-3.8-flash-tts"
+    ],
+    "placements": [
+      {
+        "scene_id": "s01",
+        "start_s": 0.25,
+        "duration_s": 3.24,
+        "end_s": 3.49,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s02",
+        "start_s": 4.19,
+        "duration_s": 4.77,
+        "end_s": 8.96,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s03",
+        "start_s": 9.66,
+        "duration_s": 3.84,
+        "end_s": 13.5,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s04",
+        "start_s": 14.2,
+        "duration_s": 1.71,
+        "end_s": 15.91,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s05",
+        "start_s": 16.61,
+        "duration_s": 5.33,
+        "end_s": 21.94,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s06",
+        "start_s": 22.64,
+        "duration_s": 1.51,
+        "end_s": 24.15,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s07",
+        "start_s": 24.85,
+        "duration_s": 4.09,
+        "end_s": 28.94,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s08",
+        "start_s": 29.64,
+        "duration_s": 5.11,
+        "end_s": 34.75,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s09",
+        "start_s": 35.45,
+        "duration_s": 0.95,
+        "end_s": 36.4,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s10",
+        "start_s": 37.65,
+        "duration_s": 4.45,
+        "end_s": 42.1,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s11",
+        "start_s": 42.8,
+        "duration_s": 1.93,
+        "end_s": 44.73,
+        "engine": "gemini-3.8-flash-tts"
+      }
+    ],
+    "video_s": 45.18,
+    "overflow": false,
+    "tempo": 1.0,
+    "speech_end_s": 44.73,
+    "silent_tail_s": 0.45
+  },
+  "subtitles": {
+    "path": "runs/2026-11-18-jarabo-drycleaner-04-en/output/subs.ass",
+    "srt_path": "runs/2026-11-18-jarabo-drycleaner-04-en/output/subs.srt",
+    "method": "whisper",
+    "lines": 27
+  },
+  "sfx": true,
+  "music": {
+    "source": "synth_tension",
+    "volume": 0.14
+  },
+  "video": {
+    "path": "runs/2026-11-18-jarabo-drycleaner-04-en/output/final.mp4",
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 45.23,
+    "fps": 30
+  }
+}
