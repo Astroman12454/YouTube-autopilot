@@ -1,0 +1,19 @@
+{
+  "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
+  "editorial_approved": true,
+  "visual_approved": true,
+  "video_sha256": "a162b6cef501fd02d1ea6c54bd7b58324f2a24f5693867615a863ef8bc9593ee",
+  "approved_channels": [
+    "youtube",
+    "tiktok",
+    "instagram"
+  ],
+  "authorization": "ORYNAX_APPROVE_LIVE",
+  "reviewed_at": "2026-11-18",
+  "review_scope": "FBI official historical source verified against narration; 10 sampled frames from actual final.mp4 inspected; manifest technical/audio readiness checked. This is a limited sample review, not a frame-by-frame watch or guarantee.",
+  "review_sources": [
+    "https://www.fbi.gov/history/cases-and-criminals/db-cooper-hijacking",
+    "https://www.fbi.gov/contact-us/field-offices/seattle/news/press-releases/update-on-investigation-of-1971-hijacking-by-d.b.-cooper"
+  ],
+  "approval_scope": "One initial controlled Buffer queue release only; global automation switch remains off."
+}
