@@ -8,7 +8,7 @@ class PostStatusTests(unittest.TestCase):
   resp=MagicMock()
   resp.__enter__.return_value=resp
   urlopen.return_value=resp
-  with patch("buffer_status.json.load",return_value={"data":{"post":{"post":{"id":"p123","status":"scheduled","channelId":"yt","dueAt":"2026-11-19T10:00:00Z"}}}}):
+  with patch("buffer_status.json.load",return_value={"data":{"post":{"id":"p123","status":"scheduled","channelId":"yt","dueAt":"2026-11-19T10:00:00Z","schedulingType":"automatic","externalLink":None}}}):
    self.assertEqual(post_status("p123","key")["status"],"scheduled")
  @patch("buffer_status.urllib.request.urlopen")
  def test_missing_post_fails(self,urlopen):
