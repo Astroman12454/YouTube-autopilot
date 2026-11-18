@@ -183,8 +183,40 @@ def analyze(snapshots,editorials=None,asof=None):
                 daily[day]["observed_views"]+=p["metrics"]["views"]
                 daily[day]["measured_posts"]+=1
         channel_progress[platform]=[{"date":day,**values} for day,values in sorted(daily.items())]
+    # Day-by-day REAL observation series (not publication-date cohorts).
+    # Missing metrics are left missing; never converted to zero.
+    dates=sorted({v["observed_at"][:10] for seq in series.values() for v in seq})
+    observed_progress={}
+    for platform in NETWORKS:
+        records=[]
+        for day in dates:
+            view_total=0;count=0;tracked=0
+            for (post_id,net,ep),seq in series.items():
+                if net!=platform:continue
+                available=[v for v in seq if v["observed_at"][:10]<=day]
+                if not available:continue
+                latest_day=max(available,key=lambda x:x["observed_at"])
+                tracked+=1
+                valid=[v for v in available if v.get("status")=="sent"
+                       and number(v["metrics"].get("views")) is not None]
+                if valid:
+                    last=max(valid,key=lambda x:x["observed_at"])
+                    view_total+=last["metrics"]["views"];count+=1
+            records.append({"date":day,"tracked_posts":tracked,"measured_posts":count,
+                            "total_observed_views":view_total if count else None})
+        observed_progress[platform]=records
+
+    comparisons=defaultdict(dict)
+    for item in latest:
+        comparisons[item["episode_id"]][item["platform"]]={
+            "status":item["status"],"views":item["metrics"].get("views"),
+            "likes":item["metrics"].get("reactions"),
+            "comments":item["metrics"].get("comments"),
+            "like_rate":item["rates"]["like_per_view"],
+            "comment_rate":item["rates"]["comment_per_view"]}
     return {"generated_at":asof,"method":"daily cumulative Buffer snapshots, no estimated missing data",
-            "posts":latest,"platforms":platform_reports,"topics":topic_reports,
+            "posts":latest,"platforms":platform_reports,"episode_comparison":dict(comparisons),
+            "observed_channel_growth":observed_progress,"topics":topic_reports,
             "hashtags":hashtag_reports,"channel_progress":channel_progress,
             "limitations":[
                 "Performance by hashtag/topic is correlation, not proof of causation.",
@@ -203,6 +235,14 @@ def render_html(report):
     for p,v in report["platforms"].items():
         t.append('<div class="card"><h2>'+safe(p.title())+'</h2><strong>'+safe(v["total_observed_views"])+' views</strong><p>'+safe(v["published_count"])+' posts; '+safe(v["measured_post_count"])+' measured</p><small>Median views: '+safe(v["median_views"])+'</small></div>')
     t.append('</div>')
+    t.append('<section><h2>Channel evolution · observed views</h2>')
+    for platform,days in report.get("observed_channel_growth",{}).items():
+        t.append('<h3>'+safe(platform.title())+'</h3>')
+        t.append('<table><tr><th>Snapshot date</th><th>Tracked posts</th><th>Posts with views data</th><th>Total observed views</th></tr>')
+        for d in days[-30:]:
+            t.append('<tr>'+''.join('<td>'+safe(d[k])+'</td>' for k in ("date","tracked_posts","measured_posts","total_observed_views"))+'</tr>')
+        t.append('</table>')
+    t.append('</section>')
     t.append('<section><h2>Every video · Every platform</h2><table><tr><th>Network</th><th>Case</th><th>Status</th><th>Views</th><th>Likes / reactions</th><th>Comments</th><th>Like rate</th><th>Comment rate</th></tr>')
     for p in report["posts"]:
         m=p["metrics"];rt=p["rates"]
