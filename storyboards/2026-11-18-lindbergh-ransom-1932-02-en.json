@@ -1,0 +1,618 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-18-lindbergh-ransom-1932-02-en",
+  "language": "en-US",
+  "target_duration_s": 45,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "lindbergh-kidnapping-1932",
+    "title": "The Ransom Bill That Solved a Famous Kidnapping",
+    "jurisdiction": "United States, New Jersey/New York",
+    "event_date": "1932-03-01",
+    "judicial_status": "convicted_final",
+    "judicial_status_source_ids": [
+      "fbi_lindbergh"
+    ],
+    "judicial_status_checked_at": "2026-11-18"
+  },
+  "persons": [
+    {
+      "person_id": "p_child",
+      "role": "victim",
+      "named_in_video": true,
+      "is_minor": true
+    },
+    {
+      "person_id": "p_hauptmann",
+      "role": "convicted",
+      "named_in_video": true,
+      "is_minor": false,
+      "conviction_source_ids": [
+        "fbi_lindbergh",
+        "fbi_gascan"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "fbi_lindbergh",
+      "type": "government",
+      "primary": true,
+      "publisher": "FBI, Lindbergh Kidnapping",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/lindbergh-kidnapping",
+      "accessed_at": "2026-11-18",
+      "independence_group": "fbi_lindbergh"
+    },
+    {
+      "source_id": "fbi_gascan",
+      "type": "government",
+      "primary": true,
+      "publisher": "FBI, Lindbergh Kidnapping Gas Can Artifact",
+      "url": "https://www.fbi.gov/history/artifacts/lindbergh-kidnapping-gas-can",
+      "accessed_at": "2026-11-18",
+      "independence_group": "fbi_gascan"
+    },
+    {
+      "source_id": "fbi_archive",
+      "type": "government",
+      "primary": true,
+      "publisher": "FBI Law Enforcement Bulletin, From the Archives, September 1962",
+      "url": "https://leb.fbi.gov/articles/additional-articles/from-the-archives-history-in-the-making-september-1962",
+      "accessed_at": "2026-11-18",
+      "independence_group": "fbi_archive"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c_abduction",
+      "text": "Charles Lindbergh Jr., aged 20 months, was abducted from the family's New Jersey home on March 1, 1932.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_lindbergh",
+        "fbi_archive"
+      ]
+    },
+    {
+      "claim_id": "c_note",
+      "text": "Investigators found a ransom note demanding $50,000 by the nursery window.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_lindbergh"
+      ]
+    },
+    {
+      "claim_id": "c_ladder",
+      "text": "Investigators found ladder sections outside the nursery window.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_lindbergh"
+      ]
+    },
+    {
+      "claim_id": "c_ransom_money",
+      "text": "Ransom money included traceable gold certificates.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_lindbergh",
+        "fbi_gascan"
+      ]
+    },
+    {
+      "claim_id": "c_gasstation",
+      "text": "In September 1934, a gas-station payment with ransom money helped lead investigators to Bruno Hauptmann.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_gascan"
+      ]
+    },
+    {
+      "claim_id": "c_conviction",
+      "text": "Bruno Richard Hauptmann was convicted of first-degree murder in February 1935.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_lindbergh",
+        "fbi_gascan"
+      ]
+    },
+    {
+      "claim_id": "c_execution",
+      "text": "Hauptmann was executed in April 1936 following failed appeals.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_gascan"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "hauptmann",
+      "person_id": "p_hauptmann",
+      "representation": "generic_figure",
+      "visual_description": "Generic adult figure, no authentic likeness or facial traits"
+    }
+  ],
+  "style": {
+    "look": "2D illustrated investigative documentary, hand-inked paper grain",
+    "render_style": "illustrated_2d",
+    "music": "tension_v2",
+    "violence_level": "none",
+    "global_negative": "photorealism, gore, recognizable faces, logos, watermarks, fake evidence"
+  },
+  "narration": {
+    "full_text": "A ransom note waited by a nursery window in New Jersey. The year was 1932, and Charles Lindbergh's young son was missing. The child had been taken from the family's home at night. Investigators found parts of a ladder near the nursery window. The ransom note demanded fifty thousand dollars for his return. Much of the investigation focused on tracing ransom payments. In 1934, a gas-station transaction produced a major lead. That lead helped investigators identify and arrest Bruno Hauptmann. A jury convicted Hauptmann of first-degree murder in 1935. His appeals failed, and the sentence was carried out in 1936.",
+    "voice": {
+      "style_prompt": "American English true-crime documentary. Calm, measured, empathetic, natural pauses, never sensational, do not read stage directions.",
+      "voice_name": "Charon"
+    },
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "A ransom note waited by a nursery window in New Jersey.",
+        "claim_ids": [
+          "c_note"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "The year was 1932, and Charles Lindbergh's young son was missing.",
+        "claim_ids": [
+          "c_abduction"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "The child had been taken from the family's home at night.",
+        "claim_ids": [
+          "c_abduction"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "Investigators found parts of a ladder near the nursery window.",
+        "claim_ids": [
+          "c_ladder"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "The ransom note demanded fifty thousand dollars for his return.",
+        "claim_ids": [
+          "c_note"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "Much of the investigation focused on tracing ransom payments.",
+        "claim_ids": [
+          "c_ransom_money"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "In 1934, a gas-station transaction produced a major lead.",
+        "claim_ids": [
+          "c_gasstation"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "That lead helped investigators identify and arrest Bruno Hauptmann.",
+        "claim_ids": [
+          "c_gasstation"
+        ]
+      },
+      {
+        "scene_id": "s09",
+        "text": "A jury convicted Hauptmann of first-degree murder in 1935.",
+        "claim_ids": [
+          "c_conviction"
+        ]
+      },
+      {
+        "scene_id": "s10",
+        "text": "His appeals failed, and the sentence was carried out in 1936.",
+        "claim_ids": [
+          "c_execution"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "nursery_exterior_1932",
+        "lighting": "moonlight"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Empty period room and note on sill, no child represented, non-literal set.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_note"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "nursery_exterior_1932",
+        "camera": "dolly_in",
+        "lighting": "moonlight",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "calendar",
+      "character_action": "Illustrative informational display",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Calendar card illustrating March 1932 with simple typographic entry.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_abduction"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "MARCH 1, 1932",
+        "date": {
+          "month": "MAR",
+          "day": "1",
+          "year": "1932"
+        }
+      }
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "nursery_exterior_1932",
+        "lighting": "moonlight"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Illustrative shadowed house exterior with dark windows, no perpetrator shown.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_abduction"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "nursery_exterior_1932",
+        "camera": "dolly_in",
+        "lighting": "moonlight",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "nursery_exterior_1932",
+        "lighting": "moonlight"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Stylized abandoned wooden ladder beside generic house wall, no person.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_ladder"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "nursery_exterior_1932",
+        "camera": "dolly_in",
+        "lighting": "moonlight",
+        "figures": [],
+        "props": [
+          "ladder"
+        ]
+      }
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Illustrative informational display",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Clearly illustrative note card, not facsimile of authentic letter.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_note"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "RANSOM NOTE",
+        "lines": [
+          "March 1932",
+          "A demand was delivered",
+          "Requested: $50,000",
+          "Original note not shown"
+        ]
+      }
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Illustrative informational display",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Abstract evidence board of marked banknote icons, no fabricated serial numbers.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_ransom_money"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "FOLLOWING THE MONEY",
+        "items": [
+          {
+            "type": "note",
+            "text": "Ransom paid"
+          },
+          {
+            "type": "document",
+            "text": "Traceable banknotes"
+          },
+          {
+            "type": "photo_placeholder",
+            "text": "1934 gas station lead"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "gas_station_1934",
+        "lighting": "daylight"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Generic 1930s station service desk with a simple banknote, no branded sign.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_gasstation"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "gas_station_1934",
+        "camera": "dolly_in",
+        "lighting": "daylight",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "investigation_office_1980",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Faceless male silhouette shown in abstract police office setting, not an arrest recreation.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_gasstation"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "investigation_office_1980",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "hauptmann",
+            "start": [
+              0.2,
+              0.2
+            ],
+            "action": "stand"
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s09",
+      "order": 9,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Illustrative informational display",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Illustrative verdict card, not a historical court document.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_conviction"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "1935 VERDICT",
+        "lines": [
+          "Bruno R. Hauptmann",
+          "First-degree murder",
+          "Convicted: February 1935",
+          "Appeals later rejected"
+        ]
+      }
+    },
+    {
+      "scene_id": "s10",
+      "order": 10,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "title_card",
+      "character_action": "Illustrative informational display",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Restrained closing card focused on timeline and judicial history.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_execution"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "text": "1936 / CASE CLOSED"
+      }
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.5,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "reconstruction_note": "Illustrated dramatization of documented events, not documentary footage; locations, props, and people may be symbolic.",
+    "sources_in_description": true
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": true
+  },
+  "provenance": {
+    "created_by": "chatgpt",
+    "created_at": "2026-11-18",
+    "script_model": "GPT-6",
+    "editorial_review": "sources cataloged, pre-render check required"
+  },
+  "timing": "audio_led"
+}

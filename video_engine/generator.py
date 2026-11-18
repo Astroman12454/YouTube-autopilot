@@ -313,7 +313,7 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         lines = group_lines(timed, (sb.get("subtitles") or {}).get("max_chars_per_line", 28))
         subs = write_ass(lines, out_dir / "subs.ass", 0.0, sb, o["width"], o["height"])
         manifest["subtitles"] = {"path": str(subs), "srt_path": str(subs.with_suffix(".srt")), "method": method,
-                                 "lines": len(lines)}
+                                 "lines": len(lines), "burned": bool(o.get("burn_subtitles", False))}
         extra = getattr(word_timings, "last_extra", None)
         if extra and (extra["leading_words"] > 3 or extra["trailing_words"] > 3):
             manifest["voice"]["extra_speech"] = extra
@@ -333,16 +333,17 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     if mcfg.get("enabled", True):
         try:
             from .music import write_track
-            mstyle = (sb.get("style") or {}).get("music") or mcfg.get("style", "tension_v2")
+            from .music import pick_mood
+            mstyle = pick_mood(sb) if mcfg.get("style", "auto") == "auto" else mcfg["style"]
             cuts = [scene_starts[sp.scene_id] for sp in passed]
             music_track = write_track(total_s, run_dir / "work" / "music.wav", style=mstyle, cuts=cuts,
                                       bpm=mcfg.get("bpm", 64))
-            manifest["music"] = {"source": "synth", "style": mstyle, "volume": mcfg.get("volume", 0.16)}
+            manifest["music"] = {"source": "synth", "style": mstyle, "volume": mcfg.get("volume", 0.3)}
         except Exception as err:  # noqa: BLE001 — la música nunca debe tumbar el render
             log.log("music_error", error=str(err)[:300])
     final = final_mix(video, narration, subs, out_dir / "final.mp4", 0.0,
-                      AMBIENT_VOLUME, o["loudness_lufs"], burn_subs=subs is not None, sfx=sfx_track,
-                      music=music_track, music_volume=mcfg.get("volume", 0.16))
+                      AMBIENT_VOLUME, o["loudness_lufs"], burn_subs=subs is not None and o.get("burn_subtitles", False), sfx=sfx_track,
+                      music=music_track, music_volume=mcfg.get("volume", 0.3))
     qa = check_final(final, cfg)
     manifest["video"] = {"path": str(final), "width": qa["width"], "height": qa["height"],
                          "duration_s": qa["duration_s"], "fps": o["fps"]}

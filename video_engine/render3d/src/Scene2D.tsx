@@ -619,8 +619,9 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
       <Grain seed={7} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 48%, rgba(0,0,0,.72) 100%)" }} />
       {props.label ? (
-        <div style={{ position: "absolute", top: 140, left: 0, right: 0, textAlign: "center", fontFamily: "DejaVu Sans, sans-serif",
-          fontSize: 34, letterSpacing: 6, color: "#f2e6c9", textTransform: "uppercase", textShadow: "0 2px 8px #000" }}>{props.label}</div>
+        <div style={{ position: "absolute", top: 140, left: 0, right: 0, textAlign: "center" }}>
+          <span style={{ fontFamily: "DejaVu Sans, sans-serif", fontSize: 30, letterSpacing: 6, color: "#f2e6c9", textTransform: "uppercase",
+            background: "rgba(10,9,8,.55)", padding: "8px 22px", borderRadius: 6 }}>{props.label}</span></div>
       ) : null}
       {props.lower_third ? (
         <div style={{ position: "absolute", top: 220, left: 80, fontFamily: "DejaVu Sans, sans-serif", fontSize: 36, color: "#fff",

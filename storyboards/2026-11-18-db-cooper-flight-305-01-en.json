@@ -1,0 +1,668 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
+  "language": "en-US",
+  "target_duration_s": 45,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "db-cooper-1971",
+    "title": "The $200,000 Hijacker Who Vanished",
+    "jurisdiction": "United States, Oregon/Washington",
+    "event_date": "1971-11-24",
+    "judicial_status": "unsolved",
+    "judicial_status_source_ids": [
+      "fbi_case"
+    ],
+    "judicial_status_checked_at": "2026-11-18"
+  },
+  "persons": [
+    {
+      "person_id": "p_cooper",
+      "role": "suspect",
+      "named_in_video": false,
+      "is_minor": false
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "fbi_case",
+      "type": "government",
+      "primary": true,
+      "publisher": "FBI, D.B. Cooper Hijacking",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/db-cooper-hijacking",
+      "accessed_at": "2026-11-18",
+      "independence_group": "fbi_case"
+    },
+    {
+      "source_id": "fbi_ticket",
+      "type": "government",
+      "primary": true,
+      "publisher": "FBI, D.B. Cooper Plane Ticket",
+      "url": "https://www.fbi.gov/history/artifacts/d-b-cooper-plane-ticket",
+      "accessed_at": "2026-11-18",
+      "independence_group": "fbi_ticket"
+    },
+    {
+      "source_id": "fbi_update",
+      "type": "government",
+      "primary": true,
+      "publisher": "FBI Seattle, Update on Investigation of 1971 Hijacking",
+      "url": "https://www.fbi.gov/contact-us/field-offices/seattle/news/press-releases/update-on-investigation-of-1971-hijacking-by-d.b.-cooper",
+      "accessed_at": "2026-11-18",
+      "independence_group": "fbi_update"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c_ticket",
+      "text": "On November 24, 1971, a man using the name Dan Cooper bought a ticket in Portland for a flight to Seattle.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case",
+        "fbi_ticket"
+      ]
+    },
+    {
+      "claim_id": "c_note",
+      "text": "Cooper gave a flight attendant a note claiming he had a bomb.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c_demand",
+      "text": "He demanded $200,000 in cash and four parachutes.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c_exchange",
+      "text": "In Seattle, 36 passengers were released and Cooper received ransom money and parachutes.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c_jump",
+      "text": "Cooper parachuted from the plane that night and disappeared.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_case",
+        "fbi_ticket"
+      ]
+    },
+    {
+      "claim_id": "c_money",
+      "text": "In 1980, a boy found $5,800 of the ransom money on a riverbank.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c_status",
+      "text": "The FBI shifted resources from the case in 2016 and his identity and fate remain unknown.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case",
+        "fbi_update"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "cooper",
+      "person_id": "p_cooper",
+      "representation": "silhouette",
+      "visual_description": "Adult male silhouette in suit, no facial identity"
+    },
+    {
+      "cast_id": "crew",
+      "person_id": null,
+      "representation": "generic_figure",
+      "visual_description": "Anonymous airline crew silhouette"
+    }
+  ],
+  "style": {
+    "look": "2D illustrated investigative documentary, hand-inked paper grain",
+    "render_style": "illustrated_2d",
+    "music": "tension_v2",
+    "violence_level": "none",
+    "global_negative": "photorealism, gore, recognizable faces, logos, watermarks, fake evidence"
+  },
+  "narration": {
+    "full_text": "A passenger bought a ticket under the name Dan Cooper in November 1971. His destination was Seattle, but this flight would become a mystery. He handed a flight attendant a note claiming he had a bomb. Cooper demanded two hundred thousand dollars and four parachutes. In Seattle, the passengers left while Cooper received his ransom. Then the plane took off again with several crew members still aboard. That night, Cooper parachuted away and was never seen again. Nine years later, a boy discovered part of the ransom cash. The recovered bills totaled five thousand eight hundred dollars. In 2016, the FBI redirected resources; Cooper's identity remains unknown.",
+    "voice": {
+      "style_prompt": "American English true-crime documentary. Calm, measured, empathetic, natural pauses, never sensational, do not read stage directions.",
+      "voice_name": "Charon"
+    },
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "A passenger bought a ticket under the name Dan Cooper in November 1971.",
+        "claim_ids": [
+          "c_ticket"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "His destination was Seattle, but this flight would become a mystery.",
+        "claim_ids": [
+          "c_ticket"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "He handed a flight attendant a note claiming he had a bomb.",
+        "claim_ids": [
+          "c_note"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "Cooper demanded two hundred thousand dollars and four parachutes.",
+        "claim_ids": [
+          "c_demand"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "In Seattle, the passengers left while Cooper received his ransom.",
+        "claim_ids": [
+          "c_exchange"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "Then the plane took off again with several crew members still aboard.",
+        "claim_ids": [
+          "c_exchange"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "That night, Cooper parachuted away and was never seen again.",
+        "claim_ids": [
+          "c_jump"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "Nine years later, a boy discovered part of the ransom cash.",
+        "claim_ids": [
+          "c_money"
+        ]
+      },
+      {
+        "scene_id": "s09",
+        "text": "The recovered bills totaled five thousand eight hundred dollars.",
+        "claim_ids": [
+          "c_money"
+        ]
+      },
+      {
+        "scene_id": "s10",
+        "text": "In 2016, the FBI redirected resources; Cooper's identity remains unknown.",
+        "claim_ids": [
+          "c_status"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Illustrative informational display",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Illustrative airline ticket graphic with printed route Portland to Seattle.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_ticket"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "FLIGHT 305 — TICKET",
+        "lines": [
+          "Portland, Oregon",
+          "Destination: Seattle",
+          "Date: November 24, 1971",
+          "Name used: Dan Cooper"
+        ]
+      }
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "ticket_counter_1971",
+        "lighting": "daylight"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Generic period airport ticket counter. No company logo or real face.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_ticket"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "ticket_counter_1971",
+        "camera": "dolly_in",
+        "lighting": "daylight",
+        "figures": [
+          {
+            "cast_id": "cooper",
+            "start": [
+              0.4,
+              0.2
+            ],
+            "action": "stand"
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "aircraft_cabin_1971",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Faceless passenger hands folded paper to silhouetted attendant, no readable text.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_note"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "aircraft_cabin_1971",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "crew",
+            "start": [
+              -0.5,
+              0.1
+            ],
+            "action": "stand"
+          },
+          {
+            "cast_id": "cooper",
+            "start": [
+              0.6,
+              0.3
+            ],
+            "action": "stand"
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Illustrative informational display",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Abstract board of ransom request and four parachute icons.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_demand"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "HIJACKER'S DEMANDS",
+        "items": [
+          {
+            "type": "note",
+            "text": "$200,000 in cash"
+          },
+          {
+            "type": "document",
+            "text": "Four parachutes"
+          },
+          {
+            "type": "photo_placeholder",
+            "text": "Flight 305"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "runway_dusk",
+        "lighting": "moonlight"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Stylized exterior of passenger airplane on runway at dusk, no brand.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_exchange"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "runway_dusk",
+        "camera": "dolly_in",
+        "lighting": "moonlight",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "aircraft_cabin_1971",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Faceless crew silhouettes and empty passenger rows in stylized cabin.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_exchange"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "aircraft_cabin_1971",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "crew",
+            "start": [
+              0,
+              -0.4
+            ],
+            "path": [
+              [
+                0,
+                -0.4
+              ],
+              [
+                0,
+                0.4
+              ]
+            ],
+            "action": "walk"
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "sky_night",
+        "lighting": "moonlight"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. A tiny parachute silhouette against cloudy evening sky, no violent depiction.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_jump"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "sky_night",
+        "camera": "dolly_in",
+        "lighting": "moonlight",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "riverbank_1980",
+        "lighting": "daylight"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Neatly stacked illustrated twenty-dollar bills on river sand, no fake serial numbers.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_money"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "riverbank_1980",
+        "camera": "dolly_in",
+        "lighting": "daylight",
+        "figures": [],
+        "props": [
+          "cash_stack"
+        ]
+      }
+    },
+    {
+      "scene_id": "s09",
+      "order": 9,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Illustrative informational display",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Evidence board with abstract bills and verified dollar amount.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_money"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "RANSOM MONEY FOUND",
+        "items": [
+          {
+            "type": "note",
+            "text": "1980 discovery"
+          },
+          {
+            "type": "document",
+            "text": "$5,800 recovered"
+          },
+          {
+            "type": "photo_placeholder",
+            "text": "Riverbank location"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "scene_id": "s10",
+      "order": 10,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "title_card",
+      "character_action": "Illustrative informational display",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Moody black title card with generic case folder; no victim imagery.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_status"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "text": "IDENTITY UNKNOWN"
+      }
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.5,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "reconstruction_note": "Illustrated dramatization of documented events, not documentary footage; locations, props, and people may be symbolic.",
+    "sources_in_description": true
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "chatgpt",
+    "created_at": "2026-11-18",
+    "script_model": "GPT-6",
+    "editorial_review": "sources cataloged, pre-render check required"
+  },
+  "timing": "audio_led"
+}
