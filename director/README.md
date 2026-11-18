@@ -26,7 +26,7 @@
 - Los archivos `storyboards/*pikachu*.json` son **pilotos históricos archivados lógicamente**, no material para nuevos episodios ni publicaciones.
 
 ## Protocolo editorial
-Ver `director/EDITORIAL_POLICY.md`. No producir historias de crímenes reales sin referencias suficientes. Los visuales 3D deben ser reconocibles como recreaciones, no manipular al espectador haciéndolos pasar por evidencia.
+Ver `director/EDITORIAL_POLICY.md` y `director/TRUE_CRIME_PROMPT.md` (formato híbrido: 3D + 1–2 planos de investigación 2D). No producir historias de crímenes reales sin referencias suficientes. Los visuales 3D deben ser reconocibles como recreaciones, no manipular al espectador haciéndolos pasar por evidencia.
 
 ## Contrato técnico
 - Intercambio: `storyboards/<episode_id>.json`.
