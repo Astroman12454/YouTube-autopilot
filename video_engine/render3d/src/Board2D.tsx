@@ -33,7 +33,7 @@ export const defaultBoardProps: Board2DProps = {
 };
 
 const HAND = "'DejaVu Sans', sans-serif";
-const POS = [ [120, 520], [560, 640], [160, 1050], [300, 1500], [300, 1450], [560, 900] ];
+const POS = [ [120, 470], [560, 600], [150, 860], [300, 1560], [560, 1180], [560, 860] ];
 
 const Item: React.FC<{ it: BoardItem; i: number; appear: number }> = ({ it, i, appear }) => {
   const [x, y] = POS[i % POS.length];
