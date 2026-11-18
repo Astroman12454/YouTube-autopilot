@@ -22,6 +22,16 @@ SOURCE_REGISTRY=[
   "url":"https://www.fbi.gov/history/cases-and-criminals/morris-worm","jurisdiction":"United States"},
  {"case_id":"unabomber-1996","title":"Unabomber Investigation",
   "url":"https://www.fbi.gov/history/cases-and-criminals/unabomber","jurisdiction":"United States"},
+ {"case_id":"al-capone-1931","title":"Al Capone Tax Evasion Conviction",
+  "url":"https://www.fbi.gov/history/cases-and-criminals/al-capone","jurisdiction":"Illinois, USA"},
+ {"case_id":"duquesne-spy-ring-1941","title":"The Duquesne Spy Ring",
+  "url":"https://www.fbi.gov/history/cases-and-criminals/duquesne-spy-ring","jurisdiction":"New York, USA"},
+ {"case_id":"sinatra-kidnapping-1963","title":"Frank Sinatra Jr. Kidnapping",
+  "url":"https://www.fbi.gov/history/cases-and-criminals/frank-sinatra-jr-kidnapping","jurisdiction":"California, USA"},
+ {"case_id":"melissa-virus-1999","title":"The Melissa Virus Cybercrime Case",
+  "url":"https://www.fbi.gov/history/cases-and-criminals/melissa-virus","jurisdiction":"New Jersey, USA"},
+ {"case_id":"rumrich-spy-case-1938","title":"The Rumrich Nazi Spy Case",
+  "url":"https://www.fbi.gov/history/cases-and-criminals/rumrich-nazi-spy-case","jurisdiction":"United States"},
  {"case_id":"black-dahlia-1947","title":"Black Dahlia",
   "url":"https://www.fbi.gov/history/cases-and-criminals/black-dahlia","jurisdiction":"California, USA"}
 ]
