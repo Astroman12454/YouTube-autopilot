@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - 'publisher/storyboard_candidates.py'
+      - 'publisher/research_scout.py'
+      - 'publisher/director_queue.py'
       - 'publisher/test_storyboard_candidates.py'
       - '.github/workflows/orynax-director.yml'
 permissions:
@@ -31,11 +33,10 @@ jobs:
           import os,subprocess
           from pathlib import Path
           from publisher.research_scout import SOURCE_REGISTRY
+          from publisher.director_queue import choose_case
           existing=subprocess.run(["git","ls-tree","-r","--name-only","origin/feature/director","storyboards/"],capture_output=True,text=True,check=True).stdout
-          chosen=None
-          for case in SOURCE_REGISTRY:
-              if case["case_id"] not in existing:
-                  chosen=case["case_id"];break
+          selected=choose_case(SOURCE_REGISTRY,existing)
+          chosen=selected['case_id'] if selected else None
           if chosen:
               with open(os.environ["GITHUB_ENV"],"a") as f:f.write("CASE_ID="+chosen+"\n")
               print("Selected official-source case",chosen)
