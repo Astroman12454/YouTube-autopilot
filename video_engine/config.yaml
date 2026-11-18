@@ -65,3 +65,7 @@ music:
   style: auto   # auto = según la tónica del caso (dread/pursuit/mystery); o fija uno
   volume: 0.3
   bpm: 64
+
+# Director visual: Gemini (texto, cupo gratuito) diseña cada lugar a partir del guion; si falla, escenarios base.
+visual_director:
+  enabled: true

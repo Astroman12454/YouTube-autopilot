@@ -71,3 +71,15 @@ cold_case | psycho | conspiracy.
 reconstrucciones seguidas repiten cámara, la revisión previa alterna el tamaño de plano (queda en `visual_fallbacks`).
 Cada plano entra con un golpe de zoom corto en vez de fundido a negro; el primero del vídeo, con destello y sacudida.
 **Portada**: `renders_out/<ep>/cover.jpg` (fotograma con el primer personaje + `case.title` en grande).
+
+## Director visual automático (v4, 19/11/2026)
+
+Antes de renderizar, `scene_director.direct` envía el guion a un modelo de texto de Gemini (cupo gratuito, una llamada
+por vídeo) y recibe, para cada escena `reconstruction_3d`, un lugar compuesto (`staging.setting: "generated"` +
+`staging.spec`): tipo de lugar, paredes/suelo/fondo, luz, clima y 7–11 piezas paramétricas, además de poses y cámara.
+`render3d/src/Composer.tsx` lo dibuja con el estilo del canal. El escenario que pida el guion queda como
+`staging.base_setting` y se usa si el director falla (sin clave, cupo agotado o respuesta no válida).
+El guion manda en qué personajes aparecen; el director solo coloca y da poses si faltan.
+
+Vista previa sin voz: Actions → Video Engine → Run workflow → `mode: preview` (+ ruta del storyboard, también de
+`feature/director`). Deja `previews/<ep>/sheet.png`, `directed.json` y `notes.json` en la rama `renders`.

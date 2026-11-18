@@ -38,6 +38,11 @@ on:
         description: "Usar voz de respaldo (robótica) si falla Gemini TTS"
         type: boolean
         default: true
+      mode:
+        description: "full = vídeo completo; preview = solo director visual + fotogramas (sin voz ni cupo de TTS)"
+        type: choice
+        options: [full, preview]
+        default: full
 
 concurrency:
   group: video-engine
@@ -124,14 +129,38 @@ jobs:
           git fetch --depth=1 origin renders:refs/remotes/origin/renders || true
           git fetch --depth=3 origin +refs/heads/feature/director:refs/remotes/origin/feature/director || true
           if [ -n "$MANUAL" ]; then
+            if [ ! -f "$MANUAL" ]; then
+              mkdir -p storyboards/_incoming
+              git show "origin/feature/director:$MANUAL" > "storyboards/_incoming/$(basename $MANUAL)"
+              MANUAL="storyboards/_incoming/$(basename $MANUAL)"
+            fi
             echo "storyboard=$MANUAL" >> "$GITHUB_OUTPUT"
             echo "episode_id=$(python -c "import json;print(json.load(open('$MANUAL'))['episode_id'])")" >> "$GITHUB_OUTPUT"
           else
             python -m video_engine.production_queue --language en
           fi
 
+      - name: Vista previa visual (sin voz)
+        if: inputs.mode == 'preview' && steps.pick.outputs.storyboard != ''
+        timeout-minutes: 30
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          STORYBOARD: ${{ steps.pick.outputs.storyboard }}
+          EP: ${{ steps.pick.outputs.episode_id }}
+        run: |
+          set -e
+          python -m video_engine.preview "$STORYBOARD" --out /tmp/preview/$EP
+          git config user.name "video-engine-bot"
+          git config user.email "video-engine-bot@users.noreply.github.com"
+          git fetch origin renders:renders || true
+          git worktree add /tmp/rw renders
+          mkdir -p /tmp/rw/previews/$EP
+          cp /tmp/preview/$EP/sheet.png /tmp/preview/$EP/directed.json /tmp/preview/$EP/notes.json /tmp/rw/previews/$EP/ 2>/dev/null || true
+          cd /tmp/rw && git add previews/$EP && git commit -qm "preview $EP" && git push -q origin renders
+          echo "Vista previa: https://github.com/${{ github.repository }}/blob/renders/previews/$EP/sheet.png" >> $GITHUB_STEP_SUMMARY
+
       - name: Generar vídeo
-        if: steps.pick.outputs.storyboard != ''
+        if: inputs.mode != 'preview' && steps.pick.outputs.storyboard != ''
         timeout-minutes: 45
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -150,7 +179,7 @@ jobs:
         run: cat runs/*/output/manifest.json 2>/dev/null || echo "sin manifest"
 
       - name: Publicar MP4 en la rama "renders"
-        if: always() && steps.pick.outputs.storyboard != ''
+        if: always() && inputs.mode != 'preview' && steps.pick.outputs.storyboard != ''
         run: |
           set -e
           EP="${{ steps.pick.outputs.episode_id }}"
@@ -175,7 +204,7 @@ jobs:
           git push origin renders
 
       - name: Avisar del resultado (Issue #1)
-        if: always() && steps.pick.outputs.storyboard != ''
+        if: always() && inputs.mode != 'preview' && steps.pick.outputs.storyboard != ''
         env:
           GH_TOKEN: ${{ github.token }}
           EP: ${{ steps.pick.outputs.episode_id }}
