@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths:
       - 'publisher/batch_drafts.py'
+      - 'publisher/auto_editorial.py'
+      - 'publisher/test_auto_editorial.py'
       - 'publisher/test_batch_drafts.py'
       - '.github/workflows/orynax-auto-drafts.yml'
 permissions:
@@ -19,10 +21,14 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Install schema validator
+        run: python3 -m pip install --disable-pip-version-check 'jsonschema>=4.20,<5'
       - name: Unit tests (no publish)
         run: python3 -m unittest discover -s publisher -p 'test_*.py' -v
-      - name: Fetch render manifest trees
-        run: git fetch --depth=1 origin renders
+      - name: Fetch render manifest trees and director storyboards
+        run: |
+          git fetch --depth=1 origin renders
+          git fetch --depth=1 origin +refs/heads/feature/director:refs/remotes/origin/feature/director
       - name: Generate safe ready-render publishing drafts
         run: python3 publisher/batch_drafts.py --editorials publisher/editorials --output-dir /tmp/orynax-batch
       - uses: actions/upload-artifact@v4
