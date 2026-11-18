@@ -2,10 +2,10 @@
   "schema_version": "1.0.0",
   "episode_id": "2026-11-18-jarabo-tintoreria-01",
   "status": "succeeded",
-  "ready_for_publish": false,
+  "ready_for_publish": true,
   "warnings": [
-    "voz acelerada x1.09 para que quepa en el montaje",
-    "voz de respaldo (['espeak-ng']): no apta para publicar"
+    "voz acelerada x1.02 para que quepa en el montaje",
+    "segmento 2: retrasado 0.22s para no solaparse con el anterior"
   ],
   "scenes": [
     {
@@ -99,55 +99,55 @@
   "voice": {
     "mode": "segments",
     "engines": [
-      "espeak-ng"
+      "gemini-3.8-flash-tts"
     ],
     "placements": [
       {
         "scene_id": "s01",
         "start_s": 0.25,
-        "duration_s": 6.91,
-        "end_s": 7.16,
-        "engine": "espeak-ng"
+        "duration_s": 8.07,
+        "end_s": 8.32,
+        "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s02",
-        "start_s": 8.25,
-        "duration_s": 5.63,
-        "end_s": 13.88,
-        "engine": "espeak-ng"
+        "start_s": 8.468,
+        "duration_s": 6.06,
+        "end_s": 14.52,
+        "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s03",
         "start_s": 16.25,
-        "duration_s": 5.9,
-        "end_s": 22.15,
-        "engine": "espeak-ng"
+        "duration_s": 5.37,
+        "end_s": 21.62,
+        "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s04",
         "start_s": 24.25,
-        "duration_s": 5.69,
-        "end_s": 29.94,
-        "engine": "espeak-ng"
+        "duration_s": 6.33,
+        "end_s": 30.58,
+        "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s05",
         "start_s": 32.25,
-        "duration_s": 5.56,
-        "end_s": 37.81,
-        "engine": "espeak-ng"
+        "duration_s": 6.07,
+        "end_s": 38.32,
+        "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s06",
         "start_s": 40.25,
         "duration_s": 7.39,
         "end_s": 47.64,
-        "engine": "espeak-ng"
+        "engine": "gemini-3.8-flash-tts"
       }
     ],
     "video_s": 48,
     "overflow": false,
-    "tempo": 1.09,
+    "tempo": 1.02,
     "speech_end_s": 47.64,
     "silent_tail_s": 0.36
   },
@@ -155,7 +155,7 @@
     "path": "runs/2026-11-18-jarabo-tintoreria-01/output/subs.ass",
     "srt_path": "runs/2026-11-18-jarabo-tintoreria-01/output/subs.srt",
     "method": "whisper",
-    "lines": 27
+    "lines": 26
   },
   "video": {
     "path": "runs/2026-11-18-jarabo-tintoreria-01/output/final.mp4",
