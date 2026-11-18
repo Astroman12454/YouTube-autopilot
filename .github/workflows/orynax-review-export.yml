@@ -1,0 +1,38 @@
+name: ORYNAX - Export Private Review Sheet For Editorial QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/orynax-review-export.yml'
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --disable-pip-version-check 'Pillow==11.3.0'
+      - name: Read private review image and encode compact JPEG for inspection
+        run: |
+          git fetch --depth=1 origin renders
+          git show origin/renders:review_out/2026-11-18-db-cooper-flight-305-01-en/contact_sheet.png > /tmp/orynax-review.png
+          python3 - <<'PY'
+          import base64
+          from PIL import Image
+          im=Image.open("/tmp/orynax-review.png").convert("RGB")
+          im.save("/tmp/orynax-review.jpg",quality=55,optimize=True)
+          data=base64.b64encode(open("/tmp/orynax-review.jpg","rb").read()).decode("ascii")
+          open("/tmp/orynax-review.b64","w").write(data)
+          print("Contact sheet JPEG size",len(data)*3//4)
+          PY
+      - name: Store in private renders branch for independent editor
+        run: |
+          git config user.name "orynax-review-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -B renders origin/renders
+          cp /tmp/orynax-review.b64 review_out/2026-11-18-db-cooper-flight-305-01-en/contact_sheet.b64
+          git add review_out/2026-11-18-db-cooper-flight-305-01-en/contact_sheet.b64
+          git commit -m "review: compact private contact sheet reference [skip ci]" || true
+          git push origin renders
