@@ -1,0 +1,196 @@
+name: Video Engine
+
+# Motor audiovisual (video_engine/). Independiente de main.yml.
+# Se lanza a mano desde la app de GitHub: Actions → Video Engine → Run workflow.
+
+on:
+  # Producción diaria automática (solo se activa cuando este workflow está en la rama por defecto, main).
+  # 09:40 UTC = 10:40 en Madrid: después del reinicio diario de la cuota gratuita de voz de Gemini.
+  schedule:
+    - cron: "40 9 * * *"
+  # Prueba automática en cada cambio del motor en su rama
+  push:
+    branches: [feature/video-engine]
+    paths: ["video_engine/**", "storyboards/**", ".github/workflows/video-engine.yml"]
+  workflow_dispatch:
+    inputs:
+      storyboard:
+        description: "Ruta del storyboard JSON (vacío = siguiente de la cola)"
+        default: ""
+        required: false
+      provider:
+        description: "Generador de vídeo (mock = gratis, clips de prueba)"
+        type: choice
+        options: [render3d, mock, veo-3.1-lite]
+        default: render3d
+      max_budget:
+        description: "Tope de gasto en USD para esta ejecución"
+        default: "0"
+        required: true
+      confirm_paid:
+        description: "Escribe SI para permitir gasto con un proveedor de pago"
+        default: "NO"
+        required: true
+      allow_voice_fallback:
+        description: "Usar voz de respaldo (robótica) si falla Gemini TTS"
+        type: boolean
+        default: true
+
+concurrency:
+  group: video-engine
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # para publicar el MP4 en la rama "renders"
+  issues: write     # para avisar del resultado en el Issue #1
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Comprobar autorización de gasto
+        env:
+          PROVIDER: ${{ inputs.provider || 'render3d' }}
+          CONFIRM: ${{ inputs.confirm_paid || 'NO' }}
+        run: |
+          if [ "$PROVIDER" != "mock" ] && [ "$PROVIDER" != "render3d" ] && [ "$CONFIRM" != "SI" ]; then
+            echo "::error::Proveedor de pago sin confirmación. Escribe SI en confirm_paid."
+            exit 1
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: video_engine/requirements.txt
+
+      - name: Instalar FFmpeg y utilidades
+        run: |
+          # Evita la reconstrucción lenta de man-db durante apt
+          echo "set man-db/auto-update false" | sudo debconf-communicate >/dev/null 2>&1 || true
+          sudo rm -f /var/lib/man-db/auto-update
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends ffmpeg espeak-ng fonts-dejavu-core
+
+      - name: Instalar dependencias
+        run: pip install -r video_engine/requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: video_engine/render3d/package-lock.json
+
+      - name: Instalar motor 3D (Three.js + Remotion)
+        working-directory: video_engine/render3d
+        run: |
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+
+      - name: Caché del modelo de subtítulos
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+
+      - name: Pruebas rápidas
+        run: python -m pytest -c video_engine/pytest.ini video_engine/tests -q -m "not slow"
+
+      - name: Modelos disponibles para la clave (diagnóstico)
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m video_engine.diagnose
+
+      - name: Elegir episodio (cola automática)
+        id: pick
+        env:
+          MANUAL: ${{ inputs.storyboard }}
+        run: |
+          git fetch --depth=1 origin renders:refs/remotes/origin/renders || true
+          git fetch --depth=3 origin +refs/heads/feature/director:refs/remotes/origin/feature/director || true
+          if [ -n "$MANUAL" ]; then
+            echo "storyboard=$MANUAL" >> "$GITHUB_OUTPUT"
+            echo "episode_id=$(python -c "import json;print(json.load(open('$MANUAL'))['episode_id'])")" >> "$GITHUB_OUTPUT"
+          else
+            python -m video_engine.production_queue --language en
+          fi
+
+      - name: Generar vídeo
+        if: steps.pick.outputs.storyboard != ''
+        timeout-minutes: 45
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          STORYBOARD: ${{ steps.pick.outputs.storyboard }}
+          PROVIDER: ${{ inputs.provider || 'render3d' }}
+          MAX_BUDGET: ${{ inputs.max_budget || '0' }}
+          VOICE_FALLBACK: ${{ github.event_name == 'push' || inputs.allow_voice_fallback }}
+        run: |
+          ARGS="$STORYBOARD --provider $PROVIDER --runs-dir runs"
+          if [ "$PROVIDER" != "mock" ] && [ "$PROVIDER" != "render3d" ]; then ARGS="$ARGS --max-budget $MAX_BUDGET"; fi
+          if [ "$VOICE_FALLBACK" = "true" ]; then ARGS="$ARGS --allow-voice-fallback"; fi
+          python -m video_engine.generator $ARGS
+
+      - name: Mostrar manifest
+        if: always() && steps.pick.outputs.storyboard != ''
+        run: cat runs/*/output/manifest.json 2>/dev/null || echo "sin manifest"
+
+      - name: Publicar MP4 en la rama "renders"
+        if: always() && steps.pick.outputs.storyboard != ''
+        run: |
+          set -e
+          EP="${{ steps.pick.outputs.episode_id }}"
+          PREV=$(git show origin/renders:renders_out/$EP/attempts.txt 2>/dev/null || echo 0)
+          mkdir -p /tmp/pub/$EP
+          cp runs/$EP/output/final.mp4 runs/$EP/output/manifest.json runs/$EP/output/subs.srt /tmp/pub/$EP/ 2>/dev/null || true
+          git config user.name "video-engine-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin renders --depth=1 || true
+          if git rev-parse --verify origin/renders >/dev/null 2>&1; then
+            git checkout -B renders origin/renders
+          else
+            git checkout --orphan renders
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          rm -rf "renders_out/$EP"; mkdir -p renders_out
+          cp -r /tmp/pub/$EP renders_out/
+          # los push de desarrollo no consumen intentos de la cola
+          if [ "${{ github.event_name }}" = "push" ]; then echo "$PREV" > renders_out/$EP/attempts.txt; else echo $((PREV + 1)) > renders_out/$EP/attempts.txt; fi
+          git add renders_out/$EP
+          git commit -m "render $EP (run ${{ github.run_number }})" || echo "sin cambios"
+          git push origin renders
+
+      - name: Avisar del resultado (Issue #1)
+        if: always() && steps.pick.outputs.storyboard != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EP: ${{ steps.pick.outputs.episode_id }}
+        run: |
+          M="runs/$EP/output/manifest.json"
+          if [ -f "$M" ]; then
+            SUMMARY=$(python -c "
+          import json; m=json.load(open('$M'))
+          w='; '.join(m.get('warnings', [])[:4]) or 'ninguno'
+          v=m.get('video') or {}
+          print(f\"estado **{m['status']}**, listo para publicar: **{m['ready_for_publish']}**, {v.get('duration_s','?')} s. Avisos: {w}\")")
+          else
+            SUMMARY="sin manifest (la ejecución falló antes de terminar)"
+          fi
+          BODY="**video-engine** (run ${{ github.run_number }}): episodio \`$EP\` — $SUMMARY
+          MP4: https://github.com/${{ github.repository }}/blob/renders/renders_out/$EP/final.mp4"
+          gh api repos/${{ github.repository }}/issues/1/comments -f body="$BODY" >/dev/null || echo "no se pudo comentar"
+
+      - name: Guardar resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-engine-${{ github.run_number }}
+          path: |
+            runs/*/output/
+            runs/*/run.log.jsonl
+            runs/*/state.json
+          retention-days: 14
+          if-no-files-found: warn

@@ -1,0 +1,116 @@
+"""Montaje con FFmpeg: normaliza clips, concatena, mezcla audio y quema subtítulos."""
+from __future__ import annotations
+
+import subprocess
+from pathlib import Path
+
+
+def _run(cmd: list[str], timeout: int = 900) -> None:
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    if proc.returncode != 0:
+        raise RuntimeError(f"FFmpeg falló: {proc.stderr[-800:]}")
+
+
+def has_audio(path: Path) -> bool:
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=index",
+                          "-of", "csv=p=0", str(path)], capture_output=True, text=True).stdout.strip()
+    return bool(out)
+
+
+def normalize_clip(src: Path, dest: Path, duration: float, w: int, h: int, fps: int) -> Path:
+    """Escala y recorta a w×h, fija fps, recorta a la duración y garantiza pista de audio estéreo 48 kHz."""
+    vf = f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},fps={fps},setsar=1,format=yuv420p"
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(src)]
+    if has_audio(src):
+        amap = ["-map", "0:v:0", "-map", "0:a:0"]
+    else:
+        cmd += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
+        amap = ["-map", "0:v:0", "-map", "1:a:0"]
+    cmd += [*amap, "-t", f"{duration:.3f}", "-vf", vf, "-af", "aresample=48000,aformat=channel_layouts=stereo",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", str(dest)]
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    _run(cmd)
+    return dest
+
+
+def concat(clips: list[Path], dest: Path) -> Path:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    listing = dest.with_suffix(".txt")
+    listing.write_text("".join(f"file '{c.resolve()}'\n" for c in clips), encoding="utf-8")
+    _run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(dest)])
+    return dest
+
+
+def media_duration(path: Path) -> float:
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                         capture_output=True, text=True, check=True).stdout.strip()
+    return float(out)
+
+
+# Tratamiento de voz: corta graves, compresión suave, algo de presencia y calidez (estilo locución documental)
+VOICE_CHAIN = ("highpass=f=75,lowpass=f=12000,"
+               "equalizer=f=180:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1.2:g=2.5,"
+               "acompressor=threshold=-20dB:ratio=3:attack=8:release=180:makeup=2")
+
+
+def bed_filter(vdur: float, idx: int) -> str:
+    """Fondo sonoro sintetizado (sin licencias): tono de sala + dron grave con leve trémolo."""
+    return (f"anoisesrc=color=brown:amplitude=0.035:duration={vdur:.3f}:sample_rate=48000,lowpass=f=900[room{idx}];"
+            f"sine=frequency=55:duration={vdur:.3f}:sample_rate=48000,volume=0.05[d1_{idx}];"
+            f"sine=frequency=82.41:duration={vdur:.3f}:sample_rate=48000,volume=0.03[d2_{idx}];"
+            f"[d1_{idx}][d2_{idx}]amix=inputs=2:normalize=0,tremolo=f=0.15:d=0.5[drone{idx}];"
+            f"[room{idx}][drone{idx}]amix=inputs=2:normalize=0,aformat=channel_layouts=stereo,"
+            f"afade=t=in:d=1.5,afade=t=out:st={max(vdur - 2, 0):.3f}:d=2[bed{idx}]")
+
+
+def final_mix(video: Path, narration: Path, subs_ass: Path | None, dest: Path, narration_offset: float,
+              ambient_volume: float, lufs: float, burn_subs: bool, bed: bool = True, sfx: Path | None = None,
+              music: Path | None = None, music_volume: float = 0.14) -> Path:
+    """Ambiente (+ fondo) + música + efectos + narración tratada, con ducking bajo la voz y normalizado a `lufs`."""
+    delay_ms = int(narration_offset * 1000)
+    vdur = media_duration(video)
+    amb_src = "[0:a]"
+    pre = ""
+    if bed:
+        pre = bed_filter(vdur, 0) + ";"
+        amb_src = "[0:a][bed0]amix=inputs=2:duration=first:normalize=0,"
+    inputs = [video, narration]
+    fx_idx = mus_idx = None
+    if sfx:
+        fx_idx = len(inputs); inputs.append(sfx)
+    if music:
+        mus_idx = len(inputs); inputs.append(music)
+    pad = f"apad=whole_dur={vdur:.3f},atrim=0:{vdur:.3f}"
+    nsplit = 3 if music else 2
+    afilter = (
+        pre +
+        f"[1:a]aresample=48000,aformat=channel_layouts=stereo,{VOICE_CHAIN},adelay={delay_ms}|{delay_ms},{pad}[nar];"
+        f"[nar]asplit={nsplit}" + "".join(f"[nar{i}]" for i in range(1, nsplit + 1)) + ";"
+        f"{amb_src}volume={ambient_volume}[amb];"
+        f"[amb][nar1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[ducked];"
+    )
+    mix = ["[ducked]", "[nar2]"]
+    if fx_idx is not None:
+        afilter += f"[{fx_idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.6,{pad}[fx];"
+        mix.append("[fx]")
+    if mus_idx is not None:
+        # música: graves y agudos intactos, hueco en la banda de la voz y ducking suave (sigue presente entre frases)
+        afilter += (f"[{mus_idx}:a]aresample=48000,aformat=channel_layouts=stereo,"
+                    f"equalizer=f=1200:t=q:w=1.4:g=-6,volume={music_volume},{pad}[mus0];"
+                    f"[mus0][nar3]sidechaincompress=threshold=0.02:ratio=5:attack=40:release=700[mus];")
+        mix.append("[mus]")
+    afilter += (f"{''.join(mix)}amix=inputs={len(mix)}:duration=first:normalize=0,"
+                f"loudnorm=I={lufs}:TP=-1.5:LRA=11[aout]")
+    cmd = ["ffmpeg", "-y", "-loglevel", "error"]
+    for i in inputs:
+        cmd += ["-i", str(i)]
+    cmd += ["-filter_complex", afilter, "-map", "0:v", "-map", "[aout]"]
+    if burn_subs and subs_ass:
+        path = str(subs_ass.resolve()).replace("\\", "/").replace(":", "\\:")
+        cmd += ["-vf", f"ass='{path}'", "-c:v", "libx264", "-preset", "medium", "-crf", "19"]
+    else:
+        cmd += ["-c:v", "copy"]
+    cmd += ["-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{vdur:.3f}", str(dest)]
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    _run(cmd)
+    return dest

@@ -1,0 +1,304 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026-11-18-pikachu-bosque-01",
+  "language": "es-ES",
+  "target_duration_s": 45,
+  "aspect_ratio": "9:16",
+  "character": {
+    "id": "pikachu",
+    "display_name": "Pikachu",
+    "visual_description": "Small hare-sized quadrupedal mammal with dense short golden-yellow fur, two long pointed ears with black tips, symmetrical circular red cheek pouches, glossy dark brown eyes, two dark brown lower-back stripes, and a rigid flattened lightning-bolt zigzag tail with a brown base. Naturalistic skeletal proportions and animal locomotion, unmistakably the same individual in every shot.",
+    "design_lock": [
+      "short golden-yellow fur",
+      "two black-tipped pointed ears",
+      "two circular red cheek pouches",
+      "two brown lower-back stripes",
+      "flat lightning-bolt zigzag tail with brown base",
+      "four-legged anatomically plausible gait"
+    ],
+    "avoid": [
+      "cartoon",
+      "anime",
+      "plastic CGI",
+      "clothes",
+      "humanoid body",
+      "extra limbs",
+      "text",
+      "logos"
+    ],
+    "reference_images": []
+  },
+  "style": {
+    "look": "Photorealistic cinematic wildlife documentary, 9:16 vertical, natural macro textures, subtle depth of field, physically plausible animal movement",
+    "color_grade": "Warm amber sunlight, cool green forest shadows, consistent golden-hour white balance",
+    "global_negative": "cartoon, anime, game footage, text, logos, watermark, human hands, duplicate creature, anatomy morphing, flickering fur"
+  },
+  "narration": {
+    "full_text": "Antes de verlo, el bosque ya anuncia su presencia: el aire cruje de electricidad. Entre los helechos aparece un pequeño mamífero dorado. Avanza en silencio, atento a cada sonido. Sus mejillas rojizas acumulan una carga capaz de ahuyentar a un depredador. De pronto, una rama se mueve detrás de él. Se inmoviliza. Sus orejas giran hacia el peligro. Una chispa ilumina el musgo. El intruso retrocede. El pequeño animal escapa entre las raíces. Aquí, sobrevivir depende de una descarga en el momento justo.",
+    "voice": {
+      "style_prompt": "Narrador de documental de naturaleza en español de España, voz grave, natural, ritmo ágil pero preciso; dramatismo contenido",
+      "voice_name": null
+    },
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "Antes de verlo, el bosque ya anuncia su presencia: el aire cruje de electricidad."
+      },
+      {
+        "scene_id": "s02",
+        "text": "Entre los helechos aparece un pequeño mamífero dorado. Avanza en silencio, atento a cada sonido."
+      },
+      {
+        "scene_id": "s03",
+        "text": "Sus mejillas rojizas acumulan una carga capaz de ahuyentar a un depredador."
+      },
+      {
+        "scene_id": "s04",
+        "text": "De pronto, una rama se mueve detrás de él. Se inmoviliza. Sus orejas giran hacia el peligro."
+      },
+      {
+        "scene_id": "s05",
+        "text": "Una chispa ilumina el musgo. El intruso retrocede."
+      },
+      {
+        "scene_id": "s06",
+        "text": "El pequeño animal escapa entre las raíces. Aquí, sobrevivir depende de una descarga en el momento justo."
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "beat": "hook",
+      "duration_s": 8,
+      "required": true,
+      "character_action": "No creature is visible. Blue-white static sparks briefly dance across a wet fern while droplets tremble.",
+      "camera": {
+        "shot": "extreme close-up",
+        "movement": "slow lateral slide",
+        "lens_mm": 100
+      },
+      "environment": {
+        "location": "wet moss and fern leaves in a temperate forest",
+        "time_of_day": "golden hour",
+        "weather": "still humid air",
+        "lighting": "warm backlight with cool forest shadows"
+      },
+      "ambient_sound": "subtle electric crackle and birds in the distance",
+      "visual_prompt": "Photorealistic wildlife documentary, vertical frame, extreme macro of one dew-covered fern in a lush temperate forest. Brief blue-white static sparks run along the edge of a leaf; droplets visibly quiver. Slow motivated lateral camera slide. Warm backlight, rich moss texture, shallow depth of field, no creature, no text, no logos.",
+      "first_frame": {
+        "mode": "none",
+        "uri": null
+      },
+      "last_frame": {
+        "mode": "none",
+        "uri": null
+      },
+      "continuity": {
+        "from_previous_last_frame": false
+      },
+      "on_screen_text": null
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "beat": "reveal",
+      "duration_s": 8,
+      "required": true,
+      "character_action": "The same small golden-yellow quadruped steps cautiously from the ferns toward camera-left and stops to sniff.",
+      "camera": {
+        "shot": "low-angle medium shot",
+        "movement": "gentle tracking left",
+        "lens_mm": 50
+      },
+      "environment": {
+        "location": "fern-covered forest floor",
+        "time_of_day": "golden hour",
+        "weather": "humid still air",
+        "lighting": "soft amber sun rays from camera-right"
+      },
+      "ambient_sound": "soft paw steps and leaf rustle",
+      "visual_prompt": "Photorealistic wildlife documentary, vertical frame, low-angle medium shot at forest-floor height. The exact same small hare-sized golden-yellow furry quadruped with long black-tipped ears, round red cheek pouches, brown back stripes and a flattened lightning-shaped tail walks slowly toward screen-left from ferns, pauses and sniffs. Track gently left with the animal; warm amber light from screen-right, crisp fur texture, no extra limbs, no text or logos.",
+      "first_frame": {
+        "mode": "generate_from_reference",
+        "uri": null
+      },
+      "last_frame": {
+        "mode": "none",
+        "uri": null
+      },
+      "continuity": {
+        "from_previous_last_frame": false
+      },
+      "on_screen_text": null
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "beat": "biological_discovery",
+      "duration_s": 8,
+      "required": true,
+      "character_action": "The creature pauses on a mossy root; one ear twitches and tiny controlled sparks pulse at both red cheek pouches.",
+      "camera": {
+        "shot": "tight profile close-up",
+        "movement": "slow push-in",
+        "lens_mm": 85
+      },
+      "environment": {
+        "location": "moss-covered tree root",
+        "time_of_day": "golden hour",
+        "weather": "calm",
+        "lighting": "consistent amber side light"
+      },
+      "ambient_sound": "faint electric hum and wind through leaves",
+      "visual_prompt": "Photorealistic wildlife documentary, vertical frame, tight side-profile close-up of the identical golden-yellow small mammal resting on a mossy tree root. Both circular red cheek pouches emit tiny, intermittent electric sparks; a black-tipped ear twitches once. Slow deliberate push-in toward the cheek without changing camera side. Natural 85mm telephoto bokeh, warm side light, unchanged anatomy, no captions or logos.",
+      "first_frame": {
+        "mode": "generate_from_reference",
+        "uri": null
+      },
+      "last_frame": {
+        "mode": "none",
+        "uri": null
+      },
+      "continuity": {
+        "from_previous_last_frame": false
+      },
+      "on_screen_text": null
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "beat": "threat",
+      "duration_s": 8,
+      "required": true,
+      "character_action": "The creature stops completely as an off-screen twig snaps, then turns only its ears toward the noise.",
+      "camera": {
+        "shot": "rear three-quarter medium shot",
+        "movement": "locked-off with subtle natural foliage motion",
+        "lens_mm": 50
+      },
+      "environment": {
+        "location": "dense ferns near a fallen log",
+        "time_of_day": "golden hour",
+        "weather": "calm",
+        "lighting": "consistent dappled forest light"
+      },
+      "ambient_sound": "a twig snaps off-screen; forest birds abruptly quieten",
+      "visual_prompt": "Photorealistic wildlife documentary, vertical frame, rear three-quarter medium shot of the same golden-yellow black-tipped-ear mammal standing near a moss-covered fallen log. It freezes as one fern shakes behind it; only the ears pivot toward the unseen disturbance. Static observational wildlife camera, moving foreground leaves and natural shallow depth of field, consistent amber forest lighting, no visible predator, no text.",
+      "first_frame": {
+        "mode": "generate_from_reference",
+        "uri": null
+      },
+      "last_frame": {
+        "mode": "none",
+        "uri": null
+      },
+      "continuity": {
+        "from_previous_last_frame": false
+      },
+      "on_screen_text": null
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "beat": "defensive_flash",
+      "duration_s": 8,
+      "required": true,
+      "character_action": "A short defensive electric arc flashes from the creature toward an empty patch of leaf litter; nearby leaves recoil from the discharge.",
+      "camera": {
+        "shot": "side-on wide shot",
+        "movement": "brief restrained pan following the arc",
+        "lens_mm": 35
+      },
+      "environment": {
+        "location": "small forest clearing beside the fallen log",
+        "time_of_day": "golden hour",
+        "weather": "calm",
+        "lighting": "unchanged golden-hour ambience with a brief localized electric flash"
+      },
+      "ambient_sound": "single sharp electrical snap and rustling leaves",
+      "visual_prompt": "Photorealistic wildlife documentary, vertical frame, side-on wide shot of the same small golden-yellow quadruped on damp leaf litter in a forest clearing. One short blue-white electrical arc jumps from its red cheek area into an empty patch of wet leaves; nearby leaves flutter slightly. Brief restrained camera pan reveals the arc. Ambient golden-hour lighting stays stable except a momentary local flash. No predator, no complex interactions, no text or logos.",
+      "first_frame": {
+        "mode": "generate_from_reference",
+        "uri": null
+      },
+      "last_frame": {
+        "mode": "none",
+        "uri": null
+      },
+      "continuity": {
+        "from_previous_last_frame": false
+      },
+      "on_screen_text": null
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "beat": "escape_and_resolution",
+      "duration_s": 8,
+      "required": true,
+      "character_action": "The creature trots away along one clear path between roots and disappears behind a large fern.",
+      "camera": {
+        "shot": "ground-level wide tracking shot",
+        "movement": "smooth tracking right-to-left",
+        "lens_mm": 35
+      },
+      "environment": {
+        "location": "root-lined forest path with tall ferns",
+        "time_of_day": "golden hour",
+        "weather": "calm",
+        "lighting": "soft amber backlight"
+      },
+      "ambient_sound": "rapid paw steps, rustling leaves, woodland ambience returns",
+      "visual_prompt": "Photorealistic cinematic wildlife documentary, vertical frame, ground-level wide view of the same golden-yellow furry quadruped with black-tipped ears, red cheeks and lightning-bolt tail trotting smoothly from screen-right to screen-left along a clear path between tree roots, disappearing behind a foreground fern. Smooth lateral tracking, natural animal gait, stable warm late-afternoon lighting, forest ambience, no text or logos.",
+      "first_frame": {
+        "mode": "generate_from_reference",
+        "uri": null
+      },
+      "last_frame": {
+        "mode": "none",
+        "uri": null
+      },
+      "continuity": {
+        "from_previous_last_frame": false
+      },
+      "on_screen_text": null
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": true,
+    "ambient_library_tags": [
+      "forest",
+      "birds",
+      "electricity"
+    ],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 4,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "veo-3.1-lite"
+    ],
+    "resolution": "720p"
+  },
+  "provenance": {
+    "created_by": "chatgpt",
+    "created_at": "2026-11-18T12:20:00Z",
+    "script_model": "editorial-manual-draft"
+  }
+}

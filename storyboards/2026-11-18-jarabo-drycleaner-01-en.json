@@ -1,0 +1,605 @@
+{
+  "schema_version": "1.2.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-18-jarabo-drycleaner-01-en",
+  "language": "en-US",
+  "target_duration_s": 45,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "jarabo-madrid-1958",
+    "title": "The Jarabo case (Madrid, 1958)",
+    "jurisdiction": "Spain, Madrid",
+    "event_date": "1958-07-19/1958-07-21",
+    "judicial_status": "convicted_final",
+    "judicial_status_source_ids": [
+      "src_wiki_en",
+      "src_wiki_es"
+    ],
+    "judicial_status_checked_at": "2026-11-18"
+  },
+  "persons": [
+    {
+      "person_id": "p_jarabo",
+      "role": "convicted",
+      "named_in_video": true,
+      "is_minor": false,
+      "conviction_source_ids": [
+        "src_wiki_en",
+        "src_wiki_es"
+      ]
+    },
+    {
+      "person_id": "p_victims",
+      "role": "victim",
+      "named_in_video": false,
+      "is_minor": false
+    },
+    {
+      "person_id": "p_dry_cleaners",
+      "role": "witness",
+      "named_in_video": false,
+      "is_minor": false
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "src_wiki_en",
+      "type": "other",
+      "primary": false,
+      "publisher": "Wikipedia (inglés): José María Jarabo",
+      "url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Mar%C3%ADa_Jarabo",
+      "accessed_at": "2026-11-18",
+      "independence_group": "wikipedia_en"
+    },
+    {
+      "source_id": "src_wiki_es",
+      "type": "other",
+      "primary": false,
+      "publisher": "Wikipedia (español): José María Jarabo",
+      "url": "https://es.wikipedia.org/wiki/Jos%C3%A9_Mar%C3%ADa_Jarabo",
+      "accessed_at": "2026-11-18",
+      "independence_group": "wikipedia_es"
+    },
+    {
+      "source_id": "src_cvc",
+      "type": "press",
+      "primary": false,
+      "publisher": "Centro Virtual Cervantes, Rinconete: 'La huella del crimen (1). Jarabo, cada día un traje' (cita La Vanguardia, 6-8-1958)",
+      "url": "https://cvc.cervantes.es/el_rinconete/anteriores/noviembre_12/21112012_01.htm",
+      "accessed_at": "2026-11-18",
+      "independence_group": "cervantes"
+    },
+    {
+      "source_id": "src_multiforo",
+      "type": "press",
+      "primary": false,
+      "publisher": "Multiforo: 'Los crímenes de mi barrio. Jarabo'",
+      "url": "https://www.multiforo.eu/Colaboraciones/2017/LosCrimenesMiBarrio_Jarabo.htm",
+      "accessed_at": "2026-11-18",
+      "independence_group": "multiforo"
+    },
+    {
+      "source_id": "src_mundoenfermo",
+      "type": "other",
+      "primary": false,
+      "publisher": "Blog 'mundo enfermo': José María Jarabo",
+      "url": "http://bymundoenfermo.blogspot.com/p/criminologia-jose-maria-jarabo.html",
+      "accessed_at": "2026-11-18",
+      "independence_group": "mundoenfermo"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c_dates_victims",
+      "text": "Between July 19 and 21, 1958, four people were murdered in Madrid; one of them was pregnant.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "src_wiki_en",
+        "src_wiki_es",
+        "src_multiforo"
+      ]
+    },
+    {
+      "claim_id": "c_drycleaner",
+      "text": "The perpetrator took a blood-stained suit to a dry cleaner and the owners alerted the police.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "src_wiki_en",
+        "src_mundoenfermo"
+      ]
+    },
+    {
+      "claim_id": "c_suit_grey",
+      "text": "One of the suits he left at the dry cleaner was light grey.",
+      "status": "reported_allegation",
+      "impact": "normal",
+      "attribution": "according to accounts of the case",
+      "source_ids": [
+        "src_mundoenfermo"
+      ]
+    },
+    {
+      "claim_id": "c_elegant",
+      "text": "Jarabo was known for his elegant appearance and his suits.",
+      "status": "verified_fact",
+      "impact": "normal",
+      "source_ids": [
+        "src_multiforo",
+        "src_cvc"
+      ]
+    },
+    {
+      "claim_id": "c_pawn",
+      "text": "The motive was linked to a pawned item he could not afford to recover.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "src_wiki_en",
+        "src_wiki_es"
+      ]
+    },
+    {
+      "claim_id": "c_identity_age",
+      "text": "The perpetrator was José María Jarabo, aged 35 (born April 28, 1923), and he was arrested.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "src_wiki_en",
+        "src_wiki_es",
+        "src_multiforo"
+      ]
+    },
+    {
+      "claim_id": "c_sentence",
+      "text": "He was sentenced to death and executed on July 4, 1959.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "src_wiki_en",
+        "src_wiki_es"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "jarabo",
+      "person_id": "p_jarabo",
+      "representation": "figure_with_traits",
+      "traits": {
+        "build": "average"
+      },
+      "traits_source_ids": [
+        "src_multiforo",
+        "src_mundoenfermo"
+      ],
+      "clothing_color": "#b9bcc0",
+      "visual_description": "Elegant man in a light grey 1950s suit",
+      "design_lock": [
+        "light grey suit",
+        "no detailed face"
+      ]
+    },
+    {
+      "cast_id": "shop_owner",
+      "person_id": "p_dry_cleaners",
+      "representation": "generic_figure",
+      "clothing_color": "#4a4f5c",
+      "visual_description": "Generic shopkeeper, 1950s work coat"
+    },
+    {
+      "cast_id": "investigator_1",
+      "person_id": null,
+      "representation": "generic_figure",
+      "clothing_color": "#2f2f33",
+      "visual_description": "Generic 1950s police investigator in dark suit"
+    },
+    {
+      "cast_id": "investigator_2",
+      "person_id": null,
+      "representation": "generic_figure",
+      "clothing_color": "#3a3328",
+      "visual_description": "Generic 1950s police investigator in brown suit"
+    }
+  ],
+  "style": {
+    "look": "stylized 3D animation, cinematic documentary lighting, muted 1950s palette",
+    "render_style": "stylized_3d",
+    "violence_level": "implied",
+    "global_negative": "gore, weapons in use, realistic faces, logos, text"
+  },
+  "narration": {
+    "full_text": "Madrid, July 1958. A well-dressed man drops off a grey suit at a dry cleaner's. When the owners inspect it, they find bloodstains. They decide to call the police. Between July 19th and 21st, four people had been murdered in the city. One of them was pregnant. Behind it all: a pawned item he couldn't afford to recover. The man with the suit was José María Jarabo, thirty-five years old. He was arrested. Sentenced to death, he was executed on July 4th, 1959. A suit gave him away.",
+    "voice": {
+      "style_prompt": "Calm, serious true-crime documentary narrator in American English: low, warm voice, measured pace, short pause after each key fact, slight emphasis on the final sentence, no sensationalism.",
+      "voice_name": null
+    },
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "Madrid, July 1958. A well-dressed man drops off a grey suit at a dry cleaner's.",
+        "claim_ids": [
+          "c_elegant",
+          "c_suit_grey",
+          "c_drycleaner"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "When the owners inspect it, they find bloodstains. They decide to call the police.",
+        "claim_ids": [
+          "c_drycleaner"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "Between July 19th and 21st, four people had been murdered in the city.",
+        "claim_ids": [
+          "c_dates_victims"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "One of them was pregnant. Behind it all: a pawned item he couldn't afford to recover.",
+        "claim_ids": [
+          "c_dates_victims",
+          "c_pawn"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "The man with the suit was José María Jarabo, thirty-five years old. He was arrested.",
+        "claim_ids": [
+          "c_identity_age"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "Sentenced to death, he was executed on July 4th, 1959. A suit gave him away.",
+        "claim_ids": [
+          "c_sentence",
+          "c_drycleaner"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "beat": "hook",
+      "duration_s": 8,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "An elegant man in a light grey suit walks to the counter of a 1950s dry cleaner",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "1950s Madrid dry cleaner shop",
+        "time_of_day": "day",
+        "lighting": "daylight"
+      },
+      "visual_prompt": "Stylized 3D animation, vertical frame, 1950s dry cleaner shop, elegant man in light grey suit approaches the counter, shopkeeper waits, warm daylight",
+      "staging": {
+        "setting": "shop_day",
+        "camera": "dolly_in",
+        "lighting": "daylight",
+        "figures": [
+          {
+            "cast_id": "jarabo",
+            "start": [
+              -1.6,
+              1.2
+            ],
+            "path": [
+              [
+                0.1,
+                0.1
+              ]
+            ],
+            "action": "walk"
+          },
+          {
+            "cast_id": "shop_owner",
+            "start": [
+              1.3,
+              -1.5
+            ],
+            "action": "stand"
+          }
+        ]
+      },
+      "evidence_basis": {
+        "claim_ids": [
+          "c_drycleaner",
+          "c_suit_grey"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Reconstruction",
+      "lower_third": "Madrid · July 1958"
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "beat": "turn",
+      "duration_s": 8,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "The shopkeeper examines a folded grey suit on the counter and steps back, worried",
+      "camera": {
+        "shot": "medium",
+        "movement": "orbit"
+      },
+      "environment": {
+        "location": "1950s Madrid dry cleaner shop",
+        "lighting": "daylight"
+      },
+      "visual_prompt": "Stylized 3D animation, vertical frame, shopkeeper alone inspecting a folded grey suit on the counter, slow orbit camera",
+      "staging": {
+        "setting": "shop_day",
+        "camera": "orbit",
+        "lighting": "daylight",
+        "figures": [
+          {
+            "cast_id": "shop_owner",
+            "start": [
+              1.9,
+              -1.5
+            ],
+            "path": [
+              [
+                0.7,
+                -1.5
+              ]
+            ],
+            "action": "walk"
+          }
+        ]
+      },
+      "evidence_basis": {
+        "claim_ids": [
+          "c_drycleaner"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Reconstruction",
+      "lower_third": null
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "beat": "context",
+      "duration_s": 8,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Investigation board with notes and red string",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "investigation board"
+      },
+      "visual_prompt": "Cork investigation board with notes, a photo placeholder and red string, vertical frame",
+      "board": {
+        "title": "July 19–21, 1958",
+        "items": [
+          {
+            "type": "note",
+            "text": "4 victims"
+          },
+          {
+            "type": "document",
+            "text": "Madrid"
+          },
+          {
+            "type": "photo_placeholder",
+            "text": "One was pregnant"
+          },
+          {
+            "type": "stamp",
+            "text": "INVESTIGATION"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "evidence_basis": {
+        "claim_ids": [
+          "c_dates_victims"
+        ],
+        "reconstruction_type": "documented"
+      },
+      "label": null,
+      "lower_third": "Madrid"
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "beat": "motive",
+      "duration_s": 8,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Empty night street with police lights reflecting on wet pavement",
+      "camera": {
+        "shot": "wide",
+        "movement": "crane_down"
+      },
+      "environment": {
+        "location": "Madrid street at night",
+        "time_of_day": "night",
+        "lighting": "police_lights"
+      },
+      "visual_prompt": "Stylized 3D animation, vertical frame, empty Madrid street at night, red and blue police lights, crane down, no people",
+      "staging": {
+        "setting": "street_night",
+        "camera": "crane_down",
+        "lighting": "police_lights",
+        "figures": []
+      },
+      "evidence_basis": {
+        "claim_ids": [
+          "c_dates_victims",
+          "c_pawn"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": null,
+      "lower_third": "Lope de Rueda Street, Madrid"
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "beat": "resolution",
+      "duration_s": 8,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Two investigators walk toward the man in the light grey suit in a dim office",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "1950s police office",
+        "time_of_day": "night",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Stylized 3D animation, vertical frame, dim 1950s office, two investigators approach a man in a light grey suit, lamp light",
+      "staging": {
+        "setting": "interior_night",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "jarabo",
+            "start": [
+              0.3,
+              -0.6
+            ],
+            "action": "stand"
+          },
+          {
+            "cast_id": "investigator_1",
+            "start": [
+              -1.8,
+              1.2
+            ],
+            "path": [
+              [
+                -0.6,
+                -0.1
+              ]
+            ],
+            "action": "walk"
+          },
+          {
+            "cast_id": "investigator_2",
+            "start": [
+              1.9,
+              1.0
+            ],
+            "path": [
+              [
+                1.1,
+                -0.3
+              ]
+            ],
+            "action": "walk"
+          }
+        ]
+      },
+      "evidence_basis": {
+        "claim_ids": [
+          "c_identity_age"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Reconstruction",
+      "lower_third": "José María Jarabo, 35"
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "beat": "closing",
+      "duration_s": 8,
+      "required": true,
+      "shot_type": "title_card",
+      "character_action": "Black title card",
+      "camera": {
+        "shot": "card",
+        "movement": "static"
+      },
+      "environment": {
+        "location": "title card"
+      },
+      "visual_prompt": "Black title card with one white italic line, vertical frame",
+      "board": {
+        "text": "A suit gave him away."
+      },
+      "evidence_basis": {
+        "claim_ids": [
+          "c_sentence",
+          "c_drycleaner"
+        ],
+        "reconstruction_type": "documented"
+      },
+      "label": null,
+      "lower_third": null
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.5,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "reconstruction_note": "3D reconstruction of documented events; some scenes are visual interpretations. Characters do not reproduce real faces.",
+    "sources_in_description": true
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "claude",
+    "created_at": "2026-11-18T17:10:00Z",
+    "script_model": "claude-opus-5-5"
+  }
+}

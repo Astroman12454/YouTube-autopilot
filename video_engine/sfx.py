@@ -1,0 +1,182 @@
+"""Efectos de sonido sintetizados (sin licencias de terceros) y pista de efectos alineada con las escenas.
+
+Cada escena recibe efectos según lo que muestra (o según scenes[].sfx si el storyboard los indica):
+  - insert con telephone     → phone_ring
+  - document                 → typewriter + stamp (si hay sello)
+  - calendar                 → paper
+  - evidence_board           → paper + pin
+  - street_night + police    → siren_distant
+  - figuras que caminan      → footsteps
+  - title_card               → low_hit
+"""
+from __future__ import annotations
+
+import wave
+from pathlib import Path
+
+import numpy as np
+
+SR = 48000
+rng = np.random.default_rng(1958)
+
+
+def _env(n: int, attack: float, decay: float) -> np.ndarray:
+    t = np.arange(n) / SR
+    a = np.minimum(1, t / max(attack, 1e-4))
+    return a * np.exp(-t / max(decay, 1e-4))
+
+
+def _noise(n: int) -> np.ndarray:
+    return rng.uniform(-1, 1, n)
+
+
+def _lowpass(x: np.ndarray, alpha: float) -> np.ndarray:
+    y = np.empty_like(x)
+    acc = 0.0
+    for i, v in enumerate(x):
+        acc += alpha * (v - acc)
+        y[i] = acc
+    return y
+
+
+def click(gain=0.5):
+    n = int(0.035 * SR)
+    x = _noise(n) * _env(n, 0.0005, 0.006)
+    return np.diff(x, prepend=0) * gain  # paso alto simple: chasquido seco
+
+
+def typewriter(duration: float) -> np.ndarray:
+    out = np.zeros(int(duration * SR))
+    t = 0.05
+    while t < duration - 0.05:
+        c = click(0.6 + rng.uniform(-0.15, 0.15))
+        i = int(t * SR)
+        out[i:i + len(c)] += c[: len(out) - i]
+        t += rng.uniform(0.07, 0.16) + (0.25 if rng.random() < 0.08 else 0)
+    return out
+
+
+def stamp() -> np.ndarray:
+    n = int(0.35 * SR)
+    t = np.arange(n) / SR
+    body = np.sin(2 * np.pi * 75 * t) * _env(n, 0.002, 0.08)
+    slap = _lowpass(_noise(n), 0.25) * _env(n, 0.001, 0.02)
+    return 0.9 * body + 0.6 * slap
+
+
+def paper() -> np.ndarray:
+    n = int(0.45 * SR)
+    x = _lowpass(_noise(n), 0.12) * np.sin(np.linspace(0, np.pi, n)) ** 2
+    return x * 0.8
+
+
+def pin() -> np.ndarray:
+    n = int(0.12 * SR)
+    t = np.arange(n) / SR
+    ping = np.sin(2 * np.pi * 1800 * t) * _env(n, 0.0005, 0.015) * 0.25
+    c = click(0.4)
+    ping[: len(c)] += c[:n]
+    return ping
+
+
+def phone_ring(duration: float) -> np.ndarray:
+    out = np.zeros(int(duration * SR))
+    t = np.arange(len(out)) / SR
+    tone = (np.sin(2 * np.pi * 440 * t) + np.sin(2 * np.pi * 480 * t)) * 0.18
+    tremolo = 0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 20 * t))  # timbre de campana mecánica
+    gate = ((t % 1.6) < 0.9) & (t < 2.4)
+    return tone * tremolo * gate
+
+
+def footsteps(duration: float, interval=0.52) -> np.ndarray:
+    out = np.zeros(int(duration * SR))
+    t = 0.15
+    while t < duration - 0.2:
+        n = int(0.09 * SR)
+        step = _lowpass(_noise(n), 0.18) * _env(n, 0.002, 0.025) * 0.7
+        i = int(t * SR)
+        out[i:i + n] += step[: len(out) - i]
+        t += interval + rng.uniform(-0.03, 0.03)
+    return out
+
+
+def siren_distant(duration: float) -> np.ndarray:
+    t = np.arange(int(duration * SR)) / SR
+    f = np.where((t % 1.0) < 0.5, 660, 880)
+    phase = 2 * np.pi * np.cumsum(f) / SR
+    x = _lowpass(np.sin(phase), 0.05) * 0.18
+    echo = np.zeros_like(x)
+    d = int(0.21 * SR)
+    echo[d:] = x[:-d] * 0.5
+    return (x + echo) * np.minimum(1, t / 0.8)
+
+
+def low_hit() -> np.ndarray:
+    n = int(1.6 * SR)
+    t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * 48 * t) * 0.9 + np.sin(2 * np.pi * 96 * t) * 0.25) * _env(n, 0.01, 0.45)
+
+
+def effects_for_scene(scene: dict, duration: float) -> list[tuple[float, np.ndarray]]:
+    """Lista de (desfase_s, señal) para una escena."""
+    shot = scene.get("shot_type", "reconstruction_3d")
+    st = scene.get("staging") or {}
+    names = scene.get("sfx")
+    out: list[tuple[float, np.ndarray]] = []
+    if names is None:
+        names = []
+        if shot == "document":
+            names = ["typewriter"] + (["stamp"] if (scene.get("board") or {}).get("stamp") else [])
+        elif shot == "calendar":
+            names = ["paper"]
+        elif shot == "evidence_board":
+            names = ["paper", "pin"]
+        elif shot == "title_card":
+            names = ["low_hit"]
+        elif shot == "reconstruction_3d":
+            if "telephone" in (st.get("props") or []):
+                names.append("phone_ring")
+            if st.get("lighting") == "police_lights":
+                names.append("siren_distant")
+            if any(f.get("path") for f in st.get("figures", [])):
+                names.append("footsteps")
+    for n in names:
+        if n == "typewriter":
+            out.append((0.2, typewriter(duration * 0.68)))
+        elif n == "stamp":
+            out.append((duration * 0.72, stamp()))
+        elif n == "paper":
+            out.append((0.05, paper()))
+        elif n == "pin":
+            out.append((0.45, pin()))
+        elif n == "phone_ring":
+            out.append((0.1, phone_ring(min(duration, 2.6))))
+        elif n == "siren_distant":
+            out.append((0.0, siren_distant(duration)))
+        elif n == "footsteps":
+            out.append((0.0, footsteps(duration * 0.8)))
+        elif n == "low_hit":
+            out.append((0.0, low_hit()))
+    return out
+
+
+def build_sfx_track(scenes_timeline: list[tuple[dict, float, float]], total_s: float, dest: Path) -> Path:
+    """scenes_timeline: [(scene, start_s, duration_s)]. Escribe un WAV estéreo 48 kHz."""
+    track = np.zeros(int(total_s * SR) + SR)
+    for scene, start, dur in scenes_timeline:
+        for off, sig in effects_for_scene(scene, dur):
+            i = int((start + off) * SR)
+            j = min(len(track), i + len(sig))
+            if i < len(track):
+                track[i:j] += sig[: j - i]
+    track = track[: int(total_s * SR)]
+    peak = np.max(np.abs(track)) or 1.0
+    track = track / max(peak, 1.0) * 0.9
+    pcm = (np.stack([track, track], axis=1) * 32767).astype(np.int16)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(dest), "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(SR)
+        wf.writeframes(pcm.tobytes())
+    return dest
