@@ -1,0 +1,61 @@
+name: ORYNAX - First Video Visual Contact Sheet
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/orynax-visual-review.yml'
+permissions:
+  contents: write
+jobs:
+  contact_sheet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg and Pillow
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 -m pip install --disable-pip-version-check 'Pillow==11.3.0'
+      - name: Fetch finished D.B. Cooper MP4 without exposing it publicly
+        run: |
+          git fetch --depth=1 origin renders
+          git show origin/renders:renders_out/2026-11-18-db-cooper-flight-305-01-en/final.mp4 > /tmp/orynax-cooper.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1 /tmp/orynax-cooper.mp4
+      - name: Extract visual samples and create contact sheet
+        run: |
+          mkdir -p /tmp/cooper-frames
+          for S in 2 6 11 16 21 26 31 36 42 47; do
+            ffmpeg -hide_banner -loglevel error -y -ss "$S" -i /tmp/orynax-cooper.mp4 -frames:v 1 "/tmp/cooper-frames/frame-$(printf '%02d' "$S").png"
+          done
+          python3 - <<'PY'
+          from PIL import Image,ImageDraw
+          from glob import glob
+          paths=sorted(glob("/tmp/cooper-frames/*.png"))
+          assert len(paths)==10
+          w,h=240,427
+          canvas=Image.new("RGB",(w*5,h*2),(20,20,20))
+          draw=ImageDraw.Draw(canvas)
+          for i,p in enumerate(paths):
+              with Image.open(p) as f:
+                  frame=f.convert("RGB").resize((w,h))
+                  canvas.paste(frame,((i%5)*w,(i//5)*h))
+              draw.text(((i%5)*w+7,(i//5)*h+7),p.split("/")[-1],fill=(255,255,255))
+          canvas.save("/tmp/cooper-contact-sheet.png",optimize=True)
+          PY
+      - name: Commit review contact sheet to private renders branch
+        run: |
+          git config user.name "orynax-review-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch --depth=1 origin renders
+          git checkout -B renders origin/renders
+          mkdir -p review_out/2026-11-18-db-cooper-flight-305-01-en
+          cp /tmp/cooper-contact-sheet.png review_out/2026-11-18-db-cooper-flight-305-01-en/contact_sheet.png
+          git add review_out/2026-11-18-db-cooper-flight-305-01-en/contact_sheet.png
+          git commit -m "review: sampled frames for D.B. Cooper [skip ci]" || true
+          git push origin renders
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orynax-first-video-visual-review
+          path: /tmp/cooper-contact-sheet.png
+          retention-days: 14
