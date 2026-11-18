@@ -1,0 +1,29 @@
+name: ORYNAX - Final D.B. Cooper Release Hash
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/orynax-first-release-hash.yml'
+permissions:
+  contents: read
+jobs:
+  hash:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hash final MP4 for immutable release approval
+        run: |
+          git fetch --depth=1 origin renders
+          git show origin/renders:renders_out/2026-11-18-db-cooper-flight-305-01-en/final.mp4 > /tmp/orynax-first.mp4
+          sha256sum /tmp/orynax-first.mp4
+          git show origin/renders:renders_out/2026-11-18-db-cooper-flight-305-01-en/manifest.json > /tmp/orynax-first-manifest.json
+          python3 - <<'PY'
+          import json
+          m=json.load(open("/tmp/orynax-first-manifest.json"))
+          assert m["ready_for_publish"] is True
+          assert m["status"]=="succeeded"
+          assert m["disclosure"]["synthetic_media"] is True
+          print("FINAL RENDER QA VERIFIED; HASH READY")
+          PY
