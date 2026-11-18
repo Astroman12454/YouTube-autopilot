@@ -34,7 +34,7 @@
     "global_negative": "cartoon, anime, game footage, text, logos, watermark, human hands, duplicate creature, anatomy morphing, flickering fur"
   },
   "narration": {
-    "full_text": "Antes de verlo, el bosque ya anuncia su presencia: el aire cruje de electricidad. Entre los helechos aparece un pequeño mamífero dorado. Avanza en silencio, atento a cada sonido. Sus mejillas rojizas acumulan una carga capaz de ahuyentar a un depredador. De pronto, una rama se mueve detrás de él. Se inmoviliza. Sus orejas giran hacia el peligro y una chispa ilumina el musgo. El intruso retrocede. El pequeño animal aprovecha el instante para escapar entre las raíces. Aquí, sobrevivir depende de una descarga en el momento justo.",
+    "full_text": "Antes de verlo, el bosque ya anuncia su presencia: el aire cruje de electricidad. Entre los helechos aparece un pequeño mamífero dorado. Avanza en silencio, atento a cada sonido. Sus mejillas rojizas acumulan una carga capaz de ahuyentar a un depredador. De pronto, una rama se mueve detrás de él. Se inmoviliza. Sus orejas giran hacia el peligro. Una chispa ilumina el musgo. El intruso retrocede. El pequeño animal escapa entre las raíces. Aquí, sobrevivir depende de una descarga en el momento justo.",
     "voice": {
       "style_prompt": "Narrador de documental de naturaleza en español de España, voz grave, natural, ritmo ágil pero preciso; dramatismo contenido",
       "voice_name": null
@@ -62,7 +62,7 @@
       },
       {
         "scene_id": "s06",
-        "text": "El pequeño animal aprovecha el instante para escapar entre las raíces. Aquí, sobrevivir depende de una descarga en el momento justo."
+        "text": "El pequeño animal escapa entre las raíces. Aquí, sobrevivir depende de una descarga en el momento justo."
       }
     ]
   },
