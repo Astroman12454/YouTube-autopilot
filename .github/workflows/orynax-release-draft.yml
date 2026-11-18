@@ -45,8 +45,13 @@ jobs:
             --editorial "publisher/editorials/${EPISODE_ID}.json" \
             --episode-id "${EPISODE_ID}" \
             --output /tmp/orynax-release.json
+      - name: Create safe Buffer readiness report (no API calls)
+        run: |
+          python3 publisher/buffer_preview.py --draft /tmp/orynax-release.json --output /tmp/buffer-readiness.json
       - uses: actions/upload-artifact@v4
         with:
           name: orynax-publishing-draft
-          path: /tmp/orynax-release.json
+          path: |
+            /tmp/orynax-release.json
+            /tmp/buffer-readiness.json
           retention-days: 14
