@@ -8,11 +8,12 @@ on:
     paths:
       - 'publisher/analytics_collect.py'
       - 'publisher/analytics_engine.py'
+      - 'publisher/analytics_digest.py'
       - 'publisher/test_analytics.py'
       - '.github/workflows/orynax-deep-analytics.yml'
 permissions:
   contents: write
-  issues: read
+  issues: write
 concurrency:
   group: orynax-deep-analytics
   cancel-in-progress: false
@@ -50,6 +51,23 @@ jobs:
             --output /tmp/orynax-reports/analytics.json \
             --html /tmp/orynax-reports/dashboard.html \
             --csv-dir /tmp/orynax-reports
+      - name: Generate weekly readable analysis summary
+        run: python3 publisher/analytics_digest.py --report /tmp/orynax-reports/analytics.json --output /tmp/orynax-reports/weekly-summary.md
+      - name: Weekly report in the coordination issue (no duplicates)
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%u)" -eq 1 ]; then
+            MARKER="ORYNAX-ANALYTICS-WEEK:$(date -u '+%G-%V')"
+            if gh api --paginate "repos/$GITHUB_REPOSITORY/issues/1/comments" --jq '.[].body' | grep -Fq "$MARKER"; then
+              echo "Weekly analytics report already posted."
+            else
+              { echo "$MARKER"; cat /tmp/orynax-reports/weekly-summary.md; } > /tmp/orynax-weekly-comment.md
+              gh api "repos/$GITHUB_REPOSITORY/issues/1/comments" -f "body=$(cat /tmp/orynax-weekly-comment.md)" >/dev/null
+              echo "Weekly analytics summary posted to Issue #1"
+            fi
+          fi
       - name: Save daily snapshot and dashboard in private analytics branch
         run: |
           git config user.name "orynax-analytics-bot"
