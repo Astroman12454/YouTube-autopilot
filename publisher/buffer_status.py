@@ -29,11 +29,11 @@ def post_status(post_id,api_key):
         messages="; ".join(str(e.get("message","unknown"))[:180] for e in output["errors"][:2])
         raise RuntimeError("Buffer post status GraphQL error: "+messages)
     result=(output.get("data") or {}).get("post") or {}
-    post=result.get("post") or {}
+    post=result
     if post.get("id")!=post_id or post.get("status") not in KNOWN:
         raise RuntimeError("Buffer post status missing or ambiguous")
     return {"post_id":post_id,"status":post["status"],
-            "channel_id":post.get("channelId"),"due_at":post.get("dueAt")}
+            "channel_id":post.get("channelId"),"due_at":post.get("dueAt"),\n            "scheduling_type":post.get("schedulingType"),"external_link":post.get("externalLink")}
 
 def verify_posts(posts,api_key):
     out={}
