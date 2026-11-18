@@ -95,7 +95,7 @@ def analyze(snapshots,editorials=None,asof=None):
         values.sort(key=lambda a:a["observed_at"])
         # If metrics absent on latest poll, retain last known metric snapshot but mark staleness.
         current=values[-1]
-        reported=[v for v in values if v["metrics"]]
+        reported=[v for v in values if v["metrics"] and v.get("status")=="sent" and v.get("sent_at")]
         measured=reported[-1] if reported else None
         metrics=measured["metrics"] if measured else {}
         meta=episode_meta(episode,editorials)
