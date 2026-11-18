@@ -30,7 +30,7 @@ jobs:
           git fetch --depth=1 origin renders
           git fetch --depth=1 origin +refs/heads/feature/director:refs/remotes/origin/feature/director
       - name: Generate safe ready-render publishing drafts
-        run: python3 publisher/batch_drafts.py --editorials publisher/editorials --output-dir /tmp/orynax-batch
+        run: PYTHONPATH=. python3 publisher/batch_drafts.py --editorials publisher/editorials --output-dir /tmp/orynax-batch
       - uses: actions/upload-artifact@v4
         with:
           name: orynax-auto-publishing-drafts
