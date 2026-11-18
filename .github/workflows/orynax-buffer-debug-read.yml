@@ -1,0 +1,39 @@
+name: ORYNAX - Buffer Read-only GraphQL Status Schema Diagnostic
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/orynax-buffer-debug-read.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test official Buffer post query without any mutation
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          post_id="6afe2804c462756e9e23582e"
+          queries=[
+             'query { post(input: { id: "'+post_id+'" }) { __typename ... on PostSuccess { post { id status channelId dueAt schedulingType } } ... on MutationError { message } } }',
+             'query { post(input: { id: "'+post_id+'" }) { __typename ... on PostSuccess { post { id status } } } }'
+          ]
+          for i,query in enumerate(queries,1):
+              req=urllib.request.Request('https://api.buffer.com',method='POST',
+                headers={'Authorization':'Bearer '+os.environ['BUFFER_API_KEY'],'Content-Type':'application/json'},
+                data=json.dumps({'query':query}).encode())
+              with urllib.request.urlopen(req,timeout=30) as resp:result=json.load(resp)
+              if result.get('errors'):
+                  print('Query',i,'schema errors:',[str(e.get('message'))[:260] for e in result['errors'][:2]])
+              else:
+                  obj=(result.get('data') or {}).get('post') or {}
+                  post=obj.get('post') or {}
+                  print('Query',i,'works',obj.get('__typename'),'status',post.get('status'),
+                        'channel',post.get('channelId'),'schedulingType',post.get('schedulingType'))
+          PY
