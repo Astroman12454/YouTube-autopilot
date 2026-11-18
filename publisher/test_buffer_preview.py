@@ -11,7 +11,7 @@ class PreviewTest(unittest.TestCase):
     def test_query_is_offline(self):
         x={"status":"DRAFT_NOT_AUTHORIZED","editorial_approved":False,
            "video_url":"https://example.com/final.mp4",
-           "channels":{p:{"text":"Line \"1\""} for p in ("youtube","tiktok","instagram")}}
+           "channels":{p:{"title":"Sample documentary","text":"Line \"1\""} for p in ("youtube","tiktok","instagram")}}
         r=build_preview(x,{p:"test-channel" for p in x["channels"]})
         self.assertTrue(all(v["operation"]=="OFFLINE_PREVIEW_ONLY" and not v["ready"] for v in r.values()))
         self.assertIn('\\\"',r["youtube"]["graphql"])
