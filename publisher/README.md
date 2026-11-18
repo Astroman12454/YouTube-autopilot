@@ -1,33 +1,36 @@
-# ORYNAX — Distribuidor multicanal
+# ORYNAX — Publisher / distributor
 
-**Rama aislada:** `feature/publisher`. No modifica `main.yml` ni `video_engine/`.
+**Current:** Buffer's three accounts are confirmed connected (YouTube Orynax, TikTok orynaxx, Instagram orynaxx). Connection check: GitHub Actions run 44357431591 attempt 2, SUCCESS.
 
-## Estado
-- Investigación concluida: Buffer tiene API GraphQL gratuita para conectar YouTube Shorts, TikTok e Instagram Reels.
-- Implementado: `buffer_check.py` consulta de solo lectura para identificar organizaciones/canales conectados.
-- Workflow manual sin posibilidad de publicar: `.github/workflows/buffer-connection-check.yml`.
-- No existe aún una clave `BUFFER_API_KEY` en nuestro entorno conocida por este módulo; el usuario deberá conectarla como **GitHub Actions secret** cuando tenga cuenta de Buffer.
-- **NO** hay código que programe, suba o publique vídeos: etapa posterior a conexión, alojar el MP4 en una URL pública HTTPS, verificación editorial y consentimiento explícito de prueba.
+## Supported now
+- Prepare English episode drafts with distinct titles, hooks, copy and per-platform hashtags.
+- Sourced editorial JSON must be in `publisher/editorials/<episode_id>.json`; the corresponding finished video manifest lives on `renders` branch in `renders_out/<episode_id>/manifest.json`.
+- GitHub workflow `ORYNAX - Generate Publishing Draft` accepts any matching English episode ID and generates an artifact with all three tailored posts.
+- Buffer `createPost` query construction can be previewed offline by `publisher/buffer_preview.py`; it does **not** submit posts.
+- Fail closed if missing sources, invalid/differing episode IDs, wrong brand, wrong dimensions, failed audio checks or missing AI/synthetic-media disclosure.
+- All drafts have `editorial_approved=false`. No publication automation is enabled.
 
-## Pasos para conectar (desde iPhone)
-1. Crear cuenta Free en https://buffer.com/ y conectar las tres cuentas sociales con OAuth (nunca enviar contraseñas al chat).
-2. Crear una API key personal en https://publish.buffer.com/settings/api con permisos mínimos necesarios. La clave tiene expiración configurable (7 días–1 año).
-3. Guardarla directamente en GitHub → Settings → Secrets and variables → Actions → New repository secret, nombre exacto `BUFFER_API_KEY`.
-4. Tras fusionar/testear esta rama, ejecutar manualmente Actions → ORYNAX - Buffer Connection Check, sin publicar.
+## New episode process
+1. Claude produces `final.mp4`, `manifest.json` on `renders`, including English episode ID and synthetic media disclosure.
+2. Editorial director verifies claims and writes a sourced brief with independent `hooks` and `hashtags` objects for youtube/tiktok/instagram.
+3. Run workflow with the episode ID; download artifact and review factual accuracy, style, video and platform metadata.
+4. When a storage integration is configured, validate a **stable, public, direct HTTPS MP4**. An authenticated GitHub file URL cannot be passed to Buffer.
+5. A future uploader may call Buffer only after independent editorial approval, final human visual review, duplicate verification and authorization of first live publishing.
 
-## Diseño futuro
-- Entradas: MP4 `final.mp4`, `manifest.json`, afirmaciones verificadas, metadatos por plataforma, identidad `ORYNAX`.
-- Antes de publicar: `editorial_approved=true` y `technical_qc=true` por **controles independientes**, derechos, disclosure de IA y ausencia de duplicados.
-- Almacenamiento intermedio: Cloudinary o R2 con URL HTTPS directa, pública y estable hasta publicación. Un enlace a GitHub privado no funciona con Buffer.
-- Publicación: una mutación `createPost` por canal con el vídeo, metadatos y modalidad `addToQueue` o `customScheduled`. En Instagram indicar `metadata.instagram.type=reel`.
-- Control posterior: verificar resultado en la red; no interpretar la creación de un post en Buffer como que ya está publicado.
+## Existing Jarabo caution
+Different sources give differing accounts of the precise role of the bloodstained suit in Jarabo's capture. Avoid portraying the dry cleaner as the **sole** cause of arrest pending final verification. Sources and editorial notes are recorded in the example brief.
 
-Fuentes oficiales:
-- https://developers.buffer.com/guides/getting-started.html
-- https://developers.buffer.com/examples/create-video-post.html
-- https://developers.buffer.com/guides/hosting-media.html
-- https://support.buffer.com/en-us/articles/using-youtube-shorts-with-buffer-Jl8iR6jIck
-- https://developers.buffer.com/guides/integrations/mcp.html
+## Platform details
+- YouTube: up to 100-character title, 5,000-character caption.
+- TikTok: up to 2,200 caption characters.
+- Instagram: up to 2,196 (Buffer counts newlines differently).
+- Captions are deliberately shorter than maximums. Hashtag efficacy is **not statistically known** until analytics exist.
 
-## Seguridad
-Nunca escribir `BUFFER_API_KEY` en README, JSON, código o logs. No desactivar revisiones editoriales para acelerar el lanzamiento.
+## Official documentation
+- Buffer post creation: https://developers.buffer.com/examples/create-video-post.html
+- Buffer public media hosting: https://developers.buffer.com/guides/hosting-media.html
+
+## Security / separation
+- No credentials ever committed, printed or requested through chat. API key already in GitHub Actions secret `BUFFER_API_KEY`.
+- Claude owns the audiovisual engine. Publisher owns editorial draft + distribution orchestration.
+- **Current workflow is read-only and does not publish anything.**
