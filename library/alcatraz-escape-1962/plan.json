@@ -1,0 +1,194 @@
+{
+  "episode_id": "2026-11-19-alcatraz-escape-1962-01-en",
+  "music": "mystery",
+  "persons": [
+    {
+      "person_id": "p_escapees",
+      "role": "convicted",
+      "named_in_video": true,
+      "is_minor": false,
+      "conviction_source_ids": [
+        "fbi_main"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "escapee_1",
+      "person_id": "p_escapees",
+      "representation": "silhouette",
+      "visual_description": "Anonymous silhouette"
+    },
+    {
+      "cast_id": "escapee_2",
+      "person_id": "p_escapees",
+      "representation": "silhouette",
+      "visual_description": "Anonymous silhouette"
+    },
+    {
+      "cast_id": "escapee_3",
+      "person_id": "p_escapees",
+      "representation": "silhouette",
+      "visual_description": "Anonymous silhouette"
+    },
+    {
+      "cast_id": "guard",
+      "representation": "generic_figure",
+      "visual_description": "Generic 1962 prison guard, cap",
+      "traits": {
+        "build": "average"
+      }
+    }
+  ],
+  "shots": {
+    "s01": {
+      "setting": "street_night",
+      "lighting": "moonlight",
+      "camera": "wide",
+      "lower_third": "Alcatraz · 1962",
+      "visual_prompt": "1962 Alcatraz island prison at night seen from the bay: fog, stone walls, a watchtower with a searchlight, cold dark water."
+    },
+    "s02": {
+      "setting": "prison_corridor",
+      "lighting": "lamp",
+      "camera": "dolly_in",
+      "figures": [
+        {
+          "cast_id": "escapee_1",
+          "start": [
+            -0.9,
+            0.2
+          ]
+        },
+        {
+          "cast_id": "escapee_2",
+          "start": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "cast_id": "escapee_3",
+          "start": [
+            0.9,
+            0.2
+          ]
+        }
+      ],
+      "visual_prompt": "1962 prison cell block corridor with barred cell doors on both sides, three anonymous silhouettes standing near adjacent cells."
+    },
+    "s03": {
+      "setting": "prison_corridor",
+      "lighting": "lamp",
+      "camera": "pan_right",
+      "visual_prompt": "Narrow 1962 prison cell interior: metal bunk, small sink, a ventilation grille low on the back wall, a crude handmade drill on the floor."
+    },
+    "s04": {
+      "setting": "prison_corridor",
+      "lighting": "lamp",
+      "camera": "close_up",
+      "visual_prompt": "Close view of a loosened ventilation grille hidden behind cardboard painted to match the wall, rough tools nearby, dim cell light."
+    },
+    "s05": {
+      "setting": "house_interior",
+      "lighting": "lamp",
+      "camera": "dolly_in",
+      "visual_prompt": "1962 prison cell at night: narrow bed with a blanket and an obviously artificial plaster dummy head on the pillow, bars in front, guard's flashlight beam."
+    },
+    "s06": {
+      "setting": "interior_night",
+      "lighting": "lamp",
+      "camera": "pan_left",
+      "visual_prompt": "Hidden 1962 workshop above the cell block: stacked rubber raincoats, a half-stitched raft, wooden paddles, crates, a single bulb."
+    },
+    "s07": {
+      "setting": "street_night",
+      "lighting": "moonlight",
+      "camera": "wide",
+      "lower_third": "June 11, 1962",
+      "figures": [
+        {
+          "cast_id": "escapee_1",
+          "start": [
+            -1.0,
+            0.1
+          ],
+          "path": [
+            [
+              -1.0,
+              0.1
+            ],
+            [
+              -0.3,
+              0.2
+            ]
+          ]
+        },
+        {
+          "cast_id": "escapee_2",
+          "start": [
+            -0.2,
+            0.0
+          ],
+          "path": [
+            [
+              -0.2,
+              0.0
+            ],
+            [
+              0.4,
+              0.1
+            ]
+          ]
+        }
+      ],
+      "visual_prompt": "Prison roof at night in 1962: vent shafts, a chimney, searchlight beams sweeping, fog, two silhouettes crossing the roof."
+    },
+    "s08": {
+      "setting": "prison_corridor",
+      "lighting": "lamp",
+      "camera": "static",
+      "visual_prompt": "Empty 1962 utility corridor behind the cells: pipes, a partially removed vent grille, nobody visible."
+    },
+    "s09": {
+      "setting": "riverbank_1980",
+      "lighting": "moonlight",
+      "camera": "pan_right",
+      "visual_prompt": "Rocky northeast shore of Alcatraz at night in 1962: a small dark homemade raft on the water, wooden paddles, fog over the bay, city lights far away."
+    },
+    "s10": {
+      "shot_type": "evidence_board",
+      "board": {
+        "title": "WHAT WAS FOUND",
+        "items": [
+          {
+            "type": "note",
+            "text": "Scattered equipment recovered"
+          },
+          {
+            "type": "photo_placeholder",
+            "text": "San Francisco Bay"
+          },
+          {
+            "type": "note",
+            "text": "Fate never established"
+          },
+          {
+            "type": "stamp",
+            "text": "UNSOLVED"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    }
+  }
+}

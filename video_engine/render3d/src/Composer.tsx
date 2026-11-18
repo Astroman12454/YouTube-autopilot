@@ -166,7 +166,6 @@ const WALL: Record<string, (c: string, t: number, night: boolean) => React.React
   map_pinned: () => <g><rect x={-200} y={-140} width={400} height={280} fill="#e9dfc6" stroke={INK} strokeWidth={6} />
     {[0, 1, 2, 3, 4].map((i) => <line key={i} x1={-200} y1={-140 + i * 70} x2={200} y2={-120 + i * 60} stroke="#cdbf9f" strokeWidth={4} />)}
     {[[-80, -40], [60, 30], [120, -70]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={12} fill="#b3261e" stroke={INK} strokeWidth={3} />)}</g>,
-  cross: (c) => <g><rect x={-14} y={-90} width={28} height={180} fill={c} stroke={INK} strokeWidth={4} /><rect x={-60} y={-50} width={120} height={28} fill={c} stroke={INK} strokeWidth={4} /></g>,
 };
 
 /* ----------------------------------------------------------- paredes y suelos */

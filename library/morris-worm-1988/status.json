@@ -1,0 +1,10 @@
+{
+  "state": "rendered",
+  "episode_id": "2026-11-19-morris-worm-1988-01-en",
+  "storyboard": "storyboards/2026-11-19-morris-worm-1988-01-en.json",
+  "notes": "Storyboard y render por Claude (19/11/2026). Pendiente de control de calidad de ChatGPT.",
+  "ready_for_publish": true,
+  "music": "conspiracy",
+  "duration_s": 48.62,
+  "render": "renders/renders_out/2026-11-19-morris-worm-1988-01-en/"
+}

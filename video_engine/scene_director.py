@@ -24,7 +24,7 @@ FLOOR_TYPES = ["table", "desk", "counter", "chair", "armchair", "sofa", "bed", "
 TOP_TYPES = ["phone", "typewriter", "desk_lamp", "papers", "cash", "bottle", "computer_crt", "cash_register", "radio",
              "ashtray", "briefcase"]
 WALL_TYPES = ["window", "blinds", "frame", "empty_frame", "clock", "wall_shelf", "sign", "poster", "monitors", "mirror",
-              "bars", "map_pinned", "cross"]
+              "bars", "map_pinned"]
 WALL_STYLES = ["plain", "paneled", "brick", "stone", "wallpaper", "tiles", "concrete"]
 FLOOR_STYLES = ["wood", "tile", "carpet", "concrete", "street", "grass", "sand", "snow", "dirt"]
 BACKDROPS = ["city", "suburb", "forest", "hills", "water", "desert", "none"]
@@ -39,7 +39,7 @@ Be specific to the era and the story (a 1971 airport, a 1990 museum, a 2005 subu
 per scene: interiors need at least 2 wall items and at least 2 large pieces of furniture; exteriors need a backdrop
 (never 'none') and at least 3 objects (vehicles, trees, fences, lamps...). Keep every item between x 0.12 and 0.88,
 put large pieces left and right of centre (x≈0.2 and x≈0.8) so the centre stays free for characters, and use 'front'
-for 0–1 items that frame the shot. Prefer scale 1.0–1.4 for main pieces so the frame feels full. Hex colours must fit the era and mood. Never depict violence, weapons in use or bodies.
+for 0–1 items that frame the shot. Prefer scale 1.0–1.4 for main pieces so the frame feels full. Hex colours must fit the era and mood. Never depict violence, weapons in use or bodies. Do not add religious symbols, flags or police cars unless the sentence is about them.
 
 Allowed values:
 - kind: interior | exterior;  time: day | dusk | night;  weather: clear | rain | snow | fog

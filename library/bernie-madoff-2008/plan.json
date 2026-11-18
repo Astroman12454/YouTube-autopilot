@@ -1,0 +1,199 @@
+{
+  "episode_id": "2026-11-19-bernie-madoff-2008-01-en",
+  "music": "dark_trap",
+  "persons": [
+    {
+      "person_id": "p_madoff",
+      "role": "convicted",
+      "named_in_video": true,
+      "is_minor": false,
+      "conviction_source_ids": [
+        "fbi_main"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "madoff",
+      "person_id": "p_madoff",
+      "representation": "generic_figure",
+      "visual_description": "Generic older man in a dark suit, no likeness",
+      "traits": {
+        "build": "average"
+      }
+    },
+    {
+      "cast_id": "client_a",
+      "representation": "generic_figure",
+      "visual_description": "Generic investor",
+      "traits": {
+        "presentation": "female"
+      }
+    },
+    {
+      "cast_id": "client_b",
+      "representation": "generic_figure",
+      "visual_description": "Generic investor",
+      "traits": {}
+    },
+    {
+      "cast_id": "agent_a",
+      "representation": "generic_figure",
+      "visual_description": "Generic federal agent",
+      "traits": {}
+    },
+    {
+      "cast_id": "agent_b",
+      "representation": "generic_figure",
+      "visual_description": "Generic federal agent",
+      "traits": {
+        "presentation": "female"
+      }
+    }
+  ],
+  "shots": {
+    "s01": {
+      "setting": "street_night",
+      "lighting": "daylight",
+      "camera": "wide",
+      "lower_third": "New York · 2008",
+      "visual_prompt": "2000s Manhattan financial district at dusk: glass skyscrapers, lit office windows, glossy investment statements blowing on the sidewalk."
+    },
+    "s02": {
+      "setting": "investigation_office_1980",
+      "lighting": "daylight",
+      "camera": "dolly_in",
+      "figures": [
+        {
+          "cast_id": "client_a",
+          "start": [
+            -1.0,
+            0.3
+          ],
+          "pose": "sit"
+        },
+        {
+          "cast_id": "client_b",
+          "start": [
+            1.0,
+            0.2
+          ],
+          "pose": "point"
+        }
+      ],
+      "visual_prompt": "Elegant 2000s investment office: wood desk, leather chairs, framed abstract art, paper statements and deposit slips on the desk, city view window."
+    },
+    "s03": {
+      "shot_type": "evidence_board",
+      "board": {
+        "title": "HOW IT WORKED",
+        "items": [
+          {
+            "type": "note",
+            "text": "Ponzi scheme"
+          },
+          {
+            "type": "document",
+            "text": "No real trading"
+          },
+          {
+            "type": "note",
+            "text": "Old investors paid with new money"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "s04": {
+      "setting": "investigation_office_1980",
+      "lighting": "lamp",
+      "camera": "close_up",
+      "figures": [
+        {
+          "cast_id": "madoff",
+          "start": [
+            0.2,
+            0.2
+          ],
+          "pose": "sit"
+        }
+      ],
+      "visual_prompt": "2000s accountant desk at night: two ledgers, inflow and outflow folders, a calculator, a desk lamp, a computer monitor."
+    },
+    "s05": {
+      "shot_type": "title_card",
+      "board": {
+        "text": "DECEMBER 2008"
+      }
+    },
+    "s06": {
+      "setting": "police_station",
+      "lighting": "lamp",
+      "camera": "dolly_in",
+      "figures": [
+        {
+          "cast_id": "agent_a",
+          "start": [
+            -1.0,
+            0.3
+          ]
+        },
+        {
+          "cast_id": "agent_b",
+          "start": [
+            -0.2,
+            0.2
+          ]
+        },
+        {
+          "cast_id": "madoff",
+          "start": [
+            1.0,
+            0.1
+          ],
+          "pose": "sit"
+        }
+      ],
+      "visual_prompt": "Neutral 2008 interview room: plain table, folder, two agents standing, a seated older man in a suit."
+    },
+    "s07": {
+      "setting": "investigation_office_1980",
+      "lighting": "daylight",
+      "camera": "pan_right",
+      "visual_prompt": "FBI records room in 2009: shelves of evidence boxes, stacked financial documents, file cabinets, fluorescent light."
+    },
+    "s08": {
+      "setting": "courtroom",
+      "lighting": "daylight",
+      "camera": "wide",
+      "lower_third": "March 2009",
+      "visual_prompt": "Federal courtroom in 2009: judge's bench, empty witness stand, wood paneling, nobody identifiable."
+    },
+    "s09": {
+      "shot_type": "document",
+      "board": {
+        "title": "SENTENCE",
+        "lines": [
+          "Date: June 2009",
+          "Court: federal",
+          "Term: 150 years in prison"
+        ]
+      }
+    },
+    "s10": {
+      "setting": "house_interior",
+      "lighting": "lamp",
+      "camera": "dolly_in",
+      "visual_prompt": "Quiet home desk at night: retirement paperwork, a charity ledger, framed family photos turned face down, a cold cup of coffee."
+    }
+  }
+}

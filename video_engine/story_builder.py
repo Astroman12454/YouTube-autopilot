@@ -1,0 +1,100 @@
+"""Convierte un guion de la biblioteca (library/<case_id>/script.json) en storyboard v1.3 a partir de un plan visual.
+
+El plan (library/<case_id>/plan.json, lo escribe Claude) decide por cada frase el tipo de plano y la puesta en escena:
+{
+  "episode_id": "2026-11-19-<case_id>-01-en",
+  "music": "auto" | uno de los 10 estilos,
+  "persons": [...], "cast": [...],          # opcional: personas con nombre y su representación
+  "shots": {"s01": {"shot_type": "reconstruction_3d", "setting": "...", "lighting": "...", "camera": "...",
+                    "figures": [...], "props": [...], "visual_prompt": "...", "lower_third": "..."},
+            "s03": {"shot_type": "evidence_board", "board": {...}}}
+}
+Las frases sin entrada en "shots" son reconstrucciones con el visual_hint del guion. El director visual compone
+después cada lugar a partir de esos textos.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+LOOK = "2D illustrated investigative documentary, hand-inked paper grain"
+NEGATIVE = "photorealism, gore, recognizable faces, logos, watermarks, readable fake documents"
+PROMPT_PREFIX = "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. "
+
+
+def build(script: dict, plan: dict) -> dict:
+    checked = (script.get("case") or {}).get("judicial_status_checked_at", "")
+    sources = []
+    for s in script.get("sources", []):
+        sources.append({"source_id": s["source_id"], "type": "government" if ".gov" in s.get("url", "") else s.get("type", "news"),
+                        "primary": s.get("type") == "primary" or bool(s.get("primary")), "publisher": s.get("publisher") or s.get("title"),
+                        "title": s.get("title"), "url": s["url"], "accessed_at": s.get("accessed_at") or checked,
+                        "independence_group": s.get("independence_group", s["source_id"])})
+    claims = [{"claim_id": c["claim_id"], "text": c["text"], "status": c.get("status", "verified_fact"),
+               "impact": c.get("impact", "medium"), "source_ids": c.get("source_ids", [])} for c in script.get("claims", [])]
+    sentences = script["sentences"]
+    shots = plan.get("shots", {})
+    segments, scenes = [], []
+    for i, sen in enumerate(sentences, start=1):
+        sid = f"s{i:02d}"
+        segments.append({"scene_id": sid, "text": sen["text"], "claim_ids": sen.get("claim_ids") or []})
+        sp = shots.get(sid, {})
+        shot = sp.get("shot_type", "reconstruction_3d")
+        hint = sp.get("visual_prompt") or sen.get("visual_hint") or ""
+        scene = {"scene_id": sid, "order": i, "duration_s": 4, "required": True, "shot_type": shot,
+                 "character_action": sp.get("action", "Slow editorial camera over a non-graphic historical illustration"),
+                 "visual_prompt": PROMPT_PREFIX + hint,
+                 "evidence_basis": {"claim_ids": sen.get("claim_ids") or [], "reconstruction_type": "illustrative"},
+                 "label": "Illustration", "lower_third": sp.get("lower_third"),
+                 "camera": {"shot": "medium" if shot == "reconstruction_3d" else "insert",
+                            "movement": sp.get("camera", "dolly_in") if shot == "reconstruction_3d" else "push_in"},
+                 "environment": {"location": sp.get("setting", "insert") if shot == "reconstruction_3d" else "insert",
+                                 **({"lighting": sp.get("lighting", "lamp")} if shot == "reconstruction_3d" else {})}}
+        if shot == "reconstruction_3d":
+            scene["staging"] = {"setting": sp.get("setting", "interior_night"), "camera": sp.get("camera", "dolly_in"),
+                                "lighting": sp.get("lighting", "lamp"), "figures": sp.get("figures", []),
+                                "props": sp.get("props", [])}
+        else:
+            scene["board"] = sp.get("board", {})
+        scenes.append(scene)
+    case = dict(script["case"])
+    case.setdefault("case_id", script["case_id"])
+    case.setdefault("title", script.get("title"))
+    words = sum(len(s["text"].split()) for s in sentences)
+    return {
+        "schema_version": "1.3.0", "content_profile": "true_crime", "episode_id": plan["episode_id"],
+        "language": "en-US", "target_duration_s": max(30, min(60, round(words / 2.3))), "aspect_ratio": "9:16",
+        "case": case, "persons": plan.get("persons", []), "sources": sources, "claims": claims,
+        "cast": plan.get("cast", script.get("cast", [])),
+        "style": {"look": LOOK, "render_style": "illustrated_2d", "music": plan.get("music", "auto"),
+                  "violence_level": "none", "global_negative": NEGATIVE},
+        "narration": {"full_text": " ".join(s["text"] for s in sentences), "segments": segments},
+        "scenes": scenes,
+        "audio": {"use_clip_ambient": False, "ambient_library_tags": [], "music": {"enabled": False, "track_id": None, "license_ref": None}},
+        "subtitles": {"enabled": True, "style": "documentary_bold", "max_chars_per_line": 28, "position": "lower_safe"},
+        "budget": {"currency": "USD", "max_total": 0.5, "max_attempts_per_scene": 2},
+        "provider_preferences": {"video": ["render3d"], "resolution": "720p"},
+        "disclosure": {"synthetic_visuals": True, "sources_in_description": True,
+                       "reconstruction_note": "Illustrated dramatization of documented events, not documentary footage; "
+                                              "locations, props, and people may be symbolic."},
+        "editorial_flags": {"minor_victim_reviewed": bool(plan.get("minor_victim_reviewed", False))},
+        "provenance": {"created_by": "claude", "script_by": "chatgpt", "library_case": script["case_id"],
+                       "editorial_review": "library script verified by ChatGPT; storyboard by Claude"},
+        "timing": "audio_led",
+    }
+
+
+def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("case_dir")
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    d = Path(a.case_dir)
+    sb = build(json.loads((d / "script.json").read_text()), json.loads((d / "plan.json").read_text()))
+    Path(a.out).write_text(json.dumps(sb, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(a.out)
+
+
+if __name__ == "__main__":
+    main()
