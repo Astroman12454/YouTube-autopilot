@@ -15,7 +15,7 @@ from pathlib import Path
 from .voice import audio_duration, synthesize
 
 FULL_OFFSET_S = 0.4
-SEGMENT_LEAD_S = 0.25
+SEGMENT_LEAD_S = 0.25  # igual que generator.SEGMENT_LEAD_S
 MIN_GAP_S = 0.15
 MAX_TEMPO = 1.10      # aceleración máxima admisible para que la voz quepa (imperceptible hasta ~10 %)
 TAIL_MARGIN_S = 0.3

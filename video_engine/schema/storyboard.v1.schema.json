@@ -450,6 +450,13 @@
       "items": {
         "type": "object"
       }
+    },
+    "timing": {
+      "enum": [
+        "fixed",
+        "audio_led"
+      ],
+      "description": "audio_led: el guion manda; la duración de cada escena la fija su narración"
     }
   },
   "allOf": [

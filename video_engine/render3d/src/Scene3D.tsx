@@ -6,6 +6,8 @@
 import React from "react";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
+import { EffectComposer, Bloom, Vignette, Noise, HueSaturation, BrightnessContrast } from "@react-three/postprocessing";
+import { BlendFunction } from "postprocessing";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig, Easing } from "remotion";
 import * as THREE from "three";
 
@@ -18,6 +20,7 @@ export type Traits = {
   facial_hair_color?: Traits["hair_color"];
   glasses?: boolean;
   build?: "slim" | "average" | "heavy";
+  hat?: "none" | "fedora";
 };
 
 export type Figure = {
@@ -39,7 +42,9 @@ const HAIR_COLORS: Record<NonNullable<Traits["hair_color"]>, string> = {
 
 export type SceneProps = {
   duration_s: number;
-  setting: "interior_night" | "street_night" | "forest_dusk" | "shop_day";
+  setting: "interior_night" | "street_night" | "forest_dusk" | "shop_day" | "insert";
+  /** Objetos para el escenario "insert" (primer plano): folded_suit, telephone, desk_lamp */
+  props?: string[];
   camera: "dolly_in" | "orbit" | "crane_down" | "static";
   lighting: "lamp" | "moonlight" | "police_lights" | "daylight";
   figures: Figure[];
@@ -162,6 +167,13 @@ const Mannequin: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, to
       <Hair tr={tr} y={1.88 + breathe} />
       <FacialHair tr={tr} y={1.88 + breathe} />
       {tr.glasses && <Glasses y={1.88 + breathe} />}
+      {tr.hat === "fedora" && (
+        <group position={[0, 1.88 + breathe + 0.11, 0]}>
+          <mesh><cylinderGeometry args={[0.27, 0.27, 0.015, 32]} /><meshStandardMaterial color={"#2a2622"} roughness={0.8} /></mesh>
+          <mesh position={[0, 0.07, 0]}><cylinderGeometry args={[0.13, 0.15, 0.14, 24]} /><meshStandardMaterial color={"#2a2622"} roughness={0.8} /></mesh>
+          <mesh position={[0, 0.02, 0]}><cylinderGeometry args={[0.151, 0.151, 0.03, 24]} /><meshStandardMaterial color={"#111"} /></mesh>
+        </group>
+      )}
     </group>
   );
 };
@@ -239,6 +251,53 @@ const Shop: React.FC = () => (
       <boxGeometry args={[0.6, 0.06, 0.4]} />
       <meshStandardMaterial color={"#b9bcc0"} roughness={0.9} />
     </mesh>
+  </group>
+);
+
+/** Primer plano de objetos sobre un mostrador/mesa, con profundidad y luz de lámpara. */
+const InsertSet: React.FC<{ props: string[]; t: number }> = ({ props, t }) => (
+  <group>
+    <mesh position={[0, 0.45, 0]} receiveShadow>
+      <boxGeometry args={[6, 0.9, 3]} />
+      <meshStandardMaterial color={"#4b3424"} roughness={0.45} />
+    </mesh>
+    <mesh position={[0, 2, -2.5]}>
+      <planeGeometry args={[10, 4]} />
+      <meshStandardMaterial color={"#2b2420"} roughness={1} />
+    </mesh>
+    {props.includes("folded_suit") && (
+      <group position={[0, 0.93, 0.1]} rotation={[0, 0.25, 0]}>
+        <mesh castShadow><boxGeometry args={[1.0, 0.08, 0.7]} /><meshStandardMaterial color={"#b9bcc0"} roughness={0.95} /></mesh>
+        {/* solapas */}
+        <mesh position={[-0.12, 0.05, -0.05]} rotation={[0, 0, 0.12]}><boxGeometry args={[0.35, 0.02, 0.5]} /><meshStandardMaterial color={"#a9acb0"} roughness={0.95} /></mesh>
+        <mesh position={[0.12, 0.05, -0.05]} rotation={[0, 0, -0.12]}><boxGeometry args={[0.35, 0.02, 0.5]} /><meshStandardMaterial color={"#a9acb0"} roughness={0.95} /></mesh>
+        {/* mancha oscura discreta (violencia implícita, nunca explícita) */}
+        <mesh position={[0.28, 0.045, 0.18]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.06, 20]} /><meshStandardMaterial color={"#3a2a26"} roughness={1} transparent opacity={0.75} /></mesh>
+        {/* etiqueta de tintorería */}
+        <mesh position={[-0.38, 0.05, 0.28]} rotation={[-Math.PI / 2, 0, 0.3]}><planeGeometry args={[0.14, 0.08]} /><meshStandardMaterial color={"#e9dfc6"} /></mesh>
+      </group>
+    )}
+    {props.includes("telephone") && (
+      <group position={props.includes("folded_suit") ? [1.4, 0.9, -0.3] : [0, 0.9, 0.1]} rotation={[0, -0.4, 0]}>
+        <mesh position={[0, 0.12, 0]} castShadow><boxGeometry args={[0.55, 0.24, 0.45]} /><meshStandardMaterial color={"#141414"} roughness={0.25} metalness={0.2} /></mesh>
+        <mesh position={[0, 0.25, 0.12]} rotation={[-0.5, 0, 0]}><torusGeometry args={[0.11, 0.025, 12, 28]} /><meshStandardMaterial color={"#d8d2c4"} roughness={0.4} /></mesh>
+        {/* auricular: vibra como si sonara en los primeros segundos */}
+        <group position={[0, 0.33 + (t < 2.5 ? Math.abs(Math.sin(t * 40)) * 0.015 : 0), -0.05]}>
+          <mesh rotation={[0, 0, Math.PI / 2]} castShadow><capsuleGeometry args={[0.045, 0.45, 8, 16]} /><meshStandardMaterial color={"#141414"} roughness={0.25} /></mesh>
+          {[-0.27, 0.27].map((x) => (
+            <mesh key={x} position={[x, -0.03, 0]}><cylinderGeometry args={[0.07, 0.06, 0.07, 20]} /><meshStandardMaterial color={"#141414"} roughness={0.25} /></mesh>
+          ))}
+        </group>
+      </group>
+    )}
+    {props.includes("desk_lamp") && (
+      <group position={[-1.6, 0.9, -0.6]}>
+        <mesh position={[0, 0.03, 0]}><cylinderGeometry args={[0.18, 0.2, 0.06, 24]} /><meshStandardMaterial color={"#2c3a2c"} metalness={0.5} roughness={0.4} /></mesh>
+        <mesh position={[0, 0.35, 0]}><cylinderGeometry args={[0.02, 0.02, 0.6, 8]} /><meshStandardMaterial color={"#888"} metalness={0.8} /></mesh>
+        <mesh position={[0.12, 0.65, 0]} rotation={[0, 0, -0.9]}><coneGeometry args={[0.16, 0.22, 24, 1, true]} /><meshStandardMaterial color={"#2c3a2c"} side={THREE.DoubleSide} /></mesh>
+        <pointLight position={[0.2, 0.55, 0]} intensity={8} color={"#ffd9a0"} distance={5} castShadow />
+      </group>
+    )}
   </group>
 );
 
@@ -348,7 +407,7 @@ const Lights: React.FC<{ mood: SceneProps["lighting"]; t: number }> = ({ mood, t
   );
 };
 
-const CameraRig: React.FC<{ mode: SceneProps["camera"]; p: number }> = ({ mode, p }) => {
+const CameraRig: React.FC<{ mode: SceneProps["camera"] | "insert"; p: number }> = ({ mode, p }) => {
   const { camera, size } = useThree();
   const e = Easing.inOut(Easing.cubic)(p);
   // Encuadre vertical 9:16: cámara baja y cercana, campo de visión amplio
@@ -357,6 +416,16 @@ const CameraRig: React.FC<{ mode: SceneProps["camera"]; p: number }> = ({ mode, 
   if (mode === "orbit") pos = [Math.sin(-0.5 + e) * 4.2, 1.4, Math.cos(-0.5 + e) * 4.2];
   if (mode === "crane_down") pos = [0.3, interpolate(e, [0, 1], [4.2, 1.4]), interpolate(e, [0, 1], [4.6, 3.8])];
   const cam = camera as THREE.PerspectiveCamera;
+  if (mode === "insert") {
+    // plano picado desde arriba, como un plano detalle de documental
+    pos = [interpolate(e, [0, 1], [0.7, 0.35]), interpolate(e, [0, 1], [3.3, 2.8]), interpolate(e, [0, 1], [2.9, 2.2])];
+    cam.fov = 44;
+    cam.aspect = size.width / size.height;
+    cam.position.set(...pos);
+    cam.lookAt(0.15, 0.9, -0.05);
+    cam.updateProjectionMatrix();
+    return null;
+  }
   cam.fov = 68;
   cam.aspect = size.width / size.height;
   cam.position.set(...pos);
@@ -372,22 +441,30 @@ export const Scene3D: React.FC<SceneProps> = (props) => {
   const total = durationInFrames / fps;
   const p = frame / Math.max(durationInFrames - 1, 1);
   const fog = props.setting === "forest_dusk" ? "#1d2420" : props.setting === "street_night" ? "#0d1016"
-    : props.setting === "shop_day" ? "#3a342c" : "#14110f";
+    : props.setting === "shop_day" ? "#3a342c" : props.setting === "insert" ? "#1a1512" : "#14110f";
   const fadeIn = interpolate(frame, [0, 12], [0, 1], { extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ backgroundColor: fog }}>
       <ThreeCanvas width={width} height={height} shadows gl={{ antialias: true }}>
         <color attach="background" args={[fog]} />
         <fog attach="fog" args={[fog, 4, 16]} />
-        <CameraRig mode={props.camera} p={p} />
+        <CameraRig mode={props.setting === "insert" ? "insert" : props.camera} p={p} />
         <Lights mood={props.lighting} t={t} />
         {props.setting === "interior_night" && <Room />}
         {props.setting === "street_night" && <Street />}
         {props.setting === "forest_dusk" && <Forest />}
         {props.setting === "shop_day" && <Shop />}
+        {props.setting === "insert" && <InsertSet props={props.props ?? []} t={t} />}
         {props.figures.map((f) => (
           <Mannequin key={f.id} f={f} t={t} total={total} />
         ))}
+        <EffectComposer multisampling={0}>
+          <Bloom intensity={0.55} luminanceThreshold={0.62} luminanceSmoothing={0.2} mipmapBlur />
+          <HueSaturation saturation={-0.18} />
+          <BrightnessContrast contrast={0.12} brightness={-0.02} />
+          <Vignette offset={0.28} darkness={0.75} />
+          <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={0.35} />
+        </EffectComposer>
       </ThreeCanvas>
       {/* viñeta cinematográfica */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.75) 100%)" }} />

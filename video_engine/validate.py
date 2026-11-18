@@ -48,6 +48,11 @@ def validate_storyboard(sb: dict) -> list[str]:
     ids = [s["scene_id"] for s in scenes]
     if len(ids) != len(set(ids)):
         errors.append("scene_id duplicados")
+    if sb.get("timing") == "audio_led":
+        seg_scenes = {seg["scene_id"] for seg in sb["narration"].get("segments", [])}
+        silent = [s["scene_id"] for s in scenes if s["scene_id"] not in seg_scenes and s.get("shot_type") != "title_card"]
+        if silent:
+            warnings.append(f"escenas sin narración en modo audio_led (conservan su duración): {silent}")
     orders = sorted(s["order"] for s in scenes)
     if orders != list(range(1, len(scenes) + 1)):
         errors.append("order debe ser 1..N sin huecos")
@@ -58,7 +63,7 @@ def validate_storyboard(sb: dict) -> list[str]:
         gen = s.get("generation_duration_s", s["duration_s"])
         if timeline_duration(s) > gen + 1e-6:
             errors.append(f"{s['scene_id']}: timeline_duration_s ({timeline_duration(s)}) mayor que la duración generada ({gen})")
-    if abs(total - target) > target * DURATION_TOLERANCE:
+    if sb.get("timing") != "audio_led" and abs(total - target) > target * DURATION_TOLERANCE:
         errors.append(f"la suma de escenas ({total}s) se aleja más de un 10% del objetivo ({target}s)")
 
     words = len(re.findall(r"\w+", sb["narration"]["full_text"]))
@@ -113,7 +118,7 @@ def validate_storyboard(sb: dict) -> list[str]:
 CLAIM_STATUS = {"verified_fact", "reported_allegation", "unknown", "dramatic_reconstruction"}
 REPRESENTATIONS = {"figure_with_traits", "generic_figure", "silhouette"}
 RECON_TYPES = {"documented", "illustrative", "hypothetical"}
-SHOT_TYPES = {"reconstruction_3d", "evidence_board", "title_card", "map", "document", "timeline"}
+SHOT_TYPES = {"reconstruction_3d", "evidence_board", "title_card", "map", "document", "timeline", "calendar"}
 JUDICIAL = {"convicted_final", "convicted_appealable", "on_trial", "charged", "investigation_open", "unsolved",
             "acquitted", "closed_no_charges"}
 VIOLENT_TERMS = ("blood", "gore", "wound", "corpse", "dead body", "stab", "shoot ", "gunshot", "knife", " kill",

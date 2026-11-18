@@ -170,6 +170,47 @@ def generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log, max_a
         time.sleep(poll_interval)
 
 
+SEGMENT_LEAD_S = 0.25
+SEGMENT_TAIL_S = 0.45
+MIN_SHOT_S = 2.2
+
+
+def audio_led_timing(sb, plan, cfg, run_dir, allow_fallback, log, state, manifest) -> None:
+    """Guion primero: se sintetiza la narración y cada escena dura lo que dura su frase.
+
+    Escenas sin segmento (p. ej. un rótulo final mudo) conservan su duración.
+    """
+    from .narration import _single_call_segments
+    from .voice import audio_duration
+
+    segs = sb["narration"]["segments"]
+    by_scene: dict[str, list] = {}
+    for seg in segs:
+        by_scene.setdefault(seg["scene_id"], []).append(seg)
+    ordered = [seg for sp in plan.scenes for seg in by_scene.get(sp.scene_id, [])]
+    work = Path(run_dir) / "work"
+    work.mkdir(parents=True, exist_ok=True)
+    files, used, method = _single_call_segments(sb, cfg, work, ordered, allow_fallback, log,
+                                                state.data["stages"].get("voice", {}))
+    engines = [used] * len(files)
+    state.mark_stage("voice", mode="segments", engines=engines, single_call=True, cut=method)
+    durs = [audio_duration(f) for f in files]
+    k = 0
+    for sp in plan.scenes:
+        n = len(by_scene.get(sp.scene_id, []))
+        if not n:
+            continue
+        speech = sum(durs[k:k + n]) + 0.15 * (n - 1)
+        k += n
+        d = round(max(MIN_SHOT_S, SEGMENT_LEAD_S + speech + SEGMENT_TAIL_S), 2)
+        sp.duration_s = d
+        sp.timeline_s = d
+    plan.video_seconds = round(sum(sp.timeline_s for sp in plan.scenes), 2)
+    manifest["timing"] = {"mode": "audio_led", "voice": used,
+                          "scenes": {sp.scene_id: sp.timeline_s for sp in plan.scenes}, "total_s": plan.video_seconds}
+    log.log("audio_led_timing", **manifest["timing"])
+
+
 def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budget: float | None,
         use_whisper: bool, allow_voice_fallback: bool, plan_only: bool) -> dict:
     cfg = load_config()
@@ -219,6 +260,9 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     if plan.est_images_usd:
         budget.reserve(plan.est_images_usd, "imágenes de referencia")
         state.add_spend(None, plan.est_images_usd)
+
+    if provider.capabilities.flexible_durations and sb["narration"].get("segments"):
+        audio_led_timing(sb, plan, cfg, run_dir, allow_voice_fallback, log, state, manifest)
 
     generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log, max_attempts, cfg)
 

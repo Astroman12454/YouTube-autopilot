@@ -10,7 +10,10 @@ import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } fr
 export type BoardItem = { type: "note" | "document" | "stamp" | "photo_placeholder"; text: string };
 export type Board2DProps = {
   duration_s: number;
-  shot_type: "evidence_board" | "title_card";
+  shot_type: "evidence_board" | "title_card" | "document" | "calendar";
+  lines?: string[];          // document: líneas mecanografiadas
+  stamp?: string | null;     // document: sello
+  date?: { month: string; day: string; year: string } | null;  // calendar
   title?: string | null;
   items?: BoardItem[];
   links?: [number, number][];
@@ -61,6 +64,60 @@ export const Board2D: React.FC<Board2DProps> = (props) => {
   const { fps, durationInFrames } = useVideoConfig();
   const p = frame / Math.max(durationInFrames - 1, 1);
   const zoom = 1 + 0.05 * p;
+
+  if (props.shot_type === "document") {
+    const lines = props.lines ?? [];
+    const chars = Math.floor(interpolate(frame, [6, durationInFrames * 0.7], [0, lines.join("").length],
+      { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+    let left = chars;
+    const stampIn = spring({ frame: frame - Math.floor(durationInFrames * 0.72), fps, config: { damping: 9 } });
+    return (
+      <AbsoluteFill style={{ background: "#2a211b", justifyContent: "center", alignItems: "center" }}>
+        <div style={{ transform: `rotate(-2deg) scale(${zoom})`, width: 820, minHeight: 1050, background: "#efe6d2",
+          boxShadow: "0 30px 60px rgba(0,0,0,.6)", padding: "90px 80px", position: "relative",
+          backgroundImage: "repeating-linear-gradient(0deg, rgba(0,0,0,0.03) 0 2px, transparent 2px 46px)" }}>
+          {props.title ? <div style={{ fontFamily: "'DejaVu Sans Mono', monospace", fontSize: 44, fontWeight: 700,
+            color: "#2b2b2b", letterSpacing: 4, marginBottom: 50, textAlign: "center" }}>{props.title}</div> : null}
+          {lines.map((ln, i) => {
+            const shown = ln.slice(0, Math.max(0, left)); left -= ln.length;
+            return <div key={i} style={{ fontFamily: "'DejaVu Sans Mono', monospace", fontSize: 40, color: "#262626",
+              lineHeight: 1.6 }}>{shown}</div>;
+          })}
+          {props.stamp ? <div style={{ position: "absolute", right: 60, bottom: 110, transform: `rotate(-12deg) scale(${1.6 - 0.6 * stampIn})`,
+            opacity: stampIn, border: "8px solid #b3261e", color: "#b3261e", padding: "10px 24px", fontSize: 58, fontWeight: 800,
+            fontFamily: HAND, letterSpacing: 4 }}>{props.stamp}</div> : null}
+        </div>
+        <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,.75) 100%)" }} />
+        {props.lower_third ? <div style={{ position: "absolute", top: 140, left: 80, fontFamily: HAND, fontSize: 34, color: "#fff",
+          borderLeft: "6px solid #c8372d", paddingLeft: 18 }}>{props.lower_third}</div> : null}
+      </AbsoluteFill>
+    );
+  }
+
+  if (props.shot_type === "calendar") {
+    const d = props.date ?? { month: "JULY", day: "4", year: "1959" };
+    const flip = spring({ frame: frame - 6, fps, config: { damping: 14 } });
+    const circle = interpolate(frame, [durationInFrames * 0.4, durationInFrames * 0.75], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    return (
+      <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 40%, #3b332c, #15110e)", justifyContent: "center", alignItems: "center" }}>
+        <div style={{ width: 640, background: "#f1ece2", boxShadow: "0 30px 70px rgba(0,0,0,.7)", transform: `scale(${zoom}) rotateX(${(1 - flip) * 80}deg)`,
+          transformOrigin: "top center", borderRadius: 10, overflow: "hidden" }}>
+          <div style={{ background: "#9c2a22", color: "#fff", fontFamily: HAND, fontSize: 64, fontWeight: 700, textAlign: "center",
+            padding: "26px 0", letterSpacing: 8 }}>{d.month}</div>
+          <div style={{ position: "relative", textAlign: "center", fontFamily: HAND, fontSize: 300, fontWeight: 800, color: "#1d1d1d", padding: "20px 0 0" }}>
+            {d.day}
+            <svg width={420} height={330} style={{ position: "absolute", left: 110, top: 0 }}>
+              <ellipse cx={210} cy={170} rx={180} ry={140} fill="none" stroke="#b3261e" strokeWidth={10}
+                strokeDasharray={1010} strokeDashoffset={1010 * (1 - circle)} />
+            </svg>
+          </div>
+          <div style={{ textAlign: "center", fontFamily: HAND, fontSize: 64, color: "#444", padding: "0 0 34px" }}>{d.year}</div>
+        </div>
+        {props.title ? <div style={{ position: "absolute", top: 260, left: 0, right: 0, textAlign: "center", fontFamily: HAND,
+          fontStyle: "italic", fontSize: 58, color: "#fff", textShadow: "0 3px 10px #000" }}>{props.title}</div> : null}
+      </AbsoluteFill>
+    );
+  }
 
   if (props.shot_type === "title_card") {
     const text = props.text ?? "";

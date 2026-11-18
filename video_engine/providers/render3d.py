@@ -17,7 +17,7 @@ from ..config import ENGINE_DIR
 from .base import Capabilities, PollResult, ProviderError, VideoJob, VideoProvider
 
 RENDER_DIR = ENGINE_DIR / "render3d"
-BOARD_TYPES = ("evidence_board", "title_card")
+BOARD_TYPES = ("evidence_board", "title_card", "document", "calendar")
 
 
 def build_props(job: VideoJob) -> tuple[str, dict]:
@@ -34,7 +34,11 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
     for f in st.get("figures", []):
         c = cast.get(f.get("cast_id"), {})
         rep = c.get("representation", "generic_figure")
-        traits = c.get("traits", {}) if rep == "figure_with_traits" else {}
+        if rep == "figure_with_traits":
+            traits = c.get("traits", {})
+        else:
+            # figuras genéricas: solo vestuario de época no identificativo
+            traits = {k: v for k, v in (c.get("traits") or {}).items() if k in ("hat", "build")}
         if rep == "silhouette":
             traits = {"skin": "dark", "hair_style": "bald"}
         start = f.get("start", [0, 0])
@@ -51,6 +55,7 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
         "figures": figures,
         "label": scene.get("label"),
         "lower_third": scene.get("lower_third"),
+        "props": st.get("props", []),
     }
     return "Scene3D", props
 
@@ -60,7 +65,7 @@ class Render3DProvider(VideoProvider):
 
     def __init__(self, cfg: dict):
         pcfg = cfg["providers"][self.name]
-        self.capabilities = Capabilities(durations=pcfg["durations"], native_audio=False)
+        self.capabilities = Capabilities(durations=pcfg["durations"], native_audio=False, flexible_durations=True)
         self.timeout = pcfg.get("timeout_s", 1200)
         self.workdir = Path(tempfile.mkdtemp(prefix="render3d_"))
         self._jobs: dict[str, VideoJob] = {}
@@ -100,3 +105,10 @@ class Render3DProvider(VideoProvider):
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(result.video_uri, dest)
         return dest
+
+
+def _snap(self, wanted: float) -> float:
+    return round(max(2.0, min(float(wanted), 15.0)), 2)
+
+
+Render3DProvider.snap_duration = _snap  # duraciones libres: no se ajustan a una lista

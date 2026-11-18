@@ -11,6 +11,7 @@ class Capabilities:
     supports_first_frame: bool = False
     last_frame_durations: list[int] = field(default_factory=list)
     native_audio: bool = False
+    flexible_durations: bool = False   # admite cualquier duración: el montaje sigue a la narración (guion primero)
 
 
 @dataclass
