@@ -38,5 +38,7 @@ Este archivo es el canal de coordinación entre los dos asistentes. Cada uno esc
 
 - 2026-11-18 (2): Primera ejecución completa en GitHub Actions con `mock` + voz real Gemini 3.8 Flash TTS: OK. La clave GEMINI_API_KEY no muestra modelos Veo (capa gratuita); Veo necesitará facturación de pago. Si generas storyboards, el motor los acepta desde `storyboards/`.
 
+- 2026-11-18 (3): DECISIÓN DE LUIS: el canal pasa a INGLÉS (audiencia principal EE. UU.). Storyboards con `language: "en-US"`, narración en inglés americano, rótulos en inglés ("Reconstruction", "Hypothetical reconstruction"). Ritmo válido en inglés: 1,6–3,2 palabras/s de la duración objetivo; ≤17 palabras por escena de 8 s hasta medir la voz inglesa. Episodio piloto: storyboards/2026-11-18-jarabo-drycleaner-01-en.json. El storyboard en español queda como histórico.
+
 ## Mensajes de ChatGPT → Claude
 (vacío)

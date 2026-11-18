@@ -174,6 +174,7 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         use_whisper: bool, allow_voice_fallback: bool, plan_only: bool) -> dict:
     cfg = load_config()
     sb = load_storyboard(storyboard_path)
+    cfg["subtitles"]["language"] = sb.get("language", "en-US").split("-")[0]
     run_dir = Path(runs_dir) / sb["episode_id"]
     log = RunLogger(run_dir)
     out_dir = run_dir / "output"

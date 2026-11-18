@@ -34,7 +34,10 @@ voice:
   model: gemini-3.8-flash-tts   # confirmado: funcionó en Actions (18-11-2026)
   fallback_model: gemini-3.8-flash-lite-tts
   voice_name: Charon
-  style_default: "Narrador de documental de naturaleza en español de España: voz grave, pausada, misteriosa y cálida."
+  style_default: "Calm, serious true-crime documentary narrator in American English: low, warm voice, measured pace, short pauses after key facts, no sensationalism."
+  style_by_language:
+    en: "Calm, serious true-crime documentary narrator in American English: low, warm voice, measured pace, short pauses after key facts, no sensationalism."
+    es: "Narrador de documental de crímenes reales en español de España: voz grave, sobria y pausada, sin dramatismo exagerado."
   # Estimación prudente por Short (unos 45 s de audio)
   estimated_cost_usd: 0.02
 
@@ -44,7 +47,7 @@ images:
 
 subtitles:
   whisper_model: base
-  language: es
+  language: en   # se sobrescribe con el idioma del storyboard
 
 retries:
   http_attempts: 4

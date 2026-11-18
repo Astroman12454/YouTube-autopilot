@@ -58,8 +58,8 @@ export const defaultSceneProps: SceneProps = {
     { id: "b", color: "#7a3b3b", x: 1.0, z: 0.0,
       traits: { skin: "brown", hair_color: "grey", hair_style: "receding", glasses: true, build: "heavy" } },
   ],
-  label: "Recreación hipotética",
-  lower_third: "Lugar · fecha (ejemplo)",
+  label: "Hypothetical reconstruction",
+  lower_third: "Place · date (example)",
 };
 
 

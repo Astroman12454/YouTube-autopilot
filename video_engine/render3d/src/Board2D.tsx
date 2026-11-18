@@ -21,12 +21,12 @@ export type Board2DProps = {
 export const defaultBoardProps: Board2DProps = {
   duration_s: 8,
   shot_type: "evidence_board",
-  title: "19–21 de julio de 1958",
+  title: "July 19–21, 1958",
   items: [
-    { type: "note", text: "4 víctimas" },
-    { type: "document", text: "Calle Lope de Rueda" },
-    { type: "photo_placeholder", text: "Tienda" },
-    { type: "stamp", text: "EMPEÑADO" },
+    { type: "note", text: "4 victims" },
+    { type: "document", text: "Lope de Rueda St." },
+    { type: "photo_placeholder", text: "Shop" },
+    { type: "stamp", text: "PAWNED" },
   ],
   links: [[0, 1], [1, 2], [2, 3]],
   lower_third: "Madrid",

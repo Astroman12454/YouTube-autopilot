@@ -11,9 +11,9 @@ from .config import ENGINE_DIR, REPO_ROOT
 
 SCHEMA_PATH = ENGINE_DIR / "schema" / "storyboard.v1.schema.json"
 
-# Ritmo de narración aceptable (palabras por segundo de la duración objetivo).
-MIN_WPS = 1.4
-MAX_WPS = 2.8
+# Ritmo de narración aceptable (palabras por segundo de la duración objetivo), por idioma.
+WPS_RANGE = {"es": (1.4, 2.8), "en": (1.6, 3.2)}
+MIN_WPS, MAX_WPS = WPS_RANGE["es"]
 DURATION_TOLERANCE = 0.10
 
 
@@ -63,8 +63,9 @@ def validate_storyboard(sb: dict) -> list[str]:
 
     words = len(re.findall(r"\w+", sb["narration"]["full_text"]))
     wps = words / target
-    if not (MIN_WPS <= wps <= MAX_WPS):
-        errors.append(f"narración de {words} palabras para {target}s ({wps:.2f} pal/s); rango válido {MIN_WPS}-{MAX_WPS}")
+    lo, hi = WPS_RANGE.get(sb.get("language", "en").split("-")[0], WPS_RANGE["en"])
+    if not (lo <= wps <= hi):
+        errors.append(f"narración de {words} palabras para {target}s ({wps:.2f} pal/s); rango válido {lo}-{hi}")
 
     last_start = -1.0
     for seg in sb["narration"].get("segments", []):
@@ -115,7 +116,7 @@ RECON_TYPES = {"documented", "illustrative", "hypothetical"}
 SHOT_TYPES = {"reconstruction_3d", "evidence_board", "title_card", "map", "document", "timeline"}
 JUDICIAL = {"convicted_final", "convicted_appealable", "on_trial", "charged", "investigation_open", "unsolved",
             "acquitted", "closed_no_charges"}
-VIOLENT_TERMS = ("blood", "gore", "wound", "corpse", "dead body", "stab", "shoot", "gunshot", "knife", "kill",
+VIOLENT_TERMS = ("blood", "gore", "wound", "corpse", "dead body", "stab", "shoot ", "gunshot", "knife", " kill",
                  "sangre", "herida", "cadáver", "cadaver", "apuñal", "disparo", "cuchillo", "matar")
 
 

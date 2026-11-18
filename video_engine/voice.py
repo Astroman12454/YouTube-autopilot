@@ -129,8 +129,9 @@ def _gemini_tts(text: str, style: str, voice_name: str, model: str, dest: Path, 
             raise RuntimeError(f"interactions: {str(first)[:200]} | generateContent: {str(second)[:200]}")
 
 
-def _espeak(text: str, dest: Path) -> Path:
-    subprocess.run(["espeak-ng", "-v", "es", "-s", "150", "-w", str(dest), text], check=True, timeout=600)
+def _espeak(text: str, dest: Path, lang: str = "en") -> Path:
+    voice = {"en": "en-us", "es": "es"}.get(lang, lang)
+    subprocess.run(["espeak-ng", "-v", voice, "-s", "150", "-w", str(dest), text], check=True, timeout=600)
     return dest
 
 
@@ -200,7 +201,8 @@ def synthesize(sb: dict, cfg: dict, dest: Path, allow_fallback: bool, log,
     vcfg = cfg["voice"]
     text = text or sb["narration"]["full_text"]
     voice = sb["narration"].get("voice", {}) or {}
-    style = voice.get("style_prompt") or vcfg["style_default"]
+    lang = sb.get("language", "en-US").split("-")[0]
+    style = voice.get("style_prompt") or vcfg.get("style_by_language", {}).get(lang) or vcfg["style_default"]
     voice_name = voice.get("voice_name") or vcfg["voice_name"]
 
     if engine in (None, "gemini") or (engine and engine.startswith("gemini")):
@@ -217,5 +219,5 @@ def synthesize(sb: dict, cfg: dict, dest: Path, allow_fallback: bool, log,
             if not allow_fallback:
                 raise RuntimeError("Gemini TTS falló y el respaldo está desactivado")
     if engine != "silence" and shutil.which("espeak-ng"):
-        return _espeak(text, dest), "espeak-ng"
+        return _espeak(text, dest, lang), "espeak-ng"
     return _silence(max(len(text.split()) / 2.2, 1.0), dest), "silence"
