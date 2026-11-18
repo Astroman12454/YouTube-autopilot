@@ -61,5 +61,6 @@ budget:
 # Música de tensión sintetizada (sin licencias). volume: nivel antes del ducking bajo la voz.
 music:
   enabled: true
-  volume: 0.14
+  style: tension_v2   # tension_v1 = la del episodio 04
+  volume: 0.16
   bpm: 64

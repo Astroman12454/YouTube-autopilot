@@ -332,14 +332,17 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     mcfg = cfg.get("music", {})
     if mcfg.get("enabled", True):
         try:
-            from .music import write_music
-            music_track = write_music(total_s, run_dir / "work" / "music.wav", bpm=mcfg.get("bpm", 64))
-            manifest["music"] = {"source": "synth_tension", "volume": mcfg.get("volume", 0.14)}
+            from .music import write_track
+            mstyle = (sb.get("style") or {}).get("music") or mcfg.get("style", "tension_v2")
+            cuts = [scene_starts[sp.scene_id] for sp in passed]
+            music_track = write_track(total_s, run_dir / "work" / "music.wav", style=mstyle, cuts=cuts,
+                                      bpm=mcfg.get("bpm", 64))
+            manifest["music"] = {"source": "synth", "style": mstyle, "volume": mcfg.get("volume", 0.16)}
         except Exception as err:  # noqa: BLE001 — la música nunca debe tumbar el render
             log.log("music_error", error=str(err)[:300])
     final = final_mix(video, narration, subs, out_dir / "final.mp4", 0.0,
                       AMBIENT_VOLUME, o["loudness_lufs"], burn_subs=subs is not None, sfx=sfx_track,
-                      music=music_track, music_volume=mcfg.get("volume", 0.14))
+                      music=music_track, music_volume=mcfg.get("volume", 0.16))
     qa = check_final(final, cfg)
     manifest["video"] = {"path": str(final), "width": qa["width"], "height": qa["height"],
                          "duration_s": qa["duration_s"], "fps": o["fps"]}
