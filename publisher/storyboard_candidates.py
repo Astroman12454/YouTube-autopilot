@@ -7,7 +7,7 @@ lexical grounding, engine's own storyboard validator, no identifiable cast,
 and a separate independent audit pass. ALL outputs are drafts and are never
 approved or distributed automatically.
 """
-import argparse, datetime, json, os, re, urllib.error, urllib.request
+import argparse, datetime, json, os, re, time, urllib.error, urllib.request
 from pathlib import Path
 from difflib import SequenceMatcher
 
@@ -33,20 +33,32 @@ def quote_proves_claim(claim,quote,source):
     return True
 
 def gemini_json(prompt,api_key,model):
+    # A single 503 is common on shared free-tier Gemini capacity; retry
+    # modestly and use the already configured text fallback if necessary.
     body={"contents":[{"parts":[{"text":prompt}]}],
           "generationConfig":{"temperature":0.15,"responseMimeType":"application/json","maxOutputTokens":5000}}
-    req=urllib.request.Request(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-        data=json.dumps(body).encode("utf-8"),method="POST",
-        headers={"x-goog-api-key":api_key,"Content-Type":"application/json"})
-    try:
-        with urllib.request.urlopen(req,timeout=90) as r:
-            result=json.load(r)
-    except urllib.error.HTTPError as exc:
-        raise RuntimeError(f"Gemini text generator failed HTTP {exc.code}") from None
-    parts=result["candidates"][0]["content"]["parts"]
-    raw="".join(p.get("text","") for p in parts)
-    return json.loads(raw)
+    last_http=None
+    for candidate in dict.fromkeys([model,"gemini-3.1-flash-lite"]):
+        for attempt in range(2):
+            req=urllib.request.Request(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{candidate}:generateContent",
+                data=json.dumps(body).encode("utf-8"),method="POST",
+                headers={"x-goog-api-key":api_key,"Content-Type":"application/json"})
+            try:
+                with urllib.request.urlopen(req,timeout=90) as response:
+                    result=json.load(response)
+                parts=result["candidates"][0]["content"]["parts"]
+                raw="".join(p.get("text","") for p in parts)
+                return json.loads(raw)
+            except urllib.error.HTTPError as exc:
+                last_http=exc.code
+                if exc.code not in (404,429,500,502,503,504):
+                    raise RuntimeError(f"Gemini text failed HTTP {exc.code}") from None
+                if exc.code == 404: break
+                if attempt==0:time.sleep(4 if exc.code!=429 else 12)
+            except urllib.error.URLError:
+                if attempt==0:time.sleep(4)
+    raise RuntimeError(f"Gemini text unavailable after bounded retries; last HTTP {last_http or 'network'}")
 
 def draft_facts(packet,key,model):
     if packet.get("fact_check_status")!="NOT_REVIEWED" or packet.get("publication_allowed") is not False:
