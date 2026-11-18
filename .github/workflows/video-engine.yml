@@ -145,7 +145,7 @@ jobs:
           EP="${{ steps.pick.outputs.episode_id }}"
           PREV=$(git show origin/renders:renders_out/$EP/attempts.txt 2>/dev/null || echo 0)
           mkdir -p /tmp/pub/$EP
-          cp runs/$EP/output/final.mp4 runs/$EP/output/manifest.json runs/$EP/output/subs.srt /tmp/pub/$EP/ 2>/dev/null || true
+          cp runs/$EP/output/final.mp4 runs/$EP/output/manifest.json runs/$EP/output/subs.srt runs/$EP/output/cover.jpg /tmp/pub/$EP/ 2>/dev/null || true
           git config user.name "video-engine-bot"
           git config user.email "actions@users.noreply.github.com"
           git fetch origin renders --depth=1 || true

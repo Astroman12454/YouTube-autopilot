@@ -22,6 +22,7 @@ export type Board2DProps = {
   links?: [number, number][];
   text?: string | null;
   lower_third?: string | null;
+  hook?: boolean;
 };
 
 export const defaultBoardProps: Board2DProps = {
@@ -62,7 +63,7 @@ const Item: React.FC<{ it: BoardItem; i: number; appear: number }> = ({ it, i, a
   return <div style={{ ...base, background: bg, padding: "26px 30px", maxWidth: 380, fontSize: 48, color: "#1b1b1b" }}>{it.text}</div>;
 };
 
-export const Board2D: React.FC<Board2DProps> = (props) => {
+const Board2DInner: React.FC<Board2DProps> = (props) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const p = frame / Math.max(durationInFrames - 1, 1);
@@ -228,6 +229,21 @@ export const Board2D: React.FC<Board2DProps> = (props) => {
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 50%, rgba(0,0,0,.7) 100%)" }} />
       {props.lower_third ? <div style={{ position: "absolute", top: 140, left: 80, fontFamily: HAND, fontSize: 34, color: "#fff",
         borderLeft: "6px solid #c8372d", paddingLeft: 18, textShadow: "0 2px 6px #000" }}>{props.lower_third}</div> : null}
+    </AbsoluteFill>
+  );
+};
+
+
+/** Entrada con golpe de zoom y destello (sin fundido a negro); más fuerte si es el primer plano del vídeo. */
+export const Board2D: React.FC<Board2DProps> = (props) => {
+  const frame = useCurrentFrame();
+  const kick = props.hook ? 0.2 : 0.07;
+  const punch = 1 + kick * (1 - Math.min(1, frame / (props.hook ? 10 : 7)) ** 0.5);
+  const flash = interpolate(frame, [0, props.hook ? 6 : 3], [props.hook ? 0.5 : 0.15, 0], { extrapolateRight: "clamp" });
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <AbsoluteFill style={{ transform: `scale(${punch})` }}><Board2DInner {...props} /></AbsoluteFill>
+      <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
     </AbsoluteFill>
   );
 };

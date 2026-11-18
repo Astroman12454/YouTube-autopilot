@@ -65,3 +65,8 @@ disponibles y figuras sin ficha se quitan; mapa/línea temporal/documento sin da
 
 **Música (`style.music`)**: auto (por defecto) | dread | pursuit | mystery | noir | dark_trap | heist | courtroom |
 cold_case | psycho | conspiracy.
+
+**Ritmo y gancho (v3.1)**: cámaras `dolly_in | orbit | static | close_up | pan_left | pan_right | wide`. Si dos
+reconstrucciones seguidas repiten cámara, la revisión previa alterna el tamaño de plano (queda en `visual_fallbacks`).
+Cada plano entra con un golpe de zoom corto en vez de fundido a negro; el primero del vídeo, con destello y sacudida.
+**Portada**: `renders_out/<ep>/cover.jpg` (fotograma con el primer personaje + `case.title` en grande).

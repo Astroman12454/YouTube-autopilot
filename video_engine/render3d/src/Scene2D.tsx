@@ -844,16 +844,36 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
   const t = frame / fps;
   const total = durationInFrames / fps;
   const p = Easing.inOut(Easing.cubic)(frame / Math.max(durationInFrames - 1, 1));
-  // cámara: empuje lento con paralaje (el fondo se mueve menos que el primer plano)
-  const zoomBg = props.camera === "static" ? 1.02 : 1.03 + 0.05 * p;
-  const zoomFg = props.camera === "static" ? 1.03 : 1.05 + 0.09 * p;
-  const panX = props.camera === "orbit" ? interpolate(p, [0, 1], [-30, 30]) : 0;
-  const fade = interpolate(frame, [0, 8], [0, 1], { extrapolateRight: "clamp" });
+  // cámara: varios tamaños de plano; el fondo se mueve menos que el primer plano (paralaje)
+  const cam = props.camera;
+  let zoomBg = 1.03 + 0.05 * p;
+  let zoomFg = 1.05 + 0.09 * p;
+  let panX = 0;
+  let fx = W / 2;
+  let fy = H * 0.55;
+  if (cam === "static") { zoomBg = 1.02; zoomFg = 1.03; }
+  if (cam === "orbit") panX = interpolate(p, [0, 1], [-30, 30]);
+  if (cam === "wide") { zoomBg = 1.06 - 0.04 * p; zoomFg = 1.08 - 0.06 * p; }
+  if (cam === "pan_left" || cam === "pan_right") {
+    zoomBg = 1.14; zoomFg = 1.2;
+    panX = interpolate(p, [0, 1], cam === "pan_left" ? [90, -90] : [-90, 90]);
+  }
+  if (cam === "close_up") {
+    const fs = props.figures.length ? props.figures : [{ x: 0, z: 0 } as Figure];
+    fx = W / 2 + (fs.reduce((a, f) => a + (f.walk_to ? (f.x + f.walk_to[0]) / 2 : f.x), 0) / fs.length) * 250;
+    fy = GROUND - 430;
+    zoomBg = 1.5 + 0.08 * p; zoomFg = 1.6 + 0.12 * p;
+  }
+  // entrada: golpe de zoom corto en lugar de fundido a negro (mantiene el ritmo); el primer plano, más fuerte
+  const kick = props.hook ? 0.22 : 0.08;
+  const punch = 1 + kick * (1 - Easing.out(Easing.cubic)(Math.min(1, frame / (props.hook ? 10 : 7))));
+  const shake = props.hook && frame < 12 ? Math.sin(frame * 2.7) * (12 - frame) * 1.2 : 0;
+  const flash = interpolate(frame, [0, props.hook ? 6 : 3], [props.hook ? 0.55 : 0.18, 0], { extrapolateRight: "clamp" });
   const figs = [...props.figures].sort((a, b) => a.z - b.z);
-  const tf = (z: number) => `translate(${W / 2 + panX * z} ${H * 0.55}) scale(${z}) translate(${-W / 2} ${-H * 0.55})`;
+  const tf = (z: number) => `translate(${W / 2 + panX * z + shake} ${H * 0.55}) scale(${z * punch}) translate(${-fx} ${-(fy + (H * 0.55 - fy) * 0)})`;
 
   return (
-    <AbsoluteFill style={{ background: "#000", opacity: fade }}>
+    <AbsoluteFill style={{ background: "#000" }}>
       <svg width={W} height={H}>
         <g transform={tf(zoomBg)}>
           {props.setting === "shop_day" && <Shop t={t} />}
@@ -894,6 +914,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
         </g>
       </svg>
       <Grain seed={7} />
+      <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 48%, rgba(0,0,0,.72) 100%)" }} />
       {props.label ? (
         <div style={{ position: "absolute", top: 140, left: 0, right: 0, textAlign: "center" }}>

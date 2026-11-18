@@ -51,7 +51,8 @@ export type SceneProps = {
     | "courtroom" | "car_night" | "house_interior" | "prison_corridor" | "newsroom" | "police_station";
   /** Objetos para el escenario "insert" (primer plano): folded_suit, telephone, desk_lamp */
   props?: string[];
-  camera: "dolly_in" | "orbit" | "crane_down" | "static";
+  camera: "dolly_in" | "orbit" | "crane_down" | "static" | "close_up" | "pan_left" | "pan_right" | "wide";
+  hook?: boolean;              // primer plano del vídeo: entrada más contundente
   lighting: "lamp" | "moonlight" | "police_lights" | "daylight";
   figures: Figure[];
   label?: string | null;        // p. ej. "Recreación hipotética"

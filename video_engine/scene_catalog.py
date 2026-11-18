@@ -108,4 +108,24 @@ def preflight(sb: dict) -> tuple[dict, list[str], list[str]]:
             st["figures"] = [f for f in figs if f.get("cast_id") in cast_ids]
         if got == "insert" and not st.get("props"):
             warns.append(f"{sid}: inserto sin objetos (plano vacío)")
+    # gancho: el primer plano entra con más fuerza
+    if sb.get("scenes"):
+        sb["scenes"][0]["_hook"] = True
+    # variedad de planos: dos reconstrucciones seguidas con la misma cámara → se alterna el tamaño de plano
+    cycle = ["dolly_in", "close_up", "pan_right", "wide", "pan_left"]
+    prev = None
+    k = 0
+    for sc in sb.get("scenes", []):
+        if sc.get("shot_type", "reconstruction_3d") != "reconstruction_3d":
+            prev = None
+            continue
+        st = sc.setdefault("staging", {})
+        cam = st.get("camera", "dolly_in")
+        if cam == prev:
+            options = [c for c in cycle if c != prev and (c != "close_up" or st.get("figures"))]
+            new = options[k % len(options)]
+            k += 1
+            notes.append(f"{sc.get('scene_id')}: cámara '{cam}' repetida → '{new}' (variedad de planos)")
+            st["camera"] = cam = new
+        prev = cam
     return sb, notes, warns
