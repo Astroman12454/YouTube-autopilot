@@ -1,0 +1,44 @@
+name: ORYNAX - Weekly Health & Insights
+on:
+  schedule:
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'publisher/monitor.py'
+      - '.github/workflows/orynax-monitor.yml'
+permissions:
+  actions: read
+  contents: read
+  issues: write
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Capture platform metrics and CI status (read only)
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 publisher/monitor.py --output /tmp/orynax-health.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orynax-health-and-metrics
+          path: /tmp/orynax-health.json
+          retention-days: 30
+      - name: Report actionable failures via coordination issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json,os,subprocess
+          j=json.load(open('/tmp/orynax-health.json'))
+          failed=j.get('failed_workflows',[])
+          if not failed:
+              print("No failed workflows; no issue comment needed")
+          else:
+              body="ORYNAX automatic weekly monitoring detected failed workflows: "+", ".join(failed)+". Check latest Actions run artifacts."
+              subprocess.run(["gh","api","repos/"+os.environ["GITHUB_REPOSITORY"]+"/issues/1/comments","-f","body="+body],check=False)
+          PY
