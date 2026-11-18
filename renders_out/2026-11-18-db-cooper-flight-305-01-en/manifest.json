@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
+  "status": "succeeded",
+  "ready_for_publish": true,
+  "warnings": [],
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s02",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s03",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s04",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s05",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s06",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s07",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s08",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s09",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s10",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    }
+  ],
+  "qa": {
+    "checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "49.53s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"
+  },
+  "disclosure": {
+    "synthetic_media": true
+  },
+  "plan": {
+    "provider": "render3d",
+    "resolution": "720p",
+    "video_seconds": 40.0,
+    "est_total_usd": 0.02,
+    "est_with_retries_usd": 0.02,
+    "limit_usd": 0.5
+  },
+  "timing": {
+    "mode": "audio_led",
+    "voice": "gemini-3.8-flash-tts",
+    "scenes": {
+      "s01": 6.02,
+      "s02": 5.21,
+      "s03": 4.15,
+      "s04": 4.13,
+      "s05": 4.65,
+      "s06": 4.08,
+      "s07": 5.99,
+      "s08": 4.01,
+      "s09": 3.8,
+      "s10": 7.39
+    },
+    "total_s": 49.43
+  },
+  "cost": {
+    "currency": "USD",
+    "estimated": 0.02,
+    "actual_estimated": 0.0
+  },
+  "voice": {
+    "mode": "segments",
+    "engines": [
+      "gemini-3.8-flash-tts"
+    ],
+    "placements": [
+      {
+        "scene_id": "s01",
+        "start_s": 0.25,
+        "duration_s": 5.32,
+        "end_s": 5.57,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s02",
+        "start_s": 6.27,
+        "duration_s": 4.51,
+        "end_s": 10.78,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s03",
+        "start_s": 11.48,
+        "duration_s": 3.45,
+        "end_s": 14.93,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s04",
+        "start_s": 15.63,
+        "duration_s": 3.43,
+        "end_s": 19.06,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s05",
+        "start_s": 19.76,
+        "duration_s": 3.95,
+        "end_s": 23.71,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s06",
+        "start_s": 24.41,
+        "duration_s": 3.38,
+        "end_s": 27.79,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s07",
+        "start_s": 28.49,
+        "duration_s": 5.29,
+        "end_s": 33.78,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s08",
+        "start_s": 34.48,
+        "duration_s": 3.31,
+        "end_s": 37.79,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s09",
+        "start_s": 38.49,
+        "duration_s": 3.1,
+        "end_s": 41.59,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s10",
+        "start_s": 42.29,
+        "duration_s": 6.69,
+        "end_s": 48.98,
+        "engine": "gemini-3.8-flash-tts"
+      }
+    ],
+    "video_s": 49.43,
+    "overflow": false,
+    "tempo": 1.0,
+    "speech_end_s": 48.98,
+    "silent_tail_s": 0.45
+  },
+  "subtitles": {
+    "path": "runs/2026-11-18-db-cooper-flight-305-01-en/output/subs.ass",
+    "srt_path": "runs/2026-11-18-db-cooper-flight-305-01-en/output/subs.srt",
+    "method": "whisper",
+    "lines": 32
+  },
+  "sfx": true,
+  "music": {
+    "source": "synth",
+    "style": "tension_v2",
+    "volume": 0.16
+  },
+  "video": {
+    "path": "runs/2026-11-18-db-cooper-flight-305-01-en/output/final.mp4",
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 49.53,
+    "fps": 30
+  }
+}
