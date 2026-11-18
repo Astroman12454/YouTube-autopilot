@@ -2,6 +2,11 @@ name: ORYNAX - Buffer Connection Check
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'publisher/buffer_check.py'
+      - '.github/workflows/buffer-connection-check.yml'
 
 permissions:
   contents: read
