@@ -53,7 +53,7 @@ def collect(director_branch: str | None) -> list[tuple[str, Path]]:
     for p in sorted((REPO_ROOT / "storyboards").glob("*.json")):
         found[p.name] = p
     if director_branch:
-        listing = _git("ls-tree", "--name-only", f"origin/{director_branch}", "storyboards/")
+        listing = _git("ls-tree", "-r", "--name-only", f"origin/{director_branch}", "storyboards/")
         incoming = REPO_ROOT / "storyboards" / "_incoming"
         for name in listing.split():
             fname = Path(name).name
