@@ -1,0 +1,76 @@
+name: ORYNAX - Automated Source-Anchored Storyboard Director
+on:
+  schedule:
+    - cron: "30 7 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'publisher/storyboard_candidates.py'
+      - 'publisher/test_storyboard_candidates.py'
+      - '.github/workflows/orynax-director.yml'
+permissions:
+  contents: write
+concurrency:
+  group: orynax-director
+  cancel-in-progress: false
+jobs:
+  director:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install engine schema validator
+        run: python3 -m pip install --disable-pip-version-check 'jsonschema>=4.20,<5'
+      - name: Run source-grounding tests
+        run: PYTHONPATH=. python3 -m unittest discover -s publisher -p 'test_storyboard_candidates.py' -v
+      - name: Select a case not already storyboarded
+        run: |
+          git fetch --depth=1 origin +refs/heads/feature/director:refs/remotes/origin/feature/director
+          python3 - <<'PY'
+          import os,subprocess
+          from pathlib import Path
+          from publisher.research_scout import SOURCE_REGISTRY
+          existing=subprocess.run(["git","ls-tree","-r","--name-only","origin/feature/director","storyboards/"],capture_output=True,text=True,check=True).stdout
+          chosen=None
+          for case in SOURCE_REGISTRY:
+              if case["case_id"] not in existing:
+                  chosen=case["case_id"];break
+          if chosen:
+              with open(os.environ["GITHUB_ENV"],"a") as f:f.write("CASE_ID="+chosen+"\n")
+              print("Selected official-source case",chosen)
+          else:print("No new verified-source case left; no duplicate storyboards.")
+          PY
+      - name: Retrieve FBI source packet
+        if: env.CASE_ID != ''
+        run: |
+          mkdir -p /tmp/orynax-autodirector
+          python3 publisher/research_scout.py --output-dir /tmp/orynax-autodirector
+      - name: Generate candidate with two source checks and actual engine validation
+        if: env.CASE_ID != ''
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TEXT_MODEL: ${{ vars.ORYNAX_GEMINI_TEXT_MODEL || 'gemini-3.8-flash' }}
+        run: |
+          PYTHONPATH=. python3 publisher/storyboard_candidates.py \
+            --research-packet "/tmp/orynax-autodirector/$CASE_ID.json" \
+            --output "/tmp/orynax-autodirector/new-storyboard.json"
+      - name: Publish validated CANDIDATE to director branch (not main)
+        if: env.CASE_ID != ''
+        run: |
+          EP=$(python3 -c 'import json;print(json.load(open("/tmp/orynax-autodirector/new-storyboard.json"))["episode_id"])')
+          git config user.name "orynax-director-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -B feature/director origin/feature/director
+          test ! -e "storyboards/$EP.json" || { echo "Already exists, never overwrite"; exit 1; }
+          cp /tmp/orynax-autodirector/new-storyboard.json "storyboards/$EP.json"
+          git add "storyboards/$EP.json"
+          git commit -m "draft(director): source-anchored case candidate $EP [skip ci]"
+          git push origin feature/director
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orynax-director-source-packets
+          path: /tmp/orynax-autodirector/*.json
+          retention-days: 14
+          if-no-files-found: ignore
