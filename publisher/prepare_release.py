@@ -24,19 +24,63 @@ def prepare(manifest, episode_id, video_url=""):
     if episode_id != EPISODE:
         raise ValueError("Este episodio no tiene aún metadatos revisados")
 
-    title = "The Bloodstained Suit That Exposed a Killer | The Jarabo Case"
-    short = ("In Madrid, a bloodstained suit became a crucial clue in the investigation "
-             "of José María Jarabo. A true-crime story told through cinematic 3D reconstruction.")
-    disclaimer = ("Dramatized 3D reconstruction of a historical criminal case. "
-                  "Visuals are illustrative, not real footage.")
+    # Buffer: YouTube title <=100, text <=5000; TikTok video <=2200;
+    # Instagram <=2196 including line-break counting (2 units each).
+    # Editorial targets are deliberately much shorter than hard platform limits.
+    disclaimer = ("Cinematic 3D dramatization based on a real case. "
+                  "Illustrative scenes, not original footage.")
     descriptions = {
-        "youtube": title + "\n\n" + short + "\n\n" + disclaimer +
-                   "\n\n#TrueCrime #CrimeHistory #ORYNAX",
-        "tiktok": "A bloodstained suit. A deadly secret. The Jarabo case. " +
-                  disclaimer + " #TrueCrime #CrimeStories #ORYNAX",
-        "instagram": title + "\n\n" + short + "\n\n" + disclaimer +
-                     "\n\n#TrueCrime #CrimeDocumentary #3DAnimation #ORYNAX",
+        "youtube": (
+            "The case of José María Jarabo unfolded in Madrid in 1958. "
+            "A bloodstained suit provided investigators with a key lead.\\n\\n"
+            "Discover the investigation in this short, cinematic 3D reconstruction.\\n\\n"
+            + disclaimer + "\\n\\n#TrueCrime #CrimeHistory #Shorts"
+        ),
+        "tiktok": (
+            "A bloodstained suit led police to a killer in 1958 Madrid. "
+            "Would you have spotted the clue? 🔎\\n"
+            + disclaimer + "\\n#TrueCrimeTok #CrimeMystery #JaraboCase #Orynax"
+        ),
+        "instagram": (
+            "One suit. One clue. A case that shocked Madrid. 🔎\\n\\n"
+            "In 1958, bloodstains on a suit helped investigators unravel "
+            "the case of José María Jarabo. Explore the evidence in a "
+            "cinematic 3D reconstruction.\\n\\n"
+            + disclaimer + "\\n\\n"
+            "Save this Reel for more crime-history investigations.\\n"
+            "#TrueCrimeCommunity #CrimeHistory #3DReconstruction "
+            "#HistoricalCrime #Orynax"
+        ),
     }
+    titles = {
+        "youtube": "The Bloodstained Suit That Exposed a Killer | The Jarabo Case",
+        "tiktok": "One bloodstained suit exposed a killer",
+        "instagram": "The Jarabo Case: The Clue Hidden in a Suit",
+    }
+    hashtags = {
+        "youtube": ["#TrueCrime", "#CrimeHistory", "#Shorts"],
+        "tiktok": ["#TrueCrimeTok", "#CrimeMystery", "#JaraboCase", "#Orynax"],
+        "instagram": ["#TrueCrimeCommunity", "#CrimeHistory",
+                      "#3DReconstruction", "#HistoricalCrime", "#Orynax"],
+    }
+    limits = {"youtube": 5000, "tiktok": 2200, "instagram": 2196}
+    def counted_length(channel, value):
+        # Buffer counts UTF-16 code units; Instagram counts each newline as two.
+        length = len(value.encode("utf-16-le")) // 2
+        return length + (value.count("\\n") if channel == "instagram" else 0)
+
+    for channel, description in descriptions.items():
+        if counted_length(channel, description) > limits[channel]:
+            raise ValueError("Texto demasiado largo para " + channel)
+        if channel == "youtube" and (
+            counted_length(channel, titles[channel]) > 100 or
+            any(x in description + titles[channel] for x in "<>")):
+            raise ValueError("Metadatos inválidos para YouTube")
+        expected = " ".join(hashtags[channel])
+        if expected not in description:
+            raise ValueError("Hashtags ausentes en " + channel)
+    if len(set(descriptions.values())) != 3 or len(set(titles.values())) != 3:
+        raise ValueError("Metadatos no diferenciados por plataforma")
     return {
         "schema_version": "1.0",
         "episode_id": episode_id,
@@ -46,7 +90,10 @@ def prepare(manifest, episode_id, video_url=""):
         "editorial_approved": False,
         "synthetic_media": True,
         "video_url": video_url,
-        "channels": {name: {"account": account, "text": descriptions[name]}
+        "channels": {name: {"account": account, "title": titles[name],
+                            "text": descriptions[name], "hashtags": hashtags[name],
+                            "character_limit": limits[name],
+                            "length_counted": counted_length(name, descriptions[name])}
                      for name, account in CHANNELS.items()},
         "status": "DRAFT_NOT_AUTHORIZED",
         "blockers": ["editorial approval", "permanent public HTTPS MP4 URL",
