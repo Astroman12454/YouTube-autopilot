@@ -62,8 +62,10 @@ Se basa en `director/EDITORIAL_POLICY.md` (rama `feature/director`, commit 5a79c
 |---|---|---|
 | `cast_id` | string | |
 | `person_id` | string\|null | Vínculo con `persons[]` |
-| `representation` | enum | Solo `generic_figure` o `silhouette`; **nunca** parecido real |
-| `visual_description` | string | Inglés; rasgos genéricos (complexión, ropa de época) |
+| `representation` | enum | `figure_with_traits` (por defecto para personas con nombre y papel documentado), `generic_figure` o `silhouette`; **nunca** un rostro detallado |
+| `traits` | object | Rasgos visibles **documentados** (decisión de Luis, 18-11-2026): `skin`, `hair_color`, `hair_style`, `facial_hair`, `facial_hair_color`, `glasses`, `build`, `height_rel`, `typical_clothing`. Cada rasgo debe tener `traits_source_ids` (fotografía pública o descripción en una fuente) |
+| `traits_source_ids` | string[] | Obligatorio si hay `traits` |
+| `visual_description` | string | Inglés; resumen de rasgos y ropa de época |
 | `design_lock` | string[] | Para la consistencia entre escenas |
 
 ### `style` (ampliación)
@@ -79,7 +81,7 @@ Se basa en `director/EDITORIAL_POLICY.md` (rama `feature/director`, commit 5a79c
 3. Cada `persons[]` con `role = convicted` necesita `conviction_source_ids`. Si `judicial_status` no es `convicted_*`, ninguna `claim` `verified_fact` puede atribuir la autoría a una persona con nombre.
 4. Cada segmento de narración tiene `claim_ids`, y todas existen. Una `claim` `unknown` no puede presentarse en un segmento sin marcadores de duda (lista: "se desconoce", "presuntamente", "según"…).
 5. Las escenas `hypothetical` llevan `label` y el motor lo quema en pantalla.
-6. `cast[].representation` solo admite `generic_figure` o `silhouette`; no se admiten imágenes de referencia de personas reales.
+6. Rostros: el motor nunca modela facciones (ojos, nariz, boca) ni usa fotos de personas reales como referencia o textura. Rasgos visibles permitidos, solo con fuente: piel, pelo, vello facial, gafas, complexión, altura relativa y ropa. Personas no condenadas, testigos y familiares → `silhouette` sin rasgos. Víctimas → rasgos solo si son públicos y relevantes; si no, `generic_figure`.
 7. Lista de términos prohibidos en `visual_prompt` y `character_action` (sangre, heridas, cadáver, armas en uso, etc.) → se rechaza antes de gastar. Términos de violencia implícita permitidos: puerta entreabierta, luz policial, cinta de escena, objeto caído…
 8. QA visual sobre fotogramas extraídos (Gemini visión): sangre, gore, parecido facial realista, texto falso en pantalla. Si falla, se regenera la escena (con su coste contado) o se bloquea. Siempre consta que se revisaron fotogramas, no el vídeo completo.
 9. `is_minor = true` en una víctima → el storyboard requiere `editorial_flags.minor_victim_reviewed = true` y el manifest marca `monetization_risk: high`.

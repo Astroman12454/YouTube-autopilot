@@ -8,6 +8,17 @@ import { ThreeCanvas } from "@remotion/three";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig, Easing } from "remotion";
 import * as THREE from "three";
 
+/** Rasgos visibles documentados (sin rostro detallado: nunca se modela una cara reconocible). */
+export type Traits = {
+  skin?: "very_light" | "light" | "medium" | "olive" | "brown" | "dark";
+  hair_color?: "black" | "dark_brown" | "brown" | "blond" | "red" | "grey" | "white";
+  hair_style?: "short" | "medium" | "long" | "bald" | "receding" | "ponytail";
+  facial_hair?: "none" | "stubble" | "mustache" | "beard" | "full_beard";
+  facial_hair_color?: Traits["hair_color"];
+  glasses?: boolean;
+  build?: "slim" | "average" | "heavy";
+};
+
 export type Figure = {
   id: string;
   color: string;           // color de ropa (identifica al personaje en todas las escenas)
@@ -15,6 +26,14 @@ export type Figure = {
   z: number;
   walk_to?: [number, number];
   height?: number;         // 0.9–1.1
+  traits?: Traits;
+};
+
+const SKIN_TONES: Record<NonNullable<Traits["skin"]>, string> = {
+  very_light: "#f1d9c8", light: "#e3c0a4", medium: "#c99a76", olive: "#b58c62", brown: "#8d5b3c", dark: "#5a3825",
+};
+const HAIR_COLORS: Record<NonNullable<Traits["hair_color"]>, string> = {
+  black: "#141212", dark_brown: "#3b2618", brown: "#6a4428", blond: "#c9a35c", red: "#8f3b1c", grey: "#8c8c8c", white: "#dddddd",
 };
 
 export type SceneProps = {
@@ -33,17 +52,73 @@ export const defaultSceneProps: SceneProps = {
   camera: "dolly_in",
   lighting: "lamp",
   figures: [
-    { id: "a", color: "#3b5b7a", x: -1.2, z: 0.5, walk_to: [0.2, -0.6] },
-    { id: "b", color: "#7a3b3b", x: 1.4, z: -1.0 },
+    { id: "a", color: "#3b5b7a", x: -0.9, z: 0.8, walk_to: [-0.3, 0.2],
+      traits: { skin: "light", hair_color: "black", hair_style: "short", facial_hair: "full_beard", build: "average" } },
+    { id: "b", color: "#7a3b3b", x: 1.0, z: 0.0,
+      traits: { skin: "brown", hair_color: "grey", hair_style: "receding", glasses: true, build: "heavy" } },
   ],
   label: "Recreación hipotética",
   lower_third: "Lugar · fecha (ejemplo)",
 };
 
-const SKIN = "#c9b8a6";
+
+const Hair: React.FC<{ tr: Traits; y: number }> = ({ tr, y }) => {
+  const style = tr.hair_style ?? "short";
+  const color = HAIR_COLORS[tr.hair_color ?? "dark_brown"];
+  if (style === "bald") return null;
+  const mat = <meshStandardMaterial color={color} roughness={0.9} />;
+  return (
+    <group position={[0, y, 0]}>
+      {/* casquete: más bajo si hay entradas */}
+      <mesh position={[0, style === "receding" ? 0.06 : 0.03, -0.01]} scale={[1.05, style === "receding" ? 0.55 : 0.75, 1.05]}>
+        <sphereGeometry args={[0.155, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />{mat}
+      </mesh>
+      {(style === "medium" || style === "long") && (
+        <mesh position={[0, style === "long" ? -0.12 : -0.05, -0.07]} scale={[1.05, style === "long" ? 1.6 : 1, 0.7]}>
+          <sphereGeometry args={[0.15, 20, 16]} />{mat}
+        </mesh>
+      )}
+      {style === "ponytail" && (
+        <mesh position={[0, -0.08, -0.17]} rotation={[0.4, 0, 0]}>
+          <capsuleGeometry args={[0.04, 0.18, 6, 10]} />{mat}
+        </mesh>
+      )}
+    </group>
+  );
+};
+
+const FacialHair: React.FC<{ tr: Traits; y: number }> = ({ tr, y }) => {
+  const kind = tr.facial_hair ?? "none";
+  if (kind === "none") return null;
+  const color = HAIR_COLORS[tr.facial_hair_color ?? tr.hair_color ?? "dark_brown"];
+  const mat = <meshStandardMaterial color={color} roughness={1} transparent opacity={kind === "stubble" ? 0.45 : 1} />;
+  if (kind === "mustache") {
+    return <mesh position={[0, y - 0.035, 0.135]} scale={[1, 0.35, 0.5]}><sphereGeometry args={[0.05, 12, 8]} />{mat}</mesh>;
+  }
+  const size = kind === "full_beard" ? 1.15 : 1;
+  return (
+    <mesh position={[0, y - 0.07, 0.04]} scale={[1.02 * size, 0.75 * size, 1.0]}>
+      <sphereGeometry args={[0.135, 20, 12, 0, Math.PI * 2, Math.PI / 2.2, Math.PI / 2]} />{mat}
+    </mesh>
+  );
+};
+
+const Glasses: React.FC<{ y: number }> = ({ y }) => (
+  <group position={[0, y + 0.015, 0.14]}>
+    {[-0.055, 0.055].map((gx) => (
+      <mesh key={gx} position={[gx, 0, 0]}>
+        <torusGeometry args={[0.035, 0.006, 8, 20]} />
+        <meshStandardMaterial color={"#111"} />
+      </mesh>
+    ))}
+  </group>
+);
 
 const Mannequin: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, total }) => {
   const h = f.height ?? 1;
+  const tr = f.traits ?? {};
+  const skin = SKIN_TONES[tr.skin ?? "light"];
+  const girth = tr.build === "heavy" ? 1.3 : tr.build === "slim" ? 0.85 : 1;
   const p = f.walk_to ? Math.min(t / (total * 0.75), 1) : 0;
   const eased = Easing.inOut(Easing.quad)(p);
   const x = f.walk_to ? f.x + (f.walk_to[0] - f.x) * eased : f.x;
@@ -51,7 +126,7 @@ const Mannequin: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, to
   const walking = f.walk_to && p < 1;
   const swing = walking ? Math.sin(t * 7) * 0.45 : 0;
   const breathe = Math.sin(t * 1.6) * 0.01;
-  const heading = f.walk_to ? Math.atan2(f.walk_to[0] - f.x, f.walk_to[1] - f.z) : Math.PI;
+  const heading = f.walk_to ? Math.atan2(f.walk_to[0] - f.x, f.walk_to[1] - f.z) : 0;
   const cloth = new THREE.Color(f.color);
   return (
     <group position={[x, 0, z]} rotation={[0, heading, 0]} scale={[h, h, h]}>
@@ -65,7 +140,7 @@ const Mannequin: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, to
         </group>
       ))}
       {/* torso */}
-      <mesh position={[0, 1.3 + breathe, 0]} castShadow>
+      <mesh position={[0, 1.3 + breathe, 0]} scale={[girth, 1, girth]} castShadow>
         <capsuleGeometry args={[0.2, 0.5, 8, 16]} />
         <meshStandardMaterial color={cloth} roughness={0.7} />
       </mesh>
@@ -78,11 +153,14 @@ const Mannequin: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, to
           </mesh>
         </group>
       ))}
-      {/* cabeza sin rasgos (figura genérica, nunca parecido real) */}
+      {/* cabeza sin rostro detallado: solo rasgos visibles documentados */}
       <mesh position={[0, 1.88 + breathe, 0]} castShadow>
         <sphereGeometry args={[0.15, 24, 24]} />
-        <meshStandardMaterial color={SKIN} roughness={0.6} />
+        <meshStandardMaterial color={skin} roughness={0.6} />
       </mesh>
+      <Hair tr={tr} y={1.88 + breathe} />
+      <FacialHair tr={tr} y={1.88 + breathe} />
+      {tr.glasses && <Glasses y={1.88 + breathe} />}
     </group>
   );
 };
@@ -184,6 +262,7 @@ const Lights: React.FC<{ mood: SceneProps["lighting"]; t: number }> = ({ mood, t
   return (
     <>
       <ambientLight intensity={0.18} />
+      <directionalLight position={[0.5, 2.2, 5]} intensity={0.9} color={"#ffe2c4"} />
       <pointLight position={[2.1, 1.4, -1.4]} color={"#ffcf80"} intensity={18 * flicker} distance={9} castShadow />
       <spotLight position={[1.2, 3, -2.5]} angle={0.5} penumbra={0.8} intensity={10} color={"#7fa0ff"} />
     </>
