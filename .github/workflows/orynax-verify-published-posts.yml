@@ -40,7 +40,9 @@ jobs:
               try:
                   s=post_status(post_id,os.environ["BUFFER_API_KEY"])
                   report["checked"][ep+":"+channel]=s
-                  if s["status"]=="error":report["errors"].append(ep+":"+channel)
+                  print("Buffer state",channel,s["status"],s.get("scheduling_type"),s.get("due_at"))
+                  if s["status"] not in ("scheduled","sending","sent") or s.get("scheduling_type")!="automatic":
+                      report["errors"].append(ep+":"+channel+":not_automatic")
               except Exception:
                   report["errors"].append(ep+":"+channel+":unverifiable")
               if len(seen)>=30:break
