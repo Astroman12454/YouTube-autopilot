@@ -27,7 +27,7 @@ def prepare(manifest, episode_id, video_url=""):
     # Buffer: YouTube title <=100, text <=5000; TikTok video <=2200;
     # Instagram <=2196 including line-break counting (2 units each).
     # Editorial targets are deliberately much shorter than hard platform limits.
-    disclaimer = ("Cinematic 3D dramatization based on a real case. "
+    disclaimer = ("Dramatized cinematic 3D reconstruction of a real case. "
                   "Illustrative scenes, not original footage.")
     descriptions = {
         "youtube": (
