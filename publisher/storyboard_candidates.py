@@ -91,19 +91,24 @@ def draft_facts(packet,key,model):
     return facts
 
 def independent_audit(facts,source,key,model):
-    # Second Gemini call; compare quotes vs claims, return item-by-item verdicts.
-    prompt=("Independently check this documentary against the attached historical primary source. "
-            "Assess EACH fact: is the meaning fully supported by its specific quote, without omissions, "
-            "exaggeration, invented dates, or false implications of guilt? "
-            "Return ONLY JSON {\\\"approved\\\": false, \\\"checks\\\": "
-            "[{\\\"index\\\":0,\\\"supported\\\":false}, ...]} "
-            "Set approved true ONLY if all ten checks are supported. "
-            "If any doubt, approved false.\\nFACTS: "+json.dumps(facts,ensure_ascii=False)
-            +"\\nSOURCE: "+source[:11000])
+    """Second independent semantic check, smaller request to respect free-tier quotas."""
+    pairs=[{"index":i,"claim":f["statement"],"primary_source_quote":f["quote"]}
+           for i,f in enumerate(facts)]
+    prompt=(
+      "You are an independent skeptical fact checker. Only compare each historical "
+      "claim against its EXACT verbatim FBI source excerpt; do not rely on memory. "
+      "Evaluate all 10 claim/quote pairs. Set supported=false if attribution, "
+      "meaning, identity, location, chronology or legal status is not fully "
+      "proven by the paired excerpt. Respond ONLY JSON: "
+      '{"approved":false,"checks":[{"index":0,"supported":false}]} '
+      "with EXACTLY 10 checks indexed from 0 to 9. Set approved=true ONLY "
+      "if every claim is proven. INPUT PAIRS:\\n"+
+      json.dumps(pairs,ensure_ascii=False))
     result=gemini_json(prompt,key,model)
     checks=result.get("checks",[])
     if result.get("approved") is not True or len(checks)!=10 or any(
-        c.get("index")!=i or c.get("supported") is not True for i,c in enumerate(checks)):
+        c.get("index")!=i or c.get("supported") is not True
+        for i,c in enumerate(checks)):
         raise ValueError("Independent source audit rejected the script")
 
 def board_for(statement,idx):
