@@ -1,0 +1,41 @@
+{
+  "episode_id": "2026-11-19-enron-2001-01-en",
+  "brand": "ORYNAX",
+  "language": "en",
+  "editorial_approved": false,
+  "case_name": "The Company Collapse That Exposed a Massive Fraud",
+  "verified_summary": "Enron was once celebrated as a powerful company in American energy markets. But financial disclosures concealed serious problems beneath its public reputation. In December two thousand one, the company collapsed into bankruptcy.",
+  "sources": [
+    "https://www.fbi.gov/history/cases-and-criminals/enron"
+  ],
+  "hooks": {
+    "youtube": "The Company Collapse That Exposed a Massive Fraud",
+    "tiktok": "Enron was once celebrated as a powerful company in American energy markets.",
+    "instagram": "The Company Collapse That Exposed a Massive Fraud"
+  },
+  "hashtags": {
+    "youtube": [
+      "#TrueCrime",
+      "#CrimeHistory",
+      "#Shorts"
+    ],
+    "tiktok": [
+      "#TrueCrimeTok",
+      "#HistoryMystery",
+      "#Orynax"
+    ],
+    "instagram": [
+      "#CrimeHistory",
+      "#IllustratedDocumentary",
+      "#Orynax"
+    ]
+  },
+  "editorial_notes": [
+    "DRAFT: Independent verification of all narration claims against original FBI page required prior to public release.",
+    "Illustrative 2D scenes; do not represent generated images as genuine evidence.",
+    "Do not publish without separate editorial approval and video SHA gate."
+  ],
+  "topic_tags": [
+    "court_case"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "episode_id": "2026-11-19-sinatra-kidnapping-1963-01-en",
+  "brand": "ORYNAX",
+  "language": "en",
+  "editorial_approved": false,
+  "case_name": "The Kidnapping of Frank Sinatra's Son",
+  "verified_summary": "A young singer disappeared while staying near Lake Tahoe in December 1963. He was Frank Sinatra Junior, son of an internationally famous performer. Kidnappers took him from a lodge and demanded a ransom.",
+  "sources": [
+    "https://www.fbi.gov/history/cases-and-criminals/frank-sinatra-jr-kidnapping"
+  ],
+  "hooks": {
+    "youtube": "The Kidnapping of Frank Sinatra's Son",
+    "tiktok": "A young singer disappeared while staying near Lake Tahoe in December 1963.",
+    "instagram": "The Kidnapping of Frank Sinatra's Son"
+  },
+  "hashtags": {
+    "youtube": [
+      "#TrueCrime",
+      "#CrimeHistory",
+      "#Shorts"
+    ],
+    "tiktok": [
+      "#TrueCrimeTok",
+      "#HistoryMystery",
+      "#Orynax"
+    ],
+    "instagram": [
+      "#CrimeHistory",
+      "#IllustratedDocumentary",
+      "#Orynax"
+    ]
+  },
+  "editorial_notes": [
+    "DRAFT: Independent verification of all narration claims against original FBI page required prior to public release.",
+    "Illustrative 2D scenes; do not represent generated images as genuine evidence.",
+    "Do not publish without separate editorial approval and video SHA gate."
+  ],
+  "topic_tags": [
+    "kidnapping"
+  ]
+}

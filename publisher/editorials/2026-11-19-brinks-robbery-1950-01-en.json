@@ -1,0 +1,41 @@
+{
+  "episode_id": "2026-11-19-brinks-robbery-1950-01-en",
+  "brand": "ORYNAX",
+  "language": "en",
+  "editorial_approved": false,
+  "case_name": "The Robbery That Took Millions in Minutes",
+  "verified_summary": "Boston witnessed a daring robbery that newspapers called the crime of the century. On January seventeenth, nineteen fifty, armed robbers entered a Brink's facility. Employees were restrained while the gang collected cash and other valuables.",
+  "sources": [
+    "https://www.fbi.gov/history/cases-and-criminals/brinks-robbery"
+  ],
+  "hooks": {
+    "youtube": "The Robbery That Took Millions in Minutes",
+    "tiktok": "Boston witnessed a daring robbery that newspapers called the crime of the century.",
+    "instagram": "The Robbery That Took Millions in Minutes"
+  },
+  "hashtags": {
+    "youtube": [
+      "#TrueCrime",
+      "#CrimeHistory",
+      "#Shorts"
+    ],
+    "tiktok": [
+      "#TrueCrimeTok",
+      "#HistoryMystery",
+      "#Orynax"
+    ],
+    "instagram": [
+      "#CrimeHistory",
+      "#IllustratedDocumentary",
+      "#Orynax"
+    ]
+  },
+  "editorial_notes": [
+    "DRAFT: Independent verification of all narration claims against original FBI page required prior to public release.",
+    "Illustrative 2D scenes; do not represent generated images as genuine evidence.",
+    "Do not publish without separate editorial approval and video SHA gate."
+  ],
+  "topic_tags": [
+    "historical_heist"
+  ]
+}

@@ -1,0 +1,461 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-19-unabomber-1996-01-en",
+  "language": "en-US",
+  "target_duration_s": 40,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "unabomber-1996",
+    "title": "A Published Manifesto Helped Unmask a Bomber",
+    "jurisdiction": "United States",
+    "event_date": "1996-04-03",
+    "judicial_status": "convicted_final",
+    "judicial_status_source_ids": [
+      "fbi_history"
+    ],
+    "judicial_status_checked_at": "2026-11-19"
+  },
+  "persons": [],
+  "sources": [
+    {
+      "source_id": "fbi_history",
+      "type": "government",
+      "primary": true,
+      "publisher": "FBI historical case archive",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/unabomber",
+      "accessed_at": "2026-11-19",
+      "independence_group": "fbi_history"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c1",
+      "text": "For years, investigators hunted a mysterious bomber whose attacks terrified Americans.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_history"
+      ]
+    },
+    {
+      "claim_id": "c2",
+      "text": "The search became one of the longest investigations in FBI history.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_history"
+      ]
+    },
+    {
+      "claim_id": "c3",
+      "text": "In nineteen ninety five, a manifesto circulated through major newspapers.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_history"
+      ]
+    },
+    {
+      "claim_id": "c4",
+      "text": "After reading its language, a family member recognized the possible author.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_history"
+      ]
+    },
+    {
+      "claim_id": "c5",
+      "text": "That lead directed attention toward a remote cabin in Montana.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_history"
+      ]
+    },
+    {
+      "claim_id": "c6",
+      "text": "On April third, nineteen ninety six, agents arrested Ted Kaczynski.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_history"
+      ]
+    },
+    {
+      "claim_id": "c7",
+      "text": "Investigators recovered extensive writings and evidence connected with the bombing campaign.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_history"
+      ]
+    },
+    {
+      "claim_id": "c8",
+      "text": "The case demonstrates how language itself can become a crucial investigative clue.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_history"
+      ]
+    }
+  ],
+  "cast": [],
+  "style": {
+    "look": "Illustrated 2D documentary with original symbolic evidence cards",
+    "render_style": "illustrated_2d",
+    "music": "mystery",
+    "violence_level": "none",
+    "global_negative": "photorealism, gore, real faces, trademarks, falsified documents"
+  },
+  "narration": {
+    "full_text": "For years, investigators hunted a mysterious bomber whose attacks terrified Americans. The search became one of the longest investigations in FBI history. In nineteen ninety five, a manifesto circulated through major newspapers. After reading its language, a family member recognized the possible author. That lead directed attention toward a remote cabin in Montana. On April third, nineteen ninety six, agents arrested Ted Kaczynski. Investigators recovered extensive writings and evidence connected with the bombing campaign. The case demonstrates how language itself can become a crucial investigative clue.",
+    "voice": {
+      "style_prompt": "American English investigative documentary narrator. Calm and precise. Respectful to victims. Do not read scene titles or directions.",
+      "voice_name": "Charon"
+    },
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "For years, investigators hunted a mysterious bomber whose attacks terrified Americans.",
+        "claim_ids": [
+          "c1"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "The search became one of the longest investigations in FBI history.",
+        "claim_ids": [
+          "c2"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "In nineteen ninety five, a manifesto circulated through major newspapers.",
+        "claim_ids": [
+          "c3"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "After reading its language, a family member recognized the possible author.",
+        "claim_ids": [
+          "c4"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "That lead directed attention toward a remote cabin in Montana.",
+        "claim_ids": [
+          "c5"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "On April third, nineteen ninety six, agents arrested Ted Kaczynski.",
+        "claim_ids": [
+          "c6"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "Investigators recovered extensive writings and evidence connected with the bombing campaign.",
+        "claim_ids": [
+          "c7"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "The case demonstrates how language itself can become a crucial investigative clue.",
+        "claim_ids": [
+          "c8"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "title_card",
+      "character_action": "Display an original symbolic documentary graphic without any identifiable person",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "illustrative_documentary_board",
+        "lighting": "muted studio"
+      },
+      "visual_prompt": "Original illustrated 2D documentary card for A Published Manifesto Helped Unmask a Bomber. Depict symbolic archival-style visual elements relevant to this narration: For years, investigators hunted a mysterious bomber whose attacks terrified Americans. No real faces, violence, fabricated photographic evidence, logos or watermarks.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c1"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "board": {
+        "title": "A PUBLISHED MANIFESTO HELPED UNMASK A BOMBER",
+        "lines": [
+          "For years, investigators hunted a mysterious bomber whose attacks terrified Americans."
+        ]
+      }
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Display an original symbolic documentary graphic without any identifiable person",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "illustrative_documentary_board",
+        "lighting": "muted studio"
+      },
+      "visual_prompt": "Original illustrated 2D documentary card for A Published Manifesto Helped Unmask a Bomber. Depict symbolic archival-style visual elements relevant to this narration: The search became one of the longest investigations in FBI history. No real faces, violence, fabricated photographic evidence, logos or watermarks.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c2"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "board": {
+        "title": "CASE FILE 02",
+        "lines": [
+          "The search became one of the longest investigations in FBI history."
+        ]
+      }
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Display an original symbolic documentary graphic without any identifiable person",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "illustrative_documentary_board",
+        "lighting": "muted studio"
+      },
+      "visual_prompt": "Original illustrated 2D documentary card for A Published Manifesto Helped Unmask a Bomber. Depict symbolic archival-style visual elements relevant to this narration: In nineteen ninety five, a manifesto circulated through major newspapers. No real faces, violence, fabricated photographic evidence, logos or watermarks.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c3"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "board": {
+        "title": "CASE FILE 03",
+        "lines": [
+          "In nineteen ninety five, a manifesto circulated through major newspapers."
+        ]
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "timeline",
+      "character_action": "Display an original symbolic documentary graphic without any identifiable person",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "illustrative_documentary_board",
+        "lighting": "muted studio"
+      },
+      "visual_prompt": "Original illustrated 2D documentary card for A Published Manifesto Helped Unmask a Bomber. Depict symbolic archival-style visual elements relevant to this narration: After reading its language, a family member recognized the possible author. No real faces, violence, fabricated photographic evidence, logos or watermarks.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c4"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "board": {
+        "title": "CASE FILE 04",
+        "lines": [
+          "After reading its language, a family member recognized the possible author."
+        ]
+      }
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Display an original symbolic documentary graphic without any identifiable person",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "illustrative_documentary_board",
+        "lighting": "muted studio"
+      },
+      "visual_prompt": "Original illustrated 2D documentary card for A Published Manifesto Helped Unmask a Bomber. Depict symbolic archival-style visual elements relevant to this narration: That lead directed attention toward a remote cabin in Montana. No real faces, violence, fabricated photographic evidence, logos or watermarks.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c5"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "board": {
+        "title": "CASE FILE 05",
+        "lines": [
+          "That lead directed attention toward a remote cabin in Montana."
+        ]
+      }
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Display an original symbolic documentary graphic without any identifiable person",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "illustrative_documentary_board",
+        "lighting": "muted studio"
+      },
+      "visual_prompt": "Original illustrated 2D documentary card for A Published Manifesto Helped Unmask a Bomber. Depict symbolic archival-style visual elements relevant to this narration: On April third, nineteen ninety six, agents arrested Ted Kaczynski. No real faces, violence, fabricated photographic evidence, logos or watermarks.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c6"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "board": {
+        "title": "CASE FILE 06",
+        "lines": [
+          "On April third, nineteen ninety six, agents arrested Ted Kaczynski."
+        ]
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "timeline",
+      "character_action": "Display an original symbolic documentary graphic without any identifiable person",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "illustrative_documentary_board",
+        "lighting": "muted studio"
+      },
+      "visual_prompt": "Original illustrated 2D documentary card for A Published Manifesto Helped Unmask a Bomber. Depict symbolic archival-style visual elements relevant to this narration: Investigators recovered extensive writings and evidence connected with the bombing campaign. No real faces, violence, fabricated photographic evidence, logos or watermarks.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c7"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "board": {
+        "title": "CASE FILE 07",
+        "lines": [
+          "Investigators recovered extensive writings and evidence connected with the bombing campaig"
+        ]
+      }
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Display an original symbolic documentary graphic without any identifiable person",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "illustrative_documentary_board",
+        "lighting": "muted studio"
+      },
+      "visual_prompt": "Original illustrated 2D documentary card for A Published Manifesto Helped Unmask a Bomber. Depict symbolic archival-style visual elements relevant to this narration: The case demonstrates how language itself can become a crucial investigative clue. No real faces, violence, fabricated photographic evidence, logos or watermarks.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c8"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "board": {
+        "title": "CASE FILE 08",
+        "lines": [
+          "The case demonstrates how language itself can become a crucial investigative clue."
+        ]
+      }
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.5,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "reconstruction_note": "Original illustrative representations, not authentic archival footage or evidence.",
+    "sources_in_description": true
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "chatgpt",
+    "created_at": "2026-11-19",
+    "script_model": "GPT-6",
+    "editorial_review": "DRAFT: official source linked; independent line-by-line verification and visual approval required. No auto-approval."
+  },
+  "timing": "audio_led"
+}

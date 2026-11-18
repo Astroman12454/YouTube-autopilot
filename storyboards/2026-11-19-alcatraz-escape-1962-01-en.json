@@ -1,0 +1,461 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-19-alcatraz-escape-1962-01-en",
+  "language": "en-US",
+  "target_duration_s": 40,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "alcatraz-escape-1962",
+    "title": "The Escape From Alcatraz That Still Raises Questions",
+    "jurisdiction": "United States",
+    "event_date": "1962-06-11",
+    "judicial_status": "unsolved",
+    "judicial_status_source_ids": [
+      "fbi_history"
+    ],
+    "judicial_status_checked_at": "2026-11-19"
+  },
+  "persons": [],
+  "sources": [
+    {
+      "source_id": "fbi_history",
+      "type": "government",
+      "primary": true,
+      "publisher": "FBI historical case archive",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/alcatraz-escape",
+      "accessed_at": "2026-11-19",
+      "independence_group": "fbi_history"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c1",
+      "text": "Three prisoners vanished from Alcatraz, the island prison considered almost impossible to escape.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_history"
+      ]
+    },
+    {
+      "claim_id": "c2",
+      "text": "In June 1962, Frank Morris and two brothers secretly prepared their escape.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_history"
+      ]
+    },
+    {
+      "claim_id": "c3",
+      "text": "They worked on openings behind their cells, hiding the changes from guards.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_history"
+      ]
+    },
+    {
+      "claim_id": "c4",
+      "text": "They left handmade dummy heads in their beds to delay discovery.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_history"
+      ]
+    },
+    {
+      "claim_id": "c5",
+      "text": "The men moved through service spaces and reached the prison roof.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_history"
+      ]
+    },
+    {
+      "claim_id": "c6",
+      "text": "They made a makeshift raft and flotation gear using stolen raincoats.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_history"
+      ]
+    },
+    {
+      "claim_id": "c7",
+      "text": "Investigators searched the surrounding water, but the escapees were never located.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_history"
+      ]
+    },
+    {
+      "claim_id": "c8",
+      "text": "The mystery remains whether they survived the dangerous waters beyond Alcatraz.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_history"
+      ]
+    }
+  ],
+  "cast": [],
+  "style": {
+    "look": "Illustrated 2D documentary with original symbolic evidence cards",
+    "render_style": "illustrated_2d",
+    "music": "mystery",
+    "violence_level": "none",
+    "global_negative": "photorealism, gore, real faces, trademarks, falsified documents"
+  },
+  "narration": {
+    "full_text": "Three prisoners vanished from Alcatraz, the island prison considered almost impossible to escape. In June 1962, Frank Morris and two brothers secretly prepared their escape. They worked on openings behind their cells, hiding the changes from guards. They left handmade dummy heads in their beds to delay discovery. The men moved through service spaces and reached the prison roof. They made a makeshift raft and flotation gear using stolen raincoats. Investigators searched the surrounding water, but the escapees were never located. The mystery remains whether they survived the dangerous waters beyond Alcatraz.",
+    "voice": {
+      "style_prompt": "American English investigative documentary narrator. Calm and precise. Respectful to victims. Do not read scene titles or directions.",
+      "voice_name": "Charon"
+    },
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "Three prisoners vanished from Alcatraz, the island prison considered almost impossible to escape.",
+        "claim_ids": [
+          "c1"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "In June 1962, Frank Morris and two brothers secretly prepared their escape.",
+        "claim_ids": [
+          "c2"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "They worked on openings behind their cells, hiding the changes from guards.",
+        "claim_ids": [
+          "c3"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "They left handmade dummy heads in their beds to delay discovery.",
+        "claim_ids": [
+          "c4"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "The men moved through service spaces and reached the prison roof.",
+        "claim_ids": [
+          "c5"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "They made a makeshift raft and flotation gear using stolen raincoats.",
+        "claim_ids": [
+          "c6"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "Investigators searched the surrounding water, but the escapees were never located.",
+        "claim_ids": [
+          "c7"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "The mystery remains whether they survived the dangerous waters beyond Alcatraz.",
+        "claim_ids": [
+          "c8"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "title_card",
+      "character_action": "Display an original symbolic documentary graphic without any identifiable person",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "illustrative_documentary_board",
+        "lighting": "muted studio"
+      },
+      "visual_prompt": "Original illustrated 2D documentary card for The Escape From Alcatraz That Still Raises Questions. Depict symbolic archival-style visual elements relevant to this narration: Three prisoners vanished from Alcatraz, the island prison considered almost impossible to escape. No real faces, violence, fabricated photographic evidence, logos or watermarks.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c1"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "board": {
+        "title": "THE ESCAPE FROM ALCATRAZ THAT STILL RAISES QUEST",
+        "lines": [
+          "Three prisoners vanished from Alcatraz, the island prison considered almost impossible to "
+        ]
+      }
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Display an original symbolic documentary graphic without any identifiable person",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "illustrative_documentary_board",
+        "lighting": "muted studio"
+      },
+      "visual_prompt": "Original illustrated 2D documentary card for The Escape From Alcatraz That Still Raises Questions. Depict symbolic archival-style visual elements relevant to this narration: In June 1962, Frank Morris and two brothers secretly prepared their escape. No real faces, violence, fabricated photographic evidence, logos or watermarks.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c2"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "board": {
+        "title": "CASE FILE 02",
+        "lines": [
+          "In June 1962, Frank Morris and two brothers secretly prepared their escape."
+        ]
+      }
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Display an original symbolic documentary graphic without any identifiable person",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "illustrative_documentary_board",
+        "lighting": "muted studio"
+      },
+      "visual_prompt": "Original illustrated 2D documentary card for The Escape From Alcatraz That Still Raises Questions. Depict symbolic archival-style visual elements relevant to this narration: They worked on openings behind their cells, hiding the changes from guards. No real faces, violence, fabricated photographic evidence, logos or watermarks.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c3"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "board": {
+        "title": "CASE FILE 03",
+        "lines": [
+          "They worked on openings behind their cells, hiding the changes from guards."
+        ]
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "timeline",
+      "character_action": "Display an original symbolic documentary graphic without any identifiable person",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "illustrative_documentary_board",
+        "lighting": "muted studio"
+      },
+      "visual_prompt": "Original illustrated 2D documentary card for The Escape From Alcatraz That Still Raises Questions. Depict symbolic archival-style visual elements relevant to this narration: They left handmade dummy heads in their beds to delay discovery. No real faces, violence, fabricated photographic evidence, logos or watermarks.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c4"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "board": {
+        "title": "CASE FILE 04",
+        "lines": [
+          "They left handmade dummy heads in their beds to delay discovery."
+        ]
+      }
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Display an original symbolic documentary graphic without any identifiable person",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "illustrative_documentary_board",
+        "lighting": "muted studio"
+      },
+      "visual_prompt": "Original illustrated 2D documentary card for The Escape From Alcatraz That Still Raises Questions. Depict symbolic archival-style visual elements relevant to this narration: The men moved through service spaces and reached the prison roof. No real faces, violence, fabricated photographic evidence, logos or watermarks.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c5"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "board": {
+        "title": "CASE FILE 05",
+        "lines": [
+          "The men moved through service spaces and reached the prison roof."
+        ]
+      }
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Display an original symbolic documentary graphic without any identifiable person",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "illustrative_documentary_board",
+        "lighting": "muted studio"
+      },
+      "visual_prompt": "Original illustrated 2D documentary card for The Escape From Alcatraz That Still Raises Questions. Depict symbolic archival-style visual elements relevant to this narration: They made a makeshift raft and flotation gear using stolen raincoats. No real faces, violence, fabricated photographic evidence, logos or watermarks.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c6"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "board": {
+        "title": "CASE FILE 06",
+        "lines": [
+          "They made a makeshift raft and flotation gear using stolen raincoats."
+        ]
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "timeline",
+      "character_action": "Display an original symbolic documentary graphic without any identifiable person",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "illustrative_documentary_board",
+        "lighting": "muted studio"
+      },
+      "visual_prompt": "Original illustrated 2D documentary card for The Escape From Alcatraz That Still Raises Questions. Depict symbolic archival-style visual elements relevant to this narration: Investigators searched the surrounding water, but the escapees were never located. No real faces, violence, fabricated photographic evidence, logos or watermarks.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c7"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "board": {
+        "title": "CASE FILE 07",
+        "lines": [
+          "Investigators searched the surrounding water, but the escapees were never located."
+        ]
+      }
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Display an original symbolic documentary graphic without any identifiable person",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "illustrative_documentary_board",
+        "lighting": "muted studio"
+      },
+      "visual_prompt": "Original illustrated 2D documentary card for The Escape From Alcatraz That Still Raises Questions. Depict symbolic archival-style visual elements relevant to this narration: The mystery remains whether they survived the dangerous waters beyond Alcatraz. No real faces, violence, fabricated photographic evidence, logos or watermarks.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c8"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "board": {
+        "title": "CASE FILE 08",
+        "lines": [
+          "The mystery remains whether they survived the dangerous waters beyond Alcatraz."
+        ]
+      }
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.5,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "reconstruction_note": "Original illustrative representations, not authentic archival footage or evidence.",
+    "sources_in_description": true
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "chatgpt",
+    "created_at": "2026-11-19",
+    "script_model": "GPT-6",
+    "editorial_review": "DRAFT: official source linked; independent line-by-line verification and visual approval required. No auto-approval."
+  },
+  "timing": "audio_led"
+}

@@ -1,0 +1,41 @@
+{
+  "episode_id": "2026-11-19-john-dillinger-1934-01-en",
+  "brand": "ORYNAX",
+  "language": "en",
+  "editorial_approved": false,
+  "case_name": "The Gangster Who Escaped and Became a National Fugitive",
+  "verified_summary": "John Dillinger became a nationwide symbol of America's bank robbery era. His gang carried out robberies across the American Midwest. A dramatic prison escape pushed his name deeper into public attention.",
+  "sources": [
+    "https://www.fbi.gov/history/cases-and-criminals/john-dillinger"
+  ],
+  "hooks": {
+    "youtube": "The Gangster Who Escaped and Became a National Fugitive",
+    "tiktok": "John Dillinger became a nationwide symbol of America's bank robbery era.",
+    "instagram": "The Gangster Who Escaped and Became a National Fugitive"
+  },
+  "hashtags": {
+    "youtube": [
+      "#TrueCrime",
+      "#CrimeHistory",
+      "#Shorts"
+    ],
+    "tiktok": [
+      "#TrueCrimeTok",
+      "#HistoryMystery",
+      "#Orynax"
+    ],
+    "instagram": [
+      "#CrimeHistory",
+      "#IllustratedDocumentary",
+      "#Orynax"
+    ]
+  },
+  "editorial_notes": [
+    "DRAFT: Independent verification of all narration claims against original FBI page required prior to public release.",
+    "Illustrative 2D scenes; do not represent generated images as genuine evidence.",
+    "Do not publish without separate editorial approval and video SHA gate."
+  ],
+  "topic_tags": [
+    "historical_heist"
+  ]
+}

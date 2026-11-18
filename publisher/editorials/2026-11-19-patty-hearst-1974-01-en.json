@@ -1,0 +1,41 @@
+{
+  "episode_id": "2026-11-19-patty-hearst-1974-01-en",
+  "brand": "ORYNAX",
+  "language": "en",
+  "editorial_approved": false,
+  "case_name": "The Heiress Abducted by a Radical Group",
+  "verified_summary": "One evening in nineteen seventy four, armed intruders entered a Berkeley apartment. They abducted nineteen year old college student Patty Hearst. Her kidnappers belonged to the radical Symbionese Liberation Army organization.",
+  "sources": [
+    "https://www.fbi.gov/history/cases-and-criminals/patty-hearst"
+  ],
+  "hooks": {
+    "youtube": "The Heiress Abducted by a Radical Group",
+    "tiktok": "One evening in nineteen seventy four, armed intruders entered a Berkeley apartment.",
+    "instagram": "The Heiress Abducted by a Radical Group"
+  },
+  "hashtags": {
+    "youtube": [
+      "#TrueCrime",
+      "#CrimeHistory",
+      "#Shorts"
+    ],
+    "tiktok": [
+      "#TrueCrimeTok",
+      "#HistoryMystery",
+      "#Orynax"
+    ],
+    "instagram": [
+      "#CrimeHistory",
+      "#IllustratedDocumentary",
+      "#Orynax"
+    ]
+  },
+  "editorial_notes": [
+    "DRAFT: Independent verification of all narration claims against original FBI page required prior to public release.",
+    "Illustrative 2D scenes; do not represent generated images as genuine evidence.",
+    "Do not publish without separate editorial approval and video SHA gate."
+  ],
+  "topic_tags": [
+    "kidnapping"
+  ]
+}

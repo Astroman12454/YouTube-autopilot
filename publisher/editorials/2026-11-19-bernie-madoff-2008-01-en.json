@@ -1,0 +1,41 @@
+{
+  "episode_id": "2026-11-19-bernie-madoff-2008-01-en",
+  "brand": "ORYNAX",
+  "language": "en",
+  "editorial_approved": false,
+  "case_name": "The Investment Empire That Was a Giant Lie",
+  "verified_summary": "Investors believed Bernie Madoff was earning remarkable returns year after year. But the apparent success concealed an enormous fraudulent investment operation. Instead of genuine trading profits, earlier investors were paid using later deposits.",
+  "sources": [
+    "https://www.fbi.gov/history/cases-and-criminals/bernie-madoff"
+  ],
+  "hooks": {
+    "youtube": "The Investment Empire That Was a Giant Lie",
+    "tiktok": "Investors believed Bernie Madoff was earning remarkable returns year after year.",
+    "instagram": "The Investment Empire That Was a Giant Lie"
+  },
+  "hashtags": {
+    "youtube": [
+      "#TrueCrime",
+      "#CrimeHistory",
+      "#Shorts"
+    ],
+    "tiktok": [
+      "#TrueCrimeTok",
+      "#HistoryMystery",
+      "#Orynax"
+    ],
+    "instagram": [
+      "#CrimeHistory",
+      "#IllustratedDocumentary",
+      "#Orynax"
+    ]
+  },
+  "editorial_notes": [
+    "DRAFT: Independent verification of all narration claims against original FBI page required prior to public release.",
+    "Illustrative 2D scenes; do not represent generated images as genuine evidence.",
+    "Do not publish without separate editorial approval and video SHA gate."
+  ],
+  "topic_tags": [
+    "court_case"
+  ]
+}

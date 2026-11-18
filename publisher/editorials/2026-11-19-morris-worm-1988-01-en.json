@@ -1,0 +1,41 @@
+{
+  "episode_id": "2026-11-19-morris-worm-1988-01-en",
+  "brand": "ORYNAX",
+  "language": "en",
+  "editorial_approved": false,
+  "case_name": "The Computer Program That Shook the Early Internet",
+  "verified_summary": "Before social media existed, one computer program disrupted the young internet. In November nineteen eighty eight, a worm spread between connected Unix computers. It exploited several weaknesses and reproduced far faster than expected.",
+  "sources": [
+    "https://www.fbi.gov/history/cases-and-criminals/morris-worm"
+  ],
+  "hooks": {
+    "youtube": "The Computer Program That Shook the Early Internet",
+    "tiktok": "Before social media existed, one computer program disrupted the young internet.",
+    "instagram": "The Computer Program That Shook the Early Internet"
+  },
+  "hashtags": {
+    "youtube": [
+      "#TrueCrime",
+      "#CrimeHistory",
+      "#Shorts"
+    ],
+    "tiktok": [
+      "#TrueCrimeTok",
+      "#HistoryMystery",
+      "#Orynax"
+    ],
+    "instagram": [
+      "#CrimeHistory",
+      "#IllustratedDocumentary",
+      "#Orynax"
+    ]
+  },
+  "editorial_notes": [
+    "DRAFT: Independent verification of all narration claims against original FBI page required prior to public release.",
+    "Illustrative 2D scenes; do not represent generated images as genuine evidence.",
+    "Do not publish without separate editorial approval and video SHA gate."
+  ],
+  "topic_tags": [
+    "forensic_breakthrough"
+  ]
+}
