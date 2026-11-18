@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026-11-18-jarabo-tintoreria-01",
+  "status": "succeeded",
+  "ready_for_publish": false,
+  "warnings": [
+    "voz acelerada x1.09 para que quepa en el montaje",
+    "voz de respaldo (['espeak-ng']): no apta para publicar"
+  ],
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s02",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s03",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s04",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s05",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s06",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    }
+  ],
+  "qa": {
+    "checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "48.03s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"
+  },
+  "disclosure": {
+    "synthetic_media": true
+  },
+  "plan": {
+    "provider": "render3d",
+    "resolution": "720p",
+    "video_seconds": 48,
+    "est_total_usd": 0.02,
+    "est_with_retries_usd": 0.02,
+    "limit_usd": 0.5
+  },
+  "cost": {
+    "currency": "USD",
+    "estimated": 0.02,
+    "actual_estimated": 0.0
+  },
+  "voice": {
+    "mode": "segments",
+    "engines": [
+      "espeak-ng"
+    ],
+    "placements": [
+      {
+        "scene_id": "s01",
+        "start_s": 0.25,
+        "duration_s": 6.91,
+        "end_s": 7.16,
+        "engine": "espeak-ng"
+      },
+      {
+        "scene_id": "s02",
+        "start_s": 8.25,
+        "duration_s": 5.63,
+        "end_s": 13.88,
+        "engine": "espeak-ng"
+      },
+      {
+        "scene_id": "s03",
+        "start_s": 16.25,
+        "duration_s": 5.9,
+        "end_s": 22.15,
+        "engine": "espeak-ng"
+      },
+      {
+        "scene_id": "s04",
+        "start_s": 24.25,
+        "duration_s": 5.69,
+        "end_s": 29.94,
+        "engine": "espeak-ng"
+      },
+      {
+        "scene_id": "s05",
+        "start_s": 32.25,
+        "duration_s": 5.56,
+        "end_s": 37.81,
+        "engine": "espeak-ng"
+      },
+      {
+        "scene_id": "s06",
+        "start_s": 40.25,
+        "duration_s": 7.39,
+        "end_s": 47.64,
+        "engine": "espeak-ng"
+      }
+    ],
+    "video_s": 48,
+    "overflow": false,
+    "tempo": 1.09,
+    "speech_end_s": 47.64,
+    "silent_tail_s": 0.36
+  },
+  "subtitles": {
+    "path": "runs/2026-11-18-jarabo-tintoreria-01/output/subs.ass",
+    "srt_path": "runs/2026-11-18-jarabo-tintoreria-01/output/subs.srt",
+    "method": "whisper",
+    "lines": 27
+  },
+  "video": {
+    "path": "runs/2026-11-18-jarabo-tintoreria-01/output/final.mp4",
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 48.03,
+    "fps": 30
+  }
+}
