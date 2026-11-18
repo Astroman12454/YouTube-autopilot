@@ -114,6 +114,6 @@ def test_extra_speech_detects_read_instructions():
     script = "Antes de verlo el bosque ya anuncia su presencia".split()
     rec = [(0, 0, w) for w in ("Narrador de documental de naturaleza en español " + " ".join(script)).split()]
     out = extra_speech(script, rec)
-    assert out["leading_words"] == 6
+    assert out["leading_words"] == 7
     clean = extra_speech(script, [(0, 0, w) for w in script])
     assert clean["leading_words"] == 0 and clean["trailing_words"] == 0
