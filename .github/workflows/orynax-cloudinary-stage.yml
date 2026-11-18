@@ -1,0 +1,95 @@
+name: ORYNAX - Stage MP4 to Cloudinary
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: 'Rendered episode ID (must end in -en)'
+        required: true
+        type: string
+        default: '2026-11-18-jarabo-drycleaner-01-en'
+      execute_upload:
+        description: 'Upload publicly to Cloudinary (normally leave unchecked)'
+        required: true
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - 'publisher/cloudinary_upload.py'
+      - 'publisher/test_cloudinary_upload.py'
+      - '.github/workflows/orynax-cloudinary-stage.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: orynax-stage
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Offline upload tests
+        run: python3 -m unittest discover -s publisher -p 'test_cloudinary_upload.py' -v
+      - name: Validate requested episode
+        env:
+          INPUT_EPISODE: ${{ inputs.episode_id }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          ep = os.environ.get("INPUT_EPISODE") or "2026-11-18-jarabo-drycleaner-01-en"
+          if not re.fullmatch(r"[a-z0-9][a-z0-9-]{4,100}-en", ep):
+              raise SystemExit("Invalid episode ID")
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write("EPISODE_ID=" + ep + "\n")
+          PY
+      - name: Fetch final MP4 and manifest from renders
+        run: |
+          git fetch --depth=1 origin renders
+          git show "origin/renders:renders_out/${EPISODE_ID}/final.mp4" > /tmp/final.mp4
+          git show "origin/renders:renders_out/${EPISODE_ID}/manifest.json" > /tmp/manifest.json
+      - name: Validate render technical and voice checks
+        run: |
+          python3 - <<'PY'
+          import json,os,pathlib
+          manifest=json.load(open("/tmp/manifest.json"))
+          ep=os.environ["EPISODE_ID"]
+          if manifest.get("episode_id")!=ep or manifest.get("status")!="succeeded":
+              raise SystemExit("Not a successful matching episode")
+          if manifest.get("ready_for_publish") is not True:
+              raise SystemExit("Engine marked this render unready (voice/technical)")
+          if (manifest.get("disclosure") or {}).get("synthetic_media") is not True:
+              raise SystemExit("Missing synthetic disclosure")
+          v=manifest.get("video") or {}
+          if (v.get("width"),v.get("height"))!=(1080,1920):
+              raise SystemExit("Unexpected video size")
+          if not 15 <= float(v.get("duration_s",0)) <= 180:
+              raise SystemExit("Unexpected duration")
+          checks={c["name"]:c.get("passed") for c in (manifest.get("qa") or {}).get("checks",[])}
+          if not all(checks.get(n) is True for n in ("resolution","duration","audio_stream","codec_h264")):
+              raise SystemExit("Technical QA incomplete")
+          if pathlib.Path("/tmp/final.mp4").stat().st_size < 100_000:
+              raise SystemExit("Missing/empty MP4")
+          print("Render technical/voice QA passed; no publication authorized")
+          PY
+      - name: Upload only when explicitly enabled
+        env:
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          CLOUDINARY_UPLOAD_ENABLED: ${{ inputs.execute_upload && 'YES' || 'NO' }}
+        run: |
+          if [ "$CLOUDINARY_UPLOAD_ENABLED" = "YES" ]; then
+            python3 publisher/cloudinary_upload.py --video /tmp/final.mp4 --episode-id "${EPISODE_ID}" --output /tmp/cloudinary-result.json --execute
+          else
+            python3 publisher/cloudinary_upload.py --video /tmp/final.mp4 --episode-id "${EPISODE_ID}" --output /tmp/cloudinary-result.json
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orynax-cloudinary-stage
+          path: /tmp/cloudinary-result.json
+          retention-days: 14

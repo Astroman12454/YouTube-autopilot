@@ -1,48 +1,73 @@
 #!/usr/bin/env python3
-"""Safe OFFLINE Buffer createPost preview: never transmits a request."""
+"""Buffer GraphQL preview; does not call API or create posts."""
 import argparse
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
-PLATFORMS = ("youtube", "tiktok", "instagram")
+PLATFORMS=("youtube","tiktok","instagram")
+
+def graphql_string(s):
+    if not isinstance(s,str):
+        raise ValueError("GraphQL string required")
+    return json.dumps(s,ensure_ascii=True)
+
+def video_post_query(platform, data, video_url, channel_id, save_to_draft=True):
+    if platform not in PLATFORMS:
+        raise ValueError("Unsupported platform")
+    u=urlsplit(video_url)
+    if u.scheme!="https" or not u.hostname or u.username or u.password:
+        raise ValueError("Buffer video URL must be public HTTPS")
+    if not isinstance(channel_id,str) or not channel_id.strip():
+        raise ValueError("Missing Buffer channel ID")
+    title=data.get("title","")
+    if platform=="youtube":
+        if not 1 <= len(title) <= 100 or any(c in title for c in "<>"):
+            raise ValueError("Invalid YouTube title")
+        if any(c in data["text"] for c in "<>"):
+            raise ValueError("Invalid YouTube description")
+        meta="youtube: { title: "+graphql_string(title)+", categoryId: \"24\", madeForKids: false, isAiGenerated: true }"
+    elif platform=="instagram":
+        meta="instagram: { type: reel, shouldShareToFeed: true, isAiGenerated: true }"
+    else:
+        meta="tiktok: { isAiGenerated: true }"
+    # YouTube title is metadata, NOT the first line of its description.
+    return ("mutation CreatePost { createPost(input: { "
+            "text: "+graphql_string(data["text"])+" "
+            "channelId: "+graphql_string(channel_id)+" "
+            "schedulingType: automatic mode: addToQueue "
+            "saveToDraft: "+("true" if save_to_draft else "false")+" "
+            "aiAssisted: true "
+            "metadata: { "+meta+" } "
+            "assets: [{ video: { url: "+graphql_string(video_url)+" } }] "
+            "}) { ... on PostActionSuccess { post { id } } "
+            "... on MutationError { message } } }")
 
 def build_preview(release, channel_ids=None):
-    channel_ids = channel_ids or {}
-    if release.get("status") != "DRAFT_NOT_AUTHORIZED" or release.get("editorial_approved") is not False:
+    channel_ids=channel_ids or {}
+    if release.get("status")!="DRAFT_NOT_AUTHORIZED" or release.get("editorial_approved") is not False:
         raise ValueError("Only unapproved drafts may be previewed")
-    if set(release.get("channels", {})) != set(PLATFORMS):
-        raise ValueError("Unexpected channel set")
-    result = {}
+    if set(release.get("channels",{}))!=set(PLATFORMS):
+        raise ValueError("Unexpected platform set")
+    out={}
     for p in PLATFORMS:
-        url = release.get("video_url", "")
-        cid = channel_ids.get(p)
+        url=release.get("video_url","")
+        cid=channel_ids.get(p)
         if not url or not cid:
-            result[p] = {"ready": False, "missing": ["public MP4 URL" if not url else "channel ID"]}
-            continue
-        # Escape content as GraphQL string literals, not template interpolation.
-        text = json.dumps(release["channels"][p]["text"], ensure_ascii=True)
-        vid = json.dumps(url, ensure_ascii=True)
-        channel = json.dumps(cid, ensure_ascii=True)
-        query = (
-            "mutation CreatePost { createPost(input: { "
-            f"text: {text} channelId: {channel} "
-            "schedulingType: automatic mode: addToQueue "
-            f"assets: [{{video: {{url: {vid}}}}}] "
-            "}) { ... on PostActionSuccess { post { id } } "
-            "... on MutationError { message } } }"
-        )
-        result[p] = {"ready": False, "operation": "OFFLINE_PREVIEW_ONLY", "graphql": query}
-    return result
+            out[p]={"ready":False,"missing":["public MP4 URL" if not url else "channel ID"]}
+        else:
+            out[p]={"ready":False,"operation":"OFFLINE_PREVIEW_ONLY",
+                    "graphql":video_post_query(p,release["channels"][p],url,cid)}
+    return out
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--draft", required=True)
-    parser.add_argument("--output", required=True)
-    args = parser.parse_args()
-    release = json.loads(Path(args.draft).read_text(encoding="utf-8"))
-    preview = build_preview(release)
-    Path(args.output).write_text(json.dumps(preview, indent=2)+"\n", encoding="utf-8")
-    print("Buffer preview created; NO API CALLED")
-
-if __name__ == "__main__":
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--draft",required=True)
+    ap.add_argument("--output",required=True)
+    args=ap.parse_args()
+    release=json.loads(Path(args.draft).read_text(encoding="utf-8"))
+    preview=build_preview(release)
+    Path(args.output).write_text(json.dumps(preview,indent=2)+"\n",encoding="utf-8")
+    print("Buffer preview generated, NO API CALL")
+if __name__=="__main__":
     main()
