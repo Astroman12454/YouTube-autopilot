@@ -31,8 +31,40 @@ jobs:
           assert p["uploaded"] and p["public_access_verified"]
           print("Real Cloudinary test upload verified; no social media publication")
           PY
+      - name: Create three unpublished Buffer test drafts with public test video
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          PYTHONPATH=publisher python3 - <<'PY'
+          import json,os
+          from buffer_check import get_channels
+          from buffer_drafts import identify_accounts,create_drafts
+          result=json.load(open("/tmp/orynax-cloudinary-smoke.json"))
+          release={"episode_id":"2026-11-18-cloudinary-smoke-en",
+                   "status":"DRAFT_NOT_AUTHORIZED","editorial_approved":False,
+                   "technical_qa_passed":True,"synthetic_media":True,
+                   "video_url":result["secure_url"],
+                   "channels":{
+                       "youtube":{"title":"ORYNAX API diagnostic — not for publication",
+                                  "text":"TEST ONLY. Synthetic color bars and tone, not a documentary. #ORYNAX"},
+                       "instagram":{"title":"ORYNAX API diagnostic",
+                                    "text":"TEST ONLY. Do not publish. Synthetic color bars. #ORYNAX"},
+                       "tiktok":{"title":"ORYNAX API diagnostic",
+                                 "text":"TEST ONLY. Do not publish. Synthetic color bars. #ORYNAX"}}}
+          channels=identify_accounts(get_channels(os.environ["BUFFER_API_KEY"]))
+          try:
+              data=create_drafts(release,channels,os.environ["BUFFER_API_KEY"],execute=True)
+          except Exception as exc:
+              # Do not conceal an API integration failure.
+              raise SystemExit("Draft-only Buffer API check failed: "+type(exc).__name__+": "+str(exc))
+          with open("/tmp/orynax-buffer-smoke.json","w") as out:
+              json.dump(data,out,indent=2)
+          print("Buffer API validated: exactly three UNPUBLISHED drafts were created.")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: orynax-cloudinary-live-smoke-report
-          path: /tmp/orynax-cloudinary-smoke.json
+          path: |
+            /tmp/orynax-cloudinary-smoke.json
+            /tmp/orynax-buffer-smoke.json
           retention-days: 14
