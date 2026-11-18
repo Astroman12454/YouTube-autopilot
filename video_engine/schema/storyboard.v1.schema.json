@@ -9,7 +9,6 @@
     "language",
     "target_duration_s",
     "aspect_ratio",
-    "character",
     "narration",
     "scenes",
     "budget"
@@ -151,6 +150,12 @@
                 "type": "number",
                 "minimum": 0,
                 "description": "v1.1.0: segundo de inicio en el montaje; por defecto, inicio de la escena"
+              },
+              "claim_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
               }
             }
           }
@@ -403,6 +408,77 @@
     },
     "provenance": {
       "type": "object"
+    },
+    "content_profile": {
+      "enum": [
+        "fiction_nature",
+        "true_crime"
+      ]
+    },
+    "case": {
+      "type": "object"
+    },
+    "disclosure": {
+      "type": "object"
+    },
+    "editorial_flags": {
+      "type": "object"
+    },
+    "verification_report": {
+      "type": "object"
+    },
+    "persons": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "cast": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "content_profile": {
+            "const": "true_crime"
+          }
+        },
+        "required": [
+          "content_profile"
+        ]
+      },
+      "then": {
+        "required": [
+          "case",
+          "persons",
+          "sources",
+          "claims",
+          "cast",
+          "disclosure"
+        ]
+      },
+      "else": {
+        "required": [
+          "character"
+        ]
+      }
+    }
+  ]
 }

@@ -5,6 +5,7 @@
  */
 import React from "react";
 import { ThreeCanvas } from "@remotion/three";
+import { useThree } from "@react-three/fiber";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig, Easing } from "remotion";
 import * as THREE from "three";
 
@@ -38,9 +39,9 @@ const HAIR_COLORS: Record<NonNullable<Traits["hair_color"]>, string> = {
 
 export type SceneProps = {
   duration_s: number;
-  setting: "interior_night" | "street_night" | "forest_dusk";
+  setting: "interior_night" | "street_night" | "forest_dusk" | "shop_day";
   camera: "dolly_in" | "orbit" | "crane_down" | "static";
-  lighting: "lamp" | "moonlight" | "police_lights";
+  lighting: "lamp" | "moonlight" | "police_lights" | "daylight";
   figures: Figure[];
   label?: string | null;        // p. ej. "Recreación hipotética"
   lower_third?: string | null;  // p. ej. "Madrid · 14 de marzo de 1998"
@@ -201,22 +202,90 @@ const Room: React.FC = () => (
   </group>
 );
 
+/** Tienda (p. ej. tintorería de los años 50): mostrador, barra con trajes colgados, escaparate. */
+const Shop: React.FC = () => (
+  <group>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+      <planeGeometry args={[12, 12]} />
+      <meshStandardMaterial color={"#6b5a48"} roughness={0.8} />
+    </mesh>
+    <mesh position={[0, 2, -3]} receiveShadow>
+      <boxGeometry args={[12, 4, 0.1]} />
+      <meshStandardMaterial color={"#8a7f6c"} roughness={0.95} />
+    </mesh>
+    {/* escaparate con luz de día */}
+    <mesh position={[-2.2, 1.9, -2.94]}>
+      <planeGeometry args={[2.2, 1.8]} />
+      <meshStandardMaterial color={"#cfe0f0"} emissive={"#cfe0f0"} emissiveIntensity={0.9} />
+    </mesh>
+    {/* mostrador */}
+    <mesh position={[1.1, 0.5, -0.9]} castShadow receiveShadow>
+      <boxGeometry args={[2.6, 1.0, 0.7]} />
+      <meshStandardMaterial color={"#5a3f2a"} roughness={0.5} />
+    </mesh>
+    {/* barra con trajes colgados */}
+    <mesh position={[1.2, 2.3, -2.5]}>
+      <cylinderGeometry args={[0.02, 0.02, 3, 8]} />
+      <meshStandardMaterial color={"#333"} />
+    </mesh>
+    {[-0.1, 0.4, 0.9, 1.4, 1.9, 2.4].map((x, i) => (
+      <mesh key={x} position={[x, 1.75, -2.5]} castShadow>
+        <boxGeometry args={[0.42, 1.0, 0.08]} />
+        <meshStandardMaterial color={["#4a4f5c", "#6b6d72", "#3c3a38", "#7c776c", "#2f3b4a", "#5d5348"][i]} roughness={0.9} />
+      </mesh>
+    ))}
+    {/* traje gris claro doblado sobre el mostrador (sin manchas visibles: violencia nunca mostrada) */}
+    <mesh position={[0.7, 1.03, -0.85]}>
+      <boxGeometry args={[0.6, 0.06, 0.4]} />
+      <meshStandardMaterial color={"#b9bcc0"} roughness={0.9} />
+    </mesh>
+  </group>
+);
+
 const Street: React.FC = () => (
   <group>
     <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
       <planeGeometry args={[30, 30]} />
-      <meshStandardMaterial color={"#1f2124"} roughness={0.35} metalness={0.2} />
+      <meshStandardMaterial color={"#2a2c30"} roughness={0.3} metalness={0.25} />
     </mesh>
-    {[-4, 4].map((x) => (
-      <mesh key={x} position={[x, 3, -2]} castShadow receiveShadow>
-        <boxGeometry args={[3, 6, 8]} />
-        <meshStandardMaterial color={"#2c2a2a"} roughness={0.9} />
-      </mesh>
+    {/* fachadas con ventanas iluminadas */}
+    {[-3.2, 3.2].map((x) => (
+      <group key={x}>
+        <mesh position={[x, 3, -2]} castShadow receiveShadow>
+          <boxGeometry args={[2.6, 6, 9]} />
+          <meshStandardMaterial color={"#4a4440"} roughness={0.9} />
+        </mesh>
+        {[0.9, 2.2, 3.5].map((y) => [-4.5, -2.4, -0.3, 1.8].map((z, k) => (
+          <mesh key={`${y}-${z}`} position={[x > 0 ? x - 1.31 : x + 1.31, y, z]} rotation={[0, x > 0 ? -Math.PI / 2 : Math.PI / 2, 0]}>
+            <planeGeometry args={[0.7, 0.9]} />
+            <meshStandardMaterial color={"#f2c879"} emissive={"#f2c879"} emissiveIntensity={(k + y) % 3 === 0 ? 0.9 : 0.05} />
+          </mesh>
+        )))}
+      </group>
     ))}
-    <mesh position={[2.2, 1.6, -0.5]}>
-      <cylinderGeometry args={[0.05, 0.05, 3.2, 8]} />
+    {/* farola */}
+    <mesh position={[1.6, 1.8, 0.2]}>
+      <cylinderGeometry args={[0.05, 0.06, 3.6, 8]} />
       <meshStandardMaterial color={"#111"} />
     </mesh>
+    <mesh position={[1.6, 3.6, 0.2]}>
+      <sphereGeometry args={[0.16, 16, 16]} />
+      <meshStandardMaterial color={"#ffe2a8"} emissive={"#ffd28a"} emissiveIntensity={2} />
+    </mesh>
+    <pointLight position={[1.6, 3.4, 0.2]} color={"#ffd28a"} intensity={30} distance={10} castShadow />
+    {/* coche patrulla genérico (sin logotipos) */}
+    <group position={[-0.6, 0, -1.6]} rotation={[0, 0.35, 0]}>
+      <mesh position={[0, 0.45, 0]} castShadow>
+        <boxGeometry args={[1.6, 0.6, 3.4]} />
+        <meshStandardMaterial color={"#1d1f24"} roughness={0.4} metalness={0.4} />
+      </mesh>
+      <mesh position={[0, 0.95, -0.2]} castShadow>
+        <boxGeometry args={[1.4, 0.45, 1.8]} />
+        <meshStandardMaterial color={"#24272d"} roughness={0.3} metalness={0.4} />
+      </mesh>
+      <mesh position={[-0.3, 1.22, -0.2]}><boxGeometry args={[0.35, 0.12, 0.25]} /><meshStandardMaterial color={"#ff3030"} emissive={"#ff2020"} emissiveIntensity={2} /></mesh>
+      <mesh position={[0.3, 1.22, -0.2]}><boxGeometry args={[0.35, 0.12, 0.25]} /><meshStandardMaterial color={"#3060ff"} emissive={"#2050ff"} emissiveIntensity={2} /></mesh>
+    </group>
   </group>
 );
 
@@ -244,9 +313,19 @@ const Lights: React.FC<{ mood: SceneProps["lighting"]; t: number }> = ({ mood, t
     const phase = Math.floor(t * 3) % 2 === 0;
     return (
       <>
-        <ambientLight intensity={0.15} />
-        <pointLight position={[-3, 2.5, 3]} color={"#ff2a2a"} intensity={phase ? 60 : 8} distance={14} />
-        <pointLight position={[3, 2.5, 3]} color={"#2a5bff"} intensity={phase ? 8 : 60} distance={14} />
+        <ambientLight intensity={0.28} color={"#8090b0"} />
+        <directionalLight position={[-3, 6, 4]} intensity={0.5} color={"#9fb4ff"} />
+        <pointLight position={[-0.9, 1.6, -1.2]} color={"#ff2a2a"} intensity={phase ? 40 : 6} distance={9} />
+        <pointLight position={[-0.3, 1.6, -1.2]} color={"#2a5bff"} intensity={phase ? 6 : 40} distance={9} />
+      </>
+    );
+  }
+  if (mood === "daylight") {
+    return (
+      <>
+        <ambientLight intensity={0.45} color={"#fff4e0"} />
+        <directionalLight position={[-3, 4, 4]} intensity={1.6} color={"#fff1d6"} castShadow />
+        <pointLight position={[-2.2, 2, -2.2]} color={"#dfeaff"} intensity={12} distance={8} />
       </>
     );
   }
@@ -270,20 +349,20 @@ const Lights: React.FC<{ mood: SceneProps["lighting"]; t: number }> = ({ mood, t
 };
 
 const CameraRig: React.FC<{ mode: SceneProps["camera"]; p: number }> = ({ mode, p }) => {
+  const { camera, size } = useThree();
   const e = Easing.inOut(Easing.cubic)(p);
-  let pos: [number, number, number] = [0, 1.7, 6];
-  if (mode === "dolly_in") pos = [interpolate(e, [0, 1], [0.6, 0.2]), 1.6, interpolate(e, [0, 1], [6.5, 3.6])];
-  if (mode === "orbit") pos = [Math.sin(-0.5 + e) * 5, 1.8, Math.cos(-0.5 + e) * 5];
-  if (mode === "crane_down") pos = [0.3, interpolate(e, [0, 1], [5, 1.7]), interpolate(e, [0, 1], [5, 4.2])];
-  return (
-    <perspectiveCamera
-      // @ts-expect-error makeDefault lo gestiona r3f
-      makeDefault
-      position={pos}
-      fov={42}
-      ref={(cam: THREE.PerspectiveCamera | null) => cam?.lookAt(0, 1.2, -0.5)}
-    />
-  );
+  // Encuadre vertical 9:16: cámara baja y cercana, campo de visión amplio
+  let pos: [number, number, number] = [0, 1.3, 4.6];
+  if (mode === "dolly_in") pos = [interpolate(e, [0, 1], [0.5, 0.15]), 1.3, interpolate(e, [0, 1], [5.2, 3.4])];
+  if (mode === "orbit") pos = [Math.sin(-0.5 + e) * 4.2, 1.4, Math.cos(-0.5 + e) * 4.2];
+  if (mode === "crane_down") pos = [0.3, interpolate(e, [0, 1], [4.2, 1.4]), interpolate(e, [0, 1], [4.6, 3.8])];
+  const cam = camera as THREE.PerspectiveCamera;
+  cam.fov = 68;
+  cam.aspect = size.width / size.height;
+  cam.position.set(...pos);
+  cam.lookAt(0, 1.05, -0.8);
+  cam.updateProjectionMatrix();
+  return null;
 };
 
 export const Scene3D: React.FC<SceneProps> = (props) => {
@@ -292,7 +371,8 @@ export const Scene3D: React.FC<SceneProps> = (props) => {
   const t = frame / fps;
   const total = durationInFrames / fps;
   const p = frame / Math.max(durationInFrames - 1, 1);
-  const fog = props.setting === "forest_dusk" ? "#1d2420" : props.setting === "street_night" ? "#0d1016" : "#14110f";
+  const fog = props.setting === "forest_dusk" ? "#1d2420" : props.setting === "street_night" ? "#0d1016"
+    : props.setting === "shop_day" ? "#3a342c" : "#14110f";
   const fadeIn = interpolate(frame, [0, 12], [0, 1], { extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ backgroundColor: fog }}>
@@ -304,6 +384,7 @@ export const Scene3D: React.FC<SceneProps> = (props) => {
         {props.setting === "interior_night" && <Room />}
         {props.setting === "street_night" && <Street />}
         {props.setting === "forest_dusk" && <Forest />}
+        {props.setting === "shop_day" && <Shop />}
         {props.figures.map((f) => (
           <Mannequin key={f.id} f={f} t={t} total={total} />
         ))}

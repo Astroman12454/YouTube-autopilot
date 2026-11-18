@@ -92,10 +92,118 @@ def validate_storyboard(sb: dict) -> list[str]:
         if not s["visual_prompt"].isascii():
             warnings.append(f"{s['scene_id']}: visual_prompt con caracteres no ASCII (¿no está en inglés?)")
 
-    for ref in sb["character"].get("reference_images", []):
+    for ref in (sb.get("character") or {}).get("reference_images", []):
         if ref.get("uri") and not (REPO_ROOT / ref["uri"]).exists():
             errors.append(f"imagen de referencia no encontrada: {ref['uri']}")
+
+    if sb.get("content_profile") == "true_crime":
+        e2, w2 = validate_true_crime(sb)
+        errors += e2
+        warnings += w2
 
     if errors:
         raise StoryboardError(errors)
     return warnings
+
+
+# ---------------------------------------------------------------------------
+# Controles editoriales para casos reales (propuesta v1.2.0)
+# ---------------------------------------------------------------------------
+CLAIM_STATUS = {"verified_fact", "reported_allegation", "unknown", "dramatic_reconstruction"}
+REPRESENTATIONS = {"figure_with_traits", "generic_figure", "silhouette"}
+RECON_TYPES = {"documented", "illustrative", "hypothetical"}
+SHOT_TYPES = {"reconstruction_3d", "evidence_board", "title_card", "map", "document", "timeline"}
+JUDICIAL = {"convicted_final", "convicted_appealable", "on_trial", "charged", "investigation_open", "unsolved",
+            "acquitted", "closed_no_charges"}
+VIOLENT_TERMS = ("blood", "gore", "wound", "corpse", "dead body", "stab", "shoot", "gunshot", "knife", "kill",
+                 "sangre", "herida", "cadáver", "cadaver", "apuñal", "disparo", "cuchillo", "matar")
+
+
+def validate_true_crime(sb: dict) -> tuple[list[str], list[str]]:
+    errors, warnings = [], []
+    sources = {s.get("source_id"): s for s in sb.get("sources", [])}
+    for sid, src in sources.items():
+        if not src.get("url") or not src.get("accessed_at"):
+            errors.append(f"fuente {sid}: faltan url o accessed_at")
+    claims = {c.get("claim_id"): c for c in sb.get("claims", [])}
+    for cid, c in claims.items():
+        if c.get("status") not in CLAIM_STATUS:
+            errors.append(f"claim {cid}: status inválido")
+            continue
+        refs = c.get("source_ids", [])
+        missing = [r for r in refs if r not in sources]
+        if missing:
+            errors.append(f"claim {cid}: fuentes inexistentes {missing}")
+        if c["status"] in ("verified_fact", "reported_allegation") and not refs:
+            errors.append(f"claim {cid}: {c['status']} sin fuentes")
+        if c["status"] == "reported_allegation" and not c.get("attribution"):
+            errors.append(f"claim {cid}: alegación sin atribución")
+        if c["status"] == "verified_fact" and c.get("impact") == "high":
+            srcs = [sources[r] for r in refs if r in sources]
+            primary = any(x.get("primary") for x in srcs)
+            groups = {x.get("independence_group", x.get("source_id")) for x in srcs}
+            if not primary and len(groups) < 2:
+                errors.append(f"claim {cid}: impacto alto sin fuente primaria ni dos independientes")
+
+    case = sb.get("case", {})
+    if case.get("judicial_status") not in JUDICIAL:
+        errors.append("case.judicial_status inválido")
+    if not case.get("judicial_status_source_ids"):
+        errors.append("case: falta judicial_status_source_ids")
+
+    persons = {p.get("person_id"): p for p in sb.get("persons", [])}
+    for pid, p in persons.items():
+        if p.get("role") == "convicted" and not p.get("conviction_source_ids"):
+            errors.append(f"persona {pid}: condenada sin conviction_source_ids")
+        if p.get("is_minor"):
+            if not sb.get("editorial_flags", {}).get("minor_victim_reviewed"):
+                errors.append(f"persona {pid}: menor implicado sin revisión editorial")
+
+    cast = {c.get("cast_id"): c for c in sb.get("cast", [])}
+    for cid, c in cast.items():
+        rep = c.get("representation")
+        if rep not in REPRESENTATIONS:
+            errors.append(f"cast {cid}: representation inválida")
+        if rep == "figure_with_traits":
+            if not c.get("traits_source_ids"):
+                errors.append(f"cast {cid}: rasgos sin traits_source_ids")
+            person = persons.get(c.get("person_id"), {})
+            if person.get("role") in ("accused", "suspect", "witness", "relative"):
+                errors.append(f"cast {cid}: {person.get('role')} debe representarse como silhouette")
+
+    for seg in sb["narration"].get("segments", []):
+        ids = seg.get("claim_ids")
+        if not ids:
+            errors.append(f"segmento {seg['scene_id']}: sin claim_ids")
+        for i in ids or []:
+            if i not in claims:
+                errors.append(f"segmento {seg['scene_id']}: claim inexistente {i}")
+
+    for s in sb["scenes"]:
+        sid = s["scene_id"]
+        shot = s.get("shot_type", "reconstruction_3d")
+        if shot not in SHOT_TYPES:
+            errors.append(f"{sid}: shot_type inválido")
+        eb = s.get("evidence_basis") or {}
+        if eb.get("reconstruction_type") not in RECON_TYPES:
+            errors.append(f"{sid}: falta evidence_basis.reconstruction_type")
+        for i in eb.get("claim_ids", []):
+            if i not in claims:
+                errors.append(f"{sid}: evidence_basis con claim inexistente {i}")
+        if eb.get("reconstruction_type") == "hypothetical" and not s.get("label"):
+            errors.append(f"{sid}: escena hipotética sin rótulo")
+        text = f"{s.get('visual_prompt', '')} {s.get('character_action', '')}".lower()
+        bad = [t for t in VIOLENT_TERMS if t in text]
+        if bad:
+            errors.append(f"{sid}: términos de violencia explícita en el prompt visual: {bad}")
+        for f in (s.get("staging") or {}).get("figures", []):
+            if f.get("cast_id") not in cast:
+                errors.append(f"{sid}: figura con cast_id inexistente {f.get('cast_id')}")
+
+    style = sb.get("style", {})
+    if style.get("violence_level", "none") not in ("none", "implied"):
+        errors.append("style.violence_level debe ser none o implied")
+    d = sb.get("disclosure", {})
+    if not (d.get("synthetic_visuals") is True and d.get("sources_in_description") is True and d.get("reconstruction_note")):
+        errors.append("disclosure incompleto (synthetic_visuals, sources_in_description, reconstruction_note)")
+    return errors, warnings

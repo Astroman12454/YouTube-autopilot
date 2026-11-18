@@ -61,7 +61,7 @@ def build_plan(sb: dict, provider: VideoProvider, cfg: dict, max_budget_override
             est_cost_usd=provider.estimate_cost(dur, resolution),
         ))
 
-    has_canonical = any(r.get("uri") for r in sb["character"].get("reference_images", []))
+    has_canonical = any(r.get("uri") for r in (sb.get("character") or {}).get("reference_images", []))
     if images and not has_canonical:
         images += 1  # imagen canónica del personaje
 

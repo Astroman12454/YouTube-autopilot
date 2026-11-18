@@ -12,13 +12,13 @@ on:
     inputs:
       storyboard:
         description: "Ruta del storyboard JSON"
-        default: "storyboards/2026-11-18-pikachu-bosque-02.json"
+        default: "storyboards/2026-11-18-jarabo-tintoreria-01.json"
         required: true
       provider:
         description: "Generador de vídeo (mock = gratis, clips de prueba)"
         type: choice
-        options: [mock, veo-3.1-lite]
-        default: mock
+        options: [render3d, mock, veo-3.1-lite]
+        default: render3d
       max_budget:
         description: "Tope de gasto en USD para esta ejecución"
         default: "0"
@@ -37,21 +37,21 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write   # para publicar el MP4 en la rama "renders"
 
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
 
       - name: Comprobar autorización de gasto
         env:
-          PROVIDER: ${{ inputs.provider || 'mock' }}
+          PROVIDER: ${{ inputs.provider || 'render3d' }}
           CONFIRM: ${{ inputs.confirm_paid || 'NO' }}
         run: |
-          if [ "$PROVIDER" != "mock" ] && [ "$CONFIRM" != "SI" ]; then
+          if [ "$PROVIDER" != "mock" ] && [ "$PROVIDER" != "render3d" ] && [ "$CONFIRM" != "SI" ]; then
             echo "::error::Proveedor de pago sin confirmación. Escribe SI en confirm_paid."
             exit 1
           fi
@@ -73,6 +73,18 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r video_engine/requirements.txt
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: video_engine/render3d/package-lock.json
+
+      - name: Instalar motor 3D (Three.js + Remotion)
+        working-directory: video_engine/render3d
+        run: |
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+
       - name: Caché del modelo de subtítulos
         uses: actions/cache@v4
         with:
@@ -89,22 +101,44 @@ jobs:
         run: python -m video_engine.diagnose
 
       - name: Generar vídeo
-        timeout-minutes: 25
+        timeout-minutes: 45
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          STORYBOARD: ${{ inputs.storyboard || 'storyboards/2026-11-18-pikachu-bosque-02.json' }}
-          PROVIDER: ${{ inputs.provider || 'mock' }}
+          STORYBOARD: ${{ inputs.storyboard || 'storyboards/2026-11-18-jarabo-tintoreria-01.json' }}
+          PROVIDER: ${{ inputs.provider || 'render3d' }}
           MAX_BUDGET: ${{ inputs.max_budget || '0' }}
           VOICE_FALLBACK: ${{ github.event_name == 'push' || inputs.allow_voice_fallback }}
         run: |
           ARGS="$STORYBOARD --provider $PROVIDER --runs-dir runs"
-          if [ "$PROVIDER" != "mock" ]; then ARGS="$ARGS --max-budget $MAX_BUDGET"; fi
+          if [ "$PROVIDER" != "mock" ] && [ "$PROVIDER" != "render3d" ]; then ARGS="$ARGS --max-budget $MAX_BUDGET"; fi
           if [ "$VOICE_FALLBACK" = "true" ]; then ARGS="$ARGS --allow-voice-fallback"; fi
           python -m video_engine.generator $ARGS
 
       - name: Mostrar manifest
         if: always()
         run: cat runs/*/output/manifest.json 2>/dev/null || echo "sin manifest"
+
+      - name: Publicar MP4 en la rama "renders"
+        if: success()
+        run: |
+          set -e
+          EP=$(ls runs | head -1)
+          mkdir -p /tmp/pub/$EP
+          cp runs/$EP/output/final.mp4 runs/$EP/output/manifest.json runs/$EP/output/subs.srt /tmp/pub/$EP/ 2>/dev/null || true
+          git config user.name "video-engine-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin renders --depth=1 || true
+          if git rev-parse --verify origin/renders >/dev/null 2>&1; then
+            git checkout -B renders origin/renders
+          else
+            git checkout --orphan renders
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          rm -rf "renders_out/$EP"; mkdir -p renders_out
+          cp -r /tmp/pub/$EP renders_out/
+          git add renders_out/$EP
+          git commit -m "render $EP (run ${{ github.run_number }})" || echo "sin cambios"
+          git push origin renders
 
       - name: Guardar resultado
         if: always()

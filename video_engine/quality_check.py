@@ -30,7 +30,7 @@ def frozen_seconds(path: Path) -> float:
     return _detect(path, "freezedetect=n=0.001:d=1.5", r"freeze_duration: ([\d.]+)")
 
 
-def check_clip(path: Path, planned_s: float, strict_motion: bool = True) -> dict:
+def check_clip(path: Path, planned_s: float, strict_motion: bool = True, allow_black: bool = False) -> dict:
     """Valida un clip descargado. Devuelve {'passed': bool, 'checks': [...]}."""
     checks = []
     try:
@@ -42,8 +42,9 @@ def check_clip(path: Path, planned_s: float, strict_motion: bool = True) -> dict
     checks.append({"name": "video_stream", "passed": bool(v)})
     checks.append({"name": "duration", "passed": dur >= planned_s * 0.9, "detail": f"{dur:.2f}s / {planned_s}s"})
     if v:
-        black = black_seconds(path)
-        checks.append({"name": "not_black", "passed": black < dur * 0.3, "detail": f"{black:.2f}s negro"})
+        if not allow_black:
+            black = black_seconds(path)
+            checks.append({"name": "not_black", "passed": black < dur * 0.3, "detail": f"{black:.2f}s negro"})
         if strict_motion:
             frozen = frozen_seconds(path)
             checks.append({"name": "has_motion", "passed": frozen < dur * 0.5, "detail": f"{frozen:.2f}s congelado"})

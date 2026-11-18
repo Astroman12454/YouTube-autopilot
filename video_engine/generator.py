@@ -31,7 +31,7 @@ AMBIENT_VOLUME = 0.6
 
 
 def build_prompt(sb: dict, scene: dict) -> str:
-    ch, style = sb["character"], sb.get("style", {})
+    ch, style = sb.get("character") or {"visual_description": "", "design_lock": []}, sb.get("style", {})
     env = scene["environment"]
     parts = [
         scene["visual_prompt"],
@@ -39,7 +39,7 @@ def build_prompt(sb: dict, scene: dict) -> str:
         f"Camera: {scene['camera']['shot']}, {scene['camera']['movement']}"
         + (f", {scene['camera']['lens_mm']}mm lens." if scene["camera"].get("lens_mm") else "."),
         f"Setting: {env['location']}" + "".join(f", {env[k]}" for k in ("time_of_day", "weather", "lighting") if env.get(k)) + ".",
-        f"Creature design (must stay identical): {ch['visual_description']}",
+        f"Character design (must stay identical): {ch['visual_description']}" if ch.get("visual_description") else "",
     ]
     if ch.get("design_lock"):
         parts.append("Locked traits: " + ", ".join(ch["design_lock"]) + ".")
@@ -51,7 +51,7 @@ def build_prompt(sb: dict, scene: dict) -> str:
 
 
 def negative_prompt(sb: dict) -> str:
-    items = [sb.get("style", {}).get("global_negative", ""), ", ".join(sb["character"].get("avoid", []))]
+    items = [sb.get("style", {}).get("global_negative", ""), ", ".join((sb.get("character") or {}).get("avoid", []))]
     return ", ".join(x for x in items if x)
 
 
@@ -96,7 +96,8 @@ def generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log, max_a
         budget.reserve(cost, f"escena {sp.scene_id} intento {attempt}")
         job = VideoJob(scene_id=sp.scene_id, prompt=build_prompt(sb, scene), duration_s=sp.duration_s,
                        resolution=plan.resolution, negative_prompt=negative_prompt(sb),
-                       first_frame=first, last_frame=last, attempt=attempt)
+                       first_frame=first, last_frame=last, attempt=attempt,
+                       extra={"scene": scene, "cast": sb.get("cast", [])})
         try:
             op = provider.submit(job)
         except PolicyRejected as err:
@@ -158,7 +159,8 @@ def generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log, max_a
                 state.update_scene(sid, status="failed", errors=sc["errors"] + [f"descarga: {err}"])
                 continue
             planned = next(p.duration_s for p in order if p.scene_id == sid)  # duración generada
-            qa = check_clip(dest, planned)
+            shot = scenes_by_id[sid].get("shot_type", "reconstruction_3d")
+            qa = check_clip(dest, planned, strict_motion=shot != "title_card", allow_black=shot == "title_card")
             if qa["passed"]:
                 state.update_scene(sid, status="passed", clip=str(dest), qa=qa)
                 log.log("scene_passed", scene=sid, attempt=sc["attempts"])

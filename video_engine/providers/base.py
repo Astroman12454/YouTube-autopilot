@@ -24,6 +24,7 @@ class VideoJob:
     first_frame: Path | None = None
     last_frame: Path | None = None
     attempt: int = 1
+    extra: dict = field(default_factory=dict)  # datos de la escena para proveedores procedurales
 
 
 @dataclass
