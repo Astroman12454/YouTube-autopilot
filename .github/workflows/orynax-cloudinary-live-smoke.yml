@@ -13,6 +13,8 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Generate clearly labeled synthetic non-crime test MP4
         run: |
           ffmpeg -hide_banner -loglevel error -y -f lavfi -i "testsrc=size=720x1280:rate=12" -f lavfi -i "sine=frequency=380:sample_rate=44100" -t 8 -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p -c:a aac -b:a 48k /tmp/orynax-smoke.mp4
