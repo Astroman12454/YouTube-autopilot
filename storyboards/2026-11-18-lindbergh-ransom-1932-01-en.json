@@ -282,10 +282,11 @@
       "lower_third": null,
       "board": {
         "title": "MARCH 1, 1932",
-        "lines": [
-          "MARCH 1, 1932"
-        ],
-        "stamp": "ILLUSTRATION"
+        "date": {
+          "month": "MAR",
+          "day": "1",
+          "year": "1932"
+        }
       }
     },
     {
@@ -406,10 +407,26 @@
       "lower_third": null,
       "board": {
         "title": "RANSOM MONEY",
-        "lines": [
-          "RANSOM MONEY"
+        "items": [
+          {
+            "type": "note",
+            "text": "RANSOM MONEY"
+          },
+          {
+            "type": "document",
+            "text": "Case file"
+          },
+          {
+            "type": "stamp",
+            "text": "ILLUSTRATION"
+          }
         ],
-        "stamp": "ILLUSTRATION"
+        "links": [
+          [
+            0,
+            1
+          ]
+        ]
       }
     },
     {
@@ -529,11 +546,7 @@
       "label": "Illustration",
       "lower_third": null,
       "board": {
-        "title": "1936 / CASE CLOSED",
-        "lines": [
-          "1936 / CASE CLOSED"
-        ],
-        "stamp": "ILLUSTRATION"
+        "text": "1936 / CASE CLOSED"
       }
     }
   ],
