@@ -1,0 +1,25 @@
+name: ORYNAX - Cloudinary Connection Check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'publisher/cloudinary_check.py'
+      - 'publisher/test_cloudinary_check.py'
+      - '.github/workflows/cloudinary-connection-check.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run offline checks
+        run: python3 -m unittest discover -s publisher -p 'test_cloudinary_check.py' -v
+      - name: Verify Cloudinary API (read-only ping)
+        env:
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+        run: python3 publisher/cloudinary_check.py
