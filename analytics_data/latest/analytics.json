@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-18T22:57:10.077899+00:00",
+  "generated_at": "2026-11-18T22:58:17.657936+00:00",
   "method": "daily cumulative Buffer snapshots, no estimated missing data",
   "posts": [
     {
@@ -16,7 +16,7 @@
       "metrics": {},
       "metrics_missing": true,
       "metrics_updated_at": null,
-      "observed_at": "2026-11-18T22:57:09.416240+00:00",
+      "observed_at": "2026-11-18T22:58:17.300784+00:00",
       "last_metric_observed": null,
       "hashtags": [
         "#dbcooper",
@@ -32,7 +32,7 @@
       },
       "view_growth_since_first_snapshot": null,
       "age_hours": null,
-      "sample_count": 2
+      "sample_count": 3
     },
     {
       "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
@@ -57,7 +57,7 @@
       },
       "metrics_missing": false,
       "metrics_updated_at": "2026-11-18T22:34:47.411Z",
-      "observed_at": "2026-11-18T22:57:09.416240+00:00",
+      "observed_at": "2026-11-18T22:58:17.300784+00:00",
       "last_metric_observed": "2026-11-18T22:56:06.485722+00:00",
       "hashtags": [
         "#dbcooper",
@@ -72,7 +72,7 @@
       },
       "view_growth_since_first_snapshot": null,
       "age_hours": null,
-      "sample_count": 2
+      "sample_count": 3
     },
     {
       "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
@@ -93,7 +93,7 @@
       },
       "metrics_missing": false,
       "metrics_updated_at": "2026-11-18T22:34:44.906Z",
-      "observed_at": "2026-11-18T22:57:09.416240+00:00",
+      "observed_at": "2026-11-18T22:58:17.300784+00:00",
       "last_metric_observed": "2026-11-18T22:56:06.485722+00:00",
       "hashtags": [
         "#dbcooper",
@@ -107,7 +107,7 @@
       },
       "view_growth_since_first_snapshot": null,
       "age_hours": null,
-      "sample_count": 2
+      "sample_count": 3
     }
   ],
   "platforms": {
@@ -144,6 +144,60 @@
       "underperforming": [],
       "definition_warning": "views, reach and impressions can differ among platforms; only within-network rankings are comparable"
     }
+  },
+  "episode_comparison": {
+    "2026-11-18-db-cooper-flight-305-01-en": {
+      "instagram": {
+        "status": "scheduled",
+        "views": null,
+        "likes": null,
+        "comments": null,
+        "like_rate": null,
+        "comment_rate": null
+      },
+      "tiktok": {
+        "status": "scheduled",
+        "views": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "like_rate": null,
+        "comment_rate": null
+      },
+      "youtube": {
+        "status": "scheduled",
+        "views": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
+        "like_rate": null,
+        "comment_rate": null
+      }
+    }
+  },
+  "observed_channel_growth": {
+    "youtube": [
+      {
+        "date": "2026-11-18",
+        "tracked_posts": 1,
+        "measured_posts": 0,
+        "total_observed_views": null
+      }
+    ],
+    "tiktok": [
+      {
+        "date": "2026-11-18",
+        "tracked_posts": 1,
+        "measured_posts": 0,
+        "total_observed_views": null
+      }
+    ],
+    "instagram": [
+      {
+        "date": "2026-11-18",
+        "tracked_posts": 1,
+        "measured_posts": 0,
+        "total_observed_views": null
+      }
+    ]
   },
   "topics": {
     "youtube": [],
