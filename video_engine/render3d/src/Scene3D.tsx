@@ -1,0 +1,246 @@
+/**
+ * Escena 3D procedural (Three.js vía @remotion/three).
+ * Estilo: animación 3D estilizada, figuras humanas genéricas (maniquíes), violencia nunca mostrada.
+ * Todo es determinista: mismo JSON → mismo vídeo (consistencia total de personajes entre escenas).
+ */
+import React from "react";
+import { ThreeCanvas } from "@remotion/three";
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig, Easing } from "remotion";
+import * as THREE from "three";
+
+export type Figure = {
+  id: string;
+  color: string;           // color de ropa (identifica al personaje en todas las escenas)
+  x: number;
+  z: number;
+  walk_to?: [number, number];
+  height?: number;         // 0.9–1.1
+};
+
+export type SceneProps = {
+  duration_s: number;
+  setting: "interior_night" | "street_night" | "forest_dusk";
+  camera: "dolly_in" | "orbit" | "crane_down" | "static";
+  lighting: "lamp" | "moonlight" | "police_lights";
+  figures: Figure[];
+  label?: string | null;        // p. ej. "Recreación hipotética"
+  lower_third?: string | null;  // p. ej. "Madrid · 14 de marzo de 1998"
+};
+
+export const defaultSceneProps: SceneProps = {
+  duration_s: 8,
+  setting: "interior_night",
+  camera: "dolly_in",
+  lighting: "lamp",
+  figures: [
+    { id: "a", color: "#3b5b7a", x: -1.2, z: 0.5, walk_to: [0.2, -0.6] },
+    { id: "b", color: "#7a3b3b", x: 1.4, z: -1.0 },
+  ],
+  label: "Recreación hipotética",
+  lower_third: "Lugar · fecha (ejemplo)",
+};
+
+const SKIN = "#c9b8a6";
+
+const Mannequin: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, total }) => {
+  const h = f.height ?? 1;
+  const p = f.walk_to ? Math.min(t / (total * 0.75), 1) : 0;
+  const eased = Easing.inOut(Easing.quad)(p);
+  const x = f.walk_to ? f.x + (f.walk_to[0] - f.x) * eased : f.x;
+  const z = f.walk_to ? f.z + (f.walk_to[1] - f.z) * eased : f.z;
+  const walking = f.walk_to && p < 1;
+  const swing = walking ? Math.sin(t * 7) * 0.45 : 0;
+  const breathe = Math.sin(t * 1.6) * 0.01;
+  const heading = f.walk_to ? Math.atan2(f.walk_to[0] - f.x, f.walk_to[1] - f.z) : Math.PI;
+  const cloth = new THREE.Color(f.color);
+  return (
+    <group position={[x, 0, z]} rotation={[0, heading, 0]} scale={[h, h, h]}>
+      {/* piernas */}
+      {[-0.11, 0.11].map((lx, i) => (
+        <group key={i} position={[lx, 0.9, 0]} rotation={[(i ? -1 : 1) * swing, 0, 0]}>
+          <mesh position={[0, -0.45, 0]} castShadow>
+            <capsuleGeometry args={[0.075, 0.75, 6, 12]} />
+            <meshStandardMaterial color={"#2b2b2e"} roughness={0.8} />
+          </mesh>
+        </group>
+      ))}
+      {/* torso */}
+      <mesh position={[0, 1.3 + breathe, 0]} castShadow>
+        <capsuleGeometry args={[0.2, 0.5, 8, 16]} />
+        <meshStandardMaterial color={cloth} roughness={0.7} />
+      </mesh>
+      {/* brazos */}
+      {[-0.29, 0.29].map((ax, i) => (
+        <group key={i} position={[ax, 1.58, 0]} rotation={[(i ? 1 : -1) * swing * 0.8, 0, (i ? -1 : 1) * 0.08]}>
+          <mesh position={[0, -0.33, 0]} castShadow>
+            <capsuleGeometry args={[0.06, 0.55, 6, 12]} />
+            <meshStandardMaterial color={cloth} roughness={0.7} />
+          </mesh>
+        </group>
+      ))}
+      {/* cabeza sin rasgos (figura genérica, nunca parecido real) */}
+      <mesh position={[0, 1.88 + breathe, 0]} castShadow>
+        <sphereGeometry args={[0.15, 24, 24]} />
+        <meshStandardMaterial color={SKIN} roughness={0.6} />
+      </mesh>
+    </group>
+  );
+};
+
+const Room: React.FC = () => (
+  <group>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+      <planeGeometry args={[12, 12]} />
+      <meshStandardMaterial color={"#3a3430"} roughness={0.9} />
+    </mesh>
+    <mesh position={[0, 2, -3]} receiveShadow>
+      <boxGeometry args={[12, 4, 0.1]} />
+      <meshStandardMaterial color={"#5c5550"} roughness={0.95} />
+    </mesh>
+    <mesh position={[-3.5, 2, 0]} rotation={[0, Math.PI / 2, 0]} receiveShadow>
+      <boxGeometry args={[12, 4, 0.1]} />
+      <meshStandardMaterial color={"#544d48"} roughness={0.95} />
+    </mesh>
+    {/* ventana */}
+    <mesh position={[1.2, 2.3, -2.94]}>
+      <planeGeometry args={[1.4, 1.2]} />
+      <meshStandardMaterial color={"#1a2a44"} emissive={"#1a2a44"} emissiveIntensity={0.6} />
+    </mesh>
+    {/* puerta entreabierta (violencia implícita: espacio, no acción) */}
+    <mesh position={[-3.44, 1.05, -1.2]} rotation={[0, Math.PI / 2 - 0.5, 0]}>
+      <boxGeometry args={[0.9, 2.1, 0.05]} />
+      <meshStandardMaterial color={"#2e241d"} roughness={0.7} />
+    </mesh>
+    {/* mesa y lámpara */}
+    <mesh position={[1.8, 0.4, -1.6]} castShadow receiveShadow>
+      <boxGeometry args={[1.4, 0.8, 0.8]} />
+      <meshStandardMaterial color={"#4a3526"} roughness={0.6} />
+    </mesh>
+    <mesh position={[2.1, 0.95, -1.6]}>
+      <cylinderGeometry args={[0.12, 0.2, 0.3, 16]} />
+      <meshStandardMaterial color={"#e8d8b0"} emissive={"#ffcf80"} emissiveIntensity={1.2} />
+    </mesh>
+  </group>
+);
+
+const Street: React.FC = () => (
+  <group>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+      <planeGeometry args={[30, 30]} />
+      <meshStandardMaterial color={"#1f2124"} roughness={0.35} metalness={0.2} />
+    </mesh>
+    {[-4, 4].map((x) => (
+      <mesh key={x} position={[x, 3, -2]} castShadow receiveShadow>
+        <boxGeometry args={[3, 6, 8]} />
+        <meshStandardMaterial color={"#2c2a2a"} roughness={0.9} />
+      </mesh>
+    ))}
+    <mesh position={[2.2, 1.6, -0.5]}>
+      <cylinderGeometry args={[0.05, 0.05, 3.2, 8]} />
+      <meshStandardMaterial color={"#111"} />
+    </mesh>
+  </group>
+);
+
+const Forest: React.FC = () => (
+  <group>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+      <planeGeometry args={[30, 30]} />
+      <meshStandardMaterial color={"#2a2f22"} roughness={1} />
+    </mesh>
+    {Array.from({ length: 18 }).map((_, i) => {
+      const a = (i * 137.5 * Math.PI) / 180;
+      const r = 2.5 + (i % 6);
+      return (
+        <mesh key={i} position={[Math.cos(a) * r, 2.5, Math.sin(a) * r - 2]} castShadow>
+          <cylinderGeometry args={[0.15, 0.25, 5, 8]} />
+          <meshStandardMaterial color={"#2b2219"} roughness={1} />
+        </mesh>
+      );
+    })}
+  </group>
+);
+
+const Lights: React.FC<{ mood: SceneProps["lighting"]; t: number }> = ({ mood, t }) => {
+  if (mood === "police_lights") {
+    const phase = Math.floor(t * 3) % 2 === 0;
+    return (
+      <>
+        <ambientLight intensity={0.15} />
+        <pointLight position={[-3, 2.5, 3]} color={"#ff2a2a"} intensity={phase ? 60 : 8} distance={14} />
+        <pointLight position={[3, 2.5, 3]} color={"#2a5bff"} intensity={phase ? 8 : 60} distance={14} />
+      </>
+    );
+  }
+  if (mood === "moonlight") {
+    return (
+      <>
+        <ambientLight intensity={0.12} color={"#8aa0c8"} />
+        <directionalLight position={[-4, 8, 3]} intensity={1.2} color={"#a9c0ff"} castShadow />
+      </>
+    );
+  }
+  const flicker = 1 + Math.sin(t * 23) * 0.04 + Math.sin(t * 7.3) * 0.03;
+  return (
+    <>
+      <ambientLight intensity={0.18} />
+      <pointLight position={[2.1, 1.4, -1.4]} color={"#ffcf80"} intensity={18 * flicker} distance={9} castShadow />
+      <spotLight position={[1.2, 3, -2.5]} angle={0.5} penumbra={0.8} intensity={10} color={"#7fa0ff"} />
+    </>
+  );
+};
+
+const CameraRig: React.FC<{ mode: SceneProps["camera"]; p: number }> = ({ mode, p }) => {
+  const e = Easing.inOut(Easing.cubic)(p);
+  let pos: [number, number, number] = [0, 1.7, 6];
+  if (mode === "dolly_in") pos = [interpolate(e, [0, 1], [0.6, 0.2]), 1.6, interpolate(e, [0, 1], [6.5, 3.6])];
+  if (mode === "orbit") pos = [Math.sin(-0.5 + e) * 5, 1.8, Math.cos(-0.5 + e) * 5];
+  if (mode === "crane_down") pos = [0.3, interpolate(e, [0, 1], [5, 1.7]), interpolate(e, [0, 1], [5, 4.2])];
+  return (
+    <perspectiveCamera
+      // @ts-expect-error makeDefault lo gestiona r3f
+      makeDefault
+      position={pos}
+      fov={42}
+      ref={(cam: THREE.PerspectiveCamera | null) => cam?.lookAt(0, 1.2, -0.5)}
+    />
+  );
+};
+
+export const Scene3D: React.FC<SceneProps> = (props) => {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames, width, height } = useVideoConfig();
+  const t = frame / fps;
+  const total = durationInFrames / fps;
+  const p = frame / Math.max(durationInFrames - 1, 1);
+  const fog = props.setting === "forest_dusk" ? "#1d2420" : props.setting === "street_night" ? "#0d1016" : "#14110f";
+  const fadeIn = interpolate(frame, [0, 12], [0, 1], { extrapolateRight: "clamp" });
+  return (
+    <AbsoluteFill style={{ backgroundColor: fog }}>
+      <ThreeCanvas width={width} height={height} shadows gl={{ antialias: true }}>
+        <color attach="background" args={[fog]} />
+        <fog attach="fog" args={[fog, 4, 16]} />
+        <CameraRig mode={props.camera} p={p} />
+        <Lights mood={props.lighting} t={t} />
+        {props.setting === "interior_night" && <Room />}
+        {props.setting === "street_night" && <Street />}
+        {props.setting === "forest_dusk" && <Forest />}
+        {props.figures.map((f) => (
+          <Mannequin key={f.id} f={f} t={t} total={total} />
+        ))}
+      </ThreeCanvas>
+      {/* viñeta cinematográfica */}
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 45%, rgba(0,0,0,0.75) 100%)" }} />
+      {props.label ? (
+        <div style={{ position: "absolute", top: 140, left: 0, right: 0, textAlign: "center", opacity: fadeIn,
+          fontFamily: "DejaVu Sans, sans-serif", fontSize: 38, letterSpacing: 4, color: "#f2e6c9",
+          textTransform: "uppercase", textShadow: "0 2px 8px #000" }}>{props.label}</div>
+      ) : null}
+      {props.lower_third ? (
+        <div style={{ position: "absolute", top: 230, left: 80, opacity: fadeIn, fontFamily: "DejaVu Sans, sans-serif",
+          fontSize: 34, color: "#ffffff", borderLeft: "6px solid #c8372d", paddingLeft: 18,
+          textShadow: "0 2px 6px #000" }}>{props.lower_third}</div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
