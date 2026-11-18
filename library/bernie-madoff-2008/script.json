@@ -1,0 +1,189 @@
+{
+  "case_id": "bernie-madoff-2008",
+  "language": "en",
+  "title": "The Financial Genius Who Invented His Profits",
+  "case": {
+    "jurisdiction": "New York, New York, United States",
+    "event_date": "2008-12-11",
+    "judicial_status": "convicted_final",
+    "judicial_status_source_ids": [
+      "fbi_main"
+    ],
+    "judicial_status_checked_at": "2026-11-19"
+  },
+  "sources": [
+    {
+      "source_id": "fbi_main",
+      "title": "FBI case history: The Financial Genius Who Invented His Profits",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/bernie-madoff",
+      "publisher": "Federal Bureau of Investigation",
+      "type": "primary",
+      "independence_group": "fbi-case"
+    },
+    {
+      "source_id": "fbi_context",
+      "title": "FBI additional historical context",
+      "url": "https://www.fbi.gov/history/timeline",
+      "publisher": "Federal Bureau of Investigation",
+      "type": "primary",
+      "independence_group": "fbi-context"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "Bernie Madoff's dazzling returns hid a massive financial fraud.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "high"
+    },
+    {
+      "claim_id": "c02",
+      "text": "Clients trusted the famous investor and kept sending him money.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c03",
+      "text": "His operation was a Ponzi scheme, not successful investment trading.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c04",
+      "text": "Earlier investors received money taken from investors who joined later.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c05",
+      "text": "In December 2008, the scheme began collapsing under mounting withdrawals.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c06",
+      "text": "Madoff admitted to agents that he had run a Ponzi scheme.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c07",
+      "text": "The FBI examined records and interviewed hundreds of affected victims.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c08",
+      "text": "Madoff pleaded guilty in March 2009 and was convicted.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c09",
+      "text": "That June, he received a one-hundred-fifty-year federal prison sentence.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c10",
+      "text": "The fraud devastated investors, including individuals and charitable organizations.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "high"
+    }
+  ],
+  "cast": [],
+  "sentences": [
+    {
+      "text": "Bernie Madoff's dazzling returns hid a massive financial fraud.",
+      "claim_ids": [
+        "c01"
+      ],
+      "visual_hint": "2000s New York financial district; glossy investment statements, skyscrapers"
+    },
+    {
+      "text": "Clients trusted the famous investor and kept sending him money.",
+      "claim_ids": [
+        "c02"
+      ],
+      "visual_hint": "2000s investment office; generic clients, paper statements, deposit slips"
+    },
+    {
+      "text": "His operation was a Ponzi scheme, not successful investment trading.",
+      "claim_ids": [
+        "c03"
+      ],
+      "visual_hint": "Ledger graphic; incoming deposits feeding outward payment arrows"
+    },
+    {
+      "text": "Earlier investors received money taken from investors who joined later.",
+      "claim_ids": [
+        "c04"
+      ],
+      "visual_hint": "2000s accountant desk; inflow and outflow ledgers, two folders"
+    },
+    {
+      "text": "In December 2008, the scheme began collapsing under mounting withdrawals.",
+      "claim_ids": [
+        "c05"
+      ],
+      "visual_hint": "December 2008 Manhattan office; cash-flow chart declining, telephone"
+    },
+    {
+      "text": "Madoff admitted to agents that he had run a Ponzi scheme.",
+      "claim_ids": [
+        "c06"
+      ],
+      "visual_hint": "Neutral interview room; two generic investigator silhouettes, folder"
+    },
+    {
+      "text": "The FBI examined records and interviewed hundreds of affected victims.",
+      "claim_ids": [
+        "c07"
+      ],
+      "visual_hint": "FBI records room; stacked financial documents, evidence boxes"
+    },
+    {
+      "text": "Madoff pleaded guilty in March 2009 and was convicted.",
+      "claim_ids": [
+        "c08"
+      ],
+      "visual_hint": "2009 courtroom; empty witness stand and court docket graphic"
+    },
+    {
+      "text": "That June, he received a one-hundred-fifty-year federal prison sentence.",
+      "claim_ids": [
+        "c09"
+      ],
+      "visual_hint": "June 2009 courthouse exterior; dated calendar and sentencing docket"
+    },
+    {
+      "text": "The fraud devastated investors, including individuals and charitable organizations.",
+      "claim_ids": [
+        "c10"
+      ],
+      "visual_hint": "Empty desk with retirement paperwork, charity ledger, family photos turned down"
+    }
+  ],
+  "tone": "dark_trap",
+  "notes_for_claude": "Verified editorial narration against FBI historical case page; cinematic majority reconstructions of period-specific objects and rooms, maximum 3-4 data panels. No identifiable real person reconstructed. No graphic depictions. Use Charon, output.burn_subtitles=false; generate separate subs.srt. Do not burn 'Illustration' label. Mark synthetic imagery in platform disclosures. Historical events are not footage. Do not publish without final factual/visual approval and manifest gate."
+}

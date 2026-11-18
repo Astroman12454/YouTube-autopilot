@@ -1,0 +1,189 @@
+{
+  "case_id": "brinks-robbery-1950",
+  "language": "en",
+  "title": "The Heist That Stole $2.7 Million in Minutes",
+  "case": {
+    "jurisdiction": "Boston, Massachusetts, United States",
+    "event_date": "1950-01-17",
+    "judicial_status": "convicted_final",
+    "judicial_status_source_ids": [
+      "fbi_main"
+    ],
+    "judicial_status_checked_at": "2026-11-19"
+  },
+  "sources": [
+    {
+      "source_id": "fbi_main",
+      "title": "FBI case history: The Heist That Stole $2.7 Million in Minutes",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/brinks-robbery",
+      "publisher": "Federal Bureau of Investigation",
+      "type": "primary",
+      "independence_group": "fbi-case"
+    },
+    {
+      "source_id": "fbi_context",
+      "title": "FBI additional historical context",
+      "url": "https://www.fbi.gov/history/field-office-histories/boston",
+      "publisher": "Federal Bureau of Investigation",
+      "type": "primary",
+      "independence_group": "fbi-context"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "Five masked robbers took millions from a Boston security building.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "high"
+    },
+    {
+      "claim_id": "c02",
+      "text": "On January seventeenth, nineteen fifty, employees were closing the vault.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c03",
+      "text": "Disguised men surprised the workers and restrained them during the robbery.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c04",
+      "text": "Within minutes, they seized over one-point-two million dollars in cash.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c05",
+      "text": "They also stole roughly one-point-five million dollars in checks and securities.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c06",
+      "text": "At the scene, investigators found tape, rope, and a forgotten cap.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c07",
+      "text": "The getaway crew escaped, leaving investigators with few immediate leads.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c08",
+      "text": "The FBI questioned witnesses and traced money linked to the crime.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c09",
+      "text": "A gang member eventually supplied evidence that broke the case open.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c10",
+      "text": "In January 1956, federal complaints led to arrests and indictments.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "high"
+    }
+  ],
+  "cast": [],
+  "sentences": [
+    {
+      "text": "Five masked robbers took millions from a Boston security building.",
+      "claim_ids": [
+        "c01"
+      ],
+      "visual_hint": "1950 Boston exterior at dusk; anonymous figures, vintage armored-truck depot"
+    },
+    {
+      "text": "On January seventeenth, nineteen fifty, employees were closing the vault.",
+      "claim_ids": [
+        "c02"
+      ],
+      "visual_hint": "1950 Boston Brink's interior; metal vault door, closing ledger"
+    },
+    {
+      "text": "Disguised men surprised the workers and restrained them during the robbery.",
+      "claim_ids": [
+        "c03"
+      ],
+      "visual_hint": "1950 vault corridor; masked silhouettes and bound wrists implied, no violence"
+    },
+    {
+      "text": "Within minutes, they seized over one-point-two million dollars in cash.",
+      "claim_ids": [
+        "c04"
+      ],
+      "visual_hint": "1950 money room; bulging canvas sacks and bundled period banknotes"
+    },
+    {
+      "text": "They also stole roughly one-point-five million dollars in checks and securities.",
+      "claim_ids": [
+        "c05"
+      ],
+      "visual_hint": "1950 records desk; generic checks, bundles of bonds, no reproduced documents"
+    },
+    {
+      "text": "At the scene, investigators found tape, rope, and a forgotten cap.",
+      "claim_ids": [
+        "c06"
+      ],
+      "visual_hint": "1950 evidence table; adhesive tape roll, rope and chauffeur cap"
+    },
+    {
+      "text": "The getaway crew escaped, leaving investigators with few immediate leads.",
+      "claim_ids": [
+        "c07"
+      ],
+      "visual_hint": "1950 Boston cobbled street; distant shadowed truck, fog"
+    },
+    {
+      "text": "The FBI questioned witnesses and traced money linked to the crime.",
+      "claim_ids": [
+        "c08"
+      ],
+      "visual_hint": "1950 FBI office; evidence pins, bill records, anonymous interview"
+    },
+    {
+      "text": "A gang member eventually supplied evidence that broke the case open.",
+      "claim_ids": [
+        "c09"
+      ],
+      "visual_hint": "1950s interview room; anonymous silhouette beside case files"
+    },
+    {
+      "text": "In January 1956, federal complaints led to arrests and indictments.",
+      "claim_ids": [
+        "c10"
+      ],
+      "visual_hint": "1956 courthouse; dated calendar, indictment files, police corridor"
+    }
+  ],
+  "tone": "heist",
+  "notes_for_claude": "Verified editorial narration against FBI historical case page; cinematic majority reconstructions of period-specific objects and rooms, maximum 3-4 data panels. No identifiable real person reconstructed. No graphic depictions. Use Charon, output.burn_subtitles=false; generate separate subs.srt. Do not burn 'Illustration' label. Mark synthetic imagery in platform disclosures. Historical events are not footage. Do not publish without final factual/visual approval and manifest gate."
+}

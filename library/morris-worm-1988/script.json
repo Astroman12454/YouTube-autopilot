@@ -1,0 +1,189 @@
+{
+  "case_id": "morris-worm-1988",
+  "language": "en",
+  "title": "The Worm That Nearly Paralyzed the Early Internet",
+  "case": {
+    "jurisdiction": "Ithaca, New York, United States",
+    "event_date": "1988-11-02",
+    "judicial_status": "convicted_final",
+    "judicial_status_source_ids": [
+      "fbi_main"
+    ],
+    "judicial_status_checked_at": "2026-11-19"
+  },
+  "sources": [
+    {
+      "source_id": "fbi_main",
+      "title": "FBI case history: The Worm That Nearly Paralyzed the Early Internet",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/morris-worm",
+      "publisher": "Federal Bureau of Investigation",
+      "type": "primary",
+      "independence_group": "fbi-case"
+    },
+    {
+      "source_id": "fbi_context",
+      "title": "FBI additional historical context",
+      "url": "https://www.fbi.gov/investigate/cyber/major-cases",
+      "publisher": "Federal Bureau of Investigation",
+      "type": "primary",
+      "independence_group": "fbi-context"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "In 1988, one computer worm disrupted the growing internet.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "high"
+    },
+    {
+      "claim_id": "c02",
+      "text": "It targeted Unix machines using multiple weaknesses to spread rapidly.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c03",
+      "text": "The program exploited vulnerabilities in electronic mail and finger services.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c04",
+      "text": "Repeated copies overwhelmed systems, even without destroying their files.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c05",
+      "text": "University and military operations slowed as electronic messages were delayed.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c06",
+      "text": "Some organizations disconnected computers while specialists rushed to repair networks.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c07",
+      "text": "Robert Morris was identified as the graduate student who released it.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c08",
+      "text": "The FBI investigated, interviewing associates and examining computer files.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c09",
+      "text": "A jury convicted Morris in 1990 under federal computer-crime law.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c10",
+      "text": "The incident became an early warning about large-scale cyber vulnerabilities.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "high"
+    }
+  ],
+  "cast": [],
+  "sentences": [
+    {
+      "text": "In 1988, one computer worm disrupted the growing internet.",
+      "claim_ids": [
+        "c01"
+      ],
+      "visual_hint": "1988 university computer lab; green monochrome terminals, network diagram"
+    },
+    {
+      "text": "It targeted Unix machines using multiple weaknesses to spread rapidly.",
+      "claim_ids": [
+        "c02"
+      ],
+      "visual_hint": "1988 Unix terminal display; abstract connected computer nodes"
+    },
+    {
+      "text": "The program exploited vulnerabilities in electronic mail and finger services.",
+      "claim_ids": [
+        "c03"
+      ],
+      "visual_hint": "Animated diagram; period terminal, email system and finger service labels"
+    },
+    {
+      "text": "Repeated copies overwhelmed systems, even without destroying their files.",
+      "claim_ids": [
+        "c04"
+      ],
+      "visual_hint": "Campus server room; stacked terminals, rising load gauges, no flames"
+    },
+    {
+      "text": "University and military operations slowed as electronic messages were delayed.",
+      "claim_ids": [
+        "c05"
+      ],
+      "visual_hint": "1988 government and university computer desks; stalled queue indicators"
+    },
+    {
+      "text": "Some organizations disconnected computers while specialists rushed to repair networks.",
+      "claim_ids": [
+        "c06"
+      ],
+      "visual_hint": "1988 computer lab; unplugged network cable, handwritten incident checklist"
+    },
+    {
+      "text": "Robert Morris was identified as the graduate student who released it.",
+      "claim_ids": [
+        "c07"
+      ],
+      "visual_hint": "1988 Cornell-area student computing room; anonymous silhouette and terminal"
+    },
+    {
+      "text": "The FBI investigated, interviewing associates and examining computer files.",
+      "claim_ids": [
+        "c08"
+      ],
+      "visual_hint": "1989 investigative office; floppy disks, printed code and evidence bags"
+    },
+    {
+      "text": "A jury convicted Morris in 1990 under federal computer-crime law.",
+      "claim_ids": [
+        "c09"
+      ],
+      "visual_hint": "1990 courtroom desk; court decision document and calendar"
+    },
+    {
+      "text": "The incident became an early warning about large-scale cyber vulnerabilities.",
+      "claim_ids": [
+        "c10"
+      ],
+      "visual_hint": "Period computer network map fading into modern cyber-security schematic"
+    }
+  ],
+  "tone": "conspiracy",
+  "notes_for_claude": "Verified editorial narration against FBI historical case page; cinematic majority reconstructions of period-specific objects and rooms, maximum 3-4 data panels. No identifiable real person reconstructed. No graphic depictions. Use Charon, output.burn_subtitles=false; generate separate subs.srt. Do not burn 'Illustration' label. Mark synthetic imagery in platform disclosures. Historical events are not footage. Do not publish without final factual/visual approval and manifest gate."
+}

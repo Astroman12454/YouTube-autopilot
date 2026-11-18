@@ -1,0 +1,189 @@
+{
+  "case_id": "alcatraz-escape-1962",
+  "language": "en",
+  "title": "They Escaped Alcatraz, Then Vanished",
+  "case": {
+    "jurisdiction": "San Francisco, California, United States",
+    "event_date": "1962-06-11",
+    "judicial_status": "unsolved",
+    "judicial_status_source_ids": [
+      "fbi_main"
+    ],
+    "judicial_status_checked_at": "2026-11-19"
+  },
+  "sources": [
+    {
+      "source_id": "fbi_main",
+      "title": "FBI case history: They Escaped Alcatraz, Then Vanished",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/alcatraz-escape",
+      "publisher": "Federal Bureau of Investigation",
+      "type": "primary",
+      "independence_group": "fbi-case"
+    },
+    {
+      "source_id": "fbi_context",
+      "title": "FBI additional historical context",
+      "url": "https://www.fbi.gov/history/history-of-the-fbi/and-justice-for-all",
+      "publisher": "Federal Bureau of Investigation",
+      "type": "primary",
+      "independence_group": "fbi-context"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "Three men escaped Alcatraz, but nobody knows what happened next.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "high"
+    },
+    {
+      "claim_id": "c02",
+      "text": "Frank Morris planned the breakout with brothers John and Clarence Anglin.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c03",
+      "text": "Another prisoner, Allen West, helped prepare their secret escape route.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c04",
+      "text": "They carved openings behind their cells and hid the damage.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c05",
+      "text": "On their beds, handmade dummy heads fooled guards during checks.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c06",
+      "text": "They stitched more than fifty raincoats into flotation equipment.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c07",
+      "text": "On June eleventh, the three climbed onto the prison roof.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c08",
+      "text": "West stayed behind because his ventilator opening was not ready.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c09",
+      "text": "The escapees launched a homemade raft into San Francisco Bay.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c10",
+      "text": "Investigators recovered scattered equipment, but never established their fate.",
+      "source_ids": [
+        "fbi_main"
+      ],
+      "impact": "high"
+    }
+  ],
+  "cast": [],
+  "sentences": [
+    {
+      "text": "Three men escaped Alcatraz, but nobody knows what happened next.",
+      "claim_ids": [
+        "c01"
+      ],
+      "visual_hint": "1962 Alcatraz island at night; fog, prison watchtower, cold bay"
+    },
+    {
+      "text": "Frank Morris planned the breakout with brothers John and Clarence Anglin.",
+      "claim_ids": [
+        "c02"
+      ],
+      "visual_hint": "1962 prison cell block; three anonymous silhouettes and adjacent cell doors"
+    },
+    {
+      "text": "Another prisoner, Allen West, helped prepare their secret escape route.",
+      "claim_ids": [
+        "c03"
+      ],
+      "visual_hint": "1962 cell interior; metal vent, handmade drill, concealed utility corridor"
+    },
+    {
+      "text": "They carved openings behind their cells and hid the damage.",
+      "claim_ids": [
+        "c04"
+      ],
+      "visual_hint": "Close-up on loosened vent cover, cardboard camouflage, rough tools"
+    },
+    {
+      "text": "On their beds, handmade dummy heads fooled guards during checks.",
+      "claim_ids": [
+        "c05"
+      ],
+      "visual_hint": "1962 prison cell; pillow with clearly artificial plaster dummy head"
+    },
+    {
+      "text": "They stitched more than fifty raincoats into flotation equipment.",
+      "claim_ids": [
+        "c06"
+      ],
+      "visual_hint": "1962 hidden roof workshop; raincoats, stitched rubber raft, paddles"
+    },
+    {
+      "text": "On June eleventh, the three climbed onto the prison roof.",
+      "claim_ids": [
+        "c07"
+      ],
+      "visual_hint": "Nighttime 1962 prison roof; vent shaft, chimney, searchlight beams"
+    },
+    {
+      "text": "West stayed behind because his ventilator opening was not ready.",
+      "claim_ids": [
+        "c08"
+      ],
+      "visual_hint": "1962 empty utility corridor; partially removed vent, no identifiable figures"
+    },
+    {
+      "text": "The escapees launched a homemade raft into San Francisco Bay.",
+      "claim_ids": [
+        "c09"
+      ],
+      "visual_hint": "1962 northeast Alcatraz shore; wooden paddles, small dark raft"
+    },
+    {
+      "text": "Investigators recovered scattered equipment, but never established their fate.",
+      "claim_ids": [
+        "c10"
+      ],
+      "visual_hint": "Bay shore; recovered improvised vest, archival case file, question mark"
+    }
+  ],
+  "tone": "mystery",
+  "notes_for_claude": "Verified editorial narration against FBI historical case page; cinematic majority reconstructions of period-specific objects and rooms, maximum 3-4 data panels. No identifiable real person reconstructed. No graphic depictions. Use Charon, output.burn_subtitles=false; generate separate subs.srt. Do not burn 'Illustration' label. Mark synthetic imagery in platform disclosures. Historical events are not footage. Do not publish without final factual/visual approval and manifest gate."
+}
