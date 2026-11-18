@@ -1,0 +1,53 @@
+{
+  "observed_at": "2026-11-18T23:00:35.575083+00:00",
+  "snapshots": [
+    {
+      "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
+      "platform": "instagram",
+      "post_id": "6afe280ac462756e9e235955",
+      "observed_at": "2026-11-18T23:00:35.575083+00:00",
+      "status": "scheduled",
+      "sent_at": null,
+      "due_at": "2026-11-19T09:53:00.000Z",
+      "external_link": null,
+      "text": "D. B. Cooper: America's Vanishing Hijacker\n\nOn November 24, 1971, a man using the name Dan Cooper hijacked a flight in the Pacific Northwest, demanded cash and parachutes, then disappeared after jumping from the aircraft. His identity remains unknown.\n\nAI-generated illustrated reconstruction. Scenes are interpretations, not archival footage.\n\nSave this Reel to revisit the case.\n#DBCooper #UnsolvedCases #CrimeHistory #IllustratedDocumentary #Orynax",
+      "metrics": null,
+      "metrics_updated_at": "2026-11-18T22:34:50.306Z",
+      "source": "buffer_graphql_personal_key",
+      "metrics_available": false
+    },
+    {
+      "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
+      "platform": "tiktok",
+      "post_id": "6afe2807ebd4409dc9fe0cb7",
+      "observed_at": "2026-11-18T23:00:35.575083+00:00",
+      "status": "scheduled",
+      "sent_at": null,
+      "due_at": "2026-11-19T20:15:00.000Z",
+      "external_link": null,
+      "text": "He took $200,000 and vanished from a plane. ✈️\nOn November 24, 1971, a man using the name Dan Cooper hijacked a flight in the Pacific Northwest, demanded cash and parachutes, then disappeared after jumping from the aircraft. His identity remains unknown.\nAI-generated illustrated reconstruction. Scenes are interpretations, not archival footage.\n#DBCooper #UnsolvedMystery #TrueCrimeTok #Orynax",
+      "metrics": null,
+      "metrics_updated_at": "2026-11-18T22:34:47.411Z",
+      "source": "buffer_graphql_personal_key",
+      "metrics_available": false
+    },
+    {
+      "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
+      "platform": "youtube",
+      "post_id": "6afe2804c462756e9e23582e",
+      "observed_at": "2026-11-18T23:00:35.575083+00:00",
+      "status": "scheduled",
+      "sent_at": null,
+      "due_at": "2026-11-19T18:57:00.000Z",
+      "external_link": null,
+      "text": "On November 24, 1971, a man using the name Dan Cooper hijacked a flight in the Pacific Northwest, demanded cash and parachutes, then disappeared after jumping from the aircraft. His identity remains unknown.\n\nAn illustrated historical documentary about D. B. Cooper — Flight 305 (1971).\n\nAI-generated illustrated reconstruction. Scenes are interpretations, not archival footage.\n\n#DBCooper #TrueCrime #Shorts",
+      "metrics": null,
+      "metrics_updated_at": "2026-11-18T22:34:44.906Z",
+      "source": "buffer_graphql_personal_key",
+      "metrics_available": false
+    }
+  ],
+  "errors": [],
+  "tracked_posts": 3,
+  "retrieved": 3
+}
