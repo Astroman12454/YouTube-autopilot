@@ -246,11 +246,13 @@
       "label": "Illustration",
       "lower_third": null,
       "board": {
-        "title": "Ticket: Portland / Seattle",
+        "title": "FLIGHT 305 — TICKET",
         "lines": [
-          "Ticket: Portland / Seattle"
-        ],
-        "stamp": "ILLUSTRATION"
+          "Portland, Oregon",
+          "Destination: Seattle",
+          "Date: November 24, 1971",
+          "Name used: Dan Cooper"
+        ]
       }
     },
     {
@@ -265,7 +267,8 @@
         "movement": "dolly_in"
       },
       "environment": {
-        "location": "interior_night"
+        "location": "ticket_counter_1971",
+        "lighting": "daylight"
       },
       "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Generic period airport ticket counter. No company logo or real face.",
       "evidence_basis": {
@@ -277,10 +280,19 @@
       "label": "Illustration",
       "lower_third": null,
       "staging": {
-        "setting": "interior_night",
+        "setting": "ticket_counter_1971",
         "camera": "dolly_in",
-        "lighting": "lamp",
-        "figures": [],
+        "lighting": "daylight",
+        "figures": [
+          {
+            "cast_id": "cooper",
+            "start": [
+              0.4,
+              0.2
+            ],
+            "action": "stand"
+          }
+        ],
         "props": []
       }
     },
@@ -296,7 +308,8 @@
         "movement": "dolly_in"
       },
       "environment": {
-        "location": "interior_night"
+        "location": "aircraft_cabin_1971",
+        "lighting": "lamp"
       },
       "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Faceless passenger hands folded paper to silhouetted attendant, no readable text.",
       "evidence_basis": {
@@ -308,10 +321,27 @@
       "label": "Illustration",
       "lower_third": null,
       "staging": {
-        "setting": "interior_night",
+        "setting": "aircraft_cabin_1971",
         "camera": "dolly_in",
         "lighting": "lamp",
-        "figures": [],
+        "figures": [
+          {
+            "cast_id": "crew",
+            "start": [
+              -0.5,
+              0.1
+            ],
+            "action": "stand"
+          },
+          {
+            "cast_id": "cooper",
+            "start": [
+              0.6,
+              0.3
+            ],
+            "action": "stand"
+          }
+        ],
         "props": []
       }
     },
@@ -339,25 +369,29 @@
       "label": "Illustration",
       "lower_third": null,
       "board": {
-        "title": "$200,000 / FOUR PARACHUTES",
+        "title": "HIJACKER'S DEMANDS",
         "items": [
           {
             "type": "note",
-            "text": "$200,000 / FOUR PARACHUTES"
+            "text": "$200,000 in cash"
           },
           {
             "type": "document",
-            "text": "Case file"
+            "text": "Four parachutes"
           },
           {
-            "type": "stamp",
-            "text": "ILLUSTRATION"
+            "type": "photo_placeholder",
+            "text": "Flight 305"
           }
         ],
         "links": [
           [
             0,
             1
+          ],
+          [
+            1,
+            2
           ]
         ]
       }
@@ -374,7 +408,8 @@
         "movement": "dolly_in"
       },
       "environment": {
-        "location": "street_night"
+        "location": "runway_dusk",
+        "lighting": "moonlight"
       },
       "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Stylized exterior of passenger airplane on runway at dusk, no brand.",
       "evidence_basis": {
@@ -386,9 +421,9 @@
       "label": "Illustration",
       "lower_third": null,
       "staging": {
-        "setting": "street_night",
+        "setting": "runway_dusk",
         "camera": "dolly_in",
-        "lighting": "lamp",
+        "lighting": "moonlight",
         "figures": [],
         "props": []
       }
@@ -405,7 +440,8 @@
         "movement": "dolly_in"
       },
       "environment": {
-        "location": "interior_night"
+        "location": "aircraft_cabin_1971",
+        "lighting": "lamp"
       },
       "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Faceless crew silhouettes and empty passenger rows in stylized cabin.",
       "evidence_basis": {
@@ -417,10 +453,29 @@
       "label": "Illustration",
       "lower_third": null,
       "staging": {
-        "setting": "interior_night",
+        "setting": "aircraft_cabin_1971",
         "camera": "dolly_in",
         "lighting": "lamp",
-        "figures": [],
+        "figures": [
+          {
+            "cast_id": "crew",
+            "start": [
+              0,
+              -0.4
+            ],
+            "path": [
+              [
+                0,
+                -0.4
+              ],
+              [
+                0,
+                0.4
+              ]
+            ],
+            "action": "walk"
+          }
+        ],
         "props": []
       }
     },
@@ -436,7 +491,8 @@
         "movement": "dolly_in"
       },
       "environment": {
-        "location": "street_night"
+        "location": "sky_night",
+        "lighting": "moonlight"
       },
       "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. A tiny parachute silhouette against cloudy evening sky, no violent depiction.",
       "evidence_basis": {
@@ -448,9 +504,9 @@
       "label": "Illustration",
       "lower_third": null,
       "staging": {
-        "setting": "street_night",
+        "setting": "sky_night",
         "camera": "dolly_in",
-        "lighting": "lamp",
+        "lighting": "moonlight",
         "figures": [],
         "props": []
       }
@@ -467,7 +523,8 @@
         "movement": "dolly_in"
       },
       "environment": {
-        "location": "insert"
+        "location": "riverbank_1980",
+        "lighting": "daylight"
       },
       "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Neatly stacked illustrated twenty-dollar bills on river sand, no fake serial numbers.",
       "evidence_basis": {
@@ -479,11 +536,13 @@
       "label": "Illustration",
       "lower_third": null,
       "staging": {
-        "setting": "insert",
+        "setting": "riverbank_1980",
         "camera": "dolly_in",
-        "lighting": "lamp",
+        "lighting": "daylight",
         "figures": [],
-        "props": []
+        "props": [
+          "cash_stack"
+        ]
       }
     },
     {
@@ -510,25 +569,29 @@
       "label": "Illustration",
       "lower_third": null,
       "board": {
-        "title": "$5,800 RECOVERED",
+        "title": "RANSOM MONEY FOUND",
         "items": [
           {
             "type": "note",
-            "text": "$5,800 RECOVERED"
+            "text": "1980 discovery"
           },
           {
             "type": "document",
-            "text": "Case file"
+            "text": "$5,800 recovered"
           },
           {
-            "type": "stamp",
-            "text": "ILLUSTRATION"
+            "type": "photo_placeholder",
+            "text": "Riverbank location"
           }
         ],
         "links": [
           [
             0,
             1
+          ],
+          [
+            1,
+            2
           ]
         ]
       }
