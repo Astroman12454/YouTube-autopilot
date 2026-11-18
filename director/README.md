@@ -21,7 +21,11 @@ Este módulo construirá guiones y storyboards de documentales ficticios de faun
 
 Entrada propuesta para el motor: `storyboards/<episode_id>.json`.
 
-Versión del contrato: `1.0.0` **en negociación**; no congelar el esquema hasta que Claude entregue el JSON Schema validado.
+Versión del contrato vigente: `1.0.0` (esquema de `feature/video-engine`, validado preliminarmente). Mejoras opcionales v1.1.0 pendientes de implementación por ambos agentes.
+
+Storyboards piloto:
+- `storyboards/2026-11-18-pikachu-bosque-01.json`: 83 palabras; voz real TTS de 38,1 s según pruebas de Claude.
+- `storyboards/2026-11-18-pikachu-bosque-02.json`: 98 palabras distribuidas en 6 segmentos; pendiente de prueba real en el motor.
 
 Importante: distinguir duración solicitada al generador (`generation_duration_s`, generalmente 4, 6 u 8 segundos) de duración utilizada en el montaje (`timeline_duration_s`). El coste se estima sobre lo generado, no sobre el montaje.
 
