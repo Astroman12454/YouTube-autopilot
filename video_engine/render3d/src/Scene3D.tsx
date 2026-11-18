@@ -43,7 +43,9 @@ const HAIR_COLORS: Record<NonNullable<Traits["hair_color"]>, string> = {
 
 export type SceneProps = {
   duration_s: number;
-  setting: "interior_night" | "street_night" | "forest_dusk" | "shop_day" | "insert";
+  setting: "interior_night" | "street_night" | "forest_dusk" | "shop_day" | "insert"
+    | "aircraft_cabin_1971" | "runway_dusk" | "sky_night" | "pharmacy_1982" | "nursery_exterior_1932"
+    | "gas_station_1934" | "riverbank_1980" | "investigation_office_1980" | "ticket_counter_1971";
   /** Objetos para el escenario "insert" (primer plano): folded_suit, telephone, desk_lamp */
   props?: string[];
   camera: "dolly_in" | "orbit" | "crane_down" | "static";

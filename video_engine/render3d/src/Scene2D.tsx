@@ -201,7 +201,7 @@ const OfficeDesk: React.FC = () => (
   </g>
 );
 
-const Street: React.FC<{ t: number }> = ({ t }) => {
+const Street: React.FC<{ t: number; police: boolean }> = ({ t, police }) => {
   const phase = Math.floor(t * 3) % 2 === 0;
   return (
     <g>
@@ -228,6 +228,7 @@ const Street: React.FC<{ t: number }> = ({ t }) => {
       <circle cx={158} cy={760} r={260} fill="url(#lampL)" />
       <rect x={128} y={736} width={60} height={34} fill="#f6dca8" stroke={INK} strokeWidth={4} />
       {/* coche patrulla de época, sin logotipos */}
+      {police && <>
       <g transform="translate(560 1320)">
         <path d="M -330 0 L -330 -90 Q -300 -120 -220 -126 L -140 -200 L 140 -200 L 220 -126 Q 320 -120 340 -90 L 340 0 Z" fill="#14161b" stroke={INK} strokeWidth={8} />
         <path d="M -120 -186 L 120 -186 L 180 -130 L -180 -130 Z" fill="#2b3446" stroke={INK} strokeWidth={5} />
@@ -238,6 +239,7 @@ const Street: React.FC<{ t: number }> = ({ t }) => {
       <circle cx={530} cy={1100} r={520} fill={phase ? "url(#red)" : "url(#blue)"} opacity={0.55} />
       {/* reflejos en el asfalto mojado */}
       <rect x={480} y={GROUND + 40} width={140} height={360} fill={phase ? "rgba(255,50,50,.25)" : "rgba(70,110,255,.25)"} />
+      </>}
       <rect x={110} y={GROUND + 30} width={90} height={300} fill="rgba(255,214,150,.18)" />
     </g>
   );
@@ -282,6 +284,292 @@ const Insert: React.FC<{ props: string[]; t: number }> = ({ props, t }) => (
   </g>
 );
 
+
+/* ------------------------------------------------------- escenarios nuevos */
+const Bill: React.FC<{ x: number; y: number; r?: number; s?: number }> = ({ x, y, r = 0, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
+    <rect x={-120} y={-52} width={240} height={104} rx={6} fill="#a9b996" stroke={INK} strokeWidth={5} />
+    <rect x={-104} y={-38} width={208} height={76} rx={4} fill="none" stroke="#5f7552" strokeWidth={3} />
+    <ellipse cx={0} cy={0} rx={30} ry={34} fill="#8fa27c" stroke="#5f7552" strokeWidth={3} />
+    <text x={-82} y={-12} fontFamily="DejaVu Serif" fontWeight={700} fontSize={26} fill="#4b5f40">20</text>
+    <text x={58} y={30} fontFamily="DejaVu Serif" fontWeight={700} fontSize={26} fill="#4b5f40">20</text>
+  </g>
+);
+
+const Bottle: React.FC<{ x: number; y: number; s?: number; sealed?: boolean }> = ({ x, y, s = 1, sealed }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x={-70} y={-230} width={140} height={230} rx={22} fill="#c9732e" stroke={INK} strokeWidth={6} opacity={0.95} />
+    <rect x={-70} y={-160} width={140} height={100} fill="#f1ece1" stroke={INK} strokeWidth={5} />
+    <line x1={-44} y1={-128} x2={44} y2={-128} stroke="#9a948a" strokeWidth={8} />
+    <line x1={-44} y1={-100} x2={24} y2={-100} stroke="#c3bdb1" strokeWidth={6} />
+    <rect x={-54} y={-286} width={108} height={58} rx={8} fill="#efefef" stroke={INK} strokeWidth={6} />
+    {[0, 1, 2, 3, 4].map((i) => <line key={i} x1={-40 + i * 20} y1={-282} x2={-40 + i * 20} y2={-232} stroke="#c9c9c9" strokeWidth={4} />)}
+    {sealed && <g><rect x={-60} y={-244} width={120} height={22} fill="#d6d9de" stroke={INK} strokeWidth={4} />
+      <path d="M -60 -244 L 60 -244" stroke="#fff" strokeWidth={3} opacity={0.7} /></g>}
+    <path d="M -50 -210 L -50 -40" stroke="rgba(255,255,255,.35)" strokeWidth={10} strokeLinecap="round" />
+  </g>
+);
+
+const Box: React.FC<{ x: number; y: number; c: string }> = ({ x, y, c }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <rect x={-46} y={-120} width={92} height={120} fill={c} stroke={INK} strokeWidth={4} />
+    <rect x={-34} y={-86} width={68} height={30} fill="rgba(255,255,255,.75)" />
+    <rect x={-46} y={-120} width={18} height={120} fill="rgba(0,0,0,.15)" />
+  </g>
+);
+
+const Pharmacy: React.FC<{ t: number }> = ({ t }) => {
+  const cols = ["#7d9bb5", "#c97b63", "#d9c47a", "#8fb59a", "#b38fb5", "#e1e1df"];
+  return (
+    <g>
+      <defs><linearGradient id="phW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#d9dccf" /><stop offset="1" stopColor="#aeb3a3" /></linearGradient></defs>
+      <rect width={W} height={GROUND} fill="url(#phW)" />
+      {/* fluorescentes */}
+      {[200, 640].map((x) => <rect key={x} x={x} y={150} width={260} height={26} rx={8} fill="#fbfbf3" opacity={0.85 + Math.sin(t * 37 + x) * 0.05} />)}
+      {/* estanterías con cajas genéricas */}
+      {[0, 1, 2, 3, 4].map((r) => (
+        <g key={r}>
+          <rect x={40} y={430 + r * 190} width={1000} height={22} fill="#6b5a46" stroke={INK} strokeWidth={4} />
+          {Array.from({ length: 9 }).map((_, i) => <Box key={i} x={110 + i * 108} y={430 + r * 190} c={cols[(i * 3 + r * 2) % cols.length]} />)}
+        </g>
+      ))}
+      <rect y={GROUND - 30} width={W} height={30} fill="#5b4a38" />
+    </g>
+  );
+};
+
+const PharmacyCounter: React.FC = () => (
+  <g>
+    <rect x={-20} y={1300} width={1120} height={330} fill="#e7e2d6" stroke={INK} strokeWidth={8} />
+    <rect x={-20} y={1270} width={1120} height={40} fill="#8a7a62" stroke={INK} strokeWidth={8} />
+    <Bottle x={560} y={1272} s={1.0} />
+  </g>
+);
+
+const Cabin: React.FC<{ t: number }> = ({ t }) => {
+  const vx = W / 2;
+  const vy = 860;
+  return (
+    <g>
+      <defs><linearGradient id="cab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#cfc6b1" /><stop offset="1" stopColor="#8f8672" /></linearGradient></defs>
+      <rect width={W} height={H} fill="url(#cab)" />
+      {/* techo curvo y portaequipajes en perspectiva */}
+      <path d={`M 0 0 L ${W} 0 L ${vx + 170} ${vy - 200} L ${vx - 170} ${vy - 200} Z`} fill="#e8e1cf" stroke={INK} strokeWidth={5} />
+      <path d={`M 0 300 L ${vx - 170} ${vy - 120} L ${vx - 170} ${vy - 200} L 0 0 Z`} fill="#bdb39c" stroke={INK} strokeWidth={5} />
+      <path d={`M ${W} 300 L ${vx + 170} ${vy - 120} L ${vx + 170} ${vy - 200} L ${W} 0 Z`} fill="#bdb39c" stroke={INK} strokeWidth={5} />
+      {/* luces de lectura */}
+      {[0.2, 0.45, 0.7].map((k, i) => <circle key={i} cx={vx + (W / 2 - 60) * (1 - k)} cy={vy - 200 - (1 - k) * 420} r={10 + (1 - k) * 12} fill="#fff6d8" opacity={0.6 + 0.3 * Math.sin(t * 2 + i)} />)}
+      {/* ventanillas */}
+      {[0.15, 0.35, 0.55, 0.75].map((k, i) => {
+        const x = (vx - 170) * k;
+        const y = 380 + (vy - 380) * k * 0.9;
+        const w = 70 * (1 - k * 0.7);
+        return <rect key={i} x={x + 10} y={y} width={w} height={w * 1.3} rx={w * 0.4} fill="#1d2738" stroke={INK} strokeWidth={4} />;
+      })}
+      {/* pasillo */}
+      <path d={`M ${vx - 120} ${vy + 60} L ${vx + 120} ${vy + 60} L ${vx + 330} ${H} L ${vx - 330} ${H} Z`} fill="#6e3b33" stroke={INK} strokeWidth={5} />
+      {/* puerta de la escalera trasera al fondo */}
+      <rect x={vx - 70} y={vy - 170} width={140} height={230} fill="#3a3d44" stroke={INK} strokeWidth={6} />
+      <rect x={vx - 50} y={vy - 150} width={100} height={60} fill="#58607a" />
+    </g>
+  );
+};
+
+const CabinSeats: React.FC = () => {
+  const vx = W / 2;
+  const rows = [0.25, 0.42, 0.58, 0.72, 0.86];
+  return (
+    <g>
+      {rows.map((k, i) => {
+        const y = 900 + (H - 900) * k * 0.95;
+        const sc = 0.4 + k * 0.9;
+        return [-1, 1].map((side) => (
+          <g key={`${i}${side}`} transform={`translate(${vx + side * (150 + 360 * k)} ${y}) scale(${sc * side} ${sc})`}>
+            <path d="M -40 -330 Q -40 -360 0 -360 L 230 -360 Q 260 -360 260 -330 L 260 0 L -40 0 Z" fill="#2f4a6b" stroke={INK} strokeWidth={8} />
+            <rect x={-40} y={-360} width={300} height={70} rx={20} fill="#e8e3d6" stroke={INK} strokeWidth={6} />
+            <rect x={-60} y={-10} width={340} height={60} fill="#253b56" stroke={INK} strokeWidth={8} />
+          </g>
+        ));
+      })}
+    </g>
+  );
+};
+
+const Runway: React.FC<{ t: number }> = ({ t }) => (
+  <g>
+    <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1c2440" /><stop offset="0.6" stopColor="#8a4f4a" /><stop offset="1" stopColor="#d99a5f" /></linearGradient></defs>
+    <rect width={W} height={GROUND} fill="url(#dusk)" />
+    <rect y={GROUND} width={W} height={H - GROUND} fill="#2b2a2e" />
+    {Array.from({ length: 8 }).map((_, i) => <rect key={i} x={i * 150 + ((t * 30) % 150) - 150} y={GROUND + 220} width={80} height={14} fill="#e8e4d8" opacity={0.7} />)}
+    {Array.from({ length: 12 }).map((_, i) => <circle key={i} cx={i * 100 + 30} cy={GROUND + 30} r={6} fill={i % 2 ? "#f3c06b" : "#6fa7ff"} opacity={0.6 + 0.4 * Math.sin(t * 4 + i)} />)}
+    {/* avión genérico sin marcas */}
+    <g transform="translate(560 1250)">
+      <path d="M -520 -60 Q -560 -150 -380 -160 L 360 -160 Q 470 -160 520 -90 Q 470 -40 360 -30 L -380 -30 Q -520 -30 -520 -60 Z" fill="#d7d9dc" stroke={INK} strokeWidth={8} />
+      <path d="M -380 -160 L -470 -360 L -400 -360 L -280 -160 Z" fill="#c5c8cc" stroke={INK} strokeWidth={8} />
+      <path d="M -60 -60 L 160 120 L 260 120 L 120 -60 Z" fill="#bfc2c6" stroke={INK} strokeWidth={8} />
+      {Array.from({ length: 14 }).map((_, i) => <rect key={i} x={-300 + i * 44} y={-130} width={22} height={28} rx={8} fill={i % 3 ? "#f2cf8a" : "#33384a"} stroke={INK} strokeWidth={3} />)}
+      {/* escalera ventral trasera bajada */}
+      <path d="M -430 -30 L -500 120 L -470 120 L -400 -30 Z" fill="#8b8f96" stroke={INK} strokeWidth={6} />
+      {[0, 1, 2, 3].map((i) => <line key={i} x1={-428 - i * 18} y1={0 + i * 30} x2={-400 - i * 18} y2={0 + i * 30} stroke={INK} strokeWidth={4} />)}
+      {[-280, 260].map((x) => <g key={x}><rect x={x - 6} y={-30} width={12} height={70} fill="#222" /><circle cx={x} cy={52} r={22} fill="#111" /></g>)}
+    </g>
+  </g>
+);
+
+const SkyNight: React.FC<{ t: number; total: number }> = ({ t, total }) => {
+  const p = t / Math.max(total, 1);
+  return (
+    <g>
+      <defs><linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#070a14" /><stop offset="1" stopColor="#27304a" /></linearGradient></defs>
+      <rect width={W} height={H} fill="url(#nsky)" />
+      {[[200, 500, 1.4], [800, 900, 1.1], [300, 1400, 1.8], [900, 1650, 1.5]].map(([x, y, s], i) => (
+        <g key={i} transform={`translate(${x - ((t * 40 * s) % 1400) + 300} ${y - t * 60 * s}) scale(${s})`} opacity={0.75}>
+          <ellipse cx={0} cy={0} rx={260} ry={60} fill="#3b4561" /><ellipse cx={80} cy={-30} rx={160} ry={60} fill="#46516f" />
+        </g>
+      ))}
+      {/* paracaídas diminuto */}
+      <g transform={`translate(${560 + Math.sin(t * 1.4) * 30} ${560 + p * 260}) scale(0.7)`}>
+        <path d="M -90 0 Q 0 -110 90 0 Z" fill="#e8e1cf" stroke={INK} strokeWidth={5} />
+        {[-90, -30, 30, 90].map((x) => <line key={x} x1={x} y1={0} x2={0} y2={120} stroke="#e8e1cf" strokeWidth={2} />)}
+        <circle cx={0} cy={130} r={14} fill="#0a0a0a" />
+      </g>
+      {/* lluvia */}
+      {Array.from({ length: 60 }).map((_, i) => {
+        const x = (i * 97) % W;
+        const y = ((i * 211 + t * 900) % H);
+        return <line key={i} x1={x} y1={y} x2={x - 8} y2={y + 40} stroke="rgba(200,210,230,.25)" strokeWidth={2} />;
+      })}
+    </g>
+  );
+};
+
+const Nursery: React.FC<{ t: number; ladder: boolean }> = ({ t, ladder }) => (
+  <g>
+    <defs><linearGradient id="nsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0b0f1c" /><stop offset="1" stopColor="#1f2638" /></linearGradient></defs>
+    <rect width={W} height={GROUND} fill="url(#nsk)" />
+    <circle cx={880} cy={260} r={70} fill="#dfe3ea" opacity={0.85} />
+    {/* muro de piedra de la casa */}
+    <rect x={0} y={300} width={W} height={GROUND - 300} fill="#4a4741" stroke={INK} strokeWidth={6} />
+    {Array.from({ length: 70 }).map((_, i) => {
+      const r = Math.floor(i / 7);
+      const x = (i % 7) * 160 + (r % 2 ? 80 : 0) - 40;
+      return <rect key={i} x={x} y={320 + r * 108} width={150} height={98} rx={10} fill={i % 3 ? "#57534b" : "#4f4b44"} stroke="#2c2a26" strokeWidth={4} />;
+    })}
+    {/* ventana del cuarto (vacía, contraventana entreabierta) */}
+    <rect x={560} y={560} width={300} height={380} fill="#121620" stroke={INK} strokeWidth={10} />
+    <line x1={710} y1={560} x2={710} y2={940} stroke="#2a2f3b" strokeWidth={8} />
+    <line x1={560} y1={750} x2={860} y2={750} stroke="#2a2f3b" strokeWidth={8} />
+    <path d={`M 860 560 L ${960 + Math.sin(t * 0.9) * 10} 590 L ${960 + Math.sin(t * 0.9) * 10} 910 L 860 940 Z`} fill="#3e5a46" stroke={INK} strokeWidth={6} />
+    <rect x={540} y={940} width={340} height={30} fill="#6b665c" stroke={INK} strokeWidth={5} />
+    {ladder && (
+      <g transform="translate(560 1400) rotate(-14)">
+        {[-70, 70].map((x) => <rect key={x} x={x - 12} y={-560} width={24} height={560} fill="#8a6a42" stroke={INK} strokeWidth={5} />)}
+        {Array.from({ length: 7 }).map((_, i) => <rect key={i} x={-70} y={-520 + i * 76} width={140} height={14} fill="#a07c4f" stroke={INK} strokeWidth={4} />)}
+      </g>
+    )}
+    <rect y={GROUND - 40} width={W} height={40} fill="#232a1e" />
+  </g>
+);
+
+const GasStation: React.FC<{ t: number }> = ({ t }) => (
+  <g>
+    <defs><linearGradient id="gsw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c8b48a" /><stop offset="1" stopColor="#97835e" /></linearGradient></defs>
+    <rect width={W} height={GROUND} fill="url(#gsw)" />
+    {/* ventana con surtidor de época fuera */}
+    <rect x={80} y={380} width={480} height={520} fill="#c9dbe0" stroke={INK} strokeWidth={10} />
+    <g transform="translate(320 900)">
+      <rect x={-50} y={-380} width={100} height={380} rx={14} fill="#a8342c" stroke={INK} strokeWidth={6} />
+      <circle cx={0} cy={-430} r={52} fill="#f1ece1" stroke={INK} strokeWidth={6} />
+      <rect x={-34} y={-300} width={68} height={70} fill="#f1ece1" stroke={INK} strokeWidth={4} />
+    </g>
+    <rect x={80} y={380} width={480} height={520} fill="rgba(255,240,200,.18)" />
+    {/* reloj de pared */}
+    <g transform="translate(820 470)">
+      <circle r={80} fill="#f1ece1" stroke={INK} strokeWidth={8} />
+      <line x1={0} y1={0} x2={0} y2={-56} stroke={INK} strokeWidth={6} />
+      <line x1={0} y1={0} x2={Math.sin(t * 0.6) * 44} y2={-Math.cos(t * 0.6) * 44} stroke={INK} strokeWidth={6} />
+    </g>
+  </g>
+);
+
+const GasCounter: React.FC = () => (
+  <g>
+    <rect x={380} y={1220} width={720} height={420} fill="#5d3d26" stroke={INK} strokeWidth={8} />
+    <rect x={360} y={1190} width={760} height={40} fill="#8a5c38" stroke={INK} strokeWidth={8} />
+    {/* caja registradora */}
+    <g transform="translate(900 1190)">
+      <path d="M -130 0 L -110 -170 L 110 -170 L 130 0 Z" fill="#4c4f55" stroke={INK} strokeWidth={6} />
+      <rect x={-80} y={-250} width={160} height={80} fill="#3b3e44" stroke={INK} strokeWidth={6} />
+      <rect x={-60} y={-236} width={120} height={36} fill="#e7e1cf" />
+      {Array.from({ length: 8 }).map((_, i) => <circle key={i} cx={-75 + (i % 4) * 50} cy={-120 + Math.floor(i / 4) * 50} r={14} fill="#e7e1cf" stroke={INK} strokeWidth={3} />)}
+    </g>
+    <Bill x={620} y={1170} r={-6} s={0.9} />
+  </g>
+);
+
+const Riverbank: React.FC<{ t: number; props: string[] }> = ({ t, props }) => (
+  <g>
+    <defs><linearGradient id="rv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5b6f6a" /><stop offset="1" stopColor="#2e3f3e" /></linearGradient></defs>
+    <rect width={W} height={H} fill="#cbb48a" />
+    <path d={`M 0 0 L ${W} 0 L ${W} 640 Q 540 ${700 + Math.sin(t) * 6} 0 620 Z`} fill="url(#rv)" />
+    {Array.from({ length: 10 }).map((_, i) => <path key={i} d={`M ${(i * 130 + t * 40) % 1200 - 100} ${120 + i * 50} q 40 -10 80 0`} stroke="rgba(255,255,255,.25)" strokeWidth={4} fill="none" />)}
+    <path d={`M 0 620 Q 540 ${690 + Math.sin(t) * 6} ${W} 640 L ${W} 700 Q 540 760 0 690 Z`} fill="#a89069" />
+    {Array.from({ length: 80 }).map((_, i) => <circle key={i} cx={(i * 137) % W} cy={760 + ((i * 89) % 1150)} r={3 + (i % 3)} fill="rgba(90,70,40,.35)" />)}
+    {props.includes("cash_stack") && (
+      <g>
+        <Bill x={420} y={1150} r={-12} /><Bill x={600} y={1210} r={8} /><Bill x={520} y={1320} r={-4} /><Bill x={700} y={1050} r={16} s={0.9} />
+      </g>
+    )}
+  </g>
+);
+
+const Counter1971: React.FC<{ t: number }> = ({ t }) => (
+  <g>
+    <defs><linearGradient id="tc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#d7c8a6" /><stop offset="1" stopColor="#a08c66" /></linearGradient></defs>
+    <rect width={W} height={GROUND} fill="url(#tc)" />
+    {/* panel de salidas sin marcas */}
+    <rect x={120} y={330} width={840} height={400} fill="#1c1f24" stroke={INK} strokeWidth={10} />
+    {["PORTLAND", "SEATTLE", "BOISE", "SPOKANE", "RENO"].map((c, i) => (
+      <g key={c}>
+        <text x={170} y={400 + i * 70} fontFamily="DejaVu Sans Mono" fontSize={40} fill="#f0c25a">{c}</text>
+        <text x={720} y={400 + i * 70} fontFamily="DejaVu Sans Mono" fontSize={40} fill={i === 1 && Math.floor(t * 2) % 2 ? "#1c1f24" : "#f0c25a"}>{`${14 + i}:${i * 10 + 5}`.padEnd(5, "0")}</text>
+      </g>
+    ))}
+    {/* gran ventanal con pista */}
+    <rect x={120} y={760} width={840} height={360} fill="#9bb2c4" stroke={INK} strokeWidth={8} />
+    <rect x={120} y={1020} width={840} height={100} fill="#6c6f72" />
+  </g>
+);
+
+const TicketDesk: React.FC = () => (
+  <g>
+    <rect x={-20} y={1230} width={1120} height={420} fill="#b9573c" stroke={INK} strokeWidth={8} />
+    <rect x={-20} y={1200} width={1120} height={40} fill="#e0d6c0" stroke={INK} strokeWidth={8} />
+    <g transform="translate(700 1196) rotate(-6)"><rect x={-90} y={-30} width={180} height={60} fill="#f1ece1" stroke={INK} strokeWidth={4} /><rect x={30} y={-30} width={6} height={60} fill="#b9573c" /></g>
+  </g>
+);
+
+const InsertExtras: React.FC<{ props: string[] }> = ({ props }) => (
+  <g>
+    {props.includes("medicine_bottle") && <Bottle x={560} y={1160} s={1.5} />}
+    {props.includes("sealed_bottle") && <Bottle x={560} y={1160} s={1.5} sealed />}
+    {props.includes("cash_stack") && <g><Bill x={480} y={900} r={-10} s={1.4} /><Bill x={600} y={980} r={6} s={1.4} /><Bill x={540} y={1080} r={-3} s={1.4} /></g>}
+    {props.includes("blank_note") && (
+      <g transform="translate(540 960) rotate(-5)">
+        <rect x={-260} y={-330} width={520} height={660} fill="#efe8d6" stroke={INK} strokeWidth={6} />
+        {Array.from({ length: 9 }).map((_, i) => <path key={i} d={`M -200 ${-250 + i * 64} q 100 ${i % 2 ? 8 : -8} 200 0 t 190 0`} stroke="#6a6458" strokeWidth={5} fill="none" opacity={0.55} />)}
+      </g>
+    )}
+    {props.includes("parachutes") && [0, 1, 2, 3].map((i) => (
+      <g key={i} transform={`translate(${300 + (i % 2) * 480} ${720 + Math.floor(i / 2) * 520})`}>
+        <path d="M -150 0 Q 0 -190 150 0 Z" fill={["#d9cfb8", "#b9c3b0", "#d9cfb8", "#b9c3b0"][i]} stroke={INK} strokeWidth={6} />
+        {[-150, -50, 50, 150].map((x) => <line key={x} x1={x} y1={0} x2={0} y2={170} stroke={INK} strokeWidth={3} />)}
+        <rect x={-40} y={160} width={80} height={90} rx={12} fill="#4f5a3f" stroke={INK} strokeWidth={5} />
+      </g>
+    ))}
+  </g>
+);
+
 /* ------------------------------------------------------------------ escena */
 export const Scene2D: React.FC<SceneProps> = (props) => {
   const frame = useCurrentFrame();
@@ -302,17 +590,30 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
       <svg width={W} height={H}>
         <g transform={tf(zoomBg)}>
           {props.setting === "shop_day" && <Shop t={t} />}
-          {props.setting === "interior_night" && <Office t={t} />}
-          {props.setting === "street_night" && <Street t={t} />}
+          {(props.setting === "interior_night" || props.setting === "investigation_office_1980") && <Office t={t} />}
+          {props.setting === "street_night" && <Street t={t} police={props.lighting === "police_lights" || (props.props ?? []).includes("police_car")} />}
           {props.setting === "insert" && <Insert props={props.props ?? []} t={t} />}
-          {props.setting !== "insert" && props.setting !== "street_night" && (
-            <rect y={GROUND} width={W} height={H - GROUND} fill={props.setting === "shop_day" ? "#5a4733" : "#16120f"} />
+          {props.setting === "insert" && <InsertExtras props={props.props ?? []} />}
+          {props.setting === "aircraft_cabin_1971" && <Cabin t={t} />}
+          {props.setting === "runway_dusk" && <Runway t={t} />}
+          {props.setting === "sky_night" && <SkyNight t={t} total={total} />}
+          {props.setting === "pharmacy_1982" && <Pharmacy t={t} />}
+          {props.setting === "nursery_exterior_1932" && <Nursery t={t} ladder={(props.props ?? []).includes("ladder")} />}
+          {props.setting === "gas_station_1934" && <GasStation t={t} />}
+          {props.setting === "riverbank_1980" && <Riverbank t={t} props={props.props ?? []} />}
+          {props.setting === "ticket_counter_1971" && <Counter1971 t={t} />}
+          {["shop_day", "interior_night", "investigation_office_1980", "nursery_exterior_1932", "pharmacy_1982", "gas_station_1934", "ticket_counter_1971"].includes(props.setting) && (
+            <rect y={GROUND} width={W} height={H - GROUND} fill={({ shop_day: "#5a4733", nursery_exterior_1932: "#1e2618", pharmacy_1982: "#9a9a8c", gas_station_1934: "#6a5236", ticket_counter_1971: "#7c6f5c" } as Record<string, string>)[props.setting] ?? "#16120f"} />
           )}
         </g>
         <g transform={tf(zoomFg)}>
           {figs.map((f) => <Person key={f.id} f={f} t={t} total={total} />)}
           {props.setting === "shop_day" && <ShopCounter />}
-          {props.setting === "interior_night" && <OfficeDesk />}
+          {(props.setting === "interior_night" || props.setting === "investigation_office_1980") && <OfficeDesk />}
+          {props.setting === "aircraft_cabin_1971" && <CabinSeats />}
+          {props.setting === "pharmacy_1982" && <PharmacyCounter />}
+          {props.setting === "gas_station_1934" && <GasCounter />}
+          {props.setting === "ticket_counter_1971" && <TicketDesk />}
         </g>
       </svg>
       <Grain seed={7} />
