@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-18T22:56:07.259611+00:00",
+  "generated_at": "2026-11-18T22:57:10.077899+00:00",
   "method": "daily cumulative Buffer snapshots, no estimated missing data",
   "posts": [
     {
@@ -16,7 +16,7 @@
       "metrics": {},
       "metrics_missing": true,
       "metrics_updated_at": null,
-      "observed_at": "2026-11-18T22:56:06.485722+00:00",
+      "observed_at": "2026-11-18T22:57:09.416240+00:00",
       "last_metric_observed": null,
       "hashtags": [
         "#dbcooper",
@@ -32,7 +32,7 @@
       },
       "view_growth_since_first_snapshot": null,
       "age_hours": null,
-      "sample_count": 1
+      "sample_count": 2
     },
     {
       "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
@@ -57,7 +57,7 @@
       },
       "metrics_missing": false,
       "metrics_updated_at": "2026-11-18T22:34:47.411Z",
-      "observed_at": "2026-11-18T22:56:06.485722+00:00",
+      "observed_at": "2026-11-18T22:57:09.416240+00:00",
       "last_metric_observed": "2026-11-18T22:56:06.485722+00:00",
       "hashtags": [
         "#dbcooper",
@@ -72,7 +72,7 @@
       },
       "view_growth_since_first_snapshot": null,
       "age_hours": null,
-      "sample_count": 1
+      "sample_count": 2
     },
     {
       "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
@@ -93,7 +93,7 @@
       },
       "metrics_missing": false,
       "metrics_updated_at": "2026-11-18T22:34:44.906Z",
-      "observed_at": "2026-11-18T22:56:06.485722+00:00",
+      "observed_at": "2026-11-18T22:57:09.416240+00:00",
       "last_metric_observed": "2026-11-18T22:56:06.485722+00:00",
       "hashtags": [
         "#dbcooper",
@@ -107,7 +107,7 @@
       },
       "view_growth_since_first_snapshot": null,
       "age_hours": null,
-      "sample_count": 1
+      "sample_count": 2
     }
   ],
   "platforms": {
