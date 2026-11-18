@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "ejemplo-pikachu-bosque-01",
+  "language": "es-ES",
+  "target_duration_s": 40,
+  "aspect_ratio": "9:16",
+  "character": {
+    "id": "pikachu",
+    "display_name": "Pikachu",
+    "visual_description": "Small quadrupedal wild mammal the size of a hare, dense short golden-yellow fur, long pointed ears with black tips, round red cheek pouches, two brown stripes across the lower back, flat zigzag lightning-bolt shaped tail with a brown base, dark glossy eyes, realistic wildlife anatomy.",
+    "design_lock": ["golden-yellow fur", "black ear tips", "red circular cheek pouches", "zigzag tail", "realistic wildlife anatomy"],
+    "avoid": ["cartoon style", "human clothing", "text", "logos"],
+    "reference_images": []
+  },
+  "style": {
+    "look": "cinematic wildlife documentary, natural light, shallow depth of field, shot on cinema camera",
+    "color_grade": "warm natural",
+    "global_negative": "cartoon, anime, 3D render look, text, watermark, subtitles"
+  },
+  "narration": {
+    "full_text": "El aire no se siente húmedo; se siente cargado de estática. Entre los helechos aparece un pequeño mamífero de pelaje dorado. Sus mejillas almacenan energía, un arma desarrollada durante milenios. Algo se mueve en el follaje. El zumbido crece. Un destello ilumina el bosque. En esta frontera salvaje, la electricidad es la moneda para sobrevivir un día más.",
+    "voice": {"style_prompt": "Narrador de documental de naturaleza, grave, pausado y misterioso", "voice_name": null},
+    "segments": [
+      {"scene_id": "s01", "text": "El aire no se siente húmedo; se siente cargado de estática."},
+      {"scene_id": "s02", "text": "Entre los helechos aparece un pequeño mamífero de pelaje dorado."},
+      {"scene_id": "s03", "text": "Sus mejillas almacenan energía, un arma desarrollada durante milenios."},
+      {"scene_id": "s04", "text": "Algo se mueve en el follaje. El zumbido crece."},
+      {"scene_id": "s05", "text": "Un destello ilumina el bosque. En esta frontera salvaje, la electricidad es la moneda para sobrevivir un día más."}
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01", "order": 1, "beat": "hook", "duration_s": 8, "required": true,
+      "character_action": "Static crackles over damp ferns as fog drifts; no creature visible yet",
+      "camera": {"shot": "wide", "movement": "slow dolly forward", "lens_mm": 35},
+      "environment": {"location": "temperate forest understory", "time_of_day": "golden hour", "weather": "humid haze", "lighting": "backlit sun rays"},
+      "ambient_sound": "distant birds, faint electric crackle",
+      "visual_prompt": "Cinematic wildlife documentary, vertical frame, misty temperate forest at golden hour, tiny sparks of static crackling over damp fern leaves, slow dolly forward, 35mm, volumetric light rays",
+      "first_frame": {"mode": "none", "uri": null}
+    },
+    {
+      "scene_id": "s02", "order": 2, "beat": "reveal", "duration_s": 8, "required": true,
+      "character_action": "The creature emerges slowly from ferns, ears twitching, sniffing the air",
+      "camera": {"shot": "close-up", "movement": "slow push-in", "lens_mm": 85},
+      "environment": {"location": "fern thicket", "time_of_day": "golden hour", "lighting": "warm rim light"},
+      "ambient_sound": "rustling leaves",
+      "visual_prompt": "Cinematic wildlife documentary close-up, vertical frame, a small golden-furred mammal with black-tipped ears and red cheek pouches emerges from ferns, ears twitching, sniffing the air, slow push-in, 85mm, shallow depth of field",
+      "first_frame": {"mode": "generate_from_reference", "uri": null}
+    },
+    {
+      "scene_id": "s03", "order": 3, "beat": "behavior", "duration_s": 8, "required": true,
+      "character_action": "Sits upright; tiny blue sparks flicker across its red cheek pouches",
+      "camera": {"shot": "macro", "movement": "slow orbit", "lens_mm": 100},
+      "environment": {"location": "mossy log", "time_of_day": "golden hour"},
+      "ambient_sound": "low electric hum",
+      "visual_prompt": "Macro wildlife shot, vertical frame, the golden-furred mammal sits upright on a mossy log, tiny blue electric sparks flicker across its round red cheek pouches, slow orbit, 100mm macro",
+      "first_frame": {"mode": "generate_from_reference", "uri": null}
+    },
+    {
+      "scene_id": "s04", "order": 4, "beat": "tension", "duration_s": 8, "required": true,
+      "character_action": "Freezes, ears flat, staring at moving foliage; fur bristles",
+      "camera": {"shot": "medium", "movement": "handheld slight shake", "lens_mm": 50},
+      "environment": {"location": "dense undergrowth", "lighting": "dappled shadows"},
+      "ambient_sound": "snapping twig, rising hum",
+      "visual_prompt": "Tense wildlife documentary shot, vertical frame, the golden-furred mammal freezes with ears flattened, fur bristling, staring at shaking foliage, handheld camera, 50mm, dappled shadows",
+      "first_frame": {"mode": "generate_from_reference", "uri": null}
+    },
+    {
+      "scene_id": "s05", "order": 5, "beat": "resolution", "duration_s": 8, "required": true,
+      "character_action": "Releases a bright electric arc into the bushes, then dashes away into the vegetation",
+      "camera": {"shot": "wide", "movement": "tracking shot", "lens_mm": 35},
+      "environment": {"location": "forest clearing", "lighting": "sudden bright flash then dusk light"},
+      "ambient_sound": "electric crack, fading footsteps",
+      "visual_prompt": "Dramatic wildlife documentary wide shot, vertical frame, the golden-furred mammal releases a bright electric arc that lights up the forest, then dashes away into dense vegetation, tracking shot, 35mm",
+      "first_frame": {"mode": "generate_from_reference", "uri": null}
+    }
+  ],
+  "audio": {"use_clip_ambient": true, "ambient_library_tags": ["forest"], "music": {"enabled": false, "track_id": null, "license_ref": null}},
+  "subtitles": {"enabled": true, "style": "documentary_bold", "max_chars_per_line": 28, "position": "lower_safe"},
+  "budget": {"currency": "USD", "max_total": 4.0, "max_attempts_per_scene": 2},
+  "provider_preferences": {"video": ["veo-3.1-lite"], "resolution": "720p"},
+  "provenance": {"created_by": "claude", "created_at": "2026-11-18T13:00:00Z", "script_model": "manual-example"}
+}

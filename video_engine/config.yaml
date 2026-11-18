@@ -1,0 +1,49 @@
+# Configuración del motor audiovisual. Los secretos NUNCA van aquí: se leen de variables de entorno.
+
+output:
+  width: 1080
+  height: 1920
+  fps: 30
+  loudness_lufs: -14
+  min_duration_s: 30
+  max_duration_s: 60
+
+providers:
+  # Precios en USD por segundo de vídeo generado. Fuentes en video_engine/README.md.
+  mock:
+    price_per_second: 0.0
+    durations: [4, 6, 8]
+  veo-3.1-lite:
+    model: veo-3.1-lite-generate-preview
+    durations: [4, 6, 8]
+    price_per_second: {"720p": 0.05, "1080p": 0.08}
+    supports_first_frame: true
+    supports_last_frame_durations: [8]
+    poll_interval_s: 10
+    timeout_s: 600
+
+voice:
+  provider: gemini          # gemini | silent
+  model: gemini-3.8-flash-tts
+  fallback_model: gemini-3.8-flash-lite-tts
+  voice_name: Charon
+  style_default: "Narrador de documental de naturaleza en español de España: voz grave, pausada, misteriosa y cálida."
+  # Estimación prudente por Short (unos 45 s de audio)
+  estimated_cost_usd: 0.02
+
+images:
+  model: gemini-3.1-flash-image-preview
+  estimated_cost_usd: 0.05
+
+subtitles:
+  whisper_model: small
+  language: es
+
+retries:
+  http_attempts: 4
+  backoff_base_s: 4
+
+budget:
+  # Tope global por ejecución (además del de cada storyboard). El menor de los dos manda.
+  hard_cap_usd: 6.0
+  retry_overhead: 0.3

@@ -1,0 +1,67 @@
+"""Controles de calidad técnicos (FFmpeg/ffprobe).
+
+Importante: estos controles analizan metadatos y fotogramas; no equivalen a ver el vídeo completo.
+"""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+from pathlib import Path
+
+
+def probe(path: Path) -> dict:
+    out = subprocess.run(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams", "-show_format", str(path)],
+                         capture_output=True, text=True, check=True).stdout
+    return json.loads(out)
+
+
+def _detect(path: Path, vf: str, pattern: str) -> float:
+    proc = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-vf", vf, "-an", "-f", "null", "-"],
+                          capture_output=True, text=True)
+    return sum(float(x) for x in re.findall(pattern, proc.stderr))
+
+
+def black_seconds(path: Path) -> float:
+    return _detect(path, "blackdetect=d=0.3:pix_th=0.10", r"black_duration:([\d.]+)")
+
+
+def frozen_seconds(path: Path) -> float:
+    return _detect(path, "freezedetect=n=0.001:d=1.5", r"freeze_duration: ([\d.]+)")
+
+
+def check_clip(path: Path, planned_s: float, strict_motion: bool = True) -> dict:
+    """Valida un clip descargado. Devuelve {'passed': bool, 'checks': [...]}."""
+    checks = []
+    try:
+        info = probe(path)
+    except Exception as err:  # noqa: BLE001
+        return {"passed": False, "checks": [{"name": "readable", "passed": False, "detail": str(err)[:200]}]}
+    v = [s for s in info["streams"] if s["codec_type"] == "video"]
+    dur = float(info["format"].get("duration", 0))
+    checks.append({"name": "video_stream", "passed": bool(v)})
+    checks.append({"name": "duration", "passed": dur >= planned_s * 0.9, "detail": f"{dur:.2f}s / {planned_s}s"})
+    if v:
+        black = black_seconds(path)
+        checks.append({"name": "not_black", "passed": black < dur * 0.3, "detail": f"{black:.2f}s negro"})
+        if strict_motion:
+            frozen = frozen_seconds(path)
+            checks.append({"name": "has_motion", "passed": frozen < dur * 0.5, "detail": f"{frozen:.2f}s congelado"})
+    return {"passed": all(c["passed"] for c in checks), "checks": checks}
+
+
+def check_final(path: Path, cfg: dict) -> dict:
+    o = cfg["output"]
+    info = probe(path)
+    v = next((s for s in info["streams"] if s["codec_type"] == "video"), None)
+    a = next((s for s in info["streams"] if s["codec_type"] == "audio"), None)
+    dur = float(info["format"]["duration"])
+    checks = [
+        {"name": "resolution", "passed": bool(v) and v["width"] == o["width"] and v["height"] == o["height"],
+         "detail": f"{v['width']}x{v['height']}" if v else "sin vídeo"},
+        {"name": "duration", "passed": o["min_duration_s"] <= dur <= o["max_duration_s"], "detail": f"{dur:.2f}s"},
+        {"name": "audio_stream", "passed": a is not None},
+        {"name": "codec_h264", "passed": bool(v) and v["codec_name"] == "h264"},
+    ]
+    return {"passed": all(c["passed"] for c in checks), "checks": checks, "duration_s": round(dur, 2),
+            "width": v["width"] if v else None, "height": v["height"] if v else None}

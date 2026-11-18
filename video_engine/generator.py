@@ -1,0 +1,308 @@
+"""Orquestador: storyboard JSON → MP4 1080×1920 + manifest.json.
+
+Uso:
+  python -m video_engine.generator <storyboard.json> [--provider mock|veo-3.1-lite] [--max-budget 3]
+                                   [--runs-dir runs] [--no-whisper] [--allow-voice-fallback]
+                                   [--plan-only]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+from .budget import Budget, BudgetExceeded
+from .config import load_config
+from .editor import concat, final_mix, normalize_clip
+from .log import RunLogger, write_job_summary
+from .planner import build_plan
+from .providers import get_provider
+from .providers.base import PolicyRejected, ProviderError, VideoJob
+from .quality_check import check_clip, check_final
+from .references import ReferenceBuilder, extract_last_frame
+from .state import RunState
+from .subtitles import group_lines, word_timings, write_ass
+from .validate import StoryboardError, load_storyboard, validate_storyboard
+from .voice import audio_duration, synthesize
+
+NARRATION_OFFSET_S = 0.4
+AMBIENT_VOLUME = 0.6
+
+
+def build_prompt(sb: dict, scene: dict) -> str:
+    ch, style = sb["character"], sb.get("style", {})
+    env = scene["environment"]
+    parts = [
+        scene["visual_prompt"],
+        f"Action: {scene['character_action']}.",
+        f"Camera: {scene['camera']['shot']}, {scene['camera']['movement']}"
+        + (f", {scene['camera']['lens_mm']}mm lens." if scene["camera"].get("lens_mm") else "."),
+        f"Setting: {env['location']}" + "".join(f", {env[k]}" for k in ("time_of_day", "weather", "lighting") if env.get(k)) + ".",
+        f"Creature design (must stay identical): {ch['visual_description']}",
+    ]
+    if ch.get("design_lock"):
+        parts.append("Locked traits: " + ", ".join(ch["design_lock"]) + ".")
+    if style.get("look"):
+        parts.append(f"Style: {style['look']}" + (f", {style['color_grade']} grade." if style.get("color_grade") else "."))
+    if scene.get("ambient_sound"):
+        parts.append(f"Ambient sound only, no music, no voice: {scene['ambient_sound']}.")
+    return " ".join(parts)
+
+
+def negative_prompt(sb: dict) -> str:
+    items = [sb.get("style", {}).get("global_negative", ""), ", ".join(sb["character"].get("avoid", []))]
+    return ", ".join(x for x in items if x)
+
+
+def generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log, max_attempts, cfg) -> None:
+    scenes_by_id = {s["scene_id"]: s for s in sb["scenes"]}
+    order = [sp for sp in plan.scenes]
+    canonical = None
+    poll_interval = cfg["providers"].get(provider.name, {}).get("poll_interval_s", 2)
+    timeout = cfg["providers"].get(provider.name, {}).get("timeout_s", 600)
+    inflight: dict[str, tuple[str, float]] = {}
+
+    def ready(sp) -> bool:
+        st = state.scene(sp.scene_id)["status"]
+        if st in ("passed", "policy_rejected") or sp.scene_id in inflight:
+            return False
+        if st == "failed" and state.scene(sp.scene_id)["attempts"] >= max_attempts:
+            return False
+        if sp.use_previous_last_frame:
+            prev = order[order.index(sp) - 1]
+            return state.scene(prev.scene_id)["status"] == "passed"
+        return True
+
+    def submit(sp) -> None:
+        nonlocal canonical
+        sc = state.scene(sp.scene_id)
+        scene = scenes_by_id[sp.scene_id]
+        attempt = sc["attempts"] + 1
+        first = None
+        if sp.use_previous_last_frame:
+            prev = order[order.index(sp) - 1]
+            first = extract_last_frame(Path(state.scene(prev.scene_id)["clip"]), run_dir / "refs" / f"{sp.scene_id}_from_prev.png")
+        elif sp.needs_first_frame_image:
+            if canonical is None:
+                canonical = refs.canonical(sb)
+            first = refs.first_frame(sb, scene, canonical)
+        elif (scene.get("first_frame") or {}).get("mode") == "reference":
+            first = Path(scene["first_frame"]["uri"])
+        last = None
+        if (scene.get("last_frame") or {}).get("mode") == "reference":
+            last = Path(scene["last_frame"]["uri"])
+        cost = provider.estimate_cost(sp.duration_s, plan.resolution)
+        budget.reserve(cost, f"escena {sp.scene_id} intento {attempt}")
+        job = VideoJob(scene_id=sp.scene_id, prompt=build_prompt(sb, scene), duration_s=sp.duration_s,
+                       resolution=plan.resolution, negative_prompt=negative_prompt(sb),
+                       first_frame=first, last_frame=last, attempt=attempt)
+        try:
+            op = provider.submit(job)
+        except PolicyRejected as err:
+            budget.spent -= cost  # el envío no llegó a generarse
+            state.update_scene(sp.scene_id, status="policy_rejected", attempts=attempt, errors=sc["errors"] + [str(err)[:300]])
+            log.log("scene_policy_rejected", scene=sp.scene_id, error=str(err)[:300])
+            return
+        except ProviderError as err:
+            budget.spent -= cost
+            state.update_scene(sp.scene_id, status="failed", attempts=attempt, errors=sc["errors"] + [str(err)[:300]])
+            log.log("scene_submit_failed", scene=sp.scene_id, attempt=attempt, error=str(err)[:300])
+            return
+        state.add_spend(sp.scene_id, cost)
+        state.update_scene(sp.scene_id, status="submitted", attempts=attempt, operation=op)
+        inflight[sp.scene_id] = (op, time.time())
+        log.log("scene_submitted", scene=sp.scene_id, attempt=attempt, operation=op, cost_usd=cost)
+
+    # Reanudar operaciones que quedaron enviadas en una ejecución anterior
+    for sp in order:
+        sc = state.scene(sp.scene_id)
+        if sc["status"] == "submitted" and sc.get("operation"):
+            inflight[sp.scene_id] = (sc["operation"], time.time())
+
+    while True:
+        for sp in order:
+            if ready(sp):
+                try:
+                    submit(sp)
+                except BudgetExceeded as err:
+                    log.log("budget_exceeded", scene=sp.scene_id, error=str(err))
+                    state.update_scene(sp.scene_id, status="failed", errors=state.scene(sp.scene_id)["errors"] + [str(err)])
+                    state.scene(sp.scene_id)["attempts"] = max_attempts
+                    state.save()
+        if not inflight:
+            break
+        for sid, (op, started) in list(inflight.items()):
+            sc = state.scene(sid)
+            try:
+                res = provider.poll(op)
+            except ProviderError as err:
+                log.log("scene_poll_error", scene=sid, error=str(err)[:300])
+                continue
+            if not res.done:
+                if time.time() - started > timeout:
+                    del inflight[sid]
+                    state.update_scene(sid, status="failed", errors=sc["errors"] + ["timeout"])
+                    log.log("scene_timeout", scene=sid)
+                continue
+            del inflight[sid]
+            if res.error:
+                status = "policy_rejected" if res.policy_rejected else "failed"
+                state.update_scene(sid, status=status, errors=sc["errors"] + [res.error])
+                log.log("scene_failed", scene=sid, policy=res.policy_rejected, error=res.error[:300])
+                continue
+            dest = run_dir / "clips" / f"{sid}_try{sc['attempts']}.mp4"
+            try:
+                provider.download(res, dest)
+            except ProviderError as err:
+                state.update_scene(sid, status="failed", errors=sc["errors"] + [f"descarga: {err}"])
+                continue
+            planned = next(p.duration_s for p in order if p.scene_id == sid)
+            qa = check_clip(dest, planned)
+            if qa["passed"]:
+                state.update_scene(sid, status="passed", clip=str(dest), qa=qa)
+                log.log("scene_passed", scene=sid, attempt=sc["attempts"])
+            else:
+                state.update_scene(sid, status="failed", clip=str(dest), qa=qa, errors=sc["errors"] + ["QA técnico"])
+                log.log("scene_qa_failed", scene=sid, qa=qa)
+        time.sleep(poll_interval)
+
+
+def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budget: float | None,
+        use_whisper: bool, allow_voice_fallback: bool, plan_only: bool) -> dict:
+    cfg = load_config()
+    sb = load_storyboard(storyboard_path)
+    run_dir = Path(runs_dir) / sb["episode_id"]
+    log = RunLogger(run_dir)
+    out_dir = run_dir / "output"
+    manifest = {"schema_version": "1.0.0", "episode_id": sb["episode_id"], "status": "failed",
+                "ready_for_publish": False, "warnings": [], "scenes": [], "qa": {}, "disclosure": {"synthetic_media": True}}
+
+    def finish(status: str) -> dict:
+        manifest["status"] = status
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+        write_job_summary(summary_markdown(manifest))
+        log.log("finished", status=status, ready=manifest["ready_for_publish"])
+        return manifest
+
+    try:
+        manifest["warnings"] += validate_storyboard(sb)
+    except StoryboardError as err:
+        manifest["errors"] = err.errors
+        log.log("storyboard_invalid", errors=err.errors)
+        return finish("invalid")
+
+    provider_name = provider_name or sb.get("provider_preferences", {}).get("video", ["mock"])[0]
+    provider = get_provider(provider_name, cfg)
+    plan = build_plan(sb, provider, cfg, max_budget)
+    manifest["warnings"] += plan.warnings
+    manifest["plan"] = {"provider": provider.name, "resolution": plan.resolution, "video_seconds": plan.video_seconds,
+                        "est_total_usd": plan.est_total_usd, "est_with_retries_usd": plan.est_total_with_retries_usd,
+                        "limit_usd": plan.limit_usd}
+    log.log("plan", **manifest["plan"])
+    if not plan.within_budget:
+        manifest["errors"] = [f"coste estimado {plan.est_total_with_retries_usd} $ supera el límite {plan.limit_usd} $"]
+        return finish("over_budget")
+    if plan_only:
+        return finish("planned")
+
+    state = RunState(run_dir)
+    budget = Budget(plan.limit_usd, spent_usd=state.spent)
+    refs = ReferenceBuilder(cfg, run_dir, mock=provider.name == "mock")
+    max_attempts = sb["budget"].get("max_attempts_per_scene", 2)
+
+    # Imágenes de referencia: se reservan en el presupuesto antes de generarse
+    if plan.est_images_usd:
+        budget.reserve(plan.est_images_usd, "imágenes de referencia")
+        state.add_spend(None, plan.est_images_usd)
+
+    generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log, max_attempts, cfg)
+
+    for sp in plan.scenes:
+        sc = state.scene(sp.scene_id)
+        manifest["scenes"].append({"scene_id": sp.scene_id, "provider": provider.name, "attempts": sc["attempts"],
+                                   "status": sc["status"], "cost_usd": sc["cost_usd"], "errors": sc["errors"][-2:]})
+    passed = [sp for sp in plan.scenes if state.scene(sp.scene_id)["status"] == "passed"]
+    missing_required = [sp.scene_id for sp in plan.scenes if sp.required and sp not in passed]
+    total_s = sum(sp.duration_s for sp in passed)
+    manifest["cost"] = {"currency": "USD", "estimated": plan.est_total_usd, "actual_estimated": round(state.spent, 4)}
+    if missing_required or total_s < cfg["output"]["min_duration_s"]:
+        manifest["errors"] = [f"escenas obligatorias sin generar: {missing_required}", f"duración útil {total_s}s"]
+        return finish("failed")
+
+    # Montaje de vídeo
+    o = cfg["output"]
+    norm = [normalize_clip(Path(state.scene(sp.scene_id)["clip"]), run_dir / "norm" / f"{sp.scene_id}.mp4",
+                           sp.duration_s, o["width"], o["height"], o["fps"]) for sp in passed]
+    video = concat(norm, run_dir / "work" / "video.mp4")
+
+    # Voz (si el storyboard pierde escenas opcionales, la narración se mantiene completa)
+    narration = run_dir / "work" / "narration.wav"
+    if not state.stage_done("voice") or not narration.exists():
+        narration, engine = synthesize(sb, cfg, narration, allow_voice_fallback, log)
+        state.mark_stage("voice", engine=engine)
+    voice_engine = state.data["stages"]["voice"]["engine"]
+    manifest["voice"] = {"engine": voice_engine}
+    if voice_engine in ("espeak-ng", "silence"):
+        manifest["warnings"].append(f"voz de respaldo ({voice_engine}): no apta para publicar")
+    nar_dur = audio_duration(narration)
+    if nar_dur + NARRATION_OFFSET_S > total_s:
+        manifest["warnings"].append(f"la narración ({nar_dur:.1f}s) es más larga que el vídeo ({total_s}s); se recorta")
+
+    # Subtítulos
+    subs = None
+    if (sb.get("subtitles") or {}).get("enabled", True):
+        timed, method = word_timings(narration, sb["narration"]["full_text"], cfg, log,
+                                     use_whisper=use_whisper and voice_engine != "silence")
+        lines = group_lines(timed, (sb.get("subtitles") or {}).get("max_chars_per_line", 28))
+        subs = write_ass(lines, out_dir / "subs.ass", NARRATION_OFFSET_S, sb, o["width"], o["height"])
+        manifest["subtitles"] = {"path": str(subs), "srt_path": str(subs.with_suffix(".srt")), "method": method}
+
+    final = final_mix(video, narration, subs, out_dir / "final.mp4", NARRATION_OFFSET_S,
+                      AMBIENT_VOLUME, o["loudness_lufs"], burn_subs=subs is not None)
+    qa = check_final(final, cfg)
+    manifest["video"] = {"path": str(final), "width": qa["width"], "height": qa["height"],
+                         "duration_s": qa["duration_s"], "fps": o["fps"]}
+    manifest["qa"] = {"checks": qa["checks"],
+                      "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"}
+    manifest["ready_for_publish"] = bool(qa["passed"] and provider.name != "mock"
+                                         and voice_engine not in ("espeak-ng", "silence"))
+    return finish("succeeded" if qa["passed"] else "failed")
+
+
+def summary_markdown(m: dict) -> str:
+    lines = [f"## video_engine — `{m['episode_id']}`", f"- Estado: **{m['status']}** · listo para publicar: **{m['ready_for_publish']}**"]
+    if "plan" in m:
+        p = m["plan"]
+        lines.append(f"- Proveedor: {p['provider']} · {p['video_seconds']} s · estimado {p['est_with_retries_usd']} $ (límite {p['limit_usd']} $)")
+    if "cost" in m:
+        lines.append(f"- Gasto estimado real: {m['cost']['actual_estimated']} $")
+    if m.get("video"):
+        lines.append(f"- Vídeo: {m['video']['width']}×{m['video']['height']}, {m['video']['duration_s']} s")
+    for sc in m.get("scenes", []):
+        lines.append(f"  - {sc['scene_id']}: {sc['status']} ({sc['attempts']} intentos, {sc['cost_usd']} $)")
+    for w in m.get("warnings", []):
+        lines.append(f"- ⚠️ {w}")
+    for e in m.get("errors", []):
+        lines.append(f"- ❌ {e}")
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Motor audiovisual de YouTube Autopilot")
+    ap.add_argument("storyboard")
+    ap.add_argument("--provider", default=None)
+    ap.add_argument("--runs-dir", default="runs")
+    ap.add_argument("--max-budget", type=float, default=None)
+    ap.add_argument("--no-whisper", action="store_true")
+    ap.add_argument("--allow-voice-fallback", action="store_true")
+    ap.add_argument("--plan-only", action="store_true")
+    a = ap.parse_args(argv)
+    m = run(a.storyboard, a.provider, a.runs_dir, a.max_budget, not a.no_whisper, a.allow_voice_fallback, a.plan_only)
+    return 0 if m["status"] in ("succeeded", "planned") else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
