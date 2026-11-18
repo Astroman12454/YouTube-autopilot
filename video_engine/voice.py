@@ -54,8 +54,9 @@ def _gemini_tts_rest(text: str, style: str, voice_name: str, model: str, dest: P
     import json
     import urllib.request
 
+    # Formato documentado de Gemini TTS: "Say <estilo>: <texto>". Nunca se envía el estilo como texto suelto.
     body = {
-        "contents": [{"parts": [{"text": f"{style}\n\n{text}"}]}],
+        "contents": [{"parts": [{"text": f"Say in this voice ({style.rstrip('.')}): {text}"}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
@@ -76,10 +77,12 @@ def _gemini_tts_rest(text: str, style: str, voice_name: str, model: str, dest: P
     raise RuntimeError("generateContent no devolvió audio")
 
 
-def _gemini_tts(text: str, style: str, voice_name: str, model: str, dest: Path) -> Path:
+def _gemini_tts(text: str, style: str, voice_name: str, model: str, dest: Path, log=None) -> Path:
     try:
         return _gemini_tts_interactions(text, style, voice_name, model, dest)
     except Exception as first:  # noqa: BLE001
+        if log:
+            log.log("voice_interactions_failed", model=model, error=str(first)[:300])
         try:
             return _gemini_tts_rest(text, style, voice_name, model, dest)
         except Exception as second:  # noqa: BLE001
@@ -119,7 +122,7 @@ def synthesize(sb: dict, cfg: dict, dest: Path, allow_fallback: bool, log) -> tu
             log.log("voice_models_list_error", error=str(err)[:200])
         for model in candidates[:4]:
             try:
-                return _gemini_tts(text, style, voice_name, model, dest), model
+                return _gemini_tts(text, style, voice_name, model, dest, log), model
             except Exception as err:  # noqa: BLE001 — registramos y probamos el siguiente
                 log.log("voice_error", model=model, error=str(err)[:300])
         if not allow_fallback:

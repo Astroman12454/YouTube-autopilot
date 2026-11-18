@@ -261,6 +261,10 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         lines = group_lines(timed, (sb.get("subtitles") or {}).get("max_chars_per_line", 28))
         subs = write_ass(lines, out_dir / "subs.ass", NARRATION_OFFSET_S, sb, o["width"], o["height"])
         manifest["subtitles"] = {"path": str(subs), "srt_path": str(subs.with_suffix(".srt")), "method": method}
+        extra = getattr(word_timings, "last_extra", None)
+        if extra and (extra["leading_words"] > 3 or extra["trailing_words"] > 3):
+            manifest["voice"]["extra_speech"] = extra
+            manifest["warnings"].append(f"la voz dice texto que no está en el guion: {extra}")
 
     final = final_mix(video, narration, subs, out_dir / "final.mp4", NARRATION_OFFSET_S,
                       AMBIENT_VOLUME, o["loudness_lufs"], burn_subs=subs is not None)
@@ -270,7 +274,8 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     manifest["qa"] = {"checks": qa["checks"],
                       "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"}
     manifest["ready_for_publish"] = bool(qa["passed"] and provider.name != "mock"
-                                         and voice_engine not in ("espeak-ng", "silence"))
+                                         and voice_engine not in ("espeak-ng", "silence")
+                                         and "extra_speech" not in manifest["voice"])
     return finish("succeeded" if qa["passed"] else "failed")
 
 

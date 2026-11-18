@@ -81,6 +81,22 @@ def align(script_words: list[str], recognized: list[tuple[float, float, str]]) -
     return [(t[0], t[1], w) for t, w in zip(times, script_words)]
 
 
+def extra_speech(script_words: list[str], recognized: list[tuple[float, float, str]]) -> dict:
+    """Detecta voz que no está en el guion (p. ej. instrucciones leídas en alto) al principio o al final."""
+    import difflib
+
+    a = [_norm(w) for w in script_words]
+    b = [_norm(r[2]) for r in recognized]
+    blocks = [bl for bl in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_matching_blocks() if bl.size >= 2]
+    if not blocks:
+        return {"leading_words": len(b), "trailing_words": 0, "leading_text": " ".join(r[2] for r in recognized)[:200]}
+    first, last = blocks[0], blocks[-1]
+    lead = max(first.b - first.a, 0)
+    trail = max((len(b) - (last.b + last.size)) - (len(a) - (last.a + last.size)), 0)
+    return {"leading_words": lead, "trailing_words": trail,
+            "leading_text": " ".join(r[2] for r in recognized[:lead])[:200]}
+
+
 def word_timings(audio: Path, script: str, cfg: dict, log, use_whisper: bool = True) -> tuple[list, str]:
     words = _script_words(script)
     if use_whisper:
@@ -89,12 +105,15 @@ def word_timings(audio: Path, script: str, cfg: dict, log, use_whisper: bool = T
             if recognized:
                 timed = align(words, recognized)
                 matched = sum(1 for w in words if _norm(w) in {_norm(r[2]) for r in recognized})
+                extra = extra_speech(words, recognized)
                 log.log("subtitles_aligned", recognized=len(recognized), script=len(words), matched=matched,
-                        transcript=" ".join(r[2] for r in recognized)[:1200])
+                        extra=extra, transcript=" ".join(r[2] for r in recognized)[:1200])
+                word_timings.last_extra = extra
                 if matched >= len(words) * 0.6:
                     return timed, "whisper"
         except Exception as err:  # noqa: BLE001
             log.log("subtitles_whisper_error", error=str(err)[:300])
+    word_timings.last_extra = None
     return _proportional(words, audio_duration(audio)), "proportional"
 
 

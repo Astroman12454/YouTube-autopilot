@@ -106,3 +106,14 @@ def test_align_handles_extra_recognized_words():
     assert [w for _, _, w in out] == script
     assert out[0][0] == 0.0 and out[2][0] == 0.5
     assert all(out[i][0] <= out[i + 1][0] for i in range(len(out) - 1))
+
+
+def test_extra_speech_detects_read_instructions():
+    from video_engine.subtitles import extra_speech
+
+    script = "Antes de verlo el bosque ya anuncia su presencia".split()
+    rec = [(0, 0, w) for w in ("Narrador de documental de naturaleza en español " + " ".join(script)).split()]
+    out = extra_speech(script, rec)
+    assert out["leading_words"] == 6
+    clean = extra_speech(script, [(0, 0, w) for w in script])
+    assert clean["leading_words"] == 0 and clean["trailing_words"] == 0
