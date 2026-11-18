@@ -112,6 +112,25 @@
             "illustrated_2d"
           ],
           "default": "stylized_3d"
+        },
+        "music": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "tension_v1",
+            "tension_v2",
+            "dread",
+            "pursuit",
+            "mystery",
+            "noir",
+            "dark_trap",
+            "heist",
+            "courtroom",
+            "cold_case",
+            "psycho",
+            "conspiracy"
+          ],
+          "default": "auto"
         }
       }
     },
