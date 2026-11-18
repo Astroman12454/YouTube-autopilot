@@ -10,7 +10,9 @@ on:
   push:
     branches: [main]
     paths:
-      - 'publisher/**'
+      - 'publisher/editorials/**'
+      - 'publisher/prepare_release.py'
+      - 'publisher/test_prepare_release.py'
       - '.github/workflows/orynax-release-draft.yml'
 permissions:
   contents: read
