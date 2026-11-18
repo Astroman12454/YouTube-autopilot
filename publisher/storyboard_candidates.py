@@ -13,8 +13,12 @@ from difflib import SequenceMatcher
 
 SOURCE_CASES={
  "gardner-museum-1990":{"judicial_status":"unsolved","event_date":"1990-03-18","case_title":"Isabella Stewart Gardner Museum Heist"},
- "black-dahlia-1947":{"judicial_status":"unsolved","event_date":"1947-01-15","case_title":"Black Dahlia (Elizabeth Short)"},
- "unabomber-1996":{"judicial_status":"convicted_final","event_date":"1996-04-03","case_title":"Unabomber Investigation"}
+ "alcatraz-escape-1962":{"judicial_status":"unsolved","event_date":"1962-06-11","case_title":"The 1962 Alcatraz Escape"},
+ "bernie-madoff-2008":{"judicial_status":"convicted_final","event_date":"2008-12-11","case_title":"Bernie Madoff Investment Fraud"},
+ "brinks-robbery-1950":{"judicial_status":"convicted_final","event_date":"1950-01-17","case_title":"The 1950 Brink's Robbery"},
+ "morris-worm-1988":{"judicial_status":"convicted_final","event_date":"1988-11-02","case_title":"The Morris Worm Cybercrime Investigation"},
+ "unabomber-1996":{"judicial_status":"convicted_final","event_date":"1996-04-03","case_title":"Unabomber Investigation"},
+ "black-dahlia-1947":{"judicial_status":"unsolved","event_date":"1947-01-15","case_title":"Black Dahlia (Elizabeth Short)"}
 }
 COMMON={"the","a","an","is","of","at","in","to","and","for","on","with","was","were","from","that","by","as","it","had","his","her","their","after","before","during","case","people","this","these"}
 
