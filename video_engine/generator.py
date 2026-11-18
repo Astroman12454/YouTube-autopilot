@@ -248,6 +248,8 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     if voice_engine in ("espeak-ng", "silence"):
         manifest["warnings"].append(f"voz de respaldo ({voice_engine}): no apta para publicar")
     nar_dur = audio_duration(narration)
+    manifest["voice"]["duration_s"] = round(nar_dur, 2)
+    manifest["voice"]["video_s"] = total_s
     if nar_dur + NARRATION_OFFSET_S > total_s:
         manifest["warnings"].append(f"la narración ({nar_dur:.1f}s) es más larga que el vídeo ({total_s}s); se recorta")
 
