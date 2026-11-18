@@ -34,7 +34,7 @@ def _write_pcm(dest: Path, data: bytes, rate: int = 24000) -> None:
 def _gemini_tts_interactions(text: str, style: str, voice_name: str, model: str, dest: Path) -> Path:
     from google import genai
 
-    client = genai.Client(api_key=secret("GEMINI_API_KEY"), http_options={"timeout": 180_000})
+    client = genai.Client(api_key=secret("GEMINI_API_KEY"), http_options={"api_version": "v1beta", "timeout": 180_000})
     interaction = client.interactions.create(
         model=model,
         input=[{"type": "text", "text": text, "annotations": [{"type": "speech_metadata", "style": style}]}],
@@ -50,25 +50,37 @@ def _gemini_tts_interactions(text: str, style: str, voice_name: str, model: str,
 
 
 def _gemini_tts_rest(text: str, style: str, voice_name: str, model: str, dest: Path) -> Path:
-    """Vía clásica generateContent con salida AUDIO (PCM 24 kHz)."""
+    """Vía clásica generateContent con salida AUDIO (PCM 24 kHz).
+
+    El texto enviado es SOLO el guion. El estilo va en systemInstruction; si el modelo no lo admite,
+    se repite sin estilo (mejor una voz neutra que una voz que lee instrucciones).
+    """
     import json
+    import urllib.error
     import urllib.request
 
-    # Formato documentado de Gemini TTS: "Say <estilo>: <texto>". Nunca se envía el estilo como texto suelto.
-    body = {
-        "contents": [{"parts": [{"text": f"Say in this voice ({style.rstrip('.')}): {text}"}]}],
-        "generationConfig": {
-            "responseModalities": ["AUDIO"],
-            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
-        },
-    }
-    req = urllib.request.Request(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-        data=json.dumps(body).encode(), method="POST",
-        headers={"x-goog-api-key": secret("GEMINI_API_KEY"), "Content-Type": "application/json"},
-    )
-    with urllib.request.urlopen(req, timeout=180) as resp:
-        result = json.load(resp)
+    def call(with_style: bool) -> dict:
+        body = {
+            "contents": [{"parts": [{"text": text}]}],
+            "generationConfig": {
+                "responseModalities": ["AUDIO"],
+                "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
+            },
+        }
+        if with_style:
+            body["systemInstruction"] = {"parts": [{"text": f"Speaking style (do not read aloud): {style}"}]}
+        req = urllib.request.Request(
+            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+            data=json.dumps(body).encode(), method="POST",
+            headers={"x-goog-api-key": secret("GEMINI_API_KEY"), "Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=180) as resp:
+            return json.load(resp)
+
+    try:
+        result = call(with_style=True)
+    except urllib.error.HTTPError:
+        result = call(with_style=False)
     for part in result["candidates"][0]["content"]["parts"]:
         inline = part.get("inlineData") or part.get("inline_data")
         if inline and inline.get("data"):
