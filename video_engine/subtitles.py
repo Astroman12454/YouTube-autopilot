@@ -89,7 +89,8 @@ def word_timings(audio: Path, script: str, cfg: dict, log, use_whisper: bool = T
             if recognized:
                 timed = align(words, recognized)
                 matched = sum(1 for w in words if _norm(w) in {_norm(r[2]) for r in recognized})
-                log.log("subtitles_aligned", recognized=len(recognized), script=len(words), matched=matched)
+                log.log("subtitles_aligned", recognized=len(recognized), script=len(words), matched=matched,
+                        transcript=" ".join(r[2] for r in recognized)[:1200])
                 if matched >= len(words) * 0.6:
                     return timed, "whisper"
         except Exception as err:  # noqa: BLE001
