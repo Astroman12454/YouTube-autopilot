@@ -1,0 +1,170 @@
+{
+  "generated_at": "2026-11-18T22:56:07.259611+00:00",
+  "method": "daily cumulative Buffer snapshots, no estimated missing data",
+  "posts": [
+    {
+      "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
+      "post_id": "6afe280ac462756e9e235955",
+      "platform": "instagram",
+      "title": "D. B. Cooper — Flight 305 (1971)",
+      "topics": [
+        "unsolved_mystery"
+      ],
+      "status": "scheduled",
+      "sent_at": null,
+      "external_link": null,
+      "metrics": {},
+      "metrics_missing": true,
+      "metrics_updated_at": null,
+      "observed_at": "2026-11-18T22:56:06.485722+00:00",
+      "last_metric_observed": null,
+      "hashtags": [
+        "#dbcooper",
+        "#unsolvedcases",
+        "#crimehistory",
+        "#illustrateddocumentary",
+        "#orynax"
+      ],
+      "rates": {
+        "like_per_view": null,
+        "comment_per_view": null,
+        "interactions_per_view": null
+      },
+      "view_growth_since_first_snapshot": null,
+      "age_hours": null,
+      "sample_count": 1
+    },
+    {
+      "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
+      "post_id": "6afe2807ebd4409dc9fe0cb7",
+      "platform": "tiktok",
+      "title": "D. B. Cooper — Flight 305 (1971)",
+      "topics": [
+        "unsolved_mystery"
+      ],
+      "status": "scheduled",
+      "sent_at": null,
+      "external_link": null,
+      "metrics": {
+        "reactions": 0.0,
+        "comments": 0.0,
+        "engagementRate": 0.0,
+        "views": 0.0,
+        "shares": 0.0,
+        "reach": 0.0,
+        "totalTimeWatched": 0.0,
+        "averageTimeWatched": 0.0
+      },
+      "metrics_missing": false,
+      "metrics_updated_at": "2026-11-18T22:34:47.411Z",
+      "observed_at": "2026-11-18T22:56:06.485722+00:00",
+      "last_metric_observed": "2026-11-18T22:56:06.485722+00:00",
+      "hashtags": [
+        "#dbcooper",
+        "#unsolvedmystery",
+        "#truecrimetok",
+        "#orynax"
+      ],
+      "rates": {
+        "like_per_view": null,
+        "comment_per_view": null,
+        "interactions_per_view": null
+      },
+      "view_growth_since_first_snapshot": null,
+      "age_hours": null,
+      "sample_count": 1
+    },
+    {
+      "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
+      "post_id": "6afe2804c462756e9e23582e",
+      "platform": "youtube",
+      "title": "D. B. Cooper — Flight 305 (1971)",
+      "topics": [
+        "unsolved_mystery"
+      ],
+      "status": "scheduled",
+      "sent_at": null,
+      "external_link": null,
+      "metrics": {
+        "reactions": 0.0,
+        "comments": 0.0,
+        "engagementRate": 0.0,
+        "views": 0.0
+      },
+      "metrics_missing": false,
+      "metrics_updated_at": "2026-11-18T22:34:44.906Z",
+      "observed_at": "2026-11-18T22:56:06.485722+00:00",
+      "last_metric_observed": "2026-11-18T22:56:06.485722+00:00",
+      "hashtags": [
+        "#dbcooper",
+        "#truecrime",
+        "#shorts"
+      ],
+      "rates": {
+        "like_per_view": null,
+        "comment_per_view": null,
+        "interactions_per_view": null
+      },
+      "view_growth_since_first_snapshot": null,
+      "age_hours": null,
+      "sample_count": 1
+    }
+  ],
+  "platforms": {
+    "youtube": {
+      "published_count": 0,
+      "measured_post_count": 0,
+      "total_observed_views": 0,
+      "median_views": null,
+      "total_reactions": 0,
+      "total_comments": 0,
+      "missing_metrics_count": 0,
+      "underperforming": [],
+      "definition_warning": "views, reach and impressions can differ among platforms; only within-network rankings are comparable"
+    },
+    "tiktok": {
+      "published_count": 0,
+      "measured_post_count": 0,
+      "total_observed_views": 0,
+      "median_views": null,
+      "total_reactions": 0,
+      "total_comments": 0,
+      "missing_metrics_count": 0,
+      "underperforming": [],
+      "definition_warning": "views, reach and impressions can differ among platforms; only within-network rankings are comparable"
+    },
+    "instagram": {
+      "published_count": 0,
+      "measured_post_count": 0,
+      "total_observed_views": 0,
+      "median_views": null,
+      "total_reactions": 0,
+      "total_comments": 0,
+      "missing_metrics_count": 0,
+      "underperforming": [],
+      "definition_warning": "views, reach and impressions can differ among platforms; only within-network rankings are comparable"
+    }
+  },
+  "topics": {
+    "youtube": [],
+    "tiktok": [],
+    "instagram": []
+  },
+  "hashtags": {
+    "youtube": [],
+    "tiktok": [],
+    "instagram": []
+  },
+  "channel_progress": {
+    "youtube": [],
+    "tiktok": [],
+    "instagram": []
+  },
+  "limitations": [
+    "Performance by hashtag/topic is correlation, not proof of causation.",
+    "Buffer refreshes social metrics approximately daily; fresh posts can have unavailable data.",
+    "Channel follower/subscriber totals require separate authorized native integrations or official exports.",
+    "Comment counts do not reveal comment sentiment; no comment text is collected.",
+    "For performance comparisons, use posts of similar age and platform."
+  ]
+}
