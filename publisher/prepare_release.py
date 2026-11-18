@@ -1,117 +1,101 @@
 #!/usr/bin/env python3
-"""Prepare ORYNAX release package from a render manifest; no network, no publishing."""
+"""ORYNAX: platform-specific, sourced drafts for any English episode. NO publishing."""
 import argparse
 import json
+import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 CHANNELS = {"youtube": "Orynax", "tiktok": "orynaxx", "instagram": "orynaxx"}
-EPISODE = "2026-11-18-jarabo-drycleaner-01-en"
+LIMITS = {"youtube": 5000, "tiktok": 2200, "instagram": 2196}
+EPISODE = "2026-11-18-jarabo-drycleaner-01-en"  # backward-compatible example only
+DISCLAIMER = "Dramatized 3D reconstruction. Illustrative scenes, not original footage."
 
-def prepare(manifest, episode_id, video_url=""):
+def counted_length(channel, text):
+    return len(text.encode("utf-16-le")) // 2 + (text.count("\n") if channel == "instagram" else 0)
+
+def validate_video_url(url):
+    if not url:
+        return False
+    u = urlsplit(url)
+    if u.scheme != "https" or not u.hostname or u.username or u.password or not u.path.endswith(".mp4") or u.query or u.fragment:
+        raise ValueError("Direct, stable HTTPS MP4 URL required without query or credentials")
+    return True
+
+def prepare(manifest, episode_id, editorial=None, video_url=""):
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{4,100}-en", episode_id):
+        raise ValueError("English episode id required")
+    if manifest.get("episode_id") not in (None, episode_id) or manifest.get("status") != "succeeded":
+        raise ValueError("Manifest does not match successful episode")
+    qa = {c.get("name"): c.get("passed") is True for c in manifest.get("qa", {}).get("checks", [])}
+    if not all(qa.get(k) for k in ("resolution", "duration", "audio_stream", "codec_h264")):
+        raise ValueError("Technical QA failed")
     video = manifest.get("video") or {}
-    qa = manifest.get("qa") or {}
-    checks = qa.get("checks") or []
-    passed = {x["name"]: x.get("passed") is True for x in checks}
-    if manifest.get("status") != "succeeded" or not all(passed.get(k) for k in
-            ("resolution", "duration", "audio_stream", "codec_h264")):
-        raise ValueError("El vídeo no supera los controles técnicos obligatorios")
-    if not str(episode_id).endswith("-en"):
-        raise ValueError("Solo se permiten vídeos en inglés")
-    if int(video.get("width", 0)) != 1080 or int(video.get("height", 0)) != 1920:
-        raise ValueError("Formato distinto de 1080x1920")
-    if not 15 <= float(video.get("duration_s", 0)) <= 180:
-        raise ValueError("Duración fuera del rango configurado")
-    if episode_id != EPISODE:
-        raise ValueError("Este episodio no tiene aún metadatos revisados")
-
-    # Buffer: YouTube title <=100, text <=5000; TikTok video <=2200;
-    # Instagram <=2196 including line-break counting (2 units each).
-    # Editorial targets are deliberately much shorter than hard platform limits.
-    disclaimer = ("Dramatized cinematic 3D reconstruction of a real case. "
-                  "Illustrative scenes, not original footage.")
-    descriptions = {
-        "youtube": (
-            "The case of José María Jarabo unfolded in Madrid in 1958. "
-            "A bloodstained suit provided investigators with a key lead.\\n\\n"
-            "Discover the investigation in this short, cinematic 3D reconstruction.\\n\\n"
-            + disclaimer + "\\n\\n#TrueCrime #CrimeHistory #Shorts"
-        ),
-        "tiktok": (
-            "A bloodstained suit led police to a killer in 1958 Madrid. "
-            "Would you have spotted the clue? 🔎\\n"
-            + disclaimer + "\\n#TrueCrimeTok #CrimeMystery #JaraboCase #Orynax"
-        ),
-        "instagram": (
-            "One suit. One clue. A case that shocked Madrid. 🔎\\n\\n"
-            "In 1958, bloodstains on a suit helped investigators unravel "
-            "the case of José María Jarabo. Explore the evidence in a "
-            "cinematic 3D reconstruction.\\n\\n"
-            + disclaimer + "\\n\\n"
-            "Save this Reel for more crime-history investigations.\\n"
-            "#TrueCrimeCommunity #CrimeHistory #3DReconstruction "
-            "#HistoricalCrime #Orynax"
-        ),
+    if (video.get("width"), video.get("height")) != (1080, 1920) or not 15 <= float(video.get("duration_s", 0)) <= 180:
+        raise ValueError("Incorrect video dimensions or duration")
+    if manifest.get("disclosure", {}).get("synthetic_media") is not True:
+        raise ValueError("Missing AI media disclosure")
+    if not isinstance(editorial, dict) or editorial.get("episode_id") != episode_id or editorial.get("brand") != "ORYNAX" or editorial.get("language") != "en":
+        raise ValueError("Matching English ORYNAX editorial brief required")
+    if editorial.get("editorial_approved") is True:
+        raise ValueError("Approval must be issued independently of draft generation")
+    summary = editorial.get("verified_summary")
+    name = editorial.get("case_name")
+    sources = editorial.get("sources")
+    if not isinstance(summary, str) or not 20 <= len(summary) <= 600 or not isinstance(name, str) or not 3 <= len(name) <= 120:
+        raise ValueError("Missing case name or verified summary")
+    if not isinstance(sources, list) or not sources or not all(isinstance(s, str) and s.startswith("https://") for s in sources):
+        raise ValueError("Missing HTTPS source references")
+    hooks = editorial.get("hooks") or {}
+    tags = editorial.get("hashtags") or {}
+    if set(hooks) != set(CHANNELS) or set(tags) != set(CHANNELS) or len(set(hooks.values())) != 3:
+        raise ValueError("Three distinct per-platform hooks and hashtag sets required")
+    for p in CHANNELS:
+        if not isinstance(hooks[p], str) or not hooks[p].strip() or len(hooks[p]) > 120:
+            raise ValueError("Invalid platform hook " + p)
+        h = tags[p]
+        if not isinstance(h, list) or not 2 <= len(h) <= 8 or len(set(h)) != len(h) or any(not isinstance(t, str) or not re.fullmatch(r"#[A-Za-z0-9_]{2,35}", t) for t in h):
+            raise ValueError("Invalid platform hashtags " + p)
+    if counted_length("youtube", hooks["youtube"]) > 100 or any(c in hooks["youtube"] for c in "<>"):
+        raise ValueError("Invalid YouTube title")
+    has_video = validate_video_url(video_url)
+    texts = {
+        "youtube": f"{summary}\n\nA short cinematic 3D look at {name}.\n\n{DISCLAIMER}\n\n{' '.join(tags['youtube'])}",
+        "tiktok": f"{hooks['tiktok']}\n{summary}\n{DISCLAIMER}\n{' '.join(tags['tiktok'])}",
+        "instagram": f"{hooks['instagram']}\n\n{summary}\n\n{DISCLAIMER}\n\nSave this Reel to revisit the case.\n{' '.join(tags['instagram'])}",
     }
-    titles = {
-        "youtube": "The Bloodstained Suit That Exposed a Killer | The Jarabo Case",
-        "tiktok": "One bloodstained suit exposed a killer",
-        "instagram": "The Jarabo Case: The Clue Hidden in a Suit",
-    }
-    hashtags = {
-        "youtube": ["#TrueCrime", "#CrimeHistory", "#Shorts"],
-        "tiktok": ["#TrueCrimeTok", "#CrimeMystery", "#JaraboCase", "#Orynax"],
-        "instagram": ["#TrueCrimeCommunity", "#CrimeHistory",
-                      "#3DReconstruction", "#HistoricalCrime", "#Orynax"],
-    }
-    limits = {"youtube": 5000, "tiktok": 2200, "instagram": 2196}
-    def counted_length(channel, value):
-        # Buffer counts UTF-16 code units; Instagram counts each newline as two.
-        length = len(value.encode("utf-16-le")) // 2
-        return length + (value.count("\\n") if channel == "instagram" else 0)
-
-    for channel, description in descriptions.items():
-        if counted_length(channel, description) > limits[channel]:
-            raise ValueError("Texto demasiado largo para " + channel)
-        if channel == "youtube" and (
-            counted_length(channel, titles[channel]) > 100 or
-            any(x in description + titles[channel] for x in "<>")):
-            raise ValueError("Metadatos inválidos para YouTube")
-        expected = " ".join(hashtags[channel])
-        if expected not in description:
-            raise ValueError("Hashtags ausentes en " + channel)
-    if len(set(descriptions.values())) != 3 or len(set(titles.values())) != 3:
-        raise ValueError("Metadatos no diferenciados por plataforma")
+    if len(set(texts.values())) != 3:
+        raise ValueError("Captions must be distinct")
+    for p in CHANNELS:
+        if counted_length(p, texts[p]) > LIMITS[p]:
+            raise ValueError("Buffer caption limit exceeded for " + p)
+    blockers = ["independent editorial approval", "final visual review", "duplicate post check", "approved first-live-post test"]
+    blockers.append("validate public MP4 accessibility and expiry" if has_video else "public stable HTTPS MP4 URL")
     return {
-        "schema_version": "1.0",
-        "episode_id": episode_id,
-        "brand": "ORYNAX",
-        "language": "en",
-        "technical_qa_passed": True,
-        "editorial_approved": False,
-        "synthetic_media": True,
-        "video_url": video_url,
-        "channels": {name: {"account": account, "title": titles[name],
-                            "text": descriptions[name], "hashtags": hashtags[name],
-                            "character_limit": limits[name],
-                            "length_counted": counted_length(name, descriptions[name])}
-                     for name, account in CHANNELS.items()},
-        "status": "DRAFT_NOT_AUTHORIZED",
-        "blockers": ["editorial approval", "permanent public HTTPS MP4 URL",
-                     "final human visual review", "deduplication / publication testing"],
+        "schema_version": "2.0.0", "episode_id": episode_id, "brand": "ORYNAX", "language": "en",
+        "source_urls": sources, "technical_qa_passed": True, "editorial_approved": False,
+        "synthetic_media": True, "video_url": video_url, "status": "DRAFT_NOT_AUTHORIZED",
+        "blockers": blockers,
+        "channels": {p: {"account": account, "title": hooks[p], "text": texts[p],
+                          "hashtags": tags[p], "character_limit": LIMITS[p],
+                          "length_counted": counted_length(p, texts[p])} for p, account in CHANNELS.items()}
     }
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--manifest", required=True)
-    parser.add_argument("--output", required=True)
-    parser.add_argument("--episode-id", default=EPISODE)
-    args = parser.parse_args()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--manifest", required=True)
+    ap.add_argument("--editorial", required=True)
+    ap.add_argument("--episode-id", required=True)
+    ap.add_argument("--output", required=True)
+    ap.add_argument("--video-url", default="")
+    args = ap.parse_args()
     manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
-    package = prepare(manifest, args.episode_id)
-    path = Path(args.output)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("Created publication draft (NO PUBLISH):", path)
+    editorial = json.loads(Path(args.editorial).read_text(encoding="utf-8"))
+    package = prepare(manifest, args.episode_id, editorial, args.video_url)
+    output = Path(args.output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("Generated editorial DRAFT; NOT PUBLISHED:", output)
 
 if __name__ == "__main__":
     main()
