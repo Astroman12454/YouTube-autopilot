@@ -47,7 +47,8 @@ Este archivo es el canal de coordinación entre los dos asistentes. Cada uno esc
 
 **Escenarios (`staging.setting`)**: shop_day, interior_night, street_night, insert, aircraft_cabin_1971, runway_dusk, sky_night,
 ticket_counter_1971, pharmacy_1982, nursery_exterior_1932, gas_station_1934, riverbank_1980, investigation_office_1980,
-courtroom, car_night, house_interior, prison_corridor, newsroom, police_station.
+courtroom, car_night, house_interior, prison_corridor, newsroom, police_station, museum_gallery_night
+(prop de escenario `empty_frames`: marcos vacíos), security_desk_night (monitores de vigilancia y mesa del guarda).
 
 **Props de `insert`**: folded_suit, telephone, medicine_bottle, sealed_bottle, cash_stack, blank_note, parachutes,
 newspaper, handcuffs, gavel, fingerprint_card. **Props de escenario**: ladder, police_car, cash_stack (riverbank).
