@@ -1,0 +1,132 @@
+1
+00:00:00,000 --> 00:00:02,200
+In 1988, one
+
+2
+00:00:02,200 --> 00:00:03,860
+computer worm disrupted the
+
+3
+00:00:03,860 --> 00:00:04,580
+growing internet.
+
+4
+00:00:05,320 --> 00:00:07,020
+It targeted Unix machines
+
+5
+00:00:07,360 --> 00:00:08,780
+using multiple weaknesses to
+
+6
+00:00:08,780 --> 00:00:09,600
+spread rapidly.
+
+7
+00:00:10,480 --> 00:00:11,640
+The program exploited
+
+8
+00:00:11,640 --> 00:00:12,720
+vulnerabilities in
+
+9
+00:00:12,720 --> 00:00:14,080
+electronic mail and finger
+
+10
+00:00:14,080 --> 00:00:14,600
+services.
+
+11
+00:00:15,480 --> 00:00:16,680
+Repeated copies overwhelmed
+
+12
+00:00:16,680 --> 00:00:18,160
+systems, even without
+
+13
+00:00:18,160 --> 00:00:19,060
+destroying their files.
+
+14
+00:00:19,960 --> 00:00:21,020
+University and military
+
+15
+00:00:21,020 --> 00:00:22,600
+operations slowed as
+
+16
+00:00:22,600 --> 00:00:23,780
+electronic messages were
+
+17
+00:00:23,780 --> 00:00:24,080
+delayed.
+
+18
+00:00:24,080 --> 00:00:25,920
+Some organizations
+
+19
+00:00:25,920 --> 00:00:27,360
+disconnected computers while
+
+20
+00:00:27,360 --> 00:00:28,700
+specialists rushed to repair
+
+21
+00:00:28,700 --> 00:00:29,240
+networks.
+
+22
+00:00:30,220 --> 00:00:31,480
+Robert Morris was identified
+
+23
+00:00:31,480 --> 00:00:32,900
+as the graduate student who
+
+24
+00:00:32,900 --> 00:00:33,460
+released it.
+
+25
+00:00:34,300 --> 00:00:35,520
+The FBI investigated,
+
+26
+00:00:35,520 --> 00:00:37,060
+interviewing associates and
+
+27
+00:00:37,060 --> 00:00:38,360
+examining computer files.
+
+28
+00:00:39,220 --> 00:00:40,620
+A jury convicted Morris in
+
+29
+00:00:40,620 --> 00:00:42,200
+1990 under federal
+
+30
+00:00:42,200 --> 00:00:43,200
+computer-crime law.
+
+31
+00:00:43,820 --> 00:00:45,440
+The incident became an early
+
+32
+00:00:45,440 --> 00:00:47,040
+warning about large-scale
+
+33
+00:00:47,040 --> 00:00:48,000
+cyber vulnerabilities.
+
