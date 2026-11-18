@@ -8,6 +8,9 @@ on:
   # 09:40 UTC = 10:40 en Madrid: después del reinicio diario de la cuota gratuita de voz de Gemini.
   schedule:
     - cron: "40 9 * * *"
+    - cron: "40 12 * * *"
+    - cron: "40 15 * * *"
+    - cron: "40 18 * * *"
   # Prueba automática en cada cambio del motor en su rama
   push:
     branches: [feature/video-engine]
@@ -46,6 +49,14 @@ permissions:
 
 jobs:
   render:
+    # Default 1/day. Increase GitHub repo variable ORYNAX_DAILY_RENDER_LIMIT
+    # to 2, 3 or 4 only after quotas and technical QA are validated.
+    if: >-
+      ${{ github.event_name != 'schedule'
+          || github.event.schedule == '40 9 * * *'
+          || (github.event.schedule == '40 12 * * *' && fromJSON(vars.ORYNAX_DAILY_RENDER_LIMIT || '1') >= 2)
+          || (github.event.schedule == '40 15 * * *' && fromJSON(vars.ORYNAX_DAILY_RENDER_LIMIT || '1') >= 3)
+          || (github.event.schedule == '40 18 * * *' && fromJSON(vars.ORYNAX_DAILY_RENDER_LIMIT || '1') >= 4) }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
