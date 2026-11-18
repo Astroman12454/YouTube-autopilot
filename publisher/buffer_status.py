@@ -14,8 +14,7 @@ def post_status(post_id,api_key):
         raise ValueError("Invalid Buffer post ID")
     if not api_key:raise ValueError("Missing Buffer API key")
     query=("query VerifyPost { post(input: { id: "+json.dumps(post_id)+" }) "
-           "{ ... on PostSuccess { post { id status channelId dueAt } } "
-           "... on MutationError { message } } }")
+           "{ id status channelId dueAt schedulingType externalLink } }")
     request=urllib.request.Request(
        ENDPOINT,data=json.dumps({"query":query}).encode(),
        headers={"Authorization":"Bearer "+api_key,"Content-Type":"application/json"},
