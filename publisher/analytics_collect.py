@@ -69,7 +69,7 @@ def collect(ledger,fetch,now=None):
             service=str(data.get("channelService","")).lower()
             if service and service!=item["platform"]:
                 raise RuntimeError("Buffer post belongs to wrong social network")
-            metrics=data.get("metrics")
+            metrics=data.get("metrics") if data.get("status")=="sent" else None
             rows.append({
                 **item,"observed_at":now,"status":data.get("status"),
                 "sent_at":data.get("sentAt"),"due_at":data.get("dueAt"),
