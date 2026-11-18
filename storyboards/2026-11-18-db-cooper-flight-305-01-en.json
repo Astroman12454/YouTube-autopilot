@@ -340,10 +340,26 @@
       "lower_third": null,
       "board": {
         "title": "$200,000 / FOUR PARACHUTES",
-        "lines": [
-          "$200,000 / FOUR PARACHUTES"
+        "items": [
+          {
+            "type": "note",
+            "text": "$200,000 / FOUR PARACHUTES"
+          },
+          {
+            "type": "document",
+            "text": "Case file"
+          },
+          {
+            "type": "stamp",
+            "text": "ILLUSTRATION"
+          }
         ],
-        "stamp": "ILLUSTRATION"
+        "links": [
+          [
+            0,
+            1
+          ]
+        ]
       }
     },
     {
@@ -495,10 +511,26 @@
       "lower_third": null,
       "board": {
         "title": "$5,800 RECOVERED",
-        "lines": [
-          "$5,800 RECOVERED"
+        "items": [
+          {
+            "type": "note",
+            "text": "$5,800 RECOVERED"
+          },
+          {
+            "type": "document",
+            "text": "Case file"
+          },
+          {
+            "type": "stamp",
+            "text": "ILLUSTRATION"
+          }
         ],
-        "stamp": "ILLUSTRATION"
+        "links": [
+          [
+            0,
+            1
+          ]
+        ]
       }
     },
     {
@@ -525,11 +557,7 @@
       "label": "Illustration",
       "lower_third": null,
       "board": {
-        "title": "IDENTITY UNKNOWN",
-        "lines": [
-          "IDENTITY UNKNOWN"
-        ],
-        "stamp": "ILLUSTRATION"
+        "text": "IDENTITY UNKNOWN"
       }
     }
   ],
