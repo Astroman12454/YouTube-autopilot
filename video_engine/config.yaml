@@ -57,3 +57,9 @@ budget:
   # Tope global por ejecución (además del de cada storyboard). El menor de los dos manda.
   hard_cap_usd: 6.0
   retry_overhead: 0.3
+
+# Música de tensión sintetizada (sin licencias). volume: nivel antes del ducking bajo la voz.
+music:
+  enabled: true
+  volume: 0.14
+  bpm: 64

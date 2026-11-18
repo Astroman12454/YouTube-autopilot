@@ -328,8 +328,18 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         manifest["sfx"] = True
     except Exception as err:  # noqa: BLE001 — los efectos nunca deben tumbar el render
         log.log("sfx_error", error=str(err)[:300])
+    music_track = None
+    mcfg = cfg.get("music", {})
+    if mcfg.get("enabled", True):
+        try:
+            from .music import write_music
+            music_track = write_music(total_s, run_dir / "work" / "music.wav", bpm=mcfg.get("bpm", 64))
+            manifest["music"] = {"source": "synth_tension", "volume": mcfg.get("volume", 0.14)}
+        except Exception as err:  # noqa: BLE001 — la música nunca debe tumbar el render
+            log.log("music_error", error=str(err)[:300])
     final = final_mix(video, narration, subs, out_dir / "final.mp4", 0.0,
-                      AMBIENT_VOLUME, o["loudness_lufs"], burn_subs=subs is not None, sfx=sfx_track)
+                      AMBIENT_VOLUME, o["loudness_lufs"], burn_subs=subs is not None, sfx=sfx_track,
+                      music=music_track, music_volume=mcfg.get("volume", 0.14))
     qa = check_final(final, cfg)
     manifest["video"] = {"path": str(final), "width": qa["width"], "height": qa["height"],
                          "duration_s": qa["duration_s"], "fps": o["fps"]}

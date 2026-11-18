@@ -64,8 +64,9 @@ def bed_filter(vdur: float, idx: int) -> str:
 
 
 def final_mix(video: Path, narration: Path, subs_ass: Path | None, dest: Path, narration_offset: float,
-              ambient_volume: float, lufs: float, burn_subs: bool, bed: bool = True, sfx: Path | None = None) -> Path:
-    """Ambiente de los clips (+ fondo sintetizado) + narración tratada con ducking, normalizado a `lufs`."""
+              ambient_volume: float, lufs: float, burn_subs: bool, bed: bool = True, sfx: Path | None = None,
+              music: Path | None = None, music_volume: float = 0.14) -> Path:
+    """Ambiente (+ fondo) + música + efectos + narración tratada, con ducking bajo la voz y normalizado a `lufs`."""
     delay_ms = int(narration_offset * 1000)
     vdur = media_duration(video)
     amb_src = "[0:a]"
@@ -73,21 +74,36 @@ def final_mix(video: Path, narration: Path, subs_ass: Path | None, dest: Path, n
     if bed:
         pre = bed_filter(vdur, 0) + ";"
         amb_src = "[0:a][bed0]amix=inputs=2:duration=first:normalize=0,"
+    inputs = [video, narration]
+    fx_idx = mus_idx = None
+    if sfx:
+        fx_idx = len(inputs); inputs.append(sfx)
+    if music:
+        mus_idx = len(inputs); inputs.append(music)
+    pad = f"apad=whole_dur={vdur:.3f},atrim=0:{vdur:.3f}"
+    nsplit = 3 if music else 2
     afilter = (
         pre +
-        f"[1:a]aresample=48000,aformat=channel_layouts=stereo,{VOICE_CHAIN},adelay={delay_ms}|{delay_ms},"
-        f"apad=whole_dur={vdur:.3f},atrim=0:{vdur:.3f}[nar];"
-        f"[nar]asplit=2[nar1][nar2];"
+        f"[1:a]aresample=48000,aformat=channel_layouts=stereo,{VOICE_CHAIN},adelay={delay_ms}|{delay_ms},{pad}[nar];"
+        f"[nar]asplit={nsplit}" + "".join(f"[nar{i}]" for i in range(1, nsplit + 1)) + ";"
         f"{amb_src}volume={ambient_volume}[amb];"
         f"[amb][nar1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[ducked];"
-        + (f"[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.6,apad=whole_dur={vdur:.3f},atrim=0:{vdur:.3f}[fx];"
-           f"[ducked][nar2][fx]amix=inputs=3:duration=first:normalize=0," if sfx else
-           f"[ducked][nar2]amix=inputs=2:duration=first:normalize=0,")
-        + f"loudnorm=I={lufs}:TP=-1.5:LRA=11[aout]"
     )
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(narration)]
-    if sfx:
-        cmd += ["-i", str(sfx)]
+    mix = ["[ducked]", "[nar2]"]
+    if fx_idx is not None:
+        afilter += f"[{fx_idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.6,{pad}[fx];"
+        mix.append("[fx]")
+    if mus_idx is not None:
+        # música: graves y agudos intactos, hueco en la banda de la voz y ducking suave (sigue presente entre frases)
+        afilter += (f"[{mus_idx}:a]aresample=48000,aformat=channel_layouts=stereo,"
+                    f"equalizer=f=1200:t=q:w=1.4:g=-6,volume={music_volume},{pad}[mus0];"
+                    f"[mus0][nar3]sidechaincompress=threshold=0.02:ratio=5:attack=40:release=700[mus];")
+        mix.append("[mus]")
+    afilter += (f"{''.join(mix)}amix=inputs={len(mix)}:duration=first:normalize=0,"
+                f"loudnorm=I={lufs}:TP=-1.5:LRA=11[aout]")
+    cmd = ["ffmpeg", "-y", "-loglevel", "error"]
+    for i in inputs:
+        cmd += ["-i", str(i)]
     cmd += ["-filter_complex", afilter, "-map", "0:v", "-map", "[aout]"]
     if burn_subs and subs_ass:
         path = str(subs_ass.resolve()).replace("\\", "/").replace(":", "\\:")

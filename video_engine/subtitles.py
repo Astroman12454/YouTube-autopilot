@@ -142,7 +142,7 @@ def write_ass(lines: list, dest: Path, offset_s: float, sb: dict, width: int, he
         primarycolor=pysubs2.Color(255, 255, 255), outlinecolor=pysubs2.Color(0, 0, 0),
         backcolor=pysubs2.Color(0, 0, 0, 120), outline=5, shadow=2,
         alignment=pysubs2.Alignment.BOTTOM_CENTER if position == "lower_safe" else pysubs2.Alignment.MIDDLE_CENTER,
-        marginv=int(height * 0.28) if position == "lower_safe" else 0, marginl=80, marginr=80,
+        marginv=int(height * 0.25) if position == "lower_safe" else 0, marginl=110, marginr=150,
     )
     subs.styles["Default"] = style
     for s, e, text in lines:
