@@ -1,0 +1,113 @@
+"""Pista de narración.
+
+- Modo `full` (v1.0.0 sin segmentos): un único audio con todo el guion, empezando en NARRATION_OFFSET_S.
+- Modo `segments` (v1.0.0 con segmentos o v1.1.0): un audio por segmento colocado en `start_s`
+  (o al inicio de su escena + `lead_s`). Nunca se solapan: si un segmento acabaría después del inicio
+  del siguiente, el siguiente se retrasa y se avisa. Si algo sobrepasa el montaje, se avisa y el vídeo
+  no queda listo para publicar.
+"""
+from __future__ import annotations
+
+import subprocess
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from .voice import audio_duration, synthesize
+
+FULL_OFFSET_S = 0.4
+SEGMENT_LEAD_S = 0.25
+MIN_GAP_S = 0.15
+
+
+@dataclass
+class NarrationResult:
+    path: Path
+    mode: str
+    engines: list[str]
+    placements: list[dict] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    overflow: bool = False
+    script_text: str = ""
+
+
+def place_segments(durations: list[float], wanted_starts: list[float], video_s: float) -> tuple[list[float], list[str], bool]:
+    """Calcula inicios sin solapes. Función pura (testeable)."""
+    starts, warnings, prev_end = [], [], 0.0
+    for i, (dur, want) in enumerate(zip(durations, wanted_starts)):
+        start = max(want, prev_end + (MIN_GAP_S if i else 0.0))
+        if start > want + 1e-6:
+            warnings.append(f"segmento {i + 1}: retrasado {start - want:.2f}s para no solaparse con el anterior")
+        starts.append(round(start, 3))
+        prev_end = start + dur
+    overflow = prev_end > video_s + 1e-6
+    if overflow:
+        warnings.append(f"la narración termina en {prev_end:.2f}s y el montaje dura {video_s:.2f}s")
+    return starts, warnings, overflow
+
+
+def _mix(files: list[Path], starts: list[float], video_s: float, dest: Path) -> Path:
+    cmd = ["ffmpeg", "-y", "-loglevel", "error"]
+    for f in files:
+        cmd += ["-i", str(f)]
+    chains = []
+    for i, st in enumerate(starts):
+        ms = int(st * 1000)
+        chains.append(f"[{i}:a]aresample=24000,aformat=channel_layouts=mono,adelay={ms}|{ms}[s{i}]")
+    mix_in = "".join(f"[s{i}]" for i in range(len(files)))
+    graph = ";".join(chains) + f";{mix_in}amix=inputs={len(files)}:normalize=0:duration=longest," \
+                               f"apad=whole_dur={video_s:.3f},atrim=0:{video_s:.3f}[out]"
+    cmd += ["-filter_complex", graph, "-map", "[out]", str(dest)]
+    subprocess.run(cmd, check=True, capture_output=True, timeout=600)
+    return dest
+
+
+def build_narration(sb: dict, cfg: dict, work_dir: Path, scene_starts: dict[str, float], video_s: float,
+                    allow_fallback: bool, log, state) -> NarrationResult:
+    segments = sb["narration"].get("segments") or []
+    work_dir.mkdir(parents=True, exist_ok=True)
+
+    if not segments:
+        dest = work_dir / "narration_full.wav"
+        cached = state.data["stages"].get("voice", {})
+        if cached.get("done") and cached.get("mode") == "full" and dest.exists():
+            engine = cached["engines"][0]
+        else:
+            dest, engine = synthesize(sb, cfg, dest, allow_fallback, log)
+            state.mark_stage("voice", mode="full", engines=[engine])
+        dur = audio_duration(dest)
+        placed = work_dir / "narration.wav"
+        starts, warnings, overflow = place_segments([dur], [FULL_OFFSET_S], video_s)
+        _mix([dest], starts, video_s, placed)
+        return NarrationResult(placed, "full", [engine], [{"start_s": starts[0], "duration_s": round(dur, 2)}],
+                               warnings, overflow, sb["narration"]["full_text"])
+
+    usable = [seg for seg in segments if seg["scene_id"] in scene_starts]
+    skipped = [seg["scene_id"] for seg in segments if seg["scene_id"] not in scene_starts]
+    warnings = [f"segmentos omitidos (escena no montada): {skipped}"] if skipped else []
+
+    cached = state.data["stages"].get("voice", {})
+    engines, files, durations = [], [], []
+    engine = None
+    for i, seg in enumerate(usable):
+        dest = work_dir / f"seg_{i + 1:02d}_{seg['scene_id']}.wav"
+        if cached.get("mode") == "segments" and dest.exists() and i < len(cached.get("engines", [])):
+            used = cached["engines"][i]
+        else:
+            dest, used = synthesize(sb, cfg, dest, allow_fallback, log, text=seg["text"], engine=engine)
+        engine = engine or used
+        engines.append(used)
+        files.append(dest)
+        durations.append(audio_duration(dest))
+        state.mark_stage("voice", mode="segments", engines=engines, done=False)
+    state.mark_stage("voice", mode="segments", engines=engines)
+
+    wanted = [seg.get("start_s", scene_starts[seg["scene_id"]] + SEGMENT_LEAD_S) for seg in usable]
+    starts, w2, overflow = place_segments(durations, wanted, video_s)
+    warnings += w2
+    if len(set(engines)) > 1:
+        warnings.append(f"voces mezcladas entre segmentos: {sorted(set(engines))}")
+    placed = _mix(files, starts, video_s, work_dir / "narration.wav")
+    placements = [{"scene_id": seg["scene_id"], "start_s": st, "duration_s": round(d, 2), "end_s": round(st + d, 2),
+                   "engine": e} for seg, st, d, e in zip(usable, starts, durations, engines)]
+    return NarrationResult(placed, "segments", engines, placements, warnings, overflow,
+                           " ".join(seg["text"] for seg in usable))

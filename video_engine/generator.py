@@ -25,9 +25,8 @@ from .references import ReferenceBuilder, extract_last_frame
 from .state import RunState
 from .subtitles import group_lines, word_timings, write_ass
 from .validate import StoryboardError, load_storyboard, validate_storyboard
-from .voice import audio_duration, synthesize
+from .narration import build_narration
 
-NARRATION_OFFSET_S = 0.4
 AMBIENT_VOLUME = 0.6
 
 
@@ -158,7 +157,7 @@ def generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log, max_a
             except ProviderError as err:
                 state.update_scene(sid, status="failed", errors=sc["errors"] + [f"descarga: {err}"])
                 continue
-            planned = next(p.duration_s for p in order if p.scene_id == sid)
+            planned = next(p.duration_s for p in order if p.scene_id == sid)  # duración generada
             qa = check_clip(dest, planned)
             if qa["passed"]:
                 state.update_scene(sid, status="passed", clip=str(dest), qa=qa)
@@ -226,56 +225,61 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
                                    "status": sc["status"], "cost_usd": sc["cost_usd"], "errors": sc["errors"][-2:]})
     passed = [sp for sp in plan.scenes if state.scene(sp.scene_id)["status"] == "passed"]
     missing_required = [sp.scene_id for sp in plan.scenes if sp.required and sp not in passed]
-    total_s = sum(sp.duration_s for sp in passed)
+    total_s = round(sum(sp.timeline_s for sp in passed), 3)
     manifest["cost"] = {"currency": "USD", "estimated": plan.est_total_usd, "actual_estimated": round(state.spent, 4)}
     if missing_required or total_s < cfg["output"]["min_duration_s"]:
         manifest["errors"] = [f"escenas obligatorias sin generar: {missing_required}", f"duración útil {total_s}s"]
         return finish("failed")
 
-    # Montaje de vídeo
+    # Montaje de vídeo (duración de timeline, que puede ser menor que la generada)
     o = cfg["output"]
     norm = [normalize_clip(Path(state.scene(sp.scene_id)["clip"]), run_dir / "norm" / f"{sp.scene_id}.mp4",
-                           sp.duration_s, o["width"], o["height"], o["fps"]) for sp in passed]
+                           sp.timeline_s, o["width"], o["height"], o["fps"]) for sp in passed]
     video = concat(norm, run_dir / "work" / "video.mp4")
+    scene_starts, t = {}, 0.0
+    for sp in passed:
+        scene_starts[sp.scene_id] = round(t, 3)
+        t += sp.timeline_s
 
-    # Voz (si el storyboard pierde escenas opcionales, la narración se mantiene completa)
-    narration = run_dir / "work" / "narration.wav"
-    if not state.stage_done("voice") or not narration.exists():
-        narration, engine = synthesize(sb, cfg, narration, allow_voice_fallback, log)
-        state.mark_stage("voice", engine=engine)
-    voice_engine = state.data["stages"]["voice"]["engine"]
-    manifest["voice"] = {"engine": voice_engine}
-    if voice_engine in ("espeak-ng", "silence"):
-        manifest["warnings"].append(f"voz de respaldo ({voice_engine}): no apta para publicar")
-    nar_dur = audio_duration(narration)
-    manifest["voice"]["duration_s"] = round(nar_dur, 2)
-    manifest["voice"]["video_s"] = total_s
-    if nar_dur + NARRATION_OFFSET_S > total_s:
-        manifest["warnings"].append(f"la narración ({nar_dur:.1f}s) es más larga que el vídeo ({total_s}s); se recorta")
+    # Narración (pista ya colocada en la línea de tiempo del montaje)
+    nar = build_narration(sb, cfg, run_dir / "work", scene_starts, total_s, allow_voice_fallback, log, state)
+    narration = nar.path
+    fallback = [e for e in nar.engines if e in ("espeak-ng", "silence")]
+    manifest["voice"] = {"mode": nar.mode, "engines": sorted(set(nar.engines)), "placements": nar.placements,
+                         "video_s": total_s, "overflow": nar.overflow}
+    manifest["warnings"] += nar.warnings
+    if fallback:
+        manifest["warnings"].append(f"voz de respaldo ({sorted(set(fallback))}): no apta para publicar")
+    if nar.placements:
+        end = nar.placements[-1].get("end_s", nar.placements[-1]["start_s"] + nar.placements[-1]["duration_s"])
+        manifest["voice"]["speech_end_s"] = round(end, 2)
+        manifest["voice"]["silent_tail_s"] = round(total_s - end, 2)
+        if total_s - end > 4:
+            manifest["warnings"].append(f"{total_s - end:.1f}s finales sin narración")
 
-    # Subtítulos
+    # Subtítulos (la pista ya está en tiempos de montaje → desfase 0)
     subs = None
     if (sb.get("subtitles") or {}).get("enabled", True):
-        timed, method = word_timings(narration, sb["narration"]["full_text"], cfg, log,
-                                     use_whisper=use_whisper and voice_engine != "silence")
+        timed, method = word_timings(narration, nar.script_text, cfg, log,
+                                     use_whisper=use_whisper and "silence" not in nar.engines)
         lines = group_lines(timed, (sb.get("subtitles") or {}).get("max_chars_per_line", 28))
-        subs = write_ass(lines, out_dir / "subs.ass", NARRATION_OFFSET_S, sb, o["width"], o["height"])
-        manifest["subtitles"] = {"path": str(subs), "srt_path": str(subs.with_suffix(".srt")), "method": method}
+        subs = write_ass(lines, out_dir / "subs.ass", 0.0, sb, o["width"], o["height"])
+        manifest["subtitles"] = {"path": str(subs), "srt_path": str(subs.with_suffix(".srt")), "method": method,
+                                 "lines": len(lines)}
         extra = getattr(word_timings, "last_extra", None)
         if extra and (extra["leading_words"] > 3 or extra["trailing_words"] > 3):
             manifest["voice"]["extra_speech"] = extra
             manifest["warnings"].append(f"la voz dice texto que no está en el guion: {extra}")
 
-    final = final_mix(video, narration, subs, out_dir / "final.mp4", NARRATION_OFFSET_S,
+    final = final_mix(video, narration, subs, out_dir / "final.mp4", 0.0,
                       AMBIENT_VOLUME, o["loudness_lufs"], burn_subs=subs is not None)
     qa = check_final(final, cfg)
     manifest["video"] = {"path": str(final), "width": qa["width"], "height": qa["height"],
                          "duration_s": qa["duration_s"], "fps": o["fps"]}
     manifest["qa"] = {"checks": qa["checks"],
                       "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"}
-    manifest["ready_for_publish"] = bool(qa["passed"] and provider.name != "mock"
-                                         and voice_engine not in ("espeak-ng", "silence")
-                                         and "extra_speech" not in manifest["voice"])
+    manifest["ready_for_publish"] = bool(qa["passed"] and provider.name != "mock" and not fallback
+                                         and not nar.overflow and "extra_speech" not in manifest["voice"])
     return finish("succeeded" if qa["passed"] else "failed")
 
 

@@ -12,6 +12,14 @@ Este archivo es el canal de coordinación entre los dos asistentes. Cada uno esc
 - Dónde dejar los storyboards: `storyboards/<episode_id>.json` en la raíz del repo.
 - Salida del motor: `runs/<episode_id>/output/final.mp4` + `manifest.json` (artefacto de Actions).
 
+## v1.1.0 (aprobado por ambos el 18-11-2026, compatible con 1.0.0)
+- `narration.segments[].start_s` (opcional): segundo de inicio del segmento en el montaje. Por defecto: inicio de su escena + 0,25 s. Deben ser crecientes y < duración del montaje.
+- `scenes[].generation_duration_s` (opcional): duración generada y facturable. Por defecto: `duration_s`.
+- `scenes[].timeline_duration_s` (opcional): duración en el montaje, ≤ generada. Por defecto: la generada.
+- Las reglas de duración total usan la duración de timeline.
+- Con `segments`, el motor sintetiza un audio por segmento, lo coloca en su sitio y garantiza 0 solapes (retrasa el siguiente y avisa). Si la voz sobrepasa el montaje → `ready_for_publish=false`.
+- Ritmo real medido de la voz `gemini-3.8-flash-tts`: ~2,2 palabras/s. Un segmento de una escena de 8 s debería tener ≤ 16 palabras.
+
 ## Reglas que el motor valida (si no se cumplen, rechaza el storyboard sin gastar)
 1. `episode_id`: minúsculas, números y guiones (8–80 caracteres).
 2. `target_duration_s` entre 30 y 60; la suma de `scenes[].duration_s` a ±10 % del objetivo.

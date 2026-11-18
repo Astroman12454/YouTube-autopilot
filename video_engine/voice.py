@@ -112,33 +112,68 @@ def _silence(seconds: float, dest: Path) -> Path:
     return dest
 
 
-def synthesize(sb: dict, cfg: dict, dest: Path, allow_fallback: bool, log) -> tuple[Path, str]:
-    """Devuelve (ruta_wav, motor_usado)."""
+_CANDIDATES: list[str] | None = None
+
+
+def _gemini_candidates(cfg: dict, log) -> list[str]:
+    global _CANDIDATES
+    if _CANDIDATES is not None:
+        return _CANDIDATES
+    vcfg = cfg["voice"]
+    candidates = [m for m in (vcfg["model"], vcfg.get("fallback_model")) if m]
+    try:
+        from .diagnose import find_models
+
+        available = find_models("tts")
+        log.log("voice_models_available", models=available)
+        # Primero los configurados que existan; después cualquier otro modelo TTS disponible
+        candidates = [m for m in candidates if m in available] + [m for m in available if m not in candidates]
+    except Exception as err:  # noqa: BLE001
+        log.log("voice_models_list_error", error=str(err)[:200])
+    _CANDIDATES = candidates[:4]
+    return _CANDIDATES
+
+
+def _with_rate_retry(fn, log, attempts: int = 3):
+    import time
+
+    for i in range(attempts):
+        try:
+            return fn()
+        except Exception as err:  # noqa: BLE001
+            msg = str(err)
+            if i < attempts - 1 and ("429" in msg or "RESOURCE_EXHAUSTED" in msg or "rate" in msg.lower()):
+                wait = 25 * (i + 1)
+                log.log("voice_rate_limited", wait_s=wait)
+                time.sleep(wait)
+                continue
+            raise
+
+
+def synthesize(sb: dict, cfg: dict, dest: Path, allow_fallback: bool, log,
+               text: str | None = None, engine: str | None = None) -> tuple[Path, str]:
+    """Sintetiza `text` (por defecto, el guion completo). Devuelve (ruta_wav, motor_usado).
+
+    Si se indica `engine`, se usa ese mismo motor (coherencia de voz entre segmentos).
+    """
     dest.parent.mkdir(parents=True, exist_ok=True)
     vcfg = cfg["voice"]
-    text = sb["narration"]["full_text"]
+    text = text or sb["narration"]["full_text"]
     voice = sb["narration"].get("voice", {}) or {}
     style = voice.get("style_prompt") or vcfg["style_default"]
     voice_name = voice.get("voice_name") or vcfg["voice_name"]
 
-    if vcfg["provider"] == "gemini":
-        candidates = [m for m in (vcfg["model"], vcfg.get("fallback_model")) if m]
-        try:
-            from .diagnose import find_models
-
-            available = find_models("tts")
-            log.log("voice_models_available", models=available)
-            # Primero los configurados que existan; después cualquier otro modelo TTS disponible
-            candidates = [m for m in candidates if m in available] + [m for m in available if m not in candidates]
-        except Exception as err:  # noqa: BLE001
-            log.log("voice_models_list_error", error=str(err)[:200])
-        for model in candidates[:4]:
-            try:
-                return _gemini_tts(text, style, voice_name, model, dest, log), model
-            except Exception as err:  # noqa: BLE001 — registramos y probamos el siguiente
-                log.log("voice_error", model=model, error=str(err)[:300])
-        if not allow_fallback:
-            raise RuntimeError("Gemini TTS falló y el respaldo está desactivado")
-    if shutil.which("espeak-ng"):
+    if engine in (None, "gemini") or (engine and engine.startswith("gemini")):
+        if vcfg["provider"] == "gemini" and engine not in ("espeak-ng", "silence"):
+            models = [engine] if engine and engine.startswith("gemini") else _gemini_candidates(cfg, log)
+            for model in models:
+                try:
+                    path = _with_rate_retry(lambda: _gemini_tts(text, style, voice_name, model, dest, log), log)
+                    return path, model
+                except Exception as err:  # noqa: BLE001 — registramos y probamos el siguiente
+                    log.log("voice_error", model=model, error=str(err)[:300])
+            if not allow_fallback:
+                raise RuntimeError("Gemini TTS falló y el respaldo está desactivado")
+    if engine != "silence" and shutil.which("espeak-ng"):
         return _espeak(text, dest), "espeak-ng"
-    return _silence(sb["target_duration_s"] * 0.9, dest), "silence"
+    return _silence(max(len(text.split()) / 2.2, 1.0), dest), "silence"

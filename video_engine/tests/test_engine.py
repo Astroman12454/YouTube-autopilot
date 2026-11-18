@@ -117,3 +117,40 @@ def test_extra_speech_detects_read_instructions():
     assert out["leading_words"] == 7
     clean = extra_speech(script, [(0, 0, w) for w in script])
     assert clean["leading_words"] == 0 and clean["trailing_words"] == 0
+
+
+def test_place_segments_never_overlaps():
+    from video_engine.narration import MIN_GAP_S, place_segments
+
+    starts, warnings, overflow = place_segments([7.9, 7.0, 3.0], [0.25, 8.25, 16.25], 24.0)
+    assert starts[1] >= 0.25 + 7.9 + MIN_GAP_S - 1e-9
+    assert any("retrasado" in w for w in warnings)
+    assert not overflow
+    _, _, overflow2 = place_segments([10.0, 10.0], [0.0, 12.0], 20.0)
+    assert overflow2
+
+
+def test_v110_fields(sb):
+    sb = copy.deepcopy(sb)
+    sb["schema_version"] = "1.1.0"
+    sb["scenes"][0]["generation_duration_s"] = 8
+    sb["scenes"][0]["timeline_duration_s"] = 6
+    sb["target_duration_s"] = 38
+    sb["narration"]["segments"][0]["start_s"] = 0.3
+    assert validate_storyboard(sb) == []
+    bad = copy.deepcopy(sb)
+    bad["scenes"][0]["timeline_duration_s"] = 9
+    with pytest.raises(StoryboardError):
+        validate_storyboard(bad)
+    bad2 = copy.deepcopy(sb)
+    bad2["narration"]["segments"][1]["start_s"] = 0.1
+    with pytest.raises(StoryboardError):
+        validate_storyboard(bad2)
+
+
+def test_v110_plan_uses_timeline(sb, monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "dummy-not-used")
+    cfg = load_config()
+    sb["scenes"][0]["timeline_duration_s"] = 6
+    plan = build_plan(sb, get_provider("veo-3.1-lite", cfg), cfg)
+    assert plan.scenes[0].duration_s == 8 and plan.scenes[0].timeline_s == 6

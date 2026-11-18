@@ -23,6 +23,11 @@ class StoryboardError(ValueError):
         self.errors = errors
 
 
+def timeline_duration(scene: dict) -> float:
+    """v1.1.0: timeline_duration_s → generation_duration_s → duration_s."""
+    return scene.get("timeline_duration_s", scene.get("generation_duration_s", scene["duration_s"]))
+
+
 def load_storyboard(path: str | Path) -> dict:
     with open(path, encoding="utf-8") as fh:
         return json.load(fh)
@@ -48,7 +53,11 @@ def validate_storyboard(sb: dict) -> list[str]:
         errors.append("order debe ser 1..N sin huecos")
 
     target = sb["target_duration_s"]
-    total = sum(s["duration_s"] for s in scenes)
+    total = sum(timeline_duration(s) for s in scenes)
+    for s in scenes:
+        gen = s.get("generation_duration_s", s["duration_s"])
+        if timeline_duration(s) > gen + 1e-6:
+            errors.append(f"{s['scene_id']}: timeline_duration_s ({timeline_duration(s)}) mayor que la duración generada ({gen})")
     if abs(total - target) > target * DURATION_TOLERANCE:
         errors.append(f"la suma de escenas ({total}s) se aleja más de un 10% del objetivo ({target}s)")
 
@@ -57,9 +66,16 @@ def validate_storyboard(sb: dict) -> list[str]:
     if not (MIN_WPS <= wps <= MAX_WPS):
         errors.append(f"narración de {words} palabras para {target}s ({wps:.2f} pal/s); rango válido {MIN_WPS}-{MAX_WPS}")
 
+    last_start = -1.0
     for seg in sb["narration"].get("segments", []):
         if seg["scene_id"] not in ids:
             errors.append(f"segmento de narración apunta a escena inexistente: {seg['scene_id']}")
+        if "start_s" in seg:
+            if seg["start_s"] <= last_start:
+                errors.append(f"start_s no creciente en el segmento de {seg['scene_id']}")
+            if seg["start_s"] >= total:
+                errors.append(f"start_s {seg['start_s']} fuera del montaje ({total}s)")
+            last_start = seg["start_s"]
 
     music = sb.get("audio", {}).get("music", {})
     if music.get("enabled"):

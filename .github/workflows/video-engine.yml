@@ -12,7 +12,7 @@ on:
     inputs:
       storyboard:
         description: "Ruta del storyboard JSON"
-        default: "storyboards/2026-11-18-pikachu-bosque-01.json"
+        default: "storyboards/2026-11-18-pikachu-bosque-02.json"
         required: true
       provider:
         description: "Generador de vídeo (mock = gratis, clips de prueba)"
@@ -92,7 +92,7 @@ jobs:
         timeout-minutes: 25
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          STORYBOARD: ${{ inputs.storyboard || 'storyboards/2026-11-18-pikachu-bosque-01.json' }}
+          STORYBOARD: ${{ inputs.storyboard || 'storyboards/2026-11-18-pikachu-bosque-02.json' }}
           PROVIDER: ${{ inputs.provider || 'mock' }}
           MAX_BUDGET: ${{ inputs.max_budget || '0' }}
           VOICE_FALLBACK: ${{ github.event_name == 'push' || inputs.allow_voice_fallback }}

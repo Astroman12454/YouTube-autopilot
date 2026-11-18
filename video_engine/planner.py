@@ -10,7 +10,8 @@ from .providers.base import VideoProvider
 class ScenePlan:
     scene_id: str
     order: int
-    duration_s: int
+    duration_s: int          # duración generada (facturable)
+    timeline_s: float        # duración en el montaje
     required: bool
     needs_first_frame_image: bool
     use_previous_last_frame: bool
@@ -43,8 +44,9 @@ def build_plan(sb: dict, provider: VideoProvider, cfg: dict, max_budget_override
     real_images = provider.name != "mock"
 
     for s in sorted(sb["scenes"], key=lambda x: x["order"]):
-        wanted = s["duration_s"]
+        wanted = s.get("generation_duration_s", s["duration_s"])
         dur = provider.snap_duration(wanted)
+        timeline = min(s.get("timeline_duration_s", dur), dur)
         if dur != wanted:
             warnings.append(f"{s['scene_id']}: duración {wanted}s ajustada a {dur}s ({provider.name})")
         ff = (s.get("first_frame") or {}).get("mode", "none")
@@ -53,7 +55,7 @@ def build_plan(sb: dict, provider: VideoProvider, cfg: dict, max_budget_override
         if needs_img and not cont:
             images += 1
         scenes.append(ScenePlan(
-            scene_id=s["scene_id"], order=s["order"], duration_s=dur,
+            scene_id=s["scene_id"], order=s["order"], duration_s=dur, timeline_s=timeline,
             required=s.get("required", True), needs_first_frame_image=needs_img and not cont,
             use_previous_last_frame=cont,
             est_cost_usd=provider.estimate_cost(dur, resolution),
