@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026-11-19-bernie-madoff-2008-01-en",
+  "status": "succeeded",
+  "ready_for_publish": true,
+  "warnings": [],
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s02",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s03",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s04",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s05",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s06",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s07",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s08",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s09",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s10",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    }
+  ],
+  "qa": {
+    "checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "52.59s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"
+  },
+  "disclosure": {
+    "synthetic_media": true
+  },
+  "visual_director": [
+    "director visual: gemini-flash-latest → HTTP 503",
+    "director visual: gemini-omni-flash-preview → HTTP 429",
+    "director visual (gemini-3-flash-preview): 7/7 escenas compuestas"
+  ],
+  "visual_fallbacks": [],
+  "plan": {
+    "provider": "render3d",
+    "resolution": "720p",
+    "video_seconds": 40.0,
+    "est_total_usd": 0.02,
+    "est_with_retries_usd": 0.02,
+    "limit_usd": 0.5
+  },
+  "timing": {
+    "mode": "audio_led",
+    "voice": "gemini-3.8-flash-tts",
+    "scenes": {
+      "s01": 5.78,
+      "s02": 4.53,
+      "s03": 5.99,
+      "s04": 4.89,
+      "s05": 6.33,
+      "s06": 4.61,
+      "s07": 4.59,
+      "s08": 4.61,
+      "s09": 5.19,
+      "s10": 5.99
+    },
+    "total_s": 52.51
+  },
+  "cost": {
+    "currency": "USD",
+    "estimated": 0.02,
+    "actual_estimated": 0.0
+  },
+  "voice": {
+    "mode": "segments",
+    "engines": [
+      "gemini-3.8-flash-tts"
+    ],
+    "placements": [
+      {
+        "scene_id": "s01",
+        "start_s": 0.25,
+        "duration_s": 5.08,
+        "end_s": 5.33,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s02",
+        "start_s": 6.03,
+        "duration_s": 3.83,
+        "end_s": 9.86,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s03",
+        "start_s": 10.56,
+        "duration_s": 5.29,
+        "end_s": 15.85,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s04",
+        "start_s": 16.55,
+        "duration_s": 4.19,
+        "end_s": 20.74,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s05",
+        "start_s": 21.44,
+        "duration_s": 5.63,
+        "end_s": 27.07,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s06",
+        "start_s": 27.77,
+        "duration_s": 3.91,
+        "end_s": 31.68,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s07",
+        "start_s": 32.38,
+        "duration_s": 3.89,
+        "end_s": 36.27,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s08",
+        "start_s": 36.97,
+        "duration_s": 3.91,
+        "end_s": 40.88,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s09",
+        "start_s": 41.58,
+        "duration_s": 4.49,
+        "end_s": 46.07,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s10",
+        "start_s": 46.77,
+        "duration_s": 5.29,
+        "end_s": 52.06,
+        "engine": "gemini-3.8-flash-tts"
+      }
+    ],
+    "video_s": 52.51,
+    "overflow": false,
+    "tempo": 1.0,
+    "speech_end_s": 52.06,
+    "silent_tail_s": 0.45
+  },
+  "subtitles": {
+    "path": "runs/2026-11-19-bernie-madoff-2008-01-en/output/subs.ass",
+    "srt_path": "runs/2026-11-19-bernie-madoff-2008-01-en/output/subs.srt",
+    "method": "whisper",
+    "lines": 31,
+    "burned": false
+  },
+  "sfx": true,
+  "music": {
+    "source": "synth",
+    "style": "dark_trap",
+    "volume": 0.3
+  },
+  "cover": "runs/2026-11-19-bernie-madoff-2008-01-en/output/cover.jpg",
+  "video": {
+    "path": "runs/2026-11-19-bernie-madoff-2008-01-en/output/final.mp4",
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 52.59,
+    "fps": 30
+  }
+}
