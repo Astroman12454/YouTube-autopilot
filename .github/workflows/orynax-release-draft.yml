@@ -1,32 +1,50 @@
 name: ORYNAX - Generate Publishing Draft
-
 on:
   workflow_dispatch:
+    inputs:
+      episode_id:
+        description: 'Episode ID ending in -en'
+        required: true
+        type: string
+        default: '2026-11-18-jarabo-drycleaner-01-en'
   push:
     branches: [main]
     paths:
-      - 'publisher/prepare_release.py'
-      - 'publisher/test_prepare_release.py'
+      - 'publisher/**'
       - '.github/workflows/orynax-release-draft.yml'
-
 permissions:
   contents: read
-
 jobs:
   prepare:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Tests
-        run: python3 -m unittest discover -s publisher -p "test_*.py" -v
-      - name: Obtener manifiesto renderizado (rama renders)
+      - name: Unit tests
+        run: python3 -m unittest discover -s publisher -p 'test_*.py' -v
+      - name: Validate episode ID
+        env:
+          INPUT_EPISODE: ${{ inputs.episode_id }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          ep = os.environ.get("INPUT_EPISODE") or "2026-11-18-jarabo-drycleaner-01-en"
+          if not re.fullmatch(r"[a-z0-9][a-z0-9-]{4,100}-en", ep):
+              raise SystemExit("Invalid episode ID")
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write("EPISODE_ID=" + ep + "\n")
+          PY
+      - name: Load render manifest
         run: |
           git fetch --depth=1 origin renders
-          git show origin/renders:renders_out/2026-11-18-jarabo-drycleaner-01-en/manifest.json > /tmp/render-manifest.json
-      - name: Crear borrador en inglés, sin publicar
+          git show "origin/renders:renders_out/${EPISODE_ID}/manifest.json" > /tmp/render-manifest.json
+      - name: Generate independent metadata drafts
         run: |
-          python3 publisher/prepare_release.py --manifest /tmp/render-manifest.json --output /tmp/orynax-release.json
+          python3 publisher/prepare_release.py \
+            --manifest /tmp/render-manifest.json \
+            --editorial "publisher/editorials/${EPISODE_ID}.json" \
+            --episode-id "${EPISODE_ID}" \
+            --output /tmp/orynax-release.json
       - uses: actions/upload-artifact@v4
         with:
           name: orynax-publishing-draft
