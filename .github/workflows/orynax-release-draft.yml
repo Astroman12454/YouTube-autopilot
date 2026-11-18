@@ -1,0 +1,34 @@
+name: ORYNAX - Generate Publishing Draft
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'publisher/prepare_release.py'
+      - 'publisher/test_prepare_release.py'
+      - '.github/workflows/orynax-release-draft.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests
+        run: python3 -m unittest discover -s publisher -p "test_*.py" -v
+      - name: Obtener manifiesto renderizado (rama renders)
+        run: |
+          git fetch --depth=1 origin renders
+          git show origin/renders:renders_out/2026-11-18-jarabo-drycleaner-01-en/manifest.json > /tmp/render-manifest.json
+      - name: Crear borrador en inglés, sin publicar
+        run: |
+          python3 publisher/prepare_release.py --manifest /tmp/render-manifest.json --output /tmp/orynax-release.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orynax-publishing-draft
+          path: /tmp/orynax-release.json
+          retention-days: 14
