@@ -246,7 +246,7 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     narration = nar.path
     fallback = [e for e in nar.engines if e in ("espeak-ng", "silence")]
     manifest["voice"] = {"mode": nar.mode, "engines": sorted(set(nar.engines)), "placements": nar.placements,
-                         "video_s": total_s, "overflow": nar.overflow}
+                         "video_s": total_s, "overflow": nar.overflow, "tempo": getattr(nar, "tempo", 1.0)}
     manifest["warnings"] += nar.warnings
     if fallback:
         manifest["warnings"].append(f"voz de respaldo ({sorted(set(fallback))}): no apta para publicar")

@@ -17,6 +17,23 @@ from .voice import audio_duration, synthesize
 FULL_OFFSET_S = 0.4
 SEGMENT_LEAD_S = 0.25
 MIN_GAP_S = 0.15
+MAX_TEMPO = 1.10      # aceleración máxima admisible para que la voz quepa (imperceptible hasta ~10 %)
+TAIL_MARGIN_S = 0.3
+
+
+def fit_tempo(durations: list[float], wanted_starts: list[float], video_s: float) -> float:
+    """Factor de velocidad mínimo (≥1) para que todo quepa; limitado a MAX_TEMPO."""
+    for factor in [1.0 + i * 0.01 for i in range(int((MAX_TEMPO - 1) * 100) + 1)]:
+        _, _, overflow = place_segments([d / factor for d in durations], wanted_starts, video_s - TAIL_MARGIN_S)
+        if not overflow:
+            return round(factor, 2)
+    return MAX_TEMPO
+
+
+def _atempo(src: Path, factor: float, dest: Path) -> Path:
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-filter:a", f"atempo={factor}", str(dest)],
+                   check=True, capture_output=True, timeout=300)
+    return dest
 
 
 @dataclass
@@ -102,6 +119,11 @@ def build_narration(sb: dict, cfg: dict, work_dir: Path, scene_starts: dict[str,
     state.mark_stage("voice", mode="segments", engines=engines)
 
     wanted = [seg.get("start_s", scene_starts[seg["scene_id"]] + SEGMENT_LEAD_S) for seg in usable]
+    factor = fit_tempo(durations, wanted, video_s)
+    if factor > 1.0:
+        files = [_atempo(f, factor, f.with_name(f.stem + "_fit.wav")) for f in files]
+        durations = [audio_duration(f) for f in files]
+        warnings.append(f"voz acelerada x{factor} para que quepa en el montaje")
     starts, w2, overflow = place_segments(durations, wanted, video_s)
     warnings += w2
     if len(set(engines)) > 1:
@@ -109,5 +131,7 @@ def build_narration(sb: dict, cfg: dict, work_dir: Path, scene_starts: dict[str,
     placed = _mix(files, starts, video_s, work_dir / "narration.wav")
     placements = [{"scene_id": seg["scene_id"], "start_s": st, "duration_s": round(d, 2), "end_s": round(st + d, 2),
                    "engine": e} for seg, st, d, e in zip(usable, starts, durations, engines)]
-    return NarrationResult(placed, "segments", engines, placements, warnings, overflow,
-                           " ".join(seg["text"] for seg in usable))
+    result = NarrationResult(placed, "segments", engines, placements, warnings, overflow,
+                             " ".join(seg["text"] for seg in usable))
+    result.tempo = factor
+    return result
