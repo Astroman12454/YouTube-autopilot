@@ -60,34 +60,71 @@ def gemini_json(prompt,api_key,model):
                 if attempt==0:time.sleep(4)
     raise RuntimeError(f"Gemini text unavailable after bounded retries; last HTTP {last_http or 'network'}")
 
+def extract_passages(source, limit=48):
+    """Deterministic verbatim passages; model never needs to reproduce quotes."""
+    chunks=re.split(r"(?<=[.!?])\\s+",source)
+    passages=[]
+    seen=set()
+    for chunk in chunks:
+        q=" ".join(chunk.split()).strip()
+        if not 55 <= len(q) <= 320:
+            continue
+        if len(words(q)) < 7:
+            continue
+        identifier="p"+str(len(passages)+1).zfill(2)
+        if q.lower() in seen:
+            continue
+        seen.add(q.lower())
+        passages.append({"id":identifier,"text":q})
+        if len(passages)>=limit:
+            break
+    if len(passages)<12:
+        raise ValueError("Official source has too few usable passages")
+    return passages
+
 def draft_facts(packet,key,model):
     if packet.get("fact_check_status")!="NOT_REVIEWED" or packet.get("publication_allowed") is not False:
         raise ValueError("Unsafe research packet")
     source=packet["source_excerpt"]
+    passages=extract_passages(source)
+    refs={p["id"]:p["text"] for p in passages}
     title=packet["title"]
-    prompt=("You are a meticulous American-English historical documentary source summarizer. "
-            "Respond with JSON ONLY, exactly {\\\"facts\\\":[{\\\"statement\\\":\\\"...\\\",\\\"quote\\\":\\\"...\\\"}, ...]}. "
-            "Provide EXACTLY 10 distinct, verifiable, single-sentence historical fact statements. "
-            "Each statement must be 8-13 words, speak naturally in American English and be fit for a 45-second documentary. "
-            "For every statement include a CONTIGUOUS exact substring of 45-320 characters "
-            "from the included FBI source text as its quote, supporting the entire factual statement. "
-            "Avoid speculation, inferred motives, unproven suspects, fake documents, details of harm, "
-            "and vivid violence. Statements should form a coherent chronological narrative. "
-            "Never claim an unsolved case has a convicted suspect. No statements outside the source. "
-            "If there aren't ten distinct well-supported facts, return {\\\"facts\\\":[]}."
-            "\\nTOPIC: "+title+"\\nFBI SOURCE TEXT:\\n"+source[:11000])
+    prompt=(
+        "You are an evidence-first American English documentary editor. "
+        "You MUST NOT invent or paraphrase citations. The SOURCE PASSAGES are literal "
+        "primary source quotes with stable IDs. Return JSON only, exactly "
+        '{"facts":[{"statement":"...", "passage_id":"p01"}]}. '
+        "Write EXACTLY ten distinct chronological one-sentence narration statements, "
+        "8-13 words each. Each statement MUST be fully proven by its identified "
+        "passage, including dates, identities, legal status and amounts. "
+        "Use at least 7 distinct passage IDs and avoid repeating facts. "
+        "Avoid gore, unproven accusation, conjecture, manufactured quotes, invented motives "
+        "and unsupported details. If you cannot find ten fully supported facts, "
+        'return {"facts":[]}. '
+        "TOPIC: "+title+"\\nSOURCE PASSAGES:\\n"+
+        json.dumps(passages,ensure_ascii=False))
     data=gemini_json(prompt,key,model)
-    facts=data.get("facts")
-    if not isinstance(facts,list) or len(facts)!=10:
+    selections=data.get("facts")
+    if not isinstance(selections,list) or len(selections)!=10:
         raise ValueError("Insufficient evidence-backed facts")
-    for fact in facts:
-        if set(fact)!={"statement","quote"}:
-            raise ValueError("Unexpected claim format")
-        text=fact["statement"]
-        if not isinstance(text,str) or not 7<=len(text.split())<=16 or not quote_proves_claim(text,fact["quote"],source):
-            raise ValueError("Claim not anchored to original FBI quotation")
-        if any(w in text.lower() for w in ("gore","mutilat","blood-spattered","dismember")):
+    facts=[]
+    used=set()
+    for entry in selections:
+        if not isinstance(entry,dict) or set(entry)!={"statement","passage_id"}:
+            raise ValueError("Unexpected claim/passsage format")
+        claim=entry["statement"]
+        keyid=entry["passage_id"]
+        if not isinstance(claim,str) or keyid not in refs:
+            raise ValueError("Unrecognized source passage ID")
+        quote=refs[keyid]
+        if not 7<=len(claim.split())<=16 or not quote_proves_claim(claim,quote,source):
+            raise ValueError("Claim insufficiently supported by selected official passage")
+        if any(t in claim.lower() for t in ("gore","mutilat","blood-spattered","dismember")):
             raise ValueError("Graphic content disallowed")
+        facts.append({"statement":claim,"quote":quote})
+        used.add(keyid)
+    if len(used)<7:
+        raise ValueError("Too few independent evidence passages")
     return facts
 
 def independent_audit(facts,source,key,model):
