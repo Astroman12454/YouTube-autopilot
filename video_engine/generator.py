@@ -238,6 +238,14 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         log.log("storyboard_invalid", errors=err.errors)
         return finish("invalid")
 
+    # revisión visual previa: corrige lo que el motor no sabe dibujar antes de gastar cupo
+    from .scene_catalog import preflight
+    sb, vnotes, vwarns = preflight(sb)
+    manifest["visual_fallbacks"] = vnotes
+    manifest["warnings"] += vwarns
+    for n in vnotes:
+        log.log("visual_fallback", note=n)
+
     provider_name = provider_name or sb.get("provider_preferences", {}).get("video", ["mock"])[0]
     provider = get_provider(provider_name, cfg)
     plan = build_plan(sb, provider, cfg, max_budget)

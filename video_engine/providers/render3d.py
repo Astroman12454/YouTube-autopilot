@@ -17,7 +17,7 @@ from ..config import ENGINE_DIR
 from .base import Capabilities, PollResult, ProviderError, VideoJob, VideoProvider
 
 RENDER_DIR = ENGINE_DIR / "render3d"
-BOARD_TYPES = ("evidence_board", "title_card", "document", "calendar")
+BOARD_TYPES = ("evidence_board", "title_card", "document", "calendar", "map", "timeline")
 
 
 def build_props(job: VideoJob) -> tuple[str, dict]:

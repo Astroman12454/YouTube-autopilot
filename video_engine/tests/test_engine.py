@@ -181,3 +181,29 @@ def test_queue_skips_invalid_and_other_languages(tmp_path, monkeypatch):
     monkeypatch.setattr(q, "_render_info", lambda eid: {"attempts": 0})
     path, eid, notes = q.pick("en", None)
     assert path is None or json.loads(path.read_text())["language"].startswith("en")
+
+
+def test_preflight_fallbacks():
+    from video_engine.scene_catalog import preflight
+    sb = {"cast": [{"cast_id": "a"}], "scenes": [
+        {"scene_id": "s1", "staging": {"setting": "courthouse_1935", "props": ["gavel", "ladder"],
+                                       "figures": [{"cast_id": "a"}, {"cast_id": "zz"}]}},
+        {"scene_id": "s2", "shot_type": "map", "board": {"title": "Route"}},
+        {"scene_id": "s3", "staging": {"setting": "insert", "props": ["unicorn"]}},
+        {"scene_id": "s4", "staging": {"setting": "gas_station_1934"}},
+    ]}
+    out, notes, warns = preflight(sb)
+    s1, s2, s3, s4 = out["scenes"]
+    assert s1["staging"]["setting"] == "courtroom"
+    assert s1["staging"]["props"] == ["ladder"] and len(s1["staging"]["figures"]) == 1
+    assert s2["shot_type"] == "title_card" and s2["board"]["text"] == "Route"
+    assert s3["staging"]["props"] == [] and any("s3" in w for w in warns)
+    assert s4["staging"]["setting"] == "gas_station_1934"
+    assert sb["scenes"][0]["staging"]["setting"] == "courthouse_1935"  # no muta el original
+
+
+def test_music_catalog_and_mood():
+    from video_engine.music import MOODS, STYLES, pick_mood
+    assert len(MOODS) >= 10 and all(m in STYLES for m in MOODS)
+    assert pick_mood({"case": {"title": "The bank robbery", "event_date": "1985"}, "narration": {"full_text": "the vault was robbed"}}) == "heist"
+    assert pick_mood({"style": {"music": "courtroom"}}) == "courtroom"
