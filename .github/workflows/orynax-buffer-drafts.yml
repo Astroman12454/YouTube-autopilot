@@ -1,0 +1,79 @@
+name: ORYNAX - Prepare Buffer Video Drafts
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: 'English rendered episode ID'
+        type: string
+        required: true
+        default: '2026-11-18-jarabo-drycleaner-01-en'
+      public_mp4_url:
+        description: 'Direct Cloudinary public HTTPS MP4 URL (blank = diagnostic fails)'
+        type: string
+        required: false
+      create_buffer_drafts:
+        description: 'Create unpublished drafts in all 3 Buffer channels (not schedule)'
+        type: boolean
+        required: true
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - 'publisher/buffer_drafts.py'
+      - 'publisher/buffer_preview.py'
+      - 'publisher/test_buffer_drafts.py'
+      - '.github/workflows/orynax-buffer-drafts.yml'
+permissions:
+  contents: read
+jobs:
+  drafts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run offline tests (always)
+        run: python3 -m unittest discover -s publisher -p 'test_buffer*.py' -v
+      - name: Validate episode & inputs
+        env:
+          EP_INPUT: ${{ inputs.episode_id }}
+          MP4_INPUT: ${{ inputs.public_mp4_url }}
+          EXECUTE: ${{ inputs.create_buffer_drafts && 'YES' || 'NO' }}
+        run: |
+          python3 - <<'PY'
+          import os,re
+          ep=os.getenv("EP_INPUT") or "2026-11-18-jarabo-drycleaner-01-en"
+          if not re.fullmatch(r"[a-z0-9][a-z0-9-]{4,100}-en",ep):
+              raise SystemExit("Invalid episode ID")
+          with open(os.environ["GITHUB_ENV"],"a") as f:
+              f.write("EPISODE_ID="+ep+"\n")
+          PY
+      - name: Load episode manifest and editorial brief
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          git fetch --depth=1 origin renders
+          git show "origin/renders:renders_out/${EPISODE_ID}/manifest.json" > /tmp/manifest.json
+      - name: Produce release metadata package
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          MEDIA_URL: ${{ inputs.public_mp4_url }}
+        run: |
+          python3 publisher/prepare_release.py --manifest /tmp/manifest.json --editorial "publisher/editorials/${EPISODE_ID}.json" --episode-id "${EPISODE_ID}" --video-url "$MEDIA_URL" --output /tmp/release.json
+      - name: Buffer draft preview / optional creation (never publish)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          BUFFER_CREATE_DRAFTS: ${{ inputs.create_buffer_drafts && 'YES' || 'NO' }}
+        run: |
+          if [ "$BUFFER_CREATE_DRAFTS" = "YES" ]; then
+            python3 publisher/buffer_drafts.py --release /tmp/release.json --output /tmp/buffer-drafts.json --execute-drafts
+          else
+            python3 publisher/buffer_drafts.py --release /tmp/release.json --output /tmp/buffer-drafts.json
+          fi
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: orynax-buffer-video-drafts
+          path: |
+            /tmp/release.json
+            /tmp/buffer-drafts.json
+          retention-days: 14
