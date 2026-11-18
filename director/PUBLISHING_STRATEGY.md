@@ -1,7 +1,7 @@
 # Distribución multicanal — investigación 18/11/2026
 
 ## Decisión editorial recomendada
-**Reutilizar Orinax** como canal de YouTube si no tiene strikes o problemas en YouTube Studio, rebrand a true crime 3D, y abrir perfiles nuevos equivalentes en TikTok e Instagram. El usuario indica ~200 suscriptores y que el canal está «aprobado»; no hemos verificado si eso significa YPP, funciones avanzadas o mera habilitación. No asumir monetización ni estado de cuenta.
+**Reutilizar ORYNAX** como canal de YouTube si no tiene strikes o problemas en YouTube Studio, rebrand a true crime 3D, y abrir perfiles nuevos equivalentes en TikTok e Instagram. El usuario indica ~200 suscriptores y que el canal está «aprobado»; no hemos verificado si eso significa YPP, funciones avanzadas o mera habilitación. No asumir monetización ni estado de cuenta.
 
 Fuentes YouTube sobre cambio de nicho y recomendaciones:
 - https://support.google.com/youtube/answer/16541080
