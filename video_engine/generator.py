@@ -279,7 +279,8 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     manifest["qa"] = {"checks": qa["checks"],
                       "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"}
     manifest["ready_for_publish"] = bool(qa["passed"] and provider.name != "mock" and not fallback
-                                         and not nar.overflow and "extra_speech" not in manifest["voice"])
+                                         and not nar.overflow and "extra_speech" not in manifest["voice"]
+                                         and len(set(nar.engines)) == 1)
     return finish("succeeded" if qa["passed"] else "failed")
 
 
