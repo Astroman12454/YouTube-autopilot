@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026-11-19-brinks-robbery-1950-01-en",
+  "status": "succeeded",
+  "ready_for_publish": true,
+  "warnings": [],
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s02",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s03",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s04",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s05",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s06",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s07",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s08",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s09",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s10",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    }
+  ],
+  "qa": {
+    "checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "56.77s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"
+  },
+  "disclosure": {
+    "synthetic_media": true
+  },
+  "visual_director": [
+    "director visual: gemini-flash-latest → TimeoutError",
+    "director visual: gemini-omni-flash-preview → HTTP 429",
+    "director visual (gemini-3-flash-preview): 7/7 escenas compuestas"
+  ],
+  "visual_fallbacks": [
+    "s09: cámara 'close_up' repetida → 'dolly_in' (variedad de planos)"
+  ],
+  "plan": {
+    "provider": "render3d",
+    "resolution": "720p",
+    "video_seconds": 40.0,
+    "est_total_usd": 0.02,
+    "est_with_retries_usd": 0.02,
+    "limit_usd": 0.5
+  },
+  "timing": {
+    "mode": "audio_led",
+    "voice": "gemini-3.8-flash-tts",
+    "scenes": {
+      "s01": 5.98,
+      "s02": 6.16,
+      "s03": 5.03,
+      "s04": 5.64,
+      "s05": 5.89,
+      "s06": 6.23,
+      "s07": 5.69,
+      "s08": 4.83,
+      "s09": 4.75,
+      "s10": 6.49
+    },
+    "total_s": 56.69
+  },
+  "cost": {
+    "currency": "USD",
+    "estimated": 0.02,
+    "actual_estimated": 0.0
+  },
+  "voice": {
+    "mode": "segments",
+    "engines": [
+      "gemini-3.8-flash-tts"
+    ],
+    "placements": [
+      {
+        "scene_id": "s01",
+        "start_s": 0.25,
+        "duration_s": 5.28,
+        "end_s": 5.53,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s02",
+        "start_s": 6.23,
+        "duration_s": 5.46,
+        "end_s": 11.69,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s03",
+        "start_s": 12.39,
+        "duration_s": 4.33,
+        "end_s": 16.72,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s04",
+        "start_s": 17.42,
+        "duration_s": 4.94,
+        "end_s": 22.36,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s05",
+        "start_s": 23.06,
+        "duration_s": 5.19,
+        "end_s": 28.25,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s06",
+        "start_s": 28.95,
+        "duration_s": 5.53,
+        "end_s": 34.48,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s07",
+        "start_s": 35.18,
+        "duration_s": 4.99,
+        "end_s": 40.17,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s08",
+        "start_s": 40.87,
+        "duration_s": 4.13,
+        "end_s": 45.0,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s09",
+        "start_s": 45.7,
+        "duration_s": 4.05,
+        "end_s": 49.75,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s10",
+        "start_s": 50.45,
+        "duration_s": 5.79,
+        "end_s": 56.24,
+        "engine": "gemini-3.8-flash-tts"
+      }
+    ],
+    "video_s": 56.69,
+    "overflow": false,
+    "tempo": 1.0,
+    "speech_end_s": 56.24,
+    "silent_tail_s": 0.45
+  },
+  "subtitles": {
+    "path": "runs/2026-11-19-brinks-robbery-1950-01-en/output/subs.ass",
+    "srt_path": "runs/2026-11-19-brinks-robbery-1950-01-en/output/subs.srt",
+    "method": "whisper",
+    "lines": 32,
+    "burned": false
+  },
+  "sfx": true,
+  "music": {
+    "source": "synth",
+    "style": "heist",
+    "volume": 0.3
+  },
+  "cover": "runs/2026-11-19-brinks-robbery-1950-01-en/output/cover.jpg",
+  "video": {
+    "path": "runs/2026-11-19-brinks-robbery-1950-01-en/output/final.mp4",
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 56.77,
+    "fps": 30
+  }
+}
