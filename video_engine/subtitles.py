@@ -18,11 +18,22 @@ def _script_words(text: str) -> list[str]:
     return text.split()
 
 
+def _load_pcm16k(audio: Path):
+    """Decodifica con FFmpeg a float32 mono 16 kHz (evita depender de PyAV)."""
+    import subprocess
+
+    import numpy as np
+
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
+                         capture_output=True, check=True, timeout=300).stdout
+    return np.frombuffer(raw, dtype=np.float32)
+
+
 def _whisper_words(audio: Path, cfg: dict) -> list[tuple[float, float, str]]:
     from faster_whisper import WhisperModel
 
     model = WhisperModel(cfg["subtitles"]["whisper_model"], device="cpu", compute_type="int8")
-    segments, _ = model.transcribe(str(audio), language=cfg["subtitles"]["language"], word_timestamps=True)
+    segments, _ = model.transcribe(_load_pcm16k(audio), language=cfg["subtitles"]["language"], word_timestamps=True)
     return [(w.start, w.end, w.word.strip()) for seg in segments for w in (seg.words or [])]
 
 

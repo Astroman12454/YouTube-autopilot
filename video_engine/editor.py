@@ -5,8 +5,8 @@ import subprocess
 from pathlib import Path
 
 
-def _run(cmd: list[str]) -> None:
-    proc = subprocess.run(cmd, capture_output=True, text=True)
+def _run(cmd: list[str], timeout: int = 900) -> None:
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     if proc.returncode != 0:
         raise RuntimeError(f"FFmpeg falló: {proc.stderr[-800:]}")
 
@@ -41,12 +41,20 @@ def concat(clips: list[Path], dest: Path) -> Path:
     return dest
 
 
+def media_duration(path: Path) -> float:
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                         capture_output=True, text=True, check=True).stdout.strip()
+    return float(out)
+
+
 def final_mix(video: Path, narration: Path, subs_ass: Path | None, dest: Path, narration_offset: float,
               ambient_volume: float, lufs: float, burn_subs: bool) -> Path:
     """Ambiente de los clips + narración con ducking, normalizado a `lufs`; subtítulos quemados."""
     delay_ms = int(narration_offset * 1000)
+    vdur = media_duration(video)
     afilter = (
-        f"[1:a]aresample=48000,aformat=channel_layouts=stereo,adelay={delay_ms}|{delay_ms},apad[nar];"
+        f"[1:a]aresample=48000,aformat=channel_layouts=stereo,adelay={delay_ms}|{delay_ms},"
+        f"apad=whole_dur={vdur:.3f},atrim=0:{vdur:.3f}[nar];"
         f"[nar]asplit=2[nar1][nar2];"
         f"[0:a]volume={ambient_volume}[amb];"
         f"[amb][nar1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[ducked];"
@@ -59,7 +67,7 @@ def final_mix(video: Path, narration: Path, subs_ass: Path | None, dest: Path, n
         cmd += ["-vf", f"ass='{path}'", "-c:v", "libx264", "-preset", "medium", "-crf", "19"]
     else:
         cmd += ["-c:v", "copy"]
-    cmd += ["-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "-shortest", str(dest)]
+    cmd += ["-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", "-t", f"{vdur:.3f}", str(dest)]
     dest.parent.mkdir(parents=True, exist_ok=True)
     _run(cmd)
     return dest

@@ -27,14 +27,14 @@ def _placeholder(dest: Path, label: str) -> Path:
         "ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=0x6b5b2a:s=720x1280:d=1",
         "-vf", f"drawtext=text='{safe}':fontcolor=white:fontsize=48:x=(w-tw)/2:y=(h-th)/2",
         "-frames:v", "1", str(dest),
-    ], check=True)
+    ], check=True, timeout=600)
     return dest
 
 
 def extract_last_frame(clip: Path, dest: Path) -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-sseof", "-0.1", "-i", str(clip),
-                    "-frames:v", "1", "-update", "1", str(dest)], check=True)
+                    "-frames:v", "1", "-update", "1", str(dest)], check=True, timeout=600)
     return dest
 
 

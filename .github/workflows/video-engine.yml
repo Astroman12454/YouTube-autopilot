@@ -79,7 +79,14 @@ jobs:
       - name: Pruebas rápidas
         run: python -m pytest -c video_engine/pytest.ini video_engine/tests -q -m "not slow"
 
+      - name: Modelos disponibles para la clave (diagnóstico)
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m video_engine.diagnose
+
       - name: Generar vídeo
+        timeout-minutes: 25
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           STORYBOARD: ${{ inputs.storyboard || 'video_engine/schema/examples/storyboard.example.json' }}

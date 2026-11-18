@@ -16,7 +16,7 @@ from .config import secret
 
 def audio_duration(path: Path) -> float:
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
-                         capture_output=True, text=True, check=True).stdout.strip()
+                         capture_output=True, text=True, check=True, timeout=600).stdout.strip()
     return float(out)
 
 
@@ -31,10 +31,10 @@ def _write_pcm(dest: Path, data: bytes, rate: int = 24000) -> None:
         wf.writeframes(data)
 
 
-def _gemini_tts(text: str, style: str, voice_name: str, model: str, dest: Path) -> Path:
+def _gemini_tts_interactions(text: str, style: str, voice_name: str, model: str, dest: Path) -> Path:
     from google import genai
 
-    client = genai.Client(api_key=secret("GEMINI_API_KEY"))
+    client = genai.Client(api_key=secret("GEMINI_API_KEY"), http_options={"timeout": 180_000})
     interaction = client.interactions.create(
         model=model,
         input=[{"type": "text", "text": text, "annotations": [{"type": "speech_metadata", "style": style}]}],
@@ -49,14 +49,51 @@ def _gemini_tts(text: str, style: str, voice_name: str, model: str, dest: Path) 
     return dest
 
 
+def _gemini_tts_rest(text: str, style: str, voice_name: str, model: str, dest: Path) -> Path:
+    """Vía clásica generateContent con salida AUDIO (PCM 24 kHz)."""
+    import json
+    import urllib.request
+
+    body = {
+        "contents": [{"parts": [{"text": f"{style}\n\n{text}"}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
+        },
+    }
+    req = urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+        data=json.dumps(body).encode(), method="POST",
+        headers={"x-goog-api-key": secret("GEMINI_API_KEY"), "Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=180) as resp:
+        result = json.load(resp)
+    for part in result["candidates"][0]["content"]["parts"]:
+        inline = part.get("inlineData") or part.get("inline_data")
+        if inline and inline.get("data"):
+            _write_pcm(dest, base64.b64decode(inline["data"]))
+            return dest
+    raise RuntimeError("generateContent no devolvió audio")
+
+
+def _gemini_tts(text: str, style: str, voice_name: str, model: str, dest: Path) -> Path:
+    try:
+        return _gemini_tts_interactions(text, style, voice_name, model, dest)
+    except Exception as first:  # noqa: BLE001
+        try:
+            return _gemini_tts_rest(text, style, voice_name, model, dest)
+        except Exception as second:  # noqa: BLE001
+            raise RuntimeError(f"interactions: {str(first)[:200]} | generateContent: {str(second)[:200]}")
+
+
 def _espeak(text: str, dest: Path) -> Path:
-    subprocess.run(["espeak-ng", "-v", "es", "-s", "150", "-w", str(dest), text], check=True)
+    subprocess.run(["espeak-ng", "-v", "es", "-s", "150", "-w", str(dest), text], check=True, timeout=600)
     return dest
 
 
 def _silence(seconds: float, dest: Path) -> Path:
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
-                    f"anullsrc=r=24000:cl=mono", "-t", f"{seconds:.2f}", str(dest)], check=True)
+                    f"anullsrc=r=24000:cl=mono", "-t", f"{seconds:.2f}", str(dest)], check=True, timeout=600)
     return dest
 
 
@@ -70,9 +107,17 @@ def synthesize(sb: dict, cfg: dict, dest: Path, allow_fallback: bool, log) -> tu
     voice_name = voice.get("voice_name") or vcfg["voice_name"]
 
     if vcfg["provider"] == "gemini":
-        for model in (vcfg["model"], vcfg.get("fallback_model")):
-            if not model:
-                continue
+        candidates = [m for m in (vcfg["model"], vcfg.get("fallback_model")) if m]
+        try:
+            from .diagnose import find_models
+
+            available = find_models("tts")
+            log.log("voice_models_available", models=available)
+            # Primero los configurados que existan; después cualquier otro modelo TTS disponible
+            candidates = [m for m in candidates if m in available] + [m for m in available if m not in candidates]
+        except Exception as err:  # noqa: BLE001
+            log.log("voice_models_list_error", error=str(err)[:200])
+        for model in candidates[:4]:
             try:
                 return _gemini_tts(text, style, voice_name, model, dest), model
             except Exception as err:  # noqa: BLE001 — registramos y probamos el siguiente

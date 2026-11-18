@@ -12,13 +12,13 @@ from pathlib import Path
 
 def probe(path: Path) -> dict:
     out = subprocess.run(["ffprobe", "-v", "error", "-print_format", "json", "-show_streams", "-show_format", str(path)],
-                         capture_output=True, text=True, check=True).stdout
+                         capture_output=True, text=True, check=True, timeout=600).stdout
     return json.loads(out)
 
 
 def _detect(path: Path, vf: str, pattern: str) -> float:
     proc = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-vf", vf, "-an", "-f", "null", "-"],
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, timeout=600)
     return sum(float(x) for x in re.findall(pattern, proc.stderr))
 
 

@@ -52,7 +52,7 @@ class MockProvider(VideoProvider):
             "-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-shortest", str(out),
         ]
-        subprocess.run(cmd, check=True)
+        subprocess.run(cmd, check=True, timeout=600)
         return PollResult(done=True, video_uri=str(out))
 
     def download(self, result: PollResult, dest: Path) -> Path:
