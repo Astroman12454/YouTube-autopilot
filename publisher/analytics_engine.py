@@ -105,6 +105,24 @@ def analyze(snapshots,editorials=None,asof=None):
             age_hours=(datetime.fromisoformat(asof.replace("Z","+00:00"))-started).total_seconds()/3600
         except (ValueError,TypeError):age_hours=None
         # Growth is measured over snapshots, not inferred from publication age.
+        milestones={}
+        sent_text=current.get("sent_at")
+        try:
+            sent_dt=datetime.fromisoformat(sent_text.replace("Z","+00:00"))
+        except (ValueError,AttributeError):
+            sent_dt=None
+        for hours,label in ((24,"24h"),(72,"72h"),(168,"7d"),(720,"30d")):
+            eligible=[]
+            if sent_dt:
+                for snap in reported:
+                    try:
+                        snap_dt=datetime.fromisoformat(snap["observed_at"].replace("Z","+00:00"))
+                    except (AttributeError,ValueError):
+                        continue
+                    age=(snap_dt-sent_dt).total_seconds()/3600
+                    if hours<=age<=hours+48 and number(snap["metrics"].get("views")) is not None:
+                        eligible.append((age,snap["metrics"]["views"]))
+            milestones[label]=min(eligible)[1] if eligible else None
         baseline=reported[0]["metrics"] if reported else {}
         growth=None
         if len(reported)>1 and number(metrics.get("views")) is not None and number(baseline.get("views")) is not None:
@@ -119,7 +137,7 @@ def analyze(snapshots,editorials=None,asof=None):
             "observed_at":current["observed_at"],
             "last_metric_observed":measured.get("observed_at") if measured else None,
             "hashtags":current["hashtags"],"rates":rates_now,
-            "view_growth_since_first_snapshot":growth,
+            "view_growth_since_first_snapshot":growth,"view_milestones":milestones,
             "age_hours":round(age_hours,1) if age_hours is not None else None,
             "sample_count":len(values)
         })
@@ -163,6 +181,7 @@ def analyze(snapshots,editorials=None,asof=None):
                 reaction_rates=[x["rates"]["like_per_view"] for x in items if x["rates"]["like_per_view"] is not None]
                 comment_rates=[x["rates"]["comment_per_view"] for x in items if x["rates"]["comment_per_view"] is not None]
                 rows.append({"name":group,"posts":len(items),"median_views":median(views),
+                             "relative_median_vs_platform_pct":round(100*(median(views)/mid-1),1) if mid and len(items)>=5 else None,
                              "median_like_rate":median(reaction_rates) if reaction_rates else None,
                              "median_comment_rate":median(comment_rates) if comment_rates else None,
                              "evidence":"insufficient" if len(items)<5 else "observational",
