@@ -89,14 +89,41 @@ def _gemini_tts_rest(text: str, style: str, voice_name: str, model: str, dest: P
     raise RuntimeError("generateContent no devolvió audio")
 
 
+HARD_TIMEOUT_S = 120
+
+
+def _run_with_hard_timeout(fn, timeout: float):
+    """Ejecuta fn en un hilo daemon; si no responde a tiempo, lanza TimeoutError (el hilo se abandona)."""
+    import threading
+
+    box: dict = {}
+
+    def target():
+        try:
+            box["value"] = fn()
+        except BaseException as err:  # noqa: BLE001
+            box["error"] = err
+
+    th = threading.Thread(target=target, daemon=True)
+    th.start()
+    th.join(timeout)
+    if th.is_alive():
+        raise TimeoutError(f"sin respuesta en {timeout:.0f}s")
+    if "error" in box:
+        raise box["error"]
+    return box["value"]
+
+
 def _gemini_tts(text: str, style: str, voice_name: str, model: str, dest: Path, log=None) -> Path:
     try:
-        return _gemini_tts_interactions(text, style, voice_name, model, dest)
+        return _run_with_hard_timeout(
+            lambda: _gemini_tts_interactions(text, style, voice_name, model, dest), HARD_TIMEOUT_S)
     except Exception as first:  # noqa: BLE001
         if log:
             log.log("voice_interactions_failed", model=model, error=str(first)[:300])
         try:
-            return _gemini_tts_rest(text, style, voice_name, model, dest)
+            return _run_with_hard_timeout(
+                lambda: _gemini_tts_rest(text, style, voice_name, model, dest), HARD_TIMEOUT_S)
         except Exception as second:  # noqa: BLE001
             raise RuntimeError(f"interactions: {str(first)[:200]} | generateContent: {str(second)[:200]}")
 
