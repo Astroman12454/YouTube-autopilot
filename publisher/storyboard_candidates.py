@@ -158,11 +158,31 @@ def independent_audit(facts,source,key,model):
         raise ValueError("Independent source audit rejected the script")
 
 def board_for(statement,idx):
-    lines=statement.rstrip(".").split(" ")
-    chunks=[" ".join(lines[i:i+4])[:27] for i in range(0,len(lines),4)]
+    words_in_line=statement.rstrip(".").split(" ")
+    chunks=[" ".join(words_in_line[i:i+4])[:27] for i in range(0,len(words_in_line),4)]
     chunks=(chunks+["Source: FBI case archive","Illustrative summary"])[:5]
     if len(chunks)<3:chunks.append("Official FBI history")
     return {"title":f"CASE FILE / {idx:02d}","lines":chunks}
+
+def scene_card(statement,index,case):
+    """Diverse native 2D panels; no unverified reenacted people or objects."""
+    words_in_line=statement.rstrip(".").split()
+    short=" ".join(words_in_line[:5])[:28]
+    if index in (1,10):
+        return "title_card",{"text":short}
+    if index==2:
+        year,month,day=case["event_date"].split("-")
+        months=("JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC")
+        return "calendar",{"title":"DOCUMENTED CASE DATE",
+                           "date":{"month":months[int(month)-1],"day":str(int(day)),"year":year}}
+    if index in (3,5,7,9):
+        return "evidence_board",{
+            "title":"EVIDENCE / SOURCE",
+            "items":[{"type":"note","text":short},
+                     {"type":"document","text":"FBI case archive"},
+                     {"type":"photo_placeholder","text":"Illustrative case file"}],
+            "links":[[0,1],[1,2]]}
+    return "document",board_for(statement,index)
 
 def create_storyboard(packet,facts,today):
     case_id=packet["case_id"]
@@ -182,13 +202,14 @@ def create_storyboard(packet,facts,today):
     scenes=[]
     for i,statement in enumerate(sentences,1):
         sid=f"s{i:02d}"
+        shot,board=scene_card(statement,i,case)
         scene={
             "scene_id":sid,"order":i,"duration_s":4,"required":True,
-            "shot_type":"document","character_action":"Illustrated historical investigation case file with animated text",
+            "shot_type":shot,"character_action":"Illustrated historical investigation panel with animated source-backed text",
             "camera":{"shot":"insert","movement":"push_in"},
             "environment":{"location":"insert"},
             "visual_prompt":"Illustrated 2D vertical frame, neutral documentary source card, paper grain, readable typography, no fabricated artifacts",
-            "board":board_for(statement,i),
+            "board":board,
             "evidence_basis":{"claim_ids":[f"c{i:02d}"],"reconstruction_type":"illustrative"},
             "label":"Illustration","lower_third":None}
         scenes.append(scene)
