@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import subprocess
 from prepare_release import prepare
+from auto_editorial import build as build_editorial
 
 EP_RE = re.compile(r"renders_out/([a-z0-9][a-z0-9-]{4,100}-en)/manifest\.json$")
 
@@ -23,15 +24,29 @@ def generate_batch(episode_ids, editorial_dir, manifest_loader, output_dir, limi
     skipped={}
     for episode_id in episode_ids[:limit]:
         editorial_file=Path(editorial_dir)/(episode_id+".json")
-        if not editorial_file.is_file():
-            skipped[episode_id]="missing editorial brief"
-            continue
         try:
+            if editorial_file.is_file():
+                editorial=json.loads(editorial_file.read_text(encoding="utf-8"))
+            else:
+                # Fact-source-locked draft derived from a valid storyboard.
+                from video_engine.validate import validate_storyboard
+                storyboard=None
+                for ref in ("HEAD","origin/feature/director"):
+                    proc=subprocess.run(["git","show",f"{ref}:storyboards/{episode_id}.json"],
+                                        capture_output=True,text=True,timeout=15)
+                    if proc.returncode==0:
+                        storyboard=json.loads(proc.stdout)
+                        break
+                if storyboard is None:
+                    skipped[episode_id]="no local/sourced storyboard for editorial derivation"
+                    continue
+                validate_storyboard(storyboard)
+                editorial=build_editorial(storyboard)
+                (output_dir/(episode_id+".editorial.json")).write_text(json.dumps(editorial,ensure_ascii=False,indent=2)+"\\n")
             manifest=manifest_loader(episode_id)
             if manifest.get("ready_for_publish") is not True:
                 skipped[episode_id]="engine has not marked render technically ready"
                 continue
-            editorial=json.loads(editorial_file.read_text(encoding="utf-8"))
             package=prepare(manifest,episode_id,editorial)
             (output_dir/(episode_id+".json")).write_text(
                 json.dumps(package,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
