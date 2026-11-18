@@ -12,10 +12,18 @@ from pathlib import Path
 SOURCE_REGISTRY=[
  {"case_id":"gardner-museum-1990","title":"Isabella Stewart Gardner Museum Heist",
   "url":"https://www.fbi.gov/history/cases-and-criminals/isabella-stewart-gardner-museum-heist","jurisdiction":"Massachusetts, USA"},
- {"case_id":"black-dahlia-1947","title":"Black Dahlia",
-  "url":"https://www.fbi.gov/history/cases-and-criminals/black-dahlia","jurisdiction":"California, USA"},
+ {"case_id":"alcatraz-escape-1962","title":"The 1962 Alcatraz Escape",
+  "url":"https://www.fbi.gov/history/cases-and-criminals/alcatraz-escape","jurisdiction":"California, USA"},
+ {"case_id":"bernie-madoff-2008","title":"Bernie Madoff Investment Fraud",
+  "url":"https://www.fbi.gov/history/cases-and-criminals/bernie-madoff","jurisdiction":"New York, USA"},
+ {"case_id":"brinks-robbery-1950","title":"The 1950 Brink's Robbery",
+  "url":"https://www.fbi.gov/history/cases-and-criminals/brinks-robbery","jurisdiction":"Massachusetts, USA"},
+ {"case_id":"morris-worm-1988","title":"The Morris Worm Cybercrime Investigation",
+  "url":"https://www.fbi.gov/history/cases-and-criminals/morris-worm","jurisdiction":"United States"},
  {"case_id":"unabomber-1996","title":"Unabomber Investigation",
-  "url":"https://www.fbi.gov/history/cases-and-criminals/unabomber","jurisdiction":"United States"}
+  "url":"https://www.fbi.gov/history/cases-and-criminals/unabomber","jurisdiction":"United States"},
+ {"case_id":"black-dahlia-1947","title":"Black Dahlia",
+  "url":"https://www.fbi.gov/history/cases-and-criminals/black-dahlia","jurisdiction":"California, USA"}
 ]
 
 class Extract(HTMLParser):
