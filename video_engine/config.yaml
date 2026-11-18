@@ -5,6 +5,7 @@ output:
   height: 1920
   fps: 30
   loudness_lufs: -14
+  burn_subtitles: false   # subtítulos solo como .srt aparte (cada app ofrece los suyos)
   min_duration_s: 30
   max_duration_s: 60
 
@@ -61,6 +62,6 @@ budget:
 # Música de tensión sintetizada (sin licencias). volume: nivel antes del ducking bajo la voz.
 music:
   enabled: true
-  style: tension_v2   # tension_v1 = la del episodio 04
+  style: auto   # auto = según la tónica del caso (dread/pursuit/mystery); o fija uno
   volume: 0.16
   bpm: 64

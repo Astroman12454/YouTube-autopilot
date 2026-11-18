@@ -230,3 +230,192 @@ def write_track(duration: float, dest: Path, style: str = "tension_v2", cuts: li
         wf.setframerate(SR)
         wf.writeframes(pcm.tobytes())
     return dest
+
+
+# ------------------------------------------------------------- estados de ánimo
+def _put(buf_l, buf_r, a, sig, gain=1.0, pan=0.5):
+    n = len(buf_l)
+    if a >= n or a < 0:
+        return
+    m = min(n - a, len(sig))
+    buf_l[a:a + m] += sig[:m] * gain * (1 - pan) * 2
+    buf_r[a:a + m] += sig[:m] * gain * pan * 2
+
+
+def _kick(m):
+    tt = np.arange(m) / SR
+    return np.sin(2 * np.pi * (45 + 90 * np.exp(-tt * 35)) * tt) * np.exp(-tt * 7)
+
+
+def _tom(m, f=95):
+    tt = np.arange(m) / SR
+    return np.sin(2 * np.pi * (f + 40 * np.exp(-tt * 25)) * tt) * np.exp(-tt * 9)
+
+
+def _snare(m, rng):
+    tt = np.arange(m) / SR
+    return (np.diff(rng.uniform(-1, 1, m), prepend=0) * 0.6 + np.sin(2 * np.pi * 190 * tt) * 0.4) * np.exp(-tt * 22)
+
+
+def _bell(f, m):
+    tt = np.arange(m) / SR
+    return (np.sin(2 * np.pi * f * tt) + 0.4 * np.sin(2 * np.pi * f * 2.76 * tt) * np.exp(-tt * 6)) * np.exp(-tt * 2.2)
+
+
+def _piano_low(f, m):
+    tt = np.arange(m) / SR
+    return sum(np.sin(2 * np.pi * f * k * tt) / k ** 1.3 for k in range(1, 6)) * np.exp(-tt * 1.4) * np.minimum(1, tt / 0.003)
+
+
+def _fade(t, duration, fin=1.0, fout=0.5):
+    return np.minimum(1, t / fin) * np.minimum(1, np.maximum(duration - t, 0) / fout)
+
+
+def dread(duration: float, cuts: list[float] | None = None, seed: int = 11) -> np.ndarray:
+    """Asesinatos: tensión real. Dron grave disonante, notas sueltas de piano grave, latido lento,
+    armónicos de cristal inquietantes, golpe sordo en cada corte y silencio tenso antes del golpe final."""
+    rng = np.random.default_rng(seed)
+    n = int(duration * SR)
+    t = np.arange(n) / SR
+    prog = t / max(duration, 1)
+    L = np.zeros(n); R = np.zeros(n)
+    d = (_soft_saw(41.2, t, 5) + _soft_saw(43.65, t, 5) * 0.9 + np.sin(2 * np.pi * 20.6 * t) * 0.8)
+    d *= 0.55 + 0.45 * np.sin(2 * np.pi * 0.07 * t) ** 2
+    L += d * 0.15 * (0.6 + 0.5 * prog); R += d * 0.15 * (0.6 + 0.5 * prog)
+    # piano grave: notas sueltas de un motivo menor descendente
+    motif = [110.0, 103.83, 98.0, 92.5, 87.31, 82.41]
+    s, k = 1.2, 0
+    while s < duration - 2:
+        _put(L, R, int(s * SR), _piano_low(motif[k % len(motif)], int(3.0 * SR)), 0.11, 0.45)
+        s += rng.choice([2.4, 3.2, 4.0]); k += 1
+    # latido lento (56 → 72 ppm)
+    s = 0.6
+    while s < duration - 1.5:
+        for off, g in ((0.0, 1.0), (0.22, 0.5)):
+            m = int(0.45 * SR); tt = np.arange(m) / SR
+            hit = np.sin(2 * np.pi * (44 + 30 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 10)
+            _put(L, R, int((s + off) * SR), hit, 0.22 * g)
+        s += 60 / (56 + 16 * s / duration)
+    # cristal: armónicos agudos disonantes que entran y salen
+    glass = (np.sin(2 * np.pi * 2093 * t) + np.sin(2 * np.pi * 2217.5 * t)) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.23 * t)) ** 3
+    L += glass * 0.012 * (0.4 + prog); R += glass * 0.012 * (0.4 + prog)
+    for c in (cuts or []):
+        if 1.0 < c < duration - 1.5:
+            _put(L, R, int(c * SR), _boom(int(2.2 * SR)), 0.30)
+    # silencio tenso + golpe final
+    gate = np.where((t > duration - 2.2) & (t < duration - 1.2), 0.25, 1.0)
+    L *= gate; R *= gate
+    a = int((duration - 1.2) * SR)
+    if a > 0:
+        _put(L, R, a, _boom(n - a), 0.5)
+    st = np.stack([L, R], axis=1) * _fade(t, duration, 1.5, 0.4)[:, None]
+    return st / (np.max(np.abs(st)) or 1) * 0.85
+
+
+def pursuit(duration: float, cuts: list[float] | None = None, seed: int = 21) -> np.ndarray:
+    """FBI / persecución / atraco: acción. Bajo en corcheas que empuja, percusión tipo toms y caja,
+    golpes de metales en los cortes y subida final. Tempo 118 → 132 ppm."""
+    rng = np.random.default_rng(seed)
+    n = int(duration * SR)
+    t = np.arange(n) / SR
+    L = np.zeros(n); R = np.zeros(n)
+    bass_notes = [55.0, 55.0, 65.41, 55.0, 58.27, 55.0, 73.42, 69.3]
+    s, k = 0.4, 0
+    while s < duration - 0.8:
+        bpm = 118 + 14 * s / duration
+        e = 60 / bpm / 2  # corchea
+        p = s / duration
+        # bajo staccato
+        _put(L, R, int(s * SR), _note(bass_notes[k % 8], int(0.2 * SR), 0.09, 7), 0.20, 0.5)
+        # octava aguda en la segunda mitad
+        if p > 0.45:
+            _put(L, R, int(s * SR), _note(bass_notes[k % 8] * 4, int(0.12 * SR), 0.04, 4), 0.06, 0.3 if k % 2 else 0.7)
+        beat = k % 8
+        if beat in (0, 3, 6) and p > 0.08:
+            _put(L, R, int(s * SR), _kick(int(0.3 * SR)), 0.30)
+        if beat in (2, 6) and p > 0.2:
+            _put(L, R, int(s * SR), _snare(int(0.2 * SR), rng), 0.16, 0.55)
+        if beat == 7 and p > 0.3:
+            _put(L, R, int(s * SR), _tom(int(0.3 * SR), 120), 0.20, 0.35)
+            _put(L, R, int((s + e / 2) * SR), _tom(int(0.3 * SR), 90), 0.20, 0.65)
+        # hi-hat
+        hh = np.diff(rng.uniform(-1, 1, int(0.03 * SR)), prepend=0) * np.exp(-np.arange(int(0.03 * SR)) / SR * 160)
+        _put(L, R, int(s * SR), hh, 0.05 if k % 2 else 0.08, 0.7)
+        s += e; k += 1
+    # pads de cuerdas en quintas para dar cuerpo
+    pad = _soft_saw(110, t, 5) + _soft_saw(164.81, t, 5) * 0.7
+    L += pad * 0.05 * (0.5 + 0.5 * t / duration); R += pad * 0.05 * (0.5 + 0.5 * t / duration)
+    # golpes de metales en los cortes
+    for c in (cuts or []):
+        if 0.8 < c < duration - 1.5:
+            m = int(0.7 * SR)
+            stab = sum(_note(f, m, 0.18, 8) for f in (110, 130.81, 164.81, 220))
+            _put(L, R, int(c * SR), stab, 0.08)
+            _put(L, R, int(c * SR), _kick(int(0.4 * SR)), 0.3)
+    # subida final y golpe
+    rs = duration - 4.5
+    rr = np.clip((t - rs) / 3.3, 0, 1) * (t < duration - 1.2)
+    riser = (np.sin(2 * np.pi * (200 + 900 * rr ** 2) * t) * 0.5 + np.diff(rng.uniform(-1, 1, n), prepend=0) * 0.5) * rr ** 2
+    L += riser * 0.1; R += riser * 0.1
+    a = int((duration - 1.2) * SR)
+    if a > 0:
+        m = n - a
+        stab = sum(_note(f, m, 0.5, 8) for f in (55, 110, 130.81, 164.81))
+        _put(L, R, a, stab, 0.12)
+        _put(L, R, a, _boom(m), 0.5)
+    st = np.stack([L, R], axis=1) * _fade(t, duration, 0.6, 0.4)[:, None]
+    return st / (np.max(np.abs(st)) or 1) * 0.85
+
+
+def mystery(duration: float, cuts: list[float] | None = None, seed: int = 31) -> np.ndarray:
+    """Casos sin resolver / desapariciones: misterio. Caja de música en menor, colchón suave,
+    tic-tac de reloj y un pulso grave que crece."""
+    rng = np.random.default_rng(seed)
+    n = int(duration * SR)
+    t = np.arange(n) / SR
+    L = tension_music(duration, 58)[:, 0] * 0.6
+    R = L.copy()
+    melody = [659.25, 587.33, 523.25, 493.88, 440.0, 493.88, 523.25, 415.3]
+    s, k = 1.0, 0
+    while s < duration - 1.5:
+        _put(L, R, int(s * SR), _bell(melody[k % 8], int(2.0 * SR)), 0.07, 0.35 + 0.3 * (k % 2))
+        s += 0.62 if k % 4 != 3 else 1.24; k += 1
+    s = 0.0
+    while s < duration:
+        m = int(0.02 * SR)
+        tick = np.diff(rng.uniform(-1, 1, m), prepend=0) * np.exp(-np.arange(m) / SR * 400)
+        _put(L, R, int(s * SR), tick, 0.05, 0.2 if int(s * 2) % 2 else 0.8)
+        s += 0.5
+    for c in (cuts or []):
+        if 1.0 < c < duration - 1.5:
+            _put(L, R, int(c * SR), _boom(int(1.8 * SR)), 0.18)
+    st = np.stack([L, R], axis=1) * _fade(t, duration, 1.5, 0.8)[:, None]
+    return st / (np.max(np.abs(st)) or 1) * 0.85
+
+
+STYLES.update({"dread": lambda d, cuts, bpm: dread(d, cuts),
+               "pursuit": lambda d, cuts, bpm: pursuit(d, cuts),
+               "mystery": lambda d, cuts, bpm: mystery(d, cuts)})
+
+_KEYWORDS = {
+    "dread": ["murder", "killed", "killer", "killing", "poison", "died", "death", "dead", "victims", "strangl",
+              "stabb", "serial", "asesin", "muert", "crimen"],
+    "pursuit": ["fbi", "hijack", "heist", "robbery", "robber", "ransom", "manhunt", "chase", "fugitive", "escape",
+                "bank", "parachut", "arrest", "agents", "atraco", "secuestro", "persecuc"],
+    "mystery": ["unsolved", "vanished", "disappear", "missing", "unknown", "never seen", "mystery", "desapar", "misterio"],
+}
+
+
+def pick_mood(sb: dict) -> str:
+    """Elige la música según la tónica del caso. style.music explícito (dread/pursuit/mystery/tension_v1) manda;
+    'auto', 'tension_v2' o vacío → se deduce del título, la narración y el estado judicial."""
+    explicit = (sb.get("style") or {}).get("music")
+    if explicit in ("dread", "pursuit", "mystery", "tension_v1"):
+        return explicit
+    case = sb.get("case") or {}
+    text = " ".join([case.get("title", ""), case.get("case_id", ""), (sb.get("narration") or {}).get("full_text", "")]).lower()
+    score = {m: sum(text.count(w) for w in ws) for m, ws in _KEYWORDS.items()}
+    if case.get("judicial_status") == "unsolved":
+        score["mystery"] += 1
+    order = ["dread", "pursuit", "mystery"]
+    return max(order, key=lambda m: (score[m], -order.index(m)))

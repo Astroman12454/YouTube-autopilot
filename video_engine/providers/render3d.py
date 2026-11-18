@@ -54,7 +54,7 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
         "camera": st.get("camera", "dolly_in"),
         "lighting": st.get("lighting", "lamp"),
         "figures": figures,
-        "label": scene.get("label"),
+        "label": None,  # sin rótulo superior (decisión de Luis, 18/11/2026); la divulgación va en la descripción
         "lower_third": scene.get("lower_third"),
         "props": st.get("props", []),
     }
