@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-18T22:58:17.657936+00:00",
+  "generated_at": "2026-11-18T22:59:48.835318+00:00",
   "method": "daily cumulative Buffer snapshots, no estimated missing data",
   "posts": [
     {
@@ -16,7 +16,7 @@
       "metrics": {},
       "metrics_missing": true,
       "metrics_updated_at": null,
-      "observed_at": "2026-11-18T22:58:17.300784+00:00",
+      "observed_at": "2026-11-18T22:59:48.437998+00:00",
       "last_metric_observed": null,
       "hashtags": [
         "#dbcooper",
@@ -32,7 +32,7 @@
       },
       "view_growth_since_first_snapshot": null,
       "age_hours": null,
-      "sample_count": 3
+      "sample_count": 4
     },
     {
       "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
@@ -45,20 +45,11 @@
       "status": "scheduled",
       "sent_at": null,
       "external_link": null,
-      "metrics": {
-        "reactions": 0.0,
-        "comments": 0.0,
-        "engagementRate": 0.0,
-        "views": 0.0,
-        "shares": 0.0,
-        "reach": 0.0,
-        "totalTimeWatched": 0.0,
-        "averageTimeWatched": 0.0
-      },
-      "metrics_missing": false,
-      "metrics_updated_at": "2026-11-18T22:34:47.411Z",
-      "observed_at": "2026-11-18T22:58:17.300784+00:00",
-      "last_metric_observed": "2026-11-18T22:56:06.485722+00:00",
+      "metrics": {},
+      "metrics_missing": true,
+      "metrics_updated_at": null,
+      "observed_at": "2026-11-18T22:59:48.437998+00:00",
+      "last_metric_observed": null,
       "hashtags": [
         "#dbcooper",
         "#unsolvedmystery",
@@ -72,7 +63,7 @@
       },
       "view_growth_since_first_snapshot": null,
       "age_hours": null,
-      "sample_count": 3
+      "sample_count": 4
     },
     {
       "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
@@ -85,16 +76,11 @@
       "status": "scheduled",
       "sent_at": null,
       "external_link": null,
-      "metrics": {
-        "reactions": 0.0,
-        "comments": 0.0,
-        "engagementRate": 0.0,
-        "views": 0.0
-      },
-      "metrics_missing": false,
-      "metrics_updated_at": "2026-11-18T22:34:44.906Z",
-      "observed_at": "2026-11-18T22:58:17.300784+00:00",
-      "last_metric_observed": "2026-11-18T22:56:06.485722+00:00",
+      "metrics": {},
+      "metrics_missing": true,
+      "metrics_updated_at": null,
+      "observed_at": "2026-11-18T22:59:48.437998+00:00",
+      "last_metric_observed": null,
       "hashtags": [
         "#dbcooper",
         "#truecrime",
@@ -107,7 +93,7 @@
       },
       "view_growth_since_first_snapshot": null,
       "age_hours": null,
-      "sample_count": 3
+      "sample_count": 4
     }
   ],
   "platforms": {
@@ -157,17 +143,17 @@
       },
       "tiktok": {
         "status": "scheduled",
-        "views": 0.0,
-        "likes": 0.0,
-        "comments": 0.0,
+        "views": null,
+        "likes": null,
+        "comments": null,
         "like_rate": null,
         "comment_rate": null
       },
       "youtube": {
         "status": "scheduled",
-        "views": 0.0,
-        "likes": 0.0,
-        "comments": 0.0,
+        "views": null,
+        "likes": null,
+        "comments": null,
         "like_rate": null,
         "comment_rate": null
       }
