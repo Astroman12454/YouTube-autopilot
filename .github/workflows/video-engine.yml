@@ -64,8 +64,11 @@ jobs:
 
       - name: Instalar FFmpeg y utilidades
         run: |
+          # Evita la reconstrucción lenta de man-db durante apt
+          echo "set man-db/auto-update false" | sudo debconf-communicate >/dev/null 2>&1 || true
+          sudo rm -f /var/lib/man-db/auto-update
           sudo apt-get update -q
-          sudo apt-get install -y -q ffmpeg espeak-ng fonts-dejavu-core
+          sudo apt-get install -y -q --no-install-recommends ffmpeg espeak-ng fonts-dejavu-core
 
       - name: Instalar dependencias
         run: pip install -r video_engine/requirements.txt
@@ -98,6 +101,10 @@ jobs:
           if [ "$PROVIDER" != "mock" ]; then ARGS="$ARGS --max-budget $MAX_BUDGET"; fi
           if [ "$VOICE_FALLBACK" = "true" ]; then ARGS="$ARGS --allow-voice-fallback"; fi
           python -m video_engine.generator $ARGS
+
+      - name: Mostrar manifest
+        if: always()
+        run: cat runs/*/output/manifest.json 2>/dev/null || echo "sin manifest"
 
       - name: Guardar resultado
         if: always()

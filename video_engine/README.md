@@ -8,11 +8,11 @@ Motor audiovisual de YouTube Autopilot: convierte un storyboard JSON en un Short
 | Validación del storyboard, planificador, presupuesto, reanudación | Probado localmente (pytest) |
 | Proveedor `mock` (clips sintéticos, 0 $) | Probado localmente |
 | Regenerar solo escenas fallidas | Probado con fallo simulado |
-| Montaje FFmpeg, ducking, loudnorm, subtítulos quemados | Probado localmente con `mock` |
-| Subtítulos con faster-whisper | Escrito; probado solo el reparto proporcional (sin acceso a la descarga del modelo en local) |
-| Gemini TTS | Escrito según el cookbook oficial; **no probado** |
-| Proveedor Veo 3.1 Lite | Escrito según el cookbook oficial; **no probado** (requiere facturación) |
-| Imágenes de referencia con Gemini | Escrito; **no probado**; modelo de imagen pendiente de confirmar en `config.yaml` |
+| Montaje FFmpeg, ducking, loudnorm, subtítulos quemados | Probado localmente y en GitHub Actions con `mock` |
+| Subtítulos con faster-whisper | Funciona en Actions; alineación con difflib añadida tras la 1.ª prueba |
+| Gemini TTS (`gemini-3.8-flash-tts`) | **Probado en GitHub Actions** con la clave actual (capa gratuita) |
+| Proveedor Veo 3.1 Lite | Escrito según el cookbook oficial; **no probado**. La clave actual NO lista modelos Veo → hace falta activar la facturación de pago en Google AI Studio |
+| Imágenes de referencia con Gemini | Escrito; **no probado**; modelo `gemini-3.1-flash-image` confirmado en la lista de la clave |
 | QA visual con Gemini sobre fotogramas | Pendiente |
 
 ## Uso

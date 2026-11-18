@@ -94,3 +94,15 @@ def test_mock_run_regenerates_only_failed_scene(tmp_path, monkeypatch):
     assert m["video"]["width"] == 1080 and m["video"]["height"] == 1920
     assert m["ready_for_publish"] is False  # mock nunca es publicable
     assert Path(m["video"]["path"]).exists()
+
+
+def test_align_handles_extra_recognized_words():
+    from video_engine.subtitles import align
+
+    script = "El aire no se siente húmedo".split()
+    rec = [(0.0, 0.2, "El"), (0.2, 0.4, "aire"), (0.4, 0.5, "eh"), (0.5, 0.6, "no"),
+           (0.6, 0.7, "se"), (0.7, 0.9, "siente"), (0.9, 1.2, "humedo")]
+    out = align(script, rec)
+    assert [w for _, _, w in out] == script
+    assert out[0][0] == 0.0 and out[2][0] == 0.5
+    assert all(out[i][0] <= out[i + 1][0] for i in range(len(out) - 1))

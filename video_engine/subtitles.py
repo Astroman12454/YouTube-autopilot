@@ -48,21 +48,50 @@ def _proportional(words: list[str], duration: float) -> list[tuple[float, float,
     return out
 
 
+def _norm(w: str) -> str:
+    return re.sub(r"[^\w]", "", w.lower())
+
+
+def align(script_words: list[str], recognized: list[tuple[float, float, str]]) -> list[tuple[float, float, str]]:
+    """Alinea palabras del guion con las reconocidas (difflib) e interpola las no emparejadas."""
+    import difflib
+
+    a = [_norm(w) for w in script_words]
+    b = [_norm(w[2]) for w in recognized]
+    times: list[tuple[float, float] | None] = [None] * len(a)
+    for block in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_matching_blocks():
+        for k in range(block.size):
+            r = recognized[block.b + k]
+            times[block.a + k] = (r[0], r[1])
+    total_end = recognized[-1][1] if recognized else 0.0
+    i = 0
+    while i < len(a):
+        if times[i] is not None:
+            i += 1
+            continue
+        j = i
+        while j < len(a) and times[j] is None:
+            j += 1
+        start = times[i - 1][1] if i > 0 else 0.0
+        end = times[j][0] if j < len(a) else total_end
+        step = max(end - start, 0.05 * (j - i)) / (j - i)
+        for k in range(i, j):
+            times[k] = (start + (k - i) * step, start + (k - i + 1) * step)
+        i = j
+    return [(t[0], t[1], w) for t, w in zip(times, script_words)]
+
+
 def word_timings(audio: Path, script: str, cfg: dict, log, use_whisper: bool = True) -> tuple[list, str]:
     words = _script_words(script)
     if use_whisper:
         try:
             recognized = _whisper_words(audio, cfg)
-            if recognized and abs(len(recognized) - len(words)) <= max(3, len(words) * 0.15):
-                # Mapear por posición relativa: tiempos de whisper, texto del guion.
-                n = len(recognized)
-                timed = []
-                for i, w in enumerate(words):
-                    j = min(int(i * n / len(words)), n - 1)
-                    k = min(int((i + 1) * n / len(words)) - 1, n - 1)
-                    timed.append((recognized[j][0], recognized[max(j, k)][1], w))
-                return timed, "whisper"
-            log.log("subtitles_whisper_mismatch", recognized=len(recognized), script=len(words))
+            if recognized:
+                timed = align(words, recognized)
+                matched = sum(1 for w in words if _norm(w) in {_norm(r[2]) for r in recognized})
+                log.log("subtitles_aligned", recognized=len(recognized), script=len(words), matched=matched)
+                if matched >= len(words) * 0.6:
+                    return timed, "whisper"
         except Exception as err:  # noqa: BLE001
             log.log("subtitles_whisper_error", error=str(err)[:300])
     return _proportional(words, audio_duration(audio)), "proportional"
