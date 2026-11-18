@@ -1,0 +1,27 @@
+{
+  "case_id": "example-case-1990",
+  "language": "en",
+  "title": "Short hook-style title",
+  "case": {
+    "jurisdiction": "City, State, Country",
+    "event_date": "1990-03-18",
+    "judicial_status": "unsolved",
+    "judicial_status_source_ids": ["src_official"],
+    "judicial_status_checked_at": "2026-11-19"
+  },
+  "sources": [
+    {"source_id": "src_official", "title": "Official case page", "url": "https://example.org", "publisher": "FBI", "type": "primary", "independence_group": "fbi"}
+  ],
+  "claims": [
+    {"claim_id": "c1", "text": "Exact factual claim.", "source_ids": ["src_official"], "impact": "high"}
+  ],
+  "cast": [
+    {"cast_id": "investigator", "role": "Investigator", "representation": "generic_figure", "traits": {"hat": "fedora"}}
+  ],
+  "sentences": [
+    {"text": "Hook sentence that makes people stay.", "claim_ids": ["c1"], "visual_hint": "1990 museum gallery at night, empty frames"},
+    {"text": "Second sentence.", "claim_ids": [], "visual_hint": "security desk with monitors"}
+  ],
+  "tone": "heist",
+  "notes_for_claude": "Optional: anything about tone, what to emphasise, what to avoid."
+}
