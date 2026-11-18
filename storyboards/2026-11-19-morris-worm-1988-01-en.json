@@ -1,0 +1,709 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-19-morris-worm-1988-01-en",
+  "language": "en-US",
+  "target_duration_s": 43,
+  "aspect_ratio": "9:16",
+  "case": {
+    "jurisdiction": "Ithaca, New York, United States",
+    "event_date": "1988-11-02",
+    "judicial_status": "convicted_final",
+    "judicial_status_source_ids": [
+      "fbi_main"
+    ],
+    "judicial_status_checked_at": "2026-11-19",
+    "case_id": "morris-worm-1988",
+    "title": "The Worm That Nearly Paralyzed the Early Internet"
+  },
+  "persons": [
+    {
+      "person_id": "p_morris",
+      "role": "convicted",
+      "named_in_video": true,
+      "is_minor": false,
+      "conviction_source_ids": [
+        "fbi_main"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "fbi_main",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation",
+      "title": "FBI case history: The Worm That Nearly Paralyzed the Early Internet",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/morris-worm",
+      "accessed_at": "2026-11-19",
+      "independence_group": "fbi-case"
+    },
+    {
+      "source_id": "fbi_context",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation",
+      "title": "FBI additional historical context",
+      "url": "https://www.fbi.gov/investigate/cyber/major-cases",
+      "accessed_at": "2026-11-19",
+      "independence_group": "fbi-context"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "In 1988, one computer worm disrupted the growing internet.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_main"
+      ]
+    },
+    {
+      "claim_id": "c02",
+      "text": "It targeted Unix machines using multiple weaknesses to spread rapidly.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_main"
+      ]
+    },
+    {
+      "claim_id": "c03",
+      "text": "The program exploited vulnerabilities in electronic mail and finger services.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_main"
+      ]
+    },
+    {
+      "claim_id": "c04",
+      "text": "Repeated copies overwhelmed systems, even without destroying their files.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_main"
+      ]
+    },
+    {
+      "claim_id": "c05",
+      "text": "University and military operations slowed as electronic messages were delayed.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_main"
+      ]
+    },
+    {
+      "claim_id": "c06",
+      "text": "Some organizations disconnected computers while specialists rushed to repair networks.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_main"
+      ]
+    },
+    {
+      "claim_id": "c07",
+      "text": "Robert Morris was identified as the graduate student who released it.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_main"
+      ]
+    },
+    {
+      "claim_id": "c08",
+      "text": "The FBI investigated, interviewing associates and examining computer files.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_main"
+      ]
+    },
+    {
+      "claim_id": "c09",
+      "text": "A jury convicted Morris in 1990 under federal computer-crime law.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_main"
+      ]
+    },
+    {
+      "claim_id": "c10",
+      "text": "The incident became an early warning about large-scale cyber vulnerabilities.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_main"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "morris",
+      "person_id": "p_morris",
+      "representation": "generic_figure",
+      "visual_description": "Generic young student, no likeness",
+      "traits": {
+        "build": "slim"
+      }
+    },
+    {
+      "cast_id": "tech_a",
+      "representation": "generic_figure",
+      "visual_description": "Generic 1988 systems specialist",
+      "traits": {
+        "glasses": true
+      }
+    },
+    {
+      "cast_id": "tech_b",
+      "representation": "generic_figure",
+      "visual_description": "Generic 1988 systems specialist",
+      "traits": {
+        "presentation": "female"
+      }
+    },
+    {
+      "cast_id": "agent",
+      "representation": "generic_figure",
+      "visual_description": "Generic FBI agent",
+      "traits": {}
+    }
+  ],
+  "style": {
+    "look": "2D illustrated investigative documentary, hand-inked paper grain",
+    "render_style": "illustrated_2d",
+    "music": "conspiracy",
+    "violence_level": "none",
+    "global_negative": "photorealism, gore, recognizable faces, logos, watermarks, readable fake documents"
+  },
+  "narration": {
+    "full_text": "In 1988, one computer worm disrupted the growing internet. It targeted Unix machines using multiple weaknesses to spread rapidly. The program exploited vulnerabilities in electronic mail and finger services. Repeated copies overwhelmed systems, even without destroying their files. University and military operations slowed as electronic messages were delayed. Some organizations disconnected computers while specialists rushed to repair networks. Robert Morris was identified as the graduate student who released it. The FBI investigated, interviewing associates and examining computer files. A jury convicted Morris in 1990 under federal computer-crime law. The incident became an early warning about large-scale cyber vulnerabilities.",
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "In 1988, one computer worm disrupted the growing internet.",
+        "claim_ids": [
+          "c01"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "It targeted Unix machines using multiple weaknesses to spread rapidly.",
+        "claim_ids": [
+          "c02"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "The program exploited vulnerabilities in electronic mail and finger services.",
+        "claim_ids": [
+          "c03"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "Repeated copies overwhelmed systems, even without destroying their files.",
+        "claim_ids": [
+          "c04"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "University and military operations slowed as electronic messages were delayed.",
+        "claim_ids": [
+          "c05"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "Some organizations disconnected computers while specialists rushed to repair networks.",
+        "claim_ids": [
+          "c06"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "Robert Morris was identified as the graduate student who released it.",
+        "claim_ids": [
+          "c07"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "The FBI investigated, interviewing associates and examining computer files.",
+        "claim_ids": [
+          "c08"
+        ]
+      },
+      {
+        "scene_id": "s09",
+        "text": "A jury convicted Morris in 1990 under federal computer-crime law.",
+        "claim_ids": [
+          "c09"
+        ]
+      },
+      {
+        "scene_id": "s10",
+        "text": "The incident became an early warning about large-scale cyber vulnerabilities.",
+        "claim_ids": [
+          "c10"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1988 university computer lab at night: rows of green monochrome terminals, beige computers, a network diagram pinned on the wall.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c01"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": "November 1988",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "newsroom",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "newsroom",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1988 Unix terminal on a desk glowing green, abstract diagram of connected computers on a wall chart.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c02"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "close_up"
+      },
+      "environment": {
+        "location": "newsroom",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "newsroom",
+        "camera": "close_up",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "tech_a",
+            "start": [
+              0.3,
+              0.2
+            ],
+            "pose": "sit"
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Animated diagram; period terminal, email system and finger service labels",
+      "evidence_basis": {
+        "claim_ids": [
+          "c03"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "board": {
+        "title": "HOW IT SPREAD",
+        "items": [
+          {
+            "type": "note",
+            "text": "Unix machines"
+          },
+          {
+            "type": "document",
+            "text": "Electronic mail"
+          },
+          {
+            "type": "document",
+            "text": "Finger service"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1988 campus server room: stacked computers and terminals, rising load gauges, blinking lights, no fire or damage.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c04"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_right"
+      },
+      "environment": {
+        "location": "security_desk_night",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "security_desk_night",
+        "camera": "pan_right",
+        "lighting": "lamp",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1988 government and university offices: desks with computers showing stalled message queues, phones ringing, paper printouts.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c05"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "wide"
+      },
+      "environment": {
+        "location": "newsroom",
+        "lighting": "daylight"
+      },
+      "staging": {
+        "setting": "newsroom",
+        "camera": "wide",
+        "lighting": "daylight",
+        "figures": [
+          {
+            "cast_id": "tech_b",
+            "start": [
+              -0.8,
+              0.2
+            ],
+            "pose": "phone"
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1988 computer lab: an unplugged network cable on the floor, a handwritten incident checklist taped to a terminal, two specialists working.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c06"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "newsroom",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "newsroom",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "tech_a",
+            "start": [
+              -0.6,
+              0.2
+            ]
+          },
+          {
+            "cast_id": "tech_b",
+            "start": [
+              0.7,
+              0.1
+            ],
+            "pose": "point"
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1988 student computing room at night: a single terminal glowing, a seated young student seen from the side, papers and floppy disks.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c07"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "close_up"
+      },
+      "environment": {
+        "location": "house_interior",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "house_interior",
+        "camera": "close_up",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "morris",
+            "start": [
+              0.1,
+              0.2
+            ],
+            "pose": "sit"
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1989 investigative office: floppy disks in evidence bags, printed source code, a computer, file boxes, an agent reviewing files.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c08"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_left"
+      },
+      "environment": {
+        "location": "investigation_office_1980",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "investigation_office_1980",
+        "camera": "pan_left",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "agent",
+            "start": [
+              0.8,
+              0.2
+            ]
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s09",
+      "order": 9,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1990 courtroom desk; court decision document and calendar",
+      "evidence_basis": {
+        "claim_ids": [
+          "c09"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "board": {
+        "title": "1990 VERDICT",
+        "lines": [
+          "Jury: guilty",
+          "Year: 1990",
+          "Law: federal computer-crime law"
+        ]
+      }
+    },
+    {
+      "scene_id": "s10",
+      "order": 10,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "map",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Period computer network map fading into modern cyber-security schematic",
+      "evidence_basis": {
+        "claim_ids": [
+          "c10"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "board": {
+        "title": "AN EARLY WARNING",
+        "points": [
+          {
+            "label": "Universities",
+            "x": 0.25,
+            "y": 0.3
+          },
+          {
+            "label": "Military sites",
+            "x": 0.7,
+            "y": 0.45
+          },
+          {
+            "label": "Research labs",
+            "x": 0.35,
+            "y": 0.75
+          }
+        ],
+        "route": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.5,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": true,
+    "reconstruction_note": "Illustrated dramatization of documented events, not documentary footage; locations, props, and people may be symbolic."
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "claude",
+    "script_by": "chatgpt",
+    "library_case": "morris-worm-1988",
+    "editorial_review": "library script verified by ChatGPT; storyboard by Claude"
+  },
+  "timing": "audio_led"
+}

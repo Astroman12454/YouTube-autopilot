@@ -1,0 +1,218 @@
+{
+  "episode_id": "2026-11-19-morris-worm-1988-01-en",
+  "music": "conspiracy",
+  "persons": [
+    {
+      "person_id": "p_morris",
+      "role": "convicted",
+      "named_in_video": true,
+      "is_minor": false,
+      "conviction_source_ids": [
+        "fbi_main"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "morris",
+      "person_id": "p_morris",
+      "representation": "generic_figure",
+      "visual_description": "Generic young student, no likeness",
+      "traits": {
+        "build": "slim"
+      }
+    },
+    {
+      "cast_id": "tech_a",
+      "representation": "generic_figure",
+      "visual_description": "Generic 1988 systems specialist",
+      "traits": {
+        "glasses": true
+      }
+    },
+    {
+      "cast_id": "tech_b",
+      "representation": "generic_figure",
+      "visual_description": "Generic 1988 systems specialist",
+      "traits": {
+        "presentation": "female"
+      }
+    },
+    {
+      "cast_id": "agent",
+      "representation": "generic_figure",
+      "visual_description": "Generic FBI agent",
+      "traits": {}
+    }
+  ],
+  "shots": {
+    "s01": {
+      "setting": "newsroom",
+      "lighting": "lamp",
+      "camera": "dolly_in",
+      "lower_third": "November 1988",
+      "visual_prompt": "1988 university computer lab at night: rows of green monochrome terminals, beige computers, a network diagram pinned on the wall."
+    },
+    "s02": {
+      "setting": "newsroom",
+      "lighting": "lamp",
+      "camera": "close_up",
+      "figures": [
+        {
+          "cast_id": "tech_a",
+          "start": [
+            0.3,
+            0.2
+          ],
+          "pose": "sit"
+        }
+      ],
+      "visual_prompt": "1988 Unix terminal on a desk glowing green, abstract diagram of connected computers on a wall chart."
+    },
+    "s03": {
+      "shot_type": "evidence_board",
+      "board": {
+        "title": "HOW IT SPREAD",
+        "items": [
+          {
+            "type": "note",
+            "text": "Unix machines"
+          },
+          {
+            "type": "document",
+            "text": "Electronic mail"
+          },
+          {
+            "type": "document",
+            "text": "Finger service"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "s04": {
+      "setting": "security_desk_night",
+      "lighting": "lamp",
+      "camera": "pan_right",
+      "visual_prompt": "1988 campus server room: stacked computers and terminals, rising load gauges, blinking lights, no fire or damage."
+    },
+    "s05": {
+      "setting": "newsroom",
+      "lighting": "daylight",
+      "camera": "wide",
+      "figures": [
+        {
+          "cast_id": "tech_b",
+          "start": [
+            -0.8,
+            0.2
+          ],
+          "pose": "phone"
+        }
+      ],
+      "visual_prompt": "1988 government and university offices: desks with computers showing stalled message queues, phones ringing, paper printouts."
+    },
+    "s06": {
+      "setting": "newsroom",
+      "lighting": "lamp",
+      "camera": "dolly_in",
+      "figures": [
+        {
+          "cast_id": "tech_a",
+          "start": [
+            -0.6,
+            0.2
+          ]
+        },
+        {
+          "cast_id": "tech_b",
+          "start": [
+            0.7,
+            0.1
+          ],
+          "pose": "point"
+        }
+      ],
+      "visual_prompt": "1988 computer lab: an unplugged network cable on the floor, a handwritten incident checklist taped to a terminal, two specialists working."
+    },
+    "s07": {
+      "setting": "house_interior",
+      "lighting": "lamp",
+      "camera": "close_up",
+      "figures": [
+        {
+          "cast_id": "morris",
+          "start": [
+            0.1,
+            0.2
+          ],
+          "pose": "sit"
+        }
+      ],
+      "visual_prompt": "1988 student computing room at night: a single terminal glowing, a seated young student seen from the side, papers and floppy disks."
+    },
+    "s08": {
+      "setting": "investigation_office_1980",
+      "lighting": "lamp",
+      "camera": "pan_left",
+      "figures": [
+        {
+          "cast_id": "agent",
+          "start": [
+            0.8,
+            0.2
+          ]
+        }
+      ],
+      "visual_prompt": "1989 investigative office: floppy disks in evidence bags, printed source code, a computer, file boxes, an agent reviewing files."
+    },
+    "s09": {
+      "shot_type": "document",
+      "board": {
+        "title": "1990 VERDICT",
+        "lines": [
+          "Jury: guilty",
+          "Year: 1990",
+          "Law: federal computer-crime law"
+        ]
+      }
+    },
+    "s10": {
+      "shot_type": "map",
+      "board": {
+        "title": "AN EARLY WARNING",
+        "points": [
+          {
+            "label": "Universities",
+            "x": 0.25,
+            "y": 0.3
+          },
+          {
+            "label": "Military sites",
+            "x": 0.7,
+            "y": 0.45
+          },
+          {
+            "label": "Research labs",
+            "x": 0.35,
+            "y": 0.75
+          }
+        ],
+        "route": [
+          0,
+          1,
+          2
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "episode_id": "2026-11-19-brinks-robbery-1950-01-en",
+  "music": "heist",
+  "persons": [
+    {
+      "person_id": "p_robbers",
+      "role": "convicted",
+      "named_in_video": false,
+      "is_minor": false,
+      "conviction_source_ids": [
+        "fbi_main"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "robber_1",
+      "person_id": "p_robbers",
+      "representation": "silhouette",
+      "visual_description": "Masked silhouette"
+    },
+    {
+      "cast_id": "robber_2",
+      "person_id": "p_robbers",
+      "representation": "silhouette",
+      "visual_description": "Masked silhouette"
+    },
+    {
+      "cast_id": "robber_3",
+      "person_id": "p_robbers",
+      "representation": "silhouette",
+      "visual_description": "Masked silhouette"
+    },
+    {
+      "cast_id": "agent",
+      "representation": "generic_figure",
+      "visual_description": "Generic 1950s FBI agent",
+      "traits": {
+        "hat": "fedora"
+      }
+    },
+    {
+      "cast_id": "informant",
+      "representation": "silhouette",
+      "visual_description": "Anonymous silhouette"
+    }
+  ],
+  "shots": {
+    "s01": {
+      "setting": "street_night",
+      "lighting": "moonlight",
+      "camera": "wide",
+      "lower_third": "Boston · 1950",
+      "visual_prompt": "1950 Boston at dusk: brick security company depot, a vintage armored truck parked outside, wet cobblestones, a streetlamp."
+    },
+    "s02": {
+      "shot_type": "calendar",
+      "board": {
+        "title": "BOSTON",
+        "date": {
+          "month": "JAN",
+          "day": "17",
+          "year": "1950"
+        }
+      }
+    },
+    "s03": {
+      "setting": "interior_night",
+      "lighting": "lamp",
+      "camera": "dolly_in",
+      "figures": [
+        {
+          "cast_id": "robber_1",
+          "start": [
+            -1.0,
+            0.2
+          ],
+          "path": [
+            [
+              -1.0,
+              0.2
+            ],
+            [
+              -0.4,
+              0.3
+            ]
+          ]
+        },
+        {
+          "cast_id": "robber_2",
+          "start": [
+            0.4,
+            0.0
+          ]
+        },
+        {
+          "cast_id": "robber_3",
+          "start": [
+            1.1,
+            0.2
+          ]
+        }
+      ],
+      "visual_prompt": "1950 vault corridor: heavy round vault door, metal shelving, a counting table, three masked silhouettes entering. No violence shown."
+    },
+    "s04": {
+      "setting": "interior_night",
+      "lighting": "lamp",
+      "camera": "close_up",
+      "figures": [
+        {
+          "cast_id": "robber_2",
+          "start": [
+            0.2,
+            0.2
+          ]
+        }
+      ],
+      "visual_prompt": "1950 money room: bulging canvas sacks, bundled period banknotes on a counting table, a safe, a hanging bulb."
+    },
+    "s05": {
+      "setting": "investigation_office_1980",
+      "lighting": "lamp",
+      "camera": "pan_right",
+      "visual_prompt": "1950 records desk: generic checks and bundles of bonds, ledgers, a typewriter, no readable documents."
+    },
+    "s06": {
+      "shot_type": "evidence_board",
+      "board": {
+        "title": "LEFT AT THE SCENE",
+        "items": [
+          {
+            "type": "note",
+            "text": "Tape"
+          },
+          {
+            "type": "note",
+            "text": "Rope"
+          },
+          {
+            "type": "photo_placeholder",
+            "text": "A forgotten cap"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    "s07": {
+      "setting": "street_night",
+      "lighting": "moonlight",
+      "camera": "pan_left",
+      "visual_prompt": "Foggy 1950 Boston street at night: a dark truck disappearing at the end of the road, wet cobblestones, closed shops."
+    },
+    "s08": {
+      "setting": "investigation_office_1980",
+      "lighting": "lamp",
+      "camera": "dolly_in",
+      "figures": [
+        {
+          "cast_id": "agent",
+          "start": [
+            0.8,
+            0.2
+          ],
+          "pose": "point"
+        }
+      ],
+      "visual_prompt": "1950s FBI office: pinned evidence board, lists of bill serial numbers, filing cabinets, a desk lamp, an agent pointing at the board."
+    },
+    "s09": {
+      "setting": "police_station",
+      "lighting": "lamp",
+      "camera": "close_up",
+      "figures": [
+        {
+          "cast_id": "informant",
+          "start": [
+            -0.6,
+            0.2
+          ],
+          "pose": "sit"
+        },
+        {
+          "cast_id": "agent",
+          "start": [
+            0.8,
+            0.1
+          ]
+        }
+      ],
+      "visual_prompt": "1950s interview room: plain table, case files, an anonymous seated silhouette and a standing agent, single overhead lamp."
+    },
+    "s10": {
+      "shot_type": "document",
+      "board": {
+        "title": "JANUARY 1956",
+        "lines": [
+          "Federal complaints filed",
+          "Arrests made",
+          "Indictments followed"
+        ]
+      }
+    }
+  }
+}
