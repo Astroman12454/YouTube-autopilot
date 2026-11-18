@@ -104,6 +104,14 @@
         },
         "global_negative": {
           "type": "string"
+        },
+        "render_style": {
+          "type": "string",
+          "enum": [
+            "stylized_3d",
+            "illustrated_2d"
+          ],
+          "default": "stylized_3d"
         }
       }
     },

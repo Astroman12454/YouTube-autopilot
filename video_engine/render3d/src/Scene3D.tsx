@@ -31,6 +31,7 @@ export type Figure = {
   walk_to?: [number, number];
   height?: number;         // 0.9–1.1
   traits?: Traits;
+  silhouette?: boolean;    // testigos/no condenados: figura negra sin rasgos
 };
 
 const SKIN_TONES: Record<NonNullable<Traits["skin"]>, string> = {

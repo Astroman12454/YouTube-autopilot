@@ -39,11 +39,12 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
         else:
             # figuras genéricas: solo vestuario de época no identificativo
             traits = {k: v for k, v in (c.get("traits") or {}).items() if k in ("hat", "build")}
-        if rep == "silhouette":
+        silhouette = rep == "silhouette"
+        if silhouette:
             traits = {"skin": "dark", "hair_style": "bald"}
         start = f.get("start", [0, 0])
         fig = {"id": f.get("cast_id", "x"), "x": start[0], "z": start[1],
-               "color": c.get("clothing_color", "#3b4250"), "traits": traits}
+               "color": c.get("clothing_color", "#3b4250"), "traits": traits, "silhouette": silhouette}
         if f.get("path"):
             fig["walk_to"] = f["path"][-1]
         figures.append(fig)
@@ -57,7 +58,8 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
         "lower_third": scene.get("lower_third"),
         "props": st.get("props", []),
     }
-    return "Scene3D", props
+    comp = "Scene2D" if job.extra.get("render_style") == "illustrated_2d" else "Scene3D"
+    return comp, props
 
 
 class Render3DProvider(VideoProvider):
@@ -88,7 +90,7 @@ class Render3DProvider(VideoProvider):
         out = self.workdir / f"{operation}.mp4"
         cmd = ["npx", "remotion", "render", "src/index.ts", comp, str(out), f"--props={props_path}",
                "--log=error", "--concurrency=2"]
-        if comp == "Scene3D":
+        if comp == "Scene3D":  # solo el 3D necesita WebGL
             cmd.append("--gl=swangle")
         browser = os.environ.get("REMOTION_BROWSER_EXECUTABLE")
         if browser:

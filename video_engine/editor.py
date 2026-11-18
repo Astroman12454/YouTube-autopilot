@@ -64,7 +64,7 @@ def bed_filter(vdur: float, idx: int) -> str:
 
 
 def final_mix(video: Path, narration: Path, subs_ass: Path | None, dest: Path, narration_offset: float,
-              ambient_volume: float, lufs: float, burn_subs: bool, bed: bool = True) -> Path:
+              ambient_volume: float, lufs: float, burn_subs: bool, bed: bool = True, sfx: Path | None = None) -> Path:
     """Ambiente de los clips (+ fondo sintetizado) + narración tratada con ducking, normalizado a `lufs`."""
     delay_ms = int(narration_offset * 1000)
     vdur = media_duration(video)
@@ -80,10 +80,15 @@ def final_mix(video: Path, narration: Path, subs_ass: Path | None, dest: Path, n
         f"[nar]asplit=2[nar1][nar2];"
         f"{amb_src}volume={ambient_volume}[amb];"
         f"[amb][nar1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[ducked];"
-        f"[ducked][nar2]amix=inputs=2:duration=first:normalize=0,loudnorm=I={lufs}:TP=-1.5:LRA=11[aout]"
+        + (f"[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.6,apad=whole_dur={vdur:.3f},atrim=0:{vdur:.3f}[fx];"
+           f"[ducked][nar2][fx]amix=inputs=3:duration=first:normalize=0," if sfx else
+           f"[ducked][nar2]amix=inputs=2:duration=first:normalize=0,")
+        + f"loudnorm=I={lufs}:TP=-1.5:LRA=11[aout]"
     )
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(narration),
-           "-filter_complex", afilter, "-map", "0:v", "-map", "[aout]"]
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-i", str(narration)]
+    if sfx:
+        cmd += ["-i", str(sfx)]
+    cmd += ["-filter_complex", afilter, "-map", "0:v", "-map", "[aout]"]
     if burn_subs and subs_ass:
         path = str(subs_ass.resolve()).replace("\\", "/").replace(":", "\\:")
         cmd += ["-vf", f"ass='{path}'", "-c:v", "libx264", "-preset", "medium", "-crf", "19"]

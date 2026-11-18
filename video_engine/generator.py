@@ -97,7 +97,8 @@ def generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log, max_a
         job = VideoJob(scene_id=sp.scene_id, prompt=build_prompt(sb, scene), duration_s=sp.duration_s,
                        resolution=plan.resolution, negative_prompt=negative_prompt(sb),
                        first_frame=first, last_frame=last, attempt=attempt,
-                       extra={"scene": scene, "cast": sb.get("cast", [])})
+                       extra={"scene": scene, "cast": sb.get("cast", []),
+                              "render_style": sb.get("style", {}).get("render_style", "stylized_3d")})
         try:
             op = provider.submit(job)
         except PolicyRejected as err:
@@ -318,8 +319,17 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
             manifest["voice"]["extra_speech"] = extra
             manifest["warnings"].append(f"la voz dice texto que no está en el guion: {extra}")
 
+    sfx_track = None
+    try:
+        from .sfx import build_sfx_track
+        scenes_by_id = {s["scene_id"]: s for s in sb["scenes"]}
+        timeline = [(scenes_by_id[sp.scene_id], scene_starts[sp.scene_id], sp.timeline_s) for sp in passed]
+        sfx_track = build_sfx_track(timeline, total_s, run_dir / "work" / "sfx.wav")
+        manifest["sfx"] = True
+    except Exception as err:  # noqa: BLE001 — los efectos nunca deben tumbar el render
+        log.log("sfx_error", error=str(err)[:300])
     final = final_mix(video, narration, subs, out_dir / "final.mp4", 0.0,
-                      AMBIENT_VOLUME, o["loudness_lufs"], burn_subs=subs is not None)
+                      AMBIENT_VOLUME, o["loudness_lufs"], burn_subs=subs is not None, sfx=sfx_track)
     qa = check_final(final, cfg)
     manifest["video"] = {"path": str(final), "width": qa["width"], "height": qa["height"],
                          "duration_s": qa["duration_s"], "fps": o["fps"]}
