@@ -238,6 +238,11 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         log.log("storyboard_invalid", errors=err.errors)
         return finish("invalid")
 
+    # director visual: el sistema compone cada lugar a partir del guion (1 llamada de texto, cupo gratuito)
+    if cfg.get("visual_director", {}).get("enabled", True) and (provider_name or sb.get("provider_preferences", {}).get("video", ["mock"])[0]) != "mock":
+        from .scene_director import direct
+        sb, dnotes = direct(sb, log)
+        manifest["visual_director"] = dnotes
     # revisión visual previa: corrige lo que el motor no sabe dibujar antes de gastar cupo
     from .scene_catalog import preflight
     sb, vnotes, vwarns = preflight(sb)

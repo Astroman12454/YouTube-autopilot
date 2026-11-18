@@ -17,7 +17,7 @@ SETTINGS = {
     "aircraft_cabin_1971", "runway_dusk", "sky_night", "ticket_counter_1971", "pharmacy_1982",
     "nursery_exterior_1932", "gas_station_1934", "riverbank_1980", "investigation_office_1980",
     "courtroom", "car_night", "house_interior", "prison_corridor", "newsroom", "police_station",
-    "museum_gallery_night", "security_desk_night",
+    "museum_gallery_night", "security_desk_night", "generated",
 }
 INSERT_PROPS = {"folded_suit", "telephone", "medicine_bottle", "sealed_bottle", "cash_stack", "blank_note",
                 "parachutes", "newspaper", "handcuffs", "gavel", "fingerprint_card"}
@@ -93,13 +93,16 @@ def preflight(sb: dict) -> tuple[dict, list[str], list[str]]:
                     warns.append(f"{sid}: plano sin contenido visual (tarjeta vacía)")
             continue
         st = sc.setdefault("staging", {})
+        if st.get("setting") == "generated" and not st.get("spec"):
+            st["setting"] = st.get("base_setting") or NEUTRAL
+            notes.append(f"{sid}: escena generada sin descripción → escenario base")
         asked = st.get("setting", NEUTRAL)
         got = nearest_setting(asked)
         if got != asked:
             notes.append(f"{sid}: escenario '{asked}' no existe → '{got}'")
             st["setting"] = got
         props = st.get("props") or []
-        allowed = INSERT_PROPS if got == "insert" else SETTING_PROPS
+        allowed = INSERT_PROPS if got == "insert" else (INSERT_PROPS | SETTING_PROPS if got == "generated" else SETTING_PROPS)
         bad = [p for p in props if p not in allowed]
         if bad:
             notes.append(f"{sid}: props no disponibles en '{got}' quitados: {', '.join(bad)}")

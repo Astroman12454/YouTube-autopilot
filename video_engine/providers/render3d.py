@@ -38,7 +38,7 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
             traits = c.get("traits", {})
         else:
             # figuras genéricas: solo vestuario de época no identificativo
-            traits = {k: v for k, v in (c.get("traits") or {}).items() if k in ("hat", "build")}
+            traits = {k: v for k, v in (c.get("traits") or {}).items() if k in ("hat", "build", "presentation")}
         silhouette = rep == "silhouette"
         if silhouette:
             traits = {"skin": "dark", "hair_style": "bald"}
@@ -47,6 +47,8 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
                "color": c.get("clothing_color", "#3b4250"), "traits": traits, "silhouette": silhouette}
         if f.get("path"):
             fig["walk_to"] = f["path"][-1]
+        if f.get("pose"):
+            fig["pose"] = f["pose"]
         figures.append(fig)
     props = {
         "duration_s": job.duration_s,
@@ -58,6 +60,7 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
         "lower_third": scene.get("lower_third"),
         "props": st.get("props", []),
         "hook": bool(scene.get("_hook")),
+        "spec": st.get("spec"),
     }
     comp = "Scene2D" if job.extra.get("render_style") == "illustrated_2d" else "Scene3D"
     return comp, props

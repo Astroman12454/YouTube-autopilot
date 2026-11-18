@@ -1,0 +1,333 @@
+/**
+ * Compositor de escenas generadas: el sistema (director visual con IA) describe cada escena en un JSON
+ * (tipo de lugar, paredes, suelo, fondo, luz y una lista de piezas colocadas) y este componente la dibuja
+ * con el mismo estilo de ilustración (tinta, paleta apagada, sombreado plano).
+ * No hay habitaciones prefabricadas: cada lugar se compone a partir de piezas paramétricas.
+ */
+import React from "react";
+
+export type GenItem = {
+  type: string;
+  x: number;                                   // 0–1 de izquierda a derecha
+  layer: "wall" | "back" | "mid" | "front";    // pared, al fondo, en medio (detrás de personajes), primer plano
+  y?: number;                                  // solo pared: 0 (arriba) – 1 (abajo)
+  scale?: number;                              // 0.5–1.8
+  color?: string;
+  flip?: boolean;
+};
+export type GenSpec = {
+  kind: "interior" | "exterior";
+  time: "day" | "dusk" | "night";
+  weather?: "clear" | "rain" | "snow" | "fog";
+  wall?: { style: string; color: string };
+  floor?: { style: string; color: string };
+  backdrop?: "city" | "suburb" | "forest" | "hills" | "water" | "desert" | "none";
+  light?: { type: string; x: number; color?: string };
+  items: GenItem[];
+};
+
+const W = 1080;
+const H = 1920;
+export const GEN_GROUND = 1390;
+const INK = "#1d1a17";
+const SW = 6;
+
+function shade(hex: string, k: number) {
+  const h = /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : "#777777";
+  const n = parseInt(h.slice(1), 16);
+  const c = (v: number) => Math.max(0, Math.min(255, Math.round(v * k)));
+  return `rgb(${c((n >> 16) & 255)},${c((n >> 8) & 255)},${c(n & 255)})`;
+}
+const rnd = (i: number) => ((Math.sin(i * 127.1) * 43758.5453) % 1 + 1) % 1;
+
+/* ------------------------------------------------------------- piezas de suelo */
+// Todas dibujan con la base en (0,0) y crecen hacia arriba (y negativa).
+const FLOOR: Record<string, (c: string, t: number) => React.ReactNode> = {
+  table: (c) => <g><rect x={-170} y={-150} width={340} height={26} fill={c} stroke={INK} strokeWidth={SW} />
+    <rect x={-150} y={-124} width={20} height={124} fill={shade(c, 0.7)} /><rect x={130} y={-124} width={20} height={124} fill={shade(c, 0.7)} /></g>,
+  desk: (c) => <g><rect x={-200} y={-160} width={400} height={30} fill={c} stroke={INK} strokeWidth={SW} />
+    <rect x={-190} y={-130} width={130} height={130} fill={shade(c, 0.75)} stroke={INK} strokeWidth={SW} />
+    {[0, 1, 2].map((i) => <rect key={i} x={-170} y={-118 + i * 40} width={90} height={28} fill={shade(c, 0.85)} stroke={INK} strokeWidth={3} />)}
+    <rect x={170} y={-130} width={20} height={130} fill={shade(c, 0.7)} /></g>,
+  counter: (c) => <g><rect x={-300} y={-200} width={600} height={200} fill={shade(c, 0.8)} stroke={INK} strokeWidth={SW} />
+    <rect x={-320} y={-224} width={640} height={30} fill={c} stroke={INK} strokeWidth={SW} /></g>,
+  chair: (c) => <g stroke={INK} strokeWidth={SW} fill={c}><rect x={-60} y={-120} width={120} height={20} /><rect x={-60} y={-260} width={20} height={160} />
+    <rect x={-56} y={-100} width={14} height={100} /><rect x={42} y={-100} width={14} height={100} /></g>,
+  armchair: (c) => <g stroke={INK} strokeWidth={SW}><rect x={-120} y={-230} width={240} height={150} rx={30} fill={c} />
+    <rect x={-140} y={-130} width={280} height={110} rx={24} fill={shade(c, 1.12)} /><rect x={-120} y={-20} width={20} height={20} fill={INK} /><rect x={100} y={-20} width={20} height={20} fill={INK} /></g>,
+  sofa: (c) => <g stroke={INK} strokeWidth={SW}><rect x={-260} y={-240} width={520} height={160} rx={30} fill={c} />
+    <rect x={-290} y={-130} width={580} height={110} rx={30} fill={shade(c, 1.12)} /><rect x={-250} y={-20} width={20} height={20} fill={INK} /><rect x={230} y={-20} width={20} height={20} fill={INK} /></g>,
+  bed: (c) => <g stroke={INK} strokeWidth={SW}><rect x={-300} y={-260} width={40} height={260} fill={shade(c, 0.7)} />
+    <rect x={-290} y={-120} width={580} height={90} fill="#ece6da" /><rect x={-280} y={-150} width={130} height={50} rx={18} fill="#f6f2ea" />
+    <rect x={-140} y={-140} width={430} height={70} rx={10} fill={c} /><rect x={-290} y={-30} width={580} height={30} fill={shade(c, 0.6)} /></g>,
+  bookshelf: (c) => <g><rect x={-130} y={-520} width={260} height={520} fill={shade(c, 0.8)} stroke={INK} strokeWidth={SW} />
+    {[0, 1, 2, 3].map((r) => <g key={r}><rect x={-120} y={-500 + r * 125} width={240} height={12} fill={shade(c, 0.6)} />
+      {Array.from({ length: 7 }).map((_, i) => <rect key={i} x={-112 + i * 33} y={-488 + r * 125 + (i % 3) * 8} width={26} height={100 - (i % 3) * 8}
+        fill={["#7d2f2a", "#2f4a6b", "#5d6b57", "#b38f4a", "#4a3a5a"][(i + r) % 5]} stroke={INK} strokeWidth={2} />)}</g>)}</g>,
+  cabinet: (c) => <g><rect x={-110} y={-420} width={220} height={420} fill={c} stroke={INK} strokeWidth={SW} />
+    {[0, 1, 2].map((i) => <g key={i}><rect x={-94} y={-404 + i * 135} width={188} height={120} fill={shade(c, 1.1)} stroke={INK} strokeWidth={3} /><rect x={-20} y={-354 + i * 135} width={40} height={12} fill="#a59d84" /></g>)}</g>,
+  floor_lamp: (c, t) => <g><rect x={-6} y={-560} width={12} height={560} fill="#2a2420" /><path d="M -60 -560 L 60 -560 L 40 -640 L -40 -640 Z" fill={c} stroke={INK} strokeWidth={5} />
+    <ellipse cx={0} cy={-520} rx={200 + Math.sin(t * 3) * 4} ry={160} fill="rgba(255,205,130,.18)" /></g>,
+  plant: (c) => <g><path d="M -50 0 L -60 -110 L 60 -110 L 50 0 Z" fill="#8a5a3c" stroke={INK} strokeWidth={5} />
+    {[-50, -20, 10, 40, -35, 25].map((x, i) => <ellipse key={i} cx={x} cy={-160 - (i % 3) * 50} rx={30} ry={70} fill={shade(c, 0.8 + (i % 3) * 0.12)} stroke={INK} strokeWidth={3} transform={`rotate(${x / 2} ${x} ${-160 - (i % 3) * 50})`} />)}</g>,
+  tv_crt: (c, t) => <g><rect x={-120} y={-150} width={240} height={150} fill={shade(c, 0.7)} stroke={INK} strokeWidth={SW} />
+    <rect x={-130} y={-360} width={260} height={210} rx={20} fill="#3a3a3a" stroke={INK} strokeWidth={SW} />
+    <rect x={-104} y={-338} width={190} height={166} rx={14} fill={`rgb(${150 + Math.floor(rnd(Math.floor(t * 10)) * 50)},${170 + Math.floor(rnd(Math.floor(t * 10) + 1) * 40)},200)`} /></g>,
+  boxes: (c) => <g stroke={INK} strokeWidth={5}><rect x={-140} y={-110} width={150} height={110} fill={c} /><rect x={10} y={-90} width={130} height={90} fill={shade(c, 0.88)} />
+    <rect x={-100} y={-200} width={130} height={90} fill={shade(c, 1.08)} /><line x1={-65} y1={-110} x2={-65} y2={0} stroke={shade(c, 0.6)} strokeWidth={8} /></g>,
+  crate: (c) => <g stroke={INK} strokeWidth={5}><rect x={-100} y={-180} width={200} height={180} fill={c} /><path d="M -100 -180 L 100 0 M 100 -180 L -100 0" stroke={shade(c, 0.6)} strokeWidth={10} /></g>,
+  barrel: (c) => <g stroke={INK} strokeWidth={5}><rect x={-70} y={-220} width={140} height={220} rx={30} fill={c} />
+    {[-180, -40].map((y) => <rect key={y} x={-70} y={y} width={140} height={14} fill={shade(c, 0.55)} />)}</g>,
+  safe: (c) => <g stroke={INK} strokeWidth={SW}><rect x={-120} y={-260} width={240} height={260} rx={10} fill={c} /><rect x={-96} y={-236} width={192} height={212} fill={shade(c, 1.12)} />
+    <circle cx={0} cy={-130} r={40} fill="#b9bcc0" /><line x1={0} y1={-130} x2={26} y2={-150} strokeWidth={6} /><rect x={60} y={-150} width={18} height={60} fill="#b9bcc0" /></g>,
+  trash_can: (c) => <g stroke={INK} strokeWidth={5}><path d="M -55 0 L -65 -170 L 65 -170 L 55 0 Z" fill={c} /><rect x={-72} y={-185} width={144} height={20} rx={6} fill={shade(c, 0.8)} /></g>,
+  bench: (c) => <g stroke={INK} strokeWidth={5} fill={c}><rect x={-200} y={-120} width={400} height={22} /><rect x={-200} y={-200} width={400} height={18} /><rect x={-180} y={-98} width={16} height={98} /><rect x={164} y={-98} width={16} height={98} /></g>,
+  streetlamp: (c, t) => <g><rect x={-9} y={-760} width={18} height={760} fill="#111" /><rect x={-34} y={-790} width={68} height={40} fill="#f6dca8" stroke={INK} strokeWidth={4} />
+    <circle cx={0} cy={-770} r={280 + Math.sin(t * 2) * 6} fill="rgba(255,214,150,.18)" /></g>,
+  tree: (c) => <g><rect x={-24} y={-380} width={48} height={380} fill="#4a3424" stroke={INK} strokeWidth={5} />
+    {[[-90, -420, 120], [60, -460, 130], [-10, -560, 140], [-120, -540, 90], [110, -560, 90]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill={shade(c, 0.8 + i * 0.07)} stroke={INK} strokeWidth={4} />)}</g>,
+  pine: (c) => <g><rect x={-18} y={-120} width={36} height={120} fill="#4a3424" />
+    {[0, 1, 2].map((i) => <path key={i} d={`M ${-150 + i * 30} ${-100 - i * 140} L 0 ${-300 - i * 140} L ${150 - i * 30} ${-100 - i * 140} Z`} fill={shade(c, 0.85 + i * 0.08)} stroke={INK} strokeWidth={4} />)}</g>,
+  bush: (c) => <g>{[-70, 0, 70].map((x, i) => <circle key={i} cx={x} cy={-70 - (i % 2) * 20} r={80} fill={shade(c, 0.85 + i * 0.08)} stroke={INK} strokeWidth={4} />)}</g>,
+  fence: (c) => <g>{Array.from({ length: 9 }).map((_, i) => <path key={i} d={`M ${-320 + i * 80} 0 L ${-320 + i * 80} -200 L ${-300 + i * 80} -230 L ${-280 + i * 80} -200 L ${-280 + i * 80} 0 Z`} fill={c} stroke={INK} strokeWidth={4} />)}
+    <rect x={-330} y={-160} width={660} height={18} fill={shade(c, 0.8)} /><rect x={-330} y={-70} width={660} height={18} fill={shade(c, 0.8)} /></g>,
+  car_sedan: (c) => <g><path d="M -360 -40 L -360 -150 Q -330 -190 -240 -200 L -150 -290 L 170 -290 L 250 -200 Q 350 -190 380 -150 L 380 -40 Z" fill={c} stroke={INK} strokeWidth={8} />
+    <path d="M -130 -276 L 150 -276 L 210 -205 L -200 -205 Z" fill="#1a2230" stroke={INK} strokeWidth={5} />
+    {[-220, 240].map((x) => <g key={x}><circle cx={x} cy={-40} r={66} fill="#0b0b0c" stroke={INK} strokeWidth={8} /><circle cx={x} cy={-40} r={26} fill="#6f737a" /></g>)}
+    <rect x={-362} y={-130} width={40} height={30} rx={8} fill="#ffe7a8" stroke={INK} strokeWidth={4} /></g>,
+  car_police: (c, t) => <g>{FLOOR.car_sedan(c, t)}<rect x={-60} y={-322} width={56} height={32} fill={Math.floor(t * 3) % 2 ? "#ff3a3a" : "#5a1414"} stroke={INK} strokeWidth={4} />
+    <rect x={4} y={-322} width={56} height={32} fill={Math.floor(t * 3) % 2 ? "#16224a" : "#3d6dff"} stroke={INK} strokeWidth={4} /></g>,
+  van: (c) => <g><path d="M -380 -40 L -380 -380 L 200 -380 L 300 -240 L 400 -220 L 400 -40 Z" fill={c} stroke={INK} strokeWidth={8} />
+    <path d="M 210 -360 L 290 -245 L 210 -245 Z" fill="#1a2230" stroke={INK} strokeWidth={5} />
+    {[-240, 260].map((x) => <g key={x}><circle cx={x} cy={-40} r={66} fill="#0b0b0c" stroke={INK} strokeWidth={8} /><circle cx={x} cy={-40} r={26} fill="#6f737a" /></g>)}</g>,
+  mailbox: (c) => <g stroke={INK} strokeWidth={5}><rect x={-8} y={-200} width={16} height={200} fill="#3a3a3a" /><path d="M -60 -200 L -60 -260 Q 0 -300 60 -260 L 60 -200 Z" fill={c} /></g>,
+  phone_booth: (c) => <g stroke={INK} strokeWidth={SW}><rect x={-110} y={-620} width={220} height={620} fill={c} /><rect x={-86} y={-540} width={172} height={460} fill="#cfe0e6" opacity={0.7} />
+    <rect x={-110} y={-660} width={220} height={50} fill={shade(c, 0.8)} /></g>,
+  hydrant: (c) => <g stroke={INK} strokeWidth={5}><rect x={-40} y={-150} width={80} height={150} rx={14} fill={c} /><circle cx={0} cy={-160} r={40} fill={c} /><rect x={-64} y={-110} width={128} height={26} rx={10} fill={shade(c, 0.8)} /></g>,
+  door: (c) => <g stroke={INK} strokeWidth={SW}><rect x={-110} y={-520} width={220} height={520} fill={c} /><rect x={-86} y={-490} width={172} height={200} fill={shade(c, 1.1)} />
+    <rect x={-86} y={-270} width={172} height={240} fill={shade(c, 1.1)} /><circle cx={70} cy={-260} r={12} fill="#c9a24f" /></g>,
+  rock: (c) => <path d="M -140 0 Q -150 -90 -60 -130 Q 30 -170 110 -100 Q 160 -40 140 0 Z" fill={c} stroke={INK} strokeWidth={5} />,
+  tent: (c) => <g stroke={INK} strokeWidth={SW}><path d="M -260 0 L 0 -320 L 260 0 Z" fill={c} /><path d="M -40 0 L 0 -150 L 40 0 Z" fill="#1d1a17" /></g>,
+  boat: (c) => <g stroke={INK} strokeWidth={SW}><path d="M -300 -100 L 300 -100 L 230 0 L -230 0 Z" fill={c} /><rect x={-10} y={-460} width={20} height={360} fill="#4a3424" />
+    <path d="M 10 -440 L 220 -140 L 10 -140 Z" fill="#ece6da" /></g>,
+  rug: (c) => <ellipse cx={0} cy={-10} rx={300} ry={50} fill={c} stroke={INK} strokeWidth={5} opacity={0.9} />,
+  coat_rack: (c) => <g><rect x={-8} y={-520} width={16} height={520} fill={c} /><path d="M -60 0 L 60 0" stroke={INK} strokeWidth={10} />
+    <path d="M -50 -500 Q -70 -420 -40 -340 L 40 -340 Q 70 -420 50 -500 Z" fill="#3a332b" stroke={INK} strokeWidth={4} /></g>,
+  stretcher: (c) => <g stroke={INK} strokeWidth={5}><rect x={-260} y={-150} width={520} height={30} fill={c} /><rect x={-240} y={-180} width={480} height={30} fill="#ece6da" />
+    {[-220, 220].map((x) => <g key={x}><rect x={x - 6} y={-120} width={12} height={100} fill="#8a8f96" /><circle cx={x} cy={-14} r={14} fill="#222" /></g>)}</g>,
+  podium: (c) => <g stroke={INK} strokeWidth={SW}><path d="M -110 0 L -90 -300 L 90 -300 L 110 0 Z" fill={c} /><rect x={-130} y={-330} width={260} height={40} fill={shade(c, 0.8)} />
+    <rect x={-6} y={-420} width={12} height={90} fill="#222" /><circle cx={0} cy={-430} r={18} fill="#333" /></g>,
+};
+
+/* --------------------------------------------- objetos encima de un mueble */
+const TOP: Record<string, (c: string, t: number) => React.ReactNode> = {
+  phone: () => <g transform="scale(0.35)"><path d="M -230 0 L -180 -230 Q 0 -270 180 -230 L 230 0 Q 0 30 -230 0 Z" fill="#141414" stroke={INK} strokeWidth={14} />
+    <path d="M -250 -290 Q -250 -350 -170 -350 L 170 -350 Q 250 -350 250 -290 L 200 -260 L -200 -260 Z" fill="#141414" stroke={INK} strokeWidth={14} /></g>,
+  typewriter: () => <g stroke={INK} strokeWidth={4}><path d="M -90 0 L -70 -60 L 70 -60 L 90 0 Z" fill="#2d2d2d" /><rect x={-70} y={-100} width={140} height={44} fill="#f4f1ea" /></g>,
+  desk_lamp: (c) => <g stroke={INK} strokeWidth={4}><rect x={-40} y={-12} width={80} height={12} fill="#333" /><path d="M 0 -12 L 30 -110 L -10 -150" fill="none" strokeWidth={8} />
+    <path d="M -60 -170 L 20 -150 L -10 -110 Z" fill={c} /><ellipse cx={-30} cy={-80} rx={140} ry={100} fill="rgba(255,205,130,.2)" stroke="none" /></g>,
+  papers: () => <g stroke={INK} strokeWidth={3}><rect x={-80} y={-14} width={150} height={14} fill="#efe6cf" transform="rotate(-4)" /><rect x={-60} y={-24} width={150} height={12} fill="#f4f1ea" transform="rotate(3)" /></g>,
+  cash: () => <g stroke={INK} strokeWidth={3}>{[0, 1, 2].map((i) => <rect key={i} x={-60 + i * 8} y={-14 - i * 12} width={120} height={14} fill="#a9b996" />)}</g>,
+  bottle: (c) => <g stroke={INK} strokeWidth={4}><rect x={-22} y={-90} width={44} height={90} rx={10} fill={c} /><rect x={-10} y={-120} width={20} height={34} fill={shade(c, 0.8)} /></g>,
+  computer_crt: () => <g stroke={INK} strokeWidth={5}><rect x={-100} y={-180} width={200} height={160} rx={14} fill="#d9d4c4" /><rect x={-80} y={-164} width={160} height={120} fill="#2d4a3a" />
+    <rect x={-110} y={-20} width={220} height={20} fill="#cfc9b8" /></g>,
+  cash_register: () => <g stroke={INK} strokeWidth={5}><path d="M -110 0 L -90 -140 L 90 -140 L 110 0 Z" fill="#4c4f55" /><rect x={-60} y={-200} width={120} height={60} fill="#3b3e44" /></g>,
+  radio: () => <g stroke={INK} strokeWidth={4}><rect x={-80} y={-110} width={160} height={110} rx={20} fill="#7a5233" /><circle cx={-30} cy={-55} r={30} fill="#d8c9a3" /><rect x={20} y={-80} width={40} height={50} fill="#d8c9a3" /></g>,
+  ashtray: () => <ellipse cx={0} cy={-8} rx={40} ry={12} fill="#9a9488" stroke={INK} strokeWidth={4} />,
+  briefcase: (c) => <g stroke={INK} strokeWidth={5}><rect x={-90} y={-110} width={180} height={110} rx={10} fill={c} /><path d="M -30 -110 L -30 -140 L 30 -140 L 30 -110" fill="none" /></g>,
+};
+const SUPPORTS = { table: 150, desk: 160, counter: 224, cabinet: 420, bookshelf: 0, tv_crt: 0 } as Record<string, number>;
+
+/* ------------------------------------------------------------- piezas de pared */
+const WALL: Record<string, (c: string, t: number, night: boolean) => React.ReactNode> = {
+  window: (c, t, night) => <g><rect x={-180} y={-220} width={360} height={440} fill={night ? "#121a2a" : "#bcd4e0"} stroke={INK} strokeWidth={10} />
+    <line x1={0} y1={-220} x2={0} y2={220} stroke={INK} strokeWidth={8} /><line x1={-180} y1={0} x2={180} y2={0} stroke={INK} strokeWidth={8} />
+    {night && <circle cx={100} cy={-130} r={30} fill="#dfe3ea" opacity={0.7} />}
+    <rect x={-200} y={220} width={400} height={26} fill={shade(c, 0.9)} stroke={INK} strokeWidth={5} /></g>,
+  blinds: (c, t, night) => <g><rect x={-180} y={-220} width={360} height={440} fill={night ? "#1d2b40" : "#c9d8de"} stroke={INK} strokeWidth={10} />
+    {Array.from({ length: 11 }).map((_, i) => <rect key={i} x={-180} y={-208 + i * 39} width={360} height={18} fill={night ? "#2c3d57" : "#e8e4d6"} />)}</g>,
+  frame: (c) => <g><rect x={-130} y={-100} width={260} height={200} fill="#d8b465" stroke={INK} strokeWidth={6} />
+    <rect x={-106} y={-76} width={212} height={152} fill="#4b4636" /><rect x={-106} y={10} width={212} height={66} fill="#5d6a4a" /><circle cx={50} cy={-30} r={18} fill="#c9a86a" /></g>,
+  empty_frame: () => <g><rect x={-150} y={-190} width={300} height={380} fill="#d8b465" stroke={INK} strokeWidth={6} /><rect x={-122} y={-162} width={244} height={324} fill="#3a3328" /></g>,
+  clock: (c, t) => <g><circle r={70} fill="#f1ece1" stroke={INK} strokeWidth={8} /><line x1={0} y1={0} x2={0} y2={-48} stroke={INK} strokeWidth={6} />
+    <line x1={0} y1={0} x2={Math.sin(t * 0.8) * 38} y2={-Math.cos(t * 0.8) * 38} stroke={INK} strokeWidth={6} /></g>,
+  wall_shelf: (c) => <g><rect x={-200} y={0} width={400} height={20} fill={c} stroke={INK} strokeWidth={5} />
+    {[-150, -90, -30, 40, 110].map((x, i) => <rect key={i} x={x} y={-70 + (i % 2) * 14} width={46} height={70 - (i % 2) * 14} fill={["#9a6a3a", "#4a5a6a", "#7d2f2a", "#5d6b57", "#b38f4a"][i]} stroke={INK} strokeWidth={3} />)}</g>,
+  sign: (c) => <g><rect x={-220} y={-60} width={440} height={120} rx={10} fill={c} stroke={INK} strokeWidth={6} />
+    {[0, 1].map((i) => <rect key={i} x={-170} y={-28 + i * 36} width={340 - i * 100} height={16} fill={shade(c, 0.6)} />)}</g>,
+  poster: (c) => <g transform="rotate(-2)"><rect x={-110} y={-150} width={220} height={300} fill="#efe8d6" stroke={INK} strokeWidth={5} />
+    <rect x={-80} y={-130} width={160} height={30} fill="#3a3a3a" /><circle cx={0} cy={-20} r={50} fill="#9a9488" /><rect x={-80} y={70} width={160} height={14} fill="#9a9488" /></g>,
+  monitors: (c, t) => <g>{[0, 1, 2, 3].map((i) => <g key={i} transform={`translate(${(i % 2) * 230 - 115} ${Math.floor(i / 2) * 180 - 90})`}>
+    <rect x={-100} y={-80} width={200} height={160} rx={12} fill="#2e3237" stroke={INK} strokeWidth={5} />
+    <rect x={-86} y={-66} width={172} height={124} fill={`rgb(${130 + Math.floor(rnd(i + Math.floor(t * 8)) * 30)},${135 + Math.floor(rnd(i + 3 + Math.floor(t * 8)) * 30)},140)`} /></g>)}</g>,
+  mirror: () => <g><ellipse rx={110} ry={150} fill="#cfe0e6" stroke="#8a6a2c" strokeWidth={14} /><path d="M -40 -80 L 20 -120" stroke="#fff" strokeWidth={8} opacity={0.6} /></g>,
+  bars: () => <g>{Array.from({ length: 7 }).map((_, i) => <rect key={i} x={-180 + i * 60} y={-240} width={14} height={480} fill="#2a2b28" />)}
+    <rect x={-190} y={-250} width={380} height={18} fill="#2a2b28" /><rect x={-190} y={230} width={380} height={18} fill="#2a2b28" /></g>,
+  map_pinned: () => <g><rect x={-200} y={-140} width={400} height={280} fill="#e9dfc6" stroke={INK} strokeWidth={6} />
+    {[0, 1, 2, 3, 4].map((i) => <line key={i} x1={-200} y1={-140 + i * 70} x2={200} y2={-120 + i * 60} stroke="#cdbf9f" strokeWidth={4} />)}
+    {[[-80, -40], [60, 30], [120, -70]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={12} fill="#b3261e" stroke={INK} strokeWidth={3} />)}</g>,
+  cross: (c) => <g><rect x={-14} y={-90} width={28} height={180} fill={c} stroke={INK} strokeWidth={4} /><rect x={-60} y={-50} width={120} height={28} fill={c} stroke={INK} strokeWidth={4} /></g>,
+};
+
+/* ----------------------------------------------------------- paredes y suelos */
+const WallSurface: React.FC<{ style: string; color: string }> = ({ style, color }) => {
+  const base = <rect width={W} height={GEN_GROUND} fill={color} />;
+  if (style === "brick" || style === "stone")
+    return <g>{base}{Array.from({ length: 160 }).map((_, i) => {
+      const r = Math.floor(i / 8), w = style === "stone" ? 150 : 135, h = style === "stone" ? 100 : 60;
+      return <rect key={i} x={(i % 8) * w + (r % 2 ? w / 2 : 0) - w / 2} y={r * (h + 8)} width={w - 8} height={h} rx={style === "stone" ? 12 : 2}
+        fill={shade(color, 0.9 + rnd(i) * 0.18)} stroke={shade(color, 0.6)} strokeWidth={3} />;
+    })}</g>;
+  if (style === "paneled")
+    return <g>{base}{Array.from({ length: 8 }).map((_, i) => <rect key={i} x={i * 140 + 10} y={GEN_GROUND - 560} width={120} height={500} fill="none" stroke={shade(color, 0.7)} strokeWidth={6} />)}
+      <rect y={GEN_GROUND - 600} width={W} height={24} fill={shade(color, 0.75)} /></g>;
+  if (style === "wallpaper")
+    return <g>{base}{Array.from({ length: 300 }).map((_, i) => <path key={i} d={`M ${(i % 15) * 80 + 40} ${Math.floor(i / 15) * 80 + 10} q 12 18 0 30 q -12 -12 0 -30`} fill={shade(color, 1.12)} />)}</g>;
+  if (style === "tiles")
+    return <g>{base}{Array.from({ length: 24 }).map((_, i) => <line key={`h${i}`} x1={0} y1={i * 60} x2={W} y2={i * 60} stroke={shade(color, 0.85)} strokeWidth={3} />)}
+      {Array.from({ length: 19 }).map((_, i) => <line key={`v${i}`} x1={i * 60} y1={0} x2={i * 60} y2={GEN_GROUND} stroke={shade(color, 0.85)} strokeWidth={3} />)}</g>;
+  if (style === "concrete")
+    return <g>{base}{Array.from({ length: 40 }).map((_, i) => <circle key={i} cx={rnd(i) * W} cy={rnd(i + 99) * GEN_GROUND} r={3 + rnd(i + 5) * 5} fill={shade(color, 0.85)} />)}
+      <rect y={GEN_GROUND - 220} width={W} height={10} fill={shade(color, 0.8)} /></g>;
+  return <g>{base}<rect y={GEN_GROUND - 140} width={W} height={18} fill={shade(color, 0.8)} /></g>;
+};
+
+const FloorSurface: React.FC<{ style: string; color: string; t: number }> = ({ style, color }) => {
+  const base = <rect y={GEN_GROUND} width={W} height={H - GEN_GROUND} fill={color} />;
+  if (style === "wood") return <g>{base}{Array.from({ length: 12 }).map((_, i) => <line key={i} x1={0} y1={GEN_GROUND + i * 46} x2={W} y2={GEN_GROUND + i * 46} stroke={shade(color, 0.75)} strokeWidth={4} />)}</g>;
+  if (style === "tile") return <g>{base}{Array.from({ length: 14 }).map((_, i) => <line key={i} x1={W / 2 + (i - 7) * 60} y1={GEN_GROUND} x2={W / 2 + (i - 7) * 220} y2={H} stroke={shade(color, 0.8)} strokeWidth={4} />)}
+    {Array.from({ length: 8 }).map((_, i) => <line key={`h${i}`} x1={0} y1={GEN_GROUND + i * i * 9 + 20} x2={W} y2={GEN_GROUND + i * i * 9 + 20} stroke={shade(color, 0.8)} strokeWidth={4} />)}</g>;
+  if (style === "street") return <g>{base}<rect y={GEN_GROUND} width={W} height={30} fill={shade(color, 1.3)} />
+    {Array.from({ length: 6 }).map((_, i) => <rect key={i} x={i * 200 + 40} y={GEN_GROUND + 300} width={110} height={14} fill="#d8d2b8" opacity={0.6} />)}</g>;
+  if (style === "grass" || style === "dirt" || style === "sand" || style === "snow")
+    return <g>{base}{Array.from({ length: 90 }).map((_, i) => <circle key={i} cx={rnd(i) * W} cy={GEN_GROUND + 20 + rnd(i + 7) * (H - GEN_GROUND)} r={3 + rnd(i + 3) * 4} fill={shade(color, style === "snow" ? 0.92 : 0.8)} />)}</g>;
+  return base;
+};
+
+const Sky: React.FC<{ time: string }> = ({ time }) => {
+  const [a, b] = time === "night" ? ["#070a14", "#25304a"] : time === "dusk" ? ["#1c2440", "#d99a5f"] : ["#7fa8c9", "#d9e6ee"];
+  return <g><defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs>
+    <rect width={W} height={GEN_GROUND} fill="url(#gsky)" />
+    {time === "night" && Array.from({ length: 40 }).map((_, i) => <circle key={i} cx={rnd(i) * W} cy={rnd(i + 40) * 700} r={1.5 + rnd(i + 80) * 2} fill="#fff" opacity={0.6} />)}
+    {time === "night" && <circle cx={860} cy={260} r={60} fill="#dfe3ea" opacity={0.85} />}
+    {time === "day" && <circle cx={860} cy={260} r={70} fill="#fff4cf" opacity={0.9} />}</g>;
+};
+
+const Backdrop: React.FC<{ kind: string; time: string }> = ({ kind, time }) => {
+  const dark = time !== "day";
+  if (kind === "city" || kind === "suburb") {
+    const n = kind === "city" ? 7 : 5;
+    return <g>{Array.from({ length: n }).map((_, i) => {
+      const w = W / n + 30, x = i * (W / n) - 15, top = kind === "city" ? 300 + rnd(i) * 450 : 850 + rnd(i) * 200;
+      return <g key={i}><rect x={x} y={top} width={w} height={GEN_GROUND - top} fill={dark ? (i % 2 ? "#1b1d24" : "#23252d") : (i % 2 ? "#a49c8c" : "#b8ae9b")} stroke={INK} strokeWidth={5} />
+        {kind === "suburb" && <path d={`M ${x - 10} ${top} L ${x + w / 2} ${top - 120} L ${x + w + 10} ${top} Z`} fill={dark ? "#2a1e1a" : "#7d4a3a"} stroke={INK} strokeWidth={5} />}
+        {Array.from({ length: 10 }).map((_, k) => {
+          const lit = dark && rnd(i * 10 + k) > 0.6;
+          return <rect key={k} x={x + 24 + (k % 2) * (w / 2)} y={top + 40 + Math.floor(k / 2) * 120} width={w / 4} height={70}
+            fill={lit ? "#f2c879" : dark ? "#2e3240" : "#d9e6ee"} stroke={INK} strokeWidth={3} />;
+        })}</g>;
+    })}</g>;
+  }
+  if (kind === "forest") return <g>{Array.from({ length: 9 }).map((_, i) => <g key={i} transform={`translate(${i * 130 + 20} ${GEN_GROUND}) scale(${0.8 + rnd(i) * 0.5})`}>
+    {FLOOR.pine(dark ? "#1f3326" : "#4d6b45", 0)}</g>)}</g>;
+  if (kind === "hills") return <g><path d={`M 0 ${GEN_GROUND - 300} Q 300 ${GEN_GROUND - 520} 600 ${GEN_GROUND - 320} T 1080 ${GEN_GROUND - 380} L 1080 ${GEN_GROUND} L 0 ${GEN_GROUND} Z`} fill={dark ? "#1f2a24" : "#7d9a6a"} stroke={INK} strokeWidth={5} /></g>;
+  if (kind === "water") return <g><rect y={GEN_GROUND - 360} width={W} height={360} fill={dark ? "#1d2b3a" : "#6f97ad"} />
+    {Array.from({ length: 12 }).map((_, i) => <path key={i} d={`M ${rnd(i) * W} ${GEN_GROUND - 330 + i * 26} q 40 -10 80 0`} stroke="rgba(255,255,255,.3)" strokeWidth={4} fill="none" />)}</g>;
+  if (kind === "desert") return <path d={`M 0 ${GEN_GROUND - 200} Q 400 ${GEN_GROUND - 330} 800 ${GEN_GROUND - 210} T 1080 ${GEN_GROUND - 240} L 1080 ${GEN_GROUND} L 0 ${GEN_GROUND} Z`} fill={dark ? "#4a3a2a" : "#d9b07a"} stroke={INK} strokeWidth={5} />;
+  return null;
+};
+
+const Lighting: React.FC<{ spec: GenSpec; t: number }> = ({ spec, t }) => {
+  const L = spec.light ?? { type: spec.time === "night" ? "lamp" : "window", x: 0.5 };
+  const lx = Math.max(0, Math.min(1, L.x ?? 0.5)) * W;
+  const col = L.color ?? (L.type === "neon" ? "#ff4fb0" : L.type === "tv" ? "#7fb2ff" : L.type === "moon" ? "#a9c2ff" : "#ffd28a");
+  const phase = Math.floor(t * 3) % 2 === 0;
+  return (
+    <g style={{ mixBlendMode: "screen" }}>
+      <defs><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor={col} stopOpacity={0.55} /><stop offset="1" stopColor={col} stopOpacity={0} /></radialGradient></defs>
+      {L.type === "police"
+        ? <g><defs><radialGradient id="pr" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor={phase ? "#ff2828" : "#3c6eff"} stopOpacity={0.5} /><stop offset="1" stopColor={phase ? "#ff2828" : "#3c6eff"} stopOpacity={0} /></radialGradient></defs>
+            <circle cx={lx} cy={GEN_GROUND - 300} r={700} fill="url(#pr)" /></g>
+        : L.type === "overhead"
+          ? <polygon points={`${lx - 60},0 ${lx + 60},0 ${lx + 420},${H} ${lx - 420},${H}`} fill={col} opacity={0.12 + 0.02 * Math.sin(t * 2)} />
+          : L.type === "window" || L.type === "sun"
+            ? <polygon points={`${lx - 160},300 ${lx + 160},300 ${lx + 520},${H} ${lx - 200},${H}`} fill={col} opacity={0.16} />
+            : <circle cx={lx} cy={GEN_GROUND - 500} r={560 + (L.type === "tv" ? Math.sin(t * 17) * 30 : Math.sin(t * 3) * 8)} fill="url(#glow)" />}
+    </g>
+  );
+};
+
+const Weather: React.FC<{ kind?: string; t: number }> = ({ kind, t }) => {
+  if (kind === "rain" || kind === "snow")
+    return <g>{Array.from({ length: 80 }).map((_, i) => {
+      const x = (i * 97 + (kind === "snow" ? Math.sin(t + i) * 30 : 0)) % W;
+      const y = (i * 211 + t * (kind === "snow" ? 120 : 1100)) % H;
+      return kind === "snow" ? <circle key={i} cx={x} cy={y} r={4} fill="#fff" opacity={0.8} />
+        : <line key={i} x1={x} y1={y} x2={x - 8} y2={y + 44} stroke="rgba(200,210,230,.28)" strokeWidth={2} />;
+    })}</g>;
+  if (kind === "fog") return <rect width={W} height={H} fill="rgba(200,205,215,.22)" />;
+  return null;
+};
+
+/* ------------------------------------------------------------------ colocación */
+const LAYER = {
+  back: { y: GEN_GROUND - 6, s: 0.78 },
+  mid: { y: GEN_GROUND + 40, s: 1.0 },
+  front: { y: GEN_GROUND + 360, s: 1.35 },
+} as const;
+
+const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number) => {
+  const own = items.filter((it) => it.layer === layer && (FLOOR[it.type] || TOP[it.type]));
+  const furniture = own.filter((it) => FLOOR[it.type]);
+  return own.map((it, i) => {
+    const L = LAYER[layer];
+    const s = L.s * Math.max(0.5, Math.min(1.8, it.scale ?? 1));
+    const x = Math.max(0, Math.min(1, it.x)) * W;
+    const c = it.color ?? "#6e5236";
+    if (FLOOR[it.type]) {
+      return <g key={i} transform={`translate(${x} ${L.y}) scale(${it.flip ? -s : s} ${s})`}>{FLOOR[it.type](c, t)}</g>;
+    }
+    // objeto de sobremesa: se apoya en el mueble más cercano de su capa (o en el suelo)
+    const host = furniture.filter((f) => SUPPORTS[f.type]).sort((a, b) => Math.abs(a.x - it.x) - Math.abs(b.x - it.x))[0];
+    const hs = host ? L.s * Math.max(0.5, Math.min(1.8, host.scale ?? 1)) : s;
+    const lift = host && Math.abs(host.x - it.x) < 0.25 ? SUPPORTS[host.type] * hs : 0;
+    return <g key={i} transform={`translate(${x} ${L.y - lift}) scale(${s})`}>{TOP[it.type](c, t)}</g>;
+  });
+};
+
+export const ComposedBack: React.FC<{ spec: GenSpec; t: number }> = ({ spec, t }) => {
+  const night = spec.time === "night";
+  const interior = spec.kind !== "exterior";
+  const wall = spec.wall ?? { style: "plain", color: night ? "#2c2622" : "#a99f7e" };
+  const floor = spec.floor ?? { style: interior ? "wood" : "street", color: interior ? "#5b4632" : "#2a2b2e" };
+  const items = spec.items ?? [];
+  return (
+    <g>
+      {interior ? <WallSurface style={wall.style} color={wall.color} /> : <><Sky time={spec.time} /><Backdrop kind={spec.backdrop ?? "city"} time={spec.time} /></>}
+      <FloorSurface style={floor.style} color={floor.color} t={t} />
+      {items.filter((it) => it.layer === "wall" && WALL[it.type]).map((it, i) => {
+        const x = Math.max(0, Math.min(1, it.x)) * W;
+        const y = 260 + Math.max(0, Math.min(1, it.y ?? 0.45)) * (GEN_GROUND - 520);
+        const s = Math.max(0.5, Math.min(1.8, it.scale ?? 1));
+        return <g key={i} transform={`translate(${x} ${y}) scale(${s})`}>{WALL[it.type](it.color ?? "#6e5236", t, night)}</g>;
+      })}
+      {placeFloor(items, "back", t)}
+      {placeFloor(items, "mid", t)}
+      {night && <rect width={W} height={H} fill="rgba(5,8,20,.28)" />}
+      <Lighting spec={spec} t={t} />
+    </g>
+  );
+};
+
+export const ComposedFront: React.FC<{ spec: GenSpec; t: number }> = ({ spec, t }) => (
+  <g>
+    {placeFloor(spec.items ?? [], "front", t)}
+    <Weather kind={spec.weather} t={t} />
+  </g>
+);
+
+export const GEN_CATALOG = {
+  floor: Object.keys(FLOOR),
+  top: Object.keys(TOP),
+  wall: Object.keys(WALL),
+};

@@ -207,3 +207,54 @@ def test_music_catalog_and_mood():
     assert len(MOODS) >= 10 and all(m in STYLES for m in MOODS)
     assert pick_mood({"case": {"title": "The bank robbery", "event_date": "1985"}, "narration": {"full_text": "the vault was robbed"}}) == "heist"
     assert pick_mood({"style": {"music": "courtroom"}}) == "courtroom"
+
+
+def test_director_catalog_matches_composer():
+    import re
+    from pathlib import Path
+    from video_engine import scene_director as sd
+    src = (Path(__file__).resolve().parents[1] / "render3d" / "src" / "Composer.tsx").read_text()
+
+    def keys(block):
+        body = src.split(f"const {block}: Record<string")[1].split("\n};")[0]
+        return set(re.findall(r"^  ([a-z_]+): \(", body, re.M))
+    assert set(sd.FLOOR_TYPES) == keys("FLOOR")
+    assert set(sd.TOP_TYPES) == keys("TOP")
+    assert set(sd.WALL_TYPES) == keys("WALL")
+
+
+def test_director_sanitizes_and_falls_back(monkeypatch):
+    import json
+    from video_engine import scene_director as sd
+    sb = {"case": {"title": "T"}, "cast": [{"cast_id": "a"}],
+          "narration": {"segments": [{"scene_id": "s1", "text": "He waited in the diner."}]},
+          "scenes": [{"scene_id": "s1", "staging": {"setting": "shop_day"}},
+                     {"scene_id": "s2", "staging": {"setting": "street_night"}},
+                     {"scene_id": "s3", "shot_type": "title_card", "board": {"text": "x"}}]}
+    reply = {"scenes": [
+        {"scene_id": "s1", "camera": "close_up", "spec": {"kind": "interior", "time": "day",
+         "wall": {"style": "tiles", "color": "#d9d2bf"}, "light": {"type": "window", "x": 2},
+         "items": [{"type": "counter", "layer": "mid", "x": 0.7}, {"type": "unicorn", "layer": "mid", "x": 0.1},
+                   {"type": "clock", "layer": "wall", "x": 0.5, "y": 9}, {"type": "phone", "layer": "back", "x": 0.7}]},
+         "figures": [{"cast_id": "a", "x": 9, "z": 0, "pose": "sit"}, {"cast_id": "ghost", "x": 0}]},
+        {"scene_id": "s2", "spec": {"kind": "exterior", "items": []}}]}
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setattr(sd, "_call", lambda m, p, k: json.dumps(reply))
+    out, notes = sd.direct(sb, models=["fake-flash"])
+    s1, s2 = out["scenes"][0]["staging"], out["scenes"][1]["staging"]
+    assert s1["setting"] == "generated" and s1["base_setting"] == "shop_day" and s1["camera"] == "close_up"
+    types = [i["type"] for i in s1["spec"]["items"]]
+    assert "unicorn" not in types and s1["spec"]["light"]["x"] == 1
+    assert next(i for i in s1["spec"]["items"] if i["type"] == "clock")["y"] == 1
+    assert next(i for i in s1["spec"]["items"] if i["type"] == "phone")["layer"] == "mid"
+    assert s1["figures"] == [{"cast_id": "a", "start": [1.6, 0.0], "pose": "sit"}]
+    assert s2["setting"] == "street_night"  # escena vacía → se queda con el escenario base
+    assert any("1/2" in n for n in notes)
+
+
+def test_director_without_key(monkeypatch):
+    from video_engine import scene_director as sd
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    sb = {"scenes": [{"scene_id": "s1", "staging": {"setting": "shop_day"}}]}
+    out, notes = sd.direct(sb)
+    assert out["scenes"][0]["staging"]["setting"] == "shop_day" and notes

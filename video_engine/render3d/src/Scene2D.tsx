@@ -7,6 +7,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import type { SceneProps, Figure, Traits } from "./Scene3D";
+import { ComposedBack, ComposedFront } from "./Composer";
 
 const W = 1080;
 const H = 1920;
@@ -948,6 +949,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "prison_corridor" && <PrisonCorridor t={t} />}
           {props.setting === "newsroom" && <Newsroom t={t} />}
           {props.setting === "police_station" && <PoliceStation t={t} />}
+          {props.setting === "generated" && props.spec && <ComposedBack spec={props.spec} t={t} />}
           {props.setting === "museum_gallery_night" && <MuseumGallery t={t} empty={(props.props ?? []).includes("empty_frames")} />}
           {props.setting === "security_desk_night" && <SecurityDesk t={t} />}
           {props.setting === "aircraft_cabin_1971" && <Cabin t={t} />}
@@ -974,6 +976,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "newsroom" && <NewsDesk />}
           {props.setting === "police_station" && <StationDesk />}
           {props.setting === "security_desk_night" && <GuardDesk />}
+          {props.setting === "generated" && props.spec && <ComposedFront spec={props.spec} t={t} />}
         </g>
       </svg>
       <Grain seed={7} />
