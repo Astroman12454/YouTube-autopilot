@@ -1,0 +1,79 @@
+name: ORYNAX - Daily Cross-Platform Video Analytics
+on:
+  schedule:
+    - cron: "20 7 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'publisher/analytics_collect.py'
+      - 'publisher/analytics_engine.py'
+      - 'publisher/test_analytics.py'
+      - '.github/workflows/orynax-deep-analytics.yml'
+permissions:
+  contents: write
+  issues: read
+concurrency:
+  group: orynax-deep-analytics
+  cancel-in-progress: false
+jobs:
+  analytics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tests for non-fabrication, metrics and attribution
+        run: python3 -m unittest discover -s publisher -p 'test_analytics.py' -v
+      - name: Fetch existing private analytics history
+        run: |
+          git fetch --depth=1 origin +refs/heads/analytics:refs/remotes/origin/analytics
+          mkdir -p /tmp/orynax-snapshots /tmp/orynax-reports
+          git ls-tree -r --name-only origin/analytics analytics_data/snapshots/ | while IFS= read -r item; do
+            case "$item" in
+              analytics_data/snapshots/*.json)
+                git show "origin/analytics:$item" > "/tmp/orynax-snapshots/$(basename "$item")"
+                ;;
+            esac
+          done
+      - name: Collect real metrics from Buffer read-only API
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TS=$(date -u '+%Y%m%d-%H%M%S')
+          PYTHONPATH=publisher python3 publisher/analytics_collect.py --output "/tmp/orynax-snapshots/$TS.json"
+      - name: Analyze video engagement, topics and hashtags
+        run: |
+          PYTHONPATH=publisher python3 publisher/analytics_engine.py \
+            --snapshots /tmp/orynax-snapshots \
+            --editorials publisher/editorials \
+            --output /tmp/orynax-reports/analytics.json \
+            --html /tmp/orynax-reports/dashboard.html \
+            --csv-dir /tmp/orynax-reports
+      - name: Save daily snapshot and dashboard in private analytics branch
+        run: |
+          git config user.name "orynax-analytics-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -B analytics origin/analytics
+          mkdir -p analytics_data/snapshots analytics_data/latest
+          for file in /tmp/orynax-snapshots/*.json; do
+            name=$(basename "$file")
+            if [ ! -f "analytics_data/snapshots/$name" ]; then
+              cp "$file" "analytics_data/snapshots/$name"
+            fi
+          done
+          cp /tmp/orynax-reports/analytics.json analytics_data/latest/analytics.json
+          cp /tmp/orynax-reports/dashboard.html analytics_data/latest/dashboard.html
+          cp /tmp/orynax-reports/orynax_posts.csv analytics_data/latest/orynax_posts.csv
+          cp /tmp/orynax-reports/orynax_cohorts.csv analytics_data/latest/orynax_cohorts.csv
+          git add analytics_data/
+          git commit -m "analytics: daily private cross-network performance snapshot [skip ci]" || true
+          git push origin analytics
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orynax-analytics-dashboard-csv-json
+          path: |
+            /tmp/orynax-reports/
+          retention-days: 30
+          if-no-files-found: warn

@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""ORYNAX cross-platform longitudinal analytics. Read-only aggregation.
+
+No impressions/views are guessed, 0 is different from missing, and metrics
+from different networks are not directly assumed to use identical definitions.
+Run on snapshots from the analytics branch. No external service needed.
+"""
+from collections import defaultdict
+from datetime import datetime,timezone
+from statistics import median
+from pathlib import Path
+import argparse,csv,html,json,math,re
+
+NETWORKS=("youtube","tiktok","instagram")
+COUNT_METRICS=("views","reactions","comments","shares","saves","reach",
+               "impressions","averageTimeWatched","follows")
+TAXONOMY={
+ "unsolved_mystery":["unsolved","disappeared","missing","unknown","mystery","vanished","cooper"],
+ "historical_heist":["heist","robbery","museum","stolen","theft","ransom","hijack"],
+ "poisoning":["poison","cyanide","tylenol","medicine","capsule"],
+ "kidnapping":["kidnap","abduct","lindbergh"],
+ "serial_crime":["serial","multiple victims"],
+ "court_case":["trial","convicted","court","sentence","verdict"],
+ "forensic_breakthrough":["dna","fingerprint","forensic","evidence","trace"]
+}
+HASTAG=re.compile(r"(?<!\w)#[\w]+",re.UNICODE)
+
+def classify(topic,override=None):
+    if override:
+        if not isinstance(override,list) or any(t not in TAXONOMY for t in override):
+            raise ValueError("Unrecognized story taxonomy override")
+        return sorted(set(override))
+    low=(topic or "").lower()
+    tags=[cat for cat,phrases in TAXONOMY.items() if any(re.search(r"\b"+re.escape(p)+r"\b",low) for p in phrases)]
+    return tags or ["other"]
+
+def hashtags(text):
+    return list(dict.fromkeys(s.lower() for s in HASTAG.findall(text or "")))
+
+def number(x):
+    if isinstance(x,bool) or x is None:return None
+    try:
+        val=float(x)
+        return val if math.isfinite(val) and val>=0 else None
+    except (TypeError,ValueError):return None
+
+def normalize_metrics(metrics):
+    out={}
+    for obj in metrics or []:
+        key=obj.get("type")
+        value=number(obj.get("value"))
+        if key and value is not None:
+            out[key]=value
+    return out
+
+def rates(metrics):
+    result={}
+    views=number(metrics.get("views"))
+    likes=number(metrics.get("reactions"))
+    comments=number(metrics.get("comments"))
+    for name,numer in (("like_per_view",likes),("comment_per_view",comments)):
+        result[name]=round(numer/views*100,3) if views and numer is not None else None
+    if views and likes is not None and comments is not None:
+        result["interactions_per_view"]=round((likes+comments)/views*100,3)
+    else:result["interactions_per_view"]=None
+    return result
+
+def episode_meta(episode,editorials):
+    doc=editorials.get(episode,{})
+    title=doc.get("case_name") or episode
+    topics=classify(title+" "+doc.get("verified_summary",""),doc.get("topic_tags"))
+    return {"case_name":title,"topics":topics}
+
+def analyze(snapshots,editorials=None,asof=None):
+    editorials=editorials or {}
+    asof=asof or datetime.now(timezone.utc).isoformat()
+    # Each snapshot: post_id, episode_id, platform, observed_at, status,
+    # sent_at, text, metrics {views:..}, metrics_updated_at, source.
+    series=defaultdict(list)
+    for raw in snapshots:
+        platform=raw.get("platform")
+        if platform not in NETWORKS:continue
+        episode=raw.get("episode_id")
+        pid=raw.get("post_id")
+        observed=raw.get("observed_at")
+        if not episode or not pid or not observed:continue
+        metrics=raw.get("metrics")
+        if not isinstance(metrics,dict):metrics=normalize_metrics(metrics)
+        rec={**raw,"metrics":metrics}
+        rec["hashtags"]=hashtags(rec.get("text",""))
+        series[(str(pid),platform,episode)].append(rec)
+
+    latest=[]
+    for (pid,platform,episode),values in series.items():
+        values.sort(key=lambda a:a["observed_at"])
+        # If metrics absent on latest poll, retain last known metric snapshot but mark staleness.
+        current=values[-1]
+        reported=[v for v in values if v["metrics"]]
+        measured=reported[-1] if reported else None
+        metrics=measured["metrics"] if measured else {}
+        meta=episode_meta(episode,editorials)
+        rates_now=rates(metrics)
+        try:
+            started=datetime.fromisoformat((current.get("sent_at") or "").replace("Z","+00:00"))
+            age_hours=(datetime.fromisoformat(asof.replace("Z","+00:00"))-started).total_seconds()/3600
+        except (ValueError,TypeError):age_hours=None
+        # Growth is measured over snapshots, not inferred from publication age.
+        baseline=reported[0]["metrics"] if reported else {}
+        growth=None
+        if len(reported)>1 and number(metrics.get("views")) is not None and number(baseline.get("views")) is not None:
+            growth=metrics["views"]-baseline["views"]
+        latest.append({
+            "episode_id":episode,"post_id":pid,"platform":platform,
+            "title":meta["case_name"],"topics":meta["topics"],
+            "status":current.get("status"),"sent_at":current.get("sent_at"),
+            "external_link":current.get("external_link"),
+            "metrics":metrics,"metrics_missing":not bool(measured),
+            "metrics_updated_at":measured.get("metrics_updated_at") if measured else None,
+            "observed_at":current["observed_at"],
+            "last_metric_observed":measured.get("observed_at") if measured else None,
+            "hashtags":current["hashtags"],"rates":rates_now,
+            "view_growth_since_first_snapshot":growth,
+            "age_hours":round(age_hours,1) if age_hours is not None else None,
+            "sample_count":len(values)
+        })
+    latest.sort(key=lambda r:(r["platform"],r["episode_id"]))
+    platform_reports={}
+    topic_reports={}
+    hashtag_reports={}
+    for platform in NETWORKS:
+        posts=[p for p in latest if p["platform"]==platform and p["status"]=="sent"]
+        viewful=[p for p in posts if number(p["metrics"].get("views")) is not None]
+        values=[p["metrics"]["views"] for p in viewful]
+        mid=median(values) if values else None
+        underperform=[]
+        for p in posts:
+            views=number(p["metrics"].get("views"))
+            age=p["age_hours"]
+            if views is None or age is None or age<24:
+                continue
+            # Low views relative to mature platform peers; not absolute arbitrary viral claims.
+            if len(values)>=5 and mid is not None and views<0.25*mid:
+                underperform.append({"episode_id":p["episode_id"],"views":views,"benchmark":mid,"reason":"below_25pct_platform_median"})
+        platform_reports[platform]={
+            "published_count":len(posts),"measured_post_count":len(viewful),
+            "total_observed_views":sum(values),"median_views":mid,
+            "total_reactions":sum(p["metrics"].get("reactions",0) for p in posts),
+            "total_comments":sum(p["metrics"].get("comments",0) for p in posts),
+            "missing_metrics_count":sum(p["metrics_missing"] for p in posts),
+            "underperforming":underperform,
+            "definition_warning":"views, reach and impressions can differ among platforms; only within-network rankings are comparable"
+        }
+        for name,extractor,store in (
+            ("topic",lambda p:p["topics"],topic_reports),
+            ("hashtag",lambda p:p["hashtags"],hashtag_reports)):
+            groups=defaultdict(list)
+            for p in posts:
+                if number(p["metrics"].get("views")) is None:continue
+                for key in extractor(p):groups[key].append(p)
+            rows=[]
+            for group,items in groups.items():
+                views=[x["metrics"]["views"] for x in items]
+                reaction_rates=[x["rates"]["like_per_view"] for x in items if x["rates"]["like_per_view"] is not None]
+                comment_rates=[x["rates"]["comment_per_view"] for x in items if x["rates"]["comment_per_view"] is not None]
+                rows.append({"name":group,"posts":len(items),"median_views":median(views),
+                             "median_like_rate":median(reaction_rates) if reaction_rates else None,
+                             "median_comment_rate":median(comment_rates) if comment_rates else None,
+                             "evidence":"insufficient" if len(items)<5 else "observational",
+                             "caution":"Association only. Hashtags and subjects are confounded by topic, age, posting time, and creative."})
+            rows.sort(key=lambda x:(-x["posts"],-x["median_views"]))
+            store[platform]=rows
+
+    channel_progress={}
+    for platform in NETWORKS:
+        daily=defaultdict(lambda:{"observed_views":0,"published_posts":0,"measured_posts":0})
+        for p in latest:
+            if p["platform"]!=platform:continue
+            dt=p.get("sent_at")
+            if not dt or p["status"]!="sent":continue
+            day=dt[:10]
+            daily[day]["published_posts"]+=1
+            if number(p["metrics"].get("views")) is not None:
+                daily[day]["observed_views"]+=p["metrics"]["views"]
+                daily[day]["measured_posts"]+=1
+        channel_progress[platform]=[{"date":day,**values} for day,values in sorted(daily.items())]
+    return {"generated_at":asof,"method":"daily cumulative Buffer snapshots, no estimated missing data",
+            "posts":latest,"platforms":platform_reports,"topics":topic_reports,
+            "hashtags":hashtag_reports,"channel_progress":channel_progress,
+            "limitations":[
+                "Performance by hashtag/topic is correlation, not proof of causation.",
+                "Buffer refreshes social metrics approximately daily; fresh posts can have unavailable data.",
+                "Channel follower/subscriber totals require separate authorized native integrations or official exports.",
+                "Comment counts do not reveal comment sentiment; no comment text is collected.",
+                "For performance comparisons, use posts of similar age and platform."
+            ]}
+
+def render_html(report):
+    safe=lambda s:html.escape(str(s if s is not None else "—"))
+    t=['<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">']
+    t.append('<title>ORYNAX Analytics</title><style>body{background:#111720;color:#eee;font-family:system-ui;margin:auto;max-width:1200px;padding:24px} h1,h2{color:#fff} .muted{color:#9daabc}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:12px;border-bottom:1px solid #303c4b;text-align:left}section{margin:32px 0}a{color:#9acaff} .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px} .card{border:1px solid #384253;border-radius:12px;padding:20px}small{color:#9daabc}</style></head><body>')
+    t.append('<h1>ORYNAX · Social performance</h1><p class="muted">Last report: '+safe(report["generated_at"])+' · Real metrics only, no simulated data</p>')
+    t.append('<div class="cards">')
+    for p,v in report["platforms"].items():
+        t.append('<div class="card"><h2>'+safe(p.title())+'</h2><strong>'+safe(v["total_observed_views"])+' views</strong><p>'+safe(v["published_count"])+' posts; '+safe(v["measured_post_count"])+' measured</p><small>Median views: '+safe(v["median_views"])+'</small></div>')
+    t.append('</div>')
+    t.append('<section><h2>Every video · Every platform</h2><table><tr><th>Network</th><th>Case</th><th>Status</th><th>Views</th><th>Likes / reactions</th><th>Comments</th><th>Like rate</th><th>Comment rate</th></tr>')
+    for p in report["posts"]:
+        m=p["metrics"];rt=p["rates"]
+        t.append('<tr><td>'+safe(p["platform"])+'</td><td>'+safe(p["title"])+'</td><td>'+safe(p["status"])+'</td><td>'+safe(m.get("views"))+'</td><td>'+safe(m.get("reactions"))+'</td><td>'+safe(m.get("comments"))+'</td><td>'+safe(rt["like_per_view"])+'</td><td>'+safe(rt["comment_per_view"])+'</td></tr>')
+    t.append('</table></section>')
+    for key,label in (("topics","Story category performance"),("hashtags","Hashtag associations")):
+        t.append('<section><h2>'+label+'</h2>')
+        for platform,rows in report[key].items():
+            t.append('<h3>'+safe(platform.title())+'</h3><table><tr><th>'+("Topic" if key=="topics" else "Hashtag")+'</th><th>Posts</th><th>Median views</th><th>Median likes %</th><th>Median comments %</th><th>Evidence</th></tr>')
+            for row in rows:
+                t.append('<tr>'+''.join('<td>'+safe(row.get(k))+'</td>' for k in ("name","posts","median_views","median_like_rate","median_comment_rate","evidence"))+'</tr>')
+            t.append('</table>')
+        t.append('</section>')
+    t.append('<section><h2>Data quality and interpretation</h2><ul>')
+    for item in report["limitations"]:t.append('<li>'+safe(item)+'</li>')
+    t.append('</ul></section></body></html>')
+    return "\n".join(t)
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--snapshots",required=True)
+    ap.add_argument("--editorials",default="publisher/editorials")
+    ap.add_argument("--output",required=True)
+    ap.add_argument("--html",required=True)
+    ap.add_argument("--csv-dir",required=False)
+    args=ap.parse_args()
+    records=[]
+    for file in sorted(Path(args.snapshots).glob("*.json")):
+        data=json.loads(file.read_text(encoding="utf-8"))
+        records.extend(data if isinstance(data,list) else data.get("snapshots",[]))
+    ed={}
+    for p in Path(args.editorials).glob("*.json"):
+        item=json.loads(p.read_text(encoding="utf-8"))
+        if item.get("episode_id"):ed[item["episode_id"]]=item
+    result=analyze(records,ed)
+    Path(args.output).write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    Path(args.html).write_text(render_html(result),encoding="utf-8")
+    if args.csv_dir:
+        d=Path(args.csv_dir);d.mkdir(parents=True,exist_ok=True)
+        with (d/"orynax_posts.csv").open("w",newline="",encoding="utf-8-sig") as stream:
+            w=csv.writer(stream)
+            w.writerow(["episode_id","platform","post_id","status","date_published","topics","hashtags",
+                        "views","likes","comments","shares","saves","reach","impressions",
+                        "like_rate_pct","comment_rate_pct","view_growth","metrics_updated_at","external_url"])
+            for p in result["posts"]:
+                m=p["metrics"];v=p["rates"]
+                w.writerow([p["episode_id"],p["platform"],p["post_id"],p["status"],p["sent_at"],
+                            ";".join(p["topics"]),";".join(p["hashtags"]),
+                            *[m.get(k) for k in ("views","reactions","comments","shares","saves","reach","impressions")],
+                            v["like_per_view"],v["comment_per_view"],p["view_growth_since_first_snapshot"],
+                            p["metrics_updated_at"],p["external_link"]])
+        with (d/"orynax_cohorts.csv").open("w",newline="",encoding="utf-8-sig") as stream:
+            w=csv.writer(stream);w.writerow(["platform","dimension","value","videos","median_views",
+                    "median_like_rate_pct","median_comment_rate_pct","evidence"])
+            for dimension in ("topics","hashtags"):
+                for platform,rows in result[dimension].items():
+                    for item in rows:w.writerow([platform,dimension,item["name"],item["posts"],
+                          item["median_views"],item["median_like_rate"],item["median_comment_rate"],item["evidence"]])
+    print("ORYNAX analysis:",len(result["posts"]),"tracked network posts")
+if __name__=="__main__":main()
