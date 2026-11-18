@@ -18,6 +18,11 @@ SOURCE_CASES={
  "brinks-robbery-1950":{"judicial_status":"convicted_final","event_date":"1950-01-17","case_title":"The 1950 Brink's Robbery"},
  "morris-worm-1988":{"judicial_status":"convicted_final","event_date":"1988-11-02","case_title":"The Morris Worm Cybercrime Investigation"},
  "unabomber-1996":{"judicial_status":"convicted_final","event_date":"1996-04-03","case_title":"Unabomber Investigation"},
+ "al-capone-1931":{"judicial_status":"convicted_final","event_date":"1931-10-18","case_title":"Al Capone Tax Evasion Conviction"},
+ "duquesne-spy-ring-1941":{"judicial_status":"convicted_final","event_date":"1941-06-28","case_title":"The Duquesne Spy Ring"},
+ "sinatra-kidnapping-1963":{"judicial_status":"convicted_final","event_date":"1963-12-08","case_title":"Frank Sinatra Jr. Kidnapping"},
+ "melissa-virus-1999":{"judicial_status":"convicted_final","event_date":"1999-03-26","case_title":"The Melissa Virus Cybercrime Case"},
+ "rumrich-spy-case-1938":{"judicial_status":"convicted_final","event_date":"1938-12-02","case_title":"The Rumrich Nazi Spy Case"},
  "black-dahlia-1947":{"judicial_status":"unsolved","event_date":"1947-01-15","case_title":"Black Dahlia (Elizabeth Short)"}
 }
 COMMON={"the","a","an","is","of","at","in","to","and","for","on","with","was","were","from","that","by","as","it","had","his","her","their","after","before","during","case","people","this","these"}
