@@ -313,7 +313,7 @@ export const ComposedBack: React.FC<{ spec: GenSpec; t: number }> = ({ spec, t }
       })}
       {placeFloor(items, "back", t)}
       {placeFloor(items, "mid", t)}
-      {night && <rect width={W} height={H} fill="rgba(5,8,20,.28)" />}
+      {night && <rect width={W} height={H} fill="rgba(5,8,20,.16)" />}
       <Lighting spec={spec} t={t} />
     </g>
   );

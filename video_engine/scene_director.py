@@ -35,9 +35,11 @@ CAMERAS = ["dolly_in", "close_up", "pan_left", "pan_right", "wide", "static"]
 STYLE_GUIDE = """You are the art director of an illustrated true-crime Shorts channel (flat 2D ink illustration,
 muted period palette, dramatic light, no gore, no real logos, no readable text, no faces in detail).
 For EACH scene below, design the place where the narrated sentence happens, using ONLY these building blocks.
-Be specific to the era and the story (a 1971 airport, a 1990 museum, a 2005 suburban kitchen...). Use 4–9 items
-per scene, spread across x so the frame is full but leaves room in the centre for characters. Use 'front' for 0–1
-items that frame the shot. Hex colours must fit the era and mood. Never depict violence, weapons in use or bodies.
+Be specific to the era and the story (a 1971 airport, a 1990 museum, a 2005 suburban kitchen...). Use 7–11 items
+per scene: interiors need at least 2 wall items and at least 2 large pieces of furniture; exteriors need a backdrop
+(never 'none') and at least 3 objects (vehicles, trees, fences, lamps...). Keep every item between x 0.12 and 0.88,
+put large pieces left and right of centre (x≈0.2 and x≈0.8) so the centre stays free for characters, and use 'front'
+for 0–1 items that frame the shot. Prefer scale 1.0–1.4 for main pieces so the frame feels full. Hex colours must fit the era and mood. Never depict violence, weapons in use or bodies.
 
 Allowed values:
 - kind: interior | exterior;  time: day | dusk | night;  weather: clear | rain | snow | fog
@@ -108,7 +110,37 @@ def sanitize_spec(spec: dict) -> dict | None:
         out["items"].append(item)
     if sum(1 for i in out["items"] if i["layer"] != "front") < 2:
         return None
-    return out
+    return enrich(out)
+
+
+def enrich(spec: dict) -> dict:
+    """Garantiza un encuadre lleno aunque el modelo se quede corto (determinista, sin llamadas)."""
+    items = spec["items"]
+    for it in items:  # nada pegado al borde: con el zoom de cámara se cortaría
+        it["x"] = round(max(0.12, min(0.88, it["x"])), 3)
+    night = spec["time"] == "night"
+    if spec["kind"] == "interior":
+        walls = [i for i in items if i["layer"] == "wall"]
+        free = [x for x in (0.22, 0.78, 0.5) if all(abs(x - w["x"]) > 0.22 for w in walls)]
+        adds = ["window", "frame", "clock"]
+        while len(walls) < 2 and free:
+            add = {"type": adds[len(walls) % 3], "layer": "wall", "x": free.pop(0), "y": 0.35, "scale": 1.0, "flip": False}
+            items.append(add)
+            walls.append(add)
+        if not any(i["type"] in ("table", "desk", "counter", "sofa", "bed", "cabinet", "bookshelf") for i in items):
+            items.append({"type": "cabinet", "layer": "back", "x": 0.15, "scale": 1.0, "flip": False})
+        spec.setdefault("light", {"type": "lamp" if night else "window", "x": 0.7})
+    else:
+        if spec.get("backdrop") in (None, "none"):
+            spec["backdrop"] = "city" if any(i["type"] in ("car_sedan", "car_police", "van", "streetlamp", "hydrant",
+                                                             "phone_booth", "mailbox") for i in items) else "forest"
+        if sum(1 for i in items if i["layer"] in ("back", "mid")) < 3:
+            items.append({"type": "streetlamp" if spec["backdrop"] in ("city", "suburb") else "pine",
+                          "layer": "back", "x": 0.85, "scale": 1.0, "flip": False})
+            items.append({"type": "bush" if spec["backdrop"] != "city" else "trash_can",
+                          "layer": "back", "x": 0.18, "scale": 1.0, "flip": False})
+        spec.setdefault("light", {"type": "moon" if night else "sun", "x": 0.8})
+    return spec
 
 
 def sanitize_figures(figs, cast_ids: set[str]) -> list[dict]:
@@ -233,6 +265,8 @@ def direct(sb: dict, log=None, models: list[str] | None = None) -> tuple[dict, l
                     f["pose"] = poses[f["cast_id"]]
         if d.get("camera") in CAMERAS and st.get("camera", "dolly_in") == "dolly_in":
             st["camera"] = d["camera"]
+        if st.get("camera") == "close_up" and not st.get("figures"):
+            st["camera"] = "dolly_in"  # sin personajes, un primer plano encuadraría una pared vacía
         done += 1
     notes.append(f"director visual ({used}): {done}/{len(targets)} escenas compuestas")
     if log:

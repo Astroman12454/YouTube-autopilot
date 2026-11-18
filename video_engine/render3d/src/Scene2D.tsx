@@ -919,7 +919,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
     zoomBg = 1.14; zoomFg = 1.2;
     panX = interpolate(p, [0, 1], cam === "pan_left" ? [90, -90] : [-90, 90]);
   }
-  if (cam === "close_up") {
+  if (cam === "close_up" && props.figures.length) {
     const fs = props.figures.length ? props.figures : [{ x: 0, z: 0 } as Figure];
     fx = W / 2 + (fs.reduce((a, f) => a + (f.walk_to ? (f.x + f.walk_to[0]) / 2 : f.x), 0) / fs.length) * 250;
     fy = GROUND - 430;
