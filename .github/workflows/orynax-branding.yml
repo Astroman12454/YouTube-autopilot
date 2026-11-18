@@ -1,0 +1,37 @@
+name: ORYNAX - Create Branded Assets
+on:
+  workflow_run:
+    workflows: ["Video Engine"]
+    types: [completed]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'publisher/branding.py'
+      - 'publisher/test_branding.py'
+      - '.github/workflows/orynax-branding.yml'
+permissions:
+  contents: read
+jobs:
+  branding:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install image dependency
+        run: python3 -m pip install --disable-pip-version-check 'Pillow==11.3.0'
+      - name: Unit tests
+        run: python3 -m unittest discover -s publisher -p 'test_branding.py' -v
+      - name: Generate branded assets for existing source-checked dossiers
+        run: |
+          mkdir -p /tmp/orynax-brand
+          for F in publisher/editorials/*-en.json; do
+            EP=$(basename "$F" .json)
+            python3 publisher/branding.py --episode-id "$EP" --editorial "$F" --output-dir "/tmp/orynax-brand/$EP"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orynax-logo-covers-and-story-cards
+          path: /tmp/orynax-brand/
+          retention-days: 14
