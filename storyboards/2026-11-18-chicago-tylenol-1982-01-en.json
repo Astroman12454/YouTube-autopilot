@@ -263,10 +263,26 @@
       "lower_third": null,
       "board": {
         "title": "SEVEN VICTIMS",
-        "lines": [
-          "SEVEN VICTIMS"
+        "items": [
+          {
+            "type": "note",
+            "text": "SEVEN VICTIMS"
+          },
+          {
+            "type": "document",
+            "text": "Case file"
+          },
+          {
+            "type": "stamp",
+            "text": "ILLUSTRATION"
+          }
         ],
-        "stamp": "ILLUSTRATION"
+        "links": [
+          [
+            0,
+            1
+          ]
+        ]
       }
     },
     {
@@ -356,10 +372,26 @@
       "lower_third": null,
       "board": {
         "title": "NO MURDER CONVICTION",
-        "lines": [
-          "NO MURDER CONVICTION"
+        "items": [
+          {
+            "type": "note",
+            "text": "NO MURDER CONVICTION"
+          },
+          {
+            "type": "document",
+            "text": "Case file"
+          },
+          {
+            "type": "stamp",
+            "text": "ILLUSTRATION"
+          }
         ],
-        "stamp": "ILLUSTRATION"
+        "links": [
+          [
+            0,
+            1
+          ]
+        ]
       }
     },
     {
@@ -510,11 +542,7 @@
       "label": "Illustration",
       "lower_third": null,
       "board": {
-        "title": "CASE UNSOLVED",
-        "lines": [
-          "CASE UNSOLVED"
-        ],
-        "stamp": "ILLUSTRATION"
+        "text": "CASE UNSOLVED"
       }
     }
   ],
