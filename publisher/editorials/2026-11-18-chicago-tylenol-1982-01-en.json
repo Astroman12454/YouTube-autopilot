@@ -1,0 +1,42 @@
+{
+  "episode_id": "2026-11-18-chicago-tylenol-1982-01-en",
+  "brand": "ORYNAX",
+  "language": "en",
+  "editorial_approved": false,
+  "case_name": "The Chicago Tylenol Murders (1982)",
+  "verified_summary": "In 1982, seven people in the Chicago area died after taking poisoned over-the-counter capsules. The criminal investigation did not establish who committed the killings, and the case contributed to changes in tamper-resistant packaging.",
+  "sources": [
+    "https://www.fbi.gov/history/field-office-histories/chicago",
+    "https://www.fda.gov/media/81229/download",
+    "https://www.gao.gov/assets/The_GAO_Review_Summer_1984.pdf"
+  ],
+  "hooks": {
+    "youtube": "The 1982 Tylenol Murders That Changed Medicine Packaging",
+    "tiktok": "Seven deaths. One medicine mystery. Chicago, 1982. 🔎",
+    "instagram": "How the 1982 Chicago Poisonings Changed Packaging"
+  },
+  "hashtags": {
+    "youtube": [
+      "#CrimeHistory",
+      "#TrueCrime",
+      "#Shorts"
+    ],
+    "tiktok": [
+      "#Chicago1982",
+      "#UnsolvedMysteries",
+      "#CrimeTok",
+      "#Orynax"
+    ],
+    "instagram": [
+      "#ChicagoHistory",
+      "#CrimeDocumentary",
+      "#HistoricalCrime",
+      "#SafetyHistory",
+      "#Orynax"
+    ]
+  },
+  "editorial_notes": [
+    "Draft only: final narrator/visuals must be reviewed against the original official sources before approval.",
+    "Illustrated, non-graphic reconstruction; disclose synthetic imagery."
+  ]
+}
