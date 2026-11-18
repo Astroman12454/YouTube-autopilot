@@ -1,0 +1,989 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-18-chicago-tylenol-1982-01-en",
+  "language": "en-US",
+  "target_duration_s": 45,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "tylenol-chicago-1982",
+    "title": "The Medicine Bottle That Changed America",
+    "jurisdiction": "United States, Illinois",
+    "event_date": "1982-09-29/1982-09-30",
+    "judicial_status": "unsolved",
+    "judicial_status_source_ids": [
+      "fbi_chicago"
+    ],
+    "judicial_status_checked_at": "2026-11-18"
+  },
+  "persons": [
+    {
+      "person_id": "p_victims",
+      "role": "victim",
+      "named_in_video": false,
+      "is_minor": false
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "fbi_chicago",
+      "type": "government",
+      "primary": true,
+      "publisher": "FBI, Chicago Field Office History",
+      "url": "https://www.fbi.gov/history/field-office-histories/chicago",
+      "accessed_at": "2026-11-18",
+      "independence_group": "fbi_chicago"
+    },
+    {
+      "source_id": "fda_interview",
+      "type": "government",
+      "primary": true,
+      "publisher": "FDA Oral History, Morrison",
+      "url": "https://www.fda.gov/media/81229/download",
+      "accessed_at": "2026-11-18",
+      "independence_group": "fda_interview"
+    },
+    {
+      "source_id": "gao_packaging",
+      "type": "government",
+      "primary": true,
+      "publisher": "GAO Review 1984, product packaging response",
+      "url": "https://www.gao.gov/assets/The_GAO_Review_Summer_1984.pdf",
+      "accessed_at": "2026-11-18",
+      "independence_group": "gao_packaging"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c_seven",
+      "text": "Between September 29 and 30, 1982, seven Chicago-area residents took cyanide-laced Tylenol and died.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_chicago",
+        "gao_packaging"
+      ]
+    },
+    {
+      "claim_id": "c_investigation",
+      "text": "The FBI and local agencies investigated the product tampering.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_chicago"
+      ]
+    },
+    {
+      "claim_id": "c_unsolved",
+      "text": "The FBI history reports no murder charges due to insufficient evidence.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_chicago"
+      ]
+    },
+    {
+      "claim_id": "c_extortion",
+      "text": "James Lewis was convicted of extortion in connection with the case, not the murders.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_chicago"
+      ]
+    },
+    {
+      "claim_id": "c_packaging",
+      "text": "The killings prompted tamper-resistant medicine packaging requirements.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fda_interview",
+        "gao_packaging"
+      ]
+    },
+    {
+      "claim_id": "c_regulatory",
+      "text": "FDA created tamper-resistant packaging rules after the 1982 poisonings.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fda_interview",
+        "gao_packaging"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "investigator",
+      "person_id": null,
+      "representation": "generic_figure",
+      "visual_description": "Anonymous 1980s investigators without specific faces"
+    }
+  ],
+  "style": {
+    "look": "2D illustrated investigative documentary, hand-inked paper grain",
+    "render_style": "illustrated_2d",
+    "music": "tension_v2",
+    "violence_level": "none",
+    "global_negative": "photorealism, gore, recognizable faces, logos, watermarks, fake evidence"
+  },
+  "narration": {
+    "full_text": "In 1982, a familiar medicine bottle became a national warning. Seven people near Chicago died after taking contaminated capsules. Investigators found that the capsules had been laced with cyanide. Federal and local investigators launched a massive tampering investigation. But investigators could not establish who committed these murders. One man was convicted of extortion, not the poisonings themselves. The crisis forced a hard look at everyday medicine packaging. Manufacturers introduced protective seals to show possible tampering. Federal regulators established new tamper-resistant packaging rules. The crimes remained unsolved, but medicine packaging changed forever.",
+    "voice": {
+      "style_prompt": "American English true-crime documentary. Calm, measured, empathetic, natural pauses, never sensational, do not read stage directions.",
+      "voice_name": "Charon"
+    },
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "In 1982, a familiar medicine bottle became a national warning.",
+        "claim_ids": [
+          "c_seven"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "Seven people near Chicago died after taking contaminated capsules.",
+        "claim_ids": [
+          "c_seven"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "Investigators found that the capsules had been laced with cyanide.",
+        "claim_ids": [
+          "c_seven"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "Federal and local investigators launched a massive tampering investigation.",
+        "claim_ids": [
+          "c_investigation"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "But investigators could not establish who committed these murders.",
+        "claim_ids": [
+          "c_unsolved"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "One man was convicted of extortion, not the poisonings themselves.",
+        "claim_ids": [
+          "c_extortion"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "The crisis forced a hard look at everyday medicine packaging.",
+        "claim_ids": [
+          "c_packaging"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "Manufacturers introduced protective seals to show possible tampering.",
+        "claim_ids": [
+          "c_packaging"
+        ]
+      },
+      {
+        "scene_id": "s09",
+        "text": "Federal regulators established new tamper-resistant packaging rules.",
+        "claim_ids": [
+          "c_regulatory"
+        ]
+      },
+      {
+        "scene_id": "s10",
+        "text": "The crimes remained unsolved, but medicine packaging changed forever.",
+        "claim_ids": [
+          "c_unsolved"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "insert",
+        "lighting": "daylight"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Unbranded medicine bottle resting on counter, illustrated 1980s ink style.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_seven"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "dolly_in",
+        "lighting": "daylight",
+        "figures": [],
+        "props": [
+          "medicine_bottle"
+        ],
+        "base_setting": "insert",
+        "spec": {
+          "kind": "interior",
+          "time": "day",
+          "weather": "clear",
+          "items": [
+            {
+              "type": "counter",
+              "layer": "back",
+              "x": 0.2,
+              "scale": 1.2,
+              "flip": false,
+              "color": "#5d4037"
+            },
+            {
+              "type": "counter",
+              "layer": "back",
+              "x": 0.8,
+              "scale": 1.2,
+              "flip": true,
+              "color": "#5d4037"
+            },
+            {
+              "type": "window",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.3,
+              "color": "#ffffff"
+            },
+            {
+              "type": "clock",
+              "layer": "wall",
+              "x": 0.15,
+              "scale": 0.7,
+              "flip": false,
+              "y": 0.2,
+              "color": "#333333"
+            },
+            {
+              "type": "bottle",
+              "layer": "mid",
+              "x": 0.45,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#ff4500"
+            },
+            {
+              "type": "radio",
+              "layer": "mid",
+              "x": 0.75,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#2c3e50"
+            },
+            {
+              "type": "trash_can",
+              "layer": "mid",
+              "x": 0.12,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#7f8c8d"
+            }
+          ],
+          "wall": {
+            "style": "wallpaper",
+            "color": "#d4c5a9"
+          },
+          "floor": {
+            "style": "tile",
+            "color": "#c0a080"
+          },
+          "backdrop": "suburb",
+          "light": {
+            "type": "window",
+            "x": 0.5
+          }
+        }
+      },
+      "_hook": true
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Illustrative informational display",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Seven abstract neutral markers over simplified Chicago area title.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_seven"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "CHICAGO AREA — 1982",
+        "items": [
+          {
+            "type": "note",
+            "text": "Seven deaths"
+          },
+          {
+            "type": "document",
+            "text": "September 1982"
+          },
+          {
+            "type": "photo_placeholder",
+            "text": "Medicine capsules"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Illustrative informational display",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Illustrative lab analysis report labeled fictional visualization, no fake document seals.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_seven"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "CAPSULE ANALYSIS",
+        "lines": [
+          "Sample: capsules",
+          "Result: cyanide present",
+          "Area: Chicago, Illinois",
+          "Illustrative summary only"
+        ]
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "investigation_office_1980",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Generic faceless investigators at office table examining neutral folders.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_investigation"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "pan_right",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "investigator",
+            "start": [
+              -0.9,
+              0.3
+            ],
+            "action": "stand",
+            "pose": "point"
+          },
+          {
+            "cast_id": "investigator",
+            "start": [
+              1.1,
+              0.2
+            ],
+            "action": "stand",
+            "pose": "point"
+          }
+        ],
+        "props": [],
+        "base_setting": "investigation_office_1980",
+        "spec": {
+          "kind": "interior",
+          "time": "day",
+          "weather": "clear",
+          "items": [
+            {
+              "type": "desk",
+              "layer": "back",
+              "x": 0.2,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#3e2723"
+            },
+            {
+              "type": "desk",
+              "layer": "back",
+              "x": 0.8,
+              "scale": 1.1,
+              "flip": true,
+              "color": "#3e2723"
+            },
+            {
+              "type": "map_pinned",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.2,
+              "flip": false,
+              "y": 0.3,
+              "color": "#dcdcdc"
+            },
+            {
+              "type": "window",
+              "layer": "wall",
+              "x": 0.85,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.3,
+              "color": "#ffffff"
+            },
+            {
+              "type": "bookshelf",
+              "layer": "back",
+              "x": 0.12,
+              "scale": 1.3,
+              "flip": false,
+              "color": "#2d1b10"
+            },
+            {
+              "type": "typewriter",
+              "layer": "mid",
+              "x": 0.2,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#263238"
+            },
+            {
+              "type": "papers",
+              "layer": "mid",
+              "x": 0.75,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#eceff1"
+            },
+            {
+              "type": "phone",
+              "layer": "mid",
+              "x": 0.85,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#000000"
+            },
+            {
+              "type": "chair",
+              "layer": "mid",
+              "x": 0.7,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#212121"
+            }
+          ],
+          "wall": {
+            "style": "paneled",
+            "color": "#4e342e"
+          },
+          "floor": {
+            "style": "carpet",
+            "color": "#546e7a"
+          },
+          "backdrop": "city",
+          "light": {
+            "type": "overhead",
+            "x": 0.5
+          }
+        }
+      }
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Illustrative informational display",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Investigation board with no accused individual identified.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_unsolved"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "UNSOLVED KILLINGS",
+        "items": [
+          {
+            "type": "note",
+            "text": "Seven victims"
+          },
+          {
+            "type": "document",
+            "text": "Tampering investigated"
+          },
+          {
+            "type": "photo_placeholder",
+            "text": "No murder conviction"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Illustrative informational display",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Illustrative typed summary distinguish extortion from unsolved deaths.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_extortion"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "DISTINCT CHARGES",
+        "lines": [
+          "Extortion conviction",
+          "No murder conviction",
+          "Investigations continued",
+          "Different legal offenses"
+        ]
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "pharmacy_1982",
+        "lighting": "daylight"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Stylized medicine shelf of generic unbranded boxes, muted 1980s setting.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_packaging"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "wide",
+        "lighting": "daylight",
+        "figures": [
+          {
+            "cast_id": "investigator",
+            "start": [
+              0.0,
+              0.3
+            ],
+            "pose": "stand"
+          }
+        ],
+        "props": [],
+        "base_setting": "pharmacy_1982",
+        "spec": {
+          "kind": "interior",
+          "time": "day",
+          "weather": "clear",
+          "items": [
+            {
+              "type": "cabinet",
+              "layer": "back",
+              "x": 0.2,
+              "scale": 1.3,
+              "flip": false,
+              "color": "#ffffff"
+            },
+            {
+              "type": "cabinet",
+              "layer": "back",
+              "x": 0.8,
+              "scale": 1.3,
+              "flip": true,
+              "color": "#ffffff"
+            },
+            {
+              "type": "wall_shelf",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.4,
+              "flip": false,
+              "y": 0.4,
+              "color": "#b0bec5"
+            },
+            {
+              "type": "clock",
+              "layer": "wall",
+              "x": 0.15,
+              "scale": 0.6,
+              "flip": false,
+              "y": 0.15,
+              "color": "#37474f"
+            },
+            {
+              "type": "cash_register",
+              "layer": "mid",
+              "x": 0.2,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#455a64"
+            },
+            {
+              "type": "bottle",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 0.7,
+              "flip": false,
+              "color": "#ff8a65"
+            },
+            {
+              "type": "plant",
+              "layer": "mid",
+              "x": 0.88,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#2e7d32"
+            },
+            {
+              "type": "plant",
+              "layer": "front",
+              "x": 0.12,
+              "scale": 1.5,
+              "flip": false,
+              "color": "#1b5e20"
+            }
+          ],
+          "wall": {
+            "style": "tiles",
+            "color": "#eceff1"
+          },
+          "floor": {
+            "style": "tile",
+            "color": "#cfd8dc"
+          },
+          "backdrop": "city",
+          "light": {
+            "type": "neon",
+            "x": 0.5
+          }
+        }
+      }
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "insert",
+        "lighting": "daylight"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Generic medicine bottle with sealed cap and foil symbol, illustrative only.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_packaging"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "dolly_in",
+        "lighting": "daylight",
+        "figures": [],
+        "props": [
+          "sealed_bottle"
+        ],
+        "base_setting": "insert",
+        "spec": {
+          "kind": "interior",
+          "time": "day",
+          "weather": "clear",
+          "items": [
+            {
+              "type": "table",
+              "layer": "back",
+              "x": 0.5,
+              "scale": 1.4,
+              "flip": false,
+              "color": "#455a64"
+            },
+            {
+              "type": "window",
+              "layer": "wall",
+              "x": 0.2,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.3,
+              "color": "#ffffff"
+            },
+            {
+              "type": "monitors",
+              "layer": "wall",
+              "x": 0.8,
+              "scale": 1.1,
+              "flip": false,
+              "y": 0.3,
+              "color": "#263238"
+            },
+            {
+              "type": "bottle",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#d84315"
+            },
+            {
+              "type": "papers",
+              "layer": "mid",
+              "x": 0.3,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#cfd8dc"
+            },
+            {
+              "type": "briefcase",
+              "layer": "mid",
+              "x": 0.7,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#3e2723"
+            },
+            {
+              "type": "desk_lamp",
+              "layer": "mid",
+              "x": 0.6,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#fbc02d"
+            },
+            {
+              "type": "chair",
+              "layer": "back",
+              "x": 0.15,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#212121"
+            }
+          ],
+          "wall": {
+            "style": "concrete",
+            "color": "#78909c"
+          },
+          "floor": {
+            "style": "concrete",
+            "color": "#546e7a"
+          },
+          "backdrop": "city",
+          "light": {
+            "type": "lamp",
+            "x": 0.7
+          }
+        }
+      }
+    },
+    {
+      "scene_id": "s09",
+      "order": 9,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Illustrative informational display",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Illustrative government-style plain information card, not an authentic document.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_regulatory"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "PACKAGING CHANGES",
+        "lines": [
+          "Safety seals introduced",
+          "Tamper-evident features",
+          "Federal rules followed",
+          "1982 poisoning response"
+        ]
+      }
+    },
+    {
+      "scene_id": "s10",
+      "order": 10,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "title_card",
+      "character_action": "Illustrative informational display",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Stylized neutral sealed medicine package and dark background.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_unsolved"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "text": "CASE UNSOLVED"
+      }
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.5,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "reconstruction_note": "Illustrated dramatization of documented events, not documentary footage; locations, props, and people may be symbolic.",
+    "sources_in_description": true
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "chatgpt",
+    "created_at": "2026-11-18",
+    "script_model": "GPT-6",
+    "editorial_review": "sources cataloged, pre-render check required"
+  },
+  "timing": "audio_led"
+}
