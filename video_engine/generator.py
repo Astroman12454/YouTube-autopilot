@@ -338,12 +338,12 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
             cuts = [scene_starts[sp.scene_id] for sp in passed]
             music_track = write_track(total_s, run_dir / "work" / "music.wav", style=mstyle, cuts=cuts,
                                       bpm=mcfg.get("bpm", 64))
-            manifest["music"] = {"source": "synth", "style": mstyle, "volume": mcfg.get("volume", 0.16)}
+            manifest["music"] = {"source": "synth", "style": mstyle, "volume": mcfg.get("volume", 0.3)}
         except Exception as err:  # noqa: BLE001 — la música nunca debe tumbar el render
             log.log("music_error", error=str(err)[:300])
     final = final_mix(video, narration, subs, out_dir / "final.mp4", 0.0,
                       AMBIENT_VOLUME, o["loudness_lufs"], burn_subs=subs is not None and o.get("burn_subtitles", False), sfx=sfx_track,
-                      music=music_track, music_volume=mcfg.get("volume", 0.16))
+                      music=music_track, music_volume=mcfg.get("volume", 0.3))
     qa = check_final(final, cfg)
     manifest["video"] = {"path": str(final), "width": qa["width"], "height": qa["height"],
                          "duration_s": qa["duration_s"], "fps": o["fps"]}

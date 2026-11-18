@@ -63,5 +63,5 @@ budget:
 music:
   enabled: true
   style: auto   # auto = según la tónica del caso (dread/pursuit/mystery); o fija uno
-  volume: 0.16
+  volume: 0.3
   bpm: 64

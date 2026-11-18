@@ -97,7 +97,7 @@ def final_mix(video: Path, narration: Path, subs_ass: Path | None, dest: Path, n
         # música: graves y agudos intactos, hueco en la banda de la voz y ducking suave (sigue presente entre frases)
         afilter += (f"[{mus_idx}:a]aresample=48000,aformat=channel_layouts=stereo,"
                     f"equalizer=f=1200:t=q:w=1.4:g=-6,volume={music_volume},{pad}[mus0];"
-                    f"[mus0][nar3]sidechaincompress=threshold=0.02:ratio=5:attack=40:release=700[mus];")
+                    f"[mus0][nar3]sidechaincompress=threshold=0.05:ratio=3:attack=30:release=350[mus];")
         mix.append("[mus]")
     afilter += (f"{''.join(mix)}amix=inputs={len(mix)}:duration=first:normalize=0,"
                 f"loudnorm=I={lufs}:TP=-1.5:LRA=11[aout]")
