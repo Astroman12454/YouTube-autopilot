@@ -21,7 +21,7 @@ class ReleaseTest(unittest.TestCase):
         self.assertFalse(r["editorial_approved"])
         self.assertEqual(r["status"],"DRAFT_NOT_AUTHORIZED")
         self.assertEqual(len({x["title"] for x in r["channels"].values()}),3)
-        self.assertTrue(all("Dramatized" in x["text"] for x in r["channels"].values()))
+        self.assertTrue(all("AI-generated illustrated reconstruction" in x["text"] for x in r["channels"].values()))
         self.assertTrue(all("\n" in x["text"] for x in r["channels"].values()))
     def test_bad_audio_fails(self):
         self.manifest["qa"]["checks"][2]["passed"]=False
