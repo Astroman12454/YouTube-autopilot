@@ -1,0 +1,602 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-18-gardner-museum-1990-01-en",
+  "language": "en-US",
+  "target_duration_s": 45,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "gardner-museum-1990",
+    "title": "Isabella Stewart Gardner Museum Heist",
+    "jurisdiction": "Massachusetts, USA",
+    "event_date": "1990-03-18",
+    "judicial_status": "unsolved",
+    "judicial_status_source_ids": [
+      "fbi_official"
+    ],
+    "judicial_status_checked_at": "2026-11-18"
+  },
+  "persons": [],
+  "sources": [
+    {
+      "source_id": "fbi_official",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/isabella-stewart-gardner-museum-heist",
+      "accessed_at": "2026-11-18",
+      "independence_group": "fbi"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "Thirteen artworks were seized from a Boston museum in 1990.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_official"
+      ],
+      "evidence_quote": "only on official, secure websites. Isabella Stewart Gardner Museum Heist Isabella Stewart Gardner Museum Heist In 1990, 13 artworks were seized from a Boston museum, the largest property crime in"
+    },
+    {
+      "claim_id": "c02",
+      "text": "Two men dressed as police officers rang the night bell.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_official"
+      ],
+      "evidence_quote": "artworks were seized from a Boston museum, the largest property crime in U.S. history On March 18, 1990, two men dressed as police officers rang the night bell for the"
+    },
+    {
+      "claim_id": "c03",
+      "text": "The intruders tied up security guards in the museum basement.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_official"
+      ],
+      "evidence_quote": "claiming they were responding to a disturbance. Once inside, they overpowered and tied up the security guards in the basement. Then, they spent the next 81 minutes seizing 13 works"
+    },
+    {
+      "claim_id": "c04",
+      "text": "The thieves spent eighty-one minutes seizing thirteen works of art.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_official"
+      ],
+      "evidence_quote": "claiming they were responding to a disturbance. Once inside, they overpowered and tied up the security guards in the basement. Then, they spent the next 81 minutes seizing 13 works"
+    },
+    {
+      "claim_id": "c05",
+      "text": "The stolen art was valued at over five hundred million.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_official"
+      ],
+      "evidence_quote": "the basement. Then, they spent the next 81 minutes seizing 13 works of art valued at over $500 million at the time of the heist, making it the largest property"
+    },
+    {
+      "claim_id": "c06",
+      "text": "Isabella Stewart Gardner opened the museum in nineteen hundred three.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_official"
+      ],
+      "evidence_quote": "36 in existence. In addition, they left a living masterpiece incomplete—the Isabella Stewart Gardner Museum itself. Its namesake, Isabella Stewart Gardner, opened the museum in 1903. She curated and designed"
+    },
+    {
+      "claim_id": "c07",
+      "text": "The museum displayed empty frames starting in nineteen ninety four.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_official"
+      ],
+      "evidence_quote": "The museum decided to display the empty frames in 1994, four years after the heist. It's an intentional choice designed to send a message to the public—a reminder of what"
+    },
+    {
+      "claim_id": "c08",
+      "text": "The FBI Boston Field Office continues to investigate the case.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_official"
+      ],
+      "evidence_quote": "was once there will someday return. The FBI’s Boston Field Office continues to investigate the case in partnership with the museum and the Massachusetts U.S. Attorney’s Office, following leads around"
+    },
+    {
+      "claim_id": "c09",
+      "text": "Stolen items are listed in the National Stolen Art File.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_official"
+      ],
+      "evidence_quote": "the Isabella Stewart Gardner Museum is listed in the National Stolen Art File (NSAF) , an online database of stolen art and cultural property. If you have information on any"
+    },
+    {
+      "claim_id": "c10",
+      "text": "The museum offers a ten million dollar reward for art.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_official"
+      ],
+      "evidence_quote": "continues to offer a reward of up to $10 million for return of the art in good condition—with any information. You can also access the NSAF database in the palm"
+    }
+  ],
+  "cast": [],
+  "style": {
+    "look": "Illustrated 2D investigation, ink and paper texture, original graphics",
+    "render_style": "illustrated_2d",
+    "music": "tension_v2",
+    "violence_level": "none",
+    "global_negative": "gore, identifiable people, fake archival records, graphic violence"
+  },
+  "timing": "audio_led",
+  "narration": {
+    "full_text": "Thirteen artworks were seized from a Boston museum in 1990. Two men dressed as police officers rang the night bell. The intruders tied up security guards in the museum basement. The thieves spent eighty-one minutes seizing thirteen works of art. The stolen art was valued at over five hundred million. Isabella Stewart Gardner opened the museum in nineteen hundred three. The museum displayed empty frames starting in nineteen ninety four. The FBI Boston Field Office continues to investigate the case. Stolen items are listed in the National Stolen Art File. The museum offers a ten million dollar reward for art.",
+    "voice": {
+      "style_prompt": "Calm, serious American English documentary narrator; empathetic and non-sensational",
+      "voice_name": "Charon"
+    },
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "Thirteen artworks were seized from a Boston museum in 1990.",
+        "claim_ids": [
+          "c01"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "Two men dressed as police officers rang the night bell.",
+        "claim_ids": [
+          "c02"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "The intruders tied up security guards in the museum basement.",
+        "claim_ids": [
+          "c03"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "The thieves spent eighty-one minutes seizing thirteen works of art.",
+        "claim_ids": [
+          "c04"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "The stolen art was valued at over five hundred million.",
+        "claim_ids": [
+          "c05"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "Isabella Stewart Gardner opened the museum in nineteen hundred three.",
+        "claim_ids": [
+          "c06"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "The museum displayed empty frames starting in nineteen ninety four.",
+        "claim_ids": [
+          "c07"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "The FBI Boston Field Office continues to investigate the case.",
+        "claim_ids": [
+          "c08"
+        ]
+      },
+      {
+        "scene_id": "s09",
+        "text": "Stolen items are listed in the National Stolen Art File.",
+        "claim_ids": [
+          "c09"
+        ]
+      },
+      {
+        "scene_id": "s10",
+        "text": "The museum offers a ten million dollar reward for art.",
+        "claim_ids": [
+          "c10"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Illustrated historical investigation case file with animated text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vertical frame, neutral documentary source card, paper grain, readable typography, no fabricated artifacts",
+      "board": {
+        "title": "CASE FILE / 01",
+        "lines": [
+          "Thirteen artworks were seiz",
+          "from a Boston museum",
+          "in 1990",
+          "Source: FBI case archive",
+          "Illustrative summary"
+        ]
+      },
+      "evidence_basis": {
+        "claim_ids": [
+          "c01"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Illustrated historical investigation case file with animated text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vertical frame, neutral documentary source card, paper grain, readable typography, no fabricated artifacts",
+      "board": {
+        "title": "CASE FILE / 02",
+        "lines": [
+          "Two men dressed as",
+          "police officers rang the",
+          "night bell",
+          "Source: FBI case archive",
+          "Illustrative summary"
+        ]
+      },
+      "evidence_basis": {
+        "claim_ids": [
+          "c02"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Illustrated historical investigation case file with animated text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vertical frame, neutral documentary source card, paper grain, readable typography, no fabricated artifacts",
+      "board": {
+        "title": "CASE FILE / 03",
+        "lines": [
+          "The intruders tied up",
+          "security guards in the",
+          "museum basement",
+          "Source: FBI case archive",
+          "Illustrative summary"
+        ]
+      },
+      "evidence_basis": {
+        "claim_ids": [
+          "c03"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Illustrated historical investigation case file with animated text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vertical frame, neutral documentary source card, paper grain, readable typography, no fabricated artifacts",
+      "board": {
+        "title": "CASE FILE / 04",
+        "lines": [
+          "The thieves spent eighty-on",
+          "minutes seizing thirteen wo",
+          "of art",
+          "Source: FBI case archive",
+          "Illustrative summary"
+        ]
+      },
+      "evidence_basis": {
+        "claim_ids": [
+          "c04"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Illustrated historical investigation case file with animated text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vertical frame, neutral documentary source card, paper grain, readable typography, no fabricated artifacts",
+      "board": {
+        "title": "CASE FILE / 05",
+        "lines": [
+          "The stolen art was",
+          "valued at over five",
+          "hundred million",
+          "Source: FBI case archive",
+          "Illustrative summary"
+        ]
+      },
+      "evidence_basis": {
+        "claim_ids": [
+          "c05"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Illustrated historical investigation case file with animated text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vertical frame, neutral documentary source card, paper grain, readable typography, no fabricated artifacts",
+      "board": {
+        "title": "CASE FILE / 06",
+        "lines": [
+          "Isabella Stewart Gardner op",
+          "the museum in nineteen",
+          "hundred three",
+          "Source: FBI case archive",
+          "Illustrative summary"
+        ]
+      },
+      "evidence_basis": {
+        "claim_ids": [
+          "c06"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Illustrated historical investigation case file with animated text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vertical frame, neutral documentary source card, paper grain, readable typography, no fabricated artifacts",
+      "board": {
+        "title": "CASE FILE / 07",
+        "lines": [
+          "The museum displayed empty",
+          "frames starting in nineteen",
+          "ninety four",
+          "Source: FBI case archive",
+          "Illustrative summary"
+        ]
+      },
+      "evidence_basis": {
+        "claim_ids": [
+          "c07"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Illustrated historical investigation case file with animated text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vertical frame, neutral documentary source card, paper grain, readable typography, no fabricated artifacts",
+      "board": {
+        "title": "CASE FILE / 08",
+        "lines": [
+          "The FBI Boston Field",
+          "Office continues to investi",
+          "the case",
+          "Source: FBI case archive",
+          "Illustrative summary"
+        ]
+      },
+      "evidence_basis": {
+        "claim_ids": [
+          "c08"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null
+    },
+    {
+      "scene_id": "s09",
+      "order": 9,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Illustrated historical investigation case file with animated text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vertical frame, neutral documentary source card, paper grain, readable typography, no fabricated artifacts",
+      "board": {
+        "title": "CASE FILE / 09",
+        "lines": [
+          "Stolen items are listed",
+          "in the National Stolen",
+          "Art File",
+          "Source: FBI case archive",
+          "Illustrative summary"
+        ]
+      },
+      "evidence_basis": {
+        "claim_ids": [
+          "c09"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null
+    },
+    {
+      "scene_id": "s10",
+      "order": 10,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Illustrated historical investigation case file with animated text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vertical frame, neutral documentary source card, paper grain, readable typography, no fabricated artifacts",
+      "board": {
+        "title": "CASE FILE / 10",
+        "lines": [
+          "The museum offers a",
+          "ten million dollar reward",
+          "for art",
+          "Source: FBI case archive",
+          "Illustrative summary"
+        ]
+      },
+      "evidence_basis": {
+        "claim_ids": [
+          "c10"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.5,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": true,
+    "reconstruction_note": "Original AI-generated 2D illustrations, not original case records or footage."
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "gemini-source-grounded-autodirector",
+    "created_at": "2026-11-18",
+    "source_audit": "two-stage automated checks, human approval still required"
+  }
+}
