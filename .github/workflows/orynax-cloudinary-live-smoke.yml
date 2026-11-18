@@ -1,0 +1,38 @@
+name: ORYNAX - Live Cloudinary Upload Smoke Test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/orynax-cloudinary-live-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate clearly labeled synthetic non-crime test MP4
+        run: |
+          ffmpeg -hide_banner -loglevel error -y -f lavfi -i "testsrc=size=720x1280:rate=12" -f lavfi -i "sine=frequency=380:sample_rate=44100" -t 8 -c:v libx264 -preset veryfast -crf 24 -pix_fmt yuv420p -c:a aac -b:a 48k /tmp/orynax-smoke.mp4
+          test "$(stat -c%s /tmp/orynax-smoke.mp4)" -gt 100000
+      - name: Upload test media to real Cloudinary and verify public HTTPS
+        env:
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          CLOUDINARY_UPLOAD_ENABLED: YES
+        run: |
+          python3 publisher/cloudinary_upload.py --video /tmp/orynax-smoke.mp4 --episode-id 2026-11-18-cloudinary-smoke-en --output /tmp/orynax-cloudinary-smoke.json --execute
+          python3 - <<'PY'
+          import json
+          p=json.load(open("/tmp/orynax-cloudinary-smoke.json"))
+          assert p["uploaded"] and p["public_access_verified"]
+          print("Real Cloudinary test upload verified; no social media publication")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orynax-cloudinary-live-smoke-report
+          path: /tmp/orynax-cloudinary-smoke.json
+          retention-days: 14
