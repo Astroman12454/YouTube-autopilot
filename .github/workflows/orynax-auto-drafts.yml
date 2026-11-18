@@ -1,0 +1,32 @@
+name: ORYNAX - Auto-Prepare All New Render Drafts
+on:
+  workflow_run:
+    workflows: ["Video Engine"]
+    types: [completed]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'publisher/batch_drafts.py'
+      - 'publisher/test_batch_drafts.py'
+      - '.github/workflows/orynax-auto-drafts.yml'
+permissions:
+  contents: read
+jobs:
+  drafts:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests (no publish)
+        run: python3 -m unittest discover -s publisher -p 'test_*.py' -v
+      - name: Fetch render manifest trees
+        run: git fetch --depth=1 origin renders
+      - name: Generate safe ready-render publishing drafts
+        run: python3 publisher/batch_drafts.py --editorials publisher/editorials --output-dir /tmp/orynax-batch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orynax-auto-publishing-drafts
+          path: /tmp/orynax-batch/*.json
+          retention-days: 14
