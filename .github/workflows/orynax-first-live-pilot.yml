@@ -1,0 +1,58 @@
+name: ORYNAX - First Live Release (One-episode Pilot)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/orynax-first-live-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: orynax-publisher-exclusive
+  cancel-in-progress: false
+jobs:
+  first_release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch immutable reviewed DB Cooper MP4
+        run: |
+          git fetch --depth=1 origin renders
+          git show origin/renders:renders_out/2026-11-18-db-cooper-flight-305-01-en/final.mp4 > /tmp/orynax-first.mp4
+          git show origin/renders:renders_out/2026-11-18-db-cooper-flight-305-01-en/manifest.json > /tmp/orynax-first-manifest.json
+          echo "Checking SHA256 of previously reviewed source-verified final render"
+          printf '%s  %s\n' a162b6cef501fd02d1ea6c54bd7b58324f2a24f5693867615a863ef8bc9593ee /tmp/orynax-first.mp4 | sha256sum --check
+      - name: Schedule the one reviewed documentary on three connected channels
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          ORYNAX_PUBLISH_ENABLED: YES
+        run: |
+          PYTHONPATH=publisher python3 publisher/autopilot_publish.py \
+            --episode-id 2026-11-18-db-cooper-flight-305-01-en \
+            --manifest /tmp/orynax-first-manifest.json \
+            --editorial publisher/editorials/2026-11-18-db-cooper-flight-305-01-en.json \
+            --video /tmp/orynax-first.mp4 \
+            --approval publisher/approvals/2026-11-18-db-cooper-flight-305-01-en.json \
+            --output /tmp/orynax-first-publish-result.json --execute
+      - name: Verify resulting Buffer post states in read-only mode
+        if: success()
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          PYTHONPATH=publisher python3 publisher/buffer_status.py \
+             --posts-file /tmp/orynax-first-publish-result.json \
+             --output /tmp/orynax-first-post-status.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orynax-one-time-live-pilot-result
+          path: |
+            /tmp/orynax-first-publish-result.json
+            /tmp/orynax-first-post-status.json
+          retention-days: 30
