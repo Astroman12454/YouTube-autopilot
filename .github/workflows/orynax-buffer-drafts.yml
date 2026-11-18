@@ -22,6 +22,8 @@ on:
       - 'publisher/buffer_drafts.py'
       - 'publisher/buffer_preview.py'
       - 'publisher/test_buffer_drafts.py'
+      - 'publisher/test_buffer_preview.py'
+      - 'publisher/test_buffer_metadata.py'
       - '.github/workflows/orynax-buffer-drafts.yml'
 permissions:
   contents: read
