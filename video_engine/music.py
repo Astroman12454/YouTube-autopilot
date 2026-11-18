@@ -400,8 +400,8 @@ STYLES.update({"dread": lambda d, cuts, bpm: dread(d, cuts),
 _KEYWORDS = {
     "dread": ["murder", "killed", "killer", "killing", "poison", "died", "death", "dead", "victims", "strangl",
               "stabb", "serial", "asesin", "muert", "crimen"],
-    "pursuit": ["fbi", "hijack", "heist", "robbery", "robber", "ransom", "manhunt", "chase", "fugitive", "escape",
-                "bank", "parachut", "arrest", "agents", "atraco", "secuestro", "persecuc"],
+    "pursuit": ["fbi", "hijack", "ransom", "manhunt", "chase", "fugitive", "escape",
+                "parachut", "arrest", "agents", "secuestro", "persecuc"],
     "mystery": ["unsolved", "vanished", "disappear", "missing", "unknown", "never seen", "mystery", "desapar", "misterio"],
 }
 

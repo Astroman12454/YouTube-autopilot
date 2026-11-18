@@ -17,7 +17,7 @@ from ..config import ENGINE_DIR
 from .base import Capabilities, PollResult, ProviderError, VideoJob, VideoProvider
 
 RENDER_DIR = ENGINE_DIR / "render3d"
-BOARD_TYPES = ("evidence_board", "title_card", "document", "calendar")
+BOARD_TYPES = ("evidence_board", "title_card", "document", "calendar", "map", "timeline")
 
 
 def build_props(job: VideoJob) -> tuple[str, dict]:
@@ -27,7 +27,7 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
     if shot in BOARD_TYPES:
         board = dict(scene.get("board") or {})
         board.update({"duration_s": job.duration_s, "shot_type": shot,
-                      "lower_third": scene.get("lower_third")})
+                      "lower_third": scene.get("lower_third"), "hook": bool(scene.get("_hook"))})
         return "Board2D", board
     st = scene.get("staging") or {}
     figures = []
@@ -57,6 +57,7 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
         "label": None,  # sin rótulo superior (decisión de Luis, 18/11/2026); la divulgación va en la descripción
         "lower_third": scene.get("lower_third"),
         "props": st.get("props", []),
+        "hook": bool(scene.get("_hook")),
     }
     comp = "Scene2D" if job.extra.get("render_style") == "illustrated_2d" else "Scene3D"
     return comp, props

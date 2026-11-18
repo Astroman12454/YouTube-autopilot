@@ -114,3 +114,24 @@ def final_mix(video: Path, narration: Path, subs_ass: Path | None, dest: Path, n
     dest.parent.mkdir(parents=True, exist_ok=True)
     _run(cmd)
     return dest
+
+
+FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+
+def make_cover(video: Path, title: str, at_s: float, dest: Path, width: int = 1080) -> Path | None:
+    """Portada vertical: fotograma representativo + título grande arriba (para TikTok/Reels/miniatura)."""
+    import textwrap
+    lines = textwrap.wrap((title or "").upper(), 16)[:4]
+    txt = dest.with_suffix(".txt")
+    txt.write_text("\n".join(lines), encoding="utf-8")
+    font = FONT_BOLD if Path(FONT_BOLD).exists() else ""
+    draw = (f"drawtext=textfile={txt}:fontfile={font}:fontsize=96:fontcolor=white:line_spacing=14:"
+            f"box=1:boxcolor=black@0.62:boxborderw=28:x=(w-text_w)/2:y=300") if lines else "null"
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{max(0.0, at_s):.2f}", "-i", str(video), "-frames:v", "1",
+           "-vf", f"scale={width}:-2,eq=contrast=1.08:saturation=1.1,{draw}", "-q:v", "2", str(dest)]
+    try:
+        subprocess.run(cmd, check=True, timeout=120)
+        return dest
+    except Exception:  # noqa: BLE001 — la portada es opcional
+        return None

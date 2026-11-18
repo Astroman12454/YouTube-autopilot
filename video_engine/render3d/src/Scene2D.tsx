@@ -39,17 +39,32 @@ const Person: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, total
   const z3 = f.walk_to ? f.z + (f.walk_to[1] - f.z) * e : f.z;
   const walking = !!f.walk_to && p < 1;
   const swing = walking ? Math.sin(t * 8) * 18 : 0;
-  const bob = walking ? Math.abs(Math.sin(t * 8)) * -6 : Math.sin(t * 1.5) * 1.5;
+  const sitting = f.pose === "sit" && !f.walk_to;
+  const bob = (walking ? Math.abs(Math.sin(t * 8)) * -6 : Math.sin(t * 1.5) * 1.5) + (sitting ? 120 : 0);
   const facing = f.walk_to ? Math.sign(f.walk_to[0] - f.x || 1) : 1;
   const scale = (0.95 + z3 * 0.09) * (f.height ?? 1);
   const sx = W / 2 + x3 * 250;
   const sy = GROUND + z3 * 55;
 
-  const legs = (
+  const fem = tr.presentation === "female";
+  const pose = f.pose ?? "stand";
+  const sit = pose === "sit" && !walking;
+  const legs = sit ? (
+    <g>
+      {[-1, 1].map((s) => (
+        <g key={s}>
+          <path d={`M ${s * 14 - 20} -280 L ${150} ${-280 + s * 6} L ${150} ${-240 + s * 6} L ${s * 14 - 20} -240 Z`} fill={fem ? shade(skin, 0.9) : shade(cloth, 0.62)} stroke={INK} strokeWidth={5} />
+          <path d={`M ${132} ${-250} L ${168} ${-250} L ${164} -140 L ${136} -140 Z`} fill={fem ? shade(skin, 0.9) : shade(cloth, 0.62)} stroke={INK} strokeWidth={5} />
+          <path d={`M 130 -142 Q 170 -146 190 -124 L 128 -122 Z`} fill="#141210" stroke={INK} strokeWidth={4} />
+        </g>
+      ))}
+    </g>
+  ) : (
     <g>
       {[-1, 1].map((s) => (
         <g key={s} transform={`rotate(${s * swing} 0 -270)`}>
-          <path d={`M ${s * 22 - 18} -270 L ${s * 22 + 18} -270 L ${s * 22 + 14} -20 L ${s * 22 - 14} -20 Z`} fill={shade(cloth, 0.62)} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+          <path d={fem ? `M ${s * 20 - 12} -270 L ${s * 20 + 12} -270 L ${s * 20 + 10} -20 L ${s * 20 - 10} -20 Z` : `M ${s * 22 - 18} -270 L ${s * 22 + 18} -270 L ${s * 22 + 14} -20 L ${s * 22 - 14} -20 Z`}
+            fill={fem ? shade(skin, 0.9) : shade(cloth, 0.62)} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
           <path d={`M ${s * 22 - 18} -22 Q ${s * 22 + 30 * facing} -26 ${s * 22 + 34 * facing} -4 L ${s * 22 - 20} -2 Z`} fill="#141210" stroke={INK} strokeWidth={4} />
         </g>
       ))}
@@ -60,28 +75,61 @@ const Person: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, total
     <g>
       <path d={`M ${-torsoW} -470 Q 0 -500 ${torsoW} -470 L ${torsoW * 0.92} -255 Q 0 -240 ${-torsoW * 0.92} -255 Z`}
         fill={cloth} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-      {/* camisa, solapas y corbata */}
-      <path d={`M -26 -478 L 0 -420 L 26 -478 Z`} fill="#ece6da" stroke={INK} strokeWidth={4} />
-      <path d={`M -8 -440 L 8 -440 L 12 -330 L 0 -312 L -12 -330 Z`} fill={shade(cloth, 0.45)} stroke={INK} strokeWidth={3} />
-      <path d={`M -28 -480 L -50 -380 L -6 -430 Z`} fill={shade(cloth, 0.85)} stroke={INK} strokeWidth={4} />
-      <path d={`M 28 -480 L 50 -380 L 6 -430 Z`} fill={shade(cloth, 0.85)} stroke={INK} strokeWidth={4} />
+      {fem ? (
+        <g>
+          {/* blusa con cuello redondo y falda de vuelo hasta la rodilla */}
+          <path d={`M -34 -478 Q 0 -440 34 -478`} fill="none" stroke={INK} strokeWidth={4} />
+          <path d={`M ${-torsoW * 0.92} -262 L ${torsoW * 0.92} -262 L ${torsoW * 1.25} ${sit ? -230 : -130} L ${-torsoW * 1.25} ${sit ? -230 : -130} Z`}
+            fill={shade(cloth, 0.8)} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+          <path d={`M ${-torsoW * 0.92} -262 L ${torsoW * 0.92} -262`} stroke={shade(cloth, 0.5)} strokeWidth={10} />
+        </g>
+      ) : (
+        <g>
+          <path d={`M -26 -478 L 0 -420 L 26 -478 Z`} fill="#ece6da" stroke={INK} strokeWidth={4} />
+          <path d={`M -8 -440 L 8 -440 L 12 -330 L 0 -312 L -12 -330 Z`} fill={shade(cloth, 0.45)} stroke={INK} strokeWidth={3} />
+          <path d={`M -28 -480 L -50 -380 L -6 -430 Z`} fill={shade(cloth, 0.85)} stroke={INK} strokeWidth={4} />
+          <path d={`M 28 -480 L 50 -380 L 6 -430 Z`} fill={shade(cloth, 0.85)} stroke={INK} strokeWidth={4} />
+        </g>
+      )}
       {/* sombreado lateral */}
       <path d={`M ${torsoW * 0.35} -470 Q ${torsoW} -470 ${torsoW} -470 L ${torsoW * 0.92} -255 L ${torsoW * 0.45} -255 Z`} fill="rgba(0,0,0,.18)" />
     </g>
   );
-  const arms = [-1, 1].map((s) => (
-    <g key={s} transform={`rotate(${-s * swing * 0.9} ${s * torsoW * 0.95} -455)`}>
+  const armRot = (s: number) => {
+    if (s === 1 && pose === "point") return -82 + Math.sin(t * 2) * 3;
+    if (s === 1 && pose === "phone") return -150;
+    if (sit) return s === 1 ? -55 : -40;
+    return -s * swing * 0.9;
+  };
+  const arms = [-1, 1].map((s) => (s === 1 && pose === "phone") ? (
+    <g key={s}>
+      {/* brazo doblado con el auricular junto a la oreja */}
+      <path d={`M ${torsoW * 0.95} -455 L ${torsoW * 1.25} -350 L 70 -520`} fill="none" stroke={INK} strokeWidth={50} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={`M ${torsoW * 0.95} -455 L ${torsoW * 1.25} -350 L 70 -520`} fill="none" stroke={shade(cloth, 0.9)} strokeWidth={38} strokeLinejoin="round" strokeLinecap="round" />
+      <rect x={34} y={-620} width={46} height={120} rx={18} fill="#141414" stroke={INK} strokeWidth={4} transform="rotate(-15 57 -560)" />
+      <circle cx={66} cy={-526} r={17} fill={skin} stroke={INK} strokeWidth={4} />
+    </g>
+  ) : (
+    <g key={s} transform={`rotate(${armRot(s)} ${s * torsoW * 0.95} -455)`}>
       <path d={`M ${s * torsoW * 0.95 - 22} -462 L ${s * torsoW * 0.95 + 22} -462 L ${s * torsoW * 1.0 + 16} -290 L ${s * torsoW * 1.0 - 16} -290 Z`}
         fill={shade(cloth, s === facing ? 0.9 : 0.75)} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
       <circle cx={s * torsoW * 1.0} cy={-282} r={17} fill={skin} stroke={INK} strokeWidth={4} />
     </g>
   ));
   const headY = -560 + bob;
-  const style = tr.hair_style ?? "short";
+  const style = tr.hair_style ?? (fem ? "medium" : "short");
   return (
     <g transform={`translate(${sx} ${sy}) scale(${scale * facing} ${scale})`}
       style={f.silhouette ? { filter: "brightness(0.08) contrast(1.2)" } : undefined}>
-      <ellipse cx={0} cy={0} rx={110 * girth} ry={18} fill="rgba(0,0,0,.35)" />
+      <ellipse cx={sit ? 60 : 0} cy={0} rx={110 * girth} ry={18} fill="rgba(0,0,0,.35)" />
+      {sit && (
+        <g stroke={INK} strokeWidth={6} fill="#5b3b24">
+          <rect x={-90} y={-140} width={200} height={26} />
+          <rect x={-90} y={-380} width={26} height={266} />
+          <rect x={-86} y={-114} width={18} height={114} />
+          <rect x={88} y={-114} width={18} height={114} />
+        </g>
+      )}
       <g transform={`translate(0 ${bob})`}>
         {legs}
         {arms[0]}
@@ -96,11 +144,14 @@ const Person: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, total
       {style !== "bald" && (
         <path d={style === "receding"
           ? `M -66 ${headY - 6} Q -62 ${headY - 64} -20 ${headY - 70} Q -40 ${headY - 40} -54 ${headY - 2} Z`
+          : style === "medium"
+            ? `M -72 ${headY + 30} Q -86 ${headY - 92} 0 ${headY - 84} Q 86 ${headY - 92} 72 ${headY + 30} Q 64 ${headY - 34} 10 ${headY - 52} Q -60 ${headY - 34} -72 ${headY + 30}`
           : style === "long"
             ? `M -70 ${headY + 60} Q -84 ${headY - 92} 0 ${headY - 82} Q 84 ${headY - 92} 70 ${headY + 60} Q 56 ${headY - 30} 0 ${headY - 46} Q -56 ${headY - 30} -70 ${headY + 60}`
             : `M -68 ${headY - 2} Q -72 ${headY - 88} 0 ${headY - 82} Q 74 ${headY - 86} 68 ${headY - 6} Q 56 ${headY - 46} 0 ${headY - 50} Q -50 ${headY - 46} -68 ${headY - 2}`}
           fill={hair} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
       )}
+      {style === "ponytail" && <path d={`M -60 ${headY - 40} Q -130 ${headY - 10} -110 ${headY + 80} Q -90 ${headY + 10} -56 ${headY - 10} Z`} fill={hair} stroke={INK} strokeWidth={5} />}
       {/* ojos simplificados (sin rasgos identificables) */}
       <ellipse cx={14} cy={headY - 4} rx={6} ry={8} fill={INK} />
       <ellipse cx={42} cy={headY - 4} rx={6} ry={8} fill={INK} />
@@ -570,6 +621,222 @@ const InsertExtras: React.FC<{ props: string[] }> = ({ props }) => (
   </g>
 );
 
+
+/* ------------------------------------------------- escenarios v3 (genéricos) */
+const Courtroom: React.FC<{ t: number }> = ({ t }) => (
+  <g>
+    <defs><linearGradient id="crW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6b4a30" /><stop offset="1" stopColor="#3f2a1a" /></linearGradient></defs>
+    <rect width={W} height={GROUND} fill="url(#crW)" />
+    {Array.from({ length: 8 }).map((_, i) => <rect key={i} x={i * 140 + 10} y={220} width={120} height={560} fill="none" stroke="rgba(0,0,0,.28)" strokeWidth={6} />)}
+    {/* sello genérico sin texto */}
+    <circle cx={540} cy={420} r={110} fill="#b9975b" stroke={INK} strokeWidth={8} />
+    <circle cx={540} cy={420} r={78} fill="none" stroke="#7a5f33" strokeWidth={6} />
+    <path d="M 500 440 L 540 370 L 580 440 Z" fill="#7a5f33" />
+    {/* estrado del juez */}
+    <rect x={250} y={640} width={580} height={360} fill="#4e321e" stroke={INK} strokeWidth={8} />
+    <rect x={230} y={620} width={620} height={36} fill="#7a5233" stroke={INK} strokeWidth={8} />
+    {Array.from({ length: 4 }).map((_, i) => <rect key={i} x={280 + i * 140} y={690} width={110} height={270} fill="none" stroke="rgba(0,0,0,.3)" strokeWidth={5} />)}
+    {/* mazo */}
+    <g transform={`translate(760 600) rotate(${t < 0.6 ? -30 + t * 50 : 0})`}>
+      <rect x={-8} y={-8} width={100} height={16} fill="#3a2414" stroke={INK} strokeWidth={4} />
+      <rect x={-34} y={-26} width={44} height={52} rx={8} fill="#5b3b24" stroke={INK} strokeWidth={4} />
+    </g>
+    {/* tribuna del jurado */}
+    <rect x={0} y={900} width={210} height={380} fill="#5a3a22" stroke={INK} strokeWidth={6} />
+    {[0, 1, 2].map((i) => <circle key={i} cx={40 + i * 65} cy={870} r={26} fill="#1f1a16" />)}
+  </g>
+);
+const CourtTable: React.FC = () => (
+  <g>
+    <rect x={560} y={1250} width={560} height={40} fill="#7a5233" stroke={INK} strokeWidth={8} />
+    <rect x={580} y={1290} width={520} height={260} fill="#4e321e" stroke={INK} strokeWidth={8} />
+    <rect x={700} y={1218} width={160} height={36} fill="#efe6cf" stroke={INK} strokeWidth={4} transform="rotate(-4 780 1236)" />
+  </g>
+);
+
+const CarNight: React.FC<{ t: number }> = ({ t }) => (
+  <g>
+    <Street t={t} police={false} />
+    {/* sedán genérico aparcado con faros encendidos */}
+    <g transform="translate(560 1400)">
+      <polygon points="-310,-60 -900,40 -900,260 -310,40" fill="rgba(255,230,170,.18)" />
+      <path d="M -360 0 L -360 -110 Q -330 -150 -240 -160 L -150 -250 L 170 -250 L 250 -160 Q 350 -150 380 -110 L 380 0 Z" fill="#2c3644" stroke={INK} strokeWidth={8} />
+      <path d="M -130 -236 L 150 -236 L 210 -165 L -200 -165 Z" fill="#1a2230" stroke={INK} strokeWidth={5} />
+      <line x1={10} y1={-236} x2={10} y2={-165} stroke={INK} strokeWidth={6} />
+      <rect x={-362} y={-90} width={40} height={30} rx={8} fill="#ffe7a8" stroke={INK} strokeWidth={4} />
+      <rect x={340} y={-90} width={40} height={30} rx={6} fill="#a8261c" stroke={INK} strokeWidth={4} />
+      {[-220, 240].map((x) => <circle key={x} cx={x} cy={0} r={66} fill="#0b0b0c" stroke={INK} strokeWidth={8} />)}
+      {[-220, 240].map((x) => <circle key={`h${x}`} cx={x} cy={0} r={26} fill="#6f737a" />)}
+    </g>
+    {Array.from({ length: 70 }).map((_, i) => {
+      const x = (i * 97) % W;
+      const y = (i * 211 + t * 1200) % H;
+      return <line key={i} x1={x} y1={y} x2={x - 8} y2={y + 46} stroke="rgba(200,210,230,.22)" strokeWidth={2} />;
+    })}
+  </g>
+);
+
+const HouseInterior: React.FC<{ t: number; night: boolean }> = ({ t, night }) => (
+  <g>
+    <defs>
+      <pattern id="wp" width="80" height="80" patternUnits="userSpaceOnUse">
+        <rect width="80" height="80" fill={night ? "#4a4436" : "#a99f7e"} />
+        <path d="M 40 10 q 12 18 0 30 q -12 -12 0 -30" fill={night ? "#554e3e" : "#b8ad8b"} />
+      </pattern>
+      <radialGradient id="lampH" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="rgba(255,205,130,.6)" /><stop offset="1" stopColor="rgba(255,205,130,0)" /></radialGradient>
+    </defs>
+    <rect width={W} height={GROUND} fill="url(#wp)" />
+    <rect y={GROUND - 120} width={W} height={120} fill={night ? "#3b2a1c" : "#6e5236"} stroke={INK} strokeWidth={4} />
+    {/* ventana con cortinas */}
+    <rect x={560} y={360} width={360} height={460} fill={night ? "#121a2a" : "#bcd4e0"} stroke={INK} strokeWidth={10} />
+    <line x1={740} y1={360} x2={740} y2={820} stroke={INK} strokeWidth={8} />
+    <path d={`M 530 330 Q ${600 + Math.sin(t) * 6} 580 560 860 L 520 860 L 520 330 Z`} fill="#7d2f2a" stroke={INK} strokeWidth={5} />
+    <path d={`M 950 330 Q ${880 + Math.sin(t + 1) * 6} 580 920 860 L 960 860 L 960 330 Z`} fill="#7d2f2a" stroke={INK} strokeWidth={5} />
+    {/* cuadros sin imagen reconocible */}
+    <rect x={120} y={420} width={200} height={150} fill="#d8cfb6" stroke="#5b3b24" strokeWidth={14} />
+    <rect x={150} y={620} width={140} height={180} fill="#cfc6ad" stroke="#5b3b24" strokeWidth={12} />
+    {/* sofá y lámpara de pie */}
+    <g transform="translate(0 1100)">
+      <rect x={60} y={0} width={460} height={200} rx={30} fill="#5d6b57" stroke={INK} strokeWidth={8} />
+      <rect x={40} y={110} width={500} height={160} rx={30} fill="#6b7a64" stroke={INK} strokeWidth={8} />
+    </g>
+    <rect x={430} y={760} width={12} height={620} fill="#2a2420" />
+    <path d="M 380 760 L 492 760 L 470 680 L 402 680 Z" fill="#e7d5a8" stroke={INK} strokeWidth={5} />
+    {night && <circle cx={436} cy={760} r={380} fill="url(#lampH)" />}
+    {/* mesita con teléfono */}
+    <rect x={760} y={1150} width={240} height={30} fill="#5b3b24" stroke={INK} strokeWidth={6} />
+    <rect x={790} y={1180} width={20} height={200} fill="#3e2716" /><rect x={950} y={1180} width={20} height={200} fill="#3e2716" />
+    <g transform="translate(880 1120) scale(0.35)">
+      <path d="M -230 120 L -180 -110 Q 0 -150 180 -110 L 230 120 Q 0 150 -230 120 Z" fill="#141414" stroke={INK} strokeWidth={14} />
+      <path d="M -250 -170 Q -250 -230 -170 -230 L 170 -230 Q 250 -230 250 -170 L 200 -140 L -200 -140 Z" fill="#141414" stroke={INK} strokeWidth={14} />
+    </g>
+  </g>
+);
+
+const PrisonCorridor: React.FC<{ t: number }> = ({ t }) => {
+  const vx = W / 2, vy = 820;
+  return (
+    <g>
+      <rect width={W} height={H} fill="#7d8178" />
+      <path d={`M 0 0 L ${W} 0 L ${vx + 120} ${vy - 160} L ${vx - 120} ${vy - 160} Z`} fill="#62665e" stroke={INK} strokeWidth={5} />
+      <path d={`M 0 ${H} L ${W} ${H} L ${vx + 120} ${vy + 160} L ${vx - 120} ${vy + 160} Z`} fill="#4e514a" stroke={INK} strokeWidth={5} />
+      <rect x={vx - 120} y={vy - 160} width={240} height={320} fill="#2b2d29" stroke={INK} strokeWidth={6} />
+      {[0.12, 0.3, 0.5, 0.7].map((k, i) => {
+        const xl = (vx - 120) * k, top = (vy - 160) * k, bot = H - (H - vy - 160) * k;
+        const xr = W - (W - vx - 120) * k;
+        const w = 300 * (1 - k * 0.9);
+        return (
+          <g key={i}>
+            {Array.from({ length: 6 }).map((_, j) => <line key={`l${j}`} x1={xl + j * w / 6} y1={top + 40 + j * 8 * (1 - k)} x2={xl + j * w / 6} y2={bot - 40 - j * 8 * (1 - k)} stroke="#2a2b28" strokeWidth={10 * (1 - k * 0.7)} />)}
+            {Array.from({ length: 6 }).map((_, j) => <line key={`r${j}`} x1={xr - j * w / 6} y1={top + 40 + j * 8 * (1 - k)} x2={xr - j * w / 6} y2={bot - 40 - j * 8 * (1 - k)} stroke="#2a2b28" strokeWidth={10 * (1 - k * 0.7)} />)}
+            <rect x={vx - 40 * (1 - k)} y={top * 0.6 + 20} width={80 * (1 - k)} height={14} fill="#f2f0d8" opacity={0.8 + 0.2 * Math.sin(t * 31 + i)} />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+const Newsroom: React.FC<{ t: number }> = ({ t }) => (
+  <g>
+    <rect width={W} height={GROUND} fill="#cfc4a6" />
+    {[0, 1, 2].map((i) => <rect key={i} x={60 + i * 340} y={300} width={280} height={420} fill="#9fb3bd" stroke={INK} strokeWidth={8} />)}
+    <g transform="translate(540 230)"><circle r={60} fill="#f1ece1" stroke={INK} strokeWidth={6} /><line x1={0} y1={0} x2={0} y2={-42} stroke={INK} strokeWidth={5} /><line x1={0} y1={0} x2={Math.sin(t) * 34} y2={-Math.cos(t) * 34} stroke={INK} strokeWidth={5} /></g>
+    {[0, 1].map((r) => [0, 1, 2].map((i) => (
+      <g key={`${r}${i}`} transform={`translate(${170 + i * 370} ${900 + r * 230}) scale(${0.75 + r * 0.15})`}>
+        <rect x={-150} y={0} width={300} height={24} fill="#6e5236" stroke={INK} strokeWidth={5} />
+        <rect x={-60} y={-60} width={120} height={60} rx={8} fill="#2d2d2d" stroke={INK} strokeWidth={4} />
+        <rect x={-50} y={-90} width={100} height={34} fill="#f4f1ea" stroke={INK} strokeWidth={3} transform={`translate(0 ${Math.sin(t * 12 + i) * 2})`} />
+        <rect x={-140} y={24} width={14} height={170} fill="#3e2716" /><rect x={126} y={24} width={14} height={170} fill="#3e2716" />
+      </g>
+    )))}
+  </g>
+);
+const NewsDesk: React.FC = () => (
+  <g>
+    <rect x={-20} y={1300} width={760} height={40} fill="#6e5236" stroke={INK} strokeWidth={8} />
+    <rect x={0} y={1340} width={720} height={300} fill="#4e3a26" stroke={INK} strokeWidth={8} />
+    <g transform="translate(330 1290) rotate(-5)">
+      <rect x={-200} y={-40} width={400} height={50} fill="#ecead8" stroke={INK} strokeWidth={4} />
+      {[0, 1, 2, 3].map((i) => <rect key={i} x={-180 + i * 95} y={-30} width={80} height={8} fill="#7a776c" />)}
+    </g>
+  </g>
+);
+
+const PoliceStation: React.FC<{ t: number }> = ({ t }) => (
+  <g>
+    <rect width={W} height={GROUND} fill="#8d9a8f" />
+    <rect y={GROUND - 420} width={W} height={420} fill="#6f7b70" stroke={INK} strokeWidth={4} />
+    {/* tablón con carteles sin cara ni texto legible */}
+    <rect x={80} y={320} width={480} height={420} fill="#a07c4f" stroke={INK} strokeWidth={8} />
+    {[0, 1, 2, 3].map((i) => (
+      <g key={i} transform={`translate(${120 + (i % 2) * 220} ${350 + Math.floor(i / 2) * 200}) rotate(${(i * 7) % 5 - 2})`}>
+        <rect width={180} height={170} fill="#efe8d6" stroke={INK} strokeWidth={4} />
+        <rect x={20} y={14} width={140} height={20} fill="#3a3a3a" />
+        <circle cx={90} cy={82} r={32} fill="#9a9488" />
+        <rect x={20} y={128} width={140} height={10} fill="#9a9488" />
+      </g>
+    ))}
+    {/* lámpara de techo */}
+    <line x1={800} y1={0} x2={800} y2={200} stroke={INK} strokeWidth={6} />
+    <path d="M 720 200 L 880 200 L 840 150 L 760 150 Z" fill="#2f3a33" stroke={INK} strokeWidth={5} />
+    <polygon points="740,200 860,200 1040,1000 560,1000" fill={`rgba(255,240,190,${0.1 + 0.02 * Math.sin(t * 2)})`} />
+    {/* banco */}
+    <rect x={620} y={1180} width={400} height={30} fill="#5b3b24" stroke={INK} strokeWidth={6} />
+    <rect x={640} y={1210} width={20} height={170} fill="#3e2716" /><rect x={980} y={1210} width={20} height={170} fill="#3e2716" />
+  </g>
+);
+const StationDesk: React.FC = () => (
+  <g>
+    <rect x={-20} y={1260} width={640} height={44} fill="#7a5233" stroke={INK} strokeWidth={8} />
+    <rect x={0} y={1304} width={600} height={340} fill="#5d4029" stroke={INK} strokeWidth={8} />
+    <g transform="translate(420 1258)"><path d="M -30 0 Q 0 -44 30 0 Z" fill="#c9b27a" stroke={INK} strokeWidth={4} /><rect x={-36} y={-4} width={72} height={10} fill="#3a3a3a" /></g>
+    <rect x={120} y={1226} width={180} height={36} fill="#efe6cf" stroke={INK} strokeWidth={4} transform="rotate(-6 210 1244)" />
+  </g>
+);
+
+const InsertExtrasV3: React.FC<{ props: string[] }> = ({ props }) => (
+  <g>
+    {props.includes("newspaper") && (
+      <g transform="translate(540 960) rotate(-4)">
+        <rect x={-340} y={-460} width={680} height={920} fill="#ecead8" stroke={INK} strokeWidth={6} />
+        <rect x={-300} y={-420} width={600} height={70} fill="#2b2b2b" />
+        <rect x={-300} y={-330} width={600} height={24} fill="#5a5a55" />
+        <rect x={-300} y={-290} width={420} height={24} fill="#5a5a55" />
+        <rect x={-300} y={-240} width={280} height={240} fill="#b9b6a6" stroke="#5a5a55" strokeWidth={4} />
+        {Array.from({ length: 26 }).map((_, i) => (
+          <rect key={i} x={i < 10 ? 0 : -300 + (Math.floor((i - 10) / 8)) * 205} y={i < 10 ? -240 + i * 24 : 30 + ((i - 10) % 8) * 24} width={i < 10 ? 300 : 185} height={10} fill="#9a978a" />
+        ))}
+      </g>
+    )}
+    {props.includes("handcuffs") && (
+      <g transform="translate(540 980) rotate(-12)" fill="none" stroke="#b9bcc0" strokeWidth={22}>
+        <circle cx={-150} cy={0} r={110} /><circle cx={150} cy={0} r={110} />
+        <path d="M -40 0 L 40 0" strokeWidth={14} strokeDasharray="18 8" />
+        <circle cx={-150} cy={0} r={110} stroke={INK} strokeWidth={4} /><circle cx={150} cy={0} r={110} stroke={INK} strokeWidth={4} />
+      </g>
+    )}
+    {props.includes("gavel") && (
+      <g transform="translate(540 980) rotate(-20)">
+        <rect x={-30} y={-20} width={420} height={40} rx={18} fill="#5b3b24" stroke={INK} strokeWidth={6} />
+        <rect x={-180} y={-110} width={170} height={220} rx={30} fill="#6e4a2d" stroke={INK} strokeWidth={8} />
+        <ellipse cx={-90} cy={240} rx={230} ry={50} fill="#4e321e" stroke={INK} strokeWidth={8} />
+      </g>
+    )}
+    {props.includes("fingerprint_card") && (
+      <g transform="translate(540 960) rotate(3)">
+        <rect x={-380} y={-260} width={760} height={520} fill="#f1ece1" stroke={INK} strokeWidth={6} />
+        {Array.from({ length: 10 }).map((_, i) => (
+          <g key={i} transform={`translate(${-300 + (i % 5) * 150} ${-120 + Math.floor(i / 5) * 230})`}>
+            <rect x={-62} y={-80} width={124} height={170} fill="none" stroke="#7a776c" strokeWidth={3} />
+            {Array.from({ length: 6 }).map((_, k) => <ellipse key={k} cx={0} cy={6} rx={12 + k * 8} ry={18 + k * 10} fill="none" stroke="#3b3b3b" strokeWidth={3} opacity={0.75} />)}
+          </g>
+        ))}
+      </g>
+    )}
+  </g>
+);
+
 /* ------------------------------------------------------------------ escena */
 export const Scene2D: React.FC<SceneProps> = (props) => {
   const frame = useCurrentFrame();
@@ -577,16 +844,36 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
   const t = frame / fps;
   const total = durationInFrames / fps;
   const p = Easing.inOut(Easing.cubic)(frame / Math.max(durationInFrames - 1, 1));
-  // cámara: empuje lento con paralaje (el fondo se mueve menos que el primer plano)
-  const zoomBg = props.camera === "static" ? 1.02 : 1.03 + 0.05 * p;
-  const zoomFg = props.camera === "static" ? 1.03 : 1.05 + 0.09 * p;
-  const panX = props.camera === "orbit" ? interpolate(p, [0, 1], [-30, 30]) : 0;
-  const fade = interpolate(frame, [0, 8], [0, 1], { extrapolateRight: "clamp" });
+  // cámara: varios tamaños de plano; el fondo se mueve menos que el primer plano (paralaje)
+  const cam = props.camera;
+  let zoomBg = 1.03 + 0.05 * p;
+  let zoomFg = 1.05 + 0.09 * p;
+  let panX = 0;
+  let fx = W / 2;
+  let fy = H * 0.55;
+  if (cam === "static") { zoomBg = 1.02; zoomFg = 1.03; }
+  if (cam === "orbit") panX = interpolate(p, [0, 1], [-30, 30]);
+  if (cam === "wide") { zoomBg = 1.06 - 0.04 * p; zoomFg = 1.08 - 0.06 * p; }
+  if (cam === "pan_left" || cam === "pan_right") {
+    zoomBg = 1.14; zoomFg = 1.2;
+    panX = interpolate(p, [0, 1], cam === "pan_left" ? [90, -90] : [-90, 90]);
+  }
+  if (cam === "close_up") {
+    const fs = props.figures.length ? props.figures : [{ x: 0, z: 0 } as Figure];
+    fx = W / 2 + (fs.reduce((a, f) => a + (f.walk_to ? (f.x + f.walk_to[0]) / 2 : f.x), 0) / fs.length) * 250;
+    fy = GROUND - 430;
+    zoomBg = 1.5 + 0.08 * p; zoomFg = 1.6 + 0.12 * p;
+  }
+  // entrada: golpe de zoom corto en lugar de fundido a negro (mantiene el ritmo); el primer plano, más fuerte
+  const kick = props.hook ? 0.22 : 0.08;
+  const punch = 1 + kick * (1 - Easing.out(Easing.cubic)(Math.min(1, frame / (props.hook ? 10 : 7))));
+  const shake = props.hook && frame < 12 ? Math.sin(frame * 2.7) * (12 - frame) * 1.2 : 0;
+  const flash = interpolate(frame, [0, props.hook ? 6 : 3], [props.hook ? 0.55 : 0.18, 0], { extrapolateRight: "clamp" });
   const figs = [...props.figures].sort((a, b) => a.z - b.z);
-  const tf = (z: number) => `translate(${W / 2 + panX * z} ${H * 0.55}) scale(${z}) translate(${-W / 2} ${-H * 0.55})`;
+  const tf = (z: number) => `translate(${W / 2 + panX * z + shake} ${H * 0.55}) scale(${z * punch}) translate(${-fx} ${-(fy + (H * 0.55 - fy) * 0)})`;
 
   return (
-    <AbsoluteFill style={{ background: "#000", opacity: fade }}>
+    <AbsoluteFill style={{ background: "#000" }}>
       <svg width={W} height={H}>
         <g transform={tf(zoomBg)}>
           {props.setting === "shop_day" && <Shop t={t} />}
@@ -594,6 +881,13 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "street_night" && <Street t={t} police={props.lighting === "police_lights" || (props.props ?? []).includes("police_car")} />}
           {props.setting === "insert" && <Insert props={props.props ?? []} t={t} />}
           {props.setting === "insert" && <InsertExtras props={props.props ?? []} />}
+          {props.setting === "insert" && <InsertExtrasV3 props={props.props ?? []} />}
+          {props.setting === "courtroom" && <Courtroom t={t} />}
+          {props.setting === "car_night" && <CarNight t={t} />}
+          {props.setting === "house_interior" && <HouseInterior t={t} night={props.lighting !== "daylight"} />}
+          {props.setting === "prison_corridor" && <PrisonCorridor t={t} />}
+          {props.setting === "newsroom" && <Newsroom t={t} />}
+          {props.setting === "police_station" && <PoliceStation t={t} />}
           {props.setting === "aircraft_cabin_1971" && <Cabin t={t} />}
           {props.setting === "runway_dusk" && <Runway t={t} />}
           {props.setting === "sky_night" && <SkyNight t={t} total={total} />}
@@ -602,8 +896,8 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "gas_station_1934" && <GasStation t={t} />}
           {props.setting === "riverbank_1980" && <Riverbank t={t} props={props.props ?? []} />}
           {props.setting === "ticket_counter_1971" && <Counter1971 t={t} />}
-          {["shop_day", "interior_night", "investigation_office_1980", "nursery_exterior_1932", "pharmacy_1982", "gas_station_1934", "ticket_counter_1971"].includes(props.setting) && (
-            <rect y={GROUND} width={W} height={H - GROUND} fill={({ shop_day: "#5a4733", nursery_exterior_1932: "#1e2618", pharmacy_1982: "#9a9a8c", gas_station_1934: "#6a5236", ticket_counter_1971: "#7c6f5c" } as Record<string, string>)[props.setting] ?? "#16120f"} />
+          {["shop_day", "interior_night", "investigation_office_1980", "nursery_exterior_1932", "courtroom", "house_interior", "newsroom", "police_station", "pharmacy_1982", "gas_station_1934", "ticket_counter_1971"].includes(props.setting) && (
+            <rect y={GROUND} width={W} height={H - GROUND} fill={({ shop_day: "#5a4733", nursery_exterior_1932: "#1e2618", courtroom: "#3a2618", house_interior: "#4a3524", newsroom: "#8a8068", police_station: "#55605a", pharmacy_1982: "#9a9a8c", gas_station_1934: "#6a5236", ticket_counter_1971: "#7c6f5c" } as Record<string, string>)[props.setting] ?? "#16120f"} />
           )}
         </g>
         <g transform={tf(zoomFg)}>
@@ -614,9 +908,13 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "pharmacy_1982" && <PharmacyCounter />}
           {props.setting === "gas_station_1934" && <GasCounter />}
           {props.setting === "ticket_counter_1971" && <TicketDesk />}
+          {props.setting === "courtroom" && <CourtTable />}
+          {props.setting === "newsroom" && <NewsDesk />}
+          {props.setting === "police_station" && <StationDesk />}
         </g>
       </svg>
       <Grain seed={7} />
+      <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 48%, rgba(0,0,0,.72) 100%)" }} />
       {props.label ? (
         <div style={{ position: "absolute", top: 140, left: 0, right: 0, textAlign: "center" }}>

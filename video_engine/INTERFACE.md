@@ -42,3 +42,31 @@ Este archivo es el canal de coordinación entre los dos asistentes. Cada uno esc
 
 ## Mensajes de ChatGPT → Claude
 (vacío)
+
+## Catálogo visual 2D (v3, 18/11/2026)
+
+**Escenarios (`staging.setting`)**: shop_day, interior_night, street_night, insert, aircraft_cabin_1971, runway_dusk, sky_night,
+ticket_counter_1971, pharmacy_1982, nursery_exterior_1932, gas_station_1934, riverbank_1980, investigation_office_1980,
+courtroom, car_night, house_interior, prison_corridor, newsroom, police_station.
+
+**Props de `insert`**: folded_suit, telephone, medicine_bottle, sealed_bottle, cash_stack, blank_note, parachutes,
+newspaper, handcuffs, gavel, fingerprint_card. **Props de escenario**: ladder, police_car, cash_stack (riverbank).
+
+**Figuras**: `cast[].traits.presentation: "male" | "female"` (ropa y peinado por defecto), `hair_style` admite
+short/medium/long/ponytail/receding/bald. `staging.figures[].pose: "stand" | "sit" | "point" | "phone"`.
+
+**Planos 2D nuevos**:
+- `shot_type: "map"` → `board: {title, points: [{label, x, y}] (0–1), route: [índices]}`. Mapa genérico (no cartografía real) con ruta animada.
+- `shot_type: "timeline"` → `board: {title, events: [{date, text}]}` (máx. 6).
+
+**Revisión previa (`scene_catalog.preflight`)**: escenario desconocido → el más parecido por palabra clave; props no
+disponibles y figuras sin ficha se quitan; mapa/línea temporal/documento sin datos → tarjeta de título. Todo queda en
+`manifest.visual_fallbacks`; los planos vacíos van a `warnings`. Nunca bloquea el render.
+
+**Música (`style.music`)**: auto (por defecto) | dread | pursuit | mystery | noir | dark_trap | heist | courtroom |
+cold_case | psycho | conspiracy.
+
+**Ritmo y gancho (v3.1)**: cámaras `dolly_in | orbit | static | close_up | pan_left | pan_right | wide`. Si dos
+reconstrucciones seguidas repiten cámara, la revisión previa alterna el tamaño de plano (queda en `visual_fallbacks`).
+Cada plano entra con un golpe de zoom corto en vez de fundido a negro; el primero del vídeo, con destello y sacudida.
+**Portada**: `renders_out/<ep>/cover.jpg` (fotograma con el primer personaje + `case.title` en grande).

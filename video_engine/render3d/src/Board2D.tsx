@@ -10,7 +10,10 @@ import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } fr
 export type BoardItem = { type: "note" | "document" | "stamp" | "photo_placeholder"; text: string };
 export type Board2DProps = {
   duration_s: number;
-  shot_type: "evidence_board" | "title_card" | "document" | "calendar";
+  shot_type: "evidence_board" | "title_card" | "document" | "calendar" | "map" | "timeline";
+  points?: { label: string; x: number; y: number }[];   // map: posiciones normalizadas 0–1
+  route?: number[];                                     // map: orden de los puntos a unir
+  events?: { date: string; text: string }[];            // timeline
   lines?: string[];          // document: líneas mecanografiadas
   stamp?: string | null;     // document: sello
   date?: { month: string; day: string; year: string } | null;  // calendar
@@ -19,6 +22,7 @@ export type Board2DProps = {
   links?: [number, number][];
   text?: string | null;
   lower_third?: string | null;
+  hook?: boolean;
 };
 
 export const defaultBoardProps: Board2DProps = {
@@ -59,11 +63,83 @@ const Item: React.FC<{ it: BoardItem; i: number; appear: number }> = ({ it, i, a
   return <div style={{ ...base, background: bg, padding: "26px 30px", maxWidth: 380, fontSize: 48, color: "#1b1b1b" }}>{it.text}</div>;
 };
 
-export const Board2D: React.FC<Board2DProps> = (props) => {
+const Board2DInner: React.FC<Board2DProps> = (props) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const p = frame / Math.max(durationInFrames - 1, 1);
   const zoom = 1 + 0.05 * p;
+
+  if (props.shot_type === "map") {
+    const pts = (props.points ?? []).slice(0, 6);
+    const route = (props.route && props.route.length > 1 ? props.route : pts.map((_, i) => i)).filter((i) => i < pts.length);
+    const MX = (x: number) => 110 + x * 860;
+    const MY = (y: number) => 420 + y * 1000;
+    const prog = interpolate(frame, [durationInFrames * 0.12, durationInFrames * 0.8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    const segs = route.slice(1).map((b, k) => [route[k], b]);
+    const lens = segs.map(([a, b]) => Math.hypot(MX(pts[b].x) - MX(pts[a].x), MY(pts[b].y) - MY(pts[a].y)));
+    const totalLen = lens.reduce((x, y) => x + y, 0) || 1;
+    let left = prog * totalLen;
+    const rng = (i: number) => ((Math.sin(i * 91.7) * 43758.5) % 1 + 1) % 1;
+    return (
+      <AbsoluteFill style={{ background: "#e9dfc6" }}>
+        <svg width={1080} height={1920} style={{ transform: `scale(${zoom})` }}>
+          <defs><filter id="mg"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={3} /><feColorMatrix type="saturate" values="0" /></filter></defs>
+          {/* agua y tierra genéricas, sin pretender ser un mapa real */}
+          <path d="M 0 1500 Q 300 1380 520 1460 T 1080 1400 L 1080 1920 L 0 1920 Z" fill="#b9cdd0" />
+          {Array.from({ length: 16 }).map((_, i) => <line key={`h${i}`} x1={0} y1={300 + i * 80 + rng(i) * 30} x2={1080} y2={290 + i * 80 + rng(i + 50) * 40} stroke="#cdbf9f" strokeWidth={i % 4 ? 3 : 7} />)}
+          {Array.from({ length: 12 }).map((_, i) => <line key={`v${i}`} x1={60 + i * 90 + rng(i + 9) * 20} y1={250} x2={40 + i * 90 + rng(i + 19) * 40} y2={1480} stroke="#cdbf9f" strokeWidth={i % 3 ? 3 : 7} />)}
+          {Array.from({ length: 9 }).map((_, i) => <rect key={`b${i}`} x={80 + rng(i + 3) * 850} y={350 + rng(i + 7) * 1000} width={70 + rng(i) * 90} height={50 + rng(i + 1) * 70} fill="#bfd0a5" opacity={0.6} />)}
+          {/* ruta */}
+          {segs.map(([a, b], k) => {
+            const take = Math.max(0, Math.min(1, left / (lens[k] || 1)));
+            left -= lens[k];
+            const x1 = MX(pts[a].x), y1 = MY(pts[a].y), x2 = MX(pts[b].x), y2 = MY(pts[b].y);
+            return <line key={k} x1={x1} y1={y1} x2={x1 + (x2 - x1) * take} y2={y1 + (y2 - y1) * take} stroke="#b3261e" strokeWidth={10} strokeDasharray="26 16" strokeLinecap="round" />;
+          })}
+          {pts.map((pt, i) => {
+            const a = spring({ frame: frame - 6 - i * 10, fps, config: { damping: 12 } });
+            return (
+              <g key={i} transform={`translate(${MX(pt.x)} ${MY(pt.y)}) scale(${a})`}>
+                <path d="M 0 0 C -30 -40 -36 -70 0 -90 C 36 -70 30 -40 0 0 Z" fill="#b3261e" stroke="#1d1a17" strokeWidth={5} />
+                <circle cx={0} cy={-62} r={13} fill="#f4f1ea" />
+                <g transform={`translate(${pt.x > 0.6 ? -24 : 24} -40)`}>
+                  <rect x={pt.x > 0.6 ? -330 : 0} y={-34} width={330} height={60} rx={8} fill="#f4f1ea" stroke="#1d1a17" strokeWidth={4} />
+                  <text x={pt.x > 0.6 ? -165 : 165} y={6} textAnchor="middle" fontFamily={HAND} fontSize={32} fill="#1b1b1b">{pt.label}</text>
+                </g>
+              </g>
+            );
+          })}
+          <rect width={1080} height={1920} filter="url(#mg)" opacity={0.12} />
+        </svg>
+        {props.title ? <div style={{ position: "absolute", top: 230, left: 0, right: 0, textAlign: "center", fontFamily: HAND, fontSize: 54,
+          fontWeight: 700, color: "#1b1b1b", letterSpacing: 2 }}>{props.title}</div> : null}
+        <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(40,25,10,.55) 100%)" }} />
+      </AbsoluteFill>
+    );
+  }
+
+  if (props.shot_type === "timeline") {
+    const evs = (props.events ?? []).slice(0, 6);
+    const step = 1060 / Math.max(evs.length, 1);
+    const active = Math.min(evs.length - 1, Math.floor(interpolate(frame, [0, durationInFrames * 0.85], [0, evs.length], { extrapolateRight: "clamp" })));
+    return (
+      <AbsoluteFill style={{ background: "linear-gradient(#1b1a1f, #0e0d10)" }}>
+        <div style={{ position: "absolute", left: 200, top: 380, width: 8, height: 1060 * interpolate(frame, [0, durationInFrames * 0.85], [0, 1], { extrapolateRight: "clamp" }), background: "#c8372d" }} />
+        {props.title ? <div style={{ position: "absolute", top: 230, left: 0, right: 0, textAlign: "center", fontFamily: HAND, fontSize: 50, color: "#f2e6c9", letterSpacing: 4, textTransform: "uppercase" }}>{props.title}</div> : null}
+        {evs.map((e, i) => {
+          const a = spring({ frame: frame - (i * durationInFrames * 0.85) / Math.max(evs.length, 1), fps, config: { damping: 14 } });
+          const on = i === active;
+          return (
+            <div key={i} style={{ position: "absolute", left: 160, top: 380 + i * step - 10, opacity: a, transform: `translateX(${(1 - a) * 60}px)` }}>
+              <div style={{ position: "absolute", left: 22, top: 6, width: 40, height: 40, borderRadius: 20, background: on ? "#c8372d" : "#f2e6c9", border: "5px solid #0e0d10" }} />
+              <div style={{ position: "absolute", left: 110, top: -8, fontFamily: "'DejaVu Sans Mono', monospace", fontSize: 40, color: on ? "#ff6a5c" : "#c9bfa8", whiteSpace: "nowrap" }}>{e.date}</div>
+              <div style={{ position: "absolute", left: 110, top: 46, width: 760, fontFamily: HAND, fontSize: 42, color: "#f2e6c9", opacity: on ? 1 : 0.65 }}>{e.text}</div>
+            </div>
+          );
+        })}
+      </AbsoluteFill>
+    );
+  }
 
   if (props.shot_type === "document") {
     const lines = props.lines ?? [];
@@ -153,6 +229,21 @@ export const Board2D: React.FC<Board2DProps> = (props) => {
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 50%, rgba(0,0,0,.7) 100%)" }} />
       {props.lower_third ? <div style={{ position: "absolute", top: 140, left: 80, fontFamily: HAND, fontSize: 34, color: "#fff",
         borderLeft: "6px solid #c8372d", paddingLeft: 18, textShadow: "0 2px 6px #000" }}>{props.lower_third}</div> : null}
+    </AbsoluteFill>
+  );
+};
+
+
+/** Entrada con golpe de zoom y destello (sin fundido a negro); más fuerte si es el primer plano del vídeo. */
+export const Board2D: React.FC<Board2DProps> = (props) => {
+  const frame = useCurrentFrame();
+  const kick = props.hook ? 0.2 : 0.07;
+  const punch = 1 + kick * (1 - Math.min(1, frame / (props.hook ? 10 : 7)) ** 0.5);
+  const flash = interpolate(frame, [0, props.hook ? 6 : 3], [props.hook ? 0.5 : 0.15, 0], { extrapolateRight: "clamp" });
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <AbsoluteFill style={{ transform: `scale(${punch})` }}><Board2DInner {...props} /></AbsoluteFill>
+      <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
     </AbsoluteFill>
   );
 };

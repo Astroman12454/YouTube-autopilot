@@ -238,6 +238,14 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         log.log("storyboard_invalid", errors=err.errors)
         return finish("invalid")
 
+    # revisión visual previa: corrige lo que el motor no sabe dibujar antes de gastar cupo
+    from .scene_catalog import preflight
+    sb, vnotes, vwarns = preflight(sb)
+    manifest["visual_fallbacks"] = vnotes
+    manifest["warnings"] += vwarns
+    for n in vnotes:
+        log.log("visual_fallback", note=n)
+
     provider_name = provider_name or sb.get("provider_preferences", {}).get("video", ["mock"])[0]
     provider = get_provider(provider_name, cfg)
     plan = build_plan(sb, provider, cfg, max_budget)
@@ -344,6 +352,16 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     final = final_mix(video, narration, subs, out_dir / "final.mp4", 0.0,
                       AMBIENT_VOLUME, o["loudness_lufs"], burn_subs=subs is not None and o.get("burn_subtitles", False), sfx=sfx_track,
                       music=music_track, music_volume=mcfg.get("volume", 0.3))
+    try:
+        from .editor import make_cover
+        first_fig = next((sp for sp in passed
+                          if ({s["scene_id"]: s for s in sb["scenes"]}.get(sp.scene_id, {}).get("staging") or {}).get("figures")), passed[0])
+        cover = make_cover(final, (sb.get("case") or {}).get("title") or sb.get("title", ""),
+                           scene_starts[first_fig.scene_id] + first_fig.timeline_s * 0.6, out_dir / "cover.jpg")
+        if cover:
+            manifest["cover"] = str(cover)
+    except Exception as err:  # noqa: BLE001
+        log.log("cover_error", error=str(err)[:300])
     qa = check_final(final, cfg)
     manifest["video"] = {"path": str(final), "width": qa["width"], "height": qa["height"],
                          "duration_s": qa["duration_s"], "fps": o["fps"]}
