@@ -1,0 +1,42 @@
+{
+  "episode_id": "2026-11-18-jarabo-drycleaner-01-en",
+  "brand": "ORYNAX",
+  "language": "en",
+  "editorial_approved": false,
+  "case_name": "The Jarabo Case",
+  "verified_summary": "In Madrid in July 1958, José María Jarabo was linked to four murders. He left a bloodstained suit at a dry cleaner's, an important detail in accounts of the police investigation.",
+  "sources": [
+    "https://www.rtve.es/play/noticias/20120719/huella-del-crimen-caso-jarabo/548681.shtml",
+    "https://elpais.com/diario/2008/07/13/eps/1215930408_850215.html",
+    "https://elpais.com/diario/1985/05/10/radiotv/484524008_850215.html"
+  ],
+  "hooks": {
+    "youtube": "The Bloodstained Suit in Madrid's Jarabo Case (1958)",
+    "tiktok": "A bloodstained suit. Four murders. Madrid, 1958. 🔎",
+    "instagram": "The Jarabo Case: A Suit That Raised Questions"
+  },
+  "hashtags": {
+    "youtube": [
+      "#TrueCrime",
+      "#CrimeHistory",
+      "#Shorts"
+    ],
+    "tiktok": [
+      "#TrueCrimeTok",
+      "#CrimeMystery",
+      "#Madrid1958",
+      "#Orynax"
+    ],
+    "instagram": [
+      "#HistoricalCrime",
+      "#3DReconstruction",
+      "#TrueCrimeCommunity",
+      "#CrimeHistory",
+      "#Orynax"
+    ]
+  },
+  "editorial_notes": [
+    "Sources vary on whether the dry cleaner report caused arrest; avoid unequivocal sole-cause assertions.",
+    "Review final narration and visuals before approval."
+  ]
+}
