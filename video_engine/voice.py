@@ -34,7 +34,8 @@ def _write_pcm(dest: Path, data: bytes, rate: int = 24000) -> None:
 def _gemini_tts_interactions(text: str, style: str, voice_name: str, model: str, dest: Path) -> Path:
     from google import genai
 
-    client = genai.Client(api_key=secret("GEMINI_API_KEY"), http_options={"api_version": "v1beta", "timeout": 180_000})
+    client = genai.Client(api_key=secret("GEMINI_API_KEY"), http_options={"api_version": "v1beta", "timeout": 90_000,
+                                        "retry_options": {"attempts": 1}})
     interaction = client.interactions.create(
         model=model,
         input=[{"type": "text", "text": text, "annotations": [{"type": "speech_metadata", "style": style}]}],
@@ -161,19 +162,31 @@ def _gemini_candidates(cfg: dict, log) -> list[str]:
     return _CANDIDATES
 
 
-def _with_rate_retry(fn, log, attempts: int = 3):
+_EXHAUSTED: set[str] = set()
+
+
+def _is_quota(err: Exception) -> bool:
+    msg = str(err)
+    return any(k in msg for k in ("429", "RESOURCE_EXHAUSTED", "quota", "sin respuesta en"))
+
+
+def _with_rate_retry(fn, log, model: str):
+    """Un único reintento corto ante 429; si persiste, el modelo se marca agotado para toda la ejecución."""
     import time
 
-    for i in range(attempts):
+    try:
+        return fn()
+    except Exception as err:  # noqa: BLE001
+        if not _is_quota(err):
+            raise
+        log.log("voice_rate_limited", model=model, wait_s=15, error=str(err)[:200])
+        time.sleep(15)
         try:
             return fn()
-        except Exception as err:  # noqa: BLE001
-            msg = str(err)
-            if i < attempts - 1 and ("429" in msg or "RESOURCE_EXHAUSTED" in msg or "rate" in msg.lower()):
-                wait = 25 * (i + 1)
-                log.log("voice_rate_limited", wait_s=wait)
-                time.sleep(wait)
-                continue
+        except Exception as err2:  # noqa: BLE001
+            if _is_quota(err2):
+                _EXHAUSTED.add(model)
+                log.log("voice_model_exhausted", model=model)
             raise
 
 
@@ -192,10 +205,12 @@ def synthesize(sb: dict, cfg: dict, dest: Path, allow_fallback: bool, log,
 
     if engine in (None, "gemini") or (engine and engine.startswith("gemini")):
         if vcfg["provider"] == "gemini" and engine not in ("espeak-ng", "silence"):
-            models = [engine] if engine and engine.startswith("gemini") else _gemini_candidates(cfg, log)
-            for model in models:
+            models = _gemini_candidates(cfg, log)
+            if engine and engine.startswith("gemini"):
+                models = [engine] + [m for m in models if m != engine]
+            for model in [m for m in models if m not in _EXHAUSTED]:
                 try:
-                    path = _with_rate_retry(lambda: _gemini_tts(text, style, voice_name, model, dest, log), log)
+                    path = _with_rate_retry(lambda: _gemini_tts(text, style, voice_name, model, dest, log), log, model)
                     return path, model
                 except Exception as err:  # noqa: BLE001 — registramos y probamos el siguiente
                     log.log("voice_error", model=model, error=str(err)[:300])
