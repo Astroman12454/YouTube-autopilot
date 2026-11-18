@@ -1,0 +1,32 @@
+name: ORYNAX - Director Queue Diagnostic
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/orynax-queue-diagnostic.yml'
+      - 'video_engine/production_queue.py'
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install schema validator
+        run: python3 -m pip install --disable-pip-version-check 'jsonschema>=4.20,<5'
+      - name: Fetch existing renders and director branch
+        run: |
+          git fetch --depth=1 origin renders
+          git fetch --depth=1 origin +refs/heads/feature/director:refs/remotes/origin/feature/director
+      - name: Verify director files are discoverable (no render or Gemini call)
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          p=subprocess.run(["git","ls-tree","-r","--name-only","origin/feature/director","storyboards/"],check=True,capture_output=True,text=True)
+          names=[n for n in p.stdout.splitlines() if n.endswith(".json")]
+          print("Director JSON files discovered:",len(names))
+          assert len(names)>=3,"Director branch not discovered"
+          PY
+          python3 -m video_engine.production_queue --language en
