@@ -1,0 +1,56 @@
+name: ORYNAX - Verify Buffer Publication Status
+on:
+  schedule:
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'publisher/buffer_status.py'
+      - 'publisher/test_buffer_status.py'
+      - '.github/workflows/orynax-verify-published-posts.yml'
+permissions:
+  contents: read
+  issues: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run read-only status parser tests
+        run: python3 -m unittest discover -s publisher -p 'test_buffer_status.py' -v
+      - name: Collect previously recorded Buffer post IDs and verify status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          PYTHONPATH=publisher python3 - <<'PY'
+          import json,os,re,subprocess
+          from buffer_status import post_status
+          gh=subprocess.run(["gh","api","--paginate","repos/"+os.environ["GITHUB_REPOSITORY"]+"/issues/1/comments","-q",".[].body"],capture_output=True,text=True,check=True)
+          seen=set()
+          report={"checked":{},"errors":[]}
+          for body in reversed(gh.stdout.splitlines()):
+              m=re.search(r"ORYNAX-PUBLISH-CLAIM:([a-z0-9-]+-en):(youtube|tiktok|instagram):[0-9a-f]{64}.*?BUFFER_POST_ID:([A-Za-z0-9_-]+)",body)
+              if not m:continue
+              ep,channel,post_id=m.groups()
+              if (ep,channel) in seen:continue
+              seen.add((ep,channel))
+              try:
+                  s=post_status(post_id,os.environ["BUFFER_API_KEY"])
+                  report["checked"][ep+":"+channel]=s
+                  if s["status"]=="error":report["errors"].append(ep+":"+channel)
+              except Exception:
+                  report["errors"].append(ep+":"+channel+":unverifiable")
+              if len(seen)>=30:break
+          with open("/tmp/orynax-post-status.json","w") as f:json.dump(report,f,indent=2)
+          print("Read-only Buffer post status verified",len(report["checked"]),"posts;",len(report["errors"]),"errors")
+          if report["errors"]:raise SystemExit("At least one Buffer post requires manual reconciliation")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orynax-buffer-post-status
+          path: /tmp/orynax-post-status.json
+          retention-days: 30
