@@ -238,7 +238,8 @@
         "movement": "dolly_in"
       },
       "environment": {
-        "location": "interior_night"
+        "location": "nursery_exterior_1932",
+        "lighting": "moonlight"
       },
       "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Empty period room and note on sill, no child represented, non-literal set.",
       "evidence_basis": {
@@ -250,9 +251,9 @@
       "label": "Illustration",
       "lower_third": null,
       "staging": {
-        "setting": "interior_night",
+        "setting": "nursery_exterior_1932",
         "camera": "dolly_in",
-        "lighting": "lamp",
+        "lighting": "moonlight",
         "figures": [],
         "props": []
       }
@@ -301,7 +302,8 @@
         "movement": "dolly_in"
       },
       "environment": {
-        "location": "street_night"
+        "location": "nursery_exterior_1932",
+        "lighting": "moonlight"
       },
       "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Illustrative shadowed house exterior with dark windows, no perpetrator shown.",
       "evidence_basis": {
@@ -313,9 +315,9 @@
       "label": "Illustration",
       "lower_third": null,
       "staging": {
-        "setting": "street_night",
+        "setting": "nursery_exterior_1932",
         "camera": "dolly_in",
-        "lighting": "lamp",
+        "lighting": "moonlight",
         "figures": [],
         "props": []
       }
@@ -332,7 +334,8 @@
         "movement": "dolly_in"
       },
       "environment": {
-        "location": "street_night"
+        "location": "nursery_exterior_1932",
+        "lighting": "moonlight"
       },
       "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Stylized abandoned wooden ladder beside generic house wall, no person.",
       "evidence_basis": {
@@ -344,11 +347,13 @@
       "label": "Illustration",
       "lower_third": null,
       "staging": {
-        "setting": "street_night",
+        "setting": "nursery_exterior_1932",
         "camera": "dolly_in",
-        "lighting": "lamp",
+        "lighting": "moonlight",
         "figures": [],
-        "props": []
+        "props": [
+          "ladder"
+        ]
       }
     },
     {
@@ -375,11 +380,13 @@
       "label": "Illustration",
       "lower_third": null,
       "board": {
-        "title": "$50,000 DEMANDED",
+        "title": "RANSOM NOTE",
         "lines": [
-          "$50,000 DEMANDED"
-        ],
-        "stamp": "ILLUSTRATION"
+          "March 1932",
+          "A demand was delivered",
+          "Requested: $50,000",
+          "Original note not shown"
+        ]
       }
     },
     {
@@ -406,25 +413,29 @@
       "label": "Illustration",
       "lower_third": null,
       "board": {
-        "title": "RANSOM MONEY",
+        "title": "FOLLOWING THE MONEY",
         "items": [
           {
             "type": "note",
-            "text": "RANSOM MONEY"
+            "text": "Ransom paid"
           },
           {
             "type": "document",
-            "text": "Case file"
+            "text": "Traceable banknotes"
           },
           {
-            "type": "stamp",
-            "text": "ILLUSTRATION"
+            "type": "photo_placeholder",
+            "text": "1934 gas station lead"
           }
         ],
         "links": [
           [
             0,
             1
+          ],
+          [
+            1,
+            2
           ]
         ]
       }
@@ -441,7 +452,8 @@
         "movement": "dolly_in"
       },
       "environment": {
-        "location": "shop_day"
+        "location": "gas_station_1934",
+        "lighting": "daylight"
       },
       "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Generic 1930s station service desk with a simple banknote, no branded sign.",
       "evidence_basis": {
@@ -453,9 +465,9 @@
       "label": "Illustration",
       "lower_third": null,
       "staging": {
-        "setting": "shop_day",
+        "setting": "gas_station_1934",
         "camera": "dolly_in",
-        "lighting": "lamp",
+        "lighting": "daylight",
         "figures": [],
         "props": []
       }
@@ -472,7 +484,8 @@
         "movement": "dolly_in"
       },
       "environment": {
-        "location": "interior_night"
+        "location": "investigation_office_1980",
+        "lighting": "lamp"
       },
       "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Faceless male silhouette shown in abstract police office setting, not an arrest recreation.",
       "evidence_basis": {
@@ -484,10 +497,19 @@
       "label": "Illustration",
       "lower_third": null,
       "staging": {
-        "setting": "interior_night",
+        "setting": "investigation_office_1980",
         "camera": "dolly_in",
         "lighting": "lamp",
-        "figures": [],
+        "figures": [
+          {
+            "cast_id": "hauptmann",
+            "start": [
+              0.2,
+              0.2
+            ],
+            "action": "stand"
+          }
+        ],
         "props": []
       }
     },
@@ -515,11 +537,13 @@
       "label": "Illustration",
       "lower_third": null,
       "board": {
-        "title": "GUILTY / 1935",
+        "title": "1935 VERDICT",
         "lines": [
-          "GUILTY / 1935"
-        ],
-        "stamp": "ILLUSTRATION"
+          "Bruno R. Hauptmann",
+          "First-degree murder",
+          "Convicted: February 1935",
+          "Appeals later rejected"
+        ]
       }
     },
     {
