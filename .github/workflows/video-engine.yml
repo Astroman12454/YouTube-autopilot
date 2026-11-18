@@ -4,6 +4,10 @@ name: Video Engine
 # Se lanza a mano desde la app de GitHub: Actions → Video Engine → Run workflow.
 
 on:
+  # Prueba automática y gratuita (mock) en cada cambio del motor en su rama
+  push:
+    branches: [feature/video-engine]
+    paths: ["video_engine/**", ".github/workflows/video-engine.yml"]
   workflow_dispatch:
     inputs:
       storyboard:
@@ -43,8 +47,11 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Comprobar autorización de gasto
+        env:
+          PROVIDER: ${{ inputs.provider || 'mock' }}
+          CONFIRM: ${{ inputs.confirm_paid || 'NO' }}
         run: |
-          if [ "${{ inputs.provider }}" != "mock" ] && [ "${{ inputs.confirm_paid }}" != "SI" ]; then
+          if [ "$PROVIDER" != "mock" ] && [ "$CONFIRM" != "SI" ]; then
             echo "::error::Proveedor de pago sin confirmación. Escribe SI en confirm_paid."
             exit 1
           fi
@@ -75,10 +82,14 @@ jobs:
       - name: Generar vídeo
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          STORYBOARD: ${{ inputs.storyboard || 'video_engine/schema/examples/storyboard.example.json' }}
+          PROVIDER: ${{ inputs.provider || 'mock' }}
+          MAX_BUDGET: ${{ inputs.max_budget || '0' }}
+          VOICE_FALLBACK: ${{ github.event_name == 'push' || inputs.allow_voice_fallback }}
         run: |
-          ARGS="${{ inputs.storyboard }} --provider ${{ inputs.provider }} --runs-dir runs"
-          if [ "${{ inputs.provider }}" != "mock" ]; then ARGS="$ARGS --max-budget ${{ inputs.max_budget }}"; fi
-          if [ "${{ inputs.allow_voice_fallback }}" = "true" ]; then ARGS="$ARGS --allow-voice-fallback"; fi
+          ARGS="$STORYBOARD --provider $PROVIDER --runs-dir runs"
+          if [ "$PROVIDER" != "mock" ]; then ARGS="$ARGS --max-budget $MAX_BUDGET"; fi
+          if [ "$VOICE_FALLBACK" = "true" ]; then ARGS="$ARGS --allow-voice-fallback"; fi
           python -m video_engine.generator $ARGS
 
       - name: Guardar resultado
