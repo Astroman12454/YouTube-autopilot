@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026-11-18-jarabo-drycleaner-01-en",
+  "status": "succeeded",
+  "ready_for_publish": true,
+  "warnings": [
+    "voz acelerada x1.02 para que quepa en el montaje",
+    "segmento 2: retrasado 0.02s para no solaparse con el anterior"
+  ],
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s02",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s03",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s04",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s05",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s06",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    }
+  ],
+  "qa": {
+    "checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "48.03s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"
+  },
+  "disclosure": {
+    "synthetic_media": true
+  },
+  "plan": {
+    "provider": "render3d",
+    "resolution": "720p",
+    "video_seconds": 48,
+    "est_total_usd": 0.02,
+    "est_with_retries_usd": 0.02,
+    "limit_usd": 0.5
+  },
+  "cost": {
+    "currency": "USD",
+    "estimated": 0.02,
+    "actual_estimated": 0.0
+  },
+  "voice": {
+    "mode": "segments",
+    "engines": [
+      "gemini-3.8-flash-tts"
+    ],
+    "placements": [
+      {
+        "scene_id": "s01",
+        "start_s": 0.25,
+        "duration_s": 7.87,
+        "end_s": 8.12,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s02",
+        "start_s": 8.267,
+        "duration_s": 5.8,
+        "end_s": 14.06,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s03",
+        "start_s": 16.25,
+        "duration_s": 4.82,
+        "end_s": 21.07,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s04",
+        "start_s": 24.25,
+        "duration_s": 6.5,
+        "end_s": 30.75,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s05",
+        "start_s": 32.25,
+        "duration_s": 6.47,
+        "end_s": 38.72,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s06",
+        "start_s": 40.25,
+        "duration_s": 7.43,
+        "end_s": 47.68,
+        "engine": "gemini-3.8-flash-tts"
+      }
+    ],
+    "video_s": 48,
+    "overflow": false,
+    "tempo": 1.02,
+    "speech_end_s": 47.68,
+    "silent_tail_s": 0.32
+  },
+  "subtitles": {
+    "path": "runs/2026-11-18-jarabo-drycleaner-01-en/output/subs.ass",
+    "srt_path": "runs/2026-11-18-jarabo-drycleaner-01-en/output/subs.srt",
+    "method": "whisper",
+    "lines": 24
+  },
+  "video": {
+    "path": "runs/2026-11-18-jarabo-drycleaner-01-en/output/final.mp4",
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 48.03,
+    "fps": 30
+  }
+}
