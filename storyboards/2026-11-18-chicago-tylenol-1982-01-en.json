@@ -219,7 +219,8 @@
         "movement": "dolly_in"
       },
       "environment": {
-        "location": "insert"
+        "location": "insert",
+        "lighting": "daylight"
       },
       "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Unbranded medicine bottle resting on counter, illustrated 1980s ink style.",
       "evidence_basis": {
@@ -233,9 +234,11 @@
       "staging": {
         "setting": "insert",
         "camera": "dolly_in",
-        "lighting": "lamp",
+        "lighting": "daylight",
         "figures": [],
-        "props": []
+        "props": [
+          "medicine_bottle"
+        ]
       }
     },
     {
@@ -262,25 +265,29 @@
       "label": "Illustration",
       "lower_third": null,
       "board": {
-        "title": "SEVEN VICTIMS",
+        "title": "CHICAGO AREA — 1982",
         "items": [
           {
             "type": "note",
-            "text": "SEVEN VICTIMS"
+            "text": "Seven deaths"
           },
           {
             "type": "document",
-            "text": "Case file"
+            "text": "September 1982"
           },
           {
-            "type": "stamp",
-            "text": "ILLUSTRATION"
+            "type": "photo_placeholder",
+            "text": "Medicine capsules"
           }
         ],
         "links": [
           [
             0,
             1
+          ],
+          [
+            0,
+            2
           ]
         ]
       }
@@ -309,11 +316,13 @@
       "label": "Illustration",
       "lower_third": null,
       "board": {
-        "title": "CYANIDE FOUND",
+        "title": "CAPSULE ANALYSIS",
         "lines": [
-          "CYANIDE FOUND"
-        ],
-        "stamp": "ILLUSTRATION"
+          "Sample: capsules",
+          "Result: cyanide present",
+          "Area: Chicago, Illinois",
+          "Illustrative summary only"
+        ]
       }
     },
     {
@@ -328,7 +337,8 @@
         "movement": "dolly_in"
       },
       "environment": {
-        "location": "interior_night"
+        "location": "investigation_office_1980",
+        "lighting": "lamp"
       },
       "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Generic faceless investigators at office table examining neutral folders.",
       "evidence_basis": {
@@ -340,10 +350,27 @@
       "label": "Illustration",
       "lower_third": null,
       "staging": {
-        "setting": "interior_night",
+        "setting": "investigation_office_1980",
         "camera": "dolly_in",
         "lighting": "lamp",
-        "figures": [],
+        "figures": [
+          {
+            "cast_id": "investigator",
+            "start": [
+              -0.9,
+              0.3
+            ],
+            "action": "stand"
+          },
+          {
+            "cast_id": "investigator",
+            "start": [
+              1.1,
+              0.2
+            ],
+            "action": "stand"
+          }
+        ],
         "props": []
       }
     },
@@ -371,25 +398,29 @@
       "label": "Illustration",
       "lower_third": null,
       "board": {
-        "title": "NO MURDER CONVICTION",
+        "title": "UNSOLVED KILLINGS",
         "items": [
           {
             "type": "note",
-            "text": "NO MURDER CONVICTION"
+            "text": "Seven victims"
           },
           {
             "type": "document",
-            "text": "Case file"
+            "text": "Tampering investigated"
           },
           {
-            "type": "stamp",
-            "text": "ILLUSTRATION"
+            "type": "photo_placeholder",
+            "text": "No murder conviction"
           }
         ],
         "links": [
           [
             0,
             1
+          ],
+          [
+            1,
+            2
           ]
         ]
       }
@@ -418,11 +449,13 @@
       "label": "Illustration",
       "lower_third": null,
       "board": {
-        "title": "EXTORTION / NOT MURDER",
+        "title": "DISTINCT CHARGES",
         "lines": [
-          "EXTORTION / NOT MURDER"
-        ],
-        "stamp": "ILLUSTRATION"
+          "Extortion conviction",
+          "No murder conviction",
+          "Investigations continued",
+          "Different legal offenses"
+        ]
       }
     },
     {
@@ -437,7 +470,8 @@
         "movement": "dolly_in"
       },
       "environment": {
-        "location": "shop_day"
+        "location": "pharmacy_1982",
+        "lighting": "daylight"
       },
       "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Stylized medicine shelf of generic unbranded boxes, muted 1980s setting.",
       "evidence_basis": {
@@ -449,9 +483,9 @@
       "label": "Illustration",
       "lower_third": null,
       "staging": {
-        "setting": "shop_day",
+        "setting": "pharmacy_1982",
         "camera": "dolly_in",
-        "lighting": "lamp",
+        "lighting": "daylight",
         "figures": [],
         "props": []
       }
@@ -468,7 +502,8 @@
         "movement": "dolly_in"
       },
       "environment": {
-        "location": "insert"
+        "location": "insert",
+        "lighting": "daylight"
       },
       "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Generic medicine bottle with sealed cap and foil symbol, illustrative only.",
       "evidence_basis": {
@@ -482,9 +517,11 @@
       "staging": {
         "setting": "insert",
         "camera": "dolly_in",
-        "lighting": "lamp",
+        "lighting": "daylight",
         "figures": [],
-        "props": []
+        "props": [
+          "sealed_bottle"
+        ]
       }
     },
     {
@@ -511,11 +548,13 @@
       "label": "Illustration",
       "lower_third": null,
       "board": {
-        "title": "PACKAGING RULES",
+        "title": "PACKAGING CHANGES",
         "lines": [
-          "PACKAGING RULES"
-        ],
-        "stamp": "ILLUSTRATION"
+          "Safety seals introduced",
+          "Tamper-evident features",
+          "Federal rules followed",
+          "1982 poisoning response"
+        ]
       }
     },
     {
