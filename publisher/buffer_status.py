@@ -25,7 +25,7 @@ def post_status(post_id,api_key):
             output=json.load(resp)
     except urllib.error.HTTPError as exc:
         raise RuntimeError("Buffer read-only status HTTP "+str(exc.code)) from None
-    if output.get("errors"):raise RuntimeError("Buffer post status GraphQL error")
+    if output.get("errors"):\n        messages="; ".join(str(e.get("message","unknown"))[:180] for e in output["errors"][:2])\n        raise RuntimeError("Buffer post status GraphQL error: "+messages)
     result=(output.get("data") or {}).get("post") or {}
     post=result.get("post") or {}
     if post.get("id")!=post_id or post.get("status") not in KNOWN:
