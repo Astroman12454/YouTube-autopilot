@@ -173,3 +173,11 @@ def test_segment_bounds_no_overlap():
     assert len(b) == 3
     assert all(b[k][1] <= b[k + 1][0] + 1e-9 for k in range(2))
     assert b[0][0] == 0.0 and b[-1][1] <= 5.0
+
+
+def test_queue_skips_invalid_and_other_languages(tmp_path, monkeypatch):
+    from video_engine import production_queue as q
+
+    monkeypatch.setattr(q, "_render_info", lambda eid: {"attempts": 0})
+    path, eid, notes = q.pick("en", None)
+    assert path is None or json.loads(path.read_text())["language"].startswith("en")

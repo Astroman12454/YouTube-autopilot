@@ -4,16 +4,20 @@ name: Video Engine
 # Se lanza a mano desde la app de GitHub: Actions → Video Engine → Run workflow.
 
 on:
-  # Prueba automática y gratuita (mock) en cada cambio del motor en su rama
+  # Producción diaria automática (solo se activa cuando este workflow está en la rama por defecto, main).
+  # 09:40 UTC = 10:40 en Madrid: después del reinicio diario de la cuota gratuita de voz de Gemini.
+  schedule:
+    - cron: "40 9 * * *"
+  # Prueba automática en cada cambio del motor en su rama
   push:
     branches: [feature/video-engine]
     paths: ["video_engine/**", "storyboards/**", ".github/workflows/video-engine.yml"]
   workflow_dispatch:
     inputs:
       storyboard:
-        description: "Ruta del storyboard JSON"
-        default: "storyboards/2026-11-18-jarabo-drycleaner-01-en.json"
-        required: true
+        description: "Ruta del storyboard JSON (vacío = siguiente de la cola)"
+        default: ""
+        required: false
       provider:
         description: "Generador de vídeo (mock = gratis, clips de prueba)"
         type: choice
@@ -38,6 +42,7 @@ concurrency:
 
 permissions:
   contents: write   # para publicar el MP4 en la rama "renders"
+  issues: write     # para avisar del resultado en el Issue #1
 
 jobs:
   render:
@@ -100,11 +105,26 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m video_engine.diagnose
 
+      - name: Elegir episodio (cola automática)
+        id: pick
+        env:
+          MANUAL: ${{ inputs.storyboard }}
+        run: |
+          git fetch --depth=1 origin renders:refs/remotes/origin/renders || true
+          git fetch --depth=3 origin +refs/heads/feature/director:refs/remotes/origin/feature/director || true
+          if [ -n "$MANUAL" ]; then
+            echo "storyboard=$MANUAL" >> "$GITHUB_OUTPUT"
+            echo "episode_id=$(python -c "import json;print(json.load(open('$MANUAL'))['episode_id'])")" >> "$GITHUB_OUTPUT"
+          else
+            python -m video_engine.production_queue --language en
+          fi
+
       - name: Generar vídeo
+        if: steps.pick.outputs.storyboard != ''
         timeout-minutes: 45
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          STORYBOARD: ${{ inputs.storyboard || 'storyboards/2026-11-18-jarabo-drycleaner-01-en.json' }}
+          STORYBOARD: ${{ steps.pick.outputs.storyboard }}
           PROVIDER: ${{ inputs.provider || 'render3d' }}
           MAX_BUDGET: ${{ inputs.max_budget || '0' }}
           VOICE_FALLBACK: ${{ github.event_name == 'push' || inputs.allow_voice_fallback }}
@@ -115,14 +135,15 @@ jobs:
           python -m video_engine.generator $ARGS
 
       - name: Mostrar manifest
-        if: always()
+        if: always() && steps.pick.outputs.storyboard != ''
         run: cat runs/*/output/manifest.json 2>/dev/null || echo "sin manifest"
 
       - name: Publicar MP4 en la rama "renders"
-        if: success()
+        if: always() && steps.pick.outputs.storyboard != ''
         run: |
           set -e
-          EP=$(ls runs | head -1)
+          EP="${{ steps.pick.outputs.episode_id }}"
+          PREV=$(git show origin/renders:renders_out/$EP/attempts.txt 2>/dev/null || echo 0)
           mkdir -p /tmp/pub/$EP
           cp runs/$EP/output/final.mp4 runs/$EP/output/manifest.json runs/$EP/output/subs.srt /tmp/pub/$EP/ 2>/dev/null || true
           git config user.name "video-engine-bot"
@@ -136,9 +157,31 @@ jobs:
           fi
           rm -rf "renders_out/$EP"; mkdir -p renders_out
           cp -r /tmp/pub/$EP renders_out/
+          # los push de desarrollo no consumen intentos de la cola
+          if [ "${{ github.event_name }}" = "push" ]; then echo "$PREV" > renders_out/$EP/attempts.txt; else echo $((PREV + 1)) > renders_out/$EP/attempts.txt; fi
           git add renders_out/$EP
           git commit -m "render $EP (run ${{ github.run_number }})" || echo "sin cambios"
           git push origin renders
+
+      - name: Avisar del resultado (Issue #1)
+        if: always() && steps.pick.outputs.storyboard != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EP: ${{ steps.pick.outputs.episode_id }}
+        run: |
+          M="runs/$EP/output/manifest.json"
+          if [ -f "$M" ]; then
+            SUMMARY=$(python -c "
+          import json; m=json.load(open('$M'))
+          w='; '.join(m.get('warnings', [])[:4]) or 'ninguno'
+          v=m.get('video') or {}
+          print(f\"estado **{m['status']}**, listo para publicar: **{m['ready_for_publish']}**, {v.get('duration_s','?')} s. Avisos: {w}\")")
+          else
+            SUMMARY="sin manifest (la ejecución falló antes de terminar)"
+          fi
+          BODY="**video-engine** (run ${{ github.run_number }}): episodio \`$EP\` — $SUMMARY
+          MP4: https://github.com/${{ github.repository }}/blob/renders/renders_out/$EP/final.mp4"
+          gh api repos/${{ github.repository }}/issues/1/comments -f body="$BODY" >/dev/null || echo "no se pudo comentar"
 
       - name: Guardar resultado
         if: always()

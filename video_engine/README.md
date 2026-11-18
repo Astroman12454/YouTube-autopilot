@@ -15,6 +15,12 @@ Motor audiovisual de YouTube Autopilot: convierte un storyboard JSON en un Short
 | Imágenes de referencia con Gemini | Escrito; **no probado**; modelo `gemini-3.1-flash-image` confirmado en la lista de la clave |
 | QA visual con Gemini sobre fotogramas | Pendiente |
 
+## Automatización
+- **Cola diaria** (`production_queue.py`): cada día a las 10:40 (Madrid) elige el siguiente storyboard en inglés pendiente, de `storyboards/` o de la rama del director (`feature/director`). Lo valida, lo renderiza y lo publica en la rama `renders`. Prioriza reintentar los episodios que salieron con voz de respaldo; máximo 3 intentos por episodio.
+- **Aviso**: cada resultado se comenta en el Issue #1 con el enlace al MP4 (notificación en la app de GitHub).
+- **Audio**: tratamiento de locución, fondo sonoro sintetizado (sin licencias de terceros) y −14 LUFS.
+- El `schedule` de GitHub solo se ejecuta desde la rama por defecto: requiere fusionar esta rama en `main`.
+
 ## Uso
 GitHub app → Actions → **Video Engine** → Run workflow.
 - `provider: mock` → prueba gratuita de todo el montaje.

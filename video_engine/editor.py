@@ -47,16 +47,38 @@ def media_duration(path: Path) -> float:
     return float(out)
 
 
+# Tratamiento de voz: corta graves, compresión suave, algo de presencia y calidez (estilo locución documental)
+VOICE_CHAIN = ("highpass=f=75,lowpass=f=12000,"
+               "equalizer=f=180:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1.2:g=2.5,"
+               "acompressor=threshold=-20dB:ratio=3:attack=8:release=180:makeup=2")
+
+
+def bed_filter(vdur: float, idx: int) -> str:
+    """Fondo sonoro sintetizado (sin licencias): tono de sala + dron grave con leve trémolo."""
+    return (f"anoisesrc=color=brown:amplitude=0.035:duration={vdur:.3f}:sample_rate=48000,lowpass=f=900[room{idx}];"
+            f"sine=frequency=55:duration={vdur:.3f}:sample_rate=48000,volume=0.05[d1_{idx}];"
+            f"sine=frequency=82.41:duration={vdur:.3f}:sample_rate=48000,volume=0.03[d2_{idx}];"
+            f"[d1_{idx}][d2_{idx}]amix=inputs=2:normalize=0,tremolo=f=0.15:d=0.5[drone{idx}];"
+            f"[room{idx}][drone{idx}]amix=inputs=2:normalize=0,aformat=channel_layouts=stereo,"
+            f"afade=t=in:d=1.5,afade=t=out:st={max(vdur - 2, 0):.3f}:d=2[bed{idx}]")
+
+
 def final_mix(video: Path, narration: Path, subs_ass: Path | None, dest: Path, narration_offset: float,
-              ambient_volume: float, lufs: float, burn_subs: bool) -> Path:
-    """Ambiente de los clips + narración con ducking, normalizado a `lufs`; subtítulos quemados."""
+              ambient_volume: float, lufs: float, burn_subs: bool, bed: bool = True) -> Path:
+    """Ambiente de los clips (+ fondo sintetizado) + narración tratada con ducking, normalizado a `lufs`."""
     delay_ms = int(narration_offset * 1000)
     vdur = media_duration(video)
+    amb_src = "[0:a]"
+    pre = ""
+    if bed:
+        pre = bed_filter(vdur, 0) + ";"
+        amb_src = "[0:a][bed0]amix=inputs=2:duration=first:normalize=0,"
     afilter = (
-        f"[1:a]aresample=48000,aformat=channel_layouts=stereo,adelay={delay_ms}|{delay_ms},"
+        pre +
+        f"[1:a]aresample=48000,aformat=channel_layouts=stereo,{VOICE_CHAIN},adelay={delay_ms}|{delay_ms},"
         f"apad=whole_dur={vdur:.3f},atrim=0:{vdur:.3f}[nar];"
         f"[nar]asplit=2[nar1][nar2];"
-        f"[0:a]volume={ambient_volume}[amb];"
+        f"{amb_src}volume={ambient_volume}[amb];"
         f"[amb][nar1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[ducked];"
         f"[ducked][nar2]amix=inputs=2:duration=first:normalize=0,loudnorm=I={lufs}:TP=-1.5:LRA=11[aout]"
     )
