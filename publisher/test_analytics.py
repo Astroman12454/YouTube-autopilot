@@ -15,6 +15,13 @@ class AnalyticsTests(unittest.TestCase):
   ig=next(x for x in d["posts"] if x["platform"]=="instagram")
   self.assertTrue(ig["metrics_missing"])
   self.assertIsNone(ig["rates"]["like_per_view"])
+ def test_scheduled_zero_metrics_do_not_become_published_results(self):
+  old={**row("youtube",0,0,0),"status":"scheduled","sent_at":None}
+  new={**old,"observed_at":"2026-11-19T08:00:00+00:00","metrics":None}
+  d=analyze([old,new])
+  self.assertEqual(d["posts"][0]["metrics"],{})
+  self.assertTrue(d["posts"][0]["metrics_missing"])
+  self.assertIsNone(d["posts"][0]["rates"]["like_per_view"])
  def test_platform_data_never_mixed(self):
   d=analyze([row("youtube",100,10,5),row("tiktok",500,50,25)])
   self.assertEqual(d["platforms"]["youtube"]["total_observed_views"],100)
