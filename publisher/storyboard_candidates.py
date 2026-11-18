@@ -185,8 +185,21 @@ def main():
     if not api_key:raise SystemExit("GEMINI_API_KEY not configured")
     packet=json.loads(Path(args.research_packet).read_text(encoding="utf-8"))
     model=os.getenv("GEMINI_TEXT_MODEL","gemini-3.8-flash")
-    facts=draft_facts(packet,api_key,model)
-    independent_audit(facts,packet["source_excerpt"],api_key,model)
+    # Gemini may paraphrase a quote or produce a semantically weak citation.
+    # Regenerate twice at most, without ever bypassing the strict source check.
+    facts=None
+    errors=[]
+    for attempt in range(2):
+        try:
+            candidate=draft_facts(packet,api_key,model)
+            independent_audit(candidate,packet["source_excerpt"],api_key,model)
+            facts=candidate
+            break
+        except ValueError as exc:
+            errors.append(str(exc))
+            print(f"Candidate {attempt+1} rejected by source verification; retry bounded")
+    if facts is None:
+        raise ValueError("No fully source-validated storyboard after two attempts: " + "; ".join(errors))
     today=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
     sb=create_storyboard(packet,facts,today)
     from video_engine.validate import validate_storyboard
