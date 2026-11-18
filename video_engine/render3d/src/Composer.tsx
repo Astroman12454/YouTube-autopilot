@@ -271,9 +271,9 @@ const Weather: React.FC<{ kind?: string; t: number }> = ({ kind, t }) => {
 
 /* ------------------------------------------------------------------ colocación */
 const LAYER = {
-  back: { y: GEN_GROUND - 6, s: 0.78 },
-  mid: { y: GEN_GROUND + 40, s: 1.0 },
-  front: { y: GEN_GROUND + 360, s: 1.35 },
+  back: { y: GEN_GROUND - 6, s: 1.0 },
+  mid: { y: GEN_GROUND + 50, s: 1.25 },
+  front: { y: GEN_GROUND + 380, s: 1.6 },
 } as const;
 
 const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number) => {
@@ -307,8 +307,8 @@ export const ComposedBack: React.FC<{ spec: GenSpec; t: number }> = ({ spec, t }
       <FloorSurface style={floor.style} color={floor.color} t={t} />
       {items.filter((it) => it.layer === "wall" && WALL[it.type]).map((it, i) => {
         const x = Math.max(0, Math.min(1, it.x)) * W;
-        const y = 260 + Math.max(0, Math.min(1, it.y ?? 0.45)) * (GEN_GROUND - 520);
-        const s = Math.max(0.5, Math.min(1.8, it.scale ?? 1));
+        const y = 420 + Math.max(0, Math.min(1, it.y ?? 0.45)) * (GEN_GROUND - 900);
+        const s = 1.2 * Math.max(0.5, Math.min(1.8, it.scale ?? 1));
         return <g key={i} transform={`translate(${x} ${y}) scale(${s})`}>{WALL[it.type](it.color ?? "#6e5236", t, night)}</g>;
       })}
       {placeFloor(items, "back", t)}
