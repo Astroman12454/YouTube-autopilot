@@ -61,26 +61,35 @@ def gemini_json(prompt,api_key,model):
     raise RuntimeError(f"Gemini text unavailable after bounded retries; last HTTP {last_http or 'network'}")
 
 def extract_passages(source, limit=48):
-    """Deterministic verbatim passages; model never needs to reproduce quotes."""
-    chunks=re.split(r"(?<=[.!?])\\s+",source)
+    """Source-exact overlapping passages, even when HTML lacks sentence stops."""
     passages=[]
     seen=set()
+    chunks=re.split(r"(?<=[.!?])\\s+",source)
     for chunk in chunks:
-        q=" ".join(chunk.split()).strip()
-        if not 55 <= len(q) <= 320:
-            continue
-        if len(words(q)) < 7:
-            continue
-        identifier="p"+str(len(passages)+1).zfill(2)
-        if q.lower() in seen:
-            continue
-        seen.add(q.lower())
-        passages.append({"id":identifier,"text":q})
-        if len(passages)>=limit:
+        text=" ".join(chunk.split()).strip()
+        if 55 <= len(text) <= 320 and len(words(text)) >= 7:
+            if text.lower() not in seen:
+                seen.add(text.lower())
+                passages.append(text)
+        if len(passages) >= limit:
             break
-    if len(passages)<12:
-        raise ValueError("Official source has too few usable passages")
-    return passages
+    # FBI pages often contain long merged HTML text blocks. Word-window
+    # fallback preserves literal phrases instead of making up shorter quotes.
+    if len(passages)<15:
+        tokens=source.split()
+        for start in range(0,max(0,len(tokens)-15),18):
+            snippet=" ".join(tokens[start:start+30])
+            if len(snippet)>320:
+                snippet=" ".join(tokens[start:start+24])
+            if len(snippet)>=55 and snippet.lower() not in seen:
+                seen.add(snippet.lower())
+                passages.append(snippet)
+            if len(passages)>=limit:
+                break
+    if len(passages)<8:
+        raise ValueError("Official source has insufficient usable primary text")
+    return [{"id":"p"+str(i+1).zfill(2),"text":quote}
+            for i,quote in enumerate(passages[:limit])]
 
 def draft_facts(packet,key,model):
     if packet.get("fact_check_status")!="NOT_REVIEWED" or packet.get("publication_allowed") is not False:
