@@ -17,7 +17,7 @@ class BatchDraftTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             out=generate_batch([EP],td,lambda eid:{},Path(td)/"out")
             self.assertEqual(out["prepared"],[])
-            self.assertEqual(out["skipped"][EP],"missing editorial brief")
+            self.assertEqual(out["skipped"][EP],"no local/sourced storyboard for editorial derivation")
     def test_skips_engine_not_ready(self):
         with tempfile.TemporaryDirectory() as td:
             editor=Path(td)/"editor";editor.mkdir()
