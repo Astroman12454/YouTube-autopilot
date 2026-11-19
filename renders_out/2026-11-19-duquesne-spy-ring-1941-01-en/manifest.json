@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026-11-19-duquesne-spy-ring-1941-01-en",
+  "status": "succeeded",
+  "ready_for_publish": true,
+  "warnings": [],
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s02",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s03",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s04",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s05",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s06",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s07",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s08",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    }
+  ],
+  "qa": {
+    "checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "47.80s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"
+  },
+  "disclosure": {
+    "synthetic_media": true
+  },
+  "visual_director": [],
+  "visual_qa": null,
+  "visual_fallbacks": [
+    "s04: 'timeline' sin datos → tarjeta de título",
+    "s07: 'timeline' sin datos → tarjeta de título",
+    "s08: 'evidence_board' sin datos → tarjeta de título"
+  ],
+  "plan": {
+    "provider": "render3d",
+    "resolution": "720p",
+    "video_seconds": 40.0,
+    "est_total_usd": 0.02,
+    "est_with_retries_usd": 0.02,
+    "limit_usd": 0.5
+  },
+  "timing": {
+    "mode": "audio_led",
+    "voice": "gemini-3.8-flash-tts",
+    "scenes": {
+      "s01": 6.7,
+      "s02": 6.13,
+      "s03": 6.29,
+      "s04": 5.39,
+      "s05": 5.54,
+      "s06": 5.72,
+      "s07": 5.69,
+      "s08": 6.27
+    },
+    "total_s": 47.73
+  },
+  "cost": {
+    "currency": "USD",
+    "estimated": 0.02,
+    "actual_estimated": 0.0
+  },
+  "voice": {
+    "mode": "segments",
+    "engines": [
+      "gemini-3.8-flash-tts"
+    ],
+    "placements": [
+      {
+        "scene_id": "s01",
+        "start_s": 0.25,
+        "duration_s": 6.0,
+        "end_s": 6.25,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s02",
+        "start_s": 6.95,
+        "duration_s": 5.43,
+        "end_s": 12.38,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s03",
+        "start_s": 13.08,
+        "duration_s": 5.59,
+        "end_s": 18.67,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s04",
+        "start_s": 19.37,
+        "duration_s": 4.69,
+        "end_s": 24.06,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s05",
+        "start_s": 24.76,
+        "duration_s": 4.84,
+        "end_s": 29.6,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s06",
+        "start_s": 30.3,
+        "duration_s": 5.02,
+        "end_s": 35.32,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s07",
+        "start_s": 36.02,
+        "duration_s": 4.99,
+        "end_s": 41.01,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s08",
+        "start_s": 41.71,
+        "duration_s": 5.57,
+        "end_s": 47.28,
+        "engine": "gemini-3.8-flash-tts"
+      }
+    ],
+    "video_s": 47.73,
+    "overflow": false,
+    "tempo": 1.0,
+    "speech_end_s": 47.28,
+    "silent_tail_s": 0.45
+  },
+  "subtitles": {
+    "path": "runs/2026-11-19-duquesne-spy-ring-1941-01-en/output/subs.ass",
+    "srt_path": "runs/2026-11-19-duquesne-spy-ring-1941-01-en/output/subs.srt",
+    "method": "whisper",
+    "lines": 31,
+    "burned": false
+  },
+  "sfx": true,
+  "music": {
+    "source": "synth",
+    "style": "mystery",
+    "volume": 0.3,
+    "mix": {
+      "voice_lufs": -17.4,
+      "music_lufs": -19.5,
+      "gain_db": -7.9,
+      "target_music_below_voice_lu": 10.0
+    }
+  },
+  "cover": "runs/2026-11-19-duquesne-spy-ring-1941-01-en/output/cover.jpg",
+  "video": {
+    "path": "runs/2026-11-19-duquesne-spy-ring-1941-01-en/output/final.mp4",
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 47.8,
+    "fps": 30
+  }
+}
