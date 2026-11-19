@@ -58,7 +58,8 @@ CATEGORY_PACKS = {
                    "hint": "CRT monitors, floppy disks, cables, code printouts, server racks, modem"},
     "prison_escape": {"words": ["escape", "prison", "inmate", "alcatraz", "cell", "escaped"],
                       "items": ["bars", "bed", "raft", "crate", "boat", "streetlamp"],
-                      "hint": "cell bars, metal bunk, vent grate, raincoat raft, flashlight, cold concrete"},
+                      "hint": "cell bars, metal bunk, vent grate, raincoat raft, flashlight, cold concrete",
+                      "swap": {"boat": "raft"}},   # §15.2: una balsa no es un velero
     "espionage": {"words": ["spy", "espionage", "agent", "secret", "intelligence", "ring"],
                   "items": ["radio", "map_pinned", "papers", "desk_lamp", "briefcase", "typewriter"],
                   "hint": "shortwave radio, pinned map, coded papers, desk lamp, briefcase, shadowy office"},
@@ -153,6 +154,19 @@ def protect_meaning(sid: str, spec: dict, brief: dict, catalog: set[str]) -> lis
         have.add(block)
         out.append({"scene_id": sid, "missing": prop, "replacement": block, "meaning_changed": False,
                     "severity": "low", "action": "added"})
+    return out
+
+
+def category_swaps(sid: str, spec: dict, category: str | None) -> list[dict]:
+    """Sustituciones incorrectas típicas del tipo de caso (§15.2), p. ej. velero en lugar de balsa en una fuga."""
+    swaps = (CATEGORY_PACKS.get(category or "") or {}).get("swap") or {}
+    out = []
+    for it in spec.get("items", []):
+        if it["type"] in swaps:
+            out.append({"scene_id": sid, "missing": swaps[it["type"]], "replacement": swaps[it["type"]],
+                        "removed": it["type"], "reason": f"sustitución incorrecta para {category}",
+                        "meaning_changed": False, "severity": "low", "action": "swapped"})
+            it["type"] = swaps[it["type"]]
     return out
 
 

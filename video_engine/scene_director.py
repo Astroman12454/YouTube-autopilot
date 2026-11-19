@@ -434,6 +434,7 @@ def direct(sb: dict, log=None, models: list[str] | None = None) -> tuple[dict, l
             era = vk.era_of(sb, brief)
             if era:
                 fallbacks += vk.remove_anachronisms(s["scene_id"], spec, era[2], era[0])
+            fallbacks += vk.category_swaps(s["scene_id"], spec, vk.case_category(sb))
             fallbacks += vk.protect_meaning(s["scene_id"], spec, brief, catalog)
         if not spec:
             notes.append(f"{s['scene_id']}: el director no dio una escena válida → escenario base")

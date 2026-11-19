@@ -361,7 +361,7 @@ def test_visual_kits_era_category_and_meaning(monkeypatch):
     from video_engine import scene_director as sd, visual_kits as vk
     sb = {"case": {"title": "The Alcatraz escape", "event_date": "1962-06-11"}, "style": {"music": "mystery"}, "cast": [],
           "narration": {"full_text": "Three inmates escaped from the prison on a raft.", "segments": []},
-          "scenes": [{"scene_id": f"s{i}", "staging": {"setting": "prison_corridor"}} for i in range(1, 5)]}
+          "scenes": [{"scene_id": f"s{i}", "staging": {"setting": "prison_corridor"}} for i in range(1, 6)]}
     assert vk.case_category(sb) == "prison_escape" and vk.era_of(sb)[0] == "1960s-70s"
     p = sd.build_prompt(sb)
     assert "ERA KIT (1960s-70s)" in p and "CASE CATEGORY (prison_escape)" in p and "sailboat" in p
@@ -374,7 +374,9 @@ def test_visual_kits_era_category_and_meaning(monkeypatch):
                                                        {"type": "hovercraft", "layer": "mid", "x": 0.5}]}},
         {"scene_id": "s2", "brief": {"key_props": ["ventilation grille"]}, "spec": {"kind": "interior", "items": base}},
         {"scene_id": "s3", "spec": {"kind": "interior", "items": base}},
-        {"scene_id": "s4", "spec": {"kind": "interior", "items": base}}]}
+        {"scene_id": "s4", "spec": {"kind": "interior", "items": base}},
+        {"scene_id": "s5", "spec": {"kind": "exterior", "backdrop": "water",
+                                    "items": [{"type": "boat", "layer": "mid", "x": 0.5}, {"type": "rock", "layer": "back", "x": 0.2}]}}]}
     monkeypatch.setenv("GEMINI_API_KEY", "x")
     monkeypatch.setattr(sd, "_call", lambda m, p, k: json.dumps(reply))
     out, notes = sd.direct(sb, models=["fake-flash"])
@@ -388,6 +390,8 @@ def test_visual_kits_era_category_and_meaning(monkeypatch):
     assert any(q["check"] == "generic_filler" for q in rep["qa"])         # la misma estantería en todas las escenas
     assert sum("bookshelf" in [i["type"] for i in s["staging"]["spec"]["items"]] for s in out["scenes"]) == 1
     assert any(q["check"] == "repeated_template" for q in rep["qa"])
+    s5 = [i["type"] for i in out["scenes"][4]["staging"]["spec"]["items"]]
+    assert "raft" in s5 and "boat" not in s5                                # §15.2: balsa, no velero
 
 
 def test_prop_synonyms_map_to_catalog():
