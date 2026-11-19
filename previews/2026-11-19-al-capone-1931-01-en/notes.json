@@ -1,28 +1,34 @@
 {
   "director": [
-    "director visual: gemini-flash-latest → TimeoutError",
+    "director visual: gemini-flash-latest → HTTP 503",
     "director visual: gemini-omni-flash-preview → HTTP 429",
-    "revisión visual: 0 sustituciones, 1 avisos de QA, 0 de impacto alto",
+    "revisión visual: 2 sustituciones, 0 avisos de QA, 0 de impacto alto",
     "director visual (gemini-3-flash-preview): 9/9 escenas compuestas · tónica noir",
-    "ilustraciones: 8 (cloudflare) ['s01: Cloudflare HTTP 400', 's01: Cloudflare HTTP 400']"
+    "ilustraciones: 9 (cloudflare) ['s01: Cloudflare HTTP 400 {\"errors\":[{\"message\":\"AiError: AiError: Your output has been flagged. Please choose another prompt / input image combination (c63843db-f40d-40c0-9e0a-1c3985b98', 's01: imagen con prompt compacto', 's03: Cloudflare HTTP 400 {\"errors\":[{\"message\":\"AiError: AiError: Your output has been flagged. Please choose another prompt / input image combination (aa3c0057-9660-47ca-9553-819384e34']"
   ],
   "preflight": [
-    "s02: cámara 'wide' repetida → 'dolly_in' (variedad de planos)",
-    "s07: cámara 'wide' repetida → 'close_up' (variedad de planos)"
+    "s07: cámara 'wide' repetida → 'dolly_in' (variedad de planos)"
   ],
   "warnings": [],
   "visual_qa": {
     "category": "fraud",
     "era": "1920s-30s",
-    "fallbacks": [],
-    "qa": [
+    "fallbacks": [
+      {
+        "scene_id": "s02",
+        "missing": "shelf",
+        "replacement": null,
+        "meaning_changed": false,
+        "severity": "low"
+      },
       {
         "scene_id": "s09",
-        "check": "repeated_template",
-        "severity": "medium",
-        "fixed": false,
-        "detail": "mismo tipo de lugar y muebles que la escena anterior"
+        "missing": "shelf",
+        "replacement": null,
+        "meaning_changed": false,
+        "severity": "low"
       }
-    ]
+    ],
+    "qa": []
   }
 }
