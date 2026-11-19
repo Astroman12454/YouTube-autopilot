@@ -96,3 +96,13 @@ iguales, una de cada tres pasa a baja. **Luz**: tipos nuevos `blinds` (persiana 
 (sesgo de paleta). Lo que el director no concrete se completa con la tónica del episodio (`MOOD_LIGHT`, las 10
 tónicas de la música). Siempre se añade un velo de profundidad entre el fondo y la capa media. **Legibilidad** (`readable`): paredes casi
 negras se aclaran, sin sombra dura sobre paredes oscuras y los focos `spot`/`overhead` apuntan a x 0,3–0,7.
+
+## Kits visuales y QA (spec visual §12, §15–17, §19 — 19/11/2026)
+
+`video_engine/visual_kits.py` (determinista): **kits de época** (1920s-30s … 2000s+: pistas para el director y piezas
+imposibles, que se quitan), **packs por tipo de caso** (heist, kidnapping, fraud, cybercrime, prison_escape,
+espionage, courtroom), **protección del sentido** (los `key_props` de la ficha se traducen a piezas; la que falte se
+añade y la que no tenga pieza se registra; si es el objeto principal, impacto alto) y **QA automático** (relleno
+genérico repetido → se quita; escena vacía, saturada o con la misma plantilla que la anterior → aviso).
+Resultado en `director_report` (`manifest.visual_qa` y `notes.json` de la vista previa). Los avisos de impacto alto
+salen en las notas con ⚠ para revisar la escena. Nunca bloquea el render.
