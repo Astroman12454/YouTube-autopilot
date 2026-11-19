@@ -1,0 +1,18 @@
+name: ORYNAX - Direct YouTube Upload Safety Tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'publisher/youtube_direct.py'
+      - 'publisher/test_youtube_direct.py'
+      - '.github/workflows/orynax-youtube-direct-tests.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Direct YouTube uploader safety unit tests (no credentials and no uploads)
+        run: PYTHONPATH=publisher python3 -m unittest discover -s publisher -p 'test_youtube_direct.py' -v
