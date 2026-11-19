@@ -27,7 +27,8 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
     if shot in BOARD_TYPES:
         board = dict(scene.get("board") or {})
         board.update({"duration_s": job.duration_s, "shot_type": shot,
-                      "lower_third": scene.get("lower_third"), "hook": bool(scene.get("_hook"))})
+                      "lower_third": scene.get("lower_third"), "hook": bool(scene.get("_hook")),
+                      "mood": job.extra.get("mood", "dread"), "hook_text": scene.get("_hook_text")})
         return "Board2D", board
     st = scene.get("staging") or {}
     figures = []
@@ -61,6 +62,8 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
         "props": st.get("props", []),
         "hook": bool(scene.get("_hook")),
         "spec": st.get("spec"),
+        "mood": job.extra.get("mood", "dread"),
+        "hook_text": scene.get("_hook_text"),
     }
     comp = "Scene2D" if job.extra.get("render_style") == "illustrated_2d" else "Scene3D"
     return comp, props

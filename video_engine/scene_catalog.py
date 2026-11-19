@@ -117,6 +117,12 @@ def preflight(sb: dict) -> tuple[dict, list[str], list[str]]:
     # gancho: el primer plano entra con más fuerza
     if sb.get("scenes"):
         sb["scenes"][0]["_hook"] = True
+        # titular de gancho: style.hook_text, o el título del caso; "" lo desactiva
+        ht = (sb.get("style") or {}).get("hook_text")
+        if ht is None:
+            ht = (sb.get("case") or {}).get("title")
+        if ht and sb["scenes"][0].get("shot_type") != "title_card":
+            sb["scenes"][0]["_hook_text"] = ht
     # variedad de planos: dos reconstrucciones seguidas con la misma cámara → se alterna el tamaño de plano
     cycle = ["dolly_in", "close_up", "pan_right", "wide", "pan_left"]
     prev = None

@@ -6,6 +6,8 @@
  */
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { GradeOverlay, gradeFilter } from "./Grade";
+import { HookTitle } from "./HookTitle";
 
 export type BoardItem = { type: "note" | "document" | "stamp" | "photo_placeholder"; text: string };
 export type Board2DProps = {
@@ -23,6 +25,8 @@ export type Board2DProps = {
   text?: string | null;
   lower_third?: string | null;
   hook?: boolean;
+  mood?: string;
+  hook_text?: string | null;
 };
 
 export const defaultBoardProps: Board2DProps = {
@@ -242,7 +246,9 @@ export const Board2D: React.FC<Board2DProps> = (props) => {
   const flash = interpolate(frame, [0, props.hook ? 6 : 3], [props.hook ? 0.5 : 0.15, 0], { extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <AbsoluteFill style={{ transform: `scale(${punch})` }}><Board2DInner {...props} /></AbsoluteFill>
+      <AbsoluteFill style={{ transform: `scale(${punch})`, filter: gradeFilter(props.mood, frame).replace(/saturate\(([\d.]+)\)/, (_, v) => `saturate(${Math.min(1, Number(v) + 0.25)})`) }}><Board2DInner {...props} /></AbsoluteFill>
+      <GradeOverlay mood={props.mood} strength={0.6} />
+      <HookTitle text={props.hook ? props.hook_text : null} />
       <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
     </AbsoluteFill>
   );

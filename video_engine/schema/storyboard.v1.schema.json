@@ -131,6 +131,10 @@
             "conspiracy"
           ],
           "default": "auto"
+        },
+        "hook_text": {
+          "type": "string",
+          "maxLength": 80
         }
       }
     },

@@ -38,7 +38,8 @@ def main() -> None:
     browser = os.environ.get("REMOTION_BROWSER_EXECUTABLE")
     for i, sc in enumerate(sb["scenes"]):
         job = VideoJob(scene_id=sc["scene_id"], prompt="", duration_s=3,
-                       extra={"scene": sc, "cast": sb.get("cast", []), "render_style": render_style})
+                       extra={"scene": sc, "cast": sb.get("cast", []), "render_style": render_style,
+                              "mood": __import__("video_engine.music", fromlist=["pick_mood"]).pick_mood(sb)})
         comp, props = build_props(job)
         pf = out / f"{sc['scene_id']}.props.json"
         pf.write_text(json.dumps(props), encoding="utf-8")
