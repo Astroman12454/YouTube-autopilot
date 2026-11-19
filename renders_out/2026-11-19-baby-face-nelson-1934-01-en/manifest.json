@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026-11-19-baby-face-nelson-1934-01-en",
+  "status": "failed",
+  "ready_for_publish": false,
+  "warnings": [],
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "provider": "render3d",
+      "attempts": 2,
+      "status": "failed",
+      "cost_usd": 0.0,
+      "errors": [
+        "render3d falló: \u001b[31m\u001b[41m\u001b[37m Error \u001b[39m\u001b[31m\u001b[49m\u001b[39m \u001b[31minputRange must be strictly monotonically increasing but got [6,6]\u001b[39m\n",
+        "render3d falló: \u001b[31m\u001b[41m\u001b[37m Error \u001b[39m\u001b[31m\u001b[49m\u001b[39m \u001b[31minputRange must be strictly monotonically increasing but got [6,6]\u001b[39m\n"
+      ]
+    },
+    {
+      "scene_id": "s02",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s03",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s04",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s05",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s06",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s07",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s08",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    }
+  ],
+  "qa": {},
+  "disclosure": {
+    "synthetic_media": true
+  },
+  "visual_director": [],
+  "visual_qa": null,
+  "visual_fallbacks": [
+    "s04: 'timeline' sin datos → tarjeta de título",
+    "s07: 'timeline' sin datos → tarjeta de título",
+    "s08: 'evidence_board' sin datos → tarjeta de título"
+  ],
+  "plan": {
+    "provider": "render3d",
+    "resolution": "720p",
+    "video_seconds": 40.0,
+    "est_total_usd": 0.02,
+    "est_with_retries_usd": 0.02,
+    "limit_usd": 0.5
+  },
+  "timing": {
+    "mode": "audio_led",
+    "voice": "gemini-3.8-flash-tts",
+    "scenes": {
+      "s01": 6.2,
+      "s02": 5.17,
+      "s03": 5.33,
+      "s04": 5.35,
+      "s05": 4.35,
+      "s06": 6.42,
+      "s07": 4.43,
+      "s08": 4.93
+    },
+    "total_s": 42.18
+  },
+  "cost": {
+    "currency": "USD",
+    "estimated": 0.02,
+    "actual_estimated": 0.0
+  },
+  "errors": [
+    "escenas obligatorias sin generar: ['s01']",
+    "duración útil 35.98s"
+  ]
+}
