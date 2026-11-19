@@ -36,6 +36,9 @@ STYLE = (
 )
 
 
+NO_TEXT = "Absolutely no lettering anywhere: no titles, captions, signs, headlines or inscriptions on buildings."
+
+
 def scene_prompt(sb: dict, scene: dict, sentence: str) -> str:
     case = sb.get("case") or {}
     vp = (scene.get("visual_prompt") or "").replace("Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. ", "")
@@ -45,8 +48,9 @@ def scene_prompt(sb: dict, scene: dict, sentence: str) -> str:
         rep = c.get("representation", "generic_figure")
         people.append("an anonymous silhouette" if rep == "silhouette" else (c.get("visual_description") or "an anonymous person"))
     who = f" People in the scene: {', '.join(people)}." if people else " No people in the scene unless implied by the description."
-    return (f"{STYLE}\n\nCase: {case.get('title', '')} — {case.get('jurisdiction', '')}, {case.get('event_date', '')}.\n"
-            f"The narrator says: \"{sentence}\"\nScene to illustrate: {vp}{who}{brief_text(sb, scene)}")
+    # el título del caso NO va en el prompt: el modelo lo escribía en la imagen con letras deformes
+    return (f"{STYLE}\n\nPlace and date: {case.get('jurisdiction', '')}, {case.get('event_date', '')}.\n"
+            f"The narrator says: \"{sentence}\"\nScene to illustrate: {vp}{who}{brief_text(sb, scene)}\n{NO_TEXT}")
 
 
 def brief_text(sb: dict, scene: dict) -> str:
@@ -119,7 +123,7 @@ def compact_prompt(sb: dict, scene: dict) -> str:
     b = (scene.get("staging") or {}).get("brief") or {}
     cues = ", ".join(b.get("historical_cues", [])[:3])
     return (f"{STYLE}\n\nScene: {vp}" + (f" Period details: {cues}." if cues else "")
-            + " Anonymous people only, seen from behind or in shadow.")[:CF_MAX_PROMPT]
+            + " Anonymous people only, seen from behind or in shadow. " + NO_TEXT)[:CF_MAX_PROMPT]
 
 
 def _small_ref(png: bytes) -> bytes:
