@@ -2,11 +2,27 @@
   "director": [
     "director visual: gemini-flash-latest → TimeoutError",
     "director visual: gemini-omni-flash-preview → HTTP 429",
+    "revisión visual: 0 sustituciones, 1 avisos de QA, 0 de impacto alto",
     "director visual (gemini-3-flash-preview): 9/9 escenas compuestas · tónica noir",
-    "ilustraciones: 0 (gemini) ['sin presupuesto de imágenes o sin clave → dibujo vectorial']"
+    "ilustraciones: 8 (cloudflare) ['s01: Cloudflare HTTP 400', 's01: Cloudflare HTTP 400']"
   ],
   "preflight": [
-    "s06: cámara 'static' repetida → 'dolly_in' (variedad de planos)"
+    "s02: cámara 'wide' repetida → 'dolly_in' (variedad de planos)",
+    "s07: cámara 'wide' repetida → 'close_up' (variedad de planos)"
   ],
-  "warnings": []
+  "warnings": [],
+  "visual_qa": {
+    "category": "fraud",
+    "era": "1920s-30s",
+    "fallbacks": [],
+    "qa": [
+      {
+        "scene_id": "s09",
+        "check": "repeated_template",
+        "severity": "medium",
+        "fixed": false,
+        "detail": "mismo tipo de lugar y muebles que la escena anterior"
+      }
+    ]
+  }
 }

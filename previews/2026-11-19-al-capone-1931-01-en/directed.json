@@ -168,12 +168,12 @@
     "global_negative": "photorealism, gore, recognizable faces, logos, watermarks, readable fake documents",
     "episode_anchors": {
       "continuity_anchors": [
-        "desaturated sepia tones",
-        "heavy ink shadows",
-        "ledger",
-        "fedora"
+        "ink_and_paper_texture",
+        "warm_amber_practical_lights",
+        "fedora",
+        "ledger_papers"
       ],
-      "palette_bias": "#3D3830"
+      "palette_bias": "#d4c9b0"
     }
   },
   "narration": {
@@ -301,16 +301,16 @@
               "type": "car_sedan",
               "layer": "mid",
               "x": 0.2,
-              "scale": 1.2,
+              "scale": 1.3,
               "flip": false,
-              "color": "#0A0A0A"
+              "color": "#000000"
             },
             {
               "type": "streetlamp",
               "layer": "mid",
               "x": 0.8,
-              "scale": 1.1,
-              "flip": false,
+              "scale": 1.2,
+              "flip": true,
               "color": "#333333"
             },
             {
@@ -319,82 +319,84 @@
               "x": 0.12,
               "scale": 0.8,
               "flip": false,
-              "color": "#222222"
+              "color": "#444444"
+            },
+            {
+              "type": "papers",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 0.5,
+              "flip": false,
+              "color": "#ffffff"
             },
             {
               "type": "trash_can",
               "layer": "back",
-              "x": 0.88,
-              "scale": 0.9,
-              "flip": false,
-              "color": "#2D2D2D"
-            },
-            {
-              "type": "door",
-              "layer": "back",
-              "x": 0.5,
+              "x": 0.7,
               "scale": 1.0,
               "flip": false,
-              "color": "#1A1A1A"
+              "color": "#222222"
             },
             {
-              "type": "crate",
-              "layer": "mid",
-              "x": 0.7,
-              "scale": 0.7,
-              "flip": false,
-              "color": "#3D2B1F"
-            },
-            {
-              "type": "boxes",
+              "type": "tree",
               "layer": "back",
-              "x": 0.4,
-              "scale": 0.6,
+              "x": 0.88,
+              "scale": 1.4,
               "flip": false,
-              "color": "#2D2D2D"
+              "color": "#111111"
+            },
+            {
+              "type": "mailbox",
+              "layer": "mid",
+              "x": 0.15,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#222222"
             }
           ],
           "wall": {
             "style": "brick",
-            "color": "#2D2D2D"
+            "color": "#453a32"
           },
           "floor": {
             "style": "street",
-            "color": "#121212"
+            "color": "#2b2b2b"
           },
           "backdrop": "city",
+          "density": "medium",
+          "tint": "#1a1a1a",
           "light": {
-            "type": "lamp",
+            "type": "moon",
             "x": 0.8,
-            "color": "#FFD580",
             "shadow": "hard",
             "haze": true
-          },
-          "density": "medium",
-          "tint": "#1A1A1A"
+          }
         },
         "brief": {
           "era": "1931",
-          "location_type": "Chicago Street",
+          "location_type": "street_night",
           "time_of_day": "night",
           "weather": "rain",
-          "primary_subject": "Capone leaving the scene",
-          "framing": "Low angle from the gutter",
-          "lighting_setup": "Single streetlamp casting long hard shadows",
-          "palette_hint": "Deep blacks and charcoal greys",
+          "primary_subject": "black sedan",
+          "framing": "Low angle from the street level looking up at the brick architecture.",
+          "lighting_setup": "Single overhead streetlamp casting a pool of light on the wet ground.",
+          "palette_hint": "Deep blacks and charcoal grey with a sharp amber highlight.",
           "key_props": [
-            "1929 sedan",
-            "wet cobblestones",
-            "streetlamp"
+            "car_sedan",
+            "streetlamp",
+            "papers"
           ],
           "forbidden_props": [
-            "modern cars",
-            "neon signs"
+            "police_car",
+            "modern_signs"
           ],
           "historical_cues": [
-            "1929 black sedan",
-            "cobblestone texture",
-            "period streetlamp"
+            "rounded 1929 car_sedan",
+            "cobblestone street floor",
+            "brick masonry backdrop"
+          ],
+          "continuity_anchors": [
+            "ink_and_paper_texture"
           ],
           "density": "medium"
         }
@@ -428,7 +430,7 @@
       },
       "staging": {
         "setting": "generated",
-        "camera": "static",
+        "camera": "dolly_in",
         "lighting": "lamp",
         "figures": [],
         "props": [],
@@ -441,115 +443,119 @@
             {
               "type": "counter",
               "layer": "mid",
-              "x": 0.5,
-              "scale": 1.4,
+              "x": 0.2,
+              "scale": 1.2,
               "flip": false,
-              "color": "#3D2314"
+              "color": "#3d2b1f"
             },
             {
               "type": "chair",
               "layer": "mid",
-              "x": 0.2,
+              "x": 0.3,
               "scale": 1.0,
               "flip": false,
-              "color": "#1A0F0A"
+              "color": "#1a110a"
+            },
+            {
+              "type": "bottle",
+              "layer": "mid",
+              "x": 0.2,
+              "scale": 0.5,
+              "flip": false,
+              "color": "#a18d66"
+            },
+            {
+              "type": "ashtray",
+              "layer": "mid",
+              "x": 0.25,
+              "scale": 0.5,
+              "flip": false,
+              "color": "#666666"
+            },
+            {
+              "type": "papers",
+              "layer": "mid",
+              "x": 0.35,
+              "scale": 0.5,
+              "flip": false,
+              "color": "#d4c9b0"
+            },
+            {
+              "type": "wall_shelf",
+              "layer": "wall",
+              "x": 0.2,
+              "scale": 1.1,
+              "flip": false,
+              "y": 0.3,
+              "color": "#3d2b1f"
+            },
+            {
+              "type": "mirror",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.25,
+              "color": "#555555"
             },
             {
               "type": "cabinet",
               "layer": "back",
               "x": 0.8,
               "scale": 1.2,
-              "flip": false,
-              "color": "#261911"
-            },
-            {
-              "type": "ashtray",
-              "layer": "mid",
-              "x": 0.4,
-              "scale": 0.5,
-              "flip": false,
-              "color": "#808080"
-            },
-            {
-              "type": "bottle",
-              "layer": "mid",
-              "x": 0.6,
-              "scale": 0.6,
-              "flip": false,
-              "color": "#4D3B2B"
-            },
-            {
-              "type": "bottle",
-              "layer": "mid",
-              "x": 0.55,
-              "scale": 0.6,
-              "flip": false,
-              "color": "#2B1B10"
-            },
-            {
-              "type": "frame",
-              "layer": "wall",
-              "x": 0.12,
-              "scale": 0.8,
-              "flip": false,
-              "y": 0.3,
-              "color": "#3D2314"
-            },
-            {
-              "type": "wall_shelf",
-              "layer": "wall",
-              "x": 0.8,
-              "scale": 1.0,
-              "flip": false,
-              "y": 0.2,
-              "color": "#1A0F0A"
+              "flip": true,
+              "color": "#2b1e14"
             }
           ],
           "wall": {
             "style": "paneled",
-            "color": "#1A0F0A"
+            "color": "#2b1e14"
           },
           "floor": {
             "style": "wood",
-            "color": "#261911"
+            "color": "#463222"
           },
           "backdrop": "none",
           "light": {
             "type": "overhead",
             "x": 0.5,
-            "color": "#FFA500",
+            "color": "#ffaa44",
             "shadow": "soft",
             "haze": true
           },
           "density": "medium",
-          "tint": "#2B1B10"
+          "tint": "#4a3b2a"
         },
         "brief": {
           "era": "1920s",
-          "location_type": "Speakeasy",
+          "location_type": "interior_night",
           "time_of_day": "night",
           "weather": "clear",
-          "primary_subject": "The empty bar counter",
-          "framing": "Eye level across the bar",
-          "lighting_setup": "Low hanging warm bulbs",
-          "palette_hint": "Amber and dark mahogany",
+          "primary_subject": "speakeasy bar",
+          "framing": "Wide shot from the perspective of a patron entering the room.",
+          "lighting_setup": "Dim overhead bulbs creating harsh circles of light on the wooden counter.",
+          "palette_hint": "Warm tobacco browns and hazy amber.",
           "key_props": [
-            "unlabeled bottles",
-            "ashtray",
-            "wooden counter"
+            "counter",
+            "bottle",
+            "papers"
           ],
           "forbidden_props": [
-            "modern glassware",
-            "bright colors"
+            "neon",
+            "tv_crt"
           ],
           "historical_cues": [
-            "heavy glass ashtray",
-            "unlabeled square bottles",
-            "wooden bar rail"
+            "unlabeled glass bottle",
+            "wooden bar counter",
+            "folded period papers"
+          ],
+          "continuity_anchors": [
+            "warm_amber_practical_lights"
           ],
           "density": "medium"
         }
-      }
+      },
+      "_image": "/tmp/preview/2026-11-19-al-capone-1931-01-en/images/s02.png"
     },
     {
       "scene_id": "s03",
@@ -600,9 +606,9 @@
               "type": "desk",
               "layer": "mid",
               "x": 0.5,
-              "scale": 1.3,
+              "scale": 1.4,
               "flip": false,
-              "color": "#2B1B10"
+              "color": "#3d2b1f"
             },
             {
               "type": "chair",
@@ -610,31 +616,31 @@
               "x": 0.8,
               "scale": 1.1,
               "flip": true,
-              "color": "#1A1A1A"
-            },
-            {
-              "type": "typewriter",
-              "layer": "mid",
-              "x": 0.4,
-              "scale": 0.7,
-              "flip": false,
-              "color": "#0A0A0A"
+              "color": "#2b1e14"
             },
             {
               "type": "phone",
               "layer": "mid",
-              "x": 0.6,
+              "x": 0.4,
               "scale": 0.6,
               "flip": false,
-              "color": "#121212"
+              "color": "#000000"
+            },
+            {
+              "type": "typewriter",
+              "layer": "mid",
+              "x": 0.6,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#111111"
             },
             {
               "type": "desk_lamp",
               "layer": "mid",
               "x": 0.3,
-              "scale": 0.8,
+              "scale": 0.7,
               "flip": false,
-              "color": "#004D00"
+              "color": "#004400"
             },
             {
               "type": "papers",
@@ -642,88 +648,99 @@
               "x": 0.5,
               "scale": 0.5,
               "flip": false,
-              "color": "#D4C5B0"
+              "color": "#ffffff"
+            },
+            {
+              "type": "ashtray",
+              "layer": "mid",
+              "x": 0.7,
+              "scale": 0.5,
+              "flip": false,
+              "color": "#444444"
+            },
+            {
+              "type": "cabinet",
+              "layer": "back",
+              "x": 0.12,
+              "scale": 1.2,
+              "flip": false,
+              "color": "#2b1e14"
             },
             {
               "type": "map_pinned",
               "layer": "wall",
               "x": 0.5,
-              "scale": 1.2,
+              "scale": 1.0,
               "flip": false,
-              "y": 0.2,
-              "color": "#C0B283"
+              "y": 0.3,
+              "color": "#d4c9b0"
             },
             {
-              "type": "clock",
-              "layer": "wall",
-              "x": 0.12,
-              "scale": 0.8,
-              "flip": false,
-              "y": 0.1,
-              "color": "#3D2B1F"
-            },
-            {
-              "type": "bookshelf",
-              "layer": "back",
-              "x": 0.12,
-              "scale": 1.2,
-              "flip": false,
-              "color": "#261911"
-            },
-            {
-              "type": "trash_can",
+              "type": "coat_rack",
               "layer": "back",
               "x": 0.88,
-              "scale": 0.8,
+              "scale": 1.3,
               "flip": false,
-              "color": "#333333"
+              "color": "#2b1e14"
+            },
+            {
+              "type": "frame",
+              "layer": "wall",
+              "x": 0.22,
+              "y": 0.35,
+              "scale": 1.0,
+              "flip": false
             }
           ],
           "wall": {
-            "style": "wallpaper",
-            "color": "#3E443D"
+            "style": "plain",
+            "color": "#353535"
           },
           "floor": {
-            "style": "wood",
-            "color": "#1A1A1A"
+            "style": "carpet",
+            "color": "#353535"
           },
           "backdrop": "none",
           "light": {
-            "type": "lamp",
+            "type": "spot",
             "x": 0.3,
-            "color": "#98FB98",
-            "shadow": "hard",
+            "color": "#88ff88",
+            "shadow": "soft",
             "haze": false
           },
           "density": "high",
-          "tint": "#2F352E"
+          "tint": "#2f3d2f"
         },
         "brief": {
           "era": "1930",
-          "location_type": "Federal Office",
+          "location_type": "interior",
           "time_of_day": "night",
           "weather": "clear",
-          "primary_subject": "Agent on a candlestick phone",
-          "framing": "Over the shoulder of the agent",
-          "lighting_setup": "Green banker lamp and moonlight",
-          "palette_hint": "Dusty green and paper white",
+          "primary_subject": "agent desk",
+          "framing": "Tight shot over the desk, highlighting the tools of the investigation.",
+          "lighting_setup": "Concentrated spot from a desk lamp, leaving the edges of the room in total darkness.",
+          "palette_hint": "Deep greens and sepia tones.",
           "key_props": [
-            "typewriter",
-            "candlestick phone",
-            "banker lamp"
+            "desk",
+            "phone",
+            "typewriter"
           ],
           "forbidden_props": [
-            "computers",
-            "fluorescent lights"
+            "computer_crt",
+            "monitor"
           ],
           "historical_cues": [
-            "candlestick telephone",
-            "manual iron typewriter",
-            "pinned paper maps"
+            "candlestick phone",
+            "manual typewriter",
+            "green banker desk_lamp"
+          ],
+          "continuity_anchors": [
+            "ink_and_paper_texture"
           ],
           "density": "high"
         }
-      }
+      },
+      "_image": "/tmp/preview/2026-11-19-al-capone-1931-01-en/images/s03.png"
     },
     {
       "scene_id": "s04",
@@ -760,40 +777,48 @@
         "base_setting": "insert",
         "spec": {
           "kind": "interior",
-          "time": "night",
+          "time": "day",
           "weather": "clear",
           "items": [
             {
               "type": "table",
               "layer": "mid",
               "x": 0.5,
-              "scale": 1.5,
+              "scale": 1.4,
               "flip": false,
-              "color": "#3D2314"
+              "color": "#3d2b1f"
             },
             {
               "type": "cash",
               "layer": "mid",
-              "x": 0.3,
-              "scale": 0.9,
+              "x": 0.4,
+              "scale": 0.8,
               "flip": false,
-              "color": "#4B5320"
+              "color": "#88aa88"
             },
             {
               "type": "papers",
               "layer": "mid",
-              "x": 0.7,
-              "scale": 1.1,
+              "x": 0.6,
+              "scale": 0.9,
               "flip": false,
-              "color": "#E3DAC9"
+              "color": "#ffffff"
+            },
+            {
+              "type": "briefcase",
+              "layer": "mid",
+              "x": 0.8,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#2b1e14"
             },
             {
               "type": "ashtray",
               "layer": "mid",
-              "x": 0.12,
-              "scale": 0.6,
+              "x": 0.2,
+              "scale": 0.5,
               "flip": false,
-              "color": "#1A1A1A"
+              "color": "#444444"
             },
             {
               "type": "window",
@@ -814,49 +839,52 @@
           ],
           "wall": {
             "style": "plain",
-            "color": "#1A1A1A"
+            "color": "#333333"
           },
           "floor": {
             "style": "wood",
-            "color": "#261911"
+            "color": "#463222"
           },
           "backdrop": "none",
           "light": {
-            "type": "spot",
+            "type": "lamp",
             "x": 0.1,
-            "color": "#FFD700",
-            "shadow": "hard",
+            "color": "#ffcc66",
+            "shadow": "soft",
             "haze": false
           },
           "density": "low",
-          "tint": "#433E37"
+          "tint": "#d4c9b0"
         },
         "brief": {
           "era": "1930",
-          "location_type": "Desk Insert",
-          "time_of_day": "night",
+          "location_type": "interior",
+          "time_of_day": "day",
           "weather": "clear",
-          "primary_subject": "Evidence of money",
-          "framing": "Top-down macro shot",
-          "lighting_setup": "Hard side-light creating high contrast",
-          "palette_hint": "Inky blacks and parchment yellows",
+          "primary_subject": "cash and ledger",
+          "framing": "Top-down view of the desk surface.",
+          "lighting_setup": "Warm side lighting emphasizing the texture of the paper and the stack of money.",
+          "palette_hint": "High contrast yellow and black.",
           "key_props": [
-            "cash bundles",
-            "ledger",
-            "fountain pen"
+            "cash",
+            "papers",
+            "briefcase"
           ],
           "forbidden_props": [
-            "credit cards",
-            "calculators"
+            "calculator"
           ],
           "historical_cues": [
-            "paper currency bands",
-            "handwritten ledger script",
-            "ebonite fountain pen"
+            "handwritten ledger papers",
+            "bundles of paper cash",
+            "leather briefcase"
+          ],
+          "continuity_anchors": [
+            "ledger_papers"
           ],
           "density": "low"
         }
-      }
+      },
+      "_image": "/tmp/preview/2026-11-19-al-capone-1931-01-en/images/s04.png"
     },
     {
       "scene_id": "s05",
@@ -900,7 +928,7 @@
               "x": 0.5,
               "scale": 1.5,
               "flip": false,
-              "color": "#4B3621"
+              "color": "#4a3b2a"
             },
             {
               "type": "streetlamp",
@@ -908,7 +936,7 @@
               "x": 0.2,
               "scale": 1.2,
               "flip": false,
-              "color": "#2F2F2F"
+              "color": "#333333"
             },
             {
               "type": "streetlamp",
@@ -916,86 +944,90 @@
               "x": 0.8,
               "scale": 1.2,
               "flip": true,
-              "color": "#2F2F2F"
+              "color": "#333333"
             },
             {
-              "type": "car_sedan",
+              "type": "bench",
               "layer": "mid",
-              "x": 0.8,
-              "scale": 1.1,
-              "flip": true,
-              "color": "#121212"
+              "x": 0.3,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#444444"
             },
             {
               "type": "mailbox",
               "layer": "mid",
-              "x": 0.12,
+              "x": 0.7,
               "scale": 0.9,
               "flip": false,
-              "color": "#002366"
+              "color": "#222222"
             },
             {
               "type": "tree",
               "layer": "back",
-              "x": 0.88,
-              "scale": 1.3,
+              "x": 0.12,
+              "scale": 1.4,
               "flip": false,
-              "color": "#2F4F4F"
+              "color": "#2f3d2f"
             },
             {
-              "type": "hydrant",
-              "layer": "mid",
-              "x": 0.3,
-              "scale": 0.7,
-              "flip": false,
-              "color": "#1A1A1A"
+              "type": "car_sedan",
+              "layer": "back",
+              "x": 0.88,
+              "scale": 1.1,
+              "flip": true,
+              "color": "#111111"
             }
           ],
           "wall": {
             "style": "stone",
-            "color": "#A9A9A9"
+            "color": "#8e9ba3"
           },
           "floor": {
-            "style": "concrete",
-            "color": "#808080"
+            "style": "street",
+            "color": "#6d7a82"
           },
           "backdrop": "city",
           "light": {
             "type": "sun",
             "x": 0.5,
-            "color": "#FFFFFF",
+            "color": "#ffffff",
             "shadow": "soft",
             "haze": true
           },
           "density": "medium",
-          "tint": "#708090"
+          "tint": "#b0bcc4"
         },
         "brief": {
-          "era": "1931",
-          "location_type": "Courthouse Exterior",
+          "era": "1930s",
+          "location_type": "exterior",
           "time_of_day": "day",
           "weather": "fog",
-          "primary_subject": "The weight of the law",
-          "framing": "Symmetrical wide shot",
-          "lighting_setup": "Flat, overcast morning light",
-          "palette_hint": "Cold greys and muted blues",
+          "primary_subject": "courthouse exterior",
+          "framing": "Symmetrical wide shot of the courthouse entrance.",
+          "lighting_setup": "Flat, overcast morning light with soft shadows.",
+          "palette_hint": "Cold greys and muted blues.",
           "key_props": [
-            "stone columns",
-            "bronze doors",
-            "period car"
+            "door",
+            "streetlamp",
+            "bench"
           ],
           "forbidden_props": [
-            "modern signage",
-            "plastic"
+            "flags",
+            "police_car"
           ],
           "historical_cues": [
-            "Art Deco federal architecture",
-            "cast iron mailbox",
-            "1930s sedan"
+            "monumental stone door",
+            "period streetlamp",
+            "stone bench"
+          ],
+          "continuity_anchors": [
+            "ink_and_paper_texture"
           ],
           "density": "medium"
         }
-      }
+      },
+      "_image": "/tmp/preview/2026-11-19-al-capone-1931-01-en/images/s05.png"
     },
     {
       "scene_id": "s06",
@@ -1023,14 +1055,14 @@
       },
       "staging": {
         "setting": "generated",
-        "camera": "dolly_in",
+        "camera": "wide",
         "lighting": "daylight",
         "figures": [
           {
             "cast_id": "agent_b",
             "start": [
-              -0.4,
-              0.4
+              0.2,
+              0.2
             ],
             "pose": "sit"
           }
@@ -1045,77 +1077,95 @@
             {
               "type": "bench",
               "layer": "mid",
-              "x": 0.5,
-              "scale": 1.4,
-              "flip": false,
-              "color": "#261911"
-            },
-            {
-              "type": "bench",
-              "layer": "back",
-              "x": 0.5,
+              "x": 0.2,
               "scale": 1.2,
               "flip": false,
-              "color": "#261911"
+              "color": "#2b1e14"
             },
             {
               "type": "bench",
-              "layer": "back",
-              "x": 0.5,
-              "scale": 1.0,
-              "flip": false,
-              "color": "#261911"
+              "layer": "mid",
+              "x": 0.8,
+              "scale": 1.2,
+              "flip": true,
+              "color": "#2b1e14"
             },
             {
               "type": "podium",
               "layer": "back",
               "x": 0.5,
-              "scale": 0.8,
+              "scale": 1.3,
               "flip": false,
-              "color": "#1A0F0A"
+              "color": "#3d2b1f"
             },
             {
               "type": "window",
               "layer": "wall",
-              "x": 0.12,
-              "scale": 1.1,
+              "x": 0.2,
+              "scale": 1.0,
               "flip": false,
               "y": 0.2,
-              "color": "#FFFFFF"
+              "color": "#ffffff"
             },
             {
-              "type": "clock",
+              "type": "window",
               "layer": "wall",
-              "x": 0.88,
-              "scale": 0.7,
-              "flip": false,
-              "y": 0.1,
-              "color": "#3D2B1F"
-            },
-            {
-              "type": "frame",
-              "layer": "wall",
-              "x": 0.5,
-              "scale": 0.9,
+              "x": 0.8,
+              "scale": 1.0,
               "flip": false,
               "y": 0.2,
-              "color": "#261911"
+              "color": "#ffffff"
             },
             {
               "type": "papers",
               "layer": "mid",
-              "x": 0.2,
-              "scale": 0.6,
+              "x": 0.5,
+              "scale": 0.5,
               "flip": false,
-              "color": "#D4C5B0"
+              "color": "#ffffff"
+            },
+            {
+              "type": "clock",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 0.8,
+              "flip": false,
+              "y": 0.1,
+              "color": "#222222"
+            },
+            {
+              "type": "bars",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.4,
+              "flip": false,
+              "y": 0.6,
+              "color": "#111111"
             },
             {
               "type": "chair",
-              "layer": "mid",
-              "x": 0.88,
+              "layer": "back",
+              "x": 0.3,
               "scale": 1.0,
               "flip": false,
-              "color": "#1A0F0A"
+              "color": "#2b1e14"
+            },
+            {
+              "type": "frame",
+              "layer": "wall",
+              "x": 0.12,
+              "scale": 0.9,
+              "flip": false,
+              "y": 0.3,
+              "color": "#4a3b2a"
+            },
+            {
+              "type": "ashtray",
+              "layer": "mid",
+              "x": 0.88,
+              "scale": 0.5,
+              "flip": false,
+              "color": "#444444"
             },
             {
               "type": "cabinet",
@@ -1127,49 +1177,52 @@
           ],
           "wall": {
             "style": "paneled",
-            "color": "#3D2314"
+            "color": "#3d2b1f"
           },
           "floor": {
             "style": "wood",
-            "color": "#1A0F0A"
+            "color": "#463222"
           },
           "backdrop": "none",
           "light": {
             "type": "window",
             "x": 0.1,
-            "color": "#F5DEB3",
-            "shadow": "hard",
+            "color": "#ffffff",
+            "shadow": "soft",
             "haze": true
           },
           "density": "high",
-          "tint": "#4D3B2B"
+          "tint": "#d4c9b0"
         },
         "brief": {
           "era": "1931",
-          "location_type": "Courtroom Gallery",
+          "location_type": "interior",
           "time_of_day": "day",
           "weather": "clear",
-          "primary_subject": "Crowd of spectators",
-          "framing": "From the back of the room looking towards the judge",
-          "lighting_setup": "Dusty light beams from high windows",
-          "palette_hint": "Browns, ochre, and deep blacks",
+          "primary_subject": "courtroom gallery",
+          "framing": "View from the back of the courtroom gallery looking toward the front.",
+          "lighting_setup": "Harsh light from high windows casting long shadows across the benches.",
+          "palette_hint": "Dusty browns and stark whites.",
           "key_props": [
-            "wooden benches",
-            "hats",
-            "press cameras"
+            "bench",
+            "papers",
+            "window"
           ],
           "forbidden_props": [
-            "smartphones",
-            "casual wear"
+            "monitors"
           ],
           "historical_cues": [
-            "wooden pews",
-            "press box cameras",
-            "men's fedoras"
+            "wooden courtroom bench",
+            "tall arched window",
+            "fedora hats on spectators"
+          ],
+          "continuity_anchors": [
+            "warm_amber_practical_lights"
           ],
           "density": "high"
         }
-      }
+      },
+      "_image": "/tmp/preview/2026-11-19-al-capone-1931-01-en/images/s06.png"
     },
     {
       "scene_id": "s07",
@@ -1197,7 +1250,7 @@
       },
       "staging": {
         "setting": "generated",
-        "camera": "wide",
+        "camera": "close_up",
         "lighting": "daylight",
         "figures": [
           {
@@ -1219,43 +1272,52 @@
             {
               "type": "podium",
               "layer": "back",
-              "x": 0.5,
+              "x": 0.8,
               "scale": 1.4,
-              "flip": false,
-              "color": "#1A0F0A"
+              "flip": true,
+              "color": "#2b1e14"
             },
             {
-              "type": "table",
+              "type": "desk",
               "layer": "mid",
               "x": 0.3,
               "scale": 1.2,
               "flip": false,
-              "color": "#3D2314"
+              "color": "#3d2b1f"
             },
             {
               "type": "chair",
               "layer": "mid",
-              "x": 0.3,
-              "scale": 1.0,
+              "x": 0.2,
+              "scale": 1.1,
               "flip": false,
-              "color": "#1A0F0A"
+              "color": "#2b1e14"
             },
             {
               "type": "papers",
               "layer": "mid",
-              "x": 0.5,
-              "scale": 0.7,
+              "x": 0.35,
+              "scale": 0.6,
               "flip": false,
-              "color": "#E3DAC9"
+              "color": "#ffffff"
             },
             {
-              "type": "window",
+              "type": "blinds",
               "layer": "wall",
               "x": 0.88,
               "scale": 1.2,
               "flip": false,
-              "y": 0.2,
-              "color": "#FFFFFF"
+              "y": 0.3,
+              "color": "#1a1a1a"
+            },
+            {
+              "type": "clock",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 0.8,
+              "flip": false,
+              "y": 0.1,
+              "color": "#222222"
             },
             {
               "type": "frame",
@@ -1264,62 +1326,66 @@
               "scale": 1.0,
               "flip": false,
               "y": 0.3,
-              "color": "#3D2314"
+              "color": "#4a3b2a"
             },
             {
               "type": "ashtray",
               "layer": "mid",
-              "x": 0.2,
+              "x": 0.4,
               "scale": 0.5,
               "flip": false,
-              "color": "#808080"
+              "color": "#444444"
             }
           ],
           "wall": {
             "style": "paneled",
-            "color": "#261911"
+            "color": "#3d2b1f"
           },
           "floor": {
             "style": "wood",
-            "color": "#1A0F0A"
+            "color": "#463222"
           },
           "backdrop": "none",
           "light": {
             "type": "blinds",
             "x": 0.9,
-            "color": "#FFDAB9",
-            "shadow": "hard",
-            "haze": true
+            "color": "#ffffff",
+            "shadow": "soft",
+            "haze": false
           },
           "density": "medium",
-          "tint": "#3D2B1F"
+          "tint": "#c2b280"
         },
         "brief": {
           "era": "1931",
-          "location_type": "Courtroom",
+          "location_type": "interior",
           "time_of_day": "day",
           "weather": "clear",
-          "primary_subject": "The verdict paper",
-          "framing": "Low angle from the jury box looking at the defense",
-          "lighting_setup": "Dramatic window light (blinds)",
-          "palette_hint": "Tobacco brown and charcoal",
+          "primary_subject": "defense table",
+          "framing": "Medium shot of the defense table from the side.",
+          "lighting_setup": "Blinds light pattern across the wall and table.",
+          "palette_hint": "Desaturated wood tones and ink blacks.",
           "key_props": [
-            "judge bench",
-            "verdict paper",
-            "defense table"
+            "papers",
+            "podium",
+            "blinds"
           ],
           "forbidden_props": [
-            "plastic chairs",
-            "microphones"
+            "flags",
+            "religious_symbols"
           ],
           "historical_cues": [
-            "heavy oak podium",
-            "brass rail",
-            "folded parchment verdict"
+            "slatted window blinds shadows",
+            "wooden judge's podium",
+            "verdict papers"
+          ],
+          "continuity_anchors": [
+            "ledger_papers"
           ],
           "density": "medium"
         }
-      }
+      },
+      "_image": "/tmp/preview/2026-11-19-al-capone-1931-01-en/images/s07.png"
     },
     {
       "scene_id": "s08",
@@ -1404,44 +1470,53 @@
               "x": 0.5,
               "scale": 1.4,
               "flip": false,
-              "color": "#2B1B10"
-            },
-            {
-              "type": "typewriter",
-              "layer": "mid",
-              "x": 0.3,
-              "scale": 0.8,
-              "flip": false,
-              "color": "#121212"
+              "color": "#3d2b1f"
             },
             {
               "type": "papers",
               "layer": "mid",
-              "x": 0.7,
-              "scale": 1.0,
+              "x": 0.5,
+              "scale": 0.9,
               "flip": false,
-              "color": "#D4C5B0"
+              "color": "#ffffff"
             },
             {
               "type": "desk_lamp",
               "layer": "mid",
-              "x": 0.12,
-              "scale": 0.7,
+              "x": 0.3,
+              "scale": 0.8,
               "flip": false,
-              "color": "#333333"
+              "color": "#004400"
             },
             {
-              "type": "window",
+              "type": "map_pinned",
               "layer": "wall",
-              "x": 0.22,
-              "y": 0.35,
+              "x": 0.5,
+              "scale": 1.2,
+              "flip": false,
+              "y": 0.3,
+              "color": "#d4c9b0"
+            },
+            {
+              "type": "briefcase",
+              "layer": "mid",
+              "x": 0.8,
               "scale": 1.0,
-              "flip": false
+              "flip": false,
+              "color": "#2b1e14"
+            },
+            {
+              "type": "chair",
+              "layer": "mid",
+              "x": 0.12,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#2b1e14"
             },
             {
               "type": "frame",
               "layer": "wall",
-              "x": 0.78,
+              "x": 0.22,
               "y": 0.35,
               "scale": 1.0,
               "flip": false
@@ -1449,49 +1524,52 @@
           ],
           "wall": {
             "style": "plain",
-            "color": "#2D2D2D"
+            "color": "#353535"
           },
           "floor": {
             "style": "wood",
-            "color": "#1A1A1A"
+            "color": "#353535"
           },
           "backdrop": "none",
           "light": {
-            "type": "lamp",
-            "x": 0.2,
-            "color": "#FFFACD",
+            "type": "spot",
+            "x": 0.5,
+            "color": "#ffaa44",
             "shadow": "soft",
             "haze": false
           },
           "density": "low",
-          "tint": "#3E443D"
+          "tint": "#3d2b1f"
         },
         "brief": {
-          "era": "1930",
-          "location_type": "Accountant Desk",
+          "era": "1930s",
+          "location_type": "interior",
           "time_of_day": "night",
           "weather": "clear",
-          "primary_subject": "Financial evidence setup",
-          "framing": "Tight focus on desk surface",
-          "lighting_setup": "Warm pool of light from a desk lamp",
-          "palette_hint": "Paper cream and ink blue",
+          "primary_subject": "accountant desk",
+          "framing": "Over-the-shoulder shot focusing on the paperwork.",
+          "lighting_setup": "Warm glow from a desk lamp illuminating a web of connected papers.",
+          "palette_hint": "Yellowed paper and deep mahogany.",
           "key_props": [
-            "adding machine",
-            "ledgers",
-            "cork board"
+            "papers",
+            "desk_lamp",
+            "map_pinned"
           ],
           "forbidden_props": [
-            "excel sheets",
-            "LEDs"
+            "computer_crt"
           ],
           "historical_cues": [
-            "mechanical adding machine",
-            "cloth-bound ledger",
-            "tack-pinned receipts"
+            "adding machine paper tape",
+            "corkboard with map_pinned",
+            "desk_lamp with green shade"
+          ],
+          "continuity_anchors": [
+            "ledger_papers"
           ],
           "density": "low"
         }
-      }
+      },
+      "_image": "/tmp/preview/2026-11-19-al-capone-1931-01-en/images/s09.png"
     },
     {
       "scene_id": "s10",
@@ -1527,32 +1605,8 @@
         "spec": {
           "kind": "exterior",
           "time": "night",
-          "weather": "rain",
+          "weather": "clear",
           "items": [
-            {
-              "type": "trash_can",
-              "layer": "mid",
-              "x": 0.12,
-              "scale": 1.0,
-              "flip": false,
-              "color": "#2D2D2D"
-            },
-            {
-              "type": "trash_can",
-              "layer": "mid",
-              "x": 0.2,
-              "scale": 0.9,
-              "flip": true,
-              "color": "#2D2D2D"
-            },
-            {
-              "type": "crate",
-              "layer": "back",
-              "x": 0.8,
-              "scale": 1.1,
-              "flip": false,
-              "color": "#3D2B1F"
-            },
             {
               "type": "streetlamp",
               "layer": "mid",
@@ -1562,75 +1616,102 @@
               "color": "#333333"
             },
             {
+              "type": "trash_can",
+              "layer": "mid",
+              "x": 0.2,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#222222"
+            },
+            {
+              "type": "papers",
+              "layer": "mid",
+              "x": 0.4,
+              "scale": 0.7,
+              "flip": false,
+              "color": "#ffffff"
+            },
+            {
+              "type": "crate",
+              "layer": "back",
+              "x": 0.8,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#3d2b1f"
+            },
+            {
+              "type": "barrel",
+              "layer": "back",
+              "x": 0.7,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#2b1e14"
+            },
+            {
               "type": "hydrant",
-              "layer": "front",
-              "x": 0.88,
+              "layer": "mid",
+              "x": 0.12,
               "scale": 0.8,
               "flip": false,
-              "color": "#1A1A1A"
+              "color": "#444444"
             },
             {
               "type": "door",
               "layer": "back",
-              "x": 0.4,
-              "scale": 1.1,
+              "x": 0.15,
+              "scale": 1.3,
               "flip": false,
-              "color": "#0A0A0A"
-            },
-            {
-              "type": "boxes",
-              "layer": "mid",
-              "x": 0.7,
-              "scale": 0.7,
-              "flip": false,
-              "color": "#2D2D2D"
+              "color": "#1a1a1a"
             }
           ],
           "wall": {
             "style": "brick",
-            "color": "#1A1A1A"
+            "color": "#2b1e14"
           },
           "floor": {
             "style": "street",
-            "color": "#0A0A0A"
+            "color": "#353535"
           },
           "backdrop": "city",
+          "density": "medium",
+          "tint": "#000000",
           "light": {
-            "type": "lamp",
-            "x": 0.5,
-            "color": "#E0E0E0",
+            "type": "moon",
+            "x": 0.8,
             "shadow": "hard",
             "haze": true
-          },
-          "density": "medium",
-          "tint": "#121212"
+          }
         },
         "brief": {
           "era": "1931",
-          "location_type": "Chicago Alley",
+          "location_type": "street_night",
           "time_of_day": "night",
-          "weather": "rain",
-          "primary_subject": "Scattered papers in the wind",
-          "framing": "Low wide shot of empty alley",
-          "lighting_setup": "Flickering streetlamp light",
-          "palette_hint": "Monochrome noir",
+          "weather": "clear",
+          "primary_subject": "empty alley",
+          "framing": "Deep perspective shot down a narrow alleyway.",
+          "lighting_setup": "High-contrast noir lighting with long shadows and localized streetlamp glow.",
+          "palette_hint": "Monochrome ink and paper.",
           "key_props": [
-            "brick walls",
-            "trash cans",
-            "blowing paper"
+            "streetlamp",
+            "papers",
+            "trash_can"
           ],
           "forbidden_props": [
-            "weapons",
-            "blood"
+            "guns",
+            "bodies"
           ],
           "historical_cues": [
-            "wet brick masonry",
-            "heavy iron fire escape (implied)",
-            "1930s style trash bins"
+            "vintage streetlamp",
+            "brick alley walls",
+            "scattered ledger papers"
+          ],
+          "continuity_anchors": [
+            "ink_and_paper_texture"
           ],
           "density": "medium"
         }
-      }
+      },
+      "_image": "/tmp/preview/2026-11-19-al-capone-1931-01-en/images/s10.png"
     }
   ],
   "audio": {
@@ -1673,5 +1754,19 @@
     "library_case": "al-capone-1931",
     "editorial_review": "library script verified by ChatGPT; storyboard by Claude"
   },
-  "timing": "audio_led"
+  "timing": "audio_led",
+  "director_report": {
+    "category": "fraud",
+    "era": "1920s-30s",
+    "fallbacks": [],
+    "qa": [
+      {
+        "scene_id": "s09",
+        "check": "repeated_template",
+        "severity": "medium",
+        "fixed": false,
+        "detail": "mismo tipo de lugar y muebles que la escena anterior"
+      }
+    ]
+  }
 }
