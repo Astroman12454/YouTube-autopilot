@@ -943,7 +943,7 @@
   "narration": {
     "full_text": "Enron stock once sold for eighty dollars. By December 2001, it was almost worthless. It had been America's seventh largest company. Behind it, a web of partnerships created false profits and hid its true debt. On December 2, 2001, Enron filed for bankruptcy. FBI agents hauled away more than three thousand boxes of evidence, plus over four terabytes of digital data. It became the most complex white-collar investigation in FBI history. Former chief executive Jeffrey Skilling was convicted on nineteen counts. And thousands of employees and stockholders lost their nest eggs.",
     "voice": {
-      "style_prompt": "American English true-crime documentary narrator. Calm, tight and precise; slightly faster first sentence; short pause after key numbers. Respectful to victims. Do not read scene titles.",
+      "style_prompt": "American English true-crime documentary narrator. Confident and brisk, about 2.8 words per second; no long pauses; slightly faster first sentence; brief pause only after key numbers. Respectful to victims. Do not read scene titles.",
       "voice_name": "Charon"
     },
     "segments": [

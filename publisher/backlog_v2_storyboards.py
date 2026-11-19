@@ -20,6 +20,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "storyboards"
 TODAY = "2026-11-20"
+VOICE_STYLE = ("American English true-crime documentary narrator. Confident and brisk, about 2.8 words per second; "
+                        "no long pauses; slightly faster first sentence; brief pause only after key numbers. "
+                        "Respectful to victims. Do not read scene titles.")
 NEG = "photorealism, gore, weapons in use, recognizable faces, logos, watermarks, fake official seals"
 
 
@@ -99,9 +102,7 @@ def assemble(base: dict, scenes: list[dict], lines: list[tuple[str, str, list[st
     sb["style"].pop("allow_ai_images", None)
     if title:
         sb["case"]["title"] = title
-    voice = (sb.get("narration") or {}).get("voice") or {
-        "style_prompt": "American English true-crime documentary narrator. Calm, tight and precise; slightly faster first sentence; "
-                        "short pause after key numbers. Respectful to victims. Do not read scene titles.", "voice_name": "Charon"}
+    voice = {"style_prompt": VOICE_STYLE, "voice_name": ((sb.get("narration") or {}).get("voice") or {}).get("voice_name", "Charon")}
     sb["narration"] = {"full_text": " ".join(t for _, t, _ in lines), "voice": voice,
                        "segments": [{"scene_id": s, "text": t, "claim_ids": c} for s, t, c in lines]}
     sb["timing"] = "audio_led"
@@ -638,6 +639,7 @@ def jarabo():
 
 def refresh(sb, hook):
     sb["narration"]["full_text"] = " ".join(s["text"] for s in sb["narration"]["segments"])
+    sb["narration"].setdefault("voice", {})["style_prompt"] = VOICE_STYLE
     sb.setdefault("style", {}).update({"render_style": "illustrated_2d", "hook_text": hook,
                                        "look": "ORYNAX 2D illustrated investigative documentary, flat ink, hand-inked paper grain"})
     sb["style"].pop("allow_ai_images", None)

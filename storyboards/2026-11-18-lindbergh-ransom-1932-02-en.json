@@ -150,7 +150,7 @@
   "narration": {
     "full_text": "A ladder, a ransom note, and an empty nursery. This was the Lindbergh kidnapping. The year was 1932, and Charles Lindbergh's young son was missing. The child had been taken from the family's home at night. Investigators found parts of a ladder near the nursery window. The ransom note demanded fifty thousand dollars for his return. Much of the investigation focused on tracing ransom payments. In 1934, a gas-station transaction produced a major lead. That lead helped investigators identify and arrest Bruno Hauptmann. A jury convicted Hauptmann of first-degree murder in 1935. His appeals failed, and the sentence was carried out in 1936.",
     "voice": {
-      "style_prompt": "American English true-crime documentary. Calm, measured, empathetic, natural pauses, never sensational, do not read stage directions.",
+      "style_prompt": "American English true-crime documentary narrator. Confident and brisk, about 2.8 words per second; no long pauses; slightly faster first sentence; brief pause only after key numbers. Respectful to victims. Do not read scene titles.",
       "voice_name": "Charon"
     },
     "segments": [

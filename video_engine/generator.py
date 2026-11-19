@@ -180,8 +180,8 @@ def generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log, max_a
         time.sleep(poll_interval)
 
 
-SEGMENT_LEAD_S = 0.25
-SEGMENT_TAIL_S = 0.45
+SEGMENT_LEAD_S = 0.12   # ritmo: menos aire entre frases (avg watch 3–7 s en la 1.ª tanda)
+SEGMENT_TAIL_S = 0.30
 MIN_SHOT_S = 2.2
 
 

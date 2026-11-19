@@ -928,7 +928,7 @@
   "narration": {
     "full_text": "In 1934, John Dillinger broke out of a jail called escape-proof. He reportedly bluffed his way out with a gun carved from wood. Then he took the sheriff's own car and drove it across the state line into Illinois. That made it a federal case, and the Bureau of Investigation joined the hunt. He became Public Enemy Number One. Months later, a woman named Anna Sage tipped off agents. On July 22, 1934, Dillinger went to see a gangster movie at Chicago's Biograph Theater. Agents were waiting outside. When he tried to run, they shot him. From escape to the end, his freedom lasted just one hundred forty-one days.",
     "voice": {
-      "style_prompt": "American English true-crime documentary narrator. Calm, tight and precise; slightly faster first sentence; short pause after key numbers. Respectful to victims. Do not read scene titles.",
+      "style_prompt": "American English true-crime documentary narrator. Confident and brisk, about 2.8 words per second; no long pauses; slightly faster first sentence; brief pause only after key numbers. Respectful to victims. Do not read scene titles.",
       "voice_name": "Charon"
     },
     "segments": [

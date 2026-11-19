@@ -241,7 +241,10 @@
           "c10"
         ]
       }
-    ]
+    ],
+    "voice": {
+      "style_prompt": "American English true-crime documentary narrator. Confident and brisk, about 2.8 words per second; no long pauses; slightly faster first sentence; brief pause only after key numbers. Respectful to victims. Do not read scene titles."
+    }
   },
   "scenes": [
     {

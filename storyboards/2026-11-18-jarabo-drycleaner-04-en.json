@@ -222,7 +222,7 @@
   "narration": {
     "full_text": "Madrid, July 1958: a man drops off a grey suit at a dry cleaner's. A well-dressed man drops off a grey suit at a dry cleaner's. When the owners inspect it, they find bloodstains. They decide to call the police. Between July 19th and 21st, four people had been murdered in the city. One of them was pregnant. Behind it all: a pawned item he couldn't afford to recover. The man with the suit was José María Jarabo, thirty-five years old. He was arrested. Sentenced to death, he was executed on July 4th, 1959. A suit gave him away.",
     "voice": {
-      "style_prompt": "Calm, serious true-crime documentary narrator in American English: low, warm voice, measured pace, short pause after each key fact, slight emphasis on the final sentence, no sensationalism.",
+      "style_prompt": "American English true-crime documentary narrator. Confident and brisk, about 2.8 words per second; no long pauses; slightly faster first sentence; brief pause only after key numbers. Respectful to victims. Do not read scene titles.",
       "voice_name": null
     },
     "segments": [

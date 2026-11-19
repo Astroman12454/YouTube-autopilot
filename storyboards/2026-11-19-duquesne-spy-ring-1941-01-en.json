@@ -899,7 +899,7 @@
   "narration": {
     "full_text": "Before Pearl Harbor, a fake office helped the FBI catch thirty-three Nazi spies. The bait was William Sebold, a double agent working for the FBI. As 'Harry Sawyer,' a diesel engineer, he welcomed spies to his Manhattan office. Behind a two-way mirror, agents were recording every meeting. The FBI even ran the ring's shortwave radio station. In June 1941, agents moved in. Six days after Pearl Harbor, every member had pleaded guilty or been convicted. Together, they were sentenced to more than three hundred years in prison. It is still the largest U.S. espionage case to end in convictions.",
     "voice": {
-      "style_prompt": "American English true-crime documentary narrator. Calm, tight and precise; slightly faster first sentence; short pause after key numbers. Respectful to victims. Do not read scene titles.",
+      "style_prompt": "American English true-crime documentary narrator. Confident and brisk, about 2.8 words per second; no long pauses; slightly faster first sentence; brief pause only after key numbers. Respectful to victims. Do not read scene titles.",
       "voice_name": "Charon"
     },
     "segments": [

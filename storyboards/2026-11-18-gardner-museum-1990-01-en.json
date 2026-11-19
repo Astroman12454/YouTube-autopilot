@@ -964,7 +964,7 @@
   "narration": {
     "full_text": "Thirteen masterpieces vanished from a Boston museum, and none has ever come back. On March 18, 1990, two men dressed as police officers rang the night bell. Once inside, they overpowered the guards and tied them up in the basement. Then they spent eighty-one minutes taking works of art. Thirteen pieces, worth over five hundred million dollars: the largest property crime in U.S. history. Since 1994, the museum has displayed the empty frames. Not one of them has been returned. The FBI's Boston office is still investigating. And a reward of up to ten million dollars is still waiting. So where is the art today?",
     "voice": {
-      "style_prompt": "American English true-crime documentary narrator. Calm, tight and precise; slightly faster first sentence; short pause after key numbers. Respectful to victims. Do not read scene titles.",
+      "style_prompt": "American English true-crime documentary narrator. Confident and brisk, about 2.8 words per second; no long pauses; slightly faster first sentence; brief pause only after key numbers. Respectful to victims. Do not read scene titles.",
       "voice_name": "Charon"
     },
     "segments": [
