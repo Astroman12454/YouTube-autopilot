@@ -20,11 +20,12 @@ import urllib.request
 FLOOR_TYPES = ["table", "desk", "counter", "chair", "armchair", "sofa", "bed", "bookshelf", "cabinet", "floor_lamp", "plant",
                "tv_crt", "boxes", "crate", "barrel", "safe", "trash_can", "bench", "streetlamp", "tree", "pine", "bush",
                "fence", "car_sedan", "car_police", "van", "mailbox", "phone_booth", "hydrant", "door", "rock", "tent",
-               "boat", "rug", "coat_rack", "stretcher", "podium"]
+               "boat", "raft", "rug", "coat_rack", "stretcher", "podium"]
 TOP_TYPES = ["phone", "typewriter", "desk_lamp", "papers", "cash", "bottle", "computer_crt", "cash_register", "radio",
              "ashtray", "briefcase"]
 WALL_TYPES = ["window", "blinds", "frame", "empty_frame", "clock", "wall_shelf", "sign", "poster", "monitors", "mirror",
               "bars", "map_pinned"]
+FRONT_OK = {"chair", "armchair", "plant", "rock", "bush", "trash_can", "crate", "boxes", "barrel", "hydrant", "table", "rug"}
 WALL_STYLES = ["plain", "paneled", "brick", "stone", "wallpaper", "tiles", "concrete"]
 FLOOR_STYLES = ["wood", "tile", "carpet", "concrete", "street", "grass", "sand", "snow", "dirt"]
 BACKDROPS = ["city", "suburb", "forest", "hills", "water", "desert", "none"]
@@ -99,6 +100,8 @@ def sanitize_spec(spec: dict) -> dict | None:
             layer = "mid"
         elif t in FLOOR_TYPES:
             layer = layer if layer in ("back", "mid", "front") else "mid"
+            if layer == "front" and t not in FRONT_OK:
+                layer = "mid"   # en primer plano solo objetos bajos: lo grande taparía la escena
         else:
             continue
         item = {"type": t, "layer": layer, "x": _clamp(it.get("x"), 0, 1, 0.5), "scale": _clamp(it.get("scale"), 0.5, 1.8, 1.0),

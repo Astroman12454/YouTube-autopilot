@@ -110,6 +110,8 @@ const FLOOR: Record<string, (c: string, t: number) => React.ReactNode> = {
   tent: (c) => <g stroke={INK} strokeWidth={SW}><path d="M -260 0 L 0 -320 L 260 0 Z" fill={c} /><path d="M -40 0 L 0 -150 L 40 0 Z" fill="#1d1a17" /></g>,
   boat: (c) => <g stroke={INK} strokeWidth={SW}><path d="M -300 -100 L 300 -100 L 230 0 L -230 0 Z" fill={c} /><rect x={-10} y={-460} width={20} height={360} fill="#4a3424" />
     <path d="M 10 -440 L 220 -140 L 10 -140 Z" fill="#ece6da" /></g>,
+  raft: (c) => <g stroke={INK} strokeWidth={5}><ellipse cx={0} cy={-30} rx={240} ry={44} fill={c} /><ellipse cx={0} cy={-44} rx={200} ry={28} fill={shade(c, 1.15)} />
+    <rect x={-150} y={-80} width={220} height={12} rx={6} fill="#6e5236" transform="rotate(-18)" /><rect x={-30} y={-90} width={200} height={12} rx={6} fill="#6e5236" transform="rotate(14)" /></g>,
   rug: (c) => <ellipse cx={0} cy={-10} rx={300} ry={50} fill={c} stroke={INK} strokeWidth={5} opacity={0.9} />,
   coat_rack: (c) => <g><rect x={-8} y={-520} width={16} height={520} fill={c} /><path d="M -60 0 L 60 0" stroke={INK} strokeWidth={10} />
     <path d="M -50 -500 Q -70 -420 -40 -340 L 40 -340 Q 70 -420 50 -500 Z" fill="#3a332b" stroke={INK} strokeWidth={4} /></g>,
