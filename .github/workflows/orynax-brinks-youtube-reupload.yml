@@ -1,0 +1,36 @@
+name: ORYNAX - One-time Brink's YouTube Fresh Recovery Upload
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/orynax-brinks-youtube-reupload.yml'
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: orynax-brinks-youtube-single-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+      CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+      CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+      GH_TOKEN: ${{ github.token }}
+      ORYNAX_RETRY_BRINKS_YOUTUBE: 'YES'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Obtain exact original video
+        run: git fetch --depth=1 origin renders
+      - name: Retry on YouTube only with permanent anti-duplicate claim
+        run: PYTHONPATH=publisher python3 publisher/reupload_brinks_youtube.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brinks-youtube-reupload-verification
+          path: /tmp/orynax-brinks-youtube-second-upload.json
+          retention-days: 30
+          if-no-files-found: warn
