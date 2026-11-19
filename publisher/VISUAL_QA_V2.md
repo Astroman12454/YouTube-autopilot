@@ -28,8 +28,9 @@ Runs inside `generator.run()`; `ready_for_publish` now also requires `manifest.v
 Preflight conversions of empty boards are blocking too (`P01`).
 
 **Frame QA (after render)** – 4 frames/s analysed (grey 108×192): a frame is *empty* if >80 % near-black,
-std <10 or edge density <1 %. Blocking: ≥1 s of consecutive empty frames (`F01`), any empty frame in the
-first 2 s (`F02`), >5 % empty frames overall (`F03`).
+std <10 or edge density <1 % (see below). Blocking: ≥1 s of consecutive empty frames (`F01`), any empty frame in the
+first 2 s (`F02`), >5 % empty frames overall (`F03`). A frame is empty if >80 % near-black with <3 % edges,
+std <10, or <1 % edges (soft hazy night scenes with no readable shapes fail on purpose).
 
 Calibration on the 19 Nov MP4s: Enron 49 % empty, Baby Face Nelson 50 %, Gardner 24 %, Lindbergh 12 %,
 Madoff 13 %, Alcatraz v03 11 %, Jarabo v04 8 % → all **blocked**. Even the approved Chicago Tylenol render is
@@ -43,18 +44,19 @@ still requires the SHA-pinned file in `publisher/approvals/` (`publication_gate.
 ## 3. The nine re-made storyboards (`publisher/backlog_v2_storyboards.py`)
 
 Same episode IDs (the new MP4s change SHA, as the audit requires). All pass `validate_storyboard` and the lint.
+Pacing: gaps between lines cut (lead 0.25→0.12 s, tail 0.45→0.30 s) and a brisker narrator prompt.
 
 | Episode | Hook (0–3 s) | Illustrated scenes |
 |---|---|---|
 | Gardner Museum 1990 | 13 masterpieces. 81 minutes. *Never found.* | 6/10 |
 | Duquesne Spy Ring 1941 | 33 Nazi spies walked into an *FBI trap* | 6/9 |
-| Baby Face Nelson 1934 | He killed *three FBI agents* | 7/9 |
+| Baby Face Nelson 1934 | He killed *three FBI agents* | 6/9 |
 | John Dillinger 1934 | He broke out of an *escape-proof* jail | 6/9 |
 | Enron 2001 | An *$80* stock that became worthless | 6/9 |
-| Lindbergh 1932 (v02) | A *ladder* was left at the window | 6/10 |
+| Lindbergh 1932 (v02) | A *ladder* was left at the window | 5/10 |
 | Al Capone 1931 | Not a gunfight. *Taxes* took him down | 9/10 |
 | Alcatraz 1962 (v03) | Three men vanished from *Alcatraz* | 9/10 |
-| Jarabo 1958 (v04) | A *stained suit* gave a killer away | 8/11 |
+| Jarabo 1958 (v04) | A *stained suit* gave a killer away | 7/11 |
 
 Facts: every narrated sentence references claims with sources (FBI history pages, FBI Hall of Honor, DOJ press
 release, Britannica / PBS / Chicago History Museum for context). New claims carry an `evidence_quote`. The

@@ -197,8 +197,9 @@ def frame_stats(fr) -> dict:
 
 
 def is_empty(st: dict) -> bool:
-    """Plano vacío: casi todo negro, o sin estructura (fondo liso con poco o ningún dibujo)."""
-    return st["dark"] > 0.80 or st["std"] < 10 or st["edges"] < 0.010
+    """Plano vacío: casi todo negro y casi sin dibujo, o sin estructura (fondo liso con poco o ningún dibujo)."""
+    # un panel oscuro con mucho texto (bordes ≥3 %) se lee; uno oscuro con 2–3 palabras ("CASE FILE 04") no
+    return (st["dark"] > 0.80 and st["edges"] < 0.03) or st["std"] < 10 or st["edges"] < 0.010
 
 
 def frame_qa(video: Path, scene_starts: dict | None = None, hook_s: float = 2.0) -> dict:
@@ -238,7 +239,7 @@ def frame_qa(video: Path, scene_starts: dict | None = None, hook_s: float = 2.0)
                                   "min_edges": min(stats[i]["edges"] for i in idx)}
     return {"passed": not blocking_, "blocking": blocking_, "frames_analyzed": len(stats),
             "empty_share": round(share, 4), "per_scene": per_scene,
-            "method": f"{SAMPLE_FPS} fps, {W}x{H} gris; vacío = >80 % negro, desviación <10 o bordes <1 %"}
+            "method": f"{SAMPLE_FPS} fps, {W}x{H} gris; vacío = >80 % negro con bordes <3 %, desviación <10 o bordes <1 %"}
 
 
 def _scene_at(t: float, starts: dict | None) -> str | None:

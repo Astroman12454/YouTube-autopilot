@@ -176,7 +176,7 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
     const step = 1060 / Math.max(evs.length, 1);
     const active = Math.min(evs.length - 1, Math.floor(interpolate(frame, [0, durationInFrames * 0.6], [0, evs.length], { extrapolateRight: "clamp" })));
     return (
-      <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 35%, #3a2f26, #17120e)" }}>
+      <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 35%, #6e5a46, #33281f)" }}>
         <div style={{ position: "absolute", left: 200, top: 380, width: 8, height: 1060 * interpolate(frame, [0, durationInFrames * 0.6], [0.15, 1], { extrapolateRight: "clamp" }), background: "#c8372d" }} />
         {props.title ? <div style={{ position: "absolute", top: 230, left: 0, right: 0, textAlign: "center", fontFamily: HAND, fontSize: fitFont(props.title, 900, 58, 36), color: "#f2e6c9", letterSpacing: 4, textTransform: "uppercase" }}>{props.title}</div> : null}
         {evs.map((e, i) => {
@@ -184,8 +184,8 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
           const on = i === active;
           return (
             <div key={i} style={{ position: "absolute", left: 160, top: 380 + i * step - 10, opacity: a, transform: `translateX(${(1 - a) * 60}px)` }}>
-              <div style={{ position: "absolute", left: 22, top: 6, width: 40, height: 40, borderRadius: 20, background: on ? "#c8372d" : "#f2e6c9", border: "5px solid #0e0d10" }} />
-              <div style={{ position: "absolute", left: 110, top: -8, fontFamily: "'DejaVu Sans Mono', monospace", fontSize: 46, color: on ? "#ff6a5c" : "#c9bfa8", whiteSpace: "nowrap" }}>{e.date}</div>
+              <div style={{ position: "absolute", left: 22, top: 6, width: 40, height: 40, borderRadius: 20, background: on ? "#c8372d" : "#f2e6c9", border: "5px solid #1d1a17" }} />
+              <div style={{ position: "absolute", left: 110, top: -8, fontFamily: "'DejaVu Sans Mono', monospace", fontSize: 46, color: on ? "#ffb4a8" : "#e8dcc0", whiteSpace: "nowrap", textShadow: "0 2px 6px rgba(0,0,0,.5)" }}>{e.date}</div>
               <div style={{ position: "absolute", left: 110, top: 54, width: 760, fontFamily: HAND, fontSize: fitFont(e.text, 760, 52, 34), color: "#f2e6c9", opacity: on ? 1 : 0.7 }}>{e.text}</div>
             </div>
           );
