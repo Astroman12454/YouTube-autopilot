@@ -397,10 +397,74 @@
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Slow editorial camera over a non-graphic historical illustration",
-      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Exterior of a 1930s federal building in Chicago seen from the sidewalk: tall stone columns and wide steps, two prosecutors in 1930s suits climbing with leather briefcases, overcast morning light.",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Courthouse exterior, not an office: monumental 1930s federal courthouse in Chicago seen from the street, grey stone facade with tall columns, wide stone steps, bronze doors, flagpole, period lamp posts, overcast morning, no people in the foreground.",
       "evidence_basis": {
         "claim_ids": [
           "c05"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "static"
+      },
+      "environment": {
+        "location": "courtroom",
+        "lighting": "daylight"
+      },
+      "staging": {
+        "setting": "courtroom",
+        "camera": "static",
+        "lighting": "daylight",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Packed 1931 courtroom public gallery seen from the back rows: wooden benches full of anonymous spectators in hats seen from behind, reporters holding notepads and rolled newspapers, press photographers with box cameras and flash bulbs at the aisle, judge's bench far in the background.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c06"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": "October 1931",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "courtroom",
+        "lighting": "daylight"
+      },
+      "staging": {
+        "setting": "courtroom",
+        "camera": "dolly_in",
+        "lighting": "daylight",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Courtroom, not an office: 1931 federal courtroom seen from the jury box, raised judge's bench with a gavel in the center, dark wood paneling, American flag, a folded verdict paper on the jury rail, a heavy-set man in a suit seated at the defense table seen from behind, tall windows.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c07"
         ],
         "reconstruction_type": "illustrative"
       },
@@ -417,70 +481,6 @@
       "staging": {
         "setting": "courtroom",
         "camera": "wide",
-        "lighting": "daylight",
-        "figures": [],
-        "props": []
-      }
-    },
-    {
-      "scene_id": "s06",
-      "order": 6,
-      "duration_s": 4,
-      "required": true,
-      "shot_type": "reconstruction_3d",
-      "character_action": "Slow editorial camera over a non-graphic historical illustration",
-      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Crowded 1931 courthouse hallway seen from behind a line of press photographers: box cameras with flash bulbs raised, reporters with notepads and fedoras, anonymous silhouettes of spectators, newspapers rolled under arms.",
-      "evidence_basis": {
-        "claim_ids": [
-          "c06"
-        ],
-        "reconstruction_type": "illustrative"
-      },
-      "label": "Illustration",
-      "lower_third": "October 1931",
-      "camera": {
-        "shot": "medium",
-        "movement": "dolly_in"
-      },
-      "environment": {
-        "location": "newsroom",
-        "lighting": "daylight"
-      },
-      "staging": {
-        "setting": "newsroom",
-        "camera": "dolly_in",
-        "lighting": "daylight",
-        "figures": [],
-        "props": []
-      }
-    },
-    {
-      "scene_id": "s07",
-      "order": 7,
-      "duration_s": 4,
-      "required": true,
-      "shot_type": "reconstruction_3d",
-      "character_action": "Slow editorial camera over a non-graphic historical illustration",
-      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1931 federal courtroom seen from the empty jury box: dark wood paneling, judge's bench with a gavel, a single folded verdict paper on the rail, a heavy-set man in a suit seated at the defense table seen from behind, tall windows with pale light.",
-      "evidence_basis": {
-        "claim_ids": [
-          "c07"
-        ],
-        "reconstruction_type": "illustrative"
-      },
-      "label": "Illustration",
-      "lower_third": null,
-      "camera": {
-        "shot": "medium",
-        "movement": "orbit"
-      },
-      "environment": {
-        "location": "courtroom",
-        "lighting": "daylight"
-      },
-      "staging": {
-        "setting": "courtroom",
-        "camera": "orbit",
         "lighting": "daylight",
         "figures": [
           {
@@ -521,9 +521,9 @@
       "board": {
         "title": "SENTENCE",
         "lines": [
-          "Date: October 1931",
-          "Charge: federal income tax evasion",
-          "Term: 11 years in prison"
+          "October 1931",
+          "Federal income tax evasion",
+          "11 years in prison"
         ]
       }
     },
