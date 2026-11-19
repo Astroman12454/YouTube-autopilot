@@ -12,7 +12,7 @@ def graphql_string(s):
         raise ValueError("GraphQL string required")
     return json.dumps(s,ensure_ascii=True)
 
-def video_post_query(platform, data, video_url, channel_id, save_to_draft=True):
+def video_post_query(platform, data, video_url, channel_id, save_to_draft=True, due_at=None):
     if platform not in PLATFORMS:
         raise ValueError("Unsupported platform")
     u=urlsplit(video_url)
@@ -20,6 +20,14 @@ def video_post_query(platform, data, video_url, channel_id, save_to_draft=True):
         raise ValueError("Buffer video URL must be public HTTPS")
     if not isinstance(channel_id,str) or not channel_id.strip():
         raise ValueError("Missing Buffer channel ID")
+    if due_at is not None:
+        from datetime import datetime, timezone
+        if not isinstance(due_at,str) or not due_at.endswith("Z"):
+            raise ValueError("UTC ISO 8601 dueAt required")
+        dt=datetime.fromisoformat(due_at.replace("Z","+00:00"))
+        if dt.tzinfo is None or dt<=datetime.now(timezone.utc):
+            raise ValueError("Scheduled time must be in future")
+    mode=("customScheduled dueAt: "+graphql_string(due_at)) if due_at else "addToQueue"
     title=data.get("title","")
     if platform=="youtube":
         if not 1 <= len(title) <= 100 or any(c in title for c in "<>"):
@@ -35,7 +43,7 @@ def video_post_query(platform, data, video_url, channel_id, save_to_draft=True):
     return ("mutation CreatePost { createPost(input: { "
             "text: "+graphql_string(data["text"])+" "
             "channelId: "+graphql_string(channel_id)+" "
-            "schedulingType: automatic mode: addToQueue "
+            "schedulingType: automatic mode: "+mode+" "
             "saveToDraft: "+("true" if save_to_draft else "false")+" needsApproval: false "
             "aiAssisted: true "
             "metadata: { "+meta+" } "

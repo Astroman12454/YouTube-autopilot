@@ -42,7 +42,7 @@ def ready_to_stage(manifest,episode_id,editorial):
  prepare(manifest,episode_id,editorial,"")
  return True
 
-def run_episode(episode_id,manifest,editorial,video_path,approval,execute=False):
+def run_episode(episode_id,manifest,editorial,video_path,approval,execute=False,due_at=None):
  ready_to_stage(manifest,episode_id,editorial)
  sha=hashlib.sha256(Path(video_path).read_bytes()).hexdigest()
  preflight={}
@@ -67,7 +67,7 @@ def run_episode(episode_id,manifest,editorial,video_path,approval,execute=False)
  results={}
  for p in PLATFORMS:
   marker=claim(repo,episode_id,p,sha)
-  query=video_post_query(p,release["channels"][p],asset["secure_url"],channels[p],save_to_draft=False)
+  query=video_post_query(p,release["channels"][p],asset["secure_url"],channels[p],save_to_draft=False,due_at=due_at)
   # Mutations schedule automatically via addToQueue; Buffer queues can be full.
   post_id=graphql(query,os.environ["BUFFER_API_KEY"])
   record_result(repo,marker,post_id)
