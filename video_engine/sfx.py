@@ -117,6 +117,20 @@ def low_hit() -> np.ndarray:
     return (np.sin(2 * np.pi * 48 * t) * 0.9 + np.sin(2 * np.pi * 96 * t) * 0.25) * _env(n, 0.01, 0.45)
 
 
+def whoosh(d: float = 0.45) -> np.ndarray:
+    """Barrido de aire para los cortes: ruido filtrado que sube y se corta justo en el cambio de plano."""
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    x = _noise(n)
+    out = np.zeros(n)
+    acc = 0.0
+    for i in range(n):  # paso bajo que se abre (de oscuro a brillante)
+        a = 0.02 + 0.25 * (t[i] / d) ** 2
+        acc += a * (x[i] - acc)
+        out[i] = acc
+    return out * (t / d) ** 2.2 * 0.9
+
+
 def effects_for_scene(scene: dict, duration: float) -> list[tuple[float, np.ndarray]]:
     """Lista de (desfase_s, señal) para una escena."""
     shot = scene.get("shot_type", "reconstruction_3d")
@@ -163,6 +177,14 @@ def effects_for_scene(scene: dict, duration: float) -> list[tuple[float, np.ndar
 def build_sfx_track(scenes_timeline: list[tuple[dict, float, float]], total_s: float, dest: Path) -> Path:
     """scenes_timeline: [(scene, start_s, duration_s)]. Escribe un WAV estéreo 48 kHz."""
     track = np.zeros(int(total_s * SR) + SR)
+    w = whoosh()
+    for k, (scene, start, dur) in enumerate(scenes_timeline):
+        if k == 0:
+            hit = low_hit()
+            track[: len(hit)] += hit[: len(track)] * 0.8          # golpe de entrada (gancho)
+        else:
+            i0 = int(max(0.0, start - len(w) / SR) * SR)            # el barrido termina justo en el corte
+            track[i0:i0 + len(w)] += w[: len(track) - i0] * 0.35
     for scene, start, dur in scenes_timeline:
         for off, sig in effects_for_scene(scene, dur):
             i = int((start + off) * SR)

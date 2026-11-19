@@ -63,9 +63,37 @@ def bed_filter(vdur: float, idx: int) -> str:
             f"afade=t=in:d=1.5,afade=t=out:st={max(vdur - 2, 0):.3f}:d=2[bed{idx}]")
 
 
+MUSIC_BELOW_VOICE_LU = 10.0   # la música (antes del ducking) 10 LU por debajo de la voz → en pausas se oye clara
+DUCK = "threshold=0.03:ratio=2.5:attack=25:release=300"   # bajo la voz baja ~5 dB más (medido: ≈ −17,5 LU bajo la voz; en pausas ≈ −11 LU)
+
+
+def measure_lufs(path: Path, pre: str = "") -> float | None:
+    """Sonoridad integrada (EBU R128) de un archivo, opcionalmente tras un filtro."""
+    chain = (pre + "," if pre else "") + "ebur128=framelog=quiet"
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", chain, "-f", "null", "-"],
+                       capture_output=True, text=True, timeout=300)
+    vals = [ln.split("I:")[1].split("LUFS")[0].strip() for ln in r.stderr.splitlines() if ln.strip().startswith("I:")]
+    try:
+        v = float(vals[-1])
+        return v if v > -70 else None
+    except (IndexError, ValueError):
+        return None
+
+
+def music_gain_db(narration: Path, music: Path) -> tuple[float, dict]:
+    """Ganancia para que la música quede MUSIC_BELOW_VOICE_LU por debajo de la voz ya tratada (medido, no a ojo)."""
+    v = measure_lufs(narration, f"aresample=48000,aformat=channel_layouts=stereo,{VOICE_CHAIN}")
+    m = measure_lufs(music, "aresample=48000,aformat=channel_layouts=stereo,equalizer=f=1200:t=q:w=1.4:g=-6")
+    if v is None or m is None:
+        return -10.5, {"voice_lufs": v, "music_lufs": m, "gain_db": -10.5, "note": "medida fallida, ganancia por defecto"}
+    g = max(-30.0, min(6.0, (v - MUSIC_BELOW_VOICE_LU) - m))
+    return g, {"voice_lufs": round(v, 1), "music_lufs": round(m, 1), "gain_db": round(g, 1),
+               "target_music_below_voice_lu": MUSIC_BELOW_VOICE_LU}
+
+
 def final_mix(video: Path, narration: Path, subs_ass: Path | None, dest: Path, narration_offset: float,
               ambient_volume: float, lufs: float, burn_subs: bool, bed: bool = True, sfx: Path | None = None,
-              music: Path | None = None, music_volume: float = 0.14) -> Path:
+              music: Path | None = None, music_volume: float = 0.14, music_gain: float | None = None) -> Path:
     """Ambiente (+ fondo) + música + efectos + narración tratada, con ducking bajo la voz y normalizado a `lufs`."""
     delay_ms = int(narration_offset * 1000)
     vdur = media_duration(video)
@@ -96,8 +124,10 @@ def final_mix(video: Path, narration: Path, subs_ass: Path | None, dest: Path, n
     if mus_idx is not None:
         # música: graves y agudos intactos, hueco en la banda de la voz y ducking suave (sigue presente entre frases)
         afilter += (f"[{mus_idx}:a]aresample=48000,aformat=channel_layouts=stereo,"
-                    f"equalizer=f=1200:t=q:w=1.4:g=-6,volume={music_volume},{pad}[mus0];"
-                    f"[mus0][nar3]sidechaincompress=threshold=0.05:ratio=3:attack=30:release=350[mus];")
+                    f"equalizer=f=1200:t=q:w=1.4:g=-6,"
+                    + (f"volume={music_gain:.2f}dB," if music_gain is not None else f"volume={music_volume},")
+                    + f"{pad}[mus0];"
+                    f"[mus0][nar3]sidechaincompress={DUCK}[mus];")
         mix.append("[mus]")
     afilter += (f"{''.join(mix)}amix=inputs={len(mix)}:duration=first:normalize=0,"
                 f"loudnorm=I={lufs}:TP=-1.5:LRA=11[aout]")

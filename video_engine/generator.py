@@ -55,6 +55,14 @@ def negative_prompt(sb: dict) -> str:
     return ", ".join(x for x in items if x)
 
 
+def _mood(sb: dict) -> str:
+    try:
+        from .music import pick_mood
+        return pick_mood(sb)
+    except Exception:  # noqa: BLE001
+        return "dread"
+
+
 def generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log, max_attempts, cfg) -> None:
     scenes_by_id = {s["scene_id"]: s for s in sb["scenes"]}
     order = [sp for sp in plan.scenes]
@@ -98,7 +106,8 @@ def generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log, max_a
                        resolution=plan.resolution, negative_prompt=negative_prompt(sb),
                        first_frame=first, last_frame=last, attempt=attempt,
                        extra={"scene": scene, "cast": sb.get("cast", []),
-                              "render_style": sb.get("style", {}).get("render_style", "stylized_3d")})
+                              "render_style": sb.get("style", {}).get("render_style", "stylized_3d"),
+                              "mood": _mood(sb)})
         try:
             op = provider.submit(job)
         except PolicyRejected as err:
@@ -354,9 +363,14 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
             manifest["music"] = {"source": "synth", "style": mstyle, "volume": mcfg.get("volume", 0.3)}
         except Exception as err:  # noqa: BLE001 — la música nunca debe tumbar el render
             log.log("music_error", error=str(err)[:300])
+    mgain = None
+    if music_track:
+        from .editor import music_gain_db
+        mgain, minfo = music_gain_db(narration, music_track)
+        manifest.setdefault("music", {}).update({"mix": minfo})
     final = final_mix(video, narration, subs, out_dir / "final.mp4", 0.0,
                       AMBIENT_VOLUME, o["loudness_lufs"], burn_subs=subs is not None and o.get("burn_subtitles", False), sfx=sfx_track,
-                      music=music_track, music_volume=mcfg.get("volume", 0.3))
+                      music=music_track, music_volume=mcfg.get("volume", 0.3), music_gain=mgain)
     try:
         from .editor import make_cover
         first_fig = next((sp for sp in passed

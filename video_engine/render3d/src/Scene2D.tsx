@@ -8,6 +8,8 @@ import React from "react";
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import type { SceneProps, Figure, Traits } from "./Scene3D";
 import { ComposedBack, ComposedFront } from "./Composer";
+import { GradeOverlay, gradeFilter } from "./Grade";
+import { HookTitle } from "./HookTitle";
 
 const W = 1080;
 const H = 1920;
@@ -122,7 +124,8 @@ const Person: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, total
   return (
     <g transform={`translate(${sx} ${sy}) scale(${scale * facing} ${scale})`}
       style={f.silhouette ? { filter: "brightness(0.08) contrast(1.2)" } : undefined}>
-      <ellipse cx={sit ? 60 : 0} cy={0} rx={110 * girth} ry={18} fill="rgba(0,0,0,.35)" />
+      <path d={`M ${-60 * girth} 0 L ${60 * girth} 0 L ${-260} ${-60} L ${-380} ${-60} Z`} fill="rgba(0,0,0,.22)" />
+      <ellipse cx={sit ? 60 : 0} cy={0} rx={110 * girth} ry={18} fill="rgba(0,0,0,.4)" />
       {sit && (
         <g stroke={INK} strokeWidth={6} fill="#5b3b24">
           <rect x={-90} y={-140} width={200} height={26} />
@@ -135,12 +138,15 @@ const Person: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, total
         {legs}
         {arms[0]}
         {torso}
+        {/* luz de contorno: separa la figura del fondo oscuro */}
+        <path d={`M ${torsoW * 0.98} -466 L ${torsoW * 0.9} -258`} stroke="rgba(255,236,200,.55)" strokeWidth={6} strokeLinecap="round" />
         {arms[1]}
       </g>
+      <g transform={`translate(0 ${headY + 80}) scale(0.8) translate(0 ${-(headY + 80)})`}>
       {/* cuello y cabeza */}
       <rect x={-20} y={headY + 60} width={40} height={40} fill={shade(skin, 0.85)} stroke={INK} strokeWidth={4} />
       <ellipse cx={0} cy={headY} rx={66} ry={74} fill={skin} stroke={INK} strokeWidth={6} />
-      <path d={`M 18 ${headY - 60} Q 70 ${headY} 22 ${headY + 66} Q 60 ${headY} 18 ${headY - 60}`} fill="rgba(0,0,0,.12)" />
+      <path d={`M 4 ${headY - 72} Q 82 ${headY} 8 ${headY + 72} Q 66 ${headY + 66} 66 ${headY} Q 66 ${headY - 66} 4 ${headY - 72}`} fill="rgba(10,12,20,.34)" />
       {/* pelo */}
       {style !== "bald" && (
         <path d={style === "receding"
@@ -154,8 +160,10 @@ const Person: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, total
       )}
       {style === "ponytail" && <path d={`M -60 ${headY - 40} Q -130 ${headY - 10} -110 ${headY + 80} Q -90 ${headY + 10} -56 ${headY - 10} Z`} fill={hair} stroke={INK} strokeWidth={5} />}
       {/* ojos simplificados (sin rasgos identificables) */}
-      <ellipse cx={14} cy={headY - 4} rx={6} ry={8} fill={INK} />
-      <ellipse cx={42} cy={headY - 4} rx={6} ry={8} fill={INK} />
+      <ellipse cx={14} cy={headY - 2} rx={4.5} ry={6} fill={INK} />
+      <ellipse cx={42} cy={headY - 2} rx={4.5} ry={6} fill={INK} />
+      <path d={`M 2 ${headY - 20} L 24 ${headY - 16} M 32 ${headY - 16} L 54 ${headY - 21}`} stroke={INK} strokeWidth={5} strokeLinecap="round" />
+      <path d={`M 34 ${headY + 34} L 50 ${headY + 32}`} stroke={shade(skin, 0.55)} strokeWidth={4} strokeLinecap="round" />
       {tr.glasses && (
         <g fill="none" stroke={INK} strokeWidth={4}>
           <circle cx={14} cy={headY - 4} r={17} /><circle cx={44} cy={headY - 4} r={17} />
@@ -168,6 +176,7 @@ const Person: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, total
           : <path d={`M -60 ${headY + 10} Q -54 ${headY + 96} 18 ${headY + 92} Q 66 ${headY + 70} 64 ${headY + 14} Q 40 ${headY + 34} 12 ${headY + 34} Q -30 ${headY + 34} -60 ${headY + 10}`}
             fill={HAIR[tr.facial_hair_color ?? tr.hair_color ?? "dark_brown"]} opacity={tr.facial_hair === "stubble" ? 0.45 : 1} stroke={INK} strokeWidth={tr.facial_hair === "stubble" ? 0 : 4} />
       )}
+      {tr.hat === "fedora" && <ellipse cx={8} cy={headY - 18} rx={66} ry={30} fill="rgba(5,6,10,.42)" />}
       {tr.hat === "fedora" && (
         <g stroke={INK} strokeWidth={5} strokeLinejoin="round">
           <path d={`M -104 ${headY - 52} Q 0 ${headY - 74} 104 ${headY - 52} Q 0 ${headY - 34} -104 ${headY - 52}`} fill="#2b2620" />
@@ -175,6 +184,7 @@ const Person: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, total
           <path d={`M -60 ${headY - 70} L 60 ${headY - 70} L 60 ${headY - 56} L -60 ${headY - 56} Z`} fill="#16130f" strokeWidth={0} />
         </g>
       )}
+      </g>
     </g>
   );
 };
@@ -928,14 +938,16 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
   // entrada: golpe de zoom corto en lugar de fundido a negro (mantiene el ritmo); el primer plano, más fuerte
   const kick = props.hook ? 0.22 : 0.08;
   const punch = 1 + kick * (1 - Easing.out(Easing.cubic)(Math.min(1, frame / (props.hook ? 10 : 7))));
-  const shake = props.hook && frame < 12 ? Math.sin(frame * 2.7) * (12 - frame) * 1.2 : 0;
+  const tense = ["dread", "psycho", "mystery", "noir"].includes(props.mood ?? "dread");
+  const hand = (tense ? 2.4 : 1.4) * (Math.sin(frame * 0.13) + 0.6 * Math.sin(frame * 0.31 + 1.3));   // cámara en mano sutil
+  const shake = (props.hook && frame < 12 ? Math.sin(frame * 2.7) * (12 - frame) * 1.2 : 0) + hand;
   const flash = interpolate(frame, [0, props.hook ? 6 : 3], [props.hook ? 0.55 : 0.18, 0], { extrapolateRight: "clamp" });
   const figs = [...props.figures].sort((a, b) => a.z - b.z);
   const tf = (z: number) => `translate(${W / 2 + panX * z + shake} ${H * 0.55}) scale(${z * punch}) translate(${-fx} ${-(fy + (H * 0.55 - fy) * 0)})`;
 
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <svg width={W} height={H}>
+      <svg width={W} height={H} style={{ filter: gradeFilter(props.mood, frame) }}>
         <g transform={tf(zoomBg)}>
           {props.setting === "shop_day" && <Shop t={t} />}
           {(props.setting === "interior_night" || props.setting === "investigation_office_1980") && <Office t={t} />}
@@ -979,9 +991,9 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "generated" && props.spec && <ComposedFront spec={props.spec} t={t} />}
         </g>
       </svg>
-      <Grain seed={7} />
+      <GradeOverlay mood={props.mood} />
+      <HookTitle text={props.hook ? props.hook_text : null} />
       <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 48%, rgba(0,0,0,.72) 100%)" }} />
       {props.label ? (
         <div style={{ position: "absolute", top: 140, left: 0, right: 0, textAlign: "center" }}>
           <span style={{ fontFamily: "DejaVu Sans, sans-serif", fontSize: 30, letterSpacing: 6, color: "#f2e6c9", textTransform: "uppercase",

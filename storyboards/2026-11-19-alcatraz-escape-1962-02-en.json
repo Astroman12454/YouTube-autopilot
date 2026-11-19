@@ -1,0 +1,697 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-19-alcatraz-escape-1962-02-en",
+  "language": "en-US",
+  "target_duration_s": 43,
+  "aspect_ratio": "9:16",
+  "case": {
+    "jurisdiction": "San Francisco, California, United States",
+    "event_date": "1962-06-11",
+    "judicial_status": "unsolved",
+    "judicial_status_source_ids": [
+      "fbi_main"
+    ],
+    "judicial_status_checked_at": "2026-11-19",
+    "case_id": "alcatraz-escape-1962",
+    "title": "They Escaped Alcatraz, Then Vanished"
+  },
+  "persons": [
+    {
+      "person_id": "p_escapees",
+      "role": "convicted",
+      "named_in_video": true,
+      "is_minor": false,
+      "conviction_source_ids": [
+        "fbi_main"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "fbi_main",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation",
+      "title": "FBI case history: They Escaped Alcatraz, Then Vanished",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/alcatraz-escape",
+      "accessed_at": "2026-11-19",
+      "independence_group": "fbi-case"
+    },
+    {
+      "source_id": "fbi_context",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation",
+      "title": "FBI additional historical context",
+      "url": "https://www.fbi.gov/history/history-of-the-fbi/and-justice-for-all",
+      "accessed_at": "2026-11-19",
+      "independence_group": "fbi-context"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "Three men escaped Alcatraz, but nobody knows what happened next.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_main"
+      ]
+    },
+    {
+      "claim_id": "c02",
+      "text": "Frank Morris planned the breakout with brothers John and Clarence Anglin.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_main"
+      ]
+    },
+    {
+      "claim_id": "c03",
+      "text": "Another prisoner, Allen West, helped prepare their secret escape route.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_main"
+      ]
+    },
+    {
+      "claim_id": "c04",
+      "text": "They carved openings behind their cells and hid the damage.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_main"
+      ]
+    },
+    {
+      "claim_id": "c05",
+      "text": "On their beds, handmade dummy heads fooled guards during checks.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_main"
+      ]
+    },
+    {
+      "claim_id": "c06",
+      "text": "They stitched more than fifty raincoats into flotation equipment.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_main"
+      ]
+    },
+    {
+      "claim_id": "c07",
+      "text": "On June eleventh, the three climbed onto the prison roof.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_main"
+      ]
+    },
+    {
+      "claim_id": "c08",
+      "text": "West stayed behind because his ventilator opening was not ready.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_main"
+      ]
+    },
+    {
+      "claim_id": "c09",
+      "text": "The escapees launched a homemade raft into San Francisco Bay.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_main"
+      ]
+    },
+    {
+      "claim_id": "c10",
+      "text": "Investigators recovered scattered equipment, but never established their fate.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_main"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "escapee_1",
+      "person_id": "p_escapees",
+      "representation": "silhouette",
+      "visual_description": "Anonymous silhouette"
+    },
+    {
+      "cast_id": "escapee_2",
+      "person_id": "p_escapees",
+      "representation": "silhouette",
+      "visual_description": "Anonymous silhouette"
+    },
+    {
+      "cast_id": "escapee_3",
+      "person_id": "p_escapees",
+      "representation": "silhouette",
+      "visual_description": "Anonymous silhouette"
+    },
+    {
+      "cast_id": "guard",
+      "representation": "generic_figure",
+      "visual_description": "Generic 1962 prison guard, cap",
+      "traits": {
+        "build": "average"
+      }
+    }
+  ],
+  "style": {
+    "look": "2D illustrated investigative documentary, hand-inked paper grain",
+    "render_style": "illustrated_2d",
+    "music": "mystery",
+    "violence_level": "none",
+    "global_negative": "photorealism, gore, recognizable faces, logos, watermarks, readable fake documents"
+  },
+  "narration": {
+    "full_text": "Three men escaped Alcatraz, but nobody knows what happened next. Frank Morris planned the breakout with brothers John and Clarence Anglin. Another prisoner, Allen West, helped prepare their secret escape route. They carved openings behind their cells and hid the damage. On their beds, handmade dummy heads fooled guards during checks. They stitched more than fifty raincoats into flotation equipment. On June eleventh, the three climbed onto the prison roof. West stayed behind because his ventilator opening was not ready. The escapees launched a homemade raft into San Francisco Bay. Investigators recovered scattered equipment, but never established their fate.",
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "Three men escaped Alcatraz, but nobody knows what happened next.",
+        "claim_ids": [
+          "c01"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "Frank Morris planned the breakout with brothers John and Clarence Anglin.",
+        "claim_ids": [
+          "c02"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "Another prisoner, Allen West, helped prepare their secret escape route.",
+        "claim_ids": [
+          "c03"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "They carved openings behind their cells and hid the damage.",
+        "claim_ids": [
+          "c04"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "On their beds, handmade dummy heads fooled guards during checks.",
+        "claim_ids": [
+          "c05"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "They stitched more than fifty raincoats into flotation equipment.",
+        "claim_ids": [
+          "c06"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "On June eleventh, the three climbed onto the prison roof.",
+        "claim_ids": [
+          "c07"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "West stayed behind because his ventilator opening was not ready.",
+        "claim_ids": [
+          "c08"
+        ]
+      },
+      {
+        "scene_id": "s09",
+        "text": "The escapees launched a homemade raft into San Francisco Bay.",
+        "claim_ids": [
+          "c09"
+        ]
+      },
+      {
+        "scene_id": "s10",
+        "text": "Investigators recovered scattered equipment, but never established their fate.",
+        "claim_ids": [
+          "c10"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1962 Alcatraz island prison at night seen from the bay: fog, stone walls, a watchtower with a searchlight, cold dark water.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c01"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": "Alcatraz · 1962",
+      "camera": {
+        "shot": "medium",
+        "movement": "wide"
+      },
+      "environment": {
+        "location": "street_night",
+        "lighting": "moonlight"
+      },
+      "staging": {
+        "setting": "street_night",
+        "camera": "wide",
+        "lighting": "moonlight",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1962 prison cell block corridor with barred cell doors on both sides, three anonymous silhouettes standing near adjacent cells.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c02"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "prison_corridor",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "prison_corridor",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "escapee_1",
+            "start": [
+              -0.9,
+              0.2
+            ]
+          },
+          {
+            "cast_id": "escapee_2",
+            "start": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "cast_id": "escapee_3",
+            "start": [
+              0.9,
+              0.2
+            ]
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Narrow 1962 prison cell interior: metal bunk, small sink, a ventilation grille low on the back wall, a crude handmade drill on the floor.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c03"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_right"
+      },
+      "environment": {
+        "location": "prison_corridor",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "prison_corridor",
+        "camera": "pan_right",
+        "lighting": "lamp",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Close view of a loosened ventilation grille hidden behind cardboard painted to match the wall, rough tools nearby, dim cell light.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c04"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "close_up"
+      },
+      "environment": {
+        "location": "prison_corridor",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "prison_corridor",
+        "camera": "close_up",
+        "lighting": "lamp",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1962 prison cell at night: narrow bed with a blanket and an obviously artificial plaster dummy head on the pillow, bars in front, guard's flashlight beam.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c05"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "house_interior",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "house_interior",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Hidden 1962 workshop above the cell block: stacked rubber raincoats, a half-stitched raft, wooden paddles, crates, a single bulb.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c06"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_left"
+      },
+      "environment": {
+        "location": "interior_night",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "interior_night",
+        "camera": "pan_left",
+        "lighting": "lamp",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Prison roof at night in 1962: vent shafts, a chimney, searchlight beams sweeping, fog, two silhouettes crossing the roof.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c07"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": "June 11, 1962",
+      "camera": {
+        "shot": "medium",
+        "movement": "wide"
+      },
+      "environment": {
+        "location": "street_night",
+        "lighting": "moonlight"
+      },
+      "staging": {
+        "setting": "street_night",
+        "camera": "wide",
+        "lighting": "moonlight",
+        "figures": [
+          {
+            "cast_id": "escapee_1",
+            "start": [
+              -1.0,
+              0.1
+            ],
+            "path": [
+              [
+                -1.0,
+                0.1
+              ],
+              [
+                -0.3,
+                0.2
+              ]
+            ]
+          },
+          {
+            "cast_id": "escapee_2",
+            "start": [
+              -0.2,
+              0.0
+            ],
+            "path": [
+              [
+                -0.2,
+                0.0
+              ],
+              [
+                0.4,
+                0.1
+              ]
+            ]
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Empty 1962 utility corridor behind the cells: pipes, a partially removed vent grille, nobody visible.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c08"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "static"
+      },
+      "environment": {
+        "location": "prison_corridor",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "prison_corridor",
+        "camera": "static",
+        "lighting": "lamp",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s09",
+      "order": 9,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Rocky northeast shore of Alcatraz at night in 1962: a small dark homemade raft on the water, wooden paddles, fog over the bay, city lights far away.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c09"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_right"
+      },
+      "environment": {
+        "location": "riverbank_1980",
+        "lighting": "moonlight"
+      },
+      "staging": {
+        "setting": "riverbank_1980",
+        "camera": "pan_right",
+        "lighting": "moonlight",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s10",
+      "order": 10,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Bay shore; recovered improvised vest, archival case file, question mark",
+      "evidence_basis": {
+        "claim_ids": [
+          "c10"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "board": {
+        "title": "WHAT WAS FOUND",
+        "items": [
+          {
+            "type": "note",
+            "text": "Scattered equipment recovered"
+          },
+          {
+            "type": "photo_placeholder",
+            "text": "San Francisco Bay"
+          },
+          {
+            "type": "note",
+            "text": "Fate never established"
+          },
+          {
+            "type": "stamp",
+            "text": "UNSOLVED"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.5,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": true,
+    "reconstruction_note": "Illustrated dramatization of documented events, not documentary footage; locations, props, and people may be symbolic."
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "claude",
+    "script_by": "chatgpt",
+    "library_case": "alcatraz-escape-1962",
+    "editorial_review": "library script verified by ChatGPT; storyboard by Claude"
+  },
+  "timing": "audio_led"
+}
