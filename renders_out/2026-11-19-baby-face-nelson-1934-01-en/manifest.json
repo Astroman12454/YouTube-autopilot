@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "episode_id": "2026-11-19-baby-face-nelson-1934-01-en",
   "status": "succeeded",
-  "ready_for_publish": true,
+  "ready_for_publish": false,
   "warnings": [],
   "scenes": [
     {
@@ -68,6 +68,14 @@
       "status": "passed",
       "cost_usd": 0.0,
       "errors": []
+    },
+    {
+      "scene_id": "s09",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
     }
   ],
   "qa": {
@@ -80,7 +88,7 @@
       {
         "name": "duration",
         "passed": true,
-        "detail": "40.71s"
+        "detail": "41.55s"
       },
       {
         "name": "audio_stream",
@@ -98,15 +106,12 @@
   },
   "visual_director": [],
   "visual_qa": null,
-  "visual_fallbacks": [
-    "s04: 'timeline' sin datos → tarjeta de título",
-    "s07: 'timeline' sin datos → tarjeta de título",
-    "s08: 'evidence_board' sin datos → tarjeta de título"
-  ],
+  "storyboard_lint": [],
+  "visual_fallbacks": [],
   "plan": {
     "provider": "render3d",
     "resolution": "720p",
-    "video_seconds": 40.0,
+    "video_seconds": 36.0,
     "est_total_usd": 0.02,
     "est_with_retries_usd": 0.02,
     "limit_usd": 0.5
@@ -115,16 +120,17 @@
     "mode": "audio_led",
     "voice": "gemini-3.8-flash-tts",
     "scenes": {
-      "s01": 6.26,
-      "s02": 4.97,
-      "s03": 5.01,
-      "s04": 4.89,
-      "s05": 4.43,
-      "s06": 5.84,
-      "s07": 4.45,
-      "s08": 4.79
+      "s01": 5.92,
+      "s02": 4.67,
+      "s03": 5.17,
+      "s04": 5.97,
+      "s05": 4.15,
+      "s06": 2.89,
+      "s07": 3.53,
+      "s08": 5.37,
+      "s09": 3.81
     },
-    "total_s": 40.64
+    "total_s": 41.48
   },
   "cost": {
     "currency": "USD",
@@ -139,92 +145,173 @@
     "placements": [
       {
         "scene_id": "s01",
-        "start_s": 0.25,
-        "duration_s": 5.56,
-        "end_s": 5.81,
+        "start_s": 0.12,
+        "duration_s": 5.5,
+        "end_s": 5.62,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s02",
-        "start_s": 6.51,
-        "duration_s": 4.27,
-        "end_s": 10.78,
+        "start_s": 6.04,
+        "duration_s": 4.25,
+        "end_s": 10.29,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s03",
-        "start_s": 11.48,
-        "duration_s": 4.31,
-        "end_s": 15.79,
+        "start_s": 10.71,
+        "duration_s": 4.75,
+        "end_s": 15.46,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s04",
-        "start_s": 16.49,
-        "duration_s": 4.19,
-        "end_s": 20.68,
+        "start_s": 15.88,
+        "duration_s": 5.55,
+        "end_s": 21.43,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s05",
-        "start_s": 21.38,
+        "start_s": 21.85,
         "duration_s": 3.73,
-        "end_s": 25.11,
+        "end_s": 25.58,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s06",
-        "start_s": 25.81,
-        "duration_s": 5.14,
-        "end_s": 30.95,
+        "start_s": 26.0,
+        "duration_s": 2.47,
+        "end_s": 28.47,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s07",
-        "start_s": 31.65,
-        "duration_s": 3.75,
-        "end_s": 35.4,
+        "start_s": 28.89,
+        "duration_s": 3.11,
+        "end_s": 32.0,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s08",
-        "start_s": 36.1,
-        "duration_s": 4.09,
-        "end_s": 40.19,
+        "start_s": 32.42,
+        "duration_s": 4.95,
+        "end_s": 37.37,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s09",
+        "start_s": 37.79,
+        "duration_s": 3.39,
+        "end_s": 41.18,
         "engine": "gemini-3.8-flash-tts"
       }
     ],
-    "video_s": 40.64,
+    "video_s": 41.48,
     "overflow": false,
     "tempo": 1.0,
-    "speech_end_s": 40.19,
-    "silent_tail_s": 0.45
+    "speech_end_s": 41.18,
+    "silent_tail_s": 0.3
   },
   "subtitles": {
     "path": "runs/2026-11-19-baby-face-nelson-1934-01-en/output/subs.ass",
     "srt_path": "runs/2026-11-19-baby-face-nelson-1934-01-en/output/subs.srt",
     "method": "whisper",
-    "lines": 26,
+    "lines": 27,
     "burned": false
   },
   "sfx": true,
   "music": {
     "source": "synth",
-    "style": "mystery",
+    "style": "pursuit",
     "volume": 0.3,
     "mix": {
-      "voice_lufs": -18.4,
-      "music_lufs": -19.6,
-      "gain_db": -8.8,
+      "voice_lufs": -17.7,
+      "music_lufs": -20.7,
+      "gain_db": -7.0,
       "target_music_below_voice_lu": 10.0
     }
   },
   "cover": "runs/2026-11-19-baby-face-nelson-1934-01-en/output/cover.jpg",
+  "visual_gate": {
+    "passed": false,
+    "storyboard_blocking": [],
+    "frame_qa": {
+      "passed": false,
+      "blocking": [
+        {
+          "code": "F01",
+          "detail": "5.50s seguidos de plano vacío desde 32.25s",
+          "scene_id": "s07"
+        },
+        {
+          "code": "F03",
+          "detail": "13% de fotogramas vacíos (máx. 5 %)",
+          "scene_id": null
+        }
+      ],
+      "frames_analyzed": 166,
+      "empty_share": 0.1325,
+      "per_scene": {
+        "s01": {
+          "empty_frames": 0,
+          "frames": 24,
+          "min_edges": 0.0216
+        },
+        "s02": {
+          "empty_frames": 0,
+          "frames": 19,
+          "min_edges": 0.0454
+        },
+        "s03": {
+          "empty_frames": 0,
+          "frames": 21,
+          "min_edges": 0.0321
+        },
+        "s04": {
+          "empty_frames": 0,
+          "frames": 23,
+          "min_edges": 0.0321
+        },
+        "s05": {
+          "empty_frames": 0,
+          "frames": 17,
+          "min_edges": 0.0175
+        },
+        "s06": {
+          "empty_frames": 0,
+          "frames": 12,
+          "min_edges": 0.033
+        },
+        "s07": {
+          "empty_frames": 1,
+          "frames": 14,
+          "min_edges": 0.0031
+        },
+        "s08": {
+          "empty_frames": 21,
+          "frames": 21,
+          "min_edges": 0.0035
+        },
+        "s09": {
+          "empty_frames": 0,
+          "frames": 15,
+          "min_edges": 0.0626
+        }
+      },
+      "method": "4 fps, 108x192 gris; vacío = >80 % negro, desviación <10 o bordes <1 %"
+    },
+    "contact_sheet": "runs/2026-11-19-baby-face-nelson-1934-01-en/output/contact_sheet.jpg"
+  },
+  "approval": {
+    "status": "PENDING_INDEPENDENT_REVIEW",
+    "note": "La puerta automática no aprueba: hace falta revisión independiente con SHA fijado (publisher/approvals/)."
+  },
   "video": {
     "path": "runs/2026-11-19-baby-face-nelson-1934-01-en/output/final.mp4",
     "width": 1080,
     "height": 1920,
-    "duration_s": 40.71,
+    "duration_s": 41.55,
     "fps": 30
   }
 }
