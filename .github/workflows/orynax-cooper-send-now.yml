@@ -1,0 +1,30 @@
+name: ORYNAX - One-time send existing Cooper Instagram and TikTok
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'publisher/one_time_cooper_send_now.py'
+permissions:
+  contents: read
+concurrency:
+  group: orynax-cooper-send-now-one-time
+  cancel-in-progress: false
+jobs:
+  send-existing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      ORYNAX_COOPER_SEND_NOW: 'YES'
+      ACTIONS_OWNER_APPROVED: 'YES'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send existing scheduled TikTok and Instagram posts now
+        run: python3 publisher/one_time_cooper_send_now.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orynax-cooper-existing-posts-send-now
+          path: /tmp/orynax-cooper-send-now.json
+          retention-days: 30
+          if-no-files-found: ignore
