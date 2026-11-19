@@ -1,0 +1,9 @@
+{
+  "director": [
+    "director visual: gemini-flash-latest → HTTP 429",
+    "director visual: gemini-omni-flash-preview → HTTP 429",
+    "director visual (gemini-3-flash-preview): 9/9 escenas compuestas"
+  ],
+  "preflight": [],
+  "warnings": []
+}
