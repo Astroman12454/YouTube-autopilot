@@ -68,6 +68,14 @@
       "status": "passed",
       "cost_usd": 0.0,
       "errors": []
+    },
+    {
+      "scene_id": "s09",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
     }
   ],
   "qa": {
@@ -80,7 +88,7 @@
       {
         "name": "duration",
         "passed": true,
-        "detail": "42.80s"
+        "detail": "41.66s"
       },
       {
         "name": "audio_stream",
@@ -96,17 +104,23 @@
   "disclosure": {
     "synthetic_media": true
   },
-  "visual_director": [],
-  "visual_qa": null,
-  "visual_fallbacks": [
-    "s04: 'timeline' sin datos → tarjeta de título",
-    "s07: 'timeline' sin datos → tarjeta de título",
-    "s08: 'evidence_board' sin datos → tarjeta de título"
+  "visual_director": [
+    "director visual: gemini-flash-latest → TimeoutError",
+    "director visual: gemini-omni-flash-preview → HTTP 429",
+    "director visual (gemini-3-flash-preview): 1/1 escenas compuestas · tónica conspiracy"
   ],
+  "visual_qa": {
+    "category": "espionage",
+    "era": "2000s+",
+    "fallbacks": [],
+    "qa": []
+  },
+  "storyboard_lint": [],
+  "visual_fallbacks": [],
   "plan": {
     "provider": "render3d",
     "resolution": "720p",
-    "video_seconds": 40.0,
+    "video_seconds": 36.0,
     "est_total_usd": 0.02,
     "est_with_retries_usd": 0.02,
     "limit_usd": 0.5
@@ -115,16 +129,17 @@
     "mode": "audio_led",
     "voice": "gemini-3.8-flash-tts",
     "scenes": {
-      "s01": 5.64,
-      "s02": 5.77,
-      "s03": 4.89,
-      "s04": 5.39,
-      "s05": 5.55,
-      "s06": 5.69,
-      "s07": 4.73,
-      "s08": 5.05
+      "s01": 7.28,
+      "s02": 3.17,
+      "s03": 5.51,
+      "s04": 4.31,
+      "s05": 4.07,
+      "s06": 2.85,
+      "s07": 5.2,
+      "s08": 4.95,
+      "s09": 4.25
     },
-    "total_s": 42.71
+    "total_s": 41.59
   },
   "cost": {
     "currency": "USD",
@@ -139,92 +154,162 @@
     "placements": [
       {
         "scene_id": "s01",
-        "start_s": 0.25,
-        "duration_s": 4.94,
-        "end_s": 5.19,
+        "start_s": 0.12,
+        "duration_s": 6.86,
+        "end_s": 6.98,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s02",
-        "start_s": 5.89,
-        "duration_s": 5.07,
-        "end_s": 10.96,
+        "start_s": 7.4,
+        "duration_s": 2.75,
+        "end_s": 10.15,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s03",
-        "start_s": 11.66,
-        "duration_s": 4.19,
-        "end_s": 15.85,
+        "start_s": 10.57,
+        "duration_s": 5.09,
+        "end_s": 15.66,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s04",
-        "start_s": 16.55,
-        "duration_s": 4.69,
-        "end_s": 21.24,
+        "start_s": 16.08,
+        "duration_s": 3.89,
+        "end_s": 19.97,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s05",
-        "start_s": 21.94,
-        "duration_s": 4.85,
-        "end_s": 26.79,
+        "start_s": 20.39,
+        "duration_s": 3.65,
+        "end_s": 24.04,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s06",
-        "start_s": 27.49,
-        "duration_s": 4.99,
-        "end_s": 32.48,
+        "start_s": 24.46,
+        "duration_s": 2.43,
+        "end_s": 26.89,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s07",
-        "start_s": 33.18,
-        "duration_s": 4.03,
-        "end_s": 37.21,
+        "start_s": 27.31,
+        "duration_s": 4.78,
+        "end_s": 32.09,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s08",
-        "start_s": 37.91,
-        "duration_s": 4.35,
-        "end_s": 42.26,
+        "start_s": 32.51,
+        "duration_s": 4.53,
+        "end_s": 37.04,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s09",
+        "start_s": 37.46,
+        "duration_s": 3.83,
+        "end_s": 41.29,
         "engine": "gemini-3.8-flash-tts"
       }
     ],
-    "video_s": 42.71,
+    "video_s": 41.59,
     "overflow": false,
     "tempo": 1.0,
-    "speech_end_s": 42.26,
-    "silent_tail_s": 0.45
+    "speech_end_s": 41.29,
+    "silent_tail_s": 0.3
   },
   "subtitles": {
     "path": "runs/2026-11-19-enron-2001-01-en/output/subs.ass",
     "srt_path": "runs/2026-11-19-enron-2001-01-en/output/subs.srt",
     "method": "whisper",
-    "lines": 27,
+    "lines": 26,
     "burned": false
   },
   "sfx": true,
   "music": {
     "source": "synth",
-    "style": "mystery",
+    "style": "conspiracy",
     "volume": 0.3,
     "mix": {
-      "voice_lufs": -18.1,
-      "music_lufs": -19.5,
-      "gain_db": -8.6,
+      "voice_lufs": -18.2,
+      "music_lufs": -20.5,
+      "gain_db": -7.7,
       "target_music_below_voice_lu": 10.0
     }
   },
   "cover": "runs/2026-11-19-enron-2001-01-en/output/cover.jpg",
+  "visual_gate": {
+    "passed": true,
+    "storyboard_blocking": [],
+    "frame_qa": {
+      "passed": true,
+      "blocking": [],
+      "frames_analyzed": 167,
+      "empty_share": 0.0,
+      "per_scene": {
+        "s01": {
+          "empty_frames": 0,
+          "frames": 30,
+          "min_edges": 0.0428
+        },
+        "s02": {
+          "empty_frames": 0,
+          "frames": 12,
+          "min_edges": 0.0816
+        },
+        "s03": {
+          "empty_frames": 0,
+          "frames": 22,
+          "min_edges": 0.0259
+        },
+        "s04": {
+          "empty_frames": 0,
+          "frames": 18,
+          "min_edges": 0.0208
+        },
+        "s05": {
+          "empty_frames": 0,
+          "frames": 16,
+          "min_edges": 0.0305
+        },
+        "s06": {
+          "empty_frames": 0,
+          "frames": 11,
+          "min_edges": 0.0315
+        },
+        "s07": {
+          "empty_frames": 0,
+          "frames": 21,
+          "min_edges": 0.0232
+        },
+        "s08": {
+          "empty_frames": 0,
+          "frames": 20,
+          "min_edges": 0.037
+        },
+        "s09": {
+          "empty_frames": 0,
+          "frames": 17,
+          "min_edges": 0.0631
+        }
+      },
+      "method": "4 fps, 108x192 gris; vacío = >80 % negro, desviación <10 o bordes <1 %"
+    },
+    "contact_sheet": "runs/2026-11-19-enron-2001-01-en/output/contact_sheet.jpg"
+  },
+  "approval": {
+    "status": "PENDING_INDEPENDENT_REVIEW",
+    "note": "La puerta automática no aprueba: hace falta revisión independiente con SHA fijado (publisher/approvals/)."
+  },
   "video": {
     "path": "runs/2026-11-19-enron-2001-01-en/output/final.mp4",
     "width": 1080,
     "height": 1920,
-    "duration_s": 42.8,
+    "duration_s": 41.66,
     "fps": 30
   }
 }

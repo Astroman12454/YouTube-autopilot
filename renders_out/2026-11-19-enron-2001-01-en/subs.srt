@@ -1,108 +1,104 @@
 1
-00:00:00,000 --> 00:00:02,100
-Enron was once celebrated
+00:00:00,000 --> 00:00:02,040
+Enron stock once sold
 
 2
-00:00:02,100 --> 00:00:03,820
-as a powerful company in
+00:00:02,040 --> 00:00:03,820
+for eighty dollars.
 
 3
-00:00:03,820 --> 00:00:05,100
-American energy markets.
+00:00:03,820 --> 00:00:05,800
+By December 2001, it was
 
 4
-00:00:05,540 --> 00:00:07,560
-But financial disclosures
+00:00:05,800 --> 00:00:06,860
+almost worthless.
 
 5
-00:00:07,560 --> 00:00:09,140
-concealed serious problems
+00:00:07,420 --> 00:00:08,540
+It had been America's
 
 6
-00:00:09,140 --> 00:00:10,200
-beneath its public
+00:00:08,540 --> 00:00:10,020
+seventh largest company.
 
 7
-00:00:10,200 --> 00:00:10,840
-reputation.
+00:00:10,680 --> 00:00:11,940
+Behind it, a web of
 
 8
-00:00:11,660 --> 00:00:13,440
-In December two thousand
+00:00:11,940 --> 00:00:13,500
+partnerships created false
 
 9
-00:00:13,440 --> 00:00:14,840
-one, the company collapsed
+00:00:13,500 --> 00:00:15,280
+profits and hid its true
 
 10
-00:00:14,840 --> 00:00:15,740
-into bankruptcy.
+00:00:15,280 --> 00:00:15,520
+debt.
 
 11
-00:00:16,600 --> 00:00:18,060
-The collapse caused immense
+00:00:16,180 --> 00:00:17,780
+On December 2, 2001,
 
 12
-00:00:18,060 --> 00:00:19,640
-financial damage and
+00:00:18,140 --> 00:00:19,820
+Enron filed for bankruptcy.
 
 13
-00:00:19,640 --> 00:00:20,360
-triggered multiple
+00:00:20,580 --> 00:00:22,020
+FBI agents hauled away more
 
 14
-00:00:20,360 --> 00:00:22,340
-investigations.
+00:00:22,020 --> 00:00:23,620
+than three thousand boxes of
 
 15
-00:00:22,340 --> 00:00:24,080
-The FBI joined a special
+00:00:23,620 --> 00:00:25,360
+evidence, plus over four
 
 16
-00:00:24,080 --> 00:00:25,820
-task force investigating the
+00:00:25,360 --> 00:00:26,760
+terabytes of digital data.
 
 17
-00:00:25,820 --> 00:00:26,680
-company's conduct.
+00:00:27,520 --> 00:00:28,940
+It became the most complex
 
 18
-00:00:27,400 --> 00:00:28,620
-Investigators examined
+00:00:28,940 --> 00:00:30,080
+white-collar investigation
 
 19
-00:00:28,620 --> 00:00:30,200
-enormous volumes of records
+00:00:30,080 --> 00:00:31,900
+in FBI history.
 
 20
-00:00:30,200 --> 00:00:31,820
-and complex financial
+00:00:32,740 --> 00:00:33,880
+Former chief executive
 
 21
-00:00:31,820 --> 00:00:32,360
-arrangements.
+00:00:33,880 --> 00:00:35,080
+Jeffrey Skilling was
 
 22
-00:00:33,420 --> 00:00:34,880
-Senior company executives
+00:00:35,080 --> 00:00:36,220
+convicted on nineteen
 
 23
-00:00:34,880 --> 00:00:36,180
-faced criminal proceedings
+00:00:36,220 --> 00:00:36,900
+counts.
 
 24
-00:00:36,180 --> 00:00:37,100
-over the fraud.
+00:00:37,340 --> 00:00:38,860
+And thousands of employees
 
 25
-00:00:37,960 --> 00:00:39,760
-Enron became a defining case
+00:00:38,860 --> 00:00:40,680
+and stockholders lost their
 
 26
-00:00:39,760 --> 00:00:41,420
-in the investigation of
-
-27
-00:00:41,420 --> 00:00:42,140
-corporate crime.
+00:00:40,680 --> 00:00:41,180
+nest eggs.
 
