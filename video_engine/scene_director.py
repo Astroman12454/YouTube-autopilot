@@ -29,15 +29,48 @@ FRONT_OK = {"chair", "armchair", "plant", "rock", "bush", "trash_can", "crate", 
 WALL_STYLES = ["plain", "paneled", "brick", "stone", "wallpaper", "tiles", "concrete"]
 FLOOR_STYLES = ["wood", "tile", "carpet", "concrete", "street", "grass", "sand", "snow", "dirt"]
 BACKDROPS = ["city", "suburb", "forest", "hills", "water", "desert", "none"]
-LIGHTS = ["lamp", "overhead", "window", "neon", "moon", "sun", "police", "tv"]
+LIGHTS = ["lamp", "overhead", "window", "neon", "moon", "sun", "police", "tv", "blinds", "spot"]
+SHADOWS = ["soft", "hard"]
+DENSITIES = ["low", "medium", "high"]
+# tope de piezas por densidad (spec visual ORYNAX §5): ritmo denso → limpio → denso, nunca todo lleno
+DENSITY_ITEMS = {"low": 6, "medium": 9, "high": 12}
+
+# Luz por tónica (spec visual ORYNAX §9.2): tipo de luz, color, dureza de sombra, bruma y sesgo de paleta.
+# Se usa cuando el director no concreta la luz; el color de la tónica también tiñe la escena.
+MOOD_LIGHT = {
+    "dread":      {"type": "lamp",     "color": "#d98a4a", "shadow": "hard", "haze": False, "tint": "#5a3a24"},
+    "pursuit":    {"type": "spot",     "color": "#cfe2ff", "shadow": "hard", "haze": False, "tint": "#22384f"},
+    "mystery":    {"type": "moon",     "color": "#a9c8d8", "shadow": "soft", "haze": True,  "tint": "#2c4450"},
+    "noir":       {"type": "blinds",   "color": "#ffd9a0", "shadow": "hard", "haze": True,  "tint": "#3a2c1e"},
+    "dark_trap":  {"type": "neon",     "color": "#5fd8ff", "shadow": "hard", "haze": False, "tint": "#1e1838"},
+    "heist":      {"type": "overhead", "color": "#e8c878", "shadow": "hard", "haze": False, "tint": "#2e3a30"},
+    "courtroom":  {"type": "window",   "color": "#ffe1b0", "shadow": "soft", "haze": False, "tint": "#5a4430"},
+    "cold_case":  {"type": "window",   "color": "#d6dde6", "shadow": "soft", "haze": True,  "tint": "#45505c"},
+    "psycho":     {"type": "spot",     "color": "#d8f0a0", "shadow": "hard", "haze": False, "tint": "#2c3420"},
+    "conspiracy": {"type": "lamp",     "color": "#b8e0c8", "shadow": "hard", "haze": False, "tint": "#1e3430"},
+}
 POSES = ["stand", "sit", "point", "phone"]
 CAMERAS = ["dolly_in", "close_up", "pan_left", "pan_right", "wide", "static"]
 
 STYLE_GUIDE = """You are the art director of an illustrated true-crime Shorts channel (flat 2D ink illustration,
 muted period palette, dramatic light, no gore, no real logos, no readable text, no faces in detail).
 For EACH scene below, design the place where the narrated sentence happens, using ONLY these building blocks.
-Be specific to the era and the story (a 1971 airport, a 1990 museum, a 2005 suburban kitchen...). Use 7–11 items
-per scene: interiors need at least 2 wall items and at least 2 large pieces of furniture; exteriors need a backdrop
+Be specific to the era and the story (a 1971 airport, a 1990 museum, a 2005 suburban kitchen...).
+Every frame must say WHERE, WHEN, WHAT is happening and WHY it belongs to THIS case; a viewer must read it in
+under one second. Detail is never decoration: each item must signal the period, the place, a profession, the
+crime type or the mood (no random plants, lamps or bookshelves). Give every historical scene at least 3 era cues.
+First write a short "brief" for the scene, then build it.
+
+DENSITY gives the episode rhythm: "low" (4–6 items: a strong object or dramatic moment), "medium" (default, 7–9
+items: one key subject, 4–7 supporting props), "high" (10–12 items, sparingly: offices, vaults, newsrooms, city
+streets). Never two "high" scenes in a row; alternate person / object / location scenes.
+
+LIGHT is the main tool to tell scenes apart. The episode mood is "{{mood}}": {{mood_hint}}. Choose a light type,
+a light colour (hex), shadow "soft" or "hard" and haze true/false for each scene, varied but within that mood.
+Keep one continuity anchor across the episode (a palette bias and 1–2 recurring props).
+
+Use the number of items that matches the density:
+interiors need at least 2 wall items and at least 2 large pieces of furniture; exteriors need a backdrop
 (never 'none') and at least 3 objects (vehicles, trees, fences, lamps...). Keep every item between x 0.12 and 0.88,
 put large pieces left and right of centre (x≈0.2 and x≈0.8) so the centre stays free for characters, and use 'front'
 for 0–1 items that frame the shot. Prefer scale 1.0–1.4 for main pieces so the frame feels full. Hex colours must fit the era and mood. Never depict violence, weapons in use or bodies. Do not add religious symbols, flags or police cars unless the sentence is about them.
@@ -45,7 +78,8 @@ for 0–1 items that frame the shot. Prefer scale 1.0–1.4 for main pieces so t
 Allowed values:
 - kind: interior | exterior;  time: day | dusk | night;  weather: clear | rain | snow | fog
 - wall.style (interior): {walls};  floor.style: {floors};  backdrop (exterior): {backdrops}
-- light.type: {lights}  (light.x 0–1 = where the light comes from)
+- light.type: {lights}  (light.x 0–1 = where the light comes from; blinds = slatted window light, spot = hard cone)
+- light.shadow: soft | hard;  light.haze: true | false;  tint: palette bias hex for the scene;  density: low | medium | high
 - floor items (layer back|mid|front): {floor_types}
 - tabletop items (layer mid, placed on the nearest table/desk/counter automatically): {top_types}
 - wall items (layer wall, y 0 top–1 bottom, interiors only): {wall_types}
@@ -53,15 +87,73 @@ Allowed values:
   optional walk_to [x, z]. Leave 'figures' empty if nobody should be visible. Non-convicted people and witnesses stay as they are in the cast.
 - camera: {cameras}
 
-Return ONLY JSON: {{"scenes": [{{"scene_id": "...", "camera": "...", "spec": {{"kind": "...", "time": "...", "weather": "...",
+Return ONLY JSON: {{"episode": {{"palette_bias": "#rrggbb", "recurring_props": ["..."], "continuity_anchors": ["..."]}},
+"scenes": [{{"scene_id": "...", "camera": "...",
+"brief": {{"era": "1931", "location_type": "...", "time_of_day": "...", "weather": "...", "primary_subject": "...",
+"key_props": ["..."], "forbidden_props": ["..."], "framing": "...", "lighting_setup": "...", "palette_hint": "...",
+"density": "medium", "historical_cues": ["...", "...", "..."], "continuity_anchors": ["..."]}},
+"spec": {{"kind": "...", "time": "...", "weather": "...", "density": "medium", "tint": "#rrggbb",
 "wall": {{"style": "...", "color": "#rrggbb"}}, "floor": {{"style": "...", "color": "#rrggbb"}}, "backdrop": "...",
-"light": {{"type": "...", "x": 0.5}}, "items": [{{"type": "...", "layer": "...", "x": 0.3, "y": 0.4, "scale": 1.0, "color": "#rrggbb", "flip": false}}]}},
+"light": {{"type": "...", "x": 0.5, "color": "#rrggbb", "shadow": "hard", "haze": false}}, "items": [{{"type": "...", "layer": "...", "x": 0.3, "y": 0.4, "scale": 1.0, "color": "#rrggbb", "flip": false}}]}},
 "figures": [{{"cast_id": "...", "x": 0.0, "z": 0.2, "pose": "stand", "walk_to": null}}]}}]}}
 """.format(walls=", ".join(WALL_STYLES), floors=", ".join(FLOOR_STYLES), backdrops=", ".join(BACKDROPS),
            lights=", ".join(LIGHTS), floor_types=", ".join(FLOOR_TYPES), top_types=", ".join(TOP_TYPES),
            wall_types=", ".join(WALL_TYPES), poses=", ".join(POSES), cameras=", ".join(CAMERAS))
 
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
+
+MOOD_HINTS = {
+    "dread": "low key, strong shadows, dirty amber and red-brown accents, dark backgrounds",
+    "pursuit": "crisp contrast, cool palette, strong directional light, urgency",
+    "mystery": "moonlight, haze or fog, muted cyan-grey, partial concealment, soft shadows",
+    "noir": "hard contrast, warm practical lamps against deep blacks, window-blind shadows, desaturated warm palette",
+    "dark_trap": "modern urban dark palette with a subtle neon or cool accent",
+    "heist": "night urban light, muted gold, green and grey, wealth against threat",
+    "courtroom": "restrained, official, warm neutral interiors, clean readable composition",
+    "cold_case": "subdued, slightly desaturated, reflective, archival memory feel",
+    "psycho": "harsh uneven shadows, uncomfortable framing, sickly accents",
+    "conspiracy": "secretive interiors, desk lamps, maps and documents, cool-to-neutral intelligence tone",
+}
+BRIEF_TEXT = ["era", "location_type", "time_of_day", "weather", "primary_subject", "framing", "lighting_setup", "palette_hint"]
+BRIEF_LISTS = ["key_props", "forbidden_props", "historical_cues", "continuity_anchors"]
+
+
+def sanitize_brief(brief) -> dict:
+    """Ficha de dirección de la escena (spec visual §14). Solo texto corto; no se dibuja, guía la ilustración."""
+    if not isinstance(brief, dict):
+        return {}
+    out = {}
+    for k in BRIEF_TEXT:
+        v = brief.get(k)
+        if isinstance(v, (str, int, float)) and str(v).strip():
+            out[k] = str(v).strip()[:120]
+    for k in BRIEF_LISTS:
+        v = brief.get(k)
+        if isinstance(v, list):
+            vals = [str(x).strip()[:60] for x in v if isinstance(x, (str, int, float)) and str(x).strip()]
+            if vals:
+                out[k] = vals[:6]
+    if brief.get("density") in DENSITIES:
+        out["density"] = brief["density"]
+    return out
+
+
+def apply_rhythm(specs: list[dict]) -> list[str]:
+    """Nunca dos escenas densas seguidas, y si todas tienen la misma densidad, se alterna (spec §5)."""
+    notes = []
+    for a, b in zip(specs, specs[1:]):
+        if a.get("density") == "high" and b.get("density") == "high":
+            b["density"] = "medium"
+            b["items"] = b["items"][:DENSITY_ITEMS["medium"]]
+            notes.append("ritmo: dos escenas densas seguidas → la segunda pasa a media")
+    if len(specs) >= 4 and len({s.get("density") for s in specs}) == 1:
+        for i, sp in enumerate(specs):
+            if i % 3 == 2:
+                sp["density"] = "low"
+                keep = [it for it in sp["items"] if it["layer"] != "front"][:DENSITY_ITEMS["low"]]
+                sp["items"] = keep
+        notes.append("ritmo: todas las escenas con la misma densidad → una de cada tres pasa a baja")
+    return notes
 
 
 def _clamp(v, lo, hi, default):
@@ -71,10 +163,12 @@ def _clamp(v, lo, hi, default):
         return default
 
 
-def sanitize_spec(spec: dict) -> dict | None:
-    """Deja solo valores que el compositor sabe dibujar. Devuelve None si la escena quedaría vacía."""
+def sanitize_spec(spec: dict, mood: str | None = None, forbidden: list[str] | None = None) -> dict | None:
+    """Deja solo valores que el compositor sabe dibujar. Devuelve None si la escena quedaría vacía.
+    `mood` completa la luz que falte (MOOD_LIGHT); `forbidden` quita piezas que la ficha prohíbe."""
     if not isinstance(spec, dict):
         return None
+    banned = {str(f).strip().lower().replace(" ", "_") for f in (forbidden or [])}
     kind = spec.get("kind") if spec.get("kind") in ("interior", "exterior") else "interior"
     out = {"kind": kind,
            "time": spec.get("time") if spec.get("time") in ("day", "dusk", "night") else "night",
@@ -88,10 +182,22 @@ def sanitize_spec(spec: dict) -> dict | None:
     li = spec.get("light") or {}
     if isinstance(li, dict) and li.get("type") in LIGHTS:
         out["light"] = {"type": li["type"], "x": _clamp(li.get("x"), 0, 1, 0.5)}
-    for it in (spec.get("items") or [])[:12]:
+        if HEX.match(str(li.get("color", ""))):
+            out["light"]["color"] = li["color"]
+        if li.get("shadow") in SHADOWS:
+            out["light"]["shadow"] = li["shadow"]
+        if isinstance(li.get("haze"), bool):
+            out["light"]["haze"] = li["haze"]
+    density = spec.get("density") if spec.get("density") in DENSITIES else "medium"
+    out["density"] = density
+    if HEX.match(str(spec.get("tint", ""))):
+        out["tint"] = spec["tint"]
+    for it in (spec.get("items") or [])[:DENSITY_ITEMS[density]]:
         if not isinstance(it, dict):
             continue
         t, layer = it.get("type"), it.get("layer")
+        if t in banned:
+            continue
         if t in WALL_TYPES:
             if kind == "exterior":
                 continue
@@ -113,7 +219,48 @@ def sanitize_spec(spec: dict) -> dict | None:
         out["items"].append(item)
     if sum(1 for i in out["items"] if i["layer"] != "front") < 2:
         return None
-    return enrich(out)
+    return mood_light(enrich(out), mood)
+
+
+def _lum(hex_: str) -> float:
+    n = int(hex_[1:], 16)
+    return (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255
+
+
+def _lift(hex_: str, target: float) -> str:
+    k = target / max(_lum(hex_), 0.01)
+    n = int(hex_[1:], 16)
+    return "#" + "".join(f"{min(255, round(((n >> sh) & 255) * k + 12)):02x}" for sh in (16, 8, 0))
+
+
+def readable(spec: dict) -> dict:
+    """Legibilidad primero (spec §4.1): paredes casi negras se aclaran, la sombra dura no se apila sobre un
+    fondo ya oscuro y los focos apuntan a la zona del sujeto, no al borde."""
+    for key in ("wall", "floor"):
+        v = spec.get(key)
+        if isinstance(v, dict) and HEX.match(str(v.get("color", ""))) and _lum(v["color"]) < 0.12:
+            v["color"] = _lift(v["color"], 0.16)
+    li = spec.get("light") or {}
+    wall = (spec.get("wall") or {}).get("color", "")
+    if li.get("shadow") == "hard" and spec.get("kind") == "interior" and HEX.match(str(wall)) and _lum(wall) < 0.25:
+        li["shadow"] = "soft"
+    if li.get("type") in ("spot", "overhead"):
+        li["x"] = round(max(0.3, min(0.7, li.get("x", 0.5))), 3)
+    return spec
+
+
+def mood_light(spec: dict, mood: str | None) -> dict:
+    """Completa la luz con la tónica del episodio sin pisar lo que el director haya decidido."""
+    m = MOOD_LIGHT.get(mood or "")
+    if not m:
+        return readable(spec)
+    li = spec.setdefault("light", {"type": m["type"], "x": 0.7})
+    if li.get("type") not in ("moon", "neon", "tv", "police") or li.get("type") == m["type"]:
+        li.setdefault("color", m["color"])   # luna, neón, tele y sirena conservan su color propio
+    li.setdefault("shadow", m["shadow"])
+    li.setdefault("haze", m["haze"] or spec.get("weather") == "fog")
+    spec.setdefault("tint", m["tint"])
+    return readable(spec)
 
 
 def enrich(spec: dict) -> dict:
@@ -161,8 +308,17 @@ def sanitize_figures(figs, cast_ids: set[str]) -> list[dict]:
     return out
 
 
+def episode_mood(sb: dict) -> str:
+    try:
+        from .music import pick_mood
+        return pick_mood(sb)
+    except Exception:  # noqa: BLE001 — la música no debe tumbar al director
+        return (sb.get("style") or {}).get("music") or "dread"
+
+
 def build_prompt(sb: dict) -> str:
     case = sb.get("case") or {}
+    mood = episode_mood(sb)
     cast = [{"cast_id": c.get("cast_id"), "role": c.get("role") or c.get("display_name"), "representation": c.get("representation")}
             for c in sb.get("cast", [])]
     segs = {}
@@ -178,7 +334,8 @@ def build_prompt(sb: dict) -> str:
                        "lower_third": s.get("lower_third")})
     ctx = {"case_title": case.get("title"), "place": case.get("jurisdiction"), "date": case.get("event_date"),
            "cast": cast, "scenes": scenes}
-    return STYLE_GUIDE + "\n\nCASE AND SCENES:\n" + json.dumps(ctx, ensure_ascii=False)
+    guide = STYLE_GUIDE.replace("{mood}", mood).replace("{mood_hint}", MOOD_HINTS.get(mood, MOOD_HINTS["dread"]))
+    return guide + "\n\nCASE AND SCENES:\n" + json.dumps(ctx, ensure_ascii=False)
 
 
 def _text_models() -> list[str]:
@@ -244,12 +401,25 @@ def direct(sb: dict, log=None, models: list[str] | None = None) -> tuple[dict, l
             data = json.loads(m.group(0)) if m else {}
         except json.JSONDecodeError:
             data = {}
+    if not isinstance(data, dict):
+        data = {}
     by_id = {d.get("scene_id"): d for d in (data.get("scenes") or []) if isinstance(d, dict)}
     cast_ids = {c.get("cast_id") for c in sb.get("cast", [])}
+    mood = episode_mood(sb)
+    ep = data.get("episode") if isinstance(data.get("episode"), dict) else {}
+    anchors = sanitize_brief({"continuity_anchors": (ep.get("continuity_anchors") or []) + (ep.get("recurring_props") or [])})
+    if anchors or HEX.match(str(ep.get("palette_bias", ""))):
+        sb.setdefault("style", {})["episode_anchors"] = {**anchors, **({"palette_bias": ep["palette_bias"]}
+                                                                      if HEX.match(str(ep.get("palette_bias", ""))) else {})}
     done = 0
+    composed = []
     for s in targets:
         d = by_id.get(s["scene_id"])
-        spec = sanitize_spec((d or {}).get("spec"))
+        brief = sanitize_brief((d or {}).get("brief"))
+        raw_spec = (d or {}).get("spec")
+        if isinstance(raw_spec, dict) and brief.get("density") and raw_spec.get("density") not in DENSITIES:
+            raw_spec["density"] = brief["density"]
+        spec = sanitize_spec(raw_spec, mood, brief.get("forbidden_props"))
         if not spec:
             notes.append(f"{s['scene_id']}: el director no dio una escena válida → escenario base")
             continue
@@ -257,6 +427,9 @@ def direct(sb: dict, log=None, models: list[str] | None = None) -> tuple[dict, l
         st["base_setting"] = st.get("setting")
         st["setting"] = "generated"
         st["spec"] = spec
+        if brief:
+            st["brief"] = brief
+        composed.append(spec)
         figs = sanitize_figures(d.get("figures"), cast_ids)
         if figs and not st.get("figures"):
             st["figures"] = figs
@@ -271,7 +444,8 @@ def direct(sb: dict, log=None, models: list[str] | None = None) -> tuple[dict, l
         if st.get("camera") == "close_up" and not st.get("figures"):
             st["camera"] = "dolly_in"  # sin personajes, un primer plano encuadraría una pared vacía
         done += 1
-    notes.append(f"director visual ({used}): {done}/{len(targets)} escenas compuestas")
+    notes.extend(apply_rhythm(composed))
+    notes.append(f"director visual ({used}): {done}/{len(targets)} escenas compuestas · tónica {mood}")
     if log:
         log.log("scene_director", model=used, composed=done, total=len(targets))
     return sb, notes

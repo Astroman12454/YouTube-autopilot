@@ -46,7 +46,35 @@ def scene_prompt(sb: dict, scene: dict, sentence: str) -> str:
         people.append("an anonymous silhouette" if rep == "silhouette" else (c.get("visual_description") or "an anonymous person"))
     who = f" People in the scene: {', '.join(people)}." if people else " No people in the scene unless implied by the description."
     return (f"{STYLE}\n\nCase: {case.get('title', '')} — {case.get('jurisdiction', '')}, {case.get('event_date', '')}.\n"
-            f"The narrator says: \"{sentence}\"\nScene to illustrate: {vp}{who}")
+            f"The narrator says: \"{sentence}\"\nScene to illustrate: {vp}{who}{brief_text(sb, scene)}")
+
+
+def brief_text(sb: dict, scene: dict) -> str:
+    """Ficha del director visual (era, luz, paleta, objetos clave y prohibidos, anclas del episodio) en el prompt."""
+    b = (scene.get("staging") or {}).get("brief") or {}
+    anchors = (sb.get("style") or {}).get("episode_anchors") or {}
+    parts = []
+    if b.get("era") or b.get("location_type"):
+        parts.append(f"Setting: {b.get('location_type', '')} ({b.get('era', '')}).")
+    if b.get("historical_cues"):
+        parts.append("Period cues to show: " + ", ".join(b["historical_cues"]) + ".")
+    if b.get("key_props"):
+        parts.append("Key props: " + ", ".join(b["key_props"]) + ".")
+    if b.get("framing"):
+        parts.append(f"Framing: {b['framing']}.")
+    if b.get("lighting_setup"):
+        parts.append(f"Lighting: {b['lighting_setup']}.")
+    if b.get("palette_hint"):
+        parts.append(f"Palette: {b['palette_hint']}.")
+    if b.get("density"):
+        parts.append({"low": "Sparse, uncluttered frame with one strong subject.",
+                      "medium": "Moderate detail: one key subject and a few meaningful supporting props.",
+                      "high": "Rich, layered detail that stays readable."}[b["density"]])
+    if anchors.get("continuity_anchors"):
+        parts.append("Episode continuity: " + ", ".join(anchors["continuity_anchors"]) + ".")
+    if b.get("forbidden_props"):
+        parts.append("Do not show: " + ", ".join(b["forbidden_props"]) + ".")
+    return ("\n" + " ".join(parts)) if parts else ""
 
 
 def _call(model: str, key: str, prompt: str, ref_png: bytes | None) -> bytes:
