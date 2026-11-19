@@ -1,0 +1,196 @@
+"""Ilustraciones IA por escena (estilo fijo del canal) con control de gasto.
+
+Cada escena de reconstrucción recibe una ilustración vertical generada por un modelo de imagen de Gemini con una
+guía de estilo fija y la descripción concreta de la escena (época, lugar, objetos, qué pasa). La primera imagen se
+usa como referencia de estilo para las siguientes, para que todo el vídeo parezca del mismo ilustrador.
+El motor la anima después (movimiento de cámara, luz, grano, etalonaje).
+
+Gasto: solo se ejecuta con un presupuesto explícito (IMAGE_BUDGET_USD > 0, que el workflow solo pasa con
+confirm_paid=SI). Cada imagen se reserva en el presupuesto antes de pedirla; si no alcanza, esa escena vuelve al
+dibujo vectorial. Nunca lanza excepciones.
+"""
+from __future__ import annotations
+
+import base64
+import json
+import os
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+from .budget import Budget, BudgetExceeded
+
+# Precio conservador por imagen ~1K (las tarifas publicadas van de ~0,04 a ~0,07 $); se reserva el máximo.
+COST_PER_IMAGE = 0.07
+MODELS = ["gemini-3.1-flash-image", "gemini-3.1-flash-image-preview", "gemini-2.5-flash-image"]
+
+STYLE = (
+    "Vertical 9:16 illustration for a true-crime documentary short. Consistent house style: graphic-novel / "
+    "noir comic illustration, confident ink linework, flat cel shading with deep black shadows, limited muted "
+    "cinematic palette with one warm light source, strong chiaroscuro, atmospheric haze and film grain, "
+    "historically accurate period details, composed like a film still with clear depth (foreground, midground, "
+    "background) and empty space in the upper third. "
+    "Rules: no text, no letters, no numbers, no logos, no watermarks, no gore, no blood, no weapons being used, "
+    "no dead bodies, no identifiable real faces: people are anonymous, seen from behind, in silhouette, in shadow "
+    "or with faces hidden by light, hats or distance. Not photorealistic."
+)
+
+
+def scene_prompt(sb: dict, scene: dict, sentence: str) -> str:
+    case = sb.get("case") or {}
+    vp = (scene.get("visual_prompt") or "").replace("Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. ", "")
+    people = []
+    for f in (scene.get("staging") or {}).get("figures", []):
+        c = next((c for c in sb.get("cast", []) if c.get("cast_id") == f.get("cast_id")), {})
+        rep = c.get("representation", "generic_figure")
+        people.append("an anonymous silhouette" if rep == "silhouette" else (c.get("visual_description") or "an anonymous person"))
+    who = f" People in the scene: {', '.join(people)}." if people else " No people in the scene unless implied by the description."
+    return (f"{STYLE}\n\nCase: {case.get('title', '')} — {case.get('jurisdiction', '')}, {case.get('event_date', '')}.\n"
+            f"The narrator says: \"{sentence}\"\nScene to illustrate: {vp}{who}")
+
+
+def _call(model: str, key: str, prompt: str, ref_png: bytes | None) -> bytes:
+    parts = [{"text": prompt}]
+    if ref_png:
+        parts.append({"text": "Match exactly the illustration style, palette, line weight and lighting of this reference image "
+                              "(do not copy its content):"})
+        parts.append({"inlineData": {"mimeType": "image/png", "data": base64.b64encode(ref_png).decode()}})
+    body = {"contents": [{"role": "user", "parts": parts}],
+            "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "9:16"}}}
+    req = urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+        data=json.dumps(body).encode(), method="POST",
+        headers={"x-goog-api-key": key, "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=180) as resp:
+        data = json.load(resp)
+    for p in data["candidates"][0]["content"]["parts"]:
+        inline = p.get("inlineData") or p.get("inline_data")
+        if inline and inline.get("data"):
+            return base64.b64decode(inline["data"])
+    raise RuntimeError("respuesta sin imagen")
+
+
+CF_MODEL = "@cf/black-forest-labs/flux-2-klein-4b"
+
+
+def _small_ref(png: bytes) -> bytes:
+    """Cloudflare exige imágenes de referencia menores de 512×512: se reduce con ffmpeg."""
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        a, b = Path(d) / "a.png", Path(d) / "b.png"
+        a.write_bytes(png)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(a), "-vf", "scale=280:-2", str(b)], check=True, timeout=60)
+        return b.read_bytes()
+
+
+def _call_cf(account: str, token: str, prompt: str, ref_png: bytes | None) -> bytes:
+    """FLUX.2 [klein] 4B en Cloudflare Workers AI (cupo gratuito diario; en el plan Free nunca cobra)."""
+    import uuid
+    boundary = uuid.uuid4().hex
+    fields = [("prompt", prompt + (" Match the illustration style of input image 0 (style only, not its content)." if ref_png else "")),
+              ("width", "864"), ("height", "1536")]
+    body = b""
+    for k, v in fields:
+        body += f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode()
+    if ref_png:
+        body += (f"--{boundary}\r\nContent-Disposition: form-data; name=\"input_image_0\"; filename=\"ref.png\"\r\n"
+                 f"Content-Type: image/png\r\n\r\n").encode() + _small_ref(ref_png) + b"\r\n"
+    body += f"--{boundary}--\r\n".encode()
+    req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{CF_MODEL}",
+                                 data=body, method="POST",
+                                 headers={"Authorization": f"Bearer {token}", "Content-Type": f"multipart/form-data; boundary={boundary}"})
+    with urllib.request.urlopen(req, timeout=180) as resp:
+        raw = resp.read()
+        ctype = resp.headers.get("Content-Type", "")
+    if ctype.startswith("image/"):
+        return raw
+    data = json.loads(raw)
+    res = data.get("result", data)
+    img = res.get("image") if isinstance(res, dict) else None
+    if not img:
+        raise RuntimeError(f"respuesta sin imagen: {str(data)[:200]}")
+    return base64.b64decode(img)
+
+
+def generate(sb: dict, out_dir: Path, budget_usd: float, log=None, max_images: int = 14) -> tuple[dict, dict]:
+    """Devuelve ({scene_id: ruta_png}, info). Orden: Cloudflare (gratis) → Gemini (con presupuesto) → vectorial."""
+    info = {"enabled": False, "images": 0, "spent_usd": 0.0, "notes": []}
+    cf_acc, cf_tok = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip(), os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+    if cf_acc and cf_tok:
+        return _generate_cf(sb, out_dir, cf_acc, cf_tok, info, log, max_images)
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if budget_usd <= 0 or not key:
+        info["notes"].append("sin presupuesto de imágenes o sin clave → dibujo vectorial")
+        return {}, info
+    info["enabled"] = True
+    budget = Budget(budget_usd)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    segs = {g.get("scene_id"): g.get("text", "") for g in (sb.get("narration") or {}).get("segments", [])}
+    result, ref, model_ok = {}, None, None
+    targets = [s for s in sb.get("scenes", []) if s.get("shot_type", "reconstruction_3d") == "reconstruction_3d"][:max_images]
+    for sc in targets:
+        sid = sc["scene_id"]
+        try:
+            budget.reserve(COST_PER_IMAGE, f"imagen {sid}")
+        except BudgetExceeded as err:
+            info["notes"].append(str(err))
+            break
+        prompt = scene_prompt(sb, sc, segs.get(sid, ""))
+        png = None
+        for m in ([model_ok] if model_ok else MODELS):
+            try:
+                png = _call(m, key, prompt, ref)
+                model_ok = m
+                break
+            except urllib.error.HTTPError as err:
+                info["notes"].append(f"{sid}: {m} → HTTP {err.code}")
+                if err.code in (400, 401, 403):
+                    continue
+            except Exception as err:  # noqa: BLE001
+                info["notes"].append(f"{sid}: {m} → {type(err).__name__}")
+        if png is None:
+            budget.spent = round(budget.spent - COST_PER_IMAGE, 4)   # no se cobró nada
+            continue
+        path = out_dir / f"{sid}.png"
+        path.write_bytes(png)
+        result[sid] = path
+        if ref is None:
+            ref = png
+    info.update({"images": len(result), "spent_usd": round(len(result) * COST_PER_IMAGE, 2), "model": model_ok,
+                 "cost_per_image_assumed": COST_PER_IMAGE})
+    if log:
+        log.log("image_scenes", **{k: v for k, v in info.items() if k != "notes"})
+    return result, info
+
+
+def _generate_cf(sb, out_dir, acc, tok, info, log, max_images):
+    info.update({"enabled": True, "provider": "cloudflare", "model": CF_MODEL, "spent_usd": 0.0})
+    out_dir.mkdir(parents=True, exist_ok=True)
+    segs = {g.get("scene_id"): g.get("text", "") for g in (sb.get("narration") or {}).get("segments", [])}
+    result, ref = {}, None
+    targets = [s for s in sb.get("scenes", []) if s.get("shot_type", "reconstruction_3d") == "reconstruction_3d"][:max_images]
+    for sc in targets:
+        sid = sc["scene_id"]
+        png = None
+        for attempt in range(2):
+            try:
+                png = _call_cf(acc, tok, scene_prompt(sb, sc, segs.get(sid, "")), ref if attempt == 0 else None)
+                break
+            except urllib.error.HTTPError as err:
+                info["notes"].append(f"{sid}: Cloudflare HTTP {err.code}")
+                if err.code in (401, 403, 429):
+                    break
+            except Exception as err:  # noqa: BLE001
+                info["notes"].append(f"{sid}: Cloudflare {type(err).__name__}: {str(err)[:120]}")
+        if png is None:
+            continue
+        path = out_dir / f"{sid}.png"
+        path.write_bytes(png)
+        result[sid] = path
+        if ref is None:
+            ref = png
+    info["images"] = len(result)
+    if log:
+        log.log("image_scenes", provider="cloudflare", images=len(result))
+    return result, info

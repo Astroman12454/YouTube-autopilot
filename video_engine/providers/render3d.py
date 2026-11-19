@@ -31,6 +31,15 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
                       "mood": job.extra.get("mood", "dread"), "hook_text": scene.get("_hook_text")})
         return "Board2D", board
     st = scene.get("staging") or {}
+    img = scene.get("_image")
+    if img and Path(img).exists():
+        # ilustración IA: se copia a public/ (Remotion solo sirve archivos de ahí) y se anima con Still2D
+        dest = RENDER_DIR / "public" / "gen" / f"{job.scene_id}_{Path(img).stem}_{abs(hash(img)) % 10**8}.png"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(img, dest)
+        return "Still2D", {"duration_s": job.duration_s, "image": f"gen/{dest.name}", "camera": st.get("camera", "dolly_in"),
+                           "mood": job.extra.get("mood", "dread"), "hook": bool(scene.get("_hook")),
+                           "hook_text": scene.get("_hook_text"), "lower_third": scene.get("lower_third")}
     figures = []
     for f in st.get("figures", []):
         c = cast.get(f.get("cast_id"), {})

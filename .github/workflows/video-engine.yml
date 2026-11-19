@@ -145,6 +145,8 @@ jobs:
         timeout-minutes: 30
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           STORYBOARD: ${{ steps.pick.outputs.storyboard }}
           EP: ${{ steps.pick.outputs.episode_id }}
         run: |
@@ -168,6 +170,11 @@ jobs:
           PROVIDER: ${{ inputs.provider || 'render3d' }}
           MAX_BUDGET: ${{ inputs.max_budget || '0' }}
           VOICE_FALLBACK: ${{ github.event_name == 'push' || inputs.allow_voice_fallback }}
+          # gasto en ilustraciones IA: solo en ejecuciones manuales con confirm_paid=SI y hasta max_budget
+          IMAGE_BUDGET_USD: ${{ inputs.confirm_paid == 'SI' && inputs.max_budget || '0' }}
+          # ilustraciones gratis (Cloudflare Workers AI, plan Free: nunca cobra; si se agota el cupo diario, dibujo vectorial)
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           ARGS="$STORYBOARD --provider $PROVIDER --runs-dir runs"
           if [ "$PROVIDER" != "mock" ] && [ "$PROVIDER" != "render3d" ]; then ARGS="$ARGS --max-budget $MAX_BUDGET"; fi

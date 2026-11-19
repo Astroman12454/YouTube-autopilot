@@ -30,6 +30,14 @@ def main() -> None:
     if not a.no_director:
         sb, dnotes = direct(sb)
     sb, pnotes, warns = preflight(sb)
+    if (sb.get("style") or {}).get("render_style") == "ai_illustrated":
+        from .image_scenes import generate as gen_images
+        images, iinfo = gen_images(sb, out / "images", float(os.environ.get("IMAGE_BUDGET_USD", "0") or 0))
+        dnotes.append(f"ilustraciones: {iinfo.get('images')} ({iinfo.get('provider', 'gemini')}) {iinfo.get('notes', [])[:3]}")
+        for sc in sb["scenes"]:
+            if sc["scene_id"] in images:
+                sc["_image"] = str(images[sc["scene_id"]])
+        sb["style"]["render_style"] = "illustrated_2d"
     (out / "directed.json").write_text(json.dumps(sb, ensure_ascii=False, indent=2), encoding="utf-8")
     (out / "notes.json").write_text(json.dumps({"director": dnotes, "preflight": pnotes, "warnings": warns},
                                                ensure_ascii=False, indent=2), encoding="utf-8")

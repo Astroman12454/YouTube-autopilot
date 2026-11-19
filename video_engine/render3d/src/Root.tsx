@@ -3,6 +3,7 @@ import { Composition } from "remotion";
 import { Scene3D, defaultSceneProps, SceneProps } from "./Scene3D";
 import { Board2D, defaultBoardProps, Board2DProps } from "./Board2D";
 import { Scene2D } from "./Scene2D";
+import { Still2D, Still2DProps } from "./Still2D";
 
 const FPS = 30;
 
@@ -27,6 +28,16 @@ export const RemotionRoot: React.FC = () => (
       durationInFrames={8 * FPS}
       defaultProps={defaultSceneProps}
       calculateMetadata={({ props }: { props: SceneProps }) => ({ durationInFrames: Math.round((props.duration_s ?? 8) * FPS) })}
+    />
+    <Composition
+      id="Still2D"
+      component={Still2D}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      durationInFrames={8 * FPS}
+      defaultProps={{ duration_s: 8, image: "gen/placeholder.png", camera: "dolly_in", mood: "dread" } as Still2DProps}
+      calculateMetadata={({ props }: { props: Still2DProps }) => ({ durationInFrames: Math.round((props.duration_s ?? 8) * FPS) })}
     />
     <Composition
       id="Board2D"
