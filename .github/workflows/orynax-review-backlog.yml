@@ -1,0 +1,43 @@
+name: ORYNAX - Review Ten Backlog MP4s (No Publication)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/orynax-review-backlog.yml'
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Get original renders
+        run: git fetch --depth=1 origin renders
+      - name: Extract samples, subtitles, SHA and independent manifest QA
+        run: python3 publisher/review_backlog.py
+      - name: Save reference grids in private renders branch
+        run: |
+          git config user.name orynax-review-bot
+          git config user.email actions@users.noreply.github.com
+          git fetch --depth=1 origin renders
+          git checkout -B renders origin/renders
+          cp /tmp/orynax-pending-qa/review_index.json review_out/backlog_review_index.json
+          for EP in 2026-11-19-al-capone-1931-01-en 2026-11-19-baby-face-nelson-1934-01-en 2026-11-19-john-dillinger-1934-01-en 2026-11-19-duquesne-spy-ring-1941-01-en 2026-11-19-enron-2001-01-en 2026-11-18-gardner-museum-1990-01-en 2026-11-19-alcatraz-escape-1962-03-en 2026-11-18-chicago-tylenol-1982-01-en 2026-11-18-jarabo-drycleaner-04-en 2026-11-18-lindbergh-ransom-1932-02-en; do
+            mkdir -p "review_out/$EP"
+            cp "/tmp/orynax-pending-qa/$EP.b64" "review_out/$EP/contact_sheet.b64"
+            cp "/tmp/orynax-pending-qa/$EP.srt" "review_out/$EP/transcript.srt"
+          done
+          git add review_out
+          git commit -m 'qa: backlog 10 MP4 visual contact sheets and transcripts [skip ci]' || true
+          git push origin renders
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orynax-backlog-10-visual-review
+          path: |
+            /tmp/orynax-pending-qa/*.jpg
+            /tmp/orynax-pending-qa/review_index.json
+          retention-days: 14
