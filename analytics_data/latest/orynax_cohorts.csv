@@ -1,1 +1,16 @@
 ﻿platform,dimension,value,videos,median_views,median_like_rate_pct,median_comment_rate_pct,evidence
+youtube,topics,historical_heist,1,0.0,,,insufficient
+youtube,topics,unsolved_mystery,1,0.0,,,insufficient
+youtube,topics,court_case,1,0.0,,,insufficient
+tiktok,topics,historical_heist,1,0.0,,,insufficient
+tiktok,topics,unsolved_mystery,1,0.0,,,insufficient
+tiktok,topics,court_case,1,0.0,,,insufficient
+youtube,hashtags,#truecrime,2,0.0,,,insufficient
+youtube,hashtags,#shorts,2,0.0,,,insufficient
+youtube,hashtags,#dbcooper,1,0.0,,,insufficient
+youtube,hashtags,#berniemadoff,1,0.0,,,insufficient
+tiktok,hashtags,#truecrimetok,2,0.0,,,insufficient
+tiktok,hashtags,#orynax,2,0.0,,,insufficient
+tiktok,hashtags,#dbcooper,1,0.0,,,insufficient
+tiktok,hashtags,#unsolvedmystery,1,0.0,,,insufficient
+tiktok,hashtags,#berniemadoff,1,0.0,,,insufficient
