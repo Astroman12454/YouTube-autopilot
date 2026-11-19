@@ -1,0 +1,181 @@
+{
+  "case_id": "sinatra-kidnapping-1963",
+  "language": "en",
+  "title": "The Night Frank Sinatra's Son Was Kidnapped",
+  "case": {
+    "jurisdiction": "Lake Tahoe, Nevada, United States",
+    "event_date": "1963-12-08",
+    "judicial_status": "convicted_final",
+    "judicial_status_source_ids": [
+      "fbi_case"
+    ],
+    "judicial_status_checked_at": "2026-11-19"
+  },
+  "sources": [
+    {
+      "source_id": "fbi_case",
+      "title": "FBI case history — sinatra-kidnapping-1963",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/frank-sinatra-jr-kidnapping",
+      "publisher": "Federal Bureau of Investigation",
+      "type": "primary",
+      "independence_group": "fbi-case"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "Frank Sinatra's son was kidnapped from a Lake Tahoe lodge.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "high"
+    },
+    {
+      "claim_id": "c02",
+      "text": "On December eighth, nineteen sixty-three, the young singer disappeared.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c03",
+      "text": "Two men had entered his room and taken him away.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c04",
+      "text": "The kidnappers demanded two hundred forty thousand dollars in ransom.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c05",
+      "text": "His father coordinated with the FBI as ransom arrangements progressed.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c06",
+      "text": "Agents recorded the bills' serial numbers to help trace the money.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c07",
+      "text": "The ransom was delivered during an exchange near Los Angeles.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c08",
+      "text": "Frank Sinatra Junior was released alive after being held captive.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c09",
+      "text": "Investigators located the kidnappers, who were later convicted.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c10",
+      "text": "The FBI rejected later defense claims that the abduction was staged.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "high"
+    }
+  ],
+  "cast": [],
+  "sentences": [
+    {
+      "text": "Frank Sinatra's son was kidnapped from a Lake Tahoe lodge.",
+      "claim_ids": [
+        "c01"
+      ],
+      "visual_hint": "1963 Lake Tahoe mountain lodge exterior, snowy evening"
+    },
+    {
+      "text": "On December eighth, nineteen sixty-three, the young singer disappeared.",
+      "claim_ids": [
+        "c02"
+      ],
+      "visual_hint": "1963 hotel hallway, open door and empty overnight bag"
+    },
+    {
+      "text": "Two men had entered his room and taken him away.",
+      "claim_ids": [
+        "c03"
+      ],
+      "visual_hint": "Vintage motel corridor, two distant anonymous adult silhouettes"
+    },
+    {
+      "text": "The kidnappers demanded two hundred forty thousand dollars in ransom.",
+      "claim_ids": [
+        "c04"
+      ],
+      "visual_hint": "1963 office with ransom amount on generic evidence card"
+    },
+    {
+      "text": "His father coordinated with the FBI as ransom arrangements progressed.",
+      "claim_ids": [
+        "c05"
+      ],
+      "visual_hint": "1963 desk with telephone, banknotes and case folders"
+    },
+    {
+      "text": "Agents recorded the bills' serial numbers to help trace the money.",
+      "claim_ids": [
+        "c06"
+      ],
+      "visual_hint": "1963 evidence desk, stacks of cash and handwritten number lists"
+    },
+    {
+      "text": "The ransom was delivered during an exchange near Los Angeles.",
+      "claim_ids": [
+        "c07"
+      ],
+      "visual_hint": "1963 Los Angeles street with parked vehicles and two buses"
+    },
+    {
+      "text": "Frank Sinatra Junior was released alive after being held captive.",
+      "claim_ids": [
+        "c08"
+      ],
+      "visual_hint": "1963 roadside at dawn, empty vehicle and safe return illustration"
+    },
+    {
+      "text": "Investigators located the kidnappers, who were later convicted.",
+      "claim_ids": [
+        "c09"
+      ],
+      "visual_hint": "1960s courthouse exterior, evidence folder and legal verdict"
+    },
+    {
+      "text": "The FBI rejected later defense claims that the abduction was staged.",
+      "claim_ids": [
+        "c10"
+      ],
+      "visual_hint": "Court records with bold REJECTED CLAIM graphic, original illustrative design"
+    }
+  ],
+  "tone": "pursuit",
+  "notes_for_claude": "Source-anchored English draft. Please check each claim against the listed FBI article before rendering/approval. Majority reconstructed visual locations with at most 3-4 information panels. Avoid identifiable faces; all visuals are illustrative. No burned subtitles and no visible Illustration label. Create separate subtitles and cover. No social publishing without approval."
+}

@@ -1,0 +1,181 @@
+{
+  "case_id": "melissa-virus-1999",
+  "language": "en",
+  "title": "The Email Virus That Paralyzed Company Servers",
+  "case": {
+    "jurisdiction": "New Jersey, United States",
+    "event_date": "1999-03-26",
+    "judicial_status": "convicted_final",
+    "judicial_status_source_ids": [
+      "fbi_case"
+    ],
+    "judicial_status_checked_at": "2026-11-19"
+  },
+  "sources": [
+    {
+      "source_id": "fbi_case",
+      "title": "FBI case history — melissa-virus-1999",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/melissa-virus",
+      "publisher": "Federal Bureau of Investigation",
+      "type": "primary",
+      "independence_group": "fbi-case"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "In 1999, one infected document spread through offices worldwide.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "high"
+    },
+    {
+      "claim_id": "c02",
+      "text": "The Melissa virus arrived inside an apparently ordinary Microsoft Word file.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c03",
+      "text": "When opened, the malicious code used email software to reach contacts.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c04",
+      "text": "Each new infection helped the virus spread to more computers.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c05",
+      "text": "Email servers at hundreds of organizations became overloaded.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c06",
+      "text": "Some systems had to shut down while technicians worked to contain it.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c07",
+      "text": "The FBI joined investigators searching for the program's creator.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c08",
+      "text": "An online service provider helped authorities trace important digital clues.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c09",
+      "text": "Investigators identified programmer David Lee Smith as the virus's author.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c10",
+      "text": "The outbreak became an early lesson in the dangers of malicious email attachments.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "high"
+    }
+  ],
+  "cast": [],
+  "sentences": [
+    {
+      "text": "In 1999, one infected document spread through offices worldwide.",
+      "claim_ids": [
+        "c01"
+      ],
+      "visual_hint": "Late-1990s corporate desktop computer, beige CRT monitor"
+    },
+    {
+      "text": "The Melissa virus arrived inside an apparently ordinary Microsoft Word file.",
+      "claim_ids": [
+        "c02"
+      ],
+      "visual_hint": "1999 word processor screen with generic document icon, no branded logo"
+    },
+    {
+      "text": "When opened, the malicious code used email software to reach contacts.",
+      "claim_ids": [
+        "c03"
+      ],
+      "visual_hint": "Retro email client diagram with contact list and outgoing arrows"
+    },
+    {
+      "text": "Each new infection helped the virus spread to more computers.",
+      "claim_ids": [
+        "c04"
+      ],
+      "visual_hint": "1999 network diagram with linked desktop terminals"
+    },
+    {
+      "text": "Email servers at hundreds of organizations became overloaded.",
+      "claim_ids": [
+        "c05"
+      ],
+      "visual_hint": "Corporate server room, 1999 era racks and overloaded queue meter"
+    },
+    {
+      "text": "Some systems had to shut down while technicians worked to contain it.",
+      "claim_ids": [
+        "c06"
+      ],
+      "visual_hint": "1999 IT technician silhouette unplugging network cable"
+    },
+    {
+      "text": "The FBI joined investigators searching for the program's creator.",
+      "claim_ids": [
+        "c07"
+      ],
+      "visual_hint": "New Jersey computer crime office, floppy disk and case file"
+    },
+    {
+      "text": "An online service provider helped authorities trace important digital clues.",
+      "claim_ids": [
+        "c08"
+      ],
+      "visual_hint": "1999 modem and computer screen with abstract activity log"
+    },
+    {
+      "text": "Investigators identified programmer David Lee Smith as the virus's author.",
+      "claim_ids": [
+        "c09"
+      ],
+      "visual_hint": "Investigative folder showing typed name and anonymous computer silhouette"
+    },
+    {
+      "text": "The outbreak became an early lesson in the dangers of malicious email attachments.",
+      "claim_ids": [
+        "c10"
+      ],
+      "visual_hint": "Split-screen vintage email and modern cybersecurity awareness poster"
+    }
+  ],
+  "tone": "dark_trap",
+  "notes_for_claude": "Source-anchored English draft. Please check each claim against the listed FBI article before rendering/approval. Majority reconstructed visual locations with at most 3-4 information panels. Avoid identifiable faces; all visuals are illustrative. No burned subtitles and no visible Illustration label. Create separate subtitles and cover. No social publishing without approval."
+}

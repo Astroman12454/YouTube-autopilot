@@ -1,0 +1,181 @@
+{
+  "case_id": "duquesne-spy-ring-1941",
+  "language": "en",
+  "title": "The Double Agent Who Exposed 33 Spies",
+  "case": {
+    "jurisdiction": "New York, New York, United States",
+    "event_date": "1941-06-28",
+    "judicial_status": "convicted_final",
+    "judicial_status_source_ids": [
+      "fbi_case"
+    ],
+    "judicial_status_checked_at": "2026-11-19"
+  },
+  "sources": [
+    {
+      "source_id": "fbi_case",
+      "title": "FBI case history — duquesne-spy-ring-1941",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/duquesne-spy-ring",
+      "publisher": "Federal Bureau of Investigation",
+      "type": "primary",
+      "independence_group": "fbi-case"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "A double agent helped uncover thirty-three Nazi spies in America.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "high"
+    },
+    {
+      "claim_id": "c02",
+      "text": "Before the United States entered World War Two, the network gathered intelligence.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c03",
+      "text": "German-born William Sebold cooperated with the FBI to penetrate the operation.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c04",
+      "text": "Investigators installed cameras behind the walls of his Manhattan office.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c05",
+      "text": "Suspected operatives visited Sebold, unaware that agents were recording their meetings.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c06",
+      "text": "The recordings helped document contacts and information passed through the network.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c07",
+      "text": "Frederick Duquesne was among the leaders investigated by the bureau.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c08",
+      "text": "In June 1941, federal agents arrested thirty-three suspected ring members.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c09",
+      "text": "All thirty-three eventually pleaded guilty or were convicted by December.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c10",
+      "text": "This counterintelligence operation exposed an extensive network before America's wartime entry.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "high"
+    }
+  ],
+  "cast": [],
+  "sentences": [
+    {
+      "text": "A double agent helped uncover thirty-three Nazi spies in America.",
+      "claim_ids": [
+        "c01"
+      ],
+      "visual_hint": "1941 New York skyline, shadowed office windows and dossier"
+    },
+    {
+      "text": "Before the United States entered World War Two, the network gathered intelligence.",
+      "claim_ids": [
+        "c02"
+      ],
+      "visual_hint": "1940 city street, typed reports and sealed envelopes"
+    },
+    {
+      "text": "German-born William Sebold cooperated with the FBI to penetrate the operation.",
+      "claim_ids": [
+        "c03"
+      ],
+      "visual_hint": "1940 New York office, generic male silhouette and telephone"
+    },
+    {
+      "text": "Investigators installed cameras behind the walls of his Manhattan office.",
+      "claim_ids": [
+        "c04"
+      ],
+      "visual_hint": "Manhattan office 1940, hidden film camera and paneled wall"
+    },
+    {
+      "text": "Suspected operatives visited Sebold, unaware that agents were recording their meetings.",
+      "claim_ids": [
+        "c05"
+      ],
+      "visual_hint": "Secretly monitored meeting room, two anonymous silhouettes and movie camera"
+    },
+    {
+      "text": "The recordings helped document contacts and information passed through the network.",
+      "claim_ids": [
+        "c06"
+      ],
+      "visual_hint": "1940 film reel, evidence index cards and documents"
+    },
+    {
+      "text": "Frederick Duquesne was among the leaders investigated by the bureau.",
+      "claim_ids": [
+        "c07"
+      ],
+      "visual_hint": "Desk with case file labeled Duquesne and period New York map"
+    },
+    {
+      "text": "In June 1941, federal agents arrested thirty-three suspected ring members.",
+      "claim_ids": [
+        "c08"
+      ],
+      "visual_hint": "1941 calendar and New York federal building with silhouettes"
+    },
+    {
+      "text": "All thirty-three eventually pleaded guilty or were convicted by December.",
+      "claim_ids": [
+        "c09"
+      ],
+      "visual_hint": "1941 courthouse interior, legal docket and case files"
+    },
+    {
+      "text": "This counterintelligence operation exposed an extensive network before America's wartime entry.",
+      "claim_ids": [
+        "c10"
+      ],
+      "visual_hint": "Period American map, 33 documentary pins and evidence reels"
+    }
+  ],
+  "tone": "conspiracy",
+  "notes_for_claude": "Source-anchored English draft. Please check each claim against the listed FBI article before rendering/approval. Majority reconstructed visual locations with at most 3-4 information panels. Avoid identifiable faces; all visuals are illustrative. No burned subtitles and no visible Illustration label. Create separate subtitles and cover. No social publishing without approval."
+}

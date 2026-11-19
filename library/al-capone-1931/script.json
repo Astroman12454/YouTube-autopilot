@@ -1,0 +1,181 @@
+{
+  "case_id": "al-capone-1931",
+  "language": "en",
+  "title": "Tax Records Brought Down Al Capone",
+  "case": {
+    "jurisdiction": "Chicago, Illinois, United States",
+    "event_date": "1931-10-18",
+    "judicial_status": "convicted_final",
+    "judicial_status_source_ids": [
+      "fbi_case"
+    ],
+    "judicial_status_checked_at": "2026-11-19"
+  },
+  "sources": [
+    {
+      "source_id": "fbi_case",
+      "title": "FBI case history — al-capone-1931",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/al-capone",
+      "publisher": "Federal Bureau of Investigation",
+      "type": "primary",
+      "independence_group": "fbi-case"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "Chicago gangster Al Capone seemed untouchable, until investigators followed his money.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "high"
+    },
+    {
+      "claim_id": "c02",
+      "text": "During Prohibition, his criminal reputation spread far beyond the city's streets.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c03",
+      "text": "Federal investigators struggled to build a case that would stand in court.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c04",
+      "text": "Yet Capone had received income that he had not properly reported.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c05",
+      "text": "Prosecutors pursued federal income tax evasion charges against the notorious gangster.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c06",
+      "text": "His October 1931 trial drew intense public and press attention.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c07",
+      "text": "A jury found Capone guilty of federal income tax evasion.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c08",
+      "text": "Later that October, the court sentenced him to eleven years in prison.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c09",
+      "text": "The prosecution showed that financial evidence could expose organized crime.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "medium"
+    },
+    {
+      "claim_id": "c10",
+      "text": "A feared gang leader fell through taxes, not a glamorous gunfight.",
+      "source_ids": [
+        "fbi_case"
+      ],
+      "impact": "high"
+    }
+  ],
+  "cast": [],
+  "sentences": [
+    {
+      "text": "Chicago gangster Al Capone seemed untouchable, until investigators followed his money.",
+      "claim_ids": [
+        "c01"
+      ],
+      "visual_hint": "Chicago 1931 city street with 1920s-era cars and period brick buildings"
+    },
+    {
+      "text": "During Prohibition, his criminal reputation spread far beyond the city's streets.",
+      "claim_ids": [
+        "c02"
+      ],
+      "visual_hint": "Prohibition-era Chicago interior, empty bar glasses, newspaper clippings"
+    },
+    {
+      "text": "Federal investigators struggled to build a case that would stand in court.",
+      "claim_ids": [
+        "c03"
+      ],
+      "visual_hint": "1930 federal office, case folders, desk telephone and typed reports"
+    },
+    {
+      "text": "Yet Capone had received income that he had not properly reported.",
+      "claim_ids": [
+        "c04"
+      ],
+      "visual_hint": "Tax ledger and blank income declaration, symbolic accounting illustration"
+    },
+    {
+      "text": "Prosecutors pursued federal income tax evasion charges against the notorious gangster.",
+      "claim_ids": [
+        "c05"
+      ],
+      "visual_hint": "1931 courthouse exterior, legal documents, period columns"
+    },
+    {
+      "text": "His October 1931 trial drew intense public and press attention.",
+      "claim_ids": [
+        "c06"
+      ],
+      "visual_hint": "Chicago courtroom gallery in 1931, generic silhouettes and newspaper"
+    },
+    {
+      "text": "A jury found Capone guilty of federal income tax evasion.",
+      "claim_ids": [
+        "c07"
+      ],
+      "visual_hint": "Period courtroom, verdict paper and judge's bench, no real faces"
+    },
+    {
+      "text": "Later that October, the court sentenced him to eleven years in prison.",
+      "claim_ids": [
+        "c08"
+      ],
+      "visual_hint": "October 1931 calendar, courthouse steps, typed sentence"
+    },
+    {
+      "text": "The prosecution showed that financial evidence could expose organized crime.",
+      "claim_ids": [
+        "c09"
+      ],
+      "visual_hint": "Accountant desk with investigation ledger and string linking entries"
+    },
+    {
+      "text": "A feared gang leader fell through taxes, not a glamorous gunfight.",
+      "claim_ids": [
+        "c10"
+      ],
+      "visual_hint": "Noir end shot, empty Chicago street, scattered tax files"
+    }
+  ],
+  "tone": "noir",
+  "notes_for_claude": "Source-anchored English draft. Please check each claim against the listed FBI article before rendering/approval. Majority reconstructed visual locations with at most 3-4 information panels. Avoid identifiable faces; all visuals are illustrative. No burned subtitles and no visible Illustration label. Create separate subtitles and cover. No social publishing without approval."
+}
