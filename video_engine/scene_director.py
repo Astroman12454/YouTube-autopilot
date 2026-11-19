@@ -20,12 +20,14 @@ import urllib.request
 FLOOR_TYPES = ["table", "desk", "counter", "chair", "armchair", "sofa", "bed", "bookshelf", "cabinet", "floor_lamp", "plant",
                "tv_crt", "boxes", "crate", "barrel", "safe", "trash_can", "bench", "streetlamp", "tree", "pine", "bush",
                "fence", "car_sedan", "car_police", "van", "mailbox", "phone_booth", "hydrant", "door", "rock", "tent",
-               "boat", "raft", "rug", "coat_rack", "stretcher", "podium"]
+               "boat", "raft", "rug", "coat_rack", "stretcher", "podium", "dummy_bed", "raincoat_raft", "ladder", "shredder",
+               "file_boxes", "camera_tripod", "marquee", "vault_door"]
 TOP_TYPES = ["phone", "typewriter", "desk_lamp", "papers", "cash", "bottle", "computer_crt", "cash_register", "radio",
-             "ashtray", "briefcase"]
+             "ashtray", "briefcase", "spoon_tools", "dummy_head", "ledger", "headphones", "magnifier", "ransom_note"]
 WALL_TYPES = ["window", "blinds", "frame", "empty_frame", "clock", "wall_shelf", "sign", "poster", "monitors", "mirror",
-              "bars", "map_pinned"]
-FRONT_OK = {"chair", "armchair", "plant", "rock", "bush", "trash_can", "crate", "boxes", "barrel", "hydrant", "table", "rug"}
+              "bars", "map_pinned", "vent_grille", "ticker_board", "two_way_mirror", "wanted_poster"]
+FRONT_OK = {"chair", "armchair", "plant", "rock", "bush", "trash_can", "crate", "boxes", "barrel", "hydrant", "table", "rug",
+            "raincoat_raft", "file_boxes", "shredder"}
 WALL_STYLES = ["plain", "paneled", "brick", "stone", "wallpaper", "tiles", "concrete"]
 FLOOR_STYLES = ["wood", "tile", "carpet", "concrete", "street", "grass", "sand", "snow", "dirt"]
 BACKDROPS = ["city", "suburb", "forest", "hills", "water", "desert", "none"]
@@ -326,7 +328,7 @@ def build_prompt(sb: dict) -> str:
         segs.setdefault(g.get("scene_id"), []).append(g.get("text", ""))
     scenes = []
     for s in sb.get("scenes", []):
-        if s.get("shot_type", "reconstruction_3d") != "reconstruction_3d":
+        if s.get("shot_type", "reconstruction_3d") != "reconstruction_3d" or (s.get("staging") or {}).get("spec_locked"):
             continue
         scenes.append({"scene_id": s["scene_id"], "narration": " ".join(segs.get(s["scene_id"], [])),
                        "visual_prompt": s.get("visual_prompt", "")[:400],
@@ -371,7 +373,10 @@ def direct(sb: dict, log=None, models: list[str] | None = None) -> tuple[dict, l
     from .config import secret
     notes: list[str] = []
     sb = copy.deepcopy(sb)
-    targets = [s for s in sb.get("scenes", []) if s.get("shot_type", "reconstruction_3d") == "reconstruction_3d"]
+    # escenas con decorado fijado a mano (staging.spec_locked): el guion ya define los objetos clave del caso
+    # (p. ej. la balsa de impermeables de Alcatraz) y el director no debe sustituirlos por piezas genéricas
+    targets = [s for s in sb.get("scenes", []) if s.get("shot_type", "reconstruction_3d") == "reconstruction_3d"
+               and not (s.get("staging") or {}).get("spec_locked")]
     if not targets:
         return sb, notes
     key = secret("GEMINI_API_KEY", required=False)

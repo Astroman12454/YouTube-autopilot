@@ -212,13 +212,15 @@
     }
   ],
   "style": {
-    "look": "2D vector illustration, ink outlines, muted palette, paper grain, dramatic light",
+    "look": "ORYNAX 2D illustrated investigative documentary, flat ink, hand-inked paper grain",
     "render_style": "illustrated_2d",
     "violence_level": "implied",
-    "global_negative": "gore, weapons in use, realistic faces, logos, text"
+    "global_negative": "gore, weapons in use, realistic faces, logos, text",
+    "music": "dread",
+    "hook_text": "A *stained suit* gave a killer away"
   },
   "narration": {
-    "full_text": "Madrid, July 1958. A well-dressed man drops off a grey suit at a dry cleaner's. When the owners inspect it, they find bloodstains. They decide to call the police. Between July 19th and 21st, four people had been murdered in the city. One of them was pregnant. Behind it all: a pawned item he couldn't afford to recover. The man with the suit was José María Jarabo, thirty-five years old. He was arrested. Sentenced to death, he was executed on July 4th, 1959. A suit gave him away.",
+    "full_text": "Madrid, July 1958: a man drops off a grey suit at a dry cleaner's. A well-dressed man drops off a grey suit at a dry cleaner's. When the owners inspect it, they find bloodstains. They decide to call the police. Between July 19th and 21st, four people had been murdered in the city. One of them was pregnant. Behind it all: a pawned item he couldn't afford to recover. The man with the suit was José María Jarabo, thirty-five years old. He was arrested. Sentenced to death, he was executed on July 4th, 1959. A suit gave him away.",
     "voice": {
       "style_prompt": "Calm, serious true-crime documentary narrator in American English: low, warm voice, measured pace, short pause after each key fact, slight emphasis on the final sentence, no sensationalism.",
       "voice_name": null
@@ -226,7 +228,7 @@
     "segments": [
       {
         "scene_id": "s01",
-        "text": "Madrid, July 1958.",
+        "text": "Madrid, July 1958: a man drops off a grey suit at a dry cleaner's.",
         "claim_ids": [
           "c_dates_victims"
         ]
@@ -492,7 +494,7 @@
           },
           {
             "type": "document",
-            "text": "Madrid"
+            "text": "Madrid, July 1958"
           },
           {
             "type": "stamp",
@@ -786,7 +788,10 @@
   "provenance": {
     "created_by": "claude",
     "created_at": "2026-11-18T17:45:00Z",
-    "script_model": "claude-opus-5-5"
+    "script_model": "claude-opus-5-5",
+    "revised_by": "claude",
+    "revised_at": "2026-11-20",
+    "revision": "v2 retention + visual QA fixes (Issue #1, audit 2026-11-19)"
   },
   "timing": "audio_led"
 }

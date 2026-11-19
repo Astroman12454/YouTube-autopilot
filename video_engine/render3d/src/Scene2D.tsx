@@ -207,11 +207,11 @@ const Shop: React.FC<{ t: number }> = ({ t }) => (
     <rect width={W} height={GROUND} fill="url(#shopWall)" />
     <rect y={GROUND - 260} width={W} height={260} fill="#6e5a43" stroke={INK} strokeWidth={4} />
     {Array.from({ length: 9 }).map((_, i) => <line key={i} x1={i * 135} y1={GROUND - 260} x2={i * 135} y2={GROUND} stroke="rgba(0,0,0,.25)" strokeWidth={4} />)}
-    {/* escaparate con rótulo invertido */}
+    {/* escaparate con rótulo legible (nunca texto en espejo: el espectador lo leería al revés) */}
     <rect x={60} y={420} width={420} height={560} fill="#e9f0f2" stroke={INK} strokeWidth={10} />
     <rect x={60} y={420} width={420} height={560} fill="rgba(170,200,215,.35)" />
     <line x1={270} y1={420} x2={270} y2={980} stroke={INK} strokeWidth={8} />
-    <text x={270} y={520} textAnchor="middle" fontFamily="DejaVu Sans" fontWeight={700} fontSize={46} fill="rgba(120,40,30,.55)" transform="scale(-1 1) translate(-540 0)">TINTORERÍA</text>
+    <text x={270} y={520} textAnchor="middle" fontFamily="DejaVu Sans" fontWeight={700} fontSize={46} fill="rgba(120,40,30,.75)">TINTORERÍA</text>
     <polygon points="480,430 480,980 980,1700 760,1900 60,1900" fill="url(#beam)" opacity={0.75 + Math.sin(t * 0.8) * 0.05} />
     {/* barra con trajes */}
     <line x1={560} y1={560} x2={1060} y2={560} stroke="#2b2622" strokeWidth={10} />

@@ -140,14 +140,15 @@
     }
   ],
   "style": {
-    "look": "2D illustrated investigative documentary, hand-inked paper grain",
+    "look": "ORYNAX 2D illustrated investigative documentary, flat ink, hand-inked paper grain",
     "render_style": "illustrated_2d",
     "music": "tension_v2",
     "violence_level": "none",
-    "global_negative": "photorealism, gore, recognizable faces, logos, watermarks, fake evidence"
+    "global_negative": "photorealism, gore, recognizable faces, logos, watermarks, fake evidence",
+    "hook_text": "A *ladder* was left at the window"
   },
   "narration": {
-    "full_text": "A ransom note waited by a nursery window in New Jersey. The year was 1932, and Charles Lindbergh's young son was missing. The child had been taken from the family's home at night. Investigators found parts of a ladder near the nursery window. The ransom note demanded fifty thousand dollars for his return. Much of the investigation focused on tracing ransom payments. In 1934, a gas-station transaction produced a major lead. That lead helped investigators identify and arrest Bruno Hauptmann. A jury convicted Hauptmann of first-degree murder in 1935. His appeals failed, and the sentence was carried out in 1936.",
+    "full_text": "A ladder, a ransom note, and an empty nursery. This was the Lindbergh kidnapping. The year was 1932, and Charles Lindbergh's young son was missing. The child had been taken from the family's home at night. Investigators found parts of a ladder near the nursery window. The ransom note demanded fifty thousand dollars for his return. Much of the investigation focused on tracing ransom payments. In 1934, a gas-station transaction produced a major lead. That lead helped investigators identify and arrest Bruno Hauptmann. A jury convicted Hauptmann of first-degree murder in 1935. His appeals failed, and the sentence was carried out in 1936.",
     "voice": {
       "style_prompt": "American English true-crime documentary. Calm, measured, empathetic, natural pauses, never sensational, do not read stage directions.",
       "voice_name": "Charon"
@@ -155,7 +156,7 @@
     "segments": [
       {
         "scene_id": "s01",
-        "text": "A ransom note waited by a nursery window in New Jersey.",
+        "text": "A ladder, a ransom note, and an empty nursery. This was the Lindbergh kidnapping.",
         "claim_ids": [
           "c_note"
         ]
@@ -255,7 +256,9 @@
         "camera": "dolly_in",
         "lighting": "moonlight",
         "figures": [],
-        "props": []
+        "props": [
+          "ladder"
+        ]
       }
     },
     {
@@ -417,15 +420,15 @@
         "items": [
           {
             "type": "note",
-            "text": "Ransom paid"
+            "text": "Ransom paid in gold certificates"
           },
           {
             "type": "document",
-            "text": "Traceable banknotes"
+            "text": "Serial numbers tracked"
           },
           {
             "type": "photo_placeholder",
-            "text": "1934 gas station lead"
+            "text": "Ransom money"
           }
         ],
         "links": [
@@ -568,9 +571,9 @@
         "reconstruction_type": "illustrative"
       },
       "label": "Illustration",
-      "lower_third": null,
+      "lower_third": "CASE CLOSED 1936",
       "board": {
-        "text": "1936 / CASE CLOSED"
+        "text": "A gas station bill led to an arrest"
       }
     }
   ],
@@ -612,7 +615,10 @@
     "created_by": "chatgpt",
     "created_at": "2026-11-18",
     "script_model": "GPT-6",
-    "editorial_review": "sources cataloged, pre-render check required"
+    "editorial_review": "sources cataloged, pre-render check required",
+    "revised_by": "claude",
+    "revised_at": "2026-11-20",
+    "revision": "v2 retention + visual QA fixes (Issue #1, audit 2026-11-19)"
   },
   "timing": "audio_led"
 }

@@ -71,8 +71,15 @@ def episode_meta(episode,editorials):
     topics=classify(title+" "+doc.get("verified_summary",""),doc.get("topic_tags"))
     return {"case_name":title,"topics":topics}
 
-def analyze(snapshots,editorials=None,asof=None):
+def watch_ratio(metrics,duration):
+    """Retención aproximada: segundos medios vistos / duración del vídeo. None si falta cualquiera de los dos."""
+    avg=number(metrics.get("averageTimeWatched"))
+    if avg is None or not duration:return None
+    return round(avg/duration,3)
+
+def analyze(snapshots,editorials=None,asof=None,durations=None):
     editorials=editorials or {}
+    durations=durations or {}
     asof=asof or datetime.now(timezone.utc).isoformat()
     # Each snapshot: post_id, episode_id, platform, observed_at, status,
     # sent_at, text, metrics {views:..}, metrics_updated_at, source.
@@ -139,6 +146,8 @@ def analyze(snapshots,editorials=None,asof=None):
             "hashtags":current["hashtags"],"rates":rates_now,
             "view_growth_since_first_snapshot":growth,"view_milestones":milestones,
             "age_hours":round(age_hours,1) if age_hours is not None else None,
+            "video_duration_s":durations.get(episode),
+            "avg_watch_ratio":watch_ratio(metrics,durations.get(episode)),
             "sample_count":len(values)
         })
     latest.sort(key=lambda r:(r["platform"],r["episode_id"]))
@@ -287,6 +296,7 @@ def main():
     ap.add_argument("--output",required=True)
     ap.add_argument("--html",required=True)
     ap.add_argument("--csv-dir",required=False)
+    ap.add_argument("--manifests",required=False,help="carpeta renders_out/ con <episode>/manifest.json (duración del vídeo)")
     args=ap.parse_args()
     records=[]
     for file in sorted(Path(args.snapshots).glob("*.json")):
@@ -296,7 +306,15 @@ def main():
     for p in Path(args.editorials).glob("*.json"):
         item=json.loads(p.read_text(encoding="utf-8"))
         if item.get("episode_id"):ed[item["episode_id"]]=item
-    result=analyze(records,ed)
+    durations={}
+    if args.manifests:
+        for m in Path(args.manifests).glob("*/manifest.json"):
+            try:
+                man=json.loads(m.read_text(encoding="utf-8"))
+                durations[man["episode_id"]]=float((man.get("video") or {}).get("duration_s"))
+            except (ValueError,KeyError,TypeError):
+                continue
+    result=analyze(records,ed,durations=durations)
     Path(args.output).write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     Path(args.html).write_text(render_html(result),encoding="utf-8")
     if args.csv_dir:
@@ -305,14 +323,16 @@ def main():
             w=csv.writer(stream)
             w.writerow(["episode_id","platform","post_id","status","date_published","topics","hashtags",
                         "views","likes","comments","shares","saves","reach","impressions",
-                        "like_rate_pct","comment_rate_pct","view_growth","metrics_updated_at","external_url"])
+                        "like_rate_pct","comment_rate_pct","view_growth","metrics_updated_at","external_url",
+                        "video_duration_s","avg_watch_s","avg_watch_ratio"])
             for p in result["posts"]:
                 m=p["metrics"];v=p["rates"]
                 w.writerow([p["episode_id"],p["platform"],p["post_id"],p["status"],p["sent_at"],
                             ";".join(p["topics"]),";".join(p["hashtags"]),
                             *[m.get(k) for k in ("views","reactions","comments","shares","saves","reach","impressions")],
                             v["like_per_view"],v["comment_per_view"],p["view_growth_since_first_snapshot"],
-                            p["metrics_updated_at"],p["external_link"]])
+                            p["metrics_updated_at"],p["external_link"],
+                            p.get("video_duration_s"),m.get("averageTimeWatched"),p.get("avg_watch_ratio")])
         with (d/"orynax_cohorts.csv").open("w",newline="",encoding="utf-8-sig") as stream:
             w=csv.writer(stream);w.writerow(["platform","dimension","value","videos","median_views",
                     "median_like_rate_pct","median_comment_rate_pct","evidence"])

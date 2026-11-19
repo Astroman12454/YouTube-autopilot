@@ -196,7 +196,9 @@ def test_preflight_fallbacks():
     s1, s2, s3, s4 = out["scenes"]
     assert s1["staging"]["setting"] == "courtroom"
     assert s1["staging"]["props"] == ["ladder"] and len(s1["staging"]["figures"]) == 1
-    assert s2["shot_type"] == "title_card" and s2["board"]["text"] == "Route"
+    # un plano informativo sin datos ya no se convierte en tarjeta negra: pasa a reconstrucción y bloquea la publicación
+    assert s2["shot_type"] == "reconstruction_3d" and "board" not in s2
+    assert any(w.startswith("BLOCKING s2") for w in warns)
     assert s3["staging"]["props"] == [] and any("s3" in w for w in warns)
     assert s4["staging"]["setting"] == "gas_station_1934"
     assert sb["scenes"][0]["staging"]["setting"] == "courthouse_1935"  # no muta el original
@@ -400,7 +402,7 @@ def test_prop_synonyms_map_to_catalog():
     assert {v for v in vk.PROP_SYNONYMS.values()} <= cat
     assert {i for p in vk.CATEGORY_PACKS.values() for i in p["items"]} <= cat
     assert {b for k in vk.ERA_KITS for b in k[4]} <= cat
-    assert vk.to_block("a 1929 police car", cat) == "car_police" and vk.to_block("ransom note", cat) == "papers"
+    assert vk.to_block("a 1929 police car", cat) == "car_police" and vk.to_block("ransom note", cat) == "ransom_note"
 
 
 def test_title_card_never_flat_range():
@@ -408,7 +410,9 @@ def test_title_card_never_flat_range():
     from pathlib import Path
     src = (Path(__file__).resolve().parents[1] / "render3d" / "src" / "Board2D.tsx").read_text()
     assert 'props.text ?? props.title ?? ""' in src
-    assert src.count("Math.max(7,") >= 2
+    card = src.split('if (props.shot_type === "title_card")')[1].split("const items =")[0]
+    assert "#000" not in card.split("return")[1].split("\n")[1]      # ya no es un fondo negro
+    assert "|</span>" not in card                                      # sin cursor parpadeante (se leía "CASE FILE 08|")
 
 
 def test_cloudflare_no_reference_and_compact_retry(monkeypatch, tmp_path):
@@ -445,3 +449,86 @@ def test_image_prompt_has_no_case_title():
     sc = {"visual_prompt": "courthouse"}
     p = scene_prompt(sb, sc, "x")
     assert "Tax Records" not in p and "Chicago, 1931" in p and NO_TEXT in p and NO_TEXT in compact_prompt(sb, sc)
+
+
+# ---------------------------------------------------------------- puerta visual (auditoría ORYNAX 19/11/2026)
+def _sb_min(**over):
+    sb = {"case": {"title": "Gardner Museum Heist"}, "style": {"render_style": "illustrated_2d", "hook_text": "13 masterpieces, *never found*"},
+          "claims": [{"claim_id": "c1", "text": "The intruders tied up security guards in the museum basement."}],
+          "narration": {"full_text": "The intruders tied up security guards in the museum basement.",
+                        "segments": [{"scene_id": "s1", "text": "The intruders tied up security guards in the museum basement."}]},
+          "scenes": [{"scene_id": "s1", "shot_type": "reconstruction_3d", "staging": {"setting": "museum_gallery_night"}},
+                     {"scene_id": "s2", "shot_type": "reconstruction_3d", "staging": {"setting": "security_desk_night"}},
+                     {"scene_id": "s3", "shot_type": "evidence_board", "board": {"title": "EVIDENCE", "items": [{"type": "note", "text": "13 artworks"}]}},
+                     {"scene_id": "s4", "shot_type": "title_card", "board": {"text": "Case unsolved"}}]}
+    sb.update(over)
+    return sb
+
+
+def test_visual_lint_passes_clean_storyboard():
+    from video_engine.visual_gate import blocking, lint_storyboard
+    assert blocking(lint_storyboard(_sb_min())) == []
+
+
+def test_visual_lint_blocks_audit_defects():
+    """Los defectos exactos del informe: texto cortado, tarjeta negra inicial, estilo IA realista, boards vacíos."""
+    from video_engine.visual_gate import blocking, lint_storyboard
+    sb = _sb_min()
+    sb["scenes"][2]["board"]["items"][0]["text"] = "The intruders tied up securi"
+    sb["scenes"].insert(0, {"scene_id": "s0", "shot_type": "title_card", "board": {"text": "CASE FILE 01"}})
+    sb["scenes"].append({"scene_id": "s9", "shot_type": "timeline", "board": {"title": "x"}})
+    sb["style"]["render_style"] = "ai_illustrated"
+    codes = {f["code"] for f in blocking(lint_storyboard(sb))}
+    assert {"V01", "V04", "V08", "V09", "V11"} <= codes
+
+
+def test_truncation_heuristic_keeps_real_words():
+    from video_engine.visual_gate import truncated_token
+    vocab = {"frames", "sentenced", "fraud", "joined", "october", "security"}
+    assert truncated_token("Empty gold frame", vocab) is None          # plural en el vocabulario
+    assert truncated_token("SENTENCE", vocab) is None                  # sentence → sentenced
+    assert truncated_token("NOV. 27, 1934", vocab) is None             # termina en cifra
+    assert truncated_token("A MASSIVE FRAU", vocab) == "FRAU"
+    assert truncated_token("The FBI joi", vocab) == "joi"
+    assert truncated_token("SENTENCE: Octob", vocab) == "Octob"
+
+
+def test_frame_qa_flags_black_video_and_passes_drawn_video(tmp_path):
+    import shutil
+    import subprocess
+    import pytest
+    if not shutil.which("ffmpeg"):
+        pytest.skip("sin ffmpeg")
+    from video_engine.visual_gate import frame_qa
+    black = tmp_path / "black.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=108x192:d=3", "-pix_fmt", "yuv420p", str(black)], check=True)
+    q = frame_qa(black, {"s1": 0.0})
+    assert not q["passed"] and {b["code"] for b in q["blocking"]} >= {"F01", "F02", "F03"}
+    drawn = tmp_path / "drawn.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=108x192:d=3", "-pix_fmt", "yuv420p", str(drawn)], check=True)
+    assert frame_qa(drawn, {"s1": 0.0})["passed"]
+
+
+def test_director_respects_locked_specs(monkeypatch):
+    from video_engine import scene_director as sd
+    sb = {"case": {"title": "x"}, "cast": [], "narration": {"segments": []},
+          "scenes": [{"scene_id": "s1", "shot_type": "reconstruction_3d", "staging": {"setting": "generated", "spec_locked": True,
+                                                                                     "spec": {"kind": "interior", "items": [{"type": "raincoat_raft"}]}}}]}
+    out, notes = sd.direct(sb)
+    assert out["scenes"][0]["staging"]["spec"]["items"][0]["type"] == "raincoat_raft"   # sin llamada al modelo
+
+
+def test_v2_backlog_storyboards_pass_gate():
+    import json
+    from pathlib import Path
+    from video_engine.validate import validate_storyboard
+    from video_engine.visual_gate import blocking, lint_storyboard
+    root = Path(__file__).resolve().parents[2] / "storyboards"
+    eps = ["2026-11-18-gardner-museum-1990-01-en", "2026-11-19-duquesne-spy-ring-1941-01-en", "2026-11-19-baby-face-nelson-1934-01-en",
+           "2026-11-19-john-dillinger-1934-01-en", "2026-11-19-enron-2001-01-en", "2026-11-18-lindbergh-ransom-1932-02-en",
+           "2026-11-19-al-capone-1931-01-en", "2026-11-19-alcatraz-escape-1962-03-en", "2026-11-18-jarabo-drycleaner-04-en"]
+    for ep in eps:
+        sb = json.loads((root / f"{ep}.json").read_text())
+        validate_storyboard(sb)
+        assert blocking(lint_storyboard(sb)) == [], ep
+        assert sb["style"]["render_style"] == "illustrated_2d"

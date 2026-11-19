@@ -167,14 +167,21 @@
       "traits": {
         "build": "average"
       }
+    },
+    {
+      "cast_id": "west",
+      "person_id": "p_escapees",
+      "representation": "silhouette",
+      "visual_description": "Anonymous silhouette"
     }
   ],
   "style": {
-    "look": "2D illustrated investigative documentary, hand-inked paper grain",
-    "render_style": "ai_illustrated",
+    "look": "ORYNAX 2D illustrated investigative documentary, flat ink, hand-inked paper grain",
+    "render_style": "illustrated_2d",
     "music": "mystery",
     "violence_level": "none",
-    "global_negative": "photorealism, gore, recognizable faces, logos, watermarks, readable fake documents"
+    "global_negative": "photorealism, gore, recognizable faces, logos, watermarks, readable fake documents",
+    "hook_text": "Three men vanished from *Alcatraz*"
   },
   "narration": {
     "full_text": "Three men escaped Alcatraz, but nobody knows what happened next. Frank Morris planned the breakout with brothers John and Clarence Anglin. Another prisoner, Allen West, helped prepare their secret escape route. They carved openings behind their cells and hid the damage. On their beds, handmade dummy heads fooled guards during checks. They stitched more than fifty raincoats into flotation equipment. On June eleventh, the three climbed onto the prison roof. West stayed behind because his ventilator opening was not ready. The escapees launched a homemade raft into San Francisco Bay. Investigators recovered scattered equipment, but never established their fate.",
@@ -277,11 +284,58 @@
         "lighting": "moonlight"
       },
       "staging": {
-        "setting": "street_night",
+        "setting": "generated",
         "camera": "wide",
         "lighting": "moonlight",
         "figures": [],
-        "props": []
+        "props": [],
+        "spec_locked": true,
+        "required_props": [
+          "raincoat_raft"
+        ],
+        "spec": {
+          "kind": "exterior",
+          "time": "night",
+          "weather": "fog",
+          "density": "medium",
+          "backdrop": "water",
+          "floor": {
+            "style": "sand",
+            "color": "#5a5a52"
+          },
+          "light": {
+            "type": "moon",
+            "x": 0.7,
+            "color": "#a9c8d8",
+            "shadow": "hard",
+            "haze": true
+          },
+          "items": [
+            {
+              "type": "raincoat_raft",
+              "layer": "front",
+              "x": 0.5,
+              "scale": 1.1,
+              "flip": false
+            },
+            {
+              "type": "rock",
+              "layer": "mid",
+              "x": 0.15,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#4a4a44"
+            },
+            {
+              "type": "rock",
+              "layer": "mid",
+              "x": 0.85,
+              "scale": 1.2,
+              "flip": false,
+              "color": "#5a5a52"
+            }
+          ]
+        }
       }
     },
     {
@@ -363,11 +417,82 @@
         "lighting": "lamp"
       },
       "staging": {
-        "setting": "prison_corridor",
+        "setting": "generated",
         "camera": "pan_right",
         "lighting": "lamp",
-        "figures": [],
-        "props": []
+        "figures": [
+          {
+            "cast_id": "west",
+            "start": [
+              0.5,
+              0.15
+            ],
+            "pose": "stand"
+          }
+        ],
+        "props": [],
+        "spec_locked": true,
+        "required_props": [
+          "vent_grille"
+        ],
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "concrete",
+            "color": "#6a6e70"
+          },
+          "floor": {
+            "style": "concrete",
+            "color": "#4a4a48"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "overhead",
+            "x": 0.65,
+            "color": "#d6dde6",
+            "shadow": "soft",
+            "haze": true
+          },
+          "items": [
+            {
+              "type": "bars",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.5,
+              "flip": false,
+              "y": 0.3
+            },
+            {
+              "type": "vent_grille",
+              "layer": "wall",
+              "x": 0.3,
+              "scale": 1.1,
+              "flip": false,
+              "y": 0.7
+            },
+            {
+              "type": "bed",
+              "layer": "mid",
+              "x": 0.75,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#5a6a7a"
+            },
+            {
+              "type": "wall_shelf",
+              "layer": "wall",
+              "x": 0.75,
+              "scale": 0.8,
+              "flip": false,
+              "y": 0.15,
+              "color": "#5a4a3a"
+            }
+          ],
+          "tint": "#2c4450"
+        }
       }
     },
     {
@@ -395,11 +520,80 @@
         "lighting": "lamp"
       },
       "staging": {
-        "setting": "prison_corridor",
+        "setting": "generated",
         "camera": "close_up",
         "lighting": "lamp",
         "figures": [],
-        "props": []
+        "props": [],
+        "spec_locked": true,
+        "required_props": [
+          "vent_grille",
+          "spoon_tools"
+        ],
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "concrete",
+            "color": "#6a6e70"
+          },
+          "floor": {
+            "style": "concrete",
+            "color": "#4a4a48"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "overhead",
+            "x": 0.65,
+            "color": "#d6dde6",
+            "shadow": "soft",
+            "haze": true
+          },
+          "items": [
+            {
+              "type": "bars",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.5,
+              "flip": false,
+              "y": 0.3
+            },
+            {
+              "type": "vent_grille",
+              "layer": "wall",
+              "x": 0.3,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.75
+            },
+            {
+              "type": "table",
+              "layer": "mid",
+              "x": 0.7,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#5a4a3a"
+            },
+            {
+              "type": "spoon_tools",
+              "layer": "mid",
+              "x": 0.7,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "bed",
+              "layer": "mid",
+              "x": 0.28,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#5a6a7a"
+            }
+          ],
+          "tint": "#2c4450"
+        }
       }
     },
     {
@@ -427,11 +621,64 @@
         "lighting": "lamp"
       },
       "staging": {
-        "setting": "house_interior",
+        "setting": "generated",
         "camera": "dolly_in",
         "lighting": "lamp",
         "figures": [],
-        "props": []
+        "props": [],
+        "spec_locked": true,
+        "required_props": [
+          "dummy_bed"
+        ],
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "concrete",
+            "color": "#6a6e70"
+          },
+          "floor": {
+            "style": "concrete",
+            "color": "#4a4a48"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "overhead",
+            "x": 0.65,
+            "color": "#d6dde6",
+            "shadow": "soft",
+            "haze": true
+          },
+          "items": [
+            {
+              "type": "bars",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.5,
+              "flip": false,
+              "y": 0.3
+            },
+            {
+              "type": "dummy_bed",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 1.2,
+              "flip": false,
+              "color": "#6a7a8a"
+            },
+            {
+              "type": "vent_grille",
+              "layer": "wall",
+              "x": 0.85,
+              "scale": 0.8,
+              "flip": false,
+              "y": 0.8
+            }
+          ],
+          "tint": "#2c4450"
+        }
       }
     },
     {
@@ -459,11 +706,71 @@
         "lighting": "lamp"
       },
       "staging": {
-        "setting": "interior_night",
+        "setting": "generated",
         "camera": "pan_left",
         "lighting": "lamp",
         "figures": [],
-        "props": []
+        "props": [],
+        "spec_locked": true,
+        "required_props": [
+          "raincoat_raft"
+        ],
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "concrete",
+            "color": "#5a5e60"
+          },
+          "floor": {
+            "style": "concrete",
+            "color": "#3a3a38"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "lamp",
+            "x": 0.65,
+            "color": "#d8c9a3",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "raincoat_raft",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 1.2,
+              "flip": false
+            },
+            {
+              "type": "crate",
+              "layer": "back",
+              "x": 0.15,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#6e5236"
+            },
+            {
+              "type": "boxes",
+              "layer": "back",
+              "x": 0.85,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#8a7050"
+            },
+            {
+              "type": "vent_grille",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 0.9,
+              "flip": false,
+              "y": 0.3
+            }
+          ],
+          "tint": "#2c4450"
+        }
       }
     },
     {
@@ -491,46 +798,81 @@
         "lighting": "moonlight"
       },
       "staging": {
-        "setting": "street_night",
+        "setting": "generated",
         "camera": "wide",
         "lighting": "moonlight",
         "figures": [
           {
             "cast_id": "escapee_1",
             "start": [
-              -1.0,
+              -0.8,
               0.1
-            ],
-            "path": [
-              [
-                -1.0,
-                0.1
-              ],
-              [
-                -0.3,
-                0.2
-              ]
             ]
           },
           {
             "cast_id": "escapee_2",
             "start": [
-              -0.2,
-              0.0
-            ],
-            "path": [
-              [
-                -0.2,
-                0.0
-              ],
-              [
-                0.4,
-                0.1
-              ]
+              0.0,
+              0.2
+            ]
+          },
+          {
+            "cast_id": "escapee_3",
+            "start": [
+              0.8,
+              0.1
             ]
           }
         ],
-        "props": []
+        "props": [],
+        "spec_locked": true,
+        "required_props": [
+          "fence"
+        ],
+        "spec": {
+          "kind": "exterior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "backdrop": "water",
+          "floor": {
+            "style": "concrete",
+            "color": "#4a4a48"
+          },
+          "light": {
+            "type": "moon",
+            "x": 0.7,
+            "color": "#a9c8d8",
+            "shadow": "hard",
+            "haze": true
+          },
+          "items": [
+            {
+              "type": "fence",
+              "layer": "back",
+              "x": 0.5,
+              "scale": 1.2,
+              "flip": false,
+              "color": "#3a3a38"
+            },
+            {
+              "type": "barrel",
+              "layer": "mid",
+              "x": 0.12,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#4a4a44"
+            },
+            {
+              "type": "crate",
+              "layer": "mid",
+              "x": 0.88,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#5a4a3a"
+            }
+          ]
+        }
       }
     },
     {
@@ -558,11 +900,80 @@
         "lighting": "lamp"
       },
       "staging": {
-        "setting": "prison_corridor",
+        "setting": "generated",
         "camera": "static",
         "lighting": "lamp",
-        "figures": [],
-        "props": []
+        "figures": [
+          {
+            "cast_id": "west",
+            "start": [
+              0.45,
+              0.2
+            ],
+            "pose": "stand"
+          }
+        ],
+        "props": [],
+        "spec_locked": true,
+        "required_props": [
+          "vent_grille"
+        ],
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "concrete",
+            "color": "#6a6e70"
+          },
+          "floor": {
+            "style": "concrete",
+            "color": "#4a4a48"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "overhead",
+            "x": 0.65,
+            "color": "#d6dde6",
+            "shadow": "soft",
+            "haze": true
+          },
+          "items": [
+            {
+              "type": "bars",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.5,
+              "flip": false,
+              "y": 0.3
+            },
+            {
+              "type": "vent_grille",
+              "layer": "wall",
+              "x": 0.25,
+              "scale": 1.2,
+              "flip": false,
+              "y": 0.75
+            },
+            {
+              "type": "bed",
+              "layer": "mid",
+              "x": 0.78,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#5a6a7a"
+            },
+            {
+              "type": "spoon_tools",
+              "layer": "mid",
+              "x": 0.2,
+              "scale": 1.0,
+              "flip": false
+            }
+          ],
+          "tint": "#2c4450"
+        }
       }
     },
     {
@@ -590,11 +1001,50 @@
         "lighting": "moonlight"
       },
       "staging": {
-        "setting": "riverbank_1980",
+        "setting": "generated",
         "camera": "pan_right",
         "lighting": "moonlight",
         "figures": [],
-        "props": []
+        "props": [],
+        "spec_locked": true,
+        "required_props": [
+          "raincoat_raft"
+        ],
+        "spec": {
+          "kind": "exterior",
+          "time": "night",
+          "weather": "fog",
+          "density": "medium",
+          "backdrop": "water",
+          "floor": {
+            "style": "sand",
+            "color": "#4a4a44"
+          },
+          "light": {
+            "type": "moon",
+            "x": 0.7,
+            "color": "#a9c8d8",
+            "shadow": "hard",
+            "haze": true
+          },
+          "items": [
+            {
+              "type": "raincoat_raft",
+              "layer": "front",
+              "x": 0.55,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "rock",
+              "layer": "mid",
+              "x": 0.2,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#4a4a44"
+            }
+          ]
+        }
       }
     },
     {
@@ -629,7 +1079,7 @@
           },
           {
             "type": "photo_placeholder",
-            "text": "San Francisco Bay"
+            "text": "Pieces of the raincoat raft"
           },
           {
             "type": "note",
@@ -691,7 +1141,10 @@
     "created_by": "claude",
     "script_by": "chatgpt",
     "library_case": "alcatraz-escape-1962",
-    "editorial_review": "library script verified by ChatGPT; storyboard by Claude"
+    "editorial_review": "library script verified by ChatGPT; storyboard by Claude",
+    "revised_by": "claude",
+    "revised_at": "2026-11-20",
+    "revision": "v2 retention + visual QA fixes (Issue #1, audit 2026-11-19)"
   },
   "timing": "audio_led"
 }

@@ -166,32 +166,67 @@ def independent_audit(facts,source,key,model):
         for i,c in enumerate(checks)):
         raise ValueError("Independent source audit rejected the script")
 
-def board_for(statement,idx):
-    words_in_line=statement.rstrip(".").split(" ")
-    chunks=[" ".join(words_in_line[i:i+4])[:27] for i in range(0,len(words_in_line),4)]
-    chunks=(chunks+["Source: FBI case archive","Illustrative summary"])[:5]
-    if len(chunks)<3:chunks.append("Official FBI history")
-    return {"title":f"CASE FILE / {idx:02d}","lines":chunks}
+def wrap_words(text,width=24,max_lines=4):
+    """Reparte el texto en líneas de pantalla SIN cortar palabras (la v1 hacía [:27] y salía «securi», «The FBI joi»)."""
+    lines,cur=[],""
+    for w in text.split():
+        if cur and len(cur)+1+len(w)>width:
+            lines.append(cur);cur=w
+        else:
+            cur=(cur+" "+w).strip()
+    if cur:lines.append(cur)
+    return lines[:max_lines] if len(lines)<=max_lines else None
 
-def scene_card(statement,index,case):
-    """Diverse native 2D panels; no unverified reenacted people or objects."""
-    words_in_line=statement.rstrip(".").split()
-    short=" ".join(words_in_line[:5])[:28]
-    if index in (1,10):
-        return "title_card",{"text":short}
+def short_phrase(statement,max_words=6):
+    """Frase corta y COMPLETA para pantalla: la oración entera si cabe; si no, None (no se trocea)."""
+    words=statement.rstrip(".").split()
+    return " ".join(words) if len(words)<=max_words else None
+
+STATUS_STAMP={"unsolved":"CASE UNSOLVED","convicted_final":"CASE CLOSED","closed_no_charges":"CASE CLOSED"}
+
+def board_for(statement,idx):
+    lines=wrap_words(statement.rstrip("."),24,4)
+    if not lines:
+        return None
+    return {"title":"KEY FACT","lines":lines}
+
+def scene_card(statement,index,case,total=10):
+    """v2: mayoría de escenas ilustradas (el director visual compone el lugar a partir de la frase);
+    tarjetas solo cuando aportan un dato legible (fecha, cifra) y nunca con texto recortado."""
+    has_number=bool(re.search(r"\d|million|thousand|hundred|dozen",statement,re.I))
     if index==2:
         year,month,day=case["event_date"].split("-")
         months=("JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC")
         return "calendar",{"title":"DOCUMENTED CASE DATE",
                            "date":{"month":months[int(month)-1],"day":str(int(day)),"year":year}}
-    if index in (3,5,7,9):
-        return "evidence_board",{
-            "title":"EVIDENCE / SOURCE",
-            "items":[{"type":"note","text":short},
-                     {"type":"document","text":"FBI case archive"},
-                     {"type":"photo_placeholder","text":"Illustrative case file"}],
-            "links":[[0,1],[1,2]]}
-    return "document",board_for(statement,index)
+    if index==total:
+        return "title_card",{"text":short_phrase(statement) or case["case_title"]}
+    if index in (5,8) and has_number:
+        b=board_for(statement,index)
+        if b:return "document",b
+    return "reconstruction_3d",None
+
+def create_storyboard_scene(i,sid,shot,board,statement):
+    scene={"scene_id":sid,"order":i,"duration_s":4,"required":True,"shot_type":shot,
+           "character_action":"Illustrated historical reconstruction of the narrated, source-backed moment",
+           "camera":{"shot":"medium" if shot=="reconstruction_3d" else "insert","movement":"push_in"},
+           "environment":{"location":"generated" if shot=="reconstruction_3d" else "insert"},
+           "visual_prompt":"Illustrated 2D vertical frame, ORYNAX flat ink style, era-accurate place and objects for: "+statement,
+           "evidence_basis":{"claim_ids":[f"c{i:02d}"],"reconstruction_type":"illustrative"},
+           "label":"Illustration","lower_third":None}
+    if shot=="reconstruction_3d":
+        from video_engine.scene_catalog import nearest_setting
+        scene["staging"]={"setting":nearest_setting(statement),"camera":"dolly_in","lighting":"lamp","figures":[],"props":[]}
+    else:
+        scene["board"]=board
+    return scene
+
+def hook_for(sentences,case):
+    """Titular de 0–3 s: la primera frase si cabe en 9 palabras; si no, el título del caso (≤9 palabras)."""
+    first=sentences[0].rstrip(".")
+    if len(first.split())<=9:return first
+    t=case["case_title"]
+    return t if len(t.split())<=9 else " ".join(t.split()[:9])
 
 def create_storyboard(packet,facts,today):
     case_id=packet["case_id"]
@@ -211,16 +246,12 @@ def create_storyboard(packet,facts,today):
     scenes=[]
     for i,statement in enumerate(sentences,1):
         sid=f"s{i:02d}"
-        shot,board=scene_card(statement,i,case)
-        scene={
-            "scene_id":sid,"order":i,"duration_s":4,"required":True,
-            "shot_type":shot,"character_action":"Illustrated historical investigation panel with animated source-backed text",
-            "camera":{"shot":"insert","movement":"push_in"},
-            "environment":{"location":"insert"},
-            "visual_prompt":"Illustrated 2D vertical frame, neutral documentary source card, paper grain, readable typography, no fabricated artifacts",
-            "board":board,
-            "evidence_basis":{"claim_ids":[f"c{i:02d}"],"reconstruction_type":"illustrative"},
-            "label":"Illustration","lower_third":None}
+        shot,board=scene_card(statement,i,case,len(sentences))
+        if shot=="title_card" and board["text"]==case["case_title"]:
+            board={"text":case["case_title"]}
+        scene=create_storyboard_scene(i,sid,shot,board,statement)
+        if shot=="title_card":
+            scene["lower_third"]=STATUS_STAMP.get(case["judicial_status"])
         scenes.append(scene)
     return {
       "schema_version":"1.3.0","content_profile":"true_crime","episode_id":ep,
@@ -235,6 +266,7 @@ def create_storyboard(packet,facts,today):
       "claims":claims,"cast":[],
       "style":{"look":"Illustrated 2D investigation, ink and paper texture, original graphics",
                "render_style":"illustrated_2d","music":"tension_v2","violence_level":"none",
+               "hook_text":hook_for(sentences,case),
                "global_negative":"gore, identifiable people, fake archival records, graphic violence"},
       "timing":"audio_led","narration":{"full_text":full,
          "voice":{"style_prompt":"Calm, serious American English documentary narrator; empathetic and non-sensational","voice_name":"Charon"},
@@ -279,7 +311,11 @@ def main():
     today=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
     sb=create_storyboard(packet,facts,today)
     from video_engine.validate import validate_storyboard
+    from video_engine.visual_gate import blocking,lint_storyboard
     validate_storyboard(sb)
+    bad=blocking(lint_storyboard(sb))
+    if bad:
+        raise ValueError("Storyboard rejected by visual lint: "+"; ".join(f"{b['code']} {b['detail']}" for b in bad))
     target=Path(args.output);target.parent.mkdir(parents=True,exist_ok=True)
     target.write_text(json.dumps(sb,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Created SOURCE-ANCHORED candidate only:",sb["episode_id"])
