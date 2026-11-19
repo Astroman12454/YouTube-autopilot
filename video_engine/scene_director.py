@@ -334,8 +334,9 @@ def build_prompt(sb: dict) -> str:
                        "lower_third": s.get("lower_third")})
     ctx = {"case_title": case.get("title"), "place": case.get("jurisdiction"), "date": case.get("event_date"),
            "cast": cast, "scenes": scenes}
+    from .visual_kits import kits_prompt
     guide = STYLE_GUIDE.replace("{mood}", mood).replace("{mood_hint}", MOOD_HINTS.get(mood, MOOD_HINTS["dread"]))
-    return guide + "\n\nCASE AND SCENES:\n" + json.dumps(ctx, ensure_ascii=False)
+    return guide + "\n" + kits_prompt(sb) + "\n\nCASE AND SCENES:\n" + json.dumps(ctx, ensure_ascii=False)
 
 
 def _text_models() -> list[str]:
@@ -411,6 +412,10 @@ def direct(sb: dict, log=None, models: list[str] | None = None) -> tuple[dict, l
     if anchors or HEX.match(str(ep.get("palette_bias", ""))):
         sb.setdefault("style", {})["episode_anchors"] = {**anchors, **({"palette_bias": ep["palette_bias"]}
                                                                       if HEX.match(str(ep.get("palette_bias", ""))) else {})}
+    from . import visual_kits as vk
+    catalog = set(FLOOR_TYPES) | set(TOP_TYPES) | set(WALL_TYPES)
+    fallbacks: list[dict] = []
+    qa_input = []
     done = 0
     composed = []
     for s in targets:
@@ -420,6 +425,16 @@ def direct(sb: dict, log=None, models: list[str] | None = None) -> tuple[dict, l
         if isinstance(raw_spec, dict) and brief.get("density") and raw_spec.get("density") not in DENSITIES:
             raw_spec["density"] = brief["density"]
         spec = sanitize_spec(raw_spec, mood, brief.get("forbidden_props"))
+        if spec and isinstance(raw_spec, dict):
+            unknown = sorted({str(i.get("type")) for i in raw_spec.get("items") or [] if isinstance(i, dict)
+                              and i.get("type") not in catalog})
+            for u in unknown[:4]:   # §16: lo que el director pidió y el compositor no sabe dibujar
+                fallbacks.append({"scene_id": s["scene_id"], "missing": u, "replacement": None,
+                                  "meaning_changed": False, "severity": "low"})
+            era = vk.era_of(sb, brief)
+            if era:
+                fallbacks += vk.remove_anachronisms(s["scene_id"], spec, era[2], era[0])
+            fallbacks += vk.protect_meaning(s["scene_id"], spec, brief, catalog)
         if not spec:
             notes.append(f"{s['scene_id']}: el director no dio una escena válida → escenario base")
             continue
@@ -430,6 +445,7 @@ def direct(sb: dict, log=None, models: list[str] | None = None) -> tuple[dict, l
         if brief:
             st["brief"] = brief
         composed.append(spec)
+        qa_input.append((s["scene_id"], spec, brief, st.get("figures") or []))
         figs = sanitize_figures(d.get("figures"), cast_ids)
         if figs and not st.get("figures"):
             st["figures"] = figs
@@ -445,6 +461,14 @@ def direct(sb: dict, log=None, models: list[str] | None = None) -> tuple[dict, l
             st["camera"] = "dolly_in"  # sin personajes, un primer plano encuadraría una pared vacía
         done += 1
     notes.extend(apply_rhythm(composed))
+    qa = vk.visual_qa(qa_input)
+    sb["director_report"] = {"category": vk.case_category(sb), "era": (vk.era_of(sb) or [None])[0],
+                             "fallbacks": fallbacks, "qa": qa}
+    high = [f for f in fallbacks if f["severity"] == "high"] + [q for q in qa if q["severity"] == "high"]
+    for f in high:   # §16: impacto alto → se señala para posible nuevo render
+        notes.append(f"⚠ {f['scene_id']}: falta '{f.get('missing')}' sin pieza equivalente — revisar la escena")
+    if fallbacks or qa:
+        notes.append(f"revisión visual: {len(fallbacks)} sustituciones, {len(qa)} avisos de QA, {len(high)} de impacto alto")
     notes.append(f"director visual ({used}): {done}/{len(targets)} escenas compuestas · tónica {mood}")
     if log:
         log.log("scene_director", model=used, composed=done, total=len(targets))

@@ -353,3 +353,47 @@ def test_director_keeps_scenes_readable():
                              "items": [{"type": "desk", "layer": "mid", "x": 0.5}, {"type": "cash", "layer": "mid", "x": 0.5}]}, "noir")
     assert sd._lum(spec["wall"]["color"]) >= 0.12
     assert spec["light"]["x"] == 0.3 and spec["light"]["shadow"] == "soft"
+
+
+def test_visual_kits_era_category_and_meaning(monkeypatch):
+    """Spec visual §12, §15–17, §19.10: kit de época, tipo de caso, protección del sentido, sustituciones y QA."""
+    import json
+    from video_engine import scene_director as sd, visual_kits as vk
+    sb = {"case": {"title": "The Alcatraz escape", "event_date": "1962-06-11"}, "style": {"music": "mystery"}, "cast": [],
+          "narration": {"full_text": "Three inmates escaped from the prison on a raft.", "segments": []},
+          "scenes": [{"scene_id": f"s{i}", "staging": {"setting": "prison_corridor"}} for i in range(1, 5)]}
+    assert vk.case_category(sb) == "prison_escape" and vk.era_of(sb)[0] == "1960s-70s"
+    p = sd.build_prompt(sb)
+    assert "ERA KIT (1960s-70s)" in p and "CASE CATEGORY (prison_escape)" in p and "sailboat" in p
+    base = [{"type": "bed", "layer": "mid", "x": 0.2}, {"type": "bookshelf", "layer": "back", "x": 0.8},
+            {"type": "cabinet", "layer": "back", "x": 0.4}, {"type": "crate", "layer": "mid", "x": 0.6},
+            {"type": "barrel", "layer": "back", "x": 0.7}]
+    reply = {"scenes": [
+        {"scene_id": "s1", "brief": {"key_props": ["stitched raincoat raft", "vent grate"]},
+         "spec": {"kind": "interior", "items": base + [{"type": "computer_crt", "layer": "mid", "x": 0.5},
+                                                       {"type": "hovercraft", "layer": "mid", "x": 0.5}]}},
+        {"scene_id": "s2", "brief": {"key_props": ["ventilation grille"]}, "spec": {"kind": "interior", "items": base}},
+        {"scene_id": "s3", "spec": {"kind": "interior", "items": base}},
+        {"scene_id": "s4", "spec": {"kind": "interior", "items": base}}]}
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setattr(sd, "_call", lambda m, p, k: json.dumps(reply))
+    out, notes = sd.direct(sb, models=["fake-flash"])
+    rep = out["director_report"]
+    s1 = [i["type"] for i in out["scenes"][0]["staging"]["spec"]["items"]]
+    assert "raft" in s1 and "computer_crt" not in s1                       # objeto clave añadido, anacronismo quitado
+    assert any(f.get("removed") == "computer_crt" for f in rep["fallbacks"])
+    assert any(f["missing"] == "hovercraft" for f in rep["fallbacks"])
+    assert any(f["missing"] == "ventilation grille" and f["severity"] == "high" for f in rep["fallbacks"])
+    assert any("⚠ s2" in n for n in notes)
+    assert any(q["check"] == "generic_filler" for q in rep["qa"])         # la misma estantería en todas las escenas
+    assert sum("bookshelf" in [i["type"] for i in s["staging"]["spec"]["items"]] for s in out["scenes"]) == 1
+    assert any(q["check"] == "repeated_template" for q in rep["qa"])
+
+
+def test_prop_synonyms_map_to_catalog():
+    from video_engine import scene_director as sd, visual_kits as vk
+    cat = set(sd.FLOOR_TYPES) | set(sd.TOP_TYPES) | set(sd.WALL_TYPES)
+    assert {v for v in vk.PROP_SYNONYMS.values()} <= cat
+    assert {i for p in vk.CATEGORY_PACKS.values() for i in p["items"]} <= cat
+    assert {b for k in vk.ERA_KITS for b in k[4]} <= cat
+    assert vk.to_block("a 1929 police car", cat) == "car_police" and vk.to_block("ransom note", cat) == "papers"

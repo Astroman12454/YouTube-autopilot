@@ -39,7 +39,8 @@ def main() -> None:
                 sc["_image"] = str(images[sc["scene_id"]])
         sb["style"]["render_style"] = "illustrated_2d"
     (out / "directed.json").write_text(json.dumps(sb, ensure_ascii=False, indent=2), encoding="utf-8")
-    (out / "notes.json").write_text(json.dumps({"director": dnotes, "preflight": pnotes, "warnings": warns},
+    (out / "notes.json").write_text(json.dumps({"director": dnotes, "preflight": pnotes, "warnings": warns,
+                                                "visual_qa": sb.get("director_report")},
                                                ensure_ascii=False, indent=2), encoding="utf-8")
     render_style = (sb.get("style") or {}).get("render_style", "illustrated_2d")
     frames = []

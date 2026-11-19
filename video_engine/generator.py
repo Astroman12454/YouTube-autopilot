@@ -252,6 +252,7 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         from .scene_director import direct
         sb, dnotes = direct(sb, log)
         manifest["visual_director"] = dnotes
+        manifest["visual_qa"] = sb.get("director_report")
     # revisión visual previa: corrige lo que el motor no sabe dibujar antes de gastar cupo
     from .scene_catalog import preflight
     sb, vnotes, vwarns = preflight(sb)
