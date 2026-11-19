@@ -1,0 +1,53 @@
+name: ORYNAX - Review Three New Videos Contact Sheets
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/orynax-review-three-videos.yml'
+permissions:
+  contents: write
+jobs:
+  review-sheets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract image grids and hashes from original render MP4s
+        run: |
+          git fetch --depth=1 origin renders
+          mkdir -p /tmp/orynax-review
+          python3 - <<'PY'
+          import subprocess,pathlib,hashlib,base64,json
+          cases=['2026-11-19-bernie-madoff-2008-01-en','2026-11-19-brinks-robbery-1950-01-en','2026-11-19-morris-worm-1988-01-en']
+          base=pathlib.Path('/tmp/orynax-review')
+          for ep in cases:
+              mp4=subprocess.check_output(['git','show',f'origin/renders:renders_out/{ep}/final.mp4'])
+              m=json.loads(subprocess.check_output(['git','show',f'origin/renders:renders_out/{ep}/manifest.json']))
+              path=base/(ep+'.mp4');path.write_bytes(mp4)
+              out=base/(ep+'.jpg')
+              # Captures ten different frames over ~50 seconds, without exposing actual video publicly.
+              subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(path),
+                '-vf','fps=1/5,scale=180:320,tile=5x2','-frames:v','1','-q:v','7',str(out)],check=True)
+              (base/(ep+'.b64')).write_text(base64.b64encode(out.read_bytes()).decode())
+              (base/(ep+'.json')).write_text(json.dumps({'episode_id':ep,'video_sha256':hashlib.sha256(mp4).hexdigest(),'manifest':{'ready_for_publish':m.get('ready_for_publish'),'subtitles_burned':m.get('subtitles',{}).get('burned'),'qa':m.get('qa',{}).get('checks'),'visual_fallbacks':m.get('visual_fallbacks')}},indent=2))
+              path.unlink()
+          PY
+      - name: Commit compact sheets to private renders branch
+        run: |
+          git config user.name "orynax-review-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch --depth=1 origin renders
+          git checkout -B renders origin/renders
+          for EP in 2026-11-19-bernie-madoff-2008-01-en 2026-11-19-brinks-robbery-1950-01-en 2026-11-19-morris-worm-1988-01-en; do
+            mkdir -p "review_out/$EP"
+            cp "/tmp/orynax-review/$EP.b64" "review_out/$EP/contact_sheet.b64"
+            cp "/tmp/orynax-review/$EP.json" "review_out/$EP/sha_review.json"
+          done
+          git add review_out/
+          git commit -m "review: sample three ORYNAX video sheets and pinned hashes [skip ci]" || true
+          git push origin renders
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orynax-three-video-visual-review
+          path: /tmp/orynax-review/*.jpg
+          retention-days: 14
