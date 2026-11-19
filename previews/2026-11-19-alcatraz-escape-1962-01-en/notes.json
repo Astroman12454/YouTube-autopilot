@@ -1,0 +1,49 @@
+{
+  "director": [
+    "director visual: gemini-flash-latest → TimeoutError",
+    "director visual: gemini-omni-flash-preview → HTTP 429",
+    "revisión visual: 2 sustituciones, 2 avisos de QA, 0 de impacto alto",
+    "director visual (gemini-3-flash-preview): 9/9 escenas compuestas · tónica mystery"
+  ],
+  "preflight": [
+    "s03: cámara 'pan_right' repetida → 'dolly_in' (variedad de planos)",
+    "s04: cámara 'dolly_in' repetida → 'wide' (variedad de planos)"
+  ],
+  "warnings": [],
+  "visual_qa": {
+    "category": "prison_escape",
+    "era": "1960s-70s",
+    "fallbacks": [
+      {
+        "scene_id": "s04",
+        "missing": "shelf",
+        "replacement": null,
+        "meaning_changed": false,
+        "severity": "low"
+      },
+      {
+        "scene_id": "s05",
+        "missing": "shelf",
+        "replacement": null,
+        "meaning_changed": false,
+        "severity": "low"
+      }
+    ],
+    "qa": [
+      {
+        "scene_id": "s06",
+        "check": "generic_filler",
+        "severity": "low",
+        "fixed": true,
+        "detail": "'wall_shelf' repetido en varias escenas → quitado"
+      },
+      {
+        "scene_id": "s08",
+        "check": "generic_filler",
+        "severity": "low",
+        "fixed": true,
+        "detail": "'wall_shelf' repetido en varias escenas → quitado"
+      }
+    ]
+  }
+}
