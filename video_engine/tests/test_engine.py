@@ -288,7 +288,7 @@ def test_image_scenes_cloudflare_first(monkeypatch, tmp_path):
     monkeypatch.setattr(im, "_call", lambda *a: (_ for _ in ()).throw(AssertionError("no debe usar Gemini")))
     imgs, info = im.generate(sb, tmp_path, 0)
     assert list(imgs) == ["s1", "s2"] and info["provider"] == "cloudflare" and info["spent_usd"] == 0.0
-    assert refs == [None, b"IMG"]
+    assert refs == [None, None]   # sin referencia: arrastraba el contenido de la escena anterior
 
 
 def test_director_brief_density_and_mood_light(monkeypatch):
@@ -409,3 +409,39 @@ def test_title_card_never_flat_range():
     src = (Path(__file__).resolve().parents[1] / "render3d" / "src" / "Board2D.tsx").read_text()
     assert 'props.text ?? props.title ?? ""' in src
     assert src.count("Math.max(7,") >= 2
+
+
+def test_cloudflare_no_reference_and_compact_retry(monkeypatch, tmp_path):
+    """Sin imagen de referencia (arrastraba contenido) y, si el prompt completo da HTTP 400, reintento compacto."""
+    import io
+    import urllib.error
+    from video_engine import image_scenes as im
+    sb = {"case": {"title": "Tax Records Brought Down Al Capone"}, "cast": [],
+          "narration": {"segments": [{"scene_id": "s1", "text": "Chicago gangster Al Capone seemed untouchable."},
+                                     {"scene_id": "s2", "text": "b"}]},
+          "scenes": [{"scene_id": "s1", "visual_prompt": "x" * 3000}, {"scene_id": "s2", "visual_prompt": "office"}]}
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "a")
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "t")
+    calls = []
+
+    def fake(a, t, prompt, ref):
+        calls.append((prompt, ref))
+        assert ref is None and len(prompt) <= im.CF_MAX_PROMPT
+        if len(calls) == 1:
+            raise urllib.error.HTTPError("u", 400, "bad", {}, io.BytesIO(b'{"errors":[{"message":"flagged"}]}'))
+        return b"IMG"
+    monkeypatch.setattr(im, "_call_cf", fake)
+    imgs, info = im.generate(sb, tmp_path, 0)
+    assert list(imgs) == ["s1", "s2"]
+    assert "Capone" not in calls[1][0] and "gangster" not in calls[1][0]      # el reintento no lleva nombres
+    assert any("HTTP 400" in n and "flagged" in n for n in info["notes"])
+    assert any("compacto" in n for n in info["notes"])
+
+
+def test_image_prompt_has_no_case_title():
+    """El título del caso aparecía escrito en las ilustraciones: no se manda al modelo."""
+    from video_engine.image_scenes import scene_prompt, compact_prompt, NO_TEXT
+    sb = {"case": {"title": "Tax Records Brought Down Al Capone", "jurisdiction": "Chicago", "event_date": "1931"}, "cast": []}
+    sc = {"visual_prompt": "courthouse"}
+    p = scene_prompt(sb, sc, "x")
+    assert "Tax Records" not in p and "Chicago, 1931" in p and NO_TEXT in p and NO_TEXT in compact_prompt(sb, sc)
