@@ -1,34 +1,32 @@
 {
   "director": [
-    "director visual: gemini-flash-latest → HTTP 503",
+    "director visual: gemini-flash-latest → TimeoutError",
     "director visual: gemini-omni-flash-preview → HTTP 429",
-    "revisión visual: 2 sustituciones, 0 avisos de QA, 0 de impacto alto",
+    "revisión visual: 0 sustituciones, 2 avisos de QA, 0 de impacto alto",
     "director visual (gemini-3-flash-preview): 9/9 escenas compuestas · tónica noir",
-    "ilustraciones: 9 (cloudflare) ['s01: Cloudflare HTTP 400 {\"errors\":[{\"message\":\"AiError: AiError: Your output has been flagged. Please choose another prompt / input image combination (c63843db-f40d-40c0-9e0a-1c3985b98', 's01: imagen con prompt compacto', 's03: Cloudflare HTTP 400 {\"errors\":[{\"message\":\"AiError: AiError: Your output has been flagged. Please choose another prompt / input image combination (aa3c0057-9660-47ca-9553-819384e34']"
+    "ilustraciones: 9 (cloudflare) ['s01: Cloudflare HTTP 400 {\"errors\":[{\"message\":\"AiError: AiError: Your output has been flagged. Please choose another prompt / input image combination (2edc8199-b350-47a7-a629-bd4c7b44f', 's01: imagen con prompt compacto', 's07: Cloudflare HTTP 500 {\"errors\":[{\"message\":\"AiError: AiError: Image generation failed due to a processing error. Please try again. (c360394a-08f4-4ce8-8f8f-d33070f28bca)\",\"code\":304']"
   ],
-  "preflight": [
-    "s07: cámara 'wide' repetida → 'dolly_in' (variedad de planos)"
-  ],
+  "preflight": [],
   "warnings": [],
   "visual_qa": {
     "category": "fraud",
     "era": "1920s-30s",
-    "fallbacks": [
+    "fallbacks": [],
+    "qa": [
       {
-        "scene_id": "s02",
-        "missing": "shelf",
-        "replacement": null,
-        "meaning_changed": false,
-        "severity": "low"
+        "scene_id": "s01",
+        "check": "too_empty",
+        "severity": "medium",
+        "fixed": false,
+        "detail": "3 piezas para densidad medium"
       },
       {
-        "scene_id": "s09",
-        "missing": "shelf",
-        "replacement": null,
-        "meaning_changed": false,
-        "severity": "low"
+        "scene_id": "s05",
+        "check": "too_empty",
+        "severity": "medium",
+        "fixed": false,
+        "detail": "3 piezas para densidad medium"
       }
-    ],
-    "qa": []
+    ]
   }
 }
