@@ -289,3 +289,58 @@ def test_image_scenes_cloudflare_first(monkeypatch, tmp_path):
     imgs, info = im.generate(sb, tmp_path, 0)
     assert list(imgs) == ["s1", "s2"] and info["provider"] == "cloudflare" and info["spent_usd"] == 0.0
     assert refs == [None, b"IMG"]
+
+
+def test_director_brief_density_and_mood_light(monkeypatch):
+    """Spec visual ORYNAX v1.0: ficha por escena, densidad con tope, luz por tónica, objetos prohibidos y ritmo."""
+    import json
+    from video_engine import scene_director as sd
+    sb = {"case": {"title": "T", "event_date": "1931"}, "style": {"music": "noir"}, "cast": [],
+          "narration": {"segments": []},
+          "scenes": [{"scene_id": f"s{i}", "staging": {"setting": "interior_night"}} for i in range(1, 4)]}
+    many = [{"type": "papers", "layer": "mid", "x": 0.5}] * 3 + [{"type": "desk", "layer": "mid", "x": 0.3}] + \
+           [{"type": "plant", "layer": "back", "x": 0.8}] + [{"type": "cabinet", "layer": "back", "x": 0.2}] * 10
+    reply = {"episode": {"palette_bias": "#3a2c1e", "recurring_props": ["ledger"], "continuity_anchors": ["warm lamp"]},
+             "scenes": [
+        {"scene_id": "s1", "brief": {"era": "1931", "density": "high", "forbidden_props": ["plant"],
+                                     "historical_cues": ["candlestick phone", "fedora", "typewriter", "x", "y", "z", "w"]},
+         "spec": {"kind": "interior", "items": many, "light": {"type": "blinds", "x": 0.2, "color": "#ffd9a0"}}},
+        {"scene_id": "s2", "spec": {"kind": "interior", "density": "high", "items": many}},
+        {"scene_id": "s3", "spec": {"kind": "interior", "density": "low", "items": many,
+                                    "light": {"type": "spot", "shadow": "soft", "haze": True, "color": "bad"}}}]}
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setattr(sd, "_call", lambda m, p, k: json.dumps(reply))
+    out, notes = sd.direct(sb, models=["fake-flash"])
+    st = [s["staging"] for s in out["scenes"]]
+    s1, s2, s3 = (x["spec"] for x in st)
+    assert st[0]["brief"]["era"] == "1931" and len(st[0]["brief"]["historical_cues"]) == 6
+    assert s1["density"] == "high" and "plant" not in [i["type"] for i in s1["items"]]
+    assert s1["light"] == {"type": "blinds", "x": 0.2, "color": "#ffd9a0", "shadow": "hard", "haze": True}  # completa con noir
+    assert s1["tint"] == sd.MOOD_LIGHT["noir"]["tint"]
+    assert s2["density"] == "medium" and len(s2["items"]) <= sd.DENSITY_ITEMS["medium"] + 3   # ritmo: no dos densas seguidas
+    assert s3["density"] == "low" and s3["light"]["shadow"] == "soft" and s3["light"]["haze"] is True and "color" in s3["light"]
+    assert s3["light"]["color"] == sd.MOOD_LIGHT["noir"]["color"]          # color no válido → el de la tónica
+    assert out["style"]["episode_anchors"]["palette_bias"] == "#3a2c1e"
+    assert any("tónica noir" in n for n in notes) and any("ritmo" in n for n in notes)
+    assert "noir" in sd.build_prompt(sb) and "{mood" not in sd.build_prompt(sb)
+
+
+def test_composer_draws_every_director_light():
+    from pathlib import Path
+    from video_engine import scene_director as sd
+    src = (Path(__file__).resolve().parents[1] / "render3d" / "src" / "Composer.tsx").read_text()
+    for light in ("blinds", "spot", "overhead", "window", "police", "neon", "tv", "moon"):
+        assert f'"{light}"' in src, light
+    for part in ("ShadowFalloff", "Haze", "DepthVeil", "Tint"):
+        assert f"<{part} " in src
+    assert set(sd.MOOD_LIGHT) >= {"dread", "pursuit", "mystery", "noir", "dark_trap", "heist", "courtroom", "cold_case", "psycho", "conspiracy"}
+
+
+def test_image_prompt_uses_director_brief():
+    from video_engine.image_scenes import scene_prompt
+    sb = {"case": {"title": "T"}, "cast": [], "style": {"episode_anchors": {"continuity_anchors": ["green banker's lamp"]}}}
+    sc = {"visual_prompt": "office", "staging": {"brief": {"era": "1931", "location_type": "federal office",
+          "historical_cues": ["candlestick phone"], "forbidden_props": ["computer"], "density": "low", "lighting_setup": "single lamp"}}}
+    p = scene_prompt(sb, sc, "He waited.")
+    assert "federal office (1931)" in p and "candlestick phone" in p and "Do not show: computer" in p
+    assert "green banker's lamp" in p and "Sparse" in p and "single lamp" in p

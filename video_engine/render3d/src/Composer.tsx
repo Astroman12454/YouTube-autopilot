@@ -22,7 +22,9 @@ export type GenSpec = {
   wall?: { style: string; color: string };
   floor?: { style: string; color: string };
   backdrop?: "city" | "suburb" | "forest" | "hills" | "water" | "desert" | "none";
-  light?: { type: string; x: number; color?: string };
+  light?: { type: string; x: number; color?: string; shadow?: "soft" | "hard"; haze?: boolean };
+  tint?: string;                               // sesgo de paleta de la escena (tónica / continuidad)
+  density?: "low" | "medium" | "high";
   items: GenItem[];
 };
 
@@ -238,25 +240,97 @@ const Backdrop: React.FC<{ kind: string; time: string }> = ({ kind, time }) => {
   return null;
 };
 
+const lightColor = (L: { type: string; color?: string }) =>
+  L.color ?? (L.type === "neon" ? "#ff4fb0" : L.type === "tv" ? "#7fb2ff" : L.type === "moon" ? "#a9c2ff" : L.type === "spot" ? "#f4f0e0" : "#ffd28a");
+
 const Lighting: React.FC<{ spec: GenSpec; t: number }> = ({ spec, t }) => {
   const L = spec.light ?? { type: spec.time === "night" ? "lamp" : "window", x: 0.5 };
   const lx = Math.max(0, Math.min(1, L.x ?? 0.5)) * W;
-  const col = L.color ?? (L.type === "neon" ? "#ff4fb0" : L.type === "tv" ? "#7fb2ff" : L.type === "moon" ? "#a9c2ff" : "#ffd28a");
+  const col = lightColor(L);
   const phase = Math.floor(t * 3) % 2 === 0;
+  if (L.type === "blinds") {
+    // luz de persiana (motivo noir): bandas diagonales cálidas desde la ventana
+    const slats = Array.from({ length: 9 });
+    return (
+      <g style={{ mixBlendMode: "screen" }}>
+        {slats.map((_, i) => {
+          const y0 = 260 + i * 70;
+          const drift = Math.sin(t * 0.6) * 6;
+          return <polygon key={i} points={`${lx - 260},${y0 + drift} ${lx + 40},${y0 + drift} ${lx + 640},${y0 + 520 + drift} ${lx + 340},${y0 + 520 + drift}`}
+            fill={col} opacity={0.13} />;
+        })}
+      </g>
+    );
+  }
   return (
     <g style={{ mixBlendMode: "screen" }}>
       <defs><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor={col} stopOpacity={0.55} /><stop offset="1" stopColor={col} stopOpacity={0} /></radialGradient></defs>
       {L.type === "police"
         ? <g><defs><radialGradient id="pr" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor={phase ? "#ff2828" : "#3c6eff"} stopOpacity={0.5} /><stop offset="1" stopColor={phase ? "#ff2828" : "#3c6eff"} stopOpacity={0} /></radialGradient></defs>
             <circle cx={lx} cy={GEN_GROUND - 300} r={700} fill="url(#pr)" /></g>
-        : L.type === "overhead"
-          ? <polygon points={`${lx - 60},0 ${lx + 60},0 ${lx + 420},${H} ${lx - 420},${H}`} fill={col} opacity={0.12 + 0.02 * Math.sin(t * 2)} />
-          : L.type === "window" || L.type === "sun"
-            ? <polygon points={`${lx - 160},300 ${lx + 160},300 ${lx + 520},${H} ${lx - 200},${H}`} fill={col} opacity={0.16} />
-            : <circle cx={lx} cy={GEN_GROUND - 500} r={560 + (L.type === "tv" ? Math.sin(t * 17) * 30 : Math.sin(t * 3) * 8)} fill="url(#glow)" />}
+        : L.type === "spot"
+          ? <g><polygon points={`${lx - 40},0 ${lx + 40},0 ${lx + 300},${GEN_GROUND + 120} ${lx - 300},${GEN_GROUND + 120}`} fill={col} opacity={0.2} />
+              <ellipse cx={lx} cy={GEN_GROUND + 110} rx={320} ry={60} fill={col} opacity={0.18} /></g>
+          : L.type === "overhead"
+            ? <polygon points={`${lx - 60},0 ${lx + 60},0 ${lx + 420},${H} ${lx - 420},${H}`} fill={col} opacity={0.12 + 0.02 * Math.sin(t * 2)} />
+            : L.type === "window" || L.type === "sun"
+              ? <polygon points={`${lx - 160},300 ${lx + 160},300 ${lx + 520},${H} ${lx - 200},${H}`} fill={col} opacity={0.16} />
+              : <circle cx={lx} cy={GEN_GROUND - 500} r={560 + (L.type === "tv" ? Math.sin(t * 17) * 30 : Math.sin(t * 3) * 8)} fill="url(#glow)" />}
     </g>
   );
 };
+
+/** Sombra dura: todo lo que queda lejos de la fuente de luz cae a negro (evita la luz plana). */
+const ShadowFalloff: React.FC<{ spec: GenSpec }> = ({ spec }) => {
+  const L = spec.light;
+  if (!L || L.shadow !== "hard") return null;
+  const cx = Math.max(0, Math.min(1, L.x ?? 0.5));
+  const cy = L.type === "spot" || L.type === "overhead" ? 0.62 : 0.5;
+  return (
+    <g style={{ mixBlendMode: "multiply" }}>
+      <defs><radialGradient id="falloff" cx={cx} cy={cy} r="0.75">
+        <stop offset="0.25" stopColor="#ffffff" stopOpacity={0} /><stop offset="1" stopColor="#05060a" stopOpacity={0.62} />
+      </radialGradient></defs>
+      <rect width={W} height={H} fill="url(#falloff)" />
+    </g>
+  );
+};
+
+/** Bruma: velo suave y un haz visible de la fuente de luz (profundidad y atmósfera). */
+const Haze: React.FC<{ spec: GenSpec; t: number }> = ({ spec, t }) => {
+  if (!spec.light?.haze) return null;
+  const col = lightColor(spec.light);
+  const lx = Math.max(0, Math.min(1, spec.light.x ?? 0.5)) * W;
+  return (
+    <g>
+      <defs><linearGradient id="hz" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#c8ccd4" stopOpacity={0} /><stop offset="0.55" stopColor="#c8ccd4" stopOpacity={0.14} /><stop offset="1" stopColor="#c8ccd4" stopOpacity={0.05} />
+      </linearGradient></defs>
+      <rect width={W} height={H} fill="url(#hz)" />
+      <polygon points={`${lx - 30},120 ${lx + 30},120 ${lx + 260 + Math.sin(t) * 10},${GEN_GROUND} ${lx - 200},${GEN_GROUND}`}
+        fill={col} opacity={0.07} style={{ mixBlendMode: "screen" }} />
+    </g>
+  );
+};
+
+/** Profundidad: perspectiva aérea entre el fondo y la capa media (lo lejano se aclara/tiñe un poco). */
+const DepthVeil: React.FC<{ spec: GenSpec }> = ({ spec }) => {
+  const c = spec.tint ?? (spec.time === "night" ? "#1a2030" : "#9aa4ae");
+  return (
+    <g>
+      <defs><linearGradient id="dv" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor={c} stopOpacity={0.2} /><stop offset="0.7" stopColor={c} stopOpacity={0.08} /><stop offset="1" stopColor={c} stopOpacity={0} />
+      </linearGradient></defs>
+      <rect width={W} height={GEN_GROUND} fill="url(#dv)" />
+    </g>
+  );
+};
+
+/** Sesgo de paleta de la escena (continuidad del episodio). */
+const Tint: React.FC<{ spec: GenSpec }> = ({ spec }) =>
+  spec.tint && /^#[0-9a-fA-F]{6}$/.test(spec.tint)
+    ? <rect width={W} height={H} fill={spec.tint} opacity={0.22} style={{ mixBlendMode: "soft-light" }} />
+    : null;
 
 const Weather: React.FC<{ kind?: string; t: number }> = ({ kind, t }) => {
   if (kind === "rain" || kind === "snow")
@@ -313,9 +387,13 @@ export const ComposedBack: React.FC<{ spec: GenSpec; t: number }> = ({ spec, t }
         return <g key={i} transform={`translate(${x} ${y}) scale(${s})`}>{WALL[it.type](it.color ?? "#6e5236", t, night)}</g>;
       })}
       {placeFloor(items, "back", t)}
+      <DepthVeil spec={spec} />
       {placeFloor(items, "mid", t)}
       {night && <rect width={W} height={H} fill="rgba(5,8,20,.16)" />}
+      <Tint spec={spec} />
+      <ShadowFalloff spec={spec} />
       <Lighting spec={spec} t={t} />
+      <Haze spec={spec} t={t} />
     </g>
   );
 };
