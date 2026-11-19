@@ -344,3 +344,12 @@ def test_image_prompt_uses_director_brief():
     p = scene_prompt(sb, sc, "He waited.")
     assert "federal office (1931)" in p and "candlestick phone" in p and "Do not show: computer" in p
     assert "green banker's lamp" in p and "Sparse" in p and "single lamp" in p
+
+
+def test_director_keeps_scenes_readable():
+    from video_engine import scene_director as sd
+    spec = sd.sanitize_spec({"kind": "interior", "wall": {"style": "plain", "color": "#0a0a0a"},
+                             "light": {"type": "spot", "x": 0.05, "shadow": "hard"},
+                             "items": [{"type": "desk", "layer": "mid", "x": 0.5}, {"type": "cash", "layer": "mid", "x": 0.5}]}, "noir")
+    assert sd._lum(spec["wall"]["color"]) >= 0.12
+    assert spec["light"]["x"] == 0.3 and spec["light"]["shadow"] == "soft"

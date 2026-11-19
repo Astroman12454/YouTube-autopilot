@@ -94,4 +94,5 @@ ilustraciones IA (`image_scenes.brief_text`).
 iguales, una de cada tres pasa a baja. **Luz**: tipos nuevos `blinds` (persiana noir) y `spot` (cono duro);
 `light.color`, `light.shadow` (soft|hard → caída a negro), `light.haze` (bruma con haz visible) y `spec.tint`
 (sesgo de paleta). Lo que el director no concrete se completa con la tónica del episodio (`MOOD_LIGHT`, las 10
-tónicas de la música). Siempre se añade un velo de profundidad entre el fondo y la capa media.
+tónicas de la música). Siempre se añade un velo de profundidad entre el fondo y la capa media. **Legibilidad** (`readable`): paredes casi
+negras se aclaran, sin sombra dura sobre paredes oscuras y los focos `spot`/`overhead` apuntan a x 0,3–0,7.

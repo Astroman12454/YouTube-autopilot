@@ -222,18 +222,45 @@ def sanitize_spec(spec: dict, mood: str | None = None, forbidden: list[str] | No
     return mood_light(enrich(out), mood)
 
 
+def _lum(hex_: str) -> float:
+    n = int(hex_[1:], 16)
+    return (0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255
+
+
+def _lift(hex_: str, target: float) -> str:
+    k = target / max(_lum(hex_), 0.01)
+    n = int(hex_[1:], 16)
+    return "#" + "".join(f"{min(255, round(((n >> sh) & 255) * k + 12)):02x}" for sh in (16, 8, 0))
+
+
+def readable(spec: dict) -> dict:
+    """Legibilidad primero (spec §4.1): paredes casi negras se aclaran, la sombra dura no se apila sobre un
+    fondo ya oscuro y los focos apuntan a la zona del sujeto, no al borde."""
+    for key in ("wall", "floor"):
+        v = spec.get(key)
+        if isinstance(v, dict) and HEX.match(str(v.get("color", ""))) and _lum(v["color"]) < 0.12:
+            v["color"] = _lift(v["color"], 0.16)
+    li = spec.get("light") or {}
+    wall = (spec.get("wall") or {}).get("color", "")
+    if li.get("shadow") == "hard" and spec.get("kind") == "interior" and HEX.match(str(wall)) and _lum(wall) < 0.25:
+        li["shadow"] = "soft"
+    if li.get("type") in ("spot", "overhead"):
+        li["x"] = round(max(0.3, min(0.7, li.get("x", 0.5))), 3)
+    return spec
+
+
 def mood_light(spec: dict, mood: str | None) -> dict:
     """Completa la luz con la tónica del episodio sin pisar lo que el director haya decidido."""
     m = MOOD_LIGHT.get(mood or "")
     if not m:
-        return spec
+        return readable(spec)
     li = spec.setdefault("light", {"type": m["type"], "x": 0.7})
     if li.get("type") not in ("moon", "neon", "tv", "police") or li.get("type") == m["type"]:
         li.setdefault("color", m["color"])   # luna, neón, tele y sirena conservan su color propio
     li.setdefault("shadow", m["shadow"])
     li.setdefault("haze", m["haze"] or spec.get("weather") == "fog")
     spec.setdefault("tint", m["tint"])
-    return spec
+    return readable(spec)
 
 
 def enrich(spec: dict) -> dict:

@@ -289,7 +289,7 @@ const ShadowFalloff: React.FC<{ spec: GenSpec }> = ({ spec }) => {
   return (
     <g style={{ mixBlendMode: "multiply" }}>
       <defs><radialGradient id="falloff" cx={cx} cy={cy} r="0.75">
-        <stop offset="0.25" stopColor="#ffffff" stopOpacity={0} /><stop offset="1" stopColor="#05060a" stopOpacity={0.62} />
+        <stop offset="0.35" stopColor="#ffffff" stopOpacity={0} /><stop offset="1" stopColor="#05060a" stopOpacity={0.45} />
       </radialGradient></defs>
       <rect width={W} height={H} fill="url(#falloff)" />
     </g>
