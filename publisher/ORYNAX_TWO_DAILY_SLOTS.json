@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "brand": "ORYNAX",
+  "timezone": "Europe/Madrid",
+  "effective_campaign_date": "2026-11-20",
+  "unique_videos_per_campaign_day": 2,
+  "platform_slots": {
+    "youtube": [
+      "18:00",
+      "23:00"
+    ],
+    "tiktok": [
+      "19:00",
+      "00:00+1d"
+    ],
+    "instagram": [
+      "20:00",
+      "01:00+1d"
+    ]
+  },
+  "publication_rule": "SAME_TWO_EPISODES_ON_ALL_THREE_NETWORKS",
+  "rollout_status": "TIMETABLE_CONFIGURED_PUBLISHING_REQUIRES_REVIEWED_VIDEO_APPROVAL",
+  "restrictions": [
+    "Existing 2026-11-19 scheduled Buffer posts unchanged",
+    "Do not duplicate an existing episode/platform Buffer claim",
+    "Do not exceed two YouTube posts per Spanish calendar day on Free Buffer",
+    "Don't treat a schedule as confirmed Buffer post",
+    "Each video must pass final audiovisual review, SHA-pinned editorial approval and platform-specific metadata"
+  ],
+  "notes": "Campaign dates differ from physical calendar dates for the 00:00 and 01:00 slots; optimize later using 24h/72h analytics."
+}
