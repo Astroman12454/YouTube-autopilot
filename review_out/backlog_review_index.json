@@ -1,0 +1,350 @@
+[
+  {
+    "episode_id": "2026-11-19-al-capone-1931-01-en",
+    "sha256": "5c86673d68928279db4c3055c2a01d10f6367b9d3f64b6260bc30e95d6d8ceac",
+    "size_bytes": 32536968,
+    "video_duration_s": 58.81,
+    "ready_for_publish": true,
+    "render_status": "succeeded",
+    "qa_checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "58.81s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "subtitles_burned": false,
+    "synthetic_media": true,
+    "visual_fallbacks": [
+      "s06: c\u00e1mara 'static' repetida \u2192 'dolly_in' (variedad de planos)"
+    ],
+    "warnings": [],
+    "frame_grid": "review_out/2026-11-19-al-capone-1931-01-en/contact_sheet.b64"
+  },
+  {
+    "episode_id": "2026-11-19-baby-face-nelson-1934-01-en",
+    "sha256": "a73fc64dba7114987a9c3875f37b718850af6694f9a760608d57d564eaaff2cf",
+    "size_bytes": 7419203,
+    "video_duration_s": 40.71,
+    "ready_for_publish": true,
+    "render_status": "succeeded",
+    "qa_checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "40.71s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "subtitles_burned": false,
+    "synthetic_media": true,
+    "visual_fallbacks": [
+      "s04: 'timeline' sin datos \u2192 tarjeta de t\u00edtulo",
+      "s07: 'timeline' sin datos \u2192 tarjeta de t\u00edtulo",
+      "s08: 'evidence_board' sin datos \u2192 tarjeta de t\u00edtulo"
+    ],
+    "warnings": [],
+    "frame_grid": "review_out/2026-11-19-baby-face-nelson-1934-01-en/contact_sheet.b64"
+  },
+  {
+    "episode_id": "2026-11-19-john-dillinger-1934-01-en",
+    "sha256": "42fe074510250fb81bd21451850d97d2e183729986aca0168427bce0588945bd",
+    "size_bytes": 7512235,
+    "video_duration_s": 42.0,
+    "ready_for_publish": true,
+    "render_status": "succeeded",
+    "qa_checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "42.00s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "subtitles_burned": false,
+    "synthetic_media": true,
+    "visual_fallbacks": [
+      "s04: 'timeline' sin datos \u2192 tarjeta de t\u00edtulo",
+      "s07: 'timeline' sin datos \u2192 tarjeta de t\u00edtulo",
+      "s08: 'evidence_board' sin datos \u2192 tarjeta de t\u00edtulo"
+    ],
+    "warnings": [],
+    "frame_grid": "review_out/2026-11-19-john-dillinger-1934-01-en/contact_sheet.b64"
+  },
+  {
+    "episode_id": "2026-11-19-duquesne-spy-ring-1941-01-en",
+    "sha256": "e481111a32f4d6cc9ac115fd11af2f698b7ac20d4ac5dd64a19ee9df5ffa8431",
+    "size_bytes": 8606141,
+    "video_duration_s": 47.8,
+    "ready_for_publish": true,
+    "render_status": "succeeded",
+    "qa_checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "47.80s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "subtitles_burned": false,
+    "synthetic_media": true,
+    "visual_fallbacks": [
+      "s04: 'timeline' sin datos \u2192 tarjeta de t\u00edtulo",
+      "s07: 'timeline' sin datos \u2192 tarjeta de t\u00edtulo",
+      "s08: 'evidence_board' sin datos \u2192 tarjeta de t\u00edtulo"
+    ],
+    "warnings": [],
+    "frame_grid": "review_out/2026-11-19-duquesne-spy-ring-1941-01-en/contact_sheet.b64"
+  },
+  {
+    "episode_id": "2026-11-19-enron-2001-01-en",
+    "sha256": "41677ee57374060982acc17c8d15d82767f603e5ce8937b6c8d18097390f3561",
+    "size_bytes": 8022376,
+    "video_duration_s": 42.8,
+    "ready_for_publish": true,
+    "render_status": "succeeded",
+    "qa_checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "42.80s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "subtitles_burned": false,
+    "synthetic_media": true,
+    "visual_fallbacks": [
+      "s04: 'timeline' sin datos \u2192 tarjeta de t\u00edtulo",
+      "s07: 'timeline' sin datos \u2192 tarjeta de t\u00edtulo",
+      "s08: 'evidence_board' sin datos \u2192 tarjeta de t\u00edtulo"
+    ],
+    "warnings": [],
+    "frame_grid": "review_out/2026-11-19-enron-2001-01-en/contact_sheet.b64"
+  },
+  {
+    "episode_id": "2026-11-18-gardner-museum-1990-01-en",
+    "sha256": "7554b9e591546bd53757e0beb6ba77f67bb02fd1195a1fdc17adea7514e825b9",
+    "size_bytes": 8441284,
+    "video_duration_s": 45.74,
+    "ready_for_publish": true,
+    "render_status": "succeeded",
+    "qa_checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "45.74s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "subtitles_burned": false,
+    "synthetic_media": true,
+    "visual_fallbacks": [],
+    "warnings": [],
+    "frame_grid": "review_out/2026-11-18-gardner-museum-1990-01-en/contact_sheet.b64"
+  },
+  {
+    "episode_id": "2026-11-19-alcatraz-escape-1962-03-en",
+    "sha256": "5b7035edeff6165587e5c64f1bde749a480af49bafb2e4f32b0ee6f748b58030",
+    "size_bytes": 17863235,
+    "video_duration_s": 46.62,
+    "ready_for_publish": true,
+    "render_status": "succeeded",
+    "qa_checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "46.62s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "subtitles_burned": false,
+    "synthetic_media": true,
+    "visual_fallbacks": [],
+    "warnings": [],
+    "frame_grid": "review_out/2026-11-19-alcatraz-escape-1962-03-en/contact_sheet.b64"
+  },
+  {
+    "episode_id": "2026-11-18-chicago-tylenol-1982-01-en",
+    "sha256": "705c0924349140473405012a43e27526166f9b65658160dbe8b33a9bc04a282a",
+    "size_bytes": 8330748,
+    "video_duration_s": 48.19,
+    "ready_for_publish": true,
+    "render_status": "succeeded",
+    "qa_checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "48.19s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "subtitles_burned": null,
+    "synthetic_media": true,
+    "visual_fallbacks": null,
+    "warnings": [],
+    "frame_grid": "review_out/2026-11-18-chicago-tylenol-1982-01-en/contact_sheet.b64"
+  },
+  {
+    "episode_id": "2026-11-18-jarabo-drycleaner-04-en",
+    "sha256": "c52d4615269c418d79b19204a04985c72adf19970177797a9d8aa4829c39b187",
+    "size_bytes": 8470308,
+    "video_duration_s": 45.23,
+    "ready_for_publish": true,
+    "render_status": "succeeded",
+    "qa_checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "45.23s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "subtitles_burned": null,
+    "synthetic_media": true,
+    "visual_fallbacks": null,
+    "warnings": [],
+    "frame_grid": "review_out/2026-11-18-jarabo-drycleaner-04-en/contact_sheet.b64"
+  },
+  {
+    "episode_id": "2026-11-18-lindbergh-ransom-1932-02-en",
+    "sha256": "e2d0271b849fc5f06e228d440deca02c225022452566cbb7e338af5a295df2ac",
+    "size_bytes": 5941654,
+    "video_duration_s": 46.43,
+    "ready_for_publish": true,
+    "render_status": "succeeded",
+    "qa_checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "46.43s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "subtitles_burned": false,
+    "synthetic_media": true,
+    "visual_fallbacks": null,
+    "warnings": [],
+    "frame_grid": "review_out/2026-11-18-lindbergh-ransom-1932-02-en/contact_sheet.b64"
+  }
+]
