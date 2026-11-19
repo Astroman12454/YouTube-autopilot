@@ -1,0 +1,83 @@
+name: ORYNAX - Direct YouTube Short Upload (OAuth, no Buffer)
+on:
+  workflow_dispatch:
+    inputs:
+      episode_id:
+        description: 'Exact, SHA-approved episode (Brinks recovery first)'
+        required: true
+        type: string
+        default: '2026-11-19-brinks-robbery-1950-01-en'
+      confirm_episode_id:
+        description: 'Re-enter the exact episode id to confirm a LIVE YouTube upload'
+        required: true
+        type: string
+      execute:
+        description: 'Upload publicly to YouTube now? (false = safe dry-run)'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: orynax-direct-youtube-single-flight
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      YT_OAUTH_CLIENT_ID: ${{ secrets.YT_OAUTH_CLIENT_ID }}
+      YT_OAUTH_CLIENT_SECRET: ${{ secrets.YT_OAUTH_CLIENT_SECRET }}
+      YT_OAUTH_REFRESH_TOKEN: ${{ secrets.YT_OAUTH_REFRESH_TOKEN }}
+      YT_EXPECTED_CHANNEL_ID: ${{ vars.YT_EXPECTED_CHANNEL_ID }}
+      ORYNAX_YOUTUBE_DIRECT_ENABLED: ${{ inputs.execute && 'YES' || 'NO' }}
+      ORYNAX_OWNER_CONFIRMED_EPISODE: ${{ inputs.confirm_episode_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Only repository owner may approve upload
+        env:
+          EP: ${{ inputs.episode_id }}
+          EP_CONFIRM: ${{ inputs.confirm_episode_id }}
+          REQUESTED_EXECUTE: ${{ inputs.execute && 'YES' || 'NO' }}
+        run: |
+          if [ "$GITHUB_ACTOR" != "$GITHUB_REPOSITORY_OWNER" ]; then
+            echo "Only repository owner may run this uploader"; exit 1
+          fi
+          if [ "$REQUESTED_EXECUTE" = "YES" ] && [ "$EP" != "$EP_CONFIRM" ]; then
+            echo "YouTube upload requires exact episode re-confirmation"; exit 1
+          fi
+      - name: Test direct uploader validators
+        run: PYTHONPATH=publisher python3 -m unittest discover -s publisher -p 'test_youtube_direct.py' -v
+      - name: Download exact video from private renders branch
+        env:
+          EP: ${{ inputs.episode_id }}
+        run: |
+          python3 - <<'PY'
+          import os,re
+          if not re.fullmatch(r'20\d{2}-\d{2}-\d{2}-[a-z0-9-]+-en',os.environ['EP']):raise SystemExit("Bad episode")
+          PY
+          git fetch --depth=1 origin renders
+          git show "origin/renders:renders_out/$EP/manifest.json" > /tmp/orynax-yt-manifest.json
+          git show "origin/renders:renders_out/$EP/final.mp4" > /tmp/orynax-yt-final.mp4
+      - name: SHA-pinned direct YouTube upload, never Buffer
+        env:
+          EP: ${{ inputs.episode_id }}
+          REQUESTED_EXECUTE: ${{ inputs.execute && 'YES' || 'NO' }}
+        run: |
+          args=()
+          if [ "$REQUESTED_EXECUTE" = YES ]; then args+=(--execute); fi
+          PYTHONPATH=publisher python3 publisher/youtube_direct.py \
+            --episode-id "$EP" --video /tmp/orynax-yt-final.mp4 \
+            --manifest /tmp/orynax-yt-manifest.json \
+            --editorial "publisher/editorials/$EP.json" \
+            --approval "publisher/approvals/$EP.json" \
+            --report /tmp/orynax-youtube-direct-result.json "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orynax-youtube-direct-result
+          path: /tmp/orynax-youtube-direct-result.json
+          retention-days: 30
