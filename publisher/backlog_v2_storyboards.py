@@ -556,8 +556,18 @@ def lindbergh():
     segs = {s["scene_id"]: s for s in sb["narration"]["segments"]}
     segs["s01"]["text"] = "A ladder, a ransom note, and an empty nursery. This was the Lindbergh kidnapping."
     sc = {s["scene_id"]: s for s in sb["scenes"]}
-    st = sc["s01"]["staging"]
-    st["props"] = sorted(set(st.get("props") or []) | {"ladder"})
+    # El render del 20/11 mostró que el director visual sustituía el exterior con la escalera por un dormitorio
+    # (sin escalera en el gancho) y componía una noche con niebla sin bordes: se fijan las escenas clave.
+    for sid, cam in (("s01", "dolly_in"), ("s04", "wide")):
+        st = sc[sid]["staging"]
+        st.update({"setting": "nursery_exterior_1932", "spec_locked": True, "required_props": ["ladder"], "camera": cam})
+        st["props"] = sorted(set(st.get("props") or []) | {"ladder"})
+        st.pop("spec", None)
+    sc["s03"]["staging"].update({"setting": "generated", "spec_locked": True, "required_props": ["window"], "figures": [],
+                                 "spec": interior("wallpaper", "#6a6a5a", "wood", "#4a3526", "moon", "#a9c8d8", [
+                                     it("window", "wall", 0.5, 1.2, 0.3), it("bed", "mid", 0.5, 0.8, color="#d8d0c0"),
+                                     it("rug", "back", 0.5, 1.0, color="#6a4a3a"), it("frame", "wall", 0.18, 0.7, 0.3),
+                                     it("armchair", "mid", 0.15, 0.9, color="#5a6a5a")], tint="#2c4450")})
     sc["s06"]["board"] = {"title": "FOLLOWING THE MONEY", "items": [{"type": "note", "text": "Ransom paid in gold certificates"},
                                                                     {"type": "document", "text": "Serial numbers tracked"},
                                                                     {"type": "photo_placeholder", "text": "Ransom money"}], "links": [[0, 1], [1, 2]]}

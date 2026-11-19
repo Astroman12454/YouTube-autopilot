@@ -258,6 +258,10 @@
         "figures": [],
         "props": [
           "ladder"
+        ],
+        "spec_locked": true,
+        "required_props": [
+          "ladder"
         ]
       }
     },
@@ -318,11 +322,80 @@
       "label": "Illustration",
       "lower_third": null,
       "staging": {
-        "setting": "nursery_exterior_1932",
+        "setting": "generated",
         "camera": "dolly_in",
         "lighting": "moonlight",
         "figures": [],
-        "props": []
+        "props": [],
+        "spec_locked": true,
+        "required_props": [
+          "window"
+        ],
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "wallpaper",
+            "color": "#6a6a5a"
+          },
+          "floor": {
+            "style": "wood",
+            "color": "#4a3526"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "moon",
+            "x": 0.65,
+            "color": "#a9c8d8",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "window",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.2,
+              "flip": false,
+              "y": 0.3
+            },
+            {
+              "type": "bed",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#d8d0c0"
+            },
+            {
+              "type": "rug",
+              "layer": "back",
+              "x": 0.5,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#6a4a3a"
+            },
+            {
+              "type": "frame",
+              "layer": "wall",
+              "x": 0.18,
+              "scale": 0.7,
+              "flip": false,
+              "y": 0.3
+            },
+            {
+              "type": "armchair",
+              "layer": "mid",
+              "x": 0.15,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#5a6a5a"
+            }
+          ],
+          "tint": "#2c4450"
+        }
       }
     },
     {
@@ -351,10 +424,14 @@
       "lower_third": null,
       "staging": {
         "setting": "nursery_exterior_1932",
-        "camera": "dolly_in",
+        "camera": "wide",
         "lighting": "moonlight",
         "figures": [],
         "props": [
+          "ladder"
+        ],
+        "spec_locked": true,
+        "required_props": [
           "ladder"
         ]
       }
