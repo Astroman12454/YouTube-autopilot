@@ -860,7 +860,7 @@
         "location": "generated",
         "lighting": "lamp"
       },
-      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Lonely roadside ditch near a cemetery fence at night, an abandoned car, fog; no body shown.",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Lonely roadside ditch near a cemetery fence at night, an abandoned car; no body shown.",
       "evidence_basis": {
         "claim_ids": [
           "c8"
@@ -878,7 +878,7 @@
         "spec": {
           "kind": "exterior",
           "time": "night",
-          "weather": "fog",
+          "weather": "clear",
           "density": "medium",
           "backdrop": "hills",
           "floor": {
@@ -890,7 +890,7 @@
             "x": 0.7,
             "color": "#a9c8d8",
             "shadow": "hard",
-            "haze": true
+            "haze": false
           },
           "items": [
             {
@@ -923,7 +923,14 @@
               "x": 0.82,
               "scale": 0.8,
               "flip": false,
-              "color": "#2a2a2a"
+              "color": "#3a3a3a"
+            },
+            {
+              "type": "streetlamp",
+              "layer": "back",
+              "x": 0.1,
+              "scale": 1.0,
+              "flip": false
             }
           ]
         },
