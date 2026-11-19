@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-19",
+  "kind": "INDEPENDENT_LIMITED_VISUAL_QA",
+  "scope": "10 original MP4 video samples (ten 5-second-spaced frames each), full generated SRT transcripts available, ffmpeg technical manifests",
+  "sample_limit": "Not frame-by-frame playback; clips could contain unobserved defects. 10-frame samples are only representative.",
+  "statuses": {
+    "2026-11-18-chicago-tylenol-1982-01-en": {
+      "status": "PASS_LIMITED_REVIEW",
+      "severity": "low",
+      "notes": "Visual sampled panels are specific to 1982 cyanide case and illustrate bottle, investigators, public safety packaging. Narration supports factual claims verified against FBI Chicago and FDA documents. Source-linked editorial exists. SHA pin required."
+    },
+    "2026-11-19-al-capone-1931-01-en": {
+      "status": "HOLD_BRAND_MISMATCH",
+      "severity": "high",
+      "notes": "10 sampled frames use detailed monochrome cinematic realism unlike established flat ORYNAX animated look; typography is cut or late in title/sentence. Re-render using original illustrated character system."
+    },
+    "2026-11-19-alcatraz-escape-1962-03-en": {
+      "status": "HOLD_STORY_VISUAL",
+      "severity": "high",
+      "notes": "No sailboat in sample, but raft made of raincoats, dummy heads, vents and tools still aren't clearly depicted. Generic cell/office frames dominate; return key documented escape props and ensure frame-specific semantics."
+    },
+    "2026-11-18-jarabo-drycleaner-04-en": {
+      "status": "HOLD_MIRRORED_TEXT",
+      "severity": "medium",
+      "notes": "At least one illustrated shop sign shows backwards lettering, and some card headings are tiny/cut. Correct mirrored or non-readable wordmarks; then re-review."
+    },
+    "2026-11-18-lindbergh-ransom-1932-02-en": {
+      "status": "HOLD_EMPTY_FRAMES",
+      "severity": "high",
+      "notes": "Several sampled frames almost blank black except partial text; narrative has sparse detail and end slate cropped. Make all scenes informative and render text reliably."
+    },
+    "2026-11-19-duquesne-spy-ring-1941-01-en": {
+      "status": "HOLD_PLACEHOLDER_CARDS",
+      "severity": "critical",
+      "notes": "Most sampled frames are generic CASE FILE cards or black text placeholders, some clipped/unfinished (CASE FILE 04|). Missing illustration of double agent, secret meetings, FBI surveillance."
+    },
+    "2026-11-19-baby-face-nelson-1934-01-en": {
+      "status": "HOLD_PLACEHOLDER_CARDS",
+      "severity": "critical",
+      "notes": "Most of 10 frames are text-only placeholders with truncated narration and black backgrounds; manifest records missing timeline/evidence_board fallback."
+    },
+    "2026-11-19-john-dillinger-1934-01-en": {
+      "status": "HOLD_PLACEHOLDER_CARDS",
+      "severity": "critical",
+      "notes": "Most of 10 frames are black CASE FILE cards and truncated titles; visual engine fallbacks hide timeline/evidence_board missing data."
+    },
+    "2026-11-19-enron-2001-01-en": {
+      "status": "HOLD_PLACEHOLDER_CARDS",
+      "severity": "critical",
+      "notes": "Most of 10 frames are black CASE FILE cards and clipped texts; no financial office, balance sheet or historical scene illustration."
+    },
+    "2026-11-18-gardner-museum-1990-01-en": {
+      "status": "HOLD_GENERIC_CARDS",
+      "severity": "high",
+      "notes": "Mostly black text and evidence/source cards rather than illustrated museum theft; text clipped at frame edges and badly sparse."
+    }
+  }
+}

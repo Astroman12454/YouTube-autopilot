@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-11-18-chicago-tylenol-1982-01-en",
+  "editorial_approved": true,
+  "visual_approved": true,
+  "video_sha256": "705c0924349140473405012a43e27526166f9b65658160dbe8b33a9bc04a282a",
+  "approved_channels": [
+    "youtube",
+    "tiktok",
+    "instagram"
+  ],
+  "authorization": "ORYNAX_APPROVE_LIVE",
+  "reviewed_at": "2026-11-19",
+  "review_scope": "Limited independent sample review: 10 frames directly extracted from exact MP4; complete SRT transcript compared with editorial and claims supported by historical FBI Chicago and FDA source pages. Manifest shows all technical checks passed, no burned subtitles, synthetic-media disclosure. Not a guarantee against off-sample frames/undetected audio faults.",
+  "review_sources": [
+    "https://www.fbi.gov/history/field-office-histories/chicago",
+    "https://www.fda.gov/about-fda/histories-product-regulation/promoting-safe-effective-drugs-100-years",
+    "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cpg-sec-450500-tamper-resistant-packaging-requirements-certain-over-counter-human-drug-products"
+  ],
+  "approval_scope": "User explicitly authorized preparation of 10-video inventory on 2026-11-19. One future controlled Buffer publishing claim only, subject to read-before-write duplicate checks and two daily videos, not an unrestricted unattended release."
+}
