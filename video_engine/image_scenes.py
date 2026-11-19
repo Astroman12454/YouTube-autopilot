@@ -99,6 +99,27 @@ def _call(model: str, key: str, prompt: str, ref_png: bytes | None) -> bytes:
 
 
 CF_MODEL = "@cf/black-forest-labs/flux-2-klein-4b"
+CF_MAX_PROMPT = 1600   # margen bajo el límite del modelo; lo que sobra se recorta de la ficha, nunca del estilo
+
+
+def cf_prompt(sb: dict, scene: dict, sentence: str) -> str:
+    p = scene_prompt(sb, scene, sentence)
+    if len(p) <= CF_MAX_PROMPT:
+        return p
+    base = scene_prompt({**sb, "style": {}}, {**scene, "staging": {k: v for k, v in (scene.get("staging") or {}).items()
+                                                                    if k != "brief"}}, sentence)
+    extra = brief_text(sb, scene)
+    return (base + extra[: max(0, CF_MAX_PROMPT - len(base))]).rsplit(".", 1)[0] + "." if len(base) < CF_MAX_PROMPT \
+        else base[:CF_MAX_PROMPT]
+
+
+def compact_prompt(sb: dict, scene: dict) -> str:
+    """Reintento: solo estilo + lo que se ve, sin nombres reales, narración ni título del caso."""
+    vp = (scene.get("visual_prompt") or "").replace("Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. ", "")
+    b = (scene.get("staging") or {}).get("brief") or {}
+    cues = ", ".join(b.get("historical_cues", [])[:3])
+    return (f"{STYLE}\n\nScene: {vp}" + (f" Period details: {cues}." if cues else "")
+            + " Anonymous people only, seen from behind or in shadow.")[:CF_MAX_PROMPT]
 
 
 def _small_ref(png: bytes) -> bytes:
@@ -196,17 +217,29 @@ def _generate_cf(sb, out_dir, acc, tok, info, log, max_images):
     info.update({"enabled": True, "provider": "cloudflare", "model": CF_MODEL, "spent_usd": 0.0})
     out_dir.mkdir(parents=True, exist_ok=True)
     segs = {g.get("scene_id"): g.get("text", "") for g in (sb.get("narration") or {}).get("segments", [])}
-    result, ref = {}, None
+    result = {}
     targets = [s for s in sb.get("scenes", []) if s.get("shot_type", "reconstruction_3d") == "reconstruction_3d"][:max_images]
     for sc in targets:
         sid = sc["scene_id"]
         png = None
+        # Sin imagen de referencia: con FLUX.2 klein la referencia arrastra el CONTENIDO (una oficina salía como
+        # el bar de la escena anterior). La coherencia de estilo viene del texto (STYLE + anclas del episodio).
+        # 1.º intento: prompt completo (recortado al límite); 2.º, prompt compacto sin nombres ni narración
+        # (el filtro de contenido o la longitud pueden rechazar el primero con HTTP 400).
         for attempt in range(2):
+            prompt = cf_prompt(sb, sc, segs.get(sid, "")) if attempt == 0 else compact_prompt(sb, sc)
             try:
-                png = _call_cf(acc, tok, scene_prompt(sb, sc, segs.get(sid, "")), ref if attempt == 0 else None)
+                png = _call_cf(acc, tok, prompt, None)
+                if attempt:
+                    info["notes"].append(f"{sid}: imagen con prompt compacto")
                 break
             except urllib.error.HTTPError as err:
-                info["notes"].append(f"{sid}: Cloudflare HTTP {err.code}")
+                detail = ""
+                try:
+                    detail = err.read().decode("utf-8", "replace")[:160]
+                except Exception:  # noqa: BLE001
+                    pass
+                info["notes"].append(f"{sid}: Cloudflare HTTP {err.code} {detail}".strip())
                 if err.code in (401, 403, 429):
                     break
             except Exception as err:  # noqa: BLE001
@@ -216,8 +249,6 @@ def _generate_cf(sb, out_dir, acc, tok, info, log, max_images):
         path = out_dir / f"{sid}.png"
         path.write_bytes(png)
         result[sid] = path
-        if ref is None:
-            ref = png
     info["images"] = len(result)
     if log:
         log.log("image_scenes", provider="cloudflare", images=len(result))
