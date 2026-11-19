@@ -11,10 +11,14 @@ on:
         type: string
         default: '2026-11-18-db-cooper-flight-305-01-en'
       execute:
-        description: 'Schedule approved video on all 3 networks (default false)'
+        description: 'Queue approved video on all 3 networks (default false)'
         required: true
         type: boolean
         default: false
+      confirm_episode_id:
+        description: 'For one-time live release: enter the exact episode_id again. Never use for a previously claimed episode.'
+        required: false
+        type: string
   push:
     branches: [main]
     paths:
@@ -49,6 +53,10 @@ jobs:
           ORYNAX_PUBLISH_ENABLED: ${{ vars.ORYNAX_PUBLISH_ENABLED || 'NO' }}
           EP_INPUT: ${{ inputs.episode_id }}
           EXECUTE_INPUT: ${{ inputs.execute && 'YES' || 'NO' }}
+          CONFIRM_EP_INPUT: ${{ inputs.confirm_episode_id }}
+          EVENT_NAME: ${{ github.event_name }}
+          GITHUB_ACTOR_NAME: ${{ github.actor }}
+          GITHUB_OWNER_NAME: ${{ github.repository_owner }}
         run: |
           python3 - <<'PY'
           import json,os,pathlib,re,subprocess
@@ -72,10 +80,25 @@ jobs:
           if [ -f /tmp/episode-id ]; then
             EP=$(cat /tmp/episode-id)
             APPROVAL="publisher/approvals/$EP.json"
-            # Automated schedule only if global switch is YES and specific approval exists.
+            # Automatic mode retains the owner-controlled global OFF switch.
+            # One-time manual mode requires Actions dispatch by repository owner,
+            # execute=true AND retyping the exact episode ID. It never overrides
+            # editorial/visual approvals, exact MP4 SHA, or Issue #1 claims.
             EXECUTE=NO
-            if [ "$ORYNAX_PUBLISH_ENABLED" = "YES" ] && [ -f "$APPROVAL" ]; then EXECUTE=YES; fi
-            if [ "$EXECUTE_INPUT" = "YES" ] && [ "$ORYNAX_PUBLISH_ENABLED" = "YES" ]; then EXECUTE=YES; fi
+            ORYNAX_MANUAL_RELEASE_AUTHORIZED=NO
+            if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+              if [ "$EXECUTE_INPUT" = "YES" ]; then
+                if [ "$GITHUB_ACTOR_NAME" != "$GITHUB_OWNER_NAME" ] || [ "$CONFIRM_EP_INPUT" != "$EP" ]; then
+                  echo "Manual release requires owner and exact episode confirmation" >&2
+                  exit 1
+                fi
+                ORYNAX_MANUAL_RELEASE_AUTHORIZED=YES
+                EXECUTE=YES
+              fi
+            elif [ "$ORYNAX_PUBLISH_ENABLED" = "YES" ] && [ -f "$APPROVAL" ]; then
+              EXECUTE=YES
+            fi
+            export ORYNAX_MANUAL_RELEASE_AUTHORIZED
             ARGS=""
             if [ "$EXECUTE" = "YES" ]; then ARGS="--execute"; fi
             python3 publisher/autopilot_publish.py \

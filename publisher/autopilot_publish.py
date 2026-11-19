@@ -51,8 +51,8 @@ def run_episode(episode_id,manifest,editorial,video_path,approval,execute=False)
   except GateError as err:preflight[p]=str(err)
  if preflight: return {"episode_id":episode_id,"status":"BLOCKED","reasons":preflight}
  if not execute:return {"episode_id":episode_id,"status":"DRY_RUN_APPROVED","sha256":sha}
- if os.getenv("ORYNAX_PUBLISH_ENABLED")!="YES":
-  raise GateError("Owner's global production publishing switch is off")
+ if os.getenv("ORYNAX_PUBLISH_ENABLED")!="YES" and os.getenv("ORYNAX_MANUAL_RELEASE_AUTHORIZED")!="YES":
+  raise GateError("Neither global publishing nor explicitly authorized one-time release is enabled")
  repo=os.getenv("GITHUB_REPOSITORY")
  if not repo or not os.getenv("GH_TOKEN"):
   raise GateError("Missing GitHub ledger identity or token")
