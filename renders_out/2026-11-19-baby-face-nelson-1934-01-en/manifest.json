@@ -1,20 +1,17 @@
 {
   "schema_version": "1.0.0",
   "episode_id": "2026-11-19-baby-face-nelson-1934-01-en",
-  "status": "failed",
-  "ready_for_publish": false,
+  "status": "succeeded",
+  "ready_for_publish": true,
   "warnings": [],
   "scenes": [
     {
       "scene_id": "s01",
       "provider": "render3d",
-      "attempts": 2,
-      "status": "failed",
+      "attempts": 1,
+      "status": "passed",
       "cost_usd": 0.0,
-      "errors": [
-        "render3d falló: \u001b[31m\u001b[41m\u001b[37m Error \u001b[39m\u001b[31m\u001b[49m\u001b[39m \u001b[31minputRange must be strictly monotonically increasing but got [6,6]\u001b[39m\n",
-        "render3d falló: \u001b[31m\u001b[41m\u001b[37m Error \u001b[39m\u001b[31m\u001b[49m\u001b[39m \u001b[31minputRange must be strictly monotonically increasing but got [6,6]\u001b[39m\n"
-      ]
+      "errors": []
     },
     {
       "scene_id": "s02",
@@ -73,7 +70,29 @@
       "errors": []
     }
   ],
-  "qa": {},
+  "qa": {
+    "checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "40.71s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"
+  },
   "disclosure": {
     "synthetic_media": true
   },
@@ -96,24 +115,116 @@
     "mode": "audio_led",
     "voice": "gemini-3.8-flash-tts",
     "scenes": {
-      "s01": 6.2,
-      "s02": 5.17,
-      "s03": 5.33,
-      "s04": 5.35,
-      "s05": 4.35,
-      "s06": 6.42,
-      "s07": 4.43,
-      "s08": 4.93
+      "s01": 6.26,
+      "s02": 4.97,
+      "s03": 5.01,
+      "s04": 4.89,
+      "s05": 4.43,
+      "s06": 5.84,
+      "s07": 4.45,
+      "s08": 4.79
     },
-    "total_s": 42.18
+    "total_s": 40.64
   },
   "cost": {
     "currency": "USD",
     "estimated": 0.02,
     "actual_estimated": 0.0
   },
-  "errors": [
-    "escenas obligatorias sin generar: ['s01']",
-    "duración útil 35.98s"
-  ]
+  "voice": {
+    "mode": "segments",
+    "engines": [
+      "gemini-3.8-flash-tts"
+    ],
+    "placements": [
+      {
+        "scene_id": "s01",
+        "start_s": 0.25,
+        "duration_s": 5.56,
+        "end_s": 5.81,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s02",
+        "start_s": 6.51,
+        "duration_s": 4.27,
+        "end_s": 10.78,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s03",
+        "start_s": 11.48,
+        "duration_s": 4.31,
+        "end_s": 15.79,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s04",
+        "start_s": 16.49,
+        "duration_s": 4.19,
+        "end_s": 20.68,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s05",
+        "start_s": 21.38,
+        "duration_s": 3.73,
+        "end_s": 25.11,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s06",
+        "start_s": 25.81,
+        "duration_s": 5.14,
+        "end_s": 30.95,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s07",
+        "start_s": 31.65,
+        "duration_s": 3.75,
+        "end_s": 35.4,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s08",
+        "start_s": 36.1,
+        "duration_s": 4.09,
+        "end_s": 40.19,
+        "engine": "gemini-3.8-flash-tts"
+      }
+    ],
+    "video_s": 40.64,
+    "overflow": false,
+    "tempo": 1.0,
+    "speech_end_s": 40.19,
+    "silent_tail_s": 0.45
+  },
+  "subtitles": {
+    "path": "runs/2026-11-19-baby-face-nelson-1934-01-en/output/subs.ass",
+    "srt_path": "runs/2026-11-19-baby-face-nelson-1934-01-en/output/subs.srt",
+    "method": "whisper",
+    "lines": 26,
+    "burned": false
+  },
+  "sfx": true,
+  "music": {
+    "source": "synth",
+    "style": "mystery",
+    "volume": 0.3,
+    "mix": {
+      "voice_lufs": -18.4,
+      "music_lufs": -19.6,
+      "gain_db": -8.8,
+      "target_music_below_voice_lu": 10.0
+    }
+  },
+  "cover": "runs/2026-11-19-baby-face-nelson-1934-01-en/output/cover.jpg",
+  "video": {
+    "path": "runs/2026-11-19-baby-face-nelson-1934-01-en/output/final.mp4",
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 40.71,
+    "fps": 30
+  }
 }
