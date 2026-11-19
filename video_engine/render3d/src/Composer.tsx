@@ -380,7 +380,7 @@ const Weather: React.FC<{ kind?: string; t: number }> = ({ kind, t }) => {
       return kind === "snow" ? <circle key={i} cx={x} cy={y} r={4} fill="#fff" opacity={0.8} />
         : <line key={i} x1={x} y1={y} x2={x - 8} y2={y + 44} stroke="rgba(200,210,230,.28)" strokeWidth={2} />;
     })}</g>;
-  if (kind === "fog") return <rect width={W} height={H} fill="rgba(200,205,215,.22)" />;
+  if (kind === "fog") return <rect width={W} height={H} fill="rgba(200,205,215,.10)" />;   // .22 borraba los bordes: planos "vacíos" en la puerta visual
   return null;
 };
 
