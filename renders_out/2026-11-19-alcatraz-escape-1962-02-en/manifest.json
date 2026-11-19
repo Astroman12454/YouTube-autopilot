@@ -1,0 +1,261 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026-11-19-alcatraz-escape-1962-02-en",
+  "status": "succeeded",
+  "ready_for_publish": true,
+  "warnings": [],
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s02",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s03",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s04",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s05",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s06",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s07",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s08",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s09",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s10",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    }
+  ],
+  "qa": {
+    "checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "49.67s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"
+  },
+  "disclosure": {
+    "synthetic_media": true
+  },
+  "visual_director": [
+    "director visual: gemini-flash-latest → HTTP 503",
+    "director visual: gemini-omni-flash-preview → HTTP 429",
+    "director visual (gemini-3-flash-preview): 9/9 escenas compuestas"
+  ],
+  "visual_fallbacks": [],
+  "plan": {
+    "provider": "render3d",
+    "resolution": "720p",
+    "video_seconds": 40.0,
+    "est_total_usd": 0.02,
+    "est_with_retries_usd": 0.02,
+    "limit_usd": 0.5
+  },
+  "timing": {
+    "mode": "audio_led",
+    "voice": "gemini-3.8-flash-tts",
+    "scenes": {
+      "s01": 5.68,
+      "s02": 5.15,
+      "s03": 5.05,
+      "s04": 4.53,
+      "s05": 5.27,
+      "s06": 4.93,
+      "s07": 4.49,
+      "s08": 4.59,
+      "s09": 4.67,
+      "s10": 5.23
+    },
+    "total_s": 49.59
+  },
+  "cost": {
+    "currency": "USD",
+    "estimated": 0.02,
+    "actual_estimated": 0.0
+  },
+  "voice": {
+    "mode": "segments",
+    "engines": [
+      "gemini-3.8-flash-tts"
+    ],
+    "placements": [
+      {
+        "scene_id": "s01",
+        "start_s": 0.25,
+        "duration_s": 4.98,
+        "end_s": 5.23,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s02",
+        "start_s": 5.93,
+        "duration_s": 4.45,
+        "end_s": 10.38,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s03",
+        "start_s": 11.08,
+        "duration_s": 4.35,
+        "end_s": 15.43,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s04",
+        "start_s": 16.13,
+        "duration_s": 3.83,
+        "end_s": 19.96,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s05",
+        "start_s": 20.66,
+        "duration_s": 4.57,
+        "end_s": 25.23,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s06",
+        "start_s": 25.93,
+        "duration_s": 4.23,
+        "end_s": 30.16,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s07",
+        "start_s": 30.86,
+        "duration_s": 3.79,
+        "end_s": 34.65,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s08",
+        "start_s": 35.35,
+        "duration_s": 3.89,
+        "end_s": 39.24,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s09",
+        "start_s": 39.94,
+        "duration_s": 3.97,
+        "end_s": 43.91,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s10",
+        "start_s": 44.61,
+        "duration_s": 4.53,
+        "end_s": 49.14,
+        "engine": "gemini-3.8-flash-tts"
+      }
+    ],
+    "video_s": 49.59,
+    "overflow": false,
+    "tempo": 1.0,
+    "speech_end_s": 49.14,
+    "silent_tail_s": 0.45
+  },
+  "subtitles": {
+    "path": "runs/2026-11-19-alcatraz-escape-1962-02-en/output/subs.ass",
+    "srt_path": "runs/2026-11-19-alcatraz-escape-1962-02-en/output/subs.srt",
+    "method": "whisper",
+    "lines": 31,
+    "burned": false
+  },
+  "sfx": true,
+  "music": {
+    "source": "synth",
+    "style": "mystery",
+    "volume": 0.3,
+    "mix": {
+      "voice_lufs": -18.3,
+      "music_lufs": -19.5,
+      "gain_db": -8.8,
+      "target_music_below_voice_lu": 10.0
+    }
+  },
+  "cover": "runs/2026-11-19-alcatraz-escape-1962-02-en/output/cover.jpg",
+  "video": {
+    "path": "runs/2026-11-19-alcatraz-escape-1962-02-en/output/final.mp4",
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 49.67,
+    "fps": 30
+  }
+}
