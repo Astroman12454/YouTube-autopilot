@@ -275,3 +275,17 @@ def test_image_scenes_budget(monkeypatch, tmp_path):
     calls.clear()
     imgs, info = im.generate(sb, tmp_path, 1)
     assert list(imgs) == ["s1", "s2"] and calls == [None, b"PNG"]   # la 1.ª imagen es referencia de estilo
+
+
+def test_image_scenes_cloudflare_first(monkeypatch, tmp_path):
+    from video_engine import image_scenes as im
+    sb = {"case": {}, "cast": [], "narration": {"segments": []},
+          "scenes": [{"scene_id": "s1"}, {"scene_id": "s2"}, {"scene_id": "s3", "shot_type": "document"}]}
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "a")
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "t")
+    refs = []
+    monkeypatch.setattr(im, "_call_cf", lambda a, t, p, ref: refs.append(ref) or b"IMG")
+    monkeypatch.setattr(im, "_call", lambda *a: (_ for _ in ()).throw(AssertionError("no debe usar Gemini")))
+    imgs, info = im.generate(sb, tmp_path, 0)
+    assert list(imgs) == ["s1", "s2"] and info["provider"] == "cloudflare" and info["spent_usd"] == 0.0
+    assert refs == [None, b"IMG"]

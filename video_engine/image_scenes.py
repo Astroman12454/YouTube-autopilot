@@ -70,9 +70,55 @@ def _call(model: str, key: str, prompt: str, ref_png: bytes | None) -> bytes:
     raise RuntimeError("respuesta sin imagen")
 
 
+CF_MODEL = "@cf/black-forest-labs/flux-2-klein-4b"
+
+
+def _small_ref(png: bytes) -> bytes:
+    """Cloudflare exige imágenes de referencia menores de 512×512: se reduce con ffmpeg."""
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        a, b = Path(d) / "a.png", Path(d) / "b.png"
+        a.write_bytes(png)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(a), "-vf", "scale=280:-2", str(b)], check=True, timeout=60)
+        return b.read_bytes()
+
+
+def _call_cf(account: str, token: str, prompt: str, ref_png: bytes | None) -> bytes:
+    """FLUX.2 [klein] 4B en Cloudflare Workers AI (cupo gratuito diario; en el plan Free nunca cobra)."""
+    import uuid
+    boundary = uuid.uuid4().hex
+    fields = [("prompt", prompt + (" Match the illustration style of input image 0 (style only, not its content)." if ref_png else "")),
+              ("width", "864"), ("height", "1536")]
+    body = b""
+    for k, v in fields:
+        body += f"--{boundary}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode()
+    if ref_png:
+        body += (f"--{boundary}\r\nContent-Disposition: form-data; name=\"input_image_0\"; filename=\"ref.png\"\r\n"
+                 f"Content-Type: image/png\r\n\r\n").encode() + _small_ref(ref_png) + b"\r\n"
+    body += f"--{boundary}--\r\n".encode()
+    req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{CF_MODEL}",
+                                 data=body, method="POST",
+                                 headers={"Authorization": f"Bearer {token}", "Content-Type": f"multipart/form-data; boundary={boundary}"})
+    with urllib.request.urlopen(req, timeout=180) as resp:
+        raw = resp.read()
+        ctype = resp.headers.get("Content-Type", "")
+    if ctype.startswith("image/"):
+        return raw
+    data = json.loads(raw)
+    res = data.get("result", data)
+    img = res.get("image") if isinstance(res, dict) else None
+    if not img:
+        raise RuntimeError(f"respuesta sin imagen: {str(data)[:200]}")
+    return base64.b64decode(img)
+
+
 def generate(sb: dict, out_dir: Path, budget_usd: float, log=None, max_images: int = 14) -> tuple[dict, dict]:
-    """Devuelve ({scene_id: ruta_png}, info). Sin presupuesto o sin clave → {} (dibujo vectorial)."""
+    """Devuelve ({scene_id: ruta_png}, info). Orden: Cloudflare (gratis) → Gemini (con presupuesto) → vectorial."""
     info = {"enabled": False, "images": 0, "spent_usd": 0.0, "notes": []}
+    cf_acc, cf_tok = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip(), os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+    if cf_acc and cf_tok:
+        return _generate_cf(sb, out_dir, cf_acc, cf_tok, info, log, max_images)
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if budget_usd <= 0 or not key:
         info["notes"].append("sin presupuesto de imágenes o sin clave → dibujo vectorial")
@@ -115,4 +161,36 @@ def generate(sb: dict, out_dir: Path, budget_usd: float, log=None, max_images: i
                  "cost_per_image_assumed": COST_PER_IMAGE})
     if log:
         log.log("image_scenes", **{k: v for k, v in info.items() if k != "notes"})
+    return result, info
+
+
+def _generate_cf(sb, out_dir, acc, tok, info, log, max_images):
+    info.update({"enabled": True, "provider": "cloudflare", "model": CF_MODEL, "spent_usd": 0.0})
+    out_dir.mkdir(parents=True, exist_ok=True)
+    segs = {g.get("scene_id"): g.get("text", "") for g in (sb.get("narration") or {}).get("segments", [])}
+    result, ref = {}, None
+    targets = [s for s in sb.get("scenes", []) if s.get("shot_type", "reconstruction_3d") == "reconstruction_3d"][:max_images]
+    for sc in targets:
+        sid = sc["scene_id"]
+        png = None
+        for attempt in range(2):
+            try:
+                png = _call_cf(acc, tok, scene_prompt(sb, sc, segs.get(sid, "")), ref if attempt == 0 else None)
+                break
+            except urllib.error.HTTPError as err:
+                info["notes"].append(f"{sid}: Cloudflare HTTP {err.code}")
+                if err.code in (401, 403, 429):
+                    break
+            except Exception as err:  # noqa: BLE001
+                info["notes"].append(f"{sid}: Cloudflare {type(err).__name__}: {str(err)[:120]}")
+        if png is None:
+            continue
+        path = out_dir / f"{sid}.png"
+        path.write_bytes(png)
+        result[sid] = path
+        if ref is None:
+            ref = png
+    info["images"] = len(result)
+    if log:
+        log.log("image_scenes", provider="cloudflare", images=len(result))
     return result, info
