@@ -1,0 +1,12 @@
+{
+  "director": [
+    "director visual: gemini-flash-latest → TimeoutError",
+    "director visual: gemini-omni-flash-preview → HTTP 429",
+    "director visual (gemini-3-flash-preview): 9/9 escenas compuestas",
+    "ilustraciones: 0 (gemini) ['sin presupuesto de imágenes o sin clave → dibujo vectorial']"
+  ],
+  "preflight": [
+    "s02: cámara 'wide' repetida → 'dolly_in' (variedad de planos)"
+  ],
+  "warnings": []
+}
