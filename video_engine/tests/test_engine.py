@@ -397,3 +397,11 @@ def test_prop_synonyms_map_to_catalog():
     assert {i for p in vk.CATEGORY_PACKS.values() for i in p["items"]} <= cat
     assert {b for k in vk.ERA_KITS for b in k[4]} <= cat
     assert vk.to_block("a 1929 police car", cat) == "car_police" and vk.to_block("ransom note", cat) == "papers"
+
+
+def test_title_card_never_flat_range():
+    """Tarjeta con title/lines y sin text tumbaba el render (inputRange [6,6]); ahora usa el título y el rango nunca es plano."""
+    from pathlib import Path
+    src = (Path(__file__).resolve().parents[1] / "render3d" / "src" / "Board2D.tsx").read_text()
+    assert 'props.text ?? props.title ?? ""' in src
+    assert src.count("Math.max(7,") >= 2

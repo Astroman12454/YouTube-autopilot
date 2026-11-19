@@ -147,7 +147,7 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
 
   if (props.shot_type === "document") {
     const lines = props.lines ?? [];
-    const chars = Math.floor(interpolate(frame, [6, durationInFrames * 0.7], [0, lines.join("").length],
+    const chars = Math.floor(interpolate(frame, [6, Math.max(7, durationInFrames * 0.7)], [0, lines.join("").length],
       { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
     let left = chars;
     const stampIn = spring({ frame: frame - Math.floor(durationInFrames * 0.72), fps, config: { damping: 9 } });
@@ -200,8 +200,9 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
   }
 
   if (props.shot_type === "title_card") {
-    const text = props.text ?? "";
-    const n = Math.floor(interpolate(frame, [6, Math.min(durationInFrames * 0.6, 6 + text.length * 2)], [0, text.length],
+    // tarjeta sin "text" (p. ej. con title/lines): se usa el título; el rango nunca puede quedar plano
+    const text = props.text ?? props.title ?? "";
+    const n = Math.floor(interpolate(frame, [6, Math.max(7, Math.min(durationInFrames * 0.6, 6 + text.length * 2))], [0, Math.max(1, text.length)],
       { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
     return (
       <AbsoluteFill style={{ background: "#000", justifyContent: "center", alignItems: "center", padding: 90 }}>
