@@ -96,7 +96,7 @@
       {
         "name": "duration",
         "passed": true,
-        "detail": "58.81s"
+        "detail": "46.26s"
       },
       {
         "name": "audio_stream",
@@ -113,9 +113,7 @@
     "synthetic_media": true
   },
   "visual_director": [
-    "director visual: gemini-flash-latest → HTTP 503",
-    "director visual: gemini-omni-flash-preview → HTTP 429",
-    "director visual (gemini-3-flash-preview): 9/9 escenas compuestas · tónica noir"
+    "director visual (gemini-flash-latest): 8/8 escenas compuestas · tónica dread"
   ],
   "visual_qa": {
     "category": "fraud",
@@ -123,24 +121,10 @@
     "fallbacks": [],
     "qa": []
   },
+  "storyboard_lint": [],
   "visual_fallbacks": [
     "s06: cámara 'static' repetida → 'dolly_in' (variedad de planos)"
   ],
-  "images": {
-    "enabled": true,
-    "images": 8,
-    "spent_usd": 0.0,
-    "notes": [
-      "s02: Cloudflare HTTP 400 {\"errors\":[{\"message\":\"AiError: AiError: Your output has been flagged. Please choose another prompt / input image combination (6a33ee20-ec90-4193-8855-fcd018132",
-      "s02: Cloudflare HTTP 400 {\"errors\":[{\"message\":\"AiError: AiError: Your output has been flagged. Please choose another prompt / input image combination (7ec9acec-9e8b-4f49-aec2-e4f01f6db",
-      "s03: Cloudflare HTTP 400 {\"errors\":[{\"message\":\"AiError: AiError: Your output has been flagged. Please choose another prompt / input image combination (f9152439-a556-490a-9804-ffd378712",
-      "s03: imagen con prompt compacto",
-      "s09: Cloudflare HTTP 400 {\"errors\":[{\"message\":\"AiError: AiError: Your output has been flagged. Please choose another prompt / input image combination (1f9e25cc-9995-4fe7-9bd8-d4f418419",
-      "s09: imagen con prompt compacto"
-    ],
-    "provider": "cloudflare",
-    "model": "@cf/black-forest-labs/flux-2-klein-4b"
-  },
   "plan": {
     "provider": "render3d",
     "resolution": "720p",
@@ -153,18 +137,18 @@
     "mode": "audio_led",
     "voice": "gemini-3.8-flash-tts",
     "scenes": {
-      "s01": 8.08,
-      "s02": 6.31,
-      "s03": 4.83,
-      "s04": 4.97,
-      "s05": 6.23,
-      "s06": 6.61,
-      "s07": 4.87,
-      "s08": 5.33,
-      "s09": 5.38,
-      "s10": 6.15
+      "s01": 5.38,
+      "s02": 4.99,
+      "s03": 3.81,
+      "s04": 4.37,
+      "s05": 4.93,
+      "s06": 5.15,
+      "s07": 3.71,
+      "s08": 4.39,
+      "s09": 4.83,
+      "s10": 4.63
     },
-    "total_s": 58.76
+    "total_s": 46.19
   },
   "cost": {
     "currency": "USD",
@@ -179,80 +163,80 @@
     "placements": [
       {
         "scene_id": "s01",
-        "start_s": 0.25,
-        "duration_s": 7.38,
-        "end_s": 7.63,
+        "start_s": 0.12,
+        "duration_s": 4.96,
+        "end_s": 5.08,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s02",
-        "start_s": 8.33,
-        "duration_s": 5.61,
-        "end_s": 13.94,
+        "start_s": 5.5,
+        "duration_s": 4.57,
+        "end_s": 10.07,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s03",
-        "start_s": 14.64,
-        "duration_s": 4.13,
-        "end_s": 18.77,
+        "start_s": 10.49,
+        "duration_s": 3.39,
+        "end_s": 13.88,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s04",
-        "start_s": 19.47,
-        "duration_s": 4.27,
-        "end_s": 23.74,
+        "start_s": 14.3,
+        "duration_s": 3.95,
+        "end_s": 18.25,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s05",
-        "start_s": 24.44,
-        "duration_s": 5.53,
-        "end_s": 29.97,
+        "start_s": 18.67,
+        "duration_s": 4.51,
+        "end_s": 23.18,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s06",
-        "start_s": 30.67,
-        "duration_s": 5.91,
-        "end_s": 36.58,
+        "start_s": 23.6,
+        "duration_s": 4.73,
+        "end_s": 28.33,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s07",
-        "start_s": 37.28,
-        "duration_s": 4.17,
-        "end_s": 41.45,
+        "start_s": 28.75,
+        "duration_s": 3.29,
+        "end_s": 32.04,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s08",
-        "start_s": 42.15,
-        "duration_s": 4.63,
-        "end_s": 46.78,
+        "start_s": 32.46,
+        "duration_s": 3.97,
+        "end_s": 36.43,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s09",
-        "start_s": 47.48,
-        "duration_s": 4.68,
-        "end_s": 52.16,
+        "start_s": 36.85,
+        "duration_s": 4.41,
+        "end_s": 41.26,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s10",
-        "start_s": 52.86,
-        "duration_s": 5.45,
-        "end_s": 58.31,
+        "start_s": 41.68,
+        "duration_s": 4.21,
+        "end_s": 45.89,
         "engine": "gemini-3.8-flash-tts"
       }
     ],
-    "video_s": 58.76,
+    "video_s": 46.19,
     "overflow": false,
     "tempo": 1.0,
-    "speech_end_s": 58.31,
-    "silent_tail_s": 0.45
+    "speech_end_s": 45.89,
+    "silent_tail_s": 0.3
   },
   "subtitles": {
     "path": "runs/2026-11-19-al-capone-1931-01-en/output/subs.ass",
@@ -264,21 +248,89 @@
   "sfx": true,
   "music": {
     "source": "synth",
-    "style": "noir",
+    "style": "dread",
     "volume": 0.3,
     "mix": {
-      "voice_lufs": -19.0,
-      "music_lufs": -19.9,
-      "gain_db": -9.1,
+      "voice_lufs": -17.1,
+      "music_lufs": -22.9,
+      "gain_db": -4.2,
       "target_music_below_voice_lu": 10.0
     }
   },
   "cover": "runs/2026-11-19-al-capone-1931-01-en/output/cover.jpg",
+  "visual_gate": {
+    "passed": true,
+    "storyboard_blocking": [],
+    "frame_qa": {
+      "passed": true,
+      "blocking": [],
+      "frames_analyzed": 185,
+      "empty_share": 0.0108,
+      "per_scene": {
+        "s01": {
+          "empty_frames": 0,
+          "frames": 22,
+          "min_edges": 0.0267
+        },
+        "s02": {
+          "empty_frames": 1,
+          "frames": 20,
+          "min_edges": 0.0049
+        },
+        "s03": {
+          "empty_frames": 0,
+          "frames": 15,
+          "min_edges": 0.021
+        },
+        "s04": {
+          "empty_frames": 1,
+          "frames": 18,
+          "min_edges": 0.0124
+        },
+        "s05": {
+          "empty_frames": 0,
+          "frames": 19,
+          "min_edges": 0.0425
+        },
+        "s06": {
+          "empty_frames": 0,
+          "frames": 21,
+          "min_edges": 0.0308
+        },
+        "s07": {
+          "empty_frames": 0,
+          "frames": 15,
+          "min_edges": 0.0523
+        },
+        "s08": {
+          "empty_frames": 0,
+          "frames": 17,
+          "min_edges": 0.0315
+        },
+        "s09": {
+          "empty_frames": 0,
+          "frames": 20,
+          "min_edges": 0.0173
+        },
+        "s10": {
+          "empty_frames": 0,
+          "frames": 18,
+          "min_edges": 0.0299
+        }
+      },
+      "method": "4 fps, 108x192 gris; vacío = >80 % negro con bordes <3 %, desviación <10 o bordes <1 %"
+    },
+    "contact_sheet": "runs/2026-11-19-al-capone-1931-01-en/output/contact_sheet.jpg"
+  },
+  "approval": {
+    "status": "PENDING_INDEPENDENT_REVIEW",
+    "note": "La puerta automática no aprueba: hace falta revisión independiente con SHA fijado (publisher/approvals/)."
+  },
   "video": {
     "path": "runs/2026-11-19-al-capone-1931-01-en/output/final.mp4",
     "width": 1080,
     "height": 1920,
-    "duration_s": 58.81,
+    "duration_s": 46.26,
     "fps": 30
   }
 }
