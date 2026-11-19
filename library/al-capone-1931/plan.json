@@ -1,0 +1,38 @@
+{
+  "episode_id": "2026-11-19-al-capone-1931-01-en",
+  "music": "noir",
+  "persons": [
+    {"person_id": "p_capone", "role": "convicted", "named_in_video": true, "is_minor": false, "conviction_source_ids": ["fbi_case"]}
+  ],
+  "cast": [
+    {"cast_id": "capone", "person_id": "p_capone", "representation": "generic_figure", "visual_description": "Generic stocky man in a 1930s overcoat and fedora, face in shadow, no likeness", "traits": {"presentation": "male", "build": "heavy"}},
+    {"cast_id": "agent_a", "representation": "generic_figure", "visual_description": "Generic 1930 federal agent in shirtsleeves and vest", "traits": {"presentation": "male"}},
+    {"cast_id": "agent_b", "representation": "generic_figure", "visual_description": "Generic 1930 federal accountant with round glasses", "traits": {"presentation": "male", "hair_style": "receding"}}
+  ],
+  "shots": {
+    "s01": {"setting": "street_night", "lighting": "lamp", "camera": "wide", "lower_third": "Chicago · 1931",
+      "figures": [{"cast_id": "capone", "start": [0.0, 0.2]}],
+      "visual_prompt": "Chicago street at night in 1931, seen from low across wet cobblestones: brick buildings, elevated train tracks overhead, a parked black 1929 sedan under a streetlamp, a heavy-set man in overcoat and fedora seen from behind walking away, a trail of paper banknotes on the pavement."},
+    "s02": {"setting": "interior_night", "lighting": "lamp", "camera": "dolly_in",
+      "visual_prompt": "Hidden Prohibition-era speakeasy in 1920s Chicago, seen from the doorway: dim bar with rows of unlabeled bottles, empty cocktail glasses on a wooden counter, cigarette smoke under hanging bulbs, a stack of newspapers on a stool with blurred unreadable headlines."},
+    "s03": {"setting": "investigation_office_1980", "lighting": "lamp", "camera": "pan_right",
+      "figures": [{"cast_id": "agent_a", "start": [-0.6, 0.2], "pose": "phone"}],
+      "visual_prompt": "1930 federal agents' office at night, seen across a cluttered desk: thick case folders, a candlestick telephone, a manual typewriter with half-typed pages, a wall pinboard with blank index cards, an agent in shirtsleeves on the phone, green banker's lamp light."},
+    "s04": {"setting": "insert", "lighting": "lamp", "camera": "close_up",
+      "props": ["cash_stack"],
+      "visual_prompt": "Close-up top view of a 1930 desk: bundles of paper cash beside an open handwritten ledger with blank, unreadable columns, a fountain pen and a pencil, a rubber stamp, warm lamp light from the left."},
+    "s05": {"setting": "courtroom", "lighting": "daylight", "camera": "wide",
+      "visual_prompt": "Exterior of a 1930s federal building in Chicago seen from the sidewalk: tall stone columns and wide steps, two prosecutors in 1930s suits climbing with leather briefcases, overcast morning light."},
+    "s06": {"setting": "newsroom", "lighting": "daylight", "camera": "dolly_in", "lower_third": "October 1931",
+      "visual_prompt": "Crowded 1931 courthouse hallway seen from behind a line of press photographers: box cameras with flash bulbs raised, reporters with notepads and fedoras, anonymous silhouettes of spectators, newspapers rolled under arms."},
+    "s07": {"setting": "courtroom", "lighting": "daylight", "camera": "orbit",
+      "figures": [{"cast_id": "capone", "start": [0.6, 0.1], "pose": "sit"}],
+      "visual_prompt": "1931 federal courtroom seen from the empty jury box: dark wood paneling, judge's bench with a gavel, a single folded verdict paper on the rail, a heavy-set man in a suit seated at the defense table seen from behind, tall windows with pale light."},
+    "s08": {"shot_type": "document", "board": {"title": "SENTENCE", "lines": ["Date: October 1931", "Charge: federal income tax evasion", "Term: 11 years in prison"]}},
+    "s09": {"setting": "investigation_office_1980", "lighting": "lamp", "camera": "close_up",
+      "figures": [{"cast_id": "agent_b", "start": [0.0, 0.2], "pose": "sit"}],
+      "visual_prompt": "1930s accountant's desk at night seen over the shoulder of a man in round glasses: open ledgers, adding machine with paper tape, receipts pinned to a cork board joined by red string, desk lamp glow."},
+    "s10": {"setting": "street_night", "lighting": "lamp", "camera": "static",
+      "visual_prompt": "Empty Chicago alley at night in 1931, noir high-contrast: wet brick walls, a single streetlamp, scattered tax forms and ledger pages blowing across the ground, no people, no weapons."}
+  }
+}

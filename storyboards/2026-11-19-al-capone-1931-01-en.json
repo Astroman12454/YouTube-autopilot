@@ -1,0 +1,645 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-19-al-capone-1931-01-en",
+  "language": "en-US",
+  "target_duration_s": 47,
+  "aspect_ratio": "9:16",
+  "case": {
+    "jurisdiction": "Chicago, Illinois, United States",
+    "event_date": "1931-10-18",
+    "judicial_status": "convicted_final",
+    "judicial_status_source_ids": [
+      "fbi_case"
+    ],
+    "judicial_status_checked_at": "2026-11-19",
+    "case_id": "al-capone-1931",
+    "title": "Tax Records Brought Down Al Capone"
+  },
+  "persons": [
+    {
+      "person_id": "p_capone",
+      "role": "convicted",
+      "named_in_video": true,
+      "is_minor": false,
+      "conviction_source_ids": [
+        "fbi_case"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "fbi_case",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation",
+      "title": "FBI case history — al-capone-1931",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/al-capone",
+      "accessed_at": "2026-11-19",
+      "independence_group": "fbi-case"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "Chicago gangster Al Capone seemed untouchable, until investigators followed his money.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c02",
+      "text": "During Prohibition, his criminal reputation spread far beyond the city's streets.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c03",
+      "text": "Federal investigators struggled to build a case that would stand in court.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c04",
+      "text": "Yet Capone had received income that he had not properly reported.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c05",
+      "text": "Prosecutors pursued federal income tax evasion charges against the notorious gangster.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c06",
+      "text": "His October 1931 trial drew intense public and press attention.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c07",
+      "text": "A jury found Capone guilty of federal income tax evasion.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c08",
+      "text": "Later that October, the court sentenced him to eleven years in prison.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c09",
+      "text": "The prosecution showed that financial evidence could expose organized crime.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c10",
+      "text": "A feared gang leader fell through taxes, not a glamorous gunfight.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_case"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "capone",
+      "person_id": "p_capone",
+      "representation": "generic_figure",
+      "visual_description": "Generic stocky man in a 1930s overcoat and fedora, face in shadow, no likeness",
+      "traits": {
+        "presentation": "male",
+        "build": "heavy"
+      }
+    },
+    {
+      "cast_id": "agent_a",
+      "representation": "generic_figure",
+      "visual_description": "Generic 1930 federal agent in shirtsleeves and vest",
+      "traits": {
+        "presentation": "male"
+      }
+    },
+    {
+      "cast_id": "agent_b",
+      "representation": "generic_figure",
+      "visual_description": "Generic 1930 federal accountant with round glasses",
+      "traits": {
+        "presentation": "male",
+        "hair_style": "receding"
+      }
+    }
+  ],
+  "style": {
+    "look": "2D illustrated investigative documentary, hand-inked paper grain",
+    "render_style": "ai_illustrated",
+    "music": "noir",
+    "violence_level": "none",
+    "global_negative": "photorealism, gore, recognizable faces, logos, watermarks, readable fake documents"
+  },
+  "narration": {
+    "full_text": "Chicago gangster Al Capone seemed untouchable, until investigators followed his money. During Prohibition, his criminal reputation spread far beyond the city's streets. Federal investigators struggled to build a case that would stand in court. Yet Capone had received income that he had not properly reported. Prosecutors pursued federal income tax evasion charges against the notorious gangster. His October 1931 trial drew intense public and press attention. A jury found Capone guilty of federal income tax evasion. Later that October, the court sentenced him to eleven years in prison. The prosecution showed that financial evidence could expose organized crime. A feared gang leader fell through taxes, not a glamorous gunfight.",
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "Chicago gangster Al Capone seemed untouchable, until investigators followed his money.",
+        "claim_ids": [
+          "c01"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "During Prohibition, his criminal reputation spread far beyond the city's streets.",
+        "claim_ids": [
+          "c02"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "Federal investigators struggled to build a case that would stand in court.",
+        "claim_ids": [
+          "c03"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "Yet Capone had received income that he had not properly reported.",
+        "claim_ids": [
+          "c04"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "Prosecutors pursued federal income tax evasion charges against the notorious gangster.",
+        "claim_ids": [
+          "c05"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "His October 1931 trial drew intense public and press attention.",
+        "claim_ids": [
+          "c06"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "A jury found Capone guilty of federal income tax evasion.",
+        "claim_ids": [
+          "c07"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "Later that October, the court sentenced him to eleven years in prison.",
+        "claim_ids": [
+          "c08"
+        ]
+      },
+      {
+        "scene_id": "s09",
+        "text": "The prosecution showed that financial evidence could expose organized crime.",
+        "claim_ids": [
+          "c09"
+        ]
+      },
+      {
+        "scene_id": "s10",
+        "text": "A feared gang leader fell through taxes, not a glamorous gunfight.",
+        "claim_ids": [
+          "c10"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Chicago street at night in 1931, seen from low across wet cobblestones: brick buildings, elevated train tracks overhead, a parked black 1929 sedan under a streetlamp, a heavy-set man in overcoat and fedora seen from behind walking away, a trail of paper banknotes on the pavement.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c01"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": "Chicago · 1931",
+      "camera": {
+        "shot": "medium",
+        "movement": "wide"
+      },
+      "environment": {
+        "location": "street_night",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "street_night",
+        "camera": "wide",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "capone",
+            "start": [
+              0.0,
+              0.2
+            ]
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Hidden Prohibition-era speakeasy in 1920s Chicago, seen from the doorway: dim bar with rows of unlabeled bottles, empty cocktail glasses on a wooden counter, cigarette smoke under hanging bulbs, a stack of newspapers on a stool with blurred unreadable headlines.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c02"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "interior_night",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "interior_night",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1930 federal agents' office at night, seen across a cluttered desk: thick case folders, a candlestick telephone, a manual typewriter with half-typed pages, a wall pinboard with blank index cards, an agent in shirtsleeves on the phone, green banker's lamp light.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c03"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_right"
+      },
+      "environment": {
+        "location": "investigation_office_1980",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "investigation_office_1980",
+        "camera": "pan_right",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "agent_a",
+            "start": [
+              -0.6,
+              0.2
+            ],
+            "pose": "phone"
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Close-up top view of a 1930 desk: bundles of paper cash beside an open handwritten ledger with blank, unreadable columns, a fountain pen and a pencil, a rubber stamp, warm lamp light from the left.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c04"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "close_up"
+      },
+      "environment": {
+        "location": "insert",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "insert",
+        "camera": "close_up",
+        "lighting": "lamp",
+        "figures": [],
+        "props": [
+          "cash_stack"
+        ]
+      }
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Exterior of a 1930s federal building in Chicago seen from the sidewalk: tall stone columns and wide steps, two prosecutors in 1930s suits climbing with leather briefcases, overcast morning light.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c05"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "wide"
+      },
+      "environment": {
+        "location": "courtroom",
+        "lighting": "daylight"
+      },
+      "staging": {
+        "setting": "courtroom",
+        "camera": "wide",
+        "lighting": "daylight",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Crowded 1931 courthouse hallway seen from behind a line of press photographers: box cameras with flash bulbs raised, reporters with notepads and fedoras, anonymous silhouettes of spectators, newspapers rolled under arms.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c06"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": "October 1931",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "newsroom",
+        "lighting": "daylight"
+      },
+      "staging": {
+        "setting": "newsroom",
+        "camera": "dolly_in",
+        "lighting": "daylight",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1931 federal courtroom seen from the empty jury box: dark wood paneling, judge's bench with a gavel, a single folded verdict paper on the rail, a heavy-set man in a suit seated at the defense table seen from behind, tall windows with pale light.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c07"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "orbit"
+      },
+      "environment": {
+        "location": "courtroom",
+        "lighting": "daylight"
+      },
+      "staging": {
+        "setting": "courtroom",
+        "camera": "orbit",
+        "lighting": "daylight",
+        "figures": [
+          {
+            "cast_id": "capone",
+            "start": [
+              0.6,
+              0.1
+            ],
+            "pose": "sit"
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. October 1931 calendar, courthouse steps, typed sentence",
+      "evidence_basis": {
+        "claim_ids": [
+          "c08"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "board": {
+        "title": "SENTENCE",
+        "lines": [
+          "Date: October 1931",
+          "Charge: federal income tax evasion",
+          "Term: 11 years in prison"
+        ]
+      }
+    },
+    {
+      "scene_id": "s09",
+      "order": 9,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1930s accountant's desk at night seen over the shoulder of a man in round glasses: open ledgers, adding machine with paper tape, receipts pinned to a cork board joined by red string, desk lamp glow.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c09"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "close_up"
+      },
+      "environment": {
+        "location": "investigation_office_1980",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "investigation_office_1980",
+        "camera": "close_up",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "agent_b",
+            "start": [
+              0.0,
+              0.2
+            ],
+            "pose": "sit"
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s10",
+      "order": 10,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Empty Chicago alley at night in 1931, noir high-contrast: wet brick walls, a single streetlamp, scattered tax forms and ledger pages blowing across the ground, no people, no weapons.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c10"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "static"
+      },
+      "environment": {
+        "location": "street_night",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "street_night",
+        "camera": "static",
+        "lighting": "lamp",
+        "figures": [],
+        "props": []
+      }
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.5,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": true,
+    "reconstruction_note": "Illustrated dramatization of documented events, not documentary footage; locations, props, and people may be symbolic."
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "claude",
+    "script_by": "chatgpt",
+    "library_case": "al-capone-1931",
+    "editorial_review": "library script verified by ChatGPT; storyboard by Claude"
+  },
+  "timing": "audio_led"
+}
