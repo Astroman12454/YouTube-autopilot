@@ -260,6 +260,18 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     for n in vnotes:
         log.log("visual_fallback", note=n)
 
+    # ilustraciones IA (solo con presupuesto explícito; si no, dibujo vectorial)
+    if (sb.get("style") or {}).get("render_style") == "ai_illustrated":
+        import os
+        from .image_scenes import generate as gen_images
+        img_budget = float(os.environ.get("IMAGE_BUDGET_USD", "0") or 0)
+        images, iinfo = gen_images(sb, run_dir / "work" / "images", img_budget, log)
+        manifest["images"] = iinfo
+        for sc in sb["scenes"]:
+            if sc["scene_id"] in images:
+                sc["_image"] = str(images[sc["scene_id"]])
+        sb.setdefault("style", {})["render_style"] = "illustrated_2d"   # el resto de planos, en vectorial
+
     provider_name = provider_name or sb.get("provider_preferences", {}).get("video", ["mock"])[0]
     provider = get_provider(provider_name, cfg)
     plan = build_plan(sb, provider, cfg, max_budget)

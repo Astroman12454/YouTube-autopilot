@@ -258,3 +258,20 @@ def test_director_without_key(monkeypatch):
     sb = {"scenes": [{"scene_id": "s1", "staging": {"setting": "shop_day"}}]}
     out, notes = sd.direct(sb)
     assert out["scenes"][0]["staging"]["setting"] == "shop_day" and notes
+
+
+def test_image_scenes_budget(monkeypatch, tmp_path):
+    from video_engine import image_scenes as im
+    sb = {"case": {"title": "T"}, "cast": [], "narration": {"segments": [{"scene_id": "s1", "text": "a"}, {"scene_id": "s2", "text": "b"}]},
+          "scenes": [{"scene_id": "s1", "visual_prompt": "cell"}, {"scene_id": "s2", "visual_prompt": "roof"},
+                     {"scene_id": "s3", "shot_type": "title_card"}]}
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    calls = []
+    monkeypatch.setattr(im, "_call", lambda m, k, p, ref: calls.append(ref) or b"PNG")
+    imgs, info = im.generate(sb, tmp_path, 0)            # sin presupuesto → nada
+    assert imgs == {} and not calls
+    imgs, info = im.generate(sb, tmp_path, 0.1)          # alcanza para 1 imagen
+    assert list(imgs) == ["s1"] and info["spent_usd"] == 0.07
+    calls.clear()
+    imgs, info = im.generate(sb, tmp_path, 1)
+    assert list(imgs) == ["s1", "s2"] and calls == [None, b"PNG"]   # la 1.ª imagen es referencia de estilo

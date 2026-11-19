@@ -109,7 +109,8 @@
           "type": "string",
           "enum": [
             "stylized_3d",
-            "illustrated_2d"
+            "illustrated_2d",
+            "ai_illustrated"
           ],
           "default": "stylized_3d"
         },
