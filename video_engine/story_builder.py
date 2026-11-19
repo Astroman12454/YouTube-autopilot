@@ -66,7 +66,7 @@ def build(script: dict, plan: dict) -> dict:
         "language": "en-US", "target_duration_s": max(30, min(60, round(words / 2.3))), "aspect_ratio": "9:16",
         "case": case, "persons": plan.get("persons", []), "sources": sources, "claims": claims,
         "cast": plan.get("cast", script.get("cast", [])),
-        "style": {"look": LOOK, "render_style": "illustrated_2d", "music": plan.get("music", "auto"),
+        "style": {"look": LOOK, "render_style": plan.get("render_style", "ai_illustrated"), "music": plan.get("music", "auto"),
                   "violence_level": "none", "global_negative": NEGATIVE},
         "narration": {"full_text": " ".join(s["text"] for s in sentences), "segments": segments},
         "scenes": scenes,
