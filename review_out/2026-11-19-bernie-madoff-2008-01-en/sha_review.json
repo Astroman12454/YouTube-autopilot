@@ -1,0 +1,29 @@
+{
+  "episode_id": "2026-11-19-bernie-madoff-2008-01-en",
+  "video_sha256": "0d2e3a6beb20d72d65d583f11bbf0b9d1f4061ce2a8ee16bd8a8ea4a3435ff0e",
+  "manifest": {
+    "ready_for_publish": true,
+    "subtitles_burned": false,
+    "qa": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "52.59s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "visual_fallbacks": []
+  }
+}

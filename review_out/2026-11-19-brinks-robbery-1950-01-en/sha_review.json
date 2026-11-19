@@ -1,0 +1,31 @@
+{
+  "episode_id": "2026-11-19-brinks-robbery-1950-01-en",
+  "video_sha256": "8cc5cdc69ff97f4ea881b74c73f7d565512a8175a8af366e28e8ff6705bc3252",
+  "manifest": {
+    "ready_for_publish": true,
+    "subtitles_burned": false,
+    "qa": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "56.77s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "visual_fallbacks": [
+      "s09: c\u00e1mara 'close_up' repetida \u2192 'dolly_in' (variedad de planos)"
+    ]
+  }
+}

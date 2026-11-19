@@ -1,0 +1,29 @@
+{
+  "episode_id": "2026-11-19-morris-worm-1988-01-en",
+  "video_sha256": "f1f12520c617c6feb85f9c9244a572a57e7414cd111a4aec7df3b4701b327c90",
+  "manifest": {
+    "ready_for_publish": true,
+    "subtitles_burned": false,
+    "qa": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "48.62s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "visual_fallbacks": []
+  }
+}
