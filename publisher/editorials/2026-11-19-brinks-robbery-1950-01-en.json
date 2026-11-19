@@ -1,0 +1,43 @@
+{
+  "episode_id": "2026-11-19-brinks-robbery-1950-01-en",
+  "brand": "ORYNAX",
+  "language": "en",
+  "editorial_approved": false,
+  "case_name": "The Brink's Robbery: Millions Gone in Minutes",
+  "verified_summary": "In January 1950, a gang robbed a Brink's facility in Boston of cash and negotiable securities. Investigators pursued the case for years.",
+  "sources": [
+    "https://www.fbi.gov/history/cases-and-criminals/brinks-robbery"
+  ],
+  "hooks": {
+    "youtube": "The Brink's Robbery: Millions Gone in Minutes",
+    "tiktok": "In January 1950, a gang robbed a Brink's facility in Boston of cash and negotiable securities?",
+    "instagram": "ORYNAX Case Files: The Brink's Robbery: Millions Gone in Minutes"
+  },
+  "hashtags": {
+    "youtube": [
+      "#BrinksRobbery",
+      "#TrueCrime",
+      "#Shorts"
+    ],
+    "tiktok": [
+      "#BrinksRobbery",
+      "#TrueCrimeTok",
+      "#Orynax"
+    ],
+    "instagram": [
+      "#BrinksRobbery",
+      "#CrimeHistory",
+      "#IllustratedDocumentary",
+      "#Orynax"
+    ]
+  },
+  "editorial_notes": [
+    "Illustrated reconstruction based on public sources",
+    "DRAFT only. Independent visual/audio factual review and approved exact MP4 SHA are still required.",
+    "Platform publication text must disclose synthetic visuals and preserve cited source URL.",
+    "Use provided cover.jpg for social thumbnails where platform API supports; subs.srt for YouTube if supported."
+  ],
+  "topic_tags": [
+    "historical_heist"
+  ]
+}

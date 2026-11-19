@@ -1,0 +1,43 @@
+{
+  "episode_id": "2026-11-19-bernie-madoff-2008-01-en",
+  "brand": "ORYNAX",
+  "language": "en",
+  "editorial_approved": false,
+  "case_name": "Bernie Madoff: How a Ponzi Scheme Fooled Investors",
+  "verified_summary": "Bernie Madoff ran a vast Ponzi scheme, pleaded guilty in 2009 and received a 150-year federal sentence.",
+  "sources": [
+    "https://www.fbi.gov/history/cases-and-criminals/bernie-madoff"
+  ],
+  "hooks": {
+    "youtube": "Bernie Madoff: How a Ponzi Scheme Fooled Investors",
+    "tiktok": "Bernie Madoff ran a vast Ponzi scheme, pleaded guilty in 2009 and received a 150-year federal sentence?",
+    "instagram": "ORYNAX Case Files: Bernie Madoff: How a Ponzi Scheme Fooled Investors"
+  },
+  "hashtags": {
+    "youtube": [
+      "#BernieMadoff",
+      "#TrueCrime",
+      "#Shorts"
+    ],
+    "tiktok": [
+      "#BernieMadoff",
+      "#TrueCrimeTok",
+      "#Orynax"
+    ],
+    "instagram": [
+      "#BernieMadoff",
+      "#CrimeHistory",
+      "#IllustratedDocumentary",
+      "#Orynax"
+    ]
+  },
+  "editorial_notes": [
+    "Illustrated reconstruction based on public sources",
+    "DRAFT only. Independent visual/audio factual review and approved exact MP4 SHA are still required.",
+    "Platform publication text must disclose synthetic visuals and preserve cited source URL.",
+    "Use provided cover.jpg for social thumbnails where platform API supports; subs.srt for YouTube if supported."
+  ],
+  "topic_tags": [
+    "court_case"
+  ]
+}
