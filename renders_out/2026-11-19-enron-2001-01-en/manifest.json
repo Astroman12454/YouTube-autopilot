@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026-11-19-enron-2001-01-en",
+  "status": "failed",
+  "ready_for_publish": false,
+  "warnings": [],
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s02",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s03",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s04",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s05",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s06",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s07",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s08",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    }
+  ],
+  "qa": {
+    "checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": false,
+        "detail": "62.95s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"
+  },
+  "disclosure": {
+    "synthetic_media": true
+  },
+  "visual_director": [],
+  "visual_qa": null,
+  "visual_fallbacks": [
+    "s04: 'timeline' sin datos → tarjeta de título",
+    "s07: 'timeline' sin datos → tarjeta de título",
+    "s08: 'evidence_board' sin datos → tarjeta de título"
+  ],
+  "plan": {
+    "provider": "render3d",
+    "resolution": "720p",
+    "video_seconds": 40.0,
+    "est_total_usd": 0.02,
+    "est_with_retries_usd": 0.02,
+    "limit_usd": 0.5
+  },
+  "timing": {
+    "mode": "audio_led",
+    "voice": "gemini-3.8-flash-tts",
+    "scenes": {
+      "s01": 5.56,
+      "s02": 5.45,
+      "s03": 28.83,
+      "s04": 4.71,
+      "s05": 4.43,
+      "s06": 5.01,
+      "s07": 3.8,
+      "s08": 5.11
+    },
+    "total_s": 62.9
+  },
+  "cost": {
+    "currency": "USD",
+    "estimated": 0.02,
+    "actual_estimated": 0.0
+  },
+  "voice": {
+    "mode": "segments",
+    "engines": [
+      "gemini-3.8-flash-tts"
+    ],
+    "placements": [
+      {
+        "scene_id": "s01",
+        "start_s": 0.25,
+        "duration_s": 4.86,
+        "end_s": 5.11,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s02",
+        "start_s": 5.81,
+        "duration_s": 4.75,
+        "end_s": 10.56,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s03",
+        "start_s": 11.26,
+        "duration_s": 28.13,
+        "end_s": 39.39,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s04",
+        "start_s": 40.09,
+        "duration_s": 4.01,
+        "end_s": 44.1,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s05",
+        "start_s": 44.8,
+        "duration_s": 3.73,
+        "end_s": 48.53,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s06",
+        "start_s": 49.23,
+        "duration_s": 4.31,
+        "end_s": 53.54,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s07",
+        "start_s": 54.24,
+        "duration_s": 3.1,
+        "end_s": 57.34,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s08",
+        "start_s": 58.04,
+        "duration_s": 4.41,
+        "end_s": 62.45,
+        "engine": "gemini-3.8-flash-tts"
+      }
+    ],
+    "video_s": 62.9,
+    "overflow": false,
+    "tempo": 1.0,
+    "speech_end_s": 62.45,
+    "silent_tail_s": 0.45
+  },
+  "subtitles": {
+    "path": "runs/2026-11-19-enron-2001-01-en/output/subs.ass",
+    "srt_path": "runs/2026-11-19-enron-2001-01-en/output/subs.srt",
+    "method": "whisper",
+    "lines": 28,
+    "burned": false
+  },
+  "sfx": true,
+  "music": {
+    "source": "synth",
+    "style": "mystery",
+    "volume": 0.3,
+    "mix": {
+      "voice_lufs": -16.7,
+      "music_lufs": -19.5,
+      "gain_db": -7.2,
+      "target_music_below_voice_lu": 10.0
+    }
+  },
+  "cover": "runs/2026-11-19-enron-2001-01-en/output/cover.jpg",
+  "video": {
+    "path": "runs/2026-11-19-enron-2001-01-en/output/final.mp4",
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 62.95,
+    "fps": 30
+  }
+}
