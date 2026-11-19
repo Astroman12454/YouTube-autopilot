@@ -1,0 +1,269 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026-11-19-al-capone-1931-01-en",
+  "status": "succeeded",
+  "ready_for_publish": true,
+  "warnings": [],
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s02",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s03",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s04",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s05",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s06",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s07",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s08",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s09",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s10",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    }
+  ],
+  "qa": {
+    "checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "59.27s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"
+  },
+  "disclosure": {
+    "synthetic_media": true
+  },
+  "visual_director": [
+    "director visual: gemini-flash-latest → TimeoutError",
+    "director visual: gemini-omni-flash-preview → HTTP 429",
+    "director visual (gemini-3-flash-preview): 9/9 escenas compuestas · tónica noir"
+  ],
+  "visual_fallbacks": [],
+  "images": {
+    "enabled": false,
+    "images": 0,
+    "spent_usd": 0.0,
+    "notes": [
+      "sin presupuesto de imágenes o sin clave → dibujo vectorial"
+    ]
+  },
+  "plan": {
+    "provider": "render3d",
+    "resolution": "720p",
+    "video_seconds": 40.0,
+    "est_total_usd": 0.02,
+    "est_with_retries_usd": 0.02,
+    "limit_usd": 0.5
+  },
+  "timing": {
+    "mode": "audio_led",
+    "voice": "gemini-3.8-flash-tts",
+    "scenes": {
+      "s01": 8.02,
+      "s02": 6.59,
+      "s03": 4.87,
+      "s04": 4.93,
+      "s05": 6.67,
+      "s06": 5.95,
+      "s07": 4.79,
+      "s08": 5.29,
+      "s09": 5.76,
+      "s10": 6.31
+    },
+    "total_s": 59.18
+  },
+  "cost": {
+    "currency": "USD",
+    "estimated": 0.02,
+    "actual_estimated": 0.0
+  },
+  "voice": {
+    "mode": "segments",
+    "engines": [
+      "gemini-3.8-flash-tts"
+    ],
+    "placements": [
+      {
+        "scene_id": "s01",
+        "start_s": 0.25,
+        "duration_s": 7.32,
+        "end_s": 7.57,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s02",
+        "start_s": 8.27,
+        "duration_s": 5.89,
+        "end_s": 14.16,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s03",
+        "start_s": 14.86,
+        "duration_s": 4.17,
+        "end_s": 19.03,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s04",
+        "start_s": 19.73,
+        "duration_s": 4.23,
+        "end_s": 23.96,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s05",
+        "start_s": 24.66,
+        "duration_s": 5.97,
+        "end_s": 30.63,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s06",
+        "start_s": 31.33,
+        "duration_s": 5.25,
+        "end_s": 36.58,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s07",
+        "start_s": 37.28,
+        "duration_s": 4.09,
+        "end_s": 41.37,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s08",
+        "start_s": 42.07,
+        "duration_s": 4.59,
+        "end_s": 46.66,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s09",
+        "start_s": 47.36,
+        "duration_s": 5.06,
+        "end_s": 52.42,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s10",
+        "start_s": 53.12,
+        "duration_s": 5.61,
+        "end_s": 58.73,
+        "engine": "gemini-3.8-flash-tts"
+      }
+    ],
+    "video_s": 59.18,
+    "overflow": false,
+    "tempo": 1.0,
+    "speech_end_s": 58.73,
+    "silent_tail_s": 0.45
+  },
+  "subtitles": {
+    "path": "runs/2026-11-19-al-capone-1931-01-en/output/subs.ass",
+    "srt_path": "runs/2026-11-19-al-capone-1931-01-en/output/subs.srt",
+    "method": "whisper",
+    "lines": 34,
+    "burned": false
+  },
+  "sfx": true,
+  "music": {
+    "source": "synth",
+    "style": "noir",
+    "volume": 0.3,
+    "mix": {
+      "voice_lufs": -17.1,
+      "music_lufs": -19.9,
+      "gain_db": -7.2,
+      "target_music_below_voice_lu": 10.0
+    }
+  },
+  "cover": "runs/2026-11-19-al-capone-1931-01-en/output/cover.jpg",
+  "video": {
+    "path": "runs/2026-11-19-al-capone-1931-01-en/output/final.mp4",
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 59.27,
+    "fps": 30
+  }
+}
