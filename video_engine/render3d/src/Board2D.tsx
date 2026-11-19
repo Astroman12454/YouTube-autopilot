@@ -230,7 +230,7 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
     const flip = spring({ frame: frame - 6, fps, config: { damping: 14 } });
     const circle = interpolate(frame, [durationInFrames * 0.4, durationInFrames * 0.75], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
     return (
-      <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 40%, #3b332c, #15110e)", justifyContent: "center", alignItems: "center" }}>
+      <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 40%, #54483c, #261f19)", justifyContent: "center", alignItems: "center" }}>
         <div style={{ width: 640, background: "#f1ece2", boxShadow: "0 30px 70px rgba(0,0,0,.7)", transform: `scale(${zoom}) rotateX(${(1 - flip) * 80}deg)`,
           transformOrigin: "top center", borderRadius: 10, overflow: "hidden" }}>
           <div style={{ background: "#9c2a22", color: "#fff", fontFamily: HAND, fontSize: 64, fontWeight: 700, textAlign: "center",
