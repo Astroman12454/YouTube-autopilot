@@ -1,124 +1,128 @@
 1
-00:00:00,000 --> 00:00:02,160
-A ransom note waited by a
+00:00:00,000 --> 00:00:01,900
+A ladder, a ransom
 
 2
-00:00:02,160 --> 00:00:03,320
-nursery window in New
+00:00:01,900 --> 00:00:03,920
+note, and an empty nursery.
 
 3
-00:00:03,320 --> 00:00:03,740
-Jersey.
+00:00:04,860 --> 00:00:06,060
+This was the Lindbergh
 
 4
-00:00:04,500 --> 00:00:06,440
-The year was 1932,
+00:00:06,060 --> 00:00:06,560
+kidnapping.
 
 5
-00:00:06,920 --> 00:00:08,280
-and Charles Lindbergh's
+00:00:07,140 --> 00:00:09,160
+The year was 1932,
 
 6
-00:00:08,280 --> 00:00:09,460
-young son was missing.
+00:00:09,780 --> 00:00:10,780
+and Charles Lindbergh's
 
 7
-00:00:10,340 --> 00:00:11,600
-The child had been taken
+00:00:10,780 --> 00:00:12,040
+young son was missing.
 
 8
-00:00:11,600 --> 00:00:12,940
-from the family's home at
+00:00:12,680 --> 00:00:13,700
+The child had been taken
 
 9
-00:00:12,940 --> 00:00:13,280
-night.
+00:00:13,700 --> 00:00:14,960
+from the family's home at
 
 10
-00:00:14,520 --> 00:00:15,640
-Investigators found parts of
+00:00:14,960 --> 00:00:15,220
+night.
 
 11
-00:00:15,640 --> 00:00:16,880
-a ladder near the nursery
+00:00:15,220 --> 00:00:16,900
+Investigators found parts of
 
 12
-00:00:16,880 --> 00:00:17,320
-window.
+00:00:16,900 --> 00:00:18,140
+a ladder near the nursery
 
 13
-00:00:18,180 --> 00:00:19,520
-The ransom note demanded
+00:00:18,140 --> 00:00:18,480
+window.
 
 14
-00:00:19,520 --> 00:00:21,180
-fifty thousand dollars for
+00:00:19,080 --> 00:00:20,460
+The ransom note demanded
 
 15
-00:00:21,180 --> 00:00:21,780
-his return.
+00:00:20,460 --> 00:00:22,140
+fifty thousand dollars for
 
 16
-00:00:22,680 --> 00:00:23,620
-Much of the investigation
+00:00:22,140 --> 00:00:22,620
+his return.
 
 17
-00:00:23,620 --> 00:00:25,260
-focused on tracing ransom
+00:00:23,400 --> 00:00:24,400
+Much of the investigation
 
 18
-00:00:25,260 --> 00:00:25,660
-payments.
+00:00:24,400 --> 00:00:25,980
+focused on tracing ransom
 
 19
-00:00:26,920 --> 00:00:28,840
-In 1934, a
+00:00:25,980 --> 00:00:26,400
+payments.
 
 20
-00:00:28,840 --> 00:00:30,080
-gas-station transaction
+00:00:27,050 --> 00:00:28,720
+In 1934, a
 
 21
-00:00:30,080 --> 00:00:31,560
-produced a major lead.
+00:00:28,720 --> 00:00:29,880
+gas-station transaction
 
 22
-00:00:32,119 --> 00:00:33,220
-That lead helped
+00:00:29,880 --> 00:00:31,460
+produced a major lead.
 
 23
-00:00:33,220 --> 00:00:34,880
-investigators identify and
+00:00:32,220 --> 00:00:33,280
+That lead helped
 
 24
-00:00:34,880 --> 00:00:35,720
-arrest Bruno
+00:00:33,280 --> 00:00:34,960
+investigators identify and
 
 25
-00:00:35,720 --> 00:00:37,640
-Hauptmann.
+00:00:34,960 --> 00:00:35,760
+arrest Bruno
 
 26
-00:00:37,640 --> 00:00:38,980
-A jury convicted Hauptmann
+00:00:35,760 --> 00:00:37,860
+Hauptmann.
 
 27
-00:00:38,980 --> 00:00:40,180
-of first-degree murder in
+00:00:37,860 --> 00:00:39,100
+A jury convicted Hauptmann
 
 28
-00:00:40,180 --> 00:00:41,060
-1935.
+00:00:39,100 --> 00:00:40,600
+of first-degree murder in
 
 29
-00:00:41,840 --> 00:00:43,640
-His appeals failed, and the
+00:00:40,600 --> 00:00:41,660
+1935.
 
 30
-00:00:43,640 --> 00:00:44,960
-sentence was carried out in
+00:00:42,380 --> 00:00:44,180
+His appeals failed, and the
 
 31
-00:00:44,960 --> 00:00:45,820
+00:00:44,180 --> 00:00:45,400
+sentence was carried out in
+
+32
+00:00:45,400 --> 00:00:46,160
 1936.
 
