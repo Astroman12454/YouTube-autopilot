@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "episode_id": "2026-11-19-enron-2001-01-en",
-  "status": "failed",
-  "ready_for_publish": false,
+  "status": "succeeded",
+  "ready_for_publish": true,
   "warnings": [],
   "scenes": [
     {
@@ -79,8 +79,8 @@
       },
       {
         "name": "duration",
-        "passed": false,
-        "detail": "62.95s"
+        "passed": true,
+        "detail": "42.80s"
       },
       {
         "name": "audio_stream",
@@ -115,16 +115,16 @@
     "mode": "audio_led",
     "voice": "gemini-3.8-flash-tts",
     "scenes": {
-      "s01": 5.56,
-      "s02": 5.45,
-      "s03": 28.83,
-      "s04": 4.71,
-      "s05": 4.43,
-      "s06": 5.01,
-      "s07": 3.8,
-      "s08": 5.11
+      "s01": 5.64,
+      "s02": 5.77,
+      "s03": 4.89,
+      "s04": 5.39,
+      "s05": 5.55,
+      "s06": 5.69,
+      "s07": 4.73,
+      "s08": 5.05
     },
-    "total_s": 62.9
+    "total_s": 42.71
   },
   "cost": {
     "currency": "USD",
@@ -140,71 +140,71 @@
       {
         "scene_id": "s01",
         "start_s": 0.25,
-        "duration_s": 4.86,
-        "end_s": 5.11,
+        "duration_s": 4.94,
+        "end_s": 5.19,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s02",
-        "start_s": 5.81,
-        "duration_s": 4.75,
-        "end_s": 10.56,
+        "start_s": 5.89,
+        "duration_s": 5.07,
+        "end_s": 10.96,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s03",
-        "start_s": 11.26,
-        "duration_s": 28.13,
-        "end_s": 39.39,
+        "start_s": 11.66,
+        "duration_s": 4.19,
+        "end_s": 15.85,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s04",
-        "start_s": 40.09,
-        "duration_s": 4.01,
-        "end_s": 44.1,
+        "start_s": 16.55,
+        "duration_s": 4.69,
+        "end_s": 21.24,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s05",
-        "start_s": 44.8,
-        "duration_s": 3.73,
-        "end_s": 48.53,
+        "start_s": 21.94,
+        "duration_s": 4.85,
+        "end_s": 26.79,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s06",
-        "start_s": 49.23,
-        "duration_s": 4.31,
-        "end_s": 53.54,
+        "start_s": 27.49,
+        "duration_s": 4.99,
+        "end_s": 32.48,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s07",
-        "start_s": 54.24,
-        "duration_s": 3.1,
-        "end_s": 57.34,
+        "start_s": 33.18,
+        "duration_s": 4.03,
+        "end_s": 37.21,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s08",
-        "start_s": 58.04,
-        "duration_s": 4.41,
-        "end_s": 62.45,
+        "start_s": 37.91,
+        "duration_s": 4.35,
+        "end_s": 42.26,
         "engine": "gemini-3.8-flash-tts"
       }
     ],
-    "video_s": 62.9,
+    "video_s": 42.71,
     "overflow": false,
     "tempo": 1.0,
-    "speech_end_s": 62.45,
+    "speech_end_s": 42.26,
     "silent_tail_s": 0.45
   },
   "subtitles": {
     "path": "runs/2026-11-19-enron-2001-01-en/output/subs.ass",
     "srt_path": "runs/2026-11-19-enron-2001-01-en/output/subs.srt",
     "method": "whisper",
-    "lines": 28,
+    "lines": 27,
     "burned": false
   },
   "sfx": true,
@@ -213,9 +213,9 @@
     "style": "mystery",
     "volume": 0.3,
     "mix": {
-      "voice_lufs": -16.7,
+      "voice_lufs": -18.1,
       "music_lufs": -19.5,
-      "gain_db": -7.2,
+      "gain_db": -8.6,
       "target_music_below_voice_lu": 10.0
     }
   },
@@ -224,7 +224,7 @@
     "path": "runs/2026-11-19-enron-2001-01-en/output/final.mp4",
     "width": 1080,
     "height": 1920,
-    "duration_s": 62.95,
+    "duration_s": 42.8,
     "fps": 30
   }
 }
