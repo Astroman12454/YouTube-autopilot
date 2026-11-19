@@ -96,7 +96,7 @@
       {
         "name": "duration",
         "passed": true,
-        "detail": "59.27s"
+        "detail": "58.81s"
       },
       {
         "name": "audio_stream",
@@ -113,18 +113,33 @@
     "synthetic_media": true
   },
   "visual_director": [
-    "director visual: gemini-flash-latest → TimeoutError",
+    "director visual: gemini-flash-latest → HTTP 503",
     "director visual: gemini-omni-flash-preview → HTTP 429",
     "director visual (gemini-3-flash-preview): 9/9 escenas compuestas · tónica noir"
   ],
-  "visual_fallbacks": [],
+  "visual_qa": {
+    "category": "fraud",
+    "era": "1920s-30s",
+    "fallbacks": [],
+    "qa": []
+  },
+  "visual_fallbacks": [
+    "s06: cámara 'static' repetida → 'dolly_in' (variedad de planos)"
+  ],
   "images": {
-    "enabled": false,
-    "images": 0,
+    "enabled": true,
+    "images": 8,
     "spent_usd": 0.0,
     "notes": [
-      "sin presupuesto de imágenes o sin clave → dibujo vectorial"
-    ]
+      "s02: Cloudflare HTTP 400 {\"errors\":[{\"message\":\"AiError: AiError: Your output has been flagged. Please choose another prompt / input image combination (6a33ee20-ec90-4193-8855-fcd018132",
+      "s02: Cloudflare HTTP 400 {\"errors\":[{\"message\":\"AiError: AiError: Your output has been flagged. Please choose another prompt / input image combination (7ec9acec-9e8b-4f49-aec2-e4f01f6db",
+      "s03: Cloudflare HTTP 400 {\"errors\":[{\"message\":\"AiError: AiError: Your output has been flagged. Please choose another prompt / input image combination (f9152439-a556-490a-9804-ffd378712",
+      "s03: imagen con prompt compacto",
+      "s09: Cloudflare HTTP 400 {\"errors\":[{\"message\":\"AiError: AiError: Your output has been flagged. Please choose another prompt / input image combination (1f9e25cc-9995-4fe7-9bd8-d4f418419",
+      "s09: imagen con prompt compacto"
+    ],
+    "provider": "cloudflare",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b"
   },
   "plan": {
     "provider": "render3d",
@@ -138,18 +153,18 @@
     "mode": "audio_led",
     "voice": "gemini-3.8-flash-tts",
     "scenes": {
-      "s01": 8.02,
-      "s02": 6.59,
-      "s03": 4.87,
-      "s04": 4.93,
-      "s05": 6.67,
-      "s06": 5.95,
-      "s07": 4.79,
-      "s08": 5.29,
-      "s09": 5.76,
-      "s10": 6.31
+      "s01": 8.08,
+      "s02": 6.31,
+      "s03": 4.83,
+      "s04": 4.97,
+      "s05": 6.23,
+      "s06": 6.61,
+      "s07": 4.87,
+      "s08": 5.33,
+      "s09": 5.38,
+      "s10": 6.15
     },
-    "total_s": 59.18
+    "total_s": 58.76
   },
   "cost": {
     "currency": "USD",
@@ -165,85 +180,85 @@
       {
         "scene_id": "s01",
         "start_s": 0.25,
-        "duration_s": 7.32,
-        "end_s": 7.57,
+        "duration_s": 7.38,
+        "end_s": 7.63,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s02",
-        "start_s": 8.27,
-        "duration_s": 5.89,
-        "end_s": 14.16,
+        "start_s": 8.33,
+        "duration_s": 5.61,
+        "end_s": 13.94,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s03",
-        "start_s": 14.86,
-        "duration_s": 4.17,
-        "end_s": 19.03,
+        "start_s": 14.64,
+        "duration_s": 4.13,
+        "end_s": 18.77,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s04",
-        "start_s": 19.73,
-        "duration_s": 4.23,
-        "end_s": 23.96,
+        "start_s": 19.47,
+        "duration_s": 4.27,
+        "end_s": 23.74,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s05",
-        "start_s": 24.66,
-        "duration_s": 5.97,
-        "end_s": 30.63,
+        "start_s": 24.44,
+        "duration_s": 5.53,
+        "end_s": 29.97,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s06",
-        "start_s": 31.33,
-        "duration_s": 5.25,
+        "start_s": 30.67,
+        "duration_s": 5.91,
         "end_s": 36.58,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s07",
         "start_s": 37.28,
-        "duration_s": 4.09,
-        "end_s": 41.37,
+        "duration_s": 4.17,
+        "end_s": 41.45,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s08",
-        "start_s": 42.07,
-        "duration_s": 4.59,
-        "end_s": 46.66,
+        "start_s": 42.15,
+        "duration_s": 4.63,
+        "end_s": 46.78,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s09",
-        "start_s": 47.36,
-        "duration_s": 5.06,
-        "end_s": 52.42,
+        "start_s": 47.48,
+        "duration_s": 4.68,
+        "end_s": 52.16,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s10",
-        "start_s": 53.12,
-        "duration_s": 5.61,
-        "end_s": 58.73,
+        "start_s": 52.86,
+        "duration_s": 5.45,
+        "end_s": 58.31,
         "engine": "gemini-3.8-flash-tts"
       }
     ],
-    "video_s": 59.18,
+    "video_s": 58.76,
     "overflow": false,
     "tempo": 1.0,
-    "speech_end_s": 58.73,
+    "speech_end_s": 58.31,
     "silent_tail_s": 0.45
   },
   "subtitles": {
     "path": "runs/2026-11-19-al-capone-1931-01-en/output/subs.ass",
     "srt_path": "runs/2026-11-19-al-capone-1931-01-en/output/subs.srt",
     "method": "whisper",
-    "lines": 34,
+    "lines": 33,
     "burned": false
   },
   "sfx": true,
@@ -252,9 +267,9 @@
     "style": "noir",
     "volume": 0.3,
     "mix": {
-      "voice_lufs": -17.1,
+      "voice_lufs": -19.0,
       "music_lufs": -19.9,
-      "gain_db": -7.2,
+      "gain_db": -9.1,
       "target_music_below_voice_lu": 10.0
     }
   },
@@ -263,7 +278,7 @@
     "path": "runs/2026-11-19-al-capone-1931-01-en/output/final.mp4",
     "width": 1080,
     "height": 1920,
-    "duration_s": 59.27,
+    "duration_s": 58.81,
     "fps": 30
   }
 }
