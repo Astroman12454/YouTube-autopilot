@@ -1,0 +1,271 @@
+{
+ "A": {
+  "cv": {
+   "available": true,
+   "fps": 15,
+   "scenes": {
+    "s07": {
+     "local_motion_pct": 35.79,
+     "camera_px_s": 6.5,
+     "judder": 0.074,
+     "jumps_s": [
+      0.93,
+      1.0
+     ],
+     "static_s": 0.13,
+     "sharpness": 241.0,
+     "contrast": 31.9,
+     "luma": 34.8
+    },
+    "s08": {
+     "local_motion_pct": 15.84,
+     "camera_px_s": 4.4,
+     "judder": 0.023,
+     "jumps_s": [],
+     "static_s": 0.2,
+     "sharpness": 174.1,
+     "contrast": 29.4,
+     "luma": 55.6
+    },
+    "s09": {
+     "local_motion_pct": 24.72,
+     "camera_px_s": 3.5,
+     "judder": 0.021,
+     "jumps_s": [],
+     "static_s": 0.13,
+     "sharpness": 76.9,
+     "contrast": 26.7,
+     "luma": 57.7
+    }
+   },
+   "mean": {
+    "local_motion_pct": 25.45,
+    "camera_px_s": 4.8,
+    "judder": 0.04,
+    "static_s": 0.15,
+    "sharpness": 164.0,
+    "contrast": 29.33,
+    "luma": 49.37
+   },
+   "jumps_total": 2
+  },
+  "motion": {
+   "scenes": {
+    "s07": {
+     "mean_change": 13.53,
+     "longest_static_s": 0.0
+    },
+    "s08": {
+     "mean_change": 6.58,
+     "longest_static_s": 0.17
+    },
+    "s09": {
+     "mean_change": 7.23,
+     "longest_static_s": 0.0
+    }
+   },
+   "static_scenes": [],
+   "fps": 6,
+   "threshold": 2.0,
+   "static_max_s": 2.0
+  },
+  "audio": {
+   "true_peak_dbtp": -1.4,
+   "integrated_lufs": -14.4,
+   "clipping": false
+  },
+  "render_s": 109.1,
+  "peak_rss_mb": 3116,
+  "per_scene": {
+   "s07": {
+    "composition": "Scene2D",
+    "seconds": 48.4,
+    "peak_rss_mb": 3116
+   },
+   "s08": {
+    "composition": "Scene2D",
+    "seconds": 37.4,
+    "peak_rss_mb": 2195
+   },
+   "s09": {
+    "composition": "Scene2D",
+    "seconds": 23.3,
+    "peak_rss_mb": 1838
+   }
+  },
+  "plan": {
+   "s07": {
+    "pattern": "reveal",
+    "actions": [
+     "searchlight_sweep@1.75s (climbed)"
+    ],
+    "ambient": [
+     "fog_drift",
+     "flicker"
+    ],
+    "bed": "prison_tone"
+   },
+   "s08": {
+    "pattern": "pull",
+    "actions": [
+     "grate_open@1.65s (ventilator)"
+    ],
+    "ambient": [],
+    "bed": "prison_tone"
+   },
+   "s09": {
+    "pattern": "reveal",
+    "actions": [
+     "raft_drift@0.82s (launched)"
+    ],
+    "ambient": [
+     "fog_drift",
+     "water_shimmer"
+    ],
+    "bed": "water_bed"
+   }
+  }
+ },
+ "B": {
+  "cv": {
+   "available": true,
+   "fps": 15,
+   "scenes": {
+    "s07": {
+     "local_motion_pct": 49.92,
+     "camera_px_s": 5.9,
+     "judder": 0.032,
+     "jumps_s": [
+      1.0
+     ],
+     "static_s": 0.0,
+     "sharpness": 285.0,
+     "contrast": 34.0,
+     "luma": 36.1
+    },
+    "s08": {
+     "local_motion_pct": 12.59,
+     "camera_px_s": 6.3,
+     "judder": 0.019,
+     "jumps_s": [],
+     "static_s": 0.2,
+     "sharpness": 110.3,
+     "contrast": 39.3,
+     "luma": 39.2
+    },
+    "s09": {
+     "local_motion_pct": 36.09,
+     "camera_px_s": 2.7,
+     "judder": 0.03,
+     "jumps_s": [],
+     "static_s": 0.13,
+     "sharpness": 165.7,
+     "contrast": 27.0,
+     "luma": 48.2
+    }
+   },
+   "mean": {
+    "local_motion_pct": 32.87,
+    "camera_px_s": 4.97,
+    "judder": 0.03,
+    "static_s": 0.11,
+    "sharpness": 187.0,
+    "contrast": 33.43,
+    "luma": 41.17
+   },
+   "jumps_total": 1
+  },
+  "motion": {
+   "scenes": {
+    "s07": {
+     "mean_change": 13.76,
+     "longest_static_s": 0.0
+    },
+    "s08": {
+     "mean_change": 11.81,
+     "longest_static_s": 0.0
+    },
+    "s09": {
+     "mean_change": 11.23,
+     "longest_static_s": 0.0
+    }
+   },
+   "static_scenes": [],
+   "fps": 6,
+   "threshold": 2.0,
+   "static_max_s": 2.0
+  },
+  "audio": {
+   "true_peak_dbtp": -1.4,
+   "integrated_lufs": -14.5,
+   "clipping": false
+  },
+  "render_s": 222.0,
+  "peak_rss_mb": 2841,
+  "per_scene": {
+   "s07": {
+    "composition": "Scene2D",
+    "seconds": 82.3,
+    "peak_rss_mb": 2841
+   },
+   "s08": {
+    "composition": "Scene2D",
+    "seconds": 59.3,
+    "peak_rss_mb": 2294
+   },
+   "s09": {
+    "composition": "Scene2D",
+    "seconds": 80.4,
+    "peak_rss_mb": 2706
+   }
+  },
+  "plan": {
+   "s07": {
+    "pattern": "reveal",
+    "actions": [
+     "figures_cross@0.15s (move verb)"
+    ],
+    "ambient": [
+     "flicker"
+    ],
+    "bed": "prison_tone",
+    "atmos": [
+     "water_surface",
+     "city_lights",
+     "fog_bank",
+     "near_mist",
+     "volumetric_beam"
+    ],
+    "av3_sfx": 23
+   },
+   "s08": {
+    "pattern": "pull",
+    "actions": [
+     "grate_stuck@1.65s (not ready)"
+    ],
+    "ambient": [],
+    "bed": "prison_tone",
+    "atmos": [
+     "swing_light",
+     "dust_motes"
+    ],
+    "av3_sfx": 4
+   },
+   "s09": {
+    "pattern": "reveal",
+    "actions": [
+     "raft_launch@0.82s (launched)"
+    ],
+    "ambient": [],
+    "bed": "water_bed",
+    "atmos": [
+     "water_surface",
+     "city_lights",
+     "fog_bank",
+     "near_mist"
+    ],
+    "av3_sfx": 9
+   }
+  }
+ }
+}

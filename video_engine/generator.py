@@ -315,8 +315,9 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
             for sc in sb["scenes"]:
                 sc["_text"] = " ".join(g["text"] for g in sb["narration"].get("segments", []) if g.get("scene_id") == sc["scene_id"])
             durs = {sp.scene_id: sp.timeline_s or sp.duration_s for sp in plan.scenes}
-            sb, areport = anim_dir.direct(sb, durs, words, _mood(sb), lead=SEGMENT_LEAD_S)
-            manifest["animation"] = {"engine": "v2", "words_synced": bool(words), **areport}
+            from . import av3 as av3mod
+            sb, areport = anim_dir.direct(sb, durs, words, _mood(sb), lead=SEGMENT_LEAD_S, av3_on=av3mod.enabled(cfg))
+            manifest["animation"] = {"engine": "v2+av3" if av3mod.enabled(cfg) else "v2", "words_synced": bool(words), **areport}
             log.log("animation_director", actions=areport["actions_total"], synced=bool(words))
         except Exception as err:  # noqa: BLE001 — vuelta segura al motor anterior
             manifest["animation"] = {"engine": "v1", "error": str(err)[:200]}
@@ -439,6 +440,10 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
             gate_block = list(gate_block) + [{"code": "A01", "detail": f"saturación: pico verdadero {aud['true_peak_dbtp']} dBTP"}]
         for sid in manifest["qa_live"]["motion"].get("static_scenes", []):
             manifest["warnings"].append(f"{sid}: plano quieto más de 2 s")
+        # OpenCV (opcional, informativo): movimiento dentro de la escena frente a cámara, tirones y saltos
+        from . import cv_qa
+        if cv_qa.available():
+            manifest["qa_live"]["cv"] = cv_qa.report(final, spans)
     except Exception as err:  # noqa: BLE001 — el informe es opcional; la puerta visual sigue mandando
         manifest.setdefault("qa_live", {})["error"] = str(err)[:200]
     manifest["visual_gate"] = {"passed": bool(fqa["passed"] and not gate_block),

@@ -1,0 +1,72 @@
+{
+ "variant": "A",
+ "scenes": {
+  "s07": {
+   "composition": "Scene2D",
+   "seconds": 48.4,
+   "peak_rss_mb": 3116
+  },
+  "s08": {
+   "composition": "Scene2D",
+   "seconds": 37.4,
+   "peak_rss_mb": 2195
+  },
+  "s09": {
+   "composition": "Scene2D",
+   "seconds": 23.3,
+   "peak_rss_mb": 1838
+  }
+ },
+ "plan": {
+  "s07": {
+   "pattern": "reveal",
+   "actions": [
+    "searchlight_sweep@1.75s (climbed)"
+   ],
+   "ambient": [
+    "fog_drift",
+    "flicker"
+   ],
+   "bed": "prison_tone"
+  },
+  "s08": {
+   "pattern": "pull",
+   "actions": [
+    "grate_open@1.65s (ventilator)"
+   ],
+   "ambient": [],
+   "bed": "prison_tone"
+  },
+  "s09": {
+   "pattern": "reveal",
+   "actions": [
+    "raft_drift@0.82s (launched)"
+   ],
+   "ambient": [
+    "fog_drift",
+    "water_shimmer"
+   ],
+   "bed": "water_bed"
+  }
+ },
+ "total_render_s": 109.1,
+ "peak_rss_mb": 3116,
+ "duration_s": 11.71,
+ "spans": [
+  [
+   "s07",
+   0,
+   3.73
+  ],
+  [
+   "s08",
+   3.73,
+   4.03
+  ],
+  [
+   "s09",
+   7.76,
+   3.95
+  ]
+ ]
+}

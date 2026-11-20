@@ -11,6 +11,8 @@ import { ComposedBack, ComposedFront } from "./Composer";
 import { GradeOverlay, gradeFilter } from "./Grade";
 import { HookTitle } from "./HookTitle";
 import { ScreenActions, WorldActions, cameraAt } from "./Living";
+import { AtmosBack, AtmosFront, AtmosProps, SwingShade, hasBack, hasFront } from "./Atmos";
+import { raftState } from "./Rig";
 
 const W = 1080;
 const H = 1920;
@@ -951,6 +953,91 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
   const flash = interpolate(frame, [0, props.hook ? 6 : 3], [props.hook ? 0.55 : 0.18, 0], { extrapolateRight: "clamp" });
   const figs = [...props.figures].sort((a, b) => a.z - b.z);
   const tf = (z: number) => `translate(${W / 2 + panX * z + shake} ${H * 0.55}) scale(${z * punch}) translate(${-fx} ${-(fy + (H * 0.55 - fy) * 0)})`;
+
+  // AV3: capas de profundidad — fondo (SVG) → atmósfera WebGL (agua, niebla) → personajes y primer plano (SVG)
+  // → luz volumétrica, polvo y bruma (WebGL, mezcla screen). Solo si el director AV3 lo pidió; si no, motor anterior.
+  const anim = props.animation;
+  if (anim?.av3) {
+    const hide = new Set(anim.hide_items ?? []);
+    const spec3 = props.spec ? { ...props.spec, items: (props.spec.items ?? []).filter((it) => !hide.has(it.type)) } : props.spec;
+    const figs3 = anim.replace_figures ? [] : figs;
+    const atmos = anim.atmos ?? [];
+    const css = (z: number) => `translate(${W / 2 + panX * z + shake}px, ${H * 0.55}px) scale(${z * punch}) translate(${-fx}px, ${-fy}px)`;
+    const wakes = (anim.actions ?? []).filter((a) => a.type === "raft_launch" && t >= a.at).map((a) => {
+      const r = raftState(a, t);
+      return { x: r.x, y: r.y + 30 * r.s, s: r.s, age: t - a.at };
+    });
+    return (
+      <AbsoluteFill style={{ background: "#000" }}>
+        <AbsoluteFill style={{ filter: gradeFilter(props.mood, frame) }}>
+          <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+            <g transform={tf(zoomBg)}>
+          {props.setting === "shop_day" && <Shop t={t} />}
+          {(props.setting === "interior_night" || props.setting === "investigation_office_1980") && <Office t={t} />}
+          {props.setting === "street_night" && <Street t={t} police={props.lighting === "police_lights" || (props.props ?? []).includes("police_car")} />}
+          {props.setting === "insert" && <Insert props={props.props ?? []} t={t} />}
+          {props.setting === "insert" && <InsertExtras props={props.props ?? []} />}
+          {props.setting === "insert" && <InsertExtrasV3 props={props.props ?? []} />}
+          {props.setting === "courtroom" && <Courtroom t={t} />}
+          {props.setting === "car_night" && <CarNight t={t} />}
+          {props.setting === "house_interior" && <HouseInterior t={t} night={props.lighting !== "daylight"} />}
+          {props.setting === "prison_corridor" && <PrisonCorridor t={t} />}
+          {props.setting === "newsroom" && <Newsroom t={t} />}
+          {props.setting === "police_station" && <PoliceStation t={t} />}
+          {props.setting === "generated" && props.spec && <ComposedBack spec={spec3!} t={t} part="base" />}
+          {props.setting === "museum_gallery_night" && <MuseumGallery t={t} empty={(props.props ?? []).includes("empty_frames")} />}
+          {props.setting === "security_desk_night" && <SecurityDesk t={t} />}
+          {props.setting === "aircraft_cabin_1971" && <Cabin t={t} />}
+          {props.setting === "runway_dusk" && <Runway t={t} />}
+          {props.setting === "sky_night" && <SkyNight t={t} total={total} />}
+          {props.setting === "pharmacy_1982" && <Pharmacy t={t} />}
+          {props.setting === "nursery_exterior_1932" && <Nursery t={t} ladder={(props.props ?? []).includes("ladder")} />}
+          {props.setting === "gas_station_1934" && <GasStation t={t} />}
+          {props.setting === "riverbank_1980" && <Riverbank t={t} props={props.props ?? []} />}
+          {props.setting === "ticket_counter_1971" && <Counter1971 t={t} />}
+          {["shop_day", "interior_night", "investigation_office_1980", "nursery_exterior_1932", "museum_gallery_night", "security_desk_night", "courtroom", "house_interior", "newsroom", "police_station", "pharmacy_1982", "gas_station_1934", "ticket_counter_1971"].includes(props.setting) && (
+            <rect y={GROUND} width={W} height={H - GROUND} fill={({ shop_day: "#5a4733", nursery_exterior_1932: "#1e2618", museum_gallery_night: "#5a4632", security_desk_night: "#2a2d31", courtroom: "#3a2618", house_interior: "#4a3524", newsroom: "#8a8068", police_station: "#55605a", pharmacy_1982: "#9a9a8c", gas_station_1934: "#6a5236", ticket_counter_1971: "#7c6f5c" } as Record<string, string>)[props.setting] ?? "#16120f"} />
+          )}
+              {props.setting !== "generated" && <AtmosProps atmos={atmos} t={t} />}
+              {props.setting !== "generated" && <WorldActions anim={anim} t={t} layer="bg" />}
+            </g>
+          </svg>
+          {hasBack(atmos) ? <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, transform: css(zoomBg), transformOrigin: "0 0" }}>
+            <AtmosBack atmos={atmos} t={t} wakes={wakes} /></div> : null}
+          {props.setting === "generated" && props.spec ? <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+            <g transform={tf(zoomBg)}><ComposedBack spec={spec3!} t={t} part="rest" /><AtmosProps atmos={atmos} t={t} /><WorldActions anim={anim} t={t} layer="bg" /></g></svg> : null}
+          <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+            <g transform={tf(zoomFg)}>
+          {figs3.map((f) => <Person key={f.id} f={f} t={t} total={total} />)}
+          {props.setting === "shop_day" && <ShopCounter />}
+          {(props.setting === "interior_night" || props.setting === "investigation_office_1980") && <OfficeDesk />}
+          {props.setting === "aircraft_cabin_1971" && <CabinSeats />}
+          {props.setting === "pharmacy_1982" && <PharmacyCounter />}
+          {props.setting === "gas_station_1934" && <GasCounter />}
+          {props.setting === "ticket_counter_1971" && <TicketDesk />}
+          {props.setting === "courtroom" && <CourtTable />}
+          {props.setting === "newsroom" && <NewsDesk />}
+          {props.setting === "police_station" && <StationDesk />}
+          {props.setting === "security_desk_night" && <GuardDesk />}
+          {props.setting === "generated" && props.spec && <ComposedFront spec={spec3!} t={t} />}
+              <WorldActions anim={anim} t={t} layer="fg" />
+            </g>
+          </svg>
+          <SwingShade atmos={atmos} t={t} />
+          {hasFront(atmos) ? <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, transform: css(zoomBg), transformOrigin: "0 0", mixBlendMode: "screen" }}>
+            <AtmosFront atmos={atmos} t={t} /></div> : null}
+        </AbsoluteFill>
+        <ScreenActions anim={anim} t={t} />
+        <GradeOverlay mood={props.mood} />
+        <HookTitle text={props.hook ? props.hook_text : null} />
+        <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
+        {props.lower_third ? (
+          <div style={{ position: "absolute", top: 220, left: 80, fontFamily: "DejaVu Sans, sans-serif", fontSize: 36, color: "#fff",
+            borderLeft: "6px solid #c8372d", paddingLeft: 18, textShadow: "0 2px 6px #000" }}>{props.lower_third}</div>
+        ) : null}
+      </AbsoluteFill>
+    );
+  }
 
   return (
     <AbsoluteFill style={{ background: "#000" }}>

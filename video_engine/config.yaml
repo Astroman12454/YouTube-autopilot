@@ -74,3 +74,6 @@ visual_director:
 # apruebe el piloto; en ejecuciones manuales se elige con el input "animation" (ORYNAX_ANIMATION=on|off manda).
 animation:
   enabled: false
+  # AV3 (atmósfera WebGL Three.js, figuras articuladas, acciones nuevas, sonido por evento; ver video_engine/AV3.md).
+  # Experimental: apagado. Requiere `enabled: true`. Vuelta atrás: false o ORYNAX_AV3=off.
+  av3: false

@@ -106,3 +106,7 @@ Mismo storyboard (`2026-11-19-alcatraz-escape-1962-03-en`), mismo código; solo 
 Pruebas: 45 rápidas + 1 de integración (mock completo) en verde; `tsc` sin errores; renders locales de planos con
 acciones revisados fotograma a fotograma; pilotos completos en Actions revisados por hojas de contacto (1 fps).
 **No** se ha visto ni escuchado el vídeo entero en tiempo real: la revisión audiovisual completa queda para Luis.
+
+## 7. Siguiente capa: AV3 (experimental)
+Atmósfera WebGL (Three.js), figuras articuladas, acciones nuevas y sonido por evento sobre este mismo plan.
+Apagado por defecto (`animation.av3: false`). Ver `video_engine/AV3.md`.

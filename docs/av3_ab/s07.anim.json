@@ -1,0 +1,258 @@
+{
+ "version": 1,
+ "camera": [
+  {
+   "t": 0.0,
+   "zoom": 1.06,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "t": 1.5,
+   "zoom": 1.1,
+   "x": 42.8,
+   "y": -67.4
+  },
+  {
+   "t": 2.4,
+   "zoom": 1.36,
+   "x": 213.8,
+   "y": -337.0,
+   "ease": "inOut"
+  },
+  {
+   "t": 3.73,
+   "zoom": 1.42,
+   "x": 213.8,
+   "y": -337.0,
+   "ease": "linear"
+  }
+ ],
+ "actions": [
+  {
+   "type": "figures_cross",
+   "at": 0.15,
+   "x": 0.5,
+   "x2": 0.84,
+   "y": 0.735,
+   "dur": 4.13,
+   "count": 3,
+   "gap": 0.17,
+   "period": 0.62,
+   "scale": 0.72,
+   "layer": "fg",
+   "why": "move verb"
+  }
+ ],
+ "ambient": [
+  "flicker"
+ ],
+ "sfx": [
+  {
+   "sound": "low_hum",
+   "at": 1.75,
+   "gain_db": -14
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 0.15,
+   "gain_db": -15,
+   "pan": 0.3,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 0.231,
+   "gain_db": -18,
+   "pan": 0.5,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 0.46,
+   "gain_db": -15,
+   "pan": 0.3,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 0.541,
+   "gain_db": -18,
+   "pan": 0.5,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 0.77,
+   "gain_db": -15,
+   "pan": 0.3,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 0.851,
+   "gain_db": -18,
+   "pan": 0.5,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 1.08,
+   "gain_db": -15,
+   "pan": 0.3,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 1.161,
+   "gain_db": -18,
+   "pan": 0.5,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 1.39,
+   "gain_db": -15,
+   "pan": 0.3,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 1.471,
+   "gain_db": -18,
+   "pan": 0.5,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 1.7,
+   "gain_db": -15,
+   "pan": 0.3,
+   "av3": true
+  },
+  {
+   "sound": "searchlight_on",
+   "at": 1.75,
+   "gain_db": -9,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 1.781,
+   "gain_db": -18,
+   "pan": 0.5,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 2.01,
+   "gain_db": -15,
+   "pan": 0.3,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 2.091,
+   "gain_db": -18,
+   "pan": 0.5,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 2.32,
+   "gain_db": -15,
+   "pan": 0.3,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 2.401,
+   "gain_db": -18,
+   "pan": 0.5,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 2.63,
+   "gain_db": -15,
+   "pan": 0.3,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 2.711,
+   "gain_db": -18,
+   "pan": 0.5,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 2.94,
+   "gain_db": -15,
+   "pan": 0.3,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 3.021,
+   "gain_db": -18,
+   "pan": 0.5,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 3.25,
+   "gain_db": -15,
+   "pan": 0.3,
+   "av3": true
+  },
+  {
+   "sound": "footstep_gravel",
+   "at": 3.331,
+   "gain_db": -18,
+   "pan": 0.5,
+   "av3": true
+  }
+ ],
+ "bed": "prison_tone",
+ "pattern": "reveal",
+ "place": "prison",
+ "av3": true,
+ "replace_figures": true,
+ "atmos": [
+  {
+   "type": "water_surface",
+   "x": 0.7963,
+   "top": 0.5365,
+   "bottom": 0.724,
+   "color": "#a9c8d8"
+  },
+  {
+   "type": "city_lights",
+   "y": 0.5365
+  },
+  {
+   "type": "fog_bank",
+   "y": 0.5465,
+   "width": 0.07,
+   "strength": 0.5
+  },
+  {
+   "type": "near_mist",
+   "strength": 0.35
+  },
+  {
+   "type": "volumetric_beam",
+   "at": 1.75,
+   "x": 0.84,
+   "y": 0.42,
+   "angle": -38.0,
+   "sweep": 30.0,
+   "speed": 0.9,
+   "width": 11.0,
+   "strength": 1.3,
+   "tower": true
+  }
+ ],
+ "hide_items": []
+}

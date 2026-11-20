@@ -108,7 +108,7 @@ class Render3DProvider(VideoProvider):
         out = self.workdir / f"{operation}.mp4"
         cmd = ["npx", "remotion", "render", "src/index.ts", comp, str(out), f"--props={props_path}",
                "--log=error", "--concurrency=2"]
-        if comp == "Scene3D":  # solo el 3D necesita WebGL
+        if comp == "Scene3D" or (props.get("animation") or {}).get("atmos"):  # 3D y atmósfera AV3 usan WebGL (CPU)
             cmd.append("--gl=swangle")
         browser = os.environ.get("REMOTION_BROWSER_EXECUTABLE")
         if browser:
