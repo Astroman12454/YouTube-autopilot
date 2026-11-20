@@ -3,7 +3,8 @@
   "private": true,
   "description": "Render 3D procedural (Three.js + Remotion) para video_engine. Licencia Remotion: Free License (individuo).",
   "scripts": {
-    "render": "remotion render src/index.ts"
+    "render": "remotion render src/index.ts",
+    "setup:premium2d": "npm install --no-save --package-lock=false --ignore-scripts flubber@0.7.1"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
