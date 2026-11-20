@@ -1,0 +1,52 @@
+name: ORYNAX - Mona Lisa One-Time Owner Release
+run-name: "Owner-requested Mona Lisa release — ${{ github.run_number }}"
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/triggers/mona-lisa-owner-release.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+concurrency:
+  group: orynax-publisher-exclusive
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # A connected bot or other collaborator cannot issue the one-time live release.
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ORYNAX_ONE_TIME_RELEASE: 2026-11-20-mona-lisa-theft-1911-01-en
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+      CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+      CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the exact successfully rendered MP4 and its manifest
+        uses: actions/download-artifact@v4
+        with:
+          name: mona-lisa-premium-2d-review-4
+          run-id: 44821627952
+          github-token: ${{ github.token }}
+          path: release-asset
+      - name: Run publisher safety regression tests
+        run: python3 -m unittest discover -s publisher -p 'test_*publish*.py' -v
+      - name: Owner-scoped release: SHA256, QA, editorial, duplicate checks and Buffer
+        run: PYTHONPATH=publisher python3 publisher/one_time_monalisa_release.py
+      - name: Record release outcome if any
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mona-lisa-owner-release-result-${{ github.run_number }}
+          path: release-result.json
+          if-no-files-found: warn
+          retention-days: 30
