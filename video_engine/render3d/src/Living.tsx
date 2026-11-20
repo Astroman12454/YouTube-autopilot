@@ -67,6 +67,9 @@ const live = (t: number, a: Action) => t >= a.at;
 const WORLD: Record<string, (a: Action, t: number) => React.ReactNode> = {
   // AV3: acciones con figuras articuladas (Rig.tsx)
   figures_cross: (a, t) => RIG_WORLD.figures_cross(a, t),
+  painting_lift: (a, t) => RIG_WORLD.painting_lift(a, t),
+  painting_hide: (a, t) => RIG_WORLD.painting_hide(a, t),
+  figure_walk: (a, t) => RIG_WORLD.figure_walk(a, t),
   raft_launch: (a, t) => RIG_WORLD.raft_launch(a, t),
   grate_stuck: (a, t) => RIG_WORLD.grate_stuck(a, t),
   // rejilla de ventilación que se suelta y cae a un lado (fuga de Alcatraz, conductos…)

@@ -276,16 +276,16 @@
       "duration_s": 5,
       "required": true,
       "shot_type": "reconstruction_3d",
-      "character_action": "Slow cinematic illustrative action",
+      "character_action": "Museum worker walks through corridor in measured steps, head turns toward gallery entrance.",
       "camera": {
         "shot": "medium",
-        "movement": "pan_left"
+        "movement": "track_right"
       },
       "environment": {
         "location": "museum_corridor",
         "lighting": "dramatic"
       },
-      "visual_prompt": "Cinematic illustrated 2D true-crime documentary, vertical 9:16, moody ink textures, parallax layers, 1911-1913 period accurate, no photorealistic likeness, no logos, no fake archival footage. Anonymous museum worker silhouette walking through historic Louvre service corridor, cinematic tracking shot",
+      "visual_prompt": "Illustrated 2D animation of a period museum worker walking through a Louvre service corridor. Character has independently moving limbs, foreground columns, layered background and clear silhouette separation.",
       "evidence_basis": {
         "claim_ids": [
           "c_worker"
@@ -304,8 +304,8 @@
       "order": 3,
       "duration_s": 5,
       "required": true,
-      "shot_type": "document",
-      "character_action": "Slow cinematic illustrative action",
+      "shot_type": "reconstruction_3d",
+      "character_action": "Museum worker carefully lifts framed painting from wall and holds it securely.",
       "camera": {
         "shot": "medium",
         "movement": "push_in"
@@ -314,7 +314,7 @@
         "location": "louvre_gallery",
         "lighting": "dramatic"
       },
-      "visual_prompt": "Cinematic illustrated 2D true-crime documentary, vertical 9:16, moody ink textures, parallax layers, 1911-1913 period accurate, no photorealistic likeness, no logos, no fake archival footage. Close-up illustrated hands lifting small Renaissance portrait off wall, then ornate empty frame, no recognizable face",
+      "visual_prompt": "2D illustrated reconstruction: museum worker removing a Renaissance portrait from the Louvre gallery wall, holding its frame as the exposed wall remains. Character and framed object are animated together, period-authentic gallery lighting.",
       "evidence_basis": {
         "claim_ids": [
           "c_method"
@@ -325,11 +325,7 @@
       "lower_third": null,
       "board": {
         "title": "THE HEIST",
-        "lines": [
-          "Vincenzo Peruggia",
-          "Museum worker",
-          "Painting removed from Louvre"
-        ]
+        "lines": []
       }
     },
     {
@@ -338,16 +334,16 @@
       "duration_s": 5,
       "required": true,
       "shot_type": "reconstruction_3d",
-      "character_action": "Slow cinematic illustrative action",
+      "character_action": "Worker walks out of Louvre museum with the small painting concealed in work clothes.",
       "camera": {
         "shot": "wide",
-        "movement": "pan_left"
+        "movement": "track_right"
       },
       "environment": {
         "location": "museum_exit",
         "lighting": "dramatic"
       },
-      "visual_prompt": "Cinematic illustrated 2D true-crime documentary, vertical 9:16, moody ink textures, parallax layers, 1911-1913 period accurate, no photorealistic likeness, no logos, no fake archival footage. 1911 Paris museum exit, worker silhouette carrying concealed flat wooden panel under pale work smock, rainy Seine",
+      "visual_prompt": "Illustrated 2D animated worker walking toward museum exit, period work smock concealing the painting, parallax architecture and layered shadows, no photorealistic faces.",
       "evidence_basis": {
         "claim_ids": [
           "c_exit"
@@ -427,17 +423,17 @@
       "order": 7,
       "duration_s": 5,
       "required": true,
-      "shot_type": "document",
-      "character_action": "Slow cinematic illustrative action",
+      "shot_type": "reconstruction_3d",
+      "character_action": "Worker conceals the stolen painting inside a trunk in his Paris room.",
       "camera": {
-        "shot": "wide",
+        "shot": "medium",
         "movement": "push_in"
       },
       "environment": {
         "location": "paris_room",
         "lighting": "dramatic"
       },
-      "visual_prompt": "Cinematic illustrated 2D true-crime documentary, vertical 9:16, moody ink textures, parallax layers, 1911-1913 period accurate, no photorealistic likeness, no logos, no fake archival footage. Small dim 1910s Paris room, wooden chest beside bed, a wrapped rectangular painting hidden in shadow",
+      "visual_prompt": "Cinematic 2D illustrated reconstruction of Paris room in 1911–1913: worker hiding the painting inside a wooden trunk, clear spatial relationship between hands, painting and trunk, layered interior and period lighting.",
       "evidence_basis": {
         "claim_ids": [
           "c_hidden"
@@ -448,11 +444,7 @@
       "lower_third": null,
       "board": {
         "title": "HIDDEN FOR 2 YEARS",
-        "lines": [
-          "Hidden in Paris",
-          "More than two years",
-          "1911–1913"
-        ]
+        "lines": []
       }
     },
     {
@@ -556,7 +548,7 @@
     "created_by": "chatgpt",
     "created_at": "2026-11-20",
     "script_model": "GPT-6",
-    "editorial_review": "primary historical sources catalogued; pre-render QA required"
+    "editorial_review": "Premium 2D animation pilot on feature branch; no approval and no publication; re-render and visual gate required."
   },
   "timing": "audio_led"
 }

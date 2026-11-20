@@ -21,7 +21,7 @@ import re
 from pathlib import Path
 
 # Deben coincidir con Living.tsx (lo comprueba un test).
-WORLD_ACTIONS = ["figures_cross", "raft_launch", "grate_stuck",   # AV3 (las coloca av3.py, no RULES)
+WORLD_ACTIONS = ["figures_cross", "raft_launch", "grate_stuck", "painting_lift", "painting_hide", "figure_walk",   # AV3 (las coloca av3.py, no RULES)
                  "grate_open", "door_open", "raft_drift", "vehicle_pass", "shadow_pass", "flashlight_sweep",
                  "searchlight_sweep", "evidence_highlight", "light_on", "light_off", "clock_spin", "object_drop"]
 SCREEN_ACTIONS = ["document_slide", "letter_unfold", "photo_drop", "newspaper_spin", "map_pin", "connect_line", "date_stamp"]

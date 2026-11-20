@@ -32,7 +32,11 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
         return "Board2D", board
     st = scene.get("staging") or {}
     img = scene.get("_image")
-    if img and Path(img).exists():
+    # Las acciones con interacción articulada necesitan capas SVG independientes.
+    # Una imagen IA ya contiene personajes/objetos y produciría duplicados al superponer la acción.
+    # Solo estos planos van al compositor vectorial; el resto conserva el modo Still2D habitual.
+    motion_2d = bool((scene.get("animation") or {}).get("narrative_action_2d"))
+    if img and Path(img).exists() and not motion_2d:
         # ilustración IA: se copia a public/ (Remotion solo sirve archivos de ahí) y se anima con Still2D
         dest = RENDER_DIR / "public" / "gen" / f"{job.scene_id}_{Path(img).stem}_{abs(hash(img)) % 10**8}.png"
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -76,11 +80,11 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
         "hook_text": scene.get("_hook_text"),
         "animation": scene.get("animation"),
     }
-    comp = "Scene2D" if job.extra.get("render_style") == "illustrated_2d" else "Scene3D"
+    comp = "Scene2D" if (motion_2d or job.extra.get("render_style") in ("illustrated_2d", "ai_illustrated")) else "Scene3D"
     return comp, props
 
 
-RIG_ACTIONS = ("figures_cross", "raft_launch", "grate_stuck")
+RIG_ACTIONS = ("figures_cross", "raft_launch", "grate_stuck", "painting_lift", "painting_hide", "figure_walk")
 
 
 def strip_av3(anim: dict) -> dict:
