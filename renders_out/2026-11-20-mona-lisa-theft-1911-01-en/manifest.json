@@ -1,15 +1,703 @@
 {
   "schema_version": "1.0.0",
   "episode_id": "2026-11-20-mona-lisa-theft-1911-01-en",
-  "status": "invalid",
+  "status": "succeeded",
   "ready_for_publish": false,
-  "warnings": [],
-  "scenes": [],
-  "qa": {},
+  "warnings": [
+    "BLOCKING s01: plano 'document' sin datos en board",
+    "BLOCKING s03: plano 'document' sin datos en board",
+    "BLOCKING s05: plano 'document' sin datos en board",
+    "BLOCKING s07: plano 'document' sin datos en board",
+    "BLOCKING s09: plano 'document' sin datos en board"
+  ],
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s02",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s03",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s04",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s05",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s06",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s07",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s08",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s09",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    }
+  ],
+  "qa": {
+    "checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "43.27s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"
+  },
   "disclosure": {
     "synthetic_media": true
   },
-  "errors": [
-    "case.judicial_status inválido"
-  ]
+  "visual_director": [
+    "director visual: gemini-flash-latest → HTTP 503",
+    "director visual: gemini-omni-flash-preview → HTTP 429",
+    "director visual (gemini-3-flash-preview): 4/4 escenas compuestas · tónica heist"
+  ],
+  "visual_qa": {
+    "category": "heist",
+    "era": "1920s-30s",
+    "fallbacks": [],
+    "qa": []
+  },
+  "storyboard_lint": [
+    {
+      "code": "V02",
+      "severity": "blocking",
+      "scene_id": null,
+      "detail": "falta style.hook_text: titular de 0–3 s específico del caso (no el título genérico)"
+    },
+    {
+      "code": "V06",
+      "severity": "blocking",
+      "scene_id": null,
+      "detail": "solo 4/9 escenas ilustradas; mínimo 50 % (el resto, tarjetas)"
+    },
+    {
+      "code": "V09",
+      "severity": "blocking",
+      "scene_id": "s01",
+      "detail": "plano 'document' sin datos (antes acababa en tarjeta negra)"
+    },
+    {
+      "code": "V09",
+      "severity": "blocking",
+      "scene_id": "s03",
+      "detail": "plano 'document' sin datos (antes acababa en tarjeta negra)"
+    },
+    {
+      "code": "V09",
+      "severity": "blocking",
+      "scene_id": "s05",
+      "detail": "plano 'document' sin datos (antes acababa en tarjeta negra)"
+    },
+    {
+      "code": "V09",
+      "severity": "blocking",
+      "scene_id": "s07",
+      "detail": "plano 'document' sin datos (antes acababa en tarjeta negra)"
+    },
+    {
+      "code": "V09",
+      "severity": "blocking",
+      "scene_id": "s09",
+      "detail": "plano 'document' sin datos (antes acababa en tarjeta negra)"
+    }
+  ],
+  "visual_fallbacks": [
+    "s01: 'document' sin datos → reconstrucción ilustrada (BLOQUEANTE: completar board)",
+    "s03: 'document' sin datos → reconstrucción ilustrada (BLOQUEANTE: completar board)",
+    "s05: 'document' sin datos → reconstrucción ilustrada (BLOQUEANTE: completar board)",
+    "s07: 'document' sin datos → reconstrucción ilustrada (BLOQUEANTE: completar board)",
+    "s09: 'document' sin datos → reconstrucción ilustrada (BLOQUEANTE: completar board)",
+    "s06: cámara 'dolly_in' repetida → 'pan_right' (variedad de planos)",
+    "s08: cámara 'dolly_in' repetida → 'wide' (variedad de planos)"
+  ],
+  "plan": {
+    "provider": "render3d",
+    "resolution": "720p",
+    "video_seconds": 45.0,
+    "est_total_usd": 0.02,
+    "est_with_retries_usd": 0.02,
+    "limit_usd": 0.5
+  },
+  "timing": {
+    "mode": "audio_led",
+    "voice": "gemini-3.8-flash-tts",
+    "scenes": {
+      "s01": 5.64,
+      "s02": 5.29,
+      "s03": 4.03,
+      "s04": 3.51,
+      "s05": 4.05,
+      "s06": 4.83,
+      "s07": 4.77,
+      "s08": 5.63,
+      "s09": 5.45
+    },
+    "total_s": 43.2
+  },
+  "animation": {
+    "engine": "v2+av3",
+    "words_synced": true,
+    "scenes": {
+      "s01": {
+        "pattern": "reveal",
+        "actions": [
+          "object_drop@2.7s (stole)"
+        ],
+        "ambient": [],
+        "bed": "room_tone",
+        "atmos": [],
+        "av3_sfx": 0
+      },
+      "s02": {
+        "pattern": "pan_right",
+        "actions": [
+          "photo_drop@1.17s (names)"
+        ],
+        "ambient": [],
+        "bed": "room_tone",
+        "atmos": [],
+        "av3_sfx": 0
+      },
+      "s03": {
+        "pattern": "pan_left",
+        "actions": [],
+        "ambient": [],
+        "bed": "room_tone",
+        "atmos": [],
+        "av3_sfx": 0
+      },
+      "s04": {
+        "pattern": "drift",
+        "actions": [],
+        "ambient": [
+          "rain"
+        ],
+        "bed": "street_night",
+        "atmos": [
+          "fog_bank",
+          "near_mist",
+          "rain_depth"
+        ],
+        "av3_sfx": 0
+      },
+      "s05": {
+        "pattern": "push",
+        "actions": [],
+        "ambient": [],
+        "bed": "office_hum",
+        "atmos": [],
+        "av3_sfx": 0
+      },
+      "s06": {
+        "pattern": "pull",
+        "actions": [],
+        "ambient": [
+          "smoke"
+        ],
+        "bed": "office_hum",
+        "atmos": [],
+        "av3_sfx": 0
+      },
+      "s07": {
+        "pattern": "pan_left",
+        "actions": [
+          "photo_drop@1.57s (names)"
+        ],
+        "ambient": [],
+        "bed": "room_tone",
+        "atmos": [],
+        "av3_sfx": 0
+      },
+      "s08": {
+        "pattern": "drift",
+        "actions": [],
+        "ambient": [],
+        "bed": "room_tone",
+        "atmos": [],
+        "av3_sfx": 0
+      },
+      "s09": {
+        "pattern": "push",
+        "actions": [],
+        "ambient": [],
+        "bed": "room_tone",
+        "atmos": [],
+        "av3_sfx": 0
+      }
+    },
+    "actions_total": 3,
+    "repeated": {}
+  },
+  "cost": {
+    "currency": "USD",
+    "estimated": 0.02,
+    "actual_estimated": 0.0
+  },
+  "voice": {
+    "mode": "segments",
+    "engines": [
+      "gemini-3.8-flash-tts"
+    ],
+    "placements": [
+      {
+        "scene_id": "s01",
+        "start_s": 0.12,
+        "duration_s": 5.22,
+        "end_s": 5.34,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s02",
+        "start_s": 5.76,
+        "duration_s": 4.87,
+        "end_s": 10.63,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s03",
+        "start_s": 11.05,
+        "duration_s": 3.61,
+        "end_s": 14.66,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s04",
+        "start_s": 15.08,
+        "duration_s": 3.09,
+        "end_s": 18.17,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s05",
+        "start_s": 18.59,
+        "duration_s": 3.63,
+        "end_s": 22.22,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s06",
+        "start_s": 22.64,
+        "duration_s": 4.41,
+        "end_s": 27.05,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s07",
+        "start_s": 27.47,
+        "duration_s": 4.35,
+        "end_s": 31.82,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s08",
+        "start_s": 32.24,
+        "duration_s": 5.21,
+        "end_s": 37.45,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s09",
+        "start_s": 37.87,
+        "duration_s": 5.03,
+        "end_s": 42.9,
+        "engine": "gemini-3.8-flash-tts"
+      }
+    ],
+    "video_s": 43.2,
+    "overflow": false,
+    "tempo": 1.0,
+    "speech_end_s": 42.9,
+    "silent_tail_s": 0.3
+  },
+  "subtitles": {
+    "path": "runs/2026-11-20-mona-lisa-theft-1911-01-en/output/subs.ass",
+    "srt_path": "runs/2026-11-20-mona-lisa-theft-1911-01-en/output/subs.srt",
+    "method": "whisper",
+    "lines": 28,
+    "burned": false
+  },
+  "sfx": true,
+  "music": {
+    "source": "synth",
+    "style": "heist",
+    "volume": 0.3,
+    "mix": {
+      "voice_lufs": -18.1,
+      "music_lufs": -19.8,
+      "gain_db": -8.3,
+      "target_music_below_voice_lu": 10.0
+    }
+  },
+  "cover": "runs/2026-11-20-mona-lisa-theft-1911-01-en/output/cover.jpg",
+  "qa_live": {
+    "motion": {
+      "scenes": {
+        "s01": {
+          "mean_change": 8.12,
+          "longest_static_s": 1.0
+        },
+        "s02": {
+          "mean_change": 7.39,
+          "longest_static_s": 0.33
+        },
+        "s03": {
+          "mean_change": 9.93,
+          "longest_static_s": 0.0
+        },
+        "s04": {
+          "mean_change": 12.36,
+          "longest_static_s": 0.0
+        },
+        "s05": {
+          "mean_change": 11.73,
+          "longest_static_s": 0.0
+        },
+        "s06": {
+          "mean_change": 6.31,
+          "longest_static_s": 1.17
+        },
+        "s07": {
+          "mean_change": 6.52,
+          "longest_static_s": 0.5
+        },
+        "s08": {
+          "mean_change": 5.22,
+          "longest_static_s": 0.67
+        },
+        "s09": {
+          "mean_change": 4.51,
+          "longest_static_s": 0.67
+        }
+      },
+      "static_scenes": [],
+      "fps": 6,
+      "threshold": 2.0,
+      "static_max_s": 2.0
+    },
+    "repetition": {
+      "actions": {
+        "object_drop": 1,
+        "photo_drop": 2
+      },
+      "overused": []
+    },
+    "audio": {
+      "true_peak_dbtp": -1.2,
+      "integrated_lufs": -15.1,
+      "clipping": false
+    },
+    "cv": {
+      "available": true,
+      "fps": 15,
+      "scenes": {
+        "s01": {
+          "local_motion_pct": 20.39,
+          "camera_px_s": 2.5,
+          "judder": 0.013,
+          "jumps_s": [],
+          "static_s": 1.27,
+          "sharpness": 768.3,
+          "contrast": 36.6,
+          "luma": 54.0
+        },
+        "s02": {
+          "local_motion_pct": 19.41,
+          "camera_px_s": 10.3,
+          "judder": 0.068,
+          "jumps_s": [],
+          "static_s": 0.73,
+          "sharpness": 211.9,
+          "contrast": 43.1,
+          "luma": 52.8
+        },
+        "s03": {
+          "local_motion_pct": 35.66,
+          "camera_px_s": 6.7,
+          "judder": 0.018,
+          "jumps_s": [],
+          "static_s": 0.4,
+          "sharpness": 261.9,
+          "contrast": 31.5,
+          "luma": 53.4
+        },
+        "s04": {
+          "local_motion_pct": 15.58,
+          "camera_px_s": 15.0,
+          "judder": 0.041,
+          "jumps_s": [],
+          "static_s": 0.0,
+          "sharpness": 215.9,
+          "contrast": 35.5,
+          "luma": 47.8
+        },
+        "s05": {
+          "local_motion_pct": 30.56,
+          "camera_px_s": 2.2,
+          "judder": 0.008,
+          "jumps_s": [],
+          "static_s": 0.07,
+          "sharpness": 1213.1,
+          "contrast": 60.6,
+          "luma": 122.3
+        },
+        "s06": {
+          "local_motion_pct": 6.92,
+          "camera_px_s": 3.0,
+          "judder": 0.014,
+          "jumps_s": [],
+          "static_s": 1.33,
+          "sharpness": 393.4,
+          "contrast": 58.0,
+          "luma": 63.5
+        },
+        "s07": {
+          "local_motion_pct": 19.32,
+          "camera_px_s": 3.7,
+          "judder": 0.029,
+          "jumps_s": [],
+          "static_s": 1.27,
+          "sharpness": 153.2,
+          "contrast": 34.9,
+          "luma": 29.3
+        },
+        "s08": {
+          "local_motion_pct": 6.74,
+          "camera_px_s": 3.9,
+          "judder": 0.006,
+          "jumps_s": [],
+          "static_s": 1.87,
+          "sharpness": 178.8,
+          "contrast": 32.9,
+          "luma": 62.9
+        },
+        "s09": {
+          "local_motion_pct": 20.53,
+          "camera_px_s": 1.6,
+          "judder": 0.01,
+          "jumps_s": [],
+          "static_s": 0.53,
+          "sharpness": 279.2,
+          "contrast": 31.0,
+          "luma": 53.5
+        }
+      },
+      "mean": {
+        "local_motion_pct": 19.46,
+        "camera_px_s": 5.43,
+        "judder": 0.02,
+        "static_s": 0.83,
+        "sharpness": 408.41,
+        "contrast": 40.46,
+        "luma": 59.94
+      },
+      "jumps_total": 0
+    }
+  },
+  "visual_gate": {
+    "passed": false,
+    "storyboard_blocking": [
+      {
+        "code": "V02",
+        "severity": "blocking",
+        "scene_id": null,
+        "detail": "falta style.hook_text: titular de 0–3 s específico del caso (no el título genérico)"
+      },
+      {
+        "code": "V06",
+        "severity": "blocking",
+        "scene_id": null,
+        "detail": "solo 4/9 escenas ilustradas; mínimo 50 % (el resto, tarjetas)"
+      },
+      {
+        "code": "V09",
+        "severity": "blocking",
+        "scene_id": "s01",
+        "detail": "plano 'document' sin datos (antes acababa en tarjeta negra)"
+      },
+      {
+        "code": "V09",
+        "severity": "blocking",
+        "scene_id": "s03",
+        "detail": "plano 'document' sin datos (antes acababa en tarjeta negra)"
+      },
+      {
+        "code": "V09",
+        "severity": "blocking",
+        "scene_id": "s05",
+        "detail": "plano 'document' sin datos (antes acababa en tarjeta negra)"
+      },
+      {
+        "code": "V09",
+        "severity": "blocking",
+        "scene_id": "s07",
+        "detail": "plano 'document' sin datos (antes acababa en tarjeta negra)"
+      },
+      {
+        "code": "V09",
+        "severity": "blocking",
+        "scene_id": "s09",
+        "detail": "plano 'document' sin datos (antes acababa en tarjeta negra)"
+      },
+      {
+        "code": "P01",
+        "severity": "blocking",
+        "scene_id": null,
+        "detail": "BLOCKING s01: plano 'document' sin datos en board"
+      },
+      {
+        "code": "P01",
+        "severity": "blocking",
+        "scene_id": null,
+        "detail": "BLOCKING s03: plano 'document' sin datos en board"
+      },
+      {
+        "code": "P01",
+        "severity": "blocking",
+        "scene_id": null,
+        "detail": "BLOCKING s05: plano 'document' sin datos en board"
+      },
+      {
+        "code": "P01",
+        "severity": "blocking",
+        "scene_id": null,
+        "detail": "BLOCKING s07: plano 'document' sin datos en board"
+      },
+      {
+        "code": "P01",
+        "severity": "blocking",
+        "scene_id": null,
+        "detail": "BLOCKING s09: plano 'document' sin datos en board"
+      }
+    ],
+    "frame_qa": {
+      "passed": true,
+      "blocking": [],
+      "frames_analyzed": 173,
+      "empty_share": 0.0,
+      "per_scene": {
+        "s01": {
+          "empty_frames": 0,
+          "frames": 23,
+          "min_edges": 0.0509
+        },
+        "s02": {
+          "empty_frames": 0,
+          "frames": 21,
+          "min_edges": 0.0194
+        },
+        "s03": {
+          "empty_frames": 0,
+          "frames": 16,
+          "min_edges": 0.0522
+        },
+        "s04": {
+          "empty_frames": 0,
+          "frames": 14,
+          "min_edges": 0.0367
+        },
+        "s05": {
+          "empty_frames": 0,
+          "frames": 17,
+          "min_edges": 0.0428
+        },
+        "s06": {
+          "empty_frames": 0,
+          "frames": 19,
+          "min_edges": 0.0461
+        },
+        "s07": {
+          "empty_frames": 0,
+          "frames": 19,
+          "min_edges": 0.0158
+        },
+        "s08": {
+          "empty_frames": 0,
+          "frames": 22,
+          "min_edges": 0.0332
+        },
+        "s09": {
+          "empty_frames": 0,
+          "frames": 22,
+          "min_edges": 0.0539
+        }
+      },
+      "method": "4 fps, 108x192 gris; vacío = >80 % negro con bordes <3 %, desviación <10 o bordes <1 %"
+    },
+    "contact_sheet": "runs/2026-11-20-mona-lisa-theft-1911-01-en/output/contact_sheet.jpg"
+  },
+  "approval": {
+    "status": "PENDING_INDEPENDENT_REVIEW",
+    "note": "La puerta automática no aprueba: hace falta revisión independiente con SHA fijado (publisher/approvals/)."
+  },
+  "video": {
+    "path": "runs/2026-11-20-mona-lisa-theft-1911-01-en/output/final.mp4",
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 43.27,
+    "fps": 30
+  }
 }
