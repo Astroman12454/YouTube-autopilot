@@ -90,7 +90,7 @@
       {
         "name": "duration",
         "passed": true,
-        "detail": "41.84s"
+        "detail": "40.16s"
       },
       {
         "name": "audio_stream",
@@ -113,7 +113,7 @@
     "s08: decorado detallado 'period_room'"
   ],
   "visual_director": [
-    "director visual: gemini-flash-latest → TimeoutError",
+    "director visual: gemini-flash-latest → HTTP 503",
     "director visual: gemini-omni-flash-preview → HTTP 429",
     "director visual (gemini-3-flash-preview): 2/2 escenas compuestas · tónica heist"
   ],
@@ -147,17 +147,17 @@
     "mode": "audio_led",
     "voice": "gemini-3.8-flash-tts",
     "scenes": {
-      "s01": 5.28,
-      "s02": 5.15,
-      "s03": 3.45,
-      "s04": 3.45,
-      "s05": 3.69,
-      "s06": 4.66,
-      "s07": 5.31,
-      "s08": 5.03,
-      "s09": 5.73
+      "s01": 5.2,
+      "s02": 4.73,
+      "s03": 3.19,
+      "s04": 3.33,
+      "s05": 3.53,
+      "s06": 4.51,
+      "s07": 4.46,
+      "s08": 5.69,
+      "s09": 5.45
     },
-    "total_s": 41.75
+    "total_s": 40.09
   },
   "animation": {
     "engine": "v2+av3",
@@ -177,7 +177,7 @@
         "ambient": [],
         "bed": "room_tone",
         "atmos": [],
-        "av3_sfx": 10
+        "av3_sfx": 9
       },
       "s03": {
         "pattern": "actor",
@@ -211,10 +211,8 @@
           "actor_talk@0.2s (talk)",
           "actor_idle@0s (secondary)"
         ],
-        "ambient": [
-          "smoke"
-        ],
-        "bed": "room_tone",
+        "ambient": [],
+        "bed": "office_hum",
         "atmos": [],
         "av3_sfx": 0
       },
@@ -239,7 +237,7 @@
         "ambient": [],
         "bed": "room_tone",
         "atmos": [],
-        "av3_sfx": 3
+        "av3_sfx": 4
       },
       "s09": {
         "pattern": "board",
@@ -265,71 +263,71 @@
       {
         "scene_id": "s01",
         "start_s": 0.12,
-        "duration_s": 4.86,
-        "end_s": 4.98,
+        "duration_s": 4.78,
+        "end_s": 4.9,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s02",
-        "start_s": 5.4,
-        "duration_s": 4.73,
-        "end_s": 10.13,
+        "start_s": 5.32,
+        "duration_s": 4.31,
+        "end_s": 9.63,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s03",
-        "start_s": 10.55,
-        "duration_s": 3.03,
-        "end_s": 13.58,
+        "start_s": 10.05,
+        "duration_s": 2.77,
+        "end_s": 12.82,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s04",
-        "start_s": 14.0,
-        "duration_s": 3.03,
-        "end_s": 17.03,
+        "start_s": 13.24,
+        "duration_s": 2.91,
+        "end_s": 16.15,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s05",
-        "start_s": 17.45,
-        "duration_s": 3.27,
-        "end_s": 20.72,
+        "start_s": 16.57,
+        "duration_s": 3.11,
+        "end_s": 19.68,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s06",
-        "start_s": 21.14,
-        "duration_s": 4.24,
-        "end_s": 25.38,
+        "start_s": 20.1,
+        "duration_s": 4.09,
+        "end_s": 24.19,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s07",
-        "start_s": 25.8,
-        "duration_s": 4.89,
-        "end_s": 30.69,
+        "start_s": 24.61,
+        "duration_s": 4.04,
+        "end_s": 28.65,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s08",
-        "start_s": 31.11,
-        "duration_s": 4.61,
-        "end_s": 35.72,
+        "start_s": 29.07,
+        "duration_s": 5.27,
+        "end_s": 34.34,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s09",
-        "start_s": 36.14,
-        "duration_s": 5.31,
-        "end_s": 41.45,
+        "start_s": 34.76,
+        "duration_s": 5.03,
+        "end_s": 39.79,
         "engine": "gemini-3.8-flash-tts"
       }
     ],
-    "video_s": 41.75,
+    "video_s": 40.09,
     "overflow": false,
     "tempo": 1.0,
-    "speech_end_s": 41.45,
+    "speech_end_s": 39.79,
     "silent_tail_s": 0.3
   },
   "subtitles": {
@@ -345,9 +343,9 @@
     "style": "heist",
     "volume": 0.3,
     "mix": {
-      "voice_lufs": -18.7,
+      "voice_lufs": -18.0,
       "music_lufs": -19.8,
-      "gain_db": -8.9,
+      "gain_db": -8.2,
       "target_music_below_voice_lu": 10.0
     }
   },
@@ -356,40 +354,40 @@
     "motion": {
       "scenes": {
         "s01": {
-          "mean_change": 9.43,
+          "mean_change": 9.48,
           "longest_static_s": 0.0
         },
         "s02": {
-          "mean_change": 31.5,
+          "mean_change": 29.47,
           "longest_static_s": 0.0
         },
         "s03": {
-          "mean_change": 18.43,
+          "mean_change": 18.89,
           "longest_static_s": 0.0
         },
         "s04": {
-          "mean_change": 12.96,
+          "mean_change": 13.25,
           "longest_static_s": 0.0
         },
         "s05": {
-          "mean_change": 13.1,
+          "mean_change": 12.93,
           "longest_static_s": 0.0
         },
         "s06": {
-          "mean_change": 11.15,
-          "longest_static_s": 0.0
+          "mean_change": 10.21,
+          "longest_static_s": 0.17
         },
         "s07": {
-          "mean_change": 9.24,
+          "mean_change": 11.17,
           "longest_static_s": 0.0
         },
         "s08": {
-          "mean_change": 8.36,
+          "mean_change": 6.56,
           "longest_static_s": 0.5
         },
         "s09": {
-          "mean_change": 7.35,
-          "longest_static_s": 0.17
+          "mean_change": 8.31,
+          "longest_static_s": 0.0
         }
       },
       "static_scenes": [],
@@ -409,175 +407,170 @@
       "overused": []
     },
     "audio": {
-      "true_peak_dbtp": -0.3,
-      "integrated_lufs": -15.2,
-      "clipping": true
+      "true_peak_dbtp": -1.3,
+      "integrated_lufs": -15.6,
+      "clipping": false
     },
     "cv": {
       "available": true,
       "fps": 15,
       "scenes": {
         "s01": {
-          "local_motion_pct": 16.45,
+          "local_motion_pct": 16.68,
           "camera_px_s": 1.0,
           "judder": 0.004,
           "jumps_s": [],
           "static_s": 0.0,
-          "sharpness": 1376.6,
+          "sharpness": 1377.9,
           "contrast": 103.0,
           "luma": 100.5
         },
         "s02": {
-          "local_motion_pct": 79.85,
-          "camera_px_s": 5.2,
-          "judder": 0.021,
+          "local_motion_pct": 79.7,
+          "camera_px_s": 4.8,
+          "judder": 0.028,
           "jumps_s": [],
           "static_s": 0.0,
-          "sharpness": 649.5,
-          "contrast": 41.6,
-          "luma": 60.3
+          "sharpness": 650.5,
+          "contrast": 41.4,
+          "luma": 60.1
         },
         "s03": {
-          "local_motion_pct": 26.46,
-          "camera_px_s": 16.2,
-          "judder": 0.069,
+          "local_motion_pct": 26.51,
+          "camera_px_s": 17.8,
+          "judder": 0.074,
           "jumps_s": [],
           "static_s": 0.13,
-          "sharpness": 625.5,
-          "contrast": 39.6,
-          "luma": 54.6
+          "sharpness": 629.4,
+          "contrast": 40.0,
+          "luma": 54.7
         },
         "s04": {
-          "local_motion_pct": 31.61,
-          "camera_px_s": 9.5,
-          "judder": 0.03,
+          "local_motion_pct": 30.96,
+          "camera_px_s": 10.1,
+          "judder": 0.04,
           "jumps_s": [],
-          "static_s": 0.0,
-          "sharpness": 516.0,
-          "contrast": 52.8,
-          "luma": 62.3
+          "static_s": 0.2,
+          "sharpness": 526.9,
+          "contrast": 51.9,
+          "luma": 61.7
         },
         "s05": {
-          "local_motion_pct": 25.88,
+          "local_motion_pct": 25.19,
           "camera_px_s": 1.4,
-          "judder": 0.002,
+          "judder": 0.001,
           "jumps_s": [],
           "static_s": 0.0,
-          "sharpness": 706.2,
-          "contrast": 104.4,
-          "luma": 103.2
+          "sharpness": 710.1,
+          "contrast": 104.3,
+          "luma": 103.4
         },
         "s06": {
-          "local_motion_pct": 18.29,
-          "camera_px_s": 6.7,
-          "judder": 0.031,
+          "local_motion_pct": 11.04,
+          "camera_px_s": 2.4,
+          "judder": 0.013,
           "jumps_s": [],
-          "static_s": 0.87,
-          "sharpness": 443.8,
-          "contrast": 49.4,
-          "luma": 58.4
+          "static_s": 0.93,
+          "sharpness": 462.2,
+          "contrast": 52.1,
+          "luma": 61.3
         },
         "s07": {
-          "local_motion_pct": 17.04,
-          "camera_px_s": 7.7,
-          "judder": 0.049,
+          "local_motion_pct": 9.56,
+          "camera_px_s": 25.8,
+          "judder": 0.128,
           "jumps_s": [],
-          "static_s": 0.33,
-          "sharpness": 586.4,
-          "contrast": 48.2,
-          "luma": 63.0
+          "static_s": 0.2,
+          "sharpness": 278.1,
+          "contrast": 32.7,
+          "luma": 53.5
         },
         "s08": {
-          "local_motion_pct": 12.57,
+          "local_motion_pct": 10.85,
           "camera_px_s": 2.5,
-          "judder": 0.014,
+          "judder": 0.01,
           "jumps_s": [],
-          "static_s": 0.73,
-          "sharpness": 569.0,
+          "static_s": 0.8,
+          "sharpness": 564.8,
           "contrast": 37.4,
           "luma": 62.5
         },
         "s09": {
-          "local_motion_pct": 21.48,
-          "camera_px_s": 1.3,
+          "local_motion_pct": 22.29,
+          "camera_px_s": 1.4,
           "judder": 0.002,
           "jumps_s": [],
           "static_s": 0.0,
-          "sharpness": 1267.1,
+          "sharpness": 1261.8,
           "contrast": 104.0,
-          "luma": 102.2
+          "luma": 102.4
         }
       },
       "mean": {
-        "local_motion_pct": 27.74,
-        "camera_px_s": 5.72,
-        "judder": 0.02,
-        "static_s": 0.23,
-        "sharpness": 748.9,
-        "contrast": 64.49,
-        "luma": 74.11
+        "local_motion_pct": 25.86,
+        "camera_px_s": 7.47,
+        "judder": 0.03,
+        "static_s": 0.25,
+        "sharpness": 717.97,
+        "contrast": 62.98,
+        "luma": 73.34
       },
       "jumps_total": 0
     }
   },
   "visual_gate": {
-    "passed": false,
-    "storyboard_blocking": [
-      {
-        "code": "A01",
-        "detail": "saturación: pico verdadero -0.3 dBTP"
-      }
-    ],
+    "passed": true,
+    "storyboard_blocking": [],
     "frame_qa": {
       "passed": true,
       "blocking": [],
-      "frames_analyzed": 167,
+      "frames_analyzed": 161,
       "empty_share": 0.0,
       "per_scene": {
         "s01": {
           "empty_frames": 0,
-          "frames": 22,
-          "min_edges": 0.0427
+          "frames": 21,
+          "min_edges": 0.0429
         },
         "s02": {
           "empty_frames": 0,
-          "frames": 20,
-          "min_edges": 0.0534
+          "frames": 19,
+          "min_edges": 0.0594
         },
         "s03": {
           "empty_frames": 0,
-          "frames": 14,
-          "min_edges": 0.0728
+          "frames": 13,
+          "min_edges": 0.0767
         },
         "s04": {
           "empty_frames": 0,
-          "frames": 14,
-          "min_edges": 0.0298
+          "frames": 13,
+          "min_edges": 0.0325
         },
         "s05": {
           "empty_frames": 0,
-          "frames": 15,
-          "min_edges": 0.0331
+          "frames": 14,
+          "min_edges": 0.0329
         },
         "s06": {
           "empty_frames": 0,
           "frames": 18,
-          "min_edges": 0.0511
+          "min_edges": 0.0513
         },
         "s07": {
           "empty_frames": 0,
-          "frames": 21,
-          "min_edges": 0.0521
+          "frames": 18,
+          "min_edges": 0.0594
         },
         "s08": {
           "empty_frames": 0,
-          "frames": 21,
-          "min_edges": 0.0405
+          "frames": 23,
+          "min_edges": 0.0462
         },
         "s09": {
           "empty_frames": 0,
           "frames": 22,
-          "min_edges": 0.0445
+          "min_edges": 0.0444
         }
       },
       "method": "4 fps, 108x192 gris; vacío = >80 % negro con bordes <3 %, desviación <10 o bordes <1 %"
@@ -592,7 +585,7 @@
     "path": "runs/2026-11-20-mona-lisa-theft-1911-01-en/output/final.mp4",
     "width": 1080,
     "height": 1920,
-    "duration_s": 41.84,
+    "duration_s": 40.16,
     "fps": 30
   },
   "experimental": true
