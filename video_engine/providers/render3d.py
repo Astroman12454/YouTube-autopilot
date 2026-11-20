@@ -63,10 +63,19 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
     # Lottie2D: animación previamente creada, con licencia y guardada en el repositorio.
     # No acepta URLs ni rutas que salgan del árbol del proyecto.
     if scene.get("lottie_asset"):
+        if not isinstance(scene.get("lottie_license_note"), str) or not scene["lottie_license_note"].strip():
+            raise ProviderError("lottie_asset requiere lottie_license_note")
         root = ENGINE_DIR.parent.resolve()
         path = (root / str(scene["lottie_asset"])).resolve()
         if (root not in path.parents or path.suffix.lower() != ".json" or not path.is_file()):
             raise ProviderError("lottie_asset debe ser un archivo JSON local dentro del repositorio")
+        try:
+            lottie_data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as err:
+            raise ProviderError(f"lottie_asset JSON inválido: {err}") from err
+        if any(asset.get("p") and not str(asset.get("p", "")).startswith("data:")
+               for asset in lottie_data.get("assets", []) if isinstance(asset, dict)):
+            raise ProviderError("lottie_asset contiene imágenes externas; integrar los assets localmente")
         dest = RENDER_DIR / "public" / "gen" / f"lottie_{job.scene_id}.json"
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, dest)
