@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "episode_id": "2026-11-19-john-dillinger-1934-01-en",
   "status": "succeeded",
-  "ready_for_publish": false,
+  "ready_for_publish": true,
   "warnings": [],
   "scenes": [
     {
@@ -88,7 +88,7 @@
       {
         "name": "duration",
         "passed": true,
-        "detail": "45.56s"
+        "detail": "37.73s"
       },
       {
         "name": "audio_stream",
@@ -105,9 +105,7 @@
     "synthetic_media": true
   },
   "visual_director": [
-    "director visual: gemini-flash-latest → TimeoutError",
-    "director visual: gemini-omni-flash-preview → HTTP 429",
-    "director visual (gemini-3-flash-preview): 1/1 escenas compuestas · tónica dread"
+    "director visual (gemini-flash-latest): 1/1 escenas compuestas · tónica dread"
   ],
   "visual_qa": {
     "category": "prison_escape",
@@ -127,19 +125,19 @@
   },
   "timing": {
     "mode": "audio_led",
-    "voice": "gemini-3.8-flash-lite-tts",
+    "voice": "gemini-3.8-flash-tts",
     "scenes": {
-      "s01": 5.89,
-      "s02": 4.49,
-      "s03": 5.51,
-      "s04": 5.03,
-      "s05": 2.65,
-      "s06": 3.98,
-      "s07": 7.87,
-      "s08": 4.85,
-      "s09": 5.21
+      "s01": 4.73,
+      "s02": 3.59,
+      "s03": 4.63,
+      "s04": 4.21,
+      "s05": 2.45,
+      "s06": 3.45,
+      "s07": 5.62,
+      "s08": 4.49,
+      "s09": 4.45
     },
-    "total_s": 45.48
+    "total_s": 37.62
   },
   "cost": {
     "currency": "USD",
@@ -149,84 +147,84 @@
   "voice": {
     "mode": "segments",
     "engines": [
-      "gemini-3.8-flash-lite-tts"
+      "gemini-3.8-flash-tts"
     ],
     "placements": [
       {
         "scene_id": "s01",
         "start_s": 0.12,
-        "duration_s": 5.47,
-        "end_s": 5.59,
-        "engine": "gemini-3.8-flash-lite-tts"
+        "duration_s": 4.31,
+        "end_s": 4.43,
+        "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s02",
-        "start_s": 6.01,
-        "duration_s": 4.07,
-        "end_s": 10.08,
-        "engine": "gemini-3.8-flash-lite-tts"
+        "start_s": 4.85,
+        "duration_s": 3.17,
+        "end_s": 8.02,
+        "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s03",
-        "start_s": 10.5,
-        "duration_s": 5.09,
-        "end_s": 15.59,
-        "engine": "gemini-3.8-flash-lite-tts"
+        "start_s": 8.44,
+        "duration_s": 4.21,
+        "end_s": 12.65,
+        "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s04",
-        "start_s": 16.01,
-        "duration_s": 4.61,
-        "end_s": 20.62,
-        "engine": "gemini-3.8-flash-lite-tts"
+        "start_s": 13.07,
+        "duration_s": 3.79,
+        "end_s": 16.86,
+        "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s05",
-        "start_s": 21.04,
-        "duration_s": 2.23,
-        "end_s": 23.27,
-        "engine": "gemini-3.8-flash-lite-tts"
+        "start_s": 17.28,
+        "duration_s": 2.03,
+        "end_s": 19.31,
+        "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s06",
-        "start_s": 23.69,
-        "duration_s": 3.56,
-        "end_s": 27.25,
-        "engine": "gemini-3.8-flash-lite-tts"
+        "start_s": 19.73,
+        "duration_s": 3.03,
+        "end_s": 22.76,
+        "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s07",
-        "start_s": 27.67,
-        "duration_s": 7.45,
-        "end_s": 35.12,
-        "engine": "gemini-3.8-flash-lite-tts"
+        "start_s": 23.18,
+        "duration_s": 5.2,
+        "end_s": 28.38,
+        "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s08",
-        "start_s": 35.54,
-        "duration_s": 4.43,
-        "end_s": 39.97,
-        "engine": "gemini-3.8-flash-lite-tts"
+        "start_s": 28.8,
+        "duration_s": 4.07,
+        "end_s": 32.87,
+        "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s09",
-        "start_s": 40.39,
-        "duration_s": 4.79,
-        "end_s": 45.18,
-        "engine": "gemini-3.8-flash-lite-tts"
+        "start_s": 33.29,
+        "duration_s": 4.03,
+        "end_s": 37.32,
+        "engine": "gemini-3.8-flash-tts"
       }
     ],
-    "video_s": 45.48,
+    "video_s": 37.62,
     "overflow": false,
     "tempo": 1.0,
-    "speech_end_s": 45.18,
+    "speech_end_s": 37.32,
     "silent_tail_s": 0.3
   },
   "subtitles": {
     "path": "runs/2026-11-19-john-dillinger-1934-01-en/output/subs.ass",
     "srt_path": "runs/2026-11-19-john-dillinger-1934-01-en/output/subs.srt",
     "method": "whisper",
-    "lines": 29,
+    "lines": 28,
     "burned": false
   },
   "sfx": true,
@@ -235,80 +233,69 @@
     "style": "dread",
     "volume": 0.3,
     "mix": {
-      "voice_lufs": -17.3,
+      "voice_lufs": -16.3,
       "music_lufs": -22.9,
-      "gain_db": -4.4,
+      "gain_db": -3.4,
       "target_music_below_voice_lu": 10.0
     }
   },
   "cover": "runs/2026-11-19-john-dillinger-1934-01-en/output/cover.jpg",
   "visual_gate": {
-    "passed": false,
+    "passed": true,
     "storyboard_blocking": [],
     "frame_qa": {
-      "passed": false,
-      "blocking": [
-        {
-          "code": "F01",
-          "detail": "5.50s seguidos de plano vacío desde 10.5s",
-          "scene_id": "s03"
-        },
-        {
-          "code": "F03",
-          "detail": "14% de fotogramas vacíos (máx. 5 %)",
-          "scene_id": null
-        }
-      ],
-      "frames_analyzed": 182,
-      "empty_share": 0.1429,
+      "passed": true,
+      "blocking": [],
+      "frames_analyzed": 151,
+      "empty_share": 0.0,
       "per_scene": {
         "s01": {
           "empty_frames": 0,
-          "frames": 24,
-          "min_edges": 0.0321
+          "frames": 19,
+          "min_edges": 0.032
         },
         "s02": {
           "empty_frames": 0,
-          "frames": 18,
-          "min_edges": 0.0273
+          "frames": 15,
+          "min_edges": 0.02
         },
         "s03": {
-          "empty_frames": 22,
-          "frames": 22,
-          "min_edges": 0.0066
+          "empty_frames": 0,
+          "frames": 18,
+          "min_edges": 0.0216
         },
         "s04": {
           "empty_frames": 0,
-          "frames": 20,
-          "min_edges": 0.0348
+          "frames": 17,
+          "min_edges": 0.0333
         },
         "s05": {
           "empty_frames": 0,
-          "frames": 11,
-          "min_edges": 0.0311
+          "frames": 10,
+          "min_edges": 0.0313
         },
         "s06": {
           "empty_frames": 0,
-          "frames": 16,
-          "min_edges": 0.0212
+          "frames": 14,
+          "min_edges": 0.033
         },
         "s07": {
-          "empty_frames": 4,
-          "frames": 31,
-          "min_edges": 0.0321
+          "empty_frames": 0,
+          "frames": 22,
+          "min_edges": 0.031
         },
         "s08": {
           "empty_frames": 0,
-          "frames": 20,
-          "min_edges": 0.0342
+          "frames": 18,
+          "min_edges": 0.026
         },
         "s09": {
           "empty_frames": 0,
-          "frames": 20,
-          "min_edges": 0.0635
+          "frames": 18,
+          "min_edges": 0.054
         }
       },
-      "method": "4 fps, 108x192 gris; vacío = >80 % negro, desviación <10 o bordes <1 %"
+      "method": "4 fps, 108x192 gris; vacío = >80 % negro con bordes <3 %, desviación <10 o bordes <1 %"
     },
     "contact_sheet": "runs/2026-11-19-john-dillinger-1934-01-en/output/contact_sheet.jpg"
   },
@@ -320,7 +307,7 @@
     "path": "runs/2026-11-19-john-dillinger-1934-01-en/output/final.mp4",
     "width": 1080,
     "height": 1920,
-    "duration_s": 45.56,
+    "duration_s": 37.73,
     "fps": 30
   }
 }
