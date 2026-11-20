@@ -152,17 +152,22 @@
     {
       "cast_id": "peruggia",
       "person_id": "p_peruggia",
-      "representation": "silhouette",
-      "visual_description": "Anonymous adult male early-1900s museum worker silhouette; no recognizable likeness"
+      "representation": "figure_with_traits",
+      "visual_description": "Stylized 2D adult Italian museum worker wearing period-appropriate work clothes; expressive posture and illustrated facial features, dramatized likeness rather than archival portrait",
+      "traits": {
+        "presentation": "masculine",
+        "hair_style": "dark_brown",
+        "build": "average"
+      }
     }
   ],
   "style": {
-    "look": "Cinematic 2D illustrated historical true-crime documentary, period 1911–1913, atmospheric shadows, subtle parallax",
+    "look": "Premium cinematic 2D historical thriller; expressive illustrated characters with readable gestures and facial emotion, painterly layered environments, strong shot composition, character-object interaction; period-accurate dramatization",
     "render_style": "ai_illustrated",
     "music": "tension_v2",
     "violence_level": "none",
-    "global_negative": "photorealistic real faces, gore, fake evidence, false newspaper quotes, modern objects, watermarks, logos",
-    "hook_text": "He stole the Mona Lisa... and hid it for over two years."
+    "global_negative": "gore, fabricated evidence, misleading archival footage, modern objects, watermarks, logos, stiff stick figures, lifeless zoom-only motion, distorted hands, inconsistent object continuity",
+    "hook_text": "He stole the Mona Lisa. Then vanished."
   },
   "narration": {
     "full_text": "In 1911, a museum worker stole the Mona Lisa from the Louvre. His name was Vincenzo Peruggia. He knew the museum's corridors. On a Monday, he removed the painting and its frame. He wrapped the painting in his work clothes and walked out. By the next day, the disappearance had become a scandal. Even Picasso was questioned. But the real thief was still free. For more than two years, Peruggia kept the painting in his Paris room. Then he contacted an art dealer in Florence. That exposed him. The Mona Lisa was recovered in 1913. The theft made it world-famous.",
