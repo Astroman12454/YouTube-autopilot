@@ -4,13 +4,8 @@ name: Video Engine
 # Se lanza a mano desde la app de GitHub: Actions → Video Engine → Run workflow.
 
 on:
-  # Producción diaria automática (solo se activa cuando este workflow está en la rama por defecto, main).
-  # 09:40 UTC = 10:40 en Madrid: después del reinicio diario de la cuota gratuita de voz de Gemini.
-  schedule:
-    - cron: "40 9 * * *"
-    - cron: "40 12 * * *"
-    - cron: "40 15 * * *"
-    - cron: "40 18 * * *"
+  # Producción automática PAUSADA por decisión del propietario (2026-11-20).
+  # Solo ejecutable manualmente; sin calendario ni publicaciones automáticas.
   # Prueba automática en cada cambio del motor en su rama
   push:
     branches: [feature/video-engine]
