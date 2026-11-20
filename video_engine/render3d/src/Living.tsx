@@ -10,6 +10,7 @@
 import React from "react";
 import { Easing, interpolate } from "remotion";
 import { RIG_WORLD } from "./Rig";
+import { MorphInk2D } from "./MorphInk2D";
 import type { AtmosEntry } from "./Atmos";
 
 export const W = 1080;
@@ -229,6 +230,7 @@ const WORLD: Record<string, (a: Action, t: number) => React.ReactNode> = {
 
 /* ------------------------------------- acciones gráficas (pantalla): documentos, fotos, mapas, fechas */
 const SCREEN: Record<string, (a: Action, t: number) => React.ReactNode> = {
+  ink_morph: (a,t) => <MorphInk2D time={t} at={a.at} duration={a.dur ?? 1.2} x={a.x} y={a.y}/>,
   document_slide: (a, t) => {
     const p = Easing.out(Easing.cubic)(prog(t, a, 0.7));
     if (!live(t, a)) return null;
