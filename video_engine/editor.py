@@ -131,7 +131,11 @@ def final_mix(video: Path, narration: Path, subs_ass: Path | None, dest: Path, n
                     f"[mus0][nar3]sidechaincompress={DUCK}[mus];")
         mix.append("[mus]")
     afilter += (f"{''.join(mix)}amix=inputs={len(mix)}:duration=first:normalize=0,"
-                f"loudnorm=I={lufs}:TP=-1.5:LRA=11[aout]")
+                f"loudnorm=I={lufs}:TP=-1.5:LRA=11,"
+                # loudnorm en una pasada puede pasarse del pico, sobre todo con efectos transitorios (pasos, golpes);
+                # limitador final a −3,6 dBFS: el AAC añade 1–2 dB de pico en transitorios tipo ruido; así el pico verdadero queda < −1 dBTP (puerta A01)
+                # (el limitador actúa sobre la señal sobremuestreada a 192 kHz de loudnorm: así ve los picos entre muestras)
+                f"alimiter=limit=0.66:attack=1:release=60:level=false,aresample=48000[aout]")
     cmd = ["ffmpeg", "-y", "-loglevel", "error"]
     for i in inputs:
         cmd += ["-i", str(i)]

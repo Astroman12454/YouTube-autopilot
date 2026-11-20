@@ -198,6 +198,11 @@ def _steps(at: float, period: float, dur: float, gain: float, end: float | None 
 
 EMPTY = re.compile(r"\b(nobody|no one|empty|deserted|without people|unoccupied|abandoned)\b")
 PASSIVE_Q = re.compile(r"\b(was|were|been|being)\s+(question\w*|interrogat\w*|interview\w*|arrest\w*|detain\w*)")
+SUBJ_ROLE = re.compile(r"^(?:[\w,']+\s+){0,4}?(investigators?|detectives?|police|officers?|agents?|the fbi|fbi|reporters?|journalists?|newspapers?|the judge|judges?|jurors?|the jury|prosecutors?|lawyers?|guards?|scientists?|experts?)\b")
+ROLE_DESC = {r"investigators?|detectives?": "inspector investigating", r"police|officers?|guards?": "police officer",
+             r"agents?|the fbi|fbi": "FBI agent", r"reporters?|journalists?|newspapers?": "journalist reporter",
+             r"the judge|judges?|jurors?|the jury": "judge", r"prosecutors?|lawyers?": "lawyer prosecutor", r"scientists?|experts?": "forensic scientist"}
+POINT_SUBJ = re.compile(r"\b(?:a|an|the|one)\s+(witness|victim|teller|clerk|guard|neighbou?r|cashier|driver|passenger|officer|woman|man)\b[^.]{0,20}?\b(?:pointed|identified|accused|recogni[sz]ed|picked out)")
 ACTIVE_Q = re.compile(r"\b(detectives?|police|officers?|agents?|investigators?|inspectors?|fbi|prosecutors?)\b[^.]{0,30}?\b(question\w*|interrogat\w*|interview\w*|grill\w*)\s+(?:the\s+|a\s+|an\s+)?(\w+)")
 
 
@@ -210,6 +215,24 @@ def _implied_figures(sb: dict, sc: dict, seg: str, casts: dict) -> list[dict]:
     Nunca si el plano pide estar vacío."""
     if EMPTY.search(" ".join([seg, (sc.get("visual_prompt") or "").lower()])):
         return []
+    r = SUBJ_ROLE.search(seg)
+    if r and not POINT_SUBJ.search(seg) and not ACTIVE_Q.search(seg) and not PASSIVE_Q.search(seg):
+        # el sujeto de la frase es un papel (investigadores, policía, prensa, juez…), no el protagonista
+        word = r.group(1)
+        desc = next(v for k, v in ROLE_DESC.items() if re.match(k, word))
+        cid = "_" + desc.split()[0]
+        casts.setdefault(cid, {"cast_id": cid, "representation": "generic_figure", "visual_description": desc})
+        return [{"cast_id": cid, "start": [-0.3, 0.1]}]
+    p = POINT_SUBJ.search(seg)
+    if p:   # «un testigo / la víctima lo señaló»: quien señala es ese personaje; el señalado, el protagonista
+        role = p.group(1)
+        who = next((c for c in casts.values() if role in (str(c.get("cast_id", "")) + " " + str(c.get("visual_description", ""))).lower()
+                    and not str(c.get("cast_id", "")).startswith("_")), None)
+        if not who:
+            casts.setdefault(f"_{role}", {"cast_id": f"_{role}", "representation": "generic_figure", "visual_description": role})
+            who = casts[f"_{role}"]
+        lead = _main_cast(sb)
+        return [{"cast_id": who["cast_id"], "start": [-0.7, 0.1]}] + ([{"cast_id": lead["cast_id"], "start": [0.7, 0.15]}] if lead else [])
     m = ACTIVE_Q.search(seg)
     if m:   # «los detectives interrogaron a X»: investigador + X (del reparto si existe; si no, silueta)
         casts.setdefault("_investigator", {"cast_id": "_investigator", "representation": "generic_figure",
@@ -265,11 +288,11 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     lib = setting.startswith("lib:")
     premium = setting in SET_ANCHORS or lib
     seg = _seg_text(sb, sc)
-    if (PASSIVE_Q.search(seg) or ACTIVE_Q.search(seg)) and not EMPTY.search(seg):
+    if (PASSIVE_Q.search(seg) or ACTIVE_Q.search(seg) or POINT_SUBJ.search(seg)) and not EMPTY.search(seg):
         figs = _implied_figures(sb, sc, seg, casts)   # «X fue interrogado»: investigador + interrogado, aunque el plano traiga otra figura
-    if not figs and not premium:
+    if not figs:
         figs = _implied_figures(sb, sc, seg, casts)
-        if not figs:
+        if not figs and not premium:
             return None                     # plano sin personas (paisaje, objeto, plano vacío intencionado)
     year = costume.year_of(sb)
     # Acciones AV3 con coreografía propia (cruzar, remar, forzar una rejilla…): se conservan y sus figuras pasan a
@@ -395,7 +418,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             ox = _figure_place(figs[1])[0]
             a["face"] = 1 if ox >= mx else -1
         actions.append(a)
-        camera = _cam(dur, 1.1, 1.28, mx, floor - 0.2, dur * 0.4) if not premium else camera
+        camera = _cam(dur, 1.1, 1.28, mx if len(figs) < 2 else 0.5, floor - 0.2, dur * 0.4) if (not premium or lib) else camera
     else:   # walk
         run = bool(V["run"].search(seg))
         carry = bool(V["carry"].search(seg) and (_kind(seg, OBJ) or libprop))

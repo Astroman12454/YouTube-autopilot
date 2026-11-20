@@ -111,3 +111,21 @@ def test_library_heist_and_interrogation_are_directed_correctly():
     assert s1[0]["type"] == "actor_take" and s1[0]["asset_id"] == "jewels" and s1[0]["src"] == "surface"   # «counter» no es «count»
     assert [a["type"] for a in s2] == ["actor_talk", "actor_idle"]                                         # el detective pregunta
     assert s2[0]["look"]["_preset"].startswith("chr_detective") and s2[1]["look"].get("skirt") is True        # a la cajera
+
+
+def test_sentence_subject_decides_who_acts():
+    """El sujeto de la frase actúa: «a witness pointed at him» → señala el testigo; «investigators reviewed…» → un investigador."""
+    from video_engine.scene_catalog import preflight
+    sb = {"case": {"event_date": "1950-01-17"}, "persons": [{"person_id": "p1", "role": "perpetrator"}],
+          "cast": [{"cast_id": "robber", "person_id": "p1", "representation": "generic_figure", "visual_description": "masked thief"}],
+          "narration": {"segments": [{"scene_id": "s1", "text": "At trial, a witness pointed at him."},
+                                     {"scene_id": "s2", "text": "Years later, investigators reviewed the old case files."}]},
+          "scenes": [{"scene_id": "s1", "shot_type": "reconstruction_3d", "environment": {"location": "courtroom"}, "visual_prompt": "courtroom"},
+                     {"scene_id": "s2", "shot_type": "reconstruction_3d", "environment": {"location": "archive records room"}, "visual_prompt": "archive"}]}
+    ad.assign_sets(sb)
+    sb, _, _ = preflight(sb)
+    plans, _ = _plan(sb)
+    s1, s2 = plans["s1"]["actions"], plans["s2"]["actions"]
+    assert s1[0]["type"] == "actor_point" and not s1[0]["look"].get("_preset", "").startswith("chr_thief")
+    assert s1[1]["look"]["_preset"].startswith("chr_thief")                                  # el señalado: el acusado
+    assert s2[0]["type"] == "actor_read" and s2[0]["look"]["_preset"].startswith("chr_detective")

@@ -146,11 +146,12 @@ function actorPoint(a: AA, t: number) {
 function actorRead(a: AA, t: number) {
   const { x, y, s, face, seed } = P(a);
   const u = Math.max(0, t - a.at), open = out(seg(u, 0, 0.5));
-  const px = 110, py = -420 - 30 * open;
-  const pose = standPose(t, [{ ik: [px + 60, py + 50] }, { ik: [px - 40, py + 60] }]);
-  pose.head = 14;
+  // el periódico se sostiene por debajo de la barbilla y por delante: se ven a la vez la cara y la portada
+  const px = 150, py = -330 - 20 * open;
+  const pose = standPose(t, [{ ik: [px + 50, py + 40] }, { ik: [px - 50, py + 50] }]);
+  pose.head = 18;
   const paper = (
-    <g transform={`translate(${px} ${py}) rotate(-4) scale(${lerp(0.5, 1, open)} 1)`}>
+    <g transform={`translate(${px} ${py}) rotate(-8) scale(${lerp(0.4, 0.78, open)} 0.78)`}>
       <rect x={-90} y={-110} width={180} height={220} fill="#ecead8" stroke={INK} strokeWidth={4} />
       <rect x={-78} y={-98} width={156} height={30} fill="#2b2b2b" />
       {Array.from({ length: 9 }).map((_, i) => <rect key={i} x={-78 + (i > 4 ? 82 : 0)} y={-56 + (i % 5) * 26} width={72} height={8} fill="#8d8a7e" />)}
