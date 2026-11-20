@@ -1,0 +1,255 @@
+/**
+ * Actor 2D: personaje vectorial con volumen, rostro expresivo y articulaciones funcionales.
+ *
+ * - Cuerpo por partes con contorno de tinta y sombreado plano: piernas, torso con ropa de época, brazos, manos, cabeza.
+ * - Rostro en 3/4: ojos con iris que miran a un punto, parpadeo, cejas, nariz, boca y expresiones
+ *   (neutral, focused, nervous, relieved, surprised). Cabello y gorra opcionales.
+ * - Brazos con cinemática inversa de dos huesos: la mano llega exactamente al punto pedido (un marco, una tapa, un papel).
+ * - Ciclo de marcha con fases reales (contacto, recepción, paso, impulso), balanceo de pelvis y brazos en oposición;
+ *   los pies se apoyan en el suelo (la pelvis se coloca según el pie más bajo).
+ * Todo es una función pura del tiempo: render determinista por fotograma. Coordenadas locales: pies en y=0, mira a +x.
+ */
+import React from "react";
+
+export type Expr = "neutral" | "focused" | "nervous" | "relieved" | "surprised";
+export type Look = { skin: string; hair: string; top: string; topShade: string; legs: string; shoes: string; cap?: string | null; mustache?: boolean };
+export type Arm = { ang: [number, number] } | { ik: [number, number]; bend?: 1 | -1 };
+export type Pose = {
+  lean: number;                    // torso, grados (+ hacia delante)
+  head?: number;                   // inclinación de la cabeza
+  legs: [[number, number], [number, number]];   // [muslo, rodilla relativa] (0 = vertical; rodilla − = se dobla atrás)
+  arms: [Arm, Arm];                // [brazo lejano, brazo cercano]
+  hipX?: number;                   // desplazamiento lateral de la pelvis
+};
+
+const INK = "#231c18";
+const L = { thigh: 140, shin: 138, torso: 170, neck: 22, upper: 112, fore: 104, hip: 14, shoulder: 44 };
+const rad = (d: number) => (d * Math.PI) / 180;
+const add = (p: [number, number], len: number, ang: number): [number, number] => [p[0] + len * Math.sin(rad(ang)), p[1] + len * Math.cos(rad(ang))];
+
+export const LOOKS: Record<string, Look> = {
+  worker_smock: { skin: "#d9a982", hair: "#2c1f18", top: "#ebe5d6", topShade: "#c9c0ad", legs: "#3b3b45", shoes: "#3a2619", cap: null, mustache: true },
+  worker_home: { skin: "#d9a982", hair: "#2c1f18", top: "#5c4a3a", topShade: "#46372b", legs: "#3b3b45", shoes: "#3a2619", cap: null, mustache: true },
+  inspector: { skin: "#e0b48f", hair: "#4a3527", top: "#2e3440", topShade: "#20252e", legs: "#2a2d35", shoes: "#1d1714", cap: "#2a2a2e", mustache: true },
+  civilian: { skin: "#c8956f", hair: "#1e1714", top: "#6b4a36", topShade: "#523626", legs: "#33302c", shoes: "#2a1e16", cap: "#3b332c" },
+  woman_1910: { skin: "#e6bd9c", hair: "#5a3b26", top: "#4c5a6e", topShade: "#384456", legs: "#4c5a6e", shoes: "#2a1e16" },
+};
+
+/** IK de dos huesos: devuelve [codo, mano] para llegar a `t` desde el hombro `s`. bend=1: codo hacia abajo/atrás. */
+export function ik2(s: [number, number], t: [number, number], a = L.upper, b = L.fore, bend: 1 | -1 = 1): [[number, number], [number, number]] {
+  const dx = t[0] - s[0], dy = t[1] - s[1];
+  const d = Math.max(Math.abs(a - b) + 1, Math.min(a + b - 0.5, Math.hypot(dx, dy)));
+  const base = Math.atan2(dy, dx);
+  const k = Math.acos(Math.max(-1, Math.min(1, (a * a + d * d - b * b) / (2 * a * d))));
+  const ang = base + bend * k;
+  const elbow: [number, number] = [s[0] + a * Math.cos(ang), s[1] + a * Math.sin(ang)];
+  const hand: [number, number] = [s[0] + d * Math.cos(base), s[1] + d * Math.sin(base)];
+  return [elbow, hand];
+}
+
+/** Segmento con volumen (cápsula de radio variable): un cuadrilátero y dos círculos, sin huecos en las uniones. */
+type Shape = { poly?: string; circ?: [number, number, number]; d?: string };
+function capsule(p: [number, number], q: [number, number], r1: number, r2: number): Shape[] {
+  const dx = q[0] - p[0], dy = q[1] - p[1], len = Math.hypot(dx, dy) || 1;
+  const nx = -dy / len, ny = dx / len;
+  return [
+    { poly: `${p[0] + nx * r1},${p[1] + ny * r1} ${q[0] + nx * r2},${q[1] + ny * r2} ${q[0] - nx * r2},${q[1] - ny * r2} ${p[0] - nx * r1},${p[1] - ny * r1}` },
+    { circ: [p[0], p[1], r1] }, { circ: [q[0], q[1], r2] },
+  ];
+}
+const draw = (sh: Shape[], props: React.SVGProps<SVGElement>) => sh.map((x, i) =>
+  x.poly ? <polygon key={i} points={x.poly} {...(props as React.SVGProps<SVGPolygonElement>)} />
+    : x.circ ? <circle key={i} cx={x.circ[0]} cy={x.circ[1]} r={x.circ[2]} {...(props as React.SVGProps<SVGCircleElement>)} />
+      : <path key={i} d={x.d} {...(props as React.SVGProps<SVGPathElement>)} />);
+/** Parte con contorno de tinta: primero la silueta engordada en tinta, luego el color (las uniones internas no se ven). */
+const Part: React.FC<{ d: string | Shape[]; fill: string; ink?: number }> = ({ d, fill, ink = 7 }) => {
+  const sh = typeof d === "string" ? [{ d }] : d;
+  return <g>{draw(sh, { fill: INK, stroke: INK, strokeWidth: ink, strokeLinejoin: "round" })}{draw(sh, { fill })}</g>;
+};
+const Shade: React.FC<{ d: Shape[]; fill: string; opacity?: number }> = ({ d, fill, opacity = 1 }) => <g opacity={opacity}>{draw(d, { fill })}</g>;
+
+/* ------------------------------------------------------------------ expresiones */
+const EXPR: Record<Expr, { browIn: number; browTilt: number; mouth: number; open: number; squint: number }> = {
+  neutral: { browIn: 0, browTilt: 0, mouth: 0, open: 0, squint: 0 },
+  focused: { browIn: -4, browTilt: 10, mouth: -1, open: 0, squint: 0.25 },
+  nervous: { browIn: 5, browTilt: -12, mouth: -2, open: 0.15, squint: 0 },
+  relieved: { browIn: 2, browTilt: -4, mouth: 3, open: 0, squint: 0.15 },
+  surprised: { browIn: 7, browTilt: -6, mouth: 0, open: 0.8, squint: -0.2 },
+};
+
+/** Parpadeo determinista: cerrado durante ~0,13 s cada 3–4 s (desfasado por personaje). */
+export const blinkAt = (t: number, seed = 0) => {
+  const per = 3.3 + (seed % 5) * 0.21, ph = ((t + seed * 0.77) % per + per) % per;
+  return ph < 0.13 ? Math.sin((ph / 0.13) * Math.PI) : 0;
+};
+
+const Head: React.FC<{ look: Look; expr: Expr; gaze: [number, number]; blink: number; talk?: number }> = ({ look, expr, gaze, blink, talk = 0 }) => {
+  const e = EXPR[expr];
+  const lid = Math.min(1, Math.max(0, blink + e.squint));
+  const gx = Math.max(-1, Math.min(1, gaze[0])) * 3.2, gy = Math.max(-1, Math.min(1, gaze[1])) * 2.4;
+  const open = Math.min(1, e.open + talk);
+  const eye = (cx: number, cy: number, rx: number, browSide: number) => (
+    <g>
+      <ellipse cx={cx} cy={cy} rx={rx} ry={6.2} fill="#f7f2ea" stroke={INK} strokeWidth={2} />
+      <circle cx={cx + gx * (rx / 8)} cy={cy + gy} r={rx * 0.52} fill="#3b2a1e" />
+      <circle cx={cx + gx * (rx / 8)} cy={cy + gy} r={rx * 0.24} fill="#0e0a08" />
+      <circle cx={cx + gx * (rx / 8) + 1.6} cy={cy + gy - 1.8} r={1.2} fill="#fff" />
+      {/* párpado superior: baja con el parpadeo y al entornar los ojos */}
+      <path d={`M ${cx - rx - 1} ${cy - 7} L ${cx + rx + 1} ${cy - 7} L ${cx + rx + 1} ${cy - 7 + 13 * lid} Q ${cx} ${cy - 3 + 14 * lid} ${cx - rx - 1} ${cy - 7 + 13 * lid} Z`} fill={look.skin} />
+      <path d={`M ${cx - rx - 1} ${cy - 6 + 12.5 * lid} Q ${cx} ${cy - 9 + 14 * lid} ${cx + rx + 1} ${cy - 6 + 12.5 * lid}`} fill="none" stroke={INK} strokeWidth={2.4} />
+      <path d={`M ${cx - rx - 2} ${cy - 13 - e.browIn * browSide * 0.3} L ${cx + rx + 2} ${cy - 15 + e.browIn * browSide * 0.3}`}
+        transform={`rotate(${e.browTilt * browSide} ${cx} ${cy - 14})`} stroke={look.hair} strokeWidth={4.5} strokeLinecap="round" />
+    </g>
+  );
+  return (
+    <g>
+      {/* cráneo y mandíbula (3/4 hacia +x) */}
+      <path d="M -36 -10 Q -40 -58 4 -62 Q 46 -60 48 -14 Q 50 8 44 22 Q 36 44 14 46 Q -12 46 -26 30 Q -38 14 -36 -10 Z" fill={look.skin} stroke={INK} strokeWidth={4} />
+      <path d="M -36 -10 Q -38 14 -26 30 Q -12 46 6 46 Q -10 30 -14 4 Q -16 -20 -36 -10 Z" fill="rgba(90,40,20,.16)" />
+      <ellipse cx={-12} cy={2} rx={9} ry={13} fill={look.skin} stroke={INK} strokeWidth={3} />
+      <path d="M -14 -4 Q -9 2 -13 9" fill="none" stroke="rgba(90,40,20,.45)" strokeWidth={2} />
+      {/* pelo: masa superior y nuca, raya lateral */}
+      <path d="M -40 -8 Q -46 -62 4 -68 Q 50 -66 50 -26 Q 40 -44 14 -44 Q 0 -40 -16 -46 Q -22 -30 -28 -12 Q -34 -2 -40 -8 Z" fill={look.hair} stroke={INK} strokeWidth={3.5} />
+      {look.cap ? <g><path d="M -42 -36 Q -36 -78 8 -78 Q 52 -76 52 -38 Z" fill={look.cap} stroke={INK} strokeWidth={3.5} />
+        <path d="M 30 -40 Q 62 -40 74 -32 L 50 -30 Z" fill={look.cap} stroke={INK} strokeWidth={3} /></g> : null}
+      {eye(17, -12, 7.2, 1)}
+      {eye(38, -13, 5.4, -1)}
+      {/* nariz, mejilla, boca */}
+      <path d="M 40 -8 Q 54 10 44 16 Q 40 18 36 15" fill="none" stroke={INK} strokeWidth={3} strokeLinecap="round" />
+      <ellipse cx={20} cy={12} rx={8} ry={5} fill="rgba(200,90,70,.18)" />
+      {look.mustache ? <path d="M 22 22 Q 34 16 48 22 Q 42 27 34 24 Q 28 28 22 22 Z" fill={look.hair} stroke={INK} strokeWidth={2} /> : null}
+      {open > 0.05
+        ? <ellipse cx={35} cy={31} rx={6.5} ry={2 + 7 * open} fill="#5a2620" stroke={INK} strokeWidth={2.4} />
+        : <path d={`M 26 ${31 - e.mouth * 0.4} Q 35 ${31 + e.mouth * 1.6} 45 ${30 - e.mouth * 0.6}`} fill="none" stroke={INK} strokeWidth={3} strokeLinecap="round" />}
+    </g>
+  );
+};
+
+/* ------------------------------------------------------------------ cuerpo */
+export type ActorProps = {
+  pose: Pose; look: Look; expr?: Expr; gaze?: [number, number]; t: number; seed?: number;
+  x: number; y: number; s: number; face?: 1 | -1;
+  held?: React.ReactNode;          // objeto sujeto: se dibuja entre el torso y el brazo cercano
+  talk?: number;
+  onHands?: (hands: [[number, number], [number, number]]) => void;
+};
+
+/** Cinemática del cuerpo: posiciones de articulaciones en coordenadas locales (pies en y=0). */
+export function solve(p: Pose) {
+  const legRaw = p.legs.map(([h, k]) => { const knee = add([0, 0], L.thigh, h); return [knee, add(knee, L.shin, h + k)] as const; });
+  const low = Math.max(...legRaw.map(([kn, ft]) => Math.max(kn[1] + 8, ft[1])));
+  const pelvis: [number, number] = [p.hipX ?? 0, -low];
+  const legs = legRaw.map(([kn, ft], i) => {
+    const off = (i === 0 ? -1 : 1) * L.hip * 0.5;
+    return { hip: [pelvis[0] + off, pelvis[1]] as [number, number], knee: [kn[0] + pelvis[0] + off, kn[1] + pelvis[1]] as [number, number], foot: [ft[0] + pelvis[0] + off, ft[1] + pelvis[1]] as [number, number] };
+  });
+  const chest = add(pelvis, L.torso, 180 - p.lean);
+  const neck = add(chest, L.neck, 180 - p.lean * 0.6);
+  const headC = add(neck, 52, 180 - p.lean * 0.4 - (p.head ?? 0));
+  const shoulders: [number, number][] = [[chest[0] - 10, chest[1] + 14], [chest[0] + 8, chest[1] + 10]];
+  const arms = p.arms.map((arm, i) => {
+    const s = shoulders[i];
+    if ("ik" in arm) { const [el, hd] = ik2(s, arm.ik, L.upper, L.fore, arm.bend ?? 1); return { s, el, hd }; }
+    const el = add(s, L.upper, arm.ang[0]);
+    return { s, el, hd: add(el, L.fore, arm.ang[0] + arm.ang[1]) };
+  });
+  return { pelvis, legs, chest, neck, headC, arms };
+}
+
+export const Actor: React.FC<ActorProps> = ({ pose, look, expr = "neutral", gaze = [0.6, 0], t, seed = 0, x, y, s, face = 1, held, talk }) => {
+  const k = solve(pose);
+  const breathe = Math.sin(t * 2.1 + seed) * 1.6;
+  const leg = (i: number, far: boolean) => {
+    const g = k.legs[i];
+    const col = look.legs;
+    return (
+      <g key={`leg${i}`} opacity={1}>
+        <Part d={capsule(g.hip, g.knee, 25, 20)} fill={col} />
+        <Part d={capsule(g.knee, [g.foot[0], g.foot[1] - 12], 20, 13)} fill={col} />
+        <Part d={`M ${g.foot[0] - 20} ${g.foot[1] - 4} Q ${g.foot[0] - 20} ${g.foot[1] - 26} ${g.foot[0]} ${g.foot[1] - 26} Q ${g.foot[0] + 14} ${g.foot[1] - 24} ${g.foot[0] + 22} ${g.foot[1] - 14} L ${g.foot[0] + 46} ${g.foot[1] - 8} Q ${g.foot[0] + 54} ${g.foot[1] + 2} ${g.foot[0] + 42} ${g.foot[1] + 4} L ${g.foot[0] - 18} ${g.foot[1] + 4} Z`} fill={look.shoes} ink={6} />
+        {far ? <Shade d={[...capsule(g.hip, g.knee, 25, 20), ...capsule(g.knee, g.foot, 20, 15)]} fill="#000" opacity={0.28} /> : null}
+      </g>
+    );
+  };
+  const arm = (i: number, far: boolean) => {
+    const a = k.arms[i];
+    const dir = Math.atan2(a.hd[1] - a.el[1], a.hd[0] - a.el[0]);
+    const hx = a.hd[0] + Math.cos(dir) * 8, hy = a.hd[1] + Math.sin(dir) * 8;
+    return (
+      <g key={`arm${i}`}>
+        <Part d={capsule(a.s, a.el, 21, 17)} fill={look.top} />
+        <Part d={capsule(a.el, a.hd, 17, 14)} fill={look.top} />
+        <Shade d={capsule(a.el, a.hd, 6, 5)} fill={look.topShade} opacity={0.6} />
+        <Part d={`M ${hx - 13} ${hy - 9} Q ${hx + 4} ${hy - 18} ${hx + 16} ${hy - 4} Q ${hx + 18} ${hy + 10} ${hx + 2} ${hy + 14} Q ${hx - 14} ${hy + 12} ${hx - 13} ${hy - 9} Z`}
+          fill={look.skin} ink={5} />
+        <path d={`M ${hx - 6} ${hy - 12} Q ${hx - 16} ${hy - 22} ${hx - 10} ${hy - 26}`} fill="none" stroke={INK} strokeWidth={9} strokeLinecap="round" />
+        <path d={`M ${hx - 6} ${hy - 12} Q ${hx - 16} ${hy - 22} ${hx - 10} ${hy - 26}`} fill="none" stroke={look.skin} strokeWidth={5} strokeLinecap="round" />
+        {far ? <Shade d={[...capsule(a.s, a.el, 21, 17), ...capsule(a.el, a.hd, 17, 14)]} fill="#000" opacity={0.3} /> : null}
+      </g>
+    );
+  };
+  // torso: blusón/chaqueta que sigue la inclinación; faldón que cubre la cadera
+  const lean = pose.lean;
+  const P = k.pelvis, C = k.chest;
+  const torso = (
+    <g transform={`rotate(${lean} ${P[0]} ${P[1]})`}>
+      <Part d={`M ${P[0] - 40} ${P[1] + 46} L ${P[0] - 50} ${P[1] - L.torso + 34 + breathe * 0.3}
+                 Q ${P[0] - 44} ${P[1] - L.torso - 4} ${P[0] - 10} ${P[1] - L.torso - 10} L ${P[0] + 16} ${P[1] - L.torso - 10}
+                 Q ${P[0] + 50} ${P[1] - L.torso} ${P[0] + 52} ${P[1] - L.torso + 40} L ${P[0] + 46} ${P[1] + 46} Q ${P[0]} ${P[1] + 56} ${P[0] - 40} ${P[1] + 46} Z`}
+        fill={look.top} />
+      <path d={`M ${P[0] - 44} ${P[1] + 40} L ${P[0] - 48} ${P[1] - L.torso + 34} Q ${P[0] - 40} ${P[1] - L.torso} ${P[0] - 18} ${P[1] - L.torso - 6} L ${P[0] - 20} ${P[1] + 50} Z`} fill={look.topShade} opacity={0.75} />
+      <path d={`M ${P[0] + 14} ${P[1] - L.torso - 6} L ${P[0] + 14} ${P[1] + 48}`} stroke={look.topShade} strokeWidth={3} />
+      {[0.15, 0.4, 0.65].map((f) => <circle key={f} cx={P[0] + 20} cy={P[1] - L.torso * (1 - f)} r={3.6} fill={INK} />)}
+      <path d={`M ${P[0] - 14} ${P[1] - L.torso - 10} L ${P[0] + 10} ${P[1] - L.torso + 22} L ${P[0] + 30} ${P[1] - L.torso - 10}`} fill={look.topShade} stroke={INK} strokeWidth={3} />
+      <path d={`M ${P[0] - 30} ${P[1] + 10} Q ${P[0] - 26} ${P[1] + 34} ${P[0] - 30} ${P[1] + 46}`} fill="none" stroke={look.topShade} strokeWidth={3} />
+    </g>
+  );
+  const neck = <Part d={capsule(k.chest, k.neck, 13, 12)} fill={look.skin} ink={5} />;
+  const head = (
+    <g transform={`translate(${k.headC[0]} ${k.headC[1] + breathe * 0.4}) rotate(${(pose.head ?? 0) + pose.lean * 0.25})`}>
+      <Head look={look} expr={expr} gaze={face === 1 ? gaze : [-gaze[0], gaze[1]]} blink={blinkAt(t, seed)} talk={talk} />
+    </g>
+  );
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s * face} ${s})`}>
+      <ellipse cx={P[0] + 10} cy={4} rx={120} ry={16} fill="rgba(0,0,0,.32)" />
+      {arm(0, true)}
+      {leg(0, true)}
+      {leg(1, false)}
+      {torso}
+      {neck}
+      {head}
+      {held}
+      {arm(1, false)}
+    </g>
+  );
+};
+
+/* ------------------------------------------------------------------ poses y ciclos */
+const TAU = Math.PI * 2;
+/** Ciclo de marcha: φ∈[0,1); contacto de la pierna cercana en φ=0, de la lejana en φ=0,5. */
+export function walkPose(phi: number, opts: { carry?: boolean; speed?: number; nervous?: boolean } = {}): Pose {
+  const legAt = (ph: number): [number, number] => {
+    const c = Math.cos(ph * TAU);
+    const thigh = 22 * c - 2;                                     // adelante en el contacto, atrás en el impulso
+    const sw = ph > 0.5 ? Math.sin(((ph - 0.5) / 0.5) * Math.PI) : 0;           // vuelo: máximo a mitad del paso
+    const swing = Math.pow(sw, 0.8) * (ph < 0.8 ? 1 : (1 - ph) / 0.2 + 0.0);
+    const load = ph < 0.2 ? Math.sin((ph / 0.2) * Math.PI) : 0;   // recepción del peso tras el contacto
+    return [thigh, -(5 + 48 * swing + 10 * load)];
+  };
+  const near = legAt(((phi % 1) + 1) % 1), far = legAt(((phi + 0.5) % 1 + 1) % 1);
+  const sw = Math.cos(phi * TAU);
+  const arms: [Arm, Arm] = opts.carry
+    ? [{ ang: [16 * sw + 4, 22] }, { ang: [8, 88] }]               // el cercano sujeta el bulto contra el costado
+    : [{ ang: [20 * sw + 2, 18 + 8 * Math.max(0, sw)] }, { ang: [-20 * sw + 2, 18 + 8 * Math.max(0, -sw)] }];
+  return { lean: 6 + (opts.nervous ? 4 : 0), head: -4 + 2 * Math.sin(phi * TAU * 2), legs: [far, near], arms, hipX: 3 * Math.sin(phi * TAU * 2) };
+}
+export const standPose = (t: number, arms?: [Arm, Arm]): Pose => ({
+  lean: 2 + Math.sin(t * 1.3) * 1.2, head: Math.sin(t * 0.7) * 2,
+  legs: [[-6, -3], [7, -4]], arms: arms ?? [{ ang: [6, 12] }, { ang: [-4, 14] }],
+});
+export const kneelPose = (arms: [Arm, Arm], lean = 18): Pose => ({ lean, head: 8, legs: [[-4, -96], [72, -78]], arms });
+export const sitPose = (arms: [Arm, Arm], lean = 14): Pose => ({ lean, head: 16, legs: [[86, -88], [80, -80]], arms });
+
+/** Altura de la pelvis/hombros resultante, para colocar objetos respecto al cuerpo. */
+export const shoulderOf = (p: Pose, i = 1) => solve(p).arms[i].s;

@@ -27,7 +27,8 @@ MOON_X = 860 / W
 
 ATMOS = ["water_surface", "fog_bank", "city_lights", "volumetric_beam", "swing_light", "dust_motes", "near_mist",
          "rain_depth", "window_shafts"]
-RIG_ACTIONS = ["figures_cross", "raft_launch", "grate_stuck", "painting_lift", "painting_hide", "figure_walk"]
+RIG_ACTIONS = ["figures_cross", "raft_launch", "grate_stuck", "painting_lift", "painting_hide", "figure_walk",
+               "actor_walk", "painting_remove", "trunk_hide", "actor_write"]
 NEGATION = re.compile(r"\b(not ready|wasn'?t ready|was not|stayed behind|left behind|failed|couldn'?t|could not|unable|never opened)\b")
 MOVE_VERBS = re.compile(r"\b(climb|climbed|crossed|crept|crawled|ran|fled|escaped|walked|sneaked|snuck|moved)\b")
 NUM = {"two": 2, "three": 3, "four": 4, "both": 2}
@@ -74,7 +75,8 @@ def _count(text: str, default: int) -> int:
     return default
 
 
-def enhance(scene: dict, anim: dict, dur: float, mood: str, idx: int) -> dict:
+def enhance(scene: dict, anim: dict, dur: float, mood: str, idx: int, sb: dict | None = None, words: list | None = None,
+            lead: float = 0.12) -> dict:
     """Devuelve una copia de `anim` (ya saneada por v2) con la capa AV3."""
     a = {**anim, "av3": True, "actions": [dict(x) for x in anim.get("actions", [])], "sfx": list(anim.get("sfx", []))}
     text = (scene.get("_text") or "").lower()
@@ -233,6 +235,13 @@ def enhance(scene: dict, anim: dict, dur: float, mood: str, idx: int) -> dict:
     if any(e["type"] == "water_surface" for e in a["atmos"]):
         a["ambient"] = [x for x in a.get("ambient", []) if x != "water_shimmer"]
     a["sfx"] = (a["sfx"] + sorted(sfx, key=lambda s: s["at"]))[:MAX_SFX]
+    # Actor 2D: en decorados detallados, la acción con personaje (rostro, IK, objeto) sustituye a las genéricas
+    if sb is not None:
+        from . import actor_director
+        planned = actor_director.direct_scene(sb, scene, a, dur, words or [], lead)
+        if planned is not None:
+            planned["sfx"] = planned["sfx"][:MAX_SFX]
+            return planned
     return a
 
 

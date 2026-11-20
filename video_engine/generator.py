@@ -247,6 +247,11 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         log.log("storyboard_invalid", errors=err.errors)
         return finish("invalid")
 
+    # decorados detallados con personaje (Actor 2D): se fijan antes del director visual para que no los recomponga
+    from . import animation_director as _ad, av3 as _av3
+    if _ad.enabled(cfg) and _av3.enabled(cfg):
+        from .actor_director import assign_sets
+        manifest["actor_sets"] = assign_sets(sb)
     # director visual: el sistema compone cada lugar a partir del guion (1 llamada de texto, cupo gratuito)
     if cfg.get("visual_director", {}).get("enabled", True) and (provider_name or sb.get("provider_preferences", {}).get("video", ["mock"])[0]) != "mock":
         from .scene_director import direct

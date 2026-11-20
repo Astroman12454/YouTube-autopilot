@@ -10,6 +10,7 @@
 import React from "react";
 import { Easing, interpolate } from "remotion";
 import { RIG_WORLD } from "./Rig";
+import { ACTOR_WORLD } from "./ActorActions";
 import { MorphInk2D } from "./MorphInk2D";
 import type { AtmosEntry } from "./Atmos";
 
@@ -30,7 +31,10 @@ export type Action = {
   // AV3 (figuras articuladas y acciones con personajes)
   period?: number;         // ciclo de pisada / palada / tirón (s): el sonido usa el mismo valor
   count?: number; gap?: number; scale?: number; fig_scale?: number; rim?: string;
-  layer?: "bg" | "fg";     // "bg": anclada a la pared/fondo (misma capa de paralaje que el objeto que anima)
+  layer?: "bg" | "fg";
+  // Actor 2D (ActorActions.tsx): vestuario, expresión, bulto, amplitud de zancada, seguimiento, vistazo
+  look?: string; expr?: "neutral" | "focused" | "nervous" | "relieved" | "surprised"; carry?: boolean; amp?: number;
+  scroll?: boolean; glance?: number; seed?: number;     // "bg": anclada a la pared/fondo (misma capa de paralaje que el objeto que anima)
 };
 export type Animation = {
   version: number; camera?: CamKey[]; actions?: Action[]; ambient?: string[];
@@ -68,6 +72,11 @@ const live = (t: number, a: Action) => t >= a.at;
 /* ------------------------------------------------ acciones en el mundo (se mueven con la cámara) */
 const WORLD: Record<string, (a: Action, t: number) => React.ReactNode> = {
   // AV3: acciones con figuras articuladas (Rig.tsx)
+  // Actor 2D con rostro, IK e interacción con objetos (ActorActions.tsx)
+  actor_walk: (a, t) => ACTOR_WORLD.actor_walk(a, t),
+  painting_remove: (a, t) => ACTOR_WORLD.painting_remove(a, t),
+  trunk_hide: (a, t) => ACTOR_WORLD.trunk_hide(a, t),
+  actor_write: (a, t) => ACTOR_WORLD.actor_write(a, t),
   figures_cross: (a, t) => RIG_WORLD.figures_cross(a, t),
   painting_lift: (a, t) => RIG_WORLD.painting_lift(a, t),
   painting_hide: (a, t) => RIG_WORLD.painting_hide(a, t),

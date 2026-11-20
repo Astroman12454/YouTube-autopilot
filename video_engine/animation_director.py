@@ -21,7 +21,8 @@ import re
 from pathlib import Path
 
 # Deben coincidir con Living.tsx (lo comprueba un test).
-WORLD_ACTIONS = ["figures_cross", "raft_launch", "grate_stuck", "painting_lift", "painting_hide", "figure_walk",   # AV3 (las coloca av3.py, no RULES)
+WORLD_ACTIONS = ["actor_walk", "painting_remove", "trunk_hide", "actor_write",   # Actor 2D (actor_director.py)
+                 "figures_cross", "raft_launch", "grate_stuck", "painting_lift", "painting_hide", "figure_walk",   # AV3 (las coloca av3.py, no RULES)
                  "grate_open", "door_open", "raft_drift", "vehicle_pass", "shadow_pass", "flashlight_sweep",
                  "searchlight_sweep", "evidence_highlight", "light_on", "light_off", "clock_spin", "object_drop"]
 SCREEN_ACTIONS = ["ink_morph", "document_slide", "letter_unfold", "photo_drop", "newspaper_spin", "map_pin", "connect_line", "date_stamp"]
@@ -321,7 +322,7 @@ def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list
         prev_cam = a.get("pattern")
         if av3_on and sc.get("shot_type", "reconstruction_3d") == "reconstruction_3d":
             try:   # AV3 sobre el plan v2; si falla, la escena conserva el plan v2
-                sc["animation"] = a = av3mod.enhance(sc, a, dur, mood, idx)
+                sc["animation"] = a = av3mod.enhance(sc, a, dur, mood, idx, sb=sb, words=words_by_scene.get(sid, []), lead=lead)
             except Exception as err:  # noqa: BLE001
                 report.setdefault("av3_errors", {})[sid] = str(err)[:160]
         report["scenes"][sid] = {"pattern": a.get("pattern"), "actions": [f"{x['type']}@{x['at']}s ({x.get('why')})" for x in a["actions"]],

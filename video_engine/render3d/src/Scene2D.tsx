@@ -13,6 +13,8 @@ import { HookTitle } from "./HookTitle";
 import { ScreenActions, WorldActions, cameraAt } from "./Living";
 import { AtmosBack, AtmosFront, AtmosProps, SwingShade, hasBack, hasFront } from "./Atmos";
 import { raftState } from "./Rig";
+import { ACTOR_SETS, SetBack, SetFront } from "./Sets2D";
+import { walkScroll } from "./ActorActions";
 import { PixiParticles2D } from "./PixiParticles2D";
 
 const W = 1080;
@@ -953,6 +955,12 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
   const shake = (props.hook && frame < 12 ? Math.sin(frame * 2.7) * (12 - frame) * 1.2 : 0) + hand;
   const flash = interpolate(frame, [0, props.hook ? 6 : 3], [props.hook ? 0.55 : 0.18, 0], { extrapolateRight: "clamp" });
   const figs = [...props.figures].sort((a, b) => a.z - b.z);
+  // decorados detallados con anclajes (Sets2D): desplazamiento de seguimiento y hueco del cuadro descolgado
+  const acts = props.animation?.actions ?? [];
+  const walkA = acts.find((a) => a.type === "actor_walk" && (a as { scroll?: boolean }).scroll);
+  const setScroll = walkA ? walkScroll(walkA, t) : 0;
+  const setEmpty = acts.some((a) => a.type === "painting_remove") ? 1 : 0;
+  const premiumSet = ACTOR_SETS.includes(props.setting);
   const tf = (z: number) => `translate(${W / 2 + panX * z + shake} ${H * 0.55}) scale(${z * punch}) translate(${-fx} ${-(fy + (H * 0.55 - fy) * 0)})`;
 
   // AV3: capas de profundidad — fondo (SVG) → atmósfera WebGL (agua, niebla) → personajes y primer plano (SVG)
@@ -973,6 +981,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
         <AbsoluteFill style={{ filter: gradeFilter(props.mood, frame) }}>
           <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
             <g transform={tf(zoomBg)}>
+          {premiumSet && <SetBack setting={props.setting} t={t} scroll={setScroll} empty={setEmpty} />}
           {props.setting === "shop_day" && <Shop t={t} />}
           {(props.setting === "interior_night" || props.setting === "investigation_office_1980") && <Office t={t} />}
           {props.setting === "street_night" && <Street t={t} police={props.lighting === "police_lights" || (props.props ?? []).includes("police_car")} />}
@@ -1021,6 +1030,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "police_station" && <StationDesk />}
           {props.setting === "security_desk_night" && <GuardDesk />}
           {props.setting === "generated" && props.spec && <ComposedFront spec={spec3!} t={t} />}
+              {premiumSet && <SetFront setting={props.setting} t={t} scroll={setScroll} />}
               <WorldActions anim={anim} t={t} layer="fg" />
             </g>
           </svg>
@@ -1045,6 +1055,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
     <AbsoluteFill style={{ background: "#000" }}>
       <svg width={W} height={H} style={{ filter: gradeFilter(props.mood, frame) }}>
         <g transform={tf(zoomBg)}>
+          {premiumSet && <SetBack setting={props.setting} t={t} scroll={setScroll} empty={setEmpty} />}
           {props.setting === "shop_day" && <Shop t={t} />}
           {(props.setting === "interior_night" || props.setting === "investigation_office_1980") && <Office t={t} />}
           {props.setting === "street_night" && <Street t={t} police={props.lighting === "police_lights" || (props.props ?? []).includes("police_car")} />}
@@ -1086,6 +1097,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "security_desk_night" && <GuardDesk />}
           {props.setting === "generated" && props.spec && <ComposedFront spec={props.spec} t={t} />}
           <WorldActions anim={props.animation} t={t} />
+          {premiumSet && <SetFront setting={props.setting} t={t} scroll={setScroll} />}
         </g>
       </svg>
       <ScreenActions anim={props.animation} t={t} />

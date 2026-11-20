@@ -46,7 +46,9 @@ def test_av3_catalog_matches_render():
     assert set(re.findall(r'"([a-z_]+)"', listed)) == set(av3.ATMOS)
     rig = (SRC / "Rig.tsx").read_text()
     body = rig.split("export const RIG_WORLD")[1].split("\n};")[0]
-    assert set(re.findall(r"^  ([a-z_]+): \(", body, re.M)) == set(av3.RIG_ACTIONS)
+    acts = (SRC / "ActorActions.tsx").read_text().split("export const ACTOR_WORLD")[1]
+    rendered = set(re.findall(r"^  ([a-z_]+): \(", body, re.M)) | set(re.findall(r"^  ([a-z_]+): \(", acts, re.M))
+    assert rendered == set(av3.RIG_ACTIONS)
     assert set(av3.RIG_ACTIONS) <= set(ad.WORLD_ACTIONS)
 
 

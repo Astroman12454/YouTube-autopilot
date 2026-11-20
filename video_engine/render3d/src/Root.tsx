@@ -1,5 +1,6 @@
 import React from "react";
 import { Composition } from "remotion";
+import { ActorLab } from "./ActorLab";
 import { Scene3D, defaultSceneProps, SceneProps } from "./Scene3D";
 import { Board2D, defaultBoardProps, Board2DProps } from "./Board2D";
 import { Scene2D } from "./Scene2D";
@@ -71,5 +72,6 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={defaultBoardProps}
       calculateMetadata={({ props }: { props: Board2DProps }) => ({ durationInFrames: Math.round((props.duration_s ?? 8) * FPS) })}
     />
+    <Composition id="ActorLab" component={ActorLab} fps={30} width={1080} height={1920} durationInFrames={60} />
   </>
 );
