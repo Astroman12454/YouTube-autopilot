@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-19T16:35:35.822832+00:00",
+  "generated_at": "2026-11-20T01:14:35.233813+00:00",
   "method": "daily cumulative Buffer snapshots, no estimated missing data",
   "posts": [
     {
@@ -26,9 +26,9 @@
         "reach": 6.0
       },
       "metrics_missing": false,
-      "metrics_updated_at": "2026-11-19T16:12:40.874Z",
-      "observed_at": "2026-11-19T16:35:33.293446+00:00",
-      "last_metric_observed": "2026-11-19T16:35:33.293446+00:00",
+      "metrics_updated_at": "2026-11-19T17:13:03.790Z",
+      "observed_at": "2026-11-20T01:14:11.393548+00:00",
+      "last_metric_observed": "2026-11-20T01:14:11.393548+00:00",
       "hashtags": [
         "#dbcooper",
         "#unsolvedcases",
@@ -41,15 +41,17 @@
         "comment_per_view": 0.0,
         "interactions_per_view": 0.0
       },
-      "view_growth_since_first_snapshot": null,
+      "view_growth_since_first_snapshot": 0.0,
       "view_milestones": {
-        "24h": null,
+        "24h": 13.0,
         "72h": null,
         "7d": null,
         "30d": null
       },
-      "age_hours": 16.3,
-      "sample_count": 9
+      "age_hours": 25.0,
+      "video_duration_s": 49.53,
+      "avg_watch_ratio": 0.118,
+      "sample_count": 10
     },
     {
       "episode_id": "2026-11-19-bernie-madoff-2008-01-en",
@@ -65,18 +67,18 @@
       "metrics": {
         "reactions": 1.0,
         "comments": 0.0,
-        "engagementRate": 0.82,
-        "views": 136.0,
+        "engagementRate": 0.8,
+        "views": 140.0,
         "shares": 0.0,
         "saves": 0.0,
-        "totalTimeWatched": 14.65,
-        "averageTimeWatched": 7.15,
-        "reach": 122.0
+        "totalTimeWatched": 15.04,
+        "averageTimeWatched": 7.11,
+        "reach": 125.0
       },
       "metrics_missing": false,
-      "metrics_updated_at": "2026-11-19T16:12:40.874Z",
-      "observed_at": "2026-11-19T16:35:33.293446+00:00",
-      "last_metric_observed": "2026-11-19T16:35:33.293446+00:00",
+      "metrics_updated_at": "2026-11-19T17:13:03.787Z",
+      "observed_at": "2026-11-20T01:14:11.393548+00:00",
+      "last_metric_observed": "2026-11-20T01:14:11.393548+00:00",
       "hashtags": [
         "#berniemadoff",
         "#crimehistory",
@@ -84,19 +86,21 @@
         "#orynax"
       ],
       "rates": {
-        "like_per_view": 0.735,
+        "like_per_view": 0.714,
         "comment_per_view": 0.0,
-        "interactions_per_view": 0.735
+        "interactions_per_view": 0.714
       },
-      "view_growth_since_first_snapshot": null,
+      "view_growth_since_first_snapshot": 4.0,
       "view_milestones": {
         "24h": null,
         "72h": null,
         "7d": null,
         "30d": null
       },
-      "age_hours": 6.6,
-      "sample_count": 2
+      "age_hours": 15.2,
+      "video_duration_s": 52.59,
+      "avg_watch_ratio": 0.135,
+      "sample_count": 3
     },
     {
       "episode_id": "2026-11-19-brinks-robbery-1950-01-en",
@@ -112,18 +116,18 @@
       "metrics": {
         "reactions": 1.0,
         "comments": 0.0,
-        "engagementRate": 4.0,
-        "views": 47.0,
+        "engagementRate": 1.43,
+        "views": 82.0,
         "shares": 0.0,
         "saves": 0.0,
-        "totalTimeWatched": 2.81,
-        "averageTimeWatched": 4.44,
-        "reach": 25.0
+        "totalTimeWatched": 8.48,
+        "averageTimeWatched": 6.97,
+        "reach": 70.0
       },
       "metrics_missing": false,
-      "metrics_updated_at": "2026-11-19T16:12:40.874Z",
-      "observed_at": "2026-11-19T16:35:33.293446+00:00",
-      "last_metric_observed": "2026-11-19T16:35:33.293446+00:00",
+      "metrics_updated_at": "2026-11-19T17:13:03.792Z",
+      "observed_at": "2026-11-20T01:14:11.393548+00:00",
+      "last_metric_observed": "2026-11-20T01:14:11.393548+00:00",
       "hashtags": [
         "#brinksrobbery",
         "#crimehistory",
@@ -131,19 +135,21 @@
         "#orynax"
       ],
       "rates": {
-        "like_per_view": 2.128,
+        "like_per_view": 1.22,
         "comment_per_view": 0.0,
-        "interactions_per_view": 2.128
+        "interactions_per_view": 1.22
       },
-      "view_growth_since_first_snapshot": null,
+      "view_growth_since_first_snapshot": 35.0,
       "view_milestones": {
         "24h": null,
         "72h": null,
         "7d": null,
         "30d": null
       },
-      "age_hours": 1.5,
-      "sample_count": 2
+      "age_hours": 10.2,
+      "video_duration_s": 56.77,
+      "avg_watch_ratio": 0.123,
+      "sample_count": 3
     },
     {
       "episode_id": "2026-11-19-morris-worm-1988-01-en",
@@ -153,13 +159,13 @@
       "topics": [
         "forensic_breakthrough"
       ],
-      "status": "scheduled",
-      "sent_at": null,
-      "external_link": null,
+      "status": "sent",
+      "sent_at": "2026-11-19T20:04:47.982Z",
+      "external_link": "https://www.instagram.com/reel/Df75SBbCvNy/",
       "metrics": {},
       "metrics_missing": true,
       "metrics_updated_at": null,
-      "observed_at": "2026-11-19T16:35:33.293446+00:00",
+      "observed_at": "2026-11-20T01:14:11.393548+00:00",
       "last_metric_observed": null,
       "hashtags": [
         "#morrisworm",
@@ -179,8 +185,10 @@
         "7d": null,
         "30d": null
       },
-      "age_hours": null,
-      "sample_count": 2
+      "age_hours": 5.2,
+      "video_duration_s": 48.62,
+      "avg_watch_ratio": null,
+      "sample_count": 3
     },
     {
       "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
@@ -206,8 +214,8 @@
       },
       "metrics_missing": false,
       "metrics_updated_at": "2026-11-19T16:15:53.380Z",
-      "observed_at": "2026-11-19T16:35:33.293446+00:00",
-      "last_metric_observed": "2026-11-19T16:35:33.293446+00:00",
+      "observed_at": "2026-11-20T01:14:11.393548+00:00",
+      "last_metric_observed": "2026-11-20T01:14:11.393548+00:00",
       "hashtags": [
         "#dbcooper",
         "#unsolvedmystery",
@@ -221,13 +229,15 @@
       },
       "view_growth_since_first_snapshot": 238.0,
       "view_milestones": {
-        "24h": null,
+        "24h": 238.0,
         "72h": null,
         "7d": null,
         "30d": null
       },
-      "age_hours": 16.3,
-      "sample_count": 9
+      "age_hours": 24.9,
+      "video_duration_s": 49.53,
+      "avg_watch_ratio": 0.119,
+      "sample_count": 10
     },
     {
       "episode_id": "2026-11-19-bernie-madoff-2008-01-en",
@@ -252,8 +262,8 @@
       },
       "metrics_missing": false,
       "metrics_updated_at": "2026-11-19T16:15:53.380Z",
-      "observed_at": "2026-11-19T16:35:33.293446+00:00",
-      "last_metric_observed": "2026-11-19T16:35:33.293446+00:00",
+      "observed_at": "2026-11-20T01:14:11.393548+00:00",
+      "last_metric_observed": "2026-11-20T01:14:11.393548+00:00",
       "hashtags": [
         "#berniemadoff",
         "#truecrimetok",
@@ -271,8 +281,10 @@
         "7d": null,
         "30d": null
       },
-      "age_hours": 6.5,
-      "sample_count": 2
+      "age_hours": 15.2,
+      "video_duration_s": 52.59,
+      "avg_watch_ratio": 0.059,
+      "sample_count": 3
     },
     {
       "episode_id": "2026-11-19-brinks-robbery-1950-01-en",
@@ -297,8 +309,8 @@
       },
       "metrics_missing": false,
       "metrics_updated_at": "2026-11-19T16:15:53.380Z",
-      "observed_at": "2026-11-19T16:35:33.293446+00:00",
-      "last_metric_observed": "2026-11-19T16:35:33.293446+00:00",
+      "observed_at": "2026-11-20T01:14:11.393548+00:00",
+      "last_metric_observed": "2026-11-20T01:14:11.393548+00:00",
       "hashtags": [
         "#brinksrobbery",
         "#truecrimetok",
@@ -309,15 +321,17 @@
         "comment_per_view": 0.0,
         "interactions_per_view": 0.0
       },
-      "view_growth_since_first_snapshot": null,
+      "view_growth_since_first_snapshot": 0.0,
       "view_milestones": {
         "24h": null,
         "72h": null,
         "7d": null,
         "30d": null
       },
-      "age_hours": 1.5,
-      "sample_count": 2
+      "age_hours": 10.1,
+      "video_duration_s": 56.77,
+      "avg_watch_ratio": 0.064,
+      "sample_count": 3
     },
     {
       "episode_id": "2026-11-19-morris-worm-1988-01-en",
@@ -327,14 +341,23 @@
       "topics": [
         "forensic_breakthrough"
       ],
-      "status": "scheduled",
-      "sent_at": null,
-      "external_link": null,
-      "metrics": {},
-      "metrics_missing": true,
-      "metrics_updated_at": null,
-      "observed_at": "2026-11-19T16:35:33.293446+00:00",
-      "last_metric_observed": null,
+      "status": "sent",
+      "sent_at": "2026-11-19T20:04:53.273Z",
+      "external_link": "https://tiktok.com/@orynaxx/video/7709975666015341856",
+      "metrics": {
+        "reactions": 0.0,
+        "comments": 0.0,
+        "engagementRate": 0.0,
+        "views": 0.0,
+        "shares": 0.0,
+        "reach": 0.0,
+        "totalTimeWatched": 0.0,
+        "averageTimeWatched": 0.0
+      },
+      "metrics_missing": false,
+      "metrics_updated_at": "2026-11-19T00:28:10.585Z",
+      "observed_at": "2026-11-20T01:14:11.393548+00:00",
+      "last_metric_observed": "2026-11-20T01:14:11.393548+00:00",
       "hashtags": [
         "#morrisworm",
         "#truecrimetok",
@@ -352,8 +375,10 @@
         "7d": null,
         "30d": null
       },
-      "age_hours": null,
-      "sample_count": 2
+      "age_hours": 5.2,
+      "video_duration_s": 48.62,
+      "avg_watch_ratio": 0.0,
+      "sample_count": 3
     },
     {
       "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
@@ -368,34 +393,36 @@
       "sent_at": "2026-11-19T00:11:01.483Z",
       "external_link": "https://www.youtube.com/shorts/yS0U5_NqpIQ",
       "metrics": {
-        "reactions": 0.0,
-        "comments": 0.0,
-        "engagementRate": 0.0,
-        "views": 0.0
+        "reactions": 5.0,
+        "comments": 1.0,
+        "engagementRate": 3.53,
+        "views": 170.0
       },
       "metrics_missing": false,
-      "metrics_updated_at": "2026-11-19T00:12:37.707Z",
-      "observed_at": "2026-11-19T16:35:33.293446+00:00",
-      "last_metric_observed": "2026-11-19T16:35:33.293446+00:00",
+      "metrics_updated_at": "2026-11-19T17:14:10.302Z",
+      "observed_at": "2026-11-20T01:14:11.393548+00:00",
+      "last_metric_observed": "2026-11-20T01:14:11.393548+00:00",
       "hashtags": [
         "#dbcooper",
         "#truecrime",
         "#shorts"
       ],
       "rates": {
-        "like_per_view": null,
-        "comment_per_view": null,
-        "interactions_per_view": null
+        "like_per_view": 2.941,
+        "comment_per_view": 0.588,
+        "interactions_per_view": 3.529
       },
-      "view_growth_since_first_snapshot": 0.0,
+      "view_growth_since_first_snapshot": 170.0,
       "view_milestones": {
-        "24h": null,
+        "24h": 170.0,
         "72h": null,
         "7d": null,
         "30d": null
       },
-      "age_hours": 16.4,
-      "sample_count": 9
+      "age_hours": 25.1,
+      "video_duration_s": 49.53,
+      "avg_watch_ratio": null,
+      "sample_count": 10
     },
     {
       "episode_id": "2026-11-19-bernie-madoff-2008-01-en",
@@ -409,34 +436,36 @@
       "sent_at": "2026-11-19T10:00:29.047Z",
       "external_link": "https://www.youtube.com/shorts/7gPf34krFYQ",
       "metrics": {
-        "reactions": 0.0,
+        "reactions": 1.0,
         "comments": 0.0,
-        "engagementRate": 0.0,
-        "views": 0.0
+        "engagementRate": 25.0,
+        "views": 4.0
       },
       "metrics_missing": false,
-      "metrics_updated_at": "2026-11-19T10:02:05.599Z",
-      "observed_at": "2026-11-19T16:35:33.293446+00:00",
-      "last_metric_observed": "2026-11-19T16:35:33.293446+00:00",
+      "metrics_updated_at": "2026-11-19T17:14:10.302Z",
+      "observed_at": "2026-11-20T01:14:11.393548+00:00",
+      "last_metric_observed": "2026-11-20T01:14:11.393548+00:00",
       "hashtags": [
         "#berniemadoff",
         "#truecrime",
         "#shorts"
       ],
       "rates": {
-        "like_per_view": null,
-        "comment_per_view": null,
-        "interactions_per_view": null
+        "like_per_view": 25.0,
+        "comment_per_view": 0.0,
+        "interactions_per_view": 25.0
       },
-      "view_growth_since_first_snapshot": 0.0,
+      "view_growth_since_first_snapshot": 4.0,
       "view_milestones": {
         "24h": null,
         "72h": null,
         "7d": null,
         "30d": null
       },
-      "age_hours": 6.6,
-      "sample_count": 2
+      "age_hours": 15.2,
+      "video_duration_s": 52.59,
+      "avg_watch_ratio": null,
+      "sample_count": 3
     },
     {
       "episode_id": "2026-11-19-brinks-robbery-1950-01-en",
@@ -452,7 +481,7 @@
       "metrics": {},
       "metrics_missing": true,
       "metrics_updated_at": null,
-      "observed_at": "2026-11-19T16:35:33.293446+00:00",
+      "observed_at": "2026-11-20T01:14:11.393548+00:00",
       "last_metric_observed": null,
       "hashtags": [
         "#brinksrobbery",
@@ -472,7 +501,9 @@
         "30d": null
       },
       "age_hours": null,
-      "sample_count": 2
+      "video_duration_s": 56.77,
+      "avg_watch_ratio": null,
+      "sample_count": 3
     },
     {
       "episode_id": "2026-11-19-morris-worm-1988-01-en",
@@ -482,13 +513,13 @@
       "topics": [
         "forensic_breakthrough"
       ],
-      "status": "scheduled",
+      "status": "error",
       "sent_at": null,
       "external_link": null,
       "metrics": {},
       "metrics_missing": true,
       "metrics_updated_at": null,
-      "observed_at": "2026-11-19T16:35:33.293446+00:00",
+      "observed_at": "2026-11-20T01:14:11.393548+00:00",
       "last_metric_observed": null,
       "hashtags": [
         "#morrisworm",
@@ -508,26 +539,28 @@
         "30d": null
       },
       "age_hours": null,
-      "sample_count": 2
+      "video_duration_s": 48.62,
+      "avg_watch_ratio": null,
+      "sample_count": 3
     }
   ],
   "platforms": {
     "youtube": {
       "published_count": 2,
       "measured_post_count": 2,
-      "total_observed_views": 0.0,
-      "median_views": 0.0,
-      "total_reactions": 0.0,
-      "total_comments": 0.0,
+      "total_observed_views": 174.0,
+      "median_views": 87.0,
+      "total_reactions": 6.0,
+      "total_comments": 1.0,
       "missing_metrics_count": 0,
       "underperforming": [],
       "definition_warning": "views, reach and impressions can differ among platforms; only within-network rankings are comparable"
     },
     "tiktok": {
-      "published_count": 3,
-      "measured_post_count": 3,
+      "published_count": 4,
+      "measured_post_count": 4,
       "total_observed_views": 542.0,
-      "median_views": 221.0,
+      "median_views": 152.0,
       "total_reactions": 2.0,
       "total_comments": 0.0,
       "missing_metrics_count": 0,
@@ -535,13 +568,13 @@
       "definition_warning": "views, reach and impressions can differ among platforms; only within-network rankings are comparable"
     },
     "instagram": {
-      "published_count": 3,
+      "published_count": 4,
       "measured_post_count": 3,
-      "total_observed_views": 196.0,
-      "median_views": 47.0,
+      "total_observed_views": 235.0,
+      "median_views": 82.0,
       "total_reactions": 2.0,
       "total_comments": 0.0,
-      "missing_metrics_count": 0,
+      "missing_metrics_count": 1,
       "underperforming": [],
       "definition_warning": "views, reach and impressions can differ among platforms; only within-network rankings are comparable"
     }
@@ -566,20 +599,20 @@
       },
       "youtube": {
         "status": "sent",
-        "views": 0.0,
-        "likes": 0.0,
-        "comments": 0.0,
-        "like_rate": null,
-        "comment_rate": null
+        "views": 170.0,
+        "likes": 5.0,
+        "comments": 1.0,
+        "like_rate": 2.941,
+        "comment_rate": 0.588
       }
     },
     "2026-11-19-bernie-madoff-2008-01-en": {
       "instagram": {
         "status": "sent",
-        "views": 136.0,
+        "views": 140.0,
         "likes": 1.0,
         "comments": 0.0,
-        "like_rate": 0.735,
+        "like_rate": 0.714,
         "comment_rate": 0.0
       },
       "tiktok": {
@@ -592,20 +625,20 @@
       },
       "youtube": {
         "status": "sent",
-        "views": 0.0,
-        "likes": 0.0,
+        "views": 4.0,
+        "likes": 1.0,
         "comments": 0.0,
-        "like_rate": null,
-        "comment_rate": null
+        "like_rate": 25.0,
+        "comment_rate": 0.0
       }
     },
     "2026-11-19-brinks-robbery-1950-01-en": {
       "instagram": {
         "status": "sent",
-        "views": 47.0,
+        "views": 82.0,
         "likes": 1.0,
         "comments": 0.0,
-        "like_rate": 2.128,
+        "like_rate": 1.22,
         "comment_rate": 0.0
       },
       "tiktok": {
@@ -627,7 +660,7 @@
     },
     "2026-11-19-morris-worm-1988-01-en": {
       "instagram": {
-        "status": "scheduled",
+        "status": "sent",
         "views": null,
         "likes": null,
         "comments": null,
@@ -635,15 +668,15 @@
         "comment_rate": null
       },
       "tiktok": {
-        "status": "scheduled",
-        "views": null,
-        "likes": null,
-        "comments": null,
+        "status": "sent",
+        "views": 0.0,
+        "likes": 0.0,
+        "comments": 0.0,
         "like_rate": null,
         "comment_rate": null
       },
       "youtube": {
-        "status": "scheduled",
+        "status": "error",
         "views": null,
         "likes": null,
         "comments": null,
@@ -665,6 +698,12 @@
         "tracked_posts": 4,
         "measured_posts": 2,
         "total_observed_views": 0.0
+      },
+      {
+        "date": "2026-11-20",
+        "tracked_posts": 4,
+        "measured_posts": 2,
+        "total_observed_views": 174.0
       }
     ],
     "tiktok": [
@@ -678,6 +717,12 @@
         "date": "2026-11-19",
         "tracked_posts": 4,
         "measured_posts": 3,
+        "total_observed_views": 542.0
+      },
+      {
+        "date": "2026-11-20",
+        "tracked_posts": 4,
+        "measured_posts": 4,
         "total_observed_views": 542.0
       }
     ],
@@ -693,6 +738,12 @@
         "tracked_posts": 4,
         "measured_posts": 3,
         "total_observed_views": 196.0
+      },
+      {
+        "date": "2026-11-20",
+        "tracked_posts": 4,
+        "measured_posts": 3,
+        "total_observed_views": 235.0
       }
     ]
   },
@@ -701,30 +752,30 @@
       {
         "name": "historical_heist",
         "posts": 1,
-        "median_views": 0.0,
+        "median_views": 170.0,
         "relative_median_vs_platform_pct": null,
-        "median_like_rate": null,
-        "median_comment_rate": null,
+        "median_like_rate": 2.941,
+        "median_comment_rate": 0.588,
         "evidence": "insufficient",
         "caution": "Association only. Hashtags and subjects are confounded by topic, age, posting time, and creative."
       },
       {
         "name": "unsolved_mystery",
         "posts": 1,
-        "median_views": 0.0,
+        "median_views": 170.0,
         "relative_median_vs_platform_pct": null,
-        "median_like_rate": null,
-        "median_comment_rate": null,
+        "median_like_rate": 2.941,
+        "median_comment_rate": 0.588,
         "evidence": "insufficient",
         "caution": "Association only. Hashtags and subjects are confounded by topic, age, posting time, and creative."
       },
       {
         "name": "court_case",
         "posts": 1,
-        "median_views": 0.0,
+        "median_views": 4.0,
         "relative_median_vs_platform_pct": null,
-        "median_like_rate": null,
-        "median_comment_rate": null,
+        "median_like_rate": 25.0,
+        "median_comment_rate": 0.0,
         "evidence": "insufficient",
         "caution": "Association only. Hashtags and subjects are confounded by topic, age, posting time, and creative."
       }
@@ -759,15 +810,25 @@
         "median_comment_rate": 0.0,
         "evidence": "insufficient",
         "caution": "Association only. Hashtags and subjects are confounded by topic, age, posting time, and creative."
+      },
+      {
+        "name": "forensic_breakthrough",
+        "posts": 1,
+        "median_views": 0.0,
+        "relative_median_vs_platform_pct": null,
+        "median_like_rate": null,
+        "median_comment_rate": null,
+        "evidence": "insufficient",
+        "caution": "Association only. Hashtags and subjects are confounded by topic, age, posting time, and creative."
       }
     ],
     "instagram": [
       {
         "name": "historical_heist",
         "posts": 2,
-        "median_views": 30.0,
+        "median_views": 47.5,
         "relative_median_vs_platform_pct": null,
-        "median_like_rate": 1.064,
+        "median_like_rate": 0.61,
         "median_comment_rate": 0.0,
         "evidence": "insufficient",
         "caution": "Association only. Hashtags and subjects are confounded by topic, age, posting time, and creative."
@@ -775,9 +836,9 @@
       {
         "name": "court_case",
         "posts": 1,
-        "median_views": 136.0,
+        "median_views": 140.0,
         "relative_median_vs_platform_pct": null,
-        "median_like_rate": 0.735,
+        "median_like_rate": 0.714,
         "median_comment_rate": 0.0,
         "evidence": "insufficient",
         "caution": "Association only. Hashtags and subjects are confounded by topic, age, posting time, and creative."
@@ -799,40 +860,40 @@
       {
         "name": "#truecrime",
         "posts": 2,
-        "median_views": 0.0,
+        "median_views": 87.0,
         "relative_median_vs_platform_pct": null,
-        "median_like_rate": null,
-        "median_comment_rate": null,
+        "median_like_rate": 13.9705,
+        "median_comment_rate": 0.294,
         "evidence": "insufficient",
         "caution": "Association only. Hashtags and subjects are confounded by topic, age, posting time, and creative."
       },
       {
         "name": "#shorts",
         "posts": 2,
-        "median_views": 0.0,
+        "median_views": 87.0,
         "relative_median_vs_platform_pct": null,
-        "median_like_rate": null,
-        "median_comment_rate": null,
+        "median_like_rate": 13.9705,
+        "median_comment_rate": 0.294,
         "evidence": "insufficient",
         "caution": "Association only. Hashtags and subjects are confounded by topic, age, posting time, and creative."
       },
       {
         "name": "#dbcooper",
         "posts": 1,
-        "median_views": 0.0,
+        "median_views": 170.0,
         "relative_median_vs_platform_pct": null,
-        "median_like_rate": null,
-        "median_comment_rate": null,
+        "median_like_rate": 2.941,
+        "median_comment_rate": 0.588,
         "evidence": "insufficient",
         "caution": "Association only. Hashtags and subjects are confounded by topic, age, posting time, and creative."
       },
       {
         "name": "#berniemadoff",
         "posts": 1,
-        "median_views": 0.0,
+        "median_views": 4.0,
         "relative_median_vs_platform_pct": null,
-        "median_like_rate": null,
-        "median_comment_rate": null,
+        "median_like_rate": 25.0,
+        "median_comment_rate": 0.0,
         "evidence": "insufficient",
         "caution": "Association only. Hashtags and subjects are confounded by topic, age, posting time, and creative."
       }
@@ -840,8 +901,8 @@
     "tiktok": [
       {
         "name": "#truecrimetok",
-        "posts": 3,
-        "median_views": 221.0,
+        "posts": 4,
+        "median_views": 152.0,
         "relative_median_vs_platform_pct": null,
         "median_like_rate": 0.0,
         "median_comment_rate": 0.0,
@@ -850,8 +911,8 @@
       },
       {
         "name": "#orynax",
-        "posts": 3,
-        "median_views": 221.0,
+        "posts": 4,
+        "median_views": 152.0,
         "relative_median_vs_platform_pct": null,
         "median_like_rate": 0.0,
         "median_comment_rate": 0.0,
@@ -897,15 +958,25 @@
         "median_comment_rate": 0.0,
         "evidence": "insufficient",
         "caution": "Association only. Hashtags and subjects are confounded by topic, age, posting time, and creative."
+      },
+      {
+        "name": "#morrisworm",
+        "posts": 1,
+        "median_views": 0.0,
+        "relative_median_vs_platform_pct": null,
+        "median_like_rate": null,
+        "median_comment_rate": null,
+        "evidence": "insufficient",
+        "caution": "Association only. Hashtags and subjects are confounded by topic, age, posting time, and creative."
       }
     ],
     "instagram": [
       {
         "name": "#crimehistory",
         "posts": 3,
-        "median_views": 47.0,
+        "median_views": 82.0,
         "relative_median_vs_platform_pct": null,
-        "median_like_rate": 0.735,
+        "median_like_rate": 0.714,
         "median_comment_rate": 0.0,
         "evidence": "insufficient",
         "caution": "Association only. Hashtags and subjects are confounded by topic, age, posting time, and creative."
@@ -913,9 +984,9 @@
       {
         "name": "#illustrateddocumentary",
         "posts": 3,
-        "median_views": 47.0,
+        "median_views": 82.0,
         "relative_median_vs_platform_pct": null,
-        "median_like_rate": 0.735,
+        "median_like_rate": 0.714,
         "median_comment_rate": 0.0,
         "evidence": "insufficient",
         "caution": "Association only. Hashtags and subjects are confounded by topic, age, posting time, and creative."
@@ -923,9 +994,9 @@
       {
         "name": "#orynax",
         "posts": 3,
-        "median_views": 47.0,
+        "median_views": 82.0,
         "relative_median_vs_platform_pct": null,
-        "median_like_rate": 0.735,
+        "median_like_rate": 0.714,
         "median_comment_rate": 0.0,
         "evidence": "insufficient",
         "caution": "Association only. Hashtags and subjects are confounded by topic, age, posting time, and creative."
@@ -933,9 +1004,9 @@
       {
         "name": "#berniemadoff",
         "posts": 1,
-        "median_views": 136.0,
+        "median_views": 140.0,
         "relative_median_vs_platform_pct": null,
-        "median_like_rate": 0.735,
+        "median_like_rate": 0.714,
         "median_comment_rate": 0.0,
         "evidence": "insufficient",
         "caution": "Association only. Hashtags and subjects are confounded by topic, age, posting time, and creative."
@@ -943,9 +1014,9 @@
       {
         "name": "#brinksrobbery",
         "posts": 1,
-        "median_views": 47.0,
+        "median_views": 82.0,
         "relative_median_vs_platform_pct": null,
-        "median_like_rate": 2.128,
+        "median_like_rate": 1.22,
         "median_comment_rate": 0.0,
         "evidence": "insufficient",
         "caution": "Association only. Hashtags and subjects are confounded by topic, age, posting time, and creative."
@@ -976,7 +1047,7 @@
     "youtube": [
       {
         "date": "2026-11-19",
-        "observed_views": 0.0,
+        "observed_views": 174.0,
         "published_posts": 2,
         "measured_posts": 2
       }
@@ -985,15 +1056,15 @@
       {
         "date": "2026-11-19",
         "observed_views": 542.0,
-        "published_posts": 3,
-        "measured_posts": 3
+        "published_posts": 4,
+        "measured_posts": 4
       }
     ],
     "instagram": [
       {
         "date": "2026-11-19",
-        "observed_views": 196.0,
-        "published_posts": 3,
+        "observed_views": 235.0,
+        "published_posts": 4,
         "measured_posts": 3
       }
     ]
