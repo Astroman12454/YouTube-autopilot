@@ -172,10 +172,15 @@ def enhance(scene: dict, anim: dict, dur: float, mood: str, idx: int) -> dict:
                       "dur": round(max(1.3, min(dur - 0.7, 3.0)), 2),
                       "x": 0.58, "y": 0.57, "layer": "fg", "why": "painted object removal"}
     elif re.search(r"\b(painting|portrait|canvas)\b", semantic) and re.search(
-            r"\b(hid(?:e|den|ing)?|conceal(?:ed|ing)?|kept|stored)\b", semantic):
-        new_action = {"type": "painting_hide", "at": round(min(0.4, dur * 0.14), 2),
+            r"\b(hide|hides|hiding|hid|conceal|conceals|concealing|store|stores|stored)\b", action_text):
+        # No tratar "painting concealed under clothing" como la acción de esconder:
+        # si está saliendo del museo, el movimiento principal es caminar.
+        if re.search(r"\b(walk|walks|walked|walking|exit|exits|exited)\b", action_text):
+            new_action = None
+        else:
+            new_action = {"type": "painting_hide", "at": round(min(0.4, dur * 0.14), 2),
                       "dur": round(max(1.3, min(dur - 0.7, 2.8)), 2),
-                      "x": 0.56, "y": 0.79, "layer": "fg", "why": "conceal painted object"}
+                          "x": 0.56, "y": 0.79, "layer": "fg", "why": "conceal painted object"}
     elif re.search(r"\b(walk(?:s|ed|ing)?|enter(?:s|ed|ing)?|exited|walked out)\b", semantic) and re.search(
             r"\b(worker|person|thief|suspect|figure|man|woman)\b", semantic):
         new_action = {"type": "figure_walk", "at": 0.15,
