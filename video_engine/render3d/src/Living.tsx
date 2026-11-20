@@ -36,6 +36,7 @@ export type Animation = {
   version: number; camera?: CamKey[]; actions?: Action[]; ambient?: string[];
   // AV3: capa atmosférica WebGL, piezas del escenario sustituidas por una acción y figuras que pasan a la acción
   av3?: boolean; atmos?: AtmosEntry[]; hide_items?: string[]; replace_figures?: boolean;
+  pixi_fx?: "rain" | "dust";
 };
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
