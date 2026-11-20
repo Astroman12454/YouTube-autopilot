@@ -287,6 +287,8 @@ def sanitize(anim: dict, dur: float) -> dict | None:
         if a.get("text"):
             b["text"] = str(a["text"])[:16]
         out["actions"].append(b)
+    if anim.get("pixi_fx") in ("rain", "dust"):
+        out["pixi_fx"] = anim["pixi_fx"]
     out["ambient"] = [x for x in (anim.get("ambient") or []) if x in AMBIENTS][:2]
     out["sfx"] = [s for s in (anim.get("sfx") or []) if isinstance(s, dict) and s.get("sound")][:4]
     return out
