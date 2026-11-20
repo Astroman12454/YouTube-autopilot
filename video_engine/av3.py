@@ -218,6 +218,8 @@ def enhance(scene: dict, anim: dict, dur: float, mood: str, idx: int) -> dict:
             a["camera"] = [{**k, "t": round(min(max(float(k["t"]), 0), dur), 2)} for k in
                            _camera("reveal", dur, (focus["x"], focus["y"]), focus["at"], bool(scene.get("_hook")))]
             a["camera"] = [{**k, "x": round(k.get("x", 0), 1), "y": round(k.get("y", 0), 1)} for k in a["camera"]]
+    if scene.get("pixi_fx") in ("rain", "dust"):
+        a["pixi_fx"] = scene["pixi_fx"]
     a["atmos"] = sanitize_atmos(atmos)
     a["hide_items"] = sorted(hide)
     # la niebla SVG v2 queda por debajo de la volumétrica: se retira para no duplicar; el resto del ambiente v2 se mantiene
