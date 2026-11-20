@@ -1,0 +1,591 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-20-gardner-museum-heist-1990-01-en",
+  "language": "en-US",
+  "target_duration_s": 45,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "gardner-museum-heist-1990",
+    "title": "Two Fake Cops. Thirteen Masterpieces Gone.",
+    "jurisdiction": "Boston, Massachusetts, United States",
+    "event_date": "1990-03-18",
+    "judicial_status": "unsolved",
+    "judicial_status_source_ids": [
+      "fbi",
+      "museum"
+    ],
+    "judicial_status_checked_at": "2026-11-20"
+  },
+  "persons": [
+    {
+      "person_id": "p_unknown_one",
+      "role": "suspect",
+      "named_in_video": false,
+      "is_minor": false
+    },
+    {
+      "person_id": "p_unknown_two",
+      "role": "suspect",
+      "named_in_video": false,
+      "is_minor": false
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "fbi",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/isabella-stewart-gardner-museum-heist",
+      "accessed_at": "2026-11-20",
+      "independence_group": "fbi"
+    },
+    {
+      "source_id": "museum",
+      "type": "institution",
+      "primary": true,
+      "publisher": "Isabella Stewart Gardner Museum",
+      "url": "https://www.gardnermuseum.org/about/theft",
+      "accessed_at": "2026-11-20",
+      "independence_group": "museum"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c_hook",
+      "text": "Two individuals dressed as police officers stole thirteen artworks from the museum.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi",
+        "museum"
+      ]
+    },
+    {
+      "claim_id": "c_night",
+      "text": "On March 18, 1990, the thieves rang the Gardner Museum night bell in Boston.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi",
+        "museum"
+      ]
+    },
+    {
+      "claim_id": "c_entry",
+      "text": "The thieves claimed to respond to a disturbance and the guard let them inside.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi",
+        "museum"
+      ]
+    },
+    {
+      "claim_id": "c_guards",
+      "text": "Both guards were restrained in the museum basement.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi",
+        "museum"
+      ]
+    },
+    {
+      "claim_id": "c_duration",
+      "text": "The thieves spent 81 minutes moving through the galleries and stealing art.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi",
+        "museum"
+      ]
+    },
+    {
+      "claim_id": "c_art",
+      "text": "The stolen works included Vermeer and Rembrandt artworks.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi",
+        "museum"
+      ]
+    },
+    {
+      "claim_id": "c_value",
+      "text": "The 13 stolen artworks were valued at more than $500 million.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi",
+        "museum"
+      ]
+    },
+    {
+      "claim_id": "c_missing",
+      "text": "The thieves escaped and the stolen works remain missing.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi",
+        "museum"
+      ]
+    },
+    {
+      "claim_id": "c_empty",
+      "text": "In 2026, 36 years after the theft, empty gilded frames still hang in the museum.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi",
+        "museum"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "unknown_officer_one",
+      "person_id": "p_unknown_one",
+      "representation": "generic_figure",
+      "visual_description": "Anonymous 1990 Boston police-style uniform and cap; face not identifiable; illustrated 2D figure with readable posture."
+    },
+    {
+      "cast_id": "unknown_officer_two",
+      "person_id": "p_unknown_two",
+      "representation": "generic_figure",
+      "visual_description": "Second anonymous officer-style uniform in 1990; distinctive body shape for continuity, no real likeness."
+    }
+  ],
+  "style": {
+    "look": "Cinematic 2D historical museum mystery, polished illustrated velvet green galleries, antique gilded frames, rich midground depth, dramatic spotlights, atmospheric but readable. Prioritize static prop/environment compositions and modest supported figure walking and painting-lift action, never crude close-up hand interactions.",
+    "render_style": "illustrated_2d",
+    "music": "mystery",
+    "violence_level": "none",
+    "global_negative": "stick figures, featureless puppets filling frame, realistic suspect faces, fake police insignia, modern smartphones, photorealistic archival claims, explicit violence, subtitles burned into frames, unreadable small text",
+    "hook_text": "FAKE COPS. 13 ARTWORKS. GONE."
+  },
+  "narration": {
+    "full_text": "Two fake cops walked in. Thirteen masterpieces vanished. On March eighteenth, nineteen ninety, they rang a Boston museum's night bell. They said they were police responding to trouble. A guard unlocked the door. Inside, they restrained both guards and took them to the basement. Then, for eighty-one minutes, they moved freely through the galleries. They stole a Vermeer, works by Rembrandt, and other irreplaceable art. Thirteen works, valued at over five hundred million dollars, were gone. The thieves escaped, and the missing artworks were never recovered. Thirty-six years later, empty frames still hang there. Where are the paintings?",
+    "voice": {
+      "style_prompt": "US English investigative true-crime documentary. Urgent but controlled opening, precise dramatic pauses after short sentences. No exaggerated whispers or rhetorical shouting. Read only narration.",
+      "voice_name": "Charon"
+    },
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "Two fake cops walked in. Thirteen masterpieces vanished.",
+        "claim_ids": [
+          "c_hook"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "On March eighteenth, nineteen ninety, they rang a Boston museum's night bell.",
+        "claim_ids": [
+          "c_night"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "They said they were police responding to trouble. A guard unlocked the door.",
+        "claim_ids": [
+          "c_entry"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "Inside, they restrained both guards and took them to the basement.",
+        "claim_ids": [
+          "c_guards"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "Then, for eighty-one minutes, they moved freely through the galleries.",
+        "claim_ids": [
+          "c_duration"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "They stole a Vermeer, works by Rembrandt, and other irreplaceable art.",
+        "claim_ids": [
+          "c_art"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "Thirteen works, valued at over five hundred million dollars, were gone.",
+        "claim_ids": [
+          "c_value"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "The thieves escaped, and the missing artworks were never recovered.",
+        "claim_ids": [
+          "c_missing"
+        ]
+      },
+      {
+        "scene_id": "s09",
+        "text": "Thirty-six years later, empty frames still hang there. Where are the paintings?",
+        "claim_ids": [
+          "c_empty"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow dramatic camera push toward a row of empty gold frames. No people; shadows move subtly.",
+      "camera": {
+        "shot": "close_up",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "gardner_gallery",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "1990 Gardner museum Dutch Room after theft: close view of two ornate EMPTY gilded frames on patterned dark green museum wall, empty center contrasting with vintage adjacent paintings, low warm light. Distinctive loss and mystery. No humans, detailed architectural parallax, no readable fabricated labels.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_hook"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "staging": {
+        "setting": "museum_gallery_night",
+        "props": [
+          "empty_frames"
+        ],
+        "figures": []
+      }
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Two anonymous officer-uniform figures walk in measured steps toward a museum entrance. Slow figure walk; no complex gestures.",
+      "camera": {
+        "shot": "wide",
+        "movement": "track_right"
+      },
+      "environment": {
+        "location": "boston_museum_exterior_night",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Midnight 1990 Boston museum exterior in drizzle, vintage dark stone architecture, warm service entrance and bell, two anonymized police-uniformed intruders walking toward doorway. Restrained stylized 2D actors, keep wide frame, strong atmospheric architecture and composition.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_night"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "staging": {
+        "setting": "street_night",
+        "props": [],
+        "figures": [
+          {
+            "cast_id": "unknown_officer_one"
+          },
+          {
+            "cast_id": "unknown_officer_two"
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Two figures stand near a guard desk; static standoff viewed in silhouette, security light blinking. No hand interaction.",
+      "camera": {
+        "shot": "wide",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "security_desk_night",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "1990 museum night security desk with old CRT monitor, desk lamp, simple door intercom and one shadowed guard facing two intruders at a distance. Emphasize environmental suspense, not facial animation; minimal character motion. No logos.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_entry"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "staging": {
+        "setting": "security_desk_night",
+        "props": [],
+        "figures": [
+          {
+            "cast_id": "unknown_officer_one"
+          },
+          {
+            "cast_id": "unknown_officer_two"
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Empty security station after the guards are led away; camera tracks from silent desk to dark basement corridor. No violence depicted.",
+      "camera": {
+        "shot": "wide",
+        "movement": "pan_right"
+      },
+      "environment": {
+        "location": "security_desk_night",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Silent museum security station after intrusion; flickering empty chair, glowing CRT screen, long shadows toward basement stairs. Implied absence of two security guards, no restraints shown. Elegant dark illustration with prop detail.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_guards"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "staging": {
+        "setting": "security_desk_night",
+        "props": [],
+        "figures": []
+      }
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Two uniformed intruders walk along museum gallery corridor, their silhouettes passing glass display cases.",
+      "camera": {
+        "shot": "wide",
+        "movement": "track_right"
+      },
+      "environment": {
+        "location": "gallery_interior",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Rich 1990 museum corridor, green brocade wall coverings, spotlit ornate frames, foreground archways, gold reflected light. Two anonymous uniform silhouettes walking smoothly across layered 2D scene. Camera follows movement.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_duration"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "staging": {
+        "setting": "gallery_interior",
+        "props": [],
+        "figures": [
+          {
+            "cast_id": "unknown_officer_one"
+          },
+          {
+            "cast_id": "unknown_officer_two"
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "One thief carefully lifts a framed painting from the gallery wall, supported two-handed; focus on whole-body gesture from a medium distance.",
+      "camera": {
+        "shot": "wide",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "gallery_interior",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Theft reconstruction in a richly furnished historic gallery: one uniformed figure lifting a framed painting off wall with both arms. Medium-wide profile and coherent object positioning; visible now-vacant patch of patterned wall. Stylized actor with supported painting_lift action. Do not recreate a specific historical painting inaccurately.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_art"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "staging": {
+        "setting": "gallery_interior",
+        "props": [],
+        "figures": [
+          {
+            "cast_id": "unknown_officer_one"
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Evidence-card motion: display the scale of the loss with two concise large figures, subtle paper reveal and no fake photographs.",
+      "camera": {
+        "shot": "medium",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Premium high-contrast 2D museum evidence board: large bold centered figures 13 WORKS and OVER $500M, subtle gilded frame outline and period-paper texture, no stock portraits.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_value"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "board": {
+        "title": "THE LOSS",
+        "lines": [
+          "13 stolen artworks",
+          "Over $500 million"
+        ]
+      }
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Anonymous silhouettes walk toward museum exit while dim gallery lighting recedes. Slow track; no bag or prop interactions.",
+      "camera": {
+        "shot": "wide",
+        "movement": "track_right"
+      },
+      "environment": {
+        "location": "building_exit",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Exterior museum employee door at night in 1990 Boston, two distant uniform silhouettes departing toward a dark street, framed doorway and rain reflections. No invented vehicle details; restrained dramatic mood.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_missing"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "staging": {
+        "setting": "building_exit",
+        "props": [],
+        "figures": [
+          {
+            "cast_id": "unknown_officer_one"
+          },
+          {
+            "cast_id": "unknown_officer_two"
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s09",
+      "order": 9,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow camera dolly into ornate gilded empty frame in gallery; no people. End at the same iconic geometry as opening frame for seamless replay.",
+      "camera": {
+        "shot": "close_up",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "gardner_gallery",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Repeat initial Gardner museum Dutch Room visual: two ornate gold EMPTY frames against velvet green damask wall, adjacent antique art, warm museum spotlights. Slow intimate dolly into the gap and unanswered loss. No people; cinematic echo of first scene.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_empty"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "staging": {
+        "setting": "museum_gallery_night",
+        "props": [
+          "empty_frames"
+        ],
+        "figures": []
+      }
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.5,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": true,
+    "reconstruction_note": "Historical facts from FBI and Gardner Museum. All scenes are stylized AI/procedural reconstructions, not documentary footage."
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "chatgpt",
+    "created_at": "2026-11-20",
+    "script_model": "GPT-6",
+    "editorial_review": "Experimental pilot sourced from FBI and Gardner Museum. NOT approved for publishing. Deliberate engine-aware directing: mostly environmental illustrations, short walking actions, one painting-lift action, and one information board."
+  },
+  "timing": "audio_led"
+}
