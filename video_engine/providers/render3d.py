@@ -31,6 +31,19 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
                       "mood": job.extra.get("mood", "dread"), "hook_text": scene.get("_hook_text")})
         return "Board2D", board
     st = scene.get("staging") or {}
+    # Lottie2D: animación previamente creada, con licencia y guardada en el repositorio.
+    # No acepta URLs ni rutas que salgan del árbol del proyecto.
+    if scene.get("lottie_asset"):
+        root = ENGINE_DIR.parent.resolve()
+        path = (root / str(scene["lottie_asset"])).resolve()
+        if (root not in path.parents or path.suffix.lower() != ".json" or not path.is_file()):
+            raise ProviderError("lottie_asset debe ser un archivo JSON local dentro del repositorio")
+        dest = RENDER_DIR / "public" / "gen" / f"lottie_{job.scene_id}.json"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, dest)
+        return "Lottie2D", {"duration_s": job.duration_s, "asset": f"gen/{dest.name}",
+                            "mood": job.extra.get("mood", "mystery"), "hook": bool(scene.get("_hook")),
+                            "hook_text": scene.get("_hook_text")}
     img = scene.get("_image")
     # Las acciones con interacción articulada necesitan capas SVG independientes.
     # Una imagen IA ya contiene personajes/objetos y produciría duplicados al superponer la acción.
