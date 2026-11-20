@@ -9,6 +9,8 @@
  */
 import React from "react";
 import { Easing, interpolate } from "remotion";
+import { RIG_WORLD } from "./Rig";
+import type { AtmosEntry } from "./Atmos";
 
 export const W = 1080;
 export const H = 1920;
@@ -24,8 +26,16 @@ export type Action = {
   text?: string | null;    // solo textos ya respaldados por el guion (rótulo inferior)
   kind?: string;
   intensity?: "low" | "medium" | "high";
+  // AV3 (figuras articuladas y acciones con personajes)
+  period?: number;         // ciclo de pisada / palada / tirón (s): el sonido usa el mismo valor
+  count?: number; gap?: number; scale?: number; fig_scale?: number; rim?: string;
+  layer?: "bg" | "fg";     // "bg": anclada a la pared/fondo (misma capa de paralaje que el objeto que anima)
 };
-export type Animation = { version: number; camera?: CamKey[]; actions?: Action[]; ambient?: string[] };
+export type Animation = {
+  version: number; camera?: CamKey[]; actions?: Action[]; ambient?: string[];
+  // AV3: capa atmosférica WebGL, piezas del escenario sustituidas por una acción y figuras que pasan a la acción
+  av3?: boolean; atmos?: AtmosEntry[]; hide_items?: string[]; replace_figures?: boolean;
+};
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const EASE = { in: Easing.in(Easing.cubic), out: Easing.out(Easing.cubic), inOut: Easing.inOut(Easing.cubic), linear: (v: number) => v };
@@ -55,6 +65,10 @@ const live = (t: number, a: Action) => t >= a.at;
 
 /* ------------------------------------------------ acciones en el mundo (se mueven con la cámara) */
 const WORLD: Record<string, (a: Action, t: number) => React.ReactNode> = {
+  // AV3: acciones con figuras articuladas (Rig.tsx)
+  figures_cross: (a, t) => RIG_WORLD.figures_cross(a, t),
+  raft_launch: (a, t) => RIG_WORLD.raft_launch(a, t),
+  grate_stuck: (a, t) => RIG_WORLD.grate_stuck(a, t),
   // rejilla de ventilación que se suelta y cae a un lado (fuga de Alcatraz, conductos…)
   grate_open: (a, t) => {
     const p = Easing.inOut(Easing.cubic)(prog(t, a, 1.2));
@@ -329,8 +343,8 @@ const AMBIENT: Record<string, (t: number) => React.ReactNode> = {
   })}</g>,
 };
 
-export const WorldActions: React.FC<{ anim?: Animation | null; t: number }> = ({ anim, t }) => (
-  <g>{(anim?.actions ?? []).filter((a) => WORLD[a.type]).map((a, i) => <g key={i}>{WORLD[a.type](a, t)}</g>)}</g>
+export const WorldActions: React.FC<{ anim?: Animation | null; t: number; layer?: "bg" | "fg" }> = ({ anim, t, layer }) => (
+  <g>{(anim?.actions ?? []).filter((a) => WORLD[a.type] && (!layer || (a.layer ?? "fg") === layer)).map((a, i) => <g key={i}>{WORLD[a.type](a, t)}</g>)}</g>
 );
 
 export const ScreenActions: React.FC<{ anim?: Animation | null; t: number }> = ({ anim, t }) => {

@@ -1,0 +1,141 @@
+{
+ "version": 1,
+ "camera": [
+  {
+   "t": 0.0,
+   "zoom": 1.06,
+   "x": 0.0,
+   "y": 0.0
+  },
+  {
+   "t": 0.57,
+   "zoom": 1.1,
+   "x": -35.6,
+   "y": 43.2
+  },
+  {
+   "t": 1.47,
+   "zoom": 1.36,
+   "x": -178.2,
+   "y": 216.0,
+   "ease": "inOut"
+  },
+  {
+   "t": 3.95,
+   "zoom": 1.42,
+   "x": -178.2,
+   "y": 216.0,
+   "ease": "linear"
+  }
+ ],
+ "actions": [
+  {
+   "type": "raft_launch",
+   "at": 0.82,
+   "x": 0.4,
+   "y": 0.69,
+   "x2": 0.64,
+   "y2": 0.585,
+   "scale": 0.42,
+   "dur": 3.73,
+   "count": 3,
+   "period": 1.1,
+   "why": "launched"
+  }
+ ],
+ "ambient": [],
+ "sfx": [
+  {
+   "sound": "water_push",
+   "at": 0.82,
+   "gain_db": -10,
+   "av3": true
+  },
+  {
+   "sound": "paddle_splash",
+   "at": 0.82,
+   "gain_db": -11,
+   "pan": 0.35,
+   "av3": true
+  },
+  {
+   "sound": "paddle_splash",
+   "at": 1.656,
+   "gain_db": -15,
+   "pan": 0.65,
+   "av3": true
+  },
+  {
+   "sound": "paddle_splash",
+   "at": 1.788,
+   "gain_db": -13,
+   "pan": 0.5,
+   "av3": true
+  },
+  {
+   "sound": "paddle_splash",
+   "at": 1.92,
+   "gain_db": -11,
+   "pan": 0.35,
+   "av3": true
+  },
+  {
+   "sound": "paddle_splash",
+   "at": 2.756,
+   "gain_db": -15,
+   "pan": 0.65,
+   "av3": true
+  },
+  {
+   "sound": "paddle_splash",
+   "at": 2.888,
+   "gain_db": -13,
+   "pan": 0.5,
+   "av3": true
+  },
+  {
+   "sound": "paddle_splash",
+   "at": 3.02,
+   "gain_db": -11,
+   "pan": 0.35,
+   "av3": true
+  },
+  {
+   "sound": "paddle_splash",
+   "at": 3.856,
+   "gain_db": -15,
+   "pan": 0.65,
+   "av3": true
+  }
+ ],
+ "bed": "water_bed",
+ "pattern": "reveal",
+ "place": "water",
+ "av3": true,
+ "atmos": [
+  {
+   "type": "water_surface",
+   "x": 0.7963,
+   "top": 0.5365,
+   "bottom": 0.724,
+   "color": "#a9c8d8"
+  },
+  {
+   "type": "city_lights",
+   "y": 0.5365
+  },
+  {
+   "type": "fog_bank",
+   "y": 0.5465,
+   "width": 0.07,
+   "strength": 0.75
+  },
+  {
+   "type": "near_mist",
+   "strength": 0.6
+  }
+ ],
+ "hide_items": [
+  "raincoat_raft"
+ ]
+}

@@ -410,7 +410,8 @@ const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number
   });
 };
 
-export const ComposedBack: React.FC<{ spec: GenSpec; t: number }> = ({ spec, t }) => {
+/** `part` (AV3): "base" = cielo, horizonte y suelo; "rest" = piezas, luz y bruma. Sin `part`, todo (motor anterior). */
+export const ComposedBack: React.FC<{ spec: GenSpec; t: number; part?: "base" | "rest" }> = ({ spec, t, part }) => {
   const night = spec.time === "night";
   const interior = spec.kind !== "exterior";
   const wall = spec.wall ?? { style: "plain", color: night ? "#2c2622" : "#a99f7e" };
@@ -418,9 +419,9 @@ export const ComposedBack: React.FC<{ spec: GenSpec; t: number }> = ({ spec, t }
   const items = spec.items ?? [];
   return (
     <g>
-      {interior ? <WallSurface style={wall.style} color={wall.color} /> : <><Sky time={spec.time} /><Backdrop kind={spec.backdrop ?? "city"} time={spec.time} /></>}
-      <FloorSurface style={floor.style} color={floor.color} t={t} />
-      {items.filter((it) => it.layer === "wall" && WALL[it.type]).map((it, i) => {
+      {part !== "rest" && (interior ? <WallSurface style={wall.style} color={wall.color} /> : <><Sky time={spec.time} /><Backdrop kind={spec.backdrop ?? "city"} time={spec.time} /></>)}
+      {part !== "rest" && <FloorSurface style={floor.style} color={floor.color} t={t} />}
+      {part !== "base" && <>{items.filter((it) => it.layer === "wall" && WALL[it.type]).map((it, i) => {
         const x = Math.max(0, Math.min(1, it.x)) * W;
         const y = 420 + Math.max(0, Math.min(1, it.y ?? 0.45)) * (GEN_GROUND - 900);
         const s = 1.2 * Math.max(0.5, Math.min(1.8, it.scale ?? 1));
@@ -433,7 +434,7 @@ export const ComposedBack: React.FC<{ spec: GenSpec; t: number }> = ({ spec, t }
       <Tint spec={spec} />
       <ShadowFalloff spec={spec} />
       <Lighting spec={spec} t={t} />
-      <Haze spec={spec} t={t} />
+      <Haze spec={spec} t={t} /></>}
     </g>
   );
 };

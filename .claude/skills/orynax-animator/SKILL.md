@@ -15,6 +15,9 @@ Builds animation *capabilities* for the existing engine. Remotion 4.0.545 (pinne
   `WorldActions` inside the foreground group and `ScreenActions` above the scene, below `GradeOverlay`.
 - `Still2D.tsx` — AI illustration + camera only (no automatic layer separation: it causes artefacts).
 - `Board2D.tsx` — panels; own internal animations + slow continuous push.
+- AV3 (experimental, `animation.av3`): `Atmos.tsx` (WebGL atmosphere: water, fog, volumetric beams, dust, rain),
+  `Rig.tsx` (articulated silhouettes + `figures_cross`/`raft_launch`/`grate_stuck`), director `video_engine/av3.py`.
+  Sounds for rig actions must use the same phase formula as the TSX clip (see `av3._cycle_times`).
 - Python side: `video_engine/animation_director.py` lists (`WORLD_ACTIONS`, `SCREEN_ACTIONS`, `AMBIENTS`,
   `ACTION_SOUND`), `video_engine/sound_design.py` (`EVENTS`, `bed`), `video_engine/providers/render3d.py: build_props`.
 

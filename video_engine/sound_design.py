@@ -173,10 +173,71 @@ def stamp(seed=17):
     return _norm(np.sin(2 * np.pi * 75 * t) * np.exp(-t * 12) + _lp(_rng(seed).uniform(-1, 1, len(t)), 4) * np.exp(-t * 50) * 0.6)
 
 
+# ------------------------------------------------------------- AV3: efectos por evento de personaje/objeto
+def footstep_gravel(seed=31):
+    """Pisada sobre grava/alquitrán: golpe sordo + granulado corto."""
+    t = _t(0.22)
+    r = _rng(seed)
+    thump = np.sin(2 * np.pi * (70 + 40 * np.exp(-t * 40)) * t) * np.exp(-t * 38)
+    grit = _hp(r.uniform(-1, 1, len(t)), 3) * np.exp(-t * 26) * (r.uniform(0, 1, len(t)) > 0.6)
+    return _norm(thump * 0.8 + _lp(grit, 2) * 0.9)
+
+
+def paddle_splash(seed=32):
+    """Palada: entrada de la pala (chapoteo) y arrastre del agua."""
+    t = _t(0.7)
+    r = _rng(seed)
+    n = r.uniform(-1, 1, len(t))
+    plop = np.sin(2 * np.pi * (380 + 500 * np.exp(-t * 30)) * t) * np.exp(-t * 30) * 0.4
+    wash = _lp(_hp(n, 6), 3) * np.exp(-t * 6) * np.minimum(1, t / 0.02)
+    drops = _lp((r.uniform(0, 1, len(t)) > 0.997).astype(float), 8) * np.exp(-t * 4) * 3
+    return _norm(plop + wash + drops)
+
+
+def water_push(seed=33):
+    """Empuje de la balsa al separarse de la orilla: masa de agua grave."""
+    t = _t(1.4)
+    n = _rng(seed).uniform(-1, 1, len(t))
+    return _norm(_lp(n, 40) * np.sin(np.pi * t / 1.4) ** 2 + _lp(_hp(n, 4), 3) * 0.25 * np.exp(-t * 3))
+
+
+def grate_rattle(seed=34):
+    """Tirón de una rejilla atornillada: traqueteo metálico corto que no se suelta."""
+    t = _t(0.45)
+    r = _rng(seed)
+    x = np.zeros_like(t)
+    for k, at in enumerate((0.0, 0.035, 0.07, 0.12)):
+        i = int(at * SR)
+        m = len(t) - i
+        f = (520, 760, 610, 900)[k]
+        x[i:] += np.sin(2 * np.pi * f * t[:m]) * np.exp(-t[:m] * 45) * (1 - k * 0.18)
+    grit = _hp(r.uniform(-1, 1, len(t)), 3) * np.exp(-t * 30) * 0.3
+    return _norm(x + grit)
+
+
+def searchlight_on(seed=35):
+    """Encendido de reflector: chasquido de relé + zumbido eléctrico que se asienta."""
+    t = _t(1.6)
+    clunk = np.sin(2 * np.pi * 95 * t) * np.exp(-t * 25) + _hp(_rng(seed).uniform(-1, 1, len(t)), 3) * np.exp(-t * 60) * 0.5
+    hum = (np.sin(2 * np.pi * 120 * t) + 0.3 * np.sin(2 * np.pi * 240 * t)) * np.minimum(1, t / 0.15) * np.exp(-t * 1.2) * 0.35
+    return _norm(clunk + hum)
+
+
+def foghorn(seed=36):
+    """Sirena de niebla lejana (sintetizada, genérica): dos tonos graves con cola de eco."""
+    t = _t(3.2)
+    env = np.minimum(1, t / 0.25) * np.minimum(1, np.maximum(0, (2.2 - t) / 0.6))
+    tone = (np.sin(2 * np.pi * 110 * t) + 0.6 * np.sin(2 * np.pi * 165 * t) + 0.25 * np.sin(2 * np.pi * 220 * t)) * env
+    echo = np.concatenate([np.zeros(int(0.35 * SR)), tone[: len(t) - int(0.35 * SR)]]) * 0.35
+    return _norm(_lp(tone + echo, 6))
+
+
 EVENTS = {"metal_scrape": metal_scrape, "door_creak": door_creak, "water_lap": water_lap, "car_pass": car_pass,
           "tension_swell": tension_swell, "switch_click": switch_click, "low_hum": low_hum, "reveal_hit": reveal_hit,
           "clock_tick": clock_tick, "metal_clatter": metal_clatter, "paper_slide": paper_slide, "paper_unfold": paper_unfold,
-          "photo_flick": photo_flick, "paper_whoosh": paper_whoosh, "pin": pin, "string_pull": string_pull, "stamp": stamp}
+          "photo_flick": photo_flick, "paper_whoosh": paper_whoosh, "pin": pin, "string_pull": string_pull, "stamp": stamp,
+          "footstep_gravel": footstep_gravel, "paddle_splash": paddle_splash, "water_push": water_push,
+          "grate_rattle": grate_rattle, "searchlight_on": searchlight_on, "foghorn": foghorn}
 
 
 # ------------------------------------------------------------- fondos ambientales
@@ -224,6 +285,8 @@ def render_scene(anim: dict, d: float) -> tuple[np.ndarray, np.ndarray]:
         pan = None
         if isinstance(out, tuple):
             out, pan = out
+        if pan is None and ev.get("pan") is not None:   # AV3: posición estéreo fija del evento (0 izq. – 1 dcha.)
+            pan = np.full(len(out), min(max(float(ev["pan"]), 0.0), 1.0))
         g = 10 ** (float(ev.get("gain_db", -6)) / 20)
         i = int(max(0.0, float(ev.get("at", 0))) * SR)
         if i >= n:

@@ -47,6 +47,11 @@ on:
         type: choice
         options: ["on", "off"]
         default: "on"
+      av3:
+        description: "AV3: atmósfera WebGL, figuras articuladas y sonido por evento (on por defecto; off = escenas vivas v2)"
+        type: choice
+        options: ["on", "off"]
+        default: "on"
       mode:
         description: "full = vídeo completo; preview = solo director visual + fotogramas (sin voz ni cupo de TTS)"
         type: choice
@@ -183,6 +188,7 @@ jobs:
           IMAGE_BUDGET_USD: ${{ inputs.confirm_paid == 'SI' && inputs.max_budget || '0' }}
           ORYNAX_EXPERIMENTAL: ${{ inputs.experimental && '1' || '0' }}
           ORYNAX_ANIMATION: ${{ inputs.animation }}   # vacío en el cron: decide config.yaml
+          ORYNAX_AV3: ${{ inputs.av3 }}               # vacío en el cron: decide config.yaml (animation.av3: false)
           # ilustraciones gratis (Cloudflare Workers AI, plan Free: nunca cobra; si se agota el cupo diario, dibujo vectorial)
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -215,7 +221,7 @@ jobs:
           fi
           if [ "${{ inputs.experimental }}" = "true" ]; then
             # piloto: fuera de renders_out/, que es lo único que mira el publicador
-            DEST="experiments/$EP-${{ inputs.animation || 'on' }}"
+            DEST="experiments/$EP-${{ inputs.animation || 'on' }}${{ inputs.av3 == 'on' && '-av3' || '' }}"
             rm -rf "$DEST"; mkdir -p "$DEST"; cp -r /tmp/pub/$EP/. "$DEST/"
             git add "$DEST"; git commit -m "experimento $DEST (run ${{ github.run_number }})" || echo "sin cambios"
             git push origin renders

@@ -21,7 +21,8 @@ import re
 from pathlib import Path
 
 # Deben coincidir con Living.tsx (lo comprueba un test).
-WORLD_ACTIONS = ["grate_open", "door_open", "raft_drift", "vehicle_pass", "shadow_pass", "flashlight_sweep",
+WORLD_ACTIONS = ["figures_cross", "raft_launch", "grate_stuck",   # AV3 (las coloca av3.py, no RULES)
+                 "grate_open", "door_open", "raft_drift", "vehicle_pass", "shadow_pass", "flashlight_sweep",
                  "searchlight_sweep", "evidence_highlight", "light_on", "light_off", "clock_spin", "object_drop"]
 SCREEN_ACTIONS = ["document_slide", "letter_unfold", "photo_drop", "newspaper_spin", "map_pin", "connect_line", "date_stamp"]
 AMBIENTS = ["rain", "fog_drift", "smoke", "water_shimmer", "blinds_shadow", "car_lights", "flicker", "embers"]
@@ -290,8 +291,12 @@ def sanitize(anim: dict, dur: float) -> dict | None:
     return out
 
 
-def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list], mood: str, lead: float = 0.12) -> tuple[dict, dict]:
-    """Añade `animation` a cada escena. Devuelve (storyboard, informe)."""
+def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list], mood: str, lead: float = 0.12,
+           av3_on: bool | None = None) -> tuple[dict, dict]:
+    """Añade `animation` a cada escena. Devuelve (storyboard, informe). `av3_on`: capa AV3 (None = según ORYNAX_AV3)."""
+    from . import av3 as av3mod
+    if av3_on is None:
+        av3_on = av3mod.enabled({})
     used: dict[str, int] = {}
     prev: list[str] = []
     prev_cam = None
@@ -311,8 +316,14 @@ def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list
         a = sc["animation"]
         prev = [x["type"] for x in a["actions"]]
         prev_cam = a.get("pattern")
+        if av3_on and sc.get("shot_type", "reconstruction_3d") == "reconstruction_3d":
+            try:   # AV3 sobre el plan v2; si falla, la escena conserva el plan v2
+                sc["animation"] = a = av3mod.enhance(sc, a, dur, mood, idx)
+            except Exception as err:  # noqa: BLE001
+                report.setdefault("av3_errors", {})[sid] = str(err)[:160]
         report["scenes"][sid] = {"pattern": a.get("pattern"), "actions": [f"{x['type']}@{x['at']}s ({x.get('why')})" for x in a["actions"]],
-                                 "ambient": a["ambient"], "bed": a.get("bed")}
+                                 "ambient": a["ambient"], "bed": a.get("bed"),
+                                 **({"atmos": [e["type"] for e in a.get("atmos", [])], "av3_sfx": sum(1 for e in a["sfx"] if e.get("av3"))} if a.get("av3") else {})}
         report["actions_total"] += len(a["actions"])
     report["repeated"] = {k: v for k, v in used.items() if v > 2}
     return sb, report

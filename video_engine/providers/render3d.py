@@ -80,6 +80,17 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
     return comp, props
 
 
+RIG_ACTIONS = ("figures_cross", "raft_launch", "grate_stuck")
+
+
+def strip_av3(anim: dict) -> dict:
+    """Plan v2 equivalente: sin atmósfera WebGL ni figuras articuladas (las figuras y piezas originales vuelven)."""
+    a = {k: v for k, v in anim.items() if k not in ("av3", "atmos", "hide_items", "replace_figures")}
+    a["actions"] = [x for x in anim.get("actions", []) if x.get("type") not in RIG_ACTIONS]
+    a["sfx"] = [e for e in anim.get("sfx", []) if not e.get("av3")]
+    return a
+
+
 class Render3DProvider(VideoProvider):
     name = "render3d"
 
@@ -89,6 +100,7 @@ class Render3DProvider(VideoProvider):
         self.timeout = pcfg.get("timeout_s", 1200)
         self.workdir = Path(tempfile.mkdtemp(prefix="render3d_"))
         self._jobs: dict[str, VideoJob] = {}
+        self.av3_fallbacks: list[str] = []   # planos que volvieron al plan v2 por fallo del render AV3
         if not (RENDER_DIR / "node_modules").exists():
             raise ProviderError("faltan dependencias de render3d: ejecuta `npm ci` en video_engine/render3d")
 
@@ -103,12 +115,23 @@ class Render3DProvider(VideoProvider):
     def poll(self, operation: str) -> PollResult:
         job = self._jobs[operation]
         comp, props = build_props(job)
-        props_path = self.workdir / f"{operation}.json"
+        res = self._render(operation, comp, props)
+        anim = props.get("animation") or {}
+        if res.error and anim.get("av3"):
+            # red de seguridad AV3: si el plano con atmósfera WebGL / figuras articuladas falla, se repite con el plan v2
+            props = {**props, "animation": strip_av3(anim)}
+            res = self._render(f"{operation}-v2", comp, props)
+            if not res.error:
+                self.av3_fallbacks.append(job.scene_id)
+        return res
+
+    def _render(self, name: str, comp: str, props: dict) -> PollResult:
+        props_path = self.workdir / f"{name}.json"
         props_path.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
-        out = self.workdir / f"{operation}.mp4"
+        out = self.workdir / f"{name}.mp4"
         cmd = ["npx", "remotion", "render", "src/index.ts", comp, str(out), f"--props={props_path}",
                "--log=error", "--concurrency=2"]
-        if comp == "Scene3D":  # solo el 3D necesita WebGL
+        if comp == "Scene3D" or (props.get("animation") or {}).get("atmos"):  # 3D y atmósfera AV3 usan WebGL (CPU)
             cmd.append("--gl=swangle")
         browser = os.environ.get("REMOTION_BROWSER_EXECUTABLE")
         if browser:
