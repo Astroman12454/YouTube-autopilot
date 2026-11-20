@@ -1,0 +1,8 @@
+Mona Lisa 2D experimental re-render
+Storyboard: storyboards/2026-11-20-mona-lisa-theft-1911-01-en.json
+Animation: on
+AV3: on
+Provider: render3d
+Experimental: true
+Publish: forbidden
+Requested: 2026-11-20
