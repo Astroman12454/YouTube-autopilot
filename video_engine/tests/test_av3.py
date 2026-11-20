@@ -90,17 +90,28 @@ def test_av3_sounds_and_pan():
 
 def test_cv_qa_separates_scene_motion_from_camera(tmp_path):
     import subprocess
+    import numpy as np
     from video_engine import cv_qa
     if not cv_qa.available():
         pytest.skip("opencv no instalado (dependencia opcional)")
+    import cv2
+    rng = np.random.default_rng(7)
+    tex = cv2.GaussianBlur((rng.uniform(0, 255, (480, 270))).astype(np.uint8), (0, 0), 2)
+    frames = []
+    for i in range(45):     # a: textura fija con zoom de cámara puro (sin nada que se mueva dentro)
+        z = 1 + 0.004 * i
+        M = cv2.getRotationMatrix2D((135, 240), 0, z)
+        frames.append(cv2.warpAffine(tex, M, (270, 480), borderMode=cv2.BORDER_REFLECT))
+    for i in range(45):     # b: textura fija y un objeto que cruza el encuadre
+        f = tex.copy()
+        cv2.rectangle(f, (10 + 5 * i, 200), (70 + 5 * i, 260), 255, -1)
+        frames.append(f)
     v = tmp_path / "v.mp4"
-    # a: textura con zoom de cámara pura; b: misma textura fija con un cuadrado que se mueve dentro
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "cellauto=s=270x480:rule=110,format=gray,trim=duration=3,"
-                    "zoompan=z='1+0.002*on':d=1:s=270x480:fps=15", "-f", "lavfi", "-i", "cellauto=s=270x480:rule=110:rate=1,format=gray,trim=duration=3",
-                    "-filter_complex", "[1]drawbox=x='20+t*60':y=200:w=60:h=60:c=white:t=fill[b];[0]fps=15,setsar=1[a];[b]fps=15,setsar=1[bb];[a][bb]concat=n=2:v=1,format=yuv420p",
-                    str(v)], check=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "gray", "-s", "270x480", "-r", "15", "-i", "-",
+                    "-pix_fmt", "yuv420p", "-crf", "12", str(v)], input=np.stack(frames).tobytes(), check=True)
     r = cv_qa.report(v, [("cam", 0, 3), ("obj", 3, 3)])
     assert r["scenes"]["obj"]["local_motion_pct"] > r["scenes"]["cam"]["local_motion_pct"]
+    assert r["scenes"]["cam"]["camera_px_s"] > r["scenes"]["obj"]["camera_px_s"]
 
 
 def test_av3_render_failure_falls_back_to_v2(monkeypatch, tmp_path):
@@ -125,3 +136,16 @@ def test_av3_render_failure_falls_back_to_v2(monkeypatch, tmp_path):
     v2 = seen[-1]
     assert "av3" not in v2 and "atmos" not in v2 and "hide_items" not in v2
     assert [a["type"] for a in v2["actions"]] == ["map_pin"] and [e["sound"] for e in v2["sfx"]] == ["pin"]
+
+
+def test_av3_reframes_moved_grate_and_avoids_double_darkness():
+    sb, durs, words = _alcatraz()
+    out, _ = ad.direct(sb, durs, words, "mystery", av3_on=True)
+    s04 = next(s for s in out["scenes"] if s["scene_id"] == "s04")["animation"]
+    g = next(a for a in s04["actions"] if a["type"] == "grate_open")
+    assert g["layer"] == "bg" and s04["pattern"] == "reveal"
+    # la cámara termina encuadrando la rejilla real (no el suelo donde la ponía v2)
+    fy = (g["y"] - 0.55) * 1920 * 0.45
+    assert abs(s04["camera"][-1]["y"] - fy) < 1.0
+    # linterna + bombilla oscilante dejaban el plano casi negro (puerta visual F01)
+    assert not any(e["type"] == "swing_light" for e in s04["atmos"])

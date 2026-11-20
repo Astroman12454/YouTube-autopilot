@@ -102,7 +102,10 @@ def enhance(scene: dict, anim: dict, dur: float, mood: str, idx: int) -> dict:
         atmos.append({"type": "near_mist", "strength": 0.6 if spec.get("weather") == "fog" else 0.35})
     if spec.get("weather") == "rain":
         atmos.append({"type": "rain_depth", "strength": 0.8})
-    if not exterior and place == "prison" and light.get("type") in ("overhead", "lamp") and mood in ("dread", "mystery", "noir", "psycho"):
+    light_acts = {"flashlight_sweep", "light_on", "light_off", "evidence_highlight"}
+    has_light_act = any(x["type"] in light_acts for x in a["actions"])
+    # la bombilla oscilante oscurece los bordes: no se suma a otra acción que ya oscurece (si no, plano casi negro)
+    if not exterior and place == "prison" and not has_light_act and light.get("type") in ("overhead", "lamp") and mood in ("dread", "mystery", "noir", "psycho"):
         atmos.append({"type": "swing_light", "x": round(light.get("x", 0.5), 3), "y": 0.17, "sweep": 9, "speed": 1.6,
                       "color": light.get("color") or "#f3dca8", "strength": 0.55})
         atmos.append({"type": "dust_motes", "strength": 0.8})
@@ -174,6 +177,14 @@ def enhance(scene: dict, anim: dict, dur: float, mood: str, idx: int) -> dict:
         sfx.append({"sound": "foghorn", "at": 0.3, "gain_db": -19, "av3": True})
 
     a["actions"] = out_actions[:3]
+    # la cámara «reveal» se planificó hacia la posición v2 de la acción; si AV3 la ha recolocado, se reencuadra
+    if a.get("pattern") == "reveal":
+        from .animation_director import _camera
+        focus = next((x for x in a["actions"] if x["type"] in ("grate_open", "grate_stuck") and x.get("layer") == "bg"), None)
+        if focus and focus.get("x") is not None and focus.get("y") is not None:
+            a["camera"] = [{**k, "t": round(min(max(float(k["t"]), 0), dur), 2)} for k in
+                           _camera("reveal", dur, (focus["x"], focus["y"]), focus["at"], bool(scene.get("_hook")))]
+            a["camera"] = [{**k, "x": round(k.get("x", 0), 1), "y": round(k.get("y", 0), 1)} for k in a["camera"]]
     a["atmos"] = sanitize_atmos(atmos)
     a["hide_items"] = sorted(hide)
     # la niebla SVG v2 queda por debajo de la volumétrica: se retira para no duplicar; el resto del ambiente v2 se mantiene
