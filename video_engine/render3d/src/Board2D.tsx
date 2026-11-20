@@ -127,7 +127,7 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
     const route = (props.route && props.route.length > 1 ? props.route : pts.map((_, i) => i)).filter((i) => i < pts.length);
     const MX = (x: number) => 110 + x * 860;
     const MY = (y: number) => 420 + y * 1000;
-    const prog = interpolate(frame, [durationInFrames * 0.12, durationInFrames * 0.8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    const prog = interpolate(frame, [0, durationInFrames * 0.6], [0.15, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
     const segs = route.slice(1).map((b, k) => [route[k], b]);
     const lens = segs.map(([a, b]) => Math.hypot(MX(pts[b].x) - MX(pts[a].x), MY(pts[b].y) - MY(pts[a].y)));
     const totalLen = lens.reduce((x, y) => x + y, 0) || 1;
@@ -150,7 +150,7 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
             return <line key={k} x1={x1} y1={y1} x2={x1 + (x2 - x1) * take} y2={y1 + (y2 - y1) * take} stroke="#b3261e" strokeWidth={10} strokeDasharray="26 16" strokeLinecap="round" />;
           })}
           {pts.map((pt, i) => {
-            const a = spring({ frame: frame - 6 - i * 10, fps, config: { damping: 12 } });
+            const a = Math.max(0.6, spring({ frame: frame - i * 4, fps, config: { damping: 12 } }));
             return (
               <g key={i} transform={`translate(${MX(pt.x)} ${MY(pt.y)}) scale(${a})`}>
                 <path d="M 0 0 C -30 -40 -36 -70 0 -90 C 36 -70 30 -40 0 0 Z" fill="#b3261e" stroke="#1d1a17" strokeWidth={5} />
@@ -196,8 +196,8 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
 
   if (props.shot_type === "document") {
     const lines = props.lines ?? [];
-    const chars = Math.floor(interpolate(frame, [0, Math.max(1, Math.min(durationInFrames * 0.2, 14))], [Math.min(12, lines.join("").length), lines.join("").length],
-      { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+    // texto completo desde el primer fotograma (la revisión por muestras leía "Agent Herman E. H" como texto cortado)
+    const chars = lines.join("").length;
     // monoespaciada: 0,6 em por carácter; la línea más larga debe caber entera en 660 px (sin saltos raros)
     const lineSize = Math.max(32, Math.min(48, ...lines.map((ln) => Math.floor(660 / (Math.max(ln.length, 1) * 0.61)))));
     let left = chars;
