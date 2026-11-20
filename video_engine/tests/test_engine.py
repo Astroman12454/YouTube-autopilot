@@ -477,7 +477,7 @@ def test_visual_lint_blocks_audit_defects():
     sb["scenes"][2]["board"]["items"][0]["text"] = "The intruders tied up securi"
     sb["scenes"].insert(0, {"scene_id": "s0", "shot_type": "title_card", "board": {"text": "CASE FILE 01"}})
     sb["scenes"].append({"scene_id": "s9", "shot_type": "timeline", "board": {"title": "x"}})
-    sb["style"]["render_style"] = "ai_illustrated"
+    sb["style"]["render_style"] = "watercolor_9000"   # estilo sin renderizador: sigue bloqueando (ai_illustrated ya no)
     codes = {f["code"] for f in blocking(lint_storyboard(sb))}
     assert {"V01", "V04", "V08", "V09", "V11"} <= codes
 

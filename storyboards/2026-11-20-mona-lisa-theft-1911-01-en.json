@@ -152,11 +152,10 @@
     {
       "cast_id": "peruggia",
       "person_id": "p_peruggia",
-      "representation": "figure_with_traits",
-      "visual_description": "Stylized 2D adult Italian museum worker wearing period-appropriate work clothes; expressive posture and illustrated facial features, dramatized likeness rather than archival portrait",
+      "representation": "generic_figure",
+      "visual_description": "Stylized 2D adult museum worker of 1911 in a period white work smock; expressive illustrated face and gestures. Generic dramatization, not a likeness: no source documents his physical traits.",
       "traits": {
         "presentation": "masculine",
-        "hair_style": "dark_brown",
         "build": "average"
       }
     }

@@ -21,7 +21,7 @@ run_block() {     # nombre, comando, rutas...
     echo "[$name] sin cambios desde la última pasada verde ($fp): omitido"; return 0
   fi
   echo "[$name] ejecutando…"
-  if bash -c "$cmd"; then echo "$fp" > "$CACHE/$name"; echo "[$name] OK"; else rm -f "$CACHE/$name"; echo "[$name] FALLÓ"; return 1; fi
+  if bash -o pipefail -c "$cmd"; then echo "$fp" > "$CACHE/$name"; echo "[$name] OK"; else rm -f "$CACHE/$name"; echo "[$name] FALLÓ"; return 1; fi
 }
 
 PY="video_engine storyboards library"
