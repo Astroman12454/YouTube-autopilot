@@ -1,0 +1,6 @@
+ORYNAX EXPERIMENTAL GARDNER MUSEUM HEIST PILOT
+Episode: 2026-11-20-gardner-museum-heist-1990-01-en
+Video engine: AV3 / illustrated_2d
+Publishing: FORBIDDEN
+Rationale: 3-second identity twist hook; environmental scenes, simple walk loops and a supported painting_lift action; one factual numbers board; no complex grappling or lip sync.
+Date: 2026-11-20
