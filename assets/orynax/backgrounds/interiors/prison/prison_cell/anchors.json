@@ -1,0 +1,17 @@
+{
+ "floor": 0.724,
+ "wall_slots": [
+  {
+   "type": "vent",
+   "x": 0.3,
+   "y": 0.6
+  }
+ ],
+ "surfaces": [
+  {
+   "type": "shelf",
+   "x": 0.75,
+   "y": 0.52
+  }
+ ]
+}

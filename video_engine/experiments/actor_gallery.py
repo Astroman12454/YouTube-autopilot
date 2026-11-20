@@ -64,7 +64,7 @@ def main(out: Path, specs: list[str]):
     inputs = sum([["-i", str(p)] for p in pngs], [])
     n = len(pngs)
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *inputs, "-filter_complex",
-                    "".join(f"[{i}]scale=360:640[v{i}];" for i in range(n)) + "".join(f"[v{i}]" for i in range(n)) + f"hstack={n}",
+                    ("[0]scale=360:640" if n == 1 else "".join(f"[{i}]scale=360:640[v{i}];" for i in range(n)) + "".join(f"[v{i}]" for i in range(n)) + f"hstack={n}"),
                     str(out / "gallery.png")], check=True)
 
 

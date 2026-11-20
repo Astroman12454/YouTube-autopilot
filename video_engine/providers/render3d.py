@@ -139,6 +139,10 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
         "hook_text": scene.get("_hook_text"),
         "animation": scene.get("animation"),
     }
+    if str(props["setting"]).startswith("lib:"):
+        from ..asset_library import background_info
+        info = background_info(props["setting"][4:])
+        props["lib_dir"] = info["dir"] if info else None
     comp = "Scene2D" if (motion_2d or job.extra.get("render_style") in ("illustrated_2d", "ai_illustrated", "painted_2d", "noir_2d", "graphic_novel_2d", "stylized_retro_2d", "pixelart_2d")) else "Scene3D"
     return comp, props
 

@@ -57,6 +57,39 @@ def is_female(cast: dict) -> bool:
                           str(cast.get("visual_description", "")).lower()))
 
 
+PRESET_ROLE = {"police": "police_officer", "prisoner": "prisoner", "judge": "judge", "worker": "worker", "executive": "banker",
+               "reporter": "journalist", "civilian": "civilian"}
+
+
+def _preset(sb: dict, cast: dict, role: str, year: int, fem: bool) -> dict | None:
+    from .asset_library import _fits, character_presets
+    text = (str(cast.get("visual_description", "")) + " " + str(cast.get("cast_id", ""))).lower()
+    person_role = next((p.get("role") for p in sb.get("persons", []) if p.get("person_id") == cast.get("person_id")), "")
+    pr = PRESET_ROLE.get(role)
+    if role == "detective":
+        pr = "federal_agent" if re.search(r"\b(fbi|federal|agent|g-man)\b", text) else "detective"
+    elif role == "executive" and re.search(r"\b(lawyer|attorney)\b", text):
+        pr = "lawyer"
+    elif role == "civilian":
+        if re.search(r"\b(elderly|old|aged|grandmother|grandfather)\b", text):
+            pr = "elderly"
+        elif re.search(r"\b(young|teen|student)\b", text):
+            pr = "young_adult"
+        elif person_role in ("victim",):
+            pr = "victim"
+        elif person_role in ("witness",):
+            pr = "witness"
+        elif re.search(r"\b(thief|burglar|robber)\b", text):
+            pr = "thief"
+    if not pr:
+        return None
+    cands = [c for c in character_presets(pr) if any(_fits(p, year) for p in c.get("period_fit", ["1900-"]))
+             and (c["presentation"] == "feminine") == fem]
+    if not cands:
+        return None
+    return cands[_h(str(cast.get("cast_id", "x")), len(cands))]
+
+
 def look_for(sb: dict, cast: dict) -> dict:
     cid = str(cast.get("cast_id", "x"))
     year = year_of(sb)
@@ -129,6 +162,20 @@ def look_for(sb: dict, cast: dict) -> dict:
             look.update(top=["#8a6a3e", "#6a4a32", "#4a5a3a", "#7a3a2a"][k % 4], topShade="#3a2a1c", legs="#3a3a4a", shirt="#e9dfc6")
         else:
             look.update(top=["#3a4a6a", "#5a5a5a", "#6a3a3a", "#2f4a3f"][k % 4], topShade="#2a2a2a", legs="#2a3040")
+    # Biblioteca ORYNAX: el preset del papel y época aporta el vestuario (más variado y revisado). En personajes
+    # genéricos también aporta piel/pelo variados; en personas reales del caso solo se toma la ropa (no se asigna un
+    # aspecto al azar a alguien real: cuentan los rasgos documentados o el aspecto neutro de arriba).
+    preset = _preset(sb, cast, role, year, fem)
+    if preset:
+        keep = {"skin", "hair", "hairStyle", "mustache", "beard", "goatee", "stubble", "build"}
+        real = bool(cast.get("person_id"))
+        for k2, v in preset["look"].items():
+            if k2 in keep and (real or tr.get({"skin": "skin", "hair": "hair_color", "hairStyle": "hair_style"}.get(k2, "_"))):
+                continue
+            if k2 == "skirt" and not fem:
+                continue
+            look[k2] = v
+        look["_preset"] = preset["asset_id"]
     if tr.get("hat") == "fedora":
         look["hat"] = "fedora"
     for key in ("top", "topShade", "legs"):

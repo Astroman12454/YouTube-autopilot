@@ -6,6 +6,7 @@ Responde a Luis en español. Proyecto: Shorts verticales de true crime generados
 - `video_engine/` motor: `generator.py` (orquestador), `animation_director.py` (escenas vivas), `sound_design.py`,
   `motion_qa.py`, `visual_gate.py`, `config.yaml`. Render Remotion en `video_engine/render3d/src/` (`Scene2D.tsx`,
   `Composer.tsx`, `Living.tsx`, `Board2D.tsx`). Docs: `video_engine/LIVING_SCENES.md`, `TOOLING.md`, `AV3.md`, `ACTOR2D.md` (personajes, acciones, vestuario).
+- `assets/orynax/` biblioteca visual (props, fondos por capas, personajes base, UI) generada por `tools/asset_factory/`; ver `assets/orynax/README.md`. No editar SVG a mano.
 - `publisher/` publicación (YouTube, Buffer, Cloudinary, aprobaciones). `storyboards/*.json`, `library/<caso>/`.
 - `.github/workflows/video-engine.yml` producción diaria (cron) y pilotos (`experimental: true`).
 - Salidas de render: rama `renders` (`renders_out/` = producción, `experiments/` = pilotos). No está en `main`.

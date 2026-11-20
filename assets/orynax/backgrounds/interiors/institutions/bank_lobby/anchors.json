@@ -1,0 +1,16 @@
+{
+ "floor": 0.724,
+ "surfaces": [
+  {
+   "type": "counter",
+   "x": 0.5,
+   "y": 0.6
+  }
+ ],
+ "containers": [
+  {
+   "type": "safe",
+   "x": 0.85
+  }
+ ]
+}

@@ -1,0 +1,618 @@
+[
+ {
+  "asset_id": "panel_missing",
+  "category": "ui",
+  "subcategory": "panels",
+  "title": "MISSING poster template (photo slot + text area)",
+  "w": 600,
+  "h": 820,
+  "usable_for": [
+   "disappearance",
+   "missing_person"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "ui/panels/panel_missing.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "board",
+   "overlay",
+   "insert"
+  ],
+  "notes": "",
+  "description": "MISSING poster template (photo slot + text area)",
+  "period_fit": [
+   "any"
+  ]
+ },
+ {
+  "asset_id": "panel_evidence",
+  "category": "ui",
+  "subcategory": "panels",
+  "title": "EVIDENCE card template",
+  "w": 640,
+  "h": 480,
+  "usable_for": [
+   "evidence",
+   "forensic",
+   "court"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "ui/panels/panel_evidence.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "board",
+   "overlay",
+   "insert"
+  ],
+  "notes": "",
+  "description": "EVIDENCE card template",
+  "period_fit": [
+   "any"
+  ]
+ },
+ {
+  "asset_id": "panel_court",
+  "category": "ui",
+  "subcategory": "panels",
+  "title": "COURT / verdict card template",
+  "w": 640,
+  "h": 480,
+  "usable_for": [
+   "trial",
+   "verdict"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "ui/panels/panel_court.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "board",
+   "overlay",
+   "insert"
+  ],
+  "notes": "",
+  "description": "COURT / verdict card template",
+  "period_fit": [
+   "any"
+  ]
+ },
+ {
+  "asset_id": "panel_classified",
+  "category": "ui",
+  "subcategory": "panels",
+  "title": "CLASSIFIED stamp sheet template",
+  "w": 600,
+  "h": 800,
+  "usable_for": [
+   "spy",
+   "government",
+   "leak"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "ui/panels/panel_classified.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "board",
+   "overlay",
+   "insert"
+  ],
+  "notes": "",
+  "description": "CLASSIFIED stamp sheet template",
+  "period_fit": [
+   "any"
+  ]
+ },
+ {
+  "asset_id": "panel_wanted",
+  "category": "ui",
+  "subcategory": "panels",
+  "title": "WANTED poster template",
+  "w": 600,
+  "h": 820,
+  "usable_for": [
+   "fugitive",
+   "manhunt",
+   "western"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "ui/panels/panel_wanted.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "board",
+   "overlay",
+   "insert"
+  ],
+  "notes": "",
+  "description": "WANTED poster template",
+  "period_fit": [
+   "any"
+  ]
+ },
+ {
+  "asset_id": "panel_case_file",
+  "category": "ui",
+  "subcategory": "panels",
+  "title": "Case file header template",
+  "w": 700,
+  "h": 400,
+  "usable_for": [
+   "investigation",
+   "cold_case"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "ui/panels/panel_case_file.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "board",
+   "overlay",
+   "insert"
+  ],
+  "notes": "",
+  "description": "Case file header template",
+  "period_fit": [
+   "any"
+  ]
+ },
+ {
+  "asset_id": "stamp_round",
+  "category": "ui",
+  "subcategory": "markers",
+  "title": "Round official stamp (no text)",
+  "w": 260,
+  "h": 260,
+  "usable_for": [
+   "documents",
+   "court"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "ui/markers/stamp_round.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "board",
+   "overlay",
+   "insert"
+  ],
+  "notes": "",
+  "description": "Round official stamp (no text)",
+  "period_fit": [
+   "any"
+  ]
+ },
+ {
+  "asset_id": "evidence_highlight_ring",
+  "category": "ui",
+  "subcategory": "markers",
+  "title": "Highlight ring",
+  "w": 300,
+  "h": 300,
+  "usable_for": [
+   "evidence",
+   "focus"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "ui/markers/evidence_highlight_ring.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "board",
+   "overlay",
+   "insert"
+  ],
+  "notes": "",
+  "description": "Highlight ring",
+  "period_fit": [
+   "any"
+  ]
+ },
+ {
+  "asset_id": "arrow_curved",
+  "category": "ui",
+  "subcategory": "markers",
+  "title": "Hand-drawn curved arrow",
+  "w": 400,
+  "h": 220,
+  "usable_for": [
+   "connection",
+   "route",
+   "focus"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "ui/markers/arrow_curved.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "board",
+   "overlay",
+   "insert"
+  ],
+  "notes": "",
+  "description": "Hand-drawn curved arrow",
+  "period_fit": [
+   "any"
+  ]
+ },
+ {
+  "asset_id": "underline_marker",
+  "category": "ui",
+  "subcategory": "markers",
+  "title": "Marker underline",
+  "w": 500,
+  "h": 60,
+  "usable_for": [
+   "documents",
+   "focus"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "ui/markers/underline_marker.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "board",
+   "overlay",
+   "insert"
+  ],
+  "notes": "",
+  "description": "Marker underline",
+  "period_fit": [
+   "any"
+  ]
+ },
+ {
+  "asset_id": "connection_string",
+  "category": "ui",
+  "subcategory": "markers",
+  "title": "Red string with two pins",
+  "w": 500,
+  "h": 300,
+  "usable_for": [
+   "investigation",
+   "board"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "ui/markers/connection_string.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "board",
+   "overlay",
+   "insert"
+  ],
+  "notes": "",
+  "description": "Red string with two pins",
+  "period_fit": [
+   "any"
+  ]
+ },
+ {
+  "asset_id": "timeline_strip",
+  "category": "ui",
+  "subcategory": "timelines",
+  "title": "Timeline strip with 5 nodes (dates written by the engine)",
+  "w": 900,
+  "h": 200,
+  "usable_for": [
+   "timeline",
+   "chronology"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "ui/timelines/timeline_strip.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "board",
+   "overlay",
+   "insert"
+  ],
+  "notes": "",
+  "description": "Timeline strip with 5 nodes (dates written by the engine)",
+  "period_fit": [
+   "any"
+  ]
+ },
+ {
+  "asset_id": "map_city_grid",
+  "category": "ui",
+  "subcategory": "maps",
+  "title": "Generic city street map (no real geography)",
+  "w": 900,
+  "h": 1200,
+  "usable_for": [
+   "route",
+   "chase",
+   "location"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "ui/maps/map_city_grid.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "board",
+   "overlay",
+   "insert"
+  ],
+  "notes": "",
+  "description": "Generic city street map (no real geography)",
+  "period_fit": [
+   "any"
+  ]
+ },
+ {
+  "asset_id": "map_route_template",
+  "category": "ui",
+  "subcategory": "maps",
+  "title": "Route with start and end pins (draw-on path)",
+  "w": 900,
+  "h": 1200,
+  "usable_for": [
+   "route",
+   "escape",
+   "travel"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "ui/maps/map_route_template.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "board",
+   "overlay",
+   "insert"
+  ],
+  "notes": "",
+  "description": "Route with start and end pins (draw-on path)",
+  "period_fit": [
+   "any"
+  ]
+ },
+ {
+  "asset_id": "map_region_coast",
+  "category": "ui",
+  "subcategory": "maps",
+  "title": "Generic coastline region map",
+  "w": 900,
+  "h": 1200,
+  "usable_for": [
+   "smuggling",
+   "escape",
+   "harbor"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "ui/maps/map_region_coast.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "board",
+   "overlay",
+   "insert"
+  ],
+  "notes": "",
+  "description": "Generic coastline region map",
+  "period_fit": [
+   "any"
+  ]
+ },
+ {
+  "asset_id": "fx_police_lights",
+  "category": "ui",
+  "subcategory": "fx",
+  "title": "Red/blue police light wash overlay",
+  "w": 1080,
+  "h": 1920,
+  "usable_for": [
+   "police",
+   "crime_scene",
+   "arrest"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "ui/fx/fx_police_lights.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "board",
+   "overlay",
+   "insert"
+  ],
+  "notes": "",
+  "description": "Red/blue police light wash overlay",
+  "period_fit": [
+   "any"
+  ]
+ },
+ {
+  "asset_id": "fx_window_light",
+  "category": "ui",
+  "subcategory": "fx",
+  "title": "Window light shafts overlay",
+  "w": 1080,
+  "h": 1920,
+  "usable_for": [
+   "interior",
+   "noir"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "ui/fx/fx_window_light.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "board",
+   "overlay",
+   "insert"
+  ],
+  "notes": "",
+  "description": "Window light shafts overlay",
+  "period_fit": [
+   "any"
+  ]
+ },
+ {
+  "asset_id": "fx_archive_dust",
+  "category": "ui",
+  "subcategory": "fx",
+  "title": "Archive dust particles overlay",
+  "w": 1080,
+  "h": 1920,
+  "usable_for": [
+   "archive",
+   "cold_case"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "ui/fx/fx_archive_dust.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "board",
+   "overlay",
+   "insert"
+  ],
+  "notes": "",
+  "description": "Archive dust particles overlay",
+  "period_fit": [
+   "any"
+  ]
+ },
+ {
+  "asset_id": "fx_vignette_red",
+  "category": "ui",
+  "subcategory": "fx",
+  "title": "Red alarm vignette",
+  "w": 1080,
+  "h": 1920,
+  "usable_for": [
+   "alarm",
+   "danger"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "ui/fx/fx_vignette_red.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "board",
+   "overlay",
+   "insert"
+  ],
+  "notes": "",
+  "description": "Red alarm vignette",
+  "period_fit": [
+   "any"
+  ]
+ }
+]

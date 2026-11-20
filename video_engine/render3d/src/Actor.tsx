@@ -16,8 +16,9 @@ export type Look = {
   skin: string; hair: string; top: string; topShade: string; legs: string; shoes: string;
   cap?: string | null; mustache?: boolean;
   hat?: "none" | "cap" | "fedora" | "police" | "bowler" | "cloche"; hatColor?: string;
-  hairStyle?: "short" | "long" | "bun" | "bald" | "receding" | "bob";
-  beard?: boolean; glasses?: boolean; tie?: string | null; shirt?: string; skirt?: boolean;
+  hairStyle?: "short" | "long" | "bun" | "bald" | "receding" | "bob" | "curly" | "wavy" | "buzz" | "afro";
+  beard?: boolean; goatee?: boolean; stubble?: boolean; glasses?: boolean; tie?: string | null; shirt?: string; skirt?: boolean;
+  coat?: boolean; scarf?: string | null; gloves?: string | null;
   badge?: boolean; stripes?: string | null; build?: number;
   silhouette?: boolean; rim?: string;
 };
@@ -119,8 +120,14 @@ const Head: React.FC<{ look: Look; expr: Expr; gaze: [number, number]; blink: nu
       {/* pelo según estilo (corto, largo, moño, media melena, calvo, entradas) */}
       {(look.hairStyle === "long" || look.hairStyle === "bob") ? <path d={`M -42 -20 Q -52 ${look.hairStyle === "long" ? 70 : 34} -20 ${look.hairStyle === "long" ? 78 : 40} L -4 ${look.hairStyle === "long" ? 60 : 30} Q -30 10 -26 -14 Z`} fill={look.hair} stroke={INK} strokeWidth={3.5} /> : null}
       {look.hairStyle === "bun" ? <circle cx={-36} cy={-40} r={20} fill={look.hair} stroke={INK} strokeWidth={3.5} /> : null}
+      {look.hairStyle === "afro" ? <circle cx={0} cy={-46} r={50} fill={look.hair} stroke={INK} strokeWidth={3.5} /> : null}
+      {look.hairStyle === "wavy" ? <path d="M -42 -16 Q -54 20 -34 34 Q -26 20 -30 0 Q -26 26 -14 30 Q -18 6 -24 -10 Z" fill={look.hair} stroke={INK} strokeWidth={3} /> : null}
       {look.hairStyle === "bald"
         ? <path d="M -40 -8 Q -42 -20 -34 -26 Q -26 -10 -28 -2 Z" fill={look.hair} stroke={INK} strokeWidth={3} />
+        : look.hairStyle === "curly" || look.hairStyle === "afro"
+          ? <path d="M -40 -6 Q -50 -20 -42 -34 Q -50 -52 -32 -60 Q -26 -76 -6 -70 Q 8 -82 24 -70 Q 44 -74 46 -54 Q 58 -42 48 -30 Q 40 -40 26 -42 Q 10 -38 -6 -44 Q -18 -32 -26 -14 Q -32 -2 -40 -6 Z" fill={look.hair} stroke={INK} strokeWidth={3.5} />
+        : look.hairStyle === "buzz"
+          ? <path d="M -38 -10 Q -42 -58 4 -62 Q 46 -60 46 -30 Q 30 -44 4 -46 Q -20 -44 -28 -14 Z" fill={look.hair} stroke={INK} strokeWidth={2} opacity={0.75} />
         : look.hairStyle === "receding"
           ? <path d="M -40 -8 Q -46 -50 -8 -60 Q 10 -50 -14 -40 Q -22 -26 -28 -12 Q -34 -2 -40 -8 Z" fill={look.hair} stroke={INK} strokeWidth={3.5} />
           : <path d="M -40 -8 Q -46 -62 4 -68 Q 50 -66 50 -26 Q 40 -44 14 -44 Q 0 -40 -16 -46 Q -22 -30 -28 -12 Q -34 -2 -40 -8 Z" fill={look.hair} stroke={INK} strokeWidth={3.5} />}
@@ -145,6 +152,8 @@ const Head: React.FC<{ look: Look; expr: Expr; gaze: [number, number]; blink: nu
       <path d="M 40 -8 Q 54 10 44 16 Q 40 18 36 15" fill="none" stroke={INK} strokeWidth={3} strokeLinecap="round" />
       <ellipse cx={20} cy={12} rx={8} ry={5} fill="rgba(200,90,70,.18)" />
       {look.beard ? <path d="M -20 20 Q -14 52 14 54 Q 40 52 48 26 Q 36 40 30 36 Q 16 44 6 34 Q -6 34 -20 20 Z" fill={look.hair} stroke={INK} strokeWidth={2.5} /> : null}
+      {look.stubble ? <path d="M -16 18 Q -8 46 14 48 Q 38 46 46 26 Q 30 36 14 36 Q -2 34 -16 18 Z" fill={look.hair} opacity={0.28} /> : null}
+      {look.goatee ? <path d="M 24 34 Q 34 52 44 34 Q 34 40 24 34 Z" fill={look.hair} stroke={INK} strokeWidth={2} /> : null}
       {look.mustache || look.beard ? <path d="M 22 22 Q 34 16 48 22 Q 42 27 34 24 Q 28 28 22 22 Z" fill={look.hair} stroke={INK} strokeWidth={2} /> : null}
       {look.glasses ? <g fill="none" stroke={INK} strokeWidth={2.6}><circle cx={17} cy={-12} r={11} /><circle cx={39} cy={-13} r={8.5} /><path d="M 28 -13 L 30.5 -13 M 6 -14 L -10 -10" /></g> : null}
       {open > 0.05
@@ -210,12 +219,12 @@ export const Actor: React.FC<ActorProps> = ({ pose, look, expr = "neutral", gaze
         <Part d={capsule(a.el, a.hd, 17, 14)} fill={look.top} />
         <Shade d={capsule(a.el, a.hd, 6, 5)} fill={look.topShade} opacity={0.6} />
         <Part d={`M ${hx - 13} ${hy - 9} Q ${hx + 4} ${hy - 18} ${hx + 16} ${hy - 4} Q ${hx + 18} ${hy + 10} ${hx + 2} ${hy + 14} Q ${hx - 14} ${hy + 12} ${hx - 13} ${hy - 9} Z`}
-          fill={look.skin} ink={5} />
+          fill={look.gloves ?? look.skin} ink={5} />
         {(() => {   // pulgar orientado según el antebrazo (antes apuntaba siempre arriba y parecía un «OK»)
           const ux = Math.cos(dir), uy = Math.sin(dir), px_ = -uy, py_ = ux;
           const bx = hx - ux * 4 + px_ * 8, by = hy - uy * 4 + py_ * 8;
           const d = `M ${bx} ${by} Q ${bx + px_ * 8 + ux * 4} ${by + py_ * 8 + uy * 4} ${bx + ux * 12 + px_ * 6} ${by + uy * 12 + py_ * 6}`;
-          return <g><path d={d} fill="none" stroke={INK} strokeWidth={9} strokeLinecap="round" /><path d={d} fill="none" stroke={look.skin} strokeWidth={5} strokeLinecap="round" /></g>;
+          return <g><path d={d} fill="none" stroke={INK} strokeWidth={9} strokeLinecap="round" /><path d={d} fill="none" stroke={look.gloves ?? look.skin} strokeWidth={5} strokeLinecap="round" /></g>;
         })()}
         {far ? <Shade d={[...capsule(a.s, a.el, 21, 17), ...capsule(a.el, a.hd, 17, 14)]} fill="#000" opacity={0.3} /> : null}
       </g>
@@ -226,8 +235,8 @@ export const Actor: React.FC<ActorProps> = ({ pose, look, expr = "neutral", gaze
   const P = k.pelvis, C = k.chest;
   const bw = look.build ?? 1;
   const top = P[1] - L.torso;
-  const hem = look.skirt ? 175 : 46;            // vestido/falda hasta la rodilla; chaqueta hasta la cadera
-  const flare = look.skirt ? 30 : 0;
+  const hem = look.skirt ? 175 : look.coat ? 150 : 46;   // vestido/falda o abrigo hasta la rodilla; chaqueta hasta la cadera
+  const flare = look.skirt ? 30 : look.coat ? 18 : 0;
   const torsoPath = `M ${P[0] - 40 - flare} ${P[1] + hem} L ${P[0] - 50} ${top + 34 + breathe * 0.3}
                  Q ${P[0] - 44} ${top - 4} ${P[0] - 10} ${top - 10} L ${P[0] + 16} ${top - 10}
                  Q ${P[0] + 50} ${top} ${P[0] + 52} ${top + 40} L ${P[0] + 46 + flare} ${P[1] + hem} Q ${P[0]} ${P[1] + hem + 10} ${P[0] - 40 - flare} ${P[1] + hem} Z`;
@@ -249,7 +258,8 @@ export const Actor: React.FC<ActorProps> = ({ pose, look, expr = "neutral", gaze
       {look.badge ? <path d={`M ${P[0] - 26} ${top + 46} l 8 -12 l 8 12 l -2 12 l -12 0 Z`} fill="#d8b44a" stroke={INK} strokeWidth={2} /> : null}
     </g>
   );
-  const neck = <Part d={capsule(k.chest, k.neck, 13, 12)} fill={look.skin} ink={5} />;
+  const neck = <g><Part d={capsule(k.chest, k.neck, 13, 12)} fill={look.skin} ink={5} />
+    {look.scarf ? <Part d={capsule([k.chest[0] - 4, k.chest[1] - 2], [k.chest[0] + 14, k.chest[1] - 6], 16, 16)} fill={look.scarf} ink={4} /> : null}</g>;
   const head = (
     <g transform={`translate(${k.headC[0]} ${k.headC[1] + breathe * 0.4}) rotate(${(pose.head ?? 0) + pose.lean * 0.25})`}>
       <Head look={look} expr={expr} gaze={face === 1 ? gaze : [-gaze[0], gaze[1]]} blink={blinkAt(t, seed)} talk={talk} />

@@ -10,7 +10,7 @@
  * look (nombre de LOOKS u objeto Look), expr, seed. Los tiempos de los sonidos usan las mismas fórmulas en Python.
  */
 import React from "react";
-import { Easing } from "remotion";
+import { Easing, staticFile } from "remotion";
 import { Actor, Expr, LOOKS, Look, Pose, kneelPose, sitPose, standPose, walkPose } from "./Actor";
 import { Portrait } from "./Sets2D";
 import type { Action } from "./Living";
@@ -26,6 +26,7 @@ export type AA = Action & {
   look?: string | Look; expr?: Expr; carry?: boolean; amp?: number; scroll?: boolean; glance?: number; seed?: number;
   face?: 1 | -1; kind?: string; src?: "wall" | "surface"; ox?: number; oy?: number; container?: string; cx?: number; cy?: number;
   portrait?: string; era?: number; listener?: number; desk?: boolean;
+  asset_file?: string; asset_w?: number; asset_h?: number;     // objeto de la biblioteca (assets/orynax)
 };
 const lookOf = (a: AA): Look => (typeof a.look === "object" && a.look ? a.look : LOOKS[(a.look as string) ?? "worker_smock"] ?? LOOKS.worker_smock);
 const P = (a: AA) => ({ x: (a.x ?? 0.4) * W, y: (a.y ?? 0.8) * H, s: a.scale ?? 1, face: (a.face ?? 1) as 1 | -1, seed: a.seed ?? 3 });
@@ -38,7 +39,8 @@ const glanceAt = (t: number, seed: number): [number, number] => {
 };
 
 /* ------------------------------------------------------------------ objetos */
-export const Prop: React.FC<{ kind: string; portrait?: string }> = ({ kind, portrait }) => {
+export const Prop: React.FC<{ kind: string; portrait?: string; file?: string; w?: number; h?: number }> = ({ kind, portrait, file, w = 160, h = 120 }) => {
+  if (kind === "lib" && file) return <image href={staticFile(`orynax/${file}`)} x={-w / 2} y={-h / 2} width={w} height={h} />;
   if (kind === "painting") return portrait === "gioconda" ? <Portrait w={200} h={280} /> : (
     <g><rect x={-120} y={-90} width={240} height={180} fill="#8a6a2e" stroke={INK} strokeWidth={6} />
       <rect x={-104} y={-74} width={208} height={148} fill="#6f7d63" /><path d="M -104 30 Q -20 -10 104 20 L 104 74 L -104 74 Z" fill="#4a4230" />
@@ -54,9 +56,10 @@ export const Prop: React.FC<{ kind: string; portrait?: string }> = ({ kind, port
     <g><rect x={-90} y={-60} width={180} height={120} rx={10} fill="#4a2e1c" stroke={INK} strokeWidth={6} />
       <path d="M -28 -60 L -28 -82 L 28 -82 L 28 -60" fill="none" stroke={INK} strokeWidth={8} /><rect x={-14} y={-12} width={28} height={16} fill="#c9a24f" /></g>);
   if (kind === "bag") return <g><path d="M -80 60 Q -96 -40 0 -60 Q 96 -40 80 60 Z" fill="#7a6648" stroke={INK} strokeWidth={6} /><path d="M -30 -58 Q 0 -96 30 -58" fill="none" stroke={INK} strokeWidth={6} /></g>;
-  return (   // bulto/caja envuelta
-    <g><rect x={-60} y={-80} width={120} height={160} rx={10} fill="#e4ddcb" stroke={INK} strokeWidth={5} />
-      <path d="M -60 -8 Q 0 8 60 -12 M -18 -80 Q -6 0 -15 80" stroke="#bfb59f" strokeWidth={4} fill="none" /></g>);
+  return (   // bulto envuelto en tela: tono oscuro, pliegues y cordel para que se lea sobre cualquier ropa
+    <g><rect x={-60} y={-80} width={120} height={160} rx={12} fill="#9a8a6a" stroke={INK} strokeWidth={6} />
+      <path d="M -60 -8 Q 0 10 60 -14 M -18 -80 Q -4 0 -16 80 M 30 -80 Q 40 -20 28 40" stroke="#6e6048" strokeWidth={5} fill="none" />
+      <path d="M -62 20 L 62 14 M -4 -82 L 4 82" stroke="#3a2a1a" strokeWidth={6} fill="none" /></g>);
 };
 
 /* ------------------------------------------------------------------ en reposo, con vida */
@@ -91,7 +94,8 @@ function actorWalk(a: AA, t: number) {
     : { ...base, legs: base.legs.map(([th, kn]) => [th * amp, kn * (0.6 + 0.4 * amp)]) as Pose["legs"] };
   const g = a.glance != null ? Math.sin(Math.PI * seg(t, a.glance, a.glance + 1.1)) : 0;
   pose.head = (pose.head ?? 0) - 10 * g;
-  const held = a.carry ? <g transform="translate(46 -300) rotate(-8) scale(0.8)"><Prop kind={a.kind ?? "bundle"} portrait={a.portrait} /></g> : null;
+  const held = a.carry ? <g transform="translate(78 -300) rotate(-8) scale(0.8)"><Prop kind={a.kind ?? "bundle"} portrait={a.portrait} file={a.asset_file} w={a.asset_w} h={a.asset_h} /></g> : null;
+  if (a.carry && moving && !arrived) pose.arms = [pose.arms[0], { ik: [96, -250], bend: 1 }];   // la mano sujeta el bulto por debajo
   return <Actor pose={pose} look={lookOf(a)} expr={a.expr ?? "neutral"} gaze={[1 - 2.4 * g, 0.1]} t={t} seed={seed}
     x={x} y={(a.y ?? 0.8) * H} s={s} face={dir as 1 | -1} held={held} />;
 }
@@ -191,10 +195,10 @@ function actorTake(a: AA, t: number) {
     pose = { ...standPose(t, arms), lean: (wall ? 4 : 16) - 9 * effort + 6 * back, legs: back > 0 && back < 1 ? walkPose(1 - back * 0.8).legs : [[-8, -4], [10, -6]] };
   }
   const nervous = u > 0.8;
-  const objLocal = <g transform={`translate(${dir * (fx - ax) / s} ${(fy - ay) / s}) rotate(${dir * rot}) scale(${1 / s})`}><g transform={`scale(${dir} 1)`}><Prop kind={a.kind ?? "painting"} portrait={a.portrait} /></g></g>;
+  const objLocal = <g transform={`translate(${dir * (fx - ax) / s} ${(fy - ay) / s}) rotate(${dir * rot}) scale(${1 / s})`}><g transform={`scale(${dir} 1)`}><Prop kind={a.kind ?? "painting"} portrait={a.portrait} file={a.asset_file} w={a.asset_w} h={a.asset_h} /></g></g>;
   return (
     <g>
-      {u < 0.32 ? <g transform={`translate(${fx} ${fy})`}><Prop kind={a.kind ?? "painting"} portrait={a.portrait} /></g> : null}
+      {u < 0.32 ? <g transform={`translate(${fx} ${fy})`}><Prop kind={a.kind ?? "painting"} portrait={a.portrait} file={a.asset_file} w={a.asset_w} h={a.asset_h} /></g> : null}
       <Actor pose={pose} look={lookOf(a)} expr={u < 0.6 ? "focused" : nervous ? "nervous" : "focused"} gaze={u < 0.2 ? [1, -0.3] : nervous ? [-1, 0] : [0.6, wall ? -0.8 : 0.6]}
         t={t} seed={seed} x={ax} y={ay} s={s} face={dir} held={u >= 0.32 ? objLocal : null} />
     </g>
@@ -241,7 +245,7 @@ function actorStash(a: AA, t: number) {
   const pose = (isSafe ? standPose(t, [{ ik: L(handFar), bend: 1 }, { ik: L(handNear), bend: 1 }])
     : kneelPose([{ ik: L(handFar), bend: 1 }, { ik: L(handNear), bend: 1 }], 22 + 10 * carry));
   const glance = u > 0.88;
-  const obj = (sc: number, rot: number) => <g transform={`rotate(${rot}) scale(${sc})`}><Prop kind={a.kind ?? "bundle"} portrait={a.portrait} /></g>;
+  const obj = (sc: number, rot: number) => <g transform={`rotate(${rot}) scale(${sc})`}><Prop kind={a.kind ?? "bundle"} portrait={a.portrait} file={a.asset_file} w={a.asset_w} h={a.asset_h} /></g>;
   return (
     <g>
       {isSafe ? <rect x={tx - tw / 2 + 16} y={ty - th + 16} width={tw - 32} height={th - 32} fill="#14171a" /> : <rect x={tx - tw / 2 + 10} y={ty - th - 4} width={tw - 20} height={20} fill="#2a1b10" />}

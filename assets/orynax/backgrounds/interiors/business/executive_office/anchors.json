@@ -1,0 +1,16 @@
+{
+ "floor": 0.724,
+ "surfaces": [
+  {
+   "type": "desk",
+   "x": 0.55,
+   "y": 0.62
+  }
+ ],
+ "containers": [
+  {
+   "type": "safe",
+   "x": 0.12
+  }
+ ]
+}

@@ -11,7 +11,8 @@ FORCE=0; SLOW=0
 for a in "$@"; do case $a in --force) FORCE=1;; --slow) SLOW=1;; *) echo "opción desconocida: $a"; exit 2;; esac; done
 
 fingerprint() {   # huella del contenido de los archivos que afectan a un bloque
-  git ls-files -co --exclude-standard -- "$@" | grep -v '__pycache__' | sort | xargs -r sha1sum | sha1sum | cut -c1-16
+  git ls-files -co --exclude-standard -- "$@" | grep -v '__pycache__' | sort \
+    | while IFS= read -r f; do [ -f "$f" ] && [ ! -L "$f" ] && sha1sum "$f"; done | sha1sum | cut -c1-16
 }
 
 run_block() {     # nombre, comando, rutas...

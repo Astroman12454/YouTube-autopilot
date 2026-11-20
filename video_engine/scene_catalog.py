@@ -59,6 +59,10 @@ def nearest_setting(name: str) -> str:
     n = (name or "").lower()
     if n in SETTINGS:
         return n
+    if n.startswith("lib:"):                      # fondo por capas de la biblioteca ORYNAX (assets/orynax)
+        from .asset_library import background_info
+        if background_info(n[4:]):
+            return n
     for key, target in ALIASES:
         if key in n:
             return target

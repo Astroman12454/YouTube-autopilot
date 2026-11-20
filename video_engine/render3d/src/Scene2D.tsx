@@ -5,7 +5,7 @@
  * Misma interfaz de "staging" que Scene3D: el storyboard puede cambiar de 3D a 2D sin cambios de contenido.
  */
 import React from "react";
-import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { SceneProps, Figure, Traits } from "./Scene3D";
 import { ComposedBack, ComposedFront } from "./Composer";
 import { GradeOverlay, gradeFilter } from "./Grade";
@@ -961,6 +961,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
   const setScroll = walkA ? walkScroll(walkA, t) : 0;
   const setEmpty = acts.some((a) => a.type === "actor_take" && (a as { src?: string }).src === "wall" && (a as { kind?: string }).kind === "painting") ? 1 : 0;
   const premiumSet = ACTOR_SETS.includes(props.setting);
+  const libBg = String(props.setting).startsWith("lib:") ? props.lib_dir ?? null : null;
   const setEra = (props.animation as { set_era?: number } | undefined)?.set_era ?? 1950;
   const tf = (z: number) => `translate(${W / 2 + panX * z + shake} ${H * 0.55}) scale(${z * punch}) translate(${-fx} ${-(fy + (H * 0.55 - fy) * 0)})`;
 
@@ -983,6 +984,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
             <g transform={tf(zoomBg)}>
           {premiumSet && <SetBack setting={props.setting} t={t} scroll={setScroll} empty={setEmpty} era={setEra} />}
+          {libBg ? <image href={staticFile(`orynax/${libBg}/back.svg`)} x={0} y={0} width={W} height={H} /> : null}
           {props.setting === "shop_day" && <Shop t={t} />}
           {(props.setting === "interior_night" || props.setting === "investigation_office_1980") && <Office t={t} />}
           {props.setting === "street_night" && <Street t={t} police={props.lighting === "police_lights" || (props.props ?? []).includes("police_car")} />}
@@ -1033,6 +1035,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "generated" && props.spec && <ComposedFront spec={spec3!} t={t} />}
               {premiumSet && <SetFront setting={props.setting} t={t} scroll={setScroll} era={setEra} />}
               <WorldActions anim={anim} t={t} layer="fg" />
+              {libBg ? <image href={staticFile(`orynax/${libBg}/front.svg`)} x={0} y={0} width={W} height={H} /> : null}
             </g>
           </svg>
           <SwingShade atmos={atmos} t={t} />
@@ -1057,6 +1060,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
       <svg width={W} height={H} style={{ filter: gradeFilter(props.mood, frame) }}>
         <g transform={tf(zoomBg)}>
           {premiumSet && <SetBack setting={props.setting} t={t} scroll={setScroll} empty={setEmpty} era={setEra} />}
+          {libBg ? <image href={staticFile(`orynax/${libBg}/back.svg`)} x={0} y={0} width={W} height={H} /> : null}
           {props.setting === "shop_day" && <Shop t={t} />}
           {(props.setting === "interior_night" || props.setting === "investigation_office_1980") && <Office t={t} />}
           {props.setting === "street_night" && <Street t={t} police={props.lighting === "police_lights" || (props.props ?? []).includes("police_car")} />}
@@ -1099,6 +1103,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "generated" && props.spec && <ComposedFront spec={props.spec} t={t} />}
           <WorldActions anim={props.animation} t={t} />
           {premiumSet && <SetFront setting={props.setting} t={t} scroll={setScroll} era={setEra} />}
+          {libBg ? <image href={staticFile(`orynax/${libBg}/front.svg`)} x={0} y={0} width={W} height={H} /> : null}
         </g>
       </svg>
       <ScreenActions anim={props.animation} t={t} />

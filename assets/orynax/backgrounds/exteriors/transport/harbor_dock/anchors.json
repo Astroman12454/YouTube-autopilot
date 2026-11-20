@@ -1,0 +1,9 @@
+{
+ "floor": 0.78,
+ "containers": [
+  {
+   "type": "crate",
+   "x": 0.2
+  }
+ ]
+}

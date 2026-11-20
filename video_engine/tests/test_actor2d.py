@@ -93,3 +93,21 @@ def test_object_continuity_and_wrapping():
     plans, _ = _plan(json.loads(ML.read_text(encoding="utf-8")))
     assert plans["s03"]["actions"][0]["portrait"] == "gioconda" == plans["s07"]["actions"][0]["portrait"]
     assert plans["s04"]["actions"][0]["kind"] == "bundle"     # «wrapped the painting in his work clothes»
+
+
+def test_library_heist_and_interrogation_are_directed_correctly():
+    from video_engine.scene_catalog import preflight
+    sb = {"case": {"event_date": "1950-01-17"}, "persons": [{"person_id": "p1", "role": "perpetrator"}],
+          "cast": [{"cast_id": "robber", "person_id": "p1", "representation": "generic_figure", "visual_description": "masked thief"},
+                   {"cast_id": "teller", "representation": "generic_figure", "visual_description": "bank teller, woman"}],
+          "narration": {"segments": [{"scene_id": "s1", "text": "He grabbed the diamonds from the counter and ran."},
+                                     {"scene_id": "s2", "text": "Detectives questioned the teller for hours."}]},
+          "scenes": [{"scene_id": "s1", "shot_type": "reconstruction_3d", "environment": {"location": "bank lobby"}, "visual_prompt": "1950 bank lobby"},
+                     {"scene_id": "s2", "shot_type": "reconstruction_3d", "environment": {"location": "interrogation room"}, "visual_prompt": "police interrogation room"}]}
+    ad.assign_sets(sb)
+    sb, _, _ = preflight(sb)
+    plans, _ = _plan(sb)
+    s1, s2 = plans["s1"]["actions"], plans["s2"]["actions"]
+    assert s1[0]["type"] == "actor_take" and s1[0]["asset_id"] == "jewels" and s1[0]["src"] == "surface"   # «counter» no es «count»
+    assert [a["type"] for a in s2] == ["actor_talk", "actor_idle"]                                         # el detective pregunta
+    assert s2[0]["look"]["_preset"].startswith("chr_detective") and s2[1]["look"].get("skirt") is True        # a la cajera

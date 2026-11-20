@@ -1,0 +1,3117 @@
+{
+ "library": "orynax",
+ "version": 1,
+ "last_reviewed": "2026-11-20",
+ "counts": {
+  "props": 99,
+  "backgrounds": 26,
+  "characters": 150,
+  "ui": 19
+ },
+ "props": {
+  "pistol_semi": {
+   "file": "props/weapons/pistol_semi.svg",
+   "w": 170,
+   "h": 110,
+   "anchor": "center",
+   "grips": [
+    [
+     0.22,
+     0.75
+    ]
+   ],
+   "group": "weapons",
+   "weapon": true
+  },
+  "revolver": {
+   "file": "props/weapons/revolver.svg",
+   "w": 190,
+   "h": 120,
+   "anchor": "center",
+   "grips": [
+    [
+     0.18,
+     0.78
+    ]
+   ],
+   "group": "weapons",
+   "weapon": true
+  },
+  "shotgun": {
+   "file": "props/weapons/shotgun.svg",
+   "w": 420,
+   "h": 80,
+   "anchor": "center",
+   "grips": [
+    [
+     0.18,
+     0.7
+    ],
+    [
+     0.62,
+     0.45
+    ]
+   ],
+   "group": "weapons",
+   "weapon": true
+  },
+  "rifle": {
+   "file": "props/weapons/rifle.svg",
+   "w": 460,
+   "h": 90,
+   "anchor": "center",
+   "grips": [
+    [
+     0.2,
+     0.7
+    ],
+    [
+     0.55,
+     0.45
+    ]
+   ],
+   "group": "weapons",
+   "weapon": true
+  },
+  "knife_kitchen": {
+   "file": "props/weapons/knife_kitchen.svg",
+   "w": 220,
+   "h": 50,
+   "anchor": "center",
+   "grips": [
+    [
+     0.18,
+     0.5
+    ]
+   ],
+   "group": "weapons",
+   "weapon": true
+  },
+  "switchblade": {
+   "file": "props/weapons/switchblade.svg",
+   "w": 180,
+   "h": 40,
+   "anchor": "center",
+   "grips": [
+    [
+     0.25,
+     0.5
+    ]
+   ],
+   "group": "weapons",
+   "weapon": true
+  },
+  "baseball_bat": {
+   "file": "props/weapons/baseball_bat.svg",
+   "w": 360,
+   "h": 50,
+   "anchor": "center",
+   "grips": [
+    [
+     0.12,
+     0.5
+    ]
+   ],
+   "group": "weapons",
+   "weapon": true
+  },
+  "rope_coil": {
+   "file": "props/weapons/rope_coil.svg",
+   "w": 160,
+   "h": 110,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "weapons",
+   "weapon": false
+  },
+  "syringe": {
+   "file": "props/weapons/syringe.svg",
+   "w": 200,
+   "h": 40,
+   "anchor": "center",
+   "grips": [
+    [
+     0.3,
+     0.5
+    ]
+   ],
+   "group": "weapons",
+   "weapon": true
+  },
+  "poison_bottle": {
+   "file": "props/weapons/poison_bottle.svg",
+   "w": 70,
+   "h": 120,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "weapons",
+   "weapon": false
+  },
+  "police_baton": {
+   "file": "props/weapons/police_baton.svg",
+   "w": 260,
+   "h": 40,
+   "anchor": "center",
+   "grips": [
+    [
+     0.15,
+     0.5
+    ]
+   ],
+   "group": "weapons",
+   "weapon": true
+  },
+  "handcuffs": {
+   "file": "props/weapons/handcuffs.svg",
+   "w": 160,
+   "h": 80,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "weapons",
+   "weapon": false
+  },
+  "weapon_wrapped": {
+   "file": "props/weapons/weapon_wrapped.svg",
+   "w": 220,
+   "h": 70,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "weapons",
+   "weapon": true
+  },
+  "police_badge": {
+   "file": "props/evidence/police_badge.svg",
+   "w": 90,
+   "h": 100,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "evidence",
+   "weapon": false
+  },
+  "walkie_talkie": {
+   "file": "props/evidence/walkie_talkie.svg",
+   "w": 70,
+   "h": 170,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "evidence",
+   "weapon": false
+  },
+  "flashlight": {
+   "file": "props/evidence/flashlight.svg",
+   "w": 180,
+   "h": 50,
+   "anchor": "center",
+   "grips": [
+    [
+     0.3,
+     0.5
+    ]
+   ],
+   "group": "evidence",
+   "weapon": false
+  },
+  "magnifier": {
+   "file": "props/evidence/magnifier.svg",
+   "w": 170,
+   "h": 90,
+   "anchor": "center",
+   "grips": [
+    [
+     0.12,
+     0.5
+    ]
+   ],
+   "group": "evidence",
+   "weapon": false
+  },
+  "camera_press": {
+   "file": "props/evidence/camera_press.svg",
+   "w": 150,
+   "h": 130,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "evidence",
+   "weapon": false
+  },
+  "cctv_camera": {
+   "file": "props/evidence/cctv_camera.svg",
+   "w": 200,
+   "h": 110,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "evidence",
+   "weapon": false
+  },
+  "police_tape": {
+   "file": "props/evidence/police_tape.svg",
+   "w": 600,
+   "h": 60,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "evidence",
+   "weapon": false
+  },
+  "evidence_marker": {
+   "file": "props/evidence/evidence_marker.svg",
+   "w": 70,
+   "h": 80,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "evidence",
+   "weapon": false
+  },
+  "forensic_gloves": {
+   "file": "props/evidence/forensic_gloves.svg",
+   "w": 140,
+   "h": 90,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "evidence",
+   "weapon": false
+  },
+  "forensic_kit": {
+   "file": "props/evidence/forensic_kit.svg",
+   "w": 220,
+   "h": 140,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "evidence",
+   "weapon": false
+  },
+  "fingerprint_card": {
+   "file": "props/evidence/fingerprint_card.svg",
+   "w": 200,
+   "h": 140,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "evidence",
+   "weapon": false
+  },
+  "evidence_bag": {
+   "file": "props/evidence/evidence_bag.svg",
+   "w": 150,
+   "h": 190,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "evidence",
+   "weapon": false
+  },
+  "case_folder": {
+   "file": "props/documents/case_folder.svg",
+   "w": 200,
+   "h": 150,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "corkboard": {
+   "file": "props/evidence/corkboard.svg",
+   "w": 420,
+   "h": 300,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "evidence",
+   "weapon": false
+  },
+  "map_pinned": {
+   "file": "props/evidence/map_pinned.svg",
+   "w": 360,
+   "h": 260,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "evidence",
+   "weapon": false
+  },
+  "file_cabinet": {
+   "file": "props/evidence/file_cabinet.svg",
+   "w": 170,
+   "h": 320,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "evidence",
+   "weapon": false
+  },
+  "tape_recorder": {
+   "file": "props/evidence/tape_recorder.svg",
+   "w": 220,
+   "h": 120,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "evidence",
+   "weapon": false
+  },
+  "police_computer": {
+   "file": "props/tech/police_computer.svg",
+   "w": 220,
+   "h": 220,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "tech",
+   "weapon": false
+  },
+  "letter": {
+   "file": "props/documents/letter.svg",
+   "w": 160,
+   "h": 210,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "envelope": {
+   "file": "props/documents/envelope.svg",
+   "w": 200,
+   "h": 120,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "telegram": {
+   "file": "props/documents/telegram.svg",
+   "w": 220,
+   "h": 150,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "police_report": {
+   "file": "props/documents/police_report.svg",
+   "w": 170,
+   "h": 230,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "mugshot_card": {
+   "file": "props/documents/mugshot_card.svg",
+   "w": 230,
+   "h": 150,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "passport": {
+   "file": "props/documents/passport.svg",
+   "w": 140,
+   "h": 190,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "id_card": {
+   "file": "props/documents/id_card.svg",
+   "w": 200,
+   "h": 130,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "receipt": {
+   "file": "props/documents/receipt.svg",
+   "w": 90,
+   "h": 200,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "cheque": {
+   "file": "props/documents/cheque.svg",
+   "w": 280,
+   "h": 120,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "contract": {
+   "file": "props/documents/contract.svg",
+   "w": 170,
+   "h": 230,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "newspaper": {
+   "file": "props/documents/newspaper.svg",
+   "w": 240,
+   "h": 300,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "press_clipping": {
+   "file": "props/documents/press_clipping.svg",
+   "w": 170,
+   "h": 200,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "photo_polaroid": {
+   "file": "props/documents/photo_polaroid.svg",
+   "w": 150,
+   "h": 180,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "photo_bw": {
+   "file": "props/documents/photo_bw.svg",
+   "w": 200,
+   "h": 150,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "classified_doc": {
+   "file": "props/documents/classified_doc.svg",
+   "w": 170,
+   "h": 230,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "typed_sheet": {
+   "file": "props/documents/typed_sheet.svg",
+   "w": 170,
+   "h": 230,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "diary": {
+   "file": "props/documents/diary.svg",
+   "w": 220,
+   "h": 160,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "sketch_plan": {
+   "file": "props/documents/sketch_plan.svg",
+   "w": 240,
+   "h": 180,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "blueprint": {
+   "file": "props/documents/blueprint.svg",
+   "w": 260,
+   "h": 190,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "ticket": {
+   "file": "props/documents/ticket.svg",
+   "w": 220,
+   "h": 90,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "safe_small": {
+   "file": "props/crime/safe_small.svg",
+   "w": 200,
+   "h": 220,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "crime",
+   "weapon": false
+  },
+  "jewels": {
+   "file": "props/crime/jewels.svg",
+   "w": 170,
+   "h": 90,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "crime",
+   "weapon": false
+  },
+  "stolen_painting": {
+   "file": "props/crime/stolen_painting.svg",
+   "w": 240,
+   "h": 190,
+   "anchor": "center",
+   "grips": [
+    [
+     0.05,
+     0.6
+    ],
+    [
+     0.95,
+     0.6
+    ]
+   ],
+   "group": "crime",
+   "weapon": false
+  },
+  "display_case": {
+   "file": "props/crime/display_case.svg",
+   "w": 260,
+   "h": 300,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "crime",
+   "weapon": false
+  },
+  "door_lock": {
+   "file": "props/crime/door_lock.svg",
+   "w": 90,
+   "h": 160,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "crime",
+   "weapon": false
+  },
+  "lockpick_set": {
+   "file": "props/crime/lockpick_set.svg",
+   "w": 160,
+   "h": 60,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "crime",
+   "weapon": false
+  },
+  "crowbar": {
+   "file": "props/crime/crowbar.svg",
+   "w": 300,
+   "h": 60,
+   "anchor": "center",
+   "grips": [
+    [
+     0.2,
+     0.5
+    ]
+   ],
+   "group": "crime",
+   "weapon": true
+  },
+  "broken_window": {
+   "file": "props/crime/broken_window.svg",
+   "w": 260,
+   "h": 300,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "crime",
+   "weapon": false
+  },
+  "shoe_prints": {
+   "file": "props/crime/shoe_prints.svg",
+   "w": 300,
+   "h": 120,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "crime",
+   "weapon": false
+  },
+  "glass_tumbler": {
+   "file": "props/crime/glass_tumbler.svg",
+   "w": 60,
+   "h": 80,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "crime",
+   "weapon": false
+  },
+  "bottle": {
+   "file": "props/crime/bottle.svg",
+   "w": 70,
+   "h": 180,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "crime",
+   "weapon": false
+  },
+  "suitcase": {
+   "file": "props/crime/suitcase.svg",
+   "w": 280,
+   "h": 200,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.05
+    ]
+   ],
+   "group": "crime",
+   "weapon": false
+  },
+  "duffel_bag": {
+   "file": "props/crime/duffel_bag.svg",
+   "w": 280,
+   "h": 150,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.1
+    ]
+   ],
+   "group": "crime",
+   "weapon": false
+  },
+  "cash_stack": {
+   "file": "props/crime/cash_stack.svg",
+   "w": 180,
+   "h": 90,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "crime",
+   "weapon": false
+  },
+  "cash_briefcase": {
+   "file": "props/crime/cash_briefcase.svg",
+   "w": 300,
+   "h": 220,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "crime",
+   "weapon": false
+  },
+  "gold_bars": {
+   "file": "props/crime/gold_bars.svg",
+   "w": 220,
+   "h": 100,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "crime",
+   "weapon": false
+  },
+  "cash_register": {
+   "file": "props/crime/cash_register.svg",
+   "w": 220,
+   "h": 200,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "crime",
+   "weapon": false
+  },
+  "phone_rotary": {
+   "file": "props/tech/phone_rotary.svg",
+   "w": 200,
+   "h": 130,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "tech",
+   "weapon": false
+  },
+  "phone_candlestick": {
+   "file": "props/tech/phone_candlestick.svg",
+   "w": 110,
+   "h": 260,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "tech",
+   "weapon": false
+  },
+  "shovel": {
+   "file": "props/crime/shovel.svg",
+   "w": 120,
+   "h": 400,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.1
+    ],
+    [
+     0.5,
+     0.45
+    ]
+   ],
+   "group": "crime",
+   "weapon": false
+  },
+  "ski_mask": {
+   "file": "props/crime/ski_mask.svg",
+   "w": 120,
+   "h": 140,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "crime",
+   "weapon": false
+  },
+  "lighter": {
+   "file": "props/crime/lighter.svg",
+   "w": 60,
+   "h": 90,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "crime",
+   "weapon": false
+  },
+  "car_sedan_side": {
+   "file": "props/vehicles/car_sedan_side.svg",
+   "w": 760,
+   "h": 260,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "vehicles",
+   "weapon": false
+  },
+  "van_side": {
+   "file": "props/vehicles/van_side.svg",
+   "w": 760,
+   "h": 330,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "vehicles",
+   "weapon": false
+  },
+  "motorcycle_side": {
+   "file": "props/vehicles/motorcycle_side.svg",
+   "w": 420,
+   "h": 240,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "vehicles",
+   "weapon": false
+  },
+  "police_siren": {
+   "file": "props/vehicles/police_siren.svg",
+   "w": 140,
+   "h": 90,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "vehicles",
+   "weapon": false
+  },
+  "cell_door": {
+   "file": "props/prison/cell_door.svg",
+   "w": 300,
+   "h": 520,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "prison",
+   "weapon": false
+  },
+  "prison_bunk": {
+   "file": "props/prison/prison_bunk.svg",
+   "w": 400,
+   "h": 220,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "prison",
+   "weapon": false
+  },
+  "tunnel_hole": {
+   "file": "props/prison/tunnel_hole.svg",
+   "w": 240,
+   "h": 220,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "prison",
+   "weapon": false
+  },
+  "improvised_tools": {
+   "file": "props/prison/improvised_tools.svg",
+   "w": 200,
+   "h": 80,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "prison",
+   "weapon": false
+  },
+  "rope_ladder": {
+   "file": "props/prison/rope_ladder.svg",
+   "w": 100,
+   "h": 400,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "prison",
+   "weapon": false
+  },
+  "watchtower": {
+   "file": "props/prison/watchtower.svg",
+   "w": 300,
+   "h": 700,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "prison",
+   "weapon": false
+  },
+  "gavel": {
+   "file": "props/court/gavel.svg",
+   "w": 200,
+   "h": 110,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "court",
+   "weapon": false
+  },
+  "witness_stand": {
+   "file": "props/court/witness_stand.svg",
+   "w": 300,
+   "h": 360,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "court",
+   "weapon": false
+  },
+  "court_table": {
+   "file": "props/court/court_table.svg",
+   "w": 420,
+   "h": 200,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "court",
+   "weapon": false
+  },
+  "laptop": {
+   "file": "props/tech/laptop.svg",
+   "w": 260,
+   "h": 180,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "tech",
+   "weapon": false
+  },
+  "pc_retro": {
+   "file": "props/tech/pc_retro.svg",
+   "w": 260,
+   "h": 260,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "tech",
+   "weapon": false
+  },
+  "crt_monitor": {
+   "file": "props/tech/crt_monitor.svg",
+   "w": 220,
+   "h": 200,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "tech",
+   "weapon": false
+  },
+  "server_rack": {
+   "file": "props/tech/server_rack.svg",
+   "w": 220,
+   "h": 460,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "tech",
+   "weapon": false
+  },
+  "tape_reel": {
+   "file": "props/tech/tape_reel.svg",
+   "w": 140,
+   "h": 140,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "tech",
+   "weapon": false
+  },
+  "floppy_disk": {
+   "file": "props/tech/floppy_disk.svg",
+   "w": 110,
+   "h": 110,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "tech",
+   "weapon": false
+  },
+  "usb_drive": {
+   "file": "props/tech/usb_drive.svg",
+   "w": 120,
+   "h": 44,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "tech",
+   "weapon": false
+  },
+  "smartphone": {
+   "file": "props/tech/smartphone.svg",
+   "w": 80,
+   "h": 150,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "tech",
+   "weapon": false
+  },
+  "spy_camera": {
+   "file": "props/tech/spy_camera.svg",
+   "w": 120,
+   "h": 50,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "tech",
+   "weapon": false
+  },
+  "headset": {
+   "file": "props/tech/headset.svg",
+   "w": 160,
+   "h": 150,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "tech",
+   "weapon": false
+  },
+  "financial_chart": {
+   "file": "props/tech/financial_chart.svg",
+   "w": 240,
+   "h": 180,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "tech",
+   "weapon": false
+  },
+  "bank_statement": {
+   "file": "props/documents/bank_statement.svg",
+   "w": 170,
+   "h": 230,
+   "anchor": "center",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "documents",
+   "weapon": false
+  },
+  "desk_phone_modern": {
+   "file": "props/tech/desk_phone_modern.svg",
+   "w": 200,
+   "h": 110,
+   "anchor": "bottom",
+   "grips": [
+    [
+     0.5,
+     0.5
+    ]
+   ],
+   "group": "tech",
+   "weapon": false
+  }
+ },
+ "backgrounds": {
+  "interrogation_room": {
+   "dir": "backgrounds/interiors/police/interrogation_room",
+   "anchors": {
+    "floor": 0.724,
+    "surfaces": [
+     {
+      "type": "table",
+      "x": 0.5,
+      "y": 0.6
+     }
+    ],
+    "seats": [
+     0.3,
+     0.7
+    ]
+   },
+   "keywords": [
+    "interrogat",
+    "question",
+    "confess",
+    "interview room"
+   ],
+   "period_fit": [
+    "1930-"
+   ],
+   "mood": "tense"
+  },
+  "police_office_classic": {
+   "dir": "backgrounds/interiors/police/police_office_classic",
+   "anchors": {
+    "floor": 0.724,
+    "surfaces": [
+     {
+      "type": "desk",
+      "x": 0.3,
+      "y": 0.62
+     },
+     {
+      "type": "desk",
+      "x": 0.78,
+      "y": 0.62
+     }
+    ]
+   },
+   "keywords": [
+    "police station",
+    "precinct",
+    "squad",
+    "headquarters",
+    "bureau"
+   ],
+   "period_fit": [
+    "1925-1975"
+   ],
+   "mood": "neutral"
+  },
+  "police_office_modern": {
+   "dir": "backgrounds/interiors/police/police_office_modern",
+   "anchors": {
+    "floor": 0.724,
+    "surfaces": [
+     {
+      "type": "desk",
+      "x": 0.3,
+      "y": 0.62
+     },
+     {
+      "type": "desk",
+      "x": 0.78,
+      "y": 0.62
+     }
+    ]
+   },
+   "keywords": [
+    "police",
+    "fbi",
+    "agents",
+    "task force",
+    "office"
+   ],
+   "period_fit": [
+    "1980-"
+   ],
+   "mood": "neutral"
+  },
+  "detective_office": {
+   "dir": "backgrounds/interiors/police/detective_office",
+   "anchors": {
+    "floor": 0.724,
+    "surfaces": [
+     {
+      "type": "desk",
+      "x": 0.55,
+      "y": 0.6
+     }
+    ],
+    "seats": [
+     0.55
+    ]
+   },
+   "keywords": [
+    "detective",
+    "private eye",
+    "investigator's office"
+   ],
+   "period_fit": [
+    "1920-1965"
+   ],
+   "mood": "noir"
+  },
+  "prison_cell": {
+   "dir": "backgrounds/interiors/prison/prison_cell",
+   "anchors": {
+    "floor": 0.724,
+    "wall_slots": [
+     {
+      "type": "vent",
+      "x": 0.3,
+      "y": 0.6
+     }
+    ],
+    "surfaces": [
+     {
+      "type": "shelf",
+      "x": 0.75,
+      "y": 0.52
+     }
+    ]
+   },
+   "keywords": [
+    "cell",
+    "prison",
+    "jail",
+    "inmate",
+    "penitentiary"
+   ],
+   "period_fit": [
+    "1900-"
+   ],
+   "mood": "tense"
+  },
+  "prison_corridor_tiers": {
+   "dir": "backgrounds/interiors/prison/prison_corridor_tiers",
+   "anchors": {
+    "floor": 0.75
+   },
+   "keywords": [
+    "cell block",
+    "corridor",
+    "tier",
+    "prison corridor"
+   ],
+   "period_fit": [
+    "1900-"
+   ],
+   "mood": "neutral"
+  },
+  "prison_yard": {
+   "dir": "backgrounds/exteriors/prison/prison_yard",
+   "anchors": {
+    "floor": 0.78
+   },
+   "keywords": [
+    "yard",
+    "prison yard",
+    "recreation"
+   ],
+   "period_fit": [
+    "1900-"
+   ],
+   "mood": "cold"
+  },
+  "living_room": {
+   "dir": "backgrounds/interiors/home/living_room",
+   "anchors": {
+    "floor": 0.724,
+    "surfaces": [
+     {
+      "type": "table",
+      "x": 0.68,
+      "y": 0.66
+     }
+    ],
+    "seats": [
+     0.3
+    ],
+    "door": 0.88
+   },
+   "keywords": [
+    "living room",
+    "home",
+    "house",
+    "family",
+    "apartment"
+   ],
+   "period_fit": [
+    "1940-1980"
+   ],
+   "mood": "neutral"
+  },
+  "kitchen": {
+   "dir": "backgrounds/interiors/home/kitchen",
+   "anchors": {
+    "floor": 0.724,
+    "surfaces": [
+     {
+      "type": "counter",
+      "x": 0.35,
+      "y": 0.6
+     },
+     {
+      "type": "table",
+      "x": 0.75,
+      "y": 0.66
+     }
+    ]
+   },
+   "keywords": [
+    "kitchen",
+    "dinner",
+    "poison"
+   ],
+   "period_fit": [
+    "1930-"
+   ],
+   "mood": "neutral"
+  },
+  "bedroom_motel": {
+   "dir": "backgrounds/interiors/home/bedroom_motel",
+   "anchors": {
+    "floor": 0.724,
+    "surfaces": [
+     {
+      "type": "table",
+      "x": 0.82,
+      "y": 0.64
+     }
+    ],
+    "containers": [
+     {
+      "type": "suitcase",
+      "x": 0.25
+     }
+    ]
+   },
+   "keywords": [
+    "motel",
+    "hotel",
+    "room",
+    "bedroom",
+    "hideout"
+   ],
+   "period_fit": [
+    "1950-"
+   ],
+   "mood": "noir"
+  },
+  "basement": {
+   "dir": "backgrounds/interiors/home/basement",
+   "anchors": {
+    "floor": 0.724,
+    "containers": [
+     {
+      "type": "crate",
+      "x": 0.7
+     }
+    ]
+   },
+   "keywords": [
+    "basement",
+    "cellar",
+    "crawl space"
+   ],
+   "period_fit": [
+    "any"
+   ],
+   "mood": "dread"
+  },
+  "bank_lobby": {
+   "dir": "backgrounds/interiors/institutions/bank_lobby",
+   "anchors": {
+    "floor": 0.724,
+    "surfaces": [
+     {
+      "type": "counter",
+      "x": 0.5,
+      "y": 0.6
+     }
+    ],
+    "containers": [
+     {
+      "type": "safe",
+      "x": 0.85
+     }
+    ]
+   },
+   "keywords": [
+    "bank",
+    "teller",
+    "vault",
+    "lobby"
+   ],
+   "period_fit": [
+    "1900-"
+   ],
+   "mood": "neutral"
+  },
+  "museum_hall": {
+   "dir": "backgrounds/interiors/institutions/museum_hall",
+   "anchors": {
+    "floor": 0.724,
+    "wall_slots": [
+     {
+      "type": "frame",
+      "x": 0.25,
+      "y": 0.42
+     },
+     {
+      "type": "frame",
+      "x": 0.72,
+      "y": 0.42
+     }
+    ]
+   },
+   "keywords": [
+    "museum",
+    "gallery",
+    "exhibit",
+    "art"
+   ],
+   "period_fit": [
+    "1850-"
+   ],
+   "mood": "neutral"
+  },
+  "courtroom_hall": {
+   "dir": "backgrounds/interiors/institutions/courtroom_hall",
+   "anchors": {
+    "floor": 0.724,
+    "surfaces": [
+     {
+      "type": "table",
+      "x": 0.5,
+      "y": 0.66
+     }
+    ]
+   },
+   "keywords": [
+    "court",
+    "trial",
+    "judge",
+    "jury",
+    "verdict",
+    "sentenced",
+    "testified"
+   ],
+   "period_fit": [
+    "1880-"
+   ],
+   "mood": "neutral"
+  },
+  "archive_room": {
+   "dir": "backgrounds/interiors/institutions/archive_room",
+   "anchors": {
+    "floor": 0.724,
+    "surfaces": [
+     {
+      "type": "table",
+      "x": 0.5,
+      "y": 0.64
+     }
+    ]
+   },
+   "keywords": [
+    "archive",
+    "records",
+    "files",
+    "cold case",
+    "evidence room"
+   ],
+   "period_fit": [
+    "1900-"
+   ],
+   "mood": "neutral"
+  },
+  "forensic_lab": {
+   "dir": "backgrounds/interiors/institutions/forensic_lab",
+   "anchors": {
+    "floor": 0.724,
+    "surfaces": [
+     {
+      "type": "table",
+      "x": 0.5,
+      "y": 0.66
+     }
+    ]
+   },
+   "keywords": [
+    "lab",
+    "forensic",
+    "morgue",
+    "autopsy",
+    "coroner",
+    "medical examiner"
+   ],
+   "period_fit": [
+    "1950-"
+   ],
+   "mood": "cold"
+  },
+  "newsroom_office": {
+   "dir": "backgrounds/interiors/institutions/newsroom_office",
+   "anchors": {
+    "floor": 0.724,
+    "surfaces": [
+     {
+      "type": "desk",
+      "x": 0.3,
+      "y": 0.62
+     },
+     {
+      "type": "desk",
+      "x": 0.75,
+      "y": 0.62
+     }
+    ]
+   },
+   "keywords": [
+    "newsroom",
+    "newspaper",
+    "editor",
+    "reporter",
+    "press"
+   ],
+   "period_fit": [
+    "1920-1990"
+   ],
+   "mood": "neutral"
+  },
+  "executive_office": {
+   "dir": "backgrounds/interiors/business/executive_office",
+   "anchors": {
+    "floor": 0.724,
+    "surfaces": [
+     {
+      "type": "desk",
+      "x": 0.55,
+      "y": 0.62
+     }
+    ],
+    "containers": [
+     {
+      "type": "safe",
+      "x": 0.12
+     }
+    ]
+   },
+   "keywords": [
+    "executive",
+    "ceo",
+    "corporate",
+    "boardroom",
+    "firm",
+    "office",
+    "headquarters"
+   ],
+   "period_fit": [
+    "1960-"
+   ],
+   "mood": "neutral"
+  },
+  "street_rain_night": {
+   "dir": "backgrounds/exteriors/street/street_rain_night",
+   "anchors": {
+    "floor": 0.76
+   },
+   "keywords": [
+    "street",
+    "rain",
+    "night",
+    "city",
+    "sidewalk",
+    "downtown"
+   ],
+   "period_fit": [
+    "1920-"
+   ],
+   "mood": "noir"
+  },
+  "alley_night": {
+   "dir": "backgrounds/exteriors/street/alley_night",
+   "anchors": {
+    "floor": 0.76,
+    "containers": [
+     {
+      "type": "crate",
+      "x": 0.72
+     }
+    ]
+   },
+   "keywords": [
+    "alley",
+    "backstreet",
+    "behind the"
+   ],
+   "period_fit": [
+    "1920-"
+   ],
+   "mood": "dread"
+  },
+  "train_station": {
+   "dir": "backgrounds/exteriors/transport/train_station",
+   "anchors": {
+    "floor": 0.78
+   },
+   "keywords": [
+    "train",
+    "station",
+    "platform",
+    "railway",
+    "depot"
+   ],
+   "period_fit": [
+    "1890-"
+   ],
+   "mood": "neutral"
+  },
+  "harbor_dock": {
+   "dir": "backgrounds/exteriors/transport/harbor_dock",
+   "anchors": {
+    "floor": 0.78,
+    "containers": [
+     {
+      "type": "crate",
+      "x": 0.2
+     }
+    ]
+   },
+   "keywords": [
+    "harbor",
+    "dock",
+    "port",
+    "pier",
+    "wharf",
+    "ship"
+   ],
+   "period_fit": [
+    "1880-"
+   ],
+   "mood": "cold"
+  },
+  "forest_clearing": {
+   "dir": "backgrounds/exteriors/nature/forest_clearing",
+   "anchors": {
+    "floor": 0.78
+   },
+   "keywords": [
+    "forest",
+    "woods",
+    "clearing",
+    "search party",
+    "trail"
+   ],
+   "period_fit": [
+    "any"
+   ],
+   "mood": "mystery"
+  },
+  "highway_night": {
+   "dir": "backgrounds/exteriors/road/highway_night",
+   "anchors": {
+    "floor": 0.8
+   },
+   "keywords": [
+    "highway",
+    "road",
+    "route",
+    "interstate",
+    "drove"
+   ],
+   "period_fit": [
+    "1930-"
+   ],
+   "mood": "tense"
+  },
+  "rooftop_night": {
+   "dir": "backgrounds/exteriors/urban/rooftop_night",
+   "anchors": {
+    "floor": 0.76
+   },
+   "keywords": [
+    "roof",
+    "rooftop",
+    "climbed"
+   ],
+   "period_fit": [
+    "1920-"
+   ],
+   "mood": "tense"
+  },
+  "warehouse": {
+   "dir": "backgrounds/interiors/industrial/warehouse",
+   "anchors": {
+    "floor": 0.724,
+    "containers": [
+     {
+      "type": "crate",
+      "x": 0.25
+     },
+     {
+      "type": "crate",
+      "x": 0.75
+     }
+    ]
+   },
+   "keywords": [
+    "warehouse",
+    "storage",
+    "depot",
+    "garage",
+    "hangar"
+   ],
+   "period_fit": [
+    "1900-"
+   ],
+   "mood": "dread"
+  }
+ },
+ "characters": {
+  "chr_police_officer_classic_a": {
+   "role": "police_officer",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_police_officer_classic_b": {
+   "role": "police_officer",
+   "presentation": "feminine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_police_officer_classic_c": {
+   "role": "police_officer",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_police_officer_classic_d": {
+   "role": "police_officer",
+   "presentation": "feminine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_police_officer_classic_g": {
+   "role": "police_officer",
+   "presentation": "feminine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_police_officer_modern_a": {
+   "role": "police_officer",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_police_officer_modern_b": {
+   "role": "police_officer",
+   "presentation": "feminine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_police_officer_modern_c": {
+   "role": "police_officer",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_police_officer_modern_f": {
+   "role": "police_officer",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_detective_classic_a": {
+   "role": "detective",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_detective_classic_b": {
+   "role": "detective",
+   "presentation": "feminine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_detective_classic_c": {
+   "role": "detective",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_detective_classic_e": {
+   "role": "detective",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_detective_classic_h": {
+   "role": "detective",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_detective_modern_a": {
+   "role": "detective",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_detective_modern_b": {
+   "role": "detective",
+   "presentation": "feminine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_detective_modern_c": {
+   "role": "detective",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_detective_modern_d": {
+   "role": "detective",
+   "presentation": "feminine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_detective_modern_g": {
+   "role": "detective",
+   "presentation": "feminine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_federal_agent_any_a": {
+   "role": "federal_agent",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_federal_agent_any_b": {
+   "role": "federal_agent",
+   "presentation": "feminine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_federal_agent_any_c": {
+   "role": "federal_agent",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_federal_agent_any_f": {
+   "role": "federal_agent",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_journalist_classic_a": {
+   "role": "journalist",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_journalist_classic_b": {
+   "role": "journalist",
+   "presentation": "feminine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_journalist_classic_c": {
+   "role": "journalist",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_journalist_classic_e": {
+   "role": "journalist",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_journalist_classic_h": {
+   "role": "journalist",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_journalist_modern_a": {
+   "role": "journalist",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_journalist_modern_b": {
+   "role": "journalist",
+   "presentation": "feminine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_journalist_modern_c": {
+   "role": "journalist",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_journalist_modern_d": {
+   "role": "journalist",
+   "presentation": "feminine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_journalist_modern_g": {
+   "role": "journalist",
+   "presentation": "feminine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_lawyer_any_a": {
+   "role": "lawyer",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_lawyer_any_b": {
+   "role": "lawyer",
+   "presentation": "feminine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_lawyer_any_c": {
+   "role": "lawyer",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_lawyer_any_f": {
+   "role": "lawyer",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_judge_any_a": {
+   "role": "judge",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_judge_any_b": {
+   "role": "judge",
+   "presentation": "feminine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_judge_any_c": {
+   "role": "judge",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_judge_any_e": {
+   "role": "judge",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_judge_any_h": {
+   "role": "judge",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_prison_guard_any_a": {
+   "role": "prison_guard",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_prison_guard_any_b": {
+   "role": "prison_guard",
+   "presentation": "feminine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_prison_guard_any_c": {
+   "role": "prison_guard",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_prison_guard_any_d": {
+   "role": "prison_guard",
+   "presentation": "feminine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_prison_guard_any_g": {
+   "role": "prison_guard",
+   "presentation": "feminine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_prisoner_early_a": {
+   "role": "prisoner",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-1935"
+   ]
+  },
+  "chr_prisoner_early_c": {
+   "role": "prisoner",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-1935"
+   ]
+  },
+  "chr_prisoner_early_f": {
+   "role": "prisoner",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-1935"
+   ]
+  },
+  "chr_prisoner_modern_a": {
+   "role": "prisoner",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_prisoner_modern_b": {
+   "role": "prisoner",
+   "presentation": "feminine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_prisoner_modern_c": {
+   "role": "prisoner",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_prisoner_modern_e": {
+   "role": "prisoner",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_prisoner_modern_h": {
+   "role": "prisoner",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_prisoner_orange_late_a": {
+   "role": "prisoner_orange",
+   "presentation": "masculine",
+   "period_fit": [
+    "1985-"
+   ]
+  },
+  "chr_prisoner_orange_late_b": {
+   "role": "prisoner_orange",
+   "presentation": "feminine",
+   "period_fit": [
+    "1985-"
+   ]
+  },
+  "chr_prisoner_orange_late_c": {
+   "role": "prisoner_orange",
+   "presentation": "masculine",
+   "period_fit": [
+    "1985-"
+   ]
+  },
+  "chr_prisoner_orange_late_d": {
+   "role": "prisoner_orange",
+   "presentation": "feminine",
+   "period_fit": [
+    "1985-"
+   ]
+  },
+  "chr_prisoner_orange_late_g": {
+   "role": "prisoner_orange",
+   "presentation": "feminine",
+   "period_fit": [
+    "1985-"
+   ]
+  },
+  "chr_witness_any_a": {
+   "role": "witness",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_witness_any_b": {
+   "role": "witness",
+   "presentation": "feminine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_witness_any_c": {
+   "role": "witness",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_witness_any_f": {
+   "role": "witness",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_victim_any_a": {
+   "role": "victim",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_victim_any_b": {
+   "role": "victim",
+   "presentation": "feminine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_victim_any_c": {
+   "role": "victim",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_victim_any_e": {
+   "role": "victim",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_victim_any_h": {
+   "role": "victim",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_suspect_any_a": {
+   "role": "suspect",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_suspect_any_b": {
+   "role": "suspect",
+   "presentation": "feminine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_suspect_any_c": {
+   "role": "suspect",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_suspect_any_d": {
+   "role": "suspect",
+   "presentation": "feminine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_suspect_any_g": {
+   "role": "suspect",
+   "presentation": "feminine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_thief_any_a": {
+   "role": "thief",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_thief_any_b": {
+   "role": "thief",
+   "presentation": "feminine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_thief_any_c": {
+   "role": "thief",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_thief_any_f": {
+   "role": "thief",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_killer_generic_any_a": {
+   "role": "killer_generic",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_killer_generic_any_b": {
+   "role": "killer_generic",
+   "presentation": "feminine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_killer_generic_any_c": {
+   "role": "killer_generic",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_killer_generic_any_e": {
+   "role": "killer_generic",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_killer_generic_any_h": {
+   "role": "killer_generic",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_civilian_classic_a": {
+   "role": "civilian",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_civilian_classic_b": {
+   "role": "civilian",
+   "presentation": "feminine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_civilian_classic_c": {
+   "role": "civilian",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_civilian_classic_d": {
+   "role": "civilian",
+   "presentation": "feminine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_civilian_classic_g": {
+   "role": "civilian",
+   "presentation": "feminine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_civilian_seventies_a": {
+   "role": "civilian",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-1985"
+   ]
+  },
+  "chr_civilian_seventies_b": {
+   "role": "civilian",
+   "presentation": "feminine",
+   "period_fit": [
+    "1966-1985"
+   ]
+  },
+  "chr_civilian_seventies_c": {
+   "role": "civilian",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-1985"
+   ]
+  },
+  "chr_civilian_seventies_f": {
+   "role": "civilian",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-1985"
+   ]
+  },
+  "chr_civilian_modern_a": {
+   "role": "civilian",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_civilian_modern_b": {
+   "role": "civilian",
+   "presentation": "feminine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_civilian_modern_c": {
+   "role": "civilian",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_civilian_modern_e": {
+   "role": "civilian",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_civilian_modern_h": {
+   "role": "civilian",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_worker_classic_a": {
+   "role": "worker",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_worker_classic_b": {
+   "role": "worker",
+   "presentation": "feminine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_worker_classic_c": {
+   "role": "worker",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_worker_classic_d": {
+   "role": "worker",
+   "presentation": "feminine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_worker_classic_g": {
+   "role": "worker",
+   "presentation": "feminine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_worker_modern_a": {
+   "role": "worker",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_worker_modern_b": {
+   "role": "worker",
+   "presentation": "feminine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_worker_modern_c": {
+   "role": "worker",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_worker_modern_f": {
+   "role": "worker",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_driver_any_a": {
+   "role": "driver",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_driver_any_b": {
+   "role": "driver",
+   "presentation": "feminine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_driver_any_c": {
+   "role": "driver",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_driver_any_e": {
+   "role": "driver",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_driver_any_h": {
+   "role": "driver",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_art_dealer_any_a": {
+   "role": "art_dealer",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_art_dealer_any_b": {
+   "role": "art_dealer",
+   "presentation": "feminine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_art_dealer_any_c": {
+   "role": "art_dealer",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_art_dealer_any_d": {
+   "role": "art_dealer",
+   "presentation": "feminine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_art_dealer_any_g": {
+   "role": "art_dealer",
+   "presentation": "feminine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_banker_classic_a": {
+   "role": "banker",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_banker_classic_b": {
+   "role": "banker",
+   "presentation": "feminine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_banker_classic_c": {
+   "role": "banker",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_banker_classic_f": {
+   "role": "banker",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_banker_modern_a": {
+   "role": "banker",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_banker_modern_b": {
+   "role": "banker",
+   "presentation": "feminine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_banker_modern_c": {
+   "role": "banker",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_banker_modern_e": {
+   "role": "banker",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_banker_modern_h": {
+   "role": "banker",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_hacker_late_a": {
+   "role": "hacker",
+   "presentation": "masculine",
+   "period_fit": [
+    "1985-"
+   ]
+  },
+  "chr_hacker_late_b": {
+   "role": "hacker",
+   "presentation": "feminine",
+   "period_fit": [
+    "1985-"
+   ]
+  },
+  "chr_hacker_late_c": {
+   "role": "hacker",
+   "presentation": "masculine",
+   "period_fit": [
+    "1985-"
+   ]
+  },
+  "chr_hacker_late_d": {
+   "role": "hacker",
+   "presentation": "feminine",
+   "period_fit": [
+    "1985-"
+   ]
+  },
+  "chr_hacker_late_g": {
+   "role": "hacker",
+   "presentation": "feminine",
+   "period_fit": [
+    "1985-"
+   ]
+  },
+  "chr_scientist_any_a": {
+   "role": "scientist",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_scientist_any_b": {
+   "role": "scientist",
+   "presentation": "feminine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_scientist_any_c": {
+   "role": "scientist",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_scientist_any_f": {
+   "role": "scientist",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_spy_classic_a": {
+   "role": "spy",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_spy_classic_b": {
+   "role": "spy",
+   "presentation": "feminine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_spy_classic_c": {
+   "role": "spy",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_spy_classic_e": {
+   "role": "spy",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_spy_classic_h": {
+   "role": "spy",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_soldier_classic_a": {
+   "role": "soldier",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_soldier_classic_c": {
+   "role": "soldier",
+   "presentation": "masculine",
+   "period_fit": [
+    "1920-1965"
+   ]
+  },
+  "chr_young_adult_modern_a": {
+   "role": "young_adult",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_young_adult_modern_b": {
+   "role": "young_adult",
+   "presentation": "feminine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_young_adult_modern_c": {
+   "role": "young_adult",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_young_adult_modern_f": {
+   "role": "young_adult",
+   "presentation": "masculine",
+   "period_fit": [
+    "1966-"
+   ]
+  },
+  "chr_elderly_any_a": {
+   "role": "elderly",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_elderly_any_b": {
+   "role": "elderly",
+   "presentation": "feminine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_elderly_any_c": {
+   "role": "elderly",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_elderly_any_e": {
+   "role": "elderly",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  },
+  "chr_elderly_any_h": {
+   "role": "elderly",
+   "presentation": "masculine",
+   "period_fit": [
+    "1900-"
+   ]
+  }
+ },
+ "ui": {
+  "panel_missing": "ui/panels/panel_missing.svg",
+  "panel_evidence": "ui/panels/panel_evidence.svg",
+  "panel_court": "ui/panels/panel_court.svg",
+  "panel_classified": "ui/panels/panel_classified.svg",
+  "panel_wanted": "ui/panels/panel_wanted.svg",
+  "panel_case_file": "ui/panels/panel_case_file.svg",
+  "stamp_round": "ui/markers/stamp_round.svg",
+  "evidence_highlight_ring": "ui/markers/evidence_highlight_ring.svg",
+  "arrow_curved": "ui/markers/arrow_curved.svg",
+  "underline_marker": "ui/markers/underline_marker.svg",
+  "connection_string": "ui/markers/connection_string.svg",
+  "timeline_strip": "ui/timelines/timeline_strip.svg",
+  "map_city_grid": "ui/maps/map_city_grid.svg",
+  "map_route_template": "ui/maps/map_route_template.svg",
+  "map_region_coast": "ui/maps/map_region_coast.svg",
+  "fx_police_lights": "ui/fx/fx_police_lights.svg",
+  "fx_window_light": "ui/fx/fx_window_light.svg",
+  "fx_archive_dust": "ui/fx/fx_archive_dust.svg",
+  "fx_vignette_red": "ui/fx/fx_vignette_red.svg"
+ }
+}

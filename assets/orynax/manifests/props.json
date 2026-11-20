@@ -1,0 +1,4641 @@
+[
+ {
+  "asset_id": "pistol_semi",
+  "category": "prop",
+  "subcategory": "weapons/firearm",
+  "group": "weapons",
+  "title": "Semi-automatic pistol (generic)",
+  "description": "Semi-automatic pistol (generic)",
+  "w": 170,
+  "h": 110,
+  "anchor": "center",
+  "grips": [
+   [
+    0.22,
+    0.75
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": true,
+  "period_fit": [
+   "1910-"
+  ],
+  "usable_for": [
+   "robbery",
+   "murder",
+   "police"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/weapons/pistol_semi.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "weapon",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "revolver",
+  "category": "prop",
+  "subcategory": "weapons/firearm",
+  "group": "weapons",
+  "title": "Revolver",
+  "description": "Revolver",
+  "w": 190,
+  "h": 120,
+  "anchor": "center",
+  "grips": [
+   [
+    0.18,
+    0.78
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": true,
+  "period_fit": [
+   "1870-"
+  ],
+  "usable_for": [
+   "robbery",
+   "murder",
+   "western",
+   "police"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/weapons/revolver.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "weapon",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "shotgun",
+  "category": "prop",
+  "subcategory": "weapons/firearm",
+  "group": "weapons",
+  "title": "Shotgun",
+  "description": "Shotgun",
+  "w": 420,
+  "h": 80,
+  "anchor": "center",
+  "grips": [
+   [
+    0.18,
+    0.7
+   ],
+   [
+    0.62,
+    0.45
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": true,
+  "period_fit": [
+   "1880-"
+  ],
+  "usable_for": [
+   "robbery",
+   "rural",
+   "murder"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/weapons/shotgun.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "weapon",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "rifle",
+  "category": "prop",
+  "subcategory": "weapons/firearm",
+  "group": "weapons",
+  "title": "Hunting / military rifle",
+  "description": "Hunting / military rifle",
+  "w": 460,
+  "h": 90,
+  "anchor": "center",
+  "grips": [
+   [
+    0.2,
+    0.7
+   ],
+   [
+    0.55,
+    0.45
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": true,
+  "period_fit": [
+   "1890-"
+  ],
+  "usable_for": [
+   "war",
+   "sniper",
+   "rural"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/weapons/rifle.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "weapon",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "knife_kitchen",
+  "category": "prop",
+  "subcategory": "weapons/blade",
+  "group": "weapons",
+  "title": "Kitchen knife",
+  "description": "Kitchen knife",
+  "w": 220,
+  "h": 50,
+  "anchor": "center",
+  "grips": [
+   [
+    0.18,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": true,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "murder",
+   "domestic"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/weapons/knife_kitchen.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "weapon",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "switchblade",
+  "category": "prop",
+  "subcategory": "weapons/blade",
+  "group": "weapons",
+  "title": "Folding knife",
+  "description": "Folding knife",
+  "w": 180,
+  "h": 40,
+  "anchor": "center",
+  "grips": [
+   [
+    0.25,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": true,
+  "period_fit": [
+   "1920-"
+  ],
+  "usable_for": [
+   "street",
+   "gang"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/weapons/switchblade.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "weapon",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "baseball_bat",
+  "category": "prop",
+  "subcategory": "weapons/blunt",
+  "group": "weapons",
+  "title": "Wooden bat",
+  "description": "Wooden bat",
+  "w": 360,
+  "h": 50,
+  "anchor": "center",
+  "grips": [
+   [
+    0.12,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": true,
+  "period_fit": [
+   "1900-"
+  ],
+  "usable_for": [
+   "assault",
+   "gang"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/weapons/baseball_bat.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "weapon",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "rope_coil",
+  "category": "prop",
+  "subcategory": "weapons/restraint",
+  "group": "weapons",
+  "title": "Coiled rope",
+  "description": "Coiled rope",
+  "w": 160,
+  "h": 110,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "kidnapping",
+   "escape",
+   "murder"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/weapons/rope_coil.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "syringe",
+  "category": "prop",
+  "subcategory": "weapons/medical",
+  "group": "weapons",
+  "title": "Syringe",
+  "description": "Syringe",
+  "w": 200,
+  "h": 40,
+  "anchor": "center",
+  "grips": [
+   [
+    0.3,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": true,
+  "period_fit": [
+   "1880-"
+  ],
+  "usable_for": [
+   "poisoning",
+   "medical",
+   "forensic"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/weapons/syringe.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "weapon",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "poison_bottle",
+  "category": "prop",
+  "subcategory": "weapons/poison",
+  "group": "weapons",
+  "title": "Suspicious bottle (poison)",
+  "description": "Suspicious bottle (poison)",
+  "w": 70,
+  "h": 120,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1850-"
+  ],
+  "usable_for": [
+   "poisoning",
+   "murder"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/weapons/poison_bottle.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "police_baton",
+  "category": "prop",
+  "subcategory": "weapons/blunt",
+  "group": "weapons",
+  "title": "Police baton",
+  "description": "Police baton",
+  "w": 260,
+  "h": 40,
+  "anchor": "center",
+  "grips": [
+   [
+    0.15,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": true,
+  "period_fit": [
+   "1880-"
+  ],
+  "usable_for": [
+   "police",
+   "riot"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/weapons/police_baton.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "weapon",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "handcuffs",
+  "category": "prop",
+  "subcategory": "weapons/restraint",
+  "group": "weapons",
+  "title": "Handcuffs",
+  "description": "Handcuffs",
+  "w": 160,
+  "h": 80,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "arrest",
+   "police",
+   "prison"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/weapons/handcuffs.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "weapon_wrapped",
+  "category": "prop",
+  "subcategory": "weapons/concealed",
+  "group": "weapons",
+  "title": "Weapon wrapped in cloth",
+  "description": "Weapon wrapped in cloth",
+  "w": 220,
+  "h": 70,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": true,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "concealment",
+   "evidence"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/weapons/weapon_wrapped.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "weapon",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "police_badge",
+  "category": "prop",
+  "subcategory": "evidence/police",
+  "group": "evidence",
+  "title": "Police badge (generic star)",
+  "description": "Police badge (generic star)",
+  "w": 90,
+  "h": 100,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "police",
+   "detective"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/evidence/police_badge.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "evidence",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "walkie_talkie",
+  "category": "prop",
+  "subcategory": "evidence/police",
+  "group": "evidence",
+  "title": "Walkie-talkie",
+  "description": "Walkie-talkie",
+  "w": 70,
+  "h": 170,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1940-"
+  ],
+  "usable_for": [
+   "police",
+   "security"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/evidence/walkie_talkie.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "evidence",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "flashlight",
+  "category": "prop",
+  "subcategory": "evidence/police",
+  "group": "evidence",
+  "title": "Flashlight",
+  "description": "Flashlight",
+  "w": 180,
+  "h": 50,
+  "anchor": "center",
+  "grips": [
+   [
+    0.3,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1900-"
+  ],
+  "usable_for": [
+   "search",
+   "night",
+   "police"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/evidence/flashlight.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "evidence",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "magnifier",
+  "category": "prop",
+  "subcategory": "evidence/investigation",
+  "group": "evidence",
+  "title": "Magnifying glass",
+  "description": "Magnifying glass",
+  "w": 170,
+  "h": 90,
+  "anchor": "center",
+  "grips": [
+   [
+    0.12,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "investigation",
+   "detective"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/evidence/magnifier.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "evidence",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "camera_press",
+  "category": "prop",
+  "subcategory": "evidence/investigation",
+  "group": "evidence",
+  "title": "Press / police camera (vintage)",
+  "description": "Press / police camera (vintage)",
+  "w": 150,
+  "h": 130,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1920-1970"
+  ],
+  "usable_for": [
+   "press",
+   "crime_scene"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/evidence/camera_press.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "evidence",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "cctv_camera",
+  "category": "prop",
+  "subcategory": "evidence/surveillance",
+  "group": "evidence",
+  "title": "CCTV camera",
+  "description": "CCTV camera",
+  "w": 200,
+  "h": 110,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "1970-"
+  ],
+  "usable_for": [
+   "surveillance",
+   "robbery",
+   "bank"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/evidence/cctv_camera.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "evidence",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "police_tape",
+  "category": "prop",
+  "subcategory": "evidence/crime_scene",
+  "group": "evidence",
+  "title": "Police tape strip",
+  "description": "Police tape strip",
+  "w": 600,
+  "h": 60,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "1970-"
+  ],
+  "usable_for": [
+   "crime_scene"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/evidence/police_tape.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "evidence",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "evidence_marker",
+  "category": "prop",
+  "subcategory": "evidence/crime_scene",
+  "group": "evidence",
+  "title": "Numbered evidence marker",
+  "description": "Numbered evidence marker",
+  "w": 70,
+  "h": 80,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1970-"
+  ],
+  "usable_for": [
+   "crime_scene",
+   "forensic"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/evidence/evidence_marker.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "evidence",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "forensic_gloves",
+  "category": "prop",
+  "subcategory": "evidence/forensic",
+  "group": "evidence",
+  "title": "Latex gloves",
+  "description": "Latex gloves",
+  "w": 140,
+  "h": 90,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "forensic",
+   "crime_scene"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/evidence/forensic_gloves.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "evidence",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "forensic_kit",
+  "category": "prop",
+  "subcategory": "evidence/forensic",
+  "group": "evidence",
+  "title": "Forensic kit case",
+  "description": "Forensic kit case",
+  "w": 220,
+  "h": 140,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1960-"
+  ],
+  "usable_for": [
+   "forensic",
+   "crime_scene"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/evidence/forensic_kit.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "evidence",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "fingerprint_card",
+  "category": "prop",
+  "subcategory": "evidence/forensic",
+  "group": "evidence",
+  "title": "Fingerprint card",
+  "description": "Fingerprint card",
+  "w": 200,
+  "h": 140,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1900-"
+  ],
+  "usable_for": [
+   "forensic",
+   "arrest",
+   "identification"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/evidence/fingerprint_card.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "evidence",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "evidence_bag",
+  "category": "prop",
+  "subcategory": "evidence/forensic",
+  "group": "evidence",
+  "title": "Sealed evidence bag",
+  "description": "Sealed evidence bag",
+  "w": 150,
+  "h": 190,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1960-"
+  ],
+  "usable_for": [
+   "forensic",
+   "evidence",
+   "court"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/evidence/evidence_bag.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "evidence",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "case_folder",
+  "category": "prop",
+  "subcategory": "documents/police",
+  "group": "documents",
+  "title": "Case folder",
+  "description": "Case folder",
+  "w": 200,
+  "h": 150,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "police",
+   "investigation",
+   "court"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/case_folder.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "corkboard",
+  "category": "prop",
+  "subcategory": "evidence/investigation",
+  "group": "evidence",
+  "title": "Investigation board with photos and string",
+  "description": "Investigation board with photos and string",
+  "w": 420,
+  "h": 300,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "investigation",
+   "detective",
+   "police"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/evidence/corkboard.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "evidence",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "map_pinned",
+  "category": "prop",
+  "subcategory": "evidence/investigation",
+  "group": "evidence",
+  "title": "Wall map with pins",
+  "description": "Wall map with pins",
+  "w": 360,
+  "h": 260,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "investigation",
+   "chase",
+   "spy"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/evidence/map_pinned.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "evidence",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "file_cabinet",
+  "category": "prop",
+  "subcategory": "evidence/office",
+  "group": "evidence",
+  "title": "Filing cabinet",
+  "description": "Filing cabinet",
+  "w": 170,
+  "h": 320,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "1900-"
+  ],
+  "usable_for": [
+   "office",
+   "archive",
+   "police"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/evidence/file_cabinet.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "evidence",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "tape_recorder",
+  "category": "prop",
+  "subcategory": "evidence/audio",
+  "group": "evidence",
+  "title": "Reel-to-reel / tape recorder",
+  "description": "Reel-to-reel / tape recorder",
+  "w": 220,
+  "h": 120,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1950-1990"
+  ],
+  "usable_for": [
+   "interrogation",
+   "spy",
+   "evidence"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/evidence/tape_recorder.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "evidence",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "police_computer",
+  "category": "prop",
+  "subcategory": "tech/computer",
+  "group": "tech",
+  "title": "Station desktop computer (90s)",
+  "description": "Station desktop computer (90s)",
+  "w": 220,
+  "h": 220,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "1985-2005"
+  ],
+  "usable_for": [
+   "police",
+   "office",
+   "hacking"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/tech/police_computer.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "letter",
+  "category": "prop",
+  "subcategory": "documents/correspondence",
+  "group": "documents",
+  "title": "Handwritten letter",
+  "description": "Handwritten letter",
+  "w": 160,
+  "h": 210,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "ransom",
+   "confession",
+   "correspondence"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/letter.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "envelope",
+  "category": "prop",
+  "subcategory": "documents/correspondence",
+  "group": "documents",
+  "title": "Envelope",
+  "description": "Envelope",
+  "w": 200,
+  "h": 120,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "correspondence",
+   "ransom",
+   "bribe"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/envelope.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "telegram",
+  "category": "prop",
+  "subcategory": "documents/correspondence",
+  "group": "documents",
+  "title": "Telegram form",
+  "description": "Telegram form",
+  "w": 220,
+  "h": 150,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1880-1960"
+  ],
+  "usable_for": [
+   "correspondence",
+   "news",
+   "war"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/telegram.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "police_report",
+  "category": "prop",
+  "subcategory": "documents/police",
+  "group": "documents",
+  "title": "Typed police report",
+  "description": "Typed police report",
+  "w": 170,
+  "h": 230,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "police",
+   "investigation",
+   "court"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/police_report.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "mugshot_card",
+  "category": "prop",
+  "subcategory": "documents/police",
+  "group": "documents",
+  "title": "Arrest record card with silhouette photo",
+  "description": "Arrest record card with silhouette photo",
+  "w": 230,
+  "h": 150,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "arrest",
+   "police",
+   "identification"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/mugshot_card.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "passport",
+  "category": "prop",
+  "subcategory": "documents/identity",
+  "group": "documents",
+  "title": "Passport (generic)",
+  "description": "Passport (generic)",
+  "w": 140,
+  "h": 190,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1920-"
+  ],
+  "usable_for": [
+   "spy",
+   "escape",
+   "identity"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/passport.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "id_card",
+  "category": "prop",
+  "subcategory": "documents/identity",
+  "group": "documents",
+  "title": "ID card / licence",
+  "description": "ID card / licence",
+  "w": 200,
+  "h": 130,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1930-"
+  ],
+  "usable_for": [
+   "identity",
+   "fraud"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/id_card.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "receipt",
+  "category": "prop",
+  "subcategory": "documents/finance",
+  "group": "documents",
+  "title": "Receipt",
+  "description": "Receipt",
+  "w": 90,
+  "h": 200,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "fraud",
+   "alibi",
+   "robbery"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/receipt.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "cheque",
+  "category": "prop",
+  "subcategory": "documents/finance",
+  "group": "documents",
+  "title": "Bank cheque",
+  "description": "Bank cheque",
+  "w": 280,
+  "h": 120,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1900-"
+  ],
+  "usable_for": [
+   "fraud",
+   "bribe",
+   "ransom"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/cheque.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "contract",
+  "category": "prop",
+  "subcategory": "documents/legal",
+  "group": "documents",
+  "title": "Contract with seal",
+  "description": "Contract with seal",
+  "w": 170,
+  "h": 230,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "fraud",
+   "business",
+   "court"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/contract.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "newspaper",
+  "category": "prop",
+  "subcategory": "documents/press",
+  "group": "documents",
+  "title": "Newspaper front page",
+  "description": "Newspaper front page",
+  "w": 240,
+  "h": 300,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "news",
+   "scandal",
+   "public"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/newspaper.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "press_clipping",
+  "category": "prop",
+  "subcategory": "documents/press",
+  "group": "documents",
+  "title": "Press clipping",
+  "description": "Press clipping",
+  "w": 170,
+  "h": 200,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "news",
+   "investigation",
+   "board"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/press_clipping.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "photo_polaroid",
+  "category": "prop",
+  "subcategory": "documents/photo",
+  "group": "documents",
+  "title": "Instant photo",
+  "description": "Instant photo",
+  "w": 150,
+  "h": 180,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1960-"
+  ],
+  "usable_for": [
+   "evidence",
+   "board",
+   "victim"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/photo_polaroid.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "photo_bw",
+  "category": "prop",
+  "subcategory": "documents/photo",
+  "group": "documents",
+  "title": "Black and white print",
+  "description": "Black and white print",
+  "w": 200,
+  "h": 150,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1880-"
+  ],
+  "usable_for": [
+   "evidence",
+   "board",
+   "archive"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/photo_bw.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "classified_doc",
+  "category": "prop",
+  "subcategory": "documents/intelligence",
+  "group": "documents",
+  "title": "Classified document",
+  "description": "Classified document",
+  "w": 170,
+  "h": 230,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1930-"
+  ],
+  "usable_for": [
+   "spy",
+   "government",
+   "leak"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/classified_doc.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "typed_sheet",
+  "category": "prop",
+  "subcategory": "documents/office",
+  "group": "documents",
+  "title": "Typewritten sheet",
+  "description": "Typewritten sheet",
+  "w": 170,
+  "h": 230,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1880-1990"
+  ],
+  "usable_for": [
+   "office",
+   "confession",
+   "report"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/typed_sheet.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "diary",
+  "category": "prop",
+  "subcategory": "documents/personal",
+  "group": "documents",
+  "title": "Personal diary",
+  "description": "Personal diary",
+  "w": 220,
+  "h": 160,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "victim",
+   "mystery",
+   "confession"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/diary.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "sketch_plan",
+  "category": "prop",
+  "subcategory": "documents/plan",
+  "group": "documents",
+  "title": "Hand-drawn floor plan",
+  "description": "Hand-drawn floor plan",
+  "w": 240,
+  "h": 180,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "heist",
+   "escape",
+   "investigation"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/sketch_plan.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "blueprint",
+  "category": "prop",
+  "subcategory": "documents/plan",
+  "group": "documents",
+  "title": "Blueprint",
+  "description": "Blueprint",
+  "w": 260,
+  "h": 190,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "heist",
+   "bank",
+   "prison",
+   "escape"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/blueprint.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "ticket",
+  "category": "prop",
+  "subcategory": "documents/travel",
+  "group": "documents",
+  "title": "Train / plane ticket",
+  "description": "Train / plane ticket",
+  "w": 220,
+  "h": 90,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1880-"
+  ],
+  "usable_for": [
+   "travel",
+   "escape",
+   "alibi"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/ticket.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "safe_small",
+  "category": "prop",
+  "subcategory": "crime/robbery",
+  "group": "crime",
+  "title": "Small safe",
+  "description": "Small safe",
+  "w": 200,
+  "h": 220,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "robbery",
+   "bank",
+   "office"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/crime/safe_small.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "jewels",
+  "category": "prop",
+  "subcategory": "crime/robbery",
+  "group": "crime",
+  "title": "Jewellery (necklace and rings)",
+  "description": "Jewellery (necklace and rings)",
+  "w": 170,
+  "h": 90,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "robbery",
+   "heist",
+   "fraud"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/crime/jewels.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "stolen_painting",
+  "category": "prop",
+  "subcategory": "crime/art",
+  "group": "crime",
+  "title": "Framed painting (generic)",
+  "description": "Framed painting (generic)",
+  "w": 240,
+  "h": 190,
+  "anchor": "center",
+  "grips": [
+   [
+    0.05,
+    0.6
+   ],
+   [
+    0.95,
+    0.6
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "art_theft",
+   "museum"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/crime/stolen_painting.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "display_case",
+  "category": "prop",
+  "subcategory": "crime/museum",
+  "group": "crime",
+  "title": "Glass display case",
+  "description": "Glass display case",
+  "w": 260,
+  "h": 300,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "museum",
+   "jewellery",
+   "heist"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/crime/display_case.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "door_lock",
+  "category": "prop",
+  "subcategory": "crime/break_in",
+  "group": "crime",
+  "title": "Door lock and handle",
+  "description": "Door lock and handle",
+  "w": 90,
+  "h": 160,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "break_in",
+   "burglary"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/crime/door_lock.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "lockpick_set",
+  "category": "prop",
+  "subcategory": "crime/break_in",
+  "group": "crime",
+  "title": "Lock picks",
+  "description": "Lock picks",
+  "w": 160,
+  "h": 60,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "burglary",
+   "heist",
+   "escape"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/crime/lockpick_set.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "crowbar",
+  "category": "prop",
+  "subcategory": "crime/break_in",
+  "group": "crime",
+  "title": "Crowbar",
+  "description": "Crowbar",
+  "w": 300,
+  "h": 60,
+  "anchor": "center",
+  "grips": [
+   [
+    0.2,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": true,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "burglary",
+   "break_in",
+   "escape"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/crime/crowbar.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "weapon",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "broken_window",
+  "category": "prop",
+  "subcategory": "crime/break_in",
+  "group": "crime",
+  "title": "Broken window pane",
+  "description": "Broken window pane",
+  "w": 260,
+  "h": 300,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "burglary",
+   "break_in",
+   "crime_scene"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/crime/broken_window.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "shoe_prints",
+  "category": "prop",
+  "subcategory": "crime/crime_scene",
+  "group": "crime",
+  "title": "Shoe prints on the floor",
+  "description": "Shoe prints on the floor",
+  "w": 300,
+  "h": 120,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "crime_scene",
+   "forensic",
+   "chase"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/crime/shoe_prints.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "glass_tumbler",
+  "category": "prop",
+  "subcategory": "crime/domestic",
+  "group": "crime",
+  "title": "Drinking glass",
+  "description": "Drinking glass",
+  "w": 60,
+  "h": 80,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "poisoning",
+   "bar",
+   "domestic"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/crime/glass_tumbler.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "bottle",
+  "category": "prop",
+  "subcategory": "crime/domestic",
+  "group": "crime",
+  "title": "Liquor bottle",
+  "description": "Liquor bottle",
+  "w": 70,
+  "h": 180,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "bar",
+   "domestic",
+   "prohibition"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/crime/bottle.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "suitcase",
+  "category": "prop",
+  "subcategory": "crime/travel",
+  "group": "crime",
+  "title": "Suitcase",
+  "description": "Suitcase",
+  "w": 280,
+  "h": 200,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.05
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "escape",
+   "travel",
+   "ransom"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/crime/suitcase.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "duffel_bag",
+  "category": "prop",
+  "subcategory": "crime/robbery",
+  "group": "crime",
+  "title": "Duffel bag",
+  "description": "Duffel bag",
+  "w": 280,
+  "h": 150,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.1
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "robbery",
+   "heist",
+   "drugs"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/crime/duffel_bag.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "cash_stack",
+  "category": "prop",
+  "subcategory": "crime/money",
+  "group": "crime",
+  "title": "Stacked banknotes",
+  "description": "Stacked banknotes",
+  "w": 180,
+  "h": 90,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "robbery",
+   "ransom",
+   "bribe",
+   "fraud"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/crime/cash_stack.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "cash_briefcase",
+  "category": "prop",
+  "subcategory": "crime/money",
+  "group": "crime",
+  "title": "Open briefcase full of cash",
+  "description": "Open briefcase full of cash",
+  "w": 300,
+  "h": 220,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "ransom",
+   "bribe",
+   "deal"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/crime/cash_briefcase.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "gold_bars",
+  "category": "prop",
+  "subcategory": "crime/money",
+  "group": "crime",
+  "title": "Gold bars",
+  "description": "Gold bars",
+  "w": 220,
+  "h": 100,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "heist",
+   "bank",
+   "smuggling"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/crime/gold_bars.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "cash_register",
+  "category": "prop",
+  "subcategory": "crime/robbery",
+  "group": "crime",
+  "title": "Cash register",
+  "description": "Cash register",
+  "w": 220,
+  "h": 200,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "1890-1990"
+  ],
+  "usable_for": [
+   "robbery",
+   "shop"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/crime/cash_register.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "phone_rotary",
+  "category": "prop",
+  "subcategory": "tech/phone",
+  "group": "tech",
+  "title": "Rotary telephone",
+  "description": "Rotary telephone",
+  "w": 200,
+  "h": 130,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1930-1990"
+  ],
+  "usable_for": [
+   "call",
+   "ransom",
+   "office"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/tech/phone_rotary.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "phone_candlestick",
+  "category": "prop",
+  "subcategory": "tech/phone",
+  "group": "tech",
+  "title": "Candlestick telephone",
+  "description": "Candlestick telephone",
+  "w": 110,
+  "h": 260,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1900-1935"
+  ],
+  "usable_for": [
+   "call",
+   "ransom"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/tech/phone_candlestick.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "shovel",
+  "category": "prop",
+  "subcategory": "crime/tool",
+  "group": "crime",
+  "title": "Shovel",
+  "description": "Shovel",
+  "w": 120,
+  "h": 400,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.1
+   ],
+   [
+    0.5,
+    0.45
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "burial",
+   "escape",
+   "rural"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/crime/shovel.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "ski_mask",
+  "category": "prop",
+  "subcategory": "crime/disguise",
+  "group": "crime",
+  "title": "Balaclava",
+  "description": "Balaclava",
+  "w": 120,
+  "h": 140,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1960-"
+  ],
+  "usable_for": [
+   "robbery",
+   "heist",
+   "kidnapping"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/crime/ski_mask.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "lighter",
+  "category": "prop",
+  "subcategory": "crime/misc",
+  "group": "crime",
+  "title": "Lighter",
+  "description": "Lighter",
+  "w": 60,
+  "h": 90,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1930-"
+  ],
+  "usable_for": [
+   "arson",
+   "noir",
+   "smoking"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/crime/lighter.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "car_sedan_side",
+  "category": "prop",
+  "subcategory": "vehicles/car",
+  "group": "vehicles",
+  "title": "Sedan (side view, era-neutral 1950s)",
+  "description": "Sedan (side view, era-neutral 1950s)",
+  "w": 760,
+  "h": 260,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "1945-1975"
+  ],
+  "usable_for": [
+   "getaway",
+   "chase",
+   "street"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/vehicles/car_sedan_side.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "van_side",
+  "category": "prop",
+  "subcategory": "vehicles/van",
+  "group": "vehicles",
+  "title": "Panel van (side view)",
+  "description": "Panel van (side view)",
+  "w": 760,
+  "h": 330,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "1950-"
+  ],
+  "usable_for": [
+   "kidnapping",
+   "heist",
+   "surveillance"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/vehicles/van_side.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "motorcycle_side",
+  "category": "prop",
+  "subcategory": "vehicles/motorcycle",
+  "group": "vehicles",
+  "title": "Motorcycle (side view)",
+  "description": "Motorcycle (side view)",
+  "w": 420,
+  "h": 240,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "1940-"
+  ],
+  "usable_for": [
+   "chase",
+   "getaway",
+   "gang"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/vehicles/motorcycle_side.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "police_siren",
+  "category": "prop",
+  "subcategory": "vehicles/police",
+  "group": "vehicles",
+  "title": "Rotating police light",
+  "description": "Rotating police light",
+  "w": 140,
+  "h": 90,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "1950-"
+  ],
+  "usable_for": [
+   "police",
+   "chase",
+   "crime_scene"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/vehicles/police_siren.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "cell_door",
+  "category": "prop",
+  "subcategory": "prison/cell",
+  "group": "prison",
+  "title": "Barred cell door",
+  "description": "Barred cell door",
+  "w": 300,
+  "h": 520,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "1880-"
+  ],
+  "usable_for": [
+   "prison",
+   "escape"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/prison/cell_door.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "prison_bunk",
+  "category": "prop",
+  "subcategory": "prison/cell",
+  "group": "prison",
+  "title": "Prison bunk",
+  "description": "Prison bunk",
+  "w": 400,
+  "h": 220,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "1900-"
+  ],
+  "usable_for": [
+   "prison"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/prison/prison_bunk.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "tunnel_hole",
+  "category": "prop",
+  "subcategory": "prison/escape",
+  "group": "prison",
+  "title": "Hole dug in a wall",
+  "description": "Hole dug in a wall",
+  "w": 240,
+  "h": 220,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "escape",
+   "heist"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/prison/tunnel_hole.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "improvised_tools",
+  "category": "prop",
+  "subcategory": "prison/escape",
+  "group": "prison",
+  "title": "Improvised tools (sharpened spoons, drill)",
+  "description": "Improvised tools (sharpened spoons, drill)",
+  "w": 200,
+  "h": 80,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "escape",
+   "prison"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/prison/improvised_tools.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "rope_ladder",
+  "category": "prop",
+  "subcategory": "prison/escape",
+  "group": "prison",
+  "title": "Knotted sheet rope",
+  "description": "Knotted sheet rope",
+  "w": 100,
+  "h": 400,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "escape"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/prison/rope_ladder.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "watchtower",
+  "category": "prop",
+  "subcategory": "prison/exterior",
+  "group": "prison",
+  "title": "Guard watchtower",
+  "description": "Guard watchtower",
+  "w": 300,
+  "h": 700,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "1900-"
+  ],
+  "usable_for": [
+   "prison",
+   "escape",
+   "camp"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/prison/watchtower.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "gavel",
+  "category": "prop",
+  "subcategory": "court/judge",
+  "group": "court",
+  "title": "Judge's gavel and block",
+  "description": "Judge's gavel and block",
+  "w": 200,
+  "h": 110,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "court",
+   "verdict"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/court/gavel.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "witness_stand",
+  "category": "prop",
+  "subcategory": "court/room",
+  "group": "court",
+  "title": "Witness stand",
+  "description": "Witness stand",
+  "w": 300,
+  "h": 360,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "court",
+   "testimony"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/court/witness_stand.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "court_table",
+  "category": "prop",
+  "subcategory": "court/room",
+  "group": "court",
+  "title": "Counsel table",
+  "description": "Counsel table",
+  "w": 420,
+  "h": 200,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "court",
+   "trial"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/court/court_table.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "laptop",
+  "category": "prop",
+  "subcategory": "tech/computer",
+  "group": "tech",
+  "title": "Laptop",
+  "description": "Laptop",
+  "w": 260,
+  "h": 180,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1995-"
+  ],
+  "usable_for": [
+   "hacking",
+   "fraud",
+   "office"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/tech/laptop.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "pc_retro",
+  "category": "prop",
+  "subcategory": "tech/computer",
+  "group": "tech",
+  "title": "Retro PC with CRT",
+  "description": "Retro PC with CRT",
+  "w": 260,
+  "h": 260,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1980-1998"
+  ],
+  "usable_for": [
+   "hacking",
+   "office",
+   "worm"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/tech/pc_retro.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "crt_monitor",
+  "category": "prop",
+  "subcategory": "tech/computer",
+  "group": "tech",
+  "title": "CRT monitor",
+  "description": "CRT monitor",
+  "w": 220,
+  "h": 200,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1975-2005"
+  ],
+  "usable_for": [
+   "surveillance",
+   "hacking",
+   "office"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/tech/crt_monitor.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "server_rack",
+  "category": "prop",
+  "subcategory": "tech/computer",
+  "group": "tech",
+  "title": "Server rack",
+  "description": "Server rack",
+  "w": 220,
+  "h": 460,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": false,
+  "is_weapon": false,
+  "period_fit": [
+   "1995-"
+  ],
+  "usable_for": [
+   "hacking",
+   "fraud",
+   "corporate"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/tech/server_rack.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "tape_reel",
+  "category": "prop",
+  "subcategory": "tech/storage",
+  "group": "tech",
+  "title": "Magnetic tape reel",
+  "description": "Magnetic tape reel",
+  "w": 140,
+  "h": 140,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1950-1990"
+  ],
+  "usable_for": [
+   "spy",
+   "evidence",
+   "computer"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/tech/tape_reel.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "floppy_disk",
+  "category": "prop",
+  "subcategory": "tech/storage",
+  "group": "tech",
+  "title": "Floppy disk",
+  "description": "Floppy disk",
+  "w": 110,
+  "h": 110,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1980-2000"
+  ],
+  "usable_for": [
+   "hacking",
+   "worm",
+   "evidence"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/tech/floppy_disk.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "usb_drive",
+  "category": "prop",
+  "subcategory": "tech/storage",
+  "group": "tech",
+  "title": "USB drive",
+  "description": "USB drive",
+  "w": 120,
+  "h": 44,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "2000-"
+  ],
+  "usable_for": [
+   "hacking",
+   "leak",
+   "evidence"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/tech/usb_drive.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "smartphone",
+  "category": "prop",
+  "subcategory": "tech/phone",
+  "group": "tech",
+  "title": "Smartphone",
+  "description": "Smartphone",
+  "w": 80,
+  "h": 150,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "2008-"
+  ],
+  "usable_for": [
+   "call",
+   "evidence",
+   "modern"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/tech/smartphone.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "spy_camera",
+  "category": "prop",
+  "subcategory": "tech/spy",
+  "group": "tech",
+  "title": "Miniature spy camera",
+  "description": "Miniature spy camera",
+  "w": 120,
+  "h": 50,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1935-1990"
+  ],
+  "usable_for": [
+   "spy"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/tech/spy_camera.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "headset",
+  "category": "prop",
+  "subcategory": "tech/audio",
+  "group": "tech",
+  "title": "Headphones / headset",
+  "description": "Headphones / headset",
+  "w": 160,
+  "h": 150,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1930-"
+  ],
+  "usable_for": [
+   "spy",
+   "radio",
+   "surveillance"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/tech/headset.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "financial_chart",
+  "category": "prop",
+  "subcategory": "tech/finance",
+  "group": "tech",
+  "title": "Financial chart sheet",
+  "description": "Financial chart sheet",
+  "w": 240,
+  "h": 180,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "fraud",
+   "ponzi",
+   "stocks"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/tech/financial_chart.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "bank_statement",
+  "category": "prop",
+  "subcategory": "documents/finance",
+  "group": "documents",
+  "title": "Bank statement",
+  "description": "Bank statement",
+  "w": 170,
+  "h": 230,
+  "anchor": "center",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1900-"
+  ],
+  "usable_for": [
+   "fraud",
+   "embezzlement",
+   "court"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/documents/bank_statement.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "document",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ },
+ {
+  "asset_id": "desk_phone_modern",
+  "category": "prop",
+  "subcategory": "tech/phone",
+  "group": "tech",
+  "title": "Office desk phone",
+  "description": "Office desk phone",
+  "w": 200,
+  "h": 110,
+  "anchor": "bottom",
+  "grips": [
+   [
+    0.5,
+    0.5
+   ]
+  ],
+  "can_grab": true,
+  "is_weapon": false,
+  "period_fit": [
+   "1985-"
+  ],
+  "usable_for": [
+   "office",
+   "call"
+  ],
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "file": "props/tech/desk_phone_modern.svg",
+  "format": "svg",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "prop_type": "accessory",
+  "multiple_views": false,
+  "allowed_combinations": [
+   "actor_take",
+   "actor_stash",
+   "actor_walk.carry",
+   "composer.item",
+   "insert"
+  ],
+  "notes": ""
+ }
+]

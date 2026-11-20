@@ -1,0 +1,1420 @@
+[
+ {
+  "asset_id": "interrogation_room",
+  "category": "background",
+  "subcategory": "interiors/police",
+  "title": "Interrogation room with one-way mirror",
+  "period_fit": [
+   "1930-"
+  ],
+  "usable_for": [
+   "interrogation",
+   "confession",
+   "police"
+  ],
+  "keywords": [
+   "interrogat",
+   "question",
+   "confess",
+   "interview room"
+  ],
+  "anchors": {
+   "floor": 0.724,
+   "surfaces": [
+    {
+     "type": "table",
+     "x": 0.5,
+     "y": 0.6
+    }
+   ],
+   "seats": [
+    0.3,
+    0.7
+   ]
+  },
+  "mood": "tense",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/police/interrogation_room/back.svg",
+   "front": "backgrounds/interiors/police/interrogation_room/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/police/interrogation_room/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Interrogation room with one-way mirror"
+ },
+ {
+  "asset_id": "police_office_classic",
+  "category": "background",
+  "subcategory": "interiors/police",
+  "title": "Police squad room (1930–1970)",
+  "period_fit": [
+   "1925-1975"
+  ],
+  "usable_for": [
+   "police",
+   "investigation",
+   "detective"
+  ],
+  "keywords": [
+   "police station",
+   "precinct",
+   "squad",
+   "headquarters",
+   "bureau"
+  ],
+  "anchors": {
+   "floor": 0.724,
+   "surfaces": [
+    {
+     "type": "desk",
+     "x": 0.3,
+     "y": 0.62
+    },
+    {
+     "type": "desk",
+     "x": 0.78,
+     "y": 0.62
+    }
+   ]
+  },
+  "mood": "neutral",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/police/police_office_classic/back.svg",
+   "front": "backgrounds/interiors/police/police_office_classic/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/police/police_office_classic/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Police squad room (1930–1970)"
+ },
+ {
+  "asset_id": "police_office_modern",
+  "category": "background",
+  "subcategory": "interiors/police",
+  "title": "Police office (1980–2010) with computers",
+  "period_fit": [
+   "1980-"
+  ],
+  "usable_for": [
+   "police",
+   "investigation",
+   "detective",
+   "fbi"
+  ],
+  "keywords": [
+   "police",
+   "fbi",
+   "agents",
+   "task force",
+   "office"
+  ],
+  "anchors": {
+   "floor": 0.724,
+   "surfaces": [
+    {
+     "type": "desk",
+     "x": 0.3,
+     "y": 0.62
+    },
+    {
+     "type": "desk",
+     "x": 0.78,
+     "y": 0.62
+    }
+   ]
+  },
+  "mood": "neutral",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/police/police_office_modern/back.svg",
+   "front": "backgrounds/interiors/police/police_office_modern/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/police/police_office_modern/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Police office (1980–2010) with computers"
+ },
+ {
+  "asset_id": "detective_office",
+  "category": "background",
+  "subcategory": "interiors/police",
+  "title": "Private detective's office (noir)",
+  "period_fit": [
+   "1920-1965"
+  ],
+  "usable_for": [
+   "detective",
+   "noir",
+   "investigation"
+  ],
+  "keywords": [
+   "detective",
+   "private eye",
+   "investigator's office"
+  ],
+  "anchors": {
+   "floor": 0.724,
+   "surfaces": [
+    {
+     "type": "desk",
+     "x": 0.55,
+     "y": 0.6
+    }
+   ],
+   "seats": [
+    0.55
+   ]
+  },
+  "mood": "noir",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/police/detective_office/back.svg",
+   "front": "backgrounds/interiors/police/detective_office/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/police/detective_office/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Private detective's office (noir)"
+ },
+ {
+  "asset_id": "prison_cell",
+  "category": "background",
+  "subcategory": "interiors/prison",
+  "title": "Prison cell (concrete, bunk, bars in front)",
+  "period_fit": [
+   "1900-"
+  ],
+  "usable_for": [
+   "prison",
+   "escape",
+   "inmate"
+  ],
+  "keywords": [
+   "cell",
+   "prison",
+   "jail",
+   "inmate",
+   "penitentiary"
+  ],
+  "anchors": {
+   "floor": 0.724,
+   "wall_slots": [
+    {
+     "type": "vent",
+     "x": 0.3,
+     "y": 0.6
+    }
+   ],
+   "surfaces": [
+    {
+     "type": "shelf",
+     "x": 0.75,
+     "y": 0.52
+    }
+   ]
+  },
+  "mood": "tense",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/prison/prison_cell/back.svg",
+   "front": "backgrounds/interiors/prison/prison_cell/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/prison/prison_cell/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Prison cell (concrete, bunk, bars in front)"
+ },
+ {
+  "asset_id": "prison_corridor_tiers",
+  "category": "background",
+  "subcategory": "interiors/prison",
+  "title": "Cell block corridor with tiers",
+  "period_fit": [
+   "1900-"
+  ],
+  "usable_for": [
+   "prison",
+   "guard",
+   "escape"
+  ],
+  "keywords": [
+   "cell block",
+   "corridor",
+   "tier",
+   "prison corridor"
+  ],
+  "anchors": {
+   "floor": 0.75
+  },
+  "mood": "neutral",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/prison/prison_corridor_tiers/back.svg",
+   "front": "backgrounds/interiors/prison/prison_corridor_tiers/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/prison/prison_corridor_tiers/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Cell block corridor with tiers"
+ },
+ {
+  "asset_id": "prison_yard",
+  "category": "background",
+  "subcategory": "exteriors/prison",
+  "title": "Prison yard with walls and watchtower",
+  "period_fit": [
+   "1900-"
+  ],
+  "usable_for": [
+   "prison",
+   "escape",
+   "riot"
+  ],
+  "keywords": [
+   "yard",
+   "prison yard",
+   "recreation"
+  ],
+  "anchors": {
+   "floor": 0.78
+  },
+  "mood": "cold",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/exteriors/prison/prison_yard/back.svg",
+   "front": "backgrounds/exteriors/prison/prison_yard/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/exteriors/prison/prison_yard/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Prison yard with walls and watchtower"
+ },
+ {
+  "asset_id": "living_room",
+  "category": "background",
+  "subcategory": "interiors/home",
+  "title": "Living room (mid-century)",
+  "period_fit": [
+   "1940-1980"
+  ],
+  "usable_for": [
+   "domestic",
+   "family",
+   "murder",
+   "disappearance"
+  ],
+  "keywords": [
+   "living room",
+   "home",
+   "house",
+   "family",
+   "apartment"
+  ],
+  "anchors": {
+   "floor": 0.724,
+   "surfaces": [
+    {
+     "type": "table",
+     "x": 0.68,
+     "y": 0.66
+    }
+   ],
+   "seats": [
+    0.3
+   ],
+   "door": 0.88
+  },
+  "mood": "neutral",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/home/living_room/back.svg",
+   "front": "backgrounds/interiors/home/living_room/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/home/living_room/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Living room (mid-century)"
+ },
+ {
+  "asset_id": "kitchen",
+  "category": "background",
+  "subcategory": "interiors/home",
+  "title": "Kitchen",
+  "period_fit": [
+   "1930-"
+  ],
+  "usable_for": [
+   "domestic",
+   "poisoning",
+   "family"
+  ],
+  "keywords": [
+   "kitchen",
+   "dinner",
+   "poison"
+  ],
+  "anchors": {
+   "floor": 0.724,
+   "surfaces": [
+    {
+     "type": "counter",
+     "x": 0.35,
+     "y": 0.6
+    },
+    {
+     "type": "table",
+     "x": 0.75,
+     "y": 0.66
+    }
+   ]
+  },
+  "mood": "neutral",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/home/kitchen/back.svg",
+   "front": "backgrounds/interiors/home/kitchen/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/home/kitchen/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Kitchen"
+ },
+ {
+  "asset_id": "bedroom_motel",
+  "category": "background",
+  "subcategory": "interiors/home",
+  "title": "Motel / hotel room",
+  "period_fit": [
+   "1950-"
+  ],
+  "usable_for": [
+   "hideout",
+   "affair",
+   "murder",
+   "fugitive"
+  ],
+  "keywords": [
+   "motel",
+   "hotel",
+   "room",
+   "bedroom",
+   "hideout"
+  ],
+  "anchors": {
+   "floor": 0.724,
+   "surfaces": [
+    {
+     "type": "table",
+     "x": 0.82,
+     "y": 0.64
+    }
+   ],
+   "containers": [
+    {
+     "type": "suitcase",
+     "x": 0.25
+    }
+   ]
+  },
+  "mood": "noir",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/home/bedroom_motel/back.svg",
+   "front": "backgrounds/interiors/home/bedroom_motel/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/home/bedroom_motel/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Motel / hotel room"
+ },
+ {
+  "asset_id": "basement",
+  "category": "background",
+  "subcategory": "interiors/home",
+  "title": "Basement / cellar",
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "hideout",
+   "kidnapping",
+   "murder",
+   "storage"
+  ],
+  "keywords": [
+   "basement",
+   "cellar",
+   "crawl space"
+  ],
+  "anchors": {
+   "floor": 0.724,
+   "containers": [
+    {
+     "type": "crate",
+     "x": 0.7
+    }
+   ]
+  },
+  "mood": "dread",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/home/basement/back.svg",
+   "front": "backgrounds/interiors/home/basement/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/home/basement/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Basement / cellar"
+ },
+ {
+  "asset_id": "bank_lobby",
+  "category": "background",
+  "subcategory": "interiors/institutions",
+  "title": "Bank lobby with teller windows and vault door",
+  "period_fit": [
+   "1900-"
+  ],
+  "usable_for": [
+   "robbery",
+   "fraud",
+   "heist"
+  ],
+  "keywords": [
+   "bank",
+   "teller",
+   "vault",
+   "lobby"
+  ],
+  "anchors": {
+   "floor": 0.724,
+   "surfaces": [
+    {
+     "type": "counter",
+     "x": 0.5,
+     "y": 0.6
+    }
+   ],
+   "containers": [
+    {
+     "type": "safe",
+     "x": 0.85
+    }
+   ]
+  },
+  "mood": "neutral",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/institutions/bank_lobby/back.svg",
+   "front": "backgrounds/interiors/institutions/bank_lobby/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/institutions/bank_lobby/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Bank lobby with teller windows and vault door"
+ },
+ {
+  "asset_id": "museum_hall",
+  "category": "background",
+  "subcategory": "interiors/institutions",
+  "title": "Museum hall with paintings and display cases",
+  "period_fit": [
+   "1850-"
+  ],
+  "usable_for": [
+   "art_theft",
+   "heist",
+   "museum"
+  ],
+  "keywords": [
+   "museum",
+   "gallery",
+   "exhibit",
+   "art"
+  ],
+  "anchors": {
+   "floor": 0.724,
+   "wall_slots": [
+    {
+     "type": "frame",
+     "x": 0.25,
+     "y": 0.42
+    },
+    {
+     "type": "frame",
+     "x": 0.72,
+     "y": 0.42
+    }
+   ]
+  },
+  "mood": "neutral",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/institutions/museum_hall/back.svg",
+   "front": "backgrounds/interiors/institutions/museum_hall/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/institutions/museum_hall/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Museum hall with paintings and display cases"
+ },
+ {
+  "asset_id": "courtroom_hall",
+  "category": "background",
+  "subcategory": "interiors/institutions",
+  "title": "Courtroom (judge's bench, flags, gallery)",
+  "period_fit": [
+   "1880-"
+  ],
+  "usable_for": [
+   "trial",
+   "verdict",
+   "testimony"
+  ],
+  "keywords": [
+   "court",
+   "trial",
+   "judge",
+   "jury",
+   "verdict",
+   "sentenced",
+   "testified"
+  ],
+  "anchors": {
+   "floor": 0.724,
+   "surfaces": [
+    {
+     "type": "table",
+     "x": 0.5,
+     "y": 0.66
+    }
+   ]
+  },
+  "mood": "neutral",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/institutions/courtroom_hall/back.svg",
+   "front": "backgrounds/interiors/institutions/courtroom_hall/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/institutions/courtroom_hall/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Courtroom (judge's bench, flags, gallery)"
+ },
+ {
+  "asset_id": "archive_room",
+  "category": "background",
+  "subcategory": "interiors/institutions",
+  "title": "Archive / records room",
+  "period_fit": [
+   "1900-"
+  ],
+  "usable_for": [
+   "investigation",
+   "cold_case",
+   "documents"
+  ],
+  "keywords": [
+   "archive",
+   "records",
+   "files",
+   "cold case",
+   "evidence room"
+  ],
+  "anchors": {
+   "floor": 0.724,
+   "surfaces": [
+    {
+     "type": "table",
+     "x": 0.5,
+     "y": 0.64
+    }
+   ]
+  },
+  "mood": "neutral",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/institutions/archive_room/back.svg",
+   "front": "backgrounds/interiors/institutions/archive_room/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/institutions/archive_room/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Archive / records room"
+ },
+ {
+  "asset_id": "forensic_lab",
+  "category": "background",
+  "subcategory": "interiors/institutions",
+  "title": "Forensic lab / morgue",
+  "period_fit": [
+   "1950-"
+  ],
+  "usable_for": [
+   "forensic",
+   "autopsy",
+   "evidence"
+  ],
+  "keywords": [
+   "lab",
+   "forensic",
+   "morgue",
+   "autopsy",
+   "coroner",
+   "medical examiner"
+  ],
+  "anchors": {
+   "floor": 0.724,
+   "surfaces": [
+    {
+     "type": "table",
+     "x": 0.5,
+     "y": 0.66
+    }
+   ]
+  },
+  "mood": "cold",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/institutions/forensic_lab/back.svg",
+   "front": "backgrounds/interiors/institutions/forensic_lab/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/institutions/forensic_lab/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Forensic lab / morgue"
+ },
+ {
+  "asset_id": "newsroom_office",
+  "category": "background",
+  "subcategory": "interiors/institutions",
+  "title": "Newspaper newsroom",
+  "period_fit": [
+   "1920-1990"
+  ],
+  "usable_for": [
+   "press",
+   "scandal",
+   "headline"
+  ],
+  "keywords": [
+   "newsroom",
+   "newspaper",
+   "editor",
+   "reporter",
+   "press"
+  ],
+  "anchors": {
+   "floor": 0.724,
+   "surfaces": [
+    {
+     "type": "desk",
+     "x": 0.3,
+     "y": 0.62
+    },
+    {
+     "type": "desk",
+     "x": 0.75,
+     "y": 0.62
+    }
+   ]
+  },
+  "mood": "neutral",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/institutions/newsroom_office/back.svg",
+   "front": "backgrounds/interiors/institutions/newsroom_office/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/institutions/newsroom_office/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Newspaper newsroom"
+ },
+ {
+  "asset_id": "executive_office",
+  "category": "background",
+  "subcategory": "interiors/business",
+  "title": "Executive / corporate office",
+  "period_fit": [
+   "1960-"
+  ],
+  "usable_for": [
+   "fraud",
+   "ponzi",
+   "corporate"
+  ],
+  "keywords": [
+   "executive",
+   "ceo",
+   "corporate",
+   "boardroom",
+   "firm",
+   "office",
+   "headquarters"
+  ],
+  "anchors": {
+   "floor": 0.724,
+   "surfaces": [
+    {
+     "type": "desk",
+     "x": 0.55,
+     "y": 0.62
+    }
+   ],
+   "containers": [
+    {
+     "type": "safe",
+     "x": 0.12
+    }
+   ]
+  },
+  "mood": "neutral",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/business/executive_office/back.svg",
+   "front": "backgrounds/interiors/business/executive_office/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/business/executive_office/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Executive / corporate office"
+ },
+ {
+  "asset_id": "street_rain_night",
+  "category": "background",
+  "subcategory": "exteriors/street",
+  "title": "Rainy city street at night (wet reflections)",
+  "period_fit": [
+   "1920-"
+  ],
+  "usable_for": [
+   "noir",
+   "chase",
+   "murder",
+   "stakeout"
+  ],
+  "keywords": [
+   "street",
+   "rain",
+   "night",
+   "city",
+   "sidewalk",
+   "downtown"
+  ],
+  "anchors": {
+   "floor": 0.76
+  },
+  "mood": "noir",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/exteriors/street/street_rain_night/back.svg",
+   "front": "backgrounds/exteriors/street/street_rain_night/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/exteriors/street/street_rain_night/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Rainy city street at night (wet reflections)"
+ },
+ {
+  "asset_id": "alley_night",
+  "category": "background",
+  "subcategory": "exteriors/street",
+  "title": "Back alley at night (fire escape, dumpster)",
+  "period_fit": [
+   "1920-"
+  ],
+  "usable_for": [
+   "murder",
+   "deal",
+   "chase",
+   "gang"
+  ],
+  "keywords": [
+   "alley",
+   "backstreet",
+   "behind the"
+  ],
+  "anchors": {
+   "floor": 0.76,
+   "containers": [
+    {
+     "type": "crate",
+     "x": 0.72
+    }
+   ]
+  },
+  "mood": "dread",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/exteriors/street/alley_night/back.svg",
+   "front": "backgrounds/exteriors/street/alley_night/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/exteriors/street/alley_night/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Back alley at night (fire escape, dumpster)"
+ },
+ {
+  "asset_id": "train_station",
+  "category": "background",
+  "subcategory": "exteriors/transport",
+  "title": "Train station platform",
+  "period_fit": [
+   "1890-"
+  ],
+  "usable_for": [
+   "escape",
+   "travel",
+   "meeting",
+   "spy"
+  ],
+  "keywords": [
+   "train",
+   "station",
+   "platform",
+   "railway",
+   "depot"
+  ],
+  "anchors": {
+   "floor": 0.78
+  },
+  "mood": "neutral",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/exteriors/transport/train_station/back.svg",
+   "front": "backgrounds/exteriors/transport/train_station/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/exteriors/transport/train_station/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Train station platform"
+ },
+ {
+  "asset_id": "harbor_dock",
+  "category": "background",
+  "subcategory": "exteriors/transport",
+  "title": "Harbor dock at dusk",
+  "period_fit": [
+   "1880-"
+  ],
+  "usable_for": [
+   "smuggling",
+   "escape",
+   "body_found"
+  ],
+  "keywords": [
+   "harbor",
+   "dock",
+   "port",
+   "pier",
+   "wharf",
+   "ship"
+  ],
+  "anchors": {
+   "floor": 0.78,
+   "containers": [
+    {
+     "type": "crate",
+     "x": 0.2
+    }
+   ]
+  },
+  "mood": "cold",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/exteriors/transport/harbor_dock/back.svg",
+   "front": "backgrounds/exteriors/transport/harbor_dock/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/exteriors/transport/harbor_dock/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Harbor dock at dusk"
+ },
+ {
+  "asset_id": "forest_clearing",
+  "category": "background",
+  "subcategory": "exteriors/nature",
+  "title": "Forest clearing (search area)",
+  "period_fit": [
+   "any"
+  ],
+  "usable_for": [
+   "disappearance",
+   "search",
+   "body_found",
+   "burial"
+  ],
+  "keywords": [
+   "forest",
+   "woods",
+   "clearing",
+   "search party",
+   "trail"
+  ],
+  "anchors": {
+   "floor": 0.78
+  },
+  "mood": "mystery",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/exteriors/nature/forest_clearing/back.svg",
+   "front": "backgrounds/exteriors/nature/forest_clearing/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/exteriors/nature/forest_clearing/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Forest clearing (search area)"
+ },
+ {
+  "asset_id": "highway_night",
+  "category": "background",
+  "subcategory": "exteriors/road",
+  "title": "Two-lane highway at night",
+  "period_fit": [
+   "1930-"
+  ],
+  "usable_for": [
+   "chase",
+   "getaway",
+   "accident",
+   "hitchhiking"
+  ],
+  "keywords": [
+   "highway",
+   "road",
+   "route",
+   "interstate",
+   "drove"
+  ],
+  "anchors": {
+   "floor": 0.8
+  },
+  "mood": "tense",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/exteriors/road/highway_night/back.svg",
+   "front": "backgrounds/exteriors/road/highway_night/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/exteriors/road/highway_night/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Two-lane highway at night"
+ },
+ {
+  "asset_id": "rooftop_night",
+  "category": "background",
+  "subcategory": "exteriors/urban",
+  "title": "City rooftop at night",
+  "period_fit": [
+   "1920-"
+  ],
+  "usable_for": [
+   "escape",
+   "chase",
+   "surveillance",
+   "sniper"
+  ],
+  "keywords": [
+   "roof",
+   "rooftop",
+   "climbed"
+  ],
+  "anchors": {
+   "floor": 0.76
+  },
+  "mood": "tense",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/exteriors/urban/rooftop_night/back.svg",
+   "front": "backgrounds/exteriors/urban/rooftop_night/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/exteriors/urban/rooftop_night/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "City rooftop at night"
+ },
+ {
+  "asset_id": "warehouse",
+  "category": "background",
+  "subcategory": "interiors/industrial",
+  "title": "Warehouse with crates",
+  "period_fit": [
+   "1900-"
+  ],
+  "usable_for": [
+   "smuggling",
+   "hideout",
+   "deal",
+   "heist"
+  ],
+  "keywords": [
+   "warehouse",
+   "storage",
+   "depot",
+   "garage",
+   "hangar"
+  ],
+  "anchors": {
+   "floor": 0.724,
+   "containers": [
+    {
+     "type": "crate",
+     "x": 0.25
+    },
+    {
+     "type": "crate",
+     "x": 0.75
+    }
+   ]
+  },
+  "mood": "dread",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/industrial/warehouse/back.svg",
+   "front": "backgrounds/interiors/industrial/warehouse/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/industrial/warehouse/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Warehouse with crates"
+ }
+]

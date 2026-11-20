@@ -1,0 +1,16 @@
+{
+ "floor": 0.724,
+ "surfaces": [
+  {
+   "type": "table",
+   "x": 0.82,
+   "y": 0.64
+  }
+ ],
+ "containers": [
+  {
+   "type": "suitcase",
+   "x": 0.25
+  }
+ ]
+}

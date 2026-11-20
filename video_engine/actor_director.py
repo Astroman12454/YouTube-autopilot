@@ -17,7 +17,7 @@ from __future__ import annotations
 import math
 import re
 
-from . import costume
+from . import asset_library, costume
 
 W, H = 1080, 1920
 GROUND = 1390
@@ -34,7 +34,7 @@ V = {   # verbos y sustantivos (frase narrada del plano)
     "write": r"\b(wr[io]te|written|writing|letter|note|signed|forg\w*|typed|ransom note|contacted|mailed)\b",
     "work": r"\b(carv\w*|dug|digg\w*|chisel\w*|drill\w*|stitch\w*|sew\w*|built|build\w*|made|mak\w*|cut|cutting|widen\w*|repair\w*|assembl\w*|craft\w*|forg(?:ed|ing) (?:a|the) key)\b",
     "plan": r"\b(plann\w*|plott\w*|schem\w*|prepar\w*|stud(?:y|ied)|map\w*|recruit\w*|met|meet\w*|partner\w*|join\w*|conspir\w*)\b",
-    "read": r"\b(read|reads|newspaper|headlines?|article|reported|studied|reviewed|count\w*|check\w*|records?|ledgers?|accounts?)\b",
+    "read": r"\b(read|reads|newspaper|headlines?|article|reported|studied|reviewed|count(?:ed|ing|s)?|check(?:ed|ing|s)?|records?|ledgers?|accounts?)\b",
     "phone": r"\b(call\w*|phon\w*|telephon\w*|dial\w*)\b",
     "point": r"\b(identif\w*|accus\w*|point\w*|recogni[sz]\w*|picked out)\b",
     "talk": r"\b(told|said|say[s]?|confess\w*|question\w*|interrogat\w*|ask\w*|testif\w*|denied|claim\w*|admit\w*|explain\w*|argu\w*|interview\w*|warn\w*|order\w*|demand\w*|negotiat\w*|convinc\w*|promis\w*|offer\w*|persuad\w*|bribe\w*|paid|pay\w*)\b",
@@ -102,7 +102,8 @@ def choose_set(sb: dict, sc: dict) -> str | None:
         return "building_exit"
     if re.search(r"\b(corridors?|hallways?|halls?|passages?)\b", seg + " " + loc):
         return "service_corridor"
-    if re.search(r"\b(room|apartment|flat|home|bedroom|attic|lodging|boarding house|hotel room)\b", both) and (
+    home = r"\b(bed ?room|living room|hotel room|(?:his|her|their) room|apartment|flat|home|attic|lodging|boarding house)\b"
+    if re.search(home, both) and not re.search(r"\b(interrogation|court|class|board|waiting|control|evidence|operating)\s+room\b", both) and (
             V["stash"].search(seg) or V["write"].search(seg) or V["phone"].search(seg) or V["read"].search(seg) or V["talk"].search(seg)):
         return "period_room"
     if V["write"].search(seg) and not re.search(r"\b(museum|gallery|office|bank|court)\b", both):
@@ -116,9 +117,12 @@ def assign_sets(sb: dict) -> list[str]:
         if sc.get("shot_type", "reconstruction_3d") != "reconstruction_3d":
             continue
         st = sc.setdefault("staging", {})
-        if st.get("setting") and st["setting"] not in SET_ANCHORS:
+        if st.get("setting") and st["setting"] not in SET_ANCHORS and not str(st["setting"]).startswith("lib:"):
             continue
         name = st.get("setting") or choose_set(sb, sc)
+        if not name:
+            lib = asset_library.background_for(sb, sc, costume.year_of(sb, None))
+            name = f"lib:{lib}" if lib else None
         if not name:
             continue
         st["setting"] = name
@@ -129,8 +133,16 @@ def assign_sets(sb: dict) -> list[str]:
 
 # ------------------------------------------------------------------ 2) acción con personaje
 def _anchors(sc: dict) -> dict:
-    """Objetos del decorado compuesto (spec) en coordenadas normalizadas: pared, superficies, contenedores."""
+    """Objetos del decorado en coordenadas normalizadas: pared, superficies, contenedores (decorado compuesto o fondo
+    de la biblioteca)."""
     st = sc.get("staging") or {}
+    if str(st.get("setting", "")).startswith("lib:"):
+        info = asset_library.background_info(st["setting"][4:]) or {}
+        an = info.get("anchors", {})
+        fl = an.get("floor", GROUND / H)
+        return {"wall": [{"type": w.get("type", "frame"), "x": w["x"], "y": w["y"], "item": {}} for w in an.get("wall_slots", [])],
+                "surface": [{"type": x.get("type", "table"), "x": x["x"], "y": x["y"], "floor": fl, "item": {}} for x in an.get("surfaces", [])],
+                "container": [{"type": x.get("type", "crate"), "x": x["x"], "floor": fl, "item": {}} for x in an.get("containers", [])], "top": []}
     items = (st.get("spec") or {}).get("items", []) or []
     out = {"wall": [], "surface": [], "container": [], "top": []}
     for it in items:
@@ -186,6 +198,7 @@ def _steps(at: float, period: float, dur: float, gain: float, end: float | None 
 
 EMPTY = re.compile(r"\b(nobody|no one|empty|deserted|without people|unoccupied|abandoned)\b")
 PASSIVE_Q = re.compile(r"\b(was|were|been|being)\s+(question\w*|interrogat\w*|interview\w*|arrest\w*|detain\w*)")
+ACTIVE_Q = re.compile(r"\b(detectives?|police|officers?|agents?|investigators?|inspectors?|fbi|prosecutors?)\b[^.]{0,30}?\b(question\w*|interrogat\w*|interview\w*|grill\w*)\s+(?:the\s+|a\s+|an\s+)?(\w+)")
 
 
 def _implied_figures(sb: dict, sc: dict, seg: str, casts: dict) -> list[dict]:
@@ -197,6 +210,16 @@ def _implied_figures(sb: dict, sc: dict, seg: str, casts: dict) -> list[dict]:
     Nunca si el plano pide estar vacío."""
     if EMPTY.search(" ".join([seg, (sc.get("visual_prompt") or "").lower()])):
         return []
+    m = ACTIVE_Q.search(seg)
+    if m:   # «los detectives interrogaron a X»: investigador + X (del reparto si existe; si no, silueta)
+        casts.setdefault("_investigator", {"cast_id": "_investigator", "representation": "generic_figure",
+                                           "visual_description": "inspector questioning a witness"})
+        who = next((c for c in casts.values() if m.group(3) in (str(c.get("cast_id", "")) + " " + str(c.get("visual_description", ""))).lower()
+                    and not str(c.get("cast_id", "")).startswith("_")), None)
+        if not who:
+            casts.setdefault("_witness", {"cast_id": "_witness", "representation": "silhouette", "visual_description": "person being questioned"})
+            who = casts["_witness"]
+        return [{"cast_id": "_investigator", "start": [-0.7, 0.1]}, {"cast_id": who["cast_id"], "start": [0.7, 0.15]}]
     if PASSIVE_Q.search(seg):
         casts.setdefault("_investigator", {"cast_id": "_investigator", "representation": "generic_figure",
                                            "visual_description": "inspector questioning a witness"})
@@ -212,7 +235,7 @@ def _implied_figures(sb: dict, sc: dict, seg: str, casts: dict) -> list[dict]:
     return []
 
 
-def choose_verb(seg: str, people: int = 1) -> str:
+def choose_verb(seg: str, people: int = 1, has_obj: bool | None = None) -> str:
     """Acción principal: la del primer verbo con objeto/interacción; si no, comunicación; si no, movimiento; si no, reposo."""
     if V["work"].search(seg) and not V["take"].search(seg):
         return "work"
@@ -220,7 +243,7 @@ def choose_verb(seg: str, people: int = 1) -> str:
         return "talk" if people > 1 else "read"
     order = ["take", "stash", "write", "phone", "read", "point", "talk", "walk"]
     hits = {k: _first(V[k], seg) for k in order}
-    obj = _kind(seg, OBJ)
+    obj = _kind(seg, OBJ) or (asset_library.prop_for(seg) if has_obj is None else has_obj)
     if V["walk"].search(seg) and V["carry"].search(seg) and obj and hits["walk"] < 10 ** 6:
         return "walk"                     # «lo envolvió y salió andando»: la acción visible es salir con el objeto
     for k in ("take", "stash"):
@@ -239,8 +262,11 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     setting = st.get("setting") or ""
     casts = _cast_by_id(sb)
     figs = [f for f in (st.get("figures") or []) if f.get("cast_id") in casts]
-    premium = setting in SET_ANCHORS
+    lib = setting.startswith("lib:")
+    premium = setting in SET_ANCHORS or lib
     seg = _seg_text(sb, sc)
+    if (PASSIVE_Q.search(seg) or ACTIVE_Q.search(seg)) and not EMPTY.search(seg):
+        figs = _implied_figures(sb, sc, seg, casts)   # «X fue interrogado»: investigador + interrogado, aunque el plano traiga otra figura
     if not figs and not premium:
         figs = _implied_figures(sb, sc, seg, casts)
         if not figs:
@@ -259,8 +285,11 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     main = casts[figs[0]["cast_id"]] if figs else _main_cast(sb)
     if not main:
         return None
-    verb = "talk" if PASSIVE_Q.search(seg) else choose_verb(seg, max(1, len(figs)))
+    verb = "talk" if (PASSIVE_Q.search(seg) or ACTIVE_Q.search(seg)) else choose_verb(seg, max(1, len(figs)))
     obj = _kind(seg, OBJ) or "bundle"
+    libprop = asset_library.prop_for(seg) if obj == "bundle" else None
+    if libprop:
+        obj = "lib"
     portrait = "gioconda" if "mona lisa" in (seg + " " + str((sb.get("case") or {}).get("title", ""))).lower() else None
     look = costume.look_for(sb, main)
     seed = sum(map(ord, str(main.get("cast_id")))) % 17
@@ -270,12 +299,14 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
 
     # posición del protagonista
     if premium:
-        floor = SET_ANCHORS[setting]["floor"]
+        floor = (asset_library.background_info(setting[4:]) or {}).get("anchors", {}).get("floor", GROUND / H) if lib else SET_ANCHORS[setting]["floor"]
         mx, my, ms = 0.4, floor, 1.0
     else:
         mx, my, ms = _figure_place(figs[0])
         floor = my
     base = {"look": look, "seed": seed, "why": verb}
+    if libprop:   # el actor coge/lleva/guarda el objeto real de la biblioteca (SVG en assets/orynax)
+        base.update(asset_file=libprop["file"], asset_w=libprop["w"], asset_h=libprop["h"], asset_id=libprop["asset_id"])
 
     if verb == "take":
         at = min(_cue(words, V["take"], lead, dur, 0.4), 0.6)
@@ -367,7 +398,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         camera = _cam(dur, 1.1, 1.28, mx, floor - 0.2, dur * 0.4) if not premium else camera
     else:   # walk
         run = bool(V["run"].search(seg))
-        carry = bool(V["carry"].search(seg) and _kind(seg, OBJ))
+        carry = bool(V["carry"].search(seg) and (_kind(seg, OBJ) or libprop))
         wrapped = bool(re.search(r"\b(wrapp\w*|conceal\w*|hid\w*|under (?:his|her)|covered)\b", seg))
         if setting == "service_corridor":
             a = {"type": "actor_walk", "at": 0.1, "x": 0.28, "x2": 0.52, "y": floor - 0.005, "dur": round(dur, 2), "scale": 1.05, "period": 1.05,
@@ -389,7 +420,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
                 amp = max(0.45, dist * per / (STRIDE * scale * travel))
             per = round(max(0.55 if run else 0.85, per), 3)
             a = {"type": "actor_walk", "at": 0.1, "x": x0, "x2": x2, "y": floor, "dur": round(dur, 2), "scale": scale,
-                 "period": per, "amp": round(amp, 3), "carry": carry, "kind": "bundle" if wrapped else (_kind(seg, OBJ) or "bundle"), "portrait": portrait, "expr": "nervous" if carry or run else "neutral",
+                 "period": per, "amp": round(amp, 3), "carry": carry, "kind": "bundle" if wrapped else ("lib" if libprop else (_kind(seg, OBJ) or "bundle")), "portrait": portrait, "expr": "nervous" if carry or run else "neutral",
                  "glance": round(dur * 0.45, 2) if carry else None, **base}
             a = {k: v for k, v in a.items() if v is not None}
             if premium:
