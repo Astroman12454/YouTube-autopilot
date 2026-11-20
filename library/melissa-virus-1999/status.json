@@ -1,7 +1,7 @@
 {
   "state": "storyboarded",
-  "episode_id": "2026-11-20-melissa-virus-1999-01-en",
-  "storyboard": "storyboards/2026-11-20-melissa-virus-1999-01-en.json",
+  "episode_id": "2026-11-19-melissa-virus-1999-01-en",
+  "storyboard": "storyboards/2026-11-19-melissa-virus-1999-01-en.json",
   "music": "dark_trap",
-  "notes": "Storyboard por Claude (20/11/2026). 8 reconstrucciones + 2 paneles (evidence_board, document)."
+  "notes": "Storyboard por Claude (20/11/2026): 8 reconstrucciones con ilustracion IA + 2 paneles. Usa el mismo nombre que el borrador de feature/director para sustituirlo en la cola (aquel era solo tarjetas). Vista previa: previews/2026-11-20-melissa-virus-1999-01-en en renders."
 }
