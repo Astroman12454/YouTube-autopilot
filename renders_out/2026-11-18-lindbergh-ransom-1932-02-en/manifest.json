@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "episode_id": "2026-11-18-lindbergh-ransom-1932-02-en",
   "status": "succeeded",
-  "ready_for_publish": false,
+  "ready_for_publish": true,
   "warnings": [],
   "scenes": [
     {
@@ -96,7 +96,7 @@
       {
         "name": "duration",
         "passed": true,
-        "detail": "46.63s"
+        "detail": "40.87s"
       },
       {
         "name": "audio_stream",
@@ -113,18 +113,28 @@
     "synthetic_media": true
   },
   "visual_director": [
-    "director visual: gemini-flash-latest → TimeoutError",
-    "director visual: gemini-omni-flash-preview → HTTP 429",
-    "director visual (gemini-3-flash-preview): 5/5 escenas compuestas · tónica pursuit"
+    "revisión visual: 1 sustituciones, 0 avisos de QA, 0 de impacto alto",
+    "director visual (gemini-flash-latest): 2/2 escenas compuestas · tónica pursuit"
   ],
   "visual_qa": {
     "category": "kidnapping",
     "era": "1920s-30s",
-    "fallbacks": [],
+    "fallbacks": [
+      {
+        "scene_id": "s07",
+        "missing": "ledger",
+        "replacement": "ledger",
+        "meaning_changed": false,
+        "severity": "low",
+        "action": "added"
+      }
+    ],
     "qa": []
   },
   "storyboard_lint": [],
-  "visual_fallbacks": [],
+  "visual_fallbacks": [
+    "s08: cámara 'dolly_in' repetida → 'close_up' (variedad de planos)"
+  ],
   "plan": {
     "provider": "render3d",
     "resolution": "720p",
@@ -137,18 +147,18 @@
     "mode": "audio_led",
     "voice": "gemini-3.8-flash-tts",
     "scenes": {
-      "s01": 6.98,
-      "s02": 5.47,
-      "s03": 3.19,
-      "s04": 3.27,
-      "s05": 4.17,
-      "s06": 3.75,
-      "s07": 5.05,
-      "s08": 5.78,
-      "s09": 4.39,
-      "s10": 4.51
+      "s01": 6.32,
+      "s02": 4.29,
+      "s03": 2.93,
+      "s04": 3.15,
+      "s05": 3.49,
+      "s06": 3.21,
+      "s07": 4.63,
+      "s08": 4.9,
+      "s09": 3.81,
+      "s10": 4.05
     },
-    "total_s": 46.56
+    "total_s": 40.78
   },
   "cost": {
     "currency": "USD",
@@ -164,78 +174,78 @@
       {
         "scene_id": "s01",
         "start_s": 0.12,
-        "duration_s": 6.56,
-        "end_s": 6.68,
+        "duration_s": 5.9,
+        "end_s": 6.02,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s02",
-        "start_s": 7.1,
-        "duration_s": 5.05,
-        "end_s": 12.15,
+        "start_s": 6.44,
+        "duration_s": 3.87,
+        "end_s": 10.31,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s03",
-        "start_s": 12.57,
-        "duration_s": 2.77,
-        "end_s": 15.34,
+        "start_s": 10.73,
+        "duration_s": 2.51,
+        "end_s": 13.24,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s04",
-        "start_s": 15.76,
-        "duration_s": 2.85,
-        "end_s": 18.61,
+        "start_s": 13.66,
+        "duration_s": 2.73,
+        "end_s": 16.39,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s05",
-        "start_s": 19.03,
-        "duration_s": 3.75,
-        "end_s": 22.78,
+        "start_s": 16.81,
+        "duration_s": 3.07,
+        "end_s": 19.88,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s06",
-        "start_s": 23.2,
-        "duration_s": 3.33,
-        "end_s": 26.53,
+        "start_s": 20.3,
+        "duration_s": 2.79,
+        "end_s": 23.09,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s07",
-        "start_s": 26.95,
-        "duration_s": 4.63,
-        "end_s": 31.58,
+        "start_s": 23.51,
+        "duration_s": 4.21,
+        "end_s": 27.72,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s08",
-        "start_s": 32.0,
-        "duration_s": 5.36,
-        "end_s": 37.36,
+        "start_s": 28.14,
+        "duration_s": 4.48,
+        "end_s": 32.62,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s09",
-        "start_s": 37.78,
-        "duration_s": 3.97,
-        "end_s": 41.75,
+        "start_s": 33.04,
+        "duration_s": 3.39,
+        "end_s": 36.43,
         "engine": "gemini-3.8-flash-tts"
       },
       {
         "scene_id": "s10",
-        "start_s": 42.17,
-        "duration_s": 4.09,
-        "end_s": 46.26,
+        "start_s": 36.85,
+        "duration_s": 3.63,
+        "end_s": 40.48,
         "engine": "gemini-3.8-flash-tts"
       }
     ],
-    "video_s": 46.56,
+    "video_s": 40.78,
     "overflow": false,
     "tempo": 1.0,
-    "speech_end_s": 46.26,
+    "speech_end_s": 40.48,
     "silent_tail_s": 0.3
   },
   "subtitles": {
@@ -252,81 +262,70 @@
     "volume": 0.3,
     "mix": {
       "voice_lufs": -17.3,
-      "music_lufs": -20.7,
-      "gain_db": -6.6,
+      "music_lufs": -20.8,
+      "gain_db": -6.5,
       "target_music_below_voice_lu": 10.0
     }
   },
   "cover": "runs/2026-11-18-lindbergh-ransom-1932-02-en/output/cover.jpg",
   "visual_gate": {
-    "passed": false,
+    "passed": true,
     "storyboard_blocking": [],
     "frame_qa": {
-      "passed": false,
-      "blocking": [
-        {
-          "code": "F01",
-          "detail": "3.25s seguidos de plano vacío desde 12.5s",
-          "scene_id": "s03"
-        },
-        {
-          "code": "F03",
-          "detail": "7% de fotogramas vacíos (máx. 5 %)",
-          "scene_id": null
-        }
-      ],
-      "frames_analyzed": 186,
-      "empty_share": 0.0699,
+      "passed": true,
+      "blocking": [],
+      "frames_analyzed": 163,
+      "empty_share": 0.0,
       "per_scene": {
         "s01": {
           "empty_frames": 0,
-          "frames": 28,
-          "min_edges": 0.0197
+          "frames": 26,
+          "min_edges": 0.0178
         },
         "s02": {
           "empty_frames": 0,
-          "frames": 22,
-          "min_edges": 0.0185
+          "frames": 17,
+          "min_edges": 0.0243
         },
         "s03": {
-          "empty_frames": 13,
-          "frames": 13,
-          "min_edges": 0.0036
+          "empty_frames": 0,
+          "frames": 12,
+          "min_edges": 0.0321
         },
         "s04": {
           "empty_frames": 0,
-          "frames": 13,
-          "min_edges": 0.0267
+          "frames": 12,
+          "min_edges": 0.0473
         },
         "s05": {
           "empty_frames": 0,
-          "frames": 17,
-          "min_edges": 0.0145
+          "frames": 14,
+          "min_edges": 0.0526
         },
         "s06": {
           "empty_frames": 0,
-          "frames": 15,
-          "min_edges": 0.0454
+          "frames": 13,
+          "min_edges": 0.0272
         },
         "s07": {
           "empty_frames": 0,
-          "frames": 20,
-          "min_edges": 0.032
+          "frames": 19,
+          "min_edges": 0.0208
         },
         "s08": {
           "empty_frames": 0,
-          "frames": 23,
-          "min_edges": 0.0647
+          "frames": 19,
+          "min_edges": 0.0331
         },
         "s09": {
           "empty_frames": 0,
-          "frames": 18,
-          "min_edges": 0.0355
+          "frames": 15,
+          "min_edges": 0.0547
         },
         "s10": {
           "empty_frames": 0,
-          "frames": 17,
-          "min_edges": 0.0666
+          "frames": 16,
+          "min_edges": 0.042
         }
       },
       "method": "4 fps, 108x192 gris; vacío = >80 % negro con bordes <3 %, desviación <10 o bordes <1 %"
@@ -341,7 +340,7 @@
     "path": "runs/2026-11-18-lindbergh-ransom-1932-02-en/output/final.mp4",
     "width": 1080,
     "height": 1920,
-    "duration_s": 46.63,
+    "duration_s": 40.87,
     "fps": 30
   }
 }
