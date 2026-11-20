@@ -95,9 +95,9 @@ jobs:
                 ORYNAX_MANUAL_RELEASE_AUTHORIZED=YES
                 EXECUTE=YES
               fi
-            elif [ "$ORYNAX_PUBLISH_ENABLED" = "YES" ] && [ -f "$APPROVAL" ]; then
-              EXECUTE=YES
             fi
+            # Auto-publicación DESACTIVADA: workflow_run y push son siempre dry-run.
+            # Únicamente workflow_dispatch del propietario, con ID confirmado, puede publicar.
             export ORYNAX_MANUAL_RELEASE_AUTHORIZED
             ARGS=""
             if [ "$EXECUTE" = "YES" ]; then ARGS="--execute"; fi
