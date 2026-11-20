@@ -158,10 +158,11 @@
   ],
   "style": {
     "look": "Cinematic 2D illustrated historical true-crime documentary, period 1911–1913, atmospheric shadows, subtle parallax",
-    "render_style": "illustrated_2d",
+    "render_style": "ai_illustrated",
     "music": "tension_v2",
     "violence_level": "none",
-    "global_negative": "photorealistic real faces, gore, fake evidence, false newspaper quotes, modern objects, watermarks, logos"
+    "global_negative": "photorealistic real faces, gore, fake evidence, false newspaper quotes, modern objects, watermarks, logos",
+    "hook_text": "He stole the Mona Lisa... and hid it for over two years."
   },
   "narration": {
     "full_text": "In 1911, a museum worker stole the Mona Lisa from the Louvre. His name was Vincenzo Peruggia. He knew the museum's corridors. On a Monday, he removed the painting and its frame. He wrapped the painting in his work clothes and walked out. By the next day, the disappearance had become a scandal. Even Picasso was questioned. But the real thief was still free. For more than two years, Peruggia kept the painting in his Paris room. Then he contacted an art dealer in Florence. That exposed him. The Mona Lisa was recovered in 1913. The theft made it world-famous.",
@@ -262,7 +263,11 @@
       "lower_third": null,
       "board": {
         "title": "LOUVRE — 1911",
-        "lines": []
+        "lines": [
+          "Paris, France",
+          "Louvre Museum",
+          "August 21, 1911"
+        ]
       }
     },
     {
@@ -320,7 +325,11 @@
       "lower_third": null,
       "board": {
         "title": "THE HEIST",
-        "lines": []
+        "lines": [
+          "Vincenzo Peruggia",
+          "Museum worker",
+          "Painting removed from Louvre"
+        ]
       }
     },
     {
@@ -378,7 +387,10 @@
       "lower_third": null,
       "board": {
         "title": "MISSING",
-        "lines": []
+        "lines": [
+          "The Mona Lisa is missing",
+          "Theft discovered: August 22, 1911"
+        ]
       }
     },
     {
@@ -436,7 +448,11 @@
       "lower_third": null,
       "board": {
         "title": "HIDDEN FOR 2 YEARS",
-        "lines": []
+        "lines": [
+          "Hidden in Paris",
+          "More than two years",
+          "1911–1913"
+        ]
       }
     },
     {
@@ -494,7 +510,11 @@
       "lower_third": null,
       "board": {
         "title": "FOUND — 1913",
-        "lines": []
+        "lines": [
+          "Recovered in Florence",
+          "December 1913",
+          "Peruggia arrested"
+        ]
       }
     }
   ],
