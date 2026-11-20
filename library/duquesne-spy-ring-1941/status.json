@@ -1,0 +1,6 @@
+{
+  "state": "storyboarded",
+  "episode_id": "2026-11-19-duquesne-spy-ring-1941-01-en",
+  "storyboard": "storyboards/2026-11-19-duquesne-spy-ring-1941-01-en.json",
+  "notes": "Storyboard reconstruido en PR #28 (ORYNAX v2, 19/11/2026); faltaba status.json. El render previo quedó en HOLD en publisher/ORYNAX_BACKLOG_VISUAL_QA_2026-11-19.json. Anotado por Claude el 20/11/2026."
+}

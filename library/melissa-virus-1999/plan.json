@@ -1,0 +1,110 @@
+{
+  "episode_id": "2026-11-19-melissa-virus-1999-01-en",
+  "music": "dark_trap",
+  "persons": [
+    {
+      "person_id": "p_smith",
+      "role": "convicted",
+      "named_in_video": true,
+      "is_minor": false,
+      "conviction_source_ids": ["fbi_case"]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "smith",
+      "person_id": "p_smith",
+      "representation": "generic_figure",
+      "visual_description": "Generic adult programmer, no likeness",
+      "traits": {"presentation": "male"}
+    },
+    {
+      "cast_id": "tech",
+      "representation": "generic_figure",
+      "visual_description": "Generic 1999 corporate IT technician",
+      "traits": {"glasses": true}
+    },
+    {
+      "cast_id": "agent",
+      "representation": "generic_figure",
+      "visual_description": "Generic FBI agent in a 1999 suit",
+      "traits": {}
+    }
+  ],
+  "shots": {
+    "s01": {
+      "setting": "newsroom",
+      "lighting": "lamp",
+      "camera": "dolly_in",
+      "lower_third": "1999",
+      "visual_prompt": "Late-1990s open-plan corporate office at night seen from the end of an aisle: rows of grey cubicles, beige CRT monitors all glowing with the same open email, tower PCs under desks, fluorescent ceiling panels, coffee mugs and paper trays."
+    },
+    "s02": {
+      "setting": "security_desk_night",
+      "lighting": "lamp",
+      "camera": "close_up",
+      "visual_prompt": "Close-up over a 1999 office desk: a beige CRT monitor showing a generic word-processor window with a blank page and a paperclip attachment icon, a beige keyboard, ball mouse on a mouse pad, desk lamp light. No brand logos."
+    },
+    "s03": {
+      "shot_type": "evidence_board",
+      "board": {
+        "title": "HOW IT SPREAD",
+        "items": [
+          {"type": "document", "text": "Word file opened"},
+          {"type": "note", "text": "Email software"},
+          {"type": "note", "text": "Contacts reached"}
+        ],
+        "links": [[0, 1], [1, 2]]
+      }
+    },
+    "s04": {
+      "setting": "newsroom",
+      "lighting": "daylight",
+      "camera": "wide",
+      "visual_prompt": "Wide view of a 1999 office floor by day: dozens of beige CRT monitors on separate desks, each lighting up one after another with a new-mail envelope icon, network cables running between the desks along the floor."
+    },
+    "s05": {
+      "setting": "security_desk_night",
+      "lighting": "lamp",
+      "camera": "pan_right",
+      "visual_prompt": "1999 corporate server room: grey server towers on metal racks, rows of blinking amber warning lights, a CRT console showing a mail queue as tall stacked bars, bundles of blue network cables. No fire, no damage."
+    },
+    "s06": {
+      "setting": "security_desk_night",
+      "lighting": "lamp",
+      "camera": "dolly_in",
+      "figures": [{"cast_id": "tech", "start": [0.4, 0.2], "pose": "point"}],
+      "visual_prompt": "1999 server room: an IT technician pulling a network cable out of a hub, nearby CRT monitors switched off and dark, a powered-down server rack, a clipboard with a checklist."
+    },
+    "s07": {
+      "setting": "investigation_office_1980",
+      "lighting": "lamp",
+      "camera": "close_up",
+      "figures": [{"cast_id": "agent", "start": [0.7, 0.2], "pose": "phone"}],
+      "visual_prompt": "1999 FBI field office in New Jersey: a desk with a closed case folder, 3.5-inch floppy disks, a beige CRT computer, a desk phone with a coiled cord, file boxes behind; an agent on the phone."
+    },
+    "s08": {
+      "setting": "house_interior",
+      "lighting": "lamp",
+      "camera": "pan_left",
+      "visual_prompt": "Dim 1999 desk: an external dial-up modem with lit green status lights wired to a phone jack, a CRT screen filled with blurred, unreadable rows of log entries, printouts with highlighted lines."
+    },
+    "s09": {
+      "shot_type": "document",
+      "board": {
+        "title": "IDENTIFIED",
+        "lines": [
+          "David Lee Smith",
+          "Programmer",
+          "Named as the virus's author"
+        ]
+      }
+    },
+    "s10": {
+      "setting": "newsroom",
+      "lighting": "daylight",
+      "camera": "wide",
+      "visual_prompt": "1999 office break area by day: a corkboard with a pinned warning flyer showing a large envelope-with-paperclip symbol crossed out, a CRT monitor beside it showing an attachment icon with a red warning triangle. No readable text."
+    }
+  }
+}
