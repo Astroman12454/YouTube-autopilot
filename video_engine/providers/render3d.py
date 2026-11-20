@@ -31,6 +31,35 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
                       "mood": job.extra.get("mood", "dread"), "hook_text": scene.get("_hook_text")})
         return "Board2D", board
     st = scene.get("staging") or {}
+    # Exportaciones 2D pre-renderizadas por Motion Canvas o DragonBones.
+    # El plan de frames es determinista y se integra con Remotion, sin depender de un runtime legado.
+    seq = scene.get("sequence_2d")
+    if seq is not None:
+        if not isinstance(seq, dict) or seq.get("source") not in ("motion-canvas", "dragonbones"):
+            raise ProviderError("sequence_2d.source debe ser motion-canvas o dragonbones")
+        if not isinstance(seq.get("license_note"), str) or not seq["license_note"].strip():
+            raise ProviderError("sequence_2d requiere license_note de autoría o licencia")
+        frames = seq.get("frames")
+        if not isinstance(frames, list) or not 1 <= len(frames) <= 1800:
+            raise ProviderError("sequence_2d.frames necesita 1-1800 fotogramas")
+        source_fps = float(seq.get("fps", 30))
+        if not 1 <= source_fps <= 120:
+            raise ProviderError("sequence_2d.fps fuera de rango")
+        root = ENGINE_DIR.parent.resolve()
+        outputs = []
+        for i, name in enumerate(frames):
+            if not isinstance(name, str):
+                raise ProviderError("sequence_2d.frames: cada ruta debe ser texto")
+            src = (root / name).resolve()
+            if root not in src.parents or src.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp") or not src.is_file():
+                raise ProviderError("sequence_2d.frames solo admite imágenes locales del repositorio")
+            dst = RENDER_DIR / "public" / "gen" / f"sequence_{job.scene_id}_{i:04d}{src.suffix.lower()}"
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dst)
+            outputs.append(f"gen/{dst.name}")
+        return "FrameSequence2D", {"duration_s": job.duration_s, "frames": outputs, "source_fps": source_fps,
+                 "source": seq["source"], "mood": job.extra.get("mood", "mystery"),
+                 "hook": bool(scene.get("_hook")), "hook_text": scene.get("_hook_text")}
     # Lottie2D: animación previamente creada, con licencia y guardada en el repositorio.
     # No acepta URLs ni rutas que salgan del árbol del proyecto.
     if scene.get("lottie_asset"):
