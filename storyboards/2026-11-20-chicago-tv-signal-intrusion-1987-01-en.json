@@ -1,0 +1,569 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-20-chicago-tv-signal-intrusion-1987-01-en",
+  "language": "en-US",
+  "target_duration_s": 45,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "chicago-tv-signal-intrusion-1987",
+    "title": "Someone Hijacked Live TV. Twice.",
+    "jurisdiction": "Chicago, Illinois, United States",
+    "event_date": "1987-11-22",
+    "judicial_status": "unsolved",
+    "judicial_status_source_ids": [
+      "wttw",
+      "upi"
+    ],
+    "judicial_status_checked_at": "2026-11-20"
+  },
+  "persons": [
+    {
+      "person_id": "p_unidentified_broadcaster",
+      "role": "suspect",
+      "named_in_video": false,
+      "is_minor": false
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "wttw",
+      "type": "news",
+      "primary": true,
+      "publisher": "WTTW Chicago Public Media",
+      "url": "https://news.wttw.com/2017/11/21/30-years-later-notorious-max-headroom-incident-remains-mystery",
+      "accessed_at": "2026-11-20",
+      "independence_group": "wttw"
+    },
+    {
+      "source_id": "upi",
+      "type": "news",
+      "primary": true,
+      "publisher": "United Press International (November 23, 1987)",
+      "url": "https://www.upi.com/Archives/1987/11/23/A-video-pirate-struck-two-Chicago-television-stations-briefly/5688564642000/",
+      "accessed_at": "2026-11-20",
+      "independence_group": "upi"
+    },
+    {
+      "source_id": "fbi_archive",
+      "type": "government",
+      "primary": true,
+      "publisher": "FBI Vault",
+      "url": "https://vault.fbi.gov/max-headroom-incident-on-november-22-1987",
+      "accessed_at": "2026-11-20",
+      "independence_group": "fbi"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "On November 22, 1987, an unidentified person interfered with two Chicago TV broadcast signals.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "wttw",
+        "upi",
+        "fbi_archive"
+      ]
+    },
+    {
+      "claim_id": "c02",
+      "text": "The first interruption occurred during WGN-TV's evening newscast sports segment in Chicago.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "wttw",
+        "upi",
+        "fbi_archive"
+      ]
+    },
+    {
+      "claim_id": "c03",
+      "text": "The pirate broadcast featured a person in a mask resembling the Max Headroom television character.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "wttw",
+        "upi",
+        "fbi_archive"
+      ]
+    },
+    {
+      "claim_id": "c04",
+      "text": "WGN engineers recovered their broadcast signal after the first intrusion.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "wttw",
+        "upi"
+      ]
+    },
+    {
+      "claim_id": "c05",
+      "text": "Later that evening, WTTW's Doctor Who broadcast was also interrupted.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "wttw",
+        "upi"
+      ]
+    },
+    {
+      "claim_id": "c06",
+      "text": "The second intrusion again featured an unknown person wearing the same style of character mask.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "wttw",
+        "upi",
+        "fbi_archive"
+      ]
+    },
+    {
+      "claim_id": "c07",
+      "text": "The WTTW intrusion lasted approximately ninety seconds.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "wttw",
+        "upi",
+        "fbi_archive"
+      ]
+    },
+    {
+      "claim_id": "c08",
+      "text": "Investigations did not publicly establish who caused the signal intrusions.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "wttw",
+        "upi",
+        "fbi_archive"
+      ]
+    },
+    {
+      "claim_id": "c09",
+      "text": "The original recorded footage survives; the intruder's identity remains unknown in public reporting.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "wttw",
+        "upi",
+        "fbi_archive"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "masked_intruder",
+      "person_id": "p_unidentified_broadcaster",
+      "representation": "silhouette",
+      "visual_description": "Single anonymous person in a clearly fictional striped geometric mask, period-appropriate jacket. Not a recreation of an identifiable real face, not a recognizable commercial television character. Seen in wide CRT screen; no lip-sync."
+    }
+  ],
+  "style": {
+    "look": "Cinematic limited-animation 2D television mystery. 1987 Chicago, old cathode-ray tube sets, dark cobalt newsroom, amber dials, grain and analog scanline mood. Dramatic composition, layered depth, close-up objects, specific historical atmosphere. Only one masked figure across exactly two isolated takes. No multi-character scenes.",
+    "render_style": "illustrated_2d",
+    "music": "mystery",
+    "violence_level": "none",
+    "global_negative": "multiple human figures, duplicate people, celebrity character reproduction, rigid puppets, lip-sync, hand closeups, complex person-object interaction, fake archival footage, violent content, distorted text, photorealistic identity",
+    "hook_text": "LIVE TV HIJACKED. TWICE. WHO?"
+  },
+  "narration": {
+    "full_text": "Someone hijacked live television. Twice. Nobody knew who. Chicago, nineteen eighty-seven. A sports report suddenly dissolved into interference. Then one masked figure appeared on screen, staring through the static. Engineers restored the broadcast. They thought it was over. Two hours later, another channel was interrupted during Doctor Who. The same strange masked figure returned, moving against a striped backdrop. For about ninety seconds, confused viewers watched a pirate transmission. Investigators examined the signal, but no culprit was publicly identified. Decades later, the recordings remain. Who was behind the mask?",
+    "voice": {
+      "style_prompt": "American English investigative mystery narrator; precise, intimate, calm. A quick hook, controlled pauses, suspense without shouting or parody, never read visual directions.",
+      "voice_name": "Charon"
+    },
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "Someone hijacked live television. Twice. Nobody knew who.",
+        "claim_ids": [
+          "c01"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "Chicago, nineteen eighty-seven. A sports report suddenly dissolved into interference.",
+        "claim_ids": [
+          "c02"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "Then one masked figure appeared on screen, staring through the static.",
+        "claim_ids": [
+          "c03"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "Engineers restored the broadcast. They thought it was over.",
+        "claim_ids": [
+          "c04"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "Two hours later, another channel was interrupted during Doctor Who.",
+        "claim_ids": [
+          "c05"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "The same strange masked figure returned, moving against a striped backdrop.",
+        "claim_ids": [
+          "c06"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "For about ninety seconds, confused viewers watched a pirate transmission.",
+        "claim_ids": [
+          "c07"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "Investigators examined the signal, but no culprit was publicly identified.",
+        "claim_ids": [
+          "c08"
+        ]
+      },
+      {
+        "scene_id": "s09",
+        "text": "Decades later, the recordings remain. Who was behind the mask?",
+        "claim_ids": [
+          "c09"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "No human characters. Camera slowly pushes onto glowing 1980s cathode-ray TV with analog static and eerie reflection; no fake TV footage.",
+      "camera": {
+        "shot": "wide",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "1987 living room television",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Cinematic 2D stylized 1987 wood-paneled living room at night, single vintage CRT television center frame, deep blue screen full of abstract analog static, table lamp, television cables and deep atmospheric shadows. No people. Reveal television before title overlay.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c01"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "staging": {
+        "setting": "interior_night",
+        "props": [],
+        "figures": []
+      }
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "No people. Camera tracks across 1987 TV newsroom equipment, control desk lamps and a signal monitor with static.",
+      "camera": {
+        "shot": "wide",
+        "movement": "track_right"
+      },
+      "environment": {
+        "location": "1987 newsroom",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Vintage 1987 television news studio control room, rack of square monitors, analog switches and blinking indicator lamps. One TV shifts to visual interference. Rich illustrated objects, no journalists or technicians visible.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c02"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "staging": {
+        "setting": "newsroom",
+        "props": [],
+        "figures": []
+      }
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Exactly one anonymous masked person appears as a small televised figure on a single CRT monitor, holding still with slight head tilt. No mouth animation, no second figure.",
+      "camera": {
+        "shot": "medium",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "TV set in dark room",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "One CRT television showing ONE anonymous stylized figure with generic geometric mask and period jacket, stationary with slight head tilt in front of diagonal stripes. Person is only on the TV screen, no one else in room, no copy of real broadcast or trademark character. Wide shot showing detailed analog TV frame and screen glow.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c03"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "staging": {
+        "setting": "interior_night",
+        "props": [],
+        "figures": [
+          {
+            "cast_id": "masked_intruder"
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "No people. Television signal returns to calm; subtle dramatic light change on a control-panel switch. Do not animate pressing hands.",
+      "camera": {
+        "shot": "wide",
+        "movement": "pan_left"
+      },
+      "environment": {
+        "location": "1987 broadcast control room",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Analog TV control panel in Chicago 1987, old-fashioned receiver screen changing from noisy static to generic normal blue broadcast test image without logos; a single illuminated selector switch and coiled wiring in foreground. No hands and no human figures.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c04"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "staging": {
+        "setting": "newsroom",
+        "props": [],
+        "figures": []
+      }
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "No people. Filmic evidence-document reveal with two clean short text lines; no fake archival screenshots.",
+      "camera": {
+        "shot": "wide",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "broadcast incident timeline",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Authentic 1987-themed investigation card with clean readable monochrome lettering, a cathode-ray TV outline and analog signal line. Documentary graphic only, no people.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c05"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "board": {
+        "title": "CHICAGO — NOV. 22, 1987",
+        "lines": [
+          "WGN first interruption",
+          "WTTW later that night"
+        ]
+      }
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Exactly one masked person within a single CRT TV frame makes a small, slow sideways sway; completely different action from the first screen appearance. No hand interaction or lip-sync.",
+      "camera": {
+        "shot": "medium",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "1987 television",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Single late-1980s television in dark room with just ONE generic masked silhouette on its screen, moving gently side-to-side in a stylized striped background. Camera angled off-center for cinematic depth. Person never steps out of screen. No other figures or historical footage reproduction.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c06"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "staging": {
+        "setting": "interior_night",
+        "props": [],
+        "figures": [
+          {
+            "cast_id": "masked_intruder"
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "No humans. Graphic timeline with one visible duration figure, smooth meter bar reveal.",
+      "camera": {
+        "shot": "wide",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "case file desk",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Illustrated detective file and retro analog timer in 1987 style, prominent bold 90 SECONDS figure, tape reel and abstract waveform, textured amber light, no people.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c07"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "board": {
+        "title": "SECOND INTRUSION",
+        "lines": [
+          "About 90 seconds",
+          "Unknown transmission"
+        ]
+      }
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "No people. Move across mysterious old signal equipment, a desk lamp and archive records without showing the intruder's location or asserting the equipment used.",
+      "camera": {
+        "shot": "wide",
+        "movement": "pan_right"
+      },
+      "environment": {
+        "location": "broadcast investigation office 1987",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "1987 investigative desk, old paper dossier, blank VHS cassette, desk light and analog signal wave on a small CRT, deep noir shadows. Illustrative investigative symbols, not a factual depiction of specific equipment used by perpetrators. No people.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c08"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "staging": {
+        "setting": "investigation_office_1980",
+        "props": [],
+        "figures": []
+      }
+    },
+    {
+      "scene_id": "s09",
+      "order": 9,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "No people. Slow push toward a solitary black CRT television showing static, framed like opening scene to encourage narrative loop.",
+      "camera": {
+        "shot": "wide",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "dark 1987 living room",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Same wood-paneled 1987 living room as the first shot; solitary old cathode-ray television shows faint blue-white static. Shadowed walls, amber side lamp and dramatic silhouette of antenna. No people, no logos, loop back to the opening television composition.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c09"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "staging": {
+        "setting": "interior_night",
+        "props": [],
+        "figures": []
+      }
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.5,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": true,
+    "reconstruction_note": "Historically researched illustrated reconstructions. No genuine broadcast video is reproduced. The masked identity is unknown; generic fictional visual representation."
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "chatgpt",
+    "created_at": "2026-11-20",
+    "script_model": "GPT-6",
+    "editorial_review": "Experimental, no publication. Based on WTTW, contemporary UPI reports and FBI Vault. Single masked anonymous figure ONLY in s03 and s06, one figure per frame, with distinct simple actions. TV image is stylized illustration, never archival footage."
+  },
+  "timing": "audio_led"
+}
