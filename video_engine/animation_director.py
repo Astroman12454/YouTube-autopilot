@@ -221,8 +221,9 @@ def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx
         actions.append(a)
     # 2) fecha o lugar ya respaldados por el guion (rótulo inferior) → sello, si la frase lo menciona
     lt = scene.get("lower_third")
-    if lt and len(actions) < 2 and re.search(r"\b(1[89]\d\d|20\d\d)\b", lt) and re.search(r"\b(1[89]\d\d|20\d\d)\b", text):
-        yr = re.search(r"\b(1[89]\d\d|20\d\d)\b", text).group(1)
+    yr_m = re.search(r"\b(1[89]\d\d|20\d\d)\b", text)
+    if lt and len(actions) < 2 and yr_m and re.search(r"\b(1[89]\d\d|20\d\d)\b", lt):
+        yr = yr_m.group(1)
         actions.append({"type": "date_stamp", "at": _cue_time(yr, words, dur, lead) or 0.5, "text": lt.split("·")[-1].strip(),
                         "intensity": "medium", "why": "date"})
     # 2b) presentación de personas (varios nombres propios) → ficha/foto que cae, sin rostro
