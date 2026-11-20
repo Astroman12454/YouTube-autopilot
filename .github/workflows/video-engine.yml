@@ -182,7 +182,7 @@ jobs:
           # gasto en ilustraciones IA: solo en ejecuciones manuales con confirm_paid=SI y hasta max_budget
           IMAGE_BUDGET_USD: ${{ inputs.confirm_paid == 'SI' && inputs.max_budget || '0' }}
           ORYNAX_EXPERIMENTAL: ${{ inputs.experimental && '1' || '0' }}
-          ORYNAX_ANIMATION: ${{ inputs.animation || 'on' }}
+          ORYNAX_ANIMATION: ${{ inputs.animation }}   # vacío en el cron: decide config.yaml
           # ilustraciones gratis (Cloudflare Workers AI, plan Free: nunca cobra; si se agota el cupo diario, dibujo vectorial)
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

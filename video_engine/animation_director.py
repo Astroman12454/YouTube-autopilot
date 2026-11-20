@@ -11,7 +11,7 @@ Para cada plano decide, con reglas deterministas (nada aleatorio):
 La salida es `scene["animation"]` con un esquema tipado (ver `sanitize`). Lo que no esté en el catálogo se
 descarta; si algo falla, la escena queda sin `animation` y se dibuja como en el motor anterior.
 
-Desactivar: config `animation.enabled: false` o variable de entorno `ORYNAX_ANIMATION=off`.
+Interruptor: config `animation.enabled` (producción diaria) y variable `ORYNAX_ANIMATION=on|off` (manda sobre la config).
 """
 from __future__ import annotations
 
@@ -68,9 +68,12 @@ MAX_PER_VIDEO = 3
 
 
 def enabled(cfg: dict) -> bool:
-    if os.environ.get("ORYNAX_ANIMATION", "").lower() in ("off", "0", "false", "v1"):
+    env = os.environ.get("ORYNAX_ANIMATION", "").lower()
+    if env in ("off", "0", "false", "v1"):
         return False
-    return bool((cfg.get("animation") or {}).get("enabled", True))
+    if env in ("on", "1", "true", "v2"):
+        return True
+    return bool((cfg.get("animation") or {}).get("enabled", False))
 
 
 def _norm(w: str) -> str:

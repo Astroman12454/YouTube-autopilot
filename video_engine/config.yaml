@@ -70,6 +70,7 @@ music:
 visual_director:
   enabled: true
 
-# Escenas vivas (director de animación). Desactivar: enabled false o ORYNAX_ANIMATION=off → motor anterior.
+# Escenas vivas (director de animación). Despliegue gradual: apagado en la producción diaria hasta que Luis
+# apruebe el piloto; en ejecuciones manuales se elige con el input "animation" (ORYNAX_ANIMATION=on|off manda).
 animation:
-  enabled: true
+  enabled: false

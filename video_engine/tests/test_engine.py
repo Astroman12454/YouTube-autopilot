@@ -607,3 +607,14 @@ def test_motion_qa_detects_static(tmp_path):
                     "-f", "lavfi", "-i", "testsrc=s=216x384:d=4", "-filter_complex", "[0][1]concat=n=2:v=1", str(v)], check=True)
     r = motion_report(v, [("a", 0, 4), ("b", 4, 4)])
     assert "a" in r["static_scenes"] and "b" not in r["static_scenes"]
+
+
+def test_animation_switch(monkeypatch):
+    from video_engine import animation_director as ad
+    monkeypatch.delenv("ORYNAX_ANIMATION", raising=False)
+    assert ad.enabled({"animation": {"enabled": False}}) is False
+    assert ad.enabled({"animation": {"enabled": True}}) is True
+    monkeypatch.setenv("ORYNAX_ANIMATION", "on")
+    assert ad.enabled({"animation": {"enabled": False}}) is True
+    monkeypatch.setenv("ORYNAX_ANIMATION", "off")
+    assert ad.enabled({"animation": {"enabled": True}}) is False
