@@ -1,0 +1,598 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026-11-20-mona-lisa-theft-1911-01-en",
+  "status": "succeeded",
+  "ready_for_publish": false,
+  "warnings": [
+    "s07: visual_prompt con caracteres no ASCII (¿no está en inglés?)"
+  ],
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s02",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s03",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s04",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s05",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s06",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s07",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s08",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s09",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    }
+  ],
+  "qa": {
+    "checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "40.19s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"
+  },
+  "disclosure": {
+    "synthetic_media": true
+  },
+  "actor_sets": [
+    "s02: decorado detallado 'service_corridor'",
+    "s03: decorado detallado 'gallery_interior'",
+    "s04: decorado detallado 'building_exit'",
+    "s07: decorado detallado 'period_room'",
+    "s08: decorado detallado 'period_room'"
+  ],
+  "visual_director": [
+    "director visual: gemini-flash-latest → HTTP 503",
+    "director visual: gemini-omni-flash-preview → HTTP 429",
+    "director visual (gemini-3-flash-preview): 1/1 escenas compuestas · tónica heist"
+  ],
+  "visual_qa": {
+    "category": "heist",
+    "era": "1920s-30s",
+    "fallbacks": [],
+    "qa": []
+  },
+  "storyboard_lint": [
+    {
+      "code": "V12",
+      "severity": "warning",
+      "scene_id": "s05",
+      "detail": "línea de documento de 33 caracteres: la letra bajará de tamaño («Theft discovered: August 22, 1911»)"
+    }
+  ],
+  "visual_fallbacks": [
+    "s03: cámara 'dolly_in' repetida → 'pan_right' (variedad de planos)",
+    "s07: cámara 'dolly_in' repetida → 'wide' (variedad de planos)"
+  ],
+  "images": {
+    "enabled": true,
+    "images": 6,
+    "spent_usd": 0.0,
+    "notes": [],
+    "provider": "cloudflare",
+    "model": "@cf/black-forest-labs/flux-2-klein-4b"
+  },
+  "plan": {
+    "provider": "render3d",
+    "resolution": "720p",
+    "video_seconds": 45.0,
+    "est_total_usd": 0.02,
+    "est_with_retries_usd": 0.02,
+    "limit_usd": 0.5
+  },
+  "timing": {
+    "mode": "audio_led",
+    "voice": "gemini-3.8-flash-tts",
+    "scenes": {
+      "s01": 5.4,
+      "s02": 5.17,
+      "s03": 3.39,
+      "s04": 3.43,
+      "s05": 3.57,
+      "s06": 4.29,
+      "s07": 4.69,
+      "s08": 4.65,
+      "s09": 5.53
+    },
+    "total_s": 40.12
+  },
+  "animation": {
+    "engine": "v2+av3",
+    "words_synced": true,
+    "scenes": {
+      "s01": {
+        "pattern": "board",
+        "actions": [],
+        "ambient": [],
+        "bed": null
+      },
+      "s02": {
+        "pattern": "actor",
+        "actions": [
+          "actor_walk@0.1s (walk)"
+        ],
+        "ambient": [],
+        "bed": "room_tone",
+        "atmos": [],
+        "av3_sfx": 10
+      },
+      "s03": {
+        "pattern": "actor",
+        "actions": [
+          "actor_take@0.6s (take)"
+        ],
+        "ambient": [],
+        "bed": "room_tone",
+        "atmos": [],
+        "av3_sfx": 3
+      },
+      "s04": {
+        "pattern": "actor",
+        "actions": [
+          "actor_walk@0.1s (walk)"
+        ],
+        "ambient": [],
+        "bed": "room_tone",
+        "atmos": [],
+        "av3_sfx": 5
+      },
+      "s05": {
+        "pattern": "board",
+        "actions": [],
+        "ambient": [],
+        "bed": null
+      },
+      "s06": {
+        "pattern": "actor",
+        "actions": [
+          "actor_talk@0.2s (talk)"
+        ],
+        "ambient": [
+          "smoke"
+        ],
+        "bed": "office_hum",
+        "atmos": [],
+        "av3_sfx": 0
+      },
+      "s07": {
+        "pattern": "actor",
+        "actions": [
+          "actor_stash@0.2s (stash)"
+        ],
+        "ambient": [],
+        "bed": "room_tone",
+        "atmos": [],
+        "av3_sfx": 3
+      },
+      "s08": {
+        "pattern": "actor",
+        "actions": [
+          "actor_write@0.25s (write)"
+        ],
+        "ambient": [],
+        "bed": "room_tone",
+        "atmos": [],
+        "av3_sfx": 3
+      },
+      "s09": {
+        "pattern": "board",
+        "actions": [],
+        "ambient": [],
+        "bed": null
+      }
+    },
+    "actions_total": 6,
+    "repeated": {}
+  },
+  "cost": {
+    "currency": "USD",
+    "estimated": 0.02,
+    "actual_estimated": 0.0
+  },
+  "voice": {
+    "mode": "segments",
+    "engines": [
+      "gemini-3.8-flash-tts"
+    ],
+    "placements": [
+      {
+        "scene_id": "s01",
+        "start_s": 0.12,
+        "duration_s": 4.98,
+        "end_s": 5.1,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s02",
+        "start_s": 5.52,
+        "duration_s": 4.75,
+        "end_s": 10.27,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s03",
+        "start_s": 10.69,
+        "duration_s": 2.97,
+        "end_s": 13.66,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s04",
+        "start_s": 14.08,
+        "duration_s": 3.01,
+        "end_s": 17.09,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s05",
+        "start_s": 17.51,
+        "duration_s": 3.15,
+        "end_s": 20.66,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s06",
+        "start_s": 21.08,
+        "duration_s": 3.87,
+        "end_s": 24.95,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s07",
+        "start_s": 25.37,
+        "duration_s": 4.27,
+        "end_s": 29.64,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s08",
+        "start_s": 30.06,
+        "duration_s": 4.23,
+        "end_s": 34.29,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s09",
+        "start_s": 34.71,
+        "duration_s": 5.11,
+        "end_s": 39.82,
+        "engine": "gemini-3.8-flash-tts"
+      }
+    ],
+    "video_s": 40.12,
+    "overflow": false,
+    "tempo": 1.0,
+    "speech_end_s": 39.82,
+    "silent_tail_s": 0.3
+  },
+  "subtitles": {
+    "path": "runs/2026-11-20-mona-lisa-theft-1911-01-en/output/subs.ass",
+    "srt_path": "runs/2026-11-20-mona-lisa-theft-1911-01-en/output/subs.srt",
+    "method": "whisper",
+    "lines": 28,
+    "burned": false
+  },
+  "sfx": true,
+  "music": {
+    "source": "synth",
+    "style": "heist",
+    "volume": 0.3,
+    "mix": {
+      "voice_lufs": -18.1,
+      "music_lufs": -19.8,
+      "gain_db": -8.3,
+      "target_music_below_voice_lu": 10.0
+    }
+  },
+  "cover": "runs/2026-11-20-mona-lisa-theft-1911-01-en/output/cover.jpg",
+  "qa_live": {
+    "motion": {
+      "scenes": {
+        "s01": {
+          "mean_change": 9.17,
+          "longest_static_s": 0.0
+        },
+        "s02": {
+          "mean_change": 31.57,
+          "longest_static_s": 0.0
+        },
+        "s03": {
+          "mean_change": 18.49,
+          "longest_static_s": 0.0
+        },
+        "s04": {
+          "mean_change": 12.39,
+          "longest_static_s": 0.0
+        },
+        "s05": {
+          "mean_change": 12.6,
+          "longest_static_s": 0.0
+        },
+        "s06": {
+          "mean_change": 21.54,
+          "longest_static_s": 0.0
+        },
+        "s07": {
+          "mean_change": 8.27,
+          "longest_static_s": 0.0
+        },
+        "s08": {
+          "mean_change": 14.36,
+          "longest_static_s": 0.0
+        },
+        "s09": {
+          "mean_change": 7.88,
+          "longest_static_s": 0.0
+        }
+      },
+      "static_scenes": [],
+      "fps": 6,
+      "threshold": 2.0,
+      "static_max_s": 2.0
+    },
+    "repetition": {
+      "actions": {
+        "actor_walk": 2,
+        "actor_take": 1,
+        "actor_talk": 1,
+        "actor_stash": 1,
+        "actor_write": 1
+      },
+      "overused": []
+    },
+    "audio": {
+      "true_peak_dbtp": -1.1,
+      "integrated_lufs": -15.2,
+      "clipping": false
+    },
+    "cv": {
+      "available": true,
+      "fps": 15,
+      "scenes": {
+        "s01": {
+          "local_motion_pct": 16.44,
+          "camera_px_s": 1.0,
+          "judder": 0.004,
+          "jumps_s": [],
+          "static_s": 0.0,
+          "sharpness": 1367.6,
+          "contrast": 103.0,
+          "luma": 100.6
+        },
+        "s02": {
+          "local_motion_pct": 79.62,
+          "camera_px_s": 4.9,
+          "judder": 0.023,
+          "jumps_s": [],
+          "static_s": 0.0,
+          "sharpness": 648.3,
+          "contrast": 41.5,
+          "luma": 60.2
+        },
+        "s03": {
+          "local_motion_pct": 27.52,
+          "camera_px_s": 16.2,
+          "judder": 0.072,
+          "jumps_s": [],
+          "static_s": 0.13,
+          "sharpness": 625.0,
+          "contrast": 39.6,
+          "luma": 54.6
+        },
+        "s04": {
+          "local_motion_pct": 31.27,
+          "camera_px_s": 9.5,
+          "judder": 0.039,
+          "jumps_s": [],
+          "static_s": 0.2,
+          "sharpness": 440.0,
+          "contrast": 51.2,
+          "luma": 61.2
+        },
+        "s05": {
+          "local_motion_pct": 24.98,
+          "camera_px_s": 1.4,
+          "judder": 0.001,
+          "jumps_s": [],
+          "static_s": 0.0,
+          "sharpness": 710.5,
+          "contrast": 104.3,
+          "luma": 103.5
+        },
+        "s06": {
+          "local_motion_pct": 1.85,
+          "camera_px_s": 20.1,
+          "judder": 0.063,
+          "jumps_s": [],
+          "static_s": 0.27,
+          "sharpness": 3791.9,
+          "contrast": 72.8,
+          "luma": 69.9
+        },
+        "s07": {
+          "local_motion_pct": 14.46,
+          "camera_px_s": 4.4,
+          "judder": 0.013,
+          "jumps_s": [],
+          "static_s": 0.47,
+          "sharpness": 535.0,
+          "contrast": 37.2,
+          "luma": 61.7
+        },
+        "s08": {
+          "local_motion_pct": 1.83,
+          "camera_px_s": 31.6,
+          "judder": 0.063,
+          "jumps_s": [],
+          "static_s": 0.2,
+          "sharpness": 1250.1,
+          "contrast": 52.8,
+          "luma": 46.2
+        },
+        "s09": {
+          "local_motion_pct": 21.53,
+          "camera_px_s": 1.4,
+          "judder": 0.002,
+          "jumps_s": [],
+          "static_s": 0.0,
+          "sharpness": 1267.5,
+          "contrast": 104.0,
+          "luma": 102.2
+        }
+      },
+      "mean": {
+        "local_motion_pct": 24.39,
+        "camera_px_s": 10.06,
+        "judder": 0.03,
+        "static_s": 0.14,
+        "sharpness": 1181.77,
+        "contrast": 67.38,
+        "luma": 73.34
+      },
+      "jumps_total": 0
+    }
+  },
+  "visual_gate": {
+    "passed": true,
+    "storyboard_blocking": [],
+    "frame_qa": {
+      "passed": true,
+      "blocking": [],
+      "frames_analyzed": 161,
+      "empty_share": 0.0,
+      "per_scene": {
+        "s01": {
+          "empty_frames": 0,
+          "frames": 22,
+          "min_edges": 0.0423
+        },
+        "s02": {
+          "empty_frames": 0,
+          "frames": 21,
+          "min_edges": 0.0594
+        },
+        "s03": {
+          "empty_frames": 0,
+          "frames": 13,
+          "min_edges": 0.0748
+        },
+        "s04": {
+          "empty_frames": 0,
+          "frames": 14,
+          "min_edges": 0.0297
+        },
+        "s05": {
+          "empty_frames": 0,
+          "frames": 14,
+          "min_edges": 0.0332
+        },
+        "s06": {
+          "empty_frames": 0,
+          "frames": 17,
+          "min_edges": 0.2609
+        },
+        "s07": {
+          "empty_frames": 0,
+          "frames": 19,
+          "min_edges": 0.0431
+        },
+        "s08": {
+          "empty_frames": 0,
+          "frames": 19,
+          "min_edges": 0.1299
+        },
+        "s09": {
+          "empty_frames": 0,
+          "frames": 22,
+          "min_edges": 0.0444
+        }
+      },
+      "method": "4 fps, 108x192 gris; vacío = >80 % negro con bordes <3 %, desviación <10 o bordes <1 %"
+    },
+    "contact_sheet": "runs/2026-11-20-mona-lisa-theft-1911-01-en/output/contact_sheet.jpg"
+  },
+  "approval": {
+    "status": "PENDING_INDEPENDENT_REVIEW",
+    "note": "La puerta automática no aprueba: hace falta revisión independiente con SHA fijado (publisher/approvals/)."
+  },
+  "video": {
+    "path": "runs/2026-11-20-mona-lisa-theft-1911-01-en/output/final.mp4",
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 40.19,
+    "fps": 30
+  },
+  "experimental": true
+}
