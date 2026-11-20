@@ -1,5 +1,6 @@
 /**
- * Decorados 2D detallados (1900–1915) con capas de profundidad, luz motivada y puntos de anclaje para las acciones.
+ * Decorados 2D detallados por arquetipo (galería, pasillo de servicio, salida a la calle, habitación) con detalles por
+ * época (`era`: año), capas de profundidad, luz motivada y puntos de anclaje para las acciones.
  * Cada decorado: Back (detrás de los personajes) y Front (primer plano por delante), funciones puras de t y del
  * desplazamiento lateral `scroll` (seguimiento de cámara en planos de marcha: las capas lejanas se mueven menos).
  * Los anclajes (SET_ANCHORS) se duplican en video_engine/actor_director.py; un test comprueba que coinciden.
@@ -10,7 +11,7 @@ const W = 1080, H = 1920, INK = "#231c18";
 const rnd = (i: number) => ((Math.sin(i * 91.37) * 43758.5453) % 1 + 1) % 1;
 
 // Anclajes normalizados (x, y del encuadre). JSON literal: lo lee el test de sincronía.
-export const SET_ANCHORS = {"louvre_salon": {"painting": [0.62, 0.5], "floor": 0.815}, "louvre_service_corridor": {"floor": 0.8}, "louvre_exit": {"door": [0.84, 0.56], "floor": 0.81}, "paris_room_1911": {"trunk": [0.63, 0.81], "desk": [0.24, 0.81], "floor": 0.81}};
+export const SET_ANCHORS = {"gallery_interior": {"painting": [0.62, 0.5], "floor": 0.815}, "service_corridor": {"floor": 0.8}, "building_exit": {"door": [0.84, 0.56], "floor": 0.81}, "period_room": {"trunk": [0.63, 0.81], "desk": [0.24, 0.81], "floor": 0.81}};
 export const ACTOR_SETS = Object.keys(SET_ANCHORS);
 
 /* ------------------------------------------------------------------ piezas comunes */
@@ -65,8 +66,8 @@ const Parquet: React.FC<{ top: number; vx: number; color: string; scroll?: numbe
 
 /* ------------------------------------------------------------------ Louvre: Salon Carré */
 const SalonBack: React.FC<{ t: number; empty: number }> = ({ t, empty }) => {
-  const [px, py] = SET_ANCHORS.louvre_salon.painting;
-  const cx = px * W, cy = py * H, floor = SET_ANCHORS.louvre_salon.floor * H - 40;
+  const [px, py] = SET_ANCHORS.gallery_interior.painting;
+  const cx = px * W, cy = py * H, floor = SET_ANCHORS.gallery_interior.floor * H - 40;
   return (
     <g>
       <rect width={W} height={H} fill="#4a1c1b" />
@@ -120,8 +121,8 @@ const SalonFront: React.FC<{ t: number }> = () => (
 );
 
 /* ---------------------------------------------------------- Louvre: pasillo de servicio (alzado lateral) */
-const CorridorBack: React.FC<{ t: number; scroll: number }> = ({ t, scroll }) => {
-  const floor = SET_ANCHORS.louvre_service_corridor.floor * H - 30;
+const CorridorBack: React.FC<{ t: number; scroll: number; era: number }> = ({ t, scroll, era }) => {
+  const floor = SET_ANCHORS.service_corridor.floor * H - 30;
   const far = -scroll * 0.55;
   return (
     <g>
@@ -140,9 +141,12 @@ const CorridorBack: React.FC<{ t: number; scroll: number }> = ({ t, scroll }) =>
                 : <g><rect x={x + 90} y={680} width={180} height={300} fill="#c9d3d6" stroke={INK} strokeWidth={6} />
                     <line x1={x + 180} y1={680} x2={x + 180} y2={980} stroke={INK} strokeWidth={5} /><line x1={x + 90} y1={830} x2={x + 270} y2={830} stroke={INK} strokeWidth={5} />
                     <polygon points={`${x + 90},680 ${x + 270},680 ${x + 420},${floor + 260} ${x + 160},${floor + 260}`} fill="rgba(255,240,200,.12)" /></g>}
-              {/* aplique de luz eléctrica de época */}
-              <g transform={`translate(${x + 345} 760)`}><rect x={-6} y={0} width={12} height={40} fill="#2a2420" />
-                <circle cx={0} cy={50} r={16} fill="#ffe2a0" opacity={0.85 + 0.1 * Math.sin(t * 9 + i)} /><circle cx={0} cy={50} r={70} fill="rgba(255,220,150,.14)" /></g>
+              {/* luz de la época: aplique (antes de 1950) o tubo fluorescente con su parpadeo */}
+              {era < 1950
+                ? <g transform={`translate(${x + 345} 760)`}><rect x={-6} y={0} width={12} height={40} fill="#2a2420" />
+                    <circle cx={0} cy={50} r={16} fill="#ffe2a0" opacity={0.85 + 0.1 * Math.sin(t * 9 + i)} /><circle cx={0} cy={50} r={70} fill="rgba(255,220,150,.14)" /></g>
+                : <g transform={`translate(${x + 180} 470)`}><rect x={-110} y={0} width={220} height={18} rx={6} fill="#e9f2ee" opacity={Math.sin(t * 31 + i * 7) > 0.97 ? 0.4 : 0.95} />
+                    <ellipse cx={0} cy={60} rx={260} ry={110} fill="rgba(210,240,230,.10)" /></g>}
             </g>
           );
         })}
@@ -170,8 +174,8 @@ const CorridorFront: React.FC<{ t: number; scroll: number }> = ({ scroll }) => {
 
 /* ---------------------------------------------------------- Louvre: salida de servicio hacia la calle */
 const ExitBack: React.FC<{ t: number }> = ({ t }) => {
-  const floor = SET_ANCHORS.louvre_exit.floor * H - 30;
-  const [dx] = SET_ANCHORS.louvre_exit.door;
+  const floor = SET_ANCHORS.building_exit.floor * H - 30;
+  const [dx] = SET_ANCHORS.building_exit.door;
   const doorX = dx * W;
   return (
     <g>
@@ -208,13 +212,18 @@ const ExitBack: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /* ---------------------------------------------------------- Habitación de París (1911–1913) */
-const RoomBack: React.FC<{ t: number; lid?: number }> = ({ t }) => {
-  const floor = SET_ANCHORS.paris_room_1911.floor * H - 40;
+const RoomBack: React.FC<{ t: number; era: number }> = ({ t, era }) => {
+  const floor = SET_ANCHORS.period_room.floor * H - 40;
   const flick = 0.9 + 0.1 * Math.sin(t * 11) * Math.sin(t * 3.3);
   return (
     <g>
-      <rect width={W} height={H} fill="#6d5a45" />
-      {Array.from({ length: 14 }).map((_, i) => <rect key={i} x={i * 80} y={0} width={36} height={floor} fill="rgba(60,40,25,.18)" />)}
+      {/* empapelado según la década */}
+      <rect width={W} height={H} fill={era < 1930 ? "#6d5a45" : era < 1960 ? "#7d8a7a" : era < 1980 ? "#8a6a3e" : "#a69a86"} />
+      {era < 1960
+        ? Array.from({ length: 14 }).map((_, i) => <rect key={i} x={i * 80} y={0} width={36} height={floor} fill="rgba(60,40,25,.18)" />)
+        : era < 1980
+          ? Array.from({ length: 9 }).map((_, i) => Array.from({ length: 12 }).map((__, j) => <circle key={`${i}-${j}`} cx={60 + i * 120 + (j % 2) * 60} cy={60 + j * 110} r={34} fill="none" stroke="rgba(120,60,20,.35)" strokeWidth={10} />))
+          : null}
       {/* techo abuhardillado */}
       <path d={`M 0 0 L ${W} 0 L ${W} 380 L 700 0 Z`} fill="#4a3c2e" />
       <path d={`M 700 0 L ${W} 380`} stroke={INK} strokeWidth={8} />
@@ -244,9 +253,9 @@ const RoomBack: React.FC<{ t: number; lid?: number }> = ({ t }) => {
     </g>
   );
 };
-const RoomFront: React.FC<{ t: number }> = ({ t }) => {
-  const [dx] = SET_ANCHORS.paris_room_1911.desk;
-  const floor = SET_ANCHORS.paris_room_1911.floor * H - 40;
+const RoomFront: React.FC<{ t: number; era: number }> = ({ t, era }) => {
+  const [dx] = SET_ANCHORS.period_room.desk;
+  const floor = SET_ANCHORS.period_room.floor * H - 40;
   const flick = 0.85 + 0.15 * Math.sin(t * 11) * Math.sin(t * 3.3);
   return (
     <g>
@@ -254,25 +263,28 @@ const RoomFront: React.FC<{ t: number }> = ({ t }) => {
       <g transform={`translate(${dx * W - 30} ${floor})`}>
         <rect x={-150} y={-250} width={330} height={26} fill="#6b4a2e" stroke={INK} strokeWidth={6} />
         <rect x={-140} y={-224} width={20} height={224} fill="#4c341f" stroke={INK} strokeWidth={4} /><rect x={150} y={-224} width={20} height={224} fill="#4c341f" stroke={INK} strokeWidth={4} />
-        <g transform="translate(130 -250)"><ellipse cx={0} cy={-8} rx={26} ry={10} fill="#8a6a3a" stroke={INK} strokeWidth={3} />
-          <path d="M -14 -10 Q -24 -60 0 -80 Q 24 -60 14 -10 Z" fill="rgba(255,240,200,.55)" stroke={INK} strokeWidth={3} />
-          <ellipse cx={0} cy={-42} rx={6} ry={14 * flick} fill="#ffcc66" /></g>
+        {era < 1925
+          ? <g transform="translate(130 -250)"><ellipse cx={0} cy={-8} rx={26} ry={10} fill="#8a6a3a" stroke={INK} strokeWidth={3} />
+              <path d="M -14 -10 Q -24 -60 0 -80 Q 24 -60 14 -10 Z" fill="rgba(255,240,200,.55)" stroke={INK} strokeWidth={3} />
+              <ellipse cx={0} cy={-42} rx={6} ry={14 * flick} fill="#ffcc66" /></g>
+          : <g transform="translate(130 -250)"><rect x={-6} y={-90} width={12} height={90} fill="#3a3a3a" /><ellipse cx={0} cy={-4} rx={30} ry={8} fill="#3a3a3a" />
+              <path d="M -50 -90 L 50 -90 L 30 -140 L -30 -140 Z" fill="#d9c79a" stroke={INK} strokeWidth={3} /><ellipse cx={0} cy={-84} rx={44} ry={8} fill="#fff1c8" opacity={0.9} /></g>}
       </g>
     </g>
   );
 };
 
 /* ------------------------------------------------------------------ API */
-export const SetBack: React.FC<{ setting: string; t: number; scroll?: number; empty?: number }> = ({ setting, t, scroll = 0, empty = 0 }) => {
-  if (setting === "louvre_salon") return <SalonBack t={t} empty={empty} />;
-  if (setting === "louvre_service_corridor") return <CorridorBack t={t} scroll={scroll} />;
-  if (setting === "louvre_exit") return <ExitBack t={t} />;
-  if (setting === "paris_room_1911") return <RoomBack t={t} />;
+export const SetBack: React.FC<{ setting: string; t: number; scroll?: number; empty?: number; era?: number }> = ({ setting, t, scroll = 0, empty = 0, era = 1950 }) => {
+  if (setting === "gallery_interior") return <SalonBack t={t} empty={empty} />;
+  if (setting === "service_corridor") return <CorridorBack t={t} scroll={scroll} era={era} />;
+  if (setting === "building_exit") return <ExitBack t={t} />;
+  if (setting === "period_room") return <RoomBack t={t} era={era} />;
   return null;
 };
-export const SetFront: React.FC<{ setting: string; t: number; scroll?: number }> = ({ setting, t, scroll = 0 }) => {
-  if (setting === "louvre_salon") return <SalonFront t={t} />;
-  if (setting === "louvre_service_corridor") return <CorridorFront t={t} scroll={scroll} />;
-  if (setting === "paris_room_1911") return <RoomFront t={t} />;
+export const SetFront: React.FC<{ setting: string; t: number; scroll?: number; era?: number }> = ({ setting, t, scroll = 0, era = 1950 }) => {
+  if (setting === "gallery_interior") return <SalonFront t={t} />;
+  if (setting === "service_corridor") return <CorridorFront t={t} scroll={scroll} />;
+  if (setting === "period_room") return <RoomFront t={t} era={era} />;
   return null;
 };

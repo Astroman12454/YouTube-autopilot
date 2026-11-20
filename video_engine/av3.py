@@ -28,7 +28,8 @@ MOON_X = 860 / W
 ATMOS = ["water_surface", "fog_bank", "city_lights", "volumetric_beam", "swing_light", "dust_motes", "near_mist",
          "rain_depth", "window_shafts"]
 RIG_ACTIONS = ["figures_cross", "raft_launch", "grate_stuck", "painting_lift", "painting_hide", "figure_walk",
-               "actor_walk", "painting_remove", "trunk_hide", "actor_write"]
+               "actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor_point", "actor_read", "actor_take", "actor_stash",
+               "actor_write", "actor_work"]
 NEGATION = re.compile(r"\b(not ready|wasn'?t ready|was not|stayed behind|left behind|failed|couldn'?t|could not|unable|never opened)\b")
 MOVE_VERBS = re.compile(r"\b(climb|climbed|crossed|crept|crawled|ran|fled|escaped|walked|sneaked|snuck|moved)\b")
 NUM = {"two": 2, "three": 3, "four": 4, "both": 2}

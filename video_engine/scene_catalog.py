@@ -18,6 +18,8 @@ SETTINGS = {
     "nursery_exterior_1932", "gas_station_1934", "riverbank_1980", "investigation_office_1980",
     "courtroom", "car_night", "house_interior", "prison_corridor", "newsroom", "police_station",
     "museum_gallery_night", "security_desk_night", "generated",
+    # decorados detallados para el Actor 2D (render3d/src/Sets2D.tsx; los elige actor_director.py)
+    "gallery_interior", "service_corridor", "building_exit", "period_room",
 }
 INSERT_PROPS = {"folded_suit", "telephone", "medicine_bottle", "sealed_bottle", "cash_stack", "blank_note",
                 "parachutes", "newspaper", "handcuffs", "gavel", "fingerprint_card"}

@@ -12,7 +12,15 @@
 import React from "react";
 
 export type Expr = "neutral" | "focused" | "nervous" | "relieved" | "surprised";
-export type Look = { skin: string; hair: string; top: string; topShade: string; legs: string; shoes: string; cap?: string | null; mustache?: boolean };
+export type Look = {
+  skin: string; hair: string; top: string; topShade: string; legs: string; shoes: string;
+  cap?: string | null; mustache?: boolean;
+  hat?: "none" | "cap" | "fedora" | "police" | "bowler" | "cloche"; hatColor?: string;
+  hairStyle?: "short" | "long" | "bun" | "bald" | "receding" | "bob";
+  beard?: boolean; glasses?: boolean; tie?: string | null; shirt?: string; skirt?: boolean;
+  badge?: boolean; stripes?: string | null; build?: number;
+  silhouette?: boolean; rim?: string;
+};
 export type Arm = { ang: [number, number] } | { ik: [number, number]; bend?: 1 | -1 };
 export type Pose = {
   lean: number;                    // torso, grados (+ hacia delante)
@@ -108,16 +116,37 @@ const Head: React.FC<{ look: Look; expr: Expr; gaze: [number, number]; blink: nu
       <path d="M -36 -10 Q -38 14 -26 30 Q -12 46 6 46 Q -10 30 -14 4 Q -16 -20 -36 -10 Z" fill="rgba(90,40,20,.16)" />
       <ellipse cx={-12} cy={2} rx={9} ry={13} fill={look.skin} stroke={INK} strokeWidth={3} />
       <path d="M -14 -4 Q -9 2 -13 9" fill="none" stroke="rgba(90,40,20,.45)" strokeWidth={2} />
-      {/* pelo: masa superior y nuca, raya lateral */}
-      <path d="M -40 -8 Q -46 -62 4 -68 Q 50 -66 50 -26 Q 40 -44 14 -44 Q 0 -40 -16 -46 Q -22 -30 -28 -12 Q -34 -2 -40 -8 Z" fill={look.hair} stroke={INK} strokeWidth={3.5} />
-      {look.cap ? <g><path d="M -42 -36 Q -36 -78 8 -78 Q 52 -76 52 -38 Z" fill={look.cap} stroke={INK} strokeWidth={3.5} />
-        <path d="M 30 -40 Q 62 -40 74 -32 L 50 -30 Z" fill={look.cap} stroke={INK} strokeWidth={3} /></g> : null}
-      {eye(17, -12, 7.2, 1)}
-      {eye(38, -13, 5.4, -1)}
+      {/* pelo según estilo (corto, largo, moño, media melena, calvo, entradas) */}
+      {(look.hairStyle === "long" || look.hairStyle === "bob") ? <path d={`M -42 -20 Q -52 ${look.hairStyle === "long" ? 70 : 34} -20 ${look.hairStyle === "long" ? 78 : 40} L -4 ${look.hairStyle === "long" ? 60 : 30} Q -30 10 -26 -14 Z`} fill={look.hair} stroke={INK} strokeWidth={3.5} /> : null}
+      {look.hairStyle === "bun" ? <circle cx={-36} cy={-40} r={20} fill={look.hair} stroke={INK} strokeWidth={3.5} /> : null}
+      {look.hairStyle === "bald"
+        ? <path d="M -40 -8 Q -42 -20 -34 -26 Q -26 -10 -28 -2 Z" fill={look.hair} stroke={INK} strokeWidth={3} />
+        : look.hairStyle === "receding"
+          ? <path d="M -40 -8 Q -46 -50 -8 -60 Q 10 -50 -14 -40 Q -22 -26 -28 -12 Q -34 -2 -40 -8 Z" fill={look.hair} stroke={INK} strokeWidth={3.5} />
+          : <path d="M -40 -8 Q -46 -62 4 -68 Q 50 -66 50 -26 Q 40 -44 14 -44 Q 0 -40 -16 -46 Q -22 -30 -28 -12 Q -34 -2 -40 -8 Z" fill={look.hair} stroke={INK} strokeWidth={3.5} />}
+      {(() => {
+        const hat = look.hat ?? (look.cap ? "cap" : "none"), hc = look.hatColor ?? look.cap ?? "#2a2a2e";
+        if (hat === "cap") return <g><path d="M -42 -36 Q -36 -78 8 -78 Q 52 -76 52 -38 Z" fill={hc} stroke={INK} strokeWidth={3.5} />
+          <path d="M 30 -40 Q 62 -40 74 -32 L 50 -30 Z" fill={hc} stroke={INK} strokeWidth={3} /></g>;
+        if (hat === "fedora") return <g><path d="M -64 -40 Q 4 -56 74 -40 Q 6 -30 -64 -40 Z" fill={hc} stroke={INK} strokeWidth={3.5} />
+          <path d="M -36 -44 Q -34 -92 6 -94 Q 46 -92 46 -46 Z" fill={hc} stroke={INK} strokeWidth={3.5} /><path d="M 6 -94 L 2 -80" stroke={INK} strokeWidth={3} />
+          <path d="M -36 -52 L 46 -54" stroke="#1a1a1a" strokeWidth={8} /></g>;
+        if (hat === "bowler") return <g><path d="M -54 -42 Q 4 -52 64 -42 Q 6 -34 -54 -42 Z" fill={hc} stroke={INK} strokeWidth={3.5} />
+          <path d="M -34 -44 Q -34 -96 8 -96 Q 46 -96 44 -46 Z" fill={hc} stroke={INK} strokeWidth={3.5} /></g>;
+        if (hat === "cloche") return <path d="M -46 -10 Q -52 -80 6 -82 Q 56 -80 52 -24 Q 30 -40 -10 -34 Q -30 -20 -46 -10 Z" fill={hc} stroke={INK} strokeWidth={3.5} />;
+        if (hat === "police") return <g><path d="M -40 -40 L -44 -84 Q 6 -98 54 -82 L 50 -40 Z" fill={hc} stroke={INK} strokeWidth={3.5} />
+          <rect x={-42} y={-50} width={94} height={12} fill="#141414" /><path d="M 26 -40 Q 64 -40 76 -30 L 46 -30 Z" fill="#111" stroke={INK} strokeWidth={3} />
+          <circle cx={20} cy={-66} r={8} fill="#d8b44a" stroke={INK} strokeWidth={2} /></g>;
+        return null;
+      })()}
+      {look.silhouette ? null : eye(17, -12, 7.2, 1)}
+      {look.silhouette ? null : eye(38, -13, 5.4, -1)}
       {/* nariz, mejilla, boca */}
       <path d="M 40 -8 Q 54 10 44 16 Q 40 18 36 15" fill="none" stroke={INK} strokeWidth={3} strokeLinecap="round" />
       <ellipse cx={20} cy={12} rx={8} ry={5} fill="rgba(200,90,70,.18)" />
-      {look.mustache ? <path d="M 22 22 Q 34 16 48 22 Q 42 27 34 24 Q 28 28 22 22 Z" fill={look.hair} stroke={INK} strokeWidth={2} /> : null}
+      {look.beard ? <path d="M -20 20 Q -14 52 14 54 Q 40 52 48 26 Q 36 40 30 36 Q 16 44 6 34 Q -6 34 -20 20 Z" fill={look.hair} stroke={INK} strokeWidth={2.5} /> : null}
+      {look.mustache || look.beard ? <path d="M 22 22 Q 34 16 48 22 Q 42 27 34 24 Q 28 28 22 22 Z" fill={look.hair} stroke={INK} strokeWidth={2} /> : null}
+      {look.glasses ? <g fill="none" stroke={INK} strokeWidth={2.6}><circle cx={17} cy={-12} r={11} /><circle cx={39} cy={-13} r={8.5} /><path d="M 28 -13 L 30.5 -13 M 6 -14 L -10 -10" /></g> : null}
       {open > 0.05
         ? <ellipse cx={35} cy={31} rx={6.5} ry={2 + 7 * open} fill="#5a2620" stroke={INK} strokeWidth={2.4} />
         : <path d={`M 26 ${31 - e.mouth * 0.4} Q 35 ${31 + e.mouth * 1.6} 45 ${30 - e.mouth * 0.6}`} fill="none" stroke={INK} strokeWidth={3} strokeLinecap="round" />}
@@ -182,8 +211,12 @@ export const Actor: React.FC<ActorProps> = ({ pose, look, expr = "neutral", gaze
         <Shade d={capsule(a.el, a.hd, 6, 5)} fill={look.topShade} opacity={0.6} />
         <Part d={`M ${hx - 13} ${hy - 9} Q ${hx + 4} ${hy - 18} ${hx + 16} ${hy - 4} Q ${hx + 18} ${hy + 10} ${hx + 2} ${hy + 14} Q ${hx - 14} ${hy + 12} ${hx - 13} ${hy - 9} Z`}
           fill={look.skin} ink={5} />
-        <path d={`M ${hx - 6} ${hy - 12} Q ${hx - 16} ${hy - 22} ${hx - 10} ${hy - 26}`} fill="none" stroke={INK} strokeWidth={9} strokeLinecap="round" />
-        <path d={`M ${hx - 6} ${hy - 12} Q ${hx - 16} ${hy - 22} ${hx - 10} ${hy - 26}`} fill="none" stroke={look.skin} strokeWidth={5} strokeLinecap="round" />
+        {(() => {   // pulgar orientado según el antebrazo (antes apuntaba siempre arriba y parecía un «OK»)
+          const ux = Math.cos(dir), uy = Math.sin(dir), px_ = -uy, py_ = ux;
+          const bx = hx - ux * 4 + px_ * 8, by = hy - uy * 4 + py_ * 8;
+          const d = `M ${bx} ${by} Q ${bx + px_ * 8 + ux * 4} ${by + py_ * 8 + uy * 4} ${bx + ux * 12 + px_ * 6} ${by + uy * 12 + py_ * 6}`;
+          return <g><path d={d} fill="none" stroke={INK} strokeWidth={9} strokeLinecap="round" /><path d={d} fill="none" stroke={look.skin} strokeWidth={5} strokeLinecap="round" /></g>;
+        })()}
         {far ? <Shade d={[...capsule(a.s, a.el, 21, 17), ...capsule(a.el, a.hd, 17, 14)]} fill="#000" opacity={0.3} /> : null}
       </g>
     );
@@ -191,17 +224,29 @@ export const Actor: React.FC<ActorProps> = ({ pose, look, expr = "neutral", gaze
   // torso: blusón/chaqueta que sigue la inclinación; faldón que cubre la cadera
   const lean = pose.lean;
   const P = k.pelvis, C = k.chest;
+  const bw = look.build ?? 1;
+  const top = P[1] - L.torso;
+  const hem = look.skirt ? 175 : 46;            // vestido/falda hasta la rodilla; chaqueta hasta la cadera
+  const flare = look.skirt ? 30 : 0;
+  const torsoPath = `M ${P[0] - 40 - flare} ${P[1] + hem} L ${P[0] - 50} ${top + 34 + breathe * 0.3}
+                 Q ${P[0] - 44} ${top - 4} ${P[0] - 10} ${top - 10} L ${P[0] + 16} ${top - 10}
+                 Q ${P[0] + 50} ${top} ${P[0] + 52} ${top + 40} L ${P[0] + 46 + flare} ${P[1] + hem} Q ${P[0]} ${P[1] + hem + 10} ${P[0] - 40 - flare} ${P[1] + hem} Z`;
+  const clipId = `tc${seed}_${Math.round(x)}`;
   const torso = (
-    <g transform={`rotate(${lean} ${P[0]} ${P[1]})`}>
-      <Part d={`M ${P[0] - 40} ${P[1] + 46} L ${P[0] - 50} ${P[1] - L.torso + 34 + breathe * 0.3}
-                 Q ${P[0] - 44} ${P[1] - L.torso - 4} ${P[0] - 10} ${P[1] - L.torso - 10} L ${P[0] + 16} ${P[1] - L.torso - 10}
-                 Q ${P[0] + 50} ${P[1] - L.torso} ${P[0] + 52} ${P[1] - L.torso + 40} L ${P[0] + 46} ${P[1] + 46} Q ${P[0]} ${P[1] + 56} ${P[0] - 40} ${P[1] + 46} Z`}
-        fill={look.top} />
-      <path d={`M ${P[0] - 44} ${P[1] + 40} L ${P[0] - 48} ${P[1] - L.torso + 34} Q ${P[0] - 40} ${P[1] - L.torso} ${P[0] - 18} ${P[1] - L.torso - 6} L ${P[0] - 20} ${P[1] + 50} Z`} fill={look.topShade} opacity={0.75} />
-      <path d={`M ${P[0] + 14} ${P[1] - L.torso - 6} L ${P[0] + 14} ${P[1] + 48}`} stroke={look.topShade} strokeWidth={3} />
-      {[0.15, 0.4, 0.65].map((f) => <circle key={f} cx={P[0] + 20} cy={P[1] - L.torso * (1 - f)} r={3.6} fill={INK} />)}
-      <path d={`M ${P[0] - 14} ${P[1] - L.torso - 10} L ${P[0] + 10} ${P[1] - L.torso + 22} L ${P[0] + 30} ${P[1] - L.torso - 10}`} fill={look.topShade} stroke={INK} strokeWidth={3} />
-      <path d={`M ${P[0] - 30} ${P[1] + 10} Q ${P[0] - 26} ${P[1] + 34} ${P[0] - 30} ${P[1] + 46}`} fill="none" stroke={look.topShade} strokeWidth={3} />
+    <g transform={`rotate(${lean} ${P[0]} ${P[1]}) translate(${P[0]} 0) scale(${bw} 1) translate(${-P[0]} 0)`}>
+      <defs><clipPath id={clipId}><path d={torsoPath} /></clipPath></defs>
+      <Part d={torsoPath} fill={look.top} />
+      <g clipPath={`url(#${clipId})`}>
+        {look.stripes ? Array.from({ length: 12 }).map((_, i) => <rect key={i} x={P[0] - 90} y={top - 10 + i * 30} width={180} height={14} fill={look.stripes!} />) : null}
+        <path d={`M ${P[0] - 44} ${P[1] + hem} L ${P[0] - 48} ${top + 34} Q ${P[0] - 40} ${top} ${P[0] - 18} ${top - 6} L ${P[0] - 20} ${P[1] + hem + 4} Z`} fill={look.topShade} opacity={0.75} />
+      </g>
+      {look.shirt ? <path d={`M ${P[0] - 12} ${top - 10} L ${P[0] + 10} ${top + 50} L ${P[0] + 30} ${top - 10} Z`} fill={look.shirt} stroke={INK} strokeWidth={3} /> : null}
+      {look.tie ? <path d={`M ${P[0] + 6} ${top - 4} L ${P[0] + 16} ${top - 4} L ${P[0] + 19} ${top + 70} L ${P[0] + 11} ${top + 82} L ${P[0] + 3} ${top + 70} Z`} fill={look.tie} stroke={INK} strokeWidth={2.5} /> : null}
+      {!look.shirt && !look.skirt ? <path d={`M ${P[0] + 14} ${top + 4} L ${P[0] + 14} ${P[1] + 48}`} stroke={look.topShade} strokeWidth={3} /> : null}
+      {!look.shirt && !look.skirt ? [0.15, 0.4, 0.65].map((f) => <circle key={f} cx={P[0] + 20} cy={P[1] - L.torso * (1 - f)} r={3.6} fill={INK} />) : null}
+      {!look.shirt ? <path d={`M ${P[0] - 14} ${top - 10} L ${P[0] + 10} ${top + 22} L ${P[0] + 30} ${top - 10}`} fill={look.topShade} stroke={INK} strokeWidth={3} /> : null}
+      {look.skirt ? <path d={`M ${P[0] - 44} ${P[1] + 6} L ${P[0] + 48} ${P[1] + 6}`} stroke={look.topShade} strokeWidth={8} /> : null}
+      {look.badge ? <path d={`M ${P[0] - 26} ${top + 46} l 8 -12 l 8 12 l -2 12 l -12 0 Z`} fill="#d8b44a" stroke={INK} strokeWidth={2} /> : null}
     </g>
   );
   const neck = <Part d={capsule(k.chest, k.neck, 13, 12)} fill={look.skin} ink={5} />;
@@ -210,17 +255,28 @@ export const Actor: React.FC<ActorProps> = ({ pose, look, expr = "neutral", gaze
       <Head look={look} expr={expr} gaze={face === 1 ? gaze : [-gaze[0], gaze[1]]} blink={blinkAt(t, seed)} talk={talk} />
     </g>
   );
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s * face} ${s})`}>
-      <ellipse cx={P[0] + 10} cy={4} rx={120} ry={16} fill="rgba(0,0,0,.32)" />
+  const body = (
+    <>
       {arm(0, true)}
       {leg(0, true)}
-      {leg(1, false)}
+      {!look.skirt ? leg(1, false) : null}
+      {look.skirt ? leg(1, false) : null}
       {torso}
       {neck}
       {head}
-      {held}
-      {arm(1, false)}
+    </>
+  );
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s * face} ${s})`}>
+      <ellipse cx={P[0] + 10} cy={4} rx={120} ry={16} fill="rgba(0,0,0,.32)" />
+      {look.silhouette
+        ? <g>
+            <g transform="translate(5 -4)" style={{ filter: `brightness(0) invert(1) drop-shadow(0 0 0 ${look.rim ?? "#a9c2d8"})` }} opacity={0.5}>{body}{arm(1, false)}</g>
+            <g style={{ filter: "brightness(0.06) contrast(1.4)" }}>{body}</g>
+            {held}
+            <g style={{ filter: "brightness(0.06) contrast(1.4)" }}>{arm(1, false)}</g>
+          </g>
+        : <>{body}{held}{arm(1, false)}</>}
     </g>
   );
 };

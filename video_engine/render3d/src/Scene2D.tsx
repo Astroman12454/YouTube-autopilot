@@ -959,8 +959,9 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
   const acts = props.animation?.actions ?? [];
   const walkA = acts.find((a) => a.type === "actor_walk" && (a as { scroll?: boolean }).scroll);
   const setScroll = walkA ? walkScroll(walkA, t) : 0;
-  const setEmpty = acts.some((a) => a.type === "painting_remove") ? 1 : 0;
+  const setEmpty = acts.some((a) => a.type === "actor_take" && (a as { src?: string }).src === "wall" && (a as { kind?: string }).kind === "painting") ? 1 : 0;
   const premiumSet = ACTOR_SETS.includes(props.setting);
+  const setEra = (props.animation as { set_era?: number } | undefined)?.set_era ?? 1950;
   const tf = (z: number) => `translate(${W / 2 + panX * z + shake} ${H * 0.55}) scale(${z * punch}) translate(${-fx} ${-(fy + (H * 0.55 - fy) * 0)})`;
 
   // AV3: capas de profundidad — fondo (SVG) → atmósfera WebGL (agua, niebla) → personajes y primer plano (SVG)
@@ -981,7 +982,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
         <AbsoluteFill style={{ filter: gradeFilter(props.mood, frame) }}>
           <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
             <g transform={tf(zoomBg)}>
-          {premiumSet && <SetBack setting={props.setting} t={t} scroll={setScroll} empty={setEmpty} />}
+          {premiumSet && <SetBack setting={props.setting} t={t} scroll={setScroll} empty={setEmpty} era={setEra} />}
           {props.setting === "shop_day" && <Shop t={t} />}
           {(props.setting === "interior_night" || props.setting === "investigation_office_1980") && <Office t={t} />}
           {props.setting === "street_night" && <Street t={t} police={props.lighting === "police_lights" || (props.props ?? []).includes("police_car")} />}
@@ -1030,7 +1031,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "police_station" && <StationDesk />}
           {props.setting === "security_desk_night" && <GuardDesk />}
           {props.setting === "generated" && props.spec && <ComposedFront spec={spec3!} t={t} />}
-              {premiumSet && <SetFront setting={props.setting} t={t} scroll={setScroll} />}
+              {premiumSet && <SetFront setting={props.setting} t={t} scroll={setScroll} era={setEra} />}
               <WorldActions anim={anim} t={t} layer="fg" />
             </g>
           </svg>
@@ -1055,7 +1056,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
     <AbsoluteFill style={{ background: "#000" }}>
       <svg width={W} height={H} style={{ filter: gradeFilter(props.mood, frame) }}>
         <g transform={tf(zoomBg)}>
-          {premiumSet && <SetBack setting={props.setting} t={t} scroll={setScroll} empty={setEmpty} />}
+          {premiumSet && <SetBack setting={props.setting} t={t} scroll={setScroll} empty={setEmpty} era={setEra} />}
           {props.setting === "shop_day" && <Shop t={t} />}
           {(props.setting === "interior_night" || props.setting === "investigation_office_1980") && <Office t={t} />}
           {props.setting === "street_night" && <Street t={t} police={props.lighting === "police_lights" || (props.props ?? []).includes("police_car")} />}
@@ -1097,7 +1098,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "security_desk_night" && <GuardDesk />}
           {props.setting === "generated" && props.spec && <ComposedFront spec={props.spec} t={t} />}
           <WorldActions anim={props.animation} t={t} />
-          {premiumSet && <SetFront setting={props.setting} t={t} scroll={setScroll} />}
+          {premiumSet && <SetFront setting={props.setting} t={t} scroll={setScroll} era={setEra} />}
         </g>
       </svg>
       <ScreenActions anim={props.animation} t={t} />

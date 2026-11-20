@@ -21,7 +21,8 @@ import re
 from pathlib import Path
 
 # Deben coincidir con Living.tsx (lo comprueba un test).
-WORLD_ACTIONS = ["actor_walk", "painting_remove", "trunk_hide", "actor_write",   # Actor 2D (actor_director.py)
+WORLD_ACTIONS = ["actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor_point", "actor_read", "actor_take",   # Actor 2D
+                 "actor_stash", "actor_write", "actor_work",
                  "figures_cross", "raft_launch", "grate_stuck", "painting_lift", "painting_hide", "figure_walk",   # AV3 (las coloca av3.py, no RULES)
                  "grate_open", "door_open", "raft_drift", "vehicle_pass", "shadow_pass", "flashlight_sweep",
                  "searchlight_sweep", "evidence_highlight", "light_on", "light_off", "clock_spin", "object_drop"]

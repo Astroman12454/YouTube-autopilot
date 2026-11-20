@@ -33,11 +33,13 @@ def test_mona_lisa_gets_one_coherent_action_per_scene():
     plans, rep = _plan(json.loads(ML.read_text(encoding="utf-8")))
     assert not rep.get("av3_errors")
     got = {sid: [a["type"] for a in p.get("actions", [])] for sid, p in plans.items()}
-    assert got["s02"] == ["actor_walk"] and got["s03"] == ["painting_remove"] and got["s04"] == ["actor_walk"]
-    assert got["s07"] == ["trunk_hide"] and got["s08"] == ["actor_write"]
+    assert got["s02"] == ["actor_walk"] and got["s03"] == ["actor_take"] and got["s04"] == ["actor_walk"]
+    assert got["s07"] == ["actor_stash"] and got["s08"] == ["actor_write"]
+    s03 = plans["s03"]["actions"][0]
+    assert s03["kind"] == "painting" and s03["src"] == "wall" and s03["portrait"] == "gioconda"
     s04 = plans["s04"]["actions"][0]
     assert s04["carry"] is True and s04["expr"] == "nervous"          # «wrapped the painting … walked out»
-    assert plans["s03"]["actions"][0]["look"] == "worker_smock" and plans["s07"]["actions"][0]["look"] == "worker_home"
+    assert s03["look"] == plans["s07"]["actions"][0]["look"]           # mismo personaje, mismo aspecto en todo el vídeo
     for sid in ("s02", "s03", "s04", "s07", "s08"):
         assert plans[sid]["replace_figures"] and len(plans[sid]["camera"]) >= 2
 
@@ -49,9 +51,29 @@ def test_footsteps_match_gait_formula():
     assert steps and all(abs(((t - a["at"]) / (a["period"] / 2)) - round((t - a["at"]) / (a["period"] / 2))) < 1e-3 for t in steps)
 
 
-def test_era_and_editorial_limits():
-    alc = json.loads((REPO / "storyboards" / "2026-11-19-alcatraz-escape-1962-03-en.json").read_text(encoding="utf-8"))
-    assert ad.assign_sets(alc) == []                                   # 1962: no hay decorados de esa época
+def test_silhouettes_stay_silhouettes_and_costumes_follow_era_and_role():
+    from video_engine import costume
     sb = json.loads(ML.read_text(encoding="utf-8"))
-    sb["cast"][0]["representation"] = "silhouette"                    # silueta obligatoria → sin actor con rostro
-    assert ad.assign_sets(sb) == []
+    sb["cast"][0]["representation"] = "silhouette"                    # silueta obligatoria → actúa, pero sin rasgos
+    plans, _ = _plan(sb)
+    assert plans["s03"]["actions"][0]["look"]["silhouette"] is True
+    cop = {"cast_id": "officer_1", "representation": "generic_figure", "visual_description": "Police officer"}
+    assert costume.look_for({"case": {"event_date": "1934-07-22"}}, cop)["hat"] == "police"
+    det = {"cast_id": "agent", "representation": "generic_figure", "visual_description": "FBI agent"}
+    assert costume.look_for({"case": {"event_date": "1934-07-22"}}, det)["hat"] == "fedora"
+    assert costume.look_for({"case": {"event_date": "1999-03-26"}}, det)["hat"] == "none"
+    woman = {"cast_id": "w", "representation": "generic_figure", "visual_description": "Young woman", "traits": {"presentation": "female"}}
+    assert costume.look_for({"case": {"event_date": "1925"}}, woman)["skirt"] is True
+
+
+def test_every_storyboard_plans_without_errors_and_people_act():
+    import glob
+    acted = 0
+    for f in sorted(glob.glob(str(REPO / "storyboards" / "*.json"))):
+        sb = json.loads(Path(f).read_text(encoding="utf-8"))
+        if "scenes" not in sb or "narration" not in sb:
+            continue
+        plans, rep = _plan(sb)
+        assert not rep.get("av3_errors"), (f, rep.get("av3_errors"))
+        acted += sum(1 for p in plans.values() for a in p.get("actions", []) if a["type"] in ad.ACTOR_ACTIONS)
+    assert acted >= 40

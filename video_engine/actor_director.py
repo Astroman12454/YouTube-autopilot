@@ -1,88 +1,116 @@
-"""Director de actores 2D: decide decorado, acción del personaje, encuadre y sonido a partir de la frase narrada.
+"""Director de actores 2D, válido para cualquier storyboard y cualquier decorado.
 
-Funciona en dos momentos del generador:
-1. `assign_sets(sb)` — ANTES del director visual: si un plano de reconstrucción no fija decorado y la historia encaja
-   con un decorado detallado de su época (Sets2D.tsx), lo fija y lo bloquea (`spec_locked`) para que no se sustituya
-   por una composición genérica.
-2. `direct_scene(scene, anim, dur, words, lead)` — dentro de AV3: sustituye las acciones genéricas por una acción con
-   personaje (ActorActions.tsx), encuadra la cámara hacia lo que importa y coloca los sonidos en los instantes en
-   que ocurren (pasos, tapa, trazos de pluma), con las mismas fórmulas que el render.
+Dos momentos en el generador:
+1. `assign_sets(sb)` — ANTES del director visual: si un plano de reconstrucción no fija decorado y su lugar encaja
+   con un arquetipo detallado (galería, pasillo, salida, habitación: Sets2D.tsx), lo fija y lo bloquea para que no se
+   sustituya por una composición genérica. Si el guion ya eligió decorado, manda el guion.
+2. `direct_scene(sb, scene, anim, dur, words, lead)` — dentro de AV3, en CUALQUIER decorado: cada figura del plano
+   pasa a ser un Actor (rostro, IK, vestuario de época y papel) y el protagonista recibe la acción que describe la
+   frase (coger, guardar, escribir, leer, teléfono, señalar, hablar, caminar o actuar en reposo), colocada junto al
+   objeto real del decorado cuando existe (marco de pared, mesa con dinero/papeles, caja fuerte, baúl…). Encuadre
+   hacia lo que importa y sonidos en el instante en que ocurren (mismas fórmulas que el render).
 
-Reglas genéricas por significado y época, no por episodio. Solo personajes `figure_with_traits` o `generic_figure`
-(las siluetas obligatorias por rol editorial no se convierten en personajes con rostro).
+Reglas por significado, no por episodio. Los personajes `silhouette` (rol editorial) siguen siendo siluetas.
 """
 from __future__ import annotations
 
 import math
 import re
 
+from . import costume
+
 W, H = 1080, 1920
+GROUND = 1390
 # Debe coincidir con SET_ANCHORS de render3d/src/Sets2D.tsx (lo comprueba un test).
-SET_ANCHORS = {"louvre_salon": {"painting": [0.62, 0.5], "floor": 0.815}, "louvre_service_corridor": {"floor": 0.8},
-               "louvre_exit": {"door": [0.84, 0.56], "floor": 0.81},
-               "paris_room_1911": {"trunk": [0.63, 0.81], "desk": [0.24, 0.81], "floor": 0.81}}
-ACTOR_ACTIONS = ["actor_walk", "painting_remove", "trunk_hide", "actor_write"]
-ERA = (1890, 1930)            # decorados de época disponibles
+SET_ANCHORS = {"gallery_interior": {"painting": [0.62, 0.5], "floor": 0.815}, "service_corridor": {"floor": 0.8},
+               "building_exit": {"door": [0.84, 0.56], "floor": 0.81},
+               "period_room": {"trunk": [0.63, 0.81], "desk": [0.24, 0.81], "floor": 0.81}}
+ACTOR_ACTIONS = ["actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor_point", "actor_read", "actor_take", "actor_stash", "actor_write", "actor_work"]
 STRIDE = 2 * 2 * 278 * math.sin(math.radians(22))   # igual que ActorActions.tsx
 
-R = {
-    "painting": re.compile(r"\b(painting|portrait|canvas|masterpiece|mona lisa|artwork|frame)\b"),
-    "remove": re.compile(r"\b(remov\w*|stole|steal\w*|took|take[sn]?|lift\w*|unhook\w*|took down)\b"),
-    "exit": re.compile(r"\b(walked out|walk(?:ed|s)? out|left the|exited|slipped out|escaped|walked)\b"),
-    "carry": re.compile(r"\b(wrapped|hid|hidden|conceal\w*|under his|carried|smock|clothes|coat)\b"),
-    "corridor": re.compile(r"\b(corridors?|halls?|hallways?|passages?|knew the)\b"),
-    "keep": re.compile(r"\b(kept|keep|hid|hidden|stored|conceal\w*|stashed)\b"),
-    "home": re.compile(r"\b(room|apartment|flat|home|lodging|trunk|bed)\b"),
-    "write": re.compile(r"\b(contacted|wrote|writes|letter|dealer|offered|sent)\b"),
-    "museum": re.compile(r"\b(louvre|museum|gallery|galleries)\b"),
+V = {   # verbos y sustantivos (frase narrada del plano)
+    "take": r"\b(st[eo]al\w*|stole|stolen|took|take[sn]?|grabb\w*|snatch\w*|remov\w*|lift\w*|picked up|seiz\w*|robb\w*|withdr[ae]w)\b",
+    "stash": r"\b(hid|hide[sn]?|hidden|hiding|stash\w*|stored|kept|keep|conceal\w*|locked|buried|packed)\b",
+    "write": r"\b(wr[io]te|written|writing|letter|note|signed|forg\w*|typed|ransom note|contacted|mailed)\b",
+    "work": r"\b(carv\w*|dug|digg\w*|chisel\w*|drill\w*|stitch\w*|sew\w*|built|build\w*|made|mak\w*|cut|cutting|widen\w*|repair\w*|assembl\w*|craft\w*|forg(?:ed|ing) (?:a|the) key)\b",
+    "plan": r"\b(plann\w*|plott\w*|schem\w*|prepar\w*|stud(?:y|ied)|map\w*|recruit\w*|met|meet\w*|partner\w*|join\w*|conspir\w*)\b",
+    "read": r"\b(read|reads|newspaper|headlines?|article|reported|studied|reviewed|count\w*|check\w*|records?|ledgers?|accounts?)\b",
+    "phone": r"\b(call\w*|phon\w*|telephon\w*|dial\w*)\b",
+    "point": r"\b(identif\w*|accus\w*|point\w*|recogni[sz]\w*|picked out)\b",
+    "talk": r"\b(told|said|say[s]?|confess\w*|question\w*|interrogat\w*|ask\w*|testif\w*|denied|claim\w*|admit\w*|explain\w*|argu\w*|interview\w*|warn\w*|order\w*|demand\w*|negotiat\w*|convinc\w*|promis\w*|offer\w*|persuad\w*|bribe\w*|paid|pay\w*)\b",
+    "walk": r"\b(walk\w*|enter\w*|left|leav\w*|arriv\w*|fled|flee\w*|ran|run\w*|follow\w*|cross\w*|escap\w*|climb\w*|went|head\w*|slipp\w*|return\w*|approach\w*|corridors?|halls?)\b",
+    "carry": r"\b(wrapped|carr\w*|under (?:his|her)|with (?:the|it)|smuggl\w*|conceal\w*)\b",
+    "run": r"\b(ran|run\w*|fled|flee\w*|rush\w*|chas\w*)\b",
 }
+V = {k: re.compile(p) for k, p in V.items()}
+OBJ = [("painting", r"\b(painting|portrait|canvas|masterpiece|artwork|picture|mona lisa)\b"),
+       ("cash", r"\b(cash|money|loot|bills|dollars|payroll|ransom money|banknotes)\b"),
+       ("papers", r"\b(documents?|papers?|files?|records?|ledgers?|letters?|notes?|bonds?|plans?)\b"),
+       ("briefcase", r"\b(briefcase|attach[eé] case)\b"), ("bag", r"\b(bags?|sacks?|duffel)\b")]
+CONTAINERS = [("safe", r"\b(safe|vault|strongbox)\b"), ("suitcase", r"\b(suitcase|luggage)\b"),
+              ("crate", r"\b(crates?|box(?:es)?)\b"), ("trunk", r"\b(trunk|chest)\b")]
+RIG_KEEP = ("figures_cross", "raft_launch", "grate_stuck")
+ITEM_OF = {"painting": ("frame", "empty_frame"), "cash": ("cash",), "papers": ("papers", "ledger", "ransom_note"),
+           "briefcase": ("briefcase",), "bag": ()}
+SURFACES = {"table": 150, "desk": 160, "counter": 224, "cabinet": 420}
+LAYER = {"back": (GROUND - 6, 1.0), "mid": (GROUND + 50, 1.25), "front": (GROUND + 380, 1.6)}
 
 
-def _year(sb: dict) -> int | None:
-    m = re.match(r"(\d{4})", str((sb.get("case") or {}).get("event_date") or ""))
-    return int(m.group(1)) if m else None
+def _seg_text(sb: dict, sc: dict) -> str:
+    return " ".join(g["text"] for g in (sb.get("narration") or {}).get("segments", []) if g.get("scene_id") == sc.get("scene_id")).lower()
 
 
-def _actor_cast(sb: dict) -> dict | None:
-    for c in sb.get("cast", []):
-        if c.get("representation") in ("figure_with_traits", "generic_figure"):
-            return c
+def _first(pat: re.Pattern, text: str) -> int:
+    m = pat.search(text)
+    return m.start() if m else 10 ** 6
+
+
+def _kind(text: str, table) -> str | None:
+    for k, p in table:
+        if re.search(p, text):
+            return k
     return None
 
 
-def _text(sb: dict, sc: dict) -> str:
-    seg = " ".join(g["text"] for g in (sb.get("narration") or {}).get("segments", []) if g.get("scene_id") == sc.get("scene_id"))
-    return " ".join([seg, sc.get("character_action") or "", sc.get("visual_prompt") or "",
-                     (sc.get("environment") or {}).get("location") or ""]).lower()
+def _cast_by_id(sb: dict) -> dict:
+    return {c.get("cast_id"): c for c in sb.get("cast", [])}
 
 
+def _main_cast(sb: dict) -> dict | None:
+    cs = sb.get("cast", [])
+    return next((c for c in cs if c.get("representation") in ("figure_with_traits", "generic_figure")), cs[0] if cs else None)
+
+
+# ------------------------------------------------------------------ 1) decorados detallados
 def choose_set(sb: dict, sc: dict) -> str | None:
-    """Decorado detallado para el plano, o None si ninguno encaja (época y significado)."""
-    y = _year(sb)
-    if y is None or not (ERA[0] <= y <= ERA[1]) or not _actor_cast(sb):
+    if not sb.get("cast"):
         return None
-    seg = " ".join(g["text"] for g in (sb.get("narration") or {}).get("segments", []) if g.get("scene_id") == sc.get("scene_id")).lower()
-    full = _text(sb, sc)
-    if R["painting"].search(seg) and R["remove"].search(seg) and R["museum"].search(full):
-        return "louvre_salon"
-    if R["exit"].search(seg) and R["museum"].search(full + " " + str(sb.get("case"))):
-        return "louvre_exit"
-    if R["corridor"].search(seg):
-        return "louvre_service_corridor"
-    if (R["keep"].search(seg) and R["home"].search(full)) or (R["write"].search(seg) and not R["museum"].search(seg)):
-        return "paris_room_1911"
+    seg = _seg_text(sb, sc)
+    loc = " ".join([str((sc.get("environment") or {}).get("location") or ""), sc.get("visual_prompt") or "", sc.get("character_action") or ""]).lower()
+    both = seg + " " + loc
+    obj = _kind(seg, OBJ)
+    if obj == "painting" and V["take"].search(seg) and re.search(r"\b(museum|gallery|louvre|galleries|exhibit\w*)\b", both):
+        return "gallery_interior"
+    if re.search(r"\b(walked out|walk(?:ed|s)? out|slipped out|exit\w*|left the (?:museum|bank|building|office|hotel))\b", seg):
+        return "building_exit"
+    if re.search(r"\b(corridors?|hallways?|halls?|passages?)\b", seg + " " + loc):
+        return "service_corridor"
+    if re.search(r"\b(room|apartment|flat|home|bedroom|attic|lodging|boarding house|hotel room)\b", both) and (
+            V["stash"].search(seg) or V["write"].search(seg) or V["phone"].search(seg) or V["read"].search(seg) or V["talk"].search(seg)):
+        return "period_room"
+    if V["write"].search(seg) and not re.search(r"\b(museum|gallery|office|bank|court)\b", both):
+        return "period_room"
     return None
 
 
 def assign_sets(sb: dict) -> list[str]:
-    """Fija decorados detallados antes del director visual. Devuelve notas para el manifest."""
     notes = []
     for sc in sb.get("scenes", []):
         if sc.get("shot_type", "reconstruction_3d") != "reconstruction_3d":
             continue
         st = sc.setdefault("staging", {})
         if st.get("setting") and st["setting"] not in SET_ANCHORS:
-            continue           # el guion ya eligió otro decorado: manda el guion
+            continue
         name = st.get("setting") or choose_set(sb, sc)
         if not name:
             continue
@@ -92,15 +120,48 @@ def assign_sets(sb: dict) -> list[str]:
     return notes
 
 
-def _cue(words: list, pattern: re.Pattern, lead: float, dur: float, default: float) -> float:
+# ------------------------------------------------------------------ 2) acción con personaje
+def _anchors(sc: dict) -> dict:
+    """Objetos del decorado compuesto (spec) en coordenadas normalizadas: pared, superficies, contenedores."""
+    st = sc.get("staging") or {}
+    items = (st.get("spec") or {}).get("items", []) or []
+    out = {"wall": [], "surface": [], "container": [], "top": []}
+    for it in items:
+        tp, layer, x = it.get("type"), it.get("layer"), max(0.0, min(1.0, float(it.get("x", 0.5))))
+        sc_ = max(0.5, min(1.8, float(it.get("scale", 1))))
+        if layer == "wall":
+            y = 420 + max(0.0, min(1.0, float(it.get("y", 0.45)))) * (GROUND - 900)
+            out["wall"].append({"type": tp, "x": x, "y": y / H, "item": it})
+        elif layer in LAYER:
+            gy, ls = LAYER[layer]
+            if tp in SURFACES:
+                out["surface"].append({"type": tp, "x": x, "y": (gy - SURFACES[tp] * ls * sc_) / H, "floor": gy / H, "item": it})
+            elif tp in ("safe", "vault_door", "crate", "boxes"):
+                out["container"].append({"type": tp, "x": x, "floor": gy / H, "item": it})
+            else:
+                out["top"].append({"type": tp, "x": x, "floor": gy / H, "item": it})
+    return out
+
+
+SAFE_X = (0.24, 0.76)   # zona segura horizontal: con los zooms de cámara (hasta ~1,35) el personaje sigue entero
+
+
+def _figure_place(f: dict) -> tuple[float, float, float]:
+    """Posición equivalente a la figura antigua de Scene2D (x·250 px desde el centro, suelo GROUND + z·55),
+    limitada a la zona segura del encuadre."""
+    x, z = (f.get("start") or [0, 0])[:2]
+    nx = min(SAFE_X[1], max(SAFE_X[0], (W / 2 + float(x) * 250) / W))
+    return nx, (GROUND + float(z) * 55) / H, round(0.92 * (0.95 + float(z) * 0.09), 3)
+
+
+def _cue(words: list, pat: re.Pattern, lead: float, dur: float, default: float) -> float:
     for t, w in words:
-        if pattern.search(str(w).lower()):
-            return round(min(max(lead + t - 0.1, 0.1), dur - 1.0), 2)
-    return round(default, 2)
+        if pat.search(str(w).lower()):
+            return round(min(max(lead + t - 0.1, 0.1), max(dur - 1.0, 0.1)), 2)
+    return round(min(default, max(dur - 1.0, 0.1)), 2)
 
 
 def _cam(dur: float, z0: float, z1: float, fx: float, fy: float, t_push: float) -> list[dict]:
-    """Encuadre: arranca más abierto (situación) y empuja hacia el punto de interés cuando ocurre la acción."""
     ox, oy = (fx - 0.5) * W * 0.5, (fy - 0.55) * H * 0.42
     return [{"t": 0, "zoom": z0, "x": round(ox * 0.3, 1), "y": round(oy * 0.3, 1)},
             {"t": round(min(max(t_push, 0.4), dur - 0.4), 2), "zoom": round((z0 + z1) / 2, 3), "x": round(ox * 0.7, 1), "y": round(oy * 0.7, 1), "ease": "inOut"},
@@ -108,7 +169,6 @@ def _cam(dur: float, z0: float, z1: float, fx: float, fy: float, t_push: float) 
 
 
 def _steps(at: float, period: float, dur: float, gain: float, end: float | None = None) -> list[dict]:
-    """Pisadas: contacto del pie cercano (φ=0) y del lejano (φ=0,5)."""
     out, k, stop = [], 0, (end if end is not None else dur) - 0.05
     while at + k * period / 2 < stop:
         out.append({"sound": "footstep_gravel", "at": round(at + k * period / 2, 3), "gain_db": gain - (2 if k % 2 else 0),
@@ -117,62 +177,203 @@ def _steps(at: float, period: float, dur: float, gain: float, end: float | None 
     return out
 
 
+def choose_verb(seg: str, people: int = 1) -> str:
+    """Acción principal: la del primer verbo con objeto/interacción; si no, comunicación; si no, movimiento; si no, reposo."""
+    if V["work"].search(seg) and not V["take"].search(seg):
+        return "work"
+    if V["plan"].search(seg) and not (V["take"].search(seg) or V["stash"].search(seg)):
+        return "talk" if people > 1 else "read"
+    order = ["take", "stash", "write", "phone", "read", "point", "talk", "walk"]
+    hits = {k: _first(V[k], seg) for k in order}
+    obj = _kind(seg, OBJ)
+    if V["walk"].search(seg) and V["carry"].search(seg) and obj and hits["walk"] < 10 ** 6:
+        return "walk"                     # «lo envolvió y salió andando»: la acción visible es salir con el objeto
+    for k in ("take", "stash"):
+        if hits[k] < 10 ** 6 and (obj or k == "stash"):
+            return k
+    for k in ("write", "phone", "read", "point", "talk", "walk"):
+        if hits[k] < 10 ** 6:
+            return k
+    return "idle"
+
+
 def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: float = 0.12) -> dict | None:
-    """Plan de acción con personaje para un plano con decorado detallado; None si no aplica."""
-    setting = (sc.get("staging") or {}).get("setting")
-    if setting not in SET_ANCHORS or not _actor_cast(sb):
+    if sc.get("shot_type", "reconstruction_3d") != "reconstruction_3d":
         return None
-    seg = " ".join(g["text"] for g in (sb.get("narration") or {}).get("segments", []) if g.get("scene_id") == sc.get("scene_id")).lower()
-    museum = setting.startswith("louvre")
-    look = "worker_smock" if museum else "worker_home"
-    act: dict
-    sfx: list[dict] = []
-    if setting == "louvre_salon":
-        at = min(_cue(words, R["remove"], lead, dur, 0.4), 0.6)
-        d = round(max(3.2, dur - at - 0.2), 2)
-        act = {"type": "painting_remove", "at": at, "dur": d, "scale": 1.1, "look": look, "why": "painting removal"}
-        px, py = SET_ANCHORS["louvre_salon"]["painting"]
-        camera = _cam(dur, 1.08, 1.34, px - 0.1, py + 0.08, at + d * 0.32)
-        sfx += _steps(at, 0.8, dur, -16, end=at + d * 0.2)
-        sfx.append({"sound": "metal_scrape", "at": round(at + d * 0.36, 2), "gain_db": -16, "av3": True})   # marco que sale de los ganchos
-        sfx.append({"sound": "paper_slide", "at": round(at + d * 0.55, 2), "gain_db": -12, "av3": True})
-    elif setting == "louvre_service_corridor":
-        period = 1.05
-        act = {"type": "actor_walk", "at": 0.1, "x": 0.28, "x2": 0.52, "y": SET_ANCHORS[setting]["floor"] - 0.005, "dur": round(dur, 2),
-               "scale": 1.05, "period": period, "scroll": True, "expr": "focused", "glance": round(dur * 0.62, 2), "look": look, "why": "walks the corridors"}
-        camera = [{"t": 0, "zoom": 1.22, "x": -40, "y": 60}, {"t": round(dur, 2), "zoom": 1.26, "x": 10, "y": 60, "ease": "inOut"}]
-        sfx += _steps(0.1, period, dur, -14)
-    elif setting == "louvre_exit":
-        period, amp = 1.15, 0.62
-        carry = bool(R["carry"].search(seg))
-        act = {"type": "actor_walk", "at": 0.1, "x": 0.1, "x2": 0.9, "y": SET_ANCHORS[setting]["floor"], "dur": round(dur, 2), "scale": 0.98,
-               "period": period, "amp": amp, "carry": carry, "expr": "nervous", "glance": round(dur * 0.45, 2), "look": look, "why": "walks out"}
-        dx, dy = SET_ANCHORS[setting]["door"]
-        camera = _cam(dur, 1.12, 1.24, 0.45, 0.66, dur * 0.5)
-        sfx += _steps(0.1, period, dur, -15)
-    elif R["write"].search(seg):
-        at = 0.25
-        act = {"type": "actor_write", "at": at, "dur": round(dur - 0.2, 2), "scale": 1.0, "look": look, "why": "writes to the dealer"}
-        dx, dy = SET_ANCHORS[setting]["desk"]
-        camera = _cam(dur, 1.14, 1.42, dx + 0.02, dy - 0.2, dur * 0.4)
-        t = at
-        while t < at + (dur - 0.2) * 0.82 - 0.3:
-            sfx.append({"sound": "paper_slide", "at": round(t, 2), "gain_db": -20, "av3": True})   # trazo de pluma por renglón
-            t += 1.4
+    st = sc.get("staging") or {}
+    setting = st.get("setting") or ""
+    casts = _cast_by_id(sb)
+    figs = [f for f in (st.get("figures") or []) if f.get("cast_id") in casts]
+    premium = setting in SET_ANCHORS
+    if not figs and not premium:
+        return None                         # plano sin personas (paisaje, objeto, plano vacío intencionado)
+    seg = _seg_text(sb, sc)
+    year = costume.year_of(sb)
+    # Acciones AV3 con coreografía propia (cruzar, remar, forzar una rejilla…): se conservan y sus figuras pasan a
+    # ser Actores con el vestuario del reparto, en vez de sustituirlas por una acción genérica.
+    rig = [a for a in anim.get("actions", []) if a.get("type") in RIG_KEEP]
+    if rig:
+        pool = [casts[f["cast_id"]] for f in figs] or [c for c in sb.get("cast", []) if costume.role_of(sb, c) not in ("police", "detective")] or sb.get("cast", [])
+        looks = [costume.look_for(sb, c) for c in pool] or None
+        out = dict(anim)
+        out["actions"] = [dict(a, looks=looks) if a.get("type") in RIG_KEEP else a for a in anim["actions"]]
+        out["set_era"] = year
+        return out
+    main = casts[figs[0]["cast_id"]] if figs else _main_cast(sb)
+    if not main:
+        return None
+    verb = choose_verb(seg, max(1, len(figs)))
+    obj = _kind(seg, OBJ) or "bundle"
+    portrait = "gioconda" if "mona lisa" in (seg + " " + str((sb.get("case") or {}).get("title", ""))).lower() else None
+    look = costume.look_for(sb, main)
+    seed = sum(map(ord, str(main.get("cast_id")))) % 17
+    anchors = _anchors(sc)
+    actions, sfx, hide = [], [], set()
+    camera = list(anim.get("camera") or [])
+
+    # posición del protagonista
+    if premium:
+        floor = SET_ANCHORS[setting]["floor"]
+        mx, my, ms = 0.4, floor, 1.0
     else:
-        at = 0.2
+        mx, my, ms = _figure_place(figs[0])
+        floor = my
+    base = {"look": look, "seed": seed, "why": verb}
+
+    if verb == "take":
+        at = min(_cue(words, V["take"], lead, dur, 0.4), 0.6)
+        d = round(max(3.0, dur - at - 0.2), 2)
+        a = {"type": "actor_take", "at": at, "dur": d, "kind": obj, "portrait": portrait, "y": floor, **base}
+        if premium and setting == "gallery_interior":
+            ox, oy = SET_ANCHORS[setting]["painting"]
+            a.update(src="wall", ox=ox, oy=oy, scale=1.1, kind="painting")
+        else:
+            wall = next((w for w in anchors["wall"] if w["type"] in ITEM_OF.get(obj, ())), None)
+            surf = next((s for s in anchors["surface"]), None)
+            if wall and obj == "painting":
+                a.update(src="wall", ox=wall["x"], oy=wall["y"], scale=ms)
+                hide.add(wall["type"])
+            elif surf:
+                a.update(src="surface", ox=surf["x"], oy=surf["y"] - 0.02, y=surf["floor"], scale=ms * 1.1)
+                for tp in ITEM_OF.get(obj, ()):
+                    hide.add(tp)
+            else:                                        # sin anclaje: el objeto ya está en sus manos y sale con él
+                a = {"type": "actor_walk", "at": 0.1, "x": mx - 0.25, "x2": mx + 0.25, "y": floor, "dur": round(dur, 2), "scale": ms,
+                     "period": 1.1, "amp": 0.7, "carry": True, "kind": obj, "expr": "nervous", "glance": round(dur * 0.5, 2), **base}
+        if a["type"] == "actor_take":
+            a["face"] = 1 if a["ox"] >= mx else -1
+            camera = _cam(dur, 1.08, 1.32, a["ox"] - 0.08 * a["face"], a["oy"] + 0.08, at + d * 0.32)
+            sfx.append({"sound": "metal_scrape" if a["src"] == "wall" else "paper_slide", "at": round(at + d * 0.36, 2), "gain_db": -15, "av3": True})
+            sfx += _steps(at, 0.8, dur, -16, end=at + d * 0.2)
+        else:
+            sfx += _steps(0.1, 1.1, dur, -15)
+        actions.append(a)
+    elif verb == "stash":
+        cont = _kind(seg, CONTAINERS)
         d = round(max(3.4, dur - 0.3), 2)
-        act = {"type": "trunk_hide", "at": at, "dur": d, "scale": 1.0, "look": look, "why": "hides it in a trunk"}
-        tx, ty = SET_ANCHORS[setting]["trunk"]
-        camera = _cam(dur, 1.1, 1.3, tx - 0.12, ty - 0.12, at + d * 0.3)
-        sfx.append({"sound": "door_creak", "at": round(at + d * 0.12, 2), "gain_db": -12, "av3": True})   # tapa que se abre
-        sfx.append({"sound": "paper_slide", "at": round(at + d * 0.45, 2), "gain_db": -12, "av3": True})
-        sfx.append({"sound": "stamp", "at": round(at + d * 0.84, 2), "gain_db": -12, "av3": True})        # tapa que cae
+        a = {"type": "actor_stash", "at": 0.2, "dur": d, "kind": obj, "portrait": None, "scale": ms, **base}
+        cspec = next((c for c in anchors["container"] if (cont == "safe") == (c["type"] in ("safe", "vault_door"))), None)
+        if premium and setting == "period_room":
+            cx, cy = SET_ANCHORS[setting]["trunk"]
+            a.update(container=cont or "trunk", cx=cx, cy=cy)
+        elif cspec:
+            a.update(container="safe" if cspec["type"] in ("safe", "vault_door") else "crate", cx=cspec["x"], cy=cspec["floor"])
+            hide.add(cspec["type"])
+        else:
+            a.update(container=cont or ("trunk" if re.search(r"\b(room|home|apartment)\b", seg) else "crate"), cx=min(0.75, mx + 0.25), cy=floor)
+        camera = _cam(dur, 1.1, 1.3, a["cx"] - 0.12, a["cy"] - 0.12, 0.2 + d * 0.3)
+        sfx += [{"sound": "door_creak", "at": round(0.2 + d * 0.12, 2), "gain_db": -12, "av3": True},
+                {"sound": "paper_slide", "at": round(0.2 + d * 0.45, 2), "gain_db": -12, "av3": True},
+                {"sound": "stamp", "at": round(0.2 + d * 0.84, 2), "gain_db": -12, "av3": True}]
+        actions.append(a)
+    elif verb == "write":
+        a = {"type": "actor_write", "at": 0.25, "dur": round(dur - 0.2, 2), "scale": ms, **base}
+        surf = next((s for s in anchors["surface"] if s["type"] in ("desk", "table")), None)
+        if premium and setting == "period_room":
+            dx, dy = SET_ANCHORS[setting]["desk"]
+            a.update(ox=dx - 0.03, y=dy - 0.021)
+        elif surf:
+            a.update(ox=surf["x"], oy=surf["y"], y=surf["floor"])
+        else:
+            a.update(ox=min(0.7, mx + 0.22), y=floor, desk=True)
+        camera = _cam(dur, 1.14, 1.4, a["ox"] + 0.02, (a.get("oy") or a["y"] - 0.13) - 0.06, dur * 0.4)
+        t = 0.25
+        while t < 0.25 + (dur - 0.2) * 0.82 - 0.3:
+            sfx.append({"sound": "paper_slide", "at": round(t, 2), "gain_db": -20, "av3": True})
+            t += 1.4
+        actions.append(a)
+    elif verb == "work":
+        surf = next((s_ for s_ in anchors["surface"]), None)
+        wall = next((w for w in anchors["wall"] if w["type"] in ("vent_grille", "bars", "window")), None)
+        a = {"type": "actor_work", "at": _cue(words, V["work"], lead, dur, 0.3), "x": mx, "y": floor, "scale": ms, "dur": round(dur, 2),
+             "kind": "sew" if re.search(r"\b(stitch\w*|sew\w*)\b", seg) else "dig" if re.search(r"\b(dug|digg\w*)\b", seg) else "carve", **base}
+        if wall:
+            a.update(ox=wall["x"], oy=wall["y"] + 0.04, face=1 if wall["x"] >= mx else -1)
+        elif surf:
+            a.update(ox=surf["x"], oy=surf["y"], face=1 if surf["x"] >= mx else -1)
+        actions.append(a)
+        camera = _cam(dur, 1.12, 1.32, a.get("ox", mx + 0.1), (a.get("oy") or floor - 0.15), dur * 0.35)
+        t = a["at"]
+        while t < dur - 0.2:
+            sfx.append({"sound": "metal_scrape" if a["kind"] == "carve" else "paper_slide", "at": round(t, 2), "gain_db": -20, "av3": True})
+            t += 0.9
+    elif verb in ("phone", "read", "point", "talk", "idle"):
+        typ = {"phone": "actor_phone", "read": "actor_read", "point": "actor_point", "talk": "actor_talk", "idle": "actor_idle"}[verb]
+        at = 0.2 if verb in ("idle", "talk") else _cue(words, V[verb], lead, dur, 0.3)
+        a = {"type": typ, "at": at, "x": mx, "y": floor, "scale": ms, "era": year, "expr": "nervous" if verb == "phone" else None, **base}
+        a = {k: v for k, v in a.items() if v is not None}
+        if verb in ("point", "talk") and len(figs) > 1:
+            ox = _figure_place(figs[1])[0]
+            a["face"] = 1 if ox >= mx else -1
+        actions.append(a)
+        camera = _cam(dur, 1.1, 1.28, mx, floor - 0.2, dur * 0.4) if not premium else camera
+    else:   # walk
+        run = bool(V["run"].search(seg))
+        carry = bool(V["carry"].search(seg) and _kind(seg, OBJ))
+        if setting == "service_corridor":
+            a = {"type": "actor_walk", "at": 0.1, "x": 0.28, "x2": 0.52, "y": floor - 0.005, "dur": round(dur, 2), "scale": 1.05, "period": 1.05,
+                 "scroll": True, "expr": "focused", "glance": round(dur * 0.62, 2), **base}
+            camera = [{"t": 0, "zoom": 1.22, "x": -40, "y": 60}, {"t": round(dur, 2), "zoom": 1.26, "x": 10, "y": 60, "ease": "inOut"}]
+        else:
+            path = (figs[0].get("path") or [None])[-1] if figs else None
+            x0 = min(SAFE_X[1], max(SAFE_X[0], mx if figs else SAFE_X[0]))
+            x2 = (W / 2 + float(path[0]) * 250) / W if path else (SAFE_X[1] if x0 < 0.5 else SAFE_X[0])
+            x2 = min(SAFE_X[1], max(SAFE_X[0], x2))
+            scale = ms if not premium else 0.98
+            # cadencia ajustada al plano: recorre el trayecto en el tiempo disponible sin patinar ni salirse del encuadre
+            travel = max(1.0, dur - 0.5)
+            dist = max(80.0, abs(x2 - x0) * W)
+            amp = 1.0 if run else 0.62 if carry or setting == "building_exit" else 0.8
+            per = STRIDE * scale * amp * travel / dist
+            if per > 1.4:                          # trayecto corto: pasos más cortos en vez de andar a cámara lenta
+                per = 1.4
+                amp = max(0.45, dist * per / (STRIDE * scale * travel))
+            per = round(max(0.55 if run else 0.85, per), 3)
+            a = {"type": "actor_walk", "at": 0.1, "x": x0, "x2": x2, "y": floor, "dur": round(dur, 2), "scale": scale,
+                 "period": per, "amp": round(amp, 3), "carry": carry, "kind": _kind(seg, OBJ) or "bundle", "expr": "nervous" if carry or run else "neutral",
+                 "glance": round(dur * 0.45, 2) if carry else None, **base}
+            a = {k: v for k, v in a.items() if v is not None}
+            if premium:
+                camera = _cam(dur, 1.12, 1.24, 0.45, 0.66, dur * 0.5)
+        sfx += _steps(0.1, a["period"], dur, -14 if a.get("amp", 1) > 0.8 else -16)
+        actions.append(a)
+
+    # personajes secundarios: actúan en reposo y miran al protagonista
+    for f in figs[1:3]:
+        c = casts[f["cast_id"]]
+        x, y, s = _figure_place(f)
+        # en una conversación solo gesticula quien habla; los demás escuchan (miran, parpadean, cambian el peso)
+        actions.append({"type": "actor_idle", "at": 0, "x": x, "y": y, "scale": s,
+                        "face": 1 if mx >= x else -1, "look": costume.look_for(sb, c), "seed": sum(map(ord, str(c.get("cast_id")))) % 17,
+                        "expr": "focused" if verb in ("talk", "point") else "neutral", "why": "secondary"})
+
     out = dict(anim)
-    out["actions"] = [act]
-    out["camera"] = camera
+    out["actions"] = actions
+    out["camera"] = camera or anim.get("camera") or []
     out["replace_figures"] = True
-    out["ambient"] = [a for a in out.get("ambient", []) if a not in ("flicker", "fog_drift", "car_lights")]
-    out["sfx"] = [e for e in out.get("sfx", []) if e.get("av3") and e.get("sound") not in ("footstep_gravel",)] + sorted(sfx, key=lambda e: e["at"])
+    out["set_era"] = year
+    out["hide_items"] = sorted(set(out.get("hide_items") or []) | hide)
+    out["ambient"] = [x for x in out.get("ambient", []) if x not in ("flicker",)]
+    out["sfx"] = [e for e in out.get("sfx", []) if e.get("av3") and e.get("sound") != "footstep_gravel"] + sorted(sfx, key=lambda e: e["at"])
     out["pattern"] = "actor"
     return out

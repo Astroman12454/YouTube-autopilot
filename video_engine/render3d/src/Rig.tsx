@@ -14,6 +14,7 @@
 import React from "react";
 import { Easing } from "remotion";
 import type { Action } from "./Living";
+import { Actor, Look, Pose as APose, solve } from "./Actor";
 
 const W = 1080;
 const H = 1920;
@@ -58,8 +59,21 @@ function body(p: Pose, extra?: (hands: [number, number][]) => React.ReactNode) {
 }
 
 /** Silueta con filo de luz: copia desplazada en color de luz debajo de la silueta negra. */
-export const RigFigure: React.FC<{ pose: Pose; x: number; y: number; s: number; face?: 1 | -1; rim?: string; rimDir?: [number, number]; extra?: (h: [number, number][]) => React.ReactNode }> =
-  ({ pose, x, y, s, face = 1, rim = "#a9c8d8", rimDir = [4, -3], extra }) => {
+/** Figura de las acciones AV3. Con `look` se dibuja como Actor (rostro, vestuario de época); sin él, silueta antigua. */
+export const RigFigure: React.FC<{ pose: Pose; x: number; y: number; s: number; face?: 1 | -1; rim?: string; rimDir?: [number, number];
+  extra?: (h: [number, number][]) => React.ReactNode; look?: Look | null; t?: number; seed?: number }> =
+  ({ pose, x, y, s, face = 1, rim = "#a9c8d8", rimDir = [4, -3], extra, look, t = 0, seed = 0 }) => {
+    if (look) {
+      const ap: APose = { lean: pose.lean, head: pose.head, legs: [pose.leg[0], pose.leg[1]], arms: [{ ang: pose.arm[0] }, { ang: pose.arm[1] }] };
+      const hands = solve(ap).arms.map((a) => a.hd as [number, number]);
+      const sc = s * 0.92;
+      return (
+        <g>
+          <Actor pose={ap} look={{ ...look, rim }} expr="focused" gaze={[1, 0.2]} t={t} seed={seed} x={x} y={y} s={sc} face={face} />
+          {extra ? <g transform={`translate(${x} ${y}) scale(${sc * face} ${sc})`}>{extra(hands)}</g> : null}
+        </g>
+      );
+    }
     const b = body(pose, extra);
     return (
       <g transform={`translate(${x} ${y}) scale(${s * face} ${s})`}>
@@ -70,6 +84,12 @@ export const RigFigure: React.FC<{ pose: Pose; x: number; y: number; s: number; 
       </g>
     );
   };
+
+const lookAt = (a: Action, i: number): Look | null => {
+  const x = a as Action & { looks?: Look[]; look?: Look | string };
+  const l = x.looks?.[i % Math.max(1, x.looks.length)] ?? (typeof x.look === "object" ? x.look : null);
+  return l ?? null;
+};
 
 /* ------------------------------------------------------------------ clips */
 export const clips = {
@@ -162,7 +182,7 @@ export const RIG_WORLD: Record<string, (a: Action, t: number) => React.ReactNode
     const x = ((a.x ?? 0.17) + ((a.x2 ?? 0.82) - (a.x ?? 0.17))*Easing.inOut(Easing.sin)(p))*W;
     const y = (a.y ?? 0.79)*H;
     const ph = Math.max(0, t-a.at)/(a.period ?? 0.7);
-    return <RigFigure pose={clips.stride(ph)} x={x} y={y} s={a.scale ?? 0.8} face={(a.x2 ?? 0.82)>=(a.x ?? 0.17)?1:-1} rim="#d1b68f"/>;
+    return <RigFigure look={lookAt(a, 0)} t={t} seed={4} pose={clips.stride(ph)} x={x} y={y} s={a.scale ?? 0.8} face={(a.x2 ?? 0.82)>=(a.x ?? 0.17)?1:-1} rim="#d1b68f"/>;
   },
   // varias siluetas cruzan agachadas (tejado, patio, calle): pisadas sincronizadas con el sonido
   figures_cross: (a, t) => {
@@ -177,7 +197,7 @@ export const RIG_WORLD: Record<string, (a: Action, t: number) => React.ReactNode
         const x = (a.x ?? 0.15) * W + span * prog - i * gap;
         const ph = t >= a.at ? (t - a.at) / P + i * 0.37 : i * 0.37;
         const s = (a.scale ?? 0.95) * (1 - i * 0.04);
-        return <RigFigure key={i} pose={clips.crouch_walk(ph)} x={x} y={y + i * 6} s={s} face={(a.x2 ?? 0.8) >= (a.x ?? 0.15) ? 1 : -1} rim={a.rim ?? "#a9c8d8"} />;
+        return <RigFigure key={i} look={lookAt(a, i)} t={t} seed={i * 5 + 1} pose={clips.crouch_walk(ph)} x={x} y={y + i * 6} s={s} face={(a.x2 ?? 0.8) >= (a.x ?? 0.15) ? 1 : -1} rim={a.rim ?? "#a9c8d8"} />;
       })}</g>
     );
   },
@@ -200,7 +220,7 @@ export const RIG_WORLD: Record<string, (a: Action, t: number) => React.ReactNode
           const pose = clips.paddle(ph);
           const side = i % 2 ? -1 : 1;
           return (
-            <RigFigure key={i} pose={pose} x={ox} y={-14} s={0.62} rim={a.rim ?? "#a9c8d8"}
+            <RigFigure key={i} look={lookAt(a, i)} t={t} seed={i * 5 + 2} pose={pose} x={ox} y={-14} s={0.62} rim={a.rim ?? "#a9c8d8"}
               extra={(hands) => {
                 const [hx, hy] = hands[0];
                 const ang = 28 + 30 * Math.sin(ph * TAU);
@@ -243,7 +263,7 @@ export const RIG_WORLD: Record<string, (a: Action, t: number) => React.ReactNode
           const px = gx + (i - 4.5) * 24 * sc * 0.5;
           return <circle key={i} cx={px + Math.sin(i * 3.1) * 8} cy={gy + 80 * sc + age * age * 900} r={3 + (i % 3)} fill="#b7b1a3" opacity={Math.max(0, 0.75 - age * 1.1)} />;
         })}
-        <RigFigure pose={clips.pry(tug, t)} x={fx} y={base} s={a.fig_scale ?? 1.0} face={-1} rim={a.rim ?? "#d6dde6"} rimDir={[-4, -3]} />
+        <RigFigure look={lookAt(a, 0)} t={t} seed={3} pose={clips.pry(tug, t)} x={fx} y={base} s={a.fig_scale ?? 1.0} face={-1} rim={a.rim ?? "#d6dde6"} rimDir={[-4, -3]} />
       </g>
     );
   },
