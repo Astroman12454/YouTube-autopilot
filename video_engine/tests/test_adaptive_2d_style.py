@@ -1,0 +1,42 @@
+"""Regression tests: ORYNAX visual quality is not restricted to a legacy 2D house style."""
+import json
+from pathlib import Path
+
+from video_engine.visual_gate import lint_storyboard
+from video_engine.providers.render3d import build_props
+from video_engine.providers.base import VideoJob
+from video_engine.validate import validate_storyboard
+
+REPO = Path(__file__).resolve().parents[2]
+STORYBOARD = REPO / "storyboards" / "2026-11-20-mona-lisa-theft-1911-01-en.json"
+ALLOWED_2D = ("illustrated_2d", "ai_illustrated", "painted_2d",
+              "noir_2d", "graphic_novel_2d", "stylized_retro_2d", "pixelart_2d")
+
+
+def _storyboard():
+    return json.loads(STORYBOARD.read_text(encoding="utf-8"))
+
+
+def test_mona_lisa_hook_and_style_not_blocked():
+    sb = _storyboard()
+    assert len(sb["style"]["hook_text"].replace("*", "").split()) <= 9
+    assert not [e for e in lint_storyboard(sb) if e["code"] in ("V01", "V02") and e["severity"] == "blocking"]
+
+
+def test_2d_styles_accepted_by_schema_and_visual_gate():
+    sb = _storyboard()
+    for style in ALLOWED_2D:
+        sb["style"]["render_style"] = style
+        validate_storyboard(sb)
+        assert not [e for e in lint_storyboard(sb) if e["code"] == "V01" and e["severity"] == "blocking"]
+
+
+def test_supported_2d_styles_never_route_to_3d():
+    sb = _storyboard()
+    scene = next(s for s in sb["scenes"] if s["shot_type"] == "reconstruction_3d")
+    for style in ALLOWED_2D:
+        job = VideoJob(scene_id=scene["scene_id"], prompt="illustrated reconstruction",
+                       duration_s=5, extra={"scene": scene, "cast": sb.get("cast", []),
+                                           "render_style": style})
+        comp, _ = build_props(job)
+        assert comp == "Scene2D", (style, comp)
