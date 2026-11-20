@@ -110,7 +110,12 @@
           "enum": [
             "stylized_3d",
             "illustrated_2d",
-            "ai_illustrated"
+            "ai_illustrated",
+            "painted_2d",
+            "noir_2d",
+            "graphic_novel_2d",
+            "stylized_retro_2d",
+            "pixelart_2d"
           ],
           "default": "stylized_3d"
         },
