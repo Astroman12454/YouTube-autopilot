@@ -1,0 +1,403 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026-11-19-alcatraz-escape-1962-03-en",
+  "status": "succeeded",
+  "ready_for_publish": false,
+  "warnings": [
+    "s10: plano quieto más de 2 s"
+  ],
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s02",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s03",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s04",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s05",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s06",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s07",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s08",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s09",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s10",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    }
+  ],
+  "qa": {
+    "checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "42.12s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"
+  },
+  "disclosure": {
+    "synthetic_media": true
+  },
+  "visual_director": [
+    "director visual: gemini-flash-latest → TimeoutError",
+    "director visual: gemini-omni-flash-preview → HTTP 429",
+    "director visual (gemini-3-flash-preview): 1/1 escenas compuestas · tónica mystery"
+  ],
+  "visual_qa": {
+    "category": "prison_escape",
+    "era": "1960s-70s",
+    "fallbacks": [],
+    "qa": []
+  },
+  "storyboard_lint": [],
+  "visual_fallbacks": [],
+  "plan": {
+    "provider": "render3d",
+    "resolution": "720p",
+    "video_seconds": 40.0,
+    "est_total_usd": 0.02,
+    "est_with_retries_usd": 0.02,
+    "limit_usd": 0.5
+  },
+  "timing": {
+    "mode": "audio_led",
+    "voice": "gemini-3.8-flash-tts",
+    "scenes": {
+      "s01": 5.34,
+      "s02": 4.27,
+      "s03": 4.27,
+      "s04": 3.65,
+      "s05": 4.91,
+      "s06": 3.89,
+      "s07": 3.5,
+      "s08": 3.53,
+      "s09": 4.21,
+      "s10": 4.49
+    },
+    "total_s": 42.06
+  },
+  "animation": {
+    "engine": "v1"
+  },
+  "cost": {
+    "currency": "USD",
+    "estimated": 0.02,
+    "actual_estimated": 0.0
+  },
+  "voice": {
+    "mode": "segments",
+    "engines": [
+      "gemini-3.8-flash-tts"
+    ],
+    "placements": [
+      {
+        "scene_id": "s01",
+        "start_s": 0.12,
+        "duration_s": 4.92,
+        "end_s": 5.04,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s02",
+        "start_s": 5.46,
+        "duration_s": 3.85,
+        "end_s": 9.31,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s03",
+        "start_s": 9.73,
+        "duration_s": 3.85,
+        "end_s": 13.58,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s04",
+        "start_s": 14.0,
+        "duration_s": 3.23,
+        "end_s": 17.23,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s05",
+        "start_s": 17.65,
+        "duration_s": 4.49,
+        "end_s": 22.14,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s06",
+        "start_s": 22.56,
+        "duration_s": 3.47,
+        "end_s": 26.03,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s07",
+        "start_s": 26.45,
+        "duration_s": 3.08,
+        "end_s": 29.53,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s08",
+        "start_s": 29.95,
+        "duration_s": 3.11,
+        "end_s": 33.06,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s09",
+        "start_s": 33.48,
+        "duration_s": 3.79,
+        "end_s": 37.27,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s10",
+        "start_s": 37.69,
+        "duration_s": 4.07,
+        "end_s": 41.76,
+        "engine": "gemini-3.8-flash-tts"
+      }
+    ],
+    "video_s": 42.06,
+    "overflow": false,
+    "tempo": 1.0,
+    "speech_end_s": 41.76,
+    "silent_tail_s": 0.3
+  },
+  "subtitles": {
+    "path": "runs/2026-11-19-alcatraz-escape-1962-03-en/output/subs.ass",
+    "srt_path": "runs/2026-11-19-alcatraz-escape-1962-03-en/output/subs.srt",
+    "method": "whisper",
+    "lines": 31,
+    "burned": false
+  },
+  "sfx": true,
+  "music": {
+    "source": "synth",
+    "style": "mystery",
+    "volume": 0.3,
+    "mix": {
+      "voice_lufs": -17.4,
+      "music_lufs": -19.5,
+      "gain_db": -7.9,
+      "target_music_below_voice_lu": 10.0
+    }
+  },
+  "cover": "runs/2026-11-19-alcatraz-escape-1962-03-en/output/cover.jpg",
+  "qa_live": {
+    "motion": {
+      "scenes": {
+        "s01": {
+          "mean_change": 5.91,
+          "longest_static_s": 1.5
+        },
+        "s02": {
+          "mean_change": 3.37,
+          "longest_static_s": 0.83
+        },
+        "s03": {
+          "mean_change": 11.83,
+          "longest_static_s": 0.0
+        },
+        "s04": {
+          "mean_change": 4.33,
+          "longest_static_s": 0.5
+        },
+        "s05": {
+          "mean_change": 3.57,
+          "longest_static_s": 0.67
+        },
+        "s06": {
+          "mean_change": 5.11,
+          "longest_static_s": 0.17
+        },
+        "s07": {
+          "mean_change": 5.43,
+          "longest_static_s": 1.0
+        },
+        "s08": {
+          "mean_change": 4.65,
+          "longest_static_s": 1.17
+        },
+        "s09": {
+          "mean_change": 6.1,
+          "longest_static_s": 0.17
+        },
+        "s10": {
+          "mean_change": 3.47,
+          "longest_static_s": 2.83
+        }
+      },
+      "static_scenes": [
+        "s10"
+      ],
+      "fps": 6,
+      "threshold": 2.0,
+      "static_max_s": 2.0
+    },
+    "repetition": {
+      "actions": {},
+      "overused": []
+    },
+    "audio": {
+      "true_peak_dbtp": -1.3,
+      "integrated_lufs": -14.5,
+      "clipping": false
+    }
+  },
+  "visual_gate": {
+    "passed": true,
+    "storyboard_blocking": [],
+    "frame_qa": {
+      "passed": true,
+      "blocking": [],
+      "frames_analyzed": 168,
+      "empty_share": 0.0,
+      "per_scene": {
+        "s01": {
+          "empty_frames": 0,
+          "frames": 22,
+          "min_edges": 0.0231
+        },
+        "s02": {
+          "empty_frames": 0,
+          "frames": 17,
+          "min_edges": 0.0387
+        },
+        "s03": {
+          "empty_frames": 0,
+          "frames": 17,
+          "min_edges": 0.0567
+        },
+        "s04": {
+          "empty_frames": 0,
+          "frames": 15,
+          "min_edges": 0.0498
+        },
+        "s05": {
+          "empty_frames": 0,
+          "frames": 19,
+          "min_edges": 0.054
+        },
+        "s06": {
+          "empty_frames": 0,
+          "frames": 16,
+          "min_edges": 0.0258
+        },
+        "s07": {
+          "empty_frames": 0,
+          "frames": 14,
+          "min_edges": 0.0255
+        },
+        "s08": {
+          "empty_frames": 0,
+          "frames": 14,
+          "min_edges": 0.0586
+        },
+        "s09": {
+          "empty_frames": 0,
+          "frames": 17,
+          "min_edges": 0.0118
+        },
+        "s10": {
+          "empty_frames": 0,
+          "frames": 17,
+          "min_edges": 0.0418
+        }
+      },
+      "method": "4 fps, 108x192 gris; vacío = >80 % negro con bordes <3 %, desviación <10 o bordes <1 %"
+    },
+    "contact_sheet": "runs/2026-11-19-alcatraz-escape-1962-03-en/output/contact_sheet.jpg"
+  },
+  "approval": {
+    "status": "PENDING_INDEPENDENT_REVIEW",
+    "note": "La puerta automática no aprueba: hace falta revisión independiente con SHA fijado (publisher/approvals/)."
+  },
+  "video": {
+    "path": "runs/2026-11-19-alcatraz-escape-1962-03-en/output/final.mp4",
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 42.12,
+    "fps": 30
+  },
+  "experimental": true
+}
