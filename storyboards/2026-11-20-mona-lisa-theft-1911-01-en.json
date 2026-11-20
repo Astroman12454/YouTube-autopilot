@@ -162,7 +162,7 @@
   ],
   "style": {
     "look": "Premium cinematic 2D historical thriller; expressive illustrated characters with readable gestures and facial emotion, painterly layered environments, strong shot composition, character-object interaction; period-accurate dramatization",
-    "render_style": "ai_illustrated",
+    "render_style": "illustrated_2d",
     "music": "tension_v2",
     "violence_level": "none",
     "global_negative": "gore, fabricated evidence, misleading archival footage, modern objects, watermarks, logos, stiff stick figures, lifeless zoom-only motion, distorted hands, inconsistent object continuity",

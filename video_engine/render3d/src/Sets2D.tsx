@@ -11,7 +11,7 @@ const W = 1080, H = 1920, INK = "#231c18";
 const rnd = (i: number) => ((Math.sin(i * 91.37) * 43758.5453) % 1 + 1) % 1;
 
 // Anclajes normalizados (x, y del encuadre). JSON literal: lo lee el test de sincronía.
-export const SET_ANCHORS = {"gallery_interior": {"painting": [0.62, 0.5], "floor": 0.815}, "service_corridor": {"floor": 0.8}, "building_exit": {"door": [0.84, 0.56], "floor": 0.81}, "period_room": {"trunk": [0.63, 0.81], "desk": [0.24, 0.81], "floor": 0.81}};
+export const SET_ANCHORS = {"gallery_interior": {"painting": [0.62, 0.5], "floor": 0.815}, "service_corridor": {"floor": 0.8}, "building_exit": {"door": [0.84, 0.56], "floor": 0.81}, "period_room": {"trunk": [0.63, 0.81], "desk": [0.5, 0.81], "floor": 0.81}};
 export const ACTOR_SETS = Object.keys(SET_ANCHORS);
 
 /* ------------------------------------------------------------------ piezas comunes */

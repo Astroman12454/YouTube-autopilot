@@ -24,7 +24,7 @@ GROUND = 1390
 # Debe coincidir con SET_ANCHORS de render3d/src/Sets2D.tsx (lo comprueba un test).
 SET_ANCHORS = {"gallery_interior": {"painting": [0.62, 0.5], "floor": 0.815}, "service_corridor": {"floor": 0.8},
                "building_exit": {"door": [0.84, 0.56], "floor": 0.81},
-               "period_room": {"trunk": [0.63, 0.81], "desk": [0.24, 0.81], "floor": 0.81}}
+               "period_room": {"trunk": [0.63, 0.81], "desk": [0.5, 0.81], "floor": 0.81}}
 ACTOR_ACTIONS = ["actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor_point", "actor_read", "actor_take", "actor_stash", "actor_write", "actor_work"]
 STRIDE = 2 * 2 * 278 * math.sin(math.radians(22))   # igual que ActorActions.tsx
 
@@ -77,8 +77,15 @@ def _cast_by_id(sb: dict) -> dict:
 
 
 def _main_cast(sb: dict) -> dict | None:
+    """Protagonista implícito de la frase: quien comete los hechos (autor, condenado, acusado, sospechoso), aunque
+    sea silueta; nunca un guardia o un investigador por estar primero en el reparto."""
     cs = sb.get("cast", [])
-    return next((c for c in cs if c.get("representation") in ("figure_with_traits", "generic_figure")), cs[0] if cs else None)
+    roles = {p.get("person_id"): p.get("role") for p in sb.get("persons", [])}
+    lead = [c for c in cs if roles.get(c.get("person_id")) in ("perpetrator", "convicted", "accused", "suspect")]
+    if lead:
+        return lead[0]
+    civil = [c for c in cs if costume.role_of(sb, c) not in ("police", "detective")]
+    return (civil or cs or [None])[0]
 
 
 # ------------------------------------------------------------------ 1) decorados detallados
@@ -177,6 +184,34 @@ def _steps(at: float, period: float, dur: float, gain: float, end: float | None 
     return out
 
 
+EMPTY = re.compile(r"\b(nobody|no one|empty|deserted|without people|unoccupied|abandoned)\b")
+PASSIVE_Q = re.compile(r"\b(was|were|been|being)\s+(question\w*|interrogat\w*|interview\w*|arrest\w*|detain\w*)")
+
+
+def _implied_figures(sb: dict, sc: dict, seg: str, casts: dict) -> list[dict]:
+    """Personas que la frase implica aunque el storyboard no las sitúe en el plano.
+
+    - Pasiva de interrogatorio/arresto («X was questioned»): un investigador genérico de la época y el interrogado
+      como silueta (no se le pone rostro a quien solo aparece como interrogado).
+    - Sujeto humano con una acción representable (pronombre o nombre del reparto + verbo): el protagonista.
+    Nunca si el plano pide estar vacío."""
+    if EMPTY.search(" ".join([seg, (sc.get("visual_prompt") or "").lower()])):
+        return []
+    if PASSIVE_Q.search(seg):
+        casts.setdefault("_investigator", {"cast_id": "_investigator", "representation": "generic_figure",
+                                           "visual_description": "inspector questioning a witness"})
+        casts.setdefault("_witness", {"cast_id": "_witness", "representation": "silhouette", "visual_description": "person being questioned"})
+        return [{"cast_id": "_investigator", "start": [-0.7, 0.1]}, {"cast_id": "_witness", "start": [0.7, 0.15]}]
+    subject = re.search(r"\b(he|she|they|his|her|the thief|the man|the woman)\b", seg)
+    names = [str(c.get("cast_id", "")).replace("_", " ") for c in casts.values()]
+    named = any(n and n.split()[0] in seg for n in names)
+    if (subject or named) and choose_verb(seg) != "idle":
+        main = _main_cast(sb)
+        if main:
+            return [{"cast_id": main["cast_id"], "start": [-0.3, 0.1]}]
+    return []
+
+
 def choose_verb(seg: str, people: int = 1) -> str:
     """Acción principal: la del primer verbo con objeto/interacción; si no, comunicación; si no, movimiento; si no, reposo."""
     if V["work"].search(seg) and not V["take"].search(seg):
@@ -205,9 +240,11 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     casts = _cast_by_id(sb)
     figs = [f for f in (st.get("figures") or []) if f.get("cast_id") in casts]
     premium = setting in SET_ANCHORS
-    if not figs and not premium:
-        return None                         # plano sin personas (paisaje, objeto, plano vacío intencionado)
     seg = _seg_text(sb, sc)
+    if not figs and not premium:
+        figs = _implied_figures(sb, sc, seg, casts)
+        if not figs:
+            return None                     # plano sin personas (paisaje, objeto, plano vacío intencionado)
     year = costume.year_of(sb)
     # Acciones AV3 con coreografía propia (cruzar, remar, forzar una rejilla…): se conservan y sus figuras pasan a
     # ser Actores con el vestuario del reparto, en vez de sustituirlas por una acción genérica.
@@ -222,7 +259,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     main = casts[figs[0]["cast_id"]] if figs else _main_cast(sb)
     if not main:
         return None
-    verb = choose_verb(seg, max(1, len(figs)))
+    verb = "talk" if PASSIVE_Q.search(seg) else choose_verb(seg, max(1, len(figs)))
     obj = _kind(seg, OBJ) or "bundle"
     portrait = "gioconda" if "mona lisa" in (seg + " " + str((sb.get("case") or {}).get("title", ""))).lower() else None
     look = costume.look_for(sb, main)
@@ -271,7 +308,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     elif verb == "stash":
         cont = _kind(seg, CONTAINERS)
         d = round(max(3.4, dur - 0.3), 2)
-        a = {"type": "actor_stash", "at": 0.2, "dur": d, "kind": obj, "portrait": None, "scale": ms, **base}
+        a = {"type": "actor_stash", "at": 0.2, "dur": d, "kind": obj, "portrait": portrait, "scale": ms, **base}
         cspec = next((c for c in anchors["container"] if (cont == "safe") == (c["type"] in ("safe", "vault_door"))), None)
         if premium and setting == "period_room":
             cx, cy = SET_ANCHORS[setting]["trunk"]
@@ -304,7 +341,8 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         actions.append(a)
     elif verb == "work":
         surf = next((s_ for s_ in anchors["surface"]), None)
-        wall = next((w for w in anchors["wall"] if w["type"] in ("vent_grille", "bars", "window")), None)
+        pri = {"vent_grille": 0, "window": 1, "bars": 2}           # dónde se talla/abre algo: rejilla > ventana > barrotes
+        wall = min((w for w in anchors["wall"] if w["type"] in pri), key=lambda w: pri[w["type"]], default=None)
         a = {"type": "actor_work", "at": _cue(words, V["work"], lead, dur, 0.3), "x": mx, "y": floor, "scale": ms, "dur": round(dur, 2),
              "kind": "sew" if re.search(r"\b(stitch\w*|sew\w*)\b", seg) else "dig" if re.search(r"\b(dug|digg\w*)\b", seg) else "carve", **base}
         if wall:
@@ -330,6 +368,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     else:   # walk
         run = bool(V["run"].search(seg))
         carry = bool(V["carry"].search(seg) and _kind(seg, OBJ))
+        wrapped = bool(re.search(r"\b(wrapp\w*|conceal\w*|hid\w*|under (?:his|her)|covered)\b", seg))
         if setting == "service_corridor":
             a = {"type": "actor_walk", "at": 0.1, "x": 0.28, "x2": 0.52, "y": floor - 0.005, "dur": round(dur, 2), "scale": 1.05, "period": 1.05,
                  "scroll": True, "expr": "focused", "glance": round(dur * 0.62, 2), **base}
@@ -350,7 +389,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
                 amp = max(0.45, dist * per / (STRIDE * scale * travel))
             per = round(max(0.55 if run else 0.85, per), 3)
             a = {"type": "actor_walk", "at": 0.1, "x": x0, "x2": x2, "y": floor, "dur": round(dur, 2), "scale": scale,
-                 "period": per, "amp": round(amp, 3), "carry": carry, "kind": _kind(seg, OBJ) or "bundle", "expr": "nervous" if carry or run else "neutral",
+                 "period": per, "amp": round(amp, 3), "carry": carry, "kind": "bundle" if wrapped else (_kind(seg, OBJ) or "bundle"), "portrait": portrait, "expr": "nervous" if carry or run else "neutral",
                  "glance": round(dur * 0.45, 2) if carry else None, **base}
             a = {k: v for k, v in a.items() if v is not None}
             if premium:
@@ -372,7 +411,9 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     out["camera"] = camera or anim.get("camera") or []
     out["replace_figures"] = True
     out["set_era"] = year
-    out["hide_items"] = sorted(set(out.get("hide_items") or []) | hide)
+    # solo se ocultan las piezas que dibuja el propio actor: las que ocultaba una acción AV3 sustituida (p. ej. la
+    # rejilla de grate_open) vuelven a verse
+    out["hide_items"] = sorted(hide)
     out["ambient"] = [x for x in out.get("ambient", []) if x not in ("flicker",)]
     out["sfx"] = [e for e in out.get("sfx", []) if e.get("av3") and e.get("sound") != "footstep_gravel"] + sorted(sfx, key=lambda e: e["at"])
     out["pattern"] = "actor"

@@ -144,10 +144,14 @@ def test_av3_reframes_moved_grate_and_avoids_double_darkness():
     sb, durs, words = _alcatraz()
     out, _ = ad.direct(sb, durs, words, "mystery", av3_on=True)
     s04 = next(s for s in out["scenes"] if s["scene_id"] == "s04")["animation"]
-    g = next(a for a in s04["actions"] if a["type"] == "grate_open")
-    assert g["layer"] == "bg" and s04["pattern"] == "reveal"
-    # la cámara termina encuadrando la rejilla real (no el suelo donde la ponía v2)
-    fy = (g["y"] - 0.55) * 1920 * 0.45
-    assert abs(s04["camera"][-1]["y"] - fy) < 1.0
+    real_y = (420 + 0.75 * 490) / 1920                      # la rejilla dibujada en la pared
+    work = next((a for a in s04["actions"] if a["type"] == "actor_work"), None)
+    if work:   # «They carved openings»: un preso (silueta) talla junto a la rejilla real
+        assert abs(work["oy"] - (real_y + 0.04)) < 0.02 and work["look"].get("silhouette") is True
+    else:
+        g = next(a for a in s04["actions"] if a["type"] == "grate_open")
+        assert g["layer"] == "bg" and s04["pattern"] == "reveal"
+        fy = (g["y"] - 0.55) * 1920 * 0.45                  # la cámara encuadra la rejilla real (no el suelo)
+        assert abs(s04["camera"][-1]["y"] - fy) < 1.0
     # linterna + bombilla oscilante dejaban el plano casi negro (puerta visual F01)
     assert not any(e["type"] == "swing_light" for e in s04["atmos"])

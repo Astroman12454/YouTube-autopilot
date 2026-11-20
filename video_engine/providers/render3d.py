@@ -20,6 +20,12 @@ RENDER_DIR = ENGINE_DIR / "render3d"
 BOARD_TYPES = ("evidence_board", "title_card", "document", "calendar", "map", "timeline")
 
 
+def _without_actors(anim: dict | None) -> dict | None:
+    if not isinstance(anim, dict):
+        return anim
+    return {**anim, "actions": [a for a in anim.get("actions", []) if not str(a.get("type", "")).startswith("actor_")]}
+
+
 def build_props(job: VideoJob) -> tuple[str, dict]:
     scene = job.extra.get("scene", {})
     cast = {c["cast_id"]: c for c in job.extra.get("cast", [])}
@@ -95,7 +101,9 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
         return "Still2D", {"duration_s": job.duration_s, "image": f"gen/{dest.name}", "camera": st.get("camera", "dolly_in"),
                            "mood": job.extra.get("mood", "dread"), "hook": bool(scene.get("_hook")),
                            "hook_text": scene.get("_hook_text"), "lower_third": scene.get("lower_third"),
-                           "animation": scene.get("animation")}
+                           # la ilustración IA ya trae sus personajes: no se superponen actores vectoriales (dos estilos y
+                           # dos personajes en el mismo plano); se conservan cámara, ambiente y efectos
+                           "animation": _without_actors(scene.get("animation"))}
     figures = []
     for f in st.get("figures", []):
         c = cast.get(f.get("cast_id"), {})

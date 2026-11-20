@@ -77,3 +77,19 @@ def test_every_storyboard_plans_without_errors_and_people_act():
         assert not rep.get("av3_errors"), (f, rep.get("av3_errors"))
         acted += sum(1 for p in plans.values() for a in p.get("actions", []) if a["type"] in ad.ACTOR_ACTIONS)
     assert acted >= 40
+
+
+def test_no_actor_overlay_on_ai_illustrations(tmp_path):
+    from video_engine.providers import render3d as r3
+    from video_engine.providers.base import VideoJob
+    img = tmp_path / "x.png"
+    img.write_bytes(b"\x89PNG\r\n")
+    anim_ = {"version": 1, "actions": [{"type": "actor_walk", "at": 0}, {"type": "map_pin", "at": 1}]}
+    comp, props = r3.build_props(VideoJob(scene_id="s1", prompt="", duration_s=4, extra={"scene": {"_image": str(img), "animation": anim_}}))
+    assert comp == "Still2D" and [a["type"] for a in props["animation"]["actions"]] == ["map_pin"]
+
+
+def test_object_continuity_and_wrapping():
+    plans, _ = _plan(json.loads(ML.read_text(encoding="utf-8")))
+    assert plans["s03"]["actions"][0]["portrait"] == "gioconda" == plans["s07"]["actions"][0]["portrait"]
+    assert plans["s04"]["actions"][0]["kind"] == "bundle"     # «wrapped the painting in his work clothes»

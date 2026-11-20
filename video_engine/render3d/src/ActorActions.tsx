@@ -91,7 +91,7 @@ function actorWalk(a: AA, t: number) {
     : { ...base, legs: base.legs.map(([th, kn]) => [th * amp, kn * (0.6 + 0.4 * amp)]) as Pose["legs"] };
   const g = a.glance != null ? Math.sin(Math.PI * seg(t, a.glance, a.glance + 1.1)) : 0;
   pose.head = (pose.head ?? 0) - 10 * g;
-  const held = a.carry ? <g transform="translate(46 -300) rotate(-8) scale(0.8)"><Prop kind={a.kind ?? "bundle"} /></g> : null;
+  const held = a.carry ? <g transform="translate(46 -300) rotate(-8) scale(0.8)"><Prop kind={a.kind ?? "bundle"} portrait={a.portrait} /></g> : null;
   return <Actor pose={pose} look={lookOf(a)} expr={a.expr ?? "neutral"} gaze={[1 - 2.4 * g, 0.1]} t={t} seed={seed}
     x={x} y={(a.y ?? 0.8) * H} s={s} face={dir as 1 | -1} held={held} />;
 }
