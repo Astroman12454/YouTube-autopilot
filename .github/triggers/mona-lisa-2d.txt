@@ -10,3 +10,5 @@ Requested: 2026-11-20
 Retry 2: pinned flubber@0.4.2 after npm ETARGET from run 44793995573.
 
 Re-render: adaptive expressive 2D art direction, updated V01 gate and short V02 hook. Experimental only; no publish.
+
+Manual pilot request: 2026-11-20 22:34 Europe/Madrid. Latest main, current illustrated_2d storyboard, AV3 on, experimental review only. Rerender requested by project owner.
