@@ -1,0 +1,38 @@
+# ORYNAX (YouTube-autopilot) — guía para Claude Code
+
+Responde a Luis en español. Proyecto: Shorts verticales de true crime generados y publicados automáticamente.
+
+## Mapa
+- `video_engine/` motor: `generator.py` (orquestador), `animation_director.py` (escenas vivas), `sound_design.py`,
+  `motion_qa.py`, `visual_gate.py`, `config.yaml`. Render Remotion en `video_engine/render3d/src/` (`Scene2D.tsx`,
+  `Composer.tsx`, `Living.tsx`, `Board2D.tsx`). Docs: `video_engine/LIVING_SCENES.md`, `TOOLING.md` (y `AV3.md` si existe).
+- `publisher/` publicación (YouTube, Buffer, Cloudinary, aprobaciones). `storyboards/*.json`, `library/<caso>/`.
+- `.github/workflows/video-engine.yml` producción diaria (cron) y pilotos (`experimental: true`).
+- Salidas de render: rama `renders` (`renders_out/` = producción, `experiments/` = pilotos). No está en `main`.
+
+## Leer barato (el contexto se relee en cada turno: un archivo grande leído una vez se paga cientos de veces)
+- Nunca leas enteros: `Scene2D.tsx` (65 KB), `Composer.tsx` (42 KB), `publisher/backlog_v2_storyboards.py` (64 KB),
+  `music.py` (33 KB), `scene_director.py`, `generator.py`, `Board2D.tsx`, `Scene3D.tsx`, `animation_director.py`, `Living.tsx`.
+  Primero `grep -n` para localizar, luego `sed -n 'A,Bp'` o Read con offset/limit del tramo que necesitas.
+- Storyboards (~30 KB): extrae solo lo necesario, p. ej.
+  `python3 -c "import json;d=json.load(open(F));print([s['scene_id'] for s in d['scenes']])"`.
+- No abras `package-lock.json`, `node_modules/`, MP4 ni manifests completos de `renders` (usa `python3 -c`/`jq` para campos).
+- Salidas de comandos: limita con `| tail -n 20`, `-q`, `--log=error`. Para vídeo, revisa hojas de contacto (1 imagen)
+  en vez de muchos fotogramas sueltos.
+- Una vez leído un fragmento, no lo vuelvas a leer: trabaja con lo que ya está en el contexto.
+
+## Pruebas (no repetir lo que no ha cambiado)
+- `scripts/dev/test_cached.sh` — pytest rápido + `tsc`; se salta cada parte si sus archivos no cambiaron desde la
+  última pasada verde. `--force` para repetir. Lento (integración ~45 s): `scripts/dev/test_cached.sh --slow`.
+- Renders completos (10–15 min) solo cuando cambia algo visual y ya pasan las pruebas; para iterar usa fotogramas
+  sueltos (`npx remotion still … --frame=N`).
+
+## Modelos y subagentes
+- Tareas mecánicas (localizar código, resumir un log de Actions, listar archivos): subagente `orynax-explorer`
+  o `ci-log-reader` (Haiku, solo lectura). Su informe es lo único que entra en el contexto principal.
+- Arquitectura, depuración compleja, decisiones sobre vídeo o publicación: modelo principal.
+
+## Límites
+- No publiques, no toques `publisher/approvals/` ni MP4 aprobados, no hagas push a `renders` salvo pilotos.
+- Sin servicios de pago ni credenciales en el código. Rama propia para cada cambio; PR solo si Luis lo pide.
+- Consumo de Claude: `scripts/dev/claude_usage_report.sh` (ccusage, local y sin red).
