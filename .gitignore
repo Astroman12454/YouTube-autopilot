@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# caché local de scripts/dev (huellas de pruebas)
+.cache/

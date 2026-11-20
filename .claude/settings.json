@@ -18,5 +18,14 @@
         "repo": "anthropics/claude-plugins-official"
       }
     }
+  },
+  "permissions": {
+    "deny": [
+      "Read(**/package-lock.json)",
+      "Read(**/node_modules/**)",
+      "Read(**/__pycache__/**)",
+      "Read(**/*.mp4)",
+      "Read(**/*.pyc)"
+    ]
   }
 }
