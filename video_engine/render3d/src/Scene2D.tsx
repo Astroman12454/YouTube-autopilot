@@ -13,6 +13,7 @@ import { HookTitle } from "./HookTitle";
 import { ScreenActions, WorldActions, cameraAt } from "./Living";
 import { AtmosBack, AtmosFront, AtmosProps, SwingShade, hasBack, hasFront } from "./Atmos";
 import { raftState } from "./Rig";
+import { PixiParticles2D } from "./PixiParticles2D";
 
 const W = 1080;
 const H = 1920;
@@ -1028,6 +1029,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
             <AtmosFront atmos={atmos} t={t} /></div> : null}
         </AbsoluteFill>
         <ScreenActions anim={anim} t={t} />
+        {anim?.pixi_fx ? <PixiParticles2D preset={anim.pixi_fx} t={t}/> : null}
         <GradeOverlay mood={props.mood} />
         <HookTitle text={props.hook ? props.hook_text : null} />
         <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
@@ -1087,6 +1089,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
         </g>
       </svg>
       <ScreenActions anim={props.animation} t={t} />
+      {props.animation?.pixi_fx ? <PixiParticles2D preset={props.animation.pixi_fx} t={t}/> : null}
       <GradeOverlay mood={props.mood} />
       <HookTitle text={props.hook ? props.hook_text : null} />
       <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
