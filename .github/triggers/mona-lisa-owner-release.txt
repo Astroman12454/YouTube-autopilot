@@ -1,0 +1,9 @@
+OWNER-AUTHORIZED SINGLE RELEASE REQUEST — Mona Lisa
+Episode: 2026-11-20-mona-lisa-theft-1911-01-en
+Artifact: GitHub Actions run 44821627952 / mona-lisa-premium-2d-review-4
+MP4 SHA256: 942f8f6023d40f9f2721aee71879f5a14727a82d81eea257da1fe9631cde173b
+Targets: YouTube Shorts, TikTok, Instagram Reels via ORYNAX Cloudinary + Buffer
+Source owner request: explicitly instructed publication in this conversation on 2026-11-20.
+Important: source is an experimental render; human editorial review is incomplete.
+Owner has explicitly requested a one-time release despite those caveats.
+Do not replay after any Buffer claim. Automatic duplicates forbidden.
