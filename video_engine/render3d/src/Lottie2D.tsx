@@ -3,8 +3,8 @@
  * A Remotion frame controls the Lottie frame explicitly; autoplay is disabled.
  */
 import React, {useEffect, useRef, useState} from "react";
-import {AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
-import lottie from "lottie-web";
+import {AbsoluteFill, cancelRender, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
+import type {AnimationItem} from "lottie-web";
 import {GradeOverlay} from "./Grade";
 import {HookTitle} from "./HookTitle";
 
@@ -19,23 +19,32 @@ export const Lottie2D: React.FC<Lottie2DProps> = ({asset,mood,hook,hook_text}) =
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const ref = useRef<HTMLDivElement>(null);
-  const animation = useRef<ReturnType<typeof lottie.loadAnimation> | null>(null);
+  const animation = useRef<AnimationItem | null>(null);
   const [handle] = useState(() => delayRender("Load licensed Lottie scene"));
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    if(!ref.current) return;
+    if (!ref.current) return;
+    let cancelled = false;
+    let inst: AnimationItem | null = null;
     let done = false;
     const finish = () => {if(!done){done=true;continueRender(handle)}};
-    const inst = lottie.loadAnimation({
-      container: ref.current, renderer: "svg", loop: false, autoplay: false,
-      path: staticFile(asset), rendererSettings: {preserveAspectRatio: "xMidYMid meet"}
-    });
-    animation.current = inst;
-    const loaded = () => {setReady(true);finish()};
-    const failed = () => finish();
-    inst.addEventListener("DOMLoaded",loaded);
-    inst.addEventListener("data_failed",failed);
-    return () => {finish();inst.destroy();animation.current=null};
+    import("lottie-web").then(({default: lottie}) => {
+      if(cancelled){finish();return}
+      inst = lottie.loadAnimation({
+        container: ref.current!, renderer: "svg", loop: false, autoplay: false,
+        path: staticFile(asset), rendererSettings: {preserveAspectRatio:"xMidYMid meet"}
+      });
+      animation.current = inst;
+      inst.addEventListener("DOMLoaded",() => {
+        if(cancelled || !inst) return;
+        const sourceFps=inst.frameRate || fps;
+        inst.goToAndStop(Math.min(frame*sourceFps/fps,Math.max(0,inst.totalFrames-0.01)),true);
+        setReady(true);
+        finish();
+      });
+      inst.addEventListener("data_failed",() => cancelRender(new Error("Unable to load Lottie asset: "+asset)));
+    }).catch((err: unknown)=> cancelRender(err instanceof Error ? err : new Error(String(err))));
+    return () => {cancelled=true;finish();inst?.destroy();animation.current=null};
   },[asset,handle]);
   useEffect(() => {
     const inst=animation.current;
