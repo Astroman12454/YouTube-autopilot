@@ -1,0 +1,1646 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-20-melissa-virus-1999-01-en",
+  "language": "en-US",
+  "target_duration_s": 45,
+  "aspect_ratio": "9:16",
+  "case": {
+    "jurisdiction": "New Jersey, United States",
+    "event_date": "1999-03-26",
+    "judicial_status": "convicted_final",
+    "judicial_status_source_ids": [
+      "fbi_case"
+    ],
+    "judicial_status_checked_at": "2026-11-19",
+    "case_id": "melissa-virus-1999",
+    "title": "The Email Virus That Paralyzed Company Servers"
+  },
+  "persons": [
+    {
+      "person_id": "p_smith",
+      "role": "convicted",
+      "named_in_video": true,
+      "is_minor": false,
+      "conviction_source_ids": [
+        "fbi_case"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "fbi_case",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation",
+      "title": "FBI case history — melissa-virus-1999",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/melissa-virus",
+      "accessed_at": "2026-11-19",
+      "independence_group": "fbi-case"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "In 1999, one infected document spread through offices worldwide.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c02",
+      "text": "The Melissa virus arrived inside an apparently ordinary Microsoft Word file.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c03",
+      "text": "When opened, the malicious code used email software to reach contacts.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c04",
+      "text": "Each new infection helped the virus spread to more computers.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c05",
+      "text": "Email servers at hundreds of organizations became overloaded.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c06",
+      "text": "Some systems had to shut down while technicians worked to contain it.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c07",
+      "text": "The FBI joined investigators searching for the program's creator.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c08",
+      "text": "An online service provider helped authorities trace important digital clues.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c09",
+      "text": "Investigators identified programmer David Lee Smith as the virus's author.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c10",
+      "text": "The outbreak became an early lesson in the dangers of malicious email attachments.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_case"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "smith",
+      "person_id": "p_smith",
+      "representation": "generic_figure",
+      "visual_description": "Generic adult programmer, no likeness",
+      "traits": {
+        "presentation": "male"
+      }
+    },
+    {
+      "cast_id": "tech",
+      "representation": "generic_figure",
+      "visual_description": "Generic 1999 corporate IT technician",
+      "traits": {
+        "glasses": true
+      }
+    },
+    {
+      "cast_id": "agent",
+      "representation": "generic_figure",
+      "visual_description": "Generic FBI agent in a 1999 suit",
+      "traits": {}
+    }
+  ],
+  "style": {
+    "look": "2D illustrated investigative documentary, hand-inked paper grain",
+    "render_style": "illustrated_2d",
+    "music": "dark_trap",
+    "violence_level": "none",
+    "global_negative": "photorealism, gore, recognizable faces, logos, watermarks, readable fake documents",
+    "episode_anchors": {
+      "continuity_anchors": [
+        "beige_plastic_texture",
+        "teal_glow_highlights",
+        "computer_crt",
+        "papers"
+      ],
+      "palette_bias": "#2C3E50"
+    }
+  },
+  "narration": {
+    "full_text": "In 1999, one infected document spread through offices worldwide. The Melissa virus arrived inside an apparently ordinary Microsoft Word file. When opened, the malicious code used email software to reach contacts. Each new infection helped the virus spread to more computers. Email servers at hundreds of organizations became overloaded. Some systems had to shut down while technicians worked to contain it. The FBI joined investigators searching for the program's creator. An online service provider helped authorities trace important digital clues. Investigators identified programmer David Lee Smith as the virus's author. The outbreak became an early lesson in the dangers of malicious email attachments.",
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "In 1999, one infected document spread through offices worldwide.",
+        "claim_ids": [
+          "c01"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "The Melissa virus arrived inside an apparently ordinary Microsoft Word file.",
+        "claim_ids": [
+          "c02"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "When opened, the malicious code used email software to reach contacts.",
+        "claim_ids": [
+          "c03"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "Each new infection helped the virus spread to more computers.",
+        "claim_ids": [
+          "c04"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "Email servers at hundreds of organizations became overloaded.",
+        "claim_ids": [
+          "c05"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "Some systems had to shut down while technicians worked to contain it.",
+        "claim_ids": [
+          "c06"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "The FBI joined investigators searching for the program's creator.",
+        "claim_ids": [
+          "c07"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "An online service provider helped authorities trace important digital clues.",
+        "claim_ids": [
+          "c08"
+        ]
+      },
+      {
+        "scene_id": "s09",
+        "text": "Investigators identified programmer David Lee Smith as the virus's author.",
+        "claim_ids": [
+          "c09"
+        ]
+      },
+      {
+        "scene_id": "s10",
+        "text": "The outbreak became an early lesson in the dangers of malicious email attachments.",
+        "claim_ids": [
+          "c10"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Late-1990s open-plan corporate office at night seen from the end of an aisle: rows of grey cubicles, beige CRT monitors all glowing with the same open email, tower PCs under desks, fluorescent ceiling panels, coffee mugs and paper trays.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c01"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": "1999",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "newsroom",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "generated",
+        "camera": "wide",
+        "lighting": "lamp",
+        "figures": [],
+        "props": [],
+        "base_setting": "newsroom",
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "items": [
+            {
+              "type": "desk",
+              "layer": "back",
+              "x": 0.2,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#D2B48C"
+            },
+            {
+              "type": "desk",
+              "layer": "back",
+              "x": 0.8,
+              "scale": 1.1,
+              "flip": true,
+              "color": "#D2B48C"
+            },
+            {
+              "type": "chair",
+              "layer": "mid",
+              "x": 0.3,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#263238"
+            },
+            {
+              "type": "chair",
+              "layer": "mid",
+              "x": 0.7,
+              "scale": 1.0,
+              "flip": true,
+              "color": "#263238"
+            },
+            {
+              "type": "computer_crt",
+              "layer": "mid",
+              "x": 0.22,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#E5E4E2"
+            },
+            {
+              "type": "computer_crt",
+              "layer": "mid",
+              "x": 0.78,
+              "scale": 1.0,
+              "flip": true,
+              "color": "#E5E4E2"
+            },
+            {
+              "type": "papers",
+              "layer": "mid",
+              "x": 0.25,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#FFFFFF"
+            },
+            {
+              "type": "trash_can",
+              "layer": "mid",
+              "x": 0.12,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#546E7A"
+            },
+            {
+              "type": "monitors",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.3,
+              "color": "#00FFCC"
+            },
+            {
+              "type": "vent_grille",
+              "layer": "wall",
+              "x": 0.88,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.1,
+              "color": "#263238"
+            }
+          ],
+          "wall": {
+            "style": "plain",
+            "color": "#455A64"
+          },
+          "floor": {
+            "style": "carpet",
+            "color": "#37474F"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "overhead",
+            "x": 0.5,
+            "color": "#00FFCC",
+            "shadow": "soft",
+            "haze": true
+          },
+          "density": "high",
+          "tint": "#2C3E50"
+        },
+        "brief": {
+          "era": "1999",
+          "location_type": "corporate_office",
+          "time_of_day": "night",
+          "weather": "clear",
+          "primary_subject": "rows of computer_crt monitors",
+          "framing": "long aisle view between desks",
+          "lighting_setup": "flickering overhead fluorescent",
+          "palette_hint": "cold grey and beige with teal monitor glow",
+          "key_props": [
+            "computer_crt",
+            "desk",
+            "chair",
+            "papers"
+          ],
+          "forbidden_props": [
+            "laptops",
+            "flat_screens"
+          ],
+          "historical_cues": [
+            "beige tower PCs",
+            "wired mice",
+            "cubicle partitions"
+          ],
+          "continuity_anchors": [
+            "computer_crt"
+          ],
+          "density": "high"
+        }
+      },
+      "_hook": true,
+      "_hook_text": "The Email Virus That Paralyzed Company Servers",
+      "_image": "/tmp/preview/2026-11-20-melissa-virus-1999-01-en/images/s01.png"
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Close-up over a 1999 office desk: a beige CRT monitor showing a generic word-processor window with a blank page and a paperclip attachment icon, a beige keyboard, ball mouse on a mouse pad, desk lamp light. No brand logos.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c02"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "close_up"
+      },
+      "environment": {
+        "location": "security_desk_night",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "generated",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [],
+        "props": [],
+        "base_setting": "security_desk_night",
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "items": [
+            {
+              "type": "desk",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 1.4,
+              "flip": false,
+              "color": "#D2B48C"
+            },
+            {
+              "type": "computer_crt",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 1.2,
+              "flip": false,
+              "color": "#E5E4E2"
+            },
+            {
+              "type": "desk_lamp",
+              "layer": "mid",
+              "x": 0.2,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#37474F"
+            },
+            {
+              "type": "phone",
+              "layer": "mid",
+              "x": 0.8,
+              "scale": 1.0,
+              "flip": true,
+              "color": "#E5E4E2"
+            },
+            {
+              "type": "papers",
+              "layer": "mid",
+              "x": 0.7,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#FFFFFF"
+            },
+            {
+              "type": "window",
+              "layer": "wall",
+              "x": 0.22,
+              "y": 0.35,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "frame",
+              "layer": "wall",
+              "x": 0.78,
+              "y": 0.35,
+              "scale": 1.0,
+              "flip": false
+            }
+          ],
+          "wall": {
+            "style": "plain",
+            "color": "#1A252F"
+          },
+          "floor": {
+            "style": "wood",
+            "color": "#48311f"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "lamp",
+            "x": 0.1,
+            "color": "#FFD54F",
+            "shadow": "soft",
+            "haze": false
+          },
+          "density": "low",
+          "tint": "#2C3E50"
+        },
+        "brief": {
+          "era": "1999",
+          "location_type": "office_desk",
+          "time_of_day": "night",
+          "weather": "clear",
+          "primary_subject": "computer_crt showing virus attachment",
+          "framing": "tight on desktop surface",
+          "lighting_setup": "warm desk_lamp cone",
+          "palette_hint": "beige and deep amber",
+          "key_props": [
+            "computer_crt",
+            "desk_lamp",
+            "phone",
+            "papers"
+          ],
+          "forbidden_props": [
+            "smartphone",
+            "optical_mouse"
+          ],
+          "historical_cues": [
+            "coiled phone cord",
+            "floppy disk drive visible",
+            "ball mouse"
+          ],
+          "continuity_anchors": [
+            "computer_crt"
+          ],
+          "density": "low"
+        }
+      },
+      "_image": "/tmp/preview/2026-11-20-melissa-virus-1999-01-en/images/s02.png"
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Retro email client diagram with contact list and outgoing arrows",
+      "evidence_basis": {
+        "claim_ids": [
+          "c03"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "board": {
+        "title": "HOW IT SPREAD",
+        "items": [
+          {
+            "type": "document",
+            "text": "Word file opened"
+          },
+          {
+            "type": "note",
+            "text": "Email software"
+          },
+          {
+            "type": "note",
+            "text": "Contacts reached"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Wide view of a 1999 office floor by day: dozens of beige CRT monitors on separate desks, each lighting up one after another with a new-mail envelope icon, network cables running between the desks along the floor.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c04"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "wide"
+      },
+      "environment": {
+        "location": "newsroom",
+        "lighting": "daylight"
+      },
+      "staging": {
+        "setting": "generated",
+        "camera": "wide",
+        "lighting": "daylight",
+        "figures": [
+          {
+            "cast_id": "smith",
+            "start": [
+              0.5,
+              0.1
+            ],
+            "pose": "stand"
+          }
+        ],
+        "props": [],
+        "base_setting": "newsroom",
+        "spec": {
+          "kind": "interior",
+          "time": "day",
+          "weather": "clear",
+          "items": [
+            {
+              "type": "desk",
+              "layer": "back",
+              "x": 0.2,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#D2B48C"
+            },
+            {
+              "type": "desk",
+              "layer": "back",
+              "x": 0.8,
+              "scale": 1.1,
+              "flip": true,
+              "color": "#D2B48C"
+            },
+            {
+              "type": "computer_crt",
+              "layer": "mid",
+              "x": 0.2,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#E5E4E2"
+            },
+            {
+              "type": "computer_crt",
+              "layer": "mid",
+              "x": 0.8,
+              "scale": 1.0,
+              "flip": true,
+              "color": "#E5E4E2"
+            },
+            {
+              "type": "chair",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#263238"
+            },
+            {
+              "type": "trash_can",
+              "layer": "mid",
+              "x": 0.12,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#455A64"
+            },
+            {
+              "type": "papers",
+              "layer": "mid",
+              "x": 0.25,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#FFFFFF"
+            },
+            {
+              "type": "blinds",
+              "layer": "wall",
+              "x": 0.8,
+              "scale": 1.2,
+              "flip": false,
+              "y": 0.3,
+              "color": "#CFD8DC"
+            },
+            {
+              "type": "frame",
+              "layer": "wall",
+              "x": 0.22,
+              "y": 0.35,
+              "scale": 1.0,
+              "flip": false
+            }
+          ],
+          "wall": {
+            "style": "plain",
+            "color": "#B0BEC5"
+          },
+          "floor": {
+            "style": "carpet",
+            "color": "#78909C"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "blinds",
+            "x": 0.9,
+            "color": "#FFFFFF",
+            "shadow": "hard",
+            "haze": true
+          },
+          "density": "medium",
+          "tint": "#2C3E50"
+        },
+        "brief": {
+          "era": "1999",
+          "location_type": "open_office",
+          "time_of_day": "day",
+          "weather": "clear",
+          "primary_subject": "network of computers spreading virus",
+          "framing": "wide shot of the whole floor",
+          "lighting_setup": "harsh daylight from blinds",
+          "palette_hint": "washed out office blue and beige",
+          "key_props": [
+            "computer_crt",
+            "desk",
+            "chair",
+            "trash_can"
+          ],
+          "forbidden_props": [
+            "wifi_router"
+          ],
+          "historical_cues": [
+            "thick blue network cables",
+            "dot-matrix paper",
+            "beige monitors"
+          ],
+          "continuity_anchors": [
+            "computer_crt"
+          ],
+          "density": "medium"
+        }
+      },
+      "_image": "/tmp/preview/2026-11-20-melissa-virus-1999-01-en/images/s04.png"
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1999 corporate server room: grey server towers on metal racks, rows of blinking amber warning lights, a CRT console showing a mail queue as tall stacked bars, bundles of blue network cables. No fire, no damage.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c05"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_right"
+      },
+      "environment": {
+        "location": "security_desk_night",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "generated",
+        "camera": "pan_right",
+        "lighting": "lamp",
+        "figures": [],
+        "props": [],
+        "base_setting": "security_desk_night",
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "items": [
+            {
+              "type": "cabinet",
+              "layer": "back",
+              "x": 0.2,
+              "scale": 1.3,
+              "flip": false,
+              "color": "#37474F"
+            },
+            {
+              "type": "cabinet",
+              "layer": "back",
+              "x": 0.8,
+              "scale": 1.3,
+              "flip": true,
+              "color": "#37474F"
+            },
+            {
+              "type": "monitors",
+              "layer": "wall",
+              "x": 0.2,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.4,
+              "color": "#FF5252"
+            },
+            {
+              "type": "boxes",
+              "layer": "mid",
+              "x": 0.4,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#546E7A"
+            },
+            {
+              "type": "desk",
+              "layer": "mid",
+              "x": 0.7,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#455A64"
+            },
+            {
+              "type": "computer_crt",
+              "layer": "mid",
+              "x": 0.7,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#E5E4E2"
+            },
+            {
+              "type": "chair",
+              "layer": "mid",
+              "x": 0.88,
+              "scale": 1.0,
+              "flip": true,
+              "color": "#212121"
+            },
+            {
+              "type": "vent_grille",
+              "layer": "wall",
+              "x": 0.12,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.1,
+              "color": "#000000"
+            }
+          ],
+          "wall": {
+            "style": "concrete",
+            "color": "#263238"
+          },
+          "floor": {
+            "style": "concrete",
+            "color": "#1B262C"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "neon",
+            "x": 0.5,
+            "color": "#FF5252",
+            "shadow": "soft",
+            "haze": true
+          },
+          "density": "medium",
+          "tint": "#2C3E50"
+        },
+        "brief": {
+          "era": "1999",
+          "location_type": "server_room",
+          "time_of_day": "night",
+          "weather": "clear",
+          "primary_subject": "server cabinet towers",
+          "framing": "low angle looking up at towers",
+          "lighting_setup": "glowing neon status lights",
+          "palette_hint": "dark industrial blue with red accents",
+          "key_props": [
+            "cabinet",
+            "monitors",
+            "boxes",
+            "desk"
+          ],
+          "forbidden_props": [
+            "modern_rack_blades"
+          ],
+          "historical_cues": [
+            "thick blue cables",
+            "tower PCs used as servers",
+            "amber CRT text"
+          ],
+          "continuity_anchors": [
+            "teal_glow_highlights"
+          ],
+          "density": "medium"
+        }
+      },
+      "_image": "/tmp/preview/2026-11-20-melissa-virus-1999-01-en/images/s05.png"
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1999 server room: an IT technician pulling a network cable out of a hub, nearby CRT monitors switched off and dark, a powered-down server rack, a clipboard with a checklist.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c06"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "security_desk_night",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "generated",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "tech",
+            "start": [
+              0.4,
+              0.2
+            ],
+            "pose": "point"
+          }
+        ],
+        "props": [],
+        "base_setting": "security_desk_night",
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "items": [
+            {
+              "type": "cabinet",
+              "layer": "back",
+              "x": 0.2,
+              "scale": 1.3,
+              "flip": false,
+              "color": "#37474F"
+            },
+            {
+              "type": "computer_crt",
+              "layer": "mid",
+              "x": 0.8,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#E5E4E2"
+            },
+            {
+              "type": "chair",
+              "layer": "mid",
+              "x": 0.7,
+              "scale": 1.0,
+              "flip": true,
+              "color": "#263238"
+            },
+            {
+              "type": "papers",
+              "layer": "mid",
+              "x": 0.85,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#FFFFFF"
+            },
+            {
+              "type": "floor_lamp",
+              "layer": "mid",
+              "x": 0.12,
+              "scale": 1.2,
+              "flip": false,
+              "color": "#546E7A"
+            },
+            {
+              "type": "window",
+              "layer": "wall",
+              "x": 0.22,
+              "y": 0.35,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "frame",
+              "layer": "wall",
+              "x": 0.78,
+              "y": 0.35,
+              "scale": 1.0,
+              "flip": false
+            }
+          ],
+          "wall": {
+            "style": "plain",
+            "color": "#223943"
+          },
+          "floor": {
+            "style": "concrete",
+            "color": "#0c3c63"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "spot",
+            "x": 0.5,
+            "color": "#FFFFFF",
+            "shadow": "soft",
+            "haze": true
+          },
+          "density": "low",
+          "tint": "#2C3E50"
+        },
+        "brief": {
+          "era": "1999",
+          "location_type": "server_room",
+          "time_of_day": "night",
+          "weather": "clear",
+          "primary_subject": "technician disconnecting cables",
+          "framing": "medium shot on technician and rack",
+          "lighting_setup": "single overhead spot",
+          "palette_hint": "dark blue-grey with high contrast",
+          "key_props": [
+            "cabinet",
+            "computer_crt",
+            "papers",
+            "chair"
+          ],
+          "forbidden_props": [
+            "wireless_tools"
+          ],
+          "historical_cues": [
+            "manual clipboard",
+            "heavy gauge power cords",
+            "beige plastic casings"
+          ],
+          "continuity_anchors": [
+            "computer_crt"
+          ],
+          "density": "low"
+        }
+      },
+      "_image": "/tmp/preview/2026-11-20-melissa-virus-1999-01-en/images/s06.png"
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1999 FBI field office in New Jersey: a desk with a closed case folder, 3.5-inch floppy disks, a beige CRT computer, a desk phone with a coiled cord, file boxes behind; an agent on the phone.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c07"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "close_up"
+      },
+      "environment": {
+        "location": "investigation_office_1980",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "generated",
+        "camera": "close_up",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "agent",
+            "start": [
+              0.7,
+              0.2
+            ],
+            "pose": "phone"
+          }
+        ],
+        "props": [],
+        "base_setting": "investigation_office_1980",
+        "spec": {
+          "kind": "interior",
+          "time": "day",
+          "weather": "clear",
+          "items": [
+            {
+              "type": "desk",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 1.2,
+              "flip": false,
+              "color": "#3E2723"
+            },
+            {
+              "type": "computer_crt",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#E5E4E2"
+            },
+            {
+              "type": "file_boxes",
+              "layer": "back",
+              "x": 0.8,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#D7CCC8"
+            },
+            {
+              "type": "file_boxes",
+              "layer": "back",
+              "x": 0.88,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#D7CCC8"
+            },
+            {
+              "type": "phone",
+              "layer": "mid",
+              "x": 0.3,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#E5E4E2"
+            },
+            {
+              "type": "papers",
+              "layer": "mid",
+              "x": 0.4,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#FFFFFF"
+            },
+            {
+              "type": "papers",
+              "layer": "mid",
+              "x": 0.6,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#FFFFFF"
+            },
+            {
+              "type": "trash_can",
+              "layer": "mid",
+              "x": 0.12,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#212121"
+            },
+            {
+              "type": "wall_shelf",
+              "layer": "wall",
+              "x": 0.8,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.2,
+              "color": "#3E2723"
+            },
+            {
+              "type": "chair",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#212121"
+            },
+            {
+              "type": "frame",
+              "layer": "wall",
+              "x": 0.22,
+              "y": 0.35,
+              "scale": 1.0,
+              "flip": false
+            }
+          ],
+          "wall": {
+            "style": "paneled",
+            "color": "#5D4037"
+          },
+          "floor": {
+            "style": "carpet",
+            "color": "#4E342E"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "blinds",
+            "x": 0.1,
+            "color": "#FFE082",
+            "shadow": "hard",
+            "haze": false
+          },
+          "density": "high",
+          "tint": "#2C3E50"
+        },
+        "brief": {
+          "era": "1999",
+          "location_type": "fbi_office",
+          "time_of_day": "day",
+          "weather": "clear",
+          "primary_subject": "agent investigating digital clues",
+          "framing": "messy desk with agent in background",
+          "lighting_setup": "slatted blinds light",
+          "palette_hint": "sepia tones and office grey",
+          "key_props": [
+            "desk",
+            "file_boxes",
+            "phone",
+            "computer_crt"
+          ],
+          "forbidden_props": [
+            "modern_body_armor"
+          ],
+          "historical_cues": [
+            "3.5-inch floppy disks",
+            "paper case folders",
+            "beige landline phone"
+          ],
+          "continuity_anchors": [
+            "papers"
+          ],
+          "density": "high"
+        }
+      },
+      "_image": "/tmp/preview/2026-11-20-melissa-virus-1999-01-en/images/s07.png"
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Dim 1999 desk: an external dial-up modem with lit green status lights wired to a phone jack, a CRT screen filled with blurred, unreadable rows of log entries, printouts with highlighted lines.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c08"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_left"
+      },
+      "environment": {
+        "location": "house_interior",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "generated",
+        "camera": "pan_left",
+        "lighting": "lamp",
+        "figures": [],
+        "props": [],
+        "base_setting": "house_interior",
+        "spec": {
+          "kind": "interior",
+          "time": "dusk",
+          "weather": "clear",
+          "items": [
+            {
+              "type": "desk",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 1.4,
+              "flip": false,
+              "color": "#455A64"
+            },
+            {
+              "type": "phone",
+              "layer": "mid",
+              "x": 0.2,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#E5E4E2"
+            },
+            {
+              "type": "computer_crt",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#E5E4E2"
+            },
+            {
+              "type": "papers",
+              "layer": "mid",
+              "x": 0.8,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#FFFFFF"
+            },
+            {
+              "type": "chair",
+              "layer": "mid",
+              "x": 0.7,
+              "scale": 1.0,
+              "flip": true,
+              "color": "#263238"
+            },
+            {
+              "type": "window",
+              "layer": "wall",
+              "x": 0.22,
+              "y": 0.35,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "frame",
+              "layer": "wall",
+              "x": 0.78,
+              "y": 0.35,
+              "scale": 1.0,
+              "flip": false
+            }
+          ],
+          "wall": {
+            "style": "plain",
+            "color": "#1A252F"
+          },
+          "floor": {
+            "style": "wood",
+            "color": "#212121"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "neon",
+            "x": 0.5,
+            "color": "#00FFCC",
+            "shadow": "soft",
+            "haze": true
+          },
+          "density": "low",
+          "tint": "#2C3E50"
+        },
+        "brief": {
+          "era": "1999",
+          "location_type": "dim_room",
+          "time_of_day": "dusk",
+          "weather": "clear",
+          "primary_subject": "dial-up modem and logs",
+          "framing": "focused on the modem status lights",
+          "lighting_setup": "dim dusk light with neon green status",
+          "palette_hint": "deep purple and neon green",
+          "key_props": [
+            "desk",
+            "phone",
+            "papers",
+            "computer_crt"
+          ],
+          "forbidden_props": [
+            "fiber_optic_cables"
+          ],
+          "historical_cues": [
+            "external 56k modem",
+            "RJ11 phone jack",
+            "matrix printouts"
+          ],
+          "continuity_anchors": [
+            "teal_glow_highlights"
+          ],
+          "density": "low"
+        }
+      },
+      "_image": "/tmp/preview/2026-11-20-melissa-virus-1999-01-en/images/s08.png"
+    },
+    {
+      "scene_id": "s09",
+      "order": 9,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Investigative folder showing typed name and anonymous computer silhouette",
+      "evidence_basis": {
+        "claim_ids": [
+          "c09"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "board": {
+        "title": "IDENTIFIED",
+        "lines": [
+          "David Lee Smith",
+          "Programmer",
+          "Named as the virus's author"
+        ]
+      }
+    },
+    {
+      "scene_id": "s10",
+      "order": 10,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1999 office break area by day: a corkboard with a pinned warning flyer showing a large envelope-with-paperclip symbol crossed out, a CRT monitor beside it showing an attachment icon with a red warning triangle. No readable text.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c10"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "wide"
+      },
+      "environment": {
+        "location": "newsroom",
+        "lighting": "daylight"
+      },
+      "staging": {
+        "setting": "generated",
+        "camera": "wide",
+        "lighting": "daylight",
+        "figures": [],
+        "props": [],
+        "base_setting": "newsroom",
+        "spec": {
+          "kind": "interior",
+          "time": "day",
+          "weather": "clear",
+          "items": [
+            {
+              "type": "table",
+              "layer": "mid",
+              "x": 0.3,
+              "scale": 1.2,
+              "flip": false,
+              "color": "#ECEFF1"
+            },
+            {
+              "type": "chair",
+              "layer": "mid",
+              "x": 0.12,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#546E7A"
+            },
+            {
+              "type": "computer_crt",
+              "layer": "mid",
+              "x": 0.3,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#E5E4E2"
+            },
+            {
+              "type": "wall_shelf",
+              "layer": "wall",
+              "x": 0.8,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.4,
+              "color": "#8D6E63"
+            },
+            {
+              "type": "clock",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.1,
+              "color": "#263238"
+            },
+            {
+              "type": "poster",
+              "layer": "wall",
+              "x": 0.8,
+              "scale": 1.1,
+              "flip": false,
+              "y": 0.5,
+              "color": "#FFFFFF"
+            },
+            {
+              "type": "trash_can",
+              "layer": "mid",
+              "x": 0.88,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#455A64"
+            }
+          ],
+          "wall": {
+            "style": "plain",
+            "color": "#CFD8DC"
+          },
+          "floor": {
+            "style": "tile",
+            "color": "#90A4AE"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "overhead",
+            "x": 0.5,
+            "color": "#FFFFFF",
+            "shadow": "soft",
+            "haze": false
+          },
+          "density": "medium",
+          "tint": "#2C3E50"
+        },
+        "brief": {
+          "era": "1999",
+          "location_type": "office_break_area",
+          "time_of_day": "day",
+          "weather": "clear",
+          "primary_subject": "warning flyer on corkboard",
+          "framing": "medium shot of wall and table",
+          "lighting_setup": "flat overhead office light",
+          "palette_hint": "muted tan and grey",
+          "key_props": [
+            "poster",
+            "table",
+            "chair",
+            "computer_crt"
+          ],
+          "forbidden_props": [
+            "qr_codes"
+          ],
+          "historical_cues": [
+            "corkboard",
+            "plastic cafeteria chair",
+            "beige CRT"
+          ],
+          "continuity_anchors": [
+            "computer_crt"
+          ],
+          "density": "medium"
+        }
+      },
+      "_image": "/tmp/preview/2026-11-20-melissa-virus-1999-01-en/images/s10.png"
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.5,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": true,
+    "reconstruction_note": "Illustrated dramatization of documented events, not documentary footage; locations, props, and people may be symbolic."
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "claude",
+    "script_by": "chatgpt",
+    "library_case": "melissa-virus-1999",
+    "editorial_review": "library script verified by ChatGPT; storyboard by Claude"
+  },
+  "timing": "audio_led",
+  "director_report": {
+    "category": "cybercrime",
+    "era": "1990s",
+    "fallbacks": [],
+    "qa": []
+  }
+}

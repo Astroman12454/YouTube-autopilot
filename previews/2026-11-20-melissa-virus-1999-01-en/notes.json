@@ -1,0 +1,16 @@
+{
+  "director": [
+    "director visual: gemini-flash-latest → TimeoutError",
+    "director visual: gemini-omni-flash-preview → HTTP 429",
+    "director visual (gemini-3-flash-preview): 8/8 escenas compuestas · tónica dark_trap",
+    "ilustraciones: 8 (cloudflare) []"
+  ],
+  "preflight": [],
+  "warnings": [],
+  "visual_qa": {
+    "category": "cybercrime",
+    "era": "1990s",
+    "fallbacks": [],
+    "qa": []
+  }
+}
