@@ -6,6 +6,7 @@ import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { GradeOverlay, gradeFilter } from "./Grade";
 import { HookTitle } from "./HookTitle";
+import { Animation, ScreenActions, WorldActions, cameraAt, W as LW, H as LH } from "./Living";
 
 export type Still2DProps = {
   duration_s: number;
@@ -15,6 +16,7 @@ export type Still2DProps = {
   hook?: boolean;
   hook_text?: string | null;
   lower_third?: string | null;
+  animation?: Animation | null;
 };
 
 export const Still2D: React.FC<Still2DProps> = (props) => {
@@ -36,15 +38,18 @@ export const Still2D: React.FC<Still2DProps> = (props) => {
   const kick = props.hook ? 0.18 : 0.06;
   const punch = 1 + kick * (1 - Easing.out(Easing.cubic)(Math.min(1, frame / (props.hook ? 10 : 7))));
   const shake = props.hook && frame < 12 ? Math.sin(frame * 2.7) * (12 - frame) * 1.4 : 0;
-  const z = (z0 + (z1 - z0) * p) * punch;
-  const x = x0 + (x1 - x0) * p + hx + shake;
-  const y = y0 + (y1 - y0) * p + hy;
+  const ck = cameraAt(props.animation?.camera, frame / 30);
+  const z = (ck ? ck.zoom : z0 + (z1 - z0) * p) * punch;
+  const x = (ck ? -ck.x * (ck.zoom) : x0 + (x1 - x0) * p) + hx + shake;
+  const y = (ck ? -ck.y * (ck.zoom) : y0 + (y1 - y0) * p) + hy;
   const flash = interpolate(frame, [0, props.hook ? 6 : 3], [props.hook ? 0.55 : 0.16, 0], { extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
       <AbsoluteFill style={{ transform: `translate(${x}px, ${y}px) scale(${z})`, filter: gradeFilter(props.mood, frame) }}>
         <Img src={staticFile(props.image)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        <svg width={LW} height={LH} style={{ position: "absolute", inset: 0 }}><WorldActions anim={props.animation} t={frame / 30} /></svg>
       </AbsoluteFill>
+      <ScreenActions anim={props.animation} t={frame / 30} />
       <GradeOverlay mood={props.mood} strength={0.75} />
       <HookTitle text={props.hook ? props.hook_text : null} />
       {props.lower_third ? (

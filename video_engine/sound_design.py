@@ -1,0 +1,239 @@
+"""Diseño sonoro de las escenas vivas: efectos de objeto, de narración y fondos ambientales.
+
+Todo se sintetiza aquí (numpy, determinista, semilla fija): no hay grabaciones de terceros, así que no hay
+licencias que documentar ni riesgo de que un sonido parezca una grabación histórica real.
+Niveles: cada efecto se normaliza a un pico de referencia (−12 dBFS) y luego se aplica su ganancia en dB del
+plan; los fondos ambientales van a ~−36 dBFS RMS. El bus completo se mezcla con ducking bajo la voz (editor.py).
+"""
+from __future__ import annotations
+
+import numpy as np
+
+SR = 48000
+REF_PEAK = 10 ** (-12 / 20)
+
+
+def _rng(seed: int) -> np.random.Generator:
+    return np.random.default_rng(seed)
+
+
+def _t(d: float) -> np.ndarray:
+    return np.arange(int(d * SR)) / SR
+
+
+def _lp(x: np.ndarray, k: int) -> np.ndarray:
+    """Paso bajo barato (media móvil vectorizada)."""
+    if k <= 1:
+        return x
+    c = np.cumsum(np.concatenate([[0.0], x]))
+    y = (c[k:] - c[:-k]) / k
+    return np.concatenate([np.full(k - 1, y[0] if len(y) else 0.0), y])
+
+
+def _hp(x: np.ndarray, k: int) -> np.ndarray:
+    return x - _lp(x, k)
+
+
+def _env(n: int, a: float, d: float) -> np.ndarray:
+    t = np.arange(n) / SR
+    return np.minimum(1, t / max(a, 1e-4)) * np.exp(-t / max(d, 1e-4))
+
+
+def _norm(x: np.ndarray) -> np.ndarray:
+    p = np.max(np.abs(x)) or 1.0
+    return x / p * REF_PEAK
+
+
+# ---------------------------------------------------------------- efectos
+def metal_scrape(seed=1):
+    t = _t(1.1)
+    n = _rng(seed).uniform(-1, 1, len(t))
+    tone = sum(np.sin(2 * np.pi * f * t * (1 + 0.04 * np.sin(2 * np.pi * 3 * t))) for f in (620, 1130, 1810))
+    x = _hp(n, 6) * 0.6 * (0.6 + 0.4 * np.sin(2 * np.pi * 7 * t)) + tone * 0.15
+    clank = np.zeros_like(t)
+    i = int(0.95 * SR)
+    m = min(len(t) - i, int(0.15 * SR))
+    clank[i:i + m] = np.sin(2 * np.pi * 240 * t[:m]) * np.exp(-t[:m] * 30)
+    return _norm(x * np.minimum(1, t / 0.08) * np.exp(-np.maximum(t - 0.9, 0) * 12) + clank * 1.5)
+
+
+def door_creak(seed=2):
+    t = _t(1.4)
+    f = 180 + 120 * np.sin(2 * np.pi * 0.7 * t) + 40 * np.sin(2 * np.pi * 9 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sign(np.sin(ph)) * 0.3 + np.sin(ph * 2.01) * 0.3
+    x = _lp(x, 8) * (0.5 + 0.5 * np.abs(np.sin(2 * np.pi * 11 * t)))
+    return _norm(x * np.minimum(1, t / 0.1) * np.exp(-np.maximum(t - 1.1, 0) * 8))
+
+
+def water_lap(seed=3, d=3.0):
+    t = _t(d)
+    n = _rng(seed).uniform(-1, 1, len(t))
+    waves = (0.5 + 0.5 * np.sin(2 * np.pi * 0.7 * t)) ** 3 + 0.6 * (0.5 + 0.5 * np.sin(2 * np.pi * 1.13 * t + 1)) ** 4
+    return _norm(_lp(n, 40) * waves * np.minimum(1, t / 0.4) * np.minimum(1, (d - t) / 0.5))
+
+
+def car_pass(seed=4, d=2.6):
+    t = _t(d)
+    n = _rng(seed).uniform(-1, 1, len(t))
+    env = np.exp(-((t - d * 0.5) / (d * 0.22)) ** 2)
+    f = 70 * (1.06 - 0.12 * (t / d))
+    motor = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.5 * np.sin(4 * np.pi * np.cumsum(f) / SR)
+    x = (_lp(n, 18) * 0.8 + motor * 0.4) * env
+    pan = t / d
+    return _norm(x), pan
+
+
+def tension_swell(seed=5, d=1.8):
+    t = _t(d)
+    x = sum(np.sin(2 * np.pi * f * t) for f in (110, 116.5, 220.4)) * (t / d) ** 2.5
+    x[-int(0.04 * SR):] *= np.linspace(1, 0, int(0.04 * SR))
+    return _norm(x)
+
+
+def switch_click(seed=6):
+    t = _t(0.12)
+    n = _rng(seed).uniform(-1, 1, len(t))
+    return _norm(_hp(n, 3) * np.exp(-t * 90) + np.sin(2 * np.pi * 2400 * t) * np.exp(-t * 120) * 0.4)
+
+
+def low_hum(seed=7, d=2.5):
+    t = _t(d)
+    x = np.sin(2 * np.pi * 60 * t) + 0.4 * np.sin(2 * np.pi * 120 * t)
+    return _norm(x * np.minimum(1, t / 0.3) * np.minimum(1, (d - t) / 0.4)) * 0.6
+
+
+def reveal_hit(seed=8):
+    t = _t(1.6)
+    body = np.sin(2 * np.pi * (42 + 50 * np.exp(-t * 14)) * t) * np.exp(-t * 2.4)
+    air = _hp(_rng(seed).uniform(-1, 1, len(t)), 4) * np.exp(-t * 18) * 0.25
+    return _norm(body + air)
+
+
+def clock_tick(seed=9, d=2.0):
+    t = _t(d)
+    x = np.zeros_like(t)
+    for k in range(int(d / 0.5)):
+        i = int(k * 0.5 * SR)
+        m = min(len(t) - i, int(0.03 * SR))
+        x[i:i + m] += np.sin(2 * np.pi * (3200 if k % 2 else 2600) * t[:m]) * np.exp(-t[:m] * 260)
+    return _norm(x)
+
+
+def metal_clatter(seed=10):
+    t = _t(0.9)
+    x = np.zeros_like(t)
+    r = _rng(seed)
+    for k, at in enumerate((0.0, 0.11, 0.19, 0.31, 0.45)):
+        i = int(at * SR)
+        m = len(t) - i
+        f = r.uniform(900, 2600)
+        x[i:] += np.sin(2 * np.pi * f * t[:m]) * np.exp(-t[:m] * (30 + k * 8)) * (1 - k * 0.15)
+    return _norm(x)
+
+
+def paper_slide(seed=11):
+    t = _t(0.6)
+    n = _rng(seed).uniform(-1, 1, len(t))
+    return _norm(_hp(_lp(n, 4), 20) * np.sin(np.pi * t / 0.6) ** 1.5)
+
+
+def paper_unfold(seed=12):
+    t = _t(0.9)
+    n = _rng(seed).uniform(-1, 1, len(t))
+    crinkle = (_rng(seed + 1).uniform(0, 1, len(t)) > 0.995).astype(float)
+    return _norm(_hp(_lp(n, 3), 15) * 0.5 * np.sin(np.pi * t / 0.9) + _lp(crinkle, 20) * 6)
+
+
+def photo_flick(seed=13):
+    t = _t(0.25)
+    n = _rng(seed).uniform(-1, 1, len(t))
+    return _norm(_hp(n, 4) * np.exp(-t * 25) + np.sin(2 * np.pi * 300 * t) * np.exp(-t * 40) * 0.3)
+
+
+def paper_whoosh(seed=14):
+    t = _t(0.9)
+    n = _rng(seed).uniform(-1, 1, len(t))
+    return _norm(_lp(n, 6) * np.sin(np.pi * t / 0.9) ** 2 * (0.6 + 0.4 * np.sin(2 * np.pi * 14 * t)))
+
+
+def pin(seed=15):
+    t = _t(0.15)
+    return _norm(np.sin(2 * np.pi * 1700 * t) * np.exp(-t * 60) + _hp(_rng(seed).uniform(-1, 1, len(t)), 3) * np.exp(-t * 200))
+
+
+def string_pull(seed=16):
+    t = _t(0.9)
+    n = _rng(seed).uniform(-1, 1, len(t))
+    return _norm(_hp(n, 10) * 0.4 * np.sin(np.pi * t / 0.9) + np.sin(2 * np.pi * 180 * t) * np.exp(-t * 6) * 0.2)
+
+
+def stamp(seed=17):
+    t = _t(0.35)
+    return _norm(np.sin(2 * np.pi * 75 * t) * np.exp(-t * 12) + _lp(_rng(seed).uniform(-1, 1, len(t)), 4) * np.exp(-t * 50) * 0.6)
+
+
+EVENTS = {"metal_scrape": metal_scrape, "door_creak": door_creak, "water_lap": water_lap, "car_pass": car_pass,
+          "tension_swell": tension_swell, "switch_click": switch_click, "low_hum": low_hum, "reveal_hit": reveal_hit,
+          "clock_tick": clock_tick, "metal_clatter": metal_clatter, "paper_slide": paper_slide, "paper_unfold": paper_unfold,
+          "photo_flick": photo_flick, "paper_whoosh": paper_whoosh, "pin": pin, "string_pull": string_pull, "stamp": stamp}
+
+
+# ------------------------------------------------------------- fondos ambientales
+def bed(kind: str, d: float, seed: int = 21) -> np.ndarray:
+    t = _t(d)
+    r = _rng(seed)
+    n = r.uniform(-1, 1, len(t))
+    if kind == "rain_bed":
+        x = _hp(n, 3) * 0.6 + _lp(n, 30) * 0.4
+    elif kind == "water_bed":
+        x = _lp(n, 60) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.35 * t) ** 2)
+    elif kind == "street_night":
+        x = _lp(n, 120) * 0.8 + np.sin(2 * np.pi * 52 * t) * 0.05
+    elif kind == "office_hum":
+        x = np.sin(2 * np.pi * 60 * t) * 0.2 + np.sin(2 * np.pi * 120 * t) * 0.1 + _lp(n, 200) * 0.5
+    elif kind == "prison_tone":
+        x = _lp(n, 150) * 0.6
+        for at in np.arange(1.7, d, 3.9):   # golpes metálicos lejanos
+            i = int(at * SR)
+            m = min(len(t) - i, int(0.8 * SR))
+            x[i:i + m] += np.sin(2 * np.pi * 330 * t[:m]) * np.exp(-t[:m] * 5) * 0.25
+    elif kind == "wind_bed":
+        x = _lp(n, 90) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.17 * t))
+    else:  # room_tone
+        x = _lp(n, 250) * 0.6
+    rms = np.sqrt(np.mean(x ** 2)) or 1.0
+    x = x / rms * 10 ** (-36 / 20)
+    fade = np.minimum(1, t / 0.25) * np.minimum(1, (d - t) / 0.25)
+    return x * fade
+
+
+def render_scene(anim: dict, d: float) -> tuple[np.ndarray, np.ndarray]:
+    """(izquierda, derecha) del diseño sonoro de un plano."""
+    n = int(d * SR)
+    L, R = np.zeros(n), np.zeros(n)
+    if anim.get("bed"):
+        b = bed(anim["bed"], d)
+        L[: len(b)] += b[:n]
+        R[: len(b)] += b[:n]
+    for ev in anim.get("sfx", []):
+        fn = EVENTS.get(ev.get("sound"))
+        if not fn:
+            continue
+        out = fn()
+        pan = None
+        if isinstance(out, tuple):
+            out, pan = out
+        g = 10 ** (float(ev.get("gain_db", -6)) / 20)
+        i = int(max(0.0, float(ev.get("at", 0))) * SR)
+        if i >= n:
+            continue
+        m = min(n - i, len(out))
+        if pan is not None:
+            p = pan[:m]
+            L[i:i + m] += out[:m] * g * (1 - p) * 1.4
+            R[i:i + m] += out[:m] * g * p * 1.4
+        else:
+            L[i:i + m] += out[:m] * g
+            R[i:i + m] += out[:m] * g
+    return L, R

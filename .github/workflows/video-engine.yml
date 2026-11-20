@@ -38,6 +38,15 @@ on:
         description: "Usar voz de respaldo (robótica) si falla Gemini TTS"
         type: boolean
         default: true
+      experimental:
+        description: "Piloto: se guarda en experiments/ (no en renders_out/) y nunca es publicable"
+        type: boolean
+        default: false
+      animation:
+        description: "Motor de escenas vivas: on (v2) / off (motor anterior)"
+        type: choice
+        options: ["on", "off"]
+        default: "on"
       mode:
         description: "full = vídeo completo; preview = solo director visual + fotogramas (sin voz ni cupo de TTS)"
         type: choice
@@ -172,6 +181,8 @@ jobs:
           VOICE_FALLBACK: ${{ github.event_name == 'push' || inputs.allow_voice_fallback }}
           # gasto en ilustraciones IA: solo en ejecuciones manuales con confirm_paid=SI y hasta max_budget
           IMAGE_BUDGET_USD: ${{ inputs.confirm_paid == 'SI' && inputs.max_budget || '0' }}
+          ORYNAX_EXPERIMENTAL: ${{ inputs.experimental && '1' || '0' }}
+          ORYNAX_ANIMATION: ${{ inputs.animation || 'on' }}
           # ilustraciones gratis (Cloudflare Workers AI, plan Free: nunca cobra; si se agota el cupo diario, dibujo vectorial)
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -202,6 +213,14 @@ jobs:
             git checkout --orphan renders
             git rm -rf . >/dev/null 2>&1 || true
           fi
+          if [ "${{ inputs.experimental }}" = "true" ]; then
+            # piloto: fuera de renders_out/, que es lo único que mira el publicador
+            DEST="experiments/$EP-${{ inputs.animation || 'on' }}"
+            rm -rf "$DEST"; mkdir -p "$DEST"; cp -r /tmp/pub/$EP/. "$DEST/"
+            git add "$DEST"; git commit -m "experimento $DEST (run ${{ github.run_number }})" || echo "sin cambios"
+            git push origin renders
+            exit 0
+          fi
           rm -rf "renders_out/$EP"; mkdir -p renders_out
           cp -r /tmp/pub/$EP renders_out/
           # los push de desarrollo no consumen intentos de la cola
@@ -211,7 +230,7 @@ jobs:
           git push origin renders
 
       - name: Avisar del resultado (Issue #1)
-        if: always() && inputs.mode != 'preview' && steps.pick.outputs.storyboard != ''
+        if: always() && inputs.mode != 'preview' && inputs.experimental != true && steps.pick.outputs.storyboard != ''
         env:
           GH_TOKEN: ${{ github.token }}
           EP: ${{ steps.pick.outputs.episode_id }}

@@ -1,0 +1,326 @@
+"""Director de animación: convierte cada escena del storyboard en una secuencia viva y verificable.
+
+Para cada plano decide, con reglas deterministas (nada aleatorio):
+- **acciones narrativas** (abrir una rejilla, deslizar un documento, una balsa a la deriva…), sincronizadas con el
+  instante en que el narrador dice la palabra que las motiva (marcas por palabra de Whisper);
+- **cámara**: fotogramas clave (acercamiento, revelación hacia la acción, panorámica, alejamiento) sin repetir el
+  mismo patrón en planos seguidos;
+- **ambiente** ligero (lluvia, niebla, agua, sombras de persiana, faros…), coherente con el lugar;
+- **eventos de sonido** ligados a cada acción y un fondo ambiental suave.
+
+La salida es `scene["animation"]` con un esquema tipado (ver `sanitize`). Lo que no esté en el catálogo se
+descarta; si algo falla, la escena queda sin `animation` y se dibuja como en el motor anterior.
+
+Desactivar: config `animation.enabled: false` o variable de entorno `ORYNAX_ANIMATION=off`.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+from pathlib import Path
+
+# Deben coincidir con Living.tsx (lo comprueba un test).
+WORLD_ACTIONS = ["grate_open", "door_open", "raft_drift", "vehicle_pass", "shadow_pass", "flashlight_sweep",
+                 "searchlight_sweep", "evidence_highlight", "light_on", "light_off", "clock_spin", "object_drop"]
+SCREEN_ACTIONS = ["document_slide", "letter_unfold", "photo_drop", "newspaper_spin", "map_pin", "connect_line", "date_stamp"]
+AMBIENTS = ["rain", "fog_drift", "smoke", "water_shimmer", "blinds_shadow", "car_lights", "flicker", "embers"]
+ACTIONS = WORLD_ACTIONS + SCREEN_ACTIONS
+
+# Sonido de cada acción (sfx.py) y ganancia relativa (dB). Sin sonido adecuado → None (mejor nada que algo falso).
+ACTION_SOUND = {
+    "grate_open": ("metal_scrape", -4), "door_open": ("door_creak", -5), "raft_drift": ("water_lap", -8),
+    "vehicle_pass": ("car_pass", -6), "shadow_pass": ("tension_swell", -10), "flashlight_sweep": ("switch_click", -8),
+    "searchlight_sweep": ("low_hum", -14), "evidence_highlight": ("reveal_hit", -7), "light_on": ("switch_click", -6),
+    "light_off": ("tension_swell", -9), "clock_spin": ("clock_tick", -9), "object_drop": ("metal_clatter", -6),
+    "document_slide": ("paper_slide", -6), "letter_unfold": ("paper_unfold", -6), "photo_drop": ("photo_flick", -7),
+    "newspaper_spin": ("paper_whoosh", -7), "map_pin": ("pin", -6), "connect_line": ("string_pull", -9),
+    "date_stamp": ("stamp", -5),
+}
+AMBIENT_BED = {"prison": "prison_tone", "office": "office_hum", "street": "street_night", "water": "water_bed",
+               "rain": "rain_bed", "interior": "room_tone", "exterior": "wind_bed"}
+
+# (acción, palabras clave, prioridad). Orden = preferencia ante empates.
+RULES = [
+    ("grate_open", ["vent", "ventilator", "grille", "grate", "duct", "dug", "chiseled", "drilled", "widened", "carved", "hole", "openings"], 10),
+    ("raft_drift", ["raft", "boat", "paddle", "launched", "floated", "swam", "bay", "water", "shore"], 9),
+    ("object_drop", ["tools", "spoon", "drill", "keys", "bag", "sack", "stole", "loot", "cash", "money"], 6),
+    ("letter_unfold", ["letter", "note", "ransom", "wrote", "message", "demand"], 9),
+    ("document_slide", ["document", "records", "file", "files", "report", "ledger", "statement", "bonds", "paperwork",
+                        "indictment", "complaint", "charged", "charges", "court papers", "contract"], 7),
+    ("photo_drop", ["photo", "photograph", "picture", "identified", "suspect", "mugshot", "face"], 7),
+    ("newspaper_spin", ["newspaper", "headline", "headlines", "press", "reported", "nation", "public"], 6),
+    ("map_pin", ["map", "miles", "border", "traveled", "crossed", "flew", "landed"], 5),
+    ("connect_line", ["linked", "connected", "traced", "tied", "matched", "clues", "evidence", "pattern", "lead"], 7),
+    ("evidence_highlight", ["dummy", "head", "pillow", "found", "discovered", "clue", "detail", "fingerprint", "proof"], 8),
+    ("door_open", ["door", "entered", "broke in", "walked in", "opened", "vault", "inside"], 7),
+    ("vehicle_pass", ["car", "truck", "van", "drove", "getaway", "vehicle", "highway", "taxi"], 7),
+    ("flashlight_sweep", ["guard", "guards", "flashlight", "count", "checked", "patrol", "searched", "cell"], 6),
+    ("searchlight_sweep", ["searchlight", "tower", "roof", "rooftop", "yard", "fence", "climbed"], 6),
+    ("clock_spin", ["minutes", "hours", "midnight", "clock", "time", "deadline", "overnight", "dawn"], 5),
+    ("light_on", ["light", "lamp", "switched", "lit", "woke"], 4),
+    ("shadow_pass", ["watched", "followed", "unknown", "someone", "stranger", "shadow", "nobody"], 5),
+    ("light_off", ["vanished", "disappeared", "never seen", "never found", "gone", "silence", "unsolved"], 8),
+]
+TENSE = {"dread", "psycho", "mystery", "noir", "cold_case"}
+CAM_PATTERNS = ["push", "reveal", "pan_right", "pull", "pan_left", "drift"]
+MAX_PER_VIDEO = 3
+
+
+def enabled(cfg: dict) -> bool:
+    if os.environ.get("ORYNAX_ANIMATION", "").lower() in ("off", "0", "false", "v1"):
+        return False
+    return bool((cfg.get("animation") or {}).get("enabled", True))
+
+
+def _norm(w: str) -> str:
+    return re.sub(r"[^a-z0-9']", "", w.lower())
+
+
+def _cue_time(keyword: str, words: list, dur: float, lead: float) -> float | None:
+    """Instante (s, relativo al plano) en que se dice la palabra clave; None si no aparece."""
+    k = keyword.split()[0]
+    for t, w in words:
+        nw = _norm(w)
+        if nw == k or re.fullmatch(re.escape(k) + r"(s|es|ed|d|ing)", nw or ""):
+            return round(min(max(lead + t - 0.08, 0.25), max(dur - 0.9, 0.3)), 2)
+    return None
+
+
+def _place_of(scene: dict) -> str:
+    st = scene.get("staging") or {}
+    s = (st.get("setting") or "") + " " + " ".join(
+        (st.get("brief") or {}).get(k, "") if isinstance((st.get("brief") or {}).get(k, ""), str) else ""
+        for k in ("location_type", "primary_subject")) + " " + (scene.get("visual_prompt") or "")
+    s = s.lower() + " " + (scene.get("_text") or "").lower()
+    indoor = re.search(r"\b(workshop|cell|room|corridor|interior|office|hallway)\b", s)
+    if re.search(r"\b(shore|bay|river|water|raft|sea|lake|waves)\b", s) and not indoor:
+        return "water"
+    if re.search(r"\b(prison|cell|cells|jail|alcatraz|penitentiary|guards?)\b", s):
+        return "prison"
+    if any(k in s for k in ("office", "records", "bureau", "lab", "desk", "newsroom", "court")):
+        return "office"
+    if any(k in s for k in ("street", "road", "city", "alley", "depot", "car")):
+        return "street"
+    spec = st.get("spec") or {}
+    if spec.get("kind") == "exterior":
+        return "exterior"
+    return "interior"
+
+
+def _ambient(scene: dict, place: str, mood: str, idx: int) -> list[str]:
+    st = scene.get("staging") or {}
+    spec = st.get("spec") or {}
+    out = []
+    weather = spec.get("weather") or ""
+    vp = (scene.get("visual_prompt") or "").lower()
+    if weather == "rain" or re.search(r"\b(rain|rainy|raining|storm)\b", vp):
+        out.append("rain")
+    if weather == "fog" or re.search(r"\b(fog|foggy|mist|haze)\b", vp):
+        out.append("fog_drift")
+    if place == "water":
+        out.append("water_shimmer")
+    if any(i.get("type") == "blinds" for i in spec.get("items", [])) or "blinds" in (scene.get("visual_prompt") or "").lower():
+        out.append("blinds_shadow")
+    if place == "street" and (spec.get("time") == "night" or "night" in (scene.get("visual_prompt") or "").lower()):
+        out.append("car_lights")
+    if place == "prison" and mood in TENSE and idx % 2 == 0:   # parpadeo solo en planos alternos: no como muletilla
+        out.append("flicker")
+    if any(i.get("type") == "ashtray" for i in spec.get("items", [])):
+        out.append("smoke")
+    seen, res = set(), []
+    for a in out:
+        if a not in seen:
+            seen.add(a)
+            res.append(a)
+    return res[:2]
+
+
+def _target(action: str, scene: dict) -> tuple[float, float]:
+    """Dónde ocurre la acción en el encuadre (x, y normalizados)."""
+    st = scene.get("staging") or {}
+    items = (st.get("spec") or {}).get("items", [])
+    want = {"grate_open": ("vent_grate",), "evidence_highlight": ("bed", "table", "desk", "safe"),
+            "door_open": ("door",), "clock_spin": ("clock",)}.get(action, ())
+    for it in items:
+        if it.get("type") in want:
+            y = 0.22 + 0.5 * it.get("y", 0.45) if it.get("layer") == "wall" else {"back": 0.66, "mid": 0.7, "front": 0.82}.get(it.get("layer"), 0.7)
+            return round(it.get("x", 0.5), 2), round(y, 2)
+    defaults = {"grate_open": (0.5, 0.64), "evidence_highlight": (0.5, 0.66), "door_open": (0.8, 0.72),
+                "clock_spin": (0.78, 0.24), "raft_drift": (0.2, 0.8), "object_drop": (0.42, 0.8),
+                "vehicle_pass": (0.5, 0.78), "flashlight_sweep": (0.32, 0.62), "searchlight_sweep": (0.86, 0.16),
+                "map_pin": (0.5, 0.55), "photo_drop": (0.62, 0.58)}
+    return defaults.get(action, (0.5, 0.6))
+
+
+def _camera(pattern: str, dur: float, focus: tuple[float, float] | None, cue: float | None, hook: bool) -> list[dict]:
+    W, H = 1080, 1920
+    if hook:  # primer plano: entra cerca y se abre, para enseñar el lugar en <1 s y luego empujar
+        return [{"t": 0, "zoom": 1.32, "x": 0, "y": -40}, {"t": min(1.2, dur * 0.35), "zoom": 1.1, "x": 0, "y": 0, "ease": "out"},
+                {"t": dur, "zoom": 1.2, "x": 0, "y": -30, "ease": "inOut"}]
+    if pattern == "reveal" and focus and cue is not None:
+        fx, fy = (focus[0] - 0.5) * W * 0.55, (focus[1] - 0.55) * H * 0.45
+        t0 = max(0.0, cue - 0.25)
+        return [{"t": 0, "zoom": 1.06, "x": 0, "y": 0}, {"t": t0, "zoom": 1.1, "x": fx * 0.2, "y": fy * 0.2},
+                {"t": min(dur, t0 + 0.9), "zoom": 1.36, "x": fx, "y": fy, "ease": "inOut"},
+                {"t": dur, "zoom": 1.42, "x": fx, "y": fy, "ease": "linear"}]
+    if pattern in ("pan_right", "pan_left"):
+        s = 1 if pattern == "pan_right" else -1
+        return [{"t": 0, "zoom": 1.2, "x": -70 * s, "y": 0}, {"t": dur, "zoom": 1.22, "x": 70 * s, "y": -10, "ease": "inOut"}]
+    if pattern == "pull":
+        return [{"t": 0, "zoom": 1.3, "x": 0, "y": -30}, {"t": dur, "zoom": 1.08, "x": 0, "y": 0, "ease": "out"}]
+    if pattern == "drift":
+        return [{"t": 0, "zoom": 1.12, "x": 30, "y": 20}, {"t": dur, "zoom": 1.18, "x": -30, "y": -20, "ease": "inOut"}]
+    return [{"t": 0, "zoom": 1.05, "x": 0, "y": 0}, {"t": dur, "zoom": 1.2, "x": 0, "y": -20, "ease": "inOut"}]
+
+
+def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx: int, used: dict,
+               prev: list[str], prev_cam: str | None) -> dict:
+    text = " ".join(w for _, w in words) or (scene.get("_text") or "")
+    low = " " + text.lower() + " "
+    shot = scene.get("shot_type", "reconstruction_3d")
+    place = _place_of(scene)
+    hook = bool(scene.get("_hook"))
+    # 1) candidatos por palabra clave, con el instante en que se dicen
+    cands = []
+    for action, kws, prio in RULES:
+        hits = [kw for kw in kws if re.search(r"\b" + re.escape(kw) + r"(s|es|ed|d|ing)?\b", low)]
+        if not hits:
+            continue
+        timed = [(c, kw) for kw in hits if (c := _cue_time(kw, words, dur, lead)) is not None]
+        cue, kw = min(timed) if timed else (round(min(dur * 0.35, dur - 0.9), 2), hits[0])   # la primera vez que se nombra
+        score = prio + min(len(hits) - 1, 2) - (4 if action in prev else 0) - (3 * used.get(action, 0))
+        if used.get(action, 0) >= MAX_PER_VIDEO:
+            score -= 100
+        if action in ("raft_drift",) and place not in ("water", "exterior"):
+            score -= 6
+        if action == "searchlight_sweep" and place not in ("prison", "exterior", "street"):
+            score -= 5
+        cands.append((score, action, cue, kw))
+    cands.sort(key=lambda c: -c[0])
+    actions = []
+    for score, action, cue, kw in cands:
+        if score < 1 or len(actions) >= 2:
+            continue
+        if actions and abs(actions[0]["at"] - cue) < 0.9:   # dos acciones a la vez se pisan: la segunda, después
+            cue = round(min(actions[0]["at"] + 1.2, dur - 0.6), 2)
+        x, y = _target(action, scene)
+        a = {"type": action, "at": cue, "x": x, "y": y, "intensity": "medium", "why": kw}
+        if action == "object_drop":
+            a["kind"] = "cash" if kw in ("cash", "money", "loot") else "bag" if kw in ("bag", "sack") else "keys" if kw == "keys" else "tools"
+        if action == "vehicle_pass":
+            a["kind"] = "right" if idx % 2 else "left"
+            a["dur"] = 2.6
+        if action == "raft_drift":
+            a["dur"] = max(2.5, dur - cue)
+        if action == "connect_line":
+            a.update({"x": 0.28, "y": 0.42, "x2": 0.72, "y2": 0.7})
+        actions.append(a)
+    # 2) fecha o lugar ya respaldados por el guion (rótulo inferior) → sello, si la frase lo menciona
+    lt = scene.get("lower_third")
+    if lt and len(actions) < 2 and re.search(r"\b(1[89]\d\d|20\d\d)\b", lt) and re.search(r"\b(1[89]\d\d|20\d\d)\b", text):
+        yr = re.search(r"\b(1[89]\d\d|20\d\d)\b", text).group(1)
+        actions.append({"type": "date_stamp", "at": _cue_time(yr, words, dur, lead) or 0.5, "text": lt.split("·")[-1].strip(),
+                        "intensity": "medium", "why": "date"})
+    # 2b) presentación de personas (varios nombres propios) → ficha/foto que cae, sin rostro
+    names = re.findall(r"(?<!^)(?<![.!?] )\b[A-Z][a-z]{2,}\b", text)
+    if shot == "reconstruction_3d" and not actions and len(set(names)) >= 2 and used.get("photo_drop", 0) < 2 and "photo_drop" not in prev:
+        actions.append({"type": "photo_drop", "at": _cue_time(names[0].lower(), words, dur, lead) or 0.6, "x": 0.62, "y": 0.56,
+                        "intensity": "low", "why": "names"})
+    # 3) planos largos sin acción: un evento discreto a mitad (sombra en historias tensas, si no, nada forzado)
+    if shot == "reconstruction_3d" and dur >= 3.6 and not actions and mood in TENSE and used.get("shadow_pass", 0) < 2 and "shadow_pass" not in prev:
+        actions.append({"type": "shadow_pass", "at": round(dur * 0.45, 2), "dur": 2.0, "y": 0.62, "intensity": "low", "why": "cadence"})
+    for a in actions:
+        used[a["type"]] = used.get(a["type"], 0) + 1
+    # 4) cámara: revelación hacia la acción principal si está en el mundo; si no, patrón que no repite el anterior
+    world = next((a for a in actions if a["type"] in WORLD_ACTIONS and a["type"] not in ("light_on", "light_off", "shadow_pass")), None)
+    if world and prev_cam != "reveal":
+        pattern = "reveal"
+    else:
+        order = [p for p in CAM_PATTERNS if p != "reveal" and p != prev_cam]
+        pattern = order[idx % len(order)]
+    camera = _camera(pattern, dur, (world["x"], world["y"]) if world and pattern == "reveal" else None,
+                     world["at"] if world and pattern == "reveal" else None, hook)
+    # 5) sonido
+    sfx = []
+    for a in actions:
+        snd = ACTION_SOUND.get(a["type"])
+        if snd:
+            sfx.append({"sound": snd[0], "at": a["at"], "gain_db": snd[1]})
+    anim = {"version": 1, "camera": camera if shot == "reconstruction_3d" else [],
+            "actions": actions if shot == "reconstruction_3d" else [],
+            "ambient": _ambient(scene, place, mood, idx) if shot == "reconstruction_3d" else [],
+            "sfx": sfx if shot == "reconstruction_3d" else [], "bed": AMBIENT_BED.get(place) if shot == "reconstruction_3d" else None,
+            "pattern": pattern if shot == "reconstruction_3d" else "board", "place": place}
+    return anim
+
+
+def sanitize(anim: dict, dur: float) -> dict | None:
+    """Esquema tipado: solo acciones/ambientes del catálogo, tiempos dentro del plano y textos cortos."""
+    if not isinstance(anim, dict):
+        return None
+    out = {"version": 1, "camera": [], "actions": [], "ambient": [], "sfx": [], "bed": anim.get("bed"),
+           "pattern": anim.get("pattern"), "place": anim.get("place")}
+    for k in (anim.get("camera") or [])[:6]:
+        try:
+            out["camera"].append({"t": round(min(max(float(k["t"]), 0), dur), 2), "zoom": round(min(max(float(k["zoom"]), 1.02), 1.6), 3),
+                                  "x": round(float(k.get("x", 0)), 1), "y": round(float(k.get("y", 0)), 1),
+                                  **({"ease": k["ease"]} if k.get("ease") in ("in", "out", "inOut", "linear") else {})})
+        except (KeyError, TypeError, ValueError):
+            continue
+    for a in (anim.get("actions") or [])[:3]:
+        if not isinstance(a, dict) or a.get("type") not in ACTIONS:
+            continue
+        b = {"type": a["type"], "at": round(min(max(float(a.get("at", 0.5)), 0), max(dur - 0.3, 0)), 2)}
+        for f in ("dur", "x", "y", "x2", "y2"):
+            if a.get(f) is not None:
+                b[f] = round(float(a[f]), 3)
+        for f in ("kind", "intensity", "why"):
+            if a.get(f):
+                b[f] = str(a[f])[:24]
+        if a.get("text"):
+            b["text"] = str(a["text"])[:16]
+        out["actions"].append(b)
+    out["ambient"] = [x for x in (anim.get("ambient") or []) if x in AMBIENTS][:2]
+    out["sfx"] = [s for s in (anim.get("sfx") or []) if isinstance(s, dict) and s.get("sound")][:4]
+    return out
+
+
+def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list], mood: str, lead: float = 0.12) -> tuple[dict, dict]:
+    """Añade `animation` a cada escena. Devuelve (storyboard, informe)."""
+    used: dict[str, int] = {}
+    prev: list[str] = []
+    prev_cam = None
+    report = {"scenes": {}, "actions_total": 0, "repeated": {}}
+    for idx, sc in enumerate(sb.get("scenes", [])):
+        sid = sc["scene_id"]
+        dur = float(durations.get(sid) or sc.get("duration_s") or 4)
+        if isinstance(sc.get("animation"), dict) and sc["animation"].get("version"):   # el storyboard manda
+            sc["animation"] = sanitize(sc["animation"], dur)
+            continue
+        try:
+            anim = plan_scene(sc, words_by_scene.get(sid, []), dur, lead, mood, idx, used, prev, prev_cam)
+            sc["animation"] = sanitize(anim, dur)
+        except Exception as err:  # noqa: BLE001 — la escena vuelve al motor anterior
+            report["scenes"][sid] = {"error": str(err)[:160]}
+            continue
+        a = sc["animation"]
+        prev = [x["type"] for x in a["actions"]]
+        prev_cam = a.get("pattern")
+        report["scenes"][sid] = {"pattern": a.get("pattern"), "actions": [f"{x['type']}@{x['at']}s ({x.get('why')})" for x in a["actions"]],
+                                 "ambient": a["ambient"], "bed": a.get("bed")}
+        report["actions_total"] += len(a["actions"])
+    report["repeated"] = {k: v for k, v in used.items() if v > 2}
+    return sb, report
+
+
+def load_words(work_dir: Path) -> dict[str, list]:
+    p = Path(work_dir) / "words.json"
+    if not p.exists():
+        return {}
+    out: dict[str, list] = {}
+    for seg in json.loads(p.read_text(encoding="utf-8")):
+        lst = out.setdefault(seg["scene_id"], [])
+        off = (lst[-1][0] + 0.4) if lst else 0.0
+        lst.extend([[off + t, w] for t, w in seg["words"]])
+    return out

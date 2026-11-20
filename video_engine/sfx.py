@@ -185,16 +185,31 @@ def build_sfx_track(scenes_timeline: list[tuple[dict, float, float]], total_s: f
         else:
             i0 = int(max(0.0, start - len(w) / SR) * SR)            # el barrido termina justo en el corte
             track[i0:i0 + len(w)] += w[: len(track) - i0] * 0.35
+    right = track.copy()
+    from .sound_design import render_scene
     for scene, start, dur in scenes_timeline:
+        anim = scene.get("animation") or {}
+        if anim.get("sfx") or anim.get("bed"):
+            # escena viva: efectos ligados a sus acciones + fondo ambiental (sound_design.py)
+            l_, r_ = render_scene(anim, dur)
+            i = int(start * SR)
+            j = min(len(track), i + len(l_))
+            if i < len(track):
+                track[i:j] += l_[: j - i]
+                right[i:j] += r_[: j - i]
+            continue
         for off, sig in effects_for_scene(scene, dur):
             i = int((start + off) * SR)
             j = min(len(track), i + len(sig))
             if i < len(track):
                 track[i:j] += sig[: j - i]
+                right[i:j] += sig[: j - i]
     track = track[: int(total_s * SR)]
-    peak = np.max(np.abs(track)) or 1.0
-    track = track / max(peak, 1.0) * 0.9
-    pcm = (np.stack([track, track], axis=1) * 32767).astype(np.int16)
+    right = right[: int(total_s * SR)]
+    peak = max(np.max(np.abs(track)), np.max(np.abs(right))) or 1.0
+    if peak > 0.89:   # solo se reduce si se acerca a saturar: los niveles relativos del plan se respetan
+        track, right = track / peak * 0.89, right / peak * 0.89
+    pcm = (np.stack([track, right], axis=1) * 32767).astype(np.int16)
     dest.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(dest), "wb") as wf:
         wf.setnchannels(2)

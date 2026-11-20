@@ -39,7 +39,8 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
         shutil.copyfile(img, dest)
         return "Still2D", {"duration_s": job.duration_s, "image": f"gen/{dest.name}", "camera": st.get("camera", "dolly_in"),
                            "mood": job.extra.get("mood", "dread"), "hook": bool(scene.get("_hook")),
-                           "hook_text": scene.get("_hook_text"), "lower_third": scene.get("lower_third")}
+                           "hook_text": scene.get("_hook_text"), "lower_third": scene.get("lower_third"),
+                           "animation": scene.get("animation")}
     figures = []
     for f in st.get("figures", []):
         c = cast.get(f.get("cast_id"), {})
@@ -73,6 +74,7 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
         "spec": st.get("spec"),
         "mood": job.extra.get("mood", "dread"),
         "hook_text": scene.get("_hook_text"),
+        "animation": scene.get("animation"),
     }
     comp = "Scene2D" if job.extra.get("render_style") == "illustrated_2d" else "Scene3D"
     return comp, props

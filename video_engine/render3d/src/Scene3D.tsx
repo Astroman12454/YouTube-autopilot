@@ -52,7 +52,8 @@ export type SceneProps = {
     | "museum_gallery_night" | "security_desk_night" | "generated";
   spec?: import("./Composer").GenSpec | null;
   mood?: string;               // tónica del caso: etalonaje y atmósfera
-  hook_text?: string | null;   // titular de gancho (solo primer plano)   // escena compuesta por el director visual
+  hook_text?: string | null;   // titular de gancho (solo primer plano)
+  animation?: import("./Living").Animation | null;   // escena viva: cámara, acciones y ambiente   // escena compuesta por el director visual
   /** Objetos para el escenario "insert" (primer plano): folded_suit, telephone, desk_lamp */
   props?: string[];
   camera: "dolly_in" | "orbit" | "crane_down" | "static" | "close_up" | "pan_left" | "pan_right" | "wide";
