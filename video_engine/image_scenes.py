@@ -1,7 +1,7 @@
-"""Ilustraciones IA por escena (estilo fijo del canal) con control de gasto.
+"""Ilustraciones IA por escena (dirección artística adaptable) con control de gasto.
 
 Cada escena de reconstrucción recibe una ilustración vertical generada por un modelo de imagen de Gemini con una
-guía de estilo fija y la descripción concreta de la escena (época, lugar, objetos, qué pasa). La primera imagen se
+guía de calidad y la dirección artística del episodio, junto a la descripción concreta de la escena (época, lugar, objetos, qué pasa). La primera imagen se
 usa como referencia de estilo para las siguientes, para que todo el vídeo parezca del mismo ilustrador.
 El motor la anima después (movimiento de cámara, luz, grano, etalonaje).
 
@@ -25,14 +25,15 @@ COST_PER_IMAGE = 0.07
 MODELS = ["gemini-3.1-flash-image", "gemini-3.1-flash-image-preview", "gemini-2.5-flash-image"]
 
 STYLE = (
-    "Vertical 9:16 illustration for a true-crime documentary short. Consistent house style: graphic-novel / "
-    "noir comic illustration, confident ink linework, flat cel shading with deep black shadows, limited muted "
-    "cinematic palette with one warm light source, strong chiaroscuro, atmospheric haze and film grain, "
-    "historically accurate period details, composed like a film still with clear depth (foreground, midground, "
-    "background) and empty space in the upper third. "
-    "Rules: no text, no letters, no numbers, no logos, no watermarks, no gore, no blood, no weapons being used, "
-    "no dead bodies, no identifiable real faces: people are anonymous, seen from behind, in silhouette, in shadow "
-    "or with faces hidden by light, hats or distance. Not photorealistic."
+    "Premium cinematic 2D illustration for a historical mystery short, vertical 9:16. "
+    "Art direction follows the supplied episode and scene, not a mandatory monochrome house style. "
+    "Rich painterly backgrounds, strong staging, cinematic light and shadow, clear silhouettes in action, "
+    "hand-drawn or graphic-novel character design as appropriate. "
+    "People may have expressive, stylized faces, readable eyes and hands, natural poses and acting; "
+    "do not require faceless shadows, back views or stick-figure anatomy. "
+    "Historical figures are interpretive illustrated reconstructions, not photographic or archival likenesses. "
+    "Period-accurate dress, props and architecture. "
+    "No text, logos, watermarks, gore, fabricated evidence or photorealistic impersonation. "
 )
 
 
@@ -123,7 +124,7 @@ def compact_prompt(sb: dict, scene: dict) -> str:
     b = (scene.get("staging") or {}).get("brief") or {}
     cues = ", ".join(b.get("historical_cues", [])[:3])
     return (f"{STYLE}\n\nScene: {vp}" + (f" Period details: {cues}." if cues else "")
-            + " Anonymous people only, seen from behind or in shadow. " + NO_TEXT)[:CF_MAX_PROMPT]
+            + " Expressive, historically grounded stylized 2D people; no fake archival likenesses. " + NO_TEXT)[:CF_MAX_PROMPT]
 
 
 def _small_ref(png: bytes) -> bytes:
