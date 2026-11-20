@@ -73,6 +73,17 @@ export const RigFigure: React.FC<{ pose: Pose; x: number; y: number; s: number; 
 
 /* ------------------------------------------------------------------ clips */
 export const clips = {
+  stride: (ph: number): Pose => {
+    const s = Math.sin(ph * TAU), c = Math.cos(ph * TAU);
+    return {lean: 4+2*Math.abs(s),head:-2,
+      leg:[[26*s,-13-24*Math.max(0,c)],[-26*s,-13-24*Math.max(0,-c)]],
+      arm:[[-18*s,14],[18*s,14]]};
+  },
+  reach: (p: number): Pose => ({lean:8+7*p,head:4,
+    leg:[[6,-9],[-7,-8]],
+    arm:[[88+23*p,-15],[68+30*p,-12]]}),
+  hold: (t: number): Pose => ({lean:4+Math.sin(t*1.2)*2,head:0,
+    leg:[[4,-5],[-4,-5]],arm:[[55,35],[58,32]]}),
   crouch_walk: (ph: number): Pose => {
     const s = Math.sin(ph * TAU), c = Math.cos(ph * TAU);
     return { lean: 34 + 3 * Math.abs(s), head: -26,
@@ -105,6 +116,54 @@ const period = (a: Action, d: number) => a.period ?? d;
 
 /* ------------------------------------------------------------------ acciones */
 export const RIG_WORLD: Record<string, (a: Action, t: number) => React.ReactNode> = {
+  // Premium 2D: una figura articulada descuelga un cuadro; el objeto se mueve con la acción,
+  // no es un zoom aplicado a una imagen. Todo se dibuja como vectores SVG 2D.
+  painting_lift: (a, t) => {
+    const p = Easing.inOut(Easing.cubic)(clamp01((t - a.at) / (a.dur ?? 2.8)));
+    const x = (a.x ?? 0.58) * W, y = (a.y ?? 0.6) * H;
+    const holderX = x - 235, ground = y + 390;
+    const handY = y + 165 * p, handX = x - 55 * p;
+    const tilt = -14 * p;
+    return <g>
+      <g opacity={1 - p}>
+        <rect x={x - 106} y={y - 154} width={212} height={308} fill="#27241f" stroke="#9a8145" strokeWidth={14}/>
+        <rect x={x - 86} y={y - 135} width={172} height={270} fill="#46382f" stroke="#d1a55b" strokeWidth={5}/>
+      </g>
+      <RigFigure pose={p < 0.65 ? clips.reach(p) : clips.hold(t)} x={holderX} y={ground} s={0.8} rim="#dbb87c"/>
+      <g transform={`translate(${handX} ${handY}) rotate(${tilt} ${x} ${y})`}>
+        <rect x={x - 103} y={y - 151} width={206} height={302} fill="#b79455" stroke="#4e3427" strokeWidth={12}/>
+        <rect x={x - 78} y={y - 126} width={156} height={252} fill="#51605a" stroke="#d7c39a" strokeWidth={5}/>
+        <path d={`M ${x-58} ${y+80} Q ${x} ${y-2} ${x+58} ${y+80} L ${x+64} ${y+108} L ${x-64} ${y+108} Z`} fill="#322c2a"/>
+        <ellipse cx={x} cy={y-22} rx={36} ry={52} fill="#ad8971"/>
+        <path d={`M ${x-38} ${y-29} Q ${x-30} ${y-90} ${x+26} ${y-80} Q ${x+50} ${y-45} ${x+25} ${y-12}`} fill="#382f26"/>
+      </g>
+    </g>;
+  },
+  // Premium 2D: una figura introduce el cuadro en un baúl, con interpolación sincronizada.
+  painting_hide: (a, t) => {
+    const p = Easing.inOut(Easing.cubic)(clamp01((t - a.at) / (a.dur ?? 2.7)));
+    const x = (a.x ?? 0.56) * W, y = (a.y ?? 0.79) * H;
+    const itemX = x - 135 + 145 * p, itemY = y - 245 + 176 * p;
+    return <g>
+      <ellipse cx={x} cy={y+14} rx={245} ry={29} fill="rgba(0,0,0,.3)"/>
+      <RigFigure pose={p < 0.7 ? clips.reach(p) : clips.idle(t)} x={x-240} y={y} s={0.68} rim="#e4bc85"/>
+      <g transform={`translate(${itemX} ${itemY}) rotate(${-12+58*p})`} opacity={p > 0.92 ? Math.max(0, (1-p)*12) : 1}>
+        <rect x={-54} y={-82} width={108} height={164} fill="#ab8b57" stroke="#3a2820" strokeWidth={10}/>
+        <rect x={-39} y={-66} width={78} height={132} fill="#50665d" stroke="#e9cd9a" strokeWidth={4}/>
+      </g>
+      <path d={`M ${x-125} ${y-88} Q ${x} ${y-245} ${x+125} ${y-88}`} fill="none" stroke="#6a422c" strokeWidth={24}/>
+      <rect x={x-146} y={y-113} width={292} height={121} rx={8} fill="#67412a" stroke="#251a18" strokeWidth={11}/>
+      <path d={`M ${x-140} ${y-96} L ${x+140} ${y-96}`} stroke="#c39a55" strokeWidth={8}/>
+    </g>;
+  },
+  // Paso normal, no carrera agachada: personaje 2D con ciclo de marcha articulado.
+  figure_walk: (a, t) => {
+    const p = clamp01((t - a.at) / (a.dur ?? 4));
+    const x = ((a.x ?? 0.17) + ((a.x2 ?? 0.82) - (a.x ?? 0.17))*Easing.inOut(Easing.sin)(p))*W;
+    const y = (a.y ?? 0.79)*H;
+    const ph = Math.max(0, t-a.at)/(a.period ?? 0.7);
+    return <RigFigure pose={clips.stride(ph)} x={x} y={y} s={a.scale ?? 0.8} face={(a.x2 ?? 0.82)>=(a.x ?? 0.17)?1:-1} rim="#d1b68f"/>;
+  },
   // varias siluetas cruzan agachadas (tejado, patio, calle): pisadas sincronizadas con el sonido
   figures_cross: (a, t) => {
     const n = Math.max(1, Math.min(4, a.count ?? 3));
