@@ -90,9 +90,16 @@ def lint_storyboard(sb: dict) -> list[dict]:
     style = sb.get("style") or {}
     shots = [s.get("shot_type", "reconstruction_3d") for s in scenes]
 
-    # identidad visual: un solo sistema de ilustración (Al Capone salió en realismo monocromo IA)
-    if style.get("render_style") == "ai_illustrated" and not style.get("allow_ai_images"):
-        out.append(_f("V01", "blocking", "render_style ai_illustrated rompe el estilo plano ORYNAX; usa illustrated_2d"))
+    # V01: la calidad narrativa manda sobre una estética única de canal.
+    # No bloquear ilustraciones IA ni subestilos 2D: el QA debe juzgar el resultado visual.
+    # Un render 3D explícito se señala para revisión, sin confundir estética con validez técnica.
+    supported_2d = {"illustrated_2d", "ai_illustrated", "painted_2d", "noir_2d",
+                    "graphic_novel_2d", "stylized_retro_2d", "pixelart_2d"}
+    render_style = str(style.get("render_style") or "illustrated_2d").lower().strip()
+    if render_style == "stylized_3d":
+        out.append(_f("V01", "warning", "estilo 3D: revisar dirección visual; ORYNAX prioriza animación 2D"))
+    elif render_style not in supported_2d:
+        out.append(_f("V01", "blocking", f"render_style no implementado: {render_style}"))
 
     # gancho: titular específico + primera frase corta y concreta
     hook = (style.get("hook_text") or "").replace("*", "").strip()
