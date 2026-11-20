@@ -27,7 +27,7 @@ MOON_X = 860 / W
 
 ATMOS = ["water_surface", "fog_bank", "city_lights", "volumetric_beam", "swing_light", "dust_motes", "near_mist",
          "rain_depth", "window_shafts"]
-RIG_ACTIONS = ["figures_cross", "raft_launch", "grate_stuck"]
+RIG_ACTIONS = ["figures_cross", "raft_launch", "grate_stuck", "painting_lift", "painting_hide", "figure_walk"]
 NEGATION = re.compile(r"\b(not ready|wasn'?t ready|was not|stayed behind|left behind|failed|couldn'?t|could not|unable|never opened)\b")
 MOVE_VERBS = re.compile(r"\b(climb|climbed|crossed|crept|crawled|ran|fled|escaped|walked|sneaked|snuck|moved)\b")
 NUM = {"two": 2, "three": 3, "four": 4, "both": 2}
@@ -158,6 +158,39 @@ def enhance(scene: dict, anim: dict, dur: float, mood: str, idx: int) -> dict:
                 for tt in _cycle_times(act["at"], period, dur, phase=i * 0.12):
                     sfx.append({"sound": "paddle_splash", "at": tt, "gain_db": -11 - 2 * i, "pan": round(0.35 + 0.15 * i, 2), "av3": True})
         out_actions.append(act)
+
+    # ---------- acciones 2D con interacción objeto-personaje
+    # El plano de reconstrucción contiene elementos SVG animados, no una tarjeta documental
+    # ni un simple movimiento de cámara. Reglas reutilizables por semántica, no por episodio.
+    visual = (scene.get("visual_prompt") or "").lower()
+    action_text = (scene.get("character_action") or "").lower()
+    semantic = " ".join((text, visual, action_text))
+    new_action = None
+    if re.search(r"\\b(painting|portrait|canvas)\\b", semantic) and re.search(
+            r"\\b(remov(?:e|ed|ing)|lift(?:s|ed|ing)?|unhang|tak(?:e|en|ing) down)\\b", semantic):
+        new_action = {"type": "painting_lift", "at": round(min(0.45, dur * 0.14), 2),
+                      "dur": round(max(1.3, min(dur - 0.7, 3.0)), 2),
+                      "x": 0.58, "y": 0.57, "layer": "fg", "why": "painted object removal"}
+    elif re.search(r"\\b(painting|portrait|canvas)\\b", semantic) and re.search(
+            r"\\b(hid(?:e|den|ing)?|conceal(?:ed|ing)?|kept|stored)\\b", semantic):
+        new_action = {"type": "painting_hide", "at": round(min(0.4, dur * 0.14), 2),
+                      "dur": round(max(1.3, min(dur - 0.7, 2.8)), 2),
+                      "x": 0.56, "y": 0.79, "layer": "fg", "why": "conceal painted object"}
+    elif re.search(r"\\b(walk(?:s|ed|ing)?|enter(?:s|ed|ing)?|exited|walked out)\\b", semantic) and re.search(
+            r"\\b(worker|person|thief|suspect|figure|man|woman)\\b", semantic):
+        new_action = {"type": "figure_walk", "at": 0.15,
+                      "dur": round(max(1.2, dur - 0.4), 2),
+                      "x": 0.13, "x2": 0.82, "y": 0.79,
+                      "period": 0.7, "scale": 0.78, "layer": "fg", "why": "character locomotion"}
+    if new_action is not None:
+        # El objeto y su intérprete constituyen una sola acción coherente. Evitar superponer
+        # una sombra genérica, una ficha documental o un objeto cayendo a su misma posición.
+        out_actions = [x for x in out_actions if x["type"] not in
+                       ("shadow_pass", "object_drop", "photo_drop", "evidence_highlight")]
+        out_actions.insert(0, new_action)
+        a["sfx"] = [x for x in a["sfx"] if x.get("sound") not in
+                    ("metal_clatter", "reveal_hit", "photo_flick")]
+        a["narrative_action_2d"] = new_action["type"]
 
     # ---------- personajes del escenario que se desplazan → siluetas articuladas cruzando
     figs = st.get("figures") or []
