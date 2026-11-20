@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026-11-20-mona-lisa-theft-1911-01-en",
+  "status": "invalid",
+  "ready_for_publish": false,
+  "warnings": [],
+  "scenes": [],
+  "qa": {},
+  "disclosure": {
+    "synthetic_media": true
+  },
+  "errors": [
+    "case.judicial_status inválido"
+  ]
+}
