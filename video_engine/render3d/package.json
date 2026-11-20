@@ -4,7 +4,7 @@
   "description": "Render 3D procedural (Three.js + Remotion) para video_engine. Licencia Remotion: Free License (individuo).",
   "scripts": {
     "render": "remotion render src/index.ts",
-    "setup:premium2d": "npm install --no-save --package-lock=false --ignore-scripts flubber@0.7.1 lottie-web@5.13.0 pixi.js@8.23.0 @theatre/core@0.7.2",
+    "setup:premium2d": "npm install --no-save --package-lock=false --ignore-scripts flubber@0.4.2 lottie-web@5.13.0 pixi.js@8.23.0 @theatre/core@0.7.2",
     "theatre:camera": "node tools/export-theatre-camera.cjs"
   },
   "dependencies": {
