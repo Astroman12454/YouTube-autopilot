@@ -7,3 +7,5 @@ Source owner request: explicitly instructed publication in this conversation on 
 Important: source is an experimental render; human editorial review is incomplete.
 Owner has explicitly requested a one-time release despite those caveats.
 Do not replay after any Buffer claim. Automatic duplicates forbidden.
+
+Retry after YAML syntax correction (previous attempted runs had zero jobs, no side effects). Single requested release only.
