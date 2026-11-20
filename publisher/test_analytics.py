@@ -64,4 +64,14 @@ class AnalyticsTests(unittest.TestCase):
   x=collect([{"episode_id":EP,"platform":"youtube","post_id":"id1"}],
             lambda pid:{"id":pid,"channelService":"instagram","metrics":[]})
   self.assertEqual(len(x["errors"]),1)
+
+
+
+class WatchRatioTests(unittest.TestCase):
+    def test_watch_ratio(self):
+        from analytics_engine import watch_ratio
+        self.assertEqual(watch_ratio({"averageTimeWatched":5.9},42.8),0.138)
+        self.assertIsNone(watch_ratio({"averageTimeWatched":None},42.8))
+        self.assertIsNone(watch_ratio({"averageTimeWatched":5.9},None))
+
 if __name__=="__main__":unittest.main()

@@ -1,0 +1,974 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-19-duquesne-spy-ring-1941-01-en",
+  "language": "en-US",
+  "target_duration_s": 42,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "duquesne-spy-ring-1941",
+    "title": "The FBI's Fake Office That Caught 33 Spies",
+    "jurisdiction": "New York, United States",
+    "event_date": "1941-06-28",
+    "judicial_status": "convicted_final",
+    "judicial_status_source_ids": [
+      "fbi",
+      "fbi_archive"
+    ],
+    "judicial_status_checked_at": "2026-11-20"
+  },
+  "persons": [
+    {
+      "person_id": "p_ring",
+      "role": "convicted",
+      "named_in_video": false,
+      "is_minor": false,
+      "conviction_source_ids": [
+        "fbi",
+        "fbi_archive"
+      ]
+    },
+    {
+      "person_id": "p_sebold",
+      "role": "witness",
+      "named_in_video": true,
+      "is_minor": false
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "fbi",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation",
+      "url": "https://www.fbi.gov/history/famous-cases/duquesne-spy-ring",
+      "accessed_at": "2026-11-20",
+      "independence_group": "fbi",
+      "title": "Duquesne Spy Ring"
+    },
+    {
+      "source_id": "fbi_archive",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation (archived page)",
+      "url": "https://webarchive.library.unt.edu/web/20120925022910/http://www.fbi.gov/about-us/history/famous-cases/the-duquesne-spy-ring",
+      "accessed_at": "2026-11-20",
+      "independence_group": "fbi",
+      "title": "The Duquesne Spy Ring (archived)"
+    },
+    {
+      "source_id": "wiki",
+      "type": "encyclopedia",
+      "primary": false,
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Duquesne_Spy_Ring",
+      "accessed_at": "2026-11-20",
+      "independence_group": "wikipedia"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c1",
+      "text": "Before the U.S. entered World War II, the FBI rolled up a ring of 33 Nazi spies operating on U.S. soil.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi"
+      ],
+      "evidence_quote": "Before America ever fired a shot in World War II, we had rolled up a massive ring of Nazi spies operating on U.S. soil—33 in all"
+    },
+    {
+      "claim_id": "c2",
+      "text": "Double agent William Sebold posed as diesel engineer consultant 'Harry Sawyer' in New York under FBI guidance.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi"
+      ],
+      "evidence_quote": "Sebold established residence in New York City as “Harry Sawyer,” using a cover as a diesel engineer consultant"
+    },
+    {
+      "claim_id": "c3",
+      "text": "The FBI helped set up an office for him in Manhattan where he could receive visiting spies.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi"
+      ],
+      "evidence_quote": "the FBI helped set up an office for “Harry” in Manhattan where he could receive visiting spies"
+    },
+    {
+      "claim_id": "c4",
+      "text": "Conversations in the office were captured by FBI surveillance through a two-way mirror.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi"
+      ],
+      "evidence_quote": "The conversation was captured on surveillance tape through a two-way mirror."
+    },
+    {
+      "claim_id": "c5",
+      "text": "The FBI ran a shortwave radio station in New York for the ring.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "wiki",
+        "fbi"
+      ],
+      "evidence_quote": "For nearly two years, the FBI ran a shortwave radio station in New York for the ring."
+    },
+    {
+      "claim_id": "c6",
+      "text": "By December 13, 1941, six days after Pearl Harbor, every member had pleaded guilty or been convicted.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_archive"
+      ],
+      "evidence_quote": "By December 13, 1941—just six days after Pearl Harbor—every member of the group had either pled guilty or been convicted at trial"
+    },
+    {
+      "claim_id": "c7",
+      "text": "On January 2, 1942, the 33 members were sentenced to a total of over 300 years in prison.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi",
+        "wiki"
+      ],
+      "evidence_quote": "On January 2, 1942, the 33 members of the Nazi spy ring headed by Duquesne were sentenced to serve a total of over"
+    },
+    {
+      "claim_id": "c8",
+      "text": "It remains the largest espionage case in U.S. history that ended in convictions.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "wiki"
+      ],
+      "evidence_quote": "The Duquesne Spy Ring is the largest espionage case in the United States history that ended in convictions."
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "spy_1",
+      "person_id": "p_ring",
+      "representation": "silhouette",
+      "visual_description": "Anonymous 1940s silhouette, hat"
+    },
+    {
+      "cast_id": "spy_2",
+      "person_id": "p_ring",
+      "representation": "silhouette",
+      "visual_description": "Anonymous 1940s silhouette"
+    },
+    {
+      "cast_id": "sebold",
+      "person_id": "p_sebold",
+      "representation": "generic_figure",
+      "visual_description": "Generic 1940s office worker, suit",
+      "traits": {
+        "build": "average",
+        "hat": "fedora"
+      }
+    },
+    {
+      "cast_id": "agent",
+      "representation": "generic_figure",
+      "visual_description": "Generic 1940s FBI agent",
+      "traits": {
+        "build": "average",
+        "hat": "fedora"
+      }
+    }
+  ],
+  "style": {
+    "music": "conspiracy",
+    "violence_level": "implied",
+    "render_style": "illustrated_2d",
+    "hook_text": "33 Nazi spies walked into an *FBI trap*",
+    "look": "ORYNAX 2D illustrated investigative documentary, flat ink, hand-inked paper grain",
+    "global_negative": "photorealism, gore, weapons in use, recognizable faces, logos, watermarks, fake official seals"
+  },
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.5,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": true,
+    "reconstruction_note": "Illustrated dramatization of documented events, not documentary footage; people are anonymous figures."
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "chatgpt+claude",
+    "created_at": "2026-11-19",
+    "revised_by": "claude",
+    "revised_at": "2026-11-20",
+    "revision": "v2 retention + visual QA fixes (Issue #1, audit 2026-11-19)"
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. 1941 Manhattan office, a large wall mirror, two hatted silhouettes at a desk; the mirror hides watchers.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c1",
+          "c4"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "spy_1",
+            "start": [
+              0.4,
+              0.2
+            ],
+            "pose": "sit"
+          },
+          {
+            "cast_id": "sebold",
+            "start": [
+              -0.4,
+              0.1
+            ],
+            "pose": "stand"
+          }
+        ],
+        "props": [],
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "paneled",
+            "color": "#6b5a45"
+          },
+          "floor": {
+            "style": "wood",
+            "color": "#4a3526"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "lamp",
+            "x": 0.65,
+            "color": "#ffd9a0",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "two_way_mirror",
+              "layer": "wall",
+              "x": 0.25,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.3
+            },
+            {
+              "type": "clock",
+              "layer": "wall",
+              "x": 0.82,
+              "scale": 0.8,
+              "flip": false,
+              "y": 0.15
+            },
+            {
+              "type": "desk",
+              "layer": "mid",
+              "x": 0.62,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#5a4030"
+            },
+            {
+              "type": "phone",
+              "layer": "mid",
+              "x": 0.7,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "papers",
+              "layer": "mid",
+              "x": 0.55,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "chair",
+              "layer": "mid",
+              "x": 0.38,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#4a3a2a"
+            },
+            {
+              "type": "coat_rack",
+              "layer": "back",
+              "x": 0.1,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#4a3a2a"
+            }
+          ],
+          "tint": "#2e3a30"
+        },
+        "spec_locked": true,
+        "required_props": [
+          "two_way_mirror"
+        ]
+      },
+      "order": 1
+    },
+    {
+      "scene_id": "s02",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_right"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. 1940s New York street at night, generic man in a fedora walking past office buildings.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c2"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "pan_right",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "sebold",
+            "start": [
+              -1.0,
+              0.2
+            ],
+            "path": [
+              [
+                -1.0,
+                0.2
+              ],
+              [
+                0.2,
+                0.2
+              ]
+            ]
+          }
+        ],
+        "props": [],
+        "spec": {
+          "kind": "exterior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "backdrop": "city",
+          "floor": {
+            "style": "street",
+            "color": "#2a2b2e"
+          },
+          "light": {
+            "type": "streetlamp",
+            "x": 0.7,
+            "color": "#ffd9a0",
+            "shadow": "hard",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "streetlamp",
+              "layer": "back",
+              "x": 0.2,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "phone_booth",
+              "layer": "back",
+              "x": 0.82,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#7a2a24"
+            },
+            {
+              "type": "car_sedan",
+              "layer": "mid",
+              "x": 0.75,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#2a2a2a"
+            },
+            {
+              "type": "hydrant",
+              "layer": "mid",
+              "x": 0.15,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#9a2a24"
+            }
+          ]
+        },
+        "spec_locked": true
+      },
+      "order": 2
+    },
+    {
+      "scene_id": "s03",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Illustrative information panel with complete, source-backed text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Illustrative cover-identity card.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c2",
+          "c3"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "COVER IDENTITY",
+        "lines": [
+          "Name used: Harry Sawyer",
+          "Cover: diesel engineer",
+          "Office: Manhattan"
+        ]
+      },
+      "order": 3
+    },
+    {
+      "scene_id": "s04",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "static"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Behind the mirror: a dark observation room, an agent with a film camera on a tripod and headphones on the desk.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c4"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "static",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "agent",
+            "start": [
+              1.1,
+              0.0
+            ],
+            "pose": "stand"
+          }
+        ],
+        "props": [],
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "plain",
+            "color": "#2c2f33"
+          },
+          "floor": {
+            "style": "concrete",
+            "color": "#2a2a2a"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "spot",
+            "x": 0.5,
+            "color": "#cfe2ff",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "two_way_mirror",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.4,
+              "flip": false,
+              "y": 0.3
+            },
+            {
+              "type": "camera_tripod",
+              "layer": "mid",
+              "x": 0.35,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#3a3a3a"
+            },
+            {
+              "type": "table",
+              "layer": "mid",
+              "x": 0.75,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#4a3a2a"
+            },
+            {
+              "type": "headphones",
+              "layer": "mid",
+              "x": 0.78,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "radio",
+              "layer": "mid",
+              "x": 0.7,
+              "scale": 1.0,
+              "flip": false
+            }
+          ],
+          "tint": "#1e2a33"
+        },
+        "spec_locked": true,
+        "required_props": [
+          "two_way_mirror",
+          "camera_tripod"
+        ]
+      },
+      "order": 4
+    },
+    {
+      "scene_id": "s05",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Night radio room with a 1940s shortwave set, headphones and a pinned map.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c5"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "agent",
+            "start": [
+              -0.5,
+              0.15
+            ],
+            "pose": "sit"
+          }
+        ],
+        "props": [],
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "plain",
+            "color": "#3a3f3a"
+          },
+          "floor": {
+            "style": "wood",
+            "color": "#3a2a1e"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "lamp",
+            "x": 0.65,
+            "color": "#b8e0c8",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "table",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 1.2,
+              "flip": false,
+              "color": "#4a3a2a"
+            },
+            {
+              "type": "radio",
+              "layer": "mid",
+              "x": 0.45,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "headphones",
+              "layer": "mid",
+              "x": 0.58,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "map_pinned",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.1,
+              "flip": false,
+              "y": 0.25
+            },
+            {
+              "type": "clock",
+              "layer": "wall",
+              "x": 0.85,
+              "scale": 0.7,
+              "flip": false,
+              "y": 0.15
+            },
+            {
+              "type": "cabinet",
+              "layer": "back",
+              "x": 0.12,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#5a5e5a"
+            }
+          ],
+          "tint": "#1e3430"
+        },
+        "spec_locked": true,
+        "required_props": [
+          "radio",
+          "headphones"
+        ]
+      },
+      "order": 5
+    },
+    {
+      "scene_id": "s06",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "wide"
+      },
+      "environment": {
+        "location": "street_night",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. June 1941 street at night, agents and a dark sedan outside an office building, arrest implied, no weapons.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c1"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "street_night",
+        "camera": "wide",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "agent",
+            "start": [
+              -0.6,
+              0.2
+            ],
+            "pose": "point"
+          },
+          {
+            "cast_id": "spy_2",
+            "start": [
+              0.6,
+              0.1
+            ]
+          }
+        ],
+        "props": []
+      },
+      "order": 6
+    },
+    {
+      "scene_id": "s07",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "timeline",
+      "character_action": "Illustrative information panel with complete, source-backed text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Timeline of the case outcome.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c6",
+          "c7"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "HOW IT ENDED",
+        "events": [
+          {
+            "date": "June 1941",
+            "text": "Agents arrest the ring"
+          },
+          {
+            "date": "Dec 7, 1941",
+            "text": "Pearl Harbor"
+          },
+          {
+            "date": "Dec 13, 1941",
+            "text": "All 33 convicted or pleaded guilty"
+          },
+          {
+            "date": "Jan 2, 1942",
+            "text": "Over 300 years of sentences"
+          }
+        ]
+      },
+      "order": 7
+    },
+    {
+      "scene_id": "s08",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_left"
+      },
+      "environment": {
+        "location": "courtroom",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. 1941 federal courtroom, judge bench and wooden pews, two silhouettes at the defense table.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c7"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "courtroom",
+        "camera": "pan_left",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "spy_1",
+            "start": [
+              -0.4,
+              0.2
+            ]
+          },
+          {
+            "cast_id": "spy_2",
+            "start": [
+              0.3,
+              0.2
+            ]
+          }
+        ],
+        "props": []
+      },
+      "order": 8
+    },
+    {
+      "scene_id": "s09",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "title_card",
+      "character_action": "Illustrative information panel with complete, source-backed text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Closing case folder card.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c8"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": "CASE CLOSED",
+      "board": {
+        "text": "The largest U.S. spy case to end in convictions"
+      },
+      "order": 9
+    }
+  ],
+  "narration": {
+    "full_text": "Before Pearl Harbor, a fake office helped the FBI catch thirty-three Nazi spies. The bait was William Sebold, a double agent working for the FBI. As 'Harry Sawyer,' a diesel engineer, he welcomed spies to his Manhattan office. Behind a two-way mirror, agents were recording every meeting. The FBI even ran the ring's shortwave radio station. In June 1941, agents moved in. Six days after Pearl Harbor, every member had pleaded guilty or been convicted. Together, they were sentenced to more than three hundred years in prison. It is still the largest U.S. espionage case to end in convictions.",
+    "voice": {
+      "style_prompt": "American English true-crime documentary narrator. Confident and brisk, about 2.8 words per second; no long pauses; slightly faster first sentence; brief pause only after key numbers. Respectful to victims. Do not read scene titles.",
+      "voice_name": "Charon"
+    },
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "Before Pearl Harbor, a fake office helped the FBI catch thirty-three Nazi spies.",
+        "claim_ids": [
+          "c1",
+          "c4"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "The bait was William Sebold, a double agent working for the FBI.",
+        "claim_ids": [
+          "c2"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "As 'Harry Sawyer,' a diesel engineer, he welcomed spies to his Manhattan office.",
+        "claim_ids": [
+          "c2",
+          "c3"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "Behind a two-way mirror, agents were recording every meeting.",
+        "claim_ids": [
+          "c4"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "The FBI even ran the ring's shortwave radio station.",
+        "claim_ids": [
+          "c5"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "In June 1941, agents moved in.",
+        "claim_ids": [
+          "c1"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "Six days after Pearl Harbor, every member had pleaded guilty or been convicted.",
+        "claim_ids": [
+          "c6"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "Together, they were sentenced to more than three hundred years in prison.",
+        "claim_ids": [
+          "c7"
+        ]
+      },
+      {
+        "scene_id": "s09",
+        "text": "It is still the largest U.S. espionage case to end in convictions.",
+        "claim_ids": [
+          "c8"
+        ]
+      }
+    ]
+  },
+  "timing": "audio_led"
+}

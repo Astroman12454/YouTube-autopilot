@@ -1,0 +1,1046 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-18-gardner-museum-1990-01-en",
+  "language": "en-US",
+  "target_duration_s": 42,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "gardner-museum-1990",
+    "title": "13 Masterpieces, 81 Minutes, Never Found",
+    "jurisdiction": "Boston, Massachusetts, United States",
+    "event_date": "1990-03-18",
+    "judicial_status": "unsolved",
+    "judicial_status_source_ids": [
+      "fbi"
+    ],
+    "judicial_status_checked_at": "2026-11-20"
+  },
+  "persons": [
+    {
+      "person_id": "p_thieves",
+      "role": "suspect",
+      "named_in_video": false,
+      "is_minor": false
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "fbi",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/isabella-stewart-gardner-museum-heist",
+      "accessed_at": "2026-11-20",
+      "independence_group": "fbi",
+      "title": "Isabella Stewart Gardner Museum Heist"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "In 1990, 13 artworks were seized from a Boston museum, the largest property crime in U.S. history.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi"
+      ],
+      "evidence_quote": "In 1990, 13 artworks were seized from a Boston museum, the largest property crime in U.S. history"
+    },
+    {
+      "claim_id": "c02",
+      "text": "On March 18, 1990, two men dressed as police officers rang the museum's night bell.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi"
+      ],
+      "evidence_quote": "On March 18, 1990, two men dressed as police officers rang the night bell"
+    },
+    {
+      "claim_id": "c03",
+      "text": "Once inside, they overpowered and tied up the security guards in the basement.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi"
+      ],
+      "evidence_quote": "Once inside, they overpowered and tied up the security guards in the basement."
+    },
+    {
+      "claim_id": "c04",
+      "text": "They spent the next 81 minutes seizing 13 works of art valued at over $500 million.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi"
+      ],
+      "evidence_quote": "they spent the next 81 minutes seizing 13 works of art valued at over $500 million at the time of the heist"
+    },
+    {
+      "claim_id": "c05",
+      "text": "The museum decided to display the empty frames in 1994.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi"
+      ],
+      "evidence_quote": "The museum decided to display the empty frames in 1994, four years after the heist."
+    },
+    {
+      "claim_id": "c06",
+      "text": "The FBI Boston Field Office continues to investigate the case.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi"
+      ],
+      "evidence_quote": "The FBI’s Boston Field Office continues to investigate the case"
+    },
+    {
+      "claim_id": "c07",
+      "text": "The museum offers a reward of up to $10 million for the return of the art in good condition.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi"
+      ],
+      "evidence_quote": "continues to offer a reward of up to $10 million for return of the art in good condition"
+    },
+    {
+      "claim_id": "c08",
+      "text": "The stolen artworks have not been returned.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi"
+      ],
+      "evidence_quote": "a reminder that what was once there will someday return"
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "thief_1",
+      "person_id": "p_thieves",
+      "representation": "silhouette",
+      "visual_description": "Anonymous silhouette in a uniform-style cap"
+    },
+    {
+      "cast_id": "thief_2",
+      "person_id": "p_thieves",
+      "representation": "silhouette",
+      "visual_description": "Anonymous silhouette in a uniform-style cap"
+    },
+    {
+      "cast_id": "guard",
+      "representation": "generic_figure",
+      "visual_description": "Generic 1990 night guard",
+      "traits": {
+        "build": "average"
+      }
+    },
+    {
+      "cast_id": "agent",
+      "representation": "generic_figure",
+      "visual_description": "Generic FBI investigator",
+      "traits": {
+        "build": "average"
+      }
+    }
+  ],
+  "style": {
+    "music": "mystery",
+    "violence_level": "implied",
+    "render_style": "illustrated_2d",
+    "hook_text": "13 masterpieces. 81 minutes. *Never found.*",
+    "look": "ORYNAX 2D illustrated investigative documentary, flat ink, hand-inked paper grain",
+    "global_negative": "photorealism, gore, weapons in use, recognizable faces, logos, watermarks, fake official seals"
+  },
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.5,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": true,
+    "reconstruction_note": "Illustrated dramatization of documented events, not documentary footage; people are anonymous figures."
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "chatgpt+claude",
+    "created_at": "2026-11-19",
+    "revised_by": "claude",
+    "revised_at": "2026-11-20",
+    "revision": "v2 retention + visual QA fixes (Issue #1, audit 2026-11-19)"
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Boston museum gallery at night, three ornate empty gold frames on a dark paneled wall, single spotlight.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c04",
+          "c08"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [],
+        "props": [],
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "paneled",
+            "color": "#5a4a3c"
+          },
+          "floor": {
+            "style": "wood",
+            "color": "#4a3526"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "spot",
+            "x": 0.5,
+            "color": "#ffe1b0",
+            "shadow": "soft",
+            "haze": true
+          },
+          "items": [
+            {
+              "type": "empty_frame",
+              "layer": "wall",
+              "x": 0.2,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.35
+            },
+            {
+              "type": "empty_frame",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.15,
+              "flip": false,
+              "y": 0.3
+            },
+            {
+              "type": "empty_frame",
+              "layer": "wall",
+              "x": 0.8,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.35
+            },
+            {
+              "type": "bench",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#6e5236"
+            },
+            {
+              "type": "rug",
+              "layer": "back",
+              "x": 0.5,
+              "scale": 1.2,
+              "flip": false,
+              "color": "#6a2a24"
+            }
+          ],
+          "tint": "#2c3440"
+        },
+        "spec_locked": true,
+        "required_props": [
+          "empty_frame"
+        ]
+      },
+      "order": 1
+    },
+    {
+      "scene_id": "s02",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "wide"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. 1990 museum side door at night, two anonymous silhouettes in uniform-style caps under a streetlamp.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c02"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "wide",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "thief_1",
+            "start": [
+              -0.85,
+              0.1
+            ]
+          },
+          {
+            "cast_id": "thief_2",
+            "start": [
+              0.85,
+              0.15
+            ]
+          }
+        ],
+        "props": [],
+        "spec": {
+          "kind": "exterior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "backdrop": "city",
+          "floor": {
+            "style": "street",
+            "color": "#2a2b2e"
+          },
+          "light": {
+            "type": "moon",
+            "x": 0.7,
+            "color": "#a9c8d8",
+            "shadow": "hard",
+            "haze": true
+          },
+          "items": [
+            {
+              "type": "door",
+              "layer": "back",
+              "x": 0.5,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#3a2a20"
+            },
+            {
+              "type": "streetlamp",
+              "layer": "back",
+              "x": 0.15,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "car_sedan",
+              "layer": "mid",
+              "x": 0.82,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#2f3a4a"
+            },
+            {
+              "type": "mailbox",
+              "layer": "mid",
+              "x": 0.12,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#3a4a6a"
+            }
+          ]
+        },
+        "spec_locked": true,
+        "required_props": [
+          "door"
+        ]
+      },
+      "order": 2
+    },
+    {
+      "scene_id": "s03",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_right"
+      },
+      "environment": {
+        "location": "security_desk_night",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Museum basement security room, empty guard chair, monitors and a desk lamp, non-violent.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c03"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "security_desk_night",
+        "camera": "pan_right",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "guard",
+            "start": [
+              0.6,
+              0.1
+            ],
+            "pose": "sit"
+          }
+        ],
+        "props": []
+      },
+      "order": 3
+    },
+    {
+      "scene_id": "s04",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "wide"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Dark gallery, two silhouettes moving between frames, wall clock showing the passing minutes.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c04"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "wide",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "thief_1",
+            "start": [
+              -0.9,
+              0.2
+            ],
+            "path": [
+              [
+                -0.9,
+                0.2
+              ],
+              [
+                -0.2,
+                0.2
+              ]
+            ]
+          },
+          {
+            "cast_id": "thief_2",
+            "start": [
+              0.9,
+              0.1
+            ],
+            "path": [
+              [
+                0.9,
+                0.1
+              ],
+              [
+                0.3,
+                0.1
+              ]
+            ]
+          }
+        ],
+        "props": [],
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "paneled",
+            "color": "#5a4a3c"
+          },
+          "floor": {
+            "style": "wood",
+            "color": "#4a3526"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "spot",
+            "x": 0.5,
+            "color": "#ffe1b0",
+            "shadow": "soft",
+            "haze": true
+          },
+          "items": [
+            {
+              "type": "empty_frame",
+              "layer": "wall",
+              "x": 0.2,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.35
+            },
+            {
+              "type": "empty_frame",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.15,
+              "flip": false,
+              "y": 0.3
+            },
+            {
+              "type": "empty_frame",
+              "layer": "wall",
+              "x": 0.8,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.35
+            },
+            {
+              "type": "bench",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#6e5236"
+            },
+            {
+              "type": "rug",
+              "layer": "back",
+              "x": 0.5,
+              "scale": 1.2,
+              "flip": false,
+              "color": "#6a2a24"
+            },
+            {
+              "type": "clock",
+              "layer": "wall",
+              "x": 0.88,
+              "scale": 0.8,
+              "flip": false,
+              "y": 0.12
+            }
+          ],
+          "tint": "#2c3440"
+        },
+        "spec_locked": true,
+        "required_props": [
+          "clock",
+          "empty_frame"
+        ]
+      },
+      "order": 4
+    },
+    {
+      "scene_id": "s05",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Illustrative information panel with complete, source-backed text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Corkboard with notes about the theft totals.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c01",
+          "c04"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "THE THEFT",
+        "items": [
+          {
+            "type": "note",
+            "text": "13 artworks"
+          },
+          {
+            "type": "document",
+            "text": "81 minutes inside"
+          },
+          {
+            "type": "photo_placeholder",
+            "text": "Empty gold frame"
+          },
+          {
+            "type": "stamp",
+            "text": "$500 MILLION"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "order": 5
+    },
+    {
+      "scene_id": "s06",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Close view of a single empty frame on the gallery wall, visitors' bench in front.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c05"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [],
+        "props": [],
+        "spec": {
+          "kind": "interior",
+          "time": "day",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "paneled",
+            "color": "#6a5844"
+          },
+          "floor": {
+            "style": "wood",
+            "color": "#4a3526"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "window",
+            "x": 0.65,
+            "color": "#ffe9c4",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "empty_frame",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.5,
+              "flip": false,
+              "y": 0.3
+            },
+            {
+              "type": "bench",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 1.2,
+              "flip": false,
+              "color": "#6e5236"
+            },
+            {
+              "type": "plant",
+              "layer": "back",
+              "x": 0.12,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#4f6b3a"
+            },
+            {
+              "type": "clock",
+              "layer": "wall",
+              "x": 0.86,
+              "scale": 0.7,
+              "flip": false,
+              "y": 0.2
+            }
+          ],
+          "tint": "#5a4430"
+        },
+        "spec_locked": true,
+        "required_props": [
+          "empty_frame"
+        ]
+      },
+      "order": 6
+    },
+    {
+      "scene_id": "s07",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Illustrative information panel with complete, source-backed text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Illustrative case summary sheet, no real seals.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c06",
+          "c08"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "CASE STATUS",
+        "lines": [
+          "Stolen: March 18, 1990",
+          "Artworks returned: none",
+          "FBI: still investigating"
+        ]
+      },
+      "order": 7
+    },
+    {
+      "scene_id": "s08",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_left"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. FBI field office desk at night, investigator studying a pinned map and stacks of files.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c06"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "pan_left",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "agent",
+            "start": [
+              -0.6,
+              0.15
+            ],
+            "pose": "point"
+          }
+        ],
+        "props": [],
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "plain",
+            "color": "#4a4f55"
+          },
+          "floor": {
+            "style": "carpet",
+            "color": "#3a3530"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "lamp",
+            "x": 0.65,
+            "color": "#ffd9a0",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "desk",
+              "layer": "mid",
+              "x": 0.55,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#5a4030"
+            },
+            {
+              "type": "desk_lamp",
+              "layer": "mid",
+              "x": 0.62,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "papers",
+              "layer": "mid",
+              "x": 0.45,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "map_pinned",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.1,
+              "flip": false,
+              "y": 0.25
+            },
+            {
+              "type": "cabinet",
+              "layer": "back",
+              "x": 0.12,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#6a6e70"
+            },
+            {
+              "type": "file_boxes",
+              "layer": "back",
+              "x": 0.86,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#a07a4c"
+            }
+          ],
+          "tint": "#2e3440"
+        },
+        "spec_locked": true,
+        "required_props": [
+          "map_pinned"
+        ]
+      },
+      "order": 8
+    },
+    {
+      "scene_id": "s09",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Illustrative information panel with complete, source-backed text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Reward notice pinned on a corkboard.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c07"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "STILL OPEN",
+        "items": [
+          {
+            "type": "note",
+            "text": "Reward: up to $10 million"
+          },
+          {
+            "type": "document",
+            "text": "For the art, in good condition"
+          },
+          {
+            "type": "stamp",
+            "text": "UNSOLVED"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "order": 9
+    },
+    {
+      "scene_id": "s10",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "title_card",
+      "character_action": "Illustrative information panel with complete, source-backed text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Closing case folder card.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c08"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": "CASE UNSOLVED",
+      "board": {
+        "text": "Where are the 13 masterpieces?"
+      },
+      "order": 10
+    }
+  ],
+  "narration": {
+    "full_text": "Thirteen masterpieces vanished from a Boston museum, and none has ever come back. On March 18, 1990, two men dressed as police officers rang the night bell. Once inside, they overpowered the guards and tied them up in the basement. Then they spent eighty-one minutes taking works of art. Thirteen pieces, worth over five hundred million dollars: the largest property crime in U.S. history. Since 1994, the museum has displayed the empty frames. Not one of them has been returned. The FBI's Boston office is still investigating. And a reward of up to ten million dollars is still waiting. So where is the art today?",
+    "voice": {
+      "style_prompt": "American English true-crime documentary narrator. Confident and brisk, about 2.8 words per second; no long pauses; slightly faster first sentence; brief pause only after key numbers. Respectful to victims. Do not read scene titles.",
+      "voice_name": "Charon"
+    },
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "Thirteen masterpieces vanished from a Boston museum, and none has ever come back.",
+        "claim_ids": [
+          "c04",
+          "c08"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "On March 18, 1990, two men dressed as police officers rang the night bell.",
+        "claim_ids": [
+          "c02"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "Once inside, they overpowered the guards and tied them up in the basement.",
+        "claim_ids": [
+          "c03"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "Then they spent eighty-one minutes taking works of art.",
+        "claim_ids": [
+          "c04"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "Thirteen pieces, worth over five hundred million dollars: the largest property crime in U.S. history.",
+        "claim_ids": [
+          "c01",
+          "c04"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "Since 1994, the museum has displayed the empty frames.",
+        "claim_ids": [
+          "c05"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "Not one of them has been returned.",
+        "claim_ids": [
+          "c08"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "The FBI's Boston office is still investigating.",
+        "claim_ids": [
+          "c06"
+        ]
+      },
+      {
+        "scene_id": "s09",
+        "text": "And a reward of up to ten million dollars is still waiting.",
+        "claim_ids": [
+          "c07"
+        ]
+      },
+      {
+        "scene_id": "s10",
+        "text": "So where is the art today?",
+        "claim_ids": [
+          "c08"
+        ]
+      }
+    ]
+  },
+  "timing": "audio_led"
+}

@@ -40,11 +40,57 @@ export const defaultBoardProps: Board2DProps = {
     { type: "stamp", text: "PAWNED" },
   ],
   links: [[0, 1], [1, 2], [2, 3]],
-  lower_third: "Madrid",
+  lower_third: null,
 };
 
 const HAND = "'DejaVu Sans', sans-serif";
 const POS = [ [120, 470], [560, 600], [150, 860], [300, 1560], [560, 1180], [560, 860] ];
+
+/** Tamaño de letra para que un texto quepa en `width` px sin cortar palabras (DejaVu ≈ 0,58 em/carácter, cursiva). */
+export function fitFont(text: string, width: number, max: number, min = 28): number {
+  const longest = Math.max(...(text || "").split(/\s+/).map((w) => w.length), 1);
+  const byWord = Math.floor(width / (longest * 0.6));
+  const byLen = (text || "").length > 60 ? max * 0.7 : (text || "").length > 36 ? max * 0.82 : max;
+  return Math.max(min, Math.min(max, byWord, Math.floor(byLen)));
+}
+
+/** Pictogramas ilustrados (tinta ORYNAX) que sustituyen a la antigua "foto" gris vacía. Se eligen por palabras clave. */
+const PICTO_KEYS: [RegExp, string][] = [
+  [/bottle|capsule|medicine|pill|cyanide/i, "bottle"], [/cash|money|dollar|ransom|bill|\$|fund|investor|ponzi/i, "cash"],
+  [/frame|painting|art|museum|rembrandt|vermeer/i, "frame"], [/ladder/i, "ladder"], [/raft|boat|bay|water|island/i, "raft"],
+  [/radio|shortwave|transmit|signal/i, "radio"], [/camera|film|record|surveil|mirror/i, "camera"],
+  [/car|vehicle|auto|sedan|getaway/i, "car"], [/badge|agent|fbi|police|g-men/i, "badge"],
+  [/court|trial|verdict|sentence|convict|jury|judge/i, "gavel"], [/jail|prison|cell|escape|bars|alcatraz/i, "bars"],
+  [/computer|virus|worm|code|email|network/i, "computer"], [/box|records|evidence|document|ledger|file|account/i, "boxes"],
+  [/theater|theatre|cinema|movie/i, "theater"], [/head|dummy|decoy/i, "head"], [/suit|stain|cleaner/i, "suit"],
+];
+export function pictoFor(text: string): string | null {
+  for (const [re, k] of PICTO_KEYS) if (re.test(text || "")) return k;
+  return null;
+}
+const INKC = "#1d1a17";
+export const Pictogram: React.FC<{ kind: string }> = ({ kind }) => {
+  const st = { stroke: INKC, strokeWidth: 6, strokeLinejoin: "round" as const };
+  const g: Record<string, React.ReactNode> = {
+    bottle: <g {...st}><rect x={110} y={70} width={80} height={36} fill="#f4f1ea" /><rect x={92} y={104} width={116} height={150} rx={16} fill="#c86a2a" /><rect x={104} y={150} width={92} height={56} fill="#f4f1ea" /></g>,
+    cash: <g {...st}>{[0, 1, 2].map((i) => <g key={i} transform={`translate(${40 + i * 18} ${80 + i * 34}) rotate(${-8 + i * 6})`}><rect width={200} height={92} rx={6} fill="#a9b996" /><circle cx={100} cy={46} r={24} fill="#cfd9bf" /></g>)}</g>,
+    frame: <g {...st}><rect x={50} y={50} width={200} height={220} fill="#d8b465" /><rect x={76} y={76} width={148} height={168} fill="#3a3328" /></g>,
+    ladder: <g {...st} fill="#a07a4c"><rect x={90} y={30} width={18} height={250} transform="rotate(-8 99 155)" /><rect x={190} y={30} width={18} height={250} transform="rotate(-8 199 155)" />{[0, 1, 2, 3, 4].map((i) => <rect key={i} x={92} y={60 + i * 48} width={110} height={12} />)}</g>,
+    raft: <g {...st}><path d="M 20 230 Q 150 270 280 230" fill="none" stroke="#3d6d8a" strokeWidth={10} /><ellipse cx={150} cy={190} rx={120} ry={30} fill="#d4a63a" /><ellipse cx={150} cy={180} rx={96} ry={18} fill="#e8c35a" /></g>,
+    radio: <g {...st}><rect x={50} y={110} width={200} height={140} rx={18} fill="#7a5233" /><circle cx={110} cy={180} r={36} fill="#d8c9a3" /><rect x={170} y={150} width={50} height={60} fill="#3a2a1a" /><line x1={200} y1={110} x2={240} y2={40} /></g>,
+    camera: <g {...st}><rect x={60} y={110} width={180} height={110} rx={12} fill="#3a3a3a" /><circle cx={150} cy={165} r={38} fill="#8aa0b0" /><rect x={90} y={86} width={60} height={28} fill="#3a3a3a" /><line x1={150} y1={220} x2={110} y2={290} /><line x1={150} y1={220} x2={190} y2={290} /></g>,
+    car: <g {...st}><path d="M 30 220 L 30 170 Q 50 150 90 146 L 120 100 L 200 100 L 230 146 Q 270 150 280 170 L 280 220 Z" fill="#3b4250" /><circle cx={90} cy={222} r={28} fill="#111" /><circle cx={220} cy={222} r={28} fill="#111" /></g>,
+    badge: <g {...st}><path d="M 150 40 L 240 80 L 220 200 L 150 260 L 80 200 L 60 80 Z" fill="#c9a24f" /><circle cx={150} cy={145} r={40} fill="#e8d08a" /></g>,
+    gavel: <g {...st}><rect x={70} y={80} width={130} height={56} rx={10} fill="#7a5233" transform="rotate(-25 135 108)" /><rect x={140} y={120} width={20} height={150} fill="#5a3a20" transform="rotate(-25 150 195)" /><rect x={60} y={250} width={180} height={24} fill="#5a3a20" /></g>,
+    bars: <g {...st}><rect x={40} y={40} width={220} height={240} fill="#2c3036" />{[0, 1, 2, 3, 4].map((i) => <rect key={i} x={60 + i * 44} y={40} width={14} height={240} fill="#9aa0a6" />)}</g>,
+    computer: <g {...st}><rect x={50} y={60} width={200} height={150} rx={14} fill="#d9d4c4" /><rect x={72} y={80} width={156} height={104} fill="#2d4a3a" /><rect x={40} y={226} width={220} height={34} fill="#cfc9b8" /></g>,
+    boxes: <g {...st}><rect x={40} y={150} width={130} height={110} fill="#b38f5a" /><rect x={150} y={170} width={110} height={90} fill="#a07a4c" /><rect x={80} y={70} width={120} height={84} fill="#c49d68" /></g>,
+    theater: <g {...st}><rect x={40} y={120} width={220} height={150} fill="#5a2a24" /><rect x={30} y={60} width={240} height={70} fill="#2a2420" />{[0, 1, 2, 3, 4, 5].map((i) => <circle key={i} cx={56 + i * 38} cy={95} r={9} fill="#ffd46a" />)}</g>,
+    head: <g {...st}><ellipse cx={150} cy={150} rx={70} ry={86} fill="#e2c3a0" /><path d="M 80 120 Q 150 40 220 120" fill="#6a4a30" /><rect x={60} y={230} width={180} height={40} fill="#ece6da" /></g>,
+    suit: <g {...st}><path d="M 70 60 L 150 100 L 230 60 L 260 270 L 40 270 Z" fill="#9aa0a6" /><path d="M 150 100 L 120 180 L 150 270 L 180 180 Z" fill="#7a8086" /><circle cx={190} cy={200} r={10} fill="#6b2a22" stroke="none" /></g>,
+  };
+  return <svg width={300} height={300} viewBox="0 0 300 300">{g[kind] ?? g.boxes}</svg>;
+};
 
 const Item: React.FC<{ it: BoardItem; i: number; appear: number }> = ({ it, i, appear }) => {
   const [x, y] = POS[i % POS.length];
@@ -54,17 +100,20 @@ const Item: React.FC<{ it: BoardItem; i: number; appear: number }> = ({ it, i, a
     fontFamily: HAND, fontStyle: "italic", boxShadow: "0 10px 24px rgba(0,0,0,.45)",
   };
   if (it.type === "stamp") {
-    return <div style={{ ...base, left: Math.min(x, 380), border: "8px solid #b3261e", color: "#b3261e", padding: "12px 26px", fontSize: 50, whiteSpace: "nowrap",
+    return <div style={{ ...base, left: Math.min(x, 380), border: "8px solid #b3261e", color: "#b3261e", padding: "12px 26px", fontSize: fitFont(it.text, 560, 50), whiteSpace: "nowrap",
       fontWeight: 800, fontStyle: "normal", letterSpacing: 6, boxShadow: "none", background: "rgba(255,255,255,.06)" }}>{it.text}</div>;
   }
   if (it.type === "photo_placeholder") {
-    return <div style={{ ...base, background: "#f4f1ea", padding: "18px 18px 70px", width: 300 }}>
-      <div style={{ height: 220, background: "linear-gradient(160deg,#5a5f66,#2b2e33)" }} />
-      <div style={{ position: "absolute", bottom: 16, left: 0, right: 0, textAlign: "center", fontSize: 26, color: "#222", padding: "0 8px" }}>{it.text}</div>
+    // antes: rectángulo gris vacío ("foto" sin contenido). Ahora: pictograma ilustrado del objeto mencionado.
+    return <div style={{ ...base, background: "#f4f1ea", padding: "18px 18px 76px", width: 320 }}>
+      <div style={{ height: 250, background: "radial-gradient(circle at 50% 40%, #efe6d2, #cdbf9f)", display: "flex", justifyContent: "center", alignItems: "center" }}>
+        <div style={{ transform: "scale(0.8)" }}><Pictogram kind={pictoFor(it.text) ?? "boxes"} /></div>
+      </div>
+      <div style={{ position: "absolute", bottom: 16, left: 0, right: 0, textAlign: "center", fontSize: fitFont(it.text, 290, 28, 20), color: "#222", padding: "0 8px" }}>{it.text}</div>
     </div>;
   }
   const bg = it.type === "note" ? "#f3d36b" : "#efe9dc";
-  return <div style={{ ...base, background: bg, padding: "26px 30px", maxWidth: 380, fontSize: 48, color: "#1b1b1b" }}>{it.text}</div>;
+  return <div style={{ ...base, background: bg, padding: "26px 30px", maxWidth: 400, fontSize: fitFont(it.text, 340, 50), color: "#1b1b1b", lineHeight: 1.15 }}>{it.text}</div>;
 };
 
 const Board2DInner: React.FC<Board2DProps> = (props) => {
@@ -78,7 +127,7 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
     const route = (props.route && props.route.length > 1 ? props.route : pts.map((_, i) => i)).filter((i) => i < pts.length);
     const MX = (x: number) => 110 + x * 860;
     const MY = (y: number) => 420 + y * 1000;
-    const prog = interpolate(frame, [durationInFrames * 0.12, durationInFrames * 0.8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    const prog = interpolate(frame, [0, durationInFrames * 0.6], [0.15, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
     const segs = route.slice(1).map((b, k) => [route[k], b]);
     const lens = segs.map(([a, b]) => Math.hypot(MX(pts[b].x) - MX(pts[a].x), MY(pts[b].y) - MY(pts[a].y)));
     const totalLen = lens.reduce((x, y) => x + y, 0) || 1;
@@ -101,14 +150,14 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
             return <line key={k} x1={x1} y1={y1} x2={x1 + (x2 - x1) * take} y2={y1 + (y2 - y1) * take} stroke="#b3261e" strokeWidth={10} strokeDasharray="26 16" strokeLinecap="round" />;
           })}
           {pts.map((pt, i) => {
-            const a = spring({ frame: frame - 6 - i * 10, fps, config: { damping: 12 } });
+            const a = Math.max(0.6, spring({ frame: frame - i * 4, fps, config: { damping: 12 } }));
             return (
               <g key={i} transform={`translate(${MX(pt.x)} ${MY(pt.y)}) scale(${a})`}>
                 <path d="M 0 0 C -30 -40 -36 -70 0 -90 C 36 -70 30 -40 0 0 Z" fill="#b3261e" stroke="#1d1a17" strokeWidth={5} />
                 <circle cx={0} cy={-62} r={13} fill="#f4f1ea" />
                 <g transform={`translate(${pt.x > 0.6 ? -24 : 24} -40)`}>
-                  <rect x={pt.x > 0.6 ? -330 : 0} y={-34} width={330} height={60} rx={8} fill="#f4f1ea" stroke="#1d1a17" strokeWidth={4} />
-                  <text x={pt.x > 0.6 ? -165 : 165} y={6} textAnchor="middle" fontFamily={HAND} fontSize={32} fill="#1b1b1b">{pt.label}</text>
+                  <rect x={pt.x > 0.6 ? -420 : 0} y={-40} width={420} height={72} rx={8} fill="#f4f1ea" stroke="#1d1a17" strokeWidth={4} />
+                  <text x={pt.x > 0.6 ? -210 : 210} y={10} textAnchor="middle" fontFamily={HAND} fontSize={fitFont(pt.label, 390, 42, 26)} fill="#1b1b1b">{pt.label}</text>
                 </g>
               </g>
             );
@@ -125,19 +174,19 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
   if (props.shot_type === "timeline") {
     const evs = (props.events ?? []).slice(0, 6);
     const step = 1060 / Math.max(evs.length, 1);
-    const active = Math.min(evs.length - 1, Math.floor(interpolate(frame, [0, durationInFrames * 0.85], [0, evs.length], { extrapolateRight: "clamp" })));
+    const active = Math.min(evs.length - 1, Math.floor(interpolate(frame, [0, durationInFrames * 0.6], [0, evs.length], { extrapolateRight: "clamp" })));
     return (
-      <AbsoluteFill style={{ background: "linear-gradient(#1b1a1f, #0e0d10)" }}>
-        <div style={{ position: "absolute", left: 200, top: 380, width: 8, height: 1060 * interpolate(frame, [0, durationInFrames * 0.85], [0, 1], { extrapolateRight: "clamp" }), background: "#c8372d" }} />
-        {props.title ? <div style={{ position: "absolute", top: 230, left: 0, right: 0, textAlign: "center", fontFamily: HAND, fontSize: 50, color: "#f2e6c9", letterSpacing: 4, textTransform: "uppercase" }}>{props.title}</div> : null}
+      <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 35%, #6e5a46, #33281f)" }}>
+        <div style={{ position: "absolute", left: 200, top: 380, width: 8, height: 1060 * interpolate(frame, [0, durationInFrames * 0.6], [0.15, 1], { extrapolateRight: "clamp" }), background: "#c8372d" }} />
+        {props.title ? <div style={{ position: "absolute", top: 230, left: 0, right: 0, textAlign: "center", fontFamily: HAND, fontSize: fitFont(props.title, 900, 58, 36), color: "#f2e6c9", letterSpacing: 4, textTransform: "uppercase" }}>{props.title}</div> : null}
         {evs.map((e, i) => {
-          const a = spring({ frame: frame - (i * durationInFrames * 0.85) / Math.max(evs.length, 1), fps, config: { damping: 14 } });
+          const a = Math.max(0.45, spring({ frame: frame - 4 - (i * durationInFrames * 0.5) / Math.max(evs.length, 1), fps, config: { damping: 14 } }));
           const on = i === active;
           return (
             <div key={i} style={{ position: "absolute", left: 160, top: 380 + i * step - 10, opacity: a, transform: `translateX(${(1 - a) * 60}px)` }}>
-              <div style={{ position: "absolute", left: 22, top: 6, width: 40, height: 40, borderRadius: 20, background: on ? "#c8372d" : "#f2e6c9", border: "5px solid #0e0d10" }} />
-              <div style={{ position: "absolute", left: 110, top: -8, fontFamily: "'DejaVu Sans Mono', monospace", fontSize: 40, color: on ? "#ff6a5c" : "#c9bfa8", whiteSpace: "nowrap" }}>{e.date}</div>
-              <div style={{ position: "absolute", left: 110, top: 46, width: 760, fontFamily: HAND, fontSize: 42, color: "#f2e6c9", opacity: on ? 1 : 0.65 }}>{e.text}</div>
+              <div style={{ position: "absolute", left: 22, top: 6, width: 40, height: 40, borderRadius: 20, background: on ? "#c8372d" : "#f2e6c9", border: "5px solid #1d1a17" }} />
+              <div style={{ position: "absolute", left: 110, top: -8, fontFamily: "'DejaVu Sans Mono', monospace", fontSize: 46, color: on ? "#ffb4a8" : "#e8dcc0", whiteSpace: "nowrap", textShadow: "0 2px 6px rgba(0,0,0,.5)" }}>{e.date}</div>
+              <div style={{ position: "absolute", left: 110, top: 54, width: 760, fontFamily: HAND, fontSize: fitFont(e.text, 760, 52, 34), color: "#f2e6c9", opacity: on ? 1 : 0.7 }}>{e.text}</div>
             </div>
           );
         })}
@@ -147,21 +196,23 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
 
   if (props.shot_type === "document") {
     const lines = props.lines ?? [];
-    const chars = Math.floor(interpolate(frame, [6, Math.max(7, durationInFrames * 0.7)], [0, lines.join("").length],
-      { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+    // texto completo desde el primer fotograma (la revisión por muestras leía "Agent Herman E. H" como texto cortado)
+    const chars = lines.join("").length;
+    // monoespaciada: 0,6 em por carácter; la línea más larga debe caber entera en 660 px (sin saltos raros)
+    const lineSize = Math.max(32, Math.min(48, ...lines.map((ln) => Math.floor(660 / (Math.max(ln.length, 1) * 0.61)))));
     let left = chars;
-    const stampIn = spring({ frame: frame - Math.floor(durationInFrames * 0.72), fps, config: { damping: 9 } });
+    const stampIn = spring({ frame: frame - Math.floor(Math.min(durationInFrames * 0.45, 48)), fps, config: { damping: 9 } });
     return (
       <AbsoluteFill style={{ background: "#2a211b", justifyContent: "center", alignItems: "center" }}>
         <div style={{ transform: `rotate(-2deg) scale(${zoom})`, width: 820, minHeight: 1050, background: "#efe6d2",
           boxShadow: "0 30px 60px rgba(0,0,0,.6)", padding: "90px 80px", position: "relative",
           backgroundImage: "repeating-linear-gradient(0deg, rgba(0,0,0,0.03) 0 2px, transparent 2px 46px)" }}>
-          {props.title ? <div style={{ fontFamily: "'DejaVu Sans Mono', monospace", fontSize: 44, fontWeight: 700,
+          {props.title ? <div style={{ fontFamily: "'DejaVu Sans Mono', monospace", fontSize: fitFont(props.title, 660, 44, 30), fontWeight: 700,
             color: "#2b2b2b", letterSpacing: 4, marginBottom: 50, textAlign: "center" }}>{props.title}</div> : null}
           {lines.map((ln, i) => {
             const shown = ln.slice(0, Math.max(0, left)); left -= ln.length;
-            return <div key={i} style={{ fontFamily: "'DejaVu Sans Mono', monospace", fontSize: 40, color: "#262626",
-              lineHeight: 1.6 }}>{shown}</div>;
+            return <div key={i} style={{ fontFamily: "'DejaVu Sans Mono', monospace", fontSize: lineSize, color: "#262626",
+              lineHeight: 1.5, minHeight: lineSize * 1.5 }}>{shown}</div>;
           })}
           {props.stamp ? <div style={{ position: "absolute", right: 60, bottom: 110, transform: `rotate(-12deg) scale(${1.6 - 0.6 * stampIn})`,
             opacity: stampIn, border: "8px solid #b3261e", color: "#b3261e", padding: "10px 24px", fontSize: 58, fontWeight: 800,
@@ -179,7 +230,7 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
     const flip = spring({ frame: frame - 6, fps, config: { damping: 14 } });
     const circle = interpolate(frame, [durationInFrames * 0.4, durationInFrames * 0.75], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
     return (
-      <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 40%, #3b332c, #15110e)", justifyContent: "center", alignItems: "center" }}>
+      <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 40%, #54483c, #261f19)", justifyContent: "center", alignItems: "center" }}>
         <div style={{ width: 640, background: "#f1ece2", boxShadow: "0 30px 70px rgba(0,0,0,.7)", transform: `scale(${zoom}) rotateX(${(1 - flip) * 80}deg)`,
           transformOrigin: "top center", borderRadius: 10, overflow: "hidden" }}>
           <div style={{ background: "#9c2a22", color: "#fff", fontFamily: HAND, fontSize: 64, fontWeight: 700, textAlign: "center",
@@ -194,27 +245,38 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
           <div style={{ textAlign: "center", fontFamily: HAND, fontSize: 64, color: "#444", padding: "0 0 34px" }}>{d.year}</div>
         </div>
         {props.title ? <div style={{ position: "absolute", top: 260, left: 0, right: 0, textAlign: "center", fontFamily: HAND,
-          fontStyle: "italic", fontSize: 58, color: "#fff", textShadow: "0 3px 10px #000" }}>{props.title}</div> : null}
+          fontStyle: "italic", fontSize: fitFont(props.title, 900, 58, 34), color: "#fff", textShadow: "0 3px 10px #000" }}>{props.title}</div> : null}
       </AbsoluteFill>
     );
   }
 
   if (props.shot_type === "title_card") {
-    // tarjeta sin "text" (p. ej. con title/lines): se usa el título; el rango nunca puede quedar plano
     const text = props.text ?? props.title ?? "";
-    const n = Math.floor(interpolate(frame, [6, Math.max(7, Math.min(durationInFrames * 0.6, 6 + text.length * 2))], [0, Math.max(1, text.length)],
-      { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+    const words = text.split(/\s+/).filter(Boolean);
+    const size = fitFont(text, 660, 84, 44);
+    const stampIn = spring({ frame: frame - 14, fps, config: { damping: 10 } });
     return (
-      <AbsoluteFill style={{ background: "#000", justifyContent: "center", alignItems: "center", padding: 90 }}>
-        <div style={{ color: "#fff", fontFamily: HAND, fontStyle: "italic", fontSize: 76, textAlign: "center", lineHeight: 1.25 }}>
-          {text.slice(0, n)}<span style={{ opacity: frame % 20 < 10 ? 1 : 0 }}>|</span>
+      <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 42%, #4a3a2c, #1a1410 75%)", justifyContent: "center", alignItems: "center" }}>
+        {/* carpeta del caso (ilustración, sin logos ni sellos oficiales) */}
+        <div style={{ position: "absolute", top: 520, left: 110, width: 860, height: 900, transform: `rotate(-2deg) scale(${zoom})`, background: "#c9a36a",
+          borderRadius: 14, boxShadow: "0 40px 80px rgba(0,0,0,.65)", border: "6px solid #1d1a17" }}>
+          <div style={{ position: "absolute", top: -60, left: 40, width: 300, height: 70, background: "#c9a36a", borderRadius: "14px 14px 0 0", border: "6px solid #1d1a17", borderBottom: "none" }} />
+          <div style={{ position: "absolute", top: 40, left: 40, right: 40, bottom: 40, background: "#efe6d2", border: "4px solid #1d1a17",
+            backgroundImage: "repeating-linear-gradient(0deg, rgba(0,0,0,0.04) 0 2px, transparent 2px 48px)" }} />
         </div>
+        <div style={{ position: "relative", maxWidth: 680, textAlign: "center", fontFamily: HAND, fontWeight: 800, fontSize: size, lineHeight: 1.15, color: "#1b1b1b" }}>
+          {words.map((w, i) => <span key={i} style={{ opacity: Math.min(1, Math.max(0, (frame - i * 0.8) / 3)) }}>{w} </span>)}
+        </div>
+        {props.lower_third ? <div style={{ position: "absolute", top: 1230, transform: `rotate(-8deg) scale(${1.5 - 0.5 * stampIn})`, opacity: stampIn,
+          border: "8px solid #b3261e", color: "#b3261e", padding: "10px 26px", fontSize: fitFont(props.lower_third, 640, 54, 30), fontWeight: 800,
+          fontFamily: HAND, letterSpacing: 3, whiteSpace: "nowrap" }}>{props.lower_third}</div> : null}
+        <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.6) 100%)" }} />
       </AbsoluteFill>
     );
   }
 
   const items = props.items ?? [];
-  const appearAt = (i: number) => spring({ frame: frame - 8 - i * 14, fps, config: { damping: 12 } });
+  const appearAt = (i: number) => spring({ frame: frame + 4 - i * 4, fps, config: { damping: 12 } });
   const center = (i: number) => { const [x, y] = POS[i % POS.length]; return [x + 170, y + 70]; };
   return (
     <AbsoluteFill style={{ background: "#7a5a3a" }}>
@@ -229,7 +291,7 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
         </svg>
         {items.map((it, i) => <Item key={i} it={it} i={i} appear={appearAt(i)} />)}
         {props.title ? <div style={{ position: "absolute", top: 230, left: 0, right: 0, textAlign: "center", fontFamily: HAND,
-          fontStyle: "italic", fontSize: 64, color: "#fff", textShadow: "0 3px 10px #000" }}>{props.title}</div> : null}
+          fontStyle: "italic", fontSize: fitFont(props.title, 900, 64, 36), color: "#fff", textShadow: "0 3px 10px #000" }}>{props.title}</div> : null}
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 50%, rgba(0,0,0,.7) 100%)" }} />
       {props.lower_third ? <div style={{ position: "absolute", top: 140, left: 80, fontFamily: HAND, fontSize: 34, color: "#fff",

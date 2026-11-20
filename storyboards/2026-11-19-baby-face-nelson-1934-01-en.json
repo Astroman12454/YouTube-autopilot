@@ -1,0 +1,1044 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-19-baby-face-nelson-1934-01-en",
+  "language": "en-US",
+  "target_duration_s": 42,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "baby-face-nelson-1934",
+    "title": "The Gangster Who Killed Three FBI Agents",
+    "jurisdiction": "Illinois, United States",
+    "event_date": "1934-11-27",
+    "judicial_status": "closed_no_charges",
+    "judicial_status_source_ids": [
+      "fbi"
+    ],
+    "judicial_status_checked_at": "2026-11-20"
+  },
+  "persons": [
+    {
+      "person_id": "p_nelson",
+      "role": "suspect",
+      "named_in_video": true,
+      "is_minor": false
+    },
+    {
+      "person_id": "p_agents",
+      "role": "victim",
+      "named_in_video": true,
+      "is_minor": false
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "fbi",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation (archived famous case)",
+      "url": "https://webarchive.library.unt.edu/web/20120925022314/http://www.fbi.gov/about-us/history/famous-cases/baby-face-nelson",
+      "accessed_at": "2026-11-20",
+      "independence_group": "fbi",
+      "title": "\"Baby Face\" Nelson"
+    },
+    {
+      "source_id": "fbi_byte",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation (A Byte Out of History, archived)",
+      "url": "https://webarchive.library.unt.edu/eot2008/20080917061238/http:/www.fbi.gov/page2/nov04/babyface112904.htm",
+      "accessed_at": "2026-11-20",
+      "independence_group": "fbi",
+      "title": "Man on the Run: The Last Hours of \"Baby Face\" Nelson"
+    },
+    {
+      "source_id": "fbi_honor",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation, Hall of Honor",
+      "url": "https://www.fbi.gov/history/hall-of-honor/samuel-p-cowley",
+      "accessed_at": "2026-11-20",
+      "independence_group": "fbi",
+      "title": "Samuel P. Cowley"
+    },
+    {
+      "source_id": "current_fbi",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/lester-gillis-baby-face-nelson",
+      "accessed_at": "2026-11-20",
+      "independence_group": "fbi"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c1",
+      "text": "Nelson ended up killing three FBI agents, more than anyone in history.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_byte"
+      ],
+      "evidence_quote": "Nelson ended up killing three FBI agents, more than anyone in history."
+    },
+    {
+      "claim_id": "c2",
+      "text": "Baby Face Nelson was born Lester M. Gillis on December 6, 1908, in Chicago.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi"
+      ],
+      "evidence_quote": "\"Baby Face\" Nelson was born Lester M. Gillis on December 6, 1908, in Chicago, Illinois."
+    },
+    {
+      "claim_id": "c3",
+      "text": "Despite his boyish looks, which gave him the nickname, he was violent; eventually even Dillinger refused to rob banks with him.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_byte"
+      ],
+      "evidence_quote": "his boyish looks (thus the nickname), Nelson was a callous killer with a violent temper. Eventually even Dillinger refused to rob banks with him."
+    },
+    {
+      "claim_id": "c4",
+      "text": "On November 27, 1934, Nelson was seen driving a stolen car; two agents spotted it near Barrington, Illinois.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi"
+      ],
+      "evidence_quote": "On November 27, 1934, Cowley received word that Nelson had been seen driving a stolen car. Two Special Agents spotted the vehicle near Barrington, Illinois."
+    },
+    {
+      "claim_id": "c5",
+      "text": "Inspector Samuel Cowley and Special Agent Herman Hollis pursued Nelson.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi"
+      ],
+      "evidence_quote": "Inspector Cowley and Special Agent Herman Edward Hollis approached in another automobile and began pursuing Nelson and Chase."
+    },
+    {
+      "claim_id": "c6",
+      "text": "The gun battle lasted only four or five minutes; Hollis was killed and Cowley was mortally wounded.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi"
+      ],
+      "evidence_quote": "Special Agent Hollis was killed during the gun battle which lasted only four or five minutes. Inspector Cowley, mortally wounded,"
+    },
+    {
+      "claim_id": "c7",
+      "text": "Cowley died the following day.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_honor"
+      ],
+      "evidence_quote": "SA Hollis died the same day and Inspector Cowley died the following day."
+    },
+    {
+      "claim_id": "c8",
+      "text": "Nelson was severely wounded and his body was later found in a ditch near a cemetery.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_byte"
+      ],
+      "evidence_quote": "a ditch near a cemetery."
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "nelson",
+      "person_id": "p_nelson",
+      "representation": "silhouette",
+      "visual_description": "Anonymous 1930s silhouette, flat cap"
+    },
+    {
+      "cast_id": "agent_1",
+      "person_id": "p_agents",
+      "representation": "generic_figure",
+      "visual_description": "Generic 1934 federal agent, fedora",
+      "traits": {
+        "build": "average",
+        "hat": "fedora"
+      }
+    },
+    {
+      "cast_id": "agent_2",
+      "person_id": "p_agents",
+      "representation": "generic_figure",
+      "visual_description": "Generic 1934 federal agent, fedora",
+      "traits": {
+        "build": "average",
+        "hat": "fedora"
+      }
+    }
+  ],
+  "style": {
+    "music": "pursuit",
+    "violence_level": "implied",
+    "render_style": "illustrated_2d",
+    "hook_text": "He killed *three FBI agents*",
+    "look": "ORYNAX 2D illustrated investigative documentary, flat ink, hand-inked paper grain",
+    "global_negative": "photorealism, gore, weapons in use, recognizable faces, logos, watermarks, fake official seals"
+  },
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.5,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": true,
+    "reconstruction_note": "Illustrated dramatization of documented events, not documentary footage; people are anonymous figures."
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "chatgpt+claude",
+    "created_at": "2026-11-19",
+    "revised_by": "claude",
+    "revised_at": "2026-11-20",
+    "revision": "v2 retention + visual QA fixes (Issue #1, audit 2026-11-19)"
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "close_up"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. 1934 country road at dusk, a dark sedan parked by a fence, lone silhouette in a flat cap beside it.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c1"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "close_up",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "nelson",
+            "start": [
+              -0.5,
+              0.25
+            ]
+          }
+        ],
+        "props": [],
+        "spec": {
+          "kind": "exterior",
+          "time": "dusk",
+          "weather": "clear",
+          "density": "medium",
+          "backdrop": "hills",
+          "floor": {
+            "style": "street",
+            "color": "#3a3a36"
+          },
+          "light": {
+            "type": "sun",
+            "x": 0.7,
+            "color": "#ffb878",
+            "shadow": "hard",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "fence",
+              "layer": "back",
+              "x": 0.5,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#6e5236"
+            },
+            {
+              "type": "pine",
+              "layer": "back",
+              "x": 0.15,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#3a5a3a"
+            },
+            {
+              "type": "tree",
+              "layer": "back",
+              "x": 0.85,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#4a6a3a"
+            },
+            {
+              "type": "car_sedan",
+              "layer": "mid",
+              "x": 0.62,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#2a2a2a"
+            }
+          ]
+        },
+        "spec_locked": true,
+        "required_props": [
+          "car_sedan"
+        ]
+      },
+      "order": 1
+    },
+    {
+      "scene_id": "s02",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. 1920s Chicago street at night, brick buildings, streetlamp, young silhouette under a wanted poster.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c2",
+          "c3"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "nelson",
+            "start": [
+              -0.2,
+              0.2
+            ]
+          }
+        ],
+        "props": [],
+        "spec": {
+          "kind": "exterior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "backdrop": "city",
+          "floor": {
+            "style": "street",
+            "color": "#2a2b2e"
+          },
+          "light": {
+            "type": "streetlamp",
+            "x": 0.7,
+            "color": "#ffd9a0",
+            "shadow": "hard",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "streetlamp",
+              "layer": "back",
+              "x": 0.2,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "wanted_poster",
+              "layer": "wall",
+              "x": 0.72,
+              "scale": 1.1,
+              "flip": false,
+              "y": 0.45
+            },
+            {
+              "type": "fence",
+              "layer": "back",
+              "x": 0.75,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#3a3a3a"
+            },
+            {
+              "type": "trash_can",
+              "layer": "mid",
+              "x": 0.12,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#4a4a4a"
+            },
+            {
+              "type": "car_sedan",
+              "layer": "back",
+              "x": 0.55,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#3a3a3a"
+            }
+          ]
+        },
+        "spec_locked": true,
+        "required_props": [
+          "wanted_poster"
+        ]
+      },
+      "order": 2
+    },
+    {
+      "scene_id": "s03",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_left"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. 1934 small-town bank lobby with counter and safe, two silhouettes leaving, no weapons shown.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c3"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "pan_left",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "nelson",
+            "start": [
+              -0.8,
+              0.25
+            ],
+            "path": [
+              [
+                -0.8,
+                0.25
+              ],
+              [
+                -1.4,
+                0.25
+              ]
+            ]
+          }
+        ],
+        "props": [],
+        "spec": {
+          "kind": "interior",
+          "time": "day",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "paneled",
+            "color": "#7a6a50"
+          },
+          "floor": {
+            "style": "tile",
+            "color": "#8a8070"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "window",
+            "x": 0.65,
+            "color": "#ffe1b0",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "counter",
+              "layer": "mid",
+              "x": 0.55,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#6e5236"
+            },
+            {
+              "type": "safe",
+              "layer": "back",
+              "x": 0.85,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#4a4f55"
+            },
+            {
+              "type": "clock",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 0.8,
+              "flip": false,
+              "y": 0.15
+            },
+            {
+              "type": "window",
+              "layer": "wall",
+              "x": 0.18,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.3
+            },
+            {
+              "type": "cash_register",
+              "layer": "mid",
+              "x": 0.55,
+              "scale": 1.0,
+              "flip": false
+            }
+          ],
+          "tint": "#3a3020"
+        },
+        "spec_locked": true,
+        "required_props": [
+          "safe"
+        ]
+      },
+      "order": 3
+    },
+    {
+      "scene_id": "s04",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_right"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Highway near Barrington at dusk: an agents' sedan behind a dark stolen car, 1934 road signs.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c4"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "pan_right",
+        "lighting": "lamp",
+        "figures": [],
+        "props": [],
+        "spec": {
+          "kind": "exterior",
+          "time": "dusk",
+          "weather": "clear",
+          "density": "medium",
+          "backdrop": "hills",
+          "floor": {
+            "style": "street",
+            "color": "#3a3a36"
+          },
+          "light": {
+            "type": "sun",
+            "x": 0.7,
+            "color": "#ffb878",
+            "shadow": "hard",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "fence",
+              "layer": "back",
+              "x": 0.5,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#6e5236"
+            },
+            {
+              "type": "pine",
+              "layer": "back",
+              "x": 0.15,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#3a5a3a"
+            },
+            {
+              "type": "tree",
+              "layer": "back",
+              "x": 0.85,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#4a6a3a"
+            },
+            {
+              "type": "car_sedan",
+              "layer": "back",
+              "x": 0.25,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#4a4f55"
+            },
+            {
+              "type": "car_sedan",
+              "layer": "mid",
+              "x": 0.78,
+              "scale": 0.85,
+              "flip": false,
+              "color": "#2a2a2a"
+            }
+          ]
+        },
+        "spec_locked": true,
+        "required_props": [
+          "car_sedan"
+        ]
+      },
+      "order": 4
+    },
+    {
+      "scene_id": "s05",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "map",
+      "character_action": "Illustrative information panel with complete, source-backed text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Simplified illustrative map of the chase, not a real map.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c4",
+          "c5"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "NOV. 27, 1934",
+        "points": [
+          {
+            "label": "Car spotted",
+            "x": 0.2,
+            "y": 0.25
+          },
+          {
+            "label": "Pursuit",
+            "x": 0.55,
+            "y": 0.5
+          },
+          {
+            "label": "Barrington, Illinois",
+            "x": 0.75,
+            "y": 0.78
+          }
+        ],
+        "route": [
+          0,
+          1,
+          2
+        ]
+      },
+      "order": 5
+    },
+    {
+      "scene_id": "s06",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "wide"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Two agents' sedan stopped at a park entrance, smoke-free, tense standoff implied, no weapons shown.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c5",
+          "c6"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "wide",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "agent_1",
+            "start": [
+              -0.9,
+              0.2
+            ]
+          },
+          {
+            "cast_id": "agent_2",
+            "start": [
+              0.2,
+              0.3
+            ]
+          }
+        ],
+        "props": [],
+        "spec": {
+          "kind": "exterior",
+          "time": "day",
+          "weather": "clear",
+          "density": "medium",
+          "backdrop": "hills",
+          "floor": {
+            "style": "street",
+            "color": "#3a3a36"
+          },
+          "light": {
+            "type": "sun",
+            "x": 0.7,
+            "color": "#ffb878",
+            "shadow": "hard",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "fence",
+              "layer": "back",
+              "x": 0.5,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#6e5236"
+            },
+            {
+              "type": "pine",
+              "layer": "back",
+              "x": 0.15,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#3a5a3a"
+            },
+            {
+              "type": "tree",
+              "layer": "back",
+              "x": 0.85,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#4a6a3a"
+            },
+            {
+              "type": "car_sedan",
+              "layer": "back",
+              "x": 0.2,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#4a4f55"
+            },
+            {
+              "type": "car_sedan",
+              "layer": "back",
+              "x": 0.82,
+              "scale": 0.8,
+              "flip": true,
+              "color": "#2a2a2a"
+            },
+            {
+              "type": "bush",
+              "layer": "front",
+              "x": 0.88,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#3a5a3a"
+            }
+          ]
+        },
+        "spec_locked": true
+      },
+      "order": 6
+    },
+    {
+      "scene_id": "s07",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Illustrative information panel with complete, source-backed text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Illustrative memorial card for the two agents.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c6",
+          "c7"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "IN THE LINE OF DUTY",
+        "lines": [
+          "Agent Herman E. Hollis",
+          "Died: November 27, 1934",
+          "Insp. Samuel P. Cowley",
+          "Died: November 28, 1934"
+        ]
+      },
+      "order": 7
+    },
+    {
+      "scene_id": "s08",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Lonely roadside ditch near a cemetery fence at night, an abandoned car; no body shown.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c8"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [],
+        "props": [],
+        "spec": {
+          "kind": "exterior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "backdrop": "hills",
+          "floor": {
+            "style": "grass",
+            "color": "#2a3324"
+          },
+          "light": {
+            "type": "moon",
+            "x": 0.7,
+            "color": "#a9c8d8",
+            "shadow": "hard",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "fence",
+              "layer": "back",
+              "x": 0.5,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#4a4a44"
+            },
+            {
+              "type": "pine",
+              "layer": "back",
+              "x": 0.2,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#2a4030"
+            },
+            {
+              "type": "rock",
+              "layer": "mid",
+              "x": 0.75,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#5a5a52"
+            },
+            {
+              "type": "car_sedan",
+              "layer": "back",
+              "x": 0.82,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#3a3a3a"
+            },
+            {
+              "type": "streetlamp",
+              "layer": "back",
+              "x": 0.1,
+              "scale": 1.0,
+              "flip": false
+            }
+          ]
+        },
+        "spec_locked": true
+      },
+      "order": 8
+    },
+    {
+      "scene_id": "s09",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "title_card",
+      "character_action": "Illustrative information panel with complete, source-backed text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Closing case folder card.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c1"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": "CASE CLOSED 1934",
+      "board": {
+        "text": "Two agents never came home"
+      },
+      "order": 9
+    }
+  ],
+  "narration": {
+    "full_text": "Baby Face Nelson killed three FBI agents, more than anyone in history. Born Lester Gillis in Chicago, he got his nickname from his boyish looks. He was so violent that eventually even John Dillinger refused to rob banks with him. On November 27, 1934, agents spotted his stolen car near Barrington, Illinois. Inspector Samuel Cowley and Agent Herman Hollis raced after him. The gun battle lasted four or five minutes. Hollis died that day. Cowley died the next. Nelson was badly wounded too, and his body was later found in a ditch near a cemetery. The FBI still honors both agents in its Hall of Honor.",
+    "voice": {
+      "style_prompt": "American English true-crime documentary narrator. Confident and brisk, about 2.8 words per second; no long pauses; slightly faster first sentence; brief pause only after key numbers. Respectful to victims. Do not read scene titles.",
+      "voice_name": "Charon"
+    },
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "Baby Face Nelson killed three FBI agents, more than anyone in history.",
+        "claim_ids": [
+          "c1"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "Born Lester Gillis in Chicago, he got his nickname from his boyish looks.",
+        "claim_ids": [
+          "c2",
+          "c3"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "He was so violent that eventually even John Dillinger refused to rob banks with him.",
+        "claim_ids": [
+          "c3"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "On November 27, 1934, agents spotted his stolen car near Barrington, Illinois.",
+        "claim_ids": [
+          "c4"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "Inspector Samuel Cowley and Agent Herman Hollis raced after him.",
+        "claim_ids": [
+          "c5"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "The gun battle lasted four or five minutes.",
+        "claim_ids": [
+          "c6"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "Hollis died that day. Cowley died the next.",
+        "claim_ids": [
+          "c6",
+          "c7"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "Nelson was badly wounded too, and his body was later found in a ditch near a cemetery.",
+        "claim_ids": [
+          "c8"
+        ]
+      },
+      {
+        "scene_id": "s09",
+        "text": "The FBI still honors both agents in its Hall of Honor.",
+        "claim_ids": [
+          "c7"
+        ]
+      }
+    ]
+  },
+  "timing": "audio_led"
+}

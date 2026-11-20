@@ -85,12 +85,19 @@ def preflight(sb: dict) -> tuple[dict, list[str], list[str]]:
                 or (shot == "calendar" and not b.get("date"))
             )
             if empty:
-                text = b.get("title") or b.get("text") or sc.get("lower_third") or ""
-                notes.append(f"{sid}: '{shot}' sin datos → tarjeta de título")
-                sc["shot_type"] = "title_card"
-                sc["board"] = {"text": text}
-                if not text:
-                    warns.append(f"{sid}: plano sin contenido visual (tarjeta vacía)")
+                # Antes se sustituía por una tarjeta de título negra ("CASE FILE 04"): era la causa principal de
+                # los fotogramas vacíos de la auditoría del 19/11. Ahora el plano pasa a una reconstrucción
+                # ilustrada (el director visual la compone a partir de la frase) y se marca como bloqueante
+                # para que el guion se corrija: un plano informativo sin datos nunca llega a publicarse.
+                notes.append(f"{sid}: '{shot}' sin datos → reconstrucción ilustrada (BLOQUEANTE: completar board)")
+                warns.append(f"BLOCKING {sid}: plano '{shot}' sin datos en board")
+                sc["shot_type"] = shot = "reconstruction_3d"
+                sc.pop("board", None)
+                st = sc.setdefault("staging", {})
+                st.setdefault("setting", nearest_setting((sc.get("environment") or {}).get("location", "")))
+            else:
+                continue
+        if shot in BOARD_SHOTS:
             continue
         st = sc.setdefault("staging", {})
         if st.get("setting") == "generated" and not st.get("spec"):

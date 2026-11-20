@@ -1,0 +1,1011 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-19-john-dillinger-1934-01-en",
+  "language": "en-US",
+  "target_duration_s": 42,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "john-dillinger-1934",
+    "title": "The Escape-Proof Jail That Couldn't Hold Dillinger",
+    "jurisdiction": "Indiana and Illinois, United States",
+    "event_date": "1934-07-22",
+    "judicial_status": "closed_no_charges",
+    "judicial_status_source_ids": [
+      "fbi_byte_fall"
+    ],
+    "judicial_status_checked_at": "2026-11-20"
+  },
+  "persons": [
+    {
+      "person_id": "p_dillinger",
+      "role": "suspect",
+      "named_in_video": true,
+      "is_minor": false
+    },
+    {
+      "person_id": "p_sage",
+      "role": "witness",
+      "named_in_video": true,
+      "is_minor": false
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "fbi_byte_escape",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation (archived)",
+      "url": "https://webarchive.library.unt.edu/eot2008/20090512023806/http://www.fbi.gov/page2/march09/dillinger_030609.html",
+      "accessed_at": "2026-11-20",
+      "independence_group": "fbi",
+      "title": "Dillinger's Crown Point escape"
+    },
+    {
+      "source_id": "fbi_byte_fall",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation",
+      "url": "https://www.fbi.gov/news/stories/2004/july/dillinger_072304/",
+      "accessed_at": "2026-11-20",
+      "independence_group": "fbi",
+      "title": "A Byte Out of History: Fall of John Dillinger"
+    },
+    {
+      "source_id": "fbi_podcast",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation",
+      "url": "https://www.fbi.gov/news/podcasts/inside/public-enemy-1.mp3/view",
+      "accessed_at": "2026-11-20",
+      "independence_group": "fbi",
+      "title": "Public Enemy #1"
+    },
+    {
+      "source_id": "britannica",
+      "type": "encyclopedia",
+      "primary": false,
+      "publisher": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/print/article/163575",
+      "accessed_at": "2026-11-20",
+      "independence_group": "britannica"
+    },
+    {
+      "source_id": "pbs",
+      "type": "media",
+      "primary": false,
+      "publisher": "PBS American Experience",
+      "url": "https://www.pbs.org/wgbh/americanexperience/features/dillinger-john-dillinger-timeline",
+      "accessed_at": "2026-11-20",
+      "independence_group": "pbs"
+    },
+    {
+      "source_id": "chm",
+      "type": "museum",
+      "primary": false,
+      "publisher": "Chicago History Museum",
+      "url": "https://www.chicagohistory.org/public-enemy-number-one-the-complicated-historical-legacy-of-john-dillinger/",
+      "accessed_at": "2026-11-20",
+      "independence_group": "chm"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c1",
+      "text": "On March 3, 1934, Dillinger escaped from the Lake County Jail in Crown Point, Indiana, considered escape-proof.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_byte_escape",
+        "britannica"
+      ],
+      "evidence_quote": "Dillinger was extradited to Indiana and lodged in the Crown Point jail, which was considered escape-proof. However, on March 3, 1934"
+    },
+    {
+      "claim_id": "c2",
+      "text": "Dillinger escaped with the help of a wooden gun he claimed to have carved.",
+      "status": "reported_allegation",
+      "impact": "medium",
+      "source_ids": [
+        "pbs"
+      ],
+      "attribution": "Dillinger's own claim, as reported by PBS American Experience",
+      "evidence_quote": "Dillinger escapes from Crown Point with the help of a wooden gun he claims to have carved from a washboard"
+    },
+    {
+      "claim_id": "c3",
+      "text": "He drove a stolen car, the sheriff's, across a state line into Illinois, a federal offense.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_podcast",
+        "britannica"
+      ],
+      "evidence_quote": "drove a stolen car across a state line (the sheriff's car he stole when making his escape from the jail at Crown Point, Indiana and driving it into Illinois)"
+    },
+    {
+      "claim_id": "c4",
+      "text": "He became the chief target of the FBI, then called the Bureau of Investigation, and was deemed Public Enemy #1.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_podcast"
+      ],
+      "evidence_quote": "he became the chief target of the FBI (then called the Bureau of Investigation) in the spring of 1934"
+    },
+    {
+      "claim_id": "c5",
+      "text": "A tip from Anna Sage helped agents close in on Dillinger.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "chm"
+      ],
+      "evidence_quote": "thanks to a tip from Ana Cumpănaș, an associate of Dillinger, Hoover’s agents were able to close in on Dillinger"
+    },
+    {
+      "claim_id": "c6",
+      "text": "On July 22, 1934, he saw the crime film Manhattan Melodrama at Chicago's Biograph Theater.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_byte_fall"
+      ],
+      "evidence_quote": "The movie playing at the Biograph Theater on this hot, muggy summer night was Manhattan Melodrama"
+    },
+    {
+      "claim_id": "c7",
+      "text": "Leaving the theater, he attempted to escape and was shot by agents.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "britannica",
+        "chm"
+      ],
+      "evidence_quote": "He attempted to escape but was shot to death in the alley."
+    },
+    {
+      "claim_id": "c8",
+      "text": "His escape from Crown Point to his death lasted 141 days (March 3 to July 22, 1934).",
+      "status": "verified_fact",
+      "impact": "low",
+      "source_ids": [
+        "fbi_byte_escape",
+        "fbi_byte_fall"
+      ],
+      "evidence_quote": "Calculated from documented dates: March 3, 1934 and July 22, 1934."
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "dillinger",
+      "person_id": "p_dillinger",
+      "representation": "silhouette",
+      "visual_description": "Anonymous 1930s silhouette, straw hat"
+    },
+    {
+      "cast_id": "informant",
+      "person_id": "p_sage",
+      "representation": "generic_figure",
+      "visual_description": "Generic 1930s woman, dress",
+      "traits": {
+        "build": "average",
+        "presentation": "female"
+      }
+    },
+    {
+      "cast_id": "agent",
+      "representation": "generic_figure",
+      "visual_description": "Generic 1934 federal agent, fedora",
+      "traits": {
+        "build": "average",
+        "hat": "fedora"
+      }
+    },
+    {
+      "cast_id": "guard",
+      "representation": "generic_figure",
+      "visual_description": "Generic 1934 jail guard",
+      "traits": {
+        "build": "average"
+      }
+    }
+  ],
+  "style": {
+    "music": "dread",
+    "violence_level": "implied",
+    "render_style": "illustrated_2d",
+    "hook_text": "He broke out of an *escape-proof* jail",
+    "look": "ORYNAX 2D illustrated investigative documentary, flat ink, hand-inked paper grain",
+    "global_negative": "photorealism, gore, weapons in use, recognizable faces, logos, watermarks, fake official seals"
+  },
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.5,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": true,
+    "reconstruction_note": "Illustrated dramatization of documented events, not documentary footage; people are anonymous figures."
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "chatgpt+claude",
+    "created_at": "2026-11-19",
+    "revised_by": "claude",
+    "revised_at": "2026-11-20",
+    "revision": "v2 retention + visual QA fixes (Issue #1, audit 2026-11-19)"
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "close_up"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. 1934 county jail cell block, heavy bars, a lone silhouette behind them under a hard overhead lamp.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c1"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "close_up",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "dillinger",
+            "start": [
+              0.0,
+              0.1
+            ]
+          }
+        ],
+        "props": [],
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "concrete",
+            "color": "#6a6e70"
+          },
+          "floor": {
+            "style": "concrete",
+            "color": "#4a4a48"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "overhead",
+            "x": 0.65,
+            "color": "#e8d8b0",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "bars",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.5,
+              "flip": false,
+              "y": 0.3
+            },
+            {
+              "type": "bench",
+              "layer": "mid",
+              "x": 0.25,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#5a4a3a"
+            },
+            {
+              "type": "clock",
+              "layer": "wall",
+              "x": 0.88,
+              "scale": 0.7,
+              "flip": false,
+              "y": 0.12
+            },
+            {
+              "type": "trash_can",
+              "layer": "mid",
+              "x": 0.85,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#4a4a4a"
+            }
+          ],
+          "tint": "#3a2c1e"
+        },
+        "spec_locked": true,
+        "required_props": [
+          "bars"
+        ]
+      },
+      "order": 1
+    },
+    {
+      "scene_id": "s02",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_left"
+      },
+      "environment": {
+        "location": "prison_corridor",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Jail corridor, guard figure looking away, silhouette slipping past toward the exit door; no weapon visible.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c1",
+          "c2"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "prison_corridor",
+        "camera": "pan_left",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "guard",
+            "start": [
+              0.8,
+              0.0
+            ]
+          },
+          {
+            "cast_id": "dillinger",
+            "start": [
+              -0.8,
+              0.25
+            ],
+            "path": [
+              [
+                -0.8,
+                0.25
+              ],
+              [
+                -1.4,
+                0.25
+              ]
+            ]
+          }
+        ],
+        "props": []
+      },
+      "order": 2
+    },
+    {
+      "scene_id": "s03",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_right"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Country road in daylight, the sheriff's sedan speeding away from Indiana toward Illinois.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c3"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "pan_right",
+        "lighting": "lamp",
+        "figures": [],
+        "props": [],
+        "spec": {
+          "kind": "exterior",
+          "time": "day",
+          "weather": "clear",
+          "density": "medium",
+          "backdrop": "hills",
+          "floor": {
+            "style": "street",
+            "color": "#4a4a46"
+          },
+          "light": {
+            "type": "sun",
+            "x": 0.7,
+            "color": "#ffe1b0",
+            "shadow": "hard",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "car_sedan",
+              "layer": "mid",
+              "x": 0.55,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#2f3a4a"
+            },
+            {
+              "type": "mailbox",
+              "layer": "mid",
+              "x": 0.12,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#3a4a6a"
+            },
+            {
+              "type": "pine",
+              "layer": "back",
+              "x": 0.85,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#2a4030"
+            },
+            {
+              "type": "fence",
+              "layer": "back",
+              "x": 0.5,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#6e5236"
+            },
+            {
+              "type": "tree",
+              "layer": "back",
+              "x": 0.2,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#4a6a3a"
+            }
+          ]
+        },
+        "spec_locked": true,
+        "required_props": [
+          "car_sedan"
+        ]
+      },
+      "order": 3
+    },
+    {
+      "scene_id": "s04",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Illustrative information panel with complete, source-backed text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Illustrative case note about federal jurisdiction.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c3",
+          "c4"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "FEDERAL CASE",
+        "lines": [
+          "Stolen car",
+          "Crossed a state line",
+          "Bureau of Investigation",
+          "joins the hunt"
+        ]
+      },
+      "order": 4
+    },
+    {
+      "scene_id": "s05",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. 1934 newsroom: wanted poster on the wall, typewriters, newspapers stacked on desks.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c4"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [],
+        "props": [],
+        "spec": {
+          "kind": "interior",
+          "time": "day",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "plain",
+            "color": "#8a8068"
+          },
+          "floor": {
+            "style": "wood",
+            "color": "#5a4632"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "overhead",
+            "x": 0.65,
+            "color": "#ffe1b0",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "wanted_poster",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.3,
+              "flip": false,
+              "y": 0.25
+            },
+            {
+              "type": "desk",
+              "layer": "mid",
+              "x": 0.3,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#5a4030"
+            },
+            {
+              "type": "typewriter",
+              "layer": "mid",
+              "x": 0.3,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "desk",
+              "layer": "mid",
+              "x": 0.78,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#5a4030"
+            },
+            {
+              "type": "papers",
+              "layer": "mid",
+              "x": 0.78,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "clock",
+              "layer": "wall",
+              "x": 0.85,
+              "scale": 0.7,
+              "flip": false,
+              "y": 0.12
+            }
+          ],
+          "tint": "#4a3a24"
+        },
+        "spec_locked": true,
+        "required_props": [
+          "wanted_poster"
+        ]
+      },
+      "order": 5
+    },
+    {
+      "scene_id": "s06",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "close_up"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Dim 1934 apartment kitchen, a woman on the telephone, agent's notepad on the table.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c5"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "close_up",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "informant",
+            "start": [
+              0.4,
+              0.2
+            ],
+            "pose": "phone"
+          }
+        ],
+        "props": [],
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "wallpaper",
+            "color": "#6a5a48"
+          },
+          "floor": {
+            "style": "wood",
+            "color": "#4a3526"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "lamp",
+            "x": 0.65,
+            "color": "#ffd9a0",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "table",
+              "layer": "mid",
+              "x": 0.6,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#6e5236"
+            },
+            {
+              "type": "phone",
+              "layer": "mid",
+              "x": 0.62,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "radio",
+              "layer": "back",
+              "x": 0.15,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "window",
+              "layer": "wall",
+              "x": 0.8,
+              "scale": 0.9,
+              "flip": false,
+              "y": 0.3
+            },
+            {
+              "type": "clock",
+              "layer": "wall",
+              "x": 0.3,
+              "scale": 0.7,
+              "flip": false,
+              "y": 0.15
+            }
+          ],
+          "tint": "#3a2c1e"
+        },
+        "spec_locked": true
+      },
+      "order": 6
+    },
+    {
+      "scene_id": "s07",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "calendar",
+      "character_action": "Illustrative information panel with complete, source-backed text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Calendar page for the night at the theater.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c6"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "Biograph Theater, Chicago",
+        "date": {
+          "month": "JULY",
+          "day": "22",
+          "year": "1934"
+        }
+      },
+      "order": 7
+    },
+    {
+      "scene_id": "s08",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "wide"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Chicago theater entrance at night, glowing marquee lights, agents waiting in the shadows, a lone silhouette walking out.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c6",
+          "c7"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "wide",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "dillinger",
+            "start": [
+              0.0,
+              0.1
+            ],
+            "path": [
+              [
+                0.0,
+                0.1
+              ],
+              [
+                0.5,
+                0.2
+              ]
+            ]
+          },
+          {
+            "cast_id": "agent",
+            "start": [
+              -1.1,
+              0.3
+            ]
+          },
+          {
+            "cast_id": "agent",
+            "start": [
+              1.2,
+              0.35
+            ]
+          }
+        ],
+        "props": [],
+        "spec": {
+          "kind": "exterior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "backdrop": "city",
+          "floor": {
+            "style": "street",
+            "color": "#2a2b2e"
+          },
+          "light": {
+            "type": "streetlamp",
+            "x": 0.7,
+            "color": "#ffd46a",
+            "shadow": "hard",
+            "haze": true
+          },
+          "items": [
+            {
+              "type": "marquee",
+              "layer": "back",
+              "x": 0.5,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#7a2a24"
+            },
+            {
+              "type": "streetlamp",
+              "layer": "mid",
+              "x": 0.12,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "car_sedan",
+              "layer": "mid",
+              "x": 0.85,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#2a2a2a"
+            }
+          ]
+        },
+        "spec_locked": true,
+        "required_props": [
+          "marquee"
+        ]
+      },
+      "order": 8
+    },
+    {
+      "scene_id": "s09",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "title_card",
+      "character_action": "Illustrative information panel with complete, source-backed text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Closing case folder card.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c8"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": "CASE CLOSED 1934",
+      "board": {
+        "text": "His freedom lasted 141 days"
+      },
+      "order": 9
+    }
+  ],
+  "narration": {
+    "full_text": "In 1934, John Dillinger broke out of a jail called escape-proof. He reportedly bluffed his way out with a gun carved from wood. Then he took the sheriff's own car and drove it across the state line into Illinois. That made it a federal case, and the Bureau of Investigation joined the hunt. He became Public Enemy Number One. Months later, a woman named Anna Sage tipped off agents. On July 22, 1934, Dillinger went to see a gangster movie at Chicago's Biograph Theater. Agents were waiting outside. When he tried to run, they shot him. From escape to the end, his freedom lasted just one hundred forty-one days.",
+    "voice": {
+      "style_prompt": "American English true-crime documentary narrator. Confident and brisk, about 2.8 words per second; no long pauses; slightly faster first sentence; brief pause only after key numbers. Respectful to victims. Do not read scene titles.",
+      "voice_name": "Charon"
+    },
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "In 1934, John Dillinger broke out of a jail called escape-proof.",
+        "claim_ids": [
+          "c1"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "He reportedly bluffed his way out with a gun carved from wood.",
+        "claim_ids": [
+          "c2"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "Then he took the sheriff's own car and drove it across the state line into Illinois.",
+        "claim_ids": [
+          "c3"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "That made it a federal case, and the Bureau of Investigation joined the hunt.",
+        "claim_ids": [
+          "c3",
+          "c4"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "He became Public Enemy Number One.",
+        "claim_ids": [
+          "c4"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "Months later, a woman named Anna Sage tipped off agents.",
+        "claim_ids": [
+          "c5"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "On July 22, 1934, Dillinger went to see a gangster movie at Chicago's Biograph Theater.",
+        "claim_ids": [
+          "c6"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "Agents were waiting outside. When he tried to run, they shot him.",
+        "claim_ids": [
+          "c7"
+        ]
+      },
+      {
+        "scene_id": "s09",
+        "text": "From escape to the end, his freedom lasted just one hundred forty-one days.",
+        "claim_ids": [
+          "c8"
+        ]
+      }
+    ]
+  },
+  "timing": "audio_led"
+}

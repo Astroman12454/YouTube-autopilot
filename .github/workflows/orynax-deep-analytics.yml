@@ -46,7 +46,15 @@ jobs:
           PYTHONPATH=publisher python3 publisher/analytics_collect.py --output "/tmp/orynax-snapshots/$TS.json"
       - name: Analyze video engagement, topics and hashtags
         run: |
+          # duración real de cada MP4 (manifests de la rama renders) para calcular avg_watch_ratio
+          git fetch --depth=1 origin renders:refs/remotes/origin/renders || true
+          mkdir -p /tmp/orynax-manifests
+          for f in $(git ls-tree -r --name-only origin/renders -- renders_out | grep '/manifest.json$' || true); do
+            mkdir -p "/tmp/orynax-manifests/$(basename $(dirname $f))"
+            git show "origin/renders:$f" > "/tmp/orynax-manifests/$(basename $(dirname $f))/manifest.json" || true
+          done
           PYTHONPATH=publisher python3 publisher/analytics_engine.py \
+            --manifests /tmp/orynax-manifests \
             --snapshots /tmp/orynax-snapshots \
             --editorials publisher/editorials \
             --output /tmp/orynax-reports/analytics.json \

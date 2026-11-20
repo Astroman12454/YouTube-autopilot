@@ -1,0 +1,1017 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-19-enron-2001-01-en",
+  "language": "en-US",
+  "target_duration_s": 42,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "enron-2001",
+    "title": "The $80 Stock That Became Worthless",
+    "jurisdiction": "Houston, Texas, United States",
+    "event_date": "2001-12-02",
+    "judicial_status": "convicted_final",
+    "judicial_status_source_ids": [
+      "fbi_houston",
+      "doj"
+    ],
+    "judicial_status_checked_at": "2026-11-20"
+  },
+  "persons": [
+    {
+      "person_id": "p_skilling",
+      "role": "convicted",
+      "named_in_video": true,
+      "is_minor": false,
+      "conviction_source_ids": [
+        "fbi_houston"
+      ]
+    },
+    {
+      "person_id": "p_staff",
+      "role": "victim",
+      "named_in_video": false,
+      "is_minor": false
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "fbi",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation",
+      "url": "https://www.fbi.gov/history/famous-cases/enron",
+      "accessed_at": "2026-11-20",
+      "independence_group": "fbi",
+      "title": "Enron"
+    },
+    {
+      "source_id": "doj",
+      "type": "government",
+      "primary": true,
+      "publisher": "U.S. Department of Justice",
+      "url": "https://www.usdoj.gov/opa/pr/2006/September/06_crm_647.html",
+      "accessed_at": "2026-11-20",
+      "independence_group": "doj",
+      "title": "DOJ press release 06-647"
+    },
+    {
+      "source_id": "fbi_houston",
+      "type": "government",
+      "primary": true,
+      "publisher": "FBI Houston",
+      "url": "https://www.fbi.gov/resolveuid/61d2a4c8a4d04aad8441b773c752cce2/view",
+      "accessed_at": "2026-11-20",
+      "independence_group": "fbi",
+      "title": "FBI Houston Marks 10-Year Anniversary of Enron Case"
+    },
+    {
+      "source_id": "fbi_2006",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation (archived)",
+      "url": "https://webarchive.library.unt.edu/eot2008/20090512005445/http:/www.fbi.gov/page2/dec06/enron121306.htm",
+      "accessed_at": "2026-11-20",
+      "independence_group": "fbi",
+      "title": "A Look Back at the Enron Case"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c1",
+      "text": "Enron was once the nation's seventh largest company, with stock trading as high as $80 per share in August 1999.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "doj"
+      ],
+      "evidence_quote": "Enron, once the nation’s seventh largest company with stock trading as high as $80 per share in August 1999"
+    },
+    {
+      "claim_id": "c2",
+      "text": "Enron filed for bankruptcy protection on December 2, 2001, and its stock became virtually worthless.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "doj",
+        "fbi"
+      ],
+      "evidence_quote": "filed for bankruptcy protection on Dec. 2, 2001, and its stock became virtually worthless."
+    },
+    {
+      "claim_id": "c3",
+      "text": "Enron used a web of partnerships to generate false profits and hide its true debt.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi"
+      ],
+      "evidence_quote": "using a web of partnerships to generate false profits and hiding Enron’s true debt"
+    },
+    {
+      "claim_id": "c4",
+      "text": "More than 3,000 boxes of evidence and more than four terabytes of digitized data were collected by FBI agents.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi"
+      ],
+      "evidence_quote": "More than 3,000 boxes of evidence and more than four terabytes of digitized data were collected by FBI agents"
+    },
+    {
+      "claim_id": "c5",
+      "text": "The collapse led to the most complex white-collar crime investigation in the FBI's history and a multi-agency Enron Task Force.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi"
+      ],
+      "evidence_quote": "precipitated what would become the most complex white-collar crime investigation in the FBI’s history"
+    },
+    {
+      "claim_id": "c6",
+      "text": "Jeffrey Skilling was convicted on 19 of 28 counts.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_houston"
+      ],
+      "evidence_quote": "Jeffrey Skilling was convicted on 19 of 28 counts."
+    },
+    {
+      "claim_id": "c7",
+      "text": "The bankruptcy took with it the nest eggs of thousands of employees and stockholders.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_2006"
+      ],
+      "evidence_quote": "took with it the nest eggs of thousands of employees and stockholders"
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "exec",
+      "person_id": "p_skilling",
+      "representation": "silhouette",
+      "visual_description": "Anonymous executive silhouette, suit"
+    },
+    {
+      "cast_id": "agent",
+      "representation": "generic_figure",
+      "visual_description": "Generic 2002 FBI agent",
+      "traits": {
+        "build": "average"
+      }
+    },
+    {
+      "cast_id": "employee",
+      "person_id": "p_staff",
+      "representation": "generic_figure",
+      "visual_description": "Generic office employee",
+      "traits": {
+        "build": "average"
+      }
+    }
+  ],
+  "style": {
+    "music": "conspiracy",
+    "violence_level": "implied",
+    "render_style": "illustrated_2d",
+    "hook_text": "An *$80* stock that became worthless",
+    "look": "ORYNAX 2D illustrated investigative documentary, flat ink, hand-inked paper grain",
+    "global_negative": "photorealism, gore, weapons in use, recognizable faces, logos, watermarks, fake official seals"
+  },
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.5,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": true,
+    "reconstruction_note": "Illustrated dramatization of documented events, not documentary footage; people are anonymous figures."
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "chatgpt+claude",
+    "created_at": "2026-11-19",
+    "revised_by": "claude",
+    "revised_at": "2026-11-20",
+    "revision": "v2 retention + visual QA fixes (Issue #1, audit 2026-11-19)"
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "close_up"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. 2001 trading floor at night, a stock ticker board glowing red, an executive silhouette staring at it.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c1",
+          "c2"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "close_up",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "exec",
+            "start": [
+              0.0,
+              0.2
+            ]
+          }
+        ],
+        "props": [],
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "plain",
+            "color": "#4a5560"
+          },
+          "floor": {
+            "style": "carpet",
+            "color": "#2e3440"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "neon",
+            "x": 0.65,
+            "color": "#5fd8ff",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "ticker_board",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.3,
+              "flip": false,
+              "y": 0.2
+            },
+            {
+              "type": "desk",
+              "layer": "mid",
+              "x": 0.3,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#3a3f48"
+            },
+            {
+              "type": "computer_crt",
+              "layer": "mid",
+              "x": 0.3,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "desk",
+              "layer": "mid",
+              "x": 0.78,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#3a3f48"
+            },
+            {
+              "type": "monitors",
+              "layer": "wall",
+              "x": 0.82,
+              "scale": 0.8,
+              "flip": false,
+              "y": 0.55
+            },
+            {
+              "type": "plant",
+              "layer": "back",
+              "x": 0.1,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#3a6a4a"
+            }
+          ],
+          "tint": "#1e1838"
+        },
+        "spec_locked": true,
+        "required_props": [
+          "ticker_board"
+        ]
+      },
+      "order": 1
+    },
+    {
+      "scene_id": "s02",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "wide"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Glass office tower lobby at day, corporate desks and monitors, busy and prosperous.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c1"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "wide",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "employee",
+            "start": [
+              -0.7,
+              0.2
+            ]
+          },
+          {
+            "cast_id": "employee",
+            "start": [
+              0.8,
+              0.1
+            ]
+          }
+        ],
+        "props": [],
+        "spec": {
+          "kind": "interior",
+          "time": "day",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "tiles",
+            "color": "#9aa4ae"
+          },
+          "floor": {
+            "style": "tile",
+            "color": "#8a8f96"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "window",
+            "x": 0.65,
+            "color": "#e8f0ff",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "counter",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#4a4f55"
+            },
+            {
+              "type": "computer_crt",
+              "layer": "mid",
+              "x": 0.42,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "plant",
+              "layer": "back",
+              "x": 0.12,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#3a6a4a"
+            },
+            {
+              "type": "plant",
+              "layer": "back",
+              "x": 0.88,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#3a6a4a"
+            },
+            {
+              "type": "window",
+              "layer": "wall",
+              "x": 0.25,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.3
+            },
+            {
+              "type": "window",
+              "layer": "wall",
+              "x": 0.75,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.3
+            }
+          ],
+          "tint": "#45505c"
+        },
+        "spec_locked": true
+      },
+      "order": 2
+    },
+    {
+      "scene_id": "s03",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Accounting office at night: ledgers, papers and a desk lamp, charts pinned on the wall.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c3"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "exec",
+            "start": [
+              0.7,
+              0.1
+            ],
+            "pose": "sit"
+          }
+        ],
+        "props": [],
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "plain",
+            "color": "#3a4048"
+          },
+          "floor": {
+            "style": "carpet",
+            "color": "#2a2e34"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "lamp",
+            "x": 0.65,
+            "color": "#b8e0c8",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "desk",
+              "layer": "mid",
+              "x": 0.55,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#3a3f48"
+            },
+            {
+              "type": "ledger",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "papers",
+              "layer": "mid",
+              "x": 0.62,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "desk_lamp",
+              "layer": "mid",
+              "x": 0.68,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "map_pinned",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.25
+            },
+            {
+              "type": "shredder",
+              "layer": "mid",
+              "x": 0.15,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#4a4f55"
+            }
+          ],
+          "tint": "#1e3430"
+        },
+        "spec_locked": true,
+        "required_props": [
+          "ledger"
+        ]
+      },
+      "order": 3
+    },
+    {
+      "scene_id": "s04",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "calendar",
+      "character_action": "Illustrative information panel with complete, source-backed text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Calendar page of the bankruptcy date.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c2"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "Enron files for bankruptcy",
+        "date": {
+          "month": "DEC",
+          "day": "2",
+          "year": "2001"
+        }
+      },
+      "order": 4
+    },
+    {
+      "scene_id": "s05",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_right"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Office corridor stacked with evidence boxes, FBI agents carrying more boxes out.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c4"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "pan_right",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "agent",
+            "start": [
+              -0.3,
+              0.2
+            ]
+          },
+          {
+            "cast_id": "agent",
+            "start": [
+              0.4,
+              0.1
+            ]
+          }
+        ],
+        "props": [],
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "plain",
+            "color": "#5a6068"
+          },
+          "floor": {
+            "style": "carpet",
+            "color": "#3a3f48"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "overhead",
+            "x": 0.65,
+            "color": "#e8e0c8",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "file_boxes",
+              "layer": "mid",
+              "x": 0.25,
+              "scale": 1.2,
+              "flip": false,
+              "color": "#b38f5a"
+            },
+            {
+              "type": "file_boxes",
+              "layer": "mid",
+              "x": 0.78,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#a07a4c"
+            },
+            {
+              "type": "boxes",
+              "layer": "front",
+              "x": 0.5,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#c49d68"
+            },
+            {
+              "type": "door",
+              "layer": "back",
+              "x": 0.5,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#4a4f55"
+            }
+          ],
+          "tint": "#2e3440"
+        },
+        "spec_locked": true,
+        "required_props": [
+          "file_boxes"
+        ]
+      },
+      "order": 5
+    },
+    {
+      "scene_id": "s06",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "generated",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Forensic computer lab, rows of monitors and CRT computers, an analyst at work.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c4"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "generated",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "agent",
+            "start": [
+              0.0,
+              0.2
+            ],
+            "pose": "sit"
+          }
+        ],
+        "props": [],
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "plain",
+            "color": "#2e3440"
+          },
+          "floor": {
+            "style": "tile",
+            "color": "#3a3f48"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "tv",
+            "x": 0.65,
+            "color": "#9ad0ff",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "monitors",
+              "layer": "wall",
+              "x": 0.5,
+              "scale": 1.2,
+              "flip": false,
+              "y": 0.3
+            },
+            {
+              "type": "desk",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 1.2,
+              "flip": false,
+              "color": "#3a3f48"
+            },
+            {
+              "type": "computer_crt",
+              "layer": "mid",
+              "x": 0.42,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "computer_crt",
+              "layer": "mid",
+              "x": 0.6,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "cabinet",
+              "layer": "back",
+              "x": 0.12,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#4a4f55"
+            }
+          ],
+          "tint": "#22384f"
+        },
+        "spec_locked": true,
+        "required_props": [
+          "computer_crt"
+        ]
+      },
+      "order": 6
+    },
+    {
+      "scene_id": "s07",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Illustrative information panel with complete, source-backed text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Corkboard summary of the investigation scale.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c4",
+          "c5"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "board": {
+        "title": "THE INVESTIGATION",
+        "items": [
+          {
+            "type": "note",
+            "text": "3,000+ boxes"
+          },
+          {
+            "type": "document",
+            "text": "4+ terabytes of data"
+          },
+          {
+            "type": "stamp",
+            "text": "TASK FORCE"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "order": 7
+    },
+    {
+      "scene_id": "s08",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrated reconstruction of the narrated moment, ORYNAX flat ink style",
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_left"
+      },
+      "environment": {
+        "location": "courtroom",
+        "lighting": "lamp"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. 2006 federal courtroom, judge's bench and jury box, executive silhouette at the defense table.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c6"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "staging": {
+        "setting": "courtroom",
+        "camera": "pan_left",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "exec",
+            "start": [
+              0.2,
+              0.2
+            ]
+          }
+        ],
+        "props": []
+      },
+      "order": 8
+    },
+    {
+      "scene_id": "s09",
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "title_card",
+      "character_action": "Illustrative information panel with complete, source-backed text",
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "visual_prompt": "Illustrated 2D vector artwork, vertical 9:16, muted ink-and-paper palette. Closing case folder card.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c7"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": "CASE CLOSED",
+      "board": {
+        "text": "Thousands lost their savings"
+      },
+      "order": 9
+    }
+  ],
+  "narration": {
+    "full_text": "Enron stock once sold for eighty dollars. By December 2001, it was almost worthless. It had been America's seventh largest company. Behind it, a web of partnerships created false profits and hid its true debt. On December 2, 2001, Enron filed for bankruptcy. FBI agents hauled away more than three thousand boxes of evidence, plus over four terabytes of digital data. It became the most complex white-collar investigation in FBI history. Former chief executive Jeffrey Skilling was convicted on nineteen counts. And thousands of employees and stockholders lost their nest eggs.",
+    "voice": {
+      "style_prompt": "American English true-crime documentary narrator. Confident and brisk, about 2.8 words per second; no long pauses; slightly faster first sentence; brief pause only after key numbers. Respectful to victims. Do not read scene titles.",
+      "voice_name": "Charon"
+    },
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "Enron stock once sold for eighty dollars. By December 2001, it was almost worthless.",
+        "claim_ids": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "It had been America's seventh largest company.",
+        "claim_ids": [
+          "c1"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "Behind it, a web of partnerships created false profits and hid its true debt.",
+        "claim_ids": [
+          "c3"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "On December 2, 2001, Enron filed for bankruptcy.",
+        "claim_ids": [
+          "c2"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "FBI agents hauled away more than three thousand boxes of evidence,",
+        "claim_ids": [
+          "c4"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "plus over four terabytes of digital data.",
+        "claim_ids": [
+          "c4"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "It became the most complex white-collar investigation in FBI history.",
+        "claim_ids": [
+          "c5"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "Former chief executive Jeffrey Skilling was convicted on nineteen counts.",
+        "claim_ids": [
+          "c6"
+        ]
+      },
+      {
+        "scene_id": "s09",
+        "text": "And thousands of employees and stockholders lost their nest eggs.",
+        "claim_ids": [
+          "c7"
+        ]
+      }
+    ]
+  },
+  "timing": "audio_led"
+}

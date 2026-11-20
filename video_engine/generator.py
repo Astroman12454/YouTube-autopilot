@@ -180,8 +180,8 @@ def generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log, max_a
         time.sleep(poll_interval)
 
 
-SEGMENT_LEAD_S = 0.25
-SEGMENT_TAIL_S = 0.45
+SEGMENT_LEAD_S = 0.12   # ritmo: menos aire entre frases (avg watch 3–7 s en la 1.ª tanda)
+SEGMENT_TAIL_S = 0.30
 MIN_SHOT_S = 2.2
 
 
@@ -255,7 +255,14 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         manifest["visual_qa"] = sb.get("director_report")
     # revisión visual previa: corrige lo que el motor no sabe dibujar antes de gastar cupo
     from .scene_catalog import preflight
+    from .visual_gate import blocking as gate_blocking, lint_storyboard
+    lint = lint_storyboard(sb)   # antes del preflight: ve los boards vacíos y los textos cortados tal cual los escribió el guion
     sb, vnotes, vwarns = preflight(sb)
+    manifest["storyboard_lint"] = lint
+    gate_block = gate_blocking(lint) + [{"code": "P01", "severity": "blocking", "scene_id": None, "detail": w}
+                                        for w in vwarns if w.startswith("BLOCKING")]
+    for f in gate_block:
+        log.log("visual_gate_blocking", **f)
     manifest["visual_fallbacks"] = vnotes
     manifest["warnings"] += vwarns
     for n in vnotes:
@@ -395,13 +402,26 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     except Exception as err:  # noqa: BLE001
         log.log("cover_error", error=str(err)[:300])
     qa = check_final(final, cfg)
+    # puerta visual con fotogramas reales (bloqueante): ffprobe no ve tarjetas negras ni planos vacíos
+    from .visual_gate import contact_sheet, frame_qa
+    try:
+        fqa = frame_qa(final, scene_starts)
+    except Exception as err:  # noqa: BLE001 — si no se puede analizar, no se aprueba
+        fqa = {"passed": False, "blocking": [{"code": "F00", "detail": f"análisis de fotogramas falló: {str(err)[:200]}"}]}
+    sheet = contact_sheet(final, out_dir / "contact_sheet.jpg")
+    manifest["visual_gate"] = {"passed": bool(fqa["passed"] and not gate_block),
+                               "storyboard_blocking": gate_block, "frame_qa": fqa,
+                               "contact_sheet": str(sheet) if sheet else None}
+    manifest["approval"] = {"status": "PENDING_INDEPENDENT_REVIEW",
+                            "note": "La puerta automática no aprueba: hace falta revisión independiente con SHA fijado (publisher/approvals/)."}
     manifest["video"] = {"path": str(final), "width": qa["width"], "height": qa["height"],
                          "duration_s": qa["duration_s"], "fps": o["fps"]}
     manifest["qa"] = {"checks": qa["checks"],
                       "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"}
     manifest["ready_for_publish"] = bool(qa["passed"] and provider.name != "mock" and not fallback
                                          and not nar.overflow and "extra_speech" not in manifest["voice"]
-                                         and len(set(nar.engines)) == 1)
+                                         and len(set(nar.engines)) == 1
+                                         and manifest["visual_gate"]["passed"])
     return finish("succeeded" if qa["passed"] else "failed")
 
 
@@ -414,6 +434,11 @@ def summary_markdown(m: dict) -> str:
         lines.append(f"- Gasto estimado real: {m['cost']['actual_estimated']} $")
     if m.get("video"):
         lines.append(f"- Vídeo: {m['video']['width']}×{m['video']['height']}, {m['video']['duration_s']} s")
+    g = m.get("visual_gate")
+    if g:
+        lines.append(f"- Puerta visual: **{'OK' if g['passed'] else 'BLOQUEADO'}** · fotogramas vacíos {g['frame_qa'].get('empty_share', '?')}")
+        for b in (g.get("storyboard_blocking") or [])[:6] + (g["frame_qa"].get("blocking") or [])[:6]:
+            lines.append(f"  - ⛔ {b.get('code')} {b.get('scene_id') or ''} {b.get('detail')}")
     for sc in m.get("scenes", []):
         lines.append(f"  - {sc['scene_id']}: {sc['status']} ({sc['attempts']} intentos, {sc['cost_usd']} $)")
     for w in m.get("warnings", []):

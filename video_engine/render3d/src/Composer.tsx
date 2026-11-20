@@ -119,6 +119,27 @@ const FLOOR: Record<string, (c: string, t: number) => React.ReactNode> = {
     <path d="M -50 -500 Q -70 -420 -40 -340 L 40 -340 Q 70 -420 50 -500 Z" fill="#3a332b" stroke={INK} strokeWidth={4} /></g>,
   stretcher: (c) => <g stroke={INK} strokeWidth={5}><rect x={-260} y={-150} width={520} height={30} fill={c} /><rect x={-240} y={-180} width={480} height={30} fill="#ece6da" />
     {[-220, 220].map((x) => <g key={x}><rect x={x - 6} y={-120} width={12} height={100} fill="#8a8f96" /><circle cx={x} cy={-14} r={14} fill="#222" /></g>)}</g>,
+  dummy_bed: (c) => <g stroke={INK} strokeWidth={SW}><rect x={-300} y={-200} width={30} height={200} fill={shade(c, 0.7)} />
+    <rect x={-290} y={-110} width={580} height={80} fill="#ece6da" /><rect x={-290} y={-30} width={580} height={30} fill={shade(c, 0.6)} />
+    <ellipse cx={-200} cy={-150} rx={62} ry={50} fill="#e2c3a0" /><path d="M -262 -160 Q -200 -230 -138 -160 Z" fill="#5a3a24" />
+    <path d="M -140 -150 Q 60 -200 270 -150 L 270 -100 L -140 -100 Z" fill={c} /></g>,
+  raincoat_raft: () => <g stroke={INK} strokeWidth={5}><ellipse cx={0} cy={-34} rx={270} ry={52} fill="#c99a2e" />
+    <ellipse cx={0} cy={-52} rx={220} ry={30} fill="#e3b84a" />{[-150, -60, 30, 120].map((x) => <path key={x} d={`M ${x} -78 L ${x + 30} -10`} stroke="#8a6a1e" strokeWidth={4} />)}
+    <rect x={-40} y={-120} width={16} height={90} fill="#6e5236" transform="rotate(-30 -32 -75)" /></g>,
+  ladder: (c) => <g stroke={INK} strokeWidth={5} fill={c}><rect x={-80} y={-620} width={20} height={620} transform="rotate(-10 -70 -310)" />
+    <rect x={60} y={-620} width={20} height={620} transform="rotate(-10 70 -310)" />{[0, 1, 2, 3, 4, 5, 6].map((i) => <rect key={i} x={-60 + i * 12} y={-80 - i * 80} width={130} height={14} />)}</g>,
+  shredder: (c) => <g stroke={INK} strokeWidth={SW}><rect x={-90} y={-240} width={180} height={240} fill={c} /><rect x={-100} y={-280} width={200} height={50} fill={shade(c, 0.75)} />
+    <rect x={-70} y={-330} width={140} height={60} fill="#f4f1ea" />{[-50, -25, 0, 25, 50].map((x) => <rect key={x} x={x} y={-230} width={8} height={90} fill="#f4f1ea" strokeWidth={2} />)}</g>,
+  file_boxes: (c) => <g stroke={INK} strokeWidth={5}>{[[-190, 0], [-60, 0], [70, 0], [-125, -110], [5, -110], [-60, -220]].map(([x, y], i) => <g key={i}>
+    <rect x={x} y={y - 110} width={130} height={110} fill={shade(c, 0.9 + (i % 3) * 0.08)} /><rect x={x + 40} y={y - 80} width={50} height={22} fill="#f4f1ea" strokeWidth={3} /></g>)}</g>,
+  camera_tripod: (c) => <g stroke={INK} strokeWidth={5}><line x1={0} y1={-300} x2={-90} y2={0} /><line x1={0} y1={-300} x2={90} y2={0} /><line x1={0} y1={-300} x2={0} y2={0} />
+    <rect x={-80} y={-400} width={160} height={100} rx={10} fill={c} /><circle cx={-110} cy={-350} r={40} fill="#8aa0b0" /><circle cx={-20} cy={-440} r={36} fill={shade(c, 0.8)} /><circle cx={50} cy={-440} r={36} fill={shade(c, 0.8)} /></g>,
+  marquee: (c, t) => <g stroke={INK} strokeWidth={SW}><rect x={-320} y={-520} width={640} height={520} fill={shade(c, 0.7)} />
+    <path d="M -360 -520 L 360 -520 L 300 -680 L -300 -680 Z" fill={c} />{Array.from({ length: 12 }).map((_, i) => <circle key={i} cx={-280 + i * 51} cy={-540} r={11}
+    fill={Math.floor(t * 4 + i) % 2 ? "#ffd46a" : "#8a6a2a"} strokeWidth={2} />)}<rect x={-120} y={-360} width={240} height={360} fill="#1d1a17" /></g>,
+  vault_door: (c) => <g stroke={INK} strokeWidth={SW}><rect x={-260} y={-560} width={520} height={560} fill={shade(c, 0.7)} />
+    <circle cx={0} cy={-280} r={220} fill={c} /><circle cx={0} cy={-280} r={70} fill={shade(c, 1.2)} />{[0, 60, 120, 180, 240, 300].map((a) => <line key={a} x1={0} y1={-280}
+    x2={Math.cos(a * Math.PI / 180) * 150} y2={-280 + Math.sin(a * Math.PI / 180) * 150} strokeWidth={10} />)}</g>,
   podium: (c) => <g stroke={INK} strokeWidth={SW}><path d="M -110 0 L -90 -300 L 90 -300 L 110 0 Z" fill={c} /><rect x={-130} y={-330} width={260} height={40} fill={shade(c, 0.8)} />
     <rect x={-6} y={-420} width={12} height={90} fill="#222" /><circle cx={0} cy={-430} r={18} fill="#333" /></g>,
 };
@@ -138,9 +159,18 @@ const TOP: Record<string, (c: string, t: number) => React.ReactNode> = {
   cash_register: () => <g stroke={INK} strokeWidth={5}><path d="M -110 0 L -90 -140 L 90 -140 L 110 0 Z" fill="#4c4f55" /><rect x={-60} y={-200} width={120} height={60} fill="#3b3e44" /></g>,
   radio: () => <g stroke={INK} strokeWidth={4}><rect x={-80} y={-110} width={160} height={110} rx={20} fill="#7a5233" /><circle cx={-30} cy={-55} r={30} fill="#d8c9a3" /><rect x={20} y={-80} width={40} height={50} fill="#d8c9a3" /></g>,
   ashtray: () => <ellipse cx={0} cy={-8} rx={40} ry={12} fill="#9a9488" stroke={INK} strokeWidth={4} />,
+  spoon_tools: () => <g stroke={INK} strokeWidth={4}><ellipse cx={-50} cy={-10} rx={18} ry={10} fill="#b9bcc0" /><rect x={-34} y={-14} width={80} height={8} fill="#b9bcc0" />
+    <rect x={10} y={-34} width={70} height={22} rx={6} fill="#6e5236" /><rect x={74} y={-28} width={40} height={10} fill="#8a8f96" /></g>,
+  dummy_head: () => <g stroke={INK} strokeWidth={5}><ellipse cx={0} cy={-70} rx={52} ry={64} fill="#e2c3a0" /><path d="M -52 -86 Q 0 -150 52 -86 Z" fill="#5a3a24" /><rect x={-30} y={-10} width={60} height={10} fill="#9a8a70" /></g>,
+  ledger: () => <g stroke={INK} strokeWidth={4}><rect x={-90} y={-24} width={180} height={24} fill="#3a4a3a" /><rect x={-84} y={-40} width={168} height={18} fill="#f4f1ea" />
+    {[-60, -20, 20, 60].map((x) => <line key={x} x1={x} y1={-38} x2={x} y2={-24} strokeWidth={2} />)}</g>,
+  headphones: () => <g stroke={INK} strokeWidth={5}><path d="M -50 -20 Q -50 -90 0 -90 Q 50 -90 50 -20" fill="none" strokeWidth={8} /><rect x={-64} y={-40} width={28} height={44} rx={8} fill="#3a3a3a" /><rect x={36} y={-40} width={28} height={44} rx={8} fill="#3a3a3a" /></g>,
+  magnifier: () => <g stroke={INK} strokeWidth={5}><circle cx={-10} cy={-50} r={40} fill="rgba(200,225,235,.6)" /><rect x={20} y={-26} width={70} height={16} rx={6} fill="#5a3a20" transform="rotate(35 20 -26)" /></g>,
+  ransom_note: () => <g stroke={INK} strokeWidth={3}><rect x={-70} y={-12} width={140} height={12} fill="#efe6cf" transform="rotate(-6)" />
+    <rect x={-60} y={-30} width={130} height={10} fill="#f4f1ea" transform="rotate(4)" /><circle cx={40} cy={-26} r={6} fill="#b3261e" stroke="none" /></g>,
   briefcase: (c) => <g stroke={INK} strokeWidth={5}><rect x={-90} y={-110} width={180} height={110} rx={10} fill={c} /><path d="M -30 -110 L -30 -140 L 30 -140 L 30 -110" fill="none" /></g>,
 };
-const SUPPORTS = { table: 150, desk: 160, counter: 224, cabinet: 420, bookshelf: 0, tv_crt: 0 } as Record<string, number>;
+const SUPPORTS = { table: 150, desk: 160, counter: 224, cabinet: 420, bookshelf: 0, tv_crt: 0, dummy_bed: 110 } as Record<string, number>;
 
 /* ------------------------------------------------------------- piezas de pared */
 const WALL: Record<string, (c: string, t: number, night: boolean) => React.ReactNode> = {
@@ -167,6 +197,16 @@ const WALL: Record<string, (c: string, t: number, night: boolean) => React.React
   mirror: () => <g><ellipse rx={110} ry={150} fill="#cfe0e6" stroke="#8a6a2c" strokeWidth={14} /><path d="M -40 -80 L 20 -120" stroke="#fff" strokeWidth={8} opacity={0.6} /></g>,
   bars: () => <g>{Array.from({ length: 7 }).map((_, i) => <rect key={i} x={-180 + i * 60} y={-240} width={14} height={480} fill="#2a2b28" />)}
     <rect x={-190} y={-250} width={380} height={18} fill="#2a2b28" /><rect x={-190} y={230} width={380} height={18} fill="#2a2b28" /></g>,
+  vent_grille: () => <g><rect x={-110} y={-80} width={220} height={160} fill="#55595e" stroke={INK} strokeWidth={8} />
+    {[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={-94} y={-64 + i * 24} width={188} height={12} fill="#2a2c2f" />)}
+    <path d="M 90 -80 L 130 -110" stroke={INK} strokeWidth={6} /></g>,
+  ticker_board: (c, t) => <g><rect x={-260} y={-90} width={520} height={180} fill="#121212" stroke={INK} strokeWidth={8} />
+    {[0, 1, 2].map((r) => <g key={r}>{Array.from({ length: 9 }).map((_, i) => <rect key={i} x={-240 + ((i * 60 - t * 90 + r * 30) % 540 + 540) % 540 - 20} y={-70 + r * 54}
+    width={40} height={30} fill={(i + r) % 3 ? "#d84a3a" : "#5ad870"} />)}</g>)}</g>,
+  two_way_mirror: (c, t, night) => <g><rect x={-220} y={-160} width={440} height={320} fill={night ? "#1e2a33" : "#a9c0cc"} stroke={INK} strokeWidth={10} />
+    <path d="M -160 -110 L -40 -150 M -120 40 L 60 -60" stroke="#fff" strokeWidth={8} opacity={0.35} /><rect x={-230} y={160} width={460} height={18} fill="#4a4036" /></g>,
+  wanted_poster: () => <g transform="rotate(2)"><rect x={-110} y={-150} width={220} height={300} fill="#e9dcb8" stroke={INK} strokeWidth={5} />
+    <rect x={-80} y={-130} width={160} height={26} fill="#3a2a1a" /><ellipse cx={0} cy={-20} rx={50} ry={60} fill="#9a8a70" /><rect x={-80} y={70} width={160} height={12} fill="#3a2a1a" /><rect x={-60} y={96} width={120} height={10} fill="#3a2a1a" /></g>,
   map_pinned: () => <g><rect x={-200} y={-140} width={400} height={280} fill="#e9dfc6" stroke={INK} strokeWidth={6} />
     {[0, 1, 2, 3, 4].map((i) => <line key={i} x1={-200} y1={-140 + i * 70} x2={200} y2={-120 + i * 60} stroke="#cdbf9f" strokeWidth={4} />)}
     {[[-80, -40], [60, 30], [120, -70]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={12} fill="#b3261e" stroke={INK} strokeWidth={3} />)}</g>,
@@ -340,7 +380,7 @@ const Weather: React.FC<{ kind?: string; t: number }> = ({ kind, t }) => {
       return kind === "snow" ? <circle key={i} cx={x} cy={y} r={4} fill="#fff" opacity={0.8} />
         : <line key={i} x1={x} y1={y} x2={x - 8} y2={y + 44} stroke="rgba(200,210,230,.28)" strokeWidth={2} />;
     })}</g>;
-  if (kind === "fog") return <rect width={W} height={H} fill="rgba(200,205,215,.22)" />;
+  if (kind === "fog") return <rect width={W} height={H} fill="rgba(200,205,215,.10)" />;   // .22 borraba los bordes: planos "vacíos" en la puerta visual
   return null;
 };
 

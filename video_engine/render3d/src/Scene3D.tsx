@@ -75,7 +75,7 @@ export const defaultSceneProps: SceneProps = {
       traits: { skin: "brown", hair_color: "grey", hair_style: "receding", glasses: true, build: "heavy" } },
   ],
   label: "Hypothetical reconstruction",
-  lower_third: "Place · date (example)",
+  lower_third: null,
 };
 
 

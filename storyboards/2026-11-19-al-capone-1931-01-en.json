@@ -161,18 +161,19 @@
     }
   ],
   "style": {
-    "look": "2D illustrated investigative documentary, hand-inked paper grain",
-    "render_style": "ai_illustrated",
-    "music": "noir",
+    "look": "ORYNAX 2D illustrated investigative documentary, flat ink, hand-inked paper grain",
+    "render_style": "illustrated_2d",
+    "music": "dread",
     "violence_level": "none",
-    "global_negative": "photorealism, gore, recognizable faces, logos, watermarks, readable fake documents"
+    "global_negative": "photorealism, gore, recognizable faces, logos, watermarks, readable fake documents",
+    "hook_text": "Not a gunfight. *Taxes* took him down"
   },
   "narration": {
-    "full_text": "Chicago gangster Al Capone seemed untouchable, until investigators followed his money. During Prohibition, his criminal reputation spread far beyond the city's streets. Federal investigators struggled to build a case that would stand in court. Yet Capone had received income that he had not properly reported. Prosecutors pursued federal income tax evasion charges against the notorious gangster. His October 1931 trial drew intense public and press attention. A jury found Capone guilty of federal income tax evasion. Later that October, the court sentenced him to eleven years in prison. The prosecution showed that financial evidence could expose organized crime. A feared gang leader fell through taxes, not a glamorous gunfight.",
+    "full_text": "Al Capone seemed untouchable, until investigators followed his money. During Prohibition, his criminal reputation spread far beyond the city's streets. Federal investigators struggled to build a case that would stand in court. Yet Capone had received income that he had not properly reported. Prosecutors pursued federal income tax evasion charges against the notorious gangster. His October 1931 trial drew intense public and press attention. A jury found Capone guilty of federal income tax evasion. Later that October, the court sentenced him to eleven years in prison. The prosecution showed that financial evidence could expose organized crime. A feared gang leader fell through taxes, not a glamorous gunfight.",
     "segments": [
       {
         "scene_id": "s01",
-        "text": "Chicago gangster Al Capone seemed untouchable, until investigators followed his money.",
+        "text": "Al Capone seemed untouchable, until investigators followed his money.",
         "claim_ids": [
           "c01"
         ]
@@ -240,7 +241,10 @@
           "c10"
         ]
       }
-    ]
+    ],
+    "voice": {
+      "style_prompt": "American English true-crime documentary narrator. Confident and brisk, about 2.8 words per second; no long pauses; slightly faster first sentence; brief pause only after key numbers. Respectful to victims. Do not read scene titles."
+    }
   },
   "scenes": [
     {
@@ -552,7 +556,7 @@
         "lighting": "lamp"
       },
       "staging": {
-        "setting": "investigation_office_1980",
+        "setting": "generated",
         "camera": "close_up",
         "lighting": "lamp",
         "figures": [
@@ -565,7 +569,89 @@
             "pose": "sit"
           }
         ],
-        "props": []
+        "props": [],
+        "spec_locked": true,
+        "required_props": [
+          "ledger"
+        ],
+        "spec": {
+          "kind": "interior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "paneled",
+            "color": "#5a4a3c"
+          },
+          "floor": {
+            "style": "wood",
+            "color": "#3a2a1e"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "lamp",
+            "x": 0.65,
+            "color": "#ffd9a0",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "desk",
+              "layer": "mid",
+              "x": 0.55,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#5a4030"
+            },
+            {
+              "type": "ledger",
+              "layer": "mid",
+              "x": 0.5,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "cash",
+              "layer": "mid",
+              "x": 0.62,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "desk_lamp",
+              "layer": "mid",
+              "x": 0.68,
+              "scale": 1.0,
+              "flip": false
+            },
+            {
+              "type": "cabinet",
+              "layer": "back",
+              "x": 0.12,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#5a4a3c"
+            },
+            {
+              "type": "clock",
+              "layer": "wall",
+              "x": 0.8,
+              "scale": 0.7,
+              "flip": false,
+              "y": 0.15
+            },
+            {
+              "type": "blinds",
+              "layer": "wall",
+              "x": 0.35,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.3
+            }
+          ],
+          "tint": "#3a2c1e"
+        }
       }
     },
     {
@@ -639,7 +725,10 @@
     "created_by": "claude",
     "script_by": "chatgpt",
     "library_case": "al-capone-1931",
-    "editorial_review": "library script verified by ChatGPT; storyboard by Claude"
+    "editorial_review": "library script verified by ChatGPT; storyboard by Claude",
+    "revised_by": "claude",
+    "revised_at": "2026-11-20",
+    "revision": "v2 retention + visual QA fixes (Issue #1, audit 2026-11-19)"
   },
   "timing": "audio_led"
 }
