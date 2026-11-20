@@ -46,7 +46,7 @@ export const Lottie2D: React.FC<Lottie2DProps> = ({asset,mood,hook,hook_text}) =
     }
   },[frame,fps,ready]);
   return <AbsoluteFill style={{background:"#15171b",overflow:"hidden"}}>
-    <AbsoluteFill ref={ref} style={{width:"100%",height:"100%"}}/>
+    <div ref={ref} style={{position:"absolute",inset:0,width:"100%",height:"100%"}}/>
     <GradeOverlay mood={mood}/>
     <HookTitle text={hook ? hook_text : null}/>
   </AbsoluteFill>;
