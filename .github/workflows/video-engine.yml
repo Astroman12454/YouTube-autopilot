@@ -48,10 +48,10 @@ on:
         options: ["on", "off"]
         default: "on"
       av3:
-        description: "AV3 (experimental): atmósfera WebGL, figuras articuladas y sonido por evento. Usar con experimental=true"
+        description: "AV3: atmósfera WebGL, figuras articuladas y sonido por evento (on por defecto; off = escenas vivas v2)"
         type: choice
-        options: ["off", "on"]
-        default: "off"
+        options: ["on", "off"]
+        default: "on"
       mode:
         description: "full = vídeo completo; preview = solo director visual + fotogramas (sin voz ni cupo de TTS)"
         type: choice

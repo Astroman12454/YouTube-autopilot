@@ -101,3 +101,27 @@ def test_cv_qa_separates_scene_motion_from_camera(tmp_path):
                     str(v)], check=True)
     r = cv_qa.report(v, [("cam", 0, 3), ("obj", 3, 3)])
     assert r["scenes"]["obj"]["local_motion_pct"] > r["scenes"]["cam"]["local_motion_pct"]
+
+
+def test_av3_render_failure_falls_back_to_v2(monkeypatch, tmp_path):
+    from video_engine.providers import render3d as r3
+    from video_engine.providers.base import PollResult, VideoJob
+    monkeypatch.setattr(r3, "RENDER_DIR", tmp_path)
+    (tmp_path / "node_modules").mkdir()
+    p = r3.Render3DProvider({"providers": {"render3d": {"durations": [4]}}})
+    seen = []
+
+    def fake(name, comp, props):
+        seen.append(props["animation"])
+        return PollResult(done=True, error="webgl") if props["animation"].get("av3") else PollResult(done=True, video_uri="ok.mp4")
+    monkeypatch.setattr(p, "_render", fake)
+    anim = {"version": 1, "av3": True, "atmos": [{"type": "water_surface"}], "hide_items": ["raincoat_raft"], "replace_figures": True,
+            "actions": [{"type": "raft_launch", "at": 1}, {"type": "map_pin", "at": 1}],
+            "sfx": [{"sound": "paddle_splash", "at": 1, "av3": True}, {"sound": "pin", "at": 1}]}
+    job = VideoJob(scene_id="s09", prompt="", duration_s=4, extra={"scene": {"staging": {"setting": "generated"}, "animation": anim}})
+    op = p.submit(job)
+    res = p.poll(op)
+    assert res.video_uri == "ok.mp4" and p.av3_fallbacks == ["s09"]
+    v2 = seen[-1]
+    assert "av3" not in v2 and "atmos" not in v2 and "hide_items" not in v2
+    assert [a["type"] for a in v2["actions"]] == ["map_pin"] and [e["sound"] for e in v2["sfx"]] == ["pin"]

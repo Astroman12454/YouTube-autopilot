@@ -1,6 +1,8 @@
 # AV3 · Integración de tecnologías audiovisuales open source (20/11/2026)
 
-Rama: `feature/av-tech-integration` · Estado: **experimental, apagado en producción** (`config.yaml → animation.av3: false`).
+Rama: `feature/av-tech-integration` · Estado: **activado por defecto** a petición de Luis (`config.yaml → animation.enabled: true`,
+`animation.av3: true`). Red de seguridad: si un plano AV3 falla al renderizar, se repite con el plan v2 (sin su sonido AV3)
+y el manifest lo avisa (`animation.av3_fallbacks`).
 Encargo: «ORYNAX — integración de tecnologías audiovisuales open source». Objetivo: mejorar los MP4, no el proceso.
 
 ## 0. Auditoría previa (qué ya existía y no se duplica)
@@ -131,10 +133,12 @@ Archivos (`docs/av3_ab/`): `alcatraz_A_motor_actual.mp4`, `alcatraz_B_motor_av3.
 6. GSAP y Rive: condiciones de sus webs no leídas (no resolvían desde este entorno); descartados por motivos técnicos de todos modos.
 
 ## 7. Uso
-- Activar en un piloto (sin riesgo): Actions → **Video Engine** → Run workflow → `experimental: true`, `animation: on`,
-  `av3: on`. Se guarda en `renders/experiments/<ep>-on-av3/` y nunca es publicable.
+- Producción diaria: AV3 activo por configuración (cron sin inputs → manda `config.yaml`).
+- Piloto sin riesgo: Actions → **Video Engine** → Run workflow → `experimental: true`, `animation: on`, `av3: on`.
+  Se guarda en `renders/experiments/<ep>-on-av3/` y nunca es publicable. `av3: off` en un lanzamiento manual lo apaga solo para ese vídeo.
 - Local: `ORYNAX_AV3=on python -m video_engine.generator <storyboard> --provider render3d …`
-- Vuelta al motor anterior: `animation.av3: false` (valor por defecto) o `ORYNAX_AV3=off`. Con AV3 apagado no cambia
+- Vuelta al motor anterior: `animation.av3: false` (solo escenas vivas v2) o `animation.enabled: false` (motor v1 completo),
+  o las variables `ORYNAX_AV3=off` / `ORYNAX_ANIMATION=off`. Con AV3 apagado no cambia
   ni un campo del plan v2 (test `test_av3_off_leaves_v2_plan_untouched`) ni el dibujo (PSNR).
 - Reproducir la comparativa: descargar `on_final.mp4`, `on_manifest.json`, `on_subs.srt` del piloto
   (`renders:experiments/2026-11-19-alcatraz-escape-1962-03-en-on/`) a una carpeta y ejecutar

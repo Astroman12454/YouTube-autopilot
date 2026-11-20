@@ -327,6 +327,15 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         manifest["animation"] = {"engine": "v1"}
 
     generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log, max_attempts, cfg)
+    # planos AV3 que el proveedor tuvo que repetir con el plan v2: su sonido AV3 tampoco debe sonar
+    fb = getattr(provider, "av3_fallbacks", [])
+    if fb:
+        from .providers.render3d import strip_av3
+        for sc in sb["scenes"]:
+            if sc["scene_id"] in fb and isinstance(sc.get("animation"), dict):
+                sc["animation"] = strip_av3(sc["animation"])
+        manifest.setdefault("animation", {})["av3_fallbacks"] = list(fb)
+        manifest["warnings"].append(f"AV3: {len(fb)} plano(s) renderizados con el motor v2 por fallo del render WebGL: {', '.join(fb)}")
 
     for sp in plan.scenes:
         sc = state.scene(sp.scene_id)

@@ -73,7 +73,8 @@ visual_director:
 # Escenas vivas (director de animación). Despliegue gradual: apagado en la producción diaria hasta que Luis
 # apruebe el piloto; en ejecuciones manuales se elige con el input "animation" (ORYNAX_ANIMATION=on|off manda).
 animation:
-  enabled: false
+  enabled: true
   # AV3 (atmósfera WebGL Three.js, figuras articuladas, acciones nuevas, sonido por evento; ver video_engine/AV3.md).
-  # Experimental: apagado. Requiere `enabled: true`. Vuelta atrás: false o ORYNAX_AV3=off.
-  av3: false
+  # Activado por defecto a petición de Luis (20/11/2026). Si un plano AV3 falla al renderizar, se repite con el plan v2.
+  # Vuelta atrás: av3: false (o enabled: false para el motor anterior completo), o ORYNAX_AV3=off / ORYNAX_ANIMATION=off.
+  av3: true
