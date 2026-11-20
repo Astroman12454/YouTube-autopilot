@@ -1,0 +1,542 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-20-mona-lisa-theft-1911-01-en",
+  "language": "en-US",
+  "target_duration_s": 45,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "mona-lisa-theft-1911",
+    "title": "He Stole the Mona Lisa — and Hid It for Two Years",
+    "jurisdiction": "France / Italy",
+    "event_date": "1911-08-21",
+    "judicial_status": "resolved",
+    "judicial_status_source_ids": [
+      "florence_theft",
+      "loc"
+    ],
+    "judicial_status_checked_at": "2026-11-20"
+  },
+  "persons": [
+    {
+      "person_id": "p_peruggia",
+      "role": "perpetrator",
+      "named_in_video": true,
+      "is_minor": false
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "florence_theft",
+      "type": "government",
+      "primary": true,
+      "publisher": "Archivio di Stato di Firenze",
+      "url": "https://archiviodistatofirenze.cultura.gov.it/asfi/mostre/vincenzo-peruggia-1",
+      "accessed_at": "2026-11-20",
+      "independence_group": "florence_archive"
+    },
+    {
+      "source_id": "florence_room",
+      "type": "government",
+      "primary": true,
+      "publisher": "Archivio di Stato di Firenze",
+      "url": "https://archiviodistatofirenze.cultura.gov.it/asfi/mostre/i-tentativi-di-vendita-del-dipinto",
+      "accessed_at": "2026-11-20",
+      "independence_group": "florence_archive"
+    },
+    {
+      "source_id": "loc",
+      "type": "government",
+      "primary": true,
+      "publisher": "Library of Congress",
+      "url": "https://guides.loc.gov/chronicling-america-theft-mona-lisa/introduction",
+      "accessed_at": "2026-11-20",
+      "independence_group": "library_of_congress"
+    },
+    {
+      "source_id": "louvre",
+      "type": "museum",
+      "primary": true,
+      "publisher": "Musée du Louvre",
+      "url": "https://louvrekids.louvre.fr/docs/Transcription%20textuelle%20Joconde_EN_FINAL_SRDE.pdf",
+      "accessed_at": "2026-11-20",
+      "independence_group": "louvre"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c_theft",
+      "text": "In 1911, a museum worker stole the Mona Lisa from the Louvre.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "florence_theft",
+        "loc"
+      ]
+    },
+    {
+      "claim_id": "c_worker",
+      "text": "His name was Vincenzo Peruggia. He knew the museum's corridors.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "florence_theft"
+      ]
+    },
+    {
+      "claim_id": "c_method",
+      "text": "On a Monday, he removed the painting and its frame.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "florence_theft"
+      ]
+    },
+    {
+      "claim_id": "c_exit",
+      "text": "He wrapped the painting in his work clothes and walked out.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "florence_theft"
+      ]
+    },
+    {
+      "claim_id": "c_discovery",
+      "text": "By the next day, the disappearance had become a scandal.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "louvre",
+        "loc"
+      ]
+    },
+    {
+      "claim_id": "c_picasso",
+      "text": "Even Picasso was questioned. But the real thief was still free.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "louvre"
+      ]
+    },
+    {
+      "claim_id": "c_hidden",
+      "text": "For more than two years, Peruggia kept the painting in his Paris room.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "florence_room"
+      ]
+    },
+    {
+      "claim_id": "c_contact",
+      "text": "Then he contacted an art dealer in Florence. That exposed him.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "florence_room"
+      ]
+    },
+    {
+      "claim_id": "c_recovery",
+      "text": "The Mona Lisa was recovered in 1913. The theft made it world-famous.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "loc"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "peruggia",
+      "person_id": "p_peruggia",
+      "representation": "silhouette",
+      "visual_description": "Anonymous adult male early-1900s museum worker silhouette; no recognizable likeness"
+    }
+  ],
+  "style": {
+    "look": "Cinematic 2D illustrated historical true-crime documentary, period 1911–1913, atmospheric shadows, subtle parallax",
+    "render_style": "illustrated_2d",
+    "music": "tension_v2",
+    "violence_level": "none",
+    "global_negative": "photorealistic real faces, gore, fake evidence, false newspaper quotes, modern objects, watermarks, logos"
+  },
+  "narration": {
+    "full_text": "In 1911, a museum worker stole the Mona Lisa from the Louvre. His name was Vincenzo Peruggia. He knew the museum's corridors. On a Monday, he removed the painting and its frame. He wrapped the painting in his work clothes and walked out. By the next day, the disappearance had become a scandal. Even Picasso was questioned. But the real thief was still free. For more than two years, Peruggia kept the painting in his Paris room. Then he contacted an art dealer in Florence. That exposed him. The Mona Lisa was recovered in 1913. The theft made it world-famous.",
+    "voice": {
+      "style_prompt": "American English true-crime documentary. Calm, measured, empathetic, natural pauses, never sensational, do not read stage directions.",
+      "voice_name": "Charon"
+    },
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "In 1911, a museum worker stole the Mona Lisa from the Louvre.",
+        "claim_ids": [
+          "c_theft"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "His name was Vincenzo Peruggia. He knew the museum's corridors.",
+        "claim_ids": [
+          "c_worker"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "On a Monday, he removed the painting and its frame.",
+        "claim_ids": [
+          "c_method"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "He wrapped the painting in his work clothes and walked out.",
+        "claim_ids": [
+          "c_exit"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "By the next day, the disappearance had become a scandal.",
+        "claim_ids": [
+          "c_discovery"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "Even Picasso was questioned. But the real thief was still free.",
+        "claim_ids": [
+          "c_picasso"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "For more than two years, Peruggia kept the painting in his Paris room.",
+        "claim_ids": [
+          "c_hidden"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "Then he contacted an art dealer in Florence. That exposed him.",
+        "claim_ids": [
+          "c_contact"
+        ]
+      },
+      {
+        "scene_id": "s09",
+        "text": "The Mona Lisa was recovered in 1913. The theft made it world-famous.",
+        "claim_ids": [
+          "c_recovery"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Slow cinematic illustrative action",
+      "camera": {
+        "shot": "wide",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "louvre_gallery",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Cinematic illustrated 2D true-crime documentary, vertical 9:16, moody ink textures, parallax layers, 1911-1913 period accurate, no photorealistic likeness, no logos, no fake archival footage. Empty grand Paris museum gallery, 1911, famous portrait on wall, long ominous shadows",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_theft"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "board": {
+        "title": "LOUVRE — 1911",
+        "lines": []
+      }
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow cinematic illustrative action",
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_left"
+      },
+      "environment": {
+        "location": "museum_corridor",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Cinematic illustrated 2D true-crime documentary, vertical 9:16, moody ink textures, parallax layers, 1911-1913 period accurate, no photorealistic likeness, no logos, no fake archival footage. Anonymous museum worker silhouette walking through historic Louvre service corridor, cinematic tracking shot",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_worker"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "board": {
+        "title": "THE INSIDER",
+        "lines": []
+      }
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Slow cinematic illustrative action",
+      "camera": {
+        "shot": "medium",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "louvre_gallery",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Cinematic illustrated 2D true-crime documentary, vertical 9:16, moody ink textures, parallax layers, 1911-1913 period accurate, no photorealistic likeness, no logos, no fake archival footage. Close-up illustrated hands lifting small Renaissance portrait off wall, then ornate empty frame, no recognizable face",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_method"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "board": {
+        "title": "THE HEIST",
+        "lines": []
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow cinematic illustrative action",
+      "camera": {
+        "shot": "wide",
+        "movement": "pan_left"
+      },
+      "environment": {
+        "location": "museum_exit",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Cinematic illustrated 2D true-crime documentary, vertical 9:16, moody ink textures, parallax layers, 1911-1913 period accurate, no photorealistic likeness, no logos, no fake archival footage. 1911 Paris museum exit, worker silhouette carrying concealed flat wooden panel under pale work smock, rainy Seine",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_exit"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "board": {
+        "title": "HE WALKED OUT",
+        "lines": []
+      }
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Slow cinematic illustrative action",
+      "camera": {
+        "shot": "medium",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "paris_newspapers",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Cinematic illustrated 2D true-crime documentary, vertical 9:16, moody ink textures, parallax layers, 1911-1913 period accurate, no photorealistic likeness, no logos, no fake archival footage. Empty rectangle on museum wall, illustrated newspapers flying across Paris, dramatic headline without fabricated quote",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_discovery"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "board": {
+        "title": "MISSING",
+        "lines": []
+      }
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow cinematic illustrative action",
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_left"
+      },
+      "environment": {
+        "location": "investigation_office",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Cinematic illustrated 2D true-crime documentary, vertical 9:16, moody ink textures, parallax layers, 1911-1913 period accurate, no photorealistic likeness, no logos, no fake archival footage. Police investigation board, anonymous suspects represented as silhouettes, archival paper textures, no false mugshots",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_picasso"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "board": {
+        "title": "WRONG SUSPECTS",
+        "lines": []
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Slow cinematic illustrative action",
+      "camera": {
+        "shot": "wide",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "paris_room",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Cinematic illustrated 2D true-crime documentary, vertical 9:16, moody ink textures, parallax layers, 1911-1913 period accurate, no photorealistic likeness, no logos, no fake archival footage. Small dim 1910s Paris room, wooden chest beside bed, a wrapped rectangular painting hidden in shadow",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_hidden"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "board": {
+        "title": "HIDDEN FOR 2 YEARS",
+        "lines": []
+      }
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow cinematic illustrative action",
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_left"
+      },
+      "environment": {
+        "location": "florence_antique_shop",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Cinematic illustrated 2D true-crime documentary, vertical 9:16, moody ink textures, parallax layers, 1911-1913 period accurate, no photorealistic likeness, no logos, no fake archival footage. Florence antique shop, sealed letter on wooden counter, gloved hand opening it, dramatic warm lamplight",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_contact"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "board": {
+        "title": "ONE LETTER",
+        "lines": []
+      }
+    },
+    {
+      "scene_id": "s09",
+      "order": 9,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Slow cinematic illustrative action",
+      "camera": {
+        "shot": "medium",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "florence_gallery",
+        "lighting": "dramatic"
+      },
+      "visual_prompt": "Cinematic illustrated 2D true-crime documentary, vertical 9:16, moody ink textures, parallax layers, 1911-1913 period accurate, no photorealistic likeness, no logos, no fake archival footage. Illustrated 1913 Florence recovery, portrait under museum spotlight, newspaper front pages filling screen, triumph without celebration of thief",
+      "evidence_basis": {
+        "claim_ids": [
+          "c_recovery"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrated reconstruction",
+      "lower_third": null,
+      "board": {
+        "title": "FOUND — 1913",
+        "lines": []
+      }
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.5,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "reconstruction_note": "Illustrated reconstruction based on documented historical events; not archival footage.",
+    "sources_in_description": true
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "chatgpt",
+    "created_at": "2026-11-20",
+    "script_model": "GPT-6",
+    "editorial_review": "primary historical sources catalogued; pre-render QA required"
+  },
+  "timing": "audio_led"
+}
