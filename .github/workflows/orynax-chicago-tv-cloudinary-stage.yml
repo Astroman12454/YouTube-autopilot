@@ -1,0 +1,51 @@
+name: ORYNAX - Stage Approved Chicago TV MP4 to Cloudinary
+on:
+  push:
+    branches: [main]
+    paths: ['.github/triggers/chicago-tv-cloudinary-stage.txt']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stage:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve exact approved render
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 44830260994
+          name: chicago-tv-2d-review-1
+          github-token: ${{ github.token }}
+          path: review
+      - name: Verify owner-approved MP4 SHA and technical QA
+        run: |
+          python3 - <<'PY'
+          import hashlib,glob,json
+          p=glob.glob('review/*/output/final.mp4')
+          assert len(p)==1, p
+          j=json.load(open(p[0].replace('final.mp4','manifest.json')))
+          assert j['episode_id']=='2026-11-20-chicago-tv-signal-intrusion-1987-01-en'
+          assert j['status']=='succeeded' and j['visual_gate']['passed']
+          assert {c['name'] for c in j['qa']['checks'] if c['passed']}.issuperset({'resolution','duration','audio_stream','codec_h264'})
+          assert hashlib.sha256(open(p[0],'rb').read()).hexdigest()=='5c7c7f140d1744d7013f5b43aa7954357fd03f6ffa1bcff045c79260a2816709'
+          print('Approved MP4 verified. No social publication in this workflow.')
+          PY
+      - name: Upload exact MP4 to Cloudinary, not Buffer
+        env:
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          CLOUDINARY_UPLOAD_ENABLED: 'YES'
+        run: |
+          python3 publisher/cloudinary_upload.py --video review/2026-11-20-chicago-tv-signal-intrusion-1987-01-en/output/final.mp4 --episode-id 2026-11-20-chicago-tv-signal-intrusion-1987-01-en --output cloudinary-stage-result.json --execute
+      - name: Store verified delivery URL for Buffer scheduling
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chicago-tv-cloudinary-stage-result
+          path: cloudinary-stage-result.json
+          if-no-files-found: warn
+          retention-days: 7
