@@ -310,6 +310,12 @@ def sanitize_figures(figs, cast_ids: set[str]) -> list[dict]:
     return out
 
 
+def keeps_own_set(scene: dict) -> bool:
+    """Escenas que el director visual NO recompone: decorado fijado (spec_locked), insertos y escenas con props del caso."""
+    st = scene.get("staging") or {}
+    return bool(st.get("spec_locked") or st.get("setting") == "insert" or st.get("props"))
+
+
 def episode_mood(sb: dict) -> str:
     try:
         from .music import pick_mood
@@ -328,7 +334,7 @@ def build_prompt(sb: dict) -> str:
         segs.setdefault(g.get("scene_id"), []).append(g.get("text", ""))
     scenes = []
     for s in sb.get("scenes", []):
-        if s.get("shot_type", "reconstruction_3d") != "reconstruction_3d" or (s.get("staging") or {}).get("spec_locked"):
+        if s.get("shot_type", "reconstruction_3d") != "reconstruction_3d" or keeps_own_set(s):
             continue
         scenes.append({"scene_id": s["scene_id"], "narration": " ".join(segs.get(s["scene_id"], [])),
                        "visual_prompt": s.get("visual_prompt", "")[:400],
@@ -375,8 +381,10 @@ def direct(sb: dict, log=None, models: list[str] | None = None) -> tuple[dict, l
     sb = copy.deepcopy(sb)
     # escenas con decorado fijado a mano (staging.spec_locked): el guion ya define los objetos clave del caso
     # (p. ej. la balsa de impermeables de Alcatraz) y el director no debe sustituirlos por piezas genéricas
+    # También se respetan los insertos y las escenas con props colocados a mano (traje manchado, botella, escalera…):
+    # en los renders del 20/11 el director los sustituía por oficinas genéricas y se perdía el objeto de la historia.
     targets = [s for s in sb.get("scenes", []) if s.get("shot_type", "reconstruction_3d") == "reconstruction_3d"
-               and not (s.get("staging") or {}).get("spec_locked")]
+               and not keeps_own_set(s)]
     if not targets:
         return sb, notes
     key = secret("GEMINI_API_KEY", required=False)

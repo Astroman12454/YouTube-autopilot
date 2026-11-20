@@ -532,3 +532,11 @@ def test_v2_backlog_storyboards_pass_gate():
         validate_storyboard(sb)
         assert blocking(lint_storyboard(sb)) == [], ep
         assert sb["style"]["render_style"] == "illustrated_2d"
+
+
+def test_director_keeps_inserts_and_prop_scenes():
+    from video_engine.scene_director import keeps_own_set
+    assert keeps_own_set({"staging": {"setting": "insert", "props": ["folded_suit"]}})
+    assert keeps_own_set({"staging": {"setting": "nursery_exterior_1932", "props": ["ladder"]}})
+    assert keeps_own_set({"staging": {"setting": "generated", "spec_locked": True}})
+    assert not keeps_own_set({"staging": {"setting": "street_night", "props": []}})

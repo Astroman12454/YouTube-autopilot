@@ -643,6 +643,8 @@ def jarabo():
     segs = {s["scene_id"]: s for s in sb["narration"]["segments"]}
     segs["s01"]["text"] = "Madrid, July 1958: a man drops off a grey suit at a dry cleaner's."
     sc = {s["scene_id"]: s for s in sb["scenes"]}
+    for sid in ("s01", "s02"):   # la tintorería (rótulo ya legible y barra de trajes): el director la cambiaba por una oficina
+        sc[sid]["staging"]["spec_locked"] = True
     sc["s05"]["board"]["items"] = [{"type": "note", "text": "4 victims"}, {"type": "document", "text": "Madrid, July 1958"},
                                    {"type": "stamp", "text": "INVESTIGATION"}]
     sb["style"]["music"] = "dread"   # sin tónica explícita salía "noir" (casi blanco y negro)

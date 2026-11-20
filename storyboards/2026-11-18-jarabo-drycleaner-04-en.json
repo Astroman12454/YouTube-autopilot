@@ -337,7 +337,8 @@
             ],
             "action": "stand"
           }
-        ]
+        ],
+        "spec_locked": true
       },
       "evidence_basis": {
         "claim_ids": [
@@ -390,7 +391,8 @@
             ],
             "action": "stand"
           }
-        ]
+        ],
+        "spec_locked": true
       },
       "evidence_basis": {
         "claim_ids": [
