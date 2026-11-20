@@ -5,6 +5,7 @@ import { Board2D, defaultBoardProps, Board2DProps } from "./Board2D";
 import { Scene2D } from "./Scene2D";
 import { Still2D, Still2DProps } from "./Still2D";
 import { Lottie2D, Lottie2DProps } from "./Lottie2D";
+import { FrameSequence2D, FrameSequence2DProps } from "./FrameSequence2D";
 
 const FPS = 30;
 
@@ -39,6 +40,16 @@ export const RemotionRoot: React.FC = () => (
       durationInFrames={8 * FPS}
       defaultProps={{ duration_s: 8, image: "gen/placeholder.png", camera: "dolly_in", mood: "dread" } as Still2DProps}
       calculateMetadata={({ props }: { props: Still2DProps }) => ({ durationInFrames: Math.round((props.duration_s ?? 8) * FPS) })}
+    />
+    <Composition
+      id="FrameSequence2D"
+      component={FrameSequence2D}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      durationInFrames={8*FPS}
+      defaultProps={{duration_s:8,frames:[],source_fps:30,source:"motion-canvas"} as FrameSequence2DProps}
+      calculateMetadata={({props}:{props:FrameSequence2DProps})=>({durationInFrames:Math.round((props.duration_s??8)*FPS)})}
     />
     <Composition
       id="Lottie2D"
