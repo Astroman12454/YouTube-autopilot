@@ -1,0 +1,92 @@
+name: ORYNAX Gardner Museum 2D pilot
+run-name: "Gardner Museum cinematic 2D — ${{ github.run_number }}"
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/triggers/gardner-2d.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: orynax-gardner-2d-pilot
+  cancel-in-progress: false
+
+jobs:
+  render-gardner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Checkout current main motor
+        uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: video_engine/requirements.txt
+      - name: Install FFmpeg and speech fallback
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends ffmpeg espeak-ng fonts-dejavu-core
+          pip install -r video_engine/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: video_engine/render3d/package-lock.json
+      - name: Install Remotion and premium 2D integrations
+        working-directory: video_engine/render3d
+        run: |
+          npm ci --no-audit --no-fund
+          npm run setup:premium2d
+          npx remotion browser ensure
+      - name: Check TypeScript
+        working-directory: video_engine/render3d
+        run: npx tsc --noEmit
+      - name: Python regression checks
+        run: python -m pytest -c video_engine/pytest.ini video_engine/tests -q -m "not slow"
+      - name: Render engine-aware Gardner mystery with AV3
+        timeout-minutes: 48
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ORYNAX_ANIMATION: 'on'
+          ORYNAX_AV3: 'on'
+          ORYNAX_EXPERIMENTAL: '1'
+          IMAGE_BUDGET_USD: '0'
+        run: |
+          python -m video_engine.generator \
+            storyboards/2026-11-20-gardner-museum-heist-1990-01-en.json \
+            --provider render3d --runs-dir runs --allow-voice-fallback
+      - name: Force non-publication and summarize manifest
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          for p in pathlib.Path("runs").glob("*/output/manifest.json"):
+              data=json.loads(p.read_text())
+              data["ready_for_publish"]=False
+              data["experimental"]=True
+              p.write_text(json.dumps(data,ensure_ascii=False,indent=2))
+              print(json.dumps({"episode":data.get("episode_id"),"status":data.get("status"),
+                                "visual_gate":data.get("visual_gate",{}).get("passed"),
+                                "animation_engine":data.get("animation",{}).get("engine"),
+                                "ready_for_publish":data["ready_for_publish"]},indent=2))
+          PY
+      - name: Upload private review artefacts (no publishing)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gardner-2d-review-${{ github.run_number }}
+          path: |
+            runs/*/output/final.mp4
+            runs/*/output/manifest.json
+            runs/*/output/contact_sheet.jpg
+            runs/*/output/cover.jpg
+            runs/*/output/subs.srt
+            runs/*/work/*
+          if-no-files-found: warn
+          retention-days: 7
