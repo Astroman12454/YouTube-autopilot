@@ -40,7 +40,7 @@ jobs:
           path: release-asset
       - name: Run publisher safety regression tests
         run: python3 -m unittest discover -s publisher -p 'test_*publish*.py' -v
-      - name: Owner-scoped release: SHA256, QA, editorial, duplicate checks and Buffer
+      - name: "Owner-scoped release: SHA256, QA, editorial, duplicate checks and Buffer"
         run: PYTHONPATH=publisher python3 publisher/one_time_monalisa_release.py
       - name: Record release outcome if any
         if: always()
