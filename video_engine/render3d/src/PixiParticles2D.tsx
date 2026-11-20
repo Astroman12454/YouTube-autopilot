@@ -32,17 +32,18 @@ export const PixiParticles2D: React.FC<{preset: Preset;t:number}> = ({preset,t})
     let alive = true, finished = false;
     const finish=()=>{if(!finished){finished=true;continueRender(handle)}};
     import("pixi.js").then(async ({Application,Graphics}) => {
-        app = new Application();
-        await app.init({width:W,height:H,backgroundAlpha:0,antialias:false,preference:"webgl"});
-        if(!alive){app.destroy(true);finish();return}
-        app.ticker.stop();
+        const instance = new Application();
+        app = instance;
+        await instance.init({width:W,height:H,backgroundAlpha:0,antialias:false,preference:"webgl"});
+        if(!alive){instance.destroy(true);finish();return}
+        instance.ticker.stop();
         const gfx=new Graphics();
         gfxRef.current=gfx;
-        app.stage.addChild(gfx);
-        appRef.current=app;
-        if(mount.current) mount.current.appendChild(app.canvas);
+        instance.stage.addChild(gfx);
+        appRef.current=instance;
+        if(mount.current) mount.current.appendChild(instance.canvas);
         draw(gfx,latest.current.preset,latest.current.t);
-        app.renderer.render({container:app.stage});
+        instance.renderer.render({container:instance.stage});
         finish();
       }).catch(()=>finish());
     return ()=>{alive=false;finish();if(app && appRef.current===app){app.destroy(true);appRef.current=null;gfxRef.current=null}};
