@@ -1,0 +1,19 @@
+{
+  "episode_id": "2026-11-18-lindbergh-ransom-1932-02-en",
+  "editorial_approved": true,
+  "visual_approved": true,
+  "video_sha256": "b278101b60127f3c0ed3528db7a77b47d1d69c2ac8adeb1b97e32671b92f405d",
+  "approved_channels": [
+    "youtube",
+    "tiktok",
+    "instagram"
+  ],
+  "authorization": "ORYNAX_APPROVE_LIVE",
+  "reviewed_at": "2026-11-20",
+  "review_scope": "Independent limited review of all 12 contact-sheet samples of the exact revised MP4, complete English SRT narration, renderer visual gate and manifest technical checks. This does not certify every unsampled frame, audio playback or platform publishing. Approved only for a controlled deduplicated publication following publisher/publication_gate.py and two-distinct-videos/day policy.",
+  "review_sources": [
+    "https://www.fbi.gov/history/cases-and-criminals/lindbergh-kidnapping",
+    "https://www.fbi.gov/history/artifacts/lindbergh-kidnapping-gas-can"
+  ],
+  "approval_scope": "One future controlled Buffer publication per platform, after read-before-write duplicate claims and current daily quota check. Not an unrestricted self-publishing approval."
+}

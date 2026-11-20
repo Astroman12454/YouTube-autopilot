@@ -2,7 +2,7 @@
   "episode_id": "2026-11-18-lindbergh-ransom-1932-02-en",
   "brand": "ORYNAX",
   "language": "en",
-  "editorial_approved": false,
+  "editorial_approved": true,
   "case_name": "The Ransom Bill That Solved a Famous Kidnapping",
   "verified_summary": "Charles Lindbergh Jr., aged 20 months, was abducted from the family's New Jersey home on March 1, 1932. Investigators found a ransom note demanding $50,000 by the nursery window. Investigators found ladder sections outside the nursery window. Ransom money included traceable gold certificates. In September 1934, a gas-station payment with ransom money helped lead investigators to Bruno Hauptmann. Bruno Richard Hauptmann was convicted of first-degree murder in February 1935.",
   "sources": [
@@ -11,31 +11,31 @@
     "https://www.fbi.gov/history/cases-and-criminals/lindbergh-kidnapping"
   ],
   "hooks": {
-    "youtube": "The The Ransom Bill That Solved a Famous Kidnapping: The Documented Case",
-    "tiktok": "Inside the The Ransom Bill That Solved a Famous Kidnapping investigation",
-    "instagram": "ORYNAX Case Files: The Ransom Bill That Solved a Famous Kidnapping"
+    "youtube": "The Ransom Bill That Helped Solve the Lindbergh Kidnapping #Shorts",
+    "tiktok": "A Ransom Bill Led Police to a Kidnapper",
+    "instagram": "Lindbergh: The Ransom Money That Exposed a Suspect"
   },
   "hashtags": {
     "youtube": [
-      "#TheRansomBill",
       "#TrueCrime",
+      "#CrimeHistory",
       "#Shorts"
     ],
     "tiktok": [
-      "#TheRansomBill",
       "#TrueCrimeTok",
-      "#CaseFiles",
-      "#Orynax"
+      "#CrimeHistory",
+      "#ORYNAX"
     ],
     "instagram": [
-      "#TheRansomBill",
       "#CrimeHistory",
+      "#TrueCrime",
       "#IllustratedDocumentary",
-      "#Orynax"
+      "#ORYNAX"
     ]
   },
   "editorial_notes": [
-    "Auto-generated exclusively from sourced storyboard claims.",
-    "Independent final audiovisual and factual approval outstanding."
+    "Independent limited sample check of contact_sheet.jpg and complete subs.srt from renders branch on 2026-11-20.",
+    "Source-anchored narration consistent with editorial summary. Generic illustrated reconstructions are not documentary footage.",
+    "Title and hashtag placeholders corrected; claims requiring ongoing live verification are avoided."
   ]
 }
