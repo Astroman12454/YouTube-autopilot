@@ -118,6 +118,7 @@ jobs:
         working-directory: video_engine/render3d
         run: |
           npm ci --no-audit --no-fund
+          npm run setup:premium2d
           npx remotion browser ensure
 
       - name: Caché del modelo de subtítulos
