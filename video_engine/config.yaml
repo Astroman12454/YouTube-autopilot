@@ -69,3 +69,8 @@ music:
 # Director visual: Gemini (texto, cupo gratuito) diseña cada lugar a partir del guion; si falla, escenarios base.
 visual_director:
   enabled: true
+
+# Escenas vivas (director de animación). Despliegue gradual: apagado en la producción diaria hasta que Luis
+# apruebe el piloto; en ejecuciones manuales se elige con el input "animation" (ORYNAX_ANIMATION=on|off manda).
+animation:
+  enabled: false

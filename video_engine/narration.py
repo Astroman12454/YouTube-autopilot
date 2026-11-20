@@ -8,6 +8,8 @@
 """
 from __future__ import annotations
 
+import json
+
 import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -117,6 +119,16 @@ def _single_call_segments(sb, cfg, work_dir: Path, usable: list, allow_fallback:
     files = [_cut(full, st, en, work_dir / f"seg_{i + 1:02d}_{seg['scene_id']}.wav")
              for i, (seg, (st, en)) in enumerate(zip(usable, bounds))]
     log.log("voice_single_call", engine=used, cut=method, bounds=[(round(a, 2), round(b, 2)) for a, b in bounds])
+    # marcas por palabra relativas al inicio de cada corte: el director de animación sincroniza acciones con ellas
+    words, idx = [], 0
+    for seg, n, (st, _en) in zip(usable, counts, bounds):
+        words.append({"scene_id": seg["scene_id"],
+                      "words": [[round(max(0.0, w[0] - st), 3), w[2]] for w in timed[idx:idx + n]]})
+        idx += n
+    try:
+        (work_dir / "words.json").write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
+    except Exception:  # noqa: BLE001 — opcional
+        pass
     return files, used, method
 
 

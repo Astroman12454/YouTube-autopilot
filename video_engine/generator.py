@@ -307,6 +307,24 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     if provider.capabilities.flexible_durations and sb["narration"].get("segments"):
         audio_led_timing(sb, plan, cfg, run_dir, allow_voice_fallback, log, state, manifest)
 
+    # escenas vivas: cámara, acciones sincronizadas con la palabra que las motiva, ambiente y sonido
+    from . import animation_director as anim_dir
+    if anim_dir.enabled(cfg) and provider.name == "render3d":
+        try:
+            words = anim_dir.load_words(run_dir / "work")
+            for sc in sb["scenes"]:
+                sc["_text"] = " ".join(g["text"] for g in sb["narration"].get("segments", []) if g.get("scene_id") == sc["scene_id"])
+            durs = {sp.scene_id: sp.timeline_s or sp.duration_s for sp in plan.scenes}
+            sb, areport = anim_dir.direct(sb, durs, words, _mood(sb), lead=SEGMENT_LEAD_S)
+            manifest["animation"] = {"engine": "v2", "words_synced": bool(words), **areport}
+            log.log("animation_director", actions=areport["actions_total"], synced=bool(words))
+        except Exception as err:  # noqa: BLE001 — vuelta segura al motor anterior
+            manifest["animation"] = {"engine": "v1", "error": str(err)[:200]}
+            for sc in sb["scenes"]:
+                sc.pop("animation", None)
+    else:
+        manifest["animation"] = {"engine": "v1"}
+
     generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log, max_attempts, cfg)
 
     for sp in plan.scenes:
@@ -409,6 +427,20 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     except Exception as err:  # noqa: BLE001 — si no se puede analizar, no se aprueba
         fqa = {"passed": False, "blocking": [{"code": "F00", "detail": f"análisis de fotogramas falló: {str(err)[:200]}"}]}
     sheet = contact_sheet(final, out_dir / "contact_sheet.jpg")
+    # escenas vivas: movimiento por plano, repetición de acciones y audio (pico verdadero)
+    from .motion_qa import audio_report, motion_report, repetition_report
+    try:
+        spans = [(sp.scene_id, scene_starts[sp.scene_id], sp.timeline_s) for sp in passed]
+        manifest.setdefault("qa_live", {})["motion"] = motion_report(final, spans)
+        manifest["qa_live"]["repetition"] = repetition_report(sb["scenes"])
+        aud = audio_report(final)
+        manifest["qa_live"]["audio"] = aud
+        if aud.get("clipping"):
+            gate_block = list(gate_block) + [{"code": "A01", "detail": f"saturación: pico verdadero {aud['true_peak_dbtp']} dBTP"}]
+        for sid in manifest["qa_live"]["motion"].get("static_scenes", []):
+            manifest["warnings"].append(f"{sid}: plano quieto más de 2 s")
+    except Exception as err:  # noqa: BLE001 — el informe es opcional; la puerta visual sigue mandando
+        manifest.setdefault("qa_live", {})["error"] = str(err)[:200]
     manifest["visual_gate"] = {"passed": bool(fqa["passed"] and not gate_block),
                                "storyboard_blocking": gate_block, "frame_qa": fqa,
                                "contact_sheet": str(sheet) if sheet else None}
@@ -422,6 +454,11 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
                                          and not nar.overflow and "extra_speech" not in manifest["voice"]
                                          and len(set(nar.engines)) == 1
                                          and manifest["visual_gate"]["passed"])
+    import os as _os
+    if _os.environ.get("ORYNAX_EXPERIMENTAL") in ("1", "true"):
+        # piloto/experimento: nunca publicable, aunque pase todos los controles
+        manifest["experimental"] = True
+        manifest["ready_for_publish"] = False
     return finish("succeeded" if qa["passed"] else "failed")
 
 

@@ -109,7 +109,7 @@ def final_mix(video: Path, narration: Path, subs_ass: Path | None, dest: Path, n
     if music:
         mus_idx = len(inputs); inputs.append(music)
     pad = f"apad=whole_dur={vdur:.3f},atrim=0:{vdur:.3f}"
-    nsplit = 3 if music else 2
+    nsplit = 2 + (1 if music else 0) + (1 if sfx else 0)
     afilter = (
         pre +
         f"[1:a]aresample=48000,aformat=channel_layouts=stereo,{VOICE_CHAIN},adelay={delay_ms}|{delay_ms},{pad}[nar];"
@@ -119,7 +119,8 @@ def final_mix(video: Path, narration: Path, subs_ass: Path | None, dest: Path, n
     )
     mix = ["[ducked]", "[nar2]"]
     if fx_idx is not None:
-        afilter += f"[{fx_idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.6,{pad}[fx];"
+        afilter += (f"[{fx_idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.8,{pad}[fx0];"
+                    f"[fx0][nar{nsplit}]sidechaincompress=threshold=0.04:ratio=2:attack=15:release=250[fx];")
         mix.append("[fx]")
     if mus_idx is not None:
         # música: graves y agudos intactos, hueco en la banda de la voz y ducking suave (sigue presente entre frases)

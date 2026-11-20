@@ -540,3 +540,81 @@ def test_director_keeps_inserts_and_prop_scenes():
     assert keeps_own_set({"staging": {"setting": "nursery_exterior_1932", "props": ["ladder"]}})
     assert keeps_own_set({"staging": {"setting": "generated", "spec_locked": True}})
     assert not keeps_own_set({"staging": {"setting": "street_night", "props": []}})
+
+
+def test_animation_catalog_matches_living():
+    import re
+    from pathlib import Path
+    from video_engine import animation_director as ad
+    src = (Path(__file__).resolve().parents[1] / "render3d" / "src" / "Living.tsx").read_text()
+
+    def keys(block):
+        body = src.split(f"const {block}: Record<string")[1].split("\n};")[0]
+        return set(re.findall(r"^  ([a-z_]+): \(", body, re.M))
+    assert set(ad.WORLD_ACTIONS) == keys("WORLD")
+    assert set(ad.SCREEN_ACTIONS) == keys("SCREEN")
+    assert set(ad.AMBIENTS) == keys("AMBIENT")
+
+
+def test_animation_director_syncs_to_spoken_word():
+    from video_engine import animation_director as ad
+    sc = {"scene_id": "s03", "shot_type": "reconstruction_3d", "visual_prompt": "1962 prison cell with a ventilation grille",
+          "staging": {"setting": "prison_corridor"}}
+    words = [[0.0, "Over"], [0.3, "months,"], [0.7, "they"], [0.9, "widened"], [1.4, "the"], [1.6, "vent"], [1.9, "openings"]]
+    used = {}
+    a = ad.sanitize(ad.plan_scene(sc, words, 4.0, 0.12, "mystery", 2, used, [], None), 4.0)
+    types = [x["type"] for x in a["actions"]]
+    assert types[0] == "grate_open"
+    assert abs(a["actions"][0]["at"] - (0.12 + 0.9 - 0.08)) < 0.01      # cae cuando dice "widened"
+    assert a["pattern"] == "reveal" and len(a["camera"]) >= 3
+    assert a["sfx"][0]["sound"] == "metal_scrape"
+    assert a["bed"] == "prison_tone" and "flicker" in a["ambient"]
+
+
+def test_animation_director_avoids_repetition_and_respects_storyboard():
+    from video_engine import animation_director as ad
+    sb = {"scenes": [{"scene_id": f"s{i}", "shot_type": "reconstruction_3d", "staging": {"setting": "street_night"}} for i in range(6)]
+          + [{"scene_id": "s9", "shot_type": "document", "board": {}},
+             {"scene_id": "s10", "shot_type": "reconstruction_3d", "animation": {"version": 1, "actions": [{"type": "nope", "at": 1}, {"type": "door_open", "at": 99}]}}]}
+    words = {f"s{i}": [[0.2, "The"], [0.5, "car"], [0.9, "drove"], [1.2, "away"]] for i in range(6)}
+    out, rep = ad.direct(sb, {f"s{i}": 4 for i in range(6)} | {"s9": 3, "s10": 3}, words, "heist")
+    n = sum(1 for sc in out["scenes"] for a in (sc.get("animation") or {}).get("actions", []) if a["type"] == "vehicle_pass")
+    assert n <= ad.MAX_PER_VIDEO
+    pats = [sc["animation"]["pattern"] for sc in out["scenes"][:6]]
+    assert all(a != b for a, b in zip(pats, pats[1:]))                   # la cámara no repite patrón seguido
+    assert out["scenes"][6]["animation"]["actions"] == []                  # los paneles no reciben acciones
+    s10 = out["scenes"][7]["animation"]["actions"]
+    assert [a["type"] for a in s10] == ["door_open"] and s10[0]["at"] <= 2.7  # el storyboard manda, saneado
+
+
+def test_sound_design_levels():
+    import numpy as np
+    from video_engine import sound_design as sd
+    for name, fn in sd.EVENTS.items():
+        out = fn()
+        x = out[0] if isinstance(out, tuple) else out
+        assert np.isfinite(x).all() and 0 < np.max(np.abs(x)) <= sd.REF_PEAK + 1e-6, name
+    L, R = sd.render_scene({"bed": "prison_tone", "sfx": [{"sound": "metal_scrape", "at": 1.0, "gain_db": -4},
+                                                          {"sound": "car_pass", "at": 0.2, "gain_db": -6}]}, 4.0)
+    assert len(L) == 4 * sd.SR and np.max(np.abs(L)) < 0.5 and np.max(np.abs(R)) < 0.5
+
+
+def test_motion_qa_detects_static(tmp_path):
+    import subprocess
+    from video_engine.motion_qa import motion_report
+    v = tmp_path / "v.mp4"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "color=gray:s=216x384:d=4,format=yuv420p",
+                    "-f", "lavfi", "-i", "testsrc=s=216x384:d=4", "-filter_complex", "[0][1]concat=n=2:v=1", str(v)], check=True)
+    r = motion_report(v, [("a", 0, 4), ("b", 4, 4)])
+    assert "a" in r["static_scenes"] and "b" not in r["static_scenes"]
+
+
+def test_animation_switch(monkeypatch):
+    from video_engine import animation_director as ad
+    monkeypatch.delenv("ORYNAX_ANIMATION", raising=False)
+    assert ad.enabled({"animation": {"enabled": False}}) is False
+    assert ad.enabled({"animation": {"enabled": True}}) is True
+    monkeypatch.setenv("ORYNAX_ANIMATION", "on")
+    assert ad.enabled({"animation": {"enabled": False}}) is True
+    monkeypatch.setenv("ORYNAX_ANIMATION", "off")
+    assert ad.enabled({"animation": {"enabled": True}}) is False

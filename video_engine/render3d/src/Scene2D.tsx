@@ -10,6 +10,7 @@ import type { SceneProps, Figure, Traits } from "./Scene3D";
 import { ComposedBack, ComposedFront } from "./Composer";
 import { GradeOverlay, gradeFilter } from "./Grade";
 import { HookTitle } from "./HookTitle";
+import { ScreenActions, WorldActions, cameraAt } from "./Living";
 
 const W = 1080;
 const H = 1920;
@@ -935,6 +936,12 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
     fy = GROUND - 430;
     zoomBg = 1.5 + 0.08 * p; zoomFg = 1.6 + 0.12 * p;
   }
+  // escena viva: si el director de animación definió fotogramas clave, mandan sobre el movimiento por defecto
+  const ck = cameraAt(props.animation?.camera, t);
+  if (ck) {
+    zoomBg = ck.zoom; zoomFg = 1 + (ck.zoom - 1) * 1.25 + 0.02;   // el primer plano se mueve más: paralaje
+    panX = 0; fx = W / 2 + ck.x; fy = H * 0.55 + ck.y;
+  }
   // entrada: golpe de zoom corto en lugar de fundido a negro (mantiene el ritmo); el primer plano, más fuerte
   const kick = props.hook ? 0.22 : 0.08;
   const punch = 1 + kick * (1 - Easing.out(Easing.cubic)(Math.min(1, frame / (props.hook ? 10 : 7))));
@@ -989,8 +996,10 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "police_station" && <StationDesk />}
           {props.setting === "security_desk_night" && <GuardDesk />}
           {props.setting === "generated" && props.spec && <ComposedFront spec={props.spec} t={t} />}
+          <WorldActions anim={props.animation} t={t} />
         </g>
       </svg>
+      <ScreenActions anim={props.animation} t={t} />
       <GradeOverlay mood={props.mood} />
       <HookTitle text={props.hook ? props.hook_text : null} />
       <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
