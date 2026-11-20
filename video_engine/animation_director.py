@@ -149,7 +149,7 @@ def _target(action: str, scene: dict) -> tuple[float, float]:
     defaults = {"grate_open": (0.5, 0.64), "evidence_highlight": (0.5, 0.66), "door_open": (0.8, 0.72),
                 "clock_spin": (0.78, 0.24), "raft_drift": (0.2, 0.8), "object_drop": (0.42, 0.8),
                 "vehicle_pass": (0.5, 0.78), "flashlight_sweep": (0.32, 0.62), "searchlight_sweep": (0.86, 0.16),
-                "map_pin": (0.5, 0.55), "photo_drop": (0.62, 0.58)}
+                "map_pin": (0.5, 0.55), "photo_drop": (0.72, 0.3)}
     return defaults.get(action, (0.5, 0.6))
 
 
@@ -225,7 +225,7 @@ def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx
     # 2b) presentación de personas (varios nombres propios) → ficha/foto que cae, sin rostro
     names = re.findall(r"(?<!^)(?<![.!?] )\b[A-Z][a-z]{2,}\b", text)
     if shot == "reconstruction_3d" and not actions and len(set(names)) >= 2 and used.get("photo_drop", 0) < 2 and "photo_drop" not in prev:
-        actions.append({"type": "photo_drop", "at": _cue_time(names[0].lower(), words, dur, lead) or 0.6, "x": 0.62, "y": 0.56,
+        actions.append({"type": "photo_drop", "at": _cue_time(names[0].lower(), words, dur, lead) or 0.6, "x": 0.72, "y": 0.3,
                         "intensity": "low", "why": "names"})
     # 3) planos largos sin acción: un evento discreto a mitad (sombra en historias tensas, si no, nada forzado)
     if shot == "reconstruction_3d" and dur >= 3.6 and not actions and mood in TENSE and used.get("shadow_pass", 0) < 2 and "shadow_pass" not in prev:

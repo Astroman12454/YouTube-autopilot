@@ -242,7 +242,7 @@ const SCREEN: Record<string, (a: Action, t: number) => React.ReactNode> = {
     const p = Easing.out(Easing.back(1.4))(prog(t, a, 0.6));
     if (!live(t, a)) return null;
     return (
-      <g transform={`translate(${(a.x ?? 0.62) * W} ${(a.y ?? 0.58) * H}) rotate(${8 - 4 * p}) scale(${1.25 - 0.25 * p})`} opacity={clamp01(p * 2)}>
+      <g transform={`translate(${(a.x ?? 0.72) * W} ${(a.y ?? 0.3) * H}) rotate(${8 - 4 * p}) scale(${(1.25 - 0.25 * p) * 0.72})`} opacity={clamp01(p * 2)}>
         <rect x={-180} y={-220} width={360} height={430} fill="#f4f1ea" stroke={INK} strokeWidth={5} />
         <rect x={-150} y={-190} width={300} height={300} fill="#3a3f45" />
         <circle cx={0} cy={-60} r={60} fill="#20242a" /><path d="M -110 110 Q 0 -10 110 110 Z" fill="#20242a" />

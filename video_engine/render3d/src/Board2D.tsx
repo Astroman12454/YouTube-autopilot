@@ -304,12 +304,15 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
 /** Entrada con golpe de zoom y destello (sin fundido a negro); más fuerte si es el primer plano del vídeo. */
 export const Board2D: React.FC<Board2DProps> = (props) => {
   const frame = useCurrentFrame();
+  const { durationInFrames: total } = useVideoConfig();
+  // empuje lento continuo: el panel nunca se queda congelado cuando terminan sus animaciones internas
+  const drift = 1 + 0.07 * Math.min(1, frame / Math.max(total - 1, 1));
   const kick = props.hook ? 0.2 : 0.07;
   const punch = 1 + kick * (1 - Math.min(1, frame / (props.hook ? 10 : 7)) ** 0.5);
   const flash = interpolate(frame, [0, props.hook ? 6 : 3], [props.hook ? 0.5 : 0.15, 0], { extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <AbsoluteFill style={{ transform: `scale(${punch})`, filter: gradeFilter(props.mood, frame).replace(/saturate\(([\d.]+)\)/, (_, v) => `saturate(${Math.min(1, Number(v) + 0.25)})`) }}><Board2DInner {...props} /></AbsoluteFill>
+      <AbsoluteFill style={{ transform: `scale(${punch * drift}) translateY(${-14 * (drift - 1) / 0.07}px)`, filter: gradeFilter(props.mood, frame).replace(/saturate\(([\d.]+)\)/, (_, v) => `saturate(${Math.min(1, Number(v) + 0.25)})`) }}><Board2DInner {...props} /></AbsoluteFill>
       <GradeOverlay mood={props.mood} strength={0.6} />
       <HookTitle text={props.hook ? props.hook_text : null} />
       <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
