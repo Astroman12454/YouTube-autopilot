@@ -24,7 +24,7 @@ from pathlib import Path
 WORLD_ACTIONS = ["figures_cross", "raft_launch", "grate_stuck", "painting_lift", "painting_hide", "figure_walk",   # AV3 (las coloca av3.py, no RULES)
                  "grate_open", "door_open", "raft_drift", "vehicle_pass", "shadow_pass", "flashlight_sweep",
                  "searchlight_sweep", "evidence_highlight", "light_on", "light_off", "clock_spin", "object_drop"]
-SCREEN_ACTIONS = ["document_slide", "letter_unfold", "photo_drop", "newspaper_spin", "map_pin", "connect_line", "date_stamp"]
+SCREEN_ACTIONS = ["ink_morph", "document_slide", "letter_unfold", "photo_drop", "newspaper_spin", "map_pin", "connect_line", "date_stamp"]
 AMBIENTS = ["rain", "fog_drift", "smoke", "water_shimmer", "blinds_shadow", "car_lights", "flicker", "embers"]
 ACTIONS = WORLD_ACTIONS + SCREEN_ACTIONS
 
@@ -53,6 +53,7 @@ RULES = [
     ("newspaper_spin", ["newspaper", "headline", "headlines", "press", "reported", "nation", "public"], 6),
     ("map_pin", ["map", "miles", "border", "traveled", "crossed", "flew", "landed"], 5),
     ("connect_line", ["linked", "connected", "traced", "tied", "matched", "clues", "evidence", "pattern", "lead"], 7),
+    ("ink_morph", ["revealed", "discovered", "uncovered", "exposed"], 5),
     ("evidence_highlight", ["dummy", "head", "pillow", "found", "discovered", "clue", "detail", "fingerprint", "proof"], 8),
     ("door_open", ["door", "entered", "broke in", "walked in", "opened", "vault", "inside"], 7),
     ("vehicle_pass", ["car", "truck", "van", "drove", "getaway", "vehicle", "highway", "taxi"], 7),
