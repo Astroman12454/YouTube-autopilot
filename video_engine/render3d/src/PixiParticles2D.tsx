@@ -3,11 +3,11 @@
  * Uses the same Remotion frame as every other ORYNAX layer.
  */
 import React, {useEffect, useRef, useState} from "react";
-import {Application, Graphics} from "pixi.js";
+import type {Application as PixiApp, Graphics as PixiGraphics} from "pixi.js";
 import {continueRender, delayRender} from "remotion";
 type Preset = "rain" | "dust";
 const W = 1080, H = 1920;
-function draw(g: Graphics, preset: Preset, t: number) {
+function draw(g: PixiGraphics, preset: Preset, t: number) {
   g.clear();
   const n = preset === "rain" ? 80 : 38;
   for (let i=0;i<n;i++) {
@@ -22,17 +22,18 @@ function draw(g: Graphics, preset: Preset, t: number) {
 }
 export const PixiParticles2D: React.FC<{preset: Preset;t:number}> = ({preset,t}) => {
   const mount = useRef<HTMLDivElement>(null);
-  const appRef = useRef<Application|null>(null);
-  const gfxRef = useRef<Graphics|null>(null);
+  const appRef = useRef<PixiApp|null>(null);
+  const gfxRef = useRef<PixiGraphics|null>(null);
   const latest = useRef({preset,t});
   latest.current={preset,t};
   const [handle] = useState(() => delayRender("Initialize PixiJS deterministic particle layer"));
   useEffect(() => {
-    const app = new Application();
+    let app: PixiApp | null = null;
     let alive = true, finished = false;
     const finish=()=>{if(!finished){finished=true;continueRender(handle)}};
-    app.init({width:W,height:H,backgroundAlpha:0,antialias:false,preference:"webgl"})
-      .then(()=>{
+    import("pixi.js").then(async ({Application,Graphics}) => {
+        app = new Application();
+        await app.init({width:W,height:H,backgroundAlpha:0,antialias:false,preference:"webgl"});
         if(!alive){app.destroy(true);finish();return}
         app.ticker.stop();
         const gfx=new Graphics();
@@ -44,7 +45,7 @@ export const PixiParticles2D: React.FC<{preset: Preset;t:number}> = ({preset,t})
         app.renderer.render({container:app.stage});
         finish();
       }).catch(()=>finish());
-    return ()=>{alive=false;finish();if(appRef.current===app){app.destroy(true);appRef.current=null;gfxRef.current=null}};
+    return ()=>{alive=false;finish();if(app && appRef.current===app){app.destroy(true);appRef.current=null;gfxRef.current=null}};
   },[handle]);
   useEffect(()=>{
     const app=appRef.current, gfx=gfxRef.current;
