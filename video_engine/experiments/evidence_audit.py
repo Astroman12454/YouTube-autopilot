@@ -72,6 +72,14 @@ def main(out: Path) -> int:
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error",
                     *sum((["-i", str(x)] for x in images), []),
                     "-filter_complex", ";".join(f"[{i*2}:v][{i*2+1}:v]hstack=inputs=2[r{i}]" for i in range(len(CASES))) + ";" + "".join(f"[r{i}]" for i in range(len(CASES))) + f"vstack=inputs={len(CASES)}", str(out / "comparison.png")], check=True)
+    # Real phone-size previews: legibility should survive a 270px-wide export.
+    # Reuse the already-rendered frames; no additional provider calls.
+    for family in ("case_file", "person_sheet"):
+        original = out / f"{family}_final.png"
+        mobile = out / f"{family}_phone.png"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error",
+                        "-i", str(original), "-vf", "scale=270:480:flags=lanczos",
+                        "-frames:v", "1", str(mobile)], check=True)
     print(out)
     return 0
 
