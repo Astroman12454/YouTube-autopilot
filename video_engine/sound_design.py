@@ -183,6 +183,31 @@ def footstep_gravel(seed=31):
     return _norm(thump * 0.8 + _lp(grit, 2) * 0.9)
 
 
+def footstep_wood(seed=51):
+    """Pisada interior: suela y breve resonancia de tablón, sin gravilla."""
+    t = _t(.23)
+    n = _rng(seed).uniform(-1, 1, len(t))
+    thump = np.sin(2 * np.pi * 105 * t) * np.exp(-t * 30)
+    knock = np.sin(2 * np.pi * 280 * t) * np.exp(-t * 42) * .3
+    return _norm((thump * .85 + knock + _lp(n, 20) * .18) * np.minimum(1, t / .002))
+
+
+def footstep_stone(seed=52):
+    """Suela sobre baldosa: ataque duro, cola muy corta y seca."""
+    t = _t(.15)
+    n = _rng(seed).uniform(-1, 1, len(t))
+    x = np.sin(2 * np.pi * 190 * t) * .55 + _hp(n, 4) * .24
+    return _norm(x * _env(len(t), .001, .025))
+
+
+def footstep_soft(seed=53):
+    """Alfombra: contacto amortiguado, sin resonancia metálica."""
+    t = _t(.16)
+    n = _rng(seed).uniform(-1, 1, len(t))
+    x = np.sin(2 * np.pi * 70 * t) * .4 + _lp(n, 65) * .2
+    return _norm(x * _env(len(t), .004, .035))
+
+
 def paddle_splash(seed=32):
     """Palada: entrada de la pala (chapoteo) y arrastre del agua."""
     t = _t(0.7)
@@ -277,7 +302,7 @@ EVENTS = {"metal_scrape": metal_scrape, "door_creak": door_creak, "water_lap": w
           "tension_swell": tension_swell, "switch_click": switch_click, "low_hum": low_hum, "reveal_hit": reveal_hit,
           "clock_tick": clock_tick, "metal_clatter": metal_clatter, "paper_slide": paper_slide, "paper_unfold": paper_unfold,
           "photo_flick": photo_flick, "paper_whoosh": paper_whoosh, "pin": pin, "string_pull": string_pull, "stamp": stamp,
-          "footstep_gravel": footstep_gravel, "paddle_splash": paddle_splash, "water_push": water_push,
+          "footstep_gravel": footstep_gravel, "footstep_wood": footstep_wood, "footstep_stone": footstep_stone, "footstep_soft": footstep_soft, "paddle_splash": paddle_splash, "water_push": water_push,
           "grate_rattle": grate_rattle, "searchlight_on": searchlight_on, "foghorn": foghorn,
           "pen_scratch": pen_scratch, "tool_tap": tool_tap, "cloth_rustle": cloth_rustle,
           "soft_thud": soft_thud, "lid_creak": lid_creak, "lid_latch": lid_latch}
