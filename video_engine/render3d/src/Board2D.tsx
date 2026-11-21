@@ -199,7 +199,7 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
         <div style={{ position: "absolute", left: spineX, top: startY, width: 8, height: 1120 * interpolate(frame, [0, durationInFrames * 0.6], [0.15, 1], { extrapolateRight: "clamp" }), background: "#c8372d" }} />
         {props.title ? <div style={{ position: "absolute", top: 230, left: 0, right: 0, textAlign: "center", fontFamily: HAND, fontSize: fitFont(props.title, 900, 58, 36), color: "#f2e6c9", letterSpacing: 4, textTransform: "uppercase" }}>{props.title}</div> : null}
         {evs.map((e, i) => {
-          const a = Math.max(0.45, spring({ frame: frame - 4 - (i * durationInFrames * 0.5) / Math.max(evs.length, 1), fps, config: { damping: 14 } }));
+          const a = Math.max(0, Math.min(1, spring({ frame: frame - 4 - (i * durationInFrames * 0.5) / Math.max(evs.length, 1), fps, config: { damping: 14 } })));
           const on = i === active;
           return (
             <div key={i} style={{ position: "absolute", left: spineX - 40, top: startY + i * step - 10, opacity: a, transform: `translateX(${(1 - a) * 60}px)` }}>
@@ -307,7 +307,7 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
   }
 
   const items = props.items ?? [];
-  const appearAt = (i: number) => spring({ frame: frame + 4 - i * 4, fps, config: { damping: 12 } });
+  const appearAt = (i: number) => Math.max(0, Math.min(1, spring({ frame: frame + 4 - i * 4, fps, config: { damping: 12 } })));
   const positions = props.layout_positions ?? POS;
   const compact = items.length >= 5;
   const center = (i: number) => { const [x, y] = positions[i % positions.length] ?? POS[i % POS.length]; return [x + (compact ? 140 : 170), y + 70]; };
