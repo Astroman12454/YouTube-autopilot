@@ -358,3 +358,50 @@ def test_door_walk_uses_blended_legs_instead_of_binary_step_switch():
     assert "const stepWeight = io(seg(step, 0, .22)) * (1 - io(seg(step, .78, 1)))" in door
     assert "lerp(rest[0][0], -10 + 18 * stride, stepWeight)" in door
     assert "if (step > 0 && step < 1)" not in door
+
+
+def test_composed_mid_furniture_stops_walk_before_intersection():
+    """A mid-layer desk cannot be crossed merely by raising the actor's y."""
+    spec = {"items": [{"type": "desk", "layer": "mid", "x": .55, "scale": 1}]}
+    path = {"actions": [{"type": "actor_walk", "at": 0, "x": .15,
+                         "x2": .85, "y": g.GROUND, "scale": 1}]}
+    out, notes = g.constrain(path, "composed_office", spec, "desk")
+    walk = out["actions"][0]
+    desk_left = .55 - g.COMPOSER_HALF["desk"] * g.COMPOSER_LAYER["mid"][1] / 1080
+    assert walk["x2"] + g._half(walk) < desk_left
+    assert walk["y"] == g.GROUND
+    assert any("desk" in note and "detiene" in note for note in notes)
+
+
+def test_composed_furniture_behind_actor_does_not_stop_path():
+    """A desk behind the actor is allowed to be occluded naturally."""
+    spec = {"items": [{"type": "desk", "layer": "back", "x": .55}]}
+    front_y = g.COMPOSER_LAYER["back"][0] / 1920 + .03
+    path = {"actions": [{"type": "actor_walk", "at": 0, "x": .15,
+                         "x2": .85, "y": front_y, "scale": 1}]}
+    out, notes = g.constrain(path, "composed_office", spec, "front")
+    assert out["actions"][0]["x2"] == .85
+    assert not any("detiene antes" in note for note in notes)
+
+
+def test_composed_obstacle_uses_carried_object_clearance():
+    spec = {"items": [{"type": "table", "layer": "mid", "x": .63}]}
+    base = {"type": "actor_walk", "x": .15, "x2": .88, "y": g.GROUND, "scale": 1}
+    plain, _ = g.constrain({"actions": [base]}, "room", spec, "plain")
+    load, _ = g.constrain({"actions": [{**base, "carry": True, "kind": "painting"}]},
+                          "room", spec, "loaded")
+    assert load["actions"][0]["x2"] < plain["actions"][0]["x2"]
+
+
+def test_composed_obstacles_stop_in_either_direction_independent_of_item_order():
+    items = [{"type": "crate", "layer": "mid", "x": .37},
+             {"type": "desk", "layer": "mid", "x": .68}]
+    def stop(reversed_items, start, end):
+        spec = {"items": list(reversed(items)) if reversed_items else items}
+        anim = {"actions": [{"type": "actor_walk", "x": start, "x2": end,
+                              "scale": 1, "y": g.GROUND}]}
+        return g.constrain(anim, "room", spec, "case")[0]["actions"][0]["x2"]
+    assert stop(False, .15, .85) == stop(True, .15, .85)
+    assert stop(False, .85, .15) == stop(True, .85, .15)
+    assert stop(False, .15, .85) < .37
+    assert stop(False, .85, .15) > .68
