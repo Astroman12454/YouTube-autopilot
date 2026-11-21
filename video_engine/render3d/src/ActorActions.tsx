@@ -232,7 +232,12 @@ function actorTake(a: AA, t: number) {
   const legBlend = io(seg(u, 0.12, 0.28));
   const approaching: Pose["legs"] = walk.legs.map(([th, kn], i) =>
     [lerp(th, restLegs[i][0], legBlend), lerp(kn, restLegs[i][1], legBlend)]) as Pose["legs"];
-  const retreating = back > 0 && back < 1 ? walkPose(1 - back * 0.8).legs : restLegs;
+  // Fade the retreat stride IN and OUT; a binary branch previously made
+  // both legs jump on the first retreat frame and again on its last frame.
+  const retreatStride = walkPose(1 - back * 0.8).legs;
+  const retreatWeight = io(seg(back, 0, .18)) * (1 - io(seg(back, .82, 1)));
+  const retreating = retreatStride.map(([th, kn], i) =>
+    [lerp(restLegs[i][0], th, retreatWeight), lerp(restLegs[i][1], kn, retreatWeight)]) as Pose["legs"];
   const pose: Pose = { ...basePose,
     lean: (wall ? 4 : 16) - 9 * effort + 6 * back,
     legs: back > 0 ? retreating : approaching };
