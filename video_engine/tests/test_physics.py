@@ -139,8 +139,24 @@ def test_container_never_drawn_on_top_of_furniture():
 
 
 def test_draw_order_people_then_foreground_in_both_paths():
+    """personas → muebles delanteros (clásicos, compuestos, set premium, biblioteca) → capa front, en las dos rutas."""
     s2d = (SRC / "Scene2D.tsx").read_text()
-    av3 = s2d.index('<WorldActions anim={anim} t={t} layer="fg" />')
-    assert av3 < s2d.index("<ComposedFront spec={spec3!}") and av3 < s2d.index("{premiumSet && <SetFront", av3 - 400)
-    classic = s2d.index("<WorldActions anim={props.animation} t={t} />")
-    assert classic < s2d.index("<ComposedFront spec={props.spec}") < s2d.index('<WorldActions anim={props.animation} t={t} layer="front" />')
+    for start in (s2d.index("{figs3.map("), s2d.index("{figs.map(")):
+        block = s2d[start:start + 2600]
+        people = block.index("<WorldActions")
+        for furniture in ("<ShopCounter />", "<OfficeDesk />", "<CourtTable />", "<ComposedFront", "<SetFront"):
+            assert people < block.index(furniture), furniture
+        assert block.index("front.svg") < block.index('layer="front" />')
+
+
+def test_insert_close_up_has_no_people():
+    from video_engine import actor_director as ad
+    out, notes = g.constrain({"actions": [{"type": "actor_examine", "at": 0, "x": 0.4, "y": 0.72}, {"type": "document_slide", "at": 0}]}, "insert")
+    assert [a["type"] for a in out["actions"]] == ["document_slide"] and notes
+    assert ad.direct_scene({"cast": [{"cast_id": "a", "name": "A"}], "narration": {"segments": []}}, {"scene_id": "s", "staging": {"setting": "insert", "figures": [{"cast_id": "a"}]}}, {}, 4, []) is None
+
+
+def test_classic_counters_hide_people_behind_them_but_not_floor_actions():
+    out, _ = g.constrain({"actions": [{"type": "actor_stash", "at": 0, "cx": 0.7, "cy": 0.724, "y": 0.724, "scale": 1}]}, "shop_day")
+    a = out["actions"][0]
+    assert a["layer"] == "front" and a["y"] > g.CLASSIC_OCCLUDERS["shop_day"][0][3] - 0.001

@@ -93,8 +93,19 @@ def composer_solids(spec: dict | None) -> list[tuple[float, float, float, str]]:
     return out
 
 
+# muebles delanteros macizos de los decorados clásicos de Scene2D [x0, top, x1, bottom] (medidos de su dibujo)
+CLASSIC_OCCLUDERS = {
+    "shop_day": [[0.417, 0.615, 1.0, 0.745]], "pharmacy_1982": [[0.0, 0.661, 1.0, 0.849]],
+    "gas_station_1934": [[0.333, 0.62, 1.0, 0.854]], "ticket_counter_1971": [[0.0, 0.625, 1.0, 0.859]],
+    "courtroom": [[0.519, 0.651, 1.0, 0.807]], "newsroom": [[0.0, 0.677, 0.685, 0.854]],
+    "police_station": [[0.0, 0.656, 0.574, 0.856]], "security_desk_night": [[0.0, 0.635, 1.0, 0.855]],
+}
+
+
 def occluders_of(setting: str) -> list[list[float]]:
     s = str(setting or "")
+    if s in CLASSIC_OCCLUDERS:
+        return [list(o) for o in CLASSIC_OCCLUDERS[s]]
     if not s.startswith("lib:"):
         return []
     from .asset_library import background_info
@@ -140,6 +151,10 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
     floor = floor_of(setting, set_anchors)
     solids = _solids(spec)
     acts = [dict(a) for a in anim["actions"]]
+    if setting == "insert" and any(a.get("type") in PEOPLE for a in acts):
+        # plano de detalle de objetos a gran escala: una persona entera delante tiene una escala imposible
+        notes.append(f"{sid}: plano de detalle (insert) sin personas")
+        acts = [a for a in acts if a.get("type") not in PEOPLE]
     people = [a for a in acts if a.get("type") in PEOPLE]
     for a in people:
         # 1) suelo: nunca por encima de la línea de suelo; poca profundidad hacia cámara; sin cambiar de altura al andar
@@ -209,7 +224,7 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
         if hit:   # un mueble puede ser varios bloques (tablero + cuerpo): cuenta el borde inferior del conjunto
             bottom = max(o[3] for o in hit)
             a["layer"] = "front"
-            a["y"] = round(min(floor + DEPTH, max(floor, bottom + 0.01)), 4)
+            a["y"] = round(min(floor + DEPTH - 0.0001, max(floor, bottom + 0.01)), 4)
             if a["type"] == "actor_stash":
                 a["cy"] = a["y"]
             notes.append(f"{sid}: {a['type']} quedaba tapado por el primer término (hasta y={bottom:.2f}) → delante")

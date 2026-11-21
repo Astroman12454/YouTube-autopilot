@@ -1026,6 +1026,8 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
             <g transform={tf(zoomFg)}>
           {figs3.map((f) => <Person key={f.id} f={f} t={t} total={total} />)}
+              {/* personas antes que los muebles delanteros del decorado (mostradores, mesas): quedan detrás de ellos */}
+              <WorldActions anim={anim} t={t} layer="fg" />
           {props.setting === "shop_day" && <ShopCounter />}
           {(props.setting === "interior_night" || props.setting === "investigation_office_1980") && <OfficeDesk />}
           {props.setting === "aircraft_cabin_1971" && <CabinSeats />}
@@ -1036,7 +1038,6 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "newsroom" && <NewsDesk />}
           {props.setting === "police_station" && <StationDesk />}
           {props.setting === "security_desk_night" && <GuardDesk />}
-              <WorldActions anim={anim} t={t} layer="fg" />
           {props.setting === "generated" && props.spec && <ComposedFront spec={spec3!} t={t} />}
               {premiumSet && <SetFront setting={props.setting} t={t} scroll={setScroll} era={setEra} />}
               {libFront ? <image href={staticFile(`orynax/${libBg}/front.svg`)} x={0} y={0} width={W} height={H} /> : null}
@@ -1097,6 +1098,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
         </g>
         <g transform={tf(zoomFg)}>
           {figs.map((f) => <Person key={f.id} f={f} t={t} total={total} />)}
+          <WorldActions anim={props.animation} t={t} />
           {props.setting === "shop_day" && <ShopCounter />}
           {(props.setting === "interior_night" || props.setting === "investigation_office_1980") && <OfficeDesk />}
           {props.setting === "aircraft_cabin_1971" && <CabinSeats />}
@@ -1107,7 +1109,6 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "newsroom" && <NewsDesk />}
           {props.setting === "police_station" && <StationDesk />}
           {props.setting === "security_desk_night" && <GuardDesk />}
-          <WorldActions anim={props.animation} t={t} />
           {props.setting === "generated" && props.spec && <ComposedFront spec={props.spec} t={t} />}
           {premiumSet && <SetFront setting={props.setting} t={t} scroll={setScroll} era={setEra} />}
           {libFront ? <image href={staticFile(`orynax/${libBg}/front.svg`)} x={0} y={0} width={W} height={H} /> : null}

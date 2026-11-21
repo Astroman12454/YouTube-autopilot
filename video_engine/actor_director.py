@@ -329,6 +329,8 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         return None
     st = sc.get("staging") or {}
     setting = st.get("setting") or ""
+    if setting == "insert":
+        return None                         # plano de detalle de objetos: sin personas (escala imposible)
     casts = _cast_by_id(sb)
     figs = [f for f in (st.get("figures") or []) if f.get("cast_id") in casts]
     lib = setting.startswith("lib:")
