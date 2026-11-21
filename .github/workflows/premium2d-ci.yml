@@ -29,7 +29,7 @@ permissions:
 jobs:
   compile-and-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -55,3 +55,20 @@ jobs:
         run: |
           python -m pip install -r video_engine/requirements.txt
           python -m pytest -q video_engine/tests/test_premium2d_integration.py video_engine/tests/test_av3.py video_engine/tests/test_physics.py video_engine/tests/test_actor2d.py
+      - name: Install Chromium for real Remotion frames
+        working-directory: video_engine/render3d
+        run: npx remotion browser ensure
+      - name: Render physical-action filmstrips (no voice, no publishing)
+        timeout-minutes: 18
+        run: |
+          python -m video_engine.experiments.physics_audit /tmp/orynax-physics-frames take_wall stash_trunk
+      - name: Save visual evidence for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orynax-physics-filmstrips-${{ github.run_id }}
+          path: |
+            /tmp/orynax-physics-frames/*.png
+            /tmp/orynax-physics-frames/plans.json
+          retention-days: 14
+          if-no-files-found: warn
