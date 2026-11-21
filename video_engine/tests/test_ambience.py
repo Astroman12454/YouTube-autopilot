@@ -87,8 +87,8 @@ def test_selection_is_deterministic():
 
 
 def test_fluorescent_flicker_only_from_1950():
-    old = amb.select(_sc("lib:prison_corridor_tiers", "In 1934 the guards waited", lighting="dramatic"), "tense")
-    new = amb.select(_sc("lib:prison_corridor_tiers", "In 1962 the guards waited", lighting="dramatic"), "tense")
+    old = amb.select(_sc("lib:prison_corridor_tiers", "In 1934 the guards waited as the lamp buzzed", lighting="dramatic"), "tense")
+    new = amb.select(_sc("lib:prison_corridor_tiers", "In 1962 the guards waited as the lamp buzzed", lighting="dramatic"), "tense")
     col = lambda fx: next((f.get("color") for f in fx if f["type"] == "flicker"), None)
     assert col(old) == "#ffe3a6" and col(new) == "#d8ecff"
 
@@ -118,3 +118,11 @@ def test_composer_spec_geometry_is_derived_not_invented():
 def test_night_city_traffic_only_in_car_era():
     fx = lambda y: [f["type"] for f in amb.select(_sc("street_night", f"The street was empty in {y}"), "dread")]
     assert "car_lights" in fx(1965) and "car_lights" not in fx(1925)
+
+
+def test_flicker_is_not_a_repeated_tic_across_an_episode():
+    scenes = [dict(_sc("lib:interrogation_room", "He waited in silence."), scene_id=f"s{i:02d}") for i in range(1, 10)]
+    n = sum(any(f["type"] == "flicker" for f in amb.select(sc, "tense")) for sc in scenes)
+    assert 1 <= n <= 4
+    seeds = {next(f["seed"] for f in amb.select(sc, "tense")) for sc in scenes}
+    assert len(seeds) > 5                                             # cada plano con su propio patrón

@@ -21,7 +21,7 @@ from ..providers.render3d import RENDER_DIR, build_props
 SCALE = 0.25
 CASES = [   # (nombre, decorado, frase, mood, spec, margen permitido fuera de la región (fracción del encuadre))
     ("ventana_lluvia", "lib:detective_office", "It was raining that night.", "noir", None, 0.02),
-    ("lampara", "lib:interrogation_room", "He was questioned for hours under the lamp.", "tense", None, 0.06),
+    ("lampara", "lib:interrogation_room", "He was questioned for hours while the lamp buzzed.", "tense", None, 0.06),
     ("haz_polvo", "lib:warehouse", "The crates sat untouched for years in 1950.", "mystery", None, 0.02),
     ("tv", "generated", "Live TV dissolved into interference, 1987.", "mystery",
      {"kind": "interior", "time": "night", "items": [{"type": "tv_crt", "layer": "mid", "x": 0.5}]}, 0.3),

@@ -89,6 +89,8 @@ W = {
     "wind": r"\b(wind\w*|breeze|draft|open window|gust\w*)\b",
     "watch": r"\b(watch\w*|stalk\w*|follow\w*|outside|someone was there|footsteps)\b",
     "night": r"\b(night|midnight|dark|evening|late)\b",
+    # que haya una lámpara no motiva un parpadeo; sí que la luz falle
+    "power": r"\b(flicker\w*|blackout|power (?:cut|failure|outage)|outage|lights? (?:went|go|going) out|short[- ]circuit|buzz\w*|sputter\w*)\b",
 }
 W = {k: re.compile(v) for k, v in W.items()}
 
@@ -173,6 +175,7 @@ def select(scene: dict, mood: str | None = None) -> list[dict]:
     env = scene.get("environment") or {}
     text = " ".join([scene.get("_text") or "", scene.get("visual_prompt") or "", str(env.get("location") or ""),
                      str(env.get("lighting") or ""), " ".join(map(str, st.get("props") or []))]).lower()
+    story = " ".join([scene.get("_text") or "", scene.get("visual_prompt") or ""]).lower()   # lo que se cuenta/ve
     year = _year(scene, text)
     lighting = str(st.get("lighting") or env.get("lighting") or "").lower()
     day = prof.get("day") or "daylight" in lighting or re.search(r"\b(morning|afternoon|noon|daylight|sunny)\b", text)
@@ -223,7 +226,10 @@ def select(scene: dict, mood: str | None = None) -> list[dict]:
             add(_fx("car_lights", [max(0, win[0] - 0.1), win[1], min(1, win[2] + 0.4), 0.5], "back", k, 1.0, 0))
     # 6) luz de lámpara que parpadea (interiores de noche y con tensión); fluorescente fría desde 1950
     light = lamp or (beam if prof.get("fluo") else None)
-    if not outdoor and light and not day and tense:          # una lámpara encendida en un interior tenso: no hace falta «night»
+    # una lámpara en un interior tenso parpadea si la narración lo motiva o, si no, en uno de cada tres planos
+    # (en todos a la vez sería un tic repetido a lo largo del vídeo)
+    sid_seed = sum(map(ord, str(scene.get("scene_id") or setting)))
+    if not outdoor and light and not day and tense and (W["power"].search(story) or sid_seed % 3 == 0):
         cold = prof.get("fluo") and (year is None or year >= 1950)
         add(_fx("flicker", light, "back", k, 1.0, color="#d8ecff" if cold else "#ffe3a6"))
     elif prof.get("neon") and night:
@@ -240,4 +246,6 @@ def select(scene: dict, mood: str | None = None) -> list[dict]:
     # 8) polvo en el haz de luz: el detalle discreto que da vida a un interior quieto
     if not outdoor and (beam or lamp) and not weather:
         add(_fx("dust", beam or lamp, "back", 0.55 if day else 0.45, 0.8))
+    for f in out:                                   # semilla por plano: dos escenas nunca repiten el mismo patrón
+        f.setdefault("seed", sid_seed % 97)
     return out[:MAX_FX]
