@@ -1,10 +1,7 @@
 {
   "director": [
-    "director visual: gemini-flash-latest → HTTP 503",
-    "director visual: gemini-omni-flash-preview → HTTP 429",
-    "revisión visual: 1 sustituciones, 0 avisos de QA, 0 de impacto alto",
-    "director visual (gemini-3-flash-preview): 6/6 escenas compuestas · tónica pursuit",
-    "ilustraciones: 8 (cloudflare) []"
+    "director visual (gemini-flash-latest): 6/6 escenas compuestas · tónica pursuit",
+    "ilustraciones: 8 (cloudflare) ['s10: Cloudflare HTTP 400 {\"errors\":[{\"message\":\"AiError: AiError: Your output has been flagged. Please choose another prompt / input image combination (b80ca281-6476-48da-8cb1-8abeec22b', 's10: imagen con prompt compacto']"
   ],
   "preflight": [
     "s10: props no disponibles en 'courtroom' quitados: gavel"
@@ -13,16 +10,7 @@
   "visual_qa": {
     "category": "kidnapping",
     "era": "1960s-70s",
-    "fallbacks": [
-      {
-        "scene_id": "s03",
-        "missing": "briefcase",
-        "replacement": "briefcase",
-        "meaning_changed": false,
-        "severity": "low",
-        "action": "added"
-      }
-    ],
+    "fallbacks": [],
     "qa": []
   }
 }

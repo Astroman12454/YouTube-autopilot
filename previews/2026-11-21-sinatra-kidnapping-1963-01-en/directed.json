@@ -188,12 +188,12 @@
     "global_negative": "photorealism, gore, recognizable faces, logos, watermarks, readable fake documents",
     "episode_anchors": {
       "continuity_anchors": [
-        "muted_teal_and_tobacco_palette",
-        "rotary_dial_phone",
-        "car_sedan",
-        "phone"
+        "cool nocturnal slate tones with muted sodium amber accents",
+        "1960s heavy chrome and rotary hardware",
+        "phone",
+        "car_sedan"
       ],
-      "palette_bias": "#2c3e50"
+      "palette_bias": "#1e2836"
     }
   },
   "narration": {
@@ -323,99 +323,102 @@
               "x": 0.15,
               "scale": 1.3,
               "flip": false,
-              "color": "#0d1a0d"
-            },
-            {
-              "type": "pine",
-              "layer": "back",
-              "x": 0.85,
-              "scale": 1.2,
-              "flip": true,
-              "color": "#0d1a0d"
-            },
-            {
-              "type": "door",
-              "layer": "mid",
-              "x": 0.5,
-              "scale": 1.1,
-              "flip": false,
-              "color": "#3e2723"
+              "color": "#16242c"
             },
             {
               "type": "car_sedan",
               "layer": "mid",
-              "x": 0.2,
-              "scale": 1.0,
+              "x": 0.25,
+              "scale": 1.2,
               "flip": false,
-              "color": "#263238"
+              "color": "#30404f"
             },
             {
               "type": "streetlamp",
               "layer": "mid",
-              "x": 0.75,
-              "scale": 1.1,
+              "x": 0.45,
+              "scale": 1.3,
               "flip": false,
-              "color": "#37474f"
+              "color": "#525e68"
             },
             {
               "type": "fence",
-              "layer": "mid",
-              "x": 0.5,
-              "scale": 0.9,
+              "layer": "back",
+              "x": 0.76,
+              "scale": 1.1,
               "flip": false,
-              "color": "#1b1b1b"
+              "color": "#382d26"
             },
             {
-              "type": "bush",
+              "type": "rock",
               "layer": "front",
-              "x": 0.12,
-              "scale": 1.2,
+              "x": 0.85,
+              "scale": 1.0,
               "flip": false,
-              "color": "#0a0f0a"
+              "color": "#3f4c57"
+            },
+            {
+              "type": "trash_can",
+              "layer": "mid",
+              "x": 0.36,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#4b565d"
+            },
+            {
+              "type": "pine",
+              "layer": "back",
+              "x": 0.86,
+              "scale": 1.4,
+              "flip": true,
+              "color": "#121e25"
             }
           ],
           "wall": {
             "style": "stone",
-            "color": "#4a4a4a"
+            "color": "#2c3b4d"
           },
           "floor": {
             "style": "snow",
-            "color": "#e0e0e0"
+            "color": "#c8d4df"
           },
-          "backdrop": "hills",
+          "backdrop": "forest",
           "light": {
-            "type": "moon",
-            "x": 0.2,
-            "color": "#a0b0ff",
+            "type": "spot",
+            "x": 0.45,
+            "color": "#ffe8a8",
             "shadow": "hard",
             "haze": true
           },
           "density": "medium",
-          "tint": "#1a2a3a"
+          "tint": "#19283c"
         },
         "brief": {
           "era": "1963",
-          "location_type": "exterior_lodging",
+          "location_type": "mountain lodge parking lot",
           "time_of_day": "night",
           "weather": "snow",
-          "primary_subject": "lodge_entrance",
-          "framing": "wide_shot_from_parking_lot",
-          "lighting_setup": "cold_moonlight_with_warm_window_glow",
-          "palette_hint": "deep_blues_and_warm_amber",
+          "primary_subject": "lone victim targeted outside lodge",
+          "framing": "wide establishing shot of snowed-in mountain lodge lot framed by pines",
+          "lighting_setup": "overhead streetlamp cone cutting through heavy snowfall with sharp shadows",
+          "palette_hint": "#162332 deep alpine blue with warm lodge window spill",
           "key_props": [
-            "pine",
             "car_sedan",
-            "streetlamp"
+            "streetlamp",
+            "pine"
           ],
           "forbidden_props": [
-            "modern_suv"
+            "computer_crt",
+            "car_police",
+            "cellphone"
           ],
           "historical_cues": [
-            "1960_tailfins_on_sedan",
-            "mid-century_timber_architecture",
-            "heavy_wool_overcoats"
+            "1963 boxy chrome sedan",
+            "heavy timber lodge exterior",
+            "single mid-century bell pole lamp"
           ],
           "continuity_anchors": [
+            "cool nocturnal slate tones with muted sodium amber accents",
             "car_sedan"
           ],
           "density": "medium"
@@ -483,7 +486,7 @@
       },
       "staging": {
         "setting": "generated",
-        "camera": "static",
+        "camera": "dolly_in",
         "lighting": "lamp",
         "figures": [
           {
@@ -500,7 +503,7 @@
               0.3,
               0.1
             ],
-            "pose": "stand"
+            "pose": "point"
           }
         ],
         "props": [],
@@ -508,110 +511,131 @@
         "spec": {
           "kind": "interior",
           "time": "night",
-          "weather": "clear",
+          "weather": "snow",
           "items": [
             {
               "type": "bed",
               "layer": "back",
-              "x": 0.2,
-              "scale": 1.2,
+              "x": 0.22,
+              "scale": 1.3,
               "flip": false,
-              "color": "#3e2723"
+              "color": "#5b473b"
             },
             {
               "type": "table",
               "layer": "mid",
-              "x": 0.8,
-              "scale": 0.9,
+              "x": 0.38,
+              "scale": 1.0,
               "flip": false,
-              "color": "#2b1d0e"
+              "color": "#382920"
             },
             {
               "type": "phone",
               "layer": "mid",
-              "x": 0.8,
+              "x": 0.38,
               "scale": 0.8,
               "flip": false,
-              "color": "#000000"
+              "color": "#111111"
+            },
+            {
+              "type": "desk_lamp",
+              "layer": "mid",
+              "x": 0.35,
+              "scale": 0.8,
+              "flip": false,
+              "color": "#c49746"
+            },
+            {
+              "type": "chair",
+              "layer": "mid",
+              "x": 0.16,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#3a3028"
+            },
+            {
+              "type": "door",
+              "layer": "back",
+              "x": 0.82,
+              "scale": 1.3,
+              "flip": false,
+              "color": "#2a1e16"
+            },
+            {
+              "type": "coat_rack",
+              "layer": "back",
+              "x": 0.72,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#221914"
             },
             {
               "type": "window",
               "layer": "wall",
-              "x": 0.5,
+              "x": 0.2,
               "scale": 1.0,
               "flip": false,
-              "y": 0.3,
-              "color": "#1a237e"
-            },
-            {
-              "type": "coat_rack",
-              "layer": "mid",
-              "x": 0.12,
-              "scale": 1.1,
-              "flip": false,
-              "color": "#1b1b1b"
+              "y": 0.22,
+              "color": "#768c9e"
             },
             {
               "type": "frame",
               "layer": "wall",
-              "x": 0.22,
+              "x": 0.78,
               "y": 0.35,
-              "scale": 1.0,
-              "flip": false
-            },
-            {
-              "type": "briefcase",
-              "layer": "mid",
-              "x": 0.5,
               "scale": 1.0,
               "flip": false
             }
           ],
           "wall": {
             "style": "paneled",
-            "color": "#5d4037"
+            "color": "#423429"
           },
           "floor": {
             "style": "carpet",
-            "color": "#4e342e"
+            "color": "#2c2826"
           },
           "backdrop": "none",
+          "density": "medium",
+          "tint": "#1b212c",
           "light": {
             "type": "lamp",
-            "x": 0.8,
-            "color": "#ffcc80",
-            "shadow": "hard",
+            "x": 0.7,
+            "color": "#cfe2ff",
+            "shadow": "soft",
             "haze": false
-          },
-          "density": "low",
-          "tint": "#3e2723"
+          }
         },
         "brief": {
           "era": "1963",
-          "location_type": "lodge_interior",
+          "location_type": "motel bedroom interior",
           "time_of_day": "night",
-          "weather": "clear",
-          "primary_subject": "kidnapping_moment",
-          "framing": "looking_into_room_from_doorway",
-          "lighting_setup": "harsh_bedside_lamp_casting_long_shadows",
-          "palette_hint": "warm_wood_tones_and_cold_shadows",
+          "weather": "snow",
+          "primary_subject": "abduction in progress by two intruders",
+          "framing": "low-angle interior looking past rumpled motel bed toward open doorway",
+          "lighting_setup": "cool blue night window backlight conflicting with harsh hallway spill",
+          "palette_hint": "#24201c pine brown and cold moonlit slate",
           "key_props": [
-            "bed",
+            "door",
             "phone",
-            "briefcase"
+            "bed",
+            "coat_rack"
           ],
           "forbidden_props": [
-            "cell_phone"
+            "computer_crt",
+            "smartphone",
+            "weapon"
           ],
           "historical_cues": [
-            "rotary_dial_phone",
-            "knotty_pine_paneling",
-            "wool_tweed_overcoat"
+            "knotty pine tongue-and-groove walls",
+            "black rotary bedside phone",
+            "1960s tailored winter topcoats"
           ],
           "continuity_anchors": [
+            "cool nocturnal slate tones with muted sodium amber accents",
             "phone"
           ],
-          "density": "low"
+          "density": "medium"
         }
       },
       "_image": "/tmp/preview/2026-11-21-sinatra-kidnapping-1963-01-en/images/s03.png"
@@ -723,129 +747,141 @@
             {
               "type": "desk",
               "layer": "mid",
-              "x": 0.5,
-              "scale": 1.4,
+              "x": 0.28,
+              "scale": 1.3,
               "flip": false,
-              "color": "#354f52"
+              "color": "#4a3525"
             },
             {
               "type": "chair",
-              "layer": "mid",
+              "layer": "back",
               "x": 0.2,
               "scale": 1.1,
               "flip": false,
-              "color": "#2f3e46"
+              "color": "#29211b"
             },
             {
               "type": "phone",
               "layer": "mid",
-              "x": 0.5,
-              "scale": 0.9,
+              "x": 0.24,
+              "scale": 0.8,
               "flip": false,
-              "color": "#000000"
+              "color": "#0d0d0d"
             },
             {
               "type": "radio",
               "layer": "mid",
-              "x": 0.6,
-              "scale": 1.0,
+              "x": 0.35,
+              "scale": 0.9,
               "flip": false,
-              "color": "#84a59d"
+              "color": "#5e656d"
             },
             {
               "type": "ashtray",
               "layer": "mid",
-              "x": 0.4,
+              "x": 0.18,
               "scale": 0.7,
               "flip": false,
-              "color": "#ced4da"
+              "color": "#948f86"
             },
             {
               "type": "papers",
               "layer": "mid",
-              "x": 0.5,
+              "x": 0.3,
               "scale": 0.8,
               "flip": false,
-              "color": "#f8f9fa"
-            },
-            {
-              "type": "bookshelf",
-              "layer": "back",
-              "x": 0.85,
-              "scale": 1.2,
-              "flip": false,
-              "color": "#3e2723"
-            },
-            {
-              "type": "clock",
-              "layer": "wall",
-              "x": 0.8,
-              "scale": 1.0,
-              "flip": false,
-              "y": 0.2,
-              "color": "#ffffff"
-            },
-            {
-              "type": "window",
-              "layer": "wall",
-              "x": 0.2,
-              "scale": 1.1,
-              "flip": false,
-              "y": 0.3,
-              "color": "#000000"
+              "color": "#dcd4c3"
             },
             {
               "type": "armchair",
               "layer": "mid",
-              "x": 0.88,
-              "scale": 1.1,
+              "x": 0.78,
+              "scale": 1.2,
               "flip": true,
-              "color": "#4a4e69"
+              "color": "#362923"
+            },
+            {
+              "type": "floor_lamp",
+              "layer": "back",
+              "x": 0.86,
+              "scale": 1.2,
+              "flip": false,
+              "color": "#7a6b53"
+            },
+            {
+              "type": "cabinet",
+              "layer": "back",
+              "x": 0.8,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#322720"
+            },
+            {
+              "type": "map_pinned",
+              "layer": "wall",
+              "x": 0.52,
+              "scale": 1.1,
+              "flip": false,
+              "y": 0.24,
+              "color": "#c8bca6"
+            },
+            {
+              "type": "blinds",
+              "layer": "wall",
+              "x": 0.82,
+              "scale": 1.0,
+              "flip": false,
+              "y": 0.2,
+              "color": "#222a33"
             }
           ],
           "wall": {
-            "style": "wallpaper",
-            "color": "#cad2c5"
+            "style": "plain",
+            "color": "#343d46"
           },
           "floor": {
             "style": "carpet",
-            "color": "#52796f"
+            "color": "#232931"
           },
           "backdrop": "none",
           "light": {
-            "type": "overhead",
-            "x": 0.5,
-            "color": "#f1faee",
-            "shadow": "hard",
+            "type": "lamp",
+            "x": 0.3,
+            "color": "#fed98b",
+            "shadow": "soft",
             "haze": true
           },
           "density": "high",
-          "tint": "#2f3e46"
+          "tint": "#1d232c"
         },
         "brief": {
           "era": "1963",
-          "location_type": "command_post",
+          "location_type": "living room command post",
           "time_of_day": "night",
           "weather": "clear",
-          "primary_subject": "phone_coordination",
-          "framing": "medium_shot_of_desk_clutter",
-          "lighting_setup": "harsh_overhead_fluorescent",
-          "palette_hint": "clinical_greens_and_heavy_browns",
+          "primary_subject": "tense phone coordination with federal agent",
+          "framing": "intense close composition over desk surface laden with surveillance tap gear",
+          "lighting_setup": "harsh overhead desk lamp carving stark shadows across faces and paperwork",
+          "palette_hint": "#1f2730 deep charcoal blue and nicotine amber",
           "key_props": [
-            "radio",
             "phone",
+            "radio",
+            "ashtray",
             "papers",
-            "ashtray"
+            "desk"
           ],
           "forbidden_props": [
-            "laptop"
+            "computer_crt",
+            "modern headset",
+            "cellphone"
           ],
           "historical_cues": [
-            "reel-to-reel_tape_recorder_radio",
-            "heavy_glass_ashtray",
-            "manila_case_folders"
+            "reel-to-reel wiretap setup next to rotary telephone",
+            "glass ashtray overflowing with cigarette butts",
+            "FBI investigative pinned map with red markings"
           ],
           "continuity_anchors": [
+            "cool nocturnal slate tones with muted sodium amber accents",
             "phone"
           ],
           "density": "high"
@@ -927,89 +963,108 @@
             {
               "type": "car_sedan",
               "layer": "mid",
-              "x": 0.2,
-              "scale": 1.2,
+              "x": 0.22,
+              "scale": 1.3,
               "flip": false,
-              "color": "#102030"
-            },
-            {
-              "type": "briefcase",
-              "layer": "mid",
-              "x": 0.5,
-              "scale": 0.7,
-              "flip": false,
-              "color": "#3e2723"
+              "color": "#243242"
             },
             {
               "type": "streetlamp",
-              "layer": "mid",
-              "x": 0.5,
+              "layer": "back",
+              "x": 0.42,
               "scale": 1.3,
               "flip": false,
-              "color": "#2c2c2c"
+              "color": "#636d75"
+            },
+            {
+              "type": "bench",
+              "layer": "mid",
+              "x": 0.68,
+              "scale": 1.1,
+              "flip": false,
+              "color": "#3c3832"
+            },
+            {
+              "type": "cash",
+              "layer": "mid",
+              "x": 0.68,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#587852"
             },
             {
               "type": "bush",
               "layer": "back",
-              "x": 0.8,
-              "scale": 1.0,
+              "x": 0.82,
+              "scale": 1.1,
               "flip": false,
-              "color": "#0a1a0a"
+              "color": "#1e2920"
             },
             {
               "type": "fence",
               "layer": "back",
-              "x": 0.5,
+              "x": 0.76,
               "scale": 1.0,
               "flip": false,
-              "color": "#1b1b1b"
+              "color": "#332c25"
+            },
+            {
+              "type": "bush",
+              "layer": "front",
+              "x": 0.14,
+              "scale": 1.0,
+              "flip": false,
+              "color": "#17201a"
             }
           ],
           "wall": {
-            "style": "plain",
-            "color": "#0c0c0c"
+            "style": "concrete",
+            "color": "#2e3740"
           },
           "floor": {
             "style": "street",
-            "color": "#2c2c2c"
+            "color": "#1f252d"
           },
           "backdrop": "hills",
+          "density": "medium",
+          "tint": "#181f28",
           "light": {
-            "type": "spot",
-            "x": 0.5,
-            "color": "#ffd700",
+            "type": "moon",
+            "x": 0.8,
             "shadow": "hard",
-            "haze": true
-          },
-          "density": "low",
-          "tint": "#1b1b1b"
+            "haze": false
+          }
         },
         "brief": {
           "era": "1963",
-          "location_type": "roadside",
+          "location_type": "deserted suburban roadside drop",
           "time_of_day": "night",
           "weather": "clear",
-          "primary_subject": "ransom_drop",
-          "framing": "low_angle_from_across_street",
-          "lighting_setup": "harsh_sodium_vapor_yellow_cone",
-          "palette_hint": "inky_blacks_and_sickly_yellow",
+          "primary_subject": "ransom cash drop site in dark perimeter",
+          "framing": "static mid shot across cold asphalt to drop spot illuminated by sodium beam",
+          "lighting_setup": "distant high-pressure sodium streetlamp casting elongated hard shadows",
+          "palette_hint": "#151c24 ink black asphalt with stark yellow streetlamp glow",
           "key_props": [
-            "briefcase",
             "car_sedan",
+            "bench",
+            "cash",
             "streetlamp"
           ],
           "forbidden_props": [
-            "digital_watch"
+            "computer_crt",
+            "modern pickup",
+            "gun"
           ],
           "historical_cues": [
-            "1960s_boxy_sedan_profile",
-            "sodium_vapor_streetlamp",
-            "leather_briefcase"
+            "fins and rounded lines of 1963 sedan",
+            "stashed duffle bag cash bundle",
+            "empty outer Los Angeles foothill roadway"
           ],
           "continuity_anchors": [
+            "cool nocturnal slate tones with muted sodium amber accents",
             "car_sedan"
           ],
-          "density": "low"
+          "density": "medium"
         }
       },
       "_image": "/tmp/preview/2026-11-21-sinatra-kidnapping-1963-01-en/images/s07.png"
@@ -1021,7 +1076,7 @@
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Slow editorial camera over a non-graphic historical illustration",
-      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Winding hillside road above Los Angeles at first light in 1963, seen from low on the shoulder: a slim young man in a rumpled dark suit walking alone along the road toward the camera, guardrail and dry brush, distant city lights fading in the pale blue dawn, no cars in sight.",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Winding hillside road above Los Angeles at first light in 1963, seen from far behind: a small distant figure of a slim young man in a rumpled dark suit walking away from the camera along the empty road, back turned, face never visible, guardrail and dry brush, distant city lights fading in the pale blue dawn, no cars.",
       "evidence_basis": {
         "claim_ids": [
           "c08"
@@ -1057,110 +1112,97 @@
         "spec": {
           "kind": "exterior",
           "time": "dusk",
-          "weather": "fog",
+          "weather": "clear",
           "items": [
             {
               "type": "fence",
-              "layer": "mid",
-              "x": 0.2,
-              "scale": 1.0,
+              "layer": "back",
+              "x": 0.22,
+              "scale": 1.2,
               "flip": false,
-              "color": "#90a4ae"
+              "color": "#3a342e"
             },
             {
-              "type": "bush",
-              "layer": "back",
-              "x": 0.12,
+              "type": "rock",
+              "layer": "front",
+              "x": 0.16,
               "scale": 1.1,
               "flip": false,
-              "color": "#263238"
+              "color": "#4b5359"
             },
             {
               "type": "bush",
               "layer": "back",
-              "x": 0.88,
+              "x": 0.78,
               "scale": 1.2,
-              "flip": true,
-              "color": "#263238"
-            },
-            {
-              "type": "car_sedan",
-              "layer": "back",
-              "x": 0.8,
-              "scale": 0.6,
-              "flip": true,
-              "color": "#37474f"
-            },
-            {
-              "type": "tree",
-              "layer": "back",
-              "x": 0.12,
-              "scale": 1.4,
               "flip": false,
-              "color": "#1b1b1b"
+              "color": "#2d332c"
+            },
+            {
+              "type": "streetlamp",
+              "layer": "back",
+              "x": 0.86,
+              "scale": 1.2,
+              "flip": false,
+              "color": "#5a636c"
             },
             {
               "type": "rock",
               "layer": "mid",
-              "x": 0.7,
-              "scale": 0.8,
-              "flip": false,
-              "color": "#546e7a"
-            },
-            {
-              "type": "trash_can",
-              "layer": "front",
-              "x": 0.88,
-              "scale": 1.0,
-              "flip": false,
-              "color": "#263238"
+              "x": 0.65,
+              "scale": 0.9,
+              "flip": true,
+              "color": "#434b52"
             }
           ],
           "wall": {
-            "style": "plain",
-            "color": "#0c0c0c"
+            "style": "stone",
+            "color": "#3c4854"
           },
           "floor": {
             "style": "street",
-            "color": "#455a64"
+            "color": "#2c333c"
           },
-          "backdrop": "city",
+          "backdrop": "hills",
           "light": {
             "type": "sun",
-            "x": 0.9,
-            "color": "#ffccbc",
+            "x": 0.85,
+            "color": "#d9ab82",
             "shadow": "soft",
             "haze": true
           },
-          "density": "medium",
-          "tint": "#b0c4de"
+          "density": "low",
+          "tint": "#242e3b"
         },
         "brief": {
           "era": "1963",
-          "location_type": "hillside_road",
+          "location_type": "winding foothill highway at dawn",
           "time_of_day": "dusk",
-          "weather": "fog",
-          "primary_subject": "release_of_victim",
-          "framing": "low_angle_shoulder_shot",
-          "lighting_setup": "pale_dawn_light_breaking_through_fog",
-          "palette_hint": "cool_grey_and_desaturated_blue",
+          "weather": "clear",
+          "primary_subject": "solitary released son walking away at dawn",
+          "framing": "lonely deep-focus wide shot following rumpled figure walking toward distant valley",
+          "lighting_setup": "cold pre-dawn sun horizon glow breaking through mountain fog",
+          "palette_hint": "#243346 muted steel dawn lavender and cold grey",
           "key_props": [
             "fence",
-            "car_sedan",
-            "bush"
+            "rock",
+            "bush",
+            "streetlamp"
           ],
           "forbidden_props": [
-            "modern_highway_signs"
+            "computer_crt",
+            "modern freeway sign",
+            "cars"
           ],
           "historical_cues": [
-            "narrow_winding_asphalt_road",
-            "vintage_guardrail_style",
-            "rumpled_period_suit"
+            "1960s post-and-beam guardrail",
+            "chaparral dry brush hills of Bel Air foothills",
+            "faded wool suit silhouette without overcoat"
           ],
           "continuity_anchors": [
-            "car_sedan"
+            "cool nocturnal slate tones with muted sodium amber accents"
           ],
-          "density": "medium"
+          "density": "low"
         }
       },
       "_image": "/tmp/preview/2026-11-21-sinatra-kidnapping-1963-01-en/images/s08.png"
@@ -1197,7 +1239,7 @@
           {
             "cast_id": "agent",
             "start": [
-              0.0,
+              0.58,
               0.1
             ],
             "pose": "stand"
@@ -1213,130 +1255,109 @@
             {
               "type": "door",
               "layer": "back",
-              "x": 0.5,
-              "scale": 1.5,
+              "x": 0.68,
+              "scale": 1.4,
               "flip": false,
-              "color": "#455a64"
+              "color": "#282c32"
             },
             {
               "type": "car_sedan",
               "layer": "mid",
-              "x": 0.15,
-              "scale": 1.1,
+              "x": 0.22,
+              "scale": 1.3,
               "flip": false,
-              "color": "#263238"
+              "color": "#1b2430"
             },
             {
               "type": "camera_tripod",
               "layer": "mid",
-              "x": 0.8,
-              "scale": 1.0,
+              "x": 0.42,
+              "scale": 1.1,
               "flip": false,
-              "color": "#1b1b1b"
+              "color": "#2d3034"
             },
             {
               "type": "bench",
               "layer": "mid",
-              "x": 0.4,
-              "scale": 0.9,
+              "x": 0.82,
+              "scale": 1.1,
               "flip": false,
-              "color": "#37474f"
-            },
-            {
-              "type": "mailbox",
-              "layer": "mid",
-              "x": 0.7,
-              "scale": 0.8,
-              "flip": false,
-              "color": "#0d47a1"
-            },
-            {
-              "type": "hydrant",
-              "layer": "mid",
-              "x": 0.88,
-              "scale": 0.7,
-              "flip": false,
-              "color": "#b71c1c"
-            },
-            {
-              "type": "trash_can",
-              "layer": "mid",
-              "x": 0.12,
-              "scale": 0.9,
-              "flip": false,
-              "color": "#455a64"
+              "color": "#48525b"
             },
             {
               "type": "streetlamp",
               "layer": "back",
-              "x": 0.25,
+              "x": 0.15,
               "scale": 1.2,
               "flip": false,
-              "color": "#263238"
+              "color": "#546069"
+            },
+            {
+              "type": "trash_can",
+              "layer": "front",
+              "x": 0.88,
+              "scale": 0.9,
+              "flip": false,
+              "color": "#3e464c"
             },
             {
               "type": "bush",
-              "layer": "mid",
-              "x": 0.6,
-              "scale": 0.8,
-              "flip": false,
-              "color": "#1b5e20"
-            },
-            {
-              "type": "fence",
               "layer": "back",
-              "x": 0.5,
+              "x": 0.78,
               "scale": 1.0,
               "flip": false,
-              "color": "#b0bec5"
+              "color": "#2a362f"
             }
           ],
           "wall": {
             "style": "stone",
-            "color": "#eceff1"
+            "color": "#637180"
           },
           "floor": {
-            "style": "street",
-            "color": "#cfd8dc"
+            "style": "concrete",
+            "color": "#7c8994"
           },
           "backdrop": "city",
           "light": {
             "type": "sun",
-            "x": 0.3,
-            "color": "#ffffff",
+            "x": 0.25,
+            "color": "#fff6dc",
             "shadow": "hard",
             "haze": false
           },
-          "density": "high",
-          "tint": "#ffffff"
+          "density": "medium",
+          "tint": "#2b3846"
         },
         "brief": {
           "era": "1963",
-          "location_type": "courthouse_exterior",
+          "location_type": "federal courthouse exterior steps",
           "time_of_day": "day",
           "weather": "clear",
-          "primary_subject": "justice_served",
-          "framing": "wide_angle_from_street_level",
-          "lighting_setup": "bright_direct_sunlight_sharp_shadows",
-          "palette_hint": "stark_whites_and_deep_greys",
+          "primary_subject": "resolution and capture outside federal courthouse",
+          "framing": "monumental straight-on view of courthouse steps flanked by press equipment and federal transport",
+          "lighting_setup": "crisp morning sun slicing across granite columns with sharp geometric shadows",
+          "palette_hint": "#364556 granite cool grey and crisp morning light",
           "key_props": [
             "camera_tripod",
             "car_sedan",
-            "bench",
-            "mailbox"
+            "door",
+            "bench"
           ],
           "forbidden_props": [
-            "modern_security_cameras"
+            "computer_crt",
+            "modern digital camera",
+            "police_lights"
           ],
           "historical_cues": [
-            "modernist_stone_architecture",
-            "vintage_press_camera",
-            "1960s_blue_mailbox"
+            "1960s press flash camera tripod",
+            "government black sedan",
+            "mid-century civic stone portal"
           ],
           "continuity_anchors": [
+            "cool nocturnal slate tones with muted sodium amber accents",
             "car_sedan"
           ],
-          "density": "high"
+          "density": "medium"
         }
       },
       "_image": "/tmp/preview/2026-11-21-sinatra-kidnapping-1963-01-en/images/s09.png"
@@ -1348,7 +1369,7 @@
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Slow editorial camera over a non-graphic historical illustration",
-      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1964 courtroom at dusk seen from the empty jury box: dark wood judge's bench with a gavel, stacks of trial transcripts and an evidence folder on the clerk's table, a large red rubber stamp beside the papers, American flag, long shadows through tall windows, no people, no readable text.",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Empty 1964 courtroom at dusk seen from the back of the public gallery: dark wood judge's bench, closed leather-bound trial binders and a closed evidence box on the clerk's table, a large red rubber stamp resting beside them, American flag, long shadows across wooden benches through tall windows, no people, no paper sheets, no letters or words anywhere in the image.",
       "evidence_basis": {
         "claim_ids": [
           "c10"
@@ -1419,16 +1440,7 @@
   "director_report": {
     "category": "kidnapping",
     "era": "1960s-70s",
-    "fallbacks": [
-      {
-        "scene_id": "s03",
-        "missing": "briefcase",
-        "replacement": "briefcase",
-        "meaning_changed": false,
-        "severity": "low",
-        "action": "added"
-      }
-    ],
+    "fallbacks": [],
     "qa": []
   }
 }
