@@ -72,7 +72,7 @@ const FLOOR: Record<string, (c: string, t: number) => React.ReactNode> = {
     <rect x={-28} y={-145} width={56} height={32} rx={5} fill="#b29b72" />
   </g>,
   hay_bale: (c) => <g stroke={INK} strokeWidth={4}><path d="M -170 -128 Q -160 -170 -100 -172 L 112 -166 Q 173 -153 172 -100 L 158 0 L -171 0 Z" fill={c || "#9b8150"} />
-    {[-85, 25, 95].map((x) => <path key={x} d={`M ${x} -165 L ${x + 9} -10`} stroke="#beac79" strokeWidth={7} />}
+    {[-85, 25, 95].map((x) => <path key={x} d={`M ${x} -165 L ${x + 9} -10`} stroke="#beac79" strokeWidth={7} />)}
     <path d="M -170 -77 H 172" stroke="#806d4e" strokeWidth={8} />
   </g>,
   oil_lantern: (c, t) => <g stroke={INK} strokeWidth={5}><ellipse cx={0} cy={-177} rx={160} ry={135} fill="#edac4f" opacity={0.1 + 0.02 * Math.sin(t * 4)} stroke="none" />
