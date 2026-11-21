@@ -199,7 +199,11 @@ function actorTake(a: AA, t: number) {
   const r = (rot * Math.PI) / 180;
   const grip = (gx: number, gy: number): [number, number] => [fx + gx * Math.cos(r) - gy * Math.sin(r), fy + gx * Math.sin(r) + gy * Math.cos(r)];
   const gh = a.kind === "painting" ? (a.portrait === "gioconda" ? 50 : 40) : 10;
-  const gNear = grip(-dir * (half - 6), gh), gFar = grip(dir * (half - 6), gh * 0.6);
+  // El brazo lejano se apoya en la mitad cercana del objeto. Agarrar el borde
+  // opuesto de un cuadro ancho excede la longitud real de los huesos (112+104 px).
+  const nearEdge = Math.max(0, half - 6);
+  const farInset = Math.min(half * 0.35, 42);
+  const gNear = grip(-dir * nearEdge, gh), gFar = grip(-dir * farInset, gh * 0.6);
   const toLocal = (p: [number, number]): [number, number] => [dir * (p[0] - ax) / s, (p[1] - ay) / s];
   const reach = io(seg(u, 0.18, 0.32));
   let pose: Pose;
@@ -243,24 +247,36 @@ function actorStash(a: AA, t: number) {
   const ax = tx - tw / 2 - 150 * s, ay = ty + 8;
   const L = (p: [number, number]): [number, number] => [(p[0] - ax) / s, (p[1] - ay) / s];
   const isSafe = kind === "safe";
-  const hinge: [number, number] = isSafe ? [tx + tw / 2, ty - th] : [tx + tw / 2 - 10, ty - th];
+  // En baúles y maletas la bisagra está en el borde cercano al actor (a la izquierda).
+  // La antigua bisagra derecha dejaba la tapa abierta fuera de su alcance.
+  const hinge: [number, number] = isSafe ? [tx + tw / 2, ty - th] : [tx - tw / 2 + 10, ty - th];
   const rotP = (p: [number, number], deg: number): [number, number] => {
     const r = (deg * Math.PI) / 180, dx = p[0] - hinge[0], dy = p[1] - hinge[1];
     return [hinge[0] + dx * Math.cos(r) - dy * Math.sin(r), hinge[1] + dx * Math.sin(r) + dy * Math.cos(r)];
   };
   // baúl/caja: la tapa gira hacia arriba; caja fuerte: la puerta se abre hacia el espectador (se estrecha)
   const doorOpen = isSafe ? 1 - Math.abs(Math.cos((lid * Math.PI) / 180)) : 0;
-  const lidEdge: [number, number] = isSafe ? [tx - tw / 2 + tw * (1 - doorOpen) * 0.9, ty - th / 2] : rotP([tx - tw / 2 + 20, ty - th - 12], lid);
+  const lidEdge: [number, number] = isSafe ? [tx - tw / 2 + tw * (1 - doorOpen) * 0.9, ty - th / 2]
+    : rotP([tx - tw / 2 + 80, ty - th - 12], -lid);
   const mouth: [number, number] = isSafe ? [tx, ty - th / 2] : [tx - 20, ty - th];
   const [ow, ob] = objDim(a);
   // el objeto espera APOYADO en el suelo junto a la persona mientras abre (antes flotaba ante el pecho sin sujeción)
   const b0: [number, number] = [ax + 95 * s, ay - ob * 0.8], b1: [number, number] = [mouth[0], mouth[1] - 90], b2: [number, number] = [mouth[0], mouth[1] + (isSafe ? 0 : 50)];
   const bx = lerp(lerp(b0[0], b1[0], carry), b2[0], sink), by = lerp(lerp(b0[1], b1[1], carry), b2[1], sink);
   const inside = sink > 0.98;
-  const lidPhase = u < 0.32 || (u > 0.7 && u < 0.88);
+  // Cambio continuo tapa → objeto → tapa: antes la mano saltaba instantáneamente
+  // entre destinos en u=0.32 y u=0.70, aunque el bulto aún no se había movido.
+  const takeGrip = io(seg(u, 0.24, 0.34));
+  const returnToLid = io(seg(u, 0.66, 0.78));
+  const lidWeight = 1 - takeGrip * (1 - returnToLid);
   // las manos sujetan los bordes reales del objeto (escala 0,8), no ±50 px fijos
-  const handNear: [number, number] = lidPhase ? lidEdge : inside ? [mouth[0] - 40, mouth[1] - 20] : [bx - ow * 0.8 + 4, by - 4];
-  const handFar: [number, number] = inside || lidPhase ? [ax + 120 * s, ay - 150 * s] : [bx + ow * 0.8 - 4, by - Math.min(20, ob * 0.8)];
+  const objectNear: [number, number] = inside ? [mouth[0] - 40, mouth[1] - 20] : [bx - ow * 0.8 + 4, by - 4];
+  const objectFar: [number, number] = inside ? [ax + 120 * s, ay - 150 * s] : [bx + ow * 0.8 - 4, by - Math.min(20, ob * 0.8)];
+  const lidFar: [number, number] = [ax + 120 * s, ay - 150 * s];
+  const blendHand = (from: [number, number], to: [number, number]): [number, number] =>
+    [lerp(from[0], to[0], lidWeight), lerp(from[1], to[1], lidWeight)];
+  const handNear = blendHand(objectNear, lidEdge);
+  const handFar = blendHand(objectFar, lidFar);
   const pose = (isSafe ? standPose(t, [{ ik: L(handFar), bend: 1 }, { ik: L(handNear), bend: 1 }])
     : kneelPose([{ ik: L(handFar), bend: 1 }, { ik: L(handNear), bend: 1 }], 22 + 10 * carry));
   const glance = u > 0.88;
@@ -268,12 +284,11 @@ function actorStash(a: AA, t: number) {
   return (
     <g>
       {isSafe ? <rect x={tx - tw / 2 + 16} y={ty - th + 16} width={tw - 32} height={th - 32} fill="#14171a" /> : <rect x={tx - tw / 2 + 10} y={ty - th - 4} width={tw - 20} height={20} fill="#2a1b10" />}
-      {isSafe && inside && close > 0.5 ? null : <g transform={`translate(${bx} ${by})`}>{obj(0.8, u < 0.32 ? 0 : -20 + 20 * carry)}</g>}
       {isSafe ? null : <g>
         <rect x={tx - tw / 2} y={ty - th} width={tw} height={th} rx={6} fill={C.body} stroke={INK} strokeWidth={6} />
         {[0.15, 0.85].map((k) => <rect key={k} x={tx - tw / 2 + tw * k - 12} y={ty - th} width={24} height={th} fill={C.band} stroke={INK} strokeWidth={3} />)}
         <rect x={tx - 22} y={ty - th + 10} width={44} height={40} rx={6} fill="#c9a24f" stroke={INK} strokeWidth={3} />
-        <g transform={`rotate(${lid} ${hinge[0]} ${hinge[1]})`}><rect x={tx - tw / 2} y={ty - th - 26} width={tw} height={30} rx={8} fill={C.body} stroke={INK} strokeWidth={6} /></g>
+        <g transform={`rotate(${-lid} ${hinge[0]} ${hinge[1]})`}><rect x={tx - tw / 2} y={ty - th - 26} width={tw} height={30} rx={8} fill={C.body} stroke={INK} strokeWidth={6} /></g>
       </g>}
       {isSafe ? <g>
         <rect x={tx - tw / 2} y={ty - th} width={tw} height={th} fill="none" stroke={INK} strokeWidth={8} />
@@ -282,6 +297,9 @@ function actorStash(a: AA, t: number) {
           <circle cx={tx} cy={ty - th / 2} r={34} fill="#8a9098" stroke={INK} strokeWidth={5} /><path d={`M ${tx} ${ty - th / 2} L ${tx + 22} ${ty - th / 2 - 14}`} stroke={INK} strokeWidth={5} />
         </g>
       </g> : null}
+      {/* Tras entrar en el recipiente el objeto desaparece de la vista, también en baúles y maletas.
+          Mientras está en manos del actor se dibuja sobre la carcasa para no quedar oculto prematuramente. */}
+      {!inside && <g transform={`translate(${bx} ${by})`}>{obj(0.8, u < 0.32 ? 0 : -20 + 20 * carry)}</g>}
       <Actor pose={pose} look={lookOf(a)} expr={glance ? "nervous" : close > 0.9 ? "relieved" : "focused"} gaze={glance ? [-1, -0.3] : [0.7, 0.8]}
         t={t} seed={seed} x={ax} y={ay} s={s}
         held={null} />

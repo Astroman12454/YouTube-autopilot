@@ -24,7 +24,7 @@ GROUND = 1390
 # Debe coincidir con SET_ANCHORS de render3d/src/Sets2D.tsx (lo comprueba un test).
 SET_ANCHORS = {"gallery_interior": {"painting": [0.62, 0.5], "floor": 0.815}, "service_corridor": {"floor": 0.8},
                "building_exit": {"door": [0.84, 0.56], "floor": 0.81},
-               "period_room": {"trunk": [0.63, 0.81], "desk": [0.5, 0.81], "floor": 0.81}}
+               "period_room": {"trunk": [0.63, 0.81], "desk": [0.2, 0.81], "floor": 0.81}}
 ACTOR_ACTIONS = ["actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor_point", "actor_read", "actor_take", "actor_stash", "actor_write", "actor_work"]
 # segunda tanda (ActorMore.tsx), verificadas con fotogramas en experiments/action_sheet.py
 ACTOR_ACTIONS += ["actor_run", "actor_look", "actor_sit", "actor_door", "actor_window", "actor_examine"]

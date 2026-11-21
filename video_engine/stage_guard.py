@@ -126,19 +126,28 @@ def _clamp_x(a: dict, notes: list[str], sid: str) -> None:
 
 
 def _stop_before_solids(a: dict, solids, notes: list[str], sid: str) -> None:
+    """Detiene en el PRIMER obstáculo del trayecto, independiente del orden de los muebles."""
     if a["type"] not in MOVING or a.get("x2") is None:
         return
-    x0, x2, h = float(a.get("x", 0.4)), float(a["x2"]), _half(a)
+    start, target, h = float(a.get("x", 0.4)), float(a["x2"]), _half(a)
+    blockers = []
     for lo, hi, typ in solids:
-        if lo - h < x0 < hi + h:
-            continue                                     # ya empieza junto al objeto (detrás o delante): no se bloquea
-        if x2 > x0 and x0 < lo and x2 + h > lo:
-            a["x2"] = round(max(x0 + 0.02, lo - h - 0.005), 3)
-            notes.append(f"{sid}: {a['type']} se detiene antes de '{typ}' (no lo atraviesa)")
-        elif x2 < x0 and x0 > hi and x2 - h < hi:
-            a["x2"] = round(min(x0 - 0.02, hi + h + 0.005), 3)
-            notes.append(f"{sid}: {a['type']} se detiene antes de '{typ}' (no lo atraviesa)")
-
+        if lo - h <= start <= hi + h:
+            continue  # empieza junto a/dentro del objeto: no bloqueamos la salida
+        if target > start and start < lo - h and target + h > lo:
+            blockers.append((lo - h - 0.005, typ))
+        elif target < start and start > hi + h and target - h < hi:
+            blockers.append((hi + h + 0.005, typ))
+    if not blockers:
+        return
+    # Cerca del obstáculo puede no quedar recorrido útil; nunca forzar 0,02 a través del sólido.
+    if target > start:
+        stop, typ = min(blockers, key=lambda p: p[0])
+        a["x2"] = round(max(start, stop), 3)
+    else:
+        stop, typ = max(blockers, key=lambda p: p[0])
+        a["x2"] = round(min(start, stop), 3)
+    notes.append(f"{sid}: {a['type']} se detiene antes de '{typ}' (no lo atraviesa)")
 
 def _overlap(p: tuple[float, float], q: tuple[float, float]) -> bool:
     return p[0] < q[1] + GAP and q[0] < p[1] + GAP

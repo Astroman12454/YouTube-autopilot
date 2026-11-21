@@ -175,3 +175,86 @@ def test_object_sizes_are_real_world_and_grips_follow_them():
     assert 20 <= cm(2 * dims["papers"][0]) <= 26            # folio ≈ 21–23 cm de ancho (antes 39 cm)
     assert "const half = objDim(a)[0]" in src and "bx - ow * 0.8 + 4" in src      # coger y guardar agarran los bordes reales
     assert "held={null}" in src                             # al guardar, el objeto nunca flota ante el pecho
+
+
+@pytest.mark.parametrize("reverse_order", [False, True])
+def test_moving_actor_stops_at_nearest_of_multiple_obstacles(reverse_order):
+    """Una barrera lejana no puede sobrescribir la parada ante la primera."""
+    obstacles = [(0.40, 0.48, "table"), (0.65, 0.73, "desk")]
+    if reverse_order:
+        obstacles.reverse()
+    forward = {"type": "actor_walk", "x": 0.2, "x2": 0.85, "scale": 1}
+    notes = []
+    g._stop_before_solids(forward, obstacles, notes, "test")
+    assert forward["x2"] < 0.40 - g._half(forward)
+    assert len(notes) == 1 and "table" in notes[0]
+    backward = {"type": "actor_walk", "x": 0.85, "x2": 0.2, "scale": 1}
+    notes = []
+    g._stop_before_solids(backward, obstacles, notes, "test")
+    assert backward["x2"] > 0.73 + g._half(backward)
+    assert len(notes) == 1 and "desk" in notes[0]
+
+
+def test_nearby_obstacle_does_not_push_actor_inside_it():
+    h = g._half({"scale": 1})
+    actor = {"type": "actor_walk", "x": 0.4 - h - 0.007, "x2": 0.8, "scale": 1}
+    g._stop_before_solids(actor, [(0.4, 0.5, "counter")], [], "test")
+    assert actor["x2"] <= 0.4 - h
+
+
+def test_stashed_object_hides_in_every_container_and_carries_above_shell():
+    """El bulto no reaparece ante la tapa cerrada, sea baúl, maleta, caja o caja fuerte."""
+    src = (SRC / "ActorActions.tsx").read_text()
+    assert "isSafe && inside && close > 0.5" not in src
+    hide = src.index("!inside && <g transform=")
+    shell = src.index("{isSafe ? <g>", src.index("function actorStash("))
+    actor = src.index("<Actor pose={pose}", src.index("function actorStash("))
+    assert shell < hide < actor  # visible durante el traslado, delante de la carcasa
+    assert src.count("!inside && <g transform=") == 1
+
+
+def test_stash_hands_blend_between_lid_and_object_instead_of_teleporting():
+    """Las manos no pasan de la tapa al bulto con una condición instantánea."""
+    src = (SRC / "ActorActions.tsx").read_text()
+    assert "lidPhase = u < 0.32" not in src
+    assert "const takeGrip = io(seg(u, 0.24, 0.34))" in src
+    assert "const returnToLid = io(seg(u, 0.66, 0.78))" in src
+    assert "const handNear = blendHand(objectNear, lidEdge)" in src
+    assert "const handFar = blendHand(objectFar, lidFar)" in src
+
+
+def test_large_painting_grips_do_not_require_an_impossibly_long_arm():
+    """El cuadro se sostiene desde el borde cercano, no el extremo inaccesible."""
+    src = (SRC / "ActorActions.tsx").read_text()
+    assert "gFar = grip(dir * (half - 6)" not in src
+    assert "gFar = grip(-dir * farInset" in src
+    painting_half = 120  # OBJ_DIM.painting; ancho completo = 240 px
+    scale = 1.1
+    # Separación horizontal entre el actor y los agarres, en espacio local.
+    actor_x = -(painting_half + 65) * scale
+    near_x = -(painting_half - 6)
+    far_x = -min(painting_half * 0.35, 42)
+    near_dist = abs(near_x - actor_x) / scale
+    far_dist = abs(far_x - actor_x) / scale
+    arm_reach = 112 + 104
+    assert near_dist < arm_reach and far_dist < arm_reach
+    old_far_dist = abs((painting_half - 6) - actor_x) / scale
+    assert old_far_dist > arm_reach  # confirma la regresión original
+
+
+def test_period_room_desk_does_not_cover_trunk_interaction():
+    """El mueble delantero debe estar completamente a un lado de la caja animada."""
+    from video_engine import actor_director as ad
+    anchors = ad.SET_ANCHORS["period_room"]
+    desk_x = anchors["desk"][0] * 1080 - 30
+    desk_right = desk_x + 180  # RoomFront: tablero [-150, +180]
+    trunk_left = anchors["trunk"][0] * 1080 - 160  # ActorActions: CONTAINER.trunk.w / 2
+    assert desk_right + 25 < trunk_left
+
+
+def test_trunk_lid_opens_toward_near_actor_and_uses_same_rotation_for_hand():
+    """Bisagra, hoja y punto de agarre deben compartir el mismo sentido de giro."""
+    src = (SRC / "ActorActions.tsx").read_text()
+    assert "isSafe ? [tx + tw / 2, ty - th] : [tx - tw / 2 + 10, ty - th]" in src
+    assert "rotP([tx - tw / 2 + 80, ty - th - 12], -lid)" in src
+    assert 'rotate(${-lid} ${hinge[0]} ${hinge[1]})' in src
