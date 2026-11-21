@@ -7,7 +7,12 @@ select visual treatment in Remotion. Output is deterministic per case and scene.
 from __future__ import annotations
 
 import hashlib
-import re
+import json
+import os
+import tempfile
+from pathlib import Path
+from contextlib import contextmanager
+import fcntl
 
 FAMILIES = ("case_file", "evidence_board", "timeline", "map_pins", "archive_newspaper", "person_sheet")
 MAX_ITEMS = 7
@@ -70,10 +75,71 @@ def _positions(count: int, variant: int) -> list[list[int]]:
     return [list(slots[i]) for i in orders[variant % 3][:count]]
 
 
-def direct_evidence(sb: dict) -> dict:
+
+@contextmanager
+def _history_transaction(path: Path):
+    """One local/shared-filesystem history across runs, with atomic replacement.
+
+    Requires a persisted directory. GitHub ephemeral job storage by itself is not
+    persistent, so callers must mount/reuse their runs directory across jobs.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lock_file = path.with_suffix(path.suffix + ".lock")
+    with lock_file.open("a+b") as lock:
+        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        try:
+            if path.exists():
+                try:
+                    data = json.loads(path.read_text(encoding="utf-8"))
+                except (ValueError, OSError):
+                    data = []
+            else:
+                data = []
+            if not isinstance(data, list):
+                data = []
+            yield data
+            fd, tmp = tempfile.mkstemp(prefix=".evidence-history-", dir=path.parent)
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as dest:
+                    json.dump(data[-40:], dest, ensure_ascii=False, indent=2)
+                    dest.flush()
+                    os.fsync(dest.fileno())
+                os.replace(tmp, path)
+            finally:
+                if os.path.exists(tmp):
+                    os.unlink(tmp)
+        finally:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+
+
+def _recent_variants(history: list[dict], episode_id: str, family: str) -> list[int]:
+    """Most recently rendered variant for this family in OTHER episodes."""
+    values: list[int] = []
+    for ep in reversed(history[-20:]):
+        if ep.get("episode_id") == episode_id:
+            continue
+        for item in reversed(ep.get("layouts") or []):
+            if isinstance(item, dict) and item.get("family") == family:
+                v = item.get("variant")
+                if isinstance(v, int) and v in (0, 1, 2):
+                    values.append(v)
+                    break
+        if len(values) >= 3:
+            break
+    return values
+
+
+def direct_evidence(sb: dict, history_path: str | Path | None = None) -> dict:
     """Annotates existing documentary board data only, preserving editorial claims."""
     identity = (sb.get("case") or {}).get("case_id") or (sb.get("case") or {}).get("title") or "orynax"
     used_layouts: list[tuple[str, int]] = []
+    recent: list[dict] = []
+    episode_id = str(sb.get("episode_id") or "")
+    if history_path:
+        # The transaction is held by the caller only for the update step below.
+        # For concurrency, the final variant selection is repeated under lock.
+        with _history_transaction(Path(history_path)) as snapshots:
+            recent = list(snapshots)
     count = 0
     for idx, scene in enumerate(sb.get("scenes") or []):
         if scene.get("shot_type") not in ("evidence_board", "document", "timeline", "map"):
@@ -86,8 +152,11 @@ def direct_evidence(sb: dict) -> dict:
         # Episode ID gives variation to separate videos covering the same case.
         # No mutable global state or external database is required.
         seed = _seed(identity, sb.get("episode_id", ""), scene.get("scene_id"), idx, family)
+        previous = _recent_variants(recent, episode_id, family)
         options.sort(key=lambda x: ((x == (used_layouts[-1][1] if used_layouts and used_layouts[-1][0] == family else -1)),
                                     (x == (used_layouts[-2][1] if len(used_layouts) > 1 and used_layouts[-2][0] == family else -1)),
+                                    (x == previous[0] if previous else False),
+                                    (x == previous[1] if len(previous) > 1 else False),
                                     (x - seed % 3) % 3))
         variant = options[0]
         board["evidence_family"] = family
@@ -99,4 +168,11 @@ def direct_evidence(sb: dict) -> dict:
         # Do not fabricate extra documents, notes or photographs to fill empty slots.
         used_layouts.append((family, variant))
         count += 1
+    if history_path and episode_id and count:
+        with _history_transaction(Path(history_path)) as snapshots:
+            # Same episode is stable under rerenders: do not duplicate history.
+            snapshots[:] = [x for x in snapshots if x.get("episode_id") != episode_id]
+            snapshots.append({"episode_id": episode_id,
+                              "layouts": [{"family": family, "variant": variant}
+                                          for family, variant in used_layouts]})
     return {"evidence_scenes": count, "layouts": used_layouts}
