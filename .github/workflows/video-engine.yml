@@ -204,6 +204,12 @@ jobs:
         run: |
           set -e
           EP="${{ steps.pick.outputs.episode_id }}"
+          # Never delete a previous render when the new attempt failed.
+          # Earlier runs removed renders_out/$EP even when no MP4 existed.
+          if [ ! -s "runs/$EP/output/final.mp4" ] || [ ! -s "runs/$EP/output/manifest.json" ]; then
+            echo "::warning::No complete MP4 and manifest for $EP; retaining previous renders unchanged."
+            exit 0
+          fi
           PREV=$(git show origin/renders:renders_out/$EP/attempts.txt 2>/dev/null || echo 0)
           mkdir -p /tmp/pub/$EP
           cp runs/$EP/output/final.mp4 runs/$EP/output/manifest.json runs/$EP/output/subs.srt runs/$EP/output/cover.jpg runs/$EP/output/contact_sheet.jpg /tmp/pub/$EP/ 2>/dev/null || true
