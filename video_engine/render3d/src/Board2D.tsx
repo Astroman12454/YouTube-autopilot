@@ -179,18 +179,21 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
   }
 
   if (props.shot_type === "timeline") {
-    const evs = (props.events ?? []).slice(0, 6);
-    const step = 1060 / Math.max(evs.length, 1);
+    const evs = (props.events ?? []).slice(0, 7);
+    const timelineVariant = (props.layout_variant ?? 0) % 3;
+    const spineX = timelineVariant === 0 ? 200 : timelineVariant === 1 ? 135 : 265;
+    const startY = timelineVariant === 2 ? 340 : 380;
+    const step = 1120 / Math.max(evs.length, 1);
     const active = Math.min(evs.length - 1, Math.floor(interpolate(frame, [0, durationInFrames * 0.6], [0, evs.length], { extrapolateRight: "clamp" })));
     return (
-      <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 35%, #6e5a46, #33281f)" }}>
-        <div style={{ position: "absolute", left: 200, top: 380, width: 8, height: 1060 * interpolate(frame, [0, durationInFrames * 0.6], [0.15, 1], { extrapolateRight: "clamp" }), background: "#c8372d" }} />
+      <AbsoluteFill style={{ background: timelineVariant === 1 ? "radial-gradient(circle at 55% 40%, #384956, #18242f)" : timelineVariant === 2 ? "radial-gradient(circle at 50% 35%, #746953, #28231e)" : "radial-gradient(circle at 50% 35%, #6e5a46, #33281f)" }}>
+        <div style={{ position: "absolute", left: spineX, top: startY, width: 8, height: 1120 * interpolate(frame, [0, durationInFrames * 0.6], [0.15, 1], { extrapolateRight: "clamp" }), background: "#c8372d" }} />
         {props.title ? <div style={{ position: "absolute", top: 230, left: 0, right: 0, textAlign: "center", fontFamily: HAND, fontSize: fitFont(props.title, 900, 58, 36), color: "#f2e6c9", letterSpacing: 4, textTransform: "uppercase" }}>{props.title}</div> : null}
         {evs.map((e, i) => {
           const a = Math.max(0.45, spring({ frame: frame - 4 - (i * durationInFrames * 0.5) / Math.max(evs.length, 1), fps, config: { damping: 14 } }));
           const on = i === active;
           return (
-            <div key={i} style={{ position: "absolute", left: 160, top: 380 + i * step - 10, opacity: a, transform: `translateX(${(1 - a) * 60}px)` }}>
+            <div key={i} style={{ position: "absolute", left: spineX - 40, top: startY + i * step - 10, opacity: a, transform: `translateX(${(1 - a) * 60}px)` }}>
               <div style={{ position: "absolute", left: 22, top: 6, width: 40, height: 40, borderRadius: 20, background: on ? "#c8372d" : "#f2e6c9", border: "5px solid #1d1a17" }} />
               <div style={{ position: "absolute", left: 110, top: -8, fontFamily: "'DejaVu Sans Mono', monospace", fontSize: 46, color: on ? "#ffb4a8" : "#e8dcc0", whiteSpace: "nowrap", textShadow: "0 2px 6px rgba(0,0,0,.5)" }}>{e.date}</div>
               <div style={{ position: "absolute", left: 110, top: 54, width: 760, fontFamily: HAND, fontSize: fitFont(e.text, 760, 52, 34), color: "#f2e6c9", opacity: on ? 1 : 0.7 }}>{e.text}</div>
