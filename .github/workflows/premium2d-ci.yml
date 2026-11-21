@@ -5,6 +5,7 @@ on:
     paths:
       - 'video_engine/render3d/**'
       - 'video_engine/animation_director.py'
+      - 'video_engine/tests/test_narrative_camera.py'
       - 'video_engine/evidence_scenes.py'
       - 'video_engine/evidence_motion.py'
       - 'video_engine/tests/test_evidence_motion.py'
@@ -26,6 +27,7 @@ on:
     paths:
       - 'video_engine/render3d/**'
       - 'video_engine/animation_director.py'
+      - 'video_engine/tests/test_narrative_camera.py'
       - 'video_engine/evidence_scenes.py'
       - 'video_engine/evidence_motion.py'
       - 'video_engine/tests/test_evidence_motion.py'
@@ -74,7 +76,7 @@ jobs:
       - name: Test 2D director and existing AV3
         run: |
           python -m pip install -r video_engine/requirements.txt
-          python -m pytest -q video_engine/tests/test_premium2d_integration.py video_engine/tests/test_av3.py video_engine/tests/test_physics.py video_engine/tests/test_actor2d.py video_engine/tests/test_synced_audio.py video_engine/tests/test_cinematic_acoustics.py video_engine/tests/test_evidence_scenes.py video_engine/tests/test_evidence_motion.py
+          python -m pytest -q video_engine/tests/test_premium2d_integration.py video_engine/tests/test_av3.py video_engine/tests/test_physics.py video_engine/tests/test_actor2d.py video_engine/tests/test_synced_audio.py video_engine/tests/test_cinematic_acoustics.py video_engine/tests/test_evidence_scenes.py video_engine/tests/test_evidence_motion.py video_engine/tests/test_narrative_camera.py
       - name: Install Chromium for real Remotion frames
         working-directory: video_engine/render3d
         run: npx remotion browser ensure
