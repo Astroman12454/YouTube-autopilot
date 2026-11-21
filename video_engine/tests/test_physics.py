@@ -105,3 +105,42 @@ def test_surface_heights_match_the_composer():
     sup = dict(re.findall(r"(\w+): (\d+)", comp.split("const SUPPORTS = {")[1].split("}")[0]))
     for k, v in ad.SURFACES.items():
         assert int(sup[k]) == v, k
+
+
+def _real(ep, sid):
+    from video_engine.experiments.actor_gallery import plan
+    sb, _ = plan(ep)
+    sc = next(s for s in sb["scenes"] if s["scene_id"] == sid)
+    st = sc["staging"]
+    out, notes = g.constrain(sc.get("animation"), st.get("setting", ""), st.get("spec"), sid)
+    return st, [a for a in out["actions"] if a["type"] in g.PEOPLE], notes
+
+
+def test_people_never_stand_inside_composer_furniture():
+    st, people, _ = _real("2026-11-18-gardner-museum-1990-01-en", "s02")
+    solids = g.composer_solids(st.get("spec"))
+    for a in people:
+        lo, hi = g._span(a)
+        for x0, x1, ground, typ in solids:
+            if x0 < hi and lo < x1:
+                assert a["y"] > ground, (a["type"], typ)        # pies delante de la base del mueble
+    a, b = sorted(people, key=lambda p: p["y"])
+    if b["y"] > a["y"]:
+        assert b["scale"] > a["scale"]                           # más cerca de cámara → más grande
+
+
+def test_container_never_drawn_on_top_of_furniture():
+    st, people, _ = _real("2026-11-19-enron-2001-01-en", "s03")
+    stash = next(a for a in people if a["type"] == "actor_stash")
+    w = g.CONTAINER_W[stash["container"]] / 2 / 1080
+    for x0, x1, ground, typ in g.composer_solids(st.get("spec")):
+        if x0 < stash["cx"] + w and stash["cx"] - w < x1:
+            assert stash["cy"] > ground, typ                     # si comparte hueco, está delante
+
+
+def test_draw_order_people_then_foreground_in_both_paths():
+    s2d = (SRC / "Scene2D.tsx").read_text()
+    av3 = s2d.index('<WorldActions anim={anim} t={t} layer="fg" />')
+    assert av3 < s2d.index("<ComposedFront spec={spec3!}") and av3 < s2d.index("{premiumSet && <SetFront", av3 - 400)
+    classic = s2d.index("<WorldActions anim={props.animation} t={t} />")
+    assert classic < s2d.index("<ComposedFront spec={props.spec}") < s2d.index('<WorldActions anim={props.animation} t={t} layer="front" />')

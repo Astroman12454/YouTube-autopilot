@@ -70,6 +70,29 @@ DEPTH_SCALE = 1.6      # escala relativa por unidad de profundidad (y por debajo
 LOW_ACTIONS = {"actor_stash", "actor_work", "actor_sit"}     # la acción ocurre a ras de suelo: no puede quedar tapada
 
 
+# Decorados compuestos (Composer.tsx): medio ancho en px a escala 1 de cada mueble sólido y suelo/escala de cada capa
+COMPOSER_HALF = {"table": 170, "desk": 200, "counter": 300, "bed": 300, "sofa": 260, "bookshelf": 130, "cabinet": 110, "crate": 100,
+                 "boxes": 140, "bench": 200, "phone_booth": 110, "door": 110, "armchair": 120, "chair": 60, "tv_crt": 120, "safe": 120,
+                 "barrel": 70, "car_sedan": 280, "car_police": 280, "van": 300, "file_boxes": 100, "vault_door": 150, "podium": 90,
+                 "tent": 200, "boat": 300, "shredder": 50, "dummy_bed": 200, "stretcher": 180, "raincoat_raft": 200, "coat_rack": 40}
+COMPOSER_LAYER = {"back": (1384, 1.0), "mid": (1440, 1.25), "front": (1770, 1.6)}
+CONTAINER_W = {"trunk": 320, "safe": 240, "crate": 280, "suitcase": 300}
+OBJECT_BOUND = {"actor_take", "actor_write", "actor_stash", "actor_work", "actor_sit", "actor_door", "actor_window"}   # se colocan respecto a su objeto
+
+
+def composer_solids(spec: dict | None) -> list[tuple[float, float, float, str]]:
+    """(x0, x1, suelo, tipo) de los muebles sólidos de un decorado compuesto en capas «back» y «mid»."""
+    out = []
+    for it in ((spec or {}).get("items") or []):
+        if not isinstance(it, dict) or it.get("type") not in COMPOSER_HALF or it.get("layer") not in ("back", "mid"):
+            continue
+        gy, ls = COMPOSER_LAYER[it["layer"]]
+        half = COMPOSER_HALF[it["type"]] * ls * max(0.5, min(1.8, float(it.get("scale") or 1))) / 1080
+        x = max(0.0, min(1.0, float(it.get("x", 0.5))))
+        out.append((x - half, x + half, gy / 1920, it["type"]))
+    return out
+
+
 def occluders_of(setting: str) -> list[list[float]]:
     s = str(setting or "")
     if not s.startswith("lib:"):
@@ -139,6 +162,43 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
         # 2) zona transitable y 3) objetos sólidos
         _clamp_x(a, notes, sid)
         _stop_before_solids(a, solids, notes, sid)
+    # 2b) decorado compuesto: una persona encima de un mueble de su misma profundidad o de una más cercana se
+    #     «mete» dentro del mueble (los muebles back/mid se dibujan antes que las personas) → se adelanta hasta quedar
+    #     con los pies delante de la base del mueble, con la escala de esa profundidad
+    csol = composer_solids(spec)
+    for a in people:
+        if not csol or a["type"] in OBJECT_BOUND:
+            continue
+        lo, hi = _span(a)
+        need = max((g_ + 0.012 for x0, x1, g_, _t in csol if x0 < hi and lo < x1 and g_ + 0.012 > float(a.get("y", floor))), default=None)
+        if need is not None and need <= floor + DEPTH:
+            dy = need - float(a.get("y", floor))
+            a["y"] = round(need, 4)
+            if a.get("scale") is not None:
+                a["scale"] = round(float(a["scale"]) * (1 + DEPTH_SCALE * dy), 3)
+            notes.append(f"{sid}: {a['type']} estaba dentro de un mueble del decorado → delante (y={a['y']})")
+    # 2c) el contenedor de «guardar» no puede aparecer encima de otro mueble: hueco libre más cercano
+    for a in people:
+        if a["type"] != "actor_stash" or not csol:
+            continue
+        w = CONTAINER_W.get(a.get("container") or "trunk", 300) / 2 / 1080
+        sc_ = float(a.get("scale") or 1)
+        def free(c):
+            return all(not (x0 < c + w and c - w < x1) for x0, x1, _g, _t in csol) and c - w - 150 * sc_ / 1080 > 0.1 and c + w < 0.92
+        cx = float(a.get("cx", 0.6))
+        if not free(cx):
+            cands = [round(0.2 + i * 0.01, 2) for i in range(66)]
+            ok = [c for c in cands if free(c)]
+            if ok:
+                a["cx"] = min(ok, key=lambda c: abs(c - cx))
+                notes.append(f"{sid}: contenedor encima de un mueble en x={cx:.2f} → hueco libre x={a['cx']}")
+            else:   # sin hueco: caja y persona se adelantan y quedan delante del mueble (con la escala de esa profundidad)
+                need = max(g_ + 0.012 for x0, x1, g_, _t in csol if x0 < cx + w and cx - w < x1)
+                if need <= floor + DEPTH and need > float(a.get("y", floor)):
+                    dy = need - float(a.get("y", floor))
+                    a["y"] = a["cy"] = round(need, 4)
+                    a["scale"] = round(sc_ * (1 + DEPTH_SCALE * dy), 3)
+                    notes.append(f"{sid}: contenedor encima de un mueble y sin hueco libre → delante del mueble (y={a['y']})")
     # 3b) primer término sólido (mostrador, sofá, cajas): una acción a ras de suelo detrás de él quedaría invisible →
     #     la persona pasa por delante del bloque (capa «front», dibujada después del primer término del decorado)
     for a in people:

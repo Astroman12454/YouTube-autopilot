@@ -1036,9 +1036,9 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "newsroom" && <NewsDesk />}
           {props.setting === "police_station" && <StationDesk />}
           {props.setting === "security_desk_night" && <GuardDesk />}
+              <WorldActions anim={anim} t={t} layer="fg" />
           {props.setting === "generated" && props.spec && <ComposedFront spec={spec3!} t={t} />}
               {premiumSet && <SetFront setting={props.setting} t={t} scroll={setScroll} era={setEra} />}
-              <WorldActions anim={anim} t={t} layer="fg" />
               {libFront ? <image href={staticFile(`orynax/${libBg}/front.svg`)} x={0} y={0} width={W} height={H} /> : null}
               <WorldActions anim={anim} t={t} layer="front" />
               <Ambience items={props.ambience} t={t} layer="front" uid="v3" />
@@ -1107,8 +1107,8 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "newsroom" && <NewsDesk />}
           {props.setting === "police_station" && <StationDesk />}
           {props.setting === "security_desk_night" && <GuardDesk />}
-          {props.setting === "generated" && props.spec && <ComposedFront spec={props.spec} t={t} />}
           <WorldActions anim={props.animation} t={t} />
+          {props.setting === "generated" && props.spec && <ComposedFront spec={props.spec} t={t} />}
           {premiumSet && <SetFront setting={props.setting} t={t} scroll={setScroll} era={setEra} />}
           {libFront ? <image href={staticFile(`orynax/${libBg}/front.svg`)} x={0} y={0} width={W} height={H} /> : null}
           <WorldActions anim={props.animation} t={t} layer="front" />
