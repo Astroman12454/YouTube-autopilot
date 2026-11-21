@@ -4,6 +4,7 @@
  * Personajes sin rostro detallado: solo rasgos visibles documentados (piel, pelo, vello facial, gafas, complexión, sombrero, ropa).
  * Misma interfaz de "staging" que Scene3D: el storyboard puede cambiar de 3D a 2D sin cambios de contenido.
  */
+import { Ambience } from "./Ambience2D";
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { SceneProps, Figure, Traits } from "./Scene3D";
@@ -1015,6 +1016,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           )}
               {props.setting !== "generated" && <AtmosProps atmos={atmos} t={t} />}
               {props.setting !== "generated" && <WorldActions anim={anim} t={t} layer="bg" />}
+              <Ambience items={props.ambience} t={t} layer="back" uid="v3" />
             </g>
           </svg>
           {hasBack(atmos) ? <div style={{ position: "absolute", left: 0, top: 0, width: W, height: H, transform: css(zoomBg), transformOrigin: "0 0" }}>
@@ -1038,6 +1040,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
               {premiumSet && <SetFront setting={props.setting} t={t} scroll={setScroll} era={setEra} />}
               <WorldActions anim={anim} t={t} layer="fg" />
               {libFront ? <image href={staticFile(`orynax/${libBg}/front.svg`)} x={0} y={0} width={W} height={H} /> : null}
+              <Ambience items={props.ambience} t={t} layer="front" uid="v3" />
             </g>
           </svg>
           <SwingShade atmos={atmos} t={t} />
@@ -1089,6 +1092,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {["shop_day", "interior_night", "investigation_office_1980", "nursery_exterior_1932", "museum_gallery_night", "security_desk_night", "courtroom", "house_interior", "newsroom", "police_station", "pharmacy_1982", "gas_station_1934", "ticket_counter_1971"].includes(props.setting) && (
             <rect y={GROUND} width={W} height={H - GROUND} fill={({ shop_day: "#5a4733", nursery_exterior_1932: "#1e2618", museum_gallery_night: "#5a4632", security_desk_night: "#2a2d31", courtroom: "#3a2618", house_interior: "#4a3524", newsroom: "#8a8068", police_station: "#55605a", pharmacy_1982: "#9a9a8c", gas_station_1934: "#6a5236", ticket_counter_1971: "#7c6f5c" } as Record<string, string>)[props.setting] ?? "#16120f"} />
           )}
+          <Ambience items={props.ambience} t={t} layer="back" uid="v2" />
         </g>
         <g transform={tf(zoomFg)}>
           {figs.map((f) => <Person key={f.id} f={f} t={t} total={total} />)}
@@ -1106,6 +1110,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           <WorldActions anim={props.animation} t={t} />
           {premiumSet && <SetFront setting={props.setting} t={t} scroll={setScroll} era={setEra} />}
           {libFront ? <image href={staticFile(`orynax/${libBg}/front.svg`)} x={0} y={0} width={W} height={H} /> : null}
+          <Ambience items={props.ambience} t={t} layer="front" uid="v2" />
         </g>
       </svg>
       <ScreenActions anim={props.animation} t={t} />

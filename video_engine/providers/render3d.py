@@ -151,6 +151,9 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
         from ..asset_library import background_info
         info = background_info(props["setting"][4:])
         props["lib_dir"] = info["dir"] if info else None
+    # ambiente animado independiente (lluvia, niebla, polvo, parpadeos…) elegido por escenario, época y narración
+    from ..ambience import select as select_ambience
+    props["ambience"] = select_ambience(scene, job.extra.get("mood"))
     comp = "Scene2D" if (motion_2d or job.extra.get("render_style") in ("illustrated_2d", "ai_illustrated", "painted_2d", "noir_2d", "graphic_novel_2d", "stylized_retro_2d", "pixelart_2d")) else "Scene3D"
     return comp, props
 
