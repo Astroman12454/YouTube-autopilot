@@ -40,6 +40,7 @@ CASES = {   # caso → (decorado, frase, reparto extra)
     "sit": ("lib:interrogation_room", "He sat down at the table.", []),
     "door": ("lib:living_room", "He opened the door and stepped inside.", []),
     "generated_noir_light": ("period_room", "A detective searched the dark office.", []),
+    "generated_contact_depth": ("period_room", "The investigator crossed a furnished shadowy office.", []),
     "talk_two": ("lib:interrogation_room", "Detectives questioned John Roe for hours.", ["det"]),
     "point_two": ("lib:police_office_classic", "The witness identified John Roe.", ["wit"]),
 }
@@ -64,7 +65,7 @@ def plan_case(name: str) -> tuple[dict, dict]:
     sc["_text"] = text
     words = {"s01": [[0.3 * i, w] for i, w in enumerate(text.split())]}
     sb, _ = anim.direct(sb, {"s01": DUR}, words, "dread", av3_on=True)
-    if name == "generated_noir_light":
+    if name in ("generated_noir_light", "generated_contact_depth"):
         sc = sb["scenes"][0]
         sc["staging"]["setting"] = "generated"
         sc["staging"]["spec"] = {
@@ -75,6 +76,13 @@ def plan_case(name: str) -> tuple[dict, dict]:
             "items": [{"type": "desk", "layer": "back", "x": .64},
                       {"type": "table", "layer": "front", "x": .84}],
         }
+        if name == "generated_contact_depth":
+            sc["staging"]["spec"]["light"]["x"] = .2
+            sc["staging"]["spec"]["items"] = [
+                {"type": "bookshelf", "layer": "back", "x": .77},
+                {"type": "desk", "layer": "mid", "x": .55},
+                {"type": "crate", "layer": "front", "x": .15},
+            ]
         sc["staging"]["figures"] = []
         sc["animation"] = {
             "version": 1, "av3": True, "camera": [], "ambient": [], "sfx": [],
