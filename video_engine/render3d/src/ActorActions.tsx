@@ -284,7 +284,10 @@ function actorStash(a: AA, t: number) {
   const lidWeight = 1 - takeGrip * (1 - returnToLid);
   // las manos sujetan los bordes reales del objeto (escala 0,8), no ±50 px fijos
   const objectNear: [number, number] = inside ? [mouth[0] - 40, mouth[1] - 20] : [bx - ow * 0.8 + 4, by - 4];
-  const objectFar: [number, number] = inside ? [ax + 120 * s, ay - 150 * s] : [bx + ow * 0.8 - 4, by - Math.min(20, ob * 0.8)];
+  // Both palms stay on the NEAR side. The opposite rim of a broad painting
+  // can exceed the actor's upper+forearm reach and visibly detach the hand.
+  const objectFar: [number, number] = inside ? [ax + 120 * s, ay - 150 * s]
+    : [bx - Math.min(ow * 0.28, 34) * 0.8, by - Math.min(20, ob * 0.8)];
   const lidFar: [number, number] = [ax + 120 * s, ay - 150 * s];
   const blendHand = (from: [number, number], to: [number, number]): [number, number] =>
     [lerp(from[0], to[0], lidWeight), lerp(from[1], to[1], lidWeight)];
@@ -312,7 +315,11 @@ function actorStash(a: AA, t: number) {
       </g> : null}
       {/* Tras entrar en el recipiente el objeto desaparece de la vista, también en baúles y maletas.
           Mientras está en manos del actor se dibuja sobre la carcasa para no quedar oculto prematuramente. */}
-      {!inside && <g transform={`translate(${bx} ${by})`}>{obj(0.8, u < 0.32 ? 0 : -20 + 20 * carry)}</g>}
+      {/* The last centimetres disappear inside the opening progressively,
+          rather than hard-cutting a still-visible frame at sink=0.98. */}
+      {sink < 1 && <g opacity={1 - io(seg(sink, 0.90, 1))} transform={`translate(${bx} ${by})`}>
+        {obj(0.8, u < 0.32 ? 0 : -20 + 20 * carry)}
+      </g>}
       <Actor pose={pose} look={lookOf(a)} expr={glance ? "nervous" : close > 0.9 ? "relieved" : "focused"} gaze={glance ? [-1, -0.3] : [0.7, 0.8]}
         t={t} seed={seed} x={ax} y={ay} s={s}
         held={null} />

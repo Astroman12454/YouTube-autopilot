@@ -206,11 +206,11 @@ def test_stashed_object_hides_in_every_container_and_carries_above_shell():
     """El bulto no reaparece ante la tapa cerrada, sea baúl, maleta, caja o caja fuerte."""
     src = (SRC / "ActorActions.tsx").read_text()
     assert "isSafe && inside && close > 0.5" not in src
-    hide = src.index("!inside && <g transform=")
+    hide = src.index("sink < 1 && <g opacity=")
     shell = src.index("{isSafe ? <g>", src.index("function actorStash("))
     actor = src.index("<Actor pose={pose}", src.index("function actorStash("))
     assert shell < hide < actor  # visible durante el traslado, delante de la carcasa
-    assert src.count("!inside && <g transform=") == 1
+    assert src.count("sink < 1 && <g opacity=") == 1
 
 
 def test_stash_hands_blend_between_lid_and_object_instead_of_teleporting():
@@ -296,3 +296,21 @@ def test_library_prop_width_contributes_to_collision_hull():
          "kind": "lib", "asset_w": 360}
     assert g._half(a) >= (78 + 0.8 * 180) / 1080
     assert g._half({**a, "carry": False}) == g.HALF_W
+
+
+def test_stash_wide_props_use_reachable_near_side_handholds():
+    src = (SRC / "ActorActions.tsx").read_text()
+    assert "bx - Math.min(ow * 0.28, 34) * 0.8" in src
+    assert "bx + ow * 0.8 - 4" not in src
+    # For a 240 px wide painting the far grip now stays on the actor side.
+    width_half = 120
+    near = -width_half * 0.8 + 4
+    support = -min(width_half * .28, 34) * .8
+    assert near < support < 0
+
+
+def test_stash_object_fades_smoothly_inside_container():
+    src = (SRC / "ActorActions.tsx").read_text()
+    assert "1 - io(seg(sink, 0.90, 1))" in src
+    assert "sink < 1 && <g opacity=" in src
+    assert "!inside && <g transform=" not in src
