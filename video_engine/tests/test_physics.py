@@ -175,3 +175,28 @@ def test_object_sizes_are_real_world_and_grips_follow_them():
     assert 20 <= cm(2 * dims["papers"][0]) <= 26            # folio ≈ 21–23 cm de ancho (antes 39 cm)
     assert "const half = objDim(a)[0]" in src and "bx - ow * 0.8 + 4" in src      # coger y guardar agarran los bordes reales
     assert "held={null}" in src                             # al guardar, el objeto nunca flota ante el pecho
+
+
+@pytest.mark.parametrize("reverse_order", [False, True])
+def test_moving_actor_stops_at_nearest_of_multiple_obstacles(reverse_order):
+    """Una barrera lejana no puede sobrescribir la parada ante la primera."""
+    obstacles = [(0.40, 0.48, "table"), (0.65, 0.73, "desk")]
+    if reverse_order:
+        obstacles.reverse()
+    forward = {"type": "actor_walk", "x": 0.2, "x2": 0.85, "scale": 1}
+    notes = []
+    g._stop_before_solids(forward, obstacles, notes, "test")
+    assert forward["x2"] < 0.40 - g._half(forward)
+    assert len(notes) == 1 and "table" in notes[0]
+    backward = {"type": "actor_walk", "x": 0.85, "x2": 0.2, "scale": 1}
+    notes = []
+    g._stop_before_solids(backward, obstacles, notes, "test")
+    assert backward["x2"] > 0.73 + g._half(backward)
+    assert len(notes) == 1 and "desk" in notes[0]
+
+
+def test_nearby_obstacle_does_not_push_actor_inside_it():
+    h = g._half({"scale": 1})
+    actor = {"type": "actor_walk", "x": 0.4 - h - 0.002, "x2": 0.8, "scale": 1}
+    g._stop_before_solids(actor, [(0.4, 0.5, "counter")], [], "test")
+    assert actor["x2"] <= 0.4 - h
