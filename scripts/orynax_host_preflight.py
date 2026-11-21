@@ -17,9 +17,12 @@ def version(cmd):
     try:
         result = subprocess.run([executable, *cmd[1:]], capture_output=True,
                                 text=True, timeout=8, check=False)
-        return (result.stdout or result.stderr).strip().splitlines()[0][:220]
-    except (OSError, subprocess.TimeoutExpired, IndexError):
-        return "present (version unavailable)"
+        if result.returncode != 0:
+            return None
+        output = (result.stdout or result.stderr).strip().splitlines()
+        return output[0][:220] if output else None
+    except (OSError, subprocess.TimeoutExpired):
+        return None
 
 
 def memory_gib():
