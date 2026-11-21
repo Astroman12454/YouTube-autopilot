@@ -73,6 +73,15 @@ const PICTO_KEYS: [RegExp, string][] = [
   [/court|trial|verdict|sentence|convict|jury|judge/i, "gavel"], [/jail|prison|cell|escape|bars|alcatraz/i, "bars"],
   [/computer|virus|worm|code|email|network/i, "computer"], [/box|records|evidence|document|ledger|file|account/i, "boxes"],
   [/theater|theatre|cinema|movie/i, "theater"], [/head|dummy|decoy/i, "head"], [/suit|stain|cleaner/i, "suit"],
+  // True-crime evidence: only illustrate objects explicitly named by sourced scene text.
+  [/\b(?:fingerprint|fingerprints|finger[- ]?mark|finger[- ]?marks)\b/i, "fingerprint"],
+  [/\b(?:footprint|footprints|shoeprint|shoeprints|bootprint|bootprints|tracks)\b/i, "footprint"],
+  [/\b(?:key|keys|keyring|house key|door key)\b/i, "key"],
+  [/\b(?:clock|watch|pocket watch|timepiece)\b/i, "clock"],
+  [/\b(?:letter|letters|envelope|envelopes|postcard|postcards|telegram|telegrams)\b/i, "letter"],
+  [/\b(?:farmhouse|house|cottage|barn|residence|homestead|cabin)\b/i, "house"],
+  [/\b(?:glove|gloves|handprint|handprints)\b/i, "glove"],
+  [/\b(?:flashlight|torch|lantern)\b/i, "flashlight"],
 ];
 export function pictoFor(text: string): string | null {
   for (const [re, k] of PICTO_KEYS) if (re.test(text || "")) return k;
@@ -98,6 +107,51 @@ export const Pictogram: React.FC<{ kind: string }> = ({ kind }) => {
     theater: <g {...st}><rect x={40} y={120} width={220} height={150} fill="#5a2a24" /><rect x={30} y={60} width={240} height={70} fill="#2a2420" />{[0, 1, 2, 3, 4, 5].map((i) => <circle key={i} cx={56 + i * 38} cy={95} r={9} fill="#ffd46a" />)}</g>,
     head: <g {...st}><ellipse cx={150} cy={150} rx={70} ry={86} fill="#e2c3a0" /><path d="M 80 120 Q 150 40 220 120" fill="#6a4a30" /><rect x={60} y={230} width={180} height={40} fill="#ece6da" /></g>,
     suit: <g {...st}><path d="M 70 60 L 150 100 L 230 60 L 260 270 L 40 270 Z" fill="#9aa0a6" /><path d="M 150 100 L 120 180 L 150 270 L 180 180 Z" fill="#7a8086" /><circle cx={190} cy={200} r={10} fill="#6b2a22" stroke="none" /></g>,
+    fingerprint: <g fill="none" stroke="#3d342b" strokeWidth={8} strokeLinecap="round">
+      <path d="M70 148 C64 82 106 48 150 48 C203 48 238 94 231 150"/>
+      <path d="M92 161 C82 104 111 75 151 75 C189 75 213 110 210 158"/>
+      <path d="M116 180 C105 130 119 101 151 101 C182 101 187 129 184 170"/>
+      <path d="M144 203 C136 171 134 127 154 127 C173 127 159 194 180 223"/>
+      <path d="M81 187 C83 213 94 239 119 256 M203 192 C209 223 220 238 234 248"/>
+      <path d="M111 209 C121 237 133 254 151 268 M172 244 C176 253 185 262 192 267"/>
+    </g>,
+    footprint: <g fill="#3c3835" stroke="none">
+      <path d="M115 110 C75 107 64 160 75 210 C87 263 152 264 169 218 C184 172 160 117 115 110Z"/>
+      <ellipse cx={66} cy={91} rx={18} ry={25} transform="rotate(-24 66 91)"/>
+      <ellipse cx={99} cy={70} rx={17} ry={24} transform="rotate(-8 99 70)"/>
+      <ellipse cx={134} cy={68} rx={15} ry={21} transform="rotate(8 134 68)"/>
+      <ellipse cx={165} cy={80} rx={13} ry={18} transform="rotate(23 165 80)"/>
+    </g>,
+    key: <g {...st} fill="#b79964">
+      <circle cx={96} cy={104} r={45}/><circle cx={96} cy={104} r={20} fill="#efe6d2"/>
+      <path d="M128 136 L235 245 L257 225 L238 206 L255 190 L238 172 L221 190 L152 115Z"/>
+    </g>,
+    clock: <g {...st}>
+      <circle cx={150} cy={150} r={111} fill="#e6dbc6"/>
+      <circle cx={150} cy={150} r={87} fill="none" stroke="#8e7756" strokeWidth={4}/>
+      <path d="M150 80V150L203 180" fill="none" stroke="#332c26" strokeWidth={12} strokeLinecap="round"/>
+      <circle cx={150} cy={150} r={9} fill="#332c26"/>
+    </g>,
+    letter: <g {...st}>
+      <rect x={35} y={75} width={230} height={153} rx={9} fill="#efe7d5"/>
+      <path d="M35 85L150 163L265 85M35 225L110 162M265 225L190 162" fill="none" stroke="#8e7355"/>
+      <circle cx={150} cy={174} r={17} fill="#a43d32" stroke="none"/>
+    </g>,
+    house: <g {...st}>
+      <path d="M40 135L150 49L260 135" fill="none" stroke="#5b4030" strokeWidth={16} strokeLinecap="round"/>
+      <path d="M68 126V262H232V126L150 70Z" fill="#cbb797"/>
+      <rect x={129} y={177} width={45} height={85} fill="#655044"/>
+      <rect x={82} y={148} width={38} height={41} fill="#526673"/>
+      <rect x={183} y={148} width={38} height={41} fill="#526673"/>
+    </g>,
+    glove: <g {...st}>
+      <path d="M85 257L67 145Q61 123 78 118Q95 112 103 131L115 163L103 68Q100 45 117 43Q135 42 140 66L154 145L151 55Q153 35 170 36Q186 39 187 57L191 150L198 86Q205 68 219 73Q235 77 231 98L218 199Q211 243 184 264Z" fill="#b9aa89"/>
+    </g>,
+    flashlight: <g {...st}>
+      <path d="M84 88L157 70L193 107L167 132L211 221L172 243L122 153L91 151Z" fill="#737e83"/>
+      <path d="M190 94L262 58L244 144Z" fill="#e6c66e" opacity={0.55} stroke="none"/>
+      <rect x={89} y={78} width={80} height={58} rx={9} fill="#b4b9ba" transform="rotate(-15 129 107)"/>
+    </g>,
   };
   return <svg width={300} height={300} viewBox="0 0 300 300">{g[kind] ?? g.boxes}</svg>;
 };
