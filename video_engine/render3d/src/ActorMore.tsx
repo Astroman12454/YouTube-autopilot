@@ -9,7 +9,7 @@
 import React from "react";
 import { Easing } from "remotion";
 import { Actor, Arm, Pose, sitPose, standPose } from "./Actor";
-import { AA, P, Prop, glanceAt, lookOf } from "./ActorActions";
+import { AA, P, Prop, feetY, glanceAt, lookOf } from "./ActorActions";
 import type { Action } from "./Living";
 
 const W = 1080, H = 1920, INK = "#231c18", TAU = Math.PI * 2;
@@ -44,7 +44,7 @@ function actorRun(a: AX, t: number) {
   const pose = arrived ? standPose(t, [{ ik: [70, -300] }, { ik: [90, -290] }]) : runPose(u / per);
   if (arrived) { pose.lean = 22 - 14 * out(seg(u, tArr, tArr + 1.2)); pose.head = 10; }   // se para jadeando, manos a las rodillas
   const bob = arrived ? 0 : -16 * Math.abs(Math.sin((u / per) * TAU));
-  return <Actor pose={pose} look={lookOf(a)} expr={a.expr ?? "nervous"} gaze={[1, 0]} t={t} seed={seed} x={x} y={(a.y ?? 0.8) * H + bob * s} s={s} face={dir as 1 | -1} />;
+  return <Actor pose={pose} look={lookOf(a)} expr={a.expr ?? "nervous"} gaze={[1, 0]} t={t} seed={seed} x={x} y={feetY(a.y) + bob * s} s={s} face={dir as 1 | -1} />;
 }
 
 /* ------------------------------------------------------------------ girarse y mirar un objeto */

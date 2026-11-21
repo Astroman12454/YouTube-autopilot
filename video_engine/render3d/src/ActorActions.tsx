@@ -29,7 +29,9 @@ export type AA = Action & {
   asset_file?: string; asset_w?: number; asset_h?: number;     // objeto de la biblioteca (assets/orynax)
 };
 export const lookOf = (a: AA): Look => (typeof a.look === "object" && a.look ? a.look : LOOKS[(a.look as string) ?? "worker_smock"] ?? LOOKS.worker_smock);
-export const P = (a: AA) => ({ x: (a.x ?? 0.4) * W, y: (a.y ?? 0.8) * H, s: a.scale ?? 1, face: (a.face ?? 1) as 1 | -1, seed: a.seed ?? 3 });
+/** Pies en el suelo (red de seguridad del render; la regla completa está en stage_guard.py): nunca en la mitad superior. */
+export const feetY = (y?: number) => Math.min(0.97, Math.max(0.6, y ?? 0.8)) * H;
+export const P = (a: AA) => ({ x: Math.min(0.92, Math.max(0.08, a.x ?? 0.4)) * W, y: feetY(a.y), s: a.scale ?? 1, face: (a.face ?? 1) as 1 | -1, seed: a.seed ?? 3 });
 
 /** Mirada viva: cambia de punto cada ~1,6 s (determinista por semilla). */
 export const glanceAt = (t: number, seed: number): [number, number] => {
@@ -97,7 +99,7 @@ function actorWalk(a: AA, t: number) {
   const held = a.carry ? <g transform="translate(78 -300) rotate(-8) scale(0.8)"><Prop kind={a.kind ?? "bundle"} portrait={a.portrait} file={a.asset_file} w={a.asset_w} h={a.asset_h} /></g> : null;
   if (a.carry && moving && !arrived) pose.arms = [pose.arms[0], { ik: [96, -250], bend: 1 }];   // la mano sujeta el bulto por debajo
   return <Actor pose={pose} look={lookOf(a)} expr={a.expr ?? "neutral"} gaze={[1 - 2.4 * g, 0.1]} t={t} seed={seed}
-    x={x} y={(a.y ?? 0.8) * H} s={s} face={dir as 1 | -1} held={held} />;
+    x={x} y={feetY(a.y)} s={s} face={dir as 1 | -1} held={held} />;
 }
 
 /* ------------------------------------------------------------------ hablar con gestos */

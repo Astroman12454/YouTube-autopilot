@@ -180,7 +180,7 @@ export const RIG_WORLD: Record<string, (a: Action, t: number) => React.ReactNode
   figure_walk: (a, t) => {
     const p = clamp01((t - a.at) / (a.dur ?? 4));
     const x = ((a.x ?? 0.17) + ((a.x2 ?? 0.82) - (a.x ?? 0.17))*Easing.inOut(Easing.sin)(p))*W;
-    const y = (a.y ?? 0.79)*H;
+    const y = Math.min(0.97, Math.max(0.6, a.y ?? 0.79)) * H;   // pies en el suelo (ver stage_guard.py)
     const ph = Math.max(0, t-a.at)/(a.period ?? 0.7);
     return <RigFigure look={lookAt(a, 0)} t={t} seed={4} pose={clips.stride(ph)} x={x} y={y} s={a.scale ?? 0.8} face={(a.x2 ?? 0.82)>=(a.x ?? 0.17)?1:-1} rim="#d1b68f"/>;
   },
@@ -191,7 +191,7 @@ export const RIG_WORLD: Record<string, (a: Action, t: number) => React.ReactNode
     const prog = clamp01((t - a.at) / (a.dur ?? 4));
     const span = ((a.x2 ?? 0.8) - (a.x ?? 0.15)) * W;
     const gap = (a.gap ?? 0.2) * W;
-    const y = (a.y ?? 0.735) * H;
+    const y = Math.min(0.97, Math.max(0.6, a.y ?? 0.735)) * H;   // pies en el suelo (ver stage_guard.py)
     return (
       <g>{Array.from({ length: n }).map((_, i) => {
         const x = (a.x ?? 0.15) * W + span * prog - i * gap;

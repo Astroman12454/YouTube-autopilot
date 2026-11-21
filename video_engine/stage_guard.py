@@ -1,0 +1,195 @@
+"""Guardián de escena: posiciones físicamente válidas para las personas de un plano, durante TODA la animación.
+
+Se aplica justo antes del render (providers/render3d.build_props) a todo lo que dibuja personas, venga de donde venga
+(Actor 2D, figuras AV3 `figure_walk`/`figures_cross`, figuras antiguas de Scene2D con x/z, director visual):
+  1. Suelo: los pies siempre sobre la línea de suelo del decorado o un poco por delante (profundidad), nunca por encima
+     (antes una `y` baja dibujaba a la persona caminando por la pared o el techo). Una caminata no cambia de altura.
+  2. Zona transitable: x (inicio y destino) dentro del encuadre útil; no se sale atravesando las paredes laterales.
+  3. Objetos sólidos de suelo (mesas, cajas, coches…): una caminata se detiene antes del objeto en vez de atravesarlo.
+  4. Sin solapes: el recorrido completo de cada persona (de x a x2) no puede invadir el de otra. Si no hay sitio,
+     la persona secundaria se aparta; si aun así no cabe, se quita del plano (mejor una persona bien que dos fundidas).
+  5. Como mucho 2 personas por plano (MAX_PEOPLE); grupos `figures_cross` limitados a 2 y bien separados.
+Devuelve notas legibles de cada corrección (van al manifiesto/log).
+"""
+from __future__ import annotations
+
+GROUND = 1390 / 1920
+X_MIN, X_MAX = 0.12, 0.88            # pies dentro del encuadre útil (paredes laterales)
+DEPTH = 0.12                         # cuánto puede adelantarse una persona respecto a la línea de suelo
+HALF_W = 0.085                       # medio ancho de una persona a escala 1 (≈ 92 px)
+GAP = 0.05                           # aire mínimo entre dos personas (≈ 54 px)
+MAX_PEOPLE = 2
+PEOPLE = {"actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor_point", "actor_read", "actor_take", "actor_stash",
+          "actor_write", "actor_work", "actor_run", "actor_look", "actor_sit", "actor_door", "actor_window", "actor_examine",
+          "figure_walk", "figures_cross"}
+MOVING = {"actor_walk", "actor_run", "figure_walk", "figures_cross"}
+SOLID = {"table", "desk", "counter", "bookshelf", "cabinet", "crate", "boxes", "barrel", "safe", "car_sedan", "car_police", "van",
+         "file_boxes", "vault_door", "bed", "sofa", "podium", "phone_booth", "tent", "boat"}
+SOLID_HALF = {"car_sedan": 0.2, "car_police": 0.2, "van": 0.22, "bed": 0.16, "sofa": 0.14, "table": 0.12, "desk": 0.12, "counter": 0.16}
+
+
+def floor_of(setting: str, set_anchors: dict | None = None) -> float:
+    s = str(setting or "")
+    if s.startswith("lib:"):
+        from .asset_library import background_info
+        return float(((background_info(s[4:]) or {}).get("anchors") or {}).get("floor", GROUND))
+    if set_anchors and s in set_anchors:
+        return float(set_anchors[s].get("floor", GROUND))
+    return GROUND
+
+
+def _half(a: dict) -> float:
+    return HALF_W * float(a.get("scale") or 1.0)
+
+
+def _span(a: dict) -> tuple[float, float]:
+    """Franja horizontal que ocupa la persona a lo largo de toda la acción (recorrido incluido)."""
+    x = float(a.get("x", 0.4))
+    xs = [x]
+    if a["type"] in MOVING and a.get("x2") is not None:
+        xs.append(float(a["x2"]))
+    if a["type"] == "actor_door" and a.get("ox") is not None:       # da dos pasos hasta el umbral
+        xs.append(float(a["ox"]))
+    if a["type"] == "figures_cross":
+        xs.append(x - float(a.get("gap", 0.2)) * (int(a.get("count", 3)) - 1))
+    h = _half(a)
+    return min(xs) - h, max(xs) + h
+
+
+def _solids(spec: dict | None) -> list[tuple[float, float, str]]:
+    out = []
+    for it in ((spec or {}).get("items") or []):
+        if isinstance(it, dict) and it.get("layer") in (None, "floor") and it.get("type") in SOLID and it.get("x") is not None:
+            h = SOLID_HALF.get(it["type"], 0.08) * float(it.get("scale") or 1)
+            out.append((float(it["x"]) - h, float(it["x"]) + h, it["type"]))
+    return out
+
+
+def _clamp_x(a: dict, notes: list[str], sid: str) -> None:
+    h = _half(a)
+    lo, hi = X_MIN + h * 0.4, X_MAX - h * 0.4
+    for k in ("x", "x2"):
+        if a.get(k) is not None:
+            v = float(a[k])
+            if not lo <= v <= hi:
+                a[k] = round(min(hi, max(lo, v)), 3)
+                notes.append(f"{sid}: {a['type']} {k}={v:.2f} fuera de la zona transitable → {a[k]}")
+
+
+def _stop_before_solids(a: dict, solids, notes: list[str], sid: str) -> None:
+    if a["type"] not in MOVING or a.get("x2") is None:
+        return
+    x0, x2, h = float(a.get("x", 0.4)), float(a["x2"]), _half(a)
+    for lo, hi, typ in solids:
+        if lo - h < x0 < hi + h:
+            continue                                     # ya empieza junto al objeto (detrás o delante): no se bloquea
+        if x2 > x0 and x0 < lo and x2 + h > lo:
+            a["x2"] = round(max(x0 + 0.02, lo - h - 0.005), 3)
+            notes.append(f"{sid}: {a['type']} se detiene antes de '{typ}' (no lo atraviesa)")
+        elif x2 < x0 and x0 > hi and x2 - h < hi:
+            a["x2"] = round(min(x0 - 0.02, hi + h + 0.005), 3)
+            notes.append(f"{sid}: {a['type']} se detiene antes de '{typ}' (no lo atraviesa)")
+
+
+def _overlap(p: tuple[float, float], q: tuple[float, float]) -> bool:
+    return p[0] < q[1] + GAP and q[0] < p[1] + GAP
+
+
+def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: str = "", set_anchors: dict | None = None) -> tuple[dict | None, list[str]]:
+    if not isinstance(anim, dict) or not anim.get("actions"):
+        return anim, []
+    notes: list[str] = []
+    floor = floor_of(setting, set_anchors)
+    solids = _solids(spec)
+    acts = [dict(a) for a in anim["actions"]]
+    people = [a for a in acts if a.get("type") in PEOPLE]
+    for a in people:
+        # 1) suelo: nunca por encima de la línea de suelo; poca profundidad hacia cámara; sin cambiar de altura al andar
+        y = a.get("y")
+        tol = 0.025 if a["type"] in ("actor_write", "actor_sit") else 0.005      # silla/escritorio: base algo por encima
+        if y is None or not floor - tol <= float(y) <= floor + DEPTH:
+            new = round(floor if y is None or float(y) < floor - tol else floor + DEPTH, 4)
+            if y is not None:
+                notes.append(f"{sid}: {a['type']} con los pies en y={float(y):.2f} (suelo {floor:.2f}) → {new}")
+            a["y"] = new
+        if a.get("y2") is not None and a["type"] in MOVING:
+            a.pop("y2")
+            notes.append(f"{sid}: {a['type']} cambiaba de altura al caminar → sigue el suelo")
+        if a["type"] == "figures_cross":
+            if int(a.get("count", 3)) > MAX_PEOPLE:
+                notes.append(f"{sid}: figures_cross con {a.get('count', 3)} personas → {MAX_PEOPLE}")
+                a["count"] = MAX_PEOPLE
+            if float(a.get("gap", 0.2)) < 2 * _half(a) + GAP:
+                a["gap"] = round(2 * _half(a) + GAP, 3)
+        # 2) zona transitable y 3) objetos sólidos
+        _clamp_x(a, notes, sid)
+        _stop_before_solids(a, solids, notes, sid)
+    # 4) sin solapes y 5) máximo de personas
+    def heads(a):
+        return int(a.get("count", 1)) if a["type"] == "figures_cross" else 1
+    kept: list[dict] = []
+    for a in people:
+        if sum(heads(k) for k in kept) + heads(a) > MAX_PEOPLE:
+            notes.append(f"{sid}: {a['type']} quitado (más de {MAX_PEOPLE} personas en el plano)")
+            a["_drop"] = True
+            continue
+        clash = [k for k in kept if _overlap(_span(a), _span(k))]
+        if clash and a["type"] not in MOVING:
+            other = _span(clash[0])
+            mine = _span(a)
+            w = mine[1] - mine[0]
+            right, left = other[1] + GAP + w / 2, other[0] - GAP - w / 2   # centro posible a cada lado
+            lo, hi = X_MIN + _half(a) * 0.4, X_MAX - _half(a) * 0.4
+            cands = [c for c in (right, left) if lo <= c <= hi]
+            if cands:
+                nx = min(cands, key=lambda c: abs(c - float(a.get("x", 0.5))))
+                notes.append(f"{sid}: {a['type']} solapaba a otra persona en x={float(a.get('x', 0.5)):.2f} → {nx:.2f}")
+                a["x"] = round(nx, 3)
+                towards = 1 if float(clash[0].get("x", 0.5)) > a["x"] else -1
+                if a["type"] == "actor_point":
+                    a["face"] = towards                    # señalar: la única acción que mira al otro
+                elif int(clash[0].get("face", 1)) == -towards:
+                    a["face"] = -towards                   # el otro le mira: este mira al mismo lado (nunca cara a cara)
+                else:
+                    a["face"] = int(clash[0].get("face", 1))
+                clash = [k for k in kept if _overlap(_span(a), _span(k))]
+        if clash:
+            notes.append(f"{sid}: {a['type']} quitado (su recorrido se cruza con otra persona)")
+            a["_drop"] = True
+            continue
+        kept.append(a)
+    out = dict(anim)
+    out["actions"] = [a for a in acts if not a.get("_drop")]
+    if any(a.get("type") in PEOPLE for a in out["actions"]):
+        out["replace_figures"] = True        # las figuras antiguas del storyboard no se dibujan además (duplicados)
+    return out, notes
+
+
+def constrain_figures(figures: list[dict], sid: str = "") -> tuple[list[dict], list[str]]:
+    """Figuras antiguas de Scene2D (x en unidades de 250 px desde el centro, z = profundidad de 55 px)."""
+    notes, kept = [], []
+    xmax = (X_MAX - 0.5) * 1080 / 250
+    for f in figures:
+        g = dict(f)
+        for key, (lo, hi) in (("x", (-xmax, xmax)), ("z", (0.0, DEPTH * 1920 / 55))):
+            if not lo <= float(g.get(key, 0)) <= hi:
+                notes.append(f"{sid}: figura {g.get('id')} {key}={g.get(key)} fuera del suelo/encuadre → recortada")
+                g[key] = min(hi, max(lo, float(g.get(key, 0))))
+        if g.get("walk_to"):
+            wx, wz = (list(g["walk_to"]) + [0, 0])[:2]
+            g["walk_to"] = [min(xmax, max(-xmax, float(wx))), min(DEPTH * 1920 / 55, max(0.0, float(wz)))]
+        if len(kept) >= MAX_PEOPLE:
+            notes.append(f"{sid}: figura {g.get('id')} quitada (más de {MAX_PEOPLE} personas)")
+            continue
+        span = lambda q: sorted([float(q["x"]), float((q.get("walk_to") or [q["x"]])[0])])
+        # 0,76 unidades ≈ 190 px: ancho de una figura + aire
+        if any(span(g)[0] - 0.76 < span(k)[1] and span(k)[0] - 0.76 < span(g)[1] for k in kept):
+            free = [c for c in (-1.6, 1.6, -0.9, 0.9, 0.0) if all(abs(c - float(k["x"])) >= 0.9 and not k.get("walk_to") for k in kept)]
+            if free and not g.get("walk_to"):
+                notes.append(f"{sid}: figura {g.get('id')} solapaba a otra → x={free[0]}")
+                g["x"] = free[0]
+            else:
+                notes.append(f"{sid}: figura {g.get('id')} quitada (se superponía a otra)")
+                continue
+        kept.append(g)
+    return kept, notes

@@ -139,6 +139,14 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
         "hook_text": scene.get("_hook_text"),
         "animation": scene.get("animation"),
     }
+    # guardián de escena: suelo, zona transitable, objetos sólidos, sin solapes y máx. 2 personas, en toda la animación
+    from ..actor_director import SET_ANCHORS
+    from ..stage_guard import constrain, constrain_figures
+    props["animation"], n1 = constrain(props["animation"], props["setting"], st.get("spec"), job.scene_id, SET_ANCHORS)
+    props["figures"], n2 = constrain_figures(props["figures"], job.scene_id)
+    if n1 or n2:
+        props["stage_notes"] = n1 + n2
+        print("[stage_guard] " + " | ".join(n1 + n2), flush=True)
     if str(props["setting"]).startswith("lib:"):
         from ..asset_library import background_info
         info = background_info(props["setting"][4:])
