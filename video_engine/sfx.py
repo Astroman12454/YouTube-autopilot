@@ -55,7 +55,7 @@ def type_key(seed: int = 0) -> np.ndarray:
 
 def typing_key_cues(lines: list[str], duration: float, fps: int = 30) -> list[tuple[float, str]]:
     """Misma ecuación de fotograma que Board2D.tsx. Un click por carácter revelado."""
-    full = "\\n".join(lines)
+    full = "\n".join(lines)
     start_frame = round(fps * .2)
     duration_frames = round(duration * fps)
     window = int(duration_frames * .72) - start_frame
