@@ -1,0 +1,28 @@
+{
+  "director": [
+    "director visual: gemini-flash-latest → HTTP 503",
+    "director visual: gemini-omni-flash-preview → HTTP 429",
+    "revisión visual: 1 sustituciones, 0 avisos de QA, 0 de impacto alto",
+    "director visual (gemini-3-flash-preview): 6/6 escenas compuestas · tónica pursuit",
+    "ilustraciones: 8 (cloudflare) []"
+  ],
+  "preflight": [
+    "s10: props no disponibles en 'courtroom' quitados: gavel"
+  ],
+  "warnings": [],
+  "visual_qa": {
+    "category": "kidnapping",
+    "era": "1960s-70s",
+    "fallbacks": [
+      {
+        "scene_id": "s03",
+        "missing": "briefcase",
+        "replacement": "briefcase",
+        "meaning_changed": false,
+        "severity": "low",
+        "action": "added"
+      }
+    ],
+    "qa": []
+  }
+}
