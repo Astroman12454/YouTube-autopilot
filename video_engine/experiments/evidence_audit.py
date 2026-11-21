@@ -32,6 +32,18 @@ CASES = {
                  "board": {"title": "KEY DATES", "events": [
                      {"date": "1911", "text": "Painting stolen"},
                      {"date": "1913", "text": "Painting recovered"}]}},
+    "map_pins": {"scene_id": "map", "shot_type": "map",
+                 "board": {"title": "ALCATRAZ ROUTE (ILLUSTRATIVE)", "points": [
+                     {"label": "Alcatraz", "x": .22, "y": .36},
+                     {"label": "Bay Shore", "x": .76, "y": .77}], "route": [0, 1]}},
+    "archive_newspaper": {"scene_id": "newspaper", "shot_type": "document",
+                 "visual_prompt": "Newspaper-styled retrospective case summary (not actual 1911 press)",
+                 "board": {"title": "THE 1911 THEFT", "lines": [
+                     "A painting disappears from the Louvre", "Recovered in Florence in 1913"]}},
+    "person_sheet": {"scene_id": "person", "shot_type": "document",
+                 "board": {"title": "WITNESS FILE", "person": {
+                     "name": "Jane Doe", "role": "Fictional test witness"},
+                     "lines": ["Editorial layout demonstration"]}},
 }
 
 
@@ -59,7 +71,7 @@ def main(out: Path) -> int:
             images.append(img)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error",
                     *sum((["-i", str(x)] for x in images), []),
-                    "-filter_complex", "[0:v][1:v]hstack=inputs=2[r0];[2:v][3:v]hstack=inputs=2[r1];[4:v][5:v]hstack=inputs=2[r2];[r0][r1][r2]vstack=inputs=3", str(out / "comparison.png")], check=True)
+                    "-filter_complex", ";".join(f"[{i*2}:v][{i*2+1}:v]hstack=inputs=2[r{i}]" for i in range(len(CASES))) + ";" + "".join(f"[r{i}]" for i in range(len(CASES))) + f"vstack=inputs={len(CASES)}", str(out / "comparison.png")], check=True)
     print(out)
     return 0
 

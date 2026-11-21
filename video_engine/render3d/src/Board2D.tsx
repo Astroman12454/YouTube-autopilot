@@ -9,6 +9,7 @@ import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } fr
 import { GradeOverlay, gradeFilter } from "./Grade";
 import { HookTitle } from "./HookTitle";
 import { EvidenceCaseFile } from "./EvidenceCaseFile";
+import { EvidenceMap, EvidenceNewspaper, EvidencePerson } from "./EvidenceSpecials";
 
 export type BoardItem = { type: "note" | "document" | "stamp" | "photo_placeholder"; text: string };
 export type Board2DProps = {
@@ -29,7 +30,9 @@ export type Board2DProps = {
   hook?: boolean;
   mood?: string;
   hook_text?: string | null;
-  evidence_family?: "case_file" | "evidence_board" | "timeline";
+  evidence_family?: "case_file" | "evidence_board" | "timeline" | "map_pins" | "archive_newspaper" | "person_sheet";
+  person?: {name: string; role?: string; date?: string; place?: string};
+  article_style?: string;
   layout_variant?: number;
   layout_seed?: number;
   hero_index?: number;
@@ -130,6 +133,10 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
   const { fps, durationInFrames } = useVideoConfig();
   const p = frame / Math.max(durationInFrames - 1, 1);
   const zoom = 1 + 0.05 * p;
+
+  if (props.evidence_family === "map_pins") return <EvidenceMap {...props} />;
+  if (props.evidence_family === "archive_newspaper") return <EvidenceNewspaper {...props} />;
+  if (props.evidence_family === "person_sheet") return <EvidencePerson {...props} />;
 
   if (props.shot_type === "map") {
     const pts = (props.points ?? []).slice(0, 6);
