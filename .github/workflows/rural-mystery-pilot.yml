@@ -1,0 +1,56 @@
+name: Rural Murder Mystery — Real Visual Pilot
+
+on:
+  push:
+    branches:
+      - feature/orynax-rural-mystery-engine
+    paths:
+      - video_engine/experiments/rural_pilot.py
+      - .github/workflows/rural-mystery-pilot.yml
+      - video_engine/rural_crime.py
+      - video_engine/render3d/src/Composer.tsx
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rural-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: video_engine/render3d/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install prerequisites
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install -q pytest numpy pyyaml
+          cd video_engine/render3d
+          npm ci --no-audit --no-fund
+          npm run setup:premium2d
+      - name: Verify parametric compositor TypeScript
+        working-directory: video_engine/render3d
+        run: npx tsc --noEmit
+      - name: Test scene routing and evidence policy
+        run: python -m pytest -q tests/test_rural_crime.py
+      - name: Ensure Remotion Chromium
+        working-directory: video_engine/render3d
+        run: npx remotion browser ensure
+      - name: Render authentic rural pilot still frames
+        run: python -m video_engine.experiments.rural_pilot /tmp/orynax-rural-pilot
+      - name: Deliver source and rendered evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orynax-rural-mystery-pilot
+          path: /tmp/orynax-rural-pilot/
+          if-no-files-found: warn
+          retention-days: 14
