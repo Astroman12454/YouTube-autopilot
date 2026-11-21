@@ -4,12 +4,9 @@ name: Video Engine
 # Se lanza a mano desde la app de GitHub: Actions → Video Engine → Run workflow.
 
 on:
-  # Producción automática PAUSADA por decisión del propietario (2026-11-20).
-  # Solo ejecutable manualmente; sin calendario ni publicaciones automáticas.
-  # Prueba automática en cada cambio del motor en su rama
-  push:
-    branches: [feature/video-engine]
-    paths: ["video_engine/**", "storyboards/**", ".github/workflows/video-engine.yml"]
+  # Los renders usan exclusivamente el motor integrado en main.
+  # La producción automática sigue pausada: sin push ni cron para evitar
+  # lanzar generación/publicación al modificar el código.
   workflow_dispatch:
     inputs:
       storyboard:
@@ -63,14 +60,10 @@ permissions:
 
 jobs:
   render:
+    # Protege contra ejecutar accidentalmente el motor obsoleto de otra rama.
+    if: github.ref == 'refs/heads/main'
     # Default 1/day. Increase GitHub repo variable ORYNAX_DAILY_RENDER_LIMIT
     # to 2, 3 or 4 only after quotas and technical QA are validated.
-    if: >-
-      ${{ github.event_name != 'schedule'
-          || github.event.schedule == '40 9 * * *'
-          || (github.event.schedule == '40 12 * * *' && fromJSON(vars.ORYNAX_DAILY_RENDER_LIMIT || '1') >= 2)
-          || (github.event.schedule == '40 15 * * *' && fromJSON(vars.ORYNAX_DAILY_RENDER_LIMIT || '1') >= 3)
-          || (github.event.schedule == '40 18 * * *' && fromJSON(vars.ORYNAX_DAILY_RENDER_LIMIT || '1') >= 4) }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
