@@ -8,6 +8,7 @@ import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { GradeOverlay, gradeFilter } from "./Grade";
 import { HookTitle } from "./HookTitle";
+import { EvidenceCaseFile } from "./EvidenceCaseFile";
 
 export type BoardItem = { type: "note" | "document" | "stamp" | "photo_placeholder"; text: string };
 export type Board2DProps = {
@@ -28,6 +29,11 @@ export type Board2DProps = {
   hook?: boolean;
   mood?: string;
   hook_text?: string | null;
+  evidence_family?: "case_file" | "evidence_board" | "timeline";
+  layout_variant?: number;
+  layout_seed?: number;
+  hero_index?: number;
+  layout_positions?: number[][];
 };
 
 export const defaultBoardProps: Board2DProps = {
@@ -93,28 +99,30 @@ export const Pictogram: React.FC<{ kind: string }> = ({ kind }) => {
   return <svg width={300} height={300} viewBox="0 0 300 300">{g[kind] ?? g.boxes}</svg>;
 };
 
-const Item: React.FC<{ it: BoardItem; i: number; appear: number }> = ({ it, i, appear }) => {
-  const [x, y] = POS[i % POS.length];
+const Item: React.FC<{ it: BoardItem; i: number; appear: number; at?: number[]; hero?: boolean; compact?: boolean }> = ({ it, i, appear, at, hero, compact }) => {
+  const [x, y] = at ?? POS[i % POS.length];
   const rot = ((i * 37) % 9) - 4;
   const base: React.CSSProperties = {
     position: "absolute", left: x, top: y, transform: `rotate(${rot}deg) scale(${appear})`, opacity: Math.min(1, appear * 1.3),
-    fontFamily: HAND, fontStyle: "italic", boxShadow: "0 10px 24px rgba(0,0,0,.45)",
+    fontFamily: HAND, fontStyle: "italic", boxShadow: hero ? "0 18px 44px rgba(0,0,0,.60)" : "0 10px 24px rgba(0,0,0,.45)",
   };
   if (it.type === "stamp") {
-    return <div style={{ ...base, left: Math.min(x, 380), border: "8px solid #b3261e", color: "#b3261e", padding: "12px 26px", fontSize: fitFont(it.text, 560, 50), whiteSpace: "nowrap",
+    return <div style={{ ...base, left: x, maxWidth: compact ? 270 : 395, boxSizing: "border-box",
+      border: "8px solid #b3261e", color: "#b3261e", padding: compact ? "10px 12px" : "12px 20px",
+      fontSize: fitFont(it.text, compact ? 220 : 335, compact ? 34 : 50), whiteSpace: "nowrap",
       fontWeight: 800, fontStyle: "normal", letterSpacing: 6, boxShadow: "none", background: "rgba(255,255,255,.06)" }}>{it.text}</div>;
   }
   if (it.type === "photo_placeholder") {
     // antes: rectángulo gris vacío ("foto" sin contenido). Ahora: pictograma ilustrado del objeto mencionado.
-    return <div style={{ ...base, background: "#f4f1ea", padding: "18px 18px 76px", width: 320 }}>
-      <div style={{ height: 250, background: "radial-gradient(circle at 50% 40%, #efe6d2, #cdbf9f)", display: "flex", justifyContent: "center", alignItems: "center" }}>
-        <div style={{ transform: "scale(0.8)" }}><Pictogram kind={pictoFor(it.text) ?? "boxes"} /></div>
+    return <div style={{ ...base, background: "#f4f1ea", padding: compact ? "12px 12px 50px" : "18px 18px 76px", width: compact ? 280 : 320 }}>
+      <div style={{ height: compact ? 170 : 250, background: "radial-gradient(circle at 50% 40%, #efe6d2, #cdbf9f)", display: "flex", justifyContent: "center", alignItems: "center" }}>
+        <div style={{ transform: `scale(${compact ? 0.55 : 0.8})` }}><Pictogram kind={pictoFor(it.text) ?? "boxes"} /></div>
       </div>
-      <div style={{ position: "absolute", bottom: 16, left: 0, right: 0, textAlign: "center", fontSize: fitFont(it.text, 290, 28, 20), color: "#222", padding: "0 8px" }}>{it.text}</div>
+      <div style={{ position: "absolute", bottom: 16, left: 0, right: 0, textAlign: "center", fontSize: fitFont(it.text, compact ? 245 : 290, 28, 20), color: "#222", padding: "0 8px" }}>{it.text}</div>
     </div>;
   }
   const bg = it.type === "note" ? "#f3d36b" : "#efe9dc";
-  return <div style={{ ...base, background: bg, padding: "26px 30px", maxWidth: 400, fontSize: fitFont(it.text, 340, 50), color: "#1b1b1b", lineHeight: 1.15 }}>{it.text}</div>;
+  return <div style={{ ...base, background: bg, padding: compact ? "18px 22px" : "26px 30px", maxWidth: compact ? 280 : 400, fontSize: fitFont(it.text, compact ? 240 : 340, compact ? 38 : 50), color: "#1b1b1b", lineHeight: 1.15 }}>{it.text}</div>;
 };
 
 const Board2DInner: React.FC<Board2DProps> = (props) => {
@@ -173,18 +181,21 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
   }
 
   if (props.shot_type === "timeline") {
-    const evs = (props.events ?? []).slice(0, 6);
-    const step = 1060 / Math.max(evs.length, 1);
+    const evs = (props.events ?? []).slice(0, 7);
+    const timelineVariant = (props.layout_variant ?? 0) % 3;
+    const spineX = timelineVariant === 0 ? 200 : timelineVariant === 1 ? 135 : 265;
+    const startY = timelineVariant === 2 ? 340 : 380;
+    const step = 1120 / Math.max(evs.length, 1);
     const active = Math.min(evs.length - 1, Math.floor(interpolate(frame, [0, durationInFrames * 0.6], [0, evs.length], { extrapolateRight: "clamp" })));
     return (
-      <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 35%, #6e5a46, #33281f)" }}>
-        <div style={{ position: "absolute", left: 200, top: 380, width: 8, height: 1060 * interpolate(frame, [0, durationInFrames * 0.6], [0.15, 1], { extrapolateRight: "clamp" }), background: "#c8372d" }} />
+      <AbsoluteFill style={{ background: timelineVariant === 1 ? "radial-gradient(circle at 55% 40%, #384956, #18242f)" : timelineVariant === 2 ? "radial-gradient(circle at 50% 35%, #746953, #28231e)" : "radial-gradient(circle at 50% 35%, #6e5a46, #33281f)" }}>
+        <div style={{ position: "absolute", left: spineX, top: startY, width: 8, height: 1120 * interpolate(frame, [0, durationInFrames * 0.6], [0.15, 1], { extrapolateRight: "clamp" }), background: "#c8372d" }} />
         {props.title ? <div style={{ position: "absolute", top: 230, left: 0, right: 0, textAlign: "center", fontFamily: HAND, fontSize: fitFont(props.title, 900, 58, 36), color: "#f2e6c9", letterSpacing: 4, textTransform: "uppercase" }}>{props.title}</div> : null}
         {evs.map((e, i) => {
           const a = Math.max(0.45, spring({ frame: frame - 4 - (i * durationInFrames * 0.5) / Math.max(evs.length, 1), fps, config: { damping: 14 } }));
           const on = i === active;
           return (
-            <div key={i} style={{ position: "absolute", left: 160, top: 380 + i * step - 10, opacity: a, transform: `translateX(${(1 - a) * 60}px)` }}>
+            <div key={i} style={{ position: "absolute", left: spineX - 40, top: startY + i * step - 10, opacity: a, transform: `translateX(${(1 - a) * 60}px)` }}>
               <div style={{ position: "absolute", left: 22, top: 6, width: 40, height: 40, borderRadius: 20, background: on ? "#c8372d" : "#f2e6c9", border: "5px solid #1d1a17" }} />
               <div style={{ position: "absolute", left: 110, top: -8, fontFamily: "'DejaVu Sans Mono', monospace", fontSize: 46, color: on ? "#ffb4a8" : "#e8dcc0", whiteSpace: "nowrap", textShadow: "0 2px 6px rgba(0,0,0,.5)" }}>{e.date}</div>
               <div style={{ position: "absolute", left: 110, top: 54, width: 760, fontFamily: HAND, fontSize: fitFont(e.text, 760, 52, 34), color: "#f2e6c9", opacity: on ? 1 : 0.7 }}>{e.text}</div>
@@ -193,6 +204,10 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
         })}
       </AbsoluteFill>
     );
+  }
+
+  if (props.evidence_family === "case_file") {
+    return <EvidenceCaseFile {...props} />;
   }
 
   if (props.shot_type === "document") {
@@ -286,19 +301,21 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
 
   const items = props.items ?? [];
   const appearAt = (i: number) => spring({ frame: frame + 4 - i * 4, fps, config: { damping: 12 } });
-  const center = (i: number) => { const [x, y] = POS[i % POS.length]; return [x + 170, y + 70]; };
+  const positions = props.layout_positions ?? POS;
+  const compact = items.length >= 5;
+  const center = (i: number) => { const [x, y] = positions[i % positions.length] ?? POS[i % POS.length]; return [x + (compact ? 140 : 170), y + 70]; };
   return (
     <AbsoluteFill style={{ background: "#7a5a3a" }}>
       <AbsoluteFill style={{ transform: `scale(${zoom})`,
         background: "radial-gradient(circle at 30% 20%, #b0895c, #8a6640 60%, #6b4c2f)" }}>
         <svg width={1080} height={1920} style={{ position: "absolute" }}>
-          {(props.links ?? []).map(([a, b], k) => {
+          {(props.links ?? []).filter(([a,b]) => a >= 0 && b >= 0 && a < items.length && b < items.length).map(([a, b], k) => {
             const t = Math.min(1, Math.max(0, appearAt(Math.max(a, b)) ));
             const [x1, y1] = center(a); const [x2, y2] = center(b);
             return <line key={k} x1={x1} y1={y1} x2={x1 + (x2 - x1) * t} y2={y1 + (y2 - y1) * t} stroke="#c0221b" strokeWidth={6} />;
           })}
         </svg>
-        {items.map((it, i) => <Item key={i} it={it} i={i} appear={appearAt(i)} />)}
+        {items.slice(0, 7).map((it, i) => <Item key={i} it={it} i={i} at={positions[i]} compact={compact} hero={i === (props.hero_index ?? 0)} appear={appearAt(i)} />)}
         {props.title ? <div style={{ position: "absolute", top: 230, left: 0, right: 0, textAlign: "center", fontFamily: HAND,
           fontStyle: "italic", fontSize: fitFont(props.title, 900, 64, 36), color: "#fff", textShadow: "0 3px 10px #000" }}>{props.title}</div> : null}
       </AbsoluteFill>

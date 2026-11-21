@@ -306,6 +306,8 @@ def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list
            av3_on: bool | None = None) -> tuple[dict, dict]:
     """Añade `animation` a cada escena. Devuelve (storyboard, informe). `av3_on`: capa AV3 (None = según ORYNAX_AV3)."""
     from . import av3 as av3mod
+    from . import evidence_scenes
+    evidence_scenes.direct_evidence(sb)
     if av3_on is None:
         av3_on = av3mod.enabled({})
     used: dict[str, int] = {}
