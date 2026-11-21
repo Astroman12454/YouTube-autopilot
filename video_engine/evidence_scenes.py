@@ -47,14 +47,21 @@ def _family(scene: dict) -> str:
 
 
 def _positions(count: int, variant: int) -> list[list[int]]:
-    """Non-overlapping slots for boards: 1-7 items, with 3 distinct arrangements."""
-    layouts = (
-        [[100, 450], [560, 520], [120, 920], [565, 1000], [120, 1440], [560, 1440], [355, 730]],
-        [[560, 430], [110, 530], [560, 900], [110, 1070], [550, 1420], [120, 1460], [340, 720]],
-        [[115, 470], [550, 670], [115, 1030], [545, 1260], [130, 1500], [520, 400], [360, 820]],
-    )
-    # Each position corresponds to the item by index; do not invent extras.
-    return [list(p) for p in layouts[variant % len(layouts)][:max(0, min(count, MAX_ITEMS))]]
+    """Collision-free card slots, 2-column for <=4 and compact 3-column for 5-7."""
+    count = max(0, min(count, MAX_ITEMS))
+    if count > 4:
+        cols, rows = (95, 405, 715), (470, 885, 1300)
+        slots = [[x, y] for y in rows for x in cols]
+        orders = (
+            (0, 1, 2, 3, 4, 5, 6),
+            (1, 0, 2, 4, 3, 5, 7),
+            (2, 1, 0, 5, 4, 3, 8),
+        )
+    else:
+        cols, rows = (125, 565), (480, 990)
+        slots = [[x, y] for y in rows for x in cols]
+        orders = ((0, 1, 2, 3), (1, 0, 3, 2), (2, 3, 0, 1))
+    return [list(slots[i]) for i in orders[variant % 3][:count]]
 
 
 def direct_evidence(sb: dict) -> dict:
