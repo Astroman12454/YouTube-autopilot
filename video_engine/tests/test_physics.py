@@ -211,3 +211,13 @@ def test_stashed_object_hides_in_every_container_and_carries_above_shell():
     actor = src.index("<Actor pose={pose}", src.index("function actorStash("))
     assert shell < hide < actor  # visible durante el traslado, delante de la carcasa
     assert src.count("!inside && <g transform=") == 1
+
+
+def test_stash_hands_blend_between_lid_and_object_instead_of_teleporting():
+    """Las manos no pasan de la tapa al bulto con una condición instantánea."""
+    src = (SRC / "ActorActions.tsx").read_text()
+    assert "lidPhase = u < 0.32" not in src
+    assert "const takeGrip = io(seg(u, 0.24, 0.34))" in src
+    assert "const returnToLid = io(seg(u, 0.66, 0.78))" in src
+    assert "const handNear = blendHand(objectNear, lidEdge)" in src
+    assert "const handFar = blendHand(objectFar, lidFar)" in src
