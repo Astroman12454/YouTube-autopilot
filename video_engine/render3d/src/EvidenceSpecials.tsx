@@ -55,12 +55,24 @@ export const EvidenceMap:React.FC<Board2DProps> = p=>{
       </g>}
       {pts.map((pt,i)=>{
         const enter=clamp(spring({frame:f-(i+1)*5,fps,config:{damping:15}}),0,1);
-        const x=cx(pt.x),y=cy(pt.y),right=pt.x<.5;
+        const x=cx(pt.x),y=cy(pt.y);
+        // Label rails are deliberately spaced independently of pin geography.
+        // This avoids overlapping evidence labels when sourced map points cluster.
+        // The leader line still connects to the real normalized pin position.
+        const right=i%2===0;
+        const labelX=right?680:75;
+        const labelY=490+i*167;
+        const labelWidth=325;
+        const edgeX=right?labelX:labelX+labelWidth;
+        const edgeY=labelY+38;
+        const title=pt.label.trim();
+        const labelSize=clamp(Math.floor(560/Math.max(12,title.length*.75)),18,27);
         return <g key={i} opacity={enter}>
+          <path d={`M ${x} ${y} L ${right?edgeX-24:edgeX+24} ${edgeY} L ${edgeX} ${edgeY}`}
+            stroke={paper} strokeWidth={3} fill="none" opacity=".76"/>
           <circle cx={x} cy={y} r={21*enter} fill="#cb4933" stroke={paper} strokeWidth={6}/>
-          <path d={`M ${x+(right?26:-26)} ${y} L ${x+(right?46:-46)} ${y}`} stroke={paper} strokeWidth={4}/>
-          <rect x={right?x+45:x-315} y={y-45} width={270} height={76} rx={7} fill={paper}/>
-          <text x={right?x+57:x-303} y={y+6} fontFamily={mono} fontSize={clamp(280/Math.max(12,pt.label.length*.7)*2,20,30)} fill={INK}>{pt.label.slice(0,30)}</text>
+          <rect x={labelX} y={labelY} width={labelWidth} height={76} rx={7} fill={paper}/>
+          <text x={labelX+14} y={labelY+47} fontFamily={mono} fontSize={labelSize} fill={INK}>{title}</text>
         </g>;
       })}
     </svg>
