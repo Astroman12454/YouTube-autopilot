@@ -129,7 +129,9 @@ function actorDoor(a: AX, t: number) {
   // coordinate. The gripping hand follows its movement until the actor releases.
   const handle: [number, number] = [left + dw - panelW + 30 * s, y - 250 * s];
   const L = (p: [number, number]): [number, number] => [(p[0] - ax) / s, (p[1] - y) / s];
-  const release = io(seg(t, a.at + 0.87, a.at + 1.22));
+  // Hold the moving handle until the leaf is nearly fully open. Previously
+  // the hand released around 1/3 of the opening, visibly opening it by magic.
+  const release = io(seg(t, a.at + 1.43, a.at + 1.76));
   const gripWeight = reach * (1 - release);
   const resting: [number, number] = [ax + 30 * s, y - 290 * s];
   const touching: [number, number] = [

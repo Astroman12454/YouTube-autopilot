@@ -65,6 +65,9 @@ def plan_case(name: str) -> tuple[dict, dict]:
     sb, _ = anim.direct(sb, {"s01": DUR}, words, "dread", av3_on=True)
     if name == "walk_finish":
         # Check the end-state pose AFTER scroll reaches its destination.
+        # A direct rig replacement must not leave the original storyboard
+        # figure behind as a duplicate actor in the QA filmstrip.
+        sb["scenes"][0]["staging"]["figures"] = []
         sb["scenes"][0]["animation"] = {
             "version": 1, "camera": [], "ambient": [], "sfx": [],
             "actions": [{"type": "actor_walk", "at": .3, "dur": 2.1,
@@ -75,6 +78,7 @@ def plan_case(name: str) -> tuple[dict, dict]:
         # Direct rig regression: actor_director may choose actor_take in normal
         # stories, so this explicitly tests the painting_lift compositor too.
         sc = sb["scenes"][0]
+        sc["staging"]["figures"] = []  # no second static actor in direct-rig QA
         sc["animation"] = {"version": 1, "camera": [], "ambient": [], "sfx": [],
                            "actions": [{"type": "painting_lift" if name == "painting_lift_rig" else "painting_hide",
                                         "at": .35, "dur": 3.2,
