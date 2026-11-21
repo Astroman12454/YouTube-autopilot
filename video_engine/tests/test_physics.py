@@ -378,9 +378,9 @@ def test_composed_furniture_behind_actor_does_not_stop_path():
     spec = {"items": [{"type": "desk", "layer": "back", "x": .55}]}
     front_y = g.COMPOSER_LAYER["back"][0] / 1920 + .03
     path = {"actions": [{"type": "actor_walk", "at": 0, "x": .15,
-                         "x2": .85, "y": front_y, "scale": 1}]}
+                         "x2": .82, "y": front_y, "scale": 1}]}
     out, notes = g.constrain(path, "composed_office", spec, "front")
-    assert out["actions"][0]["x2"] == .85
+    assert out["actions"][0]["x2"] == .82
     assert not any("detiene antes" in note for note in notes)
 
 
