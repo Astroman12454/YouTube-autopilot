@@ -67,9 +67,9 @@ export function fitFont(text: string, width: number, max: number, min = 28): num
 /** Pictogramas ilustrados (tinta ORYNAX) que sustituyen a la antigua "foto" gris vacía. Se eligen por palabras clave. */
 const PICTO_KEYS: [RegExp, string][] = [
   [/bottle|capsule|medicine|pill|cyanide/i, "bottle"], [/cash|money|dollar|ransom|bill|\$|fund|investor|ponzi/i, "cash"],
-  [/frame|painting|art|museum|rembrandt|vermeer/i, "frame"], [/ladder/i, "ladder"], [/raft|boat|bay|water|island/i, "raft"],
+  [/\b(?:frame|painting|artwork|museum|rembrandt|vermeer)\b/i, "frame"], [/ladder/i, "ladder"], [/raft|boat|bay|water|island/i, "raft"],
   [/radio|shortwave|transmit|signal/i, "radio"], [/camera|film|record|surveil|mirror/i, "camera"],
-  [/car|vehicle|auto|sedan|getaway/i, "car"], [/badge|agent|fbi|police|g-men/i, "badge"],
+  [/\b(?:car|vehicle|automobile|sedan|motorcar|getaway car)\b/i, "car"], [/badge|agent|fbi|police|g-men/i, "badge"],
   [/court|trial|verdict|sentence|convict|jury|judge/i, "gavel"], [/jail|prison|cell|escape|bars|alcatraz/i, "bars"],
   [/computer|virus|worm|code|email|network/i, "computer"], [/box|records|evidence|document|ledger|file|account/i, "boxes"],
   [/theater|theatre|cinema|movie/i, "theater"], [/head|dummy|decoy/i, "head"], [/suit|stain|cleaner/i, "suit"],
@@ -107,6 +107,13 @@ export const Pictogram: React.FC<{ kind: string }> = ({ kind }) => {
     theater: <g {...st}><rect x={40} y={120} width={220} height={150} fill="#5a2a24" /><rect x={30} y={60} width={240} height={70} fill="#2a2420" />{[0, 1, 2, 3, 4, 5].map((i) => <circle key={i} cx={56 + i * 38} cy={95} r={9} fill="#ffd46a" />)}</g>,
     head: <g {...st}><ellipse cx={150} cy={150} rx={70} ry={86} fill="#e2c3a0" /><path d="M 80 120 Q 150 40 220 120" fill="#6a4a30" /><rect x={60} y={230} width={180} height={40} fill="#ece6da" /></g>,
     suit: <g {...st}><path d="M 70 60 L 150 100 L 230 60 L 260 270 L 40 270 Z" fill="#9aa0a6" /><path d="M 150 100 L 120 180 L 150 270 L 180 180 Z" fill="#7a8086" /><circle cx={190} cy={200} r={10} fill="#6b2a22" stroke="none" /></g>,
+    // No object inferred when a sourced clue has no recognizable visual keyword.
+    generic: <g {...st} fill="#e5dcca">
+      <path d="M70 42H192L235 85V259H70Z"/>
+      <path d="M192 42V85H235" fill="#cbbda8"/>
+      <path d="M93 125H211M93 154H207M93 184H194M93 213H170" stroke="#81776b" strokeWidth={7}/>
+      <circle cx={219} cy={234} r={32} fill="none" stroke="#a04434" strokeWidth={8}/>
+    </g>,
     fingerprint: <g fill="none" stroke="#3d342b" strokeWidth={8} strokeLinecap="round">
       <path d="M70 148 C64 82 106 48 150 48 C203 48 238 94 231 150"/>
       <path d="M92 161 C82 104 111 75 151 75 C189 75 213 110 210 158"/>
@@ -153,7 +160,7 @@ export const Pictogram: React.FC<{ kind: string }> = ({ kind }) => {
       <rect x={89} y={78} width={80} height={58} rx={9} fill="#b4b9ba" transform="rotate(-15 129 107)"/>
     </g>,
   };
-  return <svg width={300} height={300} viewBox="0 0 300 300">{g[kind] ?? g.boxes}</svg>;
+  return <svg width={300} height={300} viewBox="0 0 300 300">{g[kind] ?? g.generic}</svg>;
 };
 
 const Item: React.FC<{ it: BoardItem; i: number; appear: number; at?: number[]; hero?: boolean; compact?: boolean }> = ({ it, i, appear, at, hero, compact }) => {
@@ -173,7 +180,7 @@ const Item: React.FC<{ it: BoardItem; i: number; appear: number; at?: number[]; 
     // antes: rectángulo gris vacío ("foto" sin contenido). Ahora: pictograma ilustrado del objeto mencionado.
     return <div style={{ ...base, background: "#f4f1ea", padding: compact ? "12px 12px 50px" : "18px 18px 76px", width: compact ? 280 : 320 }}>
       <div style={{ height: compact ? 170 : 250, background: "radial-gradient(circle at 50% 40%, #efe6d2, #cdbf9f)", display: "flex", justifyContent: "center", alignItems: "center" }}>
-        <div style={{ transform: `scale(${compact ? 0.55 : 0.8})` }}><Pictogram kind={pictoFor(it.text) ?? "boxes"} /></div>
+        <div style={{ transform: `scale(${compact ? 0.55 : 0.8})` }}><Pictogram kind={pictoFor(it.text) ?? "generic"} /></div>
       </div>
       <div style={{ position: "absolute", bottom: 16, left: 0, right: 0, textAlign: "center", fontSize: fitFont(it.text, compact ? 245 : 290, 28, 20), color: "#222", padding: "0 8px" }}>{it.text}</div>
     </div>;
