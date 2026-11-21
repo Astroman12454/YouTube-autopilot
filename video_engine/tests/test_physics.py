@@ -314,3 +314,29 @@ def test_stash_object_fades_smoothly_inside_container():
     assert "1 - io(seg(sink, 0.90, 1))" in src
     assert "sink < 1 && <g opacity=" in src
     assert "!inside && <g transform=" not in src
+
+
+def test_take_action_blends_approach_instead_of_snapping_pose():
+    src = (SRC / "ActorActions.tsx").read_text()
+    take = src.split("function actorTake(", 1)[1].split("export function stashState", 1)[0]
+    assert "if (u < 0.2) pose = walkPose" not in take
+    assert "const legBlend = io(seg(u, 0.12, 0.28))" in take
+    assert "lerp(th, restLegs[i][0], legBlend)" in take
+    assert "const arms: Pose" in take
+
+
+def test_scrolling_actor_stops_stepping_at_shot_endpoint():
+    src = (SRC / "ActorActions.tsx").read_text()
+    walk = src.split("function actorWalk(", 1)[1].split("function actorTalk(", 1)[0]
+    assert "const finished = a.scroll && t >= a.at + (a.dur ?? 4)" in walk
+    assert "arrived || !moving || finished ? standPose" in walk
+    assert "pose.arms = carryingArms" in walk
+
+
+def test_retreat_gait_eases_both_ends_after_gripping_object():
+    src = (SRC / "ActorActions.tsx").read_text()
+    take = src.split("function actorTake(", 1)[1].split("export function stashState", 1)[0]
+    assert "const retreatWeight = io(seg(back, 0, .18)) * (1 - io(seg(back, .82, 1)))" in take
+    assert "lerp(restLegs[i][0], th, retreatWeight)" in take
+    # Both boundary weights should be zero, avoiding a sudden leg reset.
+    assert "back > 0 && back < 1 ? walkPose" not in take

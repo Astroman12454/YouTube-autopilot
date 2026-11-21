@@ -25,6 +25,8 @@ CASES = {   # caso → (decorado, frase, reparto extra)
     "painting_lift_rig": ("gallery_interior", "The painting was lifted from the wall.", []),
     "painting_hide_rig": ("period_room", "The painting was hidden in a trunk.", []),
     "take_surface": ("lib:police_office_classic", "She grabbed the cash from the desk.", []),
+    "take_transition": ("lib:police_office_classic", "She grabbed the cash from the desk.", []),
+    "walk_finish": ("service_corridor", "He carried the painting through the corridor.", []),
     "stash_trunk": ("period_room", "He hid the cash in a trunk in his room.", []),
     "stash_safe": ("lib:bank_lobby", "He locked the cash in the safe.", []),
     "write_desk": ("lib:detective_office", "He wrote a ransom note at the desk.", []),
@@ -61,6 +63,14 @@ def plan_case(name: str) -> tuple[dict, dict]:
     sc["_text"] = text
     words = {"s01": [[0.3 * i, w] for i, w in enumerate(text.split())]}
     sb, _ = anim.direct(sb, {"s01": DUR}, words, "dread", av3_on=True)
+    if name == "walk_finish":
+        # Check the end-state pose AFTER scroll reaches its destination.
+        sb["scenes"][0]["animation"] = {
+            "version": 1, "camera": [], "ambient": [], "sfx": [],
+            "actions": [{"type": "actor_walk", "at": .3, "dur": 2.1,
+                         "x": .25, "x2": .69, "y": .75, "scroll": True,
+                         "period": 1.05, "carry": True, "kind": "painting",
+                         "scale": .85, "look": "worker_smock"}]}
     if name in ("painting_lift_rig", "painting_hide_rig"):
         # Direct rig regression: actor_director may choose actor_take in normal
         # stories, so this explicitly tests the painting_lift compositor too.
@@ -88,7 +98,10 @@ def main(out: Path, names: list[str]) -> int:
         pp = out / f"{name}.json"
         pp.write_text(json.dumps(props), encoding="utf-8")
         frames = []
-        for t in TIMES:
+        # For the transition test, sample the two sides of the old pose
+        # boundary (u=.20) rather than only widely-spaced editorial frames.
+        sample_times = (.5, .9, 1.09, 1.14, 1.8, 3.8) if name == "take_transition" else TIMES
+        for t in sample_times:
             png = out / f"{name}_{t}.png"
             cmd = ["npx", "remotion", "still", "src/index.ts", comp, str(png), f"--props={pp}", f"--frame={int(t * 30)}", "--log=error", "--scale=0.25"]
             if browser:

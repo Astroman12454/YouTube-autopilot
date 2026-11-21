@@ -93,6 +93,7 @@ export function walkScroll(a: AA, t: number) {
 function actorWalk(a: AA, t: number) {
   const per = a.period ?? 1.05, s = a.scale ?? 0.95, amp = a.amp ?? 1, seed = a.seed ?? 3;
   const moving = t >= a.at;
+  const finished = a.scroll && t >= a.at + (a.dur ?? 4);
   const ph = moving ? (t - a.at) / per : 0;
   const dir = (a.x2 ?? 0.8) >= (a.x ?? 0.2) ? 1 : -1;
   const speed = (STRIDE * s * amp) / per;                       // pies sin patinar: avance = zancada × cadencia
@@ -112,7 +113,7 @@ function actorWalk(a: AA, t: number) {
   const carryingArms: Pose["arms"] = twoHanded
     ? [{ ik: support, bend: 1 }, { ik: grip, bend: 1 }]
     : [{ ang: [8, 18] }, { ik: grip, bend: 1 }];
-  const pose: Pose = arrived || !moving ? standPose(t, a.carry ? carryingArms : undefined)
+  const pose: Pose = arrived || !moving || finished ? standPose(t, a.carry ? carryingArms : undefined)
     : { ...base, legs: base.legs.map(([th, kn]) => [th * amp, kn * (0.6 + 0.4 * amp)]) as Pose["legs"] };
   const g = a.glance != null ? Math.sin(Math.PI * seg(t, a.glance, a.glance + 1.1)) : 0;
   pose.head = (pose.head ?? 0) - 10 * g;
@@ -219,14 +220,27 @@ function actorTake(a: AA, t: number) {
   const gNear = grip(-dir * nearEdge, gh), gFar = grip(-dir * farInset, gh * 0.6);
   const toLocal = (p: [number, number]): [number, number] => [dir * (p[0] - ax) / s, (p[1] - ay) / s];
   const reach = io(seg(u, 0.18, 0.32));
-  let pose: Pose;
-  if (u < 0.2) pose = walkPose(approach * 1.6 % 1);
-  else {
-    const tf = toLocal(gFar), tn = toLocal(gNear);
-    const arms: Pose["arms"] = [{ ik: [lerp(20, tf[0], reach), lerp(-300, tf[1], reach)], bend: 1 }, { ik: [lerp(40, tn[0], reach), lerp(-290, tn[1], reach)], bend: 1 }];
-    const effort = Math.sin(Math.PI * seg(u, 0.34, 0.5));
-    pose = { ...standPose(t, arms), lean: (wall ? 4 : 16) - 9 * effort + 6 * back, legs: back > 0 && back < 1 ? walkPose(1 - back * 0.8).legs : [[-8, -4], [10, -6]] };
-  }
+  // Never switch suddenly from a walkPose to standPose at u=.2.
+  // Blend the hips/legs across the approach, keeping IK arms continuous.
+  const tf = toLocal(gFar), tn = toLocal(gNear);
+  const arms: Pose["arms"] = [{ ik: [lerp(20, tf[0], reach), lerp(-300, tf[1], reach)], bend: 1 },
+                            { ik: [lerp(40, tn[0], reach), lerp(-290, tn[1], reach)], bend: 1 }];
+  const effort = Math.sin(Math.PI * seg(u, 0.34, 0.5));
+  const basePose = standPose(t, arms);
+  const walk = walkPose(approach * 0.45);
+  const restLegs: Pose["legs"] = [[-8, -4], [10, -6]];
+  const legBlend = io(seg(u, 0.12, 0.28));
+  const approaching: Pose["legs"] = walk.legs.map(([th, kn], i) =>
+    [lerp(th, restLegs[i][0], legBlend), lerp(kn, restLegs[i][1], legBlend)]) as Pose["legs"];
+  // Fade the retreat stride IN and OUT; a binary branch previously made
+  // both legs jump on the first retreat frame and again on its last frame.
+  const retreatStride = walkPose(1 - back * 0.8).legs;
+  const retreatWeight = io(seg(back, 0, .18)) * (1 - io(seg(back, .82, 1)));
+  const retreating = retreatStride.map(([th, kn], i) =>
+    [lerp(restLegs[i][0], th, retreatWeight), lerp(restLegs[i][1], kn, retreatWeight)]) as Pose["legs"];
+  const pose: Pose = { ...basePose,
+    lean: (wall ? 4 : 16) - 9 * effort + 6 * back,
+    legs: back > 0 ? retreating : approaching };
   const nervous = u > 0.8;
   const objLocal = <g transform={`translate(${dir * (fx - ax) / s} ${(fy - ay) / s}) rotate(${dir * rot}) scale(${1 / s})`}><g transform={`scale(${dir} 1)`}><Prop kind={a.kind ?? "painting"} portrait={a.portrait} file={a.asset_file} w={a.asset_w} h={a.asset_h} /></g></g>;
   return (
