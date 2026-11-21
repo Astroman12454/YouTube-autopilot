@@ -102,7 +102,11 @@ def resolve(sb: dict, scene: dict) -> str | None:
     year = int(str((sb.get("case") or {}).get("event_date") or "1900")[:4] or 1900)
     if year > RURAL_YEAR_MAX or year < 1800:
         return None
-    if not (RURAL_TERMS.search(location) or (RURAL_TERMS.search(prompt) and "hinterkaifeck" in case)):
+    # Explicit non-rural location wins over a rural keyword in a historical case prompt.
+    has_location = bool(location and location not in ("generated", "unspecified", "unknown"))
+    if has_location and not RURAL_TERMS.search(location):
+        return None
+    if not has_location and not RURAL_TERMS.search(prompt):
         return None
     # Location, not chronology or narrative keywords, determines the room.
     for pattern, key in LOCATION_RULES:
