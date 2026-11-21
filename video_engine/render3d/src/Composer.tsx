@@ -439,6 +439,34 @@ export const ComposedBack: React.FC<{ spec: GenSpec; t: number; part?: "base" | 
   );
 };
 
+/** Film-style directional lighting for actors and near furniture.
+ * The rear set already has its own light. The foreground used to ignore that
+ * source entirely, so people looked cut out and unnaturally flat.
+ * This restrained multiply pass shares the same source position and does not
+ * invent a second lamp. Daytime/no-source shots remain untouched.
+ */
+export const ComposedSubjectLight: React.FC<{ spec: GenSpec }> = ({ spec }) => {
+  if (spec.time === "day" && spec.light?.shadow !== "hard") return null;
+  const source = spec.light ?? { type: "lamp", x: .5 };
+  const lx = Math.max(.05, Math.min(.95, source.x ?? .5)) * W;
+  const radius = source.type === "spot" ? 600 : source.type === "window" ? 880 : 760;
+  const strength = source.shadow === "hard" ? .45 : spec.time === "night" ? .30 : .19;
+  const tint = spec.time === "night" ? "#151d2b" : "#292724";
+  return (
+    <g pointerEvents="none" style={{ mixBlendMode: "multiply" }}>
+      <defs>
+        <radialGradient id="orynax-subject-light" gradientUnits="userSpaceOnUse"
+          cx={lx} cy={GEN_GROUND - 310} r={radius}>
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset=".48" stopColor="#ffffff" />
+          <stop offset="1" stopColor={tint} />
+        </radialGradient>
+      </defs>
+      <rect width={W} height={H} fill="url(#orynax-subject-light)" opacity={strength} />
+    </g>
+  );
+};
+
 export const ComposedFront: React.FC<{ spec: GenSpec; t: number }> = ({ spec, t }) => (
   <g>
     {placeFloor(spec.items ?? [], "front", t)}
