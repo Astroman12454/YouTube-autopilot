@@ -58,7 +58,9 @@ on:
 
 concurrency:
   group: video-engine
-  cancel-in-progress: false
+  # A corrected one-off push supersedes its earlier render attempt.
+  # Manual/regular jobs retain their non-cancelling behavior.
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 permissions:
   contents: write   # para publicar el MP4 en la rama "renders"
