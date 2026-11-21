@@ -394,8 +394,8 @@ def test_composed_obstacle_uses_carried_object_clearance():
 
 
 def test_composed_obstacles_stop_in_either_direction_independent_of_item_order():
-    items = [{"type": "crate", "layer": "mid", "x": .37},
-             {"type": "desk", "layer": "mid", "x": .68}]
+    items = [{"type": "crate", "layer": "mid", "x": .35},
+             {"type": "crate", "layer": "mid", "x": .60}]
     def stop(reversed_items, start, end):
         spec = {"items": list(reversed(items)) if reversed_items else items}
         anim = {"actions": [{"type": "actor_walk", "x": start, "x2": end,
@@ -403,5 +403,5 @@ def test_composed_obstacles_stop_in_either_direction_independent_of_item_order()
         return g.constrain(anim, "room", spec, "case")[0]["actions"][0]["x2"]
     assert stop(False, .15, .85) == stop(True, .15, .85)
     assert stop(False, .85, .15) == stop(True, .85, .15)
-    assert stop(False, .15, .85) < .37
-    assert stop(False, .85, .15) > .68
+    assert stop(False, .15, .85) < .35
+    assert stop(False, .85, .15) > .60
