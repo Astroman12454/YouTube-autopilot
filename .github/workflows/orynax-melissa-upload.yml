@@ -1,0 +1,69 @@
+name: ORYNAX Melissa — owner-authorized one-off media handoff
+on:
+  push:
+    branches: [main]
+    paths:
+      - publisher/launches/melissa-2026-11-21-now.txt
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: orynax-melissa-2026-11-21-upload
+  cancel-in-progress: false
+jobs:
+  upload-vetted-media:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EP: 2026-11-19-melissa-virus-1999-01-en
+      GH_TOKEN: ${{ github.token }}
+      CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+      CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+      CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch exact reviewed MP4 and manifest from renders
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin +refs/heads/renders:refs/remotes/origin/renders
+          mkdir -p /tmp/orynax-melissa
+          git show "origin/renders:renders_out/$EP/final.mp4" > /tmp/orynax-melissa/final.mp4
+          git show "origin/renders:renders_out/$EP/manifest.json" > /tmp/orynax-melissa/manifest.json
+          test -s /tmp/orynax-melissa/final.mp4
+      - name: Enforce readiness, ownership and editorial metadata
+        run: |
+          python - <<'PY'
+          import json, pathlib, hashlib
+          ep='2026-11-19-melissa-virus-1999-01-en'
+          folder=pathlib.Path('/tmp/orynax-melissa')
+          m=json.loads((folder/'manifest.json').read_text())
+          assert m.get('episode_id') == ep and m.get('status') == 'succeeded' and m.get('ready_for_publish') is True, 'video fails release gate'
+          assert m.get('disclosure',{}).get('synthetic_media') is True
+          assert all(x.get('passed') is True for x in m.get('qa',{}).get('checks',[])), 'technical QA failed'
+          v=m['video']; assert (v['width'],v['height'])==(1080,1920)
+          editorial=json.loads(pathlib.Path('publisher/editorials/'+ep+'.json').read_text())
+          assert editorial['episode_id']==ep and editorial['brand']=='ORYNAX' and len(editorial['sources'])>=1
+          sha=hashlib.sha256((folder/'final.mp4').read_bytes()).hexdigest()
+          print('Approved release for owner-authorized handoff. SHA256:',sha,'bytes:',(folder/'final.mp4').stat().st_size)
+          (folder/'sha256.txt').write_text(sha)
+          PY
+      - name: Upload exact MP4 to stable Cloudinary URL
+        env:
+          CLOUDINARY_UPLOAD_ENABLED: 'YES'
+        run: |
+          set -euo pipefail
+          python publisher/cloudinary_upload.py --video /tmp/orynax-melissa/final.mp4 --episode-id "$EP" --output /tmp/orynax-melissa/cloudinary.json --execute
+      - name: Report uploaded URL for immediate three-channel Buffer distribution
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os,subprocess,pathlib
+          folder=pathlib.Path('/tmp/orynax-melissa')
+          x=json.loads((folder/'cloudinary.json').read_text())
+          assert x.get('uploaded') is True and x.get('public_access_verified') is True
+          sha=(folder/'sha256.txt').read_text().strip()
+          body='ORYNAX-MELISSA-READY-FOR-THREE-PLATFORM-BUFFER: episode='+os.environ['EP']+' SHA256='+sha+' PUBLIC_MP4='+x['secure_url']+' (Owner approved live publish in chat on 2026-11-21. Do not duplicate.)'
+          subprocess.run(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/issues/1/comments','-f','body='+body],check=True,stdout=subprocess.DEVNULL)
+          print('Public Cloudinary MP4 accessible; URL sent to private GitHub release ledger')
+          PY
