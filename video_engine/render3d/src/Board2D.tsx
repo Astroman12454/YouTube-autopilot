@@ -268,7 +268,11 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
     const timelineVariant = (props.layout_variant ?? 0) % 3;
     const spineX = timelineVariant === 0 ? 200 : timelineVariant === 1 ? 135 : 265;
     const startY = timelineVariant === 2 ? 340 : 380;
+    // Allocate a fixed row per sourced event. Long dates wrap inside their row
+    // instead of extending past the right edge on a vertical phone screen.
     const step = 1120 / Math.max(evs.length, 1);
+    const dense = evs.length >= 5;
+    const detailWidth = Math.max(500, 930 - spineX);
     const active = Math.min(evs.length - 1, Math.floor(interpolate(frame, [0, durationInFrames * 0.6], [0, evs.length], { extrapolateRight: "clamp" })));
     return (
       <AbsoluteFill style={{ background: timelineVariant === 1 ? "radial-gradient(circle at 55% 40%, #384956, #18242f)" : timelineVariant === 2 ? "radial-gradient(circle at 50% 35%, #746953, #28231e)" : "radial-gradient(circle at 50% 35%, #6e5a46, #33281f)" }}>
@@ -280,8 +284,15 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
           return (
             <div key={i} style={{ position: "absolute", left: spineX - 40, top: startY + i * step - 10, opacity: a, transform: `translateX(${(1 - a) * 60}px)` }}>
               <div style={{ position: "absolute", left: 22, top: 6, width: 40, height: 40, borderRadius: 20, background: on ? "#c8372d" : "#f2e6c9", border: "5px solid #1d1a17" }} />
-              <div style={{ position: "absolute", left: 110, top: -8, fontFamily: "'DejaVu Sans Mono', monospace", fontSize: 46, color: on ? "#ffb4a8" : "#e8dcc0", whiteSpace: "nowrap", textShadow: "0 2px 6px rgba(0,0,0,.5)" }}>{e.date}</div>
-              <div style={{ position: "absolute", left: 110, top: 54, width: 760, fontFamily: HAND, fontSize: fitFont(e.text, 760, 52, 34), color: "#f2e6c9", opacity: on ? 1 : 0.7 }}>{e.text}</div>
+              <div style={{ position: "absolute", left: 110, top: -8, width: detailWidth, fontFamily: "'DejaVu Sans Mono', monospace",
+                fontSize: fitFont(e.date, detailWidth, dense ? 33 : 43, dense ? 25 : 30),
+                lineHeight: 1.12, overflowWrap: "anywhere", color: on ? "#ffb4a8" : "#e8dcc0",
+                textShadow: "0 2px 6px rgba(0,0,0,.5)" }}>{e.date}</div>
+              <div style={{ position: "absolute", left: 110, top: dense ? 40 : 54, width: detailWidth,
+                maxHeight: dense ? Math.max(64, step - 46) : step - 50, overflow: "hidden",
+                fontFamily: HAND, fontSize: fitFont(e.text, detailWidth, dense ? 34 : 46, dense ? 25 : 30),
+                lineHeight: 1.13, overflowWrap: "anywhere", color: "#f2e6c9",
+                opacity: on ? 1 : 0.7 }}>{e.text}</div>
             </div>
           );
         })}
