@@ -183,6 +183,42 @@ def _camera(pattern: str, dur: float, focus: tuple[float, float] | None, cue: fl
     return [{"t": 0, "zoom": 1.05, "x": 0, "y": 0}, {"t": dur, "zoom": 1.2, "x": 0, "y": -20, "ease": "inOut"}]
 
 
+def select_camera_pattern(scene: dict, narration: str, world: dict | None,
+                          previous: str | None, index: int, mood: str) -> str:
+    """Select a camera intention without random motion or consecutive repeats.
+
+    Story evidence wins over generic cycling, but a repeated intention falls back
+    to a quieter alternative. Existing Remotion camera schemas remain unchanged.
+    """
+    if world and previous != "reveal":
+        return "reveal"
+    voice = narration.lower()
+    visual = str(scene.get("visual_prompt") or "").lower()
+    combined = voice + " " + visual
+    # A close inspection should feel like an investigation, not a random pan.
+    detail = ("fingerprint", "clue", "detail", "inscription", "evidence",
+              "photograph", "photograph", "letter", "discovered", "found")
+    setting = ("landscape", "city", "street", "island", "building", "arrived",
+               "approached", "entered", "location", "shore")
+    aftermath = ("vanished", "missing", "disappeared", "never returned",
+                 "aftermath", "unsolved", "unknown")
+    if any(term in combined for term in aftermath):
+        preference = ("pull", "drift", "push")
+    elif any(term in combined for term in detail):
+        preference = ("push", "drift", "pan_left")
+    elif any(term in combined for term in setting):
+        preference = ("pan_right", "pan_left", "drift")
+    elif mood in TENSE:
+        preference = ("drift", "push", "pull")
+    else:
+        preference = ("push", "pan_left", "pan_right", "drift")
+    available = [p for p in preference if p != previous]
+    if available:
+        return available[0]
+    fallback = [p for p in CAM_PATTERNS if p != previous and p != "reveal"]
+    return fallback[index % len(fallback)]
+
+
 def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx: int, used: dict,
                prev: list[str], prev_cam: str | None) -> dict:
     text = " ".join(w for _, w in words) or (scene.get("_text") or "")
@@ -244,11 +280,7 @@ def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx
         used[a["type"]] = used.get(a["type"], 0) + 1
     # 4) cámara: revelación hacia la acción principal si está en el mundo; si no, patrón que no repite el anterior
     world = next((a for a in actions if a["type"] in WORLD_ACTIONS and a["type"] not in ("light_on", "light_off", "shadow_pass")), None)
-    if world and prev_cam != "reveal":
-        pattern = "reveal"
-    else:
-        order = [p for p in CAM_PATTERNS if p != "reveal" and p != prev_cam]
-        pattern = order[idx % len(order)]
+    pattern = select_camera_pattern(scene, text, world, prev_cam, idx, mood)
     camera = _camera(pattern, dur, (world["x"], world["y"]) if world and pattern == "reveal" else None,
                      world["at"] if world and pattern == "reveal" else None, hook)
     # 5) sonido
