@@ -1,0 +1,699 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-21-sinatra-kidnapping-1963-01-en",
+  "language": "en-US",
+  "target_duration_s": 43,
+  "aspect_ratio": "9:16",
+  "case": {
+    "jurisdiction": "Lake Tahoe, Nevada, United States",
+    "event_date": "1963-12-08",
+    "judicial_status": "convicted_final",
+    "judicial_status_source_ids": [
+      "fbi_case"
+    ],
+    "judicial_status_checked_at": "2026-11-19",
+    "case_id": "sinatra-kidnapping-1963",
+    "title": "The Night Frank Sinatra's Son Was Kidnapped"
+  },
+  "persons": [
+    {
+      "person_id": "p_sinatra_jr",
+      "role": "victim",
+      "named_in_video": true,
+      "is_minor": false
+    },
+    {
+      "person_id": "p_sinatra_sr",
+      "role": "relative",
+      "named_in_video": true,
+      "is_minor": false
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "fbi_case",
+      "type": "government",
+      "primary": true,
+      "publisher": "Federal Bureau of Investigation",
+      "title": "FBI case history — sinatra-kidnapping-1963",
+      "url": "https://www.fbi.gov/history/cases-and-criminals/frank-sinatra-jr-kidnapping",
+      "accessed_at": "2026-11-19",
+      "independence_group": "fbi-case"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "Frank Sinatra's son was kidnapped from a Lake Tahoe lodge.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c02",
+      "text": "On December eighth, nineteen sixty-three, the young singer disappeared.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c03",
+      "text": "Two men had entered his room and taken him away.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c04",
+      "text": "The kidnappers demanded two hundred forty thousand dollars in ransom.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c05",
+      "text": "His father coordinated with the FBI as ransom arrangements progressed.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c06",
+      "text": "Agents recorded the bills' serial numbers to help trace the money.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c07",
+      "text": "The ransom was delivered during an exchange near Los Angeles.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c08",
+      "text": "Frank Sinatra Junior was released alive after being held captive.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c09",
+      "text": "Investigators located the kidnappers, who were later convicted.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "fbi_case"
+      ]
+    },
+    {
+      "claim_id": "c10",
+      "text": "The FBI rejected later defense claims that the abduction was staged.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "fbi_case"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "son",
+      "person_id": "p_sinatra_jr",
+      "representation": "generic_figure",
+      "visual_description": "Generic slim young man in a 1960s dark suit and narrow tie, face turned away or in shadow, no likeness",
+      "traits": {
+        "presentation": "male",
+        "build": "slim"
+      }
+    },
+    {
+      "cast_id": "father",
+      "person_id": "p_sinatra_sr",
+      "representation": "silhouette",
+      "visual_description": "Anonymous silhouette of a man in a 1960s suit holding a telephone receiver, no face",
+      "traits": {
+        "presentation": "male"
+      }
+    },
+    {
+      "cast_id": "kidnapper_a",
+      "representation": "silhouette",
+      "visual_description": "Anonymous adult male silhouette in a 1960s winter jacket, seen from behind, no face",
+      "traits": {
+        "presentation": "male"
+      }
+    },
+    {
+      "cast_id": "kidnapper_b",
+      "representation": "silhouette",
+      "visual_description": "Second anonymous adult male silhouette in a 1960s overcoat, seen from behind, no face",
+      "traits": {
+        "presentation": "male"
+      }
+    },
+    {
+      "cast_id": "agent",
+      "representation": "generic_figure",
+      "visual_description": "Generic 1963 FBI agent in white shirt, dark tie and short haircut",
+      "traits": {
+        "presentation": "male",
+        "hair_style": "short"
+      }
+    }
+  ],
+  "style": {
+    "look": "2D illustrated investigative documentary, hand-inked paper grain",
+    "render_style": "ai_illustrated",
+    "music": "pursuit",
+    "violence_level": "none",
+    "global_negative": "photorealism, gore, recognizable faces, logos, watermarks, readable fake documents"
+  },
+  "narration": {
+    "full_text": "Frank Sinatra's son was kidnapped from a Lake Tahoe lodge. On December eighth, nineteen sixty-three, the young singer disappeared. Two men had entered his room and taken him away. The kidnappers demanded two hundred forty thousand dollars in ransom. His father coordinated with the FBI as ransom arrangements progressed. Agents recorded the bills' serial numbers to help trace the money. The ransom was delivered during an exchange near Los Angeles. Frank Sinatra Junior was released alive after being held captive. Investigators located the kidnappers, who were later convicted. The FBI rejected later defense claims that the abduction was staged.",
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "Frank Sinatra's son was kidnapped from a Lake Tahoe lodge.",
+        "claim_ids": [
+          "c01"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "On December eighth, nineteen sixty-three, the young singer disappeared.",
+        "claim_ids": [
+          "c02"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "Two men had entered his room and taken him away.",
+        "claim_ids": [
+          "c03"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "The kidnappers demanded two hundred forty thousand dollars in ransom.",
+        "claim_ids": [
+          "c04"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "His father coordinated with the FBI as ransom arrangements progressed.",
+        "claim_ids": [
+          "c05"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "Agents recorded the bills' serial numbers to help trace the money.",
+        "claim_ids": [
+          "c06"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "The ransom was delivered during an exchange near Los Angeles.",
+        "claim_ids": [
+          "c07"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "Frank Sinatra Junior was released alive after being held captive.",
+        "claim_ids": [
+          "c08"
+        ]
+      },
+      {
+        "scene_id": "s09",
+        "text": "Investigators located the kidnappers, who were later convicted.",
+        "claim_ids": [
+          "c09"
+        ]
+      },
+      {
+        "scene_id": "s10",
+        "text": "The FBI rejected later defense claims that the abduction was staged.",
+        "claim_ids": [
+          "c10"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Snowy mountain lodge at Lake Tahoe on a December night in 1963, seen from the snow-covered parking lot: low timber-and-stone lodge building with warm lit windows, tall dark pine trees, a few rounded early-1960s cars dusted with snow, falling snow in the glow of a single lamp post, a slim young man in a dark suit seen from behind near the lodge entrance.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c01"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": "Lake Tahoe · 1963",
+      "camera": {
+        "shot": "medium",
+        "movement": "wide"
+      },
+      "environment": {
+        "location": "street_night",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "street_night",
+        "camera": "wide",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "son",
+            "start": [
+              0.2,
+              0.2
+            ]
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "calendar",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1963 hotel hallway, open door and empty overnight bag",
+      "evidence_basis": {
+        "claim_ids": [
+          "c02"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "board": {
+        "title": "Lake Tahoe, Nevada",
+        "date": {
+          "month": "DEC",
+          "day": "8",
+          "year": "1963"
+        }
+      }
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Wood-paneled 1963 lodge room at night seen from the open doorway: knotty-pine walls, a rumpled bed, a bedside lamp and a rotary telephone on the nightstand, a suitcase on a luggage rack, frosted window with snow outside, two anonymous male silhouettes in winter coats standing just inside the door with their backs to the camera, no weapons visible.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c03"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "interior_night",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "interior_night",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "kidnapper_a",
+            "start": [
+              -0.4,
+              0.1
+            ]
+          },
+          {
+            "cast_id": "kidnapper_b",
+            "start": [
+              0.3,
+              0.1
+            ]
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1963 office with ransom amount on generic evidence card",
+      "evidence_basis": {
+        "claim_ids": [
+          "c04"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "insert",
+        "movement": "push_in"
+      },
+      "environment": {
+        "location": "insert"
+      },
+      "board": {
+        "title": "RANSOM DEMAND",
+        "items": [
+          {
+            "type": "note",
+            "text": "$240,000"
+          },
+          {
+            "type": "document",
+            "text": "Two kidnappers"
+          },
+          {
+            "type": "photo_placeholder",
+            "text": "Lake Tahoe, 1963"
+          }
+        ],
+        "links": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1963 living room turned command post at night, seen across a coffee table: a black rotary telephone with a reel-to-reel recording device beside it, an ashtray, open case folders with blank pages, a man in silhouette holding the phone receiver, an FBI agent in white shirt and dark tie standing by the window taking notes, warm table-lamp light and blinds.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c05"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_right"
+      },
+      "environment": {
+        "location": "investigation_office_1980",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "investigation_office_1980",
+        "camera": "pan_right",
+        "lighting": "lamp",
+        "figures": [
+          {
+            "cast_id": "father",
+            "start": [
+              -0.4,
+              0.2
+            ],
+            "pose": "phone"
+          },
+          {
+            "cast_id": "agent",
+            "start": [
+              0.45,
+              0.2
+            ],
+            "pose": "stand"
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Close-up top view of a 1963 FBI office desk: neat bundles of used paper banknotes, a camera on a copy stand above the bills, a legal pad with columns of handwritten numbers too blurred to read, a magnifying glass and a pencil, cold overhead fluorescent light.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c06"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "close_up"
+      },
+      "environment": {
+        "location": "insert",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "insert",
+        "camera": "close_up",
+        "lighting": "lamp",
+        "figures": [],
+        "props": [
+          "cash_stack"
+        ]
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Quiet Los Angeles roadside at night in 1963, seen from across the street: two parked yellow school buses side by side under a sodium streetlight, a dark early-1960s sedan stopped nearby with its headlights on, palm trees and low hills in the background, a small satchel on the ground between the buses, no people visible.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c07"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_left"
+      },
+      "environment": {
+        "location": "street_night",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "street_night",
+        "camera": "pan_left",
+        "lighting": "lamp",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Winding hillside road above Los Angeles at first light in 1963, seen from far behind: a small distant figure of a slim young man in a rumpled dark suit walking away from the camera along the empty road, back turned, face never visible, guardrail and dry brush, distant city lights fading in the pale blue dawn, no cars.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c08"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "wide"
+      },
+      "environment": {
+        "location": "street_night",
+        "lighting": "daylight"
+      },
+      "staging": {
+        "setting": "street_night",
+        "camera": "wide",
+        "lighting": "daylight",
+        "figures": [
+          {
+            "cast_id": "son",
+            "start": [
+              0.0,
+              0.25
+            ]
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s09",
+      "order": 9,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Courthouse exterior, not an office: 1960s Los Angeles federal courthouse seen from the street on a clear winter morning, pale modernist stone facade, wide steps, flagpole, a press photographer with a 1960s flash camera at the foot of the steps, a parked early-1960s sedan, no faces visible.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c09"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": "Convicted",
+      "camera": {
+        "shot": "medium",
+        "movement": "static"
+      },
+      "environment": {
+        "location": "courtroom",
+        "lighting": "daylight"
+      },
+      "staging": {
+        "setting": "courtroom",
+        "camera": "static",
+        "lighting": "daylight",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s10",
+      "order": 10,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow editorial camera over a non-graphic historical illustration",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Empty 1964 courtroom at dusk seen from the back of the public gallery: dark wood judge's bench, closed leather-bound trial binders and a closed evidence box on the clerk's table, a large red rubber stamp resting beside them, American flag, long shadows across wooden benches through tall windows, no people, no paper sheets, no letters or words anywhere in the image.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c10"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "courtroom",
+        "lighting": "lamp"
+      },
+      "staging": {
+        "setting": "courtroom",
+        "camera": "dolly_in",
+        "lighting": "lamp",
+        "figures": [],
+        "props": [
+          "gavel"
+        ]
+      }
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.5,
+    "max_attempts_per_scene": 2
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": true,
+    "reconstruction_note": "Illustrated dramatization of documented events, not documentary footage; locations, props, and people may be symbolic."
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "claude",
+    "script_by": "chatgpt",
+    "library_case": "sinatra-kidnapping-1963",
+    "editorial_review": "library script verified by ChatGPT; storyboard by Claude"
+  },
+  "timing": "audio_led"
+}
