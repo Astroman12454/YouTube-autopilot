@@ -33,14 +33,17 @@ SETS = {
         ],
     },
     "barn_interior": {
-        "kind": "interior", "wall": {"style": "wood", "color": "#5f4635"},
-        "floor": {"style": "wood", "color": "#49382b"},
+        "kind": "interior", "wall": {"style": "wood", "color": "#78604a"},
+        "floor": {"style": "wood", "color": "#5d4636"},
         "light": {"type": "lamp", "x": 0.3, "color": "#ffc477", "shadow": "hard", "haze": True},
         "items": [
             {"type": "barn_beam", "layer": "wall", "x": 0.24, "y": 0.47, "scale": 1.6},
             {"type": "barn_beam", "layer": "wall", "x": 0.81, "y": 0.47, "scale": 1.5},
+            {"type": "barn_crossbeam", "layer": "wall", "x": 0.52, "y": 0.19, "scale": 1.2},
+            {"type": "shutter_window", "layer": "wall", "x": 0.49, "y": 0.30, "scale": 0.64},
             {"type": "hay_bale", "layer": "back", "x": 0.82, "scale": 0.8},
             {"type": "barrel", "layer": "back", "x": 0.11, "scale": 0.7},
+            {"type": "oil_lantern", "layer": "mid", "x": 0.25, "scale": 0.56},
         ],
     },
     "rural_bedroom_period": {
@@ -59,7 +62,8 @@ SETS = {
         "light": {"type": "lamp", "x": 0.3, "color": "#eebf7d", "shadow": "hard"},
         "items": [
             {"type": "shutter_window", "layer": "wall", "x": 0.7, "y": 0.33},
-            {"type": "rustic_table", "layer": "back", "x": 0.43, "scale": 0.9},
+            {"type": "barn_crossbeam", "layer": "wall", "x": 0.45, "y": 0.07, "scale": 1.0},
+            {"type": "rustic_table", "layer": "back", "x": 0.43, "scale": 1.22},
             {"type": "stool", "layer": "back", "x": 0.13, "scale": 0.8},
             {"type": "oil_lantern", "layer": "back", "x": 0.76, "scale": 0.6},
         ],
@@ -121,7 +125,9 @@ def _extra_items(scene: dict) -> list[dict]:
     result = []
     for phrase, kind in EVIDENCE.items():
         if phrase in prompt and kind not in {x["type"] for x in result}:
-            result.append({"type": kind, "layer": "back", "x": 0.72, "scale": 0.7})
+            is_focus = kind in {"farm_mattock", "mud_tracks"}
+            result.append({"type": kind, "layer": "mid" if is_focus else "back",
+                           "x": 0.47 if is_focus else 0.72, "scale": 1.1 if is_focus else 0.7})
     return result[:2]
 
 
