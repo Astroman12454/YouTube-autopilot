@@ -34,7 +34,7 @@ def _hero_index(scene: dict, family: str) -> int:
     if family == "case_file":
         import re
         for i, fact in enumerate(facts):
-            if re.search(r"\\b(?:18|19|20)\\d{2}\\b", fact):
+            if re.search(r"\b(?:18|19|20)\d{2}\b", fact):
                 return i
     return 0
 
