@@ -22,6 +22,8 @@ DUR = 4.6
 TIMES = (0.3, 1.1, 1.9, 2.7, 3.5, 4.3)
 CASES = {   # caso → (decorado, frase, reparto extra)
     "take_wall": ("gallery_interior", "He stole the painting from the wall.", []),
+    "painting_lift_rig": ("gallery_interior", "The painting was lifted from the wall.", []),
+    "painting_hide_rig": ("period_room", "The painting was hidden in a trunk.", []),
     "take_surface": ("lib:police_office_classic", "She grabbed the cash from the desk.", []),
     "stash_trunk": ("period_room", "He hid the cash in a trunk in his room.", []),
     "stash_safe": ("lib:bank_lobby", "He locked the cash in the safe.", []),
@@ -59,6 +61,15 @@ def plan_case(name: str) -> tuple[dict, dict]:
     sc["_text"] = text
     words = {"s01": [[0.3 * i, w] for i, w in enumerate(text.split())]}
     sb, _ = anim.direct(sb, {"s01": DUR}, words, "dread", av3_on=True)
+    if name in ("painting_lift_rig", "painting_hide_rig"):
+        # Direct rig regression: actor_director may choose actor_take in normal
+        # stories, so this explicitly tests the painting_lift compositor too.
+        sc = sb["scenes"][0]
+        sc["animation"] = {"version": 1, "camera": [], "ambient": [], "sfx": [],
+                           "actions": [{"type": "painting_lift" if name == "painting_lift_rig" else "painting_hide",
+                                        "at": .35, "dur": 3.2,
+                                        "x": .58 if name == "painting_lift_rig" else .56,
+                                        "y": .57 if name == "painting_lift_rig" else .79}]}
     return sb, sb["scenes"][0]
 
 

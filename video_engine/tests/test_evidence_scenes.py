@@ -173,3 +173,33 @@ def test_newspaper_uses_large_text_not_tiny_two_column_body():
     assert 'gridTemplateColumns:v===2?"1fr":"1fr 1fr"' not in src
     assert 'fontSize:i===0?clamp(' in src
     assert 'overflowWrap:"anywhere"' in src
+
+
+def test_mobile_case_hero_prefers_documented_date_without_rewriting_facts():
+    scene = {"scene_id": "hero", "shot_type": "document",
+             "board": {"lines": ["Paris, France", "Museum", "August 21, 1911"]}}
+    original = copy.deepcopy(scene["board"]["lines"])
+    evidence_scenes.direct_evidence({"scenes": [scene], "case": {"title": "Museum"}})
+    assert scene["board"]["hero_index"] == 2
+    assert scene["board"]["lines"] == original
+
+
+def test_explicit_hero_choice_is_preserved_and_bounds_checked():
+    for chosen, expected in [(1, 1), (99, 2), (-2, 0)]:
+        scene = {"scene_id": "hero", "shot_type": "document",
+                 "board": {"hero_index": chosen,
+                           "lines": ["A", "1911", "1913"]}}
+        evidence_scenes.direct_evidence({"scenes": [scene]})
+        assert scene["board"]["hero_index"] == expected
+
+
+def test_mobile_hero_is_stable_across_rerenders():
+    def build():
+        return {"episode_id": "hero-repeat",
+                "scenes": [{"scene_id": "s1", "shot_type": "document",
+                            "board": {"lines": ["Who", "June 1962", "Where"]}}]}
+    one, two = build(), build()
+    evidence_scenes.direct_evidence(one)
+    evidence_scenes.direct_evidence(two)
+    assert one["scenes"][0]["board"]["hero_index"] == 1
+    assert one["scenes"][0]["board"]["hero_index"] == two["scenes"][0]["board"]["hero_index"]

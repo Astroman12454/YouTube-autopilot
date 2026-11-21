@@ -32,33 +32,46 @@ export const EvidenceCaseFile: React.FC<Board2DProps> = (props) => {
     return visible;
   });
   const title = (props.title || "CASE FILE").slice(0, 80);
-  const focus = Math.min(lines.length - 1, Math.max(0, Math.floor((frame - 8) / 16)));
+  // A single editorial hero per scene: no extra case facts are invented.
+  const hero = lines.length ? Math.min(lines.length - 1, Math.max(0, props.hero_index ?? 0)) : -1;
+  const focus = hero >= 0 ? hero : 0;
+  const compact = lines.length > 4;
   const focusIn = Math.max(0, Math.min(1, (frame - 15) / Math.max(1, fps * .5)));
   return <AbsoluteFill style={{background:palette.bg,overflow:"hidden"}}>
     <div style={{position:"absolute",inset:0,opacity:.23,
       backgroundImage:"repeating-linear-gradient(90deg, transparent 0 72px, rgba(255,255,255,.10) 73px 74px)"}}/>
     {variant === 2 && <div style={{position:"absolute",left:68,top:340,width:900,height:1200,background:"#c5a77b",
       transform:"rotate(5deg)",boxShadow:"0 20px 55px #0009"}}/>}
-    <div style={{position:"absolute",left:variant===1?130:95,top:variant===1?365:330,width:variant===1?825:880,
-      minHeight:1130,background:palette.paper,color:palette.ink,borderRadius:variant===1?4:12,
-      border:"3px solid #29231e",boxShadow:"0 38px 95px #000a",padding:"105px 74px",
+    <div style={{position:"absolute",left:variant===1?130:95,top:variant===1?270:250,width:variant===1?825:880,
+      minHeight:1390,background:palette.paper,color:palette.ink,borderRadius:variant===1?4:12,
+      border:"3px solid #29231e",boxShadow:"0 38px 95px #000a",padding:"88px 70px",
       boxSizing:"border-box",transform:`translateY(${(1-enter)*130}px) rotate(${variant===0?-3:variant===1?2:-1}deg)`}}>
       <div style={{height:15,background:palette.accent,width:variant===1?370:230,marginBottom:28}}/>
-      <div style={{fontFamily:"'DejaVu Sans Mono',monospace",fontWeight:800,fontSize:Math.max(29,Math.min(48,780/Math.max(title.length*.55,1))),
-        lineHeight:1.18,overflowWrap:"anywhere",letterSpacing:2,textTransform:"uppercase",marginBottom:64}}>{title}</div>
+      <div style={{fontFamily:"'DejaVu Sans Mono',monospace",fontWeight:800,fontSize:Math.max(36,Math.min(62,1050/Math.max(title.length*.55,1))),
+        lineHeight:1.15,overflowWrap:"anywhere",letterSpacing:1,textTransform:"uppercase",marginBottom:52}}>{title}</div>
       {visibleLines.map((text,i)=>{
         const fly=spring({frame:frame-10-i*8,fps,config:{damping:15}});
-        return <div key={i} style={{position:"relative",display:"flex",gap:22,alignItems:"start",marginBottom:24,
-          opacity:canType?1:Math.max(0,fly),background:!canType&&i===focus?`rgba(185,60,45,${0.12*focusIn})`:"transparent",
+        const isHero = i === focus;
+        const lineMax = isHero ? (compact ? 54 : 75) : compact ? 40 : 48;
+        const lineMin = isHero ? (compact ? 36 : 49) : compact ? 30 : 36;
+        const size = Math.max(lineMin,Math.min(lineMax,
+          (isHero?1380:compact?1020:1150)/Math.max(lines[i].length*.62,12)));
+        return <div key={i} style={{position:"relative",display:"flex",gap:isHero?20:17,alignItems:"start",
+          marginBottom:isHero?(compact?20:43):compact?18:26,padding:isHero?(compact?"18px 16px":"30px 26px"): "13px 10px",
+          opacity:canType?1:Math.max(0,fly),
+          background:isHero?`rgba(185,60,45,${0.1+0.10*focusIn})`:"transparent",
+          borderLeft:isHero?`12px solid ${palette.accent}`:"6px solid transparent",
           borderRadius:5,transform:canType?"none":`translateX(${(1-Math.max(0,fly))*35}px)`}}>
-          <div style={{width:25,height:25,marginTop:12,flexShrink:0,borderRadius:"50%",border:`5px solid ${palette.accent}`}}/>
-          <div style={{fontFamily:"'DejaVu Sans Mono',monospace",fontSize:Math.max(27,Math.min(43,840/Math.max(text.length*.7,10))),
-            lineHeight:1.25,overflowWrap:"anywhere",maxWidth:620}}>{text}</div>
+          {!isHero && <div style={{width:15,height:15,marginTop:16,flexShrink:0,
+            borderRadius:"50%",background:palette.accent}}/>}
+          <div style={{fontFamily:isHero?"'DejaVu Sans',sans-serif":"'DejaVu Sans Mono',monospace",
+            fontWeight:isHero?900:600,fontSize:size,lineHeight:isHero?1.12:1.25,
+            overflowWrap:"anywhere",maxWidth:660}}>{text}</div>
         </div>;
       })}
-      <div style={{position:"absolute",left:75,right:75,bottom:155,borderTop:`4px solid ${palette.ink}55`,paddingTop:22,
+      <div style={{position:"absolute",left:75,right:75,bottom:92,borderTop:`4px solid ${palette.ink}55`,paddingTop:22,
         fontFamily:"monospace",letterSpacing:5,fontSize:22}}>ORYNAX  /  CASE MATERIAL</div>
-      {props.stamp && <div style={{position:"absolute",right:55,bottom:245,border:`8px solid ${palette.accent}`,
+      {props.stamp && <div style={{position:"absolute",right:55,bottom:205,border:`8px solid ${palette.accent}`,
         color:palette.accent,fontFamily:"monospace",fontWeight:900,fontSize:Math.max(26,Math.min(52,500/Math.max(props.stamp.length*.7,1))),
         padding:"10px 20px",transform:`rotate(-13deg) scale(${1.4-.4*Math.max(0,stampIn)})`,opacity:Math.max(0,stampIn)}}>{props.stamp}</div>}
     </div>

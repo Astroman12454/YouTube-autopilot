@@ -18,6 +18,27 @@ FAMILIES = ("case_file", "evidence_board", "timeline", "map_pins", "archive_news
 MAX_ITEMS = 7
 
 
+def _hero_index(scene: dict, family: str) -> int:
+    """Pick one existing fact for a phone-sized evidence hero.
+
+    Explicit editorial selection wins. Otherwise a dated line is prioritized
+    over generic contextual lines, without creating or reordering any facts.
+    """
+    board = scene.get("board") or {}
+    facts = _facts(scene)
+    if not facts:
+        return 0
+    explicit = board.get("hero_index")
+    if isinstance(explicit, int) and not isinstance(explicit, bool):
+        return max(0, min(explicit, len(facts) - 1))
+    if family == "case_file":
+        import re
+        for i, fact in enumerate(facts):
+            if re.search(r"\b(?:18|19|20)\d{2}\b", fact):
+                return i
+    return 0
+
+
 def _seed(*parts: object) -> int:
     raw = "|".join(str(p) for p in parts).encode("utf-8")
     return int.from_bytes(hashlib.sha256(raw).digest()[:4], "big")
@@ -162,7 +183,7 @@ def _plan_evidence(sb: dict, history: list[dict]) -> dict:
         board["evidence_family"] = family
         board["layout_variant"] = variant
         board["layout_seed"] = seed % 100000
-        board["hero_index"] = 0
+        board["hero_index"] = _hero_index(scene, family)
         if family == "evidence_board":
             board["layout_positions"] = _positions(len(board.get("items") or []), variant)
         used_layouts.append((family, variant))
