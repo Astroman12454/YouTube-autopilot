@@ -12,6 +12,7 @@ Cada escena recibe efectos según lo que muestra (o según scenes[].sfx si el st
 from __future__ import annotations
 
 import wave
+import math
 from pathlib import Path
 
 import numpy as np
@@ -43,6 +44,27 @@ def click(gain=0.5):
     n = int(0.035 * SR)
     x = _noise(n) * _env(n, 0.0005, 0.006)
     return np.diff(x, prepend=0) * gain  # paso alto simple: chasquido seco
+
+
+def type_key(seed: int = 0) -> np.ndarray:
+    """Pulsación individual, corta y seca (cada carácter visible, no ruido aleatorio continuo)."""
+    n = int(.045 * SR)
+    t = np.arange(n) / SR
+    noise = np.random.default_rng(1000 + seed).uniform(-1, 1, n)
+    return (noise * .55 + np.sin(2 * np.pi * 780 * t) * .35) * _env(n, .0006, .008) * .35
+
+
+def typing_key_cues(lines: list[str], duration: float, fps: int = 30) -> list[tuple[float, str]]:
+    """Misma ecuación de fotograma que Board2D.tsx. Un click por carácter revelado."""
+    full = "\n".join(lines)
+    start_frame = round(fps * .2)
+    duration_frames = round(duration * fps)
+    window = int(duration_frames * .72) - start_frame
+    if not full or len(full) > window:
+        return []  # el documento permanece completo y estático si no cabe el efecto
+    per_char = max(1, window // len(full))
+    return [((start_frame + i * per_char) / fps, ch) for i, ch in enumerate(full)
+            if not ch.isspace() and start_frame + i * per_char < duration_frames]
 
 
 def typewriter(duration: float) -> np.ndarray:
@@ -140,7 +162,8 @@ def effects_for_scene(scene: dict, duration: float) -> list[tuple[float, np.ndar
     if names is None:
         names = []
         if shot == "document":
-            names = ["typewriter"] + (["stamp"] if (scene.get("board") or {}).get("stamp") else [])
+            # El documento es estático por defecto: no suena una máquina que no escribe.
+            names = (["stamp"] if (scene.get("board") or {}).get("stamp") else [])
         elif shot == "calendar":
             names = ["paper"]
         elif shot == "evidence_board":
@@ -154,11 +177,20 @@ def effects_for_scene(scene: dict, duration: float) -> list[tuple[float, np.ndar
                 names.append("siren_distant")
             if any(f.get("path") for f in st.get("figures", [])):
                 names.append("footsteps")
+    if shot == "document":
+        # Un texto fijo no debe producir tecleo, aunque un storyboard antiguo lo solicite.
+        names = [n for n in names if n != "typewriter"]
+    if shot == "document" and (scene.get("board") or {}).get("type_reveal"):
+        lines = (scene.get("board") or {}).get("lines") or []
+        for i, (at, ch) in enumerate(typing_key_cues(lines, duration)):
+            out.append((at, type_key(ord(ch) + i)))
     for n in names:
         if n == "typewriter":
             out.append((0.2, typewriter(duration * 0.68)))
         elif n == "stamp":
-            out.append((duration * 0.72, stamp()))
+            # Board2D: spring del sello arranca en min(45 % de frames, 48 frames).
+            stamp_frame = math.floor(min(round(duration * 30) * .45, 48))
+            out.append((stamp_frame / 30, stamp()))
         elif n == "paper":
             out.append((0.05, paper()))
         elif n == "pin":

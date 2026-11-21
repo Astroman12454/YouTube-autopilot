@@ -315,6 +315,13 @@ def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list
     for idx, sc in enumerate(sb.get("scenes", [])):
         sid = sc["scene_id"]
         dur = float(durations.get(sid) or sc.get("duration_s") or 4)
+        # Si la dirección pide explícitamente letras apareciendo como máquina de escribir,
+        # el mismo indicador activa el revelado visual Y las pulsaciones sincronizadas.
+        if sc.get("shot_type") == "document" and (sc.get("board") or {}).get("lines"):
+            instruction = " ".join((str(sc.get("visual_prompt") or ""),
+                                    str(sc.get("character_action") or ""))).lower()
+            if re.search(r"\b(?:typewriter typing|words? typ(?:e|es|ing) onto|letters? appear one by one|type-on effect|typed in letter by letter)\b", instruction):
+                sc["board"].setdefault("type_reveal", True)
         if isinstance(sc.get("animation"), dict) and sc["animation"].get("version"):   # el storyboard manda
             sc["animation"] = sanitize(sc["animation"], dur)
             continue

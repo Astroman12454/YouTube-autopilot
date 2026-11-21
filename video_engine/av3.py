@@ -33,7 +33,7 @@ RIG_ACTIONS = ["figures_cross", "raft_launch", "grate_stuck", "painting_lift", "
 NEGATION = re.compile(r"\b(not ready|wasn'?t ready|was not|stayed behind|left behind|failed|couldn'?t|could not|unable|never opened)\b")
 MOVE_VERBS = re.compile(r"\b(climb|climbed|crossed|crept|crawled|ran|fled|escaped|walked|sneaked|snuck|moved)\b")
 NUM = {"two": 2, "three": 3, "four": 4, "both": 2}
-MAX_SFX = 24
+MAX_SFX = 48  # Hasta ~16 trazos de pluma + impactos y ambiente, sin cortar el plano
 
 
 def enabled(cfg: dict) -> bool:

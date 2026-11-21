@@ -183,6 +183,31 @@ def footstep_gravel(seed=31):
     return _norm(thump * 0.8 + _lp(grit, 2) * 0.9)
 
 
+def footstep_wood(seed=51):
+    """Pisada interior: suela y breve resonancia de tablón, sin gravilla."""
+    t = _t(.23)
+    n = _rng(seed).uniform(-1, 1, len(t))
+    thump = np.sin(2 * np.pi * 105 * t) * np.exp(-t * 30)
+    knock = np.sin(2 * np.pi * 280 * t) * np.exp(-t * 42) * .3
+    return _norm((thump * .85 + knock + _lp(n, 20) * .18) * np.minimum(1, t / .002))
+
+
+def footstep_stone(seed=52):
+    """Suela sobre baldosa: ataque duro, cola muy corta y seca."""
+    t = _t(.15)
+    n = _rng(seed).uniform(-1, 1, len(t))
+    x = np.sin(2 * np.pi * 190 * t) * .55 + _hp(n, 4) * .24
+    return _norm(x * _env(len(t), .001, .025))
+
+
+def footstep_soft(seed=53):
+    """Alfombra: contacto amortiguado, sin resonancia metálica."""
+    t = _t(.16)
+    n = _rng(seed).uniform(-1, 1, len(t))
+    x = np.sin(2 * np.pi * 70 * t) * .4 + _lp(n, 65) * .2
+    return _norm(x * _env(len(t), .004, .035))
+
+
 def paddle_splash(seed=32):
     """Palada: entrada de la pala (chapoteo) y arrastre del agua."""
     t = _t(0.7)
@@ -232,12 +257,55 @@ def foghorn(seed=36):
     return _norm(_lp(tone + echo, 6))
 
 
+# --------------------------------------------------------- sincronía de gestos
+def pen_scratch(seed=41):
+    """Un único trazo audible de pluma, no una ráfaga de escritura a destiempo."""
+    t = _t(.115)
+    noise = _rng(seed).uniform(-1, 1, len(t))
+    x = _hp(noise, 8) * _env(len(t), .004, .042)
+    return _norm(x * .8)
+
+
+def tool_tap(seed=42):
+    """Impacto corto de cincel/herramienta sincronizado con el contacto del gesto."""
+    t = _t(.16)
+    noise = _rng(seed).uniform(-1, 1, len(t))
+    x = .6 * np.sin(2 * np.pi * 380 * t) + .4 * _hp(noise, 3)
+    return _norm(x * _env(len(t), .002, .036))
+
+
+def cloth_rustle(seed=43):
+    t = _t(.22)
+    noise = _rng(seed).uniform(-1, 1, len(t))
+    return _norm(_lp(noise, 14) * _env(len(t), .018, .072))
+
+
+def soft_thud(seed=44):
+    t = _t(.25)
+    x = np.sin(2 * np.pi * 92 * t) + .15 * _rng(seed).uniform(-1, 1, len(t))
+    return _norm(x * _env(len(t), .002, .065))
+
+
+def lid_creak(seed=45):
+    t = _t(.5)
+    phase = 2 * np.pi * np.cumsum(150 + 45 * np.sin(2 * np.pi * 2.5 * t)) / SR
+    return _norm(np.sin(phase) * np.minimum(1, t / .08) * np.exp(-t * 4))
+
+
+def lid_latch(seed=46):
+    t = _t(.18)
+    x = np.sin(2 * np.pi * 310 * t) + .25 * _rng(seed).uniform(-1, 1, len(t))
+    return _norm(x * _env(len(t), .001, .025))
+
+
 EVENTS = {"metal_scrape": metal_scrape, "door_creak": door_creak, "water_lap": water_lap, "car_pass": car_pass,
           "tension_swell": tension_swell, "switch_click": switch_click, "low_hum": low_hum, "reveal_hit": reveal_hit,
           "clock_tick": clock_tick, "metal_clatter": metal_clatter, "paper_slide": paper_slide, "paper_unfold": paper_unfold,
           "photo_flick": photo_flick, "paper_whoosh": paper_whoosh, "pin": pin, "string_pull": string_pull, "stamp": stamp,
-          "footstep_gravel": footstep_gravel, "paddle_splash": paddle_splash, "water_push": water_push,
-          "grate_rattle": grate_rattle, "searchlight_on": searchlight_on, "foghorn": foghorn}
+          "footstep_gravel": footstep_gravel, "footstep_wood": footstep_wood, "footstep_stone": footstep_stone, "footstep_soft": footstep_soft, "paddle_splash": paddle_splash, "water_push": water_push,
+          "grate_rattle": grate_rattle, "searchlight_on": searchlight_on, "foghorn": foghorn,
+          "pen_scratch": pen_scratch, "tool_tap": tool_tap, "cloth_rustle": cloth_rustle,
+          "soft_thud": soft_thud, "lid_creak": lid_creak, "lid_latch": lid_latch}
 
 
 # ------------------------------------------------------------- fondos ambientales

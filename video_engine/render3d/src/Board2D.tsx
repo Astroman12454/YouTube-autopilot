@@ -17,6 +17,7 @@ export type Board2DProps = {
   route?: number[];                                     // map: orden de los puntos a unir
   events?: { date: string; text: string }[];            // timeline
   lines?: string[];          // document: líneas mecanografiadas
+  type_reveal?: boolean;     // opt-in: revelado tecla a tecla, con SFX por carácter visible
   stamp?: string | null;     // document: sello
   date?: { month: string; day: string; year: string } | null;  // calendar
   title?: string | null;
@@ -196,11 +197,19 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
 
   if (props.shot_type === "document") {
     const lines = props.lines ?? [];
-    // texto completo desde el primer fotograma (la revisión por muestras leía "Agent Herman E. H" como texto cortado)
-    const chars = lines.join("").length;
+    // Evidencia documental estática: texto completo; solo teclear si el plano lo solicita.
+    // Una tecla audible equivale a la aparición de un carácter visible en ese frame.
+    const fullText = lines.join("\n");
+    const chars = fullText.length;
+    const typingStartFrame = Math.round(fps * 0.2);
+    const typingWindow = Math.floor(durationInFrames * 0.72) - typingStartFrame;
+    const canType = Boolean(props.type_reveal && chars > 0 && chars <= typingWindow);
+    const framesPerChar = Math.max(1, Math.floor(typingWindow / Math.max(1, chars)));
     // monoespaciada: 0,6 em por carácter; la línea más larga debe caber entera en 660 px (sin saltos raros)
     const lineSize = Math.max(32, Math.min(48, ...lines.map((ln) => Math.floor(660 / (Math.max(ln.length, 1) * 0.61)))));
-    let left = chars;
+    let left = canType
+      ? Math.min(chars, Math.max(0, Math.floor((frame - typingStartFrame) / framesPerChar) + 1))
+      : chars;
     const stampIn = spring({ frame: frame - Math.floor(Math.min(durationInFrames * 0.45, 48)), fps, config: { damping: 9 } });
     return (
       <AbsoluteFill style={{ background: "#2a211b", justifyContent: "center", alignItems: "center" }}>
@@ -210,7 +219,7 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
           {props.title ? <div style={{ fontFamily: "'DejaVu Sans Mono', monospace", fontSize: fitFont(props.title, 660, 44, 30), fontWeight: 700,
             color: "#2b2b2b", letterSpacing: 4, marginBottom: 50, textAlign: "center" }}>{props.title}</div> : null}
           {lines.map((ln, i) => {
-            const shown = ln.slice(0, Math.max(0, left)); left -= ln.length;
+            const shown = ln.slice(0, Math.max(0, left)); left -= ln.length + 1;
             return <div key={i} style={{ fontFamily: "'DejaVu Sans Mono', monospace", fontSize: lineSize, color: "#262626",
               lineHeight: 1.5, minHeight: lineSize * 1.5 }}>{shown}</div>;
           })}
