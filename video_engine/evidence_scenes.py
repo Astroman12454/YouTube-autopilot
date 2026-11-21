@@ -129,17 +129,13 @@ def _recent_variants(history: list[dict], episode_id: str, family: str) -> list[
     return values
 
 
-def direct_evidence(sb: dict, history_path: str | Path | None = None) -> dict:
-    """Annotates existing documentary board data only, preserving editorial claims."""
+def _plan_evidence(sb: dict, history: list[dict]) -> dict:
+    """Select and annotate evidence layouts while holding any history lock."""
     identity = (sb.get("case") or {}).get("case_id") or (sb.get("case") or {}).get("title") or "orynax"
-    used_layouts: list[tuple[str, int]] = []
-    recent: list[dict] = []
     episode_id = str(sb.get("episode_id") or "")
-    if history_path:
-        # The transaction is held by the caller only for the update step below.
-        # For concurrency, the final variant selection is repeated under lock.
-        with _history_transaction(Path(history_path)) as snapshots:
-            recent = list(snapshots)
+    prior = next((entry for entry in history if entry.get("episode_id") == episode_id), None)
+    remembered = (prior or {}).get("layouts") or []
+    used_layouts: list[tuple[str, int]] = []
     count = 0
     for idx, scene in enumerate(sb.get("scenes") or []):
         if scene.get("shot_type") not in ("evidence_board", "document", "timeline", "map"):
@@ -148,31 +144,44 @@ def direct_evidence(sb: dict, history_path: str | Path | None = None) -> dict:
         if not isinstance(board, dict):
             continue
         family = _family(scene)
+        seed = _seed(identity, episode_id, scene.get("scene_id"), idx, family)
+        previous = _recent_variants(history, episode_id, family)
         options = [0, 1, 2]
-        # Episode ID gives variation to separate videos covering the same case.
-        # No mutable global state or external database is required.
-        seed = _seed(identity, sb.get("episode_id", ""), scene.get("scene_id"), idx, family)
-        previous = _recent_variants(recent, episode_id, family)
-        options.sort(key=lambda x: ((x == (used_layouts[-1][1] if used_layouts and used_layouts[-1][0] == family else -1)),
-                                    (x == (used_layouts[-2][1] if len(used_layouts) > 1 and used_layouts[-2][0] == family else -1)),
-                                    (x == previous[0] if previous else False),
-                                    (x == previous[1] if len(previous) > 1 else False),
-                                    (x - seed % 3) % 3))
+        options.sort(key=lambda x: (
+            x == (used_layouts[-1][1] if used_layouts and used_layouts[-1][0] == family else -1),
+            x == (used_layouts[-2][1] if len(used_layouts) > 1 and used_layouts[-2][0] == family else -1),
+            x == previous[0] if previous else False,
+            x == previous[1] if len(previous) > 1 else False,
+            (x - seed % 3) % 3))
         variant = options[0]
+        # Rerendering an episode must preserve its previously approved layout.
+        if count < len(remembered) and remembered[count].get("family") == family:
+            stored = remembered[count].get("variant")
+            if stored in (0, 1, 2):
+                variant = stored
         board["evidence_family"] = family
         board["layout_variant"] = variant
         board["layout_seed"] = seed % 100000
         board["hero_index"] = 0
         if family == "evidence_board":
             board["layout_positions"] = _positions(len(board.get("items") or []), variant)
-        # Do not fabricate extra documents, notes or photographs to fill empty slots.
         used_layouts.append((family, variant))
         count += 1
-    if history_path and episode_id and count:
-        with _history_transaction(Path(history_path)) as snapshots:
-            # Same episode is stable under rerenders: do not duplicate history.
-            snapshots[:] = [x for x in snapshots if x.get("episode_id") != episode_id]
-            snapshots.append({"episode_id": episode_id,
-                              "layouts": [{"family": family, "variant": variant}
-                                          for family, variant in used_layouts]})
+    if episode_id and count:
+        history[:] = [entry for entry in history if entry.get("episode_id") != episode_id]
+        history.append({"episode_id": episode_id,
+                        "layouts": [{"family": family, "variant": variant}
+                                    for family, variant in used_layouts]})
     return {"evidence_scenes": count, "layouts": used_layouts}
+
+
+def direct_evidence(sb: dict, history_path: str | Path | None = None) -> dict:
+    """Plan safely with optional persistent layout history.
+
+    If history_path is not supplied, no disk writes occur. If supplied, the
+    file's directory must survive runs (GH Actions checkout is ephemeral).
+    """
+    if history_path is None:
+        return _plan_evidence(sb, [])
+    with _history_transaction(Path(history_path)) as history:
+        return _plan_evidence(sb, history)
