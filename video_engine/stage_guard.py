@@ -177,6 +177,7 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
     notes: list[str] = []
     floor = floor_of(setting, set_anchors)
     solids = _solids(spec)
+    csol = composer_solids(spec)
     acts = [dict(a) for a in anim["actions"]]
     if setting == "insert" and any(a.get("type") in PEOPLE for a in acts):
         # plano de detalle de objetos a gran escala: una persona entera delante tiene una escala imposible
@@ -204,12 +205,21 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
         # 2) zona transitable y 3) objetos sólidos
         _clamp_x(a, notes, sid)
         _stop_before_solids(a, solids, notes, sid)
+        # Composer furnishings have true width and depth. Moving actors may
+        # pass IN FRONT of a piece, but must stop before objects at their depth
+        # or closer to the camera. Nonmoving actors are handled by 2b below.
+        if a["type"] in MOVING:
+            actor_floor = float(a.get("y", floor))
+            blocking_composer = [
+                (x0, x1, typ) for x0, x1, furniture_floor, typ in csol
+                if actor_floor < furniture_floor + 0.012
+            ]
+            _stop_before_solids(a, blocking_composer, notes, sid)
     # 2b) decorado compuesto: una persona encima de un mueble de su misma profundidad o de una más cercana se
     #     «mete» dentro del mueble (los muebles back/mid se dibujan antes que las personas) → se adelanta hasta quedar
     #     con los pies delante de la base del mueble, con la escala de esa profundidad
-    csol = composer_solids(spec)
     for a in people:
-        if not csol or a["type"] in OBJECT_BOUND:
+        if not csol or a["type"] in OBJECT_BOUND or a["type"] in MOVING:
             continue
         lo, hi = _span(a)
         need = max((g_ + 0.012 for x0, x1, g_, _t in csol if x0 < hi and lo < x1 and g_ + 0.012 > float(a.get("y", floor))), default=None)
