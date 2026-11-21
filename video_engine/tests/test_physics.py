@@ -240,3 +240,13 @@ def test_large_painting_grips_do_not_require_an_impossibly_long_arm():
     assert near_dist < arm_reach and far_dist < arm_reach
     old_far_dist = abs((painting_half - 6) - actor_x) / scale
     assert old_far_dist > arm_reach  # confirma la regresión original
+
+
+def test_period_room_desk_does_not_cover_trunk_interaction():
+    """El mueble delantero debe estar completamente a un lado de la caja animada."""
+    from video_engine import actor_director as ad
+    anchors = ad.SET_ANCHORS["period_room"]
+    desk_x = anchors["desk"][0] * 1080 - 30
+    desk_right = desk_x + 180  # RoomFront: tablero [-150, +180]
+    trunk_left = anchors["trunk"][0] * 1080 - 160  # ActorActions: CONTAINER.trunk.w / 2
+    assert desk_right + 25 < trunk_left
