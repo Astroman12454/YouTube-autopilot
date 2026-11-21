@@ -53,12 +53,13 @@ def events_for_action(a: dict, scene_duration: float) -> list[dict]:
     out: list[dict] = []
     if typ in ("actor_walk", "actor_run"):
         run = typ == "actor_run"
+        foot_sound = a.get("footstep_sound", "footstep_gravel")
         period = max(0.1, float(a.get("period", .62 if run else 1.05)))
         # Actor.tsx / ActorMore.tsx: dos pasos por ciclo.
         end = _movement_end(a, dur, run)
         n = 0
         while at + n * period / 2 < end - 0.04 and len(out) < MAX_EVENT_COUNT:
-            _add(out, "footstep_gravel", at + n * period / 2, -14 if run else -17 - (n % 2), dur,
+            _add(out, foot_sound, at + n * period / 2, -14 if run else -17 - (n % 2), dur,
                  .44 if n % 2 else .56)
             n += 1
     elif typ == "actor_write":
@@ -93,5 +94,5 @@ def events_for_action(a: dict, scene_duration: float) -> list[dict]:
         # actorDoor: hoja se mueve entre at+.5 y at+1.5, paso at+1.5.
         _add(out, "door_creak", at + .5, -11, dur)
         for i in range(2):
-            _add(out, "footstep_gravel", at + 1.5 + i * .55, -19, dur)
+            _add(out, a.get("footstep_sound", "footstep_gravel"), at + 1.5 + i * .55, -19, dur)
     return sorted(out, key=lambda e: e["at"])
