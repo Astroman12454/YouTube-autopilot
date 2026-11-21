@@ -197,10 +197,23 @@ def _cam(dur: float, z0: float, z1: float, fx: float, fy: float, t_push: float) 
             {"t": round(dur, 2), "zoom": z1, "x": round(ox, 1), "y": round(oy, 1), "ease": "inOut"}]
 
 
-def _steps(at: float, period: float, dur: float, gain: float, end: float | None = None) -> list[dict]:
+def _floor_sound(setting: str) -> str:
+    """El material de la pisada depende del suelo, no de un SFX global de gravilla."""
+    place = (setting or "").lower()
+    if any(k in place for k in ("street", "road", "alley", "rain", "exterior", "outdoor", "forest")):
+        return "footstep_gravel"
+    if any(k in place for k in ("gallery", "museum", "bank", "court", "corridor", "prison", "cell", "hall")):
+        return "footstep_stone"
+    if any(k in place for k in ("office", "archive", "interrogation", "carpet", "library")):
+        return "footstep_soft"
+    return "footstep_wood"
+
+
+def _steps(at: float, period: float, dur: float, gain: float, end: float | None = None,
+           sound: str = "footstep_gravel") -> list[dict]:
     out, k, stop = [], 0, (end if end is not None else dur) - 0.05
     while at + k * period / 2 < stop:
-        out.append({"sound": "footstep_gravel", "at": round(at + k * period / 2, 3), "gain_db": gain - (2 if k % 2 else 0),
+        out.append({"sound": sound, "at": round(at + k * period / 2, 3), "gain_db": gain - (2 if k % 2 else 0),
                     "pan": 0.45 if k % 2 else 0.55, "av3": True})
         k += 1
     return out
@@ -388,6 +401,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     if verb == "forced":
         a = {"at": 0.2, "x": mx, "y": floor, "scale": ms, "era": year, **base, **forced}
         a["why"] = "storyboard:" + forced["type"]
+        a["footstep_sound"] = _floor_sound(setting)
         actions.append(a)
         if st.get("actor_camera"):
             camera = st["actor_camera"]
@@ -421,6 +435,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
                 a.update(ox=min(0.7, mx + 0.25))
         actions.append(a)
         camera = _cam(dur, 1.08, 1.3, (a["x"] + a.get("ox", a["x"] + 0.1)) / 2, floor - 0.22, dur * 0.4)
+        a["footstep_sound"] = _floor_sound(setting)
         sfx += _verb_sfx(typ, a, dur)
     elif verb == "take":
         at = min(_cue(words, V["take"], lead, dur, 0.4), 0.6)
@@ -447,9 +462,9 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             a["face"] = 1 if a["ox"] >= mx else -1
             camera = _cam(dur, 1.08, 1.32, a["ox"] - 0.08 * a["face"], a["oy"] + 0.08, at + d * 0.32)
             sfx += synced_audio.events_for_action(a, dur)
-            sfx += _steps(at, 0.8, dur, -16, end=at + d * 0.2)
+            sfx += _steps(at, 0.8, dur, -16, end=at + d * 0.2, sound=_floor_sound(setting))
         else:
-            sfx += _steps(0.1, 1.1, dur, -15)
+            sfx += _steps(0.1, 1.1, dur, -15, sound=_floor_sound(setting))
         actions.append(a)
     elif verb == "stash":
         cont = _kind(seg, CONTAINERS)
@@ -540,6 +555,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
                          at=round(min(max(0.1, _cue(words, V["run"], lead, dur, 0.4)), max(0.1, dur - 1.6)), 2))
             if premium:
                 camera = _cam(dur, 1.12, 1.24, 0.45, 0.66, dur * 0.5)
+        a["footstep_sound"] = _floor_sound(setting)
         sfx += synced_audio.events_for_action(a, dur)
         actions.append(a)
 
