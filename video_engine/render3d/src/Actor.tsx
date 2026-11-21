@@ -206,6 +206,8 @@ export const Actor: React.FC<ActorProps> = ({ pose, look, expr = "neutral", gaze
         <Part d={capsule(g.knee, [g.foot[0], g.foot[1] - 12], 20, 13)} fill={col} />
         <Part d={`M ${g.foot[0] - 20} ${g.foot[1] - 4} Q ${g.foot[0] - 20} ${g.foot[1] - 26} ${g.foot[0]} ${g.foot[1] - 26} Q ${g.foot[0] + 14} ${g.foot[1] - 24} ${g.foot[0] + 22} ${g.foot[1] - 14} L ${g.foot[0] + 46} ${g.foot[1] - 8} Q ${g.foot[0] + 54} ${g.foot[1] + 2} ${g.foot[0] + 42} ${g.foot[1] + 4} L ${g.foot[0] - 18} ${g.foot[1] + 4} Z`} fill={look.shoes} ink={6} />
         {far ? <Shade d={[...capsule(g.hip, g.knee, 25, 20), ...capsule(g.knee, g.foot, 20, 15)]} fill="#000" opacity={0.28} /> : null}
+        {!far ? <Shade d={[...capsule([g.hip[0] + 13, g.hip[1] + 6], [g.knee[0] + 10, g.knee[1]], 6, 5), ...capsule([g.knee[0] + 9, g.knee[1] + 4], [g.foot[0] + 7, g.foot[1] - 20], 5, 4)]} fill="#fff" opacity={0.13} /> : null}
+        {!far ? <Shade d={capsule([g.hip[0] - 14, g.hip[1] + 8], [g.knee[0] - 12, g.knee[1]], 9, 7)} fill="#000" opacity={0.16} /> : null}
       </g>
     );
   };
@@ -218,6 +220,7 @@ export const Actor: React.FC<ActorProps> = ({ pose, look, expr = "neutral", gaze
         <Part d={capsule(a.s, a.el, 21, 17)} fill={look.top} />
         <Part d={capsule(a.el, a.hd, 17, 14)} fill={look.top} />
         <Shade d={capsule(a.el, a.hd, 6, 5)} fill={look.topShade} opacity={0.6} />
+        {!far ? <Shade d={capsule([a.s[0] + 8, a.s[1] + 4], [a.el[0] + 6, a.el[1]], 5, 4)} fill="#fff" opacity={0.08} /> : null}
         <Part d={`M ${hx - 13} ${hy - 9} Q ${hx + 4} ${hy - 18} ${hx + 16} ${hy - 4} Q ${hx + 18} ${hy + 10} ${hx + 2} ${hy + 14} Q ${hx - 14} ${hy + 12} ${hx - 13} ${hy - 9} Z`}
           fill={look.gloves ?? look.skin} ink={5} />
         {(() => {   // pulgar orientado según el antebrazo (antes apuntaba siempre arriba y parecía un «OK»)
@@ -248,6 +251,9 @@ export const Actor: React.FC<ActorProps> = ({ pose, look, expr = "neutral", gaze
       <g clipPath={`url(#${clipId})`}>
         {look.stripes ? Array.from({ length: 12 }).map((_, i) => <rect key={i} x={P[0] - 90} y={top - 10 + i * 30} width={180} height={14} fill={look.stripes!} />) : null}
         <path d={`M ${P[0] - 44} ${P[1] + hem} L ${P[0] - 48} ${top + 34} Q ${P[0] - 40} ${top} ${P[0] - 18} ${top - 6} L ${P[0] - 20} ${P[1] + hem + 4} Z`} fill={look.topShade} opacity={0.75} />
+        {/* cel shading: luz principal arriba-delante (borde de luz), sombra dura bajo el pecho y en el faldón */}
+        <path d={`M ${P[0] + 52} ${top + 30} Q ${P[0] + 46} ${top} ${P[0] + 20} ${top - 10} L ${P[0] + 34} ${top - 4} Q ${P[0] + 44} ${top + 40} ${P[0] + 40} ${P[1] + hem} L ${P[0] + 48} ${P[1] + hem} Z`} fill="#fff" opacity={0.16} />
+        <path d={`M ${P[0] - 60} ${P[1] - 26} Q ${P[0]} ${P[1] - 8} ${P[0] + 60} ${P[1] - 30} L ${P[0] + 60} ${P[1] + hem + 12} L ${P[0] - 60} ${P[1] + hem + 12} Z`} fill="#000" opacity={0.14} />
       </g>
       {look.shirt ? <path d={`M ${P[0] - 12} ${top - 10} L ${P[0] + 10} ${top + 50} L ${P[0] + 30} ${top - 10} Z`} fill={look.shirt} stroke={INK} strokeWidth={3} /> : null}
       {look.tie ? <path d={`M ${P[0] + 6} ${top - 4} L ${P[0] + 16} ${top - 4} L ${P[0] + 19} ${top + 70} L ${P[0] + 11} ${top + 82} L ${P[0] + 3} ${top + 70} Z`} fill={look.tie} stroke={INK} strokeWidth={2.5} /> : null}

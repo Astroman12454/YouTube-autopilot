@@ -109,7 +109,8 @@ def look_for(sb: dict, cast: dict) -> dict:
     elif fem:
         look["hairStyle"] = "bun" if year < 1920 else "bob" if year < 1935 else "long"
     else:
-        look["hairStyle"] = "long" if 1968 <= year <= 1979 and k % 3 == 0 else "short"
+        # pelo largo de época solo en figuras anónimas: a una persona real no se le asigna un aspecto al azar
+        look["hairStyle"] = "long" if 1968 <= year <= 1979 and k % 3 == 0 and not cast.get("person_id") else "short"
     if tr.get("facial_hair") in ("mustache",):
         look["mustache"] = True
     if tr.get("facial_hair") in ("beard", "full_beard"):

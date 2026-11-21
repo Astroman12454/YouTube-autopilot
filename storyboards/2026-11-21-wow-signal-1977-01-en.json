@@ -179,7 +179,10 @@
    "person_id": "p_ehman",
    "name": "Jerry Ehman",
    "representation": "generic_figure",
-   "visual_description": "Generic 1970s astronomer (shirt and tie, glasses). Not a likeness of the real person."
+   "visual_description": "Generic 1970s astronomer (shirt and tie, glasses). Not a likeness of the real person.",
+   "traits": {
+    "presentation": "masculine"
+   }
   },
   {
    "cast_id": "operator",
