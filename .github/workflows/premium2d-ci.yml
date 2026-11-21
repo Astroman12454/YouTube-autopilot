@@ -76,6 +76,10 @@ jobs:
         timeout-minutes: 18
         run: |
           python -m video_engine.experiments.physics_audit /tmp/orynax-physics-frames take_wall stash_trunk
+      - name: Render 3 evidence scene families for inspection
+        timeout-minutes: 12
+        run: |
+          python -m video_engine.experiments.evidence_audit /tmp/orynax-evidence-frames
       - name: Save visual evidence for inspection
         if: always()
         uses: actions/upload-artifact@v4
@@ -84,5 +88,7 @@ jobs:
           path: |
             /tmp/orynax-physics-frames/*.png
             /tmp/orynax-physics-frames/plans.json
+            /tmp/orynax-evidence-frames/*.png
+            /tmp/orynax-evidence-frames/*.json
           retention-days: 14
           if-no-files-found: warn
