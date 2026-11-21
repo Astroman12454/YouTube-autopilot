@@ -1,48 +1,8 @@
 name: Premium 2D Integration Checks
+# ORYNAX production-first policy: expensive image, motion and audio QA
+# runs only when an integrated release candidate is ready, not on every push.
+# Prefer validating an actual new episode through Video Engine.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'video_engine/render3d/**'
-      - 'video_engine/animation_director.py'
-      - 'video_engine/tests/test_narrative_camera.py'
-      - 'video_engine/evidence_scenes.py'
-      - 'video_engine/evidence_motion.py'
-      - 'video_engine/tests/test_evidence_motion.py'
-      - 'video_engine/generator.py'
-      - 'video_engine/tests/test_evidence_scenes.py'
-      - 'video_engine/actor_director.py'
-      - 'video_engine/synced_audio.py'
-      - 'video_engine/sound_design.py'
-      - 'video_engine/sfx.py'
-      - 'video_engine/tests/test_cinematic_acoustics.py'
-      - 'video_engine/tests/test_synced_audio.py'
-      - 'video_engine/stage_guard.py'
-      - 'video_engine/tests/test_physics.py'
-      - 'video_engine/tests/test_actor2d.py'
-      - 'video_engine/av3.py'
-      - 'video_engine/tests/test_premium2d_integration.py'
-      - '.github/workflows/premium2d-ci.yml'
-  pull_request:
-    paths:
-      - 'video_engine/render3d/**'
-      - 'video_engine/animation_director.py'
-      - 'video_engine/tests/test_narrative_camera.py'
-      - 'video_engine/evidence_scenes.py'
-      - 'video_engine/evidence_motion.py'
-      - 'video_engine/tests/test_evidence_motion.py'
-      - 'video_engine/generator.py'
-      - 'video_engine/tests/test_evidence_scenes.py'
-      - 'video_engine/actor_director.py'
-      - 'video_engine/synced_audio.py'
-      - 'video_engine/sound_design.py'
-      - 'video_engine/sfx.py'
-      - 'video_engine/tests/test_cinematic_acoustics.py'
-      - 'video_engine/tests/test_synced_audio.py'
-      - 'video_engine/stage_guard.py'
-      - 'video_engine/tests/test_physics.py'
-      - 'video_engine/tests/test_actor2d.py'
-      - '.github/workflows/premium2d-ci.yml'
   workflow_dispatch:
 
 permissions:
