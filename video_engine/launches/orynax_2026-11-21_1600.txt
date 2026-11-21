@@ -11,3 +11,5 @@ Corrected storyboard retry request: Melissa episode hook + render_style fixed in
 This retry is queued after the initial run (workflow concurrency; never two simultaneous renders).
 
 FINAL ONE-SHOT: render the corrected 2026-11-19 Melissa storyboard on current main, superseding stale earlier push attempts.
+
+RECOVERY ONE-SHOT: updated workflow 0ba4da4 protects old renders on failure; corrected storyboard. Supersede earlier running push jobs.
