@@ -120,14 +120,31 @@ function actorDoor(a: AX, t: number) {
   const dx = (a.ox ?? 0.62) * W, dw = a.dw ? a.dw * W : 230 * s, dh = a.dh ? a.dh * H : 500 * s;
   const left = dx - dw / 2, top = y - dh;
   const face = 1 as const;
-  const reach = seg(t, a.at, a.at + 0.6), open = io(seg(t, a.at + 0.5, a.at + 1.5));
-  const step = io(seg(t, a.at + 1.5, a.at + 2.6));
+  const reach = io(seg(t, a.at, a.at + 0.55));
+  const open = io(seg(t, a.at + 0.55, a.at + 1.55));
+  const step = io(seg(t, a.at + 1.55, a.at + 2.65));
   const ax = lerp(left - 120 * s, dx - 20 * s, step);
-  const handle: [number, number] = [left + 32 * s, y - 250 * s];
-  const L = (p: [number, number]): [number, number] => [(p[0] - ax) / s, (p[1] - y) / s];
-  const pose = standPose(t, [{ ang: [6, 12] }, reach > 0 && step < 0.3 ? { ik: L([lerp(ax + 40 * s, handle[0], out(reach)), lerp(y - 300 * s, handle[1], out(reach))]) } : { ang: [-4, 14] }]);
-  if (step > 0 && step < 1) { pose.legs = [[-10 + 18 * Math.sin(step * TAU * 1.5), -12], [12 - 18 * Math.sin(step * TAU * 1.5), -16]]; }
   const panelW = dw * Math.cos((open * 78 * Math.PI) / 180);
+  // The handle is painted ON the door leaf, not floating at the closed-door
+  // coordinate. The gripping hand follows its movement until the actor releases.
+  const handle: [number, number] = [left + dw - panelW + 30 * s, y - 250 * s];
+  const L = (p: [number, number]): [number, number] => [(p[0] - ax) / s, (p[1] - y) / s];
+  const release = io(seg(t, a.at + 0.87, a.at + 1.22));
+  const gripWeight = reach * (1 - release);
+  const resting: [number, number] = [ax + 30 * s, y - 290 * s];
+  const touching: [number, number] = [
+    lerp(resting[0], handle[0], gripWeight),
+    lerp(resting[1], handle[1], gripWeight),
+  ];
+  const pose = standPose(t, [{ ang: [6, 12] }, { ik: L(touching), bend: 1 }]);
+  // Fade the walking cycle on/off to prevent a sudden change of knee angle.
+  const stepWeight = io(seg(step, 0, .22)) * (1 - io(seg(step, .78, 1)));
+  const stride = Math.sin(step * TAU * 1.5);
+  const rest = pose.legs;
+  pose.legs = [
+    [lerp(rest[0][0], -10 + 18 * stride, stepWeight), lerp(rest[0][1], -12, stepWeight)],
+    [lerp(rest[1][0], 12 - 18 * stride, stepWeight), lerp(rest[1][1], -16, stepWeight)],
+  ];
   const light = a.kind === "dark" ? "#20262e" : "#f1d9a0";
   return (
     <g>
@@ -138,7 +155,8 @@ function actorDoor(a: AX, t: number) {
       {/* la hoja gira sobre la bisagra derecha y se abre hacia dentro: se estrecha y oscurece */}
       <polygon points={`${left + dw - panelW},${top + 10 * s * open} ${left + dw},${top} ${left + dw},${y} ${left + dw - panelW},${y - 10 * s * open}`}
         fill={open > 0.5 ? "#5a3e26" : "#7a5232"} stroke={INK} strokeWidth={6} />
-      {open < 0.6 ? <circle cx={left + dw - panelW + 30 * s} cy={y - 250 * s} r={9 * s} fill="#c9a24f" stroke={INK} strokeWidth={3} /> : null}
+      <circle cx={handle[0]} cy={handle[1]} r={9 * s * Math.max(.35, 1 - open * .65)}
+        fill="#c9a24f" stroke={INK} strokeWidth={3} />
     </g>
   );
 }

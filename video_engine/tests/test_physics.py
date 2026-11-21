@@ -340,3 +340,21 @@ def test_retreat_gait_eases_both_ends_after_gripping_object():
     assert "lerp(restLegs[i][0], th, retreatWeight)" in take
     # Both boundary weights should be zero, avoiding a sudden leg reset.
     assert "back > 0 && back < 1 ? walkPose" not in take
+
+
+def test_door_handle_follows_open_panel_and_actor_hand_releases_smoothly():
+    src = (SRC / "ActorMore.tsx").read_text()
+    door = src.split("function actorDoor(", 1)[1].split("function actorWindow(", 1)[0]
+    assert "left + dw - panelW + 30 * s" in door
+    assert "const gripWeight = reach * (1 - release)" in door
+    assert "lerp(resting[0], handle[0], gripWeight)" in door
+    assert "cx={handle[0]} cy={handle[1]}" in door
+    assert "open < 0.6 ? <circle" not in door
+
+
+def test_door_walk_uses_blended_legs_instead_of_binary_step_switch():
+    src = (SRC / "ActorMore.tsx").read_text()
+    door = src.split("function actorDoor(", 1)[1].split("function actorWindow(", 1)[0]
+    assert "const stepWeight = io(seg(step, 0, .22)) * (1 - io(seg(step, .78, 1)))" in door
+    assert "lerp(rest[0][0], -10 + 18 * stride, stepWeight)" in door
+    assert "if (step > 0 && step < 1)" not in door
