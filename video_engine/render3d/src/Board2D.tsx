@@ -202,10 +202,12 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
     const fullText = lines.join("\n");
     const chars = fullText.length;
     const typingStartFrame = Math.round(fps * 0.2);
-    const framesPerChar = Math.max(1, Math.floor((durationInFrames * 0.72 - typingStartFrame) / Math.max(1, chars)));
+    const typingWindow = Math.floor(durationInFrames * 0.72) - typingStartFrame;
+    const canType = Boolean(props.type_reveal && chars > 0 && chars <= typingWindow);
+    const framesPerChar = Math.max(1, Math.floor(typingWindow / Math.max(1, chars)));
     // monoespaciada: 0,6 em por carácter; la línea más larga debe caber entera en 660 px (sin saltos raros)
     const lineSize = Math.max(32, Math.min(48, ...lines.map((ln) => Math.floor(660 / (Math.max(ln.length, 1) * 0.61)))));
-    let left = props.type_reveal
+    let left = canType
       ? Math.min(chars, Math.max(0, Math.floor((frame - typingStartFrame) / framesPerChar) + 1))
       : chars;
     const stampIn = spring({ frame: frame - Math.floor(Math.min(durationInFrames * 0.45, 48)), fps, config: { damping: 9 } });
