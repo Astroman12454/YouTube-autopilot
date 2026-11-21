@@ -199,12 +199,12 @@ function tvGlow(f: AmbFx, t: number, id: string) {
 /* ---------------------------------------------------------------- polvo en suspensión (más visible dentro del haz de luz) */
 function dust(f: AmbFx, t: number, id: string) {
   const r = R(f), k = f.intensity ?? 0.5, sp = f.speed ?? 1, front = f.depth === "front";
-  return <g clipPath={`url(#${id})`}>{Array.from({ length: front ? 14 : 60 }).map((_, i) => {
+  return <g clipPath={`url(#${id})`}>{Array.from({ length: front ? 14 : Math.round(40 + 90 * Math.min(1, (r.w * r.h) / (W * H * 0.3))) }).map((_, i) => {
     const s = f.seed ?? 3;
     const x = r.x + mod(rnd(i, s) * r.w + Math.sin(t * 0.3 * sp + i) * 40 + t * 6 * sp, r.w);
     const y = r.y + mod(rnd(i + 11, s) * r.h - t * 9 * sp * (0.5 + rnd(i, 2)), r.h);
     const tw = 0.5 + 0.5 * Math.sin(t * (1 + rnd(i, 4) * 2) + i);
-    return <circle key={i} cx={x} cy={y} r={front ? 5 + 3 * rnd(i, 5) : 2.4 + 2.4 * rnd(i, 5)} fill={f.color ?? "#fff3d6"} opacity={(front ? 0.3 : 0.75) * k * tw} />;
+    return <circle key={i} cx={x} cy={y} r={front ? 5 + 3 * rnd(i, 5) : 2.6 + 3 * rnd(i, 5)} fill={f.color ?? "#fff3d6"} opacity={(front ? 0.3 : 0.85) * Math.min(1, k * 1.4) * tw} />;
   })}</g>;
 }
 
@@ -229,8 +229,43 @@ function carLights(f: AmbFx, t: number, id: string) {
   </g>;
 }
 
+
+/* ---------------------------------------------------------------- gotas en el cristal (lluvia vista desde dentro) */
+function glassRain(f: AmbFx, t: number, id: string) {
+  const r = R(f), k = f.intensity ?? 0.6, sp = f.speed ?? 1, s = f.seed ?? 4;
+  const beads = Array.from({ length: Math.round(34 * k) }).map((_, i) => (
+    <circle key={`b${i}`} cx={r.x + rnd(i, s) * r.w} cy={r.y + rnd(i + 40, s) * r.h} r={1.8 + 3 * rnd(i + 7, s)} fill="#dfe8f4" opacity={0.35 + 0.3 * rnd(i, 2)} />));
+  // regueros: cada gota baja a tirones (se para y acelera) dejando un rastro fino
+  const runs = Array.from({ length: Math.round(9 * k) + 2 }).map((_, i) => {
+    const per = 2.6 + 2 * rnd(i, s), c = mod(t * sp / per + rnd(i + 5, s), 1);
+    const prog = c < 0.5 ? c * 0.3 : 0.15 + (c - 0.5) * 1.7;            // lenta y luego rápida
+    const x = r.x + (0.08 + 0.84 * rnd(i + 21, s)) * r.w + Math.sin(c * 9 + i) * 3;
+    const y = r.y + prog * r.h;
+    return <g key={`r${i}`}><line x1={x} y1={Math.max(r.y, y - r.h * 0.25 * prog)} x2={x} y2={y} stroke="#cfdcec" strokeWidth={2} opacity={0.35} />
+      <ellipse cx={x} cy={y} rx={4} ry={5.5} fill="#e8f0fa" opacity={0.7} /></g>;
+  });
+  return <g clipPath={`url(#${id})`}>{beads}{runs}</g>;
+}
+
+/* ---------------------------------------------------------------- relámpago (tormenta): destello breve e irregular */
+function lightning(f: AmbFx, t: number, id: string) {
+  const r = R(f), k = f.intensity ?? 0.7, per = 5.5 / (f.speed ?? 1);
+  const c = mod(t + (f.seed ?? 0) * 1.3, per);
+  const a = c < 0.08 ? 1 : c > 0.16 && c < 0.24 ? 0.6 : c < 0.6 ? Math.max(0, 0.35 - (c - 0.24)) : 0;   // doble golpe y caída
+  if (a <= 0) return null;
+  const bx = r.x + r.w * (0.3 + 0.4 * rnd(Math.floor((t + 1) / per), 3));
+  let d = `M ${bx} ${r.y}`;
+  for (let j = 1; j <= 6; j++) d += ` L ${bx + (rnd(j + Math.floor(t / per) * 7, 5) - 0.5) * r.w * 0.25} ${r.y + (j / 6) * r.h * 0.7}`;
+  return <g clipPath={`url(#${id})`}>
+    <defs><linearGradient id={`${id}l`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#dce6ff" stopOpacity={0.55 * k * a} />
+      <stop offset="0.7" stopColor="#dce6ff" stopOpacity={0.15 * k * a} /><stop offset="1" stopColor="#dce6ff" stopOpacity={0} /></linearGradient></defs>
+    <rect x={r.x} y={r.y} width={r.w} height={r.h} fill={`url(#${id}l)`} style={{ mixBlendMode: "screen" }} />
+    {c < 0.1 ? <path d={d} stroke="#f4f7ff" strokeWidth={4} fill="none" opacity={k} /> : null}
+  </g>;
+}
+
 const FX: Record<string, (f: AmbFx, t: number, id: string) => React.ReactNode> = {
-  rain, snow, fog, smoke, flicker, shadow, curtain, foliage, water, tv_static: tvStatic, tv_glow: tvGlow, dust, car_lights: carLights,
+  rain, snow, fog, smoke, flicker, glass_rain: glassRain, lightning, shadow, curtain, foliage, water, tv_static: tvStatic, tv_glow: tvGlow, dust, car_lights: carLights,
 };
 export const AMBIENCE_TYPES = Object.keys(FX);
 

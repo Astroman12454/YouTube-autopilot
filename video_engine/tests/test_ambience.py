@@ -1,5 +1,7 @@
 """Ambiente animado: selección con sentido (lugar, época, narración), en su región y sin saturar."""
 import json
+
+import pytest
 import re
 from pathlib import Path
 
@@ -68,3 +70,33 @@ def test_every_storyboard_scene_is_sane():
                 if f.get("region"):
                     x, y, w, h = f["region"]
                     assert 0 <= x <= 1 and 0 <= y <= 1 and 0 < w <= 1.01 and 0 < h <= 1.01, (p.stem, sc["scene_id"], f)
+
+
+def test_storm_indoors_rain_on_glass_and_lightning_in_window():
+    fx = amb.select(_sc("lib:detective_office", "A storm raged that night"), "noir")
+    win = amb.P["lib:detective_office"]["window"]
+    assert {f["type"] for f in fx} == {"rain", "glass_rain", "lightning"}
+    assert all(f["region"] == win for f in fx)
+    calm = amb.select(_sc("lib:detective_office", "It was raining"), "noir")
+    assert "lightning" not in {f["type"] for f in calm}            # sin tormenta no hay relámpagos
+
+
+def test_selection_is_deterministic():
+    sc = _sc("lib:harbor_dock", "A boat left in the fog")
+    assert amb.select(sc, "dread") == amb.select(json.loads(json.dumps(sc)), "dread")
+
+
+def test_fluorescent_flicker_only_from_1950():
+    old = amb.select(_sc("lib:prison_corridor_tiers", "In 1934 the guards waited", lighting="dramatic"), "tense")
+    new = amb.select(_sc("lib:prison_corridor_tiers", "In 1962 the guards waited", lighting="dramatic"), "tense")
+    col = lambda fx: next((f.get("color") for f in fx if f["type"] == "flicker"), None)
+    assert col(old) == "#ffe3a6" and col(new) == "#d8ecff"
+
+
+@pytest.mark.slow
+def test_effects_stay_inside_their_region_and_move(tmp_path):
+    """Render real (Remotion): fuera de la región no cambia ningún píxel; dentro se ve y se mueve."""
+    from video_engine.experiments.ambience_check import check
+    rep = check(tmp_path)
+    bad = {k: v for k, v in rep.items() if not v.get("ok", True)}
+    assert not bad, bad

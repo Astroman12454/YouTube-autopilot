@@ -75,6 +75,7 @@ ALREADY = {"rain": "rain", "fog_drift": "fog", "smoke": "smoke", "water_shimmer"
            "flicker": "flicker", "blinds_shadow": "shadow"}
 W = {
     "rain": r"\b(rain\w*|storm\w*|downpour|drizzl\w*|thunder\w*|wet)\b",
+    "storm": r"\b(storm\w*|thunder\w*|lightning|tempest)\b",
     "snow": r"\b(snow\w*|blizzard|winter|freez\w*|icy|sleet)\b",
     "fog": r"\b(fog\w*|mist\w*|haze|hazy|dawn|swamp|marsh)\b",
     "smoke": r"\b(smok\w*|cigar\w*|fire|burn\w*|steam\w*|ash|chimney|locomotive)\b",
@@ -150,7 +151,11 @@ def select(scene: dict, mood: str | None = None) -> list[dict]:
             if any(f["type"] == weather for f in out) and len(out) < MAX_FX - 1:      # capa cercana solo si la lejana es nuestra
                 out.append(_fx(weather, None, "front", k * 0.6, 1.0, 100 if weather == "rain" else 95))
         elif win:
-            add(_fx(weather, win, "back", k + 0.2, 1.0, 100))
+            add(_fx(weather, win, "back", k, 1.0, 100))                 # fuera: lejana y tenue
+            if weather == "rain":
+                add(_fx("glass_rain", win, "back", k + 0.2, 1.0))       # en el cristal: gotas y regueros
+        if weather == "rain" and W["storm"].search(text) and (win or outdoor):
+            add(_fx("lightning", win if not outdoor else (prof.get("sky") or [0, 0, 1, 0.45]), "back", k + 0.1, 1.0))
     # 2) pantalla de TV: solo si el decorado sabe dónde está (nunca se inventa una tele)
     if tv and (W["tv"].search(text) or "tv_crt" in text) and (year is None or year >= 1940):
         add(_fx("tv_static", tv, "back", 0.8))
