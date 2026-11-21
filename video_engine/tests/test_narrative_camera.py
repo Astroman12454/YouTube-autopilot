@@ -1,5 +1,5 @@
 """Narrative camera selection: deterministic, scene-aware, non-repeating."""
-from video_engine.animation_director import select_camera_pattern, plan_scene, sanitize
+from video_engine.animation_director import select_camera_pattern, plan_scene, sanitize, _safe_camera_keys
 
 
 def _scene(prompt=""):
@@ -40,3 +40,34 @@ def test_identical_input_is_deterministic():
     sc = _scene("The city at night")
     args = (sc, "The city", None, "push", 3, "dread")
     assert select_camera_pattern(*args) == select_camera_pattern(*args)
+
+
+def test_safe_frame_limits_panning_at_every_keyframe():
+    original = [{"t": 0, "zoom": 1.05, "x": 700, "y": -900},
+                {"t": 2, "zoom": 1.3, "x": -800, "y": 1000}]
+    keys = _safe_camera_keys(original, 3.0)
+    assert original[0]["x"] == 700  # input stays unchanged
+    for key in keys:
+        z = key["zoom"]
+        assert abs(key["x"]) <= ((z - 1) * 1080 / (2 * z)) * .7 + .11
+        assert abs(key["y"]) <= ((z - 1) * 1920 / (2 * z)) * .7 + .11
+
+
+def test_short_reveal_collapses_duplicate_keyframes():
+    sc = _scene()
+    scene = {**sc, "_hook": True}
+    planned = plan_scene(scene, [], .4, .12, "dread", 0, {}, [], None)
+    keys = planned["camera"]
+    assert all(a["t"] < b["t"] for a, b in zip(keys, keys[1:]))
+    assert all(0 <= k["t"] <= .4 for k in keys)
+
+
+def test_explicit_animation_cannot_escape_safe_frame():
+    planned = {"version": 1, "camera": [
+        {"t": 0, "zoom": 1.03, "x": 3000, "y": -3000},
+        {"t": 2, "zoom": 1.15, "x": 1000, "y": 1000}]}
+    clean = sanitize(planned, 2)
+    for k in clean["camera"]:
+        z = k["zoom"]
+        assert abs(k["x"]) <= ((z - 1) * 1080 / (2 * z)) * .7 + .11
+        assert abs(k["y"]) <= ((z - 1) * 1920 / (2 * z)) * .7 + .11
