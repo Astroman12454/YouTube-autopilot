@@ -200,3 +200,14 @@ def test_nearby_obstacle_does_not_push_actor_inside_it():
     actor = {"type": "actor_walk", "x": 0.4 - h - 0.007, "x2": 0.8, "scale": 1}
     g._stop_before_solids(actor, [(0.4, 0.5, "counter")], [], "test")
     assert actor["x2"] <= 0.4 - h
+
+
+def test_stashed_object_hides_in_every_container_and_carries_above_shell():
+    """El bulto no reaparece ante la tapa cerrada, sea baúl, maleta, caja o caja fuerte."""
+    src = (SRC / "ActorActions.tsx").read_text()
+    assert "isSafe && inside && close > 0.5" not in src
+    hide = src.index("!inside && <g transform=")
+    shell = src.index("{isSafe ? <g>", src.index("function actorStash("))
+    actor = src.index("<Actor pose={pose}", src.index("function actorStash("))
+    assert shell < hide < actor  # visible durante el traslado, delante de la carcasa
+    assert src.count("!inside && <g transform=") == 1
