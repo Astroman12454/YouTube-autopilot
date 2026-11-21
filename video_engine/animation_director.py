@@ -250,7 +250,7 @@ def _follow_actor_camera(anim: dict, dur: float, hook: bool = False) -> dict:
         from math import cos, pi
         steps = [0.0, 0.25, 0.5, 0.75, 1.0]
         keys = [{"t": at + (stop - at) * p, "zoom": zoom,
-                 "x": x0 + (x1 - x0) * (1 - cos(pi * p)) / 2,
+                 "x": x0 + (x1 - x0) * (1 - cos(pi * min(1.0, (stop - at) * p / travel))) / 2,
                  "y": -16, "ease": "linear"} for p in steps]
         if at > 0:
             keys.insert(0, {"t": 0.0, "zoom": zoom, "x": x0, "y": -16, "ease": "linear"})
