@@ -75,3 +75,53 @@ def test_visual_formulas_remain_in_sync_with_python_event_planner():
     assert "const per = kind === \"sew\" ? 0.9 : 0.55" in src
     assert "io(seg(u, 0.1, 0.3))" in src
     assert "io(seg(u, 0.72, 0.86))" in src
+
+
+def test_typewriter_keys_match_actual_visible_character_frames():
+    from video_engine.sfx import typing_key_cues, effects_for_scene
+    lines = ["CASE FILE", "EVIDENCE"]
+    fps, duration = 30, 4.6
+    cues = typing_key_cues(lines, duration, fps)
+    all_chars = "\n".join(lines)
+    start = round(fps * .2)
+    per = max(1, (int(round(duration * fps) * .72) - start) // len(all_chars))
+    expected = [((start + i * per) / fps, ch)
+                for i, ch in enumerate(all_chars) if not ch.isspace()]
+    assert cues == expected
+    assert all(abs(at * fps - round(at * fps)) < 1e-8 for at, _ in cues)
+    sc = {"shot_type": "document", "board": {"lines": lines, "type_reveal": True}}
+    events = effects_for_scene(sc, duration)
+    assert len(events) == len(expected)
+    assert all(abs(a - b[0]) < 1e-8 for (a, _), b in zip(events, expected))
+
+
+def test_static_documents_do_not_fake_typing():
+    from video_engine.sfx import effects_for_scene
+    static = {"shot_type": "document", "board": {"lines": ["SIGNED DOCUMENT"]}}
+    assert effects_for_scene(static, 4.6) == []
+    assert effects_for_scene({**static, "sfx": ["typewriter"]}, 4.6) == []
+
+
+def test_too_many_characters_revert_to_legible_static_document():
+    from video_engine.sfx import typing_key_cues, effects_for_scene
+    lines = ["X" * 180]
+    assert typing_key_cues(lines, 3.2) == []
+    assert effects_for_scene({"shot_type": "document", "board": {"type_reveal": True, "lines": lines}}, 3.2) == []
+
+
+def test_stamped_document_hits_on_first_visible_stamp_frame():
+    from video_engine.sfx import effects_for_scene
+    d = 4.6
+    sc = {"shot_type": "document", "board": {"lines": ["ACCEPTED"], "stamp": "APPROVED"}}
+    events = effects_for_scene(sc, d)
+    assert len(events) == 1
+    assert events[0][0] == math.floor(min(round(d * 30) * .45, 48)) / 30
+
+
+def test_remotion_document_has_explicit_reveal_guard():
+    from pathlib import Path
+    src = (Path(__file__).resolve().parents[1] / "render3d/src/Board2D.tsx").read_text()
+    assert "type_reveal?: boolean" in src
+    assert "typingStartFrame = Math.round(fps * 0.2)" in src
+    assert "const framesPerChar = Math.max(1, Math.floor(typingWindow / Math.max(1, chars)))" in src
+    assert "let left = canType" in src
