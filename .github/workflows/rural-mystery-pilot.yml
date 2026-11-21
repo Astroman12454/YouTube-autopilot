@@ -33,7 +33,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg
-          python -m pip install -q pytest numpy pyyaml
+          python -m pip install -q pytest numpy pyyaml jsonschema
           cd video_engine/render3d
           npm ci --no-audit --no-fund
           npm run setup:premium2d
