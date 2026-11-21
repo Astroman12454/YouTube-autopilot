@@ -213,17 +213,23 @@ def build_sfx_track(scenes_timeline: list[tuple[dict, float, float]], total_s: f
     for k, (scene, start, dur) in enumerate(scenes_timeline):
         if k == 0:
             hit = low_hit()
-            track[: len(hit)] += hit[: len(track)] * 0.8          # golpe de entrada (gancho)
-        else:
-            i0 = int(max(0.0, start - len(w) / SR) * SR)            # el barrido termina justo en el corte
-            track[i0:i0 + len(w)] += w[: len(track) - i0] * 0.35
+            track[: len(hit)] += hit[: len(track)] * 0.8
+        elif scene.get("audio_transition") == "whoosh":
+            # Barrido solo cuando el montaje lo ordena: no hay un whoosh
+            # artificial en cada cambio de plano o de ubicación.
+            i0 = int(max(0.0, start - len(w) / SR) * SR)
+            m = min(len(track) - i0, len(w))
+            track[i0:i0 + m] += w[:m] * 0.35
     right = track.copy()
     from .sound_design import render_scene
     for scene, start, dur in scenes_timeline:
         anim = scene.get("animation") or {}
         if anim.get("sfx") or anim.get("bed"):
             # escena viva: efectos ligados a sus acciones + fondo ambiental (sound_design.py)
-            l_, r_ = render_scene(anim, dur)
+            # La reverberación pertenece al decorado, no a un preset global.
+            acoustic_anim = dict(anim)
+            acoustic_anim.setdefault("setting", (scene.get("staging") or {}).get("setting"))
+            l_, r_ = render_scene(acoustic_anim, dur)
             i = int(start * SR)
             j = min(len(track), i + len(l_))
             if i < len(track):
