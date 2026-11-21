@@ -125,3 +125,22 @@ def test_remotion_document_has_explicit_reveal_guard():
     assert "typingStartFrame = Math.round(fps * 0.2)" in src
     assert "const framesPerChar = Math.max(1, Math.floor(typingWindow / Math.max(1, chars)))" in src
     assert "let left = canType" in src
+
+
+def test_footstep_material_matches_visual_location():
+    from video_engine import actor_director as director
+    from video_engine.sound_design import EVENTS
+    cases = {
+        "gallery_interior": "footstep_stone",
+        "service_corridor": "footstep_stone",
+        "period_room": "footstep_wood",
+        "lib:detective_office": "footstep_soft",
+        "lib:street_rain_night": "footstep_gravel",
+    }
+    for setting, expected in cases.items():
+        assert director._floor_sound(setting) == expected
+        assert expected in EVENTS
+        action = {"type": "actor_walk", "at": .2, "period": 1, "x": .2, "x2": .7,
+                  "scale": 1, "footstep_sound": expected}
+        cues = synced_audio.events_for_action(action, 4)
+        assert cues and {e["sound"] for e in cues} == {expected}
