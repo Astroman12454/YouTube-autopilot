@@ -47,12 +47,21 @@ const rnd = (i: number) => ((Math.sin(i * 127.1) * 43758.5453) % 1 + 1) % 1;
 const FLOOR: Record<string, (c: string, t: number) => React.ReactNode> = {
   // Rural historical mystery kit. Every piece shares GEN_GROUND and ink palette.
   farmhouse: (c, t) => <g stroke={INK} strokeWidth={7}>
-    <path d="M -370 -470 L 0 -760 L 370 -470 Z" fill="#352e2a" />
+    <path d="M -370 -470 L 0 -760 L 370 -470 Z" fill="#382b25" />
+    <path d="M -415 -479 L 0 -786 L 415 -479" fill="none" stroke="#201a17" strokeWidth={22} />
+    {[-235, -155, -75, 0, 75, 155, 235].map((x, i) =>
+      <path key={i} d={`M ${x} ${-760 + Math.abs(x) * .82} L ${x + 24} ${-760 + Math.abs(x + 24) * .82 + 8}`}
+        stroke="#75604a" strokeWidth={7} opacity={.5} />)}
+    <rect x={175} y={-750} width={82} height={176} fill="#5d4437" />
+    <rect x={-357} y={-84} width={715} height={82} fill="#3f332a" opacity={0.75} />
     <path d="M -325 -470 L 325 -470 L 325 0 L -325 0 Z" fill={c} />
     {[-230, -85, 85, 230].map((x) => <rect key={x} x={x - 11} y={-455} width={22} height={455} fill="#392b22" strokeWidth={3} />)}
     <rect x={-240} y={-365} width={130} height={164} fill="#18212b" />
     <rect x={112} y={-365} width={130} height={164} fill="#161f29" />
     <path d="M -175 -365 V -200 M 175 -365 V -200" stroke="#77593f" strokeWidth={12} />
+    <path d="M -245 -365 V -201 M -106 -365 V -201 M 108 -365 V -201 M 245 -365 V -201" stroke="#36281e" strokeWidth={10} />
+    <path d="M -242 -455 H 242 M -240 -180 H -110 M 112 -180 H 243" stroke="#9c8063" strokeWidth={11} />
+    <path d="M -345 -470 L -340 -18 M 340 -470 L 345 -18" stroke="#3b2921" strokeWidth={13} />
     <rect x={-65} y={-280} width={130} height={280} fill="#31241e" />
     <circle cx={36} cy={-140} r={9} fill="#d3a768" strokeWidth={2} />
     <path d="M -390 -472 L 0 -780 L 390 -472" fill="none" stroke="#181616" strokeWidth={17} />
@@ -218,6 +227,10 @@ const SUPPORTS = { table: 150, desk: 160, counter: 224, cabinet: 420, bookshelf:
 
 /* ------------------------------------------------------------- piezas de pared */
 const WALL: Record<string, (c: string, t: number, night: boolean) => React.ReactNode> = {
+  barn_crossbeam: (c) => <g stroke={INK} strokeWidth={5}>
+    <rect x={-420} y={-44} width={840} height={86} fill={c || "#493326"} />
+    <path d="M -410 -40 L 410 40 M -410 40 L 410 -40" stroke="#806049" strokeWidth={9} opacity={0.45} />
+  </g>,
   barn_beam: (c) => <g stroke={INK} strokeWidth={5}>
     <rect x={-55} y={-410} width={110} height={820} fill={c || "#4a3326"} />
     <path d="M -50 -260 L 50 -100 M 48 150 L -48 300" stroke="#281c17" strokeWidth={9} />
