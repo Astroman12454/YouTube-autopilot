@@ -268,7 +268,6 @@ function actorStash(a: AA, t: number) {
   return (
     <g>
       {isSafe ? <rect x={tx - tw / 2 + 16} y={ty - th + 16} width={tw - 32} height={th - 32} fill="#14171a" /> : <rect x={tx - tw / 2 + 10} y={ty - th - 4} width={tw - 20} height={20} fill="#2a1b10" />}
-      {isSafe && inside && close > 0.5 ? null : <g transform={`translate(${bx} ${by})`}>{obj(0.8, u < 0.32 ? 0 : -20 + 20 * carry)}</g>}
       {isSafe ? null : <g>
         <rect x={tx - tw / 2} y={ty - th} width={tw} height={th} rx={6} fill={C.body} stroke={INK} strokeWidth={6} />
         {[0.15, 0.85].map((k) => <rect key={k} x={tx - tw / 2 + tw * k - 12} y={ty - th} width={24} height={th} fill={C.band} stroke={INK} strokeWidth={3} />)}
@@ -282,6 +281,9 @@ function actorStash(a: AA, t: number) {
           <circle cx={tx} cy={ty - th / 2} r={34} fill="#8a9098" stroke={INK} strokeWidth={5} /><path d={`M ${tx} ${ty - th / 2} L ${tx + 22} ${ty - th / 2 - 14}`} stroke={INK} strokeWidth={5} />
         </g>
       </g> : null}
+      {/* Tras entrar en el recipiente el objeto desaparece de la vista, también en baúles y maletas.
+          Mientras está en manos del actor se dibuja sobre la carcasa para no quedar oculto prematuramente. */}
+      {!inside && <g transform={`translate(${bx} ${by})`}>{obj(0.8, u < 0.32 ? 0 : -20 + 20 * carry)}</g>}
       <Actor pose={pose} look={lookOf(a)} expr={glance ? "nervous" : close > 0.9 ? "relieved" : "focused"} gaze={glance ? [-1, -0.3] : [0.7, 0.8]}
         t={t} seed={seed} x={ax} y={ay} s={s}
         held={null} />
