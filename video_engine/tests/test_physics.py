@@ -347,6 +347,9 @@ def test_door_handle_follows_open_panel_and_actor_hand_releases_smoothly():
     door = src.split("function actorDoor(", 1)[1].split("function actorWindow(", 1)[0]
     assert "left + dw - panelW + 30 * s" in door
     assert "const gripWeight = reach * (1 - release)" in door
+    assert "const release = io(seg(t, a.at + 1.43, a.at + 1.76))" in door
+    # Door panel opens over [.55, 1.55]; hand stays on knob until near completion.
+    assert 1.43 > .55 + .75 * (1.55 - .55)
     assert "lerp(resting[0], handle[0], gripWeight)" in door
     assert "cx={handle[0]} cy={handle[1]}" in door
     assert "open < 0.6 ? <circle" not in door
@@ -422,3 +425,9 @@ def test_actor_at_obstacle_edge_can_walk_away_without_being_frozen():
              "x2": .82, "scale": 1}
     g._stop_before_solids(actor, [(.35, .45, "crate")], [], "escape")
     assert actor["x2"] == .82
+
+
+def test_direct_rig_visual_audits_do_not_draw_duplicate_storyboard_actors():
+    src = (ROOT / "experiments" / "physics_audit.py").read_text()
+    assert 'sb["scenes"][0]["staging"]["figures"] = []' in src
+    assert 'sc["staging"]["figures"] = []' in src
