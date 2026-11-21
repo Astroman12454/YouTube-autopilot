@@ -18,7 +18,7 @@ const seg = (u: number, a: number, b: number) => clamp01((u - a) / (b - a));
 const io = Easing.inOut(Easing.cubic), out = Easing.out(Easing.cubic);
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
-type AX = AA & { mark?: string; reveal?: number; turn?: boolean; text?: string };
+type AX = AA & { mark?: string; reveal?: number; turn?: boolean; text?: string; ww?: number; wh?: number; frame?: boolean; dw?: number; dh?: number; exit?: boolean };
 
 /* ------------------------------------------------------------------ correr */
 /** Ciclo de carrera: zancada larga, rodilla muy flexionada en el vuelo, brazos a 90° y fase aérea (bob). */
@@ -116,7 +116,8 @@ function actorSit(a: AX, t: number) {
 /* ------------------------------------------------------------------ abrir una puerta y asomarse al umbral */
 function actorDoor(a: AX, t: number) {
   const { y, s, seed } = P(a);
-  const dx = (a.ox ?? 0.62) * W, dw = 230 * s, dh = 500 * s;
+  // tamaño de la puerta del decorado cuando existe (anclaje medido): la animación la cubre exactamente
+  const dx = (a.ox ?? 0.62) * W, dw = a.dw ? a.dw * W : 230 * s, dh = a.dh ? a.dh * H : 500 * s;
   const left = dx - dw / 2, top = y - dh;
   const face = 1 as const;
   const reach = seg(t, a.at, a.at + 0.6), open = io(seg(t, a.at + 0.5, a.at + 1.5));
@@ -145,12 +146,16 @@ function actorDoor(a: AX, t: number) {
 /* ------------------------------------------------------------------ mirar por una ventana */
 function actorWindow(a: AX, t: number) {
   const { y, s, seed } = P(a);
-  const wx = (a.ox ?? 0.6) * W, wy = (a.oy ?? 0.42) * H, ww = 300 * s, wh = 380 * s;
+  // ventana del decorado (anclaje medido) o, si no hay, una propia
+  const wx = (a.ox ?? 0.6) * W, wy = (a.oy ?? 0.42) * H, ww = a.ww ? a.ww * W : 300 * s, wh = a.wh ? a.wh * H : 380 * s;
+  const own = a.frame !== false;
   const ax = (a.x ?? (a.ox ?? 0.6) - 0.2) * W, face = (wx >= ax ? 1 : -1) as 1 | -1;
   const lean = 6 + 8 * io(seg(t, a.at, a.at + 1.2));
   const sill: [number, number] = [wx - face * ww * 0.45, wy + wh / 2];
   const L = (p: [number, number]): [number, number] => [((p[0] - ax) * face) / s, (p[1] - y) / s];
-  const reach = Math.hypot(sill[0] - ax, sill[1] - (y - 450 * s)) < 260 * s;          // alféizar al alcance de la mano
+  // apoyo en el alféizar solo si está a la altura del hombro o por debajo y al alcance del brazo; si la ventana es
+  // alta, mira hacia arriba con los brazos relajados (antes estiraba el brazo por encima de la cabeza)
+  const reach = sill[1] >= y - 470 * s - 30 * s && Math.hypot(sill[0] - ax, sill[1] - (y - 450 * s)) < 240 * s;
   const pose = standPose(t, [{ ang: [6, 14] }, reach ? { ik: L(sill), bend: 1 } : { ang: [10, 40] }]);
   pose.lean = lean;
   pose.head = -8;
@@ -163,11 +168,13 @@ function actorWindow(a: AX, t: number) {
   const band = a.kind === "street" ? null : <path d={`M ${wx - ww / 2} ${wy + wh * 0.3} Q ${wx} ${wy - wh * 0.1} ${wx + ww / 2} ${wy - wh * 0.4}`} stroke="#9aa6c8" strokeWidth={60 * s} opacity={0.12} fill="none" />;
   return (
     <g>
-      <clipPath id={`win${seed}`}><rect x={wx - ww / 2} y={wy - wh / 2} width={ww} height={wh} /></clipPath>
-      <g clipPath={`url(#win${seed})`}><rect x={wx - ww / 2} y={wy - wh / 2} width={ww} height={wh} fill={sky} />{band}{stars}</g>
-      <rect x={wx - ww / 2} y={wy - wh / 2} width={ww} height={wh} fill="none" stroke="#3a2a1e" strokeWidth={16 * s} />
-      <line x1={wx} y1={wy - wh / 2} x2={wx} y2={wy + wh / 2} stroke="#3a2a1e" strokeWidth={10 * s} />
-      <rect x={wx - ww / 2 - 20 * s} y={wy + wh / 2} width={ww + 40 * s} height={22 * s} fill="#5b3b22" stroke={INK} strokeWidth={5} />
+      {own ? <g>      {/* solo si el decorado no tiene ventana: nunca una segunda ventana encima de la pintada */}
+        <clipPath id={`win${seed}`}><rect x={wx - ww / 2} y={wy - wh / 2} width={ww} height={wh} /></clipPath>
+        <g clipPath={`url(#win${seed})`}><rect x={wx - ww / 2} y={wy - wh / 2} width={ww} height={wh} fill={sky} />{band}{stars}</g>
+        <rect x={wx - ww / 2} y={wy - wh / 2} width={ww} height={wh} fill="none" stroke="#3a2a1e" strokeWidth={16 * s} />
+        <line x1={wx} y1={wy - wh / 2} x2={wx} y2={wy + wh / 2} stroke="#3a2a1e" strokeWidth={10 * s} />
+        <rect x={wx - ww / 2 - 20 * s} y={wy + wh / 2} width={ww + 40 * s} height={22 * s} fill="#5b3b22" stroke={INK} strokeWidth={5} />
+      </g> : null}
       <polygon points={`${wx - ww / 2},${wy + wh / 2} ${wx + ww / 2},${wy + wh / 2} ${wx + ww * 0.2},${y + 40 * s} ${wx - ww * 1.1},${y + 40 * s}`} fill="#9ab4e0" opacity={0.08} />
       <Actor pose={pose} look={lookOf(a)} expr={t >= (a.reveal ?? 1e9) ? "surprised" : (a.expr ?? "focused")} gaze={[1, -0.5]} t={t} seed={seed} x={ax} y={y} s={s} face={face} />
     </g>

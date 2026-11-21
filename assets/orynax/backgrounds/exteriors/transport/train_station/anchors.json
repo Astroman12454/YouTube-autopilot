@@ -1,3 +1,15 @@
 {
- "floor": 0.78
+ "floor": 0.78,
+ "windows": [],
+ "doors": [],
+ "tables": [],
+ "occluders": [],
+ "back_blocks": [
+  [
+   0.0,
+   0.4688,
+   1.0,
+   0.6667
+  ]
+ ]
 }

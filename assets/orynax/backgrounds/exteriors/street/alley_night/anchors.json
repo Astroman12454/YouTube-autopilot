@@ -5,5 +5,17 @@
    "type": "crate",
    "x": 0.72
   }
+ ],
+ "windows": [],
+ "doors": [],
+ "tables": [],
+ "occluders": [],
+ "back_blocks": [
+  [
+   0.5741,
+   0.6458,
+   0.9074,
+   0.7656
+  ]
  ]
 }

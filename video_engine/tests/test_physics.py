@@ -1,0 +1,107 @@
+"""Regresión de la auditoría física/espacial: anclajes = dibujo, objetos que no se duplican ni se pierden,
+distancias de interacción, escala por profundidad, oclusión por el primer término y continuidad del agarre."""
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from tools.asset_factory.backgrounds import BACKGROUNDS
+from video_engine import stage_guard as g
+from video_engine.experiments.physics_audit import plan_case
+
+SRC = Path(__file__).resolve().parents[1] / "render3d" / "src"
+
+
+def _acts(name):
+    _, sc = plan_case(name)
+    out, _ = g.constrain(sc.get("animation"), sc["staging"]["setting"], (sc["staging"]).get("spec"), "s01")
+    return [a for a in out["actions"] if a["type"] in g.PEOPLE]
+
+
+@pytest.mark.parametrize("b", BACKGROUNDS, ids=lambda b: b["asset_id"])
+def test_surface_and_door_anchors_match_the_drawing(b):
+    a = b["anchors"]
+    tops = [(t[0], t[0] + t[2], t[1]) for t in a.get("tables", [])] + \
+        [(o[0], o[2], o[1]) for o in a.get("occluders", []) + a.get("back_blocks", [])]
+    for s in a.get("surfaces", []):
+        if not tops:
+            continue                                   # superficie dibujada con piezas no registradas (comprobada a mano)
+        assert any(x0 - 0.01 <= s["x"] <= x1 + 0.01 and abs(top - s["y"]) < 0.02 for x0, x1, top in tops), (b["asset_id"], s)
+    if isinstance(a.get("door"), (int, float)):
+        assert any(abs(d[0] + d[2] / 2 - a["door"]) < 0.03 for d in a.get("doors", [])), b["asset_id"]
+
+
+def test_no_phantom_containers_in_backgrounds():
+    an = {b["asset_id"]: b["anchors"] for b in BACKGROUNDS}
+    assert not an["bank_lobby"].get("containers")       # la cámara acorazada está en la pared, no en el suelo
+    assert not an["bedroom_motel"].get("containers")    # no hay ninguna maleta dibujada
+    assert abs(an["kitchen"]["surfaces"][0]["y"] - 0.589) < 0.005
+
+
+def test_window_and_door_actions_reuse_the_scene_geometry():
+    win = _acts("window")[0]
+    w = next(b for b in BACKGROUNDS if b["asset_id"] == "bedroom_motel")["anchors"]["windows"][0]
+    assert win["frame"] is False and abs(win["ox"] - (w[0] + w[2] / 2)) < 1e-3 and abs(win["oy"] - (w[1] + w[3] / 2)) < 1e-3
+    door = _acts("door")[0]
+    d = next(b for b in BACKGROUNDS if b["asset_id"] == "living_room")["anchors"]["doors"][0]
+    assert abs(door["ox"] - (d[0] + d[2] / 2)) < 1e-3 and door["dw"] == d[2] and door["dh"] == d[3]
+    src = (SRC / "ActorMore.tsx").read_text()
+    assert "own ? <g>" in src and "a.dw ? a.dw * W" in src     # sin segunda ventana; puerta con el tamaño del decorado
+
+
+def test_carried_object_is_never_dropped():
+    walk = _acts("walk_carry")[0]
+    assert walk.get("carry") is True and walk.get("kind")
+    src = (SRC / "ActorActions.tsx").read_text()
+    assert "if (a.carry) pose.arms = [pose.arms[0], { ik: [96, -250], bend: 1 }]" in src   # mismo agarre parado y andando
+
+
+def test_run_crosses_the_frame_instead_of_freezing():
+    run = _acts("run")[0]
+    assert run["type"] == "actor_run" and run.get("exit") is True
+    assert min(run["x"], run["x2"]) < 0 and max(run["x"], run["x2"]) > 1
+
+
+def test_same_depth_same_scale():
+    for case in ("talk_two", "point_two"):
+        a, b = _acts(case)
+        assert abs(a["y"] - b["y"]) < 1e-6 and abs(a["scale"] - b["scale"]) < 0.01, case
+
+
+def test_pointing_hand_never_touches_the_other_person():
+    p, o = _acts("point_two")
+    assert abs(o["x"] - p["x"]) >= g.POINT_REACH * p.get("scale", 1) - 1e-6
+    assert p["face"] == (1 if o["x"] > p["x"] else -1)
+
+
+def test_floor_level_action_is_not_hidden_behind_the_foreground():
+    st = _acts("stash_safe")[0]
+    occ = max(o[3] for o in g.occluders_of("lib:bank_lobby"))
+    assert st["layer"] == "front" and st["y"] >= occ and st["cy"] == st["y"]
+    s2d = (SRC / "Scene2D.tsx").read_text()
+    assert s2d.count('layer="front" />') >= 2           # las dos rutas de render dibujan la capa delantera
+    liv = (SRC / "Living.tsx").read_text()
+    assert 'a.layer !== "front"' in liv
+
+
+def test_window_hand_rest_only_when_reachable():
+    src = (SRC / "ActorMore.tsx").read_text()
+    assert re.search(r"const reach = sill\[1\] >= y - 470 \* s", src)
+
+
+def test_objects_rest_on_surfaces_by_their_base():
+    from video_engine import actor_director as ad
+    take = _acts("take_surface")[0]
+    desk = next(b for b in BACKGROUNDS if b["asset_id"] == "police_office_classic")["anchors"]["surfaces"][0]
+    base = take["oy"] + ad._obj_half(take) / 1920                       # base del objeto en coordenadas del plano
+    assert abs(base - desk["y"]) < 0.004, (take["oy"], desk)
+    assert ad._obj_half({"kind": "lib", "asset_h": 140}) == 70
+
+
+def test_surface_heights_match_the_composer():
+    from video_engine import actor_director as ad
+    comp = (SRC / "Composer.tsx").read_text()
+    sup = dict(re.findall(r"(\w+): (\d+)", comp.split("const SUPPORTS = {")[1].split("}")[0]))
+    for k, v in ad.SURFACES.items():
+        assert int(sup[k]) == v, k

@@ -1040,6 +1040,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
               {premiumSet && <SetFront setting={props.setting} t={t} scroll={setScroll} era={setEra} />}
               <WorldActions anim={anim} t={t} layer="fg" />
               {libFront ? <image href={staticFile(`orynax/${libBg}/front.svg`)} x={0} y={0} width={W} height={H} /> : null}
+              <WorldActions anim={anim} t={t} layer="front" />
               <Ambience items={props.ambience} t={t} layer="front" uid="v3" />
             </g>
           </svg>
@@ -1110,6 +1111,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           <WorldActions anim={props.animation} t={t} />
           {premiumSet && <SetFront setting={props.setting} t={t} scroll={setScroll} era={setEra} />}
           {libFront ? <image href={staticFile(`orynax/${libBg}/front.svg`)} x={0} y={0} width={W} height={H} /> : null}
+          <WorldActions anim={props.animation} t={t} layer="front" />
           <Ambience items={props.ambience} t={t} layer="front" uid="v2" />
         </g>
       </svg>

@@ -65,9 +65,24 @@ def _solids(spec: dict | None) -> list[tuple[float, float, str]]:
     return out
 
 
+POINT_REACH = 0.33     # brazo extendido de actor_point (hombro+brazo+antebrazo+mano ≈ 245 px) + cabeza del otro + aire
+DEPTH_SCALE = 1.6      # escala relativa por unidad de profundidad (y por debajo del suelo): igual que _figure_place
+LOW_ACTIONS = {"actor_stash", "actor_work", "actor_sit"}     # la acción ocurre a ras de suelo: no puede quedar tapada
+
+
+def occluders_of(setting: str) -> list[list[float]]:
+    s = str(setting or "")
+    if not s.startswith("lib:"):
+        return []
+    from .asset_library import background_info
+    return list(((background_info(s[4:]) or {}).get("anchors") or {}).get("occluders") or [])
+
+
 def _clamp_x(a: dict, notes: list[str], sid: str) -> None:
     h = _half(a)
     lo, hi = X_MIN + h * 0.4, X_MAX - h * 0.4
+    if a.get("exit") and a["type"] in MOVING:          # entra/sale del plano por un lateral (carrera): puede cruzar el borde
+        lo, hi = -0.2, 1.2
     for k in ("x", "x2"):
         if a.get(k) is not None:
             v = float(a[k])
@@ -124,6 +139,31 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
         # 2) zona transitable y 3) objetos sólidos
         _clamp_x(a, notes, sid)
         _stop_before_solids(a, solids, notes, sid)
+    # 3b) primer término sólido (mostrador, sofá, cajas): una acción a ras de suelo detrás de él quedaría invisible →
+    #     la persona pasa por delante del bloque (capa «front», dibujada después del primer término del decorado)
+    for a in people:
+        if a["type"] not in LOW_ACTIONS:
+            continue
+        cx = float(a.get("cx", a.get("x", 0.4)))
+        hit = [o for o in occluders_of(setting) if o[0] - 0.05 <= cx <= o[2] + 0.05 and o[1] < float(a.get("y", floor)) - 0.02]
+        if hit:   # un mueble puede ser varios bloques (tablero + cuerpo): cuenta el borde inferior del conjunto
+            bottom = max(o[3] for o in hit)
+            a["layer"] = "front"
+            a["y"] = round(min(floor + DEPTH, max(floor, bottom + 0.01)), 4)
+            if a["type"] == "actor_stash":
+                a["cy"] = a["y"]
+            notes.append(f"{sid}: {a['type']} quedaba tapado por el primer término (hasta y={bottom:.2f}) → delante")
+    # 3c) misma profundidad → misma escala (proporciones coherentes entre personas)
+    ref = next((a for a in people if a.get("scale") is not None), None)
+    if ref is not None:
+        k = float(ref["scale"]) / (1 + DEPTH_SCALE * (float(ref.get("y", floor)) - floor))
+        for a in people:
+            if a is ref or a["type"] == "figures_cross":
+                continue
+            want = round(k * (1 + DEPTH_SCALE * (float(a.get("y", floor)) - floor)), 3)
+            if a.get("scale") is None or abs(float(a["scale"]) - want) / want > 0.04:
+                notes.append(f"{sid}: {a['type']} escala {a.get('scale')} → {want} (misma profundidad que el otro personaje)")
+                a["scale"] = want
     # 4) sin solapes y 5) máximo de personas
     def heads(a):
         return int(a.get("count", 1)) if a["type"] == "figures_cross" else 1
@@ -158,6 +198,22 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
             a["_drop"] = True
             continue
         kept.append(a)
+    # 6) distancia de interacción: quien señala no puede tocar al señalado con la mano
+    pointer = next((a for a in kept if a["type"] == "actor_point"), None)
+    other = next((a for a in kept if a is not pointer), None) if pointer else None
+    if pointer and other:
+        need = POINT_REACH * float(pointer.get("scale") or 1)
+        px, ox_ = float(pointer.get("x", 0.4)), float(other.get("x", 0.6))
+        if abs(ox_ - px) < need:
+            side = 1 if ox_ >= px else -1
+            lo, hi = X_MIN + _half(other) * 0.4, X_MAX - _half(other) * 0.4
+            nx = px + side * need
+            if lo <= nx <= hi and other["type"] not in MOVING:
+                other["x"] = round(nx, 3)
+            else:
+                pointer["x"] = round(min(X_MAX - 0.05, max(X_MIN + 0.05, ox_ - side * need)), 3)
+            pointer["face"] = 1 if float(other["x"]) > float(pointer["x"]) else -1
+            notes.append(f"{sid}: actor_point a {abs(ox_ - px):.2f} del señalado (la mano le tocaba) → {need:.2f}")
     out = dict(anim)
     out["actions"] = [a for a in acts if not a.get("_drop")]
     if any(a.get("type") in PEOPLE for a in out["actions"]):

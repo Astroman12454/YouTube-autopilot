@@ -32,7 +32,7 @@ export type Action = {
   // AV3 (figuras articuladas y acciones con personajes)
   period?: number;         // ciclo de pisada / palada / tirón (s): el sonido usa el mismo valor
   count?: number; gap?: number; scale?: number; fig_scale?: number; rim?: string;
-  layer?: "bg" | "fg";
+  layer?: "bg" | "fg" | "front";   // front: delante del primer término del decorado (stage_guard.py)
   // Actor 2D (ActorActions.tsx): vestuario (nombre o Look), expresión, objetos, contenedor, posiciones y seguimiento
   look?: string | import("./Actor").Look; expr?: "neutral" | "focused" | "nervous" | "relieved" | "surprised"; carry?: boolean; amp?: number;
   scroll?: boolean; glance?: number; seed?: number; face?: 1 | -1; src?: "wall" | "surface";
@@ -368,8 +368,8 @@ const AMBIENT: Record<string, (t: number) => React.ReactNode> = {
   })}</g>,
 };
 
-export const WorldActions: React.FC<{ anim?: Animation | null; t: number; layer?: "bg" | "fg" }> = ({ anim, t, layer }) => (
-  <g>{(anim?.actions ?? []).filter((a) => WORLD[a.type] && (!layer || (a.layer ?? "fg") === layer)).map((a, i) => <g key={i}>{WORLD[a.type](a, t)}</g>)}</g>
+export const WorldActions: React.FC<{ anim?: Animation | null; t: number; layer?: "bg" | "fg" | "front" }> = ({ anim, t, layer }) => (
+  <g>{(anim?.actions ?? []).filter((a) => WORLD[a.type] && (layer ? (a.layer ?? "fg") === layer : a.layer !== "front")).map((a, i) => <g key={i}>{WORLD[a.type](a, t)}</g>)}</g>
 );
 
 export const ScreenActions: React.FC<{ anim?: Animation | null; t: number }> = ({ anim, t }) => {

@@ -92,12 +92,13 @@ function actorWalk(a: AA, t: number) {
   const arrived = !a.scroll && (dir > 0 ? x >= stopX : x <= stopX);
   if (arrived) x = stopX;
   const base = walkPose(ph % 1, { carry: a.carry, nervous: a.expr === "nervous" });
-  const pose: Pose = arrived || !moving ? standPose(t, a.carry ? [{ ang: [8, 18] }, { ang: [8, 88] }] : undefined)
+  // con carga, la mano cercana sujeta el bulto por debajo SIEMPRE (parado o andando): sin saltos entre fotogramas
+  const pose: Pose = arrived || !moving ? standPose(t, a.carry ? [{ ang: [8, 18] }, { ik: [96, -250], bend: 1 }] : undefined)
     : { ...base, legs: base.legs.map(([th, kn]) => [th * amp, kn * (0.6 + 0.4 * amp)]) as Pose["legs"] };
   const g = a.glance != null ? Math.sin(Math.PI * seg(t, a.glance, a.glance + 1.1)) : 0;
   pose.head = (pose.head ?? 0) - 10 * g;
   const held = a.carry ? <g transform="translate(78 -300) rotate(-8) scale(0.8)"><Prop kind={a.kind ?? "bundle"} portrait={a.portrait} file={a.asset_file} w={a.asset_w} h={a.asset_h} /></g> : null;
-  if (a.carry && moving && !arrived) pose.arms = [pose.arms[0], { ik: [96, -250], bend: 1 }];   // la mano sujeta el bulto por debajo
+  if (a.carry) pose.arms = [pose.arms[0], { ik: [96, -250], bend: 1 }];   // la mano sujeta el bulto por debajo
   return <Actor pose={pose} look={lookOf(a)} expr={a.expr ?? "neutral"} gaze={[1 - 2.4 * g, 0.1]} t={t} seed={seed}
     x={x} y={feetY(a.y)} s={s} face={dir as 1 | -1} held={held} />;
 }

@@ -17,11 +17,52 @@ BACKGROUNDS: list[dict] = []
 
 def bg(bid, sub, title, periods=("any",), usable=(), keywords=(), anchors=None, mood="neutral"):
     def deco(fn):
+        an = dict(anchors or {"floor": FLOOR / H})
+        an.update(geometry(fn))                    # geometría medida del propio dibujo (nunca escrita a mano)
         BACKGROUNDS.append({"asset_id": bid, "category": "background", "subcategory": sub, "title": title, "period_fit": list(periods),
-                            "usable_for": list(usable), "keywords": list(keywords), "anchors": anchors or {"floor": FLOOR / H}, "mood": mood,
+                            "usable_for": list(usable), "keywords": list(keywords), "anchors": an, "mood": mood,
                             "draw": fn})
         return fn
     return deco
+
+
+# ---------------------------------------------------------------- geometría real del dibujo
+# Las piezas comunes (ventana, puerta, mesa) se registran al dibujarse; los bloques sólidos del primer término se
+# leen del SVG de la capa «front». Así los anclajes que usa el motor (ventanas, puertas, superficies, oclusores)
+# coinciden siempre con lo que se ve: si el dibujo cambia, cambian con él.
+_REC: list | None = None
+
+
+def _rec(kind, x, y, w, h):
+    if _REC is not None:
+        _REC.append((kind, round(x / W, 4), round(y / H, 4), round(w / W, 4), round(h / H, 4)))
+
+
+def geometry(fn) -> dict:
+    global _REC
+    import re as _re
+    _REC = []
+    try:
+        back = fn("back")
+        n_back = len(_REC)
+        front = fn("front")
+    finally:
+        rec, _REC = _REC, None
+    out = {"windows": [list(r[1:]) for r in rec[:n_back] if r[0] == "window"],
+           "doors": [list(r[1:]) for r in rec[:n_back] if r[0] == "door"],
+           "tables": [list(r[1:]) for r in rec if r[0] == "table"]}
+    def blocks(svg_txt, min_h, below_floor=True):
+        res = []
+        for m in _re.finditer(r'<rect x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="([\d.]+)" rx="[\d.]+" fill="([^"]+)"', svg_txt):
+            x, y, w, h, fill = float(m[1]), float(m[2]), float(m[3]), float(m[4]), m[5]
+            if fill != "none" and w >= 150 and h >= min_h and FLOOR - 500 < y and (below_floor or y < FLOOR):
+                res.append([round(max(0, x) / W, 4), round(y / H, 4), round(min(W, x + w) / W, 4), round(min(H, y + h) / H, 4)])
+        return res
+    # bloques sólidos del primer término [x0, top, x1, bottom]: tapan lo que queda detrás (tableros finos incluidos)
+    out["occluders"] = blocks(front, 28)
+    # bloques del fondo a la altura de una mesa/encimera: solo para comprobar superficies (no tapan a nadie)
+    out["back_blocks"] = blocks(back, 20, below_floor=False)
+    return out
 
 
 # ---------------------------------------------------------------- piezas comunes
@@ -44,6 +85,7 @@ def wall(color, top=0, bottom=FLOOR, panel=None):
 
 
 def window(x, y, w, h, night=True, blinds=False, frame=WOOD_D):
+    _rec("window", x, y, w, h)
     sky = "#121a2a" if night else "#bcd4e0"
     out = rect(x, y, w, h, sky, sw=10, stroke=frame) + line(x + w / 2, y, x + w / 2, y + h, sw=8, stroke=frame) + line(x, y + h / 2, x + w, y + h / 2, sw=8, stroke=frame)
     if blinds:
@@ -52,6 +94,7 @@ def window(x, y, w, h, night=True, blinds=False, frame=WOOD_D):
 
 
 def door(x, y_floor, w=220, h=480, color=WOOD, glass=False):
+    _rec("door", x, y_floor - h, w, h)
     out = rect(x, y_floor - h, w, h, color, sw=6) + rect(x + 20, y_floor - h + 24, w - 40, h * 0.38, "none" if not glass else "#c9d3d6", sw=4)
     return out + rect(x + 20, y_floor - h * 0.5, w - 40, h * 0.4, "none", sw=4) + circle(x + w - 30, y_floor - h * 0.5, 9, GOLD, sw=3)
 
@@ -65,6 +108,7 @@ def lamp_hanging(x, y, color="#ffe8b0"):
 
 
 def table(x, top, w=420, color=WOOD, legs=True):
+    _rec("table", x - w / 2, top, w, 28)
     out = rect(x - w / 2, top, w, 28, color, sw=6)
     if legs:
         out += rect(x - w / 2 + 16, top + 28, 22, FLOOR + 40 - top - 28, WOOD_D, sw=4) + rect(x + w / 2 - 38, top + 28, 22, FLOOR + 40 - top - 28, WOOD_D, sw=4)
@@ -124,7 +168,7 @@ def _(layer):
 
 # ================================================================ PRISIÓN
 @bg("prison_cell", "interiors/prison", "Prison cell (concrete, bunk, bars in front)", ("1900-",), ("prison", "escape", "inmate"),
-    ("cell", "prison", "jail", "inmate", "penitentiary"), {"floor": 0.724, "wall_slots": [{"type": "vent", "x": 0.3, "y": 0.6}], "surfaces": [{"type": "shelf", "x": 0.75, "y": 0.52}]}, "tense")
+    ("cell", "prison", "jail", "inmate", "penitentiary"), {"floor": 0.724, "wall_slots": [{"type": "vent", "x": 0.3, "y": 0.6}], "surfaces": [{"type": "shelf", "x": 0.806, "y": 0.5}]}, "tense")
 def _(layer):
     if layer == "front":
         return bars_wall(-20, 1080, 0, 1920, 9).replace('fill="#4a5058"', 'fill="#3a3e44" opacity="0.9"')
@@ -169,7 +213,7 @@ def _(layer):
 
 
 @bg("kitchen", "interiors/home", "Kitchen", ("1930-",), ("domestic", "poisoning", "family"),
-    ("kitchen", "dinner", "poison"), {"floor": 0.724, "surfaces": [{"type": "counter", "x": 0.35, "y": 0.6}, {"type": "table", "x": 0.75, "y": 0.66}]})
+    ("kitchen", "dinner", "poison"), {"floor": 0.724, "surfaces": [{"type": "counter", "x": 0.333, "y": 0.589}, {"type": "table", "x": 0.75, "y": 0.66}]})
 def _(layer):
     if layer == "front":
         return table(780, 1270, 320, "#c8b89a")
@@ -179,7 +223,7 @@ def _(layer):
 
 
 @bg("bedroom_motel", "interiors/home", "Motel / hotel room", ("1950-",), ("hideout", "affair", "murder", "fugitive"),
-    ("motel", "hotel", "room", "bedroom", "hideout"), {"floor": 0.724, "surfaces": [{"type": "table", "x": 0.82, "y": 0.64}], "containers": [{"type": "suitcase", "x": 0.25}]}, "noir")
+    ("motel", "hotel", "room", "bedroom", "hideout"), {"floor": 0.724, "surfaces": [{"type": "table", "x": 0.861, "y": 0.64}]}, "noir")
 def _(layer):
     if layer == "front":
         return rect(820, 1230, 220, 160, WOOD_D, sw=5) + rect(860, 1150, 50, 80, "#d9c79a", sw=3)
@@ -201,7 +245,7 @@ def _(layer):
 
 # ================================================================ INSTITUCIONES
 @bg("bank_lobby", "interiors/institutions", "Bank lobby with teller windows and vault door", ("1900-",), ("robbery", "fraud", "heist"),
-    ("bank", "teller", "vault", "lobby"), {"floor": 0.724, "surfaces": [{"type": "counter", "x": 0.5, "y": 0.6}], "containers": [{"type": "safe", "x": 0.85}]})
+    ("bank", "teller", "vault", "lobby"), {"floor": 0.724, "surfaces": [{"type": "counter", "x": 0.5, "y": 0.6}]})
 def _(layer):
     if layer == "front":
         return rect(-10, 1150, 1100, 60, "#7a5a3a", sw=6) + rect(-10, 1210, 1100, 240, "#5a3a24", sw=6) + "".join(rect(40 + i * 260, 1240, 200, 180, "none", sw=4, stroke="#7a5a3a") for i in range(4))

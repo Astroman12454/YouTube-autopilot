@@ -149,9 +149,12 @@ def _anchors(sc: dict) -> dict:
         fl = an.get("floor", GROUND / H)
         return {"wall": [{"type": w.get("type", "frame"), "x": w["x"], "y": w["y"], "item": {}} for w in an.get("wall_slots", [])],
                 "surface": [{"type": x.get("type", "table"), "x": x["x"], "y": x["y"], "floor": fl, "item": {}} for x in an.get("surfaces", [])],
-                "container": [{"type": x.get("type", "crate"), "x": x["x"], "floor": fl, "item": {}} for x in an.get("containers", [])], "top": []}
+                # los contenedores del fondo están pintados y no se pueden abrir: no se usan como anclaje (la acción
+                # dibujaría un segundo baúl/caja encima del pintado)
+                "container": [], "top": [], "windows": an.get("windows", []), "doors": an.get("doors", []),
+                "occluders": an.get("occluders", [])}
     items = (st.get("spec") or {}).get("items", []) or []
-    out = {"wall": [], "surface": [], "container": [], "top": []}
+    out = {"wall": [], "surface": [], "container": [], "top": [], "windows": [], "doors": [], "occluders": []}
     for it in items:
         tp, layer, x = it.get("type"), it.get("layer"), max(0.0, min(1.0, float(it.get("x", 0.5))))
         sc_ = max(0.5, min(1.8, float(it.get("scale", 1))))
@@ -263,6 +266,18 @@ def _implied_figures(sb: dict, sc: dict, seg: str, casts: dict) -> list[dict]:
         if main:
             return [{"cast_id": main["cast_id"], "start": [-0.3, 0.1]}]
     return []
+
+
+# media altura (px, escala 1) de cada objeto tal como lo dibuja Prop (ActorActions.tsx), medida desde su centro hasta la base
+OBJ_HALF = {"cash": 18, "papers": 82, "briefcase": 62, "bag": 62, "bundle": 82, "painting": 92}
+
+
+def _obj_half(a: dict) -> float:
+    if a.get("kind") == "lib" and a.get("asset_h"):
+        return float(a["asset_h"]) / 2
+    if a.get("kind") == "painting" and a.get("portrait") == "gioconda":
+        return 142.0
+    return float(OBJ_HALF.get(a.get("kind") or "bundle", 60))
 
 
 def _verb_sfx(typ: str, a: dict, dur: float) -> list[dict]:
@@ -383,13 +398,23 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         if verb == "examine":
             a.update(kind="lib" if libprop else ("papers" if _kind(seg, OBJ) == "papers" else "printout"), reveal=round(min(dur - 0.6, at + 1.6), 2))
         elif verb == "window":
-            win = (asset_library.background_info(setting[4:]) or {}).get("anchors", {}).get("window") if lib else None
-            a.update(ox=win[0] if win else min(0.72, mx + 0.26), oy=win[1] if win else 0.42, x=(win[0] if win else min(0.72, mx + 0.26)) - 0.22,
-                     kind="street" if re.search(r"\b(street|road|car)\b", seg) else "sky")
+            win = next(iter(anchors.get("windows") or []), None)
+            if win:        # la ventana del propio decorado: la acción no dibuja otra (antes salían dos, desplazadas)
+                wx, wy, ww, wh = win
+                a.update(ox=round(wx + ww / 2, 4), oy=round(wy + wh / 2, 4), ww=ww, wh=wh, frame=False,
+                         x=round(max(0.14, wx + ww / 2 - (ww / 2 + 0.13)) if wx + ww / 2 > 0.5 else min(0.86, wx + ww / 2 + ww / 2 + 0.13), 4))
+            else:
+                a.update(ox=min(0.72, mx + 0.26), oy=0.42, x=min(0.72, mx + 0.26) - 0.22)
+            a["kind"] = "street" if re.search(r"\b(street|road|car)\b", seg) else "sky"
         elif verb == "sit":
             a.update(kind="stand_up" if re.search(r"\b(stood up|got up|rose)\b", seg) else "sit_down")
         else:
-            a.update(ox=min(0.7, mx + 0.25))
+            door = next(iter(anchors.get("doors") or []), None)
+            if door:       # la puerta del propio decorado: se anima encima de ella, con su tamaño exacto
+                dx, dy, dw, dh = door
+                a.update(ox=round(dx + dw / 2, 4), dw=dw, dh=dh, y=round(dy + dh, 4), x=round(max(0.14, dx - 0.12), 4))
+            else:
+                a.update(ox=min(0.7, mx + 0.25))
         actions.append(a)
         camera = _cam(dur, 1.08, 1.3, (a["x"] + a.get("ox", a["x"] + 0.1)) / 2, floor - 0.22, dur * 0.4)
         sfx += _verb_sfx(typ, a, dur)
@@ -407,7 +432,8 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
                 a.update(src="wall", ox=wall["x"], oy=wall["y"], scale=ms)
                 hide.add(wall["type"])
             elif surf:
-                a.update(src="surface", ox=surf["x"], oy=surf["y"] - 0.02, y=surf["floor"], scale=ms * 1.1)
+                # el objeto se APOYA en el tablero por su base (antes: centro fijo 38 px arriba → los grandes se hundían)
+                a.update(src="surface", ox=surf["x"], oy=round(surf["y"] - _obj_half(a) / H, 4), y=surf["floor"], scale=ms * 1.1)
                 for tp in ITEM_OF.get(obj, ()):
                     hide.add(tp)
             else:                                        # sin anclaje: el objeto ya está en sus manos y sale con él
@@ -487,7 +513,9 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         wrapped = bool(re.search(r"\b(wrapp\w*|conceal\w*|hid\w*|under (?:his|her)|covered)\b", seg))
         if setting == "service_corridor":
             a = {"type": "actor_walk", "at": 0.1, "x": 0.28, "x2": 0.52, "y": floor - 0.005, "dur": round(dur, 2), "scale": 1.05, "period": 1.05,
-                 "scroll": True, "expr": "focused", "glance": round(dur * 0.62, 2), **base}
+                 "scroll": True, "expr": "nervous" if carry else "focused", "glance": round(dur * 0.62, 2), **base}
+            if carry:      # «salió llevando el cuadro»: el objeto de la frase se ve (antes se perdía en este decorado)
+                a.update(carry=True, amp=0.62, kind="bundle" if wrapped else ("lib" if libprop else (_kind(seg, OBJ) or "bundle")), portrait=portrait)
             camera = [{"t": 0, "zoom": 1.22, "x": -40, "y": 60}, {"t": round(dur, 2), "zoom": 1.26, "x": 10, "y": 60, "ease": "inOut"}]
         else:
             path = (figs[0].get("path") or [None])[-1] if figs else None
@@ -508,6 +536,12 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
                  "period": 0.62 if run and not carry else per, "amp": round(amp, 3), "carry": carry, "kind": "bundle" if wrapped else ("lib" if libprop else (_kind(seg, OBJ) or "bundle")), "portrait": portrait, "expr": "nervous" if carry or run else "neutral",
                  "glance": round(dur * 0.45, 2) if carry else None, **base}
             a = {k: v for k, v in a.items() if v is not None}
+            if a["type"] == "actor_run":
+                # zancada de carrera ≈ 2·2·278·sin38°·escala → cruza el ancho del plano en ~1,3 s: entra por un lado en
+                # la palabra que lo dice y sale por el otro (exit=True permite cruzar el borde del encuadre)
+                left = mx < 0.5
+                a.update(x=-0.12 if left else 1.12, x2=1.12 if left else -0.12, exit=True,
+                         at=round(min(max(0.1, _cue(words, V["run"], lead, dur, 0.4)), max(0.1, dur - 1.6)), 2))
             if premium:
                 camera = _cam(dur, 1.12, 1.24, 0.45, 0.66, dur * 0.5)
         sfx += _steps(0.1, a["period"], dur, -14 if a.get("amp", 1) > 0.8 else -16)
@@ -517,6 +551,8 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     for f in figs[1:MAX_PEOPLE]:
         c = casts[f["cast_id"]]
         x, y, s = _figure_place(f)
+        if premium:        # mismo suelo y misma profundidad que el principal → misma escala (antes salía un 11 % menor)
+            y, s = floor, ms
         # regla editorial: nada de conversaciones cara a cara. El segundo personaje hace algo propio (tomar notas,
         # esperar nervioso) mirando a otro lado; solo «señalar» le mira, porque la acción es identificarle.
         sec = {"type": "actor_idle", "at": 0, "x": x, "y": y, "scale": s, "look": costume.look_for(sb, c),
