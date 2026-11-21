@@ -139,18 +139,26 @@ export const RIG_WORLD: Record<string, (a: Action, t: number) => React.ReactNode
   // Premium 2D: una figura articulada descuelga un cuadro; el objeto se mueve con la acción,
   // no es un zoom aplicado a una imagen. Todo se dibuja como vectores SVG 2D.
   painting_lift: (a, t) => {
-    const p = Easing.inOut(Easing.cubic)(clamp01((t - a.at) / (a.dur ?? 2.8)));
+    const elapsed = clamp01((t - a.at) / (a.dur ?? 2.8));
+    // 0-.2: reach and establish grip; .2-.82: weighted lift and rotation;
+    // .82-1: allow the body and canvas to settle without sliding.
+    const travel = Easing.inOut(Easing.cubic)(clamp01((elapsed - .20) / .62));
+    const settle = Easing.out(Easing.cubic)(clamp01((elapsed - .82) / .18));
     const x = (a.x ?? 0.58) * W, y = (a.y ?? 0.6) * H;
     const holderX = x - 235, ground = y + 390;
-    const handY = y + 165 * p, handX = x - 55 * p;
-    const tilt = -14 * p;
+    const shiftX = -55 * travel;
+    const shiftY = 165 * travel - 8 * Math.sin(settle * Math.PI);
+    const tilt = -14 * travel + 2 * Math.sin(settle * Math.PI);
     return <g>
-      <g opacity={1 - p}>
+      <g opacity={travel}>
         <rect x={x - 106} y={y - 154} width={212} height={308} fill="#27241f" stroke="#9a8145" strokeWidth={14}/>
         <rect x={x - 86} y={y - 135} width={172} height={270} fill="#46382f" stroke="#d1a55b" strokeWidth={5}/>
       </g>
-      <RigFigure pose={p < 0.65 ? clips.reach(p) : clips.hold(t)} x={holderX} y={ground} s={0.8} rim="#dbb87c"/>
-      <g transform={`translate(${handX} ${handY}) rotate(${tilt} ${x} ${y})`}>
+      <RigFigure pose={elapsed < 0.82 ? clips.reach(clamp01(elapsed / .82)) : clips.hold(t)}
+        x={holderX - 9 * travel} y={ground} s={0.8} rim="#dbb87c"/>
+      {/* Child coordinates are already in world space: translate by a DELTA,
+          not by x/y a second time (which previously sent the canvas offscreen). */}
+      <g transform={`translate(${shiftX} ${shiftY}) rotate(${tilt} ${x} ${y})`}>
         <rect x={x - 103} y={y - 151} width={206} height={302} fill="#b79455" stroke="#4e3427" strokeWidth={12}/>
         <rect x={x - 78} y={y - 126} width={156} height={252} fill="#51605a" stroke="#d7c39a" strokeWidth={5}/>
         <path d={`M ${x-58} ${y+80} Q ${x} ${y-2} ${x+58} ${y+80} L ${x+64} ${y+108} L ${x-64} ${y+108} Z`} fill="#322c2a"/>
