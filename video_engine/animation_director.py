@@ -209,6 +209,51 @@ def _safe_camera_keys(keys: list[dict], dur: float) -> list[dict]:
     return result
 
 
+def _follow_actor_camera(anim: dict, dur: float, hook: bool = False) -> dict:
+    """Follow on-screen walking without inventing an actor trajectory.
+
+    Only tracked, bounded walks are eligible. ActorActions.tsx advances
+    scroll-enabled actors linearly from x to x2; free-running and exiting
+    actors are intentionally excluded because their positions differ.
+    """
+    if hook or dur < 1.5:
+        return anim
+    candidates = [a for a in anim.get("actions", []) if isinstance(a, dict)
+                  and ((a.get("type") == "actor_walk" and a.get("scroll") is True)
+                       or a.get("type") == "figure_walk")
+                  and not a.get("exit") and a.get("x2") is not None]
+    if not candidates:
+        return anim
+    actor = candidates[0]
+    try:
+        start = float(actor.get("x", 0.5))
+        end = float(actor["x2"])
+        at = max(0.0, float(actor.get("at", 0.0)))
+        travel = max(0.1, float(actor.get("dur", dur - at)))
+    except (TypeError, ValueError):
+        return anim
+    if not (0.08 <= start <= 0.92 and 0.08 <= end <= 0.92):
+        return anim
+    if abs(end - start) < 0.12:
+        return anim
+    stop = min(dur, at + travel)
+    if stop <= at + 0.3:
+        return anim
+    zoom = 1.16
+    # Camera coordinate matches the existing reveal focus convention;
+    # follow only 35% of the actor's lateral travel to retain context.
+    x0 = (start - 0.5) * 1080 * 0.35
+    x1 = (end - 0.5) * 1080 * 0.35
+    keys = [{"t": 0.0, "zoom": zoom, "x": x0, "y": -16},
+            {"t": at, "zoom": zoom, "x": x0, "y": -16, "ease": "linear"},
+            {"t": stop, "zoom": zoom, "x": x1, "y": -16, "ease": "linear"},
+            {"t": dur, "zoom": zoom, "x": x1, "y": -16, "ease": "linear"}]
+    result = dict(anim)
+    result["camera"] = _safe_camera_keys(keys, dur)
+    result["pattern"] = "follow_actor"
+    return result
+
+
 def select_camera_pattern(scene: dict, narration: str, world: dict | None,
                           previous: str | None, index: int, mood: str) -> str:
     """Select a camera intention without random motion or consecutive repeats.
@@ -401,6 +446,10 @@ def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list
                 sc["animation"] = a = av3mod.enhance(sc, a, dur, mood, idx, sb=sb, words=words_by_scene.get(sid, []), lead=lead)
             except Exception as err:  # noqa: BLE001
                 report.setdefault("av3_errors", {})[sid] = str(err)[:160]
+        if sc.get("shot_type", "reconstruction_3d") == "reconstruction_3d":
+            a = _follow_actor_camera(a, dur, bool(sc.get("_hook")))
+            a["camera"] = _safe_camera_keys(a.get("camera") or [], dur)
+            sc["animation"] = a
         report["scenes"][sid] = {"pattern": a.get("pattern"), "actions": [f"{x['type']}@{x['at']}s ({x.get('why')})" for x in a["actions"]],
                                  "ambient": a["ambient"], "bed": a.get("bed"),
                                  **({"atmos": [e["type"] for e in a.get("atmos", [])], "av3_sfx": sum(1 for e in a["sfx"] if e.get("av3"))} if a.get("av3") else {})}
