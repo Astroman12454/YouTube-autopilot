@@ -124,6 +124,12 @@ def assign_sets(sb: dict) -> list[str]:
         if sc.get("shot_type", "reconstruction_3d") != "reconstruction_3d":
             continue
         st = sc.setdefault("staging", {})
+        # Rural period scenes use a dedicated non-graphic composed set before generic office/room selection.
+        from . import rural_crime
+        rural_key = rural_crime.apply(sb, sc)
+        if rural_key:
+            notes.append(f"{sc['scene_id']}: rural period set {rural_key} (generated, locked)")
+            continue
         if st.get("setting") and st["setting"] not in SET_ANCHORS and not str(st["setting"]).startswith("lib:"):
             continue
         name = st.get("setting") or choose_set(sb, sc)
