@@ -8,7 +8,7 @@ import { Ambience } from "./Ambience2D";
 import React from "react";
 import { AbsoluteFill, Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { SceneProps, Figure, Traits } from "./Scene3D";
-import { ComposedBack, ComposedFront } from "./Composer";
+import { ComposedBack, ComposedFront, ComposedSubjectLight } from "./Composer";
 import { GradeOverlay, gradeFilter } from "./Grade";
 import { HookTitle } from "./HookTitle";
 import { ScreenActions, WorldActions, cameraAt } from "./Living";
@@ -1043,6 +1043,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
               {libFront ? <image href={staticFile(`orynax/${libBg}/front.svg`)} x={0} y={0} width={W} height={H} /> : null}
               <WorldActions anim={anim} t={t} layer="front" />
               <Ambience items={props.ambience} t={t} layer="front" uid="v3" />
+              {props.setting === "generated" && spec3 && <ComposedSubjectLight spec={spec3} />}
             </g>
           </svg>
           <SwingShade atmos={atmos} t={t} />
@@ -1114,6 +1115,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {libFront ? <image href={staticFile(`orynax/${libBg}/front.svg`)} x={0} y={0} width={W} height={H} /> : null}
           <WorldActions anim={props.animation} t={t} layer="front" />
           <Ambience items={props.ambience} t={t} layer="front" uid="v2" />
+          {props.setting === "generated" && props.spec && <ComposedSubjectLight spec={props.spec} />}
         </g>
       </svg>
       <ScreenActions anim={props.animation} t={t} />
