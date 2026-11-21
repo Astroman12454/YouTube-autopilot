@@ -1,0 +1,124 @@
+1
+00:00:00,000 --> 00:00:01,180
+In 1999,
+
+2
+00:00:02,020 --> 00:00:04,140
+one infected document spread
+
+3
+00:00:04,140 --> 00:00:05,800
+through offices worldwide.
+
+4
+00:00:06,620 --> 00:00:08,320
+The Melissa virus arrived
+
+5
+00:00:08,320 --> 00:00:09,500
+inside an apparently
+
+6
+00:00:09,500 --> 00:00:11,180
+ordinary Microsoft Word
+
+7
+00:00:11,180 --> 00:00:11,620
+file.
+
+8
+00:00:12,140 --> 00:00:13,980
+When opened, the malicious
+
+9
+00:00:13,980 --> 00:00:15,760
+code used email software
+
+10
+00:00:15,760 --> 00:00:17,160
+to reach contacts.
+
+11
+00:00:17,840 --> 00:00:19,780
+Each new infection helped
+
+12
+00:00:19,780 --> 00:00:21,280
+the virus spread to more
+
+13
+00:00:21,280 --> 00:00:21,940
+computers.
+
+14
+00:00:22,580 --> 00:00:24,300
+Email servers at hundreds of
+
+15
+00:00:24,300 --> 00:00:25,720
+organizations became
+
+16
+00:00:25,720 --> 00:00:26,540
+overloaded.
+
+17
+00:00:27,360 --> 00:00:28,960
+Some systems had to shut
+
+18
+00:00:28,960 --> 00:00:30,320
+down while technicians
+
+19
+00:00:30,320 --> 00:00:31,980
+worked to contain it.
+
+20
+00:00:32,560 --> 00:00:34,340
+The FBI joined investigators
+
+21
+00:00:34,340 --> 00:00:36,000
+searching for the program's
+
+22
+00:00:36,000 --> 00:00:36,440
+creator.
+
+23
+00:00:37,120 --> 00:00:38,600
+An online service provider
+
+24
+00:00:38,600 --> 00:00:39,980
+helped authorities trace
+
+25
+00:00:39,980 --> 00:00:41,540
+important digital clues.
+
+26
+00:00:42,180 --> 00:00:43,340
+Investigators identified
+
+27
+00:00:43,340 --> 00:00:45,260
+programmer David Lee Smith
+
+28
+00:00:45,260 --> 00:00:47,040
+as the virus's author.
+
+29
+00:00:47,740 --> 00:00:49,220
+The outbreak became an early
+
+30
+00:00:49,220 --> 00:00:50,960
+lesson in the dangers of
+
+31
+00:00:50,960 --> 00:00:52,380
+malicious email attachments.
+
