@@ -446,3 +446,14 @@ def test_generated_scene_lights_people_and_foreground_in_both_pipelines():
     # not in the background where it cannot affect actors.
     av3 = scene.split('if (anim?.av3)', 1)[1].split('  return (', 2)[0]
     assert "ComposedSubjectLight" in av3 or scene.count("ComposedSubjectLight") >= 3
+
+
+def test_noir_generated_room_visual_audit_has_actual_light_source():
+    _, scene = plan_case("generated_noir_light")
+    spec = scene["staging"]["spec"]
+    assert scene["staging"]["setting"] == "generated"
+    assert spec["time"] == "night"
+    assert spec["light"]["shadow"] == "hard"
+    assert spec["light"]["x"] == .32
+    assert any(it["layer"] == "front" for it in spec["items"])
+    assert scene["staging"]["figures"] == []
