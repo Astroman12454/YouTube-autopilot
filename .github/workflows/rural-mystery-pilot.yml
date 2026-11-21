@@ -1,14 +1,7 @@
 name: Rural Murder Mystery — Real Visual Pilot
-
+# Development filmstrips are optional and run only on explicit request.
+# Consolidate creative changes into a new production episode instead.
 on:
-  push:
-    branches:
-      - feature/orynax-rural-mystery-engine
-    paths:
-      - video_engine/experiments/rural_pilot.py
-      - .github/workflows/rural-mystery-pilot.yml
-      - video_engine/rural_crime.py
-      - video_engine/render3d/src/Composer.tsx
   workflow_dispatch:
 
 permissions:
