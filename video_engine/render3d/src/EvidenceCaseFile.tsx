@@ -55,7 +55,7 @@ export const EvidenceCaseFile: React.FC<Board2DProps> = (props) => {
         const lineMax = isHero ? 75 : compact ? 40 : 48;
         const lineMin = isHero ? 49 : compact ? 30 : 36;
         const size = Math.max(lineMin,Math.min(lineMax,
-          (isHero?1380:compact?1020:1150)/Math.max(text.length*.62,12)));
+          (isHero?1380:compact?1020:1150)/Math.max(lines[i].length*.62,12)));
         return <div key={i} style={{position:"relative",display:"flex",gap:isHero?20:17,alignItems:"start",
           marginBottom:isHero?43:compact?18:26,padding:isHero?"30px 26px": "13px 10px",
           opacity:canType?1:Math.max(0,fly),
