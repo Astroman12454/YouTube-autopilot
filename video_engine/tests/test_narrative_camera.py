@@ -102,3 +102,31 @@ def test_follow_respects_opening_hook_and_short_shots():
                          "at": .1, "dur": 3.0}], "camera": []}
     assert _follow_actor_camera(anim, 4.0, hook=True) is anim
     assert _follow_actor_camera(anim, 1.0) is anim
+
+
+def test_figure_walk_follow_matches_eased_rig_trajectory():
+    from math import cos, pi
+    anim = {"pattern": "push", "camera": [],
+            "actions": [{"type": "figure_walk", "x": .25, "x2": .75,
+                         "at": .2, "dur": 3.0}]}
+    result = _follow_actor_camera(anim, 4.0)
+    keys = result["camera"]
+    assert len(keys) <= 6
+    assert result["pattern"] == "follow_actor"
+    assert all(a["t"] < b["t"] for a, b in zip(keys, keys[1:]))
+    # Middle sample follows the same sinusoidal interpolation as Rig.tsx.
+    half = next(k for k in keys if abs(k["t"] - 1.7) < .01)
+    assert abs(half["x"]) < .11
+    quarter = next(k for k in keys if abs(k["t"] - .95) < .01)
+    target = ((.25 - .5) * 1080 * .35 + (.75 - .25) * 1080 * .35 *
+              (1 - cos(pi * .25)) / 2)
+    assert abs(quarter["x"] - target) < .12
+
+
+def test_figure_walk_follow_does_not_get_ahead_on_truncated_shot():
+    anim = {"actions": [{"type": "figure_walk", "x": .2, "x2": .8,
+                         "at": .2, "dur": 6.0}], "camera": []}
+    result = _follow_actor_camera(anim, 3.0)
+    assert result["pattern"] == "follow_actor"
+    last_x = result["camera"][-1]["x"]
+    assert last_x < 0
