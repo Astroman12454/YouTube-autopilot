@@ -428,6 +428,6 @@ def test_actor_at_obstacle_edge_can_walk_away_without_being_frozen():
 
 
 def test_direct_rig_visual_audits_do_not_draw_duplicate_storyboard_actors():
-    src = (ROOT / "experiments" / "physics_audit.py").read_text()
+    src = (SRC.parents[1] / "experiments" / "physics_audit.py").read_text()
     assert 'sb["scenes"][0]["staging"]["figures"] = []' in src
     assert 'sc["staging"]["figures"] = []' in src
