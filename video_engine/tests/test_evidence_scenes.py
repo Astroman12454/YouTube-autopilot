@@ -166,3 +166,10 @@ def test_specials_have_prominent_authenticity_disclaimers():
     assert "NOT TO SCALE" in src
     assert "NOT ORIGINAL PRESS" in src
     assert "NO SYNTHETIC MUGSHOT" in src
+
+
+def test_newspaper_uses_large_text_not_tiny_two_column_body():
+    src = (REPO / "video_engine/render3d/src/EvidenceSpecials.tsx").read_text()
+    assert 'gridTemplateColumns:v===2?"1fr":"1fr 1fr"' not in src
+    assert 'fontSize:i===0?clamp(' in src
+    assert 'overflowWrap:"anywhere"' in src
