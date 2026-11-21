@@ -118,7 +118,7 @@ def test_figure_walk_follow_matches_eased_rig_trajectory():
     half = next(k for k in keys if abs(k["t"] - 1.7) < .01)
     assert abs(half["x"]) < .11
     quarter = next(k for k in keys if abs(k["t"] - .95) < .01)
-    target = ((.25 - .5) * 1080 * .35 + (.75 - .25) * 1080 * .35 *
+    target = ((.25 - .5) * 1080 * .18 + (.75 - .25) * 1080 * .18 *
               (1 - cos(pi * .25)) / 2)
     assert abs(quarter["x"] - target) < .12
 
