@@ -183,6 +183,32 @@ def _camera(pattern: str, dur: float, focus: tuple[float, float] | None, cue: fl
     return [{"t": 0, "zoom": 1.05, "x": 0, "y": 0}, {"t": dur, "zoom": 1.2, "x": 0, "y": -20, "ease": "inOut"}]
 
 
+def _safe_camera_keys(keys: list[dict], dur: float) -> list[dict]:
+    """Protect subjects from edge-clipping without exposing empty canvas.
+
+    Mirrors the virtual camera's pan bounds in Living.tsx (1080x1920).
+    Restricts authored travel to 70% of that budget so actors/props near
+    the scene margins retain some visual breathing room.
+    """
+    if not keys:
+        return []
+    result: list[dict] = []
+    for key in keys:
+        zoom = min(1.6, max(1.02, float(key["zoom"])))
+        t = round(min(max(float(key["t"]), 0.0), max(dur, 0.0)), 2)
+        max_x = ((zoom - 1) * 1080 / (2 * zoom)) * 0.7
+        max_y = ((zoom - 1) * 1920 / (2 * zoom)) * 0.7
+        safe = {**key, "t": t, "zoom": round(zoom, 3),
+                "x": round(max(-max_x, min(max_x, float(key.get("x", 0)))), 1),
+                "y": round(max(-max_y, min(max_y, float(key.get("y", 0)))), 1)}
+        if result and t <= result[-1]["t"]:
+            # The later key wins; zero-duration easing causes visual jumps.
+            result[-1] = safe
+        else:
+            result.append(safe)
+    return result
+
+
 def select_camera_pattern(scene: dict, narration: str, world: dict | None,
                           previous: str | None, index: int, mood: str) -> str:
     """Select a camera intention without random motion or consecutive repeats.
@@ -197,7 +223,7 @@ def select_camera_pattern(scene: dict, narration: str, world: dict | None,
     combined = voice + " " + visual
     # A close inspection should feel like an investigation, not a random pan.
     detail = ("fingerprint", "clue", "detail", "inscription", "evidence",
-              "photograph", "photograph", "letter", "discovered", "found")
+              "photograph", "letter", "discovered", "found")
     setting = ("landscape", "city", "street", "island", "building", "arrived",
                "approached", "entered", "location", "shore")
     aftermath = ("vanished", "missing", "disappeared", "never returned",
@@ -281,8 +307,9 @@ def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx
     # 4) cámara: revelación hacia la acción principal si está en el mundo; si no, patrón que no repite el anterior
     world = next((a for a in actions if a["type"] in WORLD_ACTIONS and a["type"] not in ("light_on", "light_off", "shadow_pass")), None)
     pattern = select_camera_pattern(scene, text, world, prev_cam, idx, mood)
-    camera = _camera(pattern, dur, (world["x"], world["y"]) if world and pattern == "reveal" else None,
-                     world["at"] if world and pattern == "reveal" else None, hook)
+    camera = _safe_camera_keys(
+        _camera(pattern, dur, (world["x"], world["y"]) if world and pattern == "reveal" else None,
+                world["at"] if world and pattern == "reveal" else None, hook), dur)
     # 5) sonido
     sfx = []
     for a in actions:
@@ -329,6 +356,7 @@ def sanitize(anim: dict, dur: float) -> dict | None:
         out["actions"].append(b)
     if anim.get("pixi_fx") in ("rain", "dust"):
         out["pixi_fx"] = anim["pixi_fx"]
+    out["camera"] = _safe_camera_keys(out["camera"], dur)
     out["ambient"] = [x for x in (anim.get("ambient") or []) if x in AMBIENTS][:2]
     out["sfx"] = [s for s in (anim.get("sfx") or []) if isinstance(s, dict) and s.get("sound")][:4]
     return out
