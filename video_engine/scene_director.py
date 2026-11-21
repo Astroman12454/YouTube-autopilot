@@ -21,11 +21,13 @@ FLOOR_TYPES = ["table", "desk", "counter", "chair", "armchair", "sofa", "bed", "
                "tv_crt", "boxes", "crate", "barrel", "safe", "trash_can", "bench", "streetlamp", "tree", "pine", "bush",
                "fence", "car_sedan", "car_police", "van", "mailbox", "phone_booth", "hydrant", "door", "rock", "tent",
                "boat", "raft", "rug", "coat_rack", "stretcher", "podium", "dummy_bed", "raincoat_raft", "ladder", "shredder",
-               "file_boxes", "camera_tripod", "marquee", "vault_door"]
+               "file_boxes", "camera_tripod", "marquee", "vault_door", "farmhouse", "rustic_table", "stool",
+               "rustic_chest", "hay_bale", "oil_lantern", "farm_mattock", "mud_tracks", "old_latch"]
 TOP_TYPES = ["phone", "typewriter", "desk_lamp", "papers", "cash", "bottle", "computer_crt", "cash_register", "radio",
              "ashtray", "briefcase", "spoon_tools", "dummy_head", "ledger", "headphones", "magnifier", "ransom_note"]
 WALL_TYPES = ["window", "blinds", "frame", "empty_frame", "clock", "wall_shelf", "sign", "poster", "monitors", "mirror",
-              "bars", "map_pinned", "vent_grille", "ticker_board", "two_way_mirror", "wanted_poster"]
+              "bars", "map_pinned", "vent_grille", "ticker_board", "two_way_mirror", "wanted_poster",
+              "barn_beam", "barn_crossbeam", "shutter_window"]
 FRONT_OK = {"chair", "armchair", "plant", "rock", "bush", "trash_can", "crate", "boxes", "barrel", "hydrant", "table", "rug",
             "raincoat_raft", "file_boxes", "shredder"}
 WALL_STYLES = ["plain", "paneled", "brick", "stone", "wallpaper", "tiles", "concrete"]
