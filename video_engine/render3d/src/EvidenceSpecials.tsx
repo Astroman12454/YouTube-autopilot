@@ -66,12 +66,19 @@ export const EvidenceNewspaper:React.FC<Board2DProps> = p=>{
       <div style={{fontFamily:"Georgia,serif",fontWeight:900,fontSize:clamp(870/Math.max(title.length*.47,12),44,84),
         lineHeight:1.05,marginTop:35,marginBottom:35,overflowWrap:"anywhere"}}>{title}</div>
       <div style={{height:9,background:"#953a2b",width:230,marginBottom:45}}/>
-      <div style={{display:"grid",gridTemplateColumns:v===2?"1fr":"1fr 1fr",columnGap:30}}>
+      <div style={{marginTop:25}}>
         {lines.map((line,i)=>{
-          const a=clamp(spring({frame:f-6-i*6,fps,config:{damping:16}}),0,1);
-          return <div key={i} style={{borderTop:i%2===0?"3px solid #6c655a":"none",paddingTop:20,marginBottom:36,
-            opacity:a,fontFamily:i===0?"Georgia,serif":mono,fontWeight:i===0?700:400,
-            fontSize:clamp(700/Math.max(line.length*.64,12),25,42),lineHeight:1.3,overflowWrap:"anywhere"}}>{line}</div>;
+          const a=clamp(spring({frame:f-6-i*9,fps,config:{damping:16}}),0,1);
+          return <div key={i} style={{
+            borderTop:i===0?"6px solid #302720":"3px solid #8f8471",
+            paddingTop:i===0?35:25,marginBottom:i===0?60:37,
+            opacity:a,transform:`translateX(${(1-a)*45}px)`,
+            display:"flex",gap:23,alignItems:"flex-start"}}>
+            <div style={{width:10,alignSelf:"stretch",background:i===0?"#a43c2d":"#8b7f6d",flexShrink:0}}/>
+            <div style={{fontFamily:i===0?"Georgia,serif":mono,fontWeight:i===0?800:600,
+              fontSize:i===0?clamp(1100/Math.max(line.length*.42,12),43,66):clamp(1050/Math.max(line.length*.46,12),34,49),
+              lineHeight:1.22,overflowWrap:"anywhere"}}>{line}</div>
+          </div>;
         })}
       </div>
       <div style={{position:"absolute",bottom:65,left:70,right:70,borderTop:"2px solid #6c655a",paddingTop:18,
