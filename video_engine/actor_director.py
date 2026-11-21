@@ -17,7 +17,7 @@ from __future__ import annotations
 import math
 import re
 
-from . import asset_library, costume
+from . import asset_library, costume, synced_audio
 
 W, H = 1080, 1920
 GROUND = 1390
@@ -283,6 +283,8 @@ def _obj_half(a: dict) -> float:
 def _verb_sfx(typ: str, a: dict, dur: float) -> list[dict]:
     """Sonido ligado a la acción (mismo instante que el gesto)."""
     at = float(a.get("at", 0.2))
+    if typ in ("actor_run", "actor_walk", "actor_door", "actor_write", "actor_work", "actor_stash", "actor_take"):
+        return synced_audio.events_for_action(a, dur)
     if typ == "actor_run":
         return _steps(at, a.get("period", 0.62) / 2, dur, -13)
     if typ == "actor_door":
@@ -444,7 +446,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         if a["type"] == "actor_take":
             a["face"] = 1 if a["ox"] >= mx else -1
             camera = _cam(dur, 1.08, 1.32, a["ox"] - 0.08 * a["face"], a["oy"] + 0.08, at + d * 0.32)
-            sfx.append({"sound": "metal_scrape" if a["src"] == "wall" else "paper_slide", "at": round(at + d * 0.36, 2), "gain_db": -15, "av3": True})
+            sfx += synced_audio.events_for_action(a, dur)
             sfx += _steps(at, 0.8, dur, -16, end=at + d * 0.2)
         else:
             sfx += _steps(0.1, 1.1, dur, -15)
@@ -463,9 +465,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         else:
             a.update(container=cont or ("trunk" if re.search(r"\b(room|home|apartment)\b", seg) else "crate"), cx=min(0.75, mx + 0.25), cy=floor)
         camera = _cam(dur, 1.1, 1.3, a["cx"] - 0.12, a["cy"] - 0.12, 0.2 + d * 0.3)
-        sfx += [{"sound": "door_creak", "at": round(0.2 + d * 0.12, 2), "gain_db": -12, "av3": True},
-                {"sound": "paper_slide", "at": round(0.2 + d * 0.45, 2), "gain_db": -12, "av3": True},
-                {"sound": "stamp", "at": round(0.2 + d * 0.84, 2), "gain_db": -12, "av3": True}]
+        sfx += synced_audio.events_for_action(a, dur)
         actions.append(a)
     elif verb == "write":
         a = {"type": "actor_write", "at": 0.25, "dur": round(dur - 0.2, 2), "scale": ms, **base}
@@ -478,10 +478,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         else:
             a.update(ox=min(0.7, mx + 0.22), y=floor, desk=True)
         camera = _cam(dur, 1.14, 1.4, a["ox"] + 0.02, (a.get("oy") or a["y"] - 0.13) - 0.06, dur * 0.4)
-        t = 0.25
-        while t < 0.25 + (dur - 0.2) * 0.82 - 0.3:
-            sfx.append({"sound": "paper_slide", "at": round(t, 2), "gain_db": -20, "av3": True})
-            t += 1.4
+        sfx += synced_audio.events_for_action(a, dur)
         actions.append(a)
     elif verb == "work":
         surf = next((s_ for s_ in anchors["surface"]), None)
@@ -495,10 +492,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             a.update(ox=surf["x"], oy=surf["y"], face=1 if surf["x"] >= mx else -1)
         actions.append(a)
         camera = _cam(dur, 1.12, 1.32, a.get("ox", mx + 0.1), (a.get("oy") or floor - 0.15), dur * 0.35)
-        t = a["at"]
-        while t < dur - 0.2:
-            sfx.append({"sound": "metal_scrape" if a["kind"] == "carve" else "paper_slide", "at": round(t, 2), "gain_db": -20, "av3": True})
-            t += 0.9
+        sfx += synced_audio.events_for_action(a, dur)
     elif verb in ("phone", "read", "point", "talk", "idle"):
         typ = {"phone": "actor_phone", "read": "actor_read", "point": "actor_point", "talk": "actor_talk", "idle": "actor_idle"}[verb]
         at = 0.2 if verb in ("idle", "talk") else _cue(words, V[verb], lead, dur, 0.3)
@@ -546,7 +540,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
                          at=round(min(max(0.1, _cue(words, V["run"], lead, dur, 0.4)), max(0.1, dur - 1.6)), 2))
             if premium:
                 camera = _cam(dur, 1.12, 1.24, 0.45, 0.66, dur * 0.5)
-        sfx += _steps(0.1, a["period"], dur, -14 if a.get("amp", 1) > 0.8 else -16)
+        sfx += synced_audio.events_for_action(a, dur)
         actions.append(a)
 
     # personajes secundarios: actúan en reposo y miran al protagonista
