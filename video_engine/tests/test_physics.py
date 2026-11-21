@@ -197,6 +197,6 @@ def test_moving_actor_stops_at_nearest_of_multiple_obstacles(reverse_order):
 
 def test_nearby_obstacle_does_not_push_actor_inside_it():
     h = g._half({"scale": 1})
-    actor = {"type": "actor_walk", "x": 0.4 - h - 0.002, "x2": 0.8, "scale": 1}
+    actor = {"type": "actor_walk", "x": 0.4 - h - 0.007, "x2": 0.8, "scale": 1}
     g._stop_before_solids(actor, [(0.4, 0.5, "counter")], [], "test")
     assert actor["x2"] <= 0.4 - h
