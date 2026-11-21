@@ -107,7 +107,9 @@ const Item: React.FC<{ it: BoardItem; i: number; appear: number; at?: number[]; 
     fontFamily: HAND, fontStyle: "italic", boxShadow: hero ? "0 18px 44px rgba(0,0,0,.60)" : "0 10px 24px rgba(0,0,0,.45)",
   };
   if (it.type === "stamp") {
-    return <div style={{ ...base, left: Math.min(x, 380), border: "8px solid #b3261e", color: "#b3261e", padding: "12px 26px", fontSize: fitFont(it.text, 560, 50), whiteSpace: "nowrap",
+    return <div style={{ ...base, left: x, maxWidth: compact ? 270 : 395, boxSizing: "border-box",
+      border: "8px solid #b3261e", color: "#b3261e", padding: compact ? "10px 12px" : "12px 20px",
+      fontSize: fitFont(it.text, compact ? 220 : 335, compact ? 34 : 50), whiteSpace: "nowrap",
       fontWeight: 800, fontStyle: "normal", letterSpacing: 6, boxShadow: "none", background: "rgba(255,255,255,.06)" }}>{it.text}</div>;
   }
   if (it.type === "photo_placeholder") {
