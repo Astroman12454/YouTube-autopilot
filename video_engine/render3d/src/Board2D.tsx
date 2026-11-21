@@ -8,6 +8,7 @@ import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { GradeOverlay, gradeFilter } from "./Grade";
 import { HookTitle } from "./HookTitle";
+import { EvidenceCaseFile } from "./EvidenceCaseFile";
 
 export type BoardItem = { type: "note" | "document" | "stamp" | "photo_placeholder"; text: string };
 export type Board2DProps = {
@@ -28,6 +29,11 @@ export type Board2DProps = {
   hook?: boolean;
   mood?: string;
   hook_text?: string | null;
+  evidence_family?: "case_file" | "evidence_board" | "timeline";
+  layout_variant?: number;
+  layout_seed?: number;
+  hero_index?: number;
+  layout_positions?: number[][];
 };
 
 export const defaultBoardProps: Board2DProps = {
@@ -93,12 +99,12 @@ export const Pictogram: React.FC<{ kind: string }> = ({ kind }) => {
   return <svg width={300} height={300} viewBox="0 0 300 300">{g[kind] ?? g.boxes}</svg>;
 };
 
-const Item: React.FC<{ it: BoardItem; i: number; appear: number }> = ({ it, i, appear }) => {
-  const [x, y] = POS[i % POS.length];
+const Item: React.FC<{ it: BoardItem; i: number; appear: number; at?: number[]; hero?: boolean }> = ({ it, i, appear, at, hero }) => {
+  const [x, y] = at ?? POS[i % POS.length];
   const rot = ((i * 37) % 9) - 4;
   const base: React.CSSProperties = {
     position: "absolute", left: x, top: y, transform: `rotate(${rot}deg) scale(${appear})`, opacity: Math.min(1, appear * 1.3),
-    fontFamily: HAND, fontStyle: "italic", boxShadow: "0 10px 24px rgba(0,0,0,.45)",
+    fontFamily: HAND, fontStyle: "italic", boxShadow: hero ? "0 18px 44px rgba(0,0,0,.60)" : "0 10px 24px rgba(0,0,0,.45)",
   };
   if (it.type === "stamp") {
     return <div style={{ ...base, left: Math.min(x, 380), border: "8px solid #b3261e", color: "#b3261e", padding: "12px 26px", fontSize: fitFont(it.text, 560, 50), whiteSpace: "nowrap",
@@ -195,6 +201,10 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
     );
   }
 
+  if (props.evidence_family === "case_file") {
+    return <EvidenceCaseFile {...props} />;
+  }
+
   if (props.shot_type === "document") {
     const lines = props.lines ?? [];
     // Evidencia documental estática: texto completo; solo teclear si el plano lo solicita.
@@ -286,19 +296,20 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
 
   const items = props.items ?? [];
   const appearAt = (i: number) => spring({ frame: frame + 4 - i * 4, fps, config: { damping: 12 } });
-  const center = (i: number) => { const [x, y] = POS[i % POS.length]; return [x + 170, y + 70]; };
+  const positions = props.layout_positions ?? POS;
+  const center = (i: number) => { const [x, y] = positions[i % positions.length] ?? POS[i % POS.length]; return [x + 170, y + 70]; };
   return (
     <AbsoluteFill style={{ background: "#7a5a3a" }}>
       <AbsoluteFill style={{ transform: `scale(${zoom})`,
         background: "radial-gradient(circle at 30% 20%, #b0895c, #8a6640 60%, #6b4c2f)" }}>
         <svg width={1080} height={1920} style={{ position: "absolute" }}>
-          {(props.links ?? []).map(([a, b], k) => {
+          {(props.links ?? []).filter(([a,b]) => a >= 0 && b >= 0 && a < items.length && b < items.length).map(([a, b], k) => {
             const t = Math.min(1, Math.max(0, appearAt(Math.max(a, b)) ));
             const [x1, y1] = center(a); const [x2, y2] = center(b);
             return <line key={k} x1={x1} y1={y1} x2={x1 + (x2 - x1) * t} y2={y1 + (y2 - y1) * t} stroke="#c0221b" strokeWidth={6} />;
           })}
         </svg>
-        {items.map((it, i) => <Item key={i} it={it} i={i} appear={appearAt(i)} />)}
+        {items.slice(0, 7).map((it, i) => <Item key={i} it={it} i={i} at={positions[i]} hero={i === (props.hero_index ?? 0)} appear={appearAt(i)} />)}
         {props.title ? <div style={{ position: "absolute", top: 230, left: 0, right: 0, textAlign: "center", fontFamily: HAND,
           fontStyle: "italic", fontSize: fitFont(props.title, 900, 64, 36), color: "#fff", textShadow: "0 3px 10px #000" }}>{props.title}</div> : null}
       </AbsoluteFill>
