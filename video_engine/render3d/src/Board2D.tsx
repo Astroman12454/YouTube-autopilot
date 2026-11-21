@@ -99,7 +99,7 @@ export const Pictogram: React.FC<{ kind: string }> = ({ kind }) => {
   return <svg width={300} height={300} viewBox="0 0 300 300">{g[kind] ?? g.boxes}</svg>;
 };
 
-const Item: React.FC<{ it: BoardItem; i: number; appear: number; at?: number[]; hero?: boolean }> = ({ it, i, appear, at, hero }) => {
+const Item: React.FC<{ it: BoardItem; i: number; appear: number; at?: number[]; hero?: boolean; compact?: boolean }> = ({ it, i, appear, at, hero, compact }) => {
   const [x, y] = at ?? POS[i % POS.length];
   const rot = ((i * 37) % 9) - 4;
   const base: React.CSSProperties = {
@@ -112,15 +112,15 @@ const Item: React.FC<{ it: BoardItem; i: number; appear: number; at?: number[]; 
   }
   if (it.type === "photo_placeholder") {
     // antes: rectángulo gris vacío ("foto" sin contenido). Ahora: pictograma ilustrado del objeto mencionado.
-    return <div style={{ ...base, background: "#f4f1ea", padding: "18px 18px 76px", width: 320 }}>
-      <div style={{ height: 250, background: "radial-gradient(circle at 50% 40%, #efe6d2, #cdbf9f)", display: "flex", justifyContent: "center", alignItems: "center" }}>
-        <div style={{ transform: "scale(0.8)" }}><Pictogram kind={pictoFor(it.text) ?? "boxes"} /></div>
+    return <div style={{ ...base, background: "#f4f1ea", padding: compact ? "12px 12px 50px" : "18px 18px 76px", width: compact ? 280 : 320 }}>
+      <div style={{ height: compact ? 170 : 250, background: "radial-gradient(circle at 50% 40%, #efe6d2, #cdbf9f)", display: "flex", justifyContent: "center", alignItems: "center" }}>
+        <div style={{ transform: `scale(${compact ? 0.55 : 0.8})` }}><Pictogram kind={pictoFor(it.text) ?? "boxes"} /></div>
       </div>
-      <div style={{ position: "absolute", bottom: 16, left: 0, right: 0, textAlign: "center", fontSize: fitFont(it.text, 290, 28, 20), color: "#222", padding: "0 8px" }}>{it.text}</div>
+      <div style={{ position: "absolute", bottom: 16, left: 0, right: 0, textAlign: "center", fontSize: fitFont(it.text, compact ? 245 : 290, 28, 20), color: "#222", padding: "0 8px" }}>{it.text}</div>
     </div>;
   }
   const bg = it.type === "note" ? "#f3d36b" : "#efe9dc";
-  return <div style={{ ...base, background: bg, padding: "26px 30px", maxWidth: 400, fontSize: fitFont(it.text, 340, 50), color: "#1b1b1b", lineHeight: 1.15 }}>{it.text}</div>;
+  return <div style={{ ...base, background: bg, padding: compact ? "18px 22px" : "26px 30px", maxWidth: compact ? 280 : 400, fontSize: fitFont(it.text, compact ? 240 : 340, compact ? 38 : 50), color: "#1b1b1b", lineHeight: 1.15 }}>{it.text}</div>;
 };
 
 const Board2DInner: React.FC<Board2DProps> = (props) => {
@@ -297,7 +297,8 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
   const items = props.items ?? [];
   const appearAt = (i: number) => spring({ frame: frame + 4 - i * 4, fps, config: { damping: 12 } });
   const positions = props.layout_positions ?? POS;
-  const center = (i: number) => { const [x, y] = positions[i % positions.length] ?? POS[i % POS.length]; return [x + 170, y + 70]; };
+  const compact = items.length >= 5;
+  const center = (i: number) => { const [x, y] = positions[i % positions.length] ?? POS[i % POS.length]; return [x + (compact ? 140 : 170), y + 70]; };
   return (
     <AbsoluteFill style={{ background: "#7a5a3a" }}>
       <AbsoluteFill style={{ transform: `scale(${zoom})`,
@@ -309,7 +310,7 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
             return <line key={k} x1={x1} y1={y1} x2={x1 + (x2 - x1) * t} y2={y1 + (y2 - y1) * t} stroke="#c0221b" strokeWidth={6} />;
           })}
         </svg>
-        {items.slice(0, 7).map((it, i) => <Item key={i} it={it} i={i} at={positions[i]} hero={i === (props.hero_index ?? 0)} appear={appearAt(i)} />)}
+        {items.slice(0, 7).map((it, i) => <Item key={i} it={it} i={i} at={positions[i]} compact={compact} hero={i === (props.hero_index ?? 0)} appear={appearAt(i)} />)}
         {props.title ? <div style={{ position: "absolute", top: 230, left: 0, right: 0, textAlign: "center", fontFamily: HAND,
           fontStyle: "italic", fontSize: fitFont(props.title, 900, 64, 36), color: "#fff", textShadow: "0 3px 10px #000" }}>{props.title}</div> : null}
       </AbsoluteFill>
