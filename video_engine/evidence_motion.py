@@ -49,7 +49,7 @@ def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
         entries = (board.get("events") or [])[:7]
         for i in range(len(entries)):
             # Board2D: spring starts at frame 4 + i * durationInFrames*.5/n
-            add(round(4 + i * count_frames * .5 / max(1, len(entries))), "pin", .11)
+            add(math.ceil(4 + i * count_frames * .5 / max(1, len(entries))), "pin", .11)
     elif family == "map_pins":
         points = (board.get("points") or [])[:6]
         for i in range(len(points)):
