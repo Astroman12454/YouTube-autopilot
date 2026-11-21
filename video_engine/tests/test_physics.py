@@ -476,3 +476,30 @@ def test_contact_shadow_regression_scene_has_three_furniture_depths():
     assert spec["kind"] == "interior"
     assert {item["layer"] for item in spec["items"]} == {"back", "mid", "front"}
     assert spec["light"]["x"] == .2
+
+
+def test_generated_set_midground_uses_distinct_parallax_transform():
+    composer = (SRC / "Composer.tsx").read_text()
+    scene = (SRC / "Scene2D.tsx").read_text()
+    assert 'part?: "base" | "rest" | "mid"' in composer
+    assert 'part === "mid" && placeFloor(items, "mid", t, spec)' in composer
+    assert 'part === undefined && placeFloor(items, "mid", t, spec)' in composer
+    assert "const zoomMid = zoomBg + (zoomFg - zoomBg) * 0.58" in scene
+    # The split is used in AV3 and legacy render paths. The midground
+    # isn't repeated in the background pass or rendered twice in the foreground.
+    assert scene.count('part="mid"') == 2
+    assert scene.count('tf(zoomMid)') == 2
+    assert scene.count('part="rest"') == 2
+    assert scene.count('part="base"') == 2
+
+
+def test_generated_architecture_parallax_filmstrip_has_three_layers_and_pan():
+    _, scene = plan_case("generated_architecture_parallax")
+    spec = scene["staging"]["spec"]
+    assert scene["staging"]["setting"] == "generated"
+    assert scene["staging"]["camera"] == "pan_right"
+    assert spec["time"] == "day"
+    assert spec["wall"]["style"] == "plain"
+    assert {item["layer"] for item in spec["items"]} == {"back", "mid", "front"}
+    src = (SRC / "Composer.tsx").read_text()
+    assert "Architectural trim adds scale cues" in src
