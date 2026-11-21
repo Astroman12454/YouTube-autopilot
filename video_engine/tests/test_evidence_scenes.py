@@ -107,3 +107,9 @@ def test_animation_director_applies_evidence_planner():
     planned = out["scenes"][0]["board"]
     assert planned["evidence_family"] == "evidence_board"
     assert len(planned["layout_positions"]) == 4
+
+
+def test_stamp_keeps_its_own_layout_slot_instead_of_overlapping_notes():
+    render_src = (REPO / "video_engine/render3d/src/Board2D.tsx").read_text()
+    assert 'left: Math.min(x, 380)' not in render_src
+    assert 'left: x, maxWidth: compact ? 270 : 395' in render_src
