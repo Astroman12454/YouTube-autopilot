@@ -221,3 +221,22 @@ def test_stash_hands_blend_between_lid_and_object_instead_of_teleporting():
     assert "const returnToLid = io(seg(u, 0.66, 0.78))" in src
     assert "const handNear = blendHand(objectNear, lidEdge)" in src
     assert "const handFar = blendHand(objectFar, lidFar)" in src
+
+
+def test_large_painting_grips_do_not_require_an_impossibly_long_arm():
+    """El cuadro se sostiene desde el borde cercano, no el extremo inaccesible."""
+    src = (SRC / "ActorActions.tsx").read_text()
+    assert "gFar = grip(dir * (half - 6)" not in src
+    assert "gFar = grip(-dir * farInset" in src
+    painting_half = 120  # OBJ_DIM.painting; ancho completo = 240 px
+    scale = 1.1
+    # Separación horizontal entre el actor y los agarres, en espacio local.
+    actor_x = -(painting_half + 65) * scale
+    near_x = -(painting_half - 6)
+    far_x = -min(painting_half * 0.35, 42)
+    near_dist = abs(near_x - actor_x) / scale
+    far_dist = abs(far_x - actor_x) / scale
+    arm_reach = 112 + 104
+    assert near_dist < arm_reach and far_dist < arm_reach
+    old_far_dist = abs((painting_half - 6) - actor_x) / scale
+    assert old_far_dist > arm_reach  # confirma la regresión original
