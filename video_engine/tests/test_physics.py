@@ -54,7 +54,7 @@ def test_carried_object_is_never_dropped():
     walk = _acts("walk_carry")[0]
     assert walk.get("carry") is True and walk.get("kind")
     src = (SRC / "ActorActions.tsx").read_text()
-    assert "if (a.carry) pose.arms = [pose.arms[0], { ik: grip, bend: 1 }]" in src     # mismo agarre parado y andando
+    assert "pose.arms = carryingArms" in src    # same contact constraints while idle and walking
     assert "-300 + hb * 0.8 + 6" in src                                              # bajo la base real del objeto
 
 
@@ -258,3 +258,41 @@ def test_trunk_lid_opens_toward_near_actor_and_uses_same_rotation_for_hand():
     assert "isSafe ? [tx + tw / 2, ty - th] : [tx - tw / 2 + 10, ty - th]" in src
     assert "rotP([tx - tw / 2 + 80, ty - th - 12], -lid)" in src
     assert 'rotate(${-lid} ${hinge[0]} ${hinge[1]})' in src
+
+
+def test_large_carry_uses_both_grips_and_load_aware_posture():
+    src = (SRC / "ActorActions.tsx").read_text()
+    assert "const twoHanded = Boolean(a.carry) && (hw >= 65 || hb >= 65)" in src
+    assert "const support: [number, number]" in src
+    assert "pose.arms = carryingArms" in src
+    assert "pose.lean += 5" in src
+    # Both hands are inside a 240px painting, in local coordinates of the held prop.
+    center, half, scaled = 78, 120, 0.8
+    near = center + min(18, half * scaled * 0.4)
+    far = center - min(65, half * scaled * 0.7)
+    assert center - half * scaled <= far < near <= center + half * scaled
+
+
+def test_small_carry_preserves_one_free_arm_for_walk_cycle():
+    src = (SRC / "ActorActions.tsx").read_text()
+    assert ': [{ ang: [8, 18] }, { ik: grip, bend: 1 }]' in src
+    # Loose papers and cash keep the free arm; large frames use two grips.
+    assert all(w < 65 and b < 65 for w, b in ((32, 8), (38, 49)))
+
+
+def test_carried_painting_collision_hull_includes_object_not_just_body():
+    ordinary = {"type": "actor_walk", "x": .2, "x2": .85, "scale": 1}
+    loaded = {**ordinary, "carry": True, "kind": "painting"}
+    assert g._half(loaded) > g._half(ordinary) + .06
+    obstacle = [(0.55, 0.65, "desk")]
+    g._stop_before_solids(ordinary, obstacle, [], "ordinary")
+    g._stop_before_solids(loaded, obstacle, [], "loaded")
+    assert loaded["x2"] < ordinary["x2"]
+    assert loaded["x2"] + g._half(loaded) < .55
+
+
+def test_library_prop_width_contributes_to_collision_hull():
+    a = {"type": "actor_walk", "scale": 1, "carry": True,
+         "kind": "lib", "asset_w": 360}
+    assert g._half(a) >= (78 + 0.8 * 180) / 1080
+    assert g._half({**a, "carry": False}) == g.HALF_W

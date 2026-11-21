@@ -105,12 +105,25 @@ function actorWalk(a: AA, t: number) {
   // con carga, la mano cercana sujeta el bulto por debajo SIEMPRE (parado o andando): sin saltos entre fotogramas
   const [hw, hb] = objDim(a);
   const grip: [number, number] = [78 + Math.min(18, hw * 0.8 * 0.4), -300 + hb * 0.8 + 6];   // bajo la base real del objeto (escala 0,8)
-  const pose: Pose = arrived || !moving ? standPose(t, a.carry ? [{ ang: [8, 18] }, { ik: grip, bend: 1 }] : undefined)
+  // A broad, heavy prop needs support from BOTH arms while walking and standing.
+  // The grips are expressed in the very same local coordinates as the rendered prop.
+  const twoHanded = Boolean(a.carry) && (hw >= 65 || hb >= 65);
+  const support: [number, number] = [78 - Math.min(65, hw * 0.8 * 0.7), -300 + hb * 0.8 + 6];
+  const carryingArms: Pose["arms"] = twoHanded
+    ? [{ ik: support, bend: 1 }, { ik: grip, bend: 1 }]
+    : [{ ang: [8, 18] }, { ik: grip, bend: 1 }];
+  const pose: Pose = arrived || !moving ? standPose(t, a.carry ? carryingArms : undefined)
     : { ...base, legs: base.legs.map(([th, kn]) => [th * amp, kn * (0.6 + 0.4 * amp)]) as Pose["legs"] };
   const g = a.glance != null ? Math.sin(Math.PI * seg(t, a.glance, a.glance + 1.1)) : 0;
   pose.head = (pose.head ?? 0) - 10 * g;
   const held = a.carry ? <g transform="translate(78 -300) rotate(-8) scale(0.8)"><Prop kind={a.kind ?? "bundle"} portrait={a.portrait} file={a.asset_file} w={a.asset_w} h={a.asset_h} /></g> : null;
-  if (a.carry) pose.arms = [pose.arms[0], { ik: grip, bend: 1 }];   // la mano sujeta el objeto por debajo de su base
+  if (a.carry) {
+    pose.arms = carryingArms;  // support grip remains locked through every stride and at rest
+    if (twoHanded) {
+      pose.lean += 5;  // counterbalance large objects with the torso, never the feet
+      pose.legs = pose.legs.map(([th, kn]) => [th * 0.84, kn - 7]) as Pose["legs"];
+    }
+  }
   return <Actor pose={pose} look={lookOf(a)} expr={a.expr ?? "neutral"} gaze={[1 - 2.4 * g, 0.1]} t={t} seed={seed}
     x={x} y={feetY(a.y)} s={s} face={dir as 1 | -1} held={held} />;
 }
