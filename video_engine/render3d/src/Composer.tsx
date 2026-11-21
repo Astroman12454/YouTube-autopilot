@@ -232,7 +232,18 @@ const WallSurface: React.FC<{ style: string; color: string }> = ({ style, color 
   if (style === "concrete")
     return <g>{base}{Array.from({ length: 40 }).map((_, i) => <circle key={i} cx={rnd(i) * W} cy={rnd(i + 99) * GEN_GROUND} r={3 + rnd(i + 5) * 5} fill={shade(color, 0.85)} />)}
       <rect y={GEN_GROUND - 220} width={W} height={10} fill={shade(color, 0.8)} /></g>;
-  return <g>{base}<rect y={GEN_GROUND - 140} width={W} height={18} fill={shade(color, 0.8)} /></g>;
+  // Architectural trim adds scale cues without inventing windows, doors, or evidence.
+  // Repeated wall bays sit behind all story-specific props and never occlude them.
+  return <g>{base}
+    <rect y={72} width={W} height={17} fill={shade(color, 0.76)} />
+    <rect y={89} width={W} height={5} fill={shade(color, 1.12)} opacity={0.65} />
+    {Array.from({ length: 5 }).map((_, i) => <g key={i}>
+      <rect x={i * 270 + 8} y={94} width={8} height={GEN_GROUND - 245} fill={shade(color, 0.77)} opacity={0.43} />
+      <rect x={i * 270 + 16} y={94} width={4} height={GEN_GROUND - 245} fill={shade(color, 1.17)} opacity={0.38} />
+    </g>)}
+    <rect y={GEN_GROUND - 140} width={W} height={18} fill={shade(color, 0.8)} />
+    <rect y={GEN_GROUND - 122} width={W} height={8} fill={shade(color, 1.11)} opacity={0.45} />
+  </g>;
 };
 
 const FloorSurface: React.FC<{ style: string; color: string; t: number }> = ({ style, color }) => {
@@ -442,8 +453,9 @@ const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number
   });
 };
 
-/** `part` (AV3): "base" = cielo, horizonte y suelo; "rest" = piezas, luz y bruma. Sin `part`, todo (motor anterior). */
-export const ComposedBack: React.FC<{ spec: GenSpec; t: number; part?: "base" | "rest" }> = ({ spec, t, part }) => {
+/** AV3 split: base = shell, rest = back furnishings/light, mid = mid furnishings.
+ * Legacy use without part preserves all layers exactly once. */
+export const ComposedBack: React.FC<{ spec: GenSpec; t: number; part?: "base" | "rest" | "mid" }> = ({ spec, t, part }) => {
   const night = spec.time === "night";
   const interior = spec.kind !== "exterior";
   const wall = spec.wall ?? { style: "plain", color: night ? "#2c2622" : "#a99f7e" };
@@ -451,9 +463,10 @@ export const ComposedBack: React.FC<{ spec: GenSpec; t: number; part?: "base" | 
   const items = spec.items ?? [];
   return (
     <g>
-      {part !== "rest" && (interior ? <WallSurface style={wall.style} color={wall.color} /> : <><Sky time={spec.time} /><Backdrop kind={spec.backdrop ?? "city"} time={spec.time} /></>)}
-      {part !== "rest" && <FloorSurface style={floor.style} color={floor.color} t={t} />}
-      {part !== "base" && <>{items.filter((it) => it.layer === "wall" && WALL[it.type]).map((it, i) => {
+      {part !== "rest" && part !== "mid" && (interior ? <WallSurface style={wall.style} color={wall.color} /> : <><Sky time={spec.time} /><Backdrop kind={spec.backdrop ?? "city"} time={spec.time} /></>)}
+      {part !== "rest" && part !== "mid" && <FloorSurface style={floor.style} color={floor.color} t={t} />}
+      {part === "mid" && placeFloor(items, "mid", t, spec)}
+      {part !== "base" && part !== "mid" && <>{items.filter((it) => it.layer === "wall" && WALL[it.type]).map((it, i) => {
         const x = Math.max(0, Math.min(1, it.x)) * W;
         const y = 420 + Math.max(0, Math.min(1, it.y ?? 0.45)) * (GEN_GROUND - 900);
         const s = 1.2 * Math.max(0.5, Math.min(1.8, it.scale ?? 1));
@@ -461,7 +474,7 @@ export const ComposedBack: React.FC<{ spec: GenSpec; t: number; part?: "base" | 
       })}
       {placeFloor(items, "back", t, spec)}
       <DepthVeil spec={spec} />
-      {placeFloor(items, "mid", t, spec)}
+      {part === undefined && placeFloor(items, "mid", t, spec)}
       {night && <rect width={W} height={H} fill="rgba(5,8,20,.16)" />}
       <Tint spec={spec} />
       <ShadowFalloff spec={spec} />
