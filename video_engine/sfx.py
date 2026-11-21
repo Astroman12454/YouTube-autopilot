@@ -45,6 +45,27 @@ def click(gain=0.5):
     return np.diff(x, prepend=0) * gain  # paso alto simple: chasquido seco
 
 
+def type_key(seed: int = 0) -> np.ndarray:
+    """Pulsación individual, corta y seca (cada carácter visible, no ruido aleatorio continuo)."""
+    n = int(.045 * SR)
+    t = np.arange(n) / SR
+    noise = np.random.default_rng(1000 + seed).uniform(-1, 1, n)
+    return (noise * .55 + np.sin(2 * np.pi * 780 * t) * .35) * _env(n, .0006, .008) * .35
+
+
+def typing_key_cues(lines: list[str], duration: float, fps: int = 30) -> list[tuple[float, str]]:
+    """Misma ecuación de fotograma que Board2D.tsx. Un click por carácter revelado."""
+    full = "\\n".join(lines)
+    start_frame = round(fps * .2)
+    duration_frames = round(duration * fps)
+    window = int(duration_frames * .72) - start_frame
+    if not full or len(full) > window:
+        return []  # el documento permanece completo y estático si no cabe el efecto
+    per_char = max(1, window // len(full))
+    return [((start_frame + i * per_char) / fps, ch) for i, ch in enumerate(full)
+            if not ch.isspace() and start_frame + i * per_char < duration_frames]
+
+
 def typewriter(duration: float) -> np.ndarray:
     out = np.zeros(int(duration * SR))
     t = 0.05
@@ -140,7 +161,8 @@ def effects_for_scene(scene: dict, duration: float) -> list[tuple[float, np.ndar
     if names is None:
         names = []
         if shot == "document":
-            names = ["typewriter"] + (["stamp"] if (scene.get("board") or {}).get("stamp") else [])
+            # El documento es estático por defecto: no suena una máquina que no escribe.
+            names = (["stamp"] if (scene.get("board") or {}).get("stamp") else [])
         elif shot == "calendar":
             names = ["paper"]
         elif shot == "evidence_board":
@@ -154,6 +176,10 @@ def effects_for_scene(scene: dict, duration: float) -> list[tuple[float, np.ndar
                 names.append("siren_distant")
             if any(f.get("path") for f in st.get("figures", [])):
                 names.append("footsteps")
+    if shot == "document" and (scene.get("board") or {}).get("type_reveal"):
+        lines = (scene.get("board") or {}).get("lines") or []
+        for i, (at, ch) in enumerate(typing_key_cues(lines, duration)):
+            out.append((at, type_key(ord(ch) + i)))
     for n in names:
         if n == "typewriter":
             out.append((0.2, typewriter(duration * 0.68)))
