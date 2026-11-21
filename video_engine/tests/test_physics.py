@@ -413,7 +413,7 @@ def test_near_edge_actor_cannot_ignore_first_obstacle():
              "x2": .78, "scale": 1}
     notes = []
     g._stop_before_solids(actor, [( .35, .45, "crate"), (.60, .70, "desk")], notes, "near")
-    assert actor["x2"] <= actor["x"]
+    assert actor["x2"] <= actor["x"] + 0.0005  # coordinates serialized to 3 decimals
     assert "crate" in notes[0]
 
 
