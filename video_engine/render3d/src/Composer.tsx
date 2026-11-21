@@ -391,7 +391,28 @@ const LAYER = {
   front: { y: GEN_GROUND + 380, s: 1.6 },
 } as const;
 
-const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number) => {
+/** Contact shadows belong to the same camera-depth layer as the furniture.
+ * A fixed shadow at the foot of a table is more convincing than a global
+ * vignette: it visually grounds the prop while following the existing lamp.
+ * Keep this on interior furniture; exterior trees/cars have different lighting.
+ */
+const FurnitureContactShadow: React.FC<{ kind: string; width: number; lightX: number; x: number; floorY: number; scale: number }> =
+  ({ kind, width, lightX, x, floorY, scale }) => {
+    const offset = Math.max(-90, Math.min(90, (x - lightX) * .12));
+    const soft = kind === "table" || kind === "desk" ? .25 : .19;
+    return <g pointerEvents="none">
+      <ellipse cx={x + offset} cy={floorY + 9 * scale}
+        rx={Math.min(440, Math.max(48, width * scale * .83))}
+        ry={Math.max(13, 26 * scale)}
+        fill="#0b0c12" opacity={soft} />
+      <ellipse cx={x} cy={floorY + 3 * scale}
+        rx={Math.min(340, Math.max(34, width * scale * .56))}
+        ry={Math.max(7, 12 * scale)}
+        fill="#08090d" opacity={.24} />
+    </g>;
+  };
+
+const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number, spec?: GenSpec) => {
   const own = items.filter((it) => it.layer === layer && (FLOOR[it.type] || TOP[it.type]));
   const furniture = own.filter((it) => FLOOR[it.type]);
   return own.map((it, i) => {
@@ -400,7 +421,18 @@ const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number
     const x = Math.max(0, Math.min(1, it.x)) * W;
     const c = it.color ?? "#6e5236";
     if (FLOOR[it.type]) {
-      return <g key={i} transform={`translate(${x} ${L.y}) scale(${it.flip ? -s : s} ${s})`}>{FLOOR[it.type](c, t)}</g>;
+      // Shadow is drawn in world space, before the furniture, so zoom and
+      // parallax move the contact point together with the prop.
+      const hw = ({
+        desk: 200, table: 170, counter: 320, bed: 300,
+        sofa: 260, bookshelf: 130, cabinet: 110, crate: 100,
+        boxes: 140, car_sedan: 280, car_police: 280, van: 300,
+      } as Record<string, number>)[it.type] ?? 90;
+      const lightX = (spec?.light?.x ?? .5) * W;
+      const shadow = spec?.kind === "interior"
+        ? <FurnitureContactShadow kind={it.type} width={hw} lightX={lightX} x={x} floorY={L.y} scale={s} />
+        : null;
+      return <g key={i}>{shadow}<g transform={`translate(${x} ${L.y}) scale(${it.flip ? -s : s} ${s})`}>{FLOOR[it.type](c, t)}</g></g>;
     }
     // objeto de sobremesa: se apoya en el mueble más cercano de su capa (o en el suelo)
     const host = furniture.filter((f) => SUPPORTS[f.type]).sort((a, b) => Math.abs(a.x - it.x) - Math.abs(b.x - it.x))[0];
@@ -427,9 +459,9 @@ export const ComposedBack: React.FC<{ spec: GenSpec; t: number; part?: "base" | 
         const s = 1.2 * Math.max(0.5, Math.min(1.8, it.scale ?? 1));
         return <g key={i} transform={`translate(${x} ${y}) scale(${s})`}>{WALL[it.type](it.color ?? "#6e5236", t, night)}</g>;
       })}
-      {placeFloor(items, "back", t)}
+      {placeFloor(items, "back", t, spec)}
       <DepthVeil spec={spec} />
-      {placeFloor(items, "mid", t)}
+      {placeFloor(items, "mid", t, spec)}
       {night && <rect width={W} height={H} fill="rgba(5,8,20,.16)" />}
       <Tint spec={spec} />
       <ShadowFalloff spec={spec} />
@@ -469,7 +501,7 @@ export const ComposedSubjectLight: React.FC<{ spec: GenSpec }> = ({ spec }) => {
 
 export const ComposedFront: React.FC<{ spec: GenSpec; t: number }> = ({ spec, t }) => (
   <g>
-    {placeFloor(spec.items ?? [], "front", t)}
+    {placeFloor(spec.items ?? [], "front", t, spec)}
     <Weather kind={spec.weather} t={t} />
   </g>
 );
