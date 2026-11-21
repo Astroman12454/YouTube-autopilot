@@ -257,10 +257,19 @@ function actorStash(a: AA, t: number) {
   const b0: [number, number] = [ax + 95 * s, ay - ob * 0.8], b1: [number, number] = [mouth[0], mouth[1] - 90], b2: [number, number] = [mouth[0], mouth[1] + (isSafe ? 0 : 50)];
   const bx = lerp(lerp(b0[0], b1[0], carry), b2[0], sink), by = lerp(lerp(b0[1], b1[1], carry), b2[1], sink);
   const inside = sink > 0.98;
-  const lidPhase = u < 0.32 || (u > 0.7 && u < 0.88);
+  // Cambio continuo tapa → objeto → tapa: antes la mano saltaba instantáneamente
+  // entre destinos en u=0.32 y u=0.70, aunque el bulto aún no se había movido.
+  const takeGrip = io(seg(u, 0.24, 0.34));
+  const returnToLid = io(seg(u, 0.66, 0.78));
+  const lidWeight = 1 - takeGrip * (1 - returnToLid);
   // las manos sujetan los bordes reales del objeto (escala 0,8), no ±50 px fijos
-  const handNear: [number, number] = lidPhase ? lidEdge : inside ? [mouth[0] - 40, mouth[1] - 20] : [bx - ow * 0.8 + 4, by - 4];
-  const handFar: [number, number] = inside || lidPhase ? [ax + 120 * s, ay - 150 * s] : [bx + ow * 0.8 - 4, by - Math.min(20, ob * 0.8)];
+  const objectNear: [number, number] = inside ? [mouth[0] - 40, mouth[1] - 20] : [bx - ow * 0.8 + 4, by - 4];
+  const objectFar: [number, number] = inside ? [ax + 120 * s, ay - 150 * s] : [bx + ow * 0.8 - 4, by - Math.min(20, ob * 0.8)];
+  const lidFar: [number, number] = [ax + 120 * s, ay - 150 * s];
+  const blendHand = (from: [number, number], to: [number, number]): [number, number] =>
+    [lerp(from[0], to[0], lidWeight), lerp(from[1], to[1], lidWeight)];
+  const handNear = blendHand(objectNear, lidEdge);
+  const handFar = blendHand(objectFar, lidFar);
   const pose = (isSafe ? standPose(t, [{ ik: L(handFar), bend: 1 }, { ik: L(handNear), bend: 1 }])
     : kneelPose([{ ik: L(handFar), bend: 1 }, { ik: L(handNear), bend: 1 }], 22 + 10 * carry));
   const glance = u > 0.88;
