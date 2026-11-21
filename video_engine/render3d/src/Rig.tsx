@@ -169,13 +169,19 @@ export const RIG_WORLD: Record<string, (a: Action, t: number) => React.ReactNode
   },
   // Premium 2D: una figura introduce el cuadro en un baúl, con interpolación sincronizada.
   painting_hide: (a, t) => {
-    const p = Easing.inOut(Easing.cubic)(clamp01((t - a.at) / (a.dur ?? 2.7)));
+    const elapsed = clamp01((t - a.at) / (a.dur ?? 2.7));
+    // Reach the trunk first; rotate and lower with a separate settling phase.
+    const carry = Easing.inOut(Easing.cubic)(clamp01((elapsed - .12) / .68));
+    const settle = Easing.out(Easing.cubic)(clamp01((elapsed - .8) / .2));
     const x = (a.x ?? 0.56) * W, y = (a.y ?? 0.79) * H;
-    const itemX = x - 135 + 145 * p, itemY = y - 245 + 176 * p;
+    const itemX = x - 135 + 145 * carry;
+    const itemY = y - 245 + 176 * carry + 8 * Math.sin(settle * Math.PI);
     return <g>
       <ellipse cx={x} cy={y+14} rx={245} ry={29} fill="rgba(0,0,0,.3)"/>
-      <RigFigure pose={p < 0.7 ? clips.reach(p) : clips.idle(t)} x={x-240} y={y} s={0.68} rim="#e4bc85"/>
-      <g transform={`translate(${itemX} ${itemY}) rotate(${-12+58*p})`} opacity={p > 0.92 ? Math.max(0, (1-p)*12) : 1}>
+      <RigFigure pose={elapsed < .8 ? clips.reach(clamp01(elapsed / .8)) : clips.idle(t)}
+        x={x-240+8*carry} y={y} s={0.68} rim="#e4bc85"/>
+      <g transform={`translate(${itemX} ${itemY}) rotate(${-12+58*carry})`}
+        opacity={elapsed > .86 ? Math.max(0,(1-elapsed)/.14) : 1}>
         <rect x={-54} y={-82} width={108} height={164} fill="#ab8b57" stroke="#3a2820" strokeWidth={10}/>
         <rect x={-39} y={-66} width={78} height={132} fill="#50665d" stroke="#e9cd9a" strokeWidth={4}/>
       </g>
