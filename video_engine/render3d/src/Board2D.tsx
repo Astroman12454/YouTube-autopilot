@@ -66,22 +66,36 @@ export function fitFont(text: string, width: number, max: number, min = 28): num
 
 /** Pictogramas ilustrados (tinta ORYNAX) que sustituyen a la antigua "foto" gris vacía. Se eligen por palabras clave. */
 const PICTO_KEYS: [RegExp, string][] = [
-  [/bottle|capsule|medicine|pill|cyanide/i, "bottle"], [/cash|money|dollar|ransom|bill|\$|fund|investor|ponzi/i, "cash"],
-  [/\b(?:frame|painting|artwork|museum|rembrandt|vermeer)\b/i, "frame"], [/ladder/i, "ladder"], [/raft|boat|bay|water|island/i, "raft"],
-  [/radio|shortwave|transmit|signal/i, "radio"], [/camera|film|record|surveil|mirror/i, "camera"],
-  [/\b(?:car|vehicle|automobile|sedan|motorcar|getaway car)\b/i, "car"], [/badge|agent|fbi|police|g-men/i, "badge"],
-  [/court|trial|verdict|sentence|convict|jury|judge/i, "gavel"], [/jail|prison|cell|escape|bars|alcatraz/i, "bars"],
-  [/computer|virus|worm|code|email|network/i, "computer"], [/box|records|evidence|document|ledger|file|account/i, "boxes"],
-  [/theater|theatre|cinema|movie/i, "theater"], [/head|dummy|decoy/i, "head"], [/suit|stain|cleaner/i, "suit"],
-  // True-crime evidence: only illustrate objects explicitly named by sourced scene text.
-  [/\b(?:fingerprint|fingerprints|finger[- ]?mark|finger[- ]?marks)\b/i, "fingerprint"],
-  [/\b(?:footprint|footprints|shoeprint|shoeprints|bootprint|bootprints|tracks)\b/i, "footprint"],
+  // Specific, explicitly documented forensic objects take priority over
+  // generic terms such as "evidence", "file" or "records".
+  [/\b(?:fingerprints?|finger[- ]?marks?)\b/i, "fingerprint"],
+  [/\b(?:footprints?|shoeprints?|bootprints?|shoe[- ]?marks?|boot[- ]?marks?)\b/i, "footprint"],
   [/\b(?:key|keys|keyring|house key|door key)\b/i, "key"],
   [/\b(?:clock|watch|pocket watch|timepiece)\b/i, "clock"],
-  [/\b(?:letter|letters|envelope|envelopes|postcard|postcards|telegram|telegrams)\b/i, "letter"],
+  [/\b(?:letters?|envelopes?|postcards?|telegrams?)\b/i, "letter"],
   [/\b(?:farmhouse|house|cottage|barn|residence|homestead|cabin)\b/i, "house"],
-  [/\b(?:glove|gloves|handprint|handprints)\b/i, "glove"],
+  [/\b(?:gloves?|handprints?)\b/i, "glove"],
   [/\b(?:flashlight|torch|lantern)\b/i, "flashlight"],
+  // Other already-supported concrete objects; match whole words so
+  // "scar" never becomes "car" and "cartridge" never becomes "car".
+  [/\b(?:bottles?|capsules?|medicine|pills?|cyanide)\b/i, "bottle"],
+  [/\b(?:cash|money|dollars?|ransom|bills?|funds?|investor|ponzi)\b|\$/i, "cash"],
+  [/\b(?:frames?|paintings?|artwork|museum|rembrandt|vermeer)\b/i, "frame"],
+  [/\b(?:ladders?)\b/i, "ladder"],
+  [/\b(?:raft|rafts|boats?|bay|water|island)\b/i, "raft"],
+  [/\b(?:radio|shortwave|transmitter|signal)\b/i, "radio"],
+  [/\b(?:camera|film|surveillance|mirror)\b/i, "camera"],
+  [/\b(?:car|cars|vehicle|automobile|sedan|motorcar|getaway car)\b/i, "car"],
+  [/\b(?:badge|agent|fbi|police|g-men)\b/i, "badge"],
+  [/\b(?:court|trial|verdict|sentence|convict|jury|judge)\b/i, "gavel"],
+  [/\b(?:jail|prison|cell|escape|bars|alcatraz)\b/i, "bars"],
+  [/\b(?:computer|virus|worm|code|email|network)\b/i, "computer"],
+  [/\b(?:theater|theatre|cinema|movie)\b/i, "theater"],
+  [/\b(?:head|dummy|decoy)\b/i, "head"],
+  [/\b(?:suit|stain|cleaner)\b/i, "suit"],
+  // Last-resort generic cartons only if the source literally mentions them;
+  // otherwise use a neutral illustrated dossier rather than inventing props.
+  [/\b(?:box|boxes|crate|crates)\b/i, "boxes"],
 ];
 export function pictoFor(text: string): string | null {
   for (const [re, k] of PICTO_KEYS) if (re.test(text || "")) return k;
@@ -182,6 +196,7 @@ const Item: React.FC<{ it: BoardItem; i: number; appear: number; at?: number[]; 
       <div style={{ height: compact ? 170 : 250, background: "radial-gradient(circle at 50% 40%, #efe6d2, #cdbf9f)", display: "flex", justifyContent: "center", alignItems: "center" }}>
         <div style={{ transform: `scale(${compact ? 0.55 : 0.8})` }}><Pictogram kind={pictoFor(it.text) ?? "generic"} /></div>
       </div>
+      <div style={{position: "absolute", top: compact ? 16 : 23, left: 20, zIndex: 2, fontFamily: "'DejaVu Sans Mono',monospace", fontSize: compact ? 12 : 15, letterSpacing: 1.5, fontWeight: 800, color: "#6f4b40", background: "rgba(244,241,234,.9)", padding: "4px 6px"}}>EDITORIAL ILLUSTRATION</div>
       <div style={{ position: "absolute", bottom: 16, left: 0, right: 0, textAlign: "center", fontSize: fitFont(it.text, compact ? 245 : 290, 28, 20), color: "#222", padding: "0 8px" }}>{it.text}</div>
     </div>;
   }
