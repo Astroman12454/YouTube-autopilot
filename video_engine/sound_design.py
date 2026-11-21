@@ -298,7 +298,29 @@ def lid_latch(seed=46):
     return _norm(x * _env(len(t), .001, .025))
 
 
-EVENTS = {"metal_scrape": metal_scrape, "door_creak": door_creak, "water_lap": water_lap, "car_pass": car_pass,
+def wood_creak_old(seed=71):
+    """Low, irregular timber strain; no fabricated screams or violent impact."""
+    t = _t(.65)
+    n = _rng(seed).uniform(-1, 1, len(t))
+    pitch = 115 + 35 * np.sin(2 * np.pi * 2.1 * t)
+    phase = np.cumsum(pitch) / SR
+    return _norm((np.sin(2 * np.pi * phase) * .7 + _lp(n, 35) * .35) * _env(len(t), .04, .19))
+
+
+def footstep_mud(seed=72):
+    t = _t(.27)
+    n = _rng(seed).uniform(-1, 1, len(t))
+    return _norm((np.sin(2 * np.pi * 67 * t) * .65 + _lp(n, 24) * .38) * _env(len(t), .003, .055))
+
+
+def lantern_handle(seed=73):
+    t = _t(.22)
+    n = _rng(seed).uniform(-1, 1, len(t))
+    return _norm((np.sin(2 * np.pi * 690 * t) * .3 + _hp(n, 6) * .23) * _env(len(t), .002, .04))
+
+
+EVENTS = {"wood_creak_old": wood_creak_old, "footstep_mud": footstep_mud, "lantern_handle": lantern_handle,
+          "metal_scrape": metal_scrape, "door_creak": door_creak, "water_lap": water_lap, "car_pass": car_pass,
           "tension_swell": tension_swell, "switch_click": switch_click, "low_hum": low_hum, "reveal_hit": reveal_hit,
           "clock_tick": clock_tick, "metal_clatter": metal_clatter, "paper_slide": paper_slide, "paper_unfold": paper_unfold,
           "photo_flick": photo_flick, "paper_whoosh": paper_whoosh, "pin": pin, "string_pull": string_pull, "stamp": stamp,
@@ -327,6 +349,10 @@ def bed(kind: str, d: float, seed: int = 21) -> np.ndarray:
             i = int(at * SR)
             m = min(len(t) - i, int(0.8 * SR))
             x[i:i + m] += np.sin(2 * np.pi * 330 * t[:m]) * np.exp(-t[:m] * 5) * 0.25
+    elif kind == "rural_wind_bed":
+        x = _lp(n, 68) * (0.55 + 0.45 * np.sin(2 * np.pi * 0.13 * t))
+    elif kind == "barn_ambience":
+        x = _lp(n, 125) * .65 + _lp(n, 28) * .15
     elif kind == "wind_bed":
         x = _lp(n, 90) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.17 * t))
     else:  # room_tone

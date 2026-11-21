@@ -42,7 +42,7 @@ ACTION_SOUND = {
     "newspaper_spin": ("paper_whoosh", -7), "map_pin": ("pin", -6), "connect_line": ("string_pull", -9),
     "date_stamp": ("stamp", -5),
 }
-AMBIENT_BED = {"prison": "prison_tone", "office": "office_hum", "street": "street_night", "water": "water_bed",
+AMBIENT_BED = {"rural_exterior": "rural_wind_bed", "rural_interior": "barn_ambience", "prison": "prison_tone", "office": "office_hum", "street": "street_night", "water": "water_bed",
                "rain": "rain_bed", "interior": "room_tone", "exterior": "wind_bed"}
 
 # (acción, palabras clave, prioridad). Orden = preferencia ante empates.
@@ -58,10 +58,10 @@ RULES = [
     ("map_pin", ["map", "miles", "border", "traveled", "crossed", "flew", "landed"], 5),
     ("connect_line", ["linked", "connected", "traced", "tied", "matched", "clues", "evidence", "pattern", "lead"], 7),
     ("ink_morph", ["revealed", "discovered", "uncovered", "exposed"], 5),
-    ("evidence_highlight", ["dummy", "head", "pillow", "found", "discovered", "clue", "detail", "fingerprint", "proof"], 8),
+    ("evidence_highlight", ["dummy", "head", "pillow", "found", "discovered", "clue", "detail", "fingerprint", "proof", "mattock", "footprints", "tool"], 8),
     ("door_open", ["door", "entered", "broke in", "walked in", "opened", "vault", "inside"], 7),
     ("vehicle_pass", ["car", "truck", "van", "drove", "getaway", "vehicle", "highway", "taxi"], 7),
-    ("flashlight_sweep", ["guard", "guards", "flashlight", "count", "checked", "patrol", "searched", "cell"], 6),
+    ("flashlight_sweep", ["guard", "guards", "flashlight", "count", "checked", "patrol", "searched", "cell", "lantern", "inspected"], 6),
     ("searchlight_sweep", ["searchlight", "tower", "roof", "rooftop", "yard", "fence", "climbed"], 6),
     ("clock_spin", ["minutes", "hours", "midnight", "clock", "time", "deadline", "overnight", "dawn"], 5),
     ("light_on", ["light", "lamp", "switched", "lit", "woke"], 4),
@@ -98,6 +98,8 @@ def _cue_time(keyword: str, words: list, dur: float, lead: float) -> float | Non
 
 def _place_of(scene: dict) -> str:
     st = scene.get("staging") or {}
+    if st.get("rural_set"):
+        return "rural_exterior" if (st.get("spec") or {}).get("kind") == "exterior" else "rural_interior"
     s = (st.get("setting") or "") + " " + " ".join(
         (st.get("brief") or {}).get(k, "") if isinstance((st.get("brief") or {}).get(k, ""), str) else ""
         for k in ("location_type", "primary_subject")) + " " + (scene.get("visual_prompt") or "")
@@ -149,7 +151,7 @@ def _target(action: str, scene: dict) -> tuple[float, float]:
     """Dónde ocurre la acción en el encuadre (x, y normalizados)."""
     st = scene.get("staging") or {}
     items = (st.get("spec") or {}).get("items", [])
-    want = {"grate_open": ("vent_grate",), "evidence_highlight": ("bed", "table", "desk", "safe"),
+    want = {"grate_open": ("vent_grate",), "evidence_highlight": ("bed", "table", "desk", "safe", "farm_mattock", "mud_tracks", "old_latch"),
             "door_open": ("door",), "clock_spin": ("clock",)}.get(action, ())
     for it in items:
         if it.get("type") in want:

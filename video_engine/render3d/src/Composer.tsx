@@ -45,6 +45,59 @@ const rnd = (i: number) => ((Math.sin(i * 127.1) * 43758.5453) % 1 + 1) % 1;
 /* ------------------------------------------------------------- piezas de suelo */
 // Todas dibujan con la base en (0,0) y crecen hacia arriba (y negativa).
 const FLOOR: Record<string, (c: string, t: number) => React.ReactNode> = {
+  // Rural historical mystery kit. Every piece shares GEN_GROUND and ink palette.
+  farmhouse: (c, t) => <g stroke={INK} strokeWidth={7}>
+    <path d="M -370 -470 L 0 -760 L 370 -470 Z" fill="#382b25" />
+    <path d="M -415 -479 L 0 -786 L 415 -479" fill="none" stroke="#201a17" strokeWidth={22} />
+    {[-235, -155, -75, 0, 75, 155, 235].map((x, i) =>
+      <path key={i} d={`M ${x} ${-760 + Math.abs(x) * .82} L ${x + 24} ${-760 + Math.abs(x + 24) * .82 + 8}`}
+        stroke="#75604a" strokeWidth={7} opacity={.5} />)}
+    <rect x={175} y={-750} width={82} height={176} fill="#5d4437" />
+    <rect x={-357} y={-84} width={715} height={82} fill="#3f332a" opacity={0.75} />
+    <path d="M -325 -470 L 325 -470 L 325 0 L -325 0 Z" fill={c} />
+    {[-230, -85, 85, 230].map((x) => <rect key={x} x={x - 11} y={-455} width={22} height={455} fill="#392b22" strokeWidth={3} />)}
+    <rect x={-240} y={-365} width={130} height={164} fill="#18212b" />
+    <rect x={112} y={-365} width={130} height={164} fill="#161f29" />
+    <path d="M -175 -365 V -200 M 175 -365 V -200" stroke="#77593f" strokeWidth={12} />
+    <path d="M -245 -365 V -201 M -106 -365 V -201 M 108 -365 V -201 M 245 -365 V -201" stroke="#36281e" strokeWidth={10} />
+    <path d="M -242 -455 H 242 M -240 -180 H -110 M 112 -180 H 243" stroke="#9c8063" strokeWidth={11} />
+    <path d="M -345 -470 L -340 -18 M 340 -470 L 345 -18" stroke="#3b2921" strokeWidth={13} />
+    <rect x={-65} y={-280} width={130} height={280} fill="#31241e" />
+    <circle cx={36} cy={-140} r={9} fill="#d3a768" strokeWidth={2} />
+    <path d="M -390 -472 L 0 -780 L 390 -472" fill="none" stroke="#181616" strokeWidth={17} />
+    {[-250, 250].map((x) => <path key={x} d={`M ${x} -457 L ${x} -30`} stroke="#806447" strokeWidth={5} />)}
+  </g>,
+  rustic_table: (c) => <g stroke={INK} strokeWidth={6}>
+    <rect x={-210} y={-180} width={420} height={36} fill={c} />
+    <path d="M -175 -144 L -190 0 M 175 -144 L 190 0" stroke="#49352a" strokeWidth={24} />
+    <path d="M -175 -105 L 175 -105" stroke="#3d2d24" strokeWidth={14} />
+  </g>,
+  stool: (c) => <g stroke={INK} strokeWidth={5}><ellipse cy={-140} rx={90} ry={27} fill={c} />
+    <path d="M -65 -120 L -85 0 M 65 -120 L 85 0 M -70 -35 L 70 -35" stroke="#4b3525" strokeWidth={17} />
+  </g>,
+  rustic_chest: (c) => <g stroke={INK} strokeWidth={7}><rect x={-150} y={-210} width={300} height={210} rx={8} fill={c} />
+    <rect x={-164} y={-235} width={328} height={42} fill="#685039" />
+    <path d="M -80 -196 V -10 M 80 -196 V -10" stroke="#34281e" strokeWidth={15} />
+    <rect x={-28} y={-145} width={56} height={32} rx={5} fill="#b29b72" />
+  </g>,
+  hay_bale: (c) => <g stroke={INK} strokeWidth={4}><path d="M -170 -128 Q -160 -170 -100 -172 L 112 -166 Q 173 -153 172 -100 L 158 0 L -171 0 Z" fill={c || "#9b8150"} />
+    {[-85, 25, 95].map((x) => <path key={x} d={`M ${x} -165 L ${x + 9} -10`} stroke="#beac79" strokeWidth={7} />)}
+    <path d="M -170 -77 H 172" stroke="#806d4e" strokeWidth={8} />
+  </g>,
+  oil_lantern: (c, t) => <g stroke={INK} strokeWidth={5}><ellipse cx={0} cy={-177} rx={160} ry={135} fill="#edac4f" opacity={0.1 + 0.02 * Math.sin(t * 4)} stroke="none" />
+    <path d="M -45 -130 L -34 -290 L 34 -290 L 45 -130 Z" fill="#dca45b" opacity={0.76} />
+    <path d="M -47 -300 L -60 -168 L 60 -168 L 47 -300 M -45 -130 H 45" fill="none" stroke="#4f4540" strokeWidth={14} />
+    <path d="M -35 -299 Q 0 -345 35 -299" fill="none" stroke="#4f4540" strokeWidth={10} />
+    <path d="M -35 -128 H 35" stroke="#3d322b" strokeWidth={18} />
+  </g>,
+  farm_mattock: () => <g strokeLinecap="round">
+    <path d="M -110 -20 L 90 -265" stroke="#6e4d31" strokeWidth={22} />
+    <path d="M 28 -290 Q 80 -285 144 -240 L 160 -262 Q 108 -315 64 -321 Z" fill="#777b7c" stroke={INK} strokeWidth={7} />
+  </g>,
+  mud_tracks: () => <g fill="#25211d" opacity={0.78}>{[0, 1, 2, 3, 4].map((i) => <g key={i} transform={`translate(${-150 + i * 72} ${-10 - (i % 2) * 14}) rotate(${i % 2 ? -18 : 14})`}>
+    <ellipse rx={24} ry={13} /><ellipse cy={-18} rx={20} ry={9} /></g>)}</g>,
+  old_latch: (c) => <g stroke={INK} strokeWidth={5}><rect x={-110} y={-130} width={220} height={130} fill={c} />
+    <rect x={-100} y={-100} width={170} height={22} fill="#a29a80" /><circle cx={75} cy={-88} r={17} fill="#34302a" /></g>,
   table: (c) => <g><rect x={-170} y={-150} width={340} height={26} fill={c} stroke={INK} strokeWidth={SW} />
     <rect x={-150} y={-124} width={20} height={124} fill={shade(c, 0.7)} /><rect x={130} y={-124} width={20} height={124} fill={shade(c, 0.7)} /></g>,
   desk: (c) => <g><rect x={-200} y={-160} width={400} height={30} fill={c} stroke={INK} strokeWidth={SW} />
@@ -174,6 +227,21 @@ const SUPPORTS = { table: 150, desk: 160, counter: 224, cabinet: 420, bookshelf:
 
 /* ------------------------------------------------------------- piezas de pared */
 const WALL: Record<string, (c: string, t: number, night: boolean) => React.ReactNode> = {
+  barn_crossbeam: (c) => <g stroke={INK} strokeWidth={5}>
+    <rect x={-420} y={-44} width={840} height={86} fill={c || "#493326"} />
+    <path d="M -410 -40 L 410 40 M -410 40 L 410 -40" stroke="#806049" strokeWidth={9} opacity={0.45} />
+  </g>,
+  barn_beam: (c) => <g stroke={INK} strokeWidth={5}>
+    <rect x={-55} y={-410} width={110} height={820} fill={c || "#4a3326"} />
+    <path d="M -50 -260 L 50 -100 M 48 150 L -48 300" stroke="#281c17" strokeWidth={9} />
+  </g>,
+  shutter_window: (c, t, night) => <g stroke={INK} strokeWidth={8}>
+    <rect x={-170} y={-220} width={340} height={440} fill={night ? "#101823" : "#aac5c6"} />
+    <rect x={-240} y={-230} width={65} height={460} fill={c || "#624b35"} />
+    <rect x={175} y={-230} width={65} height={460} fill={c || "#624b35"} />
+    <path d="M 0 -220 V 220 M -170 0 H 170" stroke="#3c2d26" strokeWidth={13} />
+    {night && <circle cx={110} cy={-130} r={28} fill="#d5dce4" opacity={0.72} stroke="none" />}
+  </g>,
   window: (c, t, night) => <g><rect x={-180} y={-220} width={360} height={440} fill={night ? "#121a2a" : "#bcd4e0"} stroke={INK} strokeWidth={10} />
     <line x1={0} y1={-220} x2={0} y2={220} stroke={INK} strokeWidth={8} /><line x1={-180} y1={0} x2={180} y2={0} stroke={INK} strokeWidth={8} />
     {night && <circle cx={100} cy={-130} r={30} fill="#dfe3ea" opacity={0.7} />}
