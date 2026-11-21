@@ -32,6 +32,8 @@ export const EvidenceCaseFile: React.FC<Board2DProps> = (props) => {
     return visible;
   });
   const title = (props.title || "CASE FILE").slice(0, 80);
+  const focus = Math.min(lines.length - 1, Math.max(0, Math.floor((frame - 8) / 16)));
+  const focusIn = Math.max(0, Math.min(1, (frame - 15) / Math.max(1, fps * .5)));
   return <AbsoluteFill style={{background:palette.bg,overflow:"hidden"}}>
     <div style={{position:"absolute",inset:0,opacity:.23,
       backgroundImage:"repeating-linear-gradient(90deg, transparent 0 72px, rgba(255,255,255,.10) 73px 74px)"}}/>
@@ -47,7 +49,8 @@ export const EvidenceCaseFile: React.FC<Board2DProps> = (props) => {
       {visibleLines.map((text,i)=>{
         const fly=spring({frame:frame-10-i*8,fps,config:{damping:15}});
         return <div key={i} style={{position:"relative",display:"flex",gap:22,alignItems:"start",marginBottom:24,
-          opacity:canType?1:Math.max(0,fly),transform:canType?"none":`translateX(${(1-Math.max(0,fly))*35}px)`}}>
+          opacity:canType?1:Math.max(0,fly),background:!canType&&i===focus?`rgba(185,60,45,${0.12*focusIn})`:"transparent",
+          borderRadius:5,transform:canType?"none":`translateX(${(1-Math.max(0,fly))*35}px)`}}>
           <div style={{width:25,height:25,marginTop:12,flexShrink:0,borderRadius:"50%",border:`5px solid ${palette.accent}`}}/>
           <div style={{fontFamily:"'DejaVu Sans Mono',monospace",fontSize:Math.max(27,Math.min(43,840/Math.max(text.length*.7,10))),
             lineHeight:1.25,overflowWrap:"anywhere",maxWidth:620}}>{text}</div>
