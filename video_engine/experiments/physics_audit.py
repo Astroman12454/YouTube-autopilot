@@ -39,6 +39,7 @@ CASES = {   # caso → (decorado, frase, reparto extra)
     "window": ("lib:bedroom_motel", "He looked out the window at the street.", []),
     "sit": ("lib:interrogation_room", "He sat down at the table.", []),
     "door": ("lib:living_room", "He opened the door and stepped inside.", []),
+    "generated_noir_light": ("period_room", "A detective searched the dark office.", []),
     "talk_two": ("lib:interrogation_room", "Detectives questioned John Roe for hours.", ["det"]),
     "point_two": ("lib:police_office_classic", "The witness identified John Roe.", ["wit"]),
 }
@@ -63,6 +64,22 @@ def plan_case(name: str) -> tuple[dict, dict]:
     sc["_text"] = text
     words = {"s01": [[0.3 * i, w] for i, w in enumerate(text.split())]}
     sb, _ = anim.direct(sb, {"s01": DUR}, words, "dread", av3_on=True)
+    if name == "generated_noir_light":
+        sc = sb["scenes"][0]
+        sc["staging"]["setting"] = "generated"
+        sc["staging"]["spec"] = {
+            "kind": "interior", "time": "night",
+            "wall": {"style": "plain", "color": "#383b45"},
+            "floor": {"style": "wood", "color": "#45372f"},
+            "light": {"type": "spot", "x": 0.32, "color": "#e2b779", "shadow": "hard"},
+            "items": [{"type": "desk", "layer": "back", "x": .64},
+                      {"type": "table", "layer": "front", "x": .84}],
+        }
+        sc["staging"]["figures"] = []
+        sc["animation"] = {
+            "version": 1, "av3": True, "camera": [], "ambient": [], "sfx": [],
+            "actions": [{"type": "actor_idle", "at": .1, "dur": 4.2,
+                         "x": .38, "y": .74, "scale": 1, "seed": 4}]}
     if name == "walk_finish":
         # Check the end-state pose AFTER scroll reaches its destination.
         # A direct rig replacement must not leave the original storyboard
