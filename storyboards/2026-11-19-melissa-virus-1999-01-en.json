@@ -158,10 +158,11 @@
   ],
   "style": {
     "look": "2D illustrated investigative documentary, hand-inked paper grain",
-    "render_style": "ai_illustrated",
+    "render_style": "illustrated_2d",
     "music": "dark_trap",
     "violence_level": "none",
-    "global_negative": "photorealism, gore, recognizable faces, logos, watermarks, readable fake documents"
+    "global_negative": "photorealism, gore, recognizable faces, logos, watermarks, readable fake documents",
+    "hook_text": "One attachment. A worldwide email outbreak."
   },
   "narration": {
     "full_text": "In 1999, one infected document spread through offices worldwide. The Melissa virus arrived inside an apparently ordinary Microsoft Word file. When opened, the malicious code used email software to reach contacts. Each new infection helped the virus spread to more computers. Email servers at hundreds of organizations became overloaded. Some systems had to shut down while technicians worked to contain it. The FBI joined investigators searching for the program's creator. An online service provider helped authorities trace important digital clues. Investigators identified programmer David Lee Smith as the virus's author. The outbreak became an early lesson in the dangers of malicious email attachments.",
