@@ -269,7 +269,7 @@ def _implied_figures(sb: dict, sc: dict, seg: str, casts: dict) -> list[dict]:
 
 
 # media altura (px, escala 1) de cada objeto tal como lo dibuja Prop (ActorActions.tsx), medida desde su centro hasta la base
-OBJ_HALF = {"cash": 18, "papers": 82, "briefcase": 62, "bag": 62, "bundle": 82, "painting": 92}
+OBJ_HALF = {"cash": 10, "papers": 51, "briefcase": 62, "bag": 62, "bundle": 82, "painting": 92}   # = OBJ_DIM (ActorActions.tsx) + 2 px
 
 
 def _obj_half(a: dict) -> float:

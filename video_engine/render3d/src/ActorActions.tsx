@@ -41,19 +41,29 @@ export const glanceAt = (t: number, seed: number): [number, number] => {
 };
 
 /* ------------------------------------------------------------------ objetos */
+/** [medio ancho, distancia del centro a la base] de cada objeto tal como lo dibuja Prop: de aquí salen los agarres
+ *  (dónde van las manos) y los apoyos (actor_director.OBJ_HALF). Un objeto nunca flota respecto a la mano. */
+export const OBJ_DIM: Record<string, [number, number]> = {
+  painting: [120, 90], gioconda: [100, 140], cash: [32, 8], papers: [38, 49], briefcase: [90, 60], bag: [80, 60], bundle: [60, 80],
+};
+export const objDim = (a: { kind?: string; portrait?: string; asset_w?: number; asset_h?: number }): [number, number] =>
+  a.kind === "lib" && a.asset_w ? [a.asset_w / 2, (a.asset_h ?? a.asset_w) / 2]
+    : a.kind === "painting" && a.portrait === "gioconda" ? OBJ_DIM.gioconda : OBJ_DIM[a.kind ?? "bundle"] ?? OBJ_DIM.bundle;
+
 export const Prop: React.FC<{ kind: string; portrait?: string; file?: string; w?: number; h?: number }> = ({ kind, portrait, file, w = 160, h = 120 }) => {
   if (kind === "lib" && file) return <image href={staticFile(`orynax/${file}`)} x={-w / 2} y={-h / 2} width={w} height={h} />;
   if (kind === "painting") return portrait === "gioconda" ? <Portrait w={200} h={280} /> : (
     <g><rect x={-120} y={-90} width={240} height={180} fill="#8a6a2e" stroke={INK} strokeWidth={6} />
       <rect x={-104} y={-74} width={208} height={148} fill="#6f7d63" /><path d="M -104 30 Q -20 -10 104 20 L 104 74 L -104 74 Z" fill="#4a4230" />
       <circle cx={50} cy={-34} r={18} fill="#e1c68a" /></g>);
+  // tamaños reales respecto a un personaje de ~560 px (≈ 1,75 m): fajo de billetes ≈ 19 cm, folio ≈ 23×30 cm
   if (kind === "cash") return (
-    <g>{[0, 1, 2, 3].map((i) => <g key={i} transform={`translate(${-6 + i * 4} ${-i * 9})`}><rect x={-70} y={-16} width={140} height={32} fill="#9fb48a" stroke={INK} strokeWidth={3} />
-      <rect x={-20} y={-16} width={22} height={32} fill="#d8c88a" stroke={INK} strokeWidth={2} /></g>)}</g>);
+    <g>{[0, 1, 2, 3].map((i) => <g key={i} transform={`translate(${-3 + i * 2} ${-i * 5})`}><rect x={-30} y={-7} width={60} height={14} fill="#9fb48a" stroke={INK} strokeWidth={2.5} />
+      <rect x={-8} y={-7} width={10} height={14} fill="#d8c88a" stroke={INK} strokeWidth={1.5} /></g>)}</g>);
   if (kind === "papers") return (
-    <g><rect x={-62} y={-80} width={124} height={160} fill="#efe8d6" stroke={INK} strokeWidth={4} transform="rotate(-6)" />
-      <rect x={-62} y={-80} width={124} height={160} fill="#f6f1e4" stroke={INK} strokeWidth={4} />
-      {Array.from({ length: 8 }).map((_, i) => <rect key={i} x={-48} y={-62 + i * 16} width={i % 3 === 2 ? 60 : 96} height={6} fill="#8d877a" />)}</g>);
+    <g><rect x={-37} y={-48} width={74} height={96} fill="#efe8d6" stroke={INK} strokeWidth={3} transform="rotate(-6)" />
+      <rect x={-37} y={-48} width={74} height={96} fill="#f6f1e4" stroke={INK} strokeWidth={3} />
+      {Array.from({ length: 6 }).map((_, i) => <rect key={i} x={-28} y={-36 + i * 12} width={i % 3 === 2 ? 34 : 56} height={4} fill="#8d877a" />)}</g>);
   if (kind === "briefcase") return (
     <g><rect x={-90} y={-60} width={180} height={120} rx={10} fill="#4a2e1c" stroke={INK} strokeWidth={6} />
       <path d="M -28 -60 L -28 -82 L 28 -82 L 28 -60" fill="none" stroke={INK} strokeWidth={8} /><rect x={-14} y={-12} width={28} height={16} fill="#c9a24f" /></g>);
@@ -93,12 +103,14 @@ function actorWalk(a: AA, t: number) {
   if (arrived) x = stopX;
   const base = walkPose(ph % 1, { carry: a.carry, nervous: a.expr === "nervous" });
   // con carga, la mano cercana sujeta el bulto por debajo SIEMPRE (parado o andando): sin saltos entre fotogramas
-  const pose: Pose = arrived || !moving ? standPose(t, a.carry ? [{ ang: [8, 18] }, { ik: [96, -250], bend: 1 }] : undefined)
+  const [hw, hb] = objDim(a);
+  const grip: [number, number] = [78 + Math.min(18, hw * 0.8 * 0.4), -300 + hb * 0.8 + 6];   // bajo la base real del objeto (escala 0,8)
+  const pose: Pose = arrived || !moving ? standPose(t, a.carry ? [{ ang: [8, 18] }, { ik: grip, bend: 1 }] : undefined)
     : { ...base, legs: base.legs.map(([th, kn]) => [th * amp, kn * (0.6 + 0.4 * amp)]) as Pose["legs"] };
   const g = a.glance != null ? Math.sin(Math.PI * seg(t, a.glance, a.glance + 1.1)) : 0;
   pose.head = (pose.head ?? 0) - 10 * g;
   const held = a.carry ? <g transform="translate(78 -300) rotate(-8) scale(0.8)"><Prop kind={a.kind ?? "bundle"} portrait={a.portrait} file={a.asset_file} w={a.asset_w} h={a.asset_h} /></g> : null;
-  if (a.carry) pose.arms = [pose.arms[0], { ik: [96, -250], bend: 1 }];   // la mano sujeta el bulto por debajo
+  if (a.carry) pose.arms = [pose.arms[0], { ik: grip, bend: 1 }];   // la mano sujeta el objeto por debajo de su base
   return <Actor pose={pose} look={lookOf(a)} expr={a.expr ?? "neutral"} gaze={[1 - 2.4 * g, 0.1]} t={t} seed={seed}
     x={x} y={feetY(a.y)} s={s} face={dir as 1 | -1} held={held} />;
 }
@@ -179,7 +191,7 @@ export function takeState(a: AA, t: number) {
 function actorTake(a: AA, t: number) {
   const s = a.scale ?? 1.1, dir = (a.face ?? 1) as 1 | -1, seed = a.seed ?? 3;
   const { ox, fx, fy, rot, u, wall } = takeState(a, t);
-  const half = a.kind === "painting" ? (a.portrait === "gioconda" ? 100 : 120) : 60;
+  const half = objDim(a)[0];                 // las manos agarran los bordes reales del objeto (antes 60 px fijos)
   const standX = ox - dir * (half + 65) * s;
   const approach = io(seg(u, 0, 0.2)), back = io(seg(u, 0.5, 0.75));
   const ax = lerp(standX - dir * 210 * s, standX, approach) - dir * 70 * s * back;
@@ -240,12 +252,15 @@ function actorStash(a: AA, t: number) {
   const doorOpen = isSafe ? 1 - Math.abs(Math.cos((lid * Math.PI) / 180)) : 0;
   const lidEdge: [number, number] = isSafe ? [tx - tw / 2 + tw * (1 - doorOpen) * 0.9, ty - th / 2] : rotP([tx - tw / 2 + 20, ty - th - 12], lid);
   const mouth: [number, number] = isSafe ? [tx, ty - th / 2] : [tx - 20, ty - th];
-  const b0: [number, number] = [ax + 80 * s, ay - 230 * s], b1: [number, number] = [mouth[0], mouth[1] - 90], b2: [number, number] = [mouth[0], mouth[1] + (isSafe ? 0 : 50)];
+  const [ow, ob] = objDim(a);
+  // el objeto espera APOYADO en el suelo junto a la persona mientras abre (antes flotaba ante el pecho sin sujeción)
+  const b0: [number, number] = [ax + 95 * s, ay - ob * 0.8], b1: [number, number] = [mouth[0], mouth[1] - 90], b2: [number, number] = [mouth[0], mouth[1] + (isSafe ? 0 : 50)];
   const bx = lerp(lerp(b0[0], b1[0], carry), b2[0], sink), by = lerp(lerp(b0[1], b1[1], carry), b2[1], sink);
   const inside = sink > 0.98;
   const lidPhase = u < 0.32 || (u > 0.7 && u < 0.88);
-  const handNear: [number, number] = lidPhase ? lidEdge : inside ? [mouth[0] - 40, mouth[1] - 20] : [bx - 50, by - 10];
-  const handFar: [number, number] = inside || lidPhase ? [ax + 120 * s, ay - 150 * s] : [bx + 52, by - 30];
+  // las manos sujetan los bordes reales del objeto (escala 0,8), no ±50 px fijos
+  const handNear: [number, number] = lidPhase ? lidEdge : inside ? [mouth[0] - 40, mouth[1] - 20] : [bx - ow * 0.8 + 4, by - 4];
+  const handFar: [number, number] = inside || lidPhase ? [ax + 120 * s, ay - 150 * s] : [bx + ow * 0.8 - 4, by - Math.min(20, ob * 0.8)];
   const pose = (isSafe ? standPose(t, [{ ik: L(handFar), bend: 1 }, { ik: L(handNear), bend: 1 }])
     : kneelPose([{ ik: L(handFar), bend: 1 }, { ik: L(handNear), bend: 1 }], 22 + 10 * carry));
   const glance = u > 0.88;
@@ -253,7 +268,7 @@ function actorStash(a: AA, t: number) {
   return (
     <g>
       {isSafe ? <rect x={tx - tw / 2 + 16} y={ty - th + 16} width={tw - 32} height={th - 32} fill="#14171a" /> : <rect x={tx - tw / 2 + 10} y={ty - th - 4} width={tw - 20} height={20} fill="#2a1b10" />}
-      {u < 0.32 || (isSafe && inside && close > 0.5) ? null : <g transform={`translate(${bx} ${by})`}>{obj(0.8, -20 + 20 * carry)}</g>}
+      {isSafe && inside && close > 0.5 ? null : <g transform={`translate(${bx} ${by})`}>{obj(0.8, u < 0.32 ? 0 : -20 + 20 * carry)}</g>}
       {isSafe ? null : <g>
         <rect x={tx - tw / 2} y={ty - th} width={tw} height={th} rx={6} fill={C.body} stroke={INK} strokeWidth={6} />
         {[0.15, 0.85].map((k) => <rect key={k} x={tx - tw / 2 + tw * k - 12} y={ty - th} width={24} height={th} fill={C.band} stroke={INK} strokeWidth={3} />)}
@@ -269,7 +284,7 @@ function actorStash(a: AA, t: number) {
       </g> : null}
       <Actor pose={pose} look={lookOf(a)} expr={glance ? "nervous" : close > 0.9 ? "relieved" : "focused"} gaze={glance ? [-1, -0.3] : [0.7, 0.8]}
         t={t} seed={seed} x={ax} y={ay} s={s}
-        held={u < 0.32 ? <g transform="translate(70 -210)">{obj(0.85, -20)}</g> : null} />
+        held={null} />
     </g>
   );
 }

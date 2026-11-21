@@ -54,7 +54,8 @@ def test_carried_object_is_never_dropped():
     walk = _acts("walk_carry")[0]
     assert walk.get("carry") is True and walk.get("kind")
     src = (SRC / "ActorActions.tsx").read_text()
-    assert "if (a.carry) pose.arms = [pose.arms[0], { ik: [96, -250], bend: 1 }]" in src   # mismo agarre parado y andando
+    assert "if (a.carry) pose.arms = [pose.arms[0], { ik: grip, bend: 1 }]" in src     # mismo agarre parado y andando
+    assert "-300 + hb * 0.8 + 6" in src                                              # bajo la base real del objeto
 
 
 def test_run_crosses_the_frame_instead_of_freezing():
@@ -160,3 +161,17 @@ def test_classic_counters_hide_people_behind_them_but_not_floor_actions():
     out, _ = g.constrain({"actions": [{"type": "actor_stash", "at": 0, "cx": 0.7, "cy": 0.724, "y": 0.724, "scale": 1}]}, "shop_day")
     a = out["actions"][0]
     assert a["layer"] == "front" and a["y"] > g.CLASSIC_OCCLUDERS["shop_day"][0][3] - 0.001
+
+
+def test_object_sizes_are_real_world_and_grips_follow_them():
+    from video_engine import actor_director as ad
+    src = (SRC / "ActorActions.tsx").read_text()
+    dims = {k: (int(w), int(b)) for k, w, b in re.findall(r"(\w+): \[(\d+), (\d+)\]", src.split("export const OBJ_DIM")[1].split("};")[0])}
+    for k, half in ad.OBJ_HALF.items():
+        assert half == dims[k][1] + 2, k                    # el apoyo en superficies usa la misma base que el dibujo
+    body = 560                                              # altura del personaje a escala 1 (≈ 1,75 m)
+    cm = lambda px: px / body * 175
+    assert 12 <= cm(2 * dims["cash"][0]) <= 24              # fajo de billetes ≈ 16–20 cm (antes 44 cm)
+    assert 20 <= cm(2 * dims["papers"][0]) <= 26            # folio ≈ 21–23 cm de ancho (antes 39 cm)
+    assert "const half = objDim(a)[0]" in src and "bx - ow * 0.8 + 4" in src      # coger y guardar agarran los bordes reales
+    assert "held={null}" in src                             # al guardar, el objeto nunca flota ante el pecho
