@@ -1,0 +1,8 @@
+ORYNAX one-shot production render request
+Date: 2026-11-21 16:00 Europe/Madrid
+Provider: render3d (no paid clips)
+Mode: full
+Animation: on (config default)
+AV3: on (config default)
+Storyboard: next eligible English story in production_queue
+This launch file is not a schedule and should not be modified.
