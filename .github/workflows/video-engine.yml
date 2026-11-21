@@ -4,6 +4,12 @@ name: Video Engine
 # Se lanza a mano desde la app de GitHub: Actions → Video Engine → Run workflow.
 
 on:
+  # Disparador extraordinario, limitado a un único archivo de lanzamiento.
+  # No se reanuda el cron ni la generación ante cambios normales de código.
+  push:
+    branches: [main]
+    paths:
+      - 'video_engine/launches/orynax_2026-11-21_1600.txt'
   # Los renders usan exclusivamente el motor integrado en main.
   # La producción automática sigue pausada: sin push ni cron para evitar
   # lanzar generación/publicación al modificar el código.
