@@ -1,0 +1,905 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026-11-21-hinterkaifeck-murders-1922-01-en",
+  "status": "succeeded",
+  "ready_for_publish": false,
+  "warnings": [],
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s02",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s03",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s04",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s05",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s06",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s07",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s08",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s09",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s10",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    }
+  ],
+  "qa": {
+    "checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "49.97s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"
+  },
+  "disclosure": {
+    "synthetic_media": true
+  },
+  "actor_sets": [
+    "s01: rural period set farmhouse_exterior_night (generated, locked)",
+    "s03: rural period set rural_bedroom_period (generated, locked)",
+    "s04: rural period set rural_yard (generated, locked)",
+    "s05: rural period set rustic_kitchen_period (generated, locked)",
+    "s06: rural period set barn_interior (generated, locked)",
+    "s08: rural period set barn_interior (generated, locked)",
+    "s09: rural period set rural_shed (generated, locked)",
+    "s10: rural period set farmhouse_exterior_night (generated, locked)"
+  ],
+  "visual_director": [],
+  "visual_qa": null,
+  "retention": {
+    "est_s": 40.5,
+    "target_s": [
+      25.0,
+      35.0
+    ],
+    "findings": [
+      {
+        "code": "R01",
+        "severity": "warning",
+        "detail": "duración estimada 40.5s: algo larga (objetivo 25–35s)"
+      },
+      {
+        "code": "R02",
+        "severity": "warning",
+        "detail": "el gancho dura ~3.8s (9 palabras): debe caber en 3 s",
+        "scene_id": "s01"
+      },
+      {
+        "code": "R04",
+        "severity": "warning",
+        "detail": "el gancho no tiene un dato concreto ni una contradicción (cifra, «nunca», «nadie»…)",
+        "scene_id": "s01"
+      }
+    ],
+    "score": 70,
+    "note": "estimación sin voz (2,55 palabras/s); la duración real la fija la narración"
+  },
+  "story_fit": {
+    "score": 11,
+    "reasons": [
+      "+3 desaparición",
+      "+2 suceso extraño",
+      "+1 reparto pequeño (1–2 personas)"
+    ],
+    "fit": "alto"
+  },
+  "storyboard_lint": [],
+  "visual_fallbacks": [],
+  "plan": {
+    "provider": "render3d",
+    "resolution": "720p",
+    "video_seconds": 43.0,
+    "est_total_usd": 0.02,
+    "est_with_retries_usd": 0.02,
+    "limit_usd": 0.5
+  },
+  "timing": {
+    "mode": "audio_led",
+    "voice": "gemini-3.8-flash-tts",
+    "scenes": {
+      "s01": 5.22,
+      "s02": 6.36,
+      "s03": 5.02,
+      "s04": 4.99,
+      "s05": 3.93,
+      "s06": 5.05,
+      "s07": 3.45,
+      "s08": 6.41,
+      "s09": 3.33,
+      "s10": 6.11
+    },
+    "total_s": 49.87
+  },
+  "animation": {
+    "engine": "v2+av3",
+    "words_synced": true,
+    "scenes": {
+      "s01": {
+        "pattern": "drift",
+        "actions": [
+          "shadow_pass@2.35s (cadence)"
+        ],
+        "ambient": [],
+        "bed": "rural_wind_bed",
+        "atmos": [
+          "fog_bank",
+          "near_mist"
+        ],
+        "av3_sfx": 0
+      },
+      "s02": {
+        "pattern": "board",
+        "actions": [],
+        "ambient": [],
+        "bed": null
+      },
+      "s03": {
+        "pattern": "drift",
+        "actions": [
+          "shadow_pass@2.26s (cadence)"
+        ],
+        "ambient": [],
+        "bed": "barn_ambience",
+        "atmos": [],
+        "av3_sfx": 0
+      },
+      "s04": {
+        "pattern": "reveal",
+        "actions": [
+          "evidence_highlight@0.39s (discovered)",
+          "ink_morph@1.59s (discovered)"
+        ],
+        "ambient": [],
+        "bed": "rural_wind_bed",
+        "atmos": [],
+        "av3_sfx": 0
+      },
+      "s05": {
+        "pattern": "actor",
+        "actions": [
+          "actor_walk@0.1s (walk)"
+        ],
+        "ambient": [],
+        "bed": "barn_ambience",
+        "atmos": [],
+        "av3_sfx": 4
+      },
+      "s06": {
+        "pattern": "actor",
+        "actions": [
+          "actor_examine@0.83s (examine)"
+        ],
+        "ambient": [],
+        "bed": "barn_ambience",
+        "atmos": [],
+        "av3_sfx": 2
+      },
+      "s07": {
+        "pattern": "board",
+        "actions": [],
+        "ambient": [],
+        "bed": null
+      },
+      "s08": {
+        "pattern": "reveal",
+        "actions": [
+          "evidence_highlight@4.37s (found)"
+        ],
+        "ambient": [],
+        "bed": "barn_ambience",
+        "atmos": [],
+        "av3_sfx": 0
+      },
+      "s09": {
+        "pattern": "push",
+        "actions": [
+          "door_open@0.73s (inside)"
+        ],
+        "ambient": [],
+        "bed": "barn_ambience",
+        "atmos": [],
+        "av3_sfx": 0
+      },
+      "s10": {
+        "pattern": "pull",
+        "actions": [
+          "light_off@3.07s (unsolved)"
+        ],
+        "ambient": [],
+        "bed": "rural_wind_bed",
+        "atmos": [
+          "fog_bank",
+          "near_mist"
+        ],
+        "av3_sfx": 0
+      }
+    },
+    "actions_total": 9,
+    "repeated": {}
+  },
+  "cost": {
+    "currency": "USD",
+    "estimated": 0.02,
+    "actual_estimated": 0.0
+  },
+  "voice": {
+    "mode": "segments",
+    "engines": [
+      "gemini-3.8-flash-tts"
+    ],
+    "placements": [
+      {
+        "scene_id": "s01",
+        "start_s": 0.12,
+        "duration_s": 4.8,
+        "end_s": 4.92,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s02",
+        "start_s": 5.34,
+        "duration_s": 5.94,
+        "end_s": 11.28,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s03",
+        "start_s": 11.7,
+        "duration_s": 4.6,
+        "end_s": 16.3,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s04",
+        "start_s": 16.72,
+        "duration_s": 4.57,
+        "end_s": 21.29,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s05",
+        "start_s": 21.71,
+        "duration_s": 3.51,
+        "end_s": 25.22,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s06",
+        "start_s": 25.64,
+        "duration_s": 4.63,
+        "end_s": 30.27,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s07",
+        "start_s": 30.69,
+        "duration_s": 3.03,
+        "end_s": 33.72,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s08",
+        "start_s": 34.14,
+        "duration_s": 5.99,
+        "end_s": 40.13,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s09",
+        "start_s": 40.55,
+        "duration_s": 2.91,
+        "end_s": 43.46,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s10",
+        "start_s": 43.88,
+        "duration_s": 5.69,
+        "end_s": 49.57,
+        "engine": "gemini-3.8-flash-tts"
+      }
+    ],
+    "video_s": 49.87,
+    "overflow": false,
+    "tempo": 1.0,
+    "speech_end_s": 49.57,
+    "silent_tail_s": 0.3
+  },
+  "subtitles": {
+    "path": "runs/2026-11-21-hinterkaifeck-murders-1922-01-en/output/subs.ass",
+    "srt_path": "runs/2026-11-21-hinterkaifeck-murders-1922-01-en/output/subs.srt",
+    "method": "whisper",
+    "lines": 29,
+    "burned": false
+  },
+  "sfx": true,
+  "music": {
+    "source": "synth",
+    "style": "dread",
+    "volume": 0.3,
+    "mix": {
+      "voice_lufs": -18.1,
+      "music_lufs": -22.9,
+      "gain_db": -5.2,
+      "target_music_below_voice_lu": 10.0
+    }
+  },
+  "cover": "runs/2026-11-21-hinterkaifeck-murders-1922-01-en/output/cover.jpg",
+  "qa_live": {
+    "motion": {
+      "scenes": {
+        "s01": {
+          "mean_change": 9.01,
+          "longest_static_s": 1.0
+        },
+        "s02": {
+          "mean_change": 6.53,
+          "longest_static_s": 0.0
+        },
+        "s03": {
+          "mean_change": 7.27,
+          "longest_static_s": 0.5
+        },
+        "s04": {
+          "mean_change": 5.09,
+          "longest_static_s": 1.33
+        },
+        "s05": {
+          "mean_change": 8.88,
+          "longest_static_s": 0.17
+        },
+        "s06": {
+          "mean_change": 5.76,
+          "longest_static_s": 0.33
+        },
+        "s07": {
+          "mean_change": 8.65,
+          "longest_static_s": 0.0
+        },
+        "s08": {
+          "mean_change": 7.76,
+          "longest_static_s": 1.0
+        },
+        "s09": {
+          "mean_change": 8.88,
+          "longest_static_s": 0.17
+        },
+        "s10": {
+          "mean_change": 12.52,
+          "longest_static_s": 0.67
+        }
+      },
+      "static_scenes": [],
+      "fps": 6,
+      "threshold": 2.0,
+      "static_max_s": 2.0
+    },
+    "repetition": {
+      "actions": {
+        "shadow_pass": 2,
+        "evidence_highlight": 2,
+        "ink_morph": 1,
+        "actor_walk": 1,
+        "actor_examine": 1,
+        "door_open": 1,
+        "light_off": 1
+      },
+      "overused": []
+    },
+    "audio": {
+      "true_peak_dbtp": -3.2,
+      "integrated_lufs": -14.8,
+      "clipping": false
+    },
+    "cv": {
+      "available": true,
+      "fps": 15,
+      "scenes": {
+        "s01": {
+          "local_motion_pct": 11.39,
+          "camera_px_s": 4.5,
+          "judder": 0.03,
+          "jumps_s": [
+            0.87,
+            0.93,
+            2.0,
+            2.07,
+            3.13,
+            3.2,
+            4.27,
+            4.33
+          ],
+          "static_s": 0.87,
+          "sharpness": 847.6,
+          "contrast": 40.3,
+          "luma": 39.4
+        },
+        "s02": {
+          "local_motion_pct": 16.85,
+          "camera_px_s": 0.8,
+          "judder": 0.004,
+          "jumps_s": [
+            0.0,
+            1.4,
+            1.47,
+            2.53,
+            2.6,
+            3.67,
+            3.73,
+            4.8,
+            4.87
+          ],
+          "static_s": 0.27,
+          "sharpness": 550.3,
+          "contrast": 66.0,
+          "luma": 52.6
+        },
+        "s03": {
+          "local_motion_pct": 15.11,
+          "camera_px_s": 2.4,
+          "judder": 0.009,
+          "jumps_s": [
+            0.87,
+            0.93,
+            2.0,
+            2.07,
+            3.13,
+            3.2,
+            4.27,
+            4.33
+          ],
+          "static_s": 0.8,
+          "sharpness": 107.2,
+          "contrast": 42.5,
+          "luma": 41.2
+        },
+        "s04": {
+          "local_motion_pct": 9.9,
+          "camera_px_s": 2.4,
+          "judder": 0.012,
+          "jumps_s": [],
+          "static_s": 3.87,
+          "sharpness": 80.2,
+          "contrast": 18.6,
+          "luma": 14.9
+        },
+        "s05": {
+          "local_motion_pct": 28.35,
+          "camera_px_s": 3.8,
+          "judder": 0.017,
+          "jumps_s": [
+            1.47,
+            1.53,
+            2.6,
+            2.67
+          ],
+          "static_s": 0.67,
+          "sharpness": 129.4,
+          "contrast": 40.2,
+          "luma": 40.7
+        },
+        "s06": {
+          "local_motion_pct": 11.87,
+          "camera_px_s": 3.8,
+          "judder": 0.022,
+          "jumps_s": [
+            1.47,
+            1.53,
+            2.6,
+            2.67,
+            3.73,
+            3.8
+          ],
+          "static_s": 0.27,
+          "sharpness": 414.0,
+          "contrast": 44.6,
+          "luma": 47.8
+        },
+        "s07": {
+          "local_motion_pct": 5.29,
+          "camera_px_s": 3.9,
+          "judder": 0.005,
+          "jumps_s": [
+            1.47,
+            1.53,
+            2.6,
+            2.67
+          ],
+          "static_s": 1.47,
+          "sharpness": 681.4,
+          "contrast": 40.5,
+          "luma": 77.5
+        },
+        "s08": {
+          "local_motion_pct": 9.74,
+          "camera_px_s": 4.3,
+          "judder": 0.023,
+          "jumps_s": [
+            1.47,
+            1.53,
+            2.6,
+            2.67,
+            3.73,
+            3.8,
+            4.87,
+            4.93
+          ],
+          "static_s": 0.87,
+          "sharpness": 77.5,
+          "contrast": 36.5,
+          "luma": 39.5
+        },
+        "s09": {
+          "local_motion_pct": 12.56,
+          "camera_px_s": 1.7,
+          "judder": 0.006,
+          "jumps_s": [
+            1.47,
+            1.53,
+            2.6,
+            2.67
+          ],
+          "static_s": 0.87,
+          "sharpness": 59.6,
+          "contrast": 36.3,
+          "luma": 31.1
+        },
+        "s10": {
+          "local_motion_pct": 6.93,
+          "camera_px_s": 3.9,
+          "judder": 0.017,
+          "jumps_s": [
+            1.47,
+            1.53,
+            2.6,
+            2.67,
+            3.73
+          ],
+          "static_s": 2.27,
+          "sharpness": 85.2,
+          "contrast": 24.7,
+          "luma": 38.1
+        }
+      },
+      "mean": {
+        "local_motion_pct": 12.8,
+        "camera_px_s": 3.15,
+        "judder": 0.01,
+        "static_s": 1.22,
+        "sharpness": 303.24,
+        "contrast": 39.02,
+        "luma": 42.28
+      },
+      "jumps_total": 56
+    }
+  },
+  "visual_gate": {
+    "passed": false,
+    "storyboard_blocking": [],
+    "frame_qa": {
+      "passed": false,
+      "blocking": [
+        {
+          "code": "F01",
+          "detail": "1.00s seguidos de plano vacío desde 40.5s",
+          "scene_id": "s09"
+        },
+        {
+          "code": "F01",
+          "detail": "2.25s seguidos de plano vacío desde 47.75s",
+          "scene_id": "s10"
+        },
+        {
+          "code": "F03",
+          "detail": "10% de fotogramas vacíos (máx. 5 %)",
+          "scene_id": null
+        }
+      ],
+      "frames_analyzed": 200,
+      "empty_share": 0.095,
+      "per_scene": {
+        "s01": {
+          "empty_frames": 0,
+          "frames": 21,
+          "min_edges": 0.0103
+        },
+        "s02": {
+          "empty_frames": 0,
+          "frames": 26,
+          "min_edges": 0.0134
+        },
+        "s03": {
+          "empty_frames": 0,
+          "frames": 20,
+          "min_edges": 0.014
+        },
+        "s04": {
+          "empty_frames": 2,
+          "frames": 20,
+          "min_edges": 0.0096
+        },
+        "s05": {
+          "empty_frames": 0,
+          "frames": 16,
+          "min_edges": 0.0117
+        },
+        "s06": {
+          "empty_frames": 0,
+          "frames": 20,
+          "min_edges": 0.0169
+        },
+        "s07": {
+          "empty_frames": 0,
+          "frames": 14,
+          "min_edges": 0.0145
+        },
+        "s08": {
+          "empty_frames": 1,
+          "frames": 25,
+          "min_edges": 0.0064
+        },
+        "s09": {
+          "empty_frames": 7,
+          "frames": 14,
+          "min_edges": 0.0061
+        },
+        "s10": {
+          "empty_frames": 9,
+          "frames": 24,
+          "min_edges": 0.0017
+        }
+      },
+      "method": "4 fps, 108x192 gris; vacío = >80 % negro con bordes <3 %, desviación <10 o bordes <1 %"
+    },
+    "contact_sheet": "runs/2026-11-21-hinterkaifeck-murders-1922-01-en/output/contact_sheet.jpg"
+  },
+  "video": {
+    "path": "runs/2026-11-21-hinterkaifeck-murders-1922-01-en/output/final.mp4",
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 49.97,
+    "fps": 30
+  },
+  "scorecard": {
+    "levels": {
+      "1_technical": {
+        "passed": true,
+        "issues": [],
+        "score": 100
+      },
+      "2_narrative": {
+        "passed": true,
+        "score": 60,
+        "issues": [
+          "R01: duración estimada 40.5s: algo larga (objetivo 25–35s)",
+          "R02: el gancho dura ~3.8s (9 palabras): debe caber en 3 s",
+          "R04: el gancho no tiene un dato concreto ni una contradicción (cifra, «nunca», «nadie»…)",
+          "duración real 49.97s (objetivo 25–35s)"
+        ]
+      },
+      "3_visual_automatic": {
+        "passed": false,
+        "score": 70,
+        "issues": [
+          "s04: 2 fotogramas vacíos/negros, imagen poco nítida",
+          "s08: 1 fotogramas vacíos/negros, saltos en [1.47, 1.53, 2.6]",
+          "s09: 7 fotogramas vacíos/negros, saltos en [1.47, 1.53, 2.6]",
+          "s10: 9 fotogramas vacíos/negros, saltos en [1.47, 1.53, 2.6]"
+        ],
+        "note": "métricas de fotogramas: no detectan por sí solas manos raras, objetos que atraviesan o incoherencias narrativas"
+      },
+      "4_editorial_approval": {
+        "status": "PENDING_HUMAN",
+        "note": "requiere ver el vídeo completo; el motor no aprueba"
+      },
+      "5_publication_authorization": {
+        "status": "NOT_AUTHORIZED",
+        "note": "solo por aprobación expresa con SHA fijado (publisher/approvals/)"
+      }
+    },
+    "scenes": {
+      "s01": {
+        "score": 90,
+        "issues": [
+          "saltos en [0.87, 0.93, 2.0]"
+        ],
+        "metrics": {
+          "local_motion_pct": 11.39,
+          "mean_change": 9.01,
+          "camera_px_s": 4.5
+        }
+      },
+      "s02": {
+        "score": 90,
+        "issues": [
+          "saltos en [0.0, 1.4, 1.47]"
+        ],
+        "metrics": {
+          "local_motion_pct": 16.85,
+          "mean_change": 6.53,
+          "camera_px_s": 0.8
+        }
+      },
+      "s03": {
+        "score": 80,
+        "issues": [
+          "saltos en [0.87, 0.93, 2.0]",
+          "imagen poco nítida"
+        ],
+        "metrics": {
+          "local_motion_pct": 15.11,
+          "mean_change": 7.27,
+          "camera_px_s": 2.4
+        }
+      },
+      "s04": {
+        "score": 50,
+        "issues": [
+          "2 fotogramas vacíos/negros",
+          "imagen poco nítida"
+        ],
+        "metrics": {
+          "local_motion_pct": 9.9,
+          "mean_change": 5.09,
+          "camera_px_s": 2.4
+        }
+      },
+      "s05": {
+        "score": 90,
+        "issues": [
+          "saltos en [1.47, 1.53, 2.6]"
+        ],
+        "metrics": {
+          "local_motion_pct": 28.35,
+          "mean_change": 8.88,
+          "camera_px_s": 3.8
+        }
+      },
+      "s06": {
+        "score": 90,
+        "issues": [
+          "saltos en [1.47, 1.53, 2.6]"
+        ],
+        "metrics": {
+          "local_motion_pct": 11.87,
+          "mean_change": 5.76,
+          "camera_px_s": 3.8
+        }
+      },
+      "s07": {
+        "score": 90,
+        "issues": [
+          "saltos en [1.47, 1.53, 2.6]"
+        ],
+        "metrics": {
+          "local_motion_pct": 5.29,
+          "mean_change": 8.65,
+          "camera_px_s": 3.9
+        }
+      },
+      "s08": {
+        "score": 40,
+        "issues": [
+          "1 fotogramas vacíos/negros",
+          "saltos en [1.47, 1.53, 2.6]",
+          "imagen poco nítida"
+        ],
+        "metrics": {
+          "local_motion_pct": 9.74,
+          "mean_change": 7.76,
+          "camera_px_s": 4.3
+        }
+      },
+      "s09": {
+        "score": 40,
+        "issues": [
+          "7 fotogramas vacíos/negros",
+          "saltos en [1.47, 1.53, 2.6]",
+          "imagen poco nítida"
+        ],
+        "metrics": {
+          "local_motion_pct": 12.56,
+          "mean_change": 8.88,
+          "camera_px_s": 1.7
+        }
+      },
+      "s10": {
+        "score": 40,
+        "issues": [
+          "9 fotogramas vacíos/negros",
+          "saltos en [1.47, 1.53, 2.6]",
+          "imagen poco nítida"
+        ],
+        "metrics": {
+          "local_motion_pct": 6.93,
+          "mean_change": 12.52,
+          "camera_px_s": 3.9
+        }
+      }
+    },
+    "overall_auto_score": 77,
+    "disclaimer": "nota automática de métricas medidas; no garantiza calidad ni retención"
+  },
+  "approval": {
+    "status": "PENDING_INDEPENDENT_REVIEW",
+    "note": "La puerta automática no aprueba: hace falta revisión independiente con SHA fijado (publisher/approvals/)."
+  }
+}
