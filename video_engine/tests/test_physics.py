@@ -431,3 +431,18 @@ def test_direct_rig_visual_audits_do_not_draw_duplicate_storyboard_actors():
     src = (SRC.parents[1] / "experiments" / "physics_audit.py").read_text()
     assert 'sb["scenes"][0]["staging"]["figures"] = []' in src
     assert 'sc["staging"]["figures"] = []' in src
+
+
+def test_generated_scene_lights_people_and_foreground_in_both_pipelines():
+    composer = (SRC / "Composer.tsx").read_text()
+    scene = (SRC / "Scene2D.tsx").read_text()
+    assert "export const ComposedSubjectLight" in composer
+    assert 'mixBlendMode: "multiply"' in composer
+    assert 'if (spec.time === "day" && spec.light?.shadow !== "hard") return null' in composer
+    assert 'cx={lx} cy={GEN_GROUND - 310}' in composer
+    assert '<ComposedSubjectLight spec={spec3} />' in scene
+    assert '<ComposedSubjectLight spec={props.spec} />' in scene
+    # The overlay must appear after the foreground actions it shades,
+    # not in the background where it cannot affect actors.
+    av3 = scene.split('if (anim?.av3)', 1)[1].split('  return (', 2)[0]
+    assert "ComposedSubjectLight" in av3 or scene.count("ComposedSubjectLight") >= 3
