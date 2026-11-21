@@ -29,11 +29,11 @@ COPY video_engine/render3d/package.json video_engine/render3d/package-lock.json 
 RUN python -m pip install -r video_engine/requirements.txt \
  && cd video_engine/render3d \
  && npm ci --no-audit --no-fund \
- && npm run setup:premium2d \
- && npx remotion browser ensure
+ && npm run setup:premium2d
 COPY . .
-# Avoid running diagnostics as root. Build-time dependencies are installed by root.
+# Install Remotion Chromium under the same non-root account that runs checks.
 RUN useradd -m -u 10001 orynax && chown -R orynax:orynax /app
 USER orynax
+RUN cd video_engine/render3d && npx remotion browser ensure
 ENTRYPOINT ["python3", "scripts/orynax_host_preflight.py"]
 CMD ["--strict"]
