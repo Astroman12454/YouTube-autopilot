@@ -966,6 +966,9 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
   // un inserto a pantalla completa (documento sobre la mesa) va por delante de todo: sin primer término del decorado
   const libFront = libBg && !((props.animation?.actions ?? []) as { type: string }[]).some((a) => a.type === "insert_printout");
   const setEra = (props.animation as { set_era?: number } | undefined)?.set_era ?? 1950;
+  // Mid-ground must move between the room shell and foreground actors.
+  // Previously back and mid furniture shared zoomBg, flattening the room.
+  const zoomMid = zoomBg + (zoomFg - zoomBg) * 0.58;
   const tf = (z: number) => `translate(${W / 2 + panX * z + shake} ${H * 0.55}) scale(${z * punch}) translate(${-fx} ${-(fy + (H * 0.55 - fy) * 0)})`;
 
   // AV3: capas de profundidad — fondo (SVG) → atmósfera WebGL (agua, niebla) → personajes y primer plano (SVG)
@@ -1023,6 +1026,9 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
             <AtmosBack atmos={atmos} t={t} wakes={wakes} /></div> : null}
           {props.setting === "generated" && props.spec ? <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
             <g transform={tf(zoomBg)}><ComposedBack spec={spec3!} t={t} part="rest" /><AtmosProps atmos={atmos} t={t} /><WorldActions anim={anim} t={t} layer="bg" /></g></svg> : null}
+          {props.setting === "generated" && spec3 ? <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+            <g transform={tf(zoomMid)}><ComposedBack spec={spec3} t={t} part="mid" /></g>
+          </svg> : null}
           <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
             <g transform={tf(zoomFg)}>
           {figs3.map((f) => <Person key={f.id} f={f} t={t} total={total} />)}
@@ -1081,7 +1087,8 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "prison_corridor" && <PrisonCorridor t={t} />}
           {props.setting === "newsroom" && <Newsroom t={t} />}
           {props.setting === "police_station" && <PoliceStation t={t} />}
-          {props.setting === "generated" && props.spec && <ComposedBack spec={props.spec} t={t} />}
+          {props.setting === "generated" && props.spec && <ComposedBack spec={props.spec} t={t} part="base" />}
+          {props.setting === "generated" && props.spec && <ComposedBack spec={props.spec} t={t} part="rest" />}
           {props.setting === "museum_gallery_night" && <MuseumGallery t={t} empty={(props.props ?? []).includes("empty_frames")} />}
           {props.setting === "security_desk_night" && <SecurityDesk t={t} />}
           {props.setting === "aircraft_cabin_1971" && <Cabin t={t} />}
@@ -1097,6 +1104,9 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           )}
           <Ambience items={props.ambience} t={t} layer="back" uid="v2" />
         </g>
+        {props.setting === "generated" && props.spec && <g transform={tf(zoomMid)}>
+          <ComposedBack spec={props.spec} t={t} part="mid" />
+        </g>}
         <g transform={tf(zoomFg)}>
           {figs.map((f) => <Person key={f.id} f={f} t={t} total={total} />)}
           <WorldActions anim={props.animation} t={t} />
