@@ -183,6 +183,124 @@ def _camera(pattern: str, dur: float, focus: tuple[float, float] | None, cue: fl
     return [{"t": 0, "zoom": 1.05, "x": 0, "y": 0}, {"t": dur, "zoom": 1.2, "x": 0, "y": -20, "ease": "inOut"}]
 
 
+def _safe_camera_keys(keys: list[dict], dur: float) -> list[dict]:
+    """Protect subjects from edge-clipping without exposing empty canvas.
+
+    Mirrors the virtual camera's pan bounds in Living.tsx (1080x1920).
+    Restricts authored travel to 70% of that budget so actors/props near
+    the scene margins retain some visual breathing room.
+    """
+    if not keys:
+        return []
+    result: list[dict] = []
+    for key in keys:
+        zoom = min(1.6, max(1.02, float(key["zoom"])))
+        t = round(min(max(float(key["t"]), 0.0), max(dur, 0.0)), 2)
+        max_x = ((zoom - 1) * 1080 / (2 * zoom)) * 0.7
+        max_y = ((zoom - 1) * 1920 / (2 * zoom)) * 0.7
+        safe = {**key, "t": t, "zoom": round(zoom, 3),
+                "x": round(max(-max_x, min(max_x, float(key.get("x", 0)))), 1),
+                "y": round(max(-max_y, min(max_y, float(key.get("y", 0)))), 1)}
+        if result and t <= result[-1]["t"]:
+            # The later key wins; zero-duration easing causes visual jumps.
+            result[-1] = safe
+        else:
+            result.append(safe)
+    return result
+
+
+def _follow_actor_camera(anim: dict, dur: float, hook: bool = False) -> dict:
+    """Follow on-screen walking without inventing an actor trajectory.
+
+    Only tracked, bounded walks are eligible. ActorActions.tsx advances
+    scroll-enabled actors linearly from x to x2; free-running and exiting
+    actors are intentionally excluded because their positions differ.
+    """
+    if hook or dur < 1.5:
+        return anim
+    candidates = [a for a in anim.get("actions", []) if isinstance(a, dict)
+                  and ((a.get("type") == "actor_walk" and a.get("scroll") is True)
+                       or a.get("type") == "figure_walk")
+                  and not a.get("exit") and a.get("x2") is not None]
+    if not candidates:
+        return anim
+    actor = candidates[0]
+    try:
+        start = float(actor.get("x", 0.5))
+        end = float(actor["x2"])
+        at = max(0.0, float(actor.get("at", 0.0)))
+        travel = max(0.1, float(actor.get("dur", dur - at)))
+    except (TypeError, ValueError):
+        return anim
+    if not (0.08 <= start <= 0.92 and 0.08 <= end <= 0.92):
+        return anim
+    if abs(end - start) < 0.12:
+        return anim
+    stop = min(dur, at + travel)
+    if stop <= at + 0.3:
+        return anim
+    zoom = 1.16
+    # Camera coordinate matches the existing reveal focus convention;
+    # follow only 18% of the actor's lateral travel to retain context.
+    x0 = (start - 0.5) * 1080 * 0.18
+    x1 = (end - 0.5) * 1080 * 0.18
+    if actor["type"] == "figure_walk":
+        # Rig.tsx uses Easing.inOut(Easing.sin); sample its trajectory,
+        # rather than linearly following a non-linear actor.
+        from math import cos, pi
+        steps = [0.0, 0.25, 0.5, 0.75, 1.0]
+        keys = [{"t": at + (stop - at) * p, "zoom": zoom,
+                 "x": x0 + (x1 - x0) * (1 - cos(pi * min(1.0, (stop - at) * p / travel))) / 2,
+                 "y": -16, "ease": "linear"} for p in steps]
+        if at > 0:
+            keys.insert(0, {"t": 0.0, "zoom": zoom, "x": x0, "y": -16, "ease": "linear"})
+    else:
+        keys = [{"t": 0.0, "zoom": zoom, "x": x0, "y": -16},
+                {"t": at, "zoom": zoom, "x": x0, "y": -16, "ease": "linear"},
+                {"t": stop, "zoom": zoom, "x": x1, "y": -16, "ease": "linear"},
+                {"t": dur, "zoom": zoom, "x": x1, "y": -16, "ease": "linear"}]
+    result = dict(anim)
+    result["camera"] = _safe_camera_keys(keys, dur)
+    result["pattern"] = "follow_actor"
+    return result
+
+
+def select_camera_pattern(scene: dict, narration: str, world: dict | None,
+                          previous: str | None, index: int, mood: str) -> str:
+    """Select a camera intention without random motion or consecutive repeats.
+
+    Story evidence wins over generic cycling, but a repeated intention falls back
+    to a quieter alternative. Existing Remotion camera schemas remain unchanged.
+    """
+    if world and previous != "reveal":
+        return "reveal"
+    voice = narration.lower()
+    visual = str(scene.get("visual_prompt") or "").lower()
+    combined = voice + " " + visual
+    # A close inspection should feel like an investigation, not a random pan.
+    detail = ("fingerprint", "clue", "detail", "inscription", "evidence",
+              "photograph", "letter", "discovered", "found")
+    setting = ("landscape", "city", "street", "island", "building", "arrived",
+               "approached", "entered", "location", "shore")
+    aftermath = ("vanished", "missing", "disappeared", "never returned",
+                 "aftermath", "unsolved", "unknown")
+    if any(term in combined for term in aftermath):
+        preference = ("pull", "drift", "push")
+    elif any(term in combined for term in detail):
+        preference = ("push", "drift", "pan_left")
+    elif any(term in combined for term in setting):
+        preference = ("pan_right", "pan_left", "drift")
+    elif mood in TENSE:
+        preference = ("drift", "push", "pull")
+    else:
+        preference = ("push", "pan_left", "pan_right", "drift")
+    available = [p for p in preference if p != previous]
+    if available:
+        return available[0]
+    fallback = [p for p in CAM_PATTERNS if p != previous and p != "reveal"]
+    return fallback[index % len(fallback)]
+
+
 def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx: int, used: dict,
                prev: list[str], prev_cam: str | None) -> dict:
     text = " ".join(w for _, w in words) or (scene.get("_text") or "")
@@ -244,13 +362,10 @@ def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx
         used[a["type"]] = used.get(a["type"], 0) + 1
     # 4) cámara: revelación hacia la acción principal si está en el mundo; si no, patrón que no repite el anterior
     world = next((a for a in actions if a["type"] in WORLD_ACTIONS and a["type"] not in ("light_on", "light_off", "shadow_pass")), None)
-    if world and prev_cam != "reveal":
-        pattern = "reveal"
-    else:
-        order = [p for p in CAM_PATTERNS if p != "reveal" and p != prev_cam]
-        pattern = order[idx % len(order)]
-    camera = _camera(pattern, dur, (world["x"], world["y"]) if world and pattern == "reveal" else None,
-                     world["at"] if world and pattern == "reveal" else None, hook)
+    pattern = select_camera_pattern(scene, text, world, prev_cam, idx, mood)
+    camera = _safe_camera_keys(
+        _camera(pattern, dur, (world["x"], world["y"]) if world and pattern == "reveal" else None,
+                world["at"] if world and pattern == "reveal" else None, hook), dur)
     # 5) sonido
     sfx = []
     for a in actions:
@@ -297,6 +412,7 @@ def sanitize(anim: dict, dur: float) -> dict | None:
         out["actions"].append(b)
     if anim.get("pixi_fx") in ("rain", "dust"):
         out["pixi_fx"] = anim["pixi_fx"]
+    out["camera"] = _safe_camera_keys(out["camera"], dur)
     out["ambient"] = [x for x in (anim.get("ambient") or []) if x in AMBIENTS][:2]
     out["sfx"] = [s for s in (anim.get("sfx") or []) if isinstance(s, dict) and s.get("sound")][:4]
     return out
@@ -341,6 +457,10 @@ def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list
                 sc["animation"] = a = av3mod.enhance(sc, a, dur, mood, idx, sb=sb, words=words_by_scene.get(sid, []), lead=lead)
             except Exception as err:  # noqa: BLE001
                 report.setdefault("av3_errors", {})[sid] = str(err)[:160]
+        if sc.get("shot_type", "reconstruction_3d") == "reconstruction_3d":
+            a = _follow_actor_camera(a, dur, bool(sc.get("_hook")))
+            a["camera"] = _safe_camera_keys(a.get("camera") or [], dur)
+            sc["animation"] = a
         report["scenes"][sid] = {"pattern": a.get("pattern"), "actions": [f"{x['type']}@{x['at']}s ({x.get('why')})" for x in a["actions"]],
                                  "ambient": a["ambient"], "bed": a.get("bed"),
                                  **({"atmos": [e["type"] for e in a.get("atmos", [])], "av3_sfx": sum(1 for e in a["sfx"] if e.get("av3"))} if a.get("av3") else {})}
