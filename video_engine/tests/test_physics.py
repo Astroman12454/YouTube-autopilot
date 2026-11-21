@@ -250,3 +250,11 @@ def test_period_room_desk_does_not_cover_trunk_interaction():
     desk_right = desk_x + 180  # RoomFront: tablero [-150, +180]
     trunk_left = anchors["trunk"][0] * 1080 - 160  # ActorActions: CONTAINER.trunk.w / 2
     assert desk_right + 25 < trunk_left
+
+
+def test_trunk_lid_opens_toward_near_actor_and_uses_same_rotation_for_hand():
+    """Bisagra, hoja y punto de agarre deben compartir el mismo sentido de giro."""
+    src = (SRC / "ActorActions.tsx").read_text()
+    assert "isSafe ? [tx + tw / 2, ty - th] : [tx - tw / 2 + 10, ty - th]" in src
+    assert "rotP([tx - tw / 2 + 80, ty - th - 12], -lid)" in src
+    assert 'rotate(${-lid} ${hinge[0]} ${hinge[1]})' in src
