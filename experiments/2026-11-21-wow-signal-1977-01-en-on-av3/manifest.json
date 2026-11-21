@@ -1,0 +1,709 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "2026-11-21-wow-signal-1977-01-en",
+  "status": "succeeded",
+  "ready_for_publish": false,
+  "warnings": [
+    "s01: plano quieto más de 2 s"
+  ],
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s02",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s03",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s04",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s05",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s06",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s07",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s08",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    },
+    {
+      "scene_id": "s09",
+      "provider": "render3d",
+      "attempts": 1,
+      "status": "passed",
+      "cost_usd": 0.0,
+      "errors": []
+    }
+  ],
+  "qa": {
+    "checks": [
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1080x1920"
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "48.78s"
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      }
+    ],
+    "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"
+  },
+  "disclosure": {
+    "synthetic_media": true
+  },
+  "actor_sets": [
+    "s01: decorado detallado 'lib:radio_observatory_night'",
+    "s02: decorado detallado 'lib:control_room_1970s'",
+    "s03: decorado detallado 'lib:kitchen'",
+    "s04: decorado detallado 'lib:kitchen'",
+    "s05: decorado detallado 'lib:radio_observatory_night'",
+    "s06: decorado detallado 'lib:control_room_1970s'",
+    "s08: decorado detallado 'lib:radio_observatory_night'",
+    "s09: decorado detallado 'lib:radio_observatory_night'"
+  ],
+  "visual_director": [],
+  "visual_qa": null,
+  "retention": {
+    "est_s": 35.2,
+    "target_s": [
+      25.0,
+      35.0
+    ],
+    "findings": [
+      {
+        "code": "R01",
+        "severity": "warning",
+        "detail": "duración estimada 35.2s: algo larga (objetivo 25–35s)"
+      },
+      {
+        "code": "R02",
+        "severity": "warning",
+        "detail": "el gancho dura ~3.8s (9 palabras): debe caber en 3 s",
+        "scene_id": "s01"
+      }
+    ],
+    "score": 76,
+    "note": "estimación sin voz (2,55 palabras/s); la duración real la fija la narración"
+  },
+  "story_fit": {
+    "score": 10,
+    "reasons": [
+      "+3 misterio técnico/señal",
+      "+1 objeto reconocible",
+      "+1 reparto pequeño (1–2 personas)"
+    ],
+    "fit": "alto"
+  },
+  "storyboard_lint": [],
+  "visual_fallbacks": [
+    "s02: cámara 'dolly_in' repetida → 'close_up' (variedad de planos)",
+    "s04: cámara 'dolly_in' repetida → 'wide' (variedad de planos)",
+    "s06: cámara 'dolly_in' repetida → 'wide' (variedad de planos)",
+    "s09: cámara 'dolly_in' repetida → 'pan_left' (variedad de planos)"
+  ],
+  "plan": {
+    "provider": "render3d",
+    "resolution": "720p",
+    "video_seconds": 36.0,
+    "est_total_usd": 0.02,
+    "est_with_retries_usd": 0.02,
+    "limit_usd": 0.5
+  },
+  "timing": {
+    "mode": "audio_led",
+    "voice": "gemini-3.8-flash-tts",
+    "scenes": {
+      "s01": 7.98,
+      "s02": 6.53,
+      "s03": 5.36,
+      "s04": 4.88,
+      "s05": 6.39,
+      "s06": 3.17,
+      "s07": 4.69,
+      "s08": 4.93,
+      "s09": 4.79
+    },
+    "total_s": 48.72
+  },
+  "animation": {
+    "engine": "v2+av3",
+    "words_synced": true,
+    "scenes": {
+      "s02": {
+        "pattern": "actor",
+        "actions": [
+          "actor_window@0.3s (storyboard:actor_window)"
+        ],
+        "ambient": [],
+        "bed": "room_tone",
+        "atmos": [],
+        "av3_sfx": 1
+      },
+      "s03": {
+        "pattern": "actor",
+        "actions": [
+          "actor_examine@0.2s (storyboard:actor_examine)"
+        ],
+        "ambient": [],
+        "bed": "room_tone",
+        "atmos": [],
+        "av3_sfx": 2
+      },
+      "s05": {
+        "pattern": "actor",
+        "actions": [
+          "actor_look@0.8s (storyboard:actor_look)"
+        ],
+        "ambient": [],
+        "bed": "room_tone",
+        "atmos": [],
+        "av3_sfx": 1
+      },
+      "s06": {
+        "pattern": "actor",
+        "actions": [
+          "actor_sit@0.4s (storyboard:actor_sit)"
+        ],
+        "ambient": [],
+        "bed": "room_tone",
+        "atmos": [],
+        "av3_sfx": 1
+      },
+      "s07": {
+        "pattern": "board",
+        "actions": [],
+        "ambient": [],
+        "bed": null
+      },
+      "s09": {
+        "pattern": "actor",
+        "actions": [
+          "actor_walk@0.1s (storyboard:actor_walk)"
+        ],
+        "ambient": [],
+        "bed": "room_tone",
+        "atmos": [],
+        "av3_sfx": 9
+      }
+    },
+    "actions_total": 5,
+    "repeated": {}
+  },
+  "cost": {
+    "currency": "USD",
+    "estimated": 0.02,
+    "actual_estimated": 0.0
+  },
+  "voice": {
+    "mode": "segments",
+    "engines": [
+      "gemini-3.8-flash-tts"
+    ],
+    "placements": [
+      {
+        "scene_id": "s01",
+        "start_s": 0.12,
+        "duration_s": 7.56,
+        "end_s": 7.68,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s02",
+        "start_s": 8.1,
+        "duration_s": 6.11,
+        "end_s": 14.21,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s03",
+        "start_s": 14.63,
+        "duration_s": 4.94,
+        "end_s": 19.57,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s04",
+        "start_s": 19.99,
+        "duration_s": 4.46,
+        "end_s": 24.45,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s05",
+        "start_s": 24.87,
+        "duration_s": 5.97,
+        "end_s": 30.84,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s06",
+        "start_s": 31.26,
+        "duration_s": 2.75,
+        "end_s": 34.01,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s07",
+        "start_s": 34.43,
+        "duration_s": 4.27,
+        "end_s": 38.7,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s08",
+        "start_s": 39.12,
+        "duration_s": 4.51,
+        "end_s": 43.63,
+        "engine": "gemini-3.8-flash-tts"
+      },
+      {
+        "scene_id": "s09",
+        "start_s": 44.05,
+        "duration_s": 4.37,
+        "end_s": 48.42,
+        "engine": "gemini-3.8-flash-tts"
+      }
+    ],
+    "video_s": 48.72,
+    "overflow": false,
+    "tempo": 1.0,
+    "speech_end_s": 48.42,
+    "silent_tail_s": 0.3
+  },
+  "subtitles": {
+    "path": "runs/2026-11-21-wow-signal-1977-01-en/output/subs.ass",
+    "srt_path": "runs/2026-11-21-wow-signal-1977-01-en/output/subs.srt",
+    "method": "whisper",
+    "lines": 29,
+    "burned": false
+  },
+  "sfx": true,
+  "music": {
+    "source": "synth",
+    "style": "mystery",
+    "volume": 0.3,
+    "mix": {
+      "voice_lufs": -18.2,
+      "music_lufs": -19.5,
+      "gain_db": -8.7,
+      "target_music_below_voice_lu": 10.0
+    }
+  },
+  "cover": "runs/2026-11-21-wow-signal-1977-01-en/output/cover.jpg",
+  "qa_live": {
+    "motion": {
+      "scenes": {
+        "s01": {
+          "mean_change": 6.62,
+          "longest_static_s": 3.17
+        },
+        "s02": {
+          "mean_change": 9.86,
+          "longest_static_s": 0.5
+        },
+        "s03": {
+          "mean_change": 5.74,
+          "longest_static_s": 0.0
+        },
+        "s04": {
+          "mean_change": 11.98,
+          "longest_static_s": 0.17
+        },
+        "s05": {
+          "mean_change": 5.96,
+          "longest_static_s": 1.67
+        },
+        "s06": {
+          "mean_change": 15.59,
+          "longest_static_s": 0.0
+        },
+        "s07": {
+          "mean_change": 8.87,
+          "longest_static_s": 0.0
+        },
+        "s08": {
+          "mean_change": 8.3,
+          "longest_static_s": 0.67
+        },
+        "s09": {
+          "mean_change": 4.93,
+          "longest_static_s": 0.83
+        }
+      },
+      "static_scenes": [
+        "s01"
+      ],
+      "fps": 6,
+      "threshold": 2.0,
+      "static_max_s": 2.0
+    },
+    "repetition": {
+      "actions": {
+        "fx_signal": 2,
+        "actor_window": 1,
+        "actor_examine": 1,
+        "insert_printout": 1,
+        "actor_look": 1,
+        "actor_sit": 1,
+        "actor_walk": 1
+      },
+      "overused": []
+    },
+    "audio": {
+      "true_peak_dbtp": -2.4,
+      "integrated_lufs": -14.9,
+      "clipping": false
+    },
+    "cv": {
+      "available": true,
+      "fps": 15,
+      "scenes": {
+        "s01": {
+          "local_motion_pct": 32.42,
+          "camera_px_s": 3.7,
+          "judder": 0.027,
+          "jumps_s": [],
+          "static_s": 0.0,
+          "sharpness": 660.3,
+          "contrast": 35.8,
+          "luma": 24.9
+        },
+        "s02": {
+          "local_motion_pct": 17.19,
+          "camera_px_s": 8.3,
+          "judder": 0.051,
+          "jumps_s": [],
+          "static_s": 0.33,
+          "sharpness": 977.2,
+          "contrast": 49.9,
+          "luma": 70.7
+        },
+        "s03": {
+          "local_motion_pct": 18.98,
+          "camera_px_s": 4.6,
+          "judder": 0.025,
+          "jumps_s": [],
+          "static_s": 0.13,
+          "sharpness": 1044.2,
+          "contrast": 48.9,
+          "luma": 115.1
+        },
+        "s04": {
+          "local_motion_pct": 6.69,
+          "camera_px_s": 15.8,
+          "judder": 0.045,
+          "jumps_s": [],
+          "static_s": 0.4,
+          "sharpness": 924.4,
+          "contrast": 63.0,
+          "luma": 132.3
+        },
+        "s05": {
+          "local_motion_pct": 6.91,
+          "camera_px_s": 5.0,
+          "judder": 0.015,
+          "jumps_s": [],
+          "static_s": 0.87,
+          "sharpness": 212.8,
+          "contrast": 35.9,
+          "luma": 28.9
+        },
+        "s06": {
+          "local_motion_pct": 35.12,
+          "camera_px_s": 7.2,
+          "judder": 0.068,
+          "jumps_s": [],
+          "static_s": 0.0,
+          "sharpness": 959.5,
+          "contrast": 49.7,
+          "luma": 71.9
+        },
+        "s07": {
+          "local_motion_pct": 19.13,
+          "camera_px_s": 2.3,
+          "judder": 0.003,
+          "jumps_s": [],
+          "static_s": 0.0,
+          "sharpness": 1258.8,
+          "contrast": 94.5,
+          "luma": 96.2
+        },
+        "s08": {
+          "local_motion_pct": 44.25,
+          "camera_px_s": 5.8,
+          "judder": 0.02,
+          "jumps_s": [],
+          "static_s": 0.0,
+          "sharpness": 418.4,
+          "contrast": 31.2,
+          "luma": 23.3
+        },
+        "s09": {
+          "local_motion_pct": 18.36,
+          "camera_px_s": 6.4,
+          "judder": 0.016,
+          "jumps_s": [],
+          "static_s": 0.6,
+          "sharpness": 214.4,
+          "contrast": 34.7,
+          "luma": 26.0
+        }
+      },
+      "mean": {
+        "local_motion_pct": 22.12,
+        "camera_px_s": 6.57,
+        "judder": 0.03,
+        "static_s": 0.26,
+        "sharpness": 741.11,
+        "contrast": 49.29,
+        "luma": 65.48
+      },
+      "jumps_total": 0
+    }
+  },
+  "visual_gate": {
+    "passed": true,
+    "storyboard_blocking": [],
+    "frame_qa": {
+      "passed": true,
+      "blocking": [],
+      "frames_analyzed": 195,
+      "empty_share": 0.0,
+      "per_scene": {
+        "s01": {
+          "empty_frames": 0,
+          "frames": 32,
+          "min_edges": 0.0348
+        },
+        "s02": {
+          "empty_frames": 0,
+          "frames": 27,
+          "min_edges": 0.0654
+        },
+        "s03": {
+          "empty_frames": 0,
+          "frames": 21,
+          "min_edges": 0.0613
+        },
+        "s04": {
+          "empty_frames": 0,
+          "frames": 19,
+          "min_edges": 0.1445
+        },
+        "s05": {
+          "empty_frames": 0,
+          "frames": 26,
+          "min_edges": 0.0278
+        },
+        "s06": {
+          "empty_frames": 0,
+          "frames": 13,
+          "min_edges": 0.0521
+        },
+        "s07": {
+          "empty_frames": 0,
+          "frames": 18,
+          "min_edges": 0.0507
+        },
+        "s08": {
+          "empty_frames": 0,
+          "frames": 20,
+          "min_edges": 0.0352
+        },
+        "s09": {
+          "empty_frames": 0,
+          "frames": 19,
+          "min_edges": 0.0281
+        }
+      },
+      "method": "4 fps, 108x192 gris; vacío = >80 % negro con bordes <3 %, desviación <10 o bordes <1 %"
+    },
+    "contact_sheet": "runs/2026-11-21-wow-signal-1977-01-en/output/contact_sheet.jpg"
+  },
+  "video": {
+    "path": "runs/2026-11-21-wow-signal-1977-01-en/output/final.mp4",
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 48.78,
+    "fps": 30
+  },
+  "scorecard": {
+    "levels": {
+      "1_technical": {
+        "passed": true,
+        "issues": [],
+        "score": 100
+      },
+      "2_narrative": {
+        "passed": true,
+        "score": 66,
+        "issues": [
+          "R01: duración estimada 35.2s: algo larga (objetivo 25–35s)",
+          "R02: el gancho dura ~3.8s (9 palabras): debe caber en 3 s",
+          "duración real 48.78s (objetivo 25–35s)"
+        ]
+      },
+      "3_visual_automatic": {
+        "passed": true,
+        "score": 97,
+        "issues": [],
+        "note": "métricas de fotogramas: no detectan por sí solas manos raras, objetos que atraviesan o incoherencias narrativas"
+      },
+      "4_editorial_approval": {
+        "status": "PENDING_HUMAN",
+        "note": "requiere ver el vídeo completo; el motor no aprueba"
+      },
+      "5_publication_authorization": {
+        "status": "NOT_AUTHORIZED",
+        "note": "solo por aprobación expresa con SHA fijado (publisher/approvals/)"
+      }
+    },
+    "scenes": {
+      "s01": {
+        "score": 75,
+        "issues": [
+          "quieto 3.17s"
+        ],
+        "metrics": {
+          "local_motion_pct": 32.42,
+          "mean_change": 6.62,
+          "camera_px_s": 3.7
+        }
+      },
+      "s02": {
+        "score": 100,
+        "issues": [],
+        "metrics": {
+          "local_motion_pct": 17.19,
+          "mean_change": 9.86,
+          "camera_px_s": 8.3
+        }
+      },
+      "s03": {
+        "score": 100,
+        "issues": [],
+        "metrics": {
+          "local_motion_pct": 18.98,
+          "mean_change": 5.74,
+          "camera_px_s": 4.6
+        }
+      },
+      "s04": {
+        "score": 100,
+        "issues": [],
+        "metrics": {
+          "local_motion_pct": 6.69,
+          "mean_change": 11.98,
+          "camera_px_s": 15.8
+        }
+      },
+      "s05": {
+        "score": 100,
+        "issues": [],
+        "metrics": {
+          "local_motion_pct": 6.91,
+          "mean_change": 5.96,
+          "camera_px_s": 5.0
+        }
+      },
+      "s06": {
+        "score": 100,
+        "issues": [],
+        "metrics": {
+          "local_motion_pct": 35.12,
+          "mean_change": 15.59,
+          "camera_px_s": 7.2
+        }
+      },
+      "s07": {
+        "score": 100,
+        "issues": [],
+        "metrics": {
+          "local_motion_pct": 19.13,
+          "mean_change": 8.87,
+          "camera_px_s": 2.3
+        }
+      },
+      "s08": {
+        "score": 100,
+        "issues": [],
+        "metrics": {
+          "local_motion_pct": 44.25,
+          "mean_change": 8.3,
+          "camera_px_s": 5.8
+        }
+      },
+      "s09": {
+        "score": 100,
+        "issues": [],
+        "metrics": {
+          "local_motion_pct": 18.36,
+          "mean_change": 4.93,
+          "camera_px_s": 6.4
+        }
+      }
+    },
+    "overall_auto_score": 88,
+    "disclaimer": "nota automática de métricas medidas; no garantiza calidad ni retención"
+  },
+  "approval": {
+    "status": "PENDING_INDEPENDENT_REVIEW",
+    "note": "La puerta automática no aprueba: hace falta revisión independiente con SHA fijado (publisher/approvals/)."
+  },
+  "experimental": true
+}
