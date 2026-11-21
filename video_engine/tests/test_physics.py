@@ -405,3 +405,20 @@ def test_composed_obstacles_stop_in_either_direction_independent_of_item_order()
     assert stop(False, .85, .15) == stop(True, .85, .15)
     assert stop(False, .15, .85) < .35
     assert stop(False, .85, .15) > .60
+
+
+def test_near_edge_actor_cannot_ignore_first_obstacle():
+    """At the contact margin, approaching furniture must not be treated as escape."""
+    actor = {"type": "actor_walk", "x": .35 - g.HALF_W + .001,
+             "x2": .78, "scale": 1}
+    notes = []
+    g._stop_before_solids(actor, [( .35, .45, "crate"), (.60, .70, "desk")], notes, "near")
+    assert actor["x2"] <= actor["x"]
+    assert "crate" in notes[0]
+
+
+def test_actor_at_obstacle_edge_can_walk_away_without_being_frozen():
+    actor = {"type": "actor_walk", "x": .45 + g.HALF_W - .001,
+             "x2": .82, "scale": 1}
+    g._stop_before_solids(actor, [(.35, .45, "crate")], [], "escape")
+    assert actor["x2"] == .82
