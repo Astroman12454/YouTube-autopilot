@@ -4,7 +4,7 @@
   "language": "en",
   "editorial_approved": false,
   "case_name": "The Email Virus That Paralyzed Company Servers",
-  "verified_summary": "In 1999, one infected document spread through offices worldwide. The Melissa virus arrived inside an apparently ordinary Microsoft Word file. When opened, the malicious code used email software to reach contacts. Each new infection helped the virus spread to more computers. Email servers at hundreds of organizations became overloaded. Some systems had to shut down while technicians worked to contain it. The FBI joined investigators searching for the program's creator. An online service provider helped authorities trace important digital clues. Investigators identified programmer David Lee Smith as the virus's author. The outbreak became an early lesson in the dangers of malicious email attachments.",
+  "verified_summary": "In 1999, the Melissa virus spread through infected Microsoft Word documents. When an attachment was opened, malicious code used email software to send itself to contacts. The outbreak overloaded corporate email servers, and some organizations shut down systems while containing it. The FBI joined the investigation, which identified programmer David Lee Smith as the virus's author. The case became an early warning about the dangers of malicious email attachments.",
   "sources": [
     "https://www.fbi.gov/history/cases-and-criminals/melissa-virus"
   ],
