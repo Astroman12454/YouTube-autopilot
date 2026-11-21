@@ -39,7 +39,25 @@ def floor_of(setting: str, set_anchors: dict | None = None) -> float:
 
 
 def _half(a: dict) -> float:
-    return HALF_W * float(a.get("scale") or 1.0)
+    """Broad carried props extend beyond the torso and must not clip furniture.
+
+    ActorActions positions the prop at local x=78, scaled 0.8. The safe
+    symmetric radius covers either facing direction without guessing its side.
+    """
+    scale = float(a.get("scale") or 1.0)
+    body = HALF_W * scale
+    if a.get("type") != "actor_walk" or not a.get("carry"):
+        return body
+    half_width = {
+        "painting": 120, "gioconda": 100, "briefcase": 90,
+        "bag": 80, "bundle": 60, "cash": 32, "papers": 38,
+    }.get(str(a.get("kind") or "bundle"), 60)
+    if a.get("kind") == "painting" and a.get("portrait") == "gioconda":
+        half_width = 100
+    if a.get("kind") == "lib" and a.get("asset_w"):
+        half_width = max(0.0, float(a["asset_w"]) / 2)
+    prop_radius = (78 + 0.8 * half_width) / 1080 * scale
+    return max(body, prop_radius)
 
 
 def _span(a: dict) -> tuple[float, float]:
