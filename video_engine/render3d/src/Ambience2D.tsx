@@ -199,12 +199,18 @@ function tvGlow(f: AmbFx, t: number, id: string) {
 /* ---------------------------------------------------------------- polvo en suspensión (más visible dentro del haz de luz) */
 function dust(f: AmbFx, t: number, id: string) {
   const r = R(f), k = f.intensity ?? 0.5, sp = f.speed ?? 1, front = f.depth === "front";
-  return <g clipPath={`url(#${id})`}>{Array.from({ length: front ? 14 : Math.round(40 + 90 * Math.min(1, (r.w * r.h) / (W * H * 0.3))) }).map((_, i) => {
+  const n = front ? 12 : Math.round(30 + 60 * Math.min(1, (r.w * r.h) / (W * H * 0.3)));
+  const cx = r.x + r.w / 2, cy = r.y + r.h * 0.45;
+  return <g clipPath={`url(#${id})`}>{Array.from({ length: n }).map((_, i) => {
     const s = f.seed ?? 3;
     const x = r.x + mod(rnd(i, s) * r.w + Math.sin(t * 0.3 * sp + i) * 40 + t * 6 * sp, r.w);
     const y = r.y + mod(rnd(i + 11, s) * r.h - t * 9 * sp * (0.5 + rnd(i, 2)), r.h);
+    // la mota solo brilla cuando cruza la luz: más visible en el centro del haz, invisible en sus bordes
+    const dx = (x - cx) / (r.w / 2), dy = (y - cy) / (r.h / 2);
+    const lit = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy));
     const tw = 0.5 + 0.5 * Math.sin(t * (1 + rnd(i, 4) * 2) + i);
-    return <circle key={i} cx={x} cy={y} r={front ? 5 + 3 * rnd(i, 5) : 2.6 + 3 * rnd(i, 5)} fill={f.color ?? "#fff3d6"} opacity={(front ? 0.3 : 0.85) * Math.min(1, k * 1.4) * tw} />;
+    return <circle key={i} cx={x} cy={y} r={front ? 5 + 3 * rnd(i, 5) : 2.6 + 3.2 * rnd(i, 5)} fill={f.color ?? "#fff3d6"}
+      opacity={(front ? 0.3 : 0.95) * Math.min(1, k * 1.4) * tw * (0.12 + 0.88 * Math.pow(lit, 0.5))} />;
   })}</g>;
 }
 

@@ -100,3 +100,21 @@ def test_effects_stay_inside_their_region_and_move(tmp_path):
     rep = check(tmp_path)
     bad = {k: v for k, v in rep.items() if not v.get("ok", True)}
     assert not bad, bad
+
+
+def test_composer_spec_geometry_is_derived_not_invented():
+    spec = {"kind": "interior", "time": "night", "items": [{"type": "window", "layer": "wall", "x": 0.3, "y": 0.4},
+                                                          {"type": "desk_lamp", "layer": "back", "x": 0.7}]}
+    prof = amb.spec_profile(spec)
+    x, y, w, h = prof["window"]
+    assert abs((x + w / 2) - 0.3) < 1e-6 and 0.1 < y < 0.4          # centrada donde el compositor dibuja la ventana
+    assert "beam" not in prof                                        # de noche la ventana no proyecta luz
+    assert abs(prof["lamp"][0] + 0.2 - 0.7) < 1e-6
+    assert "beam" in amb.spec_profile(dict(spec, time="day"))
+    ext = amb.spec_profile({"kind": "exterior", "items": [{"type": "pine", "layer": "back", "x": 0.2}, {"type": "car_sedan", "layer": "mid", "x": 0.6}]})
+    assert ext["kind"] == "out" and "foliage" in ext and "road" in ext
+
+
+def test_night_city_traffic_only_in_car_era():
+    fx = lambda y: [f["type"] for f in amb.select(_sc("street_night", f"The street was empty in {y}"), "dread")]
+    assert "car_lights" in fx(1965) and "car_lights" not in fx(1925)

@@ -37,7 +37,7 @@ P = {
     "lib:forensic_lab": {"kind": "in", "fluo": True, "lamp": [0.1, 0.0, 0.8, 0.6]},
     "lib:newsroom_office": {"kind": "in", "window": [0.056, 0.177, 0.27, 0.1875]},
     "lib:executive_office": {"kind": "in", "window": [0.037, 0.135, 0.926, 0.396]},
-    "lib:street_rain_night": {"kind": "out", "rain": True, "lamp": [0.6, 0.3, 0.4, 0.55], "road": [0, 0.7, 1, 0.12]},
+    "lib:street_rain_night": {"kind": "out", "rain": True, "traffic": True, "lamp": [0.6, 0.3, 0.4, 0.55], "road": [0, 0.7, 1, 0.12]},
     "lib:alley_night": {"kind": "out", "lamp": [0.12, 0.37, 0.32, 0.41], "smoke": [0.6, 0.4, 0.2, 0.32]},
     "lib:train_station": {"kind": "out", "smoke": [0.3, 0.12, 0.4, 0.38], "beam": [0.1, 0.17, 0.8, 0.5]},
     "lib:harbor_dock": {"kind": "out", "water": [0, 0.51, 1, 0.27], "fog": [0, 0.35, 1, 0.3]},
@@ -45,18 +45,23 @@ P = {
     "lib:highway_night": {"kind": "out", "road": [0, 0.47, 1, 0.12]},
     "lib:rooftop_night": {"kind": "out", "fog": [0, 0.3, 1, 0.45]},
     "lib:warehouse": {"kind": "in", "beam": [0.33, 0.31, 0.34, 0.5]},
-    "lib:control_room_1970s": {"kind": "in", "window": [0.667, 0.219, 0.278, 0.219], "fluo": True},
+    "lib:control_room_1970s": {"kind": "in", "window": [0.667, 0.219, 0.278, 0.219], "fluo": True, "beam": [0.1, 0.15, 0.8, 0.5]},
     "lib:radio_observatory_night": {"kind": "out", "foliage": [0, 0.86, 1, 0.035], "fog": [0, 0.56, 1, 0.2]},
     "lib:airplane_cabin": {"kind": "in", "beam": [0.3, 0.3, 0.4, 0.4]},
     "lib:science_lab": {"kind": "in", "fluo": True, "beam": [0.1, 0.4, 0.8, 0.3]},
     # decorados clásicos de Scene2D
-    "interior_night": {"kind": "in", "window": [0.556, 0.1875, 0.352, 0.25]},
-    "investigation_office_1980": {"kind": "in", "window": [0.556, 0.1875, 0.352, 0.25], "fluo": True},
+    "interior_night": {"kind": "in", "window": [0.556, 0.1875, 0.352, 0.25], "lamp": [0.64, 0.42, 0.34, 0.3]},
+    "investigation_office_1980": {"kind": "in", "window": [0.556, 0.1875, 0.352, 0.25], "lamp": [0.64, 0.42, 0.34, 0.3], "fluo": True},
+    "insert": {"kind": "in", "beam": [0.1, 0.1, 0.8, 0.6]},
+    "gallery_interior": {"kind": "in", "beam": [0.42, 0.22, 0.4, 0.5]},
+    "service_corridor": {"kind": "in", "lamp": [0.2, 0.0, 0.6, 0.6]},
+    "building_exit": {"kind": "out", "fog": [0, 0.6, 1, 0.2]},
+    "period_room": {"kind": "in", "beam": [0.2, 0.2, 0.6, 0.5]},
     "house_interior": {"kind": "in", "window": [0.519, 0.1875, 0.333, 0.24], "home": True},
-    "street_night": {"kind": "out", "road": [0, 0.74, 1, 0.1]},
+    "street_night": {"kind": "out", "road": [0, 0.74, 1, 0.1], "fog": [0, 0.6, 1, 0.18], "traffic": True},
     "riverbank_1980": {"kind": "out", "day": True, "foliage": [0, 0.36, 1, 0.04]},
     "nursery_exterior_1932": {"kind": "out", "foliage": [0, 0.67, 1, 0.06], "fog": [0, 0.45, 1, 0.3]},
-    "gas_station_1934": {"kind": "out", "road": [0, 0.74, 1, 0.1]},
+    "gas_station_1934": {"kind": "out", "road": [0, 0.74, 1, 0.1], "fog": [0, 0.6, 1, 0.18]},
     "runway_dusk": {"kind": "out", "fog": [0, 0.5, 1, 0.25]},
     "sky_night": {"kind": "out"},
     "car_night": {"kind": "in", "road": [0, 0.2, 1, 0.3]},
@@ -121,12 +126,50 @@ def tv_region(spec: dict | None) -> list[float] | None:
     return None
 
 
+def spec_profile(spec: dict | None) -> dict:
+    """Geometría de un decorado del compositor (Composer.tsx) a partir de su spec: ventana, lámparas, farolas,
+    vegetación, coches y monitores, con las mismas fórmulas de colocación que el render."""
+    spec = spec or {}
+    prof: dict = {"kind": "out" if spec.get("kind") == "exterior" else "in"}
+    if spec.get("time") == "day":
+        prof["day"] = True
+    for it in spec.get("items") or []:
+        if not isinstance(it, dict) or it.get("x") is None:
+            continue
+        t, x = it.get("type"), max(0.0, min(1.0, float(it["x"])))
+        sc = max(0.5, min(1.8, float(it.get("scale") or 1)))
+        if it.get("layer") == "wall":
+            y = (420 + max(0.0, min(1.0, float(it.get("y", 0.45)))) * 490) / 1920
+            s = 1.2 * sc
+            if t in ("window", "blinds") and "window" not in prof:
+                prof["window"] = [x - 180 * s / 1080, y - 220 * s / 1920, 360 * s / 1080, 440 * s / 1920]
+            elif t == "monitors" and "tv" not in prof:
+                prof["tv"] = [x - 230 * s / 1080, y - 180 * s / 1920, 460 * s / 1080, 360 * s / 1920]
+            continue
+        ly, ls = COMPOSER_LAYER.get(it.get("layer") or "back", COMPOSER_LAYER["back"])
+        s = ls * sc
+        if t in ("floor_lamp", "streetlamp", "desk_lamp") and "lamp" not in prof:
+            head = {"floor_lamp": 600, "streetlamp": 770, "desk_lamp": 300}[t] * s
+            prof["lamp"] = [x - 0.2, (ly - head) / 1920 - 0.03, 0.4, min(0.5, head / 1920 + 0.08)]
+        elif t in ("tree", "pine", "bush", "plant") and prof["kind"] == "out":
+            prof["foliage"] = [0, ly / 1920 - 0.06, 1, 0.06]
+        elif t in ("car_sedan", "car_police", "van"):
+            prof["road"] = [0, ly / 1920 - 0.1, 1, 0.1]
+    if prof["kind"] == "out":
+        prof["fog"] = [0, 0.55, 1, 0.22]
+    elif prof.get("window") and "beam" not in prof and prof.get("day"):      # de noche la ventana no proyecta un haz
+        w = prof["window"]
+        prof["beam"] = [max(0, w[0] - 0.05), w[1], min(1, w[2] + 0.3), min(0.75 - w[1], 0.55)]
+    return prof
+
+
 def select(scene: dict, mood: str | None = None) -> list[dict]:
     if scene.get("shot_type", "reconstruction_3d") != "reconstruction_3d":
         return []
     st = scene.get("staging") or {}
     setting = str(st.get("setting") or "")
-    prof = P.get(setting) or {"kind": "out" if re.search(r"street|exterior|road|forest|yard|dock|sky", setting) else "in"}
+    prof = (spec_profile(st.get("spec")) if setting == "generated" else P.get(setting)) \
+        or {"kind": "out" if re.search(r"street|exterior|road|forest|yard|dock|sky", setting) else "in"}
     env = scene.get("environment") or {}
     text = " ".join([scene.get("_text") or "", scene.get("visual_prompt") or "", str(env.get("location") or ""),
                      str(env.get("lighting") or ""), " ".join(map(str, st.get("props") or []))]).lower()
@@ -165,7 +208,7 @@ def select(scene: dict, mood: str | None = None) -> list[dict]:
         add(_fx("water", prof["water"], "back", k + 0.1, 1.0))
     if prof.get("foliage"):
         add(_fx("foliage", prof["foliage"], "front" if prof["foliage"][1] > 0.8 else "back", k, 1.0 + (0.6 if W["wind"].search(text) or weather else 0)))
-    if prof.get("fog") and (W["fog"].search(text) or (night and tense and outdoor)):
+    if prof.get("fog") and (W["fog"].search(text) or (night and tense and outdoor)) and not day:
         add(_fx("fog", prof["fog"], "back", k, 0.8, 0 if sum(map(ord, setting)) % 2 else 180))
     elif W["fog"].search(text) and outdoor:
         add(_fx("fog", [0, 0.45, 1, 0.35], "back", k, 0.8, 0))
@@ -173,7 +216,7 @@ def select(scene: dict, mood: str | None = None) -> list[dict]:
     if W["smoke"].search(text) and prof.get("smoke"):
         add(_fx("smoke", prof["smoke"], "back", k, 1.0, 270))
     # 5) coches: faros por la carretera (fuera) o barrido por la ventana (dentro), con época compatible
-    if (W["car"].search(text) or (setting == "lib:street_rain_night")) and night and (year is None or year >= 1910):
+    if (W["car"].search(text) or prof.get("traffic")) and night and (year is None or year >= (1910 if W["car"].search(text) else 1950)):
         if outdoor and prof.get("road"):
             add(_fx("car_lights", prof["road"], "back", k + 0.1, 1.0, 0 if sum(map(ord, setting)) % 2 else 180, color="road"))
         elif win:
