@@ -331,3 +331,12 @@ def test_scrolling_actor_stops_stepping_at_shot_endpoint():
     assert "const finished = a.scroll && t >= a.at + (a.dur ?? 4)" in walk
     assert "arrived || !moving || finished ? standPose" in walk
     assert "pose.arms = carryingArms" in walk
+
+
+def test_retreat_gait_eases_both_ends_after_gripping_object():
+    src = (SRC / "ActorActions.tsx").read_text()
+    take = src.split("function actorTake(", 1)[1].split("export function stashState", 1)[0]
+    assert "const retreatWeight = io(seg(back, 0, .18)) * (1 - io(seg(back, .82, 1)))" in take
+    assert "lerp(restLegs[i][0], th, retreatWeight)" in take
+    # Both boundary weights should be zero, avoiding a sudden leg reset.
+    assert "back > 0 && back < 1 ? walkPose" not in take
