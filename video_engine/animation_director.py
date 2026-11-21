@@ -244,10 +244,21 @@ def _follow_actor_camera(anim: dict, dur: float, hook: bool = False) -> dict:
     # follow only 35% of the actor's lateral travel to retain context.
     x0 = (start - 0.5) * 1080 * 0.35
     x1 = (end - 0.5) * 1080 * 0.35
-    keys = [{"t": 0.0, "zoom": zoom, "x": x0, "y": -16},
-            {"t": at, "zoom": zoom, "x": x0, "y": -16, "ease": "linear"},
-            {"t": stop, "zoom": zoom, "x": x1, "y": -16, "ease": "linear"},
-            {"t": dur, "zoom": zoom, "x": x1, "y": -16, "ease": "linear"}]
+    if actor["type"] == "figure_walk":
+        # Rig.tsx uses Easing.inOut(Easing.sin); sample its trajectory,
+        # rather than linearly following a non-linear actor.
+        from math import cos, pi
+        steps = [0.0, 0.25, 0.5, 0.75, 1.0]
+        keys = [{"t": at + (stop - at) * p, "zoom": zoom,
+                 "x": x0 + (x1 - x0) * (1 - cos(pi * p)) / 2,
+                 "y": -16, "ease": "linear"} for p in steps]
+        if at > 0:
+            keys.insert(0, {"t": 0.0, "zoom": zoom, "x": x0, "y": -16, "ease": "linear"})
+    else:
+        keys = [{"t": 0.0, "zoom": zoom, "x": x0, "y": -16},
+                {"t": at, "zoom": zoom, "x": x0, "y": -16, "ease": "linear"},
+                {"t": stop, "zoom": zoom, "x": x1, "y": -16, "ease": "linear"},
+                {"t": dur, "zoom": zoom, "x": x1, "y": -16, "ease": "linear"}]
     result = dict(anim)
     result["camera"] = _safe_camera_keys(keys, dur)
     result["pattern"] = "follow_actor"
