@@ -23,6 +23,8 @@ from pathlib import Path
 # Deben coincidir con Living.tsx (lo comprueba un test).
 WORLD_ACTIONS = ["actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor_point", "actor_read", "actor_take",   # Actor 2D
                  "actor_stash", "actor_write", "actor_work",
+                 "actor_run", "actor_look", "actor_sit", "actor_door", "actor_window", "actor_examine",   # Actor 2D, 2.ª tanda
+                 "insert_printout", "fx_signal",                                                          # inserto y señal (ActorMore.tsx)
                  "figures_cross", "raft_launch", "grate_stuck", "painting_lift", "painting_hide", "figure_walk",   # AV3 (las coloca av3.py, no RULES)
                  "grate_open", "door_open", "raft_drift", "vehicle_pass", "shadow_pass", "flashlight_sweep",
                  "searchlight_sweep", "evidence_highlight", "light_on", "light_off", "clock_spin", "object_drop"]
@@ -280,7 +282,7 @@ def sanitize(anim: dict, dur: float) -> dict | None:
         if not isinstance(a, dict) or a.get("type") not in ACTIONS:
             continue
         b = {"type": a["type"], "at": round(min(max(float(a.get("at", 0.5)), 0), max(dur - 0.3, 0)), 2)}
-        for f in ("dur", "x", "y", "x2", "y2"):
+        for f in ("dur", "x", "y", "x2", "y2", "ox", "oy", "scale", "reveal", "period", "amp"):
             if a.get(f) is not None:
                 b[f] = round(float(a[f]), 3)
         for f in ("kind", "intensity", "why"):
@@ -288,6 +290,10 @@ def sanitize(anim: dict, dur: float) -> dict | None:
                 b[f] = str(a[f])[:24]
         if a.get("text"):
             b["text"] = str(a["text"])[:16]
+        if a.get("mark"):                       # dato real del caso que el documento muestra legible (p. ej. «6EQUJ5»)
+            b["mark"] = str(a["mark"])[:12]
+        if a.get("seed") is not None:
+            b["seed"] = int(a["seed"])
         out["actions"].append(b)
     if anim.get("pixi_fx") in ("rain", "dust"):
         out["pixi_fx"] = anim["pixi_fx"]

@@ -1,0 +1,793 @@
+{
+ "schema_version": "1.3.0",
+ "content_profile": "true_crime",
+ "episode_id": "2026-11-21-wow-signal-1977-01-en",
+ "language": "en-US",
+ "target_duration_s": 32,
+ "aspect_ratio": "9:16",
+ "case": {
+  "case_id": "wow-signal-1977",
+  "title": "72 Seconds From Space. Then Never Again.",
+  "jurisdiction": "Delaware, Ohio, United States",
+  "event_date": "1977-08-15",
+  "judicial_status": "unsolved",
+  "judicial_status_source_ids": [
+   "npr",
+   "sciam"
+  ],
+  "judicial_status_checked_at": "2026-11-21"
+ },
+ "persons": [
+  {
+   "person_id": "p_ehman",
+   "role": "expert",
+   "named_in_video": true,
+   "is_minor": false
+  },
+  {
+   "person_id": "p_operator",
+   "role": "other",
+   "named_in_video": false,
+   "is_minor": false
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "npr",
+   "type": "news",
+   "primary": true,
+   "publisher": "NPR (Krulwich Wonders, May 28, 2010)",
+   "url": "https://www.npr.org/blogs/krulwich/2010/05/28/126510251/aliens-found-in-ohio-the-wow-signal",
+   "accessed_at": "2026-11-21",
+   "independence_group": "npr"
+  },
+  {
+   "source_id": "howstuffworks",
+   "type": "reference",
+   "primary": false,
+   "publisher": "HowStuffWorks — How the 'Wow!' Signal Works",
+   "url": "https://science.howstuffworks.com/science-vs-myth/unexplained-phenomena/wow-signal.htm",
+   "accessed_at": "2026-11-21",
+   "independence_group": "hsw"
+  },
+  {
+   "source_id": "mentalfloss",
+   "type": "reference",
+   "primary": false,
+   "publisher": "Mental Floss — 6EQUJ5: The Wow! Signal",
+   "url": "https://www.mentalfloss.com/article/67295/6equj5-wow-signal",
+   "accessed_at": "2026-11-21",
+   "independence_group": "mentalfloss"
+  },
+  {
+   "source_id": "arxiv_mendez",
+   "type": "academic",
+   "primary": true,
+   "publisher": "Méndez et al., 'Arecibo Wow! I: An Astrophysical Explanation for the Wow! Signal' (arXiv preprint, Aug. 2024)",
+   "url": "https://arxiv.org/abs/2408.08513",
+   "accessed_at": "2026-11-21",
+   "independence_group": "arxiv"
+  },
+  {
+   "source_id": "sciam",
+   "type": "news",
+   "primary": false,
+   "publisher": "Scientific American — The Wow! Signal Might Not Have Been Aliens",
+   "url": "https://scientificamerican.com/article/the-wow-signal-seti-mystery-might-at-last-be-solved",
+   "accessed_at": "2026-11-21",
+   "independence_group": "sciam"
+  },
+  {
+   "source_id": "universetoday",
+   "type": "news",
+   "primary": false,
+   "publisher": "Universe Today — The Wow! Signal Deciphered",
+   "url": "https://www.universetoday.com/articles/the-wow-signal-deciphered-it-was-hydrogen-all-along",
+   "accessed_at": "2026-11-21",
+   "independence_group": "universetoday"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "c01",
+   "text": "The 1977 Wow! signal was recorded for the full 72-second window Big Ear could observe it and has not been detected since.",
+   "status": "verified_fact",
+   "impact": "high",
+   "source_ids": [
+    "npr",
+    "howstuffworks",
+    "mentalfloss"
+   ]
+  },
+  {
+   "claim_id": "c02",
+   "text": "Ohio State University's Big Ear radio telescope recorded the signal on August 15, 1977.",
+   "status": "verified_fact",
+   "impact": "high",
+   "source_ids": [
+    "npr",
+    "howstuffworks",
+    "mentalfloss"
+   ]
+  },
+  {
+   "claim_id": "c03",
+   "text": "Astronomer Jerry Ehman found the signal days later while reviewing the computer printout of the data (at home, per NPR).",
+   "status": "verified_fact",
+   "impact": "high",
+   "source_ids": [
+    "npr",
+    "mentalfloss"
+   ]
+  },
+  {
+   "claim_id": "c04",
+   "text": "Ehman circled the characters 6EQUJ5 on the printout and wrote 'Wow!' beside them; the characters encode the signal's intensity over time, not a message.",
+   "status": "verified_fact",
+   "impact": "high",
+   "source_ids": [
+    "npr",
+    "mentalfloss",
+    "howstuffworks"
+   ]
+  },
+  {
+   "claim_id": "c05",
+   "text": "The signal appeared to come from the direction of Sagittarius, near the hydrogen-line frequency (about 1420 MHz).",
+   "status": "verified_fact",
+   "impact": "medium",
+   "source_ids": [
+    "howstuffworks",
+    "mentalfloss"
+   ]
+  },
+  {
+   "claim_id": "c06",
+   "text": "Later searches, including with the more sensitive Very Large Array, did not detect the signal again.",
+   "status": "verified_fact",
+   "impact": "medium",
+   "source_ids": [
+    "howstuffworks",
+    "mentalfloss"
+   ]
+  },
+  {
+   "claim_id": "c07",
+   "text": "A 2024 preprint by Abel Méndez and colleagues proposed a natural cause: a cold hydrogen cloud briefly brightened by a strong transient source such as a magnetar flare.",
+   "status": "verified_fact",
+   "impact": "high",
+   "source_ids": [
+    "arxiv_mendez",
+    "sciam",
+    "universetoday"
+   ]
+  },
+  {
+   "claim_id": "c08",
+   "text": "The 2024 explanation is a hypothesis; a co-author called it speculative and it is not confirmed.",
+   "status": "verified_fact",
+   "impact": "medium",
+   "source_ids": [
+    "sciam",
+    "arxiv_mendez"
+   ]
+  }
+ ],
+ "cast": [
+  {
+   "cast_id": "ehman",
+   "person_id": "p_ehman",
+   "name": "Jerry Ehman",
+   "representation": "generic_figure",
+   "visual_description": "Generic 1970s astronomer (shirt and tie, glasses). Not a likeness of the real person."
+  },
+  {
+   "cast_id": "operator",
+   "person_id": "p_operator",
+   "name": "Observatory operator",
+   "representation": "generic_figure",
+   "visual_description": "Anonymous 1970s observatory staff member. Fictional, generic."
+  }
+ ],
+ "style": {
+  "look": "Noir graphic-novel 2D, 1977 radio astronomy: night sky, aluminium reflectors, tape drives, continuous printouts. One person per shot.",
+  "render_style": "illustrated_2d",
+  "music": "mystery",
+  "violence_level": "none",
+  "global_negative": "multiple people, crowds, conversations, aliens, fake readable documents, real-person likeness",
+  "hook_text": "72 SECONDS. NEVER HEARD AGAIN."
+ },
+ "narration": {
+  "full_text": "A signal from space. Seventy-two seconds. Then never again. August nineteen seventy-seven. Ohio's Big Ear telescope was scanning the sky. Days later, astronomer Jerry Ehman examined the computer printout. He circled six characters and wrote one word: Wow! It came from near Sagittarius, close to the frequency of hydrogen. Searches since then found only silence. In twenty twenty-four, a study offered a natural answer. A cold hydrogen cloud, briefly lit up by a cosmic flare. Still unproven. So what did Big Ear really hear?",
+  "segments": [
+   {
+    "scene_id": "s01",
+    "text": "A signal from space. Seventy-two seconds. Then never again.",
+    "claim_ids": [
+     "c01"
+    ]
+   },
+   {
+    "scene_id": "s02",
+    "text": "August nineteen seventy-seven. Ohio's Big Ear telescope was scanning the sky.",
+    "claim_ids": [
+     "c02"
+    ]
+   },
+   {
+    "scene_id": "s03",
+    "text": "Days later, astronomer Jerry Ehman examined the computer printout.",
+    "claim_ids": [
+     "c03"
+    ]
+   },
+   {
+    "scene_id": "s04",
+    "text": "He circled six characters and wrote one word: Wow!",
+    "claim_ids": [
+     "c04"
+    ]
+   },
+   {
+    "scene_id": "s05",
+    "text": "It came from near Sagittarius, close to the frequency of hydrogen.",
+    "claim_ids": [
+     "c05"
+    ]
+   },
+   {
+    "scene_id": "s06",
+    "text": "Searches since then found only silence.",
+    "claim_ids": [
+     "c06"
+    ]
+   },
+   {
+    "scene_id": "s07",
+    "text": "In twenty twenty-four, a study offered a natural answer.",
+    "claim_ids": [
+     "c07"
+    ]
+   },
+   {
+    "scene_id": "s08",
+    "text": "A cold hydrogen cloud, briefly lit up by a cosmic flare.",
+    "claim_ids": [
+     "c07"
+    ]
+   },
+   {
+    "scene_id": "s09",
+    "text": "Still unproven. So what did Big Ear really hear?",
+    "claim_ids": [
+     "c08"
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "scene_id": "s01",
+   "order": 1,
+   "duration_s": 4,
+   "required": true,
+   "shot_type": "reconstruction_3d",
+   "character_action": "No people. Signal waves and trace from frame 0.",
+   "camera": {
+    "shot": "wide",
+    "movement": "push_in"
+   },
+   "environment": {
+    "location": "radio telescope field at night",
+    "lighting": "dramatic"
+   },
+   "visual_prompt": "Big Ear-style radio telescope field at night; radio waves arrive from one point in the sky; a signal trace spikes. No people.",
+   "evidence_basis": {
+    "claim_ids": [
+     "c01"
+    ],
+    "reconstruction_type": "illustrative"
+   },
+   "label": "Illustrated reconstruction",
+   "lower_third": null,
+   "staging": {
+    "setting": "lib:radio_observatory_night",
+    "props": [],
+    "figures": []
+   },
+   "animation": {
+    "version": 1,
+    "camera": [
+     {
+      "t": 0,
+      "zoom": 1.3,
+      "x": 0,
+      "y": -40
+     },
+     {
+      "t": 1.0,
+      "zoom": 1.12,
+      "x": 0,
+      "y": 0,
+      "ease": "out"
+     },
+     {
+      "t": 4,
+      "zoom": 1.22,
+      "x": -20,
+      "y": -30,
+      "ease": "inOut"
+     }
+    ],
+    "actions": [
+     {
+      "type": "fx_signal",
+      "at": 1.0,
+      "dur": 2.2,
+      "ox": 0.8,
+      "oy": 0.13,
+      "x": 0.62,
+      "y": 0.6,
+      "y2": 0.66,
+      "why": "signal"
+     }
+    ],
+    "ambient": [],
+    "sfx": [
+     {
+      "sound": "low_hum",
+      "at": 0.0,
+      "gain_db": -16
+     },
+     {
+      "sound": "reveal_hit",
+      "at": 1.0,
+      "gain_db": -10
+     }
+    ],
+    "pattern": "signal"
+   }
+  },
+  {
+   "scene_id": "s02",
+   "order": 2,
+   "duration_s": 4,
+   "required": true,
+   "shot_type": "reconstruction_3d",
+   "character_action": "One anonymous operator looks at the sky through the window.",
+   "camera": {
+    "shot": "medium",
+    "movement": "pan_right"
+   },
+   "environment": {
+    "location": "1970s observatory control room",
+    "lighting": "dramatic"
+   },
+   "visual_prompt": "1970s computer room with tape drives and line printer; an anonymous operator looks out a window at the night sky.",
+   "evidence_basis": {
+    "claim_ids": [
+     "c02"
+    ],
+    "reconstruction_type": "illustrative"
+   },
+   "label": "Illustrated reconstruction",
+   "lower_third": null,
+   "staging": {
+    "setting": "lib:control_room_1970s",
+    "props": [],
+    "figures": [
+     {
+      "cast_id": "operator"
+     }
+    ],
+    "actor_action": {
+     "type": "actor_window",
+     "x": 0.6,
+     "ox": 0.806,
+     "oy": 0.33,
+     "kind": "sky",
+     "at": 0.3,
+     "expr": "focused"
+    }
+   }
+  },
+  {
+   "scene_id": "s03",
+   "order": 3,
+   "duration_s": 4,
+   "required": true,
+   "shot_type": "reconstruction_3d",
+   "character_action": "One person examines a printout; surprise at the end.",
+   "camera": {
+    "shot": "medium",
+    "movement": "push_in"
+   },
+   "environment": {
+    "location": "home kitchen, 1977",
+    "lighting": "dramatic"
+   },
+   "visual_prompt": "Ehman, generic figure, examines a continuous computer printout and reacts.",
+   "evidence_basis": {
+    "claim_ids": [
+     "c03"
+    ],
+    "reconstruction_type": "illustrative"
+   },
+   "label": "Illustrated reconstruction",
+   "lower_third": null,
+   "staging": {
+    "setting": "lib:kitchen",
+    "props": [],
+    "figures": [
+     {
+      "cast_id": "ehman"
+     }
+    ],
+    "actor_action": {
+     "type": "actor_examine",
+     "kind": "printout",
+     "mark": "6EQUJ5",
+     "at": 0.2,
+     "reveal": 2.4,
+     "x": 0.4
+    }
+   }
+  },
+  {
+   "scene_id": "s04",
+   "order": 4,
+   "duration_s": 4,
+   "required": true,
+   "shot_type": "reconstruction_3d",
+   "character_action": "No people; hand-drawn pen strokes only.",
+   "camera": {
+    "shot": "detail",
+    "movement": "push_in"
+   },
+   "environment": {
+    "location": "printout on a table",
+    "lighting": "dramatic"
+   },
+   "visual_prompt": "Close-up of a continuous printout: a red pen circles the real characters 6EQUJ5 and writes Wow! in the margin. Other cells are unreadable marks.",
+   "evidence_basis": {
+    "claim_ids": [
+     "c04"
+    ],
+    "reconstruction_type": "illustrative"
+   },
+   "label": "Illustrated reconstruction",
+   "lower_third": null,
+   "staging": {
+    "setting": "lib:kitchen",
+    "props": [],
+    "figures": []
+   },
+   "animation": {
+    "version": 1,
+    "camera": [
+     {
+      "t": 0,
+      "zoom": 1.06,
+      "x": 0,
+      "y": 0
+     },
+     {
+      "t": 4,
+      "zoom": 1.2,
+      "x": -30,
+      "y": 20,
+      "ease": "inOut"
+     }
+    ],
+    "actions": [
+     {
+      "type": "insert_printout",
+      "at": 0.2,
+      "x": 0.5,
+      "y": 0.47,
+      "mark": "6EQUJ5",
+      "text": "Wow!",
+      "reveal": 1.6,
+      "scale": 3.1,
+      "seed": 2,
+      "why": "insert"
+     }
+    ],
+    "ambient": [],
+    "sfx": [
+     {
+      "sound": "paper_slide",
+      "at": 0.2,
+      "gain_db": -14
+     },
+     {
+      "sound": "reveal_hit",
+      "at": 1.6,
+      "gain_db": -11
+     }
+    ],
+    "pattern": "insert"
+   }
+  },
+  {
+   "scene_id": "s05",
+   "order": 5,
+   "duration_s": 4,
+   "required": true,
+   "shot_type": "reconstruction_3d",
+   "character_action": "One person turns and looks up at the sky.",
+   "camera": {
+    "shot": "wide",
+    "movement": "tilt_up"
+   },
+   "environment": {
+    "location": "radio telescope field at night",
+    "lighting": "dramatic"
+   },
+   "visual_prompt": "Anonymous operator outside under the stars turns to look at one point of the sky (Sagittarius direction).",
+   "evidence_basis": {
+    "claim_ids": [
+     "c05"
+    ],
+    "reconstruction_type": "illustrative"
+   },
+   "label": "Illustrated reconstruction",
+   "lower_third": null,
+   "staging": {
+    "setting": "lib:radio_observatory_night",
+    "props": [],
+    "figures": [
+     {
+      "cast_id": "operator"
+     }
+    ],
+    "actor_action": {
+     "type": "actor_look",
+     "x": 0.34,
+     "ox": 0.78,
+     "oy": 0.16,
+     "at": 0.8,
+     "reveal": 1.5,
+     "expr": "surprised",
+     "scale": 0.95
+    }
+   }
+  },
+  {
+   "scene_id": "s06",
+   "order": 6,
+   "duration_s": 4,
+   "required": true,
+   "shot_type": "reconstruction_3d",
+   "character_action": "One person sits down, disappointed.",
+   "camera": {
+    "shot": "medium",
+    "movement": "push_in"
+   },
+   "environment": {
+    "location": "1970s observatory control room",
+    "lighting": "dramatic"
+   },
+   "visual_prompt": "Operator sits down at the console, the speaker and meters quiet.",
+   "evidence_basis": {
+    "claim_ids": [
+     "c06"
+    ],
+    "reconstruction_type": "illustrative"
+   },
+   "label": "Illustrated reconstruction",
+   "lower_third": null,
+   "staging": {
+    "setting": "lib:control_room_1970s",
+    "props": [],
+    "figures": [
+     {
+      "cast_id": "operator"
+     }
+    ],
+    "actor_action": {
+     "type": "actor_sit",
+     "x": 0.62,
+     "kind": "sit_down",
+     "at": 0.4,
+     "dur": 1.4,
+     "expr": "nervous"
+    }
+   }
+  },
+  {
+   "scene_id": "s07",
+   "order": 7,
+   "duration_s": 4,
+   "required": true,
+   "shot_type": "document",
+   "character_action": "No people.",
+   "camera": {
+    "shot": "wide",
+    "movement": "push_in"
+   },
+   "environment": {
+    "location": "2024 study card",
+    "lighting": "dramatic"
+   },
+   "visual_prompt": "Clean study card, no fake screenshots.",
+   "evidence_basis": {
+    "claim_ids": [
+     "c07"
+    ],
+    "reconstruction_type": "illustrative"
+   },
+   "label": "Illustrated reconstruction",
+   "lower_third": null,
+   "board": {
+    "title": "ARECIBO WOW! STUDY · 2024",
+    "lines": [
+     "Preprint, August 2024",
+     "Cold hydrogen clouds",
+     "Trigger: a cosmic flare?"
+    ]
+   }
+  },
+  {
+   "scene_id": "s08",
+   "order": 8,
+   "duration_s": 4,
+   "required": true,
+   "shot_type": "reconstruction_3d",
+   "character_action": "No people.",
+   "camera": {
+    "shot": "wide",
+    "movement": "push_in"
+   },
+   "environment": {
+    "location": "night sky over the telescope",
+    "lighting": "dramatic"
+   },
+   "visual_prompt": "A faint cloud in the sky flares and sends a pulse toward the telescope. No people.",
+   "evidence_basis": {
+    "claim_ids": [
+     "c07"
+    ],
+    "reconstruction_type": "illustrative"
+   },
+   "label": "Illustrated reconstruction",
+   "lower_third": null,
+   "staging": {
+    "setting": "lib:radio_observatory_night",
+    "props": [],
+    "figures": []
+   },
+   "animation": {
+    "version": 1,
+    "camera": [
+     {
+      "t": 0,
+      "zoom": 1.08,
+      "x": 40,
+      "y": 40
+     },
+     {
+      "t": 4,
+      "zoom": 1.22,
+      "x": -30,
+      "y": -10,
+      "ease": "inOut"
+     }
+    ],
+    "actions": [
+     {
+      "type": "fx_signal",
+      "at": 0.6,
+      "dur": 2.0,
+      "ox": 0.3,
+      "oy": 0.2,
+      "x": 0.7,
+      "y": 0.62,
+      "y2": 0.68,
+      "why": "signal"
+     }
+    ],
+    "ambient": [],
+    "sfx": [
+     {
+      "sound": "tension_swell",
+      "at": 0.2,
+      "gain_db": -14
+     },
+     {
+      "sound": "reveal_hit",
+      "at": 0.6,
+      "gain_db": -12
+     }
+    ],
+    "pattern": "signal"
+   }
+  },
+  {
+   "scene_id": "s09",
+   "order": 9,
+   "duration_s": 4,
+   "required": true,
+   "shot_type": "reconstruction_3d",
+   "character_action": "One person walks; looks back at the sky.",
+   "camera": {
+    "shot": "wide",
+    "movement": "pan_left"
+   },
+   "environment": {
+    "location": "radio telescope field at night",
+    "lighting": "dramatic"
+   },
+   "visual_prompt": "Operator walks slowly across the field beneath the silent telescope.",
+   "evidence_basis": {
+    "claim_ids": [
+     "c08"
+    ],
+    "reconstruction_type": "illustrative"
+   },
+   "label": "Illustrated reconstruction",
+   "lower_third": null,
+   "staging": {
+    "setting": "lib:radio_observatory_night",
+    "props": [],
+    "figures": [
+     {
+      "cast_id": "operator"
+     }
+    ],
+    "actor_action": {
+     "type": "actor_walk",
+     "x": 0.3,
+     "x2": 0.62,
+     "period": 1.15,
+     "amp": 0.7,
+     "at": 0.1,
+     "glance": 2.0,
+     "expr": "focused",
+     "scale": 0.95
+    }
+   }
+  }
+ ],
+ "audio": {
+  "use_clip_ambient": false,
+  "ambient_library_tags": [],
+  "music": {
+   "enabled": false,
+   "track_id": null,
+   "license_ref": null
+  }
+ },
+ "subtitles": {
+  "enabled": true,
+  "style": "documentary_bold",
+  "max_chars_per_line": 28,
+  "position": "lower_safe"
+ },
+ "budget": {
+  "currency": "USD",
+  "max_total": 0.5,
+  "max_attempts_per_scene": 2
+ },
+ "provider_preferences": {
+  "video": [
+   "render3d"
+  ],
+  "resolution": "720p"
+ },
+ "disclosure": {
+  "synthetic_visuals": true,
+  "sources_in_description": true,
+  "reconstruction_note": "Illustrated reconstruction. Characters are generic, not likenesses. Only '6EQUJ5' and 'Wow!' on the printout are real; other marks are illustrative."
+ },
+ "editorial_flags": {
+  "minor_victim_reviewed": false
+ },
+ "provenance": {
+  "created_by": "claude",
+  "created_at": "2026-11-21",
+  "editorial_review": "EXPERIMENTAL PILOT — not for publication until the owner approves. Facts checked against NPR, HowStuffWorks, Mental Floss, arXiv 2408.08513, Scientific American, Universe Today.",
+  "experimental_only": true
+ },
+ "timing": "audio_led"
+}

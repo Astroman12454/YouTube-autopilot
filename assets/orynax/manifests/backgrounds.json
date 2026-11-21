@@ -1416,5 +1416,241 @@
   ],
   "notes": "",
   "description": "Warehouse with crates"
+ },
+ {
+  "asset_id": "control_room_1970s",
+  "category": "background",
+  "subcategory": "interiors/science",
+  "title": "Computer / control room (1960–1990): consoles, tape drives, line printer",
+  "period_fit": [
+   "1960-1995"
+  ],
+  "usable_for": [
+   "observatory",
+   "radio",
+   "nasa",
+   "computer",
+   "signal",
+   "broadcast"
+  ],
+  "keywords": [
+   "control room",
+   "computer room",
+   "console",
+   "printout",
+   "mainframe",
+   "observatory",
+   "radio telescope",
+   "signal"
+  ],
+  "anchors": {
+   "floor": 0.724,
+   "surfaces": [
+    {
+     "type": "console",
+     "x": 0.42,
+     "y": 0.6
+    }
+   ],
+   "seats": [
+    0.36
+   ],
+   "window": [
+    0.78,
+    0.36
+   ]
+  },
+  "mood": "tense",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/science/control_room_1970s/back.svg",
+   "front": "backgrounds/interiors/science/control_room_1970s/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/science/control_room_1970s/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Computer / control room (1960–1990): consoles, tape drives, line printer"
+ },
+ {
+  "asset_id": "radio_observatory_night",
+  "category": "background",
+  "subcategory": "exteriors/science",
+  "title": "Radio telescope field at night (large reflector, ground plane, control hut)",
+  "period_fit": [
+   "1950-"
+  ],
+  "usable_for": [
+   "signal",
+   "space",
+   "seti",
+   "astronomy",
+   "radio"
+  ],
+  "keywords": [
+   "radio telescope",
+   "telescope",
+   "observatory",
+   "big ear",
+   "antenna",
+   "sky",
+   "space",
+   "signal"
+  ],
+  "anchors": {
+   "floor": 0.8,
+   "sky": [
+    0.75,
+    0.16
+   ]
+  },
+  "mood": "dread",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/exteriors/science/radio_observatory_night/back.svg",
+   "front": "backgrounds/exteriors/science/radio_observatory_night/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/exteriors/science/radio_observatory_night/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Radio telescope field at night (large reflector, ground plane, control hut)"
+ },
+ {
+  "asset_id": "airplane_cabin",
+  "category": "background",
+  "subcategory": "interiors/transport",
+  "title": "Airliner cabin (rows of seats, overhead bins, windows)",
+  "period_fit": [
+   "1960-"
+  ],
+  "usable_for": [
+   "hijacking",
+   "flight",
+   "plane",
+   "skyjacking"
+  ],
+  "keywords": [
+   "plane",
+   "flight",
+   "airliner",
+   "cabin",
+   "passenger",
+   "aboard",
+   "seat",
+   "airplane",
+   "jet"
+  ],
+  "anchors": {
+   "floor": 0.76,
+   "seats": [
+    0.25,
+    0.75
+   ]
+  },
+  "mood": "tense",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/transport/airplane_cabin/back.svg",
+   "front": "backgrounds/interiors/transport/airplane_cabin/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/transport/airplane_cabin/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Airliner cabin (rows of seats, overhead bins, windows)"
+ },
+ {
+  "asset_id": "science_lab",
+  "category": "background",
+  "subcategory": "interiors/science",
+  "title": "Research laboratory (benches, instruments, chalkboard)",
+  "period_fit": [
+   "1940-"
+  ],
+  "usable_for": [
+   "experiment",
+   "research",
+   "scientist",
+   "discovery"
+  ],
+  "keywords": [
+   "laboratory",
+   "lab",
+   "scientist",
+   "researchers",
+   "experiment",
+   "study",
+   "university"
+  ],
+  "anchors": {
+   "floor": 0.724,
+   "surfaces": [
+    {
+     "type": "bench",
+     "x": 0.5,
+     "y": 0.62
+    }
+   ]
+  },
+  "mood": "neutral",
+  "visual_style": "orynax_ink_flat_2d",
+  "license_status": "original (ORYNAX asset factory; repository license); no third-party material",
+  "source": "tools/asset_factory",
+  "created_by": "claude (asset factory)",
+  "last_reviewed": "2026-11-20",
+  "layers": {
+   "back": "backgrounds/interiors/science/science_lab/back.svg",
+   "front": "backgrounds/interiors/science/science_lab/front.svg"
+  },
+  "format": "svg-layers",
+  "anchors_file": "backgrounds/interiors/science/science_lab/anchors.json",
+  "animation_ready": true,
+  "rigged": false,
+  "has_variants": false,
+  "allowed_combinations": [
+   "actor_*",
+   "atmos",
+   "living.ambient",
+   "camera"
+  ],
+  "notes": "",
+  "description": "Research laboratory (benches, instruments, chalkboard)"
  }
 ]

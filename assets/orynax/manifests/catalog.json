@@ -4,7 +4,7 @@
  "last_reviewed": "2026-11-20",
  "counts": {
   "props": 99,
-  "backgrounds": 26,
+  "backgrounds": 30,
   "characters": 150,
   "ui": 19
  },
@@ -2039,6 +2039,115 @@
     "1900-"
    ],
    "mood": "dread"
+  },
+  "control_room_1970s": {
+   "dir": "backgrounds/interiors/science/control_room_1970s",
+   "anchors": {
+    "floor": 0.724,
+    "surfaces": [
+     {
+      "type": "console",
+      "x": 0.42,
+      "y": 0.6
+     }
+    ],
+    "seats": [
+     0.36
+    ],
+    "window": [
+     0.78,
+     0.36
+    ]
+   },
+   "keywords": [
+    "control room",
+    "computer room",
+    "console",
+    "printout",
+    "mainframe",
+    "observatory",
+    "radio telescope",
+    "signal"
+   ],
+   "period_fit": [
+    "1960-1995"
+   ],
+   "mood": "tense"
+  },
+  "radio_observatory_night": {
+   "dir": "backgrounds/exteriors/science/radio_observatory_night",
+   "anchors": {
+    "floor": 0.8,
+    "sky": [
+     0.75,
+     0.16
+    ]
+   },
+   "keywords": [
+    "radio telescope",
+    "telescope",
+    "observatory",
+    "big ear",
+    "antenna",
+    "sky",
+    "space",
+    "signal"
+   ],
+   "period_fit": [
+    "1950-"
+   ],
+   "mood": "dread"
+  },
+  "airplane_cabin": {
+   "dir": "backgrounds/interiors/transport/airplane_cabin",
+   "anchors": {
+    "floor": 0.76,
+    "seats": [
+     0.25,
+     0.75
+    ]
+   },
+   "keywords": [
+    "plane",
+    "flight",
+    "airliner",
+    "cabin",
+    "passenger",
+    "aboard",
+    "seat",
+    "airplane",
+    "jet"
+   ],
+   "period_fit": [
+    "1960-"
+   ],
+   "mood": "tense"
+  },
+  "science_lab": {
+   "dir": "backgrounds/interiors/science/science_lab",
+   "anchors": {
+    "floor": 0.724,
+    "surfaces": [
+     {
+      "type": "bench",
+      "x": 0.5,
+      "y": 0.62
+     }
+    ]
+   },
+   "keywords": [
+    "laboratory",
+    "lab",
+    "scientist",
+    "researchers",
+    "experiment",
+    "study",
+    "university"
+   ],
+   "period_fit": [
+    "1940-"
+   ],
+   "mood": "neutral"
   }
  },
  "characters": {

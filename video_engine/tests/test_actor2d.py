@@ -25,7 +25,9 @@ def test_anchors_and_catalog_match_render():
     anchors = json.loads(re.search(r"export const SET_ANCHORS = (\{.*?\});", src).group(1))
     assert anchors == ad.SET_ANCHORS
     acts = (SRC / "ActorActions.tsx").read_text().split("export const ACTOR_WORLD")[1]
-    assert set(re.findall(r"^  ([a-z_]+): \(", acts, re.M)) == set(ad.ACTOR_ACTIONS)
+    more = (SRC / "ActorMore.tsx").read_text().split("export const ACTOR_MORE")[1]
+    found = set(re.findall(r"^  ([a-z_]+): \(", acts, re.M)) | {k for k in re.findall(r"^  ([a-z_]+): \(", more, re.M) if k.startswith("actor_")}
+    assert found == set(ad.ACTOR_ACTIONS)
     assert set(ad.ACTOR_ACTIONS) <= set(anim.WORLD_ACTIONS)
 
 

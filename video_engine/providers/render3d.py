@@ -149,7 +149,7 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
 
 RIG_ACTIONS = ("figures_cross", "raft_launch", "grate_stuck", "painting_lift", "painting_hide", "figure_walk",
                "actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor_point", "actor_read", "actor_take", "actor_stash",
-               "actor_write", "actor_work")
+               "actor_write", "actor_work", "actor_run", "actor_look", "actor_sit", "actor_door", "actor_window", "actor_examine")
 
 
 def strip_av3(anim: dict) -> dict:

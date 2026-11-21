@@ -261,6 +261,9 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     # revisión visual previa: corrige lo que el motor no sabe dibujar antes de gastar cupo
     from .scene_catalog import preflight
     from .visual_gate import blocking as gate_blocking, lint_storyboard
+    from .retention import script_report, story_score_sb
+    manifest["retention"] = {k: v for k, v in script_report(sb).items() if k != "timeline"}
+    manifest["story_fit"] = story_score_sb(sb)
     lint = lint_storyboard(sb)   # antes del preflight: ve los boards vacíos y los textos cortados tal cual los escribió el guion
     sb, vnotes, vwarns = preflight(sb)
     manifest["storyboard_lint"] = lint
@@ -463,6 +466,13 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     manifest["visual_gate"] = {"passed": bool(fqa["passed"] and not gate_block),
                                "storyboard_blocking": gate_block, "frame_qa": fqa,
                                "contact_sheet": str(sheet) if sheet else None}
+    manifest["video"] = {"path": str(final), "width": qa["width"], "height": qa["height"], "duration_s": qa["duration_s"], "fps": o["fps"]}
+    manifest["qa"] = {"checks": qa["checks"], "notes": "QA técnico con ffprobe/FFmpeg; no sustituye a ver el vídeo completo"}
+    try:   # tarjeta por niveles (técnico, narrativo, visual automático; editorial y publicación siempre humanas)
+        from .qa_score import scorecard
+        manifest["scorecard"] = scorecard(manifest)
+    except Exception as err:  # noqa: BLE001 — informativa
+        manifest["scorecard"] = {"error": str(err)[:200]}
     manifest["approval"] = {"status": "PENDING_INDEPENDENT_REVIEW",
                             "note": "La puerta automática no aprueba: hace falta revisión independiente con SHA fijado (publisher/approvals/)."}
     manifest["video"] = {"path": str(final), "width": qa["width"], "height": qa["height"],

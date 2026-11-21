@@ -78,6 +78,9 @@ def pick(language: str, director_branch: str | None) -> tuple[Path | None, str |
             continue
         if not sb.get("language", "").startswith(language):
             continue
+        if (sb.get("provenance") or {}).get("experimental_only"):
+            notes.append(f"{fname}: piloto experimental (solo se renderiza a mano; no entra en la cola de producción)")
+            continue
         try:
             validate_storyboard(sb)
         except StoryboardError as err:

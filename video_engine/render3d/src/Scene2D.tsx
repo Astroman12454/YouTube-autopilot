@@ -962,6 +962,8 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
   const setEmpty = acts.some((a) => a.type === "actor_take" && (a as { src?: string }).src === "wall" && (a as { kind?: string }).kind === "painting") ? 1 : 0;
   const premiumSet = ACTOR_SETS.includes(props.setting);
   const libBg = String(props.setting).startsWith("lib:") ? props.lib_dir ?? null : null;
+  // un inserto a pantalla completa (documento sobre la mesa) va por delante de todo: sin primer término del decorado
+  const libFront = libBg && !((props.animation?.actions ?? []) as { type: string }[]).some((a) => a.type === "insert_printout");
   const setEra = (props.animation as { set_era?: number } | undefined)?.set_era ?? 1950;
   const tf = (z: number) => `translate(${W / 2 + panX * z + shake} ${H * 0.55}) scale(${z * punch}) translate(${-fx} ${-(fy + (H * 0.55 - fy) * 0)})`;
 
@@ -1035,7 +1037,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "generated" && props.spec && <ComposedFront spec={spec3!} t={t} />}
               {premiumSet && <SetFront setting={props.setting} t={t} scroll={setScroll} era={setEra} />}
               <WorldActions anim={anim} t={t} layer="fg" />
-              {libBg ? <image href={staticFile(`orynax/${libBg}/front.svg`)} x={0} y={0} width={W} height={H} /> : null}
+              {libFront ? <image href={staticFile(`orynax/${libBg}/front.svg`)} x={0} y={0} width={W} height={H} /> : null}
             </g>
           </svg>
           <SwingShade atmos={atmos} t={t} />
@@ -1103,7 +1105,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           {props.setting === "generated" && props.spec && <ComposedFront spec={props.spec} t={t} />}
           <WorldActions anim={props.animation} t={t} />
           {premiumSet && <SetFront setting={props.setting} t={t} scroll={setScroll} era={setEra} />}
-          {libBg ? <image href={staticFile(`orynax/${libBg}/front.svg`)} x={0} y={0} width={W} height={H} /> : null}
+          {libFront ? <image href={staticFile(`orynax/${libBg}/front.svg`)} x={0} y={0} width={W} height={H} /> : null}
         </g>
       </svg>
       <ScreenActions anim={props.animation} t={t} />

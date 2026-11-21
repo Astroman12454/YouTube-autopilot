@@ -28,11 +28,11 @@ export type AA = Action & {
   portrait?: string; era?: number; listener?: number; desk?: boolean;
   asset_file?: string; asset_w?: number; asset_h?: number;     // objeto de la biblioteca (assets/orynax)
 };
-const lookOf = (a: AA): Look => (typeof a.look === "object" && a.look ? a.look : LOOKS[(a.look as string) ?? "worker_smock"] ?? LOOKS.worker_smock);
-const P = (a: AA) => ({ x: (a.x ?? 0.4) * W, y: (a.y ?? 0.8) * H, s: a.scale ?? 1, face: (a.face ?? 1) as 1 | -1, seed: a.seed ?? 3 });
+export const lookOf = (a: AA): Look => (typeof a.look === "object" && a.look ? a.look : LOOKS[(a.look as string) ?? "worker_smock"] ?? LOOKS.worker_smock);
+export const P = (a: AA) => ({ x: (a.x ?? 0.4) * W, y: (a.y ?? 0.8) * H, s: a.scale ?? 1, face: (a.face ?? 1) as 1 | -1, seed: a.seed ?? 3 });
 
 /** Mirada viva: cambia de punto cada ~1,6 s (determinista por semilla). */
-const glanceAt = (t: number, seed: number): [number, number] => {
+export const glanceAt = (t: number, seed: number): [number, number] => {
   const k = Math.floor((t + seed * 0.37) / 1.6);
   const r = (i: number) => ((Math.sin((k + seed) * 12.9898 + i * 78.233) * 43758.5453) % 1 + 1) % 1;
   return [0.2 + 0.8 * r(1), -0.4 + 0.6 * r(2)];

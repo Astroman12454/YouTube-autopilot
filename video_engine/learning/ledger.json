@@ -1,0 +1,12 @@
+{
+ "note": "Registro de rendimiento real. Solo datos medidos u observados por el dueño; nunca estimados. Ventanas: 24h y 72h tras publicar. Sin conclusiones causales con muestras pequeñas.",
+ "channel_snapshots": [
+  {"date": "2026-11-21", "source": "informe del dueño (agregado del canal, ventana no especificada)", "platform": "youtube", "views": 193, "likes": 8, "comments": 1},
+  {"date": "2026-11-21", "source": "informe del dueño (agregado del canal, ventana no especificada)", "platform": "tiktok", "views": 907, "likes": 10, "avg_watch_s": 3.87},
+  {"date": "2026-11-21", "source": "informe del dueño (agregado del canal, ventana no especificada)", "platform": "instagram", "views": 383, "likes": 8, "avg_watch_s": 5.82}
+ ],
+ "qualitative": [
+  {"date": "2026-11-21", "source": "informe del dueño", "text": "Duración habitual 40–50 s. D.B. Cooper: mejor en YouTube y TikTok. Morris Worm: buen resultado en TikTok. Madoff: mejor en Instagram. Muestra pequeña."}
+ ],
+ "observations": []
+}

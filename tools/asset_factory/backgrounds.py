@@ -349,3 +349,63 @@ def _(layer):
     return (wall("#5a5448") + "".join(line(i * 135, 0, i * 135, FLOOR, sw=10, stroke="#3a342c") for i in range(9)) + path("M -10 200 L 540 40 L 1090 200", sw=12, stroke="#3a342c") +
             "".join(rect(x, 1150 - k * 200, 200, 200, "#9a7a4e", sw=5) for x, n in ((60, 2), (300, 1), (720, 3)) for k in range(n)) +
             rect(440, 600, 200, 300, "#9ab0b8", sw=8) + light_cone(540, 600, 100, 380, FLOOR + 200, "#e8f0f2", 0.10) + floor_persp(FLOOR, "#5a5650") + vignette())
+
+
+# ================================================================ CIENCIA, TÉCNICA Y TRANSPORTE (tanda 2)
+def _stars(n=70, top=0, bottom=900, seed=7):
+    return "".join(circle((i * 97 + seed * 31) % 1080, top + (i * 53 + seed * 17) % (bottom - top), 1.5 + (i % 3), "#f4f1e6", sw=0,
+                          extra=f'opacity="{0.35 + 0.5 * ((i * 37) % 10) / 10:.2f}"') for i in range(n))
+
+
+@bg("control_room_1970s", "interiors/science", "Computer / control room (1960–1990): consoles, tape drives, line printer", ("1960-1995",),
+    ("observatory", "radio", "nasa", "computer", "signal", "broadcast"), ("control room", "computer room", "console", "printout", "mainframe", "observatory", "radio telescope", "signal"),
+    {"floor": 0.724, "surfaces": [{"type": "console", "x": 0.42, "y": 0.6}], "seats": [0.36], "window": [0.78, 0.36]}, "tense")
+def _(layer):
+    if layer == "front":
+        return (rect(120, 1150, 600, 70, "#9aa0a0", sw=6) + rect(120, 1220, 600, 160, "#7a8080", sw=6) +
+                "".join(rect(150 + i * 56, 1168, 40, 28, ["#c0392b", "#e0b040", "#3a8a5a", "#d8d4c4"][i % 4], rx=4, sw=3) for i in range(10)) +
+                rect(760, 1180, 260, 200, "#c9c5b4", sw=6) + rect(780, 1150, 220, 34, "#eef0e4", sw=4) + path("M 790 1150 Q 830 1110 880 1150 Q 930 1110 990 1150", "#eef0e4", sw=3))
+    reels = "".join(rect(40 + i * 170, 420, 150, 520, "#b8bcb8", sw=6) + circle(115 + i * 170, 540, 46, "#2a2e33", sw=5) + circle(115 + i * 170, 680, 46, "#2a2e33", sw=5) +
+                    circle(115 + i * 170, 540, 12, "#8a9098", sw=3) + circle(115 + i * 170, 680, 12, "#8a9098", sw=3) +
+                    "".join(circle(70 + i * 170 + k * 22, 820, 6, ["#c0392b", "#e0b040", "#3a8a5a"][(i + k) % 3], sw=2) for k in range(5)) for i in range(4))
+    return (wall("#6c7470", panel="#565e5a") + reels + window(720, 420, 300, 420, night=True) + _stars(18, 430, 820, 3) +
+            rect(-10, 280, W + 20, 40, "#4a5250", sw=0) + "".join(rect(60 + i * 200, 300, 160, 18, "#e8f2ee", rx=6, sw=2) for i in range(5)) +
+            floor_persp(FLOOR, "#4a4e4c", tone="#111") + vignette())
+
+
+@bg("radio_observatory_night", "exteriors/science", "Radio telescope field at night (large reflector, ground plane, control hut)", ("1950-",),
+    ("signal", "space", "seti", "astronomy", "radio"), ("radio telescope", "telescope", "observatory", "big ear", "antenna", "sky", "space", "signal"),
+    {"floor": 0.8, "sky": [0.75, 0.16]}, "dread")
+def _(layer):
+    if layer == "front":
+        return rect(-10, 1700, W + 20, 230, "#1a2218", sw=0) + "".join(path(f"M {x} 1720 L {x + 12} 1650 L {x + 24} 1720", "#24301f", sw=0) for x in range(0, 1080, 36))
+    sky = rect(-10, 0, W + 20, 1240, "#0a1020", sw=0) + path("M -10 900 Q 400 500 1090 160", stroke="#8b96c0", sw=140, extra='opacity="0.08"') + _stars(90, 0, 1100, 5)
+    # reflector parabólico fijo (pared curva) a la derecha, reflector plano inclinable a la izquierda y plano de tierra metálico
+    para = path("M 600 1240 L 610 760 Q 840 700 1090 760 L 1090 1240 Z", "#5a6470") + "".join(line(620 + i * 60, 770 - (i % 2) * 6, 620 + i * 60, 1240, sw=3, stroke="#3a424c") for i in range(8))
+    flat = path("M -10 1060 L 420 900 L 430 980 L -10 1150 Z", "#6a7480") + "".join(line(40 + i * 70, 1040 - i * 26, 40 + i * 70, 1240, sw=6, stroke="#2a3038") for i in range(6))
+    ground = path("M -10 1240 L 1090 1240 L 1090 1420 L -10 1420 Z", "#7c8794", sw=0) + "".join(line(0, 1250 + k * 30, W, 1250 + k * 30, sw=2, stroke="#5a6470") for k in range(6))
+    hut = rect(450, 1150, 150, 100, "#3a3e44", sw=5) + rect(480, 1175, 40, 30, "#e7c46a", sw=3)
+    return sky + para + flat + ground + hut + rect(-10, 1420, W + 20, 500, "#1e2a1c", sw=0) + vignette()
+
+
+@bg("airplane_cabin", "interiors/transport", "Airliner cabin (rows of seats, overhead bins, windows)", ("1960-",),
+    ("hijacking", "flight", "plane", "skyjacking"), ("plane", "flight", "airliner", "cabin", "passenger", "aboard", "seat", "airplane", "jet"),
+    {"floor": 0.76, "seats": [0.25, 0.75]}, "tense")
+def _(layer):
+    if layer == "front":
+        return "".join(rect(x, 1400, 200, 330, "#3a4a6a", rx=24, sw=6) + rect(x + 10, 1330, 180, 90, "#46587c", rx=20, sw=5) for x in (-60, 900))
+    rows = "".join(rect(540 - w / 2 - off, y, w * 0.32, h, "#3a4a6a", rx=14, sw=4) + rect(540 + w / 2 - w * 0.32 + off, y, w * 0.32, h, "#3a4a6a", rx=14, sw=4)
+                   for (y, w, h, off) in ((860, 360, 120, 0), (900, 520, 170, 20), (960, 720, 240, 40), (1040, 980, 320, 60)))
+    bins = path("M -10 200 L 360 560 L 720 560 L 1090 200 L 1090 0 L -10 0 Z", "#d8d4c8") + path("M -10 380 L 360 640 L 720 640 L 1090 380", stroke="#a8a498", sw=6)
+    wins = "".join(rect(40 + i * 18, 700 - i * 60, 70 - i * 10, 110 - i * 14, "#0e1626", rx=20, sw=4) + rect(1080 - 110 - i * 18 + i * 10, 700 - i * 60, 70 - i * 10, 110 - i * 14, "#0e1626", rx=20, sw=4) for i in range(3))
+    return wall("#c8c2b2") + bins + wins + rows + path("M 360 640 L 720 640 L 1090 1920 L -10 1920 Z", "#5a4a40", sw=0) + path("M 470 640 L 610 640 L 760 1920 L 320 1920 Z", "#7a2a2a", sw=0) + vignette()
+
+
+@bg("science_lab", "interiors/science", "Research laboratory (benches, instruments, chalkboard)", ("1940-",),
+    ("experiment", "research", "scientist", "discovery"), ("laboratory", "lab", "scientist", "researchers", "experiment", "study", "university"),
+    {"floor": 0.724, "surfaces": [{"type": "bench", "x": 0.5, "y": 0.62}]}, "neutral")
+def _(layer):
+    if layer == "front":
+        return rect(160, 1180, 760, 40, "#2a2e33", sw=6) + rect(180, 1220, 720, 170, "#5a5e62", sw=6) + rect(260, 1110, 60, 70, "#9fd8e8", rx=8, sw=4) + rect(700, 1080, 120, 100, "#3a3e44", sw=4) + circle(760, 1130, 26, "#e0b040", sw=3)
+    board = rect(120, 380, 840, 420, "#1f3a2f", sw=10, stroke="#6b4a2e") + "".join(path(f"M {180 + i * 160} {460 + (i % 2) * 140} q 40 -40 80 0 t 60 0", stroke="#d8dcd0", sw=3) for i in range(5))
+    return wall("#a8b0a6", panel="#88908a") + board + "".join(rect(60 + i * 330, 860, 280, 60, "#7a5232", sw=4) + "".join(rect(80 + i * 330 + k * 60, 800, 30, 60, "#b8e0e8", rx=6, sw=3) for k in range(4)) for i in range(3)) + floor_persp(FLOOR, "#8a8a84", tone="#222") + vignette()

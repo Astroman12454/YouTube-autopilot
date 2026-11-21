@@ -551,7 +551,9 @@ def test_animation_catalog_matches_living():
     def keys(block):
         body = src.split(f"const {block}: Record<string")[1].split("\n};")[0]
         return set(re.findall(r"^  ([a-z_]+): \(", body, re.M))
-    assert set(ad.WORLD_ACTIONS) == keys("WORLD")
+    more = (Path(__file__).resolve().parents[1] / "render3d" / "src" / "ActorMore.tsx").read_text().split("export const ACTOR_MORE")[1]
+    world = keys("WORLD") | (set(re.findall(r"^  ([a-z_]+): \(", more, re.M)) if "...ACTOR_MORE" in src else set())
+    assert set(ad.WORLD_ACTIONS) == world
     assert set(ad.SCREEN_ACTIONS) == keys("SCREEN")
     assert set(ad.AMBIENTS) == keys("AMBIENT")
 

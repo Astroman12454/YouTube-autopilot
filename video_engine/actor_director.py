@@ -26,6 +26,9 @@ SET_ANCHORS = {"gallery_interior": {"painting": [0.62, 0.5], "floor": 0.815}, "s
                "building_exit": {"door": [0.84, 0.56], "floor": 0.81},
                "period_room": {"trunk": [0.63, 0.81], "desk": [0.5, 0.81], "floor": 0.81}}
 ACTOR_ACTIONS = ["actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor_point", "actor_read", "actor_take", "actor_stash", "actor_write", "actor_work"]
+# segunda tanda (ActorMore.tsx), verificadas con fotogramas en experiments/action_sheet.py
+ACTOR_ACTIONS += ["actor_run", "actor_look", "actor_sit", "actor_door", "actor_window", "actor_examine"]
+MAX_PEOPLE = 2          # regla editorial: como mucho 2 personas por plano, con acciones independientes (sin conversaciones cara a cara)
 STRIDE = 2 * 2 * 278 * math.sin(math.radians(22))   # igual que ActorActions.tsx
 
 V = {   # verbos y sustantivos (frase narrada del plano)
@@ -41,6 +44,10 @@ V = {   # verbos y sustantivos (frase narrada del plano)
     "walk": r"\b(walk\w*|enter\w*|left|leav\w*|arriv\w*|fled|flee\w*|ran|run\w*|follow\w*|cross\w*|escap\w*|climb\w*|went|head\w*|slipp\w*|return\w*|approach\w*|corridors?|halls?)\b",
     "carry": r"\b(wrapped|carr\w*|under (?:his|her)|with (?:the|it)|smuggl\w*|conceal\w*)\b",
     "run": r"\b(ran|run\w*|fled|flee\w*|rush\w*|chas\w*)\b",
+    "examine": r"\b(examin\w*|inspect\w*|scrutini[sz]\w*|circled|stared at|pored over|went through the)\b",
+    "window": r"\b(window|looked out|gaz\w* (?:at|into) the (?:sky|night|street)|watch\w* the (?:sky|street))\b",
+    "sit": r"\b(sat (?:down|at|alone)|seated|stood up|got up|rose from)\b",
+    "door": r"\b(opened the door|knock\w*|door ?bell|at the door|through the door|doorway)\b",
 }
 V = {k: re.compile(p) for k, p in V.items()}
 OBJ = [("painting", r"\b(painting|portrait|canvas|masterpiece|artwork|picture|mona lisa)\b"),
@@ -258,13 +265,37 @@ def _implied_figures(sb: dict, sc: dict, seg: str, casts: dict) -> list[dict]:
     return []
 
 
+def _verb_sfx(typ: str, a: dict, dur: float) -> list[dict]:
+    """Sonido ligado a la acción (mismo instante que el gesto)."""
+    at = float(a.get("at", 0.2))
+    if typ == "actor_run":
+        return _steps(at, a.get("period", 0.62) / 2, dur, -13)
+    if typ == "actor_door":
+        return [{"sound": "door_creak", "at": round(at + 0.5, 2), "gain_db": -11, "av3": True}] + _steps(at + 1.5, 0.55, min(dur, at + 2.7), -16)
+    if typ == "actor_examine":
+        return [{"sound": "paper_unfold", "at": round(at, 2), "gain_db": -14, "av3": True},
+                {"sound": "reveal_hit", "at": round(float(a.get("reveal", at + 1.6)), 2), "gain_db": -12, "av3": True}]
+    if typ == "insert_printout":
+        return [{"sound": "paper_slide", "at": round(at, 2), "gain_db": -15, "av3": True},
+                {"sound": "reveal_hit", "at": round(float(a.get("reveal", at + 1.2)), 2), "gain_db": -11, "av3": True}]
+    if typ == "actor_look":
+        return [{"sound": "tension_swell", "at": round(max(0.0, at - 0.6), 2), "gain_db": -14, "av3": True}]
+    if typ == "actor_sit":
+        return [{"sound": "door_creak", "at": round(at + 0.7, 2), "gain_db": -22, "av3": True}]
+    if typ == "actor_window":
+        return [{"sound": "low_hum", "at": 0.0, "gain_db": -22, "av3": True}]
+    if typ == "actor_walk":
+        return _steps(at, a.get("period", 1.05), dur, -15)
+    return []
+
+
 def choose_verb(seg: str, people: int = 1, has_obj: bool | None = None) -> str:
     """Acción principal: la del primer verbo con objeto/interacción; si no, comunicación; si no, movimiento; si no, reposo."""
     if V["work"].search(seg) and not V["take"].search(seg):
         return "work"
     if V["plan"].search(seg) and not (V["take"].search(seg) or V["stash"].search(seg)):
         return "talk" if people > 1 else "read"
-    order = ["take", "stash", "write", "phone", "read", "point", "talk", "walk"]
+    order = ["take", "stash", "write", "phone", "examine", "read", "point", "talk", "door", "window", "sit", "walk"]
     hits = {k: _first(V[k], seg) for k in order}
     obj = _kind(seg, OBJ) or (asset_library.prop_for(seg) if has_obj is None else has_obj)
     if V["walk"].search(seg) and V["carry"].search(seg) and obj and hits["walk"] < 10 ** 6:
@@ -272,7 +303,7 @@ def choose_verb(seg: str, people: int = 1, has_obj: bool | None = None) -> str:
     for k in ("take", "stash"):
         if hits[k] < 10 ** 6 and (obj or k == "stash"):
             return k
-    for k in ("write", "phone", "read", "point", "talk", "walk"):
+    for k in ("write", "phone", "examine", "read", "point", "talk", "door", "window", "sit", "walk"):
         if hits[k] < 10 ** 6:
             return k
     return "idle"
@@ -308,7 +339,11 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     main = casts[figs[0]["cast_id"]] if figs else _main_cast(sb)
     if not main:
         return None
-    verb = "talk" if (PASSIVE_Q.search(seg) or ACTIVE_Q.search(seg)) else choose_verb(seg, max(1, len(figs)))
+    figs = figs[:MAX_PEOPLE]
+    forced = st.get("actor_action") or {}          # acción fijada por el guion (solo tipos verificados de ACTOR_ACTIONS)
+    if forced and forced.get("type") not in ACTOR_ACTIONS:
+        forced = {}
+    verb = ("forced" if forced else "talk" if (PASSIVE_Q.search(seg) or ACTIVE_Q.search(seg)) else choose_verb(seg, max(1, len(figs))))
     obj = _kind(seg, OBJ) or "bundle"
     libprop = asset_library.prop_for(seg) if obj == "bundle" else None
     if libprop:
@@ -331,7 +366,34 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     if libprop:   # el actor coge/lleva/guarda el objeto real de la biblioteca (SVG en assets/orynax)
         base.update(asset_file=libprop["file"], asset_w=libprop["w"], asset_h=libprop["h"], asset_id=libprop["asset_id"])
 
-    if verb == "take":
+    if verb == "forced":
+        a = {"at": 0.2, "x": mx, "y": floor, "scale": ms, "era": year, **base, **forced}
+        a["why"] = "storyboard:" + forced["type"]
+        actions.append(a)
+        if st.get("actor_camera"):
+            camera = st["actor_camera"]
+        else:
+            fx = a.get("ox", a["x"]) if forced["type"] in ("actor_door", "actor_window", "actor_look") else a["x"] + 0.05
+            camera = _cam(dur, 1.08, 1.3, (a["x"] + fx) / 2, a["y"] - 0.2, dur * 0.4)
+        sfx += _verb_sfx(forced["type"], a, dur)
+    elif verb in ("examine", "window", "sit", "door"):
+        typ = {"examine": "actor_examine", "window": "actor_window", "sit": "actor_sit", "door": "actor_door"}[verb]
+        at = _cue(words, V[verb], lead, dur, 0.4)
+        a = {"type": typ, "at": at, "x": mx, "y": floor, "scale": ms, **base}
+        if verb == "examine":
+            a.update(kind="lib" if libprop else ("papers" if _kind(seg, OBJ) == "papers" else "printout"), reveal=round(min(dur - 0.6, at + 1.6), 2))
+        elif verb == "window":
+            win = (asset_library.background_info(setting[4:]) or {}).get("anchors", {}).get("window") if lib else None
+            a.update(ox=win[0] if win else min(0.72, mx + 0.26), oy=win[1] if win else 0.42, x=(win[0] if win else min(0.72, mx + 0.26)) - 0.22,
+                     kind="street" if re.search(r"\b(street|road|car)\b", seg) else "sky")
+        elif verb == "sit":
+            a.update(kind="stand_up" if re.search(r"\b(stood up|got up|rose)\b", seg) else "sit_down")
+        else:
+            a.update(ox=min(0.7, mx + 0.25))
+        actions.append(a)
+        camera = _cam(dur, 1.08, 1.3, (a["x"] + a.get("ox", a["x"] + 0.1)) / 2, floor - 0.22, dur * 0.4)
+        sfx += _verb_sfx(typ, a, dur)
+    elif verb == "take":
         at = min(_cue(words, V["take"], lead, dur, 0.4), 0.6)
         d = round(max(3.0, dur - at - 0.2), 2)
         a = {"type": "actor_take", "at": at, "dur": d, "kind": obj, "portrait": portrait, "y": floor, **base}
@@ -442,8 +504,8 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
                 per = 1.4
                 amp = max(0.45, dist * per / (STRIDE * scale * travel))
             per = round(max(0.55 if run else 0.85, per), 3)
-            a = {"type": "actor_walk", "at": 0.1, "x": x0, "x2": x2, "y": floor, "dur": round(dur, 2), "scale": scale,
-                 "period": per, "amp": round(amp, 3), "carry": carry, "kind": "bundle" if wrapped else ("lib" if libprop else (_kind(seg, OBJ) or "bundle")), "portrait": portrait, "expr": "nervous" if carry or run else "neutral",
+            a = {"type": "actor_run" if run and not carry else "actor_walk", "at": 0.1, "x": x0, "x2": x2, "y": floor, "dur": round(dur, 2), "scale": scale,
+                 "period": 0.62 if run and not carry else per, "amp": round(amp, 3), "carry": carry, "kind": "bundle" if wrapped else ("lib" if libprop else (_kind(seg, OBJ) or "bundle")), "portrait": portrait, "expr": "nervous" if carry or run else "neutral",
                  "glance": round(dur * 0.45, 2) if carry else None, **base}
             a = {k: v for k, v in a.items() if v is not None}
             if premium:
@@ -452,13 +514,21 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         actions.append(a)
 
     # personajes secundarios: actúan en reposo y miran al protagonista
-    for f in figs[1:3]:
+    for f in figs[1:MAX_PEOPLE]:
         c = casts[f["cast_id"]]
         x, y, s = _figure_place(f)
-        # en una conversación solo gesticula quien habla; los demás escuchan (miran, parpadean, cambian el peso)
-        actions.append({"type": "actor_idle", "at": 0, "x": x, "y": y, "scale": s,
-                        "face": 1 if mx >= x else -1, "look": costume.look_for(sb, c), "seed": sum(map(ord, str(c.get("cast_id")))) % 17,
-                        "expr": "focused" if verb in ("talk", "point") else "neutral", "why": "secondary"})
+        # regla editorial: nada de conversaciones cara a cara. El segundo personaje hace algo propio (tomar notas,
+        # esperar nervioso) mirando a otro lado; solo «señalar» le mira, porque la acción es identificarle.
+        sec = {"type": "actor_idle", "at": 0, "x": x, "y": y, "scale": s, "look": costume.look_for(sb, c),
+               "seed": sum(map(ord, str(c.get("cast_id")))) % 17, "why": "secondary"}
+        if verb == "point":
+            sec.update(face=1 if mx >= x else -1, expr="nervous")
+        else:
+            sec.update(face=1 if x < 0.5 else -1, expr="nervous" if verb == "talk" else "neutral")
+            if verb == "talk":                                                   # habla hacia fuera; el otro, detrás, a lo suyo
+                actions[0]["face"] = -1 if x > actions[0].get("x", mx) else 1
+                sec["face"] = actions[0]["face"]
+        actions.append(sec)
 
     out = dict(anim)
     out["actions"] = actions

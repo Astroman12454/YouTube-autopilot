@@ -11,6 +11,7 @@ import React from "react";
 import { Easing, interpolate } from "remotion";
 import { RIG_WORLD } from "./Rig";
 import { ACTOR_WORLD } from "./ActorActions";
+import { ACTOR_MORE } from "./ActorMore";
 import { MorphInk2D } from "./MorphInk2D";
 import type { AtmosEntry } from "./Atmos";
 
@@ -84,6 +85,8 @@ const WORLD: Record<string, (a: Action, t: number) => React.ReactNode> = {
   actor_stash: (a, t) => ACTOR_WORLD.actor_stash(a, t),
   actor_write: (a, t) => ACTOR_WORLD.actor_write(a, t),
   actor_work: (a, t) => ACTOR_WORLD.actor_work(a, t),
+  // segunda tanda (ActorMore.tsx): correr, mirar, sentarse/levantarse, puerta, ventana, examinar; inserto y señal
+  ...ACTOR_MORE,
   figures_cross: (a, t) => RIG_WORLD.figures_cross(a, t),
   painting_lift: (a, t) => RIG_WORLD.painting_lift(a, t),
   painting_hide: (a, t) => RIG_WORLD.painting_hide(a, t),

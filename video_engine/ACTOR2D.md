@@ -31,3 +31,28 @@ fallan si falta una parte. Revisión visual: `python -m video_engine.experiments
 - Los decorados clásicos (`street_night`, `police_station`…) no exponen anclajes de muebles: allí las acciones con objeto
   usan el objeto en mano; en decorados compuestos (`generated`) sí se anclan.
 - La conversación no sincroniza labios (la voz es de narrador), salvo al teléfono.
+
+## Segunda tanda de acciones (ActorMore.tsx) y verificación visual
+| acción | qué hace | parámetros clave |
+|---|---|---|
+| `actor_run` | carrera con fase aérea y brazos a 90°; al llegar a `x2` se para jadeando | `x`, `x2`, `period` (0,62 s) |
+| `actor_look` | mira a otro lado, se gira en `at` (volteo de 0,3 s) y fija la vista en el objeto | `ox`, `oy`, `reveal`, `asset_file` (objeto opcional) |
+| `actor_sit` | sentarse (`kind: sit_down`) o levantarse (`stand_up`) cargando el peso hacia delante; silla incluida | `dur` (1,3 s) |
+| `actor_door` | alcanza el pomo (IK), la hoja gira sobre la bisagra, entra luz y da dos pasos al umbral | `ox` (puerta), `kind: dark` |
+| `actor_window` | se asoma a una ventana nocturna (estrellas, vía láctea o calle); mano al alféizar si llega | `ox`, `oy`, `kind: sky/street`, `reveal` |
+| `actor_examine` | sostiene un documento con las dos manos, lo acerca y reacciona en `reveal` | `kind: printout/papers/lib`, `mark` |
+| `insert_printout` | inserto a pantalla completa: una pluma rodea `mark` y escribe `text` al margen (sin primer término del decorado) | `mark`, `text`, `reveal`, `scale` |
+| `fx_signal` | ondas de radio de un punto del cielo a la antena y registro que se dispara: movimiento desde el fotograma 0 | `ox`, `oy`, `x`, `y`, `y2`, `at`, `dur` |
+
+Regla: **una acción solo entra en producción después de revisar su hoja** (`python -m video_engine.experiments.action_sheet <dir> [acción…]`:
+3 fotogramas por acción sobre decorados reales). Texto legible solo si es un dato real del caso (`mark`); el resto son barras.
+
+El guion puede fijar la acción de un plano con `staging.actor_action` (solo tipos de `ACTOR_ACTIONS`) y su cámara con
+`staging.actor_camera`. Planos sin personas con efecto/inserto: `scene.animation` con `version: 1` (el saneado conserva
+`ox, oy, scale, reveal, period, amp, mark, seed`).
+
+## Reparto por plano (regla editorial)
+- Como mucho **2 personas** por plano (`MAX_PEOPLE`); las demás figuras del storyboard se descartan del plano.
+- **Sin conversaciones cara a cara**: en «interrogó / preguntó», quien habla mira hacia fuera y el otro está detrás, a lo
+  suyo (nervioso). Solo `actor_point` mira al señalado (la acción es identificarle). Gestos desfasados por semilla.
+- Sin multitudes ni movimientos sincronizados; sin primeros planos de manos.
