@@ -144,3 +144,18 @@ def test_footstep_material_matches_visual_location():
                   "scale": 1, "footstep_sound": expected}
         cues = synced_audio.events_for_action(action, 4)
         assert cues and {e["sound"] for e in cues} == {expected}
+
+
+def test_typing_storyboards_opt_in_visual_and_audio_together():
+    from video_engine import animation_director as director
+    sb = {"scenes": [{"scene_id": "d1", "shot_type": "document",
+                       "visual_prompt": "Words type onto the page as an animated typewriter effect",
+                       "board": {"lines": ["THE EVIDENCE"]}}]}
+    out, report = director.direct(sb, {"d1": 4.5}, {"d1": []}, "mystery", av3_on=False)
+    assert out["scenes"][0]["board"]["type_reveal"] is True
+
+    static = {"scenes": [{"scene_id": "d2", "shot_type": "document",
+                          "visual_prompt": "Static archival case file photographed in full",
+                          "board": {"lines": ["THE EVIDENCE"]}}]}
+    out_static, _ = director.direct(static, {"d2": 4.5}, {"d2": []}, "mystery", av3_on=False)
+    assert not out_static["scenes"][0]["board"].get("type_reveal")
