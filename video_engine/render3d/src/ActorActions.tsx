@@ -199,7 +199,11 @@ function actorTake(a: AA, t: number) {
   const r = (rot * Math.PI) / 180;
   const grip = (gx: number, gy: number): [number, number] => [fx + gx * Math.cos(r) - gy * Math.sin(r), fy + gx * Math.sin(r) + gy * Math.cos(r)];
   const gh = a.kind === "painting" ? (a.portrait === "gioconda" ? 50 : 40) : 10;
-  const gNear = grip(-dir * (half - 6), gh), gFar = grip(dir * (half - 6), gh * 0.6);
+  // El brazo lejano se apoya en la mitad cercana del objeto. Agarrar el borde
+  // opuesto de un cuadro ancho excede la longitud real de los huesos (112+104 px).
+  const nearEdge = Math.max(0, half - 6);
+  const farInset = Math.min(half * 0.35, 42);
+  const gNear = grip(-dir * nearEdge, gh), gFar = grip(-dir * farInset, gh * 0.6);
   const toLocal = (p: [number, number]): [number, number] => [dir * (p[0] - ax) / s, (p[1] - ay) / s];
   const reach = io(seg(u, 0.18, 0.32));
   let pose: Pose;
