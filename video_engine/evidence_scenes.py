@@ -9,7 +9,7 @@ from __future__ import annotations
 import hashlib
 import re
 
-FAMILIES = ("case_file", "evidence_board", "timeline")
+FAMILIES = ("case_file", "evidence_board", "timeline", "map_pins", "archive_newspaper", "person_sheet")
 MAX_ITEMS = 7
 
 
@@ -37,6 +37,12 @@ def _family(scene: dict) -> str:
     shot = scene.get("shot_type")
     if shot == "timeline":
         return "timeline"
+    if shot == "map":
+        return "map_pins"
+    if isinstance(board.get("person"), dict) and board["person"].get("name"):
+        return "person_sheet"
+    if shot == "document" and ("newspaper" in str(scene.get("visual_prompt") or "").lower() or board.get("article_style") == "newspaper"):
+        return "archive_newspaper"
     if shot == "document":
         return "case_file"
     if shot == "evidence_board":
@@ -70,14 +76,16 @@ def direct_evidence(sb: dict) -> dict:
     used_layouts: list[tuple[str, int]] = []
     count = 0
     for idx, scene in enumerate(sb.get("scenes") or []):
-        if scene.get("shot_type") not in ("evidence_board", "document", "timeline"):
+        if scene.get("shot_type") not in ("evidence_board", "document", "timeline", "map"):
             continue
         board = scene.get("board")
         if not isinstance(board, dict):
             continue
         family = _family(scene)
         options = [0, 1, 2]
-        seed = _seed(identity, scene.get("scene_id"), idx, family)
+        # Episode ID gives variation to separate videos covering the same case.
+        # No mutable global state or external database is required.
+        seed = _seed(identity, sb.get("episode_id", ""), scene.get("scene_id"), idx, family)
         options.sort(key=lambda x: ((x == (used_layouts[-1][1] if used_layouts and used_layouts[-1][0] == family else -1)),
                                     (x == (used_layouts[-2][1] if len(used_layouts) > 1 and used_layouts[-2][0] == family else -1)),
                                     (x - seed % 3) % 3))
