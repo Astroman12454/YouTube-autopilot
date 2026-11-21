@@ -293,7 +293,7 @@
         "time": "night"
       },
       "board": {
-        "title": "BAVARIA",
+        "title": "DATE",
         "date": {
           "month": "MAR",
           "day": "31",
@@ -308,7 +308,7 @@
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Restrained non-graphic period reconstruction with camera-led suspense and no violence",
-      "visual_prompt": "ORYNAX 2D illustrated historical documentary, ink-outline grain, muted 1920s Bavarian palette; Quiet vintage rural bedroom with simple bed, wood furnishings and a shuttered window. Respectful absent-family reconstruction; no bodies or blood",
+      "visual_prompt": "ORYNAX 2D illustrated historical documentary, ink-outline grain, muted 1920s Bavarian palette; Quiet vintage rural bedroom with simple bed, wood furnishings and a shuttered window. Respectful absent-family reconstruction; no human figures or injuries",
       "evidence_basis": {
         "claim_ids": [
           "c03"
