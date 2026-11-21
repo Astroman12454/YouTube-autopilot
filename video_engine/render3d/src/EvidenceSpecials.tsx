@@ -118,20 +118,30 @@ export const EvidencePerson:React.FC<Board2DProps> = p=>{
   const entries=[...(person.role?[["ROLE",person.role]]:[]),...(person.date?[["DATE",person.date]]:[]),
     ...(person.place?[["LOCATION",person.place]]:[]),...(p.lines??[]).slice(0,3).map((x,i)=>["CASE DETAIL "+(i+1),x])];
   return <AbsoluteFill style={{background:v===0?"#303139":v===1?"#392c26":"#2b3a33",overflow:"hidden"}}>
-    <div style={{position:"absolute",left:86,top:255,width:908,minHeight:1320,background:paper,color:INK,
-      padding:"85px 62px",boxSizing:"border-box",border:"5px solid #2d2522",
+    <div style={{position:"absolute",left:86,top:220,width:908,minHeight:1430,background:paper,color:INK,
+      padding:"75px 62px",boxSizing:"border-box",border:"5px solid #2d2522",
       transform:`translateY(${(1-enter)*120}px) rotate(${v===1?-2:v===2?2:0}deg)`,
       boxShadow:"0 36px 70px #0009"}}>
       <div style={{fontFamily:mono,fontWeight:800,letterSpacing:5,fontSize:25}}>CASE PERSON  /  DOCUMENTED IDENTITY</div>
       <div style={{width:`${Math.round(sweep*100)}%`,height:7,background:"#a83d2e",margin:"30px 0 60px"}}/>
-      <div style={{fontFamily:sans,fontSize:clamp(790/Math.max(person.name.length*.5,8),48,85),
-        lineHeight:1.08,fontWeight:900,overflowWrap:"anywhere",marginBottom:55}}>{person.name}</div>
+      <div style={{fontFamily:sans,fontSize:clamp(1040/Math.max(person.name.length*.5,8),58,110),
+        lineHeight:1.06,fontWeight:900,overflowWrap:"anywhere",marginBottom:64}}>{person.name}</div>
       {entries.map(([label,value],i)=>{
         const a=clamp(spring({frame:f-10-i*6,fps,config:{damping:15}}),0,1);
-        return <div key={i} style={{opacity:a,borderTop:"2px solid #8b8270",paddingTop:17,marginBottom:32}}>
-          <div style={{fontSize:22,fontFamily:mono,letterSpacing:4,color:"#9d3e31",marginBottom:10}}>{label}</div>
-          <div style={{fontFamily:mono,fontSize:clamp(860/Math.max(value.length*.64,10),24,41),
-            lineHeight:1.22,overflowWrap:"anywhere"}}>{value}</div>
+        const primary = i === 0;
+        const dense = entries.length > 4;
+        return <div key={i} style={{opacity:a,
+          background:primary?"#d4c2a2":"transparent",
+          borderLeft:primary?"10px solid #a33a2b":"10px solid transparent",
+          borderTop:primary?"none":"2px solid #8b8270",
+          padding:primary?"28px 22px": "18px 12px",
+          marginBottom:primary?34:dense?13:24}}>
+          <div style={{fontSize:primary?26:22,fontFamily:mono,letterSpacing:3,
+            fontWeight:800,color:"#9d3e31",marginBottom:primary?14:10}}>{label}</div>
+          <div style={{fontFamily:primary?sans:mono,fontWeight:primary?900:600,
+            fontSize:clamp((primary?1150:1000)/Math.max(value.length*.58,10),
+              primary?48:30,primary?70:dense?42:49),
+            lineHeight:1.17,overflowWrap:"anywhere"}}>{value}</div>
         </div>;
       })}
       <div style={{fontFamily:mono,fontSize:18,position:"absolute",bottom:63,left:65,right:65}}>
