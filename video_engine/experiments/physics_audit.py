@@ -100,7 +100,9 @@ def main(out: Path, names: list[str]) -> int:
         frames = []
         # For the transition test, sample the two sides of the old pose
         # boundary (u=.20) rather than only widely-spaced editorial frames.
-        sample_times = (.5, .9, 1.09, 1.14, 1.8, 3.8) if name == "take_transition" else TIMES
+        sample_times = (.5, .9, 1.09, 1.14, 1.8, 3.8) if name == "take_transition" else (
+            (.3, .75, 1.05, 1.45, 2.15, 3.3) if name == "door" else TIMES
+        )
         for t in sample_times:
             png = out / f"{name}_{t}.png"
             cmd = ["npx", "remotion", "still", "src/index.ts", comp, str(png), f"--props={pp}", f"--frame={int(t * 30)}", "--log=error", "--scale=0.25"]
