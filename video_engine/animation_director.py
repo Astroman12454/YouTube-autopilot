@@ -303,11 +303,11 @@ def sanitize(anim: dict, dur: float) -> dict | None:
 
 
 def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list], mood: str, lead: float = 0.12,
-           av3_on: bool | None = None) -> tuple[dict, dict]:
+           av3_on: bool | None = None, evidence_history_path: str | Path | None = None) -> tuple[dict, dict]:
     """Añade `animation` a cada escena. Devuelve (storyboard, informe). `av3_on`: capa AV3 (None = según ORYNAX_AV3)."""
     from . import av3 as av3mod
     from . import evidence_scenes
-    evidence_scenes.direct_evidence(sb)
+    evidence_scenes.direct_evidence(sb, history_path=evidence_history_path)
     if av3_on is None:
         av3_on = av3mod.enabled({})
     used: dict[str, int] = {}
