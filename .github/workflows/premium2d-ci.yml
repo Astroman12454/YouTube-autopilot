@@ -83,7 +83,7 @@ jobs:
       - name: Render physical-action filmstrips (no voice, no publishing)
         timeout-minutes: 18
         run: |
-          python -m video_engine.experiments.physics_audit /tmp/orynax-physics-frames take_wall stash_trunk painting_lift_rig painting_hide_rig walk_carry
+          python -m video_engine.experiments.physics_audit /tmp/orynax-physics-frames take_wall stash_trunk painting_lift_rig painting_hide_rig walk_carry take_transition walk_finish
       - name: Render 3 evidence scene families for inspection
         timeout-minutes: 12
         run: |
