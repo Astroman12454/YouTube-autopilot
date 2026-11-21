@@ -395,8 +395,15 @@ def _spatial_event(out: np.ndarray, pan: np.ndarray | None, gain: float,
                 continue
             m = min(len(direct), max_len - shift)
             # Una reflexión del lado opuesto; valores bajos para preservar la localización.
-            l[shift:shift + m] += direct[:m] * level * (0.45 if k % 2 else 0.70)
-            r[shift:shift + m] += direct[:m] * level * (0.70 if k % 2 else 0.45)
+            if pan is None:
+                l[shift:shift + m] += direct[:m] * level * (0.45 if k % 2 else 0.70)
+                r[shift:shift + m] += direct[:m] * level * (0.70 if k % 2 else 0.45)
+            else:
+                # Con panorámica 100 % izquierda/derecha, ninguna reflexión
+                # debe colarse artificialmente al canal silenciado.
+                p = np.clip(np.asarray(pan[:m]), 0, 1)
+                l[shift:shift + m] += direct[:m] * level * (1 - p) * 1.4 * (0.45 if k % 2 else 0.70)
+                r[shift:shift + m] += direct[:m] * level * p * 1.4 * (0.70 if k % 2 else 0.45)
     return l, r
 
 
