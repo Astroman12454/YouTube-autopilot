@@ -39,9 +39,12 @@ def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
             if not isinstance(item, dict):
                 continue
             # Board2D: appearAt(i) begins when frame + 4 - 4*i reaches zero.
-            add(max(0, 4 * i - 4), "paper", .075)
-            if item.get("type") in ("note", "photo_placeholder", "document"):
-                add(i * 4 + 2, "pin", .09)
+            if item.get("type") == "stamp":
+                add(max(0, 4 * i - 4), "stamp", .17)
+            else:
+                add(max(0, 4 * i - 4), "paper", .075)
+                if item.get("type") in ("note", "photo_placeholder", "document"):
+                    add(i * 4 + 2, "pin", .09)
     elif family == "timeline":
         entries = (board.get("events") or [])[:7]
         for i in range(len(entries)):
@@ -52,7 +55,7 @@ def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
         for i in range(len(points)):
             # EvidenceSpecials: spring({frame: f-(i+1)*5})
             add((i + 1) * 5, "pin", .10)
-        valid_route = [i for i in (board.get("route") or []) if isinstance(i, int) and 0 <= i < len(points)]
+        valid_route = [i for i in (board.get("route") or list(range(len(points)))) if isinstance(i, int) and 0 <= i < len(points)]
         if len(valid_route) >= 2:
             add(round(fps * .2), "paper", .07)
     elif family == "archive_newspaper":
