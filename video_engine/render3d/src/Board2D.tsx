@@ -278,6 +278,18 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
       <AbsoluteFill style={{ background: timelineVariant === 1 ? "radial-gradient(circle at 55% 40%, #384956, #18242f)" : timelineVariant === 2 ? "radial-gradient(circle at 50% 35%, #746953, #28231e)" : "radial-gradient(circle at 50% 35%, #6e5a46, #33281f)" }}>
         <div style={{ position: "absolute", left: spineX, top: startY, width: 8, height: 1120 * interpolate(frame, [0, durationInFrames * 0.6], [0.15, 1], { extrapolateRight: "clamp" }), background: "#c8372d" }} />
         {props.title ? <div style={{ position: "absolute", top: 230, left: 0, right: 0, textAlign: "center", fontFamily: HAND, fontSize: fitFont(props.title, 900, 58, 36), color: "#f2e6c9", letterSpacing: 4, textTransform: "uppercase" }}>{props.title}</div> : null}
+        {evs.length > 0 && active >= 0 && <div style={{
+          position:"absolute",left:105,right:105,top:1540,minHeight:220,
+          boxSizing:"border-box",background:"rgba(20,21,23,.94)",
+          borderLeft:"10px solid #c8372d",padding:"24px 30px",
+          boxShadow:"0 18px 45px rgba(0,0,0,.5)"
+        }}>
+          <div style={{fontFamily:"'DejaVu Sans Mono', monospace",color:"#ffb4a8",
+            fontSize:27,fontWeight:800,overflowWrap:"anywhere"}}>{evs[active].date}</div>
+          <div style={{fontFamily:HAND,color:"#f2e6c9",fontWeight:700,marginTop:10,
+            fontSize:fitFont(evs[active].text,750,43,29),lineHeight:1.17,
+            overflowWrap:"anywhere"}}>{evs[active].text}</div>
+        </div>}
         {evs.map((e, i) => {
           const a = Math.max(0, Math.min(1, spring({ frame: frame - 4 - (i * durationInFrames * 0.5) / Math.max(evs.length, 1), fps, config: { damping: 14 } })));
           const on = i === active;
