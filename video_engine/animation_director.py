@@ -241,9 +241,9 @@ def _follow_actor_camera(anim: dict, dur: float, hook: bool = False) -> dict:
         return anim
     zoom = 1.16
     # Camera coordinate matches the existing reveal focus convention;
-    # follow only 35% of the actor's lateral travel to retain context.
-    x0 = (start - 0.5) * 1080 * 0.35
-    x1 = (end - 0.5) * 1080 * 0.35
+    # follow only 18% of the actor's lateral travel to retain context.
+    x0 = (start - 0.5) * 1080 * 0.18
+    x1 = (end - 0.5) * 1080 * 0.18
     if actor["type"] == "figure_walk":
         # Rig.tsx uses Easing.inOut(Easing.sin); sample its trajectory,
         # rather than linearly following a non-linear actor.
