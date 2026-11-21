@@ -247,14 +247,17 @@ function actorStash(a: AA, t: number) {
   const ax = tx - tw / 2 - 150 * s, ay = ty + 8;
   const L = (p: [number, number]): [number, number] => [(p[0] - ax) / s, (p[1] - ay) / s];
   const isSafe = kind === "safe";
-  const hinge: [number, number] = isSafe ? [tx + tw / 2, ty - th] : [tx + tw / 2 - 10, ty - th];
+  // En baúles y maletas la bisagra está en el borde cercano al actor (a la izquierda).
+  // La antigua bisagra derecha dejaba la tapa abierta fuera de su alcance.
+  const hinge: [number, number] = isSafe ? [tx + tw / 2, ty - th] : [tx - tw / 2 + 10, ty - th];
   const rotP = (p: [number, number], deg: number): [number, number] => {
     const r = (deg * Math.PI) / 180, dx = p[0] - hinge[0], dy = p[1] - hinge[1];
     return [hinge[0] + dx * Math.cos(r) - dy * Math.sin(r), hinge[1] + dx * Math.sin(r) + dy * Math.cos(r)];
   };
   // baúl/caja: la tapa gira hacia arriba; caja fuerte: la puerta se abre hacia el espectador (se estrecha)
   const doorOpen = isSafe ? 1 - Math.abs(Math.cos((lid * Math.PI) / 180)) : 0;
-  const lidEdge: [number, number] = isSafe ? [tx - tw / 2 + tw * (1 - doorOpen) * 0.9, ty - th / 2] : rotP([tx - tw / 2 + 20, ty - th - 12], lid);
+  const lidEdge: [number, number] = isSafe ? [tx - tw / 2 + tw * (1 - doorOpen) * 0.9, ty - th / 2]
+    : rotP([tx - tw / 2 + 80, ty - th - 12], -lid);
   const mouth: [number, number] = isSafe ? [tx, ty - th / 2] : [tx - 20, ty - th];
   const [ow, ob] = objDim(a);
   // el objeto espera APOYADO en el suelo junto a la persona mientras abre (antes flotaba ante el pecho sin sujeción)
@@ -285,7 +288,7 @@ function actorStash(a: AA, t: number) {
         <rect x={tx - tw / 2} y={ty - th} width={tw} height={th} rx={6} fill={C.body} stroke={INK} strokeWidth={6} />
         {[0.15, 0.85].map((k) => <rect key={k} x={tx - tw / 2 + tw * k - 12} y={ty - th} width={24} height={th} fill={C.band} stroke={INK} strokeWidth={3} />)}
         <rect x={tx - 22} y={ty - th + 10} width={44} height={40} rx={6} fill="#c9a24f" stroke={INK} strokeWidth={3} />
-        <g transform={`rotate(${lid} ${hinge[0]} ${hinge[1]})`}><rect x={tx - tw / 2} y={ty - th - 26} width={tw} height={30} rx={8} fill={C.body} stroke={INK} strokeWidth={6} /></g>
+        <g transform={`rotate(${-lid} ${hinge[0]} ${hinge[1]})`}><rect x={tx - tw / 2} y={ty - th - 26} width={tw} height={30} rx={8} fill={C.body} stroke={INK} strokeWidth={6} /></g>
       </g>}
       {isSafe ? <g>
         <rect x={tx - tw / 2} y={ty - th} width={tw} height={th} fill="none" stroke={INK} strokeWidth={8} />
