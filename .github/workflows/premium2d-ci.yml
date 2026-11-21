@@ -6,6 +6,9 @@ on:
       - 'video_engine/render3d/**'
       - 'video_engine/animation_director.py'
       - 'video_engine/evidence_scenes.py'
+      - 'video_engine/evidence_motion.py'
+      - 'video_engine/tests/test_evidence_motion.py'
+      - 'video_engine/generator.py'
       - 'video_engine/tests/test_evidence_scenes.py'
       - 'video_engine/actor_director.py'
       - 'video_engine/synced_audio.py'
@@ -24,6 +27,9 @@ on:
       - 'video_engine/render3d/**'
       - 'video_engine/animation_director.py'
       - 'video_engine/evidence_scenes.py'
+      - 'video_engine/evidence_motion.py'
+      - 'video_engine/tests/test_evidence_motion.py'
+      - 'video_engine/generator.py'
       - 'video_engine/tests/test_evidence_scenes.py'
       - 'video_engine/actor_director.py'
       - 'video_engine/synced_audio.py'
@@ -68,7 +74,7 @@ jobs:
       - name: Test 2D director and existing AV3
         run: |
           python -m pip install -r video_engine/requirements.txt
-          python -m pytest -q video_engine/tests/test_premium2d_integration.py video_engine/tests/test_av3.py video_engine/tests/test_physics.py video_engine/tests/test_actor2d.py video_engine/tests/test_synced_audio.py video_engine/tests/test_cinematic_acoustics.py video_engine/tests/test_evidence_scenes.py
+          python -m pytest -q video_engine/tests/test_premium2d_integration.py video_engine/tests/test_av3.py video_engine/tests/test_physics.py video_engine/tests/test_actor2d.py video_engine/tests/test_synced_audio.py video_engine/tests/test_cinematic_acoustics.py video_engine/tests/test_evidence_scenes.py video_engine/tests/test_evidence_motion.py
       - name: Install Chromium for real Remotion frames
         working-directory: video_engine/render3d
         run: npx remotion browser ensure
@@ -80,6 +86,8 @@ jobs:
         timeout-minutes: 12
         run: |
           python -m video_engine.experiments.evidence_audit /tmp/orynax-evidence-frames
+      - name: Export isolated evidence sound samples for auditory QA
+        run: python -m video_engine.experiments.evidence_audio_audit /tmp/orynax-evidence-audio
       - name: Save visual evidence for inspection
         if: always()
         uses: actions/upload-artifact@v4
@@ -90,5 +98,7 @@ jobs:
             /tmp/orynax-physics-frames/plans.json
             /tmp/orynax-evidence-frames/*.png
             /tmp/orynax-evidence-frames/*.json
+            /tmp/orynax-evidence-audio/*.wav
+            /tmp/orynax-evidence-audio/cue_report.json
           retention-days: 14
           if-no-files-found: warn

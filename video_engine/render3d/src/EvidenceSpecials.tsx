@@ -22,6 +22,20 @@ export const EvidenceMap:React.FC<Board2DProps> = p=>{
   const lengths=coordinates.slice(1).map((pt,i)=>Math.hypot(pt[0]-coordinates[i][0],pt[1]-coordinates[i][1]));
   const total=lengths.reduce((a,b)=>a+b,0)||1;
   let remaining=total*drawn;
+  const lengthToDraw=total*drawn;
+  let cursorDistance=lengthToDraw;
+  let cursor:readonly [number,number]=coordinates[0]??[540,960];
+  for(let i=0;i<lengths.length;i++){
+    const segment=lengths[i];
+    if(cursorDistance<=segment){
+      const q=clamp(cursorDistance/Math.max(segment,1),0,1);
+      cursor=[coordinates[i][0]+(coordinates[i+1][0]-coordinates[i][0])*q,
+              coordinates[i][1]+(coordinates[i+1][1]-coordinates[i][1])*q];
+      break;
+    }
+    cursorDistance-=segment;
+    cursor=coordinates[i+1];
+  }
   return <AbsoluteFill style={{background:bg,color:paper,overflow:"hidden"}}>
     <div style={{position:"absolute",top:175,left:92,fontFamily:mono,fontWeight:800,fontSize:font(p.title??"ROUTE OF EVENTS",54),
       maxWidth:900}}>{p.title??"ROUTE OF EVENTS"}</div>
@@ -35,6 +49,10 @@ export const EvidenceMap:React.FC<Board2DProps> = p=>{
         return <line key={i} x1={a[0]} y1={a[1]} x2={a[0]+(b[0]-a[0])*q} y2={a[1]+(b[1]-a[1])*q}
           stroke="#c94b35" strokeWidth={9} strokeDasharray="22 13" strokeLinecap="round"/>;
       })}
+      {coordinates.length>1 && <g opacity={drawn>0&&drawn<1?1:0}>
+        <circle cx={cursor[0]} cy={cursor[1]} r={34} fill="#d8af70" opacity=".22"/>
+        <circle cx={cursor[0]} cy={cursor[1]} r={12} fill={paper} stroke="#ae3e2d" strokeWidth={5}/>
+      </g>}
       {pts.map((pt,i)=>{
         const enter=clamp(spring({frame:f-(i+1)*5,fps,config:{damping:15}}),0,1);
         const x=cx(pt.x),y=cy(pt.y),right=pt.x<.5;
@@ -56,16 +74,18 @@ export const EvidenceNewspaper:React.FC<Board2DProps> = p=>{
   const lines=(p.lines??(p.items??[]).map(x=>x.text)).filter(Boolean).slice(0,6);
   const enter=clamp(spring({frame:f,fps,config:{damping:16}}),0,1);
   const title=(p.title??lines[0]??"CASE ARCHIVE").slice(0,85);
-  const main=lines[0]??"";
+  const headlineProgress=interpolate(f,[3,Math.max(4,fps*.6)],[0,1],
+    {extrapolateLeft:"clamp",extrapolateRight:"clamp"});
+  const cameraDrift=Math.sin(f/Math.max(1,fps)*.7)*6;
   return <AbsoluteFill style={{background:v===1?"#292b2b":"#302820",overflow:"hidden"}}>
     <div style={{position:"absolute",left:v===1?105:80,top:235,width:900,minHeight:1350,background:paper,color:INK,
       padding:"70px 68px",boxSizing:"border-box",border:"4px solid #1e1b18",boxShadow:"0 35px 80px #0009",
-      transform:`translateY(${(1-enter)*150}px) rotate(${v===0?-2:v===1?2:0}deg)`}}>
+      transform:`translateY(${(1-enter)*150+cameraDrift}px) rotate(${v===0?-2:v===1?2:0}deg)`}}>
       <div style={{fontFamily:mono,fontSize:23,letterSpacing:5,borderBottom:"4px solid #2a2520",paddingBottom:25}}>
         ORYNAX  ·  HISTORICAL CASE SUMMARY</div>
       <div style={{fontFamily:"Georgia,serif",fontWeight:900,fontSize:clamp(870/Math.max(title.length*.47,12),44,84),
         lineHeight:1.05,marginTop:35,marginBottom:35,overflowWrap:"anywhere"}}>{title}</div>
-      <div style={{height:9,background:"#953a2b",width:230,marginBottom:45}}/>
+      <div style={{height:9,background:"#953a2b",width:230*headlineProgress,marginBottom:45}}/>
       <div style={{marginTop:25}}>
         {lines.map((line,i)=>{
           const a=clamp(spring({frame:f-6-i*9,fps,config:{damping:16}}),0,1);
@@ -93,6 +113,8 @@ export const EvidencePerson:React.FC<Board2DProps> = p=>{
   const person=p.person;
   if (!person?.name) return <AbsoluteFill style={{background:"#292523"}}/>;
   const enter=clamp(spring({frame:f,fps,config:{damping:15}}),0,1);
+  const sweep=interpolate(f,[fps*.35,fps*.9],[0,1],
+    {extrapolateLeft:"clamp",extrapolateRight:"clamp"});
   const entries=[...(person.role?[["ROLE",person.role]]:[]),...(person.date?[["DATE",person.date]]:[]),
     ...(person.place?[["LOCATION",person.place]]:[]),...(p.lines??[]).slice(0,3).map((x,i)=>["CASE DETAIL "+(i+1),x])];
   return <AbsoluteFill style={{background:v===0?"#303139":v===1?"#392c26":"#2b3a33",overflow:"hidden"}}>
@@ -101,7 +123,7 @@ export const EvidencePerson:React.FC<Board2DProps> = p=>{
       transform:`translateY(${(1-enter)*120}px) rotate(${v===1?-2:v===2?2:0}deg)`,
       boxShadow:"0 36px 70px #0009"}}>
       <div style={{fontFamily:mono,fontWeight:800,letterSpacing:5,fontSize:25}}>CASE PERSON  /  DOCUMENTED IDENTITY</div>
-      <div style={{width:"100%",height:7,background:"#a83d2e",margin:"30px 0 60px"}}/>
+      <div style={{width:`${Math.round(sweep*100)}%`,height:7,background:"#a83d2e",margin:"30px 0 60px"}}/>
       <div style={{fontFamily:sans,fontSize:clamp(790/Math.max(person.name.length*.5,8),48,85),
         lineHeight:1.08,fontWeight:900,overflowWrap:"anywhere",marginBottom:55}}>{person.name}</div>
       {entries.map(([label,value],i)=>{

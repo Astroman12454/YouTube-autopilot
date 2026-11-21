@@ -156,6 +156,18 @@ def whoosh(d: float = 0.45) -> np.ndarray:
 def effects_for_scene(scene: dict, duration: float) -> list[tuple[float, np.ndarray]]:
     """Lista de (desfase_s, señal) para una escena."""
     shot = scene.get("shot_type", "reconstruction_3d")
+    # Documentary SFX are scheduled from the same visible frame boundaries
+    # used by Remotion, not from arbitrary .2/.45-second sound presets.
+    board = scene.get("board") or {}
+    if board.get("evidence_family"):
+        from .evidence_motion import cues
+        sounds = {"paper": paper, "pin": pin, "stamp": stamp}
+        events = [(ev["at"], sounds[ev["sound"]]() * ev["gain"])
+                  for ev in cues(scene, duration) if ev["sound"] in sounds]
+        if shot == "document" and board.get("type_reveal") and board.get("evidence_family") == "case_file":
+            for i, (at, ch) in enumerate(typing_key_cues(board.get("lines") or [], duration)):
+                events.append((at, type_key(ord(ch) + i)))
+        return sorted(events, key=lambda item: item[0])
     st = scene.get("staging") or {}
     names = scene.get("sfx")
     out: list[tuple[float, np.ndarray]] = []
@@ -235,7 +247,10 @@ def build_sfx_track(scenes_timeline: list[tuple[dict, float, float]], total_s: f
             if i < len(track):
                 track[i:j] += l_[: j - i]
                 right[i:j] += r_[: j - i]
-            continue
+            # Some illustration shots also have director-level atmospheric events.
+            # Keep them, but layer editorial contact sounds on top exactly once.
+            if not (scene.get("board") or {}).get("evidence_family"):
+                continue
         for off, sig in effects_for_scene(scene, dur):
             i = int((start + off) * SR)
             j = min(len(track), i + len(sig))
