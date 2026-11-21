@@ -151,7 +151,16 @@ def _stop_before_solids(a: dict, solids, notes: list[str], sid: str) -> None:
     blockers = []
     for lo, hi, typ in solids:
         if lo - h <= start <= hi + h:
-            continue  # empieza junto a/dentro del objeto: no bloqueamos la salida
+            # Distinguish escaping an obstacle from moving INTO it.
+            # The old blanket skip let actors standing just beside furniture
+            # clip straight through the first piece before hitting the next.
+            if lo <= start <= hi:
+                continue  # spawned inside the solid: allow an escape route
+            if start < lo and target > start:
+                blockers.append((start, typ))  # already at collision boundary
+            elif start > hi and target < start:
+                blockers.append((start, typ))
+            continue
         if target > start and start < lo - h and target + h > lo:
             blockers.append((lo - h - 0.005, typ))
         elif target < start and start > hi + h and target - h < hi:
