@@ -51,13 +51,13 @@ export const EvidenceCaseFile: React.FC<Board2DProps> = (props) => {
         lineHeight:1.15,overflowWrap:"anywhere",letterSpacing:1,textTransform:"uppercase",marginBottom:52}}>{title}</div>
       {visibleLines.map((text,i)=>{
         const fly=spring({frame:frame-10-i*8,fps,config:{damping:15}});
-        const isHero = i === focus && !compact;
-        const lineMax = isHero ? 75 : compact ? 40 : 48;
-        const lineMin = isHero ? 49 : compact ? 30 : 36;
+        const isHero = i === focus;
+        const lineMax = isHero ? (compact ? 54 : 75) : compact ? 40 : 48;
+        const lineMin = isHero ? (compact ? 36 : 49) : compact ? 30 : 36;
         const size = Math.max(lineMin,Math.min(lineMax,
           (isHero?1380:compact?1020:1150)/Math.max(lines[i].length*.62,12)));
         return <div key={i} style={{position:"relative",display:"flex",gap:isHero?20:17,alignItems:"start",
-          marginBottom:isHero?43:compact?18:26,padding:isHero?"30px 26px": "13px 10px",
+          marginBottom:isHero?(compact?20:43):compact?18:26,padding:isHero?(compact?"18px 16px":"30px 26px"): "13px 10px",
           opacity:canType?1:Math.max(0,fly),
           background:isHero?`rgba(185,60,45,${0.1+0.10*focusIn})`:"transparent",
           borderLeft:isHero?`12px solid ${palette.accent}`:"6px solid transparent",
