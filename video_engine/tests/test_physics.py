@@ -278,3 +278,21 @@ def test_small_carry_preserves_one_free_arm_for_walk_cycle():
     assert ': [{ ang: [8, 18] }, { ik: grip, bend: 1 }]' in src
     # Loose papers and cash keep the free arm; large frames use two grips.
     assert all(w < 65 and b < 65 for w, b in ((32, 8), (38, 49)))
+
+
+def test_carried_painting_collision_hull_includes_object_not_just_body():
+    ordinary = {"type": "actor_walk", "x": .2, "x2": .85, "scale": 1}
+    loaded = {**ordinary, "carry": True, "kind": "painting"}
+    assert g._half(loaded) > g._half(ordinary) + .06
+    obstacle = [(0.55, 0.65, "desk")]
+    g._stop_before_solids(ordinary, obstacle, [], "ordinary")
+    g._stop_before_solids(loaded, obstacle, [], "loaded")
+    assert loaded["x2"] < ordinary["x2"]
+    assert loaded["x2"] + g._half(loaded) < .55
+
+
+def test_library_prop_width_contributes_to_collision_hull():
+    a = {"type": "actor_walk", "scale": 1, "carry": True,
+         "kind": "lib", "asset_w": 360}
+    assert g._half(a) >= (78 + 0.8 * 180) / 1080
+    assert g._half({**a, "carry": False}) == g.HALF_W
