@@ -71,8 +71,12 @@ def test_cut_without_requested_whoosh_remains_quiet(tmp_path):
         ({"shot_type": "title_card", "sfx": []}, 1, 1),
     ]
     output = _wav(sfx.build_sfx_track(scenes, 2, tmp_path / "dry.wav"))
-    # Initial hook hit has decayed; the cut at 1s must not insert a sweep.
-    assert not np.any(output[int(.75 * SR):])
+    # Comparar con el mismo gancho inicial, sin cortes. El golpe introductorio
+    # dura 1,6 s, por lo que exigir silencio a los 0,75 s era incorrecto.
+    baseline = _wav(sfx.build_sfx_track(
+        [({"shot_type": "title_card", "sfx": []}, 0, 2)],
+        2, tmp_path / "baseline.wav"))
+    assert np.array_equal(output, baseline)
 
 
 def test_explicit_transition_adds_the_effect(tmp_path):
