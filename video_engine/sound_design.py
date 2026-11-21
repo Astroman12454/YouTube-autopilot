@@ -232,16 +232,6 @@ def foghorn(seed=36):
     return _norm(_lp(tone + echo, 6))
 
 
-EVENTS = {"metal_scrape": metal_scrape, "door_creak": door_creak, "water_lap": water_lap, "car_pass": car_pass,
-          "tension_swell": tension_swell, "switch_click": switch_click, "low_hum": low_hum, "reveal_hit": reveal_hit,
-          "clock_tick": clock_tick, "metal_clatter": metal_clatter, "paper_slide": paper_slide, "paper_unfold": paper_unfold,
-          "photo_flick": photo_flick, "paper_whoosh": paper_whoosh, "pin": pin, "string_pull": string_pull, "stamp": stamp,
-          "footstep_gravel": footstep_gravel, "paddle_splash": paddle_splash, "water_push": water_push,
-          "grate_rattle": grate_rattle, "searchlight_on": searchlight_on, "foghorn": foghorn,
-          "pen_scratch": pen_scratch, "tool_tap": tool_tap, "cloth_rustle": cloth_rustle,
-          "soft_thud": soft_thud, "lid_creak": lid_creak, "lid_latch": lid_latch}
-
-
 # --------------------------------------------------------- sincronía de gestos
 def pen_scratch(seed=41):
     """Un único trazo audible de pluma, no una ráfaga de escritura a destiempo."""
@@ -281,6 +271,16 @@ def lid_latch(seed=46):
     t = _t(.18)
     x = np.sin(2 * np.pi * 310 * t) + .25 * _rng(seed).uniform(-1, 1, len(t))
     return _norm(x * _env(len(t), .001, .025))
+
+
+EVENTS = {"metal_scrape": metal_scrape, "door_creak": door_creak, "water_lap": water_lap, "car_pass": car_pass,
+          "tension_swell": tension_swell, "switch_click": switch_click, "low_hum": low_hum, "reveal_hit": reveal_hit,
+          "clock_tick": clock_tick, "metal_clatter": metal_clatter, "paper_slide": paper_slide, "paper_unfold": paper_unfold,
+          "photo_flick": photo_flick, "paper_whoosh": paper_whoosh, "pin": pin, "string_pull": string_pull, "stamp": stamp,
+          "footstep_gravel": footstep_gravel, "paddle_splash": paddle_splash, "water_push": water_push,
+          "grate_rattle": grate_rattle, "searchlight_on": searchlight_on, "foghorn": foghorn,
+          "pen_scratch": pen_scratch, "tool_tap": tool_tap, "cloth_rustle": cloth_rustle,
+          "soft_thud": soft_thud, "lid_creak": lid_creak, "lid_latch": lid_latch}
 
 
 # ------------------------------------------------------------- fondos ambientales
