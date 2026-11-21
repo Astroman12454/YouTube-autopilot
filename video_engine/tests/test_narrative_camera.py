@@ -1,5 +1,5 @@
 """Narrative camera selection: deterministic, scene-aware, non-repeating."""
-from video_engine.animation_director import select_camera_pattern, plan_scene, sanitize, _safe_camera_keys
+from video_engine.animation_director import select_camera_pattern, plan_scene, sanitize, _safe_camera_keys, _follow_actor_camera
 
 
 def _scene(prompt=""):
@@ -71,3 +71,34 @@ def test_explicit_animation_cannot_escape_safe_frame():
         z = k["zoom"]
         assert abs(k["x"]) <= ((z - 1) * 1080 / (2 * z)) * .7 + .11
         assert abs(k["y"]) <= ((z - 1) * 1920 / (2 * z)) * .7 + .11
+
+
+def test_follow_scroll_walk_tracks_progress_without_losing_context():
+    initial = {"pattern": "push", "camera": [{"t": 0, "zoom": 1.1, "x": 0}],
+               "actions": [{"type": "actor_walk", "scroll": True, "at": .2,
+                            "dur": 3.0, "x": .25, "x2": .78}]}
+    followed = _follow_actor_camera(initial, 4.0)
+    assert followed["pattern"] == "follow_actor"
+    assert followed["camera"][0]["x"] < followed["camera"][-1]["x"]
+    assert all(followed["camera"][i]["t"] < followed["camera"][i + 1]["t"]
+               for i in range(len(followed["camera"]) - 1))
+    assert initial["pattern"] == "push"
+    for k in followed["camera"]:
+        z = k["zoom"]
+        assert abs(k["x"]) <= ((z - 1) * 1080 / (2 * z)) * .7 + .11
+
+
+def test_follow_ignores_free_running_or_exiting_actor():
+    for actor in ({"type": "actor_walk", "x": .2, "x2": .8, "at": .1},
+                  {"type": "actor_run", "x": .2, "x2": .8, "at": .1},
+                  {"type": "actor_walk", "scroll": True, "exit": True,
+                   "x": -.1, "x2": 1.1, "at": .1}):
+        anim = {"camera": [{"t": 0, "zoom": 1.1, "x": 0}], "actions": [actor]}
+        assert _follow_actor_camera(anim, 4.0) is anim
+
+
+def test_follow_respects_opening_hook_and_short_shots():
+    anim = {"actions": [{"type": "figure_walk", "x": .2, "x2": .8,
+                         "at": .1, "dur": 3.0}], "camera": []}
+    assert _follow_actor_camera(anim, 4.0, hook=True) is anim
+    assert _follow_actor_camera(anim, 1.0) is anim
