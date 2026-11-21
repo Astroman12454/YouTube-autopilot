@@ -337,6 +337,76 @@ def bed(kind: str, d: float, seed: int = 21) -> np.ndarray:
     return x * fade
 
 
+# Los reflejos tempranos son deliberadamente discretos; no sustituyen una
+# reverberación de convolución ni se aplican a la voz del narrador.
+ACOUSTIC_SPACES = {
+    "dry": (),  # exteriores abiertos y detalles sin sala
+    "room": ((0.033, 0.095), (0.067, 0.050)),
+    "wood": ((0.042, 0.11), (0.086, 0.060)),
+    "stone": ((0.058, 0.14), (0.117, 0.095), (0.204, 0.035)),
+    "hall": ((0.079, 0.15), (0.162, 0.085), (0.27, 0.038)),
+    "corridor": ((0.066, 0.12), (0.143, 0.080)),
+}
+
+
+def acoustic_space(anim: dict) -> str:
+    """Material del decorado; solo se añade acústica de una sala que existe."""
+    explicit = anim.get("acoustic_space")
+    if explicit in ACOUSTIC_SPACES:
+        return explicit
+    setting = str(anim.get("setting") or "").lower()
+    place = str(anim.get("place") or "").lower()
+    src = setting + " " + place
+    if any(v in src for v in ("street", "outdoor", "exterior", "water", "forest", "bay", "open_air")):
+        return "dry"
+    if any(v in src for v in ("gallery", "museum", "cathedral", "church")):
+        return "hall"
+    if any(v in src for v in ("corridor", "hallway", "tunnel", "passage")):
+        return "corridor"
+    if any(v in src for v in ("prison", "cell", "vault", "stone", "bank")):
+        return "stone"
+    if any(v in src for v in ("room", "bedroom", "attic", "wood", "period_room")):
+        return "wood"
+    return "room"
+
+
+def _spatial_event(out: np.ndarray, pan: np.ndarray | None, gain: float,
+                   space: str, max_len: int) -> tuple[np.ndarray, np.ndarray]:
+    """Contacto seco a tiempo exacto + reflejos breves con retardo positivo.
+
+    Reflejos hacia lados opuestos al sonido directo. No introduce pre-eco.
+    """
+    if max_len <= 0:
+        return np.zeros(0), np.zeros(0)
+    direct = np.asarray(out[:max_len], dtype=np.float64) * gain
+    l, r = np.zeros(max_len), np.zeros(max_len)
+    if pan is None:
+        l[:len(direct)] = direct
+        r[:len(direct)] = direct
+    else:
+        p = np.clip(np.asarray(pan[:len(direct)]), 0, 1)
+        l[:len(direct)] = direct * (1 - p) * 1.4
+        r[:len(direct)] = direct * p * 1.4
+    taps = ACOUSTIC_SPACES.get(space, ())
+    if taps and len(direct):
+        for k, (delay, level) in enumerate(taps):
+            shift = round(delay * SR)
+            if shift >= max_len:
+                continue
+            m = min(len(direct), max_len - shift)
+            # Una reflexión del lado opuesto; valores bajos para preservar la localización.
+            if pan is None:
+                l[shift:shift + m] += direct[:m] * level * (0.45 if k % 2 else 0.70)
+                r[shift:shift + m] += direct[:m] * level * (0.70 if k % 2 else 0.45)
+            else:
+                # Con panorámica 100 % izquierda/derecha, ninguna reflexión
+                # debe colarse artificialmente al canal silenciado.
+                p = np.clip(np.asarray(pan[:m]), 0, 1)
+                l[shift:shift + m] += direct[:m] * level * (1 - p) * 1.4 * (0.45 if k % 2 else 0.70)
+                r[shift:shift + m] += direct[:m] * level * p * 1.4 * (0.70 if k % 2 else 0.45)
+    return l, r
+
+
 def render_scene(anim: dict, d: float) -> tuple[np.ndarray, np.ndarray]:
     """(izquierda, derecha) del diseño sonoro de un plano."""
     n = int(d * SR)
@@ -345,6 +415,7 @@ def render_scene(anim: dict, d: float) -> tuple[np.ndarray, np.ndarray]:
         b = bed(anim["bed"], d)
         L[: len(b)] += b[:n]
         R[: len(b)] += b[:n]
+    space = acoustic_space(anim)
     for ev in anim.get("sfx", []):
         fn = EVENTS.get(ev.get("sound"))
         if not fn:
@@ -353,18 +424,15 @@ def render_scene(anim: dict, d: float) -> tuple[np.ndarray, np.ndarray]:
         pan = None
         if isinstance(out, tuple):
             out, pan = out
-        if pan is None and ev.get("pan") is not None:   # AV3: posición estéreo fija del evento (0 izq. – 1 dcha.)
+        if pan is None and ev.get("pan") is not None:
             pan = np.full(len(out), min(max(float(ev["pan"]), 0.0), 1.0))
         g = 10 ** (float(ev.get("gain_db", -6)) / 20)
         i = int(max(0.0, float(ev.get("at", 0))) * SR)
         if i >= n:
             continue
-        m = min(n - i, len(out))
-        if pan is not None:
-            p = pan[:m]
-            L[i:i + m] += out[:m] * g * (1 - p) * 1.4
-            R[i:i + m] += out[:m] * g * p * 1.4
-        else:
-            L[i:i + m] += out[:m] * g
-            R[i:i + m] += out[:m] * g
+        # Reserve tail for reflections, while bounding memory to the scene.
+        wet_n = min(n - i, len(out) + round(.3 * SR))
+        ll, rr = _spatial_event(out, pan, g, space, wet_n)
+        L[i:i + wet_n] += ll
+        R[i:i + wet_n] += rr
     return L, R
