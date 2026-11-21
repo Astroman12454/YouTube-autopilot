@@ -1,0 +1,40 @@
+{
+  "episode_id": "2026-11-19-melissa-virus-1999-01-en",
+  "brand": "ORYNAX",
+  "language": "en",
+  "editorial_approved": false,
+  "case_name": "The Email Virus That Paralyzed Company Servers",
+  "verified_summary": "In 1999, one infected document spread through offices worldwide. The Melissa virus arrived inside an apparently ordinary Microsoft Word file. When opened, the malicious code used email software to reach contacts. Each new infection helped the virus spread to more computers. Email servers at hundreds of organizations became overloaded. Some systems had to shut down while technicians worked to contain it. The FBI joined investigators searching for the program's creator. An online service provider helped authorities trace important digital clues. Investigators identified programmer David Lee Smith as the virus's author. The outbreak became an early lesson in the dangers of malicious email attachments.",
+  "sources": [
+    "https://www.fbi.gov/history/cases-and-criminals/melissa-virus"
+  ],
+  "hooks": {
+    "youtube": "The Email Virus That Crashed Servers Worldwide | Melissa #Shorts",
+    "tiktok": "One Word Document. A Global Email Outbreak.",
+    "instagram": "The 1999 Melissa Virus: One Attachment, Global Chaos"
+  },
+  "hashtags": {
+    "youtube": [
+      "#MelissaVirus",
+      "#CyberHistory",
+      "#Shorts"
+    ],
+    "tiktok": [
+      "#CyberHistory",
+      "#MelissaVirus",
+      "#TechHistory",
+      "#ORYNAX"
+    ],
+    "instagram": [
+      "#CyberHistory",
+      "#MelissaVirus",
+      "#IllustratedDocumentary",
+      "#ORYNAX"
+    ]
+  },
+  "editorial_notes": [
+    "Narration and claim references taken from the FBI-sourced Melissa storyboard.",
+    "The owner expressly authorized immediate publication on YouTube, TikTok and Instagram in chat.",
+    "A separate one-shot workflow pins the actual MP4 SHA256 before publishing."
+  ]
+}
