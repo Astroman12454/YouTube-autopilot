@@ -113,3 +113,56 @@ def test_stamp_keeps_its_own_layout_slot_instead_of_overlapping_notes():
     render_src = (REPO / "video_engine/render3d/src/Board2D.tsx").read_text()
     assert 'left: Math.min(x, 380)' not in render_src
     assert 'left: x, maxWidth: compact ? 270 : 395' in render_src
+
+
+def test_map_family_uses_only_supplied_geography():
+    board = {"title": "ILLUSTRATIVE ROUTE", "points": [
+        {"label": "Island", "x": .2, "y": .4}, {"label": "Shore", "x": .75, "y": .8}],
+        "route": [0, 1]}
+    sb = {"episode_id": "route-case-A", "case": {"title": "Escape"},
+          "scenes": [{"scene_id": "m1", "shot_type": "map", "board": board}]}
+    evidence_scenes.direct_evidence(sb)
+    assert board["evidence_family"] == "map_pins"
+    assert board["route"] == [0, 1] and len(board["points"]) == 2
+
+
+def test_archival_style_requires_explicit_document_context():
+    news = {"scene_id": "n1", "shot_type": "document",
+            "visual_prompt": "A newspaper case summary animated in vintage typography",
+            "board": {"title": "ARCHIVE", "lines": ["Verified historic event"]}}
+    ordinary = {"scene_id": "n2", "shot_type": "document",
+                "visual_prompt": "Historical case document", "board": {"lines": ["Historic fact"]}}
+    sb = {"case": {"title": "Archive"}, "scenes": [news, ordinary]}
+    evidence_scenes.direct_evidence(sb)
+    assert news["board"]["evidence_family"] == "archive_newspaper"
+    assert ordinary["board"]["evidence_family"] == "case_file"
+    assert news["board"]["lines"] == ["Verified historic event"]
+
+
+def test_person_sheet_requires_explicit_named_identity_no_fake_mugshot():
+    named = {"scene_id": "p1", "shot_type": "document", "board": {
+        "person": {"name": "Jane Doe", "role": "Witness"}, "lines": ["Dated statement"]}}
+    unnamed = {"scene_id": "p2", "shot_type": "document", "board": {"lines": ["Witness account"]}}
+    sb = {"case": {"title": "Identity"}, "scenes": [named, unnamed]}
+    evidence_scenes.direct_evidence(sb)
+    assert named["board"]["evidence_family"] == "person_sheet"
+    assert unnamed["board"]["evidence_family"] == "case_file"
+    assert named["board"]["person"]["role"] == "Witness"
+
+
+def test_episode_specific_layout_stays_deterministic():
+    def plan(episode):
+        sb = {"episode_id": episode, "case": {"title": "Shared case"}, "scenes": [
+            {"scene_id": f"d{i}", "shot_type": "document", "board": {"lines": ["Confirmed"]}}
+            for i in range(6)]}
+        evidence_scenes.direct_evidence(sb)
+        return [(s["board"]["layout_variant"], s["board"]["layout_seed"]) for s in sb["scenes"]]
+    assert plan("episode-1") == plan("episode-1")
+    assert plan("episode-1") != plan("episode-2")
+
+
+def test_specials_have_prominent_authenticity_disclaimers():
+    src = (REPO / "video_engine/render3d/src/EvidenceSpecials.tsx").read_text()
+    assert "NOT TO SCALE" in src
+    assert "NOT ORIGINAL PRESS" in src
+    assert "NO SYNTHETIC MUGSHOT" in src
