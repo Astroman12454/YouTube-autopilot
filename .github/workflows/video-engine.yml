@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - 'video_engine/launches/orynax_2026-11-21_1600.txt'
+      - 'video_engine/launches/hinterkaifeck_2026_11_21.txt'
   # Los renders usan exclusivamente el motor integrado en main.
   # La producción automática sigue pausada: sin push ni cron para evitar
   # lanzar generación/publicación al modificar el código.
@@ -137,6 +138,11 @@ jobs:
         env:
           MANUAL: ${{ inputs.storyboard }}
         run: |
+          # A dedicated approved launch file must select the exact Hinterkaifeck storyboard;
+          # ordinary pushes and the older Melissa sentinel retain their old behavior.
+          if [ "${{ github.event_name }}" = "push" ] && git show --name-only --pretty=format: HEAD | grep -Fxq "video_engine/launches/hinterkaifeck_2026_11_21.txt"; then
+            MANUAL="storyboards/2026-11-21-hinterkaifeck-murders-1922-01-en.json"
+          fi
           git fetch --depth=1 origin renders:refs/remotes/origin/renders || true
           git fetch --depth=3 origin +refs/heads/feature/director:refs/remotes/origin/feature/director || true
           if [ -n "$MANUAL" ]; then
