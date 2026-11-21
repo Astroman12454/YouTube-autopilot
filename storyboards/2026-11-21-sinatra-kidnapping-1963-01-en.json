@@ -555,7 +555,7 @@
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Slow editorial camera over a non-graphic historical illustration",
-      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Winding hillside road above Los Angeles at first light in 1963, seen from low on the shoulder: a slim young man in a rumpled dark suit walking alone along the road toward the camera, guardrail and dry brush, distant city lights fading in the pale blue dawn, no cars in sight.",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Winding hillside road above Los Angeles at first light in 1963, seen from far behind: a small distant figure of a slim young man in a rumpled dark suit walking away from the camera along the empty road, back turned, face never visible, guardrail and dry brush, distant city lights fading in the pale blue dawn, no cars.",
       "evidence_basis": {
         "claim_ids": [
           "c08"
@@ -627,7 +627,7 @@
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Slow editorial camera over a non-graphic historical illustration",
-      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. 1964 courtroom at dusk seen from the empty jury box: dark wood judge's bench with a gavel, stacks of trial transcripts and an evidence folder on the clerk's table, a large red rubber stamp beside the papers, American flag, long shadows through tall windows, no people, no readable text.",
+      "visual_prompt": "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. Empty 1964 courtroom at dusk seen from the back of the public gallery: dark wood judge's bench, closed leather-bound trial binders and a closed evidence box on the clerk's table, a large red rubber stamp resting beside them, American flag, long shadows across wooden benches through tall windows, no people, no paper sheets, no letters or words anywhere in the image.",
       "evidence_basis": {
         "claim_ids": [
           "c10"
