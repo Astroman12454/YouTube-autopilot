@@ -12,6 +12,7 @@ Cada escena recibe efectos según lo que muestra (o según scenes[].sfx si el st
 from __future__ import annotations
 
 import wave
+import math
 from pathlib import Path
 
 import numpy as np
@@ -176,6 +177,9 @@ def effects_for_scene(scene: dict, duration: float) -> list[tuple[float, np.ndar
                 names.append("siren_distant")
             if any(f.get("path") for f in st.get("figures", [])):
                 names.append("footsteps")
+    if shot == "document":
+        # Un texto fijo no debe producir tecleo, aunque un storyboard antiguo lo solicite.
+        names = [n for n in names if n != "typewriter"]
     if shot == "document" and (scene.get("board") or {}).get("type_reveal"):
         lines = (scene.get("board") or {}).get("lines") or []
         for i, (at, ch) in enumerate(typing_key_cues(lines, duration)):
@@ -184,7 +188,9 @@ def effects_for_scene(scene: dict, duration: float) -> list[tuple[float, np.ndar
         if n == "typewriter":
             out.append((0.2, typewriter(duration * 0.68)))
         elif n == "stamp":
-            out.append((duration * 0.72, stamp()))
+            # Board2D: spring del sello arranca en min(45 % de frames, 48 frames).
+            stamp_frame = math.floor(min(round(duration * 30) * .45, 48))
+            out.append((stamp_frame / 30, stamp()))
         elif n == "paper":
             out.append((0.05, paper()))
         elif n == "pin":
