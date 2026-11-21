@@ -49,7 +49,7 @@ def test_mona_lisa_gets_one_coherent_action_per_scene():
 def test_footsteps_match_gait_formula():
     plans, _ = _plan(json.loads(ML.read_text(encoding="utf-8")))
     a = plans["s02"]["actions"][0]
-    steps = [e["at"] for e in plans["s02"]["sfx"] if e["sound"] == "footstep_gravel"]
+    steps = [e["at"] for e in plans["s02"]["sfx"] if e["sound"] == "footstep_stone"]
     assert steps and all(abs(((t - a["at"]) / (a["period"] / 2)) - round((t - a["at"]) / (a["period"] / 2))) < 1e-3 for t in steps)
 
 
