@@ -85,6 +85,7 @@ def plan_case(name: str) -> tuple[dict, dict]:
                 {"type": "crate", "layer": "front", "x": .15},
             ]
         if name == "generated_architecture_parallax":
+            sc["staging"]["camera"] = "pan_right"
             sc["staging"]["spec"]["time"] = "day"
             sc["staging"]["spec"]["light"]["shadow"] = "soft"
             sc["staging"]["spec"]["wall"]["color"] = "#a49b8a"
