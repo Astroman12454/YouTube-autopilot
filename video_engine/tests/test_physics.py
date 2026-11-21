@@ -457,3 +457,22 @@ def test_noir_generated_room_visual_audit_has_actual_light_source():
     assert spec["light"]["x"] == .32
     assert any(it["layer"] == "front" for it in spec["items"])
     assert scene["staging"]["figures"] == []
+
+
+def test_composed_furniture_contact_shadows_share_camera_depth_and_light():
+    src = (SRC / "Composer.tsx").read_text()
+    assert "const FurnitureContactShadow:" in src
+    assert "const offset = Math.max(-90, Math.min(90, (x - lightX) * .12))" in src
+    assert 'spec?.kind === "interior"' in src  # avoids exterior fake ground shadows
+    assert "{shadow}<g transform=" in src  # shadow precedes physical furnishing
+    assert 'placeFloor(items, "back", t, spec)' in src
+    assert 'placeFloor(items, "mid", t, spec)' in src
+    assert 'placeFloor(spec.items ?? [], "front", t, spec)' in src
+
+
+def test_contact_shadow_regression_scene_has_three_furniture_depths():
+    _, scene = plan_case("generated_contact_depth")
+    spec = scene["staging"]["spec"]
+    assert spec["kind"] == "interior"
+    assert {item["layer"] for item in spec["items"]} == {"back", "mid", "front"}
+    assert spec["light"]["x"] == .2
