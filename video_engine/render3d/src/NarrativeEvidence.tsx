@@ -359,7 +359,11 @@ function LineBanner({y,text}:{y:number;text:string}) {
 
 export const RealConnectionBoard:React.FC<Props>=({data})=>{
   const {f,marks}=useMotion();
-  const nodes=mainNodes(data).slice(0,2), r=data.relations[0];
+  const nodes=mainNodes(data).slice(0,2);
+  const r=data.relations.find(edge=>[
+    "calls","message_about","same_address","same_document",
+    "located_in","reported_by","mentioned_in","present_at"
+  ].includes(edge.type));
   const t=rise(f,marks[2],19);
   return <Shell data={data} f={f}>
     <Card x={95} y={450} w={890} h={265} frame={f} start={marks[0]}>
