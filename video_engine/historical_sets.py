@@ -66,7 +66,8 @@ def _year(value) -> int | None:
 def place_of(brief: dict | None, setting: str | None) -> str | None:
     """A scene location, not the overall crime title, determines its set."""
     brief = brief or {}
-    for phrase in (brief.get("location_type"), setting):
+    # Authored staging takes priority over an AI-proposed location.
+    for phrase in (setting, brief.get("location_type")):
         value = str(phrase or "").lower().replace("_", " ")
         for name, expression, _ in PLACES:
             if re.search(expression, value):
