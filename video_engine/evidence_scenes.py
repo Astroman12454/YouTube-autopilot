@@ -81,6 +81,22 @@ def _family(scene: dict) -> str:
 def _positions(count: int, variant: int) -> list[list[int]]:
     """Collision-free card slots, 2-column for <=4 and compact 3-column for 5-7."""
     count = max(0, min(count, MAX_ITEMS))
+    # Sparse vertical mobile composition: distribute the actual 1–3 sourced
+    # facts across the available image. Never pad with invented documents.
+    if count == 1:
+        return [[325, 870]]
+    if count == 2:
+        return (
+            [[115, 625], [570, 1070]],
+            [[570, 625], [115, 1070]],
+            [[120, 680], [565, 1120]],
+        )[variant % 3]
+    if count == 3:
+        return (
+            [[95, 520], [575, 850], [245, 1200]],
+            [[575, 520], [95, 850], [385, 1200]],
+            [[260, 500], [95, 900], [575, 1200]],
+        )[variant % 3]
     if count > 4:
         cols, rows = (95, 405, 715), (470, 885, 1300)
         slots = [[x, y] for y in rows for x in cols]
