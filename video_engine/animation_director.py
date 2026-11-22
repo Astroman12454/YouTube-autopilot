@@ -68,7 +68,7 @@ RULES = [
     ("light_off", ["vanished", "disappeared", "never seen", "never found", "gone", "silence", "unsolved"], 8),
 ]
 TENSE = {"dread", "psycho", "mystery", "noir", "cold_case"}
-CAM_PATTERNS = ["push", "reveal", "pan_right", "pull", "pan_left", "drift"]
+CAM_PATTERNS = ["push", "reveal", "pan_right", "pull", "pan_left", "drift", "hold"]
 MAX_PER_VIDEO = 3
 
 
@@ -339,6 +339,18 @@ def _highlight_target(scene: dict, keyword: str) -> dict | None:
 
 def _camera(pattern: str, dur: float, focus: tuple[float, float] | None, cue: float | None, hook: bool) -> list[dict]:
     W, H = 1080, 1920
+    # A quiet or context-only shot is allowed to remain quiet. Do not add
+    # unmotivated push/tilt just to satisfy a motion quota.
+    if pattern == "hold" and not hook:
+        return [{"t": 0, "zoom": 1.06, "x": 0, "y": 0},
+                {"t": dur, "zoom": 1.06, "x": 0, "y": 0, "ease": "linear"}]
+    if pattern == "push" and focus and not hook:
+        # Pan a little toward a VERIFIED physical item; Remotion uses
+        # camera-center coordinates, so positive x follows a right-side item.
+        fx = (focus[0] - .5) * W * .48
+        fy = (focus[1] - .55) * H * .40
+        return [{"t": 0, "zoom": 1.08, "x": 0, "y": 0},
+                {"t": dur, "zoom": 1.25, "x": fx, "y": fy, "ease": "inOut"}]
     if hook:  # primer plano: entra cerca y se abre, para enseñar el lugar en <1 s y luego empujar
         return [{"t": 0, "zoom": 1.32, "x": 0, "y": -40}, {"t": min(1.2, dur * 0.35), "zoom": 1.1, "x": 0, "y": 0, "ease": "out"},
                 {"t": dur, "zoom": 1.2, "x": 0, "y": -30, "ease": "inOut"}]
@@ -447,28 +459,33 @@ def select_camera_pattern(scene: dict, narration: str, world: dict | None,
     Story evidence wins over generic cycling, but a repeated intention falls back
     to a quieter alternative. Existing Remotion camera schemas remain unchanged.
     """
+    from .camera_intent import subject_focus
     if world and previous != "reveal":
         return "reveal"
+    visual_focus = subject_focus(scene)
     voice = narration.lower()
     visual = str(scene.get("visual_prompt") or "").lower()
     combined = voice + " " + visual
-    # A close inspection should feel like an investigation, not a random pan.
-    detail = ("fingerprint", "clue", "detail", "inscription", "evidence",
-              "photograph", "letter", "discovered", "found")
-    setting = ("landscape", "city", "street", "island", "building", "arrived",
-               "approached", "entered", "location", "shore")
-    aftermath = ("vanished", "missing", "disappeared", "never returned",
-                 "aftermath", "unsolved", "unknown")
-    if any(term in combined for term in aftermath):
-        preference = ("pull", "drift", "push")
-    elif any(term in combined for term in detail):
-        preference = ("push", "drift", "pan_left")
-    elif any(term in combined for term in setting):
-        preference = ("pan_right", "pan_left", "drift")
-    elif mood in TENSE:
-        preference = ("drift", "push", "pull")
+    after = ("vanished", "missing", "disappeared", "never returned",
+             "aftermath", "unsolved", "unknown")
+    location = ("landscape", "city", "street", "island", "building",
+                "arrived", "approached", "entered", "location", "shore")
+    st = scene.get("staging") or {}
+    spec = st.get("spec") or {}
+    # Cast-driven scenes retain breathing room. Following an actually
+    # animated walk is handled after actor-direction, not inferred here.
+    if len(st.get("figures") or []) >= 2:
+        preference = ("pull", "drift", "hold")
+    elif any(term in combined for term in after):
+        preference = ("pull", "hold", "drift")
+    elif visual_focus:
+        preference = ("push", "drift", "hold")
+    elif spec.get("kind") == "exterior" and any(term in combined for term in location):
+        preference = ("pan_right", "pan_left", "hold")
     else:
-        preference = ("push", "pan_left", "pan_right", "drift")
+        # No grounded screen target: do not magnify an arbitrary wall,
+        # random prop or empty portion of the image. Mood is not evidence.
+        preference = ("drift", "hold", "pull")
     available = [p for p in preference if p != previous]
     if available:
         return available[0]
@@ -554,10 +571,13 @@ def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx
         used[a["type"]] = used.get(a["type"], 0) + 1
     # 4) cámara: revelación hacia la acción principal si está en el mundo; si no, patrón que no repite el anterior
     world = next((a for a in actions if a["type"] in WORLD_ACTIONS and a["type"] not in ("light_on", "light_off", "shadow_pass")), None)
+    from .camera_intent import subject_focus
+    physical_subject = subject_focus(scene)
     pattern = select_camera_pattern(scene, text, world, prev_cam, idx, mood)
+    focus = ((world["x"], world["y"]) if world and pattern == "reveal"
+             else (physical_subject["x"], physical_subject["y"]) if physical_subject else None)
     camera = _safe_camera_keys(
-        _camera(pattern, dur, (world["x"], world["y"]) if world and pattern == "reveal" else None,
-                world["at"] if world and pattern == "reveal" else None, hook), dur)
+        _camera(pattern, dur, focus, world["at"] if world and pattern == "reveal" else None, hook), dur)
     # 5) sonido
     sfx = []
     for a in actions:
