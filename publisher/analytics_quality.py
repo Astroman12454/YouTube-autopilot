@@ -135,7 +135,7 @@ def age_window(row, target):
     return hours if lower <= hours <= lower + max_late else None
 
 
-def milestones(rows, asof):
+def milestones(rows, asof, metric="views"):
     """Comparable snapshots 1h/6h/24h/72h/7d; None for missing sampling."""
     result = {}
     for label in WINDOWS:
@@ -144,7 +144,7 @@ def milestones(rows, asof):
             if age_window(row, label) is None:
                 continue
             if row.get("status") != "sent" or metric_value(
-                    (row.get("metrics") or {}).get("views")) is None:
+                    (row.get("metrics") or {}).get(metric)) is None:
                 continue
             # A native confirmed result is higher quality; otherwise use
             # the closest sample to the requested *measurement* age.
@@ -154,7 +154,7 @@ def milestones(rows, asof):
         if eligible:
             eligible.sort(key=lambda p: (p[0], p[1]), reverse=True)
             row = eligible[0][2]
-            result[label] = row["metrics"]["views"]
+            result[label] = row["metrics"][metric]
         else:
             result[label] = None
     return result
