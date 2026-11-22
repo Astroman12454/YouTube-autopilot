@@ -47,7 +47,9 @@ function actorRun(a: AX, t: number) {
   const gait = arrived ? 0 : Math.max(0, Math.min(
     io(seg(u, 0, .15)), a.exit ? 1 : 1 - io(seg(u, tArr - .22, tArr))));
   const running = runPose(u / per);
-  const idle = standPose(t, [{ ik: [70, -300] }, { ik: [90, -290] }]);
+  // Keep both arm rigs angle-based while blending: switching to IK at the
+  // exact landing frame would pop the hands onto the knees instantly.
+  const idle = standPose(t);
   const pose: Pose = {
     lean: lerp(idle.lean, running.lean, gait),
     head: lerp(idle.head ?? 0, running.head ?? 0, gait),
