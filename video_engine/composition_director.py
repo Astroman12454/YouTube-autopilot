@@ -157,6 +157,7 @@ def direct(sb: dict) -> tuple[dict, dict]:
     out = copy.deepcopy(sb)
     reports = []
     from .prop_support import support_plan
+    from .light_consistency import audit as audit_light
     for i, scene in enumerate(out.get("scenes") or []):
         out["scenes"][i], report = assess(scene)
         st = out["scenes"][i].get("staging") or {}
@@ -166,7 +167,10 @@ def direct(sb: dict) -> tuple[dict, dict]:
             st["spec"], qa = support_plan(st["spec"], repair=not st.get("spec_locked"))
             report["physical_support"] = qa
             report["support_errors"] = sum(q["code"] in ("missing_support", "unsupported", "invalid_depth") for q in qa)
-            if report["support_errors"]:
+            st["spec"], lighting = audit_light(st["spec"], st.get("brief"), repair=not st.get("spec_locked"))
+            report["lighting"] = lighting
+            report["light_errors"] = len(lighting["unresolved"])
+            if report["support_errors"] or report["light_errors"]:
                 report["status"] = "review"
         reports.append(report)
     return out, {"version": 1, "portrait": "9:16", "scenes": reports,
