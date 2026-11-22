@@ -10,7 +10,7 @@
 import React from "react";
 import { Easing, interpolate } from "remotion";
 import { RIG_WORLD } from "./Rig";
-import { ACTOR_WORLD, actorWalkX, takenObjectAt, stashObjectAt, objDim, carriedHandAt, takenGripAt } from "./ActorActions";
+import { ACTOR_WORLD, actorWalkX, takenObjectAt, stashObjectAt, objDim, carriedHandAt, takenGripAt, takeActorAt, takeState } from "./ActorActions";
 import { ACTOR_MORE } from "./ActorMore";
 import { MorphInk2D } from "./MorphInk2D";
 import type { AtmosEntry } from "./Atmos";
@@ -29,6 +29,9 @@ export type Action = {
   radius?: number; target_type?: string; target_part?: string;
   target_layer?: "wall" | "back" | "mid" | "front"; // composer highlight
   follow_action?: number; // explicit zero-based action index to track (no guessed target)
+  handoff_from?: number; // explicit pickup action index in the SAME scene
+  handoff_obj_x?: number; handoff_obj_y?: number; handoff_rot?: number; handoff_at?: number;
+  asset_file?: string; asset_w?: number; asset_h?: number; portrait?: string;
   text?: string | null;    // solo textos ya respaldados por el guion (rótulo inferior)
   kind?: string;
   intensity?: "low" | "medium" | "high";
@@ -39,7 +42,7 @@ export type Action = {
   // Actor 2D (ActorActions.tsx): vestuario (nombre o Look), expresión, objetos, contenedor, posiciones y seguimiento
   look?: string | import("./Actor").Look; expr?: "neutral" | "focused" | "nervous" | "relieved" | "surprised"; carry?: boolean; amp?: number;
   scroll?: boolean; glance?: number; seed?: number; face?: 1 | -1; src?: "wall" | "surface";
-  ox?: number; oy?: number; container?: string; cx?: number; cy?: number; portrait?: string; era?: number; desk?: boolean;     // "bg": anclada a la pared/fondo (misma capa de paralaje que el objeto que anima)
+  ox?: number; oy?: number; container?: string; cx?: number; cy?: number; era?: number; desk?: boolean;     // "bg": anclada a la pared/fondo (misma capa de paralaje que el objeto que anima)
 };
 export type Animation = {
   version: number; camera?: CamKey[]; actions?: Action[]; ambient?: string[];
@@ -464,13 +467,43 @@ export const EvidenceHighlights: React.FC<{
   </svg>;
 };
 
+/** Only explicitly linked actions inside one shot can hand off a prop.
+ * Independent storyboards/scenes never inherit positions or hidden objects. */
+const linkedCarry = (walk: Action, actions: Action[]): Action | null => {
+  if (walk.type !== "actor_walk" || walk.handoff_from == null) return walk;
+  const index = walk.handoff_from;
+  if (!Number.isInteger(index) || index < 0 || index >= actions.length) return null;
+  const take = actions[index];
+  if (!take || take.type !== "actor_take" || !walk.carry || take.at >= walk.at
+      || (take.kind && walk.kind && take.kind !== walk.kind)) return null;
+  const end = takeState(take, walk.at);
+  // The referenced pickup must have completed before walking starts.
+  if (end.u < .98) return null;
+  const [actorX, actorY] = takeActorAt(take, walk.at);
+  const direction = (walk.x2 ?? .8) >= actorX / W ? 1 : -1;
+  if (take.face != null && take.face !== direction) return null;
+  return {...walk, kind: take.kind ?? walk.kind, portrait: take.portrait ?? walk.portrait,
+    asset_file: take.asset_file ?? walk.asset_file,
+    asset_w: take.asset_w ?? walk.asset_w, asset_h: take.asset_h ?? walk.asset_h,
+    x: actorX / W, y: actorY / H, handoff_obj_x: end.fx, handoff_obj_y: end.fy,
+    handoff_rot: end.rot * direction, handoff_at: walk.at};
+};
+
 export const WorldActions: React.FC<{ anim?: Animation | null; t: number; layer?: "bg" | "fg" | "front" }> = ({ anim, t, layer }) => {
   const actions = anim?.actions ?? [];
-  return <g>{actions.filter((a) => WORLD[a.type] && (layer ? (a.layer ?? "fg") === layer : a.layer !== "front"))
-    .map((a, i) => {
-      const linked = trackedHighlight(a, actions, t);
-      return linked ? <g key={i}>{WORLD[a.type](linked, t)}</g> : null;
-    })}</g>;
+  return <g>{actions.map((a, i) => {
+    if (!WORLD[a.type] || (layer ? (a.layer ?? "fg") !== layer : a.layer === "front")) return null;
+    // The pickup owns the prop until the linked walk begins, then disappears.
+    if (a.type === "actor_take" && actions.some(w => w.type === "actor_walk"
+        && w.handoff_from === i && t >= w.at && linkedCarry(w, actions))) return null;
+    if (a.type === "actor_walk" && a.handoff_from != null) {
+      const handoff = linkedCarry(a, actions);
+      if (!handoff || t < a.at) return null;
+      return <g key={i}>{WORLD[a.type](handoff, t)}</g>;
+    }
+    const linked = trackedHighlight(a, actions, t);
+    return linked ? <g key={i}>{WORLD[a.type](linked, t)}</g> : null;
+  })}</g>;
 };
 
 export const ScreenActions: React.FC<{ anim?: Animation | null; t: number }> = ({ anim, t }) => {
