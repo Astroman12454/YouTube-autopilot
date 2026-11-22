@@ -39,6 +39,7 @@ jobs:
             video_engine/tests/test_evidence_motion.py \
             video_engine/tests/test_synced_audio.py \
             video_engine/tests/test_av_sync_step8.py \
+            video_engine/tests/test_shot_continuity_step9.py \
             -m "not slow"
       - name: Full actor geometry, motion and physical-contact regressions
         run: python -m pytest -q video_engine/tests/test_physics.py -m "not slow"
