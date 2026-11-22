@@ -146,7 +146,7 @@ def test_pipeline_gates_before_any_image_voice_or_video_credit_spend():
     images = source.index("from .image_scenes import generate as gen_images")
     voice = source.index("audio_led_timing(sb, plan, cfg, run_dir, allow_voice_fallback, log, state, manifest)")
     after = source.index("integrated = audit_release(manifest)")
-    video = source.index("generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log, max_attempts, cfg)")
+    video = source.index("\n    generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log, max_attempts, cfg)")
     assert early < images < voice < after < video
     assert 'return finish("review_required")' in source
     assert 'gate_block.extend(blocking_for_gate(integrated))' in source
