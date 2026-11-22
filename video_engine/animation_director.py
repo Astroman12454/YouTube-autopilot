@@ -468,7 +468,7 @@ def select_camera_pattern(scene: dict, narration: str, world: dict | None,
     to a quieter alternative. Existing Remotion camera schemas remain unchanged.
     """
     from .camera_intent import subject_focus
-    if world and previous != "reveal":
+    if world and previous != "reveal" and len(((scene.get("staging") or {}).get("figures") or [])) < 2:
         return "reveal"
     visual_focus = subject_focus(scene)
     voice = narration.lower()
