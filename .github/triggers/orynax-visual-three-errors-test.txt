@@ -9,3 +9,5 @@ Final rerun includes Premium2D optional modules and full-job status reporting.
 STEP 1: run composition director tests and original visual regression suite, no render, no paid voice/image generation.
 
 Composition step 1 rerun with bounded crop repair fixture. No render.
+
+Step 2 physics: surface extent, actual support contact, full test_physics and TypeScript check; no rendering.
