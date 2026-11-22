@@ -144,6 +144,7 @@ def test_no_guessed_route_when_two_places_are_verified():
     scene["narrative_evidence"]["relations"] = [relation(kind="route_to", label="Recorded journey")]
     sb["claims"].append({"claim_id": "cRel", "status": "verified_fact",
                          "text": "Journey documented", "source_ids": ["sRel"]})
+    scene["evidence_basis"]["claim_ids"].append("cRel")
     assert design_plan(sb, scene)["draw_route"] is True
 
 
