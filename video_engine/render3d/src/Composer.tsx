@@ -367,10 +367,12 @@ const lightColor = (L: { type: string; color?: string }) =>
   L.color ?? (L.type === "neon" ? "#ff4fb0" : L.type === "tv" ? "#7fb2ff" : L.type === "moon" ? "#a9c2ff" : L.type === "spot" ? "#f4f0e0" : "#ffd28a");
 
 const Lighting: React.FC<{ spec: GenSpec; t: number }> = ({ spec, t }) => {
-  const L = spec.light ?? { type: spec.time === "night" ? "lamp" : "window", x: 0.5 };
+  const L = spec.light ?? { type: "ambient", x: 0.5 };
   const lx = Math.max(0, Math.min(1, L.x ?? 0.5)) * W;
   const col = lightColor(L);
   const phase = Math.floor(t * 3) % 2 === 0;
+  // Legacy storyboards without a source receive a neutral grade, not a fake lamp.
+  if (L.type === "ambient") return null;
   if (L.type === "blinds") {
     // luz de persiana (motivo noir): bandas diagonales cálidas desde la ventana
     const slats = Array.from({ length: 9 });
@@ -406,7 +408,7 @@ const Lighting: React.FC<{ spec: GenSpec; t: number }> = ({ spec, t }) => {
 /** Sombra dura: todo lo que queda lejos de la fuente de luz cae a negro (evita la luz plana). */
 const ShadowFalloff: React.FC<{ spec: GenSpec }> = ({ spec }) => {
   const L = spec.light;
-  if (!L || L.shadow !== "hard") return null;
+  if (!L || L.type === "ambient" || L.shadow !== "hard") return null;
   const cx = Math.max(0, Math.min(1, L.x ?? 0.5));
   const cy = L.type === "spot" || L.type === "overhead" ? 0.62 : 0.5;
   return (
@@ -421,7 +423,7 @@ const ShadowFalloff: React.FC<{ spec: GenSpec }> = ({ spec }) => {
 
 /** Bruma: velo suave y un haz visible de la fuente de luz (profundidad y atmósfera). */
 const Haze: React.FC<{ spec: GenSpec; t: number }> = ({ spec, t }) => {
-  if (!spec.light?.haze) return null;
+  if (!spec.light?.haze || spec.light.type === "ambient") return null;
   const col = lightColor(spec.light);
   const lx = Math.max(0, Math.min(1, spec.light.x ?? 0.5)) * W;
   return (
@@ -479,9 +481,10 @@ const LAYER = {
  * vignette: it visually grounds the prop while following the existing lamp.
  * Keep this on interior furniture; exterior trees/cars have different lighting.
  */
-const FurnitureContactShadow: React.FC<{ kind: string; width: number; lightX: number; x: number; floorY: number; scale: number }> =
+const FurnitureContactShadow: React.FC<{ kind: string; width: number; lightX: number | null; x: number; floorY: number; scale: number }> =
   ({ kind, width, lightX, x, floorY, scale }) => {
-    const offset = Math.max(-90, Math.min(90, (x - lightX) * .12));
+    // Without a justified light source, contact shadows stay beneath props.
+    const offset = lightX === null ? 0 : Math.max(-90, Math.min(90, (x - lightX) * .12));
     const soft = kind === "table" || kind === "desk" ? .25 : .19;
     return <g pointerEvents="none">
       <ellipse cx={x + offset} cy={floorY + 9 * scale}
@@ -514,7 +517,7 @@ const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number
         sofa: 260, bookshelf: 130, cabinet: 110, crate: 100,
         boxes: 140, car_sedan: 280, car_police: 280, van: 300,
       } as Record<string, number>)[it.type] ?? 90;
-      const lightX = (spec?.light?.x ?? .5) * W;
+      const lightX = spec?.light && spec.light.type !== "ambient" ? (spec.light.x ?? .5) * W : null;
       const shadow = spec?.kind === "interior"
         ? <FurnitureContactShadow kind={it.type} width={hw} lightX={lightX} x={x} floorY={L.y} scale={s} />
         : null;
@@ -581,6 +584,7 @@ export const ComposedBack: React.FC<{ spec: GenSpec; t: number; part?: "base" | 
  * invent a second lamp. Daytime/no-source shots remain untouched.
  */
 export const ComposedSubjectLight: React.FC<{ spec: GenSpec }> = ({ spec }) => {
+  if (!spec.light || spec.light.type === "ambient") return null;
   if (spec.time === "day" && spec.light?.shadow !== "hard") return null;
   const source = spec.light ?? { type: "lamp", x: .5 };
   const lx = Math.max(.05, Math.min(.95, source.x ?? .5)) * W;
