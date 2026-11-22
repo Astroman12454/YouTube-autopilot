@@ -32,7 +32,7 @@ SOLID = {"table", "desk", "counter", "bookshelf", "cabinet", "crate", "boxes", "
 SOLID_HALF = {"car_sedan": 0.2, "car_police": 0.2, "van": 0.22, "bed": 0.16, "sofa": 0.14,
               "table": 0.12, "desk": 0.12, "counter": 0.16, "bench": 0.16, "chair": 0.06,
               "armchair": 0.11, "tv_crt": 0.11, "shredder": 0.05, "stretcher": 0.17,
-              "dummy_bed": 0.17, "coat_rack": 0.05, "horse_cart": 0.29,
+              "dummy_bed": 0.17, "coat_rack": 0.05, "wood_cabin": 0.31, "period_shopfront": 0.32, "horse_cart": 0.29,
               "gas_streetlamp": 0.045, "church_pew": 0.28, "cinema_seats": 0.25,
               "diner_booth": 0.27, "chess_table": 0.2, "garage_workbench": 0.27}
 
