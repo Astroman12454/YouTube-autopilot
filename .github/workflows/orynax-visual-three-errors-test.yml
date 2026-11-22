@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install test runner only
-        run: python -m pip install pytest PyYAML pysubs2 jsonschema
+        run: python -m pip install pytest PyYAML pysubs2 jsonschema numpy
       - name: Run visual regression and evidence-layout tests
         id: pytest
         run: |
