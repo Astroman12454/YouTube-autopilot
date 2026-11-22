@@ -28,7 +28,7 @@ WORLD_ACTIONS = ["actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor
                  "figures_cross", "raft_launch", "grate_stuck", "painting_lift", "painting_hide", "figure_walk",   # AV3 (las coloca av3.py, no RULES)
                  "grate_open", "door_open", "raft_drift", "vehicle_pass", "shadow_pass", "flashlight_sweep",
                  "searchlight_sweep", "evidence_highlight", "light_on", "light_off", "clock_spin", "object_drop"]
-SCREEN_ACTIONS = ["ink_morph", "document_slide", "letter_unfold", "photo_drop", "newspaper_spin", "map_pin", "connect_line", "date_stamp"]
+SCREEN_ACTIONS = ["ink_morph", "document_slide", "letter_unfold", "photo_drop", "newspaper_spin", "map_pin", "connect_line", "date_stamp", "rotary_dial", "cipher_reveal", "evidence_seal"]
 AMBIENTS = ["rain", "fog_drift", "smoke", "water_shimmer", "blinds_shadow", "car_lights", "flicker", "embers"]
 ACTIONS = WORLD_ACTIONS + SCREEN_ACTIONS
 
@@ -41,6 +41,8 @@ ACTION_SOUND = {
     "document_slide": ("paper_slide", -6), "letter_unfold": ("paper_unfold", -6), "photo_drop": ("photo_flick", -7),
     "newspaper_spin": ("paper_whoosh", -7), "map_pin": ("pin", -6), "connect_line": ("string_pull", -9),
     "date_stamp": ("stamp", -5),
+    "rotary_dial": ("switch_click", -12), "cipher_reveal": ("paper_slide", -12),
+    "evidence_seal": ("paper_slide", -13),
 }
 AMBIENT_BED = {"rural_exterior": "rural_wind_bed", "rural_interior": "barn_ambience", "prison": "prison_tone", "office": "office_hum", "street": "street_night", "water": "water_bed",
                "rain": "rain_bed", "interior": "room_tone", "exterior": "wind_bed"}
@@ -533,6 +535,23 @@ def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx
         cands.append((score, action, cue, kw))
     cands.sort(key=lambda c: -c[0])
     actions = []
+    # A murder-case insert must be expressly mapped to a verified scene claim.
+    # Generic words ("letter", "call", "evidence") must NEVER invent a
+    # historical telephone, coded note, or forensic collection.
+    st = scene.get("staging") or {}
+    requested = st.get("visual_action")
+    claim_ids = set((scene.get("evidence_basis") or {}).get("claim_ids") or [])
+    if (isinstance(requested, dict)
+            and requested.get("type") in {"rotary_dial", "cipher_reveal", "evidence_seal"}
+            and requested.get("claim_id") in claim_ids
+            and isinstance(requested.get("trigger"), str)
+            and requested.get("trigger")):
+        trigger = requested["trigger"].strip().lower()
+        when = _cue_time(trigger, words, dur, lead)
+        if when is not None:
+            actions.append({"type": requested["type"], "at": when,
+                            "x": 0.58, "y": 0.46, "intensity": "low",
+                            "why": trigger[:24]})
     for score, action, cue, kw in cands:
         if score < 1 or len(actions) >= 2:
             continue
