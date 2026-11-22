@@ -1,0 +1,68 @@
+name: ORYNAX — Baby Face Nelson staging for Nov 23
+on:
+  push:
+    branches: [feature/orynax-truecrime-evidence-icons]
+    paths:
+      - .github/triggers/babyface-owner-stage.txt
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: orynax-babyface-owner-stage
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Obtain existing completed, visual-QA-passing MP4
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin renders
+          EP=2026-11-19-baby-face-nelson-1934-01-en
+          P="renders_out/$EP"
+          test "$(git rev-parse "FETCH_HEAD:$P/final.mp4")" = "1524b71ed8c6e8b21413aae2be458026c6c581bf"
+          git show "FETCH_HEAD:$P/final.mp4" > /tmp/orynax-babyface.mp4
+          git show "FETCH_HEAD:$P/manifest.json" > /tmp/orynax-babyface-manifest.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          m=json.loads(Path('/tmp/orynax-babyface-manifest.json').read_text())
+          assert m.get('episode_id')=='2026-11-19-baby-face-nelson-1934-01-en'
+          assert m.get('status')=='succeeded'
+          assert m.get('ready_for_publish') is True
+          assert m.get('visual_gate',{}).get('passed') is True
+          assert Path('/tmp/orynax-babyface.mp4').stat().st_size==10770568
+          print('Existing reviewed render: automatic visual gate passed; owner requested slot on three channels.')
+          PY
+      - name: Upload stable Buffer-readable video to Cloudinary
+        env:
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          CLOUDINARY_UPLOAD_ENABLED: 'YES'
+        run: |
+          python3 publisher/cloudinary_upload.py \
+            --video /tmp/orynax-babyface.mp4 \
+            --episode-id 2026-11-19-baby-face-nelson-1934-01-en \
+            --output /tmp/babyface-stage-result.json --execute
+      - name: Record upload result for exact media selection
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BODY=$(python3 - <<'PY'
+          import json
+          x=json.load(open('/tmp/babyface-stage-result.json'))
+          assert x['uploaded'] and x['public_access_verified']
+          print('ORYNAX_BABYFACE_NOV23_STAGE | episode='+x['episode_id']+' | sha256='+x['sha256']+' | video_url='+x['secure_url']+' | existing 41.27s render | awaiting Buffer schedule for 2026-11-23 11:00 CET')
+          PY
+          )
+          gh api "repos/$GITHUB_REPOSITORY/issues/1/comments" -f body="$BODY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orynax-babyface-stage-${{ github.run_number }}
+          path: /tmp/babyface-stage-result.json
+          if-no-files-found: warn
+          retention-days: 14
