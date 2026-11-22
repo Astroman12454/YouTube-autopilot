@@ -368,8 +368,13 @@ const AMBIENT: Record<string, (t: number) => React.ReactNode> = {
 const trackedHighlight = (a: Action, actions: Action[], t: number): Action | null => {
   if (a.type !== "evidence_highlight" || a.follow_action == null) return a;
   if (!Number.isInteger(a.follow_action) || a.follow_action < 0 || a.follow_action >= actions.length) return null;
-  const followed = actions[a.follow_action];
-  if (!followed || followed === a) return null;
+  const rawFollowed = actions[a.follow_action];
+  if (!rawFollowed || rawFollowed === a) return null;
+  // An evidence ring must follow the same corrected walk action that the
+  // renderer draws after the pickup→carry handoff.
+  const followed = rawFollowed.type === "actor_walk" && rawFollowed.handoff_from != null
+    ? linkedCarry(rawFollowed, actions) : rawFollowed;
+  if (!followed) return null;
   // A precise sub-part needs a supported joint anchor. Never circle the torso
   // or the object center if the requested detail itself cannot be resolved.
   if (a.target_part && !(a.target_part === "hand" &&
