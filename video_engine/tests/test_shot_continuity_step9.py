@@ -226,7 +226,8 @@ def test_continuity_gate_is_integrated_into_final_publication_gate():
     from pathlib import Path
     src = (Path(__file__).resolve().parents[1] / "generator.py").read_text(encoding="utf-8")
     assert 'continuity_block = blocking_findings(areport.get("continuity"))' in src
-    assert "gate_block.extend(continuity_block)" in src
+    assert "gate_block.extend(blocking_for_gate(integrated))" in src
+    assert 'continuity_block = blocking_findings(areport.get("continuity"))' in src
     assert '"passed": bool(fqa["passed"] and not gate_block)' in src
     assert 'and manifest["visual_gate"]["passed"]' in src
 
