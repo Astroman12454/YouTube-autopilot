@@ -19,6 +19,10 @@ class AutoEditorialTests(unittest.TestCase):
   self.assertEqual(set(r["hooks"]),{"youtube","tiktok","instagram"})
   self.assertEqual(len(set(r["hooks"].values())),3)
   self.assertTrue(r["verified_summary"].startswith("In 1990"))
+  self.assertTrue(r["hooks"]["youtube"].startswith("In 1990, two men entered"))
+  self.assertTrue(r["hooks"]["tiktok"].startswith("Thirteen works of art"))
+  self.assertTrue(r["hooks"]["instagram"].startswith("The FBI continues"))
+  self.assertNotIn("The Documented Case",str(r["hooks"]))
  def test_weak_high_impact_source_rejected(self):
   self.sb["sources"][0]["primary"]=False
   with self.assertRaises(ValueError):build(self.sb)
