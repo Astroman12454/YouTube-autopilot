@@ -234,3 +234,69 @@ def design_plan(sb: dict, scene: dict) -> dict[str, Any]:
     if choice["id"] == "map_route":
         output["draw_route"] = any(r["type"] == "route_to" for r in valid_relations)
     return output
+
+
+
+def compile_render_payload(sb: dict, scene: dict) -> dict:
+    """Compile the design selector into a source-backed Remotion v2 payload.
+
+    Never trust a prefilled board.narrative_v2 from input. The only route into
+    production is to revalidate the *entire* scene's claims and relationships
+    with the original episode sources, then copy a bounded set of vetted data.
+    Displayed document statements, takeaways and link labels are derived from
+    cited claim text, never from decorative board fields or free-form ideas.
+    """
+    plan = design_plan(sb, scene)
+    if plan.get("status") != "design_selected_not_renderable":
+        return {"status": plan.get("status"), "reason": plan.get("reason", ""),
+                "render_ready": False}
+
+    proposed = scene["narrative_evidence"]
+    claims, sources = _claims(sb), _sources(sb)
+    permitted = _scene_claim_ids(sb, scene)
+    allowed_meta = {"order", "date_label", "publication", "channel",
+                    "document_type", "attribution", "source_label",
+                    "object_kind", "place_label"}
+    elements = []
+    for n in proposed["nodes"][:5]:
+        claim = claims[n["claim_id"]]
+        meta = {k: v for k, v in (n.get("meta") or {}).items()
+                if k in allowed_meta and isinstance(v, (str, int)) and type(v) is not bool}
+        # The claim itself supplies the text shown on-screen. The node's
+        # possibly unrelated display label never enters the visual payload.
+        text = str(claim.get("text") or "").strip()
+        if not text:
+            return {"status": "needs_editorial_input", "render_ready": False,
+                    "reason": "The source-backed claim has no actual text."}
+        elements.append({
+            "id": n["id"], "kind": n["kind"], "label": text[:135],
+            "claim_id": n["claim_id"], "meta": meta,
+        })
+    relations = []
+    for rel in proposed.get("relations") or []:
+        linked = claims[rel["claim_id"]]
+        factual = str(linked.get("text") or "").strip()
+        if not factual:
+            return {"status": "needs_editorial_input", "render_ready": False,
+                    "reason": "The relationship's claim has no factual text."}
+        relations.append({
+            "from": rel["from"], "to": rel["to"], "type": rel["type"],
+            "claim_id": rel["claim_id"], "label": factual[:100],
+            **({"topic": rel["topic"][:55]} if isinstance(rel.get("topic"), str) else {}),
+        })
+    # Prefer a specifically authored takeaway only when it is itself a valid
+    # sourced claim, otherwise the last cited relationship / first fact wins.
+    takeaway_id = proposed.get("takeaway_claim_id")
+    if not _claim_is_grounded(takeaway_id, claims, sources, permitted):
+        takeaway_id = relations[0]["claim_id"] if relations else elements[0]["claim_id"]
+    takeaway = str(claims[takeaway_id].get("text") or "").strip()
+    if not takeaway:
+        return {"status": "needs_editorial_input", "render_ready": False,
+                "reason": "The takeaway source has no verified text."}
+    return {
+        "status": "render_ready", "render_ready": True,
+        "version": 2, "module": plan["module"], "objective": plan["objective"],
+        "idea": takeaway[:135], "nodes": elements, "relations": relations,
+        "draw_route": bool(plan.get("draw_route", False)),
+        "disclosure": "ILLUSTRATIVE - NOT ORIGINAL EVIDENCE",
+    }
