@@ -71,3 +71,5 @@ Final complete murder-pack audit: 20 sourced case candidates, 100 story beats, 3
 Narrative Evidence Engine option A: test 10 semantic modules and strict provenance; design only, no renderer change, no video.
 
 Narrative v2 final design regression: certified semantic route must be present among scene claims; strict no-fake-links selector.
+
+Option A final SHA: narrative evidence design spec, 10-module source-gated selector, anti-meaningless-board regression and no production wiring.
