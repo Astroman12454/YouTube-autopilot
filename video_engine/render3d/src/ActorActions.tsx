@@ -105,11 +105,17 @@ function actorWalk(a: AA, t: number) {
   const base = walkPose(ph % 1, { carry: a.carry, nervous: a.expr === "nervous" });
   // con carga, la mano cercana sujeta el bulto por debajo SIEMPRE (parado o andando): sin saltos entre fotogramas
   const [hw, hb] = objDim(a);
-  const grip: [number, number] = [78 + Math.min(18, hw * 0.8 * 0.4), -300 + hb * 0.8 + 6];   // bajo la base real del objeto (escala 0,8)
-  // A broad, heavy prop needs support from BOTH arms while walking and standing.
-  // The grips are expressed in the very same local coordinates as the rendered prop.
+  // The illustrated prop is rotated by -8 degrees. Transform the palm targets
+  // through that SAME rotation rather than using an unrotated approximation.
+  // This keeps both palms on the object's actual edges during every stride.
+  const heldAngle = -8 * Math.PI / 180;
+  const propGrip = (px: number, py: number): [number, number] => [
+    78 + (px * Math.cos(heldAngle) - py * Math.sin(heldAngle)) * 0.8,
+    -300 + (px * Math.sin(heldAngle) + py * Math.cos(heldAngle)) * 0.8 + 6,
+  ];
+  const grip = propGrip(Math.min(hw, 18), hb);
   const twoHanded = Boolean(a.carry) && (hw >= 65 || hb >= 65);
-  const support: [number, number] = [78 - Math.min(65, hw * 0.8 * 0.7), -300 + hb * 0.8 + 6];
+  const support = propGrip(-Math.min(hw * 0.7, 65), hb);
   const carryingArms: Pose["arms"] = twoHanded
     ? [{ ik: support, bend: 1 }, { ik: grip, bend: 1 }]
     : [{ ang: [8, 18] }, { ik: grip, bend: 1 }];
@@ -243,11 +249,15 @@ function actorTake(a: AA, t: number) {
     legs: back > 0 ? retreating : approaching };
   const nervous = u > 0.8;
   const objLocal = <g transform={`translate(${dir * (fx - ax) / s} ${(fy - ay) / s}) rotate(${dir * rot}) scale(${1 / s})`}><g transform={`scale(${dir} 1)`}><Prop kind={a.kind ?? "painting"} portrait={a.portrait} file={a.asset_file} w={a.asset_w} h={a.asset_h} /></g></g>;
+  // Both layers refer to the exact same scene-space object coordinates.
+  // A short crossfade at hand contact avoids a one-frame disappearance when
+  // control passes from set dressing to the actor's held-object layer.
+  const handover = io(seg(u, 0.31, 0.36));
   return (
     <g>
-      {u < 0.32 ? <g transform={`translate(${fx} ${fy})`}><Prop kind={a.kind ?? "painting"} portrait={a.portrait} file={a.asset_file} w={a.asset_w} h={a.asset_h} /></g> : null}
+      {handover < 1 ? <g opacity={1 - handover} transform={`translate(${fx} ${fy}) rotate(${rot})`}><Prop kind={a.kind ?? "painting"} portrait={a.portrait} file={a.asset_file} w={a.asset_w} h={a.asset_h} /></g> : null}
       <Actor pose={pose} look={lookOf(a)} expr={u < 0.6 ? "focused" : nervous ? "nervous" : "focused"} gaze={u < 0.2 ? [1, -0.3] : nervous ? [-1, 0] : [0.6, wall ? -0.8 : 0.6]}
-        t={t} seed={seed} x={ax} y={ay} s={s} face={dir} held={u >= 0.32 ? objLocal : null} />
+        t={t} seed={seed} x={ax} y={ay} s={s} face={dir} held={handover > 0 ? <g opacity={handover}>{objLocal}</g> : null} />
     </g>
   );
 }
