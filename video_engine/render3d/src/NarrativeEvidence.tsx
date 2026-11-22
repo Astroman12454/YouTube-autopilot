@@ -72,7 +72,29 @@ const rise = (t: number, a: number, span = 12) => {
   const v = at(t, a, span);
   return 1 - Math.pow(1 - v, 3);
 };
-const nText = (s: unknown, max = 95) => String(s ?? "").trim().slice(0, max);
+const nText = (s: unknown, max = 95) => {
+  const value=String(s ?? "").trim();
+  return value.length>max?value.slice(0,max-1).trimEnd()+"…":value;
+};
+function wrapLabel(value:string,maxChars=16,maxLines=3):string[] {
+  const words=value.trim().split(/\s+/).filter(Boolean);
+  const lines:string[]=[];
+  let line="";
+  for(const word of words){
+    if(line && (line.length+1+word.length)>maxChars){
+      lines.push(line);line="";
+      if(lines.length>=maxLines)break;
+    }
+    line=line?line+" "+word:word;
+  }
+  if(line && lines.length<maxLines)lines.push(nText(line,maxChars+2));
+  if(lines.length===0)lines.push(nText(value,maxChars));
+  const joined=lines.join(" ");
+  if(joined.length<value.length && lines.length>=maxLines){
+    lines[lines.length-1]=nText(lines[lines.length-1]+"…",maxChars+2);
+  }
+  return lines;
+}
 const sorted = (nodes: EvidenceNode[]) =>
   [...nodes].sort((a,b) => (a.meta?.order ?? 999) - (b.meta?.order ?? 999));
 const date = (n: EvidenceNode) => nText(n.meta?.date_label, 24);
@@ -338,8 +360,13 @@ export const LayoutExplain:React.FC<Props>=({data})=>{
         return <g key={n.id} opacity={v}>
           <rect x={x} y={y} width={390} height={280} rx={13} fill="#233e4a" stroke={copper} strokeWidth={8}/>
           <path d={"M "+(x+18)+" "+(y+18)+" H "+(x+372)+" V "+(y+262)} stroke="#5b8192" strokeWidth={3} fill="none"/>
-          <text x={x+195} y={y+132} fontFamily={sans} textAnchor="middle"
-            fontSize={38} fontWeight={800} fill={paper}>{nText(n.label,22)}</text>
+          {wrapLabel(n.label,17,3).map((piece,j)=>
+            <text key={j} x={x+195} y={y+104+j*58}
+              fontFamily={sans} textAnchor="middle"
+              fontSize={32} fontWeight={800} fill={paper}>
+              {piece}
+            </text>
+          )}
         </g>;
       })}
     </svg>
@@ -414,8 +441,8 @@ export const MediaEscalation:React.FC<Props>=({data})=>{
     {reports.map((n,i)=>{
       const shift=rise(f,marks[0]+i*13);
       return <div key={n.id} style={{position:"absolute",left:125+i*50,
-        top:490+i*238,width:810-i*70,minHeight:315,
-        padding:"34px 46px",boxSizing:"border-box",border:"2px solid #bcaa8b",
+        top:445+i*277,width:810-i*70,minHeight:234,
+        padding:"25px 35px",boxSizing:"border-box",border:"2px solid #bcaa8b",
         borderRadius:9,background:"#e9dcc4",boxShadow:"0 20px 40px #0007",
         transform:"translateX("+Math.round((1-shift)*170)+"px) rotate("+(i*2-2)+"deg)",
         opacity:shift}}>
@@ -423,10 +450,10 @@ export const MediaEscalation:React.FC<Props>=({data})=>{
           {nText(n.meta?.publication || "DOCUMENTED PRESS",38)}
         </div>
         <div style={{height:5,background:"#7e6e58",margin:"18px 0 23px"}}/>
-        <div style={{fontFamily:sans,fontWeight:900,fontSize:50,color:ink,lineHeight:1.13}}>
-          {itemLabel(n)}
+        <div style={{fontFamily:sans,fontWeight:900,fontSize:39,color:ink,lineHeight:1.13}}> 
+          {nText(n.label,64)}
         </div>
-        <div style={{marginTop:19,color:"#6a625a",fontFamily:mono,fontSize:21}}>
+        <div style={{marginTop:15,color:"#6a625a",fontFamily:mono,fontSize:20}}> 
           {date(n) || "DATED SOURCE REQUIRED"}
         </div>
       </div>;
