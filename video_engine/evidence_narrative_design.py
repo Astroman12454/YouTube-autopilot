@@ -5,7 +5,7 @@ It validates proposed narrative evidence modules against source-backed
 storyboard data. It does not generate videos, call APIs, write files or
 alter authored board geometry. The new visual modules remain to be built.
 
-Unlike the current \`evidence_duo\`, a relation here MUST have a readable
+Unlike the current `evidence_duo`, a relation here MUST have a readable
 semantic label and a separate cited relationship claim; [0, 1] is NOT
 evidence of a link.
 """
