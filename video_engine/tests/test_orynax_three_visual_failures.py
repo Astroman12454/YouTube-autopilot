@@ -5,6 +5,18 @@ generated MP4 is still required before certifying the look.
 """
 from pathlib import Path
 from video_engine import animation_director as director
+from video_engine import evidence_scenes
+
+
+def test_generated_sparse_board_positions_fill_portrait_frame():
+    for variant in range(3):
+        for count in (1, 2, 3):
+            slots = evidence_scenes._positions(count, variant)
+            assert len(slots) == count
+            if count == 1:
+                assert 760 <= slots[0][1] <= 1100
+            else:
+                assert max(y for _, y in slots) - min(y for _, y in slots) >= 330
 
 BASE = Path(__file__).resolve().parents[1] / "render3d" / "src"
 
