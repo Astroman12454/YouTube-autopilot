@@ -28,7 +28,7 @@ class DurationExperimentTests(unittest.TestCase):
   for i in range(3):
    for arm in ("A","B"):
     posts.append({"episode_id":f"{arm}{i}","platform":"tiktok","status":"sent",
-                  "narrative_variant":arm,"avg_watch_ratio":.17+(i*.01)})
+                  "narrative_variant":arm,"watch_ratio_milestones":{"24h":.17+(i*.01)}})
   res=measure(posts)
   self.assertEqual(res["tiktok"]["state"],"INSUFFICIENT_OBSERVED_RETENTION")
   self.assertIsNone(res["tiktok"]["delta_B_minus_A"])
@@ -39,7 +39,7 @@ class DurationExperimentTests(unittest.TestCase):
   for i in range(8):
    for arm in ("A","B"):
     posts.append({"episode_id":f"{arm}{i}","platform":"instagram","status":"sent",
-                  "narrative_variant":arm,"avg_watch_ratio":.24 if arm=="A" else .31})
+                  "narrative_variant":arm,"watch_ratio_milestones":{"24h":.24 if arm=="A" else .31}})
   out=measure(posts)["instagram"]
   self.assertEqual(out["state"],"EXPLORATORY_ASSOCIATION_ONLY")
   self.assertEqual(out["delta_B_minus_A"],.07)
