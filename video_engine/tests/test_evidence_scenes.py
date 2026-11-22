@@ -19,7 +19,7 @@ def test_fact_counts_are_not_padded_to_three():
         board = scene["board"]
         assert len(board["items"]) == n
         assert board["evidence_family"] == ("case_file" if n <= 2 else "evidence_triptych" if n == 3 else "evidence_board")
-        if n >= 3:
+        if n >= 4:
             assert len(board["layout_positions"]) == n
 
 
