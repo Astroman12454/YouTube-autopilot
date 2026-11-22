@@ -85,6 +85,10 @@ def build(script: dict, plan: dict) -> dict:
                 }
         else:
             scene["board"] = sp.get("board", {})
+            # v2 receives explicit objectives and claim-linked nodes.
+            # The director independently verifies provenance at render time.
+            if isinstance(sp.get("narrative_evidence"), dict):
+                scene["narrative_evidence"] = sp["narrative_evidence"]
         scenes.append(scene)
     case = dict(script["case"])
     case.setdefault("case_id", script["case_id"])
