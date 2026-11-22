@@ -329,7 +329,8 @@ def test_scrolling_actor_stops_stepping_at_shot_endpoint():
     src = (SRC / "ActorActions.tsx").read_text()
     walk = src.split("function actorWalk(", 1)[1].split("function actorTalk(", 1)[0]
     assert "const finished = a.scroll && t >= a.at + (a.dur ?? 4)" in walk
-    assert "arrived || !moving || finished ? standPose" in walk
+    assert "const gait = arrived || !moving || finished ? 0 : gaitEnvelope(t, a.at, motionEnd)" in walk
+    assert 'cycleFromTravel(actorWalkX(a, t)' in walk
     assert "pose.arms = carryingArms" in walk
 
 
