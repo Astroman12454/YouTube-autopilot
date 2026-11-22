@@ -21,10 +21,12 @@ VISUAL_SHOTS = frozenset({"evidence_board", "document", "timeline", "map", "cale
 OBJECTIVES = frozenset({"explain", "reveal", "compare", "connect", "locate", "sequence", "close"})
 NODE_KINDS = frozenset({"event", "place", "document", "communication",
                         "physical_object", "layout_room", "statement", "coverage", "unknown"})
-RELATIONS = frozenset({"calls", "connected_to", "same_address",
+RELATIONS = frozenset({"calls", "message_about", "same_address",
                        "same_document", "contradicts", "route_to",
                        "located_in", "spatial_relation", "occurred_before",
-                       "reported_by"})
+                       "reported_by", "mentioned_in", "present_at"})
+GENERIC_LINK_LABELS = frozenset({"related", "connected", "linked", "link",
+                                "connection", "evidence", "clue", "unknown"})
 UNSOLVED_STATUSES = frozenset({"investigation_open", "unsolved"})
 
 
@@ -83,7 +85,8 @@ def _relation_valid(r: dict, ids: set[str], claims: dict, sources: dict,
     if kind is not None and r.get("type") != kind:
         return False
     label = r.get("label")
-    if not isinstance(label, str) or not 2 <= len(label.strip()) <= 50:
+    if (not isinstance(label, str) or not 2 <= len(label.strip()) <= 50
+            or label.strip().lower() in GENERIC_LINK_LABELS):
         return False
     return _claim_is_grounded(r.get("claim_id"), claims, sources, permitted,
                               factual=r.get("type") != "contradicts")
@@ -144,8 +147,9 @@ def _eligible(module_id: str, nodes: list[dict], valid_relations: list[dict],
         # The existence of 2 notes, or a [0,1] UI link, is deliberately
         # insufficient. A separate semantic relationship must be sourced.
         return (2 <= len(nodes) <= 3 and any(r["type"] in {
-            "calls", "connected_to", "same_address", "same_document",
-            "located_in", "reported_by"} for r in valid_relations))
+            "calls", "message_about", "same_address", "same_document",
+            "located_in", "reported_by", "mentioned_in", "present_at"
+        } for r in valid_relations))
     if module_id == "contradiction_compare":
         return len(by_kind("statement")) == 2 and any(
             r["type"] == "contradicts" and
