@@ -530,6 +530,12 @@ def sanitize(anim: dict, dur: float) -> dict | None:
             b["mark"] = str(a["mark"])[:12]
         if a.get("seed") is not None:
             b["seed"] = int(a["seed"])
+        # An explicitly specified action reference allows a highlight to
+        # follow a moving actor; never infer which person the story means.
+        if (a["type"] == "evidence_highlight"
+                and type(a.get("follow_action")) is int
+                and 0 <= a["follow_action"] < 3):
+            b["follow_action"] = a["follow_action"]
         out["actions"].append(b)
     if anim.get("pixi_fx") in ("rain", "dust"):
         out["pixi_fx"] = anim["pixi_fx"]
