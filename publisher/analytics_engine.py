@@ -263,7 +263,9 @@ def analyze(snapshots,editorials=None,asof=None,durations=None,manifest_meta=Non
             "comments":item["metrics"].get("comments"),
             "like_rate":item["rates"]["like_per_view"],
             "comment_rate":item["rates"]["comment_per_view"]}
+    from retention_experiment import measure as measure_duration_trial
     return {"generated_at":asof,"method":"timestamped native/Buffer observations, no imputation of missing data",
+            "duration_experiment":measure_duration_trial(latest),
             "posts":latest,"platforms":platform_reports,"episode_comparison":dict(comparisons),
             "observed_channel_growth":observed_progress,"topics":topic_reports,
             "hashtags":hashtag_reports,"channel_progress":channel_progress,
