@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -229,8 +230,20 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     run_dir = Path(runs_dir) / sb["episode_id"]
     log = RunLogger(run_dir)
     out_dir = run_dir / "output"
+    # Persist exact engine identity in the existing manifest. The published
+    # SHA is the GitHub workflow checkout commit; never manufacture a value
+    # when a local runner has no reliable repository commit.
     manifest = {"schema_version": "1.0.0", "episode_id": sb["episode_id"], "status": "failed",
-                "ready_for_publish": False, "warnings": [], "scenes": [], "qa": {}, "disclosure": {"synthetic_media": True}}
+                "ready_for_publish": False, "warnings": [], "scenes": [], "qa": {}, "disclosure": {"synthetic_media": True},
+                "case": {"case_id": (sb.get("case") or {}).get("case_id"),
+                         "title": (sb.get("case") or {}).get("title")},
+                "engine": {"version": "orynax-narrative-evidence-v2.1",
+                           "commit": os.environ.get("GITHUB_SHA") or os.environ.get("ORYNAX_ENGINE_COMMIT"),
+                           "render_style": (sb.get("style") or {}).get("render_style"),
+                           "visual_variant": (sb.get("style") or {}).get("look"),
+                           "scene_types": [sc.get("shot_type") for sc in sb.get("scenes") or []],
+                           "narrative_modules": []},
+                "experiment": sb.get("experiment") if isinstance(sb.get("experiment"), dict) else None}
 
     def finish(status: str) -> dict:
         manifest["status"] = status
@@ -411,6 +424,15 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
             manifest["errors"] = [f"evidence scene compilation failed: {str(err)[:240]}"]
             log.log("evidence_scene_error", errors=manifest["errors"])
             return finish("review_required")
+
+    # Record the modules actually selected after validation and director
+    # processing, not only modules requested by the source storyboard.
+    manifest["engine"]["scene_types"] = [sc.get("shot_type") for sc in sb.get("scenes") or []]
+    manifest["engine"]["narrative_modules"] = [
+        {"scene_id": sc.get("scene_id"), "module": (sc.get("board") or {}).get("narrative_v2", {}).get("module")}
+        for sc in sb.get("scenes") or []
+        if isinstance((sc.get("board") or {}).get("narrative_v2"), dict)
+    ]
 
     # Phase 10: one unified, conservative pre-render release decision.
     # Historical contradictions, unsupported evidence props and unsafe
