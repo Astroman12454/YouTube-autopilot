@@ -54,7 +54,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           ORYNAX_ANIMATION: 'on'
           ORYNAX_AV3: 'on'
-          ORYNAX_EXPERIMENTAL: '1'
+          ORYNAX_EXPERIMENTAL: '0'
           IMAGE_BUDGET_USD: '0'
         run: |
           python -m video_engine.generator \
