@@ -192,3 +192,21 @@ def test_editor_preference_cannot_force_ineligible_module():
     sb, scene = story([node(1, "communication", channel="telephone")],
                       objective="reveal", preference="contradiction_compare")
     assert design_plan(sb, scene)["module"] == "call_trace"
+
+
+
+def test_cosmetic_generic_link_is_rejected_even_with_a_source():
+    sb, scene = story([node(1, "document"), node(2, "document")],
+                      [relation(kind="same_document", label="RELATED")],
+                      objective="connect")
+    result = design_plan(sb, scene)
+    assert result["status"] == "needs_editorial_input"
+    scene["narrative_evidence"]["relations"][0]["label"] = "Both refer to the same letter"
+    assert design_plan(sb, scene)["module"] == "real_connection_board"
+
+
+def test_vague_connected_to_is_not_an_approved_relationship_type():
+    sb, scene = story([node(1, "document"), node(2, "document")],
+                      [relation(kind="connected_to", label="Two things are somehow linked")],
+                      objective="connect")
+    assert design_plan(sb, scene)["status"] == "needs_editorial_input"
