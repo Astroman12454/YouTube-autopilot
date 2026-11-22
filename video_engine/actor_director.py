@@ -386,6 +386,19 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     libprop = asset_library.prop_for(seg) if obj == "bundle" else None
     if libprop:
         obj = "lib"
+    # Two distinct, ordered actions are justified only when the narration
+    # explicitly says an identifiable object was picked up and then carried
+    # away. Short shots keep the original single-action direction.
+    pickup_match, departure_match = V["take"].search(seg), V["walk"].search(seg)
+    sequence_pickup_walk = (
+        not forced and verb == "walk" and dur >= 6.2
+        and obj in ("painting", "cash", "papers", "briefcase", "bag")
+        and pickup_match is not None and departure_match is not None
+        and pickup_match.start() < departure_match.start()
+        and bool(V["carry"].search(seg))
+    )
+    if sequence_pickup_walk:
+        verb = "take"
     portrait = "gioconda" if "mona lisa" in (seg + " " + str((sb.get("case") or {}).get("title", ""))).lower() else None
     look = costume.look_for(sb, main)
     seed = sum(map(ord, str(main.get("cast_id")))) % 17
@@ -454,7 +467,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         sfx += _verb_sfx(typ, a, dur)
     elif verb == "take":
         at = min(_cue(words, V["take"], lead, dur, 0.4), 0.6)
-        d = round(max(3.0, dur - at - 0.2), 2)
+        d = round(3.0 if sequence_pickup_walk else max(3.0, dur - at - 0.2), 2)
         a = {"type": "actor_take", "at": at, "dur": d, "kind": obj, "portrait": portrait, "y": floor, **base}
         if premium and setting == "gallery_interior":
             ox, oy = SET_ANCHORS[setting]["painting"]
@@ -481,6 +494,28 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         else:
             sfx += _steps(0.1, 1.1, dur, -15, sound=_floor_sound(setting))
         actions.append(a)
+        if sequence_pickup_walk and a["type"] == "actor_take":
+            # Same cast, same physical prop, same scene; automatic handoff.
+            walk_at = round(at + d + 0.08, 2)
+            walk_time = max(0, dur - walk_at - 0.12)
+            scale = float(a.get("scale", ms))
+            face = int(a["face"])
+            half = _obj_half(a)
+            pickup_x = float(a["ox"]) - face * (half + 65 + 70) * scale / W
+            pickup_x = max(0.02, min(0.98, pickup_x))
+            destination = max(0.14, min(0.86, pickup_x + face * 0.18))
+            distance = abs(destination - pickup_x) * W
+            if walk_time >= 1.5 and distance >= 75:
+                period = max(0.85, min(1.35, STRIDE * scale * 0.65 * walk_time / distance))
+                walk = {"type": "actor_walk", "at": walk_at,
+                        "dur": round(walk_time, 2), "x": round(pickup_x, 4),
+                        "x2": round(destination, 4), "y": a.get("y", floor),
+                        "scale": scale, "period": round(period, 3), "amp": 0.65,
+                        "carry": True, "kind": a["kind"], "portrait": a.get("portrait"),
+                        "look": look, "seed": seed, "face": face, "expr": "focused",
+                        "handoff_from": len(actions) - 1, "why": "narrated_take_then_leave"}
+                actions.append(walk)
+                sfx += _steps(walk_at, period, dur, -16, sound=_floor_sound(setting))
     elif verb == "stash":
         cont = _kind(seg, CONTAINERS)
         d = round(max(3.4, dur - 0.3), 2)
