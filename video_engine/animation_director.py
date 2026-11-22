@@ -513,6 +513,12 @@ def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx
     # 1) candidatos por palabra clave, con el instante en que se dicen
     cands = []
     for action, kws, prio in RULES:
+        if action == "ink_morph":
+            # A verb like 'discovered' does not authorize a shapeless
+            # blob to grow inside a crime reconstruction. The ink morph
+            # remains available only as an explicitly authored/approved
+            # storyboard animation with a meaningful visual target.
+            continue
         hits = [kw for kw in kws if re.search(r"\b" + re.escape(kw) + r"(s|es|ed|d|ing)?\b", low)]
         if not hits:
             continue
