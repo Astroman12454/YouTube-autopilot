@@ -510,13 +510,18 @@ def direct(sb: dict, log=None, models: list[str] | None = None) -> tuple[dict, l
                              "fallbacks": fallbacks, "qa": qa}
     historical_flags = [w for h in historical_reports for w in h["warnings"]]
     high = ([f for f in fallbacks if f["severity"] == "high"]
-            + [q for q in qa if q["severity"] == "high"]
-            + [w for w in historical_flags if w["severity"] == "high"])
+            + [q for q in qa if q["severity"] == "high"])
+    historical_high = [w for w in historical_flags if w["severity"] == "high"]
     for f in high:   # §16: impacto alto → se señala para posible nuevo render
         notes.append(f"⚠ {f['scene_id']}: falta '{f.get('missing')}' sin pieza equivalente — revisar la escena")
+    for h in historical_reports:
+        for w in h["warnings"]:
+            if w["severity"] == "high":
+                notes.append(f"⚠ {h['scene_id']}: coherencia histórica — {w['code']}: {w['detail']}")
     if fallbacks or qa or historical_flags or historical_qa:
         notes.append(f"revisión visual: {len(fallbacks)} sustituciones, {len(qa)} avisos de QA, "
-                     f"{len(historical_flags) + len(historical_qa)} alertas históricas, {len(high)} de impacto alto")
+                     f"{len(historical_flags) + len(historical_qa)} alertas históricas, "
+                     f"{len(high) + len(historical_high)} de impacto alto")
     notes.append(f"director visual ({used}): {done}/{len(targets)} escenas compuestas · tónica {mood}")
     if log:
         log.log("scene_director", model=used, composed=done, total=len(targets))
