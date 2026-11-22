@@ -35,5 +35,19 @@ Responde a Luis en español. Proyecto: Shorts verticales de true crime generados
 
 ## Límites
 - No publiques, no toques `publisher/approvals/` ni MP4 aprobados, no hagas push a `renders` salvo pilotos.
-- Sin servicios de pago ni credenciales en el código. Rama propia para cada cambio; PR solo si Luis lo pide.
+- Sin servicios de pago ni credenciales en el código. **Instrucción actual de Luis (22-11-2026): las mejoras completadas del motor se integran directamente en main y se prueban después.** No publicar ni alterar vídeos aprobados sin orden explícita.
 - Consumo de Claude: `scripts/dev/claude_usage_report.sh` (ccusage, local y sin red).
+
+
+## Narrative Evidence Engine v2 (22-11-2026)
+- Diez módulos Remotion reales en video_engine/render3d/src/NarrativeEvidence.tsx,
+  conectados a Board2D.tsx, evidence_scenes.py y evidence_motion.py.
+- Para los próximos storyboards, seleccionar scene.narrative_evidence con
+  objective + idea + nodes + relations y afirmaciones por claim_id y fuente.
+  Ver video_engine/INTERFACE.md y NARRATIVE_EVIDENCE_ARCHITECTURE.md.
+- Evitar paneles sin contenido narrativo: nunca convertir board.links=[0,1]
+  en relación real. El renderizador no muestra esos enlaces legacy.
+- No inventar cartas, fechas, citas, rutas, planos ni conexiones históricas;
+  rechazar los módulos v2 cuando no existan datos sustentados.
+- La compilación y los tests de fotogramas sintéticos no sustituyen
+  inspección editorial de un vídeo real antes de publicarlo.
