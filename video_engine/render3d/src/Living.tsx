@@ -440,7 +440,7 @@ export const EvidenceHighlights: React.FC<{
   t: number;
   project: (x: number, y: number, layer: "back" | "mid" | "front") => [number, number, number];
 }> = ({anim, t, project}) => {
-  const actions = anim?.actions ?? [];
+  const actions = resolveContinuity(anim?.actions ?? []);
   const marks = actions.flatMap((a, i) => {
     if (a.type !== "evidence_highlight" || t < a.at) return [];
     const resolved = trackedHighlight(a, actions, t);
@@ -472,6 +472,30 @@ export const EvidenceHighlights: React.FC<{
   </svg>;
 };
 
+/** Connect unambiguous pickup→carry pairs within the SAME shot automatically.
+ * Never guess an identity or carry state: both actions must name the same item
+ * and actor, occur consecutively in time, and share the same camera layer.
+ * When anything is ambiguous, leave the storyboard untouched. */
+const resolveContinuity = (actions: Action[]): Action[] => actions.map((walk, index) => {
+  if (walk.type !== "actor_walk" || !walk.carry || walk.handoff_from != null
+      || !walk.kind || walk.seed == null || typeof walk.look !== "string") return walk;
+  const candidates = actions.map((take, i) => ({take, i})).filter(({take, i}) => {
+    if (i === index || take.type !== "actor_take" || take.seed !== walk.seed
+        || take.look !== walk.look || take.kind !== walk.kind
+        || (take.layer ?? "fg") !== (walk.layer ?? "fg")) return false;
+    const finish = take.at + (take.dur ?? 4);
+    // Tight gap: avoid joining unrelated actions or scenes across an edit.
+    if (finish > walk.at + .02 || walk.at - finish > .75) return false;
+    // Library props with the same generic kind still need the same asset.
+    if (walk.kind === "lib" && (!walk.asset_file || take.asset_file !== walk.asset_file)) return false;
+    return true;
+  });
+  if (candidates.length !== 1) return walk;
+  const link = {...walk, handoff_from: candidates[0].i};
+  // Keep the explicit handoff's stronger orientation/geometry safeguards.
+  return linkedCarry(link, actions) ? link : walk;
+});
+
 /** Only explicitly linked actions inside one shot can hand off a prop.
  * Independent storyboards/scenes never inherit positions or hidden objects. */
 const linkedCarry = (walk: Action, actions: Action[]): Action | null => {
@@ -495,7 +519,7 @@ const linkedCarry = (walk: Action, actions: Action[]): Action | null => {
 };
 
 export const WorldActions: React.FC<{ anim?: Animation | null; t: number; layer?: "bg" | "fg" | "front" }> = ({ anim, t, layer }) => {
-  const actions = anim?.actions ?? [];
+  const actions = resolveContinuity(anim?.actions ?? []);
   return <g>{actions.map((a, i) => {
     if (!WORLD[a.type] || (layer ? (a.layer ?? "fg") !== layer : a.layer === "front")) return null;
     // The pickup owns the prop until the linked walk begins, then disappears.
