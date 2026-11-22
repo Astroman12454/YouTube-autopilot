@@ -3,3 +3,5 @@ Episode: 2026-11-19-baby-face-nelson-1934-01-en
 New render: feature branch engine, English, Remotion 9:16.
 If QA passes, schedule same completed MP4 on YouTube Shorts, TikTok and Instagram Reels for Monday 2026-11-23 11:00 Europe/Madrid.
 No duplicate posts; if any QA fails, do not schedule.
+
+Correction: re-dispatch with ORYNAX_EXPERIMENTAL=0 so visual-QA-approved production may be scheduled; first push was experimental-only. This is the authoritative release attempt.
