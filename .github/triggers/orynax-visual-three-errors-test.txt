@@ -15,3 +15,5 @@ Step 2 physics: surface extent, actual support contact, full test_physics and Ty
 Step 2 focused CI rerun: test_physical_layout and geometry-related legacy physics tests; skip legacy actor source string assertions.
 
 STEP 2: physical support regression, same layer host, edge placement, no fabricated furniture, no rendering.
+
+STEP 3: cinematic 2-clue evidence family, sourced-only links, Remotion TypeScript compilation. No render.
