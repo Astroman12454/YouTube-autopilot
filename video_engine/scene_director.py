@@ -23,7 +23,7 @@ FLOOR_TYPES = ["table", "desk", "counter", "chair", "armchair", "sofa", "bed", "
                "boat", "raft", "rug", "coat_rack", "stretcher", "podium", "dummy_bed", "raincoat_raft", "ladder", "shredder",
                "file_boxes", "camera_tripod", "marquee", "vault_door", "farmhouse", "rustic_table", "stool",
                "rustic_chest", "hay_bale", "oil_lantern", "farm_mattock", "mud_tracks", "old_latch",
-               "horse_cart", "gas_streetlamp", "church_pew", "cinema_seats", "diner_booth",
+               "wood_cabin", "period_shopfront", "horse_cart", "gas_streetlamp", "church_pew", "cinema_seats", "diner_booth",
                "rail_tracks", "evidence_marker", "chess_table", "garage_workbench"]
 TOP_TYPES = ["phone", "typewriter", "desk_lamp", "papers", "cash", "bottle", "computer_crt", "cash_register", "radio",
              "ashtray", "briefcase", "spoon_tools", "dummy_head", "ledger", "headphones", "magnifier", "ransom_note",
