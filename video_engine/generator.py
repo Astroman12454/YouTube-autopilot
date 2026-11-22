@@ -273,6 +273,19 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         log.log("visual_gate_blocking", **f)
     manifest["visual_fallbacks"] = vnotes
     manifest["warnings"] += vwarns
+    # Composition director: evaluate true 9:16 occupancy and permitted crop
+    # repairs after staging validation, before audio/video generation.
+    # Never invent props or reposition the cast; preserve locked staging.
+    from .composition_director import direct as compose_portrait
+    sb, portrait_report = compose_portrait(sb)
+    manifest["composition"] = portrait_report
+    if portrait_report["review"]:
+        manifest["warnings"].append(
+            "Composición a revisar (sin bloqueo automático): " +
+            ", ".join(str(sid) for sid in portrait_report["review"])
+        )
+    log.log("composition_director", repairs=portrait_report["repairs"],
+            review=portrait_report["review"])
     for n in vnotes:
         log.log("visual_fallback", note=n)
 
