@@ -7,14 +7,15 @@ def _scene(prompt=""):
             "visual_prompt": prompt, "staging": {"setting": "interior"}}
 
 
-def test_camera_conveys_investigation_and_avoids_repeated_push():
+def test_camera_avoids_unverified_keyword_only_closeups():
     sc = _scene()
-    assert select_camera_pattern(sc, "They found a fingerprint", None, None, 0, "mystery") == "push"
-    assert select_camera_pattern(sc, "They found a fingerprint", None, "push", 1, "mystery") == "drift"
+    assert select_camera_pattern(sc, "They found a fingerprint", None, None, 0, "mystery") == "drift"
+    assert select_camera_pattern(sc, "They found a fingerprint", None, "drift", 1, "mystery") == "hold"
 
 
 def test_location_establishing_and_aftermath_have_different_intentions():
     sc = _scene()
+    sc["staging"] = {"setting": "generated", "spec": {"kind": "exterior", "items": []}}
     assert select_camera_pattern(sc, "They arrived at the island", None, None, 0, "mystery") == "pan_right"
     assert select_camera_pattern(sc, "He vanished forever", None, None, 0, "mystery") == "pull"
 
