@@ -286,6 +286,32 @@ const CONTAINER: Record<string, { w: number; h: number; body: string; band: stri
   crate: { w: 280, h: 190, body: "#9a7a4e", band: "#6e5236" },
   suitcase: { w: 300, h: 110, body: "#6b4a2e", band: "#3a2618" },
 };
+/** Shared scene-space center for an object being put into a container.
+ * Return null once hidden; a tracked ring must disappear with the evidence. */
+export function stashObjectAt(a: AA, t: number): [number, number] | null {
+  const state = stashState(a, t);
+  if (state.sink >= .98) return null;
+  const container = CONTAINER[a.container ?? "trunk"] ? a.container ?? "trunk" : "trunk";
+  const box = CONTAINER[container];
+  const tx = (a.cx ?? .63) * W, ty = (a.cy ?? .8) * H;
+  const scale = a.scale ?? .95;
+  const actorX = tx - box.w / 2 - 150 * scale, actorY = ty + 8;
+  const [, halfHeight] = objDim(a);
+  const isSafe = container === "safe";
+  const mouth: [number, number] = isSafe ? [tx, ty - box.h / 2] : [tx - 20, ty - box.h];
+  const initial: [number, number] = [actorX + 95 * scale, actorY - halfHeight * .8];
+  const lifted: [number, number] = [mouth[0], mouth[1] - 90];
+  const lowered: [number, number] = [mouth[0], mouth[1] + (isSafe ? 0 : 50)];
+  return [lerp(lerp(initial[0], lifted[0], state.carry), lowered[0], state.sink),
+          lerp(lerp(initial[1], lifted[1], state.carry), lowered[1], state.sink)];
+}
+
+/** Exact held-object location used by the take animation, in world pixels. */
+export function takenObjectAt(a: AA, t: number): [number, number] {
+  const state = takeState(a, t);
+  return [state.fx, state.fy];
+}
+
 function actorStash(a: AA, t: number) {
   const kind = CONTAINER[a.container ?? "trunk"] ? a.container ?? "trunk" : "trunk";
   const C = CONTAINER[kind];
@@ -311,7 +337,7 @@ function actorStash(a: AA, t: number) {
   const [ow, ob] = objDim(a);
   // el objeto espera APOYADO en el suelo junto a la persona mientras abre (antes flotaba ante el pecho sin sujeción)
   const b0: [number, number] = [ax + 95 * s, ay - ob * 0.8], b1: [number, number] = [mouth[0], mouth[1] - 90], b2: [number, number] = [mouth[0], mouth[1] + (isSafe ? 0 : 50)];
-  const bx = lerp(lerp(b0[0], b1[0], carry), b2[0], sink), by = lerp(lerp(b0[1], b1[1], carry), b2[1], sink);
+  const [bx, by] = stashObjectAt(a, t) ?? b2;
   const inside = sink > 0.98;
   // Cambio continuo tapa → objeto → tapa: antes la mano saltaba instantáneamente
   // entre destinos en u=0.32 y u=0.70, aunque el bulto aún no se había movido.
