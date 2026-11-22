@@ -1,0 +1,232 @@
+"""Design-only prototype for the ORYNAX Narrative Evidence Engine v2.
+
+This file is NOT wired into evidence_scenes.py or the Remotion renderers.
+It validates proposed narrative evidence modules against source-backed
+storyboard data. It does not generate videos, call APIs, write files or
+alter authored board geometry. The new visual modules remain to be built.
+
+Unlike the current \`evidence_duo\`, a relation here MUST have a readable
+semantic label and a separate cited relationship claim; [0, 1] is NOT
+evidence of a link.
+"""
+from __future__ import annotations
+
+from copy import deepcopy
+import json
+from pathlib import Path
+from typing import Any
+
+CONTRACT_PATH = Path(__file__).with_name("NARRATIVE_EVIDENCE_MODULES.json")
+VISUAL_SHOTS = frozenset({"evidence_board", "document", "timeline", "map", "calendar"})
+OBJECTIVES = frozenset({"explain", "reveal", "compare", "connect", "locate", "sequence", "close"})
+NODE_KINDS = frozenset({"event", "place", "document", "communication",
+                        "physical_object", "layout_room", "statement", "coverage", "unknown"})
+RELATIONS = frozenset({"calls", "connected_to", "same_address",
+                       "same_document", "contradicts", "route_to",
+                       "located_in", "spatial_relation", "occurred_before",
+                       "reported_by"})
+UNSOLVED_STATUSES = frozenset({"investigation_open", "unsolved"})
+
+
+def contract() -> dict:
+    return json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
+
+
+def _claims(sb: dict) -> dict[str, dict]:
+    return {c["claim_id"]: c for c in sb.get("claims") or []
+            if isinstance(c, dict) and isinstance(c.get("claim_id"), str)}
+
+
+def _sources(sb: dict) -> dict[str, dict]:
+    return {s["source_id"]: s for s in sb.get("sources") or []
+            if isinstance(s, dict) and isinstance(s.get("source_id"), str)
+            and isinstance(s.get("url"), str) and s["url"].startswith(("https://", "http://"))}
+
+
+def _scene_claim_ids(sb: dict, scene: dict) -> set[str]:
+    ids = set((scene.get("evidence_basis") or {}).get("claim_ids") or [])
+    for seg in (sb.get("narration") or {}).get("segments") or []:
+        if isinstance(seg, dict) and seg.get("scene_id") == scene.get("scene_id"):
+            ids.update(seg.get("claim_ids") or [])
+    return {x for x in ids if isinstance(x, str)}
+
+
+def _claim_is_grounded(cid: str | None, claims: dict, sources: dict, permitted: set[str],
+                       *, factual: bool = True) -> bool:
+    if not cid or cid not in permitted or cid not in claims:
+        return False
+    item = claims[cid]
+    st = item.get("status")
+    if factual and st != "verified_fact":
+        return False
+    if not factual and st not in {"verified_fact", "reported_allegation"}:
+        return False
+    if st == "reported_allegation" and not item.get("attribution"):
+        return False
+    ids = item.get("source_ids") or []
+    if not isinstance(ids, list) or not ids or any(i not in sources for i in ids):
+        return False
+    if item.get("impact") == "high" and st == "verified_fact":
+        linked = [sources[i] for i in ids]
+        independent = {s.get("independence_group") or s["source_id"] for s in linked}
+        if not any(s.get("primary") for s in linked) and len(independent) < 2:
+            return False
+    return True
+
+
+def _relation_valid(r: dict, ids: set[str], claims: dict, sources: dict,
+                    permitted: set[str], kind: str | None = None) -> bool:
+    if not isinstance(r, dict) or r.get("from") not in ids or r.get("to") not in ids:
+        return False
+    if r["from"] == r["to"] or r.get("type") not in RELATIONS:
+        return False
+    if kind is not None and r.get("type") != kind:
+        return False
+    label = r.get("label")
+    if not isinstance(label, str) or not 2 <= len(label.strip()) <= 50:
+        return False
+    return _claim_is_grounded(r.get("claim_id"), claims, sources, permitted,
+                              factual=r.get("type") != "contradicts")
+
+
+def _all_nodes_valid(nodes: list[dict], claims: dict, sources: dict, permitted: set[str]) -> bool:
+    if not nodes or len(nodes) > 5:
+        return False
+    seen = set()
+    for n in nodes:
+        if not isinstance(n, dict):
+            return False
+        nid, label, kind = n.get("id"), n.get("label"), n.get("kind")
+        if not isinstance(nid, str) or not nid or nid in seen or kind not in NODE_KINDS:
+            return False
+        seen.add(nid)
+        if not isinstance(label, str) or not 2 <= len(label.strip()) <= 85:
+            return False
+        if not isinstance(n.get("meta", {}), dict):
+            return False
+        # Two attributed contradictory accounts may be reported allegations;
+        # all other evidence nodes need factual sources. A question is backed
+        # by a verified statement that the answer remains unestablished.
+        if not _claim_is_grounded(n.get("claim_id"), claims, sources, permitted,
+                                  factual=kind != "statement"):
+            return False
+    return True
+
+
+def _eligible(module_id: str, nodes: list[dict], valid_relations: list[dict],
+              sb: dict, claims: dict, sources: dict, permitted: set[str]) -> bool:
+    by_kind = lambda kind: [n for n in nodes if n["kind"] == kind]
+    meta = lambda n: n.get("meta") or {}
+    if module_id == "timeline_build":
+        events = by_kind("event")
+        ordering = [meta(n).get("order") for n in events]
+        return 2 <= len(events) <= 4 and all(type(x) is int and x >= 0 for x in ordering) and len(set(ordering)) == len(ordering)
+    if module_id == "map_route":
+        pts = by_kind("place")
+        return 2 <= len(pts) <= 3 and all(
+            isinstance(meta(n).get("place_label"), str) and meta(n)["place_label"].strip()
+            and meta(n).get("location_approved") is True for n in pts)
+    if module_id == "document_reveal":
+        return len(by_kind("document")) == 1 and bool(meta(by_kind("document")[0]).get("document_type"))
+    if module_id == "call_trace":
+        cs = by_kind("communication")
+        return len(cs) == 1 and meta(cs[0]).get("channel") in {"telephone", "telegram", "letter", "message"}
+    if module_id == "object_reveal":
+        obj = by_kind("physical_object")
+        return len(obj) == 1 and _claim_is_grounded(meta(obj[0]).get("significance_claim_id"),
+                  claims, sources, permitted)
+    if module_id == "layout_explain":
+        rooms = by_kind("layout_room")
+        return (2 <= len(rooms) <= 3 and
+                any(r["type"] == "spatial_relation" for r in valid_relations)
+                and all(meta(n).get("plan_source_id") in sources for n in rooms))
+    if module_id == "real_connection_board":
+        # The existence of 2 notes, or a [0,1] UI link, is deliberately
+        # insufficient. A separate semantic relationship must be sourced.
+        return (2 <= len(nodes) <= 3 and any(r["type"] in {
+            "calls", "connected_to", "same_address", "same_document",
+            "located_in", "reported_by"} for r in valid_relations))
+    if module_id == "contradiction_compare":
+        return len(by_kind("statement")) == 2 and any(
+            r["type"] == "contradicts" and
+            isinstance(r.get("topic"), str) and r["topic"].strip()
+            for r in valid_relations)
+    if module_id == "media_escalation":
+        reports = by_kind("coverage")
+        ordering = [meta(n).get("order") for n in reports]
+        return (2 <= len(reports) <= 3 and
+                all(type(x) is int and x >= 0 and
+                    isinstance(meta(n).get("publication"), str) and
+                    meta(n)["publication"].strip() and
+                    isinstance(meta(n).get("date_label"), str) and
+                    meta(n)["date_label"].strip() for n, x in zip(reports, ordering))
+                and len(set(ordering)) == len(ordering))
+    if module_id == "unsolved_questions":
+        issues = by_kind("unknown")
+        official = (sb.get("case") or {}).get("judicial_status_source_ids") or []
+        return (1 <= len(issues) <= 3 and
+                (sb.get("case") or {}).get("judicial_status") in UNSOLVED_STATUSES
+                and bool(official) and all(x in sources for x in official))
+    return False
+
+
+def design_plan(sb: dict, scene: dict) -> dict[str, Any]:
+    """Pure, deterministic, non-rendering preview of an evidence-module choice.
+
+    The existing production planner remains unchanged. This prototype requires
+    explicit v2 inputs; legacy boards without them receive an upgrade-needed
+    response, not an invented semantic relationship.
+    """
+    if scene.get("shot_type") not in VISUAL_SHOTS:
+        return {"status": "out_of_scope", "module": None,
+                "reason": "Actor/action shots are not changed by the evidence engine."}
+    proposed = scene.get("narrative_evidence")
+    if not isinstance(proposed, dict):
+        return {"status": "legacy_requires_migration", "module": None,
+                "reason": "The legacy board lacks narrative evidence input; do not infer links from indices."}
+    requested = proposed.get("objective")
+    idea = proposed.get("idea")
+    if requested not in OBJECTIVES or not isinstance(idea, str) or not 8 <= len(idea.strip()) <= 160:
+        return {"status": "needs_editorial_input", "module": None,
+                "reason": "One coherent, explicit narrative objective is required."}
+    claims, sources, permitted = _claims(sb), _sources(sb), _scene_claim_ids(sb, scene)
+    nodes = proposed.get("nodes") or []
+    if not isinstance(nodes, list) or not _all_nodes_valid(nodes, claims, sources, permitted):
+        return {"status": "needs_editorial_input", "module": None,
+                "reason": "Every visible evidence node needs a nonduplicated label and attributed source-backed scene claim."}
+    ids = {n["id"] for n in nodes}
+    provided = proposed.get("relations") or []
+    if not isinstance(provided, list):
+        return {"status": "needs_editorial_input", "module": None,
+                "reason": "Relations must be an array of explicitly sourced, typed edges."}
+    valid_relations = [r for r in provided if _relation_valid(r, ids, claims, sources, permitted)]
+    # Invalid edges may not be silently dropped and redrawn as something else:
+    if len(valid_relations) != len(provided):
+        return {"status": "needs_editorial_input", "module": None,
+                "reason": "A proposed connection has no valid named relationship and supporting claim."}
+    config = contract()
+    candidates = [m for m in config["modules"]
+                  if requested in m["objectives"]
+                  and _eligible(m["id"], nodes, valid_relations, sb, claims, sources, permitted)]
+    if not candidates:
+        return {"status": "no_eligible_module", "module": None,
+                "reason": "No dynamic scene explains these sourced facts without an unsupported inference.",
+                "fallback": "single_sourced_fact_or_non_evidence_shot"}
+    # Strong semantic fit first. Editorial preference only resolves a tie;
+    # no randomness, no source rewriting and no appearance-based scoring.
+    choice = next((m for m in candidates if m["id"] == proposed.get("preferred_module")), candidates[0])
+    output = {
+        "status": "design_selected_not_renderable", "module": choice["id"],
+        "objective": requested, "idea": idea.strip(),
+        "node_ids": [n["id"] for n in nodes],
+        "relation_labels": [r["label"].strip() for r in valid_relations],
+        "visual_output": deepcopy(choice["visual_output"]),
+        "animation_beats": deepcopy(choice["animation_beats"]),
+        "sound_design": deepcopy(choice["sfx"]),
+        "safety_rules": deepcopy(choice["guards"]),
+        "disclosure": "ILLUSTRATIVE • NOT ORIGINAL EVIDENCE",
+        "render_ready": False,
+    }
+    if choice["id"] == "map_route":
+        output["draw_route"] = any(r["type"] == "route_to" for r in valid_relations)
+    return output
