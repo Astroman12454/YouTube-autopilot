@@ -14,7 +14,7 @@ SUPPORT_HALF = {"table": 170, "desk": 200, "counter": 300, "cabinet": 110, "dumm
 SOLIDS_HALF = {"table": 170, "desk": 200, "counter": 300, "cabinet": 110,
                "bed": 300, "sofa": 260, "safe": 120, "crate": 100,
                "car_sedan": 280, "car_police": 280, "van": 300,
-               "horse_cart": 300, "cinema_seats": 260, "diner_booth": 305,
+               "wood_cabin": 290, "period_shopfront": 330, "horse_cart": 300, "cinema_seats": 260, "diner_booth": 305,
                "church_pew": 300, "chess_table": 220, "garage_workbench": 300}
 # A briefcase can be placed on the floor as a deliberate prop; a phone or
 # typewriter on bare ground is a strong signal of an unsupported set.
