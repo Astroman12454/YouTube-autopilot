@@ -13,6 +13,7 @@ import React from "react";
 import { Easing, staticFile } from "remotion";
 import { Actor, Expr, LOOKS, Look, Pose, kneelPose, sitPose, standPose, walkPose } from "./Actor";
 import { Portrait } from "./Sets2D";
+import { cycleFromTravel, environmentTravel, gaitEnvelope } from "./HumanMotion";
 import type { Action } from "./Living";
 
 const W = 1080, H = 1920, INK = "#231c18";
@@ -90,7 +91,7 @@ export function walkScroll(a: AA, t: number) {
   // Use the very same rendered translation as the walking actor.
   // Previously scenery scrolled at a fixed stride-rate even after the actor
   // reached x2, making corridors slide under stationary feet.
-  return (actorWalkX(a, t) - (a.x ?? 0.3) * W) * 0.9;
+  return environmentTravel(actorWalkX(a, t), (a.x ?? 0.3) * W);
 }
 /** Shared position resolver for the actor and any object-locked highlight.
  * Keep this formula identical to the actual rendered horizontal motion. */
@@ -133,7 +134,7 @@ function actorWalk(a: AA, t: number) {
   // stride speed used by normal walks. Advance foot phase from real travel
   // so legs and root motion cannot disagree about travelled distance.
   const ph = moving ? (a.scroll
-    ? Math.abs(actorWalkX(a, t) - (a.x ?? 0.3) * W) / (STRIDE * Math.max(0.1, s) * Math.max(0.35, amp))
+    ? cycleFromTravel(actorWalkX(a, t), (a.x ?? 0.3) * W, STRIDE * Math.max(0.1, s) * Math.max(0.35, amp))
     : (t - a.at) / per) : 0;
   const dir = (a.x2 ?? 0.8) >= (a.x ?? 0.2) ? 1 : -1;
   const x = actorWalkX(a, t);
@@ -155,9 +156,7 @@ function actorWalk(a: AA, t: number) {
   // Do not teleport the knees/arms to idle at the exact arrival frame.
   const motionEnd = a.scroll ? a.at + (a.dur ?? 4)
     : a.at + Math.abs(stopX - (a.x ?? 0.2) * W) * per / (STRIDE * Math.max(0.1, s) * Math.max(0.1, amp));
-  const gait = arrived || !moving || finished ? 0
-    : Math.max(0, Math.min(io(seg(t, a.at, a.at + .18)),
-                           1 - io(seg(t, motionEnd - .24, motionEnd))));
+  const gait = arrived || !moving || finished ? 0 : gaitEnvelope(t, a.at, motionEnd);
   const idle = standPose(t, a.carry ? carryingArms : undefined);
   const legs = base.legs.map(([th, kn], i) => [
     lerp(idle.legs[i][0], th * amp, gait),
