@@ -90,6 +90,10 @@ def preflight(sb: dict) -> tuple[dict, list[str], list[str]]:
                 or (shot == "evidence_board" and len(b.get("items") or []) < 1)
                 or (shot == "calendar" and not b.get("date"))
             )
+            if empty and sc.get("narrative_evidence") is not None:
+                # v2 stores its verified facts under narrative_evidence;
+                # do not convert valid motion scenes to an empty reconstruction.
+                continue
             if empty:
                 # Antes se sustituía por una tarjeta de título negra ("CASE FILE 04"): era la causa principal de
                 # los fotogramas vacíos de la auditoría del 19/11. Ahora el plano pasa a una reconstrucción
