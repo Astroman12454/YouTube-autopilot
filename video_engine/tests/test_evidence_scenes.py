@@ -18,9 +18,57 @@ def test_fact_counts_are_not_padded_to_three():
         evidence_scenes.direct_evidence(sb)
         board = scene["board"]
         assert len(board["items"]) == n
-        assert board["evidence_family"] == ("case_file" if n <= 2 else "evidence_board")
+        assert board["evidence_family"] == ("case_file" if n <= 2 else "evidence_triptych" if n == 3 else "evidence_board")
         if n >= 3:
             assert len(board["layout_positions"]) == n
+
+
+def test_three_sourced_unconnected_clues_get_distinct_triptych():
+    scene = {"scene_id": "c01", "shot_type": "evidence_board", "board": {
+        "title": "CASE FILE",
+        "items": [{"type": "document", "text": "Recorded fact A"},
+                  {"type": "note", "text": "Recorded fact B"},
+                  {"type": "note", "text": "Recorded fact C"}]}}
+    original = copy.deepcopy(scene["board"]["items"])
+    evidence_scenes.direct_evidence({"case": {"title": "Case"}, "scenes": [scene]})
+    assert scene["board"]["evidence_family"] == "evidence_triptych"
+    assert scene["board"]["items"] == original
+    assert "links" not in scene["board"]
+
+
+def test_documented_links_keep_actual_board_without_inventing_new_connections():
+    items = [{"type": "note", "text": str(i)} for i in range(3)]
+    scene = {"shot_type": "evidence_board", "board": {
+        "items": items, "links": [[0, 2]]}}
+    evidence_scenes.direct_evidence({"scenes": [scene]})
+    assert scene["board"]["evidence_family"] == "evidence_board"
+    assert scene["board"]["links"] == [[0, 2]]
+
+
+def test_invalid_legacy_self_link_cannot_select_connected_layout():
+    scene = {"shot_type": "evidence_board", "board": {
+        "items": [{"type": "note", "text": "A"}, {"type": "note", "text": "B"}],
+        "links": [[0, 0]]}}
+    evidence_scenes.direct_evidence({"scenes": [scene]})
+    assert scene["board"]["evidence_family"] == "case_file"
+
+
+def test_routes_require_author_supplied_indices_not_faux_connections():
+    source = (REPO / "video_engine/render3d/src/EvidenceSpecials.tsx").read_text()
+    board = (REPO / "video_engine/render3d/src/Board2D.tsx").read_text()
+    assert "const route=(p.route??[])" in source
+    assert "const route = (props.route ?? [])" in board
+    assert "p.route??pts.map" not in source
+    assert "props.route : pts.map" not in board
+
+
+def test_triptych_renderer_has_mobile_composition_and_no_fake_connections():
+    src = (REPO / "video_engine/render3d/src/EvidenceTriptych.tsx").read_text()
+    board = (REPO / "video_engine/render3d/src/Board2D.tsx").read_text()
+    assert "export const EvidenceTriptych" in src
+    assert "CASE DETAIL" in src
+    assert "NO INFERRED LINKS" in src
+    assert "props.evidence_family === \"evidence_triptych\"" in board
 
 
 def test_no_fabricated_facts_or_photographs():
