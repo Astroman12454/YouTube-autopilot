@@ -19,3 +19,5 @@ STEP 2: physical support regression, same layer host, edge placement, no fabrica
 STEP 3: cinematic 2-clue evidence family, sourced-only links, Remotion TypeScript compilation. No render.
 
 STEP 3 rerun after repairing evidence duo routing Python syntax, with TS compilation and unchanged facts verification.
+
+STEP 3 final validation: staged multi-clue reveals, duo layout, type-check, all Python regression cases.
