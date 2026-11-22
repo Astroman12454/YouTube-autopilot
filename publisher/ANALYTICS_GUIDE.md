@@ -37,3 +37,40 @@ El informe incluye el volumen de publicaciones por fecha y las vistas observadas
 - https://developers.buffer.com/guides/post-metrics
 - https://developers.google.com/youtube/data/reference/rest/v3/videos
 - https://developers.facebook.com/docs/insights/overview
+
+
+## Actualización operativa: calidad de datos y aprendizaje (23/11/2026)
+
+Esta sección actualiza y amplía el contrato anterior. El pipeline no depende exclusivamente de Buffer
+cuando se dispone de una exportación nativa autorizada:
+
+- \`publisher/analytics_quality.py\` conserva, **por métrica**, el origen, fecha real de actualización y
+  estado \`confirmed\`, \`delayed\`, \`pending\` o \`unavailable\`. Un cero antiguo de Buffer
+  no se interpreta como cero reproducciones en YouTube Studio.
+- \`publisher/native_metrics.py\` admite informes exportados de YouTube Studio/Analytics,
+  TikTok o Instagram Insights, pero no supone que ya haya credenciales de esas APIs.
+  Los ficheros JSON autorizados se incorporan a \`analytics_data/native_exports/\` de
+  la rama privada \`analytics\`. Se valida la pareja episodio + plataforma + ID
+  de publicación y se conserva el ID nativo cuando está disponible.
+- Se registran ventanas comparables de **1 h, 6 h, 24 h, 72 h y 7 días**. Para evaluar el
+  rendimiento de una cohorte se utiliza la fecha de actualización de la métrica, no
+  simplemente el momento en que Buffer fue consultado.
+- Las publicaciones se vinculan, cuando existen los manifiestos correspondientes,
+  a \`engine.commit\`, \`engine.version\`, \`engine.narrative_modules\`,
+  \`engine.hook_type\`, \`experiment.arm\`, tipo de escena y duración del MP4.
+  Los manifiestos de episodios antiguos que no registraban ese dato muestran \`null\`,
+  no una versión deducida del código actual.
+- \`publisher/learning_advisor.py\` produce asociaciones exploratorias por plataforma,
+  temática, gancho, escenas, evidencia y duración, respetando mínimos de muestra y
+  mediciones a edades equivalentes. **No reescribe ni publica vídeos automáticamente.**
+- \`publisher/retention_experiment.py\` prepara 16 originales (8 × 25–35 s y 8 ×
+  40–50 s) de la biblioteca \`murder_stories_20.json\`; siguen siendo
+  candidatos que requieren comprobación documental, autorización editorial y
+  métricas suficientes antes de comparar resultados.
+
+**Limitaciones actuales:** la API de Buffer y los reportes privados disponibles no
+garantizan curvas por segundo, finalización de vídeo ni seguidores ganados por post
+para las tres plataformas. Donde falten permisos o datos exportados, esos campos
+permanecen \`null\` y no se infiere el segundo de abandono. El objetivo editorial
+de cuatro originales diarios, distribuidos como un único MP4 a tres plataformas,
+no autoriza publicaciones nuevas sin pasar las puertas actuales de aprobación.
