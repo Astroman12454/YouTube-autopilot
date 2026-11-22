@@ -123,6 +123,13 @@ def analyze(snapshots,editorials=None,asof=None,durations=None,manifest_meta=Non
         # not from a later Buffer poll. This rejects the old 48-hour grace
         # period that compared 24h and 72h views as though equivalent.
         milestones=metric_milestones(reported,asof)
+        watched_s_at_age=metric_milestones(reported,asof,metric="averageTimeWatched")
+        elapsed_video_s=durations.get(episode) or production.get("video_duration_s")
+        watch_ratio_at_age={
+            window: round(seconds/elapsed_video_s,4)
+            if number(seconds) is not None and elapsed_video_s else None
+            for window,seconds in watched_s_at_age.items()
+        }
         baseline=reported[0]["metrics"] if reported else {}
         growth=None
         if len(reported)>1 and number(metrics.get("views")) is not None and number(baseline.get("views")) is not None:
@@ -145,10 +152,13 @@ def analyze(snapshots,editorials=None,asof=None,durations=None,manifest_meta=Non
             "last_metric_observed":measured.get("observed_at") if measured else None,
             "hashtags":current["hashtags"],"rates":rates_now,
             "view_growth_since_first_snapshot":growth,"view_milestones":milestones,
+            "watch_seconds_milestones":watched_s_at_age,
+            "watch_ratio_milestones":watch_ratio_at_age,
             "age_hours":round(age_hours,1) if age_hours is not None else None,
             "video_duration_s":durations.get(episode) or production.get("video_duration_s"),
             "engine_version":production.get("engine_version"),
             "engine_commit":production.get("engine_commit"),
+            "hook_type":production.get("hook_type"),
             "narrative_variant":production.get("narrative_variant"),
             "visual_variant":production.get("visual_variant"),
             "scene_types":production.get("scene_types"),
@@ -350,6 +360,7 @@ def main():
                 production[episode]={
                     "video_duration_s":durations.get(episode),
                     "engine_commit":(man.get("engine") or {}).get("commit"),
+                    "hook_type":(man.get("engine") or {}).get("hook_type"),
                     "engine_version":(man.get("engine") or {}).get("version"),
                     "narrative_variant":(man.get("experiment") or {}).get("arm"),
                     "visual_variant":(man.get("engine") or {}).get("visual_variant"),
