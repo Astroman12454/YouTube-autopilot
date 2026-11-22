@@ -705,7 +705,10 @@ def _age_possessions(possessions: dict[str, dict], visible_cast: set[str]) -> li
 
 def _visible_cast_ids(scene: dict, anim: dict | None) -> set[str]:
     """Only actual identified bodies count, never a narrator's mention."""
-    figures = ((scene.get("staging") or {}).get("figures") or [])
+    # AV3 may replace legacy staging silhouettes with its animated cast.
+    # Hidden legacy figures cannot refresh custody for an unseen character.
+    figures = ([] if (anim or {}).get("replace_figures") else
+               ((scene.get("staging") or {}).get("figures") or []))
     actions = (anim or {}).get("actions") or []
     return {
         a["cast_id"] for a in [*figures, *actions]
