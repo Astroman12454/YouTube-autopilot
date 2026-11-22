@@ -276,6 +276,24 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         log.log("narrative_evidence_invalid", errors=manifest["errors"])
         return finish("invalid")
 
+    # Narrative retention gate runs before visual-director LLM calls, voice,
+    # reference images and all video generation. Review notices are editorial
+    # evidence, not instructions to add artificial camera or SFX activity.
+    from .retention import story_director
+    narrative_check = story_director(sb)
+    manifest["narrative_qa"] = narrative_check
+    manifest["engine"]["hook_type"] = narrative_check.get("hook_type")
+    if narrative_check["blocking"]:
+        manifest["errors"] = [
+            f"{x['code']}: {x['scene_id'] or 'episode'}: {x['detail']}"
+            for x in narrative_check["blocking"]
+        ]
+        log.log("narrative_preflight_block", errors=manifest["errors"])
+        return finish("invalid")
+    for note in narrative_check["review"]:
+        manifest["warnings"].append(
+            f"{note['code']} {note['scene_id'] or 'episode'}: {note['detail']}")
+
     # decorados detallados con personaje (Actor 2D): se fijan antes del director visual para que no los recomponga
     from . import animation_director as _ad, av3 as _av3
     if _ad.enabled(cfg) and _av3.enabled(cfg):
