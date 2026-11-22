@@ -445,6 +445,9 @@ def direct(sb: dict, log=None, models: list[str] | None = None) -> tuple[dict, l
         sb.setdefault("style", {})["episode_anchors"] = {**anchors, **({"palette_bias": ep["palette_bias"]}
                                                                       if HEX.match(str(ep.get("palette_bias", ""))) else {})}
     from . import visual_kits as vk
+    from . import historical_sets as hs
+    historical_reports = []
+    historical_specs = []
     catalog = set(FLOOR_TYPES) | set(TOP_TYPES) | set(WALL_TYPES)
     fallbacks: list[dict] = []
     qa_input = []
@@ -468,6 +471,12 @@ def direct(sb: dict, log=None, models: list[str] | None = None) -> tuple[dict, l
                 fallbacks += vk.remove_anachronisms(s["scene_id"], spec, era[2], era[0])
             fallbacks += vk.category_swaps(s["scene_id"], spec, vk.case_category(sb))
             fallbacks += vk.protect_meaning(s["scene_id"], spec, brief, catalog)
+            spec, h_report = hs.audit(
+                spec, brief, scene_id=s["scene_id"],
+                setting=(s.get("staging") or {}).get("setting"),
+                event_date=(sb.get("case") or {}).get("event_date"))
+            historical_reports.append(h_report)
+            historical_specs.append(spec)
         if not spec:
             notes.append(f"{s['scene_id']}: el director no dio una escena válida → escenario base")
             continue
@@ -495,13 +504,19 @@ def direct(sb: dict, log=None, models: list[str] | None = None) -> tuple[dict, l
         done += 1
     notes.extend(apply_rhythm(composed))
     qa = vk.visual_qa(qa_input)
-    sb["director_report"] = {"category": vk.case_category(sb), "era": (vk.era_of(sb) or [None])[0],
+    historical_qa = hs.episode_qa(historical_reports, historical_specs)
+    sb["director_report"] = {"historical": {"scenes": historical_reports, "qa": historical_qa},
+                             "category": vk.case_category(sb), "era": (vk.era_of(sb) or [None])[0],
                              "fallbacks": fallbacks, "qa": qa}
-    high = [f for f in fallbacks if f["severity"] == "high"] + [q for q in qa if q["severity"] == "high"]
+    historical_flags = [w for h in historical_reports for w in h["warnings"]]
+    high = ([f for f in fallbacks if f["severity"] == "high"]
+            + [q for q in qa if q["severity"] == "high"]
+            + [w for w in historical_flags if w["severity"] == "high"])
     for f in high:   # §16: impacto alto → se señala para posible nuevo render
         notes.append(f"⚠ {f['scene_id']}: falta '{f.get('missing')}' sin pieza equivalente — revisar la escena")
-    if fallbacks or qa:
-        notes.append(f"revisión visual: {len(fallbacks)} sustituciones, {len(qa)} avisos de QA, {len(high)} de impacto alto")
+    if fallbacks or qa or historical_flags or historical_qa:
+        notes.append(f"revisión visual: {len(fallbacks)} sustituciones, {len(qa)} avisos de QA, "
+                     f"{len(historical_flags) + len(historical_qa)} alertas históricas, {len(high)} de impacto alto")
     notes.append(f"director visual ({used}): {done}/{len(targets)} escenas compuestas · tónica {mood}")
     if log:
         log.log("scene_director", model=used, composed=done, total=len(targets))
