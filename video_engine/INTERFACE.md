@@ -106,3 +106,40 @@ añade y la que no tenga pieza se registra; si es el objeto principal, impacto a
 genérico repetido → se quita; escena vacía, saturada o con la misma plantilla que la anterior → aviso).
 Resultado en `director_report` (`manifest.visual_qa` y `notes.json` de la vista previa). Los avisos de impacto alto
 salen en las notas con ⚠ para revisar la escena. Nunca bloquea el render.
+
+## ORYNAX Narrative Evidence v2 — contrato de guiones a renderizador (22-11-2026)
+
+El motor integra diez componentes animados reales para escenas de pruebas (sin modificar escenas de personajes):
+timeline_build, map_route, document_reveal, call_trace, object_reveal, layout_explain,
+real_connection_board, contradiction_compare, media_escalation y unsolved_questions.
+
+**Para nuevas historias:** cada plano explicativo de pruebas debe recibir el objeto
+scene.narrative_evidence o, cuando se utiliza story_builder, el atributo
+plan.shots[scene_id].narrative_evidence. Debe incluir un objetivo (explain, reveal,
+compare, connect, locate, sequence o close), una idea narrativa y una lista de
+nodos. Cada nodo necesita id, kind, claim_id, label y, si procede, meta.
+
+Las relaciones entre nodos son objetos con from, to, type, claim_id y label,
+por ejemplo message_about (mensaje relativo a un evento), contradicts
+(dos testimonios) o spatial_relation (vínculo entre espacios).
+No usar el genérico connected_to ni etiquetas del tipo RELATED: están
+prohibidas porque no explican la naturaleza del vínculo.
+
+**Todos los claim_id deben existir** en claims del episodio y estar
+referenciados en evidence_basis.claim_ids o en la narración de esa escena.
+Se requiere status=verified_fact y source_ids con URL accesible en sources;
+las alegaciones expresamente atribuidas pueden usarse para comparar
+declaraciones, no para presentar la culpa como probada.
+Si se usa una relación, esta requiere su propio claim_id documental.
+
+El renderizador toma los textos que aparecen en pantalla de claims[].text,
+no de frases decorativas de board.items ni de la idea libre del director.
+El nuevo v2 rechaza un módulo cuando faltan hechos fiables, en vez de generar
+una pizarra falsa. Los enlaces indexados de escenas legacy se dejan de dibujar
+como relaciones históricas; el resto de planos antiguos sigue siendo compatible.
+
+Integración: video_engine/evidence_narrative_design.py (validación y compilación),
+video_engine/evidence_scenes.py (selección), video_engine/evidence_motion.py
+(sonido por fotograma), video_engine/render3d/src/NarrativeEvidence.tsx
+(diez animaciones) y Board2D.tsx (composición de Remotion).
+Se mantiene la revisión final del vídeo antes de autorizar publicación.
