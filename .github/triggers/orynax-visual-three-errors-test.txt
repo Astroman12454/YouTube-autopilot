@@ -1,1 +1,3 @@
 Owner-requested ORYNAX visual regression validation, 2026-11-22. Run pytest only, no render or audio generation; tests for meaningful target circles, sparse evidence boards, physically grounded farm tool, previously fixed silhouette shadow.
+
+Rerun after fixing missing PyYAML test dependency. Same tests; no rendering.
