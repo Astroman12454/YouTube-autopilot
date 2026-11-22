@@ -32,7 +32,7 @@ export type Board2DProps = {
   hook?: boolean;
   mood?: string;
   hook_text?: string | null;
-  evidence_family?: "case_file" | "evidence_board" | "evidence_duo" | "timeline" | "map_pins" | "archive_newspaper" | "person_sheet";
+  evidence_family?: "case_file" | "evidence_board" | "evidence_duo" | "evidence_triptych" | "timeline" | "map_pins" | "archive_newspaper" | "person_sheet";
   person?: {name: string; role?: string; date?: string; place?: string};
   article_style?: string;
   layout_variant?: number;
