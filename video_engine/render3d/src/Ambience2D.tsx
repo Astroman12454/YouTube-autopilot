@@ -110,14 +110,11 @@ function flicker(f: AmbFx, t: number, id: string) {
 /* ---------------------------------------------------------------- sombra que pasa (rama, persiana, transeúnte) */
 function shadow(f: AmbFx, t: number, id: string) {
   const r = R(f), k = f.intensity ?? 0.5, sp = f.speed ?? 1, kind = f.color ?? "branch";
-  if (kind === "passer") {         // alguien pasa por fuera: sombra alargada que cruza la pared cada ~7 s
-    const c = mod(t * 0.14 * sp, 1);
-    const x = r.x - r.w * 0.3 + c * r.w * 1.6;
-    return <g clipPath={`url(#${id})`} opacity={0.35 * k * Math.sin(Math.PI * c)}>
-      <ellipse cx={x} cy={r.y + r.h * 0.25} rx={r.w * 0.05} ry={r.h * 0.07} fill="#000" />
-      <rect x={x - r.w * 0.07} y={r.y + r.h * 0.3} width={r.w * 0.14} height={r.h * 0.7} rx={30} fill="#000" />
-    </g>;
-  }
+  // A generic passer is not a real cast actor or a physically projected shadow.
+  // It used to overlay a floating head-and-body shape across arbitrary walls,
+  // windows and façades. Disable it globally until a geometry-aware, explicitly
+  // authored occlusion mask / light source can be supplied by the scene.
+  if (kind === "passer") return null;
   const sw = Math.sin(t * 0.9 * sp) * 0.06 + Math.sin(t * 2.3 * sp) * 0.02;   // rama movida por el viento
   return <g clipPath={`url(#${id})`} opacity={0.3 * k} transform={`rotate(${sw * 40} ${r.x} ${r.y})`}>
     {Array.from({ length: 6 }).map((_, i) => (
