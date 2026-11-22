@@ -54,6 +54,26 @@ def build(script: dict, plan: dict) -> dict:
             scene["staging"] = {"setting": sp.get("setting", "interior_night"), "camera": sp.get("camera", "dolly_in"),
                                 "lighting": sp.get("lighting", "lamp"), "figures": sp.get("figures", []),
                                 "props": sp.get("props", [])}
+            # A storyboard plan can select a verified, reusable 2D set without
+            # relying on an AI to invent period furniture each episode.
+            # The recipe's geometry is locked; only claim-linked editorial
+            # instructions may add specific actions or evidence objects.
+            if sp.get("recipe"):
+                from .murder_case_sets import recipe_spec
+                scene["staging"].update({
+                    "setting": "generated", "spec_locked": True,
+                    "spec": recipe_spec(sp["recipe"]), "recipe_id": sp["recipe"],
+                })
+                scene["environment"]["location"] = sp.get("setting") or sp["recipe"]
+            claim_ids = set(sen.get("claim_ids") or [])
+            explicit = sp.get("visual_action")
+            if (isinstance(explicit, dict) and explicit.get("claim_id") in claim_ids
+                    and explicit.get("type") in ("rotary_dial", "cipher_reveal", "evidence_seal")
+                    and isinstance(explicit.get("trigger"), str)):
+                scene["staging"]["visual_action"] = {
+                    "type": explicit["type"], "claim_id": explicit["claim_id"],
+                    "trigger": explicit["trigger"],
+                }
         else:
             scene["board"] = sp.get("board", {})
         scenes.append(scene)
