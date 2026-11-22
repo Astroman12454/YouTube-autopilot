@@ -244,6 +244,8 @@ def audit_episode(sb: dict, *, authored_animation_ids: set[str] | None = None) -
                               "Large world-position discontinuity: inspect camera angle and blocking.",
                               prev["scene_id"])
             elif (prev and idx - prev["index"] <= 2
+                  and not (prev["continuity_id"] and continuity_id
+                           and prev["continuity_id"] != continuity_id)
                   and not WARDROBE_CHANGE.search(narration)):
                 older = prev["actor"]
                 if (isinstance(older.get("look"), dict)
