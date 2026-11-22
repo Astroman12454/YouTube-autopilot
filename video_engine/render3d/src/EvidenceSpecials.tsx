@@ -14,7 +14,7 @@ export const EvidenceMap:React.FC<Board2DProps> = p=>{
   const f=useCurrentFrame(), {fps,durationInFrames}=useVideoConfig();
   const v=(p.layout_variant??0)%3;
   const pts=(p.points??[]).filter(x=>Number.isFinite(x.x)&&Number.isFinite(x.y)&&x.label).slice(0,6);
-  const route=(p.route??pts.map((_,i)=>i)).filter(i=>Number.isInteger(i)&&i>=0&&i<pts.length);
+  const route=(p.route??[]).filter(i=>Number.isInteger(i)&&i>=0&&i<pts.length); // draw lines only for a documented route
   const cx=(x:number)=>120+clamp(x,0,1)*840, cy=(y:number)=>475+clamp(y,0,1)*1020;
   const drawn=interpolate(f,[fps*.2,durationInFrames*.75],[0,1],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
   const bg=v===1?"#1c2930":v===2?"#393a2d":"#383025";
