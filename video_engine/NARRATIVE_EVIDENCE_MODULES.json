@@ -1,0 +1,503 @@
+{
+  "version": "2.0.0-design",
+  "name": "ORYNAX Narrative Evidence Engine",
+  "scope": "Narrative evidence/document/map/board shots only; never actor reconstructions",
+  "status": "DESIGN_CONTRACT_ONLY_NOT_RENDER_IMPLEMENTED",
+  "expected_scene_field": "scene.narrative_evidence",
+  "timebase": {
+    "fps_default": 30,
+    "cue_tolerance_frames": 1,
+    "duration_s_min": 2,
+    "duration_s_max": 8
+  },
+  "common_input": {
+    "objective": "explain|reveal|compare|connect|locate|sequence|close",
+    "idea": "single short sentence describing what viewer learns",
+    "claim_ids": "nonempty array of claim IDs explicitly referenced by this scene",
+    "evidence_nodes": "typed fact descriptors; every factual node has id, claim_id, source IDs resolvable in storyboard",
+    "relations": "typed sourced relationships between node IDs; empty unless the source documents the relation",
+    "preferred_module": "optional; cannot bypass eligibility",
+    "disclosure": "illustrative|not_to_scale|recreated_from_sources; must remain visible when applicable"
+  },
+  "common_output": {
+    "selected_module": "one of MODULES or null",
+    "scene_objective": "single short assertion/question supported by claim IDs",
+    "layer_plan": "ordered renderer-independent visual layers",
+    "beats": "timestamped visual changes with exact visible targets",
+    "sfx_cues": "sounds keyed to beat onsets in integer frames; zero orphan sounds",
+    "safety_flags": "hard blockers and editorial review warnings",
+    "fallback": "text-only sourced fact or return to reconstruction (never fabricate a bridge)"
+  },
+  "prohibitions": [
+    "No generic red-string boards as fallbacks",
+    "No unlabeled or unsourced relation lines",
+    "No invented times, map coordinates, routes, suspect identities, judicial outcomes or document quotations",
+    "No photoreal-looking synthetic original exhibits",
+    "No fabricated official police stamp, fingerprint or original press image",
+    "No fake camera/phone evidence or trace of a call from a mention alone",
+    "No actor/physical scene edits in this phase"
+  ],
+  "pacing": {
+    "max_core_ideas_per_scene": 1,
+    "max_words_on_screen": 18,
+    "max_primary_objects": 3,
+    "max_connections": 2,
+    "max_sfx_loud_per_frame": 1
+  },
+  "selection": {
+    "priority": "Explicit scene objective and typed evidence; no mood, random scene variety or raw note counts",
+    "candidate_requires_all_fields": true,
+    "ranking": [
+      "eligibility_first",
+      "objective_match",
+      "documented_semantic_information_gain",
+      "visual_readability",
+      "repetition_penalty",
+      "explicit_editor_preference_last"
+    ],
+    "on_no_eligible_module": "no evidence module; use single sourced caption or a normal reconstructive scene with no extra props",
+    "on_multiple_candidates": "choose highest semantic information gain subject to approved sources; tie uses deterministic order",
+    "repeated_layout_policy": "rotate layout only within eligible module; never choose a different semantic module for cosmetic variety"
+  },
+  "modules": [
+    {
+      "id": "timeline_build",
+      "question": "What happened, and in what verified order?",
+      "objectives": [
+        "sequence",
+        "explain"
+      ],
+      "required": [
+        "2-4 event nodes with sourced chronology and verified relative ordering"
+      ],
+      "optional": [
+        "date labels",
+        "uncertainty ranges"
+      ],
+      "visual_output": [
+        "single timeline spine",
+        "chronological reveal",
+        "brief verified event label",
+        "focus on decisive change"
+      ],
+      "animation_beats": [
+        "show earliest known event",
+        "add following events in confirmed order",
+        "highlight meaningful interval or turning point"
+      ],
+      "sfx": [
+        "subtle tick on revealed event; no clock ticking unless a real temporal emphasis"
+      ],
+      "guards": [
+        "do not infer clock times",
+        "do not convert approximate dates to exact hours",
+        "never imply events are causal because adjacent"
+      ],
+      "fallback": "one sourced dated fact with no implied interval",
+      "target_s": [
+        3,
+        6.5
+      ],
+      "max_nodes": 4,
+      "legacy_mapping": "timeline"
+    },
+    {
+      "id": "map_route",
+      "question": "Where did the documented events occur, and is any route verified?",
+      "objectives": [
+        "locate",
+        "sequence"
+      ],
+      "required": [
+        "at least two source-backed places with unambiguous geographic context"
+      ],
+      "optional": [
+        "verified route legs and their own claim IDs",
+        "not-to-scale treatment"
+      ],
+      "visual_output": [
+        "two or three labeled location anchors",
+        "gentle framing shift",
+        "route stroke only when route is explicitly documented"
+      ],
+      "animation_beats": [
+        "establish geographic context",
+        "locate first verified place",
+        "locate another place",
+        "draw only confirmed movement"
+      ],
+      "sfx": [
+        "subtle pin on documented location, optional short trace when confirmed"
+      ],
+      "guards": [
+        "no automatic route between pins",
+        "no guessed distances",
+        "schematic maps prominently labeled NOT TO SCALE"
+      ],
+      "fallback": "single known location panel without arrows",
+      "target_s": [
+        3,
+        6.5
+      ],
+      "max_nodes": 3,
+      "legacy_mapping": "map_pins"
+    },
+    {
+      "id": "document_reveal",
+      "question": "Which documented statement or item of correspondence advances the case?",
+      "objectives": [
+        "reveal",
+        "explain"
+      ],
+      "required": [
+        "document existence claim and source reference",
+        "source-backed short excerpt or factual description"
+      ],
+      "optional": [
+        "attributed sender",
+        "verified date",
+        "illustrative document asset"
+      ],
+      "visual_output": [
+        "one readable document surface",
+        "reveal of one key line",
+        "source attribution",
+        "CLEARLY LABELED RECREATION when not original"
+      ],
+      "animation_beats": [
+        "document enters",
+        "highlight verified content",
+        "hold for reading"
+      ],
+      "sfx": [
+        "paper slide at visible onset; optional single highlight tick"
+      ],
+      "guards": [
+        "no invented quotations",
+        "no synthetic replica presented as original",
+        "text must stay inside mobile safe area"
+      ],
+      "fallback": "sourced fact card with no fake document",
+      "target_s": [
+        3,
+        6
+      ],
+      "max_nodes": 1,
+      "legacy_mapping": "case_file"
+    },
+    {
+      "id": "call_trace",
+      "question": "What is documented about the call or message?",
+      "objectives": [
+        "reveal",
+        "sequence"
+      ],
+      "required": [
+        "source-backed call/message existence and timing category"
+      ],
+      "optional": [
+        "verified caller/recipient",
+        "verified quoted words",
+        "verified place and approximate time"
+      ],
+      "visual_output": [
+        "period-correct communication device",
+        "one or two labeled call/message facts",
+        "explicit unknown when unidentified"
+      ],
+      "animation_beats": [
+        "device or record appears",
+        "verified time/recipient fades in",
+        "known/unknown distinction locks in"
+      ],
+      "sfx": [
+        "period-correct ring/click only if a call is documented; no fabricated speech"
+      ],
+      "guards": [
+        "never infer caller identity",
+        "no detailed transcript if only existence is sourced",
+        "don't present illustrative dialing as crime footage"
+      ],
+      "fallback": "date plus documented communication fact",
+      "target_s": [
+        3,
+        5.5
+      ],
+      "max_nodes": 2,
+      "legacy_mapping": null
+    },
+    {
+      "id": "object_reveal",
+      "question": "What is the significance of the verified physical item?",
+      "objectives": [
+        "reveal",
+        "explain"
+      ],
+      "required": [
+        "verified existence of the item and one claim about why it matters"
+      ],
+      "optional": [
+        "artifact kind",
+        "verified appearance/details",
+        "chain-of-custody context"
+      ],
+      "visual_output": [
+        "one object in clean close-up",
+        "contextual marker on sourced feature",
+        "short explanation label"
+      ],
+      "animation_beats": [
+        "silhouette emerges",
+        "camera/shape focus reveals sourced detail",
+        "meaning caption appears"
+      ],
+      "sfx": [
+        "quiet presentation cue; no gunshot/stabbing or violent sounds"
+      ],
+      "guards": [
+        "do not add forensic marks not in record",
+        "do not show graphic evidence",
+        "if appearance unknown use abstract schematic label"
+      ],
+      "fallback": "simple labeled physical-item icon",
+      "target_s": [
+        2.8,
+        5.5
+      ],
+      "max_nodes": 1,
+      "legacy_mapping": null
+    },
+    {
+      "id": "layout_explain",
+      "question": "How does verified building layout clarify the event?",
+      "objectives": [
+        "explain",
+        "locate"
+      ],
+      "required": [
+        "sourced architectural/spatial relationships, not only a building name"
+      ],
+      "optional": [
+        "verified room labels",
+        "verified access points",
+        "confirmed path or sightline"
+      ],
+      "visual_output": [
+        "minimal plan view with only source-backed rooms",
+        "highlight a relevant spatial fact",
+        "NOT TO SCALE when schematic"
+      ],
+      "animation_beats": [
+        "outline of sourced footprint",
+        "reveal one or two verified rooms",
+        "highlight documented route or viewpoint only if sourced"
+      ],
+      "sfx": [
+        "soft line-drawing and single room-pin; no invented footstep sounds"
+      ],
+      "guards": [
+        "no floor plans derived from guessing",
+        "unverified doors/windows hidden",
+        "don't infer victim or suspect positions"
+      ],
+      "fallback": "exterior building context with neutral caption",
+      "target_s": [
+        4,
+        7
+      ],
+      "max_nodes": 3,
+      "legacy_mapping": null
+    },
+    {
+      "id": "real_connection_board",
+      "question": "Which documented relationship connects two facts?",
+      "objectives": [
+        "connect"
+      ],
+      "required": [
+        "two independently identified evidence nodes",
+        "relation with semantic type and separate source-backed claim",
+        "short label spelling what the line means"
+      ],
+      "optional": [
+        "one additional sourced node",
+        "relation direction"
+      ],
+      "visual_output": [
+        "two meaningful evidence exhibits",
+        "typed labeled relationship line",
+        "context highlight"
+      ],
+      "animation_beats": [
+        "present fact A",
+        "present fact B",
+        "animate labeled verified relationship once"
+      ],
+      "sfx": [
+        "paper onset for facts and single line snap on verified relation"
+      ],
+      "guards": [
+        "bare [0,1] index is never evidence",
+        "no blank/red string link",
+        "link words must be factual not speculative",
+        "alleged relationships clearly attributed"
+      ],
+      "fallback": "side-by-side factual comparison with no connector or no evidence scene",
+      "target_s": [
+        3.3,
+        6.5
+      ],
+      "max_nodes": 3,
+      "legacy_mapping": "evidence_duo"
+    },
+    {
+      "id": "contradiction_compare",
+      "question": "What exactly conflicts between two documented accounts?",
+      "objectives": [
+        "compare"
+      ],
+      "required": [
+        "two separate attributable claim nodes",
+        "explicit conflict topic and both claim IDs"
+      ],
+      "optional": [
+        "date",
+        "speaker or source",
+        "status later resolved/disputed"
+      ],
+      "visual_output": [
+        "A/B contrast cards",
+        "one aligned conflicting field",
+        "clear source labels and uncertainty marker"
+      ],
+      "animation_beats": [
+        "show claim A with attribution",
+        "show claim B with attribution",
+        "outline precisely the disputed field"
+      ],
+      "sfx": [
+        "subtle opposing tick; no accusation-impact stinger"
+      ],
+      "guards": [
+        "opposing claims are not asserted equally true",
+        "do not present acquitted people as culprits",
+        "conflict must be genuine, not wording difference"
+      ],
+      "fallback": "single attributed disputed claim without implying contradiction",
+      "target_s": [
+        3.5,
+        6.5
+      ],
+      "max_nodes": 2,
+      "legacy_mapping": null
+    },
+    {
+      "id": "media_escalation",
+      "question": "How did documented coverage or public information evolve?",
+      "objectives": [
+        "sequence",
+        "explain"
+      ],
+      "required": [
+        "at least two dated sourced publication/coverage facts"
+      ],
+      "optional": [
+        "licensed excerpt",
+        "dated headline with source",
+        "broadcast medium"
+      ],
+      "visual_output": [
+        "chronological illustrated press panels",
+        "visible time step",
+        "source names with 'ILLUSTRATIVE' when applicable"
+      ],
+      "animation_beats": [
+        "first documented coverage",
+        "next dated verified milestone",
+        "zoom to meaningful change"
+      ],
+      "sfx": [
+        "paper flip or radio static only for correct medium and era"
+      ],
+      "guards": [
+        "no invented tabloid headlines",
+        "avoid implying contemporaneous quotes are primary truth",
+        "no unlicensed archival image imitation"
+      ],
+      "fallback": "one verified media report card",
+      "target_s": [
+        3,
+        6
+      ],
+      "max_nodes": 3,
+      "legacy_mapping": "archive_newspaper"
+    },
+    {
+      "id": "unsolved_questions",
+      "question": "What remains unestablished at the end of this documented case?",
+      "objectives": [
+        "close"
+      ],
+      "required": [
+        "case unresolved or a specific documented open issue",
+        "one to three source-backed uncertainty nodes"
+      ],
+      "optional": [
+        "latest official status with check date",
+        "source context"
+      ],
+      "visual_output": [
+        "one dominant unresolved question",
+        "up to two subordinate documented unknowns",
+        "unanswered status label"
+      ],
+      "animation_beats": [
+        "show established fact",
+        "remove a misleading inference",
+        "reveal open question and hold"
+      ],
+      "sfx": [
+        "restrained low reveal cue; avoid manufactured cliffhanger accusation"
+      ],
+      "guards": [
+        "no fabricated unknowns",
+        "never show solved case as unsolved",
+        "respect acquittals and current judicial status"
+      ],
+      "fallback": "documented case status card",
+      "target_s": [
+        3.2,
+        6.5
+      ],
+      "max_nodes": 3,
+      "legacy_mapping": null
+    }
+  ],
+  "implementation_phases": [
+    {
+      "stage": 0,
+      "deliverable": "Design contract + eligibility prototype + unit tests",
+      "status": "selected_in_option_A"
+    },
+    {
+      "stage": 1,
+      "deliverable": "Claims-backed narrative director and schema validation integrated into storyboard flow",
+      "status": "not_started"
+    },
+    {
+      "stage": 2,
+      "deliverable": "10 new Remotion visual components and safe fallback; deprecate default meaningless boards",
+      "status": "not_started"
+    },
+    {
+      "stage": 3,
+      "deliverable": "SFX timing shared with renderer + mobile readability + collision tests",
+      "status": "not_started"
+    },
+    {
+      "stage": 4,
+      "deliverable": "Preview 20 source-verified murder-case plans; before/after visual QA",
+      "status": "not_started"
+    }
+  ]
+}
