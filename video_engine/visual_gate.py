@@ -142,7 +142,10 @@ def lint_storyboard(sb: dict) -> list[dict]:
             empty = ((shot == "map" and not b.get("points")) or (shot == "timeline" and not b.get("events"))
                      or (shot == "document" and not b.get("lines")) or (shot == "evidence_board" and not b.get("items"))
                      or (shot == "calendar" and not b.get("date")) or (shot == "title_card" and not (b.get("text") or b.get("title"))))
-            if empty:
+            # v2 carries sourced proof nodes rather than legacy board.items.
+            # Its complete claim/source structure is independently verified
+            # by compile_render_payload at the start of generator.run.
+            if empty and not sc.get("narrative_evidence"):
                 out.append(_f("V09", "blocking", f"plano '{shot}' sin datos (antes acababa en tarjeta negra)", sid))
             for it in b.get("items") or []:
                 if isinstance(it, dict) and it.get("type") == "photo_placeholder":
