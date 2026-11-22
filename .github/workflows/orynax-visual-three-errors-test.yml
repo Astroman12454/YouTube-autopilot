@@ -28,6 +28,7 @@ jobs:
             video_engine/tests/test_contextual_camera.py \
             video_engine/tests/test_narrative_camera.py \
             video_engine/tests/test_prop_support.py \
+            video_engine/tests/test_human_motion.py \
             video_engine/tests/test_physical_layout.py \
             video_engine/tests/test_evidence_scenes.py \
             video_engine/tests/test_evidence_duo.py \
@@ -50,6 +51,9 @@ jobs:
       - name: Install optional 2D animation libraries
         working-directory: video_engine/render3d
         run: npm run setup:premium2d
+      - name: Execute human movement curves (real TypeScript functions)
+        working-directory: video_engine/render3d
+        run: node tools/check-human-motion.cjs
       - name: TypeScript static verification of 2D compositor
         working-directory: video_engine/render3d
         run: npx tsc --noEmit
