@@ -92,6 +92,105 @@ def script_report(sb: dict) -> dict:
             "note": "estimación sin voz (2,55 palabras/s); la duración real la fija la narración"}
 
 
+
+
+# P0 factual narrative director: no artificial edits or visual stimulation.
+# Hard blocks are reserved for objectively broken or contradictory screenplays.
+OPENING_BRAND = re.compile(r"^(?:welcome to|subscribe to|this is)\s+(?:orynax|our channel)\b",re.I)
+UNSOLVED_CLAIMS = re.compile(r"\b(?:this case remains unsolved|the murder remains unsolved|no one was ever convicted)\b",re.I)
+HOMICIDE = re.compile(r"\b(?:murder|murders|killed|death|disappear|mystery|investigation|evidence|crime)\b",re.I)
+
+
+def story_director(sb: dict) -> dict:
+    """Source-respecting preflight for suspense, novelty and pacing.
+
+    Never generates claims, invents turns, or forces camera motion. Strong
+    source-independent violations block; subjective editorial judgments
+    request review without silently rewriting the case.
+    """
+    scenes = sorted(sb.get("scenes") or [],key=lambda x:x.get("order",0))
+    segs = _segments(sb)
+    by_scene = {s.get("scene_id"):s for s in scenes}
+    issues = []
+    def add(code,severity,detail,sid=None):
+        issues.append({"code":code,"severity":severity,
+                       "scene_id":sid,"detail":detail})
+    seen_text=set()
+    seen_claims=set()
+    previous_text=None
+    opening = segs[0].get("text","") if segs else ""
+    if not segs:
+        add("N00","blocking","No narration was supplied")
+    elif OPENING_BRAND.search(opening.strip()):
+        add("N01","blocking","Brand introduction precedes the historical hook",segs[0].get("scene_id"))
+    elif SLOW_OPENERS.search(opening.strip()):
+        if not HOMICIDE.search(opening) and not "?" in opening:
+            add("N02","review","First sentence is neutral date/place context; reveal documented conflict sooner",segs[0].get("scene_id"))
+    hook_type=("question" if "?" in opening else
+               "factual_conflict" if HOMICIDE.search(opening) else
+               "specific_fact" if re.search(r"\d",opening) else "descriptive")
+    for segment in segs:
+        sid=segment.get("scene_id")
+        text=segment.get("text","").strip()
+        norm=" ".join(_content(text))
+        if norm and norm==previous_text:
+            add("N03","blocking","Identical consecutive narrated fact",sid)
+        previous_text=norm
+        if norm and norm in seen_text:
+            add("N04","review","Previously explained fact repeated without new learning",sid)
+        if norm:seen_text.add(norm)
+        claims=set(segment.get("claim_ids") or [])
+        if claims and claims.issubset(seen_claims):
+            add("N05","review","Scene reuses only earlier claim IDs; check narrative progression",sid)
+        seen_claims.update(claims)
+        scene=by_scene.get(sid)
+        if not scene:continue
+        dur=float(scene.get("timeline_duration_s",
+                 scene.get("generation_duration_s",scene.get("duration_s",4))))
+        words=len(text.split())
+        if dur>0:
+            wps=words/dur
+            if wps>4.0:
+                add("N06","blocking",f"Narration impossible at {wps:.1f} words/s for allotted shot",sid)
+            elif wps>3.3:
+                add("N06","review",f"Dense narration {wps:.1f} words/s",sid)
+            elif dur-(words/WPS)>3.0:
+                add("N07","review","Extended pause needs a deliberate, verified visual function",sid)
+        basis=set((scene.get("evidence_basis") or {}).get("claim_ids") or [])
+        if claims and basis and claims.isdisjoint(basis):
+            add("N08","review","Visual scene claim basis does not match its narration",sid)
+        if (scene.get("shot_type")=="evidence_board"
+                and not scene.get("narrative_evidence")
+                and len((scene.get("board") or {}).get("items") or [])==2
+                and (scene.get("board") or {}).get("links")):
+            add("N09","review","Legacy two-note connection has no independently sourced relationship",sid)
+    if scenes and segs and scenes[0].get("shot_type")=="title_card":
+        add("N10","blocking","First scene is a static title card rather than case action")
+    if len(segs)>2:
+        last=segs[-1].get("text","")
+        judicial=str((sb.get("case") or {}).get("judicial_status") or "").lower()
+        if judicial in ("solved","convicted_final","acquitted") and UNSOLVED_CLAIMS.search(last):
+            add("N11","blocking","Unsolved ending contradicts known judicial status",segs[-1].get("scene_id"))
+    scene_types=[str(s.get("shot_type","reconstruction_3d")) for s in scenes]
+    distinct=len(set(scene_types))
+    if len(scenes)>=5 and distinct==1:
+        add("N12","review","One shot family dominates all scenes; vary only when facts justify it")
+    target=float(sb.get("target_duration_s") or 0)
+    arm=(sb.get("experiment") or {}).get("arm")
+    if arm in ("A","B"):
+        lo,hi=((25,35) if arm=="A" else (40,50))
+        if not lo<=target<=hi:
+            add("N13","blocking",f"Experiment {arm} outside its duration band")
+    return {
+        "version":"narrative-director-1.0","hook_type":hook_type,
+        "scene_count":len(scenes),"distinct_shot_families":distinct,
+        "new_claim_count":len(seen_claims),"experiment_arm":arm,
+        "findings":issues,"blocking":[i for i in issues if i["severity"]=="blocking"],
+        "review":[i for i in issues if i["severity"]=="review"],
+        "ready_for_render":not any(i["severity"]=="blocking" for i in issues),
+        "note":"Heuristic editorial preflight; no claim inference or causal retention prediction",
+    }
+
 # ------------------------------------------------------------------ selección de historias
 GOOD = [(r"\b(disappear\w*|vanish\w*|missing|never (?:found|seen|heard))\b", 3, "desaparición"),
         (r"\b(signal|transmission|broadcast|radio|intrusion|hack\w*|worm|virus|computer|code|cipher)\b", 3, "misterio técnico/señal"),
