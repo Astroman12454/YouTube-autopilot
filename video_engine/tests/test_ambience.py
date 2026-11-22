@@ -126,3 +126,23 @@ def test_flicker_is_not_a_repeated_tic_across_an_episode():
     assert 1 <= n <= 4
     seeds = {next(f["seed"] for f in amb.select(sc, "tense")) for sc in scenes}
     assert len(seeds) > 5                                             # cada plano con su propio patrón
+
+
+
+def test_suspense_words_never_invent_a_humanoid_shadow():
+    """A window, 'outside' or 'footsteps' cannot justify a fake black figure."""
+    for setting in ("lib:living_room", "lib:kitchen", "house_interior", "lib:detective_office"):
+        for text in ("Someone was outside at night in 1922", "Footsteps were heard outside",
+                     "A stranger was watching through the window"):
+            fx = amb.select(_sc(setting, text), "dread")
+            assert not [f for f in fx if f["type"] == "shadow" and f.get("color") == "passer"], (setting, text, fx)
+
+
+def test_renderer_blocks_legacy_passer_shadows():
+    """Even old storyboards with saved passer FX must render no humanoid overlay."""
+    source = SRC.read_text(encoding="utf-8")
+    begin = source.index('if (kind === "passer")')
+    end = source.index("const sw = Math.sin", begin)
+    legacy = source[begin:end]
+    assert "return null" in legacy
+    assert "<ellipse" not in legacy and "<rect" not in legacy
