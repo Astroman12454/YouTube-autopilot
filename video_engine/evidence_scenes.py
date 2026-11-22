@@ -73,19 +73,11 @@ def _family(scene: dict) -> str:
         return "case_file"
     if shot == "evidence_board":
         count = len(_facts(scene))
-        # A link is an editorial claim, not an ornamental red string.
-        # Only explicit links between distinct, real sourced clues qualify.
-        linked = any(
-            len(link) == 2 and all(type(n) is int for n in link)
-            and link[0] != link[1] and all(0 <= n < count for n in link)
-            for link in (board.get("links") or [])
-            if isinstance(link, (list, tuple))
-        )
-        if count == 2 and linked:
-            return "evidence_duo"
-        if count == 3 and not linked:
+        # Numeric [0,1] links never prove a true connection. The v2 engine
+        # alone may display a relationship after checking its separate claim.
+        if count == 3:
             return "evidence_triptych"
-        return "evidence_board" if count >= 3 else "case_file"
+        return "evidence_board" if count >= 4 else "case_file"
     raise ValueError(f"Unsupported evidence shot: {shot}")
 
 
@@ -191,7 +183,21 @@ def _plan_evidence(sb: dict, history: list[dict]) -> dict:
         board = scene.get("board")
         if not isinstance(board, dict):
             continue
-        family = _family(scene)
+        # An incoming board.narrative_v2 cannot bypass source validation:
+        # regenerate it from scene.narrative_evidence on each invocation.
+        board.pop("narrative_v2", None)
+        if scene.get("narrative_evidence") is not None:
+            from .evidence_narrative_design import compile_render_payload
+            checked = compile_render_payload(sb, scene)
+            if not checked.get("render_ready"):
+                raise ValueError(
+                    f"{scene.get('scene_id', '?')}: narrative evidence rejected: "
+                    f"{checked.get('reason') or checked.get('status')}")
+            board["narrative_v2"] = {k: v for k, v in checked.items()
+                                     if k not in ("status", "render_ready")}
+            family = "case_file"  # v2 takes priority within Board2D
+        else:
+            family = _family(scene)
         seed = _seed(identity, episode_id, scene.get("scene_id"), idx, family)
         previous = _recent_variants(history, episode_id, family)
         options = [0, 1, 2]
