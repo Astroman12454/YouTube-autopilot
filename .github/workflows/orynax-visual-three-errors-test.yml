@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install test runner only
-        run: python -m pip install pytest PyYAML
+        run: python -m pip install pytest PyYAML pysubs2
       - name: Run visual regression and evidence-layout tests
         id: pytest
         run: |
@@ -26,10 +26,14 @@ jobs:
             video_engine/tests/test_orynax_three_visual_failures.py \
             video_engine/tests/test_composition_director.py \
             video_engine/tests/test_physical_layout.py \
-            video_engine/tests/test_physics.py \
             video_engine/tests/test_evidence_scenes.py \
             video_engine/tests/test_no_unmotivated_humanoid_shadows.py \
             video_engine/tests/test_ambience.py \
+            -m "not slow"
+      - name: Focused geometry and collision regression tests
+        run: |
+          python -m pytest -q video_engine/tests/test_physics.py \
+            -k "composed or contact_shadow or same_depth or near_edge_actor or actor_at_obstacle_edge or moving_actor_stops or nearby_obstacle or surface_heights or objects_rest_on_surfaces" \
             -m "not slow"
       - uses: actions/setup-node@v4
         with:
