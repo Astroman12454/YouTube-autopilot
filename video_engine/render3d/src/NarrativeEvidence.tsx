@@ -122,9 +122,10 @@ function useMotion() {
   return {f, marks: narrativeBeatFrames(durationInFrames), durationInFrames};
 }
 function Card({children, x, y, w=800, h=250, frame, start, bg="#223441",
-               border="#416170", small=false}: {
+               border="#416170", small=false, fontSize}: {
   children: React.ReactNode; x:number; y:number; w?:number; h?:number;
   frame:number; start:number; bg?:string; border?:string; small?:boolean;
+  fontSize?:number;
 }) {
   const anim = rise(frame,start,13);
   return <div style={{position:"absolute",left:x,top:y,width:w,minHeight:h,
@@ -132,7 +133,7 @@ function Card({children, x, y, w=800, h=250, frame, start, bg="#223441",
     opacity:anim, boxSizing:"border-box",border:"2px solid "+border,
     borderRadius:24,background:bg,padding:small?"26px 34px":"43px 48px",
     boxShadow:"0 18px 65px #0006",color:paper,fontFamily:sans,
-    fontWeight:700,fontSize:small?47:54,lineHeight:1.18,overflowWrap:"anywhere"}}>
+    fontWeight:700,fontSize:fontSize??(small?47:54),lineHeight:1.18,overflowWrap:"anywhere"}}>
     {children}
   </div>;
 }
@@ -140,7 +141,7 @@ function Line({text, color=muted, size=26}: {text:string; color?:string; size?:n
   return <div style={{fontFamily:mono,textTransform:"uppercase",letterSpacing:2.5,
     fontSize:size,fontWeight:700,color,marginBottom:16}}>{nText(text,70)}</div>;
 }
-function Caption({data,f,start}: {data:NarrativeEvidenceData;f:number;start:number}) {
+function Caption({data,f,start,top=1435}: {data:NarrativeEvidenceData;f:number;start:number;top?:number}) {
   // The claim-backed closing idea often IS the same sourced fact shown in
   // the main card. Repeating it in a second giant caption adds no learning,
   // competes with phone subtitles and harms the evidence's focal hierarchy.
@@ -152,7 +153,7 @@ function Caption({data,f,start}: {data:NarrativeEvidenceData;f:number;start:numb
     data.relations.some(rel=>norm(rel.label)===takeaway);
   if (!takeaway || alreadyVisible) return null;
   const show = rise(f,start,13);
-  return <div style={{position:"absolute",top:1435,left:95,width:890,
+  return <div style={{position:"absolute",top,left:95,width:890,
     borderLeft:"7px solid "+copper,padding:"15px 0 15px 29px",
     opacity:show,transform:"translateY("+Math.round((1-show)*40)+"px)",
     fontFamily:sans,fontWeight:700,fontSize:45,lineHeight:1.15,color:"#f4e8d6",
@@ -187,23 +188,31 @@ const mainNodes=(d:NarrativeEvidenceData)=>d.nodes.slice(0,4);
 export const TimelineBuild:React.FC<Props>=({data})=>{
   const {f,marks} = useMotion();
   const events=sorted(data.nodes).slice(0,4);
+  // Dynamic spacing is critical: a real 2–4-event chronology must not
+  // overlap longer sourced statements (the old 215px fixed gap did).
+  const step=events.length>=4?285:events.length===3?315:390;
+  const firstY=events.length>=4?365:events.length===3?415:470;
+  const stemStart=firstY+83;
+  const stemEnd=stemStart+step*Math.max(0,events.length-1);
   return <Shell data={data} f={f}>
     <svg width={W} height={H} style={{position:"absolute",inset:0}}>
-      <line x1={182} y1={470} x2={182} y2={1375} stroke="#344f5a" strokeWidth={10}/>
-      <line x1={182} y1={470} x2={182} y2={470+900*rise(f,marks[0],48)}
+      <line x1={182} y1={stemStart} x2={182} y2={stemEnd} stroke="#344f5a" strokeWidth={10}/>
+      <line x1={182} y1={stemStart} x2={182}
+        y2={stemStart+(stemEnd-stemStart)*rise(f,marks[0],48)}
         stroke={copper} strokeWidth={10} strokeLinecap="round"/>
-      {events.map((e,i)=><circle key={e.id} cx={182} cy={535+i*215} r={19+7*rise(f,marks[0]+i*13)}
+      {events.map((e,i)=><circle key={e.id} cx={182} cy={stemStart+i*step} r={19+7*rise(f,marks[0]+i*13)}
         fill={copper} opacity={rise(f,marks[0]+i*13)}/>)}
     </svg>
     {events.map((n,i)=>{
       const reveal=marks[0]+i*13;
-      return <Card key={n.id} x={253} y={453+i*215} w={710} h={157}
-        frame={f} start={reveal} small>
+      return <Card key={n.id} x={253} y={firstY+i*step} w={710} h={177}
+        frame={f} start={reveal} small fontSize={39}>
         {date(n)?<Line text={date(n)} color={copper}/>:null}
-        {itemLabel(n)}
+        {nText(n.label,105)}
       </Card>;
     })}
-    <Caption data={data} f={f} start={marks[2]}/>
+    <Caption data={data} f={f} start={marks[2]}
+      top={events.length>=4?1570:1435}/>
   </Shell>;
 };
 
