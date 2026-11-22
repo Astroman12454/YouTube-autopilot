@@ -371,6 +371,28 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     else:
         manifest["animation"] = {"engine": "v1"}
 
+    # Phase 10: one unified, conservative pre-render release decision.
+    # Historical contradictions, unsupported evidence props and unsafe
+    # animation fallbacks previously produced warnings but could still waste
+    # rendering credits or be published if the final MP4 looked valid.
+    from .release_audit import collect as audit_release, safe_to_render, blocking_for_gate
+    integrated = audit_release(manifest)
+    manifest["integrated_qa"] = integrated
+    gate_block.extend(blocking_for_gate(integrated))
+    log.log("release_audit", blocked=integrated["blocking_count"],
+            review=integrated["review_count"], no_paid_render=True)
+    if integrated["review_count"]:
+        manifest["warnings"].append(
+            f"Auditoría integral: {integrated['review_count']} avisos de revisión editorial")
+    if not safe_to_render(integrated) and provider.name != "mock":
+        # Fail closed on unresolved critical defects. No voice/video publish,
+        # no silent fallback to lower-quality assets, no unauthorized retries.
+        manifest["errors"] = [
+            f"R10: {x['scene_id'] or 'episodio'}: {x['detail']}"
+            for x in integrated["blocking"]
+        ]
+        return finish("review_required")
+
     generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log, max_attempts, cfg)
     # planos AV3 que el proveedor tuvo que repetir con el plan v2: su sonido AV3 tampoco debe sonar
     fb = getattr(provider, "av3_fallbacks", [])
