@@ -372,7 +372,8 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
             # architectural state; an independent reviewer must resolve it.
             from .shot_continuity import blocking_findings
             continuity_block = blocking_findings(areport.get("continuity"))
-            gate_block.extend(continuity_block)
+            # Phase 10 release_audit is the sole source of gate entries.
+            # The legacy step-9 checks still feed the diagnostic logger.
             if continuity_block:
                 manifest["warnings"].append(
                     f"Continuidad cinematográfica: {len(continuity_block)} incidencias requieren revisión")
