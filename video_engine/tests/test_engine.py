@@ -553,7 +553,12 @@ def test_animation_catalog_matches_living():
         return set(re.findall(r"^  ([a-z_]+): \(", body, re.M))
     more = (Path(__file__).resolve().parents[1] / "render3d" / "src" / "ActorMore.tsx").read_text().split("export const ACTOR_MORE")[1]
     world = keys("WORLD") | (set(re.findall(r"^  ([a-z_]+): \(", more, re.M)) if "...ACTOR_MORE" in src else set())
-    assert set(ad.WORLD_ACTIONS) == world
+    # The ring is a separate verified evidence overlay, not a WORLD sprite.
+    # Requiring it inside WORLD mistakenly treats a deliberate safety guard
+    # as a missing renderer action.
+    assert set(ad.WORLD_ACTIONS) - {"evidence_highlight"} == world
+    assert 'a.type !== "evidence_highlight"' in src
+    assert 'a.evidence_verified !== true' in src
     assert set(ad.SCREEN_ACTIONS) == keys("SCREEN")
     assert set(ad.AMBIENTS) == keys("AMBIENT")
 
