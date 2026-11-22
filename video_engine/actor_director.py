@@ -413,7 +413,9 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     else:
         mx, my, ms = _figure_place(figs[0])
         floor = my
-    base = {"look": look, "seed": seed, "why": verb}
+    # Stable identity survives changes of camera and scenery. Seed and look
+    # alone are insufficient: distinct cast IDs can hash to the same seed.
+    base = {"look": look, "seed": seed, "cast_id": str(main.get("cast_id")), "why": verb}
     if libprop:   # el actor coge/lleva/guarda el objeto real de la biblioteca (SVG en assets/orynax)
         base.update(asset_file=libprop["file"], asset_w=libprop["w"], asset_h=libprop["h"], asset_id=libprop["asset_id"])
 
@@ -516,7 +518,8 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
                         "x2": round(destination, 4), "y": a.get("y", floor),
                         "scale": scale, "period": round(period, 3), "amp": 0.65,
                         "carry": True, "kind": a["kind"], "portrait": a.get("portrait"),
-                        "look": look, "seed": seed, "face": face, "expr": "focused",
+                        "look": look, "seed": seed, "cast_id": str(main.get("cast_id")),
+                        "face": face, "expr": "focused",
                         "handoff_from": len(actions) - 1, "why": "narrated_take_then_leave"}
                 actions.append(walk)
                 sfx += _steps(walk_at, period, dur, -16, sound=_floor_sound(setting))
@@ -622,6 +625,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         # regla editorial: nada de conversaciones cara a cara. El segundo personaje hace algo propio (tomar notas,
         # esperar nervioso) mirando a otro lado; solo «señalar» le mira, porque la acción es identificarle.
         sec = {"type": "actor_idle", "at": 0, "x": x, "y": y, "scale": s, "look": costume.look_for(sb, c),
+               "cast_id": str(c.get("cast_id")),
                "seed": sum(map(ord, str(c.get("cast_id")))) % 17, "why": "secondary"}
         if verb == "point":
             sec.update(face=1 if mx >= x else -1, expr="nervous")
