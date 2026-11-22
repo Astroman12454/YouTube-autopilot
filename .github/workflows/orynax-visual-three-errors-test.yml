@@ -43,6 +43,7 @@ jobs:
             video_engine/tests/test_av_sync_step8.py \
             video_engine/tests/test_shot_continuity_step9.py \
             video_engine/tests/test_release_audit_step10.py \
+            video_engine/tests/test_murder_case_pack.py \
             video_engine/tests/test_actor2d.py \
             video_engine/tests/test_stage_guard.py \
             video_engine/tests/test_av3.py \
