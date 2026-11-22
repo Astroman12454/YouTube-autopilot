@@ -17,6 +17,10 @@ on:
       - video_engine/tests/test_narrative_evidence_production.py
       - video_engine/tests/test_evidence_duo.py
       - video_engine/tests/test_retention_p0.py
+      - video_engine/tests/test_rural_stage_fallback.py
+      - video_engine/murder_case_sets.py
+      - video_engine/scene_catalog.py
+      - video_engine/animation_director.py
       - video_engine/retention.py
       - video_engine/validate.py
       - video_engine/generator.py
@@ -71,6 +75,7 @@ jobs:
             video_engine/tests/test_asset_library.py \
             video_engine/tests/test_retention_qa.py \
             video_engine/tests/test_retention_p0.py \
+            video_engine/tests/test_rural_stage_fallback.py \
             video_engine/tests/test_engine.py \
             -m "not slow"
       - name: Verify all 20 cases, 100 beats and 32 reusable set recipes
