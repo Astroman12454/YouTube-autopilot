@@ -1,0 +1,1218 @@
+{
+  "schema_version": "1.0",
+  "library_name": "ORYNAX homicide story production pack",
+  "created_for": "preproduction preparation only; not scripts; not scheduled for upload",
+  "language": "en-US",
+  "format": "9:16 short documentary",
+  "verification_policy": "Each claim and specific evidentiary prop must be reviewed against sources before storyboard generation; symbolic props must not pose as originals.",
+  "render_policy": "No depictions of violence, children as identifiable victims or original crime-scene photos; no branded marks; preserve acquittals and unresolved outcomes.",
+  "prior_exclusions": [
+    "hinterkaifeck-1922",
+    "jarabo-1958",
+    "tylenol-murders-1982",
+    "lindbergh-1932",
+    "alcatraz-1962",
+    "db-cooper-1971",
+    "gardner-1990",
+    "mona-lisa-1911"
+  ],
+  "case_count": 20,
+  "cases": [
+    {
+      "priority": 1,
+      "id": "villisca-1912",
+      "title": "Villisca Axe Murders",
+      "year": 1912,
+      "place": "Villisca, Iowa, USA",
+      "judicial_status": "unsolved",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "factual_anchor": "Eight people were killed in a Villisca house in June 1912.",
+      "sources": [
+        {
+          "url": "https://www.legis.iowa.gov/docs/publications/TB/663533.pdf",
+          "purpose": "primary_reference"
+        },
+        {
+          "url": "https://iowacoldcases.org/case-summaries/villisca-axe-murders/",
+          "purpose": "corroboration"
+        }
+      ],
+      "editorial_guardrail": "Do not depict children or invent a perpetrator.",
+      "action_candidate": "document_slide",
+      "action_requires_claim_id": true,
+      "visual_beats": [
+        {
+          "shot": 1,
+          "role": "establishing",
+          "recipe": "rural_farmhouse",
+          "visual_note": "Establish the documented era and place. Illustrative background, no real footage.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 2,
+          "role": "documented_context",
+          "recipe": "period_bedroom",
+          "visual_note": "Human context, depicted through architecture or neutral objects rather than violence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 3,
+          "role": "evidence_or_investigation",
+          "recipe": "historic_street",
+          "visual_note": "Only include specific objects if the script claim cites reliable evidence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 4,
+          "role": "investigative_response",
+          "recipe": "police_archive",
+          "visual_note": "Depict police or media work symbolically; do not fabricate actual procedures.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 5,
+          "role": "judicial_or_open_question",
+          "recipe": "newspaper_office",
+          "visual_note": "Correctly represent the verified judicial outcome and uncertainty.",
+          "status": "illustrative_not_evidence"
+        }
+      ]
+    },
+    {
+      "priority": 2,
+      "id": "setagaya-2000",
+      "title": "Setagaya Family Murders",
+      "year": 2000,
+      "place": "Setagaya, Tokyo, Japan",
+      "judicial_status": "unsolved",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "factual_anchor": "Four members of the Miyazawa family were murdered on December 30, 2000.",
+      "sources": [
+        {
+          "url": "https://www.keishicho.metro.tokyo.lg.jp/multilingual/english/safe_society/wanted/seijo.files/En_2601.pdf",
+          "purpose": "primary_reference"
+        },
+        {
+          "url": "https://www.japantimes.co.jp/news/2025/12/30/japan/crime-legal/setagaya-murder-search/",
+          "purpose": "corroboration"
+        }
+      ],
+      "editorial_guardrail": "Do not invent a suspect, ethnicity, motive, timeline of intruder actions or identities of children.",
+      "action_candidate": "evidence_seal",
+      "action_requires_claim_id": true,
+      "visual_beats": [
+        {
+          "shot": 1,
+          "role": "establishing",
+          "recipe": "suburban_exterior",
+          "visual_note": "Establish the documented era and place. Illustrative background, no real footage.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 2,
+          "role": "documented_context",
+          "recipe": "suburban_home",
+          "visual_note": "Human context, depicted through architecture or neutral objects rather than violence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 3,
+          "role": "evidence_or_investigation",
+          "recipe": "forensic_lab",
+          "visual_note": "Only include specific objects if the script claim cites reliable evidence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 4,
+          "role": "investigative_response",
+          "recipe": "police_archive",
+          "visual_note": "Depict police or media work symbolically; do not fabricate actual procedures.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 5,
+          "role": "judicial_or_open_question",
+          "recipe": "map_room",
+          "visual_note": "Correctly represent the verified judicial outcome and uncertainty.",
+          "status": "illustrative_not_evidence"
+        }
+      ]
+    },
+    {
+      "priority": 3,
+      "id": "black-dahlia-1947",
+      "title": "The Black Dahlia Murder",
+      "year": 1947,
+      "place": "Los Angeles, California, USA",
+      "judicial_status": "unsolved",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "factual_anchor": "Elizabeth Short was murdered in Los Angeles in January 1947; the FBI assisted investigators.",
+      "sources": [
+        {
+          "url": "https://www.fbi.gov/history/cases-and-criminals/black-dahlia",
+          "purpose": "primary_reference"
+        },
+        {
+          "url": "https://www.fbi.gov/image-repository/history/police-bulletin-short.png/view",
+          "purpose": "corroboration"
+        }
+      ],
+      "editorial_guardrail": "Do not reproduce graphic crime-scene photographs, name an unconvicted killer or represent composite faces as authentic.",
+      "action_candidate": "document_slide",
+      "action_requires_claim_id": true,
+      "visual_beats": [
+        {
+          "shot": 1,
+          "role": "establishing",
+          "recipe": "midcentury_street",
+          "visual_note": "Establish the documented era and place. Illustrative background, no real footage.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 2,
+          "role": "documented_context",
+          "recipe": "police_archive",
+          "visual_note": "Human context, depicted through architecture or neutral objects rather than violence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 3,
+          "role": "evidence_or_investigation",
+          "recipe": "forensic_lab",
+          "visual_note": "Only include specific objects if the script claim cites reliable evidence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 4,
+          "role": "investigative_response",
+          "recipe": "newspaper_office",
+          "visual_note": "Depict police or media work symbolically; do not fabricate actual procedures.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 5,
+          "role": "judicial_or_open_question",
+          "recipe": "map_room",
+          "visual_note": "Correctly represent the verified judicial outcome and uncertainty.",
+          "status": "illustrative_not_evidence"
+        }
+      ]
+    },
+    {
+      "priority": 4,
+      "id": "zodiac-1969",
+      "title": "Zodiac Murders and Ciphers",
+      "year": 1969,
+      "place": "Northern California, USA",
+      "judicial_status": "unsolved",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "factual_anchor": "The Zodiac case involved killings and communications sent to newspapers, including ciphers.",
+      "sources": [
+        {
+          "url": "https://vault.fbi.gov/The%20Zodiac%20Killer/The%20Zodiac%20Killer%20Part%2001/",
+          "purpose": "primary_reference"
+        },
+        {
+          "url": "https://www.history.com/articles/the-zodiac-killer-a-timeline",
+          "purpose": "corroboration"
+        }
+      ],
+      "editorial_guardrail": "Never show an invented cipher as an authentic original or identify an unproven suspect.",
+      "action_candidate": "cipher_reveal",
+      "action_requires_claim_id": true,
+      "visual_beats": [
+        {
+          "shot": 1,
+          "role": "establishing",
+          "recipe": "night_road",
+          "visual_note": "Establish the documented era and place. Illustrative background, no real footage.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 2,
+          "role": "documented_context",
+          "recipe": "letter_desk",
+          "visual_note": "Human context, depicted through architecture or neutral objects rather than violence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 3,
+          "role": "evidence_or_investigation",
+          "recipe": "cipher_desk",
+          "visual_note": "Only include specific objects if the script claim cites reliable evidence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 4,
+          "role": "investigative_response",
+          "recipe": "newspaper_office",
+          "visual_note": "Depict police or media work symbolically; do not fabricate actual procedures.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 5,
+          "role": "judicial_or_open_question",
+          "recipe": "map_room",
+          "visual_note": "Correctly represent the verified judicial outcome and uncertainty.",
+          "status": "illustrative_not_evidence"
+        }
+      ]
+    },
+    {
+      "priority": 5,
+      "id": "whitechapel-1888",
+      "title": "Whitechapel Murders",
+      "year": 1888,
+      "place": "Whitechapel, London, UK",
+      "judicial_status": "unsolved",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "factual_anchor": "A series of murders of women occurred in Whitechapel in autumn 1888.",
+      "sources": [
+        {
+          "url": "https://www.nationalarchives.gov.uk/explore-the-collection/stories/hoax-letter-signed-by-jack-the-ripper/",
+          "purpose": "primary_reference"
+        },
+        {
+          "url": "https://www.londonmuseum.org.uk/collections/london-stories/jack-ripper/",
+          "purpose": "corroboration"
+        }
+      ],
+      "editorial_guardrail": "Do not treat hoax letters as authenticated killer correspondence or invent identities.",
+      "action_candidate": "newspaper_spin",
+      "action_requires_claim_id": true,
+      "visual_beats": [
+        {
+          "shot": 1,
+          "role": "establishing",
+          "recipe": "gaslit_street",
+          "visual_note": "Establish the documented era and place. Illustrative background, no real footage.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 2,
+          "role": "documented_context",
+          "recipe": "gaslit_street",
+          "visual_note": "Human context, depicted through architecture or neutral objects rather than violence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 3,
+          "role": "evidence_or_investigation",
+          "recipe": "police_archive",
+          "visual_note": "Only include specific objects if the script claim cites reliable evidence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 4,
+          "role": "investigative_response",
+          "recipe": "newspaper_office",
+          "visual_note": "Depict police or media work symbolically; do not fabricate actual procedures.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 5,
+          "role": "judicial_or_open_question",
+          "recipe": "map_room",
+          "visual_note": "Correctly represent the verified judicial outcome and uncertainty.",
+          "status": "illustrative_not_evidence"
+        }
+      ]
+    },
+    {
+      "priority": 6,
+      "id": "julia-wallace-1931",
+      "title": "Julia Wallace Murder",
+      "year": 1931,
+      "place": "Liverpool, England, UK",
+      "judicial_status": "unsolved",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "factual_anchor": "A telephone message to a chess club preceded Julia Wallace's murder in January 1931.",
+      "sources": [
+        {
+          "url": "https://www.liverpoolcitypolice.co.uk/murders/julia-wallace-murder/",
+          "purpose": "primary_reference"
+        },
+        {
+          "url": "https://www.liverpoolworld.uk/news/crime/liverpool-true-crime-the-mysterious-unsolved-murder-of-julia-wallace-4022899",
+          "purpose": "corroboration"
+        }
+      ],
+      "editorial_guardrail": "Account accurately for Wallace's conviction and subsequent overturning on appeal; do not present him as proven killer.",
+      "action_candidate": "rotary_dial",
+      "action_requires_claim_id": true,
+      "visual_beats": [
+        {
+          "shot": 1,
+          "role": "establishing",
+          "recipe": "chess_club",
+          "visual_note": "Establish the documented era and place. Illustrative background, no real footage.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 2,
+          "role": "documented_context",
+          "recipe": "telephone_desk",
+          "visual_note": "Human context, depicted through architecture or neutral objects rather than violence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 3,
+          "role": "evidence_or_investigation",
+          "recipe": "historic_street",
+          "visual_note": "Only include specific objects if the script claim cites reliable evidence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 4,
+          "role": "investigative_response",
+          "recipe": "period_parlor",
+          "visual_note": "Depict police or media work symbolically; do not fabricate actual procedures.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 5,
+          "role": "judicial_or_open_question",
+          "recipe": "courtroom",
+          "visual_note": "Correctly represent the verified judicial outcome and uncertainty.",
+          "status": "illustrative_not_evidence"
+        }
+      ]
+    },
+    {
+      "priority": 7,
+      "id": "texarkana-1946",
+      "title": "Texarkana Moonlight Murders",
+      "year": 1946,
+      "place": "Texarkana, Arkansas–Texas, USA",
+      "judicial_status": "unsolved",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "factual_anchor": "Multiple attacks and murders occurred around Texarkana in spring 1946.",
+      "sources": [
+        {
+          "url": "https://encyclopediaofarkansas.net/entries/texarkana-moonlight-murders-4478/",
+          "purpose": "primary_reference"
+        },
+        {
+          "url": "https://www.history.com/news/texarkana-phantom-killer-1946",
+          "purpose": "corroboration"
+        }
+      ],
+      "editorial_guardrail": "Do not conflate dramatizations from the film with records or portray a confirmed assailant.",
+      "action_candidate": "newspaper_spin",
+      "action_requires_claim_id": true,
+      "visual_beats": [
+        {
+          "shot": 1,
+          "role": "establishing",
+          "recipe": "night_road",
+          "visual_note": "Establish the documented era and place. Illustrative background, no real footage.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 2,
+          "role": "documented_context",
+          "recipe": "midcentury_street",
+          "visual_note": "Human context, depicted through architecture or neutral objects rather than violence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 3,
+          "role": "evidence_or_investigation",
+          "recipe": "police_archive",
+          "visual_note": "Only include specific objects if the script claim cites reliable evidence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 4,
+          "role": "investigative_response",
+          "recipe": "newspaper_office",
+          "visual_note": "Depict police or media work symbolically; do not fabricate actual procedures.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 5,
+          "role": "judicial_or_open_question",
+          "recipe": "map_room",
+          "visual_note": "Correctly represent the verified judicial outcome and uncertainty.",
+          "status": "illustrative_not_evidence"
+        }
+      ]
+    },
+    {
+      "priority": 8,
+      "id": "lake-bodom-1960",
+      "title": "Lake Bodom Murders",
+      "year": 1960,
+      "place": "Espoo, Finland",
+      "judicial_status": "unsolved",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "factual_anchor": "Three campers were killed at Lake Bodom in 1960; the surviving camper was acquitted decades later.",
+      "sources": [
+        {
+          "url": "https://yle.fi/a/3-10780763",
+          "purpose": "primary_reference"
+        },
+        {
+          "url": "https://yle.fi/t/18-182022/en",
+          "purpose": "corroboration"
+        }
+      ],
+      "editorial_guardrail": "Do not represent the acquitted survivor as the killer or dramatize attacks on minors.",
+      "action_candidate": "document_slide",
+      "action_requires_claim_id": true,
+      "visual_beats": [
+        {
+          "shot": 1,
+          "role": "establishing",
+          "recipe": "lake_campsite",
+          "visual_note": "Establish the documented era and place. Illustrative background, no real footage.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 2,
+          "role": "documented_context",
+          "recipe": "forest_path",
+          "visual_note": "Human context, depicted through architecture or neutral objects rather than violence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 3,
+          "role": "evidence_or_investigation",
+          "recipe": "police_archive",
+          "visual_note": "Only include specific objects if the script claim cites reliable evidence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 4,
+          "role": "investigative_response",
+          "recipe": "forensic_lab",
+          "visual_note": "Depict police or media work symbolically; do not fabricate actual procedures.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 5,
+          "role": "judicial_or_open_question",
+          "recipe": "map_room",
+          "visual_note": "Correctly represent the verified judicial outcome and uncertainty.",
+          "status": "illustrative_not_evidence"
+        }
+      ]
+    },
+    {
+      "priority": 9,
+      "id": "keddie-1981",
+      "title": "Keddie Cabin Murders",
+      "year": 1981,
+      "place": "Keddie, California, USA",
+      "judicial_status": "unsolved",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "factual_anchor": "Four victims were killed in the 1981 Keddie cabin case, which remains unresolved.",
+      "sources": [
+        {
+          "url": "https://www.solvethecase.org/case/1981-56/sue-sharp",
+          "purpose": "primary_reference"
+        },
+        {
+          "url": "https://www.museunsolved.com/case",
+          "purpose": "corroboration"
+        }
+      ],
+      "editorial_guardrail": "Exclude graphic interior depictions and avoid implying a named person was convicted.",
+      "action_candidate": "document_slide",
+      "action_requires_claim_id": true,
+      "visual_beats": [
+        {
+          "shot": 1,
+          "role": "establishing",
+          "recipe": "cabin_exterior",
+          "visual_note": "Establish the documented era and place. Illustrative background, no real footage.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 2,
+          "role": "documented_context",
+          "recipe": "cabin_interior",
+          "visual_note": "Human context, depicted through architecture or neutral objects rather than violence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 3,
+          "role": "evidence_or_investigation",
+          "recipe": "police_archive",
+          "visual_note": "Only include specific objects if the script claim cites reliable evidence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 4,
+          "role": "investigative_response",
+          "recipe": "forensic_lab",
+          "visual_note": "Depict police or media work symbolically; do not fabricate actual procedures.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 5,
+          "role": "judicial_or_open_question",
+          "recipe": "map_room",
+          "visual_note": "Correctly represent the verified judicial outcome and uncertainty.",
+          "status": "illustrative_not_evidence"
+        }
+      ]
+    },
+    {
+      "priority": 10,
+      "id": "cleveland-torso-1930s",
+      "title": "Cleveland Torso Murders",
+      "year": 1935,
+      "place": "Cleveland, Ohio, USA",
+      "judicial_status": "unsolved",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "factual_anchor": "A sequence of murders investigated in 1930s Cleveland was never conclusively solved.",
+      "sources": [
+        {
+          "url": "https://case.edu/ech/articles/t/torso-murders",
+          "purpose": "primary_reference"
+        },
+        {
+          "url": "https://www.clevelandpolicemuseum.org/collections/torso-murders/",
+          "purpose": "corroboration"
+        }
+      ],
+      "editorial_guardrail": "Never reproduce remains, autopsy imagery or named-suspect guilt assertions.",
+      "action_candidate": "map_pin",
+      "action_requires_claim_id": true,
+      "visual_beats": [
+        {
+          "shot": 1,
+          "role": "establishing",
+          "recipe": "rail_yard",
+          "visual_note": "Establish the documented era and place. Illustrative background, no real footage.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 2,
+          "role": "documented_context",
+          "recipe": "midcentury_street",
+          "visual_note": "Human context, depicted through architecture or neutral objects rather than violence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 3,
+          "role": "evidence_or_investigation",
+          "recipe": "police_archive",
+          "visual_note": "Only include specific objects if the script claim cites reliable evidence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 4,
+          "role": "investigative_response",
+          "recipe": "forensic_lab",
+          "visual_note": "Depict police or media work symbolically; do not fabricate actual procedures.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 5,
+          "role": "judicial_or_open_question",
+          "recipe": "map_room",
+          "visual_note": "Correctly represent the verified judicial outcome and uncertainty.",
+          "status": "illustrative_not_evidence"
+        }
+      ]
+    },
+    {
+      "priority": 11,
+      "id": "axeman-new-orleans-1918",
+      "title": "Axeman of New Orleans",
+      "year": 1918,
+      "place": "New Orleans, Louisiana, USA",
+      "judicial_status": "unsolved",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "factual_anchor": "Attacks in New Orleans in the late 1910s led to the mysterious Axeman case.",
+      "sources": [
+        {
+          "url": "https://www.smithsonianmag.com/history/axeman-new-orleans-preyed-italian-immigrants-180968037/",
+          "purpose": "primary_reference"
+        }
+      ],
+      "editorial_guardrail": "Do not depict a composite suspect as authenticated; avoid repeating folklore about jazz without verification.",
+      "action_candidate": "newspaper_spin",
+      "action_requires_claim_id": true,
+      "visual_beats": [
+        {
+          "shot": 1,
+          "role": "establishing",
+          "recipe": "historic_street",
+          "visual_note": "Establish the documented era and place. Illustrative background, no real footage.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 2,
+          "role": "documented_context",
+          "recipe": "period_shop",
+          "visual_note": "Human context, depicted through architecture or neutral objects rather than violence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 3,
+          "role": "evidence_or_investigation",
+          "recipe": "period_bedroom",
+          "visual_note": "Only include specific objects if the script claim cites reliable evidence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 4,
+          "role": "investigative_response",
+          "recipe": "police_archive",
+          "visual_note": "Depict police or media work symbolically; do not fabricate actual procedures.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 5,
+          "role": "judicial_or_open_question",
+          "recipe": "newspaper_office",
+          "visual_note": "Correctly represent the verified judicial outcome and uncertainty.",
+          "status": "illustrative_not_evidence"
+        }
+      ]
+    },
+    {
+      "priority": 12,
+      "id": "burger-chef-1978",
+      "title": "Burger Chef Murders",
+      "year": 1978,
+      "place": "Speedway, Indiana, USA",
+      "judicial_status": "unsolved",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "factual_anchor": "Four restaurant workers disappeared after a robbery in 1978 and were later found murdered.",
+      "sources": [
+        {
+          "url": "https://www.in.gov/isp/crime-reporting/cold-case-investigations/cold-cases-by-county/indianapolis-district-investigations/ruth-shelton-11171978/",
+          "purpose": "primary_reference"
+        },
+        {
+          "url": "https://indyencyclopedia.org/burger-chef-murders/",
+          "purpose": "corroboration"
+        }
+      ],
+      "editorial_guardrail": "Use generic restaurant signage; no brand logo; do not invent a culprit.",
+      "action_candidate": "document_slide",
+      "action_requires_claim_id": true,
+      "visual_beats": [
+        {
+          "shot": 1,
+          "role": "establishing",
+          "recipe": "diner_interior",
+          "visual_note": "Establish the documented era and place. Illustrative background, no real footage.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 2,
+          "role": "documented_context",
+          "recipe": "diner_interior",
+          "visual_note": "Human context, depicted through architecture or neutral objects rather than violence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 3,
+          "role": "evidence_or_investigation",
+          "recipe": "night_road",
+          "visual_note": "Only include specific objects if the script claim cites reliable evidence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 4,
+          "role": "investigative_response",
+          "recipe": "police_archive",
+          "visual_note": "Depict police or media work symbolically; do not fabricate actual procedures.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 5,
+          "role": "judicial_or_open_question",
+          "recipe": "map_room",
+          "visual_note": "Correctly represent the verified judicial outcome and uncertainty.",
+          "status": "illustrative_not_evidence"
+        }
+      ]
+    },
+    {
+      "priority": 13,
+      "id": "hall-mills-1922",
+      "title": "Hall–Mills Murders",
+      "year": 1922,
+      "place": "Somerset County, New Jersey, USA",
+      "judicial_status": "unsolved",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "factual_anchor": "Edward Hall and Eleanor Mills were found murdered in New Jersey in 1922.",
+      "sources": [
+        {
+          "url": "https://archives.libraries.rutgers.edu/repositories/11/resources/694",
+          "purpose": "primary_reference"
+        },
+        {
+          "url": "https://www.rutgersuniversitypress.org/the-hall-mills-murder-case/9780813509129",
+          "purpose": "corroboration"
+        }
+      ],
+      "editorial_guardrail": "Do not treat allegations or gossip as verified, or show an unverified note as a genuine recovered letter.",
+      "action_candidate": "letter_unfold",
+      "action_requires_claim_id": true,
+      "visual_beats": [
+        {
+          "shot": 1,
+          "role": "establishing",
+          "recipe": "church_interior",
+          "visual_note": "Establish the documented era and place. Illustrative background, no real footage.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 2,
+          "role": "documented_context",
+          "recipe": "orchard_exterior",
+          "visual_note": "Human context, depicted through architecture or neutral objects rather than violence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 3,
+          "role": "evidence_or_investigation",
+          "recipe": "letter_desk",
+          "visual_note": "Only include specific objects if the script claim cites reliable evidence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 4,
+          "role": "investigative_response",
+          "recipe": "police_archive",
+          "visual_note": "Depict police or media work symbolically; do not fabricate actual procedures.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 5,
+          "role": "judicial_or_open_question",
+          "recipe": "courtroom",
+          "visual_note": "Correctly represent the verified judicial outcome and uncertainty.",
+          "status": "illustrative_not_evidence"
+        }
+      ]
+    },
+    {
+      "priority": 14,
+      "id": "grimes-sisters-1957",
+      "title": "Grimes Sisters Murders",
+      "year": 1957,
+      "place": "Chicago, Illinois, USA",
+      "judicial_status": "unsolved",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "factual_anchor": "The two Grimes sisters disappeared after a movie outing and were found dead in January 1957.",
+      "sources": [
+        {
+          "url": "https://www.cbsnews.com/chicago/news/grimes-sisters-murder/",
+          "purpose": "primary_reference"
+        },
+        {
+          "url": "https://www.aetv.com/articles/murders-of-barbara-and-patricia-grimes",
+          "purpose": "corroboration"
+        }
+      ],
+      "editorial_guardrail": "Avoid depicting identifiable minors, unverified sightings or naming a guilty suspect.",
+      "action_candidate": "date_stamp",
+      "action_requires_claim_id": true,
+      "visual_beats": [
+        {
+          "shot": 1,
+          "role": "establishing",
+          "recipe": "cinema_interior",
+          "visual_note": "Establish the documented era and place. Illustrative background, no real footage.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 2,
+          "role": "documented_context",
+          "recipe": "theater_exterior",
+          "visual_note": "Human context, depicted through architecture or neutral objects rather than violence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 3,
+          "role": "evidence_or_investigation",
+          "recipe": "midcentury_street",
+          "visual_note": "Only include specific objects if the script claim cites reliable evidence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 4,
+          "role": "investigative_response",
+          "recipe": "police_archive",
+          "visual_note": "Depict police or media work symbolically; do not fabricate actual procedures.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 5,
+          "role": "judicial_or_open_question",
+          "recipe": "map_room",
+          "visual_note": "Correctly represent the verified judicial outcome and uncertainty.",
+          "status": "illustrative_not_evidence"
+        }
+      ]
+    },
+    {
+      "priority": 15,
+      "id": "clutter-family-1959",
+      "title": "Clutter Family Murders",
+      "year": 1959,
+      "place": "Holcomb, Kansas, USA",
+      "judicial_status": "solved",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "factual_anchor": "Four members of the Clutter family were murdered in 1959; two men were convicted.",
+      "sources": [
+        {
+          "url": "https://www.ojp.gov/ncjrs/virtual-library/abstracts/cold-blood-revisited-look-back-american-crime",
+          "purpose": "primary_reference"
+        },
+        {
+          "url": "https://www.kslegislature.gov/b2023_24/archive/historical/minutes/1988/1987_S_Min_FED_0302.pdf",
+          "purpose": "corroboration"
+        }
+      ],
+      "editorial_guardrail": "Do not reenact explicit violence or quote popular fictionalized dialogue as primary evidence.",
+      "action_candidate": "document_slide",
+      "action_requires_claim_id": true,
+      "visual_beats": [
+        {
+          "shot": 1,
+          "role": "establishing",
+          "recipe": "rural_farmhouse",
+          "visual_note": "Establish the documented era and place. Illustrative background, no real footage.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 2,
+          "role": "documented_context",
+          "recipe": "period_bedroom",
+          "visual_note": "Human context, depicted through architecture or neutral objects rather than violence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 3,
+          "role": "evidence_or_investigation",
+          "recipe": "police_archive",
+          "visual_note": "Only include specific objects if the script claim cites reliable evidence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 4,
+          "role": "investigative_response",
+          "recipe": "courtroom",
+          "visual_note": "Depict police or media work symbolically; do not fabricate actual procedures.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 5,
+          "role": "judicial_or_open_question",
+          "recipe": "newspaper_office",
+          "visual_note": "Correctly represent the verified judicial outcome and uncertainty.",
+          "status": "illustrative_not_evidence"
+        }
+      ]
+    },
+    {
+      "priority": 16,
+      "id": "valentines-day-1929",
+      "title": "St. Valentine's Day Massacre",
+      "year": 1929,
+      "place": "Chicago, Illinois, USA",
+      "judicial_status": "unsolved_participants",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "factual_anchor": "Seven men were murdered in a Chicago garage on February 14, 1929.",
+      "sources": [
+        {
+          "url": "https://themobmuseum.org/exhibits/massacre-wall/",
+          "purpose": "primary_reference"
+        },
+        {
+          "url": "https://www.history.com/articles/saint-valentines-day-massacre",
+          "purpose": "corroboration"
+        }
+      ],
+      "editorial_guardrail": "Avoid confidently attributing criminal responsibility to specific unproven individuals; no reenacted shooting.",
+      "action_candidate": "document_slide",
+      "action_requires_claim_id": true,
+      "visual_beats": [
+        {
+          "shot": 1,
+          "role": "establishing",
+          "recipe": "garage_interior",
+          "visual_note": "Establish the documented era and place. Illustrative background, no real footage.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 2,
+          "role": "documented_context",
+          "recipe": "historic_street",
+          "visual_note": "Human context, depicted through architecture or neutral objects rather than violence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 3,
+          "role": "evidence_or_investigation",
+          "recipe": "police_archive",
+          "visual_note": "Only include specific objects if the script claim cites reliable evidence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 4,
+          "role": "investigative_response",
+          "recipe": "forensic_lab",
+          "visual_note": "Depict police or media work symbolically; do not fabricate actual procedures.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 5,
+          "role": "judicial_or_open_question",
+          "recipe": "newspaper_office",
+          "visual_note": "Correctly represent the verified judicial outcome and uncertainty.",
+          "status": "illustrative_not_evidence"
+        }
+      ]
+    },
+    {
+      "priority": 17,
+      "id": "austin-servant-girl-1885",
+      "title": "Austin Servant Girl Murders",
+      "year": 1885,
+      "place": "Austin, Texas, USA",
+      "judicial_status": "unsolved",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "factual_anchor": "A series of murders took place in Austin during 1884–1885.",
+      "sources": [
+        {
+          "url": "https://www.servantgirlmurders.com/",
+          "purpose": "primary_reference"
+        },
+        {
+          "url": "https://www.servantgirlmurders.com/the-servant-girl-annihilator/",
+          "purpose": "corroboration"
+        }
+      ],
+      "editorial_guardrail": "Do not present a popular nickname or a theory of one offender as established forensic fact.",
+      "action_candidate": "newspaper_spin",
+      "action_requires_claim_id": true,
+      "visual_beats": [
+        {
+          "shot": 1,
+          "role": "establishing",
+          "recipe": "gaslit_street",
+          "visual_note": "Establish the documented era and place. Illustrative background, no real footage.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 2,
+          "role": "documented_context",
+          "recipe": "period_bedroom",
+          "visual_note": "Human context, depicted through architecture or neutral objects rather than violence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 3,
+          "role": "evidence_or_investigation",
+          "recipe": "police_archive",
+          "visual_note": "Only include specific objects if the script claim cites reliable evidence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 4,
+          "role": "investigative_response",
+          "recipe": "newspaper_office",
+          "visual_note": "Depict police or media work symbolically; do not fabricate actual procedures.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 5,
+          "role": "judicial_or_open_question",
+          "recipe": "map_room",
+          "visual_note": "Correctly represent the verified judicial outcome and uncertainty.",
+          "status": "illustrative_not_evidence"
+        }
+      ]
+    },
+    {
+      "priority": 18,
+      "id": "kitty-genovese-1964",
+      "title": "Murder of Kitty Genovese",
+      "year": 1964,
+      "place": "Queens, New York, USA",
+      "judicial_status": "solved",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "factual_anchor": "Kitty Genovese was killed in Queens in 1964; the famous story about 38 passive witnesses was inaccurate.",
+      "sources": [
+        {
+          "url": "https://www.apa.org/gradpsych/2012/09/tall-tales",
+          "purpose": "primary_reference"
+        },
+        {
+          "url": "https://www.history.com/articles/kitty-genovese",
+          "purpose": "corroboration"
+        }
+      ],
+      "editorial_guardrail": "Never repeat the debunked '38 witnesses watched and did nothing' claim as fact.",
+      "action_candidate": "newspaper_spin",
+      "action_requires_claim_id": true,
+      "visual_beats": [
+        {
+          "shot": 1,
+          "role": "establishing",
+          "recipe": "midcentury_street",
+          "visual_note": "Establish the documented era and place. Illustrative background, no real footage.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 2,
+          "role": "documented_context",
+          "recipe": "suburban_exterior",
+          "visual_note": "Human context, depicted through architecture or neutral objects rather than violence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 3,
+          "role": "evidence_or_investigation",
+          "recipe": "newspaper_office",
+          "visual_note": "Only include specific objects if the script claim cites reliable evidence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 4,
+          "role": "investigative_response",
+          "recipe": "police_archive",
+          "visual_note": "Depict police or media work symbolically; do not fabricate actual procedures.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 5,
+          "role": "judicial_or_open_question",
+          "recipe": "map_room",
+          "visual_note": "Correctly represent the verified judicial outcome and uncertainty.",
+          "status": "illustrative_not_evidence"
+        }
+      ]
+    },
+    {
+      "priority": 19,
+      "id": "lizzie-borden-1892",
+      "title": "Borden Family Murders",
+      "year": 1892,
+      "place": "Fall River, Massachusetts, USA",
+      "judicial_status": "acquitted",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "factual_anchor": "Andrew and Abby Borden were murdered in 1892; Lizzie Borden was acquitted.",
+      "sources": [
+        {
+          "url": "https://guides.loc.gov/chronicling-america-lizzie-borden",
+          "purpose": "primary_reference"
+        },
+        {
+          "url": "https://www.womenshistory.org/articles/lizzie-borden-trial-1892",
+          "purpose": "corroboration"
+        }
+      ],
+      "editorial_guardrail": "Do not imply Lizzie was found guilty or reuse folklore rhyme as historical testimony.",
+      "action_candidate": "date_stamp",
+      "action_requires_claim_id": true,
+      "visual_beats": [
+        {
+          "shot": 1,
+          "role": "establishing",
+          "recipe": "victorian_exterior",
+          "visual_note": "Establish the documented era and place. Illustrative background, no real footage.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 2,
+          "role": "documented_context",
+          "recipe": "period_parlor",
+          "visual_note": "Human context, depicted through architecture or neutral objects rather than violence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 3,
+          "role": "evidence_or_investigation",
+          "recipe": "police_archive",
+          "visual_note": "Only include specific objects if the script claim cites reliable evidence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 4,
+          "role": "investigative_response",
+          "recipe": "courtroom",
+          "visual_note": "Depict police or media work symbolically; do not fabricate actual procedures.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 5,
+          "role": "judicial_or_open_question",
+          "recipe": "newspaper_office",
+          "visual_note": "Correctly represent the verified judicial outcome and uncertainty.",
+          "status": "illustrative_not_evidence"
+        }
+      ]
+    },
+    {
+      "priority": 20,
+      "id": "gatton-1898",
+      "title": "Gatton Murders",
+      "year": 1898,
+      "place": "Gatton, Queensland, Australia",
+      "judicial_status": "unsolved",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "factual_anchor": "Three Murphy siblings were murdered near Gatton in 1898.",
+      "sources": [
+        {
+          "url": "https://www.police.qld.gov.au/sites/default/files/2018-07/1898%20Gatton%20Murders.pdf",
+          "purpose": "primary_reference"
+        },
+        {
+          "url": "https://blogs.archives.qld.gov.au/2021/02/10/astrologers-dreamers-and-theorists/amp/",
+          "purpose": "corroboration"
+        }
+      ],
+      "editorial_guardrail": "Do not render graphic evidence or speculative horse/cart movements as reconstructed fact.",
+      "action_candidate": "map_pin",
+      "action_requires_claim_id": true,
+      "visual_beats": [
+        {
+          "shot": 1,
+          "role": "establishing",
+          "recipe": "country_road",
+          "visual_note": "Establish the documented era and place. Illustrative background, no real footage.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 2,
+          "role": "documented_context",
+          "recipe": "country_road",
+          "visual_note": "Human context, depicted through architecture or neutral objects rather than violence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 3,
+          "role": "evidence_or_investigation",
+          "recipe": "police_archive",
+          "visual_note": "Only include specific objects if the script claim cites reliable evidence.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 4,
+          "role": "investigative_response",
+          "recipe": "map_room",
+          "visual_note": "Depict police or media work symbolically; do not fabricate actual procedures.",
+          "status": "illustrative_not_evidence"
+        },
+        {
+          "shot": 5,
+          "role": "judicial_or_open_question",
+          "recipe": "newspaper_office",
+          "visual_note": "Correctly represent the verified judicial outcome and uncertainty.",
+          "status": "illustrative_not_evidence"
+        }
+      ]
+    }
+  ]
+}
