@@ -10,7 +10,7 @@
 import React from "react";
 import { Easing, interpolate } from "remotion";
 import { RIG_WORLD } from "./Rig";
-import { ACTOR_WORLD, actorWalkX } from "./ActorActions";
+import { ACTOR_WORLD, actorWalkX, takenObjectAt, stashObjectAt, objDim } from "./ActorActions";
 import { ACTOR_MORE } from "./ActorMore";
 import { MorphInk2D } from "./MorphInk2D";
 import type { AtmosEntry } from "./Atmos";
@@ -381,10 +381,34 @@ const trackedHighlight = (a: Action, actions: Action[], t: number): Action | nul
   if (!Number.isInteger(a.follow_action) || a.follow_action < 0 || a.follow_action >= actions.length) return null;
   const followed = actions[a.follow_action];
   if (!followed || followed === a) return null;
+  // A sourced piece of evidence has its own moving center. Track that object,
+  // not the actor's torso, and remove its outline when concealed.
+  if (followed.type === "actor_take") {
+    const [x, y] = takenObjectAt(followed, t);
+    const [hw, hh] = objDim(followed);
+    return {...a, x: x / W, y: y / H,
+      radius: a.radius ?? Math.max(65, Math.min(360, Math.hypot(hw, hh) * 1.15))};
+  }
+  if (followed.type === "actor_stash") {
+    const pos = stashObjectAt(followed, t);
+    if (!pos) return null;
+    const [hw, hh] = objDim(followed);
+    return {...a, x: pos[0] / W, y: pos[1] / H,
+      radius: a.radius ?? Math.max(65, Math.min(360, Math.hypot(hw, hh) * .95))};
+  }
   if (followed.type === "actor_walk") {
-    return {...a, x: actorWalkX(followed, t) / W,
-      y: Math.max(0, Math.min(1, (followed.y ?? .8) - .19 * (followed.scale ?? .95))),
-      radius: a.radius ?? 170 * (followed.scale ?? .95)};
+    const px = actorWalkX(followed, t), scale = followed.scale ?? .95;
+    if (followed.carry) {
+      const face = (followed.x2 ?? .8) >= (followed.x ?? .2) ? 1 : -1;
+      const [hw, hh] = objDim(followed);
+      return {...a,
+        x: (px + face * 78 * scale) / W,
+        y: ((followed.y ?? .8) * H - 300 * scale) / H,
+        radius: a.radius ?? Math.max(65, Math.min(360, Math.hypot(hw, hh) * .95 * scale))};
+    }
+    return {...a, x: px / W,
+      y: Math.max(0, Math.min(1, (followed.y ?? .8) - .19 * scale)),
+      radius: a.radius ?? 170 * scale};
   }
   if (followed.type.startsWith("actor_") && followed.x != null && followed.y != null) {
     return {...a, x: followed.x,
