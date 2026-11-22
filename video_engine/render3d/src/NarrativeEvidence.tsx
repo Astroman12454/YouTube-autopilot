@@ -141,6 +141,16 @@ function Line({text, color=muted, size=26}: {text:string; color?:string; size?:n
     fontSize:size,fontWeight:700,color,marginBottom:16}}>{nText(text,70)}</div>;
 }
 function Caption({data,f,start}: {data:NarrativeEvidenceData;f:number;start:number}) {
+  // The claim-backed closing idea often IS the same sourced fact shown in
+  // the main card. Repeating it in a second giant caption adds no learning,
+  // competes with phone subtitles and harms the evidence's focal hierarchy.
+  // Only reveal an actually different verified takeaway.
+  const norm = (value:string) => value.toLowerCase().replace(/\s+/g," ").trim()
+    .replace(/[.!?]+$/,"");
+  const takeaway = norm(data.idea);
+  const alreadyVisible = data.nodes.some(n=>norm(n.label)===takeaway) ||
+    data.relations.some(rel=>norm(rel.label)===takeaway);
+  if (!takeaway || alreadyVisible) return null;
   const show = rise(f,start,13);
   return <div style={{position:"absolute",top:1435,left:95,width:890,
     borderLeft:"7px solid "+copper,padding:"15px 0 15px 29px",
