@@ -17,3 +17,5 @@ Step 2 focused CI rerun: test_physical_layout and geometry-related legacy physic
 STEP 2: physical support regression, same layer host, edge placement, no fabricated furniture, no rendering.
 
 STEP 3: cinematic 2-clue evidence family, sourced-only links, Remotion TypeScript compilation. No render.
+
+STEP 3 rerun after repairing evidence duo routing Python syntax, with TS compilation and unchanged facts verification.
