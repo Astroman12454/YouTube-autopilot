@@ -11,7 +11,7 @@ def digest(report):
     stamp=report.get("generated_at","unknown")
     posts=report.get("posts",[])
     lines=[f"### ORYNAX — Resumen automático de analítica ({stamp[:10]})",
-           "**Fuentes:** métricas reales consultadas en Buffer. No se han estimado cifras ausentes.",
+           "**Fuentes:** Buffer y exportaciones nativas autorizadas cuando existan. Métricas ausentes sin imputar; estados confirmados/retrasados por indicador.",
            ""]
     for platform in ("youtube","tiktok","instagram"):
         v=(report.get("platforms") or {}).get(platform,{})
@@ -36,6 +36,26 @@ def digest(report):
                              f"({winner['posts']} publicaciones; mediana {fmt(winner['median_views'])} vistas). "
                              "Asociación, no prueba causal.")
         lines.append("")
+    errors=report.get("collection_errors") or []
+    if errors:
+        lines.append(f"**Calidad de extracción:** {len(errors)} consultas fallaron; se guardaron detalles con fuente y fecha. El análisis es parcial.")
+    delayed=sum(p.get("metrics_quality_status")=="delayed" for p in posts)
+    if delayed:
+        lines.append(f"**Sincronización:** {delayed} publicaciones con vistas retrasadas o sin actualización confirmada. No interpretar los ceros antiguos como ausencia de audiencia.")
+    lines.append("**Ventanas de edad:** vistas y retención comparables solo cuando existen muestras reales cercanas a 1 h, 6 h, 24 h, 72 h y 7 días.")
+    learning=report.get("learning") or {}
+    for platform in ("youtube","tiktok","instagram"):
+        l=learning.get(platform) or {}
+        n=l.get("retention_24h_observed",0)
+        lines.append(f"**Retención {platform.title()} a 24 h:** {n} originales con muestra comparable.")
+        for q in (l.get("experiment_questions") or [])[:1]:
+            lines.append("- Hipótesis de duración para seguir probando; no adoptar un ganador sin control editorial.")
+    trial=report.get("duration_experiment") or {}
+    for platform in ("youtube","tiktok","instagram"):
+        data=trial.get(platform) or {}
+        if data:
+            count=data.get("originals_with_watched_ratio") or {}
+            lines.append(f"**Experimento 16 originales / {platform}:** A={count.get('A',0)}, B={count.get('B',0)} con retención comparable. Estado: {data.get('state','sin datos')}.")
     measured_total=sum(p.get("measured_post_count",0) for p in (report.get("platforms") or {}).values())
     if measured_total<15:
         lines.append("**Conclusión:** muestra insuficiente para seleccionar temas o hashtags ganadores. "
