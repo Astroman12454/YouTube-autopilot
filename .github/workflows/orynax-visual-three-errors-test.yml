@@ -48,6 +48,7 @@ jobs:
       - name: Run visual regression and evidence-layout tests
         id: pytest
         run: |
+          set -o pipefail
           python -m pytest -q \
             video_engine/tests/test_orynax_three_visual_failures.py \
             video_engine/tests/test_composition_director.py \
@@ -79,7 +80,15 @@ jobs:
             video_engine/tests/test_retention_p0.py \
             video_engine/tests/test_rural_stage_fallback.py \
             video_engine/tests/test_engine.py \
-            -m "not slow"
+            -m "not slow" 2>&1 | tee /tmp/orynax_pytest_regression.log
+      - name: Preserve regression traceback independent of ephemeral GitHub job logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orynax-pytest-failure-report
+          path: /tmp/orynax_pytest_regression.log
+          if-no-files-found: ignore
+          retention-days: 3
       - name: Verify all 20 cases, 100 beats and 32 reusable set recipes
         run: python -m video_engine.murder_case_sets --check
       - name: Full actor geometry, motion and physical-contact regressions
