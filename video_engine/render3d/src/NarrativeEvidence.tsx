@@ -216,8 +216,8 @@ export const MapRoute:React.FC<Props>=({data})=>{
         const t=rise(f,marks[2]+i*3,16);
         return <g key={i}><line x1={a.x} y1={a.y} x2={a.x+(b.x-a.x)*t} y2={a.y+(b.y-a.y)*t}
           stroke={copper} strokeWidth={8} strokeDasharray="13 15" strokeLinecap="round"/>
-          <text x={(a.x+b.x)/2} y={(a.y+b.y)/2-35} fontSize={27} fontFamily={mono}
-            fontWeight={700} textAnchor="middle" fill={paper} opacity={t}>{nText(e.label,32)}</text>
+          {/* Source-backed route explanation lives in the unclipped narration
+              caption, never behind a location card at the map midpoint. */}
         </g>;
       })}
       {places.map((p,i)=>{
