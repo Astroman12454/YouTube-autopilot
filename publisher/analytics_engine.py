@@ -111,7 +111,7 @@ def analyze(snapshots,editorials=None,asof=None,durations=None,manifest_meta=Non
         reported=[v for v in values if v["metrics"] and v.get("status")=="sent" and v.get("sent_at")]
         measured=reported[-1] if reported else None
         quality=reconcile(reported,asof) if reported else reconcile(values,asof)
-        metrics=quality["metrics"]
+        metrics=quality["metrics"] if reported else {}
         meta=episode_meta(episode,editorials)
         production=manifest_meta.get(episode,{})
         rates_now=rates(metrics)
