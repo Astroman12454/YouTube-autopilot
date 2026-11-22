@@ -90,8 +90,12 @@ const FLOOR: Record<string, (c: string, t: number) => React.ReactNode> = {
     <path d="M -35 -299 Q 0 -345 35 -299" fill="none" stroke="#4f4540" strokeWidth={10} />
     <path d="M -35 -128 H 35" stroke="#3d322b" strokeWidth={18} />
   </g>,
+  // The handle terminates at the shared floor anchor (local y=0), not
+  // twenty pixels in mid-air. Contact shadow follows that anchor/camera depth.
   farm_mattock: () => <g strokeLinecap="round">
-    <path d="M -110 -20 L 90 -265" stroke="#6e4d31" strokeWidth={22} />
+    <ellipse cx={-110} cy={5} rx={43} ry={11} fill="#090a0b" opacity={0.5} />
+    <path d="M -110 0 L 90 -265" stroke="#30271c" strokeWidth={29} />
+    <path d="M -110 0 L 90 -265" stroke="#795536" strokeWidth={20} />
     <path d="M 28 -290 Q 80 -285 144 -240 L 160 -262 Q 108 -315 64 -321 Z" fill="#777b7c" stroke={INK} strokeWidth={7} />
   </g>,
   mud_tracks: () => <g fill="#25211d" opacity={0.78}>{[0, 1, 2, 3, 4].map((i) => <g key={i} transform={`translate(${-150 + i * 72} ${-10 - (i % 2) * 14}) rotate(${i % 2 ? -18 : 14})`}>
