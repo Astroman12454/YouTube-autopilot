@@ -315,6 +315,51 @@ const SCREEN: Record<string, (a: Action, t: number) => React.ReactNode> = {
       </g>
     );
   },
+  // Explicit, claim-backed crime-document inserts. Never invent real cipher text.
+  rotary_dial: (a, t) => {
+    if (!live(t, a)) return null;
+    const p = Easing.out(Easing.cubic)(prog(t, a, .65));
+    return <g transform={"translate("+ (W*.63) +" "+(H*.47)+") scale("+(.65+.35*p)+")"} opacity={clamp01(p*3)}>
+      <path d="M -215 100 L -185 -125 Q 0 -240 185 -125 L 215 100 Z" fill="#24282b" stroke={INK} strokeWidth={9}/>
+      <circle cy={-8} r={145} fill="#d1c5a6" stroke={INK} strokeWidth={10}/>
+      <g transform={"rotate("+(-55*(1-p))+" 0 -8)"}>
+        {Array.from({length:10}).map((_,i)=>{
+          const th=(i/10)*Math.PI*2;
+          return <circle key={i} cx={Math.sin(th)*101} cy={-8-Math.cos(th)*101}
+            r={19} fill="#343739" stroke="#f1dfbb" strokeWidth={6}/>;
+        })}
+      </g>
+      <circle cy={-8} r={28} fill="#484c50" stroke={INK} strokeWidth={4}/>
+      <path d="M -200 -148 Q 0 -230 200 -148" stroke="#1b1c1e" strokeWidth={30} fill="none" strokeLinecap="round"/>
+    </g>;
+  },
+  cipher_reveal: (a,t) => {
+    if (!live(t,a)) return null;
+    const p=Easing.out(Easing.cubic)(prog(t,a,1.35));
+    return <g transform={"translate("+W*.5+" "+H*.45+") rotate(-3)"}>
+      <rect x={-295} y={-300} width={590} height={600} fill="#eee6d4" stroke={INK} strokeWidth={8}/>
+      <rect x={-250} y={-252} width={305} height={18} fill="#716b60"/>
+      {Array.from({length:6}).map((_,row)=>Array.from({length:8}).map((_,col)=>{
+        const k=row*8+col, x=-241+col*69, y=-167+row*72;
+        return <g key={k} transform={"translate("+x+" "+y+")"} opacity={p>k/48?1:0}>
+          {k%3===0?<circle r={15} fill="none" stroke="#4d4a43" strokeWidth={6}/>:
+           k%3===1?<path d="M -17 13 L 0 -17 L 17 13 Z" stroke="#4d4a43" strokeWidth={5} fill="none"/>:
+           <path d="M -15 -15 L 15 15 M 15 -15 L -15 15" stroke="#4d4a43" strokeWidth={5}/>}
+        </g>;
+      }))}
+    </g>;
+  },
+  evidence_seal: (a,t) => {
+    if (!live(t,a)) return null;
+    const p=Easing.out(Easing.cubic)(prog(t,a,.85));
+    return <g transform={"translate("+W*.58+" "+H*.5+")"} opacity={clamp01(p*4)}>
+      <rect x={-225} y={-260} width={450} height={480} rx={18} fill="#d6e1dc" fillOpacity={.88} stroke="#464a48" strokeWidth={7}/>
+      <rect x={-180} y={-125} width={360} height={160} fill="#f4f0e4" stroke="#4b4c48" strokeWidth={5}/>
+      {[0,1,2].map(i=><line key={i} x1={-135} y1={-80+i*48} x2={110} y2={-80+i*48} stroke="#8a8b81" strokeWidth={7}/>)}
+      <rect x={-225} y={-260} width={450*p} height={30} fill="#d0a84c" />
+      <rect x={-225} y={-260} width={450} height={30} fill="none" stroke={INK} strokeWidth={5}/>
+    </g>;
+  },
   date_stamp: (a, t) => {
     if (!a.text || !live(t, a)) return null;
     const p = prog(t, a, 0.25);
