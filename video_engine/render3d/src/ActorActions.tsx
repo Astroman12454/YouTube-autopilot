@@ -334,10 +334,10 @@ function actorStash(a: AA, t: number) {
   const lidEdge: [number, number] = isSafe ? [tx - tw / 2 + tw * (1 - doorOpen) * 0.9, ty - th / 2]
     : rotP([tx - tw / 2 + 80, ty - th - 12], -lid);
   const mouth: [number, number] = isSafe ? [tx, ty - th / 2] : [tx - 20, ty - th];
-  const [ow, ob] = objDim(a);
-  // el objeto espera APOYADO en el suelo junto a la persona mientras abre (antes flotaba ante el pecho sin sujeción)
-  const b0: [number, number] = [ax + 95 * s, ay - ob * 0.8], b1: [number, number] = [mouth[0], mouth[1] - 90], b2: [number, number] = [mouth[0], mouth[1] + (isSafe ? 0 : 50)];
-  const [bx, by] = stashObjectAt(a, t) ?? b2;
+  const [ow] = objDim(a);
+  // Rendering and evidence tracking use the identical moving-object center.
+  const finalPoint: [number, number] = [mouth[0], mouth[1] + (isSafe ? 0 : 50)];
+  const [bx, by] = stashObjectAt(a, t) ?? finalPoint;
   const inside = sink > 0.98;
   // Cambio continuo tapa → objeto → tapa: antes la mano saltaba instantáneamente
   // entre destinos en u=0.32 y u=0.70, aunque el bulto aún no se había movido.
