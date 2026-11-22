@@ -233,6 +233,19 @@ export function takeState(a: AA, t: number) {
   const rot = dir * (-7 * pull - 3 * settle);
   return { ox, oy, fx, fy, rot, u, wall };
 }
+/** Grip position in world pixels on the actual moving object.
+ * This is the SAME target used by the hand IK during pickup. */
+export function takenGripAt(a: AA, t: number, near = true): [number, number] {
+  const {fx, fy, rot} = takeState(a, t);
+  const dir = a.face ?? 1;
+  const [half] = objDim(a);
+  const gh = a.kind === "painting" ? (a.portrait === "gioconda" ? 50 : 40) : 10;
+  const px = -dir * (near ? Math.max(0, half - 6) : Math.min(half * .35, 42));
+  const py = gh * (near ? 1 : .6);
+  const angle = rot * Math.PI / 180;
+  return [fx + px * Math.cos(angle) - py * Math.sin(angle),
+          fy + px * Math.sin(angle) + py * Math.cos(angle)];
+}
 function actorTake(a: AA, t: number) {
   const s = a.scale ?? 1.1, dir = (a.face ?? 1) as 1 | -1, seed = a.seed ?? 3;
   const { ox, fx, fy, rot, u, wall } = takeState(a, t);
@@ -241,14 +254,9 @@ function actorTake(a: AA, t: number) {
   const approach = io(seg(u, 0, 0.2)), back = io(seg(u, 0.5, 0.75));
   const ax = lerp(standX - dir * 210 * s, standX, approach) - dir * 70 * s * back;
   const ay = (a.y ?? 0.8) * H;
-  const r = (rot * Math.PI) / 180;
-  const grip = (gx: number, gy: number): [number, number] => [fx + gx * Math.cos(r) - gy * Math.sin(r), fy + gx * Math.sin(r) + gy * Math.cos(r)];
-  const gh = a.kind === "painting" ? (a.portrait === "gioconda" ? 50 : 40) : 10;
-  // El brazo lejano se apoya en la mitad cercana del objeto. Agarrar el borde
-  // opuesto de un cuadro ancho excede la longitud real de los huesos (112+104 px).
-  const nearEdge = Math.max(0, half - 6);
-  const farInset = Math.min(half * 0.35, 42);
-  const gNear = grip(-dir * nearEdge, gh), gFar = grip(-dir * farInset, gh * 0.6);
+  // Both hands and the detail tracker use the same rotated prop anchor.
+  const gNear = takenGripAt(a, t);
+  const gFar = takenGripAt(a, t, false);
   const toLocal = (p: [number, number]): [number, number] => [dir * (p[0] - ax) / s, (p[1] - ay) / s];
   const reach = io(seg(u, 0.18, 0.32));
   // Never switch suddenly from a walkPose to standPose at u=.2.
