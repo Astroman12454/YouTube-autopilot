@@ -1,0 +1,133 @@
+name: ORYNAX — factual retention v2 E2E offline preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/triggers/orynax-retention-e2e.txt'
+permissions:
+  contents: read
+jobs:
+  render-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GEMINI_API_KEY: ""
+      IMAGE_BUDGET_USD: "0"
+      ORYNAX_ANIMATION: "off"
+      ORYNAX_AV3: "off"
+      ORYNAX_PUBLISH_ENABLED: "NO"
+      ORYNAX_MANUAL_RELEASE_AUTHORIZED: "NO"
+      GH_TOKEN: ""
+      BUFFER_API_KEY: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: video_engine/render3d/package-lock.json
+      - name: Offline media/QA system packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng fonts-dejavu-core
+          python -m pip install -q pytest PyYAML jsonschema pysubs2 numpy Pillow opencv-python-headless
+      - name: Verify 25-second historically sourced full-storyboard preflight
+        run: |
+          python -m pytest -q \
+            video_engine/tests/test_narrative_e2e_fixture.py \
+            video_engine/tests/test_retention_p0.py \
+            video_engine/tests/test_narrative_evidence_production.py
+      - name: Install existing Remotion compositor and image assets
+        working-directory: video_engine/render3d
+        run: |
+          npm ci --no-audit --no-fund
+          npm run setup:premium2d
+          npx tsc --noEmit
+          npx remotion browser ensure
+      - name: Export a complete 25s case film offline (no model/API calls)
+        timeout-minutes: 26
+        run: |
+          mkdir -p /tmp/orynax-e2e
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from video_engine import generator
+          cfg = generator.load_config()
+          cfg["visual_director"]["enabled"] = False
+          cfg["voice"]["provider"] = "silent"
+          cfg["music"]["enabled"] = False
+          cfg["animation"]["enabled"] = False
+          cfg["animation"]["av3"] = False
+          generator.load_config = lambda: cfg
+          fixture = "video_engine/tests/fixtures/narrative_e2e_hinterkaifeck.json"
+          result = generator.run(
+              fixture, "render3d", "/tmp/orynax-e2e",
+              0.0, False, True, False
+          )
+          print("ORYNAX_E2E_RESULT", json.dumps({
+              "status": result.get("status"),
+              "episode_id": result.get("episode_id"),
+              "errors": result.get("errors"),
+              "video": result.get("video"),
+              "voice": result.get("voice"),
+              "narrative_modules": result.get("engine", {}).get("narrative_modules"),
+              "visual_gate": result.get("visual_gate", {}).get("passed"),
+              "ready_for_publish": result.get("ready_for_publish")
+          }))
+          if result.get("status") != "succeeded":
+              raise SystemExit("E2E export did not complete; manifest uploaded for review")
+          if result.get("ready_for_publish"):
+              raise SystemExit("Offline test must never receive production publication authorization")
+          path = Path(result["video"]["path"])
+          if not path.is_file() or path.stat().st_size < 200_000:
+              raise SystemExit("Finished video artifact missing or invalid")
+          chosen = {x["module"] for x in result["engine"]["narrative_modules"]}
+          if not {"timeline_build", "unsolved_questions"} <= chosen:
+              raise SystemExit("Source-backed evidence module was not exported in complete movie")
+          print("ORYNAX_E2E_VIDEO_OK", path, path.stat().st_size)
+          PY
+      - name: Inspect export streams and take selected full-video frames
+        if: success()
+        run: |
+          set -e
+          VIDEO="/tmp/orynax-e2e/2026-11-22-hinterkaifeck-v2-e2e-demo-en/output/final.mp4"
+          ffprobe -v error -show_format -show_streams -of json "$VIDEO" > /tmp/orynax-e2e/video-probe.json
+          ffmpeg -y -loglevel error -ss 7.0 -i "$VIDEO" -frames:v 1 /tmp/orynax-e2e/timeline_at_7s.png
+          ffmpeg -y -loglevel error -ss 23.5 -i "$VIDEO" -frames:v 1 /tmp/orynax-e2e/closing_at_23s.png
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          m=json.loads(Path("/tmp/orynax-e2e/2026-11-22-hinterkaifeck-v2-e2e-demo-en/output/manifest.json").read_text())
+          probe=json.loads(Path("/tmp/orynax-e2e/video-probe.json").read_text())
+          v=next(s for s in probe["streams"] if s.get("codec_type")=="video")
+          a=next((s for s in probe["streams"] if s.get("codec_type")=="audio"),None)
+          assert a is not None, "no mixed narration/audio"
+          assert v["width"]==1080 and v["height"]==1920
+          assert abs(float(probe["format"]["duration"])-25)<1, "wrong final duration"
+          assert m.get("narrative_qa",{}).get("blocking")==[]
+          assert m.get("ready_for_publish") is False
+          print("Exported documentary: 1080x1920, ~25 seconds, mixed audio, nonpublishable.")
+          print("Final QA statuses:",json.dumps({
+              "video":m.get("qa"),"visual_gate":m.get("visual_gate",{}).get("passed"),
+              "voice":m.get("voice",{}).get("engines"),
+              "motion":m.get("qa_live",{}).get("motion",{}).get("static_scenes",[])
+          })[:3000])
+          PY
+      - name: Preserve full video, contact sheet, final QA and frame samples
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orynax-retention-e2e-preview-NOT-FOR-PUBLICATION
+          path: |
+            /tmp/orynax-e2e/**/output/manifest.json
+            /tmp/orynax-e2e/**/output/final.mp4
+            /tmp/orynax-e2e/**/output/contact_sheet.jpg
+            /tmp/orynax-e2e/**/output/*.srt
+            /tmp/orynax-e2e/*_at_*.png
+            /tmp/orynax-e2e/video-probe.json
+          if-no-files-found: warn
+          retention-days: 7
