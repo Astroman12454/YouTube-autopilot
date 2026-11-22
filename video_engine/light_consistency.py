@@ -11,7 +11,7 @@ from copy import deepcopy
 import math
 
 PRACTICALS: dict[str, tuple[str, ...]] = {
-    "lamp": ("floor_lamp", "desk_lamp", "oil_lantern"),
+    "lamp": ("floor_lamp", "desk_lamp", "oil_lantern", "streetlamp"),
     "window": ("window", "shutter_window", "blinds"),
     "blinds": ("blinds", "window", "shutter_window"),
     "tv": ("tv_crt", "computer_crt", "monitors"),
@@ -136,7 +136,7 @@ def audit(spec: dict, brief: dict | None = None, *, repair=True) -> tuple[dict, 
             l["shadow"] = "soft"
             l["haze"] = False
 
-    return out, {"type": out.get("light", {}).get("type", typ),
+    return out, {"type": (out.get("light") or {}).get("type", typ),
                  "findings": findings,
                  "unresolved": [a for a in findings if a.get("resolved") is False],
                  "repaired": sum(a.get("resolved") is True for a in findings),
