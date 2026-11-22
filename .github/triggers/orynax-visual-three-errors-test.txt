@@ -31,3 +31,5 @@ STEP 4: narrative-grounded physical camera targets, safe opening zoom, group sta
 STEP 4 FINAL: group safe action camera, visual focus grounding, inherited CI tests and tsc, no rendered video.
 
 STEP 4 rerun: fix TS inline comment around camera kick; Python camera tests + geometry + TypeScript.
+
+STEP 5 HUMAN MOTION: distance-synchronized 2D gait, corridor parallax, sound footfalls, easing to rest, continuous turning. Run Python, motion TS runtime and TypeScript type check, no video render.
