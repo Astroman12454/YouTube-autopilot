@@ -18,12 +18,13 @@ def _scene(x, *, subject="farmhouse", locked=False, dependents=False, figures=Fa
     return {"scene_id": "s01", "shot_type": "reconstruction_3d", "staging": st}
 
 def test_crops_are_corrected_when_isolated_and_intent_explicit():
-    scene = _scene(.10)
+    # Moderate edge-crop is repairable; extreme off-screen placement is flagged.
+    scene = _scene(.30)
     original = copy.deepcopy(scene)
     out, report = assess(scene)
     assert scene == original
     assert len(report["repairs"]) == 1
-    assert out["staging"]["spec"]["items"][0]["x"] > .10
+    assert out["staging"]["spec"]["items"][0]["x"] > .30
     assert report["score"] >= report["score_before"]
     assert report["mode"] == "location_establishing"
 
