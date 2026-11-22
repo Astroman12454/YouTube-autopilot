@@ -67,12 +67,21 @@ def build(script: dict, plan: dict) -> dict:
                 scene["environment"]["location"] = sp.get("setting") or sp["recipe"]
             claim_ids = set(sen.get("claim_ids") or [])
             explicit = sp.get("visual_action")
+            source_ids = {x.get("source_id") for x in script.get("sources", [])
+                          if isinstance(x, dict) and x.get("url")}
+            verified = {
+                c.get("claim_id") for c in script.get("claims", [])
+                if isinstance(c, dict) and c.get("status", "verified_fact") == "verified_fact"
+                and any(sid in source_ids for sid in (c.get("source_ids") or []))
+            }
             if (isinstance(explicit, dict) and explicit.get("claim_id") in claim_ids
+                    and explicit.get("claim_id") in verified
                     and explicit.get("type") in ("rotary_dial", "cipher_reveal", "evidence_seal")
-                    and isinstance(explicit.get("trigger"), str)):
+                    and isinstance(explicit.get("trigger"), str)
+                    and explicit.get("trigger").strip()):
                 scene["staging"]["visual_action"] = {
                     "type": explicit["type"], "claim_id": explicit["claim_id"],
-                    "trigger": explicit["trigger"],
+                    "trigger": explicit["trigger"], "source_checked": True,
                 }
         else:
             scene["board"] = sp.get("board", {})
