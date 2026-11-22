@@ -1,0 +1,206 @@
+"""Ten *real* Remotion evidence modules: scene planner -> provider -> SFX.
+
+Fixtures are deliberately fictional, locally constructed, and do not assert
+that their text is authentic historical material. All animation / media tests
+are zero-credit and use neither AI tools nor external networks.
+"""
+from copy import deepcopy
+from pathlib import Path
+
+import pytest
+
+from video_engine import evidence_motion, evidence_scenes, sfx, story_builder
+from video_engine.providers.render3d import build_props
+from video_engine.providers.base import VideoJob
+
+
+ROOT = Path(__file__).resolve().parents[1]
+MODULES = [
+    "timeline_build", "map_route", "document_reveal", "call_trace",
+    "object_reveal", "layout_explain", "real_connection_board",
+    "contradiction_compare", "media_escalation", "unsolved_questions",
+]
+
+
+def fixture(module):
+    def n(i, kind, **meta):
+        return {"id": f"n{i}", "kind": kind, "claim_id": f"c{i}",
+                "label": "UNVERIFIED DECORATIVE WORDS MUST NOT BE RENDERED",
+                "meta": meta}
+    def rel(kind, label="Documented relationship", **other):
+        return {"from": "n1", "to": "n2", "type": kind, "claim_id": "cr",
+                "label": label, **other}
+    templates = {
+        "timeline_build": ("sequence", [n(1, "event", order=0, date_label="1900"),
+                                        n(2, "event", order=1, date_label="1901")], []),
+        "map_route": ("locate", [n(1, "place", place_label="Town A", location_approved=True),
+                                n(2, "place", place_label="Town B", location_approved=True)], []),
+        "document_reveal": ("reveal", [n(1, "document", document_type="official note")], []),
+        "call_trace": ("reveal", [n(1, "communication", channel="telephone")], []),
+        "object_reveal": ("reveal", [n(1, "physical_object", significance_claim_id="c1",
+                                     object_kind="key")], []),
+        "layout_explain": ("explain", [n(1, "layout_room", plan_source_id="s1"),
+                                      n(2, "layout_room", plan_source_id="s2")],
+                           [rel("spatial_relation", "A room adjoins another")]),
+        "real_connection_board": ("connect", [n(1, "document"), n(2, "event")],
+                                  [rel("message_about", "Message refers to an event")]),
+        "contradiction_compare": ("compare", [n(1, "statement"), n(2, "statement")],
+                                  [rel("contradicts", "Accounts disagree", topic="reported time")]),
+        "media_escalation": ("sequence", [
+            n(1, "coverage", order=0, publication="Paper A", date_label="1931"),
+            n(2, "coverage", order=1, publication="Paper B", date_label="1932")], []),
+        "unsolved_questions": ("close", [n(1, "unknown")], []),
+    }
+    goal, nodes, links = templates[module]
+    ids = [f"c{i}" for i in range(1, len(nodes) + 1)]
+    claims = [{"claim_id": cid, "text": f"Sourced, synthetic test claim {i+1}",
+               "status": "verified_fact", "source_ids": [f"s{i+1}"], "impact": "medium"}
+              for i, cid in enumerate(ids)]
+    if links:
+        claims.append({"claim_id": "cr", "text": "Two records describe a specific connection.",
+                       "status": "verified_fact", "source_ids": ["sr"]})
+    sources = [{"source_id": f"s{i+1}", "url": f"https://example.org/source/{i+1}",
+                "accessed_at": "2026-11-22", "primary": True}
+               for i in range(len(nodes))]
+    sources.append({"source_id": "sr", "url": "https://example.org/source/relation",
+                    "accessed_at": "2026-11-22", "primary": True})
+    all_ids = ids + (["cr"] if links else [])
+    scene = {
+        "scene_id": "s01", "shot_type": "evidence_board",
+        "evidence_basis": {"claim_ids": all_ids},
+        "board": {"title": "ILLUSTRATIVE TEST", "links": [[0,1]], "items": [
+            {"type": "note", "text": "LEGACY UNSOURCED STRING"},
+            {"type": "note", "text": "LEGACY NOT HISTORY"},
+        ]},
+        "narrative_evidence": {
+            "objective": goal, "idea": "An alleged test narrative idea, not a verified claim",
+            "preferred_module": module, "nodes": nodes, "relations": links,
+        },
+    }
+    sb = {"episode_id": "v2-fictional-test-episode", "case": {
+        "case_id": "synthetic-example", "title": "Synthetic Unit Test",
+        "judicial_status": "unsolved", "judicial_status_source_ids": ["sr"]},
+        "sources": sources, "claims": claims,
+        "narration": {"segments": [{"scene_id": "s01", "text": "Example sentence",
+                                    "claim_ids": all_ids}]},
+        "scenes": [scene]}
+    return sb
+
+
+@pytest.mark.parametrize("module", MODULES)
+def test_all_ten_modules_reach_actual_remotion_composition(module):
+    episode = fixture(module)
+    original_sources = deepcopy(episode["sources"])
+    evidence_scenes.direct_evidence(episode)
+    scene = episode["scenes"][0]
+    assert episode["sources"] == original_sources
+    assert scene["board"]["narrative_v2"]["module"] == module
+    assert scene["board"]["narrative_v2"]["version"] == 2
+    comp, props = build_props(VideoJob(scene_id="s01", prompt="", duration_s=4.3,
+                                        extra={"scene": scene}))
+    assert comp == "Board2D"
+    assert props["narrative_v2"]["module"] == module
+    assert props["links"] == []   # never visualise legacy index-only red strings
+    assert props["narrative_v2"]["nodes"]
+    assert props["narrative_v2"]["disclosure"].startswith("ILLUSTRATIVE")
+    assert "UNVERIFIED DECORATIVE" not in repr(props["narrative_v2"])
+    assert "an alleged test narrative idea" not in repr(props["narrative_v2"]).lower()
+
+
+@pytest.mark.parametrize("module", MODULES)
+def test_every_module_has_visible_frame_matched_audio_not_a_fake_soundtrack(module):
+    episode = fixture(module)
+    evidence_scenes.direct_evidence(episode)
+    scene = episode["scenes"][0]
+    length = 4.3
+    events = evidence_motion.cues(scene, length)
+    assert 1 <= len(events) <= 24
+    assert [e["frame"] for e in events] == sorted(e["frame"] for e in events)
+    assert all(e["frame"] == round(e["at"] * 30) for e in events)
+    assert all(e["sound"] in ("paper","pin","stamp") for e in events)
+    assert all(0 <= e["frame"] < 129 for e in events)
+    effects = sfx.effects_for_scene(scene, length)
+    assert len(effects) == len(events)
+    assert all(abs(at - cue["at"]) < 1e-6 for (at, _),cue in zip(effects,events))
+
+
+def test_v2_story_builder_passes_authored_goal_and_compiles_real_verified_sources():
+    episode = fixture("real_connection_board")
+    src = episode["scenes"][0]
+    script = {
+        "case_id": "fictional-verified-demo", "title": "Synthetic case",
+        "case": episode["case"], "sources": episode["sources"],
+        "claims": episode["claims"],
+        "sentences": [{"text": "The facts describe a documented link.",
+                       "claim_ids": src["evidence_basis"]["claim_ids"]}]
+    }
+    plan = {"episode_id": "v2-fictional-demo-2026-11-22-01",
+            "shots": {"s01": {"shot_type": "evidence_board",
+                              "narrative_evidence": src["narrative_evidence"],
+                              "board": src["board"]}}}
+    out = story_builder.build(script, plan)
+    before = deepcopy(out)
+    assert out["scenes"][0]["narrative_evidence"]["preferred_module"] == "real_connection_board"
+    evidence_scenes.direct_evidence(out)
+    assert out["scenes"][0]["board"]["narrative_v2"]["module"] == "real_connection_board"
+    assert before["scenes"][0]["board"].get("narrative_v2") is None
+    assert len(out["scenes"][0]["board"]["narrative_v2"]["relations"]) == 1
+
+
+def test_missing_relation_provenance_blocks_render_instead_of_drawing_hollow_strings():
+    sb = fixture("real_connection_board")
+    sb["claims"] = [c for c in sb["claims"] if c["claim_id"] != "cr"]
+    with pytest.raises(ValueError, match="narrative evidence rejected"):
+        evidence_scenes.direct_evidence(sb)
+
+
+def test_invalid_render_payload_from_authored_board_is_discarded():
+    sb = fixture("call_trace")
+    sb["scenes"][0]["board"]["narrative_v2"] = {
+        "version": 2, "module": "real_connection_board",
+        "nodes": [{"id": "fake", "label": "Guilty suspect"}]}
+    evidence_scenes.direct_evidence(sb)
+    assert sb["scenes"][0]["board"]["narrative_v2"]["module"] == "call_trace"
+    assert "Guilty suspect" not in repr(sb["scenes"][0]["board"]["narrative_v2"])
+
+
+def test_legacy_number_link_does_not_trigger_two_note_conspiracy_board():
+    sb = {"episode_id": "legacy", "scenes": [{
+        "scene_id": "s1", "shot_type": "evidence_board",
+        "board": {"title": "case", "items": [{"type": "note", "text": "fact A"},
+                                          {"type": "note", "text": "fact B"}],
+                  "links": [[0, 1]]}
+    }]}
+    evidence_scenes.direct_evidence(sb)
+    assert sb["scenes"][0]["board"]["evidence_family"] == "case_file"
+    _, props = build_props(VideoJob(scene_id="s1",prompt="",duration_s=4,
+                                    extra={"scene": sb["scenes"][0]}))
+    assert props["links"] == []
+
+
+def test_visually_distinct_ten_exported_components_have_live_animation_and_safe_area():
+    ts = (ROOT / "render3d" / "src" / "NarrativeEvidence.tsx").read_text(encoding="utf-8")
+    board = (ROOT / "render3d" / "src" / "Board2D.tsx").read_text(encoding="utf-8")
+    names = ["TimelineBuild","MapRoute","DocumentReveal","CallTrace","ObjectReveal",
+             "LayoutExplain","RealConnectionBoard","ContradictionCompare",
+             "MediaEscalation","UnsolvedQuestions"]
+    assert len(names) == 10
+    for name in names:
+        assert f"export const {name}:React.FC<Props>" in ts
+    for key in MODULES:
+        assert f"{key}:" in ts
+    assert "useCurrentFrame()" in ts
+    assert "narrativeBeatFrames" in ts
+    assert "1710" in ts and "1435" in ts  # subtitle-safe position
+    assert 'props.narrative_v2?.version === 2' in board
+    assert "<NarrativeEvidence data={props.narrative_v2}" in board
+
+
+def test_claims_are_used_as_text_not_a_fabricated_narrative_caption():
+    sb = fixture("document_reveal")
+    sb["scenes"][0]["narrative_evidence"]["idea"] = "The suspect confessed on the spot."
+    evidence_scenes.direct_evidence(sb)
+    plan = sb["scenes"][0]["board"]["narrative_v2"]
+    assert "The suspect confessed" not in plan["idea"]
+    assert plan["idea"] == "Sourced, synthetic test claim 1"
+    assert plan["nodes"][0]["label"] == "Sourced, synthetic test claim 1"
