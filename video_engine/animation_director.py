@@ -618,6 +618,91 @@ def sanitize(anim: dict, dur: float) -> dict | None:
     return out
 
 
+
+# An episode-local continuity cue is safer than carrying anonymous props across
+# arbitrary scenes. The exact cast ID and explicit narration govern ownership.
+_CARRY_FORWARD = re.compile(
+    r"\b(?:carr(?:y|ies|ied|ying)|walk(?:s|ed|ing)?|leav(?:e|es|ing)|left|"
+    r"depart(?:ed|s|ing)?|exit(?:ed|s|ing)?|fled|fle(?:e|eing)|"
+    r"escap(?:e|ed|ing)|went|head(?:ed|ing)?)\b"
+)
+_PROP_PRONOUN = re.compile(
+    r"\b(?:it|them|the\s+(?:object|item|evidence|painting|picture|documents?|papers?|"
+    r"briefcase|bag|money|cash))\b"
+)
+_COSTUME_CHANGE = re.compile(
+    r"\b(?:chang(?:e|ed|ing) clothes|disguis(?:e|ed|ing)|"
+    r"put on (?:a |his |her |the )?(?:coat|uniform|jacket)|"
+    r"took off (?:his |her |the )?(?:coat|uniform|jacket))\b"
+)
+
+
+def _continue_actor_prop(scene: dict, anim: dict, previous: dict | None, narration: str) -> bool:
+    """Carry a *known* prop through one adjacent reconstruction cut.
+
+    Requires same real cast ID, a clear carrying reference in the new line,
+    no new named object, and a visible walking action. Does not copy world
+    positions or scale between different locations/camera depths.
+    """
+    if not previous or scene.get("shot_type", "reconstruction_3d") != "reconstruction_3d":
+        return False
+    if not _CARRY_FORWARD.search(narration) or not _PROP_PRONOUN.search(narration):
+        return False
+    from . import actor_director
+    # If a different identifiable object is named, do not substitute the one
+    # from the preceding shot. Pronouns alone may refer to unrelated things,
+    # so additionally require a transport verb and an exact stable actor ID.
+    mentioned = actor_director._kind(narration, actor_director.OBJ)
+    if mentioned and mentioned != previous["kind"]:
+        return False
+    actions = anim.get("actions") or []
+    walks = [a for a in actions if a.get("type") == "actor_walk"
+             and a.get("cast_id") == previous["cast_id"]]
+    if len(walks) != 1 or any(a.get("type") in ("actor_take", "actor_stash")
+                               for a in actions):
+        return False
+    walk = walks[0]
+    if walk.get("carry") and walk.get("kind") not in (None, "bundle", previous["kind"]):
+        return False
+    walk.update(carry=True, kind=previous["kind"], portrait=previous.get("portrait"),
+                **{k: previous[k] for k in ("asset_file", "asset_w", "asset_h")
+                   if previous.get(k) is not None})
+    # Costume derives deterministically from the cast ID, so retain it unless
+    # the line explicitly introduces a wardrobe change.
+    if not _COSTUME_CHANGE.search(narration) and previous.get("look") is not None:
+        walk["look"] = previous["look"]
+    walk["continuity_prop"] = True
+    return True
+
+
+def _end_scene_prop(anim: dict, duration: float) -> dict | None:
+    """Record only evidenced possession at the end of a scene."""
+    actions = anim.get("actions") or []
+    # Sort by time rather than action order; secondary idle actors never count.
+    ordered = sorted((a for a in actions if a.get("type") in
+                      ("actor_take", "actor_stash", "actor_walk")), key=lambda a: a.get("at", 0))
+    owned = None
+    for a in ordered:
+        cast_id, kind = a.get("cast_id"), a.get("kind")
+        if not isinstance(cast_id, str) or not cast_id:
+            continue
+        if a["type"] == "actor_stash":
+            owned = None
+        elif a["type"] == "actor_take":
+            if not kind or float(a.get("at", 0)) + float(a.get("dur", 4)) > duration + .03:
+                continue
+            owned = a
+        elif a["type"] == "actor_walk":
+            if a.get("carry") and kind:
+                owned = a
+            else:
+                owned = None
+    if owned is None:
+        return None
+    return {k: owned[k] for k in ("cast_id", "kind", "portrait", "asset_file", "asset_w",
+                                   "asset_h", "look") if owned.get(k) is not None}
+
+
 def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list], mood: str, lead: float = 0.12,
            av3_on: bool | None = None, evidence_history_path: str | Path | None = None) -> tuple[dict, dict]:
     """Añade `animation` a cada escena. Devuelve (storyboard, informe). `av3_on`: capa AV3 (None = según ORYNAX_AV3)."""
@@ -629,6 +714,7 @@ def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list
     used: dict[str, int] = {}
     prev: list[str] = []
     prev_cam = None
+    previous_prop: dict | None = None
     report = {"scenes": {}, "actions_total": 0, "repeated": {}}
     for idx, sc in enumerate(sb.get("scenes", [])):
         sid = sc["scene_id"]
@@ -642,12 +728,14 @@ def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list
                 sc["board"].setdefault("type_reveal", True)
         if isinstance(sc.get("animation"), dict) and sc["animation"].get("version"):   # el storyboard manda
             sc["animation"] = sanitize(sc["animation"], dur)
+            previous_prop = None  # Never infer possession through externally authored shots.
             continue
         try:
             anim = plan_scene(sc, words_by_scene.get(sid, []), dur, lead, mood, idx, used, prev, prev_cam)
             sc["animation"] = sanitize(anim, dur)
         except Exception as err:  # noqa: BLE001 — la escena vuelve al motor anterior
             report["scenes"][sid] = {"error": str(err)[:160]}
+            previous_prop = None
             continue
         a = sc["animation"]
         prev = [x["type"] for x in a["actions"]]
@@ -658,9 +746,15 @@ def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list
             except Exception as err:  # noqa: BLE001
                 report.setdefault("av3_errors", {})[sid] = str(err)[:160]
         if sc.get("shot_type", "reconstruction_3d") == "reconstruction_3d":
+            narration = actor_director._seg_text(sb, sc) if av3_on else ""
+            if _continue_actor_prop(sc, a, previous_prop, narration):
+                report.setdefault("prop_continuity", []).append(sid)
+            previous_prop = _end_scene_prop(a, dur) if av3_on else None
             a = _follow_actor_camera(a, dur, bool(sc.get("_hook")))
             a["camera"] = _safe_camera_keys(a.get("camera") or [], dur)
             sc["animation"] = a
+        else:
+            previous_prop = None  # A documentary/insert cut breaks spatial prop inheritance.
         report["scenes"][sid] = {"pattern": a.get("pattern"), "actions": [f"{x['type']}@{x['at']}s ({x.get('why')})" for x in a["actions"]],
                                  "ambient": a["ambient"], "bed": a.get("bed"),
                                  **({"atmos": [e["type"] for e in a.get("atmos", [])], "av3_sfx": sum(1 for e in a["sfx"] if e.get("av3"))} if a.get("av3") else {})}
