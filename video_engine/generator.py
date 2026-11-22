@@ -398,7 +398,11 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         budget.reserve(plan.est_images_usd, "imágenes de referencia")
         state.add_spend(None, plan.est_images_usd)
 
-    if provider.capabilities.flexible_durations and sb["narration"].get("segments"):
+    # Fixed-timing scenes must not trigger an early TTS / Whisper pass.
+    # This used to spend voice/model resources before the first frame and
+    # silently retime storyboard-authored 25-second test films.
+    if (sb.get("timing") == "audio_led" and provider.capabilities.flexible_durations
+            and sb["narration"].get("segments")):
         audio_led_timing(sb, plan, cfg, run_dir, allow_voice_fallback, log, state, manifest)
 
     # escenas vivas: cámara, acciones sincronizadas con la palabra que las motiva, ambiente y sonido
