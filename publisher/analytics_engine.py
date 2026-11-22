@@ -103,7 +103,11 @@ def analyze(snapshots,editorials=None,asof=None,durations=None,manifest_meta=Non
     for (pid,platform,episode),values in series.items():
         values.sort(key=lambda a:a["observed_at"])
         # If metrics absent on latest poll, retain last known metric snapshot but mark staleness.
-        current=values[-1]
+        current=next((r for r in reversed(values)
+                      if r.get("source") not in ("youtube_studio_export", "youtube_analytics_api",
+                                                "tiktok_native_export", "tiktok_analytics_api",
+                                                "instagram_insights_export", "instagram_graph_api")),
+                     values[-1])
         reported=[v for v in values if v["metrics"] and v.get("status")=="sent" and v.get("sent_at")]
         measured=reported[-1] if reported else None
         quality=reconcile(reported,asof) if reported else reconcile(values,asof)
@@ -182,8 +186,14 @@ def analyze(snapshots,editorials=None,asof=None,durations=None,manifest_meta=Non
             "total_observed_views":sum(values) if viewful or not posts else None,
             "median_views":mid,"median_views_24h":mid_24h,
             "measured_24h_count":len(comparable),
-            "total_reactions":sum(p["metrics"].get("reactions",0) for p in posts),
-            "total_comments":sum(p["metrics"].get("comments",0) for p in posts),
+            "total_reactions":(
+                sum(number(p["metrics"].get("reactions")) or 0 for p in posts)
+                if any(number(p["metrics"].get("reactions")) is not None for p in posts)
+                else (0 if not posts else None)),
+            "total_comments":(
+                sum(number(p["metrics"].get("comments")) or 0 for p in posts)
+                if any(number(p["metrics"].get("comments")) is not None for p in posts)
+                else (0 if not posts else None)),
             "missing_metrics_count":sum(p["metrics_missing"] for p in posts),
             "underperforming":underperform,
             "definition_warning":"views, reach and impressions can differ among platforms; only within-network rankings are comparable"
@@ -286,7 +296,7 @@ def render_html(report):
     t.append('<section><h2>Every video · Every platform</h2><table><tr><th>Network</th><th>Case</th><th>Status</th><th>Views</th><th>Likes / reactions</th><th>Comments</th><th>Like rate</th><th>Comment rate</th></tr>')
     for p in report["posts"]:
         m=p["metrics"];rt=p["rates"]
-        t.append('<tr><td>'+safe(p["platform"])+'</td><td>'+safe(p["title"])+'</td><td>'+safe(p["status"])+'</td><td>'+safe(m.get("views"))+'</td><td>'+safe(m.get("reactions"))+'</td><td>'+safe(m.get("comments"))+'</td><td>'+safe(rt["like_per_view"])+'</td><td>'+safe(rt["comment_per_view"])+'</td></tr>')
+        t.append('<tr><td>'+safe(p["platform"])+'</td><td>'+safe(p["title"])+'</td><td>'+safe(p["metrics_quality_status"])+'</td><td>'+safe(m.get("views"))+'</td><td>'+safe(m.get("reactions"))+'</td><td>'+safe(m.get("comments"))+'</td><td>'+safe(rt["like_per_view"])+'</td><td>'+safe(rt["comment_per_view"])+'</td></tr>')
     t.append('</table></section>')
     for key,label in (("topics","Story category performance"),("hashtags","Hashtag associations")):
         t.append('<section><h2>'+label+'</h2>')
@@ -359,7 +369,12 @@ def main():
             w.writerow(["episode_id","platform","post_id","status","date_published","topics","hashtags",
                         "views","likes","comments","shares","saves","reach","impressions",
                         "like_rate_pct","comment_rate_pct","view_growth","metrics_updated_at","external_url",
-                        "video_duration_s","avg_watch_s","avg_watch_ratio"])
+                        "video_duration_s","avg_watch_s","avg_watch_ratio",
+                        "engine_commit","engine_version","case_id",
+                        "narrative_variant","visual_variant","narrative_modules",
+                        "metrics_quality_status","views_source","views_metric_updated_at",
+                        "views_1h","views_6h","views_24h","views_72h","views_7d",
+                        "avg_pct_viewed","completion_rate","follows","retention_curve_source"])
             for p in result["posts"]:
                 m=p["metrics"];v=p["rates"]
                 w.writerow([p["episode_id"],p["platform"],p["post_id"],p["status"],p["sent_at"],
@@ -367,7 +382,16 @@ def main():
                             *[m.get(k) for k in ("views","reactions","comments","shares","saves","reach","impressions")],
                             v["like_per_view"],v["comment_per_view"],p["view_growth_since_first_snapshot"],
                             p["metrics_updated_at"],p["external_link"],
-                            p.get("video_duration_s"),m.get("averageTimeWatched"),p.get("avg_watch_ratio")])
+                            p.get("video_duration_s"),m.get("averageTimeWatched"),p.get("avg_watch_ratio"),
+                            p.get("engine_commit"),p.get("engine_version"),p.get("case_id"),
+                            p.get("narrative_variant"),p.get("visual_variant"),
+                            json.dumps(p.get("narrative_modules"),ensure_ascii=False) if p.get("narrative_modules") else None,
+                            p.get("metrics_quality_status"),
+                            p.get("metric_sources",{}).get("views"),
+                            p.get("metric_updated_at",{}).get("views"),
+                            *[p["view_milestones"].get(k) for k in ("1h","6h","24h","72h","7d")],
+                            m.get("averagePercentViewed"),m.get("completionRate"),
+                            m.get("follows"),p.get("metric_sources",{}).get("retentionCurve")])
         with (d/"orynax_cohorts.csv").open("w",newline="",encoding="utf-8-sig") as stream:
             w=csv.writer(stream);w.writerow(["platform","dimension","value","videos","median_views",
                     "median_like_rate_pct","median_comment_rate_pct","evidence"])
