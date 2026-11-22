@@ -25,13 +25,16 @@ PEOPLE = {"actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor_point"
 MOVING = {"actor_walk", "actor_run", "figure_walk", "figures_cross"}
 SOLID = {"table", "desk", "counter", "bookshelf", "cabinet", "crate", "boxes", "barrel", "safe", "car_sedan", "car_police", "van",
          "file_boxes", "vault_door", "bed", "sofa", "podium", "phone_booth", "tent", "boat",
-         "bench", "chair", "armchair", "tv_crt", "shredder", "stretcher", "dummy_bed", "coat_rack"}
+         "bench", "chair", "armchair", "tv_crt", "shredder", "stretcher", "dummy_bed", "coat_rack",
+         "horse_cart", "gas_streetlamp", "church_pew", "cinema_seats", "diner_booth", "chess_table", "garage_workbench"}
 # Normalized collision half-widths for floor-layer props; previously unlisted
 # objects defaulted to 0.08 and narrow props like benches could be crossed.
 SOLID_HALF = {"car_sedan": 0.2, "car_police": 0.2, "van": 0.22, "bed": 0.16, "sofa": 0.14,
               "table": 0.12, "desk": 0.12, "counter": 0.16, "bench": 0.16, "chair": 0.06,
               "armchair": 0.11, "tv_crt": 0.11, "shredder": 0.05, "stretcher": 0.17,
-              "dummy_bed": 0.17, "coat_rack": 0.05}
+              "dummy_bed": 0.17, "coat_rack": 0.05, "horse_cart": 0.29,
+              "gas_streetlamp": 0.045, "church_pew": 0.28, "cinema_seats": 0.25,
+              "diner_booth": 0.27, "chess_table": 0.2, "garage_workbench": 0.27}
 
 
 def floor_of(setting: str, set_anchors: dict | None = None) -> float:
