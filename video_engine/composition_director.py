@@ -156,8 +156,18 @@ def assess(scene: dict, *, repair: bool = True) -> tuple[dict, dict]:
 def direct(sb: dict) -> tuple[dict, dict]:
     out = copy.deepcopy(sb)
     reports = []
+    from .prop_support import support_plan
     for i, scene in enumerate(out.get("scenes") or []):
         out["scenes"][i], report = assess(scene)
+        st = out["scenes"][i].get("staging") or {}
+        if st.get("setting") == "generated" and isinstance(st.get("spec"), dict):
+            # Locked scenes are never repositioned automatically, but their
+            # unsupported objects still show up in pre-render review.
+            st["spec"], qa = support_plan(st["spec"], repair=not st.get("spec_locked"))
+            report["physical_support"] = qa
+            report["support_errors"] = sum(q["code"] in ("missing_support", "unsupported", "invalid_depth") for q in qa)
+            if report["support_errors"]:
+                report["status"] = "review"
         reports.append(report)
     return out, {"version": 1, "portrait": "9:16", "scenes": reports,
                  "repairs": sum(len(r["repairs"]) for r in reports),
