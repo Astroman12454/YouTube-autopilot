@@ -9,11 +9,13 @@ from __future__ import annotations
 from .scene_director import TOP_TYPES
 
 LAYERS = {"back": (1384, 1.), "mid": (1440, 1.25), "front": (1770, 1.6)}
-SUPPORT_HEIGHTS = {"table": 150, "desk": 160, "counter": 224, "cabinet": 420, "dummy_bed": 110}
-SUPPORT_HALF = {"table": 170, "desk": 200, "counter": 300, "cabinet": 110, "dummy_bed": 200}
+SUPPORT_HEIGHTS = {"table": 150, "desk": 160, "counter": 224, "cabinet": 420, "dummy_bed": 110, "chess_table": 156, "garage_workbench": 210}
+SUPPORT_HALF = {"table": 170, "desk": 200, "counter": 300, "cabinet": 110, "dummy_bed": 200, "chess_table": 220, "garage_workbench": 300}
 SOLIDS_HALF = {"table": 170, "desk": 200, "counter": 300, "cabinet": 110,
                "bed": 300, "sofa": 260, "safe": 120, "crate": 100,
-               "car_sedan": 280, "car_police": 280, "van": 300}
+               "car_sedan": 280, "car_police": 280, "van": 300,
+               "horse_cart": 300, "cinema_seats": 260, "diner_booth": 305,
+               "church_pew": 300, "chess_table": 220, "garage_workbench": 300}
 # A briefcase can be placed on the floor as a deliberate prop; a phone or
 # typewriter on bare ground is a strong signal of an unsupported set.
 SURFACE_REQUIRED = set(TOP_TYPES) - {"briefcase", "cash", "papers", "ransom_note", "bottle"}
