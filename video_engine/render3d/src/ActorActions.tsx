@@ -347,23 +347,29 @@ function actorStash(a: AA, t: number) {
   const lidEdge: [number, number] = isSafe ? [tx - tw / 2 + tw * (1 - doorOpen) * 0.9, ty - th / 2]
     : rotP([tx - tw / 2 + 80, ty - th - 12], -lid);
   const mouth: [number, number] = isSafe ? [tx, ty - th / 2] : [tx - 20, ty - th];
-  const [ow] = objDim(a);
+  const [ow, ob] = objDim(a);
   // Rendering and evidence tracking use the identical moving-object center.
   const finalPoint: [number, number] = [mouth[0], mouth[1] + (isSafe ? 0 : 50)];
   const [bx, by] = stashObjectAt(a, t) ?? finalPoint;
-  const inside = sink > 0.98;
   // Cambio continuo tapa → objeto → tapa: antes la mano saltaba instantáneamente
   // entre destinos en u=0.32 y u=0.70, aunque el bulto aún no se había movido.
   const takeGrip = io(seg(u, 0.24, 0.34));
   const returnToLid = io(seg(u, 0.66, 0.78));
   const lidWeight = 1 - takeGrip * (1 - returnToLid);
   // las manos sujetan los bordes reales del objeto (escala 0,8), no ±50 px fijos
-  const objectNear: [number, number] = inside ? [mouth[0] - 40, mouth[1] - 20] : [bx - ow * 0.8 + 4, by - 4];
-  // Both palms stay on the NEAR side. The opposite rim of a broad painting
-  // can exceed the actor's upper+forearm reach and visibly detach the hand.
-  const objectFar: [number, number] = inside ? [ax + 120 * s, ay - 150 * s]
-    : [bx - Math.min(ow * 0.28, 34) * 0.8, by - Math.min(20, ob * 0.8)];
-  const lidFar: [number, number] = [ax + 120 * s, ay - 150 * s];
+  // Once the evidence disappears into the container, the palms must let go
+  // gradually instead of teleporting at sink=.98. Release starts slightly
+  // before the prop fades out, using the same continuous sink curve.
+  const release = io(seg(sink, .82, .99));
+  const nearGrip: [number, number] = [bx - ow * 0.8 + 4, by - 4];
+  const farGrip: [number, number] = [bx - Math.min(ow * .28, 34) * .8, by - Math.min(20, ob * .8)];
+  const nearRest: [number, number] = [mouth[0] - 40, mouth[1] - 20];
+  const farRest: [number, number] = [ax + 120 * s, ay - 150 * s];
+  const objectNear: [number, number] = [lerp(nearGrip[0], nearRest[0], release),
+    lerp(nearGrip[1], nearRest[1], release)];
+  const objectFar: [number, number] = [lerp(farGrip[0], farRest[0], release),
+    lerp(farGrip[1], farRest[1], release)];
+  const lidFar: [number, number] = farRest;
   const blendHand = (from: [number, number], to: [number, number]): [number, number] =>
     [lerp(from[0], to[0], lidWeight), lerp(from[1], to[1], lidWeight)];
   const handNear = blendHand(objectNear, lidEdge);
