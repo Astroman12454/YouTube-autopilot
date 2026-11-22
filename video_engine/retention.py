@@ -99,7 +99,7 @@ def script_report(sb: dict) -> dict:
 # Hard blocks are reserved for objectively broken or contradictory screenplays.
 OPENING_BRAND = re.compile(r"^(?:welcome to|subscribe to|this is)\s+(?:orynax|our channel)\b",re.I)
 UNSOLVED_CLAIMS = re.compile(r"\b(?:this case remains unsolved|the murder remains unsolved|no one was ever convicted)\b",re.I)
-HOMICIDE = re.compile(r"\b(?:murder|murders|killed|death|disappear|mystery|investigation|evidence|crime)\b",re.I)
+HOMICIDE = re.compile(r"\b(?:murder\w*|kill\w*|death|disappear\w*|mystery|investigation|evidence|crime)\b",re.I)
 
 
 def story_director(sb: dict) -> dict:
