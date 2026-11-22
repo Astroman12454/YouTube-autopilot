@@ -71,7 +71,7 @@ def quality(row, metric, asof=None):
     if row.get("source") not in NATIVE_SOURCES:
         # Buffer can lag one or more days. An old zero (or any old value)
         # must not masquerade as an up-to-date observation.
-        if (now - recorded).total_seconds() > 24 * 3600:
+        if (now - recorded).total_seconds() > 6 * 3600:
             return "delayed"
     return "confirmed"
 
