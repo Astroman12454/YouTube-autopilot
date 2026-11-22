@@ -202,7 +202,7 @@ export const RIG_WORLD: Record<string, (a: Action, t: number) => React.ReactNode
     const ph = Math.abs(x - x0) / Math.max(80, stride);
     const raw = clips.stride(ph), rest = clips.idle(t);
     const enter = Easing.inOut(Easing.cubic)(clamp01((t - a.at) / .18));
-    const settle = 1 - Easing.inOut(Easing.cubic)(clamp01((a.at + (a.dur ?? 4) - t < 0 ? .24 : .24 - (a.at + (a.dur ?? 4) - t)) / .24));
+    const settle = 1 - Easing.inOut(Easing.cubic)(clamp01((t - (a.at + (a.dur ?? 4) - .24)) / .24));
     const weight = Math.max(0, Math.min(enter, settle));
     const mix = (u:number,v:number) => u + (v-u)*weight;
     const pose: Pose = {
