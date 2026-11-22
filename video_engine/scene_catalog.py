@@ -136,21 +136,8 @@ def preflight(sb: dict) -> tuple[dict, list[str], list[str]]:
             ht = (sb.get("case") or {}).get("title")
         if ht and sb["scenes"][0].get("shot_type") != "title_card":
             sb["scenes"][0]["_hook_text"] = ht
-    # variedad de planos: dos reconstrucciones seguidas con la misma cámara → se alterna el tamaño de plano
-    cycle = ["dolly_in", "close_up", "pan_right", "wide", "pan_left"]
-    prev = None
-    k = 0
-    for sc in sb.get("scenes", []):
-        if sc.get("shot_type", "reconstruction_3d") != "reconstruction_3d":
-            prev = None
-            continue
-        st = sc.setdefault("staging", {})
-        cam = st.get("camera", "dolly_in")
-        if cam == prev:
-            options = [c for c in cycle if c != prev and (c != "close_up" or st.get("figures"))]
-            new = options[k % len(options)]
-            k += 1
-            notes.append(f"{sc.get('scene_id')}: cámara '{cam}' repetida → '{new}' (variedad de planos)")
-            st["camera"] = cam = new
-        prev = cam
+    # The staging camera belongs to the author/visual director. Previously
+    # a blind round-robin replaced repeated intentional views with pans and
+    # close-ups, sometimes cropping the only important object. Semantic
+    # variation is handled by animation_director.select_camera_pattern.
     return sb, notes, warns
