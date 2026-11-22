@@ -25,3 +25,5 @@ STEP 3 final validation: staged multi-clue reveals, duo layout, type-check, all 
 STEP 3: new three-clue evidence composition, genuine-only links and routes, Python and TypeScript checks; no render.
 
 STEP 3 final: evidence triptych TS family registration + map route semantic labels; rerun Python+TypeScript.
+
+STEP 4: narrative-grounded physical camera targets, safe opening zoom, group staging, deliberate holds; Python and TypeScript no render.
