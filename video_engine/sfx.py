@@ -165,7 +165,10 @@ def effects_for_scene(scene: dict, duration: float) -> list[tuple[float, np.ndar
         events = [(ev["at"], sounds[ev["sound"]]() * ev["gain"])
                   for ev in cues(scene, duration) if ev["sound"] in sounds]
         if shot == "document" and board.get("type_reveal") and board.get("evidence_family") == "case_file":
-            for i, (at, ch) in enumerate(typing_key_cues(board.get("lines") or [], duration)):
+            # Case-file renderer filters empty rows and shows a maximum of 7.
+            # Never type invisible rows or emit phantom keypresses.
+            shown_lines = [line for line in (board.get("lines") or []) if line][:7]
+            for i, (at, ch) in enumerate(typing_key_cues(shown_lines, duration)):
                 events.append((at, type_key(ord(ch) + i)))
         return sorted(events, key=lambda item: item[0])
     st = scene.get("staging") or {}
@@ -227,11 +230,14 @@ def build_sfx_track(scenes_timeline: list[tuple[dict, float, float]], total_s: f
             hit = low_hit()
             track[: len(hit)] += hit[: len(track)] * 0.8
         elif scene.get("audio_transition") == "whoosh":
-            # Barrido solo cuando el montaje lo ordena: no hay un whoosh
-            # artificial en cada cambio de plano o de ubicación.
-            i0 = int(max(0.0, start - len(w) / SR) * SR)
-            m = min(len(track) - i0, len(w))
-            track[i0:i0 + m] += w[:m] * 0.35
+            # Only an explicitly authorized whoosh. Its *end* lands on the
+            # cut, never spills into the next shot (even for a very short
+            # preceding scene). Use the peak/end of the synthesized sweep.
+            cut_sample = min(len(track), max(0, round(start * SR)))
+            first = max(0, cut_sample - len(w))
+            usable = cut_sample - first
+            if usable:
+                track[first:cut_sample] += w[-usable:] * 0.35
     right = track.copy()
     from .sound_design import render_scene
     for scene, start, dur in scenes_timeline:
