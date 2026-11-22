@@ -1,0 +1,392 @@
+{
+  "experiment_id": "orynax-duration-v1-16",
+  "status": "PREPARED_NOT_AUTHORIZED_TO_PUBLISH",
+  "assignment_count": 16,
+  "source_pack": "video_engine/murder_stories_20.json",
+  "fact_check_required": true,
+  "one_original_three_platforms": true,
+  "analysis": {
+    "primary": "avg_watch_s / video_duration_s",
+    "secondary": [
+      "avg_watch_s",
+      "views_24h",
+      "views_72h",
+      "like_per_view",
+      "shares_per_view",
+      "comments_per_view",
+      "new_followers_if_available"
+    ],
+    "minimum_originals_per_arm": 8,
+    "uncertainty": "Exploratory comparisons only; no statistical superiority claim."
+  },
+  "slots": [
+    {
+      "experiment_id": "orynax-duration-v1-16",
+      "case_id": "setagaya-2000",
+      "case_title": "Setagaya Family Murders",
+      "arm": "A",
+      "target_duration_range_s": [
+        25,
+        35
+      ],
+      "preferred_target_s": 30,
+      "pair_id": "pair-01",
+      "editorial_stratum": "household_cases",
+      "day_index": 1,
+      "slot_index": 1,
+      "approval_status": "PENDING_PER_CLAIM_VERIFICATION",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "publish_automatically": false,
+      "publish_same_mp4_to": [
+        "youtube",
+        "tiktok",
+        "instagram"
+      ]
+    },
+    {
+      "experiment_id": "orynax-duration-v1-16",
+      "case_id": "villisca-1912",
+      "case_title": "Villisca Axe Murders",
+      "arm": "B",
+      "target_duration_range_s": [
+        40,
+        50
+      ],
+      "preferred_target_s": 45,
+      "pair_id": "pair-01",
+      "editorial_stratum": "household_cases",
+      "day_index": 1,
+      "slot_index": 2,
+      "approval_status": "PENDING_PER_CLAIM_VERIFICATION",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "publish_automatically": false,
+      "publish_same_mp4_to": [
+        "youtube",
+        "tiktok",
+        "instagram"
+      ]
+    },
+    {
+      "experiment_id": "orynax-duration-v1-16",
+      "case_id": "zodiac-1969",
+      "case_title": "Zodiac Murders and Ciphers",
+      "arm": "A",
+      "target_duration_range_s": [
+        25,
+        35
+      ],
+      "preferred_target_s": 30,
+      "pair_id": "pair-02",
+      "editorial_stratum": "high_profile_cold_cases",
+      "day_index": 1,
+      "slot_index": 3,
+      "approval_status": "PENDING_PER_CLAIM_VERIFICATION",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "publish_automatically": false,
+      "publish_same_mp4_to": [
+        "youtube",
+        "tiktok",
+        "instagram"
+      ]
+    },
+    {
+      "experiment_id": "orynax-duration-v1-16",
+      "case_id": "black-dahlia-1947",
+      "case_title": "The Black Dahlia Murder",
+      "arm": "B",
+      "target_duration_range_s": [
+        40,
+        50
+      ],
+      "preferred_target_s": 45,
+      "pair_id": "pair-02",
+      "editorial_stratum": "high_profile_cold_cases",
+      "day_index": 1,
+      "slot_index": 4,
+      "approval_status": "PENDING_PER_CLAIM_VERIFICATION",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "publish_automatically": false,
+      "publish_same_mp4_to": [
+        "youtube",
+        "tiktok",
+        "instagram"
+      ]
+    },
+    {
+      "experiment_id": "orynax-duration-v1-16",
+      "case_id": "texarkana-1946",
+      "case_title": "Texarkana Moonlight Murders",
+      "arm": "B",
+      "target_duration_range_s": [
+        40,
+        50
+      ],
+      "preferred_target_s": 45,
+      "pair_id": "pair-03",
+      "editorial_stratum": "historical_series",
+      "day_index": 2,
+      "slot_index": 1,
+      "approval_status": "PENDING_PER_CLAIM_VERIFICATION",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "publish_automatically": false,
+      "publish_same_mp4_to": [
+        "youtube",
+        "tiktok",
+        "instagram"
+      ]
+    },
+    {
+      "experiment_id": "orynax-duration-v1-16",
+      "case_id": "whitechapel-1888",
+      "case_title": "Whitechapel Murders",
+      "arm": "A",
+      "target_duration_range_s": [
+        25,
+        35
+      ],
+      "preferred_target_s": 30,
+      "pair_id": "pair-03",
+      "editorial_stratum": "historical_series",
+      "day_index": 2,
+      "slot_index": 2,
+      "approval_status": "PENDING_PER_CLAIM_VERIFICATION",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "publish_automatically": false,
+      "publish_same_mp4_to": [
+        "youtube",
+        "tiktok",
+        "instagram"
+      ]
+    },
+    {
+      "experiment_id": "orynax-duration-v1-16",
+      "case_id": "hall-mills-1922",
+      "case_title": "Hall–Mills Murders",
+      "arm": "B",
+      "target_duration_range_s": [
+        40,
+        50
+      ],
+      "preferred_target_s": 45,
+      "pair_id": "pair-04",
+      "editorial_stratum": "historical_investigations",
+      "day_index": 2,
+      "slot_index": 3,
+      "approval_status": "PENDING_PER_CLAIM_VERIFICATION",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "publish_automatically": false,
+      "publish_same_mp4_to": [
+        "youtube",
+        "tiktok",
+        "instagram"
+      ]
+    },
+    {
+      "experiment_id": "orynax-duration-v1-16",
+      "case_id": "julia-wallace-1931",
+      "case_title": "Julia Wallace Murder",
+      "arm": "A",
+      "target_duration_range_s": [
+        25,
+        35
+      ],
+      "preferred_target_s": 30,
+      "pair_id": "pair-04",
+      "editorial_stratum": "historical_investigations",
+      "day_index": 2,
+      "slot_index": 4,
+      "approval_status": "PENDING_PER_CLAIM_VERIFICATION",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "publish_automatically": false,
+      "publish_same_mp4_to": [
+        "youtube",
+        "tiktok",
+        "instagram"
+      ]
+    },
+    {
+      "experiment_id": "orynax-duration-v1-16",
+      "case_id": "keddie-1981",
+      "case_title": "Keddie Cabin Murders",
+      "arm": "A",
+      "target_duration_range_s": [
+        25,
+        35
+      ],
+      "preferred_target_s": 30,
+      "pair_id": "pair-05",
+      "editorial_stratum": "crime_location",
+      "day_index": 3,
+      "slot_index": 1,
+      "approval_status": "PENDING_PER_CLAIM_VERIFICATION",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "publish_automatically": false,
+      "publish_same_mp4_to": [
+        "youtube",
+        "tiktok",
+        "instagram"
+      ]
+    },
+    {
+      "experiment_id": "orynax-duration-v1-16",
+      "case_id": "lake-bodom-1960",
+      "case_title": "Lake Bodom Murders",
+      "arm": "B",
+      "target_duration_range_s": [
+        40,
+        50
+      ],
+      "preferred_target_s": 45,
+      "pair_id": "pair-05",
+      "editorial_stratum": "crime_location",
+      "day_index": 3,
+      "slot_index": 2,
+      "approval_status": "PENDING_PER_CLAIM_VERIFICATION",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "publish_automatically": false,
+      "publish_same_mp4_to": [
+        "youtube",
+        "tiktok",
+        "instagram"
+      ]
+    },
+    {
+      "experiment_id": "orynax-duration-v1-16",
+      "case_id": "axeman-new-orleans-1918",
+      "case_title": "Axeman of New Orleans",
+      "arm": "A",
+      "target_duration_range_s": [
+        25,
+        35
+      ],
+      "preferred_target_s": 30,
+      "pair_id": "pair-06",
+      "editorial_stratum": "historic_multiple_cases",
+      "day_index": 3,
+      "slot_index": 3,
+      "approval_status": "PENDING_PER_CLAIM_VERIFICATION",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "publish_automatically": false,
+      "publish_same_mp4_to": [
+        "youtube",
+        "tiktok",
+        "instagram"
+      ]
+    },
+    {
+      "experiment_id": "orynax-duration-v1-16",
+      "case_id": "cleveland-torso-1930s",
+      "case_title": "Cleveland Torso Murders",
+      "arm": "B",
+      "target_duration_range_s": [
+        40,
+        50
+      ],
+      "preferred_target_s": 45,
+      "pair_id": "pair-06",
+      "editorial_stratum": "historic_multiple_cases",
+      "day_index": 3,
+      "slot_index": 4,
+      "approval_status": "PENDING_PER_CLAIM_VERIFICATION",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "publish_automatically": false,
+      "publish_same_mp4_to": [
+        "youtube",
+        "tiktok",
+        "instagram"
+      ]
+    },
+    {
+      "experiment_id": "orynax-duration-v1-16",
+      "case_id": "gatton-1898",
+      "case_title": "Gatton Murders",
+      "arm": "B",
+      "target_duration_range_s": [
+        40,
+        50
+      ],
+      "preferred_target_s": 45,
+      "pair_id": "pair-07",
+      "editorial_stratum": "multiple_victims_cases",
+      "day_index": 4,
+      "slot_index": 1,
+      "approval_status": "PENDING_PER_CLAIM_VERIFICATION",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "publish_automatically": false,
+      "publish_same_mp4_to": [
+        "youtube",
+        "tiktok",
+        "instagram"
+      ]
+    },
+    {
+      "experiment_id": "orynax-duration-v1-16",
+      "case_id": "burger-chef-1978",
+      "case_title": "Burger Chef Murders",
+      "arm": "A",
+      "target_duration_range_s": [
+        25,
+        35
+      ],
+      "preferred_target_s": 30,
+      "pair_id": "pair-07",
+      "editorial_stratum": "multiple_victims_cases",
+      "day_index": 4,
+      "slot_index": 2,
+      "approval_status": "PENDING_PER_CLAIM_VERIFICATION",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "publish_automatically": false,
+      "publish_same_mp4_to": [
+        "youtube",
+        "tiktok",
+        "instagram"
+      ]
+    },
+    {
+      "experiment_id": "orynax-duration-v1-16",
+      "case_id": "kitty-genovese-1964",
+      "case_title": "Murder of Kitty Genovese",
+      "arm": "B",
+      "target_duration_range_s": [
+        40,
+        50
+      ],
+      "preferred_target_s": 45,
+      "pair_id": "pair-08",
+      "editorial_stratum": "documented_solved_cases",
+      "day_index": 4,
+      "slot_index": 3,
+      "approval_status": "PENDING_PER_CLAIM_VERIFICATION",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "publish_automatically": false,
+      "publish_same_mp4_to": [
+        "youtube",
+        "tiktok",
+        "instagram"
+      ]
+    },
+    {
+      "experiment_id": "orynax-duration-v1-16",
+      "case_id": "clutter-family-1959",
+      "case_title": "Clutter Family Murders",
+      "arm": "A",
+      "target_duration_range_s": [
+        25,
+        35
+      ],
+      "preferred_target_s": 30,
+      "pair_id": "pair-08",
+      "editorial_stratum": "documented_solved_cases",
+      "day_index": 4,
+      "slot_index": 4,
+      "approval_status": "PENDING_PER_CLAIM_VERIFICATION",
+      "research_status": "seed_verified_needs_per_claim_factcheck",
+      "publish_automatically": false,
+      "publish_same_mp4_to": [
+        "youtube",
+        "tiktok",
+        "instagram"
+      ]
+    }
+  ]
+}
