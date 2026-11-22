@@ -29,3 +29,5 @@ STEP 3 final: evidence triptych TS family registration + map route semantic labe
 STEP 4: narrative-grounded physical camera targets, safe opening zoom, group staging, deliberate holds; Python and TypeScript no render.
 
 STEP 4 FINAL: group safe action camera, visual focus grounding, inherited CI tests and tsc, no rendered video.
+
+STEP 4 rerun: fix TS inline comment around camera kick; Python camera tests + geometry + TypeScript.
