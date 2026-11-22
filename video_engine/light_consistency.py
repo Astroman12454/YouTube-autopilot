@@ -11,7 +11,7 @@ from copy import deepcopy
 import math
 
 PRACTICALS: dict[str, tuple[str, ...]] = {
-    "lamp": ("floor_lamp", "desk_lamp", "oil_lantern", "streetlamp"),
+    "lamp": ("floor_lamp", "desk_lamp", "oil_lantern", "streetlamp", "gas_streetlamp"),
     "window": ("window", "shutter_window", "blinds"),
     "blinds": ("blinds", "window", "shutter_window"),
     "tv": ("tv_crt", "computer_crt", "monitors"),
