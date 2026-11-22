@@ -26,7 +26,7 @@ export type Action = {
   dur?: number;
   x?: number; y?: number;  // posición normalizada
   x2?: number; y2?: number;
-  radius?: number; target_type?: string; target_part?: string;
+  radius?: number; target_type?: string; target_part?: string; evidence_verified?: boolean;
   target_layer?: "wall" | "back" | "mid" | "front"; // composer highlight
   follow_action?: number; // explicit zero-based action index to track (no guessed target)
   handoff_from?: number; // explicit pickup action index in the SAME scene
@@ -436,7 +436,7 @@ export const EvidenceHighlights: React.FC<{
 }> = ({anim, t, project}) => {
   const actions = resolveContinuity(anim?.actions ?? []);
   const marks = actions.flatMap((a, i) => {
-    if (a.type !== "evidence_highlight" || t < a.at) return [];
+    // A persisted ring with no verified evidence target is never rendered.\n    if (a.type !== "evidence_highlight" || a.evidence_verified !== true || !a.target_type || t < a.at) return [];
     const resolved = trackedHighlight(a, actions, t);
     if (!resolved || resolved.x == null || resolved.y == null
       || !Number.isFinite(resolved.x) || !Number.isFinite(resolved.y)) return [];
