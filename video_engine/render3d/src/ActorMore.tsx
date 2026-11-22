@@ -41,9 +41,34 @@ function actorRun(a: AX, t: number) {
   const arrived = dir > 0 ? x >= x2 : x <= x2;
   if (arrived) x = x2;
   const tArr = Math.abs(x2 - x0) / speed;
-  const pose = arrived ? standPose(t, [{ ik: [70, -300] }, { ik: [90, -290] }]) : runPose(u / per);
-  if (arrived) { pose.lean = 22 - 14 * out(seg(u, tArr, tArr + 1.2)); pose.head = 10; }   // se para jadeando, manos a las rodillas
-  const bob = arrived ? 0 : -16 * Math.abs(Math.sin((u / per) * TAU));
+  // The sprint settles over the last 0.22s instead of snapping both
+  // knees and hands to idle when x reaches x2. Exits remain fully running
+  // until the character has disappeared beyond the frame.
+  const gait = arrived ? 0 : Math.max(0, Math.min(
+    io(seg(u, 0, .15)), a.exit ? 1 : 1 - io(seg(u, tArr - .22, tArr))));
+  const running = runPose(u / per);
+  const idle = standPose(t, [{ ik: [70, -300] }, { ik: [90, -290] }]);
+  const pose: Pose = {
+    lean: lerp(idle.lean, running.lean, gait),
+    head: lerp(idle.head ?? 0, running.head ?? 0, gait),
+    legs: idle.legs.map((leg, i) => [
+      lerp(leg[0], running.legs[i][0], gait), lerp(leg[1], running.legs[i][1], gait),
+    ]) as Pose["legs"],
+    arms: idle.arms.map((arm, i) => {
+      const sprintArm = running.arms[i];
+      return "ang" in arm && "ang" in sprintArm
+        ? { ang: [lerp(arm.ang[0], sprintArm.ang[0], gait),
+                  lerp(arm.ang[1], sprintArm.ang[1], gait)] }
+        : arm;
+    }) as Pose["arms"],
+    hipX: (running.hipX ?? 0) * gait,
+  };
+  if (arrived && !a.exit) {
+    const pant = io(seg(u, tArr, tArr + .28));
+    pose.lean = lerp(pose.lean, 22 - 14 * out(seg(u, tArr, tArr + 1.2)), pant);
+    pose.head = lerp(pose.head ?? 0, 10, pant);
+  }
+  const bob = -16 * Math.abs(Math.sin((u / per) * TAU)) * gait;
   return <Actor pose={pose} look={lookOf(a)} expr={a.expr ?? "nervous"} gaze={[1, 0]} t={t} seed={seed} x={x} y={feetY(a.y) + bob * s} s={s} face={dir as 1 | -1} />;
 }
 
@@ -53,10 +78,12 @@ function actorLook(a: AX, t: number) {
   const { x, y, s, seed } = P(a);
   const ox = (a.ox ?? 0.7) * W, oy = (a.oy ?? 0.45) * H;
   const toward = (ox >= x ? 1 : -1) as 1 | -1;
-  const start = a.turn === false ? toward : (-toward as 1 | -1);
   const k = seg(t, a.at, a.at + 0.32);
-  const face = k < 0.5 ? start : toward;
-  const squash = a.turn === false ? 1 : Math.max(0.25, Math.abs(Math.cos(Math.PI * k)));   // volteo: se estrecha y se abre
+  const face = toward;
+  // Signed width interpolates continuously from the back-facing pose to
+  // the target. The old implementation flipped face discretely at k=.5
+  // while retaining 25% width, producing an obvious one-frame pop.
+  const squash = a.turn === false ? 1 : -Math.cos(Math.PI * io(k));
   const settled = t >= a.at + 0.32;
   const lean = settled ? 4 + 6 * out(seg(t, a.at + 0.4, a.at + 1.4)) : 2;
   const up = (oy - (y - 470 * s)) / Math.max(200, Math.abs(ox - x));               // + abajo, − arriba
