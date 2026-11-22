@@ -500,8 +500,12 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             walk_time = max(0, dur - walk_at - 0.12)
             scale = float(a.get("scale", ms))
             face = int(a["face"])
-            half = _obj_half(a)
-            pickup_x = float(a["ox"]) - face * (half + 65 + 70) * scale / W
+            # The take actor stands beside the prop's HALF-WIDTH, not its
+            # height. Match objDim() in ActorActions.tsx.
+            widths = {"painting": 120, "cash": 32, "papers": 38,
+                      "briefcase": 90, "bag": 80}
+            half_width = widths.get(a["kind"], 60)
+            pickup_x = float(a["ox"]) - face * (half_width + 65 + 70) * scale / W
             pickup_x = max(0.02, min(0.98, pickup_x))
             destination = max(0.14, min(0.86, pickup_x + face * 0.18))
             distance = abs(destination - pickup_x) * W
