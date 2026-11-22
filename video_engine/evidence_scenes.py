@@ -178,7 +178,9 @@ def _plan_evidence(sb: dict, history: list[dict]) -> dict:
     used_layouts: list[tuple[str, int]] = []
     count = 0
     for idx, scene in enumerate(sb.get("scenes") or []):
-        if scene.get("shot_type") not in ("evidence_board", "document", "timeline", "map"):
+        kind = scene.get("shot_type")
+        if (kind not in ("evidence_board", "document", "timeline", "map")
+                and not (kind == "calendar" and scene.get("narrative_evidence") is not None)):
             continue
         board = scene.get("board")
         if not isinstance(board, dict):
