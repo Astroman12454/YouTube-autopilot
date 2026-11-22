@@ -1,0 +1,6 @@
+ORYNAX ONE-OFF VIDEO GENERATION
+Episode: 2026-11-21-hinterkaifeck-murders-1922-01-en
+Feature engine: feature/orynax-truecrime-evidence-icons
+Mode: private full render, with voice fallback
+Publishing: disabled
+Launch: requested by owner in chat, 2026-11-22
