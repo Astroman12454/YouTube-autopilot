@@ -88,3 +88,15 @@ def test_generator_checks_narrative_before_provider_and_artwork():
         "provider = get_provider(provider_name, cfg)")
     assert 'manifest["narrative_qa"]' in text
     assert '"engine": {"version": "orynax-narrative-evidence-v2.1"' in text
+
+
+
+def test_verified_homicide_fact_immediately_is_a_hook_even_with_context_after():
+    sb=simple([
+        "Six people were murdered at an isolated Bavarian farmhouse.",
+        "An official record documented the investigation."
+    ])
+    report=retention.script_report(sb)
+    assert report["timeline"][0]["end"]>3.6
+    assert not {x["code"] for x in report["findings"]} & {"R02", "R04"}
+    assert retention.story_director(sb)["hook_type"]=="factual_conflict"
