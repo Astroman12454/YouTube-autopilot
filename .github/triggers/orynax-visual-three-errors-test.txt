@@ -35,3 +35,5 @@ STEP 4 rerun: fix TS inline comment around camera kick; Python camera tests + ge
 STEP 5 HUMAN MOTION: distance-synchronized 2D gait, corridor parallax, sound footfalls, easing to rest, continuous turning. Run Python, motion TS runtime and TypeScript type check, no video render.
 
 STEP 5 EXPANDED QA: run all actor physics tests (not only 14 selected), combined 103 human/visual tests, real TypeScript numeric curves and tsc, no video rendering.
+
+Full physics suite retry: updated obsolete static source checks + jsonschema dependency; numeric motion and tsc unchanged.
