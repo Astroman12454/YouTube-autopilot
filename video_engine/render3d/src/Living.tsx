@@ -10,7 +10,7 @@
 import React from "react";
 import { Easing, interpolate } from "remotion";
 import { RIG_WORLD } from "./Rig";
-import { ACTOR_WORLD, actorWalkX, takenObjectAt, stashObjectAt, objDim, carriedHandAt } from "./ActorActions";
+import { ACTOR_WORLD, actorWalkX, takenObjectAt, stashObjectAt, objDim, carriedHandAt, takenGripAt } from "./ActorActions";
 import { ACTOR_MORE } from "./ActorMore";
 import { MorphInk2D } from "./MorphInk2D";
 import type { AtmosEntry } from "./Atmos";
@@ -369,8 +369,17 @@ const trackedHighlight = (a: Action, actions: Action[], t: number): Action | nul
   if (!followed || followed === a) return null;
   // A precise sub-part needs a supported joint anchor. Never circle the torso
   // or the object center if the requested detail itself cannot be resolved.
-  if (a.target_part && !(a.target_part === "hand" && followed.type === "actor_walk" && followed.carry)) {
+  if (a.target_part && !(a.target_part === "hand" &&
+      ((followed.type === "actor_walk" && followed.carry) || followed.type === "actor_take"))) {
     return null;
+  }
+  if (a.target_part === "hand" && followed.type === "actor_take") {
+    // Only show the near-hand highlight after the arm has reached the object,
+    // never during the initial approach where the palm is elsewhere.
+    const progress = (t - followed.at) / Math.max(followed.dur ?? 4, .001);
+    if (progress < .32) return null;
+    const hand = takenGripAt(followed, t);
+    return {...a, x: hand[0] / W, y: hand[1] / H, radius: a.radius ?? 34};
   }
   // A sourced piece of evidence has its own moving center. Track that object,
   // not the actor's torso, and remove its outline when concealed.
