@@ -239,8 +239,11 @@ def select(scene: dict, mood: str | None = None) -> list[dict]:
         if W["wind"].search(text) or (weather and prof.get("home")):
             add(_fx("curtain", win, "back", k, 1.0 + (0.5 if weather else 0)))
         elif W["watch"].search(text) and night:
-            wall = [max(0, win[0] - 0.05), win[1], min(1 - max(0, win[0] - 0.05), win[2] + 0.3), 0.5]
-            add(_fx("shadow", wall, "back", k, 1.0, color="passer"))
+            # Never invent a humanoid shadow from words like "outside" or
+            # "footsteps". The prior passer effect was composited on top of
+            # architecture without occlusion or a geometrically valid source.
+            # An actual person must be authored as a cast figure with staging.
+            pass
         elif night and tense and prof.get("home"):
             add(_fx("shadow", [win[0], win[1], win[2], win[3] * 2.2], "back", 0.5, 0.8, color="branch"))
     # 8) polvo en el haz de luz: el detalle discreto que da vida a un interior quieto
