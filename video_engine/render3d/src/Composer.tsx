@@ -497,8 +497,11 @@ const FurnitureContactShadow: React.FC<{ kind: string; width: number; lightX: nu
 
 const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number, spec?: GenSpec) => {
   const own = items.filter((it) => it.layer === layer && (FLOOR[it.type] || TOP[it.type]));
-  const furniture = own.filter((it) => FLOOR[it.type]);
-  return own.map((it, i) => {
+  // A table must always paint before its contents, regardless of JSON ordering.
+  // Sorting does not alter scene coordinates or the authored depth layer.
+  const ordered = [...own.filter((it) => FLOOR[it.type]), ...own.filter((it) => !FLOOR[it.type])];
+  const furniture = ordered.filter((it) => FLOOR[it.type]);
+  return ordered.map((it, i) => {
     const L = LAYER[layer];
     const s = L.s * Math.max(0.5, Math.min(1.8, it.scale ?? 1));
     const x = Math.max(0, Math.min(1, it.x)) * W;
@@ -517,11 +520,26 @@ const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number
         : null;
       return <g key={i}>{shadow}<g transform={`translate(${x} ${L.y}) scale(${it.flip ? -s : s} ${s})`}>{FLOOR[it.type](c, t)}</g></g>;
     }
-    // objeto de sobremesa: se apoya en el mueble más cercano de su capa (o en el suelo)
-    const host = furniture.filter((f) => SUPPORTS[f.type]).sort((a, b) => Math.abs(a.x - it.x) - Math.abs(b.x - it.x))[0];
-    const hs = host ? L.s * Math.max(0.5, Math.min(1.8, host.scale ?? 1)) : s;
-    const lift = host && Math.abs(host.x - it.x) < 0.25 ? SUPPORTS[host.type] * hs : 0;
-    return <g key={i} transform={`translate(${x} ${L.y - lift}) scale(${s})`}>{TOP[it.type](c, t)}</g>;
+    // Surface contact must be tested against the actual surface width, NOT
+    // a generic 0.25 scene fraction (270px). Otherwise a telephone can float
+    // beside a tiny cabinet while the engine thinks it is on its top.
+    const surfaceHalf: Record<string, number> = {
+      table: 170, desk: 200, counter: 300, cabinet: 110, dummy_bed: 200,
+    };
+    const supports = furniture.map((f) => {
+      const hs = L.s * Math.max(0.5, Math.min(1.8, f.scale ?? 1));
+      const distance = Math.abs(f.x * W - x);
+      // Keep 12px of inset to prevent props hovering beyond the tabletop.
+      const reach = Math.max(0, (surfaceHalf[f.type] ?? 0) * hs - 12);
+      return { f, hs, distance, reach };
+    }).filter(({f, distance, reach}) => SUPPORTS[f.type] > 0 && distance <= reach);
+    supports.sort((a, b) => a.distance - b.distance);
+    const host = supports[0];
+    const lift = host ? SUPPORTS[host.f.type] * host.hs : 0;
+    // When no support exists, show a grounded prop (not a false suspended prop).
+    const supportShadow = <ellipse cx={x} cy={L.y - lift + 2} rx={Math.max(12, 28 * s)}
+      ry={Math.max(5, 8 * s)} fill="#0a0b0d" opacity={0.28} pointerEvents="none"/>;
+    return <g key={i}>{supportShadow}<g transform={`translate(${x} ${L.y - lift}) scale(${s})`}>{TOP[it.type](c, t)}</g></g>;
   });
 };
 
