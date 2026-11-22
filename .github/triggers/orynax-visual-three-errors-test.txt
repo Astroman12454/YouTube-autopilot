@@ -75,3 +75,5 @@ Narrative v2 final design regression: certified semantic route must be present a
 Option A final SHA: narrative evidence design spec, 10-module source-gated selector, anti-meaningless-board regression and no production wiring.
 
 Option A provenance hardening: disallow generic relationship types and meaningless 'RELATED' labels; final test set.
+
+main evidence v2 production: 10 Remotion motion modules, authored claim/relationship gating, frame-synced SFX, no media generation.
