@@ -3,3 +3,5 @@ Owner-requested ORYNAX visual regression validation, 2026-11-22. Run pytest only
 Rerun after fixing missing PyYAML test dependency. Same tests; no rendering.
 
 Final verification: rerun passed Python suite and TypeScript static compilation; no video render.
+
+Final rerun includes Premium2D optional modules and full-job status reporting.
