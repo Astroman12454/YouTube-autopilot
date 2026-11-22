@@ -601,6 +601,14 @@ def sanitize(anim: dict, dur: float) -> dict | None:
                 and type(a.get("follow_action")) is int
                 and 0 <= a["follow_action"] < 3):
             b["follow_action"] = a["follow_action"]
+        # Explicit same-shot actor_take -> actor_walk continuity reference.
+        # The renderer also requires the referenced pickup to be complete.
+        if (a["type"] == "actor_walk" and a.get("carry") is True
+                and type(a.get("handoff_from")) is int
+                and 0 <= a["handoff_from"] < len(out["actions"])
+                and out["actions"][a["handoff_from"]]["type"] == "actor_take"):
+            b["handoff_from"] = a["handoff_from"]
+            b["carry"] = True
         out["actions"].append(b)
     if anim.get("pixi_fx") in ("rain", "dust"):
         out["pixi_fx"] = anim["pixi_fx"]
