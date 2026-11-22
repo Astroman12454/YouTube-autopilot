@@ -110,6 +110,34 @@ def preflight(sb: dict) -> tuple[dict, list[str], list[str]]:
         if shot in BOARD_SHOTS:
             continue
         st = sc.setdefault("staging", {})
+        if not st.get("setting"):
+            # Earlier, unset staging.setting silently became interior_night
+            # inside render3d.build_props(), ignoring the author's contextual
+            # environment. This created the identical dark office across
+            # farmhouse, rural yard and barn scenes in a real 25s MP4.
+            # Ground only the illustrative setting (never a historical action
+            # or forensic prop) in the storyboard's explicit location.
+            location = str((sc.get("environment") or {}).get("location") or "").lower()
+            recipe = None
+            if "barn" in location or "hayloft" in location:
+                recipe = "barn_loft"
+            elif "farmhouse" in location and not any(
+                    w in location for w in ("inside", "interior", "room")):
+                recipe = "rural_farmhouse"
+            elif any(w in location for w in ("rural yard", "farm yard", "farmyard")):
+                recipe = "country_yard"
+            if recipe:
+                from .murder_case_sets import recipe_spec
+                st.update({"setting": "generated", "spec": recipe_spec(recipe),
+                           "recipe_id": recipe, "spec_locked": True})
+                notes.append(f"{sid}: contexto visual genérico '{recipe}' derivado de "
+                             "environment.location (ilustrativo; no evidencia original)")
+            else:
+                # Retain the old scene-catalog mapping for recognized cases,
+                # but never ignore an authored environment on an unset stage.
+                st["setting"] = nearest_setting(location)
+                notes.append(f"{sid}: staging.setting ausente; se usa "
+                             f"environment.location -> {st['setting']}")
         if st.get("setting") == "generated" and not st.get("spec"):
             st["setting"] = st.get("base_setting") or NEUTRAL
             notes.append(f"{sid}: escena generada sin descripción → escenario base")
