@@ -26,7 +26,7 @@ export type Action = {
   dur?: number;
   x?: number; y?: number;  // posición normalizada
   x2?: number; y2?: number;
-  radius?: number; target_type?: string; // exact composer-geometry highlight
+  radius?: number; target_type?: string; target_layer?: "wall" | "back" | "mid" | "front"; // composer highlight
   follow_action?: number; // explicit zero-based action index to track (no guessed target)
   text?: string | null;    // solo textos ya respaldados por el guion (rótulo inferior)
   kind?: string;
@@ -195,21 +195,6 @@ const WORLD: Record<string, (a: Action, t: number) => React.ReactNode> = {
     );
   },
   // pista iluminada: círculo de luz que aísla el objeto clave
-  evidence_highlight: (a, t) => {
-    const p = Easing.out(Easing.cubic)(prog(t, a, 0.8));
-    // Ring and camera share world-space coordinates with Composer furniture.
-    // Radius is sized by the object's actual composed silhouette in Python.
-    const cx = (a.x ?? 0.5) * W, cy = (a.y ?? 0.62) * H;
-    const baseRadius = Number.isFinite(a.radius) ? Math.max(60, Math.min(450, a.radius!)) : 200;
-    const r = baseRadius * (1.16 - 0.16 * p);
-    return (
-      <g opacity={p}>
-        <defs><mask id="evm"><rect width={W} height={H} fill="#fff" /><circle cx={cx} cy={cy} r={r} fill="#000" /></mask></defs>
-        <rect width={W} height={H} fill="rgba(0,0,0,.5)" mask="url(#evm)" />
-        <circle cx={cx} cy={cy} r={r + 8} fill="none" stroke="#c8372d" strokeWidth={6} strokeDasharray={`${2 * Math.PI * (r + 8) * p} 9999`} />
-      </g>
-    );
-  },
   // se enciende una luz (la escena pasa de casi negra a iluminada)
   light_on: (a, t) => {
     const flick = t - a.at < 0.35 ? (Math.sin((t - a.at) * 80) > 0 ? 0.2 : 0.75) : 0;
@@ -416,6 +401,46 @@ const trackedHighlight = (a: Action, actions: Action[], t: number): Action | nul
       radius: a.radius ?? 170 * (followed.scale ?? 1)};
   }
   return null;
+};
+
+/** Render documentary annotations on the final screen, not inside furniture
+ * or actor camera groups. Projecting the world-space target through its own
+ * layer's exact camera matrix prevents offset rings during zoom/pan/parallax. */
+export const EvidenceHighlights: React.FC<{
+  anim?: Animation | null;
+  t: number;
+  project: (x: number, y: number, layer: "back" | "mid" | "front") => [number, number, number];
+}> = ({anim, t, project}) => {
+  const actions = anim?.actions ?? [];
+  const marks = actions.flatMap((a, i) => {
+    if (a.type !== "evidence_highlight" || t < a.at) return [];
+    const resolved = trackedHighlight(a, actions, t);
+    if (!resolved || resolved.x == null || resolved.y == null
+      || !Number.isFinite(resolved.x) || !Number.isFinite(resolved.y)) return [];
+    // Linked actors and carried items belong to the actor camera layer.
+    // Static props use the layer they were composed on.
+    const layer = resolved.follow_action != null ? "front"
+      : resolved.target_layer === "wall" || resolved.target_layer === "back" ? "back"
+      : resolved.target_layer === "mid" ? "mid" : "front";
+    const [cx, cy, zoom] = project(resolved.x * W, resolved.y * H, layer);
+    const progress = Easing.out(Easing.cubic)(clamp01((t - a.at) / .8));
+    const radius = Math.max(60, Math.min(450, resolved.radius ?? 200)) * zoom
+      * (1.16 - .16 * progress);
+    if (!Number.isFinite(cx) || !Number.isFinite(cy) || !Number.isFinite(radius)) return [];
+    return [{i, cx, cy, radius, progress}];
+  });
+  if (!marks.length) return null;
+  return <svg width={W} height={H} style={{position:"absolute",inset:0,pointerEvents:"none"}}>
+    <defs>{marks.map(m => <mask key={m.i} id={`orynax-focus-${m.i}`}>
+      <rect width={W} height={H} fill="white"/>
+      <circle cx={m.cx} cy={m.cy} r={m.radius} fill="black"/>
+    </mask>)}</defs>
+    {marks.map(m => <g key={m.i} opacity={m.progress}>
+      <rect width={W} height={H} fill="rgba(0,0,0,.45)" mask={`url(#orynax-focus-${m.i})`}/>
+      <circle cx={m.cx} cy={m.cy} r={m.radius+8} fill="none" stroke="#c8372d"
+        strokeWidth={6} strokeDasharray={`${2*Math.PI*(m.radius+8)*m.progress} 9999`}/>
+    </g>)}
+  </svg>;
 };
 
 export const WorldActions: React.FC<{ anim?: Animation | null; t: number; layer?: "bg" | "fg" | "front" }> = ({ anim, t, layer }) => {
