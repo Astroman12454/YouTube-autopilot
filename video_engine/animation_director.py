@@ -164,6 +164,118 @@ def _target(action: str, scene: dict) -> tuple[float, float]:
     return defaults.get(action, (0.5, 0.6))
 
 
+
+# Screen-space object highlighting must use the SAME geometry convention as
+# Composer.tsx (1080x1920, GEN_GROUND=1390, wall placement, layer scale).
+# Never circle a fixed fallback coordinate: that is how unrelated objects got
+# highlighted several centimetres away from the intended evidence.
+_HIGHLIGHT_TERMS = {
+    "computer": ("monitor", "computer", "tv_crt", "laptop"),
+    "screen": ("monitor", "computer", "tv_crt"),
+    "fingerprint": ("fingerprint", "fingerprint_card"),
+    "footprints": ("mud_tracks", "footprints"),
+    "tool": ("farm_mattock", "toolbox", "tools"),
+    "mattock": ("farm_mattock",),
+    "pillow": ("pillow", "bed"),
+    "head": ("dummy_head", "head", "dummy_bed"),
+    "dummy": ("dummy_head", "dummy_bed"),
+    "bed": ("bed", "dummy_bed"),
+    "door": ("door", "vault_door"),
+    "clock": ("clock",),
+    "keys": ("keys",),
+}
+# Actual silhouette heights (local drawing units), not the furniture floor.
+# These are intentionally conservative: a big object can have a larger ring,
+# but its center must not drift away from the painted shape.
+_HIGHLIGHT_HEIGHT = {
+    "table": 150, "desk": 160, "counter": 225, "safe": 260,
+    "bed": 210, "dummy_bed": 240, "sofa": 220, "chair": 200,
+    "computer": 220, "monitor": 220, "tv_crt": 230,
+    "farm_mattock": 125, "mud_tracks": 35, "old_latch": 130,
+    "door": 520, "vault_door": 560, "clock": 140,
+    "fingerprint": 130, "fingerprint_card": 130, "dummy_head": 150,
+}
+_HIGHLIGHT_WIDTH = {
+    "table": 340, "desk": 400, "counter": 600, "safe": 240,
+    "bed": 600, "dummy_bed": 400, "sofa": 520,
+    "computer": 220, "monitor": 220, "tv_crt": 240,
+    "farm_mattock": 160, "mud_tracks": 180, "old_latch": 220,
+    "door": 220, "vault_door": 520, "clock": 140,
+    "fingerprint": 130, "fingerprint_card": 130, "dummy_head": 150,
+}
+_HIGHLIGHT_SUPPORTS = {"table": 150, "desk": 160, "counter": 224, "cabinet": 420, "dummy_bed": 110}
+_HIGHLIGHT_LAYER = {"back": (1384, 1.0), "mid": (1440, 1.25), "front": (1770, 1.6)}
+
+
+def _highlight_target(scene: dict, keyword: str) -> dict | None:
+    """Resolve a highlight to one real staged object, never a guessed location.
+
+    Explicit staging.highlight_target can select a type or a zero-based item
+    index. Otherwise only concrete keywords identify object types; generic
+    cues like 'found'/'clue' are not sufficient to guess which prop was found.
+    """
+    staging = scene.get("staging") or {}
+    spec = staging.get("spec") or {}
+    items = spec.get("items") or []
+    if not isinstance(items, list):
+        return None
+    preferred = staging.get("highlight_target")
+    selected = None
+    if type(preferred) is int and 0 <= preferred < len(items):
+        selected = items[preferred]
+    else:
+        name = str(preferred).strip().lower() if isinstance(preferred, str) else ""
+        key = str(keyword).strip().lower()
+        types = (name,) if name else _HIGHLIGHT_TERMS.get(key, (key,))
+        # Generic mention must not trigger a random object highlight.
+        if not name and key not in _HIGHLIGHT_TERMS:
+            return None
+        selected = next((it for it in items if isinstance(it, dict)
+                         and str(it.get("type", "")).lower() in types), None)
+    if not isinstance(selected, dict):
+        return None
+    try:
+        x = float(selected["x"])
+        scale = max(0.5, min(1.8, float(selected.get("scale") or 1)))
+    except (KeyError, TypeError, ValueError):
+        return None
+    if not 0 <= x <= 1:
+        return None
+    typ = str(selected.get("type") or "")
+    layer = selected.get("layer")
+    if layer == "wall":
+        try:
+            wall_y = max(0.0, min(1.0, float(selected.get("y", 0.45))))
+        except (TypeError, ValueError):
+            return None
+        # Composer places wall primitives centered at y=420+y*(1390-900).
+        cx, cy, size = x * 1080, 420 + wall_y * 490, 1.2 * scale
+    elif layer in _HIGHLIGHT_LAYER:
+        floor, layer_scale = _HIGHLIGHT_LAYER[layer]
+        size = layer_scale * scale
+        lift = 0
+        if typ in ("monitor", "computer", "tv_crt", "laptop", "clock", "fingerprint_card"):
+            hosts = [i for i in items if isinstance(i, dict)
+                     and i is not selected and i.get("layer") == layer
+                     and i.get("type") in _HIGHLIGHT_SUPPORTS
+                     and isinstance(i.get("x"), (int, float))]
+            if hosts:
+                host = min(hosts, key=lambda h: abs(float(h["x"]) - x))
+                if abs(float(host["x"]) - x) < .25:
+                    host_scale = layer_scale * max(.5, min(1.8, float(host.get("scale") or 1)))
+                    lift = _HIGHLIGHT_SUPPORTS[host["type"]] * host_scale
+        cx, cy = x * 1080, floor - lift - .5 * _HIGHLIGHT_HEIGHT.get(typ, 160) * size
+    else:
+        return None
+    # Circular highlight comfortably encloses the object silhouette.
+    radius = max(70, min(440, .57 * max(
+        _HIGHLIGHT_WIDTH.get(typ, 200) * size,
+        _HIGHLIGHT_HEIGHT.get(typ, 160) * size)))
+    if not (0 <= cx <= 1080 and 0 <= cy <= 1920):
+        return None
+    return {"x": round(cx / 1080, 4), "y": round(cy / 1920, 4),
+            "radius": round(radius), "target_type": typ}
+
 def _camera(pattern: str, dur: float, focus: tuple[float, float] | None, cue: float | None, hook: bool) -> list[dict]:
     W, H = 1080, 1920
     if hook:  # primer plano: entra cerca y se abre, para enseñar el lugar en <1 s y luego empujar
@@ -333,8 +445,15 @@ def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx
             continue
         if actions and abs(actions[0]["at"] - cue) < 0.9:   # dos acciones a la vez se pisan: la segunda, después
             cue = round(min(actions[0]["at"] + 1.2, dur - 0.6), 2)
-        x, y = _target(action, scene)
+        highlight = _highlight_target(scene, kw) if action == "evidence_highlight" else None
+        if action == "evidence_highlight" and highlight is None:
+            # No trustworthy object geometry => no inaccurate circle.
+            continue
+        x, y = (highlight["x"], highlight["y"]) if highlight else _target(action, scene)
         a = {"type": action, "at": cue, "x": x, "y": y, "intensity": "medium", "why": kw}
+        if highlight:
+            a["radius"] = highlight["radius"]
+            a["target_type"] = highlight["target_type"]
         if action == "object_drop":
             a["kind"] = "cash" if kw in ("cash", "money", "loot") else "bag" if kw in ("bag", "sack") else "keys" if kw == "keys" else "tools"
         if action == "vehicle_pass":
@@ -399,10 +518,10 @@ def sanitize(anim: dict, dur: float) -> dict | None:
         if not isinstance(a, dict) or a.get("type") not in ACTIONS:
             continue
         b = {"type": a["type"], "at": round(min(max(float(a.get("at", 0.5)), 0), max(dur - 0.3, 0)), 2)}
-        for f in ("dur", "x", "y", "x2", "y2", "ox", "oy", "scale", "reveal", "period", "amp"):
+        for f in ("dur", "x", "y", "x2", "y2", "ox", "oy", "scale", "reveal", "period", "amp", "radius"):
             if a.get(f) is not None:
                 b[f] = round(float(a[f]), 3)
-        for f in ("kind", "intensity", "why"):
+        for f in ("kind", "intensity", "why", "target_type"):
             if a.get(f):
                 b[f] = str(a[f])[:24]
         if a.get("text"):
