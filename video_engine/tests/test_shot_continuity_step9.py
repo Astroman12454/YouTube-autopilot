@@ -200,3 +200,30 @@ def test_locked_author_animation_keeps_shot_and_clears_uncertain_custody(monkeyp
           _planned("return", actor("alice"), "She carried the painting.")]
     out, _ = _run_direct(monkeypatch, sc)
     assert not out["scenes"][-1]["animation"]["actions"][0].get("carry")
+
+
+
+def test_high_risk_conflicts_block_publication_but_warning_level_does_not():
+    from video_engine.shot_continuity import blocking_findings
+    report = {"issues": [
+        {"scene_id": "second", "code": "set_identity_conflict",
+         "severity": "high", "detail": "Different sets"},
+        {"scene_id": "third", "code": "light_source_jump",
+         "severity": "medium", "detail": "Review lighting"},
+    ]}
+    blocks = blocking_findings(report)
+    assert len(blocks) == 1
+    assert blocks[0]["code"] == "C09"
+    assert blocks[0]["scene_id"] == "second"
+    assert blocks[0]["severity"] == "blocking"
+    assert blocking_findings({"issues": []}) == []
+    assert blocking_findings(None) == []
+
+
+def test_continuity_gate_is_integrated_into_final_publication_gate():
+    from pathlib import Path
+    src = (Path(__file__).resolve().parents[1] / "generator.py").read_text(encoding="utf-8")
+    assert 'continuity_block = blocking_findings(areport.get("continuity"))' in src
+    assert "gate_block.extend(continuity_block)" in src
+    assert '"passed": bool(fqa["passed"] and not gate_block)' in src
+    assert 'and manifest["visual_gate"]["passed"]' in src
