@@ -271,6 +271,14 @@ def compile_render_payload(sb: dict, scene: dict) -> dict:
     allowed_meta = {"order", "date_label", "publication", "channel",
                     "document_type", "attribution", "source_label",
                     "object_kind", "place_label"}
+    # Remotion modules have bounded on-phone text capacity. Refuse a
+    # too-long documented sentence instead of truncating evidence silently.
+    max_node_chars = {
+        "timeline_build":90,"map_route":90,"document_reveal":95,
+        "call_trace":90,"object_reveal":90,"layout_explain":50,
+        "real_connection_board":90,"contradiction_compare":70,
+        "media_escalation":64,"unsolved_questions":90,
+    }
     elements = []
     for n in proposed["nodes"][:5]:
         claim = claims[n["claim_id"]]
@@ -279,23 +287,23 @@ def compile_render_payload(sb: dict, scene: dict) -> dict:
         # The claim itself supplies the text shown on-screen. The node's
         # possibly unrelated display label never enters the visual payload.
         text = str(claim.get("text") or "").strip()
-        if not text:
+        if not text or len(text) > max_node_chars[plan["module"]]:
             return {"status": "needs_editorial_input", "render_ready": False,
-                    "reason": "The source-backed claim has no actual text."}
+                    "reason": "Source-backed claim text cannot fit the selected mobile visual without being cut."}
         elements.append({
-            "id": n["id"], "kind": n["kind"], "label": text[:135],
+            "id": n["id"], "kind": n["kind"], "label": text,
             "claim_id": n["claim_id"], "meta": meta,
         })
     relations = []
     for rel in proposed.get("relations") or []:
         linked = claims[rel["claim_id"]]
         factual = str(linked.get("text") or "").strip()
-        if not factual:
+        if not factual or len(factual) > 75:
             return {"status": "needs_editorial_input", "render_ready": False,
-                    "reason": "The relationship's claim has no factual text."}
+                    "reason": "The verified relationship cannot fit the screen without being cut."}
         relations.append({
             "from": rel["from"], "to": rel["to"], "type": rel["type"],
-            "claim_id": rel["claim_id"], "label": factual[:100],
+            "claim_id": rel["claim_id"], "label": factual,
             **({"topic": rel["topic"][:55]} if isinstance(rel.get("topic"), str) else {}),
         })
     # Prefer a specifically authored takeaway only when it is itself a valid
@@ -304,13 +312,13 @@ def compile_render_payload(sb: dict, scene: dict) -> dict:
     if not _claim_is_grounded(takeaway_id, claims, sources, permitted):
         takeaway_id = relations[0]["claim_id"] if relations else elements[0]["claim_id"]
     takeaway = str(claims[takeaway_id].get("text") or "").strip()
-    if not takeaway:
+    if not takeaway or len(takeaway) > 110:
         return {"status": "needs_editorial_input", "render_ready": False,
-                "reason": "The takeaway source has no verified text."}
+                "reason": "The sourced explanatory caption is too long to read on mobile."}
     return {
         "status": "render_ready", "render_ready": True,
         "version": 2, "module": plan["module"], "objective": plan["objective"],
-        "idea": takeaway[:135], "nodes": elements, "relations": relations,
+        "idea": takeaway, "nodes": elements, "relations": relations,
         "draw_route": bool(plan.get("draw_route", False)),
         "disclosure": "ILLUSTRATIVE - NOT ORIGINAL EVIDENCE",
     }
