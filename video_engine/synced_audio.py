@@ -55,6 +55,15 @@ def events_for_action(a: dict, scene_duration: float) -> list[dict]:
         run = typ == "actor_run"
         foot_sound = a.get("footstep_sound", "footstep_gravel")
         period = max(0.1, float(a.get("period", .62 if run else 1.05)))
+        if not run and a.get("scroll"):
+            # ActorActions.tsx computes scroll-walk foot phase from the
+            # real displacement, not a fixed-time cadence. Two footfalls per
+            # normalized stride, using identical 1080px and STRIDE constants.
+            distance = abs(float(a.get("x2", .5)) - float(a.get("x", .3))) * W
+            scale = max(0.1, float(a.get("scale", .95)))
+            amplitude = max(.35, float(a.get("amp", 1)))
+            if distance > .001:
+                period = max(.01, action_dur * WALK_STRIDE * scale * amplitude / distance)
         # Actor.tsx / ActorMore.tsx: dos pasos por ciclo.
         end = _movement_end(a, dur, run)
         n = 0
