@@ -1,0 +1,681 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-23-julia-wallace-telephone-01-en",
+  "language": "en-US",
+  "target_duration_s": 40,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "julia-wallace-1931",
+    "title": "The Street That Never Existed | The Julia Wallace Murder",
+    "jurisdiction": "Liverpool, England, United Kingdom",
+    "event_date": "1931-01-20",
+    "judicial_status": "unsolved",
+    "judicial_status_source_ids": [
+      "iu_press",
+      "liverpool_police_history",
+      "leicester_academic"
+    ],
+    "judicial_status_checked_at": "2026-11-23"
+  },
+  "persons": [],
+  "sources": [
+    {
+      "source_id": "liverpool_police_history",
+      "type": "local_historian",
+      "primary": false,
+      "publisher": "Liverpool City Police historical project",
+      "title": "Julia Wallace Murder",
+      "url": "https://www.liverpoolcitypolice.co.uk/murders/julia-wallace-murder/",
+      "accessed_at": "2026-11-23",
+      "independence_group": "liverpool_history"
+    },
+    {
+      "source_id": "iu_press",
+      "type": "academic_press",
+      "primary": false,
+      "publisher": "Indiana University Press",
+      "title": "Checkmate: The Wallace Murder Mystery",
+      "url": "https://iupress.org/9781914277016/checkmate/",
+      "accessed_at": "2026-11-23",
+      "independence_group": "university_press"
+    },
+    {
+      "source_id": "leicester_academic",
+      "type": "academic",
+      "primary": false,
+      "publisher": "University of Leicester",
+      "title": "A Solution to the Perfect Murder?",
+      "url": "https://staffblogs.le.ac.uk/english/2013/11/05/julia-wallace/",
+      "accessed_at": "2026-11-23",
+      "independence_group": "leicester"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "A mysterious caller sent William Wallace to a Liverpool address that did not exist.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c02",
+      "text": "On January 19, 1931, a caller left a message for William Wallace at his chess club.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c03",
+      "text": "The caller used the name R. M. Qualtrough.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c04",
+      "text": "The appointment was given as 25 Menlove Gardens East.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c05",
+      "text": "There was no Menlove Gardens East in Liverpool.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c06",
+      "text": "Wallace travelled to the Menlove Gardens area looking for that address.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c07",
+      "text": "On January 20, Wallace returned home to find Julia Wallace murdered.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c08",
+      "text": "Police traced the call to a public telephone box about 400 yards from the Wallace home.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c09",
+      "text": "William Wallace was convicted of Julia Wallace's murder in April 1931.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c10",
+      "text": "The Court of Criminal Appeal subsequently overturned Wallace's conviction.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c11",
+      "text": "Julia Wallace's murder remains unsolved; the killer was not conclusively identified.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c12",
+      "text": "The phone call was placed before Wallace arrived at the chess club.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c13",
+      "text": "Wallace searched for Menlove Gardens East, which did not exist.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    }
+  ],
+  "cast": [],
+  "style": {
+    "look": "ORYNAX cinematic 2D illustrated British 1931 investigative documentary, paper grain, deep navy, warm tungsten, period materials",
+    "render_style": "illustrated_2d",
+    "music": "dread",
+    "violence_level": "none",
+    "global_negative": "gore, blood, weapons, bodies, physical violence, identifiable killer, suspect likeness, fabricated archival photo, period anachronism, modern phone, red-string boards, irrelevant red circles, unreadable text",
+    "hook_text": "THE ADDRESS THAT DID NOT EXIST"
+  },
+  "narration": {
+    "full_text": "A murder mystery began with a phone call—and a street that did not exist. In 1931, a caller left a message at William Wallace's chess club. Using the name Qualtrough, the caller gave a strange address: Menlove Gardens East. Wallace searched for the appointment. But Menlove Gardens East did not exist. When he returned home, he discovered that his wife Julia had been murdered. Investigators traced that telephone call to a box just four hundred yards away. Wallace was convicted. But the Court of Criminal Appeal overturned his conviction. Julia's murder remains unsolved. Who made the call—and who killed her?",
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "A murder mystery began with a phone call—and a street that did not exist.",
+        "claim_ids": [
+          "c01"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "In 1931, a caller left a message at William Wallace's chess club.",
+        "claim_ids": [
+          "c02",
+          "c12"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "Using the name Qualtrough, the caller gave a strange address: Menlove Gardens East.",
+        "claim_ids": [
+          "c03",
+          "c04"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "Wallace searched for the appointment. But Menlove Gardens East did not exist.",
+        "claim_ids": [
+          "c05",
+          "c06"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "When he returned home, he discovered that his wife Julia had been murdered.",
+        "claim_ids": [
+          "c07"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "Investigators traced that telephone call to a box just four hundred yards away.",
+        "claim_ids": [
+          "c08"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "Wallace was convicted. But the Court of Criminal Appeal overturned his conviction.",
+        "claim_ids": [
+          "c09",
+          "c10"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "Julia's murder remains unsolved. Who made the call—and who killed her?",
+        "claim_ids": [
+          "c11"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Restrained source-based documentary composition only; no unverified historical actor movement",
+      "visual_prompt": "ORYNAX US-English dark illustrated 2D historical documentary, 1931 Liverpool England, clean mobile-readable composition. Close-up of a period telephone on a desk in a generic 1931 Liverpool interior, not an original exhibit. No person or perpetrator shown.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c01"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "close",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "1931 telephone desk",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "telephone_desk",
+        "camera": "dolly_in",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Restrained source-based documentary composition only; no unverified historical actor movement",
+      "visual_prompt": "ORYNAX US-English dark illustrated 2D historical documentary, 1931 Liverpool England, clean mobile-readable composition. Empty 1931 Liverpool chess club interior with a board and chairs, set as symbolic reconstruction, no identifiable historic person.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c02",
+          "c12"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "1931 chess club",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "chess_club",
+        "camera": "dolly_in",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Restrained source-based documentary composition only; no unverified historical actor movement",
+      "visual_prompt": "ORYNAX US-English dark illustrated 2D historical documentary, 1931 Liverpool England, clean mobile-readable composition. 1931 switchboard communication visually presented as an abstract phone and sourced address, not an original recording.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c03",
+          "c04"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "historical evidence insert",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "board": {
+        "title": "VERIFIED CASE FACT",
+        "items": [
+          {
+            "type": "note",
+            "text": "c03, c04"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Reveal the documented appointment address in the unidentified phone call.",
+        "preferred_module": "call_trace",
+        "nodes": [
+          {
+            "id": "n_call",
+            "kind": "communication",
+            "claim_id": "c04",
+            "label": "25 Menlove Gardens East",
+            "meta": {
+              "channel": "telephone",
+              "source_label": "Liverpool historical records"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c04"
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "document",
+      "character_action": "Restrained source-based documentary composition only; no unverified historical actor movement",
+      "visual_prompt": "ORYNAX US-English dark illustrated 2D historical documentary, 1931 Liverpool England, clean mobile-readable composition. A symbolic period paper representation explains the documented nonexistent address. No invented quotation, not an authentic original.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c05",
+          "c06"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "historical evidence insert",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "board": {
+        "title": "VERIFIED CASE FACT",
+        "items": [
+          {
+            "type": "note",
+            "text": "c05, c06"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Reveal the fact that the street named in the message did not exist.",
+        "preferred_module": "document_reveal",
+        "nodes": [
+          {
+            "id": "n_address",
+            "kind": "document",
+            "claim_id": "c05",
+            "label": "No Menlove Gardens East",
+            "meta": {
+              "document_type": "HISTORICAL CASE RECORD",
+              "source_label": "Research records"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c05"
+      }
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Restrained source-based documentary composition only; no unverified historical actor movement",
+      "visual_prompt": "ORYNAX US-English dark illustrated 2D historical documentary, 1931 Liverpool England, clean mobile-readable composition. Empty early 1930s period parlour, muted lamplight, no victims or actors, no violence, no reconstructed crime scene evidence.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c07"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "1931 parlour",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "period_parlor",
+        "camera": "dolly_in",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Restrained source-based documentary composition only; no unverified historical actor movement",
+      "visual_prompt": "ORYNAX US-English dark illustrated 2D historical documentary, 1931 Liverpool England, clean mobile-readable composition. Generic 1931 Liverpool streetscape with era-appropriate gas lamp and shopfront; symbolic context, no exact police route or callbox geometry.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c08"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "Liverpool street 1931",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "historic_street",
+        "camera": "dolly_in",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "timeline",
+      "character_action": "Restrained source-based documentary composition only; no unverified historical actor movement",
+      "visual_prompt": "ORYNAX US-English dark illustrated 2D historical documentary, 1931 Liverpool England, clean mobile-readable composition. Two distinct judicial outcomes of the same case, dated and source-backed, revealed in order; no photoreal original court documents.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c09",
+          "c10"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "historical evidence insert",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "board": {
+        "title": "VERIFIED CASE FACT",
+        "items": [
+          {
+            "type": "note",
+            "text": "c09, c10"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "sequence",
+        "idea": "Show the documented reversal between conviction and appeal.",
+        "preferred_module": "timeline_build",
+        "nodes": [
+          {
+            "id": "n_conviction",
+            "kind": "event",
+            "claim_id": "c09",
+            "label": "April 1931: conviction",
+            "meta": {
+              "order": 0,
+              "date_label": "APRIL 1931",
+              "source_label": "Historical and academic accounts"
+            }
+          },
+          {
+            "id": "n_appeal",
+            "kind": "event",
+            "claim_id": "c10",
+            "label": "Conviction overturned",
+            "meta": {
+              "order": 1,
+              "date_label": "MAY 1931",
+              "source_label": "Historical and academic accounts"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c10"
+      }
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Restrained source-based documentary composition only; no unverified historical actor movement",
+      "visual_prompt": "ORYNAX US-English dark illustrated 2D historical documentary, 1931 Liverpool England, clean mobile-readable composition. One final verifiable unresolved question; no suspects, no blame or fake clue board.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c11"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "historical evidence insert",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "board": {
+        "title": "VERIFIED CASE FACT",
+        "items": [
+          {
+            "type": "note",
+            "text": "c11"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "close",
+        "idea": "Close with the documented unanswered responsibility for Julia Wallace's murder.",
+        "preferred_module": "unsolved_questions",
+        "nodes": [
+          {
+            "id": "n_unknown",
+            "kind": "unknown",
+            "claim_id": "c11",
+            "label": "The killer was never conclusively identified."
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c11"
+      }
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0,
+    "max_attempts_per_scene": 1
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "1080p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": true,
+    "reconstruction_note": "Illustrative reconstruction, not archival footage. No original telephone recording or document is recreated."
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": true,
+    "non_graphic": true,
+    "judicial_verdict_checked": true
+  },
+  "provenance": {
+    "test_only": true,
+    "publication_allowed": false,
+    "test_scope": "ORYNAX 40s source-verified full-video quality demo. DO NOT PUBLISH"
+  },
+  "timing": "fixed"
+}
