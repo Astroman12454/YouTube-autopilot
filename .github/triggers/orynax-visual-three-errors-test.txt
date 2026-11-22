@@ -5,3 +5,5 @@ Rerun after fixing missing PyYAML test dependency. Same tests; no rendering.
 Final verification: rerun passed Python suite and TypeScript static compilation; no video render.
 
 Final rerun includes Premium2D optional modules and full-job status reporting.
+
+STEP 1: run composition director tests and original visual regression suite, no render, no paid voice/image generation.
