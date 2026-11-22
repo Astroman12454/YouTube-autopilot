@@ -352,6 +352,17 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
                                          av3_on=av3mod.enabled(cfg),
                                          evidence_history_path=Path(runs_dir) / "_evidence_layout_history.json")
             manifest["animation"] = {"engine": "v2+av3" if av3mod.enabled(cfg) else "v2", "words_synced": bool(words), **areport}
+            # Step 9: hard continuity conflicts stay in the publication gate.
+            # We do not invent the missing historical movement, outfit or
+            # architectural state; an independent reviewer must resolve it.
+            from .shot_continuity import blocking_findings
+            continuity_block = blocking_findings(areport.get("continuity"))
+            gate_block.extend(continuity_block)
+            if continuity_block:
+                manifest["warnings"].append(
+                    f"Continuidad cinematográfica: {len(continuity_block)} incidencias requieren revisión")
+                for finding in continuity_block:
+                    log.log("cinematic_continuity_blocking", **finding)
             log.log("animation_director", actions=areport["actions_total"], synced=bool(words))
         except Exception as err:  # noqa: BLE001 — vuelta segura al motor anterior
             manifest["animation"] = {"engine": "v1", "error": str(err)[:200]}
