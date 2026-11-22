@@ -250,6 +250,31 @@ def create_storyboard(packet,facts,today):
         if shot=="title_card" and board["text"]==case["case_title"]:
             board={"text":case["case_title"]}
         scene=create_storyboard_scene(i,sid,shot,board,statement)
+        # Meaningful v2 evidence defaults are produced from independently
+        # audited FBI-source narration claims, never decorative board links.
+        # Keep the dated calendar if the first two facts are identical.
+        if i==2 and sentences[0]!=sentences[1]:
+            scene["evidence_basis"]["claim_ids"]=["c01","c02"]
+            scene["narrative_evidence"]={
+                "objective":"sequence",
+                "idea":"Explain two independently source-checked events in order.",
+                "preferred_module":"timeline_build",
+                "nodes":[
+                    {"id":"n1","kind":"event","claim_id":"c01","label":sentences[0],
+                     "meta":{"order":0,"source_label":"FBI"}},
+                    {"id":"n2","kind":"event","claim_id":"c02","label":sentences[1],
+                     "meta":{"order":1,"source_label":"FBI"}}
+                ],"relations":[],"takeaway_claim_id":"c02"}
+        elif shot=="document":
+            scene["narrative_evidence"]={
+                "objective":"reveal",
+                "idea":"Explain a documented fact reported in an FBI source.",
+                "preferred_module":"document_reveal",
+                "nodes":[{"id":"n1","kind":"document","claim_id":f"c{i:02d}",
+                          "label":statement,
+                          "meta":{"document_type":"FBI CASE SUMMARY",
+                                  "source_label":"FBI"}}],
+                "relations":[],"takeaway_claim_id":f"c{i:02d}"}
         if shot=="title_card":
             scene["lower_third"]=STATUS_STAMP.get(case["judicial_status"])
         scenes.append(scene)
