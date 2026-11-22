@@ -13,13 +13,14 @@ LAYER_SCALE = {"back": 1.0, "mid": 1.25, "front": 1.6}
 SURFACES = {
     "table": (150, 170), "desk": (160, 200),
     "counter": (224, 300), "cabinet": (420, 110),
-    "dummy_bed": (110, 200),
+    "dummy_bed": (110, 200), "chess_table": (156, 220), "garage_workbench": (210, 300),
 }
 FLOOR_OK = {"briefcase", "papers", "cash", "bottle", "ransom_note"}
 TABLETOP = {
     "phone", "typewriter", "desk_lamp", "computer_crt", "cash_register",
     "radio", "ashtray", "spoon_tools", "dummy_head", "ledger",
-    "headphones", "magnifier",
+    "headphones", "magnifier", "sealed_envelope", "cipher_sheet",
+    "ticket_stub", "fingerprint_kit", "evidence_bag", "police_notebook",
 }
 INSET_PX = 12
 MAX_NUDGE = .15
