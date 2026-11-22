@@ -119,21 +119,26 @@ function actorDoor(a: AX, t: number) {
   // tamaño de la puerta del decorado cuando existe (anclaje medido): la animación la cubre exactamente
   const dx = (a.ox ?? 0.62) * W, dw = a.dw ? a.dw * W : 230 * s, dh = a.dh ? a.dh * H : 500 * s;
   const left = dx - dw / 2, top = y - dh;
-  const face = 1 as const;
+  // Honor director positioning and keep the performer in the shot.
+  const face = (a.face === -1 ? -1 : 1) as 1 | -1;
+  const safeX = (x: number) => Math.max(115 * s, Math.min(W - 115 * s, x));
+  const suggested = face === 1 ? left - 120 * s : left + dw + 120 * s;
+  const startX = safeX(a.x == null ? suggested : a.x * W);
+  const endX = safeX(face === 1 ? left - 35 * s : left + dw + 35 * s);
   const reach = io(seg(t, a.at, a.at + 0.55));
   const open = io(seg(t, a.at + 0.55, a.at + 1.55));
   const step = io(seg(t, a.at + 1.55, a.at + 2.65));
-  const ax = lerp(left - 120 * s, dx - 20 * s, step);
+  const ax = lerp(startX, endX, step);
   const panelW = dw * Math.cos((open * 78 * Math.PI) / 180);
   // The handle is painted ON the door leaf, not floating at the closed-door
   // coordinate. The gripping hand follows its movement until the actor releases.
-  const handle: [number, number] = [left + dw - panelW + 30 * s, y - 250 * s];
-  const L = (p: [number, number]): [number, number] => [(p[0] - ax) / s, (p[1] - y) / s];
+  const handle: [number, number] = [left + dw - panelW + 30 * s, y - Math.min(dh * .48, 250 * s)];
+  const L = (p: [number, number]): [number, number] => [face * (p[0] - ax) / s, (p[1] - y) / s];
   // Hold the moving handle until the leaf is nearly fully open. Previously
   // the hand released around 1/3 of the opening, visibly opening it by magic.
   const release = io(seg(t, a.at + 1.43, a.at + 1.76));
   const gripWeight = reach * (1 - release);
-  const resting: [number, number] = [ax + 30 * s, y - 290 * s];
+  const resting: [number, number] = [ax + face * 30 * s, y - 290 * s];
   const touching: [number, number] = [
     lerp(resting[0], handle[0], gripWeight),
     lerp(resting[1], handle[1], gripWeight),
