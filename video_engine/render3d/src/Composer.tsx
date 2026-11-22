@@ -397,6 +397,22 @@ const WallSurface: React.FC<{ style: string; color: string }> = ({ style, color 
       return <rect key={i} x={(i % 8) * w + (r % 2 ? w / 2 : 0) - w / 2} y={r * (h + 8)} width={w - 8} height={h} rx={style === "stone" ? 12 : 2}
         fill={shade(color, 0.9 + rnd(i) * 0.18)} stroke={shade(color, 0.6)} strokeWidth={3} />;
     })}</g>;
+  if (style === "wood")
+    return <g>{base}
+      {Array.from({length:14}).map((_,i)=>
+        <line key={i} x1={i*86} y1={0} x2={i*86} y2={GEN_GROUND}
+              stroke={shade(color,.72)} strokeWidth={7}/>)}
+      {Array.from({length:20}).map((_,i)=>
+        <path key={i} d={"M "+((i*127)%W)+" "+((i*191)%GEN_GROUND)+" q 35 -8 74 1"}
+              fill="none" stroke={shade(color,1.11)} strokeWidth={3} opacity={.38}/>)}
+    </g>;
+  if (style === "plaster")
+    return <g>{base}
+      {Array.from({length:55}).map((_,i)=>
+        <path key={i} d={"M "+((i*227)%W)+" "+((i*197)%GEN_GROUND)+" q 28 -5 52 4"}
+              fill="none" stroke={shade(color,.86)} strokeWidth={3} opacity={.18}/>)}
+      <rect y={GEN_GROUND-125} width={W} height={17} fill={shade(color,.78)} />
+    </g>;
   if (style === "paneled")
     return <g>{base}{Array.from({ length: 8 }).map((_, i) => <rect key={i} x={i * 140 + 10} y={GEN_GROUND - 560} width={120} height={500} fill="none" stroke={shade(color, 0.7)} strokeWidth={6} />)}
       <rect y={GEN_GROUND - 600} width={W} height={24} fill={shade(color, 0.75)} /></g>;
