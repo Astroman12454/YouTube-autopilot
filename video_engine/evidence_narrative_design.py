@@ -1,9 +1,10 @@
-"""Design-only prototype for the ORYNAX Narrative Evidence Engine v2.
+"""Source-aware selection and production compilation for ORYNAX evidence v2.
 
-This file is NOT wired into evidence_scenes.py or the Remotion renderers.
-It validates proposed narrative evidence modules against source-backed
-storyboard data. It does not generate videos, call APIs, write files or
-alter authored board geometry. The new visual modules remain to be built.
+The pure semantic director is now wired to evidence_scenes.py, Board2D and
+the ten animated Remotion components in NarrativeEvidence.tsx.
+It validates sourced scene objectives and separately claimed relationships,
+but never fetches media, invents facts or performs paid video rendering.
+Publication still requires real-video review.
 
 Unlike the current `evidence_duo`, a relation here MUST have a readable
 semantic label and a separate cited relationship claim; [0, 1] is NOT
@@ -177,9 +178,9 @@ def _eligible(module_id: str, nodes: list[dict], valid_relations: list[dict],
 def design_plan(sb: dict, scene: dict) -> dict[str, Any]:
     """Pure, deterministic, non-rendering preview of an evidence-module choice.
 
-    The existing production planner remains unchanged. This prototype requires
-    explicit v2 inputs; legacy boards without them receive an upgrade-needed
-    response, not an invented semantic relationship.
+    The production director calls compile_render_payload only after this
+    validation succeeds. Explicit v2 data is required. Legacy boards without
+    it never gain inferred links or fabricated relationships.
     """
     if scene.get("shot_type") not in VISUAL_SHOTS:
         return {"status": "out_of_scope", "module": None,
