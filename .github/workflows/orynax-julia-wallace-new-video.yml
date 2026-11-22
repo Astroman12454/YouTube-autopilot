@@ -1,0 +1,121 @@
+name: ORYNAX — Julia Wallace New Crime Short (private preview)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/orynax-julia-wallace-new-video.yml'
+      - '.github/triggers/orynax-julia-wallace-new-video.txt'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: orynax-julia-wallace-private-video
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ORYNAX_EXPERIMENTAL: '1'
+      ORYNAX_PUBLISH_ENABLED: 'NO'
+      ORYNAX_MANUAL_RELEASE_AUTHORIZED: 'NO'
+      ORYNAX_AV3: 'off'
+      ORYNAX_ANIMATION: 'on'
+      IMAGE_BUDGET_USD: '0'
+      GEMINI_API_KEY: ''
+      BUFFER_API_KEY: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: video_engine/render3d/package-lock.json
+      - name: Install multimedia, video engine and Remotion
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg espeak-ng fonts-dejavu-core
+          python -m pip install -q -r video_engine/requirements.txt
+          cd video_engine/render3d
+          npm ci --no-audit --no-fund
+          npm run setup:premium2d
+          npx tsc --noEmit
+          npx remotion browser ensure
+      - name: Confirm historical verification, 40s pacing and visual composition
+        run: |
+          python -m pytest -q \
+            video_engine/tests/test_julia_wallace_preview.py \
+            video_engine/tests/test_narrative_evidence_production.py \
+            video_engine/tests/test_orynax_three_visual_failures.py
+      - name: Generate full 40-second Short, offline voice, no release
+        timeout-minutes: 40
+        run: |
+          set -eu
+          mkdir -p /tmp/orynax-julia
+          python -m video_engine.generator \
+            storyboards/2026-11-23-julia-wallace-telephone-01-en.json \
+            --provider render3d \
+            --runs-dir /tmp/orynax-julia \
+            --no-whisper \
+            --allow-voice-fallback > /tmp/orynax-julia/render-log.txt 2>&1 || {
+              tail -n 100 /tmp/orynax-julia/render-log.txt
+              exit 1
+            }
+          tail -n 40 /tmp/orynax-julia/render-log.txt
+      - name: Prove video, audio, evidence and no-publication status
+        run: |
+          python - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          root=Path("/tmp/orynax-julia/2026-11-23-julia-wallace-telephone-01-en/output")
+          m=json.loads((root/"manifest.json").read_text(encoding="utf-8"))
+          assert m["status"]=="succeeded",m.get("errors")
+          assert m["ready_for_publish"] is False and m["experimental"] is True
+          assert m.get("visual_gate",{}).get("passed") is True,m.get("visual_gate")
+          assert m.get("voice",{}).get("overflow") is False,m.get("voice")
+          expected={"call_trace","document_reveal","timeline_build","unsolved_questions"}
+          observed={x["module"] for x in m["engine"]["narrative_modules"]}
+          assert expected<=observed,(expected,observed)
+          assert not m.get("narrative_qa",{}).get("blocking")
+          film=root/"final.mp4"
+          assert film.is_file() and film.stat().st_size>350000,film
+          info=json.loads(subprocess.check_output([
+            "ffprobe","-v","error","-show_streams","-show_format","-of","json",str(film)
+          ],text=True))
+          assert {"audio","video"}<={st["codec_type"] for st in info["streams"]}
+          v=next(st for st in info["streams"] if st["codec_type"]=="video")
+          assert (v["width"],v["height"])==(1080,1920),(v["width"],v["height"])
+          duration=float(info["format"]["duration"])
+          assert 38<=duration<=42,duration
+          assert (root/"contact_sheet.jpg").is_file()
+          print("ORYNAX Julia Wallace private Short",round(duration,2),
+                "sec, verified modules",sorted(observed),"no publication, zero paid credits")
+          (root/"video-probe.json").write_text(json.dumps(info,indent=2))
+          PY
+      - name: Capture real first, communication, document, court and ending frames
+        if: success()
+        run: |
+          set -eu
+          VIDEO="/tmp/orynax-julia/2026-11-23-julia-wallace-telephone-01-en/output/final.mp4"
+          for SEC in 2 12 17 32 37; do
+            ffmpeg -y -loglevel error -ss "$SEC" -i "$VIDEO" -frames:v 1 "/tmp/orynax-julia/frame_$SEC.png"
+          done
+      - name: Keep private MP4 and storyboard QA (never publish)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orynax-julia-wallace-40s-PRIVATE-PREVIEW
+          path: |
+            /tmp/orynax-julia/render-log.txt
+            /tmp/orynax-julia/*/output/manifest.json
+            /tmp/orynax-julia/*/output/final.mp4
+            /tmp/orynax-julia/*/output/contact_sheet.jpg
+            /tmp/orynax-julia/*/output/subs.srt
+            /tmp/orynax-julia/*/output/video-probe.json
+            /tmp/orynax-julia/frame_*.png
+          if-no-files-found: warn
+          retention-days: 14
