@@ -27,11 +27,17 @@ def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
     if family == "case_file":
         add(0, "paper", .12)  # folder slide begins at frame 0
         # EvidenceCaseFile.tsx filters empty rows and renders at most seven.
-        # Silence on type-reveal: the visible character planner owns the clicks.
-        if not board.get("type_reveal"):
-            lines = board.get("lines") if scene.get("shot_type") == "document" else [
-                it.get("text") for it in (board.get("items") or []) if isinstance(it, dict)]
-            for i, _ in enumerate([line for line in (lines or []) if line][:7]):
+        # Only suppress line-arrival sounds when text REALLY animates: long
+        # documents fail the typing fit condition and reveal rows instead.
+        lines = board.get("lines") if scene.get("shot_type") == "document" else [
+            it.get("text") for it in (board.get("items") or []) if isinstance(it, dict)]
+        shown = [line for line in (lines or []) if line][:7]
+        characters = len("\n".join(shown))
+        window = math.floor(count_frames * .72) - round(fps * .2)
+        can_type = (scene.get("shot_type") == "document" and bool(board.get("type_reveal"))
+                    and 0 < characters <= window)
+        if not can_type:
+            for i, _ in enumerate(shown):
                 add(10 + i * 8, "pin", .09)
         if board.get("stamp"):
             add(math.floor(min(count_frames * .45, 48)), "stamp", .24)
