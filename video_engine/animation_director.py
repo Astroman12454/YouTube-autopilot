@@ -274,7 +274,7 @@ def _highlight_target(scene: dict, keyword: str) -> dict | None:
     if not (0 <= cx <= 1080 and 0 <= cy <= 1920):
         return None
     return {"x": round(cx / 1080, 4), "y": round(cy / 1920, 4),
-            "radius": round(radius), "target_type": typ}
+            "radius": round(radius), "target_type": typ, "target_layer": layer}
 
 def _camera(pattern: str, dur: float, focus: tuple[float, float] | None, cue: float | None, hook: bool) -> list[dict]:
     W, H = 1080, 1920
@@ -454,6 +454,7 @@ def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx
         if highlight:
             a["radius"] = highlight["radius"]
             a["target_type"] = highlight["target_type"]
+            a["target_layer"] = highlight["target_layer"]
         if action == "object_drop":
             a["kind"] = "cash" if kw in ("cash", "money", "loot") else "bag" if kw in ("bag", "sack") else "keys" if kw == "keys" else "tools"
         if action == "vehicle_pass":
@@ -524,6 +525,8 @@ def sanitize(anim: dict, dur: float) -> dict | None:
         for f in ("kind", "intensity", "why", "target_type"):
             if a.get(f):
                 b[f] = str(a[f])[:24]
+        if a["type"] == "evidence_highlight" and a.get("target_layer") in ("wall", "back", "mid", "front"):
+            b["target_layer"] = a["target_layer"]
         if a.get("text"):
             b["text"] = str(a["text"])[:16]
         if a.get("mark"):                       # dato real del caso que el documento muestra legible (p. ej. «6EQUJ5»)
