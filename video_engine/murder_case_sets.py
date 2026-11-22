@@ -231,7 +231,10 @@ def report_readiness() -> dict:
                 continue
             old_types = [p["type"] for p in raw["items"]]
             new_types = [p["type"] for p in cleaned["items"]]
-            if old_types != new_types:
+            # sanitize_spec may add unrelated generic filler; set recipes are
+            # locked when used in story_builder, so only *lost* pieces matter.
+            from collections import Counter
+            if Counter(old_types) - Counter(new_types):
                 problems.append({"case": case["id"], "recipe": name, "code": "DROPPED_SCENERY",
                                  "old": old_types, "new": new_types})
             fixed, corrections = support_plan(cleaned)
