@@ -14,7 +14,7 @@ from pathlib import Path
 from contextlib import contextmanager
 import fcntl
 
-FAMILIES = ("case_file", "evidence_board", "evidence_duo", "timeline", "map_pins", "archive_newspaper", "person_sheet")
+FAMILIES = ("case_file", "evidence_board", "evidence_duo", "evidence_triptych", "timeline", "map_pins", "archive_newspaper", "person_sheet")
 MAX_ITEMS = 7
 
 
@@ -73,16 +73,18 @@ def _family(scene: dict) -> str:
         return "case_file"
     if shot == "evidence_board":
         count = len(_facts(scene))
-        # A link is meaningful only when it explicitly connects both real
-        # supplied clues. Invalid legacy indices must not choose this layout.
+        # A link is an editorial claim, not an ornamental red string.
+        # Only explicit links between distinct, real sourced clues qualify.
         linked = any(
             len(link) == 2 and all(type(n) is int for n in link)
-            and set(link) == {0, 1}
+            and link[0] != link[1] and all(0 <= n < count for n in link)
             for link in (board.get("links") or [])
             if isinstance(link, (list, tuple))
         )
         if count == 2 and linked:
             return "evidence_duo"
+        if count == 3 and not linked:
+            return "evidence_triptych"
         return "evidence_board" if count >= 3 else "case_file"
     raise ValueError(f"Unsupported evidence shot: {shot}")
 
