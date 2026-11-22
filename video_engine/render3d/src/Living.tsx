@@ -26,7 +26,8 @@ export type Action = {
   dur?: number;
   x?: number; y?: number;  // posición normalizada
   x2?: number; y2?: number;
-  radius?: number; target_type?: string; target_layer?: "wall" | "back" | "mid" | "front"; // composer highlight
+  radius?: number; target_type?: string; target_part?: string;
+  target_layer?: "wall" | "back" | "mid" | "front"; // composer highlight
   follow_action?: number; // explicit zero-based action index to track (no guessed target)
   text?: string | null;    // solo textos ya respaldados por el guion (rótulo inferior)
   kind?: string;
@@ -424,7 +425,7 @@ export const EvidenceHighlights: React.FC<{
       : resolved.target_layer === "mid" ? "mid" : "front";
     const [cx, cy, zoom] = project(resolved.x * W, resolved.y * H, layer);
     const progress = Easing.out(Easing.cubic)(clamp01((t - a.at) / .8));
-    const radius = Math.max(60, Math.min(450, resolved.radius ?? 200)) * zoom
+    const radius = Math.max(resolved.target_part ? 24 : 60, Math.min(450, resolved.radius ?? 200)) * zoom
       * (1.16 - .16 * progress);
     if (!Number.isFinite(cx) || !Number.isFinite(cy) || !Number.isFinite(radius)) return [];
     return [{i, cx, cy, radius, progress}];
