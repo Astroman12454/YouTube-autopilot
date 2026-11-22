@@ -58,7 +58,7 @@ RULES = [
     ("map_pin", ["map", "miles", "border", "traveled", "crossed", "flew", "landed"], 5),
     ("connect_line", ["linked", "connected", "traced", "tied", "matched", "clues", "evidence", "pattern", "lead"], 7),
     ("ink_morph", ["revealed", "discovered", "uncovered", "exposed"], 5),
-    ("evidence_highlight", ["computer", "monitor", "screen", "clock", "door", "keys", "fingerprint", "footprints", "mattock", "tool", "dummy", "head", "pillow", "found", "discovered", "clue", "detail", "proof"], 8),
+    ("evidence_highlight", ["computer", "monitor", "screen", "display", "clock", "door", "handle", "doorknob", "knob", "latch", "lock", "dial", "keys", "fingerprint", "footprints", "mattock", "tool", "dummy", "head", "pillow", "found", "discovered", "clue", "detail", "proof"], 8),
     ("door_open", ["door", "entered", "broke in", "walked in", "opened", "vault", "inside"], 7),
     ("vehicle_pass", ["car", "truck", "van", "drove", "getaway", "vehicle", "highway", "taxi"], 7),
     ("flashlight_sweep", ["guard", "guards", "flashlight", "count", "checked", "patrol", "searched", "cell", "lantern", "inspected"], 6),
@@ -170,9 +170,10 @@ def _target(action: str, scene: dict) -> tuple[float, float]:
 # Never circle a fixed fallback coordinate: that is how unrelated objects got
 # highlighted several centimetres away from the intended evidence.
 _HIGHLIGHT_TERMS = {
-    "computer": ("monitor", "computer", "tv_crt", "laptop"),
-    "monitor": ("monitor", "computer", "tv_crt", "laptop"),
-    "screen": ("monitor", "computer", "tv_crt", "laptop"),
+    "computer": ("computer_crt", "tv_crt"),
+    "monitor": ("computer_crt", "tv_crt"),
+    "screen": ("computer_crt", "tv_crt"),
+    "display": ("computer_crt", "tv_crt"),
     "fingerprint": ("fingerprint", "fingerprint_card"),
     "footprints": ("mud_tracks", "footprints"),
     "tool": ("farm_mattock", "toolbox", "tools"),
@@ -184,6 +185,9 @@ _HIGHLIGHT_TERMS = {
     "door": ("door", "vault_door"),
     "clock": ("clock",),
     "keys": ("keys",),
+    "handle": ("door", "safe"), "doorknob": ("door",),
+    "knob": ("door",), "latch": ("old_latch",),
+    "lock": ("old_latch",), "dial": ("safe", "vault_door"),
 }
 # Actual silhouette heights (local drawing units), not the furniture floor.
 # These are intentionally conservative: a big object can have a larger ring,
@@ -191,7 +195,7 @@ _HIGHLIGHT_TERMS = {
 _HIGHLIGHT_HEIGHT = {
     "table": 150, "desk": 160, "counter": 225, "safe": 260,
     "bed": 210, "dummy_bed": 240, "sofa": 220, "chair": 200,
-    "computer": 220, "monitor": 220, "tv_crt": 230,
+    "computer_crt": 180, "computer": 220, "monitor": 220, "tv_crt": 360,
     "farm_mattock": 125, "mud_tracks": 35, "old_latch": 130,
     "door": 520, "vault_door": 560, "clock": 140,
     "fingerprint": 130, "fingerprint_card": 130, "dummy_head": 150,
@@ -199,7 +203,7 @@ _HIGHLIGHT_HEIGHT = {
 _HIGHLIGHT_WIDTH = {
     "table": 340, "desk": 400, "counter": 600, "safe": 240,
     "bed": 600, "dummy_bed": 400, "sofa": 520,
-    "computer": 220, "monitor": 220, "tv_crt": 240,
+    "computer_crt": 220, "computer": 220, "monitor": 220, "tv_crt": 260,
     "farm_mattock": 160, "mud_tracks": 180, "old_latch": 220,
     "door": 220, "vault_door": 520, "clock": 140,
     "fingerprint": 130, "fingerprint_card": 130, "dummy_head": 150,
@@ -243,6 +247,8 @@ def _highlight_target(scene: dict, keyword: str) -> dict | None:
         return None
     preferred = staging.get("highlight_target")
     part_name = staging.get("highlight_part")
+    if part_name is None:
+        part_name = _HIGHLIGHT_PART_WORDS.get(str(keyword).strip().lower())
     if part_name is not None and not isinstance(part_name, str):
         return None
     part_name = part_name.strip().lower() if isinstance(part_name, str) else ""
@@ -282,7 +288,7 @@ def _highlight_target(scene: dict, keyword: str) -> dict | None:
         floor, layer_scale = _HIGHLIGHT_LAYER[layer]
         size = layer_scale * scale
         lift = 0
-        if typ in ("monitor", "computer", "tv_crt", "laptop", "clock", "fingerprint_card"):
+        if typ in ("computer_crt", "monitor", "computer", "laptop", "clock", "fingerprint_card"):
             hosts = [i for i in items if isinstance(i, dict)
                      and i is not selected and i.get("layer") == layer
                      and i.get("type") in _HIGHLIGHT_SUPPORTS
