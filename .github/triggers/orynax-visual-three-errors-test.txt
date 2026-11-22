@@ -23,3 +23,5 @@ STEP 3 rerun after repairing evidence duo routing Python syntax, with TS compila
 STEP 3 final validation: staged multi-clue reveals, duo layout, type-check, all Python regression cases.
 
 STEP 3: new three-clue evidence composition, genuine-only links and routes, Python and TypeScript checks; no render.
+
+STEP 3 final: evidence triptych TS family registration + map route semantic labels; rerun Python+TypeScript.
