@@ -25,6 +25,7 @@ jobs:
           python -m pytest -q \
             video_engine/tests/test_orynax_three_visual_failures.py \
             video_engine/tests/test_composition_director.py \
+            video_engine/tests/test_prop_support.py \
             video_engine/tests/test_physical_layout.py \
             video_engine/tests/test_evidence_scenes.py \
             video_engine/tests/test_no_unmotivated_humanoid_shadows.py \
