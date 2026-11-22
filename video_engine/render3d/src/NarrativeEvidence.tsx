@@ -339,7 +339,7 @@ export const ObjectReveal:React.FC<Props>=({data})=>{
         <circle cx={540} cy={455} r={90*focus} fill="none" stroke={copper} strokeWidth={9}/>
         <path d={"M "+(540-112*focus)+" 455 H "+(540+112*focus)} stroke={copper} strokeWidth={5}/>
       </svg>
-      <div style={{padding:"0 46px",marginTop:-30,fontSize:51,fontWeight:800,color:paper,
+      <div style={{padding:"0 46px",marginTop:-30,fontFamily:sans,fontSize:51,fontWeight:800,color:paper,
         lineHeight:1.15,overflowWrap:"anywhere"}}>{itemLabel(n)}</div>
       <div style={{fontFamily:mono,fontSize:19,color:muted,padding:"24px 46px"}}>
         SYMBOLIC OBJECT · NOT A REPLICA
