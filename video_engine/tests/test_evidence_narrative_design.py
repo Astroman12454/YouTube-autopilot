@@ -103,7 +103,7 @@ def test_all_ten_modules_have_named_requirements_and_no_fake_screen_capture():
         assert m["animation_beats"] and m["sfx"] and m["guards"] and m["fallback"]
         assert m["target_s"][0] < m["target_s"][1]
     assert cfg["pacing"]["max_core_ideas_per_scene"] == 1
-    assert cfg["selection"]["on_no_eligible_module"].startswith("no evidence module")
+    assert cfg["selection"]["on_no_eligible_module"].startswith("Reject the requested v2 module")
 
 
 def test_two_unrelated_notes_and_numeric_string_are_not_a_relationship():
