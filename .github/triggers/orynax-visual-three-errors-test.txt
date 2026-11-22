@@ -45,3 +45,5 @@ Step 7 historical sets QA: test_historical_sets.py included in no-video regressi
 Step 8: audiovisual evidence timing and cut-boundary QA, no video credits, no main.
 
 Step 8 retry: install numpy in regression runner for waveform tests.
+
+Step 8 final: validate duo/triptych onset and complete AV sync regressions.
