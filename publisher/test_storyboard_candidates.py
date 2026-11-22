@@ -37,6 +37,35 @@ class AutoStoryboardTests(unittest.TestCase):
   for s in sb["scenes"]:
    for ln in (s.get("board") or {}).get("lines",[]):
     self.assertTrue(all(w in " ".join(st) for w in ln.split()))
+ def test_fbi_autodirector_selects_semantic_animated_evidence(self):
+  from video_engine.evidence_scenes import direct_evidence
+  packet={"case_id":"gardner-museum-1990","title":"Gardner Museum",
+          "url":"https://www.fbi.gov/history/cases-and-criminals/isabella-stewart-gardner-museum-heist"}
+  steps=[
+   "In 1990 the museum opened its doors to Boston visitors.",
+   "Later that year the museum reported multiple works of art stolen.",
+   "Investigators documented a subsequent inquiry into the property.",
+   "The federal agency released a series of public appeals.",
+   "A record mentioned more than five hundred inquiries about the loss.",
+   "The investigators continued the investigation for decades.",
+   "An archival statement described the empty display frames.",
+   "The archive listed more than thirteen missing works in its records.",
+   "Officers continued reviewing information received from the public.",
+   "The museum later reminded readers of the unresolved mystery."
+  ]
+  sb=create_storyboard(packet,[{"statement":x,"quote":x} for x in steps],"2026-11-22")
+  timeline=sb["scenes"][1]
+  self.assertEqual(timeline["shot_type"],"calendar")
+  self.assertEqual(timeline["narrative_evidence"]["preferred_module"],"timeline_build")
+  self.assertEqual(timeline["evidence_basis"]["claim_ids"],["c01","c02"])
+  doc=sb["scenes"][4]
+  self.assertEqual(doc["shot_type"],"document")
+  self.assertEqual(doc["narrative_evidence"]["preferred_module"],"document_reveal")
+  direct_evidence(sb)
+  self.assertEqual(timeline["board"]["narrative_v2"]["module"],"timeline_build")
+  self.assertEqual(doc["board"]["narrative_v2"]["module"],"document_reveal")
+  self.assertNotIn("RELATED",str(timeline["board"]["narrative_v2"]))
+
  def test_unvetted_case_blocked(self):
   with self.assertRaises(ValueError):create_storyboard({"case_id":"unknown"},[],"2026-11-18")
 if __name__=="__main__":unittest.main()
