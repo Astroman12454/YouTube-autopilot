@@ -26,6 +26,7 @@ export type Action = {
   dur?: number;
   x?: number; y?: number;  // posición normalizada
   x2?: number; y2?: number;
+  radius?: number; target_type?: string; // exact composer-geometry highlight
   text?: string | null;    // solo textos ya respaldados por el guion (rótulo inferior)
   kind?: string;
   intensity?: "low" | "medium" | "high";
@@ -195,7 +196,11 @@ const WORLD: Record<string, (a: Action, t: number) => React.ReactNode> = {
   // pista iluminada: círculo de luz que aísla el objeto clave
   evidence_highlight: (a, t) => {
     const p = Easing.out(Easing.cubic)(prog(t, a, 0.8));
-    const cx = (a.x ?? 0.5) * W, cy = (a.y ?? 0.62) * H, r = 260 - 60 * p;
+    // Ring and camera share world-space coordinates with Composer furniture.
+    // Radius is sized by the object's actual composed silhouette in Python.
+    const cx = (a.x ?? 0.5) * W, cy = (a.y ?? 0.62) * H;
+    const baseRadius = Number.isFinite(a.radius) ? Math.max(60, Math.min(450, a.radius!)) : 200;
+    const r = baseRadius * (1.16 - 0.16 * p);
     return (
       <g opacity={p}>
         <defs><mask id="evm"><rect width={W} height={H} fill="#fff" /><circle cx={cx} cy={cy} r={r} fill="#000" /></mask></defs>
