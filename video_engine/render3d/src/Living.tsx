@@ -10,7 +10,7 @@
 import React from "react";
 import { Easing, interpolate } from "remotion";
 import { RIG_WORLD } from "./Rig";
-import { ACTOR_WORLD } from "./ActorActions";
+import { ACTOR_WORLD, actorWalkX } from "./ActorActions";
 import { ACTOR_MORE } from "./ActorMore";
 import { MorphInk2D } from "./MorphInk2D";
 import type { AtmosEntry } from "./Atmos";
@@ -27,6 +27,7 @@ export type Action = {
   x?: number; y?: number;  // posición normalizada
   x2?: number; y2?: number;
   radius?: number; target_type?: string; // exact composer-geometry highlight
+  follow_action?: number; // explicit zero-based action index to track (no guessed target)
   text?: string | null;    // solo textos ya respaldados por el guion (rótulo inferior)
   kind?: string;
   intensity?: "low" | "medium" | "high";
@@ -373,9 +374,34 @@ const AMBIENT: Record<string, (t: number) => React.ReactNode> = {
   })}</g>,
 };
 
-export const WorldActions: React.FC<{ anim?: Animation | null; t: number; layer?: "bg" | "fg" | "front" }> = ({ anim, t, layer }) => (
-  <g>{(anim?.actions ?? []).filter((a) => WORLD[a.type] && (layer ? (a.layer ?? "fg") === layer : a.layer !== "front")).map((a, i) => <g key={i}>{WORLD[a.type](a, t)}</g>)}</g>
-);
+/** Resolve explicitly linked moving actors using the SAME position function as
+ * their drawing. Unresolved or unsupported links do not produce a ring. */
+const trackedHighlight = (a: Action, actions: Action[], t: number): Action | null => {
+  if (a.type !== "evidence_highlight" || a.follow_action == null) return a;
+  if (!Number.isInteger(a.follow_action) || a.follow_action < 0 || a.follow_action >= actions.length) return null;
+  const followed = actions[a.follow_action];
+  if (!followed || followed === a) return null;
+  if (followed.type === "actor_walk") {
+    return {...a, x: actorWalkX(followed, t) / W,
+      y: Math.max(0, Math.min(1, (followed.y ?? .8) - .19 * (followed.scale ?? .95))),
+      radius: a.radius ?? 170 * (followed.scale ?? .95)};
+  }
+  if (followed.type.startsWith("actor_") && followed.x != null && followed.y != null) {
+    return {...a, x: followed.x,
+      y: Math.max(0, Math.min(1, followed.y - .19 * (followed.scale ?? 1))),
+      radius: a.radius ?? 170 * (followed.scale ?? 1)};
+  }
+  return null;
+};
+
+export const WorldActions: React.FC<{ anim?: Animation | null; t: number; layer?: "bg" | "fg" | "front" }> = ({ anim, t, layer }) => {
+  const actions = anim?.actions ?? [];
+  return <g>{actions.filter((a) => WORLD[a.type] && (layer ? (a.layer ?? "fg") === layer : a.layer !== "front"))
+    .map((a, i) => {
+      const linked = trackedHighlight(a, actions, t);
+      return linked ? <g key={i}>{WORLD[a.type](linked, t)}</g> : null;
+    })}</g>;
+};
 
 export const ScreenActions: React.FC<{ anim?: Animation | null; t: number }> = ({ anim, t }) => {
   const acts = (anim?.actions ?? []).filter((a) => SCREEN[a.type]);
