@@ -684,6 +684,36 @@ _COSTUME_CHANGE = re.compile(
 _MAX_CUTAWAYS = 2
 
 
+def _age_possessions(possessions: dict[str, dict], visible_cast: set[str]) -> list[str]:
+    """Expire custody per *owner*, not per global count of empty frames.
+
+    Someone else appearing in an unrelated shot does not refresh this actor's
+    custody. A physically present original actor resets only their own gap.
+    Objects are never created from an unseen transfer.
+    """
+    expired = []
+    for cid, item in list(possessions.items()):
+        if cid in visible_cast:
+            item["unseen"] = 0
+        else:
+            item["unseen"] = int(item.get("unseen", 0)) + 1
+            if item["unseen"] > _MAX_CUTAWAYS:
+                expired.append(cid)
+                del possessions[cid]
+    return expired
+
+
+def _visible_cast_ids(scene: dict, anim: dict | None) -> set[str]:
+    """Only actual identified bodies count, never a narrator's mention."""
+    figures = ((scene.get("staging") or {}).get("figures") or [])
+    actions = (anim or {}).get("actions") or []
+    return {
+        a["cast_id"] for a in [*figures, *actions]
+        if isinstance(a, dict) and isinstance(a.get("cast_id"), str)
+        and a["cast_id"]
+    }
+
+
 def _continue_actor_prop(scene: dict, anim: dict, previous: dict | None, narration: str) -> bool:
     """Render confirmed carryover after a brief cutaway, for the exact cast."""
     if not previous or scene.get("shot_type", "reconstruction_3d") != "reconstruction_3d":
@@ -754,7 +784,11 @@ def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list
     prev: list[str] = []
     prev_cam = None
     possessions: dict[str, dict] = {}
-    cutaways = 0
+    expired_owners: list[dict] = []
+    authored_animation_ids = {
+        sc.get("scene_id") for sc in sb.get("scenes", [])
+        if isinstance(sc.get("animation"), dict) and sc["animation"].get("version")
+    }
     report = {"scenes": {}, "actions_total": 0, "repeated": {}}
     for idx, sc in enumerate(sb.get("scenes", [])):
         sid = sc["scene_id"]
@@ -771,11 +805,9 @@ def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list
             if sc.get("shot_type", "reconstruction_3d") == "reconstruction_3d":
                 # Never infer custody from manually authored actor actions.
                 possessions.clear()
-                cutaways = 0
             else:
-                cutaways += 1
-                if cutaways > _MAX_CUTAWAYS:
-                    possessions.clear()
+                for cid in _age_possessions(possessions, set()):
+                    expired_owners.append({"scene_id": sid, "cast_id": cid})
             continue
         try:
             anim = plan_scene(sc, words_by_scene.get(sid, []), dur, lead, mood, idx, used, prev, prev_cam)
@@ -783,7 +815,6 @@ def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list
         except Exception as err:  # noqa: BLE001 — la escena vuelve al motor anterior
             report["scenes"][sid] = {"error": str(err)[:160]}
             possessions.clear()
-            cutaways = 0
             continue
         a = sc["animation"]
         prev = [x["type"] for x in a["actions"]]
@@ -800,8 +831,8 @@ def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list
                     # A release with no reliable identified actor terminates
                     # uncertain custody instead of guessing who dropped what.
                     possessions.clear()
-                if cutaways > _MAX_CUTAWAYS:
-                    possessions.clear()
+                for cid in _age_possessions(possessions, _visible_cast_ids(sc, a)):
+                    expired_owners.append({"scene_id": sid, "cast_id": cid})
                 walks = [v for v in (a.get("actions") or []) if v.get("type") == "actor_walk"
                          and isinstance(v.get("cast_id"), str)]
                 if len(walks) == 1:
@@ -815,29 +846,25 @@ def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list
                         possessions[cast_id] = {k: event[k] for k in
                             ("cast_id", "kind", "portrait", "asset_file", "asset_w",
                              "asset_h", "look") if event.get(k) is not None}
-                # Non-actor reconstruction shots are not proof that someone
-                # still has the prop; treat them like intervening cutaways.
-                has_identified_actor = any(isinstance(v.get("cast_id"), str)
-                    for v in (a.get("actions") or []))
-                cutaways = 0 if has_identified_actor else cutaways + 1
-                if cutaways > _MAX_CUTAWAYS:
-                    possessions.clear()
+                        possessions[cast_id]["unseen"] = 0
             else:
                 possessions.clear()
             a = _follow_actor_camera(a, dur, bool(sc.get("_hook")))
             a["camera"] = _safe_camera_keys(a.get("camera") or [], dur)
             sc["animation"] = a
         else:
-            # Cutaways do not render the prop and never alter actor geometry.
-            # After two such shots the association expires.
-            cutaways += 1
-            if cutaways > _MAX_CUTAWAYS:
-                possessions.clear()
+            # Board cutaways age each owner's custody independently.
+            for cid in _age_possessions(possessions, set()):
+                expired_owners.append({"scene_id": sid, "cast_id": cid})
         report["scenes"][sid] = {"pattern": a.get("pattern"), "actions": [f"{x['type']}@{x['at']}s ({x.get('why')})" for x in a["actions"]],
                                  "ambient": a["ambient"], "bed": a.get("bed"),
                                  **({"atmos": [e["type"] for e in a.get("atmos", [])], "av3_sfx": sum(1 for e in a["sfx"] if e.get("av3"))} if a.get("av3") else {})}
         report["actions_total"] += len(a["actions"])
     report["repeated"] = {k: v for k, v in used.items() if v > 2}
+    report["custody_expired"] = expired_owners
+    from .shot_continuity import audit_episode
+    continuity = audit_episode(sb, authored_animation_ids=authored_animation_ids)
+    report["continuity"] = continuity
     return sb, report
 
 
