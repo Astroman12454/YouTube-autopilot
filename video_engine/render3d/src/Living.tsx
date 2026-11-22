@@ -157,17 +157,11 @@ const WORLD: Record<string, (a: Action, t: number) => React.ReactNode> = {
       </g>
     );
   },
-  // sombra de alguien que pasa por la pared (tensión, sin mostrar a nadie)
-  shadow_pass: (a, t) => {
-    const p = Easing.inOut(Easing.sin)(prog(t, a, a.dur ?? 2.2));
-    const x = (-0.2 + 1.4 * p) * W, y = (a.y ?? 0.62) * H;
-    return (
-      <g transform={`translate(${x} ${y}) skewX(-12)`} opacity={0.55 * Math.sin(Math.PI * p)}>
-        <ellipse cx={0} cy={-470} rx={70} ry={82} fill="#000" />
-        <path d="M -120 -380 Q 0 -420 120 -380 L 110 0 L -110 0 Z" fill="#000" />
-      </g>
-    );
-  },
+  // Legacy silhouette overlay was a floating, unoccluded black head + torso.
+  // It appeared on top of buildings and windows even when the storyboard
+  // explicitly requested no people. The director must stage a real figure
+  // instead; reject this action in old cached animation payloads too.
+  shadow_pass: (_a, _t) => null,
   // linterna que barre la escena en la penumbra (borde suave: se sigue leyendo el lugar)
   flashlight_sweep: (a, t) => {
     if (!live(t, a)) return null;
