@@ -245,6 +245,11 @@ def _highlight_target(scene: dict, keyword: str) -> dict | None:
     if not isinstance(items, list):
         return None
     preferred = staging.get("highlight_target")
+    # An evidence ring is a semantic editorial assertion, not generic decoration.
+    # No explicit staged target -> no ring, even when an incidental word like
+    # "door" or "tool" occurs in the voiceover. This blocks irrelevant fences.
+    if preferred is None:
+        return None
     part_name = staging.get("highlight_part")
     if part_name is None:
         part_name = _HIGHLIGHT_PART_WORDS.get(str(keyword).strip().lower())
@@ -266,6 +271,11 @@ def _highlight_target(scene: dict, keyword: str) -> dict | None:
         selected = next((it for it in items if isinstance(it, dict)
                          and str(it.get("type", "")).lower() in types), None)
     if not isinstance(selected, dict):
+        return None
+    # A target must be explicitly authored AND supported by the scene's
+    # evidence claim. An auto-selected object cannot become a forensic fact.
+    basis = scene.get("evidence_basis") or {}
+    if not (basis.get("claim_ids") or staging.get("highlight_claim_id")):
         return None
     try:
         x = float(selected["x"])
@@ -323,7 +333,8 @@ def _highlight_target(scene: dict, keyword: str) -> dict | None:
     if not (0 <= cx <= 1080 and 0 <= cy <= 1920):
         return None
     return {"x": round(cx / 1080, 4), "y": round(cy / 1920, 4),
-            "radius": round(radius), "target_type": typ, "target_layer": layer,
+            "radius": round(min(radius, 175)), "target_type": typ, "target_layer": layer,
+            "evidence_verified": True,
             **({"target_part": part_name} if part_name else {})}
 
 def _camera(pattern: str, dur: float, focus: tuple[float, float] | None, cue: float | None, hook: bool) -> list[dict]:
