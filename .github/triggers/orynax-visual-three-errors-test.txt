@@ -39,3 +39,5 @@ STEP 5 EXPANDED QA: run all actor physics tests (not only 14 selected), combined
 Full physics suite retry: updated obsolete static source checks + jsonschema dependency; numeric motion and tsc unchanged.
 
 STEP 6 LIGHT: daylight/moon orientation, physical lamp/window/carlight provenance, neutral ambience without invented beams, full 5-phase 103+78 physics suite, real TS motion and tsc; no rendered video.
+
+Step 7 historical sets QA: test_historical_sets.py included in no-video regression, no main or publishing changes.
