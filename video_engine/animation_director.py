@@ -65,7 +65,6 @@ RULES = [
     ("searchlight_sweep", ["searchlight", "tower", "roof", "rooftop", "yard", "fence", "climbed"], 6),
     ("clock_spin", ["minutes", "hours", "midnight", "clock", "time", "deadline", "overnight", "dawn"], 5),
     ("light_on", ["light", "lamp", "switched", "lit", "woke"], 4),
-    ("shadow_pass", ["watched", "followed", "unknown", "someone", "stranger", "shadow", "nobody"], 5),
     ("light_off", ["vanished", "disappeared", "never seen", "never found", "gone", "silence", "unsolved"], 8),
 ]
 TENSE = {"dread", "psycho", "mystery", "noir", "cold_case"}
