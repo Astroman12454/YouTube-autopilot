@@ -81,7 +81,9 @@ def _family(scene: dict) -> str:
             for link in (board.get("links") or [])
             if isinstance(link, (list, tuple))
         )
-        if count == 2 and linked:\n            return "evidence_duo"\n        return "evidence_board" if count >= 3 else "case_file"
+        if count == 2 and linked:
+            return "evidence_duo"
+        return "evidence_board" if count >= 3 else "case_file"
     raise ValueError(f"Unsupported evidence shot: {shot}")
 
 
