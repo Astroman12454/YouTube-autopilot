@@ -148,7 +148,20 @@ function actorWalk(a: AA, t: number) {
     : { ...base, legs: base.legs.map(([th, kn]) => [th * amp, kn * (0.6 + 0.4 * amp)]) as Pose["legs"] };
   const g = a.glance != null ? Math.sin(Math.PI * seg(t, a.glance, a.glance + 1.1)) : 0;
   pose.head = (pose.head ?? 0) - 10 * g;
-  const held = a.carry ? <g transform="translate(78 -300) rotate(-8) scale(0.8)"><Prop kind={a.kind ?? "bundle"} portrait={a.portrait} file={a.asset_file} w={a.asset_w} h={a.asset_h} /></g> : null;
+  // Optional pickup→carry handoff, only when an explicit same-scene action
+  // link provides the previous object's last world position. Convert it into
+  // this actor's mirrored local space, then settle into the regular carry grip.
+  const handoff = a.carry && a.handoff_obj_x != null && a.handoff_obj_y != null
+    && a.handoff_at != null
+    ? io(seg(t, a.handoff_at, a.handoff_at + .65)) : 1;
+  const startLocalX = a.handoff_obj_x != null ? dir * (a.handoff_obj_x - x) / s : 78;
+  const startLocalY = a.handoff_obj_y != null ? (a.handoff_obj_y - feetY(a.y)) / s : -300;
+  const propX = lerp(startLocalX, 78, handoff);
+  const propY = lerp(startLocalY, -300, handoff);
+  const propAngle = lerp(a.handoff_rot ?? -8, -8, handoff);
+  const propSize = lerp(a.handoff_obj_x != null ? 1 / s : .8, .8, handoff);
+  const held = a.carry ? <g transform={`translate(${propX} ${propY}) rotate(${propAngle}) scale(${propSize})`}>
+    <Prop kind={a.kind ?? "bundle"} portrait={a.portrait} file={a.asset_file} w={a.asset_w} h={a.asset_h} /></g> : null;
   if (a.carry) {
     pose.arms = carryingArms;  // support grip remains locked through every stride and at rest
     if (twoHanded) {
