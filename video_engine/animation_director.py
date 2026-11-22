@@ -522,6 +522,7 @@ def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx
         if highlight:
             a["radius"] = highlight["radius"]
             a["target_type"] = highlight["target_type"]
+            a["evidence_verified"] = True
             a["target_layer"] = highlight["target_layer"]
             if highlight.get("target_part"):
                 a["target_part"] = highlight["target_part"]
