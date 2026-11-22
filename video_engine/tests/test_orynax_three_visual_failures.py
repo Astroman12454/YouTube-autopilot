@@ -80,6 +80,7 @@ def test_timeline_mobile_spacing_and_duplicate_fact_caption_suppression():
     assert 'top={events.length>=4?1570:1435}' in src
     assert 'const alreadyVisible = data.nodes.some' in src
     assert 'if (!takeaway || alreadyVisible) return null;' in src
+    assert 'left:180,right:80,top:125,fontFamily:mono' in src  # avoid mobile close overlay
 
 
 def test_sparse_board_uses_vertical_composition_without_fake_documents():
