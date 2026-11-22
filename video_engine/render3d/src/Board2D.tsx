@@ -12,6 +12,7 @@ import { EvidenceCaseFile } from "./EvidenceCaseFile";
 import { EvidenceMap, EvidenceNewspaper, EvidencePerson } from "./EvidenceSpecials";
 import { EvidenceDuo } from "./EvidenceDuo";
 import { EvidenceTriptych } from "./EvidenceTriptych";
+import { NarrativeEvidence, NarrativeEvidenceData } from "./NarrativeEvidence";
 
 export type BoardItem = { type: "note" | "document" | "stamp" | "photo_placeholder"; text: string };
 export type Board2DProps = {
@@ -39,6 +40,7 @@ export type Board2DProps = {
   layout_seed?: number;
   hero_index?: number;
   layout_positions?: number[][];
+  narrative_v2?: NarrativeEvidenceData;
 };
 
 export const defaultBoardProps: Board2DProps = {
@@ -212,6 +214,11 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
   const p = frame / Math.max(durationInFrames - 1, 1);
   const zoom = 1 + 0.05 * p;
 
+  // Fully animated, source-validated narrative evidence has priority over
+  // legacy decorative boards. This payload is constructed by Python's source
+  // gate, never inferred from an untrusted numeric board.links array.
+  if (props.narrative_v2?.version === 2)
+    return <NarrativeEvidence data={props.narrative_v2} duration_s={props.duration_s} />;
   if (props.evidence_family === "map_pins") return <EvidenceMap {...props} />;
   if (props.evidence_family === "archive_newspaper") return <EvidenceNewspaper {...props} />;
   if (props.evidence_family === "person_sheet") return <EvidencePerson {...props} />;
