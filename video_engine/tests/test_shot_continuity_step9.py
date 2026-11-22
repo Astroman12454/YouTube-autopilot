@@ -84,7 +84,9 @@ def test_repeated_generic_generated_setting_is_not_proof_of_shared_room():
     two = scene("two", [actor("alice", look={"top": "#999999"})], continuity_id=None)
     two["staging"]["spec"]["wall"]["style"] = "concrete"
     result = audit_episode({"cast": [{"cast_id": "alice"}], "scenes": [one, two]})
-    assert result["repairs"] == [] and result["issues"] == []
+    assert result["repairs"] == []
+    assert {w["code"] for w in result["issues"]} == {"possible_wardrobe_jump"}
+    assert result["issues"][0]["severity"] == "low"
 
 
 def test_contradictory_furniture_and_lights_are_reported_not_fabricated():
@@ -237,3 +239,39 @@ def test_invisible_legacy_figures_do_not_refresh_prop_custody():
     assert ad._visible_cast_ids(s, modern) == {"bob"}
     # If the old silhouettes still render, only then does their presence count.
     assert ad._visible_cast_ids(s, {"actions": modern["actions"]}) == {"alice", "bob"}
+
+
+
+def test_same_specific_storyboard_location_flags_possible_reset_without_forcing_new_facts():
+    first = scene("one", [], continuity_id=None)
+    second = scene("two", [], continuity_id=None)
+    for sc in (first, second):
+        sc["environment"] = {"location": "Hinterkaifeck farmhouse interior"}
+    second["staging"]["spec"]["wall"]["style"] = "concrete"
+    frozen = deepcopy(second)
+    report = audit_episode({"cast": [], "scenes": [first, second]})
+    assert second == frozen
+    assert [w["code"] for w in report["issues"]] == ["possible_set_reset"]
+    assert report["issues"][0]["severity"] == "low"
+
+
+def test_generic_room_labels_never_imply_same_room_across_shots():
+    first = scene("one", [], continuity_id=None)
+    second = scene("two", [], continuity_id=None)
+    first["environment"] = {"location": "interior night"}
+    second["environment"] = {"location": "interior night"}
+    second["staging"]["spec"]["wall"]["style"] = "concrete"
+    result = audit_episode({"cast": [], "scenes": [first, second]})
+    assert result["issues"] == []
+
+
+def test_second_gesture_in_same_shot_does_not_replace_first_identity_anchor():
+    first = scene("one", [actor("alice", look={"top": "#111111"})])
+    second = scene("two", [actor("alice", look={"top": "#222222"}),
+                            actor("alice", typ="actor_look", look={"top": "#333333"})])
+    report = audit_episode({"cast": [{"cast_id": "alice"}], "scenes": [first, second]})
+    assert second["animation"]["actions"][0]["look"] == {"top": "#111111"}
+    # Scene-local second gesture remains untouched; no accidental inheritance
+    # from the last gesture for the next cut.
+    assert second["animation"]["actions"][1]["look"] == {"top": "#333333"}
+    assert len([r for r in report["repairs"] if r["code"] == "restored_actor_look"]) == 1
