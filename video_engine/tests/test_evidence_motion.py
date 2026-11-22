@@ -12,6 +12,10 @@ def _scene(family: str):
         "case_file": {"shot_type": "document", "lines": ["Confirmed fact A", "Date: 1911"], "stamp": "VERIFIED"},
         "evidence_board": {"shot_type": "evidence_board", "items": [
             {"type": "note", "text": "Confirmed"}, {"type": "stamp", "text": "REVIEWED"}]},
+        "evidence_duo": {"shot_type": "evidence_board", "items": [
+            {"type": "note", "text": "A"}, {"type": "note", "text": "B"}], "links": [[0, 1]]},
+        "evidence_triptych": {"shot_type": "evidence_board", "items": [
+            {"type": "note", "text": "A"}, {"type": "note", "text": "B"}, {"type": "note", "text": "C"}]},
         "timeline": {"shot_type": "timeline", "events": [
             {"date": "1911", "text": "First"}, {"date": "1913", "text": "Second"}]},
         "map_pins": {"shot_type": "map", "points": [
@@ -26,7 +30,7 @@ def _scene(family: str):
             "board": {"evidence_family": family, **data}}
 
 
-def test_six_families_have_bounded_real_motion_events():
+def test_eight_families_have_bounded_real_motion_events():
     for family in evidence_motion.FAMILIES:
         sc = _scene(family)
         events = evidence_motion.cues(sc, 4.6)
@@ -120,3 +124,18 @@ def test_remotion_has_matching_visual_onset_formulas():
     assert "frame:f-6-i*9" in special
     assert "frame:f-10-i*6" in special
     assert "frame:frame-10-i*8" in casefile
+
+
+def test_duo_and_triptych_page_movements_have_matching_sound_frames():
+    duo = evidence_motion.cues(_scene("evidence_duo"), 4.6)
+    tri = evidence_motion.cues(_scene("evidence_triptych"), 4.6)
+    assert [(ev["frame"], ev["sound"]) for ev in duo] == [
+        (9, "paper"), (27, "paper")
+    ]
+    assert [(ev["frame"], ev["sound"]) for ev in tri] == [
+        (5, "paper"), (21, "paper"), (38, "paper")
+    ]
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1] / "render3d" / "src"
+    assert "Math.round(fps * (.30 + i * .60))" in (root / "EvidenceDuo.tsx").read_text()
+    assert "Math.round(fps*(.16+i*.55))" in (root / "EvidenceTriptych.tsx").read_text()
