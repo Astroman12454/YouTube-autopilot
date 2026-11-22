@@ -279,6 +279,17 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     from .composition_director import direct as compose_portrait
     sb, portrait_report = compose_portrait(sb)
     manifest["composition"] = portrait_report
+    # Physics QA: shared support geometry and same-depth occupancy, before
+    # spending credits. Findings are warnings, not invented geometry repairs.
+    from .physical_layout import audit as audit_physics
+    physical_report = audit_physics(sb)
+    manifest["physical_layout"] = physical_report
+    if physical_report["scenes_to_review"]:
+        manifest["warnings"].append(
+            "Objetos/superficies a revisar: " +
+            ", ".join(physical_report["scenes_to_review"]))
+    log.log("physical_layout", findings=len(physical_report["findings"]),
+            review=physical_report["scenes_to_review"])
     if portrait_report["review"]:
         manifest["warnings"].append(
             "Composición a revisar (sin bloqueo automático): " +
