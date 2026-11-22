@@ -587,7 +587,7 @@ def sanitize(anim: dict, dur: float) -> dict | None:
                 b[f] = str(a[f])[:24]
         if a["type"] == "evidence_highlight" and a.get("target_layer") in ("wall", "back", "mid", "front"):
             b["target_layer"] = a["target_layer"]
-        if a["type"] == "evidence_highlight" and a.get("target_part") in ("screen", "handle", "latch", "dial", "hands"):
+        if a["type"] == "evidence_highlight" and a.get("target_part") in ("screen", "handle", "latch", "dial", "hands", "hand"):
             b["target_part"] = a["target_part"]
         if a.get("text"):
             b["text"] = str(a["text"])[:16]
