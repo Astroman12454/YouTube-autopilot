@@ -59,13 +59,22 @@ def script_report(sb: dict) -> dict:
         f("R01", "warning", f"duración estimada {est}s: algo larga (objetivo {target_band[0]:.0f}–{target_band[1]:.0f}s)")
     elif est < target_band[0] - 3:
         f("R01", "warning", f"duración estimada {est}s: corta para contar contexto y revelación")
-    # gancho
+    # Hook comprehension is not identical to a full sentence's length.
+    # A documented murder in the first ~5 words is an immediate hook even
+    # when the speaker spends another two seconds locating the case.
     first = timeline[0]
-    if first["end"] > 3.6:
-        f("R02", "warning", f"el gancho dura ~{first['end']}s ({first['words']} palabras): debe caber en 3 s", first["scene_id"])
+    first_words = " ".join(re.findall(r"[\w'-]+", first["text"].lower())[:5])
+    early_hook = bool(re.search(
+        r"\b(murder\w*|kill\w*|disappear\w*|vanish\w*|missing|"
+        r"unknown|unsolved|nobody|never|six|seven|eight|nine|ten)\b",
+        first_words))
+    if first["end"] > 3.6 and not early_hook:
+        f("R02", "warning",
+          f"la primera idea se demora ~{first['end']}s ({first['words']} palabras);"
+          " colocar el hecho verificable en los primeros 2 s", first["scene_id"])
     if SLOW_OPENERS.search(first["text"].strip()):
         f("R03", "warning", "el gancho empieza con contexto lento (fecha/lugar/«this is»): abrir con el hecho sorprendente", first["scene_id"])
-    if not re.search(r"\d|\b(one|two|three|seventy|never|nobody|no one|only|again|vanish\w*|disappear\w*|unknown|secret)\b", first["text"].lower()):
+    if not re.search(r"\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|seventy|never|nobody|no one|only|again|murder\w*|kill\w*|vanish\w*|disappear\w*|unknown|secret)\b", first["text"].lower()):
         f("R04", "warning", "el gancho no tiene un dato concreto ni una contradicción (cifra, «nunca», «nadie»…)", first["scene_id"])
     # ritmo: cambios de plano frecuentes (la narración marca el corte)
     for s in timeline:
