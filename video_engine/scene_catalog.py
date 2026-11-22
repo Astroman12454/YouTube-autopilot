@@ -138,6 +138,15 @@ def preflight(sb: dict) -> tuple[dict, list[str], list[str]]:
                 st["setting"] = nearest_setting(location)
                 notes.append(f"{sid}: staging.setting ausente; se usa "
                              f"environment.location -> {st['setting']}")
+        if st.get("setting") == "generated" and not st.get("spec") and st.get("recipe_id"):
+            from .murder_case_sets import RECIPE_SPECS, recipe_spec
+            recipe = st["recipe_id"]
+            if isinstance(recipe, str) and recipe in RECIPE_SPECS:
+                st["spec"] = recipe_spec(recipe)
+                st["spec_locked"] = True
+                notes.append(f"{sid}: rendered sourced-agnostic illustrative set from recipe '{recipe}'")
+            else:
+                warns.append(f"BLOCKING {sid}: unknown authored 2D recipe '{recipe}'")
         if st.get("setting") == "generated" and not st.get("spec"):
             st["setting"] = st.get("base_setting") or NEUTRAL
             notes.append(f"{sid}: escena generada sin descripción → escenario base")
