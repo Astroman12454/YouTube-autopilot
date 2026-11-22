@@ -36,8 +36,21 @@ def contract() -> dict:
 
 
 def _claims(sb: dict) -> dict[str, dict]:
-    return {c["claim_id"]: c for c in sb.get("claims") or []
-            if isinstance(c, dict) and isinstance(c.get("claim_id"), str)}
+    # Existing ORYNAX true-crime storyboards use claims[].id, whereas the
+    # new source-first director uses claims[].claim_id. Both identify the
+    # same documented claim; failing to accept the legacy key would make
+    # every imported verified storyboard ineligible for v2 animations.
+    result = {}
+    for claim in sb.get("claims") or []:
+        if not isinstance(claim, dict):
+            continue
+        cid = claim.get("claim_id") or claim.get("id")
+        if isinstance(cid, str) and cid:
+            if (claim.get("claim_id") and claim.get("id")
+                    and claim["claim_id"] != claim["id"]):
+                continue  # conflicting identities cannot bypass sourcing
+            result[cid] = claim
+    return result
 
 
 def _sources(sb: dict) -> dict[str, dict]:
