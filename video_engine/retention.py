@@ -48,15 +48,16 @@ def script_report(sb: dict) -> dict:
         timeline.append({"scene_id": g.get("scene_id"), "start": round(t, 1), "end": round(t + d, 1), "words": n, "text": g.get("text", "")})
         t += d
     est = round(t, 1)
+    target_band = (40.0,50.0) if (sb.get("experiment") or {}).get("arm")=="B" else TARGET
     f = lambda code, sev, detail, sid=None: out.append({"code": code, "severity": sev, "detail": detail, **({"scene_id": sid} if sid else {})})
     if not segs:
         return {"est_s": 0, "findings": [{"code": "R00", "severity": "blocking", "detail": "sin narración"}], "score": 0, "timeline": []}
     # duración objetivo
-    if est > 45:
-        f("R01", "warning", f"duración estimada {est}s: muy por encima del objetivo {TARGET[0]:.0f}–{TARGET[1]:.0f}s (la retención cae)")
-    elif est > TARGET[1]:
-        f("R01", "warning", f"duración estimada {est}s: algo larga (objetivo {TARGET[0]:.0f}–{TARGET[1]:.0f}s)")
-    elif est < TARGET[0] - 3:
+    if est > target_band[1] + 10:
+        f("R01", "warning", f"duración estimada {est}s: supera el objetivo {target_band[0]:.0f}–{target_band[1]:.0f}s; requiere edición")
+    elif est > target_band[1]:
+        f("R01", "warning", f"duración estimada {est}s: algo larga (objetivo {target_band[0]:.0f}–{target_band[1]:.0f}s)")
+    elif est < target_band[0] - 3:
         f("R01", "warning", f"duración estimada {est}s: corta para contar contexto y revelación")
     # gancho
     first = timeline[0]
@@ -88,7 +89,7 @@ def script_report(sb: dict) -> dict:
         if c in full:
             f("R09", "warning", f"muletilla/cliché: «{c}»")
     score = max(0, 100 - 12 * sum(1 for x in out if x["code"] in ("R01", "R02", "R03")) - 6 * sum(1 for x in out if x["code"] not in ("R01", "R02", "R03")))
-    return {"est_s": est, "target_s": list(TARGET), "findings": out, "score": score, "timeline": timeline,
+    return {"est_s": est, "target_s": list(target_band), "findings": out, "score": score, "timeline": timeline,
             "note": "estimación sin voz (2,55 palabras/s); la duración real la fija la narración"}
 
 
