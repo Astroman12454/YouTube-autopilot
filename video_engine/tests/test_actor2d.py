@@ -50,7 +50,19 @@ def test_footsteps_match_gait_formula():
     plans, _ = _plan(json.loads(ML.read_text(encoding="utf-8")))
     a = plans["s02"]["actions"][0]
     steps = [e["at"] for e in plans["s02"]["sfx"] if e["sound"] == "footstep_stone"]
-    assert steps and all(abs(((t - a["at"]) / (a["period"] / 2)) - round((t - a["at"]) / (a["period"] / 2))) < 1e-3 for t in steps)
+    # Scroll-walk uses travelled metres / actual stride, not the older
+    # fixed period of an in-place walk (same equation as synced_audio.py).
+    from video_engine.synced_audio import WALK_STRIDE, W
+    period = float(a["period"])
+    if a.get("scroll"):
+        distance = abs(float(a["x2"]) - float(a["x"])) * W
+        period = max(.01, float(a["dur"]) * WALK_STRIDE *
+                     max(.1, float(a.get("scale", .95))) *
+                     max(.35, float(a.get("amp", 1))) / max(distance, .001))
+    assert steps and all(
+        abs((t - a["at"]) / (period / 2) - round((t - a["at"]) / (period / 2))) < 1e-3
+        for t in steps
+    )
 
 
 def test_silhouettes_stay_silhouettes_and_costumes_follow_era_and_role():
