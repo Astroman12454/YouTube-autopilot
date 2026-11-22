@@ -491,6 +491,12 @@ const resolveContinuity = (actions: Action[]): Action[] => actions.map((walk, in
     return true;
   });
   if (candidates.length !== 1) return walk;
+  // Do not assign one picked-up object to two different walks.
+  const contenderCount = actions.filter((other) => other.type === "actor_walk" && other.carry
+    && other.kind === walk.kind && other.seed === walk.seed && other.look === walk.look
+    && (other.layer ?? "fg") === (walk.layer ?? "fg")
+    && other.at >= walk.at - .02 && other.at <= walk.at + .75).length;
+  if (contenderCount !== 1) return walk;
   const link = {...walk, handoff_from: candidates[0].i};
   // Keep the explicit handoff's stronger orientation/geometry safeguards.
   return linkedCarry(link, actions) ? link : walk;
