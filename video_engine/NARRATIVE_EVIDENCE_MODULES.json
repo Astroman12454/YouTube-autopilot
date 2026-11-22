@@ -1,8 +1,8 @@
 {
-  "version": "2.0.0-design",
+  "version": "2.1.0",
   "name": "ORYNAX Narrative Evidence Engine",
   "scope": "Narrative evidence/document/map/board shots only; never actor reconstructions",
-  "status": "DESIGN_CONTRACT_ONLY_NOT_RENDER_IMPLEMENTED",
+  "status": "RENDERER_IMPLEMENTED_CLAIM_GATED_AWAITING_VISUAL_ACCEPTANCE",
   "expected_scene_field": "scene.narrative_evidence",
   "timebase": {
     "fps_default": 30,
@@ -26,7 +26,7 @@
     "beats": "timestamped visual changes with exact visible targets",
     "sfx_cues": "sounds keyed to beat onsets in integer frames; zero orphan sounds",
     "safety_flags": "hard blockers and editorial review warnings",
-    "fallback": "text-only sourced fact or return to reconstruction (never fabricate a bridge)"
+    "fallback": "If verification fails, stop the requested v2 scene for editorial correction; no unsourced visuals or decorative links"
   },
   "prohibitions": [
     "No generic red-string boards as fallbacks",
@@ -55,7 +55,7 @@
       "repetition_penalty",
       "explicit_editor_preference_last"
     ],
-    "on_no_eligible_module": "no evidence module; use single sourced caption or a normal reconstructive scene with no extra props",
+    "on_no_eligible_module": "Reject the requested v2 module before rendering; provide a separately authored source-backed fact-card as a new plan",
     "on_multiple_candidates": "choose highest semantic information gain subject to approved sources; tie uses deterministic order",
     "repeated_layout_policy": "rotate layout only within eligible module; never choose a different semantic module for cosmetic variety"
   },
@@ -476,28 +476,28 @@
   "implementation_phases": [
     {
       "stage": 0,
-      "deliverable": "Design contract + eligibility prototype + unit tests",
-      "status": "selected_in_option_A"
+      "deliverable": "Design contract, semantic source-aware selector, regression tests",
+      "status": "complete"
     },
     {
       "stage": 1,
-      "deliverable": "Claims-backed narrative director and schema validation integrated into storyboard flow",
-      "status": "not_started"
+      "deliverable": "Claim-backed production compiler and storyboard integration",
+      "status": "complete"
     },
     {
       "stage": 2,
-      "deliverable": "10 new Remotion visual components and safe fallback; deprecate default meaningless boards",
-      "status": "not_started"
+      "deliverable": "Ten Remotion animated components wired to Board2D",
+      "status": "complete"
     },
     {
       "stage": 3,
-      "deliverable": "SFX timing shared with renderer + mobile readability + collision tests",
-      "status": "not_started"
+      "deliverable": "Frame-synchronized sounds and provenance/legacy-link safety tests",
+      "status": "complete"
     },
     {
       "stage": 4,
-      "deliverable": "Preview 20 source-verified murder-case plans; before/after visual QA",
-      "status": "not_started"
+      "deliverable": "Render smoke screenshots and editorial A/B review on actual verified episode",
+      "status": "pending_visual_qa"
     }
   ]
 }
