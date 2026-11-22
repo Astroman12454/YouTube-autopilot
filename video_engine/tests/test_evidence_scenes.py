@@ -36,12 +36,14 @@ def test_three_sourced_unconnected_clues_get_distinct_triptych():
     assert "links" not in scene["board"]
 
 
-def test_documented_links_keep_actual_board_without_inventing_new_connections():
+def test_legacy_index_links_are_preserved_without_implying_a_real_connection():
     items = [{"type": "note", "text": str(i)} for i in range(3)]
     scene = {"shot_type": "evidence_board", "board": {
         "items": items, "links": [[0, 2]]}}
     evidence_scenes.direct_evidence({"scenes": [scene]})
-    assert scene["board"]["evidence_family"] == "evidence_board"
+    # Three genuine facts may be presented without any unsourced red string.
+    # The source-backed narrative v2 module is the only way to show a link.
+    assert scene["board"]["evidence_family"] == "evidence_triptych"
     assert scene["board"]["links"] == [[0, 2]]
 
 
