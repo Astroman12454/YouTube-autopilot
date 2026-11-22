@@ -26,25 +26,29 @@ def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
 
     if family == "case_file":
         add(0, "paper", .12)  # folder slide begins at frame 0
+        # EvidenceCaseFile.tsx filters empty rows and renders at most seven.
+        # Silence on type-reveal: the visible character planner owns the clicks.
         if not board.get("type_reveal"):
             lines = board.get("lines") if scene.get("shot_type") == "document" else [
                 it.get("text") for it in (board.get("items") or []) if isinstance(it, dict)]
-            for i, line in enumerate((lines or [])[:7]):
-                if line:
-                    add(10 + i * 8, "pin", .09)
+            for i, _ in enumerate([line for line in (lines or []) if line][:7]):
+                add(10 + i * 8, "pin", .09)
         if board.get("stamp"):
             add(math.floor(min(count_frames * .45, 48)), "stamp", .24)
     elif family == "evidence_board":
-        for i, item in enumerate((board.get("items") or [])[:7]):
+        items = (board.get("items") or [])[:7]
+        # Exact Board2D.tsx revealGap/appearAt formula. Previous fixed 4-frame
+        # cadence triggered paper/stamps before a clue existed on-screen.
+        reveal_gap = max(7, min(15, count_frames // max(5, len(board.get("items") or []) + 3)))
+        for i, item in enumerate(items):
             if not isinstance(item, dict):
                 continue
-            # Board2D: appearAt(i) begins when frame + 4 - 4*i reaches zero.
+            reveal_frame = 5 + i * reveal_gap
             if item.get("type") == "stamp":
-                add(max(0, 4 * i - 4), "stamp", .17)
-            else:
-                add(max(0, 4 * i - 4), "paper", .075)
-                if item.get("type") in ("note", "photo_placeholder", "document"):
-                    add(i * 4 + 2, "pin", .09)
+                add(reveal_frame, "stamp", .17)
+            elif item.get("type") in ("note", "photo_placeholder", "document"):
+                add(reveal_frame, "paper", .075)
+                add(reveal_frame + 2, "pin", .09)
     elif family == "timeline":
         entries = (board.get("events") or [])[:7]
         for i in range(len(entries)):
@@ -60,9 +64,11 @@ def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
             add(round(fps * .2), "paper", .07)
     elif family == "archive_newspaper":
         add(0, "paper", .13)  # newspaper sheet appears immediately
-        for i, line in enumerate((board.get("lines") or [])[:6]):
-            if line:
-                add(6 + i * 9, "paper", .06)
+        # EvidenceNewspaper.tsx uses lines OR item text, filters blanks, caps at six.
+        lines = board.get("lines") if board.get("lines") is not None else [
+            it.get("text") for it in (board.get("items") or []) if isinstance(it, dict)]
+        for i, _ in enumerate([line for line in (lines or []) if line][:6]):
+            add(6 + i * 9, "paper", .06)
     elif family == "person_sheet":
         person = board.get("person") or {}
         if person.get("name"):
