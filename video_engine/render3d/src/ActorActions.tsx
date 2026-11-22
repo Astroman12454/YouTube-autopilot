@@ -105,6 +105,24 @@ export function actorWalkX(a: AA, t: number): number {
   const stop = (a.x2 ?? (direction > 0 ? 1.3 : -0.3)) * W;
   return direction > 0 ? Math.min(current, stop) : Math.max(current, stop);
 }
+/** One geometric hand anchor shared by inverse-kinematics and annotations.
+ * Coordinates are actor-local and include the prop's -8° tilt. */
+const propGripLocal = (px: number, py: number): [number, number] => {
+  const angle = -8 * Math.PI / 180;
+  return [78 + (px * Math.cos(angle) - py * Math.sin(angle)) * .8,
+          -300 + (px * Math.sin(angle) + py * Math.cos(angle)) * .8 + 6];
+};
+export const carriedGripLocal = (a: AA): [number, number] => {
+  const [hw, hb] = objDim(a);
+  return propGripLocal(Math.min(hw, 18), hb);
+};
+export const carriedHandAt = (a: AA, t: number): [number, number] | null => {
+  if (!a.carry) return null;
+  const dir = (a.x2 ?? .8) >= (a.x ?? .2) ? 1 : -1;
+  const scale = a.scale ?? .95;
+  const [hx, hy] = carriedGripLocal(a);
+  return [actorWalkX(a, t) + dir * scale * hx, feetY(a.y) + scale * hy];
+};
 function actorWalk(a: AA, t: number) {
   const per = a.period ?? 1.05, s = a.scale ?? 0.95, amp = a.amp ?? 1, seed = a.seed ?? 3;
   const moving = t >= a.at;
@@ -120,14 +138,9 @@ function actorWalk(a: AA, t: number) {
   // The illustrated prop is rotated by -8 degrees. Transform the palm targets
   // through that SAME rotation rather than using an unrotated approximation.
   // This keeps both palms on the object's actual edges during every stride.
-  const heldAngle = -8 * Math.PI / 180;
-  const propGrip = (px: number, py: number): [number, number] => [
-    78 + (px * Math.cos(heldAngle) - py * Math.sin(heldAngle)) * 0.8,
-    -300 + (px * Math.sin(heldAngle) + py * Math.cos(heldAngle)) * 0.8 + 6,
-  ];
-  const grip = propGrip(Math.min(hw, 18), hb);
+  const grip = carriedGripLocal(a);
   const twoHanded = Boolean(a.carry) && (hw >= 65 || hb >= 65);
-  const support = propGrip(-Math.min(hw * 0.7, 65), hb);
+  const support = propGripLocal(-Math.min(hw * 0.7, 65), hb);
   const carryingArms: Pose["arms"] = twoHanded
     ? [{ ik: support, bend: 1 }, { ik: grip, bend: 1 }]
     : [{ ang: [8, 18] }, { ik: grip, bend: 1 }];
