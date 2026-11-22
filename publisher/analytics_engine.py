@@ -115,6 +115,11 @@ def analyze(snapshots,editorials=None,asof=None,durations=None,manifest_meta=Non
         metrics=quality["metrics"] if reported else {}
         meta=episode_meta(episode,editorials)
         production=manifest_meta.get(episode,{})
+        native_ids={str(v.get("native_post_id")) for v in values
+                    if isinstance(v.get("native_post_id"),str) and v["native_post_id"].strip()}
+        # A buffer post must never aggregate two different native video IDs:
+        # this can indicate misattribution or accidental reused ledger keys.
+        native_post_id=next(iter(native_ids)) if len(native_ids)==1 else None
         rates_now=rates(metrics)
         try:
             started=datetime.fromisoformat((current.get("sent_at") or "").replace("Z","+00:00"))
@@ -137,6 +142,8 @@ def analyze(snapshots,editorials=None,asof=None,durations=None,manifest_meta=Non
             growth=metrics["views"]-baseline["views"]
         latest.append({
             "episode_id":episode,"post_id":pid,"platform":platform,
+            "native_post_id":native_post_id,
+            "identity_conflict":len(native_ids)>1,
             "title":meta["case_name"],"topics":meta["topics"],
             "status":current.get("status"),"sent_at":current.get("sent_at"),
             "external_link":current.get("external_link"),
@@ -389,6 +396,7 @@ def main():
                         "engine_commit","engine_version","case_id",
                         "narrative_variant","visual_variant","narrative_modules",
                         "metrics_quality_status","views_source","views_metric_updated_at",
+                        "native_post_id","native_identity_conflict",
                         "views_1h","views_6h","views_24h","views_72h","views_7d",
                         "avg_pct_viewed","completion_rate","follows","retention_curve_source"])
             for p in result["posts"]:
@@ -405,6 +413,7 @@ def main():
                             p.get("metrics_quality_status"),
                             p.get("metric_sources",{}).get("views"),
                             p.get("metric_updated_at",{}).get("views"),
+                            p.get("native_post_id"),p.get("identity_conflict"),
                             *[p["view_milestones"].get(k) for k in ("1h","6h","24h","72h","7d")],
                             m.get("averagePercentViewed"),m.get("completionRate"),
                             m.get("follows"),p.get("metric_sources",{}).get("retentionCurve")])
