@@ -1,0 +1,439 @@
+/**
+ * ORYNAX Narrative Evidence v2 — ten production Remotion motion compositions.
+ *
+ * Render data is constructed only by the Python source-aware planner.
+ * No remote calls, image stand-ins, invented evidence links, pseudo-map coordinates,
+ * synthetic original artifacts, or per-frame random values.
+ *
+ * All animations start at the same three deterministic frames as
+ * video_engine/evidence_motion.py: [12%, 38%, 65%] of the shot.
+ * A single scene conveys one sourced narrative idea in an on-phone layout.
+ */
+import React from "react";
+import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from "remotion";
+
+export type EvidenceModule =
+  | "timeline_build" | "map_route" | "document_reveal" | "call_trace"
+  | "object_reveal" | "layout_explain" | "real_connection_board"
+  | "contradiction_compare" | "media_escalation" | "unsolved_questions";
+export type EvidenceNode = {
+  id: string;
+  kind: string;
+  label: string;
+  claim_id: string;
+  meta?: {
+    order?: number;
+    date_label?: string;
+    publication?: string;
+    channel?: string;
+    document_type?: string;
+    attribution?: string;
+    source_label?: string;
+    object_kind?: string;
+    place_label?: string;
+  };
+};
+export type EvidenceRelation = {
+  from: string;
+  to: string;
+  type: string;
+  claim_id: string;
+  label: string;
+  topic?: string;
+};
+export type NarrativeEvidenceData = {
+  version: 2;
+  module: EvidenceModule;
+  objective: string;
+  idea: string;
+  nodes: EvidenceNode[];
+  relations: EvidenceRelation[];
+  disclosure: string;
+  draw_route?: boolean;
+};
+
+type Props = { data: NarrativeEvidenceData; duration_s?: number };
+const W = 1080;
+const H = 1920;
+const mono = "'DejaVu Sans Mono',monospace";
+const sans = "'DejaVu Sans',Arial,sans-serif";
+const paper = "#f0e6d2";
+const ink = "#1a2530";
+const muted = "#acc1ce";
+const copper = "#e9aa67";
+const cyan = "#8ed0d1";
+const rust = "#d57c68";
+const stage = {position: "absolute", inset: 0} as const;
+
+const clamp = (x: number) => Math.max(0, Math.min(1, x));
+const at = (t: number, a: number, span = 12) =>
+  clamp((t - a) / Math.max(span, 1));
+const rise = (t: number, a: number, span = 12) => {
+  const v = at(t, a, span);
+  return 1 - Math.pow(1 - v, 3);
+};
+const nText = (s: unknown, max = 95) => String(s ?? "").trim().slice(0, max);
+const sorted = (nodes: EvidenceNode[]) =>
+  [...nodes].sort((a,b) => (a.meta?.order ?? 999) - (b.meta?.order ?? 999));
+const date = (n: EvidenceNode) => nText(n.meta?.date_label, 24);
+const ref = (n: EvidenceNode) => nText(n.meta?.source_label ?? n.meta?.attribution, 60);
+const topCopy: Record<EvidenceModule,string> = {
+  timeline_build:"RECONSTRUCTED CHRONOLOGY",
+  map_route:"DOCUMENTED PLACES",
+  document_reveal:"THE DOCUMENT",
+  call_trace:"RECORDED COMMUNICATION",
+  object_reveal:"PHYSICAL EVIDENCE",
+  layout_explain:"KNOWN SPATIAL RELATION",
+  real_connection_board:"DOCUMENTED CONNECTION",
+  contradiction_compare:"CONFLICTING ACCOUNTS",
+  media_escalation:"PUBLIC RECORD",
+  unsolved_questions:"OPEN QUESTIONS"
+};
+export function narrativeBeatFrames(total: number): [number, number, number] {
+  const count = Math.max(1, total);
+  return [0.12, 0.38, 0.65].map(x => Math.max(3, Math.floor(count*x+0.5))) as [number,number,number];
+}
+
+function useMotion() {
+  const f = useCurrentFrame();
+  const {durationInFrames} = useVideoConfig();
+  return {f, marks: narrativeBeatFrames(durationInFrames), durationInFrames};
+}
+function Card({children, x, y, w=800, h=250, frame, start, bg="#223441",
+               border="#416170", small=false}: {
+  children: React.ReactNode; x:number; y:number; w?:number; h?:number;
+  frame:number; start:number; bg?:string; border?:string; small?:boolean;
+}) {
+  const anim = rise(frame,start,13);
+  return <div style={{position:"absolute",left:x,top:y,width:w,minHeight:h,
+    transform:"translateY("+Math.round((1-anim)*80)+"px) scale("+(0.94+anim*.06)+")",
+    opacity:anim, boxSizing:"border-box",border:"2px solid "+border,
+    borderRadius:24,background:bg,padding:small?"26px 34px":"43px 48px",
+    boxShadow:"0 18px 65px #0006",color:paper,fontFamily:sans,
+    fontWeight:700,fontSize:small?47:54,lineHeight:1.18,overflowWrap:"anywhere"}}>
+    {children}
+  </div>;
+}
+function Line({text, color=muted, size=26}: {text:string; color?:string; size?:number}) {
+  return <div style={{fontFamily:mono,textTransform:"uppercase",letterSpacing:2.5,
+    fontSize:size,fontWeight:700,color,marginBottom:16}}>{nText(text,70)}</div>;
+}
+function Caption({data,f,start}: {data:NarrativeEvidenceData;f:number;start:number}) {
+  const show = rise(f,start,13);
+  return <div style={{position:"absolute",top:1435,left:95,width:890,
+    borderLeft:"7px solid "+copper,padding:"15px 0 15px 29px",
+    opacity:show,transform:"translateY("+Math.round((1-show)*40)+"px)",
+    fontFamily:sans,fontWeight:700,fontSize:45,lineHeight:1.15,color:"#f4e8d6",
+    overflowWrap:"anywhere",background:"linear-gradient(90deg,#223b48dd,transparent)"}}>
+    {nText(data.idea,110)}
+  </div>;
+}
+function Shell({data,children,f}: {data:NarrativeEvidenceData;children:React.ReactNode;f:number}) {
+  const camera=1+0.015*clamp(f/170);
+  return <AbsoluteFill style={{background:"radial-gradient(ellipse at 52% 36%,#264653,#0b1824 70%,#07121b)",
+    overflow:"hidden",color:paper}}>
+    <AbsoluteFill style={{opacity:.14,backgroundImage:
+      "repeating-linear-gradient(0deg,transparent,transparent 41px,#d2c2a9 42px,#d2c2a9 43px)"}}/>
+    <div style={{position:"absolute",left:80,right:80,top:125,fontFamily:mono,
+      fontSize:23,fontWeight:800,letterSpacing:4,color:cyan}}>ORYNAX / CASE EVIDENCE</div>
+    <div style={{position:"absolute",left:80,right:75,top:196,fontFamily:sans,
+      fontSize:57,fontWeight:900,letterSpacing:-1.3,lineHeight:1.04,color:"#f1dcc0"}}>
+      {topCopy[data.module]}
+    </div>
+    <div style={{position:"absolute",left:80,right:80,top:294,height:3,background:copper,opacity:.68}}/>
+    <div style={{...stage,transform:"scale("+camera+")",transformOrigin:"50% 48%",pointerEvents:"none"}}>{children}</div>
+    <div style={{position:"absolute",left:80,top:1710,right:75,fontFamily:mono,
+      fontSize:20,color:"#b5bdbe",letterSpacing:1.5,opacity:.9}}>
+      {nText(data.disclosure || "ILLUSTRATIVE · NOT ORIGINAL EVIDENCE",90)}
+    </div>
+    <div style={{position:"absolute",left:80,top:1760,width:900,height:2,background:"#4b6671"}}/>
+  </AbsoluteFill>;
+}
+const itemLabel=(n:EvidenceNode)=>nText(n.label,90);
+const mainNodes=(d:NarrativeEvidenceData)=>d.nodes.slice(0,4);
+
+export const TimelineBuild:React.FC<Props>=({data})=>{
+  const {f,marks} = useMotion();
+  const events=sorted(data.nodes).slice(0,4);
+  return <Shell data={data} f={f}>
+    <svg width={W} height={H} style={{position:"absolute",inset:0}}>
+      <line x1={182} y1={470} x2={182} y2={1375} stroke="#344f5a" strokeWidth={10}/>
+      <line x1={182} y1={470} x2={182} y2={470+900*rise(f,marks[0],48)}
+        stroke={copper} strokeWidth={10} strokeLinecap="round"/>
+      {events.map((e,i)=><circle key={e.id} cx={182} cy={535+i*215} r={19+7*rise(f,marks[0]+i*13)}
+        fill={copper} opacity={rise(f,marks[0]+i*13)}/>)}
+    </svg>
+    {events.map((n,i)=>{
+      const reveal=marks[0]+i*13;
+      return <Card key={n.id} x={253} y={453+i*215} w={710} h={157}
+        frame={f} start={reveal} small>
+        {date(n)?<Line text={date(n)} color={copper}/>:null}
+        {itemLabel(n)}
+      </Card>;
+    })}
+    <Caption data={data} f={f} start={marks[2]}/>
+  </Shell>;
+};
+
+export const MapRoute:React.FC<Props>=({data})=>{
+  const {f,marks} = useMotion();
+  const places=mainNodes(data).slice(0,3);
+  const edges=data.draw_route?data.relations.filter(r=>r.type==="route_to"):[];
+  const coords:Record<string,{x:number;y:number}>={};
+  places.forEach((p,i)=>{coords[p.id]={x:260+(i%2)*480,y:600+i*265};});
+  return <Shell data={data} f={f}>
+    <div style={{position:"absolute",left:90,top:360,fontFamily:mono,fontSize:25,
+      color:muted}}>SCHEMATIC LOCATIONS · NOT TO SCALE</div>
+    <svg width={W} height={H} style={{position:"absolute",inset:0}}>
+      {Array.from({length:9}).map((_,i)=><path key={i}
+        d={"M "+(-65+i*150)+" 430 L "+(30+i*147)+" 1360"}
+        stroke="#60828b" strokeWidth={2} opacity={.24}/>)}
+      {edges.map((e,i)=>{
+        const a=coords[e.from],b=coords[e.to];
+        if(!a||!b)return null;
+        const t=rise(f,marks[2]+i*3,16);
+        return <g key={i}><line x1={a.x} y1={a.y} x2={a.x+(b.x-a.x)*t} y2={a.y+(b.y-a.y)*t}
+          stroke={copper} strokeWidth={8} strokeDasharray="13 15" strokeLinecap="round"/>
+          <text x={(a.x+b.x)/2} y={(a.y+b.y)/2-35} fontSize={27} fontFamily={mono}
+            fontWeight={700} textAnchor="middle" fill={paper} opacity={t}>{nText(e.label,32)}</text>
+        </g>;
+      })}
+      {places.map((p,i)=>{
+        const v=rise(f,marks[0]+i*13);
+        const xy=coords[p.id];
+        return <g key={p.id} opacity={v}>
+          <circle cx={xy.x} cy={xy.y} r={38} fill={copper} opacity={.24}/>
+          <circle cx={xy.x} cy={xy.y} r={18} fill={copper} stroke="#fff" strokeWidth={4}/>
+        </g>;
+      })}
+    </svg>
+    {places.map((p,i)=>{const pos=coords[p.id];return <Card key={p.id}
+      x={pos.x>500?520:125} y={pos.y+35} w={440} h={154} small
+      frame={f} start={marks[0]+i*13}>
+      <Line text={"PLACE "+(i+1)} color={cyan} size={20}/>
+      {nText(p.meta?.place_label||p.label,54)}
+    </Card>;})}
+    <Caption data={data} f={f} start={marks[2]}/>
+  </Shell>;
+};
+
+export const DocumentReveal:React.FC<Props>=({data})=>{
+  const {f,marks}=useMotion();
+  const n=data.nodes[0];
+  const open=rise(f,marks[0]);
+  const reveal=rise(f,marks[1],25);
+  const label=itemLabel(n);
+  return <Shell data={data} f={f}>
+    <div style={{position:"absolute",left:125,top:410,width:830,height:850,background:"#f0e5ca",
+      borderRadius:11,boxShadow:"25px 35px 90px #0009",
+      transform:"translateY("+Math.round((1-open)*100)+"px) rotate("+(4*(1-open)-2)+"deg)",
+      opacity:open,border:"2px solid #d6b990",padding:"90px 80px",boxSizing:"border-box"}}>
+      <Line text={nText(n.meta?.document_type || "RECORDED DOCUMENT")} color="#816542" size={24}/>
+      <div style={{height:4,background:"#b59b7a",margin:"32px 0 78px"}}/>
+      <div style={{fontFamily:mono,fontSize:56,color:ink,fontWeight:700,lineHeight:1.24,
+        overflowWrap:"anywhere"}}>{label.slice(0,Math.ceil(label.length*reveal))}</div>
+      {ref(n)?<div style={{marginTop:55,fontFamily:mono,fontSize:26,color:"#765a48"}}>{ref(n)}</div>:null}
+      <div style={{position:"absolute",bottom:45,left:80,fontFamily:mono,fontSize:19,color:"#826d58"}}>
+        RECREATED TYPOGRAPHY · NOT AN ORIGINAL
+      </div>
+    </div>
+    <Caption data={data} f={f} start={marks[2]}/>
+  </Shell>;
+};
+
+export const CallTrace:React.FC<Props>=({data})=>{
+  const {f,marks}=useMotion(), n=data.nodes[0], pulse=at(f,marks[1],18);
+  const chan=nText(n.meta?.channel||"COMMUNICATION",35).toUpperCase();
+  return <Shell data={data} f={f}>
+    <Card x={128} y={465} w={824} h={715} frame={f} start={marks[0]}>
+      <Line text={"RECORDED "+chan} color={cyan} size={27}/>
+      <svg width={700} height={340} viewBox="0 0 700 340">
+        <g transform="translate(206 35)">
+          <path d="M 35 142 Q 140 12 245 142 L 235 182 Q 140 92 45 182 Z" stroke="#eac899"
+            fill="#c99861" strokeWidth={10} strokeLinejoin="round"/>
+          <rect x={65} y={160} width={153} height={110} rx={22} fill="#3b5261" stroke="#abbdc3" strokeWidth={8}/>
+          <circle cx={141} cy={210} r={39} fill="#152937" stroke="#e0bd82" strokeWidth={8}/>
+          <circle cx={141} cy={210} r={11} fill="#e0bd82"/>
+        </g>
+        {[0,1,2].map((i)=><path key={i} d={"M "+(455+i*34)+" "+(108-i*18)+" Q "+(575+i*18)+" 140 "+(455+i*34)+" "+(230+i*18)}
+          fill="none" stroke={cyan} strokeWidth={7} opacity={pulse*(1-i*.24)}/>)}
+      </svg>
+      <div style={{fontSize:56,fontWeight:800,marginTop:25,lineHeight:1.18}}>{itemLabel(n)}</div>
+    </Card>
+    <Caption data={data} f={f} start={marks[2]}/>
+  </Shell>;
+};
+
+export const ObjectReveal:React.FC<Props>=({data})=>{
+  const {f,marks}=useMotion(),n=data.nodes[0];
+  const up=rise(f,marks[0]),focus=rise(f,marks[1],20);
+  return <Shell data={data} f={f}>
+    <div style={{position:"absolute",left:170,top:425,width:740,height:735,
+      border:"2px solid #416878",borderRadius:38,background:"#172c38",
+      boxShadow:"inset 0 0 120px #081822"}}>
+      <svg width={740} height={655} viewBox="0 0 740 655">
+        <circle cx={370} cy={302} r={240} stroke="#527989" strokeWidth={2} fill="#213d49"/>
+        <g opacity={up} transform={"translate(370 285) scale("+(0.68+up*.3)+")"}>
+          <path d="M -134 -164 H 101 L 137 -127 V 166 H -134 Z" fill="#e0d2b4"
+            stroke="#d3a977" strokeWidth={12}/>
+          <path d="M 101 -164 V -127 H 137" fill="none" stroke="#9a7350" strokeWidth={8}/>
+          <path d="M -93 -77 H 83 M -93 -26 H 93 M -93 24 H 60" stroke="#7c7d7e" strokeWidth={10}/>
+        </g>
+        <circle cx={540} cy={455} r={90*focus} fill="none" stroke={copper} strokeWidth={9}/>
+        <path d={"M "+(540-112*focus)+" 455 H "+(540+112*focus)} stroke={copper} strokeWidth={5}/>
+      </svg>
+      <div style={{padding:"0 46px",marginTop:-30,fontSize:51,fontWeight:800,color:paper,
+        lineHeight:1.15,overflowWrap:"anywhere"}}>{itemLabel(n)}</div>
+      <div style={{fontFamily:mono,fontSize:19,color:muted,padding:"24px 46px"}}>
+        SYMBOLIC OBJECT · NOT A REPLICA
+      </div>
+    </div>
+    <Caption data={data} f={f} start={marks[2]}/>
+  </Shell>;
+};
+
+export const LayoutExplain:React.FC<Props>=({data})=>{
+  const {f,marks}=useMotion(), rooms=mainNodes(data).slice(0,3);
+  const relation=data.relations.find(r=>r.type==="spatial_relation");
+  return <Shell data={data} f={f}>
+    <LineBanner y={365} text="SCHEMATIC RELATION · NOT A MEASURED FLOOR PLAN"/>
+    <svg width={W} height={H} style={{position:"absolute",inset:0}}>
+      {rooms.map((n,i)=>{
+        const x=105+(i%2)*455,y=545+Math.floor(i/2)*400, v=rise(f,marks[0]+i*12);
+        return <g key={n.id} opacity={v}>
+          <rect x={x} y={y} width={390} height={280} rx={13} fill="#233e4a" stroke={copper} strokeWidth={8}/>
+          <path d={"M "+(x+18)+" "+(y+18)+" H "+(x+372)+" V "+(y+262)} stroke="#5b8192" strokeWidth={3} fill="none"/>
+          <text x={x+195} y={y+132} fontFamily={sans} textAnchor="middle"
+            fontSize={38} fontWeight={800} fill={paper}>{nText(n.label,22)}</text>
+        </g>;
+      })}
+    </svg>
+    {relation?<Card x={154} y={1170} w={775} h={137} frame={f} start={marks[2]} small
+      border={copper} bg="#2c3940">
+      <Line text="DOCUMENTED SPATIAL LINK" color={copper} size={21}/>
+      {nText(relation.label,75)}
+    </Card>:null}
+    <Caption data={data} f={f} start={marks[2]}/>
+  </Shell>;
+};
+
+function LineBanner({y,text}:{y:number;text:string}) {
+  return <div style={{position:"absolute",left:100,top:y,fontFamily:mono,
+    fontSize:22,color:muted,letterSpacing:1.5}}>{text}</div>;
+}
+
+export const RealConnectionBoard:React.FC<Props>=({data})=>{
+  const {f,marks}=useMotion();
+  const nodes=mainNodes(data).slice(0,2), r=data.relations[0];
+  const t=rise(f,marks[2],19);
+  return <Shell data={data} f={f}>
+    <Card x={95} y={450} w={890} h={265} frame={f} start={marks[0]}>
+      <Line text="DOCUMENTED FACT 01" color={cyan} size={25}/>
+      {itemLabel(nodes[0])}
+    </Card>
+    <Card x={95} y={1010} w={890} h={265} frame={f} start={marks[1]}>
+      <Line text="DOCUMENTED FACT 02" color={cyan} size={25}/>
+      {itemLabel(nodes[1])}
+    </Card>
+    <svg width={W} height={H} style={{position:"absolute",inset:0}}>
+      <path d={"M 540 738 L 540 "+(738+252*t)} stroke={copper}
+        strokeWidth={9} strokeLinecap="round" fill="none"/>
+    </svg>
+    <div style={{position:"absolute",top:817,left:218,width:645,textAlign:"center",
+      background:"#142b38",border:"2px solid "+copper,borderRadius:11,padding:"22px 28px",
+      opacity:t,fontSize:40,fontFamily:sans,fontWeight:800,color:"#ffe7bf"}}>
+      {nText(r?.label,75)}
+    </div>
+    <Caption data={data} f={f} start={marks[2]}/>
+  </Shell>;
+};
+
+export const ContradictionCompare:React.FC<Props>=({data})=>{
+  const {f,marks}=useMotion(),nodes=mainNodes(data).slice(0,2);
+  const r=data.relations.find(x=>x.type==="contradicts");
+  return <Shell data={data} f={f}>
+    <Card x={78} y={485} w={449} h={625} frame={f} start={marks[0]} bg="#243b43" border={cyan}>
+      <Line text={ref(nodes[0])||"ACCOUNT A"} color={cyan} size={22}/>
+      <div style={{marginTop:50,fontSize:48,lineHeight:1.2}}>{itemLabel(nodes[0])}</div>
+    </Card>
+    <Card x={548} y={485} w={449} h={625} frame={f} start={marks[1]} bg="#443336" border={rust}>
+      <Line text={ref(nodes[1])||"ACCOUNT B"} color="#e9a6a0" size={22}/>
+      <div style={{marginTop:50,fontSize:48,lineHeight:1.2}}>{itemLabel(nodes[1])}</div>
+    </Card>
+    <Card x={135} y={1170} w={810} h={152} frame={f} start={marks[2]}
+      small bg="#322e38" border={rust}>
+      <Line text="SPECIFIC DOCUMENTED DISCREPANCY" color={rust} size={20}/>
+      {nText(r?.topic || r?.label,65)}
+    </Card>
+    <Caption data={data} f={f} start={marks[2]}/>
+  </Shell>;
+};
+
+export const MediaEscalation:React.FC<Props>=({data})=>{
+  const {f,marks}=useMotion(), reports=sorted(data.nodes).slice(0,3);
+  return <Shell data={data} f={f}>
+    {reports.map((n,i)=>{
+      const shift=rise(f,marks[0]+i*13);
+      return <div key={n.id} style={{position:"absolute",left:125+i*50,
+        top:490+i*238,width:810-i*70,minHeight:315,
+        padding:"34px 46px",boxSizing:"border-box",border:"2px solid #bcaa8b",
+        borderRadius:9,background:"#e9dcc4",boxShadow:"0 20px 40px #0007",
+        transform:"translateX("+Math.round((1-shift)*170)+"px) rotate("+(i*2-2)+"deg)",
+        opacity:shift}}>
+        <div style={{fontFamily:mono,color:"#865a38",fontSize:25,fontWeight:800}}>
+          {nText(n.meta?.publication || "DOCUMENTED PRESS",38)}
+        </div>
+        <div style={{height:5,background:"#7e6e58",margin:"18px 0 23px"}}/>
+        <div style={{fontFamily:sans,fontWeight:900,fontSize:50,color:ink,lineHeight:1.13}}>
+          {itemLabel(n)}
+        </div>
+        <div style={{marginTop:19,color:"#6a625a",fontFamily:mono,fontSize:21}}>
+          {date(n) || "DATED SOURCE REQUIRED"}
+        </div>
+      </div>;
+    })}
+    <Caption data={data} f={f} start={marks[2]}/>
+  </Shell>;
+};
+
+export const UnsolvedQuestions:React.FC<Props>=({data})=>{
+  const {f,marks}=useMotion(),qs=mainNodes(data).slice(0,3);
+  const halo=rise(f,marks[0],16);
+  return <Shell data={data} f={f}>
+    <div style={{position:"absolute",top:385,left:405,width:270,height:270,
+      borderRadius:"50%",border:"9px solid "+copper,display:"flex",
+      alignItems:"center",justifyContent:"center",fontSize:165,fontFamily:sans,
+      fontWeight:900,color:paper,opacity:halo,
+      transform:"scale("+(0.7+halo*.3)+")"}}>?</div>
+    {qs.map((n,i)=><Card key={n.id} x={105} y={715+i*190} w={870} h={145}
+      frame={f} start={marks[1]+i*10} small
+      border="#4d727c" bg="#1c3441">
+      <Line text={"UNANSWERED "+(i+1)} color={copper} size={18}/>
+      {itemLabel(n)}
+    </Card>)}
+    <Caption data={data} f={f} start={marks[2]}/>
+  </Shell>;
+};
+
+const IMPLEMENTATIONS:Record<EvidenceModule,React.FC<Props>> = {
+  timeline_build: TimelineBuild,
+  map_route: MapRoute,
+  document_reveal: DocumentReveal,
+  call_trace: CallTrace,
+  object_reveal: ObjectReveal,
+  layout_explain: LayoutExplain,
+  real_connection_board: RealConnectionBoard,
+  contradiction_compare: ContradictionCompare,
+  media_escalation: MediaEscalation,
+  unsolved_questions: UnsolvedQuestions,
+};
+
+/** Entry point inside the established Board2D composition, not a still image. */
+export const NarrativeEvidence:React.FC<Props>=({data,duration_s})=>{
+  const Component=IMPLEMENTATIONS[data.module];
+  return Component ? <Component data={data} duration_s={duration_s}/> :
+    <AbsoluteFill style={{background:"#0b1824",color:paper,fontFamily:mono,
+      justifyContent:"center",alignItems:"center",fontSize:32}}>
+      SOURCE-VERIFIED EVIDENCE MODULE REQUIRED
+    </AbsoluteFill>;
+};
