@@ -14,7 +14,7 @@ from pathlib import Path
 from contextlib import contextmanager
 import fcntl
 
-FAMILIES = ("case_file", "evidence_board", "timeline", "map_pins", "archive_newspaper", "person_sheet")
+FAMILIES = ("case_file", "evidence_board", "evidence_duo", "timeline", "map_pins", "archive_newspaper", "person_sheet")
 MAX_ITEMS = 7
 
 
@@ -74,7 +74,7 @@ def _family(scene: dict) -> str:
     if shot == "evidence_board":
         count = len(_facts(scene))
         linked = bool(board.get("links"))
-        return "evidence_board" if count >= 3 or linked else "case_file"
+        if count == 2 and linked:\n            return "evidence_duo"\n        return "evidence_board" if count >= 3 else "case_file"
     raise ValueError(f"Unsupported evidence shot: {shot}")
 
 
