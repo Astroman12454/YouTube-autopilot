@@ -67,3 +67,5 @@ Twenty-murder-case batch retry: correct locked-set guard import, compile new ill
 Final 20-case master pack validation: includes verified gaslamp light source and production pack documentation, no video render.
 
 Final complete murder-pack audit: 20 sourced case candidates, 100 story beats, 32 verified scene recipes, 19 assets, 3 claim/source-gated animations, source checks, no paid rendering.
+
+Narrative Evidence Engine option A: test 10 semantic modules and strict provenance; design only, no renderer change, no video.
