@@ -95,6 +95,10 @@ jobs:
         working-directory: video_engine/render3d
         run: npx tsc --noEmit
       - name: Render 10 narrative evidence components as live Remotion frames
+        # Always run code/physics/TS tests. Expensive browser screenshots
+        # run only on explicit QA request, avoiding 20 still renders on every
+        # minor main commit. Add [visual-smoke] to the trigger commit message.
+        if: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[visual-smoke]') }}
         working-directory: video_engine/render3d
         timeout-minutes: 13
         run: |
