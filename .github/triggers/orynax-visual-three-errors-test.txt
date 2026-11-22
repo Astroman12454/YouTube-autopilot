@@ -21,3 +21,5 @@ STEP 3: cinematic 2-clue evidence family, sourced-only links, Remotion TypeScrip
 STEP 3 rerun after repairing evidence duo routing Python syntax, with TS compilation and unchanged facts verification.
 
 STEP 3 final validation: staged multi-clue reveals, duo layout, type-check, all Python regression cases.
+
+STEP 3: new three-clue evidence composition, genuine-only links and routes, Python and TypeScript checks; no render.
