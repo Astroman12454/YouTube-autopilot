@@ -207,6 +207,27 @@ _HIGHLIGHT_WIDTH = {
 _HIGHLIGHT_SUPPORTS = {"table": 150, "desk": 160, "counter": 224, "cabinet": 420, "dummy_bed": 110}
 _HIGHLIGHT_LAYER = {"back": (1384, 1.0), "mid": (1440, 1.25), "front": (1770, 1.6)}
 
+# Component-local landmarks measured directly from the Composer.tsx SVGs.
+# Each entry is local (x, y, ring radius) before wall/floor scale and camera.
+# Unknown details are never guessed: use the whole-object highlight instead.
+_HIGHLIGHT_PARTS = {
+    "computer_crt": {"screen": (0, -104, 88)},
+    "tv_crt": {"screen": (-9, -255, 115)},
+    "door": {"handle": (70, -260, 30)},
+    "old_latch": {"latch": (75, -88, 32)},
+    "safe": {"dial": (0, -130, 50), "handle": (69, -120, 29)},
+    "vault_door": {"dial": (0, -280, 80)},
+    "clock": {"hands": (0, 0, 48)},
+}
+_HIGHLIGHT_PART_WORDS = {
+    "screen": "screen", "display": "screen",
+    "handle": "handle", "doorknob": "handle", "knob": "handle",
+    "latch": "latch", "lock": "latch",
+    "dial": "dial", "hands": "hands",
+}
+
+
+
 
 def _highlight_target(scene: dict, keyword: str) -> dict | None:
     """Resolve a highlight to one real staged object, never a guessed location.
@@ -221,6 +242,12 @@ def _highlight_target(scene: dict, keyword: str) -> dict | None:
     if not isinstance(items, list):
         return None
     preferred = staging.get("highlight_target")
+    part_name = staging.get("highlight_part")
+    if part_name is not None and not isinstance(part_name, str):
+        return None
+    part_name = part_name.strip().lower() if isinstance(part_name, str) else ""
+    if part_name and part_name not in ("screen", "handle", "latch", "dial", "hands"):
+        return None
     selected = None
     if type(preferred) is int and 0 <= preferred < len(items):
         selected = items[preferred]
@@ -268,14 +295,31 @@ def _highlight_target(scene: dict, keyword: str) -> dict | None:
         cx, cy = x * 1080, floor - lift - .5 * _HIGHLIGHT_HEIGHT.get(typ, 160) * size
     else:
         return None
-    # Circular highlight comfortably encloses the object silhouette.
-    radius = max(70, min(440, .57 * max(
-        _HIGHLIGHT_WIDTH.get(typ, 200) * size,
-        _HIGHLIGHT_HEIGHT.get(typ, 160) * size)))
+    # Exact SVG landmark for selected object part; preserve geometry through
+    # the object's own scaling and its camera layer. Never approximate a part.
+    geometry = _HIGHLIGHT_PARTS.get(typ, {}).get(part_name) if part_name else None
+    if part_name and geometry is None:
+        return None
+    if geometry:
+        dx, dy, part_radius = geometry
+        flip = -1 if selected.get("flip") and layer != "wall" else 1
+        cx += dx * size * flip
+        # Wall props are drawn around their center, unlike floor props whose
+        # origin is their base. For component details use the true local origin.
+        if layer == "wall":
+            cy += dy * size
+        else:
+            cy = floor - lift + dy * size
+        radius = max(28, min(210, part_radius * size))
+    else:
+        radius = max(70, min(440, .57 * max(
+            _HIGHLIGHT_WIDTH.get(typ, 200) * size,
+            _HIGHLIGHT_HEIGHT.get(typ, 160) * size)))
     if not (0 <= cx <= 1080 and 0 <= cy <= 1920):
         return None
     return {"x": round(cx / 1080, 4), "y": round(cy / 1920, 4),
-            "radius": round(radius), "target_type": typ, "target_layer": layer}
+            "radius": round(radius), "target_type": typ, "target_layer": layer,
+            **({"target_part": part_name} if part_name else {})}
 
 def _camera(pattern: str, dur: float, focus: tuple[float, float] | None, cue: float | None, hook: bool) -> list[dict]:
     W, H = 1080, 1920
