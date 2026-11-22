@@ -543,6 +543,7 @@ def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx
     claim_ids = set((scene.get("evidence_basis") or {}).get("claim_ids") or [])
     if (isinstance(requested, dict)
             and requested.get("type") in {"rotary_dial", "cipher_reveal", "evidence_seal"}
+            and requested.get("source_checked") is True
             and requested.get("claim_id") in claim_ids
             and isinstance(requested.get("trigger"), str)
             and requested.get("trigger")):
