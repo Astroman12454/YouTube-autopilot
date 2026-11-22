@@ -63,3 +63,20 @@ def test_discovered_is_not_sufficient_to_create_abstract_ink_blob():
         "environment":{"location":"rural yard"}}
     result=animation_director.plan_scene(sc,[],5,.12,"dread",0,{},[],None)
     assert "ink_morph" not in [a["type"] for a in result.get("actions",[])]
+
+
+
+def test_new_rural_set_items_exist_and_preserve_geometry_on_sanitization():
+    from collections import Counter
+    from video_engine.scene_director import FLOOR_TYPES, TOP_TYPES, WALL_TYPES, sanitize_spec
+    from video_engine.prop_support import support_plan
+    from video_engine.light_consistency import audit as audit_lights
+    known=set(FLOOR_TYPES)|set(TOP_TYPES)|set(WALL_TYPES)
+    for recipe in ("rural_farmhouse","country_yard","barn_loft"):
+        spec=recipe_spec(recipe)
+        assert all(p["type"] in known for p in spec["items"]),recipe
+        cleaned=sanitize_spec(spec,None)
+        assert cleaned is not None,recipe
+        assert not Counter(p["type"] for p in spec["items"])-Counter(
+            p["type"] for p in cleaned["items"]),recipe
+        support_plan(cleaned)  # should not raise on the prebuilt set
