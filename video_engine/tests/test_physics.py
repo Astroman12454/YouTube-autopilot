@@ -55,7 +55,7 @@ def test_carried_object_is_never_dropped():
     assert walk.get("carry") is True and walk.get("kind")
     src = (SRC / "ActorActions.tsx").read_text()
     assert "pose.arms = carryingArms" in src    # same contact constraints while idle and walking
-    assert "-300 + hb * 0.8 + 6" in src                                              # bajo la base real del objeto
+    assert "-300 + (px * Math.sin(angle) + py * Math.cos(angle)) * .8 + 6" in src  # rotated geometry matches object
 
 
 def test_run_crosses_the_frame_instead_of_freezing():
@@ -83,7 +83,7 @@ def test_floor_level_action_is_not_hidden_behind_the_foreground():
     s2d = (SRC / "Scene2D.tsx").read_text()
     assert s2d.count('layer="front" />') >= 2           # las dos rutas de render dibujan la capa delantera
     liv = (SRC / "Living.tsx").read_text()
-    assert 'a.layer !== "front"' in liv
+    assert 'a.layer === "front"' in liv and '(a.layer ?? "fg") !== layer' in liv
 
 
 def test_window_hand_rest_only_when_reachable():
@@ -227,7 +227,7 @@ def test_large_painting_grips_do_not_require_an_impossibly_long_arm():
     """El cuadro se sostiene desde el borde cercano, no el extremo inaccesible."""
     src = (SRC / "ActorActions.tsx").read_text()
     assert "gFar = grip(dir * (half - 6)" not in src
-    assert "gFar = grip(-dir * farInset" in src
+    assert "const gFar = takenGripAt(a, t, false)" in src and "Math.min(half * .35, 42)" in src
     painting_half = 120  # OBJ_DIM.painting; ancho completo = 240 px
     scale = 1.1
     # Separación horizontal entre el actor y los agarres, en espacio local.
@@ -263,9 +263,9 @@ def test_trunk_lid_opens_toward_near_actor_and_uses_same_rotation_for_hand():
 def test_large_carry_uses_both_grips_and_load_aware_posture():
     src = (SRC / "ActorActions.tsx").read_text()
     assert "const twoHanded = Boolean(a.carry) && (hw >= 65 || hb >= 65)" in src
-    assert "const support: [number, number]" in src
+    assert "const support = propGripLocal(-Math.min(hw * 0.7, 65), hb)" in src
     assert "pose.arms = carryingArms" in src
-    assert "pose.lean += 5" in src
+    assert "pose.lean = (pose.lean ?? 0) + 5" in src
     # Both hands are inside a 240px painting, in local coordinates of the held prop.
     center, half, scaled = 78, 120, 0.8
     near = center + min(18, half * scaled * 0.4)
@@ -300,7 +300,7 @@ def test_library_prop_width_contributes_to_collision_hull():
 
 def test_stash_wide_props_use_reachable_near_side_handholds():
     src = (SRC / "ActorActions.tsx").read_text()
-    assert "bx - Math.min(ow * 0.28, 34) * 0.8" in src
+    assert "bx - Math.min(ow * .28, 34) * .8" in src
     assert "bx + ow * 0.8 - 4" not in src
     # For a 240 px wide painting the far grip now stays on the actor side.
     width_half = 120
