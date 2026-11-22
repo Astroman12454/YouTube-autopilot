@@ -161,7 +161,7 @@
     "hook_text": "Six murders. One isolated farmhouse."
   },
   "narration": {
-    "full_text": "Six people were murdered at an isolated Bavarian farmhouse. The killings happened on the night of March thirty-first, nineteen twenty-two. Nobody discovered the bodies until April fourth, four days later. Then, during demolition in nineteen twenty-three, workers found the murder weapon. To this day, the Hinterkaifeck murders remain unsolved. Who was responsible?",
+    "full_text": "Six people were murdered at an isolated Bavarian farmhouse. The killings happened on the night of March thirty-first, nineteen twenty-two. Nobody discovered the bodies until April fourth, four days later. In 1923, demolition workers found the murder weapon. The Hinterkaifeck murders remain unsolved. Who was responsible?",
     "segments": [
       {
         "scene_id": "s01",
@@ -186,14 +186,14 @@
       },
       {
         "scene_id": "s04",
-        "text": "Then, during demolition in nineteen twenty-three, workers found the murder weapon.",
+        "text": "In 1923, demolition workers found the murder weapon.",
         "claim_ids": [
           "c08"
         ]
       },
       {
         "scene_id": "s05",
-        "text": "To this day, the Hinterkaifeck murders remain unsolved. Who was responsible?",
+        "text": "The Hinterkaifeck murders remain unsolved. Who was responsible?",
         "claim_ids": [
           "c10"
         ]
