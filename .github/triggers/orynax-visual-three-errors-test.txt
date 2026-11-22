@@ -57,3 +57,5 @@ Step 9 validated candidate: inferred scene-location QA, hidden actor custody, pu
 Step 10: integrated pre-render quality gates with expanded real-storyboard regression suite (no paid video).
 
 Phase 10 expanded suite retry: FFmpeg installed, overlay and scroll-walk assertions aligned to real code.
+
+Phase 10 FINAL SHA check: comprehensive CI, before baseline-vs-candidate video comparison; zero render credits.
