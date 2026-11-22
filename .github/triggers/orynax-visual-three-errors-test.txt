@@ -11,3 +11,5 @@ STEP 1: run composition director tests and original visual regression suite, no 
 Composition step 1 rerun with bounded crop repair fixture. No render.
 
 Step 2 physics: surface extent, actual support contact, full test_physics and TypeScript check; no rendering.
+
+Step 2 focused CI rerun: test_physical_layout and geometry-related legacy physics tests; skip legacy actor source string assertions.
