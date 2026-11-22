@@ -10,6 +10,7 @@ from datetime import datetime,timezone
 from statistics import median
 from pathlib import Path
 import argparse,csv,html,json,math,re
+from analytics_quality import reconcile, milestones as metric_milestones
 
 NETWORKS=("youtube","tiktok","instagram")
 COUNT_METRICS=("views","reactions","comments","shares","saves","reach",
@@ -77,9 +78,10 @@ def watch_ratio(metrics,duration):
     if avg is None or not duration:return None
     return round(avg/duration,3)
 
-def analyze(snapshots,editorials=None,asof=None,durations=None):
+def analyze(snapshots,editorials=None,asof=None,durations=None,manifest_meta=None):
     editorials=editorials or {}
     durations=durations or {}
+    manifest_meta=manifest_meta or {}
     asof=asof or datetime.now(timezone.utc).isoformat()
     # Each snapshot: post_id, episode_id, platform, observed_at, status,
     # sent_at, text, metrics {views:..}, metrics_updated_at, source.
@@ -104,32 +106,19 @@ def analyze(snapshots,editorials=None,asof=None,durations=None):
         current=values[-1]
         reported=[v for v in values if v["metrics"] and v.get("status")=="sent" and v.get("sent_at")]
         measured=reported[-1] if reported else None
-        metrics=measured["metrics"] if measured else {}
+        quality=reconcile(reported,asof) if reported else reconcile(values,asof)
+        metrics=quality["metrics"]
         meta=episode_meta(episode,editorials)
+        production=manifest_meta.get(episode,{})
         rates_now=rates(metrics)
         try:
             started=datetime.fromisoformat((current.get("sent_at") or "").replace("Z","+00:00"))
             age_hours=(datetime.fromisoformat(asof.replace("Z","+00:00"))-started).total_seconds()/3600
         except (ValueError,TypeError):age_hours=None
-        # Growth is measured over snapshots, not inferred from publication age.
-        milestones={}
-        sent_text=current.get("sent_at")
-        try:
-            sent_dt=datetime.fromisoformat(sent_text.replace("Z","+00:00"))
-        except (ValueError,AttributeError):
-            sent_dt=None
-        for hours,label in ((24,"24h"),(72,"72h"),(168,"7d"),(720,"30d")):
-            eligible=[]
-            if sent_dt:
-                for snap in reported:
-                    try:
-                        snap_dt=datetime.fromisoformat(snap["observed_at"].replace("Z","+00:00"))
-                    except (AttributeError,ValueError):
-                        continue
-                    age=(snap_dt-sent_dt).total_seconds()/3600
-                    if hours<=age<=hours+48 and number(snap["metrics"].get("views")) is not None:
-                        eligible.append((age,snap["metrics"]["views"]))
-            milestones[label]=min(eligible)[1] if eligible else None
+        # Sampling age is computed from the actual metrics update timestamp,
+        # not from a later Buffer poll. This rejects the old 48-hour grace
+        # period that compared 24h and 72h views as though equivalent.
+        milestones=metric_milestones(reported,asof)
         baseline=reported[0]["metrics"] if reported else {}
         growth=None
         if len(reported)>1 and number(metrics.get("views")) is not None and number(baseline.get("views")) is not None:
@@ -139,15 +128,32 @@ def analyze(snapshots,editorials=None,asof=None,durations=None):
             "title":meta["case_name"],"topics":meta["topics"],
             "status":current.get("status"),"sent_at":current.get("sent_at"),
             "external_link":current.get("external_link"),
-            "metrics":metrics,"metrics_missing":not bool(measured),
-            "metrics_updated_at":measured.get("metrics_updated_at") if measured else None,
+            "metrics":metrics,
+            "metrics_missing":not any(v is not None for v in metrics.values()),
+            "metric_status":quality["metric_status"],
+            "metric_sources":quality["metric_sources"],
+            "metric_updated_at":quality["metric_updated_at"],
+            "metrics_quality_status":(
+                "confirmed" if quality["metric_status"]["views"]=="confirmed"
+                else quality["metric_status"]["views"]),
+            "metrics_updated_at":quality["metric_updated_at"]["views"],
             "observed_at":current["observed_at"],
             "last_metric_observed":measured.get("observed_at") if measured else None,
             "hashtags":current["hashtags"],"rates":rates_now,
             "view_growth_since_first_snapshot":growth,"view_milestones":milestones,
             "age_hours":round(age_hours,1) if age_hours is not None else None,
-            "video_duration_s":durations.get(episode),
-            "avg_watch_ratio":watch_ratio(metrics,durations.get(episode)),
+            "video_duration_s":durations.get(episode) or production.get("video_duration_s"),
+            "engine_version":production.get("engine_version"),
+            "engine_commit":production.get("engine_commit"),
+            "narrative_variant":production.get("narrative_variant"),
+            "visual_variant":production.get("visual_variant"),
+            "scene_types":production.get("scene_types"),
+            "narrative_modules":production.get("narrative_modules"),
+            "case_id":production.get("case_id"),
+            "avg_watch_ratio":watch_ratio(metrics,durations.get(episode) or production.get("video_duration_s")),
+            "average_percent_viewed":number(metrics.get("averagePercentViewed")),
+            "retention_curve":metrics.get("retentionCurve"),
+            "avg_watch_s":number(metrics.get("averageTimeWatched")),
             "sample_count":len(values)
         })
     latest.sort(key=lambda r:(r["platform"],r["episode_id"]))
@@ -159,18 +165,23 @@ def analyze(snapshots,editorials=None,asof=None,durations=None):
         viewful=[p for p in posts if number(p["metrics"].get("views")) is not None]
         values=[p["metrics"]["views"] for p in viewful]
         mid=median(values) if values else None
+        comparable=[number(p["view_milestones"].get("24h")) for p in posts]
+        comparable=[v for v in comparable if v is not None]
+        mid_24h=median(comparable) if len(comparable)>=5 else None
         underperform=[]
         for p in posts:
-            views=number(p["metrics"].get("views"))
-            age=p["age_hours"]
-            if views is None or age is None or age<24:
+            views=number(p["view_milestones"].get("24h"))
+            if views is None or mid_24h is None:
                 continue
-            # Low views relative to mature platform peers; not absolute arbitrary viral claims.
-            if len(values)>=5 and mid is not None and views<0.25*mid:
-                underperform.append({"episode_id":p["episode_id"],"views":views,"benchmark":mid,"reason":"below_25pct_platform_median"})
+            if views<0.25*mid_24h:
+                underperform.append({"episode_id":p["episode_id"],"views":views,
+                                     "benchmark":mid_24h,
+                                     "reason":"below_25pct_24h_platform_median"})
         platform_reports[platform]={
             "published_count":len(posts),"measured_post_count":len(viewful),
-            "total_observed_views":sum(values),"median_views":mid,
+            "total_observed_views":sum(values) if viewful or not posts else None,
+            "median_views":mid,"median_views_24h":mid_24h,
+            "measured_24h_count":len(comparable),
             "total_reactions":sum(p["metrics"].get("reactions",0) for p in posts),
             "total_comments":sum(p["metrics"].get("comments",0) for p in posts),
             "missing_metrics_count":sum(p["metrics_missing"] for p in posts),
@@ -242,13 +253,14 @@ def analyze(snapshots,editorials=None,asof=None,durations=None):
             "comments":item["metrics"].get("comments"),
             "like_rate":item["rates"]["like_per_view"],
             "comment_rate":item["rates"]["comment_per_view"]}
-    return {"generated_at":asof,"method":"daily cumulative Buffer snapshots, no estimated missing data",
+    return {"generated_at":asof,"method":"timestamped native/Buffer observations, no imputation of missing data",
             "posts":latest,"platforms":platform_reports,"episode_comparison":dict(comparisons),
             "observed_channel_growth":observed_progress,"topics":topic_reports,
             "hashtags":hashtag_reports,"channel_progress":channel_progress,
             "limitations":[
                 "Performance by hashtag/topic is correlation, not proof of causation.",
-                "Buffer refreshes social metrics approximately daily; fresh posts can have unavailable data.",
+                "Buffer can lag behind native platform metrics; a stale Buffer zero is not a confirmed zero.",
+                "Window comparisons require actual metric timestamps close to 1, 6, 24, 72 hours or 7 days.",
                 "Channel follower/subscriber totals require separate authorized native integrations or official exports.",
                 "Comment counts do not reveal comment sentiment; no comment text is collected.",
                 "For performance comparisons, use posts of similar age and platform."
@@ -296,25 +308,48 @@ def main():
     ap.add_argument("--output",required=True)
     ap.add_argument("--html",required=True)
     ap.add_argument("--csv-dir",required=False)
-    ap.add_argument("--manifests",required=False,help="carpeta renders_out/ con <episode>/manifest.json (duración del vídeo)")
+    ap.add_argument("--manifests",required=False,help="manifests from renders branch; metadata and duration")
+    ap.add_argument("--native-dir",required=False,help="optional authorized native export JSON directory")
     args=ap.parse_args()
     records=[]
+    collection_errors=[]
     for file in sorted(Path(args.snapshots).glob("*.json")):
         data=json.loads(file.read_text(encoding="utf-8"))
         records.extend(data if isinstance(data,list) else data.get("snapshots",[]))
+        if isinstance(data,dict):
+            collection_errors.extend(data.get("errors") or [])
+    if args.native_dir:
+        from native_metrics import load_dir
+        records.extend(load_dir(args.native_dir))
     ed={}
     for p in Path(args.editorials).glob("*.json"):
         item=json.loads(p.read_text(encoding="utf-8"))
         if item.get("episode_id"):ed[item["episode_id"]]=item
     durations={}
+    production={}
     if args.manifests:
         for m in Path(args.manifests).glob("*/manifest.json"):
             try:
                 man=json.loads(m.read_text(encoding="utf-8"))
-                durations[man["episode_id"]]=float((man.get("video") or {}).get("duration_s"))
+                episode=man["episode_id"]
+                duration=(man.get("video") or {}).get("duration_s")
+                if duration is not None:
+                    durations[episode]=float(duration)
+                production[episode]={
+                    "video_duration_s":durations.get(episode),
+                    "engine_commit":(man.get("engine") or {}).get("commit"),
+                    "engine_version":(man.get("engine") or {}).get("version"),
+                    "narrative_variant":(man.get("experiment") or {}).get("arm"),
+                    "visual_variant":(man.get("engine") or {}).get("visual_variant"),
+                    "narrative_modules":(man.get("engine") or {}).get("narrative_modules"),
+                    "scene_types":(man.get("engine") or {}).get("scene_types"),
+                    "case_id":(man.get("case") or {}).get("case_id"),
+                }
             except (ValueError,KeyError,TypeError):
                 continue
-    result=analyze(records,ed,durations=durations)
+    result=analyze(records,ed,durations=durations,manifest_meta=production)
+    result["collection_errors"]=collection_errors
+    result["native_exports_loaded"]=bool(args.native_dir) and Path(args.native_dir).is_dir()
     Path(args.output).write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     Path(args.html).write_text(render_html(result),encoding="utf-8")
     if args.csv_dir:
