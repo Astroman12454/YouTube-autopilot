@@ -730,8 +730,14 @@ def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list
                 sc["board"].setdefault("type_reveal", True)
         if isinstance(sc.get("animation"), dict) and sc["animation"].get("version"):   # el storyboard manda
             sc["animation"] = sanitize(sc["animation"], dur)
-            possessions.clear()  # Externally authored actions are not an inference source.
-            cutaways = 0
+            if sc.get("shot_type", "reconstruction_3d") == "reconstruction_3d":
+                # Never infer custody from manually authored actor actions.
+                possessions.clear()
+                cutaways = 0
+            else:
+                cutaways += 1
+                if cutaways > _MAX_CUTAWAYS:
+                    possessions.clear()
             continue
         try:
             anim = plan_scene(sc, words_by_scene.get(sid, []), dur, lead, mood, idx, used, prev, prev_cam)
@@ -771,7 +777,13 @@ def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list
                         possessions[cast_id] = {k: event[k] for k in
                             ("cast_id", "kind", "portrait", "asset_file", "asset_w",
                              "asset_h", "look") if event.get(k) is not None}
-                cutaways = 0
+                # Non-actor reconstruction shots are not proof that someone
+                # still has the prop; treat them like intervening cutaways.
+                has_identified_actor = any(isinstance(v.get("cast_id"), str)
+                    for v in (a.get("actions") or []))
+                cutaways = 0 if has_identified_actor else cutaways + 1
+                if cutaways > _MAX_CUTAWAYS:
+                    possessions.clear()
             else:
                 possessions.clear()
             a = _follow_actor_camera(a, dur, bool(sc.get("_hook")))
