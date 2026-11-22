@@ -1,0 +1,75 @@
+name: ORYNAX Hinterkaifeck — one-off feature render
+run-name: "ORYNAX Hinterkaifeck | feature motor | ${{ github.run_number }}"
+on:
+  push:
+    branches:
+      - feature/orynax-truecrime-evidence-icons
+    paths:
+      - .github/triggers/hinterkaifeck-feature-render.txt
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: orynax-hinterkaifeck-feature-oneoff
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Checkout feature motor
+        uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: video_engine/requirements.txt
+      - name: Install video tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends ffmpeg espeak-ng fonts-dejavu-core
+          pip install -r video_engine/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: video_engine/render3d/package-lock.json
+      - name: Install Remotion and premium visual modules
+        working-directory: video_engine/render3d
+        run: |
+          npm ci --no-audit --no-fund
+          npm run setup:premium2d
+          npx remotion browser ensure
+      - name: TypeScript compile check before expensive rendering
+        working-directory: video_engine/render3d
+        run: npx tsc --noEmit
+      - name: Produce one complete 43-second Hinterkaifeck short
+        timeout-minutes: 45
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ORYNAX_ANIMATION: 'on'
+          ORYNAX_AV3: 'on'
+          ORYNAX_EXPERIMENTAL: '1'
+          IMAGE_BUDGET_USD: '0'
+        run: |
+          python -m video_engine.generator \
+            storyboards/2026-11-21-hinterkaifeck-murders-1922-01-en.json \
+            --provider render3d --runs-dir runs --allow-voice-fallback
+      - name: Upload private video for owner review (no publication)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orynax-hinterkaifeck-feature-${{ github.run_number }}
+          path: |
+            runs/*/output/final.mp4
+            runs/*/output/manifest.json
+            runs/*/output/contact_sheet.jpg
+            runs/*/output/cover.jpg
+            runs/*/output/subs.srt
+          if-no-files-found: warn
+          retention-days: 14
