@@ -72,6 +72,8 @@ streets). Never two "high" scenes in a row; alternate person / object / location
 LIGHT is the main tool to tell scenes apart. The episode mood is "{{mood}}": {{mood_hint}}. Choose a light type,
 a light colour (hex), shadow "soft" or "hard" and haze true/false for each scene, varied but within that mood.
 Keep one continuity anchor across the episode (a palette bias and 1–2 recurring props).
+Every bright window/lamplight/neon/television/police flash must match an actual present window or light-emitting prop at its x-position; otherwise use natural day/moon ambient light. Never choose a spotlight just because the mood is mysterious. No invented rays, police sirens or decorative lamps.
+
 
 Use the number of items that matches the density:
 interiors need at least 2 wall items and at least 2 large pieces of furniture; exteriors need a backdrop
@@ -258,11 +260,15 @@ def mood_light(spec: dict, mood: str | None) -> dict:
     m = MOOD_LIGHT.get(mood or "")
     if not m:
         return readable(spec)
-    li = spec.setdefault("light", {"type": m["type"], "x": 0.7})
-    if li.get("type") not in ("moon", "neon", "tv", "police") or li.get("type") == m["type"]:
-        li.setdefault("color", m["color"])   # luna, neón, tele y sirena conservan su color propio
-    li.setdefault("shadow", m["shadow"])
-    li.setdefault("haze", m["haze"] or spec.get("weather") == "fog")
+    li = spec.setdefault("light", {"type": "ambient", "x": .5})
+    if li.get("type") == "ambient":
+        # Color grade can establish dread without fabricating a spotlight.
+        li["shadow"], li["haze"] = "soft", False
+    else:
+        if li.get("type") not in ("moon", "neon", "tv", "police") or li.get("type") == m["type"]:
+            li.setdefault("color", m["color"])   # luna, neón, tele y sirena conservan su color propio
+        li.setdefault("shadow", m["shadow"])
+        li.setdefault("haze", m["haze"] or spec.get("weather") == "fog")
     spec.setdefault("tint", m["tint"])
     return readable(spec)
 
@@ -283,7 +289,15 @@ def enrich(spec: dict) -> dict:
             walls.append(add)
         if not any(i["type"] in ("table", "desk", "counter", "sofa", "bed", "cabinet", "bookshelf") for i in items):
             items.append({"type": "cabinet", "layer": "back", "x": 0.15, "scale": 1.0, "flip": False})
-        spec.setdefault("light", {"type": "lamp" if night else "window", "x": 0.7})
+        # Choose a light that can be traced to a real drawn fixture;
+        # mood alone is not permission to invent an off-screen lamp.
+        if "light" not in spec:
+            fixture = next((it for it in items if it["type"] in ("floor_lamp", "desk_lamp", "oil_lantern")), None)
+            window = next((it for it in items if it["layer"] == "wall"
+                           and it["type"] in ("window", "shutter_window", "blinds")), None)
+            source = fixture or window
+            spec["light"] = {"type": ("lamp" if fixture else "window" if window else "ambient"),
+                              "x": source["x"] if source else .5, "shadow": "soft", "haze": False}
     else:
         if spec.get("backdrop") in (None, "none"):
             spec["backdrop"] = "city" if any(i["type"] in ("car_sedan", "car_police", "van", "streetlamp", "hydrant",
@@ -293,7 +307,10 @@ def enrich(spec: dict) -> dict:
                           "layer": "back", "x": 0.85, "scale": 1.0, "flip": False})
             items.append({"type": "bush" if spec["backdrop"] != "city" else "trash_can",
                           "layer": "back", "x": 0.18, "scale": 1.0, "flip": False})
-        spec.setdefault("light", {"type": "moon" if night else "sun", "x": 0.8})
+        # The visible sky is a physically grounded source on exterior sets.
+        # A practical lamp is used only when it actually appears in the scene.
+        spec.setdefault("light", {"type": "moon" if night else "sun", "x": .8,
+                                  "shadow": "soft", "haze": False})
     return spec
 
 
