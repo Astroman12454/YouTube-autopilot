@@ -472,7 +472,7 @@ export const UnsolvedQuestions:React.FC<Props>=({data})=>{
       fontWeight:900,color:paper,opacity:halo,
       transform:"scale("+(0.7+halo*.3)+")"}}>?</div>
     {qs.map((n,i)=><Card key={n.id} x={105} y={715+i*190} w={870} h={145}
-      frame={f} start={marks[1]+i*10} small
+      frame={f} start={i===0 ? Math.max(1,marks[0]-4) : marks[1]+(i-1)*10} small
       border="#4d727c" bg="#1c3441">
       <Line text={"UNANSWERED "+(i+1)} color={copper} size={18}/>
       {itemLabel(n)}
