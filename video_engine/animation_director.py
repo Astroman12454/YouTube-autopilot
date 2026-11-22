@@ -58,7 +58,7 @@ RULES = [
     ("map_pin", ["map", "miles", "border", "traveled", "crossed", "flew", "landed"], 5),
     ("connect_line", ["linked", "connected", "traced", "tied", "matched", "clues", "evidence", "pattern", "lead"], 7),
     ("ink_morph", ["revealed", "discovered", "uncovered", "exposed"], 5),
-    ("evidence_highlight", ["dummy", "head", "pillow", "found", "discovered", "clue", "detail", "fingerprint", "proof", "mattock", "footprints", "tool"], 8),
+    ("evidence_highlight", ["computer", "monitor", "screen", "clock", "door", "keys", "fingerprint", "footprints", "mattock", "tool", "dummy", "head", "pillow", "found", "discovered", "clue", "detail", "proof"], 8),
     ("door_open", ["door", "entered", "broke in", "walked in", "opened", "vault", "inside"], 7),
     ("vehicle_pass", ["car", "truck", "van", "drove", "getaway", "vehicle", "highway", "taxi"], 7),
     ("flashlight_sweep", ["guard", "guards", "flashlight", "count", "checked", "patrol", "searched", "cell", "lantern", "inspected"], 6),
@@ -171,7 +171,8 @@ def _target(action: str, scene: dict) -> tuple[float, float]:
 # highlighted several centimetres away from the intended evidence.
 _HIGHLIGHT_TERMS = {
     "computer": ("monitor", "computer", "tv_crt", "laptop"),
-    "screen": ("monitor", "computer", "tv_crt"),
+    "monitor": ("monitor", "computer", "tv_crt", "laptop"),
+    "screen": ("monitor", "computer", "tv_crt", "laptop"),
     "fingerprint": ("fingerprint", "fingerprint_card"),
     "footprints": ("mud_tracks", "footprints"),
     "tool": ("farm_mattock", "toolbox", "tools"),
@@ -428,6 +429,13 @@ def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx
         hits = [kw for kw in kws if re.search(r"\b" + re.escape(kw) + r"(s|es|ed|d|ing)?\b", low)]
         if not hits:
             continue
+        if action == "evidence_highlight":
+            # A generic verb such as "found" must not displace a concrete
+            # object named later in the line. Only supported staged targets
+            # can acquire a circle; no object, no misleading annotation.
+            hits = [kw for kw in hits if _highlight_target(scene, kw) is not None]
+            if not hits:
+                continue
         timed = [(c, kw) for kw in hits if (c := _cue_time(kw, words, dur, lead)) is not None]
         cue, kw = min(timed) if timed else (round(min(dur * 0.35, dur - 0.9), 2), hits[0])   # la primera vez que se nombra
         score = prio + min(len(hits) - 1, 2) - (4 if action in prev else 0) - (3 * used.get(action, 0))
