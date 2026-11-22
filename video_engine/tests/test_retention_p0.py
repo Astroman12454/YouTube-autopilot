@@ -77,7 +77,7 @@ def test_b_arm_45_seconds_accepted_and_scored_against_40_to_50():
     r=retention.script_report(sb)
     assert r["target_s"]==[40.0,50.0]
     sb["experiment"]["arm"]="A"
-    with pytest.raises(StoryboardError,match="duración"):validate_storyboard(sb)
+    with pytest.raises(StoryboardError,match="experimento A"):validate_storyboard(sb)
 
 
 def test_generator_checks_narrative_before_provider_and_artwork():
