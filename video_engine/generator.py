@@ -364,7 +364,6 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
 
     # ilustraciones IA (solo con presupuesto explícito; si no, dibujo vectorial)
     if (sb.get("style") or {}).get("render_style") == "ai_illustrated":
-        import os
         from .image_scenes import generate as gen_images
         img_budget = float(os.environ.get("IMAGE_BUDGET_USD", "0") or 0)
         images, iinfo = gen_images(sb, run_dir / "work" / "images", img_budget, log)
