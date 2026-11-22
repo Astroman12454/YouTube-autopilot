@@ -61,3 +61,5 @@ Phase 10 expanded suite retry: FFmpeg installed, overlay and scroll-walk asserti
 Phase 10 FINAL SHA check: comprehensive CI, before baseline-vs-candidate video comparison; zero render credits.
 
 Murder preproduction pack: 20 case research outlines, 100 illustrative beats, 32 rendered set recipes, claim-backed actions, no media generation.
+
+Twenty-murder-case batch retry: correct locked-set guard import, compile new illustrated assets and motions.
