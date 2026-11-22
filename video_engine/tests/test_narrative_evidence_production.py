@@ -254,3 +254,17 @@ def test_real_legacy_claim_id_is_accepted_for_source_verified_v2():
     from video_engine.evidence_narrative_design import compile_render_payload
     got=compile_render_payload(sb,sb["scenes"][0])
     assert got["render_ready"] and got["module"]=="call_trace"
+
+
+
+def test_unsolved_scene_first_true_question_and_pin_sound_start_same_frame():
+    sb=fixture("unsolved_questions")
+    evidence_scenes.direct_evidence(sb)
+    events=evidence_motion.cues(sb["scenes"][0],4.3)
+    total=round(4.3*30)
+    first=max(1,max(3,int(total*.12+.5))-4)
+    assert events[0]["frame"]==first
+    assert abs(events[0]["at"]-first/30)<1e-9
+    assert len(events)==1
+    ts=(ROOT/"render3d/src/NarrativeEvidence.tsx").read_text(encoding="utf-8")
+    assert "i===0 ? Math.max(1,marks[0]-4)" in ts
