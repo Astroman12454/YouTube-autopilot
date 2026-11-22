@@ -1,0 +1,119 @@
+name: ORYNAX — Narrative v2 full-video QA (never publish)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/orynax-narrative-e2e.yml'
+      - 'video_engine/tests/fixtures/narrative_e2e_hinterkaifeck.json'
+      - '.github/triggers/orynax-narrative-e2e.txt'
+permissions:
+  contents: read
+concurrency:
+  group: orynax-narrative-e2e
+  cancel-in-progress: true
+jobs:
+  full-video-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: video_engine/render3d/package-lock.json
+      - name: Install no-credit render and QA dependencies
+        run: |
+          echo 'set man-db/auto-update false' | sudo debconf-communicate >/dev/null 2>&1 || true
+          sudo rm -f /var/lib/man-db/auto-update
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg espeak-ng fonts-dejavu-core
+          python -m pip install -q -r video_engine/requirements.txt
+          cd video_engine/render3d
+          npm ci --no-audit --no-fund
+          npm run setup:premium2d
+          npx remotion browser ensure
+      - name: Verify episode and real sourced evidence payloads before render
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from video_engine.validate import validate_storyboard
+          from video_engine.evidence_narrative_design import compile_render_payload
+          from video_engine.retention import story_director
+          sb=json.loads(Path("video_engine/tests/fixtures/narrative_e2e_hinterkaifeck.json").read_text())
+          validate_storyboard(sb)
+          modules=[]
+          for sc in sb["scenes"]:
+              if sc.get("narrative_evidence"):
+                  p=compile_render_payload(sb,sc)
+                  assert p["render_ready"],(sc["scene_id"],p)
+                  modules.append(p["module"])
+          assert set(modules)=={"timeline_build","unsolved_questions"},modules
+          assert not story_director(sb)["blocking"],story_director(sb)
+          assert sb["provenance"]["publication_allowed"] is False
+          print("Pre-render source, judicial-status and narrative QA PASS",modules)
+          PY
+      - name: Render a real 25-second video with Remotion, voice, subtitles and SFX
+        env:
+          ORYNAX_EXPERIMENTAL: '1'
+          ORYNAX_AV3: 'off'
+          IMAGE_BUDGET_USD: '0'
+          GEMINI_API_KEY: ''
+        run: |
+          mkdir -p /tmp/orynax-e2e
+          python -m video_engine.generator \
+            video_engine/tests/fixtures/narrative_e2e_hinterkaifeck.json \
+            --provider render3d \
+            --runs-dir /tmp/orynax-e2e \
+            --no-whisper \
+            --allow-voice-fallback > /tmp/orynax-e2e/render-log.txt 2>&1 || {
+              tail -n 100 /tmp/orynax-e2e/render-log.txt
+              exit 1
+            }
+          tail -n 35 /tmp/orynax-e2e/render-log.txt
+      - name: Verify exported MP4, audio, evidence modules and nonpublication
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          root=Path("/tmp/orynax-e2e/2026-11-22-hinterkaifeck-v2-e2e-demo-en/output")
+          manifest=json.loads((root/"manifest.json").read_text(encoding="utf-8"))
+          assert manifest["status"]=="succeeded",manifest.get("errors")
+          assert manifest["ready_for_publish"] is False
+          assert manifest["experimental"] is True
+          modules={s["module"] for s in manifest["engine"]["narrative_modules"]}
+          assert {"timeline_build","unsolved_questions"}<=modules,modules
+          video=root/"final.mp4"
+          assert video.exists() and video.stat().st_size>200000,video
+          result=json.loads(subprocess.check_output(
+              ["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(video)],
+              text=True))
+          codecs={s["codec_type"] for s in result["streams"]}
+          assert {"audio","video"}<=codecs,codecs
+          duration=float(result["format"]["duration"])
+          assert 24.5<=duration<=26.5,duration
+          assert (root/"contact_sheet.jpg").exists()
+          print("PASS exported non-publishable full MP4:",round(duration,2),
+                "seconds, audio+video",len(modules),"source-verified evidence modules")
+          print("Visual gate:",manifest.get("visual_gate",{}).get("passed"),
+                "Voice QA:",manifest.get("voice",{}).get("engines"),
+                "QA flags:",manifest.get("qa_live"))
+          PY
+      - name: Preserve proof-of-render; never upload or publish
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orynax-narrative-v2-e2e-private-qa
+          path: |
+            /tmp/orynax-e2e/render-log.txt
+            /tmp/orynax-e2e/*/output/manifest.json
+            /tmp/orynax-e2e/*/output/final.mp4
+            /tmp/orynax-e2e/*/output/contact_sheet.jpg
+            /tmp/orynax-e2e/*/output/subs.srt
+          if-no-files-found: warn
+          retention-days: 7
