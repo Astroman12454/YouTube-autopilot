@@ -1,0 +1,1 @@
+2026-11-22 — rerun source-verified 25-second e2e after fixing generator Python local-import shadowing. No production publishing.
