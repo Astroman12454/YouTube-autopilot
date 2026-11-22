@@ -26,7 +26,7 @@ MOVING = {"actor_walk", "actor_run", "figure_walk", "figures_cross"}
 SOLID = {"table", "desk", "counter", "bookshelf", "cabinet", "crate", "boxes", "barrel", "safe", "car_sedan", "car_police", "van",
          "file_boxes", "vault_door", "bed", "sofa", "podium", "phone_booth", "tent", "boat",
          "bench", "chair", "armchair", "tv_crt", "shredder", "stretcher", "dummy_bed", "coat_rack",
-         "horse_cart", "gas_streetlamp", "church_pew", "cinema_seats", "diner_booth", "chess_table", "garage_workbench"}
+         "wood_cabin", "period_shopfront", "horse_cart", "gas_streetlamp", "church_pew", "cinema_seats", "diner_booth", "chess_table", "garage_workbench"}
 # Normalized collision half-widths for floor-layer props; previously unlisted
 # objects defaulted to 0.08 and narrow props like benches could be crossed.
 SOLID_HALF = {"car_sedan": 0.2, "car_police": 0.2, "van": 0.22, "bed": 0.16, "sofa": 0.14,
