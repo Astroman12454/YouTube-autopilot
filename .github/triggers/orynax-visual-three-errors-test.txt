@@ -51,3 +51,5 @@ Step 8 final: validate duo/triptych onset and complete AV sync regressions.
 Step 9: per-character custody tracking, acting identity and same-set consistency, no paid video render.
 
 Step 9 final verification: publisher gate blocks unresolved high-risk continuity; no video renders.
+
+Step 9 validated candidate: inferred scene-location QA, hidden actor custody, publisher block, all step9 tests.
