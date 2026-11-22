@@ -47,3 +47,5 @@ Step 8: audiovisual evidence timing and cut-boundary QA, no video credits, no ma
 Step 8 retry: install numpy in regression runner for waveform tests.
 
 Step 8 final: validate duo/triptych onset and complete AV sync regressions.
+
+Step 9: per-character custody tracking, acting identity and same-set consistency, no paid video render.
