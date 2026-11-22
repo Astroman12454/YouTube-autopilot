@@ -37,12 +37,12 @@ def room(items, *, wall="plain", floor="wood", when="day", fixture="window",
 
 
 def outside(items, *, when="night", backdrop="suburb", ground="street", tone="#34383b",
-            lighting=None):
+            lighting=None, light_x=.75):
     return {
         "kind": "exterior", "time": when, "weather": "clear", "density": "medium",
         "floor": {"style": ground, "color": tone}, "backdrop": backdrop,
         "light": {"type": lighting or ("moon" if when == "night" else "sun"),
-                  "x": .75, "shadow": "soft", "haze": False},
+                  "x": light_x, "shadow": "soft", "haze": False},
         "items": list(items),
     }
 
@@ -58,11 +58,11 @@ RECIPE_SPECS = {
     "historic_street": outside([it("gas_streetlamp", "back", .19, .75),
                                 it("period_shopfront", "back", .73, .8),
                                 it("fence", "mid", .17, .4)],
-                               when="night", backdrop="suburb"),
+                               when="night", backdrop="suburb", lighting="lamp", light_x=.19),
     "gaslit_street": outside([it("gas_streetlamp", "back", .18, 1.05),
                               it("period_shopfront", "back", .74, .79),
                               it("fence", "mid", .44, .36)],
-                             when="night", backdrop="suburb", lighting="moon"),
+                             when="night", backdrop="suburb", lighting="lamp", light_x=.18),
     "midcentury_street": outside([it("car_sedan", "mid", .67, .72),
                                   it("streetlamp", "back", .14, .75),
                                   it("fence", "mid", .25, .44)],
