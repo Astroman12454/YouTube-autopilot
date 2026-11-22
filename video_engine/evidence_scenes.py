@@ -76,9 +76,10 @@ def _family(scene: dict) -> str:
         # A link is meaningful only when it explicitly connects both real
         # supplied clues. Invalid legacy indices must not choose this layout.
         linked = any(
-            isinstance(link, (list, tuple)) and len(link) == 2
-            and set(link) == {0, 1} for link in (board.get("links") or [])
-            if all(type(n) is int for n in link) if isinstance(link, (list, tuple))
+            len(link) == 2 and all(type(n) is int for n in link)
+            and set(link) == {0, 1}
+            for link in (board.get("links") or [])
+            if isinstance(link, (list, tuple))
         )
         if count == 2 and linked:\n            return "evidence_duo"\n        return "evidence_board" if count >= 3 else "case_file"
     raise ValueError(f"Unsupported evidence shot: {shot}")
