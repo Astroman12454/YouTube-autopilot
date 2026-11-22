@@ -86,6 +86,12 @@ jobs:
           assert manifest["status"]=="succeeded",manifest.get("errors")
           assert manifest["ready_for_publish"] is False
           assert manifest["experimental"] is True
+          # A completed export is not an approved visual. Near-empty frames
+          # and clipped narration now fail this actual-video acceptance test.
+          assert manifest.get("visual_gate",{}).get("passed") is True, (
+              "Rendered documentary visual QA rejected", manifest.get("visual_gate"))
+          assert manifest.get("voice",{}).get("overflow") is False, (
+              "Narration outlasts the edit", manifest.get("voice"))
           modules={s["module"] for s in manifest["engine"]["narrative_modules"]}
           assert {"timeline_build","unsolved_questions"}<=modules,modules
           video=root/"final.mp4"
