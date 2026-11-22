@@ -49,11 +49,24 @@ def build(sb):
     if len(summary)<20:raise ValueError("Summary incomplete")
     tag=hashtag(title)
     suffix=title.split("(")[0].strip(" .—-:")
-    yt=("The "+suffix+": The Documented Case")[:98]
-    tt=("Inside the "+suffix+" investigation")[:110]
-    ig=("ORYNAX Case Files: "+suffix)[:110]
+    # Three network-specific titles chosen only from verified historical
+    # claims. Never repeat generic "The Documented Case" filler, manufacture
+    # a mystery, append unsourced superlatives or slice a historical sentence
+    # halfway through a word.
+    distinct=[]
+    for fact in verified:
+        value=fact.rstrip(" .!?")
+        if 16<=len(value)<=94 and value.lower() not in {x.lower() for x in distinct}:
+            distinct.append(value)
+    if len(distinct)<3:
+        raise ValueError("Need at least three distinct concise source-backed facts for platform titles")
+    selected=distinct[:3]
+    yt=selected[0] + (" — "+suffix if len(selected[0])+len(suffix)+3<=98 else "")
+    tt=selected[1]
+    ig=selected[2]
     hooks={"youtube":yt,"tiktok":tt,"instagram":ig}
-    if len(set(hooks.values()))!=3:raise ValueError("Hooks not distinct")
+    if len(set(hooks.values()))!=3:
+        raise ValueError("Source-backed platform headlines are not distinct")
     return {
         "episode_id":ep,"brand":"ORYNAX","language":"en","editorial_approved":False,
         "case_name":title,"verified_summary":summary,"sources":source_urls,
