@@ -246,14 +246,23 @@ export function takenGripAt(a: AA, t: number, near = true): [number, number] {
   return [fx + px * Math.cos(angle) - py * Math.sin(angle),
           fy + px * Math.sin(angle) + py * Math.cos(angle)];
 }
+/** Position of the performer at the end of pickup, in scene pixels.
+ * Exposed so a linked carry-walk can begin without teleporting the actor. */
+export function takeActorAt(a: AA, t: number): [number, number] {
+  const {ox, u} = takeState(a, t);
+  const scale = a.scale ?? 1.1, dir = (a.face ?? 1);
+  const half = objDim(a)[0];
+  const standX = ox - dir * (half + 65) * scale;
+  const approach = io(seg(u, 0, .2)), back = io(seg(u, .5, .75));
+  return [lerp(standX - dir * 210 * scale, standX, approach) - dir * 70 * scale * back,
+          (a.y ?? .8) * H];
+}
+
 function actorTake(a: AA, t: number) {
   const s = a.scale ?? 1.1, dir = (a.face ?? 1) as 1 | -1, seed = a.seed ?? 3;
   const { ox, fx, fy, rot, u, wall } = takeState(a, t);
-  const half = objDim(a)[0];                 // las manos agarran los bordes reales del objeto (antes 60 px fijos)
-  const standX = ox - dir * (half + 65) * s;
   const approach = io(seg(u, 0, 0.2)), back = io(seg(u, 0.5, 0.75));
-  const ax = lerp(standX - dir * 210 * s, standX, approach) - dir * 70 * s * back;
-  const ay = (a.y ?? 0.8) * H;
+  const [ax, ay] = takeActorAt(a, t);
   // Both hands and the detail tracker use the same rotated prop anchor.
   const gNear = takenGripAt(a, t);
   const gFar = takenGripAt(a, t, false);
