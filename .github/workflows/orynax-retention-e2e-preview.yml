@@ -82,6 +82,10 @@ jobs:
               raise SystemExit("E2E export did not complete; manifest uploaded for review")
           if result.get("ready_for_publish"):
               raise SystemExit("Offline test must never receive production publication authorization")
+          if result.get("voice",{}).get("overflow"):
+              raise SystemExit("QA rejected: narration overran the final video")
+          if result.get("visual_gate",{}).get("passed") is not True:
+              raise SystemExit("QA rejected: rendered video has blank or illegible scenes")
           path = Path(result["video"]["path"])
           if not path.is_file() or path.stat().st_size < 200_000:
               raise SystemExit("Finished video artifact missing or invalid")
