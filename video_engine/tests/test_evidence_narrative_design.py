@@ -97,7 +97,7 @@ def test_all_ten_modules_have_named_requirements_and_no_fake_screen_capture():
                 "object_reveal", "layout_explain", "real_connection_board",
                 "contradiction_compare", "media_escalation", "unsolved_questions"}
     assert {m["id"] for m in cfg["modules"]} == expected
-    assert cfg["status"] == "DESIGN_CONTRACT_ONLY_NOT_RENDER_IMPLEMENTED"
+    assert cfg["status"] == "RENDERER_IMPLEMENTED_CLAIM_GATED_AWAITING_VISUAL_ACCEPTANCE"
     for m in cfg["modules"]:
         assert m["required"] and m["question"] and m["visual_output"]
         assert m["animation_beats"] and m["sfx"] and m["guards"] and m["fallback"]
