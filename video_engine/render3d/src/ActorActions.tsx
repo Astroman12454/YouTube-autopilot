@@ -139,7 +139,7 @@ function actorWalk(a: AA, t: number) {
   if (a.carry) {
     pose.arms = carryingArms;  // support grip remains locked through every stride and at rest
     if (twoHanded) {
-      pose.lean += 5;  // counterbalance large objects with the torso, never the feet
+      pose.lean = (pose.lean ?? 0) + 5;  // preserve balance even when the base pose has no lean
       pose.legs = pose.legs.map(([th, kn]) => [th * 0.84, kn - 7]) as Pose["legs"];
     }
   }
