@@ -103,6 +103,23 @@ const FLOOR: Record<string, (c: string, t: number) => React.ReactNode> = {
   old_latch: (c) => <g stroke={INK} strokeWidth={5}><rect x={-110} y={-130} width={220} height={130} fill={c} />
     <rect x={-100} y={-100} width={170} height={22} fill="#a29a80" /><circle cx={75} cy={-88} r={17} fill="#34302a" /></g>,
   // Reusable murder-case scenery: neutral silhouettes, no simulated violence.
+  wood_cabin: (c) => <g stroke={INK} strokeWidth={7}>
+    <path d="M -330 -455 L 0 -700 L 330 -455 Z" fill="#332a25"/>
+    <rect x={-294} y={-460} width={588} height={460} fill={c}/>
+    {Array.from({length:13}).map((_,i)=><line key={i} x1={-286} y1={-430+i*36} x2={286} y2={-430+i*36} stroke={shade(c,.7)} strokeWidth={8}/>)}
+    <rect x={-85} y={-245} width={170} height={245} fill="#312b27"/>
+    <rect x={-236} y={-370} width={110} height={120} fill="#222d37"/>
+    <path d="M -232 -310 H -128 M -181 -367 V -250" stroke="#99856a" strokeWidth={8}/>
+    <rect x={-314} y={-20} width={628} height={20} fill="#5d5144"/>
+  </g>,
+  period_shopfront: (c) => <g stroke={INK} strokeWidth={7}>
+    <rect x={-330} y={-530} width={660} height={530} fill={c}/>
+    <rect x={-270} y={-385} width={285} height={325} fill="#394c52"/>
+    <rect x={65} y={-385} width={200} height={385} fill="#4b342c"/>
+    <rect x={-350} y={-557} width={700} height={88} fill="#716049"/>
+    <path d="M -336 -460 L -265 -403 L -194 -460 L -123 -403 L -52 -460 L 19 -403 L 90 -460 L 161 -403 L 232 -460 L 315 -403" fill="none" stroke="#d9b996" strokeWidth={22}/>
+    <path d="M -121 -385 V -60 M -265 -225 H 15" stroke="#a0a9a3" strokeWidth={12}/>
+  </g>,
   horse_cart: (c) => <g stroke={INK} strokeWidth={7}>
     <path d="M -310 -135 L 240 -135 L 190 -285 L -240 -285 Z" fill={c} />
     <rect x={-250} y={-305} width={440} height={28} fill={shade(c, 1.13)} />
