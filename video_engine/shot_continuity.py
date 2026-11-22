@@ -213,3 +213,18 @@ def audit_episode(sb: dict, *, authored_animation_ids: set[str] | None = None) -
 
     return {"scenes_checked": len(scenes), "issues": issues,
             "repairs": repairs, "high_risk": sum(x["severity"] == "high" for x in issues)}
+
+
+
+def blocking_findings(report: dict | None) -> list[dict]:
+    """Publication gate: never approve unresolved high-risk continuity.
+
+    Unlike routine QA warnings, a confirmed conflict in author-locked identity
+    or explicitly continuous set definition must be reviewed before upload.
+    """
+    issues = (report or {}).get("issues") or []
+    return [
+        {"code": "C09", "scene_id": w["scene_id"], "severity": "blocking",
+         "detail": f"continuidad cinematográfica ({w['code']}): {w['detail']}"}
+        for w in issues if w.get("severity") == "high"
+    ]
