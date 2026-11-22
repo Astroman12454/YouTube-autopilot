@@ -59,3 +59,5 @@ Step 10: integrated pre-render quality gates with expanded real-storyboard regre
 Phase 10 expanded suite retry: FFmpeg installed, overlay and scroll-walk assertions aligned to real code.
 
 Phase 10 FINAL SHA check: comprehensive CI, before baseline-vs-candidate video comparison; zero render credits.
+
+Murder preproduction pack: 20 case research outlines, 100 illustrative beats, 32 rendered set recipes, claim-backed actions, no media generation.
