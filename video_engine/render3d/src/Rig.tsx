@@ -206,8 +206,8 @@ export const RIG_WORLD: Record<string, (a: Action, t: number) => React.ReactNode
     const mix = (u:number,v:number) => u + (v-u)*weight;
     const pose: Pose = {
       lean:mix(rest.lean,raw.lean), head:mix(rest.head ?? 0,raw.head ?? 0),
-      leg: rest.leg.map((v,i)=>[mix(v[0],raw.leg[i][0]),mix(v[1],raw.leg[i][1])]),
-      arm: rest.arm.map((v,i)=>[mix(v[0],raw.arm[i][0]),mix(v[1],raw.arm[i][1])]),
+      leg: rest.leg.map((v,i): [number,number] => [mix(v[0],raw.leg[i][0]),mix(v[1],raw.leg[i][1])]),
+      arm: rest.arm.map((v,i): [number,number] => [mix(v[0],raw.arm[i][0]),mix(v[1],raw.arm[i][1])]),
     };
     return <RigFigure look={lookAt(a, 0)} t={t} seed={4} pose={pose} x={x} y={y} s={a.scale ?? 0.8} face={(a.x2 ?? 0.82)>=(a.x ?? 0.17)?1:-1} rim="#d1b68f"/>;
   },
