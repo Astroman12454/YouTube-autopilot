@@ -10,7 +10,7 @@
 import React from "react";
 import { Easing, interpolate } from "remotion";
 import { RIG_WORLD } from "./Rig";
-import { ACTOR_WORLD, actorWalkX, takenObjectAt, stashObjectAt, objDim } from "./ActorActions";
+import { ACTOR_WORLD, actorWalkX, takenObjectAt, stashObjectAt, objDim, carriedHandAt } from "./ActorActions";
 import { ACTOR_MORE } from "./ActorMore";
 import { MorphInk2D } from "./MorphInk2D";
 import type { AtmosEntry } from "./Atmos";
@@ -383,6 +383,12 @@ const trackedHighlight = (a: Action, actions: Action[], t: number): Action | nul
       radius: a.radius ?? Math.max(65, Math.min(360, Math.hypot(hw, hh) * .95))};
   }
   if (followed.type === "actor_walk") {
+    // The hand detail is only valid if the actor really carries an object.
+    // Otherwise do not draw a guess over a walking person's arm.
+    if (a.target_part === "hand") {
+      const hand = carriedHandAt(followed, t);
+      return hand ? {...a, x: hand[0] / W, y: hand[1] / H, radius: a.radius ?? 34} : null;
+    }
     const px = actorWalkX(followed, t), scale = followed.scale ?? .95;
     if (followed.carry) {
       const face = (followed.x2 ?? .8) >= (followed.x ?? .2) ? 1 : -1;
