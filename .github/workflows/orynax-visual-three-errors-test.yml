@@ -2,9 +2,21 @@ name: ORYNAX — Visual regressions (no video render)
 on:
   push:
     branches:
+      - main
       - feature/orynax-truecrime-evidence-icons
     paths:
       - .github/triggers/orynax-visual-three-errors-test.txt
+      - .github/workflows/orynax-visual-three-errors-test.yml
+      - video_engine/evidence_narrative_design.py
+      - video_engine/evidence_scenes.py
+      - video_engine/evidence_motion.py
+      - video_engine/story_builder.py
+      - video_engine/providers/render3d.py
+      - video_engine/render3d/src/NarrativeEvidence.tsx
+      - video_engine/render3d/src/Board2D.tsx
+      - video_engine/tests/test_narrative_evidence_production.py
+      - video_engine/tests/test_evidence_duo.py
+  workflow_dispatch:
 permissions:
   contents: read
   issues: write
@@ -45,6 +57,7 @@ jobs:
             video_engine/tests/test_release_audit_step10.py \
             video_engine/tests/test_murder_case_pack.py \
             video_engine/tests/test_evidence_narrative_design.py \
+            video_engine/tests/test_narrative_evidence_production.py \
             video_engine/tests/test_actor2d.py \
             video_engine/tests/test_stage_guard.py \
             video_engine/tests/test_av3.py \
