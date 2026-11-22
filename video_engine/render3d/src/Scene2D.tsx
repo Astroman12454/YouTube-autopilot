@@ -949,7 +949,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
     panX = 0; fx = W / 2 + ck.x; fy = H * 0.55 + ck.y;
   }
   // entrada: golpe de zoom corto en lugar de fundido a negro (mantiene el ritmo); el primer plano, más fuerte
-  const kick = props.hook ? 0.22 : 0.08;
+  // Keyframed cameras already encode their own zoom: stacking a 22% hook punch\n  // with a close-up can clip actors and archival evidence on portrait screens.\n  const kick = ck ? (props.hook ? 0.055 : 0.025) : props.hook ? 0.13 : 0.06;
   const punch = 1 + kick * (1 - Easing.out(Easing.cubic)(Math.min(1, frame / (props.hook ? 10 : 7))));
   const tense = ["dread", "psycho", "mystery", "noir"].includes(props.mood ?? "dread");
   const hand = (tense ? 2.4 : 1.4) * (Math.sin(frame * 0.13) + 0.6 * Math.sin(frame * 0.31 + 1.3));   // cámara en mano sutil
