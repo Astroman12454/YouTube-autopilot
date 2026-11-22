@@ -235,3 +235,22 @@ def test_production_generator_validates_v2_before_spending_and_independent_of_ac
     assert 'return finish("invalid")' in generator
     assert 'from .evidence_scenes import direct_evidence' in generator
     assert 'direct_evidence(sb, history_path=' in generator
+
+
+
+def test_source_backed_long_statement_is_rejected_not_silently_truncated():
+    sb=fixture("contradiction_compare")
+    sb["claims"][0]["text"]="A very long documented statement, " + ("with precise wording " * 6)
+    from video_engine.evidence_narrative_design import compile_render_payload
+    got=compile_render_payload(sb,sb["scenes"][0])
+    assert got["render_ready"] is False
+    assert "cut" in got["reason"]
+
+
+def test_real_legacy_claim_id_is_accepted_for_source_verified_v2():
+    sb=fixture("call_trace")
+    for claim in sb["claims"]:
+        claim["id"]=claim.pop("claim_id")
+    from video_engine.evidence_narrative_design import compile_render_payload
+    got=compile_render_payload(sb,sb["scenes"][0])
+    assert got["render_ready"] and got["module"]=="call_trace"
