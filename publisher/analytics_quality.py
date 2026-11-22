@@ -109,7 +109,13 @@ def reconcile(rows, asof):
         ), reverse=True)
         winner = pool[0]
         state = quality(winner, name, asof)
-        values[name] = winner["metrics"].get(name) if state == "confirmed" else None
+        # A positive last-known metric remains an observed historical
+        # count, explicitly tagged delayed. A delayed zero is not proof of
+        # zero audience and therefore stays unavailable for rankings.
+        raw = winner["metrics"].get(name)
+        values[name] = raw if state == "confirmed" or (
+            state == "delayed" and isinstance(raw, (int, float))
+            and not isinstance(raw, bool) and raw > 0) else None
         status[name] = state
         sources[name] = winner.get("source")
         updated[name] = winner.get("metrics_updated_at")
