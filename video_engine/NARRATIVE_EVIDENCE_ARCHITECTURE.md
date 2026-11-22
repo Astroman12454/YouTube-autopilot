@@ -76,7 +76,7 @@ Propuesta de campo **nuevo y opcional** por escena. No sustituir silenciosamente
       {
         "from": "n1",
         "to": "n2",
-        "type": "connected_to",
+        "type": "message_about",
         "claim_id": "c03",
         "label": "Message concerned appointment"
       }
