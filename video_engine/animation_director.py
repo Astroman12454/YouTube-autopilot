@@ -351,9 +351,17 @@ def _camera(pattern: str, dur: float, focus: tuple[float, float] | None, cue: fl
         fy = (focus[1] - .55) * H * .40
         return [{"t": 0, "zoom": 1.08, "x": 0, "y": 0},
                 {"t": dur, "zoom": 1.25, "x": fx, "y": fy, "ease": "inOut"}]
-    if hook:  # primer plano: entra cerca y se abre, para enseñar el lugar en <1 s y luego empujar
-        return [{"t": 0, "zoom": 1.32, "x": 0, "y": -40}, {"t": min(1.2, dur * 0.35), "zoom": 1.1, "x": 0, "y": 0, "ease": "out"},
-                {"t": dur, "zoom": 1.2, "x": 0, "y": -30, "ease": "inOut"}]
+    if hook:
+        # The first shot should be immediately readable, not a blind 1.32x
+        # crop + an additional Remotion punch. Use only a moderate reveal when
+        # the physical subject is known; hold more context when it is not.
+        fx = (focus[0] - .5) * W * .32 if focus else 0
+        fy = (focus[1] - .55) * H * .25 if focus else 0
+        start_zoom = 1.22 if focus else 1.12
+        return [{"t": 0, "zoom": start_zoom, "x": fx, "y": fy},
+                {"t": min(1.2, dur * .35), "zoom": 1.08, "x": 0, "y": 0, "ease": "out"},
+                {"t": dur, "zoom": 1.18 if focus else 1.1,
+                 "x": fx * .6, "y": fy * .6, "ease": "inOut"}]
     if pattern == "reveal" and focus and cue is not None:
         fx, fy = (focus[0] - 0.5) * W * 0.55, (focus[1] - 0.55) * H * 0.45
         t0 = max(0.0, cue - 0.25)
