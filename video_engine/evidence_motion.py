@@ -15,6 +15,57 @@ FAMILIES = {"case_file", "evidence_board", "evidence_duo", "evidence_triptych",
 def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
     board = scene.get("board") or {}
     family = board.get("evidence_family")
+    v2 = board.get("narrative_v2")
+    if isinstance(v2, dict) and v2.get("version") == 2:
+        # Identical onset formulas to NarrativeEvidence.tsx/narrativeBeatFrames.
+        # Distinct semantics have distinct *visible* card / pin / highlight
+        # entrances. Do not play an orphan ring, explosion or fake radio clip.
+        total = max(1, math.floor(max(duration, .1) * fps + .5))
+        f0, f1, f2 = [
+            max(3, math.floor(total * ratio + .5)) for ratio in (.12, .38, .65)
+        ]
+        module = v2.get("module")
+        valid = {
+            "timeline_build", "map_route", "document_reveal", "call_trace",
+            "object_reveal", "layout_explain", "real_connection_board",
+            "contradiction_compare", "media_escalation", "unsolved_questions"
+        }
+        if module not in valid:
+            return []
+        events = []
+        def emit(frame, sound, gain=.09):
+            if 0 <= frame < total:
+                events.append({"frame": frame, "at": frame / fps,
+                               "sound": sound, "gain": gain})
+        nodes = (v2.get("nodes") or [])
+        if module in ("timeline_build", "map_route", "layout_explain",
+                      "media_escalation"):
+            limit = 4 if module == "timeline_build" else 3
+            gap = 12 if module == "layout_explain" else 13
+            for i in range(min(limit, len(nodes))):
+                emit(f0 + i * gap, "pin" if module in ("timeline_build", "map_route") else "paper", .08)
+            if module == "layout_explain" and v2.get("relations"):
+                emit(f2, "pin", .07)
+            if module == "map_route" and v2.get("draw_route"):
+                emit(f2, "pin", .07)
+        elif module == "document_reveal":
+            emit(f0, "paper", .11)
+            emit(f1, "pin", .07)  # sourced quotation becomes visible
+        elif module == "call_trace":
+            emit(f0, "paper", .08)
+            emit(f1, "pin", .08)  # on-screen phone waveform, not a fake ring
+        elif module == "object_reveal":
+            emit(f0, "paper", .07)
+            emit(f1, "pin", .08)  # visible focus ring
+        elif module in ("real_connection_board", "contradiction_compare"):
+            emit(f0, "paper", .08)
+            emit(f1, "paper", .08)
+            emit(f2, "pin", .09)
+        elif module == "unsolved_questions":
+            emit(f0, "pin", .08)
+            for i in range(min(3, len(nodes))):
+                emit(f1 + i * 10, "pin", .08)
+        return sorted(events[:24], key=lambda x: x["frame"])
     if family not in FAMILIES:
         return []
     count_frames = max(1, round(max(duration, .1) * fps))
