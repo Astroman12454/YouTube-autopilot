@@ -248,15 +248,33 @@ export const CallTrace:React.FC<Props>=({data})=>{
     <Card x={128} y={465} w={824} h={715} frame={f} start={marks[0]}>
       <Line text={"RECORDED "+chan} color={cyan} size={27}/>
       <svg width={700} height={340} viewBox="0 0 700 340">
-        <g transform="translate(206 35)">
-          <path d="M 35 142 Q 140 12 245 142 L 235 182 Q 140 92 45 182 Z" stroke="#eac899"
-            fill="#c99861" strokeWidth={10} strokeLinejoin="round"/>
-          <rect x={65} y={160} width={153} height={110} rx={22} fill="#3b5261" stroke="#abbdc3" strokeWidth={8}/>
-          <circle cx={141} cy={210} r={39} fill="#152937" stroke="#e0bd82" strokeWidth={8}/>
-          <circle cx={141} cy={210} r={11} fill="#e0bd82"/>
-        </g>
-        {[0,1,2].map((i)=><path key={i} d={"M "+(455+i*34)+" "+(108-i*18)+" Q "+(575+i*18)+" 140 "+(455+i*34)+" "+(230+i*18)}
-          fill="none" stroke={cyan} strokeWidth={7} opacity={pulse*(1-i*.24)}/>)}
+        {chan==="TELEPHONE"?<g>
+          <g transform="translate(206 35)">
+            <path d="M 35 142 Q 140 12 245 142 L 235 182 Q 140 92 45 182 Z"
+              stroke="#eac899" fill="#c99861" strokeWidth={10} strokeLinejoin="round"/>
+            <rect x={65} y={160} width={153} height={110} rx={22}
+              fill="#3b5261" stroke="#abbdc3" strokeWidth={8}/>
+            <circle cx={141} cy={210} r={39} fill="#152937" stroke="#e0bd82" strokeWidth={8}/>
+            <circle cx={141} cy={210} r={11} fill="#e0bd82"/>
+          </g>
+          {[0,1,2].map(i=><path key={i} d={"M "+(455+i*34)+" "+(108-i*18)+
+            " Q "+(575+i*18)+" 140 "+(455+i*34)+" "+(230+i*18)}
+            fill="none" stroke={cyan} strokeWidth={7} opacity={pulse*(1-i*.24)}/>)}
+        </g>:chan==="MESSAGE"?<g>
+          <rect x={145} y={30} width={410} height={280} rx={35} fill="#34576a"
+            stroke="#aacad0" strokeWidth={9}/>
+          <rect x={175} y={78} width={260} height={36} rx={18} fill={cyan} opacity={pulse}/>
+          <rect x={175} y={144} width={335} height={28} rx={12} fill="#d6dce0" opacity={pulse}/>
+          <path d="M 220 310 L 185 335 L 188 291" fill="#34576a" stroke="#aacad0" strokeWidth={6}/>
+        </g>:<g>
+          <rect x={105} y={30} width={490} height={285} rx={8} fill="#e9dfc9"
+            stroke="#b9a381" strokeWidth={8}/>
+          {chan==="LETTER"?<path d="M 105 30 L 350 186 L 595 30"
+            fill="none" stroke="#90785a" strokeWidth={9}/>:
+            <g><rect x={150} y={76} width={250} height={25} fill="#897b65"/>
+              {[0,1,2].map(i=><rect key={i} x={150} y={139+i*47}
+                width={330-i*55} height={13} fill="#a2a19a" opacity={pulse}/>)}</g>}
+        </g>}
       </svg>
       <div style={{fontSize:56,fontWeight:800,marginTop:25,lineHeight:1.18}}>{itemLabel(n)}</div>
     </Card>
@@ -274,10 +292,27 @@ export const ObjectReveal:React.FC<Props>=({data})=>{
       <svg width={740} height={655} viewBox="0 0 740 655">
         <circle cx={370} cy={302} r={240} stroke="#527989" strokeWidth={2} fill="#213d49"/>
         <g opacity={up} transform={"translate(370 285) scale("+(0.68+up*.3)+")"}>
-          <path d="M -134 -164 H 101 L 137 -127 V 166 H -134 Z" fill="#e0d2b4"
-            stroke="#d3a977" strokeWidth={12}/>
-          <path d="M 101 -164 V -127 H 137" fill="none" stroke="#9a7350" strokeWidth={8}/>
-          <path d="M -93 -77 H 83 M -93 -26 H 93 M -93 24 H 60" stroke="#7c7d7e" strokeWidth={10}/>
+          {n.meta?.object_kind==="key"?<g stroke="#d3a977" strokeWidth={15} fill="#d9be86">
+            <circle cx={-80} cy={-85} r={71}/><circle cx={-80} cy={-85} r={31} fill="#213d49"/>
+            <path d="M -29 -34 L 139 134 L 167 106 L 141 80 L 164 57 L 138 31 L 114 54 L 2 -58Z"/>
+          </g>:n.meta?.object_kind==="watch"?<g stroke="#d4ad71" strokeWidth={12}>
+            <circle cx={0} cy={0} r={152} fill="#e6d8b9"/>
+            <circle cx={0} cy={0} r={124} fill="none" stroke="#7c654e"/>
+            <path d="M 0 -85 V 0 L 61 35" fill="none" stroke="#453a30" strokeWidth={16}/>
+          </g>:n.meta?.object_kind==="envelope"?<g stroke="#d4ad71" strokeWidth={12}>
+            <rect x={-160} y={-95} width={320} height={190} fill="#efe1c2" rx={10}/>
+            <path d="M -154 -86 L 0 30 L 154 -86" fill="none" stroke="#8a775f"/>
+          </g>:n.meta?.object_kind==="bottle"?<g stroke="#e6c89a" strokeWidth={10}>
+            <rect x={-38} y={-163} width={76} height={64} fill="#c5cdd0"/>
+            <rect x={-92} y={-100} width={184} height={260} rx={34} fill="#486e73"/>
+            <rect x={-72} y={0} width={144} height={80} fill="#e6d8bf"/>
+          </g>:<g>
+            <path d="M -134 -164 H 101 L 137 -127 V 166 H -134 Z" fill="#e0d2b4"
+              stroke="#d3a977" strokeWidth={12}/>
+            <path d="M 101 -164 V -127 H 137" fill="none" stroke="#9a7350" strokeWidth={8}/>
+            <path d="M -93 -77 H 83 M -93 -26 H 93 M -93 24 H 60"
+              stroke="#7c7d7e" strokeWidth={10}/>
+          </g>}
         </g>
         <circle cx={540} cy={455} r={90*focus} fill="none" stroke={copper} strokeWidth={9}/>
         <path d={"M "+(540-112*focus)+" 455 H "+(540+112*focus)} stroke={copper} strokeWidth={5}/>
