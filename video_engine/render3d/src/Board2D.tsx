@@ -11,6 +11,7 @@ import { HookTitle } from "./HookTitle";
 import { EvidenceCaseFile } from "./EvidenceCaseFile";
 import { EvidenceMap, EvidenceNewspaper, EvidencePerson } from "./EvidenceSpecials";
 import { EvidenceDuo } from "./EvidenceDuo";
+import { EvidenceTriptych } from "./EvidenceTriptych";
 
 export type BoardItem = { type: "note" | "document" | "stamp" | "photo_placeholder"; text: string };
 export type Board2DProps = {
@@ -215,10 +216,11 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
   if (props.evidence_family === "archive_newspaper") return <EvidenceNewspaper {...props} />;
   if (props.evidence_family === "person_sheet") return <EvidencePerson {...props} />;
   if (props.evidence_family === "evidence_duo") return <EvidenceDuo {...props} />;
+  if (props.evidence_family === "evidence_triptych") return <EvidenceTriptych {...props} />;
 
   if (props.shot_type === "map") {
     const pts = (props.points ?? []).slice(0, 6);
-    const route = (props.route && props.route.length > 1 ? props.route : pts.map((_, i) => i)).filter((i) => i < pts.length);
+    const route = (props.route ?? []).filter((i) => Number.isInteger(i) && i >= 0 && i < pts.length); // no inferred route
     const MX = (x: number) => 110 + x * 860;
     const MY = (y: number) => 420 + y * 1000;
     const prog = interpolate(frame, [0, durationInFrames * 0.6], [0.15, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -427,7 +429,7 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
       <AbsoluteFill style={{ transform: `scale(${zoom})`,
         background: "radial-gradient(circle at 30% 20%, #b0895c, #8a6640 60%, #6b4c2f)" }}>
         <svg width={1080} height={1920} style={{ position: "absolute" }}>
-          {(props.links ?? []).filter(([a,b]) => a >= 0 && b >= 0 && a < items.length && b < items.length).map(([a, b], k) => {
+          {(props.links ?? []).filter(([a,b]) => Number.isInteger(a) && Number.isInteger(b) && a !== b && a >= 0 && b >= 0 && a < items.length && b < items.length).map(([a, b], k) => {
             const t = Math.min(1, Math.max(0, appearAt(Math.max(a, b)) ));
             const [x1, y1] = center(a); const [x2, y2] = center(b);
             return <line key={k} x1={x1} y1={y1} x2={x1 + (x2 - x1) * t} y2={y1 + (y2 - y1) * t} stroke="#c0221b" strokeWidth={6} />;
