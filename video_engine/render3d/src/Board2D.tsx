@@ -10,6 +10,7 @@ import { GradeOverlay, gradeFilter } from "./Grade";
 import { HookTitle } from "./HookTitle";
 import { EvidenceCaseFile } from "./EvidenceCaseFile";
 import { EvidenceMap, EvidenceNewspaper, EvidencePerson } from "./EvidenceSpecials";
+import { EvidenceDuo } from "./EvidenceDuo";
 
 export type BoardItem = { type: "note" | "document" | "stamp" | "photo_placeholder"; text: string };
 export type Board2DProps = {
@@ -30,7 +31,7 @@ export type Board2DProps = {
   hook?: boolean;
   mood?: string;
   hook_text?: string | null;
-  evidence_family?: "case_file" | "evidence_board" | "timeline" | "map_pins" | "archive_newspaper" | "person_sheet";
+  evidence_family?: "case_file" | "evidence_board" | "evidence_duo" | "timeline" | "map_pins" | "archive_newspaper" | "person_sheet";
   person?: {name: string; role?: string; date?: string; place?: string};
   article_style?: string;
   layout_variant?: number;
@@ -213,6 +214,7 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
   if (props.evidence_family === "map_pins") return <EvidenceMap {...props} />;
   if (props.evidence_family === "archive_newspaper") return <EvidenceNewspaper {...props} />;
   if (props.evidence_family === "person_sheet") return <EvidencePerson {...props} />;
+  if (props.evidence_family === "evidence_duo") return <EvidenceDuo {...props} />;
 
   if (props.shot_type === "map") {
     const pts = (props.points ?? []).slice(0, 6);
