@@ -35,6 +35,7 @@ jobs:
             video_engine/tests/test_evidence_duo.py \
             video_engine/tests/test_no_unmotivated_humanoid_shadows.py \
             video_engine/tests/test_ambience.py \
+            video_engine/tests/test_historical_sets.py \
             -m "not slow"
       - name: Full actor geometry, motion and physical-contact regressions
         run: python -m pytest -q video_engine/tests/test_physics.py -m "not slow"
