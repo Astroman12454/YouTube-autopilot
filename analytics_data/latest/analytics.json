@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-22T23:14:19.020740+00:00",
+  "generated_at": "2026-11-22T23:15:49.694413+00:00",
   "learning": {
     "youtube": {
       "published_tracked": 6,
@@ -214,8 +214,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T17:14:06.472Z",
-      "observed_at": "2026-11-22T23:14:03.348331+00:00",
-      "last_metric_observed": "2026-11-22T23:14:03.348331+00:00",
+      "observed_at": "2026-11-22T23:15:37.104621+00:00",
+      "last_metric_observed": "2026-11-22T23:15:37.104621+00:00",
       "hashtags": [
         "#dbcooper",
         "#unsolvedcases",
@@ -250,7 +250,7 @@
         "72h": null,
         "7d": null
       },
-      "age_hours": 94.9,
+      "age_hours": 95.0,
       "video_duration_s": 49.53,
       "engine_version": null,
       "engine_commit": null,
@@ -264,7 +264,7 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 5.86,
-      "sample_count": 21
+      "sample_count": 22
     },
     {
       "episode_id": "2026-11-19-bernie-madoff-2008-01-en",
@@ -340,8 +340,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T17:14:06.470Z",
-      "observed_at": "2026-11-22T23:14:03.348331+00:00",
-      "last_metric_observed": "2026-11-22T23:14:03.348331+00:00",
+      "observed_at": "2026-11-22T23:15:37.104621+00:00",
+      "last_metric_observed": "2026-11-22T23:15:37.104621+00:00",
       "hashtags": [
         "#berniemadoff",
         "#crimehistory",
@@ -389,7 +389,7 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 6.82,
-      "sample_count": 14
+      "sample_count": 15
     },
     {
       "episode_id": "2026-11-19-brinks-robbery-1950-01-en",
@@ -465,8 +465,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T17:14:06.477Z",
-      "observed_at": "2026-11-22T23:14:03.348331+00:00",
-      "last_metric_observed": "2026-11-22T23:14:03.348331+00:00",
+      "observed_at": "2026-11-22T23:15:37.104621+00:00",
+      "last_metric_observed": "2026-11-22T23:15:37.104621+00:00",
       "hashtags": [
         "#brinksrobbery",
         "#crimehistory",
@@ -514,7 +514,7 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 6.18,
-      "sample_count": 14
+      "sample_count": 15
     },
     {
       "episode_id": "2026-11-19-melissa-virus-1999-01-en",
@@ -590,8 +590,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T17:14:06.456Z",
-      "observed_at": "2026-11-22T23:14:03.348331+00:00",
-      "last_metric_observed": "2026-11-22T23:14:03.348331+00:00",
+      "observed_at": "2026-11-22T23:15:37.104621+00:00",
+      "last_metric_observed": "2026-11-22T23:15:37.104621+00:00",
       "hashtags": [
         "#cyberhistory",
         "#melissavirus",
@@ -639,7 +639,7 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 13.88,
-      "sample_count": 9
+      "sample_count": 10
     },
     {
       "episode_id": "2026-11-19-morris-worm-1988-01-en",
@@ -715,8 +715,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T17:14:06.461Z",
-      "observed_at": "2026-11-22T23:14:03.348331+00:00",
-      "last_metric_observed": "2026-11-22T23:14:03.348331+00:00",
+      "observed_at": "2026-11-22T23:15:37.104621+00:00",
+      "last_metric_observed": "2026-11-22T23:15:37.104621+00:00",
       "hashtags": [
         "#morrisworm",
         "#crimehistory",
@@ -764,7 +764,7 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 4.48,
-      "sample_count": 14
+      "sample_count": 15
     },
     {
       "episode_id": "2026-11-20-mona-lisa-theft-1911-01-en",
@@ -840,8 +840,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T17:14:06.463Z",
-      "observed_at": "2026-11-22T23:14:03.348331+00:00",
-      "last_metric_observed": "2026-11-22T23:14:03.348331+00:00",
+      "observed_at": "2026-11-22T23:15:37.104621+00:00",
+      "last_metric_observed": "2026-11-22T23:15:37.104621+00:00",
       "hashtags": [
         "#hestolethe",
         "#crimehistory",
@@ -889,7 +889,7 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 8.64,
-      "sample_count": 10
+      "sample_count": 11
     },
     {
       "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
@@ -966,8 +966,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T13:18:36.638Z",
-      "observed_at": "2026-11-22T23:14:03.348331+00:00",
-      "last_metric_observed": "2026-11-22T23:14:03.348331+00:00",
+      "observed_at": "2026-11-22T23:15:37.104621+00:00",
+      "last_metric_observed": "2026-11-22T23:15:37.104621+00:00",
       "hashtags": [
         "#dbcooper",
         "#unsolvedmystery",
@@ -1001,7 +1001,7 @@
         "72h": null,
         "7d": null
       },
-      "age_hours": 94.9,
+      "age_hours": 95.0,
       "video_duration_s": 49.53,
       "engine_version": null,
       "engine_commit": null,
@@ -1015,7 +1015,7 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 5.82,
-      "sample_count": 21
+      "sample_count": 22
     },
     {
       "episode_id": "2026-11-19-bernie-madoff-2008-01-en",
@@ -1091,8 +1091,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T13:18:36.638Z",
-      "observed_at": "2026-11-22T23:14:03.348331+00:00",
-      "last_metric_observed": "2026-11-22T23:14:03.348331+00:00",
+      "observed_at": "2026-11-22T23:15:37.104621+00:00",
+      "last_metric_observed": "2026-11-22T23:15:37.104621+00:00",
       "hashtags": [
         "#berniemadoff",
         "#truecrimetok",
@@ -1139,7 +1139,7 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 3.03,
-      "sample_count": 14
+      "sample_count": 15
     },
     {
       "episode_id": "2026-11-19-brinks-robbery-1950-01-en",
@@ -1215,8 +1215,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T13:18:36.638Z",
-      "observed_at": "2026-11-22T23:14:03.348331+00:00",
-      "last_metric_observed": "2026-11-22T23:14:03.348331+00:00",
+      "observed_at": "2026-11-22T23:15:37.104621+00:00",
+      "last_metric_observed": "2026-11-22T23:15:37.104621+00:00",
       "hashtags": [
         "#brinksrobbery",
         "#truecrimetok",
@@ -1249,7 +1249,7 @@
         "72h": null,
         "7d": null
       },
-      "age_hours": 80.1,
+      "age_hours": 80.2,
       "video_duration_s": 56.77,
       "engine_version": null,
       "engine_commit": null,
@@ -1263,7 +1263,7 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 3.17,
-      "sample_count": 14
+      "sample_count": 15
     },
     {
       "episode_id": "2026-11-19-melissa-virus-1999-01-en",
@@ -1339,8 +1339,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T13:18:36.638Z",
-      "observed_at": "2026-11-22T23:14:03.348331+00:00",
-      "last_metric_observed": "2026-11-22T23:14:03.348331+00:00",
+      "observed_at": "2026-11-22T23:15:37.104621+00:00",
+      "last_metric_observed": "2026-11-22T23:15:37.104621+00:00",
       "hashtags": [
         "#cyberhistory",
         "#melissavirus",
@@ -1388,7 +1388,7 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 6.06,
-      "sample_count": 9
+      "sample_count": 10
     },
     {
       "episode_id": "2026-11-19-morris-worm-1988-01-en",
@@ -1464,8 +1464,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T13:18:36.638Z",
-      "observed_at": "2026-11-22T23:14:03.348331+00:00",
-      "last_metric_observed": "2026-11-22T23:14:03.348331+00:00",
+      "observed_at": "2026-11-22T23:15:37.104621+00:00",
+      "last_metric_observed": "2026-11-22T23:15:37.104621+00:00",
       "hashtags": [
         "#morrisworm",
         "#truecrimetok",
@@ -1512,7 +1512,7 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 3.35,
-      "sample_count": 14
+      "sample_count": 15
     },
     {
       "episode_id": "2026-11-20-mona-lisa-theft-1911-01-en",
@@ -1588,8 +1588,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T13:18:36.638Z",
-      "observed_at": "2026-11-22T23:14:03.348331+00:00",
-      "last_metric_observed": "2026-11-22T23:14:03.348331+00:00",
+      "observed_at": "2026-11-22T23:15:37.104621+00:00",
+      "last_metric_observed": "2026-11-22T23:15:37.104621+00:00",
       "hashtags": [
         "#hestolethe",
         "#truecrimetok",
@@ -1623,7 +1623,7 @@
         "72h": null,
         "7d": null
       },
-      "age_hours": 49.1,
+      "age_hours": 49.2,
       "video_duration_s": 43.27,
       "engine_version": null,
       "engine_commit": null,
@@ -1637,7 +1637,7 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 4.45,
-      "sample_count": 10
+      "sample_count": 11
     },
     {
       "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
@@ -1714,8 +1714,8 @@
       },
       "metrics_quality_status": "confirmed",
       "metrics_updated_at": "2026-11-22T17:49:14.714Z",
-      "observed_at": "2026-11-22T23:14:03.348331+00:00",
-      "last_metric_observed": "2026-11-22T23:14:03.348331+00:00",
+      "observed_at": "2026-11-22T23:15:37.104621+00:00",
+      "last_metric_observed": "2026-11-22T23:15:37.104621+00:00",
       "hashtags": [
         "#dbcooper",
         "#truecrime",
@@ -1762,7 +1762,7 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": null,
-      "sample_count": 21
+      "sample_count": 22
     },
     {
       "episode_id": "2026-11-19-bernie-madoff-2008-01-en",
@@ -1838,8 +1838,8 @@
       },
       "metrics_quality_status": "confirmed",
       "metrics_updated_at": "2026-11-22T17:49:14.714Z",
-      "observed_at": "2026-11-22T23:14:03.348331+00:00",
-      "last_metric_observed": "2026-11-22T23:14:03.348331+00:00",
+      "observed_at": "2026-11-22T23:15:37.104621+00:00",
+      "last_metric_observed": "2026-11-22T23:15:37.104621+00:00",
       "hashtags": [
         "#berniemadoff",
         "#truecrime",
@@ -1872,7 +1872,7 @@
         "72h": null,
         "7d": null
       },
-      "age_hours": 85.2,
+      "age_hours": 85.3,
       "video_duration_s": 52.59,
       "engine_version": null,
       "engine_commit": null,
@@ -1886,7 +1886,7 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": null,
-      "sample_count": 14
+      "sample_count": 15
     },
     {
       "episode_id": "2026-11-19-brinks-robbery-1950-01-en",
@@ -1962,8 +1962,8 @@
       },
       "metrics_quality_status": "confirmed",
       "metrics_updated_at": "2026-11-22T17:49:14.714Z",
-      "observed_at": "2026-11-22T23:14:03.348331+00:00",
-      "last_metric_observed": "2026-11-22T23:14:03.348331+00:00",
+      "observed_at": "2026-11-22T23:15:37.104621+00:00",
+      "last_metric_observed": "2026-11-22T23:15:37.104621+00:00",
       "hashtags": [
         "#brinksrobbery",
         "#truecrime",
@@ -1996,7 +1996,7 @@
         "72h": null,
         "7d": null
       },
-      "age_hours": 54.1,
+      "age_hours": 54.2,
       "video_duration_s": 56.77,
       "engine_version": null,
       "engine_commit": null,
@@ -2010,7 +2010,7 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": null,
-      "sample_count": 14
+      "sample_count": 15
     },
     {
       "episode_id": "2026-11-19-melissa-virus-1999-01-en",
@@ -2086,8 +2086,8 @@
       },
       "metrics_quality_status": "confirmed",
       "metrics_updated_at": "2026-11-22T17:49:14.714Z",
-      "observed_at": "2026-11-22T23:14:03.348331+00:00",
-      "last_metric_observed": "2026-11-22T23:14:03.348331+00:00",
+      "observed_at": "2026-11-22T23:15:37.104621+00:00",
+      "last_metric_observed": "2026-11-22T23:15:37.104621+00:00",
       "hashtags": [
         "#melissavirus",
         "#cyberhistory",
@@ -2134,7 +2134,7 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": null,
-      "sample_count": 9
+      "sample_count": 10
     },
     {
       "episode_id": "2026-11-19-morris-worm-1988-01-en",
@@ -2210,8 +2210,8 @@
       },
       "metrics_quality_status": "confirmed",
       "metrics_updated_at": "2026-11-22T17:49:14.714Z",
-      "observed_at": "2026-11-22T23:14:03.348331+00:00",
-      "last_metric_observed": "2026-11-22T23:14:03.348331+00:00",
+      "observed_at": "2026-11-22T23:15:37.104621+00:00",
+      "last_metric_observed": "2026-11-22T23:15:37.104621+00:00",
       "hashtags": [
         "#morrisworm",
         "#truecrime",
@@ -2244,7 +2244,7 @@
         "72h": null,
         "7d": null
       },
-      "age_hours": 54.1,
+      "age_hours": 54.2,
       "video_duration_s": 48.62,
       "engine_version": null,
       "engine_commit": null,
@@ -2258,7 +2258,7 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": null,
-      "sample_count": 14
+      "sample_count": 15
     },
     {
       "episode_id": "2026-11-20-mona-lisa-theft-1911-01-en",
@@ -2334,8 +2334,8 @@
       },
       "metrics_quality_status": "confirmed",
       "metrics_updated_at": "2026-11-22T17:49:14.714Z",
-      "observed_at": "2026-11-22T23:14:03.348331+00:00",
-      "last_metric_observed": "2026-11-22T23:14:03.348331+00:00",
+      "observed_at": "2026-11-22T23:15:37.104621+00:00",
+      "last_metric_observed": "2026-11-22T23:15:37.104621+00:00",
       "hashtags": [
         "#hestolethe",
         "#truecrime",
@@ -2382,7 +2382,7 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": null,
-      "sample_count": 10
+      "sample_count": 11
     }
   ],
   "platforms": {
