@@ -90,18 +90,30 @@ export function walkScroll(a: AA, t: number) {
   const p = a.period ?? 1.05, s = a.scale ?? 0.95;
   return Math.max(0, t - a.at) / p * STRIDE * s * 0.9;
 }
+/** Shared position resolver for the actor and any object-locked highlight.
+ * Keep this formula identical to the actual rendered horizontal motion. */
+export function actorWalkX(a: AA, t: number): number {
+  const period = a.period ?? 1.05;
+  const scale = a.scale ?? 0.95;
+  const amplitude = a.amp ?? 1;
+  const direction = (a.x2 ?? 0.8) >= (a.x ?? 0.2) ? 1 : -1;
+  if (a.scroll) {
+    return lerp(a.x ?? 0.3, a.x2 ?? 0.5, clamp01((t - a.at) / Math.max(a.dur ?? 4, 0.001))) * W;
+  }
+  const speed = STRIDE * scale * amplitude / Math.max(period, 0.001);
+  const current = (a.x ?? 0.2) * W + direction * speed * Math.max(0, t - a.at);
+  const stop = (a.x2 ?? (direction > 0 ? 1.3 : -0.3)) * W;
+  return direction > 0 ? Math.min(current, stop) : Math.max(current, stop);
+}
 function actorWalk(a: AA, t: number) {
   const per = a.period ?? 1.05, s = a.scale ?? 0.95, amp = a.amp ?? 1, seed = a.seed ?? 3;
   const moving = t >= a.at;
   const finished = a.scroll && t >= a.at + (a.dur ?? 4);
   const ph = moving ? (t - a.at) / per : 0;
   const dir = (a.x2 ?? 0.8) >= (a.x ?? 0.2) ? 1 : -1;
-  const speed = (STRIDE * s * amp) / per;                       // pies sin patinar: avance = zancada × cadencia
-  let x = a.scroll ? lerp(a.x ?? 0.3, a.x2 ?? 0.5, clamp01((t - a.at) / (a.dur ?? 4))) * W
-                   : (a.x ?? 0.2) * W + dir * speed * Math.max(0, t - a.at);
-  const stopX = (a.x2 ?? (dir > 0 ? 1.3 : -0.3)) * W;           // se detiene en x2 si lo alcanza
-  const arrived = !a.scroll && (dir > 0 ? x >= stopX : x <= stopX);
-  if (arrived) x = stopX;
+  const x = actorWalkX(a, t);
+  const stopX = (a.x2 ?? (dir > 0 ? 1.3 : -0.3)) * W;
+  const arrived = !a.scroll && Math.abs(x - stopX) < 0.001;
   const base = walkPose(ph % 1, { carry: a.carry, nervous: a.expr === "nervous" });
   // con carga, la mano cercana sujeta el bulto por debajo SIEMPRE (parado o andando): sin saltos entre fotogramas
   const [hw, hb] = objDim(a);
