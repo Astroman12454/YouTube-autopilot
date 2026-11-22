@@ -3,7 +3,7 @@
 
 **Alcance:** exclusivamente planos de explicación, documentos, pruebas, mapas y cierres. **No** modifica los planos de reconstrucción con personajes ni su motor físico.
 
-**Estado:** especificación de diseño + contrato de módulos + prototipo puro de elegibilidad. Los diez componentes cinematográficos de Remotion **todavía no están construidos ni conectados a producción**; no se debe afirmar que v2 ya sustituye a los tableros actuales.
+**Estado:** los diez componentes de Remotion están implementados y conectados al flujo de producción de `main`. El selector exige claims y relaciones con fuentes; la prueba de código ha pasado. La calidad visual final sigue pendiente de revisión en vídeos renderizados.
 
 ### 1. Diagnóstico del motor existente
 
