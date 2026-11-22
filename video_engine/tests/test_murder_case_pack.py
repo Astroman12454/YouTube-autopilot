@@ -122,6 +122,7 @@ def test_story_builder_uses_the_real_locked_recipe_without_inventing_extra_proof
     assert shot["staging"]["recipe_id"] == "telephone_desk"
     assert shot["staging"]["spec"] == kit.recipe_spec("telephone_desk")
     assert shot["staging"]["visual_action"]["claim_id"] == "c1"
+    assert shot["staging"]["visual_action"]["source_checked"] is True
     assert all(i["type"] != "fingerprint_kit" for i in shot["staging"]["spec"]["items"])
     from video_engine.scene_director import keeps_own_set
     assert keeps_own_set(shot)
@@ -175,3 +176,27 @@ def test_no_case_became_a_verified_script_just_by_entering_the_library():
     assert collect({"animation": {}})["requires_actual_render_review"]
     assert all(b["status"] == "illustrative_not_evidence"
                for c in kit.case_library()["cases"] for b in c["visual_beats"])
+
+
+
+def test_an_unsupported_or_disputed_historical_claim_never_triggers_action():
+    sc = _make_script()
+    plan = {"episode_id": "2026-11-22-julia-wallace-preview-03-en",
+            "shots": {"s01": {"recipe": "telephone_desk",
+                              "visual_action": {"type": "rotary_dial", "claim_id": "c1",
+                                                "trigger": "telephone"}}}}
+    disputed = deepcopy(sc)
+    disputed["claims"][0]["status"] = "disputed"
+    assert "visual_action" not in story_builder.build(disputed, plan)["scenes"][0]["staging"]
+    unsourced = deepcopy(sc)
+    unsourced["claims"][0]["source_ids"] = []
+    assert "visual_action" not in story_builder.build(unsourced, plan)["scenes"][0]["staging"]
+    missing = deepcopy(sc)
+    missing["claims"][0]["source_ids"] = ["nonexistent-source"]
+    assert "visual_action" not in story_builder.build(missing, plan)["scenes"][0]["staging"]
+    # Directly authored visual-action commands with no factual check cannot
+    # activate special animations merely by inventing a claim_id.
+    shot = story_builder.build(sc, plan)["scenes"][0]
+    shot["staging"]["visual_action"].pop("source_checked")
+    out = anim.plan_scene(shot, [(.5, "telephone")], 4.0, .12, "mystery", 0, {}, [], None)
+    assert not any(a["type"] == "rotary_dial" for a in out["actions"])
