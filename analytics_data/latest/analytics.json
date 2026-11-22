@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-22T23:19:17.554473+00:00",
+  "generated_at": "2026-11-22T23:19:44.181047+00:00",
   "learning": {
     "youtube": {
       "published_tracked": 6,
@@ -143,6 +143,8 @@
       "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
       "post_id": "6afe280ac462756e9e235955",
       "platform": "instagram",
+      "native_post_id": null,
+      "identity_conflict": false,
       "title": "D. B. Cooper — Flight 305 (1971)",
       "topics": [
         "historical_heist",
@@ -214,8 +216,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T17:14:06.472Z",
-      "observed_at": "2026-11-22T23:19:02.530277+00:00",
-      "last_metric_observed": "2026-11-22T23:19:02.530277+00:00",
+      "observed_at": "2026-11-22T23:19:29.407471+00:00",
+      "last_metric_observed": "2026-11-22T23:19:29.407471+00:00",
       "hashtags": [
         "#dbcooper",
         "#unsolvedcases",
@@ -264,12 +266,14 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 5.86,
-      "sample_count": 23
+      "sample_count": 24
     },
     {
       "episode_id": "2026-11-19-bernie-madoff-2008-01-en",
       "post_id": "6afe4285c69bd1cb8892ab8d",
       "platform": "instagram",
+      "native_post_id": null,
+      "identity_conflict": false,
       "title": "Bernie Madoff: How a Ponzi Scheme Fooled Investors",
       "topics": [
         "court_case"
@@ -340,8 +344,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T17:14:06.470Z",
-      "observed_at": "2026-11-22T23:19:02.530277+00:00",
-      "last_metric_observed": "2026-11-22T23:19:02.530277+00:00",
+      "observed_at": "2026-11-22T23:19:29.407471+00:00",
+      "last_metric_observed": "2026-11-22T23:19:29.407471+00:00",
       "hashtags": [
         "#berniemadoff",
         "#crimehistory",
@@ -389,12 +393,14 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 6.82,
-      "sample_count": 16
+      "sample_count": 17
     },
     {
       "episode_id": "2026-11-19-brinks-robbery-1950-01-en",
       "post_id": "6afe42914cace847b384ee1f",
       "platform": "instagram",
+      "native_post_id": null,
+      "identity_conflict": false,
       "title": "The Brink's Robbery: Millions Gone in Minutes",
       "topics": [
         "historical_heist"
@@ -465,8 +471,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T17:14:06.477Z",
-      "observed_at": "2026-11-22T23:19:02.530277+00:00",
-      "last_metric_observed": "2026-11-22T23:19:02.530277+00:00",
+      "observed_at": "2026-11-22T23:19:29.407471+00:00",
+      "last_metric_observed": "2026-11-22T23:19:29.407471+00:00",
       "hashtags": [
         "#brinksrobbery",
         "#crimehistory",
@@ -500,7 +506,7 @@
         "72h": 0.1089,
         "7d": null
       },
-      "age_hours": 80.2,
+      "age_hours": 80.3,
       "video_duration_s": 56.77,
       "engine_version": null,
       "engine_commit": null,
@@ -514,12 +520,14 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 6.18,
-      "sample_count": 16
+      "sample_count": 17
     },
     {
       "episode_id": "2026-11-19-melissa-virus-1999-01-en",
       "post_id": "6b01b9c9846b0ee9071b5ede",
       "platform": "instagram",
+      "native_post_id": null,
+      "identity_conflict": false,
       "title": "The Email Virus That Paralyzed Company Servers",
       "topics": [
         "other"
@@ -590,8 +598,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T17:14:06.456Z",
-      "observed_at": "2026-11-22T23:19:02.530277+00:00",
-      "last_metric_observed": "2026-11-22T23:19:02.530277+00:00",
+      "observed_at": "2026-11-22T23:19:29.407471+00:00",
+      "last_metric_observed": "2026-11-22T23:19:29.407471+00:00",
       "hashtags": [
         "#cyberhistory",
         "#melissavirus",
@@ -625,7 +633,7 @@
         "72h": null,
         "7d": null
       },
-      "age_hours": 31.7,
+      "age_hours": 31.8,
       "video_duration_s": 52.9,
       "engine_version": null,
       "engine_commit": null,
@@ -639,12 +647,14 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 13.88,
-      "sample_count": 11
+      "sample_count": 12
     },
     {
       "episode_id": "2026-11-19-morris-worm-1988-01-en",
       "post_id": "6afe429da588bd6687aa1f0a",
       "platform": "instagram",
+      "native_post_id": null,
+      "identity_conflict": false,
       "title": "The Computer Worm That Shook the Internet in 1988",
       "topics": [
         "forensic_breakthrough"
@@ -715,8 +725,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T17:14:06.461Z",
-      "observed_at": "2026-11-22T23:19:02.530277+00:00",
-      "last_metric_observed": "2026-11-22T23:19:02.530277+00:00",
+      "observed_at": "2026-11-22T23:19:29.407471+00:00",
+      "last_metric_observed": "2026-11-22T23:19:29.407471+00:00",
       "hashtags": [
         "#morrisworm",
         "#crimehistory",
@@ -764,12 +774,14 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 4.48,
-      "sample_count": 16
+      "sample_count": 17
     },
     {
       "episode_id": "2026-11-20-mona-lisa-theft-1911-01-en",
       "post_id": "6b00c333dd205ed7799c3400",
       "platform": "instagram",
+      "native_post_id": null,
+      "identity_conflict": false,
       "title": "2026-11-20-mona-lisa-theft-1911-01-en",
       "topics": [
         "historical_heist"
@@ -840,8 +852,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T17:14:06.463Z",
-      "observed_at": "2026-11-22T23:19:02.530277+00:00",
-      "last_metric_observed": "2026-11-22T23:19:02.530277+00:00",
+      "observed_at": "2026-11-22T23:19:29.407471+00:00",
+      "last_metric_observed": "2026-11-22T23:19:29.407471+00:00",
       "hashtags": [
         "#hestolethe",
         "#crimehistory",
@@ -889,12 +901,14 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 8.64,
-      "sample_count": 12
+      "sample_count": 13
     },
     {
       "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
       "post_id": "6afe2807ebd4409dc9fe0cb7",
       "platform": "tiktok",
+      "native_post_id": null,
+      "identity_conflict": false,
       "title": "D. B. Cooper — Flight 305 (1971)",
       "topics": [
         "historical_heist",
@@ -966,8 +980,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T13:18:36.638Z",
-      "observed_at": "2026-11-22T23:19:02.530277+00:00",
-      "last_metric_observed": "2026-11-22T23:19:02.530277+00:00",
+      "observed_at": "2026-11-22T23:19:29.407471+00:00",
+      "last_metric_observed": "2026-11-22T23:19:29.407471+00:00",
       "hashtags": [
         "#dbcooper",
         "#unsolvedmystery",
@@ -1015,12 +1029,14 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 5.82,
-      "sample_count": 23
+      "sample_count": 24
     },
     {
       "episode_id": "2026-11-19-bernie-madoff-2008-01-en",
       "post_id": "6afe4283c462756e9e2d470c",
       "platform": "tiktok",
+      "native_post_id": null,
+      "identity_conflict": false,
       "title": "Bernie Madoff: How a Ponzi Scheme Fooled Investors",
       "topics": [
         "court_case"
@@ -1091,8 +1107,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T13:18:36.638Z",
-      "observed_at": "2026-11-22T23:19:02.530277+00:00",
-      "last_metric_observed": "2026-11-22T23:19:02.530277+00:00",
+      "observed_at": "2026-11-22T23:19:29.407471+00:00",
+      "last_metric_observed": "2026-11-22T23:19:29.407471+00:00",
       "hashtags": [
         "#berniemadoff",
         "#truecrimetok",
@@ -1139,12 +1155,14 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 3.03,
-      "sample_count": 16
+      "sample_count": 17
     },
     {
       "episode_id": "2026-11-19-brinks-robbery-1950-01-en",
       "post_id": "6afe428eebd4409dc9082261",
       "platform": "tiktok",
+      "native_post_id": null,
+      "identity_conflict": false,
       "title": "The Brink's Robbery: Millions Gone in Minutes",
       "topics": [
         "historical_heist"
@@ -1215,8 +1233,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T13:18:36.638Z",
-      "observed_at": "2026-11-22T23:19:02.530277+00:00",
-      "last_metric_observed": "2026-11-22T23:19:02.530277+00:00",
+      "observed_at": "2026-11-22T23:19:29.407471+00:00",
+      "last_metric_observed": "2026-11-22T23:19:29.407471+00:00",
       "hashtags": [
         "#brinksrobbery",
         "#truecrimetok",
@@ -1263,12 +1281,14 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 3.17,
-      "sample_count": 16
+      "sample_count": 17
     },
     {
       "episode_id": "2026-11-19-melissa-virus-1999-01-en",
       "post_id": "6b01b9add864a0110556478e",
       "platform": "tiktok",
+      "native_post_id": null,
+      "identity_conflict": false,
       "title": "The Email Virus That Paralyzed Company Servers",
       "topics": [
         "other"
@@ -1339,8 +1359,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T13:18:36.638Z",
-      "observed_at": "2026-11-22T23:19:02.530277+00:00",
-      "last_metric_observed": "2026-11-22T23:19:02.530277+00:00",
+      "observed_at": "2026-11-22T23:19:29.407471+00:00",
+      "last_metric_observed": "2026-11-22T23:19:29.407471+00:00",
       "hashtags": [
         "#cyberhistory",
         "#melissavirus",
@@ -1388,12 +1408,14 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 6.06,
-      "sample_count": 11
+      "sample_count": 12
     },
     {
       "episode_id": "2026-11-19-morris-worm-1988-01-en",
       "post_id": "6afe429a01ba7c5e792362da",
       "platform": "tiktok",
+      "native_post_id": null,
+      "identity_conflict": false,
       "title": "The Computer Worm That Shook the Internet in 1988",
       "topics": [
         "forensic_breakthrough"
@@ -1464,8 +1486,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T13:18:36.638Z",
-      "observed_at": "2026-11-22T23:19:02.530277+00:00",
-      "last_metric_observed": "2026-11-22T23:19:02.530277+00:00",
+      "observed_at": "2026-11-22T23:19:29.407471+00:00",
+      "last_metric_observed": "2026-11-22T23:19:29.407471+00:00",
       "hashtags": [
         "#morrisworm",
         "#truecrimetok",
@@ -1512,12 +1534,14 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 3.35,
-      "sample_count": 16
+      "sample_count": 17
     },
     {
       "episode_id": "2026-11-20-mona-lisa-theft-1911-01-en",
       "post_id": "6b00c331dd205ed7799c333a",
       "platform": "tiktok",
+      "native_post_id": null,
+      "identity_conflict": false,
       "title": "2026-11-20-mona-lisa-theft-1911-01-en",
       "topics": [
         "historical_heist"
@@ -1588,8 +1612,8 @@
       },
       "metrics_quality_status": "delayed",
       "metrics_updated_at": "2026-11-22T13:18:36.638Z",
-      "observed_at": "2026-11-22T23:19:02.530277+00:00",
-      "last_metric_observed": "2026-11-22T23:19:02.530277+00:00",
+      "observed_at": "2026-11-22T23:19:29.407471+00:00",
+      "last_metric_observed": "2026-11-22T23:19:29.407471+00:00",
       "hashtags": [
         "#hestolethe",
         "#truecrimetok",
@@ -1637,12 +1661,14 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": 4.45,
-      "sample_count": 12
+      "sample_count": 13
     },
     {
       "episode_id": "2026-11-18-db-cooper-flight-305-01-en",
       "post_id": "6afe2804c462756e9e23582e",
       "platform": "youtube",
+      "native_post_id": null,
+      "identity_conflict": false,
       "title": "D. B. Cooper — Flight 305 (1971)",
       "topics": [
         "historical_heist",
@@ -1714,8 +1740,8 @@
       },
       "metrics_quality_status": "confirmed",
       "metrics_updated_at": "2026-11-22T17:49:14.714Z",
-      "observed_at": "2026-11-22T23:19:02.530277+00:00",
-      "last_metric_observed": "2026-11-22T23:19:02.530277+00:00",
+      "observed_at": "2026-11-22T23:19:29.407471+00:00",
+      "last_metric_observed": "2026-11-22T23:19:29.407471+00:00",
       "hashtags": [
         "#dbcooper",
         "#truecrime",
@@ -1762,12 +1788,14 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": null,
-      "sample_count": 23
+      "sample_count": 24
     },
     {
       "episode_id": "2026-11-19-bernie-madoff-2008-01-en",
       "post_id": "6afe4280c462756e9e2d4553",
       "platform": "youtube",
+      "native_post_id": null,
+      "identity_conflict": false,
       "title": "Bernie Madoff: How a Ponzi Scheme Fooled Investors",
       "topics": [
         "court_case"
@@ -1838,8 +1866,8 @@
       },
       "metrics_quality_status": "confirmed",
       "metrics_updated_at": "2026-11-22T17:49:14.714Z",
-      "observed_at": "2026-11-22T23:19:02.530277+00:00",
-      "last_metric_observed": "2026-11-22T23:19:02.530277+00:00",
+      "observed_at": "2026-11-22T23:19:29.407471+00:00",
+      "last_metric_observed": "2026-11-22T23:19:29.407471+00:00",
       "hashtags": [
         "#berniemadoff",
         "#truecrime",
@@ -1886,12 +1914,14 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": null,
-      "sample_count": 16
+      "sample_count": 17
     },
     {
       "episode_id": "2026-11-19-brinks-robbery-1950-01-en",
       "post_id": "6afe428ba588bd6687aa118c",
       "platform": "youtube",
+      "native_post_id": null,
+      "identity_conflict": false,
       "title": "The Brink's Robbery: Millions Gone in Minutes",
       "topics": [
         "historical_heist"
@@ -1962,8 +1992,8 @@
       },
       "metrics_quality_status": "confirmed",
       "metrics_updated_at": "2026-11-22T17:49:14.714Z",
-      "observed_at": "2026-11-22T23:19:02.530277+00:00",
-      "last_metric_observed": "2026-11-22T23:19:02.530277+00:00",
+      "observed_at": "2026-11-22T23:19:29.407471+00:00",
+      "last_metric_observed": "2026-11-22T23:19:29.407471+00:00",
       "hashtags": [
         "#brinksrobbery",
         "#truecrime",
@@ -2010,12 +2040,14 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": null,
-      "sample_count": 16
+      "sample_count": 17
     },
     {
       "episode_id": "2026-11-19-melissa-virus-1999-01-en",
       "post_id": "6b01b98f142c95751924a15a",
       "platform": "youtube",
+      "native_post_id": null,
+      "identity_conflict": false,
       "title": "The Email Virus That Paralyzed Company Servers",
       "topics": [
         "other"
@@ -2086,8 +2118,8 @@
       },
       "metrics_quality_status": "confirmed",
       "metrics_updated_at": "2026-11-22T17:49:14.714Z",
-      "observed_at": "2026-11-22T23:19:02.530277+00:00",
-      "last_metric_observed": "2026-11-22T23:19:02.530277+00:00",
+      "observed_at": "2026-11-22T23:19:29.407471+00:00",
+      "last_metric_observed": "2026-11-22T23:19:29.407471+00:00",
       "hashtags": [
         "#melissavirus",
         "#cyberhistory",
@@ -2134,12 +2166,14 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": null,
-      "sample_count": 11
+      "sample_count": 12
     },
     {
       "episode_id": "2026-11-19-morris-worm-1988-01-en",
       "post_id": "6afe42984cace847b384f316",
       "platform": "youtube",
+      "native_post_id": null,
+      "identity_conflict": false,
       "title": "The Computer Worm That Shook the Internet in 1988",
       "topics": [
         "forensic_breakthrough"
@@ -2210,8 +2244,8 @@
       },
       "metrics_quality_status": "confirmed",
       "metrics_updated_at": "2026-11-22T17:49:14.714Z",
-      "observed_at": "2026-11-22T23:19:02.530277+00:00",
-      "last_metric_observed": "2026-11-22T23:19:02.530277+00:00",
+      "observed_at": "2026-11-22T23:19:29.407471+00:00",
+      "last_metric_observed": "2026-11-22T23:19:29.407471+00:00",
       "hashtags": [
         "#morrisworm",
         "#truecrime",
@@ -2258,12 +2292,14 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": null,
-      "sample_count": 16
+      "sample_count": 17
     },
     {
       "episode_id": "2026-11-20-mona-lisa-theft-1911-01-en",
       "post_id": "6b00c32e20a2d09a0ab34054",
       "platform": "youtube",
+      "native_post_id": null,
+      "identity_conflict": false,
       "title": "2026-11-20-mona-lisa-theft-1911-01-en",
       "topics": [
         "historical_heist"
@@ -2334,8 +2370,8 @@
       },
       "metrics_quality_status": "confirmed",
       "metrics_updated_at": "2026-11-22T17:49:14.714Z",
-      "observed_at": "2026-11-22T23:19:02.530277+00:00",
-      "last_metric_observed": "2026-11-22T23:19:02.530277+00:00",
+      "observed_at": "2026-11-22T23:19:29.407471+00:00",
+      "last_metric_observed": "2026-11-22T23:19:29.407471+00:00",
       "hashtags": [
         "#hestolethe",
         "#truecrime",
@@ -2382,7 +2418,7 @@
       "average_percent_viewed": null,
       "retention_curve": null,
       "avg_watch_s": null,
-      "sample_count": 12
+      "sample_count": 13
     }
   ],
   "platforms": {
