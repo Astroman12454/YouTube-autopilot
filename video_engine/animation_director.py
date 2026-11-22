@@ -537,9 +537,8 @@ def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx
     if shot == "reconstruction_3d" and not actions and len(set(names)) >= 2 and used.get("photo_drop", 0) < 2 and "photo_drop" not in prev:
         actions.append({"type": "photo_drop", "at": _cue_time(names[0].lower(), words, dur, lead) or 0.6, "x": 0.72, "y": 0.3,
                         "intensity": "low", "why": "names"})
-    # 3) planos largos sin acción: un evento discreto a mitad (sombra en historias tensas, si no, nada forzado)
-    if shot == "reconstruction_3d" and dur >= 3.6 and not actions and mood in TENSE and used.get("shadow_pass", 0) < 2 and "shadow_pass" not in prev:
-        actions.append({"type": "shadow_pass", "at": round(dur * 0.45, 2), "dur": 2.0, "y": 0.62, "intensity": "low", "why": "cadence"})
+    # 3) Quiet plans stay quiet. Never inject a generic humanoid silhouette
+    # merely to fill pacing: it has no physical source or correct occlusion.
     for a in actions:
         used[a["type"]] = used.get(a["type"], 0) + 1
     # 4) cámara: revelación hacia la acción principal si está en el mundo; si no, patrón que no repite el anterior
