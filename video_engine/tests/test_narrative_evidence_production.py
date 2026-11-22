@@ -204,3 +204,34 @@ def test_claims_are_used_as_text_not_a_fabricated_narrative_caption():
     assert "The suspect confessed" not in plan["idea"]
     assert plan["idea"] == "Sourced, synthetic test claim 1"
     assert plan["nodes"][0]["label"] == "Sourced, synthetic test claim 1"
+
+
+
+@pytest.mark.parametrize("module", MODULES)
+def test_legacy_blank_board_gate_and_preflight_preserve_valid_v2_scene(module):
+    from video_engine.scene_catalog import preflight
+    from video_engine.visual_gate import lint_storyboard
+    sb=fixture(module)
+    sb["scenes"][0]["board"]={}
+    sb["style"]={"render_style":"illustrated_2d","hook_text":"Synthetic Test"}
+    # Other episode-level violations may still be flagged, but a real v2
+    # payload must not be called empty solely for lacking board.items.
+    assert not [w for w in lint_storyboard(sb)
+                if w["code"]=="V09" and w.get("scene_id")=="s01"]
+    out, notes, warnings=preflight(sb)
+    assert out["scenes"][0]["shot_type"]=="evidence_board"
+    assert out["scenes"][0]["narrative_evidence"]==sb["scenes"][0]["narrative_evidence"]
+    assert not [w for w in warnings if "sin datos" in w]
+    evidence_scenes.direct_evidence(out)
+    assert out["scenes"][0]["board"]["narrative_v2"]["module"]==module
+
+
+def test_production_generator_validates_v2_before_spending_and_independent_of_actor_animation():
+    generator=(ROOT/"generator.py").read_text(encoding="utf-8")
+    assert generator.index("compile_render_payload(sb, sc)") < generator.index(
+        "from .image_scenes import generate as gen_images")
+    assert generator.index("compile_render_payload(sb, sc)") < generator.index(
+        "provider = get_provider(provider_name, cfg)")
+    assert 'return finish("invalid")' in generator
+    assert 'from .evidence_scenes import direct_evidence' in generator
+    assert 'direct_evidence(sb, history_path=' in generator
