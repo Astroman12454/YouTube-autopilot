@@ -102,6 +102,59 @@ const FLOOR: Record<string, (c: string, t: number) => React.ReactNode> = {
     <ellipse rx={24} ry={13} /><ellipse cy={-18} rx={20} ry={9} /></g>)}</g>,
   old_latch: (c) => <g stroke={INK} strokeWidth={5}><rect x={-110} y={-130} width={220} height={130} fill={c} />
     <rect x={-100} y={-100} width={170} height={22} fill="#a29a80" /><circle cx={75} cy={-88} r={17} fill="#34302a" /></g>,
+  // Reusable murder-case scenery: neutral silhouettes, no simulated violence.
+  horse_cart: (c) => <g stroke={INK} strokeWidth={7}>
+    <path d="M -310 -135 L 240 -135 L 190 -285 L -240 -285 Z" fill={c} />
+    <rect x={-250} y={-305} width={440} height={28} fill={shade(c, 1.13)} />
+    {[-220,175].map(x=><g key={x}><circle cx={x} cy={-62} r={70} fill="#332d27"/><circle cx={x} cy={-62} r={50} fill="#b18d60" />
+      <path d={"M "+(x-46)+" -62 H "+(x+46)+" M "+x+" -108 V -16"} stroke="#57432f" strokeWidth={9}/></g>)}
+    <path d="M 210 -210 L 450 -230 M 210 -175 L 450 -180" stroke="#6b4b31" strokeWidth={16}/>
+  </g>,
+  gas_streetlamp: (c) => <g stroke={INK} strokeWidth={6}>
+    <rect x={-13} y={-715} width={26} height={715} fill="#292c2f"/>
+    <path d="M -83 -760 L 83 -760 L 57 -620 L -57 -620 Z" fill="#dbb46e"/>
+    <path d="M -75 -767 L 0 -841 L 75 -767" fill="#30312e"/>
+    <ellipse cy={-645} rx={110} ry={100} fill="#ffdfac" opacity={.15} stroke="none"/>
+  </g>,
+  church_pew: (c) => <g stroke={INK} strokeWidth={6}>
+    <rect x={-300} y={-220} width={600} height={55} fill={c}/>
+    <rect x={-295} y={-130} width={590} height={64} fill={shade(c,.83)}/>
+    <path d="M -270 -66 L -288 0 M 270 -66 L 288 0 M -300 -268 V -73 M 300 -268 V -73" strokeWidth={22}/>
+  </g>,
+  cinema_seats: (c) => <g stroke={INK} strokeWidth={6}>
+    {[-160,0,160].map(x=><g key={x}>
+      <rect x={x-70} y={-275} width={140} height={200} rx={18} fill={c}/>
+      <rect x={x-82} y={-124} width={164} height={88} rx={14} fill={shade(c,1.16)}/>
+      <path d={"M "+(x-76)+" -115 V 0 M "+(x+76)+" -115 V 0"} stroke="#3b302d" strokeWidth={16}/>
+    </g>)}
+  </g>,
+  diner_booth: (c) => <g stroke={INK} strokeWidth={6}>
+    <rect x={-286} y={-320} width={572} height={180} rx={12} fill={c}/>
+    <rect x={-305} y={-155} width={610} height={125} rx={17} fill={shade(c,1.13)}/>
+    <rect x={-305} y={-36} width={610} height={36} fill="#302e2d"/>
+    {[-180,-60,60,180].map(x=><line key={x} x1={x} y1={-310} x2={x} y2={-143} stroke="#efdeca" strokeWidth={4} opacity={.25}/>)}
+  </g>,
+  rail_tracks: () => <g strokeLinecap="round">
+    {[-155,-90,-25].map(y=><line key={y} x1={-340} y1={y} x2={340} y2={y} stroke="#796b58" strokeWidth={20}/>)}
+    <path d="M -245 -215 L -150 0 M 245 -215 L 150 0" fill="none" stroke="#8e9498" strokeWidth={17}/>
+  </g>,
+  evidence_marker: () => <g stroke={INK} strokeWidth={5}>
+    <path d="M -60 -96 L 10 -96 L 74 0 L -60 0 Z" fill="#deb73c"/>
+    <path d="M 10 -96 V 0" fill="none"/>
+    <rect x={-22} y={-75} width={28} height={12} fill="#393329" stroke="none"/>
+  </g>,
+  chess_table: (c) => <g stroke={INK} strokeWidth={5}>
+    <rect x={-220} y={-156} width={440} height={31} fill={c}/>
+    <path d="M -192 -125 L -211 0 M 192 -125 L 211 0" strokeWidth={24}/>
+    {Array.from({length:8}).map((_,i)=>Array.from({length:8}).map((_,j)=>
+      <rect key={i*8+j} x={-120+i*30} y={-158+j*4} width={30} height={4}
+      fill={(i+j)%2?"#594b39":"#ebdbc0"} stroke="none"/>))}
+  </g>,
+  garage_workbench: (c) => <g stroke={INK} strokeWidth={6}>
+    <rect x={-300} y={-210} width={600} height={38} fill={c}/>
+    <path d="M -266 -172 V 0 M 266 -172 V 0" strokeWidth={28}/>
+    <rect x={-228} y={-159} width={456} height={99} fill="#66625b" opacity={.4}/>
+  </g>,
   table: (c) => <g><rect x={-170} y={-150} width={340} height={26} fill={c} stroke={INK} strokeWidth={SW} />
     <rect x={-150} y={-124} width={20} height={124} fill={shade(c, 0.7)} /><rect x={130} y={-124} width={20} height={124} fill={shade(c, 0.7)} /></g>,
   desk: (c) => <g><rect x={-200} y={-160} width={400} height={30} fill={c} stroke={INK} strokeWidth={SW} />
@@ -203,6 +256,45 @@ const FLOOR: Record<string, (c: string, t: number) => React.ReactNode> = {
 
 /* --------------------------------------------- objetos encima de un mueble */
 const TOP: Record<string, (c: string, t: number) => React.ReactNode> = {
+  // Paperwork and investigation tools are illustrative only. Never render
+  // fake exact historical text or fingerprints as documentary evidence.
+  sealed_envelope: () => <g stroke={INK} strokeWidth={4}>
+    <rect x={-112} y={-72} width={224} height={72} rx={3} fill="#ede0c9"/>
+    <path d="M -109 -70 L 0 -10 L 109 -70" fill="none" stroke="#968c7a" strokeWidth={3}/>
+    <circle cy={-31} r={11} fill="#934b39" stroke="none"/>
+  </g>,
+  cipher_sheet: () => <g stroke={INK} strokeWidth={4}>
+    <rect x={-112} y={-146} width={224} height={146} fill="#e9dfc9"/>
+    {Array.from({length:5}).map((_,row)=>Array.from({length:7}).map((_,col)=>
+      <g key={row*7+col} transform={"translate("+(-89+col*28)+" "+(-119+row*22)+")"}>
+        {(row+col)%3===0?<circle r={7} fill="none" stroke="#4a4a46" strokeWidth={2}/>:
+         (row+col)%3===1?<path d="M -7 6 L 0 -6 L 7 6 Z" fill="none" stroke="#4a4a46" strokeWidth={2}/>:
+          <path d="M -6 -6 L 6 6 M 6 -6 L -6 6" stroke="#4a4a46" strokeWidth={2}/>}
+      </g>))}
+  </g>,
+  ticket_stub: () => <g stroke={INK} strokeWidth={3}>
+    <rect x={-112} y={-68} width={224} height={68} rx={5} fill="#e1c99e"/>
+    <line x1={44} y1={-64} x2={44} y2={-5} strokeDasharray="4 7" stroke="#816b4a"/>
+    <rect x={-92} y={-51} width={88} height={12} fill="#896d4f" stroke="none"/>
+    <rect x={-92} y={-25} width={120} height={8} fill="#896d4f" stroke="none"/>
+  </g>,
+  fingerprint_kit: (c) => <g stroke={INK} strokeWidth={4}>
+    <rect x={-115} y={-86} width={230} height={86} rx={8} fill={c}/>
+    <rect x={-35} y={-109} width={70} height={25} rx={8} fill="#484747"/>
+    <circle cx={-58} cy={-40} r={24} fill="#bbc5c2"/>
+    <path d="M 10 -68 Q 28 -84 44 -59 Q 52 -34 30 -21" fill="none" stroke="#ede7d7" strokeWidth={6}/>
+  </g>,
+  evidence_bag: () => <g stroke={INK} strokeWidth={4}>
+    <rect x={-94} y={-115} width={188} height={115} rx={7} fill="#d7e3df" opacity={.87}/>
+    <rect x={-92} y={-110} width={184} height={17} fill="#bbc4be"/>
+    <rect x={-55} y={-78} width={110} height={38} fill="#f5f0dc"/>
+    {[0,1].map(i=><line key={i} x1={-42} y1={-66+i*15} x2={35} y2={-66+i*15} stroke="#aaa59b" strokeWidth={3}/>)}
+  </g>,
+  police_notebook: () => <g stroke={INK} strokeWidth={4}>
+    <rect x={-87} y={-130} width={174} height={130} rx={5} fill="#d6c7a8"/>
+    <rect x={-87} y={-130} width={24} height={130} fill="#434749"/>
+    {[0,1,2,3,4].map(i=><line key={i} x1={-48} y1={-108+i*21} x2={66} y2={-108+i*21} stroke="#a1a098" strokeWidth={3}/>)}
+  </g>,
   phone: () => <g transform="scale(0.35)"><path d="M -230 0 L -180 -230 Q 0 -270 180 -230 L 230 0 Q 0 30 -230 0 Z" fill="#141414" stroke={INK} strokeWidth={14} />
     <path d="M -250 -290 Q -250 -350 -170 -350 L 170 -350 Q 250 -350 250 -290 L 200 -260 L -200 -260 Z" fill="#141414" stroke={INK} strokeWidth={14} /></g>,
   typewriter: () => <g stroke={INK} strokeWidth={4}><path d="M -90 0 L -70 -60 L 70 -60 L 90 0 Z" fill="#2d2d2d" /><rect x={-70} y={-100} width={140} height={44} fill="#f4f1ea" /></g>,
@@ -227,10 +319,22 @@ const TOP: Record<string, (c: string, t: number) => React.ReactNode> = {
     <rect x={-60} y={-30} width={130} height={10} fill="#f4f1ea" transform="rotate(4)" /><circle cx={40} cy={-26} r={6} fill="#b3261e" stroke="none" /></g>,
   briefcase: (c) => <g stroke={INK} strokeWidth={5}><rect x={-90} y={-110} width={180} height={110} rx={10} fill={c} /><path d="M -30 -110 L -30 -140 L 30 -140 L 30 -110" fill="none" /></g>,
 };
-const SUPPORTS = { table: 150, desk: 160, counter: 224, cabinet: 420, bookshelf: 0, tv_crt: 0, dummy_bed: 110 } as Record<string, number>;
+const SUPPORTS = { table: 150, desk: 160, counter: 224, cabinet: 420, bookshelf: 0, tv_crt: 0, dummy_bed: 110, chess_table: 156, garage_workbench: 210 } as Record<string, number>;
 
 /* ------------------------------------------------------------- piezas de pared */
 const WALL: Record<string, (c: string, t: number, night: boolean) => React.ReactNode> = {
+  garage_shutter: (c) => <g stroke={INK} strokeWidth={7}>
+    <rect x={-372} y={-352} width={744} height={704} fill="#33383b"/>
+    <rect x={-340} y={-325} width={680} height={620} fill={c}/>
+    {Array.from({length:12}).map((_,i)=><line key={i} x1={-330} y1={-300+i*51} x2={330} y2={-300+i*51} stroke={shade(c,.7)} strokeWidth={9}/>)}
+    <rect x={-390} y={-366} width={780} height={34} fill="#464442"/>
+  </g>,
+  theater_marquee: (c) => <g stroke={INK} strokeWidth={6}>
+    <path d="M -330 -130 L 330 -130 L 300 120 L -300 120 Z" fill={c}/>
+    <rect x={-285} y={-86} width={570} height={160} fill="#e5dec5"/>
+    {[0,1,2].map(i=><rect key={i} x={-250} y={-53+i*45} width={480-i*70} height={12} fill="#54504a" stroke="none"/>)}
+    {Array.from({length:8}).map((_,i)=><circle key={i} cx={-280+i*80} cy={103} r={10} fill="#e2b769" stroke="none"/>)}
+  </g>,
   barn_crossbeam: (c) => <g stroke={INK} strokeWidth={5}>
     <rect x={-420} y={-44} width={840} height={86} fill={c || "#493326"} />
     <path d="M -410 -40 L 410 40 M -410 40 L 410 -40" stroke="#806049" strokeWidth={9} opacity={0.45} />
