@@ -23,7 +23,7 @@ permissions:
 jobs:
   visual-code-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -87,6 +87,27 @@ jobs:
       - name: TypeScript static verification of 2D compositor
         working-directory: video_engine/render3d
         run: npx tsc --noEmit
+      - name: Render 10 narrative evidence components as live Remotion frames
+        working-directory: video_engine/render3d
+        timeout-minutes: 13
+        run: |
+          # Synthetic examples only: no paid generation API or real case claims.
+          npx remotion browser ensure
+          node tools/prepare-narrative-smoke.cjs
+          for module in timeline_build map_route document_reveal call_trace object_reveal layout_explain real_connection_board contradiction_compare media_escalation unsolved_questions; do
+            npx remotion still src/index.ts Board2D "/tmp/orynax-narrative-smoke/${module}_early.png" --props="/tmp/orynax-narrative-smoke/${module}.json" --frame=5
+            npx remotion still src/index.ts Board2D "/tmp/orynax-narrative-smoke/${module}_late.png" --props="/tmp/orynax-narrative-smoke/${module}.json" --frame=90
+          done
+          python -m pip install -q Pillow
+          python tools/check-narrative-smoke.py
+      - name: Preserve synthetic QA screenshots for manual inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: narrative-evidence-v2-preview
+          path: /tmp/orynax-narrative-smoke/*_late.png
+          if-no-files-found: ignore
+          retention-days: 3
       - name: Report result (no secrets or video credits)
         if: always()
         env:
