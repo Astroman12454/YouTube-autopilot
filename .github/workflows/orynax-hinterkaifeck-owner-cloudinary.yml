@@ -1,0 +1,72 @@
+name: ORYNAX — owner-requested Hinterkaifeck media staging
+on:
+  push:
+    branches:
+      - feature/orynax-truecrime-evidence-icons
+    paths:
+      - .github/triggers/hinterkaifeck-owner-cloudinary-stage.txt
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: orynax-hinterkaifeck-owner-media-stage
+  cancel-in-progress: false
+
+jobs:
+  stage-exact-owner-requested-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve exact completed MP4 without modifying its QA verdict
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin renders
+          EP=2026-11-21-hinterkaifeck-murders-1922-01-en
+          P="renders_out/$EP"
+          BLOB=$(git rev-parse "FETCH_HEAD:$P/final.mp4")
+          test "$BLOB" = "598b55aab267be39ffbb07b27b642d47530f79fc"
+          git show "FETCH_HEAD:$P/final.mp4" > /tmp/orynax-owner.mp4
+          git show "FETCH_HEAD:$P/manifest.json" > /tmp/orynax-owner-manifest.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          m=json.loads(Path('/tmp/orynax-owner-manifest.json').read_text())
+          assert m['episode_id']=='2026-11-21-hinterkaifeck-murders-1922-01-en'
+          assert m['status']=='succeeded'
+          assert Path('/tmp/orynax-owner.mp4').stat().st_size==25134492
+          print('Owner-requested staging; original visual gate remains:',m.get('visual_gate',{}).get('passed'))
+          PY
+      - name: Upload exact asset to Cloudinary for Buffer distribution
+        env:
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          CLOUDINARY_UPLOAD_ENABLED: 'YES'
+        run: |
+          python3 publisher/cloudinary_upload.py \
+            --video /tmp/orynax-owner.mp4 \
+            --episode-id 2026-11-21-hinterkaifeck-murders-1922-01-en \
+            --output /tmp/orynax-owner-cloudinary.json --execute
+      - name: Record hosted URL for social publication
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BODY=$(python3 - <<'PY'
+          import json
+          p=json.load(open('/tmp/orynax-owner-cloudinary.json'))
+          assert p.get('uploaded') and p.get('public_access_verified')
+          print('ORYNAX_HINTERKAIFECK_OWNER_STAGE | episode='+p['episode_id']+' | sha256='+p['sha256']+' | video_url='+p['secure_url']+' | owner-requested despite visual QA warnings | not posted yet')
+          PY
+          )
+          gh api "repos/$GITHUB_REPOSITORY/issues/1/comments" -f body="$BODY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orynax-hinterkaifeck-owner-cloudinary
+          path: /tmp/orynax-owner-cloudinary.json
+          if-no-files-found: warn
+          retention-days: 14
