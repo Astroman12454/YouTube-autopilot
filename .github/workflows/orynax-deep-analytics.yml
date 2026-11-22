@@ -9,6 +9,8 @@ on:
     paths:
       - 'publisher/analytics_collect.py'
       - 'publisher/analytics_engine.py'
+      - 'publisher/analytics_quality.py'
+      - 'publisher/native_metrics.py'
       - 'publisher/analytics_digest.py'
       - 'publisher/test_analytics.py'
       - '.github/workflows/orynax-deep-analytics.yml'
@@ -29,11 +31,20 @@ jobs:
       - name: Fetch existing private analytics history
         run: |
           git fetch --depth=1 origin +refs/heads/analytics:refs/remotes/origin/analytics
-          mkdir -p /tmp/orynax-snapshots /tmp/orynax-reports
+          mkdir -p /tmp/orynax-snapshots /tmp/orynax-reports /tmp/orynax-native-exports
           git ls-tree -r --name-only origin/analytics analytics_data/snapshots/ | while IFS= read -r item; do
             case "$item" in
               analytics_data/snapshots/*.json)
                 git show "origin/analytics:$item" > "/tmp/orynax-snapshots/$(basename "$item")"
+                ;;
+            esac
+          done
+          # Optional native reports are uploaded explicitly to the private
+          # analytics branch by an authorized operator; no API access assumed.
+          git ls-tree -r --name-only origin/analytics analytics_data/native_exports/ | while IFS= read -r item; do
+            case "$item" in
+              analytics_data/native_exports/*.json)
+                git show "origin/analytics:$item" > "/tmp/orynax-native-exports/$(basename "$item")"
                 ;;
             esac
           done
@@ -56,6 +67,7 @@ jobs:
           PYTHONPATH=publisher python3 publisher/analytics_engine.py \
             --manifests /tmp/orynax-manifests \
             --snapshots /tmp/orynax-snapshots \
+            --native-dir /tmp/orynax-native-exports \
             --editorials publisher/editorials \
             --output /tmp/orynax-reports/analytics.json \
             --html /tmp/orynax-reports/dashboard.html \
