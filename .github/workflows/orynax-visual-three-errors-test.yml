@@ -36,6 +36,9 @@ jobs:
       - name: Install renderer dependencies (no rendering)
         working-directory: video_engine/render3d
         run: npm ci --no-audit --no-fund
+      - name: Install optional 2D animation libraries
+        working-directory: video_engine/render3d
+        run: npm run setup:premium2d
       - name: TypeScript static verification of 2D compositor
         working-directory: video_engine/render3d
         run: npx tsc --noEmit
@@ -43,7 +46,7 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-          JOB_RESULT: ${{ steps.pytest.outcome }}
+          JOB_RESULT: ${{ job.status }}
         run: |
           gh api "repos/$GITHUB_REPOSITORY/issues/1/comments" \
             -f body="ORYNAX_VISUAL_THREE_ERRORS_TEST commit=${GITHUB_SHA} status=${JOB_RESULT} run=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID} (no video render)" || true
