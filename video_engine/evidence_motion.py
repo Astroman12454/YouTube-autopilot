@@ -8,8 +8,8 @@ from __future__ import annotations
 import math
 
 FPS = 30
-FAMILIES = {"case_file", "evidence_board", "timeline", "map_pins",
-            "archive_newspaper", "person_sheet"}
+FAMILIES = {"case_file", "evidence_board", "evidence_duo", "evidence_triptych",
+            "timeline", "map_pins", "archive_newspaper", "person_sheet"}
 
 
 def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
@@ -55,6 +55,19 @@ def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
             elif item.get("type") in ("note", "photo_placeholder", "document"):
                 add(reveal_frame, "paper", .075)
                 add(reveal_frame + 2, "pin", .09)
+    elif family == "evidence_duo":
+        # EvidenceDuo.tsx: the two sourced cards spring into view at .30/.90s.
+        # A linked pair is already indicated visually; no invented extra clues.
+        items = (board.get("items") or [])[:2]
+        if len(items) == 2:
+            for i in range(2):
+                add(round(fps * (.30 + i * .60)), "paper", .08)
+    elif family == "evidence_triptych":
+        # EvidenceTriptych.tsx: three documented details appear in sequence.
+        items = (board.get("items") or [])[:3]
+        if len(items) == 3:
+            for i in range(3):
+                add(round(fps * (.16 + i * .55)), "paper", .07)
     elif family == "timeline":
         entries = (board.get("events") or [])[:7]
         for i in range(len(entries)):
