@@ -446,6 +446,26 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
             log.log("evidence_scene_error", errors=manifest["errors"])
             return finish("review_required")
 
+    # Fail closed if a selected v2 scene disappeared inside the animation
+    # director or a fallback. No rendered two-note legacy board may silently
+    # replace a previously source-validated narrative animation.
+    expected_v2 = {
+        sc["scene_id"] for sc in sb.get("scenes") or []
+        if sc.get("narrative_evidence") is not None
+    }
+    delivered_v2 = {
+        sc["scene_id"] for sc in sb.get("scenes") or []
+        if isinstance((sc.get("board") or {}).get("narrative_v2"), dict)
+    }
+    missing_v2 = sorted(expected_v2 - delivered_v2)
+    if missing_v2:
+        manifest["errors"] = [
+            "NARRATIVE_V2_FALLBACK: sourced animation missing for scene " + sid
+            for sid in missing_v2
+        ]
+        log.log("narrative_v2_fallback_block", missing=missing_v2)
+        return finish("review_required")
+
     # Record the modules actually selected after validation and director
     # processing, not only modules requested by the source storyboard.
     manifest["engine"]["scene_types"] = [sc.get("shot_type") for sc in sb.get("scenes") or []]
