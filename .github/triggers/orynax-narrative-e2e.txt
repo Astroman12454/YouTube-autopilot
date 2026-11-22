@@ -1,1 +1,3 @@
 2026-11-22 — rerun source-verified 25-second e2e after fixing generator Python local-import shadowing. No production publishing.
+
+2026-11-23 screenshot QA: validate fixed executable red-ring guard, dynamically separated source-backed timeline cards, no duplicated caption, 25s nonpublishable MP4, zero paid API.
