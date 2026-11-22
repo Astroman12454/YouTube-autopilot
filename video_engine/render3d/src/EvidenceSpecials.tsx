@@ -15,6 +15,7 @@ export const EvidenceMap:React.FC<Board2DProps> = p=>{
   const v=(p.layout_variant??0)%3;
   const pts=(p.points??[]).filter(x=>Number.isFinite(x.x)&&Number.isFinite(x.y)&&x.label).slice(0,6);
   const route=(p.route??[]).filter(i=>Number.isInteger(i)&&i>=0&&i<pts.length); // draw lines only for a documented route
+  const hasRoute=route.length>1;
   const cx=(x:number)=>120+clamp(x,0,1)*840, cy=(y:number)=>475+clamp(y,0,1)*1020;
   const drawn=interpolate(f,[fps*.2,durationInFrames*.75],[0,1],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
   const bg=v===1?"#1c2930":v===2?"#393a2d":"#383025";
@@ -37,9 +38,9 @@ export const EvidenceMap:React.FC<Board2DProps> = p=>{
     cursor=coordinates[i+1];
   }
   return <AbsoluteFill style={{background:bg,color:paper,overflow:"hidden"}}>
-    <div style={{position:"absolute",top:175,left:92,fontFamily:mono,fontWeight:800,fontSize:font(p.title??"ROUTE OF EVENTS",54),
-      maxWidth:900}}>{p.title??"ROUTE OF EVENTS"}</div>
-    <div style={{position:"absolute",top:290,left:100,fontFamily:mono,fontSize:22,letterSpacing:4,opacity:.8}}>ILLUSTRATIVE ROUTE  ·  NOT TO SCALE</div>
+    <div style={{position:"absolute",top:175,left:92,fontFamily:mono,fontWeight:800,fontSize:font(p.title??(hasRoute?"ROUTE OF EVENTS":"CASE LOCATIONS"),54),
+      maxWidth:900}}>{p.title??(hasRoute?"ROUTE OF EVENTS":"CASE LOCATIONS")}</div>
+    <div style={{position:"absolute",top:290,left:100,fontFamily:mono,fontSize:22,letterSpacing:4,opacity:.8}}>{hasRoute?"ILLUSTRATIVE ROUTE":"ILLUSTRATIVE LOCATIONS"}  ·  NOT TO SCALE</div>
     <svg width={1080} height={1920}>
       {Array.from({length:11},(_,i)=><line key={i} x1={95+i*90} x2={95+i*90} y1={355} y2={1595} stroke="#cbbd9e" opacity=".12" strokeWidth={2}/>)}
       {Array.from({length:14},(_,i)=><line key={i} y1={360+i*90} y2={360+i*90} x1={60} x2={1030} stroke="#cbbd9e" opacity=".12" strokeWidth={2}/>)}
@@ -76,7 +77,7 @@ export const EvidenceMap:React.FC<Board2DProps> = p=>{
         </g>;
       })}
     </svg>
-    <div style={{position:"absolute",bottom:185,left:105,fontFamily:mono,fontSize:24,letterSpacing:3,opacity:.8}}>ORYNAX / CASE ROUTE</div>
+    <div style={{position:"absolute",bottom:185,left:105,fontFamily:mono,fontSize:24,letterSpacing:3,opacity:.8}}>ORYNAX / CASE {hasRoute?"ROUTE":"LOCATIONS"}</div>
   </AbsoluteFill>;
 };
 
