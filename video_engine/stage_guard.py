@@ -24,8 +24,14 @@ PEOPLE = {"actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor_point"
           "figure_walk", "figures_cross"}
 MOVING = {"actor_walk", "actor_run", "figure_walk", "figures_cross"}
 SOLID = {"table", "desk", "counter", "bookshelf", "cabinet", "crate", "boxes", "barrel", "safe", "car_sedan", "car_police", "van",
-         "file_boxes", "vault_door", "bed", "sofa", "podium", "phone_booth", "tent", "boat"}
-SOLID_HALF = {"car_sedan": 0.2, "car_police": 0.2, "van": 0.22, "bed": 0.16, "sofa": 0.14, "table": 0.12, "desk": 0.12, "counter": 0.16}
+         "file_boxes", "vault_door", "bed", "sofa", "podium", "phone_booth", "tent", "boat",
+         "bench", "chair", "armchair", "tv_crt", "shredder", "stretcher", "dummy_bed", "coat_rack"}
+# Normalized collision half-widths for floor-layer props; previously unlisted
+# objects defaulted to 0.08 and narrow props like benches could be crossed.
+SOLID_HALF = {"car_sedan": 0.2, "car_police": 0.2, "van": 0.22, "bed": 0.16, "sofa": 0.14,
+              "table": 0.12, "desk": 0.12, "counter": 0.16, "bench": 0.16, "chair": 0.06,
+              "armchair": 0.11, "tv_crt": 0.11, "shredder": 0.05, "stretcher": 0.17,
+              "dummy_bed": 0.17, "coat_rack": 0.05}
 
 
 def floor_of(setting: str, set_anchors: dict | None = None) -> float:
@@ -155,7 +161,13 @@ def _stop_before_solids(a: dict, solids, notes: list[str], sid: str) -> None:
             # The old blanket skip let actors standing just beside furniture
             # clip straight through the first piece before hitting the next.
             if lo <= start <= hi:
-                continue  # spawned inside the solid: allow an escape route
+                # A malformed spawn inside a solid is not permission to walk
+                # through the entire piece of furniture. A moving character
+                # may be visibly inside the prop already, but a full crossing
+                # must be cancelled rather than amplified into a long clip.
+                if target > hi + h or target < lo - h:
+                    blockers.append((start, typ))
+                continue
             if start < lo and target > start:
                 blockers.append((start, typ))  # already at collision boundary
             elif start > hi and target < start:
