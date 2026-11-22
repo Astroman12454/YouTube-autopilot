@@ -63,3 +63,5 @@ Phase 10 FINAL SHA check: comprehensive CI, before baseline-vs-candidate video c
 Murder preproduction pack: 20 case research outlines, 100 illustrative beats, 32 rendered set recipes, claim-backed actions, no media generation.
 
 Twenty-murder-case batch retry: correct locked-set guard import, compile new illustrated assets and motions.
+
+Final 20-case master pack validation: includes verified gaslamp light source and production pack documentation, no video render.
