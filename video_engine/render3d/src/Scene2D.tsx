@@ -11,7 +11,7 @@ import type { SceneProps, Figure, Traits } from "./Scene3D";
 import { ComposedBack, ComposedFront, ComposedSubjectLight } from "./Composer";
 import { GradeOverlay, gradeFilter } from "./Grade";
 import { HookTitle } from "./HookTitle";
-import { ScreenActions, WorldActions, cameraAt } from "./Living";
+import { ScreenActions, WorldActions, EvidenceHighlights, cameraAt } from "./Living";
 import { AtmosBack, AtmosFront, AtmosProps, SwingShade, hasBack, hasFront } from "./Atmos";
 import { raftState } from "./Rig";
 import { ACTOR_SETS, SetBack, SetFront } from "./Sets2D";
@@ -970,6 +970,14 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
   // Previously back and mid furniture shared zoomBg, flattening the room.
   const zoomMid = zoomBg + (zoomFg - zoomBg) * 0.58;
   const tf = (z: number) => `translate(${W / 2 + panX * z + shake} ${H * 0.55}) scale(${z * punch}) translate(${-fx} ${-(fy + (H * 0.55 - fy) * 0)})`;
+  // Must match tf() exactly. Every circle is projected from world pixels to
+  // final screen pixels using the camera scale of its actual target layer.
+  const projectHighlight = (x: number, y: number, layer: "back" | "mid" | "front"): [number, number, number] => {
+    const z = layer === "back" ? zoomBg : layer === "mid" ? zoomMid : zoomFg;
+    const scale = z * punch;
+    return [W / 2 + panX * z + shake + scale * (x - fx),
+            H * 0.55 + scale * (y - fy), scale];
+  };
 
   // AV3: capas de profundidad — fondo (SVG) → atmósfera WebGL (agua, niebla) → personajes y primer plano (SVG)
   // → luz volumétrica, polvo y bruma (WebGL, mezcla screen). Solo si el director AV3 lo pidió; si no, motor anterior.
@@ -1057,6 +1065,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
             <AtmosFront atmos={atmos} t={t} /></div> : null}
         </AbsoluteFill>
         <ScreenActions anim={anim} t={t} />
+        <EvidenceHighlights anim={anim} t={t} project={projectHighlight} />
         {anim?.pixi_fx ? <PixiParticles2D preset={anim.pixi_fx} t={t}/> : null}
         <GradeOverlay mood={props.mood} />
         <HookTitle text={props.hook ? props.hook_text : null} />
@@ -1129,6 +1138,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
         </g>
       </svg>
       <ScreenActions anim={props.animation} t={t} />
+        <EvidenceHighlights anim={props.animation} t={t} project={projectHighlight} />
       {props.animation?.pixi_fx ? <PixiParticles2D preset={props.animation.pixi_fx} t={t}/> : null}
       <GradeOverlay mood={props.mood} />
       <HookTitle text={props.hook ? props.hook_text : null} />
