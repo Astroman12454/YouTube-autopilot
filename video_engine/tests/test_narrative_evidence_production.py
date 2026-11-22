@@ -268,3 +268,15 @@ def test_unsolved_scene_first_true_question_and_pin_sound_start_same_frame():
     assert len(events)==1
     ts=(ROOT/"render3d/src/NarrativeEvidence.tsx").read_text(encoding="utf-8")
     assert "i===0 ? Math.max(1,marks[0]-4)" in ts
+
+
+
+def test_evidence_ring_guard_is_real_executable_ts_not_a_comment():
+    """Real MP4 caught a decorative ring around no verified prop."""
+    import re
+    src=(ROOT/"render3d"/"src"/"Living.tsx").read_text(encoding="utf-8")
+    assert 'a.evidence_verified !== true' in src
+    assert 'a.target_type' in src
+    assert re.search(r'^[ \t]*if \(a\.type !== "evidence_highlight" '
+                     r'\|\| a\.evidence_verified !== true',src,re.M)
+    assert not re.search(r'//.*if \(a\.type !== "evidence_highlight"',src)
