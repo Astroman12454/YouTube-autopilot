@@ -61,6 +61,26 @@ def _continuity_id(scene: dict) -> str | None:
     return value.strip() if isinstance(value, str) and value.strip() else None
 
 
+def _specific_location(scene: dict) -> str | None:
+    """A grounded same-location hint for *warnings*, never automatic rewrites.
+
+    Only a literal, descriptive location authored in the storyboard qualifies.
+    'Generated', 'interior night', 'house', 'street', etc. are generic categories,
+    not proof that two separate scenes depict the same physical room.
+    """
+    location = (scene.get("environment") or {}).get("location")
+    if not isinstance(location, str):
+        return None
+    words = re.findall(r"[a-z0-9]+", location.lower())
+    if len(words) < 2 or len(location.strip()) < 12:
+        return None
+    generic = {"generic", "unknown", "interior", "exterior", "unspecified",
+               "location", "night", "day", "street", "house", "room", "office"}
+    if set(words) <= generic:
+        return None
+    return " ".join(words)
+
+
 def _actual_cast(action: dict, cast: set[str]) -> str | None:
     cid = action.get("cast_id")
     # Generated generic-role figures (_investigator etc.) are not guaranteed
@@ -163,8 +183,29 @@ def audit_episode(sb: dict, *, authored_animation_ids: set[str] | None = None) -
                       "Weather differs between consecutive shots of the same explicit set.",
                       prev_sid)
 
+        # When there is no explicit continuity_id, exact repeated descriptive
+        # locations warrant an informational check only. They may still be
+        # different rooms or camera angles, so do not force shared geometry.
+        if (previous_scene is not None and not continuity_id
+                and not _continuity_id(previous_scene)
+                and _specific_location(scene)
+                and _specific_location(scene) == _specific_location(previous_scene)):
+            past, now = _setting_signature(previous_scene), _setting_signature(scene)
+            if (past["kind"] == now["kind"]
+                    and (past["wall"], past["floor"], past["backdrop"])
+                    != (now["wall"], now["floor"], now["backdrop"])
+                    and any(x is not None for x in (past["wall"], past["floor"], past["backdrop"]))
+                    and any(x is not None for x in (now["wall"], now["floor"], now["backdrop"]))):
+                _warn(issues, sid, "possible_set_reset", "low",
+                      "Repeated specific location has changed surface treatments; verify whether this is a new room.",
+                      previous_scene.get("scene_id", "?"))
+
+        handled_cast: set[str] = set()
         for actor in current_actors:
             cid = actor["cast_id"]
+            if cid in handled_cast:
+                continue
+            handled_cast.add(cid)
             prev = earlier.get(cid)
             if prev and prev["index"] == idx - 1 and prev["continuity_id"] \
                     and prev["continuity_id"] == continuity_id:
@@ -202,14 +243,20 @@ def audit_episode(sb: dict, *, authored_animation_ids: set[str] | None = None) -
                         _warn(issues, sid, "possible_actor_teleport", "low",
                               "Large world-position discontinuity: inspect camera angle and blocking.",
                               prev["scene_id"])
-            # Only the first appearance for each actor in this shot determines
-            # the next shot anchor; do not confuse a subsequent gesture with
-            # their first visible pose.
-            if cid not in [a["cast_id"] for a in current_actors[:current_actors.index(actor)]]:
-                earlier[cid] = {
-                    "index": idx, "scene_id": sid, "actor": actor,
-                    "continuity_id": continuity_id, "locked": bool(locked)
-                }
+            elif (prev and idx - prev["index"] <= 2
+                  and not WARDROBE_CHANGE.search(narration)):
+                older = prev["actor"]
+                if (isinstance(older.get("look"), dict)
+                        and isinstance(actor.get("look"), dict)
+                        and older["look"] != actor["look"]):
+                    _warn(issues, sid, "possible_wardrobe_jump", "low",
+                          "A returning known character changes appearance without an explicit wardrobe cue.",
+                          prev["scene_id"])
+            # The first on-screen action is the next shot's continuity anchor.
+            earlier[cid] = {
+                "index": idx, "scene_id": sid, "actor": actor,
+                "continuity_id": continuity_id, "locked": bool(locked)
+            }
 
     return {"scenes_checked": len(scenes), "issues": issues,
             "repairs": repairs, "high_risk": sum(x["severity"] == "high" for x in issues)}
