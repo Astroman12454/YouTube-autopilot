@@ -21,12 +21,14 @@ def _case(links, episode="investigation"):
                         "board": board}]}
 
 
-def test_real_two_clue_link_switches_to_distinct_editorial_layout():
+def test_legacy_numeric_link_cannot_trigger_unsupported_relationship():
     sb = _case([[0, 1]])
     original = copy.deepcopy(sb["scenes"][0]["board"])
     evidence_scenes.direct_evidence(sb)
     b = sb["scenes"][0]["board"]
-    assert b["evidence_family"] == "evidence_duo"
+    assert b["evidence_family"] == "case_file"
+    # Preserve historic storyboard data, but never infer a genuine connection
+    # from raw display indices. Verified v2 relations have separate claim IDs.
     for name in ("title", "items", "links"):
         assert b[name] == original[name]
     assert b["hero_index"] in (0, 1)
