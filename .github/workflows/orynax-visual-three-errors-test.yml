@@ -29,6 +29,7 @@ jobs:
             video_engine/tests/test_narrative_camera.py \
             video_engine/tests/test_prop_support.py \
             video_engine/tests/test_human_motion.py \
+            video_engine/tests/test_light_consistency.py \
             video_engine/tests/test_physical_layout.py \
             video_engine/tests/test_evidence_scenes.py \
             video_engine/tests/test_evidence_duo.py \
