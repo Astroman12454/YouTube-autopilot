@@ -60,7 +60,7 @@ export const EvidenceTriptych: React.FC<Board2DProps> = props => {
         transform:`translateY(${(1-appear)*95}px) translateX(${camera*(i===1?-1:1)}px) rotate(${variant===1?-1.2:1.2}deg)`,
         opacity:appear}}>
         <div style={{fontFamily:mono,fontSize:21,letterSpacing:4,opacity:.67,marginBottom:18}}>
-          VERIFIED DETAIL 0{i+1}
+          CASE DETAIL 0{i+1}
         </div>
         <div style={{fontFamily:sans,fontSize:scaleFont(text,isHero),fontWeight:900,
           lineHeight:1.12,overflowWrap:"anywhere"}}>{text}</div>
