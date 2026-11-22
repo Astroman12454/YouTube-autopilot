@@ -74,4 +74,84 @@ class WatchRatioTests(unittest.TestCase):
         self.assertIsNone(watch_ratio({"averageTimeWatched":None},42.8))
         self.assertIsNone(watch_ratio({"averageTimeWatched":5.9},None))
 
+
+
+
+class MetricFreshnessAndNativeTests(unittest.TestCase):
+ def observation(self,source,views,updated,observed="2026-11-22T12:00:00Z",status="sent"):
+  return {"episode_id":EP,"platform":"youtube","post_id":"youtube-buffer-1",
+          "status":status,"sent_at":"2026-11-21T12:00:00Z",
+          "observed_at":observed,"metrics_updated_at":updated,
+          "source":source,"text":"A sourced #Orynax case",
+          "metrics":{"views":views,"reactions":0,"comments":0}}
+
+ def test_old_buffer_zero_is_delayed_not_real_zero(self):
+  from analytics_quality import reconcile
+  old=self.observation("buffer_graphql_personal_key",0,"2026-11-21T12:05:00Z")
+  latest=reconcile([old],"2026-11-22T12:00:00Z")
+  self.assertIsNone(latest["metrics"]["views"])
+  self.assertEqual(latest["metric_status"]["views"],"delayed")
+  row=analyze([old],asof="2026-11-22T12:00:00Z")["posts"][0]
+  self.assertIsNone(row["metrics"]["views"])
+  self.assertEqual(row["metrics_quality_status"],"delayed")
+  self.assertTrue(row["metrics_missing"])
+
+ def test_fresh_confirmed_zero_is_preserved(self):
+  from analytics_quality import reconcile
+  row=self.observation("buffer_graphql_personal_key",0,"2026-11-22T11:50:00Z")
+  observed=reconcile([row],"2026-11-22T12:00:00Z")
+  self.assertEqual(observed["metrics"]["views"],0)
+  self.assertEqual(observed["metric_status"]["views"],"confirmed")
+
+ def test_native_metric_wins_and_preserves_buffer_post_link(self):
+  native=self.observation("youtube_studio_export",241,"2026-11-22T11:45:00Z")
+  native["native_post_id"]="YouTube-video-876"
+  native["metrics"].update({"averageTimeWatched":12.3,"completionRate":38.0})
+  buffer=self.observation("buffer_graphql_personal_key",0,"2026-11-21T12:05:00Z")
+  result=analyze([buffer,native],asof="2026-11-22T12:00:00Z",
+                 manifest_meta={EP:{"engine_commit":"abc456","engine_version":"orynax-v2",
+                                    "narrative_variant":"B","visual_variant":"cinematic"}})
+  row=result["posts"][0]
+  self.assertEqual(len(result["posts"]),1)
+  self.assertEqual(row["post_id"],"youtube-buffer-1")
+  self.assertEqual(row["metrics"]["views"],241)
+  self.assertEqual(row["metrics"]["averageTimeWatched"],12.3)
+  self.assertEqual(row["metric_sources"]["views"],"youtube_studio_export")
+  self.assertEqual(row["engine_commit"],"abc456")
+  self.assertEqual(row["narrative_variant"],"B")
+
+ def test_prepublication_timestamp_never_counts_as_live_views(self):
+  raw=self.observation("buffer_graphql_personal_key",0,"2026-11-21T11:59:00Z")
+  from analytics_quality import reconcile
+  x=reconcile([raw],"2026-11-22T12:00:00Z")
+  self.assertIsNone(x["metrics"]["views"])
+  self.assertEqual(x["metric_status"]["views"],"delayed")
+
+ def test_matched_age_windows_have_no_invented_1h_or_6h(self):
+  from analytics_quality import milestones
+  rows=[self.observation("buffer_graphql_personal_key",100,
+                         "2026-11-22T12:30:00Z")]
+  out=milestones(rows,"2026-11-22T13:00:00Z")
+  self.assertEqual(out["24h"],100)
+  self.assertIsNone(out["1h"])
+  self.assertIsNone(out["6h"])
+  self.assertIsNone(out["72h"])
+
+ def test_native_import_rejects_wrong_platform_and_timestamp(self):
+  from native_metrics import validate
+  obj=self.observation("youtube_studio_export",200,"2026-11-22T10:00:00Z")
+  obj["native_post_id"]="native123"
+  ok=validate(obj)
+  self.assertEqual(ok["metrics"]["views"],200)
+  bad={**obj,"platform":"tiktok"}
+  with self.assertRaises(ValueError):validate(bad)
+  bad={**obj,"metrics_updated_at":"2026-11-21T11:00:00Z"}
+  with self.assertRaises(ValueError):validate(bad)
+
+ def test_positive_historical_count_remains_observed_but_tagged_delayed(self):
+  raw=self.observation("buffer_graphql_personal_key",75,"2026-11-21T12:05:00Z")
+  row=analyze([raw],asof="2026-11-22T12:00:00Z")["posts"][0]
+  self.assertEqual(row["metrics"]["views"],75)
+  self.assertEqual(row["metrics_quality_status"],"delayed")
+
 if __name__=="__main__":unittest.main()
