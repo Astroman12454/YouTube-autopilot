@@ -1,0 +1,38 @@
+name: ORYNAX — Visual regressions (no video render)
+on:
+  push:
+    branches:
+      - feature/orynax-truecrime-evidence-icons
+    paths:
+      - .github/triggers/orynax-visual-three-errors-test.txt
+permissions:
+  contents: read
+  issues: write
+jobs:
+  visual-code-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test runner only
+        run: python -m pip install pytest
+      - name: Run visual regression and evidence-layout tests
+        id: pytest
+        run: |
+          python -m pytest -q \
+            video_engine/tests/test_orynax_three_visual_failures.py \
+            video_engine/tests/test_evidence_scenes.py \
+            video_engine/tests/test_no_unmotivated_humanoid_shadows.py \
+            video_engine/tests/test_ambience.py \
+            -m "not slow"
+      - name: Report result (no secrets or video credits)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_RESULT: ${{ steps.pytest.outcome }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/issues/1/comments" \
+            -f body="ORYNAX_VISUAL_THREE_ERRORS_TEST commit=${GITHUB_SHA} status=${JOB_RESULT} run=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID} (no video render)" || true
