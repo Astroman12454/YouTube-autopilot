@@ -481,7 +481,8 @@ export const EvidenceHighlights: React.FC<{
 }> = ({anim, t, project}) => {
   const actions = resolveContinuity(anim?.actions ?? []);
   const marks = actions.flatMap((a, i) => {
-    // A persisted ring with no verified evidence target is never rendered.\n    if (a.type !== "evidence_highlight" || a.evidence_verified !== true || !a.target_type || t < a.at) return [];
+    // A persisted ring with no verified evidence target is never rendered.
+    if (a.type !== "evidence_highlight" || a.evidence_verified !== true || !a.target_type || t < a.at) return [];
     const resolved = trackedHighlight(a, actions, t);
     if (!resolved || resolved.x == null || resolved.y == null
       || !Number.isFinite(resolved.x) || !Number.isFinite(resolved.y)) return [];
