@@ -1,0 +1,5 @@
+Owner-requested ORYNAX new production, distinct from Jarabo and Hinterkaifeck.
+Episode: 2026-11-19-baby-face-nelson-1934-01-en
+New render: feature branch engine, English, Remotion 9:16.
+If QA passes, schedule same completed MP4 on YouTube Shorts, TikTok and Instagram Reels for Monday 2026-11-23 11:00 Europe/Madrid.
+No duplicate posts; if any QA fails, do not schedule.
