@@ -407,7 +407,13 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
 
   const items = props.items ?? [];
   const appearAt = (i: number) => Math.max(0, Math.min(1, spring({ frame: frame + 4 - i * 4, fps, config: { damping: 12 } })));
-  const positions = props.layout_positions ?? POS;
+  // Sparse boards are deliberately composed as a vertical evidence sequence.
+  // The old six-item grid left two clues stranded in the upper third of 9:16.
+  // Never fabricate additional documents merely to fill empty space.
+  const sparsePositions: number[][] = items.length === 1 ? [[340, 880]]
+    : items.length === 2 ? [[115, 625], [570, 1070]]
+    : [[95, 520], [575, 850], [245, 1200]];
+  const positions = props.layout_positions ?? (items.length <= 3 ? sparsePositions : POS);
   const compact = items.length >= 5;
   const center = (i: number) => { const [x, y] = positions[i % positions.length] ?? POS[i % POS.length]; return [x + (compact ? 140 : 170), y + 70]; };
   return (
