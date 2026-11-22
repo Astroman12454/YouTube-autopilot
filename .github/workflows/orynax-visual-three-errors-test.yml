@@ -16,6 +16,12 @@ on:
       - video_engine/render3d/src/Board2D.tsx
       - video_engine/tests/test_narrative_evidence_production.py
       - video_engine/tests/test_evidence_duo.py
+      - video_engine/tests/test_retention_p0.py
+      - video_engine/retention.py
+      - video_engine/validate.py
+      - video_engine/generator.py
+      - video_engine/schema/storyboard.v1.schema.json
+      - video_engine/config.yaml
   workflow_dispatch:
 permissions:
   contents: read
@@ -64,6 +70,7 @@ jobs:
             video_engine/tests/test_premium2d_integration.py \
             video_engine/tests/test_asset_library.py \
             video_engine/tests/test_retention_qa.py \
+            video_engine/tests/test_retention_p0.py \
             video_engine/tests/test_engine.py \
             -m "not slow"
       - name: Verify all 20 cases, 100 beats and 32 reusable set recipes
