@@ -13,6 +13,8 @@ on:
       - 'publisher/native_metrics.py'
       - 'publisher/analytics_digest.py'
       - 'publisher/test_analytics.py'
+      - 'publisher/test_duration_experiment.py'
+      - 'publisher/retention_experiment.py'
       - '.github/workflows/orynax-deep-analytics.yml'
 permissions:
   contents: write
@@ -27,7 +29,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Tests for non-fabrication, metrics and attribution
-        run: python3 -m unittest discover -s publisher -p 'test_analytics.py' -v
+        run: |
+          python3 -m unittest discover -s publisher -p 'test_analytics.py' -v
+          python3 -m unittest discover -s publisher -p 'test_duration_experiment.py' -v
       - name: Fetch existing private analytics history
         run: |
           git fetch --depth=1 origin +refs/heads/analytics:refs/remotes/origin/analytics
