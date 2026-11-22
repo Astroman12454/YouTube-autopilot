@@ -193,10 +193,24 @@ export const RIG_WORLD: Record<string, (a: Action, t: number) => React.ReactNode
   // Paso normal, no carrera agachada: personaje 2D con ciclo de marcha articulado.
   figure_walk: (a, t) => {
     const p = clamp01((t - a.at) / (a.dur ?? 4));
+    const x0 = (a.x ?? 0.17) * W;
     const x = ((a.x ?? 0.17) + ((a.x2 ?? 0.82) - (a.x ?? 0.17))*Easing.inOut(Easing.sin)(p))*W;
     const y = Math.min(0.97, Math.max(0.6, a.y ?? 0.79)) * H;   // pies en el suelo (ver stage_guard.py)
-    const ph = Math.max(0, t-a.at)/(a.period ?? 0.7);
-    return <RigFigure look={lookAt(a, 0)} t={t} seed={4} pose={clips.stride(ph)} x={x} y={y} s={a.scale ?? 0.8} face={(a.x2 ?? 0.82)>=(a.x ?? 0.17)?1:-1} rim="#d1b68f"/>;
+    // This rig moves with sine easing, not constant velocity. Derive gait
+    // phase from true ground displacement so feet slow as the actor arrives.
+    const stride = 4 * 128 * Math.sin((26 * Math.PI) / 180) * (a.scale ?? 0.8);
+    const ph = Math.abs(x - x0) / Math.max(80, stride);
+    const raw = clips.stride(ph), rest = clips.idle(t);
+    const enter = Easing.inOut(Easing.cubic)(clamp01((t - a.at) / .18));
+    const settle = 1 - Easing.inOut(Easing.cubic)(clamp01((a.at + (a.dur ?? 4) - t < 0 ? .24 : .24 - (a.at + (a.dur ?? 4) - t)) / .24));
+    const weight = Math.max(0, Math.min(enter, settle));
+    const mix = (u:number,v:number) => u + (v-u)*weight;
+    const pose: Pose = {
+      lean:mix(rest.lean,raw.lean), head:mix(rest.head ?? 0,raw.head ?? 0),
+      leg: rest.leg.map((v,i)=>[mix(v[0],raw.leg[i][0]),mix(v[1],raw.leg[i][1])]),
+      arm: rest.arm.map((v,i)=>[mix(v[0],raw.arm[i][0]),mix(v[1],raw.arm[i][1])]),
+    };
+    return <RigFigure look={lookAt(a, 0)} t={t} seed={4} pose={pose} x={x} y={y} s={a.scale ?? 0.8} face={(a.x2 ?? 0.82)>=(a.x ?? 0.17)?1:-1} rim="#d1b68f"/>;
   },
   // varias siluetas cruzan agachadas (tejado, patio, calle): pisadas sincronizadas con el sonido
   figures_cross: (a, t) => {
