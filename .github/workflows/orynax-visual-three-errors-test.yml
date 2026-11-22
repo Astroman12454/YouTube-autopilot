@@ -52,6 +52,8 @@ jobs:
             video_engine/tests/test_retention_qa.py \
             video_engine/tests/test_engine.py \
             -m "not slow"
+      - name: Verify all 20 cases, 100 beats and 32 reusable set recipes
+        run: python -m video_engine.murder_case_sets --check
       - name: Full actor geometry, motion and physical-contact regressions
         run: python -m pytest -q video_engine/tests/test_physics.py -m "not slow"
       - uses: actions/setup-node@v4
