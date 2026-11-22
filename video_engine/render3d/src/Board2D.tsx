@@ -408,7 +408,11 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
   }
 
   const items = props.items ?? [];
-  const appearAt = (i: number) => Math.max(0, Math.min(1, spring({ frame: frame + 4 - i * 4, fps, config: { damping: 12 } })));
+  // Sequence each supported clue, rather than popping all notes at once.
+  // A connection is drawn only after its endpoint clue becomes visible.
+  const revealGap = Math.max(7, Math.min(15, Math.floor(durationInFrames / Math.max(5, items.length + 3))));
+  const appearAt = (i: number) => Math.max(0, Math.min(1,
+    spring({ frame: frame - 5 - i * revealGap, fps, config: { damping: 15 } })));
   // Sparse boards are deliberately composed as a vertical evidence sequence.
   // The old six-item grid left two clues stranded in the upper third of 9:16.
   // Never fabricate additional documents merely to fill empty space.
