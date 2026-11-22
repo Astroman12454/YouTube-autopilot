@@ -10,6 +10,7 @@ import React from "react";
 import { Easing } from "remotion";
 import { Actor, Arm, Pose, sitPose, standPose } from "./Actor";
 import { AA, P, Prop, feetY, glanceAt, lookOf } from "./ActorActions";
+import { gaitEnvelope, motionEase, signedTurnWidth } from "./HumanMotion";
 import type { Action } from "./Living";
 
 const W = 1080, H = 1920, INK = "#231c18", TAU = Math.PI * 2;
@@ -44,8 +45,9 @@ function actorRun(a: AX, t: number) {
   // The sprint settles over the last 0.22s instead of snapping both
   // knees and hands to idle when x reaches x2. Exits remain fully running
   // until the character has disappeared beyond the frame.
-  const gait = arrived ? 0 : Math.max(0, Math.min(
-    io(seg(u, 0, .15)), a.exit ? 1 : 1 - io(seg(u, tArr - .22, tArr))));
+  const gait = arrived ? 0 : a.exit
+    ? motionEase(u / .15)
+    : gaitEnvelope(u, 0, tArr, .15, .22);
   const running = runPose(u / per);
   // Keep both arm rigs angle-based while blending: switching to IK at the
   // exact landing frame would pop the hands onto the knees instantly.
@@ -85,7 +87,7 @@ function actorLook(a: AX, t: number) {
   // Signed width interpolates continuously from the back-facing pose to
   // the target. The old implementation flipped face discretely at k=.5
   // while retaining 25% width, producing an obvious one-frame pop.
-  const squash = a.turn === false ? 1 : -Math.cos(Math.PI * io(k));
+  const squash = a.turn === false ? 1 : signedTurnWidth(t, a.at);
   const settled = t >= a.at + 0.32;
   const lean = settled ? 4 + 6 * out(seg(t, a.at + 0.4, a.at + 1.4)) : 2;
   const up = (oy - (y - 470 * s)) / Math.max(200, Math.abs(ox - x));               // + abajo, − arriba
