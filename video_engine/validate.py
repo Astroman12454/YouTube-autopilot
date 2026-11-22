@@ -58,6 +58,14 @@ def validate_storyboard(sb: dict) -> list[str]:
         errors.append("order debe ser 1..N sin huecos")
 
     target = sb["target_duration_s"]
+    experiment = sb.get("experiment") or {}
+    if experiment:
+        arm = experiment["arm"]
+        lo, hi = (25, 35) if arm == "A" else (40, 50)
+        if not lo <= target <= hi:
+            errors.append(f"experimento {arm}: objetivo {target}s fuera de {lo}–{hi}s")
+        if experiment.get("approval_status") == "PENDING_PER_CLAIM_VERIFICATION":
+            errors.append("experimento sin verificación independiente de cada afirmación")
     total = sum(timeline_duration(s) for s in scenes)
     for s in scenes:
         gen = s.get("generation_duration_s", s["duration_s"])
