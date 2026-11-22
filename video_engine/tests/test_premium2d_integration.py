@@ -10,8 +10,16 @@ def test_flubber_morph_has_narrative_trigger():
         "visual_prompt": "Illustrated evidence discovered in an archive",
     }
     plan = plan_scene(scene, [], 5.0, 0.12, "mystery", 0, {}, [], None)
+    # A generic "discovered" verb must not fabricate an unexplained
+    # morphing blob, even when the narrative concerns a genuine artwork.
+    # The morph component remains registered for explicitly authored shots.
     assert "ink_morph" in SCREEN_ACTIONS
-    assert any(a["type"] == "ink_morph" for a in plan["actions"])
+    assert not any(a["type"] == "ink_morph" for a in plan["actions"])
+    from video_engine.animation_director import sanitize
+    approved = sanitize({"version": 1,
+                         "actions": [{"type": "ink_morph", "at": 1.1,
+                                      "why": "authored editorial reveal"}]}, 5.0)
+    assert approved["actions"][0]["type"] == "ink_morph"
 
 
 def test_painting_rig_remains_registered():
