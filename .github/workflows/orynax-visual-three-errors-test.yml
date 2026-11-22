@@ -96,7 +96,7 @@ jobs:
           node tools/prepare-narrative-smoke.cjs
           for module in timeline_build map_route document_reveal call_trace object_reveal layout_explain real_connection_board contradiction_compare media_escalation unsolved_questions; do
             npx remotion still src/index.ts Board2D "/tmp/orynax-narrative-smoke/${module}_early.png" --props="/tmp/orynax-narrative-smoke/${module}.json" --frame=5
-            npx remotion still src/index.ts Board2D "/tmp/orynax-narrative-smoke/${module}_late.png" --props="/tmp/orynax-narrative-smoke/${module}.json" --frame=90
+            npx remotion still src/index.ts Board2D "/tmp/orynax-narrative-smoke/${module}_late.png" --props="/tmp/orynax-narrative-smoke/${module}.json" --frame=120
           done
           python -m pip install -q Pillow
           python tools/check-narrative-smoke.py
