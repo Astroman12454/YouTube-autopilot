@@ -143,9 +143,14 @@ def milestones(rows, asof, metric="views"):
         for row in rows:
             if age_window(row, label) is None:
                 continue
-            if row.get("status") != "sent" or metric_value(
-                    (row.get("metrics") or {}).get(metric)) is None:
+            value=metric_value((row.get("metrics") or {}).get(metric))
+            if row.get("status") != "sent" or value is None:
                 continue
+            # An unresolved delayed Buffer zero cannot become a seemingly
+            # valid 24h/72h milestone just because the snapshot age matches.
+            if value == 0 and row.get("source") not in NATIVE_SOURCES:
+                if quality(row,metric,asof) != "confirmed":
+                    continue
             # A native confirmed result is higher quality; otherwise use
             # the closest sample to the requested *measurement* age.
             age = age_window(row, label)
