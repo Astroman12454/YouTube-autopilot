@@ -22,15 +22,18 @@ FLOOR_TYPES = ["table", "desk", "counter", "chair", "armchair", "sofa", "bed", "
                "fence", "car_sedan", "car_police", "van", "mailbox", "phone_booth", "hydrant", "door", "rock", "tent",
                "boat", "raft", "rug", "coat_rack", "stretcher", "podium", "dummy_bed", "raincoat_raft", "ladder", "shredder",
                "file_boxes", "camera_tripod", "marquee", "vault_door", "farmhouse", "rustic_table", "stool",
-               "rustic_chest", "hay_bale", "oil_lantern", "farm_mattock", "mud_tracks", "old_latch"]
+               "rustic_chest", "hay_bale", "oil_lantern", "farm_mattock", "mud_tracks", "old_latch",
+               "horse_cart", "gas_streetlamp", "church_pew", "cinema_seats", "diner_booth",
+               "rail_tracks", "evidence_marker", "chess_table", "garage_workbench"]
 TOP_TYPES = ["phone", "typewriter", "desk_lamp", "papers", "cash", "bottle", "computer_crt", "cash_register", "radio",
-             "ashtray", "briefcase", "spoon_tools", "dummy_head", "ledger", "headphones", "magnifier", "ransom_note"]
+             "ashtray", "briefcase", "spoon_tools", "dummy_head", "ledger", "headphones", "magnifier", "ransom_note",
+             "sealed_envelope", "cipher_sheet", "ticket_stub", "fingerprint_kit", "evidence_bag", "police_notebook"]
 WALL_TYPES = ["window", "blinds", "frame", "empty_frame", "clock", "wall_shelf", "sign", "poster", "monitors", "mirror",
               "bars", "map_pinned", "vent_grille", "ticker_board", "two_way_mirror", "wanted_poster",
-              "barn_beam", "barn_crossbeam", "shutter_window"]
+              "barn_beam", "barn_crossbeam", "shutter_window", "garage_shutter", "theater_marquee"]
 FRONT_OK = {"chair", "armchair", "plant", "rock", "bush", "trash_can", "crate", "boxes", "barrel", "hydrant", "table", "rug",
             "raincoat_raft", "file_boxes", "shredder"}
-WALL_STYLES = ["plain", "paneled", "brick", "stone", "wallpaper", "tiles", "concrete"]
+WALL_STYLES = ["plain", "paneled", "brick", "stone", "wallpaper", "tiles", "concrete", "wood", "plaster"]
 FLOOR_STYLES = ["wood", "tile", "carpet", "concrete", "street", "grass", "sand", "snow", "dirt"]
 BACKDROPS = ["city", "suburb", "forest", "hills", "water", "desert", "none"]
 LIGHTS = ["lamp", "overhead", "window", "neon", "moon", "sun", "police", "tv", "blinds", "spot"]
