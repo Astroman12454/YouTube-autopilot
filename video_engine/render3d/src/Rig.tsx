@@ -15,6 +15,7 @@ import React from "react";
 import { Easing } from "remotion";
 import type { Action } from "./Living";
 import { Actor, Look, Pose as APose, solve } from "./Actor";
+import { cycleFromTravel, gaitEnvelope } from "./HumanMotion";
 
 const W = 1080;
 const H = 1920;
@@ -199,11 +200,9 @@ export const RIG_WORLD: Record<string, (a: Action, t: number) => React.ReactNode
     // This rig moves with sine easing, not constant velocity. Derive gait
     // phase from true ground displacement so feet slow as the actor arrives.
     const stride = 4 * 128 * Math.sin((26 * Math.PI) / 180) * (a.scale ?? 0.8);
-    const ph = Math.abs(x - x0) / Math.max(80, stride);
+    const ph = cycleFromTravel(x, x0, Math.max(80, stride));
     const raw = clips.stride(ph), rest = clips.idle(t);
-    const enter = Easing.inOut(Easing.cubic)(clamp01((t - a.at) / .18));
-    const settle = 1 - Easing.inOut(Easing.cubic)(clamp01((t - (a.at + (a.dur ?? 4) - .24)) / .24));
-    const weight = Math.max(0, Math.min(enter, settle));
+    const weight = gaitEnvelope(t, a.at, a.at + (a.dur ?? 4));
     const mix = (u:number,v:number) => u + (v-u)*weight;
     const pose: Pose = {
       lean:mix(rest.lean,raw.lean), head:mix(rest.head ?? 0,raw.head ?? 0),
