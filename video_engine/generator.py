@@ -300,6 +300,21 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     for n in vnotes:
         log.log("visual_fallback", note=n)
 
+    # Phase 10 early gate: the scene director and the physical/light/historical
+    # audits have already run. Stop a known-bad production episode BEFORE
+    # optional AI images, narration, animation, or scene rendering can spend.
+    from .release_audit import collect as early_release_audit
+    early_quality = early_release_audit(manifest)
+    manifest["integrated_qa"] = early_quality
+    if (early_quality["blocking"] and not plan_only
+            and (provider_name or sb.get("provider_preferences", {}).get("video", ["mock"])[0]) != "mock"):
+        manifest["errors"] = [
+            f"R10: {x['scene_id'] or 'episodio'}: {x['detail']}"
+            for x in early_quality["blocking"]
+        ]
+        log.log("early_visual_release_block", count=early_quality["blocking_count"])
+        return finish("review_required")
+
     # ilustraciones IA (solo con presupuesto explícito; si no, dibujo vectorial)
     if (sb.get("style") or {}).get("render_style") == "ai_illustrated":
         import os
