@@ -436,9 +436,18 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             door = next(iter(anchors.get("doors") or []), None)
             if door:       # la puerta del propio decorado: se anima encima de ella, con su tamaño exacto
                 dx, dy, dw, dh = door
-                a.update(ox=round(dx + dw / 2, 4), dw=dw, dh=dh, y=round(dy + dh, 4), x=round(max(0.14, dx - 0.12), 4))
+                # Stand outside the doorway, choosing the roomier side.
+                # The renderer now respects x/face rather than inventing its
+                # own starting coordinate (which could be off-screen).
+                center = dx + dw / 2
+                use_right = dx - 0.15 < 0.14
+                stance = dx + dw + 0.12 if use_right else dx - 0.12
+                stance = max(0.14, min(0.86, stance))
+                a.update(ox=round(center, 4), dw=dw, dh=dh,
+                         y=round(dy + dh, 4), x=round(stance, 4),
+                         face=-1 if use_right else 1)
             else:
-                a.update(ox=min(0.7, mx + 0.25))
+                a.update(ox=min(0.7, mx + 0.25), face=1)
         actions.append(a)
         camera = _cam(dur, 1.08, 1.3, (a["x"] + a.get("ox", a["x"] + 0.1)) / 2, floor - 0.22, dur * 0.4)
         a["footstep_sound"] = _floor_sound(setting)
