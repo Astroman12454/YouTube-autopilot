@@ -247,6 +247,22 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         log.log("storyboard_invalid", errors=err.errors)
         return finish("invalid")
 
+    # v2 evidence is mandatory fact-first: validate now, before image, voice,
+    # storyboard replacement or render can spend credits. An invalid scene
+    # cannot fall back to a generic red-string board or blank card.
+    from .evidence_narrative_design import compile_render_payload
+    narrative_failures = []
+    for sc in sb.get("scenes") or []:
+        if sc.get("narrative_evidence") is not None:
+            prepared = compile_render_payload(sb, sc)
+            if not prepared.get("render_ready"):
+                narrative_failures.append(
+                    f"{sc.get('scene_id')}: {prepared.get('reason') or prepared.get('status')}")
+    if narrative_failures:
+        manifest["errors"] = [f"Narrative evidence v2: {line}" for line in narrative_failures]
+        log.log("narrative_evidence_invalid", errors=manifest["errors"])
+        return finish("invalid")
+
     # decorados detallados con personaje (Actor 2D): se fijan antes del director visual para que no los recomponga
     from . import animation_director as _ad, av3 as _av3
     if _ad.enabled(cfg) and _av3.enabled(cfg):
@@ -386,6 +402,15 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
                 sc.pop("animation", None)
     else:
         manifest["animation"] = {"engine": "v1"}
+        # Evidence scenes must work even with human animation explicitly
+        # disabled. Revalidate and compile source-backed motion independently.
+        try:
+            from .evidence_scenes import direct_evidence
+            direct_evidence(sb, history_path=Path(runs_dir) / "_evidence_layout_history.json")
+        except Exception as err:
+            manifest["errors"] = [f"evidence scene compilation failed: {str(err)[:240]}"]
+            log.log("evidence_scene_error", errors=manifest["errors"])
+            return finish("review_required")
 
     # Phase 10: one unified, conservative pre-render release decision.
     # Historical contradictions, unsupported evidence props and unsafe
