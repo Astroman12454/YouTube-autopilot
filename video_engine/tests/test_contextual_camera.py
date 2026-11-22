@@ -59,6 +59,13 @@ def test_group_stays_wide_even_when_a_single_prop_is_visible():
     assert select_camera_pattern(sc,"The farmhouse was discovered",None,None,0,"dread") == "pull"
 
 
+def test_group_reconstruction_wont_cut_to_action_closeup():
+    sc=_scene()
+    sc["staging"]["figures"]=[{"cast_id":"a"},{"cast_id":"b"}]
+    action={"type":"door_open","at":1.1,"x":.7,"y":.6}
+    assert select_camera_pattern(sc,"They opened a door",action,None,0,"dread") == "pull"
+
+
 def test_empty_suspense_shot_gets_no_forced_push():
     sc=_scene(primary="evidence not on screen")
     anim=plan_scene(sc,[(.1,"A"),(.3,"strange"),(.7,"farm")],4.,.1,"dread",2,{},[],None)
