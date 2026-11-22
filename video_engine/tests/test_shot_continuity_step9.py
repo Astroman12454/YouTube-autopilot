@@ -227,3 +227,13 @@ def test_continuity_gate_is_integrated_into_final_publication_gate():
     assert "gate_block.extend(continuity_block)" in src
     assert '"passed": bool(fqa["passed"] and not gate_block)' in src
     assert 'and manifest["visual_gate"]["passed"]' in src
+
+
+
+def test_invisible_legacy_figures_do_not_refresh_prop_custody():
+    s = scene("s1", [])
+    s["staging"]["figures"] = [{"cast_id": "alice", "start": [0, .2]}]
+    modern = {"replace_figures": True, "actions": [actor("bob", typ="actor_idle")]}
+    assert ad._visible_cast_ids(s, modern) == {"bob"}
+    # If the old silhouettes still render, only then does their presence count.
+    assert ad._visible_cast_ids(s, {"actions": modern["actions"]}) == {"alice", "bob"}
