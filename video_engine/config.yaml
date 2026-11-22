@@ -6,7 +6,7 @@ output:
   fps: 30
   loudness_lufs: -14
   burn_subtitles: false   # subtítulos solo como .srt aparte (cada app ofrece los suyos)
-  min_duration_s: 30
+  min_duration_s: 25
   max_duration_s: 60
 
 providers:
