@@ -53,3 +53,5 @@ Step 9: per-character custody tracking, acting identity and same-set consistency
 Step 9 final verification: publisher gate blocks unresolved high-risk continuity; no video renders.
 
 Step 9 validated candidate: inferred scene-location QA, hidden actor custody, publisher block, all step9 tests.
+
+Step 10: integrated pre-render quality gates with expanded real-storyboard regression suite (no paid video).
