@@ -154,4 +154,34 @@ class MetricFreshnessAndNativeTests(unittest.TestCase):
   self.assertEqual(row["metrics"]["views"],75)
   self.assertEqual(row["metrics_quality_status"],"delayed")
 
+
+
+
+class LearningAdvisorTests(unittest.TestCase):
+ def test_weak_and_cross_platform_groups_do_not_trigger_automated_edits(self):
+  from learning_advisor import advise
+  rows=[{"episode_id":"ep1","platform":"tiktok","status":"sent",
+         "topics":["historical_homicide"],"hook_type":"factual_conflict",
+         "narrative_modules":[{"module":"timeline_build"}],"scene_types":["reconstruction_3d"],
+         "video_duration_s":30,"view_milestones":{"24h":230},
+         "watch_ratio_milestones":{"24h":.23}}]
+  out=advise(rows)
+  self.assertEqual(out["tiktok"]["retention_24h_observed"],1)
+  self.assertEqual(out["tiktok"]["experiment_questions"],[])
+  self.assertEqual(out["youtube"]["retention_24h_observed"],0)
+  self.assertTrue(all(row["status"]=="INSUFFICIENT_SAMPLE"
+                      for row in out["tiktok"]["feature_cohorts"]))
+
+ def test_measured_age_windows_feed_ratio_24h_without_guessing_missing_1h(self):
+  base=row("tiktok",140,4,1,at="2026-11-18T12:02:00Z",
+           day="2026-11-17T12:00:00Z")
+  base["metrics_updated_at"]="2026-11-18T12:02:00Z"
+  base["metrics"]["averageTimeWatched"]=8.0
+  result=analyze([base],durations={EP:40},
+                 asof="2026-11-18T12:30:00Z")
+  p=result["posts"][0]
+  self.assertEqual(p["watch_ratio_milestones"]["24h"],.2)
+  self.assertIsNone(p["watch_ratio_milestones"]["1h"])
+  self.assertIsNone(p["watch_ratio_milestones"]["6h"])
+  self.assertIn("learning",result)
 if __name__=="__main__":unittest.main()
