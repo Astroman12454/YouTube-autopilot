@@ -507,6 +507,8 @@ def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx
             a["radius"] = highlight["radius"]
             a["target_type"] = highlight["target_type"]
             a["target_layer"] = highlight["target_layer"]
+            if highlight.get("target_part"):
+                a["target_part"] = highlight["target_part"]
         if action == "object_drop":
             a["kind"] = "cash" if kw in ("cash", "money", "loot") else "bag" if kw in ("bag", "sack") else "keys" if kw == "keys" else "tools"
         if action == "vehicle_pass":
@@ -579,6 +581,8 @@ def sanitize(anim: dict, dur: float) -> dict | None:
                 b[f] = str(a[f])[:24]
         if a["type"] == "evidence_highlight" and a.get("target_layer") in ("wall", "back", "mid", "front"):
             b["target_layer"] = a["target_layer"]
+        if a["type"] == "evidence_highlight" and a.get("target_part") in ("screen", "handle", "latch", "dial", "hands"):
+            b["target_part"] = a["target_part"]
         if a.get("text"):
             b["text"] = str(a["text"])[:16]
         if a.get("mark"):                       # dato real del caso que el documento muestra legible (p. ej. «6EQUJ5»)
