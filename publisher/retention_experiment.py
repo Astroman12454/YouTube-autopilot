@@ -99,7 +99,10 @@ def measure(posts):
             key=(p["episode_id"],platform)
             if key in seen:continue
             seen.add(key)
-            ratio=p.get("avg_watch_ratio")
+            # Only compare retention measured around the same 24h age.
+            # Latest watch averages from a 3-hour and a 7-day post are not
+            # interchangeable, even when both are genuine observations.
+            ratio=(p.get("watch_ratio_milestones") or {}).get("24h")
             if isinstance(ratio,(int,float)) and ratio>=0:
                 groups[arm].append((p,ratio))
         vals={arm:[round(x[1],4) for x in records] for arm,records in groups.items()}
