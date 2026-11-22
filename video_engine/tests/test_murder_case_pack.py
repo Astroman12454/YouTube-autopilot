@@ -123,7 +123,7 @@ def test_story_builder_uses_the_real_locked_recipe_without_inventing_extra_proof
     assert shot["staging"]["spec"] == kit.recipe_spec("telephone_desk")
     assert shot["staging"]["visual_action"]["claim_id"] == "c1"
     assert all(i["type"] != "fingerprint_kit" for i in shot["staging"]["spec"]["items"])
-    from video_engine.scene_catalog import keeps_own_set
+    from video_engine.scene_director import keeps_own_set
     assert keeps_own_set(shot)
 
 
