@@ -167,7 +167,7 @@ function Shell({data,children,f}: {data:NarrativeEvidenceData;children:React.Rea
     overflow:"hidden",color:paper}}>
     <AbsoluteFill style={{opacity:.14,backgroundImage:
       "repeating-linear-gradient(0deg,transparent,transparent 41px,#d2c2a9 42px,#d2c2a9 43px)"}}/>
-    <div style={{position:"absolute",left:80,right:80,top:125,fontFamily:mono,
+    <div style={{position:"absolute",left:180,right:80,top:125,fontFamily:mono,
       fontSize:23,fontWeight:800,letterSpacing:4,color:cyan}}>ORYNAX / CASE EVIDENCE</div>
     <div style={{position:"absolute",left:80,right:75,top:196,fontFamily:sans,
       fontSize:57,fontWeight:900,letterSpacing:-1.3,lineHeight:1.04,color:"#f1dcc0"}}>
