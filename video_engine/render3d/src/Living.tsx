@@ -367,6 +367,11 @@ const trackedHighlight = (a: Action, actions: Action[], t: number): Action | nul
   if (!Number.isInteger(a.follow_action) || a.follow_action < 0 || a.follow_action >= actions.length) return null;
   const followed = actions[a.follow_action];
   if (!followed || followed === a) return null;
+  // A precise sub-part needs a supported joint anchor. Never circle the torso
+  // or the object center if the requested detail itself cannot be resolved.
+  if (a.target_part && !(a.target_part === "hand" && followed.type === "actor_walk" && followed.carry)) {
+    return null;
+  }
   // A sourced piece of evidence has its own moving center. Track that object,
   // not the actor's torso, and remove its outline when concealed.
   if (followed.type === "actor_take") {
