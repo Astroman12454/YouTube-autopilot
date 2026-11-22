@@ -1,0 +1,3 @@
+2026-11-23 — private 40-second new ORYNAX murder mystery draft, zero-paid API.
+Run exact storyboard storyboards/2026-11-23-julia-wallace-telephone-01-en.json; source-check, 4 v2 modules, no publishing.
+Retry after validating zero-budget schema and historical source coverage.
