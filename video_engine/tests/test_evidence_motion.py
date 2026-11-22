@@ -40,10 +40,12 @@ def test_six_families_have_bounded_real_motion_events():
 def test_board_stamps_match_their_actual_appearance():
     sc = _scene("evidence_board")
     marks = evidence_motion.cues(sc, 4.6)
-    assert any(x["frame"] == 0 and x["sound"] == "paper" for x in marks)
-    assert any(x["frame"] == 0 and x["sound"] == "pin" for x in marks) is False
-    assert any(x["frame"] == 0 and x["sound"] == "paper" for x in marks)
-    assert any(x["frame"] == 0 and x["sound"] == "stamp" for x in marks)
+    # Board2D: revealGap=max(7,min(15,floor(138/max(5,2+3)))) -> 15.
+    # First clue starts at frame 5; stamp begins at frame 5+15=20.
+    assert [e["frame"] for e in marks if e["sound"] == "paper"] == [5]
+    assert [e["frame"] for e in marks if e["sound"] == "pin"] == [7]
+    assert [e["frame"] for e in marks if e["sound"] == "stamp"] == [20]
+    assert not [e for e in marks if e["frame"] == 0]
 
 
 def test_map_pin_hits_match_reveal_frames():
@@ -113,7 +115,7 @@ def test_remotion_has_matching_visual_onset_formulas():
     special = (root / "EvidenceSpecials.tsx").read_text()
     casefile = (root / "EvidenceCaseFile.tsx").read_text()
     assert "frame - 4 - (i * durationInFrames * 0.5)" in board
-    assert "frame: frame + 4 - i * 4" in board
+    assert "frame: frame - 5 - i * revealGap" in board
     assert "frame:f-(i+1)*5" in special
     assert "frame:f-6-i*9" in special
     assert "frame:f-10-i*6" in special
