@@ -62,9 +62,12 @@ def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
             emit(f1, "paper", .08)
             emit(f2, "pin", .09)
         elif module == "unsolved_questions":
-            emit(f0, "pin", .08)
+            # The first sourced question now appears immediately after the
+            # title rather than leaving a blank 1.5s stretch. Only sound
+            # the *visible fact card*, not a decorative question-mark halo.
             for i in range(min(3, len(nodes))):
-                emit(f1 + i * 10, "pin", .08)
+                emit(max(1, f0 - 4) if i == 0 else f1 + (i-1)*10,
+                     "pin", .08)
         return sorted(events[:24], key=lambda x: x["frame"])
     if family not in FAMILIES:
         return []
