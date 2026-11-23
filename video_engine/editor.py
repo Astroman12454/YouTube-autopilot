@@ -41,6 +41,129 @@ def concat(clips: list[Path], dest: Path) -> Path:
     return dest
 
 
+def _video_frames(path: Path, fps: int) -> int:
+    """Use the *actual normalized video frames*, not an AAC-padded mp4 duration.
+
+    This prevents round-to-frame drift between spoken word positions, scene
+    cuts, and mixed sound when many 4.73/7.29s shots are concatenated.
+    """
+    from fractions import Fraction
+    p = subprocess.run([
+        "ffprobe", "-v", "error", "-select_streams", "v:0",
+        "-show_entries", "stream=nb_frames,duration,avg_frame_rate",
+        "-of", "json", str(path)],
+        capture_output=True, text=True, check=True)
+    import json
+    streams = json.loads(p.stdout).get("streams") or []
+    if not streams:
+        raise ValueError(f"CUT_NO_VIDEO_STREAM: {path.name}")
+    stream = streams[0]
+    ratio = Fraction(stream.get("avg_frame_rate") or "0/1")
+    if abs(float(ratio) - fps) > .01:
+        raise ValueError(f"CUT_FPS_MISMATCH: {path.name} must be {fps} fps")
+    raw_frames = stream.get("nb_frames")
+    try:
+        count = int(raw_frames)
+    except (ValueError, TypeError):
+        count = round(float(stream["duration"]) * fps)
+    if count < 1:
+        raise ValueError(f"CUT_EMPTY_VIDEO: {path.name}")
+    return count
+
+
+def concat_directed(clips: list[Path], dest: Path, cut_plan: dict) -> tuple[Path, dict]:
+    """Join normalized MP4s with precise narration-directed hard/dissolve cuts.
+
+    Returns a frame-calibrated assembly used by voice, sound, subtitles and
+    visual cut QA. Only explicit SOURCE-VERIFIED time jumps may dissolve.
+    No black fade, gratuitous swoosh, stock transition or new clip is made.
+    """
+    from .cut_director import plan_cuts
+    if not clips:
+        raise ValueError("CUT_NO_CLIPS")
+    fps = cut_plan["fps"]
+    proposed = cut_plan["cuts"]
+    if len(proposed) != len(clips) - 1:
+        raise ValueError("CUT_COUNT_MISMATCH")
+    actual_frames = [_video_frames(c, fps) for c in clips]
+    requested = [item["duration_frames"] for item in cut_plan["scenes"]]
+    if len(requested) != len(actual_frames) or any(
+            abs(actual - planned) > 1
+            for actual, planned in zip(actual_frames, requested)):
+        raise ValueError(
+            "CUT_CLIP_DURATION_DRIFT: measured scene frames differ from "
+            "the verified speech/pacing plan; don't silently desync audio.")
+    spans = []
+    cuts = []
+    current = 0
+    for i, (scene, frames) in enumerate(zip(cut_plan["scenes"], actual_frames)):
+        overlap = proposed[i-1]["overlap_frames"] if i else 0
+        if overlap < 0 or overlap >= frames or (i and overlap >= actual_frames[i-1]):
+            raise ValueError("CUT_INVALID_OVERLAP")
+        start = current - overlap
+        if i:
+            cuts.append({
+                **proposed[i-1],
+                "transition_start_s": round(start / fps, 4),
+                "transition_end_s": round(current / fps, 4),
+            })
+        spans.append({
+            **scene, "start_frame": start, "start_s": round(start / fps, 4),
+            "duration_frames": frames,
+            "duration_s": round(frames / fps, 4),
+        })
+        current = start + frames
+    assembly = {
+        **cut_plan, "scenes": spans, "cuts": cuts, "total_frames": current,
+        "total_s": round(current / fps, 4), "measured": True,
+    }
+    if not any(c["style"] == "dissolve" for c in cuts):
+        # Stream-copy concatenation remains the default: cheapest and safest.
+        return concat(clips, dest), assembly
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    command = ["ffmpeg", "-y", "-loglevel", "error"]
+    for clip in clips:
+        command += ["-i", str(clip)]
+    filters = []
+    for i, frames in enumerate(actual_frames):
+        duration = frames / fps
+        filters += [
+            f"[{i}:v]settb=AVTB,setpts=PTS-STARTPTS,format=yuv420p[v{i}]",
+            f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,"
+            f"atrim=end={duration:.6f},asetpts=PTS-STARTPTS[a{i}]",
+        ]
+    v, a = "v0", "a0"
+    merged_frames = actual_frames[0]
+    for i, cut in enumerate(cuts, start=1):
+        nxt_v, nxt_a = f"vm{i}", f"am{i}"
+        frames = cut["overlap_frames"]
+        if cut["style"] == "dissolve" and frames > 0:
+            seconds = frames / fps
+            offset = (merged_frames - frames) / fps
+            filters += [
+                f"[{v}][v{i}]xfade=transition=fade:duration={seconds:.6f}:"
+                f"offset={offset:.6f}[{nxt_v}]",
+                f"[{a}][a{i}]acrossfade=d={seconds:.6f}:"
+                f"c1=tri:c2=tri[{nxt_a}]",
+            ]
+        else:
+            filters += [
+                f"[{v}][v{i}]concat=n=2:v=1:a=0[{nxt_v}]",
+                f"[{a}][a{i}]concat=n=2:v=0:a=1[{nxt_a}]",
+            ]
+        merged_frames += actual_frames[i] - frames
+        v, a = nxt_v, nxt_a
+    command += [
+        "-filter_complex", ";".join(filters), "-map", f"[{v}]",
+        "-map", f"[{a}]", "-c:v", "libx264", "-preset", "veryfast",
+        "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(fps),
+        "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+        "-movflags", "+faststart", str(dest),
+    ]
+    _run(command)
+    return dest, assembly
+
+
 def media_duration(path: Path) -> float:
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
                          capture_output=True, text=True, check=True).stdout.strip()
