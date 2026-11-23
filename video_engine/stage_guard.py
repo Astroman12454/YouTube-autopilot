@@ -26,13 +26,13 @@ MOVING = {"actor_walk", "actor_run", "figure_walk", "figures_cross"}
 SOLID = {"table", "desk", "counter", "bookshelf", "cabinet", "crate", "boxes", "barrel", "safe", "car_sedan", "car_police", "van",
          "file_boxes", "vault_door", "bed", "sofa", "podium", "phone_booth", "tent", "boat",
          "bench", "chair", "armchair", "tv_crt", "shredder", "stretcher", "dummy_bed", "coat_rack",
-         "wood_cabin", "period_shopfront", "horse_cart", "gas_streetlamp", "church_pew", "cinema_seats", "diner_booth", "chess_table", "garage_workbench"}
+         "wood_cabin", "period_shopfront", "early_public_call_box", "horse_cart", "gas_streetlamp", "church_pew", "cinema_seats", "diner_booth", "chess_table", "garage_workbench"}
 # Normalized collision half-widths for floor-layer props; previously unlisted
 # objects defaulted to 0.08 and narrow props like benches could be crossed.
 SOLID_HALF = {"car_sedan": 0.2, "car_police": 0.2, "van": 0.22, "bed": 0.16, "sofa": 0.14,
               "table": 0.12, "desk": 0.12, "counter": 0.16, "bench": 0.16, "chair": 0.06,
               "armchair": 0.11, "tv_crt": 0.11, "shredder": 0.05, "stretcher": 0.17,
-              "dummy_bed": 0.17, "coat_rack": 0.05, "wood_cabin": 0.31, "period_shopfront": 0.32, "horse_cart": 0.29,
+              "dummy_bed": 0.17, "coat_rack": 0.05, "wood_cabin": 0.31, "period_shopfront": 0.32, "early_public_call_box": 0.14, "horse_cart": 0.29,
               "gas_streetlamp": 0.045, "church_pew": 0.28, "cinema_seats": 0.25,
               "diner_booth": 0.27, "chess_table": 0.2, "garage_workbench": 0.27}
 
@@ -99,7 +99,7 @@ LOW_ACTIONS = {"actor_stash", "actor_work", "actor_sit"}     # la acción ocurre
 
 # Decorados compuestos (Composer.tsx): medio ancho en px a escala 1 de cada mueble sólido y suelo/escala de cada capa
 COMPOSER_HALF = {"table": 170, "desk": 200, "counter": 300, "bed": 300, "sofa": 260, "bookshelf": 130, "cabinet": 110, "crate": 100,
-                 "boxes": 140, "bench": 200, "phone_booth": 110, "door": 110, "armchair": 120, "chair": 60, "tv_crt": 120, "safe": 120,
+                 "boxes": 140, "bench": 200, "phone_booth": 110, "early_public_call_box": 150, "door": 110, "armchair": 120, "chair": 60, "tv_crt": 120, "safe": 120,
                  "barrel": 70, "car_sedan": 280, "car_police": 280, "van": 300, "file_boxes": 100, "vault_door": 150, "podium": 90,
                  "tent": 200, "boat": 300, "chess_table": 220, "shredder": 50, "dummy_bed": 200, "stretcher": 180, "raincoat_raft": 200, "coat_rack": 40}
 COMPOSER_LAYER = {"back": (1384, 1.0), "mid": (1440, 1.25), "front": (1770, 1.6)}
