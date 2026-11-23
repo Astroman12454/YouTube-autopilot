@@ -231,5 +231,7 @@ def test_renderer_and_sfx_read_the_same_narration_cues():
 def test_word_choreography_is_between_visual_compilation_and_scene_render():
     source=(Path(__file__).resolve().parents[1]/"generator.py").read_text()
     assert "apply_choreography(" in source
+    # The helper definition appears earlier in the file than the actual
+    # production call; inspect the invocation inside generator.run instead.
     assert source.index("word_choreography = apply_choreography(") < source.index(
-        "generate_scenes(sb, plan, provider, state, budget")
+        "    generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log")
