@@ -55,38 +55,57 @@ def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
                 events.append({"frame": frame, "at": frame / fps,
                                "sound": sound, "gain": gain})
         nodes = (v2.get("nodes") or [])
+        # Match the EXACT node-specific Remotion onset, not a generic
+        # percentage of scene duration. Only source-compiled cues can play.
+        timed = {
+            (c.get("node_id"), c.get("claim_id")): c["frame"]
+            for c in v2.get("narration_cues") or []
+            if isinstance(c, dict) and type(c.get("frame")) is int
+            and 0 <= c["frame"] < total}
+        def node_frame(node, fallback):
+            return timed.get((node.get("id"), node.get("claim_id")), fallback)
+        def relation_frame():
+            return max(f2, *(frame+12 for frame in timed.values())) if timed else f2
         if module == "timeline_build":
             # Match the real GSAP reveal onset, not the old 13-frame cascade.
-            for frame in timeline_reveal_frames(total, len(nodes)):
-                emit(frame, "pin", .08)
+            chronological = sorted(nodes, key=lambda n: (n.get("meta") or {}).get("order", 999))
+            defaults = timeline_reveal_frames(total, len(chronological))
+            for n, frame in zip(chronological[:4], defaults):
+                emit(node_frame(n, frame), "pin", .08)
         elif module in ("map_route", "layout_explain", "media_escalation"):
             gap = 12 if module == "layout_explain" else 13
-            for i in range(min(3, len(nodes))):
-                emit(f0 + i * gap, "pin" if module == "map_route" else "paper", .08)
+            ordered = (sorted(nodes, key=lambda n:(n.get("meta") or {}).get("order", 999))
+                       if module == "media_escalation" else nodes)
+            for i, n in enumerate(ordered[:3]):
+                emit(node_frame(n, f0 + i * gap),
+                     "pin" if module == "map_route" else "paper", .08)
             if module == "layout_explain" and v2.get("relations"):
-                emit(f2, "pin", .07)
+                emit(relation_frame(), "pin", .07)
             if module == "map_route" and v2.get("draw_route"):
-                emit(f2, "pin", .07)
+                emit(relation_frame(), "pin", .07)
         elif module == "document_reveal":
-            emit(f0, "paper", .11)
-            emit(f1, "pin", .07)  # sourced quotation becomes visible
+            fact = node_frame(nodes[0], f1)
+            emit(max(0, fact-10) if timed else f0, "paper", .11)
+            emit(fact, "pin", .07)  # sourced quotation becomes visible
         elif module == "call_trace":
-            emit(f0, "paper", .08)
-            emit(f1, "pin", .08)  # on-screen phone waveform, not a fake ring
+            call = node_frame(nodes[0], f0)
+            emit(call, "paper", .08)
+            emit(call+5 if timed else f1, "pin", .08)  # visible waveform, no fake ring
         elif module == "object_reveal":
-            emit(f0, "paper", .07)
-            emit(f1, "pin", .08)  # visible focus ring
+            obj = node_frame(nodes[0], f0)
+            emit(obj, "paper", .07)
+            emit(obj+8 if timed else f1, "pin", .08)  # visible focus ring
         elif module in ("real_connection_board", "contradiction_compare"):
-            emit(f0, "paper", .08)
-            emit(f1, "paper", .08)
-            emit(f2, "pin", .09)
+            emit(node_frame(nodes[0], f0), "paper", .08)
+            emit(node_frame(nodes[1], f1), "paper", .08)
+            emit(relation_frame(), "pin", .09)
         elif module == "unsolved_questions":
             # The first sourced question now appears immediately after the
             # title rather than leaving a blank 1.5s stretch. Only sound
             # the *visible fact card*, not a decorative question-mark halo.
-            for i in range(min(3, len(nodes))):
-                emit(max(1, f0 - 4) if i == 0 else f1 + (i-1)*10,
-                     "pin", .08)
+            for i, n in enumerate(nodes[:3]):
+                default = max(1, f0 - 4) if i == 0 else f1 + (i-1)*10
+                emit(node_frame(n, default), "pin", .08)
         return sorted(events[:24], key=lambda x: x["frame"])
     if family not in FAMILIES:
         return []
