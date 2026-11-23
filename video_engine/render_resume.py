@@ -22,6 +22,9 @@ def renderer_identity() -> str:
         *sorted((root / "render3d" / "src").rglob("*.tsx")),
     ]
     h = hashlib.sha256()
+    # A 720p private proof and a full-size master are NOT the same render,
+    # even with identical artwork and shot timings.
+    h.update(("preview_scale=" + os.environ.get("ORYNAX_PRIVATE_PREVIEW_SCALE", "1.0")).encode())
     for p in sorted(set(sources)):
         if p.is_file():
             h.update(p.relative_to(root).as_posix().encode())
