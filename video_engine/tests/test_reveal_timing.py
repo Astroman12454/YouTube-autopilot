@@ -1,0 +1,151 @@
+"""No-video tests for grounded within-scene narrated attention pivots."""
+from copy import deepcopy
+from video_engine.reveal_timing import preflight, apply
+
+
+def episode(two=False):
+    beats=[{"mode":"camera_attention","trigger":"tent",
+            "subject":{"kind":"prop","id":"tent"},"claim_id":"c01"}]
+    if two:
+        beats.append({"mode":"camera_attention","trigger":"rock",
+                      "subject":{"kind":"prop","id":"rock"},"claim_id":"c01"})
+    return {
+        "provenance":{"reveal_timing_required":True},
+        "sources":[{"source_id":"newspaper","url":"https://example.org/report"}],
+        "claims":[{"claim_id":"c01","status":"verified_fact","source_ids":["newspaper"]}],
+        "narration":{"segments":[{"scene_id":"s01",
+                                  "text":"Investigators found the tent near a rock.",
+                                  "claim_ids":["c01"]}]},
+        "scenes":[{"scene_id":"s01","duration_s":5,"shot_type":"reconstruction_3d",
+                   "evidence_basis":{"claim_ids":["c01"]},
+                   "staging":{"setting":"generated",
+                              "spec":{"kind":"exterior","backdrop":"water",
+                                      "items":[{"type":"tent","layer":"mid","x":.35},
+                                               {"type":"rock","layer":"mid","x":.68}]}},
+                   "visual_story":{"role":"discovery",
+                                   "claim_ids":["c01"],
+                                   "subject":{"kind":"prop","id":"tent"},
+                                   "why_this_image":"The tent relates directly to the documented investigation.",
+                                   "reveal_beats":beats},
+                   "animation":{"version":1,"pattern":"drift",
+                                "camera":[{"t":0,"zoom":1.06,"x":0,"y":0}],
+                                "actions":[],"sfx":[{"sound":"water_lap","at":.2}],
+                                "ambient":["water_shimmer"],"bed":"water_bed"},
+                   }],
+    }
+
+
+def aligned(two=False):
+    return {"s01":[(.05,"Investigators"),(.3,"found"),(.8,"the"),
+                   (1.0,"tent"),(1.4,"near"),(1.8,"a"),(3.0,"rock.")]}
+
+
+def codes(report):
+    return {x["code"] for x in report["blocking"]+report["review"]}
+
+
+def test_reveal_is_actual_camera_keyframe_change_not_report_only():
+    sb=episode()
+    before=deepcopy(sb)
+    ready=preflight(sb)
+    assert ready["ready_for_timing"]
+    assert sb==before
+    status=apply(sb,aligned(),{"s01":5.})
+    assert status["ready_for_render"],status
+    assert status["changed"]==1
+    cam=sb["scenes"][0]["animation"]
+    assert cam["pattern"]=="timed_attention"
+    assert len(cam["camera"])==4
+    assert cam["camera"][0]["t"]==0
+    assert cam["camera"][-1]["t"]==5.
+    assert sb["scenes"][0]["timed_attention"][0]["narrated_onset_s"]==1.12
+    assert cam["actions"]==before["scenes"][0]["animation"]["actions"]
+    assert cam["sfx"]==before["scenes"][0]["animation"]["sfx"]
+    assert sb["scenes"][0]["staging"]==before["scenes"][0]["staging"]
+
+
+def test_two_cues_shift_attention_to_distinct_existing_objects():
+    sb=episode(two=True)
+    report=apply(sb,aligned(),{"s01":5})
+    assert report["ready_for_render"],report
+    assert sb["scenes"][0]["animation"]["camera"][-2]["x"]>0
+    assert len(sb["scenes"][0]["animation"]["camera"])==6
+    assert [e["subject"] for e in report["scenes"][0]["events"]]==["tent","rock"]
+
+
+def test_gapped_and_missing_word_timings_fail_closed_not_guessed():
+    sb=episode()
+    result=apply(sb,{},{"s01":5})
+    assert "REVEAL_NO_TIMINGS" in codes(result)
+    assert sb["scenes"][0]["animation"]["pattern"]=="drift"
+    sb=episode()
+    result=apply(sb,{"s01":[(.3,"tentative"),(.9,"forest")]},{"s01":5})
+    assert "REVEAL_NO_MATCH" in codes(result)
+
+
+def test_unverified_cue_claim_and_absent_prop_block_before_any_tts():
+    sb=episode()
+    sb["claims"][0]["status"]="unverified"
+    assert "REVEAL_UNVERIFIED" in codes(preflight(sb))
+    sb=episode()
+    sb["scenes"][0]["visual_story"]["reveal_beats"][0]["subject"]["id"]="murder_weapon"
+    assert "REVEAL_NOT_DRAWABLE" in codes(preflight(sb))
+
+
+def test_narration_must_contain_verbatim_phrase():
+    sb=episode()
+    sb["scenes"][0]["visual_story"]["reveal_beats"][0]["trigger"]="the damaged tent"
+    assert "REVEAL_NOT_SPOKEN" in codes(preflight(sb))
+
+
+def test_actor_follow_camera_and_real_motion_always_win():
+    sb=episode()
+    sb["scenes"][0]["animation"]["pattern"]="follow_actor"
+    out=apply(sb,aligned(),{"s01":5})
+    assert "REVEAL_MOTION_CONFLICT" in codes(out)
+    assert sb["scenes"][0]["animation"]["pattern"]=="follow_actor"
+    sb=episode()
+    sb["scenes"][0]["animation"]["actions"]=[{"type":"actor_walk","at":.3}]
+    assert "REVEAL_MOTION_CONFLICT" in codes(apply(sb,aligned(),{"s01":5}))
+
+
+def test_two_cues_must_not_conflict_with_each_other():
+    sb=episode(two=True)
+    compressed={"s01":[(.02,"Investigators"),(.3,"found"),(.5,"the"),
+                      (1,"tent"),(1.2,"near"),(1.4,"a"),(1.7,"rock")]}
+    report=apply(sb,compressed,{"s01":5})
+    assert "REVEAL_CUE_COLLISION" in codes(report)
+    assert sb["scenes"][0]["animation"]["pattern"]=="drift"
+
+
+def test_ambiguous_duplicate_rendered_subject_is_rejected():
+    sb=episode()
+    spec=sb["scenes"][0]["staging"]["spec"]
+    spec["items"].append({"type":"tent","layer":"back","x":.52})
+    assert "REVEAL_NOT_DRAWABLE" in codes(preflight(sb))
+
+
+def test_legacy_storyboards_are_not_modified_by_opt_in_feature():
+    sb=episode()
+    sb["provenance"]={}
+    before=deepcopy(sb)
+    report=apply(sb,aligned(),{"s01":5})
+    assert report["required"] is False
+    assert sb==before
+
+
+def test_opening_timing_too_close_to_cut_rejected():
+    sb=episode()
+    words={"s01":[(.1,"tent"),(.2,"Investigators")]}
+    report=apply(sb,words,{"s01":5})
+    assert "REVEAL_OUT_OF_WINDOW" in codes(report)
+
+
+def test_no_reveal_creates_a_fake_document_or_new_actor():
+    sb=episode()
+    before=deepcopy(sb["scenes"][0])
+    apply(sb,aligned(),{"s01":5})
+    assert sb["scenes"][0]["staging"]==before["staging"]
+    assert sb["scenes"][0]["animation"]["ambient"]==before["animation"]["ambient"]
+    assert sb["scenes"][0]["animation"]["bed"]==before["animation"]["bed"]
+    assert "evidence_highlight" not in str(sb["scenes"][0]["animation"]["actions"])
