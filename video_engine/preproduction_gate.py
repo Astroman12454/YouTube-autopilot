@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parent
 # SFX implementation or guard invalidates an older approval.
 RENDER_DEPENDENCIES = (
     "preproduction_gate.py",
+    "preproduction_pacing.py",
     "production_readiness.py",
     "production_contract.py",
     "animation_director.py",
@@ -122,6 +123,11 @@ def check(sb: dict) -> dict:
             "fix": "Fix the validator or storyboard and rerun no-render checks.",
         }], "review": [], "scenes": []}
     blocking = list(readiness.get("blocking") or [])
+    # A prior real TTS recording provides an evidence-grounded no-credit
+    # estimate for revised scripts. It is checked BEFORE START authorization.
+    from .preproduction_pacing import benchmark as pacing_benchmark
+    pacing = pacing_benchmark(original)
+    blocking.extend(pacing.get("blocking") or [])
     segments = (original.get("narration") or {}).get("segments") or []
     if not segments or not any(str(s.get("text") or "").strip() for s in segments
                                if isinstance(s, dict)):
@@ -196,6 +202,7 @@ def check(sb: dict) -> dict:
         "engine_sha256": engine,
         "scene_count": len(scenes),
         "scenes": scenes,
+        "speech_pacing_preflight": pacing,
         "blocking": blocking,
         "review": list(readiness.get("review") or []),
         "next_action": ("Fix each listed scene resource and repeat this check."
