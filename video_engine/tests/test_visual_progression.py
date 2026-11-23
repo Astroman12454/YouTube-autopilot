@@ -134,6 +134,7 @@ def investigative_episode():
         scenes[idx - 1]["board"] = board
     sb = episode(scenes)
     sb["content_profile"] = "true_crime"
+    sb["timing"] = "audio_led"
     return sb
 
 
@@ -173,3 +174,11 @@ def test_long_reconstruction_streak_still_blocks_with_sufficient_evidence_elsewh
     assert not result["passed"]
     assert "VSEQ_RECON_RUN" in issues(result)
     assert "VSEQ_INFO_DENSITY" not in issues(result)
+
+
+def test_fixed_timing_in_investigative_episode_requires_redesign():
+    sb = investigative_episode()
+    sb["timing"] = "fixed"
+    result = audit(sb)
+    assert "VSEQ_AUDIO_PLAN" in issues(result)
+    assert not result["passed"]
