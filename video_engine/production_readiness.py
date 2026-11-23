@@ -16,6 +16,7 @@ from .visual_progression import audit as audit_progression
 from .reveal_timing import preflight as preflight_reveals
 from .scene_catalog import preflight as catalog_preflight
 from .visual_gate import lint_storyboard, blocking as lint_blocking
+from .historical_reconstruction import audit as audit_history
 
 
 def run(sb: dict) -> tuple[dict, dict]:
@@ -42,6 +43,11 @@ def run(sb: dict) -> tuple[dict, dict]:
     lint = lint_storyboard(output)
     issues.extend(lint_blocking(lint))
     reviews.extend(x for x in lint if x["severity"] != "blocking")
+    # Source-backed time/place audit. Never invent an address for a false
+    # destination or add modern assets to a period reconstruction.
+    history = audit_history(output)
+    issues.extend(history["blocking"])
+    reviews.extend(history["review"])
 
     # Catalog used to silently remove unsupported props and turn empty
     # research boards into a generic illustration. For this fully sourced
@@ -98,6 +104,7 @@ def run(sb: dict) -> tuple[dict, dict]:
         "scenes":storyboard_map,
         "blocking":issues,"review":reviews,
         "catalog_notes":substitutions,
+        "historical_reconstruction":history,
         "development_tasks":[{"scene_id":x.get("scene_id"),"code":x.get("code"),
                               "needed":x.get("detail") or x.get("fix")}
                              for x in issues],
