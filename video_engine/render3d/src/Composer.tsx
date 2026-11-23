@@ -236,7 +236,23 @@ const FLOOR: Record<string, (c: string, t: number) => React.ReactNode> = {
   door: (c) => <g stroke={INK} strokeWidth={SW}><rect x={-110} y={-520} width={220} height={520} fill={c} /><rect x={-86} y={-490} width={172} height={200} fill={shade(c, 1.1)} />
     <rect x={-86} y={-270} width={172} height={240} fill={shade(c, 1.1)} /><circle cx={70} cy={-260} r={12} fill="#c9a24f" /></g>,
   rock: (c) => <path d="M -140 0 Q -150 -90 -60 -130 Q 30 -170 110 -100 Q 160 -40 140 0 Z" fill={c} stroke={INK} strokeWidth={5} />,
-  tent: (c) => <g stroke={INK} strokeWidth={SW}><path d="M -260 0 L 0 -320 L 260 0 Z" fill={c} /><path d="M -40 0 L 0 -150 L 40 0 Z" fill="#1d1a17" /></g>,
+  tent: (c) => <g stroke={INK} strokeWidth={5} strokeLinejoin="round">
+    {/* 1960s A-frame canvas tent: dimensional fabric, seam, guy-lines and
+        footprint. These are generic construction details, NOT crime evidence. */}
+    <ellipse cx={0} cy={9} rx={293} ry={23} fill="#0f191a" stroke="none" opacity={.32}/>
+    <path d="M -260 0 L 0 -320 L 260 0 Z" fill={c}/>
+    <path d="M 0 -320 L 260 0 L 86 0 Z" fill={shade(c,.73)} stroke="none"/>
+    <path d="M -260 0 L 0 -320 L -84 0 Z" fill={shade(c,1.12)} stroke="none" opacity={.65}/>
+    <path d="M -260 0 L 0 -320 L 260 0" fill="none" stroke={INK} strokeWidth={8}/>
+    <path d="M 0 -320 L 0 -206 M -178 -103 Q -108 -126 -55 -159 M 110 -133 Q 166 -111 201 -72"
+      fill="none" stroke={shade(c,1.28)} opacity={.57} strokeWidth={4}/>
+    <path d="M -103 0 L 0 -224 L 105 0 Z" fill={shade(c,.62)} stroke="#252323" strokeWidth={6}/>
+    <path d="M -39 0 L 0 -155 L 39 0 Z" fill="#11171a" stroke="#3e352f" strokeWidth={5}/>
+    <path d="M -91 -5 L -8 -196 M 90 -5 L 8 -196" stroke={shade(c,1.3)} strokeWidth={4} opacity={.65}/>
+    <path d="M 0 -320 L -311 -49 M 0 -320 L 311 -49"
+      fill="none" stroke="#b4a585" strokeWidth={3} opacity={.73}/>
+    <path d="M -317 -50 L -308 -39 L -326 -39 Z M 307 -50 L 316 -39 L 298 -39 Z" fill="#53504a"/>
+  </g>,
   boat: (c) => <g stroke={INK} strokeWidth={SW}><path d="M -300 -100 L 300 -100 L 230 0 L -230 0 Z" fill={c} /><rect x={-10} y={-460} width={20} height={360} fill="#4a3424" />
     <path d="M 10 -440 L 220 -140 L 10 -140 Z" fill="#ece6da" /></g>,
   raft: (c) => <g stroke={INK} strokeWidth={5}><ellipse cx={0} cy={-30} rx={240} ry={44} fill={c} /><ellipse cx={0} cy={-44} rx={200} ry={28} fill={shade(c, 1.15)} />
