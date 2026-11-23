@@ -150,6 +150,51 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
                                    ", ".join(sorted(brief_claims - (scene_claims & verified))),
                                    "Comprobar el hecho y conectarlo con esta frase."))
         if shot in BOARD_SHOTS:
+            # Story cards have an independent sound pipeline from physical
+            # animated scenes. Their required SFX MUST exist in the actual
+            # evidence/legacy event generator, not just in sound_design.EVENTS.
+            # Earlier we skipped ALL audio requirements for board shots.
+            board_sound_cues = req.get("sound_cues") or []
+            if board_sound_cues:
+                from .evidence_narrative_design import compile_render_payload
+                from .evidence_motion import cues as narrative_sfx_cues
+                board = sc.get("board") or {}
+                if sc.get("narrative_evidence") is not None:
+                    payload = compile_render_payload(output, sc)
+                    if not payload.get("render_ready"):
+                        findings.append(_issue(
+                            "ASSET_EVIDENCE_AUDIO", sid,
+                            "No se puede verificar sonido: módulo documental no renderizable.",
+                            "Corregir el módulo de pruebas y sus fuentes antes del inicio."))
+                        available_board_sfx = set()
+                    else:
+                        synthetic_scene = {
+                            "shot_type": shot,
+                            "board": {**board, "evidence_family": "narrative_v2",
+                                      "narrative_v2": payload},
+                        }
+                        available_board_sfx = {
+                            ev.get("sound") for ev in narrative_sfx_cues(
+                                synthetic_scene, float(sc.get("duration_s") or 6.0))}
+                else:
+                    # Only sounds actually scheduled by the existing legacy
+                    # SFX renderer can be promised without an animation.
+                    available_board_sfx = {
+                        "evidence_board": {"paper", "pin"},
+                        "calendar": {"paper"},
+                        "document": {"stamp"} if board.get("stamp") else set(),
+                        "title_card": {"low_hit"},
+                        "map": set(),
+                        "timeline": set(),
+                    }.get(shot, set())
+                for cue in board_sound_cues:
+                    if cue not in available_board_sfx:
+                        findings.append(_issue(
+                            "ASSET_SOUND_UNDELIVERED", sid,
+                            f"El audio {cue!r} está pedido pero no se genera "
+                            "en este plano informativo.",
+                            "Crear un evento realmente vinculado a una prueba "
+                            "visible, o ajustar el inventario."))
             # A person-outcome infographic must be backed by the *actual*
             # sourced count. A merely decorative set of status icons could
             # otherwise claim four victims in a case with one survivor.
@@ -172,7 +217,8 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
                 findings.append(_issue("ASSET_SHOT", sid, "Plano informativo no puede cumplir un contrato físico.",
                                        "Usar reconstrucción con decorado o detallar un módulo de pruebas real."))
             scenes.append({"scene_id": sid, "shot_type": shot, "set": "informational",
-                           "assets": [], "cast": [], "actions": [], "sound": []})
+                           "assets": [], "cast": [], "actions": [],
+                           "sound": board_sound_cues})
             continue
 
         place = str((sc.get("environment") or {}).get("location") or "")
