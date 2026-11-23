@@ -10,6 +10,7 @@ from __future__ import annotations
 import math
 
 from .physical_layout import SOLIDS_HALF, LAYERS, W
+from .stage_guard import COMPOSER_HALF, COMPOSER_LAYER, constrain
 
 H = 1920
 GROUND = 1390
@@ -18,8 +19,7 @@ RUN_STRIDE = 4 * 278 * math.sin(math.radians(38)) * .92
 
 # Distinctive architectural silhouettes not treated as movable furniture;
 # sizes are deliberately conservative horizontal collision footprints.
-PATH_SOLIDS = {**SOLIDS_HALF, "tent": 125, "pine": 80,
-               "period_shopfront": 330}
+PATH_SOLIDS = {**SOLIDS_HALF, **COMPOSER_HALF}
 MAX_DEPTH_GAP_PX = 95
 
 
@@ -77,14 +77,14 @@ def _solids(scene: dict) -> list[dict]:
         if not isinstance(item, dict):
             continue
         typ, layer = item.get("type"), item.get("layer")
-        if typ not in PATH_SOLIDS or layer not in LAYERS:
+        if typ not in PATH_SOLIDS or layer not in ("back", "mid"):
             continue
         x = _num(item.get("x"))
         scale = _num(item.get("scale"), 1)
         if x is None or scale is None or scale <= 0:
             continue
         center = x * W
-        floor, layer_scale = LAYERS[layer]
+        floor, layer_scale = COMPOSER_LAYER[layer]
         half = PATH_SOLIDS[typ] * layer_scale * min(1.8, max(.5, scale))
         found.append({"type": typ, "floor": floor, "left": center - half,
                       "right": center + half, "layer": layer})
@@ -130,18 +130,28 @@ def audit(sb: dict, durations: dict[str, float]) -> dict:
                 # Only treat actors and props at nearly the same foot plane
                 # as a potential physical collision. Background silhouettes
                 # can visually overlap foreground without intersecting.
-                if abs(feet - solid["floor"]) > MAX_DEPTH_GAP_PX:
+                # Match the actual Composer stage guardian. Actors drawn
+                # clearly in front of furniture may overlap by perspective;
+                # actors behind the furniture cannot walk through its base.
+                if feet >= solid["floor"] + .012 * H:
                     continue
                 lo, hi = min(start, end)*W, max(start, end)*W
-                # A full traversal through an occupied width is objectively
-                # wrong. Arriving *beside* a tent or door is not a collision.
                 if lo < solid["left"] - 16 and hi > solid["right"] + 16:
                     crossed.append(solid["type"])
                     issues.append({
                         "code": "PATH_SOLID_CROSSING", "scene_id": sid,
                         "severity": "blocking" if strict else "review",
-                        "detail": f"{typ} crosses {solid['type']} at the same floor depth",
-                        "fix": "Route the actor around the object or establish a separate depth/shot; do not move evidence automatically."})
+                        "detail": f"{typ} crosses {solid['type']} at obstructed floor depth",
+                        "fix": "Route around the obstacle or use a distinct depth plane."})
+                elif (solid["left"] + 32 < start*W < solid["right"] - 32
+                      and solid["left"] + 32 < end*W < solid["right"] - 32
+                      and abs(start-end) >= .04):
+                    crossed.append(solid["type"])
+                    issues.append({
+                        "code": "PATH_INSIDE_SOLID", "scene_id": sid,
+                        "severity": "blocking" if strict else "review",
+                        "detail": f"{typ} walks inside the projected footprint of {solid['type']}",
+                        "fix": "Move the character into a foreground lane, or design a physically distinct approach."})
             # Follow-cam eligibility mirrors _follow_actor_camera. A missed
             # track cannot be inferred from camera movement alone; explicitly
             # authored edits may intentionally choose a static angle.
@@ -156,6 +166,33 @@ def audit(sb: dict, durations: dict[str, float]) -> dict:
             results.append({"type": typ, "cast_id": action.get("cast_id"),
                             "start_x": round(start, 3), "end_x": round(end, 3),
                             "same_depth_crossings": crossed})
+        # The final renderer calls stage_guard.constrain immediately before
+        # drawing. If it silently changes x/x2, the precomputed audio onset
+        # and actor-follow camera become wrong. Catch that BEFORE rendering.
+        if strict and actions:
+            stage = scene.get("staging") or {}
+            altered, notes = constrain(anim, str(stage.get("setting") or ""),
+                                       stage.get("spec"), sid=sid)
+            old = [a for a in actions if isinstance(a, dict) and a.get("type") in (
+                "actor_walk", "actor_run", "figure_walk")]
+            new = [a for a in (altered or {}).get("actions") or []
+                   if isinstance(a, dict) and a.get("type") in (
+                       "actor_walk", "actor_run", "figure_walk")]
+            if len(old) != len(new):
+                issues.append({"code": "PATH_STAGE_GUARD_REWRITE", "scene_id": sid,
+                               "severity": "blocking",
+                               "detail": "The renderer silently removed a planned moving actor.",
+                               "fix": "Resolve stage overlap before directing voice, camera or sound."})
+            for before, after in zip(old, new):
+                for field in ("x", "x2"):
+                    origin = _num(before.get(field))
+                    result = _num(after.get(field))
+                    if origin is not None and result is not None and abs(origin-result) > .035:
+                        issues.append({
+                            "code": "PATH_STAGE_GUARD_REWRITE", "scene_id": sid,
+                            "severity": "blocking",
+                            "detail": f"Renderer would silently move {field} from {origin:.3f} to {result:.3f}.",
+                            "fix": "Author an unobstructed route/depth; recalculate synced audio and camera."})
         scenes.append({"scene_id": sid, "movements": results})
     blocking = [x for x in issues if x["severity"] == "blocking"]
     return {"version": 1, "checked": strict, "scenes": scenes,
