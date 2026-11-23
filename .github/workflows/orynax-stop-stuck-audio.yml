@@ -1,0 +1,17 @@
+name: ORYNAX — Budget protection, cancel stuck audio install
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/triggers/orynax-stop-stuck-run-2026-11-23.txt
+permissions:
+  contents: read
+concurrency:
+  group: orynax-bodom-restore-from-paid-scenes
+  cancel-in-progress: true
+jobs:
+  stop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - run: echo "Stop previous hung paid installer. No render or audio generation."
