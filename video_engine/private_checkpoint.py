@@ -29,6 +29,7 @@ def checkpoint(run_dir: Path, dest: Path, *, ffmpeg: str = "ffmpeg") -> dict:
               "publication_authorized": False, "has_narration": False,
               "clips_kept_in_artifact": True, "scenes": [],
               "passed": [], "failed": [], "preview_file": None,
+              "all_shots_unapproved_file": None,
               "contact_sheet": None, "errors": []}
     if not state_file.is_file():
         output["errors"].append("RunState unavailable: no render state found.")
@@ -57,6 +58,31 @@ def checkpoint(run_dir: Path, dest: Path, *, ffmpeg: str = "ffmpeg") -> dict:
             run_dir / p["clip_path"] for p in output["scenes"]
             if p["qa_passed"] and p.get("clip_path")
         ]
+        # Even a QA-rejected (but decodable) shot is useful for diagnosing
+        # the exact visual defect. Offer a SEPARATELY named all-shots cut
+        # alongside the QA-approved partial film; never mark it publishable.
+        all_available = [
+            run_dir / row["clip_path"] for row in output["scenes"]
+            if row.get("clip_available") and row.get("clip_path")
+        ]
+        if len(all_available) > len(selected) and all_available:
+            all_listing = dest / "all_shots_unapproved.txt"
+            all_listing.write_text("".join(
+                "file '" + str(p).replace("'", "'\\''") + "'\n"
+                for p in all_available), encoding="utf-8")
+            all_video = dest / "PRIVATE_ALL_SHOTS_UNAPPROVED.mp4"
+            cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
+                   "-f", "concat", "-safe", "0", "-i", str(all_listing),
+                   "-vf", "fps=15,scale=360:640,format=yuv420p", "-an",
+                   "-c:v", "libx264", "-preset", "ultrafast", "-crf", "28",
+                   "-movflags", "+faststart", str(all_video)]
+            try:
+                subprocess.run(cmd, check=True, capture_output=True,
+                               text=True, timeout=240)
+                if all_video.exists() and all_video.stat().st_size > 1000:
+                    output["all_shots_unapproved_file"] = all_video.name
+            except (OSError, subprocess.SubprocessError) as err:
+                output["errors"].append("All-shots draft failed: " + str(err)[:230])
         if selected:
             listing = dest / "passed_clips.txt"
             listing.write_text("".join(
