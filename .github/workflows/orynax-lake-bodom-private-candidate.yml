@@ -1,12 +1,6 @@
 name: ORYNAX — Lake Bodom Cinematic Murder Short (private review)
 on:
   workflow_dispatch:
-  # One-time owner-authorized private render request. Exact path prevents
-  # routine commits or autopublisher from triggering this expensive workflow.
-  push:
-    branches: [main]
-    paths:
-      - .github/triggers/orynax-bodom-private-preview-request-2026-11-23.txt
 permissions:
   contents: read
 concurrency:
