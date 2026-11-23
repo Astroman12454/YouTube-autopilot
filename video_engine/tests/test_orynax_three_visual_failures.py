@@ -77,7 +77,11 @@ def test_timeline_mobile_spacing_and_duplicate_fact_caption_suppression():
     src = (BASE / "NarrativeEvidence.tsx").read_text(encoding="utf-8")
     assert 'events.length===3?315:390' in src
     assert 'firstY+i*step' in src
-    assert 'top={events.length>=4?1570:1435}' in src
+    # Chronology is now a read-first layout: no competing bottom paragraph.
+    timeline = src.split('export const TimelineBuild:React.FC<Props>=')[1].split(
+        'export const MapRoute:React.FC<Props>=')[0]
+    assert '<Caption' not in timeline
+    assert 'timelineRevealFrames(durationInFrames, events.length)' in timeline
     assert 'const alreadyVisible = data.nodes.some' in src
     assert 'if (!takeaway || alreadyVisible) return null;' in src
     assert 'left:180,right:80,top:125,fontFamily:mono' in src  # avoid mobile close overlay
