@@ -1,8 +1,15 @@
 name: ORYNAX — Lake Bodom Cinematic Murder Short (private review)
 on:
   workflow_dispatch:
+    inputs:
+      resume_run_id:
+        description: 'Optional prior private run ID containing saved valid scene clips'
+        required: false
+        default: ''
+        type: string
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: orynax-lake-bodom-cinematic-candidate
   cancel-in-progress: true
@@ -21,6 +28,14 @@ jobs:
       BUFFER_API_KEY: ''
     steps:
       - uses: actions/checkout@v4
+      - name: Restore prior verified visual clips (optional)
+        if: ${{ inputs.resume_run_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: orynax-lake-bodom-45s-PUBLISHING-CANDIDATE-PRIVATE
+          run-id: ${{ inputs.resume_run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/orynax-bodom
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -108,7 +123,13 @@ jobs:
           for second in 1 7 13 18 23 28 33 38 43; do
             ffmpeg -y -loglevel error -ss "$second" -i "$video" -frames:v 1 "/tmp/orynax-bodom/frame_${second}.jpg"
           done
-      - name: Preserve real MP4 for private owner's approval only
+      - name: Preserve usable partial video and checkpoint on failure or success
+        if: always()
+        run: |
+          python -m video_engine.private_checkpoint \
+            --run-dir /tmp/orynax-bodom/2026-11-23-lake-bodom-1960-01-en \
+            --output-dir /tmp/orynax-bodom/private-review || true
+      - name: Preserve real MP4 and all rendered scenes for private owner review
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -117,6 +138,9 @@ jobs:
             /tmp/orynax-bodom/preproduction-report.json
             /tmp/orynax-bodom/full-production-readiness.json
             /tmp/orynax-bodom/render.log
+            /tmp/orynax-bodom/private-review/*
+            /tmp/orynax-bodom/*/state.json
+            /tmp/orynax-bodom/*/clips/*.mp4
             /tmp/orynax-bodom/*/output/manifest.json
             /tmp/orynax-bodom/*/output/final.mp4
             /tmp/orynax-bodom/*/output/contact_sheet.jpg
