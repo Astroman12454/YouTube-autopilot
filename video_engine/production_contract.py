@@ -310,6 +310,49 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
                     "auto_additions_are_context_only": True}
 
 
+
+def verify_delivered_actions(sb: dict) -> dict:
+    """Verify actual director output rather than trusting the proposed shot.
+
+    Run after animation_director.direct and before generate_scenes. An action
+    that is merely listed in visual_requirements is NOT visual motion.
+    Do not repair a failed shot by inventing a different subject or gesture.
+    """
+    findings = []
+    scenes = []
+    strict = bool((sb.get("provenance") or {}).get("asset_preflight_required"))
+    for sc in sb.get("scenes") or []:
+        sid = sc.get("scene_id", "?")
+        req = sc.get("visual_requirements") or {}
+        if not strict or not isinstance(req, dict):
+            continue
+        planned = set(req.get("actions") or [])
+        actual = [a for a in ((sc.get("animation") or {}).get("actions") or [])
+                  if isinstance(a, dict)]
+        delivered = {a.get("type") for a in actual}
+        missing = sorted(planned - delivered)
+        for action in missing:
+            findings.append(_issue("ASSET_MISSING_MOTION", sid,
+                                   f"Acción investigada no aparece en el render plan: {action}",
+                                   "Revisar director/actor_action y no renderizar un gesto inexistente."))
+        for action in actual:
+            typ = action.get("type")
+            if typ in planned and typ in ("actor_walk", "actor_run", "figure_walk"):
+                try:
+                    start, end = float(action.get("x")), float(action.get("x2"))
+                    distance = abs(end - start)
+                except (TypeError, ValueError):
+                    distance = 0.0
+                if distance < .025:
+                    findings.append(_issue("ASSET_STATIONARY_WALK", sid,
+                                           f"{typ}: desplazamiento imperceptible o sin destino.",
+                                           "Dar un trayecto transitable al personaje y revisar el rig."))
+        scenes.append({"scene_id": sid, "requested": sorted(planned),
+                       "delivered": sorted(x for x in delivered if x)})
+    return {"checked": strict, "scenes": scenes,
+            "blocking": findings, "ready_for_render": not findings}
+
+
 def research_inventory(case_id: str) -> dict:
     """Research-stage visual checklist from the *existing* pack. No story script
     or publishing approval is inferred from a source title.
