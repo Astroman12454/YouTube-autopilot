@@ -431,7 +431,10 @@ def _follow_actor_camera(anim: dict, dur: float, hook: bool = False) -> dict:
         return anim
     if not (0.08 <= start <= 0.92 and 0.08 <= end <= 0.92):
         return anim
-    if abs(end - start) < 0.12:
+    # ~6% of a 1080px frame is already a clear on-screen actor move.
+    # Exclude micro-shuffles but do not leave a deliberately choreographed
+    # short walk orphaned from its camera.
+    if abs(end - start) < 0.06:
         return anim
     stop = min(dur, at + travel)
     if stop <= at + 0.3:
