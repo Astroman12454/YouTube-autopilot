@@ -337,3 +337,27 @@ def test_occurrence_rejects_noninteger_or_out_of_range_input():
     assert "REVEAL_OCCURRENCE" in codes(preflight(sb))
     sb["scenes"][0]["visual_story"]["reveal_beats"][0]["occurrence"]=2
     assert "REVEAL_OCCURRENCE" in codes(preflight(sb))
+
+
+def test_late_camera_reveal_must_stay_readable_before_cut():
+    sb=episode()
+    # At 4.15 + 0.12 seconds in a 5s scene, the camera would settle
+    # with fewer than 0.35 seconds for the viewer to inspect the real tent.
+    words={"s01":[(.1,"Investigators"),(.3,"found"),(.5,"the"),
+                  (4.15,"tent"),(4.3,"near"),(4.4,"a"),(4.5,"rock")]}
+    prior=deepcopy(sb)
+    result=apply(sb,words,{"s01":5.},alignment_method="whisper",
+                 confirmed_by_scene={"s01":set(range(7))})
+    assert "REVEAL_OUT_OF_WINDOW" in codes(result)
+    assert result["changed"]==0
+    assert sb==prior
+
+
+def test_successful_reveal_reports_minimum_readable_hold():
+    sb=episode()
+    result=apply(sb,aligned(),{"s01":5},alignment_method="whisper",
+                 confirmed_by_scene={"s01":set(range(7))})
+    assert result["ready_for_render"],result
+    cue=result["scenes"][0]["events"][0]
+    assert cue["readable_hold_s"]>=.35
+    assert cue["focus_settled_s"]<5
