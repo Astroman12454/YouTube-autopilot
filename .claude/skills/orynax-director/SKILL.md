@@ -167,6 +167,27 @@ never overlay or double-sound a separate evidence module.
 
 No new videos may be rendered or uploaded until explicitly requested.
 
+## Cuts between scenes: narration first, effects second
+
+The film engine now provides `video_engine/cut_director.py` +
+`editor.concat_directed`. **Never** specify arbitrary fades to dress up
+an uninformative shot or to hide an unsourced historical jump. Default
+to a clean hard cut at the boundary between two *spoken* ideas.
+
+The renderer may choose a **0.2-second real audio/video dissolve** only
+when an explicit time change is directly supported by a verified claim
+in that incoming narration segment, the incoming scene has word-measured
+visual cues, and no evidence revelation/actor movement would be preempted.
+A same-room linked set, an incoming document, an investigation timeline or
+an ongoing physical gesture should cut cleanly. Do not invent film time,
+characters or alternate locations to make a transition visually interesting.
+
+Keep each storyboard sentence in its actual chronological spoken order.
+Variable shot duration and word-aligned evidence entrances remain primary;
+cross-shot effects must never move narration relative to its intended
+image. Before saying the cut director is verified, run its no-render
+regressions and insist on inspecting the actual final MP4 before approval.
+
 ## Continuity-aware cut planning
 
 When two consecutive shots ACTUALLY depict the same physical room/lakeshore
