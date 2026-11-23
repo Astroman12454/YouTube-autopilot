@@ -351,7 +351,7 @@ export const MapRoute:React.FC<Props>=({data})=>{
       <Line text={"PLACE "+(i+1)} color={cyan} size={20}/>
       {nText(p.meta?.place_label||p.label,54)}
     </Card>;})}
-    <Caption data={data} f={f} start={marks[2]}/>
+    <Caption data={data} f={f} start={captionRevealFrame(data,marks[2])}/>
   </Shell>;
 };
 
@@ -383,7 +383,7 @@ export const DocumentReveal:React.FC<Props>=({data})=>{
         RECREATED TYPOGRAPHY · NOT AN ORIGINAL
       </div>
     </div>
-    <Caption data={data} f={f} start={marks[2]}/>
+    <Caption data={data} f={f} start={captionRevealFrame(data,marks[2])}/>
   </Shell>;
 };
 
@@ -428,7 +428,7 @@ export const CallTrace:React.FC<Props>=({data})=>{
       {chan==="TELEPHONE"?<div style={{fontFamily:mono,fontSize:21,letterSpacing:2.5,
         color:"#b5c8ce",marginTop:35}}>HISTORICAL ACCOUNT · NO AUDIO RECREATION</div>:null}
     </Card>
-    <Caption data={data} f={f} start={marks[2]}/>
+    <Caption data={data} f={f} start={captionRevealFrame(data,marks[2])}/>
   </Shell>;
 };
 
@@ -474,7 +474,7 @@ export const ObjectReveal:React.FC<Props>=({data})=>{
         SYMBOLIC OBJECT · NOT A REPLICA
       </div>
     </div>
-    <Caption data={data} f={f} start={marks[2]}/>
+    <Caption data={data} f={f} start={captionRevealFrame(data,marks[2])}/>
   </Shell>;
 };
 
@@ -505,7 +505,7 @@ export const LayoutExplain:React.FC<Props>=({data})=>{
       <Line text="DOCUMENTED SPATIAL LINK" color={copper} size={21}/>
       {nText(relation.label,75)}
     </Card>:null}
-    <Caption data={data} f={f} start={marks[2]}/>
+    <Caption data={data} f={f} start={captionRevealFrame(data,marks[2])}/>
   </Shell>;
 };
 
@@ -541,7 +541,7 @@ export const RealConnectionBoard:React.FC<Props>=({data})=>{
       opacity:t,fontSize:40,fontFamily:sans,fontWeight:800,color:"#ffe7bf"}}>
       {nText(r?.label,75)}
     </div>
-    <Caption data={data} f={f} start={marks[2]}/>
+    <Caption data={data} f={f} start={captionRevealFrame(data,marks[2])}/>
   </Shell>;
 };
 
@@ -562,7 +562,7 @@ export const ContradictionCompare:React.FC<Props>=({data})=>{
       <Line text="SPECIFIC DOCUMENTED DISCREPANCY" color={rust} size={20}/>
       {nText(r?.topic || r?.label,65)}
     </Card>
-    <Caption data={data} f={f} start={marks[2]}/>
+    <Caption data={data} f={f} start={captionRevealFrame(data,marks[2])}/>
   </Shell>;
 };
 
@@ -589,7 +589,7 @@ export const MediaEscalation:React.FC<Props>=({data})=>{
         </div>
       </div>;
     })}
-    <Caption data={data} f={f} start={marks[2]}/>
+    <Caption data={data} f={f} start={captionRevealFrame(data,marks[2])}/>
   </Shell>;
 };
 
@@ -610,7 +610,7 @@ export const UnsolvedQuestions:React.FC<Props>=({data})=>{
       <Line text={"UNANSWERED "+(i+1)} color={copper} size={18}/>
       {itemLabel(n)}
     </Card>)}
-    <Caption data={data} f={f} start={marks[2]}/>
+    <Caption data={data} f={f} start={captionRevealFrame(data,marks[2])}/>
   </Shell>;
 };
 
