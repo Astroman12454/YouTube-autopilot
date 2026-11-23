@@ -188,6 +188,39 @@
         "yle_2023",
         "people_2025"
       ]
+    },
+    {
+      "claim_id": "c10",
+      "text": "June 1960: Four teenagers camped at Lake Bodom.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "yle_context",
+        "yle_2023",
+        "people_2025"
+      ]
+    },
+    {
+      "claim_id": "c11",
+      "text": "2005: The surviving camper was tried and acquitted.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "yle_acquittal",
+        "yle_2023",
+        "people_2025"
+      ]
+    },
+    {
+      "claim_id": "c12",
+      "text": "The Lake Bodom killings remain unsolved.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "yle_acquittal",
+        "yle_2023",
+        "people_2025"
+      ]
     }
   ],
   "cast": [
@@ -219,7 +252,7 @@
     "hook_text": "FOUR CAMPERS. THREE DEAD. ONE SURVIVOR."
   },
   "narration": {
-    "full_text": "Four teenagers camped beside a Finnish lake. By morning, three were dead. This was Lake Bodom, in Finland, on June fourth, nineteen sixty. They pitched one tent on a wooded peninsula beside the water. During the night, someone attacked them as they slept inside the tent. Three campers were killed. Only one survived, with serious injuries. Police searched the surrounding woods and shores, but no murder weapon was recovered. The damaged tent was preserved. But the murder weapon was never found. In two thousand five, the survivor stood trial for the murders. He was acquitted. No killer was convicted. The murders of Lake Bodom remain unsolved. Who attacked them?",
+    "full_text": "Four teenagers camped beside a Finnish lake. By morning, three were dead. This was Lake Bodom, in Finland, on June fourth, nineteen sixty. They pitched one tent on a wooded peninsula beside the water. During the night, someone attacked them as they slept inside the tent. Three campers were killed. Only one survived, with serious injuries. Police searched the surrounding woods and shores, but no murder weapon was recovered. The damaged tent was preserved. But the murder weapon was never found. In two thousand five, the survivor stood trial for the murders. He was acquitted. The case remained open. The murders of Lake Bodom are still unsolved. Who attacked those campers?",
     "voice": {
       "voice_name": "Charon",
       "style_prompt": "American English true crime. Serious, intimate, cinematic documentary with urgent first line, natural pacing and intentional silence between facts. No breathy hype."
@@ -285,7 +318,7 @@
       },
       {
         "scene_id": "s09",
-        "text": "No killer was convicted. The murders of Lake Bodom remain unsolved. Who attacked them?",
+        "text": "The case remained open. The murders of Lake Bodom are still unsolved. Who attacked those campers?",
         "claim_ids": [
           "c09"
         ]
@@ -520,7 +553,7 @@
       "duration_s": 5.1,
       "required": true,
       "shot_type": "reconstruction_3d",
-      "character_action": "Quick visual transition from visible trees to grounded tent and figures; no stretching a walk across five seconds.",
+      "character_action": "Quick view change from pine silhouettes to grounded tent and two stationary figures, with no unnecessary travel across the set.",
       "visual_prompt": "Daytime cinematic 2D graphic novel view close to a grounded tent on the wooded lakeside peninsula, two faceless stationary 1960s campers nearby, visible tent and foreground depth.",
       "evidence_basis": {
         "claim_ids": [
@@ -832,8 +865,8 @@
       "duration_s": 5.2,
       "required": true,
       "shot_type": "reconstruction_3d",
-      "character_action": "Stationary investigator surveys the shoreline while a deliberate camera parallax reveals trees and water; no artificial slow walk.",
-      "visual_prompt": "Dynamic cinematic 2D sourced illustrative search: one generic investigator visibly inspecting wooded shoreline from a stationary position, layered pines and real water backdrop, no made-up recovered clues.",
+      "character_action": "Investigator surveys the nearby shoreline from a stationary position while a deliberate camera parallax reveals pines and water.",
+      "visual_prompt": "Cinematic illustrated 2D investigation: stationary period investigator surveying wooded shoreline in foreground; layered pines and visible water backdrop, no imaginary recovered clues.",
       "evidence_basis": {
         "claim_ids": [
           "c06"
@@ -987,8 +1020,8 @@
         "title": "WHAT INVESTIGATORS KNEW",
         "subtitle": "ILLUSTRATIVE SUMMARY",
         "lines": [
-          "WEAPON: NEVER RECOVERED",
-          "TENT: PRESERVED"
+          "TENT: PRESERVED",
+          "WEAPON: NEVER RECOVERED"
         ],
         "type_reveal": true
       },
@@ -1017,7 +1050,10 @@
         "claim_ids": [
           "c02",
           "c08",
-          "c09"
+          "c09",
+          "c10",
+          "c11",
+          "c12"
         ],
         "reconstruction_type": "illustrative"
       },
@@ -1040,7 +1076,10 @@
         "evidence_claim_ids": [
           "c02",
           "c08",
-          "c09"
+          "c09",
+          "c10",
+          "c11",
+          "c12"
         ]
       },
       "board": {
@@ -1070,7 +1109,7 @@
             "id": "n1960",
             "kind": "event",
             "label": "1960 • LAKE BODOM",
-            "claim_id": "c02",
+            "claim_id": "c10",
             "meta": {
               "order": 0,
               "date_label": "1960"
@@ -1080,7 +1119,7 @@
             "id": "n2005",
             "kind": "event",
             "label": "2005 • ACQUITTED",
-            "claim_id": "c08",
+            "claim_id": "c11",
             "meta": {
               "order": 1,
               "date_label": "2005"
@@ -1090,7 +1129,7 @@
             "id": "nnow",
             "kind": "event",
             "label": "STILL UNSOLVED",
-            "claim_id": "c09",
+            "claim_id": "c12",
             "meta": {
               "order": 2,
               "date_label": "PRESENT"
@@ -1106,7 +1145,12 @@
           "id": "events"
         },
         "claim_ids": [
-          "c08"
+          "c02",
+          "c08",
+          "c09",
+          "c10",
+          "c11",
+          "c12"
         ],
         "why_this_image": "A dated timeline explains the 2005 acquittal without insinuating guilt."
       }
