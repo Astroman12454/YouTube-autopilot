@@ -150,6 +150,24 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
                                    ", ".join(sorted(brief_claims - (scene_claims & verified))),
                                    "Comprobar el hecho y conectarlo con esta frase."))
         if shot in BOARD_SHOTS:
+            # A person-outcome infographic must be backed by the *actual*
+            # sourced count. A merely decorative set of status icons could
+            # otherwise claim four victims in a case with one survivor.
+            board = sc.get("board") or {}
+            if shot == "evidence_board" and board.get("display_mode") == "survivor_status":
+                cards = [str(it.get("text") or "").upper() for it in
+                         board.get("items") or [] if isinstance(it, dict)]
+                count_dead = sum("DIED" in x or "KILLED" in x for x in cards)
+                count_survive = sum("SURVIVED" in x for x in cards)
+                claim_text = " ".join(str(c.get("text") or "") for c in
+                    output.get("claims") or [] if c.get("claim_id") in (scene_claims & verified)).lower()
+                if (len(cards) != 4 or count_dead != 3 or count_survive != 1 or
+                    not re.search(r"three\\b.{0,50}\\b(murdered|killed)\\b", claim_text) or
+                    "surviv" not in claim_text):
+                    findings.append(_issue(
+                        "ASSET_OUTCOME_UNVERIFIED", sid,
+                        "A 3-deceased/1-survivor diagram requires exactly four sourced outcomes.",
+                        "Link a source-verified 3-deceased/1-survivor claim; never invent portraits or counts."))
             if req.get("props") or req.get("cast_ids") or req.get("actions"):
                 findings.append(_issue("ASSET_SHOT", sid, "Plano informativo no puede cumplir un contrato físico.",
                                        "Usar reconstrucción con decorado o detallar un módulo de pruebas real."))
