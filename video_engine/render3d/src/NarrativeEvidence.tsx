@@ -117,6 +117,20 @@ export function narrativeBeatFrames(total: number): [number, number, number] {
   return [0.12, 0.38, 0.65].map(x => Math.max(3, Math.floor(count*x+0.5))) as [number,number,number];
 }
 
+// Documentary timelines require enough reading time per milestone.
+// The first card appears at 10% of the shot. Remaining cards are spread
+// through 62%, leaving the final 38% for the viewer to reread ALL dates.
+// Keep this exact formula in sync with evidence_motion.timeline_reveal_frames.
+export function timelineRevealFrames(total: number, count: number): number[] {
+  const frames = Math.max(1, Math.floor(total));
+  const n = Math.max(0, Math.min(4, Math.floor(count)));
+  if (!n) return [];
+  const first = Math.max(3, Math.floor(frames * 0.10 + 0.5));
+  const last = Math.max(first, Math.floor(frames * 0.62 + 0.5));
+  return Array.from({length:n}, (_, i) =>
+    n === 1 ? first : Math.floor(first + (last - first) * i / (n - 1) + 0.5));
+}
+
 function useMotion() {
   const f = useCurrentFrame();
   const {durationInFrames} = useVideoConfig();
@@ -187,31 +201,30 @@ const itemLabel=(n:EvidenceNode)=>nText(n.label,90);
 const mainNodes=(d:NarrativeEvidenceData)=>d.nodes.slice(0,4);
 
 export const TimelineBuild:React.FC<Props>=({data})=>{
-  const {f,marks} = useMotion();
+  const {f,durationInFrames} = useMotion();
   const events=sorted(data.nodes).slice(0,4);
+  const revealFrames = timelineRevealFrames(durationInFrames, events.length);
+  const overviewStart = (revealFrames[revealFrames.length-1] ?? 0) + 18;
   // Dynamic spacing is critical: a real 2–4-event chronology must not
   // overlap longer sourced statements (the old 215px fixed gap did).
   const step=events.length>=4?285:events.length===3?315:390;
   const firstY=events.length>=4?365:events.length===3?415:470;
   const stemStart=firstY+83;
   const stemEnd=stemStart+step*Math.max(0,events.length-1);
-  // GSAP choreography (@remotion/gsap seeks a paused timeline to the current
-  // frame, so renders stay deterministic). Onsets are unchanged —
-  // marks[0]+i*13 — so evidence_motion.py SFX cues still land on each reveal.
+  // Time-spaced choreography; never cascade three facts in 0.9 seconds.
+  // A source-backed date stays fully readable after the next one appears.
+  // Matching pin sounds use exactly these frames in evidence_motion.py.
   const {fps} = useVideoConfig();
   const sec = (frame:number) => frame/fps;
   const stemLen = Math.max(1, stemEnd-stemStart);
   const scope = useGsapTimeline<HTMLDivElement>(({timeline, selector}) => {
     timeline.set(selector("[data-stem]"), {strokeDashoffset: stemLen}, 0);
     events.forEach((_,i)=>{
-      const t = sec(marks[0]+i*13);
+      const t = sec(revealFrames[i]);
       if (i>0) {
         timeline.to(selector("[data-stem]"), {strokeDashoffset: stemLen-step*i,
           duration: sec(12), ease: "power2.inOut"}, t-sec(12));
-        // Narrative focus: the previous beat recedes when the next one lands.
-        timeline.to(selector(`[data-card="${i-1}"]`), {opacity: .5,
-          borderColor: "#416170", boxShadow: "0 18px 65px #0006",
-          duration: sec(10), ease: "power1.out"}, t);
+        // Previous events retain full opacity: viewers need to reread them.
       }
       timeline.from(selector(`[data-dot="${i}"]`), {scale: 0, opacity: 0,
         transformOrigin: "50% 50%", duration: sec(12), ease: "back.out(2.4)"}, t);
@@ -229,11 +242,11 @@ export const TimelineBuild:React.FC<Props>=({data})=>{
       timeline.from(selector(`[data-text="${i}"]`), {y: 22, opacity: 0,
         duration: sec(12), ease: "power3.out"}, t+sec(6));
     });
-    // Overview hold: every documented beat returns for the closing caption.
-    timeline.to(selector("[data-card]"), {opacity: 1, borderColor: "#416170",
+    // At the end, gently clear the accent borders while every date stays up.
+    timeline.to(selector("[data-card]"), {borderColor: "#416170",
       boxShadow: "0 18px 65px #0006", duration: sec(12), ease: "power1.inOut"},
-      sec(Math.max(marks[2], marks[0]+events.length*13)));
-  }, {dependencies: [events.length, step, stemLen, fps, marks[0], marks[2]]});
+      sec(overviewStart));
+  }, {dependencies: [events.length, step, stemLen, fps, revealFrames.join(","), overviewStart]});
   return <Shell data={data} f={f}>
     <div ref={scope} style={stage}>
     <svg width={W} height={H} style={{position:"absolute",inset:0}}>
@@ -259,8 +272,7 @@ export const TimelineBuild:React.FC<Props>=({data})=>{
         <div data-text={i}>{nText(n.label,105)}</div>
       </div>)}
     </div>
-    <Caption data={data} f={f} start={marks[2]}
-      top={events.length>=4?1570:1435}/>
+    {/* No redundant paragraph at the bottom: keep all dated findings readable. */}
   </Shell>;
 };
 
