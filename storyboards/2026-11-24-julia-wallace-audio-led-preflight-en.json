@@ -1779,7 +1779,8 @@
     "narration_visual_lock_required": true,
     "test_scope": "SHORTENED, OWNER-AUTHORIZED PRIVATE PREVIEW ONLY; 15 source-backed shots; do not publish; resource/estimated pacing must pass before voice generation.",
     "based_on": "2026-11-23-julia-wallace-telephone-01-en",
-    "private_preview_owner_authorized_on": "2026-11-24"
+    "private_preview_owner_authorized_on": "2026-11-24",
+    "speech_benchmark_ref": "preproduction/julia-wallace-speech-benchmark.v1.json"
   },
   "timing": "audio_led"
 }
