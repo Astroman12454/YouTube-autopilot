@@ -50,6 +50,8 @@ on:
       - video_engine/semantic_story.py
       - video_engine/tests/test_semantic_story.py
       - video_engine/reveal_timing.py
+      - video_engine/shot_pacing.py
+      - video_engine/tests/test_shot_pacing.py
       - video_engine/tests/test_reveal_timing.py
       - video_engine/tests/test_visual_progression.py
       - video_engine/qa_score.py
@@ -133,6 +135,7 @@ jobs:
             video_engine/tests/test_visual_progression.py \
             video_engine/tests/test_semantic_story.py \
             video_engine/tests/test_reveal_timing.py \
+            video_engine/tests/test_shot_pacing.py \
             video_engine/tests/test_qa_score_progression.py \
             video_engine/tests/test_private_checkpoint.py \
             video_engine/tests/test_rural_stage_fallback.py \
