@@ -216,3 +216,30 @@ def test_water_sound_requires_an_actual_visible_water_source():
     sc["staging"]["spec_locked"]=True
     _,report=prepare(sb,strict=True)
     assert "ASSET_SOUND_SOURCE" in {e["code"] for e in report["blocking"]}
+
+
+def test_renderer_cannot_start_without_approval_even_if_all_other_tests_are_mocked(monkeypatch,tmp_path):
+    from video_engine import generator
+    sb=complete_script()
+    monkeypatch.setattr(generator, "load_storyboard", lambda _path: sb)
+    monkeypatch.setattr(generator, "validate_storyboard", lambda _sb: [])
+    def forbidden(*_a,**_k):
+        pytest.fail("Video/voice/provider must never be reached without approved inventory")
+    monkeypatch.setattr(generator, "get_provider", forbidden)
+    monkeypatch.setattr(generator, "build_narration", forbidden)
+    monkeypatch.setattr(generator, "generate_scenes", forbidden)
+    m=generator.run("no-render.json", "render3d", str(tmp_path),None,
+                    use_whisper=False,allow_voice_fallback=False,plan_only=False)
+    assert m["status"] == "review_required"
+    assert not m["preproduction_start"]["approved"]
+    assert any("PREPRODUCTION_START_BLOCKED" in e for e in m["errors"])
+    assert m["ready_for_publish"] is False
+
+
+def test_invalid_visual_requirements_are_reported_not_crashed(monkeypatch):
+    hypothetical_ready(monkeypatch)
+    sb=complete_script()
+    sb["scenes"][0]["visual_requirements"]["props"]=[{"not_a_real_object":"wrong"}]
+    report=gate.check(sb)
+    assert report["scenes"][0]["requirements"]["objects"]==[]
+    assert report["start_authorized"] is False
