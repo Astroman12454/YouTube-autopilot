@@ -1,0 +1,524 @@
+{
+  "version": 2,
+  "episode_id": "2026-11-24-julia-wallace-audio-led-preflight-en",
+  "storyboard_path": "storyboards/2026-11-24-julia-wallace-audio-led-preflight-en.json",
+  "baseline_path": "storyboards/2026-11-23-julia-wallace-telephone-01-en.json",
+  "checked_run": "https://github.com/Astroman12454/YouTube-autopilot/actions/runs/45288620749",
+  "preproduction_stage": "02_RESOURCE_CHECK_AFTER_SCRIPT",
+  "status": "READY_FOR_OWNER_REVIEW",
+  "render_start_authorized": false,
+  "publish_authorized": false,
+  "render_started": false,
+  "basis": "Full python preproduction resource+source+Nvl audit on 15-scene storyboard, alongside CI regression and TypeScript compositor checks; no TTS, no video created.",
+  "total_scenes": 15,
+  "illustrative_reconstructions": 8,
+  "documentary_modules": 7,
+  "timing": {
+    "type": "audio_led",
+    "target_seconds": 60,
+    "estimated_scene_seconds": 60,
+    "actual_seconds": null,
+    "word_alignment": "NOT_MEASURED_PRE_RENDER"
+  },
+  "scene_resources": [
+    {
+      "scene_id": "s01",
+      "estimated_seconds": 3.1,
+      "narrated_text": "It began with a mysterious telephone call.",
+      "shot_type": "reconstruction_3d",
+      "environment": "telephone_desk",
+      "subject": "phone",
+      "required_objects": [
+        "phone"
+      ],
+      "required_figures": [],
+      "required_animations": [],
+      "required_sounds": [
+        "low_hum"
+      ],
+      "claim_ids": [
+        "c02"
+      ],
+      "spoken_visual_anchors": [
+        {
+          "quote": "It began with a mysterious telephone call.",
+          "trigger": "telephone call",
+          "kind": "prop",
+          "id": "phone",
+          "claim_id": "c02"
+        }
+      ],
+      "preflight": "PASS_STATIC",
+      "after_start": "VERIFY_DELIVERED_PIXELS_AND_SYNC"
+    },
+    {
+      "scene_id": "s02",
+      "estimated_seconds": 3.2,
+      "narrated_text": "Wallace arrived at his chess club.",
+      "shot_type": "reconstruction_3d",
+      "environment": "chess_club",
+      "subject": "chess_table",
+      "required_objects": [
+        "chess_table"
+      ],
+      "required_figures": [],
+      "required_animations": [],
+      "required_sounds": [
+        "low_hum"
+      ],
+      "claim_ids": [
+        "c12"
+      ],
+      "spoken_visual_anchors": [
+        {
+          "quote": "Wallace arrived at his chess club.",
+          "trigger": "chess club",
+          "kind": "prop",
+          "id": "chess_table",
+          "claim_id": "c12"
+        }
+      ],
+      "preflight": "PASS_STATIC",
+      "after_start": "VERIFY_DELIVERED_PIXELS_AND_SYNC"
+    },
+    {
+      "scene_id": "s03",
+      "estimated_seconds": 3.3,
+      "narrated_text": "The message was written on an envelope.",
+      "shot_type": "reconstruction_3d",
+      "environment": "chess_message",
+      "subject": "written_message_envelope",
+      "required_objects": [
+        "written_message_envelope"
+      ],
+      "required_figures": [],
+      "required_animations": [],
+      "required_sounds": [
+        "low_hum"
+      ],
+      "claim_ids": [
+        "c15"
+      ],
+      "spoken_visual_anchors": [
+        {
+          "quote": "The message was written on an envelope.",
+          "trigger": "written on an envelope",
+          "kind": "prop",
+          "id": "written_message_envelope",
+          "claim_id": "c15"
+        }
+      ],
+      "preflight": "PASS_STATIC",
+      "after_start": "VERIFY_DELIVERED_PIXELS_AND_SYNC"
+    },
+    {
+      "scene_id": "s04",
+      "estimated_seconds": 3.2,
+      "narrated_text": "The caller gave the name Qualtrough.",
+      "shot_type": "evidence_board",
+      "environment": "source_compiled_evidence",
+      "subject": "call_trace",
+      "required_objects": [],
+      "required_figures": [],
+      "required_animations": [],
+      "required_sounds": [
+        "paper",
+        "pin"
+      ],
+      "claim_ids": [
+        "c03"
+      ],
+      "spoken_visual_anchors": [
+        {
+          "quote": "The caller gave the name Qualtrough.",
+          "trigger": "caller",
+          "kind": "evidence_node",
+          "id": "n_name",
+          "claim_id": "c03"
+        }
+      ],
+      "preflight": "PASS_STATIC",
+      "after_start": "VERIFY_DELIVERED_PIXELS_AND_SYNC"
+    },
+    {
+      "scene_id": "s05",
+      "estimated_seconds": 3.4,
+      "narrated_text": "His appointment was at 25 Menlove Gardens East.",
+      "shot_type": "evidence_board",
+      "environment": "source_compiled_evidence",
+      "subject": "document_reveal",
+      "required_objects": [],
+      "required_figures": [],
+      "required_animations": [],
+      "required_sounds": [
+        "paper",
+        "pin"
+      ],
+      "claim_ids": [
+        "c04"
+      ],
+      "spoken_visual_anchors": [
+        {
+          "quote": "His appointment was at 25 Menlove Gardens East.",
+          "trigger": "25 Menlove Gardens East",
+          "kind": "evidence_node",
+          "id": "n_destination",
+          "claim_id": "c04"
+        }
+      ],
+      "preflight": "PASS_STATIC",
+      "after_start": "VERIFY_DELIVERED_PIXELS_AND_SYNC"
+    },
+    {
+      "scene_id": "s06",
+      "estimated_seconds": 3.7,
+      "narrated_text": "Wallace wrote the address in his diary.",
+      "shot_type": "reconstruction_3d",
+      "environment": "diary_desk",
+      "subject": "period_diary",
+      "required_objects": [
+        "period_diary"
+      ],
+      "required_figures": [
+        "wallace_illustrative"
+      ],
+      "required_animations": [
+        "actor_write"
+      ],
+      "required_sounds": [
+        "pen_scratch"
+      ],
+      "claim_ids": [
+        "c16"
+      ],
+      "spoken_visual_anchors": [
+        {
+          "quote": "Wallace wrote the address in his diary.",
+          "trigger": "wrote",
+          "kind": "actor_action",
+          "id": "actor_write",
+          "claim_id": "c16"
+        }
+      ],
+      "preflight": "PASS_STATIC",
+      "after_start": "VERIFY_DELIVERED_PIXELS_AND_SYNC"
+    },
+    {
+      "scene_id": "s07",
+      "estimated_seconds": 4,
+      "narrated_text": "Wallace went looking for Menlove Gardens East.",
+      "shot_type": "reconstruction_3d",
+      "environment": "historic_street",
+      "subject": "gas_streetlamp",
+      "required_objects": [],
+      "required_figures": [
+        "wallace_illustrative"
+      ],
+      "required_animations": [
+        "actor_walk"
+      ],
+      "required_sounds": [
+        "footstep_gravel"
+      ],
+      "claim_ids": [
+        "c13"
+      ],
+      "spoken_visual_anchors": [
+        {
+          "quote": "Wallace went looking for Menlove Gardens East.",
+          "trigger": "went",
+          "kind": "actor_action",
+          "id": "actor_walk",
+          "claim_id": "c13"
+        }
+      ],
+      "preflight": "PASS_STATIC",
+      "after_start": "VERIFY_DELIVERED_PIXELS_AND_SYNC"
+    },
+    {
+      "scene_id": "s08",
+      "estimated_seconds": 3.4,
+      "narrated_text": "But Menlove Gardens East did not exist.",
+      "shot_type": "evidence_board",
+      "environment": "source_compiled_evidence",
+      "subject": "document_reveal",
+      "required_objects": [],
+      "required_figures": [],
+      "required_animations": [],
+      "required_sounds": [
+        "paper",
+        "pin"
+      ],
+      "claim_ids": [
+        "c05"
+      ],
+      "spoken_visual_anchors": [
+        {
+          "quote": "But Menlove Gardens East did not exist.",
+          "trigger": "did not exist",
+          "kind": "evidence_node",
+          "id": "n_missing_street",
+          "claim_id": "c05"
+        }
+      ],
+      "preflight": "PASS_STATIC",
+      "after_start": "VERIFY_DELIVERED_PIXELS_AND_SYNC"
+    },
+    {
+      "scene_id": "s09",
+      "estimated_seconds": 3.3,
+      "narrated_text": "Wallace arrived back at his home.",
+      "shot_type": "reconstruction_3d",
+      "environment": "suburban_exterior",
+      "subject": "door",
+      "required_objects": [],
+      "required_figures": [
+        "wallace_illustrative"
+      ],
+      "required_animations": [
+        "actor_walk"
+      ],
+      "required_sounds": [
+        "footstep_gravel"
+      ],
+      "claim_ids": [
+        "c07"
+      ],
+      "spoken_visual_anchors": [
+        {
+          "quote": "Wallace arrived back at his home.",
+          "trigger": "arrived",
+          "kind": "actor_action",
+          "id": "actor_walk",
+          "claim_id": "c07"
+        }
+      ],
+      "preflight": "PASS_STATIC",
+      "after_start": "VERIFY_DELIVERED_PIXELS_AND_SYNC"
+    },
+    {
+      "scene_id": "s10",
+      "estimated_seconds": 4.2,
+      "narrated_text": "He returned home and discovered Julia had been murdered.",
+      "shot_type": "evidence_board",
+      "environment": "source_compiled_evidence",
+      "subject": "document_reveal",
+      "required_objects": [],
+      "required_figures": [],
+      "required_animations": [],
+      "required_sounds": [
+        "paper",
+        "pin"
+      ],
+      "claim_ids": [
+        "c07"
+      ],
+      "spoken_visual_anchors": [
+        {
+          "quote": "He returned home and discovered Julia had been murdered.",
+          "trigger": "Julia had been murdered",
+          "kind": "evidence_node",
+          "id": "n_discovery",
+          "claim_id": "c07"
+        }
+      ],
+      "preflight": "PASS_STATIC",
+      "after_start": "VERIFY_DELIVERED_PIXELS_AND_SYNC"
+    },
+    {
+      "scene_id": "s11",
+      "estimated_seconds": 3.7,
+      "narrated_text": "Investigators traced the telephone call to a public box.",
+      "shot_type": "reconstruction_3d",
+      "environment": "early_call_box_street",
+      "subject": "early_public_call_box",
+      "required_objects": [
+        "early_public_call_box"
+      ],
+      "required_figures": [],
+      "required_animations": [],
+      "required_sounds": [
+        "low_hum"
+      ],
+      "claim_ids": [
+        "c08"
+      ],
+      "spoken_visual_anchors": [
+        {
+          "quote": "Investigators traced the telephone call to a public box.",
+          "trigger": "telephone call",
+          "kind": "prop",
+          "id": "early_public_call_box",
+          "claim_id": "c08"
+        }
+      ],
+      "preflight": "PASS_STATIC",
+      "after_start": "VERIFY_DELIVERED_PIXELS_AND_SYNC"
+    },
+    {
+      "scene_id": "s12",
+      "estimated_seconds": 4,
+      "narrated_text": "It was about four hundred yards from Wallace's home.",
+      "shot_type": "evidence_board",
+      "environment": "source_compiled_evidence",
+      "subject": "distance_fact",
+      "required_objects": [],
+      "required_figures": [],
+      "required_animations": [],
+      "required_sounds": [
+        "pin"
+      ],
+      "claim_ids": [
+        "c08"
+      ],
+      "spoken_visual_anchors": [
+        {
+          "quote": "It was about four hundred yards from Wallace's home.",
+          "trigger": "four hundred yards",
+          "kind": "evidence_node",
+          "id": "n_distance",
+          "claim_id": "c08"
+        }
+      ],
+      "preflight": "PASS_STATIC",
+      "after_start": "VERIFY_DELIVERED_PIXELS_AND_SYNC"
+    },
+    {
+      "scene_id": "s13",
+      "estimated_seconds": 3.2,
+      "narrated_text": "Wallace stood trial for Julia's murder.",
+      "shot_type": "reconstruction_3d",
+      "environment": "courtroom",
+      "subject": "podium",
+      "required_objects": [],
+      "required_figures": [
+        "wallace_illustrative"
+      ],
+      "required_animations": [
+        "actor_sit"
+      ],
+      "required_sounds": [
+        "low_hum"
+      ],
+      "claim_ids": [
+        "c17"
+      ],
+      "spoken_visual_anchors": [
+        {
+          "quote": "Wallace stood trial for Julia's murder.",
+          "trigger": "stood trial",
+          "kind": "actor_action",
+          "id": "actor_sit",
+          "claim_id": "c17"
+        }
+      ],
+      "preflight": "PASS_STATIC",
+      "after_start": "VERIFY_DELIVERED_PIXELS_AND_SYNC"
+    },
+    {
+      "scene_id": "s14",
+      "estimated_seconds": 8.1,
+      "narrated_text": "Wallace was convicted in April 1931. But the Court of Criminal Appeal overturned his conviction.",
+      "shot_type": "timeline",
+      "environment": "source_compiled_evidence",
+      "subject": "timeline_build",
+      "required_objects": [],
+      "required_figures": [],
+      "required_animations": [],
+      "required_sounds": [
+        "pin"
+      ],
+      "claim_ids": [
+        "c09",
+        "c10"
+      ],
+      "spoken_visual_anchors": [
+        {
+          "quote": "Wallace was convicted in April 1931.",
+          "trigger": "convicted",
+          "kind": "evidence_node",
+          "id": "n_conviction",
+          "claim_id": "c09"
+        },
+        {
+          "quote": "But the Court of Criminal Appeal overturned his conviction.",
+          "trigger": "overturned",
+          "kind": "evidence_node",
+          "id": "n_appeal",
+          "claim_id": "c10"
+        }
+      ],
+      "preflight": "PASS_STATIC",
+      "after_start": "VERIFY_DELIVERED_PIXELS_AND_SYNC"
+    },
+    {
+      "scene_id": "s15",
+      "estimated_seconds": 6.2,
+      "narrated_text": "Julia's murder remains unsolved. Who made the call—and who killed her?",
+      "shot_type": "evidence_board",
+      "environment": "source_compiled_evidence",
+      "subject": "unsolved_questions",
+      "required_objects": [],
+      "required_figures": [],
+      "required_animations": [],
+      "required_sounds": [
+        "pin"
+      ],
+      "claim_ids": [
+        "c11",
+        "c14"
+      ],
+      "spoken_visual_anchors": [
+        {
+          "quote": "Julia's murder remains unsolved.",
+          "trigger": "remains unsolved",
+          "kind": "evidence_node",
+          "id": "n_unsolved",
+          "claim_id": "c11"
+        },
+        {
+          "quote": "Who made the call—and who killed her?",
+          "trigger": "Who made the call",
+          "kind": "evidence_node",
+          "id": "n_caller",
+          "claim_id": "c14"
+        },
+        {
+          "quote": "Who made the call—and who killed her?",
+          "trigger": "who killed her",
+          "kind": "evidence_node",
+          "id": "n_killer",
+          "claim_id": "c11"
+        }
+      ],
+      "preflight": "PASS_STATIC",
+      "after_start": "VERIFY_DELIVERED_PIXELS_AND_SYNC"
+    }
+  ],
+  "historical_safety": {
+    "fake_route": false,
+    "nonexistent_street_does_not_become_a_location_pin": true,
+    "public_kiosk": "Early British illustration; actual historic kiosk identity not asserted",
+    "graphic_distance": "ABOUT 400 YARDS in schematic, no real GPS",
+    "violence": "Non-graphic illustrations; no reconstructed murder evidence"
+  },
+  "start_protocol": {
+    "required": "Separate explicit user confirmation INICIAR for this exact storyboard + engine signature; generator requires --start-authorization.",
+    "authorization_status": "NONE",
+    "video_can_be_rendered_now": false,
+    "owner_action": "Review this inventory; decide whether to authorize production of one private candidate."
+  },
+  "remaining_live_verification": [
+    "Whisper direct word positions from finished voice and every cue onset",
+    "actual 2D human rig motion for writing, walking, sitting and no furniture collisions",
+    "audio contact SFX audible at actual contact frames (pen, footsteps, cards)",
+    "scene-duration hold and transition reading comfort in a real MP4",
+    "viewer visual acceptance and separate publishing consent"
+  ],
+  "tests": {
+    "passed": 690,
+    "skipped": 1,
+    "deselected": 2,
+    "workflow_conclusion": "success"
+  }
+}
