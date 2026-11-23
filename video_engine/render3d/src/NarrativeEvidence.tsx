@@ -14,7 +14,7 @@ import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from
 import {useGsapTimeline} from "@remotion/gsap";
 
 export type EvidenceModule =
-  | "timeline_build" | "map_route" | "document_reveal" | "call_trace"
+  | "timeline_build" | "map_route" | "distance_fact" | "document_reveal" | "call_trace"
   | "object_reveal" | "layout_explain" | "real_connection_board"
   | "contradiction_compare" | "media_escalation" | "unsolved_questions";
 export type EvidenceNode = {
@@ -33,6 +33,9 @@ export type EvidenceNode = {
     source_label?: string;
     object_kind?: string;
     place_label?: string;
+    distance_label?: string;
+    from_label?: string;
+    to_label?: string;
   };
 };
 export type EvidenceRelation = {
@@ -106,6 +109,7 @@ const ref = (n: EvidenceNode) => nText(n.meta?.source_label ?? n.meta?.attributi
 const topCopy: Record<EvidenceModule,string> = {
   timeline_build:"RECONSTRUCTED CHRONOLOGY",
   map_route:"DOCUMENTED PLACES",
+  distance_fact:"DOCUMENTED DISTANCE",
   document_reveal:"THE DOCUMENT",
   call_trace:"DOCUMENTED COMMUNICATION",
   object_reveal:"PHYSICAL EVIDENCE",
@@ -356,6 +360,62 @@ export const MapRoute:React.FC<Props>=({data})=>{
       {nText(p.meta?.place_label||p.label,54)}
     </Card>;})}
     <Caption data={data} f={f} start={captionRevealFrame(data,marks[2])}/>
+  </Shell>;
+};
+
+/**
+ * A historical distance is a measured FACT, not a mapped journey.
+ * The two endpoints are neutral graphic panels, with no geographic
+ * coordinates or assumed street geometry. All three labels are compiled
+ * from the verified claim by evidence_narrative_design.py.
+ */
+export const DistanceFact:React.FC<Props>=({data})=>{
+  const {f,marks}=useMotion();
+  const n=data.nodes[0];
+  const t=nodeRevealFrame(data,n,marks[1]);
+  const appear=rise(f,t,15);
+  const line=rise(f,t+5,18);
+  const distance=nText(n.meta?.distance_label || "",32);
+  const from=nText(n.meta?.from_label || "",32);
+  const to=nText(n.meta?.to_label || "",32);
+  return <Shell data={data} f={f}>
+    <div style={{position:"absolute",top:392,left:94,width:900,
+      fontFamily:mono,fontSize:25,color:muted,letterSpacing:2}}>
+      SOURCE-VERIFIED MEASUREMENT · NOT A STREET MAP
+    </div>
+    <Card frame={f} start={t} x={110} y={550} w={370} h={185} small>
+      <Line text="REFERENCE A" color={cyan} size={19}/>
+      {from}
+    </Card>
+    <Card frame={f} start={t} x={598} y={550} w={370} h={185} small>
+      <Line text="REFERENCE B" color={cyan} size={19}/>
+      {to}
+    </Card>
+    <svg width={W} height={H} style={{position:"absolute",inset:0}}>
+      <circle cx={265} cy={910} r={24} fill={cyan} opacity={appear}/>
+      <circle cx={815} cy={910} r={24} fill={copper} opacity={appear}/>
+      <line x1={265} y1={910} x2={265+550*line} y2={910}
+        stroke={copper} strokeWidth={10} strokeDasharray="18 15"
+        strokeLinecap="round" opacity={appear}/>
+      <path d="M 265 864 L 265 955 M 815 864 L 815 955"
+        fill="none" stroke={muted} strokeWidth={5} opacity={appear}/>
+    </svg>
+    <div style={{position:"absolute",left:120,top:1050,width:840,
+      fontFamily:sans,fontWeight:900,fontSize:91,textAlign:"center",
+      color:paper,opacity:appear,letterSpacing:-2}}>
+      {distance}
+    </div>
+    <div style={{position:"absolute",left:140,top:1235,width:800,
+      textAlign:"center",fontFamily:mono,fontSize:29,color:muted,
+      opacity:appear,lineHeight:1.5}}>
+      SCHEMATIC COMPARISON · NOT TO SCALE
+      {"\n"}NOT A VERIFIED ROUTE
+    </div>
+    <div style={{position:"absolute",left:130,top:1490,width:820,
+      fontFamily:sans,fontSize:30,lineHeight:1.35,color:paper,
+      textAlign:"center",opacity:appear}}>
+      {nText(n.label,130)}
+    </div>
   </Shell>;
 };
 
@@ -624,6 +684,7 @@ export const UnsolvedQuestions:React.FC<Props>=({data})=>{
 const IMPLEMENTATIONS:Record<EvidenceModule,React.FC<Props>> = {
   timeline_build: TimelineBuild,
   map_route: MapRoute,
+  distance_fact: DistanceFact,
   document_reveal: DocumentReveal,
   call_trace: CallTrace,
   object_reveal: ObjectReveal,
