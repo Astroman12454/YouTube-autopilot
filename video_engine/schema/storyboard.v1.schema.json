@@ -280,7 +280,11 @@
                           },
                           "kind": {"enum": ["prop", "evidence_node"]},
                           "id": {"type": "string", "minLength": 1},
-                          "claim_id": {"type": "string", "minLength": 1}
+                          "claim_id": {"type": "string", "minLength": 1},
+                          "trigger": {
+                            "type": "string", "minLength": 1,
+                            "description": "Optional verbatim spoken-word cue for a sub-sentence action, never a guessed timestamp."
+                          }
                         }
                       }
                     }
