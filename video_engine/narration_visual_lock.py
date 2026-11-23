@@ -287,6 +287,24 @@ def audit(sb: dict, *, phase: str = "preflight") -> dict:
                                            f"{func!r} is not the stated idea of the spoken phrase.",
                                            phrase=index))
                     continue
+                trigger = anchor.get("trigger")
+                if trigger is not None:
+                    if not isinstance(trigger, str) or not trigger.strip():
+                        findings.append(_issue("NVL_TRIGGER", sid,
+                                               "Speech cue must be a nonempty exact phrase.",
+                                               phrase=index))
+                        continue
+                    # The animation must be timed to words that are really
+                    # spoken in THIS sentence, not a guessed audio timestamp.
+                    norm = lambda text: re.findall(r"[a-z0-9]+", text.lower())
+                    spoken_words, cue_words = norm(phrase), norm(trigger)
+                    if not cue_words or not any(
+                            spoken_words[k:k+len(cue_words)] == cue_words
+                            for k in range(len(spoken_words)-len(cue_words)+1)):
+                        findings.append(_issue("NVL_TRIGGER", sid,
+                                               "Cue trigger is not contiguous in this spoken sentence.",
+                                               phrase=index))
+                        continue
                 if anchor["claim_id"] not in beat_claims:
                     findings.append(_issue("NVL_CLAIMS", sid,
                                            "Visual anchor uses an unrelated or unverified fact.",
