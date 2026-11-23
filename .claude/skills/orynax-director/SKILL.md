@@ -80,7 +80,12 @@ Use one or two "visual_story.reveal_beats" for the entire episode, only when
 there is an existing distinctive modelled prop. More scenes need not have reveals.
 Each beat must provide mode "camera_attention", trigger (an exact phrase in that
 scene's narrated English words), subject {"kind":"prop","id":"tent"}, and a
-claim_id verified by the same scene. Do not claim the object appears from
+claim_id verified by the same scene.
+If the phrase appears more than once, set a 1-based "occurrence" (e.g. 2)
+explicitly; otherwise preflight blocks the ambiguous cue. The camera starts
+focusing only when the selected verified spoken words begin, never before.
+The timing application is atomic: a failed cue anywhere leaves ALL camera
+plans unchanged, so repair the complete report instead of accepting partial edits. Do not claim the object appears from
 nowhere: the change is a timed shift of camera attention to an existing prop.
 Never schedule an attention camera over an actor's real walk, take, run, or an
 author-written camera animation. The film engine resolves cue onset using

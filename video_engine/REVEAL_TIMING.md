@@ -38,8 +38,8 @@ Ejemplo de plan de producción:
    al menos uno por episodio que opte por este sistema.
 2. **Tras la voz:** calcula el instante con `words.json`, verificando la
    frase contigua en vez de adivinar el momento por su longitud. La
-   cámara conserva el contexto hasta justo antes de la palabra y hace
-   un acercamiento limitado al objeto cuando se menciona.
+   cámara **no inicia el acercamiento hasta que se pronuncia** la palabra
+   y hace un movimiento suave y limitado hacia el objeto.
 3. **Restricciones:** nunca sustituye seguimiento de actores, coreografía
    manual, movimientos físicos ni sonidos. Si falta sincronización o
    el encuadre no es seguro, bloquea la producción para revisión.
@@ -64,3 +64,25 @@ la ejecución queda bloqueada para revisión antes de gastar en fotogramas.
 La interpolación de subtítulos nunca se utiliza como prueba de una
 revelación sincronizada. Una frase con cualquier token interpolado
 se detiene con `REVEAL_UNCONFIRMED_WORD` antes del render.
+
+**Correcciones de precisión (23/11/2026):** si un trigger aparece varias
+veces en la misma frase, se exige `occurrence` (1, 2, etc.) en el beat;
+si no se especifica, la producción se devuelve a revisión. La palabra
+seleccionada debe estar confirmada directamente por Whisper: un segundo
+acierto verificado nunca sustituye silenciosamente a un primero interpolado.
+Los índices confirmados se acumulan correctamente cuando hay varios segmentos
+de narración asociados a una escena.
+
+**Comportamiento atómico:** las cámaras se preparan para todo el episodio,
+pero si falla una sola escena ninguna cámara cambia. Se mantiene la
+versión previamente planificada y se informa del fallo. El zoom empieza
+exactamente al pronunciar la palabra, no 0,24 segundos antes.
+
+Ejemplo de segundo uso intencional de la palabra `tent`:
+
+```json
+{"mode":"camera_attention","trigger":"tent","occurrence":2,
+ "subject":{"kind":"prop","id":"tent"},"claim_id":"c03"}
+```
+
+Estas salvaguardas se prueban sin crear MP4: `test_reveal_timing.py`.
