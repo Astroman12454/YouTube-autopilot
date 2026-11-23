@@ -1,0 +1,44 @@
+name: ORYNAX — Neural narration WAV only for existing finished Bodom footage
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/triggers/orynax-voice-wav-only-bodom-2026-11-23.txt
+permissions:
+  contents: read
+jobs:
+  voice-wav-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ORYNAX_PUBLISH_ENABLED: 'NO'
+      ORYNAX_MANUAL_RELEASE_AUTHORIZED: 'NO'
+      IMAGE_BUDGET_USD: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install voice API only, no video/audio codec tools
+        run: |
+          python -m pip install -q "google-genai>=2.24.0" "PyYAML>=6,<7"
+          test -n "$GEMINI_API_KEY"
+      - name: Generate one original English documentary voice WAV
+        timeout-minutes: 3
+        run: |
+          python -m video_engine.voice_only_artifact \
+            storyboards/2026-11-23-lake-bodom-1960-01-en.json \
+            --output-dir /tmp/orynax-neural-voice
+      - name: Preserve real voice even if the later video editor fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORYNAX-BODOM-NEURAL-VOICE-WAV-ONLY
+          path: |
+            /tmp/orynax-neural-voice/ORYNAX_BODOM_NEURAL_NARRATION.wav
+            /tmp/orynax-neural-voice/VOICE_REPORT.json
+            /tmp/orynax-neural-voice/run.log.jsonl
+          if-no-files-found: warn
+          retention-days: 14
