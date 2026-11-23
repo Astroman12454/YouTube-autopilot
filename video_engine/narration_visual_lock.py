@@ -115,14 +115,14 @@ ACTION_FUNCTIONS = {
     }),
 }
 ACTION_PHRASES = {
-    "actor_walk": r"\\b(?:walk|went|go|going|left|leav|arriv|approach|head|enter|cross)\\w*\\b",
-    "actor_run": r"\\b(?:run|ran|fled|flee|runn)\\w*\\b",
-    "actor_phone": r"\\b(?:phone|call|telephone|dial)\\w*\\b",
-    "actor_take": r"\\b(?:take|took|pick|grab|stole|lift)\\w*\\b",
-    "actor_write": r"\\b(?:wrot|write|writing|recorded|noted)\\w*\\b",
-    "actor_read": r"\\b(?:read|reading|examined|studied)\\w*\\b",
-    "actor_door": r"\\b(?:door|open|enter|leave|left)\\w*\\b",
-    "actor_window": r"\\b(?:window|looked out)\\w*\\b",
+    "actor_walk": r"\b(?:walk|went|go|going|left|leav|arriv|approach|head|enter|cross)\w*\b",
+    "actor_run": r"\b(?:run|ran|fled|flee|runn)\w*\b",
+    "actor_phone": r"\b(?:phone|call|telephone|dial)\w*\b",
+    "actor_take": r"\b(?:take|took|pick|grab|stole|lift)\w*\b",
+    "actor_write": r"\b(?:wrot|write|writing|recorded|noted)\w*\b",
+    "actor_read": r"\b(?:read|reading|examined|studied)\w*\b",
+    "actor_door": r"\b(?:door|open|enter|leave|left)\w*\b",
+    "actor_window": r"\b(?:window|looked out)\w*\b",
 }
 
 REVIEW_ONLY = frozenset({"NVL_GENERIC_VISUAL"})
