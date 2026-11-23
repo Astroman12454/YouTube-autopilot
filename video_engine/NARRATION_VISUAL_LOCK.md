@@ -164,3 +164,43 @@ Pruebas sin render:
 ```sh
 python -m pytest -q video_engine/tests/test_narration_choreography.py
 ```
+
+## Montaje entre tomas: cortes dictados por la narración
+
+`video_engine/cut_director.py` toma la secuencia original de frases y
+duraciones *audio_led*; no reorganiza acontecimientos, duplica escenas ni
+introduce objetos para justificar transiciones.
+
+- **Corte seco por defecto:** cambios de idea, entrada de una prueba, decisión
+  judicial o continuidad dentro de la misma habitación. No se funde una
+  ficha informativa justo cuando el narrador la está introduciendo.
+- **Encadenado de 6 fotogramas (0,2 s) solo en cambios temporales reales:**
+  la siguiente frase contiene una referencia temporal explícita, respaldada
+  por un claim verificado y una fuente HTTPS. La nueva toma debe ser una
+  reconstrucción sin movimientos físicos activos ni revelaciones durante
+  los primeros 0,65 s. El motor comprueba que existen marcas reales de
+  coreografía en esa toma; no deduce seguridad del título del episodio.
+- **Continuidad de escena:** un `staging.continuity_id` idéntico en
+  planos consecutivos fuerza un corte limpio. Los movimientos físicos
+  completados conservan su cámara, recorrido y audio de contacto.
+- **Tiempo de vídeo, voz y sonidos:** `editor.concat_directed` mide el
+  número de fotogramas de cada clip normalizado y devuelve los inicios
+  reales (incluido cualquier solapamiento de encadenado) al montaje de
+  narración, SFX, música y control de cortes. Si un archivo difiere
+  significativamente de su duración verificada, se exige revisión en vez
+  de adelantar o recortar la voz para disimularlo.
+- **FFmpeg:** cortes normales conservan la concatenación por copia
+  de streams. Los encadenados justificados utilizan `xfade` para vídeo
+  y `acrossfade` para el audio del clip. No se crea una transición negra
+  artificial, ni se re-renderizan las animaciones 2D/3D por un cambio
+  de corte.
+
+La comprobación RGB posterior al vídeo tiene en cuenta el solapamiento
+de una transición expresamente planificada, pero **sigue inspeccionando
+las imágenes finales** antes de que el propietario pueda aprobar el vídeo.
+La conformidad técnica no sustituye revisar el MP4.
+
+Tests sin render de producción:
+```sh
+python -m pytest -q video_engine/tests/test_cut_director.py
+```
