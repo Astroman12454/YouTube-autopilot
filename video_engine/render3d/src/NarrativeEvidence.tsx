@@ -53,7 +53,7 @@ export type NarrativeEvidenceData = {
   disclosure: string;
   draw_route?: boolean;
   // Frame-exact, verified Whisper cues from narration_choreography.py.
-  narration_cues?: {node_id:string;frame:number;claim_id:string;function:string}[];
+  narration_cues?: {node_id?:string;relation_id?:string;frame:number;claim_id:string;function:string}[];
 };
 
 type Props = { data: NarrativeEvidenceData; duration_s?: number };
@@ -208,11 +208,15 @@ export const nodeRevealFrame=(data:NarrativeEvidenceData,node:EvidenceNode,fallb
   const hit=data.narration_cues?.find(c=>c.node_id===node.id && c.claim_id===node.claim_id);
   return hit && Number.isFinite(hit.frame) ? Math.max(0,Math.floor(hit.frame)) : fallback;
 };
-const relationRevealFrame=(data:NarrativeEvidenceData,fallback:number) =>
-  data.narration_cues?.length ? Math.max(fallback,
-    ...data.narration_cues.map(c=>c.frame+12)) : fallback;
+const relationRevealFrame=(data:NarrativeEvidenceData,fallback:number) => {
+  // Relationship captions and lines do not reveal before their own spoken
+  // connecting phrase. A verified cue takes precedence over any fixed ratio.
+  const cue=data.narration_cues?.find(c=>c.relation_id);
+  return cue && Number.isFinite(cue.frame) ? Math.max(0,Math.floor(cue.frame)) : fallback;
+};
 const captionRevealFrame=(data:NarrativeEvidenceData,fallback:number) =>
-  data.narration_cues?.length ? relationRevealFrame(data,fallback) : fallback;
+  data.narration_cues?.length ? Math.max(
+    fallback,...data.narration_cues.map(c=>c.frame+12)) : fallback;
 
 export const TimelineBuild:React.FC<Props>=({data})=>{
   const {f,durationInFrames} = useMotion();
