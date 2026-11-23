@@ -465,6 +465,19 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
             log.log("evidence_scene_error", errors=manifest["errors"])
             return finish("review_required")
 
+    # The renderer must actually receive the walk/take/gesture that research
+    # specified. A successful catalog lookup is not proof of a real animation.
+    from .production_contract import verify_delivered_actions
+    delivered = verify_delivered_actions(sb)
+    manifest["asset_motion_qa"] = delivered
+    if delivered["blocking"] and provider.name != "mock":
+        manifest["errors"] = [
+            f"{x['code']}: {x['scene_id']}: {x['detail']}"
+            for x in delivered["blocking"]
+        ]
+        log.log("asset_motion_gate_block", errors=manifest["errors"])
+        return finish("review_required")
+
     # Fail closed if a selected v2 scene disappeared inside the animation
     # director or a fallback. No rendered two-note legacy board may silently
     # replace a previously source-validated narrative animation.
