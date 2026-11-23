@@ -209,7 +209,7 @@ def authorize(sb: dict, report: dict, confirmation: str) -> dict:
         "engine_sha256": fresh["engine_sha256"],
         "preflight_report_sha256": digest(report),
         "approved_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "permission": "ONE_VIDEO_RENDER_ONLY",
+        "permission": "EPISODE_RENDER_ONLY",
         "publish_authorized": False,
     }
 
@@ -238,7 +238,7 @@ def validate_launch(sb: dict, authorization_file: str | Path | None) -> dict:
         result["errors"] = ["PREPRODUCTION_ENGINE_CHANGED: " + str(exc)]
         return result
     if (auth.get("status") != APPROVAL_MARKER
-            or auth.get("permission") != "ONE_VIDEO_RENDER_ONLY"
+            or auth.get("permission") != "EPISODE_RENDER_ONLY"
             or auth.get("publish_authorized") is not False
             or auth.get("episode_id") != sb.get("episode_id")
             or auth.get("storyboard_sha256") != digest(sb)
