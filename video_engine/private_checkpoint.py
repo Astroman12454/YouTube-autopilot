@@ -30,6 +30,7 @@ def checkpoint(run_dir: Path, dest: Path, *, ffmpeg: str = "ffmpeg") -> dict:
               "clips_kept_in_artifact": True, "scenes": [],
               "passed": [], "failed": [], "preview_file": None,
               "all_shots_unapproved_file": None,
+              "with_saved_voice_file": None,
               "contact_sheet": None, "errors": []}
     if not state_file.is_file():
         output["errors"].append("RunState unavailable: no render state found.")
@@ -110,6 +111,30 @@ def checkpoint(run_dir: Path, dest: Path, *, ffmpeg: str = "ffmpeg") -> dict:
                         output["contact_sheet"] = sheet.name
             except (OSError, subprocess.SubprocessError) as err:
                 output["errors"].append("Visual preview assembly failed: " + str(err)[:350])
+    # A late scene failure is not a reason to strip the narration.
+    # The generator now renders the neural WAV before starting any expensive
+    # clips; reuse that WAV and the all-shots draft whenever they both exist.
+    saved_voice = run_dir / "work" / "narration.wav"
+    video_file = (dest / output["all_shots_unapproved_file"]
+                  if output.get("all_shots_unapproved_file") else
+                  dest / output["preview_file"]
+                  if output.get("preview_file") else None)
+    if video_file and video_file.is_file() and saved_voice.is_file():
+        voiced = dest / "PRIVATE_UNAPPROVED_WITH_SAVED_NARRATION.mp4"
+        try:
+            subprocess.run(
+                [ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
+                 "-i", str(video_file), "-i", str(saved_voice),
+                 "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy",
+                 "-c:a", "aac", "-b:a", "160k",
+                 "-movflags", "+faststart", "-shortest", str(voiced)],
+                capture_output=True, text=True, check=True, timeout=140)
+            if voiced.exists() and voiced.stat().st_size > 1000:
+                output["with_saved_voice_file"] = voiced.name
+                output["has_narration"] = True
+        except (OSError, subprocess.SubprocessError) as err:
+            output["errors"].append("Saved-voice mix failed: " + str(err)[:260])
+
     (dest / "PRIVATE_CHECKPOINT.json").write_text(
         json.dumps(output, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
