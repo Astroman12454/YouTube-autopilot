@@ -21,7 +21,7 @@ from __future__ import annotations
 from collections import defaultdict
 import re
 
-from .evidence_narrative_design import compile_render_payload
+from .evidence_narrative_design import compile_render_payload, source_says_street_nonexistent
 
 # Only cues with a clear literal semantic entailment are inferred. Ambiguous
 # cases need an explicit "physical_detail" anchor linked to the spoken claim.
@@ -264,7 +264,10 @@ def audit(sb: dict, *, phase: str = "preflight") -> dict:
                 # *itself* establish the spoken idea. A sourced telephone
                 # call cannot be re-labelled as an overturned conviction.
                 claim_text = str(known[anchor["claim_id"]].get("text") or "")
-                if func != "physical_detail" and func not in cue_functions(claim_text):
+                if (func != "physical_detail"
+                        and func not in cue_functions(claim_text)
+                        and not (func == "nonexistent_address"
+                                 and source_says_street_nonexistent(claim_text))):
                     findings.append(_issue("NVL_UNRELATED_CLAIM", sid,
                                            f"The cited claim does not establish {func}.",
                                            phrase=index))
