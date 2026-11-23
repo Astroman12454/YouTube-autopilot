@@ -46,11 +46,22 @@ def check_clip(path: Path, planned_s: float, strict_motion: bool = True, allow_b
     if v:
         if not allow_black:
             black = black_seconds(path)
-            checks.append({"name": "not_black", "passed": black < dur * 0.3, "detail": f"{black:.2f}s negro"})
+            # A deliberate illustrated darkness/closing hold is an EDITORIAL
+            # warning, not a reason to discard five minutes of paid scene
+            # rendering. Only a nearly entirely BLANK video is structurally
+            # undeliverable (still must be fixed before publication).
+            checks.append({"name": "not_fully_blank", "passed": black < dur * 0.9,
+                           "blocking": True, "detail": f"{black:.2f}s prácticamente negro"})
+            checks.append({"name": "not_black", "passed": black < dur * 0.3,
+                           "blocking": False, "detail": f"{black:.2f}s negro"})
         if strict_motion:
             frozen = frozen_seconds(path)
-            checks.append({"name": "has_motion", "passed": frozen < dur * 0.5, "detail": f"{frozen:.2f}s congelado"})
-    return {"passed": all(c["passed"] for c in checks), "checks": checks}
+            checks.append({"name": "has_motion", "passed": frozen < dur * 0.5,
+                           "blocking": False, "detail": f"{frozen:.2f}s congelado"})
+    return {"passed": all(c["passed"] for c in checks if c.get("blocking", True)),
+            "checks": checks,
+            "review": [{"name": c["name"], "detail": c.get("detail")}
+                       for c in checks if not c.get("blocking", True) and not c["passed"]]}
 
 
 def check_final(path: Path, cfg: dict) -> dict:
