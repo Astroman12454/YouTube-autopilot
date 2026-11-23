@@ -1,9 +1,10 @@
-"""Review the new Julia Wallace 13-shot editorial candidate WITHOUT starting video."""
+"""Review the new Julia Wallace 15-shot candidate WITHOUT starting video."""
 import json
 from pathlib import Path
 
 from video_engine.preproduction_gate import check
 from video_engine.narration_visual_lock import sentences
+from video_engine.shot_pacing import reading_floor
 from video_engine.evidence_narrative_design import compile_render_payload
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -24,7 +25,7 @@ def test_revised_story_covers_all_words_via_actual_scene_specific_visual_anchors
     assert len(sb["scenes"])==15==len(sb["narration"]["segments"])
     assert len(sb["cast"])==1
     assert all(s["visual_requirements"]["sound_cues"] for s in sb["scenes"])
-    assert sb["scenes"][13]["pacing"]["min_readable_s"] >= 7
+    assert reading_floor(sb, sb["scenes"][13]) >= 7
     assert all(sc["narration_visual_lock"]["beats"]
                for sc in sb["scenes"])
     for sc, segment in zip(sb["scenes"],sb["narration"]["segments"]):
@@ -37,10 +38,10 @@ def test_two_different_questions_at_end_have_independent_source_backed_cards():
     sc=sb["scenes"][-1]
     assertions=sc["narrative_evidence"]["nodes"]
     assert {n["claim_id"] for n in assertions} == {"c11","c14"}
-    assert len(sc["narration_visual_lock"]["beats"])==2
-    assert len(sc["narration_visual_lock"]["beats"][1]["anchors"])==2
-    assert {a["trigger"] for a in sc["narration_visual_lock"]["beats"][1]["anchors"]}=={
-        "Who made the call","who killed her"}
+    assert len(sc["narration_visual_lock"]["beats"])==3
+    assert all(len(beat["anchors"]) == 1 for beat in sc["narration_visual_lock"]["beats"])
+    assert {sc["narration_visual_lock"]["beats"][i]["anchors"][0]["trigger"] for i in (1,2)}=={
+        "Who made the call","Who killed her"}
     payload=compile_render_payload(sb,sc)
     assert payload["render_ready"],payload
     assert len(payload["nodes"])==3
