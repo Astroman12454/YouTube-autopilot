@@ -1,0 +1,446 @@
+{
+  "version": 1,
+  "episode_id": "2026-11-23-julia-wallace-telephone-01-en",
+  "source_storyboard": "storyboards/2026-11-23-julia-wallace-telephone-01-en.json",
+  "stage": "SCRIPT_REVIEW_AND_RESOURCE_BLUEPRINT_ONLY",
+  "production_status": "BLOCKED",
+  "start_authorized": false,
+  "publish_authorized": false,
+  "source_policy": {
+    "callbox_distance": "400 yards; do not silently convert to 400 metres",
+    "place_policy": "Menlove Gardens East did NOT exist. Never create a GPS pin, route or historical street for it",
+    "phone_box_period": "1931 illustrative call box; do not assume a specific kiosk model or reproduce an original police photograph",
+    "court_policy": "April 1931 conviction and subsequent appeal are distinct sourced outcomes",
+    "actor_policy": "No victim or perpetrator identifiable likeness required, no invented perpetrator actions",
+    "document_policy": "All on-screen text comes from verified claims; no alleged historic original documents or audio recordings"
+  },
+  "required_engine_policy": {
+    "timing": "audio_led variable per scene, no 5-second fixed limit",
+    "visual_contract": "one visible spoken-word anchor for each sentence and each separate visual fact",
+    "transitions": "directed by exact narration with source-verified transitions only",
+    "sounds": "verify actual emitted visual-tied cues, not just existence of sound in library",
+    "release": "owner must inspect an authorized render before social publication"
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "title": "The hook: call AND nonexistent street",
+      "claim_ids": [
+        "c01"
+      ],
+      "spoken": "A murder mystery began with a phone call—and a street that did not exist.",
+      "available": {
+        "recipes": [
+          "telephone_desk"
+        ],
+        "objects": [
+          "desk",
+          "phone",
+          "window"
+        ],
+        "modules": [
+          "call_trace",
+          "document_reveal"
+        ],
+        "sounds": [
+          "paper",
+          "pin"
+        ]
+      },
+      "needed": {
+        "visuals": [
+          "phone is clearly focused on spoken 'phone call'",
+          "sourced address-inexistence indication appears only when narrator says 'did not exist'"
+        ],
+        "cast": [],
+        "actions": [
+          "source-linked two-part within-shot reveal or split into two shots"
+        ],
+        "sounds": [
+          "matched entrance click for factual address",
+          "optional period phone sound only if physically motivated and actually implemented"
+        ],
+        "timing": [
+          "two distinct word triggers inside one sentence"
+        ]
+      },
+      "blocking": [
+        "JWA01_TWO_FACT_HOOK_ONE_GENERIC_PHONE: existing phone-only reconstruction cannot communicate nonexistent street",
+        "JWA01_NO_VERIFIED_ADDRESS_OVERLAY: no sourced evidence overlay is composited into this physical shot",
+        "JWA01_NO_WORD_VISUAL_LOCK",
+        "JWA01_NO_SCENE_RESOURCE_BRIEF"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "s02",
+      "title": "The chess club receives the message",
+      "claim_ids": [
+        "c02",
+        "c12"
+      ],
+      "spoken": "In 1931, a caller left a message at William Wallace's chess club.",
+      "available": {
+        "recipes": [
+          "chess_club",
+          "telephone_desk"
+        ],
+        "objects": [
+          "chess_table",
+          "chair",
+          "window",
+          "phone"
+        ],
+        "modules": [
+          "call_trace"
+        ],
+        "sounds": [
+          "paper",
+          "pin"
+        ]
+      },
+      "needed": {
+        "visuals": [
+          "chess club identity recognizable",
+          "show telephone/message as narrated fact, not empty chess table"
+        ],
+        "cast": [],
+        "actions": [
+          "focus on phone/message at spoken words, or use sourced call card"
+        ],
+        "sounds": [
+          "paper and verified message cue; no fake historic recording"
+        ],
+        "timing": [
+          "phone/message must arrive at 'caller left a message'"
+        ]
+      },
+      "blocking": [
+        "JWA02_CHESS_ONLY_CONTEXT: present chess-club recipe contains no telephone or verified message element",
+        "JWA02_NO_WORD_VISUAL_LOCK",
+        "JWA02_NO_SCENE_RESOURCE_BRIEF"
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "s03",
+      "title": "The name Qualtrough AND the exact address",
+      "claim_ids": [
+        "c03",
+        "c04"
+      ],
+      "spoken": "Using the name Qualtrough, the caller gave a strange address: Menlove Gardens East.",
+      "available": {
+        "recipes": [
+          "telephone_desk"
+        ],
+        "objects": [
+          "phone"
+        ],
+        "modules": [
+          "call_trace",
+          "document_reveal"
+        ],
+        "sounds": [
+          "paper",
+          "pin"
+        ]
+      },
+      "needed": {
+        "visuals": [
+          "sourced name R. M. Qualtrough appears on the first spoken cue",
+          "sourced address 25 Menlove Gardens East appears on the second cue"
+        ],
+        "cast": [],
+        "actions": [
+          "two sequential distinct evidence elements or two documentary microshots"
+        ],
+        "sounds": [
+          "separate low-intensity paper/reveal sounds on each visible fact"
+        ],
+        "timing": [
+          "name before address; avoid simultaneously revealing both facts"
+        ]
+      },
+      "blocking": [
+        "JWA03_NAME_NOT_RENDERED: current call_trace renders only c04 and never c03 name",
+        "JWA03_SINGLE_EVIDENCE_NODE_CANNOT_SHOW_TWO_FACTS",
+        "JWA03_NO_WORD_VISUAL_LOCK",
+        "JWA03_NO_SCENE_RESOURCE_BRIEF"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "s04",
+      "title": "Wallace searches; the street does not exist",
+      "claim_ids": [
+        "c05",
+        "c06"
+      ],
+      "spoken": "Wallace searched for the appointment. But Menlove Gardens East did not exist.",
+      "available": {
+        "recipes": [
+          "historic_street"
+        ],
+        "objects": [
+          "gas_streetlamp",
+          "period_shopfront",
+          "fence"
+        ],
+        "modules": [
+          "document_reveal"
+        ],
+        "sounds": [
+          "paper",
+          "pin"
+        ]
+      },
+      "needed": {
+        "visuals": [
+          "search is expressed by sourced action/wayfinding without inventing his exact route",
+          "second beat shows authenticated nonexistent street, never an invented real map location"
+        ],
+        "cast": [],
+        "actions": [
+          "first beat must represent search; second beat source documentary invalidation",
+          "can split shot if no supported animated overlay"
+        ],
+        "sounds": [
+          "search foley only if there is a real action; paper and pin when document is actually shown"
+        ],
+        "timing": [
+          "two sentences, two separate narrated beats"
+        ]
+      },
+      "blocking": [
+        "JWA04_SEARCH_NOT_ILLUSTRATED: documentary address alone omits first spoken sentence",
+        "JWA04_NO_WORD_VISUAL_LOCK",
+        "JWA04_NO_SCENE_RESOURCE_BRIEF"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "s05",
+      "title": "Returns home; Julia found murdered",
+      "claim_ids": [
+        "c07"
+      ],
+      "spoken": "When he returned home, he discovered that his wife Julia had been murdered.",
+      "available": {
+        "recipes": [
+          "period_parlor",
+          "police_archive"
+        ],
+        "objects": [
+          "rustic_table",
+          "armchair",
+          "shutter_window",
+          "papers"
+        ],
+        "modules": [
+          "document_reveal",
+          "object_reveal"
+        ],
+        "sounds": [
+          "paper",
+          "pin",
+          "low_hit"
+        ]
+      },
+      "needed": {
+        "visuals": [
+          "visible narration-specific fact documenting the discovery/murder, not an empty parlour alone",
+          "avoid staged killing, body evidence or culprit without explicit sourcing"
+        ],
+        "cast": [],
+        "actions": [
+          "sourced discovery/document transition or restrained illustrative action with a real figure"
+        ],
+        "sounds": [
+          "subtle sourced evidence accent; no fictitious murder impact foley"
+        ],
+        "timing": [
+          "show discovery at narrated words"
+        ]
+      },
+      "blocking": [
+        "JWA05_EMPTY_PARLOUR_IS_GENERIC: room does not communicate documented discovery",
+        "JWA05_MURDER_FACT_NOT_RENDERED",
+        "JWA05_NO_WORD_VISUAL_LOCK",
+        "JWA05_NO_SCENE_RESOURCE_BRIEF"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "s06",
+      "title": "The investigated call box and 400-yard distance",
+      "claim_ids": [
+        "c08"
+      ],
+      "spoken": "Investigators traced that telephone call to a box just four hundred yards away.",
+      "available": {
+        "recipes": [
+          "historic_street",
+          "telephone_desk"
+        ],
+        "objects": [
+          "gas_streetlamp",
+          "period_shopfront",
+          "fence",
+          "phone"
+        ],
+        "modules": [
+          "map_route",
+          "document_reveal"
+        ],
+        "sounds": [
+          "paper",
+          "pin"
+        ]
+      },
+      "needed": {
+        "visuals": [
+          "an era-appropriate illustrative public call box, without assuming its exact model",
+          "source-verified distance comparison labelled '400 yards'",
+          "identify call box as a public source of the call; avoid real street GPS map inferred from an absent address"
+        ],
+        "cast": [],
+        "actions": [
+          "distance/range graphic tied to narration, not a generic streetscape"
+        ],
+        "sounds": [
+          "small synchronized factual cue when location and distance are revealed"
+        ],
+        "timing": [
+          "separate focal emphasis for 'telephone call' and 'four hundred yards'"
+        ]
+      },
+      "blocking": [
+        "JWA06_NO_CALL_BOX_MODEL: existing historic_street contains lamp and shopfront but no public call box",
+        "JWA06_NO_SOURCE_BOUND_DISTANCE_GRAPHIC: street landscape cannot represent 400 yards",
+        "JWA06_NO_WORD_VISUAL_LOCK",
+        "JWA06_NO_SCENE_RESOURCE_BRIEF"
+      ],
+      "priority": "critical"
+    },
+    {
+      "id": "s07",
+      "title": "Conviction versus overturned conviction",
+      "claim_ids": [
+        "c09",
+        "c10"
+      ],
+      "spoken": "Wallace was convicted. But the Court of Criminal Appeal overturned his conviction.",
+      "available": {
+        "recipes": [
+          "courtroom"
+        ],
+        "objects": [
+          "podium",
+          "bench"
+        ],
+        "modules": [
+          "timeline_build"
+        ],
+        "sounds": [
+          "pin"
+        ]
+      },
+      "needed": {
+        "visuals": [
+          "two clearly separated sourced dated outcomes: conviction APRIL 1931 and appeal MAY 1931",
+          "second card arrives on 'overturned', not at a fixed 65%"
+        ],
+        "cast": [],
+        "actions": [
+          "two sequential timeline_build event cards"
+        ],
+        "sounds": [
+          "two distinct frame-synced evidence pin sounds"
+        ],
+        "timing": [
+          "allow enough reading time; do not keep 5 seconds by force"
+        ]
+      },
+      "blocking": [
+        "JWA07_NO_WORD_VISUAL_LOCK: two sourced cards exist but their sentence-to-frame anchors are missing",
+        "JWA07_FIXED_FIVE_SECOND_TEMPLATE: timing needs measured voice and reading floor",
+        "JWA07_NO_SCENE_RESOURCE_BRIEF"
+      ],
+      "priority": "high"
+    },
+    {
+      "id": "s08",
+      "title": "Who called? Who killed Julia?",
+      "claim_ids": [
+        "c11"
+      ],
+      "spoken": "Julia's murder remains unsolved. Who made the call—and who killed her?",
+      "available": {
+        "recipes": [],
+        "objects": [],
+        "modules": [
+          "unsolved_questions"
+        ],
+        "sounds": [
+          "pin"
+        ]
+      },
+      "needed": {
+        "visuals": [
+          "first card: documented unsolved killing",
+          "closing dual question: caller identity and killer identity; no invented suspect or accusation"
+        ],
+        "cast": [],
+        "actions": [
+          "give a verified claim/source for disputed caller identity OR revise final spoken sentence to one substantiated question"
+        ],
+        "sounds": [
+          "only genuine onscreen evidence/question reveal accents"
+        ],
+        "timing": [
+          "two narrated sentences, separate beats; enough closing hold"
+        ]
+      },
+      "blocking": [
+        "JWA08_CALLER_UNKNOWN_NEEDS_SEPARATE_SOURCE_OR_SCRIPT_REWRITE",
+        "JWA08_ONE_GENERIC_UNKNOWN_NODE_FOR_TWO_QUESTIONS",
+        "JWA08_NO_WORD_VISUAL_LOCK",
+        "JWA08_NO_SCENE_RESOURCE_BRIEF"
+      ],
+      "priority": "high"
+    }
+  ],
+  "global_blockers": [
+    "SOURCE_STORYBOARD_TIMING_FIXED: all eight durations are placeholders of 5s; new audio_led schedule must derive timings from real voice",
+    "NO_SCENE_INVENTORIES: all eight shots currently lack visual_requirements",
+    "NO_PHRASE_VISUAL_LOCKS: all eight shots lack per-sentence narration_visual_lock",
+    "STORYBOARD_TEST_ONLY: existing Julia Wallace source remains an unapproved private experiment, not a release master",
+    "NO_OWNER_START_AUTHORIZATION: do not call the real generator until fresh no-credit preproduction check and explicit START permission"
+  ],
+  "recommended_next_changes": [
+    "review/restructure s01 hook into two spoken cues without undermining 1931 setting",
+    "make s02 club actually show the documented telephone/message",
+    "show c03 and c04 as distinct successive evidence in s03",
+    "show both search and nonexistent address, without inventing a pin, in s04",
+    "replace s05 generic parlor with a sourced discovery representation",
+    "implement a 1931-appropriate illustrative public call box and a 400-yard evidence schematic for s06",
+    "add exact dated timeline voice triggers and adaptive reading to s07",
+    "source-check the unknown caller and final two questions of s08",
+    "recheck final sourced script and audiovisual inventory before permission to start"
+  ],
+  "citations": [
+    {
+      "name": "Liverpool City Police historical project",
+      "url": "https://www.liverpoolcitypolice.co.uk/murders/julia-wallace-murder/"
+    },
+    {
+      "name": "Skeptical Inquirer historical case analysis",
+      "url": "https://skepticalinquirer.org/2021/10/the-impossible-murder-of-julia-wallace/"
+    },
+    {
+      "name": "Historic England telephone kiosk history",
+      "url": "https://historicengland.org.uk/listing/missing-pieces/telephone-boxes/"
+    }
+  ]
+}
