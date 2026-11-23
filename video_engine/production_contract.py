@@ -94,6 +94,16 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
               if isinstance(p, dict) and p.get("cast_id")}
     verified = _verified(output)
     catalog = set(FLOOR_TYPES) | set(TOP_TYPES) | set(WALL_TYPES)
+    # The Python catalog is a promise, not proof that Composer actually draws
+    # an item. Check the real TSX renderer, which is present in the repository.
+    composer = Path(__file__).resolve().parent / "render3d" / "src" / "Composer.tsx"
+    renderer_keys: set[str] = set()
+    if strict:
+        if composer.is_file():
+            renderer_keys = set(re.findall(
+                r"^\\s*([a-z][a-z0-9_]*):\\s*\\(", composer.read_text(encoding="utf-8"), re.M))
+        else:
+            renderer_keys = set()
     actions = set(ACTOR_ACTIONS) | set(WORLD_ACTIONS) | set(SCREEN_ACTIONS)
     findings = []
     scenes = []
@@ -202,6 +212,10 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
                 if typ not in catalog or (typ in WALL_TYPES) != (layer == "wall"):
                     findings.append(_issue("ASSET_ITEM", sid, f"Objeto o capa no soportado: {typ}/{layer}",
                                            "Modelar pieza o utilizar pieza ya implementada."))
+                elif strict and typ not in renderer_keys:
+                    findings.append(_issue("ASSET_MISSING_DRAWING", sid,
+                                           f"El catálogo declara {typ} pero Composer.tsx no lo dibuja.",
+                                           "Implementar el componente SVG/TSX y añadir test visual."))
             _, light = audit_light(spec, {}, repair=False)
             if light.get("unresolved"):
                 findings.append(_issue("ASSET_LIGHT", sid, "Iluminación sin fuente coherente.",
