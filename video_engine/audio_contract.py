@@ -1,0 +1,136 @@
+"""ORYNAX audio acceptance: audible sound must match real visual intent.
+
+Runs after AV3/actor direction and before the first Remotion render.
+No phantom foley: paper, tools, doors and footsteps are never generated
+merely because a storyboard mentions them. Environmental/water atmospheres
+are permissible when the actual illustrated setting contains their source.
+"""
+from __future__ import annotations
+
+from .synced_audio import events_for_action
+
+# The visible location can motivate these independent atmospheric/editorial
+# cues. Contact sounds must instead originate from a rendered action.
+SCENIC_CUES = {"water_lap", "tension_swell", "low_hum"}
+SYNC_ACTIONS = {
+    "actor_walk", "actor_run", "actor_write", "actor_work",
+    "actor_take", "actor_stash", "actor_door",
+}
+MAX_ONSET_DELTA_S = 0.035  # approx. one 30fps output frame
+
+
+def _error(code: str, sid: str, reason: str) -> dict:
+    return {"code": code, "scene_id": sid, "detail": reason}
+
+
+def _sound_source_valid(sound: str, scene: dict) -> bool:
+    spec = ((scene.get("staging") or {}).get("spec") or {})
+    place = str((scene.get("environment") or {}).get("location") or "").lower()
+    if sound == "water_lap":
+        return spec.get("backdrop") == "water" or any(
+            x in place for x in ("lake", "river", "shore", "water", "sea"))
+    return True
+
+
+def _has_audio(events: list[dict], sound: str, when: float | None = None) -> bool:
+    return any(e.get("sound") == sound and (
+        when is None or abs(float(e.get("at", -100)) - when) <= MAX_ONSET_DELTA_S
+    ) for e in events)
+
+
+def enforce(sb: dict, durations: dict[str, float]) -> dict:
+    """Add safe contextual cues, validate contact/action sync against frames.
+
+    Mutates only sb[*].animation.sfx and .bed for approved contextual sounds.
+    It cannot make a silent missing actor action appear: motion has an
+    independent fail-closed gate.
+    """
+    from .sound_design import EVENTS
+    strict = bool((sb.get("provenance") or {}).get("asset_preflight_required"))
+    report = {"checked": strict, "scenes": [], "added": [], "blocking": [],
+              "ready_for_render": True}
+    if not strict:
+        return report
+
+    for sc in sb.get("scenes") or []:
+        sid = sc.get("scene_id", "?")
+        req = sc.get("visual_requirements") or {}
+        if not isinstance(req, dict):
+            continue
+        dur = float(durations.get(sid) or sc.get("duration_s") or 4.0)
+        anim = sc.get("animation")
+        if not isinstance(anim, dict):
+            report["blocking"].append(_error(
+                "AUDIO_NO_ANIMATION", sid, "Animation director produced no audio-capable scene."))
+            continue
+        fx = anim.setdefault("sfx", [])
+        if not isinstance(fx, list):
+            report["blocking"].append(_error("AUDIO_BAD_PLAN", sid, "sfx is not a list."))
+            continue
+        planned = req.get("sound_cues") or []
+
+        for sound in planned:
+            if sound not in EVENTS:
+                report["blocking"].append(_error(
+                    "AUDIO_UNRENDERABLE", sid, f"Sound model is absent: {sound}"))
+                continue
+            if sound not in SCENIC_CUES:
+                # A paper rustle or mechanical sound is contact, not a random
+                # transition. Director must provide both action and event.
+                if not _has_audio(fx, sound):
+                    report["blocking"].append(_error(
+                        "AUDIO_PHANTOM_CONTACT", sid,
+                        f"{sound}: requested without an audible visible contact action."))
+                continue
+            if not _sound_source_valid(sound, sc):
+                report["blocking"].append(_error(
+                    "AUDIO_WRONG_ENVIRONMENT", sid,
+                    f"{sound}: no justified visual source in the actual set."))
+                continue
+            if sound == "water_lap":
+                # The water-bed is continuous; a subtle first wave is tied
+                # to the visible shoreline. No repeated synthetic footsteps.
+                if not anim.get("bed"):
+                    anim["bed"] = "water_bed"
+                at, gain = min(.25, max(0.0, dur - .2)), -19
+            elif sound == "tension_swell":
+                at, gain = max(.0, dur - 1.8), -17
+            else:
+                at, gain = .1, -23
+            if not _has_audio(fx, sound):
+                fx.append({"sound": sound, "at": round(at, 3),
+                           "gain_db": gain, "pan": .5})
+                report["added"].append({"scene_id": sid, "sound": sound,
+                                        "at": round(at, 3)})
+
+        # Validate actual event onsets against the intended kinematics.
+        # A sound exists in the library != a sound occurs at the gesture.
+        for action in anim.get("actions") or []:
+            if not isinstance(action, dict) or action.get("type") not in SYNC_ACTIONS:
+                continue
+            wanted = events_for_action(action, dur)
+            for cue in wanted:
+                if not _has_audio(fx, cue["sound"], cue["at"]):
+                    report["blocking"].append(_error(
+                        "AUDIO_DESYNC", sid,
+                        f"{action['type']} missing {cue['sound']} at {cue['at']:.3f}s."))
+                    # One incident per action prevents unwieldy manifests.
+                    break
+        for cue in fx:
+            try:
+                at = float(cue.get("at"))
+            except (AttributeError, TypeError, ValueError):
+                at = -1
+            if at < 0 or at >= dur:
+                report["blocking"].append(_error(
+                    "AUDIO_OUT_OF_SHOT", sid, f"Invalid sound time: {at} outside 0–{dur}s."))
+            if isinstance(cue, dict) and cue.get("sound") not in EVENTS:
+                report["blocking"].append(_error(
+                    "AUDIO_UNRENDERABLE", sid, f"Unknown sound: {cue.get('sound')}"))
+        fx.sort(key=lambda e: float(e.get("at", 0)))
+        report["scenes"].append({"scene_id": sid, "expected": planned,
+                                "audible": sorted({x.get("sound") for x in fx
+                                                   if isinstance(x, dict) and x.get("sound")}),
+                                "bed": anim.get("bed"), "events": len(fx)})
+    report["ready_for_render"] = not report["blocking"]
+    return report
