@@ -91,9 +91,9 @@ def test_all_ten_semantic_modules_have_a_credible_valid_case(expected, objective
     assert (sb, scene) == before
 
 
-def test_all_ten_modules_have_named_requirements_and_no_fake_screen_capture():
+def test_all_eleven_modules_have_named_requirements_and_no_fake_screen_capture():
     cfg = contract()
-    expected = {"timeline_build", "map_route", "document_reveal", "call_trace",
+    expected = {"timeline_build", "map_route", "distance_fact", "document_reveal", "call_trace",
                 "object_reveal", "layout_explain", "real_connection_board",
                 "contradiction_compare", "media_escalation", "unsolved_questions"}
     assert {m["id"] for m in cfg["modules"]} == expected
