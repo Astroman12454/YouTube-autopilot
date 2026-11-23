@@ -20,6 +20,8 @@ from .semantic_story import verified
 
 MAX_BEATS = 2
 MIN_GAP = 1.45
+FOCUS_TRAVEL_S = 0.56
+MIN_READABLE_HOLD_S = 0.35
 MOVING_ACTOR_TYPES = frozenset({
     "actor_walk", "actor_run", "actor_take", "actor_stash",
     "actor_door", "actor_window", "figure_walk", "figures_cross",
@@ -317,10 +319,10 @@ def apply(sb, words_by_scene, durations, *, lead=0.12, protected_scene_ids=(),
                     f"Whisper interpolated '{cue['trigger']}' instead of directly recognizing it."))
                 break
             t = lead + actual
-            if not 0.65 <= t <= duration - 0.75:
+            if not 0.65 <= t <= duration - (FOCUS_TRAVEL_S + MIN_READABLE_HOLD_S):
                 result["blocking"].append(_error(
                     "REVEAL_OUT_OF_WINDOW", sid,
-                    "Cue is too close to the cut; an attention shift would be misleading."))
+                    "Cue leaves insufficient time to focus AND show the subject before the cut."))
                 break
             cue_times.append((t, cue))
         if len(cue_times) != len(cues):
@@ -342,12 +344,13 @@ def apply(sb, words_by_scene, durations, *, lead=0.12, protected_scene_ids=(),
             # anticipation could visually spoil the reveal.
             keys.append(_camera_key(cue_at, last_zoom, last_x, last_y,
                                     "linear"))
-            keys.append(_camera_key(cue_at + .56, 1.28, target_x, target_y,
+            keys.append(_camera_key(cue_at + FOCUS_TRAVEL_S, 1.28, target_x, target_y,
                                     "inOut"))
             compiled.append({
                 "subject": cue["subject"], "claim_id": cue["claim_id"],
                 "trigger": cue["trigger"], "narrated_onset_s": round(cue_at, 3),
-                "focus_settled_s": round(cue_at + .56, 3)})
+                "focus_settled_s": round(cue_at + FOCUS_TRAVEL_S, 3),
+                "readable_hold_s": round(duration - cue_at - FOCUS_TRAVEL_S, 3)})
             last_x, last_y, last_zoom = target_x, target_y, 1.28
         keys.append(_camera_key(duration, last_zoom, last_x, last_y, "linear"))
         # The existing safe portrait camera clamps the pan to frame bounds.
