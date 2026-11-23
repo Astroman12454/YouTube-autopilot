@@ -24,6 +24,9 @@ ANACHRONISTIC_PROPS_BEFORE_1950 = frozenset({
 })
 # 1935 design; not a generic 1930s British telephone booth.
 K6_TELEPHONE_KIOSKS = frozenset({"k6_red_telephone_kiosk", "k6_phone_box"})
+# General illustrative geometry is K1-era, introduced in 1921, NOT an
+# authentic claim about the exact kiosk present in a particular case.
+INTRODUCED_YEAR = {"early_public_call_box": 1921}
 DISTANCE_CLUE = re.compile(
     r"\b\d[\d,]*(?:\.\d+)?\s*(?:yards?|metres?|meters?|miles?|kilometres?|kilometers?)\b",
     re.I,
@@ -110,6 +113,8 @@ def audit(sb: dict) -> dict:
             forbidden = props & ANACHRONISTIC_PROPS_BEFORE_1950 if year < 1950 else set()
             if year < 1935:
                 forbidden |= props & K6_TELEPHONE_KIOSKS
+            forbidden |= {p for p in props if p in INTRODUCED_YEAR
+                          and year < INTRODUCED_YEAR[p]}
             if forbidden:
                 blocks.append(_issue(
                     "HISTORY_ANACHRONISM", sid,
