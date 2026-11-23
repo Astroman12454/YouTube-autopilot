@@ -1,10 +1,6 @@
 name: ORYNAX — Restore complete Lake Bodom video with neural audio (NO scene rerender)
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - .github/triggers/orynax-bodom-audio-only-minimal-deps-2026-11-23.txt
 permissions:
   contents: read
   actions: read
