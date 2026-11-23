@@ -255,6 +255,21 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         log.log("finished", status=status, ready=manifest["ready_for_publish"])
         return manifest
 
+    # ORYNAX editorial policy: clean video, platform-controlled subtitles.
+    # Fail BEFORE TTS or rendering if a branch/config tries to burn captions.
+    manifest["subtitles_policy"] = {
+        "video_overlay": "forbidden", "burned": False,
+        "viewer_choice": "platform_closed_captions",
+        "sidecar_only": True,
+    }
+    if cfg.get("output", {}).get("burn_subtitles") is not False:
+        manifest["errors"] = [
+            "SUBTITLE_POLICY: ORYNAX videos must not burn captions into MP4. "
+            "Set output.burn_subtitles: false."
+        ]
+        log.log("subtitle_policy_block", errors=manifest["errors"])
+        return finish("invalid")
+
     try:
         manifest["warnings"] += validate_storyboard(sb)
     except StoryboardError as err:
@@ -690,7 +705,7 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         lines = group_lines(timed, (sb.get("subtitles") or {}).get("max_chars_per_line", 28))
         subs = write_ass(lines, out_dir / "subs.ass", 0.0, sb, o["width"], o["height"])
         manifest["subtitles"] = {"path": str(subs), "srt_path": str(subs.with_suffix(".srt")), "method": method,
-                                 "lines": len(lines), "burned": bool(o.get("burn_subtitles", False))}
+                                 "lines": len(lines), "burned": False, "delivery": "sidecar_only"}
         extra = getattr(word_timings, "last_extra", None)
         if extra and (extra["leading_words"] > 3 or extra["trailing_words"] > 3):
             manifest["voice"]["extra_speech"] = extra
@@ -724,7 +739,7 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         mgain, minfo = music_gain_db(narration, music_track)
         manifest.setdefault("music", {}).update({"mix": minfo})
     final = final_mix(video, narration, subs, out_dir / "final.mp4", 0.0,
-                      AMBIENT_VOLUME, o["loudness_lufs"], burn_subs=subs is not None and o.get("burn_subtitles", False), sfx=sfx_track,
+                      AMBIENT_VOLUME, o["loudness_lufs"], burn_subs=False, sfx=sfx_track,
                       music=music_track, music_volume=mcfg.get("volume", 0.3), music_gain=mgain)
     try:
         from .editor import make_cover

@@ -108,3 +108,16 @@ RGB-frame cut gate to identify unexplained black flashes and exposure jumps.
 Do not smooth every visual cut by adding fades or dramatic whooshes: a hard
 cut to another location can deliberately contrast color or light.
 The model should NEVER claim a cut has been inspected before the MP4 exists.
+
+## Required subtitle policy: clean visual master
+
+ORYNAX never burns dialogue subtitles into the video image. Platform viewers
+choose captions using YouTube, TikTok or Instagram's own controls where
+available; availability and language accuracy depend on each platform.
+Do not add repeating transcription text as lower_third, scene overlay, image
+asset or storyboard decoration to work around the setting. Date cards, case
+names, documentary exhibit labels and factual evidence annotations are
+permitted only when they serve real visual storytelling, not as line-by-line
+narration captions. Word timings may be used privately for timing QA and
+external .srt sidecars, not for burning a caption layer into MP4.
+Never override output.burn_subtitles: false. This is a pre-render invariant.
