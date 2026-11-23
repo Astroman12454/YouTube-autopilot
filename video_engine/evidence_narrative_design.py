@@ -151,6 +151,20 @@ def _eligible(module_id: str, nodes: list[dict], valid_relations: list[dict],
               sb: dict, claims: dict, sources: dict, permitted: set[str]) -> bool:
     by_kind = lambda kind: [n for n in nodes if n["kind"] == kind]
     meta = lambda n: n.get("meta") or {}
+    if module_id == "distance_fact":
+        # Distance comparison is not a map. The verified claim supplies both
+        # places and the unit; no invented route or endpoint positions.
+        statements = by_kind("statement")
+        if len(nodes) != 1 or len(statements) != 1 or valid_relations:
+            return False
+        sourced = str((claims.get(statements[0]["claim_id"]) or {}).get("text") or "")
+        return bool(re.search(r"\\b(?:about|roughly|approximately)\\s+"
+                              r"(\\d[\\d,.]*)\\s+(yards?|metres?|meters?)\\b",
+                              sourced, re.I)
+                    and re.search(r"\\b(?:phone|telephone)\\s+(?:call\\s+)?box\\b",
+                                  sourced, re.I)
+                    and re.search(r"\\b(?:Wallace|family|their)\\s+home\\b",
+                                  sourced, re.I))
     if module_id == "timeline_build":
         events = by_kind("event")
         ordering = [meta(n).get("order") for n in events]
@@ -291,7 +305,7 @@ def compile_render_payload(sb: dict, scene: dict) -> dict:
     # Remotion modules have bounded on-phone text capacity. Refuse a
     # too-long documented sentence instead of truncating evidence silently.
     max_node_chars = {
-        "timeline_build":90,"map_route":90,"document_reveal":95,
+        "timeline_build":90,"map_route":90,"distance_fact":130,"document_reveal":95,
         "call_trace":90,"object_reveal":90,"layout_explain":50,
         "real_connection_board":90,"contradiction_compare":70,
         "media_escalation":64,"unsolved_questions":90,
@@ -307,6 +321,18 @@ def compile_render_payload(sb: dict, scene: dict) -> dict:
         if not text or len(text) > max_node_chars[plan["module"]]:
             return {"status": "needs_editorial_input", "render_ready": False,
                     "reason": "Source-backed claim text cannot fit the selected mobile visual without being cut."}
+        if plan["module"] == "distance_fact" and n.get("kind") == "statement":
+            # The text is source-derived, never editorial free text. This
+            # module intentionally excludes geographic point locations.
+            measure = re.search(r"\\b(about|roughly|approximately)\\s+"
+                                r"(\\d[\\d,.]*)\\s+(yards?|metres?|meters?)\\b",
+                                text, re.I)
+            if measure:
+                meta["distance_label"] = (
+                    measure.group(1).upper() + " " + measure.group(2) +
+                    " " + measure.group(3).upper())
+                meta["from_label"] = "WALLACE HOME"
+                meta["to_label"] = "PUBLIC TELEPHONE BOX"
         if (plan["module"] == "document_reveal" and n.get("kind") == "document"
                 and claim.get("status") == "verified_fact"
                 and source_says_street_nonexistent(text)):
