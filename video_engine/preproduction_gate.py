@@ -45,6 +45,16 @@ RENDER_DEPENDENCIES = (
     "murder_case_sets.py",
     "render3d/src/Composer.tsx",
     "render3d/src/NarrativeEvidence.tsx",
+    "render3d/src/ActorActions.tsx",
+    "render3d/src/ActorMore.tsx",
+    "render3d/src/Board2D.tsx",
+    "render3d/src/Living.tsx",
+    "render3d/package.json",
+    "synced_audio.py",
+    "samples.py",
+    "cut_director.py",
+    "editor.py",
+    "config.yaml",
 )
 REQUIRED_INVENTORY_KEYS = ("props", "cast_ids", "actions", "sound_cues")
 APPROVAL_MARKER = "START_AUTHORIZED_AFTER_RESOURCE_REVIEW"
