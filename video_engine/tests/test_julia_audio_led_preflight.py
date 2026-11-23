@@ -21,10 +21,10 @@ def test_revised_story_covers_all_words_via_actual_scene_specific_visual_anchors
     assert sb["provenance"]["publication_allowed"] is False
     assert sb["provenance"]["narration_visual_lock_required"] is True
     assert sb["target_duration_s"]<=60
-    assert len(sb["scenes"])==13==len(sb["narration"]["segments"])
+    assert len(sb["scenes"])==15==len(sb["narration"]["segments"])
     assert len(sb["cast"])==1
     assert all(s["visual_requirements"]["sound_cues"] for s in sb["scenes"])
-    assert sb["scenes"][10]["pacing"]["min_readable_s"] >= 7
+    assert sb["scenes"][13]["pacing"]["min_readable_s"] >= 7
     assert all(sc["narration_visual_lock"]["beats"]
                for sc in sb["scenes"])
     for sc, segment in zip(sb["scenes"],sb["narration"]["segments"]):
@@ -37,17 +37,18 @@ def test_two_different_questions_at_end_have_independent_source_backed_cards():
     sc=sb["scenes"][-1]
     assertions=sc["narrative_evidence"]["nodes"]
     assert {n["claim_id"] for n in assertions} == {"c11","c14"}
-    assert len(sc["narration_visual_lock"]["beats"][0]["anchors"])==2
-    assert {a["trigger"] for a in sc["narration_visual_lock"]["beats"][0]["anchors"]}=={
+    assert len(sc["narration_visual_lock"]["beats"])==2
+    assert len(sc["narration_visual_lock"]["beats"][1]["anchors"])==2
+    assert {a["trigger"] for a in sc["narration_visual_lock"]["beats"][1]["anchors"]}=={
         "Who made the call","who killed her"}
     payload=compile_render_payload(sb,sc)
     assert payload["render_ready"],payload
-    assert len(payload["nodes"])==2
+    assert len(payload["nodes"])==3
 
 
 def test_distance_comparison_in_revised_script_is_a_source_compiled_non_map_graphic():
     sb=candidate()
-    sc=sb["scenes"][9]
+    sc=sb["scenes"][11]
     assert sc["narrative_evidence"]["preferred_module"]=="distance_fact"
     compiled=compile_render_payload(sb,sc)
     assert compiled["render_ready"],compiled
