@@ -245,6 +245,7 @@ def apply(sb: dict, words_by_scene: dict, durations: dict, *,
         v2 = (sc.get("board") or {}).get("narrative_v2") or {}
         physical = [e for e in events if e["kind"] == "prop"]
         evidence = [e for e in events if e["kind"] == "evidence_node"]
+        links = [e for e in events if e["kind"] == "evidence_relation"]
         proposed = {}
         if v2.get("module") in SUPPORTED_MODULES:
             # Never silently display extra source cards at an arbitrary 12%,
@@ -268,6 +269,22 @@ def apply(sb: dict, words_by_scene: dict, durations: dict, *,
                 result["blocking"].append(_problem(
                     "CHOREO_UNSPOKEN_RELATION", sid,
                     "A displayed factual connection is not in this scene's narration."))
+                continue
+            source_relations = {f"{r.get('from')}:{r.get('to')}"
+                                for r in v2.get("relations") or []
+                                if isinstance(r, dict)}
+            timed_relations = {e["id"] for e in links}
+            if source_relations - timed_relations:
+                result["blocking"].append(_problem(
+                    "CHOREO_UNTIMED_RELATION", sid,
+                    "Every displayed connection needs a real narrated word cue: "
+                    + ", ".join(sorted(source_relations-timed_relations))))
+                continue
+            if any(e["at"] <= max((n["at"] for n in evidence), default=-1)+.3
+                   for e in links):
+                result["blocking"].append(_problem(
+                    "CHOREO_PREMATURE_RELATION", sid,
+                    "The visible connection must follow the spoken source facts."))
                 continue
         if evidence:
             if v2.get("module") not in SUPPORTED_MODULES:
@@ -296,6 +313,11 @@ def apply(sb: dict, words_by_scene: dict, durations: dict, *,
                 {"node_id": e["id"], "frame": e["frame"],
                  "function": e["function"], "claim_id": e["claim_id"]}
                 for e in evidence]
+        if links:
+            proposed.setdefault("narration_cues", []).extend(
+                {"relation_id": e["id"], "frame": e["frame"],
+                 "function": e["function"], "claim_id": e["claim_id"]}
+                for e in links)
         if physical:
             animation = sc.get("animation")
             if not isinstance(animation, dict):
