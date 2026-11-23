@@ -8,6 +8,8 @@ on:
       - .github/triggers/orynax-visual-three-errors-test.txt
       - .github/workflows/orynax-visual-three-errors-test.yml
       - video_engine/evidence_narrative_design.py
+      - video_engine/historical_reconstruction.py
+      - video_engine/tests/test_historical_reconstruction.py
       - video_engine/evidence_scenes.py
       - video_engine/evidence_motion.py
       - video_engine/story_builder.py
@@ -116,6 +118,7 @@ jobs:
             video_engine/tests/test_murder_case_pack.py \
             video_engine/tests/test_evidence_narrative_design.py \
             video_engine/tests/test_narrative_evidence_production.py \
+            video_engine/tests/test_historical_reconstruction.py \
             video_engine/tests/test_actor2d.py \
             video_engine/tests/test_stage_guard.py \
             video_engine/tests/test_av3.py \
