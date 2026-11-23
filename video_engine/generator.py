@@ -206,20 +206,33 @@ def audio_led_timing(sb, plan, cfg, run_dir, allow_fallback, log, state, manifes
     engines = [used] * len(files)
     state.mark_stage("voice", mode="segments", engines=engines, single_call=True, cut=method)
     durs = [audio_duration(f) for f in files]
+    from .shot_pacing import choose_shot_pace
+    scenes_by_id = {s["scene_id"]: s for s in sb["scenes"]}
     k = 0
+    decisions = []
     for sp in plan.scenes:
         n = len(by_scene.get(sp.scene_id, []))
-        if not n:
-            continue
-        speech = sum(durs[k:k + n]) + 0.15 * (n - 1)
+        speech_durations = durs[k:k + n]
         k += n
-        d = round(max(MIN_SHOT_S, SEGMENT_LEAD_S + speech + SEGMENT_TAIL_S), 2)
-        sp.duration_s = d
-        sp.timeline_s = d
+        pace = choose_shot_pace(sb, scenes_by_id[sp.scene_id], speech_durations)
+        # Flexible procedural provider: each scene's true duration is
+        # whatever is needed to speak AND read, not a 6s fixed cut.
+        sp.duration_s = pace.duration_s
+        sp.timeline_s = pace.duration_s
+        decisions.append(pace.to_dict())
     plan.video_seconds = round(sum(sp.timeline_s for sp in plan.scenes), 2)
+    limit = float(cfg.get("output", {}).get("max_duration_s") or 60.0)
+    if plan.video_seconds > limit + 1e-7:
+        raise RuntimeError(
+            f"SHOT_PACING_EXCEEDS_TOTAL: {plan.video_seconds:.2f}s exceeds "
+            f"maximum {limit:.0f}s; edit/split narration rather than speed up "
+            "the voice or remove essential reading time")
     manifest["timing"] = {"mode": "audio_led", "voice": used,
                           "alignment_method": method,
-                          "scenes": {sp.scene_id: sp.timeline_s for sp in plan.scenes}, "total_s": plan.video_seconds}
+                          "policy": "adaptive_speech_and_visual_readability",
+                          "decisions": decisions,
+                          "scenes": {sp.scene_id: sp.timeline_s for sp in plan.scenes},
+                          "total_s": plan.video_seconds}
     log.log("audio_led_timing", **manifest["timing"])
 
 
