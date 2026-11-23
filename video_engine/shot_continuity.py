@@ -233,15 +233,27 @@ def audit_episode(sb: dict, *, authored_animation_ids: set[str] | None = None) -
                         _warn(issues, sid, "actor_identity_seed_jump", "medium",
                               "Character's animation identity changes across linked shots.",
                               prev["scene_id"])
+                # Scroll walks have physical end positions too. Excluding
+                # them previously hid jumps across adjacent linked shots.
                 if (actor.get("type") in ("actor_walk", "actor_run")
                         and older.get("type") in ("actor_walk", "actor_run")
-                        and not older.get("exit") and not actor.get("scroll")):
+                        and not older.get("exit") and not actor.get("exit")):
                     earlier_end = older.get("x2")
                     next_start = actor.get("x")
                     if _number(earlier_end) and _number(next_start) and \
-                            abs(float(earlier_end) - float(next_start)) > .38:
-                        _warn(issues, sid, "possible_actor_teleport", "low",
-                              "Large world-position discontinuity: inspect camera angle and blocking.",
+                            abs(float(earlier_end) - float(next_start)) > .30:
+                        _warn(issues, sid, "possible_actor_teleport", "medium",
+                              "Linked shots move the same person to a distant floor position: check camera axis and blocking.",
+                              prev["scene_id"])
+                    previous_dir = (float(older.get("x2")) - float(older.get("x"))
+                                    if _number(older.get("x2")) and _number(older.get("x")) else 0)
+                    current_dir = (float(actor.get("x2")) - float(actor.get("x"))
+                                   if _number(actor.get("x2")) and _number(actor.get("x")) else 0)
+                    if previous_dir * current_dir < -.005 and not re.search(
+                            r"\\b(?:turned around|went back|reversed|returned|doubled back)\\b",
+                            narration, re.I):
+                        _warn(issues, sid, "possible_screen_direction_flip", "low",
+                              "Walking direction reverses between linked shots without a narrated turn; inspect the camera axis.",
                               prev["scene_id"])
             elif (prev and idx - prev["index"] <= 2
                   and not (prev["continuity_id"] and continuity_id

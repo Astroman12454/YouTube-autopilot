@@ -66,6 +66,20 @@ def build(script: dict, plan: dict) -> dict:
                     "spec": recipe_spec(selected_recipe), "recipe_id": selected_recipe,
                 })
                 scene["environment"]["location"] = sp.get("setting") or selected_recipe
+            # The research plan must reach the *real* actor director.
+            # Without these pass-throughs, the action and continuity were
+            # silently discarded and the renderer chose generic motion.
+            req = sp.get("visual_requirements") or {}
+            authored = sp.get("actor_action")
+            if (isinstance(authored, dict) and
+                    authored.get("type") in (req.get("actions") or []) and
+                    sp.get("figures") and
+                    (set(req.get("evidence_claim_ids") or [])
+                     & set(sen.get("claim_ids") or []))):
+                scene["staging"]["actor_action"] = dict(authored)
+            continuity = sp.get("continuity_id")
+            if isinstance(continuity, str) and continuity.strip():
+                scene["staging"]["continuity_id"] = continuity.strip()
             claim_ids = set(sen.get("claim_ids") or [])
             explicit = sp.get("visual_action")
             source_ids = {x.get("source_id") for x in script.get("sources", [])
