@@ -1,6 +1,10 @@
 name: ORYNAX — Lake Bodom Cinematic Murder Short (private review)
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/triggers/orynax-bodom-private-preview-retry-deps-2026-11-23.txt
 permissions:
   contents: read
 concurrency:
@@ -21,15 +25,17 @@ jobs:
       BUFFER_API_KEY: ''
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install required Python dependencies for preflight
+        run: python -m pip install -q -r video_engine/requirements.txt
       - name: No-credit research/scene/prop/actor/animation preflight
         run: |
           mkdir -p /tmp/orynax-bodom
           python -m video_engine.production_contract \
             storyboards/2026-11-23-lake-bodom-1960-01-en.json \
             --strict --report /tmp/orynax-bodom/preproduction-report.json
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -42,7 +48,6 @@ jobs:
           sudo rm -f /var/lib/man-db/auto-update
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends ffmpeg espeak-ng fonts-dejavu-core
-          python -m pip install -q -r video_engine/requirements.txt
           cd video_engine/render3d
           npm ci --no-audit --no-fund
           npm run setup:premium2d
