@@ -76,6 +76,32 @@ afirmaciones verificadas y poder ejecutarse con un personaje situado en el plano
 - Pruebas: `python -m pytest -q video_engine/tests/test_production_contract.py`
   y `python3 -m unittest discover -s publisher -p test_research_scout.py -v`.
 
+## Contrato de sonido sincronizado (23/11/2026)
+
+En el mismo paquete de investigación cada plano incluye `sound_cues`.
+`video_engine/audio_contract.py` se ejecuta después del director de
+animación, antes de los fotogramas Remotion y sus cargas de render.
+
+- **Movimiento y contacto:** los pasos, cierres, escritura, trabajo, toma y
+  depósito de objetos deben aparecer en la lista `animation.sfx` al mismo
+  instante que el gesto del rig, con una tolerancia máxima de ~1 fotograma
+  a 30 fps. Un sonido no puede justificarse solo escribiendo su nombre en
+  el storyboard.
+- **Paisaje:** el ruido del agua solo se admite cuando el decorado contiene
+  agua visible. Se admite música de tensión editorial diferenciada de hechos.
+- **Superficies:** las pisadas en un decorado `generated` usan el suelo real
+  de `staging.spec.floor.style` (hierba, tierra, piedra, madera); ya no el
+  valor genérico `setting=generated`.
+- **Seguridad:** los efectos fuera de tiempo, los sonidos de contacto
+  fantasmas y los modelos de sonido inexistentes bloquean el render real.
+  Un plano documental estático no debe tener foley de una acción inexistente.
+- **Control:** `manifest.json` recibe `audio_sync_qa` con eventos y avisos;
+  la publicación permanece pendiente de revisión audiovisual.
+
+Pruebas sin generar vídeo: `python -m pytest -q
+video_engine/tests/test_audio_contract.py
+video_engine/tests/test_synced_audio.py`.
+
 ## Responsabilidad y control de costes
 
 Los fallos muestran códigos `ASSET_SOURCE`, `ASSET_BRIEF`, `ASSET_SET`,
