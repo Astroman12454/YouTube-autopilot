@@ -170,6 +170,16 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
             if spec.get("kind") == "exterior" and spec.get("backdrop") in ("none", None):
                 findings.append(_issue("ASSET_BACKGROUND", sid, "Exterior sin paisaje de fondo.",
                                        "Añadir backdrop real del compositor."))
+            backdrop = req.get("backdrop")
+            if backdrop and spec.get("backdrop") != backdrop:
+                findings.append(_issue("ASSET_BACKGROUND", sid,
+                                       f"El fondo es {spec.get('backdrop')}, se requiere {backdrop}.",
+                                       "Revisar el paisaje específico del caso; no usar genéricos."))
+            wall_style = req.get("wall_style")
+            if wall_style and (spec.get("wall") or {}).get("style") != wall_style:
+                findings.append(_issue("ASSET_BACKGROUND", sid,
+                                       f"Pared incorrecta: se requiere {wall_style}.",
+                                       "Modelar el interior específico y su época."))
             if spec.get("kind") == "interior" and not spec.get("wall"):
                 findings.append(_issue("ASSET_BACKGROUND", sid, "Interior sin pared.",
                                        "Definir material de pared apropiado al lugar."))
