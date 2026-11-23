@@ -496,6 +496,23 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         log.log("asset_motion_gate_block", errors=manifest["errors"])
         return finish("review_required")
 
+    # Spatial motion gate: authored characters may not cross the complete
+    # footprint of a same-depth solid prop. Review uncertain camera choices.
+    from .motion_path_qa import audit as audit_paths
+    spatial = audit_paths(
+        sb, {sp.scene_id: sp.timeline_s or sp.duration_s for sp in plan.scenes})
+    manifest["motion_path_qa"] = spatial
+    if spatial["blocking"] and provider.name != "mock":
+        manifest["errors"] = [
+            f"{issue['code']}: {issue['scene_id']}: {issue['detail']}"
+            for issue in spatial["blocking"]
+        ]
+        log.log("motion_path_block", errors=manifest["errors"])
+        return finish("review_required")
+    for issue in spatial["review"]:
+        manifest["warnings"].append(
+            f"{issue['code']} {issue['scene_id']}: {issue['detail']}")
+
     # Audio contract: assert SFX actually reach the mixer at the same
     # timestamps as visible actor gestures. Add only explicitly planned,
     # physically plausible ambience; never invent contact or evidence sounds.
