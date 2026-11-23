@@ -237,3 +237,21 @@ def test_existing_published_scenes_remain_unchanged_for_legacy_without_flag():
 
 def test_gate_does_not_claim_to_replace_review_of_actual_video():
     assert audit(absent_address())["requires_postrender_visual_review"] is True
+
+
+def test_real_source_bound_production_cannot_disable_the_visual_lock():
+    from video_engine.tests.test_production_contract import sample
+    sb = sample()
+    old = deepcopy(sb)
+    output, report = production_preflight(sb)
+    assert sb == old  # never mutate the user's original research
+    assert output["provenance"]["narration_visual_lock_required"] is True
+    assert "NVL_MISSING" in {x["code"] for x in report["blocking"]}
+    assert report["narration_visual_lock"]["required"] is True
+
+
+def test_explicit_private_test_only_is_not_retroactively_forced():
+    sb = json.loads(JULIA.read_text(encoding="utf-8"))
+    assert sb["provenance"]["test_only"] is True
+    _, report = production_preflight(sb)
+    assert report["narration_visual_lock"]["required"] is False
