@@ -1746,7 +1746,7 @@
   },
   "budget": {
     "currency": "USD",
-    "max_total": 0,
+    "max_total": 0.02,
     "max_attempts_per_scene": 1
   },
   "provider_preferences": {
@@ -1770,8 +1770,9 @@
     "publication_allowed": false,
     "asset_preflight_required": true,
     "narration_visual_lock_required": true,
-    "test_scope": "FIFTEEN source-checked preproduction scenes only. DO NOT render, schedule or publish until explicit owner START.",
-    "based_on": "2026-11-23-julia-wallace-telephone-01-en"
+    "test_scope": "AUTHORIZED PRIVATE PREVIEW ONLY (owner said VAMOS). Run source/resource preflight before TTS; no publication; no paid images or cloud video. Estimated voice budget capped at USD 0.02.",
+    "based_on": "2026-11-23-julia-wallace-telephone-01-en",
+    "private_preview_owner_authorized_on": "2026-11-24"
   },
   "timing": "audio_led"
 }
