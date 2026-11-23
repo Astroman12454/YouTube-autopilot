@@ -221,6 +221,26 @@ def effects_for_scene(scene: dict, duration: float) -> list[tuple[float, np.ndar
     return out
 
 
+def declick_scene_edges(left: np.ndarray, right: np.ndarray,
+                       ms: float = 8.0) -> tuple[np.ndarray, np.ndarray]:
+    """Suppress PCM boundary clicks without changing music, voice or cue times.
+
+    An 8ms raised-cosine fade only affects each synthesized scene's
+    ambient/foley bus; no structural crossfade or false sound is introduced.
+    """
+    if len(left) != len(right):
+        raise ValueError("Stereo scene channels must have the same length.")
+    n = min(round(ms * SR / 1000), len(left) // 2)
+    if n <= 0:
+        return left.copy(), right.copy()
+    window = (1.0 - np.cos(np.linspace(0, np.pi, n))) * 0.5
+    l, r = left.copy(), right.copy()
+    for channel in (l, r):
+        channel[:n] *= window
+        channel[-n:] *= window[::-1]
+    return l, r
+
+
 def build_sfx_track(scenes_timeline: list[tuple[dict, float, float]], total_s: float, dest: Path) -> Path:
     """scenes_timeline: [(scene, start_s, duration_s)]. Escribe un WAV estéreo 48 kHz."""
     track = np.zeros(int(total_s * SR) + SR)
@@ -248,6 +268,7 @@ def build_sfx_track(scenes_timeline: list[tuple[dict, float, float]], total_s: f
             acoustic_anim = dict(anim)
             acoustic_anim.setdefault("setting", (scene.get("staging") or {}).get("setting"))
             l_, r_ = render_scene(acoustic_anim, dur)
+            l_, r_ = declick_scene_edges(l_, r_)
             i = int(start * SR)
             j = min(len(track), i + len(l_))
             if i < len(track):

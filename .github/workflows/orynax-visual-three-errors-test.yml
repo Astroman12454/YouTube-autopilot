@@ -31,6 +31,11 @@ on:
       - video_engine/tests/test_production_contract.py
       - video_engine/tests/test_audio_contract.py
       - video_engine/tests/test_lake_bodom_publishing_candidate.py
+      - video_engine/cut_continuity.py
+      - video_engine/sfx.py
+      - video_engine/tests/test_cut_continuity.py
+      - video_engine/tests/test_sfx_declick.py
+      - video_engine/tests/test_cut_scorecard.py
       - video_engine/visual_progression.py
       - video_engine/semantic_story.py
       - video_engine/tests/test_semantic_story.py
@@ -97,6 +102,9 @@ jobs:
             video_engine/tests/test_asset_library.py \
             video_engine/tests/test_retention_qa.py \
             video_engine/tests/test_retention_p0.py \
+            video_engine/tests/test_cut_continuity.py \
+            video_engine/tests/test_sfx_declick.py \
+            video_engine/tests/test_cut_scorecard.py \
             video_engine/tests/test_visual_progression.py \
             video_engine/tests/test_semantic_story.py \
             video_engine/tests/test_reveal_timing.py \

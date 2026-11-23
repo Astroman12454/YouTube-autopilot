@@ -744,6 +744,28 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     except Exception as err:  # noqa: BLE001 — si no se puede analizar, no se aprueba
         fqa = {"passed": False, "blocking": [{"code": "F00", "detail": f"análisis de fotogramas falló: {str(err)[:200]}"}]}
     sheet = contact_sheet(final, out_dir / "contact_sheet.jpg")
+    # Inspect REAL RGB frames at each cut: same-room flash and exposure
+    # jumps can survive all per-shot lighting/geometry checks. Never create
+    # a second video, never force a dissolve for an intentional location cut.
+    from .cut_continuity import inspect as inspect_cuts
+    try:
+        cut_spans = [(sp.scene_id, scene_starts[sp.scene_id], sp.timeline_s)
+                     for sp in passed]
+        cut_qa = inspect_cuts(final, cut_spans, sb)
+    except Exception as err:
+        cut_qa = {"version":1, "measured":False,"passed":False,
+                  "cuts":[], "blocking":[{"code":"CUT_QA_ERROR",
+                  "detail":f"Real frame cut analysis failed: {str(err)[:200]}"}],
+                  "review":[], "publication_authorized":False}
+    manifest.setdefault("qa_live", {})["cuts"] = cut_qa
+    if cut_qa["blocking"]:
+        gate_block = list(gate_block) + [
+            {"code":f["code"],"scene_id":f.get("scene_id"),
+             "detail":f["detail"]} for f in cut_qa["blocking"]]
+    for note in cut_qa["review"][:12]:
+        manifest["warnings"].append(
+            f"{note['code']} {note.get('scene_id','')}: {note['detail']}")
+
     # escenas vivas: movimiento por plano, repetición de acciones y audio (pico verdadero)
     from .motion_qa import audio_report, motion_report, repetition_report
     try:

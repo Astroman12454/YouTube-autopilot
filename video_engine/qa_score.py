@@ -113,7 +113,13 @@ def scorecard(m: dict) -> dict:
     vis_issues = [f"{sid}: {', '.join(v['issues'][:2])}" for sid, v in scenes.items() if v["score"] < 70]
     if rep:
         vis_issues.append(f"acciones repetidas: {rep}")
+    cuts = live.get("cuts") or {}
+    cut_blocks = cuts.get("blocking") or []
+    cut_reviews = cuts.get("review") or []
+    vis_issues.extend(f"{x.get('code')}: {x.get('detail')}"
+                      for x in (cut_blocks + cut_reviews)[:5])
     vscore = round(sum(v["score"] for v in scenes.values()) / max(1, len(scenes))) if scenes else 0
+    vscore = max(0, vscore - min(40, 20 * len(cut_blocks)))
     visual = {"passed": bool(gate.get("passed")) and vscore >= 70, "score": vscore, "issues": vis_issues[:12],
               "note": "métricas de fotogramas: no detectan por sí solas manos raras, objetos que atraviesan o incoherencias narrativas"}
     return {
