@@ -162,7 +162,7 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
                 claim_text = " ".join(str(c.get("text") or "") for c in
                     output.get("claims") or [] if c.get("claim_id") in (scene_claims & verified)).lower()
                 if (len(cards) != 4 or count_dead != 3 or count_survive != 1 or
-                    not re.search(r"three\\b.{0,50}\\b(murdered|killed)\\b", claim_text) or
+                    not ("three" in claim_text and ("murdered" in claim_text or "killed" in claim_text)) or
                     "surviv" not in claim_text):
                     findings.append(_issue(
                         "ASSET_OUTCOME_UNVERIFIED", sid,
