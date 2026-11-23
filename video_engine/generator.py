@@ -16,7 +16,7 @@ from pathlib import Path
 
 from .budget import Budget, BudgetExceeded
 from .config import load_config
-from .editor import concat, final_mix, normalize_clip
+from .editor import concat_directed, final_mix, normalize_clip
 from .log import RunLogger, write_job_summary
 from .planner import build_plan
 from .providers import get_provider
@@ -713,6 +713,19 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         log.log("word_choreography_block", errors=manifest["errors"])
         return finish("review_required")
 
+    # The narrator determines *cuts between shots* too. Film grammar uses
+    # clean hard cuts by default; only independently sourced time jumps can
+    # request short real dissolves, never fake time/location changes.
+    from .cut_director import plan_cuts
+    cut_preflight = plan_cuts(sb, plan.scenes, fps=cfg["output"]["fps"])
+    manifest["cut_direction"] = cut_preflight
+    if cut_preflight["total_s"] < cfg["output"]["min_duration_s"]:
+        manifest["errors"] = ["CUT_DURATION_TOO_SHORT: overlapping scenes leave insufficient finished runtime"]
+        return finish("review_required")
+    log.log("narration_cut_direction", cuts=len(cut_preflight["cuts"]),
+            documented_time_dissolves=cut_preflight["dissolves"],
+            exact_output_s=cut_preflight["total_s"])
+
     # Record the modules actually selected after validation and director
     # processing, not only modules requested by the source storyboard.
     manifest["engine"]["scene_types"] = [sc.get("shot_type") for sc in sb.get("scenes") or []]
@@ -782,11 +795,18 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     o = cfg["output"]
     norm = [normalize_clip(Path(state.scene(sp.scene_id)["clip"]), run_dir / "norm" / f"{sp.scene_id}.mp4",
                            sp.timeline_s, o["width"], o["height"], o["fps"]) for sp in passed]
-    video = concat(norm, run_dir / "work" / "video.mp4")
-    scene_starts, t = {}, 0.0
-    for sp in passed:
-        scene_starts[sp.scene_id] = round(t, 3)
-        t += sp.timeline_s
+    final_cut_plan = plan_cuts(sb, passed, fps=o["fps"])
+    video, cut_assembly = concat_directed(
+        norm, run_dir / "work" / "video.mp4", final_cut_plan)
+    manifest["cut_assembly"] = cut_assembly
+    scene_starts = {sp["scene_id"]: sp["start_s"]
+                    for sp in cut_assembly["scenes"]}
+    scene_durations = {sp["scene_id"]: sp["duration_s"]
+                       for sp in cut_assembly["scenes"]}
+    total_s = cut_assembly["total_s"]
+    # Measured video-frame start times, including the short editorial overlap,
+    # are now shared by narration, SFX, music, and post-render cut QA.
+    sb["montage_cuts"] = cut_assembly["cuts"]
 
     # Narración (pista ya colocada en la línea de tiempo del montaje)
     nar = build_narration(sb, cfg, run_dir / "work", scene_starts, total_s, allow_voice_fallback, log, state)
@@ -822,7 +842,8 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     try:
         from .sfx import build_sfx_track
         scenes_by_id = {s["scene_id"]: s for s in sb["scenes"]}
-        timeline = [(scenes_by_id[sp.scene_id], scene_starts[sp.scene_id], sp.timeline_s) for sp in passed]
+        timeline = [(scenes_by_id[sp.scene_id], scene_starts[sp.scene_id],
+                     scene_durations[sp.scene_id]) for sp in passed]
         sfx_track = build_sfx_track(timeline, total_s, run_dir / "work" / "sfx.wav")
         manifest["sfx"] = True
     except Exception as err:  # noqa: BLE001 — los efectos nunca deben tumbar el render
@@ -871,8 +892,8 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     # a second video, never force a dissolve for an intentional location cut.
     from .cut_continuity import inspect as inspect_cuts
     try:
-        cut_spans = [(sp.scene_id, scene_starts[sp.scene_id], sp.timeline_s)
-                     for sp in passed]
+        cut_spans = [(sp.scene_id, scene_starts[sp.scene_id],
+                      scene_durations[sp.scene_id]) for sp in passed]
         cut_qa = inspect_cuts(final, cut_spans, sb)
     except Exception as err:
         cut_qa = {"version":1, "measured":False,"passed":False,
@@ -891,7 +912,8 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     # escenas vivas: movimiento por plano, repetición de acciones y audio (pico verdadero)
     from .motion_qa import audio_report, motion_report, repetition_report
     try:
-        spans = [(sp.scene_id, scene_starts[sp.scene_id], sp.timeline_s) for sp in passed]
+        spans = [(sp.scene_id, scene_starts[sp.scene_id],
+                  scene_durations[sp.scene_id]) for sp in passed]
         manifest.setdefault("qa_live", {})["motion"] = motion_report(final, spans)
         manifest["qa_live"]["repetition"] = repetition_report(sb["scenes"])
         aud = audio_report(final)
