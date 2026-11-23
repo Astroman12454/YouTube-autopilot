@@ -397,6 +397,34 @@ const TOP: Record<string, (c: string, t: number) => React.ReactNode> = {
   desk_lamp: (c) => <g stroke={INK} strokeWidth={4}><rect x={-40} y={-12} width={80} height={12} fill="#333" /><path d="M 0 -12 L 30 -110 L -10 -150" fill="none" strokeWidth={8} />
     <path d="M -60 -170 L 20 -150 L -10 -110 Z" fill={c} /><ellipse cx={-30} cy={-80} rx={140} ry={100} fill="rgba(255,205,130,.2)" stroke="none" /></g>,
   papers: () => <g stroke={INK} strokeWidth={3}><rect x={-80} y={-14} width={150} height={14} fill="#efe6cf" transform="rotate(-4)" /><rect x={-60} y={-24} width={150} height={12} fill="#f4f1ea" transform="rotate(3)" /></g>,
+  // A message physically written on an envelope was described in Wallace
+  // and Beattie's case statements. These lines are decorative blanks, NOT
+  // a facsimile of Beattie's actual note or a fake handwritten quotation.
+  written_message_envelope: () => <g stroke={INK} strokeWidth={4}>
+    <rect x={-117} y={-56} width={234} height={140} rx={6}
+      fill="#e6d8b9" transform="rotate(-6)"/>
+    <path d="M -111 -45 L 0 26 L 111 -45" fill="none" stroke="#b6a183" strokeWidth={4}
+      transform="rotate(-6)"/>
+    <g transform="rotate(-6)">
+      <rect x={-81} y={25} width={165} height={8} rx={2} fill="#7b6858" stroke="none"/>
+      <rect x={-69} y={42} width={143} height={7} rx={2} fill="#988570" stroke="none"/>
+      <rect x={-81} y={57} width={128} height={7} rx={2} fill="#988570" stroke="none"/>
+    </g>
+  </g>,
+  // Illustrative diary: the source says Wallace copied the address into his
+  // diary; no exact original pages or readable, invented handwritten text.
+  period_diary: () => <g stroke={INK} strokeWidth={4}>
+    <rect x={-130} y={-150} width={260} height={178} rx={8} fill="#62493c"/>
+    <rect x={-113} y={-142} width={223} height={161} rx={5} fill="#eee6ce"/>
+    <path d="M 1 -143 L 1 18" stroke="#ac967e" strokeWidth={4}/>
+    {[0,1,2,3,4].map(i=><g key={i}>
+      <line x1={-93} y1={-108+i*27} x2={-15} y2={-108+i*27}
+        stroke="#a79a83" strokeWidth={3}/>
+      <line x1={17} y1={-108+i*27} x2={91} y2={-108+i*27}
+        stroke="#a79a83" strokeWidth={3}/>
+    </g>)}
+  </g>,
+
   cash: () => <g stroke={INK} strokeWidth={3}>{[0, 1, 2].map((i) => <rect key={i} x={-60 + i * 8} y={-14 - i * 12} width={120} height={14} fill="#a9b996" />)}</g>,
   bottle: (c) => <g stroke={INK} strokeWidth={4}><rect x={-22} y={-90} width={44} height={90} rx={10} fill={c} /><rect x={-10} y={-120} width={20} height={34} fill={shade(c, 0.8)} /></g>,
   computer_crt: () => <g stroke={INK} strokeWidth={5}><rect x={-100} y={-180} width={200} height={160} rx={14} fill="#d9d4c4" /><rect x={-80} y={-164} width={160} height={120} fill="#2d4a3a" />
@@ -743,7 +771,7 @@ const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number
     // a generic 0.25 scene fraction (270px). Otherwise a telephone can float
     // beside a tiny cabinet while the engine thinks it is on its top.
     const surfaceHalf: Record<string, number> = {
-      table: 170, desk: 200, counter: 300, cabinet: 110, dummy_bed: 200,
+      table: 170, desk: 200, chess_table: 220, counter: 300, cabinet: 110, dummy_bed: 200,
     };
     const supports = furniture.map((f) => {
       const hs = L.s * Math.max(0.5, Math.min(1.8, f.scale ?? 1));
