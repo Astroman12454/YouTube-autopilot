@@ -1,0 +1,173 @@
+name: ORYNAX — Owner Authorized Julia Wallace PRIVATE Preview (preflight first)
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/orynax-julia-wallace-authorized-private-v1.yml
+# Deliberately no schedule/dispatch and no publication, Cloudinary, Buffer or YouTube steps.
+permissions:
+  contents: read
+concurrency:
+  group: orynax-julia-wallace-approved-private-v1
+  cancel-in-progress: false
+
+jobs:
+  owner-authorized-private-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      ORYNAX_EXPERIMENTAL: '1'
+      ORYNAX_PUBLISH_ENABLED: 'NO'
+      ORYNAX_MANUAL_RELEASE_AUTHORIZED: 'NO'
+      CLOUDINARY_UPLOAD_ENABLED: 'NO'
+      ORYNAX_AV3: 'off'
+      ORYNAX_ANIMATION: 'on'
+      ORYNAX_DEPTH: 'off'
+      IMAGE_BUDGET_USD: '0'
+      BUFFER_API_KEY: ''
+      STORY: storyboards/2026-11-24-julia-wallace-audio-led-preflight-en.json
+      OUT: /tmp/orynax-julia-authorized
+      EPISODE: 2026-11-24-julia-wallace-audio-led-preflight-en
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python validators only (NO video and NO external narration)
+        run: python -m pip install -q -r video_engine/requirements.txt
+
+      - name: Check source, objects, cast, movements, evidence, exact spoken anchors and SOUND before spending
+        run: |
+          set -euo pipefail
+          mkdir -p "$OUT"
+          python -m video_engine.preproduction_gate check "$STORY" --report "$OUT/resource-check.json"
+          python -m pytest -q             video_engine/tests/test_julia_audio_led_preflight.py             video_engine/tests/test_distance_fact_julia.py             video_engine/tests/test_narration_choreography.py             video_engine/tests/test_preproduction_gate.py             | tee "$OUT/preflight-tests.txt"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          sb=json.loads(Path(os.environ['STORY']).read_text())
+          check=json.loads((Path(os.environ['OUT'])/'resource-check.json').read_text())
+          assert len(sb['scenes'])==15 and check['scene_count']==15
+          assert check['status']=='READY_FOR_OWNER_REVIEW' and check['ready_for_start_authorization']
+          assert not check['blocking'] and not check['start_authorized']
+          assert sb['timing']=='audio_led'
+          assert sb['budget']['max_total'] == 0.02
+          assert sb['provider_preferences']['video']==['render3d']
+          assert sb['provenance']['test_only'] is True
+          assert sb['provenance']['publication_allowed'] is False
+          print('All 15 script-to-resource contracts verified; private only, render starts remain unauthorized.')
+          PY
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: video_engine/render3d/package-lock.json
+
+      - name: Install local vector renderer and verify static TypeScript
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core
+          cd video_engine/render3d
+          npm ci --no-audit --no-fund
+          npm run setup:premium2d
+          npx tsc --noEmit
+          npx remotion browser ensure
+
+      - name: Prove all fifteen real scene layouts at small still size BEFORE full video
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          python -m video_engine.cheap_frames "$STORY" --output-dir "$OUT/stills"
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          report=json.loads((Path(os.environ['OUT'])/'stills'/'visual_draft_report.json').read_text())
+          assert report['ready_to_proceed'] and not report['errors']
+          assert len([x for x in report['images'] if x['frame']=='middle']) == 15
+          print('15 actual layout stills exist. Real audio and animation still need production QA.')
+          PY
+
+      - name: Issue owner-requested private START receipt ONLY AFTER clean materials and stills
+        run: |
+          set -euo pipefail
+          python -m video_engine.preproduction_gate authorize "$STORY"             --report "$OUT/resource-check.json"             --authorization "$OUT/owner-private-start.json"             --confirm INICIAR
+
+      - name: Generate private Julia Wallace video with verified speech-led timing
+        timeout-minutes: 47
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$GEMINI_API_KEY"
+          python -m video_engine.generator "$STORY"             --provider render3d             --max-budget 0.02             --runs-dir "$OUT"             --start-authorization "$OUT/owner-private-start.json"             > "$OUT/render.log" 2>&1 || {
+              tail -n 140 "$OUT/render.log"
+              exit 1
+            }
+          tail -n 60 "$OUT/render.log"
+
+      - name: Independently verify private video AND original voice without publishing
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          root=Path(os.environ['OUT'])/os.environ['EPISODE']/'output'
+          manifest=json.loads((root/'manifest.json').read_text())
+          assert manifest['status']=='succeeded',manifest.get('errors')
+          assert manifest['preproduction_start']['approved'] is True
+          assert manifest['ready_for_publish'] is False,'Private preview must NEVER grant release'
+          film=root/'final.mp4'
+          assert film.is_file() and film.stat().st_size>350000,film
+          v=json.loads(subprocess.check_output([
+            'ffprobe','-v','error','-show_streams','-show_format','-of','json',str(film)
+          ],text=True))
+          streams={s['codec_type']:s for s in v['streams']}
+          assert 'video' in streams and 'audio' in streams
+          assert (streams['video']['width'],streams['video']['height'])==(1080,1920)
+          assert 25<=float(v['format']['duration'])<=60
+          voice=manifest.get('voice') or {}
+          assert voice.get('overflow') is not True
+          engines=str(voice.get('engines') or '').lower()
+          assert 'espeak' not in engines and 'silence' not in engines
+          assert (root/'contact_sheet.jpg').is_file()
+          (root/'video-probe.json').write_text(json.dumps(v,indent=2))
+          print('PRIVATE MP4: pass',round(float(v['format']['duration']),2),
+                's. Publication strictly forbidden; await owner visual review.')
+          PY
+
+      - name: Extract frames for owner audiovisual review
+        if: success()
+        run: |
+          set -euo pipefail
+          FILM="$OUT/$EPISODE/output/final.mp4"
+          for SECOND in 2 8 14 21 28 35 42 50; do
+            ffmpeg -y -loglevel error -ss "$SECOND" -i "$FILM" -frames:v 1 "$OUT/frame_${SECOND}.jpg" || true
+          done
+
+      - name: Keep report, contact sheets, audio, clips and MP4 private even if QA blocks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORYNAX-JULIA-15-SHOT-OWNER-REVIEW-PRIVATE
+          if-no-files-found: warn
+          retention-days: 14
+          path: |
+            /tmp/orynax-julia-authorized/resource-check.json
+            /tmp/orynax-julia-authorized/preflight-tests.txt
+            /tmp/orynax-julia-authorized/render.log
+            /tmp/orynax-julia-authorized/stills/visual_draft_report.json
+            /tmp/orynax-julia-authorized/stills/VISUAL_STORYBOARD_CONTACT_SHEET.jpg
+            /tmp/orynax-julia-authorized/stills/*_middle.png
+            /tmp/orynax-julia-authorized/*/output/manifest.json
+            /tmp/orynax-julia-authorized/*/output/final.mp4
+            /tmp/orynax-julia-authorized/*/output/contact_sheet.jpg
+            /tmp/orynax-julia-authorized/*/output/subs.srt
+            /tmp/orynax-julia-authorized/*/output/video-probe.json
+            /tmp/orynax-julia-authorized/*/clips/*.mp4
+            /tmp/orynax-julia-authorized/*/work/narration*.wav
+            /tmp/orynax-julia-authorized/*/work/seg_*.wav
+            /tmp/orynax-julia-authorized/frame_*.jpg
