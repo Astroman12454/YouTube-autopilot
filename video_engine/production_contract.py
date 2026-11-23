@@ -120,6 +120,13 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
             findings.append(_issue("ASSET_BRIEF", sid, "Falta inventario visual por escena.",
                                    "Investigar lugar, personajes, objetos y acciones; rellenar visual_requirements."))
         req = req if isinstance(req, dict) else {}
+        if strict and req and any(k not in req for k in ("props", "cast_ids", "actions", "sound_cues")):
+            findings.append(_issue("ASSET_BRIEF", sid,
+                                   "Inventario parcial: faltan categorías de materiales, sujetos, acciones o audio.",
+                                   "Declarar props, cast_ids, actions y sound_cues, aunque alguna lista sea vacía."))
+        if strict and not req:
+            findings.append(_issue("ASSET_BRIEF", sid, "Inventario visual vacío.",
+                                   "Indicar como mínimo decorado, props, sujetos, acciones y sonidos previstos."))
         if shot in BOARD_SHOTS:
             if req.get("props") or req.get("cast_ids") or req.get("actions"):
                 findings.append(_issue("ASSET_SHOT", sid, "Plano informativo no puede cumplir un contrato físico.",
@@ -139,7 +146,7 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
             # geometry, do not replace with a guessed generic interior.
             st.update({"setting": "generated", "recipe_id": named,
                        "spec": recipe_spec(named), "spec_locked": True})
-        elif not st.get("spec") and setting in GENERIC_SET:
+        elif strict and not st.get("spec") and setting in GENERIC_SET:
             # Auto-fill only if the storyboard explicitly states an unambiguous
             # location. Never choose a scene from generic narration or title.
             recommended = _recipe_for(place)
@@ -191,7 +198,7 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
         actual = {x.get("type") for x in (spec or {}).get("items", []) if isinstance(x, dict)}
         # Explicit safe extra props may be placed ONLY with authored coordinates
         # and claim-linked provenance. Never improvise weapons or evidence.
-        for item in req.get("approved_items", []):
+        for item in (req.get("approved_items") or []):
             if not isinstance(item, dict):
                 findings.append(_issue("ASSET_ITEM", sid, "approved_items requiere especificaciones.",
                                        "Detallar tipo, capa y coordenada."))
@@ -232,7 +239,7 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
                 findings.append(_issue("ASSET_MISSING_PROP", sid, f"Sin comprobación visible de {name}",
                                        "Usar decorado con inventario de piezas."))
         figures = st.get("figures") or []
-        visible = {f.get("cast_id") for f in figures if isinstance(f, dict)}
+        visible = {f.get("cast_id") for f in figures if isinstance(f, dict) and f.get("cast_id")}
         for actor in sorted(visible):
             if actor not in actors:
                 findings.append(_issue("ASSET_ACTOR", sid, f"Figura {actor!r} sin diseño/cast.",
@@ -263,7 +270,7 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
                                        "Animación de prueba sin claim verificado o disparador narrado.",
                                        "Verificar relación acción-fuente-frase; no inferir pruebas."))
         sound_cues = req.get("sound_cues") or []
-        supported_sounds = {s for sounds in ACTION_SOUND.values() for s in sounds}
+        supported_sounds = {entry[0] for entry in ACTION_SOUND.values()}
         for cue in sound_cues:
             if cue not in supported_sounds:
                 findings.append(_issue("ASSET_SOUND", sid, f"Efecto sonoro no garantizado: {cue}",
@@ -337,9 +344,9 @@ def main() -> int:
     sb = json.loads(Path(args.storyboard).read_text(encoding="utf-8"))
     fixed, report = prepare(sb, strict=args.strict or None)
     if args.out:
-        Path(args.out).write_text(json.dumps(fixed, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        Path(args.out).write_text(json.dumps(fixed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if args.report:
-        Path(args.report).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        Path(args.report).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if report["ready_for_render"] else 2
 
