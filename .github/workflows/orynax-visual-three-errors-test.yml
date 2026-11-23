@@ -24,6 +24,10 @@ on:
       - video_engine/tests/test_rural_stage_fallback.py
       - video_engine/murder_case_sets.py
       - video_engine/scene_catalog.py
+      - video_engine/scene_director.py
+      - video_engine/stage_guard.py
+      - preproduction/julia-wallace-1931-resources.v1.json
+      - storyboards/2026-11-23-julia-wallace-telephone-01-en.json
       - video_engine/animation_director.py
       - video_engine/av3.py
       - video_engine/tests/test_av3_authored_choreography.py
