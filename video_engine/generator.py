@@ -683,6 +683,19 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         log.log("narrative_v2_fallback_block", missing=missing_v2)
         return finish("review_required")
 
+    # Gate again on the ACTUAL compiled Remotion evidence. An editor,
+    # animation director or fallback must not silently replace a sourced
+    # phrase's illustration with unrelated generic art. Still no video render.
+    from .narration_visual_lock import audit as audit_narration_visual
+    delivered_phrases = audit_narration_visual(sb, phase="delivered")
+    manifest["narration_visual_lock"] = delivered_phrases
+    if delivered_phrases["blocking"] and provider.name != "mock":
+        manifest["errors"] = [
+            f"{x['code']}: {x['scene_id']}: {x['detail']}"
+            for x in delivered_phrases["blocking"]]
+        log.log("narration_visual_lock_block", errors=manifest["errors"])
+        return finish("review_required")
+
     # Record the modules actually selected after validation and director
     # processing, not only modules requested by the source storyboard.
     manifest["engine"]["scene_types"] = [sc.get("shot_type") for sc in sb.get("scenes") or []]
