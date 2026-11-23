@@ -56,7 +56,7 @@ def test_scene_encoding_uses_existing_pixels_and_noninventive_last_frame_hold(tm
     assert "trim=duration=2.720" in filter_
     assert "tpad=stop_mode=clone:stop_duration=2.280" in filter_
     assert "scale=1080:1920" in filter_
-    assert "anullsrc" in command
+    assert any("anullsrc" in arg for arg in command)
     assert "remotion" not in " ".join(command)
 
 
