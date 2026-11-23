@@ -78,6 +78,16 @@
       "url": "https://www.theguardian.com/world/2005/aug/28/alexduvalsmith.theobserver",
       "accessed_at": "2026-11-23",
       "independence_group": "guardian"
+    },
+    {
+      "source_id": "police_museum_2023",
+      "type": "government",
+      "primary": true,
+      "publisher": "Finnish Police — Police Museum / National Bureau of Investigation",
+      "title": "News from the Crime Museum: a new exhibition coming up",
+      "url": "https://poliisi.fi/sv/-/43794229/nyheter-fran-kriminalmuseet-en-ny-utstallning-pa-kommande?languageId=en_US",
+      "accessed_at": "2026-11-23",
+      "independence_group": "finnish_police"
     }
   ],
   "claims": [
@@ -138,11 +148,13 @@
     },
     {
       "claim_id": "c06",
-      "text": "Police searched the area and dragged Lake Bodom for the murder weapon without finding it.",
+      "text": "Police searched the surrounding woods and shores for missing evidence, but the murder weapon was never recovered.",
       "status": "verified_fact",
       "impact": "high",
       "source_ids": [
-        "yle_search"
+        "yle_search",
+        "yle_context",
+        "people_2025"
       ]
     },
     {
@@ -151,7 +163,8 @@
       "status": "verified_fact",
       "impact": "high",
       "source_ids": [
-        "yle_2023"
+        "yle_2023",
+        "police_museum_2023"
       ]
     },
     {
@@ -206,7 +219,7 @@
     "hook_text": "THREE DEAD. ONE SURVIVOR."
   },
   "narration": {
-    "full_text": "Four teenagers camped beside a quiet lake. By dawn, three were dead. On June fourth, nineteen sixty, they arrived at Lake Bodom in Finland. They set up a tent on a wooded peninsula beside the water. During the night, someone attacked the campers as they slept. Three were killed. The fourth survived with serious injuries. Police searched the area and dragged the lake, but found no murder weapon. The damaged tent was preserved, and investigators kept searching for answers. Forty-five years later, the only survivor went on trial. He was acquitted. The killings remain unsolved. Who attacked the campers at Lake Bodom?",
+    "full_text": "Four teenagers camped beside a quiet lake. By dawn, three were dead. On June fourth, nineteen sixty, they arrived at Lake Bodom in Finland. They set up a tent on a wooded peninsula beside the water. During the night, someone attacked the campers as they slept. Three were killed. The fourth survived with serious injuries. Police searched the surrounding woods and shores for missing evidence, but the murder weapon was never recovered. The damaged tent was preserved, and investigators kept searching for answers. Forty-five years later, the only survivor went on trial. He was acquitted. The killings remain unsolved. Who attacked the campers at Lake Bodom?",
     "voice": {
       "voice_name": "Charon",
       "style_prompt": "American English true crime. Serious, intimate, cinematic documentary with urgent first line, natural pacing and intentional silence between facts. No breathy hype."
@@ -249,7 +262,7 @@
       },
       {
         "scene_id": "s06",
-        "text": "Police searched the area and dragged the lake, but found no murder weapon.",
+        "text": "Police searched the surrounding woods and shores for missing evidence, but the murder weapon was never recovered.",
         "claim_ids": [
           "c06"
         ]
@@ -285,7 +298,7 @@
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Slow high-to-low cinematic push over moonlit lake toward empty tent; atmospheric water motion and foreground parallax, no bodies.",
-      "visual_prompt": "Cinematic illustrated 2D vertical frame: lake in southern Finland at night in 1960, moon reflecting on water, conifers and ONE tent on a wooded shore. Camera moving in, no evidence fabrication or killer silhouette.",
+      "visual_prompt": "Cinematic illustrated 2D vertical frame: lake in southern Finland at night in 1960, moon reflecting on water, conifers and ONE tent on a wooded shore. Camera moving in, no invented evidence or ominous human silhouette.",
       "evidence_basis": {
         "claim_ids": [
           "c01"
@@ -636,7 +649,7 @@
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Tent remains empty in moonlit forest; slow camera travel and eerie sound, NEVER show perpetrator or violence.",
-      "visual_prompt": "Illustrated 2D nocturnal lakeshore, empty tent, deep blue light, forest silhouettes and shifting camera; depict tense setting without attack, blood, weapons, victims, or invented attacker.",
+      "visual_prompt": "Illustrated 2D nocturnal lakeshore, empty tent, deep blue light, forest silhouettes and shifting camera; depict only the empty, silent campsite and natural landscape, with no people or physical harm shown.",
       "evidence_basis": {
         "claim_ids": [
           "c04"
