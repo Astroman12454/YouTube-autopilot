@@ -131,3 +131,28 @@ def test_render_source_still_uses_the_same_frame_formulas():
     assert "filter(Boolean).slice(0, 7)" in file
     assert "frame:frame-10-i*8" in file
     assert "frame:f-6-i*9" in news
+
+
+def test_paid_true_crime_requires_speech_verified_audio_alignment():
+    import pytest
+    from video_engine.narration import require_verified_alignment
+
+    sb = {"content_profile": "true_crime",
+          "provenance": {"asset_preflight_required": True},
+          "scenes": [{"scene_id": f"s{i}"} for i in range(1, 10)]}
+    with pytest.raises(RuntimeError, match="VOICE_ALIGNMENT_UNVERIFIED"):
+        require_verified_alignment(sb, "proportional", 0, 100)
+    with pytest.raises(RuntimeError, match="VOICE_ALIGNMENT_UNVERIFIED"):
+        require_verified_alignment(sb, "whisper", 65, 100)
+    require_verified_alignment(sb, "whisper", 85, 100)
+
+
+def test_noninvestigative_short_preserves_optional_alignment_fallback():
+    from video_engine.narration import require_verified_alignment
+    sb = {"content_profile": "general_history",
+          "provenance": {"asset_preflight_required": True},
+          "scenes": [{} for _ in range(9)]}
+    require_verified_alignment(sb, "proportional", 0, 100)
+    sb["content_profile"] = "true_crime"
+    sb["scenes"] = [{} for _ in range(3)]
+    require_verified_alignment(sb, "proportional", 0, 100)
