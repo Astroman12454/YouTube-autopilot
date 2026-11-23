@@ -602,7 +602,9 @@
           "dur": 4.4,
           "period": 1.05,
           "amp": 0.7,
-          "expr": "focused"
+          "expr": "focused",
+          "y": 0.78,
+          "scale": 1.04
         }
       },
       "visual_requirements": {
@@ -818,7 +820,9 @@
           "dur": 4.4,
           "period": 1.05,
           "amp": 0.7,
-          "expr": "focused"
+          "expr": "focused",
+          "y": 0.78,
+          "scale": 1.04
         }
       },
       "visual_requirements": {
@@ -936,7 +940,9 @@
           "dur": 4.4,
           "period": 1.05,
           "amp": 0.7,
-          "expr": "focused"
+          "expr": "focused",
+          "y": 0.78,
+          "scale": 1.04
         }
       },
       "visual_requirements": {
