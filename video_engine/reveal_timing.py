@@ -170,7 +170,7 @@ def _camera_key(t, zoom, x, y, ease=None):
             **({"ease": ease} if ease else {})}
 
 
-def apply(sb, words_by_scene, durations, *, lead=0.12):
+def apply(sb, words_by_scene, durations, *, lead=0.12, protected_scene_ids=()):
     """Apply real word-timed camera keyframes *after* AV3 direction.
 
     A pre-existing actor-follow camera or documented physical action wins.
@@ -186,6 +186,7 @@ def apply(sb, words_by_scene, durations, *, lead=0.12):
         result["ready_for_render"] = not result["blocking"]
         return result
 
+    protected = set(protected_scene_ids or ())
     wanted = {}
     for beat in preliminary["planned"]:
         wanted.setdefault(beat["scene_id"], []).append(beat)
@@ -222,7 +223,7 @@ def apply(sb, words_by_scene, durations, *, lead=0.12):
                 "REVEAL_MOTION_CONFLICT", sid,
                 "Existing physical actor action/follow camera must not be overwritten."))
             continue
-        if sc.get("_authored_animation"):
+        if sid in protected:
             result["blocking"].append(_error(
                 "REVEAL_AUTHORED_CONFLICT", sid,
                 "Manual camera choreography must be preserved."))
