@@ -124,8 +124,6 @@ ACTION_PHRASES = {
     "actor_door": r"\\b(?:door|open|enter|leave|left)\\w*\\b",
     "actor_window": r"\\b(?:window|looked out)\\w*\\b",
 }
-# Programmatic source strings require single backslashes, like other cue regex.
-ACTION_PHRASES = {k: v.replace("\\\\", "\\") for k,v in ACTION_PHRASES.items()}
 
 REVIEW_ONLY = frozenset({"NVL_GENERIC_VISUAL"})
 
