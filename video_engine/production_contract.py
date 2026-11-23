@@ -387,11 +387,41 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
         # A soundtrack asset exists only when the real synthesizer can make
         # it, not merely when an animation heuristic happens to reference it.
         from .sound_design import EVENTS
+        from .animation_director import ACTION_SOUND
+        from .audio_contract import SCENIC_CUES, _sound_source_valid
         supported_sounds = set(EVENTS)
+        action_sounds = {ACTION_SOUND[a][0] for a in requested_actions
+                         if a in ACTION_SOUND}
+        # Some actor sounds are produced by synced_audio.events_for_action,
+        # not ACTION_SOUND; an authored action is still mandatory.
+        physical_audio = {
+            "actor_walk": {"footstep_gravel"},
+            "actor_run": {"footstep_gravel"},
+            "actor_write": {"pen_scratch"},
+            "actor_work": {"tool_tap", "cloth_rustle"},
+            "actor_stash": {"lid_creak", "cloth_rustle", "soft_thud", "lid_latch"},
+            "actor_take": {"paper_slide", "metal_scrape"},
+            "actor_door": {"door_creak", "footstep_gravel"},
+        }
+        for action in requested_actions:
+            action_sounds.update(physical_audio.get(action, set()))
         for cue in sound_cues:
             if cue not in supported_sounds:
                 findings.append(_issue("ASSET_SOUND", sid, f"Efecto sonoro no garantizado: {cue}",
                                        "Añadir síntesis y registro del sonido en sound_design."))
+            elif cue in SCENIC_CUES:
+                if not _sound_source_valid(cue, sc):
+                    findings.append(_issue(
+                        "ASSET_SOUND_SOURCE", sid,
+                        f"El ambiente {cue!r} no corresponde a la geometría del plano.",
+                        "Usar un decorado con una fuente visual real de ese sonido."))
+            elif cue not in action_sounds:
+                findings.append(_issue(
+                    "ASSET_SOUND_NO_ACTION", sid,
+                    f"El sonido {cue!r} existe en la biblioteca, pero ninguna "
+                    "acción solicitada lo provoca en esta escena.",
+                    "Añadir una acción real y comprobada con el sonido "
+                    "sincronizado, o retirar ese efecto del guion."))
         scenes.append({"scene_id": sid, "shot_type": shot,
                        "set": st.get("recipe_id") or st.get("setting"),
                        "background": (spec or {}).get("backdrop") or (spec or {}).get("wall"),
