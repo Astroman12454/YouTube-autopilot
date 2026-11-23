@@ -1,0 +1,235 @@
+"""Verified speech drives actual Remotion evidence frames and physical cameras.
+
+All tests pure / synthetic. No TTS, video generation, upload or network.
+"""
+from copy import deepcopy
+from pathlib import Path
+
+from video_engine import evidence_motion
+from video_engine.narration_choreography import apply
+from video_engine.evidence_narrative_design import compile_render_payload
+from video_engine.tests.test_narration_visual_lock import julia_scene, anchor
+from video_engine.tests.test_narrative_evidence_production import fixture
+from video_engine.murder_case_sets import recipe_spec
+
+
+def codes(report):
+    return {x["code"] for x in report["blocking"]}
+
+
+def chronology():
+    sb = fixture("timeline_build")
+    first, second = "First finding was documented.", "Second finding was documented."
+    sb["claims"][0]["text"] = first
+    sb["claims"][1]["text"] = second
+    sb["narration"]["segments"] = [{
+        "scene_id": "s01", "text": first + " " + second,
+        "claim_ids": ["c1", "c2"]}]
+    scene = sb["scenes"][0]
+    scene["narration_visual_lock"] = {"beats": [
+        {"quote": first, "claim_ids": ["c1"], "anchors": [
+            anchor("physical_detail", "evidence_node", "n1", "c1")]},
+        {"quote": second, "claim_ids": ["c2"], "anchors": [
+            anchor("physical_detail", "evidence_node", "n2", "c2")]}
+    ]}
+    scene["board"]["narrative_v2"] = compile_render_payload(sb, scene)
+    assert scene["board"]["narrative_v2"]["render_ready"]
+    sb["provenance"] = {"narration_visual_lock_required": True}
+    words = {"s01": [(.02, "First"), (.2, "finding"), (.4, "was"),
+                    (.6, "documented."), (2.1, "Second"), (2.3, "finding"),
+                    (2.5, "was"), (2.8, "documented.")]}
+    return sb, words
+
+
+def test_two_sentences_drive_different_real_card_frames_and_same_frame_sounds():
+    sb, words = chronology()
+    before = deepcopy(sb)
+    out = apply(sb, words, {"s01": 5.5}, alignment_method="whisper",
+                confirmed_by_scene={"s01": set(range(8))})
+    assert out["ready_for_render"], out
+    assert out["changed"] == 1
+    v2 = sb["scenes"][0]["board"]["narrative_v2"]
+    expected = [4, 67]
+    assert [x["frame"] for x in v2["narration_cues"]] == expected
+    assert [e["frame"] for e in evidence_motion.cues(sb["scenes"][0], 5.5)] == expected
+    # Only timing metadata changed; sourced fact content and relations are untouched.
+    assert v2["nodes"] == before["scenes"][0]["board"]["narrative_v2"]["nodes"]
+    assert sb["claims"] == before["claims"]
+
+
+def test_real_word_onset_not_percentage_and_not_fixed_six_seconds():
+    sb, words = chronology()
+    result = apply(sb, words, {"s01": 8.9}, alignment_method="whisper",
+                   confirmed_by_scene={"s01": set(range(8))})
+    assert result["ready_for_render"]
+    assert [x["frame"] for x in sb["scenes"][0]["board"]["narrative_v2"]["narration_cues"]] == [4, 67]
+    assert result["scenes"][0]["word_synced_events"] == 2
+
+
+def test_one_sentence_two_ideas_need_separate_spoken_word_triggers():
+    sb, words = chronology()
+    phrase = "First finding was documented and second finding was documented."
+    sc = sb["scenes"][0]
+    sb["narration"]["segments"][0]["text"] = phrase
+    sc["narration_visual_lock"] = {"beats": [{
+        "quote": phrase, "claim_ids": ["c1", "c2"],
+        "anchors": [
+            {**anchor("physical_detail", "evidence_node", "n1", "c1"),
+             "trigger": "First finding"},
+            {**anchor("physical_detail", "evidence_node", "n2", "c2"),
+             "trigger": "second finding"}
+        ]}]}
+    words = {"s01": [(.1,"First"),(.2,"finding"),(.3,"was"),
+                     (.4,"documented"),(.5,"and"),(2.4,"second"),
+                     (2.5,"finding"),(2.6,"was"),(2.9,"documented")]}
+    result = apply(sb, words, {"s01": 5.8}, alignment_method="whisper",
+                   confirmed_by_scene={"s01": set(range(9))})
+    assert result["ready_for_render"], result
+    assert [e["frame"] for e in sc["narration_choreography"]] == [7, 76]
+
+
+def test_same_sentence_two_subjects_cannot_flash_at_same_unverified_moment():
+    sb, words = chronology()
+    phrase = "First finding was documented and second finding was documented."
+    sc = sb["scenes"][0]
+    sb["narration"]["segments"][0]["text"] = phrase
+    sc["narration_visual_lock"] = {"beats": [{
+        "quote": phrase, "claim_ids": ["c1", "c2"],
+        "anchors": [
+            anchor("physical_detail", "evidence_node", "n1", "c1"),
+            anchor("physical_detail", "evidence_node", "n2", "c2"),
+        ]}]}
+    words = {"s01": [(.1,"First"),(.2,"finding"),(.3,"was"),
+                     (.4,"documented"),(.5,"and"),(2.4,"second"),
+                     (2.5,"finding"),(2.6,"was"),(2.9,"documented")]}
+    before=deepcopy(sb)
+    result = apply(sb, words, {"s01": 5.8}, alignment_method="whisper",
+                   confirmed_by_scene={"s01": set(range(9))})
+    assert "CHOREO_OVERLAP" in codes(result)
+    assert sb == before
+
+
+def test_unconfirmed_cue_fails_closed_without_any_partial_visual_changes():
+    sb, words = chronology()
+    before = deepcopy(sb)
+    result = apply(sb, words, {"s01": 5.5}, alignment_method="whisper",
+                   confirmed_by_scene={"s01": set(range(4))})
+    assert "CHOREO_TRIGGER_UNCONFIRMED" in codes(result)
+    assert sb == before
+
+
+def test_proportional_alignment_must_not_fake_timed_visual_transitions():
+    sb, words = chronology()
+    before=deepcopy(sb)
+    result=apply(sb,words,{"s01":5.5},alignment_method="proportional",
+                 confirmed_by_scene={"s01":set(range(8))})
+    assert "CHOREO_UNVERIFIED_AUDIO" in codes(result)
+    assert sb == before
+
+
+def test_pivot_too_close_to_cut_blocks_instead_of_showing_one_frame():
+    sb, words = chronology()
+    words["s01"][4] = (5.0, "Second")
+    words["s01"][5] = (5.1, "finding")
+    words["s01"][6] = (5.2, "was")
+    words["s01"][7] = (5.3, "documented")
+    result = apply(sb, words, {"s01": 5.5}, alignment_method="whisper",
+                   confirmed_by_scene={"s01": set(range(8))})
+    assert "CHOREO_NO_READING_HOLD" in codes(result)
+    assert "narration_cues" not in sb["scenes"][0]["board"]["narrative_v2"]
+
+
+def test_julia_wallace_real_document_becomes_visible_when_words_are_spoken():
+    sb = julia_scene("s04", "Menlove Gardens East did not exist.", "c05", [
+        {**anchor("nonexistent_address", "evidence_node", "n_address", "c05"),
+         "trigger": "did not exist"}])
+    sc=sb["scenes"][0]
+    sc["board"]["narrative_v2"]=compile_render_payload(sb,sc)
+    words={"s04":[(.1,"Menlove"),(.35,"Gardens"),(.62,"East"),
+                  (2.15,"did"),(2.35,"not"),(2.6,"exist")]}
+    result=apply(sb,words,{"s04":5.1},alignment_method="whisper",
+                 confirmed_by_scene={"s04":set(range(6))})
+    assert result["ready_for_render"],result
+    expected=round((2.15+.12)*30)
+    assert sc["board"]["narrative_v2"]["narration_cues"][0]["frame"]==expected
+    assert expected in [x["frame"] for x in evidence_motion.cues(sc,5.1)]
+
+
+def test_existing_phone_prop_gets_a_real_safe_camera_move_not_new_actor_action():
+    sb = julia_scene("s01", "A phone call came before Wallace arrived.", "c12", [
+        {**anchor("communication", "prop", "phone", "c12"),
+         "trigger": "phone call"}])
+    sc=sb["scenes"][0]
+    sc["staging"].update({
+        "setting":"generated","spec":recipe_spec("telephone_desk"),
+        "brief":{"primary_subject":"phone"}})
+    sc["animation"]={"version":2,"pattern":"drift",
+                     "camera":[{"t":0,"zoom":1.1,"x":0,"y":0}],
+                     "actions":[],"sfx":[]}
+    words={"s01":[(.1,"A"),(.32,"phone"),(.49,"call"),(.8,"came"),
+                  (.96,"before"),(1.14,"Wallace"),(1.34,"arrived")]}
+    original_actions=deepcopy(sc["animation"]["actions"])
+    result=apply(sb,words,{"s01":4.4},alignment_method="whisper",
+                 confirmed_by_scene={"s01":set(range(7))})
+    assert result["ready_for_render"],result
+    keys=sc["animation"]["camera"]
+    assert sc["animation"]["pattern"]=="narration_focused"
+    assert len(keys)==4
+    assert keys[1]["t"] == .44
+    assert keys[2]["t"] == .86
+    assert sc["animation"]["actions"]==original_actions
+    assert keys[2]["zoom"]>keys[0]["zoom"]
+
+
+def test_existing_authored_physical_camera_cannot_be_overwritten():
+    sb = julia_scene("s01", "A phone call came before Wallace arrived.", "c12", [
+        anchor("communication", "prop", "phone", "c12")])
+    sc=sb["scenes"][0]
+    sc["staging"].update({"setting":"generated",
+                          "spec":recipe_spec("telephone_desk"),
+                          "brief":{"primary_subject":"phone"}})
+    sc["animation"]={"version":2,"pattern":"follow_actor",
+                     "actions":[{"type":"actor_walk","at":.1}]}
+    words={"s01":[(.1,"A"),(.3,"phone"),(.5,"call"),(.7,"came"),
+                  (.9,"before"),(1.1,"Wallace"),(1.3,"arrived")]}
+    result=apply(sb,words,{"s01":4.4},alignment_method="whisper",
+                 confirmed_by_scene={"s01":set(range(7))})
+    assert "CHOREO_PHYSICAL_CONFLICT" in codes(result)
+    assert sc["animation"]["pattern"]=="follow_actor"
+
+
+def test_multiple_separate_tts_segments_in_one_shot_are_not_guessed():
+    sb,words=chronology()
+    sb["narration"]["segments"]=[
+        {"scene_id":"s01","text":"First finding was documented.","claim_ids":["c1"]},
+        {"scene_id":"s01","text":"Second finding was documented.","claim_ids":["c2"]},
+    ]
+    result=apply(sb,words,{"s01":5.5},alignment_method="whisper",
+                 confirmed_by_scene={"s01":set(range(8))})
+    assert "CHOREO_MULTI_SEGMENT_TIMING" in codes(result)
+
+
+def test_legacy_storyboard_is_completely_unmodified():
+    sb,words=chronology()
+    sb["provenance"]={}
+    original=deepcopy(sb)
+    result=apply(sb,words,{"s01":5.5},alignment_method="whisper",
+                 confirmed_by_scene={"s01":set(range(8))})
+    assert not result["required"]
+    assert sb==original
+
+
+def test_renderer_and_sfx_read_the_same_narration_cues():
+    src=(Path(__file__).resolve().parents[1]/"render3d"/"src"/"NarrativeEvidence.tsx").read_text()
+    audio=(Path(__file__).resolve().parents[1]/"evidence_motion.py").read_text()
+    assert "narration_cues?:" in src
+    assert "nodeRevealFrame" in src and "data.narration_cues?.find" in src
+    assert 'v2.get("narration_cues")' in audio
+    assert 'emit(node_frame(n, frame), "pin", .08)' in audio
+
+
+def test_word_choreography_is_between_visual_compilation_and_scene_render():
+    source=(Path(__file__).resolve().parents[1]/"generator.py").read_text()
+    assert "apply_choreography(" in source
+    assert source.index("word_choreography = apply_choreography(") < source.index(
+        "generate_scenes(sb, plan, provider, state, budget")
