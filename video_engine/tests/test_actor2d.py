@@ -143,3 +143,21 @@ def test_sentence_subject_decides_who_acts():
     assert s1[0]["type"] == "actor_point" and not s1[0]["look"].get("_preset", "").startswith("chr_thief")
     assert s1[1]["look"]["_preset"].startswith("chr_thief")                                  # el señalado: el acusado
     assert s2[0]["type"] == "actor_read" and s2[0]["look"]["_preset"].startswith("chr_detective")
+
+
+def test_researched_bodom_walks_survive_active_and_passive_narration():
+    # Full requested choreography must survive grammar-based automatic
+    # casting and reach real AV3 rig, not just exist in visual_requirements.
+    from video_engine.production_contract import verify_delivered_actions
+    f = REPO / "storyboards" / "2026-11-23-lake-bodom-1960-01-en.json"
+    sb = json.loads(f.read_text(encoding="utf-8"))
+    plans, rep = _plan(sb)
+    assert not rep.get("av3_errors"), rep.get("av3_errors")
+    for sid in ("s02", "s03", "s05", "s06"):
+        acts = [a for a in plans[sid].get("actions", [])
+                if a.get("type") == "actor_walk"]
+        assert acts, (sid, plans[sid], rep.get("scenes", {}).get(sid))
+        assert acts[0].get("scroll") is True
+        assert acts[0].get("cast_id")
+    result = verify_delivered_actions(sb)
+    assert result["blocking"] == [], result["blocking"]
