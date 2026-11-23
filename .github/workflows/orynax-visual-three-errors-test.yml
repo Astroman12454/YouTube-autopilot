@@ -35,6 +35,8 @@ on:
       - video_engine/preproduction_gate.py
       - video_engine/tests/test_preproduction_gate.py
       - video_engine/tests/test_julia_wallace_resource_audit.py
+      - video_engine/tests/test_distance_fact_julia.py
+      - video_engine/NARRATIVE_EVIDENCE_MODULES.json
       - video_engine/production_readiness.py
       - video_engine/validate.py
       - video_engine/tests/test_production_readiness.py
@@ -128,6 +130,7 @@ jobs:
             video_engine/tests/test_production_readiness.py \
             video_engine/tests/test_preproduction_gate.py \
             video_engine/tests/test_julia_wallace_resource_audit.py \
+            video_engine/tests/test_distance_fact_julia.py \
             video_engine/tests/test_illustrated_violence.py \
             video_engine/tests/test_lake_bodom_publishing_candidate.py \
             video_engine/tests/test_av_sync_step8.py \
