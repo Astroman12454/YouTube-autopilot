@@ -260,6 +260,25 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         log.log("storyboard_invalid", errors=err.errors)
         return finish("invalid")
 
+    # Research-to-production contract: enrich only researched, non-incriminating
+    # scenery. A missing model, subject, physical action or background is an
+    # actionable failure BEFORE Gemini, Remotion or GitHub runner minutes are spent.
+    from .production_contract import prepare as prepare_assets
+    sb, asset_report = prepare_assets(sb)
+    manifest["asset_preproduction"] = asset_report
+    if asset_report["blocking"]:
+        manifest["errors"] = [
+            f"{item['code']}: {item['scene_id']}: {item['detail']}"
+            for item in asset_report["blocking"]
+        ]
+        log.log("asset_preproduction_block", errors=manifest["errors"])
+        return finish("invalid")
+    for note in asset_report["review"]:
+        manifest["warnings"].append(
+            f"{note['code']} {note['scene_id']}: {note['detail']}")
+    log.log("asset_preproduction_pass", scenes=len(asset_report["scenes"]),
+            required=asset_report["required"])
+
     # v2 evidence is mandatory fact-first: validate now, before image, voice,
     # storyboard replacement or render can spend credits. An invalid scene
     # cannot fall back to a generic red-string board or blank card.
