@@ -86,3 +86,9 @@ Ejemplo de segundo uso intencional de la palabra `tent`:
 ```
 
 Estas salvaguardas se prueban sin crear MP4: `test_reveal_timing.py`.
+
+**Lectura en pantalla:** tras terminar el cambio de cámara, el objeto
+permanece enfocado al menos **0,35 segundos** antes de cortar. Los triggers
+demasiado tardíos se rechazan en preproducción con `REVEAL_OUT_OF_WINDOW`.
+El contrato no intenta modificar la velocidad real de la locución ni
+eliminar palabras para encajar un zoom.
