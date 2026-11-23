@@ -30,7 +30,10 @@ def test_all_four_bodom_walks_reach_render_actions_without_fictional_rafts():
         assert not any(a.get("type") in ("raft_launch", "figures_cross", "figure_walk")
                        for a in actions), (sid, actions)
     delivered = verify_delivered_actions(sb)
-    assert delivered["ready_for_render"], delivered["blocking"]
+    # The choreography exists, but the rejected film's four walks are too slow.
+    assert not delivered["ready_for_render"]
+    assert {x["code"] for x in delivered["blocking"]} == {"ASSET_SLOW_WALK"}
+    assert {x["scene_id"] for x in delivered["blocking"]} == {"s02", "s03", "s05", "s06"}
 
 
 def test_no_launch_without_a_built_raft_and_a_narrated_launch():
