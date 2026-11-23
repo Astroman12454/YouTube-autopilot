@@ -1,0 +1,95 @@
+"""Very cheap visual proof BEFORE a full Remotion video run.
+
+Renders one REAL composited still per storyboard shot, plus two for the
+climactic closing shot. Helps catch black stages, missing props or camera
+misframing without rendering hundreds of seconds of video frames.
+Does not replace motion/audio QA and never publishes anything.
+"""
+from __future__ import annotations
+import argparse
+import json
+import subprocess
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+from .providers.base import VideoJob
+from .providers.render3d import build_props, RENDER_DIR
+from .validate import load_storyboard
+
+
+def render_stills(sb: dict, out: Path) -> dict:
+    out.mkdir(parents=True, exist_ok=True)
+    entries, pictures, errors = [], [], []
+    for scene in sorted(sb.get("scenes") or [], key=lambda x: x["order"]):
+        sid = scene["scene_id"]
+        duration = float(scene["duration_s"])
+        job = VideoJob(scene_id=sid, prompt="", duration_s=duration,
+                       extra={"scene": scene, "cast": sb.get("cast") or [],
+                              "render_style": (sb.get("style") or {}).get("render_style", "stylized_3d"),
+                              "mood": "dread"})
+        comp, props = build_props(job)
+        params = out / f"{sid}.json"
+        params.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
+        stamps = [("middle", .5)]
+        if sid == sorted(sb["scenes"], key=lambda x: x["order"])[-1]["scene_id"]:
+            stamps += [("start", .12), ("end", .83)]
+        for label, frac in stamps:
+            frame = max(0, min(int(duration * 30)-1, round(duration * 30 * frac)))
+            image_file = out / f"{sid}_{label}.png"
+            cmd = ["npx", "remotion", "still", "src/index.ts", comp,
+                   str(image_file), f"--props={params}",
+                   f"--frame={frame}", "--scale=0.25", "--log=error"]
+            if (props.get("animation") or {}).get("atmos") or comp == "Scene3D":
+                cmd += ["--gl=swangle"]
+            try:
+                subprocess.run(cmd, cwd=RENDER_DIR, check=True, capture_output=True,
+                               text=True, timeout=125)
+                image = cv2.imread(str(image_file))
+                if image is None:
+                    raise RuntimeError("Remotion produced an unreadable still")
+                luma = float(cv2.cvtColor(image, cv2.COLOR_BGR2GRAY).mean())
+                entries.append({"scene_id": sid, "frame": label, "at_s": round(frame/30,2),
+                                "file": image_file.name, "mean_luma_255": round(luma,1),
+                                "dark_scene_review": luma < 24})
+                if label == "middle":
+                    tile = cv2.resize(image, (270, 480))
+                    cv2.putText(tile, sid, (14,32), cv2.FONT_HERSHEY_SIMPLEX, .9,
+                                (255,255,255), 2, cv2.LINE_AA)
+                    pictures.append(tile)
+            except (OSError, RuntimeError, subprocess.SubprocessError) as e:
+                errors.append(f"{sid}:{label}: {str(e)[:200]}")
+                break
+    if len(pictures) == len(sb.get("scenes") or []) and pictures:
+        rows = (len(pictures) + 2) // 3
+        sheet = np.zeros((rows*480, 3*270, 3), dtype=np.uint8)
+        for idx, picture in enumerate(pictures):
+            y, x = divmod(idx, 3)
+            sheet[y*480:(y+1)*480, x*270:(x+1)*270] = picture
+        cv2.imwrite(str(out / "VISUAL_STORYBOARD_CONTACT_SHEET.jpg"), sheet,
+                    [cv2.IMWRITE_JPEG_QUALITY, 86])
+    report = {"version": 1, "purpose": "EARLY_VISUAL_PROOF_NOT_A_RENDER",
+              "images": entries, "errors": errors,
+              "ready_to_proceed": not errors and len(pictures) == len(sb["scenes"]),
+              "final_video_produced": False, "publication_authorized": False,
+              "warning": "Static props/lighting only; movement, audio and full render require separate QA."}
+    (out / "visual_draft_report.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return report
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("storyboard")
+    parser.add_argument("--output-dir", required=True)
+    args = parser.parse_args()
+    result = render_stills(load_storyboard(args.storyboard), Path(args.output_dir))
+    print(json.dumps({"ready": result["ready_to_proceed"],
+                      "errors": result["errors"],
+                      "samples": len(result["images"])}))
+    return 0 if result["ready_to_proceed"] else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

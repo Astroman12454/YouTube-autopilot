@@ -1,0 +1,1 @@
+Visual-only proof authorized: render 11 inexpensive static scene frames, NOT 45-second animation, NO narration, NO publication. Full render job must be skipped.

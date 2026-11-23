@@ -665,6 +665,17 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         ]
         return finish("review_required")
 
+    # Recover only cryptographically matching scene inputs from a prior
+    # private checkpoint. Never silently trust a clip merely because its
+    # filename matches: a changed shot or renderer must be regenerated.
+    if provider.name == "render3d":
+        from .render_resume import prepare as verify_resume
+        resume = verify_resume(
+            state, sb, plan, provider.name,
+            allow_failed_retry=os.environ.get("ORYNAX_RETRY_FAILED_SCENES") == "1")
+        manifest["render_resume"] = resume
+        log.log("render_resume", **resume)
+
     generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log, max_attempts, cfg)
     # planos AV3 que el proveedor tuvo que repetir con el plan v2: su sonido AV3 tampoco debe sonar
     fb = getattr(provider, "av3_fallbacks", [])

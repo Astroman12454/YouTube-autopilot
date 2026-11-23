@@ -55,6 +55,11 @@ on:
       - video_engine/retention.py
       - video_engine/validate.py
       - video_engine/generator.py
+      - video_engine/render_resume.py
+      - video_engine/private_checkpoint.py
+      - video_engine/cheap_frames.py
+      - video_engine/tests/test_private_checkpoint.py
+      - .github/workflows/orynax-lake-bodom-private-candidate.yml
       - video_engine/schema/storyboard.v1.schema.json
       - video_engine/config.yaml
   workflow_dispatch:
@@ -120,6 +125,7 @@ jobs:
             video_engine/tests/test_semantic_story.py \
             video_engine/tests/test_reveal_timing.py \
             video_engine/tests/test_qa_score_progression.py \
+            video_engine/tests/test_private_checkpoint.py \
             video_engine/tests/test_rural_stage_fallback.py \
             video_engine/tests/test_engine.py \
             -m "not slow" 2>&1 | tee /tmp/orynax_pytest_regression.log

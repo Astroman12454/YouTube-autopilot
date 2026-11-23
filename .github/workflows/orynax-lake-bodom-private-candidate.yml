@@ -1,13 +1,26 @@
 name: ORYNAX — Lake Bodom Cinematic Murder Short (private review)
 on:
   workflow_dispatch:
+    inputs:
+      resume_run_id:
+        description: 'Optional prior private run ID containing saved valid scene clips'
+        required: false
+        default: ''
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - .github/triggers/orynax-bodom-visual-only-2026-11-23.txt
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: orynax-lake-bodom-cinematic-candidate
   cancel-in-progress: true
 jobs:
   render:
+    # A push is NEVER authorized to render video; only manual dispatch can.
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 70
     env:
@@ -21,6 +34,14 @@ jobs:
       BUFFER_API_KEY: ''
     steps:
       - uses: actions/checkout@v4
+      - name: Restore prior verified visual clips (optional)
+        if: ${{ inputs.resume_run_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: orynax-lake-bodom-45s-PUBLISHING-CANDIDATE-PRIVATE
+          run-id: ${{ inputs.resume_run_id }}
+          github-token: ${{ github.token }}
+          path: /tmp/orynax-bodom
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -59,6 +80,23 @@ jobs:
             video_engine/tests/test_production_contract.py \
             video_engine/tests/test_production_readiness.py \
             video_engine/tests/test_illustrated_violence.py
+      - name: Cheap visual storyboard proof BEFORE high-resolution render
+        timeout-minutes: 8
+        run: |
+          python -m video_engine.cheap_frames \
+            storyboards/2026-11-23-lake-bodom-1960-01-en.json \
+            --output-dir /tmp/orynax-bodom/early-visual-proof
+      - name: Make real storyboard frames available immediately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orynax-bodom-EARLY-VISUAL-PROOF-NO-VIDEO
+          path: |
+            /tmp/orynax-bodom/early-visual-proof/*.jpg
+            /tmp/orynax-bodom/early-visual-proof/*.png
+            /tmp/orynax-bodom/early-visual-proof/visual_draft_report.json
+          if-no-files-found: warn
+          retention-days: 14
       - name: Render real animated 45-second murder Short with neural voice
         timeout-minutes: 45
         run: |
@@ -108,7 +146,13 @@ jobs:
           for second in 1 7 13 18 23 28 33 38 43; do
             ffmpeg -y -loglevel error -ss "$second" -i "$video" -frames:v 1 "/tmp/orynax-bodom/frame_${second}.jpg"
           done
-      - name: Preserve real MP4 for private owner's approval only
+      - name: Preserve usable partial video and checkpoint on failure or success
+        if: always()
+        run: |
+          python -m video_engine.private_checkpoint \
+            --run-dir /tmp/orynax-bodom/2026-11-23-lake-bodom-1960-01-en \
+            --output-dir /tmp/orynax-bodom/private-review || true
+      - name: Preserve real MP4 and all rendered scenes for private owner review
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -117,11 +161,60 @@ jobs:
             /tmp/orynax-bodom/preproduction-report.json
             /tmp/orynax-bodom/full-production-readiness.json
             /tmp/orynax-bodom/render.log
+            /tmp/orynax-bodom/private-review/*
+            /tmp/orynax-bodom/early-visual-proof/*.jpg
+            /tmp/orynax-bodom/early-visual-proof/visual_draft_report.json
+            /tmp/orynax-bodom/*/state.json
+            /tmp/orynax-bodom/*/clips/*.mp4
             /tmp/orynax-bodom/*/output/manifest.json
             /tmp/orynax-bodom/*/output/final.mp4
             /tmp/orynax-bodom/*/output/contact_sheet.jpg
             /tmp/orynax-bodom/*/output/subs.srt
             /tmp/orynax-bodom/*/output/video-probe.json
             /tmp/orynax-bodom/frame_*.jpg
+          if-no-files-found: warn
+          retention-days: 14
+
+  cheap-proof:
+    # This inexpensive one-time push renders ONLY 11 still images.
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      ORYNAX_PUBLISH_ENABLED: 'NO'
+      ORYNAX_MANUAL_RELEASE_AUTHORIZED: 'NO'
+      IMAGE_BUDGET_USD: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: video_engine/render3d/package-lock.json
+      - name: Install only the visual still dependencies
+        run: |
+          python -m pip install -q opencv-python-headless PyYAML jsonschema
+          cd video_engine/render3d
+          npm ci --no-audit --no-fund
+          npm run setup:premium2d
+          npx remotion browser ensure
+      - name: Render actual set frames at quarter scale, NOT the film
+        timeout-minutes: 7
+        run: |
+          python -m video_engine.cheap_frames \
+            storyboards/2026-11-23-lake-bodom-1960-01-en.json \
+            --output-dir /tmp/orynax-bodom-visual
+      - name: Preserve all affordable storyboard images even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORYNAX-BODOM-VISUAL-PROOF-NO-VIDEO
+          path: |
+            /tmp/orynax-bodom-visual/*.jpg
+            /tmp/orynax-bodom-visual/*.png
+            /tmp/orynax-bodom-visual/visual_draft_report.json
           if-no-files-found: warn
           retention-days: 14

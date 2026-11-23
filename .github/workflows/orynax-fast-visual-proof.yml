@@ -1,0 +1,52 @@
+name: ORYNAX — Cheap visual proof (stills only, NEVER render video)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/triggers/orynax-fast-proof-once-2026-11-23.txt
+permissions:
+  contents: read
+jobs:
+  visual-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      ORYNAX_PUBLISH_ENABLED: 'NO'
+      ORYNAX_MANUAL_RELEASE_AUTHORIZED: 'NO'
+      IMAGE_BUDGET_USD: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: video_engine/render3d/package-lock.json
+      - name: Install minimal preview dependencies (NO video)
+        run: |
+          python -m pip install -q opencv-python-headless PyYAML jsonschema
+          cd video_engine/render3d
+          npm ci --no-audit --no-fund
+          npm run setup:premium2d
+          npx tsc --noEmit
+          npx remotion browser ensure
+      - name: Draw just one composited frame of each scene plus end checks
+        timeout-minutes: 7
+        run: |
+          python -m video_engine.cheap_frames \
+            storyboards/2026-11-23-lake-bodom-1960-01-en.json \
+            --output-dir /tmp/orynax-visual-proof
+      - name: Always keep visually inspectable proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORYNAX-BODOM-VISUAL-PROOF-11-STILLS-NO-VIDEO
+          path: |
+            /tmp/orynax-visual-proof/*.jpg
+            /tmp/orynax-visual-proof/*.png
+            /tmp/orynax-visual-proof/visual_draft_report.json
+          if-no-files-found: warn
+          retention-days: 14

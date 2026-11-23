@@ -23,7 +23,9 @@ def _detect(path: Path, vf: str, pattern: str) -> float:
 
 
 def black_seconds(path: Path) -> float:
-    return _detect(path, "blackdetect=d=0.3:pix_th=0.10", r"black_duration:([\d.]+)")
+    # A 10%-luma threshold misclassified visible low-key dusk illustrations.
+    # Only near-zero luminance counts as truly blank video; don't bypass QA.
+    return _detect(path, "blackdetect=d=0.3:pix_th=0.035", r"black_duration:([\d.]+)")
 
 
 def frozen_seconds(path: Path) -> float:
