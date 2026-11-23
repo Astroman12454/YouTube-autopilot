@@ -160,12 +160,22 @@ const FLOOR: Record<string, (c: string, t: number) => React.ReactNode> = {
     <path d="M 10 -96 V 0" fill="none"/>
     <rect x={-22} y={-75} width={28} height={12} fill="#393329" stroke="none"/>
   </g>,
+  // Reusable early-20th-century chess-club table, showing a full 8x8
+  // perspective chessboard. Decorative pieces are deliberately absent:
+  // an exact game position was NOT verified by historical sources.
   chess_table: (c) => <g stroke={INK} strokeWidth={5}>
-    <rect x={-220} y={-156} width={440} height={31} fill={c}/>
+    <ellipse cx={0} cy={5} rx={234} ry={22} fill="#121317" opacity={.27} stroke="none"/>
+    <rect x={-220} y={-156} width={440} height={32} rx={5} fill={c}/>
     <path d="M -192 -125 L -211 0 M 192 -125 L 211 0" strokeWidth={24}/>
-    {Array.from({length:8}).map((_,i)=>Array.from({length:8}).map((_,j)=>
-      <rect key={i*8+j} x={-120+i*30} y={-158+j*4} width={30} height={4}
-      fill={(i+j)%2?"#594b39":"#ebdbc0"} stroke="none"/>))}
+    <path d="M -190 -78 H 190" strokeWidth={12} stroke={shade(c,.65)}/>
+    <g transform="translate(-120 -213) skewX(-10) scale(1 0.25)" stroke="none">
+      <rect x={-12} y={-12} width={264} height={264} fill="#332721"/>
+      {Array.from({length:8}).map((_,i)=>Array.from({length:8}).map((_,j)=>
+        <rect key={i*8+j} x={i*30} y={j*30} width={30} height={30}
+          fill={(i+j)%2?"#704c39":"#e4c89e"}/>))}
+      <rect x={0} y={0} width={240} height={240} fill="none"
+        stroke="#9a7c56" strokeWidth={8}/>
+    </g>
   </g>,
   garage_workbench: (c) => <g stroke={INK} strokeWidth={6}>
     <rect x={-300} y={-210} width={600} height={38} fill={c}/>
@@ -336,8 +346,27 @@ const TOP: Record<string, (c: string, t: number) => React.ReactNode> = {
     <rect x={-87} y={-130} width={24} height={130} fill="#434749"/>
     {[0,1,2,3,4].map(i=><line key={i} x1={-48} y1={-108+i*21} x2={66} y2={-108+i*21} stroke="#a1a098" strokeWidth={3}/>)}
   </g>,
-  phone: () => <g transform="scale(0.35)"><path d="M -230 0 L -180 -230 Q 0 -270 180 -230 L 230 0 Q 0 30 -230 0 Z" fill="#141414" stroke={INK} strokeWidth={14} />
-    <path d="M -250 -290 Q -250 -350 -170 -350 L 170 -350 Q 250 -350 250 -290 L 200 -260 L -200 -260 Z" fill="#141414" stroke={INK} strokeWidth={14} /></g>,
+  // Period tabletop handset, dial and coiled cord. This is generic
+  // 1930s scenery, not an authentic object from a historical crime scene.
+  phone: () => <g transform="scale(0.40)" stroke={INK} strokeWidth={10}>
+    <ellipse cx={0} cy={10} rx={240} ry={24} fill="#091015" opacity={.32} stroke="none"/>
+    <path d="M -230 0 L -187 -213 Q 0 -275 187 -213 L 230 0 Q 0 25 -230 0 Z"
+      fill="#24282a" strokeWidth={16}/>
+    <path d="M -242 -280 Q -210 -343 -153 -333 L 151 -333 Q 210 -343 242 -280 L 205 -256 Q 0 -302 -205 -256 Z"
+      fill="#1b1e20" strokeWidth={16}/>
+    <path d="M -208 -279 L -237 -302 M 208 -279 L 237 -302" stroke="#8d8172" strokeWidth={11}/>
+    <circle cx={0} cy={-123} r={92} fill="#d7d0be" strokeWidth={10}/>
+    <circle cx={0} cy={-123} r={26} fill="#3e4445" strokeWidth={7}/>
+    {Array.from({length:10}).map((_,i)=>{
+      const a=(Math.PI*2*i)/10-Math.PI/2;
+      return <circle key={i} cx={Math.cos(a)*67} cy={-123+Math.sin(a)*67}
+        r={13} fill="#353b3d" stroke="#c0b7a3" strokeWidth={3}/>;
+    })}
+    <path d="M 220 -250 Q 265 -232 241 -202 Q 214 -172 254 -151 Q 285 -134 256 -102"
+      fill="none" stroke="#16191a" strokeWidth={17} strokeLinecap="round"/>
+    <rect x={-166} y={-25} width={332} height={20} rx={8}
+      fill="#3f4648" strokeWidth={5}/>
+  </g>,
   typewriter: () => <g stroke={INK} strokeWidth={4}><path d="M -90 0 L -70 -60 L 70 -60 L 90 0 Z" fill="#2d2d2d" /><rect x={-70} y={-100} width={140} height={44} fill="#f4f1ea" /></g>,
   desk_lamp: (c) => <g stroke={INK} strokeWidth={4}><rect x={-40} y={-12} width={80} height={12} fill="#333" /><path d="M 0 -12 L 30 -110 L -10 -150" fill="none" strokeWidth={8} />
     <path d="M -60 -170 L 20 -150 L -10 -110 Z" fill={c} /><ellipse cx={-30} cy={-80} rx={140} ry={100} fill="rgba(255,205,130,.2)" stroke="none" /></g>,
