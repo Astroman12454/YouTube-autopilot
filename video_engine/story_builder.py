@@ -131,7 +131,17 @@ def main() -> None:
     a = ap.parse_args()
     d = Path(a.case_dir)
     sb = build(json.loads((d / "script.json").read_text()), json.loads((d / "plan.json").read_text()))
-    Path(a.out).write_text(json.dumps(sb, ensure_ascii=False, indent=2), encoding="utf-8")
+    # A researched script is not a finished visual production. Finish and
+    # audit the actual scenes BEFORE submitting them to video rendering.
+    from .production_contract import prepare
+    sb, report = prepare(sb)
+    Path(a.out).write_text(json.dumps(sb, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    Path(a.out + ".preproduction.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if report["blocking"]:
+        missing = "; ".join(f"{x['scene_id']} {x['code']}: {x['detail']}"
+                            for x in report["blocking"])
+        raise SystemExit("Visual preproduction incomplete (no render): " + missing)
     print(a.out)
 
 
