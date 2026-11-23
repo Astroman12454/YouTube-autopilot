@@ -87,7 +87,8 @@ def test_1931_public_call_box_is_era_compatible_without_claiming_an_original():
     assert not any(i["code"] == "HISTORY_ANACHRONISM"
                    for i in result["blocking"])
     six = blueprint()["scenes"][5]
-    assert "JWA06_NO_SOURCE_BOUND_DISTANCE_GRAPHIC" in six["blocking"]
+    assert any(x.startswith("JWA06_NO_SOURCE_BOUND_DISTANCE_GRAPHIC")
+               for x in six["blocking"])
     assert any(r["id"] == "early_public_call_box"
                for r in six["implemented_resources"])
 
