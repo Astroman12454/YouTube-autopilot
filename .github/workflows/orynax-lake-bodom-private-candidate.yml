@@ -7,10 +7,6 @@ on:
         required: false
         default: ''
         type: string
-  push:
-    branches: [main]
-    paths:
-      - .github/triggers/orynax-bodom-full-private-approved-2026-11-23.txt
 permissions:
   contents: read
   actions: read
@@ -19,8 +15,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   render:
-    # A push is NEVER authorized to render video; only manual dispatch can.
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[owner-approved-private-video]')) }}
+    # Only explicit manual dispatch can initiate another full render.
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 70
     env:
@@ -179,7 +175,7 @@ jobs:
 
   cheap-proof:
     # This inexpensive one-time push renders ONLY 11 still images.
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.resume_run_id == 'stills_only' }}
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
