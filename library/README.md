@@ -23,3 +23,12 @@ Reglas para `script.json`:
 - `cast`: personas que pueden aparecer, con `representation` (`figure_with_traits` solo con rasgos documentados y fuente,
   `generic_figure` o `silhouette`).
 - No pongas texto en pantalla que no esté respaldado por un claim.
+
+## Cinematic shot direction: new plans
+
+New Claude-directed shot plans should set direction_contract_version = 2 and
+visual_story per shot. This binds a narrative function and verified claim to
+one prop/person/environment/board physically present in the frame. The
+preproduction report fails closed when a new shot is not actually depictable.
+See video_engine/SEMANTIC_STORY_DIRECTION.md. Prior existing plans remain
+readable; no generated MP4 is authorized by a storyboard alone.

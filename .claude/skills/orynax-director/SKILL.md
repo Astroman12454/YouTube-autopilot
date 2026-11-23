@@ -51,3 +51,24 @@ output and, when needed, writes explicit overrides that respect its schema.
 - Do not add new action names here — that is `orynax-animator` work (TS + Python lists + test).
 - Do not turn on `animation.enabled` in `video_engine/config.yaml`; Luis approves the pilot first.
 - Do not touch `publisher/`, approvals, SHA files or `renders_out/` MP4s.
+
+## Case-specific visual direction (required for new research plans)
+
+For a NEW library plan, set "direction_contract_version": 2 at plan root.
+Every physical shot must contain "visual_story" with:
+- role: orientation / approach / action / absence / discovery / investigation / evidence / contrast / aftermath / judicial / turning_point / unresolved / transition
+- subject: kind prop, cast, environment, board or negative_space, plus id
+- claim_ids: facts verified by the narration in that exact scene
+- why_this_image: one specific sentence explaining what the viewer learns from the real subject
+
+Example for an established campsite: "visual_story": {"role":"orientation","subject":{"kind":"prop","id":"tent"},"claim_ids":["c01"],"why_this_image":"The pictured tent establishes the documented lakeside camp."}.
+
+Use ONLY elements physically present in the locked recipe or scene. Never add
+weapons, suspects, injuries or false evidential documents for visual variety.
+A change from pan_left to pan_right is not a new dramatic image.
+Three consecutive shots with the identical role and subject are blocked.
+Existing real prop focus flows into composition_director for 9:16 framing QA.
+Before production, inspect semantic_story.direction via story_builder's
+preproduction report. If a subject is absent, build an actual model with its
+appropriate provenance or redesign the shot; do not fall back to repeated offices.
+No video generation or release without explicit owner instruction.

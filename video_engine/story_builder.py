@@ -104,6 +104,10 @@ def build(script: dict, plan: dict) -> dict:
             # The director independently verifies provenance at render time.
             if isinstance(sp.get("narrative_evidence"), dict):
                 scene["narrative_evidence"] = sp["narrative_evidence"]
+        # Preserve the researched emotional/semantic reason for every shot.
+        # A pan or zoom alone is not a new visual storytelling beat.
+        if isinstance(sp.get("visual_story"), dict):
+            scene["visual_story"] = dict(sp["visual_story"])
         # Research and shot planning specify the actual material that must be
         # visible. A description alone never implies that a rig or object exists.
         if isinstance(sp.get("visual_requirements"), dict):
@@ -132,6 +136,7 @@ def build(script: dict, plan: dict) -> dict:
         "editorial_flags": {"minor_victim_reviewed": bool(plan.get("minor_victim_reviewed", False))},
         "provenance": {"created_by": "claude", "script_by": "chatgpt", "library_case": script["case_id"],
                        "asset_preflight_required": True,
+                       "visual_story_direction_required": plan.get("direction_contract_version") == 2,
                        "editorial_review": "library script verified by ChatGPT; storyboard by Claude"},
         "timing": "audio_led",
     }
@@ -152,6 +157,9 @@ def main() -> None:
     from .visual_progression import audit as audit_visual_progression
     report["episode_visual_progression"] = audit_visual_progression(sb)
     report["blocking"].extend(report["episode_visual_progression"]["blocking"])
+    from .semantic_story import direct as direct_story
+    sb, report["semantic_story_direction"] = direct_story(sb)
+    report["blocking"].extend(report["semantic_story_direction"]["blocking"])
     Path(a.out).write_text(json.dumps(sb, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     Path(a.out + ".preproduction.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -280,6 +280,23 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     log.log("asset_preproduction_pass", scenes=len(asset_report["scenes"]),
             required=asset_report["required"])
 
+    # A shot must show a real, source-anchored subject that serves its own
+    # storytelling purpose. Pass verified physical prop focus to compositor;
+    # reject meaninglessly recycled scenes independently of camera pattern.
+    from .semantic_story import direct as direct_story
+    sb, semantic_direction = direct_story(sb)
+    manifest["semantic_story_direction"] = semantic_direction
+    if semantic_direction["blocking"] and not plan_only:
+        manifest["errors"] = [
+            f"{x['code']}: {x['scene_id']}: {x['detail']}"
+            for x in semantic_direction["blocking"]
+        ]
+        log.log("semantic_story_direction_block", errors=manifest["errors"])
+        return finish("review_required")
+    for x in semantic_direction["review"]:
+        manifest["warnings"].append(
+            f"{x['code']} {x['scene_id']}: {x['detail']}")
+
     # Entire-episode visual narrative gate: no three identical pictures
     # in a row, even if each scene passes its isolated geometry audit.
     # Runs before voice, paid AI assets and Remotion.

@@ -343,5 +343,13 @@ def main():
         raise ValueError("Storyboard rejected by visual lint: "+"; ".join(f"{b['code']} {b['detail']}" for b in bad))
     target=Path(args.output);target.parent.mkdir(parents=True,exist_ok=True)
     target.write_text(json.dumps(sb,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print("Created SOURCE-ANCHORED candidate only:",sb["episode_id"])
+    # The FBI-text autobuilder intentionally produces draft sets, not approved
+    # cinematic coverage. Report *real* drawable subjects to the editor;
+    # never call a generic image with a camera push a production-ready shot.
+    from video_engine.semantic_story import direct as direct_story
+    _, direction = direct_story(sb)
+    report_path = target.with_name(target.stem + ".visual-readiness.json")
+    report_path.write_text(json.dumps(direction,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print("Created SOURCE-ANCHORED research candidate only; visual direction still requires editorial planning:",
+          sb["episode_id"])
 if __name__=="__main__":main()
