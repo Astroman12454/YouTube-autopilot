@@ -354,6 +354,9 @@ def verify_delivered_actions(sb: dict) -> dict:
     findings = []
     scenes = []
     strict = bool((sb.get("provenance") or {}).get("asset_preflight_required"))
+    natural_motion_required = (strict and
+        str(sb.get("content_profile") or "").lower() == "true_crime" and
+        len(sb.get("scenes") or []) >= 6)
     for sc in sb.get("scenes") or []:
         sid = sc.get("scene_id", "?")
         req = sc.get("visual_requirements") or {}
@@ -380,6 +383,23 @@ def verify_delivered_actions(sb: dict) -> dict:
                     findings.append(_issue("ASSET_STATIONARY_WALK", sid,
                                            f"{typ}: desplazamiento imperceptible o sin destino.",
                                            "Dar un trayecto transitable al personaje y revisar el rig."))
+                # Authored actor walks use normalized x coordinates over seconds.
+                # A tiny movement stretched across a whole 5-second shot looks
+                # like slow motion even when the animation technically moves.
+                # Check the *delivered* trajectory, never infer an unsourced walk.
+                if natural_motion_required and typ == "actor_walk" and distance >= .025:
+                    try:
+                        seconds = float(action.get("dur"))
+                    except (TypeError, ValueError):
+                        seconds = 0.0
+                    if seconds > 0 and distance / seconds < .10:
+                        findings.append(_issue(
+                            "ASSET_SLOW_WALK", sid,
+                            f"actor_walk advances {distance:.3f} normalized units "
+                            f"in {seconds:.2f}s ({distance / seconds:.3f}/s): unnatural slow movement.",
+                            "Shorten the authored walk, increase genuine traversed distance "
+                            "within the collision-free set, or replace the walk with a "
+                            "grounded non-walking action. Never globally accelerate the clip."))
         scenes.append({"scene_id": sid, "requested": sorted(planned),
                        "delivered": sorted(x for x in delivered if x)})
     return {"checked": strict, "scenes": scenes,
