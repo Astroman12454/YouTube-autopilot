@@ -103,7 +103,7 @@ def test_storyboard_report_never_predicts_views_or_likes():
     assert report["features"]["actor_action_mix"] == "low_action"
 
 
-def test_lake_bodom_episode_does_not_trigger_duplicate_film_block():
+def test_lake_bodom_episode_is_rejected_before_another_paid_render():
     import json
     from pathlib import Path
     target = (Path(__file__).resolve().parents[2] /
@@ -111,5 +111,65 @@ def test_lake_bodom_episode_does_not_trigger_duplicate_film_block():
     sb = json.loads(target.read_text(encoding="utf-8"))
     report = audit(sb)
     assert report["scene_count"] == 9
-    assert report["passed"], report["blocking"]
+    assert not report["passed"]
+    assert {"VSEQ_INFO_DENSITY", "VSEQ_NO_EVIDENCE",
+            "VSEQ_NO_ORIENTATION", "VSEQ_RECON_RUN"} <= issues(report)
     assert report["new_claim_count"] >= 8
+    assert report["information_coverage"]["explanatory_shots"] == 0
+
+
+def investigative_episode():
+    # Five grounded reconstructions interleaved with four *actual* explanatory
+    # modules, without synthesizing extra claims or inventing case evidence.
+    scenes = [shot(i, scene=f"set_{i}", motion="pan_left" if i % 2 else "pull")
+              for i in range(1, 10)]
+    scene_data = {
+        2: ("document", {"lines": ["A source-backed case detail"]}),
+        4: ("map", {"points": [{"label": "Recorded location", "x": .5, "y": .5}]}),
+        6: ("evidence_board", {"items": [{"type": "note", "text": "Verified case fact"}]}),
+        8: ("timeline", {"events": [{"date": "1960", "text": "Documented sequence"}]}),
+    }
+    for idx, (kind, board) in scene_data.items():
+        scenes[idx - 1]["shot_type"] = kind
+        scenes[idx - 1]["board"] = board
+    sb = episode(scenes)
+    sb["content_profile"] = "true_crime"
+    return sb
+
+
+def test_investigative_storyboard_with_four_supported_explainers_passes():
+    sb = investigative_episode()
+    unchanged = deepcopy(sb)
+    result = audit(sb)
+    assert sb == unchanged
+    assert result["passed"], result["blocking"]
+    assert result["information_coverage"]["explanatory_shots"] == 4
+    assert result["information_coverage"]["explanatory_share"] >= .4
+
+
+def test_empty_document_does_not_count_as_real_information():
+    sb = investigative_episode()
+    sb["scenes"][1]["board"] = {"title": "EVIDENCE"}
+    result = audit(sb)
+    assert not result["passed"]
+    assert "VSEQ_INFO_DENSITY" in issues(result)
+
+
+def test_long_reconstruction_streak_still_blocks_with_sufficient_evidence_elsewhere():
+    sb = investigative_episode()
+    # Concentrate explanation at the end instead of interleaving it.
+    for scene in sb["scenes"]:
+        scene.pop("board", None)
+        scene["shot_type"] = "reconstruction_3d"
+    for idx, kind, board in (
+        (5, "document", {"lines": ["Verified statement"]}),
+        (6, "map", {"points": [{"label": "Lake", "x": .5, "y": .5}]}),
+        (7, "timeline", {"events": [{"date": "1960", "text": "Event"}]}),
+        (8, "evidence_board", {"items": [{"type": "note", "text": "Recorded item"}]}),
+    ):
+        sb["scenes"][idx - 1]["shot_type"] = kind
+        sb["scenes"][idx - 1]["board"] = board
+    result = audit(sb)
+    assert not result["passed"]
+    assert "VSEQ_RECON_RUN" in issues(result)
+    assert "VSEQ_INFO_DENSITY" not in issues(result)
