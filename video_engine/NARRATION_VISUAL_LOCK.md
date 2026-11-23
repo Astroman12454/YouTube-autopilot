@@ -132,6 +132,12 @@ los elementos que **ya existen** en el renderizador.
 - `kind=prop`: la cámara se desplaza hacia la geometría existente cuando
   el narrador menciona el objeto, sin generar ni mover artificialmente un
   objeto o una persona.
+- `kind=actor_action`: la narración exige una **acción física
+  ya planificada y realmente entregada** (`id: actor_walk`, `actor_phone`,
+  `actor_write`, etc.). El motor comprueba que la acción comienza cerca
+  de la palabra pronunciada. No la sustituye por un zoom, no vuelve a
+  inventar movimientos, ni modifica trayectorias, colisiones o efectos de
+  contacto previamente validados.
 - `trigger` es opcional y contiene palabras literales de esa oración:
   `"phone call"`, `"did not exist"`, `"specific connection"`. Sin
   `trigger`, se utiliza el **primer término confirmado** de la frase.
