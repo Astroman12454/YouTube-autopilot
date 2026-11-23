@@ -161,12 +161,21 @@ FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 def make_cover(video: Path, title: str, at_s: float, dest: Path, width: int = 1080) -> Path | None:
     """Portada vertical: fotograma representativo + título grande arriba (para TikTok/Reels/miniatura)."""
     import textwrap
-    lines = textwrap.wrap((title or "").upper(), 16)[:4]
-    txt = dest.with_suffix(".txt")
-    txt.write_text("\n".join(lines), encoding="utf-8")
+    lines = textwrap.wrap(" ".join((title or "").upper().split()), 16)[:4]
     font = FONT_BOLD if Path(FONT_BOLD).exists() else ""
-    draw = (f"drawtext=textfile={txt}:fontfile={font}:fontsize=96:fontcolor=white:line_spacing=14:"
-            f"box=1:boxcolor=black@0.62:boxborderw=28:x=(w-text_w)/2:y=300") if lines else "null"
+    # Una línea por drawtext: algunas compilaciones de ffmpeg (con text_shaping/harfbuzz) dibujan el salto de
+    # línea de un textfile como un cuadrito "▯" al final de cada línea. Sin saltos, no hay glifo que falte.
+    size, step, top, pad = 96, 110, 300, 28
+    parts = []
+    if lines:
+        parts.append(f"drawbox=x=0:y={top - pad}:w=iw:h={len(lines) * step - (step - size) + 2 * pad}:"
+                     f"color=black@0.62:t=fill")
+    for i, line in enumerate(lines):
+        txt = dest.with_name(f"{dest.stem}_l{i}.txt")
+        txt.write_text(line, encoding="utf-8")
+        parts.append(f"drawtext=textfile={txt}:fontfile={font}:fontsize={size}:fontcolor=white:"
+                     f"x=(w-text_w)/2:y={top + i * step}")
+    draw = ",".join(parts) if parts else "null"
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{max(0.0, at_s):.2f}", "-i", str(video), "-frames:v", "1",
            "-vf", f"scale={width}:-2,eq=contrast=1.08:saturation=1.1,{draw}", "-q:v", "2", str(dest)]
     try:
@@ -174,3 +183,6 @@ def make_cover(video: Path, title: str, at_s: float, dest: Path, width: int = 10
         return dest
     except Exception:  # noqa: BLE001 — la portada es opcional
         return None
+    finally:
+        for f in dest.parent.glob(f"{dest.stem}_l*.txt"):
+            f.unlink(missing_ok=True)
