@@ -23,6 +23,7 @@ export type Board2DProps = {
   events?: { date: string; text: string }[];            // timeline
   lines?: string[];          // document: líneas mecanografiadas
   type_reveal?: boolean;     // opt-in: revelado tecla a tecla, con SFX por carácter visible
+  display_mode?: "survivor_status";  // sourced victim/survivor outcome infographic, no faux portraits
   stamp?: string | null;     // document: sello
   date?: { month: string; day: string; year: string } | null;  // calendar
   title?: string | null;
@@ -219,6 +220,81 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
   // gate, never inferred from an untrusted numeric board.links array.
   if (props.narrative_v2?.version === 2)
     return <NarrativeEvidence data={props.narrative_v2} duration_s={props.duration_s} />;
+  // A four-person outcome is an EXPLANATION, not four recycled sticky notes.
+  // This is opt-in and reads only the explicitly supplied, source-checked
+  // items. Never invent names, likenesses, who was where or a culprit.
+  if (props.display_mode === "survivor_status" && props.shot_type === "evidence_board"
+      && props.items?.length === 4
+      && props.items.filter(x => /died|killed|survived/i.test(x.text)).length === 4) {
+    const outcomes = props.items;
+    const beatGap = Math.max(7, Math.min(15,
+      Math.floor(durationInFrames / Math.max(5, outcomes.length + 3))));
+    const countDied = outcomes.filter(x => /died|killed/i.test(x.text)).length;
+    const countSurvived = outcomes.filter(x => /survived/i.test(x.text)).length;
+    return <AbsoluteFill style={{background:"radial-gradient(ellipse at 52% 43%,#254451,#0b1824 75%)",
+      overflow:"hidden",fontFamily:HAND,color:"#eee6d8"}}>
+      <AbsoluteFill style={{opacity:.12,backgroundImage:
+        "repeating-linear-gradient(0deg,transparent 0 86px,#a5ccd3 88px 90px)"}}/>
+      <div style={{position:"absolute",top:125,left:88,fontSize:24,letterSpacing:4,
+        fontWeight:800,color:"#80c4c2"}}>ORYNAX / CASE OUTCOMES</div>
+      <div style={{position:"absolute",top:220,left:84,right:84,fontSize:70,
+        fontWeight:900,lineHeight:1.06,textTransform:"uppercase"}}>{props.title||"FOUR CAMPERS"}</div>
+      <div style={{position:"absolute",left:90,top:330,width:900,height:4,
+        background:"#caa16f"}}/>
+      <div style={{position:"absolute",left:88,right:88,top:382,padding:"24px 18px",
+        border:"2px solid #41606c",background:"#142e3a",borderRadius:22,
+        textAlign:"center",fontSize:44,fontWeight:900}}>
+        <span style={{color:"#ed9584"}}>{countDied} DIED</span>
+        <span style={{color:"#668a8f",padding:"0 26px"}}> / </span>
+        <span style={{color:"#80d2be"}}>{countSurvived} SURVIVED</span>
+      </div>
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920"
+        style={{position:"absolute",inset:0,pointerEvents:"none"}}>
+        <path d="M 540 505 V 553 M 310 553 H 770 M 310 553 V 603 M 770 553 V 603"
+          fill="none" stroke="#c6a16f" strokeWidth={7} opacity={.72}
+          strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M 540 553 V 1000 M 310 1000 H 770 M 310 1000 V 1030 M 770 1000 V 1030"
+          fill="none" stroke="#c6a16f" strokeWidth={5} opacity={.22}
+          strokeLinecap="round" strokeLinejoin="round"/>
+      </svg>
+      {outcomes.map((item,idx)=>{
+        const isSurvivor=/survived/i.test(item.text);
+        const accent=isSurvivor?"#78cbb5":"#d47b75";
+        const on=Math.max(0,Math.min(1,spring({frame:frame-5-idx*beatGap,
+          fps,config:{damping:14,stiffness:140}})));
+        const left=idx%2===0?86:554, top=idx<2?617:1070;
+        return <div key={idx} style={{position:"absolute",left,top,width:442,height:408,
+          border:"4px solid "+accent,borderRadius:25,boxSizing:"border-box",
+          boxShadow:"0 14px 45px #0008",background:isSurvivor?"#173c3c":"#39282d",
+          opacity:on,transform:`translateY(${(1-on)*45}px) scale(${.93+.07*on})`,
+          display:"flex",flexDirection:"column",alignItems:"center"}}>
+          <div style={{fontSize:23,fontWeight:800,letterSpacing:3,color:"#e9dfd1",
+            marginTop:26}}>ANONYMOUS CAMPER</div>
+          <svg width="190" height="190" viewBox="0 0 190 190"
+            style={{marginTop:14}}>
+            <circle cx="95" cy="63" r="44" fill="#b6b9b3" stroke="#101f27" strokeWidth="7"/>
+            <path d="M 18 187 Q 20 119 95 121 Q 170 119 172 187 Z"
+              fill="#a2a9a5" stroke="#101f27" strokeWidth="7"/>
+            <circle cx="95" cy="95" r="85" fill="none" stroke={accent}
+              strokeWidth="6" opacity={.3}/>
+          </svg>
+          <div style={{fontSize:45,fontWeight:950,lineHeight:1.06,
+            color:accent,letterSpacing:1,textAlign:"center",marginTop:15}}>
+            {isSurvivor?"SURVIVED":"DIED"}
+          </div>
+          <div style={{fontFamily:"'DejaVu Sans Mono',monospace",fontSize:20,
+            color:"#b3c3c1",marginTop:8}}>{item.text.split(":")[0]}</div>
+        </div>;
+      })}
+      <div style={{position:"absolute",left:95,right:95,top:1586,
+        borderTop:"2px solid #476876",paddingTop:42,textAlign:"center",
+        fontFamily:"'DejaVu Sans Mono',monospace",letterSpacing:1,
+        fontSize:24,color:"#c6d0cf"}}>SOURCE-BACKED OUTCOMES • ILLUSTRATIVE ICONS</div>
+      <div style={{position:"absolute",left:92,right:92,bottom:102,
+        textAlign:"center",fontSize:19,letterSpacing:2,
+        color:"#95aeb3"}}>NOT IDENTIFIABLE PORTRAITS · NOT ORIGINAL EVIDENCE</div>
+    </AbsoluteFill>;
+  }
   if (props.evidence_family === "map_pins") return <EvidenceMap {...props} />;
   if (props.evidence_family === "archive_newspaper") return <EvidenceNewspaper {...props} />;
   if (props.evidence_family === "person_sheet") return <EvidencePerson {...props} />;
