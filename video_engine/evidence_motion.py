@@ -65,7 +65,14 @@ def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
         def node_frame(node, fallback):
             return timed.get((node.get("id"), node.get("claim_id")), fallback)
         def relation_frame():
-            return max(f2, *(frame+12 for frame in timed.values())) if timed else f2
+            # A line/contradiction is a separate SOURCE-VERIFIED claim; it has
+            # its own spoken cue, not just a 65%-of-shot generic reveal.
+            for cue in v2.get("narration_cues") or []:
+                if isinstance(cue, dict) and cue.get("relation_id") is not None:
+                    frame = cue.get("frame")
+                    if type(frame) is int and 0 <= frame < total:
+                        return frame
+            return f2
         if module == "timeline_build":
             # Match the real GSAP reveal onset, not the old 13-frame cascade.
             chronological = sorted(nodes, key=lambda n: (n.get("meta") or {}).get("order", 999))
