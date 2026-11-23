@@ -95,8 +95,9 @@ def check(sb: dict) -> dict:
     if original.get("content_profile") == "true_crime":
         original["provenance"]["narration_visual_lock_required"] = True
     try:
-        _, readiness = readiness_run(original)
+        prepared, readiness = readiness_run(original)
     except Exception as exc:
+        prepared = {}
         # Never issue an apparently valid receipt if one validator crashes.
         readiness = {"ready_for_render": False, "blocking": [{
             "code": "PREPRODUCTION_CHECK_ERROR", "scene_id": "episode",
@@ -114,13 +115,17 @@ def check(sb: dict) -> dict:
             "fix": "Write and verify the script BEFORE authoring audiovisual resources.",
         })
     scenes = []
+    prepared_scenes = {sc.get("scene_id"): sc
+                       for sc in prepared.get("scenes") or []
+                       if isinstance(sc, dict)}
     for sc in original.get("scenes") or []:
         if not isinstance(sc, dict):
             continue
         sid = sc.get("scene_id") or "?"
         required = sc.get("visual_requirements") or {}
         required = required if isinstance(required, dict) else {}
-        st = sc.get("staging") or {}
+        staged = prepared_scenes.get(sid) or sc
+        st = staged.get("staging") or {}
         spec = st.get("spec") or {}
         physical = {x.get("type") for x in spec.get("items") or []
                     if isinstance(x, dict) and isinstance(x.get("type"), str)}
