@@ -1076,7 +1076,8 @@
     "test_only": true,
     "publication_allowed": false,
     "library_case": "lake-bodom-1960",
-    "test_scope": "Private first-cut publishing-candidate evaluation. Must pass sound/motion/visual QA and owner approval; NEVER autopublish."
+    "test_scope": "Private first-cut publishing-candidate evaluation. Must pass sound/motion/visual QA and owner approval; NEVER autopublish.",
+    "experimental_only": true
   },
   "timing": "fixed"
 }
