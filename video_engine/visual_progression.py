@@ -96,11 +96,46 @@ def _band(n: int) -> str:
     return "one" if n <= 1 else "two_three" if n <= 3 else "four_plus"
 
 
+# A sourced explanation is different from an atmospheric reconstruction.
+# Existing evidence/director validators check factual attribution and renderability;
+# this sequence gate ensures those modules are actually present in the edit.
+INFO_FIELDS = {
+    "document": "lines", "evidence_board": "items",
+    "timeline": "events", "map": "points", "calendar": "date",
+}
+
+
+def _information_scene(scene: dict) -> bool:
+    shot = scene.get("shot_type")
+    if shot not in INFO_FIELDS:
+        return False
+    board = scene.get("board") or {}
+    v2 = scene.get("narrative_evidence") or {}
+    return bool(board.get(INFO_FIELDS[shot]) or (
+        isinstance(v2, dict) and v2.get("objective") and v2.get("nodes")))
+
+
+def _information_purposes(scene: dict) -> set[str]:
+    """Find *planned*, visible fact presentation; do not fabricate proof."""
+    if not _information_scene(scene):
+        return set()
+    shot = scene.get("shot_type")
+    objective = (scene.get("narrative_evidence") or {}).get("objective")
+    purposes = set()
+    if shot in ("document", "evidence_board") or objective in (
+            "explain", "reveal", "connect", "compare"):
+        purposes.add("evidence")
+    if shot in ("map", "timeline", "calendar") or objective in (
+            "locate", "sequence", "connect", "compare"):
+        purposes.add("orientation")
+    return purposes
+
+
 def audit(storyboard: dict) -> dict:
     """Return a non-mutating, case-aware 9:16 sequence edit plan.
 
-    Only severe objectively identical runs block a strict production.
-    Editorial choices stay review-only, never force arbitrary visual noise.
+    Strict, long true-crime edits also require sourced explanatory coverage:
+    varied scenery alone cannot make a forensic documentary understandable.
     """
     scenes = sorted(storyboard.get("scenes") or [],
                     key=lambda sc: _number(sc.get("order"), 0))
@@ -123,6 +158,9 @@ def audit(storyboard: dict) -> dict:
     camera_modes: list[str] = []
     active_count = 0
     exterior_count = 0
+    information_beats: list[dict] = []
+    reconstruction_run = 0
+    longest_reconstruction_run = 0
 
     for i, sc in enumerate(scenes):
         sid = str(sc.get("scene_id") or f"scene_{i+1}")
@@ -137,10 +175,15 @@ def audit(storyboard: dict) -> dict:
         existing = _claims(sc, by_scene)
         fresh = existing - seen_claims
         seen_claims.update(existing)
-        has_info = shot != "reconstruction_3d" and bool(
-            sc.get("narrative_evidence") or
-            any((sc.get("board") or {}).get(k) for k in (
-                "items", "lines", "points", "events", "date")))
+        has_info = _information_scene(sc) and bool(existing)
+        if has_info:
+            information_beats.append({
+                "scene_id": sid, "shot_type": shot,
+                "purposes": sorted(_information_purposes(sc)),
+                "duration_s": max(0., _number(sc.get("duration_s"), 0.)),
+            })
+        reconstruction_run = reconstruction_run + 1 if shot == "reconstruction_3d" else 0
+        longest_reconstruction_run = max(longest_reconstruction_run, reconstruction_run)
         change = identity != prev_identity
         setting_change = stage != prev_stage
         visible_motion = bool(acts) or camera_mode not in (
@@ -198,6 +241,40 @@ def audit(storyboard: dict) -> dict:
         previous_actions = acts
 
     n = len(scenes)
+    # This policy is intentionally scoped. A quiet experimental sequence or a
+    # short artistic film must not be forced into a fake evidence-board format.
+    true_crime = (strict and n >= 6 and
+                  str(storyboard.get("content_profile") or "").lower() == "true_crime")
+    planned_seconds = sum(max(0., _number(sc.get("duration_s"), 0.)) for sc in scenes)
+    informative_seconds = sum(x["duration_s"] for x in information_beats)
+    info_share = informative_seconds / planned_seconds if planned_seconds else 0.
+    if true_crime:
+        required = max(2, (2 * n + 4) // 5)  # ceil(40% of scene count)
+        if len(information_beats) < required or info_share + 1e-8 < .4:
+            issues.append(_issue(
+                "VSEQ_INFO_DENSITY", str(scenes[-1].get("scene_id")), "blocking",
+                f"Only {len(information_beats)}/{n} sourced explanatory shots "
+                f"({info_share:.0%} of planned runtime); 40% is required "
+                "for a long investigative true-crime short.",
+                "Replace atmospheric shots with sourced, renderable case-file, "
+                "evidence-board, chronology or geographic explanations; never invent evidence."))
+        if not any("evidence" in x["purposes"] for x in information_beats):
+            issues.append(_issue(
+                "VSEQ_NO_EVIDENCE", str(scenes[-1].get("scene_id")), "blocking",
+                "No sourced document or evidence explanation appears on screen.",
+                "Show verified case facts in an evidence board or document; "
+                "mark reconstructed visuals as illustrative."))
+        if not any("orientation" in x["purposes"] for x in information_beats):
+            issues.append(_issue(
+                "VSEQ_NO_ORIENTATION", str(scenes[-1].get("scene_id")), "blocking",
+                "No source-backed timeline, geographic orientation or relationship diagram.",
+                "Use an attributed map, chronology or verified facts relationship diagram."))
+        if longest_reconstruction_run > 3:
+            issues.append(_issue(
+                "VSEQ_RECON_RUN", str(scenes[-1].get("scene_id")), "blocking",
+                f"{longest_reconstruction_run} reconstruction shots in a row; "
+                "the investigation stops being visually explained.",
+                "Interleave explanatory sequences where the narration actually introduces evidence."))
     # Long visually uniform passages are editorial review, not proof of a
     # problem: e.g. an extended quiet reconstruction can be artistically right.
     if n >= 5 and max(Counter(stages).values(), default=0) >= max(4, int(n * .72)):
@@ -229,6 +306,12 @@ def audit(storyboard: dict) -> dict:
         "review": [x for x in issues if x["severity"] != "blocking"],
         "scene_count": n, "longest_identical_run": longest_identical,
         "new_claim_count": len(seen_claims), "beats": beats,
+        "information_coverage": {
+            "required": true_crime, "explanatory_shots": len(information_beats),
+            "explanatory_share": round(info_share, 3),
+            "longest_reconstruction_run": longest_reconstruction_run,
+            "beats": information_beats,
+        },
         "features": features,
         "score": max(0, 100 - 35 * len(blockers) -
                      10 * len(issues) + 10 * len(blockers)),
