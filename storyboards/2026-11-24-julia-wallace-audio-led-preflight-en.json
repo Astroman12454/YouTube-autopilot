@@ -86,7 +86,7 @@
     },
     {
       "claim_id": "c03",
-      "text": "The caller used the name R. M. Qualtrough.",
+      "text": "The caller used the name Qualtrough.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -97,7 +97,7 @@
     },
     {
       "claim_id": "c04",
-      "text": "The appointment was given as 25 Menlove Gardens East.",
+      "text": "The appointment address was 25 Menlove Gardens East.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -108,7 +108,7 @@
     },
     {
       "claim_id": "c05",
-      "text": "There was no Menlove Gardens East in Liverpool.",
+      "text": "Menlove Gardens East did not exist.",
       "status": "verified_fact",
       "impact": "high",
       "source_ids": [
@@ -130,7 +130,7 @@
     },
     {
       "claim_id": "c07",
-      "text": "On January 20, Wallace returned home to find Julia Wallace murdered.",
+      "text": "Wallace returned home to find Julia murdered.",
       "status": "verified_fact",
       "impact": "high",
       "source_ids": [
@@ -141,7 +141,7 @@
     },
     {
       "claim_id": "c08",
-      "text": "Police traced the call to a public telephone box about 400 yards from the Wallace home.",
+      "text": "The call came from a public telephone box about 400 yards from Wallace's home.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -152,7 +152,7 @@
     },
     {
       "claim_id": "c09",
-      "text": "William Wallace was convicted of Julia Wallace's murder in April 1931.",
+      "text": "Wallace was convicted in April 1931.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -163,7 +163,7 @@
     },
     {
       "claim_id": "c10",
-      "text": "In May 1931, the Court of Criminal Appeal overturned Wallace's conviction.",
+      "text": "In May 1931, an appeal court overturned his conviction.",
       "status": "verified_fact",
       "impact": "high",
       "source_ids": [
@@ -174,7 +174,7 @@
     },
     {
       "claim_id": "c11",
-      "text": "Julia Wallace's murder remains unsolved; the killer was not conclusively identified.",
+      "text": "Julia's murder remains unsolved.",
       "status": "verified_fact",
       "impact": "high",
       "source_ids": [
@@ -207,7 +207,7 @@
     },
     {
       "claim_id": "c14",
-      "text": "The caller who used the name Qualtrough was never identified.",
+      "text": "The caller remained unidentified.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -258,21 +258,21 @@
     "music": "dread",
     "violence_level": "none",
     "global_negative": "gore, blood, weapons, bodies, physical violence, identifiable killer, suspect likeness, fabricated archival photo, period anachronism, modern phone, red-string boards, irrelevant red circles, unreadable text",
-    "hook_text": "A CALL. AN ADDRESS THAT DID NOT EXIST."
+    "hook_text": "ONE CALL. A STREET THAT DID NOT EXIST."
   },
   "narration": {
-    "full_text": "It began with a mysterious telephone call. Wallace arrived at his chess club. The message was written on an envelope. The caller gave the name Qualtrough. His appointment was at 25 Menlove Gardens East. Wallace wrote the address in his diary. Wallace went looking for Menlove Gardens East. But Menlove Gardens East did not exist. Wallace arrived back at his home. He returned home and discovered Julia had been murdered. Investigators traced the telephone call to a public box. It was about four hundred yards from Wallace's home. Wallace stood trial for Julia's murder. Wallace was convicted in April 1931. But the Court of Criminal Appeal overturned his conviction. Julia's murder remains unsolved. Who made the call—and who killed her?",
+    "full_text": "A phone call began the mystery. Wallace reached his chess club. The message was written on an envelope. The caller used the name Qualtrough. The address: 25 Menlove Gardens East. Wallace wrote it in his diary. He went looking for the address. But that street did not exist. Wallace arrived home. He found Julia had been murdered. Police traced the call to a public telephone box. Four hundred yards from Wallace's home. Wallace stood trial for murder. Convicted in April 1931. In May, the court overturned it. Julia's murder remains unsolved. Who made the call? Who killed her?",
     "segments": [
       {
         "scene_id": "s01",
-        "text": "It began with a mysterious telephone call.",
+        "text": "A phone call began the mystery.",
         "claim_ids": [
           "c02"
         ]
       },
       {
         "scene_id": "s02",
-        "text": "Wallace arrived at his chess club.",
+        "text": "Wallace reached his chess club.",
         "claim_ids": [
           "c12"
         ]
@@ -286,77 +286,77 @@
       },
       {
         "scene_id": "s04",
-        "text": "The caller gave the name Qualtrough.",
+        "text": "The caller used the name Qualtrough.",
         "claim_ids": [
           "c03"
         ]
       },
       {
         "scene_id": "s05",
-        "text": "His appointment was at 25 Menlove Gardens East.",
+        "text": "The address: 25 Menlove Gardens East.",
         "claim_ids": [
           "c04"
         ]
       },
       {
         "scene_id": "s06",
-        "text": "Wallace wrote the address in his diary.",
+        "text": "Wallace wrote it in his diary.",
         "claim_ids": [
           "c16"
         ]
       },
       {
         "scene_id": "s07",
-        "text": "Wallace went looking for Menlove Gardens East.",
+        "text": "He went looking for the address.",
         "claim_ids": [
           "c13"
         ]
       },
       {
         "scene_id": "s08",
-        "text": "But Menlove Gardens East did not exist.",
+        "text": "But that street did not exist.",
         "claim_ids": [
           "c05"
         ]
       },
       {
         "scene_id": "s09",
-        "text": "Wallace arrived back at his home.",
+        "text": "Wallace arrived home.",
         "claim_ids": [
           "c07"
         ]
       },
       {
         "scene_id": "s10",
-        "text": "He returned home and discovered Julia had been murdered.",
+        "text": "He found Julia had been murdered.",
         "claim_ids": [
           "c07"
         ]
       },
       {
         "scene_id": "s11",
-        "text": "Investigators traced the telephone call to a public box.",
+        "text": "Police traced the call to a public telephone box.",
         "claim_ids": [
           "c08"
         ]
       },
       {
         "scene_id": "s12",
-        "text": "It was about four hundred yards from Wallace's home.",
+        "text": "Four hundred yards from Wallace's home.",
         "claim_ids": [
           "c08"
         ]
       },
       {
         "scene_id": "s13",
-        "text": "Wallace stood trial for Julia's murder.",
+        "text": "Wallace stood trial for murder.",
         "claim_ids": [
           "c17"
         ]
       },
       {
         "scene_id": "s14",
-        "text": "Wallace was convicted in April 1931. But the Court of Criminal Appeal overturned his conviction.",
+        "text": "Convicted in April 1931. In May, the court overturned it.",
         "claim_ids": [
           "c09",
           "c10"
@@ -364,7 +364,7 @@
       },
       {
         "scene_id": "s15",
-        "text": "Julia's murder remains unsolved. Who made the call—and who killed her?",
+        "text": "Julia's murder remains unsolved. Who made the call? Who killed her?",
         "claim_ids": [
           "c11",
           "c14"
@@ -425,7 +425,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "It began with a mysterious telephone call.",
+            "quote": "A phone call began the mystery.",
             "claim_ids": [
               "c02"
             ],
@@ -435,14 +435,14 @@
                 "kind": "prop",
                 "id": "phone",
                 "claim_id": "c02",
-                "trigger": "telephone call"
+                "trigger": "phone call"
               }
             ]
           }
         ]
       },
       "pacing": {
-        "min_readable_s": 3,
+        "min_readable_s": 2.2,
         "purpose": "visual_explanation"
       }
     },
@@ -498,7 +498,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "Wallace arrived at his chess club.",
+            "quote": "Wallace reached his chess club.",
             "claim_ids": [
               "c12"
             ],
@@ -515,7 +515,7 @@
         ]
       },
       "pacing": {
-        "min_readable_s": 3,
+        "min_readable_s": 2.2,
         "purpose": "visual_explanation"
       }
     },
@@ -581,14 +581,14 @@
                 "kind": "prop",
                 "id": "written_message_envelope",
                 "claim_id": "c15",
-                "trigger": "written on an envelope"
+                "trigger": "envelope"
               }
             ]
           }
         ]
       },
       "pacing": {
-        "min_readable_s": 2.8,
+        "min_readable_s": 2.4,
         "purpose": "visual_explanation"
       }
     },
@@ -661,7 +661,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "The caller gave the name Qualtrough.",
+            "quote": "The caller used the name Qualtrough.",
             "claim_ids": [
               "c03"
             ],
@@ -678,7 +678,7 @@
         ]
       },
       "pacing": {
-        "min_readable_s": 2.9000000000000004,
+        "min_readable_s": 2.4,
         "purpose": "visual_explanation"
       }
     },
@@ -751,7 +751,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "His appointment was at 25 Menlove Gardens East.",
+            "quote": "The address: 25 Menlove Gardens East.",
             "claim_ids": [
               "c04"
             ],
@@ -761,14 +761,14 @@
                 "kind": "evidence_node",
                 "id": "n_destination",
                 "claim_id": "c04",
-                "trigger": "25 Menlove Gardens East"
+                "trigger": "address"
               }
             ]
           }
         ]
       },
       "pacing": {
-        "min_readable_s": 3.1,
+        "min_readable_s": 2.4,
         "purpose": "visual_explanation"
       }
     },
@@ -818,7 +818,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "Wallace wrote the address in his diary.",
+            "quote": "Wallace wrote it in his diary.",
             "claim_ids": [
               "c16"
             ],
@@ -835,7 +835,7 @@
         ]
       },
       "pacing": {
-        "min_readable_s": 3.2,
+        "min_readable_s": 2.4,
         "purpose": "visual_explanation"
       },
       "staging": {
@@ -935,7 +935,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "Wallace went looking for Menlove Gardens East.",
+            "quote": "He went looking for the address.",
             "claim_ids": [
               "c13"
             ],
@@ -952,7 +952,7 @@
         ]
       },
       "pacing": {
-        "min_readable_s": 4,
+        "min_readable_s": 2.9,
         "purpose": "visual_explanation"
       }
     },
@@ -1025,7 +1025,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "But Menlove Gardens East did not exist.",
+            "quote": "But that street did not exist.",
             "claim_ids": [
               "c05"
             ],
@@ -1042,7 +1042,7 @@
         ]
       },
       "pacing": {
-        "min_readable_s": 3.1,
+        "min_readable_s": 2.5,
         "purpose": "visual_explanation"
       }
     },
@@ -1090,7 +1090,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "Wallace arrived back at his home.",
+            "quote": "Wallace arrived home.",
             "claim_ids": [
               "c07"
             ],
@@ -1107,7 +1107,7 @@
         ]
       },
       "pacing": {
-        "min_readable_s": 2.8,
+        "min_readable_s": 2.2,
         "purpose": "visual_explanation"
       },
       "staging": {
@@ -1208,7 +1208,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "He returned home and discovered Julia had been murdered.",
+            "quote": "He found Julia had been murdered.",
             "claim_ids": [
               "c07"
             ],
@@ -1225,7 +1225,7 @@
         ]
       },
       "pacing": {
-        "min_readable_s": 3.9000000000000004,
+        "min_readable_s": 2.7,
         "purpose": "visual_explanation"
       }
     },
@@ -1281,7 +1281,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "Investigators traced the telephone call to a public box.",
+            "quote": "Police traced the call to a public telephone box.",
             "claim_ids": [
               "c08"
             ],
@@ -1291,14 +1291,14 @@
                 "kind": "prop",
                 "id": "early_public_call_box",
                 "claim_id": "c08",
-                "trigger": "telephone call"
+                "trigger": "telephone box"
               }
             ]
           }
         ]
       },
       "pacing": {
-        "min_readable_s": 4,
+        "min_readable_s": 3,
         "purpose": "visual_explanation"
       }
     },
@@ -1369,7 +1369,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "It was about four hundred yards from Wallace's home.",
+            "quote": "Four hundred yards from Wallace's home.",
             "claim_ids": [
               "c08"
             ],
@@ -1379,14 +1379,14 @@
                 "kind": "evidence_node",
                 "id": "n_distance",
                 "claim_id": "c08",
-                "trigger": "four hundred yards"
+                "trigger": "yards"
               }
             ]
           }
         ]
       },
       "pacing": {
-        "min_readable_s": 3.7,
+        "min_readable_s": 2.8,
         "purpose": "visual_explanation"
       }
     },
@@ -1434,7 +1434,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "Wallace stood trial for Julia's murder.",
+            "quote": "Wallace stood trial for murder.",
             "claim_ids": [
               "c17"
             ],
@@ -1451,7 +1451,7 @@
         ]
       },
       "pacing": {
-        "min_readable_s": 2.9000000000000004,
+        "min_readable_s": 2.2,
         "purpose": "visual_explanation"
       },
       "staging": {
@@ -1561,7 +1561,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "Wallace was convicted in April 1931.",
+            "quote": "Convicted in April 1931.",
             "claim_ids": [
               "c09"
             ],
@@ -1576,7 +1576,7 @@
             ]
           },
           {
-            "quote": "But the Court of Criminal Appeal overturned his conviction.",
+            "quote": "In May, the court overturned it.",
             "claim_ids": [
               "c10"
             ],
@@ -1593,7 +1593,7 @@
         ]
       },
       "pacing": {
-        "min_readable_s": 7.5,
+        "min_readable_s": 6.6,
         "purpose": "visual_explanation"
       }
     },
@@ -1699,10 +1699,9 @@
             ]
           },
           {
-            "quote": "Who made the call—and who killed her?",
+            "quote": "Who made the call?",
             "claim_ids": [
-              "c14",
-              "c11"
+              "c14"
             ],
             "anchors": [
               {
@@ -1711,20 +1710,28 @@
                 "id": "n_caller",
                 "claim_id": "c14",
                 "trigger": "Who made the call"
-              },
+              }
+            ]
+          },
+          {
+            "quote": "Who killed her?",
+            "claim_ids": [
+              "c11"
+            ],
+            "anchors": [
               {
                 "function": "unresolved",
                 "kind": "evidence_node",
                 "id": "n_killer",
                 "claim_id": "c11",
-                "trigger": "who killed her"
+                "trigger": "Who killed her"
               }
             ]
           }
         ]
       },
       "pacing": {
-        "min_readable_s": 5.9,
+        "min_readable_s": 5.6,
         "purpose": "visual_explanation"
       }
     }
@@ -1770,7 +1777,7 @@
     "publication_allowed": false,
     "asset_preflight_required": true,
     "narration_visual_lock_required": true,
-    "test_scope": "AUTHORIZED PRIVATE PREVIEW ONLY (owner said VAMOS). Run source/resource preflight before TTS; no publication; no paid images or cloud video. Estimated voice budget capped at USD 0.02.",
+    "test_scope": "SHORTENED, OWNER-AUTHORIZED PRIVATE PREVIEW ONLY; 15 source-backed shots; do not publish; resource/estimated pacing must pass before voice generation.",
     "based_on": "2026-11-23-julia-wallace-telephone-01-en",
     "private_preview_owner_authorized_on": "2026-11-24"
   },
