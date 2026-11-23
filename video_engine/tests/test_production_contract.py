@@ -25,7 +25,8 @@ def sample():
                     "visual_requirements": {
                         "recipe": "lake_campsite", "props": ["tent", "pine"],
                         "cast_ids": ["investigator"], "actions": ["actor_walk"],
-                        "sound_cues": ["water_lap"]}}]}
+                        "sound_cues": ["water_lap"],
+                        "evidence_claim_ids": ["c1"]}}]}
 
 
 def codes(report):
