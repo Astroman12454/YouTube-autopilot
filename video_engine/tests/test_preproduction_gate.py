@@ -114,7 +114,7 @@ def test_authorize_requires_explicit_owner_action(monkeypatch):
     permit=gate.authorize(sb,report,"INICIAR")
     assert permit["status"]==gate.APPROVAL_MARKER
     assert permit["publish_authorized"] is False
-    assert permit["permission"]=="ONE_VIDEO_RENDER_ONLY"
+    assert permit["permission"]=="EPISODE_RENDER_ONLY"
 
 
 def test_real_start_requires_owner_receipt_not_just_passed_static_tests(monkeypatch):
