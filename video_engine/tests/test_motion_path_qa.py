@@ -44,7 +44,7 @@ def test_actor_cannot_cross_a_full_desk_at_same_depth():
 
 
 def test_actor_can_approach_desk_without_traversing_it():
-    rep=report(scene(start=.25, end=.4))
+    rep=report(scene(start=.25, end=.4, object_x=.8))
     assert rep["safe_for_render"], rep
 
 
@@ -87,3 +87,24 @@ def test_no_mutation_of_original_evidence_objects():
     frozen=deepcopy(sb)
     audit(sb,{"s01":5})
     assert sb==frozen
+
+
+def test_renderer_rewrite_of_walk_path_fails_before_soundtrack_is_composed():
+    # The stage guardian would stop the actor in front of the furniture.
+    # This must be caught before its old footsteps/camera are rendered.
+    rep=report(scene(start=.25, end=.57, object_x=.65))
+    assert "PATH_STAGE_GUARD_REWRITE" in codes(rep)
+    assert not rep["safe_for_render"]
+
+
+def test_foreground_lane_can_walk_in_front_of_tent_without_collision():
+    sc=scene(start=.35,end=.55,object_type="tent",object_x=.53,y=.78)
+    rep=report(sc)
+    assert rep["safe_for_render"],rep
+
+
+def test_walk_spawning_inside_tent_footprint_is_rejected_if_not_in_foreground():
+    sc=scene(start=.43,end=.53,object_type="tent",object_x=.53,y=.725)
+    rep=report(sc)
+    assert "PATH_INSIDE_SOLID" in codes(rep)
+    assert not rep["safe_for_render"]
