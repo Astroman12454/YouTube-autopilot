@@ -95,3 +95,16 @@ Existing evidence_board/document animations remain handled by evidence_motion;
 never overlay or double-sound a separate evidence module.
 
 No new videos may be rendered or uploaded until explicitly requested.
+
+## Continuity-aware cut planning
+
+When two consecutive shots ACTUALLY depict the same physical room/lakeshore
+at the same point in the story, assign the SAME nonempty
+staging.continuity_id in both shot plans. Do not assign shared IDs merely
+because scenes use the same generic recipe (e.g. two forest paths). Keep
+lighting time, rain and physical practical light consistent unless sourced
+narration establishes a change. Explicit continuity IDs allow the final
+RGB-frame cut gate to identify unexplained black flashes and exposure jumps.
+Do not smooth every visual cut by adding fades or dramatic whooshes: a hard
+cut to another location can deliberately contrast color or light.
+The model should NEVER claim a cut has been inspected before the MP4 exists.
