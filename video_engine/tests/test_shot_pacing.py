@@ -56,6 +56,10 @@ def test_short_and_long_shots_from_same_old_six_second_template():
 def test_a_9_second_information_hold_is_allowed_without_9_second_narration():
     sb = episode()
     scene = sb["scenes"][1]
+    # A shorter factual display is otherwise readable in less than 9s:
+    # the explicit editorial hold is an independent option.
+    for claim in sb["claims"]:
+        claim["text"] = "The case date was recorded."
     scene["pacing"] = {"min_readable_s": 9.0, "purpose": "visual_explanation"}
     result = choose_shot_pace(sb, scene, [4.0])
     assert result.duration_s >= 9.0
