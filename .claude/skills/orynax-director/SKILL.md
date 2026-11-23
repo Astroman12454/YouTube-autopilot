@@ -19,8 +19,13 @@ output and, when needed, writes explicit overrides that respect its schema.
   (archive light table, silent film, satellite briefing, dossier) mapped to Remotion. Project rules win on conflict.
 
 ## Workflow
-1. **Map sentences to shots.** One sentence = one shot (`timing: "audio_led"`). Most shots `reconstruction_3d`;
-   at most 3 panels (title_card, calendar, document, evidence_board, map, timeline) and only with claim-backed text.
+1. **Map the exact spoken phrases to concrete visual beats.** Keep `timing: "audio_led"`,
+   but do not force one sentence = exactly one shot or a six-second shot. A 3-second
+   reconstruction may share a film with a 9-second evidence explanation. One
+   shot may contain multiple sentences ONLY when each has its own
+   `narration_visual_lock.beats[]` mapping. Long investigations need enough
+   source-backed evidence, orientation and chronology; don't cap to three
+   documentary panels or pad with unrelated background images.
 2. **Write visual cues the director can act on.** Concrete verbs and objects in the sentence and `visual_prompt`
    ("carved the vent", "launched a raft", "the letter demanded", "investigators traced the bills"). Abstract
    sentences only get camera + ambient. Check which `RULES` keyword will fire.
@@ -76,6 +81,68 @@ Before production, inspect semantic_story.direction via story_builder's
 preproduction report. If a subject is absent, build an actual model with its
 appropriate provenance or redesign the shot; do not fall back to repeated offices.
 No video generation or release without explicit owner instruction.
+
+## Mandatory narration-to-shot lock and spoken-word choreography
+
+**Before approving any NEW true-crime production plan**, read
+`video_engine/NARRATION_VISUAL_LOCK.md`,
+`video_engine/narration_visual_lock.py` and
+`video_engine/narration_choreography.py`. `story_builder.build` now
+automatically enables `narration_visual_lock_required`; real strict
+true-crime preflight enforces it even when the flag was omitted.
+
+For each shot, supply `narration_visual_lock.beats` with exactly ONE entry
+for EVERY SPOKEN SENTENCE in order (including sentences in the same scene).
+Each entry uses the **literal narration sentence** in `quote`, the
+verified claim IDs actually narrated in that segment, and one or more
+`anchors` for the visible ideas. A scene's original environment, location
+or era NEVER counts as an anchor.
+
+- `evidence_node` anchors refer to exact `narrative_evidence.nodes[].id`;
+  each visible factual card must be anchored to a spoken phrase. The engine
+  dynamically animates that *real* card at the measured word onset.
+- `evidence_relation` anchors refer to source-compiled connections with
+  `id: "n1:n2"` (from:to) and the independently verified
+  relationship `claim_id`. Every rendered link needs an explicit voiced
+  moment rather than a fixed timeline percentage.
+- `prop` anchors refer to ONE existing, uniquely drawable and narration-
+  specific object in the locked scene geometry. The camera focuses on that
+  object at its spoken-word onset, never inventing a new piece.
+- `actor_action` anchors refer to an *already planned and delivered*
+  supported action type such as `actor_walk`, `actor_phone` or
+  `actor_write`. The action's real movement must begin at the spoken verb.
+  Camera follow, collision safety and contact audio take precedence; a
+  document or a random object is NOT an adequate substitute for the action.
+
+Example (literal narrative phrase and verified scene claim IDs must be used):
+
+```json
+"narration_visual_lock": {
+  "beats": [{
+    "quote": "Menlove Gardens East did not exist.",
+    "claim_ids": ["c05"],
+    "anchors": [{
+      "function": "nonexistent_address",
+      "kind": "evidence_node",
+      "id": "n_address",
+      "claim_id": "c05",
+      "trigger": "did not exist"
+    }]
+  }]
+}
+```
+
+For two concepts in the SAME sentence, provide multiple independently
+source-verified anchors with their exact `trigger` phrases, separated enough
+for viewers to follow them. Do not invent audio timestamps, add vague
+`"related to the case"` notes or substitute ambient scenery. The film
+engine reads directly measured Whisper word onsets; unrecognized cues and
+missing visual subjects BLOCK production before any scene render.
+
+An evidence node, relation or gesture must already exist in the intended
+renderer; if not, design and source the missing capability before authorizing
+production. The code-level preflight does not replace watching the real
+finished video.
 
 ## Timed reveals (camera attention, not fabricated evidence)
 
