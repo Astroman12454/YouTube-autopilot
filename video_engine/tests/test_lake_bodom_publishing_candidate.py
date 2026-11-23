@@ -67,3 +67,16 @@ def test_retention_and_safety_gate():
     assert not any("attack" in x["character_action"].lower()
                    and "no" not in x["character_action"].lower()
                    for x in sb["scenes"])
+
+
+def test_strict_preproduction_assets_are_ready_before_render():
+    from video_engine.production_contract import prepare
+    episode, report = prepare(load())
+    assert report["required"] is True
+    assert report["ready_for_render"], report["blocking"]
+    assert len(report["scenes"]) == 9
+    assert all(sc.get("visual_requirements", {}).get("evidence_claim_ids")
+               for sc in episode["scenes"])
+    assert sum(sc["staging"]["spec"]["kind"] == "exterior"
+               for sc in episode["scenes"]) >= 7
+    assert sum("actor_walk" in sc["actions"] for sc in report["scenes"]) == 4
