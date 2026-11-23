@@ -374,8 +374,16 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     lib = setting.startswith("lib:")
     premium = setting in SET_ANCHORS or lib
     seg = _seg_text(sb, sc)
-    if (PASSIVE_Q.search(seg) or ACTIVE_Q.search(seg) or POINT_SUBJ.search(seg)) and not EMPTY.search(seg):
-        figs = _implied_figures(sb, sc, seg, casts)   # «X fue interrogado»: investigador + interrogado, aunque el plano traiga otra figura
+    # Research-approved actor choreography takes precedence over automatic
+    # narrator grammar inference. An impersonal phrase ("They pitched a tent",
+    # "Police searched...") previously replaced the storyboard's physically
+    # placed actors with an empty inferred cast, so the requested walk vanished.
+    authored = st.get("actor_action")
+    locked_cast = bool(figs and isinstance(authored, dict)
+                       and authored.get("type") in ACTOR_ACTIONS)
+    if ((PASSIVE_Q.search(seg) or ACTIVE_Q.search(seg) or POINT_SUBJ.search(seg))
+            and not EMPTY.search(seg) and not locked_cast):
+        figs = _implied_figures(sb, sc, seg, casts)   # auto-cast only in non-authored shots
     if not figs:
         figs = _implied_figures(sb, sc, seg, casts)
         if not figs and not premium:
