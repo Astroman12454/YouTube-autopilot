@@ -170,3 +170,32 @@ def test_furniture_overlap_is_detected_in_strict_preproduction():
         {"type": "desk", "layer": "mid", "x": .49, "scale": .9}]
     _, report = prepare(sb)
     assert "ASSET_PHYSICS" in codes(report)
+
+
+def test_slow_authored_walk_blocks_long_true_crime_before_render():
+    sb = sample()
+    scenes = []
+    for i in range(6):
+        scene = deepcopy(sb["scenes"][0])
+        scene["scene_id"] = f"s{i+1:02d}"
+        scene["animation"] = {"actions": [{
+            "type": "actor_walk", "x": -.4, "x2": .0,
+            "at": .1, "dur": 2.0 if i else 5.0,
+        }]}
+        scenes.append(scene)
+    sb["scenes"] = scenes
+    slow = verify_delivered_actions(sb)
+    assert not slow["ready_for_render"]
+    assert "ASSET_SLOW_WALK" in codes(slow)
+    assert any(x.get("scene_id") == "s01" and x["code"] == "ASSET_SLOW_WALK"
+               for x in slow["blocking"])
+    sb["scenes"][0]["animation"]["actions"][0]["dur"] = 2.0
+    assert verify_delivered_actions(sb)["ready_for_render"]
+
+
+def test_short_experimental_walk_not_rejected_by_true_crime_speed_policy():
+    sb = sample()
+    sb["scenes"][0]["animation"] = {"actions": [{
+        "type": "actor_walk", "x": -.4, "x2": .0, "dur": 5.0,
+    }]}
+    assert verify_delivered_actions(sb)["ready_for_render"]
