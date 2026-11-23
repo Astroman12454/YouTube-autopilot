@@ -7,6 +7,11 @@ publication. Its output is an automatically updated research inbox.
 import argparse,datetime,json,re,urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
+import sys
+
+# Allow direct execution via python publisher/research_scout.py as well as unittest.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from video_engine.production_contract import research_inventory
 
 # Public government source URLs verified before inclusion.
 SOURCE_REGISTRY=[
@@ -72,6 +77,7 @@ def create_research_inbox(outdir,fetch=fetch_primary):
    packet={**case,"source_type":"US federal law enforcement historical archive",
            "retrieved_at":report["checked_at"],"source_excerpt":excerpt[:12000],
            "fact_check_status":"NOT_REVIEWED",
+           "visual_preproduction":research_inventory(case["case_id"]),
            "video_generation_allowed":False,
            "publication_allowed":False}
    path.write_text(json.dumps(packet,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
