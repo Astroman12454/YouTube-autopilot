@@ -31,6 +31,10 @@ on:
       - video_engine/tests/test_production_contract.py
       - video_engine/tests/test_audio_contract.py
       - video_engine/tests/test_lake_bodom_publishing_candidate.py
+      - video_engine/visual_progression.py
+      - video_engine/tests/test_visual_progression.py
+      - video_engine/qa_score.py
+      - video_engine/tests/test_qa_score_progression.py
       - video_engine/retention.py
       - video_engine/validate.py
       - video_engine/generator.py
@@ -89,6 +93,8 @@ jobs:
             video_engine/tests/test_asset_library.py \
             video_engine/tests/test_retention_qa.py \
             video_engine/tests/test_retention_p0.py \
+            video_engine/tests/test_visual_progression.py \
+            video_engine/tests/test_qa_score_progression.py \
             video_engine/tests/test_rural_stage_fallback.py \
             video_engine/tests/test_engine.py \
             -m "not slow" 2>&1 | tee /tmp/orynax_pytest_regression.log

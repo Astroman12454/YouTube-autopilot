@@ -243,7 +243,8 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
                            "visual_variant": (sb.get("style") or {}).get("look"),
                            "scene_types": [sc.get("shot_type") for sc in sb.get("scenes") or []],
                            "narrative_modules": []},
-                "experiment": sb.get("experiment") if isinstance(sb.get("experiment"), dict) else None}
+                "experiment": sb.get("experiment") if isinstance(sb.get("experiment"), dict) else None,
+                "target_duration_s": sb.get("target_duration_s")}
 
     def finish(status: str) -> dict:
         manifest["status"] = status

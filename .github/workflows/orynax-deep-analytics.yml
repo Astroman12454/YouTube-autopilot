@@ -13,6 +13,7 @@ on:
       - 'publisher/native_metrics.py'
       - 'publisher/analytics_digest.py'
       - 'publisher/test_analytics.py'
+      - 'publisher/test_visual_learning.py'
       - 'publisher/test_duration_experiment.py'
       - 'publisher/retention_experiment.py'
       - '.github/workflows/orynax-deep-analytics.yml'
@@ -31,6 +32,7 @@ jobs:
       - name: Tests for non-fabrication, metrics and attribution
         run: |
           python3 -m unittest discover -s publisher -p 'test_analytics.py' -v
+          python3 -m unittest discover -s publisher -p 'test_visual_learning.py' -v
           python3 -m unittest discover -s publisher -p 'test_duration_experiment.py' -v
       - name: Fetch existing private analytics history
         run: |
