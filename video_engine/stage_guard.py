@@ -101,7 +101,7 @@ LOW_ACTIONS = {"actor_stash", "actor_work", "actor_sit"}     # la acción ocurre
 COMPOSER_HALF = {"table": 170, "desk": 200, "counter": 300, "bed": 300, "sofa": 260, "bookshelf": 130, "cabinet": 110, "crate": 100,
                  "boxes": 140, "bench": 200, "phone_booth": 110, "door": 110, "armchair": 120, "chair": 60, "tv_crt": 120, "safe": 120,
                  "barrel": 70, "car_sedan": 280, "car_police": 280, "van": 300, "file_boxes": 100, "vault_door": 150, "podium": 90,
-                 "tent": 200, "boat": 300, "shredder": 50, "dummy_bed": 200, "stretcher": 180, "raincoat_raft": 200, "coat_rack": 40}
+                 "tent": 200, "boat": 300, "chess_table": 220, "shredder": 50, "dummy_bed": 200, "stretcher": 180, "raincoat_raft": 200, "coat_rack": 40}
 COMPOSER_LAYER = {"back": (1384, 1.0), "mid": (1440, 1.25), "front": (1770, 1.6)}
 CONTAINER_W = {"trunk": 320, "safe": 240, "crate": 280, "suitcase": 300}
 OBJECT_BOUND = {"actor_take", "actor_write", "actor_stash", "actor_work", "actor_sit", "actor_door", "actor_window"}   # se colocan respecto a su objeto
