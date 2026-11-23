@@ -36,14 +36,17 @@ jobs:
           set -euo pipefail
           command -v ffmpeg
           command -v ffprobe
-          test -s /tmp/orynax-original/orynax-bodom-full/delivery/ORYNAX_LAKE_BODOM_REBUILT_REVIEW.mp4
+          SOURCE_VIDEO=$(find /tmp/orynax-original -type f -name 'ORYNAX_LAKE_BODOM_REBUILT_REVIEW.mp4' -print -quit)
+          test -n "$SOURCE_VIDEO"
+          test -s "$SOURCE_VIDEO"
+          echo "SOURCE_VIDEO=$SOURCE_VIDEO" >> "$GITHUB_ENV"
           test -s publisher/prepare_lake_bodom_approved_release.py
       - name: Apply exactly the approved door crop and animated mystery closing
         timeout-minutes: 13
         run: |
           set -euo pipefail
           python3 publisher/prepare_lake_bodom_approved_release.py \
-            --source /tmp/orynax-original/orynax-bodom-full/delivery/ORYNAX_LAKE_BODOM_REBUILT_REVIEW.mp4 \
+            --source "$SOURCE_VIDEO" \
             --destination /tmp/orynax-approved/ORYNAX_Lake_Bodom_Version_Final_Revisada.mp4 \
             --report /tmp/orynax-approved/verified-edit.json
       - name: Upload approved MP4 to permanent Cloudinary video URL
