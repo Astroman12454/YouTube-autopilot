@@ -76,10 +76,22 @@ def script_report(sb: dict) -> dict:
         f("R03", "warning", "el gancho empieza con contexto lento (fecha/lugar/«this is»): abrir con el hecho sorprendente", first["scene_id"])
     if not re.search(r"\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|seventy|never|nobody|no one|only|again|murder\w*|kill\w*|vanish\w*|disappear\w*|unknown|secret)\b", first["text"].lower()):
         f("R04", "warning", "el gancho no tiene un dato concreto ni una contradicción (cifra, «nunca», «nadie»…)", first["scene_id"])
-    # ritmo: cambios de plano frecuentes (la narración marca el corte)
-    for s in timeline:
-        if s["end"] - s["start"] > 5.6:
-            f("R05", "warning", f"frase de {s['end'] - s['start']:.1f}s: dividir (cambio visual cada pocos segundos)", s["scene_id"])
+    # A six-second shot is NOT a compulsory cut. Long sourced information
+    # scenes should persist while their dates, testimony or documents are read.
+    # Only prolonged low-information narration is a pacing-review concern.
+    scene_by_id = {sc.get("scene_id"): sc for sc in sb.get("scenes") or []}
+    for beat in timeline:
+        if beat["end"] - beat["start"] <= 5.6:
+            continue
+        sc = scene_by_id.get(beat["scene_id"]) or {}
+        info = (sc.get("narrative_evidence") or {}).get("nodes") or any(
+            (sc.get("board") or {}).get(k) for k in ("events", "lines", "items", "points"))
+        if info:
+            continue  # a deliberate readable fact card is not dead screen time
+        f("R05", "warning",
+          f"Uninterrupted scene ~{beat['end']-beat['start']:.1f}s: "
+          "check for a grounded visual beat (not a mandatory cut)",
+          beat["scene_id"])
     # estructura: en cada tramo debe empezar al menos una frase nueva (avance de la historia)
     for name, a, b in BEATS[1:]:
         if b <= est and not any(a <= s["start"] < b for s in timeline):
@@ -158,7 +170,11 @@ def story_director(sb: dict) -> dict:
         dur=float(scene.get("timeline_duration_s",
                  scene.get("generation_duration_s",scene.get("duration_s",4))))
         words=len(text.split())
-        if dur>0:
+        # For audio_led the authored duration is only a placeholder; actual
+        # segment length is measured from the verified WAV BEFORE rendering.
+        # A 17-word information segment with duration_s=4 may legitimately
+        # occupy 7–9 seconds. Do not reject it as 4.25 words/s.
+        if dur>0 and sb.get("timing") != "audio_led":
             wps=words/dur
             if wps>4.0:
                 add("N06","blocking",f"Narration impossible at {wps:.1f} words/s for allotted shot",sid)
