@@ -49,7 +49,7 @@ CUE_RULES = (
 # These are meaningful physical subjects ONLY when selected as the camera focus
 # or directly rendered in a tightly limited shot; an ordinary backdrop is not.
 PROP_FUNCTIONS = {
-    "communication": frozenset({"phone", "telephone", "phone_booth", "rotary_phone"}),
+    "communication": frozenset({"phone", "telephone", "phone_booth", "rotary_phone", "early_public_call_box"}),
     "physical_detail": None,  # any explicitly focused, claimed prop other than ambient
 }
 # No prop-only proof is allowed for an absent location, conviction reversal or
