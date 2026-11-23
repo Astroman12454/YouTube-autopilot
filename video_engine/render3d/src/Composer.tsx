@@ -242,6 +242,32 @@ const FLOOR: Record<string, (c: string, t: number) => React.ReactNode> = {
   mailbox: (c) => <g stroke={INK} strokeWidth={5}><rect x={-8} y={-200} width={16} height={200} fill="#3a3a3a" /><path d="M -60 -200 L -60 -260 Q 0 -300 60 -260 L 60 -200 Z" fill={c} /></g>,
   phone_booth: (c) => <g stroke={INK} strokeWidth={SW}><rect x={-110} y={-620} width={220} height={620} fill={c} /><rect x={-86} y={-540} width={172} height={460} fill="#cfe0e6" opacity={0.7} />
     <rect x={-110} y={-660} width={220} height={50} fill={shade(c, 0.8)} /></g>,
+  // An EARLY British public call office (1920s–early 1930s), K1-era
+  // materials/geometry. This is a generic illustrative telephone kiosk,
+  // NOT a claim that the exact Wallace call box was this make or layout.
+  // Crucially it must not look like the later 1936 K6 red kiosk.
+  early_public_call_box: (c) => <g stroke={INK} strokeWidth={6}>
+    <ellipse cx={0} cy={8} rx={155} ry={20} fill="#101218" opacity={.27} stroke="none"/>
+    <rect x={-128} y={-676} width={256} height={674} rx={4} fill="#d0c8b7"/>
+    <path d="M -150 -675 L 0 -785 L 150 -675 Z" fill="#bcb3a0"/>
+    <path d="M -150 -679 L 0 -790 L 150 -679" fill="none" stroke="#544d47" strokeWidth={12}/>
+    <circle cx={0} cy={-791} r={13} fill="#c8c1ac"/>
+    <rect x={-123} y={-664} width={246} height={65} fill="#ddd7c9"/>
+    <rect x={-115} y={-656} width={230} height={46} fill="#e7e0ce"/>
+    <text x={0} y={-625} fontFamily="Georgia,serif" fontSize={20} fontWeight={800}
+      textAnchor="middle" fill="#443d37" stroke="none" letterSpacing={1.2}>PUBLIC TELEPHONE</text>
+    <rect x={-95} y={-585} width={190} height={561} fill="#823e37" strokeWidth={7}/>
+    <rect x={-82} y={-567} width={164} height={335} fill="#a8b8b5" opacity={.92}/>
+    {[-490,-410,-330,-250].map(y=><line key={y} x1={-82} y1={y} x2={82} y2={y}
+      stroke="#7b332d" strokeWidth={10}/>)}
+    <rect x={-6} y={-567} width={13} height={335} fill="#7b332d" stroke="none"/>
+    <rect x={-73} y={-192} width={146} height={118} fill="#a77a58"/>
+    <rect x={-62} y={-185} width={124} height={35} fill="#d8c6a6"/>
+    <text x={0} y={-161} textAnchor="middle" fontSize={14}
+      fontFamily="Georgia,serif" fill="#4d3530" stroke="none">OPEN ALWAYS</text>
+    <circle cx={66} cy={-107} r={8} fill="#d6ac72" strokeWidth={3}/>
+    <rect x={-143} y={-16} width={286} height={18} fill="#8f8679" strokeWidth={6}/>
+  </g>,
   hydrant: (c) => <g stroke={INK} strokeWidth={5}><rect x={-40} y={-150} width={80} height={150} rx={14} fill={c} /><circle cx={0} cy={-160} r={40} fill={c} /><rect x={-64} y={-110} width={128} height={26} rx={10} fill={shade(c, 0.8)} /></g>,
   door: (c) => <g stroke={INK} strokeWidth={SW}><rect x={-110} y={-520} width={220} height={520} fill={c} /><rect x={-86} y={-490} width={172} height={200} fill={shade(c, 1.1)} />
     <rect x={-86} y={-270} width={172} height={240} fill={shade(c, 1.1)} /><circle cx={70} cy={-260} r={12} fill="#c9a24f" /></g>,
@@ -703,7 +729,7 @@ const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number
       // Shadow is drawn in world space, before the furniture, so zoom and
       // parallax move the contact point together with the prop.
       const hw = ({
-        desk: 200, table: 170, chess_table: 220, counter: 320, bed: 300,
+        desk: 200, table: 170, chess_table: 220, early_public_call_box: 150, counter: 320, bed: 300,
         sofa: 260, bookshelf: 130, cabinet: 110, crate: 100,
         boxes: 140, car_sedan: 280, car_police: 280, van: 300,
       } as Record<string, number>)[it.type] ?? 90;
