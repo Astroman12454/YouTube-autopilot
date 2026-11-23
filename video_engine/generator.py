@@ -237,7 +237,8 @@ def audio_led_timing(sb, plan, cfg, run_dir, allow_fallback, log, state, manifes
 
 
 def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budget: float | None,
-        use_whisper: bool, allow_voice_fallback: bool, plan_only: bool) -> dict:
+        use_whisper: bool, allow_voice_fallback: bool, plan_only: bool,
+        start_authorization: str | None = None) -> dict:
     cfg = load_config()
     sb = load_storyboard(storyboard_path)
     cfg["subtitles"]["language"] = sb.get("language", "en-US").split("-")[0]
@@ -289,6 +290,26 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         manifest["errors"] = err.errors
         log.log("storyboard_invalid", errors=err.errors)
         return finish("invalid")
+
+    # NON-NEGOTIABLE START GATE: the owner must first finish the script,
+    # inspect all scene assets/sounds in a zero-credit report and authorize
+    # that exact storyboard AND the unchanged engine. No start based on a
+    # completed narrative, a green visual test or an old preview alone.
+    from .preproduction_gate import requires_check, validate_launch
+    requested_provider = (provider_name or
+                          (sb.get("provider_preferences") or {}).get("video", ["mock"])[0])
+    if requires_check(sb, requested_provider, plan_only):
+        permit = validate_launch(sb, start_authorization)
+        manifest["preproduction_start"] = permit
+        if not permit["approved"]:
+            manifest["errors"] = permit["errors"]
+            log.log("preproduction_start_blocked", errors=permit["errors"])
+            return finish("review_required")
+        # No legacy opt-out: even an old storyboard now enters all strict
+        # asset, source, evidence, physics and sound validations after START.
+        sb.setdefault("provenance", {})["asset_preflight_required"] = True
+        if sb.get("content_profile") == "true_crime":
+            sb["provenance"]["narration_visual_lock_required"] = True
 
     # Complete production readiness: art, source claims, cast, geometry,
     # action rigs, audio and any forbidden catalog fallback before paid work.
@@ -988,8 +1009,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-whisper", action="store_true")
     ap.add_argument("--allow-voice-fallback", action="store_true")
     ap.add_argument("--plan-only", action="store_true")
+    ap.add_argument("--start-authorization", default=None,
+                    help="Owner-reviewed, SHA-bound authorization JSON from preproduction_gate")
     a = ap.parse_args(argv)
-    m = run(a.storyboard, a.provider, a.runs_dir, a.max_budget, not a.no_whisper, a.allow_voice_fallback, a.plan_only)
+    m = run(a.storyboard, a.provider, a.runs_dir, a.max_budget,
+            not a.no_whisper, a.allow_voice_fallback, a.plan_only,
+            start_authorization=a.start_authorization)
     return 0 if m["status"] in ("succeeded", "planned") else 1
 
 
