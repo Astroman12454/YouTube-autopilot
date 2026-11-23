@@ -1,10 +1,6 @@
 name: ORYNAX — Neural narration WAV only for existing finished Bodom footage
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - .github/triggers/orynax-neural-voice-bodom-minimal-2026-11-23.txt
 permissions:
   contents: read
 jobs:
