@@ -79,6 +79,14 @@ def requires_check(sb: dict, provider: str | None, plan_only: bool = False) -> b
             or bool((sb.get("provenance") or {}).get("asset_preflight_required")))
 
 
+def _names(value: object) -> set[str]:
+    # A malformed script must produce a BLOCKED report, not an exception from
+    # trying to convert arbitrary dict/list JSON values into hashable names.
+    if not isinstance(value, list):
+        return set()
+    return {v for v in value if isinstance(v, str) and v}
+
+
 def check(sb: dict) -> dict:
     """Audit a finished source-backed script without spending media credits."""
     original = deepcopy(sb)
@@ -118,10 +126,10 @@ def check(sb: dict) -> dict:
                     if isinstance(x, dict) and isinstance(x.get("type"), str)}
         cast = {x.get("cast_id") for x in st.get("figures") or []
                 if isinstance(x, dict) and isinstance(x.get("cast_id"), str)}
-        requested_props = set(required.get("props") or [])
-        requested_cast = set(required.get("cast_ids") or [])
-        requested_actions = set(required.get("actions") or [])
-        requested_sfx = set(required.get("sound_cues") or [])
+        requested_props = _names(required.get("props"))
+        requested_cast = _names(required.get("cast_ids"))
+        requested_actions = _names(required.get("actions"))
+        requested_sfx = _names(required.get("sound_cues"))
         problems = [x for x in blocking if x.get("scene_id") == sid]
         scenes.append({
             "scene_id": sid,
