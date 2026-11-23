@@ -249,12 +249,12 @@ export const TimelineBuild:React.FC<Props>=({data})=>{
     </svg>
     {events.map((n,i)=><div key={n.id} data-card={i} style={{position:"absolute",
         left:253,top:firstY+i*step,width:710,minHeight:177,boxSizing:"border-box",
-        border:"2px solid #416170",borderRadius:24,background:"#223441",
-        padding:"26px 34px",boxShadow:"0 18px 65px #0006",color:paper,
+        border:"3px solid #c8a174",borderRadius:24,background:"#eee4d1",
+        padding:"26px 34px",boxShadow:"0 18px 65px #0006",color:ink,
         fontFamily:sans,fontWeight:700,fontSize:39,lineHeight:1.18,
         overflowWrap:"anywhere"}}>
         {date(n)?<div data-date={i} style={{fontFamily:mono,textTransform:"uppercase",
-          letterSpacing:"2.5px",fontSize:26,fontWeight:700,color:copper,
+          letterSpacing:"2.5px",fontSize:30,fontWeight:800,color:"#995c36",
           marginBottom:16}}>{nText(date(n),70)}</div>:null}
         <div data-text={i}>{nText(n.label,105)}</div>
       </div>)}
@@ -268,13 +268,34 @@ export const MapRoute:React.FC<Props>=({data})=>{
   const {f,marks} = useMotion();
   const places=mainNodes(data).slice(0,3);
   const edges=data.draw_route?data.relations.filter(r=>r.type==="route_to"):[];
+  // A documented two-level Finland / Lake Bodom orientation may use a bold,
+  // expressly schematic country silhouette. Never present it as a survey map,
+  // and never infer an offender route or exact crime-scene coordinates.
+  const lakeBodomContext=places.some(p=>/finland/i.test(String(p.meta?.place_label||"")))
+    && places.some(p=>/lake bodom/i.test(String(p.meta?.place_label||"")));
   const coords:Record<string,{x:number;y:number}>={};
-  places.forEach((p,i)=>{coords[p.id]={x:260+(i%2)*480,y:600+i*265};});
+  places.forEach((p,i)=>{coords[p.id]=lakeBodomContext
+    ? {x:i===0?370:455,y:i===0?730:1280}
+    : {x:260+(i%2)*480,y:600+i*265};});
   return <Shell data={data} f={f}>
     <div style={{position:"absolute",left:90,top:360,fontFamily:mono,fontSize:25,
       color:muted}}>SCHEMATIC LOCATIONS · NOT TO SCALE</div>
     <svg width={W} height={H} style={{position:"absolute",inset:0}}>
-      {Array.from({length:9}).map((_,i)=><path key={i}
+      {lakeBodomContext?<g>
+        {/* Region silhouette is an explicitly illustrative cue, NOT a map with
+            a verified shoreline shape or an exact Lake Bodom location. */}
+        <path d="M 332 480 L 388 449 L 412 501 L 452 511 L 466 574 L 518 606 L 494 687 L 530 744 L 495 827 L 521 900 L 483 960 L 493 1038 L 468 1097 L 513 1159 L 483 1216 L 493 1302 L 452 1378 L 409 1361 L 358 1402 L 334 1342 L 282 1320 L 306 1251 L 272 1211 L 286 1137 L 250 1074 L 274 994 L 247 920 L 272 831 L 251 755 L 281 668 L 266 595 L 311 552 Z"
+          fill="#416e67" stroke="#bfdad1" strokeWidth={10} strokeLinejoin="round"/>
+        <path d="M 312 705 Q 380 669 463 734 M 286 970 Q 372 929 482 1000 M 306 1200 Q 396 1174 485 1245"
+          fill="none" stroke="#8cc2b7" strokeWidth={7} opacity={.5}/>
+        <path d="M 250 1418 Q 343 1389 455 1457 L 525 1504" fill="none"
+          stroke="#5e9cb0" strokeWidth={15} opacity={.7}/>
+        <circle cx={455} cy={1280} r={89} fill="#e9aa67" opacity={.18}/>
+        <circle cx={455} cy={1280} r={46} fill="none" stroke="#e9aa67" strokeWidth={7}/>
+        <text x={200} y={1585} fontFamily={mono} fontSize={25} fill={cyan} letterSpacing={2}>
+          SOUTHERN FINLAND · SCHEMATIC
+        </text>
+      </g>:Array.from({length:9}).map((_,i)=><path key={i}
         d={"M "+(-65+i*150)+" 430 L "+(30+i*147)+" 1360"}
         stroke="#60828b" strokeWidth={2} opacity={.24}/>)}
       {edges.map((e,i)=>{
@@ -297,7 +318,8 @@ export const MapRoute:React.FC<Props>=({data})=>{
       })}
     </svg>
     {places.map((p,i)=>{const pos=coords[p.id];return <Card key={p.id}
-      x={pos.x>500?520:125} y={pos.y+35} w={440} h={154} small
+      x={lakeBodomContext?588:(pos.x>500?520:125)}
+      y={lakeBodomContext?(i===0?635:1155):(pos.y+35)} w={lakeBodomContext?410:440} h={154} small
       frame={f} start={marks[0]+i*13}>
       <Line text={"PLACE "+(i+1)} color={cyan} size={20}/>
       {nText(p.meta?.place_label||p.label,54)}
