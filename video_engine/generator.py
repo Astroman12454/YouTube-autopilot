@@ -502,7 +502,13 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     # silently retime storyboard-authored 25-second test films.
     if (sb.get("timing") == "audio_led" and provider.capabilities.flexible_durations
             and sb["narration"].get("segments")):
-        audio_led_timing(sb, plan, cfg, run_dir, allow_voice_fallback, log, state, manifest)
+        try:
+            audio_led_timing(sb, plan, cfg, run_dir, allow_voice_fallback, log, state, manifest)
+        except RuntimeError as exc:
+            # Never spend scene-render credits after unverified speech timing.
+            manifest["errors"] = [f"AUDIO_PRE_RENDER: {exc}"]
+            log.log("audio_alignment_block", error=str(exc)[:500])
+            return finish("review_required")
 
     # The final WAV must exist BEFORE spending forty minutes rendering
     # scenes. Formerly fixed-timing episodes waited until all nine scenes
