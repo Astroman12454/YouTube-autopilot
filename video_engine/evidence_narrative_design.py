@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -29,6 +30,22 @@ RELATIONS = frozenset({"calls", "message_about", "same_address",
 GENERIC_LINK_LABELS = frozenset({"related", "connected", "linked", "link",
                                 "connection", "evidence", "clue", "unknown"})
 UNSOLVED_STATUSES = frozenset({"investigation_open", "unsolved"})
+
+
+def source_says_street_nonexistent(text: str) -> bool:
+    """Tag an absent-address graphic only from the exact source-backed claim.
+
+    A fictional destination must NEVER become a map pin or an actual route.
+    Avoid inferring nonexistence merely from a title, narration or a reporter's
+    speculation. One verified claim must itself say the address did not exist.
+    """
+    value = " ".join(str(text).lower().split())
+    if re.search(r"\b(?:street|address|road|gardens|avenue|lane|drive)\b.{0,65}"
+                 r"\b(?:did not exist|never existed|does not exist)\b", value):
+        return True
+    return bool(re.search(
+        r"\b(?:there was no|no such)\s+(?:[a-z0-9'-]+\s+){0,5}"
+        r"(?:street|address|road|gardens|avenue|lane|drive)\b", value))
 
 
 def contract() -> dict:
@@ -290,6 +307,11 @@ def compile_render_payload(sb: dict, scene: dict) -> dict:
         if not text or len(text) > max_node_chars[plan["module"]]:
             return {"status": "needs_editorial_input", "render_ready": False,
                     "reason": "Source-backed claim text cannot fit the selected mobile visual without being cut."}
+        if (plan["module"] == "document_reveal" and n.get("kind") == "document"
+                and claim.get("status") == "verified_fact"
+                and source_says_street_nonexistent(text)):
+            # Derived from the *verified claim*, not decorative authored text.
+            meta["address_status"] = "nonexistent"
         elements.append({
             "id": n["id"], "kind": n["kind"], "label": text,
             "claim_id": n["claim_id"], "meta": meta,
