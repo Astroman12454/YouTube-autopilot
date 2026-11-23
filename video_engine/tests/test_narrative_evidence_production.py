@@ -280,3 +280,33 @@ def test_evidence_ring_guard_is_real_executable_ts_not_a_comment():
     assert re.search(r'^[ \t]*if \(a\.type !== "evidence_highlight" '
                      r'\|\| a\.evidence_verified !== true',src,re.M)
     assert not re.search(r'//.*if \(a\.type !== "evidence_highlight"',src)
+
+
+def test_three_event_timeline_uses_real_reading_time_and_synchronized_sounds():
+    # Regression from the owner-reviewed 2026-11-23 Lake Bodom film:
+    # its actual speech-led chronology lasted 4.87s, with dates formerly
+    # appearing every 13 frames (0.43s), too quickly to read.
+    scene = {"scene_id": "s08", "shot_type": "timeline", "board": {
+        "narrative_v2": {"version": 2, "module": "timeline_build",
+                         "nodes": [{"id": "y1960"}, {"id": "y2005"}, {"id": "now"}]}}}
+    total = round(4.87 * 30)
+    from video_engine.evidence_motion import timeline_reveal_frames
+    frames = timeline_reveal_frames(total, 3)
+    assert frames == [15, 53, 91]
+    assert min(b-a for a,b in zip(frames,frames[1:])) >= 36  # >=1.2s between facts
+    assert total - frames[-1] >= 51  # >=1.7s to reread the whole chronology
+    cues = evidence_motion.cues(scene, 4.87)
+    assert [c["frame"] for c in cues] == frames
+    assert all(c["sound"] == "pin" for c in cues)
+
+
+def test_timeline_visuals_keep_previous_facts_readable_and_do_not_cover_with_caption():
+    ts = (ROOT / "render3d" / "src" / "NarrativeEvidence.tsx").read_text(encoding="utf-8")
+    section = ts.split("export const TimelineBuild:React.FC<Props>=")[1].split(
+        "export const MapRoute:React.FC<Props>=")[0]
+    assert "timelineRevealFrames(durationInFrames, events.length)" in section
+    assert "const t = sec(revealFrames[i])" in section
+    assert "opacity: .5" not in section
+    assert "<Caption" not in section
+    assert "marks[0]+i*13" not in section
+    assert "timelineRevealFrames" in ts
