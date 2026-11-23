@@ -1,0 +1,80 @@
+name: ORYNAX — Bodom rebuilt storyboard + no-credit visual stills
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/orynax-bodom-rebuild-stills.yml
+      - storyboards/2026-11-23-lake-bodom-1960-02-editorial-rebuild-en.json
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: orynax-bodom-rebuild-stills
+  cancel-in-progress: true
+jobs:
+  inspect-rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 19
+    env:
+      ORYNAX_PUBLISH_ENABLED: 'NO'
+      ORYNAX_MANUAL_RELEASE_AUTHORIZED: 'NO'
+      IMAGE_BUDGET_USD: '0'
+      ORYNAX_AV3: 'on'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install non-billing validators and test dependencies
+        run: python -m pip install -q pytest PyYAML jsonschema pysubs2 numpy
+      - name: Strict no-credit storyboard and source-to-render preproduction
+        id: readiness
+        run: |
+          mkdir -p /tmp/orynax-bodom-rebuild
+          python -m video_engine.production_readiness \
+            storyboards/2026-11-23-lake-bodom-1960-02-editorial-rebuild-en.json \
+            --report /tmp/orynax-bodom-rebuild/readiness.json
+      - name: Upload blocking report even when the storyboard is rejected
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORYNAX-BODOM-REBUILD-PREFLIGHT
+          path: /tmp/orynax-bodom-rebuild/readiness.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Install lightweight still-image pipeline (not AI video generation)
+        if: steps.readiness.outcome == 'success'
+        run: |
+          python -m pip install -q opencv-python-headless
+      - uses: actions/setup-node@v4
+        if: steps.readiness.outcome == 'success'
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: video_engine/render3d/package-lock.json
+      - name: Install renderer and check TypeScript
+        if: steps.readiness.outcome == 'success'
+        working-directory: video_engine/render3d
+        run: |
+          npm ci --no-audit --no-fund
+          npm run setup:premium2d
+          npx tsc --noEmit
+          npx remotion browser ensure
+      - name: Render one real frame from each planned scene plus closing checks
+        if: steps.readiness.outcome == 'success'
+        timeout-minutes: 10
+        run: |
+          python -m video_engine.cheap_frames \
+            storyboards/2026-11-23-lake-bodom-1960-02-editorial-rebuild-en.json \
+            --output-dir /tmp/orynax-bodom-rebuild/stills
+      - name: Keep all scene stills and visual QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORYNAX-BODOM-REBUILD-STORYBOARD-STILLS
+          path: |
+            /tmp/orynax-bodom-rebuild/stills/*.png
+            /tmp/orynax-bodom-rebuild/stills/*.jpg
+            /tmp/orynax-bodom-rebuild/stills/visual_draft_report.json
+          if-no-files-found: ignore
+          retention-days: 14
