@@ -127,6 +127,16 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
         if strict and not req:
             findings.append(_issue("ASSET_BRIEF", sid, "Inventario visual vacío.",
                                    "Indicar como mínimo decorado, props, sujetos, acciones y sonidos previstos."))
+        brief_claims = set(req.get("evidence_claim_ids") or [])
+        if strict and not brief_claims:
+            findings.append(_issue("ASSET_SOURCE", sid,
+                                   "Faltan claim_ids del desglose visual.",
+                                   "Vincular los elementos de la escena con hechos investigados."))
+        if brief_claims - (scene_claims & verified):
+            findings.append(_issue("ASSET_SOURCE", sid,
+                                   "El plan visual utiliza hechos no atribuidos o no verificados: " +
+                                   ", ".join(sorted(brief_claims - (scene_claims & verified))),
+                                   "Comprobar el hecho y conectarlo con esta frase."))
         if shot in BOARD_SHOTS:
             if req.get("props") or req.get("cast_ids") or req.get("actions"):
                 findings.append(_issue("ASSET_SHOT", sid, "Plano informativo no puede cumplir un contrato físico.",
