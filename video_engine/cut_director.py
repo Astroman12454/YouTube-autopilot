@@ -41,7 +41,7 @@ FPS = 30
 
 def _verified_time_shift(sb: dict, scene_id: str) -> bool:
     segments = [s for s in (sb.get("narration") or {}).get("segments") or []
-                if s.get("scene_id") == scene_id and isinstance(s, dict)]
+                if isinstance(s, dict) and s.get("scene_id") == scene_id]
     text = " ".join(str(s.get("text") or "") for s in segments)
     matches = list(TIME_SHIFT.finditer(text))
     if not matches:
@@ -122,6 +122,8 @@ def plan_cuts(sb: dict, scene_plans: list, *, fps: int = FPS) -> dict:
                 reason = "protect_real_physical_movement"
             elif _has_early_visual_event(sc):
                 reason = "protect_exact_spoken_visual_cue"
+            elif not (sb.get("provenance") or {}).get("narration_visual_lock_required"):
+                reason = "legacy_no_word_locked_transition"
             elif _verified_time_shift(sb, sid):
                 # Preserve a 0.4s safety margin at BOTH ends and avoid a
                 # dissolve swallowing over half a short atmospheric beat.
