@@ -71,7 +71,7 @@ def _verified(sb: dict) -> set[str]:
                  if isinstance(x, dict) and str(x.get("url") or "").startswith("https://")}
     return {c.get("claim_id") for c in sb.get("claims", [])
             if isinstance(c, dict)
-            and c.get("status", "verified_fact") == "verified_fact"
+            and c.get("status") == "verified_fact"
             and available.intersection(c.get("source_ids") or [])}
 
 
@@ -208,7 +208,7 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
                                        "Corregir luz y origen, sin inventar objetos.", blocking=strict))
             physical = audit_scene(sc)
             for p in physical:
-                if p.get("code") in ("PHYS_SUPPORT", "PHYS_COLLISION"):
+                if p.get("code") in ("PHYS_SUPPORT", "PHYS_OVERLAP"):
                     findings.append(_issue("ASSET_PHYSICS", sid, str(p.get("detail") or p),
                                            "Corregir soportes y colisiones antes del render.", blocking=strict))
         elif strict and st.get("setting") == "generated":
