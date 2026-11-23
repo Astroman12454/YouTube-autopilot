@@ -478,6 +478,21 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         log.log("asset_motion_gate_block", errors=manifest["errors"])
         return finish("review_required")
 
+    # Audio contract: assert SFX actually reach the mixer at the same
+    # timestamps as visible actor gestures. Add only explicitly planned,
+    # physically plausible ambience; never invent contact or evidence sounds.
+    from .audio_contract import enforce as enforce_audio
+    audio_qa = enforce_audio(
+        sb, {sp.scene_id: sp.timeline_s or sp.duration_s for sp in plan.scenes})
+    manifest["audio_sync_qa"] = audio_qa
+    if audio_qa["blocking"] and provider.name != "mock":
+        manifest["errors"] = [
+            f"{x['code']}: {x['scene_id']}: {x['detail']}"
+            for x in audio_qa["blocking"]
+        ]
+        log.log("audio_sync_gate_block", errors=manifest["errors"])
+        return finish("review_required")
+
     # Fail closed if a selected v2 scene disappeared inside the animation
     # director or a fallback. No rendered two-note legacy board may silently
     # replace a previously source-validated narrative animation.
