@@ -19,7 +19,7 @@ def specimen():
     sb = json.loads(SB.read_text(encoding="utf-8"))
     sc = deepcopy(next(s for s in sb["scenes"] if s["scene_id"] == "s06"))
     sc["shot_type"] = "evidence_board"
-    sc["board"]["items"] = [] if isinstance(sc.get("board"), dict) else []
+    sc["board"] = {"items": [], "links": []}
     sc["narrative_evidence"] = {
         "objective": "locate", "idea": "Show the documented call-box distance without claiming a real route.",
         "preferred_module": "distance_fact", "nodes": [
