@@ -141,6 +141,16 @@ def apply(sb: dict, words_by_scene: dict, durations: dict, *,
                  for phrase in sentences(seg.get("text"))]
         if not spans:
             continue
+        # load_words combines multiple separately cut voice segments with a
+        # guessed inter-segment gap. Do not pretend that is a measured onset.
+        # A single narration segment may contain multiple sentences, so full
+        # phrase-level choreography is still supported within one shot.
+        if len(by_scene.get(sid, [])) != 1:
+            result["blocking"].append(_problem(
+                "CHOREO_MULTI_SEGMENT_TIMING", sid,
+                "Several voice segments in one shot lack exact shared offsets; "
+                "combine the narrated sentences in one segment or supply verified offsets."))
+            continue
         cues = (sc.get("narration_visual_lock") or {}).get("beats") or []
         duration = durations.get(sid)
         try:
@@ -172,8 +182,16 @@ def apply(sb: dict, words_by_scene: dict, durations: dict, *,
             start, end = match
             cursor = end
             for anchor in beat.get("anchors") or []:
-                trigger = anchor.get("trigger") or phrase
-                found = _at(items[:end], trigger, after=start)
+                # Without an explicit sub-sentence trigger, show the
+                # subject when the sentence STARTS. Requiring every word of
+                # a long phrase to be a direct Whisper match would discard
+                # perfectly measured first-word onsets unnecessarily.
+                trigger = anchor.get("trigger")
+                if trigger is None:
+                    found = (start, start+1)
+                    trigger = items[start]["token"]
+                else:
+                    found = _at(items[:end], trigger, after=start)
                 if found is None or found[1] > end:
                     result["blocking"].append(_problem(
                         "CHOREO_TRIGGER_NOT_FOUND", sid,
