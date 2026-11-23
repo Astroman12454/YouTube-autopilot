@@ -154,7 +154,8 @@ def choose_shot_pace(sb: dict, scene: dict, speech_durations_s: list[float]) -> 
         raise ValueError(
             f"SHOT_DURATION_EXCEEDS_LIMIT: {scene.get('scene_id')} needs "
             f"{target:.2f}s (> {MAX_SHOT_S:.0f}s); split or edit, never truncate speech/evidence")
-    chosen = round(target + 1e-7, 2)
+    # Never round DOWN below actual verified narration or visual reading need.
+    chosen = math.ceil(target * 100 - 1e-9) / 100
     if authored >= target - 0.005 and authored > narration_floor + .01:
         reason = "editorial_visual_hold"
     elif reading > narration_floor + .01:
