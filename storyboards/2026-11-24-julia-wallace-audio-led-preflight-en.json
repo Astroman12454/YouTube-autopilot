@@ -1,0 +1,1533 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-24-julia-wallace-audio-led-preflight-en",
+  "language": "en-US",
+  "target_duration_s": 56,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "julia-wallace-1931",
+    "title": "The Call That Led to a Street That Never Existed",
+    "jurisdiction": "Liverpool, England, United Kingdom",
+    "event_date": "1931-01-20",
+    "judicial_status": "unsolved",
+    "judicial_status_source_ids": [
+      "iu_press",
+      "liverpool_police_history",
+      "leicester_academic"
+    ],
+    "judicial_status_checked_at": "2026-11-23"
+  },
+  "persons": [],
+  "sources": [
+    {
+      "source_id": "liverpool_police_history",
+      "type": "local_historian",
+      "primary": false,
+      "publisher": "Liverpool City Police historical project",
+      "title": "Julia Wallace Murder",
+      "url": "https://www.liverpoolcitypolice.co.uk/murders/julia-wallace-murder/",
+      "accessed_at": "2026-11-23",
+      "independence_group": "liverpool_history"
+    },
+    {
+      "source_id": "iu_press",
+      "type": "academic_press",
+      "primary": false,
+      "publisher": "Indiana University Press",
+      "title": "Checkmate: The Wallace Murder Mystery",
+      "url": "https://iupress.org/9781914277016/checkmate/",
+      "accessed_at": "2026-11-23",
+      "independence_group": "university_press"
+    },
+    {
+      "source_id": "leicester_academic",
+      "type": "academic",
+      "primary": false,
+      "publisher": "University of Leicester",
+      "title": "A Solution to the Perfect Murder?",
+      "url": "https://staffblogs.le.ac.uk/english/2013/11/05/julia-wallace/",
+      "accessed_at": "2026-11-23",
+      "independence_group": "leicester"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "A mysterious caller sent William Wallace to a Liverpool address that did not exist.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c02",
+      "text": "On January 19, 1931, a caller left a message for William Wallace at his chess club.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c03",
+      "text": "The caller used the name R. M. Qualtrough.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c04",
+      "text": "The appointment was given as 25 Menlove Gardens East.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c05",
+      "text": "There was no Menlove Gardens East in Liverpool.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c06",
+      "text": "Wallace travelled to the Menlove Gardens area looking for that address.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c07",
+      "text": "On January 20, Wallace returned home to find Julia Wallace murdered.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c08",
+      "text": "Police traced the call to a public telephone box about 400 yards from the Wallace home.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c09",
+      "text": "William Wallace was convicted of Julia Wallace's murder in April 1931.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c10",
+      "text": "In May 1931, the Court of Criminal Appeal overturned Wallace's conviction.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c11",
+      "text": "Julia Wallace's murder remains unsolved; the killer was not conclusively identified.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c12",
+      "text": "The phone call was placed before Wallace arrived at the chess club.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c13",
+      "text": "Wallace searched for Menlove Gardens East, which did not exist.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    },
+    {
+      "claim_id": "c14",
+      "text": "The caller who used the name Qualtrough was never identified.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press",
+        "leicester_academic"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "wallace_illustrative",
+      "representation": "generic_figure",
+      "description": "Anonymous 1931-era male silhouette, not a likeness or identity reconstruction"
+    }
+  ],
+  "style": {
+    "look": "ORYNAX cinematic 2D illustrated British 1931 investigative documentary, paper grain, deep navy, warm tungsten, period materials",
+    "render_style": "illustrated_2d",
+    "music": "dread",
+    "violence_level": "none",
+    "global_negative": "gore, blood, weapons, bodies, physical violence, identifiable killer, suspect likeness, fabricated archival photo, period anachronism, modern phone, red-string boards, irrelevant red circles, unreadable text",
+    "hook_text": "A CALL. AN ADDRESS THAT DID NOT EXIST."
+  },
+  "narration": {
+    "full_text": "It began with a mysterious telephone call. Wallace arrived at his chess club. A caller had already left him a message. The caller gave the name Qualtrough. His appointment was at 25 Menlove Gardens East. Wallace went looking for Menlove Gardens East. But Menlove Gardens East did not exist. He returned home and discovered Julia had been murdered. Investigators traced the telephone call to a public box. It was about four hundred yards from Wallace's home. Wallace was convicted in April 1931. But the Court of Criminal Appeal overturned his conviction. Julia's murder remains unsolved. Who made the call—and who killed her?",
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "It began with a mysterious telephone call.",
+        "claim_ids": [
+          "c02"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "Wallace arrived at his chess club.",
+        "claim_ids": [
+          "c12"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "A caller had already left him a message.",
+        "claim_ids": [
+          "c02"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "The caller gave the name Qualtrough.",
+        "claim_ids": [
+          "c03"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "His appointment was at 25 Menlove Gardens East.",
+        "claim_ids": [
+          "c04"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "Wallace went looking for Menlove Gardens East.",
+        "claim_ids": [
+          "c13"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "But Menlove Gardens East did not exist.",
+        "claim_ids": [
+          "c05"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "He returned home and discovered Julia had been murdered.",
+        "claim_ids": [
+          "c07"
+        ]
+      },
+      {
+        "scene_id": "s09",
+        "text": "Investigators traced the telephone call to a public box.",
+        "claim_ids": [
+          "c08"
+        ]
+      },
+      {
+        "scene_id": "s10",
+        "text": "It was about four hundred yards from Wallace's home.",
+        "claim_ids": [
+          "c08"
+        ]
+      },
+      {
+        "scene_id": "s11",
+        "text": "Wallace was convicted in April 1931. But the Court of Criminal Appeal overturned his conviction.",
+        "claim_ids": [
+          "c09",
+          "c10"
+        ]
+      },
+      {
+        "scene_id": "s12",
+        "text": "Julia's murder remains unsolved.",
+        "claim_ids": [
+          "c11"
+        ]
+      },
+      {
+        "scene_id": "s13",
+        "text": "Who made the call—and who killed her?",
+        "claim_ids": [
+          "c14",
+          "c11"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 3.5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrative 1931 source-aligned motion only; no original footage or invented suspect",
+      "visual_prompt": "Illustrative early-1930s Liverpool desk with a recognizable rotary telephone in close-up; the phone is the narrated subject; no invented ringing or recorded call.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c02"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "close",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "1931 telephone desk",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "telephone_desk",
+        "camera": "dolly_in",
+        "figures": [],
+        "props": [],
+        "brief": {
+          "primary_subject": "phone"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "telephone_desk",
+        "props": [
+          "phone"
+        ],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "low_hum"
+        ],
+        "evidence_claim_ids": [
+          "c02"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "It began with a mysterious telephone call.",
+            "claim_ids": [
+              "c02"
+            ],
+            "anchors": [
+              {
+                "function": "communication",
+                "kind": "prop",
+                "id": "phone",
+                "claim_id": "c02",
+                "trigger": "telephone call"
+              }
+            ]
+          }
+        ]
+      },
+      "pacing": {
+        "min_readable_s": 3,
+        "purpose": "visual_explanation"
+      }
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 3.5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrative 1931 source-aligned motion only; no original footage or invented suspect",
+      "visual_prompt": "Clearly framed illustrated 1931 chess-club tabletop with a full checkerboard, no alleged exact game position or person identity.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c12"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "close",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "1931 chess club",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "chess_club",
+        "camera": "dolly_in",
+        "figures": [],
+        "props": [],
+        "brief": {
+          "primary_subject": "chess_table"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "chess_club",
+        "props": [
+          "chess_table"
+        ],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "low_hum"
+        ],
+        "evidence_claim_ids": [
+          "c12"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Wallace arrived at his chess club.",
+            "claim_ids": [
+              "c12"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "prop",
+                "id": "chess_table",
+                "claim_id": "c12",
+                "trigger": "chess club"
+              }
+            ]
+          }
+        ]
+      },
+      "pacing": {
+        "min_readable_s": 3,
+        "purpose": "visual_explanation"
+      }
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Source-verified documentary reveal only; no fictional reenactment",
+      "visual_prompt": "ORYNAX 1931 Liverpool source-backed illustrated evidence; animate call_trace using actual verified claim text at the spoken word. No fabricated original photographs, maps, witnesses, or dialogue.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c02"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-verified case graphic",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "board": {
+        "title": "SOURCED CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "SOURCE CHECKED"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Reveal the documented evidence in this spoken phrase, without a fabricated original.",
+        "preferred_module": "call_trace",
+        "nodes": [
+          {
+            "id": "n_message",
+            "kind": "communication",
+            "claim_id": "c02",
+            "label": "Chess-club telephone message",
+            "meta": {
+              "channel": "telephone",
+              "source_label": "Liverpool historical accounts"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c02"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "paper",
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c02"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "A caller had already left him a message.",
+            "claim_ids": [
+              "c02"
+            ],
+            "anchors": [
+              {
+                "function": "communication",
+                "kind": "evidence_node",
+                "id": "n_message",
+                "claim_id": "c02",
+                "trigger": "caller"
+              }
+            ]
+          }
+        ]
+      },
+      "pacing": {
+        "min_readable_s": 3.65,
+        "purpose": "visual_explanation"
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 3.7,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Source-verified documentary reveal only; no fictional reenactment",
+      "visual_prompt": "ORYNAX 1931 Liverpool source-backed illustrated evidence; animate call_trace using actual verified claim text at the spoken word. No fabricated original photographs, maps, witnesses, or dialogue.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c03"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-verified case graphic",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "board": {
+        "title": "SOURCED CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "SOURCE CHECKED"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Reveal the documented evidence in this spoken phrase, without a fabricated original.",
+        "preferred_module": "call_trace",
+        "nodes": [
+          {
+            "id": "n_name",
+            "kind": "communication",
+            "claim_id": "c03",
+            "label": "The name Qualtrough",
+            "meta": {
+              "channel": "telephone",
+              "source_label": "Historical accounts"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c03"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "paper",
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c03"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "The caller gave the name Qualtrough.",
+            "claim_ids": [
+              "c03"
+            ],
+            "anchors": [
+              {
+                "function": "communication",
+                "kind": "evidence_node",
+                "id": "n_name",
+                "claim_id": "c03",
+                "trigger": "caller"
+              }
+            ]
+          }
+        ]
+      },
+      "pacing": {
+        "min_readable_s": 3.35,
+        "purpose": "visual_explanation"
+      }
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 4.4,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Source-verified documentary reveal only; no fictional reenactment",
+      "visual_prompt": "ORYNAX 1931 Liverpool source-backed illustrated evidence; animate document_reveal using actual verified claim text at the spoken word. No fabricated original photographs, maps, witnesses, or dialogue.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c04"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-verified case graphic",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "board": {
+        "title": "SOURCED CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "SOURCE CHECKED"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Reveal the documented evidence in this spoken phrase, without a fabricated original.",
+        "preferred_module": "document_reveal",
+        "nodes": [
+          {
+            "id": "n_destination",
+            "kind": "document",
+            "claim_id": "c04",
+            "label": "25 Menlove Gardens East",
+            "meta": {
+              "document_type": "REPORTED APPOINTMENT ADDRESS",
+              "source_label": "Historical accounts"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c04"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "paper",
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c04"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "His appointment was at 25 Menlove Gardens East.",
+            "claim_ids": [
+              "c04"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "evidence_node",
+                "id": "n_destination",
+                "claim_id": "c04",
+                "trigger": "25 Menlove Gardens East"
+              }
+            ]
+          }
+        ]
+      },
+      "pacing": {
+        "min_readable_s": 4.050000000000001,
+        "purpose": "visual_explanation"
+      }
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 4.2,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Generic, non-identifying silhouette represents Wallace travelling and searching; no claimed actual footsteps/route.",
+      "visual_prompt": "Generic anonymous 1931 adult male silhouette on illustrative Liverpool street, crossing in frame; source-justified search, NOT an exact travel route or real suspect likeness.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c13"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_right"
+      },
+      "environment": {
+        "location": "Liverpool street 1931",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "historic_street",
+        "camera": "pan_right",
+        "figures": [
+          {
+            "cast_id": "wallace_illustrative",
+            "start": [
+              -0.36,
+              0.12
+            ],
+            "walk_to": [
+              0.25,
+              0.12
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "gas_streetlamp"
+        },
+        "visual_action": {
+          "type": "actor_walk",
+          "claim_id": "c13",
+          "trigger": "went",
+          "source_checked": true
+        }
+      },
+      "visual_requirements": {
+        "recipe": "historic_street",
+        "props": [],
+        "cast_ids": [
+          "wallace_illustrative"
+        ],
+        "actions": [
+          "actor_walk"
+        ],
+        "sound_cues": [
+          "footstep_gravel"
+        ],
+        "evidence_claim_ids": [
+          "c13"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Wallace went looking for Menlove Gardens East.",
+            "claim_ids": [
+              "c13"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "actor_action",
+                "id": "actor_walk",
+                "claim_id": "c13",
+                "trigger": "went"
+              }
+            ]
+          }
+        ]
+      },
+      "pacing": {
+        "min_readable_s": 4,
+        "purpose": "visual_explanation"
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 4.2,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Source-verified documentary reveal only; no fictional reenactment",
+      "visual_prompt": "ORYNAX 1931 Liverpool source-backed illustrated evidence; animate document_reveal using actual verified claim text at the spoken word. No fabricated original photographs, maps, witnesses, or dialogue.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c05"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-verified case graphic",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "board": {
+        "title": "SOURCED CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "SOURCE CHECKED"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Reveal the documented evidence in this spoken phrase, without a fabricated original.",
+        "preferred_module": "document_reveal",
+        "nodes": [
+          {
+            "id": "n_missing_street",
+            "kind": "document",
+            "claim_id": "c05",
+            "label": "No Menlove Gardens East",
+            "meta": {
+              "document_type": "SOURCED ADDRESS FACT",
+              "source_label": "Liverpool historical accounts"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c05"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "paper",
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c05"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "But Menlove Gardens East did not exist.",
+            "claim_ids": [
+              "c05"
+            ],
+            "anchors": [
+              {
+                "function": "nonexistent_address",
+                "kind": "evidence_node",
+                "id": "n_missing_street",
+                "claim_id": "c05",
+                "trigger": "did not exist"
+              }
+            ]
+          }
+        ]
+      },
+      "pacing": {
+        "min_readable_s": 3.85,
+        "purpose": "visual_explanation"
+      }
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 4.7,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Source-verified documentary reveal only; no fictional reenactment",
+      "visual_prompt": "ORYNAX 1931 Liverpool source-backed illustrated evidence; animate document_reveal using actual verified claim text at the spoken word. No fabricated original photographs, maps, witnesses, or dialogue.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c07"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-verified case graphic",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "board": {
+        "title": "SOURCED CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "SOURCE CHECKED"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Reveal the documented evidence in this spoken phrase, without a fabricated original.",
+        "preferred_module": "document_reveal",
+        "nodes": [
+          {
+            "id": "n_discovery",
+            "kind": "document",
+            "claim_id": "c07",
+            "label": "Julia's murder discovered",
+            "meta": {
+              "document_type": "DOCUMENTED CASE OUTCOME",
+              "source_label": "Historical case accounts"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c07"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "paper",
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c07"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "He returned home and discovered Julia had been murdered.",
+            "claim_ids": [
+              "c07"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "evidence_node",
+                "id": "n_discovery",
+                "claim_id": "c07",
+                "trigger": "Julia had been murdered"
+              }
+            ]
+          }
+        ]
+      },
+      "pacing": {
+        "min_readable_s": 4.3500000000000005,
+        "purpose": "visual_explanation"
+      }
+    },
+    {
+      "scene_id": "s09",
+      "order": 9,
+      "duration_s": 4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrative 1931 source-aligned motion only; no original footage or invented suspect",
+      "visual_prompt": "Early 1930s illustrative British public telephone call box, prominent as the subject of traced source. Generic K1-era treatment; not asserted to be exact original kiosk or historic location.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c08"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "close",
+        "movement": "pan_left"
+      },
+      "environment": {
+        "location": "Liverpool street 1931",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "early_call_box_street",
+        "camera": "pan_left",
+        "figures": [],
+        "props": [],
+        "brief": {
+          "primary_subject": "early_public_call_box"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "early_call_box_street",
+        "props": [
+          "early_public_call_box"
+        ],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "low_hum"
+        ],
+        "evidence_claim_ids": [
+          "c08"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Investigators traced the telephone call to a public box.",
+            "claim_ids": [
+              "c08"
+            ],
+            "anchors": [
+              {
+                "function": "communication",
+                "kind": "prop",
+                "id": "early_public_call_box",
+                "claim_id": "c08",
+                "trigger": "telephone call"
+              }
+            ]
+          }
+        ]
+      },
+      "pacing": {
+        "min_readable_s": 4,
+        "purpose": "visual_explanation"
+      }
+    },
+    {
+      "scene_id": "s10",
+      "order": 10,
+      "duration_s": 4.6,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Source-verified documentary reveal only; no fictional reenactment",
+      "visual_prompt": "ORYNAX 1931 Liverpool source-backed illustrated evidence; animate distance_fact using actual verified claim text at the spoken word. No fabricated original photographs, maps, witnesses, or dialogue.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c08"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-verified case graphic",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "board": {
+        "title": "SOURCED CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "SOURCE CHECKED"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "locate",
+        "idea": "Reveal the documented evidence in this spoken phrase, without a fabricated original.",
+        "preferred_module": "distance_fact",
+        "nodes": [
+          {
+            "id": "n_distance",
+            "kind": "statement",
+            "claim_id": "c08",
+            "label": "about 400 yards",
+            "meta": {
+              "source_label": "Liverpool historical records"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c08"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c08"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "It was about four hundred yards from Wallace's home.",
+            "claim_ids": [
+              "c08"
+            ],
+            "anchors": [
+              {
+                "function": "spatial_fact",
+                "kind": "evidence_node",
+                "id": "n_distance",
+                "claim_id": "c08",
+                "trigger": "four hundred yards"
+              }
+            ]
+          }
+        ]
+      },
+      "pacing": {
+        "min_readable_s": 4,
+        "purpose": "visual_explanation"
+      }
+    },
+    {
+      "scene_id": "s11",
+      "order": 11,
+      "duration_s": 8.4,
+      "required": true,
+      "shot_type": "timeline",
+      "character_action": "Source-verified documentary reveal only; no fictional reenactment",
+      "visual_prompt": "ORYNAX 1931 Liverpool source-backed illustrated evidence; animate timeline_build using actual verified claim text at the spoken word. No fabricated original photographs, maps, witnesses, or dialogue.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c09",
+          "c10"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-verified case graphic",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "board": {
+        "title": "SOURCED CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "SOURCE CHECKED"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "sequence",
+        "idea": "Reveal the documented evidence in this spoken phrase, without a fabricated original.",
+        "preferred_module": "timeline_build",
+        "nodes": [
+          {
+            "id": "n_conviction",
+            "kind": "event",
+            "claim_id": "c09",
+            "label": "April 1931 conviction",
+            "meta": {
+              "order": 0,
+              "date_label": "APRIL 1931",
+              "source_label": "Judicial case accounts"
+            }
+          },
+          {
+            "id": "n_appeal",
+            "kind": "event",
+            "claim_id": "c10",
+            "label": "May 1931 appeal",
+            "meta": {
+              "order": 1,
+              "date_label": "MAY 1931",
+              "source_label": "Judicial case accounts"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c10"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c09",
+          "c10"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Wallace was convicted in April 1931.",
+            "claim_ids": [
+              "c09"
+            ],
+            "anchors": [
+              {
+                "function": "judicial_outcome",
+                "kind": "evidence_node",
+                "id": "n_conviction",
+                "claim_id": "c09",
+                "trigger": "convicted"
+              }
+            ]
+          },
+          {
+            "quote": "But the Court of Criminal Appeal overturned his conviction.",
+            "claim_ids": [
+              "c10"
+            ],
+            "anchors": [
+              {
+                "function": "judicial_outcome",
+                "kind": "evidence_node",
+                "id": "n_appeal",
+                "claim_id": "c10",
+                "trigger": "overturned"
+              }
+            ]
+          }
+        ]
+      },
+      "pacing": {
+        "min_readable_s": 7.5,
+        "purpose": "visual_explanation"
+      }
+    },
+    {
+      "scene_id": "s12",
+      "order": 12,
+      "duration_s": 3.7,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Source-verified documentary reveal only; no fictional reenactment",
+      "visual_prompt": "ORYNAX 1931 Liverpool source-backed illustrated evidence; animate unsolved_questions using actual verified claim text at the spoken word. No fabricated original photographs, maps, witnesses, or dialogue.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c11"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-verified case graphic",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "board": {
+        "title": "SOURCED CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "SOURCE CHECKED"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "close",
+        "idea": "Reveal the documented evidence in this spoken phrase, without a fabricated original.",
+        "preferred_module": "unsolved_questions",
+        "nodes": [
+          {
+            "id": "n_unsolved",
+            "kind": "unknown",
+            "claim_id": "c11",
+            "label": "Unsolved",
+            "meta": {
+              "source_label": "Historical case accounts"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c11"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c11"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Julia's murder remains unsolved.",
+            "claim_ids": [
+              "c11"
+            ],
+            "anchors": [
+              {
+                "function": "unresolved",
+                "kind": "evidence_node",
+                "id": "n_unsolved",
+                "claim_id": "c11",
+                "trigger": "remains unsolved"
+              }
+            ]
+          }
+        ]
+      },
+      "pacing": {
+        "min_readable_s": 3.35,
+        "purpose": "visual_explanation"
+      }
+    },
+    {
+      "scene_id": "s13",
+      "order": 13,
+      "duration_s": 5.4,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Source-verified documentary reveal only; no fictional reenactment",
+      "visual_prompt": "ORYNAX 1931 Liverpool source-backed illustrated evidence; animate unsolved_questions using actual verified claim text at the spoken word. No fabricated original photographs, maps, witnesses, or dialogue.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c14",
+          "c11"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-verified case graphic",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "board": {
+        "title": "SOURCED CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "SOURCE CHECKED"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "close",
+        "idea": "Reveal the documented evidence in this spoken phrase, without a fabricated original.",
+        "preferred_module": "unsolved_questions",
+        "nodes": [
+          {
+            "id": "n_caller",
+            "kind": "unknown",
+            "claim_id": "c14",
+            "label": "Unknown caller",
+            "meta": {
+              "source_label": "Historical case accounts"
+            }
+          },
+          {
+            "id": "n_killer",
+            "kind": "unknown",
+            "claim_id": "c11",
+            "label": "Unknown killer",
+            "meta": {
+              "source_label": "Historical case accounts"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c11"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c14",
+          "c11"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Who made the call—and who killed her?",
+            "claim_ids": [
+              "c14",
+              "c11"
+            ],
+            "anchors": [
+              {
+                "function": "unresolved",
+                "kind": "evidence_node",
+                "id": "n_caller",
+                "claim_id": "c14",
+                "trigger": "Who made the call"
+              },
+              {
+                "function": "unresolved",
+                "kind": "evidence_node",
+                "id": "n_killer",
+                "claim_id": "c11",
+                "trigger": "who killed her"
+              }
+            ]
+          }
+        ]
+      },
+      "pacing": {
+        "min_readable_s": 5.050000000000001,
+        "purpose": "visual_explanation"
+      }
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0,
+    "max_attempts_per_scene": 1
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "1080p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": true,
+    "reconstruction_note": "Illustrative reconstruction, not archival footage. No original telephone recording or document is recreated."
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": true,
+    "non_graphic": true,
+    "judicial_verdict_checked": true
+  },
+  "provenance": {
+    "test_only": true,
+    "publication_allowed": false,
+    "asset_preflight_required": true,
+    "narration_visual_lock_required": true,
+    "test_scope": "SOURCE-CHECKED PREPRODUCTION STORYBOARD ONLY; no permission to voice, render, schedule or publish",
+    "based_on": "2026-11-23-julia-wallace-telephone-01-en"
+  },
+  "timing": "audio_led"
+}
