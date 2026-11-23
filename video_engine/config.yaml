@@ -41,6 +41,11 @@ voice:
     es: "Narrador de documental de crímenes reales en español de España: voz grave, sobria y pausada, sin dramatismo exagerado."
   # Estimación prudente por Short (unos 45 s de audio)
   estimated_cost_usd: 0.02
+  # Respaldo local y gratuito si Gemini falla (solo con VOICE_FALLBACK / allow_fallback). Orden: Gemini → Kokoro → espeak → silencio.
+  kokoro:
+    enabled: true
+    speed: 0.95
+    voices: {en: am_michael, es: em_alex}
 
 images:
   model: gemini-3.1-flash-image   # confirmado en la lista de modelos de la clave (18-11-2026)
@@ -72,6 +77,13 @@ visual_director:
 
 # Escenas vivas (director de animación). Despliegue gradual: apagado en la producción diaria hasta que Luis
 # apruebe el piloto; en ejecuciones manuales se elige con el input "animation" (ORYNAX_ANIMATION=on|off manda).
+# Parallax 2.5D de las ilustraciones IA (Depth Anything V2 Small, ONNX en CPU, Apache-2.0; ver depth_parallax.py).
+# Cada plano con parallax tarda ~2,5× en renderizar, por eso se limita a los primeros max_scenes (gancho incluido).
+# Vuelta atrás: enabled: false o ORYNAX_DEPTH=off.
+depth_parallax:
+  enabled: true
+  max_scenes: 3
+
 animation:
   enabled: true
   # AV3 (atmósfera WebGL Three.js, figuras articuladas, acciones nuevas, sonido por evento; ver video_engine/AV3.md).

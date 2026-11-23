@@ -124,6 +124,12 @@ jobs:
           path: ~/.cache/huggingface
           key: whisper-small-v1
 
+      - name: Caché de modelos locales (profundidad, voz de respaldo)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/orynax/models
+          key: orynax-models-v1
+
       - name: Pruebas rápidas
         run: python -m pytest -c video_engine/pytest.ini video_engine/tests -q -m "not slow"
 

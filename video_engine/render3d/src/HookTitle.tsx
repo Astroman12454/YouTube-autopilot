@@ -4,6 +4,7 @@
  */
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { fitText } from "@remotion/layout-utils";
 
 /** Tamaño de letra que garantiza que la palabra más larga cabe en 900 px (DejaVu Sans Bold ≈ 0,66 em por carácter). */
 export function hookFontSize(text: string): number {
@@ -14,6 +15,23 @@ export function hookFontSize(text: string): number {
   return Math.max(44, Math.min(byWord, byLen));
 }
 
+/** Igual que hookFontSize, pero midiendo la palabra más larga con la fuente real (@remotion/layout-utils).
+ *  Si la medición falla, se usa la estimación por caracteres. */
+export function measuredHookFontSize(text: string): number {
+  const estimate = hookFontSize(text);
+  const clean = text.replace(/\*/g, "").toUpperCase();
+  const longest = clean.split(/\s+/).reduce((a, b) => (b.length > a.length ? b : a), "");
+  if (!longest) return estimate;
+  try {
+    const { fontSize } = fitText({ text: longest, withinWidth: 880, fontFamily: "DejaVu Sans",
+      fontWeight: "800", letterSpacing: "1px" });
+    const byLen = clean.length <= 26 ? 96 : clean.length <= 44 ? 84 : clean.length <= 64 ? 72 : 62;
+    return Math.max(44, Math.min(Math.floor(fontSize), byLen));
+  } catch {
+    return estimate;
+  }
+}
+
 export const HookTitle: React.FC<{ text?: string | null }> = ({ text }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -21,7 +39,7 @@ export const HookTitle: React.FC<{ text?: string | null }> = ({ text }) => {
   const inS = spring({ frame, fps, config: { damping: 12, stiffness: 190 } });
   const out = interpolate(frame, [fps * 2.6, fps * 3.0], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   if (out <= 0) return null;
-  const size = hookFontSize(text);
+  const size = measuredHookFontSize(text);
   const words = text.toUpperCase().split(/\s+/);
   const bar = interpolate(frame, [2, 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (

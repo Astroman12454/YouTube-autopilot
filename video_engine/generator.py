@@ -468,6 +468,9 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         for sc in sb["scenes"]:
             if sc["scene_id"] in images:
                 sc["_image"] = str(images[sc["scene_id"]])
+        # parallax 2.5D (profundidad estimada en CPU, gratis); si falla, el plano queda en Ken Burns plano
+        from .depth_parallax import apply_to_scenes as depth_scenes
+        manifest["depth_parallax"] = depth_scenes(sb, run_dir / "work" / "depth", cfg)
         sb.setdefault("style", {})["render_style"] = "illustrated_2d"   # el resto de planos, en vectorial
 
     provider_name = provider_name or sb.get("provider_preferences", {}).get("video", ["mock"])[0]

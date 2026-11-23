@@ -1,4 +1,4 @@
-"""Narración: Gemini TTS (principal) con respaldo espeak-ng o silencio para pruebas.
+"""Narración: Gemini TTS (principal) con respaldo Kokoro (local, gratis), espeak-ng o silencio para pruebas.
 
 ESTADO de Gemini TTS: escrito según el cookbook oficial (Get_started_TTS, API Interactions de google-genai>=2.24),
 NO probado aún con la clave real.
@@ -12,6 +12,16 @@ import wave
 from pathlib import Path
 
 from .config import secret
+
+# Kokoro-82M (Apache-2.0) vía kokoro-onnx (MIT): voz neuronal local en CPU, sin clave ni coste.
+# Respaldo cuando Gemini falla o agota cuota; suena bastante mejor que espeak-ng.
+_KOKORO_BASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+_KOKORO_FILES = {
+    "kokoro-v1.0.int8.onnx": "6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb",
+    "voices-v1.0.bin": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+}
+_KOKORO_LANG = {"en": "en-us", "es": "es", "fr": "fr-fr", "it": "it", "pt": "pt-br"}
+_kokoro = None
 
 
 def audio_duration(path: Path) -> float:
@@ -135,6 +145,43 @@ def _espeak(text: str, dest: Path, lang: str = "en") -> Path:
     return dest
 
 
+def _kokoro_files() -> tuple[Path, Path]:
+    import hashlib
+    import os
+    import urllib.request
+    base = Path(os.environ.get("ORYNAX_MODEL_DIR", Path.home() / ".cache" / "orynax" / "models"))
+    base.mkdir(parents=True, exist_ok=True)
+    for name, digest in _KOKORO_FILES.items():
+        path = base / name
+        ok = path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() == digest
+        if not ok:
+            tmp = path.with_suffix(".part")
+            with urllib.request.urlopen(_KOKORO_BASE + name, timeout=180) as resp, open(tmp, "wb") as out:
+                shutil.copyfileobj(resp, out)
+            if hashlib.sha256(tmp.read_bytes()).hexdigest() != digest:
+                tmp.unlink(missing_ok=True)
+                raise RuntimeError(f"kokoro: checksum incorrecto en {name}")
+            tmp.replace(path)
+    return base / "kokoro-v1.0.int8.onnx", base / "voices-v1.0.bin"
+
+
+def _kokoro_tts(text: str, dest: Path, lang: str, vcfg: dict) -> Path:
+    global _kokoro
+    import numpy as np
+    from kokoro_onnx import Kokoro
+    if lang not in _KOKORO_LANG:
+        raise RuntimeError(f"kokoro: idioma no soportado ({lang})")
+    if _kokoro is None:
+        model, voices = _kokoro_files()
+        _kokoro = Kokoro(str(model), str(voices))
+    kcfg = vcfg.get("kokoro") or {}
+    voice = (kcfg.get("voices") or {}).get(lang) or {"es": "em_alex"}.get(lang, "am_michael")
+    audio, rate = _kokoro.create(text, voice=voice, speed=float(kcfg.get("speed", 0.95)), lang=_KOKORO_LANG[lang])
+    pcm = (np.clip(np.asarray(audio, dtype=np.float32), -1.0, 1.0) * 32767).astype("<i2").tobytes()
+    _write_pcm(dest, pcm, int(rate))
+    return dest
+
+
 def _silence(seconds: float, dest: Path) -> Path:
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
                     f"anullsrc=r=24000:cl=mono", "-t", f"{seconds:.2f}", str(dest)], check=True, timeout=600)
@@ -218,6 +265,12 @@ def synthesize(sb: dict, cfg: dict, dest: Path, allow_fallback: bool, log,
                     log.log("voice_error", model=model, error=str(err)[:300])
             if not allow_fallback:
                 raise RuntimeError("Gemini TTS falló y el respaldo está desactivado")
+    kokoro_on = bool((vcfg.get("kokoro") or {}).get("enabled", True))
+    if kokoro_on and engine not in ("espeak-ng", "silence"):
+        try:
+            return _kokoro_tts(text, dest, lang, vcfg), "kokoro"
+        except Exception as err:  # noqa: BLE001 — sin modelo o sin red: seguimos con espeak
+            log.log("voice_error", model="kokoro", error=str(err)[:300])
     if engine != "silence" and shutil.which("espeak-ng"):
         return _espeak(text, dest, lang), "espeak-ng"
     return _silence(max(len(text.split()) / 2.2, 1.0), dest), "silence"
