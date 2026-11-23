@@ -1,0 +1,66 @@
+name: ORYNAX — Host Owner-Approved Bodom Final Cut
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/orynax-release-approved-bodom-to-cloudinary.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: orynax-bodom-approved-media-host
+  cancel-in-progress: false
+jobs:
+  host-vetted-film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+      CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+      CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+      CLOUDINARY_UPLOAD_ENABLED: 'YES'
+      ORYNAX_PUBLISH_ENABLED: 'NO'
+      ORYNAX_MANUAL_RELEASE_AUTHORIZED: 'NO'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get exact archived source video, no scene or voice rendering
+        uses: actions/download-artifact@v4
+        with:
+          name: ORYNAX-BODOM-REBUILT-COMPLETE-PRIVATE-REVIEW
+          run-id: 45224299721
+          github-token: ${{ github.token }}
+          path: /tmp/orynax-original
+      - name: Confirm FFmpeg and approved input
+        run: |
+          set -euo pipefail
+          command -v ffmpeg
+          command -v ffprobe
+          test -s /tmp/orynax-original/orynax-bodom-full/delivery/ORYNAX_LAKE_BODOM_REBUILT_REVIEW.mp4
+          test -s publisher/prepare_lake_bodom_approved_release.py
+      - name: Apply exactly the approved door crop and animated mystery closing
+        timeout-minutes: 13
+        run: |
+          set -euo pipefail
+          python3 publisher/prepare_lake_bodom_approved_release.py \
+            --source /tmp/orynax-original/orynax-bodom-full/delivery/ORYNAX_LAKE_BODOM_REBUILT_REVIEW.mp4 \
+            --destination /tmp/orynax-approved/ORYNAX_Lake_Bodom_Version_Final_Revisada.mp4 \
+            --report /tmp/orynax-approved/verified-edit.json
+      - name: Upload approved MP4 to permanent Cloudinary video URL
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          python3 publisher/cloudinary_upload.py \
+            --video /tmp/orynax-approved/ORYNAX_Lake_Bodom_Version_Final_Revisada.mp4 \
+            --episode-id 2026-11-23-lake-bodom-1960-02-editorial-rebuild-en \
+            --execute --output /tmp/orynax-approved/cloudinary-media.json
+      - name: Keep media URL and verification proof, never publish automatically
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORYNAX-LAKE-BODOM-APPROVED-MEDIA-URL
+          path: |
+            /tmp/orynax-approved/cloudinary-media.json
+            /tmp/orynax-approved/verified-edit.json
+          if-no-files-found: warn
+          retention-days: 14
