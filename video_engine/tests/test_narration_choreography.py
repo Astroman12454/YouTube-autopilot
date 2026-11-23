@@ -309,3 +309,63 @@ def test_screen_module_has_explicit_word_cue_for_both_node_and_relation():
     src=(Path(__file__).resolve().parents[1]/"render3d"/"src"/"NarrativeEvidence.tsx").read_text()
     assert "relation_id?:" in src
     assert "const cue=data.narration_cues?.find(c=>c.relation_id)" in src
+
+
+def physical_action():
+    phrase = "He walked into the room."
+    claim_id = "c_walk"
+    sc = {
+        "scene_id": "s01", "order": 1, "shot_type": "reconstruction_3d",
+        "evidence_basis": {"claim_ids": [claim_id]},
+        "visual_requirements": {"actions": ["actor_walk"]},
+        "staging": {"actor_action": {"type": "actor_walk"}},
+        "narration_visual_lock": {"beats": [{
+            "quote": phrase, "claim_ids": [claim_id],
+            "anchors": [{**anchor("physical_detail", "actor_action", "actor_walk", claim_id),
+                         "trigger": "walked"}]}]},
+        "animation": {"version":2, "pattern":"follow_actor",
+                      "actions": [{"type":"actor_walk","at":.36,"dur":1.9,
+                                   "x":.25,"x2":.7,"cast_id":"person"}],
+                      "sfx":[{"sound":"footstep_soft","at":.5}]},
+    }
+    sb = {"provenance": {"narration_visual_lock_required":True},
+          "sources": [{"source_id":"src","url":"https://example.org/record"}],
+          "claims": [{"claim_id": claim_id,"status":"verified_fact",
+                      "source_ids":["src"],"text":phrase}],
+          "narration": {"segments": [{
+              "scene_id":"s01","text":phrase,"claim_ids":[claim_id]}]},
+          "scenes":[sc]}
+    words = {"s01":[(.10,"He"),(.30,"walked"),(.56,"into"),(.83,"the"),(1.05,"room")]}
+    return sb,words
+
+
+def test_existing_actor_walk_stays_physical_and_synchronized_without_camera_override():
+    sb,words=physical_action()
+    original=deepcopy(sb["scenes"][0]["animation"])
+    report=apply(sb,words,{"s01":4.1},alignment_method="whisper",
+                 confirmed_by_scene={"s01":set(range(5))})
+    assert report["ready_for_render"],report
+    assert sb["scenes"][0]["animation"]==original
+    assert sb["scenes"][0]["narration_choreography"][0]["frame"] == round(.42*30)
+    assert sb["scenes"][0]["animation"]["pattern"]=="follow_actor"
+
+
+def test_actor_walk_delivered_two_seconds_late_blocks_without_desyncing_footsteps():
+    sb,words=physical_action()
+    sb["scenes"][0]["animation"]["actions"][0]["at"]=2.4
+    before=deepcopy(sb)
+    report=apply(sb,words,{"s01":4.1},alignment_method="whisper",
+                 confirmed_by_scene={"s01":set(range(5))})
+    assert "CHOREO_GESTURE_DESYNC" in codes(report)
+    assert sb==before
+
+
+def test_actor_action_without_real_authoring_is_not_visual_proof():
+    sb,words=physical_action()
+    sb["scenes"][0]["staging"].pop("actor_action")
+    sb["scenes"][0]["animation"].pop("actions")
+    before=deepcopy(sb)
+    report=apply(sb,words,{"s01":4.1},alignment_method="whisper",
+                 confirmed_by_scene={"s01":set(range(5))})
+    assert "NVL_NOT_RENDERED" in codes(report)
+    assert sb==before
