@@ -129,8 +129,37 @@ RECON_TYPES = {"documented", "illustrative", "hypothetical"}
 SHOT_TYPES = {"reconstruction_3d", "evidence_board", "title_card", "map", "document", "timeline", "calendar"}
 JUDICIAL = {"convicted_final", "convicted_appealable", "on_trial", "charged", "investigation_open", "unsolved",
             "acquitted", "closed_no_charges"}
-VIOLENT_TERMS = ("blood", "gore", "wound", "corpse", "dead body", "stab", "shoot ", "gunshot", "knife", " kill",
-                 "sangre", "herida", "cadáver", "cadaver", "apuñal", "disparo", "cuchillo", "matar")
+# Do NOT censor mild illustrated blood, red ink, drawn crime-scene stains,
+# the word "knife", or a documentary's description of a murder.
+# Only prohibit visually graphic detail intended to shock. Negative prompts
+# such as "no exposed organs" are exclusions, not a request to render them.
+GRAPHIC_VISUAL_PATTERNS = (
+    r"\\b(?:exposed|visible)\\s+(?:internal\\s+)?organs?\\b",
+    r"\\b(?:exposed|spilling)\\s+(?:entrails|intestines|guts)\\b",
+    r"\\b(?:severed|dismembered)\\s+(?:head|limb|arm|leg|body)\\b",
+    r"\\b(?:dismemberment|decapitation|evisceration)\\b",
+    r"\\b(?:gushing|spurting|spraying)\\s+blood\\b",
+    r"\\b(?:open|deep)\\s+wound\\s+(?:close[ -]?up|detail)\\b",
+    r"\\b(?:photorealistic|hyperrealistic)\\s+gore\\b",
+    r"\\b(?:órganos\\s+expuestos|vísceras\\s+expuestas|desmembramiento)\\b",
+)
+
+
+def graphic_visual_requests(text: str) -> list[str]:
+    """Block explicit depiction requests, not harmless nouns or exclusions."""
+    found = []
+    for raw in GRAPHIC_VISUAL_PATTERNS:
+        pattern = re.compile(raw.replace("\\\\", "\\"), re.I)
+        for m in pattern.finditer(text or ""):
+            # Read only the local clause preceding the phrase. "No X" must
+            # not be treated as an instruction to draw X.
+            clause = re.split(r"[.;:!\\n]", text[max(0, m.start()-110):m.start()])[-1].lower()
+            before = " ".join(clause.split()[-7:])
+            if re.search(r"\\b(?:no|without|avoid|exclude|never|not|sin|evitar)\\b(?:\\W+\\w+){0,5}\\W*$",
+                         before):
+                continue
+            found.append(m.group(0))
+    return found
 
 
 def validate_true_crime(sb: dict) -> tuple[list[str], list[str]]:
@@ -207,16 +236,16 @@ def validate_true_crime(sb: dict) -> tuple[list[str], list[str]]:
         if eb.get("reconstruction_type") == "hypothetical" and not s.get("label"):
             errors.append(f"{sid}: escena hipotética sin rótulo")
         text = f"{s.get('visual_prompt', '')} {s.get('character_action', '')}".lower()
-        bad = [t for t in VIOLENT_TERMS if t in text]
+        bad = graphic_visual_requests(text)
         if bad:
-            errors.append(f"{sid}: términos de violencia explícita en el prompt visual: {bad}")
+            errors.append(f"{sid}: representación gráfica explícita solicitada: {bad}")
         for f in (s.get("staging") or {}).get("figures", []):
             if f.get("cast_id") not in cast:
                 errors.append(f"{sid}: figura con cast_id inexistente {f.get('cast_id')}")
 
     style = sb.get("style", {})
-    if style.get("violence_level", "none") not in ("none", "implied"):
-        errors.append("style.violence_level debe ser none o implied")
+    if style.get("violence_level", "none") not in ("none", "implied", "stylized_mild"):
+        errors.append("style.violence_level debe ser none, implied o stylized_mild")
     d = sb.get("disclosure", {})
     if not (d.get("synthetic_visuals") is True and d.get("sources_in_description") is True and d.get("reconstruction_note")):
         errors.append("disclosure incompleto (synthetic_visuals, sources_in_description, reconstruction_note)")

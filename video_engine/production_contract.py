@@ -50,7 +50,9 @@ SAFE_CONTEXT = {
     "tent", "boat", "bench", "chair", "crate", "barrel", "gas_streetlamp",
     "streetlamp", "shutter_window", "window", "hay_bale",
 }
-RISKY = {"weapon", "gun", "knife", "body", "blood", "victim", "suspect", "fingerprint"}
+# A stylized red stain is a real supported prop, but not an unsourced
+# decorative default: it may only be explicitly authored and linked to proof.
+RISKY = {"weapon", "gun", "knife", "body", "blood", "stylized_red_stain", "victim", "suspect", "fingerprint"}
 
 
 def _issue(code, sid, detail, fix, *, blocking=True):

@@ -18,7 +18,7 @@ import urllib.request
 
 # Debe coincidir con las claves de FLOOR, TOP y WALL de Composer.tsx (lo comprueba un test).
 FLOOR_TYPES = ["table", "desk", "counter", "chair", "armchair", "sofa", "bed", "bookshelf", "cabinet", "floor_lamp", "plant",
-               "tv_crt", "boxes", "crate", "barrel", "safe", "trash_can", "bench", "streetlamp", "tree", "pine", "bush",
+               "tv_crt", "boxes", "crate", "barrel", "safe", "trash_can", "bench", "streetlamp", "tree", "pine", "bush", "stylized_red_stain",
                "fence", "car_sedan", "car_police", "van", "mailbox", "phone_booth", "hydrant", "door", "rock", "tent",
                "boat", "raft", "rug", "coat_rack", "stretcher", "podium", "dummy_bed", "raincoat_raft", "ladder", "shredder",
                "file_boxes", "camera_tripod", "marquee", "vault_door", "farmhouse", "rustic_table", "stool",

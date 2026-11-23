@@ -241,6 +241,14 @@ const FLOOR: Record<string, (c: string, t: number) => React.ReactNode> = {
     <path d="M 10 -440 L 220 -140 L 10 -140 Z" fill="#ece6da" /></g>,
   raft: (c) => <g stroke={INK} strokeWidth={5}><ellipse cx={0} cy={-30} rx={240} ry={44} fill={c} /><ellipse cx={0} cy={-44} rx={200} ry={28} fill={shade(c, 1.15)} />
     <rect x={-150} y={-80} width={220} height={12} rx={6} fill="#6e5236" transform="rotate(-18)" /><rect x={-30} y={-90} width={200} height={12} rx={6} fill="#6e5236" transform="rotate(14)" /></g>,
+  // Restrained ink-like red mark for verified crime-scene reconstructions.
+  // Abstract floor graphic, no simulated wounds, victims or photorealistic gore.
+  stylized_red_stain: () => <g>
+    <path d="M -128 -15 Q -94 -42 -52 -27 Q -8 -51 28 -25 Q 91 -46 130 -12 Q 103 14 54 9 Q 7 28 -35 11 Q -92 26 -128 -15 Z"
+      fill="#833a40" opacity={.74} />
+    <path d="M -70 -12 Q -20 -31 12 -14 Q 48 -22 67 -2 Q 14 15 -45 0 Z"
+      fill="#a34d4c" opacity={.35} />
+  </g>,
   rug: (c) => <ellipse cx={0} cy={-10} rx={300} ry={50} fill={c} stroke={INK} strokeWidth={5} opacity={0.9} />,
   coat_rack: (c) => <g><rect x={-8} y={-520} width={16} height={520} fill={c} /><path d="M -60 0 L 60 0" stroke={INK} strokeWidth={10} />
     <path d="M -50 -500 Q -70 -420 -40 -340 L 40 -340 Q 70 -420 50 -500 Z" fill="#3a332b" stroke={INK} strokeWidth={4} /></g>,
