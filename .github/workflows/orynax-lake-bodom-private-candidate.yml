@@ -1,11 +1,5 @@
 name: ORYNAX — Lake Bodom Cinematic Murder Short (private review)
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/orynax-lake-bodom-private-candidate.yml'
-      - 'storyboards/2026-11-23-lake-bodom-1960-01-en.json'
-      - 'video_engine/tests/test_lake_bodom_publishing_candidate.py'
   workflow_dispatch:
 permissions:
   contents: read
