@@ -475,7 +475,15 @@
             "pose": "stand"
           }
         ],
-        "props": []
+        "props": [],
+        "actor_action": {
+          "type": "actor_walk",
+          "x2": 0.47,
+          "dur": 4.4,
+          "period": 1.05,
+          "amp": 0.7,
+          "expr": "focused"
+        }
       },
       "visual_requirements": {
         "recipe": "forest_path",
@@ -587,7 +595,15 @@
             "pose": "stand"
           }
         ],
-        "props": []
+        "props": [],
+        "actor_action": {
+          "type": "actor_walk",
+          "x2": 0.486,
+          "dur": 4.4,
+          "period": 1.05,
+          "amp": 0.7,
+          "expr": "focused"
+        }
       },
       "visual_requirements": {
         "recipe": "lake_campsite",
@@ -795,7 +811,15 @@
             "pose": "stand"
           }
         ],
-        "props": []
+        "props": [],
+        "actor_action": {
+          "type": "actor_walk",
+          "x2": 0.477,
+          "dur": 4.4,
+          "period": 1.05,
+          "amp": 0.7,
+          "expr": "focused"
+        }
       },
       "visual_requirements": {
         "recipe": "lake_campsite",
@@ -905,7 +929,15 @@
             "pose": "stand"
           }
         ],
-        "props": []
+        "props": [],
+        "actor_action": {
+          "type": "actor_walk",
+          "x2": 0.458,
+          "dur": 4.4,
+          "period": 1.05,
+          "amp": 0.7,
+          "expr": "focused"
+        }
       },
       "visual_requirements": {
         "recipe": "lake_campsite",
