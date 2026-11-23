@@ -874,12 +874,6 @@
           },
           "items": [
             {
-              "type": "boat",
-              "layer": "mid",
-              "x": 0.69,
-              "scale": 0.78
-            },
-            {
               "type": "pine",
               "layer": "back",
               "x": 0.1,
@@ -926,7 +920,6 @@
       "visual_requirements": {
         "recipe": "lake_campsite",
         "props": [
-          "boat",
           "pine",
           "rock"
         ],
@@ -1056,7 +1049,7 @@
         "events": [
           {
             "date": "1960",
-            "text": "THE CAMPING TRIP"
+            "text": "JUNE 1960"
           },
           {
             "date": "2005",
