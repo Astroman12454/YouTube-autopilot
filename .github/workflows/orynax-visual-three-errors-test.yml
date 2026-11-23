@@ -28,6 +28,8 @@ on:
       - video_engine/av3.py
       - video_engine/tests/test_av3_authored_choreography.py
       - video_engine/production_contract.py
+      - video_engine/preproduction_gate.py
+      - video_engine/tests/test_preproduction_gate.py
       - video_engine/production_readiness.py
       - video_engine/validate.py
       - video_engine/tests/test_production_readiness.py
@@ -119,6 +121,7 @@ jobs:
             video_engine/tests/test_audio_contract.py \
             video_engine/tests/test_production_contract.py \
             video_engine/tests/test_production_readiness.py \
+            video_engine/tests/test_preproduction_gate.py \
             video_engine/tests/test_illustrated_violence.py \
             video_engine/tests/test_lake_bodom_publishing_candidate.py \
             video_engine/tests/test_av_sync_step8.py \
