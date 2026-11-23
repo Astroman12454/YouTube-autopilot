@@ -160,4 +160,6 @@ def test_researched_bodom_walks_survive_active_and_passive_narration():
         assert acts[0].get("scroll") is True
         assert acts[0].get("cast_id")
     result = verify_delivered_actions(sb)
-    assert result["blocking"] == [], result["blocking"]
+    assert not result["ready_for_render"]
+    assert {x["code"] for x in result["blocking"]} == {"ASSET_SLOW_WALK"}
+    assert {x["scene_id"] for x in result["blocking"]} == {"s02", "s03", "s05", "s06"}
