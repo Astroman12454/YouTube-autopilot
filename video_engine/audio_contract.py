@@ -7,6 +7,8 @@ are permissible when the actual illustrated setting contains their source.
 """
 from __future__ import annotations
 
+import math
+
 from .synced_audio import events_for_action
 
 # The visible location can motivate these independent atmospheric/editorial
@@ -27,15 +29,27 @@ def _sound_source_valid(sound: str, scene: dict) -> bool:
     spec = ((scene.get("staging") or {}).get("spec") or {})
     place = str((scene.get("environment") or {}).get("location") or "").lower()
     if sound == "water_lap":
-        return spec.get("backdrop") == "water" or any(
-            x in place for x in ("lake", "river", "shore", "water", "sea"))
+        # An authored/generated set has authoritative visible geometry:
+        # do not accept a lake mentioned in narration behind a blank wall.
+        if "backdrop" in spec:
+            return spec["backdrop"] == "water"
+        return any(x in place for x in ("lake", "river", "shore", "water", "sea"))
     return True
 
 
 def _has_audio(events: list[dict], sound: str, when: float | None = None) -> bool:
-    return any(e.get("sound") == sound and (
-        when is None or abs(float(e.get("at", -100)) - when) <= MAX_ONSET_DELTA_S
-    ) for e in events)
+    for event in events:
+        if not isinstance(event, dict) or event.get("sound") != sound:
+            continue
+        if when is None:
+            return True
+        try:
+            at = float(event.get("at", -100))
+        except (TypeError, ValueError):
+            continue
+        if math.isfinite(at) and abs(at - when) <= MAX_ONSET_DELTA_S:
+            return True
+    return False
 
 
 def enforce(sb: dict, durations: dict[str, float]) -> dict:
@@ -135,13 +149,16 @@ def enforce(sb: dict, durations: dict[str, float]) -> dict:
                 at = float(cue.get("at"))
             except (AttributeError, TypeError, ValueError):
                 at = -1
-            if at < 0 or at >= dur:
+            if not math.isfinite(at) or at < 0 or at >= dur:
                 report["blocking"].append(_error(
                     "AUDIO_OUT_OF_SHOT", sid, f"Invalid sound time: {at} outside 0–{dur}s."))
             if isinstance(cue, dict) and cue.get("sound") not in EVENTS:
                 report["blocking"].append(_error(
                     "AUDIO_UNRENDERABLE", sid, f"Unknown sound: {cue.get('sound')}"))
-        fx.sort(key=lambda e: float(e.get("at", 0)))
+        if all(isinstance(e, dict) and isinstance(e.get("at"), (int, float))
+               and math.isfinite(e["at"]) for e in fx):
+            fx.sort(key=lambda e: e["at"])
+        # Malformed cues are reported, never allowed to crash the renderer.
         report["scenes"].append({"scene_id": sid, "expected": planned,
                                 "audible": sorted({x.get("sound") for x in fx
                                                    if isinstance(x, dict) and x.get("sound")}),
