@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from copy import deepcopy
 from pathlib import Path
 from .validate import StoryboardError, validate_storyboard
 from .production_contract import prepare
@@ -21,6 +22,15 @@ from .narration_visual_lock import audit as audit_narration_visual
 
 
 def run(sb: dict) -> tuple[dict, dict]:
+    # A real, sourced true-crime production can no longer bypass the
+    # sentence-level visual contract merely by omitting its opt-in flag.
+    # Old explicitly experimental/test-only media remain inspectable.
+    sb = deepcopy(sb)
+    provenance = sb.setdefault("provenance", {})
+    if (sb.get("content_profile") == "true_crime"
+            and provenance.get("asset_preflight_required")
+            and not provenance.get("test_only")):
+        provenance["narration_visual_lock_required"] = True
     issues = []
     reviews = []
     try:
