@@ -54,7 +54,7 @@ def main() -> None:
         pf.write_text(json.dumps(props), encoding="utf-8")
         png = out / f"{i:02d}_{sc['scene_id']}.png"
         cmd = ["npx", "remotion", "still", "src/index.ts", comp, str(png.resolve()), f"--props={pf.resolve()}",
-               "--frame=60", "--log=error"]
+               f"--frame={preview_frame(sc)}", "--log=error"]
         if browser:
             cmd.append(f"--browser-executable={browser}")
         r = subprocess.run(cmd, cwd=RENDER_DIR, capture_output=True, text=True, timeout=300)
@@ -76,6 +76,14 @@ def main() -> None:
                         str(out / "sheet.png")], check=False)
     print(json.dumps({"director": dnotes, "preflight": pnotes, "warnings": warns, "frames": len(frames)}, ensure_ascii=False))
 
+
+
+def preview_frame(sc: dict) -> int:
+    """Fotograma de la hoja de contactos (planos de 3 s = 90 fotogramas en la vista previa).
+
+    Los documentos se teclean letra a letra durante ~70 % del plano: en el fotograma 60 aún faltan letras y la
+    hoja parecía mostrar texto cortado ("11 years in pri"). Se capturan al final, ya completos."""
+    return 84 if sc.get("shot_type") == "document" else 60
 
 if __name__ == "__main__":
     main()
