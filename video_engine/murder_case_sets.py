@@ -73,6 +73,13 @@ RECIPE_SPECS = {
                                 it("period_shopfront", "back", .73, .8),
                                 it("fence", "mid", .17, .4)],
                                when="night", backdrop="suburb", lighting="lamp", light_x=.19),
+    # An illustrative early 1930s UK public telephone kiosk (K1-era
+    # vocabulary). No claim about exact kiosk model at any crime scene.
+    "early_call_box_street": outside([
+        it("early_public_call_box", "mid", .54, .88),
+        it("gas_streetlamp", "back", .13, .65),
+        it("period_shopfront", "back", .87, .49)],
+        when="night", backdrop="suburb", lighting="lamp", light_x=.13),
     "gaslit_street": outside([it("gas_streetlamp", "back", .18, 1.05),
                               it("period_shopfront", "back", .74, .79),
                               it("fence", "mid", .44, .36)],
