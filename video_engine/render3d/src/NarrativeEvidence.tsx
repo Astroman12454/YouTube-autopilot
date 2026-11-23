@@ -52,6 +52,8 @@ export type NarrativeEvidenceData = {
   relations: EvidenceRelation[];
   disclosure: string;
   draw_route?: boolean;
+  // Frame-exact, verified Whisper cues from narration_choreography.py.
+  narration_cues?: {node_id:string;frame:number;claim_id:string;function:string}[];
 };
 
 type Props = { data: NarrativeEvidenceData; duration_s?: number };
@@ -200,11 +202,23 @@ function Shell({data,children,f}: {data:NarrativeEvidenceData;children:React.Rea
 }
 const itemLabel=(n:EvidenceNode)=>nText(n.label,90);
 const mainNodes=(d:NarrativeEvidenceData)=>d.nodes.slice(0,4);
+// A cue can only address an existing sourced node; old storyboards retain
+// their legacy easing and positions until upgraded explicitly.
+export const nodeRevealFrame=(data:NarrativeEvidenceData,node:EvidenceNode,fallback:number):number => {
+  const hit=data.narration_cues?.find(c=>c.node_id===node.id && c.claim_id===node.claim_id);
+  return hit && Number.isFinite(hit.frame) ? Math.max(0,Math.floor(hit.frame)) : fallback;
+};
+const relationRevealFrame=(data:NarrativeEvidenceData,fallback:number) =>
+  data.narration_cues?.length ? Math.max(fallback,
+    ...data.narration_cues.map(c=>c.frame+12)) : fallback;
+const captionRevealFrame=(data:NarrativeEvidenceData,fallback:number) =>
+  data.narration_cues?.length ? relationRevealFrame(data,fallback) : fallback;
 
 export const TimelineBuild:React.FC<Props>=({data})=>{
   const {f,durationInFrames} = useMotion();
   const events=sorted(data.nodes).slice(0,4);
-  const revealFrames = timelineRevealFrames(durationInFrames, events.length);
+  const defaults = timelineRevealFrames(durationInFrames, events.length);
+  const revealFrames = events.map((n,i)=>nodeRevealFrame(data,n,defaults[i]));
   const overviewStart = (revealFrames[revealFrames.length-1] ?? 0) + 18;
   // Dynamic spacing is critical: a real 2–4-event chronology must not
   // overlap longer sourced statements (the old 215px fixed gap did).
@@ -322,7 +336,7 @@ export const MapRoute:React.FC<Props>=({data})=>{
         </g>;
       })}
       {places.map((p,i)=>{
-        const v=rise(f,marks[0]+i*13);
+        const v=rise(f,nodeRevealFrame(data,p,marks[0]+i*13));
         const xy=coords[p.id];
         return <g key={p.id} opacity={v}>
           <circle cx={xy.x} cy={xy.y} r={38} fill={copper} opacity={.24}/>
@@ -333,7 +347,7 @@ export const MapRoute:React.FC<Props>=({data})=>{
     {places.map((p,i)=>{const pos=coords[p.id];return <Card key={p.id}
       x={lakeBodomContext?588:(pos.x>500?520:125)}
       y={lakeBodomContext?(i===0?635:1155):(pos.y+35)} w={lakeBodomContext?410:440} h={154} small
-      frame={f} start={marks[0]+i*13}>
+      frame={f} start={nodeRevealFrame(data,p,marks[0]+i*13)}>
       <Line text={"PLACE "+(i+1)} color={cyan} size={20}/>
       {nText(p.meta?.place_label||p.label,54)}
     </Card>;})}
@@ -344,10 +358,11 @@ export const MapRoute:React.FC<Props>=({data})=>{
 export const DocumentReveal:React.FC<Props>=({data})=>{
   const {f,marks}=useMotion();
   const n=data.nodes[0];
-  const open=rise(f,marks[0]);
+  const factAt=nodeRevealFrame(data,n,marks[1]);
+  const open=rise(f,data.narration_cues?.length?Math.max(0,factAt-10):marks[0]);
   // Facts remain intact and readable. The previous character-by-character
   // typewriter hid a sourced sentence until late in the shot.
-  const reveal=rise(f,marks[1],14);
+  const reveal=rise(f,factAt,14);
   const nonexistentAddress=n.meta?.address_status==="nonexistent";
   const label=itemLabel(n);
   return <Shell data={data} f={f}>
@@ -373,10 +388,12 @@ export const DocumentReveal:React.FC<Props>=({data})=>{
 };
 
 export const CallTrace:React.FC<Props>=({data})=>{
-  const {f,marks}=useMotion(), n=data.nodes[0], pulse=at(f,marks[1],18);
+  const {f,marks}=useMotion(), n=data.nodes[0];
+  const said=nodeRevealFrame(data,n,marks[0]);
+  const pulse=at(f,data.narration_cues?.length?said+5:marks[1],18);
   const chan=nText(n.meta?.channel||"COMMUNICATION",35).toUpperCase();
   return <Shell data={data} f={f}>
-    <Card x={128} y={465} w={824} h={715} frame={f} start={marks[0]}>
+    <Card x={128} y={465} w={824} h={715} frame={f} start={said}>
       <Line text={chan==="TELEPHONE"?"DOCUMENTED TELEPHONE CALL":"DOCUMENTED "+chan} color={cyan} size={25}/>
       <svg width={700} height={340} viewBox="0 0 700 340">
         {chan==="TELEPHONE"?<g>
@@ -417,7 +434,8 @@ export const CallTrace:React.FC<Props>=({data})=>{
 
 export const ObjectReveal:React.FC<Props>=({data})=>{
   const {f,marks}=useMotion(),n=data.nodes[0];
-  const up=rise(f,marks[0]),focus=rise(f,marks[1],20);
+  const said=nodeRevealFrame(data,n,marks[0]);
+  const up=rise(f,said),focus=rise(f,data.narration_cues?.length?said+8:marks[1],20);
   return <Shell data={data} f={f}>
     <div style={{position:"absolute",left:170,top:425,width:740,height:735,
       border:"2px solid #416878",borderRadius:38,background:"#172c38",
@@ -451,7 +469,7 @@ export const ObjectReveal:React.FC<Props>=({data})=>{
         <path d={"M "+(540-112*focus)+" 455 H "+(540+112*focus)} stroke={copper} strokeWidth={5}/>
       </svg>
       <div style={{padding:"0 46px",marginTop:-30,fontFamily:sans,fontSize:51,fontWeight:800,color:paper,
-        lineHeight:1.15,overflowWrap:"anywhere"}}>{itemLabel(n)}</div>
+        lineHeight:1.15,overflowWrap:"anywhere",opacity:up}}>{itemLabel(n)}</div>
       <div style={{fontFamily:mono,fontSize:19,color:muted,padding:"24px 46px"}}>
         SYMBOLIC OBJECT · NOT A REPLICA
       </div>
@@ -467,7 +485,8 @@ export const LayoutExplain:React.FC<Props>=({data})=>{
     <LineBanner y={365} text="SCHEMATIC RELATION · NOT A MEASURED FLOOR PLAN"/>
     <svg width={W} height={H} style={{position:"absolute",inset:0}}>
       {rooms.map((n,i)=>{
-        const x=105+(i%2)*455,y=545+Math.floor(i/2)*400, v=rise(f,marks[0]+i*12);
+        const x=105+(i%2)*455,y=545+Math.floor(i/2)*400;
+        const v=rise(f,nodeRevealFrame(data,n,marks[0]+i*12));
         return <g key={n.id} opacity={v}>
           <rect x={x} y={y} width={390} height={280} rx={13} fill="#233e4a" stroke={copper} strokeWidth={8}/>
           <path d={"M "+(x+18)+" "+(y+18)+" H "+(x+372)+" V "+(y+262)} stroke="#5b8192" strokeWidth={3} fill="none"/>
@@ -481,7 +500,7 @@ export const LayoutExplain:React.FC<Props>=({data})=>{
         </g>;
       })}
     </svg>
-    {relation?<Card x={154} y={1170} w={775} h={137} frame={f} start={marks[2]} small
+    {relation?<Card x={154} y={1170} w={775} h={137} frame={f} start={relationRevealFrame(data,marks[2])} small
       border={copper} bg="#2c3940">
       <Line text="DOCUMENTED SPATIAL LINK" color={copper} size={21}/>
       {nText(relation.label,75)}
@@ -502,13 +521,14 @@ export const RealConnectionBoard:React.FC<Props>=({data})=>{
     "calls","message_about","same_address","same_document",
     "located_in","reported_by","mentioned_in","present_at"
   ].includes(edge.type));
-  const t=rise(f,marks[2],19);
+  const linkedAt=relationRevealFrame(data,marks[2]);
+  const t=rise(f,linkedAt,19);
   return <Shell data={data} f={f}>
-    <Card x={95} y={450} w={890} h={265} frame={f} start={marks[0]}>
+    <Card x={95} y={450} w={890} h={265} frame={f} start={nodeRevealFrame(data,nodes[0],marks[0])}>
       <Line text="DOCUMENTED FACT 01" color={cyan} size={25}/>
       {itemLabel(nodes[0])}
     </Card>
-    <Card x={95} y={1010} w={890} h={265} frame={f} start={marks[1]}>
+    <Card x={95} y={1010} w={890} h={265} frame={f} start={nodeRevealFrame(data,nodes[1],marks[1])}>
       <Line text="DOCUMENTED FACT 02" color={cyan} size={25}/>
       {itemLabel(nodes[1])}
     </Card>
@@ -529,15 +549,15 @@ export const ContradictionCompare:React.FC<Props>=({data})=>{
   const {f,marks}=useMotion(),nodes=mainNodes(data).slice(0,2);
   const r=data.relations.find(x=>x.type==="contradicts");
   return <Shell data={data} f={f}>
-    <Card x={78} y={485} w={449} h={625} frame={f} start={marks[0]} bg="#243b43" border={cyan}>
+    <Card x={78} y={485} w={449} h={625} frame={f} start={nodeRevealFrame(data,nodes[0],marks[0])} bg="#243b43" border={cyan}>
       <Line text={ref(nodes[0])||"ACCOUNT A"} color={cyan} size={22}/>
       <div style={{marginTop:50,fontSize:48,lineHeight:1.2}}>{itemLabel(nodes[0])}</div>
     </Card>
-    <Card x={548} y={485} w={449} h={625} frame={f} start={marks[1]} bg="#443336" border={rust}>
+    <Card x={548} y={485} w={449} h={625} frame={f} start={nodeRevealFrame(data,nodes[1],marks[1])} bg="#443336" border={rust}>
       <Line text={ref(nodes[1])||"ACCOUNT B"} color="#e9a6a0" size={22}/>
       <div style={{marginTop:50,fontSize:48,lineHeight:1.2}}>{itemLabel(nodes[1])}</div>
     </Card>
-    <Card x={135} y={1170} w={810} h={152} frame={f} start={marks[2]}
+    <Card x={135} y={1170} w={810} h={152} frame={f} start={relationRevealFrame(data,marks[2])}
       small bg="#322e38" border={rust}>
       <Line text="SPECIFIC DOCUMENTED DISCREPANCY" color={rust} size={20}/>
       {nText(r?.topic || r?.label,65)}
@@ -550,7 +570,7 @@ export const MediaEscalation:React.FC<Props>=({data})=>{
   const {f,marks}=useMotion(), reports=sorted(data.nodes).slice(0,3);
   return <Shell data={data} f={f}>
     {reports.map((n,i)=>{
-      const shift=rise(f,marks[0]+i*13);
+      const shift=rise(f,nodeRevealFrame(data,n,marks[0]+i*13));
       return <div key={n.id} style={{position:"absolute",left:125+i*50,
         top:445+i*277,width:810-i*70,minHeight:234,
         padding:"25px 35px",boxSizing:"border-box",border:"2px solid #bcaa8b",
@@ -575,7 +595,8 @@ export const MediaEscalation:React.FC<Props>=({data})=>{
 
 export const UnsolvedQuestions:React.FC<Props>=({data})=>{
   const {f,marks}=useMotion(),qs=mainNodes(data).slice(0,3);
-  const halo=rise(f,marks[0],16);
+  const halo=rise(f,data.narration_cues?.length?
+    Math.max(0,nodeRevealFrame(data,qs[0],marks[0])-7):marks[0],16);
   return <Shell data={data} f={f}>
     <div style={{position:"absolute",top:385,left:405,width:270,height:270,
       borderRadius:"50%",border:"9px solid "+copper,display:"flex",
@@ -583,7 +604,8 @@ export const UnsolvedQuestions:React.FC<Props>=({data})=>{
       fontWeight:900,color:paper,opacity:halo,
       transform:"scale("+(0.7+halo*.3)+")"}}>?</div>
     {qs.map((n,i)=><Card key={n.id} x={105} y={715+i*190} w={870} h={145}
-      frame={f} start={i===0 ? Math.max(1,marks[0]-4) : marks[1]+(i-1)*10} small
+      frame={f} start={nodeRevealFrame(data,n,
+        i===0 ? Math.max(1,marks[0]-4) : marks[1]+(i-1)*10)} small
       border="#4d727c" bg="#1c3441">
       <Line text={"UNANSWERED "+(i+1)} color={copper} size={18}/>
       {itemLabel(n)}
