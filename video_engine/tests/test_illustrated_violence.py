@@ -47,7 +47,7 @@ def test_stain_is_drawable_but_requires_verified_historical_context():
     sc=sb["scenes"][0]
     sc["visual_requirements"]["props"]=["tent","pine","stylized_red_stain"]
     out,report=prepare(sb)
-    assert "ASSET_MISSING_MODEL" in {x["code"] for x in report["blocking"]}
+    assert "ASSET_MISSING_PROP" in {x["code"] for x in report["blocking"]}
     # A model is actually implemented; the current campsite simply lacks
     # this explicitly positioned mark, and unsourced implied blood cannot
     # be silently invented.
