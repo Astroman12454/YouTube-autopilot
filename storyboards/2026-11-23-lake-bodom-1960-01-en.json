@@ -58,6 +58,26 @@
       "url": "https://yle.fi/a/3-10780763",
       "accessed_at": "2026-11-23",
       "independence_group": "yle"
+    },
+    {
+      "source_id": "people_2025",
+      "type": "news",
+      "primary": false,
+      "publisher": "People",
+      "title": "They Went Camping by a Quiet Lake. By Morning, 3 Were Dead — and Decades Later, the Survivor Was on Trial",
+      "url": "https://people.com/lake-bodom-murders-finland-unsolved-11766458",
+      "accessed_at": "2026-11-23",
+      "independence_group": "people_magazine"
+    },
+    {
+      "source_id": "guardian_2005",
+      "type": "news",
+      "primary": false,
+      "publisher": "The Observer / The Guardian",
+      "title": "Frenzied sex killings haunt frozen idyll",
+      "url": "https://www.theguardian.com/world/2005/aug/28/alexduvalsmith.theobserver",
+      "accessed_at": "2026-11-23",
+      "independence_group": "guardian"
     }
   ],
   "claims": [
@@ -68,7 +88,9 @@
       "impact": "high",
       "source_ids": [
         "yle_context",
-        "yle_2023"
+        "yle_2023",
+        "people_2025",
+        "guardian_2005"
       ]
     },
     {
@@ -77,7 +99,8 @@
       "status": "verified_fact",
       "impact": "high",
       "source_ids": [
-        "yle_context"
+        "yle_context",
+        "people_2025"
       ]
     },
     {
@@ -86,7 +109,8 @@
       "status": "verified_fact",
       "impact": "high",
       "source_ids": [
-        "yle_context"
+        "yle_context",
+        "people_2025"
       ]
     },
     {
@@ -96,7 +120,8 @@
       "impact": "high",
       "source_ids": [
         "yle_acquittal",
-        "yle_2023"
+        "yle_2023",
+        "people_2025"
       ]
     },
     {
@@ -106,7 +131,9 @@
       "impact": "high",
       "source_ids": [
         "yle_2023",
-        "yle_acquittal"
+        "yle_acquittal",
+        "people_2025",
+        "guardian_2005"
       ]
     },
     {
@@ -134,7 +161,8 @@
       "impact": "high",
       "source_ids": [
         "yle_acquittal",
-        "yle_2023"
+        "yle_2023",
+        "people_2025"
       ]
     },
     {
@@ -144,7 +172,8 @@
       "impact": "high",
       "source_ids": [
         "yle_acquittal",
-        "yle_2023"
+        "yle_2023",
+        "people_2025"
       ]
     }
   ],
