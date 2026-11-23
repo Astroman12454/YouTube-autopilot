@@ -23,6 +23,26 @@ MAX_TEMPO = 1.10      # aceleración máxima admisible para que la voz quepa (im
 TAIL_MARGIN_S = 0.3
 
 
+def require_verified_alignment(sb: dict, method: str, direct_words: int, total_words: int) -> None:
+    """Fail closed for paid true-crime edits; proportional offsets are not sync.
+
+    The visual director already requires audio-led timing for these episodes.
+    This second check uses speech recognition of the *actual WAV* before any
+    video renders, not guesses based on each sentence's number of words.
+    """
+    strict = bool((sb.get("provenance") or {}).get("asset_preflight_required"))
+    investigative = (strict and
+                     str(sb.get("content_profile") or "").lower() == "true_crime" and
+                     len(sb.get("scenes") or []) >= 6)
+    if investigative and (method != "whisper" or total_words < 1 or
+                          direct_words / max(1, total_words) < .8):
+        raise RuntimeError(
+            f"VOICE_ALIGNMENT_UNVERIFIED: {direct_words}/{total_words} direct "
+            f"word matches using {method!r}. The video must not be rendered "
+            "using proportional estimates or largely interpolated timestamps. "
+            "Run reliable forced alignment or rewrite the narration and review it.")
+
+
 def fit_tempo(durations: list[float], wanted_starts: list[float], video_s: float) -> float:
     """Factor de velocidad mínimo (≥1) para que todo quepa; limitado a MAX_TEMPO."""
     for factor in [1.0 + i * 0.01 for i in range(int((MAX_TEMPO - 1) * 100) + 1)]:
@@ -114,6 +134,9 @@ def _single_call_segments(sb, cfg, work_dir: Path, usable: list, allow_fallback:
     else:
         full, used = synthesize(sb, cfg, full, allow_fallback, log, text=full_text)
     timed, method = word_timings(full, full_text, cfg, log, use_whisper=used != "silence")
+    require_verified_alignment(
+        sb, method, len(getattr(word_timings, "last_direct_match_indices", [])),
+        len(full_text.split()))
     counts = [len(seg["text"].split()) for seg in usable]
     bounds = segment_bounds(counts, timed, audio_duration(full))
     files = [_cut(full, st, en, work_dir / f"seg_{i + 1:02d}_{seg['scene_id']}.wav")
