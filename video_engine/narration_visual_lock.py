@@ -32,7 +32,8 @@ CUE_RULES = (
     ("judicial_outcome", re.compile(
         r"\b(?:conviction (?:was )?overturned|overturned (?:the )?conviction|"
         r"acquitted|acquittal|appeal court|court of criminal appeal|"
-        r"found not guilty|convicted|sentenced|sentence was quashed)\b", re.I)),
+        r"overturned.{0,45}conviction|found not guilty|convicted|"
+        r"sentenced|sentence was quashed)\b", re.I)),
     ("spatial_fact", re.compile(
         r"\b(?:\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten|"
         r"hundred|thousand)\s+(?:hundred\s+)?(?:yards?|meters?|metres?|"
@@ -259,6 +260,34 @@ def audit(sb: dict, *, phase: str = "preflight") -> dict:
                                            "Visual anchor uses an unrelated or unverified fact.",
                                            phrase=index))
                     continue
+                # A valid ID is insufficient: the referenced claim must
+                # *itself* establish the spoken idea. A sourced telephone
+                # call cannot be re-labelled as an overturned conviction.
+                claim_text = str(known[anchor["claim_id"]].get("text") or "")
+                if func != "physical_detail" and func not in cue_functions(claim_text):
+                    findings.append(_issue("NVL_UNRELATED_CLAIM", sid,
+                                           f"The cited claim does not establish {func}.",
+                                           phrase=index))
+                    continue
+                if func == "physical_detail":
+                    # This fallback is reserved for unambiguous visual objects
+                    # whose meaning can be checked against the cited phrase.
+                    # Shared crime/mystery vocabulary alone is not proof.
+                    def terms(value):
+                        stop = {"the", "that", "this", "with", "from", "were", "there",
+                                "when", "what", "have", "been", "they", "them",
+                                "about", "into", "their", "would", "could",
+                                "after", "before", "then", "case", "murder",
+                                "crime", "mystery", "some", "only"}
+                        return {t.rstrip("s") for t in
+                                re.findall(r"[a-z]{4,}", value.lower())
+                                if t not in stop}
+                    if len(terms(phrase) & terms(claim_text)) < 2:
+                        findings.append(_issue("NVL_UNRELATED_CLAIM", sid,
+                                               "Generic visual fact does not share two "
+                                               "specific terms with its narrated sentence.",
+                                               phrase=index))
+                        continue
                 ok, reason = _visible_anchor(sc, anchor, compiled, phase=phase)
                 if not ok:
                     findings.append(_issue("NVL_NOT_RENDERED", sid, reason, phrase=index))
