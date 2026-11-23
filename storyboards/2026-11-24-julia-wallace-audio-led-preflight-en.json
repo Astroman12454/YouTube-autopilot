@@ -595,7 +595,7 @@
     {
       "scene_id": "s04",
       "order": 4,
-      "duration_s": 3.6,
+      "duration_s": 3.2,
       "required": true,
       "shot_type": "evidence_board",
       "character_action": "Source-verified documentary reveal only; no fictional reenactment",
@@ -678,14 +678,14 @@
         ]
       },
       "pacing": {
-        "min_readable_s": 3.35,
+        "min_readable_s": 2.9000000000000004,
         "purpose": "visual_explanation"
       }
     },
     {
       "scene_id": "s05",
       "order": 5,
-      "duration_s": 3.9,
+      "duration_s": 3.4,
       "required": true,
       "shot_type": "evidence_board",
       "character_action": "Source-verified documentary reveal only; no fictional reenactment",
@@ -768,7 +768,7 @@
         ]
       },
       "pacing": {
-        "min_readable_s": 4.050000000000001,
+        "min_readable_s": 3.1,
         "purpose": "visual_explanation"
       }
     },
@@ -959,7 +959,7 @@
     {
       "scene_id": "s08",
       "order": 8,
-      "duration_s": 3.6,
+      "duration_s": 3.4,
       "required": true,
       "shot_type": "evidence_board",
       "character_action": "Source-verified documentary reveal only; no fictional reenactment",
@@ -1042,7 +1042,7 @@
         ]
       },
       "pacing": {
-        "min_readable_s": 3.85,
+        "min_readable_s": 3.1,
         "purpose": "visual_explanation"
       }
     },
@@ -1142,7 +1142,7 @@
     {
       "scene_id": "s10",
       "order": 10,
-      "duration_s": 4.5,
+      "duration_s": 4.2,
       "required": true,
       "shot_type": "evidence_board",
       "character_action": "Source-verified documentary reveal only; no fictional reenactment",
@@ -1225,7 +1225,7 @@
         ]
       },
       "pacing": {
-        "min_readable_s": 4.3500000000000005,
+        "min_readable_s": 3.9000000000000004,
         "purpose": "visual_explanation"
       }
     },
@@ -1305,7 +1305,7 @@
     {
       "scene_id": "s12",
       "order": 12,
-      "duration_s": 4.4,
+      "duration_s": 4,
       "required": true,
       "shot_type": "evidence_board",
       "character_action": "Source-verified documentary reveal only; no fictional reenactment",
@@ -1386,14 +1386,14 @@
         ]
       },
       "pacing": {
-        "min_readable_s": 4,
+        "min_readable_s": 3.7,
         "purpose": "visual_explanation"
       }
     },
     {
       "scene_id": "s13",
       "order": 13,
-      "duration_s": 3.7,
+      "duration_s": 3.2,
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Source-linked illustrative action only; no perpetrator identity claim.",
@@ -1451,7 +1451,7 @@
         ]
       },
       "pacing": {
-        "min_readable_s": 3.2,
+        "min_readable_s": 2.9000000000000004,
         "purpose": "visual_explanation"
       },
       "staging": {
@@ -1600,7 +1600,7 @@
     {
       "scene_id": "s15",
       "order": 15,
-      "duration_s": 6.4,
+      "duration_s": 6.2,
       "required": true,
       "shot_type": "evidence_board",
       "character_action": "Source-verified documentary reveal only; no fictional reenactment",
@@ -1724,7 +1724,7 @@
         ]
       },
       "pacing": {
-        "min_readable_s": 6,
+        "min_readable_s": 5.9,
         "purpose": "visual_explanation"
       }
     }
