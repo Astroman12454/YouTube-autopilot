@@ -27,7 +27,7 @@ FLOOR_TYPES = ["table", "desk", "counter", "chair", "armchair", "sofa", "bed", "
                "rail_tracks", "evidence_marker", "chess_table", "garage_workbench"]
 TOP_TYPES = ["phone", "typewriter", "desk_lamp", "papers", "cash", "bottle", "computer_crt", "cash_register", "radio",
              "ashtray", "briefcase", "spoon_tools", "dummy_head", "ledger", "headphones", "magnifier", "ransom_note",
-             "sealed_envelope", "cipher_sheet", "ticket_stub", "fingerprint_kit", "evidence_bag", "police_notebook"]
+             "sealed_envelope", "written_message_envelope", "period_diary", "cipher_sheet", "ticket_stub", "fingerprint_kit", "evidence_bag", "police_notebook"]
 WALL_TYPES = ["window", "blinds", "frame", "empty_frame", "clock", "wall_shelf", "sign", "poster", "monitors", "mirror",
               "bars", "map_pinned", "vent_grille", "ticker_board", "two_way_mirror", "wanted_poster",
               "barn_beam", "barn_crossbeam", "shutter_window", "garage_shutter", "theater_marquee"]
