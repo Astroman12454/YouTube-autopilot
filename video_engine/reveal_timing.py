@@ -170,7 +170,7 @@ def _camera_key(t, zoom, x, y, ease=None):
             **({"ease": ease} if ease else {})}
 
 
-def apply(sb, words_by_scene, durations, *, lead=0.12, protected_scene_ids=()):
+def apply(sb, words_by_scene, durations, *, lead=0.12, protected_scene_ids=(), alignment_method=None):
     """Apply real word-timed camera keyframes *after* AV3 direction.
 
     A pre-existing actor-follow camera or documented physical action wins.
@@ -184,6 +184,14 @@ def apply(sb, words_by_scene, durations, *, lead=0.12, protected_scene_ids=()):
               "scenes": [], "changed": 0, "publication_authorized": False}
     if not preliminary["required"] or result["blocking"]:
         result["ready_for_render"] = not result["blocking"]
+        return result
+    # word_timings() can silently fall back to proportional positions.
+    # Proportional marks are NOT measured speech and may mistime the reveal.
+    if alignment_method != "whisper":
+        result["blocking"].append(_error(
+            "REVEAL_APPROXIMATE_ALIGN", "episode",
+            "Narration has no verified Whisper word alignment; proportional timing is forbidden."))
+        result["ready_for_render"] = False
         return result
 
     protected = set(protected_scene_ids or ())

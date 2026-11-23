@@ -50,7 +50,7 @@ def test_reveal_is_actual_camera_keyframe_change_not_report_only():
     ready=preflight(sb)
     assert ready["ready_for_timing"]
     assert sb==before
-    status=apply(sb,aligned(),{"s01":5.})
+    status=apply(sb,aligned(),{"s01":5.},alignment_method="whisper")
     assert status["ready_for_render"],status
     assert status["changed"]==1
     cam=sb["scenes"][0]["animation"]
@@ -66,7 +66,7 @@ def test_reveal_is_actual_camera_keyframe_change_not_report_only():
 
 def test_two_cues_shift_attention_to_distinct_existing_objects():
     sb=episode(two=True)
-    report=apply(sb,aligned(),{"s01":5})
+    report=apply(sb,aligned(),{"s01":5},alignment_method="whisper")
     assert report["ready_for_render"],report
     assert sb["scenes"][0]["animation"]["camera"][-2]["x"]>0
     assert len(sb["scenes"][0]["animation"]["camera"])==6
@@ -75,11 +75,11 @@ def test_two_cues_shift_attention_to_distinct_existing_objects():
 
 def test_gapped_and_missing_word_timings_fail_closed_not_guessed():
     sb=episode()
-    result=apply(sb,{},{"s01":5})
+    result=apply(sb,{},{"s01":5},alignment_method="whisper")
     assert "REVEAL_NO_TIMINGS" in codes(result)
     assert sb["scenes"][0]["animation"]["pattern"]=="drift"
     sb=episode()
-    result=apply(sb,{"s01":[(.3,"tentative"),(.9,"forest")]},{"s01":5})
+    result=apply(sb,{"s01":[(.3,"tentative"),(.9,"forest")]},{"s01":5},alignment_method="whisper")
     assert "REVEAL_NO_MATCH" in codes(result)
 
 
@@ -101,19 +101,19 @@ def test_narration_must_contain_verbatim_phrase():
 def test_actor_follow_camera_and_real_motion_always_win():
     sb=episode()
     sb["scenes"][0]["animation"]["pattern"]="follow_actor"
-    out=apply(sb,aligned(),{"s01":5})
+    out=apply(sb,aligned(),{"s01":5},alignment_method="whisper")
     assert "REVEAL_MOTION_CONFLICT" in codes(out)
     assert sb["scenes"][0]["animation"]["pattern"]=="follow_actor"
     sb=episode()
     sb["scenes"][0]["animation"]["actions"]=[{"type":"actor_walk","at":.3}]
-    assert "REVEAL_MOTION_CONFLICT" in codes(apply(sb,aligned(),{"s01":5}))
+    assert "REVEAL_MOTION_CONFLICT" in codes(apply(sb,aligned(),{"s01":5},alignment_method="whisper"))
 
 
 def test_two_cues_must_not_conflict_with_each_other():
     sb=episode(two=True)
     compressed={"s01":[(.02,"Investigators"),(.3,"found"),(.5,"the"),
                       (1,"tent"),(1.2,"near"),(1.4,"a"),(1.7,"rock")]}
-    report=apply(sb,compressed,{"s01":5})
+    report=apply(sb,compressed,{"s01":5},alignment_method="whisper")
     assert "REVEAL_CUE_COLLISION" in codes(report)
     assert sb["scenes"][0]["animation"]["pattern"]=="drift"
 
@@ -129,7 +129,7 @@ def test_legacy_storyboards_are_not_modified_by_opt_in_feature():
     sb=episode()
     sb["provenance"]={}
     before=deepcopy(sb)
-    report=apply(sb,aligned(),{"s01":5})
+    report=apply(sb,aligned(),{"s01":5},alignment_method="whisper")
     assert report["required"] is False
     assert sb==before
 
@@ -137,15 +137,30 @@ def test_legacy_storyboards_are_not_modified_by_opt_in_feature():
 def test_opening_timing_too_close_to_cut_rejected():
     sb=episode()
     words={"s01":[(.1,"tent"),(.2,"Investigators")]}
-    report=apply(sb,words,{"s01":5})
+    report=apply(sb,words,{"s01":5},alignment_method="whisper")
     assert "REVEAL_OUT_OF_WINDOW" in codes(report)
 
 
 def test_no_reveal_creates_a_fake_document_or_new_actor():
     sb=episode()
     before=deepcopy(sb["scenes"][0])
-    apply(sb,aligned(),{"s01":5})
+    apply(sb,aligned(),{"s01":5},alignment_method="whisper")
     assert sb["scenes"][0]["staging"]==before["staging"]
     assert sb["scenes"][0]["animation"]["ambient"]==before["animation"]["ambient"]
     assert sb["scenes"][0]["animation"]["bed"]==before["animation"]["bed"]
     assert "evidence_highlight" not in str(sb["scenes"][0]["animation"]["actions"])
+
+
+def test_proportional_word_timing_never_drives_a_reveal():
+    sb=episode()
+    report=apply(sb,aligned(),{"s01":5},alignment_method="proportional")
+    assert "REVEAL_APPROXIMATE_ALIGN" in codes(report)
+    assert sb["scenes"][0]["animation"]["pattern"]=="drift"
+
+
+def test_authored_director_camera_is_never_overwritten():
+    sb=episode()
+    result=apply(sb,aligned(),{"s01":5},alignment_method="whisper",
+                 protected_scene_ids=["s01"])
+    assert "REVEAL_AUTHORED_CONFLICT" in codes(result)
+    assert sb["scenes"][0]["animation"]["pattern"]=="drift"

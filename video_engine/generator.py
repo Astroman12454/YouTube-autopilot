@@ -218,6 +218,7 @@ def audio_led_timing(sb, plan, cfg, run_dir, allow_fallback, log, state, manifes
         sp.timeline_s = d
     plan.video_seconds = round(sum(sp.timeline_s for sp in plan.scenes), 2)
     manifest["timing"] = {"mode": "audio_led", "voice": used,
+                          "alignment_method": method,
                           "scenes": {sp.scene_id: sp.timeline_s for sp in plan.scenes}, "total_s": plan.video_seconds}
     log.log("audio_led_timing", **manifest["timing"])
 
@@ -525,7 +526,8 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         "authored_animation_scene_ids", [])
     timed_attention = apply_reveals(
         sb, _reveal_words, _reveal_durations,
-        lead=SEGMENT_LEAD_S, protected_scene_ids=_authored)
+        lead=SEGMENT_LEAD_S, protected_scene_ids=_authored,
+        alignment_method=(manifest.get("timing") or {}).get("alignment_method"))
     manifest["timed_attention"] = timed_attention
     if timed_attention["blocking"] and provider.name != "mock":
         manifest["errors"] = [

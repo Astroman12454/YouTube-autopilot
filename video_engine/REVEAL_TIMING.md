@@ -53,3 +53,8 @@ Código: `video_engine/reveal_timing.py`.
 Pruebas sin vídeo: `pytest -q video_engine/tests/test_reveal_timing.py`.
 
 **La generación/publicación de vídeos sigue prohibida hasta autorización.**
+
+**Calidad de alineación:** `audio_led_timing` guarda el método real de
+`word_timings` (`whisper` o `proportional`). Los planes temporales solo
+aceptan `whisper`; si el motor recupera una temporización proporcional,
+la ejecución queda bloqueada para revisión antes de gastar en fotogramas.
