@@ -29,6 +29,11 @@ def test_lake_bodom_source_gate_and_acquittal():
     assert len(sources) >= 2
     assert all(x["source_ids"] and set(x["source_ids"]) <= sources.keys()
                for x in claims.values())
+    # Independent publications corroborate the missing weapon; the
+    # preserved tent is also documented by the Finnish Police Museum itself.
+    assert len({sources[s]["independence_group"] for s in claims["c06"]["source_ids"]}) >= 2
+    assert any(sources[s].get("primary") for s in claims["c07"]["source_ids"])
+    assert "police_museum_2023" in sources
     assert "acquitted" in sb["narration"]["full_text"].lower()
     assert "guilty" not in sb["narration"]["full_text"].lower()
     assert sb["style"]["violence_level"] == "none"
@@ -67,3 +72,16 @@ def test_retention_and_safety_gate():
     assert not any("attack" in x["character_action"].lower()
                    and "no" not in x["character_action"].lower()
                    for x in sb["scenes"])
+
+
+def test_strict_preproduction_assets_are_ready_before_render():
+    from video_engine.production_contract import prepare
+    episode, report = prepare(load())
+    assert report["required"] is True
+    assert report["ready_for_render"], report["blocking"]
+    assert len(report["scenes"]) == 9
+    assert all(sc.get("visual_requirements", {}).get("evidence_claim_ids")
+               for sc in episode["scenes"])
+    assert sum(sc["staging"]["spec"]["kind"] == "exterior"
+               for sc in episode["scenes"]) >= 7
+    assert sum("actor_walk" in sc["actions"] for sc in report["scenes"]) == 4

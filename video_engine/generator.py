@@ -218,6 +218,7 @@ def audio_led_timing(sb, plan, cfg, run_dir, allow_fallback, log, state, manifes
         sp.timeline_s = d
     plan.video_seconds = round(sum(sp.timeline_s for sp in plan.scenes), 2)
     manifest["timing"] = {"mode": "audio_led", "voice": used,
+                          "alignment_method": method,
                           "scenes": {sp.scene_id: sp.timeline_s for sp in plan.scenes}, "total_s": plan.video_seconds}
     log.log("audio_led_timing", **manifest["timing"])
 
@@ -243,7 +244,8 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
                            "visual_variant": (sb.get("style") or {}).get("look"),
                            "scene_types": [sc.get("shot_type") for sc in sb.get("scenes") or []],
                            "narrative_modules": []},
-                "experiment": sb.get("experiment") if isinstance(sb.get("experiment"), dict) else None}
+                "experiment": sb.get("experiment") if isinstance(sb.get("experiment"), dict) else None,
+                "target_duration_s": sb.get("target_duration_s")}
 
     def finish(status: str) -> dict:
         manifest["status"] = status
@@ -253,12 +255,107 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         log.log("finished", status=status, ready=manifest["ready_for_publish"])
         return manifest
 
+    # ORYNAX editorial policy: clean video, platform-controlled subtitles.
+    # Fail BEFORE TTS or rendering if a branch/config tries to burn captions.
+    manifest["subtitles_policy"] = {
+        "video_overlay": "forbidden", "burned": False,
+        "viewer_choice": "platform_closed_captions",
+        "sidecar_only": True,
+    }
+    if cfg.get("output", {}).get("burn_subtitles") is not False:
+        manifest["errors"] = [
+            "SUBTITLE_POLICY: ORYNAX videos must not burn captions into MP4. "
+            "Set output.burn_subtitles: false."
+        ]
+        log.log("subtitle_policy_block", errors=manifest["errors"])
+        return finish("invalid")
+
     try:
         manifest["warnings"] += validate_storyboard(sb)
     except StoryboardError as err:
         manifest["errors"] = err.errors
         log.log("storyboard_invalid", errors=err.errors)
         return finish("invalid")
+
+    # Complete production readiness: art, source claims, cast, geometry,
+    # action rigs, audio and any forbidden catalog fallback before paid work.
+    if (sb.get("provenance") or {}).get("asset_preflight_required"):
+        from .production_readiness import run as readiness_run
+        sb, production_readiness = readiness_run(sb)
+        manifest["production_readiness"] = production_readiness
+        if production_readiness["blocking"]:
+            manifest["errors"] = [
+                f"{x.get('code')}: {x.get('scene_id','?')}: {x.get('detail')}"
+                for x in production_readiness["blocking"]
+            ]
+            log.log("full_production_readiness_block", errors=manifest["errors"])
+            return finish("invalid")
+
+    # Research-to-production contract: enrich only researched, non-incriminating
+    # scenery. A missing model, subject, physical action or background is an
+    # actionable failure BEFORE Gemini, Remotion or GitHub runner minutes are spent.
+    from .production_contract import prepare as prepare_assets
+    sb, asset_report = prepare_assets(sb)
+    manifest["asset_preproduction"] = asset_report
+    if asset_report["blocking"]:
+        manifest["errors"] = [
+            f"{item['code']}: {item['scene_id']}: {item['detail']}"
+            for item in asset_report["blocking"]
+        ]
+        log.log("asset_preproduction_block", errors=manifest["errors"])
+        return finish("invalid")
+    for note in asset_report["review"]:
+        manifest["warnings"].append(
+            f"{note['code']} {note['scene_id']}: {note['detail']}")
+    log.log("asset_preproduction_pass", scenes=len(asset_report["scenes"]),
+            required=asset_report["required"])
+
+    # A shot must show a real, source-anchored subject that serves its own
+    # storytelling purpose. Pass verified physical prop focus to compositor;
+    # reject meaninglessly recycled scenes independently of camera pattern.
+    from .semantic_story import direct as direct_story
+    sb, semantic_direction = direct_story(sb)
+    manifest["semantic_story_direction"] = semantic_direction
+    if semantic_direction["blocking"] and not plan_only:
+        manifest["errors"] = [
+            f"{x['code']}: {x['scene_id']}: {x['detail']}"
+            for x in semantic_direction["blocking"]
+        ]
+        log.log("semantic_story_direction_block", errors=manifest["errors"])
+        return finish("review_required")
+    for x in semantic_direction["review"]:
+        manifest["warnings"].append(
+            f"{x['code']} {x['scene_id']}: {x['detail']}")
+
+    # Word-timed reveal *intent* is checked before any TTS or video budget.
+    # Only an existing, physically drawable item with a verified local claim
+    # can receive a camera attention shift.
+    from .reveal_timing import preflight as reveal_preflight
+    reveal_pre = reveal_preflight(sb)
+    manifest["reveal_preproduction"] = reveal_pre
+    if reveal_pre["blocking"]:
+        manifest["errors"] = [
+            f"{x['code']}: {x['scene_id']}: {x['detail']}"
+            for x in reveal_pre["blocking"]]
+        log.log("reveal_preproduction_block", errors=manifest["errors"])
+        return finish("review_required")
+
+    # Entire-episode visual narrative gate: no three identical pictures
+    # in a row, even if each scene passes its isolated geometry audit.
+    # Runs before voice, paid AI assets and Remotion.
+    from .visual_progression import audit as audit_visual_progression
+    progression = audit_visual_progression(sb)
+    manifest["visual_progression"] = progression
+    if progression["blocking"] and not plan_only:
+        manifest["errors"] = [
+            f"{item['code']}: {item['scene_id']}: {item['detail']}"
+            for item in progression["blocking"]
+        ]
+        log.log("visual_progression_block", errors=manifest["errors"])
+        return finish("review_required")
+    for finding in progression["review"]:
+        manifest["warnings"].append(
+            f"{finding['code']} {finding['scene_id']}: {finding['detail']}")
 
     # v2 evidence is mandatory fact-first: validate now, before image, voice,
     # storyboard replacement or render can spend credits. An invalid scene
@@ -446,6 +543,74 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
             log.log("evidence_scene_error", errors=manifest["errors"])
             return finish("review_required")
 
+    # Actual word-level timing only exists after the approved narration
+    # synthesis. Resolve each authored attention pivot to those spoken words.
+    # Preserve director-authored cameras, actor trajectories and sound events.
+    from .reveal_timing import apply as apply_reveals, load_confirmed_indices
+    _reveal_words = anim_dir.load_words(run_dir / "work") if (
+        anim_dir.enabled(cfg) and provider.name == "render3d") else {}
+    _reveal_durations = {
+        sp.scene_id: sp.timeline_s or sp.duration_s for sp in plan.scenes}
+    _authored = (manifest.get("animation") or {}).get(
+        "authored_animation_scene_ids", [])
+    timed_attention = apply_reveals(
+        sb, _reveal_words, _reveal_durations,
+        lead=SEGMENT_LEAD_S, protected_scene_ids=_authored,
+        alignment_method=(manifest.get("timing") or {}).get("alignment_method"),
+        confirmed_by_scene=load_confirmed_indices(run_dir / "work" / "words.json"))
+    manifest["timed_attention"] = timed_attention
+    if timed_attention["blocking"] and provider.name != "mock":
+        manifest["errors"] = [
+            f"{x['code']}: {x['scene_id']}: {x['detail']}"
+            for x in timed_attention["blocking"]]
+        log.log("timed_attention_block", errors=manifest["errors"])
+        return finish("review_required")
+
+    # The renderer must actually receive the walk/take/gesture that research
+    # specified. A successful catalog lookup is not proof of a real animation.
+    from .production_contract import verify_delivered_actions
+    delivered = verify_delivered_actions(sb)
+    manifest["asset_motion_qa"] = delivered
+    if delivered["blocking"] and provider.name != "mock":
+        manifest["errors"] = [
+            f"{x['code']}: {x['scene_id']}: {x['detail']}"
+            for x in delivered["blocking"]
+        ]
+        log.log("asset_motion_gate_block", errors=manifest["errors"])
+        return finish("review_required")
+
+    # Spatial motion gate: authored characters may not cross the complete
+    # footprint of a same-depth solid prop. Review uncertain camera choices.
+    from .motion_path_qa import audit as audit_paths
+    spatial = audit_paths(
+        sb, {sp.scene_id: sp.timeline_s or sp.duration_s for sp in plan.scenes})
+    manifest["motion_path_qa"] = spatial
+    if spatial["blocking"] and provider.name != "mock":
+        manifest["errors"] = [
+            f"{issue['code']}: {issue['scene_id']}: {issue['detail']}"
+            for issue in spatial["blocking"]
+        ]
+        log.log("motion_path_block", errors=manifest["errors"])
+        return finish("review_required")
+    for issue in spatial["review"]:
+        manifest["warnings"].append(
+            f"{issue['code']} {issue['scene_id']}: {issue['detail']}")
+
+    # Audio contract: assert SFX actually reach the mixer at the same
+    # timestamps as visible actor gestures. Add only explicitly planned,
+    # physically plausible ambience; never invent contact or evidence sounds.
+    from .audio_contract import enforce as enforce_audio
+    audio_qa = enforce_audio(
+        sb, {sp.scene_id: sp.timeline_s or sp.duration_s for sp in plan.scenes})
+    manifest["audio_sync_qa"] = audio_qa
+    if audio_qa["blocking"] and provider.name != "mock":
+        manifest["errors"] = [
+            f"{x['code']}: {x['scene_id']}: {x['detail']}"
+            for x in audio_qa["blocking"]
+        ]
+        log.log("audio_sync_gate_block", errors=manifest["errors"])
+        return finish("review_required")
+
     # Fail closed if a selected v2 scene disappeared inside the animation
     # director or a fallback. No rendered two-note legacy board may silently
     # replace a previously source-validated narrative animation.
@@ -554,7 +719,7 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         lines = group_lines(timed, (sb.get("subtitles") or {}).get("max_chars_per_line", 28))
         subs = write_ass(lines, out_dir / "subs.ass", 0.0, sb, o["width"], o["height"])
         manifest["subtitles"] = {"path": str(subs), "srt_path": str(subs.with_suffix(".srt")), "method": method,
-                                 "lines": len(lines), "burned": bool(o.get("burn_subtitles", False))}
+                                 "lines": len(lines), "burned": False, "delivery": "sidecar_only"}
         extra = getattr(word_timings, "last_extra", None)
         if extra and (extra["leading_words"] > 3 or extra["trailing_words"] > 3):
             manifest["voice"]["extra_speech"] = extra
@@ -588,7 +753,7 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         mgain, minfo = music_gain_db(narration, music_track)
         manifest.setdefault("music", {}).update({"mix": minfo})
     final = final_mix(video, narration, subs, out_dir / "final.mp4", 0.0,
-                      AMBIENT_VOLUME, o["loudness_lufs"], burn_subs=subs is not None and o.get("burn_subtitles", False), sfx=sfx_track,
+                      AMBIENT_VOLUME, o["loudness_lufs"], burn_subs=False, sfx=sfx_track,
                       music=music_track, music_volume=mcfg.get("volume", 0.3), music_gain=mgain)
     try:
         from .editor import make_cover
@@ -608,6 +773,28 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     except Exception as err:  # noqa: BLE001 — si no se puede analizar, no se aprueba
         fqa = {"passed": False, "blocking": [{"code": "F00", "detail": f"análisis de fotogramas falló: {str(err)[:200]}"}]}
     sheet = contact_sheet(final, out_dir / "contact_sheet.jpg")
+    # Inspect REAL RGB frames at each cut: same-room flash and exposure
+    # jumps can survive all per-shot lighting/geometry checks. Never create
+    # a second video, never force a dissolve for an intentional location cut.
+    from .cut_continuity import inspect as inspect_cuts
+    try:
+        cut_spans = [(sp.scene_id, scene_starts[sp.scene_id], sp.timeline_s)
+                     for sp in passed]
+        cut_qa = inspect_cuts(final, cut_spans, sb)
+    except Exception as err:
+        cut_qa = {"version":1, "measured":False,"passed":False,
+                  "cuts":[], "blocking":[{"code":"CUT_QA_ERROR",
+                  "detail":f"Real frame cut analysis failed: {str(err)[:200]}"}],
+                  "review":[], "publication_authorized":False}
+    manifest.setdefault("qa_live", {})["cuts"] = cut_qa
+    if cut_qa["blocking"]:
+        gate_block = list(gate_block) + [
+            {"code":f["code"],"scene_id":f.get("scene_id"),
+             "detail":f["detail"]} for f in cut_qa["blocking"]]
+    for note in cut_qa["review"][:12]:
+        manifest["warnings"].append(
+            f"{note['code']} {note.get('scene_id','')}: {note['detail']}")
+
     # escenas vivas: movimiento por plano, repetición de acciones y audio (pico verdadero)
     from .motion_qa import audio_report, motion_report, repetition_report
     try:

@@ -1,0 +1,127 @@
+name: ORYNAX — Lake Bodom Cinematic Murder Short (private review)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: orynax-lake-bodom-cinematic-candidate
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    env:
+      ORYNAX_EXPERIMENTAL: '1'
+      ORYNAX_PUBLISH_ENABLED: 'NO'
+      ORYNAX_MANUAL_RELEASE_AUTHORIZED: 'NO'
+      ORYNAX_ANIMATION: 'on'
+      ORYNAX_AV3: 'on'
+      IMAGE_BUDGET_USD: '0'
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      BUFFER_API_KEY: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install required Python dependencies for preflight
+        run: python -m pip install -q -r video_engine/requirements.txt
+      - name: No-credit research/scene/prop/actor/animation preflight
+        run: |
+          mkdir -p /tmp/orynax-bodom
+          python -m video_engine.production_contract \
+            storyboards/2026-11-23-lake-bodom-1960-01-en.json \
+            --strict --report /tmp/orynax-bodom/preproduction-report.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: video_engine/render3d/package-lock.json
+      - name: Install Remotion, AV3, narration and QA
+        run: |
+          set -eu
+          echo 'set man-db/auto-update false' | sudo debconf-communicate >/dev/null 2>&1 || true
+          sudo rm -f /var/lib/man-db/auto-update
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg espeak-ng fonts-dejavu-core
+          cd video_engine/render3d
+          npm ci --no-audit --no-fund
+          npm run setup:premium2d
+          npx tsc --noEmit
+          npx remotion browser ensure
+      - name: Gate source attribution, physical scenes and visual storyboard
+        run: |
+          python -m video_engine.production_readiness \
+            storyboards/2026-11-23-lake-bodom-1960-01-en.json \
+            --report /tmp/orynax-bodom/full-production-readiness.json
+          python -m pytest -q \
+            video_engine/tests/test_lake_bodom_publishing_candidate.py \
+            video_engine/tests/test_production_contract.py \
+            video_engine/tests/test_production_readiness.py \
+            video_engine/tests/test_illustrated_violence.py
+      - name: Render real animated 45-second murder Short with neural voice
+        timeout-minutes: 45
+        run: |
+          set -eu
+          mkdir -p /tmp/orynax-bodom
+          python -m video_engine.generator \
+            storyboards/2026-11-23-lake-bodom-1960-01-en.json \
+            --provider render3d \
+            --runs-dir /tmp/orynax-bodom > /tmp/orynax-bodom/render.log 2>&1 || {
+              tail -n 150 /tmp/orynax-bodom/render.log
+              exit 1
+            }
+          tail -n 80 /tmp/orynax-bodom/render.log
+      - name: Block bad audio, zero-motion frames, failed source/visual QA
+        run: |
+          python - <<'PY'
+          import json,subprocess
+          from pathlib import Path
+          root=Path("/tmp/orynax-bodom/2026-11-23-lake-bodom-1960-01-en/output")
+          manifest=json.loads((root/"manifest.json").read_text(encoding="utf-8"))
+          assert manifest["status"]=="succeeded",manifest.get("errors")
+          assert manifest.get("ready_for_publish") is False
+          assert manifest.get("experimental") is True
+          assert manifest.get("visual_gate",{}).get("passed") is True,manifest.get("visual_gate")
+          voice=manifest.get("voice",{})
+          assert voice.get("overflow") is False,voice
+          engines=voice.get("engines",[])
+          assert engines and not any("espeak" in str(e).lower() or "silence" in str(e).lower()
+                                     for e in engines), ("Neural narration required",voice)
+          film=root/"final.mp4"
+          assert film.is_file() and film.stat().st_size>350000,film
+          info=json.loads(subprocess.check_output(
+            ["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(film)],text=True))
+          streams={s["codec_type"]:s for s in info["streams"]}
+          assert {"audio","video"}<=streams.keys(),streams.keys()
+          assert (streams["video"]["width"],streams["video"]["height"])==(1080,1920)
+          duration=float(info["format"]["duration"])
+          assert 43.5<=duration<=46.5,duration
+          assert (root/"contact_sheet.jpg").is_file()
+          (root/"video-probe.json").write_text(json.dumps(info,indent=2),encoding="utf-8")
+          print("ORYNAX LAKE BODOM: private candidate",duration,"seconds; QA PASS; DO NOT PUBLISH")
+          PY
+      - name: Extract outdoor, moving-actor and final mystery QA frames
+        if: success()
+        run: |
+          video=/tmp/orynax-bodom/2026-11-23-lake-bodom-1960-01-en/output/final.mp4
+          for second in 1 7 13 18 23 28 33 38 43; do
+            ffmpeg -y -loglevel error -ss "$second" -i "$video" -frames:v 1 "/tmp/orynax-bodom/frame_${second}.jpg"
+          done
+      - name: Preserve real MP4 for private owner's approval only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orynax-lake-bodom-45s-PUBLISHING-CANDIDATE-PRIVATE
+          path: |
+            /tmp/orynax-bodom/preproduction-report.json
+            /tmp/orynax-bodom/full-production-readiness.json
+            /tmp/orynax-bodom/render.log
+            /tmp/orynax-bodom/*/output/manifest.json
+            /tmp/orynax-bodom/*/output/final.mp4
+            /tmp/orynax-bodom/*/output/contact_sheet.jpg
+            /tmp/orynax-bodom/*/output/subs.srt
+            /tmp/orynax-bodom/*/output/video-probe.json
+            /tmp/orynax-bodom/frame_*.jpg
+          if-no-files-found: warn
+          retention-days: 14

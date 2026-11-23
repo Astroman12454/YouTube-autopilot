@@ -74,13 +74,38 @@ def scorecard(m: dict) -> dict:
     technical = {"passed": not tech_issues, "issues": tech_issues, "score": max(0, 100 - 25 * len(tech_issues))}
 
     ret = m.get("retention") or {}
+    progression = m.get("visual_progression") or {}
+    seq_block = progression.get("blocking") or []
+    seq_review = progression.get("review") or []
     lint_block = [f for f in (m.get("storyboard_lint") or []) if f.get("severity") == "blocking"]
     dur = (m.get("video") or {}).get("duration_s")
-    narr_issues = [f"{f['code']}: {f['detail']}" for f in (ret.get("findings") or [])] + [f"{f['code']}: {f['detail']}" for f in lint_block]
-    if dur and dur > 40:
-        narr_issues.append(f"duración real {dur}s (objetivo 25–35s)")
-    long_pen = 10 if dur and dur > 40 else 0
-    narrative = {"passed": not lint_block, "score": max(0, min(ret.get("score", 100), 100 - 20 * len(lint_block)) - long_pen), "issues": narr_issues[:12]}
+    narr_issues = ([f"{f['code']}: {f['detail']}" for f in (ret.get("findings") or [])] +
+                   [f"{f['code']}: {f['detail']}" for f in lint_block] +
+                   [f"{f['code']}: {f['detail']}" for f in seq_block + seq_review])
+    target = m.get("target_duration_s")
+    try:
+        target = float(target) if target is not None else None
+    except (ValueError, TypeError):
+        target = None
+    if target is not None and target > 0:
+        allowed_hi = target * 1.15
+        reference = f"objetivo editorial {target:.1f}s"
+    else:
+        band = ret.get("target_s") or [25, 35]
+        allowed_hi = float(band[1]) + 5
+        reference = f"intervalo editorial {band[0]}–{band[1]}s"
+    long_pen = 10 if dur and dur > allowed_hi else 0
+    if long_pen:
+        narr_issues.append(f"duración real {dur}s supera {reference}")
+    narrative = {"passed": not lint_block and not seq_block,
+                 "score": max(0, min(ret.get("score", 100),
+                                     progression.get("score", 100),
+                                     100 - 20 * len(lint_block)) - long_pen),
+                 "issues": narr_issues[:12],
+                 "episode_visual_progression": {
+                     "score": progression.get("score"),
+                     "longest_identical_run": progression.get("longest_identical_run"),
+                     "requires_video_review": progression.get("requires_actual_video_review", True)}}
 
     scenes = _scene_scores(m)
     gate = m.get("visual_gate") or {}
@@ -88,7 +113,13 @@ def scorecard(m: dict) -> dict:
     vis_issues = [f"{sid}: {', '.join(v['issues'][:2])}" for sid, v in scenes.items() if v["score"] < 70]
     if rep:
         vis_issues.append(f"acciones repetidas: {rep}")
+    cuts = live.get("cuts") or {}
+    cut_blocks = cuts.get("blocking") or []
+    cut_reviews = cuts.get("review") or []
+    vis_issues.extend(f"{x.get('code')}: {x.get('detail')}"
+                      for x in (cut_blocks + cut_reviews)[:5])
     vscore = round(sum(v["score"] for v in scenes.values()) / max(1, len(scenes))) if scenes else 0
+    vscore = max(0, vscore - min(40, 20 * len(cut_blocks)))
     visual = {"passed": bool(gate.get("passed")) and vscore >= 70, "score": vscore, "issues": vis_issues[:12],
               "note": "métricas de fotogramas: no detectan por sí solas manos raras, objetos que atraviesan o incoherencias narrativas"}
     return {

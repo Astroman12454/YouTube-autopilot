@@ -119,11 +119,16 @@ def _single_call_segments(sb, cfg, work_dir: Path, usable: list, allow_fallback:
     files = [_cut(full, st, en, work_dir / f"seg_{i + 1:02d}_{seg['scene_id']}.wav")
              for i, (seg, (st, en)) in enumerate(zip(usable, bounds))]
     log.log("voice_single_call", engine=used, cut=method, bounds=[(round(a, 2), round(b, 2)) for a, b in bounds])
+    # Capture only DIRECT Whisper matches. Interpolated words can be valid
+    # subtitles but must never trigger a claim-specific camera reveal.
+    direct_indices = set(getattr(word_timings, "last_direct_match_indices", [])) if method == "whisper" else set()
     # marcas por palabra relativas al inicio de cada corte: el director de animación sincroniza acciones con ellas
     words, idx = [], 0
     for seg, n, (st, _en) in zip(usable, counts, bounds):
         words.append({"scene_id": seg["scene_id"],
-                      "words": [[round(max(0.0, w[0] - st), 3), w[2]] for w in timed[idx:idx + n]]})
+                      "words": [[round(max(0.0, w[0] - st), 3), w[2]] for w in timed[idx:idx + n]],
+                      "confirmed_indices": [j for j in range(n)
+                                            if idx + j in direct_indices]})
         idx += n
     try:
         (work_dir / "words.json").write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")

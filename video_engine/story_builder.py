@@ -30,7 +30,7 @@ def build(script: dict, plan: dict) -> dict:
                         "primary": s.get("type") == "primary" or bool(s.get("primary")), "publisher": s.get("publisher") or s.get("title"),
                         "title": s.get("title"), "url": s["url"], "accessed_at": s.get("accessed_at") or checked,
                         "independence_group": s.get("independence_group", s["source_id"])})
-    claims = [{"claim_id": c["claim_id"], "text": c["text"], "status": c.get("status", "verified_fact"),
+    claims = [{"claim_id": c["claim_id"], "text": c["text"], "status": c.get("status", "unverified"),
                "impact": c.get("impact", "medium"), "source_ids": c.get("source_ids", [])} for c in script.get("claims", [])]
     sentences = script["sentences"]
     shots = plan.get("shots", {})
@@ -58,20 +58,35 @@ def build(script: dict, plan: dict) -> dict:
             # relying on an AI to invent period furniture each episode.
             # The recipe's geometry is locked; only claim-linked editorial
             # instructions may add specific actions or evidence objects.
-            if sp.get("recipe"):
+            selected_recipe = sp.get("recipe") or (sp.get("visual_requirements") or {}).get("recipe")
+            if selected_recipe:
                 from .murder_case_sets import recipe_spec
                 scene["staging"].update({
                     "setting": "generated", "spec_locked": True,
-                    "spec": recipe_spec(sp["recipe"]), "recipe_id": sp["recipe"],
+                    "spec": recipe_spec(selected_recipe), "recipe_id": selected_recipe,
                 })
-                scene["environment"]["location"] = sp.get("setting") or sp["recipe"]
+                scene["environment"]["location"] = sp.get("setting") or selected_recipe
+            # The research plan must reach the *real* actor director.
+            # Without these pass-throughs, the action and continuity were
+            # silently discarded and the renderer chose generic motion.
+            req = sp.get("visual_requirements") or {}
+            authored = sp.get("actor_action")
+            if (isinstance(authored, dict) and
+                    authored.get("type") in (req.get("actions") or []) and
+                    sp.get("figures") and
+                    (set(req.get("evidence_claim_ids") or [])
+                     & set(sen.get("claim_ids") or []))):
+                scene["staging"]["actor_action"] = dict(authored)
+            continuity = sp.get("continuity_id")
+            if isinstance(continuity, str) and continuity.strip():
+                scene["staging"]["continuity_id"] = continuity.strip()
             claim_ids = set(sen.get("claim_ids") or [])
             explicit = sp.get("visual_action")
             source_ids = {x.get("source_id") for x in script.get("sources", [])
                           if isinstance(x, dict) and x.get("url")}
             verified = {
                 c.get("claim_id") for c in script.get("claims", [])
-                if isinstance(c, dict) and c.get("status", "verified_fact") == "verified_fact"
+                if isinstance(c, dict) and c.get("status") == "verified_fact"
                 and any(sid in source_ids for sid in (c.get("source_ids") or []))
             }
             if (isinstance(explicit, dict) and explicit.get("claim_id") in claim_ids
@@ -89,6 +104,14 @@ def build(script: dict, plan: dict) -> dict:
             # The director independently verifies provenance at render time.
             if isinstance(sp.get("narrative_evidence"), dict):
                 scene["narrative_evidence"] = sp["narrative_evidence"]
+        # Preserve the researched emotional/semantic reason for every shot.
+        # A pan or zoom alone is not a new visual storytelling beat.
+        if isinstance(sp.get("visual_story"), dict):
+            scene["visual_story"] = dict(sp["visual_story"])
+        # Research and shot planning specify the actual material that must be
+        # visible. A description alone never implies that a rig or object exists.
+        if isinstance(sp.get("visual_requirements"), dict):
+            scene["visual_requirements"] = sp["visual_requirements"]
         scenes.append(scene)
     case = dict(script["case"])
     case.setdefault("case_id", script["case_id"])
@@ -112,6 +135,9 @@ def build(script: dict, plan: dict) -> dict:
                                               "locations, props, and people may be symbolic."},
         "editorial_flags": {"minor_victim_reviewed": bool(plan.get("minor_victim_reviewed", False))},
         "provenance": {"created_by": "claude", "script_by": "chatgpt", "library_case": script["case_id"],
+                       "asset_preflight_required": True,
+                       "visual_story_direction_required": plan.get("direction_contract_version") == 2,
+                       "reveal_timing_required": plan.get("reveal_contract_version") == 1,
                        "editorial_review": "library script verified by ChatGPT; storyboard by Claude"},
         "timing": "audio_led",
     }
@@ -125,7 +151,26 @@ def main() -> None:
     a = ap.parse_args()
     d = Path(a.case_dir)
     sb = build(json.loads((d / "script.json").read_text()), json.loads((d / "plan.json").read_text()))
-    Path(a.out).write_text(json.dumps(sb, ensure_ascii=False, indent=2), encoding="utf-8")
+    # A researched script is not a finished visual production. Finish and
+    # audit the actual scenes BEFORE submitting them to video rendering.
+    from .production_contract import prepare
+    sb, report = prepare(sb)
+    from .visual_progression import audit as audit_visual_progression
+    report["episode_visual_progression"] = audit_visual_progression(sb)
+    report["blocking"].extend(report["episode_visual_progression"]["blocking"])
+    from .semantic_story import direct as direct_story
+    sb, report["semantic_story_direction"] = direct_story(sb)
+    report["blocking"].extend(report["semantic_story_direction"]["blocking"])
+    from .reveal_timing import preflight as preflight_reveals
+    report["timed_reveal_direction"] = preflight_reveals(sb)
+    report["blocking"].extend(report["timed_reveal_direction"]["blocking"])
+    Path(a.out).write_text(json.dumps(sb, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    Path(a.out + ".preproduction.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if report["blocking"]:
+        missing = "; ".join(f"{x['scene_id']} {x['code']}: {x['detail']}"
+                            for x in report["blocking"])
+        raise SystemExit("Visual preproduction incomplete (no render): " + missing)
     print(a.out)
 
 

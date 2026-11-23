@@ -34,7 +34,7 @@ Spans for motion: build from `manifest.timing.scenes` (cumulative start, duratio
 3. Sync: compare action times with word times in `subs.srt` (same keyword ±0.3 s).
 4. Subtitles: `subs.srt` exists, cue count ≈ sentence count, no cue > 2 lines; they are not burned in
    (`manifest.subtitles.burned` false).
-5. Transitions: frames at each cut ±2 frames — no black flash longer than the intended white/punch frame.
+5. Transitions: use manifest.qa_live.cuts from cut_continuity.py (real RGB at 8 fps) AND inspect frames at every cut ±2 frames. Check strong exposure/color changes, blank flashes, physically linked set IDs and whether the lighting change is sourced. Differently lit locations can be legitimate dramatic cuts; do not force universal grading. A missing/unmeasured report means the automatic check failed. The scene ambient bus now uses an 8ms edge de-click, while music and dialogue remain continuous.
 
 ## Report format
 `ESTADO: APTO / NO APTO / APTO CON AVISOS` · table of checks (value, threshold, verdict) · list of issues with
@@ -44,3 +44,13 @@ failed, fallback voice, missing narration. Warnings: static shot, repeated actio
 ## Do not
 - Do not approve publication or write to `publisher/approvals/` (independent review owns SHA approvals).
 - Do not re-render production episodes; pilots go through `experimental: true`.
+
+## Cut QA report
+
+Read manifest.qa_live.cuts.cuts, blocking and review. Cite the exact scene
+pair (from_scene → to_scene), time_s (at_s in newer manifests), and observed
+luma_jump / color_tint_jump. Any CUT_QA_ERROR or failed visual gate blocks
+readiness, even if FFprobe shows valid media. CUT_EXPOSURE_JUMP and
+CUT_BLACK_FLASH block only on the same explicitly confirmed continuity_id
+without a narrated light change; otherwise review a potentially intentional
+hard cut manually. Never approve a generated video solely on numeric cut QA.

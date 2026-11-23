@@ -58,6 +58,36 @@
       "url": "https://yle.fi/a/3-10780763",
       "accessed_at": "2026-11-23",
       "independence_group": "yle"
+    },
+    {
+      "source_id": "people_2025",
+      "type": "news",
+      "primary": false,
+      "publisher": "People",
+      "title": "They Went Camping by a Quiet Lake. By Morning, 3 Were Dead — and Decades Later, the Survivor Was on Trial",
+      "url": "https://people.com/lake-bodom-murders-finland-unsolved-11766458",
+      "accessed_at": "2026-11-23",
+      "independence_group": "people_magazine"
+    },
+    {
+      "source_id": "guardian_2005",
+      "type": "news",
+      "primary": false,
+      "publisher": "The Observer / The Guardian",
+      "title": "Frenzied sex killings haunt frozen idyll",
+      "url": "https://www.theguardian.com/world/2005/aug/28/alexduvalsmith.theobserver",
+      "accessed_at": "2026-11-23",
+      "independence_group": "guardian"
+    },
+    {
+      "source_id": "police_museum_2023",
+      "type": "government",
+      "primary": true,
+      "publisher": "Finnish Police — Police Museum / National Bureau of Investigation",
+      "title": "News from the Crime Museum: a new exhibition coming up",
+      "url": "https://poliisi.fi/sv/-/43794229/nyheter-fran-kriminalmuseet-en-ny-utstallning-pa-kommande?languageId=en_US",
+      "accessed_at": "2026-11-23",
+      "independence_group": "finnish_police"
     }
   ],
   "claims": [
@@ -68,7 +98,9 @@
       "impact": "high",
       "source_ids": [
         "yle_context",
-        "yle_2023"
+        "yle_2023",
+        "people_2025",
+        "guardian_2005"
       ]
     },
     {
@@ -77,7 +109,8 @@
       "status": "verified_fact",
       "impact": "high",
       "source_ids": [
-        "yle_context"
+        "yle_context",
+        "people_2025"
       ]
     },
     {
@@ -86,7 +119,8 @@
       "status": "verified_fact",
       "impact": "high",
       "source_ids": [
-        "yle_context"
+        "yle_context",
+        "people_2025"
       ]
     },
     {
@@ -96,7 +130,8 @@
       "impact": "high",
       "source_ids": [
         "yle_acquittal",
-        "yle_2023"
+        "yle_2023",
+        "people_2025"
       ]
     },
     {
@@ -106,16 +141,20 @@
       "impact": "high",
       "source_ids": [
         "yle_2023",
-        "yle_acquittal"
+        "yle_acquittal",
+        "people_2025",
+        "guardian_2005"
       ]
     },
     {
       "claim_id": "c06",
-      "text": "Police searched the area and dragged Lake Bodom for the murder weapon without finding it.",
+      "text": "Police searched the surrounding woods and shores for missing evidence, but the murder weapon was never recovered.",
       "status": "verified_fact",
       "impact": "high",
       "source_ids": [
-        "yle_search"
+        "yle_search",
+        "yle_context",
+        "people_2025"
       ]
     },
     {
@@ -124,7 +163,8 @@
       "status": "verified_fact",
       "impact": "high",
       "source_ids": [
-        "yle_2023"
+        "yle_2023",
+        "police_museum_2023"
       ]
     },
     {
@@ -134,7 +174,8 @@
       "impact": "high",
       "source_ids": [
         "yle_acquittal",
-        "yle_2023"
+        "yle_2023",
+        "people_2025"
       ]
     },
     {
@@ -144,7 +185,8 @@
       "impact": "high",
       "source_ids": [
         "yle_acquittal",
-        "yle_2023"
+        "yle_2023",
+        "people_2025"
       ]
     }
   ],
@@ -177,7 +219,7 @@
     "hook_text": "THREE DEAD. ONE SURVIVOR."
   },
   "narration": {
-    "full_text": "Four teenagers camped beside a quiet lake. By dawn, three were dead. On June fourth, nineteen sixty, they arrived at Lake Bodom in Finland. They set up a tent on a wooded peninsula beside the water. During the night, someone attacked the campers as they slept. Three were killed. The fourth survived with serious injuries. Police searched the area and dragged the lake, but found no murder weapon. The damaged tent was preserved, and investigators kept searching for answers. Forty-five years later, the only survivor went on trial. He was acquitted. The killings remain unsolved. Who attacked the campers at Lake Bodom?",
+    "full_text": "Four teenagers camped beside a quiet lake. By dawn, three were dead. On June fourth, nineteen sixty, they arrived at Lake Bodom in Finland. They set up a tent on a wooded peninsula beside the water. During the night, someone attacked the campers as they slept. Three were killed. The fourth survived with serious injuries. Police searched the surrounding woods and shores for missing evidence, but the murder weapon was never recovered. The damaged tent was preserved, and investigators kept searching for answers. Forty-five years later, the only survivor went on trial. He was acquitted. The killings remain unsolved. Who attacked the campers at Lake Bodom?",
     "voice": {
       "voice_name": "Charon",
       "style_prompt": "American English true crime. Serious, intimate, cinematic documentary with urgent first line, natural pacing and intentional silence between facts. No breathy hype."
@@ -220,7 +262,7 @@
       },
       {
         "scene_id": "s06",
-        "text": "Police searched the area and dragged the lake, but found no murder weapon.",
+        "text": "Police searched the surrounding woods and shores for missing evidence, but the murder weapon was never recovered.",
         "claim_ids": [
           "c06"
         ]
@@ -256,7 +298,7 @@
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Slow high-to-low cinematic push over moonlit lake toward empty tent; atmospheric water motion and foreground parallax, no bodies.",
-      "visual_prompt": "Cinematic illustrated 2D vertical frame: lake in southern Finland at night in 1960, moon reflecting on water, conifers and ONE tent on a wooded shore. Camera moving in, no evidence fabrication or killer silhouette.",
+      "visual_prompt": "Cinematic illustrated 2D vertical frame: lake in southern Finland at night in 1960, moon reflecting on water, conifers and ONE tent on a wooded shore. Camera moving in, no invented evidence or ominous human silhouette.",
       "evidence_basis": {
         "claim_ids": [
           "c01"
@@ -326,6 +368,23 @@
         "camera": "dolly_in",
         "figures": [],
         "props": []
+      },
+      "visual_requirements": {
+        "recipe": "lake_campsite",
+        "props": [
+          "tent",
+          "pine",
+          "rock"
+        ],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "water_lap"
+        ],
+        "backdrop": "water",
+        "evidence_claim_ids": [
+          "c01"
+        ]
       }
     },
     {
@@ -429,7 +488,35 @@
             "pose": "stand"
           }
         ],
-        "props": []
+        "props": [],
+        "actor_action": {
+          "type": "actor_walk",
+          "x2": 0.47,
+          "dur": 4.4,
+          "period": 1.05,
+          "amp": 0.7,
+          "expr": "focused"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "forest_path",
+        "props": [
+          "pine",
+          "rock",
+          "bush"
+        ],
+        "cast_ids": [
+          "camper_a",
+          "camper_b"
+        ],
+        "actions": [
+          "actor_walk"
+        ],
+        "sound_cues": [],
+        "backdrop": "forest",
+        "evidence_claim_ids": [
+          "c02"
+        ]
       }
     },
     {
@@ -521,7 +608,38 @@
             "pose": "stand"
           }
         ],
-        "props": []
+        "props": [],
+        "actor_action": {
+          "type": "actor_walk",
+          "x2": 0.486,
+          "dur": 4.4,
+          "period": 1.05,
+          "amp": 0.7,
+          "expr": "focused",
+          "y": 0.78,
+          "scale": 1.04
+        }
+      },
+      "visual_requirements": {
+        "recipe": "lake_campsite",
+        "props": [
+          "tent",
+          "pine",
+          "rock"
+        ],
+        "cast_ids": [
+          "camper_a"
+        ],
+        "actions": [
+          "actor_walk"
+        ],
+        "sound_cues": [
+          "water_lap"
+        ],
+        "backdrop": "water",
+        "evidence_claim_ids": [
+          "c03"
+        ]
       }
     },
     {
@@ -531,7 +649,7 @@
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Tent remains empty in moonlit forest; slow camera travel and eerie sound, NEVER show perpetrator or violence.",
-      "visual_prompt": "Illustrated 2D nocturnal lakeshore, empty tent, deep blue light, forest silhouettes and shifting camera; depict tense setting without attack, blood, weapons, victims, or invented attacker.",
+      "visual_prompt": "Illustrated 2D nocturnal lakeshore, empty tent, deep blue light, forest silhouettes and shifting camera; depict only the empty, silent campsite and natural landscape, with no people or physical harm shown.",
       "evidence_basis": {
         "claim_ids": [
           "c04"
@@ -601,6 +719,22 @@
         "camera": "dolly_in",
         "figures": [],
         "props": []
+      },
+      "visual_requirements": {
+        "recipe": "lake_campsite",
+        "props": [
+          "tent",
+          "pine"
+        ],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "tension_swell"
+        ],
+        "backdrop": "water",
+        "evidence_claim_ids": [
+          "c04"
+        ]
       }
     },
     {
@@ -692,7 +826,35 @@
             "pose": "stand"
           }
         ],
-        "props": []
+        "props": [],
+        "actor_action": {
+          "type": "actor_walk",
+          "x2": 0.477,
+          "dur": 4.4,
+          "period": 1.05,
+          "amp": 0.7,
+          "expr": "focused",
+          "y": 0.78,
+          "scale": 1.04
+        }
+      },
+      "visual_requirements": {
+        "recipe": "lake_campsite",
+        "props": [
+          "tent",
+          "pine"
+        ],
+        "cast_ids": [
+          "investigator"
+        ],
+        "actions": [
+          "actor_walk"
+        ],
+        "sound_cues": [],
+        "backdrop": "water",
+        "evidence_claim_ids": [
+          "c05"
+        ]
       }
     },
     {
@@ -784,7 +946,38 @@
             "pose": "stand"
           }
         ],
-        "props": []
+        "props": [],
+        "actor_action": {
+          "type": "actor_walk",
+          "x2": 0.458,
+          "dur": 4.4,
+          "period": 1.05,
+          "amp": 0.7,
+          "expr": "focused",
+          "y": 0.78,
+          "scale": 1.04
+        }
+      },
+      "visual_requirements": {
+        "recipe": "lake_campsite",
+        "props": [
+          "boat",
+          "pine",
+          "rock"
+        ],
+        "cast_ids": [
+          "investigator"
+        ],
+        "actions": [
+          "actor_walk"
+        ],
+        "sound_cues": [
+          "water_lap"
+        ],
+        "backdrop": "water",
+        "evidence_claim_ids": [
+          "c06"
+        ]
       }
     },
     {
@@ -877,6 +1070,23 @@
           }
         ],
         "props": []
+      },
+      "visual_requirements": {
+        "recipe": "police_archive",
+        "props": [
+          "desk",
+          "papers",
+          "file_boxes"
+        ],
+        "cast_ids": [
+          "investigator"
+        ],
+        "actions": [],
+        "sound_cues": [],
+        "wall_style": "plain",
+        "evidence_claim_ids": [
+          "c07"
+        ]
       }
     },
     {
@@ -954,6 +1164,23 @@
         "camera": "pan_right",
         "figures": [],
         "props": []
+      },
+      "visual_requirements": {
+        "recipe": "courtroom",
+        "props": [
+          "podium",
+          "bench",
+          "window"
+        ],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "tension_swell"
+        ],
+        "wall_style": "paneled",
+        "evidence_claim_ids": [
+          "c08"
+        ]
       }
     },
     {
@@ -1033,6 +1260,22 @@
         "camera": "wide",
         "figures": [],
         "props": []
+      },
+      "visual_requirements": {
+        "recipe": "lake_campsite",
+        "props": [
+          "tent",
+          "pine"
+        ],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "water_lap"
+        ],
+        "backdrop": "water",
+        "evidence_claim_ids": [
+          "c09"
+        ]
       }
     }
   ],
@@ -1076,7 +1319,9 @@
     "test_only": true,
     "publication_allowed": false,
     "library_case": "lake-bodom-1960",
-    "test_scope": "Private first-cut publishing-candidate evaluation. Must pass sound/motion/visual QA and owner approval; NEVER autopublish."
+    "test_scope": "Private first-cut publishing-candidate evaluation. Must pass sound/motion/visual QA and owner approval; NEVER autopublish.",
+    "experimental_only": true,
+    "asset_preflight_required": true
   },
   "timing": "fixed"
 }

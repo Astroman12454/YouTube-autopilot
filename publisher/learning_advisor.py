@@ -22,6 +22,11 @@ def _features(post):
     if hook:tags.append("hook:"+str(hook))
     variant=post.get("visual_variant")
     if variant:tags.append("visual:"+str(variant)[:50])
+    # Use only measured, age-matched observations. Visual buckets are
+    # descriptive associations, never predictions or automatic edit orders.
+    for key, value in (post.get("visual_progression_features") or {}).items():
+        if key in ("exterior_mix", "actor_action_mix", "location_mix", "camera_mix") and isinstance(value, str):
+            tags.append("story_visual:" + key + ":" + value[:40])
     scenes=post.get("scene_types") or []
     for kind in set(scenes):
         tags.append("scene:"+str(kind))
@@ -40,15 +45,19 @@ def advise(posts):
     for platform in NETWORKS:
         rows=[p for p in posts if p.get("platform")==platform and p.get("status")=="sent"]
         groups=defaultdict(list)
+        likes_groups=defaultdict(list)
         for post in rows:
             ratio=(post.get("watch_ratio_milestones") or {}).get("24h")
+            like=(post.get("like_per_view_milestones") or {}).get("24h")
             views=(post.get("view_milestones") or {}).get("24h")
-            if not _positive(ratio) or not _positive(views):
-                continue
             for feature in _features(post):
-                groups[feature].append((post["episode_id"],ratio,views))
+                if _positive(ratio) and _positive(views):
+                    groups[feature].append((post["episode_id"],ratio,views))
+                if _positive(like) and _positive(views) and views>0:
+                    likes_groups[feature].append((post["episode_id"],like,views))
         profile=[]
-        for name,items in sorted(groups.items()):
+        for name in sorted(set(groups)|set(likes_groups)):
+            items=groups.get(name,[])
             # Deduplicate the same original within a platform/feature; one
             # video repolled at multiple dates is not another observation.
             unique={}
@@ -57,11 +66,17 @@ def advise(posts):
             watch=[r for r,v in unique.values()]
             views=[v for r,v in unique.values()]
             n=len(unique)
+            unique_likes={episode:(ratio,views)
+                          for episode,ratio,views in likes_groups[name]}
+            like_rates=[ratio for ratio,v in unique_likes.values()]
+            nlikes=len(unique_likes)
             profile.append({
                 "feature":name,"originals":n,
-                "median_watch_ratio_24h":round(median(watch),4),
-                "median_views_24h":median(views),
-                "status":"EXPLORATORY_ASSOCIATION_ONLY" if n>=MIN_GROUP else "INSUFFICIENT_SAMPLE",
+                "originals_with_like_ratio_24h":nlikes,
+                "median_watch_ratio_24h":round(median(watch),4) if watch else None,
+                "median_views_24h":median(views) if views else None,
+                "median_like_per_100_views_24h":round(median(like_rates),4) if like_rates else None,
+                "status":"EXPLORATORY_ASSOCIATION_ONLY" if max(n,nlikes)>=MIN_GROUP else "INSUFFICIENT_SAMPLE",
                 "warning":"Nonrandomised observational correlation; not proof the feature caused the result.",
             })
         # Do not overfit: recommendations are ONLY requests for more controlled
@@ -80,8 +95,12 @@ def advise(posts):
             })
         result[platform]={
             "published_tracked":len(rows),
-            "retention_24h_observed":sum(
-                _positive((p.get("watch_ratio_milestones") or {}).get("24h")) for p in rows),
+            "retention_24h_observed":len({p["episode_id"] for p in rows
+                if _positive((p.get("watch_ratio_milestones") or {}).get("24h"))}),
+            "likes_24h_observed":len({p["episode_id"] for p in rows
+                if _positive((p.get("like_per_view_milestones") or {}).get("24h"))
+                and _positive((p.get("view_milestones") or {}).get("24h"))
+                and (p.get("view_milestones") or {}).get("24h")>0}),
             "feature_cohorts":profile,
             "experiment_questions":questions,
             "uncertainty":"Insufficient native retention curves for second-by-second dropout. Associations are not causal.",

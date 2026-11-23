@@ -276,3 +276,37 @@ def test_second_gesture_in_same_shot_does_not_replace_first_identity_anchor():
     # from the last gesture for the next cut.
     assert second["animation"]["actions"][1]["look"] == {"top": "#333333"}
     assert len([r for r in report["repairs"] if r["code"] == "restored_actor_look"]) == 1
+
+
+def test_scroll_walk_teleport_between_linked_cuts_is_detected():
+    # Scroll position is the actual root motion in ActorActions.tsx; it must
+    # not evade a continuity check just because scroll=True.
+    first = scene("one", [actor("alice", x=.2, x2=.83, scroll=True)])
+    second = scene("two", [actor("alice", x=.18, x2=.5, scroll=True)])
+    report = audit_episode({"cast": [{"cast_id": "alice"}],
+                            "scenes": [first, second]})
+    matches=[w for w in report["issues"]
+             if w["code"]=="possible_actor_teleport"]
+    assert matches and matches[0]["severity"]=="medium"
+
+
+def test_linked_screen_direction_flip_requests_review_not_fake_edit():
+    first = scene("one", [actor("alice", x=.2, x2=.5, scroll=True)])
+    second = scene("two", [actor("alice", x=.5, x2=.2, scroll=True)])
+    before=deepcopy(second)
+    report=audit_episode({"cast":[{"cast_id":"alice"}],
+                          "scenes":[first,second]})
+    assert second==before
+    assert any(w["code"]=="possible_screen_direction_flip" for w in report["issues"])
+    assert report["high_risk"]==0
+
+
+def test_explicit_reversal_explains_screen_direction_change():
+    first=scene("one",[actor("alice",x=.2,x2=.5,scroll=True)])
+    second=scene("two",[actor("alice",x=.5,x2=.2,scroll=True)])
+    report=audit_episode({
+        "cast":[{"cast_id":"alice"}], "scenes":[first,second],
+        "narration":{"segments":[{"scene_id":"two",
+                                  "text":"She turned around and returned."}]}})
+    assert not any(w["code"]=="possible_screen_direction_flip"
+                   for w in report["issues"])

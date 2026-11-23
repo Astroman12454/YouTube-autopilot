@@ -55,3 +55,73 @@ output and, when needed, writes explicit overrides that respect its schema.
 - Do not add new action names here — that is `orynax-animator` work (TS + Python lists + test).
 - Do not turn on `animation.enabled` in `video_engine/config.yaml`; Luis approves the pilot first.
 - Do not touch `publisher/`, approvals, SHA files or `renders_out/` MP4s.
+
+## Case-specific visual direction (required for new research plans)
+
+For a NEW library plan, set "direction_contract_version": 2 at plan root.
+Every physical shot must contain "visual_story" with:
+- role: orientation / approach / action / absence / discovery / investigation / evidence / contrast / aftermath / judicial / turning_point / unresolved / transition
+- subject: kind prop, cast, environment, board or negative_space, plus id
+- claim_ids: facts verified by the narration in that exact scene
+- why_this_image: one specific sentence explaining what the viewer learns from the real subject
+
+Example for an established campsite: "visual_story": {"role":"orientation","subject":{"kind":"prop","id":"tent"},"claim_ids":["c01"],"why_this_image":"The pictured tent establishes the documented lakeside camp."}.
+
+Use ONLY elements physically present in the locked recipe or scene. Never add
+weapons, suspects, injuries or false evidential documents for visual variety.
+A change from pan_left to pan_right is not a new dramatic image.
+Three consecutive shots with the identical role and subject are blocked.
+Existing real prop focus flows into composition_director for 9:16 framing QA.
+Before production, inspect semantic_story.direction via story_builder's
+preproduction report. If a subject is absent, build an actual model with its
+appropriate provenance or redesign the shot; do not fall back to repeated offices.
+No video generation or release without explicit owner instruction.
+
+## Timed reveals (camera attention, not fabricated evidence)
+
+For new *visually directed* plans optionally set "reveal_contract_version":1.
+Use one or two "visual_story.reveal_beats" for the entire episode, only when
+there is an existing distinctive modelled prop. More scenes need not have reveals.
+Each beat must provide mode "camera_attention", trigger (an exact phrase in that
+scene's narrated English words), subject {"kind":"prop","id":"tent"}, and a
+claim_id verified by the same scene.
+If the phrase appears more than once, set a 1-based "occurrence" (e.g. 2)
+explicitly; otherwise preflight blocks the ambiguous cue. The camera starts
+focusing only when the selected verified spoken words begin, never before.
+The timing application is atomic: a failed cue anywhere leaves ALL camera
+plans unchanged, so repair the complete report instead of accepting partial edits. Do not claim the object appears from
+nowhere: the change is a timed shift of camera attention to an existing prop.
+Never schedule an attention camera over an actor's real walk, take, run, or an
+author-written camera animation. The film engine resolves cue onset using
+real voice word alignment after narration, not text-length guesses. Too-early
+cues, missing words, poor geometry or overlapping cues block new production.
+Existing evidence_board/document animations remain handled by evidence_motion;
+never overlay or double-sound a separate evidence module.
+
+No new videos may be rendered or uploaded until explicitly requested.
+
+## Continuity-aware cut planning
+
+When two consecutive shots ACTUALLY depict the same physical room/lakeshore
+at the same point in the story, assign the SAME nonempty
+staging.continuity_id in both shot plans. Do not assign shared IDs merely
+because scenes use the same generic recipe (e.g. two forest paths). Keep
+lighting time, rain and physical practical light consistent unless sourced
+narration establishes a change. Explicit continuity IDs allow the final
+RGB-frame cut gate to identify unexplained black flashes and exposure jumps.
+Do not smooth every visual cut by adding fades or dramatic whooshes: a hard
+cut to another location can deliberately contrast color or light.
+The model should NEVER claim a cut has been inspected before the MP4 exists.
+
+## Required subtitle policy: clean visual master
+
+ORYNAX never burns dialogue subtitles into the video image. Platform viewers
+choose captions using YouTube, TikTok or Instagram's own controls where
+available; availability and language accuracy depend on each platform.
+Do not add repeating transcription text as lower_third, scene overlay, image
+asset or storyboard decoration to work around the setting. Date cards, case
+names, documentary exhibit labels and factual evidence annotations are
+permitted only when they serve real visual storytelling, not as line-by-line
+narration captions. Word timings may be used privately for timing QA and
+external .srt sidecars, not for burning a caption layer into MP4.
+Never override output.burn_subtitles: false. This is a pre-render invariant.

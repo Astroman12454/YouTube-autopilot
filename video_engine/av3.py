@@ -146,8 +146,17 @@ def enhance(scene: dict, anim: dict, dur: float, mood: str, idx: int, sb: dict |
                     a["sfx"] = [s for s in a["sfx"] if s.get("sound") != "metal_scrape"]
         if t == "raft_drift" and has_water:
             raft = next((i for i in items if i.get("type") == "raincoat_raft"), None)
-            if raft:
-                hide.add("raincoat_raft")
+            # A generic mention of "water" or "shore" must NEVER invent a
+            # raft full of escapees. Only an actually rendered raft together
+            # with an explicit historical boat-launching action can produce
+            # the AV3 raft_launch rig. The shoreline's animated water remains
+            # available independently as ambience.
+            has_launch_claim = bool(re.search(
+                r"\b(?:launched?|launching|paddled?|rowing|rowed|set\s+(?:the\s+)?raft\s+afloat)\b",
+                text, re.I))
+            if not raft or not has_launch_claim:
+                continue
+            hide.add("raincoat_raft")
             x0 = round(raft.get("x", 0.35) if raft else 0.35, 3)
             x0 = min(max(x0 - 0.15, 0.25), 0.45)
             n = _count(text, 3) if re.search(r"\b(escapees|men|they|three|brothers)\b", text) else 2
@@ -190,6 +199,12 @@ def enhance(scene: dict, anim: dict, dur: float, mood: str, idx: int, sb: dict |
                       "dur": round(max(1.2, dur - 0.4), 2),
                       "x": 0.13, "x2": 0.82, "y": 0.79,
                       "period": 0.7, "scale": 0.78, "layer": "fg", "why": "character locomotion"}
+    # A verified, authored actor rig supersedes generic text heuristics.
+    # Otherwise an incidental word ('person walking') can add an unrelated
+    # figure_walk and actor_director will preserve that generic rig instead
+    # of executing the investigator's plotted, sourced trajectory.
+    if (st.get("actor_action") or {}).get("type") and new_action is not None:
+        new_action = None
     if new_action is not None:
         # El objeto y su intérprete constituyen una sola acción coherente. Evitar superponer
         # una sombra genérica, una ficha documental o un objeto cayendo a su misma posición.
@@ -202,7 +217,9 @@ def enhance(scene: dict, anim: dict, dur: float, mood: str, idx: int, sb: dict |
 
     # ---------- personajes del escenario que se desplazan → siluetas articuladas cruzando
     figs = st.get("figures") or []
-    if exterior and len(figs) >= 2 and MOVE_VERBS.search(text) and not a.get("replace_figures"):
+    if (exterior and len(figs) >= 2 and MOVE_VERBS.search(text)
+            and not a.get("replace_figures")
+            and not (st.get("actor_action") or {}).get("type")):
         period = 0.62
         n = min(len(figs), 4)
         act = {"type": "figures_cross", "at": 0.15, "x": 0.5, "x2": 0.84, "y": 0.735, "dur": round(dur + 0.4, 2),

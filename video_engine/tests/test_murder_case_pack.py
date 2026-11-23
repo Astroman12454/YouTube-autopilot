@@ -98,7 +98,7 @@ def _make_script():
                      "publisher": "Liverpool City Police history",
                      "title": "Julia Wallace Murder",
                      "url": "https://www.liverpoolcitypolice.co.uk/murders/julia-wallace-murder/"}],
-        "claims": [{"claim_id": "c1", "text": "A message was left for William at a chess club.",
+        "claims": [{"claim_id": "c1", "status": "verified_fact", "text": "A message was left for William at a chess club.",
                     "source_ids": ["q1"]}],
         "sentences": [{"text": "A telephone call changed everything.",
                        "claim_ids": ["c1"], "visual_hint": "1931 chess club desk"}]
@@ -200,3 +200,44 @@ def test_an_unsupported_or_disputed_historical_claim_never_triggers_action():
     shot["staging"]["visual_action"].pop("source_checked")
     out = anim.plan_scene(shot, [(.5, "telephone")], 4.0, .12, "mystery", 0, {}, [], None)
     assert not any(a["type"] == "rotary_dial" for a in out["actions"])
+
+
+def test_research_choreography_and_continuity_reach_real_actor_staging():
+    script = _make_script()
+    movement = {"type": "actor_walk", "x2": .62, "dur": 3.5}
+    sp = {"recipe": "telephone_desk",
+          "figures": [{"cast_id": "investigator", "start": [-.25, .1]}],
+          "actor_action": movement,
+          "continuity_id": "1931-club-hall",
+          "visual_requirements": {
+              "recipe": "telephone_desk",
+              "props": [], "cast_ids": ["investigator"],
+              "actions": ["actor_walk"], "sound_cues": [],
+              "evidence_claim_ids": ["c1"]}}
+    plan = {"episode_id": "2026-11-23-test-choreography-01-en",
+            "shots": {"s01": sp}}
+    original = deepcopy(script)
+    result = story_builder.build(script, plan)
+    staging = result["scenes"][0]["staging"]
+    assert script == original
+    assert staging["actor_action"] == movement
+    assert staging["continuity_id"] == "1931-club-hall"
+    assert staging["spec_locked"] is True
+    assert result["scenes"][0]["visual_requirements"]["actions"] == ["actor_walk"]
+
+
+def test_research_does_not_install_unverified_or_unplanned_movement():
+    script = _make_script()
+    plan = {"episode_id": "2026-11-23-test-unplanned-01-en",
+            "shots": {"s01": {
+                "recipe": "telephone_desk",
+                "figures": [{"cast_id": "investigator", "start": [0, .1]}],
+                "actor_action": {"type": "actor_walk", "x2": .7, "dur": 4},
+                "visual_requirements": {
+                    "actions": [], "evidence_claim_ids": ["c1"]}}}}
+    result = story_builder.build(script, plan)
+    assert "actor_action" not in result["scenes"][0]["staging"]
+    plan["shots"]["s01"]["visual_requirements"]["actions"] = ["actor_walk"]
+    plan["shots"]["s01"]["visual_requirements"]["evidence_claim_ids"] = ["not-verified"]
+    result = story_builder.build(script, plan)
+    assert "actor_action" not in result["scenes"][0]["staging"]

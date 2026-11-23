@@ -431,7 +431,10 @@ def _follow_actor_camera(anim: dict, dur: float, hook: bool = False) -> dict:
         return anim
     if not (0.08 <= start <= 0.92 and 0.08 <= end <= 0.92):
         return anim
-    if abs(end - start) < 0.12:
+    # ~6% of a 1080px frame is already a clear on-screen actor move.
+    # Exclude micro-shuffles but do not leave a deliberately choreographed
+    # short walk orphaned from its camera.
+    if abs(end - start) < 0.06:
         return anim
     stop = min(dur, at + travel)
     if stop <= at + 0.3:
@@ -889,6 +892,8 @@ def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list
                                  "ambient": a["ambient"], "bed": a.get("bed"),
                                  **({"atmos": [e["type"] for e in a.get("atmos", [])], "av3_sfx": sum(1 for e in a["sfx"] if e.get("av3"))} if a.get("av3") else {})}
         report["actions_total"] += len(a["actions"])
+    report["authored_animation_scene_ids"] = sorted(
+        x for x in authored_animation_ids if isinstance(x, str))
     report["repeated"] = {k: v for k, v in used.items() if v > 2}
     report["custody_expired"] = expired_owners
     from .shot_continuity import audit_episode
