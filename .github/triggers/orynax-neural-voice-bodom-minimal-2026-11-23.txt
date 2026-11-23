@@ -1,0 +1,1 @@
+One Gemini documentary voice WAV only. Local story JSON, no optional schema imports, no FFmpeg, no Remotion, 5 minute budget maximum. No publishing.
