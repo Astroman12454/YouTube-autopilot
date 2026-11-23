@@ -199,6 +199,12 @@ def enhance(scene: dict, anim: dict, dur: float, mood: str, idx: int, sb: dict |
                       "dur": round(max(1.2, dur - 0.4), 2),
                       "x": 0.13, "x2": 0.82, "y": 0.79,
                       "period": 0.7, "scale": 0.78, "layer": "fg", "why": "character locomotion"}
+    # A verified, authored actor rig supersedes generic text heuristics.
+    # Otherwise an incidental word ('person walking') can add an unrelated
+    # figure_walk and actor_director will preserve that generic rig instead
+    # of executing the investigator's plotted, sourced trajectory.
+    if (st.get("actor_action") or {}).get("type") and new_action is not None:
+        new_action = None
     if new_action is not None:
         # El objeto y su intérprete constituyen una sola acción coherente. Evitar superponer
         # una sombra genérica, una ficha documental o un objeto cayendo a su misma posición.
@@ -211,7 +217,9 @@ def enhance(scene: dict, anim: dict, dur: float, mood: str, idx: int, sb: dict |
 
     # ---------- personajes del escenario que se desplazan → siluetas articuladas cruzando
     figs = st.get("figures") or []
-    if exterior and len(figs) >= 2 and MOVE_VERBS.search(text) and not a.get("replace_figures"):
+    if (exterior and len(figs) >= 2 and MOVE_VERBS.search(text)
+            and not a.get("replace_figures")
+            and not (st.get("actor_action") or {}).get("type")):
         period = 0.62
         n = min(len(figs), 4)
         act = {"type": "figures_cross", "at": 0.15, "x": 0.5, "x2": 0.84, "y": 0.735, "dur": round(dur + 0.4, 2),
