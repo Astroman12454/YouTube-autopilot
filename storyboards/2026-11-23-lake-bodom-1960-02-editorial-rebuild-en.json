@@ -642,14 +642,9 @@
         ],
         "props": [],
         "actor_action": {
-          "type": "actor_walk",
-          "x2": 0.486,
-          "dur": 4.4,
-          "period": 1.05,
-          "amp": 0.7,
-          "expr": "focused",
-          "y": 0.78,
-          "scale": 1.04
+          "type": "actor_idle",
+          "dur": 4.699999999999999,
+          "expr": "focused"
         }
       },
       "visual_requirements": {
@@ -663,7 +658,9 @@
           "camper_a",
           "camper_b"
         ],
-        "actions": [],
+        "actions": [
+          "actor_idle"
+        ],
         "sound_cues": [
           "water_lap"
         ],
@@ -941,14 +938,9 @@
         ],
         "props": [],
         "actor_action": {
-          "type": "actor_walk",
-          "x2": 0.458,
-          "dur": 4.4,
-          "period": 1.05,
-          "amp": 0.7,
-          "expr": "focused",
-          "y": 0.78,
-          "scale": 1.04
+          "type": "actor_idle",
+          "dur": 4.8,
+          "expr": "focused"
         }
       },
       "visual_requirements": {
@@ -960,7 +952,9 @@
         "cast_ids": [
           "investigator"
         ],
-        "actions": [],
+        "actions": [
+          "actor_idle"
+        ],
         "sound_cues": [
           "water_lap"
         ],
