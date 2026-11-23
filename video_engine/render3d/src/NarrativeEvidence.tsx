@@ -28,6 +28,7 @@ export type EvidenceNode = {
     publication?: string;
     channel?: string;
     document_type?: string;
+    address_status?: "nonexistent";
     attribution?: string;
     source_label?: string;
     object_kind?: string;
@@ -104,7 +105,7 @@ const topCopy: Record<EvidenceModule,string> = {
   timeline_build:"RECONSTRUCTED CHRONOLOGY",
   map_route:"DOCUMENTED PLACES",
   document_reveal:"THE DOCUMENT",
-  call_trace:"RECORDED COMMUNICATION",
+  call_trace:"DOCUMENTED COMMUNICATION",
   object_reveal:"PHYSICAL EVIDENCE",
   layout_explain:"KNOWN SPATIAL RELATION",
   real_connection_board:"DOCUMENTED CONNECTION",
@@ -344,7 +345,10 @@ export const DocumentReveal:React.FC<Props>=({data})=>{
   const {f,marks}=useMotion();
   const n=data.nodes[0];
   const open=rise(f,marks[0]);
-  const reveal=rise(f,marks[1],25);
+  // Facts remain intact and readable. The previous character-by-character
+  // typewriter hid a sourced sentence until late in the shot.
+  const reveal=rise(f,marks[1],14);
+  const nonexistentAddress=n.meta?.address_status==="nonexistent";
   const label=itemLabel(n);
   return <Shell data={data} f={f}>
     <div style={{position:"absolute",left:125,top:410,width:830,height:850,background:"#f0e5ca",
@@ -353,8 +357,12 @@ export const DocumentReveal:React.FC<Props>=({data})=>{
       opacity:open,border:"2px solid #d6b990",padding:"90px 80px",boxSizing:"border-box"}}>
       <Line text={nText(n.meta?.document_type || "RECORDED DOCUMENT")} color="#816542" size={24}/>
       <div style={{height:4,background:"#b59b7a",margin:"32px 0 78px"}}/>
+      {nonexistentAddress?<div style={{fontFamily:mono,fontSize:29,color:"#a3402a",
+        fontWeight:900,letterSpacing:3,marginBottom:22,borderLeft:"7px solid #a3402a",
+        paddingLeft:17}}>STREET DID NOT EXIST · VERIFIED</div>:null}
       <div style={{fontFamily:mono,fontSize:56,color:ink,fontWeight:700,lineHeight:1.24,
-        overflowWrap:"anywhere"}}>{label.slice(0,Math.ceil(label.length*reveal))}</div>
+        overflowWrap:"anywhere",opacity:reveal,
+        transform:"translateY("+Math.round((1-reveal)*18)+"px)"}}>{label}</div>
       {ref(n)?<div style={{marginTop:55,fontFamily:mono,fontSize:26,color:"#765a48"}}>{ref(n)}</div>:null}
       <div style={{position:"absolute",bottom:45,left:80,fontFamily:mono,fontSize:19,color:"#826d58"}}>
         RECREATED TYPOGRAPHY · NOT AN ORIGINAL
@@ -369,7 +377,7 @@ export const CallTrace:React.FC<Props>=({data})=>{
   const chan=nText(n.meta?.channel||"COMMUNICATION",35).toUpperCase();
   return <Shell data={data} f={f}>
     <Card x={128} y={465} w={824} h={715} frame={f} start={marks[0]}>
-      <Line text={"RECORDED "+chan} color={cyan} size={27}/>
+      <Line text={chan==="TELEPHONE"?"DOCUMENTED TELEPHONE CALL":"DOCUMENTED "+chan} color={cyan} size={25}/>
       <svg width={700} height={340} viewBox="0 0 700 340">
         {chan==="TELEPHONE"?<g>
           <g transform="translate(206 35)">
@@ -400,6 +408,8 @@ export const CallTrace:React.FC<Props>=({data})=>{
         </g>}
       </svg>
       <div style={{fontSize:56,fontWeight:800,marginTop:25,lineHeight:1.18}}>{itemLabel(n)}</div>
+      {chan==="TELEPHONE"?<div style={{fontFamily:mono,fontSize:21,letterSpacing:2.5,
+        color:"#b5c8ce",marginTop:35}}>HISTORICAL ACCOUNT · NO AUDIO RECREATION</div>:null}
     </Card>
     <Caption data={data} f={f} start={marks[2]}/>
   </Shell>;
