@@ -826,7 +826,7 @@
       },
       "board": {
         "title": "FOUR CAMPERS",
-        "subtitle": "ILLUSTRATIVE STATUS CARDS",
+        "subtitle": "SOURCE-BACKED OUTCOMES — ANONYMOUS SYMBOLS",
         "items": [
           {
             "type": "note",
@@ -845,7 +845,8 @@
             "text": "CAMPER D: SURVIVED"
           }
         ],
-        "links": []
+        "links": [],
+        "display_mode": "survivor_status"
       },
       "visual_story": {
         "role": "aftermath",
