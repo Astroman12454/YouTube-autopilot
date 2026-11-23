@@ -66,6 +66,10 @@ on:
 permissions:
   contents: read
   issues: write
+# Varios commits seguidos a main: solo se prueba el último (los anteriores se cancelan y no gastan minutos).
+concurrency:
+  group: visual-regressions-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   visual-code-tests:
     runs-on: ubuntu-latest
