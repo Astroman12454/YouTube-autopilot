@@ -250,7 +250,7 @@ def audit_episode(sb: dict, *, authored_animation_ids: set[str] | None = None) -
                     current_dir = (float(actor.get("x2")) - float(actor.get("x"))
                                    if _number(actor.get("x2")) and _number(actor.get("x")) else 0)
                     if previous_dir * current_dir < -.005 and not re.search(
-                            r"\\b(?:turned around|went back|reversed|returned|doubled back)\\b",
+                            r"\b(?:turned around|went back|reversed|returned|doubled back)\b",
                             narration, re.I):
                         _warn(issues, sid, "possible_screen_direction_flip", "low",
                               "Walking direction reverses between linked shots without a narrated turn; inspect the camera axis.",
