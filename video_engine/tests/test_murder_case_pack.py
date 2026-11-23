@@ -98,7 +98,7 @@ def _make_script():
                      "publisher": "Liverpool City Police history",
                      "title": "Julia Wallace Murder",
                      "url": "https://www.liverpoolcitypolice.co.uk/murders/julia-wallace-murder/"}],
-        "claims": [{"claim_id": "c1", "text": "A message was left for William at a chess club.",
+        "claims": [{"claim_id": "c1", "status": "verified_fact", "text": "A message was left for William at a chess club.",
                     "source_ids": ["q1"]}],
         "sentences": [{"text": "A telephone call changed everything.",
                        "claim_ids": ["c1"], "visual_hint": "1931 chess club desk"}]
