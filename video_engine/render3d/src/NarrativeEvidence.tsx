@@ -332,7 +332,7 @@ export const MapRoute:React.FC<Props>=({data})=>{
       {edges.map((e,i)=>{
         const a=coords[e.from],b=coords[e.to];
         if(!a||!b)return null;
-        const t=rise(f,marks[2]+i*3,16);
+        const t=rise(f,relationRevealFrame(data,marks[2]+i*3),16);
         return <g key={i}><line x1={a.x} y1={a.y} x2={a.x+(b.x-a.x)*t} y2={a.y+(b.y-a.y)*t}
           stroke={copper} strokeWidth={8} strokeDasharray="13 15" strokeLinecap="round"/>
           {/* Source-backed route explanation lives in the unclipped narration
