@@ -244,6 +244,7 @@ def apply(sb: dict, words_by_scene: dict, durations: dict, *,
 
         v2 = (sc.get("board") or {}).get("narrative_v2") or {}
         physical = [e for e in events if e["kind"] == "prop"]
+        gestures = [e for e in events if e["kind"] == "actor_action"]
         evidence = [e for e in events if e["kind"] == "evidence_node"]
         links = [e for e in events if e["kind"] == "evidence_relation"]
         proposed = {}
@@ -318,6 +319,34 @@ def apply(sb: dict, words_by_scene: dict, durations: dict, *,
                 {"relation_id": e["id"], "frame": e["frame"],
                  "function": e["function"], "claim_id": e["claim_id"]}
                 for e in links)
+        if gestures:
+            # Actor motion is NOT a camera transition. Require the existing
+            # renderer to contain precisely one matching action beginning
+            # at the measured spoken verb. Do not shift a walk/take/run or
+            # its real footstep/contact SFX after physics QA has passed.
+            animation = sc.get("animation") or {}
+            delivered = animation.get("actions") or []
+            for e in gestures:
+                matched = [a for a in delivered if isinstance(a, dict)
+                           and a.get("type") == e["id"]]
+                if len(matched) != 1:
+                    result["blocking"].append(_problem(
+                        "CHOREO_GESTURE_MISSING", sid,
+                        f"Expected one real {e['id']} action, not an imagined gesture."))
+                    break
+                try:
+                    actual = float(matched[0]["at"])
+                except (TypeError, ValueError, KeyError):
+                    actual = float("nan")
+                if not math.isfinite(actual) or abs(actual-e["at"]) > .23:
+                    result["blocking"].append(_problem(
+                        "CHOREO_GESTURE_DESYNC", sid,
+                        f"{e['id']} starts outside the directly recognized spoken word. "
+                        "Fix the authored action timing before rendering; never "
+                        "silently retime contact sounds or actor trajectories."))
+                    break
+            if result["blocking"]:
+                continue
         if physical:
             animation = sc.get("animation")
             if not isinstance(animation, dict):
