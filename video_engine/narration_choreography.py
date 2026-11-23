@@ -246,6 +246,29 @@ def apply(sb: dict, words_by_scene: dict, durations: dict, *,
         physical = [e for e in events if e["kind"] == "prop"]
         evidence = [e for e in events if e["kind"] == "evidence_node"]
         proposed = {}
+        if v2.get("module") in SUPPORTED_MODULES:
+            # Never silently display extra source cards at an arbitrary 12%,
+            # 38% or 65% timestamp. Every factual node must be voiced and
+            # anchored. Otherwise the image can preempt the narrated claim.
+            visible_nodes = {n.get("id") for n in v2.get("nodes") or []
+                             if isinstance(n, dict)}
+            voiced_nodes = {e["id"] for e in evidence}
+            if visible_nodes - voiced_nodes:
+                result["blocking"].append(_problem(
+                    "CHOREO_UNSPOKEN_NODE", sid,
+                    "Visible evidence has no spoken-word anchor: " +
+                    ", ".join(sorted(visible_nodes - voiced_nodes)) +
+                    ". Remove or give it an explicit narrated phrase."))
+                continue
+            voiced_claims = {cid for seg in by_scene.get(sid, [])
+                             for cid in seg.get("claim_ids") or []}
+            unsaid_links = [r.get("claim_id") for r in v2.get("relations") or []
+                            if isinstance(r, dict) and r.get("claim_id") not in voiced_claims]
+            if unsaid_links:
+                result["blocking"].append(_problem(
+                    "CHOREO_UNSPOKEN_RELATION", sid,
+                    "A displayed factual connection is not in this scene's narration."))
+                continue
         if evidence:
             if v2.get("module") not in SUPPORTED_MODULES:
                 result["blocking"].append(_problem(
@@ -258,6 +281,17 @@ def apply(sb: dict, words_by_scene: dict, durations: dict, *,
                     "CHOREO_MISSING_NODE", sid,
                     "A spoken evidence ID disappeared from the final Remotion source."))
                 continue
+            if v2.get("module") == "timeline_build":
+                ordered = sorted(v2["nodes"],
+                                 key=lambda n: (n.get("meta") or {}).get("order", 999))
+                first_cue = {e["id"]: e["frame"] for e in evidence[::-1]}
+                timeline_frames = [first_cue[n["id"]] for n in ordered]
+                if timeline_frames != sorted(timeline_frames):
+                    result["blocking"].append(_problem(
+                        "CHOREO_TIMELINE_ORDER", sid,
+                        "Timeline events are narrated in a different order "
+                        "from their chronological card arrangement."))
+                    continue
             proposed["narration_cues"] = [
                 {"node_id": e["id"], "frame": e["frame"],
                  "function": e["function"], "claim_id": e["claim_id"]}
