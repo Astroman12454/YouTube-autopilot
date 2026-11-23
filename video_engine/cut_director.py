@@ -1,0 +1,155 @@
+"""Source-anchored edit transitions between narration-driven ORYNAX shots.
+
+This module decides *how* to cross a scene boundary. It never reorders the
+narrator, changes sourced facts, invents actions, or inserts gratuitous fades.
+A clean hard cut is the cinematic default. An exceptionally short dissolve
+is possible only for an independently sourced, explicit time jump between
+two non-evidence reconstructions without early narrated visual cues.
+
+All overlaps are exact output-frame multiples. The physical assembly is
+handled by editor.concat_directed; actual video-stream frame counts calibrate
+the scene starts used by narration/SFX/music.
+"""
+from __future__ import annotations
+
+import math
+import re
+
+TIME_SHIFT = re.compile(
+    r"\b(?:(?:the )?(?:next|following|previous) (?:morning|day|night|week|month|year)|"
+    r"(?:days?|weeks?|months?|years?|hours?) later|"
+    r"(?:one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s+"
+    r"(?:days?|weeks?|months?|years?)\s+(?:later|after|before)|"
+    r"(?:by|in|during) (?:18\d{2}|19\d{2}|20\d{2})|"
+    r"later that (?:day|night|week)|"
+    r"meanwhile|the following morning)\b", re.I,
+)
+# The image must not fade in over source-backed evidence: the audience would
+# see its answer before the narrator delivers its verified word cue.
+EVIDENCE_TYPES = frozenset({
+    "evidence_board", "document", "map", "timeline", "calendar",
+    "title_card",
+})
+PHYSICAL_MOTION = frozenset({
+    "actor_walk", "actor_run", "actor_take", "actor_stash", "actor_door",
+    "actor_window", "actor_phone", "actor_write", "actor_read",
+    "figure_walk", "figures_cross",
+})
+FADE_FRAMES = 6
+FPS = 30
+
+
+def _verified_time_shift(sb: dict, scene_id: str) -> bool:
+    segments = [s for s in (sb.get("narration") or {}).get("segments") or []
+                if s.get("scene_id") == scene_id and isinstance(s, dict)]
+    text = " ".join(str(s.get("text") or "") for s in segments)
+    matches = list(TIME_SHIFT.finditer(text))
+    if not matches:
+        return False
+    citations = {src.get("source_id") for src in sb.get("sources") or []
+                 if isinstance(src, dict)
+                 and str(src.get("url") or "").startswith("https://")}
+    claims = {c.get("claim_id"): c for c in sb.get("claims") or []
+              if isinstance(c, dict) and c.get("status") == "verified_fact"
+              and citations.intersection(c.get("source_ids") or [])}
+    local_ids = {cid for seg in segments for cid in seg.get("claim_ids") or []}
+    # Do not infer a new day/year from a guessed period costume or a case date.
+    for claim_id in local_ids & claims.keys():
+        claim_text = str(claims[claim_id].get("text") or "")
+        if not TIME_SHIFT.search(claim_text):
+            continue
+        # If both phrases mention a calendar year, it MUST be the same year.
+        spoken_years = set(re.findall(r"\b(?:18|19|20)\d{2}\b", text))
+        claim_years = set(re.findall(r"\b(?:18|19|20)\d{2}\b", claim_text))
+        if spoken_years and claim_years and spoken_years != claim_years:
+            continue
+        return True
+    return False
+
+
+def _has_early_visual_event(scene: dict, seconds: float = 0.65) -> bool:
+    # The narration editor has already established exact word onsets.
+    for event in scene.get("narration_choreography") or []:
+        if isinstance(event, dict) and float(event.get("at", 0)) < seconds:
+            return True
+    return bool((scene.get("visual_story") or {}).get("reveal_beats"))
+
+
+def _physical_action(scene: dict) -> bool:
+    return any(isinstance(a, dict) and a.get("type") in PHYSICAL_MOTION
+               for a in (scene.get("animation") or {}).get("actions") or [])
+
+
+def _same_actual_set(previous: dict, scene: dict) -> bool:
+    a = (previous.get("staging") or {}).get("continuity_id")
+    b = (scene.get("staging") or {}).get("continuity_id")
+    return bool(isinstance(a, str) and a.strip() and a == b)
+
+
+def plan_cuts(sb: dict, scene_plans: list, *, fps: int = FPS) -> dict:
+    """Plan boundaries in existing chronological/narration order.
+
+    Does not mutate the scene plan, any voice word onset or the storyboard.
+    Unexpected/unsupported scenes use a hard cut; invalid durations block.
+    """
+    if not isinstance(fps, int) or fps < 1:
+        raise ValueError("FPS must be a positive integer")
+    scenes = {sc.get("scene_id"): sc for sc in sb.get("scenes") or []
+              if isinstance(sc, dict)}
+    decisions = []
+    spans = []
+    elapsed_frames = 0
+    prev = None
+    for p in scene_plans:
+        sid = p.scene_id if hasattr(p, "scene_id") else p["scene_id"]
+        duration = p.timeline_s if hasattr(p, "timeline_s") else p["timeline_s"]
+        duration = float(duration)
+        if not math.isfinite(duration) or duration <= 0:
+            raise ValueError(f"CUT_INVALID_DURATION: {sid}")
+        frames = round(duration * fps)
+        if frames <= 0 or sid not in scenes:
+            raise ValueError(f"CUT_INVALID_SCENE: {sid}")
+        sc = scenes[sid]
+        overlap = 0
+        style, reason = "hard", "narration_begins_new_visual_idea"
+        if prev is not None:
+            previous = scenes[prev["scene_id"]]
+            if _same_actual_set(previous, sc):
+                reason = "same_location_match_cut"
+            elif sc.get("shot_type") in EVIDENCE_TYPES or previous.get("shot_type") in EVIDENCE_TYPES:
+                reason = "protect_documentary_evidence_readability"
+            elif _physical_action(sc) or _physical_action(previous):
+                reason = "protect_real_physical_movement"
+            elif _has_early_visual_event(sc):
+                reason = "protect_exact_spoken_visual_cue"
+            elif _verified_time_shift(sb, sid):
+                # Preserve a 0.4s safety margin at BOTH ends and avoid a
+                # dissolve swallowing over half a short atmospheric beat.
+                if min(frames, prev["frames"]) >= 2 * FADE_FRAMES + round(.45*fps):
+                    overlap = FADE_FRAMES
+                    style, reason = "dissolve", "source_verified_time_jump"
+                else:
+                    reason = "short_scene_requires_hard_cut"
+            decisions.append({
+                "from_scene": prev["scene_id"], "to_scene": sid,
+                "style": style, "overlap_frames": overlap,
+                "overlap_s": round(overlap / fps, 4),
+                "reason": reason,
+                "transition_start_s": round((elapsed_frames-overlap)/fps, 4),
+                "transition_end_s": round(elapsed_frames/fps, 4),
+            })
+        elapsed_frames -= overlap
+        spans.append({"scene_id": sid, "start_frame": elapsed_frames,
+                      "start_s": round(elapsed_frames/fps, 4),
+                      "duration_frames": frames,
+                      "duration_s": round(frames/fps, 4)})
+        elapsed_frames += frames
+        prev = {"scene_id": sid, "frames": frames}
+    return {
+        "version": 1, "policy": "verified_narration_cut_first",
+        "fps": fps, "cuts": decisions, "scenes": spans,
+        "total_frames": elapsed_frames,
+        "total_s": round(elapsed_frames/fps, 4),
+        "dissolves": sum(c["style"] == "dissolve" for c in decisions),
+        "publication_authorized": False,
+    }
