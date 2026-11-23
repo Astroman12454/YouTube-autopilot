@@ -1,4 +1,8 @@
-"""Efectos de sonido sintetizados (sin licencias de terceros) y pista de efectos alineada con las escenas.
+"""Efectos de sonido (grabaciones CC0 cuando existen, si no sintetizados) y pista de efectos alineada con las escenas.
+
+Pasos, papel, sello, golpe grave y barrido usan grabaciones de dominio público (assets/audio/sfx, ver su
+manifest.json); máquina de escribir, teléfono, sirena y chincheta siguen sintetizados. Sin muestras (o con
+ORYNAX_SAMPLES=off) todo vuelve a la síntesis de siempre.
 
 Cada escena recibe efectos según lo que muestra (o según scenes[].sfx si el storyboard los indica):
   - insert con telephone     → phone_ring
@@ -16,6 +20,8 @@ import math
 from pathlib import Path
 
 import numpy as np
+
+from . import samples as _samples
 
 SR = 48000
 rng = np.random.default_rng(1958)
@@ -78,7 +84,25 @@ def typewriter(duration: float) -> np.ndarray:
     return out
 
 
+_variant = [0]
+
+
+def _real(kind: str, gain: float) -> np.ndarray | None:
+    """Grabación CC0 rotando variantes (no repetir el mismo paso/papel); None si no hay muestras."""
+    if not _samples.available():
+        return None
+    try:
+        x = _samples.sfx(kind, _variant[0])
+    except Exception:  # noqa: BLE001
+        return None
+    _variant[0] += 1
+    return x * gain
+
+
 def stamp() -> np.ndarray:
+    real = _real("stamp", 0.95)
+    if real is not None:
+        return real
     n = int(0.35 * SR)
     t = np.arange(n) / SR
     body = np.sin(2 * np.pi * 75 * t) * _env(n, 0.002, 0.08)
@@ -87,6 +111,9 @@ def stamp() -> np.ndarray:
 
 
 def paper() -> np.ndarray:
+    real = _real("paper", 0.6)
+    if real is not None:
+        return real
     n = int(0.45 * SR)
     x = _lowpass(_noise(n), 0.12) * np.sin(np.linspace(0, np.pi, n)) ** 2
     return x * 0.8
@@ -115,7 +142,10 @@ def footsteps(duration: float, interval=0.52) -> np.ndarray:
     t = 0.15
     while t < duration - 0.2:
         n = int(0.09 * SR)
-        step = _lowpass(_noise(n), 0.18) * _env(n, 0.002, 0.025) * 0.7
+        step = _real("footstep", 0.55)
+        if step is None:
+            step = _lowpass(_noise(n), 0.18) * _env(n, 0.002, 0.025) * 0.7
+        n = len(step)
         i = int(t * SR)
         out[i:i + n] += step[: len(out) - i]
         t += interval + rng.uniform(-0.03, 0.03)
@@ -134,6 +164,9 @@ def siren_distant(duration: float) -> np.ndarray:
 
 
 def low_hit() -> np.ndarray:
+    real = _real("low_hit", 1.0)
+    if real is not None:
+        return real
     n = int(1.6 * SR)
     t = np.arange(n) / SR
     return (np.sin(2 * np.pi * 48 * t) * 0.9 + np.sin(2 * np.pi * 96 * t) * 0.25) * _env(n, 0.01, 0.45)
@@ -142,6 +175,15 @@ def low_hit() -> np.ndarray:
 def whoosh(d: float = 0.45) -> np.ndarray:
     """Barrido de aire para los cortes: ruido filtrado que sube y se corta justo en el cambio de plano."""
     n = int(d * SR)
+    real = _real("whoosh", 0.85)
+    if real is not None:
+        # el pico del barrido debe caer justo en el corte (final del fragmento)
+        peak = int(np.argmax(np.abs(real))) + int(0.02 * SR)
+        real = real[:min(len(real), peak)]
+        out = np.zeros(n)
+        m = min(n, len(real))
+        out[n - m:] = real[len(real) - m:]
+        return out
     t = np.arange(n) / SR
     x = _noise(n)
     out = np.zeros(n)
