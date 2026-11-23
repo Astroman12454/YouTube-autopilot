@@ -158,12 +158,12 @@ def _eligible(module_id: str, nodes: list[dict], valid_relations: list[dict],
         if len(nodes) != 1 or len(statements) != 1 or valid_relations:
             return False
         sourced = str((claims.get(statements[0]["claim_id"]) or {}).get("text") or "")
-        return bool(re.search(r"\\b(?:about|roughly|approximately)\\s+"
-                              r"(\\d[\\d,.]*)\\s+(yards?|metres?|meters?)\\b",
+        return bool(re.search(r"\b(?:about|roughly|approximately)\s+"
+                              r"(\d[\d,.]*)\s+(yards?|metres?|meters?)\b",
                               sourced, re.I)
-                    and re.search(r"\\b(?:phone|telephone)\\s+(?:call\\s+)?box\\b",
+                    and re.search(r"\b(?:phone|telephone)\s+(?:call\s+)?box\b",
                                   sourced, re.I)
-                    and re.search(r"\\b(?:Wallace|family|their)\\s+home\\b",
+                    and re.search(r"\b(?:Wallace|family|their)\s+home\b",
                                   sourced, re.I))
     if module_id == "timeline_build":
         events = by_kind("event")
@@ -324,8 +324,8 @@ def compile_render_payload(sb: dict, scene: dict) -> dict:
         if plan["module"] == "distance_fact" and n.get("kind") == "statement":
             # The text is source-derived, never editorial free text. This
             # module intentionally excludes geographic point locations.
-            measure = re.search(r"\\b(about|roughly|approximately)\\s+"
-                                r"(\\d[\\d,.]*)\\s+(yards?|metres?|meters?)\\b",
+            measure = re.search(r"\b(about|roughly|approximately)\s+"
+                                r"(\d[\d,.]*)\s+(yards?|metres?|meters?)\b",
                                 text, re.I)
             if measure:
                 meta["distance_label"] = (
