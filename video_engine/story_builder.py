@@ -108,6 +108,10 @@ def build(script: dict, plan: dict) -> dict:
         # A pan or zoom alone is not a new visual storytelling beat.
         if isinstance(sp.get("visual_story"), dict):
             scene["visual_story"] = dict(sp["visual_story"])
+        # The planning model must supply exact sentence-to-render anchors.
+        # Never invent this mapping from case keywords or generic set choices.
+        if isinstance(sp.get("narration_visual_lock"), dict):
+            scene["narration_visual_lock"] = dict(sp["narration_visual_lock"])
         # Research and shot planning specify the actual material that must be
         # visible. A description alone never implies that a rig or object exists.
         if isinstance(sp.get("visual_requirements"), dict):
@@ -136,6 +140,7 @@ def build(script: dict, plan: dict) -> dict:
         "editorial_flags": {"minor_victim_reviewed": bool(plan.get("minor_victim_reviewed", False))},
         "provenance": {"created_by": "claude", "script_by": "chatgpt", "library_case": script["case_id"],
                        "asset_preflight_required": True,
+                       "narration_visual_lock_required": True,
                        "visual_story_direction_required": plan.get("direction_contract_version") == 2,
                        "reveal_timing_required": plan.get("reveal_contract_version") == 1,
                        "editorial_review": "library script verified by ChatGPT; storyboard by Claude"},
