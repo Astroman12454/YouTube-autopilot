@@ -18,6 +18,36 @@ output and, when needed, writes explicit overrides that respect its schema.
   structure, rhythm and reading times, camera, sound layers, delivery self-check, and style recipes
   (archive light table, silent film, satellite briefing, dossier) mapped to Remotion. Project rules win on conflict.
 
+## BEFORE GENERATING ANY NEW VIDEO: SCRIPT -> REAL RESOURCES -> OWNER START
+
+Read `video_engine/PREPRODUCTION_GATE.md` **before** calling any video
+generation action, private preview, production workflow or TTS. This is the
+owner's required order, not an optional editorial suggestion.
+
+First generate, source-check and finish the NARRATION SCRIPT. Then prepare a
+complete per-scene `visual_requirements` inventory with concrete locations,
+models, cast, camera subjects, rigs/physical movements, evidence modules,
+sound_cues and synchronized transitions. Do not silently replace requested
+resources with generic scenery. A telephone ring, footstep or paper click
+must be produced by a real supported sound generator AND motivated by a
+visualized action or actual setting.
+
+Run the **no-video** report:
+`python -m video_engine.preproduction_gate check <storyboard.json> --report <out.resources.json>`.
+Send the owner scene-by-scene `blocking` issues and work only on the missing
+resources. An otherwise excellent narrative is BLOCKED until all needed
+resources exist and the inspection reads `READY_FOR_OWNER_REVIEW`.
+The check must not trigger video generation, pre-render voice, a scheduled
+job, a GitHub render workflow or a social-media publication.
+
+AFTER the owner explicitly authorizes START, separately issue the
+`authorize` receipt bound to the unchanged script and engine, then and
+only then call the generator with `--start-authorization <receipt.json>`.
+The generator will independently re-check the available assets before any
+production call. If the engine or script changed, repeat the review.
+A production receipt does NOT authorize upload: final MP4 inspection and
+owner release approval stay separate.
+
 ## Workflow
 1. **Map the exact spoken phrases to concrete visual beats.** Keep `timing: "audio_led"`,
    but do not force one sentence = exactly one shot or a six-second shot. A 3-second
