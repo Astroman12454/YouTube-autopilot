@@ -304,7 +304,10 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
                                        "Animación de prueba sin claim verificado o disparador narrado.",
                                        "Verificar relación acción-fuente-frase; no inferir pruebas."))
         sound_cues = req.get("sound_cues") or []
-        supported_sounds = {entry[0] for entry in ACTION_SOUND.values()}
+        # A soundtrack asset exists only when the real synthesizer can make
+        # it, not merely when an animation heuristic happens to reference it.
+        from .sound_design import EVENTS
+        supported_sounds = set(EVENTS)
         for cue in sound_cues:
             if cue not in supported_sounds:
                 findings.append(_issue("ASSET_SOUND", sid, f"Efecto sonoro no garantizado: {cue}",
