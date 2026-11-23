@@ -285,6 +285,20 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
                 findings.append(_issue("ASSET_ACTOR", sid, f"Sujeto requerido ausente: {actor}",
                                        "Diseñar personaje y ponerlo físicamente en el plano."))
         requested_actions = set(req.get("actions") or [])
+        # A drawn red stain is permitted (illustrated, non-graphic) but
+        # must not fabricate a crime-scene trace. It needs a verified claim
+        # explicitly about an actual blood/stain/mark on this case.
+        if "stylized_red_stain" in actual or "stylized_red_stain" in set(req.get("props") or []):
+            matched = [
+                c for c in output.get("claims", [])
+                if isinstance(c, dict) and c.get("claim_id") in (scene_claims & verified)
+                and re.search(r"\b(?:blood|bloodstain|stain|sangre|mancha)\b",
+                              str(c.get("text") or ""), re.I)
+            ]
+            if not matched:
+                findings.append(_issue("ASSET_STAIN_UNSOURCED", sid,
+                                       "La marca roja ilustrada no está respaldada por un hecho verificado del plano.",
+                                       "Vincular una fuente que documente la mancha, o retirar ese objeto."))
         for action in sorted(requested_actions):
             if action not in actions:
                 findings.append(_issue("ASSET_ACTION", sid, f"Acción sin rig/animación: {action}",
