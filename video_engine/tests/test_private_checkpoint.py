@@ -102,11 +102,13 @@ def test_failed_last_scene_still_produces_private_visual_preview(tmp_path):
     with patch("video_engine.private_checkpoint.subprocess.run",
                side_effect=pretend_ffmpeg) as ffmpeg:
         outcome = checkpoint(rd, tmp_path / "review")
-    assert ffmpeg.call_count == 2
+    assert ffmpeg.call_count == 3
     assert outcome["passed"] == ["s01"]
     assert outcome["failed"] == ["s02"]
     assert outcome["has_narration"] is False
     assert outcome["preview_file"] == "PRIVATE_VISUAL_PREVIEW_INCOMPLETE.mp4"
+    assert outcome["all_shots_unapproved_file"] == "PRIVATE_ALL_SHOTS_UNAPPROVED.mp4"
+    assert (tmp_path / "review" / outcome["all_shots_unapproved_file"]).exists()
     assert (tmp_path / "review" / outcome["preview_file"]).exists()
     assert outcome["publication_authorized"] is False
 
