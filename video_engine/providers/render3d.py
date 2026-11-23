@@ -216,6 +216,20 @@ class Render3DProvider(VideoProvider):
         out = self.workdir / f"{name}.mp4"
         cmd = ["npx", "remotion", "render", "src/index.ts", comp, str(out), f"--props={props_path}",
                "--log=error", "--concurrency=2"]
+        # Low-cost owner-review mode: 75%-scale Remotion frames are
+        # normalized back into the existing 1080x1920 final container.
+        # Publishing/master workflows never set this private-only option.
+        private_scale = os.environ.get("ORYNAX_PRIVATE_PREVIEW_SCALE")
+        if private_scale:
+            if os.environ.get("ORYNAX_PUBLISH_ENABLED", "NO") != "NO":
+                raise ProviderError("Preview scale cannot be used in publishing.")
+            try:
+                scale = float(private_scale)
+            except ValueError as exc:
+                raise ProviderError("Invalid private preview scale.") from exc
+            if not 0.5 <= scale <= 1.0:
+                raise ProviderError("Private preview scale must be between 0.5 and 1.0.")
+            cmd.append(f"--scale={scale:.4f}")
         if comp == "Scene3D" or (props.get("animation") or {}).get("atmos") or (props.get("animation") or {}).get("pixi_fx"):  # 3D y atmósfera AV3 usan WebGL (CPU)
             cmd.append("--gl=swangle")
         browser = os.environ.get("REMOTION_BROWSER_EXECUTABLE")
