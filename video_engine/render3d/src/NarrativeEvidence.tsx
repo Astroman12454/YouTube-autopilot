@@ -374,7 +374,10 @@ export const DocumentReveal:React.FC<Props>=({data})=>{
       <div style={{height:4,background:"#b59b7a",margin:"32px 0 78px"}}/>
       {nonexistentAddress?<div style={{fontFamily:mono,fontSize:29,color:"#a3402a",
         fontWeight:900,letterSpacing:3,marginBottom:22,borderLeft:"7px solid #a3402a",
-        paddingLeft:17}}>STREET DID NOT EXIST · VERIFIED</div>:null}
+        paddingLeft:17,
+        // The verdict on this address may not appear BEFORE the spoken cue.
+        opacity:data.narration_cues?.length?reveal:1}}>
+        STREET DID NOT EXIST · VERIFIED</div>:null}
       <div style={{fontFamily:mono,fontSize:56,color:ink,fontWeight:700,lineHeight:1.24,
         overflowWrap:"anywhere",opacity:reveal,
         transform:"translateY("+Math.round((1-reveal)*18)+"px)"}}>{label}</div>
