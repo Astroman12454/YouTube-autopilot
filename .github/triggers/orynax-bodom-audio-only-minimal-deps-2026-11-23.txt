@@ -1,0 +1,1 @@
+One-time retry audio-only: use all nine old clips, install lightweight Python deps, synthesize neural narration, add music and effects, no Remotion, no publishing.
