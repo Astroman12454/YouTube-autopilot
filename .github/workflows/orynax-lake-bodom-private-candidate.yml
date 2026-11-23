@@ -21,6 +21,12 @@ jobs:
       BUFFER_API_KEY: ''
     steps:
       - uses: actions/checkout@v4
+      - name: No-credit research/scene/prop/actor/animation preflight
+        run: |
+          mkdir -p /tmp/orynax-bodom
+          python -m video_engine.production_contract \
+            storyboards/2026-11-23-lake-bodom-1960-01-en.json \
+            --strict --report /tmp/orynax-bodom/preproduction-report.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -44,7 +50,7 @@ jobs:
           npx remotion browser ensure
       - name: Gate source attribution, physical scenes and visual storyboard
         run: |
-          python -m pytest -q video_engine/tests/test_lake_bodom_publishing_candidate.py
+          python -m pytest -q video_engine/tests/test_lake_bodom_publishing_candidate.py video_engine/tests/test_production_contract.py
       - name: Render real animated 45-second murder Short with neural voice
         timeout-minutes: 45
         run: |
@@ -100,6 +106,7 @@ jobs:
         with:
           name: orynax-lake-bodom-45s-PUBLISHING-CANDIDATE-PRIVATE
           path: |
+            /tmp/orynax-bodom/preproduction-report.json
             /tmp/orynax-bodom/render.log
             /tmp/orynax-bodom/*/output/manifest.json
             /tmp/orynax-bodom/*/output/final.mp4
