@@ -83,7 +83,7 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
     from .scene_catalog import BOARD_SHOTS, SETTINGS
     from .scene_director import FLOOR_TYPES, TOP_TYPES, WALL_TYPES
     from .actor_director import ACTOR_ACTIONS
-    from .animation_director import SCREEN_ACTIONS, ACTION_SOUND
+    from .animation_director import WORLD_ACTIONS, SCREEN_ACTIONS, ACTION_SOUND
     from .physical_layout import audit_scene
     from .light_consistency import audit as audit_light
 
@@ -94,7 +94,7 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
               if isinstance(p, dict) and p.get("cast_id")}
     verified = _verified(output)
     catalog = set(FLOOR_TYPES) | set(TOP_TYPES) | set(WALL_TYPES)
-    actions = set(ACTOR_ACTIONS) | set(SCREEN_ACTIONS)
+    actions = set(ACTOR_ACTIONS) | set(WORLD_ACTIONS) | set(SCREEN_ACTIONS)
     findings = []
     scenes = []
 
