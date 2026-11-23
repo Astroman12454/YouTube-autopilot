@@ -164,3 +164,68 @@ def test_authored_director_camera_is_never_overwritten():
                  protected_scene_ids=["s01"])
     assert "REVEAL_AUTHORED_CONFLICT" in codes(result)
     assert sb["scenes"][0]["animation"]["pattern"]=="drift"
+
+
+def test_word_alignment_must_match_entire_two_word_phrase():
+    sb=episode()
+    sb["scenes"][0]["visual_story"]["reveal_beats"][0]["trigger"]="the tent"
+    assert preflight(sb)["ready_for_timing"]
+    report=apply(sb,aligned(),{"s01":5},alignment_method="whisper")
+    assert report["ready_for_render"],report
+    assert sb["scenes"][0]["timed_attention"][0]["narrated_onset_s"]==.92
+
+
+def test_opted_in_story_with_no_sourced_attention_cue_fails_before_tts():
+    sb=episode()
+    sb["scenes"][0]["visual_story"]["reveal_beats"]=[]
+    report=preflight(sb)
+    assert "REVEAL_EPISODE_EMPTY" in codes(report)
+    assert not report["ready_for_timing"]
+
+
+def test_story_builder_transfers_reveal_contract_to_final_storyboard():
+    from video_engine.story_builder import build
+    script={
+        "case_id":"example-lake",
+        "case":{"title":"Example Lake","event_date":"1960-06-04",
+                "judicial_status_checked_at":"2026-11-23"},
+        "sources":[{"source_id":"archive","url":"https://example.org/archival",
+                    "title":"Archive","publisher":"Archive"}],
+        "claims":[{"claim_id":"c01","status":"verified_fact",
+                   "source_ids":["archive"],"text":"A tent appeared in a record."}],
+        "sentences":[{"text":"The report mentioned a tent by the lake.",
+                      "claim_ids":["c01"]}],
+    }
+    plan={
+        "episode_id":"2026-11-23-example-lake-01-en",
+        "direction_contract_version":2,
+        "reveal_contract_version":1,
+        "shots":{"s01":{
+            "recipe":"lake_campsite",
+            "visual_story":{
+                "role":"orientation",
+                "subject":{"kind":"prop","id":"tent"},
+                "claim_ids":["c01"],
+                "why_this_image":"A real tent illustrates the documented camp.",
+                "reveal_beats":[{
+                    "mode":"camera_attention","trigger":"tent",
+                    "subject":{"kind":"prop","id":"tent"},"claim_id":"c01"
+                }]}}}
+    }
+    storyboard=build(script,plan)
+    assert storyboard["provenance"]["reveal_timing_required"] is True
+    assert storyboard["scenes"][0]["visual_story"]["reveal_beats"][0]["trigger"]=="tent"
+    assert preflight(storyboard)["ready_for_timing"]
+
+
+def test_two_cues_on_same_spoken_word_are_rejected():
+    sb=episode(two=True)
+    sb["scenes"][0]["visual_story"]["reveal_beats"][1]["trigger"]="tent"
+    report=apply(sb,aligned(),{"s01":5},alignment_method="whisper")
+    assert "REVEAL_CUE_COLLISION" in codes(report)
+
+
+def test_incorrect_render_provider_does_not_bypass_missing_word_alignment():
+    sb=episode()
+    assert "REVEAL_APPROXIMATE_ALIGN" in codes(
+        apply(sb,aligned(),{"s01":5},alignment_method=None))
