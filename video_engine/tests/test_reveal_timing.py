@@ -250,3 +250,90 @@ def test_confirmed_word_provenance_file_roundtrip(tmp_path):
     assert load_confirmed_indices(path)=={"s01":{0,1}}
     path.write_text(json.dumps([{"scene_id":"s01","confirmed_indices":[-1]}]))
     assert load_confirmed_indices(path)=={}
+
+
+def test_repeated_spoken_phrase_must_choose_an_explicit_occurrence():
+    sb=episode()
+    sb["narration"]["segments"][0]["text"] = (
+        "Investigators found the tent, and later returned to the tent.")
+    report=preflight(sb)
+    assert "REVEAL_AMBIGUOUS_CUE" in codes(report)
+    sb["scenes"][0]["visual_story"]["reveal_beats"][0]["occurrence"]=2
+    report=preflight(sb)
+    assert report["ready_for_timing"],report
+
+
+def test_selected_second_mention_cannot_slide_back_to_first_confirmed_one():
+    sb=episode()
+    sb["narration"]["segments"][0]["text"] = (
+        "Investigators found the tent, and later returned to the tent.")
+    sb["scenes"][0]["visual_story"]["reveal_beats"][0]["occurrence"]=2
+    words={"s01":[(.1,"Investigators"),(.2,"found"),(.4,"the"),
+                  (1.,"tent"),(1.3,"and"),(1.6,"later"),
+                  (1.8,"returned"),(2.1,"to"),(2.3,"the"),(2.6,"tent")]}
+    report=apply(sb,words,{"s01":5.},alignment_method="whisper",
+                 confirmed_by_scene={"s01":set(range(9))})
+    assert "REVEAL_UNCONFIRMED_WORD" in codes(report)
+    assert sb["scenes"][0]["animation"]["pattern"]=="drift"
+    report=apply(sb,words,{"s01":5.},alignment_method="whisper",
+                 confirmed_by_scene={"s01":set(range(10))})
+    assert report["ready_for_render"],report
+    assert sb["scenes"][0]["timed_attention"][0]["narrated_onset_s"]==2.72
+
+
+def test_camera_does_not_leave_initial_composition_before_word_onset():
+    sb=episode()
+    report=apply(sb,aligned(),{"s01":5},alignment_method="whisper",
+                 confirmed_by_scene={"s01":set(range(7))})
+    assert report["ready_for_render"],report
+    keys=sb["scenes"][0]["animation"]["camera"]
+    assert keys[0]["t"]==0
+    assert keys[1]["t"]==1.12
+    assert keys[0]["x"]==keys[1]["x"]
+    assert keys[0]["y"]==keys[1]["y"]
+    assert keys[0]["zoom"]==keys[1]["zoom"]
+    assert keys[2]["t"] > keys[1]["t"]
+
+
+def test_a_bad_later_scene_rolls_back_every_prepared_reveal():
+    sb=episode()
+    second=deepcopy(sb["scenes"][0])
+    second["scene_id"]="s02"
+    second["evidence_basis"]["claim_ids"]=["c01"]
+    sb["scenes"].append(second)
+    sb["narration"]["segments"].append({
+        "scene_id":"s02","text":"Investigators found the tent near a rock.",
+        "claim_ids":["c01"]})
+    before=deepcopy(sb)
+    # s01 is perfectly aligned, but s02 has no word timing. No partial edits.
+    report=apply(sb,aligned(),{"s01":5.,"s02":5.},
+                 alignment_method="whisper",
+                 confirmed_by_scene={"s01":set(range(7))})
+    assert "REVEAL_NO_TIMINGS" in codes(report)
+    assert report["changed"]==0
+    assert report["discarded_prepared_scenes"]==1
+    assert sb==before
+
+
+def test_confirmed_indices_accumulate_across_multiple_segments_in_one_scene(tmp_path):
+    import json
+    from video_engine.reveal_timing import load_confirmed_indices
+    path=tmp_path/"words.json"
+    path.write_text(json.dumps([
+        {"scene_id":"s01","words":[[.1,"the"],[.3,"tent"]],
+         "confirmed_indices":[0,1]},
+        {"scene_id":"s01","words":[[.2,"by"],[.5,"lake"]],
+         "confirmed_indices":[1]},
+        {"scene_id":"s02","words":[[.4,"rock"]],
+         "confirmed_indices":[0]},
+    ]))
+    result=load_confirmed_indices(path)
+    assert result=={"s01":{0,1,3},"s02":{0}}
+
+
+def test_occurrence_rejects_noninteger_or_out_of_range_input():
+    sb=episode()
+    sb["scenes"][0]["visual_story"]["reveal_beats"][0]["occurrence"]=True
+    assert "REVEAL_OCCURRENCE" in codes(preflight(sb))
+    sb["scenes"][0]["visual_story"]["reveal_beats"][0]["occurrence"]=2
+    assert "REVEAL_OCCURRENCE" in codes(preflight(sb))
