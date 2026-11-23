@@ -1,0 +1,1082 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-23-lake-bodom-1960-01-en",
+  "language": "en-US",
+  "target_duration_s": 45,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "lake-bodom-1960",
+    "title": "Three Campers Died at This Lake. One Survived.",
+    "jurisdiction": "Espoo, Finland",
+    "event_date": "1960-06-05",
+    "judicial_status": "unsolved",
+    "judicial_status_source_ids": [
+      "yle_2023",
+      "yle_acquittal"
+    ],
+    "judicial_status_checked_at": "2026-11-23"
+  },
+  "persons": [],
+  "sources": [
+    {
+      "source_id": "yle_context",
+      "type": "news",
+      "primary": false,
+      "publisher": "Yle — Finnish public broadcaster",
+      "title": "Bodominjärven surmat – kansakunta etsii murhaajaa",
+      "url": "https://yle.fi/a/20-171265",
+      "accessed_at": "2026-11-23",
+      "independence_group": "yle"
+    },
+    {
+      "source_id": "yle_2023",
+      "type": "news",
+      "primary": false,
+      "publisher": "Yle — Finnish public broadcaster",
+      "title": "Bodomin murhateltta puhdistettiin, mutta verijäljet eivät lähde mihinkään",
+      "url": "https://yle.fi/a/74-20036589",
+      "accessed_at": "2026-11-23",
+      "independence_group": "yle"
+    },
+    {
+      "source_id": "yle_search",
+      "type": "news",
+      "primary": false,
+      "publisher": "Yle — Finnish public broadcaster",
+      "title": "Bodomin murhaaja ja murha-ase kateissa",
+      "url": "https://yle.fi/a/20-78129",
+      "accessed_at": "2026-11-23",
+      "independence_group": "yle"
+    },
+    {
+      "source_id": "yle_acquittal",
+      "type": "news",
+      "primary": false,
+      "publisher": "Yle — Finnish public broadcaster",
+      "title": "Archaeology students plan dig at Lake Bodom murder site",
+      "url": "https://yle.fi/a/3-10780763",
+      "accessed_at": "2026-11-23",
+      "independence_group": "yle"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "Four teenagers camped by Lake Bodom in June 1960.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "yle_context",
+        "yle_2023"
+      ]
+    },
+    {
+      "claim_id": "c02",
+      "text": "Four teenagers arrived at the Lake Bodom shore on June 4, 1960.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "yle_context"
+      ]
+    },
+    {
+      "claim_id": "c03",
+      "text": "The four set up a tent on a wooded lakeside peninsula.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "yle_context"
+      ]
+    },
+    {
+      "claim_id": "c04",
+      "text": "The campers were attacked at night in or through the tent.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "yle_acquittal",
+        "yle_2023"
+      ]
+    },
+    {
+      "claim_id": "c05",
+      "text": "Three teenagers were murdered, while the fourth was found seriously injured and survived.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "yle_2023",
+        "yle_acquittal"
+      ]
+    },
+    {
+      "claim_id": "c06",
+      "text": "Police searched the area and dragged Lake Bodom for the murder weapon without finding it.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "yle_search"
+      ]
+    },
+    {
+      "claim_id": "c07",
+      "text": "The surviving original tent is preserved as a material item of the investigation.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "yle_2023"
+      ]
+    },
+    {
+      "claim_id": "c08",
+      "text": "The surviving camper was tried over the murders in 2005 but acquitted.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "yle_acquittal",
+        "yle_2023"
+      ]
+    },
+    {
+      "claim_id": "c09",
+      "text": "The triple murders remain unsolved.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "yle_acquittal",
+        "yle_2023"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "camper_a",
+      "representation": "silhouette",
+      "visual_description": "Anonymous faceless 1960s camper silhouette, no identifiable historical likeness"
+    },
+    {
+      "cast_id": "camper_b",
+      "representation": "silhouette",
+      "visual_description": "Second anonymous faceless 1960s camper, no identifiable historical likeness"
+    },
+    {
+      "cast_id": "investigator",
+      "representation": "generic_figure",
+      "visual_description": "Anonymous generic period-appropriate Finnish investigator, back view, no historical likeness",
+      "traits": {
+        "presentation": "male"
+      }
+    }
+  ],
+  "style": {
+    "look": "ORYNAX cinematic graphic novel 2D, Finland 1960 lakeside woods, layered pine silhouette depth, atmospheric blue moonlight, restrained teal-amber grade",
+    "render_style": "illustrated_2d",
+    "music": "dread",
+    "violence_level": "none",
+    "global_negative": "gore, bodies, blood, injured teenagers, stabbing, weapon use, fake police evidence, invented suspect, 3D plastic figures, repeated empty room, unreadable labels, cropped subtitles, people walking through trees or tent",
+    "hook_text": "THREE DEAD. ONE SURVIVOR."
+  },
+  "narration": {
+    "full_text": "Four teenagers camped beside a quiet lake. By dawn, three were dead. On June fourth, nineteen sixty, they arrived at Lake Bodom in Finland. They set up a tent on a wooded peninsula beside the water. During the night, someone attacked the campers as they slept. Three were killed. The fourth survived with serious injuries. Police searched the area and dragged the lake, but found no murder weapon. The damaged tent was preserved, and investigators kept searching for answers. Forty-five years later, the only survivor went on trial. He was acquitted. The killings remain unsolved. Who attacked the campers at Lake Bodom?",
+    "voice": {
+      "voice_name": "Kore",
+      "style_prompt": "American English true crime. Serious, intimate, cinematic documentary with urgent first line, natural pacing and intentional silence between facts. No breathy hype."
+    },
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "Four teenagers camped beside a quiet lake. By dawn, three were dead.",
+        "claim_ids": [
+          "c01"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "On June fourth, nineteen sixty, they arrived at Lake Bodom in Finland.",
+        "claim_ids": [
+          "c02"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "They set up a tent on a wooded peninsula beside the water.",
+        "claim_ids": [
+          "c03"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "During the night, someone attacked the campers as they slept.",
+        "claim_ids": [
+          "c04"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "Three were killed. The fourth survived with serious injuries.",
+        "claim_ids": [
+          "c05"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "Police searched the area and dragged the lake, but found no murder weapon.",
+        "claim_ids": [
+          "c06"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "The damaged tent was preserved, and investigators kept searching for answers.",
+        "claim_ids": [
+          "c07"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "Forty-five years later, the only survivor went on trial. He was acquitted.",
+        "claim_ids": [
+          "c08"
+        ]
+      },
+      {
+        "scene_id": "s09",
+        "text": "The killings remain unsolved. Who attacked the campers at Lake Bodom?",
+        "claim_ids": [
+          "c09"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Slow high-to-low cinematic push over moonlit lake toward empty tent; atmospheric water motion and foreground parallax, no bodies.",
+      "visual_prompt": "Cinematic illustrated 2D vertical frame: lake in southern Finland at night in 1960, moon reflecting on water, conifers and ONE tent on a wooded shore. Camera moving in, no evidence fabrication or killer silhouette.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c01"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative reconstruction; not original footage",
+      "lower_third": null,
+      "camera": {
+        "shot": "wide",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "Lake Bodom moonlit shoreline",
+        "lighting": "moody",
+        "time": "night"
+      },
+      "staging": {
+        "setting": "generated",
+        "spec_locked": true,
+        "recipe_id": "lake_campsite",
+        "spec": {
+          "kind": "exterior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "backdrop": "water",
+          "floor": {
+            "style": "grass",
+            "color": "#354540"
+          },
+          "light": {
+            "type": "moon",
+            "x": 0.73,
+            "color": "#a6c6dc",
+            "shadow": "soft",
+            "haze": true
+          },
+          "items": [
+            {
+              "type": "tent",
+              "layer": "mid",
+              "x": 0.55,
+              "scale": 0.95
+            },
+            {
+              "type": "pine",
+              "layer": "back",
+              "x": 0.12,
+              "scale": 0.85
+            },
+            {
+              "type": "pine",
+              "layer": "back",
+              "x": 0.9,
+              "scale": 0.74
+            },
+            {
+              "type": "rock",
+              "layer": "front",
+              "x": 0.15,
+              "scale": 0.42
+            }
+          ],
+          "tint": "#213a49"
+        },
+        "camera": "dolly_in",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Two anonymous campers walk on the clear forest path toward lakeshore, never crossing objects or each other.",
+      "visual_prompt": "Cinematic animated 2D vertical frame: 1960 Finnish conifer forest path toward Lake Bodom. Two anonymous faceless campers WALK through a clear, collision-free path with backpack-era silhouettes; no crime reenactment.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c02"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative reconstruction; not original footage",
+      "lower_third": null,
+      "camera": {
+        "shot": "wide",
+        "movement": "pan_right"
+      },
+      "environment": {
+        "location": "1960 Finland forest access path",
+        "lighting": "moody",
+        "time": "dusk"
+      },
+      "staging": {
+        "setting": "generated",
+        "spec_locked": true,
+        "recipe_id": "forest_path",
+        "spec": {
+          "kind": "exterior",
+          "time": "dusk",
+          "weather": "clear",
+          "density": "medium",
+          "backdrop": "forest",
+          "floor": {
+            "style": "dirt",
+            "color": "#4a5145"
+          },
+          "light": {
+            "type": "sun",
+            "x": 0.31,
+            "color": "#efd2a4",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "pine",
+              "layer": "back",
+              "x": 0.17,
+              "scale": 0.95
+            },
+            {
+              "type": "pine",
+              "layer": "back",
+              "x": 0.82,
+              "scale": 0.86
+            },
+            {
+              "type": "rock",
+              "layer": "mid",
+              "x": 0.61,
+              "scale": 0.42
+            },
+            {
+              "type": "bush",
+              "layer": "front",
+              "x": 0.86,
+              "scale": 0.49
+            }
+          ],
+          "tint": "#4d6159"
+        },
+        "camera": "pan_right",
+        "figures": [
+          {
+            "cast_id": "camper_a",
+            "start": [
+              -0.52,
+              0.05
+            ],
+            "walk_to": [
+              -0.13,
+              0.05
+            ],
+            "pose": "stand"
+          },
+          {
+            "cast_id": "camper_b",
+            "start": [
+              0.22,
+              -0.12
+            ],
+            "walk_to": [
+              0.5,
+              -0.12
+            ],
+            "pose": "stand"
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Camper silhouettes approach the pitching area; tent stays anchored, no unsupported hand-object intersection.",
+      "visual_prompt": "Illustrated 2D lakeside campsite, June 1960, panorama of water and pine woods, tent grounded in grass. A faceless visitor moves toward the pitch without reaching through props.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c03"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative reconstruction; not original footage",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_left"
+      },
+      "environment": {
+        "location": "Lake Bodom wooded campsite",
+        "lighting": "moody",
+        "time": "day"
+      },
+      "staging": {
+        "setting": "generated",
+        "spec_locked": true,
+        "recipe_id": "lake_campsite",
+        "spec": {
+          "kind": "exterior",
+          "time": "day",
+          "weather": "clear",
+          "density": "medium",
+          "backdrop": "water",
+          "floor": {
+            "style": "grass",
+            "color": "#354540"
+          },
+          "light": {
+            "type": "sun",
+            "x": 0.31,
+            "color": "#efd2a4",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "tent",
+              "layer": "mid",
+              "x": 0.55,
+              "scale": 1.12
+            },
+            {
+              "type": "pine",
+              "layer": "back",
+              "x": 0.12,
+              "scale": 0.72
+            },
+            {
+              "type": "rock",
+              "layer": "mid",
+              "x": 0.82,
+              "scale": 0.48
+            },
+            {
+              "type": "bush",
+              "layer": "front",
+              "x": 0.13,
+              "scale": 0.44
+            }
+          ],
+          "tint": "#4d6159"
+        },
+        "camera": "pan_left",
+        "figures": [
+          {
+            "cast_id": "camper_a",
+            "start": [
+              -0.4,
+              0.12
+            ],
+            "walk_to": [
+              -0.06,
+              0.12
+            ],
+            "pose": "stand"
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Tent remains empty in moonlit forest; slow camera travel and eerie sound, NEVER show perpetrator or violence.",
+      "visual_prompt": "Illustrated 2D nocturnal lakeshore, empty tent, deep blue light, forest silhouettes and shifting camera; depict tense setting without attack, blood, weapons, victims, or invented attacker.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c04"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative reconstruction; not original footage",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "Lake Bodom shoreline at night",
+        "lighting": "moody",
+        "time": "night"
+      },
+      "staging": {
+        "setting": "generated",
+        "spec_locked": true,
+        "recipe_id": "lake_campsite",
+        "spec": {
+          "kind": "exterior",
+          "time": "night",
+          "weather": "clear",
+          "density": "medium",
+          "backdrop": "water",
+          "floor": {
+            "style": "grass",
+            "color": "#354540"
+          },
+          "light": {
+            "type": "moon",
+            "x": 0.73,
+            "color": "#a6c6dc",
+            "shadow": "soft",
+            "haze": true
+          },
+          "items": [
+            {
+              "type": "tent",
+              "layer": "mid",
+              "x": 0.53,
+              "scale": 1.22
+            },
+            {
+              "type": "pine",
+              "layer": "back",
+              "x": 0.12,
+              "scale": 0.9
+            },
+            {
+              "type": "pine",
+              "layer": "back",
+              "x": 0.9,
+              "scale": 0.85
+            },
+            {
+              "type": "rock",
+              "layer": "front",
+              "x": 0.85,
+              "scale": 0.4
+            }
+          ],
+          "tint": "#213a49"
+        },
+        "camera": "dolly_in",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "A generic investigator walks toward distant tent after the crime; no victims or injuries shown.",
+      "visual_prompt": "Illustrated 2D dawn lakeshore, an anonymous period investigator approaches a tent at the waterfront. Clearly symbolic, no bodies or alleged perpetrators.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c05"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative reconstruction; not original footage",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_right"
+      },
+      "environment": {
+        "location": "Lake Bodom campsite at dawn",
+        "lighting": "moody",
+        "time": "day"
+      },
+      "staging": {
+        "setting": "generated",
+        "spec_locked": true,
+        "recipe_id": "lake_campsite",
+        "spec": {
+          "kind": "exterior",
+          "time": "day",
+          "weather": "clear",
+          "density": "medium",
+          "backdrop": "water",
+          "floor": {
+            "style": "grass",
+            "color": "#354540"
+          },
+          "light": {
+            "type": "sun",
+            "x": 0.31,
+            "color": "#efd2a4",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "tent",
+              "layer": "back",
+              "x": 0.69,
+              "scale": 0.77
+            },
+            {
+              "type": "pine",
+              "layer": "back",
+              "x": 0.12,
+              "scale": 0.78
+            },
+            {
+              "type": "rock",
+              "layer": "mid",
+              "x": 0.79,
+              "scale": 0.49
+            },
+            {
+              "type": "fence",
+              "layer": "mid",
+              "x": 0.18,
+              "scale": 0.45
+            }
+          ],
+          "tint": "#4d6159"
+        },
+        "camera": "pan_right",
+        "figures": [
+          {
+            "cast_id": "investigator",
+            "start": [
+              -0.48,
+              0.15
+            ],
+            "walk_to": [
+              -0.1,
+              0.15
+            ],
+            "pose": "stand"
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Investigator walks and scans along shoreline beside an illustrative boat; no speculative recovered objects.",
+      "visual_prompt": "Illustrated 2D lakeside shoreline, investigator WALKING and searching ground while stylized small boat rests near shore. No invented crime-scene traces or instruments.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c06"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative reconstruction; not original footage",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_left"
+      },
+      "environment": {
+        "location": "Lake Bodom shoreline police search",
+        "lighting": "moody",
+        "time": "day"
+      },
+      "staging": {
+        "setting": "generated",
+        "spec_locked": true,
+        "recipe_id": "lake_campsite",
+        "spec": {
+          "kind": "exterior",
+          "time": "day",
+          "weather": "clear",
+          "density": "medium",
+          "backdrop": "water",
+          "floor": {
+            "style": "grass",
+            "color": "#354540"
+          },
+          "light": {
+            "type": "sun",
+            "x": 0.31,
+            "color": "#efd2a4",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "boat",
+              "layer": "mid",
+              "x": 0.69,
+              "scale": 0.78
+            },
+            {
+              "type": "pine",
+              "layer": "back",
+              "x": 0.1,
+              "scale": 0.76
+            },
+            {
+              "type": "rock",
+              "layer": "front",
+              "x": 0.18,
+              "scale": 0.54
+            },
+            {
+              "type": "bush",
+              "layer": "mid",
+              "x": 0.86,
+              "scale": 0.47
+            }
+          ],
+          "tint": "#4d6159"
+        },
+        "camera": "pan_left",
+        "figures": [
+          {
+            "cast_id": "investigator",
+            "start": [
+              -0.42,
+              0.16
+            ],
+            "walk_to": [
+              -0.18,
+              0.16
+            ],
+            "pose": "stand"
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "One investigator examines generic archived papers; never reproduce original forensic documents.",
+      "visual_prompt": "Illustrated 2D 1960 police archive scene, investigator reading generic paperwork about the preserved tent. No fabricated period evidence text or fake photos.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c07"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative reconstruction; not original footage",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "1960 Finnish investigation archive",
+        "lighting": "moody",
+        "time": "day"
+      },
+      "staging": {
+        "setting": "generated",
+        "spec_locked": true,
+        "recipe_id": "police_archive",
+        "spec": {
+          "kind": "interior",
+          "time": "day",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "plain",
+            "color": "#6e777c"
+          },
+          "floor": {
+            "style": "wood",
+            "color": "#504e4a"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "window",
+            "x": 0.18,
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "desk",
+              "layer": "mid",
+              "x": 0.57,
+              "scale": 0.8
+            },
+            {
+              "type": "papers",
+              "layer": "mid",
+              "x": 0.57,
+              "scale": 0.55
+            },
+            {
+              "type": "file_boxes",
+              "layer": "back",
+              "x": 0.87,
+              "scale": 0.65
+            },
+            {
+              "type": "window",
+              "layer": "wall",
+              "x": 0.17,
+              "scale": 0.7,
+              "y": 0.28
+            }
+          ],
+          "tint": "#4e6069"
+        },
+        "camera": "dolly_in",
+        "figures": [
+          {
+            "cast_id": "investigator",
+            "start": [
+              0.2,
+              0.05
+            ],
+            "pose": "stand"
+          }
+        ],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Empty 2005 court setting with slowly tracking camera; the acquitted survivor is not portrayed or implied guilty.",
+      "visual_prompt": "Illustrated 2D generic 2005 Finnish courtroom, calm empty court framing, show acquittal without accused likeness, no guilt implication.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c08"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative reconstruction; not original footage",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_right"
+      },
+      "environment": {
+        "location": "2005 Finnish courtroom",
+        "lighting": "moody",
+        "time": "day"
+      },
+      "staging": {
+        "setting": "generated",
+        "spec_locked": true,
+        "recipe_id": "courtroom",
+        "spec": {
+          "kind": "interior",
+          "time": "day",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "paneled",
+            "color": "#796e61"
+          },
+          "floor": {
+            "style": "wood",
+            "color": "#69584e"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "window",
+            "x": 0.22,
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "podium",
+              "layer": "mid",
+              "x": 0.65,
+              "scale": 0.81
+            },
+            {
+              "type": "bench",
+              "layer": "back",
+              "x": 0.22,
+              "scale": 0.68
+            },
+            {
+              "type": "window",
+              "layer": "wall",
+              "x": 0.2,
+              "scale": 0.73,
+              "y": 0.28
+            }
+          ],
+          "tint": "#6c6764"
+        },
+        "camera": "pan_right",
+        "figures": [],
+        "props": []
+      }
+    },
+    {
+      "scene_id": "s09",
+      "order": 9,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Withdraw from silent tent toward lake horizon with rising unease and final unanswered question.",
+      "visual_prompt": "Illustrated 2D closing shot of quiet forest and lake at twilight, tent tiny on shoreline, retreating camera, visual echo of beginning; unresolved case.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c09"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative reconstruction; not original footage",
+      "lower_third": null,
+      "camera": {
+        "shot": "wide",
+        "movement": "wide"
+      },
+      "environment": {
+        "location": "Lake Bodom wooded shore at twilight",
+        "lighting": "moody",
+        "time": "dusk"
+      },
+      "staging": {
+        "setting": "generated",
+        "spec_locked": true,
+        "recipe_id": "lake_campsite",
+        "spec": {
+          "kind": "exterior",
+          "time": "dusk",
+          "weather": "clear",
+          "density": "medium",
+          "backdrop": "water",
+          "floor": {
+            "style": "grass",
+            "color": "#354540"
+          },
+          "light": {
+            "type": "sun",
+            "x": 0.31,
+            "color": "#efd2a4",
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "tent",
+              "layer": "mid",
+              "x": 0.51,
+              "scale": 0.72
+            },
+            {
+              "type": "pine",
+              "layer": "back",
+              "x": 0.12,
+              "scale": 0.9
+            },
+            {
+              "type": "pine",
+              "layer": "back",
+              "x": 0.86,
+              "scale": 0.8
+            },
+            {
+              "type": "rock",
+              "layer": "front",
+              "x": 0.81,
+              "scale": 0.45
+            }
+          ],
+          "tint": "#4d6159"
+        },
+        "camera": "wide",
+        "figures": [],
+        "props": []
+      }
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0,
+    "max_attempts_per_scene": 1
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "1080p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": true,
+    "reconstruction_note": "Illustrative animation, not archival footage. No attack or suspect depicted."
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": true,
+    "non_graphic": true,
+    "judicial_verdict_checked": true
+  },
+  "provenance": {
+    "test_only": true,
+    "publication_allowed": false,
+    "library_case": "lake-bodom-1960",
+    "test_scope": "Private first-cut publishing-candidate evaluation. Must pass sound/motion/visual QA and owner approval; NEVER autopublish."
+  },
+  "timing": "fixed"
+}
