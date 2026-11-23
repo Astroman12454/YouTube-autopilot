@@ -157,6 +157,27 @@ def _visible_anchor(sc: dict, anchor: dict, compiled: dict | None,
                     *, phase: str) -> tuple[bool, str]:
     function, kind, identifier = (anchor.get("function"), anchor.get("kind"),
                                   anchor.get("id"))
+    if kind == "evidence_relation":
+        payload = ((sc.get("board") or {}).get("narrative_v2")
+                   if phase == "delivered" else compiled)
+        if not isinstance(payload, dict) or not payload.get("render_ready"):
+            return False, "no compiled source-backed relationship appears in the shot"
+        relations = payload.get("relations") or []
+        found = next((
+            r for r in relations if isinstance(r, dict)
+            and f"{r.get('from')}:{r.get('to')}" == identifier
+            and r.get("claim_id") == anchor.get("claim_id")), None)
+        if not found:
+            return False, "spoken connection does not exist in the real evidence graph"
+        if phase == "delivered":
+            authentic = next((
+                r for r in (compiled or {}).get("relations") or []
+                if r.get("from") == found.get("from") and r.get("to") == found.get("to")
+                and r.get("claim_id") == found.get("claim_id")
+                and r.get("label") == found.get("label")), None)
+            if not authentic:
+                return False, "delivered relationship text changed after source validation"
+        return True, ""
     if kind == "evidence_node":
         payload = ((sc.get("board") or {}).get("narrative_v2")
                    if phase == "delivered" else compiled)
