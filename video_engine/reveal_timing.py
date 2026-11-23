@@ -99,6 +99,24 @@ def _check(sb):
                     "REVEAL_NOT_SPOKEN", sid,
                     "The exact cue phrase is absent from this scene's narrated text."))
                 continue
+            # A repeated spoken phrase is not a unique editorial event.
+            # Do not arbitrarily focus on the first/last mention; require
+            # an explicit 1-based occurrence chosen during research.
+            occurrences = list(re.finditer(
+                r"\b" + re.escape(trigger) + r"\b", spoken))
+            ordinal = b.get("occurrence")
+            if ordinal is None and len(occurrences) > 1:
+                failures.append(_error(
+                    "REVEAL_AMBIGUOUS_CUE", sid,
+                    f"'{trigger}' occurs {len(occurrences)} times; specify occurrence."))
+                continue
+            if ordinal is not None and (
+                    type(ordinal) is not int or not 1 <= ordinal <= len(occurrences)):
+                failures.append(_error(
+                    "REVEAL_OCCURRENCE", sid,
+                    "occurrence must be a valid 1-based spoken phrase index."))
+                continue
+            ordinal = ordinal or 1
             if not isinstance(claim, str) or claim not in fact_ids or claim not in scene_claims:
                 failures.append(_error(
                     "REVEAL_UNVERIFIED", sid, "The attention cue lacks a verified local fact."))
@@ -121,7 +139,7 @@ def _check(sb):
                 continue
             # A real object must already exist; zoom is not a genuine
             # first appearance, a red evidence circle or new fictional prop.
-            sig = (trigger, prop)
+            sig = (trigger, prop, ordinal)
             if sig in seen:
                 failures.append(_error("REVEAL_DUPLICATE", sid,
                                        "Identical narrated reveal repeated in one shot."))
@@ -129,6 +147,7 @@ def _check(sb):
             seen.add(sig)
             found += 1
             registered.append({"scene_id": sid, "trigger": trigger,
+                               "occurrence": ordinal,
                                "subject": prop, "claim_id": claim, "x": point["x"],
                                "y": point["y"]})
     if required and found == 0:
@@ -153,18 +172,25 @@ def preflight(sb):
             "publication_authorized": False}
 
 
-def _onset(words, phrase, confirmed=None):
-    """Match exact consecutive spoken tokens; optionally demand direct ASR proof."""
+def _onset(words, phrase, confirmed=None, occurrence=1):
+    """Use exactly the selected spoken occurrence, not the next convenient hit.
+
+    An interpolated occurrence is NOT replaced with a later confirmed one,
+    because that would move a visual reveal to the wrong part of the story.
+    """
     tokens = phrase.split()
-    normal = [(_normal(w), t) for t, w in words
+    normal = [(_normal(w), float(t)) for t, w in words
               if isinstance(w, str) and isinstance(t, (int, float))]
-    normal = [(w, float(t)) for w, t in normal if w]
-    for i in range(len(normal) - len(tokens) + 1):
-        if [w for w, _ in normal[i:i+len(tokens)]] == tokens:
-            if confirmed is None or all(j in confirmed
-                                        for j in range(i, i + len(tokens))):
-                return normal[i][1]
-    return None
+    normal = [(w, t) for w, t in normal if w]
+    matches = [i for i in range(len(normal) - len(tokens) + 1)
+               if [w for w, _ in normal[i:i+len(tokens)]] == tokens]
+    if type(occurrence) is not int or not 1 <= occurrence <= len(matches):
+        return None
+    idx = matches[occurrence - 1]
+    if confirmed is not None and not all(
+            j in confirmed for j in range(idx, idx + len(tokens))):
+        return None
+    return normal[idx][1]
 
 
 def _camera_key(t, zoom, x, y, ease=None):
@@ -177,13 +203,28 @@ def load_confirmed_indices(path):
     """Read independent Whisper match provenance, not guessed word marks."""
     try:
         doc = json.loads(Path(path).read_text(encoding="utf-8"))
-        return {
-            entry["scene_id"]: set(entry["confirmed_indices"])
-            for entry in doc if isinstance(entry, dict)
-            and isinstance(entry.get("scene_id"), str)
-            and isinstance(entry.get("confirmed_indices"), list)
-            and all(type(i) is int and i >= 0 for i in entry["confirmed_indices"])
-        }
+        # Multiple narrated segments can share a scene. load_words() appends
+        # their tokens; carry the confirmed-index offsets forward as well.
+        merged, offsets = {}, {}
+        if not isinstance(doc, list):
+            return {}
+        for entry in doc:
+            if not isinstance(entry, dict):
+                continue
+            sid = entry.get("scene_id")
+            indices = entry.get("confirmed_indices")
+            words = entry.get("words")
+            if (not isinstance(sid, str) or not isinstance(indices, list)
+                    or not all(type(i) is int and i >= 0 for i in indices)):
+                continue
+            if not isinstance(words, list):
+                words = []
+            if any(i >= len(words) for i in indices) and words:
+                continue
+            offset = offsets.get(sid, 0)
+            merged.setdefault(sid, set()).update(i + offset for i in indices)
+            offsets[sid] = offset + len(words)
+        return merged
     except (OSError, ValueError, TypeError, KeyError):
         return {}
 
@@ -215,6 +256,7 @@ def apply(sb, words_by_scene, durations, *, lead=0.12, protected_scene_ids=(),
 
     protected = set(protected_scene_ids or ())
     confirmed_by_scene = confirmed_by_scene or {}
+    staged = []
     wanted = {}
     for beat in preliminary["planned"]:
         wanted.setdefault(beat["scene_id"], []).append(beat)
@@ -259,13 +301,16 @@ def apply(sb, words_by_scene, durations, *, lead=0.12, protected_scene_ids=(),
 
         cue_times = []
         for cue in cues:
-            rough = _onset(words, cue["trigger"])
+            rough = _onset(words, cue["trigger"],
+                           occurrence=cue.get("occurrence", 1))
             if rough is None:
                 result["blocking"].append(_error(
                     "REVEAL_NO_MATCH", sid,
                     f"Word alignment does not contain '{cue['trigger']}' contiguously."))
                 break
-            actual = _onset(words, cue["trigger"], confirmed_by_scene.get(sid, set()))
+            actual = _onset(words, cue["trigger"],
+                            confirmed_by_scene.get(sid, set()),
+                            occurrence=cue.get("occurrence", 1))
             if actual is None:
                 result["blocking"].append(_error(
                     "REVEAL_UNCONFIRMED_WORD", sid,
@@ -293,7 +338,9 @@ def apply(sb, words_by_scene, durations, *, lead=0.12, protected_scene_ids=(),
         for cue_at, cue in cue_times:
             target_x = (cue["x"] - .5) * 1080 * .43
             target_y = (cue["y"] - .55) * 1920 * .28
-            keys.append(_camera_key(cue_at - .24, last_zoom, last_x, last_y,
+            # The camera holds until the word is ACTUALLY said; earlier
+            # anticipation could visually spoil the reveal.
+            keys.append(_camera_key(cue_at, last_zoom, last_x, last_y,
                                     "linear"))
             keys.append(_camera_key(cue_at + .56, 1.28, target_x, target_y,
                                     "inOut"))
@@ -309,13 +356,18 @@ def apply(sb, words_by_scene, durations, *, lead=0.12, protected_scene_ids=(),
             result["blocking"].append(_error(
                 "REVEAL_CAMERA_KEYS", sid, "Overlapping camera keys would cause a jump."))
             continue
-        # Atomic scene edit: only after all checks passed. No added overlays,
-        # extra gestures, false evidence or unverified audio.
-        anim["camera"] = safe
-        anim["pattern"] = "timed_attention"
-        sc["timed_attention"] = compiled
-        result["scenes"].append({"scene_id": sid, "events": compiled,
-                                 "camera_keys": len(safe)})
-        result["changed"] += 1
+        # Stage the edit. Any failure elsewhere in the episode must leave
+        # every camera and storyboard scene unmodified (fail closed).
+        staged.append((sc, anim, safe, compiled, sid))
+    if result["blocking"]:
+        result["discarded_prepared_scenes"] = len(staged)
+    else:
+        for sc, anim, safe, compiled, sid in staged:
+            anim["camera"] = safe
+            anim["pattern"] = "timed_attention"
+            sc["timed_attention"] = compiled
+            result["scenes"].append({"scene_id": sid, "events": compiled,
+                                     "camera_keys": len(safe)})
+        result["changed"] = len(staged)
     result["ready_for_render"] = not result["blocking"]
     return result
