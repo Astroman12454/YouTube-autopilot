@@ -92,7 +92,10 @@ def direct(sb):
             issues.append(issue("STORY_CLAIM", sid,
                                 "Visual motive lacks verified claims from this narration.",
                                 "Use only claim IDs supported by this scene and sources."))
-        valid = (kind in present and target in present[kind])
+        # Untrusted/generated JSON may contain arrays or objects as identifiers:
+        # reject them as unsupported, never raise TypeError during preflight.
+        valid = (isinstance(kind, str) and isinstance(target, str)
+                 and kind in present and target in present[kind])
         if kind == "cast" and target not in cast:
             valid = False
         if kind == "board" and sc.get("shot_type") == "reconstruction_3d":
@@ -136,6 +139,11 @@ def direct(sb):
             "Every scene uses the same storytelling function.",
             "Consider a verified discovery, contrast or consequence, if relevant.",
             blocking=False))
+    # Older/partially migrated stories remain inspectable, never blocked by
+    # a contract they did not explicitly opt into.
+    if not strict:
+        for finding in issues:
+            finding["severity"] = "review"
     blockers = [x for x in issues if x["severity"] == "blocking"]
     return output, {
         "version": 1, "required": strict, "passed": not blockers,
