@@ -6,6 +6,7 @@ readiness; legitimate location/style jumps remain for human editorial review.
 """
 from __future__ import annotations
 import subprocess
+import math
 from pathlib import Path
 import numpy as np
 
@@ -48,7 +49,10 @@ def analyze_frames(frames, timeline, sb, *, fps=FPS):
         if abs(start + duration - cut) > .12:
             review.append({"code":"CUT_TIMELINE_GAP", "scene_id":new,
                            "detail":"Timeline has a gap or overlap at this cut."})
-        idx = int(round(cut * fps))
+        # Use the first sampled frame AT OR AFTER the cut. Rounding to the
+        # nearest can pull a pre-cut frame into the 'after' window on scenes
+        # with fractional durations and suppress real exposure flashes.
+        idx = int(math.ceil(cut * fps - 1e-7))
         if idx < 2 or idx+4 > len(frames):
             review.append({"code":"CUT_NO_SAMPLES", "scene_id":new,
                            "detail":"Cannot inspect the cut with actual frame samples."})
