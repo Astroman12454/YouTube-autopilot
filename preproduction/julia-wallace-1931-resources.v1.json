@@ -281,13 +281,15 @@
       "available": {
         "recipes": [
           "historic_street",
-          "telephone_desk"
+          "telephone_desk",
+          "early_call_box_street"
         ],
         "objects": [
           "gas_streetlamp",
           "period_shopfront",
           "fence",
-          "phone"
+          "phone",
+          "early_public_call_box"
         ],
         "modules": [
           "map_route",
@@ -300,7 +302,7 @@
       },
       "needed": {
         "visuals": [
-          "an era-appropriate illustrative public call box, without assuming its exact model",
+          "An illustrative early UK public call box (now available), must be staged and checked in s06; exact historical kiosk not proven",
           "source-verified distance comparison labelled '400 yards'",
           "identify call box as a public source of the call; avoid real street GPS map inferred from an absent address"
         ],
@@ -316,12 +318,31 @@
         ]
       },
       "blocking": [
-        "JWA06_NO_CALL_BOX_MODEL: existing historic_street contains lamp and shopfront but no public call box",
         "JWA06_NO_SOURCE_BOUND_DISTANCE_GRAPHIC: street landscape cannot represent 400 yards",
         "JWA06_NO_WORD_VISUAL_LOCK",
         "JWA06_NO_SCENE_RESOURCE_BRIEF"
       ],
-      "priority": "critical"
+      "priority": "critical",
+      "implemented_resources": [
+        {
+          "type": "historical_illustrative_prop",
+          "id": "early_public_call_box",
+          "source": "video_engine/render3d/src/Composer.tsx",
+          "status": "IMPLEMENTED_UNRENDERED"
+        },
+        {
+          "type": "reusable_street_recipe",
+          "id": "early_call_box_street",
+          "source": "video_engine/murder_case_sets.py",
+          "status": "IMPLEMENTED_UNRENDERED"
+        },
+        {
+          "type": "collision_volume",
+          "id": "early_public_call_box",
+          "source": "video_engine/stage_guard.py",
+          "status": "IMPLEMENTED_UNRENDERED"
+        }
+      ]
     },
     {
       "id": "s07",
@@ -424,7 +445,7 @@
     "show c03 and c04 as distinct successive evidence in s03",
     "show both search and nonexistent address, without inventing a pin, in s04",
     "replace s05 generic parlor with a sourced discovery representation",
-    "implement a 1931-appropriate illustrative public call box and a 400-yard evidence schematic for s06",
+    "stage and review the newly implemented illustrative British call box; implement the still-missing source-backed 400-yard measurement schematic for s06",
     "add exact dated timeline voice triggers and adaptive reading to s07",
     "source-check the unknown caller and final two questions of s08",
     "recheck final sourced script and audiovisual inventory before permission to start"
@@ -442,5 +463,6 @@
       "name": "Historic England telephone kiosk history",
       "url": "https://historicengland.org.uk/listing/missing-pieces/telephone-boxes/"
     }
-  ]
+  ],
+  "audit_note": "A generic phone_booth prop already existed, but not an era-specific early-British set. A new illustrative early_public_call_box prop and recipe were added. No on-video verification has yet occurred."
 }
