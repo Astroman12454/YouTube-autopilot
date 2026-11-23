@@ -1063,9 +1063,7 @@
           "investigator"
         ],
         "actions": [],
-        "sound_cues": [
-          "paper_slide"
-        ],
+        "sound_cues": [],
         "wall_style": "plain",
         "evidence_claim_ids": [
           "c07"
