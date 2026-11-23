@@ -244,7 +244,24 @@
           "duration_s": {
             "type": "number",
             "minimum": 2,
-            "maximum": 15
+            "maximum": 15,
+            "description": "Estimated shot duration. For audio_led it is a planning placeholder, not a forced cut."
+          },
+          "pacing": {
+            "type": "object",
+            "description": "Optional intentional minimum for one sourced visual beat. Actual audio_led duration never cuts narration.",
+            "additionalProperties": false,
+            "properties": {
+              "min_readable_s": {
+                "type": "number",
+                "minimum": 2,
+                "maximum": 15
+              },
+              "purpose": {
+                "type": "string",
+                "enum": ["visual_explanation", "dramatic_beat", "establishing", "default"]
+              }
+            }
           },
           "required": {
             "type": "boolean"
