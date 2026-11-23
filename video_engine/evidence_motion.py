@@ -43,7 +43,7 @@ def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
         ]
         module = v2.get("module")
         valid = {
-            "timeline_build", "map_route", "document_reveal", "call_trace",
+            "timeline_build", "map_route", "distance_fact", "document_reveal", "call_trace",
             "object_reveal", "layout_explain", "real_connection_board",
             "contradiction_compare", "media_escalation", "unsolved_questions"
         }
@@ -90,6 +90,8 @@ def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
                 emit(relation_frame(), "pin", .07)
             if module == "map_route" and v2.get("draw_route"):
                 emit(relation_frame(), "pin", .07)
+        elif module == "distance_fact":
+            emit(node_frame(nodes[0], f1), "pin", .08)
         elif module == "document_reveal":
             fact = node_frame(nodes[0], f1)
             emit(max(0, fact-10) if timed else f0, "paper", .11)
