@@ -70,6 +70,35 @@ DECOR_ONLY = frozenset({
     "tree", "bush", "rock", "house", "bookshelf", "cabinet", "file_boxes",
     "period_shopfront", "blank_note",
 })
+
+# Physical subjects must mean something in this exact phrase. Having a
+# source-linked murder claim does not make a random telephone a murder visual.
+PHYSICAL_CUES = {
+    "phone": r"\b(?:phone|telephone|call|caller|dial)\w*\b",
+    "rotary_phone": r"\b(?:phone|telephone|call|caller|dial)\w*\b",
+    "telephone": r"\b(?:phone|telephone|call|caller|dial)\w*\b",
+    "phone_booth": r"\b(?:phone|telephone|call|caller|dial)\w*\b",
+    "chess_table": r"\b(?:chess|board game)\b",
+    "tent": r"\b(?:camp|tent)\w*\b",
+    "stylized_red_stain": r"\b(?:blood|murder|kill|attack)\w*\b",
+    "sealed_envelope": r"\b(?:letter|mail|envelope)\w*\b",
+    "typewriter": r"\b(?:typed|typing|typewriter)\b",
+    "police_notebook": r"\b(?:notes|notebook|writing|recorded)\b",
+}
+
+
+def _physical_prop_matches_phrase(identifier: str, phrase: str) -> bool:
+    pattern = PHYSICAL_CUES.get(identifier)
+    if pattern is not None:
+        return bool(re.search(pattern, phrase, re.I))
+    # For any new procedural asset, use its meaningful name: no implicit
+    # 'looks plausible in the same case' fallback.
+    tokens = [t for t in identifier.lower().split("_")
+              if len(t) >= 4 and t not in {"period", "historic", "wood", "old",
+                                           "object", "evidence", "case", "generic"}]
+    return bool(tokens) and any(
+        re.search(r"\b" + re.escape(t) + r"\w*\b", phrase, re.I)
+        for t in tokens)
 REVIEW_ONLY = frozenset({"NVL_GENERIC_VISUAL"})
 
 
@@ -166,6 +195,9 @@ def _visible_anchor(sc: dict, anchor: dict, compiled: dict | None,
         allowed = PROP_FUNCTIONS[function]
         if allowed is not None and identifier not in allowed:
             return False, "the prop cannot express the selected narrative function"
+        if function == "physical_detail" and not _physical_prop_matches_phrase(
+                identifier, sc.get("_nvl_spoken_phrase") or ""):
+            return False, "the focused physical prop does not depict this spoken sentence"
         st = sc.get("staging") or {}
         focus = (st.get("brief") or {}).get("primary_subject")
         authored = (sc.get("visual_story") or {}).get("subject") or {}
@@ -291,7 +323,10 @@ def audit(sb: dict, *, phase: str = "preflight") -> dict:
                                                "specific terms with its narrated sentence.",
                                                phrase=index))
                         continue
-                ok, reason = _visible_anchor(sc, anchor, compiled, phase=phase)
+                # This local, non-mutating view lets the prop validator
+                # compare the actual sentence, not the whole case description.
+                spoken_scene = {**sc, "_nvl_spoken_phrase": phrase}
+                ok, reason = _visible_anchor(spoken_scene, anchor, compiled, phase=phase)
                 if not ok:
                     findings.append(_issue("NVL_NOT_RENDERED", sid, reason, phrase=index))
                 else:
