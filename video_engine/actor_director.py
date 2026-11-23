@@ -438,6 +438,14 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
 
     if verb == "forced":
         a = {"at": 0.2, "x": mx, "y": floor, "scale": ms, "era": year, **base, **forced}
+        # Authored actor walks with a destination + duration are a bounded
+        # physical trajectory. Let ActorActions move x linearly over dur
+        # instead of the old period-based speed, which could finish early
+        # or arrive after the scene cut. synced_audio uses the same travel
+        # distance so feet, SFX and follow-camera agree.
+        if (a.get("type") == "actor_walk" and a.get("x2") is not None
+                and a.get("dur") is not None and not a.get("exit")):
+            a["scroll"] = True
         a["why"] = "storyboard:" + forced["type"]
         a["footstep_sound"] = _floor_sound(setting, st.get("spec"))
         actions.append(a)
