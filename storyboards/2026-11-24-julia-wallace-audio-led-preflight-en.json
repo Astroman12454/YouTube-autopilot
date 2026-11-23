@@ -141,7 +141,7 @@
     },
     {
       "claim_id": "c08",
-      "text": "The call came from a public telephone box about 400 yards from Wallace's home.",
+      "text": "Police traced the call to a public telephone box about 400 yards from the Wallace home.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -207,7 +207,7 @@
     },
     {
       "claim_id": "c14",
-      "text": "The caller remained unidentified.",
+      "text": "The caller was never identified.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -261,7 +261,7 @@
     "hook_text": "ONE CALL. A STREET THAT DID NOT EXIST."
   },
   "narration": {
-    "full_text": "A phone call began the mystery. Wallace reached his chess club. The message was written on an envelope. The caller used the name Qualtrough. The address: 25 Menlove Gardens East. Wallace wrote it in his diary. He went looking for the address. But that street did not exist. Wallace arrived home. He found Julia had been murdered. Police traced the call to a public telephone box. Four hundred yards from Wallace's home. Wallace stood trial for murder. Convicted in April 1931. In May, his conviction was overturned. Julia's murder remains unsolved. Who made the call? Who killed her?",
+    "full_text": "A phone call began the mystery. Wallace reached his chess club. The message was written on an envelope. The caller used the name Qualtrough. The address: 25 Menlove Gardens East. Wallace wrote it in his diary. Wallace went looking for Menlove Gardens East. But that street did not exist. Wallace arrived home. He found Julia had been murdered. Police traced the call to a public telephone box. Four hundred yards from Wallace's home. Wallace stood trial for murder. Convicted in April 1931. In May, his conviction was overturned. Julia's murder remains unsolved. Who made the call? Who killed her?",
     "segments": [
       {
         "scene_id": "s01",
@@ -307,7 +307,7 @@
       },
       {
         "scene_id": "s07",
-        "text": "He went looking for the address.",
+        "text": "Wallace went looking for Menlove Gardens East.",
         "claim_ids": [
           "c13"
         ]
@@ -935,7 +935,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "He went looking for the address.",
+            "quote": "Wallace went looking for Menlove Gardens East.",
             "claim_ids": [
               "c13"
             ],
