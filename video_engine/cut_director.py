@@ -120,6 +120,8 @@ def plan_cuts(sb: dict, scene_plans: list, *, fps: int = FPS) -> dict:
                 reason = "protect_documentary_evidence_readability"
             elif _physical_action(sc) or _physical_action(previous):
                 reason = "protect_real_physical_movement"
+            elif not isinstance(sc.get("narration_choreography"), list):
+                reason = "unmeasured_incoming_visual_timing"
             elif _has_early_visual_event(sc):
                 reason = "protect_exact_spoken_visual_cue"
             elif not (sb.get("provenance") or {}).get("narration_visual_lock_required"):
