@@ -14,6 +14,10 @@ output and, when needed, writes explicit overrides that respect its schema.
   `plan_scene`, `sanitize`, `direct`.
 - `library/README.md` + `video_engine/story_builder.py` if the input is a ChatGPT library script.
 
+- `references/direccion-cinematografica.md` — direction grammar distilled from Lemo-Opuscar (MIT): story
+  structure, rhythm and reading times, camera, sound layers, delivery self-check, and style recipes
+  (archive light table, silent film, satellite briefing, dossier) mapped to Remotion. Project rules win on conflict.
+
 ## Workflow
 1. **Map sentences to shots.** One sentence = one shot (`timing: "audio_led"`). Most shots `reconstruction_3d`;
    at most 3 panels (title_card, calendar, document, evidence_board, map, timeline) and only with claim-backed text.

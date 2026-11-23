@@ -21,6 +21,17 @@ Builds animation *capabilities* for the existing engine. Remotion 4.0.545 (pinne
 - Python side: `video_engine/animation_director.py` lists (`WORLD_ACTIONS`, `SCREEN_ACTIONS`, `AMBIENTS`,
   `ACTION_SOUND`), `video_engine/sound_design.py` (`EVENTS`, `bed`), `video_engine/providers/render3d.py: build_props`.
 
+## GSAP choreography (`@remotion/gsap`, pinned 4.0.545 + gsap 3.15.1)
+- Use `useGsapTimeline` for multi-element choreography (staggered reveals, clip-path wipes, stroke drawing,
+  focus/dim of earlier beats). Reference implementation: `TimelineBuild` in `NarrativeEvidence.tsx`.
+- Positions in seconds = `frame / fps`; keep the same onset frames the Python side uses
+  (`narrativeBeatFrames`, `evidence_motion.py`) so SFX cues still land on each reveal.
+- Rules enforced by the hook: no callbacks, no `play/seek`, synchronous builder, DOM/SVG targets only,
+  no unseeded randomness, no free `gsap.to`. `fromTo` on hidden-until-later elements needs `immediateRender:false`.
+- Verify with `npx remotion still … --frame=N --browser-executable=<chromium>`; render the same frame twice to
+  confirm determinism (pixel-identical).
+- Direction rules (timing, holds, readable durations, camera grammar): `.claude/skills/orynax-director/references/direccion-cinematografica.md`.
+
 ## Adding an action (checklist)
 1. Add a deterministic renderer to `WORLD` or `SCREEN` in `Living.tsx`: pure function of `(a: Action, t)`;
    use `prog(t, a, dur)`, `live(t, a)`, `Easing`; positions normalised (`a.x * W`, `a.y * H`); nothing random
