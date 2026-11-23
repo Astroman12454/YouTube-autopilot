@@ -199,3 +199,28 @@ def test_short_experimental_walk_not_rejected_by_true_crime_speed_policy():
         "type": "actor_walk", "x": -.4, "x2": .0, "dur": 5.0,
     }]}
     assert verify_delivered_actions(sb)["ready_for_render"]
+
+
+def test_source_backed_survivor_status_board_rejects_invented_outcome():
+    sb = sample()
+    sc = sb["scenes"][0]
+    sc["shot_type"] = "evidence_board"
+    sc.pop("staging", None)
+    sc["visual_requirements"].update({"props": [], "cast_ids": [],
+                                      "actions": [], "sound_cues": []})
+    sc["board"] = {"display_mode": "survivor_status", "items": [
+        {"type": "note", "text": "CAMPER A: DIED"},
+        {"type": "note", "text": "CAMPER B: DIED"},
+        {"type": "note", "text": "CAMPER C: DIED"},
+        {"type": "note", "text": "CAMPER D: SURVIVED"},
+    ]}
+    sb["claims"][0]["text"] = "Three teenagers were murdered; the fourth survived."
+    _, ok = prepare(sb)
+    assert "ASSET_OUTCOME_UNVERIFIED" not in codes(ok)
+    sc["board"]["items"][3]["text"] = "CAMPER D: DIED"
+    _, bad = prepare(sb)
+    assert "ASSET_OUTCOME_UNVERIFIED" in codes(bad)
+    sc["board"]["items"][3]["text"] = "CAMPER D: SURVIVED"
+    sb["claims"][0]["text"] = "Four people camped at a lake."
+    _, unsupported = prepare(sb)
+    assert "ASSET_OUTCOME_UNVERIFIED" in codes(unsupported)
