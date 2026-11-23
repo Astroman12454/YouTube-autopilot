@@ -63,7 +63,7 @@ python -m video_engine.preproduction_gate authorize \
 ```
 
 **Tampoco produce MP4 ni envía nada.** Genera una autorización restringida a
-`ONE_VIDEO_RENDER_ONLY`. Si el guion o los recursos del motor cambiaron,
+`EPISODE_RENDER_ONLY`. Si el guion o los recursos del motor cambiaron,
 debe repetirse la inspección y la aprobación.
 
 Solo después de ello se puede ejecutar, **en un paso independiente**:
