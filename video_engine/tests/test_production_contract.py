@@ -1,7 +1,7 @@
 """No-credit preproduction contract regression suite (runs without Remotion)."""
 from copy import deepcopy
 
-from video_engine.production_contract import prepare, research_inventory
+from video_engine.production_contract import prepare, research_inventory, verify_delivered_actions
 from video_engine.murder_case_sets import recipe_spec
 
 
@@ -129,3 +129,44 @@ def test_a_legacy_storyboard_is_not_silently_restaged():
     output, report = prepare(sb)
     assert report["required"] is False
     assert output["scenes"][0]["staging"]["setting"] == "interior_night"
+
+
+def test_missing_actual_actor_action_blocks_before_video_render():
+    sb = sample()
+    _, before = prepare(sb)
+    assert before["ready_for_render"]
+    # Visual briefing claims that the investigator walks, but AV3 produced idle.
+    sb["scenes"][0]["animation"] = {
+        "version": 1, "actions": [{"type": "actor_idle", "x": .39, "at": .1}]}
+    result = verify_delivered_actions(sb)
+    assert "ASSET_MISSING_MOTION" in codes(result)
+    assert not result["ready_for_render"]
+
+
+def test_actually_delivered_walk_requires_nonzero_distance():
+    sb = sample()
+    sb["scenes"][0]["animation"] = {
+        "version": 1, "actions": [{"type": "actor_walk", "x": .4, "x2": .405, "at": .1}]}
+    assert "ASSET_STATIONARY_WALK" in codes(verify_delivered_actions(sb))
+    sb["scenes"][0]["animation"]["actions"][0]["x2"] = .59
+    assert verify_delivered_actions(sb)["ready_for_render"]
+
+
+def test_claim_is_not_assumed_verified_when_status_missing():
+    sb = sample()
+    del sb["claims"][0]["status"]
+    _, report = prepare(sb)
+    assert "ASSET_SOURCE" in codes(report)
+
+
+def test_furniture_overlap_is_detected_in_strict_preproduction():
+    sb = sample()
+    st = sb["scenes"][0]["staging"]
+    from video_engine.murder_case_sets import recipe_spec
+    st.update({"setting": "generated", "spec_locked": True,
+               "recipe_id": "lake_campsite", "spec": recipe_spec("lake_campsite")})
+    st["spec"]["items"] += [
+        {"type": "table", "layer": "mid", "x": .48, "scale": .9},
+        {"type": "desk", "layer": "mid", "x": .49, "scale": .9}]
+    _, report = prepare(sb)
+    assert "ASSET_PHYSICS" in codes(report)
