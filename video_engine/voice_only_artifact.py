@@ -11,7 +11,6 @@ from pathlib import Path
 
 from .config import load_config
 from .log import RunLogger
-from .validate import load_storyboard
 from .voice import synthesize
 
 
@@ -22,7 +21,7 @@ def main():
     args=p.parse_args()
     out=Path(args.output_dir)
     out.mkdir(parents=True,exist_ok=True)
-    sb=load_storyboard(args.storyboard)
+    sb=json.loads(Path(args.storyboard).read_text(encoding='utf-8'))
     segments=sb["narration"]["segments"]
     full=" ".join(x["text"] for x in segments)
     wav, engine=synthesize(sb,load_config(),out/"ORYNAX_BODOM_NEURAL_NARRATION.wav",
