@@ -11,6 +11,8 @@ from pathlib import Path
 
 import numpy as np
 
+from . import samples as _samples
+
 SR = 48000
 
 # progresión en La menor (i – VI – iv – V), en Hz de las fundamentales del acorde
@@ -124,6 +126,13 @@ def _note(f: float, n: int, decay: float, harmonics: int = 5) -> np.ndarray:
 
 
 def _boom(n: int) -> np.ndarray:
+    if _samples.available():  # bombo orquestal grabado (VCSL, CC0) bajo el golpe sintético de cuerpo grave
+        try:
+            tt = np.arange(n) / SR
+            sub = np.sin(2 * np.pi * (38 + 40 * np.exp(-tt * 18)) * tt) * np.exp(-tt * 3.0)
+            return _samples.hit("bassdrum_hit", n) * 1.1 + sub * 0.45
+        except Exception:  # noqa: BLE001
+            pass
     tt = np.arange(n) / SR
     body = np.sin(2 * np.pi * (38 + 60 * np.exp(-tt * 18)) * tt) * np.exp(-tt * 2.2)
     rng = np.random.default_rng(3)
@@ -248,6 +257,11 @@ def _kick(m):
 
 
 def _tom(m, f=95):
+    if _samples.available():  # timbal grabado, ligeramente transportado según la altura pedida
+        try:
+            return _samples.hit("timpani", m, variant=int(f) % 2, ratio=f / 85) * 1.15
+        except Exception:  # noqa: BLE001
+            pass
     tt = np.arange(m) / SR
     return np.sin(2 * np.pi * (f + 40 * np.exp(-tt * 25)) * tt) * np.exp(-tt * 9)
 
@@ -263,6 +277,12 @@ def _bell(f, m):
 
 
 def _piano_low(f, m):
+    if _samples.available():  # piano de cola grabado; se apaga algo antes para no empastar bajo la voz
+        try:
+            tt = np.arange(m) / SR
+            return _samples.note("piano", f, m) * np.exp(-tt * 0.7) * 1.6
+        except Exception:  # noqa: BLE001
+            pass
     tt = np.arange(m) / SR
     return sum(np.sin(2 * np.pi * f * k * tt) / k ** 1.3 for k in range(1, 6)) * np.exp(-tt * 1.4) * np.minimum(1, tt / 0.003)
 
@@ -734,6 +754,29 @@ def pick_mood(sb: dict) -> str:  # noqa: F811 — sustituye a la versión de 3 e
 TARGET_RMS_DB = -20.0
 
 
+def _swells(data: np.ndarray, duration: float, cuts: list[float] | None, style: str) -> np.ndarray:
+    """Plato suspendido grabado que crece hasta los cortes principales (como en un tráiler), muy bajo.
+    Solo con muestras disponibles; como mucho 3 por pista y nunca en el estilo melancólico."""
+    if not _samples.available() or style in ("cold_case",) or not cuts:
+        return data
+    try:
+        sw = _samples.hit("cymbal_swell_short", int(2.2 * SR))
+    except Exception:  # noqa: BLE001
+        return data
+    a = np.max(np.abs(sw)) or 1
+    nz = np.argmax(np.abs(sw[::-1]) > a * 0.05)  # final efectivo de la subida
+    peak = len(sw) - nz
+    out = data.copy()
+    level = (np.max(np.abs(data)) or 1) * 0.22
+    for c in [c for c in cuts if 2.5 < c < duration - 1][:3]:
+        start = int(c * SR) - peak
+        if start < 0:
+            continue
+        m = min(len(sw), len(out) - start)
+        out[start:start + m] += (sw[:m] * level)[:, None]
+    return out
+
+
 def _level(data: np.ndarray, style: str) -> np.ndarray:
     """Gancho y nivel homogéneo: golpe grave en el segundo 0 (los primeros segundos deciden si se sigue viendo)
     y todos los estilos al mismo nivel eficaz, con limitador suave."""
@@ -750,7 +793,8 @@ def _level(data: np.ndarray, style: str) -> np.ndarray:
 def write_track(duration: float, dest: Path, style: str = "dread", cuts: list[float] | None = None,  # noqa: F811
                 bpm: float = 64) -> Path:
     fn = STYLES.get(style) or STYLES["dread"]
-    data = _level(fn(duration, cuts, bpm), style)
+    data = _swells(fn(duration, cuts, bpm), duration, cuts, style)
+    data = _level(data, style)
     pcm = (np.clip(data, -1, 1) * 32767).astype(np.int16)
     dest.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(dest), "wb") as wf:

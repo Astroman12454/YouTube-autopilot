@@ -1,0 +1,172 @@
+{
+ "library": "Versilian Community Sample Library (VCSL)",
+ "url": "https://github.com/sgossner/VCSL",
+ "commit": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+ "license": "CC0 1.0 Universal (public domain dedication)",
+ "processing": "mono, 48 kHz, leading silence trimmed, shortened with fade-out, peak -1 dBFS, FLAC",
+ "files": [
+  {
+   "file": "GPiano_sus_C1_v2_rr1_Player.flac",
+   "kind": "piano",
+   "root_hz": 65.41,
+   "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C1_v2_rr1_Player.wav"
+  },
+  {
+   "file": "GPiano_sus_Fs1_v2_rr1_Player.flac",
+   "kind": "piano",
+   "root_hz": 92.5,
+   "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#1_v2_rr1_Player.wav"
+  },
+  {
+   "file": "GPiano_sus_C2_v2_rr1_Player.flac",
+   "kind": "piano",
+   "root_hz": 130.81,
+   "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C2_v2_rr1_Player.wav"
+  },
+  {
+   "file": "GPiano_sus_Fs2_v2_rr1_Player.flac",
+   "kind": "piano",
+   "root_hz": 185.0,
+   "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#2_v2_rr1_Player.wav"
+  },
+  {
+   "file": "GPiano_sus_C3_v2_rr1_Player.flac",
+   "kind": "piano",
+   "root_hz": 261.63,
+   "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C3_v2_rr1_Player.wav"
+  },
+  {
+   "file": "GPiano_sus_Fs3_v2_rr1_Player.flac",
+   "kind": "piano",
+   "root_hz": 369.99,
+   "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#3_v2_rr1_Player.wav"
+  },
+  {
+   "file": "GPiano_sus_C4_v2_rr1_Player.flac",
+   "kind": "piano",
+   "root_hz": 523.25,
+   "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C4_v2_rr1_Player.wav"
+  },
+  {
+   "file": "GPiano_sus_Fs4_v2_rr1_Player.flac",
+   "kind": "piano",
+   "root_hz": 739.99,
+   "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#4_v2_rr1_Player.wav"
+  },
+  {
+   "file": "GPiano_sus_C5_v2_rr1_Player.flac",
+   "kind": "piano",
+   "root_hz": 1046.5,
+   "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C5_v2_rr1_Player.wav"
+  },
+  {
+   "file": "GPiano_sus_Fs5_v2_rr1_Player.flac",
+   "kind": "piano",
+   "root_hz": 1479.98,
+   "source": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_F#5_v2_rr1_Player.wav"
+  },
+  {
+   "file": "Timpani1_Hit_v3_rr3_Sum.flac",
+   "kind": "timpani",
+   "root_hz": null,
+   "source": "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani1_Hit_v3_rr3_Sum.wav"
+  },
+  {
+   "file": "Timpani2_Hit_v3_rr1_Sum.flac",
+   "kind": "timpani",
+   "root_hz": null,
+   "source": "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani2_Hit_v3_rr1_Sum.wav"
+  },
+  {
+   "file": "bassdrum_hit_f.flac",
+   "kind": "bassdrum_hit",
+   "root_hz": null,
+   "source": "Membranophones/Struck Membranophones/Bass Drum 2/bassdrum_hit_f.wav"
+  },
+  {
+   "file": "bassdrum_hit_mp1.flac",
+   "kind": "bassdrum_soft",
+   "root_hz": null,
+   "source": "Membranophones/Struck Membranophones/Bass Drum 2/bassdrum_hit_mp1.wav"
+  },
+  {
+   "file": "bassdrum_roll_fast_mf.flac",
+   "kind": "bassdrum_roll",
+   "root_hz": null,
+   "source": "Membranophones/Struck Membranophones/Bass Drum 2/bassdrum_roll_fast_mf.wav"
+  },
+  {
+   "file": "bassdrum_cresc_med.flac",
+   "kind": "bassdrum_swell",
+   "root_hz": null,
+   "source": "Membranophones/Struck Membranophones/Bass Drum 2/bassdrum_cresc_med.wav"
+  },
+  {
+   "file": "susCymb1_cresc_2s.flac",
+   "kind": "cymbal_swell_short",
+   "root_hz": null,
+   "source": "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_cresc_2s.wav"
+  },
+  {
+   "file": "susCymb1_cresc_4s.flac",
+   "kind": "cymbal_swell_long",
+   "root_hz": null,
+   "source": "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_cresc_4s.wav"
+  },
+  {
+   "file": "susCymb1_bow_13.flac",
+   "kind": "cymbal_bowed",
+   "root_hz": null,
+   "source": "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_bow_13.wav"
+  },
+  {
+   "file": "chimes_C4_p_rr1.flac",
+   "kind": "chimes",
+   "root_hz": null,
+   "source": "Idiophones/Struck Idiophones/Tubular Bells 1/chimes_C4_p_rr1.wav"
+  },
+  {
+   "file": "chimes_E3_pp_rr1.flac",
+   "kind": "chimes",
+   "root_hz": null,
+   "source": "Idiophones/Struck Idiophones/Tubular Bells 1/chimes_E3_pp_rr1.wav"
+  },
+  {
+   "file": "Vibes_bowed_A2_rr1_Main.flac",
+   "kind": "vibes_bowed",
+   "root_hz": 220.0,
+   "source": "Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_A2_rr1_Main.wav"
+  },
+  {
+   "file": "Vibes_bowed_E3_rr1_Main.flac",
+   "kind": "vibes_bowed",
+   "root_hz": 329.63,
+   "source": "Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_E3_rr1_Main.wav"
+  },
+  {
+   "file": "Vibes_bowed_G3_rr1_Main.flac",
+   "kind": "vibes_bowed",
+   "root_hz": 392.0,
+   "source": "Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_G3_rr1_Main.wav"
+  },
+  {
+   "file": "Vibes_bowed_D4_rr1_Main.flac",
+   "kind": "vibes_bowed",
+   "root_hz": 587.33,
+   "source": "Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_D4_rr1_Main.wav"
+  },
+  {
+   "file": "Vibes_bowed_A4_rr1_Main.flac",
+   "kind": "vibes_bowed",
+   "root_hz": 880.0,
+   "source": "Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_A4_rr1_Main.wav"
+  },
+  {
+   "file": "Vibes_bowed_E5_rr1_Main.flac",
+   "kind": "vibes_bowed",
+   "root_hz": 1318.51,
+   "source": "Idiophones/Struck Idiophones/Vibraphone/Bowed/Vibes_bowed_E5_rr1_Main.wav"
+  }
+ ],
+ "note": "VCSL names notes one octave below scientific pitch (its C3 = middle C, 261.6 Hz); root_hz uses scientific pitch, checked by spectral analysis."
+}

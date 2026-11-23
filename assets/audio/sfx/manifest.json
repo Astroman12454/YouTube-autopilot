@@ -1,0 +1,168 @@
+{
+ "mirror": "https://github.com/novincode/atomcut-library",
+ "commit": "05e318144f9c28716de617f64b4d7b4f66562ad3",
+ "note": "Every file is CC0 1.0 (public domain) per its pack.json; original homepages listed per file. No attribution required.",
+ "processing": "mono, 48 kHz, leading silence trimmed, max 4 s, peak -1 dBFS, FLAC",
+ "files": [
+  {
+   "file": "footstep_0.flac",
+   "kind": "footstep",
+   "seconds": 0.11,
+   "pack": "Impact Sounds",
+   "license": "CC0-1.0",
+   "attribution": "Kenney \u00b7 kenney.nl \u00b7 CC0 1.0 (public domain)",
+   "homepage": "https://kenney.nl/assets/category:Audio",
+   "original": "Audio/footstep_concrete_000.ogg"
+  },
+  {
+   "file": "footstep_1.flac",
+   "kind": "footstep",
+   "seconds": 0.11,
+   "pack": "Impact Sounds",
+   "license": "CC0-1.0",
+   "attribution": "Kenney \u00b7 kenney.nl \u00b7 CC0 1.0 (public domain)",
+   "homepage": "https://kenney.nl/assets/category:Audio",
+   "original": "Audio/footstep_concrete_001.ogg"
+  },
+  {
+   "file": "footstep_2.flac",
+   "kind": "footstep",
+   "seconds": 0.13,
+   "pack": "Impact Sounds",
+   "license": "CC0-1.0",
+   "attribution": "Kenney \u00b7 kenney.nl \u00b7 CC0 1.0 (public domain)",
+   "homepage": "https://kenney.nl/assets/category:Audio",
+   "original": "Audio/footstep_concrete_002.ogg"
+  },
+  {
+   "file": "footstep_3.flac",
+   "kind": "footstep",
+   "seconds": 0.13,
+   "pack": "Impact Sounds",
+   "license": "CC0-1.0",
+   "attribution": "Kenney \u00b7 kenney.nl \u00b7 CC0 1.0 (public domain)",
+   "homepage": "https://kenney.nl/assets/category:Audio",
+   "original": "Audio/footstep_concrete_003.ogg"
+  },
+  {
+   "file": "footstep_4.flac",
+   "kind": "footstep",
+   "seconds": 0.13,
+   "pack": "Impact Sounds",
+   "license": "CC0-1.0",
+   "attribution": "Kenney \u00b7 kenney.nl \u00b7 CC0 1.0 (public domain)",
+   "homepage": "https://kenney.nl/assets/category:Audio",
+   "original": "Audio/footstep_concrete_004.ogg"
+  },
+  {
+   "file": "paper_0.flac",
+   "kind": "paper",
+   "seconds": 0.97,
+   "pack": "Book Flip Sounds",
+   "license": "CC0-1.0",
+   "attribution": "voltiment555 \u00b7 opengameart.org \u00b7 CC0 1.0 (public domain)",
+   "homepage": "https://opengameart.org/content/book-flip-sounds",
+   "original": "book-flip-sfx/BookFlip1.wav"
+  },
+  {
+   "file": "paper_1.flac",
+   "kind": "paper",
+   "seconds": 0.57,
+   "pack": "Book Flip Sounds",
+   "license": "CC0-1.0",
+   "attribution": "voltiment555 \u00b7 opengameart.org \u00b7 CC0 1.0 (public domain)",
+   "homepage": "https://opengameart.org/content/book-flip-sounds",
+   "original": "book-flip-sfx/BookFlip2.wav"
+  },
+  {
+   "file": "paper_2.flac",
+   "kind": "paper",
+   "seconds": 1.5,
+   "pack": "Book Flip Sounds",
+   "license": "CC0-1.0",
+   "attribution": "voltiment555 \u00b7 opengameart.org \u00b7 CC0 1.0 (public domain)",
+   "homepage": "https://opengameart.org/content/book-flip-sounds",
+   "original": "book-flip-sfx/BookFlip3.wav"
+  },
+  {
+   "file": "paper_3.flac",
+   "kind": "paper",
+   "seconds": 0.6,
+   "pack": "Book Flip Sounds",
+   "license": "CC0-1.0",
+   "attribution": "voltiment555 \u00b7 opengameart.org \u00b7 CC0 1.0 (public domain)",
+   "homepage": "https://opengameart.org/content/book-flip-sounds",
+   "original": "book-flip-sfx/BookFlip4.wav"
+  },
+  {
+   "file": "stamp_0.flac",
+   "kind": "stamp",
+   "seconds": 0.33,
+   "pack": "100 metal and wood SFX",
+   "license": "CC0-1.0",
+   "attribution": "rubberduck \u00b7 opengameart.org \u00b7 CC0 1.0 (public domain)",
+   "homepage": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "original": "100-cc0-wood-metal-sfx/wood_hit_01.ogg"
+  },
+  {
+   "file": "stamp_1.flac",
+   "kind": "stamp",
+   "seconds": 0.4,
+   "pack": "100 metal and wood SFX",
+   "license": "CC0-1.0",
+   "attribution": "rubberduck \u00b7 opengameart.org \u00b7 CC0 1.0 (public domain)",
+   "homepage": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "original": "100-cc0-wood-metal-sfx/wood_hit_02.ogg"
+  },
+  {
+   "file": "stamp_2.flac",
+   "kind": "stamp",
+   "seconds": 0.43,
+   "pack": "100 metal and wood SFX",
+   "license": "CC0-1.0",
+   "attribution": "rubberduck \u00b7 opengameart.org \u00b7 CC0 1.0 (public domain)",
+   "homepage": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+   "original": "100-cc0-wood-metal-sfx/wood_hit_03.ogg"
+  },
+  {
+   "file": "low_hit_0.flac",
+   "kind": "low_hit",
+   "seconds": 0.73,
+   "pack": "Impacts & Risers",
+   "license": "CC0-1.0",
+   "attribution": "AtomCut",
+   "homepage": null,
+   "original": "audio/impact-deep.wav"
+  },
+  {
+   "file": "low_hit_1.flac",
+   "kind": "low_hit",
+   "seconds": 0.93,
+   "pack": "Impacts & Risers",
+   "license": "CC0-1.0",
+   "attribution": "AtomCut",
+   "homepage": null,
+   "original": "audio/sub-drop.wav"
+  },
+  {
+   "file": "whoosh_0.flac",
+   "kind": "whoosh",
+   "seconds": 0.65,
+   "pack": "Impacts & Risers",
+   "license": "CC0-1.0",
+   "attribution": "AtomCut",
+   "homepage": null,
+   "original": "audio/whoosh-low.wav"
+  },
+  {
+   "file": "whoosh_1.flac",
+   "kind": "whoosh",
+   "seconds": 0.36,
+   "pack": "Impacts & Risers",
+   "license": "CC0-1.0",
+   "attribution": "AtomCut",
+   "homepage": null,
+   "original": "audio/whoosh-high.wav"
+  }
+ ]
+}
