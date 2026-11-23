@@ -255,3 +255,24 @@ def test_explicit_private_test_only_is_not_retroactively_forced():
     assert sb["provenance"]["test_only"] is True
     _, report = production_preflight(sb)
     assert report["narration_visual_lock"]["required"] is False
+
+
+def test_generic_phone_cannot_depict_murder_just_because_case_facts_match():
+    sb = julia_scene(
+        "s01", "Julia Wallace was murdered.", "c07", [
+            anchor("physical_detail", "prop", "phone", "c07")])
+    sc = sb["scenes"][0]
+    sc["staging"]["spec"] = recipe_spec("telephone_desk")
+    sc["staging"]["brief"] = {"primary_subject": "phone"}
+    result = audit(sb)
+    assert {"NVL_NOT_RENDERED", "NVL_IDEA_MISSING"} <= codes(result)
+
+
+def test_same_source_backed_prop_is_valid_when_sentence_names_what_it_shows():
+    sb = julia_scene(
+        "s01", "Wallace arrived at his chess club.", "c12", [
+            anchor("physical_detail", "prop", "chess_table", "c12")])
+    sc = sb["scenes"][0]
+    sc["staging"]["spec"] = recipe_spec("chess_club")
+    sc["staging"]["brief"] = {"primary_subject": "chess_table"}
+    assert audit(sb)["passed"]
