@@ -1,6 +1,10 @@
 name: ORYNAX — Restore complete Lake Bodom video with neural audio (NO scene rerender)
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/triggers/orynax-bodom-audio-ffmpeg-dep-2026-11-23.txt
 permissions:
   contents: read
   actions: read
@@ -28,6 +32,12 @@ jobs:
           run-id: 45192810076
           github-token: ${{ github.token }}
           path: /tmp/orynax-bodom
+      - name: Install FFmpeg for voice synchronization and video assembly
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          command -v ffmpeg
+          command -v ffprobe
       - name: Install small audio dependencies, NEVER Remotion/Whisper/PyTorch
         run: |
           python -m pip install "jsonschema>=4.20,<5" "PyYAML>=6,<7" "pysubs2>=1.7,<2" "google-genai>=2.24" "numpy>=1.26,<3" "pytest>=8,<9"
