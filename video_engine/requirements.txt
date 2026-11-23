@@ -5,3 +5,4 @@ google-genai>=2.24.0
 faster-whisper>=1.0,<2
 pytest>=8,<9
 opencv-python-headless>=4.9,<6   # QA visual opcional (video_engine/cv_qa.py); Apache-2.0
+kokoro-onnx>=0.4,<1           # voz de respaldo local (MIT; modelo Kokoro-82M Apache-2.0)

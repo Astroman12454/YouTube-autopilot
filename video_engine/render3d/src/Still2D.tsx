@@ -7,10 +7,13 @@ import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame, us
 import { GradeOverlay, gradeFilter } from "./Grade";
 import { HookTitle } from "./HookTitle";
 import { Animation, ScreenActions, WorldActions, cameraAt, W as LW, H as LH } from "./Living";
+import { noise2D } from "@remotion/noise";
+import { DepthPlane } from "./DepthPlane";
 
 export type Still2DProps = {
   duration_s: number;
   image: string;                 // ruta dentro de public/
+  depth?: string | null;         // mapa de profundidad (public/) → parallax 2.5D; sin él, Ken Burns plano
   camera?: string;
   mood?: string;
   hook?: boolean;
@@ -33,22 +36,34 @@ export const Still2D: React.FC<Still2DProps> = (props) => {
   if (cam === "orbit") { z0 = 1.14; z1 = 1.2; x0 = -40; x1 = 40; }
   const tense = ["dread", "psycho", "mystery", "noir"].includes(props.mood ?? "dread");
   const hand = (tense ? 2.2 : 1.2);
-  const hx = hand * (Math.sin(frame * 0.13) + 0.6 * Math.sin(frame * 0.31 + 1.3));
-  const hy = hand * (Math.sin(frame * 0.11 + 2) + 0.5 * Math.sin(frame * 0.27));
+  // cámara en mano orgánica y determinista (ruido suave en lugar de senos periódicos)
+  const hx = hand * 1.6 * (noise2D("hand-x", frame * 0.035, 0) + 0.35 * noise2D("hand-x2", frame * 0.11, 0));
+  const hy = hand * 1.6 * (noise2D("hand-y", 0, frame * 0.03) + 0.35 * noise2D("hand-y2", 0, frame * 0.1));
   const kick = props.hook ? 0.18 : 0.06;
   const punch = 1 + kick * (1 - Easing.out(Easing.cubic)(Math.min(1, frame / (props.hook ? 10 : 7))));
   const shake = props.hook && frame < 12 ? Math.sin(frame * 2.7) * (12 - frame) * 1.4 : 0;
   const ck = cameraAt(props.animation?.camera, frame / 30);
-  const z = (ck ? ck.zoom : z0 + (z1 - z0) * p) * punch;
+  const depthOn = Boolean(props.depth);
+  // Con parallax hay margen extra para que el desplazamiento lateral de lo cercano no destape bordes
+  const z = (ck ? ck.zoom : z0 + (z1 - z0) * p) * punch * (depthOn ? 1.04 : 1);
   const x = (ck ? -ck.x * (ck.zoom) : x0 + (x1 - x0) * p) + hx + shake;
   const y = (ck ? -ck.y * (ck.zoom) : y0 + (y1 - y0) * p) + hy;
   const flash = interpolate(frame, [0, props.hook ? 6 : 3], [props.hook ? 0.55 : 0.16, 0], { extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
+      {depthOn ? (
+        <AbsoluteFill style={{ filter: gradeFilter(props.mood, frame) }}>
+          <DepthPlane image={props.image} depth={props.depth as string} zoom={z} x={x} y={y} />
+          <AbsoluteFill style={{ transform: `translate(${x}px, ${y}px) scale(${z})` }}>
+            <svg width={LW} height={LH} style={{ position: "absolute", inset: 0 }}><WorldActions anim={props.animation} t={frame / 30} /></svg>
+          </AbsoluteFill>
+        </AbsoluteFill>
+      ) : (
       <AbsoluteFill style={{ transform: `translate(${x}px, ${y}px) scale(${z})`, filter: gradeFilter(props.mood, frame) }}>
         <Img src={staticFile(props.image)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         <svg width={LW} height={LH} style={{ position: "absolute", inset: 0 }}><WorldActions anim={props.animation} t={frame / 30} /></svg>
       </AbsoluteFill>
+      )}
       <ScreenActions anim={props.animation} t={frame / 30} />
       <GradeOverlay mood={props.mood} strength={0.75} />
       <HookTitle text={props.hook ? props.hook_text : null} />

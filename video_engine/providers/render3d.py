@@ -103,7 +103,14 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
         dest = RENDER_DIR / "public" / "gen" / f"{job.scene_id}_{Path(img).stem}_{abs(hash(img)) % 10**8}.png"
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(img, dest)
-        return "Still2D", {"duration_s": job.duration_s, "image": f"gen/{dest.name}", "camera": st.get("camera", "dolly_in"),
+        depth = scene.get("_depth")
+        depth_rel = None
+        if depth and Path(depth).exists():
+            ddest = dest.with_name(dest.stem + "_depth.png")
+            shutil.copyfile(depth, ddest)
+            depth_rel = f"gen/{ddest.name}"
+        return "Still2D", {"duration_s": job.duration_s, "image": f"gen/{dest.name}", "depth": depth_rel,
+                           "camera": st.get("camera", "dolly_in"),
                            "mood": job.extra.get("mood", "dread"), "hook": bool(scene.get("_hook")),
                            "hook_text": scene.get("_hook_text"), "lower_third": scene.get("lower_third"),
                            # la ilustración IA ya trae sus personajes: no se superponen actores vectoriales (dos estilos y
@@ -216,7 +223,7 @@ class Render3DProvider(VideoProvider):
         out = self.workdir / f"{name}.mp4"
         cmd = ["npx", "remotion", "render", "src/index.ts", comp, str(out), f"--props={props_path}",
                "--log=error", "--concurrency=2"]
-        if comp == "Scene3D" or (props.get("animation") or {}).get("atmos") or (props.get("animation") or {}).get("pixi_fx"):  # 3D y atmósfera AV3 usan WebGL (CPU)
+        if comp == "Scene3D" or props.get("depth") or (props.get("animation") or {}).get("atmos") or (props.get("animation") or {}).get("pixi_fx"):  # 3D y atmósfera AV3 usan WebGL (CPU)
             cmd.append("--gl=swangle")
         browser = os.environ.get("REMOTION_BROWSER_EXECUTABLE")
         if browser:
