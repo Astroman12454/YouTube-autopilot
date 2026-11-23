@@ -249,6 +249,12 @@ def audit(storyboard: dict) -> dict:
     informative_seconds = sum(x["duration_s"] for x in information_beats)
     info_share = informative_seconds / planned_seconds if planned_seconds else 0.
     if true_crime:
+        if storyboard.get("timing") != "audio_led":
+            issues.append(_issue(
+                "VSEQ_AUDIO_PLAN", str(scenes[-1].get("scene_id")), "blocking",
+                "Investigative footage uses fixed scene durations instead of confirmed speech-led editing.",
+                "Plan audio_led narration and align each spoken segment before rendering; "
+                "never retime actors or guess audio offsets from word counts."))
         required = max(2, (2 * n + 4) // 5)  # ceil(40% of scene count)
         if len(information_beats) < required or info_share + 1e-8 < .4:
             issues.append(_issue(
