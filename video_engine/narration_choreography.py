@@ -33,7 +33,7 @@ MOVING_ACTORS = frozenset({
 })
 # The node id (not a guessed page position) is the only routing identifier.
 SUPPORTED_MODULES = frozenset({
-    "timeline_build", "map_route", "document_reveal", "call_trace",
+    "timeline_build", "map_route", "distance_fact", "document_reveal", "call_trace",
     "object_reveal", "layout_explain", "real_connection_board",
     "contradiction_compare", "media_escalation", "unsolved_questions",
 })
