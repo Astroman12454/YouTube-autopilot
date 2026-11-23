@@ -703,7 +703,7 @@ const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number
       // Shadow is drawn in world space, before the furniture, so zoom and
       // parallax move the contact point together with the prop.
       const hw = ({
-        desk: 200, table: 170, counter: 320, bed: 300,
+        desk: 200, table: 170, chess_table: 220, counter: 320, bed: 300,
         sofa: 260, bookshelf: 130, cabinet: 110, crate: 100,
         boxes: 140, car_sedan: 280, car_police: 280, van: 300,
       } as Record<string, number>)[it.type] ?? 90;
