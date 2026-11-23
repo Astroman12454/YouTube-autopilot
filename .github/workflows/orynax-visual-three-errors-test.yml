@@ -33,6 +33,7 @@ on:
       - video_engine/render3d/src/Composer.tsx
       - video_engine/audio_contract.py
       - video_engine/actor_director.py
+      - video_engine/tests/test_actor2d.py
       - video_engine/synced_audio.py
       - video_engine/sound_design.py
       - video_engine/tests/test_production_contract.py
