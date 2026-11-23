@@ -17,6 +17,9 @@ class ScoutTests(unittest.TestCase):
    self.assertFalse(d["video_generation_allowed"])
    self.assertFalse(d["publication_allowed"])
    self.assertEqual(d["fact_check_status"],"NOT_REVIEWED")
+   self.assertIn("visual_preproduction",d)
+   self.assertFalse(d["visual_preproduction"]["ready_for_video"])
+   self.assertTrue(d["visual_preproduction"]["required_next"])
  def test_only_approved_domain(self):
   with self.assertRaises(ValueError):fetch_primary("https://example.com")
 if __name__=="__main__":unittest.main()
