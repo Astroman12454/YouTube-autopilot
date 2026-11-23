@@ -33,6 +33,9 @@ on:
       - video_engine/tests/test_av3_authored_choreography.py
       - video_engine/production_contract.py
       - video_engine/preproduction_gate.py
+      - video_engine/preproduction_pacing.py
+      - video_engine/tests/test_preproduction_pacing.py
+      - preproduction/julia-wallace-speech-benchmark.v1.json
       - video_engine/tests/test_preproduction_gate.py
       - video_engine/tests/test_julia_wallace_resource_audit.py
       - video_engine/tests/test_distance_fact_julia.py
@@ -131,6 +134,7 @@ jobs:
             video_engine/tests/test_production_contract.py \
             video_engine/tests/test_production_readiness.py \
             video_engine/tests/test_preproduction_gate.py \
+            video_engine/tests/test_preproduction_pacing.py \
             video_engine/tests/test_julia_wallace_resource_audit.py \
             video_engine/tests/test_distance_fact_julia.py \
             video_engine/tests/test_julia_audio_led_preflight.py \
