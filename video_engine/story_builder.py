@@ -30,7 +30,7 @@ def build(script: dict, plan: dict) -> dict:
                         "primary": s.get("type") == "primary" or bool(s.get("primary")), "publisher": s.get("publisher") or s.get("title"),
                         "title": s.get("title"), "url": s["url"], "accessed_at": s.get("accessed_at") or checked,
                         "independence_group": s.get("independence_group", s["source_id"])})
-    claims = [{"claim_id": c["claim_id"], "text": c["text"], "status": c.get("status", "verified_fact"),
+    claims = [{"claim_id": c["claim_id"], "text": c["text"], "status": c.get("status", "unverified"),
                "impact": c.get("impact", "medium"), "source_ids": c.get("source_ids", [])} for c in script.get("claims", [])]
     sentences = script["sentences"]
     shots = plan.get("shots", {})
@@ -72,7 +72,7 @@ def build(script: dict, plan: dict) -> dict:
                           if isinstance(x, dict) and x.get("url")}
             verified = {
                 c.get("claim_id") for c in script.get("claims", [])
-                if isinstance(c, dict) and c.get("status", "verified_fact") == "verified_fact"
+                if isinstance(c, dict) and c.get("status") == "verified_fact"
                 and any(sid in source_ids for sid in (c.get("source_ids") or []))
             }
             if (isinstance(explicit, dict) and explicit.get("claim_id") in claim_ids
