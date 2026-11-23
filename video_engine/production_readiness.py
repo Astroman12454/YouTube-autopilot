@@ -17,6 +17,7 @@ from .reveal_timing import preflight as preflight_reveals
 from .scene_catalog import preflight as catalog_preflight
 from .visual_gate import lint_storyboard, blocking as lint_blocking
 from .historical_reconstruction import audit as audit_history
+from .narration_visual_lock import audit as audit_narration_visual
 
 
 def run(sb: dict) -> tuple[dict, dict]:
@@ -34,6 +35,11 @@ def run(sb: dict) -> tuple[dict, dict]:
     output, semantic = direct_semantic(output)
     issues.extend(semantic["blocking"])
     reviews.extend(semantic["review"])
+    # Every spoken sentence in new, source-locked stories must point to a
+    # real visual subject, not merely a historically plausible backdrop.
+    phrase_visual = audit_narration_visual(output, phase="preflight")
+    issues.extend(phrase_visual["blocking"])
+    reviews.extend(phrase_visual["review"])
     progression = audit_progression(output)
     issues.extend(progression["blocking"])
     reviews.extend(progression["review"])
@@ -105,6 +111,7 @@ def run(sb: dict) -> tuple[dict, dict]:
         "blocking":issues,"review":reviews,
         "catalog_notes":substitutions,
         "historical_reconstruction":history,
+        "narration_visual_lock":phrase_visual,
         "development_tasks":[{"scene_id":x.get("scene_id"),"code":x.get("code"),
                               "needed":x.get("detail") or x.get("fix")}
                              for x in issues],
