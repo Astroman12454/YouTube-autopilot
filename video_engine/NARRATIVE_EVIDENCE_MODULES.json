@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "name": "ORYNAX Narrative Evidence Engine",
   "scope": "Narrative evidence/document/map/board shots only; never actor reconstructions",
   "status": "RENDERER_IMPLEMENTED_CLAIM_GATED_AWAITING_VISUAL_ACCEPTANCE",
@@ -100,6 +100,41 @@
       ],
       "max_nodes": 4,
       "legacy_mapping": "timeline"
+    },
+    {
+      "id": "distance_fact",
+      "question": "What source-verified distance separates the two specified locations?",
+      "objectives": [
+        "locate",
+        "explain"
+      ],
+      "required": [
+        "one verified historical statement containing the exact distance and both named endpoints"
+      ],
+      "optional": [],
+      "visual_output": [
+        "two abstract labeled endpoint panels",
+        "large source-derived distance figure",
+        "non-geographic connection line explicitly labeled NOT TO SCALE · NOT A ROUTE"
+      ],
+      "animation_beats": [
+        "the endpoint labels and cited distance reveal only on the spoken distance cue"
+      ],
+      "sfx": [
+        "one restrained pin when the sourced distance becomes visible"
+      ],
+      "guards": [
+        "no coordinates, road lines, inferred actual journey, invented scale or speculative kiosk identity",
+        "distance units must appear exactly as sourced",
+        "no invented endpoints"
+      ],
+      "fallback": "single sourced statement card",
+      "target_s": [
+        3.5,
+        7.5
+      ],
+      "max_nodes": 1,
+      "legacy_mapping": null
     },
     {
       "id": "map_route",
