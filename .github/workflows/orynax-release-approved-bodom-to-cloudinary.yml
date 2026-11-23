@@ -31,6 +31,10 @@ jobs:
           run-id: 45224299721
           github-token: ${{ github.token }}
           path: /tmp/orynax-original
+      - name: Install system FFmpeg for the existing approved edit
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core
       - name: Confirm FFmpeg and approved input
         run: |
           set -euo pipefail
