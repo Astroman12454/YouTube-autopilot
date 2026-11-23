@@ -79,6 +79,32 @@ def watch_ratio(metrics,duration):
     if avg is None or not duration:return None
     return round(avg/duration,3)
 
+def like_ratio_age_milestones(rows, asof):
+    """Likes per hundred views using one exact 24h-age-matched observation."""
+    from analytics_quality import age_window, WINDOWS, NATIVE_SOURCES, quality
+    result={}
+    for label,(target,_) in WINDOWS.items():
+        candidates=[]
+        for row in rows:
+            age=age_window(row,label)
+            if age is None or row.get("status")!="sent":
+                continue
+            metrics=row.get("metrics") or {}
+            views=number(metrics.get("views"))
+            likes=number(metrics.get("reactions"))
+            if not views or likes is None:
+                continue
+            if likes==0 and row.get("source") not in NATIVE_SOURCES:
+                if quality(row,"reactions",asof)!="confirmed":
+                    continue
+            candidates.append((int(row.get("source") in NATIVE_SOURCES),
+                               -abs(age-target),row.get("metrics_updated_at") or "",
+                               round(likes/views*100,4)))
+        candidates.sort(reverse=True)
+        result[label]=candidates[0][-1] if candidates else None
+    return result
+
+
 def analyze(snapshots,editorials=None,asof=None,durations=None,manifest_meta=None):
     editorials=editorials or {}
     durations=durations or {}
@@ -130,6 +156,7 @@ def analyze(snapshots,editorials=None,asof=None,durations=None,manifest_meta=Non
         # period that compared 24h and 72h views as though equivalent.
         milestones=metric_milestones(reported,asof)
         watched_s_at_age=metric_milestones(reported,asof,metric="averageTimeWatched")
+        like_ratio_at_age=like_ratio_age_milestones(reported,asof)
         elapsed_video_s=durations.get(episode) or production.get("video_duration_s")
         watch_ratio_at_age={
             window: round(seconds/elapsed_video_s,4)
@@ -162,6 +189,7 @@ def analyze(snapshots,editorials=None,asof=None,durations=None,manifest_meta=Non
             "view_growth_since_first_snapshot":growth,"view_milestones":milestones,
             "watch_seconds_milestones":watched_s_at_age,
             "watch_ratio_milestones":watch_ratio_at_age,
+            "like_per_view_milestones":like_ratio_at_age,
             "age_hours":round(age_hours,1) if age_hours is not None else None,
             "video_duration_s":durations.get(episode) or production.get("video_duration_s"),
             "engine_version":production.get("engine_version"),
