@@ -99,6 +99,34 @@ def _physical_prop_matches_phrase(identifier: str, phrase: str) -> bool:
     return bool(tokens) and any(
         re.search(r"\b" + re.escape(t) + r"\w*\b", phrase, re.I)
         for t in tokens)
+# Concrete authored actions only. A generic walking/idle silhouette is not
+# inferred by the editor just because "someone" is mentioned.
+ACTION_FUNCTIONS = {
+    "communication": frozenset({"actor_phone", "rotary_dial"}),
+    "physical_detail": frozenset({
+        "actor_walk", "actor_run", "actor_take", "actor_stash",
+        "actor_phone", "actor_point", "actor_read", "actor_write",
+        "actor_work", "actor_look", "actor_sit", "actor_door",
+        "actor_window", "actor_examine", "figure_walk", "figures_cross",
+        "rotary_dial", "document_slide", "letter_unfold", "date_stamp",
+        "evidence_seal", "cipher_reveal", "object_drop", "door_open",
+        "grate_open", "painting_lift", "painting_hide", "vehicle_pass",
+        "raft_launch", "raft_drift",
+    }),
+}
+ACTION_PHRASES = {
+    "actor_walk": r"\\b(?:walk|went|go|going|left|leav|arriv|approach|head|enter|cross)\\w*\\b",
+    "actor_run": r"\\b(?:run|ran|fled|flee|runn)\\w*\\b",
+    "actor_phone": r"\\b(?:phone|call|telephone|dial)\\w*\\b",
+    "actor_take": r"\\b(?:take|took|pick|grab|stole|lift)\\w*\\b",
+    "actor_write": r"\\b(?:wrot|write|writing|recorded|noted)\\w*\\b",
+    "actor_read": r"\\b(?:read|reading|examined|studied)\\w*\\b",
+    "actor_door": r"\\b(?:door|open|enter|leave|left)\\w*\\b",
+    "actor_window": r"\\b(?:window|looked out)\\w*\\b",
+}
+# Programmatic source strings require single backslashes, like other cue regex.
+ACTION_PHRASES = {k: v.replace("\\\\", "\\") for k,v in ACTION_PHRASES.items()}
+
 REVIEW_ONLY = frozenset({"NVL_GENERIC_VISUAL"})
 
 
@@ -157,6 +185,30 @@ def _visible_anchor(sc: dict, anchor: dict, compiled: dict | None,
                     *, phase: str) -> tuple[bool, str]:
     function, kind, identifier = (anchor.get("function"), anchor.get("kind"),
                                   anchor.get("id"))
+    if kind == "actor_action":
+        function_types = ACTION_FUNCTIONS.get(function, frozenset())
+        if identifier not in function_types:
+            return False, "the requested physical gesture cannot explain this phrase"
+        st = sc.get("staging") or {}
+        actor = (st.get("actor_action") or {})
+        visual = (st.get("visual_action") or {})
+        animated = (sc.get("animation") or {}).get("actions") or []
+        authored = (isinstance(actor, dict) and actor.get("type") == identifier
+                    or isinstance(visual, dict)
+                    and visual.get("type") == identifier
+                    and visual.get("source_checked") is True
+                    or any(isinstance(a,dict) and a.get("type") == identifier
+                           for a in animated))
+        if not authored:
+            return False, "no real authored physical gesture exists for this sentence"
+        if phase == "delivered" and not any(
+                isinstance(a,dict) and a.get("type") == identifier
+                for a in animated):
+            return False, "the intended physical action was lost before rendering"
+        pattern = ACTION_PHRASES.get(identifier)
+        if pattern and not re.search(pattern, sc.get("_nvl_spoken_phrase") or "", re.I):
+            return False, "the action does not match the spoken physical verb"
+        return True, ""
     if kind == "evidence_relation":
         payload = ((sc.get("board") or {}).get("narrative_v2")
                    if phase == "delivered" else compiled)
