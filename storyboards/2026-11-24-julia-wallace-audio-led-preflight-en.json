@@ -261,7 +261,7 @@
     "hook_text": "ONE CALL. A STREET THAT DID NOT EXIST."
   },
   "narration": {
-    "full_text": "A phone call began the mystery. Wallace reached his chess club. The message was written on an envelope. The caller used the name Qualtrough. The address: 25 Menlove Gardens East. Wallace wrote it in his diary. He went looking for the address. But that street did not exist. Wallace arrived home. He found Julia had been murdered. Police traced the call to a public telephone box. Four hundred yards from Wallace's home. Wallace stood trial for murder. Convicted in April 1931. In May, the court overturned it. Julia's murder remains unsolved. Who made the call? Who killed her?",
+    "full_text": "A phone call began the mystery. Wallace reached his chess club. The message was written on an envelope. The caller used the name Qualtrough. The address: 25 Menlove Gardens East. Wallace wrote it in his diary. He went looking for the address. But that street did not exist. Wallace arrived home. He found Julia had been murdered. Police traced the call to a public telephone box. Four hundred yards from Wallace's home. Wallace stood trial for murder. Convicted in April 1931. In May, his conviction was overturned. Julia's murder remains unsolved. Who made the call? Who killed her?",
     "segments": [
       {
         "scene_id": "s01",
@@ -356,7 +356,7 @@
       },
       {
         "scene_id": "s14",
-        "text": "Convicted in April 1931. In May, the court overturned it.",
+        "text": "Convicted in April 1931. In May, his conviction was overturned.",
         "claim_ids": [
           "c09",
           "c10"
@@ -1576,7 +1576,7 @@
             ]
           },
           {
-            "quote": "In May, the court overturned it.",
+            "quote": "In May, his conviction was overturned.",
             "claim_ids": [
               "c10"
             ],
