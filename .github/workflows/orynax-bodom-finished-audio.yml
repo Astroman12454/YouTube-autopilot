@@ -1,0 +1,62 @@
+name: ORYNAX — Restore complete Lake Bodom video with neural audio (NO scene rerender)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/triggers/orynax-bodom-audio-only-delivery-2026-11-23.txt
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: orynax-bodom-restore-from-paid-scenes
+  cancel-in-progress: false
+jobs:
+  deliver-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ORYNAX_PUBLISH_ENABLED: 'NO'
+      ORYNAX_MANUAL_RELEASE_AUTHORIZED: 'NO'
+      IMAGE_BUDGET_USD: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Recover all nine original paid scene renders
+        uses: actions/download-artifact@v4
+        with:
+          name: orynax-lake-bodom-45s-PUBLISHING-CANDIDATE-PRIVATE
+          run-id: 45192810076
+          github-token: ${{ github.token }}
+          path: /tmp/orynax-bodom
+      - name: Install only audio-and-FFmpeg dependencies, never Remotion
+        run: |
+          python -m pip install -q -r video_engine/requirements.txt
+          command -v ffmpeg
+          command -v ffprobe
+          test -s /tmp/orynax-bodom/2026-11-23-lake-bodom-1960-01-en/clips/s09_try1.mp4
+          test -n "$GEMINI_API_KEY"
+      - name: Regression-test reused scenes and closing frame hold
+        run: python -m pytest -q video_engine/tests/test_recover_finished_short.py
+      - name: Build deliverable with narration, score and SFX from SAVED clips
+        timeout-minutes: 12
+        run: |
+          python -m video_engine.recover_finished_short \
+            --storyboard storyboards/2026-11-23-lake-bodom-1960-01-en.json \
+            --old-run /tmp/orynax-bodom/2026-11-23-lake-bodom-1960-01-en \
+            --output /tmp/orynax-delivery
+      - name: Preserve finished private MP4 even if unrelated checks fail
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORYNAX-LAKE-BODOM-FINISHED-WITH-NEURAL-AUDIO-NO-RERENDER
+          path: |
+            /tmp/orynax-delivery/ORYNAX_LAKE_BODOM_WITH_NEURAL_AUDIO_REVIEW.mp4
+            /tmp/orynax-delivery/DELIVERY_REPORT.json
+            /tmp/orynax-delivery/run.log.jsonl
+            /tmp/orynax-delivery/audio_work/narration.wav
+          if-no-files-found: warn
+          retention-days: 14
