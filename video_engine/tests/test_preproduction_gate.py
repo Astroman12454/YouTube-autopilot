@@ -243,3 +243,18 @@ def test_invalid_visual_requirements_are_reported_not_crashed(monkeypatch):
     report=gate.check(sb)
     assert report["scenes"][0]["requirements"]["objects"]==[]
     assert report["start_authorized"] is False
+
+
+def test_current_julia_wallace_script_cannot_start_with_unprepared_scene_assets():
+    path=Path(__file__).resolve().parents[2] / "storyboards" / (
+        "2026-11-23-julia-wallace-telephone-01-en.json")
+    sb=json.loads(path.read_text(encoding="utf-8"))
+    frozen=deepcopy(sb)
+    report=gate.check(sb)
+    assert sb==frozen
+    assert report["status"]=="BLOCKED"
+    assert report["start_authorized"] is False
+    assert report["scene_count"] == 8
+    assert all(sc["not_declared"] for sc in report["scenes"])
+    assert "ASSET_BRIEF" in errors(report)
+    assert any(e.get("code")=="NVL_MISSING" for e in report["blocking"])
