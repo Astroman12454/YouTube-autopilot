@@ -74,6 +74,23 @@ jobs:
             video_engine/tests/test_production_contract.py \
             video_engine/tests/test_production_readiness.py \
             video_engine/tests/test_illustrated_violence.py
+      - name: Cheap visual storyboard proof BEFORE high-resolution render
+        timeout-minutes: 8
+        run: |
+          python -m video_engine.cheap_frames \
+            storyboards/2026-11-23-lake-bodom-1960-01-en.json \
+            --output-dir /tmp/orynax-bodom/early-visual-proof
+      - name: Make real storyboard frames available immediately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orynax-bodom-EARLY-VISUAL-PROOF-NO-VIDEO
+          path: |
+            /tmp/orynax-bodom/early-visual-proof/*.jpg
+            /tmp/orynax-bodom/early-visual-proof/*.png
+            /tmp/orynax-bodom/early-visual-proof/visual_draft_report.json
+          if-no-files-found: warn
+          retention-days: 14
       - name: Render real animated 45-second murder Short with neural voice
         timeout-minutes: 45
         run: |
@@ -139,6 +156,8 @@ jobs:
             /tmp/orynax-bodom/full-production-readiness.json
             /tmp/orynax-bodom/render.log
             /tmp/orynax-bodom/private-review/*
+            /tmp/orynax-bodom/early-visual-proof/*.jpg
+            /tmp/orynax-bodom/early-visual-proof/visual_draft_report.json
             /tmp/orynax-bodom/*/state.json
             /tmp/orynax-bodom/*/clips/*.mp4
             /tmp/orynax-bodom/*/output/manifest.json
