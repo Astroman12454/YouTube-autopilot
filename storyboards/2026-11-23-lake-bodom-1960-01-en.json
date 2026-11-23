@@ -355,6 +355,23 @@
         "camera": "dolly_in",
         "figures": [],
         "props": []
+      },
+      "visual_requirements": {
+        "recipe": "lake_campsite",
+        "props": [
+          "tent",
+          "pine",
+          "rock"
+        ],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "water_lap"
+        ],
+        "backdrop": "water",
+        "evidence_claim_ids": [
+          "c01"
+        ]
       }
     },
     {
@@ -459,6 +476,26 @@
           }
         ],
         "props": []
+      },
+      "visual_requirements": {
+        "recipe": "forest_path",
+        "props": [
+          "pine",
+          "rock",
+          "bush"
+        ],
+        "cast_ids": [
+          "camper_a",
+          "camper_b"
+        ],
+        "actions": [
+          "actor_walk"
+        ],
+        "sound_cues": [],
+        "backdrop": "forest",
+        "evidence_claim_ids": [
+          "c02"
+        ]
       }
     },
     {
@@ -551,6 +588,27 @@
           }
         ],
         "props": []
+      },
+      "visual_requirements": {
+        "recipe": "lake_campsite",
+        "props": [
+          "tent",
+          "pine",
+          "rock"
+        ],
+        "cast_ids": [
+          "camper_a"
+        ],
+        "actions": [
+          "actor_walk"
+        ],
+        "sound_cues": [
+          "water_lap"
+        ],
+        "backdrop": "water",
+        "evidence_claim_ids": [
+          "c03"
+        ]
       }
     },
     {
@@ -630,6 +688,22 @@
         "camera": "dolly_in",
         "figures": [],
         "props": []
+      },
+      "visual_requirements": {
+        "recipe": "lake_campsite",
+        "props": [
+          "tent",
+          "pine"
+        ],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "tension_swell"
+        ],
+        "backdrop": "water",
+        "evidence_claim_ids": [
+          "c04"
+        ]
       }
     },
     {
@@ -722,6 +796,24 @@
           }
         ],
         "props": []
+      },
+      "visual_requirements": {
+        "recipe": "lake_campsite",
+        "props": [
+          "tent",
+          "pine"
+        ],
+        "cast_ids": [
+          "investigator"
+        ],
+        "actions": [
+          "actor_walk"
+        ],
+        "sound_cues": [],
+        "backdrop": "water",
+        "evidence_claim_ids": [
+          "c05"
+        ]
       }
     },
     {
@@ -814,6 +906,27 @@
           }
         ],
         "props": []
+      },
+      "visual_requirements": {
+        "recipe": "lake_campsite",
+        "props": [
+          "boat",
+          "pine",
+          "rock"
+        ],
+        "cast_ids": [
+          "investigator"
+        ],
+        "actions": [
+          "actor_walk"
+        ],
+        "sound_cues": [
+          "water_lap"
+        ],
+        "backdrop": "water",
+        "evidence_claim_ids": [
+          "c06"
+        ]
       }
     },
     {
@@ -906,6 +1019,25 @@
           }
         ],
         "props": []
+      },
+      "visual_requirements": {
+        "recipe": "police_archive",
+        "props": [
+          "desk",
+          "papers",
+          "file_boxes"
+        ],
+        "cast_ids": [
+          "investigator"
+        ],
+        "actions": [],
+        "sound_cues": [
+          "paper_slide"
+        ],
+        "wall_style": "plain",
+        "evidence_claim_ids": [
+          "c07"
+        ]
       }
     },
     {
@@ -983,6 +1115,23 @@
         "camera": "pan_right",
         "figures": [],
         "props": []
+      },
+      "visual_requirements": {
+        "recipe": "courtroom",
+        "props": [
+          "podium",
+          "bench",
+          "window"
+        ],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "tension_swell"
+        ],
+        "wall_style": "paneled",
+        "evidence_claim_ids": [
+          "c08"
+        ]
       }
     },
     {
@@ -1062,6 +1211,22 @@
         "camera": "wide",
         "figures": [],
         "props": []
+      },
+      "visual_requirements": {
+        "recipe": "lake_campsite",
+        "props": [
+          "tent",
+          "pine"
+        ],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "water_lap"
+        ],
+        "backdrop": "water",
+        "evidence_claim_ids": [
+          "c09"
+        ]
       }
     }
   ],
@@ -1106,7 +1271,8 @@
     "publication_allowed": false,
     "library_case": "lake-bodom-1960",
     "test_scope": "Private first-cut publishing-candidate evaluation. Must pass sound/motion/visual QA and owner approval; NEVER autopublish.",
-    "experimental_only": true
+    "experimental_only": true,
+    "asset_preflight_required": true
   },
   "timing": "fixed"
 }
