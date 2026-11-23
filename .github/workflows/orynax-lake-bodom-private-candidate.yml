@@ -7,6 +7,10 @@ on:
         required: false
         default: ''
         type: string
+  push:
+    branches: [main]
+    paths:
+      - .github/triggers/orynax-bodom-visual-only-2026-11-23.txt
 permissions:
   contents: read
   actions: read
@@ -15,6 +19,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   render:
+    # A push is NEVER authorized to render video; only manual dispatch can.
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 70
     env:
@@ -166,5 +172,49 @@ jobs:
             /tmp/orynax-bodom/*/output/subs.srt
             /tmp/orynax-bodom/*/output/video-probe.json
             /tmp/orynax-bodom/frame_*.jpg
+          if-no-files-found: warn
+          retention-days: 14
+
+  cheap-proof:
+    # This inexpensive one-time push renders ONLY 11 still images.
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      ORYNAX_PUBLISH_ENABLED: 'NO'
+      ORYNAX_MANUAL_RELEASE_AUTHORIZED: 'NO'
+      IMAGE_BUDGET_USD: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: video_engine/render3d/package-lock.json
+      - name: Install only the visual still dependencies
+        run: |
+          python -m pip install -q opencv-python-headless PyYAML jsonschema
+          cd video_engine/render3d
+          npm ci --no-audit --no-fund
+          npm run setup:premium2d
+          npx remotion browser ensure
+      - name: Render actual set frames at quarter scale, NOT the film
+        timeout-minutes: 7
+        run: |
+          python -m video_engine.cheap_frames \
+            storyboards/2026-11-23-lake-bodom-1960-01-en.json \
+            --output-dir /tmp/orynax-bodom-visual
+      - name: Preserve all affordable storyboard images even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORYNAX-BODOM-VISUAL-PROOF-NO-VIDEO
+          path: |
+            /tmp/orynax-bodom-visual/*.jpg
+            /tmp/orynax-bodom-visual/*.png
+            /tmp/orynax-bodom-visual/visual_draft_report.json
           if-no-files-found: warn
           retention-days: 14
