@@ -46,6 +46,7 @@ def enforce(sb: dict, durations: dict[str, float]) -> dict:
     independent fail-closed gate.
     """
     from .sound_design import EVENTS
+    from .animation_director import ACTION_SOUND
     strict = bool((sb.get("provenance") or {}).get("asset_preflight_required"))
     report = {"checked": strict, "scenes": [], "added": [], "blocking": [],
               "ready_for_render": True}
@@ -75,12 +76,25 @@ def enforce(sb: dict, durations: dict[str, float]) -> dict:
                     "AUDIO_UNRENDERABLE", sid, f"Sound model is absent: {sound}"))
                 continue
             if sound not in SCENIC_CUES:
-                # A paper rustle or mechanical sound is contact, not a random
-                # transition. Director must provide both action and event.
-                if not _has_audio(fx, sound):
+                # Real contact = a matching rendered gesture AND an actual
+                # mixer event. A loose sfx entry in JSON alone is not proof.
+                live = [a for a in (anim.get("actions") or [])
+                        if isinstance(a, dict)]
+                action_proof = False
+                for action in live:
+                    reference = events_for_action(action, dur)
+                    if any(x["sound"] == sound and _has_audio(fx, sound, x["at"])
+                           for x in reference):
+                        action_proof = True
+                        break
+                    named = ACTION_SOUND.get(action.get("type"))
+                    if named and named[0] == sound and _has_audio(fx, sound):
+                        action_proof = True
+                        break
+                if not action_proof:
                     report["blocking"].append(_error(
                         "AUDIO_PHANTOM_CONTACT", sid,
-                        f"{sound}: requested without an audible visible contact action."))
+                        f"{sound}: sound is not linked to an audible visible contact action."))
                 continue
             if not _sound_source_valid(sound, sc):
                 report["blocking"].append(_error(
