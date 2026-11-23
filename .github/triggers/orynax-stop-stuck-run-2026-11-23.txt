@@ -1,1 +1,3 @@
 Cancel older hung audio assembly step via same GitHub Actions concurrency group. Preserve monthly billing allowance. No video render or upload.
+
+User-requested billing protection execution. Run the tiny stop job; no render.
