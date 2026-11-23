@@ -55,6 +55,8 @@ on:
       - video_engine/retention.py
       - video_engine/validate.py
       - video_engine/generator.py
+      - video_engine/narration.py
+      - video_engine/tests/test_av_sync_step8.py
       - video_engine/render_resume.py
       - video_engine/private_checkpoint.py
       - video_engine/cheap_frames.py
