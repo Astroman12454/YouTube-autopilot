@@ -134,14 +134,14 @@ JUDICIAL = {"convicted_final", "convicted_appealable", "on_trial", "charged", "i
 # Only prohibit visually graphic detail intended to shock. Negative prompts
 # such as "no exposed organs" are exclusions, not a request to render them.
 GRAPHIC_VISUAL_PATTERNS = (
-    r"\\b(?:exposed|visible)\\s+(?:internal\\s+)?organs?\\b",
-    r"\\b(?:exposed|spilling)\\s+(?:entrails|intestines|guts)\\b",
-    r"\\b(?:severed|dismembered)\\s+(?:head|limb|arm|leg|body)\\b",
-    r"\\b(?:dismemberment|decapitation|evisceration)\\b",
-    r"\\b(?:gushing|spurting|spraying)\\s+blood\\b",
-    r"\\b(?:open|deep)\\s+wound\\s+(?:close[ -]?up|detail)\\b",
-    r"\\b(?:photorealistic|hyperrealistic)\\s+gore\\b",
-    r"\\b(?:órganos\\s+expuestos|vísceras\\s+expuestas|desmembramiento)\\b",
+    r"\b(?:exposed|visible)\s+(?:internal\s+)?organs?\b",
+    r"\b(?:exposed|spilling)\s+(?:entrails|intestines|guts)\b",
+    r"\b(?:severed|dismembered)\s+(?:head|limb|arm|leg|body)\b",
+    r"\b(?:dismemberment|decapitation|evisceration)\b",
+    r"\b(?:gushing|spurting|spraying)\s+blood\b",
+    r"\b(?:open|deep)\s+wound\s+(?:close[ -]?up|detail)\b",
+    r"\b(?:photorealistic|hyperrealistic)\s+gore\b",
+    r"\b(?:órganos\s+expuestos|vísceras\s+expuestas|desmembramiento)\b",
 )
 
 
@@ -149,13 +149,13 @@ def graphic_visual_requests(text: str) -> list[str]:
     """Block explicit depiction requests, not harmless nouns or exclusions."""
     found = []
     for raw in GRAPHIC_VISUAL_PATTERNS:
-        pattern = re.compile(raw.replace("\\\\", "\\"), re.I)
+        pattern = re.compile(raw, re.I)
         for m in pattern.finditer(text or ""):
             # Read only the local clause preceding the phrase. "No X" must
             # not be treated as an instruction to draw X.
-            clause = re.split(r"[.;:!\\n]", text[max(0, m.start()-110):m.start()])[-1].lower()
+            clause = re.split(r"[.;:!\n]", text[max(0, m.start()-110):m.start()])[-1].lower()
             before = " ".join(clause.split()[-7:])
-            if re.search(r"\\b(?:no|without|avoid|exclude|never|not|sin|evitar)\\b(?:\\W+\\w+){0,5}\\W*$",
+            if re.search(r"\b(?:no|without|avoid|exclude|never|not|sin|evitar)\b(?:\W+\w+){0,5}\W*$",
                          before):
                 continue
             found.append(m.group(0))
