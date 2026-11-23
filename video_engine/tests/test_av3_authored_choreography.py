@@ -57,3 +57,17 @@ def test_explicit_alcatraz_raft_launch_is_still_supported():
     shot = next(s for s in sb["scenes"] if s["scene_id"] == "s09")
     actions = shot["animation"]["actions"]
     assert any(a.get("type") == "raft_launch" for a in actions), actions
+
+
+def test_rebuilt_bodom_stationary_actor_direction_prevents_slow_walk():
+    sb = _load("2026-11-23-lake-bodom-1960-02-editorial-rebuild-en.json")
+    durations = {sc["scene_id"]: sc["duration_s"] for sc in sb["scenes"]}
+    sb, report = direct(sb, durations, {}, "dread", av3_on=True)
+    assert not report.get("av3_errors"), report.get("av3_errors")
+    scenes = {sc["scene_id"]: sc for sc in sb["scenes"]}
+    for sid in ("s03", "s06"):
+        actual = {x.get("type") for x in scenes[sid]["animation"].get("actions", [])}
+        assert "actor_idle" in actual, (sid, actual)
+        assert "actor_walk" not in actual and "actor_run" not in actual, (sid, actual)
+    verified = verify_delivered_actions(sb)
+    assert verified["ready_for_render"], verified["blocking"]
