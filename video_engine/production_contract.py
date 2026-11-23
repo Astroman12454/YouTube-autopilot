@@ -101,7 +101,7 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
     if strict:
         if composer.is_file():
             renderer_keys = set(re.findall(
-                r"^\\s*([a-z][a-z0-9_]*):\\s*\\(", composer.read_text(encoding="utf-8"), re.M))
+                r"^\s*([a-z][a-z0-9_]*):\s*\(", composer.read_text(encoding="utf-8"), re.M))
         else:
             renderer_keys = set()
     actions = set(ACTOR_ACTIONS) | set(WORLD_ACTIONS) | set(SCREEN_ACTIONS)
