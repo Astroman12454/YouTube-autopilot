@@ -58,13 +58,14 @@ def build(script: dict, plan: dict) -> dict:
             # relying on an AI to invent period furniture each episode.
             # The recipe's geometry is locked; only claim-linked editorial
             # instructions may add specific actions or evidence objects.
-            if sp.get("recipe"):
+            selected_recipe = sp.get("recipe") or (sp.get("visual_requirements") or {}).get("recipe")
+            if selected_recipe:
                 from .murder_case_sets import recipe_spec
                 scene["staging"].update({
                     "setting": "generated", "spec_locked": True,
-                    "spec": recipe_spec(sp["recipe"]), "recipe_id": sp["recipe"],
+                    "spec": recipe_spec(selected_recipe), "recipe_id": selected_recipe,
                 })
-                scene["environment"]["location"] = sp.get("setting") or sp["recipe"]
+                scene["environment"]["location"] = sp.get("setting") or selected_recipe
             claim_ids = set(sen.get("claim_ids") or [])
             explicit = sp.get("visual_action")
             source_ids = {x.get("source_id") for x in script.get("sources", [])
@@ -89,6 +90,10 @@ def build(script: dict, plan: dict) -> dict:
             # The director independently verifies provenance at render time.
             if isinstance(sp.get("narrative_evidence"), dict):
                 scene["narrative_evidence"] = sp["narrative_evidence"]
+        # Research and shot planning specify the actual material that must be
+        # visible. A description alone never implies that a rig or object exists.
+        if isinstance(sp.get("visual_requirements"), dict):
+            scene["visual_requirements"] = sp["visual_requirements"]
         scenes.append(scene)
     case = dict(script["case"])
     case.setdefault("case_id", script["case_id"])
@@ -112,6 +117,7 @@ def build(script: dict, plan: dict) -> dict:
                                               "locations, props, and people may be symbolic."},
         "editorial_flags": {"minor_victim_reviewed": bool(plan.get("minor_victim_reviewed", False))},
         "provenance": {"created_by": "claude", "script_by": "chatgpt", "library_case": script["case_id"],
+                       "asset_preflight_required": True,
                        "editorial_review": "library script verified by ChatGPT; storyboard by Claude"},
         "timing": "audio_led",
     }
