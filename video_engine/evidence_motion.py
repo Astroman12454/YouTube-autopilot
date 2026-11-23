@@ -12,6 +12,23 @@ FAMILIES = {"case_file", "evidence_board", "evidence_duo", "evidence_triptych",
             "timeline", "map_pins", "archive_newspaper", "person_sheet"}
 
 
+def timeline_reveal_frames(total_frames: int, event_count: int) -> list[int]:
+    """Readable documentary chronology: exact twin of TS timelineRevealFrames.
+
+    Spread dated facts from 10% to 62% of the scene; the remaining 38%
+    displays all facts for review, rather than flashing three dates at once.
+    """
+    frames = max(1, int(total_frames))
+    n = max(0, min(4, int(event_count)))
+    if n == 0:
+        return []
+    first = max(3, math.floor(frames * .10 + .5))
+    last = max(first, math.floor(frames * .62 + .5))
+    return [first if n == 1 else
+            math.floor(first + (last - first) * i / (n - 1) + .5)
+            for i in range(n)]
+
+
 def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
     board = scene.get("board") or {}
     family = board.get("evidence_family")
@@ -38,12 +55,14 @@ def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
                 events.append({"frame": frame, "at": frame / fps,
                                "sound": sound, "gain": gain})
         nodes = (v2.get("nodes") or [])
-        if module in ("timeline_build", "map_route", "layout_explain",
-                      "media_escalation"):
-            limit = 4 if module == "timeline_build" else 3
+        if module == "timeline_build":
+            # Match the real GSAP reveal onset, not the old 13-frame cascade.
+            for frame in timeline_reveal_frames(total, len(nodes)):
+                emit(frame, "pin", .08)
+        elif module in ("map_route", "layout_explain", "media_escalation"):
             gap = 12 if module == "layout_explain" else 13
-            for i in range(min(limit, len(nodes))):
-                emit(f0 + i * gap, "pin" if module in ("timeline_build", "map_route") else "paper", .08)
+            for i in range(min(3, len(nodes))):
+                emit(f0 + i * gap, "pin" if module == "map_route" else "paper", .08)
             if module == "layout_explain" and v2.get("relations"):
                 emit(f2, "pin", .07)
             if module == "map_route" and v2.get("draw_route"):
