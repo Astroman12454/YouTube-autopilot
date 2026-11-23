@@ -297,6 +297,19 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         manifest["warnings"].append(
             f"{x['code']} {x['scene_id']}: {x['detail']}")
 
+    # Word-timed reveal *intent* is checked before any TTS or video budget.
+    # Only an existing, physically drawable item with a verified local claim
+    # can receive a camera attention shift.
+    from .reveal_timing import preflight as reveal_preflight
+    reveal_pre = reveal_preflight(sb)
+    manifest["reveal_preproduction"] = reveal_pre
+    if reveal_pre["blocking"]:
+        manifest["errors"] = [
+            f"{x['code']}: {x['scene_id']}: {x['detail']}"
+            for x in reveal_pre["blocking"]]
+        log.log("reveal_preproduction_block", errors=manifest["errors"])
+        return finish("review_required")
+
     # Entire-episode visual narrative gate: no three identical pictures
     # in a row, even if each scene passes its isolated geometry audit.
     # Runs before voice, paid AI assets and Remotion.
@@ -499,6 +512,27 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
             manifest["errors"] = [f"evidence scene compilation failed: {str(err)[:240]}"]
             log.log("evidence_scene_error", errors=manifest["errors"])
             return finish("review_required")
+
+    # Actual word-level timing only exists after the approved narration
+    # synthesis. Resolve each authored attention pivot to those spoken words.
+    # Preserve director-authored cameras, actor trajectories and sound events.
+    from .reveal_timing import apply as apply_reveals
+    _reveal_words = anim_dir.load_words(run_dir / "work") if (
+        anim_dir.enabled(cfg) and provider.name == "render3d") else {}
+    _reveal_durations = {
+        sp.scene_id: sp.timeline_s or sp.duration_s for sp in plan.scenes}
+    _authored = (manifest.get("animation") or {}).get(
+        "authored_animation_scene_ids", [])
+    timed_attention = apply_reveals(
+        sb, _reveal_words, _reveal_durations,
+        lead=SEGMENT_LEAD_S, protected_scene_ids=_authored)
+    manifest["timed_attention"] = timed_attention
+    if timed_attention["blocking"] and provider.name != "mock":
+        manifest["errors"] = [
+            f"{x['code']}: {x['scene_id']}: {x['detail']}"
+            for x in timed_attention["blocking"]]
+        log.log("timed_attention_block", errors=manifest["errors"])
+        return finish("review_required")
 
     # The renderer must actually receive the walk/take/gesture that research
     # specified. A successful catalog lookup is not proof of a real animation.

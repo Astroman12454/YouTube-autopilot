@@ -137,6 +137,7 @@ def build(script: dict, plan: dict) -> dict:
         "provenance": {"created_by": "claude", "script_by": "chatgpt", "library_case": script["case_id"],
                        "asset_preflight_required": True,
                        "visual_story_direction_required": plan.get("direction_contract_version") == 2,
+                       "reveal_timing_required": plan.get("reveal_contract_version") == 1,
                        "editorial_review": "library script verified by ChatGPT; storyboard by Claude"},
         "timing": "audio_led",
     }
@@ -160,6 +161,9 @@ def main() -> None:
     from .semantic_story import direct as direct_story
     sb, report["semantic_story_direction"] = direct_story(sb)
     report["blocking"].extend(report["semantic_story_direction"]["blocking"])
+    from .reveal_timing import preflight as preflight_reveals
+    report["timed_reveal_direction"] = preflight_reveals(sb)
+    report["blocking"].extend(report["timed_reveal_direction"]["blocking"])
     Path(a.out).write_text(json.dumps(sb, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     Path(a.out + ".preproduction.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

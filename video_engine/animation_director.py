@@ -892,6 +892,8 @@ def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list
                                  "ambient": a["ambient"], "bed": a.get("bed"),
                                  **({"atmos": [e["type"] for e in a.get("atmos", [])], "av3_sfx": sum(1 for e in a["sfx"] if e.get("av3"))} if a.get("av3") else {})}
         report["actions_total"] += len(a["actions"])
+    report["authored_animation_scene_ids"] = sorted(
+        x for x in authored_animation_ids if isinstance(x, str))
     report["repeated"] = {k: v for k, v in used.items() if v > 2}
     report["custody_expired"] = expired_owners
     from .shot_continuity import audit_episode

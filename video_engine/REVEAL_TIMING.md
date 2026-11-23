@@ -1,0 +1,55 @@
+# ORYNAX — revelaciones narradas y dirigidas por palabra
+
+**Qué cambia respecto al director existente:** este ya sincroniza algunas
+acciones con palabras y anima fichas documentales. La nueva capa permite
+elegir deliberadamente cuándo la cámara dirige la atención a un elemento
+físico importante, *dentro* de una reconstrucción, sin que se confunda
+una panorámica con una aparición inventada de pruebas.
+
+Ejemplo de plan de producción:
+
+```json
+{
+  "reveal_contract_version": 1,
+  "shots": {
+    "s03": {
+      "visual_story": {
+        "role": "discovery",
+        "subject": {"kind": "prop", "id": "tent"},
+        "claim_ids": ["c03"],
+        "why_this_image": "The existing tent establishes the recorded campsite.",
+        "reveal_beats": [
+          {
+            "mode": "camera_attention",
+            "trigger": "tent",
+            "subject": {"kind": "prop", "id": "tent"},
+            "claim_id": "c03"
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
+1. **Antes de TTS:** un preflight requiere que el texto diga exactamente
+   `trigger`, que el hecho esté verificado y que el sujeto dibujable
+   exista en el decorado. Máximo dos cambios de atención por escena y
+   al menos uno por episodio que opte por este sistema.
+2. **Tras la voz:** calcula el instante con `words.json`, verificando la
+   frase contigua en vez de adivinar el momento por su longitud. La
+   cámara conserva el contexto hasta justo antes de la palabra y hace
+   un acercamiento limitado al objeto cuando se menciona.
+3. **Restricciones:** nunca sustituye seguimiento de actores, coreografía
+   manual, movimientos físicos ni sonidos. Si falta sincronización o
+   el encuadre no es seguro, bloquea la producción para revisión.
+4. **Sin pruebas falsas:** el objeto **ya está dibujado** durante el
+   plano; se mueve la atención, no aparece una prueba o un sospechoso.
+   Los módulos `evidence_motion` de documentos conservan su trabajo.
+5. **Salida:** `manifest.reveal_preproduction` y
+   `manifest.timed_attention`, con tiempos de voz y fotogramas clave.
+
+Código: `video_engine/reveal_timing.py`.
+Pruebas sin vídeo: `pytest -q video_engine/tests/test_reveal_timing.py`.
+
+**La generación/publicación de vídeos sigue prohibida hasta autorización.**

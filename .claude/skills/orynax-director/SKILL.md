@@ -72,3 +72,21 @@ Before production, inspect semantic_story.direction via story_builder's
 preproduction report. If a subject is absent, build an actual model with its
 appropriate provenance or redesign the shot; do not fall back to repeated offices.
 No video generation or release without explicit owner instruction.
+
+## Timed reveals (camera attention, not fabricated evidence)
+
+For new *visually directed* plans optionally set "reveal_contract_version":1.
+Use one or two "visual_story.reveal_beats" for the entire episode, only when
+there is an existing distinctive modelled prop. More scenes need not have reveals.
+Each beat must provide mode "camera_attention", trigger (an exact phrase in that
+scene's narrated English words), subject {"kind":"prop","id":"tent"}, and a
+claim_id verified by the same scene. Do not claim the object appears from
+nowhere: the change is a timed shift of camera attention to an existing prop.
+Never schedule an attention camera over an actor's real walk, take, run, or an
+author-written camera animation. The film engine resolves cue onset using
+real voice word alignment after narration, not text-length guesses. Too-early
+cues, missing words, poor geometry or overlapping cues block new production.
+Existing evidence_board/document animations remain handled by evidence_motion;
+never overlay or double-sound a separate evidence module.
+
+No new videos may be rendered or uploaded until explicitly requested.
