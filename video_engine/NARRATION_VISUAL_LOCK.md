@@ -116,3 +116,45 @@ storyboard; no se inventan acciones, pruebas, rostros ni material de archivo.
 ```sh
 python -m pytest -q video_engine/tests/test_narration_visual_lock.py
 ```
+
+## Dirección temporal y montaje sincronizado (v2)
+
+El **audio real** es el reloj del montaje, no los porcentajes de la toma.
+`narration_choreography.apply` lee las palabras reconocidas directamente por
+Whisper y convierte `narration_visual_lock.beats[].anchors` en acciones sobre
+los elementos que **ya existen** en el renderizador.
+
+- `kind=evidence_node`: el texto, nota, documento o fecha concreta entra
+  al llegar su palabra. El sonido de la ficha reproduce el mismo fotograma.
+- `kind=evidence_relation`: `id` usa `nodo_origen:nodo_destino`; un
+  vínculo documental solo aparece cuando se narra la relación verificable,
+  nunca por un retraso genérico fijo.
+- `kind=prop`: la cámara se desplaza hacia la geometría existente cuando
+  el narrador menciona el objeto, sin generar ni mover artificialmente un
+  objeto o una persona.
+- `trigger` es opcional y contiene palabras literales de esa oración:
+  `"phone call"`, `"did not exist"`, `"specific connection"`. Sin
+  `trigger`, se utiliza el **primer término confirmado** de la frase.
+- No se añaden acciones de actor por una palabra sin prueba. Los movimientos
+  físicos ya coreografiados conservan su cámara y las verificaciones de
+  colisiones y sonidos existentes.
+
+Bloqueos adicionales:
+`CHOREO_UNVERIFIED_AUDIO` (alineación aproximada),
+`CHOREO_TRIGGER_UNCONFIRMED` (marca interpolada),
+`CHOREO_NO_READING_HOLD` (dato sin tiempo de lectura),
+`CHOREO_OVERLAP` (dos conceptos simultáneos sin dirección concreta),
+`CHOREO_UNSPOKEN_NODE` (prueba en pantalla no narrada),
+`CHOREO_UNTIMED_RELATION` (enlace sin frase),
+`CHOREO_PREMATURE_RELATION` (conexión antes de explicar sus componentes),
+`CHOREO_PHYSICAL_CONFLICT` (movimiento de cámara incompatible).
+
+Varios **segmentos de TTS independientes** dentro de una toma aún requieren
+marcas absolutas verificadas: el motor bloquea ese supuesto y pide unir las
+oraciones en un único segmento o aportar offsets reales, en lugar de
+utilizar una estimación que desincronice el montaje.
+
+Pruebas sin render:
+```sh
+python -m pytest -q video_engine/tests/test_narration_choreography.py
+```
