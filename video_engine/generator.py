@@ -277,6 +277,20 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         log.log("storyboard_invalid", errors=err.errors)
         return finish("invalid")
 
+    # Complete production readiness: art, source claims, cast, geometry,
+    # action rigs, audio and any forbidden catalog fallback before paid work.
+    if (sb.get("provenance") or {}).get("asset_preflight_required"):
+        from .production_readiness import run as readiness_run
+        sb, production_readiness = readiness_run(sb)
+        manifest["production_readiness"] = production_readiness
+        if production_readiness["blocking"]:
+            manifest["errors"] = [
+                f"{x.get('code')}: {x.get('scene_id','?')}: {x.get('detail')}"
+                for x in production_readiness["blocking"]
+            ]
+            log.log("full_production_readiness_block", errors=manifest["errors"])
+            return finish("invalid")
+
     # Research-to-production contract: enrich only researched, non-incriminating
     # scenery. A missing model, subject, physical action or background is an
     # actionable failure BEFORE Gemini, Remotion or GitHub runner minutes are spent.

@@ -50,7 +50,14 @@ jobs:
           npx remotion browser ensure
       - name: Gate source attribution, physical scenes and visual storyboard
         run: |
-          python -m pytest -q video_engine/tests/test_lake_bodom_publishing_candidate.py video_engine/tests/test_production_contract.py
+          python -m video_engine.production_readiness \
+            storyboards/2026-11-23-lake-bodom-1960-01-en.json \
+            --report /tmp/orynax-bodom/full-production-readiness.json
+          python -m pytest -q \
+            video_engine/tests/test_lake_bodom_publishing_candidate.py \
+            video_engine/tests/test_production_contract.py \
+            video_engine/tests/test_production_readiness.py \
+            video_engine/tests/test_illustrated_violence.py
       - name: Render real animated 45-second murder Short with neural voice
         timeout-minutes: 45
         run: |
@@ -107,6 +114,7 @@ jobs:
           name: orynax-lake-bodom-45s-PUBLISHING-CANDIDATE-PRIVATE
           path: |
             /tmp/orynax-bodom/preproduction-report.json
+            /tmp/orynax-bodom/full-production-readiness.json
             /tmp/orynax-bodom/render.log
             /tmp/orynax-bodom/*/output/manifest.json
             /tmp/orynax-bodom/*/output/final.mp4
