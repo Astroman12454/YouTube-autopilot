@@ -29,6 +29,11 @@ def test_lake_bodom_source_gate_and_acquittal():
     assert len(sources) >= 2
     assert all(x["source_ids"] and set(x["source_ids"]) <= sources.keys()
                for x in claims.values())
+    # Independent publications corroborate the missing weapon; the
+    # preserved tent is also documented by the Finnish Police Museum itself.
+    assert len({sources[s]["independence_group"] for s in claims["c06"]["source_ids"]}) >= 2
+    assert any(sources[s].get("primary") for s in claims["c07"]["source_ids"])
+    assert "police_museum_2023" in sources
     assert "acquitted" in sb["narration"]["full_text"].lower()
     assert "guilty" not in sb["narration"]["full_text"].lower()
     assert sb["style"]["violence_level"] == "none"
