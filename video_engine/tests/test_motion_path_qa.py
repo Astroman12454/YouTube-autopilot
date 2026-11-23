@@ -48,8 +48,8 @@ def test_actor_can_approach_desk_without_traversing_it():
     assert rep["safe_for_render"], rep
 
 
-def test_midground_actors_may_pass_background_architecture():
-    rep=report(scene(object_layer="back"))
+def test_midground_actors_may_pass_different_depth_foreground_architecture():
+    rep=report(scene(object_layer="front"))
     assert rep["safe_for_render"]
     assert "PATH_SOLID_CROSSING" not in codes(rep)
 
@@ -61,7 +61,7 @@ def test_ambiguous_legacy_motion_requires_review_not_blocking():
 
 
 def test_follow_camera_tracks_authored_scroll_walk_just_over_six_percent():
-    sc=scene(start=.35,end=.43,object_layer="back")
+    sc=scene(start=.35,end=.43,object_layer="front")
     anim=deepcopy(sc["animation"])
     result=_follow_actor_camera(anim,5,False)
     assert result["pattern"]=="follow_actor"
@@ -70,7 +70,7 @@ def test_follow_camera_tracks_authored_scroll_walk_just_over_six_percent():
 
 
 def test_hold_camera_is_editorial_review_only():
-    rep=report(scene(start=.2,end=.8,object_layer="back",camera_pattern="hold"))
+    rep=report(scene(start=.2,end=.8,object_layer="front",camera_pattern="hold"))
     assert "PATH_CAMERA_NOT_TRACKING" in codes(rep)
     assert rep["safe_for_render"]
 
