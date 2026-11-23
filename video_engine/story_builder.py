@@ -135,6 +135,9 @@ def main() -> None:
     # audit the actual scenes BEFORE submitting them to video rendering.
     from .production_contract import prepare
     sb, report = prepare(sb)
+    from .visual_progression import audit as audit_visual_progression
+    report["episode_visual_progression"] = audit_visual_progression(sb)
+    report["blocking"].extend(report["episode_visual_progression"]["blocking"])
     Path(a.out).write_text(json.dumps(sb, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     Path(a.out + ".preproduction.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

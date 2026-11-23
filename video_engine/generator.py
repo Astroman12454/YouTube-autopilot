@@ -279,6 +279,23 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     log.log("asset_preproduction_pass", scenes=len(asset_report["scenes"]),
             required=asset_report["required"])
 
+    # Entire-episode visual narrative gate: no three identical pictures
+    # in a row, even if each scene passes its isolated geometry audit.
+    # Runs before voice, paid AI assets and Remotion.
+    from .visual_progression import audit as audit_visual_progression
+    progression = audit_visual_progression(sb)
+    manifest["visual_progression"] = progression
+    if progression["blocking"] and not plan_only:
+        manifest["errors"] = [
+            f"{item['code']}: {item['scene_id']}: {item['detail']}"
+            for item in progression["blocking"]
+        ]
+        log.log("visual_progression_block", errors=manifest["errors"])
+        return finish("review_required")
+    for finding in progression["review"]:
+        manifest["warnings"].append(
+            f"{finding['code']} {finding['scene_id']}: {finding['detail']}")
+
     # v2 evidence is mandatory fact-first: validate now, before image, voice,
     # storyboard replacement or render can spend credits. An invalid scene
     # cannot fall back to a generic red-string board or blank card.

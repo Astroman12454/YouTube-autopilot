@@ -22,6 +22,11 @@ def _features(post):
     if hook:tags.append("hook:"+str(hook))
     variant=post.get("visual_variant")
     if variant:tags.append("visual:"+str(variant)[:50])
+    # Use only measured, age-matched observations. Visual buckets are
+    # descriptive associations, never predictions or automatic edit orders.
+    for key, value in (post.get("visual_progression_features") or {}).items():
+        if key in ("exterior_mix", "actor_action_mix", "location_mix", "camera_mix") and isinstance(value, str):
+            tags.append("story_visual:" + key + ":" + value[:40])
     scenes=post.get("scene_types") or []
     for kind in set(scenes):
         tags.append("scene:"+str(kind))

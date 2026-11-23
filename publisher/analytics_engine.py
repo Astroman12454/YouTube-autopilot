@@ -170,6 +170,7 @@ def analyze(snapshots,editorials=None,asof=None,durations=None,manifest_meta=Non
             "narrative_variant":production.get("narrative_variant"),
             "visual_variant":production.get("visual_variant"),
             "scene_types":production.get("scene_types"),
+            "visual_progression_features":production.get("visual_progression_features"),
             "narrative_modules":production.get("narrative_modules"),
             "case_id":production.get("case_id"),
             "avg_watch_ratio":watch_ratio(metrics,durations.get(episode) or production.get("video_duration_s")),
@@ -376,6 +377,7 @@ def main():
                     "visual_variant":(man.get("engine") or {}).get("visual_variant"),
                     "narrative_modules":(man.get("engine") or {}).get("narrative_modules"),
                     "scene_types":(man.get("engine") or {}).get("scene_types"),
+                    "visual_progression_features":(man.get("visual_progression") or {}).get("features"),
                     "case_id":(man.get("case") or {}).get("case_id"),
                 }
             except (ValueError,KeyError,TypeError):
