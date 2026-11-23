@@ -85,3 +85,13 @@ def test_bad_shape_rejected_instead_of_fabricating_numbers():
         assert False
     except ValueError:
         pass
+
+
+def test_fractional_cut_samples_after_true_cut_not_previous_frame():
+    # 5.06 seconds means 5.125 is the first 8-fps sample after the cut.
+    # With round() index=40, a pre-cut frame might be labelled 'after'.
+    img=np.full((84,8,8,3),100,dtype=np.uint8)
+    img[41:,:,:]=205
+    r=analyze_frames(img,[("a",0,5.06),("b",5.06,5)],story())
+    assert not r["passed"],r
+    assert "CUT_EXPOSURE_JUMP" in codes(r)
