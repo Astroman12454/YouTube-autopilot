@@ -1,0 +1,322 @@
+"""Audio-driven shot choreography for ORYNAX source-locked true crime.
+
+Turns each verified narration_visual_lock sentence/anchor into a real,
+word-aligned cue, not a generic music-video timestamp.
+
+- Evidence node: set its real Remotion animation/reveal frame (and matched SFX).
+- Physical prop: safely move the EXISTING camera to the actual prop geometry.
+- No speculative objects, actions, AI, editing of sourced claims, TTS or render.
+- Require verified word alignment. Fail closed and edit *atomically*.
+- Existing explicit actor action, tracked camera or manually authored motion
+  always wins: report a conflict, never overwrite it.
+
+This is within-shot editorial choreography, NOT an invented physical reenactment
+or a claim to verify final pixels. The owner reviews the rendered MP4 separately.
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+import math
+import re
+
+from .animation_director import _safe_camera_keys
+from .camera_intent import subject_focus
+from .narration_visual_lock import audit as audit_visual, sentences
+
+FPS = 30
+TRANSITION_S = 0.42
+MIN_HOLD_S = 0.55
+MIN_DIFFERENT_CUES_S = 0.53
+MOVING_ACTORS = frozenset({
+    "actor_walk", "actor_run", "actor_take", "actor_stash",
+    "actor_door", "actor_window", "figure_walk", "figures_cross",
+})
+# The node id (not a guessed page position) is the only routing identifier.
+SUPPORTED_MODULES = frozenset({
+    "timeline_build", "map_route", "document_reveal", "call_trace",
+    "object_reveal", "layout_explain", "real_connection_board",
+    "contradiction_compare", "media_escalation", "unsolved_questions",
+})
+
+
+def _problem(code: str, sid: str, detail: str) -> dict:
+    return {"code": code, "scene_id": sid, "detail": detail}
+
+
+def _tokens(value: object) -> list[str]:
+    return re.findall(r"[a-z0-9]+", str(value or "").lower())
+
+
+def _items(words) -> list[dict]:
+    result = []
+    for index, pair in enumerate(words):
+        if not isinstance(pair, (list, tuple)) or len(pair) < 2:
+            continue
+        try:
+            onset = float(pair[0])
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(onset) or onset < 0:
+            continue
+        for token in _tokens(pair[1]):
+            result.append({"token": token, "t": onset, "word_index": index})
+    return result
+
+
+def _at(items: list[dict], phrase: str, *, after: int = 0):
+    needed = _tokens(phrase)
+    if not needed:
+        return None
+    for i in range(after, len(items)-len(needed)+1):
+        if [x["token"] for x in items[i:i+len(needed)]] == needed:
+            return i, i + len(needed)
+    return None
+
+
+def _camera_key(t: float, zoom: float, x: float, y: float, ease="linear") -> dict:
+    return {"t": round(t, 3), "zoom": zoom, "x": round(x, 1),
+            "y": round(y, 1), "ease": ease}
+
+
+def _focus(scene: dict, prop: str) -> tuple[float, float] | None:
+    st = scene.get("staging") or {}
+    spec = st.get("spec") or {}
+    if st.get("setting") != "generated":
+        return None
+    matches = [it for it in spec.get("items") or []
+               if isinstance(it, dict) and it.get("type") == prop]
+    if len(matches) != 1:
+        return None
+    focus = subject_focus({
+        "staging": {"setting": "generated", "spec": spec,
+                    "brief": {"primary_subject": prop}}})
+    if not isinstance(focus, dict) or focus.get("type") != prop:
+        return None
+    x, y = focus.get("x"), focus.get("y")
+    if not isinstance(x, (int, float)) or not isinstance(y, (int, float)):
+        return None
+    return float(x), float(y)
+
+
+def apply(sb: dict, words_by_scene: dict, durations: dict, *,
+          alignment_method: str | None, confirmed_by_scene: dict | None = None,
+          lead: float = 0.12, fps: int = FPS,
+          protected_scene_ids=()) -> dict:
+    """Apply verified word-synced evidence entrances and safe physical camera.
+
+    Do not infer temporal positions from words-per-minute or authored scene
+    duration. Failed episode -> NO changes anywhere, including prior scenes.
+    """
+    result = {"version": 1, "required": bool((sb.get("provenance") or {}).get(
+                  "narration_visual_lock_required")),
+              "policy": "spoken_word_controls_visible_event",
+              "blocking": [], "review": [], "scenes": [], "changed": 0,
+              "publication_authorized": False,
+              "requires_actual_video_review": True}
+    if not result["required"]:
+        result["ready_for_render"] = True
+        return result
+
+    pre = audit_visual(sb, phase="delivered")
+    if pre["blocking"]:
+        result["blocking"].extend(pre["blocking"])
+        result["ready_for_render"] = False
+        return result
+    if alignment_method != "whisper":
+        result["blocking"].append(_problem(
+            "CHOREO_UNVERIFIED_AUDIO", "episode",
+            "Exact narration-to-video timing needs measured Whisper word positions."))
+        result["ready_for_render"] = False
+        return result
+    confirmed_by_scene = confirmed_by_scene or {}
+    protected = set(protected_scene_ids or ())
+    by_scene = defaultdict(list)
+    for seg in (sb.get("narration") or {}).get("segments") or []:
+        if isinstance(seg, dict):
+            by_scene[seg.get("scene_id")].append(seg)
+    prepared = []
+    for sc in sb.get("scenes") or []:
+        sid = sc.get("scene_id")
+        spans = [phrase for seg in by_scene.get(sid, [])
+                 for phrase in sentences(seg.get("text"))]
+        if not spans:
+            continue
+        cues = (sc.get("narration_visual_lock") or {}).get("beats") or []
+        duration = durations.get(sid)
+        try:
+            duration = float(duration)
+        except (TypeError, ValueError):
+            duration = 0
+        if not math.isfinite(duration) or not 2.2 <= duration <= 15:
+            result["blocking"].append(_problem(
+                "CHOREO_DURATION", sid, "Invalid measured audio-led shot duration."))
+            continue
+        items = _items(words_by_scene.get(sid) or [])
+        confirmed = confirmed_by_scene.get(sid) or set()
+        if not items or not confirmed:
+            result["blocking"].append(_problem(
+                "CHOREO_NO_WORDS", sid,
+                "Missing direct measured audio word timestamps; no guessed cues."))
+            continue
+        cursor = 0
+        events = []
+        failed = False
+        for phrase, beat in zip(spans, cues):
+            match = _at(items, phrase, after=cursor)
+            if match is None:
+                result["blocking"].append(_problem(
+                    "CHOREO_PHRASE_NOT_FOUND", sid,
+                    "Full narrated sentence does not match the measured word transcript."))
+                failed = True
+                break
+            start, end = match
+            cursor = end
+            for anchor in beat.get("anchors") or []:
+                trigger = anchor.get("trigger") or phrase
+                found = _at(items[:end], trigger, after=start)
+                if found is None or found[1] > end:
+                    result["blocking"].append(_problem(
+                        "CHOREO_TRIGGER_NOT_FOUND", sid,
+                        f"Spoken trigger {trigger!r} is not measured in its own sentence."))
+                    failed = True
+                    break
+                begin, stop = found
+                # All trigger words must be independent direct audio matches.
+                # Interpolated Whisper word timings are not reliable cut cues.
+                if any(items[k]["word_index"] not in confirmed
+                       for k in range(begin, stop)):
+                    result["blocking"].append(_problem(
+                        "CHOREO_TRIGGER_UNCONFIRMED", sid,
+                        f"Word cue {trigger!r} was interpolated, not confirmed."))
+                    failed = True
+                    break
+                at = lead + items[begin]["t"]
+                if not 0 <= at <= duration-(TRANSITION_S+MIN_HOLD_S):
+                    result["blocking"].append(_problem(
+                        "CHOREO_NO_READING_HOLD", sid,
+                        "Narrated cue leaves no time for its actual visual entrance and reading."))
+                    failed = True
+                    break
+                events.append({
+                    "at": round(at, 3),
+                    "frame": max(0, math.floor(at*fps + .5)),
+                    "claim_id": anchor["claim_id"],
+                    "function": anchor["function"],
+                    "kind": anchor["kind"],
+                    "id": anchor["id"],
+                    "trigger": trigger,
+                    "spoken_phrase": phrase,
+                })
+            if failed:
+                break
+        if failed:
+            continue
+        events.sort(key=lambda x: (x["at"], x["kind"], x["id"]))
+        for left, right in zip(events, events[1:]):
+            if (right["at"]-left["at"] < MIN_DIFFERENT_CUES_S
+                    and (left["kind"], left["id"]) != (right["kind"], right["id"])):
+                result["blocking"].append(_problem(
+                    "CHOREO_OVERLAP", sid,
+                    "Two different visual subjects would enter too close together; "
+                    "author separate spoken triggers or split the shot."))
+                failed = True
+                break
+        if failed:
+            continue
+
+        v2 = (sc.get("board") or {}).get("narrative_v2") or {}
+        physical = [e for e in events if e["kind"] == "prop"]
+        evidence = [e for e in events if e["kind"] == "evidence_node"]
+        proposed = {}
+        if evidence:
+            if v2.get("module") not in SUPPORTED_MODULES:
+                result["blocking"].append(_problem(
+                    "CHOREO_MODULE", sid, "No renderer for these word-aligned evidence cues."))
+                continue
+            node_ids = {n.get("id") for n in v2.get("nodes") or []
+                        if isinstance(n, dict)}
+            if any(e["id"] not in node_ids for e in evidence):
+                result["blocking"].append(_problem(
+                    "CHOREO_MISSING_NODE", sid,
+                    "A spoken evidence ID disappeared from the final Remotion source."))
+                continue
+            proposed["narration_cues"] = [
+                {"node_id": e["id"], "frame": e["frame"],
+                 "function": e["function"], "claim_id": e["claim_id"]}
+                for e in evidence]
+        if physical:
+            animation = sc.get("animation")
+            if not isinstance(animation, dict):
+                result["blocking"].append(_problem(
+                    "CHOREO_NO_ANIMATION", sid,
+                    "The renderer has no physical camera animation to synchronize."))
+                continue
+            actions = animation.get("actions") or []
+            if (sid in protected or animation.get("pattern") == "follow_actor"
+                    or any(isinstance(a, dict) and a.get("type") in MOVING_ACTORS
+                           for a in actions)):
+                result["blocking"].append(_problem(
+                    "CHOREO_PHYSICAL_CONFLICT", sid,
+                    "Do not overwrite authored camera moves or actual actor movement."))
+                continue
+            already = sc.get("timed_attention") or []
+            if already:
+                # The older, separately verified word-timed camera is a
+                # legitimate implementation ONLY if it covers these subjects.
+                if not all(any(
+                        old.get("subject") == e["id"]
+                        and old.get("claim_id") == e["claim_id"]
+                        and abs(old.get("narrated_onset_s", -99) - e["at"]) <= .35
+                        for old in already) for e in physical):
+                    result["blocking"].append(_problem(
+                        "CHOREO_CAMERA_CONFLICT", sid,
+                        "Existing authored word-timed camera covers different evidence."))
+                    continue
+            else:
+                keys = [_camera_key(0, 1.07, 0, 0)]
+                last = (0.0, 0.0, 1.07)
+                bad = False
+                for e in physical:
+                    point = _focus(sc, e["id"])
+                    if point is None:
+                        result["blocking"].append(_problem(
+                            "CHOREO_NO_FOCUS", sid,
+                            f"{e['id']} has no unique safe physical camera position."))
+                        bad = True
+                        break
+                    px, py = point
+                    target_x, target_y = ((px-.5)*1080*.43, (py-.55)*1920*.28)
+                    keys.append(_camera_key(e["at"], last[2], last[0], last[1]))
+                    keys.append(_camera_key(e["at"]+TRANSITION_S, 1.28,
+                                            target_x, target_y, "inOut"))
+                    last = (target_x, target_y, 1.28)
+                if bad:
+                    continue
+                keys.append(_camera_key(duration, last[2], last[0], last[1]))
+                safe = _safe_camera_keys(keys, duration)
+                if len(safe) != len(keys):
+                    result["blocking"].append(_problem(
+                        "CHOREO_CAMERA_KEYS", sid,
+                        "Physical camera keyframes collide after portrait safety checks."))
+                    continue
+                proposed["camera"] = safe
+        prepared.append((sc, v2, proposed, events))
+    if result["blocking"]:
+        result["discarded_prepared_scenes"] = len(prepared)
+        result["ready_for_render"] = False
+        return result
+    for sc, v2, proposed, events in prepared:
+        if "narration_cues" in proposed:
+            v2["narration_cues"] = proposed["narration_cues"]
+        if "camera" in proposed:
+            sc["animation"]["camera"] = proposed["camera"]
+            sc["animation"]["pattern"] = "narration_focused"
+        sc["narration_choreography"] = events
+        result["scenes"].append({
+            "scene_id": sc["scene_id"],
+            "word_synced_events": len(events),
+            "visuals": [(x["kind"], x["id"], x["frame"]) for x in events],
+        })
+    result["changed"] = len(prepared)
+    result["ready_for_render"] = True
+    return result
