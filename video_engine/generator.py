@@ -504,6 +504,36 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
             and sb["narration"].get("segments")):
         audio_led_timing(sb, plan, cfg, run_dir, allow_voice_fallback, log, state, manifest)
 
+    # The final WAV must exist BEFORE spending forty minutes rendering
+    # scenes. Formerly fixed-timing episodes waited until all nine scenes
+    # passed a visual gate, so a late aesthetic issue left users with only
+    # silent clips. This also provides real timings for visual gestures.
+    if (provider.name == "render3d" and sb["narration"].get("segments")
+            and not plan_only and sb.get("timing") != "audio_led"):
+        starts, cursor = {}, 0.0
+        for scene_plan in plan.scenes:
+            starts[scene_plan.scene_id] = round(cursor, 3)
+            cursor += scene_plan.timeline_s
+        try:
+            early_voice = build_narration(
+                sb, cfg, run_dir / "work", starts, cursor,
+                allow_voice_fallback, log, state)
+            manifest["voice_preflight"] = {
+                "present": early_voice.path.is_file(),
+                "engines": list(dict.fromkeys(early_voice.engines)),
+                "overflow": early_voice.overflow,
+                "audio_saved_before_render": True,
+            }
+            if early_voice.overflow:
+                manifest["errors"] = [
+                    "Narration exceeds the planned visual timeline; edit pacing before expensive rendering."
+                ]
+                return finish("review_required")
+        except Exception as err:
+            manifest["errors"] = ["Required narration failed BEFORE scene render: " + str(err)[:250]]
+            log.log("voice_pre_render_block", errors=manifest["errors"])
+            return finish("review_required")
+
     # escenas vivas: cámara, acciones sincronizadas con la palabra que las motiva, ambiente y sonido
     from . import animation_director as anim_dir
     if anim_dir.enabled(cfg) and provider.name == "render3d":
