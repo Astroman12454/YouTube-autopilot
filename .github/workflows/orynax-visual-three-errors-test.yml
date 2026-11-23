@@ -23,6 +23,8 @@ on:
       - video_engine/murder_case_sets.py
       - video_engine/scene_catalog.py
       - video_engine/animation_director.py
+      - video_engine/av3.py
+      - video_engine/tests/test_av3_authored_choreography.py
       - video_engine/production_contract.py
       - video_engine/production_readiness.py
       - video_engine/validate.py
@@ -105,6 +107,7 @@ jobs:
             video_engine/tests/test_actor2d.py \
             video_engine/tests/test_stage_guard.py \
             video_engine/tests/test_av3.py \
+            video_engine/tests/test_av3_authored_choreography.py \
             video_engine/tests/test_premium2d_integration.py \
             video_engine/tests/test_asset_library.py \
             video_engine/tests/test_retention_qa.py \
