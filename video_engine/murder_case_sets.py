@@ -154,6 +154,18 @@ RECIPE_SPECS = {
                         it("chair", "back", .15, .65), it("chair", "back", .85, .65),
                         it("window", "wall", .21, .62, .29)],
                        wall="paneled", fixture="window", fixture_x=.21),
+    "chess_message": room([
+        it("chess_table", "mid", .53, .77),
+        it("written_message_envelope", "mid", .53, .9),
+        it("chair", "back", .15, .65),
+        it("window", "wall", .21, .62, .29)],
+        wall="paneled", fixture="window", fixture_x=.21),
+    "diary_desk": room([
+        it("desk", "mid", .55, .89),
+        it("period_diary", "mid", .55, .82),
+        it("window", "wall", .22, .65, .28),
+        it("bookshelf", "back", .88, .45)],
+        wall="paneled", fixture="window", fixture_x=.22),
     "letter_desk": room([it("desk", "mid", .56, .86),
                          it("sealed_envelope", "mid", .56, .74),
                          it("window", "wall", .2, .65, .28)],
