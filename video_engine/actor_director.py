@@ -203,8 +203,26 @@ def _cam(dur: float, z0: float, z1: float, fx: float, fy: float, t_push: float) 
             {"t": round(dur, 2), "zoom": z1, "x": round(ox, 1), "y": round(oy, 1), "ease": "inOut"}]
 
 
-def _floor_sound(setting: str) -> str:
-    """El material de la pisada depende del suelo, no de un SFX global de gravilla."""
+def _floor_sound(setting: str, spec: dict | None = None) -> str:
+    """Choose footsteps from the *rendered floor*, not a generic set name.
+
+    Auto-built sets use staging.setting="generated" for forests, lakes, paved
+    streets and rooms. The old string lookup made ALL those steps sound like
+    wooden floors. Dry grass/sand/earth = soft, wet earth = mud, paved = stone.
+    """
+    spec = spec or {}
+    floor = str((spec.get("floor") or {}).get("style") or "").lower()
+    weather = str(spec.get("weather") or "").lower()
+    if floor in ("grass", "sand", "carpet"):
+        return "footstep_soft"
+    if floor == "dirt":
+        return "footstep_mud" if weather in ("rain", "storm") else "footstep_soft"
+    if floor in ("concrete", "tile", "stone", "street"):
+        return "footstep_stone"
+    if floor == "wood":
+        return "footstep_wood"
+    if floor == "snow":
+        return "footstep_soft"
     place = (setting or "").lower()
     if any(k in place for k in ("street", "road", "alley", "rain", "exterior", "outdoor", "forest")):
         return "footstep_gravel"
@@ -213,7 +231,6 @@ def _floor_sound(setting: str) -> str:
     if any(k in place for k in ("office", "archive", "interrogation", "carpet", "library")):
         return "footstep_soft"
     return "footstep_wood"
-
 
 def _steps(at: float, period: float, dur: float, gain: float, end: float | None = None,
            sound: str = "footstep_gravel") -> list[dict]:
@@ -422,7 +439,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     if verb == "forced":
         a = {"at": 0.2, "x": mx, "y": floor, "scale": ms, "era": year, **base, **forced}
         a["why"] = "storyboard:" + forced["type"]
-        a["footstep_sound"] = _floor_sound(setting)
+        a["footstep_sound"] = _floor_sound(setting, st.get("spec"))
         actions.append(a)
         if st.get("actor_camera"):
             camera = st["actor_camera"]
@@ -465,7 +482,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
                 a.update(ox=min(0.7, mx + 0.25), face=1)
         actions.append(a)
         camera = _cam(dur, 1.08, 1.3, (a["x"] + a.get("ox", a["x"] + 0.1)) / 2, floor - 0.22, dur * 0.4)
-        a["footstep_sound"] = _floor_sound(setting)
+        a["footstep_sound"] = _floor_sound(setting, st.get("spec"))
         sfx += _verb_sfx(typ, a, dur)
     elif verb == "take":
         at = min(_cue(words, V["take"], lead, dur, 0.4), 0.6)
@@ -492,9 +509,9 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             a["face"] = 1 if a["ox"] >= mx else -1
             camera = _cam(dur, 1.08, 1.32, a["ox"] - 0.08 * a["face"], a["oy"] + 0.08, at + d * 0.32)
             sfx += synced_audio.events_for_action(a, dur)
-            sfx += _steps(at, 0.8, dur, -16, end=at + d * 0.2, sound=_floor_sound(setting))
+            sfx += _steps(at, 0.8, dur, -16, end=at + d * 0.2, sound=_floor_sound(setting, st.get("spec")))
         else:
-            sfx += _steps(0.1, 1.1, dur, -15, sound=_floor_sound(setting))
+            sfx += _steps(0.1, 1.1, dur, -15, sound=_floor_sound(setting, st.get("spec")))
         actions.append(a)
         if sequence_pickup_walk and a["type"] == "actor_take":
             # Same cast, same physical prop, same scene; automatic handoff.
@@ -522,7 +539,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
                         "face": face, "expr": "focused",
                         "handoff_from": len(actions) - 1, "why": "narrated_take_then_leave"}
                 actions.append(walk)
-                sfx += _steps(walk_at, period, dur, -16, sound=_floor_sound(setting))
+                sfx += _steps(walk_at, period, dur, -16, sound=_floor_sound(setting, st.get("spec")))
     elif verb == "stash":
         cont = _kind(seg, CONTAINERS)
         d = round(max(3.4, dur - 0.3), 2)
@@ -612,7 +629,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
                          at=round(min(max(0.1, _cue(words, V["run"], lead, dur, 0.4)), max(0.1, dur - 1.6)), 2))
             if premium:
                 camera = _cam(dur, 1.12, 1.24, 0.45, 0.66, dur * 0.5)
-        a["footstep_sound"] = _floor_sound(setting)
+        a["footstep_sound"] = _floor_sound(setting, st.get("spec"))
         sfx += synced_audio.events_for_action(a, dur)
         actions.append(a)
 
