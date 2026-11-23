@@ -40,15 +40,22 @@ def analyze_frames(frames, timeline, sb, *, fps=FPS):
     if frames.ndim != 4 or frames.shape[-1] != 3 or fps <= 0:
         raise ValueError("Expected RGB frames [time,height,width,3].")
     scenes = {sc.get("scene_id"): sc for sc in sb.get("scenes") or []}
+    intended_cuts = {
+        (c.get("from_scene"), c.get("to_scene")): c
+        for c in sb.get("montage_cuts") or [] if isinstance(c, dict)}
     cuts, blocking, review = [], [], []
     for before_span, after_span in zip(timeline, timeline[1:]):
         old, start, duration = before_span
         new, cut, _ = after_span
         if old not in scenes or new not in scenes:
             continue
-        if abs(start + duration - cut) > .12:
+        transition = intended_cuts.get((old, new)) or {}
+        overlap = float(transition.get("overlap_s") or 0)
+        expected_gap = -overlap  # a 0.2s dissolve intentionally overlaps shots
+        actual_gap = cut - (start + duration)
+        if abs(actual_gap - expected_gap) > .12:
             review.append({"code":"CUT_TIMELINE_GAP", "scene_id":new,
-                           "detail":"Timeline has a gap or overlap at this cut."})
+                           "detail":"Shot start does not agree with the documented hard/dissolve edit."})
         # Use the first sampled frame AT OR AFTER the cut. Rounding to the
         # nearest can pull a pre-cut frame into the 'after' window on scenes
         # with fractional durations and suppress real exposure flashes.
@@ -67,6 +74,8 @@ def analyze_frames(frames, timeline, sb, *, fps=FPS):
         same_set = _linked(scenes[old], scenes[new])
         narrated = _narrated_change(sb,new)
         cuts.append({"from_scene":old,"to_scene":new,"at_s":round(cut,3),
+                     "transition":transition.get("style") or "hard",
+                     "intended_overlap_s":round(overlap,3),
                      "same_confirmed_set":same_set,"narrated_light_change":narrated,
                      "before_luma":round(prev_l,1),"after_luma":round(next_l,1),
                      "luma_jump":round(exposure,1),
