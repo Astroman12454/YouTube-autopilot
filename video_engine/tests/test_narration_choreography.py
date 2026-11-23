@@ -235,3 +235,77 @@ def test_word_choreography_is_between_visual_compilation_and_scene_render():
     # production call; inspect the invocation inside generator.run instead.
     assert source.index("word_choreography = apply_choreography(") < source.index(
         "    generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log")
+
+
+def connection():
+    sb = fixture("real_connection_board")
+    statements = [
+        "A documented record was recovered.",
+        "The documented event was recorded.",
+        "Two records describe a specific connection.",
+    ]
+    for i in range(2):
+        sb["claims"][i]["text"] = statements[i]
+    for claim in sb["claims"]:
+        if claim["claim_id"] == "cr":
+            claim["text"] = statements[2]
+    sc = sb["scenes"][0]
+    sc["narration_visual_lock"] = {"beats": [
+        {"quote": statements[0], "claim_ids": ["c1"], "anchors": [
+            anchor("physical_detail", "evidence_node", "n1", "c1")]},
+        {"quote": statements[1], "claim_ids": ["c2"], "anchors": [
+            anchor("physical_detail", "evidence_node", "n2", "c2")]},
+        {"quote": statements[2], "claim_ids": ["cr"], "anchors": [
+            {**anchor("physical_detail", "evidence_relation", "n1:n2", "cr"),
+             "trigger": "specific connection"}]}
+    ]}
+    sb["narration"]["segments"] = [{
+        "scene_id": "s01", "text": " ".join(statements),
+        "claim_ids": ["c1","c2","cr"]}]
+    sc["board"]["narrative_v2"] = compile_render_payload(sb,sc)
+    sb["provenance"] = {"narration_visual_lock_required":True}
+    tokens = " ".join(statements).split()
+    timing = [(.1+i*.22 if i<5 else 1.9+(i-5)*.23 if i<10
+               else 4.2+(i-10)*.22, tok)
+              for i,tok in enumerate(tokens)]
+    return sb,{"s01":timing}
+
+
+def test_actual_speech_times_the_connection_line_and_matching_pin_sound():
+    sb,words=connection()
+    result=apply(sb,words,{"s01":7.9},alignment_method="whisper",
+                 confirmed_by_scene={"s01":set(range(len(words["s01"])))})
+    assert result["ready_for_render"],result
+    v2=sb["scenes"][0]["board"]["narrative_v2"]
+    link=next(c for c in v2["narration_cues"] if c.get("relation_id"))
+    assert link["relation_id"]=="n1:n2"
+    assert link["frame"]>max(c["frame"] for c in v2["narration_cues"] if c.get("node_id"))
+    assert any(e["frame"]==link["frame"] and e["sound"]=="pin"
+               for e in evidence_motion.cues(sb["scenes"][0],7.9))
+
+
+def test_no_relationship_link_can_appear_at_a_generic_fixed_time():
+    sb,words=connection()
+    sc=sb["scenes"][0]
+    del sc["narration_visual_lock"]["beats"][2]["anchors"][0]
+    original=deepcopy(sb)
+    result=apply(sb,words,{"s01":7.9},alignment_method="whisper",
+                 confirmed_by_scene={"s01":set(range(len(words["s01"])))})
+    assert "NVL_NO_VISUAL" in codes(result)
+    assert sb==original
+
+
+def test_all_visible_evidence_nodes_must_have_spoken_word_anchors():
+    sb,words=chronology()
+    sc=sb["scenes"][0]
+    # The second fact remains on the screen but its lock is deleted.
+    sc["narration_visual_lock"]["beats"][1]["anchors"][0]["id"]="n1"
+    result=apply(sb,words,{"s01":5.5},alignment_method="whisper",
+                 confirmed_by_scene={"s01":set(range(8))})
+    assert "NVL_NOT_RENDERED" in codes(result)
+
+
+def test_screen_module_has_explicit_word_cue_for_both_node_and_relation():
+    src=(Path(__file__).resolve().parents[1]/"render3d"/"src"/"NarrativeEvidence.tsx").read_text()
+    assert "relation_id?:" in src
+    assert "const cue=data.narration_cues?.find(c=>c.relation_id)" in src
