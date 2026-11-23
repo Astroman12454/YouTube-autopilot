@@ -696,6 +696,23 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         log.log("narration_visual_lock_block", errors=manifest["errors"])
         return finish("review_required")
 
+    # Translate the verified spoken phrases into actual Remotion frames and
+    # existing physical camera keyframes. NO guessed word timings or generic
+    # scene inserts are allowed. All edits are atomic and pre-render.
+    from .narration_choreography import apply as apply_choreography
+    word_choreography = apply_choreography(
+        sb, _reveal_words, _reveal_durations,
+        alignment_method=(manifest.get("timing") or {}).get("alignment_method"),
+        confirmed_by_scene=load_confirmed_indices(run_dir / "work" / "words.json"),
+        protected_scene_ids=_authored, lead=SEGMENT_LEAD_S)
+    manifest["word_choreography"] = word_choreography
+    if word_choreography["blocking"] and provider.name != "mock":
+        manifest["errors"] = [
+            f"{x['code']}: {x['scene_id']}: {x['detail']}"
+            for x in word_choreography["blocking"]]
+        log.log("word_choreography_block", errors=manifest["errors"])
+        return finish("review_required")
+
     # Record the modules actually selected after validation and director
     # processing, not only modules requested by the source storyboard.
     manifest["engine"]["scene_types"] = [sc.get("shot_type") for sc in sb.get("scenes") or []]
