@@ -278,7 +278,7 @@
                                      "judicial_outcome", "spatial_fact",
                                      "unresolved", "physical_detail"]
                           },
-                          "kind": {"enum": ["prop", "evidence_node"]},
+                          "kind": {"enum": ["prop", "evidence_node", "evidence_relation"]},
                           "id": {"type": "string", "minLength": 1},
                           "claim_id": {"type": "string", "minLength": 1},
                           "trigger": {
