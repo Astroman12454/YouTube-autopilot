@@ -179,7 +179,7 @@
   "narration": {
     "full_text": "Four teenagers camped beside a quiet lake. By dawn, three were dead. On June fourth, nineteen sixty, they arrived at Lake Bodom in Finland. They set up a tent on a wooded peninsula beside the water. During the night, someone attacked the campers as they slept. Three were killed. The fourth survived with serious injuries. Police searched the area and dragged the lake, but found no murder weapon. The damaged tent was preserved, and investigators kept searching for answers. Forty-five years later, the only survivor went on trial. He was acquitted. The killings remain unsolved. Who attacked the campers at Lake Bodom?",
     "voice": {
-      "voice_name": "Kore",
+      "voice_name": "Charon",
       "style_prompt": "American English true crime. Serious, intimate, cinematic documentary with urgent first line, natural pacing and intentional silence between facts. No breathy hype."
     },
     "segments": [
@@ -1053,7 +1053,7 @@
   },
   "budget": {
     "currency": "USD",
-    "max_total": 0,
+    "max_total": 0.25,
     "max_attempts_per_scene": 1
   },
   "provider_preferences": {
