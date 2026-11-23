@@ -146,8 +146,17 @@ def enhance(scene: dict, anim: dict, dur: float, mood: str, idx: int, sb: dict |
                     a["sfx"] = [s for s in a["sfx"] if s.get("sound") != "metal_scrape"]
         if t == "raft_drift" and has_water:
             raft = next((i for i in items if i.get("type") == "raincoat_raft"), None)
-            if raft:
-                hide.add("raincoat_raft")
+            # A generic mention of "water" or "shore" must NEVER invent a
+            # raft full of escapees. Only an actually rendered raft together
+            # with an explicit historical boat-launching action can produce
+            # the AV3 raft_launch rig. The shoreline's animated water remains
+            # available independently as ambience.
+            has_launch_claim = bool(re.search(
+                r"\b(?:launched?|launching|paddled?|rowing|rowed|set\s+(?:the\s+)?raft\s+afloat)\b",
+                text, re.I))
+            if not raft or not has_launch_claim:
+                continue
+            hide.add("raincoat_raft")
             x0 = round(raft.get("x", 0.35) if raft else 0.35, 3)
             x0 = min(max(x0 - 0.15, 0.25), 0.45)
             n = _count(text, 3) if re.search(r"\b(escapees|men|they|three|brothers)\b", text) else 2
