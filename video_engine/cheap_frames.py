@@ -7,6 +7,7 @@ Does not replace motion/audio QA and never publishes anything.
 """
 from __future__ import annotations
 import argparse
+import copy
 import json
 import subprocess
 from pathlib import Path
@@ -20,6 +21,14 @@ from .validate import load_storyboard
 
 
 def render_stills(sb: dict, out: Path) -> dict:
+    # The previous stills used *undirected* storyboard data, so a staged
+    # last-scene blackout could be invisible to the proof and only discovered
+    # after a 40-minute render. Use the same deterministic animation director
+    # and AV3 choreography as the actual renderer BEFORE taking stills.
+    from .animation_director import direct
+    sb = copy.deepcopy(sb)
+    durations = {sc["scene_id"]: sc["duration_s"] for sc in sb.get("scenes", [])}
+    sb, directed_report = direct(sb, durations, {}, "dread", av3_on=True)
     out.mkdir(parents=True, exist_ok=True)
     entries, pictures, errors = [], [], []
     for scene in sorted(sb.get("scenes") or [], key=lambda x: x["order"]):
@@ -69,11 +78,23 @@ def render_stills(sb: dict, out: Path) -> dict:
             sheet[y*480:(y+1)*480, x*270:(x+1)*270] = picture
         cv2.imwrite(str(out / "VISUAL_STORYBOARD_CONTACT_SHEET.jpg"), sheet,
                     [cv2.IMWRITE_JPEG_QUALITY, 86])
-    report = {"version": 1, "purpose": "EARLY_VISUAL_PROOF_NOT_A_RENDER",
+    # Reject a proven visual drop-out at the last scene BEFORE paying to
+    # render hundreds of frames. A uniformly low-key nighttime shot is NOT
+    # the same as a clearly visible mid-shot that turns pitch black at end.
+    last = max(sb["scenes"], key=lambda x: x["order"])["scene_id"]
+    middle = next((e for e in entries if e["scene_id"] == last and e["frame"] == "middle"), None)
+    ending = next((e for e in entries if e["scene_id"] == last and e["frame"] == "end"), None)
+    blackout = bool(middle and ending and ending["mean_luma_255"] < 16
+                    and middle["mean_luma_255"] - ending["mean_luma_255"] > 25)
+    if blackout:
+        errors.append(f"{last}: ending drops to a near-black image while the preceding frame is visible. Correct scene timing/lighting before full render.")
+    report = {"version": 2, "purpose": "ANIMATED_SCENE_VISUAL_PROOF_NOT_A_FULL_RENDER",
+              "animation_directed": True,
               "images": entries, "errors": errors,
+              "last_scene_blackout": blackout,
               "ready_to_proceed": not errors and len(pictures) == len(sb["scenes"]),
               "final_video_produced": False, "publication_authorized": False,
-              "warning": "Static props/lighting only; movement, audio and full render require separate QA."}
+              "warning": "Real directed scene stills; movement, audio and full render require separate QA."}
     (out / "visual_draft_report.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return report
