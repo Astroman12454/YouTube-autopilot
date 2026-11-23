@@ -3,7 +3,7 @@
   "content_profile": "true_crime",
   "episode_id": "2026-11-24-julia-wallace-audio-led-preflight-en",
   "language": "en-US",
-  "target_duration_s": 56,
+  "target_duration_s": 60,
   "aspect_ratio": "9:16",
   "case": {
     "case_id": "julia-wallace-1931",
@@ -49,6 +49,16 @@
       "url": "https://staffblogs.le.ac.uk/english/2013/11/05/julia-wallace/",
       "accessed_at": "2026-11-23",
       "independence_group": "leicester"
+    },
+    {
+      "source_id": "wallace_statement_transcript",
+      "type": "archived_transcript",
+      "primary": false,
+      "publisher": "Julia Wallace Murder Foundation",
+      "title": "William Herbert Wallace archived statements",
+      "url": "https://www.williamherbertwallace.com/case-files/william-herbert-wallace-full-statements/",
+      "accessed_at": "2026-11-24",
+      "independence_group": "wallace_statement_transcript"
     }
   ],
   "claims": [
@@ -205,6 +215,34 @@
         "iu_press",
         "leicester_academic"
       ]
+    },
+    {
+      "claim_id": "c15",
+      "text": "At the chess club, the caller's message was written on an envelope.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "wallace_statement_transcript"
+      ]
+    },
+    {
+      "claim_id": "c16",
+      "text": "Wallace copied the appointment address from the message into his diary.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "wallace_statement_transcript"
+      ]
+    },
+    {
+      "claim_id": "c17",
+      "text": "William Wallace stood trial for Julia Wallace's murder in April 1931.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "liverpool_police_history",
+        "iu_press"
+      ]
     }
   ],
   "cast": [
@@ -223,7 +261,7 @@
     "hook_text": "A CALL. AN ADDRESS THAT DID NOT EXIST."
   },
   "narration": {
-    "full_text": "It began with a mysterious telephone call. Wallace arrived at his chess club. A caller had already left him a message. The caller gave the name Qualtrough. His appointment was at 25 Menlove Gardens East. Wallace went looking for Menlove Gardens East. But Menlove Gardens East did not exist. He returned home and discovered Julia had been murdered. Investigators traced the telephone call to a public box. It was about four hundred yards from Wallace's home. Wallace was convicted in April 1931. But the Court of Criminal Appeal overturned his conviction. Julia's murder remains unsolved. Who made the call—and who killed her?",
+    "full_text": "It began with a mysterious telephone call. Wallace arrived at his chess club. The message was written on an envelope. The caller gave the name Qualtrough. His appointment was at 25 Menlove Gardens East. Wallace wrote the address in his diary. Wallace went looking for Menlove Gardens East. But Menlove Gardens East did not exist. Wallace arrived back at his home. He returned home and discovered Julia had been murdered. Investigators traced the telephone call to a public box. It was about four hundred yards from Wallace's home. Wallace stood trial for Julia's murder. Wallace was convicted in April 1931. But the Court of Criminal Appeal overturned his conviction. Julia's murder remains unsolved. Who made the call—and who killed her?",
     "segments": [
       {
         "scene_id": "s01",
@@ -241,9 +279,9 @@
       },
       {
         "scene_id": "s03",
-        "text": "A caller had already left him a message.",
+        "text": "The message was written on an envelope.",
         "claim_ids": [
-          "c02"
+          "c15"
         ]
       },
       {
@@ -262,41 +300,62 @@
       },
       {
         "scene_id": "s06",
+        "text": "Wallace wrote the address in his diary.",
+        "claim_ids": [
+          "c16"
+        ]
+      },
+      {
+        "scene_id": "s07",
         "text": "Wallace went looking for Menlove Gardens East.",
         "claim_ids": [
           "c13"
         ]
       },
       {
-        "scene_id": "s07",
+        "scene_id": "s08",
         "text": "But Menlove Gardens East did not exist.",
         "claim_ids": [
           "c05"
         ]
       },
       {
-        "scene_id": "s08",
+        "scene_id": "s09",
+        "text": "Wallace arrived back at his home.",
+        "claim_ids": [
+          "c07"
+        ]
+      },
+      {
+        "scene_id": "s10",
         "text": "He returned home and discovered Julia had been murdered.",
         "claim_ids": [
           "c07"
         ]
       },
       {
-        "scene_id": "s09",
+        "scene_id": "s11",
         "text": "Investigators traced the telephone call to a public box.",
         "claim_ids": [
           "c08"
         ]
       },
       {
-        "scene_id": "s10",
+        "scene_id": "s12",
         "text": "It was about four hundred yards from Wallace's home.",
         "claim_ids": [
           "c08"
         ]
       },
       {
-        "scene_id": "s11",
+        "scene_id": "s13",
+        "text": "Wallace stood trial for Julia's murder.",
+        "claim_ids": [
+          "c17"
+        ]
+      },
+      {
+        "scene_id": "s14",
         "text": "Wallace was convicted in April 1931. But the Court of Criminal Appeal overturned his conviction.",
         "claim_ids": [
           "c09",
@@ -304,18 +363,11 @@
         ]
       },
       {
-        "scene_id": "s12",
-        "text": "Julia's murder remains unsolved.",
+        "scene_id": "s15",
+        "text": "Julia's murder remains unsolved. Who made the call—and who killed her?",
         "claim_ids": [
-          "c11"
-        ]
-      },
-      {
-        "scene_id": "s13",
-        "text": "Who made the call—and who killed her?",
-        "claim_ids": [
-          "c14",
-          "c11"
+          "c11",
+          "c14"
         ]
       }
     ]
@@ -324,7 +376,7 @@
     {
       "scene_id": "s01",
       "order": 1,
-      "duration_s": 3.5,
+      "duration_s": 3.1,
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Illustrative 1931 source-aligned motion only; no original footage or invented suspect",
@@ -397,7 +449,7 @@
     {
       "scene_id": "s02",
       "order": 2,
-      "duration_s": 3.5,
+      "duration_s": 3.2,
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Illustrative 1931 source-aligned motion only; no original footage or invented suspect",
@@ -470,97 +522,80 @@
     {
       "scene_id": "s03",
       "order": 3,
-      "duration_s": 4,
+      "duration_s": 3.3,
       "required": true,
-      "shot_type": "evidence_board",
-      "character_action": "Source-verified documentary reveal only; no fictional reenactment",
-      "visual_prompt": "ORYNAX 1931 Liverpool source-backed illustrated evidence; animate call_trace using actual verified claim text at the spoken word. No fabricated original photographs, maps, witnesses, or dialogue.",
+      "shot_type": "reconstruction_3d",
+      "character_action": "Source-linked illustrative action only; no perpetrator identity claim.",
+      "visual_prompt": "Close-up of a source-documented written telephone message on an illustrative 1931 envelope resting on the chess-club table. Draw blank marks, never fabricate the message handwriting or word-for-word text.",
       "evidence_basis": {
         "claim_ids": [
-          "c02"
+          "c15"
         ],
         "reconstruction_type": "illustrative"
       },
       "label": "Illustrative, not original evidence",
       "lower_third": null,
       "camera": {
-        "shot": "medium",
-        "movement": "hold"
+        "shot": "close",
+        "movement": "close_up"
       },
       "environment": {
-        "location": "Source-verified case graphic",
+        "location": "1931 Liverpool chess club",
         "lighting": "moody",
         "time": "evening"
       },
-      "board": {
-        "title": "SOURCED CASE RECORD",
-        "items": [
-          {
-            "type": "note",
-            "text": "SOURCE CHECKED"
-          }
-        ],
-        "links": []
-      },
-      "narrative_evidence": {
-        "objective": "reveal",
-        "idea": "Reveal the documented evidence in this spoken phrase, without a fabricated original.",
-        "preferred_module": "call_trace",
-        "nodes": [
-          {
-            "id": "n_message",
-            "kind": "communication",
-            "claim_id": "c02",
-            "label": "Chess-club telephone message",
-            "meta": {
-              "channel": "telephone",
-              "source_label": "Liverpool historical accounts"
-            }
-          }
-        ],
-        "relations": [],
-        "takeaway_claim_id": "c02"
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "chess_message",
+        "camera": "close_up",
+        "brief": {
+          "primary_subject": "written_message_envelope"
+        },
+        "figures": [],
+        "props": []
       },
       "visual_requirements": {
-        "props": [],
+        "recipe": "chess_message",
+        "props": [
+          "written_message_envelope"
+        ],
         "cast_ids": [],
         "actions": [],
         "sound_cues": [
-          "paper",
-          "pin"
+          "low_hum"
         ],
         "evidence_claim_ids": [
-          "c02"
+          "c15"
         ]
       },
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "A caller had already left him a message.",
+            "quote": "The message was written on an envelope.",
             "claim_ids": [
-              "c02"
+              "c15"
             ],
             "anchors": [
               {
-                "function": "communication",
-                "kind": "evidence_node",
-                "id": "n_message",
-                "claim_id": "c02",
-                "trigger": "caller"
+                "function": "physical_detail",
+                "kind": "prop",
+                "id": "written_message_envelope",
+                "claim_id": "c15",
+                "trigger": "written on an envelope"
               }
             ]
           }
         ]
       },
       "pacing": {
-        "min_readable_s": 3.65,
+        "min_readable_s": 2.8,
         "purpose": "visual_explanation"
       }
     },
     {
       "scene_id": "s04",
       "order": 4,
-      "duration_s": 3.7,
+      "duration_s": 3.6,
       "required": true,
       "shot_type": "evidence_board",
       "character_action": "Source-verified documentary reveal only; no fictional reenactment",
@@ -650,7 +685,7 @@
     {
       "scene_id": "s05",
       "order": 5,
-      "duration_s": 4.4,
+      "duration_s": 3.9,
       "required": true,
       "shot_type": "evidence_board",
       "character_action": "Source-verified documentary reveal only; no fictional reenactment",
@@ -740,7 +775,98 @@
     {
       "scene_id": "s06",
       "order": 6,
-      "duration_s": 4.2,
+      "duration_s": 3.7,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Source-linked illustrative action only; no perpetrator identity claim.",
+      "visual_prompt": "Generic silhouette of William Wallace copying a telephone appointment into an open 1931 diary; visible pen writing movement; recreated blank diary lines only, NOT purported authentic diary text or handwriting.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c16"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "close_up"
+      },
+      "environment": {
+        "location": "Illustrative 1931 diary desk",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "visual_requirements": {
+        "recipe": "diary_desk",
+        "props": [
+          "period_diary"
+        ],
+        "cast_ids": [
+          "wallace_illustrative"
+        ],
+        "actions": [
+          "actor_write"
+        ],
+        "sound_cues": [
+          "pen_scratch"
+        ],
+        "evidence_claim_ids": [
+          "c16"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Wallace wrote the address in his diary.",
+            "claim_ids": [
+              "c16"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "actor_action",
+                "id": "actor_write",
+                "claim_id": "c16",
+                "trigger": "wrote"
+              }
+            ]
+          }
+        ]
+      },
+      "pacing": {
+        "min_readable_s": 3.2,
+        "purpose": "visual_explanation"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "diary_desk",
+        "camera": "close_up",
+        "brief": {
+          "primary_subject": "period_diary"
+        },
+        "figures": [
+          {
+            "cast_id": "wallace_illustrative",
+            "start": [
+              0.6,
+              0.12
+            ]
+          }
+        ],
+        "props": [],
+        "visual_action": {
+          "type": "actor_write",
+          "claim_id": "c16",
+          "trigger": "wrote",
+          "source_checked": true
+        }
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 4,
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Generic, non-identifying silhouette represents Wallace travelling and searching; no claimed actual footsteps/route.",
@@ -831,9 +957,9 @@
       }
     },
     {
-      "scene_id": "s07",
-      "order": 7,
-      "duration_s": 4.2,
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 3.6,
       "required": true,
       "shot_type": "evidence_board",
       "character_action": "Source-verified documentary reveal only; no fictional reenactment",
@@ -921,9 +1047,102 @@
       }
     },
     {
-      "scene_id": "s08",
-      "order": 8,
-      "duration_s": 4.7,
+      "scene_id": "s09",
+      "order": 9,
+      "duration_s": 3.3,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Source-linked illustrative action only; no perpetrator identity claim.",
+      "visual_prompt": "1931-era anonymous insurance agent silhouette approaches a generic British terrace house. Door and grounds symbolic, not reconstructed exact address. Walking does not cross any locked furniture.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c07"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "wide",
+        "movement": "pan_right"
+      },
+      "environment": {
+        "location": "Illustrative exterior of 1931 Wallace home, NOT original facade",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "visual_requirements": {
+        "recipe": "suburban_exterior",
+        "props": [],
+        "cast_ids": [
+          "wallace_illustrative"
+        ],
+        "actions": [
+          "actor_walk"
+        ],
+        "sound_cues": [
+          "footstep_gravel"
+        ],
+        "evidence_claim_ids": [
+          "c07"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Wallace arrived back at his home.",
+            "claim_ids": [
+              "c07"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "actor_action",
+                "id": "actor_walk",
+                "claim_id": "c07",
+                "trigger": "arrived"
+              }
+            ]
+          }
+        ]
+      },
+      "pacing": {
+        "min_readable_s": 2.8,
+        "purpose": "visual_explanation"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "suburban_exterior",
+        "camera": "pan_right",
+        "brief": {
+          "primary_subject": "door"
+        },
+        "figures": [
+          {
+            "cast_id": "wallace_illustrative",
+            "start": [
+              -0.32,
+              0.12
+            ],
+            "walk_to": [
+              0.16,
+              0.12
+            ]
+          }
+        ],
+        "props": [],
+        "visual_action": {
+          "type": "actor_walk",
+          "claim_id": "c07",
+          "trigger": "arrived",
+          "source_checked": true
+        }
+      }
+    },
+    {
+      "scene_id": "s10",
+      "order": 10,
+      "duration_s": 4.5,
       "required": true,
       "shot_type": "evidence_board",
       "character_action": "Source-verified documentary reveal only; no fictional reenactment",
@@ -1011,9 +1230,9 @@
       }
     },
     {
-      "scene_id": "s09",
-      "order": 9,
-      "duration_s": 4,
+      "scene_id": "s11",
+      "order": 11,
+      "duration_s": 3.7,
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Illustrative 1931 source-aligned motion only; no original footage or invented suspect",
@@ -1084,9 +1303,9 @@
       }
     },
     {
-      "scene_id": "s10",
-      "order": 10,
-      "duration_s": 4.6,
+      "scene_id": "s12",
+      "order": 12,
+      "duration_s": 4.4,
       "required": true,
       "shot_type": "evidence_board",
       "character_action": "Source-verified documentary reveal only; no fictional reenactment",
@@ -1172,9 +1391,98 @@
       }
     },
     {
-      "scene_id": "s11",
-      "order": 11,
-      "duration_s": 8.4,
+      "scene_id": "s13",
+      "order": 13,
+      "duration_s": 3.7,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Source-linked illustrative action only; no perpetrator identity claim.",
+      "visual_prompt": "1931 courtroom with anonymous male silhouette attending a source-confirmed trial. No fabricated jury verdict documents, individual judge identity or asserted historical seating.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c17"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustrative, not original evidence",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_left"
+      },
+      "environment": {
+        "location": "Illustrative 1931 Liverpool court, not original courtroom",
+        "lighting": "moody",
+        "time": "evening"
+      },
+      "visual_requirements": {
+        "recipe": "courtroom",
+        "props": [],
+        "cast_ids": [
+          "wallace_illustrative"
+        ],
+        "actions": [
+          "actor_sit"
+        ],
+        "sound_cues": [
+          "low_hum"
+        ],
+        "evidence_claim_ids": [
+          "c17"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Wallace stood trial for Julia's murder.",
+            "claim_ids": [
+              "c17"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "actor_action",
+                "id": "actor_sit",
+                "claim_id": "c17",
+                "trigger": "stood trial"
+              }
+            ]
+          }
+        ]
+      },
+      "pacing": {
+        "min_readable_s": 3.2,
+        "purpose": "visual_explanation"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "courtroom",
+        "camera": "pan_left",
+        "brief": {
+          "primary_subject": "podium"
+        },
+        "figures": [
+          {
+            "cast_id": "wallace_illustrative",
+            "start": [
+              0.43,
+              0.12
+            ]
+          }
+        ],
+        "props": [],
+        "visual_action": {
+          "type": "actor_sit",
+          "claim_id": "c17",
+          "trigger": "stood trial",
+          "source_checked": true
+        }
+      }
+    },
+    {
+      "scene_id": "s14",
+      "order": 14,
+      "duration_s": 8.1,
       "required": true,
       "shot_type": "timeline",
       "character_action": "Source-verified documentary reveal only; no fictional reenactment",
@@ -1290,16 +1598,17 @@
       }
     },
     {
-      "scene_id": "s12",
-      "order": 12,
-      "duration_s": 3.7,
+      "scene_id": "s15",
+      "order": 15,
+      "duration_s": 6.4,
       "required": true,
       "shot_type": "evidence_board",
       "character_action": "Source-verified documentary reveal only; no fictional reenactment",
       "visual_prompt": "ORYNAX 1931 Liverpool source-backed illustrated evidence; animate unsolved_questions using actual verified claim text at the spoken word. No fabricated original photographs, maps, witnesses, or dialogue.",
       "evidence_basis": {
         "claim_ids": [
-          "c11"
+          "c11",
+          "c14"
         ],
         "reconstruction_type": "illustrative"
       },
@@ -1335,7 +1644,25 @@
             "claim_id": "c11",
             "label": "Unsolved",
             "meta": {
-              "source_label": "Historical case accounts"
+              "source_label": "Historical accounts"
+            }
+          },
+          {
+            "id": "n_caller",
+            "kind": "unknown",
+            "claim_id": "c14",
+            "label": "Unknown caller",
+            "meta": {
+              "source_label": "Historical accounts"
+            }
+          },
+          {
+            "id": "n_killer",
+            "kind": "unknown",
+            "claim_id": "c11",
+            "label": "Unknown killer",
+            "meta": {
+              "source_label": "Historical accounts"
             }
           }
         ],
@@ -1350,7 +1677,8 @@
           "pin"
         ],
         "evidence_claim_ids": [
-          "c11"
+          "c11",
+          "c14"
         ]
       },
       "narration_visual_lock": {
@@ -1369,91 +1697,7 @@
                 "trigger": "remains unsolved"
               }
             ]
-          }
-        ]
-      },
-      "pacing": {
-        "min_readable_s": 3.35,
-        "purpose": "visual_explanation"
-      }
-    },
-    {
-      "scene_id": "s13",
-      "order": 13,
-      "duration_s": 5.4,
-      "required": true,
-      "shot_type": "evidence_board",
-      "character_action": "Source-verified documentary reveal only; no fictional reenactment",
-      "visual_prompt": "ORYNAX 1931 Liverpool source-backed illustrated evidence; animate unsolved_questions using actual verified claim text at the spoken word. No fabricated original photographs, maps, witnesses, or dialogue.",
-      "evidence_basis": {
-        "claim_ids": [
-          "c14",
-          "c11"
-        ],
-        "reconstruction_type": "illustrative"
-      },
-      "label": "Illustrative, not original evidence",
-      "lower_third": null,
-      "camera": {
-        "shot": "medium",
-        "movement": "hold"
-      },
-      "environment": {
-        "location": "Source-verified case graphic",
-        "lighting": "moody",
-        "time": "evening"
-      },
-      "board": {
-        "title": "SOURCED CASE RECORD",
-        "items": [
-          {
-            "type": "note",
-            "text": "SOURCE CHECKED"
-          }
-        ],
-        "links": []
-      },
-      "narrative_evidence": {
-        "objective": "close",
-        "idea": "Reveal the documented evidence in this spoken phrase, without a fabricated original.",
-        "preferred_module": "unsolved_questions",
-        "nodes": [
-          {
-            "id": "n_caller",
-            "kind": "unknown",
-            "claim_id": "c14",
-            "label": "Unknown caller",
-            "meta": {
-              "source_label": "Historical case accounts"
-            }
           },
-          {
-            "id": "n_killer",
-            "kind": "unknown",
-            "claim_id": "c11",
-            "label": "Unknown killer",
-            "meta": {
-              "source_label": "Historical case accounts"
-            }
-          }
-        ],
-        "relations": [],
-        "takeaway_claim_id": "c11"
-      },
-      "visual_requirements": {
-        "props": [],
-        "cast_ids": [],
-        "actions": [],
-        "sound_cues": [
-          "pin"
-        ],
-        "evidence_claim_ids": [
-          "c14",
-          "c11"
-        ]
-      },
-      "narration_visual_lock": {
-        "beats": [
           {
             "quote": "Who made the call—and who killed her?",
             "claim_ids": [
@@ -1480,7 +1724,7 @@
         ]
       },
       "pacing": {
-        "min_readable_s": 5.050000000000001,
+        "min_readable_s": 6,
         "purpose": "visual_explanation"
       }
     }
@@ -1526,7 +1770,7 @@
     "publication_allowed": false,
     "asset_preflight_required": true,
     "narration_visual_lock_required": true,
-    "test_scope": "SOURCE-CHECKED PREPRODUCTION STORYBOARD ONLY; no permission to voice, render, schedule or publish",
+    "test_scope": "FIFTEEN source-checked preproduction scenes only. DO NOT render, schedule or publish until explicit owner START.",
     "based_on": "2026-11-23-julia-wallace-telephone-01-en"
   },
   "timing": "audio_led"
