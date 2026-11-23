@@ -192,3 +192,27 @@ def test_production_entry_checks_receipt_before_any_tts_paid_ai_or_scene_render(
     assert src.index("permit = validate_launch(sb, start_authorization)") < src.index(
         "    generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log")
     assert 'ap.add_argument("--start-authorization"' in src
+
+
+def test_existing_sound_without_corresponding_physical_action_is_missing_resource():
+    sb=complete_script()
+    req=sb["scenes"][0]["visual_requirements"]
+    req["sound_cues"]=["metal_scrape"]  # supported, but a tent walk never scrapes metal
+    _,report=prepare(sb,strict=True)
+    assert "ASSET_SOUND_NO_ACTION" in {e["code"] for e in report["blocking"]}
+    req["actions"].append("grate_open")
+    _,report=prepare(sb,strict=True)
+    assert "ASSET_SOUND_NO_ACTION" not in {e["code"] for e in report["blocking"]}
+
+
+def test_water_sound_requires_an_actual_visible_water_source():
+    sb=complete_script()
+    sc=sb["scenes"][0]
+    sc["environment"]["location"]="Interior records archive"
+    sc["staging"]["setting"]="generated"
+    sc["staging"]["recipe_id"]="police_archive"
+    from video_engine.murder_case_sets import recipe_spec
+    sc["staging"]["spec"]=recipe_spec("police_archive")
+    sc["staging"]["spec_locked"]=True
+    _,report=prepare(sb,strict=True)
+    assert "ASSET_SOUND_SOURCE" in {e["code"] for e in report["blocking"]}
