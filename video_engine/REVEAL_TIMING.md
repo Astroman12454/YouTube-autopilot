@@ -58,3 +58,9 @@ Pruebas sin vídeo: `pytest -q video_engine/tests/test_reveal_timing.py`.
 `word_timings` (`whisper` o `proportional`). Los planes temporales solo
 aceptan `whisper`; si el motor recupera una temporización proporcional,
 la ejecución queda bloqueada para revisión antes de gastar en fotogramas.
+
+**Confirmación por palabra:** `narration.py` ahora almacena en
+`words.json` qué tokens fueron emparejados directamente con Whisper.
+La interpolación de subtítulos nunca se utiliza como prueba de una
+revelación sincronizada. Una frase con cualquier token interpolado
+se detiene con `REVEAL_UNCONFIRMED_WORD` antes del render.

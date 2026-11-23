@@ -11,7 +11,8 @@ New production plans opt in with provenance.reveal_timing_required=True.
 from __future__ import annotations
 
 import re
-from copy import deepcopy
+import json
+from pathlib import Path
 
 from .camera_intent import subject_focus
 from .animation_director import _safe_camera_keys
@@ -152,15 +153,17 @@ def preflight(sb):
             "publication_authorized": False}
 
 
-def _onset(words, phrase):
-    """Match a consecutive, exact token phrase, not just its first word."""
+def _onset(words, phrase, confirmed=None):
+    """Match exact consecutive spoken tokens; optionally demand direct ASR proof."""
     tokens = phrase.split()
     normal = [(_normal(w), t) for t, w in words
               if isinstance(w, str) and isinstance(t, (int, float))]
     normal = [(w, float(t)) for w, t in normal if w]
     for i in range(len(normal) - len(tokens) + 1):
         if [w for w, _ in normal[i:i+len(tokens)]] == tokens:
-            return normal[i][1]
+            if confirmed is None or all(j in confirmed
+                                        for j in range(i, i + len(tokens))):
+                return normal[i][1]
     return None
 
 
@@ -170,7 +173,23 @@ def _camera_key(t, zoom, x, y, ease=None):
             **({"ease": ease} if ease else {})}
 
 
-def apply(sb, words_by_scene, durations, *, lead=0.12, protected_scene_ids=(), alignment_method=None):
+def load_confirmed_indices(path):
+    """Read independent Whisper match provenance, not guessed word marks."""
+    try:
+        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+        return {
+            entry["scene_id"]: set(entry["confirmed_indices"])
+            for entry in doc if isinstance(entry, dict)
+            and isinstance(entry.get("scene_id"), str)
+            and isinstance(entry.get("confirmed_indices"), list)
+            and all(type(i) is int and i >= 0 for i in entry["confirmed_indices"])
+        }
+    except (OSError, ValueError, TypeError, KeyError):
+        return {}
+
+
+def apply(sb, words_by_scene, durations, *, lead=0.12, protected_scene_ids=(),
+          alignment_method=None, confirmed_by_scene=None):
     """Apply real word-timed camera keyframes *after* AV3 direction.
 
     A pre-existing actor-follow camera or documented physical action wins.
@@ -195,6 +214,7 @@ def apply(sb, words_by_scene, durations, *, lead=0.12, protected_scene_ids=(), a
         return result
 
     protected = set(protected_scene_ids or ())
+    confirmed_by_scene = confirmed_by_scene or {}
     wanted = {}
     for beat in preliminary["planned"]:
         wanted.setdefault(beat["scene_id"], []).append(beat)
@@ -239,11 +259,17 @@ def apply(sb, words_by_scene, durations, *, lead=0.12, protected_scene_ids=(), a
 
         cue_times = []
         for cue in cues:
-            actual = _onset(words, cue["trigger"])
-            if actual is None:
+            rough = _onset(words, cue["trigger"])
+            if rough is None:
                 result["blocking"].append(_error(
                     "REVEAL_NO_MATCH", sid,
-                    f"Real word alignment does not contain '{cue['trigger']}' contiguously."))
+                    f"Word alignment does not contain '{cue['trigger']}' contiguously."))
+                break
+            actual = _onset(words, cue["trigger"], confirmed_by_scene.get(sid, set()))
+            if actual is None:
+                result["blocking"].append(_error(
+                    "REVEAL_UNCONFIRMED_WORD", sid,
+                    f"Whisper interpolated '{cue['trigger']}' instead of directly recognizing it."))
                 break
             t = lead + actual
             if not 0.65 <= t <= duration - 0.75:

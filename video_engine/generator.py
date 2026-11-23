@@ -517,7 +517,7 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     # Actual word-level timing only exists after the approved narration
     # synthesis. Resolve each authored attention pivot to those spoken words.
     # Preserve director-authored cameras, actor trajectories and sound events.
-    from .reveal_timing import apply as apply_reveals
+    from .reveal_timing import apply as apply_reveals, load_confirmed_indices
     _reveal_words = anim_dir.load_words(run_dir / "work") if (
         anim_dir.enabled(cfg) and provider.name == "render3d") else {}
     _reveal_durations = {
@@ -527,7 +527,8 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     timed_attention = apply_reveals(
         sb, _reveal_words, _reveal_durations,
         lead=SEGMENT_LEAD_S, protected_scene_ids=_authored,
-        alignment_method=(manifest.get("timing") or {}).get("alignment_method"))
+        alignment_method=(manifest.get("timing") or {}).get("alignment_method"),
+        confirmed_by_scene=load_confirmed_indices(run_dir / "work" / "words.json"))
     manifest["timed_attention"] = timed_attention
     if timed_attention["blocking"] and provider.name != "mock":
         manifest["errors"] = [

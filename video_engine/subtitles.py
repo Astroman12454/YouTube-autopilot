@@ -104,7 +104,18 @@ def word_timings(audio: Path, script: str, cfg: dict, log, use_whisper: bool = T
             recognized = _whisper_words(audio, cfg)
             if recognized:
                 timed = align(words, recognized)
-                matched = sum(1 for w in words if _norm(w) in {_norm(r[2]) for r in recognized})
+                # Mark words directly matched by sequence alignment. The
+                # align() interpolator also fills missing words, but those
+                # fabricated timestamps must NOT trigger visual reveals.
+                import difflib
+                a = [_norm(w) for w in words]
+                b = [_norm(w[2]) for w in recognized]
+                direct = {block.a + j
+                          for block in difflib.SequenceMatcher(
+                              a=a, b=b, autojunk=False).get_matching_blocks()
+                          for j in range(block.size)}
+                matched = len(direct)
+                word_timings.last_direct_match_indices = sorted(direct)
                 extra = extra_speech(words, recognized)
                 log.log("subtitles_aligned", recognized=len(recognized), script=len(words), matched=matched,
                         extra=extra, transcript=" ".join(r[2] for r in recognized)[:1200])
@@ -114,6 +125,7 @@ def word_timings(audio: Path, script: str, cfg: dict, log, use_whisper: bool = T
         except Exception as err:  # noqa: BLE001
             log.log("subtitles_whisper_error", error=str(err)[:300])
     word_timings.last_extra = None
+    word_timings.last_direct_match_indices = []
     return _proportional(words, audio_duration(audio)), "proportional"
 
 
