@@ -113,7 +113,7 @@ def test_measured_hard_cuts_reuse_stream_copy_without_secondary_render(monkeypat
     assert output.name == "full.mp4"
     assert len(calls) == 1 and calls[0][0] == "copy"
     assert rendered["total_frames"] == 417
-    assert rendered["scenes"][1]["start_s"] == 155/30 if False else round(155/30,4)
+    assert rendered["scenes"][1]["start_s"] == round(155/30,4)
 
 
 def test_source_grounded_dissolve_is_real_ffmpeg_xfade_plus_smooth_audio(monkeypatch,tmp_path):
