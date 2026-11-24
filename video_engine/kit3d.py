@@ -7,6 +7,7 @@ import math
 import re
 import os
 import zlib
+from . import kit3d_paths
 
 RECIPES = {
     "hollow_woodland": ("WoodlandKitPilot", "discovery", {"hollow_tree"}),
@@ -185,7 +186,7 @@ def events_for_cast(cast,duration,woodland):
             typ=a["type"];at=a["at"];d=a["duration"]
             pan=max(.15,min(.85,.5+origin[0]/10))
             if typ in ("walk","run","carry") and a.get("to"):
-                dist=math.hypot(a["to"][0]-origin[0],a["to"][2]-origin[2])
+                dist=kit3d_paths.distance([origin,*a.get("via",[]),a["to"]])
                 step=.64 if typ=="run" else .42
                 for n in range(1,min(36,int(dist/step))+1):
                     add("footstep_soft" if woodland else "footstep_wood",at+d*_inverse_smooth(n*step/dist),-20,pan)
@@ -276,7 +277,7 @@ def compile_episode(sb,durations):
                     m["machine"]={"kind":"type","at":at,"duration":dur,"rate":rate}
                     action["machine"]={"position":m["position"],"scale":m["scale"],"rate":rate}
                     action["target"]=m["position"];action["seatHeight"]=.49
-                    approach=[m["position"][0],0,m["position"][2]+.48]
+                    approach=[m["position"][0],0,m["position"][2]+.54]
                     if not track:origin=approach;pos=approach
                     elif math.dist(pos,approach)>.4:raise ValueError(f"{sid}: typing requires authored approach")
                     if not any(math.dist(ch["spec"]["position"],approach)<.35 for ch in layout["chairs"]):
@@ -296,7 +297,8 @@ def compile_episode(sb,durations):
                     if typ=="sit":target=[target[0],0,target[2]]
                     action["target"]=target
                     side=1 if pos[0]<target[0] else -1
-                    approach=[target[0]-side*.22,0,target[2]+.22] if typ!="sit" else list(target)
+                    approach=[target[0]-side*.22,0,target[2]+(.54 if typ in ("take","write","phone") else .22)] if typ!="sit" else list(target)
+                    action["facing"]=side
                     if not track:origin=approach;pos=approach
                     elif math.dist(pos,approach)>.5:raise ValueError(f"{sid}: {typ} target needs an authored approach")
                 if track and at < track[-1]["at"]+track[-1]["duration"]-.01:
@@ -304,8 +306,11 @@ def compile_episode(sb,durations):
                 track.append(action)
                 if action.get("to"):pos=action["to"]
             card={"id":cid,"seed":zlib.crc32(cid.encode())%997,"start":origin,"look":_look(people[cid],list(people).index(cid)),"action":track[0]}
-            if len(track)>1:card["track"]=track
+            # Replay even single-action tracks consistently for grip and posture.
+            card["track"]=track
             cast.append(card)
+        if authored is not None:
+            kit3d_paths.choreograph(cast,layout,authored)
         props={"duration_s":d,"cast":cast}
         if comp=="WoodlandKitPilot":
             props["mode"]="tree" if recipe=="hollow_woodland" and not cast else kind
