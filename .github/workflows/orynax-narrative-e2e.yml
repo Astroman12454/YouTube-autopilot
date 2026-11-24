@@ -1,12 +1,8 @@
 name: ORYNAX — Narrative v2 full-video QA (never publish)
+# Manual-only: do not consume Actions minutes on ordinary code/storyboard commits.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/orynax-narrative-e2e.yml'
-      - 'video_engine/tests/fixtures/narrative_e2e_hinterkaifeck.json'
-      - '.github/triggers/orynax-narrative-e2e.txt'
+
 permissions:
   contents: read
 concurrency:
