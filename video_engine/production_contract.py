@@ -118,7 +118,10 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
                 r"^\s*([a-z][a-z0-9_]*):\s*\(", composer.read_text(encoding="utf-8"), re.M))
         else:
             renderer_keys = set()
+    from . import kit3d
+    native = kit3d.enabled()
     actions = set(ACTOR_ACTIONS) | set(WORLD_ACTIONS) | set(SCREEN_ACTIONS)
+    if native:actions.add("actor_place")
     findings = []
     scenes = []
 
@@ -386,7 +389,7 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
             if action not in actions:
                 findings.append(_issue("ASSET_ACTION", sid, f"Acción sin rig/animación: {action}",
                                        "Crear secuencia en el motor y su prueba de movimiento."))
-            elif action in ACTOR_ACTIONS and not figures:
+            elif (action in ACTOR_ACTIONS or (native and action=="actor_place")) and not figures:
                 findings.append(_issue("ASSET_ACTION", sid, f"Acción {action} sin personaje visible.",
                                        "Asignar un sujeto real del casting con posición y escala."))
             elif action in VEHICLE_ACTIONS and len(figures) != 1:
