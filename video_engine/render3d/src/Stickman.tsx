@@ -18,17 +18,17 @@ const FAR = "#4b4e54";
 
 export type StickmanProfile = "clean" | "crime_noir" | "documentary" | "intense";
 type StickTheme = { filter: string; ink: string; halo: string; far: string; face: string;
-  radius: number; width: number; haloWidth: number; serious: boolean };
+  radius: number; width: number; haloWidth: number; serious: boolean; atmosphere: number };
 export const STICK_THEMES: Record<StickmanProfile, StickTheme> = {
   clean: {filter: STICK_FILTER, ink: INK, halo: HALO, far: FAR, face: "#fbf8f1",
-    radius: 50, width: 18, haloWidth: 10, serious: false},
-  crime_noir: {filter: "grayscale(1) contrast(1.15) brightness(0.80)", ink: "#0a0d12",
-    halo: "#b5bbc0", far: "#41474d", face: "#d4d8da", radius: 44, width: 20, haloWidth: 7, serious: true},
+    radius: 50, width: 18, haloWidth: 10, serious: false, atmosphere: .34},
+  crime_noir: {filter: "grayscale(1) contrast(1.12) brightness(0.93)", ink: "#0a0d12",
+    halo: "#b5bbc0", far: "#41474d", face: "#d4d8da", radius: 44, width: 20, haloWidth: 7, serious: true, atmosphere: .57},
   documentary: {filter: "grayscale(0.94) sepia(0.08) contrast(0.98) brightness(1.04)",
     ink: "#151719", halo: "#e1dfd8", far: "#55575a", face: "#eeece5",
-    radius: 46, width: 18, haloWidth: 8, serious: true},
-  intense: {filter: "grayscale(1) contrast(1.27) brightness(0.86)", ink: "#080a0d",
-    halo: "#c2c6c9", far: "#444951", face: "#dce0e1", radius: 43, width: 22, haloWidth: 8, serious: true},
+    radius: 46, width: 18, haloWidth: 8, serious: true, atmosphere: .38},
+  intense: {filter: "grayscale(1) contrast(1.19) brightness(0.96)", ink: "#080a0d",
+    halo: "#c2c6c9", far: "#444951", face: "#dce0e1", radius: 43, width: 22, haloWidth: 8, serious: true, atmosphere: .64},
 };
 export function resolveStickTheme(profile?: string): StickTheme {
   return profile && Object.prototype.hasOwnProperty.call(STICK_THEMES, profile)

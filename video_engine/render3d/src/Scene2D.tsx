@@ -977,7 +977,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
   return (
     <StickCtx.Provider value={true}>
       <StickThemeCtx.Provider value={theme}>
-        <AbsoluteFill style={{ filter: theme.filter }}><Scene2DInner {...props} /></AbsoluteFill>
+        <Scene2DInner {...props} />
       </StickThemeCtx.Provider>
     </StickCtx.Provider>
   );
@@ -988,6 +988,8 @@ const Scene2DInner: React.FC<SceneProps> = (props) => {
   const { fps, durationInFrames } = useVideoConfig();
   const t = frame / fps;
   const total = durationInFrames / fps;
+  const stickTheme = props.stickman ? resolveStickTheme(props.stickman_profile) : null;
+  const sceneFilter = stickTheme?.filter ?? gradeFilter(props.mood, frame);
   const p = Easing.inOut(Easing.cubic)(frame / Math.max(durationInFrames - 1, 1));
   // cámara: varios tamaños de plano; el fondo se mueve menos que el primer plano (paralaje)
   const cam = props.camera;
@@ -1075,7 +1077,7 @@ const Scene2DInner: React.FC<SceneProps> = (props) => {
     });
     return (
       <AbsoluteFill style={{ background: "#000" }}>
-        <AbsoluteFill style={{ filter: gradeFilter(props.mood, frame) }}>
+        <AbsoluteFill style={{ filter: sceneFilter }}>
           <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
             <g transform={tf(zoomBg)}>
           {premiumSet && <SetBack setting={props.setting} t={t} scroll={setScroll} empty={setEmpty} era={setEra} />}
@@ -1148,7 +1150,7 @@ const Scene2DInner: React.FC<SceneProps> = (props) => {
         <ScreenActions anim={anim} t={t} />
         <EvidenceHighlights anim={anim} t={t} project={projectHighlight} />
         {anim?.pixi_fx ? <PixiParticles2D preset={anim.pixi_fx} t={t}/> : null}
-        <GradeOverlay mood={props.mood} />
+        <GradeOverlay mood={props.mood} strength={stickTheme?.atmosphere ?? 1} stableGrain={!!stickTheme} />
         <HookTitle text={props.hook ? props.hook_text : null} />
         <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
         {props.lower_third ? (
@@ -1161,7 +1163,7 @@ const Scene2DInner: React.FC<SceneProps> = (props) => {
 
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <svg width={W} height={H} style={{ filter: gradeFilter(props.mood, frame) }}>
+      <svg width={W} height={H} style={{ filter: sceneFilter }}>
         <g transform={tf(zoomBg)}>
           {premiumSet && <SetBack setting={props.setting} t={t} scroll={setScroll} empty={setEmpty} era={setEra} />}
           {libBg ? <image href={staticFile(`orynax/${libBg}/back.svg`)} x={0} y={0} width={W} height={H} /> : null}
@@ -1221,7 +1223,7 @@ const Scene2DInner: React.FC<SceneProps> = (props) => {
       <ScreenActions anim={props.animation} t={t} />
         <EvidenceHighlights anim={props.animation} t={t} project={projectHighlight} />
       {props.animation?.pixi_fx ? <PixiParticles2D preset={props.animation.pixi_fx} t={t}/> : null}
-      <GradeOverlay mood={props.mood} />
+      <GradeOverlay mood={props.mood} strength={stickTheme?.atmosphere ?? 1} stableGrain={!!stickTheme} />
       <HookTitle text={props.hook ? props.hook_text : null} />
       <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
       {props.label ? (

@@ -5,6 +5,7 @@
  * No hay habitaciones prefabricadas: cada lugar se compone a partir de piezas paramétricas.
  */
 import React from "react";
+import { useStick, StickThemeCtx } from "./Stickman";
 
 export type GenItem = {
   type: string;
@@ -563,7 +564,12 @@ const WallSurface: React.FC<{ style: string; color: string }> = ({ style, color 
 };
 
 const FloorSurface: React.FC<{ style: string; color: string; t: number }> = ({ style, color }) => {
+  const stick = useStick();
   const base = <rect y={GEN_GROUND} width={W} height={H - GEN_GROUND} fill={color} />;
+  if (style === "wood" && stick) return <g>{base}
+    {Array.from({length:13},(_,i)=><line key={i} x1={W/2+(i-6)*32} y1={GEN_GROUND} x2={W/2+(i-6)*190} y2={H} stroke={shade(color,.73)} strokeWidth={3}/>)}
+    {Array.from({length:7},(_,i)=><line key={i} x1={0} x2={W} y1={GEN_GROUND+18+i*i*13} y2={GEN_GROUND+18+i*i*13} stroke={shade(color,.83)} strokeWidth={2}/>)}
+  </g>;
   if (style === "wood") return <g>{base}{Array.from({ length: 12 }).map((_, i) => <line key={i} x1={0} y1={GEN_GROUND + i * 46} x2={W} y2={GEN_GROUND + i * 46} stroke={shade(color, 0.75)} strokeWidth={4} />)}</g>;
   if (style === "tile") return <g>{base}{Array.from({ length: 14 }).map((_, i) => <line key={i} x1={W / 2 + (i - 7) * 60} y1={GEN_GROUND} x2={W / 2 + (i - 7) * 220} y2={H} stroke={shade(color, 0.8)} strokeWidth={4} />)}
     {Array.from({ length: 8 }).map((_, i) => <line key={`h${i}`} x1={0} y1={GEN_GROUND + i * i * 9 + 20} x2={W} y2={GEN_GROUND + i * i * 9 + 20} stroke={shade(color, 0.8)} strokeWidth={4} />)}</g>;
@@ -585,12 +591,16 @@ const Sky: React.FC<{ time: string }> = ({ time }) => {
 
 const Backdrop: React.FC<{ kind: string; time: string; groundColor: string }> = ({ kind, time, groundColor }) => {
   const dark = time !== "day";
+  const stick = useStick();
   if (kind === "city" || kind === "suburb") {
     const n = kind === "city" ? 7 : 5;
     // Distant buildings sit on a rear ground plane, not the same line as
     // foreground pedestrians. Keep the space between both planes grounded.
     const rearGround = GEN_GROUND - 115;
-    return <g><rect y={rearGround} width={W} height={GEN_GROUND - rearGround + 1}
+    return <g>{stick && kind==="city" && <g opacity={.42}>{Array.from({length:11},(_,i)=>{
+      const bx=i*105-15, by=240+rnd(i+70)*510;
+      return <rect key={i} x={bx} y={by} width={115} height={rearGround-by} fill={dark?"#38404c":"#9fa7aa"}/>;
+    })}</g>}<rect y={rearGround} width={W} height={GEN_GROUND - rearGround + 1}
       fill={shade(groundColor, .85)} />{Array.from({ length: n }).map((_, i) => {
       const w = W / n + 30, x = i * (W / n) - 15, top = kind === "city" ? 300 + rnd(i) * 450 : 850 + rnd(i) * 200;
       return <g key={i}><rect x={x} y={top} width={w} height={rearGround - top} fill={dark ? (i % 2 ? "#1b1d24" : "#23252d") : (i % 2 ? "#a49c8c" : "#b8ae9b")} stroke={INK} strokeWidth={5} />
@@ -768,7 +778,7 @@ const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number
         boxes: 140, car_sedan: 384, car_police: 384, van: 404,
       } as Record<string, number>)[it.type] ?? 90;
       const lightX = spec?.light && spec.light.type !== "ambient" ? (spec.light.x ?? .5) * W : null;
-      const shadow = spec?.kind === "interior"
+      const shadow = spec && (spec.kind === "interior" || ["car_sedan","car_police","van","bench","tree","streetlamp","fence","door","phone_booth","early_public_call_box"].includes(it.type))
         ? <FurnitureContactShadow kind={it.type} width={hw} lightX={lightX} x={x} floorY={L.y} scale={s} />
         : null;
       // An exterior doorway is an architectural opening, not freestanding
@@ -817,7 +827,34 @@ const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number
 
 /** AV3 split: base = shell, rest = back furnishings/light, mid = mid furnishings.
  * Legacy use without part preserves all layers exactly once. */
+/** World-locked surface shading. No extra objects or unverified light sources. */
+const StickSurface: React.FC<{spec:GenSpec}> = ({spec}) => {
+  const theme=React.useContext(StickThemeCtx);
+  const inside=spec.kind==="interior";
+  const dark=spec.time==="night";
+  const s=theme.serious?1:.65;
+  return <g pointerEvents="none">
+    <defs>
+      <linearGradient id="stick-floor-depth" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stopColor="#05070a" stopOpacity={.20*s}/>
+        <stop offset=".42" stopColor="#ffffff" stopOpacity={.035*s}/>
+        <stop offset="1" stopColor="#08090b" stopOpacity={.12*s}/>
+      </linearGradient>
+      <linearGradient id="stick-wall-depth" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stopColor="#080a0d" stopOpacity={(dark ? .19 : .09)*s}/>
+        <stop offset=".68" stopColor="#000000" stopOpacity="0"/>
+        <stop offset="1" stopColor="#080a0d" stopOpacity={.16*s}/>
+      </linearGradient>
+    </defs>
+    {inside && <><rect width={W} height={GEN_GROUND} fill="url(#stick-wall-depth)"/>
+      <rect y={GEN_GROUND-13} width={W} height={13} fill="#101318" opacity={.17*s}/>
+      {(spec.wall?.style==="plain"||spec.wall?.style==="plaster")&&Array.from({length:75},(_,i)=><path key={i} d={`M ${rnd(i+300)*W} ${rnd(i+400)*(GEN_GROUND-40)} l ${8+rnd(i+500)*34} ${rnd(i+600)*4-2}`} stroke="#dce0e0" strokeWidth={1.2} opacity={.025*s}/>)}</>}
+    <rect y={GEN_GROUND} width={W} height={H-GEN_GROUND} fill="url(#stick-floor-depth)"/>
+  </g>;
+};
+
 export const ComposedBack: React.FC<{ spec: GenSpec; t: number; part?: "base" | "rest" | "mid" }> = ({ spec, t, part }) => {
+  const stick=useStick();
   const night = spec.time === "night";
   const interior = spec.kind !== "exterior";
   const wall = spec.wall ?? { style: "plain", color: night ? "#2c2622" : "#a99f7e" };
@@ -827,6 +864,7 @@ export const ComposedBack: React.FC<{ spec: GenSpec; t: number; part?: "base" | 
     <g>
       {part !== "rest" && part !== "mid" && (interior ? <WallSurface style={wall.style} color={wall.color} /> : <><Sky time={spec.time} /><Backdrop kind={spec.backdrop ?? "city"} time={spec.time} groundColor={floor.color} /></>)}
       {part !== "rest" && part !== "mid" && <FloorSurface style={floor.style} color={floor.color} t={t} />}
+      {stick && part !== "rest" && part !== "mid" && <StickSurface spec={spec}/>}
       {part === "mid" && placeFloor(items, "mid", t, spec)}
       {part !== "base" && part !== "mid" && <>{items.filter((it) => it.layer === "wall" && WALL[it.type]).map((it, i) => {
         const x = Math.max(0, Math.min(1, it.x)) * W;

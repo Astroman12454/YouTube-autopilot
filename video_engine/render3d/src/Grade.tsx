@@ -43,23 +43,23 @@ const Dust: React.FC<{ frame: number }> = ({ frame }) => (
 );
 
 /** Capas de atmósfera por encima del plano (sin bloquear el texto de los paneles). */
-export const GradeOverlay: React.FC<{ mood?: Mood; strength?: number }> = ({ mood, strength = 1 }) => {
+export const GradeOverlay: React.FC<{ mood?: Mood; strength?: number; stableGrain?: boolean }> = ({ mood, strength = 1, stableGrain = false }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const g = grade(mood);
-  const seed = Math.floor(frame / 2) % 12;   // grano que cambia cada 2 fotogramas, como el de película
+  const seed = stableGrain ? 3 : Math.floor(frame / 2) % 12;   // grano que cambia cada 2 fotogramas, como el de película
   return (
     <>
       <AbsoluteFill style={{ background: `linear-gradient(180deg, ${g.shadow} 0%, rgba(0,0,0,0) 45%, ${g.shadow} 100%)`, mixBlendMode: "multiply", opacity: strength }} />
       <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 38%, ${g.light} 0%, rgba(0,0,0,0) 60%)`, mixBlendMode: "soft-light", opacity: strength }} />
-      {g.dust && strength > 0.5 ? <Dust frame={frame} /> : null}
+      {g.dust && strength > 0.5 && !stableGrain ? <Dust frame={frame} /> : null}
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, mixBlendMode: "overlay", opacity: g.grain * strength }}>
         <filter id={`fg${seed}`}><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={seed + 3} /><feColorMatrix type="saturate" values="0" /></filter>
         <rect width={1080} height={1920} filter={`url(#fg${seed})`} />
       </svg>
       <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) ${Math.round(100 - g.vig * 62)}%, rgba(0,0,0,${(g.vig * strength).toFixed(2)}) 100%)` }} />
       {/* parpadeo de luz muy corto, muy de vez en cuando (tensión), nunca en el primer segundo */}
-      {g.flicker > 0.04 && frame > fps && Math.sin(frame * 0.37) > 0.985 ? <AbsoluteFill style={{ background: "rgba(0,0,0,.35)" }} /> : null}
+      {!stableGrain && g.flicker > 0.04 && frame > fps && Math.sin(frame * 0.37) > 0.985 ? <AbsoluteFill style={{ background: "rgba(0,0,0,.35)" }} /> : null}
     </>
   );
 };
