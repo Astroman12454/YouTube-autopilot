@@ -17,7 +17,7 @@ import urllib.error
 import urllib.request
 
 # Debe coincidir con las claves de FLOOR, TOP y WALL de Composer.tsx (lo comprueba un test).
-FLOOR_TYPES = ["table", "desk", "counter", "chair", "armchair", "sofa", "bed", "bookshelf", "cabinet", "floor_lamp", "plant",
+FLOOR_TYPES = ["hospital_bed", "privacy_screen", "filing_cabinet", "interview_table", "kitchen_sink", "waiting_seats", "table", "desk", "counter", "chair", "armchair", "sofa", "bed", "bookshelf", "cabinet", "floor_lamp", "plant",
                "tv_crt", "boxes", "crate", "barrel", "safe", "trash_can", "bench", "streetlamp", "tree", "pine", "bush", "stylized_red_stain",
                "fence", "car_sedan", "car_police", "van", "mailbox", "phone_booth", "early_public_call_box", "hydrant", "door", "rock", "tent",
                "boat", "raft", "rug", "coat_rack", "stretcher", "podium", "dummy_bed", "raincoat_raft", "ladder", "shredder",
@@ -25,7 +25,7 @@ FLOOR_TYPES = ["table", "desk", "counter", "chair", "armchair", "sofa", "bed", "
                "rustic_chest", "hay_bale", "oil_lantern", "farm_mattock", "mud_tracks", "old_latch",
                "wood_cabin", "period_shopfront", "horse_cart", "gas_streetlamp", "church_pew", "cinema_seats", "diner_booth",
                "rail_tracks", "evidence_marker", "chess_table", "garage_workbench"]
-TOP_TYPES = ["phone", "typewriter", "desk_lamp", "papers", "cash", "bottle", "computer_crt", "cash_register", "radio",
+TOP_TYPES = ["microscope", "document_tray", "phone", "typewriter", "desk_lamp", "papers", "cash", "bottle", "computer_crt", "cash_register", "radio",
              "ashtray", "briefcase", "spoon_tools", "dummy_head", "ledger", "headphones", "magnifier", "ransom_note",
              "sealed_envelope", "written_message_envelope", "period_diary", "cipher_sheet", "ticket_stub", "fingerprint_kit", "evidence_bag", "police_notebook"]
 WALL_TYPES = ["window", "blinds", "frame", "empty_frame", "clock", "wall_shelf", "sign", "poster", "monitors", "mirror",

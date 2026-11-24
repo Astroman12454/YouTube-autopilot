@@ -47,6 +47,41 @@ const rnd = (i: number) => ((Math.sin(i * 127.1) * 43758.5453) % 1 + 1) % 1;
 // Todas dibujan con la base en (0,0) y crecen hacia arriba (y negativa).
 const FLOOR: Record<string, (c: string, t: number) => React.ReactNode> = {
   // Rural historical mystery kit. Every piece shares GEN_GROUND and ink palette.
+  hospital_bed: (c) => <g stroke={INK} strokeWidth={6}>
+    <rect x={-246} y={-160} width={492} height={38} rx={9} fill="#aeb8bb"/>
+    <rect x={-239} y={-201} width={478} height={48} rx={12} fill="#d9ddda"/>
+    <rect x={-226} y={-222} width={115} height={24} rx={10} fill="#eceeed"/>
+    <path d="M -245 -120 V -290 M 245 -120 V -245 M -220 -122 V -32 M 220 -122 V -32" stroke="#70797e" strokeWidth={15}/>
+    <path d="M -160 -156 V -110 H 170 V -156" fill="none" stroke="#899296" strokeWidth={9}/>
+    {[-220,220].map(x=><circle key={x} cx={x} cy={-18} r={15} fill="#34383b"/>)}
+  </g>,
+  privacy_screen: (c) => <g stroke={INK} strokeWidth={5}>
+    <path d="M -145 -15 V -465 H 145 V -15 M 0 -465 V -25" fill="none" stroke="#81878b" strokeWidth={12}/>
+    <path d="M -136 -450 H 136 V -55 H -136 Z" fill={c}/>
+    {[-110,-65,-20,25,70,115].map(x=><path key={x} d={`M ${x} -445 Q ${x+12} -255 ${x} -57`} stroke="#9b9d9e" opacity={.48} fill="none"/>)}
+    {[-145,145].map(x=><path key={x} d={`M ${x-25} -5 H ${x+25}`} strokeWidth={12}/>)}
+  </g>,
+  filing_cabinet: (c) => <g stroke={INK} strokeWidth={5}>
+    <rect x={-90} y={-410} width={180} height={410} rx={4} fill={c}/>
+    {[0,1,2,3].map(i=><g key={i}><rect x={-80} y={-397+i*99} width={160} height={91} fill="#777e81"/><rect x={-22} y={-379+i*99} width={44} height={18} rx={3} fill="#c7cdcd"/><path d={`M -20 ${-343+i*99} H 20`} strokeWidth={9}/></g>)}
+  </g>,
+  interview_table: (c) => <g stroke={INK} strokeWidth={6}>
+    <rect x={-205} y={-188} width={410} height={34} rx={4} fill={c}/>
+    <path d="M -173 -154 V 0 M 173 -154 V 0" stroke="#555c60" strokeWidth={25}/>
+    <path d="M -170 -25 H 170" stroke="#53595c" strokeWidth={12}/>
+  </g>,
+  kitchen_sink: (c) => <g stroke={INK} strokeWidth={5}>
+    <rect x={-180} y={-240} width={360} height={240} fill={c}/>
+    <rect x={-194} y={-252} width={388} height={30} rx={5} fill="#b0b4b4"/>
+    <ellipse cy={-240} rx={92} ry={15} fill="#717b81"/>
+    <path d="M -15 -253 V -300 Q -15 -329 17 -329 Q 39 -329 39 -295" fill="none" stroke="#adb4b8" strokeWidth={12}/>
+    <path d="M 0 -222 V -10 M -165 -72 H 165" stroke="#54585a"/>
+    <path d="M -35 -185 H -16 M 16 -185 H 35" strokeWidth={8}/>
+  </g>,
+  waiting_seats: (c) => <g stroke={INK} strokeWidth={6}>
+    <path d="M -225 -95 H 225 M -170 -95 V 0 M 170 -95 V 0" stroke="#5e6669" strokeWidth={19}/>
+    {[-150,0,150].map(x=><g key={x} transform={`translate(${x} 0)`}><rect x={-66} y={-260} width={132} height={151} rx={17} fill={c}/><rect x={-69} y={-123} width={138} height={31} rx={9} fill={c}/></g>)}
+  </g>,
   farmhouse: (c, t) => <g stroke={INK} strokeWidth={7}>
     <path d="M -370 -470 L 0 -760 L 370 -470 Z" fill="#382b25" />
     <path d="M -415 -479 L 0 -786 L 415 -479" fill="none" stroke="#201a17" strokeWidth={22} />
@@ -334,6 +369,19 @@ const FLOOR: Record<string, (c: string, t: number) => React.ReactNode> = {
 
 /* --------------------------------------------- objetos encima de un mueble */
 const TOP: Record<string, (c: string, t: number) => React.ReactNode> = {
+  microscope: (c) => <g stroke={INK} strokeWidth={5}>
+    <rect x={-68} y={-16} width={136} height={16} rx={5} fill="#4a5156"/>
+    <path d="M 25 -20 Q 80 -82 36 -155 L 12 -174" fill="none" stroke="#9ea7aa" strokeWidth={25}/>
+    <g transform="translate(-4 -142) rotate(-22)"><rect x={-16} y={-43} width={32} height={81} rx={4} fill={c}/><rect x={-22} y={-48} width={44} height={14} fill="#282c30"/></g>
+    <rect x={-52} y={-61} width={86} height={14} fill="#60696d"/><path d="M -15 -108 V -77" strokeWidth={14}/>
+  </g>,
+  document_tray: (c) => <g stroke={INK} strokeWidth={4}>
+    <path d="M -77 -8 L -65 -54 H 65 L 77 -8 Z" fill={c}/>
+    <path d="M -58 -47 L 52 -47 L 62 -22 L -64 -22 Z" fill="#dbdcd8"/>
+    <path d="M -45 -39 H 40 M -39 -33 H 27" stroke="#92989a" strokeWidth={3}/>
+    <path d="M -77 -8 H 77 V 0 H -77 Z" fill="#555c5e"/>
+  </g>,
+
   // Paperwork and investigation tools are illustrative only. Never render
   // fake exact historical text or fingerprints as documentary evidence.
   sealed_envelope: () => <g stroke={INK} strokeWidth={4}>
@@ -444,7 +492,7 @@ const TOP: Record<string, (c: string, t: number) => React.ReactNode> = {
     <rect x={-60} y={-30} width={130} height={10} fill="#f4f1ea" transform="rotate(4)" /><circle cx={40} cy={-26} r={6} fill="#b3261e" stroke="none" /></g>,
   briefcase: (c) => <g stroke={INK} strokeWidth={5}><rect x={-90} y={-110} width={180} height={110} rx={10} fill={c} /><path d="M -30 -110 L -30 -140 L 30 -140 L 30 -110" fill="none" /></g>,
 };
-const SUPPORTS = { table: 150, desk: 160, counter: 224, cabinet: 420, bookshelf: 0, tv_crt: 0, dummy_bed: 110, chess_table: 156, garage_workbench: 210, rustic_table: 180 } as Record<string, number>;
+const SUPPORTS = { interview_table: 188, table: 150, desk: 160, counter: 224, cabinet: 420, bookshelf: 0, tv_crt: 0, dummy_bed: 110, chess_table: 156, garage_workbench: 210, rustic_table: 180 } as Record<string, number>;
 
 /* ------------------------------------------------------------- piezas de pared */
 const WALL: Record<string, (c: string, t: number, night: boolean) => React.ReactNode> = {
@@ -773,12 +821,13 @@ const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number
       // Shadow is drawn in world space, before the furniture, so zoom and
       // parallax move the contact point together with the prop.
       const hw = ({
+        hospital_bed: 249, privacy_screen: 175, filing_cabinet: 90, interview_table: 205, kitchen_sink: 194, waiting_seats: 225,
         desk: 200, table: 170, chess_table: 220, early_public_call_box: 150, counter: 320, bed: 300,
         sofa: 260, bookshelf: 130, cabinet: 110, crate: 100,
         boxes: 140, car_sedan: 384, car_police: 384, van: 404,
       } as Record<string, number>)[it.type] ?? 90;
       const lightX = spec?.light && spec.light.type !== "ambient" ? (spec.light.x ?? .5) * W : null;
-      const shadow = spec && (spec.kind === "interior" || ["car_sedan","car_police","van","bench","tree","streetlamp","fence","door","phone_booth","early_public_call_box"].includes(it.type))
+      const shadow = (spec?.kind === "interior" || (spec?.kind === "exterior" && ["car_sedan","car_police","van","bench","tree","streetlamp","fence","door","phone_booth","early_public_call_box"].includes(it.type)))
         ? <FurnitureContactShadow kind={it.type} width={hw} lightX={lightX} x={x} floorY={L.y} scale={s} />
         : null;
       // An exterior doorway is an architectural opening, not freestanding
@@ -805,7 +854,7 @@ const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number
     // a generic 0.25 scene fraction (270px). Otherwise a telephone can float
     // beside a tiny cabinet while the engine thinks it is on its top.
     const surfaceHalf: Record<string, number> = {
-      table: 170, desk: 200, chess_table: 220, counter: 320, cabinet: 110, dummy_bed: 200,
+      interview_table: 205, table: 170, desk: 200, chess_table: 220, counter: 320, cabinet: 110, dummy_bed: 200,
       garage_workbench: 300, rustic_table: 210,
     };
     const supports = furniture.map((f) => {

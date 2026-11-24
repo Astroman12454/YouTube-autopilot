@@ -20,6 +20,12 @@ import re
 # Unambiguous *place* vocabulary, never infer proof, a suspect or a physical
 # action from these keywords. Specific phrases precede general ones.
 LOCATION_RECIPES = [
+    (r"\b(hospital waiting room|clinic waiting room)\b", "hospital_waiting_room"),
+    (r"\b(hospital room|hospital ward|patient room)\b", "hospital_room"),
+    (r"\b(interview room|interrogation room)\b", "interview_room"),
+    (r"\b(records office|filing room)\b", "records_office"),
+    (r"\b(clinical lab|medical laboratory)\b", "clinical_lab"),
+    (r"\b(kitchen|domestic kitchen)\b", "domestic_kitchen"),
     (r"\b(lake|lakeside|lakefront|campsite|campground|camping|tent|shoreline)\b", "lake_campsite"),
     (r"\b(forest|woods|woodland|pine forest|wooded path)\b", "forest_path"),
     (r"\b(barn|hayloft)\b", "barn_loft"),

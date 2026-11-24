@@ -12,6 +12,7 @@ LAYERS = {"back": (1384, 1.0), "mid": (1440, 1.25), "front": (1770, 1.6)}
 LAYER_SCALE = {layer: scale for layer, (_, scale) in LAYERS.items()}
 # Composer.tsx SUPPORTS / surfaceHalf, base local pixel dimensions.
 SURFACES = {
+    "interview_table": (188, 205),
     "table": (150, 170), "desk": (160, 200),
     "counter": (224, 320), "cabinet": (420, 110),
     "dummy_bed": (110, 200), "chess_table": (156, 220), "garage_workbench": (210, 300),
@@ -19,6 +20,7 @@ SURFACES = {
 }
 FLOOR_OK = {"briefcase", "papers", "cash", "bottle", "ransom_note"}
 TABLETOP = {
+    "microscope", "document_tray",
     "phone", "typewriter", "desk_lamp", "computer_crt", "cash_register",
     "radio", "ashtray", "spoon_tools", "dummy_head", "ledger",
     "headphones", "magnifier", "sealed_envelope", "cipher_sheet",
