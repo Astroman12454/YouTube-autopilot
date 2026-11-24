@@ -75,3 +75,65 @@ def test_private_candidate_cannot_start_until_complete_preproduction_check():
         raise AssertionError("AUDIT BLOCKED:\n"+json.dumps(issues,indent=2,ensure_ascii=False))
     assert report["status"]=="READY_FOR_OWNER_REVIEW"
     assert report["ready_for_start_authorization"] is True
+
+
+def test_private_audio_led_delivers_all_four_source_backed_actor_actions_without_av3():
+    """Rehearse the exact procedural mode used for Julia before spending TTS."""
+    from video_engine.animation_director import direct
+    from video_engine.production_contract import verify_delivered_actions
+
+    sb = candidate()
+    words = {}
+    durs = {}
+    for sc in sb["scenes"]:
+        sid = sc["scene_id"]
+        narration = next(s["text"] for s in sb["narration"]["segments"] if s["scene_id"] == sid)
+        sc["_text"] = narration
+        words[sid] = [[round(i * .24, 3), word] for i, word in enumerate(narration.split())]
+        durs[sid] = sc["duration_s"]
+    sb, report = direct(sb, durs, words, "mystery", av3_on=False)
+    assert not report.get("actor2d_errors"), report.get("actor2d_errors")
+    verified = verify_delivered_actions(sb)
+    assert verified["ready_for_render"], verified["blocking"]
+    expected = {"s06": "actor_write", "s07": "actor_walk",
+                "s09": "actor_walk", "s13": "actor_sit"}
+    for scene in sb["scenes"]:
+        sid = scene["scene_id"]
+        if sid not in expected:
+            continue
+        actions = (scene.get("animation") or {}).get("actions") or []
+        matching = [a for a in actions if a.get("type") == expected[sid]]
+        assert len(matching) == 1, (sid, actions)
+        assert matching[0].get("cast_id") == "wallace_illustrative", sid
+        if sid in ("s07", "s09"):
+            a = matching[0]
+            assert a.get("scroll") is True
+            assert abs(a["x2"] - a["x"]) / a["dur"] >= .10
+        if sid in ("s06", "s07", "s09"):
+            sfx = (scene.get("animation") or {}).get("sfx") or []
+            assert sfx, (sid, actions)
+
+
+def test_preproduction_catches_missing_delivered_motion_before_voice(monkeypatch):
+    """The old catalog-only preflight passed an episode with missing actions."""
+    from video_engine import animation_director
+
+    direct = animation_director.direct
+
+    def broken_direct(*args, **kwargs):
+        sb, report = direct(*args, **kwargs)
+        scene = next(sc for sc in sb["scenes"] if sc["scene_id"] == "s07")
+        scene["animation"]["actions"] = [
+            a for a in (scene["animation"].get("actions") or [])
+            if a.get("type") != "actor_walk"
+        ]
+        return sb, report
+
+    monkeypatch.setattr(animation_director, "direct", broken_direct)
+    result = check(candidate())
+    assert result["status"] == "BLOCKED"
+    assert not result["ready_for_start_authorization"]
+    assert any(x["scene_id"] == "s07" and x["code"] == "ASSET_MISSING_MOTION"
+               for x in result["blocking"]), result["blocking"]
+    assert result["delivered_action_preflight"]["voice_credits_spent"] is False
+    assert result["delivered_action_preflight"]["media_render_started"] is False
