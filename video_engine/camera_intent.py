@@ -8,21 +8,20 @@ from __future__ import annotations
 
 import re
 
-LAYER = {"back": (1384, 1.0), "mid": (1440, 1.25), "front": (1770, 1.6)}
+from .prop_support import LAYERS as LAYER, SURFACES
 # Height of the visible object above its world-floor base in Composer.tsx.
 # Conservative estimates for vertical point of interest, not collision hulls.
 HEIGHT = {"farmhouse": 780, "farm_mattock": 310, "rustic_table": 180,
           "desk": 160, "table": 150, "bed": 210, "dummy_bed": 240,
           "safe": 260, "car_sedan": 260, "car_police": 280, "van": 300,
           "door": 520, "old_latch": 130, "clock": 140, "computer_crt": 180,
-          "tv_crt": 360, "hay_bale": 170, "oil_lantern": 300}
-SURFACES = {"table": (150, 170), "desk": (160, 200),
-            "counter": (224, 300), "cabinet": (420, 110),
-            "dummy_bed": (110, 200)}
+          "tv_crt": 360, "hay_bale": 170, "oil_lantern": 300,
+          "period_diary": 178, "written_message_envelope": 165}
 TOP = {"phone", "typewriter", "desk_lamp", "papers", "cash", "bottle",
        "computer_crt", "cash_register", "radio", "ashtray", "briefcase",
        "spoon_tools", "dummy_head", "ledger", "headphones", "magnifier",
-       "ransom_note"}
+       "ransom_note", "period_diary", "written_message_envelope", "sealed_envelope",
+       "cipher_sheet", "ticket_stub", "fingerprint_kit", "evidence_bag", "police_notebook"}
 
 
 def _tokens(s: object) -> set[str]:
