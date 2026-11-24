@@ -5,7 +5,7 @@ import {PaintedBox,WindowFrame} from "./Environment";
 const B:React.FC<{p:Vec3;s:Vec3;c:string}>=({p,s,c})=><mesh position={p} castShadow receiveShadow><boxGeometry args={s}/><meshToonMaterial color={c}/></mesh>;
 const C:React.FC<{p:Vec3;r:number;h:number;c:string;rot?:Vec3}>=({p,r,h,c,rot=[0,0,0]})=><mesh position={p} rotation={rot} castShadow receiveShadow><cylinderGeometry args={[r,r,h,16]}/><meshToonMaterial color={c}/></mesh>;
 const S:React.FC<{p:Vec3;s:Vec3;c:string}>=({p,s,c})=><mesh position={p} scale={s} castShadow><icosahedronGeometry args={[1,1]}/><meshToonMaterial color={c}/></mesh>;
-export const SPECIAL_MODELS=["train_carriage","city_bus","rail_tracks","luggage_trolley","hotel_luggage_cart","streetlamp","gas_streetlamp","tree","pine","bush","rock","fence","farmhouse","wood_cabin","period_shopfront","hospital_bed","privacy_screen","warehouse_rack","counter","kitchen_sink","barn_beam","barn_crossbeam","hay_bale","garage_shutter","garage_workbench","sofa","church_pew","podium","diner_booth","cinema_seats","tent"] as const;
+export const SPECIAL_MODELS=["train_carriage","city_bus","rail_tracks","luggage_trolley","hotel_luggage_cart","streetlamp","gas_streetlamp","tree","pine","bush","rock","fence","farmhouse","wood_cabin","period_shopfront","hospital_bed","privacy_screen","warehouse_rack","counter","kitchen_sink","barn_beam","barn_crossbeam","hay_bale","garage_shutter","garage_workbench","sofa","church_pew","podium","diner_booth","cinema_seats","tent","microscope","typewriter","cash_register","chess_table","early_public_call_box","marquee"] as const;
 const Rail:React.FC=()=> <group>
  {[-.71,.71].map(z=><B key={z} p={[0,.11,z]} s={[12,.11,.08]} c="#777b7c"/>)}
  {Array.from({length:24},(_,i)=><B key={i} p={[-5.75+i*.5,.04,0]} s={[.21,.08,1.95]} c="#64513b"/>)}
@@ -77,5 +77,41 @@ export const SpecializedProp:React.FC<{kind:string}>=({kind:k})=>{
  if(k==="garage_shutter")return <group>{Array.from({length:14},(_,i)=><B key={i} p={[0,-1.23+i*.18,0]} s={[2.55,.17,.08]} c={i%2?"#888e89":"#969c97"}/>)}</group>;
  if(k==="luggage_trolley"||k==="hotel_luggage_cart")return <group><B p={[0,.28,0]} s={[1.06,.10,.60]} c="#725e45"/>{[-1,1].map(x=><C key={x} p={[x*.37,.14,.27]} r={.14} h={.09} rot={[Math.PI/2,0,0]} c="#383a36"/>)}<B p={[-.48,.78,0]} s={[.06,1,.07]} c="#77766a"/><B p={[-.48,1.26,0]} s={[.09,.07,.49]} c="#77766a"/></group>;
  if(k==="tent")return <group><mesh position={[0,.76,0]} rotation={[0,0,Math.PI/2]} castShadow><cylinderGeometry args={[.95,.95,2.2,3]}/><meshToonMaterial color="#a49872"/></mesh><B p={[0,.04,0]} s={[2.2,.08,1.65]} c="#766e55"/></group>;
+ if(k==="microscope")return <group>
+ <B p={[0,.035,0]} s={[.30,.07,.32]} c="#474e4b"/><C p={[0,.22,-.08]} r={.043} h={.37} c="#68706b"/>
+ <B p={[0,.19,.02]} s={[.22,.04,.18]} c="#343a36"/><C p={[0,.38,.01]} r={.045} h={.22} rot={[.32,0,0]} c="#a3a79d"/>
+ <C p={[0,.29,.045]} r={.026} h={.09} c="#3a3e3b"/>
+ </group>;
+ if(k==="typewriter")return <group>
+ <B p={[0,.055,0]} s={[.42,.11,.32]} c="#343b39"/>
+ <B p={[0,.13,-.095]} s={[.44,.13,.13]} c="#444945"/>
+ {Array.from({length:32},(_,i)=><C key={i} p={[-.16+(i%8)*.045,.12,.015+Math.floor(i/8)*.038]} r={.016} h={.018} c="#d5cfb8"/>)}
+ <C p={[0,.22,-.12]} r={.035} h={.46} rot={[0,0,Math.PI/2]} c="#252b2a"/>
+ <B p={[0,.31,-.145]} s={[.24,.22,.012]} c="#e4dac3"/>
+ </group>;
+ if(k==="cash_register")return <group><B p={[0,.055,0]} s={[.43,.11,.36]} c="#5d5140"/>
+ <B p={[0,.19,-.07]} s={[.39,.23,.20]} c="#8c7c5b"/>
+ <B p={[0,.245,.039]} s={[.27,.065,.025]} c="#454e44"/>
+ {Array.from({length:15},(_,i)=><C key={i} p={[-.15+i%5*.075,.12,.035+Math.floor(i/5)*.045]} r={.024} h={.025} c="#d4c8ac"/>)}
+ <B p={[0,.045,.189]} s={[.12,.025,.025]} c="#c0a879"/></group>;
+ if(k==="chess_table")return <group>
+ <B p={[0,.78,0]} s={[.83,.08,.83]} c="#664d35"/>
+ <B p={[0,.38,0]} s={[.18,.72,.18]} c="#6f5238"/>
+ <B p={[0,.06,0]} s={[.51,.10,.51]} c="#6f5238"/>
+ {Array.from({length:64},(_,i)=><B key={i} p={[-.315+i%8*.09,.827,-.315+Math.floor(i/8)*.09]} s={[.09,.014,.09]} c={(i%8+Math.floor(i/8))%2?"#79583c":"#d6c9a7"}/>)}
+ </group>;
+ if(k==="early_public_call_box")return <group>
+ <B p={[0,.05,0]} s={[1.02,.10,.91]} c="#77746b"/>
+ {[-1,1].flatMap(x=>[-1,1].map(z=><B key={x+":"+z} p={[x*.43,1.18,z*.39]} s={[.09,2.26,.09]} c="#756f63"/>))}
+ <B p={[0,2.31,0]} s={[1.04,.16,.97]} c="#b2a695"/>
+ <B p={[0,1.17,-.40]} s={[.80,2.15,.07]} c="#b2a695"/>
+ {[-1,1].map(x=><group key={x}><B p={[x*.43,.32,0]} s={[.07,.50,.79]} c="#a49783"/><B p={[x*.43,1.47,0]} s={[.04,1.55,.78]} c="#80999e"/></group>)}
+ <B p={[0,1.38,-.32]} s={[.22,.43,.14]} c="#303532"/>
+ </group>;
+ if(k==="marquee")return <group><B p={[0,2.0,0]} s={[3.4,3.9,.4]} c="#8c8072"/>
+ <B p={[0,2.64,.46]} s={[3.45,.55,.75]} c="#786849"/>
+ <B p={[0,2.64,.85]} s={[3.13,.38,.03]} c="#dccb9f"/>
+ {Array.from({length:14},(_,i)=><C key={i} p={[-1.48+i*.23,2.37,.82]} r={.032} h={.035} rot={[Math.PI/2,0,0]} c="#f1dfb8"/>)}
+ <B p={[0,.95,.24]} s={[1.30,1.9,.08]} c="#514d42"/></group>;
  return null;
 };
