@@ -51,3 +51,17 @@ Responde a Luis en español. Proyecto: Shorts verticales de true crime generados
   rechazar los módulos v2 cuando no existan datos sustentados.
 - La compilación y los tests de fotogramas sintéticos no sustituyen
   inspección editorial de un vídeo real antes de publicarlo.
+
+
+## Autoría de guion y planificación de recursos (24-11-2026)
+
+Antes de escribir plan.json para un guion nuevo: `python -m video_engine.story_builder library/<case_id> --planning-context`.
+Este comando lee el guion y devuelve el catálogo vivo de escenas, objetos, acciones, duración natural, sonidos y claims ya verificados. Úsalo en el mismo proceso de autoría (sin TTS ni render).
+
+- Primeras 5–8 palabras: anomalía o hecho documentado que abre una pregunta específica. Nada de saludo, fecha de relleno ni falsa promesa.
+- Un avance informativo por beat: hecho, contexto indispensable, descubrimiento, contradicción documentada, desenlace real. No imponer un giro si no existe.
+- Una frase debe tener un sujeto visual y un disparador literal; para Stickman el constructor conecta las anclas actor_action únicas con el director de rig cuando son compatibles.
+- Elige el plano por el hecho y no por cuotas de animación: acción para hechos físicos, panel de evidencia para datos y documentos, plano de contexto cuando realmente sea necesario.
+- No recortes detalles necesarios para encajar en 35/60 segundos. Conserva las bandas solo para experimentos A/B explícitos.
+- Si falta una animación o recurso, mantenlo en visual_requirements y deja que el preflight existente lo identifique antes de iniciar gasto. No inventar acciones.
+- Revisar el guion de forma editorial ANTES de construir; el constructor no reescribe afirmaciones históricas automáticamente.

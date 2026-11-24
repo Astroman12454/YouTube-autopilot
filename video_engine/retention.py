@@ -48,7 +48,15 @@ def script_report(sb: dict) -> dict:
         timeline.append({"scene_id": g.get("scene_id"), "start": round(t, 1), "end": round(t + d, 1), "words": n, "text": g.get("text", "")})
         t += d
     est = round(t, 1)
-    target_band = (40.0,50.0) if (sb.get("experiment") or {}).get("arm")=="B" else TARGET
+    arm = (sb.get("experiment") or {}).get("arm")
+    # A/B experiments retain their explicit bands. For audio-led episodes a
+    # valid long story is not filler merely because it exceeds 35 seconds.
+    flexible = sb.get("timing") == "audio_led" and arm not in ("A","B")
+    target_band = (40.0,50.0) if arm=="B" else TARGET
+    if flexible:
+        from .config import load_config
+        output = load_config()["output"]
+        target_band = (float(output["min_duration_s"]), float(output["max_duration_s"]))
     f = lambda code, sev, detail, sid=None: out.append({"code": code, "severity": sev, "detail": detail, **({"scene_id": sid} if sid else {})})
     if not segs:
         return {"est_s": 0, "findings": [{"code": "R00", "severity": "blocking", "detail": "sin narración"}], "score": 0, "timeline": []}
@@ -93,7 +101,7 @@ def script_report(sb: dict) -> dict:
           "check for a grounded visual beat (not a mandatory cut)",
           beat["scene_id"])
     # estructura: en cada tramo debe empezar al menos una frase nueva (avance de la historia)
-    for name, a, b in BEATS[1:]:
+    for name, a, b in ([] if flexible else BEATS[1:]):
         if b <= est and not any(a <= s["start"] < b for s in timeline):
             f("R06", "warning", f"ningún giro entre {a}–{b}s ({name})")
     last = timeline[-1]["text"].strip()

@@ -15,11 +15,102 @@ después cada lugar a partir de esos textos.
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 from pathlib import Path
 
 LOOK = "2D illustrated investigative documentary, hand-inked paper grain"
 NEGATIVE = "photorealism, gore, recognizable faces, logos, watermarks, readable fake documents"
 PROMPT_PREFIX = "Illustrated 2D vector artwork, vertical frame, muted ink-and-paper palette. "
+
+
+def planning_context(script: dict) -> dict:
+    """Live authoring inventory, no API calls or rendering.
+    The writer sees resources before writing the visual plan, not after TTS.
+    """
+    from .murder_case_sets import RECIPE_SPECS
+    from .scene_director import FLOOR_TYPES, TOP_TYPES, WALL_TYPES
+    from .actor_director import ACTOR_ACTIONS, PAIR_ACTIONS, VEHICLE_ACTIONS
+    from .animation_director import ACTION_SOUND
+    from .narration_visual_lock import ACTION_FUNCTIONS
+    from .shot_pacing import COORDINATED_ACTION_SECONDS
+    from .sound_design import EVENTS
+    verified_ids = {s.get("source_id") for s in script.get("sources", [])
+                    if str(s.get("url") or "").startswith("https://")}
+    claims = {c["claim_id"]: c for c in script.get("claims", [])
+              if c.get("status") == "verified_fact"
+              and verified_ids.intersection(c.get("source_ids") or [])}
+    return {
+        "case": script.get("case"),
+        "authoring": [
+            "Open on a specific verified anomaly or consequential fact, in the first 5-8 spoken words. No channel intro or generic teaser.",
+            "One new consequential idea per visual beat. Explain context only when necessary to understand the clue.",
+            "Use a documented contradiction, discovery or changed understanding rather than an invented twist. Finish with the actual outcome or a specific documented uncertainty.",
+            "Write natural English narration. Prefer concrete verbs and nouns; remove filler, not verified details. Duration follows the story, up to the configured technical limit.",
+            "For each sentence choose a visible subject and verbatim trigger. Use a real actor_action anchor or the existing evidence modules. No invented dialogue, guilt, injuries or case-specific attack choreography.",
+            "If the required resource is not in this inventory, retain its requirement for preproduction; never substitute idle movement. Do not call paid APIs.",
+        ],
+        "sentences": [{"scene_id": f"s{i:02d}", "text": sen["text"],
+                       "verified_claims": [claims[c] for c in sen.get("claim_ids", []) if c in claims]}
+                      for i,sen in enumerate(script["sentences"],1)],
+        "recipes": {name: {"kind": spec.get("kind"),
+                            "items": [it["type"] for it in spec.get("items", [])]}
+                    for name,spec in RECIPE_SPECS.items()},
+        "props": {"floor": FLOOR_TYPES, "tabletop": TOP_TYPES, "wall": WALL_TYPES},
+        "actor_actions": [{"id": action, "actors": 2 if action in PAIR_ACTIONS else 1,
+                           "needs_existing_vehicle": action in VEHICLE_ACTIONS,
+                           "natural_duration_s": COORDINATED_ACTION_SECONDS.get(action)}
+                          for action in ACTOR_ACTIONS
+                          if action in set().union(*ACTION_FUNCTIONS.values())],
+        "stationary_transport_only": ["train_carriage","city_bus"],
+        "sound_library": sorted(EVENTS),
+        "direct_action_sounds": {key: value[0] for key,value in ACTION_SOUND.items()},
+    }
+
+
+def _bind_spoken_actions(scene: dict, sentence: dict, sp: dict, verified: set) -> None:
+    """Compile the already authored spoken anchors into real rig requests.
+
+    One explicit action can be bound without a second redundant author entry.
+    Multiple or missing resources stay requested; existing preflight handles
+    them. Do not invent a gesture, cast member or evidence claim.
+    """
+    if scene.get("shot_type") != "reconstruction_3d":
+        return
+    from .actor_director import REACTION_ACTIONS, PAIR_ACTIONS, VEHICLE_ACTIONS
+    from .narration_visual_lock import ACTION_PHRASES
+    import re
+    lock = scene.get("narration_visual_lock") or {}
+    refs = []
+    for beat in lock.get("beats") or []:
+        if not isinstance(beat, dict):
+            continue
+        for anchor in beat.get("anchors") or []:
+            if isinstance(anchor, dict) and anchor.get("kind") == "actor_action" and isinstance(anchor.get("id"), str):
+                refs.append(anchor)
+    requested = list((scene.get("visual_requirements") or {}).get("actions") or [])
+    for anchor in refs:
+        if anchor["id"] not in requested:
+            requested.append(anchor["id"])
+    for instruction in (sp.get("visual_action"), sp.get("actor_action")):
+        if isinstance(instruction, dict) and isinstance(instruction.get("type"), str) and instruction["type"] not in requested:
+            requested.append(instruction["type"])
+    if requested:
+        req = scene.setdefault("visual_requirements", {})
+        req["actions"] = requested
+        # Evidence linkage may already be explicit; keep it intact.
+        if refs and "evidence_claim_ids" not in req:
+            req["evidence_claim_ids"] = sorted({a["claim_id"] for a in refs
+                if a.get("claim_id") in verified and a["claim_id"] in (sentence.get("claim_ids") or [])})
+    st = scene["staging"]
+    if st.get("visual_action") or len(refs) != 1:
+        return
+    anchor = refs[0]
+    typ, claim, trigger = anchor["id"], anchor.get("claim_id"), anchor.get("trigger")
+    directly_bindable = REACTION_ACTIONS + PAIR_ACTIONS + VEHICLE_ACTIONS + ("actor_write","actor_walk")
+    if (typ in directly_bindable and claim in verified and claim in (sentence.get("claim_ids") or [])
+            and isinstance(trigger,str) and trigger.strip() and trigger.lower() in sentence["text"].lower()
+            and re.search(ACTION_PHRASES.get(typ, r"(?!)"), sentence["text"], re.I)):
+        st["visual_action"] = {"type":typ,"claim_id":claim,"trigger":trigger,"source_checked":True}
 
 
 def build(script: dict, plan: dict) -> dict:
@@ -35,6 +126,9 @@ def build(script: dict, plan: dict) -> dict:
     sentences = script["sentences"]
     shots = plan.get("shots", {})
     segments, scenes = [], []
+    source_ids = {s["source_id"] for s in sources if str(s.get("url") or "").startswith("https://")}
+    verified = {c["claim_id"] for c in claims if c["status"] == "verified_fact"
+                and source_ids.intersection(c["source_ids"])}
     for i, sen in enumerate(sentences, start=1):
         sid = f"s{i:02d}"
         segments.append({"scene_id": sid, "text": sen["text"], "claim_ids": sen.get("claim_ids") or []})
@@ -108,6 +202,10 @@ def build(script: dict, plan: dict) -> dict:
                 scene["narrative_evidence"] = sp["narrative_evidence"]
         # Preserve the researched emotional/semantic reason for every shot.
         # A pan or zoom alone is not a new visual storytelling beat.
+        if isinstance(sp.get("pacing"), dict):
+            scene["pacing"] = deepcopy(sp["pacing"])
+        if isinstance(sp.get("beat"), str) and sp["beat"].strip():
+            scene["beat"] = sp["beat"]
         if isinstance(sp.get("visual_story"), dict):
             scene["visual_story"] = dict(sp["visual_story"])
         # The planning model must supply exact sentence-to-render anchors.
@@ -127,6 +225,8 @@ def build(script: dict, plan: dict) -> dict:
                         if instruction["type"] not in actions:
                             actions.append(instruction["type"])
                 scene["visual_requirements"]["actions"] = actions
+        if plan.get("render_style") == "stickman_2d":
+            _bind_spoken_actions(scene, sen, sp, verified)
         scenes.append(scene)
     case = dict(script["case"])
     case.setdefault("case_id", script["case_id"])
@@ -164,10 +264,17 @@ def main() -> None:
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("case_dir")
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out")
+    ap.add_argument("--planning-context", action="store_true", help="Print live script/rig inventory before authoring plan.json")
     a = ap.parse_args()
     d = Path(a.case_dir)
-    sb = build(json.loads((d / "script.json").read_text()), json.loads((d / "plan.json").read_text()))
+    script = json.loads((d / "script.json").read_text())
+    if a.planning_context:
+        print(json.dumps(planning_context(script), ensure_ascii=False, indent=2))
+        return
+    if not a.out:
+        ap.error("--out is required to build a storyboard")
+    sb = build(script, json.loads((d / "plan.json").read_text()))
     # A researched script is not a finished visual production. Finish and
     # audit the actual scenes BEFORE submitting them to video rendering.
     from .production_contract import prepare
