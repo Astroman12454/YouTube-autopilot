@@ -104,7 +104,7 @@ def _physical_prop_matches_phrase(identifier: str, phrase: str) -> bool:
 ACTION_FUNCTIONS = {
     "communication": frozenset({"actor_phone", "rotary_dial"}),
     "physical_detail": frozenset({
-        "actor_walk", "actor_run", "actor_take", "actor_stash",
+        "actor_walk", "actor_run", "actor_take", "actor_stash", "actor_place",
         "actor_phone", "actor_point", "actor_read", "actor_write",
         "actor_work", "actor_look", "actor_sit", "actor_door",
         "actor_window", "actor_examine", "actor_react", "actor_raise_hands",
@@ -116,6 +116,7 @@ ACTION_FUNCTIONS = {
     }),
 }
 ACTION_PHRASES = {
+    "actor_place": r"\b(?:placed|put|set down|laid|returned|deposited)\b",
     "actor_handshake": r"\b(?:shook hands|handshake|shake hands|shaking hands)\b",
     "actor_contact_reaction": r"\b(?:pushed|shoved|confronted|struggled|recoiled)\b",
     "actor_offscreen_impact": r"\b(?:shot|gunshot|bang|impact|heard|struck)\b",
