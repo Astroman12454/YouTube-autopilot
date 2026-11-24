@@ -5,7 +5,7 @@ import {PaintedBox,WindowFrame} from "./Environment";
 const B:React.FC<{p:Vec3;s:Vec3;c:string}>=({p,s,c})=><mesh position={p} castShadow receiveShadow><boxGeometry args={s}/><meshToonMaterial color={c}/></mesh>;
 const C:React.FC<{p:Vec3;r:number;h:number;c:string;rot?:Vec3}>=({p,r,h,c,rot=[0,0,0]})=><mesh position={p} rotation={rot} castShadow receiveShadow><cylinderGeometry args={[r,r,h,16]}/><meshToonMaterial color={c}/></mesh>;
 const S:React.FC<{p:Vec3;s:Vec3;c:string}>=({p,s,c})=><mesh position={p} scale={s} castShadow><icosahedronGeometry args={[1,1]}/><meshToonMaterial color={c}/></mesh>;
-export const SPECIAL_MODELS=["train_carriage","city_bus","rail_tracks","luggage_trolley","hotel_luggage_cart","streetlamp","gas_streetlamp","tree","pine","bush","rock","fence","farmhouse","wood_cabin","period_shopfront","hospital_bed","privacy_screen","warehouse_rack","counter","kitchen_sink","barn_beam","barn_crossbeam","hay_bale","garage_shutter","garage_workbench","sofa","church_pew","podium","diner_booth","cinema_seats","tent","microscope","typewriter","cash_register","chess_table","early_public_call_box","marquee"] as const;
+export const SPECIAL_MODELS=["train_carriage","city_bus","rail_tracks","luggage_trolley","hotel_luggage_cart","streetlamp","gas_streetlamp","tree","pine","bush","rock","fence","farmhouse","wood_cabin","period_shopfront","hospital_bed","privacy_screen","warehouse_rack","counter","kitchen_sink","barn_beam","barn_crossbeam","hay_bale","garage_shutter","garage_workbench","sofa","church_pew","podium","diner_booth","cinema_seats","tent","microscope","typewriter","cash_register","chess_table","early_public_call_box","marquee","fingerprint_kit","evidence_bag","map_pinned"] as const;
 const Rail:React.FC<{length?:number;gauge?:number}>=({length=12,gauge=1.42})=> <group>
  {[-gauge/2,gauge/2].map(z=><B key={z} p={[0,.11,z]} s={[length,.11,.08]} c="#777b7c"/>)}
  {Array.from({length:Math.max(1,Math.floor(length/.5))},(_,i)=><B key={i} p={[-length/2+.25+i*.5,.04,0]} s={[.21,.08,gauge+.53]} c="#64513b"/>)}
@@ -121,5 +121,25 @@ export const SpecializedProp:React.FC<{kind:string;distance?:number;cue?:Machine
  <B p={[0,2.64,.85]} s={[3.13,.38,.03]} c="#dccb9f"/>
  {Array.from({length:14},(_,i)=><C key={i} p={[-1.48+i*.23,2.37,.82]} r={.032} h={.035} rot={[Math.PI/2,0,0]} c="#f1dfb8"/>)}
  <B p={[0,.95,.24]} s={[1.30,1.9,.08]} c="#514d42"/></group>;
+ if(k==="fingerprint_kit")return <group>
+ <B p={[0,.032,0]} s={[.43,.065,.30]} c="#776d5d"/>
+ <B p={[0,.068,-.08]} s={[.42,.012,.13]} c="#c4b9a4"/>
+ <C p={[-.13,.10,.035]} r={.045} h={.09} c="#454a45"/>
+ <C p={[-.13,.151,.035]} r={.049} h={.014} c="#a39c86"/>
+ <B p={[.075,.08,.035]} s={[.18,.016,.026]} c="#856b4c"/>
+ <B p={[.165,.08,.035]} s={[.047,.03,.047]} c="#3e3b35"/>
+ </group>;
+ if(k==="evidence_bag")return <group>
+ <mesh position={[0,.008,0]} rotation={[-Math.PI/2,0,0]} receiveShadow><planeGeometry args={[.25,.34]}/><meshStandardMaterial color="#d8ded6" transparent opacity={.62} roughness={.38} side={2}/></mesh>
+ <B p={[0,.016,-.15]} s={[.25,.008,.021]} c="#a5ada0"/>
+ <B p={[.065,.018,.06]} s={[.08,.004,.07]} c="#e7ddc8"/>
+ </group>;
+ if(k==="map_pinned")return <group>
+ <B p={[0,0,0]} s={[1.22,.84,.035]} c="#d0c4a8"/>
+ <B p={[0,0,.021]} s={[1.13,.75,.007]} c="#ded5bf"/>
+ {Array.from({length:5},(_,i)=><B key={i} p={[0,-.3+i*.15,.03]} s={[1.12,.008,.004]} c="#b5ad98"/>)}
+ {Array.from({length:7},(_,i)=><B key={i} p={[-.48+i*.16,0,.031]} s={[.008,.74,.004]} c="#b5ad98"/>)}
+ {/* Neutral cartographic grid only, no fabricated locations or evidence pins. */}
+ </group>;
  return null;
 };
