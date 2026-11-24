@@ -3,9 +3,9 @@
 import React,{useMemo,useEffect} from "react";
 import {AbsoluteFill,useCurrentFrame,useVideoConfig} from "remotion";
 import {ThreeCanvas} from "@remotion/three";
-import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
-import {camFromKeys,Vec3} from "./motion";
+import {CameraKey,Vec3} from "./motion";
+import {CinematicCamera,CameraDirection} from "./CinematicCamera";
 import {CardSpec} from "./CardActor";
 import {InteractionStage} from "./InteractionStage";
 import {Lighting,LIGHT_PRESETS} from "./Lighting";
@@ -73,20 +73,21 @@ const makeCast=(mode:WoodlandPilotProps["mode"]):CardSpec[]=>[0,1,2,3].map(i=>{
   action:mode==="approach"?{type:"walk",at:.65+i*.10,duration:2.05,to:[start[0]+1.05,0,z]}:
   {type:i===3?"point":"look",at:1.25+(3-i)*.17,duration:.72,target:[2.15,1.66,-.25]}};
 });
-const Camera:React.FC<{frame:number;last:number;mode:WoodlandPilotProps["mode"]}>=({frame,last,mode})=>{
- const {camera}=useThree();const c=camera as THREE.PerspectiveCamera;
- const close=mode==="tree";
- const k=camFromKeys(close?[{f:0,pos:[2.1,2.0,6.8],look:[2.15,1.65,-.6],fov:37},{f:last,pos:[2.35,1.85,5.9],look:[2.15,1.65,-.6],fov:35}]:
- [{f:0,pos:[.15,3.65,15.2],look:[-.15,1.95,0],fov:43},{f:last,pos:[.45,3.5,14.6],look:[.12,1.95,0],fov:43}],frame);
- c.position.set(...k.pos);c.lookAt(...k.look);c.fov=k.fov;c.updateProjectionMatrix();return null;
-};
+// Curved approaches stay in the clear foreground lane; discovery reframes
+// towards the cavity after the group has noticed it, keeping all four in view.
+function woodlandCamera(mode:WoodlandPilotProps["mode"],last:number):CameraKey[]{
+ if(mode==="tree")return [{f:0,pos:[1.7,2.1,6.9],look:[2.15,1.66,-.25],fov:39},{f:last,pos:[2.55,1.86,6.05],path:[[2.1,2.02,6.55]],look:[2.15,1.66,-.25],fov:36}];
+ if(mode==="approach")return [{f:0,pos:[-.7,3.5,14.9],look:[-.4,1.7,.1],fov:44},{f:last,pos:[.40,3.45,14.3],path:[[0,3.49,14.6]],look:[.1,1.7,.1],fov:44}];
+ return [{f:0,pos:[-.25,3.65,15.3],look:[.05,1.95,0],fov:44},{f:last,pos:[.55,3.48,14.65],path:[[.16,3.60,15.0]],look:[.28,1.88,0],fov:44}];
+}
+const woodlandDirection:CameraDirection={creep:.0004,depthOfField:false};
 export const WoodlandPilot:React.FC<WoodlandPilotProps>=({mode,duration_s})=>{
  const frame=useCurrentFrame(),{width,height,durationInFrames,fps}=useVideoConfig();
  const cast=useMemo(()=>makeCast(mode).map(c=>({...c,tint:LIGHT_PRESETS.overcast.tint})),[mode]);
  const grove=useMemo(()=>{const r=rng(119);return Array.from({length:36},(_,i)=>({x:(r()-.5)*23,z:-3-r()*18,scale:.6+r()*.8,seed:123+i}));},[]);
  return <AbsoluteFill style={{background:"#a4afa0"}}>
   <ThreeCanvas width={width} height={height} shadows gl={{antialias:true}}>
-   <Camera frame={frame} last={durationInFrames-1} mode={mode}/>
+   <CinematicCamera keys={woodlandCamera(mode,Math.max(1,durationInFrames-1))} frame={frame} fps={fps} direction={woodlandDirection} cast={cast}/>
    <Lighting mood="overcast" focus={[0,0,-2]} extent={12} t={frame/fps}/>
    <Ground/>{grove.map((a,i)=><BarkTree key={i} {...a}/>)}
    {mode!=="approach"&&<HollowTree/>}
