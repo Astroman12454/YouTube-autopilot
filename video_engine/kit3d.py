@@ -55,6 +55,41 @@ def _route(st):
             return ("KitScene","authored",kinds)
     return None
 
+def legacy_reason(sc):
+    """Compatibility route for known existing assets, not a catch-all.
+    Select before rendering; a broken native scene still fails normally.
+    Unknown resources must be resolved before paid production.
+    """
+    from . import scene_catalog, scene_director, animation_director
+    st=sc.get("staging") or {}
+    req=sc.get("visual_requirements") or {}
+    requested=set(req.get("actions") or [])
+    required=set(req.get("props") or [])
+    spec=st.get("spec") or {}
+    kinds={i.get("type") for i in spec.get("items",[])}
+    old_models=set(scene_director.FLOOR_TYPES+scene_director.TOP_TYPES+scene_director.WALL_TYPES)
+    old_models |= scene_catalog.INSERT_PROPS | scene_catalog.SETTING_PROPS
+    if (kinds|required)-old_models-AUTHORED_MODELS:return None
+    old_actions=set(animation_director.ACTIONS)
+    if requested-old_actions-ACTIONS.keys():return None
+    route=_route(st)
+    native_actions=set(ACTIONS)|{"vehicle_pass"}
+    if _instrument(st,"actor_work"):native_actions.add("actor_work")
+    if route and required<=route[2] and requested<=native_actions:
+        return None
+    # Don't send a native-only action into a legacy renderer.
+    if requested-old_actions:return None
+    if st.get("setting")=="generated":
+        if spec.get("kind") not in ("interior","exterior") or not kinds or kinds-old_models:return None
+        if required-(kinds|set(st.get("props") or [])):return None
+    else:
+        setting=st.get("setting")
+        if not setting or scene_catalog.nearest_setting(setting)!=setting:return None
+        if required-set(st.get("props") or [])-old_models:return None
+    if requested-native_actions:return "existing_legacy_action"
+    if route and required-route[2]:return "existing_legacy_required_prop"
+    return "existing_legacy_catalog"
+
 TABLETOP_MODELS={"microscope","typewriter","cash_register","fingerprint_kit","evidence_bag"}
 SPECIAL_SURFACES={"counter":(1.85,1.06,.68),"chess_table":(.83,.84,.83),"garage_workbench":(1.85,1.06,.68)}
 
@@ -156,6 +191,11 @@ def preflight(sb):
         recipe=st.get("recipe_id")
         req=sc.get("visual_requirements") or {}
         route=_route(st)
+        reason=legacy_reason(sc)
+        if reason:
+            ids={f.get("cast_id") for f in st.get("figures",[])}
+            if set(req.get("cast_ids") or [])-ids:errors.append(f"{sid}: missing authored cast")
+            continue
         if not route:
             kinds={i.get("type") for i in (st.get("spec") or {}).get("items",[])}
             errors.append(f"{sid}: unsupported kit layout {recipe!r}; unported models {sorted(kinds-AUTHORED_MODELS)}")
@@ -285,6 +325,11 @@ def compile_episode(sb,durations):
             continue
         st=sc.get("staging") or {};sid=sc["scene_id"];recipe=st.get("recipe_id")
         route=_route(st)
+        reason=legacy_reason(sc)
+        if reason:
+            sc["_kit3d"]={"composition":"legacy","reason":reason}
+            report.append({"scene_id":sid,"composition":"legacy","reason":reason})
+            continue
         if not route:raise ValueError(f"{sid}: unsupported kit layout")
         comp,kind,_=route;d=float(durations.get(sid,sc["duration_s"]))
         layout,authored=_layout(st) if kind=="authored" else ({},None)
