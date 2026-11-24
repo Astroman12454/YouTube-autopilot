@@ -50,5 +50,9 @@ export const idle=(f:number,seed=1)=>({
  tilt:1.2*Math.sin((f+seed*7)*.05),
  headTilt:1.5*Math.sin((f+seed*5)*.037+1)
 });
-export const blinkAt=(f:number,seed:number)=>{const per=38+(seed*17)%31,ph=(f+seed*13)%per;return ph<2?.5:ph<4?1:0;};
+export const blinkAt=(f:number,seed:number)=>{
+ // Individual cadence, soft eyelid closure and quicker opening.
+ const per=69+(seed*17)%53,ph=((f+seed*13)%per+per)%per;
+ return ph<2?M.smooth(ph/2):ph<3?1:ph<6?1-M.smooth((ph-3)/3):0;
+};
 export const walk=(f:number,f0:number,speed=1.1,stride=.8)=>{const t=Math.max(0,f-f0)/30;return {dist:t*speed,phase:(t*speed/(2*stride))%1};};
