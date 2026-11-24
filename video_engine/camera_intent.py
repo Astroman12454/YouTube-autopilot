@@ -98,3 +98,91 @@ def subject_focus(scene: dict) -> dict | None:
         return None
     return {"x": round(x, 4), "y": round(y, 4),
             "type": typ, "index": idx, "source": "authored_primary_subject"}
+
+
+# Camera protection uses the final, corrected actor positions (world pixels).
+# These conservative silhouettes include hats, hands and walking feet.
+def actor_bounds(actions: list[dict]) -> tuple[float, float, float, float] | None:
+    boxes = []
+    supported = {"actor_idle", "actor_walk", "actor_run", "actor_talk",
+                 "actor_phone", "actor_point", "actor_read", "actor_write",
+                 "actor_sit", "actor_look", "actor_examine", "actor_window"}
+    for a in actions:
+        typ = a.get("type")
+        if typ not in supported or a.get("exit"):
+            continue
+        s = max(.1, float(a.get("scale") or 1))
+        x = float(a.get("x", .4)) * 1080
+        y = float(a.get("y", .8)) * 1920
+        radius = (250 if typ in ("actor_point", "actor_examine") or a.get("carry")
+                  else 145) * s
+        xs = [x]
+        if typ in ("actor_walk", "actor_run"):
+            xs.append(float(a.get("x2", a.get("x", .4))) * 1080)
+        if typ == "actor_write":
+            desk = float(a.get("ox", .3)) * 1080
+            xs = [desk - 250 * s]
+            # Include the tabletop, pen and supported document in the shot.
+            boxes.append((desk - 220, y - 310, desk + 220, y + 20))
+        if typ == "actor_window" and a.get("ox") is not None:
+            wx, wy = float(a["ox"]) * 1080, float(a.get("oy", .42)) * 1920
+            boxes.append((wx - 150*s, wy - 190*s, wx + 150*s, wy + 190*s))
+        boxes.append((min(xs) - radius, y - 650*s, max(xs) + radius, y + 25*s))
+    if not boxes:
+        return None
+    return (min(b[0] for b in boxes), min(b[1] for b in boxes),
+            max(b[2] for b in boxes), max(b[3] for b in boxes))
+
+
+def _fit_axis(low, high, pivot, screen_low, screen_high, scale, limit, preferred):
+    # Solve the exact camera projection for the interval that fits the subject.
+    lo = max(-limit, high - pivot - (screen_high - pivot) / scale)
+    hi = min(limit, low - pivot - (screen_low - pivot) / scale)
+    if lo <= hi:
+        offset = max(lo, min(hi, preferred))
+    else:
+        offset = max(-limit, min(limit, (lo + hi) / 2))
+    left = pivot + scale * (low - pivot - offset)
+    right = pivot + scale * (high - pivot - offset)
+    loss = max(0., screen_low - left) + max(0., right - screen_high)
+    return offset, loss
+
+
+def fit_actor_camera(anim: dict | None, duration: float, hook: bool = False) -> dict | None:
+    """Reframe the full action envelope without changing actions or their cues.
+
+    Fit each authored key to the same swept bounds to avoid camera hunting.
+    Prefer the original zoom, widen only as necessary, and keep background
+    coverage. If the safe margins are impossible, minimize clipping instead
+    of rejecting the shot or changing the choreography.
+    """
+    if not anim:
+        return anim
+    bounds = actor_bounds(anim.get("actions") or [])
+    if bounds is None:
+        return anim
+    l, top, r, bottom = bounds
+    keys = anim.get("camera") or [{"t": 0., "zoom": 1.08},
+                                   {"t": duration, "zoom": 1.16, "ease": "inOut"}]
+    result = []
+    punch = 1.055 if hook else 1.025
+    for key in keys:
+        requested = max(1.02, min(1.8, float(key.get("zoom", 1.1))))
+        # A fixed envelope means no per-frame zoom or abrupt subject chasing.
+        candidates = [requested - (requested - 1.02) * i / 40 for i in range(41)]
+        best = None
+        for z in candidates:
+            scale = (1 + (z - 1) * 1.25 + .02) * punch
+            mx, my = 540 * (1 - 1/z), 864 * (1 - 1/z)
+            desired_x = (l + r)/2 - 540
+            desired_y = (top + bottom)/2 - 1056 + 100/scale
+            x, dx = _fit_axis(l, r, 540, 68, 1012, scale, mx, desired_x)
+            y, dy = _fit_axis(top, bottom, 1056, 180, 1650, scale, my, desired_y)
+            score = dx + dy
+            if best is None or score < best[0] - 1e-6:
+                best = (score, z, x, y)
+            if score <= 1e-6:
+                break
+        _, z, x, y = best
+        result.append({**key, "zoom": round(z, 4), "x": round(x, 3), "y": round(y, 3)})
+    return {**anim, "camera": result}
