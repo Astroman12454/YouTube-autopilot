@@ -113,7 +113,7 @@ def draft_facts(packet,key,model):
         "primary source quotes with stable IDs. Return JSON only, exactly "
         '{"facts":[{"statement":"...", "passage_id":"p01"}]}. '
         "Write EXACTLY ten distinct chronological one-sentence narration statements, "
-        "8-13 words each. Each statement MUST be fully proven by its identified "
+        "8-13 words each, with concise, natural phrasing at a planning target of 3 spoken words per second. Each statement MUST be fully proven by its identified "
         "passage, including dates, identities, legal status and amounts. "
         "Use at least 7 distinct passage IDs and avoid repeating facts. "
         "Avoid gore, unproven accusation, conjecture, manufactured quotes, invented motives "
@@ -280,7 +280,7 @@ def create_storyboard(packet,facts,today):
         scenes.append(scene)
     return {
       "schema_version":"1.3.0","content_profile":"true_crime","episode_id":ep,
-      "language":"en-US","target_duration_s":45,"aspect_ratio":"9:16",
+      "language":"en-US","target_duration_s":max(30,min(120,round(w/3.0))),"aspect_ratio":"9:16",
       "case":{"case_id":case_id,"title":case["case_title"],
               "jurisdiction":packet.get("jurisdiction","United States"),
               "event_date":case["event_date"],"judicial_status":case["judicial_status"],
