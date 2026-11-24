@@ -765,7 +765,7 @@ const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number
       const hw = ({
         desk: 200, table: 170, chess_table: 220, early_public_call_box: 150, counter: 320, bed: 300,
         sofa: 260, bookshelf: 130, cabinet: 110, crate: 100,
-        boxes: 140, car_sedan: 280, car_police: 280, van: 300,
+        boxes: 140, car_sedan: 384, car_police: 384, van: 404,
       } as Record<string, number>)[it.type] ?? 90;
       const lightX = spec?.light && spec.light.type !== "ambient" ? (spec.light.x ?? .5) * W : null;
       const shadow = spec?.kind === "interior"
