@@ -209,8 +209,8 @@ _HIGHLIGHT_WIDTH = {
     "door": 220, "vault_door": 520, "clock": 140,
     "fingerprint": 130, "fingerprint_card": 130, "dummy_head": 150,
 }
-_HIGHLIGHT_SUPPORTS = {"table": 150, "desk": 160, "counter": 224, "cabinet": 420, "dummy_bed": 110}
-_HIGHLIGHT_LAYER = {"back": (1384, 1.0), "mid": (1440, 1.25), "front": (1770, 1.6)}
+from .prop_support import SURFACES as _HIGHLIGHT_GEOMETRY, LAYERS as _HIGHLIGHT_LAYER
+_HIGHLIGHT_SUPPORTS = {name: height for name, (height, _) in _HIGHLIGHT_GEOMETRY.items()}
 
 # Component-local landmarks measured directly from the Composer.tsx SVGs.
 # Each entry is local (x, y, ring radius) before wall/floor scale and camera.
@@ -304,11 +304,15 @@ def _highlight_target(scene: dict, keyword: str) -> dict | None:
                      and i is not selected and i.get("layer") == layer
                      and i.get("type") in _HIGHLIGHT_SUPPORTS
                      and isinstance(i.get("x"), (int, float))]
-            if hosts:
-                host = min(hosts, key=lambda h: abs(float(h["x"]) - x))
-                if abs(float(host["x"]) - x) < .25:
-                    host_scale = layer_scale * max(.5, min(1.8, float(host.get("scale") or 1)))
-                    lift = _HIGHLIGHT_SUPPORTS[host["type"]] * host_scale
+            valid = []
+            for host in hosts:
+                host_scale = layer_scale * max(.5, min(1.8, float(host.get("scale") or 1)))
+                distance = abs(float(host["x"]) - x) * 1080
+                height, half = _HIGHLIGHT_GEOMETRY[host["type"]]
+                if distance <= half * host_scale - 12:
+                    valid.append((distance, height * host_scale))
+            if valid:
+                lift = min(valid)[1]
         cx, cy = x * 1080, floor - lift - .5 * _HIGHLIGHT_HEIGHT.get(typ, 160) * size
     else:
         return None
