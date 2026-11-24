@@ -6,8 +6,19 @@ import {MATERIALS,MaterialKind,tex,rng} from "./paint";
 import {Vec3} from "./motion";
 import {Desk,Chair,PeriodPhone,GroundedProp} from "./StageProps";
 
+// Bounded CPU-side texture cache. Each scene owns its GPU texture so
+// overlapping sequences and unmounts cannot dispose another scene's map.
+const painted=new Map<string,HTMLCanvasElement>();
+function paintedCanvas(kind:MaterialKind,seed:number){
+ const key=kind+":"+seed,hit=painted.get(key);
+ if(hit){painted.delete(key);painted.set(key,hit);return hit;}
+ const canvas=MATERIALS[kind](seed);
+ painted.set(key,canvas);
+ if(painted.size>48){const first=painted.keys().next().value;if(first!==undefined)painted.delete(first);}
+ return canvas;
+}
 export function usePaint(kind:MaterialKind,seed:number,repeatX=1,repeatY=1){
- const texture=useMemo(()=>tex(MATERIALS[kind](seed),repeatX,repeatY),[kind,seed,repeatX,repeatY]);
+ const texture=useMemo(()=>tex(paintedCanvas(kind,seed),repeatX,repeatY),[kind,seed,repeatX,repeatY]);
  useEffect(()=>()=>texture.dispose(),[texture]);return texture;
 }
 export const PaintedBox:React.FC<{position:Vec3;size:Vec3;material:MaterialKind;seed?:number;repeat?:[number,number];color?:string;rotation?:Vec3}>=
@@ -18,17 +29,31 @@ export const PaintedBox:React.FC<{position:Vec3;size:Vec3;material:MaterialKind;
 const Solid:React.FC<{position:Vec3;size:Vec3;color:string}>=({position,size,color})=>
  <mesh position={position} castShadow receiveShadow><boxGeometry args={size}/><meshToonMaterial color={color}/></mesh>;
 
+type BoxInstance={position:Vec3;size:Vec3;color:string};
+const BoxBatch:React.FC<{items:BoxInstance[]}>=({items})=>{
+ const mesh=useMemo(()=>{
+  const geo=new THREE.BoxGeometry(1,1,1),mat=new THREE.MeshToonMaterial();
+  const m=new THREE.InstancedMesh(geo,mat,items.length),o=new THREE.Object3D();
+  items.forEach((b,i)=>{o.position.set(...b.position);o.scale.set(...b.size);o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,new THREE.Color(b.color));});
+  m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;
+  m.computeBoundingSphere();m.castShadow=true;m.receiveShadow=true;return m;
+ },[items]);
+ useEffect(()=>()=>{mesh.geometry.dispose();(mesh.material as THREE.Material).dispose();mesh.dispose();},[mesh]);
+ return <primitive object={mesh} dispose={null}/>;
+};
 export const Bookcase:React.FC<{position:Vec3;seed:number;width?:number;height?:number}>=({position,seed,width=1.48,height=2.5})=>{
  const books=useMemo(()=>{const r=rng(seed);return Array.from({length:4},(_,row)=>Array.from({length:9},(_,i)=>({x:-width*.40+i*width*.10,h:.16+r()*.26,color:["#7e4738","#4d6555","#796545","#435b6b","#9b8a6b"][Math.floor(r()*5)]})));},[seed,width]);
+ const instances=useMemo(()=>books.flatMap((row,j)=>row.flatMap(b=>{
+  const y=.15+j*(height-.20)/4+b.h/2;
+  return [{position:[b.x,y,.045],size:[width*.075,b.h,.24],color:b.color},
+   {position:[b.x,y+b.h*.27,.171],size:[width*.064,.013,.006],color:"#bcac81"},
+   {position:[b.x,y-b.h*.28,.171],size:[width*.064,.013,.006],color:"#bcac81"}] as BoxInstance[];
+ })),[books,height,width]);
  return <group position={position}>
   <PaintedBox position={[0,height/2,-.20]} size={[width,height,.08]} material="beam" seed={seed} color="#8c735c"/>
   {[-1,1].map(d=><PaintedBox key={d} position={[d*(width/2-.045),height/2,0]} size={[.09,height,.44]} material="beam" seed={seed+d+2} color="#aa8d70"/>)}
   {Array.from({length:5},(_,i)=><PaintedBox key={i} position={[0,.10+i*(height-.20)/4,0]} size={[width,.08,.44]} material="planks" seed={seed+i} color="#9d8166"/>)}
-  {books.flatMap((row,j)=>row.map((b,i)=><group key={j+":"+i} position={[b.x,.15+j*(height-.20)/4+b.h/2,.045]}>
-    <Solid position={[0,0,0]} size={[width*.075,b.h,.24]} color={b.color}/>
-    <Solid position={[0,b.h*.27,.126]} size={[width*.064,.013,.006]} color="#bcac81"/>
-    <Solid position={[0,-b.h*.28,.126]} size={[width*.064,.013,.006]} color="#bcac81"/>
-  </group>))}
+  <BoxBatch items={instances}/>
  </group>;
 };
 export const WindowFrame:React.FC<{position:Vec3;width?:number;height?:number}>=({position,width=1.65,height=1.8})=>
