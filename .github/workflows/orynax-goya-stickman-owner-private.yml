@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   issues: write
+  actions: read
 concurrency:
   group: orynax-goya-stickman-owner-private
   cancel-in-progress: false
@@ -73,13 +74,25 @@ jobs:
       - name: Owner-requested START after clean resource inventory
         run: |
           python -m video_engine.preproduction_gate authorize "$STORY" --report "$OUT/resource-check.json" --authorization "$OUT/owner-private-start.json" --confirm INICIAR
-      - name: Render one private Stickman video with narration
+      - name: Recover the original paid narration from attempt two
+        uses: actions/download-artifact@v4
+        with:
+          name: ORYNAX-GOYA-STICKMAN-OWNER-PREVIEW
+          run-id: 45379922405
+          github-token: ${{ github.token }}
+          path: /tmp/orynax-goya-reuse
+      - name: Render private Stickman video using recovered WAV only
         timeout-minutes: 45
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ''
+          ORYNAX_EXISTING_NARRATION_ENGINE: gemini-3.8-flash-tts
         run: |
           set -euo pipefail
-          test -n "$GEMINI_API_KEY"
+          export ORYNAX_EXISTING_NARRATION_WAV="/tmp/orynax-goya-reuse/$EPISODE/work/narration_single.wav"
+          test -s "$ORYNAX_EXISTING_NARRATION_WAV"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "$ORYNAX_EXISTING_NARRATION_WAV"
+          mkdir -p "$OUT/$EPISODE/work"
+          cp "$ORYNAX_EXISTING_NARRATION_WAV" "$OUT/$EPISODE/work/narration_single.wav"
           python -m video_engine.generator "$STORY" --provider render3d --max-budget 0.02 --runs-dir "$OUT" --start-authorization "$OUT/owner-private-start.json" > "$OUT/render.log" 2>&1 || {
             tail -n 140 "$OUT/render.log"
             exit 1
