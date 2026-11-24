@@ -121,7 +121,7 @@ def events_for_action(a: dict, scene_duration: float) -> list[dict]:
         if a.get("kind")!="stand_up":
             _add(out,"seat_contact",at+.90*d,-21,dur)
     elif typ == "actor_phone":
-        _add(out,"handset_lift",at+.08,-20,dur)
+        _add(out,"handset_lift",at+(.30 if a.get("ox") is not None and a.get("oy") is not None else .08),-20,dur)
     elif typ == "actor_read":
         _add(out,"paper_handling",at+.08,-18,dur)
     elif typ == "actor_examine":
