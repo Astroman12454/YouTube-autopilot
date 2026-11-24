@@ -124,6 +124,11 @@ def events_for_action(a: dict, scene_duration: float) -> list[dict]:
         _add(out,"handset_lift",at+.08,-20,dur)
     elif typ == "actor_read":
         _add(out,"paper_handling",at+.08,-18,dur)
+    elif typ == "actor_examine":
+        _add(out,"paper_unfold",at,-14,dur)
+        reveal = float(a.get("reveal", at + 1.6))
+        if reveal < dur:
+            _add(out,"reveal_hit",reveal,-12,dur)
     elif typ in ("actor_react","actor_raise_hands","actor_crouch"):
         _add(out,"cloth_rustle",at+.12,-25,dur)
     elif typ == "actor_door":
