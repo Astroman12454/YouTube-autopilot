@@ -1033,7 +1033,7 @@ const Scene2DInner: React.FC<SceneProps> = (props) => {
   // decorados detallados con anclajes (Sets2D): desplazamiento de seguimiento y hueco del cuadro descolgado
   const acts = props.animation?.actions ?? [];
   const walkA = acts.find((a) => a.type === "actor_walk" && (a as { scroll?: boolean }).scroll);
-  const setScroll = walkA ? walkScroll(walkA, t) : 0;
+  const setScroll = walkA && props.animation?.pattern !== "actor_ensemble" ? walkScroll(walkA, t) : 0;
   const setEmpty = acts.some((a) => a.type === "actor_take" && (a as { src?: string }).src === "wall" && (a as { kind?: string }).kind === "painting") ? 1 : 0;
   const premiumSet = ACTOR_SETS.includes(props.setting);
   const libBg = String(props.setting).startsWith("lib:") ? props.lib_dir ?? null : null;
