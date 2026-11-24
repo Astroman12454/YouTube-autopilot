@@ -1,0 +1,1010 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-24-goya-wellington-1961-01-stickman-en",
+  "language": "en-US",
+  "target_duration_s": 48,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "goya-wellington-1961",
+    "title": "The Stolen Goya and the Missing Frame",
+    "jurisdiction": "London, England, United Kingdom",
+    "event_date": "1961-08-21",
+    "judicial_status": "convicted_final",
+    "judicial_status_source_ids": [
+      "ng_archive"
+    ],
+    "judicial_status_checked_at": "2026-11-24",
+    "judicial_scope": "Frame theft only; identity of the portrait thief remains disputed."
+  },
+  "persons": [
+    {
+      "person_id": "p_bunton",
+      "role": "convicted",
+      "named_in_video": true,
+      "is_minor": false,
+      "conviction_source_ids": [
+        "ng_archive"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "ng_story",
+      "type": "institutional_archive",
+      "primary": true,
+      "publisher": "National Gallery",
+      "title": "The theft of the Duke of Wellington",
+      "url": "https://www.nationalgallery.org.uk/stories/jim-broadbent-meets-the-duke-of-wellington",
+      "accessed_at": "2026-11-24",
+      "independence_group": "gallery"
+    },
+    {
+      "source_id": "ng_archive",
+      "type": "institutional_archive",
+      "primary": true,
+      "publisher": "National Gallery Archive",
+      "title": "Hugh Courts' papers relating to the trial of Kempton Bunton",
+      "url": "https://www.nationalgallery.org.uk/research/research-centre/archive/record/NGA26",
+      "accessed_at": "2026-11-24",
+      "independence_group": "gallery"
+    },
+    {
+      "source_id": "ng_painting",
+      "type": "institutional_archive",
+      "primary": true,
+      "publisher": "National Gallery",
+      "title": "The Duke of Wellington, NG6322",
+      "url": "https://www.nationalgallery.org.uk/paintings/francisco-de-goya-the-duke-of-wellington",
+      "accessed_at": "2026-11-24",
+      "independence_group": "gallery"
+    },
+    {
+      "source_id": "royal",
+      "type": "institutional_archive",
+      "primary": true,
+      "publisher": "Royal Society",
+      "title": "The National Gallery: the missing masterpiece",
+      "url": "https://royalsociety.org/news-resources/history-of-science-resources/wolfson-archive/national-gallery/",
+      "accessed_at": "2026-11-24",
+      "independence_group": "royal"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "A Goya worth one hundred and forty thousand pounds disappeared after just nineteen days on display.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "ng_story",
+        "royal"
+      ]
+    },
+    {
+      "claim_id": "c02",
+      "text": "The National Gallery offered five thousand pounds for its safe return.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "ng_story"
+      ]
+    },
+    {
+      "claim_id": "c03",
+      "text": "Anonymous letters demanded money for television licences for elderly people.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "ng_archive",
+        "ng_story"
+      ]
+    },
+    {
+      "claim_id": "c04",
+      "text": "Four years later, the painting turned up at Birmingham New Street station.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "ng_story",
+        "royal"
+      ]
+    },
+    {
+      "claim_id": "c05",
+      "text": "Weeks later, Kempton Bunton surrendered to police and admitted taking the portrait.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "ng_archive",
+        "ng_story"
+      ]
+    },
+    {
+      "claim_id": "c06",
+      "text": "But the court convicted him only of stealing the frame.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "ng_archive"
+      ]
+    },
+    {
+      "claim_id": "c07",
+      "text": "In nineteen sixty-nine, his son confessed to the theft.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "ng_archive"
+      ]
+    },
+    {
+      "claim_id": "c08",
+      "text": "The painting was recovered. Who actually took it remains disputed.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "ng_archive",
+        "ng_painting"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "visitor",
+      "representation": "generic_figure",
+      "description": "Generic adult visitor, not a real person."
+    },
+    {
+      "cast_id": "anonymous_writer",
+      "representation": "silhouette",
+      "description": "Anonymous silhouette; no identity claim."
+    },
+    {
+      "cast_id": "bunton",
+      "person_id": "p_bunton",
+      "representation": "silhouette",
+      "description": "Anonymous illustrative male silhouette; no likeness."
+    }
+  ],
+  "style": {
+    "look": "ORYNAX sober minimalist documentary stickman, dark ink, paper, restrained gestures",
+    "render_style": "stickman_2d",
+    "music": "mystery",
+    "violence_level": "none",
+    "global_negative": "comic gags, caricature, recognizable faces, gore, weapons, invented evidence, fake archival documents",
+    "hook_text": "A GOYA VANISHED. THE FRAME WAS THE CRIME."
+  },
+  "narration": {
+    "full_text": "A Goya worth one hundred and forty thousand pounds disappeared after just nineteen days on display. The National Gallery offered five thousand pounds for its safe return. Anonymous letters demanded money for television licences for elderly people. Four years later, the painting turned up at Birmingham New Street station. Weeks later, Kempton Bunton surrendered to police and admitted taking the portrait. But the court convicted him only of stealing the frame. In nineteen sixty-nine, his son confessed to the theft. The painting was recovered. Who actually took it remains disputed.",
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "A Goya worth one hundred and forty thousand pounds disappeared after just nineteen days on display.",
+        "claim_ids": [
+          "c01"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "The National Gallery offered five thousand pounds for its safe return.",
+        "claim_ids": [
+          "c02"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "Anonymous letters demanded money for television licences for elderly people.",
+        "claim_ids": [
+          "c03"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "Four years later, the painting turned up at Birmingham New Street station.",
+        "claim_ids": [
+          "c04"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "Weeks later, Kempton Bunton surrendered to police and admitted taking the portrait.",
+        "claim_ids": [
+          "c05"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "But the court convicted him only of stealing the frame.",
+        "claim_ids": [
+          "c06"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "In nineteen sixty-nine, his son confessed to the theft.",
+        "claim_ids": [
+          "c07"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "The painting was recovered. Who actually took it remains disputed.",
+        "claim_ids": [
+          "c08"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 6,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Symbolic empty picture display in a 1961 museum gallery; anonymous visitor facing the missing portrait.",
+      "visual_prompt": "Symbolic empty picture display in a 1961 museum gallery; anonymous visitor facing the missing portrait. Sober ink-and-paper documentary illustration, not archival footage.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c01"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "Illustrative historical setting",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "staging": {
+        "spec": {
+          "kind": "interior",
+          "time": "day",
+          "weather": "clear",
+          "density": "low",
+          "wall": {
+            "style": "paneled",
+            "color": "#aaa497"
+          },
+          "floor": {
+            "style": "wood",
+            "color": "#776c5c"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "overhead",
+            "x": 0.52,
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "empty_frame",
+              "layer": "wall",
+              "x": 0.54,
+              "y": 0.5,
+              "scale": 0.9
+            },
+            {
+              "type": "bench",
+              "layer": "back",
+              "x": 0.18,
+              "scale": 0.6
+            }
+          ]
+        },
+        "spec_locked": true,
+        "setting": "generated",
+        "camera": "dolly_in",
+        "figures": [
+          {
+            "cast_id": "visitor",
+            "start": [
+              -1.05,
+              0.12
+            ],
+            "pose": "stand"
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "empty_frame"
+        }
+      },
+      "visual_requirements": {
+        "props": [
+          "empty_frame"
+        ],
+        "cast_ids": [
+          "visitor"
+        ],
+        "actions": [],
+        "sound_cues": [
+          "low_hum"
+        ],
+        "evidence_claim_ids": [
+          "c01"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "A Goya worth one hundred and forty thousand pounds disappeared after just nineteen days on display.",
+            "claim_ids": [
+              "c01"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "prop",
+                "id": "empty_frame",
+                "claim_id": "c01",
+                "trigger": "disappeared"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 4.5,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Reveal source-backed factual graphic timed to narration.",
+      "visual_prompt": "Source-backed ORYNAX documentary evidence graphic with clear typography and restrained motion; no fabricated originals.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c02"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Documentary evidence graphic",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "board": {
+        "title": "CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "REWARD: £5,000"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Reveal the verified fact as the narrator says it.",
+        "preferred_module": "document_reveal",
+        "nodes": [
+          {
+            "id": "n_1",
+            "kind": "document",
+            "claim_id": "c02",
+            "label": "REWARD: £5,000",
+            "meta": {
+              "document_type": "DOCUMENTED FACT",
+              "source_label": "National Gallery Archive"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c02"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "paper",
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c02"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "The National Gallery offered five thousand pounds for its safe return.",
+            "claim_ids": [
+              "c02"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "evidence_node",
+                "id": "n_1",
+                "claim_id": "c02",
+                "trigger": "five thousand"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Anonymous silhouetted figure writes a generic letter at a desk; no fabricated actual letter or handwriting.",
+      "visual_prompt": "Anonymous silhouetted figure writes a generic letter at a desk; no fabricated actual letter or handwriting. Minimalist historical stickman illustration, no real likeness.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c03"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "Illustrative historical setting",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "letter_desk",
+        "camera": "dolly_in",
+        "figures": [
+          {
+            "cast_id": "anonymous_writer",
+            "start": [
+              0.5,
+              0.12
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "door"
+        },
+        "visual_action": {
+          "type": "actor_write",
+          "claim_id": "c03",
+          "trigger": "letters",
+          "source_checked": true
+        }
+      },
+      "visual_requirements": {
+        "recipe": "letter_desk",
+        "props": [],
+        "cast_ids": [
+          "anonymous_writer"
+        ],
+        "actions": [
+          "actor_write"
+        ],
+        "sound_cues": [
+          "pen_scratch"
+        ],
+        "evidence_claim_ids": [
+          "c03"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Anonymous letters demanded money for television licences for elderly people.",
+            "claim_ids": [
+              "c03"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "actor_action",
+                "id": "actor_write",
+                "claim_id": "c03",
+                "trigger": "letters"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrative railway setting representing recovery at Birmingham New Street, not its exact architecture.",
+      "visual_prompt": "Illustrative railway setting representing recovery at Birmingham New Street, not its exact architecture. Sober ink-and-paper documentary illustration, not archival footage.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c04"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "Illustrative historical setting",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "staging": {
+        "recipe_id": "rail_yard",
+        "setting": "generated",
+        "camera": "dolly_in",
+        "figures": [],
+        "props": [],
+        "brief": {
+          "primary_subject": "rail_tracks"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "rail_yard",
+        "props": [
+          "rail_tracks"
+        ],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "low_hum"
+        ],
+        "evidence_claim_ids": [
+          "c04"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Four years later, the painting turned up at Birmingham New Street station.",
+            "claim_ids": [
+              "c04"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "prop",
+                "id": "rail_tracks",
+                "claim_id": "c04",
+                "trigger": "station"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 5.5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Anonymous male silhouette walks along a generic British street to symbolize surrender to police; no actual route or likeness.",
+      "visual_prompt": "Anonymous male silhouette walks along a generic British street to symbolize surrender to police; no actual route or likeness. Minimalist historical stickman illustration, no real likeness.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c05"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "Illustrative historical setting",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "historic_street",
+        "camera": "dolly_in",
+        "figures": [
+          {
+            "cast_id": "bunton",
+            "start": [
+              -0.5,
+              0.12
+            ],
+            "walk_to": [
+              0.4,
+              0.12
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "door"
+        },
+        "visual_action": {
+          "type": "actor_walk",
+          "claim_id": "c05",
+          "trigger": "surrendered",
+          "source_checked": true
+        }
+      },
+      "visual_requirements": {
+        "recipe": "historic_street",
+        "props": [],
+        "cast_ids": [
+          "bunton"
+        ],
+        "actions": [
+          "actor_walk"
+        ],
+        "sound_cues": [],
+        "evidence_claim_ids": [
+          "c05"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Weeks later, Kempton Bunton surrendered to police and admitted taking the portrait.",
+            "claim_ids": [
+              "c05"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "actor_action",
+                "id": "actor_walk",
+                "claim_id": "c05",
+                "trigger": "surrendered"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 4.5,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Reveal source-backed factual graphic timed to narration.",
+      "visual_prompt": "Source-backed ORYNAX documentary evidence graphic with clear typography and restrained motion; no fabricated originals.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c06"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Documentary evidence graphic",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "board": {
+        "title": "CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "FRAME THEFT CONVICTION"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Reveal the verified fact as the narrator says it.",
+        "preferred_module": "document_reveal",
+        "nodes": [
+          {
+            "id": "n_5",
+            "kind": "document",
+            "claim_id": "c06",
+            "label": "FRAME THEFT CONVICTION",
+            "meta": {
+              "document_type": "DOCUMENTED FACT",
+              "source_label": "National Gallery Archive"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c06"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "paper",
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c06"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "But the court convicted him only of stealing the frame.",
+            "claim_ids": [
+              "c06"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "evidence_node",
+                "id": "n_5",
+                "claim_id": "c06",
+                "trigger": "frame"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 4.5,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Reveal source-backed factual graphic timed to narration.",
+      "visual_prompt": "Source-backed ORYNAX documentary evidence graphic with clear typography and restrained motion; no fabricated originals.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c07"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Documentary evidence graphic",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "board": {
+        "title": "CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "1969: A SECOND CONFESSION"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Reveal the verified fact as the narrator says it.",
+        "preferred_module": "document_reveal",
+        "nodes": [
+          {
+            "id": "n_6",
+            "kind": "document",
+            "claim_id": "c07",
+            "label": "1969: A SECOND CONFESSION",
+            "meta": {
+              "document_type": "DOCUMENTED FACT",
+              "source_label": "National Gallery Archive"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c07"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "paper",
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c07"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "In nineteen sixty-nine, his son confessed to the theft.",
+            "claim_ids": [
+              "c07"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "evidence_node",
+                "id": "n_6",
+                "claim_id": "c07",
+                "trigger": "confessed"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 4.5,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Reveal source-backed factual graphic timed to narration.",
+      "visual_prompt": "Source-backed ORYNAX documentary evidence graphic with clear typography and restrained motion; no fabricated originals.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c08"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Documentary evidence graphic",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "board": {
+        "title": "CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "WHO TOOK THE PAINTING?"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Reveal the verified fact as the narrator says it.",
+        "preferred_module": "document_reveal",
+        "nodes": [
+          {
+            "id": "n_7",
+            "kind": "document",
+            "claim_id": "c08",
+            "label": "WHO TOOK THE PAINTING?",
+            "meta": {
+              "document_type": "DOCUMENTED FACT",
+              "source_label": "National Gallery Archive"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c08"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "paper",
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c08"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "The painting was recovered. Who actually took it remains disputed.",
+            "claim_ids": [
+              "c08"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "evidence_node",
+                "id": "n_7",
+                "claim_id": "c08",
+                "trigger": "disputed"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": false,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.02,
+    "max_attempts_per_scene": 1
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "1080p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": true,
+    "reconstruction_note": "Illustrative stickman dramatization of sourced facts. No actual footage, exact locations, portraits of suspects, or original documents."
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "chatgpt",
+    "experimental_only": true,
+    "publication_allowed": false,
+    "asset_preflight_required": true,
+    "narration_visual_lock_required": true,
+    "next_owner_candidate": true,
+    "style_trial": "stickman_2d",
+    "test_scope": "Next owner-selected private production, requires no-credit resource audit and explicit START; never auto-publish."
+  },
+  "timing": "audio_led"
+}
