@@ -78,3 +78,38 @@ def test_all_storyboards_respect_rules_after_guard():
             assert sum(int(a.get("count", 1)) if a["type"] == "figures_cross" else 1 for a in people) <= g.MAX_PEOPLE, (p.stem, sc["scene_id"])
             for a in people:
                 assert floor - 0.026 <= a["y"] <= floor + g.DEPTH, (p.stem, sc["scene_id"], a)
+
+
+def test_secondary_walk_shortens_instead_of_disappearing():
+    out, notes = g.constrain(_anim(
+        {"type": "actor_idle", "at": 0, "x": .25, "y": g.GROUND, "scale": 1},
+        {"type": "actor_walk", "at": 0, "x": .82, "x2": .22, "y": g.GROUND, "scale": 1}),
+        "interior_night")
+    a, b = _spans_ok(out["actions"])
+    assert b["x"] == .82 and .25 < b["x2"] < .82
+    assert any("recolocado sin solape" in n for n in notes)
+
+
+def test_secondary_relocation_avoids_furniture():
+    spec = {"items": [{"type": "crate", "layer": "floor", "x": .26, "scale": .5}]}
+    out, _ = g.constrain(_anim(
+        {"type": "actor_idle", "at": 0, "x": .5, "y": g.GROUND, "scale": 1},
+        {"type": "actor_idle", "at": 0, "x": .5, "y": g.GROUND, "scale": 1}),
+        "interior_night", spec)
+    a, b = _spans_ok(out["actions"])
+    assert b["x"] > a["x"]
+    assert g._free_actor_span(b, [a], g._solids(spec), [], g.GROUND)
+
+
+def test_bound_secondary_not_moved_away_from_desk():
+    out, _ = g.constrain(_anim(
+        {"type": "actor_idle", "at": 0, "x": .5, "y": g.GROUND, "scale": 1},
+        {"type": "actor_write", "at": 0, "x": .5, "ox": .73, "oy": .62,
+         "y": g.GROUND, "scale": 1}), "interior_night")
+    assert len(_spans_ok(out["actions"])) == 1
+
+
+def test_blocked_walker_has_no_in_place_gait():
+    source = (Path(__file__).resolve().parents[1] / "render3d/src/ActorActions.tsx").read_text()
+    assert "finished || travel < 1 ? 0" in source
+    assert "gaitEnvelope(t, a.at, motionEnd) * strideWeight" in source
