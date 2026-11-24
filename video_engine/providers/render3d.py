@@ -246,7 +246,14 @@ class Render3DProvider(VideoProvider):
         props_path = self.workdir / f"{name}.json"
         props_path.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
         out = self.workdir / f"{name}.mp4"
-        cmd = ["npx", "remotion", "render", "src/index.ts", comp, str(out), f"--props={props_path}",
+        entry = "src/index.ts"
+        bundle = os.environ.get("ORYNAX_KIT3D_BUNDLE")
+        if bundle and comp in ("KitScene", "WoodlandKitPilot", "KitShotSequence"):
+            root = Path(bundle).resolve()
+            if not (root / "index.html").is_file():
+                raise ProviderError("Compiled KIT3D bundle missing")
+            entry = str(root)
+        cmd = ["npx", "remotion", "render", entry, comp, str(out), f"--props={props_path}",
                "--log=error", "--concurrency=2"]
         # Low-cost owner-review mode: 75%-scale Remotion frames are
         # normalized back into the existing 1080x1920 final container.
