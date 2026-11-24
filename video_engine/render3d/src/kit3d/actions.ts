@@ -36,7 +36,7 @@ export function actionPhase(a:CardAct,t:number){
  const release=temporary?1-smooth(u,.84,1):1;
  return {u,active,reach,grip,lift,transfer,seated,
   gesture:reciprocal?reach*(1-smooth(u,.72,1)):["take","phone","open_door","open_fixture","write","type"].includes(a.type)?reach*release:smooth(u,0,.75)*release,
-  speaking:a.type==="talk"&&active?Math.pow(Math.max(0,Math.sin(t*15.2)),.7):0,
+  speaking:a.type==="talk"&&active?Math.pow(Math.max(0,Math.sin(t*15.2)),.7)*smooth(u,0,.12)*(1-smooth(u,.84,1)):0,
   nod:a.type==="listen"&&active?Math.sin(u*Math.PI*4)*.065:0,
   held:a.type==="receive"?u>=.5:a.type==="give"?u<.5:a.type==="take"||a.type==="phone"?u>=.40:true
  };
