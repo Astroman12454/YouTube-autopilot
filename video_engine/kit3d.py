@@ -38,7 +38,7 @@ SPECIAL_MODELS={"train_carriage","city_bus","rail_tracks","luggage_trolley","hot
 AUTHORED_MODELS=TABLES | SURFACE_PROPS.keys() | STATIC_PIECES | SPECIAL_MODELS | {"chair","stool","door","car_sedan"}
 ACTIONS.update({"actor_phone":"phone","actor_write":"write","actor_take":"take",
                 "actor_door":"open_door","actor_handshake":"handshake",
-                "actor_exchange":"give","actor_place":"place","actor_meet":"talk","actor_raise_hands":"raise_hands",
+                "actor_exchange":"give","actor_place":"place","actor_stash":"stash","actor_meet":"talk","actor_raise_hands":"raise_hands",
                 "actor_window":"look","actor_enter_vehicle":"enter_vehicle","actor_exit_vehicle":"exit_vehicle"})
 WALLS={"wood":"planks","brick":"brick","stone":"stone","paneled":"planks",
        "plain":"plaster","wallpaper":"plaster","plaster":"plaster","concrete":"stone","tiles":"stone"}
@@ -122,7 +122,7 @@ def _opening_fixture(st,action_type):
     if cue.get("source_checked") is not True or cue.get("type")!=action_type:
         return None
     trigger=str(cue.get("trigger") or "")
-    if not re.search(r"\b(?:open(?:ed|ing|s)?|pulled open|lifted the lid)\b",trigger,re.I):
+    if not re.search(r"\b(?:open(?:ed|ing|s)?|pulled open|lifted the lid|clos(?:ed|ing|es)|shut|lowered the lid)\b",trigger,re.I):
         return None
     if action_type not in ("actor_window","actor_examine","actor_door"):
         return None
@@ -167,6 +167,8 @@ def preflight(sb):
                 errors.append(f"{sid}: boarding requires one physical sedan")
             if "actor_place" in requested and not layout["desks"] and not any(p["kind"] in SPECIAL_SURFACES for p in _layout(st)[1]["pieces"]):
                 errors.append(f"{sid}: deposit requires a physical surface")
+            if "actor_stash" in requested and sum(p["kind"]=="rustic_chest" for p in _layout(st)[1]["pieces"])!=1:
+                errors.append(f"{sid}: container deposit needs one physical chest")
             needs={"actor_phone":"phones","actor_take":"objects","actor_write":"objects","actor_door":"doors","actor_sit":"chairs"}
             for action in requested:
                 fixtures=_opening_fixture(st,action)
@@ -339,7 +341,9 @@ def compile_episode(sb,durations):
                     pieces=[p for p in (authored or {}).get("pieces",[]) if p["kind"] in fixture_kinds]
                     if len(pieces)!=1:raise ValueError(f"{sid}: ambiguous fixture opening")
                     p=pieces[0]
-                    if p.get("openingAction"):raise ValueError(f"{sid}: fixture already has an opening cue")
+                    closing=bool(re.search(r"\b(?:clos(?:ed|ing|es)|shut|lowered the lid)\b",str((st.get("visual_action") or {}).get("trigger","")),re.I))
+                    action["closing"]=closing
+                    if closing and not p.get("openingActions"):p["initialOpen"]=True
                     px,py,pz=p["position"];scale=p.get("scale",1)
                     k=p["kind"]
                     offset={"filing_cabinet":(0,1.18,.282),"rustic_chest":(0,.50,.24),
@@ -352,8 +356,11 @@ def compile_episode(sb,durations):
                     if k=="rustic_chest":action["fixtureLow"]=True
                     if not track:origin=approach;pos=approach
                     elif math.dist(pos,approach)>.35:raise ValueError(f"{sid}: fixture requires authored approach")
-                    p["openingAction"]=action
-                    layout["mechanisms"].append({"id":p["id"],"kind":k,"position":p["position"],"scale":scale,"actorId":cid,"action":action})
+                    p.setdefault("openingActions",[]).append(action)
+                    mechanism=next((m for m in layout["mechanisms"] if m["id"]==p["id"]),None)
+                    if mechanism is None:
+                        mechanism={"id":p["id"],"kind":k,"position":p["position"],"scale":scale,"actorId":cid,"actions":p["openingActions"],"initialOpen":p.get("initialOpen",False)}
+                        layout["mechanisms"].append(mechanism)
                 if typ in ("point","look","inspect"):
                     if recipe=="hollow_woodland":action["target"]=[2.15,1.66,-.25]
                     else:
@@ -404,6 +411,30 @@ def compile_episode(sb,durations):
                     elif math.dist(pos,approach)>.4:raise ValueError(f"{sid}: typing requires authored approach")
                     if not any(math.dist(ch["spec"]["position"],approach)<.35 for ch in layout["chairs"]):
                         layout["chairs"].append({"id":m["id"]+"_seat","actorId":cid,"spec":{"position":approach,"seatHeight":.49}})
+                if typ=="stash":
+                    chests=[p for p in (authored or {}).get("pieces",[]) if p["kind"]=="rustic_chest"]
+                    if len(chests)!=1 or dur<2.7:raise ValueError(f"{sid}: chest deposition needs one chest and sufficient time")
+                    p=chests[0];px,py,pz=p["position"];s=p.get("scale",1)
+                    prop=held_kind or {"paper":"paper","papers":"paper","book":"book","envelope":"envelope","briefcase":"briefcase"}.get(a.get("kind"))
+                    if not prop:raise ValueError(f"{sid}: unsupported deposited object")
+                    resource=held_resource or f"{sid}_{cid}_stored_{at:.3f}"
+                    if track and not held_resource:raise ValueError(f"{sid}: container deposition requires carried object")
+                    side=1 if pos[0]<px else -1
+                    approach=[px-side*.24,0,pz+.24*s+.38]
+                    if not track:origin=approach;pos=approach
+                    elif math.dist(pos,approach)>.45:raise ValueError(f"{sid}: chest needs authored approach")
+                    handle=[px,py+.50*s,pz+.24*s]
+                    op={"type":"open_fixture","at":at,"duration":dur*.32,"target":handle,"facing":side,"resourceId":p["id"],"fixtureLow":True}
+                    place=[px,py+.09*s,pz]
+                    deposit={"type":"place","at":at+dur*.32,"duration":dur*.36,"resourceId":resource,"prop":prop,"placement":place,"target":[px,py+.12*s,pz],"contained":True,"containerId":p["id"],"fixtureLow":True,"facing":side}
+                    close={**op,"at":at+dur*.68,"duration":dur*.32,"closing":True}
+                    if p.get("openingActions"):raise ValueError(f"{sid}: chest already has a separate action")
+                    p["openingActions"]=[op,close]
+                    layout["mechanisms"].append({"id":p["id"],"kind":p["kind"],"position":p["position"],"scale":s,"actorId":cid,"actions":p["openingActions"]})
+                    if not held_resource:layout["objects"].append({"id":resource,"kind":prop,"position":place,"initiallyHeld":True})
+                    if track and at<track[-1]["at"]+track[-1]["duration"]-.01:raise ValueError(f"{sid}: overlapping container actions")
+                    track.extend((op,deposit,close));held_resource=None;held_kind=None
+                    continue
                 if typ=="place":
                     # The surface, not the actor's old position, owns the final object.
                     surfaces=[(q["spec"]["position"],q["spec"].get("height",.8),q["spec"].get("width",1.6)) for q in layout.get("desks",[])]
