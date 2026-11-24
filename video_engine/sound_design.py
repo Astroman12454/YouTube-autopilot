@@ -363,7 +363,36 @@ def paper_handling(seed=86):
     return _norm(_hp(_lp(n,3),13)*env*(.7+.3*np.sin(2*np.pi*12*t)**2))
 
 
-EVENTS = {"car_latch":car_latch,"car_hinge":car_hinge,"seat_contact":seat_contact,
+def typewriter_key(seed=61):
+    t=_t(.065)
+    noise=_rng(seed).uniform(-1,1,len(t))
+    return _norm((_hp(noise,4)*.65+np.sin(2*np.pi*930*t)*.35)*_env(len(t),.0007,.012))
+
+
+def transit_roll(seed=62,d=2.6,rail=False):
+    t=_t(max(.10,min(15.,d)))
+    noise=_rng(seed).uniform(-1,1,len(t))
+    u=t/max(d,.1)
+    speed=np.sin(np.pi*np.clip(u,0,1))**2
+    f=(48 if rail else 67)+speed*(27 if rail else 38)
+    phase=2*np.pi*np.cumsum(f)/SR
+    motor=np.sin(phase)+.28*np.sin(2*phase)
+    rolling=_lp(noise,18)*(1+.25*np.sin(2*np.pi*8*t))
+    if rail:
+        rolling+=_hp(noise,8)*np.maximum(0,np.sin(2*np.pi*4.5*t))**16*.38
+    x=(.48*motor+.7*rolling)*np.sin(np.pi*np.clip(u,0,1))**1.3
+    return _norm(x)
+
+
+def train_roll(seed=62,d=2.6):
+    return transit_roll(seed,d,True)
+
+
+def bus_roll(seed=63,d=2.6):
+    return transit_roll(seed,d,False)
+
+
+EVENTS = {"typewriter_key":typewriter_key,"train_roll":train_roll,"bus_roll":bus_roll,"car_latch":car_latch,"car_hinge":car_hinge,"seat_contact":seat_contact,
           "chair_shift":chair_shift,"handset_lift":handset_lift,"paper_handling":paper_handling, "wood_creak_old": wood_creak_old, "footstep_mud": footstep_mud, "lantern_handle": lantern_handle,
           "metal_scrape": metal_scrape, "door_creak": door_creak, "water_lap": water_lap, "car_pass": car_pass,
           "tension_swell": tension_swell, "switch_click": switch_click, "low_hum": low_hum, "reveal_hit": reveal_hit,
@@ -511,10 +540,15 @@ def render_scene(anim: dict, d: float) -> tuple[np.ndarray, np.ndarray]:
         name = ev.get("sound")
         varied = name in ("footstep_gravel","footstep_wood","footstep_stone","footstep_soft","footstep_mud",
                           "paper_handling","cloth_rustle","chair_shift","pen_scratch")
-        out = fn(seed=100+ordinal*37) if varied else fn()
+        if name in ("train_roll","bus_roll","car_pass") and ev.get("duration") is not None:
+            out=fn(seed=100+ordinal*37,d=max(.1,min(15.,float(ev["duration"]))))
+        else:
+            out = fn(seed=100+ordinal*37) if varied or name=="typewriter_key" else fn()
         pan = None
         if isinstance(out, tuple):
             out, pan = out
+        if ev.get("pan_from") is not None and ev.get("pan_to") is not None:
+            pan=np.linspace(np.clip(float(ev["pan_from"]),0,1),np.clip(float(ev["pan_to"]),0,1),len(out))
         if pan is None and ev.get("pan") is not None:
             pan = np.full(len(out), min(max(float(ev["pan"]), 0.0), 1.0))
         g = 10 ** (float(ev.get("gain_db", -6)) / 20)
