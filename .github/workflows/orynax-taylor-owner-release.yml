@@ -62,7 +62,15 @@ jobs:
           assert raw.get('episode_id')==ep and raw.get('status')=='succeeded'
           assert raw.get('visual_gate',{}).get('passed') is True, 'Visual gate failed'
           assert raw.get('disclosure',{}).get('synthetic_media') is True
-          assert raw.get('subtitles',{}).get('burned') is False
+          # The approved render intentionally has no generated subtitle file.
+          # The immutable renderer manifest still proves clean video policy.
+          policy=raw.get('subtitles_policy') or {}
+          captions=raw.get('subtitles')
+          assert policy.get('burned') is False and policy.get('video_overlay')=='forbidden'
+          assert policy.get('viewer_choice')=='platform_closed_captions'
+          assert captions is None or captions.get('burned') is False
+          if captions is None:
+              captions={'burned':False,'delivery':'platform_closed_captions','sidecar_generated':False}
           sha=hashlib.sha256(video.read_bytes()).hexdigest()
           # This is explicit owner approval of the exact archived revision,
           # not a blanket permission to publish experimental videos.
@@ -70,7 +78,7 @@ jobs:
                     'video_sha256':sha,'approved_channels':['youtube','tiktok','instagram'],
                     'authorization':'ORYNAX_APPROVE_LIVE',
                     'review_scope':'Owner explicitly reviewed and approved this final cut on 2026-11-24; artifact 14927513727 only.'}
-          manifest=dict(raw,ready_for_publish=True,owner_manual_release_exception={
+          manifest=dict(raw,subtitles=captions,ready_for_publish=True,owner_manual_release_exception={
               'source_run':45409563787,'artifact_id':14927513727,'video_sha256':sha,
               'owner_visual_review':True})
           sb=json.loads(Path('storyboards',ep+'.json').read_text())
