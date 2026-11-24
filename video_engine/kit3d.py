@@ -258,13 +258,16 @@ def _inverse_smooth(x):
         else: hi=m
     return (lo+hi)/2
 
-def events_for_cast(cast,duration,woodland):
+def events_for_cast(cast,duration,woodland,*,floor=None,weather=None):
     """Use the same distances and phase thresholds as CardActor/actions.ts.
     Preserve a quiet mix; no generated sound for an unshown action."""
     events=[]
+    step_sound={"wood":"footstep_wood","planks":"footstep_wood","tile":"footstep_stone","concrete":"footstep_stone","street":"footstep_stone","stone":"footstep_stone","grass":"footstep_soft","carpet":"footstep_soft","sand":"footstep_soft","snow":"footstep_soft","dirt":"footstep_mud" if weather=="rain" else "footstep_gravel"}.get(floor,"footstep_soft" if woodland else "footstep_wood")
     def add(sound,at,gain,pan):
         if 0 <= at < duration:
-            events.append({"sound":sound,"at":round(at,4),"gain_db":gain,"pan":pan})
+            p=kit3d_paths.actor_position(c,at)
+            if typ not in ("walk","run","carry") and a.get("target"):p=a["target"]
+            events.append({"sound":sound,"at":round(at,4),"gain_db":gain,"pan":pan,"world_position":p})
     for c in cast:
         origin=c["start"]
         for a in c.get("track") or [c["action"]]:
@@ -274,7 +277,7 @@ def events_for_cast(cast,duration,woodland):
                 dist=kit3d_paths.distance([origin,*a.get("via",[]),a["to"]])
                 step=.64 if typ=="run" else .42
                 for n in range(1,min(36,int(dist/step))+1):
-                    add("footstep_soft" if woodland else "footstep_wood",at+d*_inverse_smooth(n*step/dist),-20,pan)
+                    add(step_sound,at+d*_inverse_smooth(n*step/dist),-20,pan)
                 origin=a["to"]
             elif typ=="read": add("paper_unfold",at+.18*d,-18,pan)
             elif typ=="phone":
@@ -289,7 +292,10 @@ def events_for_cast(cast,duration,woodland):
                 add("seat_contact",at+.90*d,-21,pan)
             elif typ=="stand": add("chair_shift",at+.38*d,-23,pan)
             elif typ in ("handshake","give"):
-                add("cloth_rustle" if typ=="handshake" else "paper_handling",at+.50*d,-23,pan)
+                # Both handshake tracks describe the same physical contact.
+                if typ=="handshake" and a.get("partnerId") and c["id"]>a["partnerId"]:continue
+                sound="paper_handling" if typ=="give" and a.get("prop") in ("paper","book","envelope") else "cloth_rustle"
+                add(sound,at+.50*d,-23,pan)
             elif typ=="crouch":add("cloth_rustle",at+.20*d,-25,pan)
             elif typ=="type":
                 rate=a["machine"]["rate"]
@@ -306,8 +312,8 @@ def events_for_cast(cast,duration,woodland):
                 add("seat_contact",at+(.70 if typ=="enter_vehicle" else .30)*d,-21,pan)
                 add("car_latch",at+.97*d,-19,pan)
             elif typ=="open_fixture":
-                add("lid_latch",at+.28*d,-22,pan)
-                add("lid_creak" if a.get("fixtureLow") else "door_creak",at+.36*d,-19,pan)
+                add("lid_latch",at+(.83 if a.get("closing") else .28)*d,-22,pan)
+                add("lid_creak" if a.get("fixtureLow") else "door_creak",at+.32*d,-19,pan)
             elif typ=="raise_hands":add("cloth_rustle",at+.2*d,-25,pan)
             elif typ=="write":
                 # CardActor's pen has a sin(phase.u*36) stroke: 36 radians
@@ -603,7 +609,8 @@ def compile_episode(sb,durations):
                 if not graffiti or not graffiti.get("text"):raise ValueError(f"{sid}: inscription missing")
                 props["inscription"]=graffiti["text"]
         sc["_kit3d"]={"composition":comp,"props":props}
-        events=events_for_cast(cast,d,comp=="WoodlandKitPilot" or bool(authored and authored.get("exterior")))
+        spec=st.get("spec") or {}
+        events=events_for_cast(cast,d,comp=="WoodlandKitPilot",floor=(spec.get("floor") or {}).get("style"),weather=spec.get("weather"))
         if "vehicle_pass" in planned:
             cues=[a for a in anim.get("actions",[]) if a.get("type")=="vehicle_pass"]
             if len(cues)!=1 or not authored:raise ValueError(f"{sid}: missing unambiguous transport cue")
@@ -662,6 +669,13 @@ def compile_episode(sb,durations):
                 props["effects"]=[{"kind":"mist","density":.42,"seed":zlib.crc32(sid.encode())%997}]
                 if not props.get("night"):props["lightMood"]="overcast"
         # Replace the old rig's contact timings with the actual new rig's.
-        sc.setdefault("animation",{})["sfx"]=events
+        audio=sc.setdefault("animation",{})
+        audio["sfx"]=kit3d_direction.spatialize(events,props.get("camera",[]))
+        audio["acoustic_space"]="dry" if comp=="WoodlandKitPilot" or (authored or {}).get("exterior") or kind=="brick_wall" else "wood" if (spec.get("floor") or {}).get("style")=="wood" else "room"
+        if audio["acoustic_space"]=="dry":
+            audio["bed"]="rain_bed" if spec.get("weather")=="rain" else "wind_bed"
+        else:
+            audio["bed"]="room_tone"
+        audio["kit3d_sound_owned"]=True
         report.append({"scene_id":sid,"composition":comp,"cast":[c["id"] for c in cast],"sound_events":len(events),"camera_keys":len(props.get("camera",[]))})
     return report
