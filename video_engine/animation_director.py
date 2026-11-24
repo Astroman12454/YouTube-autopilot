@@ -542,6 +542,12 @@ def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx
         # sourced relations; never draw a generic red diagonal over a set.
         if action == "connect_line":
             continue
+        # Words like "inside" or "entered" do not prove a doorway exists.
+        # In a composed set only animate a real authored door; never fabricate
+        # a floating door over trees, caves, vehicles or other objects.
+        if action == "door_open" and (scene.get("staging") or {}).get("setting") == "generated":
+            if not any(i.get("type") == "door" for i in ((scene.get("staging") or {}).get("spec") or {}).get("items", [])):
+                continue
         if action == "ink_morph":
             # A verb like 'discovered' does not authorize a shapeless
             # blob to grow inside a crime reconstruction. The ink morph
