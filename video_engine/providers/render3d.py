@@ -167,6 +167,9 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
     from ..ambience import select as select_ambience
     props["ambience"] = select_ambience(scene, job.extra.get("mood"))
     comp = "Scene2D" if (motion_2d or job.extra.get("render_style") in ("illustrated_2d", "ai_illustrated", "painted_2d", "noir_2d", "graphic_novel_2d", "stylized_retro_2d", "pixelart_2d")) else "Scene3D"
+    if comp == "Scene2D":
+        from ..camera_intent import fit_actor_camera
+        props["animation"] = fit_actor_camera(props["animation"], job.duration_s, props["hook"])
     return comp, props
 
 
