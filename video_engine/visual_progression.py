@@ -277,7 +277,7 @@ def audit(storyboard: dict) -> dict:
                 "Use an attributed map, chronology or verified facts relationship diagram."))
         if longest_reconstruction_run > 3:
             issues.append(_issue(
-                "VSEQ_RECON_RUN", str(scenes[-1].get("scene_id")), "blocking",
+                "VSEQ_RECON_RUN", str(scenes[-1].get("scene_id")), "review",
                 f"{longest_reconstruction_run} reconstruction shots in a row; "
                 "the investigation stops being visually explained.",
                 "Interleave explanatory sequences where the narration actually introduces evidence."))
