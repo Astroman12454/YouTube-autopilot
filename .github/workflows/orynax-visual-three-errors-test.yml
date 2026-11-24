@@ -48,6 +48,7 @@ on:
       - video_engine/tests/test_illustrated_violence.py
       - video_engine/render3d/src/Composer.tsx
       - video_engine/render3d/src/Stickman.tsx
+      - video_engine/experiments/stickman_profile_smoke.py
       - video_engine/render3d/src/Scene2D.tsx
       - video_engine/render3d/src/Scene3D.tsx
       - video_engine/render3d/src/ActorMore.tsx
@@ -299,5 +300,36 @@ jobs:
         with:
           name: orynax-next-stickman-preflight
           path: /tmp/stickman-preflight/
+          retention-days: 7
+          if-no-files-found: warn
+
+
+  private-stickman-profile-stills:
+    if: ${{ contains(github.event.head_commit.message, '[stickman-profile-smoke]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest PyYAML pysubs2 jsonschema numpy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: video_engine/render3d/package-lock.json
+      - working-directory: video_engine/render3d
+        run: |
+          npm ci --no-audit --no-fund
+          npm run setup:premium2d
+          npx remotion browser ensure
+      - name: Compare four profiles and three synthetic reactions
+        run: python -m video_engine.experiments.stickman_profile_smoke /tmp/orynax-stickman-stills
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orynax-stickman-profile-comparison
+          path: /tmp/orynax-stickman-stills/
           retention-days: 7
           if-no-files-found: warn

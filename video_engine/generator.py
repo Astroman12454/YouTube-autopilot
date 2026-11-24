@@ -908,6 +908,10 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         from .editor import music_gain_db
         mgain, minfo = music_gain_db(narration, music_track)
         manifest.setdefault("music", {}).update({"mix": minfo})
+    from .editor import voice_gain_db
+    _, voice_mix = voice_gain_db(narration)
+    manifest["voice_mix"] = voice_mix
+    log.log("voice_mix_gain", **voice_mix)
     final = final_mix(video, narration, subs, out_dir / "final.mp4", 0.0,
                       AMBIENT_VOLUME, o["loudness_lufs"], burn_subs=False, sfx=sfx_track,
                       music=music_track, music_volume=mcfg.get("volume", 0.3), music_gain=mgain)

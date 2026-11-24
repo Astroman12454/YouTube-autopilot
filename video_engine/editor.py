@@ -203,9 +203,22 @@ def measure_lufs(path: Path, pre: str = "") -> float | None:
         return None
 
 
+def voice_gain_db(narration: Path) -> tuple[float, dict]:
+    """Match the treated voice to a stable dialogue reference before ducking.
+    Bounded gain avoids boosting silence/noise or heavily compressing a hot take.
+    """
+    measured = measure_lufs(narration, f"aresample=48000,aformat=channel_layouts=stereo,{VOICE_CHAIN}")
+    target = -15.0
+    gain = max(-12.0, min(12.0, target - measured)) if measured is not None else 0.0
+    return gain, {"treated_voice_lufs": measured, "target_voice_lufs": target,
+                  "voice_gain_db": round(gain, 2),
+                  "estimated_voice_lufs": round(measured + gain, 2) if measured is not None else None}
+
+
 def music_gain_db(narration: Path, music: Path) -> tuple[float, dict]:
     """Ganancia para que la música quede MUSIC_BELOW_VOICE_LU por debajo de la voz ya tratada (medido, no a ojo)."""
-    v = measure_lufs(narration, f"aresample=48000,aformat=channel_layouts=stereo,{VOICE_CHAIN}")
+    _, voice = voice_gain_db(narration)
+    v = voice["estimated_voice_lufs"]
     m = measure_lufs(music, "aresample=48000,aformat=channel_layouts=stereo,equalizer=f=1200:t=q:w=1.4:g=-6")
     if v is None or m is None:
         return -10.5, {"voice_lufs": v, "music_lufs": m, "gain_db": -10.5, "note": "medida fallida, ganancia por defecto"}
@@ -237,9 +250,10 @@ def final_mix(video: Path, narration: Path, subs_ass: Path | None, dest: Path, n
         mus_idx = len(inputs); inputs.append(music)
     pad = f"apad=whole_dur={vdur:.3f},atrim=0:{vdur:.3f}"
     nsplit = 2 + (1 if music else 0) + (1 if sfx else 0)
+    voice_gain, _ = voice_gain_db(narration)
     afilter = (
         pre +
-        f"[1:a]aresample=48000,aformat=channel_layouts=stereo,{VOICE_CHAIN},adelay={delay_ms}|{delay_ms},{pad}[nar];"
+        f"[1:a]aresample=48000,aformat=channel_layouts=stereo,{VOICE_CHAIN},volume={voice_gain:.2f}dB,adelay={delay_ms}|{delay_ms},{pad}[nar];"
         f"[nar]asplit={nsplit}" + "".join(f"[nar{i}]" for i in range(1, nsplit + 1)) + ";"
         f"{amb_src}volume={ambient_volume}[amb];"
         f"[amb][nar1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[ducked];"
@@ -247,7 +261,7 @@ def final_mix(video: Path, narration: Path, subs_ass: Path | None, dest: Path, n
     mix = ["[ducked]", "[nar2]"]
     if fx_idx is not None:
         afilter += (f"[{fx_idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.8,{pad}[fx0];"
-                    f"[fx0][nar{nsplit}]sidechaincompress=threshold=0.04:ratio=2:attack=15:release=250[fx];")
+                    f"[fx0][nar{nsplit}]sidechaincompress=threshold=0.035:ratio=3:attack=15:release=250[fx];")
         mix.append("[fx]")
     if mus_idx is not None:
         # música: graves y agudos intactos, hueco en la banda de la voz y ducking suave (sigue presente entre frases)

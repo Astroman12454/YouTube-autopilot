@@ -103,3 +103,23 @@ def test_reaction_actions_are_registered_in_shared_catalogs():
         assert action in PEOPLE
         assert action in ACTION_FUNCTIONS["physical_detail"]
         assert action in ACTION_PHRASES
+
+
+def test_voice_gain_matches_dialogue_reference_and_is_bounded(monkeypatch):
+    from video_engine import editor
+    for measured, expected in ((-30.0, 12.0), (-22.0, 7.0), (-15.0, 0.0),
+                               (-8.0, -7.0), (-1.0, -12.0), (None, 0.0)):
+        monkeypatch.setattr(editor, "measure_lufs", lambda *a: measured)
+        gain, report = editor.voice_gain_db(Path("voice.wav"))
+        assert gain == expected
+        assert report["voice_gain_db"] == expected
+        assert report["estimated_voice_lufs"] == (None if measured is None else measured + expected)
+
+
+def test_music_gain_is_relative_to_corrected_dialogue(monkeypatch):
+    from video_engine import editor
+    monkeypatch.setattr(editor, "measure_lufs",
+                        lambda path, *a: -22.0 if path.name == "voice.wav" else -20.0)
+    gain, report = editor.music_gain_db(Path("voice.wav"), Path("music.wav"))
+    assert report["voice_lufs"] == -15.0
+    assert gain == -5.0
