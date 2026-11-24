@@ -156,7 +156,12 @@ function actorWalk(a: AA, t: number) {
   // Do not teleport the knees/arms to idle at the exact arrival frame.
   const motionEnd = a.scroll ? a.at + (a.dur ?? 4)
     : a.at + Math.abs(stopX - (a.x ?? 0.2) * W) * per / (STRIDE * Math.max(0.1, s) * Math.max(0.1, amp));
-  const gait = arrived || !moving || finished ? 0 : gaitEnvelope(t, a.at, motionEnd);
+  // A collision repair may reduce an authored walk to a stationary pose.
+  // Never animate a stride in place; short remaining routes use smaller steps.
+  const travel = Math.abs(stopX - (a.x ?? (a.scroll ? .3 : .2)) * W);
+  const strideWeight = Math.min(1, travel / Math.max(1, STRIDE * s * Math.max(.1, amp)));
+  const gait = arrived || !moving || finished || travel < 1 ? 0
+    : gaitEnvelope(t, a.at, motionEnd) * strideWeight;
   const idle = standPose(t, a.carry ? carryingArms : undefined);
   const legs = base.legs.map(([th, kn], i) => [
     lerp(idle.legs[i][0], th * amp, gait),
