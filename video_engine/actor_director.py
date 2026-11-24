@@ -463,6 +463,11 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         elif typ == "actor_write":
             forced = {"type": typ, "at": 0.20,
                       "dur": round(min(1.45, max(0.85, dur - 0.5)), 3)}
+        elif typ == "actor_read":
+            # The existing two-hand paper rig and its contact foley must also
+            # be available in the source-checked AV3-off Stickman route.
+            forced = {"type": typ, "at": 0.20, "kind": "papers",
+                      "expr": "focused", "dur": round(min(2.0, max(.5, dur - .5)), 3)}
         elif typ == "actor_walk" and isinstance(figs[0].get("walk_to"), list):
             start = _figure_place(figs[0])[0]
             destination = _figure_place({"start": figs[0]["walk_to"]})[0]
