@@ -36,6 +36,7 @@ PHYSICAL_MOTION = frozenset({
     "figure_walk", "figures_cross",
     "actor_exchange", "actor_meet", "actor_handshake", "actor_sit",
     "actor_enter_vehicle", "actor_exit_vehicle", "actor_contact_reaction",
+    "actor_place", "actor_work", "vehicle_pass",
     "actor_react", "actor_raise_hands", "actor_crouch", "actor_offscreen_impact",
 })
 FADE_FRAMES = 6
@@ -79,8 +80,12 @@ def _has_early_visual_event(scene: dict, seconds: float = 0.65) -> bool:
 
 
 def _physical_action(scene: dict) -> bool:
-    return any(isinstance(a, dict) and a.get("type") in PHYSICAL_MOTION
-               for a in (scene.get("animation") or {}).get("actions") or [])
+    if any(isinstance(a, dict) and a.get("type") in PHYSICAL_MOTION
+           for a in (scene.get("animation") or {}).get("actions") or []):
+        return True
+    props=(scene.get("_kit3d") or {}).get("props") or {}
+    return any(a.get("type") not in ("idle","look","listen")
+               for c in props.get("cast",[]) for a in (c.get("track") or [c["action"]]))
 
 
 def _same_actual_set(previous: dict, scene: dict) -> bool:
