@@ -6,8 +6,8 @@ import math
 from . import kit3d_paths
 
 ASPECT=1080/1920
-FULL={"walk","run","carry","sit","stand","crouch","open_door"}
-CONTACT={"take","give","receive","handshake","write","type","phone","point","read"}
+FULL={"walk","run","carry","sit","stand","crouch","open_door","raise_hands","enter_vehicle","exit_vehicle"}
+CONTACT={"take","give","receive","handshake","write","type","phone","point","read","inspect"}
 CONVERSATION={"talk","listen"}
 
 def _actions(card):
@@ -81,7 +81,7 @@ def reactions(card):
     for a in _actions(card):
         typ=a["type"];at=a["at"];d=a["duration"]
         expression={"read":"think","write":"think","type":"think","take":"think",
-                    "listen":"think","phone":"think","idle":"neutral","walk":"neutral",
+                    "listen":"think","phone":"think","inspect":"think","idle":"neutral","walk":"neutral",
                     "run":"neutral","talk":"neutral","look":"neutral","point":"neutral"}.get(typ)
         if expression:
             result.append({"at":at,"duration":min(.30,max(.10,d*.25)),"expression":expression})
@@ -182,3 +182,15 @@ def phrase_plan(scene,cast,layout,authored,duration,base):
     if len(keys)==1:return base
     keys[last]={**current,"f":last}
     return [keys[f] for f in sorted(keys)]
+
+def boarding_plan(layout,duration):
+    """Keep the car, open door and boarding lane in the same portrait shot."""
+    v=next((v for v in layout.get("vehicles",[]) if v.get("occupants")),None)
+    if not v:return None
+    x,y,z=v["position"];a=v.get("heading",0)
+    c,s=math.cos(a),math.sin(a)
+    pts=[[x+lx*c+lz*s,y+ly,z-lx*s+lz*c] for lx in (-1.7,1.7) for ly in (0,2.1) for lz in (-2.45,2.45)]
+    pos,look=_fit(pts,46,1.16)
+    last=max(1,round(duration*30)-1)
+    return [{"f":0,"pos":pos,"look":look,"fov":46},
+            {"f":last,"pos":[pos[0],pos[1],pos[2]-(pos[2]-look[2])*.025],"look":look,"fov":46}]
