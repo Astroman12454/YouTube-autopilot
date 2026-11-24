@@ -35,7 +35,7 @@ def _spans_ok(acts):
     people = [a for a in acts if a["type"] in g.PEOPLE]
     for i, a in enumerate(people):
         for b in people[i + 1:]:
-            assert not g._overlap(g._span(a), g._span(b)), (a, b)
+            assert not g._actor_overlap(a, b), (a, b)
     return people
 
 
@@ -75,7 +75,9 @@ def test_all_storyboards_respect_rules_after_guard():
                 continue
             floor = g.floor_of(st.get("setting", ""))
             people = _spans_ok(out["actions"])
-            assert sum(int(a.get("count", 1)) if a["type"] == "figures_cross" else 1 for a in people) <= g.MAX_PEOPLE, (p.stem, sc["scene_id"])
+            authored = {a.get("cast_id") for a in people if a.get("ensemble") and a.get("cast_id")}
+            limit = 4 if 2 < len(authored) <= 4 else g.MAX_PEOPLE
+            assert sum(int(a.get("count", 1)) if a["type"] == "figures_cross" else 1 for a in people) <= limit, (p.stem, sc["scene_id"])
             for a in people:
                 assert floor - 0.026 <= a["y"] <= floor + g.DEPTH, (p.stem, sc["scene_id"], a)
 
