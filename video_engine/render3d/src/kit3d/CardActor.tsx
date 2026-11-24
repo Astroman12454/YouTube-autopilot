@@ -80,7 +80,7 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
  targetLocal=unlean(targetLocal);priorLocal=unlean(priorLocal);
  g.save();g.translate(0,pivot);g.rotate(lean);g.translate(0,-pivot);
  let held:Pt|null=null;const hands:{point:Pt;finger?:Pt}[]=[];
- const handSide=(a.facing??(s.heldItem?s.heldSide:undefined)??(gaze[0]<0?-1:1));
+ const handSide=(s.heldItem?s.heldSide:undefined)??a.facing??(gaze[0]<0?-1:1);
  const coat=g.createLinearGradient(-46,-330,46,-184);coat.addColorStop(0,s.look.coat);coat.addColorStop(1,"#3b3b32");
  // Separate shoulders, elbow and hand anchors. Pose blends preserve joint
  // continuity rather than changing the entire drawing at a cue.
@@ -89,7 +89,7 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
   const wave=Math.sin((cycle+(side===1?0:.5))*2*Math.PI)*32*walkWeight*travelFacing;
   const rest:Arm=[shoulder,[side*50+wave*.55,-270-bob],[side*49+wave,-220-bob]];
   function armGoal(a:CardAct,sample:number,gaze:Pt,targetLocal:Pt){
-   const phase=actionPhase(a,sample),gesture=phase.gesture,handSide=a.facing??(s.heldItem?s.heldSide:undefined)??(gaze[0]<0?-1:1);
+   const phase=actionPhase(a,sample),gesture=phase.gesture,handSide=(s.heldItem?s.heldSide:undefined)??a.facing??(gaze[0]<0?-1:1);
   let target:Arm=rest,k=0;
   if(a.type==="point"&&side===(gaze[0]<0?-1:1)){
    const ang=Math.atan2(gaze[1],Math.abs(gaze[0])||.1),ux=side*Math.cos(ang),uy=Math.sin(ang);
@@ -121,7 +121,7 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
    const elbow:Pt=[lerp(shoulder[0],end[0],.52)-side*9,lerp(shoulder[1],end[1],.52)+15];
    target=[shoulder,elbow,end];k=["carry","give","receive","place"].includes(a.type)?1:gesture;
   }
-  if(s.heldItem&&side===handSide&&k===0&&a.type!=="place"){target=[shoulder,[side*46,-270-bob],carryGoal(side,bob)];k=1;}
+  if(s.heldItem&&side===handSide&&!["take","give","receive","place","read"].includes(a.type)){target=[shoulder,[side*46,-270-bob],carryGoal(side,bob)];k=1;}
   return {goal:armMix(rest,target,k)[2],k};
 
   }
