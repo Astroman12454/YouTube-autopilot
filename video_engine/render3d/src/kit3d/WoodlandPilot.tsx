@@ -8,7 +8,7 @@ import * as THREE from "three";
 import {camFromKeys,Vec3} from "./motion";
 import {CardSpec} from "./CardActor";
 import {InteractionStage} from "./InteractionStage";
-import {rng,tex,beam,woodlandSoil} from "./paint";
+import {rng,tex,beam,mossy,grass,woodlandSoil} from "./paint";
 
 export type WoodlandPilotProps={duration_s:number;mode:"approach"|"discovery"|"tree"};
 const BarkTree:React.FC<{x:number;z:number;scale:number;seed:number}>=({x,z,scale,seed})=>{
@@ -36,7 +36,7 @@ const HollowTree:React.FC=()=>{
   h.bezierCurveTo(.37,1.94,.38,1.42,.23,1.08);
   h.quadraticCurveTo(.08,.80,-.16,.88);h.closePath();s.holes.push(h);
   const geometry=new THREE.ExtrudeGeometry(s,{depth:.60,bevelEnabled:true,bevelSize:.045,bevelThickness:.055,bevelSegments:2,curveSegments:20});
-  const material=new THREE.MeshToonMaterial({map:tex(beam(41,[30,33,35]),.8,.40),color:"#c3a47c"});
+  const material=new THREE.MeshToonMaterial({map:tex(mossy(beam(41,[30,33,35]),42,.55),.8,.40),color:"#c3a47c"});
   const inner=new THREE.MeshToonMaterial({color:"#1d1915"});
   return {geometry,material,inner};
  },[]);
@@ -50,10 +50,12 @@ const HollowTree:React.FC=()=>{
 };
 const Ground:React.FC=()=>{
  const soil=useMemo(()=>tex(woodlandSoil(78),10,10),[]);
- useEffect(()=>()=>soil.dispose(),[soil]);
+ const verge=useMemo(()=>tex(grass(79),12,12),[]);
+ useEffect(()=>()=>{soil.dispose();verge.dispose();},[soil,verge]);
  const litter=useMemo(()=>{const r=rng(91);return Array.from({length:100},()=>[(r()-.5)*14,(r()-.65)*12,r()*.04+.02,r()*Math.PI] as const);},[]);
  return <>
- <mesh rotation={[-Math.PI/2,0,0]} receiveShadow><planeGeometry args={[80,80]}/><meshToonMaterial map={soil}/></mesh>
+ <mesh rotation={[-Math.PI/2,0,0]} receiveShadow><planeGeometry args={[80,80]}/><meshToonMaterial map={verge} color="#7e8666"/></mesh>
+ <mesh position={[0,.009,0]} rotation={[-Math.PI/2,0,0]} receiveShadow><planeGeometry args={[10,5.5]}/><meshToonMaterial map={soil}/></mesh>
  {litter.map(([x,z,s,rot],i)=><mesh key={i} position={[x,.015,z]} rotation={[-Math.PI/2,0,rot]} scale={[s*2,s,1]}><circleGeometry args={[1,5]}/><meshBasicMaterial color={["#96784b","#394e32","#766342"][i%3]}/></mesh>)}
  </>;
 };
@@ -64,7 +66,8 @@ const makeCast=(mode:WoodlandPilotProps["mode"]):CardSpec[]=>[0,1,2,3].map(i=>{
  const z=.35+(i%2)*.32;
  const start:Vec3=[(mode==="approach"?-3.15:-2.10)+i*1.05,0,z];
  return {id:"woodland_boy_"+(i+1),seed:17+i*7,start,
-  look:{coat:coats[i],hair:["#59412f","#382c23","#645039","#453525"][i],hat:i===1?"flatcap":"none",size:[.94,.91,1,.96][i]},
+  look:{coat:coats[i],hair:["#59412f","#382c23","#645039","#453525"][i],hat:i===1?"flatcap":"none",size:[.94,.91,1,.96][i],outfit:i===0?"suit":"coat"},
+  expressions:mode==="discovery"?[{at:1.37+(3-i)*.17,duration:.35,expression:i===3?"shock":"think"}]:[],
   action:mode==="approach"?{type:"walk",at:.65+i*.10,duration:2.05,to:[start[0]+1.05,0,z]}:
   {type:i===3?"point":"look",at:1.25+(3-i)*.17,duration:.72,target:[2.15,1.66,-.25]}};
 });
