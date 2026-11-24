@@ -30,7 +30,8 @@ ACTOR_ACTIONS = ["actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor
 ACTOR_ACTIONS += ["actor_run", "actor_look", "actor_sit", "actor_door", "actor_window", "actor_examine"]
 REACTION_ACTIONS = ("actor_react", "actor_raise_hands", "actor_crouch")
 PAIR_ACTIONS = ("actor_exchange", "actor_meet")
-ACTOR_ACTIONS += list(REACTION_ACTIONS) + list(PAIR_ACTIONS)
+VEHICLE_ACTIONS = ("actor_enter_vehicle", "actor_exit_vehicle")
+ACTOR_ACTIONS += list(REACTION_ACTIONS) + list(PAIR_ACTIONS) + list(VEHICLE_ACTIONS)
 MAX_PEOPLE = 2          # regla editorial: como mucho 2 personas por plano, con acciones independientes (sin conversaciones cara a cara)
 STRIDE = 2 * 2 * 278 * math.sin(math.radians(22))   # igual que ActorActions.tsx
 
@@ -322,6 +323,12 @@ def _obj_half(a: dict) -> float:
 def _verb_sfx(typ: str, a: dict, dur: float) -> list[dict]:
     """Sonido ligado a la acción (mismo instante que el gesto)."""
     at = float(a.get("at", 0.2))
+    if typ == "actor_exchange":
+        return [{"sound":"paper_slide" if a.get("kind")!="cash" else "cloth_rustle",
+                 "at":round(at+.5*float(a.get("dur",1.8)),3),"gain_db":-16,"av3":True}]
+    if typ in VEHICLE_ACTIONS:
+        return [{"sound":"door_creak","at":round(at,3),"gain_db":-15,"av3":True},
+                {"sound":"soft_thud","at":round(min(dur-.05,at+.91*float(a.get("dur",2.8))),3),"gain_db":-17,"av3":True}]
     if typ in ("actor_run", "actor_walk", "actor_door", "actor_write", "actor_work", "actor_stash", "actor_take"):
         return synced_audio.events_for_action(a, dur)
     if typ == "actor_run":
@@ -420,15 +427,15 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     # A source-checked visual_action must also be an actual delivered 2D rig.
     # Resolve the already authored cast and its explicit walk_to, never invent
     # a path, a person or an action from the narration cue alone.
-    if forced.get("type") in REACTION_ACTIONS + PAIR_ACTIONS and not (
+    if forced.get("type") in REACTION_ACTIONS + PAIR_ACTIONS + VEHICLE_ACTIONS and not (
             visual_approved and visual_checked.get("type") == forced.get("type")):
         forced = {}
     if not forced and visual_approved and figs:
         typ = visual_checked["type"]
-        if typ in REACTION_ACTIONS + PAIR_ACTIONS:
+        if typ in REACTION_ACTIONS + PAIR_ACTIONS + VEHICLE_ACTIONS:
             at = _cue(words, re.compile(re.escape(str(visual_checked.get("trigger") or "")), re.I),
                       lead, dur, .20)
-            forced = {"type": typ, "at": at, "dur": round(min(1.2, max(.25, dur-at)), 3)}
+            forced = {"type": typ, "at": at, "dur": round(min(2.8 if typ in VEHICLE_ACTIONS else 1.8 if typ in PAIR_ACTIONS else 1.2, max(.25, dur-at)), 3)}
         elif typ == "actor_write":
             forced = {"type": typ, "at": 0.20,
                       "dur": round(min(1.45, max(0.85, dur - 0.5)), 3)}
@@ -517,6 +524,23 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             a.update(x=round(center-side*gap/2,4), x2=round(center+side*gap/2,4),
                      partner_look=costume.look_for(sb,partner), partner_cast_id=str(partner["cast_id"]),
                      kind="cash" if obj=="cash" else "papers", face=side)
+        if a["type"] in VEHICLE_ACTIONS:
+            from .prop_support import LAYERS
+            vehicles = [it for it in (st.get("spec") or {}).get("items", [])
+                        if it.get("type") in ("car_sedan","car_police","van")
+                        and it.get("layer") in ("back","mid")]
+            if len(vehicles) != 1:
+                return None
+            car = vehicles[0]
+            gy, layer_scale = LAYERS[car["layer"]]
+            vs = layer_scale * max(.5,min(1.8,float(car.get("scale") or 1)))
+            cx = float(car.get("x",.5))
+            if not .35 <= cx <= .65 or vs > 1.05:
+                return None
+            a.update(x=cx,y=gy/H,ox=cx,oy=gy/H,vehicle_scale=vs,
+                     vehicle_color=car.get("color") or "#343a40",
+                     vehicle_flip=bool(car.get("flip")),kind=car["type"],scale=min(ms,vs*.9))
+            hide.add(car["type"])
         a["why"] = "storyboard:" + forced["type"]
         a["footstep_sound"] = _floor_sound(setting, st.get("spec"))
         actions.append(a)
@@ -718,7 +742,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         actions.append(a)
 
     # personajes secundarios: actúan en reposo y miran al protagonista
-    for f in ([] if actions and actions[0].get("type") in PAIR_ACTIONS else figs[1:MAX_PEOPLE]):
+    for f in ([] if actions and actions[0].get("type") in PAIR_ACTIONS + VEHICLE_ACTIONS else figs[1:MAX_PEOPLE]):
         c = casts[f["cast_id"]]
         x, y, s = _figure_place(f)
         if premium:        # mismo suelo y misma profundidad que el principal → misma escala (antes salía un 11 % menor)

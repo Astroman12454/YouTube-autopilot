@@ -106,7 +106,7 @@ def actor_bounds(actions: list[dict]) -> tuple[float, float, float, float] | Non
     supported = {"actor_idle", "actor_walk", "actor_run", "actor_talk",
                  "actor_phone", "actor_point", "actor_read", "actor_write",
                  "actor_sit", "actor_look", "actor_examine", "actor_window",
-                 "actor_react", "actor_raise_hands", "actor_crouch", "actor_exchange", "actor_meet"}
+                 "actor_react", "actor_raise_hands", "actor_crouch", "actor_exchange", "actor_meet", "actor_enter_vehicle", "actor_exit_vehicle"}
     for a in actions:
         typ = a.get("type")
         if typ not in supported or a.get("exit"):
@@ -116,6 +116,8 @@ def actor_bounds(actions: list[dict]) -> tuple[float, float, float, float] | Non
         y = float(a.get("y", .8)) * 1920
         radius = (250 if typ in ("actor_point", "actor_examine", "actor_raise_hands") or a.get("carry")
                   else 145) * s
+        if typ in ("actor_enter_vehicle","actor_exit_vehicle"):
+            radius = 420 * float(a.get("vehicle_scale") or .75)
         xs = [x]
         if typ in ("actor_walk", "actor_run", "actor_exchange", "actor_meet"):
             xs.append(float(a.get("x2", a.get("x", .4))) * 1080)

@@ -21,7 +21,7 @@ GAP = 0.05                           # aire mínimo entre dos personas (≈ 54 p
 MAX_PEOPLE = 2
 PEOPLE = {"actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor_point", "actor_read", "actor_take", "actor_stash",
           "actor_write", "actor_work", "actor_run", "actor_look", "actor_sit", "actor_door", "actor_window", "actor_examine",
-          "actor_react", "actor_raise_hands", "actor_crouch", "actor_exchange", "actor_meet", "figure_walk", "figures_cross"}
+          "actor_react", "actor_raise_hands", "actor_crouch", "actor_exchange", "actor_meet", "actor_enter_vehicle", "actor_exit_vehicle", "figure_walk", "figures_cross"}
 MOVING = {"actor_walk", "actor_run", "figure_walk", "figures_cross"}
 SOLID = {"table", "desk", "counter", "bookshelf", "cabinet", "crate", "boxes", "barrel", "safe", "car_sedan", "car_police", "van",
          "file_boxes", "vault_door", "bed", "sofa", "podium", "phone_booth", "tent", "boat",
@@ -54,6 +54,8 @@ def _half(a: dict) -> float:
     symmetric radius covers either facing direction without guessing its side.
     """
     scale = float(a.get("scale") or 1.0)
+    if a.get("type") in ("actor_enter_vehicle","actor_exit_vehicle"):
+        return 405 * float(a.get("vehicle_scale") or .75) / 1080
     body = HALF_W * scale
     if a.get("type") != "actor_walk" or not a.get("carry"):
         return body
@@ -104,7 +106,7 @@ COMPOSER_HALF = {"table": 170, "desk": 200, "counter": 320, "rustic_table": 210,
                  "tent": 200, "boat": 300, "chess_table": 220, "shredder": 50, "dummy_bed": 200, "stretcher": 180, "raincoat_raft": 200, "coat_rack": 40}
 from .prop_support import LAYERS as COMPOSER_LAYER
 CONTAINER_W = {"trunk": 320, "safe": 240, "crate": 280, "suitcase": 300}
-OBJECT_BOUND = {"actor_exchange", "actor_meet", "actor_take", "actor_write", "actor_stash", "actor_work", "actor_sit", "actor_door", "actor_window"}   # se colocan respecto a su objeto
+OBJECT_BOUND = {"actor_enter_vehicle", "actor_exit_vehicle", "actor_exchange", "actor_meet", "actor_take", "actor_write", "actor_stash", "actor_work", "actor_sit", "actor_door", "actor_window"}   # se colocan respecto a su objeto
 
 
 def composer_solids(spec: dict | None) -> list[tuple[float, float, float, str]]:
@@ -283,7 +285,8 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
             if float(a.get("gap", 0.2)) < 2 * _half(a) + GAP:
                 a["gap"] = round(2 * _half(a) + GAP, 3)
         # 2) zona transitable y 3) objetos sólidos
-        _clamp_x(a, notes, sid)
+        if a["type"] not in ("actor_enter_vehicle","actor_exit_vehicle"):
+            _clamp_x(a, notes, sid)
         _stop_before_solids(a, solids, notes, sid)
         # Composer furnishings have true width and depth. Moving actors may
         # pass IN FRONT of a piece, but must stop before objects at their depth

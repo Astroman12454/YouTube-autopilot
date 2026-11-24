@@ -1064,9 +1064,9 @@ const Scene2DInner: React.FC<SceneProps> = (props) => {
   // AV3: capas de profundidad — fondo (SVG) → atmósfera WebGL (agua, niebla) → personajes y primer plano (SVG)
   // → luz volumétrica, polvo y bruma (WebGL, mezcla screen). Solo si el director AV3 lo pidió; si no, motor anterior.
   const anim = props.animation;
+  const hide = new Set(anim?.hide_items ?? []);
+  const spec3 = props.spec ? { ...props.spec, items: (props.spec.items ?? []).filter((it) => !hide.has(it.type)) } : props.spec;
   if (anim?.av3) {
-    const hide = new Set(anim.hide_items ?? []);
-    const spec3 = props.spec ? { ...props.spec, items: (props.spec.items ?? []).filter((it) => !hide.has(it.type)) } : props.spec;
     const atmos = anim.atmos ?? [];
     const css = (z: number) => `translate(${W / 2 + panX * z + shake}px, ${H * 0.55}px) scale(${z * punch}) translate(${-fx}px, ${-fy}px)`;
     const wakes = (anim.actions ?? []).filter((a) => a.type === "raft_launch" && t >= a.at).map((a) => {
@@ -1177,8 +1177,8 @@ const Scene2DInner: React.FC<SceneProps> = (props) => {
           {props.setting === "prison_corridor" && <PrisonCorridor t={t} />}
           {props.setting === "newsroom" && <Newsroom t={t} />}
           {props.setting === "police_station" && <PoliceStation t={t} />}
-          {props.setting === "generated" && props.spec && <ComposedBack spec={props.spec} t={t} part="base" />}
-          {props.setting === "generated" && props.spec && <ComposedBack spec={props.spec} t={t} part="rest" />}
+          {props.setting === "generated" && props.spec && <ComposedBack spec={spec3!} t={t} part="base" />}
+          {props.setting === "generated" && props.spec && <ComposedBack spec={spec3!} t={t} part="rest" />}
           {props.setting === "museum_gallery_night" && <MuseumGallery t={t} empty={(props.props ?? []).includes("empty_frames")} />}
           {props.setting === "security_desk_night" && <SecurityDesk t={t} />}
           {props.setting === "aircraft_cabin_1971" && <Cabin t={t} />}
@@ -1195,7 +1195,7 @@ const Scene2DInner: React.FC<SceneProps> = (props) => {
           <Ambience items={props.ambience} t={t} layer="back" uid="v2" />
         </g>
         {props.setting === "generated" && props.spec && <g transform={tf(zoomMid)}>
-          <ComposedBack spec={props.spec} t={t} part="mid" />
+          <ComposedBack spec={spec3!} t={t} part="mid" />
         </g>}
         <g transform={tf(zoomFg)}>
           {figs.map((f) => <Person key={f.id} f={f} t={t} total={total} />)}
@@ -1210,12 +1210,12 @@ const Scene2DInner: React.FC<SceneProps> = (props) => {
           {props.setting === "newsroom" && <NewsDesk />}
           {props.setting === "police_station" && <StationDesk />}
           {props.setting === "security_desk_night" && <GuardDesk />}
-          {props.setting === "generated" && props.spec && <ComposedFront spec={props.spec} t={t} />}
+          {props.setting === "generated" && props.spec && <ComposedFront spec={spec3!} t={t} />}
           {premiumSet && <SetFront setting={props.setting} t={t} scroll={setScroll} era={setEra} />}
           {libFront ? <image href={staticFile(`orynax/${libBg}/front.svg`)} x={0} y={0} width={W} height={H} /> : null}
           <WorldActions anim={props.animation} t={t} layer="front" />
           <Ambience items={props.ambience} t={t} layer="front" uid="v2" />
-          {props.setting === "generated" && props.spec && <ComposedSubjectLight spec={props.spec} />}
+          {props.setting === "generated" && props.spec && <ComposedSubjectLight spec={spec3!} />}
         </g>
       </svg>
       <ScreenActions anim={props.animation} t={t} />

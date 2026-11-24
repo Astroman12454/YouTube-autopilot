@@ -108,7 +108,7 @@ ACTION_FUNCTIONS = {
         "actor_phone", "actor_point", "actor_read", "actor_write",
         "actor_work", "actor_look", "actor_sit", "actor_door",
         "actor_window", "actor_examine", "actor_react", "actor_raise_hands",
-        "actor_crouch", "actor_exchange", "actor_meet", "figure_walk", "figures_cross",
+        "actor_crouch", "actor_exchange", "actor_meet", "actor_enter_vehicle", "actor_exit_vehicle", "figure_walk", "figures_cross",
         "rotary_dial", "document_slide", "letter_unfold", "date_stamp",
         "evidence_seal", "cipher_reveal", "object_drop", "door_open",
         "grate_open", "painting_lift", "painting_hide", "vehicle_pass",
@@ -116,6 +116,8 @@ ACTION_FUNCTIONS = {
     }),
 }
 ACTION_PHRASES = {
+    "actor_enter_vehicle": r"\b(?:entered|got in|climbed in|boarded|stepped into)\b",
+    "actor_exit_vehicle": r"\b(?:exited|got out|stepped out|left the car|left the van)\b",
     "actor_exchange": r"\b(?:handed|gave|passed|exchanged|received|delivered)\b",
     "actor_meet": r"\b(?:met|meet|meeting|spoke|talked)\b",
     "actor_react": r"\b(?:react|startl|recoil|flinch|shock|surpris)\w*\b",

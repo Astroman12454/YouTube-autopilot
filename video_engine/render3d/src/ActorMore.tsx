@@ -398,6 +398,46 @@ function actorExchange(a: AX, t: number) {
   </g>;
 }
 
+// A single vehicle and performer share one coordinate system throughout.
+function actorVehicle(a: AX, t: number) {
+  const {s,seed}=P(a);
+  const vx=(a.ox ?? .5)*W, vy=(a.oy ?? a.y ?? .75)*H;
+  const vs=a.vehicle_scale ?? .75, facing=a.vehicle_flip ? -1 : 1;
+  const elapsed=clamp01((t-a.at)/Math.max(1.5,a.dur ?? 2.8));
+  const u=a.type==="actor_exit_vehicle" ? 1-elapsed : elapsed;
+  const doorOpen=io(seg(u,0,.23))*(1-io(seg(u,.74,1)));
+  const travel=io(seg(u,.24,.72));
+  const seatX=vx+facing*65*vs;
+  const startX=vx+facing*270*vs;
+  const x=lerp(startX,seatX,travel);
+  const y=vy+8*vs;
+  const entering=lerpPose(standPose(t),sitPose([{ang:[18,50]},{ang:[20,55]}],24),travel);
+  entering.lean+=22*Math.sin(travel*Math.PI);
+  const color=a.vehicle_color ?? "#343a40";
+  const isVan=a.kind==="van";
+  const openW=150*doorOpen;
+  return <g>
+    <g transform={`translate(${vx} ${vy}) scale(${vs*facing} ${vs})`}>
+      <ellipse cy={0} rx={380} ry={19} fill="#111" opacity={.24}/>
+      <path d={isVan?"M -380 -40 V -380 H 200 L 300 -240 L 400 -220 V -40 Z":"M -360 -40 V -150 Q -330 -190 -240 -200 L -150 -290 H 170 L 250 -200 Q 350 -190 380 -150 V -40 Z"} fill={color} stroke={INK} strokeWidth={8}/>
+      <path d={isVan?"M 210 -360 L 290 -245 H 210 Z":"M -130 -276 H 150 L 210 -205 H -200 Z"} fill="#232a33" stroke={INK} strokeWidth={5}/>
+      {[-220,240].map(cx=><g key={cx}><circle cx={cx} cy={-70} r={66} fill="#101114" stroke={INK} strokeWidth={8}/><circle cx={cx} cy={-70} r={26} fill="#777d82"/></g>)}
+      {a.kind==="car_police" ? <rect x={-48} y={-323} width={96} height={30} rx={6} fill="#777d82" stroke={INK} strokeWidth={5}/> : null}
+      <rect x={-30} y={-202} width={175} height={145} fill="#15191e" opacity={doorOpen}/>
+    </g>
+    {travel < 1 ? <g opacity={1-io(seg(travel,.72,1))}>
+      <Actor pose={entering} look={lookOf(a)} expr="neutral" gaze={[1,.2]} t={t} seed={seed} x={x} y={y} s={s} face={-facing as 1|-1}/>
+    </g> : null}
+    {travel > .64 ? <g opacity={io(seg(travel,.64,1))} transform={`translate(${seatX} ${vy-236*vs})`}>
+      <circle r={24*vs} fill="#181b1f"/><path d={`M ${-28*vs} ${30*vs} Q 0 ${5*vs} ${28*vs} ${30*vs}`} fill="#181b1f"/>
+    </g> : null}
+    <g transform={`translate(${vx} ${vy}) scale(${vs*facing} ${vs})`}>
+      <path d={`M -30 -202 L ${145+openW} ${-202+18*doorOpen} V ${-57+15*doorOpen} L -30 -57 Z`} fill={color} stroke={INK} strokeWidth={5}/>
+      <path d={`M ${110+openW} ${-175+18*doorOpen} h -27`} stroke="#8d9397" strokeWidth={6} strokeLinecap="round"/>
+    </g>
+  </g>;
+}
+
 export const ACTOR_MORE: Record<string, (a: Action, t: number) => React.ReactNode> = {
   actor_run: (a, t) => actorRun(a as AX, t),
   actor_look: (a, t) => actorLook(a as AX, t),
@@ -410,6 +450,8 @@ export const ACTOR_MORE: Record<string, (a: Action, t: number) => React.ReactNod
   actor_crouch: (a, t) => actorReaction(a as AX, t),
   actor_exchange: (a, t) => actorExchange(a as AX, t),
   actor_meet: (a, t) => actorExchange(a as AX, t),
+  actor_enter_vehicle: (a, t) => actorVehicle(a as AX, t),
+  actor_exit_vehicle: (a, t) => actorVehicle(a as AX, t),
   insert_printout: (a, t) => insertPrintout(a as AX, t),
   fx_signal: (a, t) => fxSignal(a as AX, t),
 };
