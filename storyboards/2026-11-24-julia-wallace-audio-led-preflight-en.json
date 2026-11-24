@@ -651,7 +651,8 @@
         "cast_ids": [],
         "actions": [],
         "sound_cues": [
-          "reveal_hit"
+          "paper",
+          "pin"
         ],
         "evidence_claim_ids": [
           "c03"
@@ -740,7 +741,8 @@
         "cast_ids": [],
         "actions": [],
         "sound_cues": [
-          "low_hum"
+          "paper",
+          "pin"
         ],
         "evidence_claim_ids": [
           "c04"
@@ -1013,7 +1015,8 @@
         "cast_ids": [],
         "actions": [],
         "sound_cues": [
-          "reveal_hit"
+          "paper",
+          "pin"
         ],
         "evidence_claim_ids": [
           "c05"
@@ -1195,7 +1198,8 @@
         "cast_ids": [],
         "actions": [],
         "sound_cues": [
-          "tension_swell"
+          "paper",
+          "pin"
         ],
         "evidence_claim_ids": [
           "c07"
@@ -1356,7 +1360,7 @@
         "cast_ids": [],
         "actions": [],
         "sound_cues": [
-          "reveal_hit"
+          "pin"
         ],
         "evidence_claim_ids": [
           "c08"
@@ -1551,7 +1555,7 @@
         "cast_ids": [],
         "actions": [],
         "sound_cues": [
-          "reveal_hit"
+          "pin"
         ],
         "evidence_claim_ids": [
           "c09",
@@ -1674,7 +1678,7 @@
         "cast_ids": [],
         "actions": [],
         "sound_cues": [
-          "tension_swell"
+          "pin"
         ],
         "evidence_claim_ids": [
           "c11",
