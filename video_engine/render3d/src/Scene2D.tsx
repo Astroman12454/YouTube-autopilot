@@ -15,7 +15,8 @@ import { ScreenActions, WorldActions, EvidenceHighlights, cameraAt } from "./Liv
 import { AtmosBack, AtmosFront, AtmosProps, SwingShade, hasBack, hasFront } from "./Atmos";
 import { raftState } from "./Rig";
 import { ACTOR_SETS, SetBack, SetFront } from "./Sets2D";
-import { walkScroll } from "./ActorActions";
+import { STRIDE, walkScroll } from "./ActorActions";
+import { cycleFromTravel } from "./HumanMotion";
 import { PixiParticles2D } from "./PixiParticles2D";
 import { Actor, sitPose, standPose, walkPose } from "./Actor";
 import { STICK_FILTER, StickCtx, useStick } from "./Stickman";
@@ -55,7 +56,8 @@ const StickPerson: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, 
   const scale = (0.95 + z3 * 0.09) * (f.height ?? 1);
   const kind = walking ? "walk" : f.pose ?? "stand";
   const sway = Math.sin(t * 2) * 6;
-  const pose = kind === "walk" ? walkPose(t * 1.3)
+  const phase = cycleFromTravel(x3 * 250, f.x * 250, STRIDE * Math.max(.1, scale));
+  const pose = kind === "walk" ? walkPose(phase % 1)
     : kind === "sit" ? sitPose([{ ang: [30, 40] }, { ik: [150, -330] }])
     : kind === "point" ? standPose(t, [{ ang: [8, 10] }, { ik: [230, -470 + sway] }])
     : kind === "phone" ? standPose(t, [{ ang: [8, 10] }, { ik: [40, -560], bend: -1 }])
