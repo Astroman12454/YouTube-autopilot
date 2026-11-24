@@ -14,7 +14,8 @@
 import React from "react";
 import { Easing } from "remotion";
 import type { Action } from "./Living";
-import { Actor, Look, Pose as APose, solve } from "./Actor";
+import { Actor, LOOKS, Look, Pose as APose, solve } from "./Actor";
+import { useStick } from "./Stickman";
 import { cycleFromTravel, gaitEnvelope } from "./HumanMotion";
 
 const W = 1080;
@@ -64,6 +65,8 @@ function body(p: Pose, extra?: (hands: [number, number][]) => React.ReactNode) {
 export const RigFigure: React.FC<{ pose: Pose; x: number; y: number; s: number; face?: 1 | -1; rim?: string; rimDir?: [number, number];
   extra?: (h: [number, number][]) => React.ReactNode; look?: Look | null; t?: number; seed?: number }> =
   ({ pose, x, y, s, face = 1, rim = "#a9c8d8", rimDir = [4, -3], extra, look, t = 0, seed = 0 }) => {
+    const stick = useStick();
+    if (stick && !look) look = LOOKS.inspector ?? Object.values(LOOKS)[0];
     if (look) {
       const ap: APose = { lean: pose.lean, head: pose.head, legs: [pose.leg[0], pose.leg[1]], arms: [{ ang: pose.arm[0] }, { ang: pose.arm[1] }] };
       const hands = solve(ap).arms.map((a) => a.hd as [number, number]);

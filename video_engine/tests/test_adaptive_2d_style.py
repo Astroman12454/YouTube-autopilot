@@ -10,7 +10,7 @@ from video_engine.validate import validate_storyboard
 REPO = Path(__file__).resolve().parents[2]
 STORYBOARD = REPO / "storyboards" / "2026-11-20-mona-lisa-theft-1911-01-en.json"
 ALLOWED_2D = ("illustrated_2d", "ai_illustrated", "painted_2d",
-              "noir_2d", "graphic_novel_2d", "stylized_retro_2d", "pixelart_2d")
+              "noir_2d", "graphic_novel_2d", "stylized_retro_2d", "pixelart_2d", "stickman_2d")
 
 
 def _storyboard():
@@ -40,3 +40,14 @@ def test_supported_2d_styles_never_route_to_3d():
                                            "render_style": style})
         comp, _ = build_props(job)
         assert comp == "Scene2D", (style, comp)
+
+
+def test_stickman_style_sets_flag_only_for_stickman():
+    sb = _storyboard()
+    scene = next(s for s in sb["scenes"] if s["shot_type"] == "reconstruction_3d")
+    for style, expected in (("stickman_2d", True), ("illustrated_2d", False)):
+        job = VideoJob(scene_id=scene["scene_id"], prompt="", duration_s=3,
+                       extra={"scene": scene, "cast": sb.get("cast", []), "render_style": style})
+        comp, props = build_props(job)
+        assert comp == "Scene2D"
+        assert bool(props.get("stickman")) is expected

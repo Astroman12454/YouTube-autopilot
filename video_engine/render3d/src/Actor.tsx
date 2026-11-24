@@ -10,6 +10,7 @@
  * Todo es una función pura del tiempo: render determinista por fotograma. Coordenadas locales: pies en y=0, mira a +x.
  */
 import React from "react";
+import { StickBody, useStick } from "./Stickman";
 
 export type Expr = "neutral" | "focused" | "nervous" | "relieved" | "surprised";
 export type Look = {
@@ -195,7 +196,19 @@ export function solve(p: Pose) {
 }
 
 export const Actor: React.FC<ActorProps> = ({ pose, look, expr = "neutral", gaze = [0.6, 0], t, seed = 0, x, y, s, face = 1, held, talk }) => {
+  const stick = useStick();
   const k = solve(pose);
+  if (stick) {
+    // estilo stickman_2d: misma cinemática, cuerpo de palo; sombrero de época solo como silueta
+    const hat = !!look.hat && look.hat !== "none";
+    return (
+      <g transform={`translate(${x} ${y}) scale(${s * face} ${s})`}>
+        <ellipse cx={k.pelvis[0] + 10} cy={4} rx={90} ry={12} fill="rgba(0,0,0,.25)" />
+        <StickBody k={k} expr={expr} blink={blinkAt(t, seed)} talk={talk} held={held} hat={hat} faceless={!!look.silhouette}
+          headTilt={(pose.head ?? 0) * 0.5} accent={look.badge ? "#d8b44a" : null} />
+      </g>
+    );
+  }
   const breathe = Math.sin(t * 2.1 + seed) * 1.6;
   const leg = (i: number, far: boolean) => {
     const g = k.legs[i];
