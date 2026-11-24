@@ -106,3 +106,79 @@ def transit_plan(layout,authored,duration):
     keys.append({"f":stop,"pos":[pos[i]+delta[i] for i in range(3)],"look":[look[i]+delta[i] for i in range(3)],"fov":52,"ease":"smooth"})
     if stop<end:keys.append({**keys[-1],"f":end})
     return keys
+
+# Real physical geometry in the compiled payload, keyed by the source item ID.
+# A single explicitly named prop is required; never invent a substitute.
+PROP_EXTENTS={"phone":(.22,.20),"typewriter":(.30,.25),"cash_register":(.30,.27),
+              "microscope":(.19,.40),"sealed_envelope":(.16,.08),"written_message_envelope":(.16,.08),
+              "papers":(.17,.08),"document_tray":(.17,.08),"police_notebook":(.16,.08),
+              "period_diary":(.16,.08),"hollow_tree":(.46,.83),"graffiti":(2.4,1.18)}
+def _prop_geometry(scene,layout,authored,name):
+    if name=="hollow_tree" and (scene.get("staging") or {}).get("recipe_id")=="hollow_woodland":
+        return [2.15,1.66,-.25],PROP_EXTENTS[name]
+    if name=="graffiti" and (scene.get("staging") or {}).get("recipe_id")=="graffiti_wall":
+        return [0,1.95,-1.376],PROP_EXTENTS[name]
+    items=((scene.get("staging") or {}).get("spec") or {}).get("items") or []
+    ids=[f"piece_{n}" for n,p in enumerate(items) if p.get("type")==name]
+    if len(ids)!=1:return None
+    pieces=list((authored or {}).get("pieces",[]))
+    for bucket in ("objects","phones","desks","chairs","doors","vehicles"):
+        pieces.extend(layout.get(bucket,[]))
+    piece=next((p for p in pieces if p["id"]==ids[0]),None)
+    if not piece:return None
+    spec=piece.get("spec",{})
+    p=piece.get("position") or spec.get("position") or spec.get("hinge")
+    if p is None:return None
+    scale=piece.get("scale",1)
+    # Precise tabletop and wall anchors are supported; arbitrary furnishings
+    # are not zoomed into based on unverified dimensions.
+    if name not in PROP_EXTENTS:return None
+    hx,hy=PROP_EXTENTS[name];x,y,z=p
+    return [x,y+hy*.65*scale,z],[hx*scale,hy*scale]
+
+def phrase_plan(scene,cast,layout,authored,duration,base):
+    """Translate confirmed spoken anchors into timed, world-space reframing.
+    No additional alignment or invented timestamps. Preserve wide moving shots.
+    """
+    events=[e for e in scene.get("narration_choreography",[]) if e.get("kind")=="prop"]
+    # Older independently confirmed attention cues are also valid.
+    if not events:
+        events=[{"id":e["subject"],"at":e["narrated_onset_s"]} for e in scene.get("timed_attention",[]) if "narrated_onset_s" in e]
+    if not events:return base
+    if any(a["type"] in FULL for c in cast for a in _actions(c)):return base
+    last=max(1,round(duration*30)-1)
+    keys={k["f"]:k for k in (base or []) if k["f"]==0}
+    if not keys:
+        positions=[]
+        for e in events:
+            geo=_prop_geometry(scene,layout,authored,e["id"])
+            if geo:
+                (x,y,z),(hx,hy)=geo
+                positions.extend(([x-hx,y-hy,z],[x+hx,y+hy,z]))
+        if not positions:return base
+        pos,look=_fit(positions,44,1.36)
+        keys[0]={"f":0,"pos":pos,"look":look,"fov":44}
+    current=keys[0]
+    for i,e in enumerate(sorted(events,key=lambda e:e["at"])):
+        geo=_prop_geometry(scene,layout,authored,e["id"])
+        if not geo:continue
+        f=max(0,min(last,round(float(e["at"])*30)))
+        end=min(last,f+13)
+        if end<=f:continue
+        (x,y,z),(hx,hy)=geo
+        pts=[[x-hx,y-hy,z],[x+hx,y+hy,z]]
+        # Keep performers and actual contact visible; only empty evidence
+        # shots may become tight inserts.
+        if cast:
+            for sample in (f/30,end/30,duration):
+                pts.extend(_bounds(cast,sample,False))
+        pos,look=_fit(pts,42,1.18)
+        if cast:
+            # The focus moves only as much as the geometry permits.
+            pos[2]+=.12
+        keys[f]={**current,"f":f}
+        current={"f":end,"pos":pos,"look":look,"fov":42,"ease":"smooth"}
+        keys[end]=current
+    if len(keys)==1:return base
+    keys[last]={**current,"f":last}
+    return [keys[f] for f in sorted(keys)]
