@@ -8,7 +8,7 @@ import {SpecializedProp,MachineCue} from "./SpecializedProps";
 import {Mechanism,MechanismSpec} from "./Mechanism";
 import {CardAct} from "./actions";
 
-export type SetPiece={id:string;kind:string;position:Vec3;scale?:number;color?:string;travel?:{at:number;duration:number;to:Vec3};machine?:MachineCue;heading?:number;railLength?:number;railGauge?:number;openingAction?:CardAct};
+export type SetPiece={id:string;kind:string;position:Vec3;scale?:number;color?:string;travel?:{at:number;duration:number;to:Vec3};machine?:MachineCue;heading?:number;railLength?:number;railGauge?:number;openingAction?:CardAct;openingActions?:CardAct[];initialOpen?:boolean};
 export type AuthoredSetSpec={wall?:MaterialKind;floor?:MaterialKind;wallColor?:string;floorColor?:string;pieces:SetPiece[];exterior?:boolean;backdrop?:string};
 const Box:React.FC<{p:Vec3;d:Vec3;c:string}>=({p,d,c})=>
  <mesh position={p} castShadow receiveShadow><boxGeometry args={d}/><meshToonMaterial color={c}/></mesh>;
@@ -61,7 +61,7 @@ const Bed:React.FC=()=> <group>
  </group>;
 export const AuthoredPiece:React.FC<{piece:SetPiece;t?:number}>=({piece:s,t=0})=>{
  const k=s.kind;
- if(s.openingAction&&["window","shutter_window","filing_cabinet","rustic_chest"].includes(k))return <Mechanism spec={{...s,kind:k as MechanismSpec["kind"],action:s.openingAction}} t={t}/>;
+ if((s.openingAction||s.openingActions||s.initialOpen)&&["window","shutter_window","filing_cabinet","rustic_chest"].includes(k))return <Mechanism spec={{...s,kind:k as MechanismSpec["kind"],action:s.openingAction,actions:s.openingActions}} t={t}/>;
  const p=s.travel?lerp3(s.position,s.travel.to,M.smooth(clamp((t-s.travel.at)/Math.max(.01,s.travel.duration)))):s.position;
  const distance=Math.hypot(p[0]-s.position[0],p[2]-s.position[2])/Math.max(.01,s.scale??1);
  return <group position={p} rotation={[0,s.heading??0,0]} scale={s.scale??1}>
@@ -79,10 +79,23 @@ export const AuthoredPiece:React.FC<{piece:SetPiece;t?:number}>=({piece:s,t=0})=
    k==="rustic_chest"?<group><PaintedBox position={[0,.25,0]} size={[.90,.50,.52]} material="planks" color="#927254"/><Box p={[0,.48,0]} d={[.94,.10,.56]} c="#674b34"/><Box p={[0,.31,.28]} d={[.10,.09,.025]} c="#ba9c62"/></group>:<SpecializedProp kind={k} distance={distance} cue={s.machine} t={t} railLength={s.railLength} railGauge={s.railGauge}/>}
  </group>;
 };
+// Partition wall into rectangular cells around real window openings.
+function WallWithOpenings({spec:s}:{spec:AuthoredSetSpec}){
+ const holes=s.pieces.filter(p=>["window","shutter_window"].includes(p.kind)&&Math.abs(p.position[2]+3.39)<.3).map(p=>{
+ const k=p.scale??1;return {x0:Math.max(-5,p.position[0]-.57*k),x1:Math.min(5,p.position[0]+.57*k),y0:Math.max(0,p.position[1]-.67*k),y1:Math.min(3.6,p.position[1]+.67*k)};
+ }).filter(h=>h.x1>h.x0&&h.y1>h.y0);
+ const xs=[...new Set([-5,5,...holes.flatMap(h=>[h.x0,h.x1])])].sort((a,b)=>a-b);
+ const ys=[...new Set([0,3.6,...holes.flatMap(h=>[h.y0,h.y1])])].sort((a,b)=>a-b);
+ return <group>{xs.slice(0,-1).flatMap((x,i)=>ys.slice(0,-1).map((y,j)=>{
+ const w=xs[i+1]-x,h=ys[j+1]-y,cx=x+w/2,cy=y+h/2;
+ if(holes.some(o=>cx>o.x0&&cx<o.x1&&cy>o.y0&&cy<o.y1))return null;
+ return <PaintedBox key={i+":"+j} position={[cx,cy,-3.5]} size={[w,h,.16]} material={s.wall??"plaster"} repeat={[Math.max(.1,w*.4),Math.max(.1,h*.55)]} color={s.wallColor??"#c0b7a5"}/>;
+ }))}</group>;
+}
 export const AuthoredSet:React.FC<{spec:AuthoredSetSpec;t?:number}>=({spec:s,t=0})=>
  <group>
   <PaintedBox position={[0,-.08,0]} size={s.exterior?[40,.16,40]:[10,.16,12]} material={s.floor??"planks"} repeat={[4,4]} color={s.floorColor??"#c2b7a8"}/>
-  {!s.exterior&&<><PaintedBox position={[0,1.8,-3.5]} size={[10,3.6,.16]} material={s.wall??"plaster"} repeat={[4,2]} color={s.wallColor??"#c0b7a5"}/>
+  {!s.exterior&&<><WallWithOpenings spec={s}/>
   <PaintedBox position={[-5,1.8,-.2]} size={[.16,3.6,6.5]} material={s.wall??"plaster"} repeat={[3,2]} color={s.wallColor??"#c0b7a5"}/></>}
   {s.exterior&&s.backdrop==="forest"&&Array.from({length:12},(_,i)=><group key={i} position={[-10+(i%6)*4,0,-7-Math.floor(i/6)*4]} scale={.8+(i%3)*.15}><SpecializedProp kind="pine"/></group>)}
   {s.exterior&&s.backdrop==="hills"&&Array.from({length:5},(_,i)=><mesh key={i} position={[-16+i*8,-1,-15-i%2*3]} scale={[7,3.7,5]}><sphereGeometry args={[1,18,12]}/><meshToonMaterial color="#697459"/></mesh>)}
