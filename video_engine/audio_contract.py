@@ -13,7 +13,7 @@ from .synced_audio import events_for_action
 
 # The visible location can motivate these independent atmospheric/editorial
 # cues. Contact sounds must instead originate from a rendered action.
-SCENIC_CUES = {"water_lap", "tension_swell", "low_hum"}
+SCENIC_CUES = {"water_lap", "tension_swell", "low_hum", "reveal_hit"}
 SYNC_ACTIONS = {
     "actor_walk", "actor_run", "actor_write", "actor_work",
     "actor_take", "actor_stash", "actor_door",
@@ -28,6 +28,14 @@ def _error(code: str, sid: str, reason: str) -> dict:
 def _sound_source_valid(sound: str, scene: dict) -> bool:
     spec = ((scene.get("staging") or {}).get("spec") or {})
     place = str((scene.get("environment") or {}).get("location") or "").lower()
+    if sound == "reveal_hit":
+        # An editorial reveal accent (not fake physical impact) is permitted
+        # only when a source-checked evidence node is actually in the Board2D
+        # render payload. Absent cards cannot justify arbitrary accent sounds.
+        board = (scene.get("board") or {}).get("narrative_v2") or {}
+        return (scene.get("shot_type") in ("evidence_board", "timeline", "document", "map")
+                and board.get("version") == 2
+                and bool(board.get("nodes")))
     if sound == "water_lap":
         # An authored/generated set has authoritative visible geometry:
         # do not accept a lake mentioned in narration behind a blank wall.
@@ -115,7 +123,12 @@ def enforce(sb: dict, durations: dict[str, float]) -> dict:
                     "AUDIO_WRONG_ENVIRONMENT", sid,
                     f"{sound}: no justified visual source in the actual set."))
                 continue
-            if sound == "water_lap":
+            if sound == "reveal_hit":
+                # Board2D exposes an actual sourced fact from the opening beat.
+                # This is an intentionally subtle editorial accent, not a
+                # paper/pin handling sound requiring a missing actor.
+                at, gain = min(.45, max(.0, dur - .2)), -17
+            elif sound == "water_lap":
                 # The water-bed is continuous; a subtle first wave is tied
                 # to the visible shoreline. No repeated synthetic footsteps.
                 if not anim.get("bed"):
