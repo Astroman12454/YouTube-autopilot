@@ -4,7 +4,7 @@ import React from "react";
 import {CardActor,CardSpec,activeSpec} from "./CardActor";
 import {CardAct,PropKind} from "./actions";
 import {Vec3} from "./motion";
-import {VehicleSpec,PeriodSedan,seatOrigin} from "./Vehicle";
+import {VehicleSpec,PeriodSedan,occupantState} from "./Vehicle";
 import {Chair,ChairSpec,Desk,DeskSpec,HingedDoor,DoorSpec,PeriodPhone,PhoneSpec,GroundedProp,currentDoorTarget,phoneReceiverAnchor,chairSeat} from "./StageProps";
 
 type BoundDoor={id:string;actorId:string;spec:Omit<DoorSpec,"action">};
@@ -40,7 +40,10 @@ export const InteractionStage:React.FC<{cast:CardSpec[];layout?:InteractionLayou
   if(object&&a.type==="write")a={...a,target:object.grip??object.position,prop:"pen"};
   const vehicle=(layout.vehicles??[]).find(v=>v.occupants?.some(o=>o.actorId===c.id));
   const seat=vehicle?.occupants?.find(o=>o.actorId===c.id);
-  if(vehicle&&seat)return {...c,start:seatOrigin(vehicle,t,seat.seat),look:{...c.look,size:Math.min(c.look.size??1,.66)},shadow:false,action:{type:"sit" as const,at:-1,duration:.5,seatHeight:.40}};
+  if(vehicle&&seat){
+   const state=occupantState(vehicle,seat,t);
+   return {...c,start:state.pos,seated:state.seated,look:{...c.look,size:Math.min(c.look.size??1,.66)},shadow:!state.inside,action:{type:"sit" as const,at:-1,duration:.5,seatHeight:.40}};
+  }
   return {...c,action:a};
  });
  return <>
