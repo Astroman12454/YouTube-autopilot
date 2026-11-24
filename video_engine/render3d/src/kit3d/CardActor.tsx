@@ -12,7 +12,7 @@ import {Expression,ExpressionCue,drawExpression,faceState} from "./expressions";
 type Pt=[number,number];
 type Arm=[Pt,Pt,Pt];
 export type CardLook={coat:string;hair:string;hat?:"flatcap"|"bowler"|"fedora"|"police"|"none";trousers?:string;size?:number;outfit?:"coat"|"suit"|"uniform"|"dress"|"apron";trim?:string;hairStyle?:"short"|"bob"|"bun"|"bald";glasses?:boolean};
-export type CardSpec={id:string;seed:number;start:Vec3;look:CardLook;action:CardAct;track?:CardAct[];expression?:Expression;expressions?:ExpressionCue[];shadow?:boolean;tint?:string};
+export type CardSpec={id:string;seed:number;start:Vec3;look:CardLook;action:CardAct;track?:CardAct[];expression?:Expression;expressions?:ExpressionCue[];shadow?:boolean;tint?:string;seated?:number};
 const W=384,H=768,BASE=748,PIX=240,LINE="#2c2722";
 const mix=(a:Pt,b:Pt,k:number):Pt=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];
 const armMix=(a:Arm,b:Arm,k:number):Arm=>[mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k)];
@@ -44,6 +44,7 @@ function heldProp(g:CanvasRenderingContext2D,kind:PropKind,at:Pt){
 function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,distance:number,walkWeight:number,gaze:Pt,targetLocal:Pt){
  const size=s.look.size??1,life=idle(frame,s.seed),bl=blinkAt(frame,s.seed),a=s.action;
  const phase=actionPhase(a,frame/fps),gesture=phase.gesture;
+ if(s.seated!==undefined)phase.seated=clamp(s.seated);
  const drop=phase.seated*Math.max(0,190-(a.seatHeight??.49)*PIX/size);
  g.clearRect(0,0,W,H);g.save();g.translate(W/2,BASE);g.scale(size,size);g.lineCap="round";g.lineJoin="round";
  // The step cycle follows ACTUAL world travel. Each stance foot moves
