@@ -3,10 +3,10 @@
 import {M,clamp,lerp,Vec3} from "./motion";
 
 export type PropKind="paper"|"book"|"briefcase"|"envelope"|"receiver"|"pen"|"cup";
-export type ActionKind="idle"|"walk"|"run"|"point"|"look"|"read"|"talk"|"listen"|"sit"|"stand"|"crouch"|"take"|"carry"|"phone"|"write"|"open_door"|"handshake"|"give"|"receive";
+export type ActionKind="idle"|"walk"|"run"|"point"|"look"|"read"|"talk"|"listen"|"sit"|"stand"|"crouch"|"take"|"carry"|"phone"|"write"|"open_door"|"handshake"|"give"|"receive"|"type";
 export type CardAct={
  type:ActionKind;at:number;duration:number;to?:Vec3;target?:Vec3;
- prop?:PropKind;seatHeight?:number;facing?:-1|1;
+ prop?:PropKind;seatHeight?:number;facing?:-1|1;machine?:{position:Vec3;scale:number;rate:number};
 };
 export const ACTION_LIBRARY:Record<ActionKind,{minDuration:number;target:boolean;prop?:PropKind}>={
  idle:{minDuration:.1,target:false},walk:{minDuration:.6,target:false},run:{minDuration:.45,target:false},
@@ -15,8 +15,15 @@ export const ACTION_LIBRARY:Record<ActionKind,{minDuration:number;target:boolean
  sit:{minDuration:.75,target:false},stand:{minDuration:.75,target:false},crouch:{minDuration:.65,target:false},
  take:{minDuration:.8,target:true},carry:{minDuration:.4,target:false},phone:{minDuration:1.1,target:true,prop:"receiver"},
  write:{minDuration:.7,target:true,prop:"pen"},open_door:{minDuration:.85,target:true},
- handshake:{minDuration:1.2,target:true},give:{minDuration:1.0,target:true},receive:{minDuration:1.0,target:true}
+ handshake:{minDuration:1.2,target:true},give:{minDuration:1.0,target:true},receive:{minDuration:1.0,target:true},type:{minDuration:.8,target:true}
 };
+export function typingKey(t:number,a:CardAct){
+ const m=a.machine;if(!m)return null;
+ const elapsed=clamp(t-a.at,0,a.duration),index=Math.floor(elapsed*m.rate),phase=elapsed*m.rate-index,k=(index*11)%32;
+ const press=t>=a.at&&t<a.at+a.duration?Math.sin(phase*Math.PI):0;
+ const [x,y,z]=m.position,s=m.scale;
+ return {index,press,position:[x+(-.16+(k%8)*.045)*s,y+(.12-.014*press)*s,z+(.015+Math.floor(k/8)*.038)*s] as Vec3};
+}
 export const actionProgress=(a:CardAct,t:number)=>clamp((t-a.at)/Math.max(.01,a.duration));
 const smooth=(u:number,a:number,b:number)=>M.smooth(clamp((u-a)/(b-a)));
 export function actionPhase(a:CardAct,t:number){
@@ -26,7 +33,7 @@ export function actionPhase(a:CardAct,t:number){
  const seated=a.type==="sit"?smooth(u,.05,.90):a.type==="stand"?1-smooth(u,.05,.90):a.type==="crouch"?.66*smooth(u,.05,.9):0;
  const reciprocal=["handshake","give","receive"].includes(a.type);
  return {u,active,reach,grip,lift,transfer,seated,
-  gesture:reciprocal?reach*(1-smooth(u,.72,1)):["take","phone","open_door","write"].includes(a.type)?reach:smooth(u,0,.75),
+  gesture:reciprocal?reach*(1-smooth(u,.72,1)):["take","phone","open_door","write","type"].includes(a.type)?reach:smooth(u,0,.75),
   speaking:a.type==="talk"&&active?Math.pow(Math.max(0,Math.sin(t*15.2)),.7):0,
   nod:a.type==="listen"&&active?Math.sin(u*Math.PI*4)*.065:0,
   held:a.type==="receive"?u>=.5:a.type==="give"?u<.5:a.type==="take"||a.type==="phone"?u>=.40:true
