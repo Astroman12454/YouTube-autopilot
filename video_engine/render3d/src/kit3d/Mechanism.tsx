@@ -3,11 +3,19 @@ import React from "react";
 import {Vec3,M,clamp} from "./motion";
 import {CardAct} from "./actions";
 export type MechanismKind="window"|"shutter_window"|"filing_cabinet"|"rustic_chest";
-export type MechanismSpec={id:string;kind:MechanismKind;position:Vec3;scale?:number;actorId?:string;action?:CardAct};
-export const opening=(s:MechanismSpec,t:number)=>s.action?M.smooth(clamp(((t-s.action.at)/Math.max(.01,s.action.duration)-.28)/.55)):0;
+export type MechanismSpec={id:string;kind:MechanismKind;position:Vec3;scale?:number;actorId?:string;action?:CardAct;actions?:CardAct[];initialOpen?:boolean};
+export function opening(s:MechanismSpec,t:number){
+ let value=s.initialOpen?1:0;
+ for(const a of [...(s.actions??(s.action?[s.action]:[]))].sort((a,b)=>a.at-b.at)){
+  if(t<a.at)break;
+  const u=M.smooth(clamp(((t-a.at)/Math.max(.01,a.duration)-.28)/.55));
+  value+=(Number(!a.closing)-value)*u;
+ }
+ return value;
+}
 export function handlePosition(s:MechanismSpec,t:number):Vec3{
  const u=opening(s,t),a=u*Math.PI*.37,k=s.kind;
- let local:Vec3=k==="filing_cabinet"?[0,1.18,.282+.34*u]:k==="rustic_chest"?[0,.48+.02*Math.cos(a)+.50*Math.sin(a),-.26+.50*Math.cos(a)-.02*Math.sin(a)]:[-.57+1.08*Math.cos(a),0,.09+1.08*Math.sin(a)];
+ let local:Vec3=k==="filing_cabinet"?[0,1.18,.282+.34*u]:k==="rustic_chest"?[0,.48+.02*Math.cos(a)+.50*Math.sin(a),-.26+.50*Math.cos(a)-.02*Math.sin(a)]:[-.57+1.08*Math.cos(a)-.025*Math.sin(a),0,.09+1.08*Math.sin(a)+.025*Math.cos(a)];
  const p=s.position,scale=s.scale??1;
  return [p[0]+local[0]*scale,p[1]+local[1]*scale,p[2]+local[2]*scale];
 }
@@ -37,8 +45,8 @@ export const Mechanism:React.FC<{spec:MechanismSpec;t:number}>=({spec:s,t})=>{
   <B p={[0,.02,.50]} d={[.12,.045,.04]} c="#ba9c62"/>
  </group>
  </>:<>
- <B p={[0,0,0]} d={[1.32,1.52,.09]} c={edge}/>
- <B p={[0,0,.05]} d={[1.14,1.34,.025]} c="#869da2"/>
+ {[-.615,.615].map(x=><B key={x} p={[x,0,0]} d={[.09,1.52,.09]} c={edge}/>)}
+ {[-.715,.715].map(y=><B key={y} p={[0,y,0]} d={[1.14,.09,.09]} c={edge}/>)}
  <group position={[-.57,0,.09]} rotation={[0,-a,0]}>
   <B p={[.57,0,0]} d={[1.14,1.34,.035]} c={k==="shutter_window"?"#9b927e":"#a1b8ba"}/>
   {[-.64,.64].map(y=><B key={y} p={[.57,y,.029]} d={[1.14,.06,.04]} c={wood}/>)}
