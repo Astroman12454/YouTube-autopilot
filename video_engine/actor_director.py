@@ -556,8 +556,16 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             # For a period call use the same physical receiver/stand in the
             # actor rig rather than leaving a second untouched phone on the desk.
             # ActorPhone draws both hand contacts and the handset motion.
-            if any(it.get("type") == "phone" for it in (st.get("spec") or {}).get("items", [])):
-                hide.add("phone")
+            phones = [it for it in (st.get("spec") or {}).get("items", []) if it.get("type") == "phone"]
+            if phones:
+                phone = phones[0]
+                surface = min(anchors["surface"], key=lambda v: abs(v["x"]-phone["x"]), default=None)
+                if surface is not None:
+                    px = float(phone["x"])
+                    direction = 1 if px >= .45 else -1
+                    a.update(ox=px, oy=surface["y"], x=round(max(.20,min(.80,px-direction*.17)),4),
+                             face=direction, y=surface["floor"])
+                    hide.add("phone")
         if a["type"] == "actor_take":
             # The existing pickup rig must start on the real authored support.
             surf = min(anchors["surface"], key=lambda s: abs(s["x"]-mx), default=None)
