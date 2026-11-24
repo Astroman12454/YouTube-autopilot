@@ -76,6 +76,7 @@ export const StickBody: React.FC<{
   const ink = theme.ink, halo = theme.halo, farInk = theme.far;
   const limb = (pts: Pt[], key: string, width = w) => <path key={key} d={poly(pts)} fill="none" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" />;
   const leg = (i: number) => [k.legs[i].hip, k.legs[i].knee, k.legs[i].foot];
+  const foot = (i: number, color: string) => <path d={`M ${k.legs[i].foot[0]-9} ${k.legs[i].foot[1]} l 24 0`} stroke={color} strokeWidth={Math.max(9,w*.75)} strokeLinecap="round" />;
   const arm = (i: number) => [k.arms[i].s, k.arms[i].el, k.arms[i].hd];
   // capas: miembros lejanos (gris oscuro, con halo) → torso y miembros cercanos (tinta, con halo)
   const far = (
@@ -103,6 +104,7 @@ export const StickBody: React.FC<{
     <g>
       {far}
       {near}
+      {foot(0,farInk)}{foot(1,ink)}
       {accent ? <circle cx={k.chest[0] + 4} cy={k.chest[1] + 40} r={9} fill={accent} stroke={ink} strokeWidth={3} /> : null}
       {head}
       {held}

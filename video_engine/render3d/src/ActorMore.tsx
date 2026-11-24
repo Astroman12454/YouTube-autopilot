@@ -347,18 +347,21 @@ function actorReaction(a: AX, t: number) {
   const {x, y, s, face, seed} = P(a);
   const duration = Math.max(.25, a.dur ?? 1.2);
   const u = clamp01((t - a.at) / duration);
-  const k = io(clamp01(u * 2.4));
+  // Quick reflex, then settle into a natural held pose.
+  const onset = out(clamp01(u * 3.0));
+  const settle = io(clamp01((u - .42) / .58));
+  const k = a.type === "actor_react" ? onset * (1 - .55 * settle) : onset;
   const resting = standPose(t);
   const arms: [Arm, Arm] = a.type === "actor_raise_hands"
-    ? [{ang: [108, 58]}, {ang: [110, 58]}]
+    ? [{ang: [116, 52]}, {ang: [105, 65]}]
     : a.type === "actor_crouch"
-      ? [{ang: [28, 34]}, {ang: [36, 45]}]
+      ? [{ang: [32, 68]}, {ang: [44, 76]}]
       : [{ang: [32, 36]}, {ang: [46, 42]}];
   const goal: Pose = {
     ...resting,
     lean: a.type === "actor_crouch" ? 24 : -8,
     head: a.type === "actor_crouch" ? 14 : -7,
-    legs: a.type === "actor_crouch" ? [[32, -62], [28, -54]] : [[8, -11], [-8, -14]],
+    legs: a.type === "actor_crouch" ? [[53, -112], [49, -102]] : [[8, -11], [-8, -14]],
     arms,
   };
   const pose = lerpPose(resting, goal, k);

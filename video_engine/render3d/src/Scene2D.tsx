@@ -16,9 +16,9 @@ import { AtmosBack, AtmosFront, AtmosProps, SwingShade, hasBack, hasFront } from
 import { raftState } from "./Rig";
 import { ACTOR_SETS, SetBack, SetFront } from "./Sets2D";
 import { STRIDE, walkScroll } from "./ActorActions";
-import { cycleFromTravel } from "./HumanMotion";
+import { cycleFromTravel, gaitEnvelope } from "./HumanMotion";
 import { PixiParticles2D } from "./PixiParticles2D";
-import { Actor, sitPose, standPose, walkPose } from "./Actor";
+import { Actor, sitPose, solve, standPose, walkPose, type Pose } from "./Actor";
 import { StickCtx, StickThemeCtx, resolveStickTheme, useStick } from "./Stickman";
 
 const W = 1080;
@@ -51,17 +51,30 @@ const StickPerson: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, 
   const e = Easing.inOut(Easing.quad)(p);
   const x3 = f.walk_to ? f.x + (f.walk_to[0] - f.x) * e : f.x;
   const z3 = f.walk_to ? f.z + (f.walk_to[1] - f.z) * e : f.z;
-  const walking = !!f.walk_to && p < 1;
+  const walking = !!f.walk_to && Math.abs(f.walk_to[0] - f.x) > .001 && p < 1;
   const facing = (f.walk_to ? Math.sign(f.walk_to[0] - f.x || 1) : 1) as 1 | -1;
   const scale = (0.95 + z3 * 0.09) * (f.height ?? 1);
-  const kind = walking ? "walk" : f.pose ?? "stand";
+  const kind = walking ? "walk" : f.pose === "walk" ? "stand" : f.pose ?? "stand";
   const sway = Math.sin(t * 2) * 6;
   const phase = cycleFromTravel(x3 * 250, f.x * 250, STRIDE * Math.max(.1, scale));
-  const pose = kind === "walk" ? walkPose(phase % 1)
+  const gait = walking ? gaitEnvelope(t, 0, total * .8, .22, .30) : 0;
+  const idle = standPose(t), stride = walkPose(phase % 1);
+  const mix = (a: number, b: number) => a + (b-a)*gait;
+  const walk: Pose = {
+    lean: mix(idle.lean,stride.lean), head: mix(idle.head ?? 0,stride.head ?? 0),
+    legs: idle.legs.map((leg,i) => [mix(leg[0],stride.legs[i][0]),mix(leg[1],stride.legs[i][1])]) as Pose["legs"],
+    arms: idle.arms.map((arm,i) => {const next = stride.arms[i]; return "ang" in arm && "ang" in next
+      ? {ang:[mix(arm.ang[0],next.ang[0]),mix(arm.ang[1],next.ang[1])]} : arm;}) as Pose["arms"],
+    hipX: (stride.hipX ?? 0)*gait,
+  };
+  const pose = kind === "walk" ? walk
     : kind === "sit" ? sitPose([{ ang: [30, 40] }, { ik: [150, -330] }])
     : kind === "point" ? standPose(t, [{ ang: [8, 10] }, { ik: [230, -470 + sway] }])
-    : kind === "phone" ? standPose(t, [{ ang: [8, 10] }, { ik: [40, -560], bend: -1 }])
+    : kind === "phone" ? standPose(t, [{ ang: [8, 10] }, { ik: [40, -500], bend: -1 }])
     : standPose(t);
+  const hand = solve(pose).arms[1].hd;
+  const handset = kind === "phone" ? <g transform={`translate(${hand[0]} ${hand[1]}) rotate(-15)`}>
+    <rect x={-14} y={-46} width={28} height={84} rx={9} fill="#141414" stroke="#c4c4c4" strokeWidth={3}/></g> : null;
   const hat = !!f.traits?.hat && f.traits.hat !== "none";
   const x = W / 2 + x3 * 250, y = GROUND + z3 * 55;
   return (
@@ -73,12 +86,7 @@ const StickPerson: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, 
       ) : null}
       <Actor pose={pose} look={{ skin: "#fff", hair: "#000", top: "#000", topShade: "#000", legs: "#000", shoes: "#000",
         hat: hat ? "fedora" : "none", silhouette: !!f.silhouette }}
-        expr="neutral" gaze={[1, 0]} t={t} seed={Math.round(f.x * 7)} x={x} y={y} s={scale} face={facing} />
-      {kind === "phone" ? (
-        <g transform={`translate(${x} ${y}) scale(${scale * facing} ${scale})`}>
-          <rect x={22} y={-610} width={34} height={92} rx={12} fill="#141414" stroke="#f4efe4" strokeWidth={4} transform="rotate(-15 39 -564)" />
-        </g>
-      ) : null}
+        expr="neutral" gaze={[1, 0]} t={t} seed={Math.round(f.x * 7)} x={x} y={y} s={scale} face={facing} held={handset} />
     </g>
   );
 };
