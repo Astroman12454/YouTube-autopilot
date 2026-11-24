@@ -59,7 +59,7 @@ jobs:
               raise SystemExit("Invalid episode ID")
           story=Path("storyboards")/(ep+".json")
           sb=json.loads(story.read_text(encoding="utf-8"))
-          if sb.get("episode_id")!=ep or sb.get("language")!="en":
+          if sb.get("episode_id")!=ep or str(sb.get("language","")).lower().split("-")[0]!="en":
               raise SystemExit("Episode identity or language mismatch")
           with open(os.environ["GITHUB_ENV"],"a") as f:
               f.write("STORY="+str(story)+"\n")
