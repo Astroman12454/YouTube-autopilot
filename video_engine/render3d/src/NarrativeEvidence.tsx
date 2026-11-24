@@ -408,7 +408,8 @@ export const DistanceFact:React.FC<Props>=({data})=>{
     <div style={{position:"absolute",left:140,top:1255,width:800,
       textAlign:"center",fontFamily:mono,fontSize:29,color:muted,
       opacity:appear,lineHeight:1.5}}>
-      SCHEMATIC COMPARISON · NOT TO SCALE
+      <div>SCHEMATIC COMPARISON · NOT TO SCALE</div>
+      <div>NOT A VERIFIED ROUTE</div>
     </div>
     <div style={{position:"absolute",left:130,top:1490,width:820,
       fontFamily:sans,fontSize:30,lineHeight:1.35,color:paper,
