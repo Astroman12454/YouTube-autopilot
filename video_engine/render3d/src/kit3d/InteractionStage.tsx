@@ -54,7 +54,7 @@ export const InteractionStage:React.FC<{cast:CardSpec[];layout?:InteractionLayou
     a={...a,target:[p[0]+(q[0]-p[0])*k,(p[1]+q[1])/2+1.25*Math.min(sa,sb)+shake,p[2]+(q[2]-p[2])*k]};
    }
   }
-  const fixture=(layout.mechanisms??[]).find(m=>m.actorId===c.id&&m.id===a.resourceId);
+  const fixture=(layout.mechanisms??[]).find(m=>m.id===a.resourceId);
   if(fixture&&a.type==="open_fixture")a={...a,target:handlePosition(fixture,t)};
   const door=boundDoors.find(d=>d.actorId===c.id&&(!a.resourceId||d.id===a.resourceId));
   if(door&&a.type==="open_door")a={...a,target:currentDoorTarget(door.spec,t)};
