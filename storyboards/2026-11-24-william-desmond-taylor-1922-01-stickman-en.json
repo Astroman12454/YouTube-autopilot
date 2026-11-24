@@ -3,7 +3,7 @@
   "content_profile": "true_crime",
   "episode_id": "2026-11-24-william-desmond-taylor-1922-01-stickman-en",
   "language": "en-US",
-  "target_duration_s": 58,
+  "target_duration_s": 60,
   "aspect_ratio": "9:16",
   "case": {
     "case_id": "william-desmond-taylor-1922",
@@ -63,7 +63,7 @@
     },
     {
       "claim_id": "c02",
-      "text": "On February second, nineteen twenty-two, William Desmond Taylor was found dead in Los Angeles.",
+      "text": "He was found the next morning in Los Angeles.",
       "status": "verified_fact",
       "impact": "high",
       "source_ids": [
@@ -102,12 +102,11 @@
     },
     {
       "claim_id": "c06",
-      "text": "The murder triggered a wave of newspaper coverage across North America.",
+      "text": "Across North America, people read about the murder in newspapers.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
-        "dib",
-        "history"
+        "dib"
       ]
     },
     {
@@ -132,7 +131,7 @@
     },
     {
       "claim_id": "c09",
-      "text": "A film actress met him that night, the last person known to have seen him alive.",
+      "text": "A film actress had met him the night before, the last person known to have seen him alive.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -147,6 +146,16 @@
       "source_ids": [
         "history",
         "latimes"
+      ]
+    },
+    {
+      "claim_id": "c11",
+      "text": "Taylor died on February first, nineteen twenty-two.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "latimes",
+        "dib"
       ]
     }
   ],
@@ -165,6 +174,11 @@
       "cast_id": "actress",
       "representation": "silhouette",
       "description": "Generic adult actress; no likeness or implied guilt."
+    },
+    {
+      "cast_id": "press_reader",
+      "representation": "generic_figure",
+      "description": "Anonymous illustrative member of the reading public, not an identified historical person."
     }
   ],
   "style": {
@@ -176,7 +190,7 @@
     "hook_text": "A HOLLYWOOD DIRECTOR WAS MURDERED"
   },
   "narration": {
-    "full_text": "A Hollywood director was murdered in his own home. On February second, nineteen twenty-two, William Desmond Taylor was found dead in Los Angeles. A film actress met him that night, the last person known to have seen him alive. Police had been called about an apparent natural death. Police arrived at Taylor's bungalow. People from the film industry were already going through his belongings. A studio employee removed letters from the house and destroyed them. The murder triggered a wave of newspaper coverage across North America. Despite years of speculation, no one was ever prosecuted. William Desmond Taylor's murder remains unsolved.",
+    "full_text": "A Hollywood director was murdered in his own home. Taylor died on February first, nineteen twenty-two. He was found the next morning in Los Angeles. A film actress had met him the night before, the last person known to have seen him alive. Police had been called about an apparent natural death. Police arrived at Taylor's bungalow. People from the film industry were already going through his belongings. A studio employee removed letters from the house and destroyed them. Across North America, people read about the murder in newspapers. Despite years of speculation, no one was ever prosecuted. William Desmond Taylor's murder remains unsolved.",
     "segments": [
       {
         "scene_id": "s01",
@@ -187,14 +201,15 @@
       },
       {
         "scene_id": "s02",
-        "text": "On February second, nineteen twenty-two, William Desmond Taylor was found dead in Los Angeles.",
+        "text": "Taylor died on February first, nineteen twenty-two. He was found the next morning in Los Angeles.",
         "claim_ids": [
+          "c11",
           "c02"
         ]
       },
       {
         "scene_id": "s03",
-        "text": "A film actress met him that night, the last person known to have seen him alive.",
+        "text": "A film actress had met him the night before, the last person known to have seen him alive.",
         "claim_ids": [
           "c09"
         ]
@@ -229,7 +244,7 @@
       },
       {
         "scene_id": "s08",
-        "text": "The murder triggered a wave of newspaper coverage across North America.",
+        "text": "Across North America, people read about the murder in newspapers.",
         "claim_ids": [
           "c06"
         ]
@@ -343,13 +358,14 @@
     {
       "scene_id": "s02",
       "order": 2,
-      "duration_s": 6,
+      "duration_s": 8,
       "required": true,
-      "shot_type": "evidence_board",
-      "character_action": "Reveal documented fact, no fabricated original material.",
-      "visual_prompt": "Sober ORYNAX historical documentary typography and ink illustration, 1922. Source-backed graphic, not a facsimile.",
+      "shot_type": "timeline",
+      "character_action": "Reveal a calendar chronology of death and discovery, no crime reenactment.",
+      "visual_prompt": "Sourced calendar chronology with two large readable dates, ink and paper. No precise times or location details.",
       "evidence_basis": {
         "claim_ids": [
+          "c11",
           "c02"
         ],
         "reconstruction_type": "illustrative"
@@ -365,32 +381,44 @@
         "lighting": "soft"
       },
       "pacing": {
-        "min_readable_s": 2.4,
+        "min_readable_s": 6.6,
         "purpose": "visual_explanation"
       },
       "board": {
-        "title": "CASE RECORD",
+        "title": "FEBRUARY 1922",
         "items": [
           {
             "type": "note",
-            "text": "LOS ANGELES · FEBRUARY 2, 1922"
+            "text": "TWO DAYS"
           }
         ],
         "links": []
       },
       "narrative_evidence": {
-        "objective": "reveal",
-        "idea": "Reveal the verified fact at the spoken cue.",
-        "preferred_module": "document_reveal",
+        "objective": "sequence",
+        "idea": "Contrast documented day of death and discovery.",
+        "preferred_module": "timeline_build",
         "nodes": [
           {
-            "id": "n_fact",
-            "kind": "document",
-            "claim_id": "c02",
-            "label": "LOS ANGELES · FEBRUARY 2, 1922",
+            "id": "n_death",
+            "kind": "event",
+            "claim_id": "c11",
+            "label": "Taylor dies",
             "meta": {
-              "document_type": "DOCUMENTED FACT",
-              "source_label": "Historical reporting"
+              "order": 0,
+              "date_label": "FEB 1, 1922",
+              "source_label": "Historical accounts"
+            }
+          },
+          {
+            "id": "n_found",
+            "kind": "event",
+            "claim_id": "c02",
+            "label": "Found in Los Angeles",
+            "meta": {
+              "order": 1,
+              "date_label": "FEB 2, 1922",
+              "source_label": "Historical accounts"
             }
           }
         ],
@@ -402,17 +430,32 @@
         "cast_ids": [],
         "actions": [],
         "sound_cues": [
-          "paper",
           "pin"
         ],
         "evidence_claim_ids": [
+          "c11",
           "c02"
         ]
       },
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "On February second, nineteen twenty-two, William Desmond Taylor was found dead in Los Angeles.",
+            "quote": "Taylor died on February first, nineteen twenty-two.",
+            "claim_ids": [
+              "c11"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "evidence_node",
+                "id": "n_death",
+                "claim_id": "c11",
+                "trigger": "February first"
+              }
+            ]
+          },
+          {
+            "quote": "He was found the next morning in Los Angeles.",
             "claim_ids": [
               "c02"
             ],
@@ -420,9 +463,9 @@
               {
                 "function": "physical_detail",
                 "kind": "evidence_node",
-                "id": "n_fact",
+                "id": "n_found",
                 "claim_id": "c02",
-                "trigger": "found dead"
+                "trigger": "next morning"
               }
             ]
           }
@@ -508,7 +551,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "A film actress met him that night, the last person known to have seen him alive.",
+            "quote": "A film actress had met him the night before, the last person known to have seen him alive.",
             "claim_ids": [
               "c09"
             ],
@@ -855,9 +898,9 @@
       "order": 8,
       "duration_s": 5,
       "required": true,
-      "shot_type": "evidence_board",
-      "character_action": "Reveal documented fact, no fabricated original material.",
-      "visual_prompt": "Sober ORYNAX historical documentary typography and ink illustration, 1922. Source-backed graphic, not a facsimile.",
+      "shot_type": "reconstruction_3d",
+      "character_action": "Anonymous reader holds and reads a generic newspaper, illustrating documented press coverage, not a specific recorded individual.",
+      "visual_prompt": "A generic reader holding a newspaper in an illustrative period interior, no invented headline or identifiable individual.",
       "evidence_basis": {
         "claim_ids": [
           "c06"
@@ -868,52 +911,27 @@
       "lower_third": null,
       "camera": {
         "shot": "medium",
-        "movement": "hold"
+        "movement": "dolly_in"
       },
       "environment": {
-        "location": "Source-verified case graphic",
+        "location": "Illustrative early twentieth-century parlor",
         "lighting": "soft"
       },
       "pacing": {
         "min_readable_s": 2.4,
         "purpose": "visual_explanation"
       },
-      "board": {
-        "title": "CASE RECORD",
-        "items": [
-          {
-            "type": "note",
-            "text": "NATIONWIDE PRESS COVERAGE"
-          }
-        ],
-        "links": []
-      },
-      "narrative_evidence": {
-        "objective": "reveal",
-        "idea": "Reveal the verified fact at the spoken cue.",
-        "preferred_module": "document_reveal",
-        "nodes": [
-          {
-            "id": "n_fact",
-            "kind": "document",
-            "claim_id": "c06",
-            "label": "NATIONWIDE PRESS COVERAGE",
-            "meta": {
-              "document_type": "DOCUMENTED FACT",
-              "source_label": "Dictionary of Irish Biography"
-            }
-          }
-        ],
-        "relations": [],
-        "takeaway_claim_id": "c06"
-      },
       "visual_requirements": {
+        "recipe": "period_parlor",
         "props": [],
-        "cast_ids": [],
-        "actions": [],
+        "cast_ids": [
+          "press_reader"
+        ],
+        "actions": [
+          "actor_read"
+        ],
         "sound_cues": [
-          "paper",
-          "pin"
+          "paper_handling"
         ],
         "evidence_claim_ids": [
           "c06"
@@ -922,21 +940,45 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "The murder triggered a wave of newspaper coverage across North America.",
+            "quote": "Across North America, people read about the murder in newspapers.",
             "claim_ids": [
               "c06"
             ],
             "anchors": [
               {
                 "function": "physical_detail",
-                "kind": "evidence_node",
-                "id": "n_fact",
+                "kind": "actor_action",
+                "id": "actor_read",
                 "claim_id": "c06",
-                "trigger": "newspaper coverage"
+                "trigger": "read"
               }
             ]
           }
         ]
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "period_parlor",
+        "camera": "dolly_in",
+        "figures": [
+          {
+            "cast_id": "press_reader",
+            "start": [
+              -0.25,
+              0.12
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "figures"
+        },
+        "actor_action": {
+          "type": "actor_read",
+          "kind": "papers",
+          "at": 0.2,
+          "dur": 2
+        }
       }
     },
     {
@@ -1077,8 +1119,7 @@
             "claim_id": "c08",
             "label": "CASE UNSOLVED",
             "meta": {
-              "document_type": "DOCUMENTED FACT",
-              "source_label": "Historical reporting"
+              "source_label": "Historical accounts"
             }
           }
         ],
@@ -1090,7 +1131,6 @@
         "cast_ids": [],
         "actions": [],
         "sound_cues": [
-          "paper",
           "pin"
         ],
         "evidence_claim_ids": [
