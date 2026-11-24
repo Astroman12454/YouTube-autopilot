@@ -70,6 +70,32 @@ RENDER_DEPENDENCIES = (
     "cut_director.py",
     "editor.py",
     "config.yaml",
+    "generator.py",
+    "kit3d.py",
+    "kit3d_direction.py",
+    "kit3d_paths.py",
+    "kit3d_people.py",
+    "render3d/src/Root.tsx",
+    "render3d/package-lock.json",
+    "render3d/src/kit3d/Atmosphere.tsx",
+    "render3d/src/kit3d/AuthoredSet.tsx",
+    "render3d/src/kit3d/CardActor.tsx",
+    "render3d/src/kit3d/CinematicCamera.tsx",
+    "render3d/src/kit3d/Environment.tsx",
+    "render3d/src/kit3d/InteractionStage.tsx",
+    "render3d/src/kit3d/KitScene.tsx",
+    "render3d/src/kit3d/Lighting.tsx",
+    "render3d/src/kit3d/Mechanism.tsx",
+    "render3d/src/kit3d/ShotSequence.tsx",
+    "render3d/src/kit3d/SpecializedProps.tsx",
+    "render3d/src/kit3d/StageProps.tsx",
+    "render3d/src/kit3d/Vehicle.tsx",
+    "render3d/src/kit3d/WoodlandPilot.tsx",
+    "render3d/src/kit3d/actions.ts",
+    "render3d/src/kit3d/expressions.ts",
+    "render3d/src/kit3d/motion.ts",
+    "render3d/src/kit3d/paint.ts",
+    "render3d/src/kit3d/pose.ts",
 )
 REQUIRED_INVENTORY_KEYS = ("props", "cast_ids", "actions", "sound_cues")
 APPROVAL_MARKER = "START_AUTHORIZED_AFTER_RESOURCE_REVIEW"
@@ -188,6 +214,18 @@ def check(sb: dict) -> dict:
             rehearsed, animation_report = animation_director.direct(
                 rehearsed, timeline, words, "mystery", av3_on=False)
             motion_preflight = verify_delivered_actions(rehearsed)
+            from . import kit3d
+            if kit3d.enabled() and not motion_preflight["blocking"]:
+                for message in kit3d.preflight(rehearsed):
+                    motion_preflight["blocking"].append({
+                        "code":"KIT3D_RESOURCE_MISSING", "scene_id":"episode",
+                        "detail":message, "blocking":True,
+                    })
+                if not motion_preflight["blocking"]:
+                    # The existing rehearsal also materializes the actual
+                    # selected native renderer. No new paid requests.
+                    native_preview=deepcopy(rehearsed)
+                    motion_preflight["kit3d_compilation"]=kit3d.compile_episode(native_preview,timeline)
             motion_preflight["voice_credits_spent"] = False
             motion_preflight["media_render_started"] = False
             for sid, detail in (animation_report.get("actor2d_errors") or {}).items():
