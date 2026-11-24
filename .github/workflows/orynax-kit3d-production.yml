@@ -87,6 +87,10 @@ jobs:
           npm ci --no-audit --no-fund
           npm run setup:premium2d
           npx remotion browser ensure
+          # Build the actual renderer once before any TTS call; reuse it for native shots.
+          npx remotion bundle src/index.ts --out-dir="$OUT/bundle"
+          test -s "$OUT/bundle/index.html"
+          echo "ORYNAX_KIT3D_BUNDLE=$OUT/bundle" >> "$GITHUB_ENV"
       - name: Install audiovisual utilities
         run: |
           sudo apt-get update -qq
