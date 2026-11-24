@@ -669,6 +669,32 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
                 sec["face"] = actions[0]["face"]
         actions.append(sec)
 
+    # Research-approved Julia-style narration choreography: before any
+    # physical/path/audio QA, bind the EXISTING gesture to the actual measured
+    # spoken word. Then re-synthesize footsteps/pen contact sounds from that
+    # identical updated trajectory. Never create a gesture from a cue alone.
+    visual = st.get("visual_action") or {}
+    if (isinstance(visual, dict) and visual.get("source_checked") is True
+            and isinstance(visual.get("trigger"), str) and words):
+        wanted = re.findall(r"[a-z0-9]+", visual["trigger"].lower())
+        observed = [re.sub(r"[^a-z0-9]", "", str(w).lower()) for _, w in words]
+        match = next((i for i in range(len(observed) - len(wanted) + 1)
+                      if observed[i:i+len(wanted)] == wanted), None)
+        physical = [a for a in actions if a.get("type") == visual.get("type")]
+        if match is not None and len(physical) == 1:
+            gesture = physical[0]
+            old = float(gesture.get("at") or 0.)
+            onset = float(words[match][0]) + lead
+            if 0 <= onset < dur - .90:
+                updated_at = round(onset, 3)
+                gesture["at"] = updated_at
+                if "dur" in gesture:
+                    gesture["dur"] = round(min(
+                        float(gesture["dur"]), dur - updated_at - .08), 3)
+                # The generated foley belongs to this single authored actor,
+                # not to a guessed atmosphere. Rebuild it from its UPDATED
+                # motion rather than shifting SFX independently.
+                sfx = _verb_sfx(gesture["type"], gesture, dur)
     out = dict(anim)
     out["actions"] = actions
     out["camera"] = camera or anim.get("camera") or []
