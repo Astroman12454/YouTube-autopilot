@@ -251,3 +251,38 @@ def object_plan(scene,layout,authored,duration):
     fov=42 if geo else 48
     return [{"f":0,"pos":pos,"look":look,"fov":fov},
             {"f":last,"pos":_push(pos,look,.055),"look":look,"fov":fov,"ease":"smooth"}]
+
+def spatialize(events,keys):
+    """Map short contact sounds to the actual camera's horizontal projection.
+    Preserve moving vehicle envelopes already authored in the transport cue.
+    """
+    keys=sorted(keys,key=lambda k:k["f"])
+    def camera_at(f):
+        if f<=keys[0]["f"]:return keys[0]
+        if f>=keys[-1]["f"]:return keys[-1]
+        for a,b in zip(keys,keys[1:]):
+            if a["f"]<=f<=b["f"]:
+                u=(f-a["f"])/max(1,b["f"]-a["f"])
+                if b.get("ease")!="linear":u=u**3*(u*(u*6-15)+10)
+                return {k:[x+(y-x)*u for x,y in zip(a[k],b[k])] for k in ("pos","look")}|{"fov":a["fov"]+(b["fov"]-a["fov"])*u}
+        return keys[-1]
+    def pan(point,t):
+        k=camera_at(t*30);p=k["pos"];look=k["look"]
+        front=[q-v for q,v in zip(look,p)]
+        length=math.sqrt(sum(x*x for x in front)) or 1
+        front=[x/length for x in front]
+        right=[-front[2],0,front[0]]
+        length=math.hypot(right[0],right[2]) or 1
+        right=[x/length for x in right]
+        delta=[q-v for q,v in zip(point,p)]
+        depth=sum(x*y for x,y in zip(delta,front))
+        if depth<=.05:return .5
+        x=sum(x*y for x,y in zip(delta,right))/(depth*math.tan(math.radians(k["fov"]/2))*ASPECT)
+        return round(max(.16,min(.84,.5+.34*x)),4)
+    result=[]
+    for raw in events:
+        ev=dict(raw);point=ev.pop("world_position",None)
+        if point is not None and keys:
+            ev["pan"]=pan(point,ev["at"])
+        result.append(ev)
+    return result
