@@ -104,7 +104,17 @@ def preflight(sb):
             errors.append(f"{sid}: unsupported kit layout {recipe!r}; unported models {sorted(kinds-AUTHORED_MODELS)}")
             continue
         missing=set(req.get("props") or [])-route[2]
-        actions=set(req.get("actions") or [])-ACTIONS.keys()
+        requested=set(req.get("actions") or [])
+        actions=requested-ACTIONS.keys()
+        if route[1]=="authored":
+            try:
+                layout,_=_layout(st)
+            except (ValueError, KeyError, TypeError) as exc:
+                errors.append(f"{sid}: {exc}")
+                continue
+            needs={"actor_phone":"phones","actor_take":"objects","actor_write":"objects","actor_door":"doors","actor_sit":"chairs"}
+            for action,bucket in needs.items():
+                if action in requested and not layout.get(bucket):errors.append(f"{sid}: {action} lacks physical {bucket}")
         if missing or actions:
             errors.append(f"{sid}: kit needs models {sorted(missing)} or actions {sorted(actions)}")
         ids={f.get("cast_id") for f in st.get("figures",[])}
@@ -113,7 +123,7 @@ def preflight(sb):
     return errors
 
 def _look(c,i):
-    desc=(c.get("description") or "").lower()
+    desc=(c.get("description") or c.get("visual_description") or "").lower()
     police="police officer" in desc
     boy="teenage" in desc
     return {"coat":c.get("clothing_color") or ("#364658" if police else COATS[i%4]),
