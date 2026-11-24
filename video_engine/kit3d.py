@@ -19,6 +19,67 @@ ACTIONS = {
     "actor_examine":"read", "actor_talk":"talk", "actor_sit":"sit",
     "actor_crouch":"crouch", "actor_react":"look",
 }
+# Generic interiors are accepted only if every item in their actual spec
+# has a physical implementation. Unported models stay explicit blockers.
+TABLES={"desk","interview_table","rustic_table"}
+SURFACE_PROPS={"papers":"paper","document_tray":"paper","police_notebook":"book",
+               "period_diary":"book","sealed_envelope":"envelope","written_message_envelope":"envelope",
+               "phone":"receiver"}
+STATIC_PIECES={"window","shutter_window","bookshelf","filing_cabinet","file_boxes",
+               "armchair","clock","crate","bench","waiting_seats","bed","mirror",
+               "two_way_mirror","oil_lantern","desk_lamp","rustic_chest"}
+AUTHORED_MODELS=TABLES | SURFACE_PROPS.keys() | STATIC_PIECES | {"chair","stool","door"}
+ACTIONS.update({"actor_phone":"phone","actor_write":"write","actor_take":"take",
+                "actor_door":"open_door","actor_handshake":"handshake",
+                "actor_exchange":"give","actor_meet":"talk"})
+WALLS={"wood":"planks","brick":"brick","stone":"stone","paneled":"planks",
+       "plain":"plaster","wallpaper":"plaster","plaster":"plaster","concrete":"stone","tiles":"stone"}
+FLOORS={"wood":"planks","concrete":"stone","tile":"stone","carpet":"plaster"}
+
+def _route(st):
+    recipe=st.get("recipe_id")
+    spec=st.get("spec") or {}
+    if recipe in ("hollow_woodland","woodland_group_path","graffiti_wall"):
+        return RECIPES[recipe]
+    if spec.get("kind")=="interior" and spec.get("items"):
+        kinds={i.get("type") for i in spec["items"]}
+        if kinds <= AUTHORED_MODELS:
+            return ("KitScene","authored",kinds)
+    return None
+
+def _layout(st):
+    spec=st["spec"]
+    layout={k:[] for k in ("desks","chairs","doors","phones","objects")}
+    pieces=[]
+    def x_of(i):return (float(i.get("x",.5))-.5)*7.0
+    def z_of(i):return {"wall":-3.39,"back":-2.6,"mid":-1.0,"front":1.5,"floor":-1.0}.get(i.get("layer"),-1.0)
+    for n,i in enumerate(spec["items"]):
+        k=i["type"];pid=f"piece_{n}";x=x_of(i);z=z_of(i);scale=float(i.get("scale",1))
+        if k in TABLES:
+            layout["desks"].append({"id":pid,"spec":{"position":[x,0,z],"width":1.65*max(.75,scale),"depth":.76,"height":.80}})
+        elif k in ("chair","stool"):
+            layout["chairs"].append({"id":pid,"spec":{"position":[x,0,z],"seatHeight":.49}})
+        elif k=="door":
+            layout["doors"].append({"id":pid,"actorId":"","spec":{"hinge":[x-.45,0,z],"width":.9,"height":2.15,"handleHeight":1.08}})
+        elif k not in SURFACE_PROPS:
+            y=(1.5+( .3-float(i.get("y",.3)))*2.5) if i.get("layer")=="wall" else 0
+            pieces.append({"id":pid,"kind":k,"position":[x,y,z],"scale":max(.55,scale)})
+    for n,i in enumerate(spec["items"]):
+        k=i["type"]
+        if k not in SURFACE_PROPS:continue
+        x=x_of(i)
+        table=min(layout["desks"],key=lambda t:abs(t["spec"]["position"][0]-x),default=None)
+        if table is None:raise ValueError(f"{k} requires a physical tabletop")
+        tx,_,tz=table["spec"]["position"];half=table["spec"]["width"]/2-.12
+        pos=[max(tx-half,min(tx+half,x)),.8,tz+.15]
+        if k=="phone":
+            layout["phones"].append({"id":f"piece_{n}","actorId":"","spec":{"position":pos}})
+        else:
+            layout["objects"].append({"id":f"piece_{n}","kind":SURFACE_PROPS[k],"position":pos,"grip":[pos[0],pos[1]+.03,pos[2]]})
+    wall=spec.get("wall") or {};floor=spec.get("floor") or {}
+    return layout,{"wall":WALLS.get(wall.get("style"),"plaster"),"floor":FLOORS.get(floor.get("style"),"planks"),
+                   "wallColor":wall.get("color","#c0b7a5"),"floorColor":floor.get("color","#c2b7a8"),"pieces":pieces}
+ 
 COATS = ["#646b50","#6c5140","#475d64","#887044"]
 HAIR = ["#59412f","#382c23","#645039","#453525"]
 
@@ -37,10 +98,12 @@ def preflight(sb):
         st=sc.get("staging") or {}
         recipe=st.get("recipe_id")
         req=sc.get("visual_requirements") or {}
-        if recipe not in RECIPES:
-            errors.append(f"{sid}: unsupported kit layout {recipe!r}")
+        route=_route(st)
+        if not route:
+            kinds={i.get("type") for i in (st.get("spec") or {}).get("items",[])}
+            errors.append(f"{sid}: unsupported kit layout {recipe!r}; unported models {sorted(kinds-AUTHORED_MODELS)}")
             continue
-        missing=set(req.get("props") or [])-RECIPES[recipe][2]
+        missing=set(req.get("props") or [])-route[2]
         actions=set(req.get("actions") or [])-ACTIONS.keys()
         if missing or actions:
             errors.append(f"{sid}: kit needs models {sorted(missing)} or actions {sorted(actions)}")
@@ -104,37 +167,80 @@ def compile_episode(sb,durations):
         if sc.get("shot_type","reconstruction_3d")!="reconstruction_3d":
             continue
         st=sc.get("staging") or {};sid=sc["scene_id"];recipe=st.get("recipe_id")
-        comp,kind,_=RECIPES[recipe];d=float(durations.get(sid,sc["duration_s"]))
+        route=_route(st)
+        if not route:raise ValueError(f"{sid}: unsupported kit layout")
+        comp,kind,_=route;d=float(durations.get(sid,sc["duration_s"]))
+        layout,authored=_layout(st) if kind=="authored" else ({},None)
         anim=sc.get("animation") or {}
         planned=(sc.get("visual_requirements") or {}).get("actions") or []
-        actual={a.get("cast_id"):a for a in anim.get("actions",[]) if a.get("cast_id") and a.get("type") in ACTIONS}
+        actual={}
+        for a in anim.get("actions",[]):
+            if a.get("cast_id") and a.get("type") in ACTIONS:
+                actual.setdefault(a["cast_id"],[]).append(a)
+                if a.get("partner_cast_id") and a["type"] in ("actor_handshake","actor_exchange","actor_meet"):
+                    partner={**a,"cast_id":a["partner_cast_id"],"_partner":True}
+                    actual.setdefault(partner["cast_id"],[]).append(partner)
         cast=[];figures=st.get("figures",[])
         ordered=sorted(figures,key=lambda f:f.get("start",[0,0])[0])
         for i,f in enumerate(ordered):
-            cid=f["cast_id"];a=actual.get(cid)
-            if planned and not a:
-                raise ValueError(f"{sid}: directed motion missing for {cid}")
-            a=a or {"type":"actor_idle","at":0}
-            typ=ACTIONS[a["type"]]
+            cid=f["cast_id"];acts=actual.get(cid,[])
+            if planned and not acts:raise ValueError(f"{sid}: directed motion missing for {cid}")
+            acts=sorted(acts or [{"type":"actor_idle","at":0}],key=lambda a:float(a.get("at",0)))
             x=(-3.1+i*1.05) if kind=="approach" else (-2.10+i*1.05) if kind=="discovery" else (-.95+i*1.8)
             z=.35+(i%2)*.32
-            at=max(0,min(float(a.get("at",0)),max(0,d-.35)))
-            dur=max(.1,min(float(a.get("dur",.8)),d-at))
-            action={"type":typ,"at":at,"duration":dur}
-            if typ in ("walk","run"):
-                dx=float(a.get("x2",0))-float(a.get("x",0))
-                if abs(dx)<.025:raise ValueError(f"{sid}: movement absent for {cid}")
-                action["to"]=[x+dx*12,0,z]
-            if typ in ("point","look"):
-                if recipe!="hollow_woodland":raise ValueError(f"{sid}: no authored 3D target")
-                action["target"]=[2.15,1.66,-.25]
-            if typ=="read":action["prop"]="paper"
-            cast.append({"id":cid,"seed":zlib.crc32(cid.encode())%997,"start":[x,0,z],"look":_look(people[cid],list(people).index(cid)),"action":action})
+            origin=[x,0,z];pos=origin[:];track=[]
+            for a in acts:
+                typ=ACTIONS[a["type"]]
+                if typ=="give" and a.get("_partner"):typ="receive"
+                at=max(0,min(float(a.get("at",0)),max(0,d-.35)))
+                dur=max(.1,min(float(a.get("dur",.8)),d-at))
+                action={"type":typ,"at":at,"duration":dur}
+                if typ in ("walk","run"):
+                    dx=float(a.get("x2",0))-float(a.get("x",0))
+                    if abs(dx)<.025:raise ValueError(f"{sid}: movement absent for {cid}")
+                    action["to"]=[pos[0]+dx*7,0,pos[2]]
+                if typ in ("point","look"):
+                    if recipe=="hollow_woodland":action["target"]=[2.15,1.66,-.25]
+                    elif a.get("ox") is not None:action["target"]=[(float(a["ox"])-.5)*7,1.45,-1.0]
+                    else:raise ValueError(f"{sid}: no authored 3D target")
+                if typ in ("talk","handshake","give","receive"):
+                    if len(ordered)!=2:raise ValueError(f"{sid}: paired interaction needs exactly two cast members")
+                    action["target"]=[-.05,1.17,.5] if typ!="talk" else [-.95+(1-i)*1.8,1.5,.5]
+                    if typ in ("give","receive"):action["prop"]="paper"
+                if typ=="read":action["prop"]="paper"
+                if typ in ("phone","take","write","open_door","sit"):
+                    bucket={"phone":"phones","take":"objects","write":"objects","open_door":"doors","sit":"chairs"}[typ]
+                    candidates=layout.get(bucket,[])
+                    if not candidates:raise ValueError(f"{sid}: {typ} lacks bound {bucket}")
+                    bound=min(candidates,key=lambda q:abs((q.get("position") or q["spec"].get("position",q["spec"].get("hinge")))[0]-pos[0]))
+                    if bound.get("actorId") not in (None,"",cid):raise ValueError(f"{sid}: shared object already bound")
+                    bound["actorId"]=cid
+                    if typ=="take":action["prop"]=bound["kind"]
+                    if typ=="write":action["prop"]="pen"
+                    target=bound.get("grip") or bound.get("position") or bound["spec"].get("position",bound["spec"].get("hinge"))
+                    if typ=="open_door":target=[target[0]+.8,1.08,target[2]]
+                    if typ=="phone":target=[target[0],target[1]+.17,target[2]]
+                    if typ=="sit":target=[target[0],0,target[2]]
+                    action["target"]=target
+                    side=1 if pos[0]<target[0] else -1
+                    approach=[target[0]-side*.22,0,target[2]+.22] if typ!="sit" else list(target)
+                    if not track:origin=approach;pos=approach
+                    elif math.dist(pos,approach)>.5:raise ValueError(f"{sid}: {typ} target needs an authored approach")
+                if track and at < track[-1]["at"]+track[-1]["duration"]-.01:
+                    raise ValueError(f"{sid}: overlapping actions for {cid}")
+                track.append(action)
+                if action.get("to"):pos=action["to"]
+            card={"id":cid,"seed":zlib.crc32(cid.encode())%997,"start":origin,"look":_look(people[cid],list(people).index(cid)),"action":track[0]}
+            if len(track)>1:card["track"]=track
+            cast.append(card)
         props={"duration_s":d,"cast":cast}
         if comp=="WoodlandKitPilot":
             props["mode"]="tree" if recipe=="hollow_woodland" and not cast else kind
         else:
             props["set"]=kind
+            if authored is not None:
+                props["authored"]=authored;props["layout"]=layout
+                props["night"]=(st.get("spec") or {}).get("time")=="night"
             if kind=="brick_wall":
                 graffiti=next((p for p in (st.get("spec") or {}).get("items",[]) if p.get("type")=="graffiti"),None)
                 if not graffiti or not graffiti.get("text"):raise ValueError(f"{sid}: inscription missing")
