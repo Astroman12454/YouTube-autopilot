@@ -201,6 +201,20 @@ def check(sb: dict) -> dict:
                         "fix": "Wire synchronized foley to the existing action before TTS.",
                         "blocking": True,
                     })
+            # The same physical trajectory validator runs after TTS in the
+            # generator; rehearse it now so a known collision cannot waste
+            # another narration attempt.
+            from .motion_path_qa import audit as audit_paths
+            paths = audit_paths(rehearsed, timeline)
+            motion_preflight["path_qa"] = paths
+            for issue in paths.get("blocking") or []:
+                motion_preflight["blocking"].append({
+                    "code": issue.get("code") or "PREPRODUCTION_PATH_COLLISION",
+                    "scene_id": issue.get("scene_id") or "episode",
+                    "detail": issue.get("detail") or "Invalid actor path",
+                    "fix": "Repair the actual walk/solid geometry before TTS.",
+                    "blocking": True,
+                })
             motion_preflight["ready_for_render"] = not motion_preflight["blocking"]
             blocking.extend(motion_preflight["blocking"])
         except Exception as exc:
