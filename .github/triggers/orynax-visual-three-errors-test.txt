@@ -87,3 +87,5 @@ Full visual smoke after real 25s E2E: all ten narrative modules, including fixed
 23-Nov-2026: code-only after real screenshot ring guard, chronology separation, duplicated caption and safe header; no paid API.
 
 24-Nov: selected Taylor storyboard, existing no-credit resource inventory only; no video or voice.
+
+24-Nov Taylor editorial revision: existing preflight only, no paid media.
