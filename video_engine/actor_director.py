@@ -442,6 +442,56 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         out["actions"] = [dict(a, looks=looks) if a.get("type") in RIG_KEEP else a for a in anim["actions"]]
         out["set_era"] = year
         return out
+    # An explicitly researched ensemble has its own wide-shot blocking.
+    # The authored cast is the limit, never a crowd invented by inference.
+    if visual_approved and 3 <= len(figs) <= 4 and len({f["cast_id"] for f in figs}) == len(figs):
+        typ = visual_checked["type"]
+        if typ in ("actor_walk", "actor_point", "actor_look"):
+            from .prop_support import LAYERS
+            target = next((i for i in (st.get("spec") or {}).get("items", [])
+                           if i.get("type") == "hollow_tree"), None)
+            if typ in ("actor_point", "actor_look") and target is None:
+                return None
+            if target:
+                gy, ls = LAYERS[target["layer"]]
+                ox, oy = float(target["x"]), (gy - 350 * ls * float(target.get("scale", 1))) / H
+            def group_x(p):
+                return min(.85, max(.15, (W/2 + float(p[0]) * 250) / W))
+            actions, effects = [], []
+            onset = _cue(words, re.compile(re.escape(str(visual_checked.get("trigger") or "")), re.I),
+                         lead, dur, .15)
+            for i, f in enumerate(figs):
+                c = casts[f["cast_id"]]
+                pos = f.get("start") or [0, 0]
+                x = group_x(pos)
+                a = {"type": "actor_idle", "at": 0., "x": x,
+                     "y": GROUND/H + max(0., float(pos[1])) * 55/H,
+                     "scale": .52, "look": costume.look_for(sb,c), "era": year,
+                     "cast_id": f["cast_id"], "seed": i*13+5, "ensemble": True,
+                     "why": "authored_ensemble"}
+                if typ == "actor_walk":
+                    path = f.get("walk_to") or ((f.get("path") or [None,None])[-1])
+                    if not isinstance(path,list):
+                        return None
+                    x2 = group_x(path)
+                    distance = abs(x2-x)
+                    if distance < .035:
+                        return None
+                    at = min(max(.08, onset+i*.08), max(.08,dur-1.2))
+                    a.update(type="actor_walk", at=round(at,3), x2=x2,
+                             dur=round(min(dur-at-.08,max(.35,distance/.13)),3),
+                             scroll=True, amp=.62, period=.78, face=1 if x2>x else -1,
+                             footstep_sound=_floor_sound(setting,st.get("spec")))
+                    effects.extend(synced_audio.events_for_action(a,dur))
+                else:
+                    a.update(type="actor_point" if typ=="actor_point" and i==0 else "actor_look",
+                             at=round(min(onset+i*.12,max(.10,dur-.9)),3),
+                             ox=ox, oy=oy, face=1 if ox>=x else -1, turn=False, expr="focused")
+                actions.append(a)
+            out = dict(anim, actions=actions, camera=_cam(dur,1.,1.,.5,.55,dur*.4),
+                       replace_figures=True, set_era=year, hide_items=[], pattern="actor_ensemble")
+            out["sfx"] = sorted(effects,key=lambda e:e["at"])
+            return out
     main = casts[figs[0]["cast_id"]] if figs else _main_cast(sb)
     if not main:
         return None
