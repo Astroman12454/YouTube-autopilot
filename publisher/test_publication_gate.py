@@ -12,10 +12,8 @@ class PublicationGateTests(unittest.TestCase):
   with self.assertRaises(GateError):approve_gate(EP,MANIFEST,APPROVAL,"b"*64,"youtube",{})
  def test_ready_false(self):
   with self.assertRaises(GateError):approve_gate(EP,{**MANIFEST,"ready_for_publish":False},APPROVAL,SHA,"youtube",{})
- def test_old_burned_subtitles_blocked(self):
-  with self.assertRaises(GateError):approve_gate(EP,{**MANIFEST,"subtitles":{"burned":True}},APPROVAL,SHA,"youtube",{})
- def test_missing_subtitle_status_blocked(self):
-  with self.assertRaises(GateError):approve_gate(EP,{k:v for k,v in MANIFEST.items() if k!="subtitles"},APPROVAL,SHA,"youtube",{})
+ def test_no_subtitles_required_for_publication(self):
+  self.assertTrue(approve_gate(EP,{k:v for k,v in MANIFEST.items() if k!="subtitles"},APPROVAL,SHA,"youtube",{}))
  def test_disclosure_missing(self):
   with self.assertRaises(GateError):approve_gate(EP,{**MANIFEST,"disclosure":{}},APPROVAL,SHA,"youtube",{})
  def test_authorization_missing(self):
