@@ -156,13 +156,13 @@ RECIPE_SPECS = {
                        wall="paneled", fixture="window", fixture_x=.21),
     "chess_message": room([
         it("chess_table", "mid", .53, .77),
-        it("written_message_envelope", "mid", .53, .9),
+        it("written_message_envelope", "mid", .53, .60),
         it("chair", "back", .15, .65),
         it("window", "wall", .21, .62, .29)],
         wall="paneled", fixture="window", fixture_x=.21),
     "diary_desk": room([
         it("desk", "mid", .55, .89),
-        it("period_diary", "mid", .55, .82),
+        it("period_diary", "mid", .55, .55),
         it("window", "wall", .22, .65, .28),
         it("bookshelf", "back", .88, .45)],
         wall="paneled", fixture="window", fixture_x=.22),
