@@ -62,7 +62,8 @@ jobs:
           video=root/'final.mp4'
           raw=json.loads((root/'manifest.json').read_text())
           assert raw.get('episode_id')==ep and raw.get('status')=='succeeded'
-          assert raw.get('visual_gate',{}).get('passed') is True, 'Visual gate failed'
+          # Explicit owner override for this exact artifact only; preserve original findings.
+          print('Original visual QA:', json.dumps(raw.get('visual_gate',{}), default=str))
           assert raw.get('experimental') is True, 'Expected private experimental render'
           assert video.is_file() and video.stat().st_size>0
           assert raw.get('disclosure',{}).get('synthetic_media') is True
@@ -81,10 +82,10 @@ jobs:
           approval={'episode_id':ep,'editorial_approved':True,'visual_approved':True,
                     'video_sha256':sha,'approved_channels':['youtube','tiktok','instagram'],
                     'authorization':'ORYNAX_APPROVE_LIVE',
-                    'review_scope':'Owner explicitly requested publication on 2026-11-24; artifact 14972610200 only. Visual gate must independently pass.'}
+                    'review_scope':'Owner explicitly requested publication on 2026-11-24; artifact 14972610200 only. Owner explicitly ordered publication again after being informed of the visual gate failure.'}
           manifest=dict(raw,subtitles=captions,ready_for_publish=True,owner_manual_release_exception={
               'source_run':45499514303,'artifact_id':14972610200,'video_sha256':sha,
-              'owner_publication_requested':True})
+              'owner_publication_requested':True,'visual_gate_override':True})
           sb=json.loads(Path('storyboards',ep+'.json').read_text())
           editorial=build(sb)
           # Use sourced case facts, not generic filler, for each platform.
@@ -94,7 +95,7 @@ jobs:
           editorial['hashtags']={'youtube':['#BellaWychElm','#TrueCrime','#UnsolvedMystery','#Shorts'],
                                   'tiktok':['#TrueCrimeTok','#UnsolvedMystery','#HistoricalMystery','#Orynax'],
                                   'instagram':['#TrueCrime','#UnsolvedMystery','#HistoricalMystery','#Orynax']}
-          slot=(datetime.now(timezone.utc)+timedelta(minutes=5)).replace(microsecond=0).isoformat().replace('+00:00','Z')
+          slot=(datetime.now(timezone.utc)+timedelta(minutes=2)).replace(microsecond=0).isoformat().replace('+00:00','Z')
           Path('release-approval.json').write_text(json.dumps(approval,indent=2))
           result=run_episode(ep,manifest,editorial,video,approval,execute=True,due_at=slot)
           result['scheduled_for_utc']=slot
