@@ -1,0 +1,956 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-24-william-desmond-taylor-1922-01-stickman-en",
+  "language": "en-US",
+  "target_duration_s": 46,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "william-desmond-taylor-1922",
+    "title": "Hollywood's Unsolved Director Murder",
+    "jurisdiction": "Los Angeles, California, United States",
+    "event_date": "1922-02-01",
+    "judicial_status": "unsolved",
+    "judicial_status_source_ids": [
+      "history",
+      "latimes"
+    ],
+    "judicial_status_checked_at": "2026-11-24"
+  },
+  "persons": [],
+  "sources": [
+    {
+      "source_id": "history",
+      "type": "news",
+      "primary": false,
+      "publisher": "HISTORY",
+      "title": "Director William Desmond Taylor is found murdered",
+      "url": "https://www.history.com/this-day-in-history/february-2/murder-in-hollywood-a-tale-of-vice-and-vixens",
+      "accessed_at": "2026-11-24",
+      "independence_group": "history"
+    },
+    {
+      "source_id": "dib",
+      "type": "academic",
+      "primary": false,
+      "publisher": "Dictionary of Irish Biography",
+      "title": "Taylor, William Desmond",
+      "url": "https://www.dib.ie/index.php/biography/taylor-william-desmond-a9563",
+      "accessed_at": "2026-11-24",
+      "independence_group": "ria"
+    },
+    {
+      "source_id": "latimes",
+      "type": "news",
+      "primary": false,
+      "publisher": "Los Angeles Times",
+      "title": "The Butler Didn't Do It",
+      "url": "https://www.latimes.com/archives/la-xpm-1990-07-22-bk-837-story.html",
+      "accessed_at": "2026-11-24",
+      "independence_group": "latimes"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "A Hollywood director was murdered in his own home.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "history",
+        "dib"
+      ]
+    },
+    {
+      "claim_id": "c02",
+      "text": "On February second, nineteen twenty-two, William Desmond Taylor was found dead in Los Angeles.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "history",
+        "latimes"
+      ]
+    },
+    {
+      "claim_id": "c03",
+      "text": "Police had been called about an apparent natural death.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "history",
+        "latimes"
+      ]
+    },
+    {
+      "claim_id": "c04",
+      "text": "When officers arrived, people from the film industry were already going through his belongings.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "history",
+        "latimes"
+      ]
+    },
+    {
+      "claim_id": "c05",
+      "text": "A studio employee removed letters from the house and destroyed them.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "dib"
+      ]
+    },
+    {
+      "claim_id": "c06",
+      "text": "The murder triggered a wave of newspaper coverage across North America.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "dib",
+        "history"
+      ]
+    },
+    {
+      "claim_id": "c07",
+      "text": "Despite years of speculation, no one was ever prosecuted.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "history",
+        "latimes"
+      ]
+    },
+    {
+      "claim_id": "c08",
+      "text": "William Desmond Taylor's murder remains unsolved.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "history",
+        "latimes"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "officer",
+      "representation": "generic_figure",
+      "description": "Anonymous illustrative adult police officer, not a likeness."
+    }
+  ],
+  "style": {
+    "look": "ORYNAX sober minimalist documentary stickman, dark ink, paper, restrained gestures",
+    "render_style": "stickman_2d",
+    "music": "mystery",
+    "violence_level": "none",
+    "global_negative": "photorealism, identifiable suspects, gore, murder reenactment, invented evidence or archival documents",
+    "hook_text": "A HOLLYWOOD DIRECTOR WAS MURDERED"
+  },
+  "narration": {
+    "full_text": "A Hollywood director was murdered in his own home. On February second, nineteen twenty-two, William Desmond Taylor was found dead in Los Angeles. Police had been called about an apparent natural death. When officers arrived, people from the film industry were already going through his belongings. A studio employee removed letters from the house and destroyed them. The murder triggered a wave of newspaper coverage across North America. Despite years of speculation, no one was ever prosecuted. William Desmond Taylor's murder remains unsolved.",
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "A Hollywood director was murdered in his own home.",
+        "claim_ids": [
+          "c01"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "On February second, nineteen twenty-two, William Desmond Taylor was found dead in Los Angeles.",
+        "claim_ids": [
+          "c02"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "Police had been called about an apparent natural death.",
+        "claim_ids": [
+          "c03"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "When officers arrived, people from the film industry were already going through his belongings.",
+        "claim_ids": [
+          "c04"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "A studio employee removed letters from the house and destroyed them.",
+        "claim_ids": [
+          "c05"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "The murder triggered a wave of newspaper coverage across North America.",
+        "claim_ids": [
+          "c06"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "Despite years of speculation, no one was ever prosecuted.",
+        "claim_ids": [
+          "c07"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "William Desmond Taylor's murder remains unsolved.",
+        "claim_ids": [
+          "c08"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 6,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Reveal documented fact, no fabricated original material.",
+      "visual_prompt": "Sober ORYNAX historical documentary typography and ink illustration, 1922. Source-backed graphic, not a facsimile.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c01"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-verified case graphic",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "board": {
+        "title": "CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "HOLLYWOOD DIRECTOR MURDERED"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Reveal the verified fact at the spoken cue.",
+        "preferred_module": "document_reveal",
+        "nodes": [
+          {
+            "id": "n_fact",
+            "kind": "document",
+            "claim_id": "c01",
+            "label": "HOLLYWOOD DIRECTOR MURDERED",
+            "meta": {
+              "document_type": "DOCUMENTED FACT",
+              "source_label": "Dictionary of Irish Biography"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c01"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "paper",
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c01"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "A Hollywood director was murdered in his own home.",
+            "claim_ids": [
+              "c01"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "evidence_node",
+                "id": "n_fact",
+                "claim_id": "c01",
+                "trigger": "murdered"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 6,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Reveal documented fact, no fabricated original material.",
+      "visual_prompt": "Sober ORYNAX historical documentary typography and ink illustration, 1922. Source-backed graphic, not a facsimile.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c02"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-verified case graphic",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "board": {
+        "title": "CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "LOS ANGELES · FEBRUARY 2, 1922"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Reveal the verified fact at the spoken cue.",
+        "preferred_module": "document_reveal",
+        "nodes": [
+          {
+            "id": "n_fact",
+            "kind": "document",
+            "claim_id": "c02",
+            "label": "LOS ANGELES · FEBRUARY 2, 1922",
+            "meta": {
+              "document_type": "DOCUMENTED FACT",
+              "source_label": "Historical reporting"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c02"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "paper",
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c02"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "On February second, nineteen twenty-two, William Desmond Taylor was found dead in Los Angeles.",
+            "claim_ids": [
+              "c02"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "evidence_node",
+                "id": "n_fact",
+                "claim_id": "c02",
+                "trigger": "found dead"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrative telephone representing the reported call, no claim about its precise model or caller.",
+      "visual_prompt": "Generic early twentieth-century telephone on a desk, sober stickman period illustration.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c03"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "Illustrative early twentieth-century telephone desk",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "visual_requirements": {
+        "recipe": "telephone_desk",
+        "props": [
+          "phone"
+        ],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "low_hum"
+        ],
+        "evidence_claim_ids": [
+          "c03"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Police had been called about an apparent natural death.",
+            "claim_ids": [
+              "c03"
+            ],
+            "anchors": [
+              {
+                "function": "communication",
+                "kind": "prop",
+                "id": "phone",
+                "claim_id": "c03",
+                "trigger": "called"
+              }
+            ]
+          }
+        ]
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "telephone_desk",
+        "camera": "dolly_in",
+        "figures": [],
+        "props": [],
+        "brief": {
+          "primary_subject": "phone"
+        }
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 7,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Generic officer walking toward an illustrative residence, no claim about the actual route or movement of any named person.",
+      "visual_prompt": "Anonymous officer approaches a generic early twentieth-century residence, no exact historical architecture, no depicted murder.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c04"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_right"
+      },
+      "environment": {
+        "location": "Illustrative Los Angeles residential exterior in 1922",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "visual_requirements": {
+        "recipe": "suburban_exterior",
+        "props": [],
+        "cast_ids": [
+          "officer"
+        ],
+        "actions": [
+          "actor_walk"
+        ],
+        "sound_cues": [
+          "footstep_soft"
+        ],
+        "evidence_claim_ids": [
+          "c04"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "When officers arrived, people from the film industry were already going through his belongings.",
+            "claim_ids": [
+              "c04"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "actor_action",
+                "id": "actor_walk",
+                "claim_id": "c04",
+                "trigger": "arrived"
+              }
+            ]
+          }
+        ]
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "suburban_exterior",
+        "camera": "pan_right",
+        "figures": [
+          {
+            "cast_id": "officer",
+            "start": [
+              -1.1,
+              0.12
+            ],
+            "walk_to": [
+              -0.55,
+              0.12
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "door"
+        },
+        "visual_action": {
+          "type": "actor_walk",
+          "claim_id": "c04",
+          "trigger": "arrived",
+          "source_checked": true
+        }
+      }
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 6,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Reveal documented fact, no fabricated original material.",
+      "visual_prompt": "Sober ORYNAX historical documentary typography and ink illustration, 1922. Source-backed graphic, not a facsimile.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c05"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-verified case graphic",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "board": {
+        "title": "CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "LETTERS REMOVED AND DESTROYED"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Reveal the verified fact at the spoken cue.",
+        "preferred_module": "document_reveal",
+        "nodes": [
+          {
+            "id": "n_fact",
+            "kind": "document",
+            "claim_id": "c05",
+            "label": "LETTERS REMOVED AND DESTROYED",
+            "meta": {
+              "document_type": "DOCUMENTED FACT",
+              "source_label": "Dictionary of Irish Biography"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c05"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "paper",
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c05"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "A studio employee removed letters from the house and destroyed them.",
+            "claim_ids": [
+              "c05"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "evidence_node",
+                "id": "n_fact",
+                "claim_id": "c05",
+                "trigger": "letters"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Reveal documented fact, no fabricated original material.",
+      "visual_prompt": "Sober ORYNAX historical documentary typography and ink illustration, 1922. Source-backed graphic, not a facsimile.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c06"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-verified case graphic",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "board": {
+        "title": "CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "NATIONWIDE PRESS COVERAGE"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Reveal the verified fact at the spoken cue.",
+        "preferred_module": "document_reveal",
+        "nodes": [
+          {
+            "id": "n_fact",
+            "kind": "document",
+            "claim_id": "c06",
+            "label": "NATIONWIDE PRESS COVERAGE",
+            "meta": {
+              "document_type": "DOCUMENTED FACT",
+              "source_label": "Dictionary of Irish Biography"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c06"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "paper",
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c06"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "The murder triggered a wave of newspaper coverage across North America.",
+            "claim_ids": [
+              "c06"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "evidence_node",
+                "id": "n_fact",
+                "claim_id": "c06",
+                "trigger": "newspaper coverage"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 6,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Reveal documented fact, no fabricated original material.",
+      "visual_prompt": "Sober ORYNAX historical documentary typography and ink illustration, 1922. Source-backed graphic, not a facsimile.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c07"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-verified case graphic",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "board": {
+        "title": "CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "NO PROSECUTION"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Reveal the verified fact at the spoken cue.",
+        "preferred_module": "document_reveal",
+        "nodes": [
+          {
+            "id": "n_fact",
+            "kind": "document",
+            "claim_id": "c07",
+            "label": "NO PROSECUTION",
+            "meta": {
+              "document_type": "DOCUMENTED FACT",
+              "source_label": "Historical reporting"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c07"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "paper",
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c07"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Despite years of speculation, no one was ever prosecuted.",
+            "claim_ids": [
+              "c07"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "evidence_node",
+                "id": "n_fact",
+                "claim_id": "c07",
+                "trigger": "prosecuted"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Reveal documented fact, no fabricated original material.",
+      "visual_prompt": "Sober ORYNAX historical documentary typography and ink illustration, 1922. Source-backed graphic, not a facsimile.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c08"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-verified case graphic",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "board": {
+        "title": "CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "CASE UNSOLVED"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "close",
+        "idea": "Reveal the verified fact at the spoken cue.",
+        "preferred_module": "unsolved_questions",
+        "nodes": [
+          {
+            "id": "n_fact",
+            "kind": "unknown",
+            "claim_id": "c08",
+            "label": "CASE UNSOLVED",
+            "meta": {
+              "document_type": "DOCUMENTED FACT",
+              "source_label": "Historical reporting"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c08"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "paper",
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c08"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "William Desmond Taylor's murder remains unsolved.",
+            "claim_ids": [
+              "c08"
+            ],
+            "anchors": [
+              {
+                "function": "unresolved",
+                "kind": "evidence_node",
+                "id": "n_fact",
+                "claim_id": "c08",
+                "trigger": "remains unsolved"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": false,
+    "style": "documentary_bold",
+    "max_chars_per_line": 28,
+    "position": "lower_safe"
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.02,
+    "max_attempts_per_scene": 1
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "1080p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": true,
+    "reconstruction_note": "Illustrative stickman scenes and sourced fact graphics, not original footage or exact historical locations. No perpetrator is depicted."
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "chatgpt",
+    "experimental_only": true,
+    "publication_allowed": false,
+    "asset_preflight_required": true,
+    "narration_visual_lock_required": true,
+    "next_owner_candidate": true,
+    "style_trial": "stickman_2d",
+    "test_scope": "Private owner-selected new story; no automatic publication, no media generation before preflight.",
+    "test_only": true
+  },
+  "timing": "audio_led"
+}
