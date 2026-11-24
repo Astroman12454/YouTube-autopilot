@@ -5,7 +5,7 @@ import {M,clamp,lerp,Vec3} from "./motion";
 export type PropKind="paper"|"book"|"briefcase"|"envelope"|"receiver"|"pen"|"cup";
 export type ActionKind="idle"|"walk"|"run"|"point"|"look"|"read"|"talk"|"listen"|"sit"|"stand"|"crouch"|"take"|"carry"|"phone"|"write"|"open_door"|"handshake"|"give"|"receive"|"type";
 export type CardAct={
- type:ActionKind;at:number;duration:number;to?:Vec3;target?:Vec3;
+ type:ActionKind;at:number;duration:number;to?:Vec3;via?:Vec3[];target?:Vec3;
  prop?:PropKind;seatHeight?:number;facing?:-1|1;machine?:{position:Vec3;scale:number;rate:number};
 };
 export const ACTION_LIBRARY:Record<ActionKind,{minDuration:number;target:boolean;prop?:PropKind}>={
@@ -49,23 +49,65 @@ export function doorHandle(hinge:Vec3,width:number,handleHeight:number,angle:num
 export function pairedInteraction(kind:"handshake"|"give",at:number,duration:number,target:Vec3,prop:PropKind="envelope"):[CardAct,CardAct]{
  return [{type:kind,at,duration,target,prop},{type:kind==="give"?"receive":"handshake",at,duration,target,prop}];
 }
+// A single arc-length parameter drives path travel, gait and contact audio.
+export function walkPath(start:Vec3,a:CardAct):Vec3[]{
+ return a.to?[start,...(a.via??[]),a.to]:[start];
+}
+export function pathLength(points:Vec3[]){
+ let length=0;
+ for(let i=1;i<points.length;i++)length+=Math.hypot(points[i][0]-points[i-1][0],points[i][2]-points[i-1][2]);
+ return length;
+}
+export function walkDistance(start:Vec3,a:CardAct,t:number){
+ return ["walk","run","carry"].includes(a.type)?pathLength(walkPath(start,a))*M.smooth(actionProgress(a,t)):0;
+}
 export function walkPosition(start:Vec3,a:CardAct,t:number):Vec3{
  if(!["walk","run","carry"].includes(a.type)||!a.to)return start;
- const k=M.smooth(actionProgress(a,t));
- return start.map((v,i)=>lerp(v,a.to![i],k)) as Vec3;
+ const points=walkPath(start,a);let remaining=walkDistance(start,a,t);
+ for(let i=1;i<points.length;i++){
+  const p=points[i-1],q=points[i],len=Math.hypot(q[0]-p[0],q[2]-p[2]);
+  if(len>.00001&&remaining<=len)return p.map((v,j)=>lerp(v,q[j],remaining/len)) as Vec3;
+  remaining-=len;
+ }
+ return a.to;
 }
-
-// Carry pose and world location through consecutive authored actions.
-// Gaps keep the last settled pose, rather than resetting to the first frame.
-export function resolveTrack(start:Vec3,base:CardAct,track:CardAct[]|undefined,t:number):{start:Vec3;action:CardAct}{
+export type TrackState={start:Vec3;action:CardAct;heldItem?:PropKind;heldSide?:-1|1;seated?:number;seatHeight?:number};
+function posture(a:CardAct,t:number,previous:number){
+ const p=actionPhase(a,t);
+ if(a.type==="sit"||a.type==="stand"||a.type==="crouch"){
+  const end=a.type==="sit"?1:a.type==="stand"?0:.66;
+  return lerp(previous,end,M.smooth(clamp((p.u-.05)/.85)));
+ }
+ if(a.type==="type")return lerp(previous,1,M.smooth(clamp(p.u/.18)));
+ if(["walk","run","carry"].includes(a.type)&&a.to)return 0;
+ return previous;
+}
+function inventory(a:CardAct,t:number,held:PropKind|undefined){
+ const p=actionPhase(a,t);
+ if(a.type==="take"||a.type==="receive")return p.held?(a.prop??held):held;
+ if(a.type==="give")return p.held?(held??a.prop):undefined;
+ if(a.type==="carry")return held??a.prop;
+ return held;
+}
+// Stateless chronological replay; results are independent of render order.
+// A prop stays owned after pickup and changes hands at the transfer cue.
+export function resolveTrack(start:Vec3,base:CardAct,track:CardAct[]|undefined,t:number):TrackState{
  if(!track?.length)return {start,action:base};
  const ordered=[...track].sort((a,b)=>a.at-b.at);
- let origin=start,previous:CardAct|undefined;
+ let origin=start,previous:CardAct|undefined,held:PropKind|undefined,seated=ordered[0].type==="stand"?1:0,seatHeight=.49;
+ let side:-1|1=1;
  for(const action of ordered){
   if(t<action.at)break;
-  if(previous)origin=walkPosition(origin,previous,action.at);
+  if(previous){
+   origin=walkPosition(origin,previous,action.at);
+   seated=posture(previous,action.at,seated);
+   held=inventory(previous,action.at,held);
+  }
+  if(action.seatHeight!==undefined)seatHeight=action.seatHeight;
+  if(action.facing!==undefined)side=action.facing;
   previous=action;
  }
- if(!previous)return {start,action:{type:"idle",at:0,duration:.1}};
- return {start:origin,action:previous};
+ if(!previous)return {start,action:{type:"idle",at:0,duration:.1},seated,seatHeight};
+ const p=inventory(previous,t,held);
+ return {start:origin,action:previous,heldItem:p,heldSide:side,seated:posture(previous,t,seated),seatHeight};
 }
