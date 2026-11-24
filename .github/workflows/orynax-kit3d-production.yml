@@ -26,6 +26,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: video-engine
   cancel-in-progress: false
@@ -107,12 +108,29 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-base-kit3d-v1
+      - name: Recover the original Bella narration (retry only)
+        if: github.event_name == 'push'
+        uses: actions/download-artifact@v4
+        with:
+          name: ORYNAX-2-PRIVATE-REVIEW-45498844096
+          run-id: 45498844096
+          github-token: ${{ github.token }}
+          path: /tmp/orynax-bella-reuse
       - name: Produce one private complete episode
         timeout-minutes: 48
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            WAV="$(find /tmp/orynax-bella-reuse -name narration_single.wav -type f -print -quit)"
+            test -n "$WAV" && test -s "$WAV"
+            export ORYNAX_EXISTING_NARRATION_WAV="$WAV"
+            export ORYNAX_EXISTING_NARRATION_ENGINE=existing_wav
+            unset GEMINI_API_KEY
+            mkdir -p "$OUT/$EP/work"
+            cp "$WAV" "$OUT/$EP/work/narration_single.wav"
+          fi
           python -m video_engine.generator "$STORY" --provider render3d --max-budget "$MAX_BUDGET" --runs-dir "$OUT" --start-authorization "$OUT/start.json" > "$OUT/render.log" 2>&1 || {
             tail -n 100 "$OUT/render.log"
             exit 1
