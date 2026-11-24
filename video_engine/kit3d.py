@@ -7,7 +7,7 @@ import math
 import re
 import os
 import zlib
-from . import kit3d_paths
+from . import kit3d_paths, kit3d_direction
 
 RECIPES = {
     "hollow_woodland": ("WoodlandKitPilot", "discovery", {"hollow_tree"}),
@@ -320,6 +320,7 @@ def compile_episode(sb,durations):
             card={"id":cid,"seed":zlib.crc32(cid.encode())%997,"start":origin,"look":_look(people[cid],list(people).index(cid)),"action":track[0]}
             # Replay even single-action tracks consistently for grip and posture.
             card["track"]=track
+            card["expressions"]=kit3d_direction.reactions(card)
             cast.append(card)
         # Pair both halves of each exchange by source cast IDs and time. The
         # receiver inherits the actual object ID and kind, not a second copy.
@@ -373,6 +374,9 @@ def compile_episode(sb,durations):
             events.append({"sound":{"train_carriage":"train_roll","city_bus":"bus_roll","car_sedan":"car_pass"}[model],
                            "at":at,"duration":duration,"gain_db":-18,"pan_from":.25 if direction>0 else .75,"pan_to":.75 if direction>0 else .25})
             events.sort(key=lambda e:e["at"])
+        if comp=="KitScene" and "vehicle_pass" not in planned and cast:
+            camera=kit3d_direction.plan(cast,layout,authored,d,sc)
+            if camera:props["camera"]=camera
         # Replace the old rig's contact timings with the actual new rig's.
         sc.setdefault("animation",{})["sfx"]=events
         report.append({"scene_id":sid,"composition":comp,"cast":[c["id"] for c in cast],"sound_events":len(events)})
