@@ -381,6 +381,20 @@ def compile_episode(sb,durations):
                 base=kit3d_direction.plan(cast,layout,authored,d,sc)
                 camera=kit3d_direction.phrase_plan(sc,cast,layout,authored,d,base)
             if camera:props["camera"]=camera
+        # Reuse the actual authored time/weather. Do not imply that it
+        # rained, was smoky or dark simply because a story is unsettling.
+        spec=st.get("spec") or {}
+        weather=spec.get("weather")
+        if comp=="KitScene":
+            mood={"night":"night","dusk":"dusk","evening":"dusk","day":"day"}.get(spec.get("time"))
+            if mood and (not authored or authored.get("exterior") or mood in ("night","dusk")):
+                props["lightMood"]=mood
+            if weather=="rain" and authored and authored.get("exterior"):
+                props["effects"]=[{"kind":"rain","density":.55,"seed":zlib.crc32(sid.encode())%997}]
+                sc.setdefault("animation",{})["bed"]="rain_bed"
+            elif weather in ("fog","mist") and authored and authored.get("exterior"):
+                props["effects"]=[{"kind":"mist","density":.42,"seed":zlib.crc32(sid.encode())%997}]
+                if not props.get("night"):props["lightMood"]="overcast"
         # Replace the old rig's contact timings with the actual new rig's.
         sc.setdefault("animation",{})["sfx"]=events
         report.append({"scene_id":sid,"composition":comp,"cast":[c["id"] for c in cast],"sound_events":len(events)})
