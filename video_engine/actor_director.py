@@ -421,9 +421,11 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         and visual_checked.get("claim_id") in (req.get("evidence_claim_ids") or [])
         and visual_checked.get("claim_id") in checked_claims
     )
+    from . import kit3d
+    kit_place=kit3d.enabled() and visual_approved and visual_checked.get("type")=="actor_place"
     authored = st.get("actor_action") or (visual_checked if visual_approved else None)
     locked_cast = bool(figs and isinstance(authored, dict)
-                       and authored.get("type") in ACTOR_ACTIONS)
+                       and (authored.get("type") in ACTOR_ACTIONS or (kit_place and authored.get("type")=="actor_place")))
     if ((PASSIVE_Q.search(seg) or ACTIVE_Q.search(seg) or POINT_SUBJ.search(seg))
             and not EMPTY.search(seg) and not locked_cast):
         figs = _implied_figures(sb, sc, seg, casts)   # auto-cast only in non-authored shots
@@ -503,6 +505,11 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     if forced.get("type") in REACTION_ACTIONS + PAIR_ACTIONS + VEHICLE_ACTIONS and not (
             visual_approved and visual_checked.get("type") == forced.get("type")):
         forced = {}
+    if kit_place and figs:
+        trigger=str(visual_checked.get("trigger") or "")
+        if re.search(r"\b(?:plac(?:ed|es|ing)|put|set|laid|returned|deposited)\b",trigger,re.I):
+            at=_cue(words,re.compile(re.escape(trigger),re.I),lead,dur,.20)
+            forced={"type":"actor_place","at":at,"dur":round(min(1.6,max(.9,dur-at)),3)}
     if not forced and visual_approved and figs:
         typ = visual_checked["type"]
         if typ in REACTION_ACTIONS + PAIR_ACTIONS + VEHICLE_ACTIONS:
@@ -539,7 +546,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
                           "x2": destination, "dur": round(
                               max(0.65, min(1.60, distance / 0.12)), 3),
                           "period": 0.78, "amp": 0.62, "scroll": True}
-    if forced and forced.get("type") not in ACTOR_ACTIONS:
+    if forced and forced.get("type") not in ACTOR_ACTIONS and not (kit_place and forced.get("type")=="actor_place"):
         forced = {}
     verb = ("forced" if forced else "talk" if (PASSIVE_Q.search(seg) or ACTIVE_Q.search(seg)) else choose_verb(seg, max(1, len(figs))))
     obj = _kind(seg, OBJ) or "bundle"
@@ -616,6 +623,10 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
                     a.update(ox=px, oy=surface["y"], x=round(max(.20,min(.80,px-direction*.17)),4),
                              face=direction, y=surface["floor"])
                     hide.add("phone")
+        if a["type"]=="actor_place":
+            surface=min(anchors["surface"],key=lambda v:abs(v["x"]-mx),default=None)
+            if surface is None or obj not in ("papers","briefcase"):return None
+            a.update(kind=obj,ox=surface["x"],oy=surface["y"],y=surface["floor"])
         if a["type"] == "actor_take":
             # The existing pickup rig must start on the real authored support.
             surf = min(anchors["surface"], key=lambda s: abs(s["x"]-mx), default=None)
