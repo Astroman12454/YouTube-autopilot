@@ -89,3 +89,5 @@ Full visual smoke after real 25s E2E: all ten narrative modules, including fixed
 24-Nov: selected Taylor storyboard, existing no-credit resource inventory only; no video or voice.
 
 24-Nov Taylor editorial revision: existing preflight only, no paid media.
+
+24-Nov Taylor: rerun existing resource check after actual reading rig and foley routing fix, no paid media.
