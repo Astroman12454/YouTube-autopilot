@@ -3,7 +3,7 @@
 import React from "react";
 import {CardActor,CardSpec,activeSpec} from "./CardActor";
 import {CardAct,PropKind,actionPhase,walkPosition} from "./actions";
-import {Vec3,M,clamp} from "./motion";
+import {Vec3,M,clamp,lerp} from "./motion";
 import {VehicleSpec,PeriodSedan,occupantState} from "./Vehicle";
 import {MechanismSpec,handlePosition} from "./Mechanism";
 import {Chair,ChairSpec,Desk,DeskSpec,HingedDoor,DoorSpec,PeriodPhone,PhoneSpec,GroundedProp,currentDoorTarget,phoneReceiverAnchor,chairSeat} from "./StageProps";
@@ -70,7 +70,8 @@ export const InteractionStage:React.FC<{cast:CardSpec[];layout?:InteractionLayou
   const seat=vehicle?.occupants?.find(o=>o.actorId===c.id);
   if(vehicle&&seat){
    const state=occupantState(vehicle,seat,t);
-   return {...c,start:state.pos,seated:state.seated,look:{...c.look,size:Math.min(c.look.size??1,.66)},shadow:!state.inside,action:{type:"sit" as const,at:-1,duration:.5,seatHeight:.40}};
+   const size=c.look.size??1,boarding=["enter_vehicle","exit_vehicle"].includes(a.type);
+   return {...c,start:state.pos,seated:state.seated,crouched:0,seatHeight:.40,look:{...c.look,size:lerp(size,Math.min(size,.66),state.scaleBlend)},shadow:!state.inside,action:boarding?{...a,target:state.handle,seatHeight:.40}:{type:"idle" as const,at:0,duration:.1}};
   }
   return {...c,action:a};
  });
