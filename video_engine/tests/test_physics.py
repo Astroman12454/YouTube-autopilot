@@ -142,7 +142,9 @@ def test_container_never_drawn_on_top_of_furniture():
 def test_draw_order_people_then_foreground_in_both_paths():
     """personas → muebles delanteros (clásicos, compuestos, set premium, biblioteca) → capa front, en las dos rutas."""
     s2d = (SRC / "Scene2D.tsx").read_text()
-    for start in (s2d.index("{figs3.map("), s2d.index("{figs.map(")):
+    starts = [m.start() for m in re.finditer(r"\{figs\.map\(", s2d)]
+    assert len(starts) == 2
+    for start in starts:
         block = s2d[start:start + 2600]
         people = block.index("<WorldActions")
         for furniture in ("<ShopCounter />", "<OfficeDesk />", "<CourtTable />", "<ComposedFront", "<SetFront"):
@@ -329,7 +331,8 @@ def test_scrolling_actor_stops_stepping_at_shot_endpoint():
     src = (SRC / "ActorActions.tsx").read_text()
     walk = src.split("function actorWalk(", 1)[1].split("function actorTalk(", 1)[0]
     assert "const finished = a.scroll && t >= a.at + (a.dur ?? 4)" in walk
-    assert "const gait = arrived || !moving || finished ? 0 : gaitEnvelope(t, a.at, motionEnd)" in walk
+    assert "const gait = arrived || !moving || finished || travel < 1 ? 0" in walk
+    assert "gaitEnvelope(t, a.at, motionEnd) * strideWeight" in walk
     assert 'cycleFromTravel(actorWalkX(a, t)' in walk
     assert "pose.arms = carryingArms" in walk
 
