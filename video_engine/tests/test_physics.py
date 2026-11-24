@@ -504,3 +504,19 @@ def test_generated_architecture_parallax_filmstrip_has_three_layers_and_pan():
     assert {item["layer"] for item in spec["items"]} == {"back", "mid", "front"}
     src = (SRC / "Composer.tsx").read_text()
     assert "Architectural trim adds scale cues" in src
+
+
+def test_scene2d_suppresses_legacy_figures_in_both_render_modes():
+    """Julia used AV3-off: the guard set replace_figures but Scene2D ignored it."""
+    anim, _ = g.constrain({"actions": [{"type": "actor_idle", "x": .5,
+                                        "y": g.GROUND, "scale": 1}]}, "generated")
+    assert anim["replace_figures"] is True
+    source = (SRC / "Scene2D.tsx").read_text()
+    shared = 'const figs = props.animation?.replace_figures ? [] : [...props.figures].sort'
+    assert source.count(shared) == 1
+    assert source.index(shared) < source.index("if (anim?.av3)")
+    assert source.count("{figs.map((f) => <Person") == 2
+    assert "figs3.map" not in source
+    # Legacy-only scenes and the strip_av3 fallback retain the original figures.
+    from video_engine.providers.render3d import strip_av3
+    assert "replace_figures" not in strip_av3(anim)
