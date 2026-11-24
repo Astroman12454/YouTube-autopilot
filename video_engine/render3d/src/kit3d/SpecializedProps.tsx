@@ -1,6 +1,6 @@
 // Original ORYNAX modular historical scenery. No external assets or render service.
 import React from "react";
-import {Vec3} from "./motion";
+import {Vec3,clamp,M} from "./motion";
 import {PaintedBox,WindowFrame} from "./Environment";
 const B:React.FC<{p:Vec3;s:Vec3;c:string}>=({p,s,c})=><mesh position={p} castShadow receiveShadow><boxGeometry args={s}/><meshToonMaterial color={c}/></mesh>;
 const C:React.FC<{p:Vec3;r:number;h:number;c:string;rot?:Vec3}>=({p,r,h,c,rot=[0,0,0]})=><mesh position={p} rotation={rot} castShadow receiveShadow><cylinderGeometry args={[r,r,h,16]}/><meshToonMaterial color={c}/></mesh>;
@@ -10,7 +10,7 @@ const Rail:React.FC=()=> <group>
  {[-.71,.71].map(z=><B key={z} p={[0,.11,z]} s={[12,.11,.08]} c="#777b7c"/>)}
  {Array.from({length:24},(_,i)=><B key={i} p={[-5.75+i*.5,.04,0]} s={[.21,.08,1.95]} c="#64513b"/>)}
  </group>;
-const Transit:React.FC<{bus:boolean}>=({bus})=>{
+const Transit:React.FC<{bus:boolean;distance?:number}>=({bus,distance=0})=>{
  const len=bus?6.2:8.2,base=bus?.37:.65,h=bus?2.55:2.9,n=bus?5:7,c=bus?"#846143":"#516057";
  return <group>
   <B p={[0,base+h*.49,0]} s={[len,h,1.95]} c={c}/>
@@ -20,9 +20,9 @@ const Transit:React.FC<{bus:boolean}>=({bus})=>{
    <B p={[0,0,0]} s={[len/n*.64,.76,.06]} c="#d8d2bc"/><B p={[0,0,.04]} s={[len/n*.54,.64,.025]} c="#718d95"/>
    <B p={[0,0,.06]} s={[.035,.64,.025]} c="#ddd3b7"/>
   </group>)}
-  {[-1,1].flatMap(x=>[-1,1].map(z=><group key={x+":"+z} position={[x*len*.34,base*.73,z*.83]}>
+  {[-1,1].flatMap(x=>[-1,1].map(z=><group key={x+":"+z} position={[x*len*.34,bus?.39:.32,z*.83]} rotation={[0,0,-distance/(bus?.39:.32)]}>
    <C p={[0,0,0]} r={bus?.39:.32} h={.22} rot={[Math.PI/2,0,0]} c="#2e3030"/>
-   <C p={[0,0,z*.13]} r={.16} h={.05} rot={[Math.PI/2,0,0]} c="#96978f"/>
+   <C p={[0,0,z*.13]} r={.16} h={.05} rot={[Math.PI/2,0,0]} c="#96978f"/><B p={[0,0,z*.16]} s={[.035,.27,.025]} c="#67685e"/>
   </group>))}
   {bus?<group><B p={[len*.5+.02,base+1.7,0]} s={[.04,.84,1.72]} c="#779299"/><B p={[len*.39,base+1.0,1.02]} s={[.61,1.9,.06]} c="#3e4b49"/></group>:<B p={[0,base-.09,0]} s={[len,.19,1.8]} c="#343733"/>}
  </group>;
@@ -55,9 +55,17 @@ const Seats:React.FC<{kind:string}>=({kind})=><group>
  <B p={[0,.35,0]} s={[1.75,.35,.64]} c="#665247"/><B p={[0,.78,-.27]} s={[1.75,.55,.15]} c="#827063"/>
  {[-.57,0,.57].map(x=><B key={x} p={[x,.54,.05]} s={[.54,.16,.58]} c={kind==="cinema_seats"?"#895049":"#938273"}/>)}
  </group>;
-export const SpecializedProp:React.FC<{kind:string}>=({kind:k})=>{
+export type MachineCue={at:number;duration:number;kind:"type"|"register";rate?:number};
+export const machinePhase=(cue:MachineCue|undefined,t:number)=>{
+ if(!cue)return {index:-1,press:0,progress:0};
+ const dt=t-cue.at,rate=cue.rate??4.5,elapsed=clamp(dt,0,cue.duration);
+ const i=Math.floor(elapsed*rate),p=elapsed*rate-i;
+ return {index:dt>=0&&dt<cue.duration?i:-1,press:dt>=0&&dt<cue.duration?Math.sin(p*Math.PI):0,progress:clamp(elapsed/Math.max(.01,cue.duration))};
+};
+export const SpecializedProp:React.FC<{kind:string;distance?:number;cue?:MachineCue;t?:number}>=({kind:k,distance=0,cue,t=0})=>{
+ const m=machinePhase(cue,t);
  if(k==="rail_tracks")return <Rail/>;
- if(k==="train_carriage"||k==="city_bus")return <Transit bus={k==="city_bus"}/>;
+ if(k==="train_carriage"||k==="city_bus")return <Transit bus={k==="city_bus"} distance={distance}/>;
  if(k==="farmhouse"||k==="wood_cabin"||k==="period_shopfront")return <Building shop={k==="period_shopfront"} cabin={k==="wood_cabin"}/>;
  if(k==="tree"||k==="pine")return <Tree pine={k==="pine"}/>;
  if(k==="rock"||k==="bush")return <S p={[0,.27,0]} s={k==="rock"?[.51,.35,.37]:[.76,.51,.55]} c={k==="rock"?"#77766b":"#435c39"}/>;
@@ -85,14 +93,14 @@ export const SpecializedProp:React.FC<{kind:string}>=({kind:k})=>{
  if(k==="typewriter")return <group>
  <B p={[0,.055,0]} s={[.42,.11,.32]} c="#343b39"/>
  <B p={[0,.13,-.095]} s={[.44,.13,.13]} c="#444945"/>
- {Array.from({length:32},(_,i)=><C key={i} p={[-.16+(i%8)*.045,.12,.015+Math.floor(i/8)*.038]} r={.016} h={.018} c="#d5cfb8"/>)}
- <C p={[0,.22,-.12]} r={.035} h={.46} rot={[0,0,Math.PI/2]} c="#252b2a"/>
- <B p={[0,.31,-.145]} s={[.24,.22,.012]} c="#e4dac3"/>
+ {Array.from({length:32},(_,i)=><C key={i} p={[-.16+(i%8)*.045,.12-(m.index>=0&&i===(m.index*11)%32?.014*m.press:0),.015+Math.floor(i/8)*.038]} r={.016} h={.018} c="#d5cfb8"/>)}
+ <group position={[-.065+.13*m.progress,0,0]}><C p={[0,.22,-.12]} r={.035} h={.46} rot={[0,0,Math.PI/2]} c="#252b2a"/>
+ <B p={[0,.31+.045*m.progress,-.145]} s={[.24,.22,.012]} c="#e4dac3"/></group>
  </group>;
  if(k==="cash_register")return <group><B p={[0,.055,0]} s={[.43,.11,.36]} c="#5d5140"/>
  <B p={[0,.19,-.07]} s={[.39,.23,.20]} c="#8c7c5b"/>
  <B p={[0,.245,.039]} s={[.27,.065,.025]} c="#454e44"/>
- {Array.from({length:15},(_,i)=><C key={i} p={[-.15+i%5*.075,.12,.035+Math.floor(i/5)*.045]} r={.024} h={.025} c="#d4c8ac"/>)}
+ {Array.from({length:15},(_,i)=><C key={i} p={[-.15+i%5*.075,.12-(m.index>=0&&i===(m.index*7)%15?.018*m.press:0),.035+Math.floor(i/5)*.045]} r={.024} h={.025} c="#d4c8ac"/>)}
  <B p={[0,.045,.189]} s={[.12,.025,.025]} c="#c0a879"/></group>;
  if(k==="chess_table")return <group>
  <B p={[0,.78,0]} s={[.83,.08,.83]} c="#664d35"/>
