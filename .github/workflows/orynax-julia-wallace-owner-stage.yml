@@ -1,0 +1,46 @@
+name: ORYNAX - Stage owner-approved Julia Wallace MP4
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/orynax-julia-wallace-owner-stage.yml]
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: orynax-julia-wallace-owner-stage
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      EPISODE: 2026-11-24-julia-wallace-audio-led-preflight-en
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ORYNAX-JULIA-15-SHOT-OWNER-REVIEW-PRIVATE
+          run-id: 45358863092
+          github-token: ${{ github.token }}
+          path: /tmp/orynax-julia
+      - name: Verify exact owner-requested export
+        run: |
+          set -euo pipefail
+          film="/tmp/orynax-julia/$EPISODE/output/final.mp4"
+          printf '%s  %s\n' '44966d6783ab6ab0f09010cf5e66dae9aaa565aea71b6523433197dda89cf75a' "$film" | sha256sum --check
+      - name: Stage exact MP4 for Buffer
+        env:
+          CLOUDINARY_UPLOAD_ENABLED: 'YES'
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+        run: |
+          set -euo pipefail
+          python publisher/cloudinary_upload.py --video "/tmp/orynax-julia/$EPISODE/output/final.mp4" --episode-id "$EPISODE" --output /tmp/orynax-julia/cloudinary.json --execute
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          result = json.loads(Path('/tmp/orynax-julia/cloudinary.json').read_text())
+          assert result['uploaded'] and result['public_access_verified']
+          print('BUFFER_MEDIA_URL=' + result['secure_url'])
+          PY
