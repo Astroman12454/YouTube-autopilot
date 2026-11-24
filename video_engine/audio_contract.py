@@ -13,7 +13,7 @@ from .synced_audio import events_for_action
 
 # The visible location can motivate these independent atmospheric/editorial
 # cues. Contact sounds must instead originate from a rendered action.
-SCENIC_CUES = {"water_lap", "tension_swell", "low_hum", "reveal_hit"}
+SCENIC_CUES = {"water_lap", "tension_swell", "low_hum"}
 SYNC_ACTIONS = {
     "actor_walk", "actor_run", "actor_write", "actor_work",
     "actor_take", "actor_stash", "actor_door",
@@ -28,14 +28,6 @@ def _error(code: str, sid: str, reason: str) -> dict:
 def _sound_source_valid(sound: str, scene: dict) -> bool:
     spec = ((scene.get("staging") or {}).get("spec") or {})
     place = str((scene.get("environment") or {}).get("location") or "").lower()
-    if sound == "reveal_hit":
-        # An editorial reveal accent (not fake physical impact) is permitted
-        # only when a source-checked evidence node is actually in the Board2D
-        # render payload. Absent cards cannot justify arbitrary accent sounds.
-        board = (scene.get("board") or {}).get("narrative_v2") or {}
-        return (scene.get("shot_type") in ("evidence_board", "timeline", "document", "map")
-                and board.get("version") == 2
-                and bool(board.get("nodes")))
     if sound == "water_lap":
         # An authored/generated set has authoritative visible geometry:
         # do not accept a lake mentioned in narration behind a blank wall.
@@ -92,6 +84,47 @@ def enforce(sb: dict, durations: dict[str, float]) -> dict:
             continue
         planned = req.get("sound_cues") or []
 
+        # Source-compiled Board2D evidence has an independent real mixer:
+        # evidence_motion.cues -> sfx.effects_for_scene (paper, pin, stamp).
+        # These are UI/card reveal ticks tied to VISIBLE Remotion frames,
+        # not actor contact events in animation.sfx or sound_design.EVENTS.
+        # Treating them as actor foley previously rejected valid documentary
+        # scenes only AFTER the narrated WAV had already been paid for.
+        board = sc.get("board") or {}
+        v2 = board.get("narrative_v2")
+        if (board.get("evidence_family") and isinstance(v2, dict)
+                and v2.get("version") == 2):
+            from .evidence_motion import cues as evidence_cues
+            from . import sfx as evidence_sfx
+            legacy = {"paper": evidence_sfx.paper,
+                      "pin": evidence_sfx.pin,
+                      "stamp": evidence_sfx.stamp}
+            timed = evidence_cues(sc, dur)
+            for sound in planned:
+                if sound not in legacy:
+                    report["blocking"].append(_error(
+                        "AUDIO_UNRENDERABLE", sid,
+                        f"Requested board sound is not in the real documentary mixer: {sound}"))
+                elif not any(e.get("sound") == sound for e in timed):
+                    report["blocking"].append(_error(
+                        "AUDIO_EVIDENCE_CUE_UNDELIVERED", sid,
+                        f"No visible source-compiled board reveal triggers {sound}."))
+            for cue in timed:
+                if (cue.get("sound") not in legacy or
+                        not isinstance(cue.get("at"), (int, float)) or
+                        not math.isfinite(cue["at"]) or
+                        not 0 <= cue["at"] < dur):
+                    report["blocking"].append(_error(
+                        "AUDIO_EVIDENCE_CUE_INVALID", sid,
+                        "Unrenderable or out-of-shot documentary cue."))
+            report["scenes"].append({
+                "scene_id": sid, "expected": planned,
+                "audible": sorted({e["sound"] for e in timed if e.get("sound") in legacy}),
+                "bed": anim.get("bed"), "events": len(timed),
+                "renderer": "source_compiled_Board2D",
+            })
+            continue
+
         for sound in planned:
             if sound not in EVENTS:
                 report["blocking"].append(_error(
@@ -123,12 +156,7 @@ def enforce(sb: dict, durations: dict[str, float]) -> dict:
                     "AUDIO_WRONG_ENVIRONMENT", sid,
                     f"{sound}: no justified visual source in the actual set."))
                 continue
-            if sound == "reveal_hit":
-                # Board2D exposes an actual sourced fact from the opening beat.
-                # This is an intentionally subtle editorial accent, not a
-                # paper/pin handling sound requiring a missing actor.
-                at, gain = min(.45, max(.0, dur - .2)), -17
-            elif sound == "water_lap":
+            if sound == "water_lap":
                 # The water-bed is continuous; a subtle first wave is tied
                 # to the visible shoreline. No repeated synthetic footsteps.
                 if not anim.get("bed"):
