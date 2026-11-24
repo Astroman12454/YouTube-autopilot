@@ -2,7 +2,7 @@
 // An authored scene supplies positions, IDs and bindings; no random objects.
 import React from "react";
 import {CardActor,CardSpec,activeSpec} from "./CardActor";
-import {CardAct,PropKind,actionPhase} from "./actions";
+import {CardAct,PropKind,actionPhase,walkPosition} from "./actions";
 import {Vec3} from "./motion";
 import {VehicleSpec,PeriodSedan,occupantState} from "./Vehicle";
 import {MechanismSpec,handlePosition} from "./Mechanism";
@@ -41,6 +41,17 @@ export const InteractionStage:React.FC<{cast:CardSpec[];layout?:InteractionLayou
  });
  const actors=current.map(c=>{
   let a:CardAct={...c.action};
+  // Gaze follows the live position of the intended partner rather than a
+  // fixed screen coordinate. The two contact hands share the same anchor.
+  const partner=find(a.partnerId);
+  if(partner){
+   const p=walkPosition(c.start,a,t),q=walkPosition(partner.start,partner.action,t);
+   if(["talk","listen"].includes(a.type))a={...a,target:[q[0],q[1]+1.67*(partner.look.size??1),q[2]]};
+   if(["handshake","give","receive"].includes(a.type)){
+    const sa=c.look.size??1,sb=partner.look.size??1,k=sa/(sa+sb);
+    a={...a,target:[p[0]+(q[0]-p[0])*k,(p[1]+q[1])/2+1.25*Math.min(sa,sb),p[2]+(q[2]-p[2])*k]};
+   }
+  }
   const fixture=(layout.mechanisms??[]).find(m=>m.actorId===c.id&&m.id===a.resourceId);
   if(fixture&&a.type==="open_fixture")a={...a,target:handlePosition(fixture,t)};
   const door=boundDoors.find(d=>d.actorId===c.id&&(!a.resourceId||d.id===a.resourceId));
