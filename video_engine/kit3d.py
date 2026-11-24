@@ -116,6 +116,16 @@ def _typing(st,a=None):
 
 FIXTURE_KINDS={"window","shutter_window","filing_cabinet","rustic_chest"}
 
+def _instrument(st,action_type):
+    cue=st.get("visual_action") or {}
+    if cue.get("source_checked") is not True or cue.get("type")!=action_type:return None
+    trigger=str(cue.get("trigger") or "")
+    if not re.search(r"\b(?:used|operated|adjusted|focused|pressed|entered|examined|looked through)\b",trigger,re.I):return None
+    subject=(st.get("brief") or {}).get("primary_subject")
+    if subject=="microscope" or re.search(r"\bmicroscope\b",trigger,re.I):return "microscope"
+    if subject=="cash_register" or re.search(r"\b(?:cash register|till)\b",trigger,re.I):return "cash_register"
+    return None
+
 def _opening_fixture(st,action_type):
     """Use only a source-checked opening cue with a named physical subject."""
     cue=st.get("visual_action") or {}
@@ -153,6 +163,7 @@ def preflight(sb):
         missing=set(req.get("props") or [])-route[2]
         requested=set(req.get("actions") or [])
         actions=requested-ACTIONS.keys()-{"vehicle_pass"}
+        if "actor_work" in actions and _instrument(st,"actor_work"):actions.remove("actor_work")
         if route[1]=="authored":
             try:
                 layout,_=_layout(st)
@@ -240,8 +251,13 @@ def events_for_cast(cast,duration,woodland):
             elif typ=="crouch":add("cloth_rustle",at+.20*d,-25,pan)
             elif typ=="type":
                 rate=a["machine"]["rate"]
-                for n in range(int(math.ceil(d*rate))):
-                    if (n+.5)/rate<d:add("typewriter_key",at+(n+.5)/rate,-17,pan)
+                for n in range(int(math.ceil(d*.53*rate))):
+                    if (n+.5)/rate<d*.53:add("typewriter_key",at+d*.31+(n+.5)/rate,-17,pan)
+            elif typ=="operate":
+                if a["machine"].get("kind")=="register":
+                    rate=a["machine"]["rate"]
+                    for n in range(int(math.ceil(d*.53*rate))):
+                        if (n+.5)/rate<d*.53:add("switch_click",at+d*.31+(n+.5)/rate,-23,pan)
             elif typ in ("enter_vehicle","exit_vehicle"):
                 add("car_latch",at+.05*d,-18,pan)
                 add("car_hinge",at+.12*d,-19,pan)
@@ -276,7 +292,7 @@ def compile_episode(sb,durations):
         planned=(sc.get("visual_requirements") or {}).get("actions") or []
         actual={}
         for a in anim.get("actions",[]):
-            if a.get("cast_id") and a.get("type") in ACTIONS:
+            if a.get("cast_id") and (a.get("type") in ACTIONS or _instrument(st,a.get("type"))):
                 actual.setdefault(a["cast_id"],[]).append(a)
                 if a.get("partner_cast_id") and a["type"] in ("actor_handshake","actor_exchange","actor_meet"):
                     partner={**a,"cast_id":a["partner_cast_id"],"partner_cast_id":a["cast_id"],"_partner":True}
@@ -293,7 +309,8 @@ def compile_episode(sb,durations):
             if paired and len(ordered)==2:x=(-.46 if i==0 else .46);z=.5
             origin=[x,0,z];pos=origin[:];track=[];held_resource=None;held_kind=None
             for a in acts:
-                typ=ACTIONS[a["type"]]
+                instrument=_instrument(st,a["type"])
+                typ="operate" if instrument else ACTIONS[a["type"]]
                 fixture_kinds=_opening_fixture(st,a["type"])
                 if fixture_kinds:typ="open_fixture"
                 if typ=="write" and _typing(st,a):typ="type"
@@ -397,6 +414,17 @@ def compile_episode(sb,durations):
                         action["prop"]=held_kind or ("envelope" if a.get("kind")=="envelope" else "paper")
                         action["resourceId"]=held_resource or f"{sid}_handoff_{at:.3f}"
                 if typ=="read":action["prop"]="paper"
+                if typ=="operate":
+                    tools=[p for p in (authored or {}).get("pieces",[]) if p["kind"]==instrument]
+                    if len(tools)!=1:raise ValueError(f"{sid}: instrument needs one physical model")
+                    m=tools[0];px,py,pz=m["position"];scale=m.get("scale",1)
+                    mode="scope" if instrument=="microscope" else "register";rate=1.8 if mode=="scope" else 3.5
+                    m["machine"]={"kind":mode,"at":at,"duration":dur,"rate":rate}
+                    action.update(machine={"position":m["position"],"scale":scale,"rate":rate,"kind":mode},target=[px,py+.24*scale,pz])
+                    approach=[px-.20,0,pz+.54]
+                    action["facing"]=1
+                    if not track:origin=approach;pos=approach
+                    elif math.dist(pos,approach)>.4:raise ValueError(f"{sid}: instrument needs authored approach")
                 if typ=="type":
                     machines=[p for p in (authored or {}).get("pieces",[]) if p["kind"]=="typewriter"]
                     if len(machines)!=1:raise ValueError(f"{sid}: typing needs exactly one physical typewriter")
