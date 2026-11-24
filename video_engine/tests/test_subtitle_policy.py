@@ -25,5 +25,6 @@ def test_generator_has_fail_closed_preproduction_and_clean_output_call():
     source=(Path(__file__).resolve().parents[1]/"generator.py").read_text(encoding="utf-8")
     assert 'cfg.get("output", {}).get("burn_subtitles") is not False' in source
     assert 'burn_subs=False' in source
-    assert '"delivery": "sidecar_only"' in source
+    assert '"delivery": "platform_closed_captions"' in source
+    assert "write_ass(" not in source
     assert '"video_overlay": "forbidden"' in source
