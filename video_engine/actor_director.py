@@ -468,6 +468,17 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             # be available in the source-checked AV3-off Stickman route.
             forced = {"type": typ, "at": 0.20, "kind": "papers",
                       "expr": "focused", "dur": round(min(2.0, max(.5, dur - .5)), 3)}
+        elif typ == "actor_phone":
+            forced = {"type": typ, "at": .20, "expr": "focused",
+                      "dur": round(min(2.4, max(.6, dur - .5)), 3)}
+        elif typ == "actor_examine":
+            forced = {"type": typ, "at": .20, "kind": "papers",
+                      "expr": "focused", "reveal": dur + 1,
+                      "dur": round(min(2.0, max(.6, dur - .5)), 3)}
+        elif typ == "actor_take":
+            forced = {"type": typ, "at": .20, "kind": "papers",
+                      "expr": "focused", "dur": round(min(2.5, max(1.0, dur - .5)), 3)}
+
         elif typ == "actor_walk" and isinstance(figs[0].get("walk_to"), list):
             start = _figure_place(figs[0])[0]
             destination = _figure_place({"start": figs[0]["walk_to"]})[0]
@@ -542,6 +553,22 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             # ActorActions renders the seated person 250*scale pixels left
             # of the desk. Use that actual position for guard and camera.
             a["x"] = round(float(a.get("ox", .3)) - 250 * float(a["scale"]) / W, 4)
+        if a["type"] == "actor_phone":
+            # For a period call use the same physical receiver/stand in the
+            # actor rig rather than leaving a second untouched phone on the desk.
+            # ActorPhone draws both hand contacts and the handset motion.
+            if any(it.get("type") == "phone" for it in (st.get("spec") or {}).get("items", [])):
+                hide.add("phone")
+        if a["type"] == "actor_take":
+            # The existing pickup rig must start on the real authored support.
+            surf = min(anchors["surface"], key=lambda s: abs(s["x"]-mx), default=None)
+            if surf is None:
+                return None
+            a.update(src="surface", ox=surf["x"], oy=round(surf["y"]-_obj_half(a)/H,4),
+                     y=surf["floor"], face=1 if surf["x"] >= mx else -1)
+            for it in (st.get("spec") or {}).get("items", []):
+                if it.get("type") in ("sealed_envelope", "papers", "ledger") and abs(it.get("x",0)-surf["x"]) < .08:
+                    hide.add(it["type"])
         if a["type"] in PAIR_ACTIONS:
             if len(figs) != 2 or figs[0]["cast_id"] == figs[1]["cast_id"]:
                 return None
@@ -785,7 +812,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             y, s = floor, ms
         # regla editorial: nada de conversaciones cara a cara. El segundo personaje hace algo propio (tomar notas,
         # esperar nervioso) mirando a otro lado; solo «señalar» le mira, porque la acción es identificarle.
-        sec = {"type": "actor_idle", "at": 0, "x": x, "y": y, "scale": s, "look": costume.look_for(sb, c),
+        sec = {"type": "actor_examine" if actions and actions[0].get("type") == "actor_examine" else "actor_idle", "at": 0, "x": x, "y": y, "scale": s, "look": costume.look_for(sb, c),
                "cast_id": str(c.get("cast_id")),
                "seed": sum(map(ord, str(c.get("cast_id")))) % 17, "why": "secondary"}
         if verb == "point":
@@ -795,6 +822,8 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             if verb == "talk":                                                   # habla hacia fuera; el otro, detrás, a lo suyo
                 actions[0]["face"] = -1 if x > actions[0].get("x", mx) else 1
                 sec["face"] = actions[0]["face"]
+        if sec["type"] == "actor_examine":
+            sec.update(kind="papers", expr="focused", reveal=dur+1)
         actions.append(sec)
 
     # Research-approved Julia-style narration choreography: before any
