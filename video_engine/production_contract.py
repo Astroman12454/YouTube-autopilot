@@ -435,6 +435,7 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
             "actor_handshake": {"cloth_rustle"},
             "actor_sit": {"chair_shift","seat_contact"},
             "actor_read": {"paper_handling"},
+            "actor_examine": {"paper_unfold", "reveal_hit"},
             "actor_phone": {"handset_lift"},
             "actor_react": {"cloth_rustle"},
             "actor_raise_hands": {"cloth_rustle"},
