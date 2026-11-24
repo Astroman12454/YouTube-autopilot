@@ -181,7 +181,7 @@ jobs:
       - name: Verify all 20 cases, 100 beats and 32 reusable set recipes
         run: python -m video_engine.murder_case_sets --check
       - name: Full actor geometry, motion and physical-contact regressions
-        run: python -m pytest -q video_engine/tests/test_physics.py -m "not slow"
+        run: python -m pytest -q video_engine/tests/test_physics.py video_engine/tests/test_actor_camera_framing.py video_engine/tests/test_shared_support_geometry.py -m "not slow"
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -232,3 +232,39 @@ jobs:
         run: |
           gh api "repos/$GITHUB_REPOSITORY/issues/1/comments" \
             -f body="ORYNAX_VISUAL_THREE_ERRORS_TEST commit=${GITHUB_SHA} status=${JOB_RESULT} run=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID} (no video render)" || true
+
+  private-actor-stills:
+    # Only the explicitly requested one-off audit, not every engine commit.
+    if: ${{ contains(github.event.head_commit.message, '[actor-visual-smoke]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install local planning dependencies only
+        run: python -m pip install pytest PyYAML pysubs2 jsonschema numpy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: video_engine/render3d/package-lock.json
+      - name: Install renderer and browser
+        working-directory: video_engine/render3d
+        run: |
+          npm ci --no-audit --no-fund
+          npm run setup:premium2d
+          npx remotion browser ensure
+      - name: Render private diagnostic stills only
+        run: python -m video_engine.experiments.julia_scene_smoke /tmp/orynax-actor-stills
+      - name: Retain frames and exact stage plans
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orynax-julia-spatial-audit
+          path: /tmp/orynax-actor-stills/
+          retention-days: 3
+          if-no-files-found: warn
