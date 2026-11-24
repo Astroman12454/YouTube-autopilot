@@ -167,18 +167,41 @@
     },
     {
       "cast_id": "director",
-      "representation": "silhouette",
-      "description": "Generic adult film director; no likeness."
+      "representation": "generic_figure",
+      "description": "Generic adult film director; no likeness.",
+      "traits": {
+        "presentation": "masculine"
+      },
+      "visual_description": "Anonymous adult male film director, period clothing, no likeness."
     },
     {
       "cast_id": "actress",
-      "representation": "silhouette",
-      "description": "Generic adult actress; no likeness or implied guilt."
+      "representation": "generic_figure",
+      "description": "Generic adult actress; no likeness or implied guilt.",
+      "traits": {
+        "presentation": "feminine"
+      },
+      "visual_description": "Anonymous adult actress, feminine period clothing, no likeness."
     },
     {
       "cast_id": "press_reader",
       "representation": "generic_figure",
       "description": "Anonymous illustrative member of the reading public, not an identified historical person."
+    },
+    {
+      "cast_id": "studio_worker_1",
+      "representation": "generic_figure",
+      "description": "Anonymous illustrative adult film studio employee, no likeness or attribution of guilt."
+    },
+    {
+      "cast_id": "studio_worker_2",
+      "representation": "generic_figure",
+      "description": "Anonymous illustrative adult film studio employee, no likeness or attribution of guilt."
+    },
+    {
+      "cast_id": "studio_employee",
+      "representation": "generic_figure",
+      "description": "Anonymous illustrative adult film studio employee, no likeness or attribution of guilt."
     }
   ],
   "style": {
@@ -574,8 +597,8 @@
       "duration_s": 5,
       "required": true,
       "shot_type": "reconstruction_3d",
-      "character_action": "Illustrative telephone representing the reported call, no claim about its precise model or caller.",
-      "visual_prompt": "Generic early twentieth-century telephone on a desk, sober stickman period illustration.",
+      "character_action": "An anonymous period police officer receives a telephone call, lifts the receiver to the ear and listens; no invented dialogue or exact telephone model.",
+      "visual_prompt": "An anonymous period police officer receives a telephone call, lifts the receiver to the ear and listens; no invented dialogue or exact telephone model. Generic illustrative 1922 stickman, no original evidence or identifiable person.",
       "evidence_basis": {
         "claim_ids": [
           "c03"
@@ -589,7 +612,7 @@
         "movement": "dolly_in"
       },
       "environment": {
-        "location": "Illustrative early twentieth-century telephone desk",
+        "location": "Illustrative telephone desk",
         "lighting": "soft"
       },
       "pacing": {
@@ -601,10 +624,14 @@
         "props": [
           "phone"
         ],
-        "cast_ids": [],
-        "actions": [],
+        "cast_ids": [
+          "officer"
+        ],
+        "actions": [
+          "actor_phone"
+        ],
         "sound_cues": [
-          "low_hum"
+          "handset_lift"
         ],
         "evidence_claim_ids": [
           "c03"
@@ -620,8 +647,8 @@
             "anchors": [
               {
                 "function": "communication",
-                "kind": "prop",
-                "id": "phone",
+                "kind": "actor_action",
+                "id": "actor_phone",
                 "claim_id": "c03",
                 "trigger": "called"
               }
@@ -633,10 +660,24 @@
         "setting": "generated",
         "recipe_id": "telephone_desk",
         "camera": "dolly_in",
-        "figures": [],
+        "figures": [
+          {
+            "cast_id": "officer",
+            "start": [
+              -0.65,
+              0.12
+            ]
+          }
+        ],
         "props": [],
         "brief": {
-          "primary_subject": "phone"
+          "primary_subject": "figures"
+        },
+        "visual_action": {
+          "type": "actor_phone",
+          "claim_id": "c03",
+          "trigger": "called",
+          "source_checked": true
         }
       }
     },
@@ -737,9 +778,9 @@
       "order": 6,
       "duration_s": 5,
       "required": true,
-      "shot_type": "evidence_board",
-      "character_action": "Reveal documented fact, no fabricated original material.",
-      "visual_prompt": "Sober ORYNAX historical documentary typography and ink illustration, 1922. Source-backed graphic, not a facsimile.",
+      "shot_type": "reconstruction_3d",
+      "character_action": "Two anonymous film-industry figures look through generic belongings and documents, illustrative only, no identifiable people or invented evidence.",
+      "visual_prompt": "Two anonymous film-industry figures look through generic belongings and documents, illustrative only, no identifiable people or invented evidence. Generic illustrative 1922 stickman, no original evidence or identifiable person.",
       "evidence_basis": {
         "claim_ids": [
           "c10"
@@ -750,52 +791,28 @@
       "lower_third": null,
       "camera": {
         "shot": "medium",
-        "movement": "hold"
+        "movement": "dolly_in"
       },
       "environment": {
-        "location": "Source-verified case graphic",
+        "location": "Illustrative period parlor",
         "lighting": "soft"
       },
       "pacing": {
         "min_readable_s": 2.4,
         "purpose": "visual_explanation"
       },
-      "board": {
-        "title": "CASE RECORD",
-        "items": [
-          {
-            "type": "note",
-            "text": "SCENE ALREADY DISTURBED"
-          }
-        ],
-        "links": []
-      },
-      "narrative_evidence": {
-        "objective": "reveal",
-        "idea": "Reveal the verified fact.",
-        "preferred_module": "document_reveal",
-        "nodes": [
-          {
-            "id": "n_fact",
-            "kind": "document",
-            "claim_id": "c10",
-            "label": "SCENE ALREADY DISTURBED",
-            "meta": {
-              "document_type": "DOCUMENTED FACT",
-              "source_label": "Historical reporting"
-            }
-          }
-        ],
-        "relations": [],
-        "takeaway_claim_id": "c10"
-      },
       "visual_requirements": {
+        "recipe": "period_parlor",
         "props": [],
-        "cast_ids": [],
-        "actions": [],
+        "cast_ids": [
+          "studio_worker_1",
+          "studio_worker_2"
+        ],
+        "actions": [
+          "actor_examine"
+        ],
         "sound_cues": [
-          "paper",
-          "pin"
+          "paper_unfold"
         ],
         "evidence_claim_ids": [
           "c10"
@@ -811,14 +828,45 @@
             "anchors": [
               {
                 "function": "physical_detail",
-                "kind": "evidence_node",
-                "id": "n_fact",
+                "kind": "actor_action",
+                "id": "actor_examine",
                 "claim_id": "c10",
                 "trigger": "going through"
               }
             ]
           }
         ]
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "period_parlor",
+        "camera": "dolly_in",
+        "figures": [
+          {
+            "cast_id": "studio_worker_1",
+            "start": [
+              -0.85,
+              0.12
+            ]
+          },
+          {
+            "cast_id": "studio_worker_2",
+            "start": [
+              0.85,
+              0.12
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "figures"
+        },
+        "visual_action": {
+          "type": "actor_examine",
+          "claim_id": "c10",
+          "trigger": "going through",
+          "source_checked": true
+        }
       }
     },
     {
@@ -827,8 +875,8 @@
       "duration_s": 6,
       "required": true,
       "shot_type": "reconstruction_3d",
-      "character_action": "Camera reveals a symbolic sealed envelope representing the documented missing correspondence, not an original letter.",
-      "visual_prompt": "Historical period desk with a generic sealed envelope, no readable writing or fabricated original material.",
+      "character_action": "Anonymous studio employee picks up generic correspondence from the desk. Destruction stated in the voice, no undocumented disposal method depicted.",
+      "visual_prompt": "Anonymous studio employee picks up generic correspondence from the desk. Destruction stated in the voice, no undocumented disposal method depicted. Generic illustrative 1922 stickman, no original evidence or identifiable person.",
       "evidence_basis": {
         "claim_ids": [
           "c05"
@@ -842,7 +890,7 @@
         "movement": "dolly_in"
       },
       "environment": {
-        "location": "Illustrative early twentieth-century desk",
+        "location": "Illustrative letter desk",
         "lighting": "soft"
       },
       "pacing": {
@@ -854,10 +902,14 @@
         "props": [
           "sealed_envelope"
         ],
-        "cast_ids": [],
-        "actions": [],
+        "cast_ids": [
+          "studio_employee"
+        ],
+        "actions": [
+          "actor_take"
+        ],
         "sound_cues": [
-          "low_hum"
+          "paper_slide"
         ],
         "evidence_claim_ids": [
           "c05"
@@ -873,10 +925,10 @@
             "anchors": [
               {
                 "function": "physical_detail",
-                "kind": "prop",
-                "id": "sealed_envelope",
+                "kind": "actor_action",
+                "id": "actor_take",
                 "claim_id": "c05",
-                "trigger": "letters"
+                "trigger": "removed"
               }
             ]
           }
@@ -886,10 +938,24 @@
         "setting": "generated",
         "recipe_id": "letter_desk",
         "camera": "dolly_in",
-        "figures": [],
+        "figures": [
+          {
+            "cast_id": "studio_employee",
+            "start": [
+              -0.65,
+              0.12
+            ]
+          }
+        ],
         "props": [],
         "brief": {
-          "primary_subject": "sealed_envelope"
+          "primary_subject": "figures"
+        },
+        "visual_action": {
+          "type": "actor_take",
+          "claim_id": "c05",
+          "trigger": "removed",
+          "source_checked": true
         }
       }
     },
