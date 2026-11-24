@@ -7,11 +7,11 @@ enforces pixel-exact support contact.
 from __future__ import annotations
 
 from .scene_director import TOP_TYPES
+from .prop_support import LAYERS, SURFACES
 
-LAYERS = {"back": (1384, 1.), "mid": (1440, 1.25), "front": (1770, 1.6)}
-SUPPORT_HEIGHTS = {"table": 150, "desk": 160, "counter": 224, "cabinet": 420, "dummy_bed": 110, "chess_table": 156, "garage_workbench": 210}
-SUPPORT_HALF = {"table": 170, "desk": 200, "counter": 300, "cabinet": 110, "dummy_bed": 200, "chess_table": 220, "garage_workbench": 300}
-SOLIDS_HALF = {"table": 170, "desk": 200, "counter": 300, "cabinet": 110,
+SUPPORT_HEIGHTS = {name: height for name, (height, _) in SURFACES.items()}
+SUPPORT_HALF = {name: half for name, (_, half) in SURFACES.items()}
+SOLIDS_HALF = {"table": 170, "desk": 200, "counter": 320, "cabinet": 110, "rustic_table": 210,
                "bed": 300, "sofa": 260, "safe": 120, "crate": 100,
                "car_sedan": 384, "car_police": 384, "van": 404,
                "wood_cabin": 290, "period_shopfront": 330, "horse_cart": 300, "cinema_seats": 260, "diner_booth": 305,
