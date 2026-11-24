@@ -1,4 +1,5 @@
 name: ORYNAX — Taylor private owner video
+# Owner requested corrected visual revision: reuse original WAV, run existing resource preflight, then local render only.
 on:
   push:
     branches: [main]
