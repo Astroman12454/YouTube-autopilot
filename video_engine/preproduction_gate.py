@@ -51,6 +51,14 @@ RENDER_DEPENDENCIES = (
     "scene_catalog.py",
     "murder_case_sets.py",
     "render3d/src/Composer.tsx",
+    "render3d/src/Stickman.tsx",
+    "render3d/src/Actor.tsx",
+    "render3d/src/Rig.tsx",
+    "render3d/src/Scene2D.tsx",
+    "providers/render3d.py",
+    "camera_intent.py",
+    "prop_support.py",
+    "physical_layout.py",
     "render3d/src/NarrativeEvidence.tsx",
     "render3d/src/ActorActions.tsx",
     "render3d/src/ActorMore.tsx",
@@ -399,12 +407,25 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(
         description="No-credit ORYNAX script -> resources -> owner START gate")
     p.add_argument("mode", choices=("check", "authorize"))
-    p.add_argument("storyboard")
+    p.add_argument("storyboard", help="Storyboard path or next (explicit owner-selected candidate)")
     p.add_argument("--report", help="Full scene inventory file")
     p.add_argument("--authorization", help="Output START authorization JSON")
     p.add_argument("--confirm", help="Required explicit word INICIAR")
     a = p.parse_args(argv)
-    sb = json.loads(Path(a.storyboard).read_text(encoding="utf-8"))
+    if a.storyboard == "next":
+        # Explicit owner-selected preview. Never consulted by the scheduled
+        # production queue; resolving this pointer does not authorize START.
+        repo = ROOT.parent.resolve()
+        selection = json.loads((repo / "preproduction/next-owner-episode.json").read_text(encoding="utf-8"))
+        selected = (repo / selection["storyboard"]).resolve()
+        if (repo / "storyboards") not in selected.parents:
+            p.error("next owner storyboard must be inside storyboards/")
+        sb = json.loads(selected.read_text(encoding="utf-8"))
+        if (sb.get("episode_id") != selection.get("episode_id") or
+                (sb.get("style") or {}).get("render_style") != selection.get("render_style")):
+            p.error("next owner storyboard identity/style mismatch")
+    else:
+        sb = json.loads(Path(a.storyboard).read_text(encoding="utf-8"))
     if a.mode == "check":
         report = check(sb)
         if a.report:
