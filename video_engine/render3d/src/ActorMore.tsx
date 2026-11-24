@@ -278,14 +278,18 @@ function actorExamine(a: AX, t: number) {
   const reveal = a.reveal ?? a.at + 1.6;
   const shock = out(seg(t, reveal, reveal + 0.35));
   const px = 150 + 20 * up - 10 * shock, py = -360 + 30 * (1 - up) - 30 * shock;
-  const pose = standPose(t, [{ ik: [px + 60, py + 70] }, { ik: [px - 70, py + 80] }]);
+  const rotation=-10+6*shock, scale=lerp(.6,.86,up), rad=rotation*Math.PI/180;
+  const [hw,hb]=a.kind==="lib"&&a.asset_w?[a.asset_w/2,(a.asset_h??a.asset_w)/2]:
+    a.kind==="papers"?[38,49]:[105,135];
+  const grip=(x:number,y:number):[number,number]=>[px+scale*(x*Math.cos(rad)-y*Math.sin(rad)),py+scale*(x*Math.sin(rad)+y*Math.cos(rad))];
+  const pose = standPose(t, [{ ik: grip(hw*.88,hb*.70) }, { ik: grip(-hw*.88,hb*.70) }]);
   pose.lean = 6 + 6 * up - 8 * shock;
   pose.head = 22 - 30 * shock;
   const circleK = a.mark ? io(seg(t, reveal - 1.0, reveal - 0.2)) : 0;
   const doc = a.kind === "lib" && a.asset_file ? <Prop kind="lib" file={a.asset_file} w={a.asset_w} h={a.asset_h} />
     : a.kind === "papers" ? <Prop kind="papers" />
     : <Printout w={210} h={270} mark={a.mark} circle={circleK} seed={seed} />;
-  const held = <g transform={`translate(${px} ${py}) rotate(${-10 + 6 * shock}) scale(${lerp(0.6, 0.86, up)})`}>{doc}</g>;
+  const held = <g transform={`translate(${px} ${py}) rotate(${rotation}) scale(${scale})`}>{doc}</g>;
   return <Actor pose={pose} look={lookOf(a)} expr={t >= reveal ? "surprised" : (a.expr ?? "focused")} gaze={t >= reveal + 0.3 ? [1, -0.2] : [0.8, 0.7]}
     t={t} seed={seed} x={x} y={y} s={s} face={face} held={held} />;
 }

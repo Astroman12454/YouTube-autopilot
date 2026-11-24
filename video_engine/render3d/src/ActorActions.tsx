@@ -11,7 +11,7 @@
  */
 import React from "react";
 import { Easing, staticFile } from "remotion";
-import { Actor, Expr, LOOKS, Look, Pose, kneelPose, sitPose, standPose, walkPose } from "./Actor";
+import { Actor, Expr, LOOKS, Look, Pose, kneelPose, sitPose, solve, standPose, walkPose } from "./Actor";
 import { Portrait } from "./Sets2D";
 import { cycleFromTravel, environmentTravel, gaitEnvelope } from "./HumanMotion";
 import type { Action } from "./Living";
@@ -119,11 +119,40 @@ export const carriedGripLocal = (a: AA): [number, number] => {
   const [hw, hb] = objDim(a);
   return propGripLocal(Math.min(hw, 18), hb);
 };
+// Single frame-state for prop artwork, both palm targets and evidence tracking.
+function carryFrame(a: AA, t: number) {
+  const s = a.scale ?? .95, x = actorWalkX(a,t);
+  const dir = (a.x2 ?? .8) >= (a.x ?? .2) ? 1 : -1;
+  const linked = a.handoff_obj_x != null && a.handoff_obj_y != null && a.handoff_at != null;
+  const k = linked ? io(seg(t,a.handoff_at!,a.handoff_at!+.65)) : 1;
+  const px = lerp(linked ? dir*(a.handoff_obj_x!-x)/s : 78,78,k);
+  const py = lerp(linked ? (a.handoff_obj_y!-feetY(a.y))/s : -300,-300,k);
+  const angle = lerp(a.handoff_rot ?? -8,-8,k);
+  const size = lerp(linked ? 1/s : .8,.8,k);
+  const radians = angle*Math.PI/180;
+  const [hw,hb]=objDim(a);
+  // At the transition retain the exact pickup contact points, then slide
+  // the hands onto the normal carry support points without a jump.
+  const from = (near:boolean): [number,number] => {
+    const gh=a.kind==="painting"?(a.portrait==="gioconda"?50:40):10;
+    return [-dir*(near?Math.max(0,hw-6):Math.min(hw*.35,42)),gh*(near?1:.6)];
+  };
+  const grip = (near:boolean): [number,number] => {
+    const [gx,gy]=from(near);
+    const targetX=near?Math.min(hw,18):-Math.min(hw*.7,65);
+    // Pickup artwork is unmirrored. Carry artwork remains unmirrored
+    // while its local pose and grip targets are mirrored together.
+    const u=lerp(dir*gx,targetX,k), v=lerp(gy,hb,k);
+    return [px+size*(u*Math.cos(radians)-v*Math.sin(radians)),
+            py+size*(u*Math.sin(radians)+v*Math.cos(radians))+6*k];
+  };
+  return {px,py,angle,size,near:grip(true),far:grip(false),k,dir};
+}
 export const carriedHandAt = (a: AA, t: number): [number, number] | null => {
   if (!a.carry) return null;
   const dir = (a.x2 ?? .8) >= (a.x ?? .2) ? 1 : -1;
   const scale = a.scale ?? .95;
-  const [hx, hy] = carriedGripLocal(a);
+  const [hx, hy] = carryFrame(a,t).near;
   return [actorWalkX(a, t) + dir * scale * hx, feetY(a.y) + scale * hy];
 };
 function actorWalk(a: AA, t: number) {
@@ -185,21 +214,15 @@ function actorWalk(a: AA, t: number) {
   // Optional pickup→carry handoff, only when an explicit same-scene action
   // link provides the previous object's last world position. Convert it into
   // this actor's mirrored local space, then settle into the regular carry grip.
-  const handoff = a.carry && a.handoff_obj_x != null && a.handoff_obj_y != null
-    && a.handoff_at != null
-    ? io(seg(t, a.handoff_at, a.handoff_at + .65)) : 1;
-  const startLocalX = a.handoff_obj_x != null ? dir * (a.handoff_obj_x - x) / s : 78;
-  const startLocalY = a.handoff_obj_y != null ? (a.handoff_obj_y - feetY(a.y)) / s : -300;
-  const propX = lerp(startLocalX, 78, handoff);
-  const propY = lerp(startLocalY, -300, handoff);
-  const propAngle = lerp(a.handoff_rot ?? -8, -8, handoff);
-  const propSize = lerp(a.handoff_obj_x != null ? 1 / s : .8, .8, handoff);
-  const held = a.carry ? <g transform={`translate(${propX} ${propY}) rotate(${propAngle}) scale(${propSize})`}>
-    <Prop kind={a.kind ?? "bundle"} portrait={a.portrait} file={a.asset_file} w={a.asset_w} h={a.asset_h} /></g> : null;
+  const frame = carryFrame(a,t);
+  const held = a.carry ? <g transform={`translate(${frame.px} ${frame.py}) rotate(${frame.angle}) scale(${frame.size})`}>
+    <g transform={`scale(${dir} 1)`}><Prop kind={a.kind ?? "bundle"} portrait={a.portrait} file={a.asset_file} w={a.asset_w} h={a.asset_h} /></g></g> : null;
   if (a.carry) {
-    pose.arms = carryingArms;  // support grip remains locked through every stride and at rest
+    pose.arms = (twoHanded || frame.k < 1)
+      ? [{ik:frame.far,bend:1},{ik:frame.near,bend:1}]
+      : [{ang:[8,18]},{ik:frame.near,bend:1}];
     if (twoHanded) {
-      pose.lean = (pose.lean ?? 0) + 5;  // preserve balance even when the base pose has no lean
+      pose.lean = (pose.lean ?? 0) + 5;
       pose.legs = pose.legs.map(([th, kn]) => [th * 0.84, kn - 7]) as Pose["legs"];
     }
   }
@@ -227,7 +250,7 @@ function actorTalk(a: AA, t: number) {
 function actorPhone(a: AA, t: number) {
   const { x, y, s, face, seed } = P(a);
   const u = Math.max(0, t - a.at), lift = io(seg(u, 0, 0.6));
-  const ear: [number, number] = [52, -560];
+  const ear: [number, number] = [52, -500];
   const near: [number, number] = [lerp(60, ear[0], lift), lerp(-330, ear[1], lift)];
   const old = (a.era ?? 1950) < 1940;
   const pose = standPose(t, [{ ik: old ? [70, -420] : [40, -330] }, { ik: near }]);
@@ -235,7 +258,8 @@ function actorPhone(a: AA, t: number) {
   const phone = old
     ? <g transform="translate(78 -430)"><rect x={-8} y={-110} width={16} height={110} fill="#1d1a17" /><circle cx={0} cy={-118} r={18} fill="#1d1a17" /><ellipse cx={0} cy={4} rx={36} ry={10} fill="#1d1a17" /></g>
     : null;
-  const handset = <g transform={`translate(${near[0] + 10} ${near[1] + 8}) rotate(${-60 * lift + 10})`}><rect x={-12} y={-46} width={24} height={92} rx={10} fill="#1d1a17" stroke="#3a3a3a" strokeWidth={2} /></g>;
+  const actualHand = solve(pose).arms[1].hd;
+  const handset = <g transform={`translate(${actualHand[0] + 10} ${actualHand[1] + 8}) rotate(${-60 * lift + 10})`}><rect x={-12} y={-46} width={24} height={92} rx={10} fill="#1d1a17" stroke="#3a3a3a" strokeWidth={2} /></g>;
   return <Actor pose={pose} look={lookOf(a)} expr={a.expr ?? "nervous"} gaze={[0.9, 0.3]} t={t} seed={seed} x={x} y={y} s={s} face={face}
     held={<g>{phone}{handset}</g>} talk={u > 0.7 ? Math.max(0, Math.sin(u * 11)) * 0.45 : 0} />;
 }
@@ -255,7 +279,9 @@ function actorRead(a: AA, t: number) {
   const u = Math.max(0, t - a.at), open = out(seg(u, 0, 0.5));
   // el periódico se sostiene por debajo de la barbilla y por delante: se ven a la vez la cara y la portada
   const px = 150, py = -330 - 20 * open;
-  const pose = standPose(t, [{ ik: [px + 50, py + 40] }, { ik: [px - 50, py + 50] }]);
+  const angle = -8*Math.PI/180, sx=lerp(.4,.78,open);
+  const grip = (gx:number,gy:number): [number,number] => [px+gx*sx*Math.cos(angle)-gy*.78*Math.sin(angle),py+gx*sx*Math.sin(angle)+gy*.78*Math.cos(angle)];
+  const pose = standPose(t, [{ ik: grip(82,75) }, { ik: grip(-82,75) }]);
   pose.head = 18;
   const paper = (
     <g transform={`translate(${px} ${py}) rotate(-8) scale(${lerp(0.4, 0.78, open)} 0.78)`}>

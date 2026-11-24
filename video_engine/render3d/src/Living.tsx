@@ -29,6 +29,7 @@ export type Action = {
   radius?: number; target_type?: string; target_part?: string; evidence_verified?: boolean;
   target_layer?: "wall" | "back" | "mid" | "front"; // composer highlight
   follow_action?: number; // explicit zero-based action index to track (no guessed target)
+  cast_id?: string; // stable actor identity, not a costume or seed
   handoff_from?: number; // explicit pickup action index in the SAME scene
   handoff_obj_x?: number; handoff_obj_y?: number; handoff_rot?: number; handoff_at?: number;
   asset_file?: string; asset_w?: number; asset_h?: number; portrait?: string;
@@ -560,7 +561,8 @@ const linkedCarry = (walk: Action, actions: Action[]): Action | null => {
   if (!Number.isInteger(index) || index < 0 || index >= actions.length) return null;
   const take = actions[index];
   if (!take || take.type !== "actor_take" || !walk.carry || take.at >= walk.at
-      || (take.kind && walk.kind && take.kind !== walk.kind)) return null;
+      || (take.kind && walk.kind && take.kind !== walk.kind)
+      || (take.cast_id && walk.cast_id && take.cast_id !== walk.cast_id)) return null;
   const end = takeState(take, walk.at);
   // The referenced pickup must have completed before walking starts.
   if (end.u < .98) return null;
