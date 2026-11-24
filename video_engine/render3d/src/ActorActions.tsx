@@ -79,9 +79,13 @@ export const Prop: React.FC<{ kind: string; portrait?: string; file?: string; w?
 function actorIdle(a: AA, t: number) {
   const { x, y, s, face, seed } = P(a);
   const shift = Math.sin(t * 0.8 + seed) * 4;
-  const touch = Math.sin(Math.PI * seg(((t + seed) % 6) / 6, 0.55, 0.75));      // gesto ocasional (mano a la barbilla)
-  const pose = standPose(t, [{ ang: [6, 12] }, touch > 0.02 ? { ik: [60, -470 - 40 * touch] } : { ang: [-4, 14] }]);
+  // Neutral idle is restrained and asynchronous across characters.
+  const tension = a.expr==="nervous" ? .8 : a.expr==="focused" ? .35 : 0;
+  const wave = Math.sin(t*1.1+seed);
+  const pose = standPose(t+seed*.27,[{ang:[6+5*tension,12+8*tension]},{ang:[-4+3*wave,14+9*tension]}]);
   pose.hipX = shift;
+  pose.lean += 4*tension;
+  pose.head=(pose.head??0)+2*wave;
   return <Actor pose={pose} look={lookOf(a)} expr={a.expr ?? "neutral"} gaze={glanceAt(t, seed)} t={t} seed={seed} x={x} y={y} s={s} face={face} />;
 }
 
@@ -215,11 +219,12 @@ function actorWalk(a: AA, t: number) {
   // link provides the previous object's last world position. Convert it into
   // this actor's mirrored local space, then settle into the regular carry grip.
   const frame = carryFrame(a,t);
+  const transitioning = a.handoff_obj_x != null && frame.k < 1;
   const held = a.carry ? <g transform={`translate(${frame.px} ${frame.py}) rotate(${frame.angle}) scale(${frame.size})`}>
     <Prop kind={a.kind ?? "bundle"} portrait={a.portrait} file={a.asset_file} w={a.asset_w} h={a.asset_h} /></g> : null;
   if (a.carry) {
     pose.arms = carryingArms;
-    if (frame.k < 1) pose.arms = [{ik:frame.far,bend:1},{ik:frame.near,bend:1}];
+    if (transitioning) pose.arms = [{ik:frame.far,bend:1},{ik:frame.near,bend:1}];
     if (twoHanded) {
       pose.lean = (pose.lean ?? 0) + 5;
       pose.legs = pose.legs.map(([th, kn]) => [th * 0.84, kn - 7]) as Pose["legs"];
@@ -232,17 +237,21 @@ function actorWalk(a: AA, t: number) {
 /* ------------------------------------------------------------------ hablar con gestos */
 function actorTalk(a: AA, t: number) {
   const { x, y, s, face, seed } = P(a);
-  const u = Math.max(0, t - a.at) + (seed % 7) * 0.37;   // desfase por personaje: nadie gesticula al unísono
+  const elapsed = Math.max(0,t-a.at);
+  const u = elapsed + (seed % 7) * 0.37;   // desfase por personaje: nadie gesticula al unísono
   // gestos de explicación: alterna mano abierta, enumerar, apuntar y reposo, con transiciones suaves
   const beat = (u * (0.75 + (seed % 3) * 0.12)) % 3, k = io(beat % 1);
   const sets = [[[70, -420], [110, -470], [40, -360]], [[90, -390], [30, -330], [120, -440]], [[60, -450], [100, -400], [20, -320]]];
   const g = sets[seed % 3];
   const i0 = Math.floor(beat) % 3, i1 = (i0 + 1) % 3;
   const hand: [number, number] = [lerp(g[i0][0], g[i1][0], k), lerp(g[i0][1], g[i1][1], k) + 6 * Math.sin(u * 7)];
-  const pose = standPose(t, [{ ang: [10, 30 + 10 * Math.sin(u * 2)] }, { ik: hand }]);
-  pose.head = Math.sin(u * 3.1) * 4;
+  const duration = Math.max(.6,a.dur??4);
+  const weight=io(seg(elapsed,0,.24))*(1-io(seg(elapsed,duration-.35,duration)));
+  const rest=solve(standPose(t)).arms[1].hd;
+  const pose = standPose(t, [{ ang: [10, 14 + weight*(16+10*Math.sin(u*2))] }, { ik: [lerp(rest[0],hand[0],weight),lerp(rest[1],hand[1],weight)] }]);
+  pose.head = Math.sin(u * 3.1) * 4 * weight;
   return <Actor pose={pose} look={lookOf(a)} expr={a.expr ?? "focused"} gaze={[1, -0.1]} t={t} seed={seed} x={x} y={y} s={s} face={face}
-    talk={a.kind === "speaking" ? Math.max(0, Math.sin(u * 13)) * 0.5 : 0} />;
+    talk={a.kind === "speaking" ? Math.max(0, Math.sin(u * 13)) * 0.5 * weight : 0} />;
 }
 
 /* ------------------------------------------------------------------ teléfono (de época) */

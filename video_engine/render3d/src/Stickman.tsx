@@ -4,6 +4,7 @@
  * funcionando sin cambios: solo cambia cómo se dibuja el cuerpo. Se activa con <StickCtx.Provider value>.
  */
 import React from "react";
+import type { Look } from "./Actor";
 
 export const StickCtx = React.createContext(false);
 export const useStick = () => React.useContext(StickCtx);
@@ -46,17 +47,20 @@ export type StickExpr = "neutral" | "focused" | "nervous" | "relieved" | "surpri
 const poly = (pts: Pt[]) => pts.map((p, i) => `${i ? "L" : "M"} ${p[0]} ${p[1]}`).join(" ");
 
 /** Cara mínima: dos puntos y una línea de boca que cambia con la expresión; mira hacia +x. */
-const Face: React.FC<{ expr: StickExpr; blink: number; talk: number; r: number }> = ({ expr, blink, talk, r }) => {
+const Face: React.FC<{ expr: StickExpr; blink: number; talk: number; r: number; gaze: Pt }> = ({ expr, blink, talk, r, gaze }) => {
   const theme = React.useContext(StickThemeCtx);
-  const ey = -r * 0.12, ex = r * 0.28;
-  const eh = Math.max(1.5, 7 * (1 - blink));
+  const ey = -r * .12 + Math.max(-1,Math.min(1,gaze[1]))*2;
+  const ex = r * .21 + Math.max(-1,Math.min(1,gaze[0]))*5;
+  const eh = Math.max(1.5, (expr==="focused"?5:7)*(1-blink));
+  const brow = expr==="focused"?4:expr==="nervous"?-4:expr==="surprised"?-6:0;
   const curve = expr === "relieved" ? (theme.serious ? 2 : 8) : expr === "nervous" ? -6 : expr === "focused" ? -2 : 0;
-  const open = expr === "surprised" ? (theme.serious ? 5 : 10) : talk > 0 ? 4 + 6 * Math.abs(Math.sin(talk)) : 0;
+  const open = expr === "surprised" ? (theme.serious ? 5 : 10) : Math.min(1,Math.max(0,talk))*8;
   const my = r * 0.38, mx = r * 0.32;
   return (
     <g>
       <ellipse cx={ex - 7} cy={ey} rx={5} ry={eh} fill={INK} />
       <ellipse cx={ex + 15} cy={ey} rx={5} ry={eh} fill={INK} />
+      {expr!=="neutral" && expr!=="relieved" ? <path d={`M ${ex-15} ${ey-13-brow} l 15 ${brow} M ${ex+7} ${ey-13} l 15 ${-brow}`} stroke={INK} strokeWidth={3} strokeLinecap="round" fill="none"/>:null}
       {open > 0
         ? <ellipse cx={mx + 2} cy={my} rx={7} ry={open / 2 + 2} fill={INK} />
         : <path d={`M ${mx - 10} ${my} Q ${mx + 2} ${my + curve} ${mx + 14} ${my}`} fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />}
@@ -67,12 +71,13 @@ const Face: React.FC<{ expr: StickExpr; blink: number; talk: number; r: number }
 /** Cuerpo de palo con halo claro (se lee sobre fondos oscuros y claros). Coordenadas locales: pies en y=0. */
 export const StickBody: React.FC<{
   k: StickJoints; expr?: StickExpr; blink?: number; talk?: number; held?: React.ReactNode;
-  headTilt?: number; accent?: string | null; hat?: boolean;
+  headTilt?: number; accent?: string | null; hat?: boolean; look?: Look; gaze?: Pt;
   faceless?: boolean;   // persona no condenada / testigo: cabeza negra sin rasgos (regla editorial de siluetas)
-}> = ({ k, expr = "neutral", blink = 0, talk = 0, held, headTilt = 0, accent, hat, faceless }) => {
+}> = ({ k, expr = "neutral", blink = 0, talk = 0, held, headTilt = 0, accent, hat, faceless, look, gaze = [1,0] }) => {
   const theme = React.useContext(StickThemeCtx);
   const r = theme.radius;
-  const w = theme.width;
+  const w = theme.width * Math.max(.9,Math.min(1.15,look?.build ?? 1));
+  const hatStyle = look?.hat ?? (hat ? "fedora" : "none");
   const ink = theme.ink, halo = theme.halo, farInk = theme.far;
   const limb = (pts: Pt[], key: string, width = w) => <path key={key} d={poly(pts)} fill="none" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" />;
   const leg = (i: number) => [k.legs[i].hip, k.legs[i].knee, k.legs[i].foot];
@@ -95,14 +100,17 @@ export const StickBody: React.FC<{
     <g transform={`translate(${k.headC[0]} ${k.headC[1]}) rotate(${headTilt})`}>
       <circle r={r + 6} fill={halo} />
       <circle r={r} fill={faceless ? ink : theme.face} stroke={ink} strokeWidth={10} />
-      {hat ? <path d={`M ${-r - 14} ${-r * 0.5} L ${r + 14} ${-r * 0.5} M ${-r * 0.7} ${-r * 0.5} L ${-r * 0.6} ${-r * 1.15} L ${r * 0.6} ${-r * 1.15} L ${r * 0.7} ${-r * 0.5}`}
-        fill={ink} stroke={ink} strokeWidth={10} strokeLinejoin="round" /> : null}
-      {faceless ? null : <Face expr={expr} blink={blink} talk={talk} r={r} />}
+      {hatStyle==="police" ? <g fill={ink}><path d={`M ${-r*.9} ${-r*.58} L ${-r*.95} ${-r*1.25} Q 0 ${-r*1.65} ${r*.95} ${-r*1.25} L ${r*.9} ${-r*.58} Z`}/><path d={`M ${r*.12} ${-r*.58} H ${r*1.4} L ${r*.8} ${-r*.35} Z`}/></g>
+       :hatStyle==="cap"?<g fill={ink}><path d={`M ${-r} ${-r*.55} Q ${-r} ${-r*1.5} 0 ${-r*1.3} Q ${r} ${-r*1.3} ${r} ${-r*.55} Z`}/><path d={`M 0 ${-r*.55} H ${r*1.45} L ${r} ${-r*.36} Z`}/></g>
+       :hatStyle==="cloche"?<path d={`M ${-r} 0 Q ${-r*1.15} ${-r*1.4} 0 ${-r*1.35} Q ${r*1.15} ${-r*1.4} ${r} ${-r*.1} Q 0 ${-r*.6} ${-r} 0 Z`} fill={ink}/>
+       :hatStyle!=="none"?<path d={`M ${-r*1.25} ${-r*.55} H ${r*1.3} M ${-r*.75} ${-r*.55} Q ${-r*.7} ${-r*1.5} 0 ${-r*1.4} Q ${r*.7} ${-r*1.5} ${r*.75} ${-r*.55} Z`} fill={ink} stroke={ink} strokeWidth={6} strokeLinejoin="round"/>:null}
+      {faceless ? null : <Face expr={expr} blink={blink} talk={talk} r={r} gaze={gaze}/>}
     </g>
   );
   return (
     <g>
       {far}
+      {look?.coat||look?.tie||look?.badge ? <path d={poly([k.neck,k.chest,k.pelvis])} fill="none" stroke={farInk} strokeWidth={w+22} strokeLinecap="round"/>:null}
       {near}
       {foot(0,farInk)}{foot(1,ink)}
       {accent ? <circle cx={k.chest[0] + 4} cy={k.chest[1] + 40} r={9} fill={accent} stroke={ink} strokeWidth={3} /> : null}
