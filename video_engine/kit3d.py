@@ -28,20 +28,25 @@ SURFACE_PROPS={"papers":"paper","document_tray":"paper","police_notebook":"book"
 STATIC_PIECES={"window","shutter_window","bookshelf","filing_cabinet","file_boxes",
                "armchair","clock","crate","bench","waiting_seats","bed","mirror",
                "two_way_mirror","oil_lantern","desk_lamp","rustic_chest"}
-AUTHORED_MODELS=TABLES | SURFACE_PROPS.keys() | STATIC_PIECES | {"chair","stool","door"}
+SPECIAL_MODELS={"train_carriage","city_bus","rail_tracks","luggage_trolley","hotel_luggage_cart",
+    "streetlamp","gas_streetlamp","tree","pine","bush","rock","fence","farmhouse","wood_cabin",
+    "period_shopfront","hospital_bed","privacy_screen","warehouse_rack","counter","kitchen_sink",
+    "barn_beam","barn_crossbeam","hay_bale","garage_shutter","garage_workbench","sofa","church_pew",
+    "podium","diner_booth","cinema_seats","tent"}
+AUTHORED_MODELS=TABLES | SURFACE_PROPS.keys() | STATIC_PIECES | SPECIAL_MODELS | {"chair","stool","door","car_sedan"}
 ACTIONS.update({"actor_phone":"phone","actor_write":"write","actor_take":"take",
                 "actor_door":"open_door","actor_handshake":"handshake",
                 "actor_exchange":"give","actor_meet":"talk"})
 WALLS={"wood":"planks","brick":"brick","stone":"stone","paneled":"planks",
        "plain":"plaster","wallpaper":"plaster","plaster":"plaster","concrete":"stone","tiles":"stone"}
-FLOORS={"wood":"planks","concrete":"stone","tile":"stone","carpet":"plaster"}
+FLOORS={"wood":"planks","concrete":"stone","tile":"stone","carpet":"plaster","street":"stone","dirt":"dirt","grass":"grass"}
 
 def _route(st):
     recipe=st.get("recipe_id")
     spec=st.get("spec") or {}
     if recipe in ("hollow_woodland","woodland_group_path","graffiti_wall"):
         return RECIPES[recipe]
-    if spec.get("kind")=="interior" and spec.get("items"):
+    if spec.get("kind") in ("interior","exterior") and spec.get("items"):
         kinds={i.get("type") for i in spec["items"]}
         if kinds <= AUTHORED_MODELS:
             return ("KitScene","authored",kinds)
@@ -49,14 +54,17 @@ def _route(st):
 
 def _layout(st):
     spec=st["spec"]
-    layout={k:[] for k in ("desks","chairs","doors","phones","objects")}
+    layout={k:[] for k in ("desks","chairs","doors","phones","objects","vehicles")}
+    exterior=spec.get("kind")=="exterior"
     pieces=[]
     def x_of(i):return (float(i.get("x",.5))-.5)*7.0
-    def z_of(i):return {"wall":-3.39,"back":-2.6,"mid":-1.0,"front":1.5,"floor":-1.0}.get(i.get("layer"),-1.0)
+    def z_of(i):return ({"wall":-5.5,"back":-6.5,"mid":-2.5,"front":2.2,"floor":-2.0} if exterior else {"wall":-3.39,"back":-2.6,"mid":-1.0,"front":1.5,"floor":-1.0}).get(i.get("layer"),-1.0)
     for n,i in enumerate(spec["items"]):
         k=i["type"];pid=f"piece_{n}";x=x_of(i);z=z_of(i);scale=float(i.get("scale",1))
         if k in TABLES:
             layout["desks"].append({"id":pid,"spec":{"position":[x,0,z],"width":1.65*max(.75,scale),"depth":.76,"height":.80}})
+        elif k=="car_sedan":
+            layout["vehicles"].append({"id":pid,"position":[x,0,z],"heading":-math.pi/2 if i.get("flip") else math.pi/2,"color":i.get("color") or "#53645f","style":"period_sedan"})
         elif k in ("chair","stool"):
             layout["chairs"].append({"id":pid,"spec":{"position":[x,0,z],"seatHeight":.49}})
         elif k=="door":
@@ -78,7 +86,8 @@ def _layout(st):
             layout["objects"].append({"id":f"piece_{n}","kind":SURFACE_PROPS[k],"position":pos,"grip":[pos[0],pos[1]+.03,pos[2]]})
     wall=spec.get("wall") or {};floor=spec.get("floor") or {}
     return layout,{"wall":WALLS.get(wall.get("style"),"plaster"),"floor":FLOORS.get(floor.get("style"),"planks"),
-                   "wallColor":wall.get("color","#c0b7a5"),"floorColor":floor.get("color","#c2b7a8"),"pieces":pieces}
+                   "wallColor":wall.get("color","#c0b7a5"),"floorColor":floor.get("color","#c2b7a8"),"pieces":pieces,
+                   "exterior":exterior,"backdrop":spec.get("backdrop","none")}
  
 COATS = ["#646b50","#6c5140","#475d64","#887044"]
 HAIR = ["#59412f","#382c23","#645039","#453525"]
@@ -270,7 +279,7 @@ def compile_episode(sb,durations):
                 if not graffiti or not graffiti.get("text"):raise ValueError(f"{sid}: inscription missing")
                 props["inscription"]=graffiti["text"]
         sc["_kit3d"]={"composition":comp,"props":props}
-        events=events_for_cast(cast,d,comp=="WoodlandKitPilot")
+        events=events_for_cast(cast,d,comp=="WoodlandKitPilot" or bool(authored and authored.get("exterior")))
         # Replace the old rig's contact timings with the actual new rig's.
         sc.setdefault("animation",{})["sfx"]=events
         report.append({"scene_id":sid,"composition":comp,"cast":[c["id"] for c in cast],"sound_events":len(events)})
