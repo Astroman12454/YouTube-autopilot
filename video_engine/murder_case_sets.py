@@ -51,7 +51,7 @@ RECIPE_SPECS = {
     "railway_platform": outside([it("train_carriage", "back", .51, .85),
                                  it("bench", "mid", .17, .50),
                                  it("luggage_trolley", "mid", .82, .55)],
-                                when="day", backdrop="city", ground="street", tone="#777b7c"),
+                                when="day", backdrop="city", ground="concrete", tone="#777b7c"),
     "bus_stop": outside([it("city_bus", "back", .51, .82),
                           it("bench", "mid", .20, .50),
                           it("streetlamp", "back", .93, .55)],
