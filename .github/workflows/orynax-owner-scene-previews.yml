@@ -1,12 +1,8 @@
 name: ORYNAX — Private owner scene previews
+# Manual-only: do not consume Actions minutes on ordinary code/storyboard commits.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/orynax-owner-scene-previews.yml
-      - preproduction/next-owner-episode.json
-      - 'storyboards/*-stickman-en.json'
+
 permissions:
   contents: read
 concurrency:
