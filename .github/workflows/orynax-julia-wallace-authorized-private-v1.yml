@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/orynax-julia-wallace-authorized-private-v1.yml
+# Retry requested after the verified paper, pin and footstep audio fixes.
 # Deliberately no schedule/dispatch and no publication, Cloudinary, Buffer or YouTube steps.
 permissions:
   contents: read
