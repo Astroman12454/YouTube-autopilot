@@ -116,6 +116,7 @@ def generate_scenes(sb, plan, provider, state, budget, refs, run_dir, log, max_a
                        first_frame=first, last_frame=last, attempt=attempt,
                        extra={"scene": scene, "cast": sb.get("cast", []),
                               "render_style": sb.get("style", {}).get("render_style", "stylized_3d"),
+                              "stickman_profile": sb.get("style", {}).get("stickman_profile", "clean"),
                               "mood": _mood(sb)})
         try:
             op = provider.submit(job)
@@ -267,6 +268,8 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
                            "commit": os.environ.get("GITHUB_SHA") or os.environ.get("ORYNAX_ENGINE_COMMIT"),
                            "render_style": (sb.get("style") or {}).get("render_style"),
                            "visual_variant": (sb.get("style") or {}).get("look"),
+                           "stickman_profile": ((sb.get("style") or {}).get("stickman_profile", "clean")
+                                                if (sb.get("style") or {}).get("render_style") == "stickman_2d" else None),
                            "scene_types": [sc.get("shot_type") for sc in sb.get("scenes") or []],
                            "narrative_modules": []},
                 "experiment": sb.get("experiment") if isinstance(sb.get("experiment"), dict) else None,

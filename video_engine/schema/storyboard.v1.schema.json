@@ -39,15 +39,42 @@
       "type": "object",
       "description": "Optional trial metadata; never authorizes publishing",
       "additionalProperties": false,
-      "required": ["experiment_id", "arm", "pair_id"],
+      "required": [
+        "experiment_id",
+        "arm",
+        "pair_id"
+      ],
       "properties": {
-        "experiment_id": {"type": "string", "minLength": 4},
-        "arm": {"enum": ["A", "B"]},
-        "pair_id": {"type": "string", "minLength": 3},
-        "day_index": {"type": "integer", "minimum": 1, "maximum": 4},
-        "slot_index": {"type": "integer", "minimum": 1, "maximum": 4},
-        "editorial_stratum": {"type": "string"},
-        "approval_status": {"type": "string"}
+        "experiment_id": {
+          "type": "string",
+          "minLength": 4
+        },
+        "arm": {
+          "enum": [
+            "A",
+            "B"
+          ]
+        },
+        "pair_id": {
+          "type": "string",
+          "minLength": 3
+        },
+        "day_index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "slot_index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "editorial_stratum": {
+          "type": "string"
+        },
+        "approval_status": {
+          "type": "string"
+        }
       }
     },
     "character": {
@@ -157,6 +184,17 @@
         "hook_text": {
           "type": "string",
           "maxLength": 80
+        },
+        "stickman_profile": {
+          "type": "string",
+          "enum": [
+            "clean",
+            "crime_noir",
+            "documentary",
+            "intense"
+          ],
+          "default": "clean",
+          "description": "Optional rendering mood for stickman_2d; ignored by other styles."
         }
       }
     },
@@ -252,7 +290,9 @@
             "type": "object",
             "description": "Exact sentence-by-sentence narration-to-image proof required by provenance.narration_visual_lock_required.",
             "additionalProperties": false,
-            "required": ["beats"],
+            "required": [
+              "beats"
+            ],
             "properties": {
               "beats": {
                 "type": "array",
@@ -260,30 +300,66 @@
                 "items": {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["quote", "claim_ids", "anchors"],
+                  "required": [
+                    "quote",
+                    "claim_ids",
+                    "anchors"
+                  ],
                   "properties": {
-                    "quote": {"type": "string", "minLength": 2},
+                    "quote": {
+                      "type": "string",
+                      "minLength": 2
+                    },
                     "claim_ids": {
-                      "type": "array", "minItems": 1, "uniqueItems": true,
-                      "items": {"type": "string"}
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string"
+                      }
                     },
                     "anchors": {
-                      "type": "array", "minItems": 1,
+                      "type": "array",
+                      "minItems": 1,
                       "items": {
                         "type": "object",
                         "additionalProperties": false,
-                        "required": ["function", "kind", "id", "claim_id"],
+                        "required": [
+                          "function",
+                          "kind",
+                          "id",
+                          "claim_id"
+                        ],
                         "properties": {
                           "function": {
-                            "enum": ["communication", "nonexistent_address",
-                                     "judicial_outcome", "spatial_fact",
-                                     "unresolved", "physical_detail"]
+                            "enum": [
+                              "communication",
+                              "nonexistent_address",
+                              "judicial_outcome",
+                              "spatial_fact",
+                              "unresolved",
+                              "physical_detail"
+                            ]
                           },
-                          "kind": {"enum": ["prop", "evidence_node", "evidence_relation", "actor_action"]},
-                          "id": {"type": "string", "minLength": 1},
-                          "claim_id": {"type": "string", "minLength": 1},
+                          "kind": {
+                            "enum": [
+                              "prop",
+                              "evidence_node",
+                              "evidence_relation",
+                              "actor_action"
+                            ]
+                          },
+                          "id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "claim_id": {
+                            "type": "string",
+                            "minLength": 1
+                          },
                           "trigger": {
-                            "type": "string", "minLength": 1,
+                            "type": "string",
+                            "minLength": 1,
                             "description": "Optional verbatim spoken-word cue for a sub-sentence action, never a guessed timestamp."
                           }
                         }
@@ -306,7 +382,12 @@
               },
               "purpose": {
                 "type": "string",
-                "enum": ["visual_explanation", "dramatic_beat", "establishing", "default"]
+                "enum": [
+                  "visual_explanation",
+                  "dramatic_beat",
+                  "establishing",
+                  "default"
+                ]
               }
             }
           },

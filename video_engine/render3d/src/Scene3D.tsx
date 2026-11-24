@@ -55,6 +55,7 @@ export type SceneProps = {
   hook_text?: string | null;   // titular de gancho (solo primer plano)
   animation?: import("./Living").Animation | null;
   ambience?: import("./Ambience2D").AmbFx[] | null;   // ambiente animado independiente (video_engine/ambience.py)
+  stickman_profile?: import("./Stickman").StickmanProfile;
   stickman?: boolean;         // estilo stickman_2d (Stickman.tsx)
   lib_dir?: string | null;   // fondo por capas de la biblioteca ORYNAX (setting "lib:<id>")   // escena viva: cámara, acciones y ambiente   // escena compuesta por el director visual
   /** Objetos para el escenario "insert" (primer plano): folded_suit, telephone, desk_lamp */

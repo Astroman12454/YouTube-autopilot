@@ -19,7 +19,7 @@ import { STRIDE, walkScroll } from "./ActorActions";
 import { cycleFromTravel } from "./HumanMotion";
 import { PixiParticles2D } from "./PixiParticles2D";
 import { Actor, sitPose, standPose, walkPose } from "./Actor";
-import { STICK_FILTER, StickCtx, useStick } from "./Stickman";
+import { StickCtx, StickThemeCtx, resolveStickTheme, useStick } from "./Stickman";
 
 const W = 1080;
 const H = 1920;
@@ -965,9 +965,12 @@ const GuardDesk: React.FC = () => (
 export const Scene2D: React.FC<SceneProps> = (props) => {
   // stickman_2d: figuras de palo (Stickman.tsx) y decorado apagado tipo papel; el resto del motor no cambia
   if (!props.stickman) return <Scene2DInner {...props} />;
+  const theme = resolveStickTheme(props.stickman_profile);
   return (
     <StickCtx.Provider value={true}>
-      <AbsoluteFill style={{ filter: STICK_FILTER }}><Scene2DInner {...props} /></AbsoluteFill>
+      <StickThemeCtx.Provider value={theme}>
+        <AbsoluteFill style={{ filter: theme.filter }}><Scene2DInner {...props} /></AbsoluteFill>
+      </StickThemeCtx.Provider>
     </StickCtx.Provider>
   );
 };

@@ -51,3 +51,31 @@ def test_stickman_style_sets_flag_only_for_stickman():
         comp, props = build_props(job)
         assert comp == "Scene2D"
         assert bool(props.get("stickman")) is expected
+
+
+def test_stickman_profiles_are_optional_and_isolated():
+    sb = _storyboard()
+    scene = next(s for s in sb["scenes"] if s["shot_type"] == "reconstruction_3d")
+    for profile in ("clean", "crime_noir", "documentary", "intense"):
+        sb["style"].update(render_style="stickman_2d", stickman_profile=profile)
+        validate_storyboard(sb)
+        job = VideoJob(scene_id=scene["scene_id"], prompt="", duration_s=3,
+                       extra={"scene": scene, "cast": sb.get("cast", []),
+                              "render_style": "stickman_2d", "stickman_profile": profile})
+        comp, props = build_props(job)
+        assert comp == "Scene2D"
+        assert props["stickman_profile"] == profile
+        job.extra["render_style"] = "illustrated_2d"
+        _, props = build_props(job)
+        assert "stickman_profile" not in props
+
+
+def test_stickman_profile_default_and_unknown_runtime_value():
+    sb = _storyboard()
+    scene = next(s for s in sb["scenes"] if s["shot_type"] == "reconstruction_3d")
+    job = VideoJob(scene_id=scene["scene_id"], prompt="", duration_s=3,
+                   extra={"scene": scene, "cast": sb.get("cast", []),
+                          "render_style": "stickman_2d"})
+    assert build_props(job)[1]["stickman_profile"] == "clean"
+    job.extra["stickman_profile"] = "invalid"
+    assert build_props(job)[1]["stickman_profile"] == "clean"
