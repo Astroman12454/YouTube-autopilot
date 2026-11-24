@@ -11,9 +11,10 @@ const DustRain:React.FC<{spec:AmbientSpec;t:number}>=({spec:s,t})=>{
  const count=Math.round((rain?260:leaves?45:90)*density);
  const origin=s.origin??[0,2,-1],size=s.size??[9,5,8];
  const seeds=useMemo(()=>{const r=rng(s.seed??79);return Array.from({length:count},()=>[r(),r(),r(),r()]);},[s.seed,count]);
- const geo=useMemo(()=>new THREE.BufferGeometry(),[]);
+ const geo=useMemo(()=>{const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(new Float32Array(count*(rain?6:3)),3).setUsage(THREE.DynamicDrawUsage));return g;},[count,rain]);
  useEffect(()=>()=>geo.dispose(),[geo]);
- const a=new Float32Array(count*(rain?6:3));
+ const attr=geo.getAttribute("position") as THREE.BufferAttribute;
+ const a=attr.array as Float32Array;
  const dt=t-(s.at??0);
  seeds.forEach(([x,y,z,k],i)=>{
   const px=origin[0]+(wrap(x*size[0]+dt*(rain?.55:leaves?.27:.07),size[0])-size[0]/2);
@@ -21,7 +22,7 @@ const DustRain:React.FC<{spec:AmbientSpec;t:number}>=({spec:s,t})=>{
   const pz=origin[2]+(z-.5)*size[2]+(rain?0:Math.sin(dt*.8+k*6)*.14);
   if(rain)a.set([px,py,pz,px-.035,py+.17+k*.16,pz],i*6);else a.set([px,py,pz],i*3);
  });
- geo.setAttribute("position",new THREE.BufferAttribute(a,3));geo.computeBoundingSphere();
+ attr.needsUpdate=true;geo.computeBoundingSphere();
  return rain?<lineSegments geometry={geo}><lineBasicMaterial color="#c5d5de" transparent opacity={.37} depthWrite={false}/></lineSegments>:
  <points geometry={geo}><pointsMaterial color={leaves?"#8b8050":"#e8dec4"} size={leaves?.055:.024} transparent opacity={leaves?.72:.45} depthWrite={false} sizeAttenuation/></points>;
 };
