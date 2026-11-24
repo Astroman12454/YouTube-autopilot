@@ -130,7 +130,8 @@
             "noir_2d",
             "graphic_novel_2d",
             "stylized_retro_2d",
-            "pixelart_2d"
+            "pixelart_2d",
+            "stickman_2d"
           ],
           "default": "stylized_3d"
         },

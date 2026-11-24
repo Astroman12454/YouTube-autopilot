@@ -94,7 +94,7 @@ def lint_storyboard(sb: dict) -> list[dict]:
     # No bloquear ilustraciones IA ni subestilos 2D: el QA debe juzgar el resultado visual.
     # Un render 3D explícito se señala para revisión, sin confundir estética con validez técnica.
     supported_2d = {"illustrated_2d", "ai_illustrated", "painted_2d", "noir_2d",
-                    "graphic_novel_2d", "stylized_retro_2d", "pixelart_2d"}
+                    "graphic_novel_2d", "stylized_retro_2d", "pixelart_2d", "stickman_2d"}
     render_style = str(style.get("render_style") or "illustrated_2d").lower().strip()
     if render_style == "stylized_3d":
         out.append(_f("V01", "warning", "estilo 3D: revisar dirección visual; ORYNAX prioriza animación 2D"))

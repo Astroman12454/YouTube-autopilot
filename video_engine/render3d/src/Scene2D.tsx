@@ -17,6 +17,8 @@ import { raftState } from "./Rig";
 import { ACTOR_SETS, SetBack, SetFront } from "./Sets2D";
 import { walkScroll } from "./ActorActions";
 import { PixiParticles2D } from "./PixiParticles2D";
+import { Actor, standPose, walkPose, blinkAt as _blink } from "./Actor";
+import { STICK_FILTER, StickCtx, useStick } from "./Stickman";
 
 const W = 1080;
 const H = 1920;
@@ -37,7 +39,27 @@ function shade(hex: string, k: number) {
 }
 
 /* ---------------------------------------------------------------- personaje */
-const Person: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, total }) => {
+const Person: React.FC<{ f: Figure; t: number; total: number }> = (pp) => {
+  const stick = useStick();
+  return stick ? <StickPerson {...pp} /> : <PersonDrawn {...pp} />;
+};
+
+/** stickman_2d: la figura simple del plano se dibuja como Actor de palo (misma posición, marcha y escala). */
+const StickPerson: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, total }) => {
+  const p = f.walk_to ? Math.min(t / (total * 0.8), 1) : 0;
+  const e = Easing.inOut(Easing.quad)(p);
+  const x3 = f.walk_to ? f.x + (f.walk_to[0] - f.x) * e : f.x;
+  const z3 = f.walk_to ? f.z + (f.walk_to[1] - f.z) * e : f.z;
+  const walking = !!f.walk_to && p < 1;
+  const facing = (f.walk_to ? Math.sign(f.walk_to[0] - f.x || 1) : (f.x > 0.3 ? -1 : 1)) as 1 | -1;
+  const scale = (0.95 + z3 * 0.09) * (f.height ?? 1) * 1.08;
+  const pose = walking ? walkPose(t * 1.3) : standPose(t);
+  const hat = !!f.traits?.hat && f.traits.hat !== "none";
+  return <Actor pose={pose} look={{ skin: "#fff", hair: "#000", top: "#000", topShade: "#000", legs: "#000", shoes: "#000", hat: hat ? "fedora" : "none" }}
+    expr="neutral" gaze={[1, 0]} t={t} seed={Math.round(f.x * 7)} x={W / 2 + x3 * 250} y={GROUND + z3 * 55} s={scale} face={facing} />;
+};
+
+const PersonDrawn: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, total }) => {
   const tr: Traits = f.traits ?? {};
   const skin = SKIN[tr.skin ?? "light"];
   const hair = HAIR[tr.hair_color ?? "dark_brown"];
@@ -917,6 +939,16 @@ const GuardDesk: React.FC = () => (
 
 /* ------------------------------------------------------------------ escena */
 export const Scene2D: React.FC<SceneProps> = (props) => {
+  // stickman_2d: figuras de palo (Stickman.tsx) y decorado apagado tipo papel; el resto del motor no cambia
+  if (!props.stickman) return <Scene2DInner {...props} />;
+  return (
+    <StickCtx.Provider value={true}>
+      <AbsoluteFill style={{ filter: STICK_FILTER }}><Scene2DInner {...props} /></AbsoluteFill>
+    </StickCtx.Provider>
+  );
+};
+
+const Scene2DInner: React.FC<SceneProps> = (props) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = frame / fps;
