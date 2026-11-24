@@ -91,7 +91,9 @@ def build(script: dict, plan: dict) -> dict:
             }
             if (isinstance(explicit, dict) and explicit.get("claim_id") in claim_ids
                     and explicit.get("claim_id") in verified
-                    and explicit.get("type") in ("rotary_dial", "cipher_reveal", "evidence_seal")
+                    and (explicit.get("type") in ("rotary_dial", "cipher_reveal", "evidence_seal")
+                         or (plan.get("render_style") == "stickman_2d"
+                             and isinstance(explicit.get("type"), str)))
                     and isinstance(explicit.get("trigger"), str)
                     and explicit.get("trigger").strip()):
                 scene["staging"]["visual_action"] = {
@@ -115,7 +117,16 @@ def build(script: dict, plan: dict) -> dict:
         # Research and shot planning specify the actual material that must be
         # visible. A description alone never implies that a rig or object exists.
         if isinstance(sp.get("visual_requirements"), dict):
-            scene["visual_requirements"] = sp["visual_requirements"]
+            scene["visual_requirements"] = dict(sp["visual_requirements"])
+            if plan.get("render_style") == "stickman_2d" and shot == "reconstruction_3d":
+                # Preserve authored intent even when the rig is not available.
+                # The existing asset contract reports the missing resource before TTS.
+                actions = list(scene["visual_requirements"].get("actions") or [])
+                for instruction in (sp.get("visual_action"), sp.get("actor_action")):
+                    if isinstance(instruction, dict) and isinstance(instruction.get("type"), str):
+                        if instruction["type"] not in actions:
+                            actions.append(instruction["type"])
+                scene["visual_requirements"]["actions"] = actions
         scenes.append(scene)
     case = dict(script["case"])
     case.setdefault("case_id", script["case_id"])

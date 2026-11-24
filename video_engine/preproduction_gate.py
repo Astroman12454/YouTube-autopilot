@@ -157,7 +157,12 @@ def check(sb: dict) -> dict:
         (sc.get("staging") or {})["visual_action"].get("source_checked") is True
         for sc in (original.get("scenes") or [])
     )
-    if has_checked_action and not blocking and prepared.get("scenes"):
+    # Reuse the existing dry rehearsal for Stickman requests, including authored
+    # actor_action entries that do not use the legacy visual_action wrapper.
+    stickman_actions = ((original.get("style") or {}).get("render_style") == "stickman_2d"
+        and any((sc.get("visual_requirements") or {}).get("actions")
+                for sc in prepared.get("scenes") or [] if isinstance(sc, dict)))
+    if (has_checked_action or stickman_actions) and not blocking and prepared.get("scenes"):
         try:
             from . import animation_director
             from .production_contract import verify_delivered_actions

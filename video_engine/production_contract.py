@@ -349,6 +349,13 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
                 findings.append(_issue("ASSET_ACTOR", sid, f"Sujeto requerido ausente: {actor}",
                                        "Diseñar personaje y ponerlo físicamente en el plano."))
         requested_actions = set(req.get("actions") or [])
+        if (output.get("style") or {}).get("render_style") == "stickman_2d":
+            # Never silently drop a specific requested rig and replace it with idle.
+            for instruction in (st.get("visual_action"), st.get("actor_action")):
+                if isinstance(instruction, dict) and isinstance(instruction.get("type"), str):
+                    requested_actions.add(instruction["type"])
+            if isinstance(sc.get("visual_requirements"), dict):
+                sc["visual_requirements"]["actions"] = sorted(requested_actions)
         # A drawn red stain is permitted (illustrated, non-graphic) but
         # must not fabricate a crime-scene trace. It needs a verified claim
         # explicitly about an actual blood/stain/mark on this case.
