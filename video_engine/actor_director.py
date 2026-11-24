@@ -29,7 +29,7 @@ ACTOR_ACTIONS = ["actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor
 # segunda tanda (ActorMore.tsx), verificadas con fotogramas en experiments/action_sheet.py
 ACTOR_ACTIONS += ["actor_run", "actor_look", "actor_sit", "actor_door", "actor_window", "actor_examine"]
 REACTION_ACTIONS = ("actor_react", "actor_raise_hands", "actor_crouch", "actor_offscreen_impact")
-PAIR_ACTIONS = ("actor_exchange", "actor_meet", "actor_contact_reaction")
+PAIR_ACTIONS = ("actor_exchange", "actor_meet", "actor_handshake", "actor_contact_reaction")
 VEHICLE_ACTIONS = ("actor_enter_vehicle", "actor_exit_vehicle")
 ACTOR_ACTIONS += list(REACTION_ACTIONS) + list(PAIR_ACTIONS) + list(VEHICLE_ACTIONS)
 MAX_PEOPLE = 2          # regla editorial: como mucho 2 personas por plano, con acciones independientes (sin conversaciones cara a cara)
@@ -522,7 +522,9 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             px, _, _ = _figure_place(figs[1])
             side = 1 if px >= a["x"] else -1
             gap = min(.32, 315 * float(a["scale"]) / W)
-            center = max(.25, min(.75, (float(a["x"])+px)/2))
+            if a["type"] == "actor_meet":
+                gap = min(.38, 360 * float(a["scale"]) / W)
+            center = max(.18+gap/2, min(.82-gap/2, (float(a["x"])+px)/2))
             a.update(x=round(center-side*gap/2,4), x2=round(center+side*gap/2,4),
                      partner_look=costume.look_for(sb,partner), partner_cast_id=str(partner["cast_id"]),
                      kind="cash" if obj=="cash" else "papers", face=side)

@@ -24,7 +24,7 @@ from pathlib import Path
 WORLD_ACTIONS = ["actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor_point", "actor_read", "actor_take",   # Actor 2D
                  "actor_stash", "actor_write", "actor_work",
                  "actor_run", "actor_look", "actor_sit", "actor_door", "actor_window", "actor_examine",   # Actor 2D, 2.ª tanda
-                 "actor_react", "actor_raise_hands", "actor_crouch", "actor_exchange", "actor_meet", "actor_enter_vehicle", "actor_exit_vehicle",
+                 "actor_react", "actor_raise_hands", "actor_crouch", "actor_exchange", "actor_meet", "actor_handshake", "actor_enter_vehicle", "actor_exit_vehicle",
                  "actor_contact_reaction", "actor_offscreen_impact",
                  "insert_printout", "fx_signal",                                                          # inserto y señal (ActorMore.tsx)
                  "figures_cross", "raft_launch", "grate_stuck", "painting_lift", "painting_hide", "figure_walk",   # AV3 (las coloca av3.py, no RULES)

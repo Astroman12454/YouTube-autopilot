@@ -371,31 +371,43 @@ function actorReaction(a: AX, t: number) {
 
 // Coordinated performance: a single prop and two distinct cast appearances.
 function actorExchange(a: AX, t: number) {
-  const {x, y, s, seed} = P(a);
-  const second = (a.x2 ?? .68)*W;
-  const dir = second >= x ? 1 : -1;
-  const u = clamp01((t-a.at)/Math.max(.8,a.dur ?? 1.8));
-  const approach = io(seg(u,0,.40));
-  const release = io(seg(u,.55,1));
-  const mid = (x+second)/2;
-  const rest = solve(standPose(t)).arms[1].hd;
-  const weight = approach*(1-release);
-  const hand = (px:number, facing:number, w:number): [number,number] =>
-    [lerp(rest[0], facing*(mid-px)/s,w),lerp(rest[1],-330,w)];
-  const gesture = a.type === "actor_meet" ? .45 : 1;
-  const leftPose = standPose(t,[{ang:[5,14]},{ik:hand(x,dir,weight*gesture),bend:1}]);
-  const rightPose = standPose(t,[{ang:[8,14]},{ik:hand(second,-dir,weight*(a.type === "actor_meet" ? .3 : 1)),bend:1}]);
-  const receiving = u >= .5;
-  const owner = receiving ? second : x, facing = receiving ? -dir : dir;
-  const h = solve(receiving ? rightPose : leftPose).arms[1].hd;
-  const px = owner+facing*s*h[0], py = y+s*h[1];
-  const kind = a.kind === "cash" ? "cash" : "papers";
+  const {x,y,s,seed}=P(a);
+  const second=(a.x2 ?? .68)*W, dir=second>=x?1:-1;
+  const u=clamp01((t-a.at)/Math.max(.1,a.dur ?? 1.8));
+  const reach=io(seg(u,0,.36)), withdraw=io(seg(u,.66,1));
+  const hold=reach*(1-withdraw), mid=(x+second)/2;
+  const meeting=a.type==="actor_meet", handshake=a.type==="actor_handshake";
+  const kind=a.kind==="cash"?"cash":"papers";
+  const grip=meeting||handshake?0:(kind==="cash"?15:24);
+  const make=(px:number, facing:number, phase:number, listen:number): Pose=>{
+    const p=standPose(t);
+    p.lean+=3*phase;
+    p.head=(p.head??0)+listen*3;
+    const rest=solve(p).arms[1].hd;
+    const targetX=facing*(mid-px)/s-grip;
+    p.arms[1]={ik:[lerp(rest[0],targetX,phase),lerp(rest[1],-330,phase)],bend:1};
+    return p;
+  };
+  // In conversation the speaker changes, and the listener responds with a nod.
+  const speak1=meeting?io(seg(u,0,.16))*(1-io(seg(u,.38,.5))):0;
+  const speak2=meeting?io(seg(u,.5,.64))*(1-io(seg(u,.88,1))):0;
+  const p1=make(x,dir,meeting ? .48*speak1:hold,meeting?speak2:0);
+  const p2=make(second,-dir,meeting ? .48*speak2:hold,meeting?speak1:0);
+  if(handshake){
+    const wave=Math.sin((u-.38)*Math.PI*8)*5*io(seg(u,.38,.44))*(1-io(seg(u,.58,.65)));
+    for(const p of [p1,p2]) if("ik" in p.arms[1]) p.arms[1].ik[1]+=wave;
+  }
+  const h1=solve(p1).arms[1].hd,h2=solve(p2).arms[1].hd;
+  // During the transfer the two hands meet opposite sides of the same prop.
+  // Ownership changes at contact, without a position discontinuity.
+  const c1=[x+dir*s*(h1[0]+grip),y+s*h1[1]];
+  const c2=[second-dir*s*(h2[0]+grip),y+s*h2[1]];
+  const handover=io(seg(u,.43,.57));
+  const px=lerp(c1[0],c2[0],handover),py=lerp(c1[1],c2[1],handover);
   return <g>
-    <Actor pose={leftPose} look={lookOf(a)} expr="focused" gaze={[1,.25]} t={t} seed={seed}
-      x={x} y={y} s={s} face={dir as 1|-1}/>
-    <Actor pose={rightPose} look={lookOf({...a,look:a.partner_look})} expr="focused" gaze={[1,.25]} t={t} seed={seed+7}
-      x={second} y={y} s={s} face={-dir as 1|-1}/>
-    {a.type === "actor_exchange" ? <g transform={`translate(${px} ${py+18*s}) scale(${s*.7})`}><Prop kind={kind}/></g> : null}
+    <Actor pose={p1} look={lookOf(a)} expr="focused" gaze={[1,.15]} talk={speak1>0? t*16:0} t={t} seed={seed} x={x} y={y} s={s} face={dir as 1|-1}/>
+    <Actor pose={p2} look={lookOf({...a,look:a.partner_look})} expr="focused" gaze={[1,.15]} talk={speak2>0? t*16:0} t={t} seed={seed+7} x={second} y={y} s={s} face={-dir as 1|-1}/>
+    {!meeting&&!handshake?<g transform={`translate(${px} ${py}) scale(${s*.7})`}><Prop kind={kind}/></g>:null}
   </g>;
 }
 
@@ -403,38 +415,42 @@ function actorExchange(a: AX, t: number) {
 function actorVehicle(a: AX, t: number) {
   const {s,seed}=P(a);
   const vx=(a.ox ?? .5)*W, vy=(a.oy ?? a.y ?? .75)*H;
-  const vs=a.vehicle_scale ?? .75, facing=a.vehicle_flip ? -1 : 1;
-  const elapsed=clamp01((t-a.at)/Math.max(1.5,a.dur ?? 2.8));
-  const u=a.type==="actor_exit_vehicle" ? 1-elapsed : elapsed;
-  const doorOpen=io(seg(u,0,.23))*(1-io(seg(u,.74,1)));
-  const travel=io(seg(u,.24,.72));
-  const seatX=vx+facing*65*vs;
-  const startX=vx+facing*270*vs;
-  const x=lerp(startX,seatX,travel);
-  const y=vy+8*vs;
-  const entering=lerpPose(standPose(t),sitPose([{ang:[18,50]},{ang:[20,55]}],24),travel);
-  entering.lean+=22*Math.sin(travel*Math.PI);
-  const color=a.vehicle_color ?? "#343a40";
-  const isVan=a.kind==="van";
-  const openW=150*doorOpen;
+  const vs=a.vehicle_scale ?? .75, facing=a.vehicle_flip?-1:1;
+  const elapsed=clamp01((t-a.at)/Math.max(.1,a.dur ?? 2.8));
+  const u=a.type==="actor_exit_vehicle"?1-elapsed:elapsed;
+  const doorOpen=io(seg(u,.05,.25))*(1-io(seg(u,.75,.95)));
+  const travel=io(seg(u,.27,.73));
+  const seatX=vx+facing*65*vs, startX=vx+facing*275*vs;
+  const color=a.vehicle_color??"#343a40", isVan=a.kind==="van";
+  const entering=lerpPose(standPose(t),sitPose([{ang:[18,50]},{ang:[20,55]}],16),travel);
+  entering.lean+=20*Math.sin(travel*Math.PI);
+  // The same rig is occluded by the vehicle as it sits down; never dissolve
+  // to an unrelated floating head or draw a second passenger.
+  const body=solve(entering), actorX=lerp(startX,seatX,travel);
+  const windowY=vy-(isVan?275:241)*vs;
+  const actorY=lerp(vy,windowY-s*body.headC[1],travel);
+  const cabin=io(seg(travel,.35,1));
+  const clipL=lerp(0,Math.min(vx-125*vs,vx+155*vs),cabin);
+  const clipR=lerp(W,Math.max(vx-125*vs,vx+155*vs),cabin);
+  const clipTop=lerp(0,windowY-40*vs,cabin);
+  const clipBottom=lerp(H,windowY+45*vs,cabin);
+  const clipId="vehicle-occupant-"+seed;
+  // A hinged door is foreshortened as it swings, rather than stretching.
+  const doorW=175*(1-.70*doorOpen), doorEnd=-30+doorW;
   return <g>
+    <defs><clipPath id={clipId}><rect x={clipL} y={clipTop} width={clipR-clipL} height={clipBottom-clipTop}/></clipPath></defs>
     <g transform={`translate(${vx} ${vy}) scale(${vs*facing} ${vs})`}>
       <ellipse cy={0} rx={380} ry={19} fill="#111" opacity={.24}/>
       <path d={isVan?"M -380 -40 V -380 H 200 L 300 -240 L 400 -220 V -40 Z":"M -360 -40 V -150 Q -330 -190 -240 -200 L -150 -290 H 170 L 250 -200 Q 350 -190 380 -150 V -40 Z"} fill={color} stroke={INK} strokeWidth={8}/>
-      <path d={isVan?"M 210 -360 L 290 -245 H 210 Z":"M -130 -276 H 150 L 210 -205 H -200 Z"} fill="#232a33" stroke={INK} strokeWidth={5}/>
+      <path d={isVan?"M -130 -324 H 150 V -231 H -130 Z":"M -130 -276 H 150 L 210 -205 H -200 Z"} fill="#232a33" stroke={INK} strokeWidth={5}/>
       {[-220,240].map(cx=><g key={cx}><circle cx={cx} cy={-70} r={66} fill="#101114" stroke={INK} strokeWidth={8}/><circle cx={cx} cy={-70} r={26} fill="#777d82"/></g>)}
-      {a.kind==="car_police" ? <rect x={-48} y={-323} width={96} height={30} rx={6} fill="#777d82" stroke={INK} strokeWidth={5}/> : null}
+      {a.kind==="car_police"?<rect x={-48} y={-323} width={96} height={30} rx={6} fill="#777d82" stroke={INK} strokeWidth={5}/>:null}
       <rect x={-30} y={-202} width={175} height={145} fill="#15191e" opacity={doorOpen}/>
     </g>
-    {travel < 1 ? <g opacity={1-io(seg(travel,.72,1))}>
-      <Actor pose={entering} look={lookOf(a)} expr="neutral" gaze={[1,.2]} t={t} seed={seed} x={x} y={y} s={s} face={-facing as 1|-1}/>
-    </g> : null}
-    {travel > .64 ? <g opacity={io(seg(travel,.64,1))} transform={`translate(${seatX} ${vy-236*vs})`}>
-      <circle r={24*vs} fill="#181b1f"/><path d={`M ${-28*vs} ${30*vs} Q 0 ${5*vs} ${28*vs} ${30*vs}`} fill="#181b1f"/>
-    </g> : null}
+    <g clipPath={`url(#${clipId})`}><Actor pose={entering} look={lookOf(a)} expr="neutral" gaze={[1,.2]} t={t} seed={seed} x={actorX} y={actorY} s={s} face={-facing as 1|-1}/></g>
     <g transform={`translate(${vx} ${vy}) scale(${vs*facing} ${vs})`}>
-      <path d={`M -30 -202 L ${145+openW} ${-202+18*doorOpen} V ${-57+15*doorOpen} L -30 -57 Z`} fill={color} stroke={INK} strokeWidth={5}/>
-      <path d={`M ${110+openW} ${-175+18*doorOpen} h -27`} stroke="#8d9397" strokeWidth={6} strokeLinecap="round"/>
+      <path d={`M -30 -202 L ${doorEnd} ${-202+18*doorOpen} V ${-57+15*doorOpen} L -30 -57 Z`} fill={color} stroke={INK} strokeWidth={5}/>
+      <path d={`M ${doorEnd-16} ${-175+18*doorOpen} h -22`} stroke="#8d9397" strokeWidth={6} strokeLinecap="round"/>
     </g>
   </g>;
 }
@@ -456,7 +472,7 @@ function actorContact(a: AX, t: number) {
   p1.arms[1]={ik:[lerp(hand[0],140,pulse),lerp(hand[1],-385,pulse)],bend:1};
   p1.lean+=9*pulse;
   p2.lean-=14*reacting;
-  p2.head-=8*reacting;
+  p2.head=(p2.head ?? 0)-8*reacting;
   p2.arms=[{ang:[10+34*reacting,15+22*reacting]},{ang:[-5+42*reacting,14+30*reacting]}];
   return <g>
     <Actor pose={p1} look={lookOf(a)} expr="focused" gaze={[1,0]} t={t} seed={seed} x={x} y={y} s={s} face={dir as 1|-1}/>
@@ -491,6 +507,7 @@ export const ACTOR_MORE: Record<string, (a: Action, t: number) => React.ReactNod
   actor_crouch: (a, t) => actorReaction(a as AX, t),
   actor_exchange: (a, t) => actorExchange(a as AX, t),
   actor_meet: (a, t) => actorExchange(a as AX, t),
+  actor_handshake: (a, t) => actorExchange(a as AX, t),
   actor_enter_vehicle: (a, t) => actorVehicle(a as AX, t),
   actor_exit_vehicle: (a, t) => actorVehicle(a as AX, t),
   actor_contact_reaction: (a, t) => actorContact(a as AX, t),

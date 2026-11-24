@@ -108,7 +108,7 @@ ACTION_FUNCTIONS = {
         "actor_phone", "actor_point", "actor_read", "actor_write",
         "actor_work", "actor_look", "actor_sit", "actor_door",
         "actor_window", "actor_examine", "actor_react", "actor_raise_hands",
-        "actor_crouch", "actor_exchange", "actor_meet", "actor_enter_vehicle", "actor_exit_vehicle", "actor_contact_reaction", "actor_offscreen_impact", "figure_walk", "figures_cross",
+        "actor_crouch", "actor_exchange", "actor_meet", "actor_handshake", "actor_enter_vehicle", "actor_exit_vehicle", "actor_contact_reaction", "actor_offscreen_impact", "figure_walk", "figures_cross",
         "rotary_dial", "document_slide", "letter_unfold", "date_stamp",
         "evidence_seal", "cipher_reveal", "object_drop", "door_open",
         "grate_open", "painting_lift", "painting_hide", "vehicle_pass",
@@ -116,6 +116,7 @@ ACTION_FUNCTIONS = {
     }),
 }
 ACTION_PHRASES = {
+    "actor_handshake": r"\b(?:shook hands|handshake|shake hands|shaking hands)\b",
     "actor_contact_reaction": r"\b(?:pushed|shoved|confronted|struggled|recoiled)\b",
     "actor_offscreen_impact": r"\b(?:shot|gunshot|bang|impact|heard|struck)\b",
     "actor_enter_vehicle": r"\b(?:entered|got in|climbed in|boarded|stepped into)\b",
