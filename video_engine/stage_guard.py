@@ -195,6 +195,62 @@ def _overlap(p: tuple[float, float], q: tuple[float, float]) -> bool:
     return p[0] < q[1] + GAP and q[0] < p[1] + GAP
 
 
+def _free_actor_span(a: dict, kept: list[dict], solids, csol, floor: float) -> bool:
+    """Check the corrected placement against other people AND physical props."""
+    span = _span(a)
+    if any(_overlap(span, _span(k)) for k in kept):
+        return False
+    obstacles = [(lo, hi) for lo, hi, _ in solids]
+    obstacles += [(lo, hi) for lo, hi, depth, _ in csol
+                  if float(a.get("y", floor)) < depth + .012]
+    return all(span[1] <= lo or span[0] >= hi for lo, hi in obstacles)
+
+
+def _repair_secondary(a: dict, kept: list[dict], solids, csol, floor: float) -> bool:
+    """Keep secondary performers when there is a safe lane; never move a
+    hand-bound action away from its physical target or reverse a walk."""
+    if a["type"] in OBJECT_BOUND:
+        return False
+    original = float(a.get("x", .4))
+    h = _half(a)
+    lo, hi = X_MIN + h * .4, X_MAX - h * .4
+    # A small rounding margin ensures that serializing coordinates cannot
+    # put otherwise valid placements back inside the other actor's span.
+    margin = GAP + .002
+    bounds = [_span(k) for k in kept]
+    if a["type"] in ("actor_walk", "actor_run") and a.get("x2") is not None:
+        target = float(a["x2"])
+        if not lo <= original <= hi:
+            return False
+        stop = target
+        for left, right in bounds:
+            if left - margin - h < original < right + margin + h:
+                return False
+            if target > original and original <= left - margin - h:
+                stop = min(stop, left - margin - h)
+            elif target < original and original >= right + margin + h:
+                stop = max(stop, right + margin + h)
+        # A meaningful shortened walk is preferable to losing a performer.
+        if abs(stop - original) < .035:
+            return False
+        trial = dict(a, x2=round(stop, 3))
+        if not _free_actor_span(trial, kept, solids, csol, floor):
+            return False
+        a.update(trial)
+        return True
+    if a["type"] in MOVING:
+        return False
+    # Search the full valid width, nearest first, rather than only trying
+    # two positions beside the first conflicting person.
+    candidates = [round(lo + (hi - lo) * i / 100, 4) for i in range(101)]
+    for x in sorted(candidates, key=lambda v: abs(v - original)):
+        trial = dict(a, x=x)
+        if _free_actor_span(trial, kept, solids, csol, floor):
+            a.update(trial)
+            return True
+    return False
+
+
 def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: str = "", set_anchors: dict | None = None) -> tuple[dict | None, list[str]]:
     if not isinstance(anim, dict) or not anim.get("actions"):
         return anim, []
@@ -310,24 +366,16 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
             a["_drop"] = True
             continue
         clash = [k for k in kept if _overlap(_span(a), _span(k))]
-        if clash and a["type"] not in MOVING:
-            other = _span(clash[0])
-            mine = _span(a)
-            w = mine[1] - mine[0]
-            right, left = other[1] + GAP + w / 2, other[0] - GAP - w / 2   # centro posible a cada lado
-            lo, hi = X_MIN + _half(a) * 0.4, X_MAX - _half(a) * 0.4
-            cands = [c for c in (right, left) if lo <= c <= hi]
-            if cands:
-                nx = min(cands, key=lambda c: abs(c - float(a.get("x", 0.5))))
-                notes.append(f"{sid}: {a['type']} solapaba a otra persona en x={float(a.get('x', 0.5)):.2f} → {nx:.2f}")
-                a["x"] = round(nx, 3)
-                towards = 1 if float(clash[0].get("x", 0.5)) > a["x"] else -1
-                if a["type"] == "actor_point":
-                    a["face"] = towards                    # señalar: la única acción que mira al otro
-                elif int(clash[0].get("face", 1)) == -towards:
-                    a["face"] = -towards                   # el otro le mira: este mira al mismo lado (nunca cara a cara)
-                else:
-                    a["face"] = int(clash[0].get("face", 1))
+        if clash:
+            old_x, old_x2 = a.get("x"), a.get("x2")
+            if _repair_secondary(a, kept, solids, csol, floor):
+                notes.append(f"{sid}: {a['type']} recolocado sin solape: {old_x}/{old_x2} → {a.get('x')}/{a.get('x2')}")
+                if a["type"] not in MOVING:
+                    towards = 1 if float(clash[0].get("x", .5)) > a["x"] else -1
+                    if a["type"] == "actor_point":
+                        a["face"] = towards
+                    else:
+                        a["face"] = int(clash[0].get("face", 1))
                 clash = [k for k in kept if _overlap(_span(a), _span(k))]
         if clash:
             notes.append(f"{sid}: {a['type']} quitado (su recorrido se cruza con otra persona)")
