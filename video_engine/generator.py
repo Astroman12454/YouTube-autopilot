@@ -191,7 +191,7 @@ def audio_led_timing(sb, plan, cfg, run_dir, allow_fallback, log, state, manifes
 
     Escenas sin segmento (p. ej. un rótulo final mudo) conservan su duración.
     """
-    from .narration import _single_call_segments
+    from .narration import _single_call_segments, measured_cue_holds
     from .voice import audio_duration
 
     segs = sb["narration"]["segments"]
@@ -205,6 +205,8 @@ def audio_led_timing(sb, plan, cfg, run_dir, allow_fallback, log, state, manifes
                                                 state.data["stages"].get("voice", {}))
     engines = [used] * len(files)
     state.mark_stage("voice", mode="segments", engines=engines, single_call=True, cut=method)
+    rows = json.loads((work / "words.json").read_text(encoding="utf-8"))
+    cue_holds, _ = measured_cue_holds(sb, rows)
     durs = [audio_duration(f) for f in files]
     from .shot_pacing import choose_shot_pace
     scenes_by_id = {s["scene_id"]: s for s in sb["scenes"]}
@@ -214,7 +216,8 @@ def audio_led_timing(sb, plan, cfg, run_dir, allow_fallback, log, state, manifes
         n = len(by_scene.get(sp.scene_id, []))
         speech_durations = durs[k:k + n]
         k += n
-        pace = choose_shot_pace(sb, scenes_by_id[sp.scene_id], speech_durations)
+        pace = choose_shot_pace(sb, scenes_by_id[sp.scene_id], speech_durations,
+                                cue_floor_s=cue_holds.get(sp.scene_id, 0.0))
         # Flexible procedural provider: each scene's true duration is
         # whatever is needed to speak AND read, not a 6s fixed cut.
         sp.duration_s = pace.duration_s

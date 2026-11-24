@@ -124,6 +124,53 @@ def _cut(src: Path, start: float, end: float, dest: Path) -> Path:
     return dest
 
 
+def measured_cue_holds(sb: dict, rows: list[dict]) -> tuple[dict, list[str]]:
+    """Check each trigger against the WAV alignment and reserve time after it."""
+    if not (sb.get("provenance") or {}).get("narration_visual_lock_required"):
+        return {}, []
+
+    from .narration_choreography import MIN_HOLD_S, TRANSITION_S, _at, _items
+
+    scenes = {scene["scene_id"]: scene for scene in sb["scenes"]}
+    holds, missing = {}, []
+    for row in rows:
+        sid = row["scene_id"]
+        items = _items(row["words"])
+        confirmed = set(row["confirmed_indices"])
+        cursor = 0
+        beats = (scenes[sid].get("narration_visual_lock") or {}).get("beats") or []
+        for beat in beats:
+            phrase = beat["quote"]
+            match = _at(items, phrase, after=cursor)
+            if match is None:
+                missing.append(f"{sid}: {phrase}")
+                break
+            start, cursor = match
+            for anchor in beat.get("anchors") or []:
+                trigger = anchor.get("trigger")
+                found = _at(items[:cursor], trigger, after=start) if trigger else (start, start + 1)
+                if found is None or any(items[i]["word_index"] not in confirmed
+                                        for i in range(*found)):
+                    missing.append(f"{sid}: {trigger or phrase}")
+                    continue
+                floor = SEGMENT_LEAD_S + items[found[0]]["t"] + TRANSITION_S + MIN_HOLD_S
+                holds[sid] = max(holds.get(sid, 0.0), floor)
+    return holds, missing
+
+
+def _aligned_segment_words(usable, counts, bounds, timed, direct_indices):
+    rows, idx = [], 0
+    for seg, n, (start, _end) in zip(usable, counts, bounds):
+        rows.append({
+            "scene_id": seg["scene_id"],
+            "words": [[round(max(0.0, w[0] - start), 3), w[2]]
+                      for w in timed[idx:idx + n]],
+            "confirmed_indices": [j for j in range(n) if idx + j in direct_indices],
+        })
+        idx += n
+    return rows
+
+
 def _single_call_segments(sb, cfg, work_dir: Path, usable: list, allow_fallback: bool, log, cached: dict):
     from .subtitles import word_timings
 
@@ -133,30 +180,39 @@ def _single_call_segments(sb, cfg, work_dir: Path, usable: list, allow_fallback:
         used = cached["engines"][0]
     else:
         full, used = synthesize(sb, cfg, full, allow_fallback, log, text=full_text)
-    timed, method = word_timings(full, full_text, cfg, log, use_whisper=used != "silence")
-    require_verified_alignment(
-        sb, method, len(getattr(word_timings, "last_direct_match_indices", [])),
-        len(full_text.split()))
     counts = [len(seg["text"].split()) for seg in usable]
-    bounds = segment_bounds(counts, timed, audio_duration(full))
+    duration = audio_duration(full)
+
+    def align_take(alignment_cfg):
+        timed, method = word_timings(full, full_text, alignment_cfg, log,
+                                     use_whisper=used != "silence")
+        direct = set(getattr(word_timings, "last_direct_match_indices", [])) if method == "whisper" else set()
+        bounds = segment_bounds(counts, timed, duration)
+        rows = _aligned_segment_words(usable, counts, bounds, timed, direct)
+        _, missing = measured_cue_holds(sb, rows)
+        return method, direct, bounds, rows, missing
+
+    method, direct, bounds, rows, missing = align_take(cfg)
+    strict = (sb.get("provenance") or {}).get("narration_visual_lock_required")
+    if strict and used != "silence" and (missing or len(direct) < .8 * sum(counts)):
+        subtitles_cfg = cfg["subtitles"]
+        retry_model = subtitles_cfg.get("whisper_retry_model", "small.en"
+                                       if subtitles_cfg.get("language") == "en" else "small")
+        if retry_model != subtitles_cfg["whisper_model"]:
+            log.log("voice_alignment_retry", model=retry_model, missing_cues=missing)
+            retry_cfg = {**cfg, "subtitles": {**subtitles_cfg, "whisper_model": retry_model}}
+            retry = align_take(retry_cfg)
+            if (bool(retry[4]), len(retry[4]), -len(retry[1])) < (bool(missing), len(missing), -len(direct)):
+                method, direct, bounds, rows, missing = retry
+
+    require_verified_alignment(sb, method, len(direct), sum(counts))
+    if missing:
+        log.log("voice_cues_unverified", missing_cues=missing)
+        raise RuntimeError("VOICE_CUES_UNVERIFIED: " + "; ".join(missing))
     files = [_cut(full, st, en, work_dir / f"seg_{i + 1:02d}_{seg['scene_id']}.wav")
              for i, (seg, (st, en)) in enumerate(zip(usable, bounds))]
     log.log("voice_single_call", engine=used, cut=method, bounds=[(round(a, 2), round(b, 2)) for a, b in bounds])
-    # Capture only DIRECT Whisper matches. Interpolated words can be valid
-    # subtitles but must never trigger a claim-specific camera reveal.
-    direct_indices = set(getattr(word_timings, "last_direct_match_indices", [])) if method == "whisper" else set()
-    # marcas por palabra relativas al inicio de cada corte: el director de animación sincroniza acciones con ellas
-    words, idx = [], 0
-    for seg, n, (st, _en) in zip(usable, counts, bounds):
-        words.append({"scene_id": seg["scene_id"],
-                      "words": [[round(max(0.0, w[0] - st), 3), w[2]] for w in timed[idx:idx + n]],
-                      "confirmed_indices": [j for j in range(n)
-                                            if idx + j in direct_indices]})
-        idx += n
-    try:
-        (work_dir / "words.json").write_text(json.dumps(words, ensure_ascii=False), encoding="utf-8")
-    except Exception:  # noqa: BLE001 — opcional
-        pass
+    (work_dir / "words.json").write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
     return files, used, method
 
 

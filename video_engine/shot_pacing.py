@@ -128,7 +128,8 @@ def reading_floor(sb: dict, scene: dict) -> float:
     return 0.0
 
 
-def choose_shot_pace(sb: dict, scene: dict, speech_durations_s: list[float]) -> ShotPace:
+def choose_shot_pace(sb: dict, scene: dict, speech_durations_s: list[float],
+                     *, cue_floor_s: float = 0.0) -> ShotPace:
     """Make an individual shot 3, 5, 7.5, 9s... when the content warrants it.
 
     The scene's previous duration_s is only a planning placeholder in
@@ -142,7 +143,7 @@ def choose_shot_pace(sb: dict, scene: dict, speech_durations_s: list[float]) -> 
         speech += BETWEEN_SEGMENTS_S * (len(speech_durations_s) - 1)
     narration_floor = (max(MIN_SHOT_S, speech + LEAD_S + TAIL_S)
                        if speech_durations_s else max(MIN_SHOT_S, float(scene.get("duration_s") or MIN_SHOT_S)))
-    reading = reading_floor(sb, scene)
+    reading = max(reading_floor(sb, scene), cue_floor_s)
     pace = scene.get("pacing") or {}
     authored = float(pace.get("min_readable_s") or 0.0)
     if authored and not 2 <= authored <= MAX_SHOT_S:

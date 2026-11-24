@@ -369,3 +369,30 @@ def test_actor_action_without_real_authoring_is_not_visual_proof():
                  confirmed_by_scene={"s01":set(range(5))})
     assert "NVL_NOT_RENDERED" in codes(report)
     assert sb==before
+
+
+def test_measured_reading_floor_and_missing_spoken_trigger():
+    from video_engine.narration import measured_cue_holds
+
+    storyboard = {
+        "provenance": {"narration_visual_lock_required": True},
+        "scenes": [{
+            "scene_id": "s01",
+            "narration_visual_lock": {"beats": [{
+                "quote": "That street did not exist.",
+                "anchors": [{"trigger": "did not exist"}],
+            }]},
+        }],
+    }
+    row = {
+        "scene_id": "s01",
+        "words": [[0.1, "That"], [0.3, "street"], [1.5, "did"],
+                  [1.6, "not"], [1.8, "exist."]],
+        "confirmed_indices": [0, 1, 2, 3, 4],
+    }
+    holds, missing = measured_cue_holds(storyboard, [row])
+    assert round(holds["s01"], 2) == 2.59
+    assert not missing
+
+    row["confirmed_indices"].remove(3)
+    assert measured_cue_holds(storyboard, [row]) == ({}, ["s01: did not exist"])
