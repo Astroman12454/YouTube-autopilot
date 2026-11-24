@@ -29,6 +29,14 @@ from .validate import StoryboardError, load_storyboard, validate_storyboard
 from .narration import build_narration
 
 AMBIENT_VOLUME = 0.6
+REVIEWABLE_CHOREOGRAPHY = frozenset({
+    "CHOREO_NO_READING_HOLD",
+    "CHOREO_OVERLAP",
+    "CHOREO_GESTURE_DESYNC",
+    "CHOREO_CAMERA_CONFLICT",
+    "CHOREO_NO_FOCUS",
+    "CHOREO_CAMERA_KEYS",
+})
 
 
 def build_prompt(sb: dict, scene: dict) -> str:
@@ -730,12 +738,19 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         confirmed_by_scene=load_confirmed_indices(run_dir / "work" / "words.json"),
         protected_scene_ids=_authored, lead=SEGMENT_LEAD_S)
     manifest["word_choreography"] = word_choreography
-    if word_choreography["blocking"] and provider.name != "mock":
-        manifest["errors"] = [
-            f"{x['code']}: {x['scene_id']}: {x['detail']}"
-            for x in word_choreography["blocking"]]
-        log.log("word_choreography_block", errors=manifest["errors"])
-        return finish("review_required")
+    choreography_issues = word_choreography["blocking"]
+    if choreography_issues and provider.name != "mock":
+        details = [f"{x['code']}: {x['scene_id']}: {x['detail']}"
+                   for x in choreography_issues]
+        if any(x["code"] not in REVIEWABLE_CHOREOGRAPHY for x in choreography_issues):
+            manifest["errors"] = details
+            log.log("word_choreography_block", errors=details)
+            return finish("review_required")
+        # apply_choreography is atomic. A polish issue leaves the authored
+        # motion and its existing audio cues intact for the review export.
+        word_choreography["rendered_with_authored_timing"] = True
+        manifest["warnings"].extend(details)
+        log.log("word_choreography_review", warnings=details)
 
     # The narrator determines *cuts between shots* too. Film grammar uses
     # clean hard cuts by default; only independently sourced time jumps can
@@ -971,7 +986,8 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     manifest["ready_for_publish"] = bool(qa["passed"] and provider.name != "mock" and not fallback
                                          and not nar.overflow and "extra_speech" not in manifest["voice"]
                                          and len(set(nar.engines)) == 1
-                                         and manifest["visual_gate"]["passed"])
+                                         and manifest["visual_gate"]["passed"]
+                                         and not word_choreography.get("rendered_with_authored_timing"))
     import os as _os
     if _os.environ.get("ORYNAX_EXPERIMENTAL") in ("1", "true"):
         # piloto/experimento: nunca publicable, aunque pase todos los controles

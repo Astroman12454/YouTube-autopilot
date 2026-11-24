@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import json
+import os
 
 import subprocess
 from dataclasses import dataclass, field
@@ -176,7 +177,14 @@ def _single_call_segments(sb, cfg, work_dir: Path, usable: list, allow_fallback:
 
     full_text = " ".join(seg["text"] for seg in usable)
     full = work_dir / "narration_single.wav"
-    if cached.get("single_call") and full.exists() and cached.get("engines"):
+    supplied_wav = os.environ.get("ORYNAX_EXISTING_NARRATION_WAV")
+    if supplied_wav:
+        full = Path(supplied_wav)
+        if not full.is_file():
+            raise RuntimeError(f"VOICE_WAV_NOT_FOUND: {full}")
+        used = os.environ.get("ORYNAX_EXISTING_NARRATION_ENGINE") or "existing_wav"
+        log.log("voice_reused_wav", engine=used)
+    elif cached.get("single_call") and full.exists() and cached.get("engines"):
         used = cached["engines"][0]
     else:
         full, used = synthesize(sb, cfg, full, allow_fallback, log, text=full_text)
