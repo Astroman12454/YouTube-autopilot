@@ -276,8 +276,15 @@ def audit(storyboard: dict) -> dict:
                 "No source-backed timeline, geographic orientation or relationship diagram.",
                 "Use an attributed map, chronology or verified facts relationship diagram."))
         if longest_reconstruction_run > 3:
+            # A sourced character action is not an atmospheric filler.
+            # Preserve the existing block for long scenery-only sequences;
+            # leave genuinely performed scenes to the owner's visual review.
+            acted = [s for s in scenes if s.get("shot_type") == "reconstruction_3d"]
+            all_acted = bool(acted) and all(
+                (s.get("staging") or {}).get("visual_action", {}).get("source_checked")
+                and _actions(s) for s in acted)
             issues.append(_issue(
-                "VSEQ_RECON_RUN", str(scenes[-1].get("scene_id")), "review",
+                "VSEQ_RECON_RUN", str(scenes[-1].get("scene_id")), "review" if all_acted else "blocking",
                 f"{longest_reconstruction_run} reconstruction shots in a row; "
                 "the investigation stops being visually explained.",
                 "Interleave explanatory sequences where the narration actually introduces evidence."))
