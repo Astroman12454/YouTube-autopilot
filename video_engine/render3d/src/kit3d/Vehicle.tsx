@@ -43,8 +43,8 @@ export function occupantState(s:VehicleSpec,o:OccupantSpec,t:number){
  const moving=Boolean(s.travel&&t>s.travel.at&&t<s.travel.at+s.travel.duration);
  const front=o.seat==="driver"||o.seat==="passenger";
  if(moving||!front)u=1;
- const q=M.smooth(clamp((u-.20)/.63)),entry=u<=.20?outside:q<.48?lerp3(outside,threshold,q/.48):lerp3(threshold,seat,(q-.48)/.52);
- return {pos:localToWorld(s,t,entry),seated:M.smooth(clamp((u-.26)/.48)),inside:u>=.83,side};
+ const q=M.smooth(clamp((u-.25)/.50)),entry=u<=.25?outside:q<.48?lerp3(outside,threshold,q/.48):lerp3(threshold,seat,(q-.48)/.52);
+ return {pos:localToWorld(s,t,entry),seated:M.smooth(clamp((u-.26)/.48)),inside:u>=.75,side};
 }
 
 const Box:React.FC<{p:Vec3;size:Vec3;c:string;round?:number;metal?:boolean}>=({p,size,c,round=0,metal=false})=>{
