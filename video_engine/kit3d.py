@@ -60,7 +60,7 @@ SPECIAL_SURFACES={"counter":(1.85,1.06,.68),"chess_table":(.83,.84,.83),"garage_
 
 def _layout(st):
     spec=st["spec"]
-    layout={k:[] for k in ("desks","chairs","doors","phones","objects","vehicles")}
+    layout={k:[] for k in ("desks","chairs","doors","phones","objects","vehicles","mechanisms")}
     exterior=spec.get("kind")=="exterior"
     pieces=[]
     surfaces=[]
@@ -114,6 +114,25 @@ def _typing(st,a=None):
     return bool((cue.get("source_checked") and re.search(r"\b(?:type[ds]?|typing|typewriter)\b",str(cue.get("trigger","")),re.I))
                 or (a or {}).get("kind")=="typewriter")
 
+FIXTURE_KINDS={"window","shutter_window","filing_cabinet","rustic_chest"}
+
+def _opening_fixture(st,action_type):
+    """Use only a source-checked opening cue with a named physical subject."""
+    cue=st.get("visual_action") or {}
+    if cue.get("source_checked") is not True or cue.get("type")!=action_type:
+        return None
+    trigger=str(cue.get("trigger") or "")
+    if not re.search(r"\b(?:open(?:ed|ing|s)?|pulled open|lifted the lid)\b",trigger,re.I):
+        return None
+    if action_type not in ("actor_window","actor_examine","actor_door"):
+        return None
+    primary=(st.get("brief") or {}).get("primary_subject")
+    if primary in FIXTURE_KINDS:return {primary}
+    if action_type=="actor_window":return {"window","shutter_window"}
+    if re.search(r"\b(?:drawer|cabinet)\b",trigger,re.I):return {"filing_cabinet"}
+    if re.search(r"\b(?:chest|lid|trunk)\b",trigger,re.I):return {"rustic_chest"}
+    return None
+
 def preflight(sb):
     """Cheap compatibility check before the existing paid voice step."""
     errors=[]
@@ -147,8 +166,14 @@ def preflight(sb):
             if requested & {"actor_enter_vehicle","actor_exit_vehicle"} and len(layout["vehicles"])!=1:
                 errors.append(f"{sid}: boarding requires one physical sedan")
             needs={"actor_phone":"phones","actor_take":"objects","actor_write":"objects","actor_door":"doors","actor_sit":"chairs"}
+            for action in requested:
+                fixtures=_opening_fixture(st,action)
+                if fixtures:
+                    matches=[p for p in _layout(st)[1]["pieces"] if p["kind"] in fixtures]
+                    if len(matches)!=1:errors.append(f"{sid}: opening needs one identified physical fixture")
             for action,bucket in needs.items():
-                if action in requested and not layout.get(bucket) and not (action=="actor_write" and _typing(st)):errors.append(f"{sid}: {action} lacks physical {bucket}")
+                if action in requested and not layout.get(bucket) and not (action=="actor_write" and _typing(st)) and not _opening_fixture(st,action):
+                    errors.append(f"{sid}: {action} lacks physical {bucket}")
         if missing or actions:
             errors.append(f"{sid}: kit needs models {sorted(missing)} or actions {sorted(actions)}")
         ids={f.get("cast_id") for f in st.get("figures",[])}
@@ -215,6 +240,9 @@ def events_for_cast(cast,duration,woodland):
                 add("car_hinge",at+.12*d,-19,pan)
                 add("seat_contact",at+(.70 if typ=="enter_vehicle" else .30)*d,-21,pan)
                 add("car_latch",at+.97*d,-19,pan)
+            elif typ=="open_fixture":
+                add("lid_latch",at+.28*d,-22,pan)
+                add("lid_creak" if a.get("fixtureLow") else "door_creak",at+.36*d,-19,pan)
             elif typ=="raise_hands":add("cloth_rustle",at+.2*d,-25,pan)
             elif typ=="write":
                 # CardActor's pen has a sin(phase.u*36) stroke: 36 radians
@@ -259,6 +287,8 @@ def compile_episode(sb,durations):
             origin=[x,0,z];pos=origin[:];track=[];held_resource=None;held_kind=None
             for a in acts:
                 typ=ACTIONS[a["type"]]
+                fixture_kinds=_opening_fixture(st,a["type"])
+                if fixture_kinds:typ="open_fixture"
                 if typ=="write" and _typing(st,a):typ="type"
                 if typ=="give" and a.get("_partner"):typ="receive"
                 if typ=="talk" and a.get("_partner"):typ="listen"
@@ -284,6 +314,25 @@ def compile_episode(sb,durations):
                     vx,vy,vz=v["position"];lx=side*1.48;lz=.19
                     origin=[vx+lx*math.cos(heading)+lz*math.sin(heading),vy,vz-lx*math.sin(heading)+lz*math.cos(heading)]
                     pos=origin[:];action["resourceId"]=v["id"];action["target"]=v["position"]
+                if typ=="open_fixture":
+                    pieces=[p for p in (authored or {}).get("pieces",[]) if p["kind"] in fixture_kinds]
+                    if len(pieces)!=1:raise ValueError(f"{sid}: ambiguous fixture opening")
+                    p=pieces[0]
+                    if p.get("openingAction"):raise ValueError(f"{sid}: fixture already has an opening cue")
+                    px,py,pz=p["position"];scale=p.get("scale",1)
+                    k=p["kind"]
+                    offset={"filing_cabinet":(0,1.18,.282),"rustic_chest":(0,.50,.24),
+                            "window":(.51,0,.09),"shutter_window":(.51,0,.09)}[k]
+                    target=[px+offset[0]*scale,py+offset[1]*scale,pz+offset[2]*scale]
+                    side=1 if pos[0]<target[0] else -1
+                    # Stand beside, not directly inside the opening mechanism.
+                    approach=[target[0]-side*.27,0,target[2]+(.50 if k=="filing_cabinet" else .38)]
+                    action.update(resourceId=p["id"],target=target,facing=side)
+                    if k=="rustic_chest":action["fixtureLow"]=True
+                    if not track:origin=approach;pos=approach
+                    elif math.dist(pos,approach)>.35:raise ValueError(f"{sid}: fixture requires authored approach")
+                    p["openingAction"]=action
+                    layout["mechanisms"].append({"id":p["id"],"kind":k,"position":p["position"],"scale":scale,"actorId":cid,"action":action})
                 if typ in ("point","look","inspect"):
                     if recipe=="hollow_woodland":action["target"]=[2.15,1.66,-.25]
                     else:
