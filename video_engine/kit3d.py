@@ -140,22 +140,34 @@ def events_for_cast(cast,duration,woodland):
         if 0 <= at < duration:
             events.append({"sound":sound,"at":round(at,4),"gain_db":gain,"pan":pan})
     for c in cast:
-        a=c["action"]
-        typ=a["type"];at=a["at"];d=a["duration"]
-        pan=max(.15,min(.85,.5+c["start"][0]/10))
-        if typ in ("walk","run","carry") and a.get("to"):
-            dist=math.hypot(a["to"][0]-c["start"][0],a["to"][2]-c["start"][2])
-            step=.64 if typ=="run" else .42
-            for n in range(1,min(36,int(dist/step))+1):
-                add("footstep_soft" if woodland else "footstep_wood",at+d*_inverse_smooth(n*step/dist),-20,pan)
-        elif typ=="read": add("paper_unfold",at+.18*d,-18,pan)
-        elif typ=="phone": add("handset_lift",at+.40*d,-20,pan)
-        elif typ=="open_door": add("door_creak",at+.32*d,-16,pan)
-        elif typ=="take": add("paper_slide",at+.40*d,-18,pan)
-        elif typ=="sit": add("seat_contact",at+.90*d,-21,pan)
-        elif typ=="write":
-            for n in range(1,min(18,int(d*5.7))+1):
-                add("pen_scratch",at+n*d/(max(1,int(d*5.7))),-22,pan)
+        origin=c["start"]
+        for a in c.get("track") or [c["action"]]:
+            typ=a["type"];at=a["at"];d=a["duration"]
+            pan=max(.15,min(.85,.5+origin[0]/10))
+            if typ in ("walk","run","carry") and a.get("to"):
+                dist=math.hypot(a["to"][0]-origin[0],a["to"][2]-origin[2])
+                step=.64 if typ=="run" else .42
+                for n in range(1,min(36,int(dist/step))+1):
+                    add("footstep_soft" if woodland else "footstep_wood",at+d*_inverse_smooth(n*step/dist),-20,pan)
+                origin=a["to"]
+            elif typ=="read": add("paper_unfold",at+.18*d,-18,pan)
+            elif typ=="phone": add("handset_lift",at+.40*d,-20,pan)
+            elif typ=="open_door": add("door_creak",at+.32*d,-16,pan)
+            elif typ=="take":
+                add("paper_slide" if a.get("prop") in ("paper","book","envelope") else "cloth_rustle",at+.40*d,-18,pan)
+            elif typ=="sit":
+                add("chair_shift",at+.38*d,-23,pan)
+                add("seat_contact",at+.90*d,-21,pan)
+            elif typ=="stand": add("chair_shift",at+.38*d,-23,pan)
+            elif typ in ("handshake","give"):
+                add("cloth_rustle" if typ=="handshake" else "paper_handling",at+.50*d,-23,pan)
+            elif typ=="crouch":add("cloth_rustle",at+.20*d,-25,pan)
+            elif typ=="write":
+                # CardActor's pen has a sin(phase.u*36) stroke: 36 radians
+                # across the complete action, not 36 radians every second.
+                for n in range(1,6):
+                    u=n*2*math.pi/36
+                    if u<1:add("pen_scratch",at+d*u,-22,pan)
     return sorted(events,key=lambda x:x["at"])
 
 def compile_episode(sb,durations):
@@ -188,6 +200,8 @@ def compile_episode(sb,durations):
             acts=sorted(acts or [{"type":"actor_idle","at":0}],key=lambda a:float(a.get("at",0)))
             x=(-3.1+i*1.05) if kind=="approach" else (-2.10+i*1.05) if kind=="discovery" else (-.95+i*1.8)
             z=.35+(i%2)*.32
+            paired=any(a["type"] in ("actor_handshake","actor_exchange","actor_meet") for a in acts)
+            if paired and len(ordered)==2:x=(-.46 if i==0 else .46);z=.5
             origin=[x,0,z];pos=origin[:];track=[]
             for a in acts:
                 typ=ACTIONS[a["type"]]
@@ -205,7 +219,7 @@ def compile_episode(sb,durations):
                     else:raise ValueError(f"{sid}: no authored 3D target")
                 if typ in ("talk","handshake","give","receive"):
                     if len(ordered)!=2:raise ValueError(f"{sid}: paired interaction needs exactly two cast members")
-                    action["target"]=[-.05,1.17,.5] if typ!="talk" else [-.95+(1-i)*1.8,1.5,.5]
+                    action["target"]=[0,1.17,.5] if typ!="talk" else [(-.46 if i else .46) if paired else (-.95+(1-i)*1.8),1.5,.5]
                     if typ in ("give","receive"):action["prop"]="paper"
                 if typ=="read":action["prop"]="paper"
                 if typ in ("phone","take","write","open_door","sit"):
