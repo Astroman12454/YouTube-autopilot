@@ -973,11 +973,11 @@
         "brief": {
           "primary_subject": "figures"
         },
-        "actor_action": {
+        "visual_action": {
           "type": "actor_read",
-          "kind": "papers",
-          "at": 0.2,
-          "dur": 2
+          "claim_id": "c06",
+          "trigger": "read",
+          "source_checked": true
         }
       }
     },
