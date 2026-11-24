@@ -11,11 +11,14 @@ import { FrameSequence2D, FrameSequence2DProps } from "./FrameSequence2D";
 
 import { WoodlandPilot, WoodlandPilotProps } from "./kit3d/WoodlandPilot";
 import { KitScene, KitSceneProps, defaultKitProps } from "./kit3d/KitScene";
+import { ShotSequence, ShotSequenceProps, defaultShotSequence, sequenceFrames } from "./kit3d/ShotSequence";
 
 const FPS = 30;
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="KitShotSequence" component={ShotSequence} fps={FPS} width={1080} height={1920} durationInFrames={150}
+      defaultProps={defaultShotSequence} calculateMetadata={({props}:{props:ShotSequenceProps})=>({durationInFrames:sequenceFrames(props.shots,FPS)})}/>
     <Composition id="KitScene" component={KitScene} fps={FPS} width={1080} height={1920} durationInFrames={150}
       defaultProps={defaultKitProps} calculateMetadata={({props}:{props:KitSceneProps})=>({durationInFrames:Math.round(props.duration_s*FPS)})}/>
     <Composition id="WoodlandKitPilot" component={WoodlandPilot} fps={FPS} width={1080} height={1920}
