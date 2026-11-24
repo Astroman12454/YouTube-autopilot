@@ -9,10 +9,15 @@ import { Still2D, Still2DProps } from "./Still2D";
 import { Lottie2D, Lottie2DProps } from "./Lottie2D";
 import { FrameSequence2D, FrameSequence2DProps } from "./FrameSequence2D";
 
+import { WoodlandPilot, WoodlandPilotProps } from "./kit3d/WoodlandPilot";
+
 const FPS = 30;
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="WoodlandKitPilot" component={WoodlandPilot} fps={FPS} width={1080} height={1920}
+      durationInFrames={150} defaultProps={{duration_s:5,mode:"discovery"} as WoodlandPilotProps}
+      calculateMetadata={({props}:{props:WoodlandPilotProps})=>({durationInFrames:Math.round(props.duration_s*FPS)})}/>
     <Composition
       id="Scene3D"
       component={Scene3D}
