@@ -52,9 +52,9 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
  const step=a.type==="run"?.64:.42,cycle=distance/(2*step),bob=life.bob*PIX+walkWeight*(a.type==="run"?9:4)*Math.sin(cycle*4*Math.PI)**2-drop;
  for(const side of [-1,1]){
   const ph=((cycle+(side===1?.5:0))%1+1)%1;
-  const swing=ph>=.5,phase=swing?(ph-.5)*2:ph*2;
-  const local=swing?lerp(-step/2,step/2,M.smooth(phase)):lerp(step/2,-step/2,phase);
-  const foot:Pt=[side*20+walkWeight*local*PIX,-8-walkWeight*(swing?Math.sin(phase*Math.PI)*28:0)];
+  const swing=ph>=.5,stepPhase=swing?(ph-.5)*2:ph*2;
+  const local=swing?lerp(-step/2,step/2,M.smooth(stepPhase)):lerp(step/2,-step/2,stepPhase);
+  const foot:Pt=[side*20+walkWeight*local*PIX,-8-walkWeight*(swing?Math.sin(stepPhase*Math.PI)*28:0)];
   const hip:Pt=[side*18,-190-bob];
   const knee:Pt=[lerp(hip[0],foot[0],.55)+phase.seated*58*(a.facing??1),-100+drop*.38-(swing?walkWeight*9:0)];
   limb(g,[hip,knee,foot],s.look.trousers??"#39372f",20);
