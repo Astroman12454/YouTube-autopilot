@@ -172,7 +172,9 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
         profile = job.extra.get("stickman_profile", "clean")
         props["stickman_profile"] = profile if profile in ("clean", "crime_noir", "documentary", "intense") else "clean"
     if comp == "Scene2D":
-        from ..camera_intent import fit_actor_camera
+        from ..camera_intent import fit_actor_camera, stickman_camera
+        if props.get("stickman") and not st.get("actor_camera"):
+            props["animation"] = stickman_camera(props["animation"], job.duration_s)
         props["animation"] = fit_actor_camera(props["animation"], job.duration_s, props["hook"])
     return comp, props
 

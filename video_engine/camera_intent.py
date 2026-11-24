@@ -150,6 +150,38 @@ def _fit_axis(low, high, pivot, screen_low, screen_high, scale, limit, preferred
     return offset, loss
 
 
+def stickman_camera(anim: dict | None, duration: float) -> dict | None:
+    """A content-led shot size, only on automatically directed actor shots.
+    Keep the entire movement envelope; never zoom into unknown geometry.
+    """
+    if not anim or anim.get("pattern") != "actor":
+        return anim
+    actors = [a for a in anim.get("actions", []) if str(a.get("type", "")).startswith("actor_")]
+    if len(actors) != 1:
+        return anim
+    a = actors[0]
+    typ = a["type"]
+    # Two performers and vehicles need context; a documented reaction or
+    # conversation can use a closer, slowly tightening composition.
+    if typ in ("actor_meet", "actor_exchange", "actor_handshake", "actor_enter_vehicle", "actor_exit_vehicle", "actor_contact_reaction"):
+        return anim
+    if typ not in ("actor_talk", "actor_react", "actor_look", "actor_idle"):
+        return anim
+    if duration < 2.5:
+        return anim
+    keys = anim.get("camera") or []
+    if not keys or any(k.get("ease") == "linear" for k in keys):
+        return anim
+    # Preserve timing, direction and the camera director's existing keys.
+    # The common fit below still protects the entire actor silhouette.
+    amount = .10 if typ == "actor_react" else .07 if typ in ("actor_talk", "actor_look") else .03
+    onset = max(0., min(duration, float(a.get("at") or 0.)))
+    return {**anim, "camera": [
+        {**k, "zoom": round(min(1.42, float(k.get("zoom", 1.08)) +
+                                amount * max(0., min(1., (float(k.get("t",0))-onset)/max(.8,duration-onset)))), 4)}
+        for k in keys]}
+
+
 def fit_actor_camera(anim: dict | None, duration: float, hook: bool = False) -> dict | None:
     """Reframe the full action envelope without changing actions or their cues.
 

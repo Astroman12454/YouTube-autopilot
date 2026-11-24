@@ -424,8 +424,8 @@ function actorExchange(a: AX, t: number) {
   const handover=io(seg(u,.43,.57));
   const px=lerp(c1[0],c2[0],handover),py=lerp(c1[1],c2[1],handover);
   return <g>
-    <Actor pose={p1} look={lookOf(a)} expr="focused" gaze={[1,.15]} talk={speak1>0? t*16:0} t={t} seed={seed} x={x} y={y} s={s} face={dir as 1|-1}/>
-    <Actor pose={p2} look={lookOf({...a,look:a.partner_look})} expr="focused" gaze={[1,.15]} talk={speak2>0? t*16:0} t={t} seed={seed+7} x={second} y={y} s={s} face={-dir as 1|-1}/>
+    <Actor pose={p1} look={lookOf(a)} expr="focused" gaze={[1,.15]} talk={speak1*Math.max(0,Math.sin(t*16))} t={t} seed={seed} x={x} y={y} s={s} face={dir as 1|-1}/>
+    <Actor pose={p2} look={lookOf({...a,look:a.partner_look})} expr="focused" gaze={[1,.15]} talk={speak2*Math.max(0,Math.sin(t*16+1.3))} t={t} seed={seed+7} x={second} y={y} s={s} face={-dir as 1|-1}/>
     {!meeting&&!handshake?<g transform={`translate(${px} ${py}) scale(${s*.7})`}><Prop kind={kind}/></g>:null}
   </g>;
 }
