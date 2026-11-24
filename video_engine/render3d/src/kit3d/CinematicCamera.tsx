@@ -7,7 +7,7 @@ import {EffectComposer,DepthOfField} from "@react-three/postprocessing";
 import * as THREE from "three";
 import {CameraKey,CameraOptions,Vec3,M,clamp,camFromKeys,lerp3} from "./motion";
 import {CardSpec,cardState} from "./CardActor";
-import {VehicleSpec,vehicleState,seatOrigin} from "./Vehicle";
+import {VehicleSpec,vehicleState,occupantState} from "./Vehicle";
 
 export type SubjectRef={kind:"point";position:Vec3}|{kind:"actor";id:string;offset?:Vec3}|{kind:"vehicle";id:string;offset?:Vec3};
 export type FollowCue={at:number;duration:number;subject:SubjectRef;offset?:Vec3;weight?:number;release?:number;mode?:"look"|"track"};
@@ -23,7 +23,7 @@ export function resolveSubject(ref:SubjectRef,t:number,cast:CardSpec[],vehicles:
  const actor=cast.find(c=>c.id===ref.id);
  if(!actor)return undefined;
  const v=vehicles.find(v=>v.occupants?.some(o=>o.actorId===ref.id)),seat=v?.occupants?.find(o=>o.actorId===ref.id);
- const p=v&&seat?seatOrigin(v,t,seat.seat):cardState(actor,t*fps,fps).pos;
+ const p=v&&seat?occupantState(v,seat,t).pos:cardState(actor,t*fps,fps).pos;
  return plus(p,ref.offset??[0,1.40*(actor.look.size??1),0]);
 }
 export function directedCamera(keys:CameraKey[],frame:number,fps:number,direction:CameraDirection={},cast:CardSpec[]=[],vehicles:VehicleSpec[]=[]){
