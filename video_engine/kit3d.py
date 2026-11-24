@@ -305,20 +305,33 @@ def compile_episode(sb,durations):
                     if abs(dx)<.025:raise ValueError(f"{sid}: movement absent for {cid}")
                     action["to"]=[pos[0]+dx*7,0,pos[2]]
                 if typ in ("enter_vehicle","exit_vehicle"):
-                    if len(layout.get("vehicles",[]))!=1 or len(acts)!=1:
-                        raise ValueError(f"{sid}: boarding needs one sedan and a dedicated action")
+                    if len(layout.get("vehicles",[]))!=1:
+                        raise ValueError(f"{sid}: boarding needs an identified sedan")
                     v=layout["vehicles"][0]
-                    if v.get("occupants"):raise ValueError(f"{sid}: multiple boarding occupants not yet supported")
                     if dur<1.2:raise ValueError(f"{sid}: boarding duration too short")
+                    occupants=v.setdefault("occupants",[])
                     heading=v.get("heading",0)
-                    side=-1 if math.sin(heading)>=0 else 1
-                    seat="driver" if side==-1 else "passenger"
-                    cue={"at":at,"duration":dur}
-                    v["occupants"]=[{"actorId":cid,"seat":seat,"enter" if typ=="enter_vehicle" else "exit":cue}]
-                    v["door"]={"side":side,"at":at,"duration":dur*.24,"closeAt":at+dur*.76,"closeDuration":dur*.24}
-                    vx,vy,vz=v["position"];lx=side*1.48;lz=.19
-                    origin=[vx+lx*math.cos(heading)+lz*math.sin(heading),vy,vz-lx*math.sin(heading)+lz*math.cos(heading)]
-                    pos=origin[:];action["resourceId"]=v["id"];action["target"]=v["position"]
+                    occupant=next((o for o in occupants if o["actorId"]==cid),None)
+                    if occupant is None:
+                        near=("driver","rear_left","passenger","rear_right") if math.sin(heading)>=0 else ("passenger","rear_right","driver","rear_left")
+                        seat=next((s for s in near if not any(o["seat"]==s for o in occupants)),None)
+                        if seat is None:raise ValueError(f"{sid}: sedan seat capacity exceeded")
+                        occupant={"actorId":cid,"seat":seat}
+                        occupants.append(occupant)
+                    seat=occupant["seat"]
+                    side=-1 if seat in ("driver","rear_left") else 1
+                    row="rear" if seat.startswith("rear") else "front"
+                    phase="enter" if typ=="enter_vehicle" else "exit"
+                    if phase in occupant or (phase=="enter" and "exit" in occupant):
+                        raise ValueError(f"{sid}: repeated boarding requires separate shot")
+                    occupant[phase]={"at":at,"duration":dur}
+                    v.setdefault("doors",[]).append({"side":side,"row":row,"at":at,"duration":dur*.24,"closeAt":at+dur*.76,"closeDuration":dur*.24})
+                    vx,vy,vz=v["position"];lx=side*1.48;lz=-.80 if row=="rear" else .19
+                    anchor=[vx+lx*math.cos(heading)+lz*math.sin(heading),vy,vz-lx*math.sin(heading)+lz*math.cos(heading)]
+                    if not track:origin=anchor;pos=anchor
+                    elif track[-1]["type"] not in ("enter_vehicle","exit_vehicle") and math.dist(pos,anchor)>.4:
+                        raise ValueError(f"{sid}: actor needs approach to vehicle")
+                    action["resourceId"]=v["id"];action["target"]=v["position"]
                 if typ=="open_fixture":
                     pieces=[p for p in (authored or {}).get("pieces",[]) if p["kind"] in fixture_kinds]
                     if len(pieces)!=1:raise ValueError(f"{sid}: ambiguous fixture opening")
@@ -496,7 +509,16 @@ def compile_episode(sb,durations):
             x,y,z=v["position"]
             distance=min(6.,duration*1.8)
             v["travel"]={"at":at,"duration":duration,"to":[x+direction*distance,y,z]}
-            if model=="car_sedan":v["heading"]=direction*math.pi/2
+            if model=="car_sedan":
+                if v.get("occupants") and abs(v.get("heading",0)-direction*math.pi/2)>.1:
+                    raise ValueError(f"{sid}: boarding and travel headings disagree")
+                for o in v.get("occupants",[]):
+                    enter=o.get("enter");leave=o.get("exit")
+                    if enter and enter["at"]+enter["duration"]>at+.001:
+                        raise ValueError(f"{sid}: departure precedes completed boarding")
+                    if leave and leave["at"]<at+duration-.001:
+                        raise ValueError(f"{sid}: exit precedes vehicle stop")
+                v["heading"]=direction*math.pi/2
             elif model=="city_bus":v["heading"]=0 if direction>0 else math.pi
             if model=="train_carriage":
                 rails=[p for p in authored["pieces"] if p["kind"]=="rail_tracks"]
