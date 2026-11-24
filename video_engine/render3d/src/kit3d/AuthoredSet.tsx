@@ -6,7 +6,7 @@ import {MaterialKind} from "./paint";
 import {PaintedBox,Bookcase,WindowFrame,DeskLamp} from "./Environment";
 import {SpecializedProp,MachineCue} from "./SpecializedProps";
 
-export type SetPiece={id:string;kind:string;position:Vec3;scale?:number;color?:string;travel?:{at:number;duration:number;to:Vec3};machine?:MachineCue};
+export type SetPiece={id:string;kind:string;position:Vec3;scale?:number;color?:string;travel?:{at:number;duration:number;to:Vec3};machine?:MachineCue;heading?:number;railLength?:number;railGauge?:number};
 export type AuthoredSetSpec={wall?:MaterialKind;floor?:MaterialKind;wallColor?:string;floorColor?:string;pieces:SetPiece[];exterior?:boolean;backdrop?:string};
 const Box:React.FC<{p:Vec3;d:Vec3;c:string}>=({p,d,c})=>
  <mesh position={p} castShadow receiveShadow><boxGeometry args={d}/><meshToonMaterial color={c}/></mesh>;
@@ -61,7 +61,7 @@ export const AuthoredPiece:React.FC<{piece:SetPiece;t?:number}>=({piece:s,t=0})=
  const k=s.kind;
  const p=s.travel?lerp3(s.position,s.travel.to,M.smooth(clamp((t-s.travel.at)/Math.max(.01,s.travel.duration)))):s.position;
  const distance=Math.hypot(p[0]-s.position[0],p[2]-s.position[2])/Math.max(.01,s.scale??1);
- return <group position={p} scale={s.scale??1}>
+ return <group position={p} rotation={[0,s.heading??0,0]} scale={s.scale??1}>
   {k==="window"||k==="shutter_window"?<WindowFrame position={[0,0,0]} width={1.25} height={1.45}/>:
    k==="bookshelf"?<Bookcase position={[0,0,0]} seed={33}/>:
    k==="filing_cabinet"?<FilingCabinet/>:
@@ -73,7 +73,7 @@ export const AuthoredPiece:React.FC<{piece:SetPiece;t?:number}>=({piece:s,t=0})=
    k==="bed"?<Bed/>:
    k==="mirror"||k==="two_way_mirror"?<group><Box p={[0,0,0]} d={[1.45,.93,.075]} c="#5b5045"/><Box p={[0,0,.046]} d={[1.32,.80,.024]} c="#9eaeb0"/></group>:
    k==="oil_lantern"||k==="desk_lamp"?<DeskLamp position={[0,0,0]}/>:
-   k==="rustic_chest"?<group><PaintedBox position={[0,.25,0]} size={[.90,.50,.52]} material="planks" color="#927254"/><Box p={[0,.48,0]} d={[.94,.10,.56]} c="#674b34"/><Box p={[0,.31,.28]} d={[.10,.09,.025]} c="#ba9c62"/></group>:<SpecializedProp kind={k} distance={distance} cue={s.machine} t={t}/>}
+   k==="rustic_chest"?<group><PaintedBox position={[0,.25,0]} size={[.90,.50,.52]} material="planks" color="#927254"/><Box p={[0,.48,0]} d={[.94,.10,.56]} c="#674b34"/><Box p={[0,.31,.28]} d={[.10,.09,.025]} c="#ba9c62"/></group>:<SpecializedProp kind={k} distance={distance} cue={s.machine} t={t} railLength={s.railLength} railGauge={s.railGauge}/>}
  </group>;
 };
 export const AuthoredSet:React.FC<{spec:AuthoredSetSpec;t?:number}>=({spec:s,t=0})=>
