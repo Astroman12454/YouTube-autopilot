@@ -67,6 +67,7 @@ def segment_clear(a,b,rects):
     return True
 
 def _shortest(a,b,rects,bounds):
+    if any(not (bounds[0]<=p[0]<=bounds[2] and bounds[1]<=p[1]<=bounds[3]) for p in (a,b)):return None
     if any(inside(a,r) or inside(b,r) for r in rects):return None
     if segment_clear(a,b,rects):return [a,b]
     nodes=[a,b]
@@ -113,7 +114,10 @@ def choreograph(cast,layout,authored):
     exterior=bool((authored or {}).get("exterior"))
     bounds=(-8.,-10.,8.,7.) if exterior else (-4.6,-3.1,4.6,5.2)
     done=[]
-    for card in cast:
+    def moves(card):
+        return any(a.get("to") for a in card.get("track") or [card["action"]])
+    # Stationary actors reserve their positions first regardless of cast order.
+    for card in sorted(cast,key=moves):
         origin=card["start"]
         rects=obstacles(layout,authored,card["id"],.24*card["look"].get("size",1))
         for a in card.get("track") or [card["action"]]:
