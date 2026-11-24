@@ -1,0 +1,123 @@
+name: ORYNAX — Owner-requested private Stickman Goya
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/orynax-goya-stickman-owner-private.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: orynax-goya-stickman-owner-private
+  cancel-in-progress: false
+jobs:
+  private-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    env:
+      ORYNAX_EXPERIMENTAL: '1'
+      ORYNAX_PUBLISH_ENABLED: 'NO'
+      ORYNAX_MANUAL_RELEASE_AUTHORIZED: 'NO'
+      CLOUDINARY_UPLOAD_ENABLED: 'NO'
+      ORYNAX_AV3: 'off'
+      ORYNAX_ANIMATION: 'on'
+      ORYNAX_DEPTH: 'off'
+      IMAGE_BUDGET_USD: '0'
+      BUFFER_API_KEY: ''
+      STORY: storyboards/2026-11-24-goya-wellington-1961-01-stickman-en.json
+      EPISODE: 2026-11-24-goya-wellington-1961-01-stickman-en
+      OUT: /tmp/orynax-goya-stickman
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install validators and local audio/video tools
+        run: |
+          python -m pip install -q -r video_engine/requirements.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core
+      - name: No-credit script and resource inventory
+        run: |
+          set -euo pipefail
+          mkdir -p "$OUT"
+          python -m video_engine.preproduction_gate check "$STORY" --report "$OUT/resource-check.json"
+          python -m pytest -q video_engine/tests/test_adaptive_2d_style.py video_engine/tests/test_actor_camera_framing.py video_engine/tests/test_shared_support_geometry.py
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          sb=json.loads(Path(os.environ['STORY']).read_text())
+          report=json.loads((Path(os.environ['OUT'])/'resource-check.json').read_text())
+          assert sb['style']['render_style']=='stickman_2d'
+          assert sb['provider_preferences']['video']==['render3d']
+          assert sb['budget']['max_total']<=.02
+          assert sb['provenance']['experimental_only'] is True
+          assert sb['provenance']['publication_allowed'] is False
+          assert report['ready_for_start_authorization'] and not report['blocking']
+          assert report['delivered_action_preflight']['ready_for_render']
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: video_engine/render3d/package-lock.json
+      - name: Install and type-check Remotion
+        working-directory: video_engine/render3d
+        run: |
+          npm ci --no-audit --no-fund
+          npm run setup:premium2d
+          npx tsc --noEmit
+          npx remotion browser ensure
+      - name: Owner-requested START after clean resource inventory
+        run: |
+          python -m video_engine.preproduction_gate authorize "$STORY" --report "$OUT/resource-check.json" --authorization "$OUT/owner-private-start.json" --confirm INICIAR
+      - name: Render one private Stickman video with narration
+        timeout-minutes: 45
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$GEMINI_API_KEY"
+          python -m video_engine.generator "$STORY" --provider render3d --max-budget 0.02 --runs-dir "$OUT" --start-authorization "$OUT/owner-private-start.json" > "$OUT/render.log" 2>&1 || {
+            tail -n 140 "$OUT/render.log"
+            exit 1
+          }
+          tail -n 60 "$OUT/render.log"
+      - name: Verify MP4 and audio streams (private only)
+        run: |
+          python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          root=Path(os.environ['OUT'])/os.environ['EPISODE']/'output'
+          film=root/'final.mp4'
+          manifest=json.loads((root/'manifest.json').read_text())
+          assert manifest['ready_for_publish'] is False
+          assert film.is_file() and film.stat().st_size>0
+          probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(film)],text=True))
+          streams={s['codec_type']:s for s in probe['streams']}
+          assert 'video' in streams and 'audio' in streams
+          assert (streams['video']['width'],streams['video']['height'])==(1080,1920)
+          assert 25<=float(probe['format']['duration'])<=60
+          (root/'video-probe.json').write_text(json.dumps(probe,indent=2))
+          print('Private MP4 exists with audio:',probe['format']['duration'],'seconds')
+          PY
+      - name: Save private video and diagnostics even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORYNAX-GOYA-STICKMAN-OWNER-PREVIEW
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            /tmp/orynax-goya-stickman/resource-check.json
+            /tmp/orynax-goya-stickman/render.log
+            /tmp/orynax-goya-stickman/*/output/
+            /tmp/orynax-goya-stickman/*/work/narration*.wav
+      - name: Report private production result
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_RESULT: ${{ job.status }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/issues/1/comments" -f body="ORYNAX_GOYA_STICKMAN_PRIVATE commit=${GITHUB_SHA} status=${JOB_RESULT} run=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" || true
