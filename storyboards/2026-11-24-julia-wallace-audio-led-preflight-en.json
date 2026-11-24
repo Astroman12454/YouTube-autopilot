@@ -651,8 +651,7 @@
         "cast_ids": [],
         "actions": [],
         "sound_cues": [
-          "paper",
-          "pin"
+          "reveal_hit"
         ],
         "evidence_claim_ids": [
           "c03"
@@ -741,8 +740,7 @@
         "cast_ids": [],
         "actions": [],
         "sound_cues": [
-          "paper",
-          "pin"
+          "low_hum"
         ],
         "evidence_claim_ids": [
           "c04"
@@ -926,7 +924,7 @@
           "actor_walk"
         ],
         "sound_cues": [
-          "footstep_gravel"
+          "footstep_stone"
         ],
         "evidence_claim_ids": [
           "c13"
@@ -1015,8 +1013,7 @@
         "cast_ids": [],
         "actions": [],
         "sound_cues": [
-          "paper",
-          "pin"
+          "reveal_hit"
         ],
         "evidence_claim_ids": [
           "c05"
@@ -1081,7 +1078,7 @@
           "actor_walk"
         ],
         "sound_cues": [
-          "footstep_gravel"
+          "footstep_soft"
         ],
         "evidence_claim_ids": [
           "c07"
@@ -1198,8 +1195,7 @@
         "cast_ids": [],
         "actions": [],
         "sound_cues": [
-          "paper",
-          "pin"
+          "tension_swell"
         ],
         "evidence_claim_ids": [
           "c07"
@@ -1360,7 +1356,7 @@
         "cast_ids": [],
         "actions": [],
         "sound_cues": [
-          "pin"
+          "reveal_hit"
         ],
         "evidence_claim_ids": [
           "c08"
@@ -1555,7 +1551,7 @@
         "cast_ids": [],
         "actions": [],
         "sound_cues": [
-          "pin"
+          "reveal_hit"
         ],
         "evidence_claim_ids": [
           "c09",
@@ -1678,7 +1674,7 @@
         "cast_ids": [],
         "actions": [],
         "sound_cues": [
-          "pin"
+          "tension_swell"
         ],
         "evidence_claim_ids": [
           "c11",
