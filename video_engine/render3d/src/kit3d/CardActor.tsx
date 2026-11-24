@@ -51,7 +51,7 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
  if(a.type==="crouch"&&s.seated===undefined)phase.seated=0;
  // Lower the torso modestly when reaching toward a low supported object.
  const reachDown=["take","write","phone","open_fixture","place"].includes(a.type)?clamp((targetLocal[1]+215)/85,0,1)*36*gesture*(a.type==="take"||a.type==="phone"?1-phase.lift:1):0;
- const drop=phase.seated*Math.max(0,190-(a.seatHeight??s.seatHeight??.49)*PIX/size)+crouch*96+reachDown;
+ const drop=phase.seated*Math.max(0,190-(a.seatHeight??s.seatHeight??.49)*PIX/size)+crouch*(a.fixtureLow?135:96)+reachDown;
  g.clearRect(0,0,W,H);g.save();g.translate(W/2,BASE);g.scale(size,size);g.lineCap="round";g.lineJoin="round";
  // The step cycle follows ACTUAL world travel. Each stance foot moves
  // backwards in card space while the body advances; no gait while stationary.
@@ -111,7 +111,10 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
    const dx=end[0]-shoulder[0],dy=end[1]-shoulder[1],d=Math.hypot(dx,dy)||1,reach=Math.min(1,108/d);
    const hand:Pt=[shoulder[0]+dx*reach,shoulder[1]+dy*reach];
    target=[shoulder,[lerp(shoulder[0],hand[0],.55)+side*8,lerp(shoulder[1],hand[1],.55)+12],hand];k=gesture;
-  }else if(side===handSide&&["take","phone","write","open_door","open_fixture","handshake","give","receive","carry","place"].includes(a.type)){
+  }else if(a.type==="open_fixture"||a.type==="operate"){
+   const free=s.heldItem?-handSide:handSide;
+   if(side===free){target=[shoulder,rest[1],targetLocal];k=gesture;}
+  }else if(side===handSide&&["take","phone","write","open_door","handshake","give","receive","carry","place"].includes(a.type)){
    let grip:Pt=targetLocal;
    if(a.type==="take")grip=mix(targetLocal,[side*50,-230-bob],phase.lift);
    if(a.type==="phone")grip=mix(targetLocal,[side*61,-400-bob],M.smooth(clamp((phase.u-.40)/.20))*(1-M.smooth(clamp((phase.u-.69)/.19))));
@@ -193,7 +196,7 @@ export const CardActor:React.FC<{spec:CardSpec;frame:number;fps:number}>=({spec,
  spec=activeSpec(spec,frame/fps);
  const state=cardState(spec,frame,fps),[x,y,z]=state.pos;
  const yaw=Math.atan2(camera.position.x-x,camera.position.z-z);
- const target=(spec.action.type==="type"?typingKey(frame/fps,spec.action)?.position:undefined)??spec.action.target??[x,y+1.36,z];
+ const target=(["type","operate"].includes(spec.action.type)?typingKey(frame/fps,spec.action)?.position:undefined)??spec.action.target??[x,y+1.36,z];
  const dx=(target[0]-x)*Math.cos(yaw)-(target[2]-z)*Math.sin(yaw);
  const dy=target[1]-y-1.36;
  const norm=Math.hypot(dx,dy)||1,size=spec.look.size??1;
