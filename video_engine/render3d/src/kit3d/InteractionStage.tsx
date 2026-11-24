@@ -5,6 +5,7 @@ import {CardActor,CardSpec,activeSpec} from "./CardActor";
 import {CardAct,PropKind} from "./actions";
 import {Vec3} from "./motion";
 import {VehicleSpec,PeriodSedan,occupantState} from "./Vehicle";
+import {MechanismSpec,handlePosition} from "./Mechanism";
 import {Chair,ChairSpec,Desk,DeskSpec,HingedDoor,DoorSpec,PeriodPhone,PhoneSpec,GroundedProp,currentDoorTarget,phoneReceiverAnchor,chairSeat} from "./StageProps";
 
 type BoundDoor={id:string;actorId:string;spec:Omit<DoorSpec,"action">};
@@ -13,7 +14,7 @@ type BoundChair={id:string;actorId?:string;spec:ChairSpec};
 type BoundObject={id:string;actorId?:string;kind:PropKind;position:Vec3;grip?:Vec3};
 export type InteractionLayout={
  desks?:{id:string;spec:DeskSpec}[];chairs?:BoundChair[];
- doors?:BoundDoor[];phones?:BoundPhone[];objects?:BoundObject[];vehicles?:VehicleSpec[];
+ doors?:BoundDoor[];phones?:BoundPhone[];objects?:BoundObject[];vehicles?:VehicleSpec[];mechanisms?:MechanismSpec[];
 };
 export const InteractionStage:React.FC<{cast:CardSpec[];layout?:InteractionLayout;frame:number;fps:number}>=({cast,layout={},frame,fps})=>{
  const t=frame/fps;
@@ -29,6 +30,8 @@ export const InteractionStage:React.FC<{cast:CardSpec[];layout?:InteractionLayou
  });
  const actors=current.map(c=>{
   let a:CardAct={...c.action};
+  const fixture=(layout.mechanisms??[]).find(m=>m.actorId===c.id&&m.id===a.resourceId);
+  if(fixture&&a.type==="open_fixture")a={...a,target:handlePosition(fixture,t)};
   const door=boundDoors.find(d=>d.actorId===c.id&&(!a.resourceId||d.id===a.resourceId));
   if(door&&a.type==="open_door")a={...a,target:currentDoorTarget(door.spec,t)};
   const phone=boundPhones.find(p=>p.actorId===c.id&&(!a.resourceId||p.id===a.resourceId));
