@@ -5,7 +5,7 @@ import React,{useMemo,useEffect} from "react";
 import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
 import {M,clamp,lerp,idle,blinkAt,Vec3} from "./motion";
-import {CardAct,PropKind,actionPhase,actionProgress,walkPosition,resolveTrack} from "./actions";
+import {CardAct,PropKind,actionPhase,actionProgress,walkPosition,resolveTrack,typingKey} from "./actions";
 export type {CardAct} from "./actions";
 import {Expression,ExpressionCue,drawExpression,faceState} from "./expressions";
 
@@ -45,6 +45,7 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
  const size=s.look.size??1,life=idle(frame,s.seed),bl=blinkAt(frame,s.seed),a=s.action;
  const phase=actionPhase(a,frame/fps),gesture=phase.gesture;
  if(s.seated!==undefined)phase.seated=clamp(s.seated);
+ if(a.type==="type")phase.seated=1;
  const drop=phase.seated*Math.max(0,190-(a.seatHeight??.49)*PIX/size);
  g.clearRect(0,0,W,H);g.save();g.translate(W/2,BASE);g.scale(size,size);g.lineCap="round";g.lineJoin="round";
  // The step cycle follows ACTUAL world travel. Each stance foot moves
@@ -76,6 +77,12 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
    target=[shoulder,[side*59,-254-bob],[side*29,-276-bob]];k=gesture;
   }else if(a.type==="talk"&&side===handSide){
    const wave=phase.speaking*14;target=[shoulder,[side*69,-278-bob],[side*(90+wave),-300-bob-wave]];k=gesture;
+  }else if(a.type==="type"){
+   const key=typingKey(frame/fps,a),hit=key&&key.index%2===(side===1?1:0)?key.press:0;
+   const end:Pt=[targetLocal[0]+side*(hit?0:20),targetLocal[1]-8*(1-hit)];
+   const dx=end[0]-shoulder[0],dy=end[1]-shoulder[1],d=Math.hypot(dx,dy)||1,reach=Math.min(1,108/d);
+   const hand:Pt=[shoulder[0]+dx*reach,shoulder[1]+dy*reach];
+   target=[shoulder,[lerp(shoulder[0],hand[0],.55)+side*8,lerp(shoulder[1],hand[1],.55)+12],hand];k=gesture;
   }else if(side===handSide&&["take","phone","write","open_door","handshake","give","receive","carry"].includes(a.type)){
    let grip:Pt=targetLocal;
    if(a.type==="take")grip=mix(targetLocal,[side*50,-230-bob],phase.lift);
@@ -140,7 +147,7 @@ export const CardActor:React.FC<{spec:CardSpec;frame:number;fps:number}>=({spec,
  spec=activeSpec(spec,frame/fps);
  const state=cardState(spec,frame,fps),[x,y,z]=state.pos;
  const yaw=Math.atan2(camera.position.x-x,camera.position.z-z);
- const target=spec.action.target??[x+1,y+1.2,z];
+ const target=(spec.action.type==="type"?typingKey(frame/fps,spec.action)?.position:undefined)??spec.action.target??[x+1,y+1.2,z];
  const dx=(target[0]-x)*Math.cos(yaw)-(target[2]-z)*Math.sin(yaw);
  const dy=target[1]-y-1.36;
  const norm=Math.hypot(dx,dy)||1,size=spec.look.size??1;
