@@ -257,6 +257,34 @@ function actorTalk(a: AA, t: number) {
 /* ------------------------------------------------------------------ teléfono (de época) */
 function actorPhone(a: AA, t: number) {
   const { x, y, s, face, seed } = P(a);
+  if (a.ox != null && a.oy != null) {
+    // World-space desk contact converted into the same local coordinates
+    // as the rig and its held receiver. No duplicate stationary telephone.
+    const bx = (a.ox * W - x) / (s * face), by = (a.oy * H - y) / s;
+    const u = Math.max(0, t-a.at);
+    const reach = io(seg(u, 0, .30)), lift = io(seg(u, .30, .90));
+    const dock: [number,number] = [bx-22, by-83];
+    const ear: [number,number] = [52,-500];
+    const rest = solve(standPose(t)).arms[1].hd;
+    const near: [number,number] = [lerp(lerp(rest[0],dock[0],reach),ear[0],lift),
+      lerp(lerp(rest[1],dock[1],reach),ear[1],lift)];
+    const pose = standPose(t, [{ang:[8,18]},{ik:near}]);
+    pose.head = 8 * lift;
+    const hand = solve(pose).arms[1].hd;
+    const rx = u < .30 ? dock[0] : hand[0], ry = u < .30 ? dock[1] : hand[1];
+    const telephone = <g>
+      <ellipse cx={bx} cy={by-4} rx={39} ry={10} fill="#202124" stroke="#111" strokeWidth={3}/>
+      <rect x={bx-7} y={by-105} width={14} height={100} rx={4} fill="#202124"/>
+      <circle cx={bx} cy={by-109} r={23} fill="#292b2d" stroke="#111" strokeWidth={4}/>
+      <path d={`M ${bx-11} ${by-8} Q ${bx-72} ${by+16} ${rx} ${ry+25}`} fill="none" stroke="#242424" strokeWidth={3}/>
+      <g transform={`translate(${rx} ${ry}) rotate(${-50*lift+12})`}>
+        <rect x={-11} y={-33} width={22} height={66} rx={8} fill="#1d1a17" stroke="#363636" strokeWidth={2}/>
+        <ellipse cy={-28} rx={17} ry={9} fill="#292b2d"/>
+        <ellipse cy={28} rx={16} ry={9} fill="#292b2d"/>
+      </g>
+    </g>;
+    return <Actor pose={pose} look={lookOf(a)} expr="focused" gaze={[1, .2]} t={t} seed={seed} x={x} y={y} s={s} face={face} held={telephone}/>;
+  }
   const u = Math.max(0, t - a.at), lift = io(seg(u, 0, 0.6));
   const ear: [number, number] = [52, -500];
   const near: [number, number] = [lerp(60, ear[0], lift), lerp(-330, ear[1], lift)];
