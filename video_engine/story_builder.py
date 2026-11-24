@@ -106,7 +106,7 @@ def _bind_spoken_actions(scene: dict, sentence: dict, sp: dict, verified: set) -
         return
     anchor = refs[0]
     typ, claim, trigger = anchor["id"], anchor.get("claim_id"), anchor.get("trigger")
-    directly_bindable = REACTION_ACTIONS + PAIR_ACTIONS + VEHICLE_ACTIONS + ("actor_write","actor_walk")
+    directly_bindable = REACTION_ACTIONS + PAIR_ACTIONS + VEHICLE_ACTIONS + ("actor_write","actor_walk","actor_read")
     if (typ in directly_bindable and claim in verified and claim in (sentence.get("claim_ids") or [])
             and isinstance(trigger,str) and trigger.strip() and trigger.lower() in sentence["text"].lower()
             and re.search(ACTION_PHRASES.get(typ, r"(?!)"), sentence["text"], re.I)):
