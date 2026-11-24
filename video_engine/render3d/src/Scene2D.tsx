@@ -17,7 +17,7 @@ import { raftState } from "./Rig";
 import { ACTOR_SETS, SetBack, SetFront } from "./Sets2D";
 import { walkScroll } from "./ActorActions";
 import { PixiParticles2D } from "./PixiParticles2D";
-import { Actor, standPose, walkPose, blinkAt as _blink } from "./Actor";
+import { Actor, sitPose, standPose, walkPose } from "./Actor";
 import { STICK_FILTER, StickCtx, useStick } from "./Stickman";
 
 const W = 1080;
@@ -51,12 +51,34 @@ const StickPerson: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, 
   const x3 = f.walk_to ? f.x + (f.walk_to[0] - f.x) * e : f.x;
   const z3 = f.walk_to ? f.z + (f.walk_to[1] - f.z) * e : f.z;
   const walking = !!f.walk_to && p < 1;
-  const facing = (f.walk_to ? Math.sign(f.walk_to[0] - f.x || 1) : (f.x > 0.3 ? -1 : 1)) as 1 | -1;
+  const facing = (f.walk_to ? Math.sign(f.walk_to[0] - f.x || 1) : 1) as 1 | -1;
   const scale = (0.95 + z3 * 0.09) * (f.height ?? 1) * 1.08;
-  const pose = walking ? walkPose(t * 1.3) : standPose(t);
+  const kind = walking ? "walk" : f.pose ?? "stand";
+  const sway = Math.sin(t * 2) * 6;
+  const pose = kind === "walk" ? walkPose(t * 1.3)
+    : kind === "sit" ? sitPose([{ ang: [30, 40] }, { ik: [150, -330] }])
+    : kind === "point" ? standPose(t, [{ ang: [8, 10] }, { ik: [230, -470 + sway] }])
+    : kind === "phone" ? standPose(t, [{ ang: [8, 10] }, { ik: [40, -560], bend: -1 }])
+    : standPose(t);
   const hat = !!f.traits?.hat && f.traits.hat !== "none";
-  return <Actor pose={pose} look={{ skin: "#fff", hair: "#000", top: "#000", topShade: "#000", legs: "#000", shoes: "#000", hat: hat ? "fedora" : "none" }}
-    expr="neutral" gaze={[1, 0]} t={t} seed={Math.round(f.x * 7)} x={W / 2 + x3 * 250} y={GROUND + z3 * 55} s={scale} face={facing} />;
+  const x = W / 2 + x3 * 250, y = GROUND + z3 * 55;
+  return (
+    <g>
+      {kind === "sit" ? (   // silla de trazo simple bajo la pelvis
+        <g transform={`translate(${x} ${y}) scale(${scale * facing} ${scale})`} stroke="#2a2b2e" strokeWidth={12} strokeLinecap="round" fill="none">
+          <path d="M -40 -150 L 120 -150 M -40 -150 L -40 0 M 110 -150 L 110 0 M -40 -150 L -60 -380" />
+        </g>
+      ) : null}
+      <Actor pose={pose} look={{ skin: "#fff", hair: "#000", top: "#000", topShade: "#000", legs: "#000", shoes: "#000",
+        hat: hat ? "fedora" : "none", silhouette: !!f.silhouette }}
+        expr="neutral" gaze={[1, 0]} t={t} seed={Math.round(f.x * 7)} x={x} y={y} s={scale} face={facing} />
+      {kind === "phone" ? (
+        <g transform={`translate(${x} ${y}) scale(${scale * facing} ${scale})`}>
+          <rect x={22} y={-610} width={34} height={92} rx={12} fill="#141414" stroke="#f4efe4" strokeWidth={4} transform="rotate(-15 39 -564)" />
+        </g>
+      ) : null}
+    </g>
+  );
 };
 
 const PersonDrawn: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, total }) => {

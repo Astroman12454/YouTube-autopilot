@@ -204,7 +204,7 @@ export const Actor: React.FC<ActorProps> = ({ pose, look, expr = "neutral", gaze
     return (
       <g transform={`translate(${x} ${y}) scale(${s * face} ${s})`}>
         <ellipse cx={k.pelvis[0] + 10} cy={4} rx={90} ry={12} fill="rgba(0,0,0,.25)" />
-        <StickBody k={k} expr={expr} blink={blinkAt(t, seed)} talk={talk} held={held} hat={hat}
+        <StickBody k={k} expr={expr} blink={blinkAt(t, seed)} talk={talk} held={held} hat={hat} faceless={!!look.silhouette}
           headTilt={(pose.head ?? 0) * 0.5} accent={look.badge ? "#d8b44a" : null} />
       </g>
     );

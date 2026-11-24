@@ -48,7 +48,8 @@ const Face: React.FC<{ expr: StickExpr; blink: number; talk: number; r: number }
 export const StickBody: React.FC<{
   k: StickJoints; expr?: StickExpr; blink?: number; talk?: number; held?: React.ReactNode;
   headTilt?: number; accent?: string | null; hat?: boolean;
-}> = ({ k, expr = "neutral", blink = 0, talk = 0, held, headTilt = 0, accent, hat }) => {
+  faceless?: boolean;   // persona no condenada / testigo: cabeza negra sin rasgos (regla editorial de siluetas)
+}> = ({ k, expr = "neutral", blink = 0, talk = 0, held, headTilt = 0, accent, hat, faceless }) => {
   const r = 50;
   const w = 18;
   const limb = (pts: Pt[], key: string, width = w) => <path key={key} d={poly(pts)} fill="none" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" />;
@@ -70,10 +71,10 @@ export const StickBody: React.FC<{
   const head = (
     <g transform={`translate(${k.headC[0]} ${k.headC[1]}) rotate(${headTilt})`}>
       <circle r={r + 6} fill={HALO} />
-      <circle r={r} fill="#fbf8f1" stroke={INK} strokeWidth={10} />
+      <circle r={r} fill={faceless ? INK : "#fbf8f1"} stroke={INK} strokeWidth={10} />
       {hat ? <path d={`M ${-r - 14} ${-r * 0.5} L ${r + 14} ${-r * 0.5} M ${-r * 0.7} ${-r * 0.5} L ${-r * 0.6} ${-r * 1.15} L ${r * 0.6} ${-r * 1.15} L ${r * 0.7} ${-r * 0.5}`}
         fill={INK} stroke={INK} strokeWidth={10} strokeLinejoin="round" /> : null}
-      <Face expr={expr} blink={blink} talk={talk} r={r} />
+      {faceless ? null : <Face expr={expr} blink={blink} talk={talk} r={r} />}
     </g>
   );
   return (
