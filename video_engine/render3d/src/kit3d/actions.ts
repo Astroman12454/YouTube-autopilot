@@ -47,3 +47,18 @@ export function walkPosition(start:Vec3,a:CardAct,t:number):Vec3{
  const k=M.smooth(actionProgress(a,t));
  return start.map((v,i)=>lerp(v,a.to![i],k)) as Vec3;
 }
+
+// Carry pose and world location through consecutive authored actions.
+// Gaps keep the last settled pose, rather than resetting to the first frame.
+export function resolveTrack(start:Vec3,base:CardAct,track:CardAct[]|undefined,t:number):{start:Vec3;action:CardAct}{
+ if(!track?.length)return {start,action:base};
+ const ordered=[...track].sort((a,b)=>a.at-b.at);
+ let origin=start,previous:CardAct|undefined;
+ for(const action of ordered){
+  if(t<action.at)break;
+  if(previous)origin=walkPosition(origin,previous,action.at);
+  previous=action;
+ }
+ if(!previous)return {start,action:{type:"idle",at:0,duration:.1}};
+ return {start:origin,action:previous};
+}
