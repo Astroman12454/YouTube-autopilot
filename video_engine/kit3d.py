@@ -23,7 +23,7 @@ ACTIONS = {
 }
 # Generic interiors are accepted only if every item in their actual spec
 # has a physical implementation. Unported models stay explicit blockers.
-TABLES={"desk","interview_table","rustic_table"}
+TABLES={"desk","interview_table","rustic_table","table"}
 SURFACE_PROPS={"papers":"paper","document_tray":"paper","police_notebook":"book",
                "period_diary":"book","sealed_envelope":"envelope","written_message_envelope":"envelope",
                "phone":"receiver"}
@@ -34,7 +34,7 @@ SPECIAL_MODELS={"train_carriage","city_bus","rail_tracks","luggage_trolley","hot
     "streetlamp","gas_streetlamp","tree","pine","bush","rock","fence","farmhouse","wood_cabin",
     "period_shopfront","hospital_bed","privacy_screen","warehouse_rack","counter","kitchen_sink",
     "barn_beam","barn_crossbeam","hay_bale","garage_shutter","garage_workbench","sofa","church_pew",
-    "podium","diner_booth","cinema_seats","tent","microscope","typewriter","cash_register","chess_table","early_public_call_box","marquee","fingerprint_kit","evidence_bag"}
+    "podium","diner_booth","cinema_seats","tent","microscope","typewriter","cash_register","chess_table","early_public_call_box","marquee","fingerprint_kit","evidence_bag","poster"}
 AUTHORED_MODELS=TABLES | SURFACE_PROPS.keys() | STATIC_PIECES | SPECIAL_MODELS | {"chair","stool","door","car_sedan"}
 ACTIONS.update({"actor_phone":"phone","actor_write":"write","actor_take":"take",
                 "actor_door":"open_door","actor_handshake":"handshake",
@@ -48,7 +48,9 @@ def _route(st):
     recipe=st.get("recipe_id")
     spec=st.get("spec") or {}
     if recipe in ("hollow_woodland","woodland_group_path","graffiti_wall"):
-        return RECIPES[recipe]
+        expected={"hollow_woodland":{"hollow_tree","tree","bush"},"woodland_group_path":{"tree","pine","bush"},"graffiti_wall":{"graffiti","bench","crate"}}[recipe]
+        if {i.get("type") for i in spec.get("items",[])}<=expected:
+            return RECIPES[recipe]
     if spec.get("kind") in ("interior","exterior") and spec.get("items"):
         kinds={i.get("type") for i in spec["items"]}
         if kinds <= AUTHORED_MODELS:
@@ -85,7 +87,7 @@ def legacy_reason(sc):
     else:
         setting=st.get("setting")
         if not setting or scene_catalog.nearest_setting(setting)!=setting:return None
-        if required-set(st.get("props") or [])-old_models:return None
+        if required-set(st.get("props") or []):return None
     if requested-native_actions:return "existing_legacy_action"
     if route and required-route[2]:return "existing_legacy_required_prop"
     return "existing_legacy_catalog"
