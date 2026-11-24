@@ -2,7 +2,7 @@
 // An authored scene supplies positions, IDs and bindings; no random objects.
 import React from "react";
 import {CardActor,CardSpec,activeSpec} from "./CardActor";
-import {CardAct,PropKind} from "./actions";
+import {CardAct,PropKind,actionPhase} from "./actions";
 import {Vec3} from "./motion";
 import {VehicleSpec,PeriodSedan,occupantState} from "./Vehicle";
 import {MechanismSpec,handlePosition} from "./Mechanism";
@@ -11,7 +11,18 @@ import {Chair,ChairSpec,Desk,DeskSpec,HingedDoor,DoorSpec,PeriodPhone,PhoneSpec,
 type BoundDoor={id:string;actorId:string;spec:Omit<DoorSpec,"action">};
 type BoundPhone={id:string;actorId:string;spec:Omit<PhoneSpec,"action">};
 type BoundChair={id:string;actorId?:string;spec:ChairSpec};
-type BoundObject={id:string;actorId?:string;kind:PropKind;position:Vec3;grip?:Vec3};
+type BoundObject={id:string;actorId?:string;kind:PropKind;position:Vec3;grip?:Vec3;initiallyHeld?:boolean};
+// Replay ownership events deterministically, including re-pickup and deposition.
+export function groundedState(o:BoundObject,cast:CardSpec[],t:number){
+ let visible=!o.initiallyHeld,position=o.position;
+ const changes=cast.flatMap(c=>(c.track??[c.action]).filter(a=>a.resourceId===o.id&&["take","place","give","receive"].includes(a.type))).sort((a,b)=>a.at-b.at);
+ for(const a of changes){
+  const phase=actionPhase(a,t);if(t<a.at)break;
+  if(a.type==="take"&&phase.held)visible=false;
+  if(a.type==="place"&&!phase.held){position=a.placement??a.target??position;visible=true;}
+ }
+ return {visible,position};
+}
 export type InteractionLayout={
  desks?:{id:string;spec:DeskSpec}[];chairs?:BoundChair[];
  doors?:BoundDoor[];phones?:BoundPhone[];objects?:BoundObject[];vehicles?:VehicleSpec[];mechanisms?:MechanismSpec[];
@@ -38,8 +49,9 @@ export const InteractionStage:React.FC<{cast:CardSpec[];layout?:InteractionLayou
   if(phone&&a.type==="phone")a={...a,target:phoneReceiverAnchor(phone.spec),prop:"receiver"};
   const chair=(layout.chairs??[]).find(v=>v.actorId===c.id&&(!a.resourceId||v.id===a.resourceId));
   if(chair&&["sit","stand"].includes(a.type))a={...a,seatHeight:chair.spec.seatHeight??.49,target:chairSeat(chair.spec)};
-  const object=(layout.objects??[]).find(o=>o.actorId===c.id&&(!a.resourceId||o.id===a.resourceId));
-  if(object&&a.type==="take")a={...a,target:object.grip??object.position,prop:object.kind};
+  const object=(layout.objects??[]).find(o=>a.resourceId?o.id===a.resourceId:o.actorId===c.id);
+  if(object&&a.type==="take")a={...a,target:a.target??object.grip??object.position,prop:object.kind};
+  if(object&&a.type==="place")a={...a,target:a.target??a.placement,prop:object.kind};
   if(object&&a.type==="write")a={...a,target:object.grip??object.position,prop:"pen"};
   const vehicle=(layout.vehicles??[]).find(v=>v.occupants?.some(o=>o.actorId===c.id));
   const seat=vehicle?.occupants?.find(o=>o.actorId===c.id);
@@ -55,7 +67,7 @@ export const InteractionStage:React.FC<{cast:CardSpec[];layout?:InteractionLayou
   {(layout.chairs??[]).map(c=><Chair key={c.id} spec={c.spec}/>)}
   {boundDoors.map(d=><HingedDoor key={d.id} spec={d.spec} t={t}/>)}
   {boundPhones.map(p=><PeriodPhone key={p.id} spec={p.spec} t={t}/>)}
-  {(layout.objects??[]).map(o=><GroundedProp key={o.id} kind={o.kind} position={o.position} action={authored(o.actorId,"take",o.id)} t={t}/>)}
+  {(layout.objects??[]).map(o=>{const state=groundedState(o,cast,t);return state.visible?<GroundedProp key={o.id} kind={o.kind} position={state.position} t={t}/>:null;})}
   {actors.map(spec=><CardActor key={spec.id} spec={spec} frame={frame} fps={fps}/>)}
  </>;
 };
