@@ -640,7 +640,7 @@ def compile_episode(sb,durations):
             events.sort(key=lambda e:e["at"])
         if comp=="KitScene" or (comp=="WoodlandKitPilot" and props["mode"]=="tree"):
             if "vehicle_pass" in planned:
-                camera=kit3d_direction.transit_plan(layout,authored,d)
+                camera=kit3d_direction.transit_plan(layout,authored,d,cast)
             elif any(v.get("occupants") for v in layout.get("vehicles",[])):
                 camera=kit3d_direction.boarding_plan(layout,d)
             else:
