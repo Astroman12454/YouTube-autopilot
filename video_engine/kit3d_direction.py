@@ -286,3 +286,15 @@ def spatialize(events,keys):
             ev["pan"]=pan(point,ev["at"])
         result.append(ev)
     return result
+
+def discovery_plan(cast,duration):
+    """One continuous view of the documented group and actual hollow."""
+    pts=[]
+    for n in range(9):
+        pts.extend(_bounds(cast,duration*n/8,True))
+    # Opening in WoodlandPilot.HollowTree, not the entire crown.
+    pts.extend([[1.7,.82,-.25],[2.60,2.51,-.25]])
+    pos,look=_fit(pts,46,1.25)
+    last=max(1,round(duration*30)-1)
+    return [{"f":0,"pos":pos,"look":look,"fov":46},
+            {"f":last,"pos":_push(pos,look,.035),"look":look,"fov":46,"ease":"smooth"}]
