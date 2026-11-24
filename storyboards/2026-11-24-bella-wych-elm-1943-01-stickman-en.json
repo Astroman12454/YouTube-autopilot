@@ -373,7 +373,7 @@
       },
       "staging": {
         "setting": "generated",
-        "recipe_id": "forest_path",
+        "recipe_id": "woodland_group_path",
         "camera": "pan_right",
         "figures": [
           {
@@ -433,7 +433,7 @@
         }
       },
       "visual_requirements": {
-        "recipe": "forest_path",
+        "recipe": "woodland_group_path",
         "props": [],
         "cast_ids": [
           "boy_1",
