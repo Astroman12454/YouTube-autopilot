@@ -15,6 +15,7 @@ export type GenItem = {
   scale?: number;                              // 0.5–1.8
   color?: string;
   flip?: boolean;
+  text?: string; // source-backed wall inscription
 };
 export type GenSpec = {
   kind: "interior" | "exterior";
@@ -297,6 +298,18 @@ const FLOOR: Record<string, (c: string, t: number) => React.ReactNode> = {
     <circle cx={0} cy={-770} r={280 + Math.sin(t * 2) * 6} fill="rgba(255,214,150,.18)" /></g>,
   tree: (c) => <g><rect x={-24} y={-380} width={48} height={380} fill="#4a3424" stroke={INK} strokeWidth={5} />
     {[[-90, -420, 120], [60, -460, 130], [-10, -560, 140], [-120, -540, 90], [110, -560, 90]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill={shade(c, 0.8 + i * 0.07)} stroke={INK} strokeWidth={4} />)}</g>,
+  // Reusable hollow broadleaf trunk: cavity lip, shaded interior and roots.
+  // Opening centered at local (0,-350); physical trunk half-width 138px.
+  hollow_tree: (c) => <g strokeLinejoin="round">
+    <g fill={shade(c,.76)} stroke={INK} strokeWidth={5}>
+      {[[ -160,-690,155],[110,-760,170],[0,-900,180],[-220,-850,120],[210,-870,125]].map(([x,y,r],i)=><circle key={i} cx={x} cy={y} r={r}/>)}
+    </g>
+    <path d="M -205 0 Q -120 -44 -111 -140 L -126 -510 Q -142 -665 -254 -751 L -200 -800 Q -91 -723 -35 -644 L -12 -916 L 48 -908 L 84 -644 Q 152 -764 252 -792 L 274 -733 Q 140 -657 124 -520 L 128 -129 Q 137 -44 215 0 L 98 -12 L 36 5 L -50 -9 Z" fill="#59422e" stroke={INK} strokeWidth={8}/>
+    <path d="M -79 -16 Q -50 -142 -79 -283 M 93 -29 Q 65 -135 90 -243 M -104 -479 Q -66 -593 -82 -680 M 91 -492 Q 49 -608 71 -696" fill="none" stroke="#9b7851" strokeWidth={9} opacity={.7}/>
+    <path d="M -65 -210 Q -121 -310 -77 -434 Q -40 -506 13 -491 Q 93 -465 78 -337 Q 67 -242 21 -198 Q -27 -177 -65 -210Z" fill="#2c211a" stroke="#a07c54" strokeWidth={12}/>
+    <path d="M -48 -225 Q -79 -310 -50 -418 Q -21 -473 9 -456 Q 65 -429 53 -325 Q 44 -250 11 -217Z" fill="#100e0c"/>
+    <path d="M -60 -228 Q -12 -202 35 -222" fill="none" stroke="#694a32" strokeWidth={11}/>
+  </g>,
   pine: (c) => <g><rect x={-18} y={-120} width={36} height={120} fill="#4a3424" />
     {[0, 1, 2].map((i) => <path key={i} d={`M ${-150 + i * 30} ${-100 - i * 140} L 0 ${-300 - i * 140} L ${150 - i * 30} ${-100 - i * 140} Z`} fill={shade(c, 0.85 + i * 0.08)} stroke={INK} strokeWidth={4} />)}</g>,
   bush: (c) => <g>{[-70, 0, 70].map((x, i) => <circle key={i} cx={x} cy={-70 - (i % 2) * 20} r={80} fill={shade(c, 0.85 + i * 0.08)} stroke={INK} strokeWidth={4} />)}</g>,
@@ -572,6 +585,7 @@ const WALL: Record<string, (c: string, t: number, night: boolean) => React.React
     <line x1={0} y1={0} x2={Math.sin(t * 0.8) * 38} y2={-Math.cos(t * 0.8) * 38} stroke={INK} strokeWidth={6} /></g>,
   wall_shelf: (c) => <g><rect x={-200} y={0} width={400} height={20} fill={c} stroke={INK} strokeWidth={5} />
     {[-150, -90, -30, 40, 110].map((x, i) => <rect key={i} x={x} y={-70 + (i % 2) * 14} width={46} height={70 - (i % 2) * 14} fill={["#9a6a3a", "#4a5a6a", "#7d2f2a", "#5d6b57", "#b38f4a"][i]} stroke={INK} strokeWidth={3} />)}</g>,
+  graffiti: () => null, // inscription rendered from authored GenItem.text below
   sign: (c) => <g><rect x={-220} y={-60} width={440} height={120} rx={10} fill={c} stroke={INK} strokeWidth={6} />
     {[0, 1].map((i) => <rect key={i} x={-170} y={-28 + i * 36} width={340 - i * 100} height={16} fill={shade(c, 0.6)} />)}</g>,
   poster: (c) => <g transform="rotate(-2)"><rect x={-110} y={-150} width={220} height={300} fill="#efe8d6" stroke={INK} strokeWidth={5} />
@@ -861,10 +875,10 @@ const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number
         hospital_bed: 249, privacy_screen: 175, filing_cabinet: 90, interview_table: 205, kitchen_sink: 194, waiting_seats: 225,
         desk: 200, table: 170, chess_table: 220, early_public_call_box: 150, counter: 320, bed: 300,
         sofa: 260, bookshelf: 130, cabinet: 110, crate: 100,
-        boxes: 140, car_sedan: 384, car_police: 384, van: 404,
+        boxes: 140, hollow_tree: 138, car_sedan: 384, car_police: 384, van: 404,
       } as Record<string, number>)[it.type] ?? 90;
       const lightX = spec?.light && spec.light.type !== "ambient" ? (spec.light.x ?? .5) * W : null;
-      const shadow = (spec?.kind === "interior" || (spec?.kind === "exterior" && ["car_sedan","car_police","van","city_bus","train_carriage","luggage_trolley","bench","tree","streetlamp","fence","door","phone_booth","early_public_call_box"].includes(it.type)))
+      const shadow = (spec?.kind === "interior" || (spec?.kind === "exterior" && ["car_sedan","car_police","van","city_bus","train_carriage","luggage_trolley","bench","tree","hollow_tree","streetlamp","fence","door","phone_booth","early_public_call_box"].includes(it.type)))
         ? <FurnitureContactShadow kind={it.type} width={hw} lightX={lightX} x={x} floorY={L.y} scale={s} />
         : null;
       // An exterior doorway is an architectural opening, not freestanding
@@ -956,7 +970,7 @@ export const ComposedBack: React.FC<{ spec: GenSpec; t: number; part?: "base" | 
         const x = Math.max(0, Math.min(1, it.x)) * W;
         const y = 420 + Math.max(0, Math.min(1, it.y ?? 0.45)) * (GEN_GROUND - 900);
         const s = 1.2 * Math.max(0.5, Math.min(1.8, it.scale ?? 1));
-        return <g key={i} transform={`translate(${x} ${y}) scale(${s})`}>{WALL[it.type](it.color ?? "#6e5236", t, night)}</g>;
+        return <g key={i} transform={`translate(${x} ${y}) scale(${s})`}>{it.type === "graffiti" ? <g transform="rotate(-2) skewX(-4)">{(it.text ?? "").split("\n").slice(0,4).map((line,j)=><text key={j} x={0} y={(j-1)*58} textAnchor="middle" fontFamily="DejaVu Sans, sans-serif" fontStyle="italic" fontWeight={600} fontSize={Math.min(50,560/Math.max(1,line.length*.62))} fill={it.color ?? "#e4dfce"} stroke={it.color ?? "#e4dfce"} strokeWidth={.7} opacity={.88}>{line}</text>)}</g> : WALL[it.type](it.color ?? "#6e5236", t, night)}</g>;
       })}
       {placeFloor(items, "back", t, spec)}
       <DepthVeil spec={spec} />
