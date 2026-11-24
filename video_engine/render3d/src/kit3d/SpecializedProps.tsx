@@ -55,12 +55,12 @@ const Seats:React.FC<{kind:string}>=({kind})=><group>
  <B p={[0,.35,0]} s={[1.75,.35,.64]} c="#665247"/><B p={[0,.78,-.27]} s={[1.75,.55,.15]} c="#827063"/>
  {[-.57,0,.57].map(x=><B key={x} p={[x,.54,.05]} s={[.54,.16,.58]} c={kind==="cinema_seats"?"#895049":"#938273"}/>)}
  </group>;
-export type MachineCue={at:number;duration:number;kind:"type"|"register";rate?:number};
+export type MachineCue={at:number;duration:number;kind:"type"|"register"|"scope";rate?:number};
 export const machinePhase=(cue:MachineCue|undefined,t:number)=>{
  if(!cue)return {index:-1,press:0,progress:0};
- const dt=t-cue.at,rate=cue.rate??4.5,elapsed=clamp(dt,0,cue.duration);
+ const start=cue.at+cue.duration*.31,span=cue.duration*.53,dt=t-start,rate=cue.rate??4.5,elapsed=clamp(dt,0,span);
  const i=Math.floor(elapsed*rate),p=elapsed*rate-i;
- return {index:dt>=0&&dt<cue.duration?i:-1,press:dt>=0&&dt<cue.duration?Math.sin(p*Math.PI):0,progress:clamp(elapsed/Math.max(.01,cue.duration))};
+ return {index:dt>=0&&dt<span?i:-1,press:dt>=0&&dt<span?Math.sin(p*Math.PI):0,progress:clamp(elapsed/Math.max(.01,span))};
 };
 export const SpecializedProp:React.FC<{kind:string;distance?:number;cue?:MachineCue;t?:number;railLength?:number;railGauge?:number}>=({kind:k,distance=0,cue,t=0,railLength,railGauge})=>{
  const m=machinePhase(cue,t);
@@ -87,7 +87,8 @@ export const SpecializedProp:React.FC<{kind:string;distance?:number;cue?:Machine
  if(k==="tent")return <group><mesh position={[0,.76,0]} rotation={[0,0,Math.PI/2]} castShadow><cylinderGeometry args={[.95,.95,2.2,3]}/><meshToonMaterial color="#a49872"/></mesh><B p={[0,.04,0]} s={[2.2,.08,1.65]} c="#766e55"/></group>;
  if(k==="microscope")return <group>
  <B p={[0,.035,0]} s={[.30,.07,.32]} c="#474e4b"/><C p={[0,.22,-.08]} r={.043} h={.37} c="#68706b"/>
- <B p={[0,.19,.02]} s={[.22,.04,.18]} c="#343a36"/><C p={[0,.38,.01]} r={.045} h={.22} rot={[.32,0,0]} c="#a3a79d"/>
+ <B p={[0,.19,.02]} s={[.22,.04,.18]} c="#343a36"/><C p={[0,.38-.025*m.progress,.01]} r={.045} h={.22} rot={[.32,0,0]} c="#a3a79d"/>
+ <group position={[.075,.24,-.065]} rotation={[m.progress*Math.PI*2,0,0]}><C p={[0,0,0]} r={.035} h={.045} rot={[0,0,Math.PI/2]} c="#414742"/><B p={[.026,.02,0]} s={[.008,.014,.008]} c="#a3a79d"/></group>
  <C p={[0,.29,.045]} r={.026} h={.09} c="#3a3e3b"/>
  </group>;
  if(k==="typewriter")return <group>
