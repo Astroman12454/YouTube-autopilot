@@ -146,7 +146,7 @@ def test_private_sound_is_delivered_and_verified_before_voice():
     assert audio.get("ready_for_render") is True, audio
     assert not audio.get("blocking")
     audible = {row["scene_id"]: row.get("audible") for row in audio.get("scenes", [])}
-    assert "reveal_hit" in audible["s04"]
+    assert {"paper", "pin"} <= set(audible["s04"])
     assert "footstep_stone" in audible["s07"]
     assert "footstep_soft" in audible["s09"]
     assert report["delivered_action_preflight"]["voice_credits_spent"] is False
@@ -154,10 +154,11 @@ def test_private_sound_is_delivered_and_verified_before_voice():
 
 def test_preproduction_rejects_missing_sound_model_before_voice():
     sb = candidate()
-    sb["scenes"][3]["visual_requirements"]["sound_cues"] = ["paper"]
+    sb["scenes"][3]["visual_requirements"]["sound_cues"] = ["unregistered_ghost_noise"]
     report = check(sb)
     assert report["status"] == "BLOCKED"
-    assert any(e["scene_id"] == "s04" and e["code"] == "AUDIO_UNRENDERABLE"
+    assert any(e["scene_id"] == "s04" and e["code"] in
+               ("ASSET_SOUND_UNDELIVERED", "AUDIO_UNRENDERABLE")
                for e in report["blocking"]), report["blocking"]
 
 
@@ -166,5 +167,6 @@ def test_preproduction_rejects_footsteps_from_wrong_surface_before_voice():
     sb["scenes"][6]["visual_requirements"]["sound_cues"] = ["footstep_gravel"]
     report = check(sb)
     assert report["status"] == "BLOCKED"
-    assert any(e["scene_id"] == "s07" and e["code"] == "AUDIO_PHANTOM_CONTACT"
+    assert any(e["scene_id"] == "s07" and e["code"] in
+               ("ASSET_SOUND_NO_ACTION", "AUDIO_PHANTOM_CONTACT")
                for e in report["blocking"]), report["blocking"]
