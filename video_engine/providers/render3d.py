@@ -41,6 +41,14 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
                       "lower_third": scene.get("lower_third"), "hook": bool(scene.get("_hook")),
                       "mood": job.extra.get("mood", "dread"), "hook_text": scene.get("_hook_text")})
         return "Board2D", board
+    from ..kit3d import enabled as kit_enabled
+    if kit_enabled():
+        kit = scene.get("_kit3d")
+        if not isinstance(kit, dict):
+            raise ProviderError("KIT3D scene has no compiled source-backed payload")
+        if kit.get("composition") not in ("KitScene", "WoodlandKitPilot"):
+            raise ProviderError("KIT3D unsupported composition")
+        return kit["composition"], {**kit["props"], "duration_s": job.duration_s}
     st = scene.get("staging") or {}
     # Exportaciones 2D pre-renderizadas por Motion Canvas o DragonBones.
     # El plan de frames es determinista y se integra con Remotion, sin depender de un runtime legado.
@@ -251,7 +259,7 @@ class Render3DProvider(VideoProvider):
             if not 0.5 <= scale <= 1.0:
                 raise ProviderError("Private preview scale must be between 0.5 and 1.0.")
             cmd.append(f"--scale={scale:.4f}")
-        if comp == "Scene3D" or props.get("depth") or (props.get("animation") or {}).get("atmos") or (props.get("animation") or {}).get("pixi_fx"):  # 3D y atmósfera AV3 usan WebGL (CPU)
+        if comp in ("Scene3D", "KitScene", "WoodlandKitPilot", "KitShotSequence") or props.get("depth") or (props.get("animation") or {}).get("atmos") or (props.get("animation") or {}).get("pixi_fx"):  # 3D y atmósfera AV3 usan WebGL (CPU)
             cmd.append("--gl=swangle")
         browser = os.environ.get("REMOTION_BROWSER_EXECUTABLE")
         if browser:
