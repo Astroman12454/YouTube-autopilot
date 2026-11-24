@@ -3,7 +3,7 @@
 import React from "react";
 import {CardActor,CardSpec,activeSpec} from "./CardActor";
 import {CardAct,PropKind,actionPhase,walkPosition} from "./actions";
-import {Vec3} from "./motion";
+import {Vec3,M,clamp} from "./motion";
 import {VehicleSpec,PeriodSedan,occupantState} from "./Vehicle";
 import {MechanismSpec,handlePosition} from "./Mechanism";
 import {Chair,ChairSpec,Desk,DeskSpec,HingedDoor,DoorSpec,PeriodPhone,PhoneSpec,GroundedProp,currentDoorTarget,phoneReceiverAnchor,chairSeat} from "./StageProps";
@@ -49,7 +49,9 @@ export const InteractionStage:React.FC<{cast:CardSpec[];layout?:InteractionLayou
    if(["talk","listen"].includes(a.type))a={...a,target:[q[0],q[1]+1.67*(partner.look.size??1),q[2]]};
    if(["handshake","give","receive"].includes(a.type)){
     const sa=c.look.size??1,sb=partner.look.size??1,k=sa/(sa+sb);
-    a={...a,target:[p[0]+(q[0]-p[0])*k,(p[1]+q[1])/2+1.25*Math.min(sa,sb),p[2]+(q[2]-p[2])*k]};
+    const u=actionPhase(a,t).u;
+    const shake=a.type==="handshake"?Math.sin(clamp((u-.34)/.38)*Math.PI*4)*.045*M.smooth(clamp((u-.30)/.10))*(1-M.smooth(clamp((u-.66)/.10))):0;
+    a={...a,target:[p[0]+(q[0]-p[0])*k,(p[1]+q[1])/2+1.25*Math.min(sa,sb)+shake,p[2]+(q[2]-p[2])*k]};
    }
   }
   const fixture=(layout.mechanisms??[]).find(m=>m.actorId===c.id&&m.id===a.resourceId);
