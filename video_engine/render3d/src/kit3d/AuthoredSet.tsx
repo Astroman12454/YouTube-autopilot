@@ -5,8 +5,10 @@ import {Vec3,M,clamp,lerp3} from "./motion";
 import {MaterialKind} from "./paint";
 import {PaintedBox,Bookcase,WindowFrame,DeskLamp} from "./Environment";
 import {SpecializedProp,MachineCue} from "./SpecializedProps";
+import {Mechanism,MechanismSpec} from "./Mechanism";
+import {CardAct} from "./actions";
 
-export type SetPiece={id:string;kind:string;position:Vec3;scale?:number;color?:string;travel?:{at:number;duration:number;to:Vec3};machine?:MachineCue;heading?:number;railLength?:number;railGauge?:number};
+export type SetPiece={id:string;kind:string;position:Vec3;scale?:number;color?:string;travel?:{at:number;duration:number;to:Vec3};machine?:MachineCue;heading?:number;railLength?:number;railGauge?:number;openingAction?:CardAct};
 export type AuthoredSetSpec={wall?:MaterialKind;floor?:MaterialKind;wallColor?:string;floorColor?:string;pieces:SetPiece[];exterior?:boolean;backdrop?:string};
 const Box:React.FC<{p:Vec3;d:Vec3;c:string}>=({p,d,c})=>
  <mesh position={p} castShadow receiveShadow><boxGeometry args={d}/><meshToonMaterial color={c}/></mesh>;
@@ -59,6 +61,7 @@ const Bed:React.FC=()=> <group>
  </group>;
 export const AuthoredPiece:React.FC<{piece:SetPiece;t?:number}>=({piece:s,t=0})=>{
  const k=s.kind;
+ if(s.openingAction&&["window","shutter_window","filing_cabinet","rustic_chest"].includes(k))return <Mechanism spec={{...s,kind:k as MechanismSpec["kind"],action:s.openingAction}} t={t}/>;
  const p=s.travel?lerp3(s.position,s.travel.to,M.smooth(clamp((t-s.travel.at)/Math.max(.01,s.travel.duration)))):s.position;
  const distance=Math.hypot(p[0]-s.position[0],p[2]-s.position[2])/Math.max(.01,s.scale??1);
  return <group position={p} rotation={[0,s.heading??0,0]} scale={s.scale??1}>
