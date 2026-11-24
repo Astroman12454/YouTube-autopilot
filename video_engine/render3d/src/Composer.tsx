@@ -593,7 +593,9 @@ const Backdrop: React.FC<{ kind: string; time: string }> = ({ kind, time }) => {
         {kind === "suburb" && <path d={`M ${x - 10} ${top} L ${x + w / 2} ${top - 120} L ${x + w + 10} ${top} Z`} fill={dark ? "#2a1e1a" : "#7d4a3a"} stroke={INK} strokeWidth={5} />}
         {Array.from({ length: 10 }).map((_, k) => {
           const lit = dark && rnd(i * 10 + k) > 0.6;
-          return <rect key={k} x={x + 24 + (k % 2) * (w / 2)} y={top + 40 + Math.floor(k / 2) * 120} width={w / 4} height={70}
+          const wy = top + 40 + Math.floor(k / 2) * 120;
+          if (wy + 70 > GEN_GROUND - 30) return null;
+          return <rect key={k} x={x + 24 + (k % 2) * (w / 2)} y={wy} width={w / 4} height={70}
             fill={lit ? "#f2c879" : dark ? "#2e3240" : "#d9e6ee"} stroke={INK} strokeWidth={3} />;
         })}</g>;
     })}</g>;
@@ -643,7 +645,7 @@ const Lighting: React.FC<{ spec: GenSpec; t: number }> = ({ spec, t }) => {
           : L.type === "overhead"
             ? <polygon points={`${lx - 60},0 ${lx + 60},0 ${lx + 420},${H} ${lx - 420},${H}`} fill={col} opacity={0.12 + 0.02 * Math.sin(t * 2)} />
             : L.type === "window" || L.type === "sun"
-              ? <polygon points={`${lx - 160},300 ${lx + 160},300 ${lx + 520},${H} ${lx - 200},${H}`} fill={col} opacity={0.16} />
+              ? <ellipse cx={lx + 130} cy={880} rx={430} ry={1050} transform={`rotate(-13 ${lx + 130} 880)`} fill="url(#glow)" opacity={0.48} />
               : <circle cx={lx} cy={GEN_GROUND - 500} r={560 + (L.type === "tv" ? Math.sin(t * 17) * 30 : Math.sin(t * 3) * 8)} fill="url(#glow)" />}
     </g>
   );
@@ -765,7 +767,25 @@ const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number
       const shadow = spec?.kind === "interior"
         ? <FurnitureContactShadow kind={it.type} width={hw} lightX={lightX} x={x} floorY={L.y} scale={s} />
         : null;
-      return <g key={i}>{shadow}<g transform={`translate(${x} ${L.y}) scale(${it.flip ? -s : s} ${s})`}>{FLOOR[it.type](c, t)}</g></g>;
+      // An exterior doorway is an architectural opening, not freestanding
+      // furniture. Build its illustrative facade around the original door
+      // anchor, preserving the exact door geometry used by collision/highlights.
+      const exteriorDoor = it.type === "door" && spec?.kind === "exterior";
+      const geometry = exteriorDoor ? <g stroke={INK} strokeWidth={6}>
+        <rect x={-380} y={-800} width={760} height={800}
+          fill={spec.time === "night" ? "#544b45" : "#b4a38e"} />
+        <path d="M -405 -800 L 0 -1015 L 405 -800 Z"
+          fill={spec.time === "night" ? "#392a28" : "#825846"} />
+        <path d="M -380 -570 H 380 M -380 -25 H 380" stroke="#746657" strokeWidth={12} />
+        {[-245, 245].map(wx => <g key={wx}>
+          <rect x={wx-66} y={-707} width={132} height={115} fill="#9caeb4"/>
+          <rect x={wx-66} y={-420} width={132} height={175} fill="#9caeb4"/>
+          <path d={`M ${wx} -707 V -592 M ${wx} -420 V -245`} stroke="#6a6056" strokeWidth={8}/>
+        </g>)}
+        <rect x={-124} y={-534} width={248} height={534} fill="#6d6153"/>
+        {FLOOR[it.type](c, t)}
+      </g> : FLOOR[it.type](c, t);
+      return <g key={i}>{shadow}<g transform={`translate(${x} ${L.y}) scale(${it.flip ? -s : s} ${s})`}>{geometry}</g></g>;
     }
     // Surface contact must be tested against the actual surface width, NOT
     // a generic 0.25 scene fraction (270px). Otherwise a telephone can float
@@ -845,7 +865,8 @@ export const ComposedSubjectLight: React.FC<{ spec: GenSpec }> = ({ spec }) => {
           <stop offset="1" stopColor={tint} />
         </radialGradient>
       </defs>
-      <rect width={W} height={H} fill="url(#orynax-subject-light)" opacity={strength} />
+      {/* Camera pan/zoom must never expose a hard edge of this light field. */}
+      <rect x={-W} y={-H} width={3 * W} height={3 * H} fill="url(#orynax-subject-light)" opacity={strength} />
     </g>
   );
 };
