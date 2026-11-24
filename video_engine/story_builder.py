@@ -44,6 +44,9 @@ def planning_context(script: dict) -> dict:
         "authoring": [
             "Open on a specific verified anomaly or consequential fact, in the first 5-8 spoken words. No channel intro or generic teaser.",
             "One new consequential idea per visual beat. Explain context only when necessary to understand the clue.",
+            "Frame zero shows the specific hook subject, not a generic establishing shot. Develop a second meaningful visual beat within the first 2.5 seconds. Compose a new view about every two seconds within a shot, following the verified clause or physical clue.",
+            "Use simultaneous meaningful action, gaze, posture, relevant prop motion, ambient detail and perspective depth. Keep the cast and contact point readable. Do not manufacture events or animate solely to reach a metric.",
+            "Consider three concise title angles: the verified anomaly, the unexpected discovery, and the unresolved contradiction. Choose the most compelling truthful angle. End on a specific physical image or documented uncertainty that recalls the opening; no CTA.",
             "Use a documented contradiction, discovery or changed understanding rather than an invented twist. Finish with the actual outcome or a specific documented uncertainty.",
             "Write natural English narration. Prefer concrete verbs and nouns; remove filler, not verified details. Aim for 3 spoken words per second across the finished video, with time for intelligible evidence and natural pauses. This is a creative planning target, not a rejection threshold.",
             "For each sentence choose a visible subject and verbatim trigger. Use a real actor_action anchor or the existing evidence modules. No invented dialogue, guilt, injuries or case-specific attack choreography.",
