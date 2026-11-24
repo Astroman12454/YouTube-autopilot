@@ -542,6 +542,33 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     if not plan.within_budget:
         manifest["errors"] = [f"coste estimado {plan.est_total_with_retries_usd} $ supera el límite {plan.limit_usd} $"]
         return finish("over_budget")
+    if kit3d.enabled():
+        # Materialize the very same animation and resource compiler BEFORE
+        # audio_led_timing/build_narration. Estimated scene durations are
+        # only feasibility inputs, never reported as measured speech cues.
+        from copy import deepcopy
+        preview = deepcopy(sb)
+        provisional_durations = {sp.scene_id: sp.timeline_s or sp.duration_s for sp in plan.scenes}
+        try:
+            if not _ad.enabled(cfg):
+                raise ValueError("KIT3D requires the existing animation director")
+            for sc in preview["scenes"]:
+                sc["_text"] = " ".join(g["text"] for g in preview["narration"].get("segments", []) if g.get("scene_id") == sc["scene_id"])
+            preview, _ = _ad.direct(preview, provisional_durations, {}, _mood(preview),
+                                    lead=SEGMENT_LEAD_S, av3_on=_av3.enabled(cfg),
+                                    evidence_history_path=None)
+            from .production_contract import verify_delivered_actions
+            preview_delivery = verify_delivered_actions(preview)
+            if preview_delivery["blocking"]:
+                raise ValueError("; ".join(f"{x['scene_id']}: {x['detail']}" for x in preview_delivery["blocking"]))
+            manifest["kit3d"]["prevoice_compilation"] = {
+                "timing": "provisional_not_measured",
+                "scenes": kit3d.compile_episode(preview, provisional_durations),
+            }
+        except (ValueError, KeyError, TypeError, RuntimeError, AttributeError) as exc:
+            manifest["errors"] = ["KIT3D prevoice compilation: " + str(exc)]
+            log.log("kit3d_prevoice_failed", errors=manifest["errors"])
+            return finish("review_required")
     if plan_only:
         return finish("planned")
 
@@ -749,7 +776,8 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         sb, _reveal_words, _reveal_durations,
         alignment_method=(manifest.get("timing") or {}).get("alignment_method"),
         confirmed_by_scene=load_confirmed_indices(run_dir / "work" / "words.json"),
-        protected_scene_ids=_authored, lead=SEGMENT_LEAD_S)
+        protected_scene_ids=_authored, lead=SEGMENT_LEAD_S,
+        native_scene_ids={sc["scene_id"] for sc in sb["scenes"] if kit3d.enabled() and sc.get("shot_type","reconstruction_3d")=="reconstruction_3d" and not kit3d.legacy_reason(sc)})
     manifest["word_choreography"] = word_choreography
     choreography_issues = word_choreography["blocking"]
     if choreography_issues and provider.name != "mock":
