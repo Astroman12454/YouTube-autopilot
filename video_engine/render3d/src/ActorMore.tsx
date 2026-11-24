@@ -382,8 +382,9 @@ function actorExchange(a: AX, t: number) {
   const weight = approach*(1-release);
   const hand = (px:number, facing:number, w:number): [number,number] =>
     [lerp(rest[0], facing*(mid-px)/s,w),lerp(rest[1],-330,w)];
-  const leftPose = standPose(t,[{ang:[5,14]},{ik:hand(x,dir,weight*(a.type==="actor_meet"?.45:1)),bend:1}]);
-  const rightPose = standPose(t,[{ang:[8,14]},{ik:hand(second,-dir,weight*(a.type==="actor_meet"?.3:1)),bend:1}]);
+  const gesture = a.type === "actor_meet" ? .45 : 1;
+  const leftPose = standPose(t,[{ang:[5,14]},{ik:hand(x,dir,weight*gesture),bend:1}]);
+  const rightPose = standPose(t,[{ang:[8,14]},{ik:hand(second,-dir,weight*(a.type === "actor_meet" ? .3 : 1)),bend:1}]);
   const receiving = u >= .5;
   const owner = receiving ? second : x, facing = receiving ? -dir : dir;
   const h = solve(receiving ? rightPose : leftPose).arms[1].hd;
@@ -438,6 +439,46 @@ function actorVehicle(a: AX, t: number) {
   </g>;
 }
 
+// Symbolic, non-graphic dramatic contact. A shared beat keeps the
+// receiving actor responsive; no impact mechanics or injury depiction.
+function actorContact(a: AX, t: number) {
+  const {x,y,s,seed}=P(a);
+  const second=(a.x2 ?? .66)*W;
+  const dir=second>=x?1:-1;
+  const u=clamp01((t-a.at)/Math.max(.8,a.dur ?? 1.8));
+  const engage=io(seg(u,0,.34)), settle=io(seg(u,.64,1));
+  const pulse=engage*(1-settle);
+  const reacting=io(seg(u,.35,.65))*(1-.5*settle);
+  const p1=standPose(t);
+  const p2=standPose(t);
+  const hand=solve(p1).arms[1].hd;
+  // A brief expressive reach, followed by a change of posture; no body overlap.
+  p1.arms[1]={ik:[lerp(hand[0],140,pulse),lerp(hand[1],-385,pulse)],bend:1};
+  p1.lean+=9*pulse;
+  p2.lean-=14*reacting;
+  p2.head-=8*reacting;
+  p2.arms=[{ang:[10+34*reacting,15+22*reacting]},{ang:[-5+42*reacting,14+30*reacting]}];
+  return <g>
+    <Actor pose={p1} look={lookOf(a)} expr="focused" gaze={[1,0]} t={t} seed={seed} x={x} y={y} s={s} face={dir as 1|-1}/>
+    <Actor pose={p2} look={lookOf({...a,look:a.partner_look})} expr={reacting>.25?"surprised":"neutral"} gaze={[1,0]} t={t} seed={seed+7} x={second} y={y} s={s} face={-dir as 1|-1}/>
+  </g>;
+}
+
+// Deliberately symbolic: a brief off-screen light and the actor's reaction.
+// No weapon model, victim contact or specific attack sequence is depicted.
+function actorOffscreenImpact(a: AX, t: number) {
+  const {x,y,s,face,seed}=P(a);
+  const u=Math.max(0,t-a.at);
+  const fl=t>=a.at ? Math.exp(-u*22) : 0;
+  const w=t>=a.at ? out(seg(u,0,.20))*(1-.6*io(seg(u,.35,1.2))) : 0;
+  const pose=lerpPose(standPose(t),{lean:-16,head:10,legs:[[15,-25],[-15,-12]],
+    arms:[{ang:[38,50]},{ang:[55,48]}]},w);
+  return <g>
+    {fl>.02?<rect width={W} height={H} fill="#ddd9c9" opacity={.22*fl}/>:null}
+    <Actor pose={pose} look={lookOf(a)} expr={w>.2?"surprised":"neutral"} gaze={[1,0]} t={t} seed={seed} x={x} y={y} s={s} face={face}/>
+  </g>;
+}
+
 export const ACTOR_MORE: Record<string, (a: Action, t: number) => React.ReactNode> = {
   actor_run: (a, t) => actorRun(a as AX, t),
   actor_look: (a, t) => actorLook(a as AX, t),
@@ -452,6 +493,8 @@ export const ACTOR_MORE: Record<string, (a: Action, t: number) => React.ReactNod
   actor_meet: (a, t) => actorExchange(a as AX, t),
   actor_enter_vehicle: (a, t) => actorVehicle(a as AX, t),
   actor_exit_vehicle: (a, t) => actorVehicle(a as AX, t),
+  actor_contact_reaction: (a, t) => actorContact(a as AX, t),
+  actor_offscreen_impact: (a, t) => actorOffscreenImpact(a as AX, t),
   insert_printout: (a, t) => insertPrintout(a as AX, t),
   fx_signal: (a, t) => fxSignal(a as AX, t),
 };

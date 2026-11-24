@@ -21,7 +21,7 @@ GAP = 0.05                           # aire mínimo entre dos personas (≈ 54 p
 MAX_PEOPLE = 2
 PEOPLE = {"actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor_point", "actor_read", "actor_take", "actor_stash",
           "actor_write", "actor_work", "actor_run", "actor_look", "actor_sit", "actor_door", "actor_window", "actor_examine",
-          "actor_react", "actor_raise_hands", "actor_crouch", "actor_exchange", "actor_meet", "actor_enter_vehicle", "actor_exit_vehicle", "figure_walk", "figures_cross"}
+          "actor_react", "actor_raise_hands", "actor_crouch", "actor_exchange", "actor_meet", "actor_enter_vehicle", "actor_exit_vehicle", "actor_contact_reaction", "actor_offscreen_impact", "figure_walk", "figures_cross"}
 MOVING = {"actor_walk", "actor_run", "figure_walk", "figures_cross"}
 SOLID = {"table", "desk", "counter", "bookshelf", "cabinet", "crate", "boxes", "barrel", "safe", "car_sedan", "car_police", "van",
          "file_boxes", "vault_door", "bed", "sofa", "podium", "phone_booth", "tent", "boat",
@@ -75,7 +75,7 @@ def _span(a: dict) -> tuple[float, float]:
     """Franja horizontal que ocupa la persona a lo largo de toda la acción (recorrido incluido)."""
     x = float(a.get("x", 0.4))
     xs = [x]
-    if a["type"] in (MOVING | {"actor_exchange", "actor_meet"}) and a.get("x2") is not None:
+    if a["type"] in (MOVING | {"actor_exchange", "actor_meet", "actor_contact_reaction"}) and a.get("x2") is not None:
         xs.append(float(a["x2"]))
     if a["type"] == "actor_door" and a.get("ox") is not None:       # da dos pasos hasta el umbral
         xs.append(float(a["ox"]))
@@ -106,7 +106,7 @@ COMPOSER_HALF = {"table": 170, "desk": 200, "counter": 320, "rustic_table": 210,
                  "tent": 200, "boat": 300, "chess_table": 220, "shredder": 50, "dummy_bed": 200, "stretcher": 180, "raincoat_raft": 200, "coat_rack": 40}
 from .prop_support import LAYERS as COMPOSER_LAYER
 CONTAINER_W = {"trunk": 320, "safe": 240, "crate": 280, "suitcase": 300}
-OBJECT_BOUND = {"actor_enter_vehicle", "actor_exit_vehicle", "actor_exchange", "actor_meet", "actor_take", "actor_write", "actor_stash", "actor_work", "actor_sit", "actor_door", "actor_window"}   # se colocan respecto a su objeto
+OBJECT_BOUND = {"actor_enter_vehicle", "actor_exit_vehicle", "actor_exchange", "actor_meet", "actor_contact_reaction", "actor_take", "actor_write", "actor_stash", "actor_work", "actor_sit", "actor_door", "actor_window"}   # se colocan respecto a su objeto
 
 
 def composer_solids(spec: dict | None) -> list[tuple[float, float, float, str]]:
@@ -361,7 +361,7 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
                 a["scale"] = want
     # 4) sin solapes y 5) máximo de personas
     def heads(a):
-        return 2 if a["type"] in ("actor_exchange", "actor_meet") else int(a.get("count", 1)) if a["type"] == "figures_cross" else 1
+        return 2 if a["type"] in ("actor_exchange", "actor_meet", "actor_contact_reaction") else int(a.get("count", 1)) if a["type"] == "figures_cross" else 1
     kept: list[dict] = []
     for a in people:
         if sum(heads(k) for k in kept) + heads(a) > MAX_PEOPLE:

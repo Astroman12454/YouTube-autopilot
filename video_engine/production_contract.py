@@ -420,6 +420,7 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
                         else "footstep_gravel")
         physical_audio = {
             "actor_exchange": {"paper_slide","cloth_rustle"},
+            "actor_offscreen_impact": {"soft_thud"},
             "actor_enter_vehicle": {"door_creak","soft_thud"},
             "actor_exit_vehicle": {"door_creak","soft_thud"},
             "actor_walk": {ground_sound},

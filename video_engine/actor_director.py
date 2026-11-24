@@ -28,8 +28,8 @@ SET_ANCHORS = {"gallery_interior": {"painting": [0.62, 0.5], "floor": 0.815}, "s
 ACTOR_ACTIONS = ["actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor_point", "actor_read", "actor_take", "actor_stash", "actor_write", "actor_work"]
 # segunda tanda (ActorMore.tsx), verificadas con fotogramas en experiments/action_sheet.py
 ACTOR_ACTIONS += ["actor_run", "actor_look", "actor_sit", "actor_door", "actor_window", "actor_examine"]
-REACTION_ACTIONS = ("actor_react", "actor_raise_hands", "actor_crouch")
-PAIR_ACTIONS = ("actor_exchange", "actor_meet")
+REACTION_ACTIONS = ("actor_react", "actor_raise_hands", "actor_crouch", "actor_offscreen_impact")
+PAIR_ACTIONS = ("actor_exchange", "actor_meet", "actor_contact_reaction")
 VEHICLE_ACTIONS = ("actor_enter_vehicle", "actor_exit_vehicle")
 ACTOR_ACTIONS += list(REACTION_ACTIONS) + list(PAIR_ACTIONS) + list(VEHICLE_ACTIONS)
 MAX_PEOPLE = 2          # regla editorial: como mucho 2 personas por plano, con acciones independientes (sin conversaciones cara a cara)
@@ -323,6 +323,8 @@ def _obj_half(a: dict) -> float:
 def _verb_sfx(typ: str, a: dict, dur: float) -> list[dict]:
     """Sonido ligado a la acción (mismo instante que el gesto)."""
     at = float(a.get("at", 0.2))
+    if typ == "actor_offscreen_impact":
+        return [{"sound":"soft_thud","at":round(at,3),"gain_db":-14,"av3":True}]
     if typ == "actor_exchange":
         return [{"sound":"paper_slide" if a.get("kind")!="cash" else "cloth_rustle",
                  "at":round(at+.5*float(a.get("dur",1.8)),3),"gain_db":-16,"av3":True}]
