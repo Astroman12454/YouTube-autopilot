@@ -19,10 +19,13 @@ export const ACTION_LIBRARY:Record<ActionKind,{minDuration:number;target:boolean
 };
 export function typingKey(t:number,a:CardAct){
  const m=a.machine;if(!m)return null;
- const elapsed=clamp(t-a.at,0,a.duration),index=Math.floor(elapsed*m.rate),phase=elapsed*m.rate-index,k=(index*11)%32;
- const press=t>=a.at&&t<a.at+a.duration?Math.sin(phase*Math.PI):0;
+ const start=a.at+a.duration*.31,end=a.at+a.duration*.84;
+ const elapsed=clamp(t-start,0,Math.max(.01,end-start)),index=Math.floor(elapsed*m.rate),phase=elapsed*m.rate-index,k=(index*11)%32;
+ const press=t>=start&&t<end?Math.sin(phase*Math.PI):0;
  const [x,y,z]=m.position,s=m.scale;
- return {index,press,position:[x+(-.16+(k%8)*.045)*s,y+(.12-.014*press)*s,z+(.015+Math.floor(k/8)*.038)*s] as Vec3};
+ const j=(index*7)%15;
+ const position:Vec3=m.kind==="scope"?[x+.075*s,y+.24*s,z-.065*s]:m.kind==="register"?[x+(-.15+j%5*.075)*s,y+(.12-.018*press)*s,z+(.035+Math.floor(j/5)*.045)*s]:[x+(-.16+(k%8)*.045)*s,y+(.12-.014*press)*s,z+(.015+Math.floor(k/8)*.038)*s];
+ return {index,press,position};
 }
 export const actionProgress=(a:CardAct,t:number)=>clamp((t-a.at)/Math.max(.01,a.duration));
 const smooth=(u:number,a:number,b:number)=>M.smooth(clamp((u-a)/(b-a)));
