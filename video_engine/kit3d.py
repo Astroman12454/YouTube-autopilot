@@ -18,7 +18,7 @@ RECIPES = {
 ACTIONS = {
     "actor_idle":"idle", "actor_walk":"walk", "actor_run":"run",
     "actor_point":"point", "actor_look":"look", "actor_read":"read",
-    "actor_examine":"read", "actor_talk":"talk", "actor_sit":"sit",
+    "actor_examine":"inspect", "actor_talk":"talk", "actor_sit":"sit",
     "actor_crouch":"crouch", "actor_react":"look",
 }
 # Generic interiors are accepted only if every item in their actual spec
@@ -38,7 +38,8 @@ SPECIAL_MODELS={"train_carriage","city_bus","rail_tracks","luggage_trolley","hot
 AUTHORED_MODELS=TABLES | SURFACE_PROPS.keys() | STATIC_PIECES | SPECIAL_MODELS | {"chair","stool","door","car_sedan"}
 ACTIONS.update({"actor_phone":"phone","actor_write":"write","actor_take":"take",
                 "actor_door":"open_door","actor_handshake":"handshake",
-                "actor_exchange":"give","actor_meet":"talk"})
+                "actor_exchange":"give","actor_meet":"talk","actor_raise_hands":"raise_hands",
+                "actor_window":"look","actor_enter_vehicle":"enter_vehicle","actor_exit_vehicle":"exit_vehicle"})
 WALLS={"wood":"planks","brick":"brick","stone":"stone","paneled":"planks",
        "plain":"plaster","wallpaper":"plaster","plaster":"plaster","concrete":"stone","tiles":"stone"}
 FLOORS={"wood":"planks","concrete":"stone","tile":"stone","carpet":"plaster","street":"stone","dirt":"dirt","grass":"grass"}
@@ -143,6 +144,8 @@ def preflight(sb):
                 errors.append(f"{sid}: moving transit needs exactly one identified vehicle")
             if "actor_write" in requested and _typing(st) and not any(p["kind"]=="typewriter" for p in _layout(st)[1]["pieces"]):
                 errors.append(f"{sid}: typing requires a supported typewriter")
+            if requested & {"actor_enter_vehicle","actor_exit_vehicle"} and len(layout["vehicles"])!=1:
+                errors.append(f"{sid}: boarding requires one physical sedan")
             needs={"actor_phone":"phones","actor_take":"objects","actor_write":"objects","actor_door":"doors","actor_sit":"chairs"}
             for action,bucket in needs.items():
                 if action in requested and not layout.get(bucket) and not (action=="actor_write" and _typing(st)):errors.append(f"{sid}: {action} lacks physical {bucket}")
@@ -207,6 +210,12 @@ def events_for_cast(cast,duration,woodland):
                 rate=a["machine"]["rate"]
                 for n in range(int(math.ceil(d*rate))):
                     if (n+.5)/rate<d:add("typewriter_key",at+(n+.5)/rate,-17,pan)
+            elif typ in ("enter_vehicle","exit_vehicle"):
+                add("car_latch",at+.05*d,-18,pan)
+                add("car_hinge",at+.12*d,-19,pan)
+                add("seat_contact",at+(.70 if typ=="enter_vehicle" else .30)*d,-21,pan)
+                add("car_latch",at+.97*d,-19,pan)
+            elif typ=="raise_hands":add("cloth_rustle",at+.2*d,-25,pan)
             elif typ=="write":
                 # CardActor's pen has a sin(phase.u*36) stroke: 36 radians
                 # across the complete action, not 36 radians every second.
@@ -260,7 +269,22 @@ def compile_episode(sb,durations):
                     dx=float(a.get("x2",0))-float(a.get("x",0))
                     if abs(dx)<.025:raise ValueError(f"{sid}: movement absent for {cid}")
                     action["to"]=[pos[0]+dx*7,0,pos[2]]
-                if typ in ("point","look"):
+                if typ in ("enter_vehicle","exit_vehicle"):
+                    if len(layout.get("vehicles",[]))!=1 or len(acts)!=1:
+                        raise ValueError(f"{sid}: boarding needs one sedan and a dedicated action")
+                    v=layout["vehicles"][0]
+                    if v.get("occupants"):raise ValueError(f"{sid}: multiple boarding occupants not yet supported")
+                    if dur<1.2:raise ValueError(f"{sid}: boarding duration too short")
+                    heading=v.get("heading",0)
+                    side=-1 if math.sin(heading)>=0 else 1
+                    seat="driver" if side==-1 else "passenger"
+                    cue={"at":at,"duration":dur}
+                    v["occupants"]=[{"actorId":cid,"seat":seat,"enter" if typ=="enter_vehicle" else "exit":cue}]
+                    v["door"]={"side":side,"at":at,"duration":dur*.24,"closeAt":at+dur*.76,"closeDuration":dur*.24}
+                    vx,vy,vz=v["position"];lx=side*1.48;lz=.19
+                    origin=[vx+lx*math.cos(heading)+lz*math.sin(heading),vy,vz-lx*math.sin(heading)+lz*math.cos(heading)]
+                    pos=origin[:];action["resourceId"]=v["id"];action["target"]=v["position"]
+                if typ in ("point","look","inspect"):
                     if recipe=="hollow_woodland":action["target"]=[2.15,1.66,-.25]
                     else:
                         # Resolve explicit physical evidence in the spoken phrase.
@@ -274,6 +298,12 @@ def compile_episode(sb,durations):
                             primary=(st.get("brief") or {}).get("primary_subject")
                             geo=kit3d_direction._prop_geometry(sc,layout,authored,primary) if isinstance(primary,str) else None
                             if geo:action["target"]=geo[0]
+                        if "target" not in action and a["type"]=="actor_window":
+                            windows=[p for p in (authored or {}).get("pieces",[]) if p["kind"] in ("window","shutter_window")]
+                            if len(windows)==1:action["target"]=windows[0]["position"]
+                        if "target" not in action and typ=="inspect":
+                            objects=layout.get("objects",[])
+                            if len(objects)==1:action["target"]=objects[0]["position"]
                         if "target" not in action and a.get("ox") is not None:
                             action["target"]=[(float(a["ox"])-.5)*7,1.45,-1.0]
                         if "target" not in action:raise ValueError(f"{sid}: no authored 3D target")
@@ -390,6 +420,8 @@ def compile_episode(sb,durations):
         if comp=="KitScene" or (comp=="WoodlandKitPilot" and props["mode"]=="tree"):
             if "vehicle_pass" in planned:
                 camera=kit3d_direction.transit_plan(layout,authored,d)
+            elif any(v.get("occupants") for v in layout.get("vehicles",[])):
+                camera=kit3d_direction.boarding_plan(layout,d)
             else:
                 base=kit3d_direction.plan(cast,layout,authored,d,sc)
                 camera=kit3d_direction.phrase_plan(sc,cast,layout,authored,d,base)
