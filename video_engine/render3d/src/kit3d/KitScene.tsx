@@ -15,9 +15,9 @@ export type KitSceneProps={duration_s:number;set:SetKind|"authored";authored?:Au
 export const defaultKitProps:KitSceneProps={duration_s:5,set:"archive",cast:[]};
 export const KitScene:React.FC<KitSceneProps>=({set,authored,cast,layout,camera,night=false,inscription,lightMood,practicals,effects,direction})=>{
  const frame=useCurrentFrame(),{fps,width,height,durationInFrames}=useVideoConfig();
- const wall=set==="brick_wall";
- const keys=camera?.length?camera:[{f:0,pos:[0,2.5,wall?8.5:9.8],look:[0,1.7,-.8],fov:wall?44:47},{f:Math.max(1,durationInFrames-1),pos:[.24,2.45,wall?8.1:9.2],look:[0,1.7,-.8],fov:wall?44:47}] as CameraKey[];
- const mood=lightMood??(night?"night":set==="street"||wall?"day":"interior");
+ const wall=set==="brick_wall",outside=Boolean(authored?.exterior);
+ const keys=camera?.length?camera:[{f:0,pos:[0,2.5,wall?8.5:outside?14:9.8],look:[0,1.7,-.8],fov:wall?44:47},{f:Math.max(1,durationInFrames-1),pos:[.24,2.45,wall?8.1:outside?13.5:9.2],look:[0,1.7,-.8],fov:wall?44:47}] as CameraKey[];
+ const mood=lightMood??(night?"night":set==="street"||wall||outside?"day":"interior");
  const preset=LIGHT_PRESETS[mood],sky=preset.fog;
  const litCast=cast.map(c=>({...c,tint:c.tint??preset.tint}));
  return <AbsoluteFill style={{background:sky}}>
