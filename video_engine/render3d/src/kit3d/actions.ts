@@ -3,7 +3,7 @@
 import {M,clamp,lerp,Vec3} from "./motion";
 
 export type PropKind="paper"|"book"|"briefcase"|"envelope"|"receiver"|"pen"|"cup";
-export type ActionKind="idle"|"walk"|"run"|"point"|"look"|"read"|"talk"|"listen"|"sit"|"stand"|"crouch"|"take"|"carry"|"phone"|"write"|"open_door"|"handshake"|"give"|"receive"|"type";
+export type ActionKind="idle"|"walk"|"run"|"point"|"look"|"read"|"talk"|"listen"|"sit"|"stand"|"crouch"|"take"|"carry"|"phone"|"write"|"open_door"|"handshake"|"give"|"receive"|"type"|"raise_hands"|"inspect"|"enter_vehicle"|"exit_vehicle";
 export type CardAct={
  type:ActionKind;at:number;duration:number;to?:Vec3;via?:Vec3[];target?:Vec3;
  prop?:PropKind;resourceId?:string;partnerId?:string;seatHeight?:number;facing?:-1|1;machine?:{position:Vec3;scale:number;rate:number};
@@ -15,7 +15,7 @@ export const ACTION_LIBRARY:Record<ActionKind,{minDuration:number;target:boolean
  sit:{minDuration:.75,target:false},stand:{minDuration:.75,target:false},crouch:{minDuration:.65,target:false},
  take:{minDuration:.8,target:true},carry:{minDuration:.4,target:false},phone:{minDuration:1.1,target:true,prop:"receiver"},
  write:{minDuration:.7,target:true,prop:"pen"},open_door:{minDuration:.85,target:true},
- handshake:{minDuration:1.2,target:true},give:{minDuration:1.0,target:true},receive:{minDuration:1.0,target:true},type:{minDuration:.8,target:true}
+ handshake:{minDuration:1.2,target:true},give:{minDuration:1.0,target:true},receive:{minDuration:1.0,target:true},type:{minDuration:.8,target:true},raise_hands:{minDuration:.65,target:false},inspect:{minDuration:.7,target:true},enter_vehicle:{minDuration:1.5,target:true},exit_vehicle:{minDuration:1.5,target:true}
 };
 export function typingKey(t:number,a:CardAct){
  const m=a.machine;if(!m)return null;
