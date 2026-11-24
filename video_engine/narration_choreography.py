@@ -330,6 +330,26 @@ def apply(sb: dict, words_by_scene: dict, durations: dict, *,
             for e in gestures:
                 matched = [a for a in delivered if isinstance(a, dict)
                            and a.get("type") == e["id"]]
+                if sid in native and e["id"] in ("actor_walk","actor_run") and len(matched)>1:
+                    # One spoken group verb can describe several distinct
+                    # authored performers. Preserve each real trajectory and
+                    # its small intentional start offset, not a single proxy.
+                    figures=(sc.get("staging") or {}).get("figures") or []
+                    expected={f.get("cast_id") for f in figures if f.get("walk_to") or f.get("path")}
+                    ids={a.get("cast_id") for a in matched}
+                    if expected and ids==expected and len(ids)==len(matched) and all(a.get("ensemble") for a in matched):
+                        try:
+                            first=min(float(a["at"]) for a in matched)
+                            shift=float(e["at"])-first
+                            if all(math.isfinite(float(a["at"])) and float(a["at"])+shift>=0 and float(a["at"])+shift+float(a.get("dur",.8))<=duration+.001 for a in matched):
+                                proposed.setdefault("action_retimes",[]).extend((a,float(a["at"])+shift) for a in matched)
+                                continue
+                            # A staggered group can already be synchronized;
+                            # the earliest actual onset anchors the group.
+                            if abs(first-e["at"])<=.23:
+                                continue
+                        except (ValueError,TypeError,KeyError):
+                            pass
                 if len(matched) != 1:
                     result["blocking"].append(_problem(
                         "CHOREO_GESTURE_MISSING", sid,
