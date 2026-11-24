@@ -6,7 +6,7 @@ export type PropKind="paper"|"book"|"briefcase"|"envelope"|"receiver"|"pen"|"cup
 export type ActionKind="idle"|"walk"|"run"|"point"|"look"|"read"|"talk"|"listen"|"sit"|"stand"|"crouch"|"take"|"carry"|"phone"|"write"|"open_door"|"handshake"|"give"|"receive"|"type"|"raise_hands"|"inspect"|"enter_vehicle"|"exit_vehicle"|"open_fixture";
 export type CardAct={
  type:ActionKind;at:number;duration:number;to?:Vec3;via?:Vec3[];target?:Vec3;
- prop?:PropKind;resourceId?:string;partnerId?:string;seatHeight?:number;facing?:-1|1;machine?:{position:Vec3;scale:number;rate:number};
+ prop?:PropKind;resourceId?:string;partnerId?:string;fixtureLow?:boolean;seatHeight?:number;facing?:-1|1;machine?:{position:Vec3;scale:number;rate:number};
 };
 export const ACTION_LIBRARY:Record<ActionKind,{minDuration:number;target:boolean;prop?:PropKind}>={
  idle:{minDuration:.1,target:false},walk:{minDuration:.6,target:false},run:{minDuration:.45,target:false},
@@ -79,6 +79,7 @@ function posture(a:CardAct,t:number,previous:number){
   return lerp(previous,end,M.smooth(clamp((p.u-.05)/.85)));
  }
  if(a.type==="type")return lerp(previous,1,M.smooth(clamp(p.u/.18)));
+ if(a.type==="open_fixture"&&a.fixtureLow)return lerp(previous,.93,M.smooth(clamp(p.u/.28)));
  if(["walk","run","carry"].includes(a.type)&&a.to)return 0;
  return previous;
 }
