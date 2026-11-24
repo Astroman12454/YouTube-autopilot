@@ -1,12 +1,12 @@
 // A modular set constructed from the existing director's real item inventory.
 // The Python adapter supplies the same world positions to props and actors.
 import React from "react";
-import {Vec3} from "./motion";
+import {Vec3,M,clamp,lerp3} from "./motion";
 import {MaterialKind} from "./paint";
 import {PaintedBox,Bookcase,WindowFrame,DeskLamp} from "./Environment";
-import {SpecializedProp} from "./SpecializedProps";
+import {SpecializedProp,MachineCue} from "./SpecializedProps";
 
-export type SetPiece={id:string;kind:string;position:Vec3;scale?:number;color?:string};
+export type SetPiece={id:string;kind:string;position:Vec3;scale?:number;color?:string;travel?:{at:number;duration:number;to:Vec3};machine?:MachineCue};
 export type AuthoredSetSpec={wall?:MaterialKind;floor?:MaterialKind;wallColor?:string;floorColor?:string;pieces:SetPiece[];exterior?:boolean;backdrop?:string};
 const Box:React.FC<{p:Vec3;d:Vec3;c:string}>=({p,d,c})=>
  <mesh position={p} castShadow receiveShadow><boxGeometry args={d}/><meshToonMaterial color={c}/></mesh>;
@@ -57,9 +57,11 @@ const Bed:React.FC=()=> <group>
  <Box p={[0,.58,.22]} d={[.97,.08,1.12]} c="#79867d"/>
  <Box p={[0,.65,-.97]} d={[1.03,1.12,.12]} c="#795a42"/>
  </group>;
-export const AuthoredPiece:React.FC<{piece:SetPiece}>=({piece:s})=>{
+export const AuthoredPiece:React.FC<{piece:SetPiece;t?:number}>=({piece:s,t=0})=>{
  const k=s.kind;
- return <group position={s.position} scale={s.scale??1}>
+ const p=s.travel?lerp3(s.position,s.travel.to,M.smooth(clamp((t-s.travel.at)/Math.max(.01,s.travel.duration)))):s.position;
+ const distance=Math.hypot(p[0]-s.position[0],p[2]-s.position[2])/Math.max(.01,s.scale??1);
+ return <group position={p} scale={s.scale??1}>
   {k==="window"||k==="shutter_window"?<WindowFrame position={[0,0,0]} width={1.25} height={1.45}/>:
    k==="bookshelf"?<Bookcase position={[0,0,0]} seed={33}/>:
    k==="filing_cabinet"?<FilingCabinet/>:
@@ -71,15 +73,15 @@ export const AuthoredPiece:React.FC<{piece:SetPiece}>=({piece:s})=>{
    k==="bed"?<Bed/>:
    k==="mirror"||k==="two_way_mirror"?<group><Box p={[0,0,0]} d={[1.45,.93,.075]} c="#5b5045"/><Box p={[0,0,.046]} d={[1.32,.80,.024]} c="#9eaeb0"/></group>:
    k==="oil_lantern"||k==="desk_lamp"?<DeskLamp position={[0,0,0]}/>:
-   k==="rustic_chest"?<group><PaintedBox position={[0,.25,0]} size={[.90,.50,.52]} material="planks" color="#927254"/><Box p={[0,.48,0]} d={[.94,.10,.56]} c="#674b34"/><Box p={[0,.31,.28]} d={[.10,.09,.025]} c="#ba9c62"/></group>:<SpecializedProp kind={k}/>}
+   k==="rustic_chest"?<group><PaintedBox position={[0,.25,0]} size={[.90,.50,.52]} material="planks" color="#927254"/><Box p={[0,.48,0]} d={[.94,.10,.56]} c="#674b34"/><Box p={[0,.31,.28]} d={[.10,.09,.025]} c="#ba9c62"/></group>:<SpecializedProp kind={k} distance={distance} cue={s.machine} t={t}/>}
  </group>;
 };
-export const AuthoredSet:React.FC<{spec:AuthoredSetSpec}>=({spec:s})=>
+export const AuthoredSet:React.FC<{spec:AuthoredSetSpec;t?:number}>=({spec:s,t=0})=>
  <group>
   <PaintedBox position={[0,-.08,0]} size={s.exterior?[40,.16,40]:[10,.16,12]} material={s.floor??"planks"} repeat={[4,4]} color={s.floorColor??"#c2b7a8"}/>
   {!s.exterior&&<><PaintedBox position={[0,1.8,-3.5]} size={[10,3.6,.16]} material={s.wall??"plaster"} repeat={[4,2]} color={s.wallColor??"#c0b7a5"}/>
   <PaintedBox position={[-5,1.8,-.2]} size={[.16,3.6,6.5]} material={s.wall??"plaster"} repeat={[3,2]} color={s.wallColor??"#c0b7a5"}/></>}
   {s.exterior&&s.backdrop==="forest"&&Array.from({length:12},(_,i)=><group key={i} position={[-10+(i%6)*4,0,-7-Math.floor(i/6)*4]} scale={.8+(i%3)*.15}><SpecializedProp kind="pine"/></group>)}
   {s.exterior&&s.backdrop==="hills"&&Array.from({length:5},(_,i)=><mesh key={i} position={[-16+i*8,-1,-15-i%2*3]} scale={[7,3.7,5]}><sphereGeometry args={[1,18,12]}/><meshToonMaterial color="#697459"/></mesh>)}
-  {s.pieces.map(piece=><AuthoredPiece key={piece.id} piece={piece}/>)}
+  {s.pieces.map(piece=><AuthoredPiece key={piece.id} piece={piece} t={t}/>)}
  </group>;
