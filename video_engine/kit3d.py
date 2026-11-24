@@ -262,8 +262,21 @@ def compile_episode(sb,durations):
                     action["to"]=[pos[0]+dx*7,0,pos[2]]
                 if typ in ("point","look"):
                     if recipe=="hollow_woodland":action["target"]=[2.15,1.66,-.25]
-                    elif a.get("ox") is not None:action["target"]=[(float(a["ox"])-.5)*7,1.45,-1.0]
-                    else:raise ValueError(f"{sid}: no authored 3D target")
+                    else:
+                        # Resolve explicit physical evidence in the spoken phrase.
+                        # Do not project legacy 2D coordinates onto an unrelated depth.
+                        cues=[e for e in sc.get("narration_choreography",[]) if e.get("kind")=="prop" and abs(float(e["at"])-at)<=.65]
+                        names={e["id"] for e in cues}
+                        if len(names)==1:
+                            geo=kit3d_direction._prop_geometry(sc,layout,authored,next(iter(names)))
+                            if geo:action["target"]=geo[0]
+                        if "target" not in action:
+                            primary=(st.get("brief") or {}).get("primary_subject")
+                            geo=kit3d_direction._prop_geometry(sc,layout,authored,primary) if isinstance(primary,str) else None
+                            if geo:action["target"]=geo[0]
+                        if "target" not in action and a.get("ox") is not None:
+                            action["target"]=[(float(a["ox"])-.5)*7,1.45,-1.0]
+                        if "target" not in action:raise ValueError(f"{sid}: no authored 3D target")
                 if typ in ("talk","listen","handshake","give","receive"):
                     if len(ordered)!=2:raise ValueError(f"{sid}: paired interaction needs exactly two cast members")
                     action["target"]=[0,1.26,.5] if typ not in ("talk","listen") else [(-.46 if i else .46) if paired else (-.95+(1-i)*1.8),1.5,.5]
