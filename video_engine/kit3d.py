@@ -34,7 +34,7 @@ SPECIAL_MODELS={"train_carriage","city_bus","rail_tracks","luggage_trolley","hot
     "streetlamp","gas_streetlamp","tree","pine","bush","rock","fence","farmhouse","wood_cabin",
     "period_shopfront","hospital_bed","privacy_screen","warehouse_rack","counter","kitchen_sink",
     "barn_beam","barn_crossbeam","hay_bale","garage_shutter","garage_workbench","sofa","church_pew",
-    "podium","diner_booth","cinema_seats","tent","microscope","typewriter","cash_register","chess_table","early_public_call_box","marquee"}
+    "podium","diner_booth","cinema_seats","tent","microscope","typewriter","cash_register","chess_table","early_public_call_box","marquee","fingerprint_kit","evidence_bag"}
 AUTHORED_MODELS=TABLES | SURFACE_PROPS.keys() | STATIC_PIECES | SPECIAL_MODELS | {"chair","stool","door","car_sedan"}
 ACTIONS.update({"actor_phone":"phone","actor_write":"write","actor_take":"take",
                 "actor_door":"open_door","actor_handshake":"handshake",
@@ -55,7 +55,7 @@ def _route(st):
             return ("KitScene","authored",kinds)
     return None
 
-TABLETOP_MODELS={"microscope","typewriter","cash_register"}
+TABLETOP_MODELS={"microscope","typewriter","cash_register","fingerprint_kit","evidence_bag"}
 SPECIAL_SURFACES={"counter":(1.85,1.06,.68),"chess_table":(.83,.84,.83),"garage_workbench":(1.85,1.06,.68)}
 
 def _layout(st):
