@@ -32,7 +32,7 @@ SPECIAL_MODELS={"train_carriage","city_bus","rail_tracks","luggage_trolley","hot
     "streetlamp","gas_streetlamp","tree","pine","bush","rock","fence","farmhouse","wood_cabin",
     "period_shopfront","hospital_bed","privacy_screen","warehouse_rack","counter","kitchen_sink",
     "barn_beam","barn_crossbeam","hay_bale","garage_shutter","garage_workbench","sofa","church_pew",
-    "podium","diner_booth","cinema_seats","tent"}
+    "podium","diner_booth","cinema_seats","tent","microscope","typewriter","cash_register","chess_table","early_public_call_box","marquee"}
 AUTHORED_MODELS=TABLES | SURFACE_PROPS.keys() | STATIC_PIECES | SPECIAL_MODELS | {"chair","stool","door","car_sedan"}
 ACTIONS.update({"actor_phone":"phone","actor_write":"write","actor_take":"take",
                 "actor_door":"open_door","actor_handshake":"handshake",
@@ -52,35 +52,45 @@ def _route(st):
             return ("KitScene","authored",kinds)
     return None
 
+TABLETOP_MODELS={"microscope","typewriter","cash_register"}
+SPECIAL_SURFACES={"counter":(1.85,1.06,.68),"chess_table":(.83,.84,.83),"garage_workbench":(1.85,1.06,.68)}
+
 def _layout(st):
     spec=st["spec"]
     layout={k:[] for k in ("desks","chairs","doors","phones","objects","vehicles")}
     exterior=spec.get("kind")=="exterior"
     pieces=[]
+    surfaces=[]
     def x_of(i):return (float(i.get("x",.5))-.5)*7.0
     def z_of(i):return ({"wall":-5.5,"back":-6.5,"mid":-2.5,"front":2.2,"floor":-2.0} if exterior else {"wall":-3.39,"back":-2.6,"mid":-1.0,"front":1.5,"floor":-1.0}).get(i.get("layer"),-1.0)
     for n,i in enumerate(spec["items"]):
         k=i["type"];pid=f"piece_{n}";x=x_of(i);z=z_of(i);scale=float(i.get("scale",1))
         if k in TABLES:
             layout["desks"].append({"id":pid,"spec":{"position":[x,0,z],"width":1.65*max(.75,scale),"depth":.76,"height":.80}})
+            surfaces.append((x,z,.80,layout["desks"][-1]["spec"]["width"]))
         elif k=="car_sedan":
             layout["vehicles"].append({"id":pid,"position":[x,0,z],"heading":-math.pi/2 if i.get("flip") else math.pi/2,"color":i.get("color") or "#53645f","style":"period_sedan"})
         elif k in ("chair","stool"):
             layout["chairs"].append({"id":pid,"spec":{"position":[x,0,z],"seatHeight":.49}})
         elif k=="door":
             layout["doors"].append({"id":pid,"actorId":"","spec":{"hinge":[x-.45,0,z],"width":.9,"height":2.15,"handleHeight":1.08}})
-        elif k not in SURFACE_PROPS:
+        elif k not in SURFACE_PROPS and k not in TABLETOP_MODELS:
             y=(1.5+( .3-float(i.get("y",.3)))*2.5) if i.get("layer")=="wall" else 0
-            pieces.append({"id":pid,"kind":k,"position":[x,y,z],"scale":max(.55,scale)})
+            scale=max(.55,scale)
+            pieces.append({"id":pid,"kind":k,"position":[x,y,z],"scale":scale})
+            if k in SPECIAL_SURFACES:
+                w,h,_=SPECIAL_SURFACES[k];surfaces.append((x,z,h*scale,w*scale))
     for n,i in enumerate(spec["items"]):
         k=i["type"]
-        if k not in SURFACE_PROPS:continue
+        if k not in SURFACE_PROPS and k not in TABLETOP_MODELS:continue
         x=x_of(i)
-        table=min(layout["desks"],key=lambda t:abs(t["spec"]["position"][0]-x),default=None)
-        if table is None:raise ValueError(f"{k} requires a physical tabletop")
-        tx,_,tz=table["spec"]["position"];half=table["spec"]["width"]/2-.12
-        pos=[max(tx-half,min(tx+half,x)),.8,tz+.15]
-        if k=="phone":
+        surface=min(surfaces,key=lambda s:abs(s[0]-x),default=None)
+        if surface is None:raise ValueError(f"{k} requires a physical tabletop")
+        tx,tz,h,w=surface;half=max(.06,w/2-.16)
+        pos=[max(tx-half,min(tx+half,x)),h,tz+.08]
+        if k in TABLETOP_MODELS:
+            pieces.append({"id":f"piece_{n}","kind":k,"position":pos,"scale":max(.55,min(1.0,float(i.get("scale",1))))})
+        elif k=="phone":
             layout["phones"].append({"id":f"piece_{n}","actorId":"","spec":{"position":pos}})
         else:
             layout["objects"].append({"id":f"piece_{n}","kind":SURFACE_PROPS[k],"position":pos,"grip":[pos[0],pos[1]+.03,pos[2]]})
