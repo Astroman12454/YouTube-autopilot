@@ -8,6 +8,8 @@ import * as THREE from "three";
 import {camFromKeys,Vec3} from "./motion";
 import {CardSpec} from "./CardActor";
 import {InteractionStage} from "./InteractionStage";
+import {Lighting,LIGHT_PRESETS} from "./Lighting";
+import {Atmosphere} from "./Atmosphere";
 import {rng,tex,beam,mossy,grass,woodlandSoil} from "./paint";
 
 export type WoodlandPilotProps={duration_s:number;mode:"approach"|"discovery"|"tree"};
@@ -80,17 +82,16 @@ const Camera:React.FC<{frame:number;last:number;mode:WoodlandPilotProps["mode"]}
 };
 export const WoodlandPilot:React.FC<WoodlandPilotProps>=({mode,duration_s})=>{
  const frame=useCurrentFrame(),{width,height,durationInFrames,fps}=useVideoConfig();
- const cast=useMemo(()=>makeCast(mode),[mode]);
+ const cast=useMemo(()=>makeCast(mode).map(c=>({...c,tint:LIGHT_PRESETS.overcast.tint})),[mode]);
  const grove=useMemo(()=>{const r=rng(119);return Array.from({length:36},(_,i)=>({x:(r()-.5)*23,z:-3-r()*18,scale:.6+r()*.8,seed:123+i}));},[]);
  return <AbsoluteFill style={{background:"#a4afa0"}}>
   <ThreeCanvas width={width} height={height} shadows gl={{antialias:true}}>
-   <color attach="background" args={["#a4afa0"]}/><fog attach="fog" args={["#a4afa0",12,36]}/>
    <Camera frame={frame} last={durationInFrames-1} mode={mode}/>
-   <hemisphereLight args={["#d9e1d0","#66523b",1.7]}/>
-   <directionalLight position={[-5,9,5]} intensity={2.0} color="#fff0cc" castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024}/>
+   <Lighting mood="overcast" focus={[0,0,-2]} extent={12} t={frame/fps}/>
    <Ground/>{grove.map((a,i)=><BarkTree key={i} {...a}/>)}
    {mode!=="approach"&&<HollowTree/>}
    {mode!=="tree"&&<InteractionStage cast={cast} frame={frame} fps={fps}/>}
+   <Atmosphere effects={[{kind:"leaves",origin:[0,2,-2],size:[11,4,6],density:.22,seed:73}]} t={frame/fps}/>
   </ThreeCanvas>
   <AbsoluteFill style={{pointerEvents:"none",background:"radial-gradient(ellipse at center, transparent 55%, rgba(12,19,12,.30) 100%)"}}/>
  </AbsoluteFill>;
