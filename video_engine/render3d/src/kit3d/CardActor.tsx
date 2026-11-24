@@ -48,7 +48,7 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
  if(s.seated!==undefined)phase.seated=clamp(s.seated);
  if(a.type==="type"&&s.seated===undefined)phase.seated=1;
  // Lower the torso modestly when reaching toward a low supported object.
- const reachDown=["take","write","phone"].includes(a.type)?clamp((targetLocal[1]+215)/85,0,1)*36*phase.reach*(a.type==="take"||a.type==="phone"?1-phase.lift:1):0;
+ const reachDown=["take","write","phone","open_fixture"].includes(a.type)?clamp((targetLocal[1]+215)/85,0,1)*36*phase.reach*(a.type==="take"||a.type==="phone"?1-phase.lift:1):0;
  const drop=phase.seated*Math.max(0,190-(a.seatHeight??s.seatHeight??.49)*PIX/size)+reachDown;
  g.clearRect(0,0,W,H);g.save();g.translate(W/2,BASE);g.scale(size,size);g.lineCap="round";g.lineJoin="round";
  // The step cycle follows ACTUAL world travel. Each stance foot moves
@@ -91,7 +91,7 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
    const dx=end[0]-shoulder[0],dy=end[1]-shoulder[1],d=Math.hypot(dx,dy)||1,reach=Math.min(1,108/d);
    const hand:Pt=[shoulder[0]+dx*reach,shoulder[1]+dy*reach];
    target=[shoulder,[lerp(shoulder[0],hand[0],.55)+side*8,lerp(shoulder[1],hand[1],.55)+12],hand];k=gesture;
-  }else if(side===handSide&&["take","phone","write","open_door","handshake","give","receive","carry"].includes(a.type)){
+  }else if(side===handSide&&["take","phone","write","open_door","open_fixture","handshake","give","receive","carry"].includes(a.type)){
    let grip:Pt=targetLocal;
    if(a.type==="take")grip=mix(targetLocal,[side*50,-230-bob],phase.lift);
    if(a.type==="phone")grip=mix(targetLocal,[side*61,-400-bob],phase.lift);
