@@ -974,6 +974,16 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
   // Mid-ground must move between the room shell and foreground actors.
   // Previously back and mid furniture shared zoomBg, flattening the room.
   const zoomMid = zoomBg + (zoomFg - zoomBg) * 0.58;
+  // A hand and the table it touches must project through the same camera
+  // transform. Independent parallax made the paper float away from the desk
+  // during camera moves, despite matching world-coordinate anchors.
+  const writer = acts.find(a => a.type === "actor_write" && a.ox != null && a.oy != null && !a.desk);
+  const writingSupport = props.setting === "generated" && writer
+    ? (props.spec?.items ?? []).find(it => ["desk", "table"].includes(it.type) &&
+        Math.abs(it.x - writer.ox!) < .005)
+    : undefined;
+  if (writingSupport?.layer === "back") zoomFg = zoomBg;
+  else if (writingSupport?.layer === "mid") zoomFg = zoomMid;
   const tf = (z: number) => `translate(${W / 2 + panX * z + shake} ${H * 0.55}) scale(${z * punch}) translate(${-fx} ${-(fy + (H * 0.55 - fy) * 0)})`;
   // Must match tf() exactly. Every circle is projected from world pixels to
   // final screen pixels using the camera scale of its actual target layer.
