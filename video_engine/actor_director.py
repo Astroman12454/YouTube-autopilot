@@ -59,8 +59,8 @@ CONTAINERS = [("safe", r"\b(safe|vault|strongbox)\b"), ("suitcase", r"\b(suitcas
 RIG_KEEP = ("figures_cross", "raft_launch", "grate_stuck")
 ITEM_OF = {"painting": ("frame", "empty_frame"), "cash": ("cash",), "papers": ("papers", "ledger", "ransom_note"),
            "briefcase": ("briefcase",), "bag": ()}
-SURFACES = {"table": 150, "desk": 160, "counter": 224, "cabinet": 420}
-LAYER = {"back": (GROUND - 6, 1.0), "mid": (GROUND + 50, 1.25), "front": (GROUND + 380, 1.6)}
+from .prop_support import SURFACES as SUPPORT_GEOMETRY, LAYERS as LAYER
+SURFACES = {name: height for name, (height, _) in SUPPORT_GEOMETRY.items()}
 
 
 def _seg_text(sb: dict, sc: dict) -> str:
