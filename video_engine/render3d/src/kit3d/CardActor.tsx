@@ -12,7 +12,7 @@ import {Expression,ExpressionCue,drawExpression,faceState} from "./expressions";
 type Pt=[number,number];
 type Arm=[Pt,Pt,Pt];
 export type CardLook={coat:string;hair:string;hat?:"flatcap"|"bowler"|"fedora"|"police"|"none";trousers?:string;size?:number;outfit?:"coat"|"suit"|"uniform"|"dress"|"apron";trim?:string;hairStyle?:"short"|"bob"|"bun"|"bald";glasses?:boolean};
-export type CardSpec={id:string;seed:number;start:Vec3;look:CardLook;action:CardAct;expression?:Expression;expressions?:ExpressionCue[]};
+export type CardSpec={id:string;seed:number;start:Vec3;look:CardLook;action:CardAct;expression?:Expression;expressions?:ExpressionCue[];shadow?:boolean;tint?:string};
 const W=384,H=768,BASE=748,PIX=240,LINE="#2c2722";
 const mix=(a:Pt,b:Pt,k:number):Pt=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];
 const armMix=(a:Arm,b:Arm,k:number):Arm=>[mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k)];
@@ -132,7 +132,8 @@ export function cardState(s:CardSpec,frame:number,fps:number){
 export const CardActor:React.FC<{spec:CardSpec;frame:number;fps:number}>=({spec,frame,fps})=>{
  const {camera}=useThree();
  const {canvas,texture}=useMemo(()=>{const canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;return {canvas,texture};},[]);
- useEffect(()=>()=>texture.dispose(),[texture]);
+ const depth=useMemo(()=>new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:texture,alphaTest:.45,side:THREE.DoubleSide}),[texture]);
+ useEffect(()=>()=>{depth.dispose();texture.dispose();},[texture,depth]);
  const state=cardState(spec,frame,fps),[x,y,z]=state.pos;
  const yaw=Math.atan2(camera.position.x-x,camera.position.z-z);
  const target=spec.action.target??[x+1,y+1.2,z];
@@ -144,7 +145,7 @@ export const CardActor:React.FC<{spec:CardSpec;frame:number;fps:number}>=({spec,
  texture.needsUpdate=true;
  const h=H/PIX,w=W/PIX;
  return <group position={state.pos}>
-  <mesh rotation={[-Math.PI/2,0,0]} position={[0,.023,0]} scale={[.29,.19,1]}><circleGeometry args={[1,28]}/><meshBasicMaterial color="#171c13" transparent opacity={.32} depthWrite={false}/></mesh>
-  <mesh rotation={[0,yaw,0]} position={[0,h/2-(H-BASE)/PIX,0]}><planeGeometry args={[w,h]}/><meshBasicMaterial map={texture} transparent alphaTest={.035} side={THREE.DoubleSide}/></mesh>
+  {spec.shadow!==false&&<mesh rotation={[-Math.PI/2,0,0]} position={[0,.023,0]} scale={[.29,.19,1]}><circleGeometry args={[1,28]}/><meshBasicMaterial color="#171c13" transparent opacity={.25} depthWrite={false}/></mesh>}
+  <mesh rotation={[0,yaw,0]} position={[0,h/2-(H-BASE)/PIX,0]} castShadow={spec.shadow!==false} customDepthMaterial={depth}><planeGeometry args={[w,h]}/><meshBasicMaterial map={texture} color={spec.tint??"#ffffff"} transparent alphaTest={.035} side={THREE.DoubleSide}/></mesh>
  </group>;
 };
