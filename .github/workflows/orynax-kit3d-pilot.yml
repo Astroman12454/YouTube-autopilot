@@ -1,0 +1,56 @@
+name: ORYNAX — Experimental 2.5D kit pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/orynax-kit3d-pilot.yml'
+      - 'video_engine/render3d/src/kit3d/**'
+permissions:
+  contents: read
+concurrency:
+  group: orynax-kit3d-pilot
+  cancel-in-progress: true
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GEMINI_API_KEY: ''
+      BUFFER_API_KEY: ''
+      ORYNAX_PUBLISH_ENABLED: 'NO'
+      CLOUDINARY_UPLOAD_ENABLED: 'NO'
+      IMAGE_BUDGET_USD: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: video_engine/render3d/package-lock.json
+      - name: Install existing compositor and browser
+        working-directory: video_engine/render3d
+        run: |
+          npm ci --no-audit --no-fund
+          npm run setup:premium2d
+          npx remotion browser ensure
+      - name: Render experimental woodland stills
+        working-directory: video_engine/render3d
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/kit3d-pilot
+          for mode in tree approach discovery; do
+            printf '{"duration_s":5,"mode":"%s"}' "$mode" > /tmp/kit3d-pilot/props.json
+            for f in 15 75 130; do
+              npx remotion still src/index.ts WoodlandKitPilot "/tmp/kit3d-pilot/${mode}_${f}.png" --props=/tmp/kit3d-pilot/props.json --frame="$f" --scale=0.5 --gl=swangle --log=error
+            done
+          done
+          rm /tmp/kit3d-pilot/props.json
+      - name: Upload private samples
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORYNAX-KIT3D-PILOT-UNAPPROVED
+          path: /tmp/kit3d-pilot/*.png
+          retention-days: 14
+          if-no-files-found: warn
