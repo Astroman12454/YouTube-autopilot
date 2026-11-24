@@ -129,8 +129,11 @@ def test_generator_audio_led_integration_paces_each_scene_without_video(monkeypa
     from video_engine import generator, narration, voice
     sb = episode()
     files = [tmp_path / "first.wav", tmp_path / "second.wav"]
-    monkeypatch.setattr(narration, "_single_call_segments",
-                        lambda *_a, **_kw: (files, "test-voice", "whisper"))
+    def fake_segments(_sb, _cfg, work, *_args):
+        # Match the real segmenter contract without synthesizing any audio.
+        (work / "words.json").write_text("[]", encoding="utf-8")
+        return files, "test-voice", "whisper"
+    monkeypatch.setattr(narration, "_single_call_segments", fake_segments)
     lengths = {str(files[0]): 4.58, str(files[1]): 5.05}
     monkeypatch.setattr(voice, "audio_duration", lambda p: lengths[str(p)])
     plan = SimpleNamespace(scenes=[
@@ -164,8 +167,11 @@ def test_total_over_60_secs_is_blocked_before_scene_render(monkeypatch, tmp_path
         {"scene_id": f"s{i}", "text": "Long factual sentence."}
         for i in range(1, 10)]}
     files = [tmp_path / f"{i}.wav" for i in range(1, 10)]
-    monkeypatch.setattr(narration, "_single_call_segments",
-                        lambda *_a, **_kw: (files, "test-voice", "whisper"))
+    def fake_segments(_sb, _cfg, work, *_args):
+        # Match the real segmenter contract without synthesizing any audio.
+        (work / "words.json").write_text("[]", encoding="utf-8")
+        return files, "test-voice", "whisper"
+    monkeypatch.setattr(narration, "_single_call_segments", fake_segments)
     monkeypatch.setattr(voice, "audio_duration", lambda _path: 7.1)
     plan = SimpleNamespace(scenes=[
         SimpleNamespace(scene_id=f"s{i}", duration_s=6, timeline_s=6)
