@@ -343,6 +343,9 @@ def compile_episode(sb,durations):
         layout,authored=_layout(st) if kind=="authored" else ({},None)
         anim=sc.get("animation") or {}
         planned=(sc.get("visual_requirements") or {}).get("actions") or []
+        delivered={a.get("type") for a in anim.get("actions",[]) if isinstance(a,dict)}
+        missing=set(planned)-delivered
+        if missing:raise ValueError(f"{sid}: required actions absent from director: {sorted(missing)}")
         actual={}
         for a in anim.get("actions",[]):
             if a.get("cast_id") and (a.get("type") in ACTIONS or _instrument(st,a.get("type"))):
@@ -351,6 +354,8 @@ def compile_episode(sb,durations):
                     partner={**a,"cast_id":a["partner_cast_id"],"partner_cast_id":a["cast_id"],"_partner":True}
                     actual.setdefault(partner["cast_id"],[]).append(partner)
         cast=[];figures=st.get("figures",[])
+        visible={f.get("cast_id") for f in figures}
+        if set(actual)-visible:raise ValueError(f"{sid}: directed actor absent from cast: {sorted(set(actual)-visible)}")
         ordered=sorted(figures,key=lambda f:f.get("start",[0,0])[0])
         for i,f in enumerate(ordered):
             cid=f["cast_id"];acts=actual.get(cid,[])
