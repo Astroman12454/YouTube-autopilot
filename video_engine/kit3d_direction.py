@@ -62,6 +62,11 @@ def plan(cast,layout,authored,duration,scene):
     # A common framing over the entire interval prevents a late crop caused
     # by a subject entering after the first camera key.
     points=[p for f in sorted(times) for p in _bounds(cast,f/30,wide)]
+    for c in cast:
+        size=c["look"].get("size",1)
+        for a in _actions(c):
+            for x,y,z in a.get("via",[]):
+                points.extend(([x-.33*size,y,z],[x+.33*size,y+2*size,z]))
     if not points:return None
     pos,look=_fit(points,fov,1.19 if wide else 1.15)
     # Maintain a modest push-in only within a composition-safe margin.
@@ -81,3 +86,23 @@ def reactions(card):
         if expression:
             result.append({"at":at,"duration":min(.30,max(.10,d*.25)),"expression":expression})
     return result
+
+def transit_plan(layout,authored,duration):
+    """Follow a single authored moving vehicle while retaining its full body."""
+    moving=[(v,"car_sedan") for v in layout.get("vehicles",[]) if v.get("travel")]
+    moving.extend((p,p["kind"]) for p in (authored or {}).get("pieces",[]) if p.get("travel"))
+    if len(moving)!=1:return None
+    v,kind=moving[0];a=v["travel"]
+    size=v.get("scale",1)
+    half,height,depth={"train_carriage":(4.2,3.8,1.05),"city_bus":(3.2,3.1,1.05),"car_sedan":(2.4,1.6,1.05)}[kind]
+    x,y,z=v["position"]
+    pts=[[x+dx*size,y+dy*size,z+dz*size] for dx in (-half,half) for dy in (0,height) for dz in (-depth,depth)]
+    pos,look=_fit(pts,52,1.12)
+    end=max(1,round(duration*30)-1)
+    begin=max(0,min(end,round(a["at"]*30)));stop=max(begin+1,min(end,round((a["at"]+a["duration"])*30)))
+    delta=[a["to"][i]-v["position"][i] for i in range(3)]
+    keys=[{"f":0,"pos":pos,"look":look,"fov":52}]
+    if begin>0:keys.append({**keys[0],"f":begin})
+    keys.append({"f":stop,"pos":[pos[i]+delta[i] for i in range(3)],"look":[look[i]+delta[i] for i in range(3)],"fov":52,"ease":"smooth"})
+    if stop<end:keys.append({**keys[-1],"f":end})
+    return keys
