@@ -4,6 +4,7 @@ import React from "react";
 import {CardActor,CardSpec} from "./CardActor";
 import {CardAct,PropKind} from "./actions";
 import {Vec3} from "./motion";
+import {VehicleSpec,PeriodSedan,seatOrigin} from "./Vehicle";
 import {Chair,ChairSpec,Desk,DeskSpec,HingedDoor,DoorSpec,PeriodPhone,PhoneSpec,GroundedProp,currentDoorTarget,phoneReceiverAnchor,chairSeat} from "./StageProps";
 
 type BoundDoor={id:string;actorId:string;spec:Omit<DoorSpec,"action">};
@@ -12,7 +13,7 @@ type BoundChair={id:string;actorId?:string;spec:ChairSpec};
 type BoundObject={id:string;actorId?:string;kind:PropKind;position:Vec3;grip?:Vec3};
 export type InteractionLayout={
  desks?:{id:string;spec:DeskSpec}[];chairs?:BoundChair[];
- doors?:BoundDoor[];phones?:BoundPhone[];objects?:BoundObject[];
+ doors?:BoundDoor[];phones?:BoundPhone[];objects?:BoundObject[];vehicles?:VehicleSpec[];
 };
 export const InteractionStage:React.FC<{cast:CardSpec[];layout?:InteractionLayout;frame:number;fps:number}>=({cast,layout={},frame,fps})=>{
  const t=frame/fps;
@@ -36,9 +37,13 @@ export const InteractionStage:React.FC<{cast:CardSpec[];layout?:InteractionLayou
   const object=(layout.objects??[]).find(o=>o.actorId===c.id);
   if(object&&a.type==="take")a={...a,target:object.grip??object.position,prop:object.kind};
   if(object&&a.type==="write")a={...a,target:object.grip??object.position,prop:"pen"};
+  const vehicle=(layout.vehicles??[]).find(v=>v.occupants?.some(o=>o.actorId===c.id));
+  const seat=vehicle?.occupants?.find(o=>o.actorId===c.id);
+  if(vehicle&&seat)return {...c,start:seatOrigin(vehicle,t,seat.seat),look:{...c.look,size:Math.min(c.look.size??1,.66)},shadow:false,action:{type:"sit" as const,at:-1,duration:.5,seatHeight:.40}};
   return {...c,action:a};
  });
  return <>
+  {(layout.vehicles??[]).map(v=><PeriodSedan key={v.id} spec={v} t={t}/>)}
   {(layout.desks??[]).map(d=><Desk key={d.id} spec={d.spec}/>)}
   {(layout.chairs??[]).map(c=><Chair key={c.id} spec={c.spec}/>)}
   {boundDoors.map(d=><HingedDoor key={d.id} spec={d.spec} t={t}/>)}
