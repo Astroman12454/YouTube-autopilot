@@ -885,6 +885,15 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     final_cut_plan = plan_cuts(sb, passed, fps=o["fps"])
     video, cut_assembly = concat_directed(
         norm, run_dir / "work" / "video.mp4", final_cut_plan)
+    # Store the very same frame clock supplied to procedural renderers.
+    from .editorial_pacing import cut_frames
+    internal = []
+    if provider.name == "render3d":
+        for span in cut_assembly["scenes"]:
+            for f in cut_frames(span["duration_s"], o["fps"]):
+                internal.append({"scene_id": span["scene_id"], "local_frame": f,
+                                 "start_s": round((span["start_frame"] + f) / o["fps"], 4)})
+    cut_assembly["internal_camera_cuts"] = internal
     manifest["cut_assembly"] = cut_assembly
     scene_starts = {sp["scene_id"]: sp["start_s"]
                     for sp in cut_assembly["scenes"]}
@@ -934,7 +943,7 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
             from .music import write_track
             from .music import pick_mood
             mstyle = pick_mood(sb) if mcfg.get("style", "auto") == "auto" else mcfg["style"]
-            cuts = [scene_starts[sp.scene_id] for sp in passed]
+            cuts = sorted(set([scene_starts[sp.scene_id] for sp in passed] + [x["start_s"] for x in internal]))
             music_track = write_track(total_s, run_dir / "work" / "music.wav", style=mstyle, cuts=cuts,
                                       bpm=mcfg.get("bpm", 64))
             manifest["music"] = {"source": "synth", "style": mstyle, "volume": mcfg.get("volume", 0.3)}

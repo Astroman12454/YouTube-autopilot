@@ -13,10 +13,12 @@ import { EvidenceMap, EvidenceNewspaper, EvidencePerson } from "./EvidenceSpecia
 import { EvidenceDuo } from "./EvidenceDuo";
 import { EvidenceTriptych } from "./EvidenceTriptych";
 import { NarrativeEvidence, NarrativeEvidenceData } from "./NarrativeEvidence";
+import {editorialIndex} from "./EditorialCuts";
 
 export type BoardItem = { type: "note" | "document" | "stamp" | "photo_placeholder"; text: string };
 export type Board2DProps = {
   duration_s: number;
+  editorial_cuts?: number[];
   shot_type: "evidence_board" | "title_card" | "document" | "calendar" | "map" | "timeline";
   points?: { label: string; x: number; y: number }[];   // map: posiciones normalizadas 0–1
   route?: number[];                                     // map: orden de los puntos a unir
@@ -535,10 +537,11 @@ export const Board2D: React.FC<Board2DProps> = (props) => {
   const frame = useCurrentFrame();
   const { durationInFrames: total } = useVideoConfig();
   // empuje lento continuo: el panel nunca se queda congelado cuando terminan sus animaciones internas
-  const drift = 1 + 0.07 * Math.min(1, frame / Math.max(total - 1, 1));
-  const kick = props.hook ? 0.2 : 0.07;
+  const detail = [1,1.045,1.015,1.035][editorialIndex(frame,props.editorial_cuts)%4];
+  const drift = detail * (1 + 0.018 * Math.min(1, frame / Math.max(total - 1, 1)));
+  const kick = props.hook ? 0.06 : 0.015;
   const punch = 1 + kick * (1 - Math.min(1, frame / (props.hook ? 10 : 7)) ** 0.5);
-  const flash = interpolate(frame, [0, props.hook ? 6 : 3], [props.hook ? 0.5 : 0.15, 0], { extrapolateRight: "clamp" });
+  const flash = interpolate(frame, [0, props.hook ? 6 : 3], [props.hook ? 0.10 : 0.03, 0], { extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <AbsoluteFill style={{ transform: `scale(${punch * drift}) translateY(${-14 * (drift - 1) / 0.07}px)`, filter: gradeFilter(props.mood, frame).replace(/saturate\(([\d.]+)\)/, (_, v) => `saturate(${Math.min(1, Number(v) + 0.25)})`) }}><Board2DInner {...props} /></AbsoluteFill>

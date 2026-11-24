@@ -9,9 +9,11 @@ import { HookTitle } from "./HookTitle";
 import { Animation, ScreenActions, WorldActions, cameraAt, W as LW, H as LH } from "./Living";
 import { noise2D } from "@remotion/noise";
 import { DepthPlane } from "./DepthPlane";
+import {editorialScale} from "./EditorialCuts";
 
 export type Still2DProps = {
   duration_s: number;
+  editorial_cuts?: number[];
   image: string;                 // ruta dentro de public/
   depth?: string | null;         // mapa de profundidad (public/) → parallax 2.5D; sin él, Ken Burns plano
   camera?: string;
@@ -45,7 +47,7 @@ export const Still2D: React.FC<Still2DProps> = (props) => {
   const ck = cameraAt(props.animation?.camera, frame / 30);
   const depthOn = Boolean(props.depth);
   // Con parallax hay margen extra para que el desplazamiento lateral de lo cercano no destape bordes
-  const z = (ck ? ck.zoom : z0 + (z1 - z0) * p) * punch * (depthOn ? 1.04 : 1);
+  const z = (ck ? ck.zoom : z0 + (z1 - z0) * p) * punch * (depthOn ? 1.04 : 1) * editorialScale(frame,props.editorial_cuts,.65);
   const x = (ck ? -ck.x * (ck.zoom) : x0 + (x1 - x0) * p) + hx + shake;
   const y = (ck ? -ck.y * (ck.zoom) : y0 + (y1 - y0) * p) + hy;
   const flash = interpolate(frame, [0, props.hook ? 6 : 3], [props.hook ? 0.55 : 0.16, 0], { extrapolateRight: "clamp" });

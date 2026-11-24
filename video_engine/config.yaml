@@ -31,13 +31,14 @@ providers:
 
 voice:
   provider: gemini          # gemini | silent
+  target_words_per_second: 3.0
   single_call: true         # 1 petición TTS por vídeo; se corta por segmentos con Whisper
   model: gemini-3.8-flash-tts   # confirmado: funcionó en Actions (18-11-2026)
   fallback_model: gemini-3.8-flash-lite-tts
   voice_name: Charon
   style_default: "Calm, serious true-crime documentary narrator in American English: low, warm voice, natural brisk pace aiming for about three spoken words per second, brief pauses after key facts, no sensationalism."
   style_by_language:
-    en: "Calm, serious true-crime documentary narrator in American English: low, warm voice, measured pace, short pauses after key facts, no sensationalism."
+    en: "Serious American English documentary voice. Natural, brisk and intelligible: approximately 3 spoken words per second (180 words/minute). Short pauses only, no slow dramatic delivery."
     es: "Narrador de documental de crímenes reales en español de España: voz grave, sobria y pausada, sin dramatismo exagerado."
   # Estimación prudente por Short (unos 45 s de audio)
   estimated_cost_usd: 0.02

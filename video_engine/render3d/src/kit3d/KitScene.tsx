@@ -11,9 +11,9 @@ import {InteractionStage,InteractionLayout} from "./InteractionStage";
 import {CardSpec} from "./CardActor";
 import {Lighting,LightMood,PracticalLight,LIGHT_PRESETS} from "./Lighting";
 import {Atmosphere,AmbientSpec} from "./Atmosphere";
-export type KitSceneProps={duration_s:number;set:SetKind|"authored";authored?:AuthoredSetSpec;cast:CardSpec[];layout?:InteractionLayout;camera?:CameraKey[];night?:boolean;inscription?:string;lightMood?:LightMood;practicals?:PracticalLight[];effects?:AmbientSpec[];direction?:CameraDirection};
+export type KitSceneProps={duration_s:number;set:SetKind|"authored";authored?:AuthoredSetSpec;cast:CardSpec[];layout?:InteractionLayout;camera?:CameraKey[];night?:boolean;inscription?:string;lightMood?:LightMood;practicals?:PracticalLight[];effects?:AmbientSpec[];direction?:CameraDirection;editorial_cuts?:number[]};
 export const defaultKitProps:KitSceneProps={duration_s:5,set:"archive",cast:[]};
-export const KitScene:React.FC<KitSceneProps>=({set,authored,cast,layout,camera,night=false,inscription,lightMood,practicals,effects,direction})=>{
+export const KitScene:React.FC<KitSceneProps>=({set,authored,cast,layout,camera,night=false,inscription,lightMood,practicals,effects,direction,editorial_cuts})=>{
  const frame=useCurrentFrame(),{fps,width,height,durationInFrames}=useVideoConfig();
  const wall=set==="brick_wall",outside=Boolean(authored?.exterior);
  const keys=camera?.length?camera:[{f:0,pos:[0,2.5,wall?8.5:outside?14:9.8],look:[0,1.7,-.8],fov:wall?44:47},{f:Math.max(1,durationInFrames-1),pos:[.24,2.45,wall?8.1:outside?13.5:9.2],look:[0,1.7,-.8],fov:wall?44:47}] as CameraKey[];
@@ -22,12 +22,12 @@ export const KitScene:React.FC<KitSceneProps>=({set,authored,cast,layout,camera,
  const litCast=cast.map(c=>({...c,tint:c.tint??preset.tint}));
  return <AbsoluteFill style={{background:sky}}>
   <ThreeCanvas width={width} height={height} shadows gl={{antialias:true}}>
-   <CinematicCamera keys={keys} frame={frame} fps={fps} direction={direction} cast={litCast} vehicles={layout?.vehicles}/>
+   <CinematicCamera keys={keys} frame={frame} fps={fps} direction={direction} cast={litCast} vehicles={layout?.vehicles} editorial_cuts={editorial_cuts}/>
    <Lighting mood={mood} t={frame/fps} practicals={practicals}/>
    {set==="authored"?(authored&&<AuthoredSet spec={authored} t={frame/fps}/>):<Environment kind={set} night={night} inscription={inscription}/>}
    <InteractionStage cast={litCast} layout={layout} frame={frame} fps={fps}/>
    <Atmosphere effects={effects} t={frame/fps}/>
-   <CinematicLens keys={keys} frame={frame} fps={fps} direction={direction} cast={litCast} vehicles={layout?.vehicles}/>
+   <CinematicLens keys={keys} frame={frame} fps={fps} direction={direction} cast={litCast} vehicles={layout?.vehicles} editorial_cuts={editorial_cuts}/>
   </ThreeCanvas>
   <AbsoluteFill style={{pointerEvents:"none",background:`radial-gradient(ellipse at center,transparent 55%,rgba(22,22,18,${preset.vignette}) 100%)`}}/>
  </AbsoluteFill>;

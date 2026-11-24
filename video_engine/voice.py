@@ -250,6 +250,9 @@ def synthesize(sb: dict, cfg: dict, dest: Path, allow_fallback: bool, log,
     voice = sb["narration"].get("voice", {}) or {}
     lang = sb.get("language", "en-US").split("-")[0]
     style = voice.get("style_prompt") or vcfg.get("style_by_language", {}).get(lang) or vcfg["style_default"]
+    if lang == "en" and sb.get("content_profile") == "true_crime":
+        target = float(vcfg.get("target_words_per_second", 3.0))
+        style += f" Delivery requirement: {target:g} spoken words per second, brisk and natural; avoid prolonged pauses. This takes precedence over slower style guidance."
     voice_name = voice.get("voice_name") or vcfg["voice_name"]
 
     if engine in (None, "gemini") or (engine and engine.startswith("gemini")):

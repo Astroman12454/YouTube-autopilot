@@ -232,6 +232,8 @@ class Render3DProvider(VideoProvider):
     def poll(self, operation: str) -> PollResult:
         job = self._jobs[operation]
         comp, props = build_props(job)
+        from ..editorial_pacing import cut_frames
+        props["editorial_cuts"] = cut_frames(job.duration_s, 30)
         res = self._render(operation, comp, props)
         anim = props.get("animation") or {}
         if res.error and anim.get("av3"):

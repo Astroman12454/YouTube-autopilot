@@ -18,7 +18,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-WPS = 2.55                       # palabras/s de la voz en inglés (medido en pilotos narrados: 2,4–2,7)
+from .editorial_pacing import TARGET_WORDS_PER_S
+
+WPS = TARGET_WORDS_PER_S         # objetivo de producción para la voz en inglés
 TARGET = (25.0, 35.0)
 BEATS = [("sorpresa", 0, 3), ("contexto", 3, 8), ("primera revelación", 8, 15), ("complicación", 15, 22), ("revelación principal", 22, 30)]
 AI_CLICHES = ("changed everything", "you won't believe", "shocking truth", "little did", "in a world where", "sent shockwaves",
@@ -119,7 +121,7 @@ def script_report(sb: dict) -> dict:
             f("R09", "warning", f"muletilla/cliché: «{c}»")
     score = max(0, 100 - 12 * sum(1 for x in out if x["code"] in ("R01", "R02", "R03")) - 6 * sum(1 for x in out if x["code"] not in ("R01", "R02", "R03")))
     return {"est_s": est, "target_s": list(target_band), "findings": out, "score": score, "timeline": timeline,
-            "note": "estimación sin voz (2,55 palabras/s); la duración real la fija la narración"}
+            "note": "estimación sin voz (3 palabras/s); la duración real la fija el WAV ajustado"}
 
 
 

@@ -12,6 +12,7 @@ import { ComposedBack, ComposedFront, ComposedSubjectLight } from "./Composer";
 import { GradeOverlay, gradeFilter } from "./Grade";
 import { HookTitle } from "./HookTitle";
 import { ScreenActions, WorldActions, EvidenceHighlights, cameraAt } from "./Living";
+import {editorialScale} from "./EditorialCuts";
 import { AtmosBack, AtmosFront, AtmosProps, SwingShade, hasBack, hasFront } from "./Atmos";
 import { raftState } from "./Rig";
 import { ACTOR_SETS, SetBack, SetFront } from "./Sets2D";
@@ -1042,6 +1043,9 @@ const Scene2DInner: React.FC<SceneProps> = (props) => {
   const setEra = (props.animation as { set_era?: number } | undefined)?.set_era ?? 1950;
   // Mid-ground must move between the room shell and foreground actors.
   // Previously back and mid furniture shared zoomBg, flattening the room.
+  // One shared optical reframe: no actor/table separation or action reset.
+  const lens = editorialScale(frame, props.editorial_cuts, zoomFg > 1.3 ? .35 : .8);
+  zoomBg *= lens; zoomFg *= lens;
   const zoomMid = zoomBg + (zoomFg - zoomBg) * 0.58;
   // A hand and the table it touches must project through the same camera
   // transform. Independent parallax made the paper float away from the desk

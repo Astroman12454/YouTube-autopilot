@@ -43,7 +43,10 @@ const HAIR_COLORS: Record<NonNullable<Traits["hair_color"]>, string> = {
   black: "#141212", dark_brown: "#3b2618", brown: "#6a4428", blond: "#c9a35c", red: "#8f3b1c", grey: "#8c8c8c", white: "#dddddd",
 };
 
+import {editorialScale} from "./EditorialCuts";
+
 export type SceneProps = {
+  editorial_cuts?: number[];
   duration_s: number;
   setting: "interior_night" | "street_night" | "forest_dusk" | "shop_day" | "insert"
     | "aircraft_cabin_1971" | "runway_dusk" | "sky_night" | "pharmacy_1982" | "nursery_exterior_1932"
@@ -423,7 +426,7 @@ const Lights: React.FC<{ mood: SceneProps["lighting"]; t: number }> = ({ mood, t
   );
 };
 
-const CameraRig: React.FC<{ mode: SceneProps["camera"] | "insert"; p: number }> = ({ mode, p }) => {
+const CameraRig: React.FC<{ mode: SceneProps["camera"] | "insert"; p: number; lens?:number }> = ({ mode, p, lens=1 }) => {
   const { camera, size } = useThree();
   const e = Easing.inOut(Easing.cubic)(p);
   // Encuadre vertical 9:16: cámara baja y cercana, campo de visión amplio
@@ -435,14 +438,14 @@ const CameraRig: React.FC<{ mode: SceneProps["camera"] | "insert"; p: number }> 
   if (mode === "insert") {
     // plano picado desde arriba, como un plano detalle de documental
     pos = [interpolate(e, [0, 1], [0.7, 0.35]), interpolate(e, [0, 1], [3.3, 2.8]), interpolate(e, [0, 1], [2.9, 2.2])];
-    cam.fov = 44;
+    cam.fov = 44 / lens;
     cam.aspect = size.width / size.height;
     cam.position.set(...pos);
     cam.lookAt(0.15, 0.9, -0.05);
     cam.updateProjectionMatrix();
     return null;
   }
-  cam.fov = 68;
+  cam.fov = 68 / lens;
   cam.aspect = size.width / size.height;
   cam.position.set(...pos);
   cam.lookAt(0, 1.05, -0.8);
@@ -464,7 +467,7 @@ export const Scene3D: React.FC<SceneProps> = (props) => {
       <ThreeCanvas width={width} height={height} shadows gl={{ antialias: true }}>
         <color attach="background" args={[fog]} />
         <fog attach="fog" args={[fog, 4, 16]} />
-        <CameraRig mode={props.setting === "insert" ? "insert" : props.camera} p={p} />
+        <CameraRig mode={props.setting === "insert" ? "insert" : props.camera} p={p} lens={editorialScale(frame,props.editorial_cuts)} />
         <Lights mood={props.lighting} t={t} />
         {props.setting === "interior_night" && <Room />}
         {props.setting === "street_night" && <Street />}

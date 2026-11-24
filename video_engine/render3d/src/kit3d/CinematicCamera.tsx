@@ -3,6 +3,7 @@
 // No extra render pass unless depth of field is explicitly requested.
 import React,{useMemo} from "react";
 import {useThree} from "@react-three/fiber";
+import {editorialIndex} from "../EditorialCuts";
 import {EffectComposer,DepthOfField} from "@react-three/postprocessing";
 import * as THREE from "three";
 import {CameraKey,CameraOptions,Vec3,M,clamp,camFromKeys,lerp3} from "./motion";
@@ -26,7 +27,7 @@ export function resolveSubject(ref:SubjectRef,t:number,cast:CardSpec[],vehicles:
  const p=v&&seat?occupantState(v,seat,t).pos:cardState(actor,t*fps,fps).pos;
  return plus(p,ref.offset??[0,1.40*(actor.look.size??1),0]);
 }
-export function directedCamera(keys:CameraKey[],frame:number,fps:number,direction:CameraDirection={},cast:CardSpec[]=[],vehicles:VehicleSpec[]=[]){
+export function directedCamera(keys:CameraKey[],frame:number,fps:number,direction:CameraDirection={},cast:CardSpec[]=[],vehicles:VehicleSpec[]=[],editorial_cuts?:number[]){
  const t=frame/fps,c=camFromKeys(keys,frame,{creep:direction.creep??0,kicks:direction.kicks});
  // Explicit IDs only. No inferred targets, new objects or screen-space shortcuts.
  for(const cue of [...(direction.follow??[])].sort((a,b)=>a.at-b.at)){
@@ -51,18 +52,23 @@ export function directedCamera(keys:CameraKey[],frame:number,fps:number,directio
   const u=M.smooth(clamp((t-cue.at)/Math.max(.05,cue.duration)));
   focus=lerp3(focus,target,u);aperture=aperture+((cue.aperture??.5)-aperture)*u;
  }
+ // Cut on the authored clock while the same actors keep moving in world time.
+ // Change focal length (not actor coordinates) and preserve the tracked target.
+ const shot=editorialIndex(frame,editorial_cuts)%4;
+ const focal=[1,.91,1.04,.94][shot];
+ c.fov=clamp(c.fov*focal,22,75);
  return {...c,focus,aperture:clamp(aperture,0,1)};
 }
-export type CinematicCameraProps={keys:CameraKey[];frame:number;fps:number;direction?:CameraDirection;cast?:CardSpec[];vehicles?:VehicleSpec[]};
-export const CinematicCamera:React.FC<CinematicCameraProps>=({keys,frame,fps,direction,cast,vehicles})=>{
+export type CinematicCameraProps={keys:CameraKey[];frame:number;fps:number;direction?:CameraDirection;cast?:CardSpec[];vehicles?:VehicleSpec[];editorial_cuts?:number[]};
+export const CinematicCamera:React.FC<CinematicCameraProps>=({keys,frame,fps,direction,cast,vehicles,editorial_cuts})=>{
  const {camera}=useThree();const c=camera as THREE.PerspectiveCamera;
- const state=directedCamera(keys,frame,fps,direction,cast,vehicles);
+ const state=directedCamera(keys,frame,fps,direction,cast,vehicles,editorial_cuts);
  c.position.set(...state.pos);c.up.set(0,1,0);c.lookAt(...state.look);c.rotateZ(THREE.MathUtils.degToRad(state.roll??0));
  c.fov=state.fov;c.updateProjectionMatrix();c.updateMatrixWorld();
  return null;
 };
-export const CinematicLens:React.FC<CinematicCameraProps>=({keys,frame,fps,direction,cast,vehicles})=>{
- const state=directedCamera(keys,frame,fps,direction,cast,vehicles);
+export const CinematicLens:React.FC<CinematicCameraProps>=({keys,frame,fps,direction,cast,vehicles,editorial_cuts})=>{
+ const state=directedCamera(keys,frame,fps,direction,cast,vehicles,editorial_cuts);
  const target=useMemo(()=>new THREE.Vector3(),[]);
  target.set(...state.focus);
  // Disabled by default, especially for low-cost production and documentary evidence.

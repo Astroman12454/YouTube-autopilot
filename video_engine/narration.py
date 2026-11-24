@@ -254,6 +254,27 @@ def _single_call_segments(sb, cfg, work_dir: Path, usable: list, allow_fallback:
         raise RuntimeError("VOICE_CUES_UNVERIFIED: " + "; ".join(missing))
     files = [_cut(full, st, en, work_dir / f"seg_{i + 1:02d}_{seg['scene_id']}.wav")
              for i, (seg, (st, en)) in enumerate(zip(usable, bounds))]
+    # Correct actual audio BEFORE scene pacing/rendering, not after the edit.
+    # Keep the original WAV untouched. The second assembly call repeats the
+    # same deterministic transformation from the same original audio.
+    if (sb.get("timing") == "audio_led" and sb.get("content_profile") == "true_crime"
+            and str(sb.get("language", "en")).startswith("en") and used != "silence"):
+        from .editorial_pacing import speech_tempo
+        target = float(cfg["voice"].get("target_words_per_second", 3.0))
+        original_durs = [audio_duration(f) for f in files]
+        before = sum(original_durs)
+        factor = speech_tempo(sum(counts), before, target)
+        if factor != 1.0:
+            files = [_atempo(f, factor, f.with_name(f.stem + "_paced.wav")) for f in files]
+            for row, old, f in zip(rows, original_durs, files):
+                new = audio_duration(f)
+                ratio = new / old if old > 0 else 1.0
+                row["words"] = [[round(float(t) * ratio, 4), w] for t, w in row["words"]]
+                row["segment_duration_s"] = round(new, 6)
+        after = sum(audio_duration(f) for f in files)
+        log.log("voice_editorial_pace", target_wps=target, words=sum(counts),
+                original_wps=round(sum(counts) / max(before, .001), 3),
+                actual_wps=round(sum(counts) / max(after, .001), 3), tempo=factor)
     log.log("voice_single_call", engine=used, cut=method, bounds=[(round(a, 2), round(b, 2)) for a, b in bounds])
     (work_dir / "words.json").write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
     return files, used, method
