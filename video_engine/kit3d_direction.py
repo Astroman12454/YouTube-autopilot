@@ -7,7 +7,7 @@ from . import kit3d_paths
 
 ASPECT=1080/1920
 FULL={"walk","run","carry","sit","stand","crouch","open_door","open_fixture","raise_hands","enter_vehicle","exit_vehicle"}
-CONTACT={"take","give","receive","handshake","write","type","phone","point","read","inspect","open_fixture","place"}
+CONTACT={"take","give","receive","handshake","write","type","phone","point","read","inspect","open_fixture","place","operate"}
 CONVERSATION={"talk","listen"}
 
 def _actions(card):
@@ -26,51 +26,62 @@ def _bounds(cast,t,wide):
         # Medium shots retain hands and head; locomotion retains the feet.
         floor=0 if wide or typ in FULL else (.65 if typ in CONTACT else .83)
         if typ in ("sit","type","crouch"):floor=0
-        top=2.0*size
-        for dx in (-.33*size,.33*size):
+        top=2.12*size
+        if typ in ("sit","crouch","stand","type","open_fixture"):floor=0
+        half=.64*size if typ in CONTACT or typ in ("raise_hands","run") else .40*size
+        for dx in (-half,half):
             pts.extend(([x+dx,y+floor,z],[x+dx,y+top,z]))
         if a.get("target") and typ in CONTACT:
             px,py,pz=a["target"]
             pts.extend(([px-.20,py-.12,pz],[px+.20,py+.12,pz]))
     return pts
 
-def _fit(pts,fov,pad=1.12):
-    """Fit with vertical aspect and actual subject depth; keep level camera."""
+def _fit(pts,fov,pad=1.12,*,yaw=0.,pitch=0.,minimum=2.1):
+    """Project the full subject envelope into the vertical camera frustum."""
     lo=[min(p[i] for p in pts) for i in range(3)]
     hi=[max(p[i] for p in pts) for i in range(3)]
-    x=(lo[0]+hi[0])/2;y=(lo[1]+hi[1])/2
-    # Slightly raise the visual center so hands sit below the face.
-    y+=(hi[1]-lo[1])*.035
-    z=(lo[2]+hi[2])/2
+    look=[(lo[i]+hi[i])/2 for i in range(3)]
+    look[1]+=(hi[1]-lo[1])*.035
+    cy,sy=math.cos(yaw),math.sin(yaw);cp,sp=math.cos(pitch),math.sin(pitch)
+    right=[cy,0,-sy];up=[-sy*sp,cp,-cy*sp];back=[sy*cp,sp,cy*cp]
     tan=math.tan(math.radians(fov/2))
-    distance=max(max(abs(p[0]-x)*pad/(tan*ASPECT),abs(p[1]-y)*pad/tan)+p[2]-z for p in pts)
-    return [x,y,z+max(2.1,distance)],[x,y,z]
+    def dot(a,b):return sum(x*y for x,y in zip(a,b))
+    dist=minimum
+    for p in pts:
+        v=[p[i]-look[i] for i in range(3)]
+        dist=max(dist,dot(v,back)+max(abs(dot(v,right))*pad/(tan*ASPECT),abs(dot(v,up))*pad/tan))
+    return [look[i]+back[i]*dist for i in range(3)],look
+
+def _push(pos,look,amount):
+    return [p+(q-p)*amount for p,q in zip(pos,look)]
 
 def plan(cast,layout,authored,duration,scene):
     if not cast:return None
-    # Preserve wide framing on multi-person motion, tight framing on
-    # stationary interactions. Don't crop the only subject of the narration.
-    wide=len(cast)>2 or any(a["type"] in FULL for c in cast for a in _actions(c))
-    exterior=bool((authored or {}).get("exterior"))
-    fov=49 if wide else 43 if len(cast)>1 else 40
+    types={a["type"] for c in cast for a in _actions(c)}
+    moving=bool(types&{"walk","run","carry"})
+    wide=len(cast)>2 or bool(types&FULL)
+    contact=bool(types&CONTACT)
+    # Select by content rather than cycling presets. Keep contact hands and
+    # the full body visible during movement; use closer portraits for speech.
+    fov=48 if wide else 43 if len(cast)>1 or contact else 39
     last=max(1,round(duration*30)-1)
     times={0,last}
     for c in cast:
         for a in _actions(c):
-            for t in (a["at"],a["at"]+a["duration"]*.55,a["at"]+a["duration"]):
-                times.add(max(0,min(last,round(t*30))))
-    # A common framing over the entire interval prevents a late crop caused
-    # by a subject entering after the first camera key.
+            for n in range(7):
+                times.add(max(0,min(last,round((a["at"]+a["duration"]*n/6)*30))))
     points=[p for f in sorted(times) for p in _bounds(cast,f/30,wide)]
     for c in cast:
         size=c["look"].get("size",1)
         for a in _actions(c):
             for x,y,z in a.get("via",[]):
-                points.extend(([x-.33*size,y,z],[x+.33*size,y+2*size,z]))
+                points.extend(([x-.43*size,y,z],[x+.43*size,y+2.12*size,z]))
     if not points:return None
-    pos,look=_fit(points,fov,1.19 if wide else 1.15)
-    # Maintain a modest push-in only within a composition-safe margin.
-    end=[pos[0],pos[1],pos[2]-(pos[2]-look[2])*.045]
+    # Frontal angle during object contact keeps both hands aligned with the
+    # billboard rig. A mild elevated portrait is reserved for static scenes.
+    pitch=0 if moving or contact else .045
+    pos,look=_fit(points,fov,1.22 if wide else 1.18,pitch=pitch)
+    end=_push(pos,look,.035 if moving else .06)
     return [{"f":0,"pos":pos,"look":look,"fov":fov},
             {"f":last,"pos":end,"look":look,"fov":fov,"ease":"smooth"}]
 
@@ -96,10 +107,12 @@ def transit_plan(layout,authored,duration):
     size=v.get("scale",1)
     half,height,depth={"train_carriage":(4.2,3.8,1.05),"city_bus":(3.2,3.1,1.05),"car_sedan":(2.4,1.6,1.05)}[kind]
     x,y,z=v["position"]
-    pts=[[x+dx*size,y+dy*size,z+dz*size] for dx in (-half,half) for dy in (0,height) for dz in (-depth,depth)]
+    heading=v.get("heading",0)-(math.pi/2 if kind=="car_sedan" else 0)
+    c,s=math.cos(heading),math.sin(heading)
+    pts=[[x+(dx*c+dz*s)*size,y+dy*size,z+(-dx*s+dz*c)*size] for dx in (-half,half) for dy in (0,height) for dz in (-depth,depth)]
     pos,look=_fit(pts,52,1.12)
     end=max(1,round(duration*30)-1)
-    begin=max(0,min(end,round(a["at"]*30)));stop=max(begin+1,min(end,round((a["at"]+a["duration"])*30)))
+    begin=max(0,min(end-1,round(a["at"]*30)));stop=max(begin+1,min(end,round((a["at"]+a["duration"])*30)))
     delta=[a["to"][i]-v["position"][i] for i in range(3)]
     keys=[{"f":0,"pos":pos,"look":look,"fov":52}]
     if begin>0:keys.append({**keys[0],"f":begin})
@@ -162,7 +175,7 @@ def phrase_plan(scene,cast,layout,authored,duration,base):
     for i,e in enumerate(sorted(events,key=lambda e:e["at"])):
         geo=_prop_geometry(scene,layout,authored,e["id"])
         if not geo:continue
-        f=max(0,min(last,round(float(e["at"])*30)))
+        f=max(current["f"],min(last,round(float(e["at"])*30)))
         end=min(last,f+13)
         if end<=f:continue
         (x,y,z),(hx,hy)=geo
@@ -172,7 +185,7 @@ def phrase_plan(scene,cast,layout,authored,duration,base):
         if cast:
             for sample in (f/30,end/30,duration):
                 pts.extend(_bounds(cast,sample,False))
-        pos,look=_fit(pts,42,1.18)
+        pos,look=_fit(pts,42,1.18,minimum=2.1 if cast else .65,pitch=0 if cast else .25)
         if cast:
             # The focus moves only as much as the geometry permits.
             pos[2]+=.12
@@ -194,3 +207,33 @@ def boarding_plan(layout,duration):
     last=max(1,round(duration*30)-1)
     return [{"f":0,"pos":pos,"look":look,"fov":46},
             {"f":last,"pos":[pos[0],pos[1],pos[2]-(pos[2]-look[2])*.025],"look":look,"fov":46}]
+
+def object_plan(scene,layout,authored,duration):
+    """Object-only scene: frame the explicit primary subject, or use the
+    actual set as an establishing shot. No invented evidence insert."""
+    st=scene.get("staging") or {}
+    primary=(st.get("brief") or {}).get("primary_subject")
+    geo=_prop_geometry(scene,layout,authored,primary) if isinstance(primary,str) else None
+    if geo:
+        (x,y,z),(hx,hy)=geo
+        pts=[[x+dx,y+dy,z] for dx in (-hx,hx) for dy in (-hy,hy)]
+        pos,look=_fit(pts,42,1.35,pitch=.22,minimum=.8)
+    elif authored:
+        pts=[]
+        for p in authored.get("pieces",[]):
+            if p["position"][1]>.5:continue
+            x,y,z=p["position"];s=p.get("scale",1)
+            hx,hz=kit3d_paths.HALF.get(p["kind"],(.36,.3))
+            pts.extend([[x-hx*s,y,z-hz*s],[x+hx*s,y+2*s,z+hz*s]])
+        for bucket in ("desks","vehicles"):
+            for p in layout.get(bucket,[]):
+                x,y,z=p.get("position") or p["spec"]["position"]
+                hx=2.4 if bucket=="vehicles" else p["spec"].get("width",1.65)/2
+                pts.extend([[x-hx,y,z-.55],[x+hx,y+1.7,z+.55]])
+        if not pts:return None
+        pos,look=_fit(pts,48,1.20,pitch=.08)
+    else:return None
+    last=max(1,round(duration*30)-1)
+    fov=42 if geo else 48
+    return [{"f":0,"pos":pos,"look":look,"fov":fov},
+            {"f":last,"pos":_push(pos,look,.055),"look":look,"fov":fov,"ease":"smooth"}]
