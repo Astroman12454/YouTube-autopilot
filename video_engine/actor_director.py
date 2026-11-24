@@ -378,7 +378,17 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     # narrator grammar inference. An impersonal phrase ("They pitched a tent",
     # "Police searched...") previously replaced the storyboard's physically
     # placed actors with an empty inferred cast, so the requested walk vanished.
-    authored = st.get("actor_action")
+    visual_checked = st.get("visual_action") or {}
+    req = sc.get("visual_requirements") or {}
+    checked_claims = {c.get("claim_id") for c in (sb.get("claims") or [])
+                      if isinstance(c, dict) and c.get("status") == "verified_fact"}
+    visual_approved = bool(
+        isinstance(visual_checked, dict) and visual_checked.get("source_checked") is True
+        and visual_checked.get("type") in (req.get("actions") or [])
+        and visual_checked.get("claim_id") in (req.get("evidence_claim_ids") or [])
+        and visual_checked.get("claim_id") in checked_claims
+    )
+    authored = st.get("actor_action") or (visual_checked if visual_approved else None)
     locked_cast = bool(figs and isinstance(authored, dict)
                        and authored.get("type") in ACTOR_ACTIONS)
     if ((PASSIVE_Q.search(seg) or ACTIVE_Q.search(seg) or POINT_SUBJ.search(seg))
@@ -404,6 +414,25 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         return None
     figs = figs[:MAX_PEOPLE]
     forced = st.get("actor_action") or {}          # acción fijada por el guion (solo tipos verificados de ACTOR_ACTIONS)
+    # A source-checked visual_action must also be an actual delivered 2D rig.
+    # Resolve the already authored cast and its explicit walk_to, never invent
+    # a path, a person or an action from the narration cue alone.
+    if not forced and visual_approved and figs:
+        typ = visual_checked["type"]
+        if typ == "actor_write":
+            forced = {"type": typ, "at": 0.20,
+                      "dur": round(min(1.45, max(0.85, dur - 0.5)), 3)}
+        elif typ == "actor_walk" and isinstance(figs[0].get("walk_to"), list):
+            start = _figure_place(figs[0])[0]
+            destination = _figure_place({"start": figs[0]["walk_to"]})[0]
+            distance = abs(destination - start)
+            if distance >= 0.06:
+                # The character walks at a perceptible ~0.12 screen-width/s
+                # then naturally holds position, not in slow motion all shot.
+                forced = {"type": typ, "at": 0.15, "x": start,
+                          "x2": destination, "dur": round(
+                              max(0.65, min(1.60, distance / 0.12)), 3),
+                          "period": 0.78, "amp": 0.62, "scroll": True}
     if forced and forced.get("type") not in ACTOR_ACTIONS:
         forced = {}
     verb = ("forced" if forced else "talk" if (PASSIVE_Q.search(seg) or ACTIVE_Q.search(seg)) else choose_verb(seg, max(1, len(figs))))
