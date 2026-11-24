@@ -4,9 +4,10 @@ import React from "react";
 import {Vec3} from "./motion";
 import {MaterialKind} from "./paint";
 import {PaintedBox,Bookcase,WindowFrame,DeskLamp} from "./Environment";
+import {SpecializedProp} from "./SpecializedProps";
 
 export type SetPiece={id:string;kind:string;position:Vec3;scale?:number;color?:string};
-export type AuthoredSetSpec={wall?:MaterialKind;floor?:MaterialKind;wallColor?:string;floorColor?:string;pieces:SetPiece[]};
+export type AuthoredSetSpec={wall?:MaterialKind;floor?:MaterialKind;wallColor?:string;floorColor?:string;pieces:SetPiece[];exterior?:boolean;backdrop?:string};
 const Box:React.FC<{p:Vec3;d:Vec3;c:string}>=({p,d,c})=>
  <mesh position={p} castShadow receiveShadow><boxGeometry args={d}/><meshToonMaterial color={c}/></mesh>;
 const Cylinder:React.FC<{p:Vec3;r:number;h:number;c:string}>=({p,r,h,c})=>
@@ -70,13 +71,15 @@ export const AuthoredPiece:React.FC<{piece:SetPiece}>=({piece:s})=>{
    k==="bed"?<Bed/>:
    k==="mirror"||k==="two_way_mirror"?<group><Box p={[0,0,0]} d={[1.45,.93,.075]} c="#5b5045"/><Box p={[0,0,.046]} d={[1.32,.80,.024]} c="#9eaeb0"/></group>:
    k==="oil_lantern"||k==="desk_lamp"?<DeskLamp position={[0,0,0]}/>:
-   k==="rustic_chest"?<group><PaintedBox position={[0,.25,0]} size={[.90,.50,.52]} material="planks" color="#927254"/><Box p={[0,.48,0]} d={[.94,.10,.56]} c="#674b34"/><Box p={[0,.31,.28]} d={[.10,.09,.025]} c="#ba9c62"/></group>:null}
+   k==="rustic_chest"?<group><PaintedBox position={[0,.25,0]} size={[.90,.50,.52]} material="planks" color="#927254"/><Box p={[0,.48,0]} d={[.94,.10,.56]} c="#674b34"/><Box p={[0,.31,.28]} d={[.10,.09,.025]} c="#ba9c62"/></group>:<SpecializedProp kind={k}/>}
  </group>;
 };
 export const AuthoredSet:React.FC<{spec:AuthoredSetSpec}>=({spec:s})=>
  <group>
-  <PaintedBox position={[0,-.08,0]} size={[10,.16,12]} material={s.floor??"planks"} repeat={[4,4]} color={s.floorColor??"#c2b7a8"}/>
-  <PaintedBox position={[0,1.8,-3.5]} size={[10,3.6,.16]} material={s.wall??"plaster"} repeat={[4,2]} color={s.wallColor??"#c0b7a5"}/>
-  <PaintedBox position={[-5,1.8,-.2]} size={[.16,3.6,6.5]} material={s.wall??"plaster"} repeat={[3,2]} color={s.wallColor??"#c0b7a5"}/>
+  <PaintedBox position={[0,-.08,0]} size={s.exterior?[40,.16,40]:[10,.16,12]} material={s.floor??"planks"} repeat={[4,4]} color={s.floorColor??"#c2b7a8"}/>
+  {!s.exterior&&<><PaintedBox position={[0,1.8,-3.5]} size={[10,3.6,.16]} material={s.wall??"plaster"} repeat={[4,2]} color={s.wallColor??"#c0b7a5"}/>
+  <PaintedBox position={[-5,1.8,-.2]} size={[.16,3.6,6.5]} material={s.wall??"plaster"} repeat={[3,2]} color={s.wallColor??"#c0b7a5"}/></>}
+  {s.exterior&&s.backdrop==="forest"&&Array.from({length:12},(_,i)=><group key={i} position={[-10+(i%6)*4,0,-7-Math.floor(i/6)*4]} scale={.8+(i%3)*.15}><SpecializedProp kind="pine"/></group>)}
+  {s.exterior&&s.backdrop==="hills"&&Array.from({length:5},(_,i)=><mesh key={i} position={[-16+i*8,-1,-15-i%2*3]} scale={[7,3.7,5]}><sphereGeometry args={[1,18,12]}/><meshToonMaterial color="#697459"/></mesh>)}
   {s.pieces.map(piece=><AuthoredPiece key={piece.id} piece={piece}/>)}
  </group>;
