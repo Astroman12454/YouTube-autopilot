@@ -374,8 +374,12 @@ def compile_episode(sb,durations):
             events.append({"sound":{"train_carriage":"train_roll","city_bus":"bus_roll","car_sedan":"car_pass"}[model],
                            "at":at,"duration":duration,"gain_db":-18,"pan_from":.25 if direction>0 else .75,"pan_to":.75 if direction>0 else .25})
             events.sort(key=lambda e:e["at"])
-        if comp=="KitScene":
-            camera=kit3d_direction.transit_plan(layout,authored,d) if "vehicle_pass" in planned else kit3d_direction.plan(cast,layout,authored,d,sc)
+        if comp=="KitScene" or (comp=="WoodlandKitPilot" and props["mode"]=="tree"):
+            if "vehicle_pass" in planned:
+                camera=kit3d_direction.transit_plan(layout,authored,d)
+            else:
+                base=kit3d_direction.plan(cast,layout,authored,d,sc)
+                camera=kit3d_direction.phrase_plan(sc,cast,layout,authored,d,base)
             if camera:props["camera"]=camera
         # Replace the old rig's contact timings with the actual new rig's.
         sc.setdefault("animation",{})["sfx"]=events
