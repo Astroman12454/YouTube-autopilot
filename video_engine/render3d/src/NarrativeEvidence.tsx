@@ -383,11 +383,11 @@ export const DistanceFact:React.FC<Props>=({data})=>{
       fontFamily:mono,fontSize:25,color:muted,letterSpacing:2}}>
       SOURCE-VERIFIED MEASUREMENT · NOT A STREET MAP
     </div>
-    <Card frame={f} start={t} x={110} y={550} w={370} h={185} small>
+    <Card frame={f} start={t} x={110} y={550} w={370} h={235} small fontSize={35}>
       <Line text="REFERENCE A" color={cyan} size={19}/>
       {from}
     </Card>
-    <Card frame={f} start={t} x={598} y={550} w={370} h={185} small>
+    <Card frame={f} start={t} x={598} y={550} w={370} h={235} small fontSize={35}>
       <Line text="REFERENCE B" color={cyan} size={19}/>
       {to}
     </Card>
@@ -401,15 +401,14 @@ export const DistanceFact:React.FC<Props>=({data})=>{
         fill="none" stroke={muted} strokeWidth={5} opacity={appear}/>
     </svg>
     <div style={{position:"absolute",left:120,top:1050,width:840,
-      fontFamily:sans,fontWeight:900,fontSize:91,textAlign:"center",
+      fontFamily:sans,fontWeight:900,fontSize:76,lineHeight:1.08,textAlign:"center",
       color:paper,opacity:appear,letterSpacing:-2}}>
       {distance}
     </div>
-    <div style={{position:"absolute",left:140,top:1235,width:800,
+    <div style={{position:"absolute",left:140,top:1255,width:800,
       textAlign:"center",fontFamily:mono,fontSize:29,color:muted,
       opacity:appear,lineHeight:1.5}}>
       SCHEMATIC COMPARISON · NOT TO SCALE
-      {"\n"}NOT A VERIFIED ROUTE
     </div>
     <div style={{position:"absolute",left:130,top:1490,width:820,
       fontFamily:sans,fontSize:30,lineHeight:1.35,color:paper,
@@ -661,7 +660,15 @@ export const MediaEscalation:React.FC<Props>=({data})=>{
 };
 
 export const UnsolvedQuestions:React.FC<Props>=({data})=>{
-  const {f,marks}=useMotion(),qs=mainNodes(data).slice(0,3);
+  const {f,marks}=useMotion();
+  // Do not repeat a fact merely to fill a third card. Preserve source order.
+  const seen = new Set<string>();
+  const qs = mainNodes(data).filter(n => {
+    const key = itemLabel(n).trim().toLowerCase().replace(/\s+/g," ");
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).slice(0,3);
   const halo=rise(f,data.narration_cues?.length?
     Math.max(0,nodeRevealFrame(data,qs[0],marks[0])-7):marks[0],16);
   return <Shell data={data} f={f}>
@@ -670,9 +677,9 @@ export const UnsolvedQuestions:React.FC<Props>=({data})=>{
       alignItems:"center",justifyContent:"center",fontSize:165,fontFamily:sans,
       fontWeight:900,color:paper,opacity:halo,
       transform:"scale("+(0.7+halo*.3)+")"}}>?</div>
-    {qs.map((n,i)=><Card key={n.id} x={105} y={715+i*190} w={870} h={145}
+    {qs.map((n,i)=><Card key={n.id} x={105} y={715+i*225} w={870} h={185}
       frame={f} start={nodeRevealFrame(data,n,
-        i===0 ? Math.max(1,marks[0]-4) : marks[1]+(i-1)*10)} small
+        i===0 ? Math.max(1,marks[0]-4) : marks[1]+(i-1)*10)} small fontSize={38}
       border="#4d727c" bg="#1c3441">
       <Line text={"UNANSWERED "+(i+1)} color={copper} size={18}/>
       {itemLabel(n)}
