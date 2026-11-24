@@ -6,7 +6,7 @@ export type PropKind="paper"|"book"|"briefcase"|"envelope"|"receiver"|"pen"|"cup
 export type ActionKind="idle"|"walk"|"run"|"point"|"look"|"read"|"talk"|"listen"|"sit"|"stand"|"crouch"|"take"|"carry"|"phone"|"write"|"open_door"|"handshake"|"give"|"receive"|"type";
 export type CardAct={
  type:ActionKind;at:number;duration:number;to?:Vec3;via?:Vec3[];target?:Vec3;
- prop?:PropKind;seatHeight?:number;facing?:-1|1;machine?:{position:Vec3;scale:number;rate:number};
+ prop?:PropKind;resourceId?:string;partnerId?:string;seatHeight?:number;facing?:-1|1;machine?:{position:Vec3;scale:number;rate:number};
 };
 export const ACTION_LIBRARY:Record<ActionKind,{minDuration:number;target:boolean;prop?:PropKind}>={
  idle:{minDuration:.1,target:false},walk:{minDuration:.6,target:false},run:{minDuration:.45,target:false},
@@ -71,7 +71,7 @@ export function walkPosition(start:Vec3,a:CardAct,t:number):Vec3{
  }
  return a.to;
 }
-export type TrackState={start:Vec3;action:CardAct;heldItem?:PropKind;heldSide?:-1|1;seated?:number;seatHeight?:number};
+export type TrackState={start:Vec3;action:CardAct;heldItem?:PropKind;heldId?:string;heldSide?:-1|1;seated?:number;seatHeight?:number};
 function posture(a:CardAct,t:number,previous:number){
  const p=actionPhase(a,t);
  if(a.type==="sit"||a.type==="stand"||a.type==="crouch"){
@@ -95,13 +95,15 @@ export function resolveTrack(start:Vec3,base:CardAct,track:CardAct[]|undefined,t
  if(!track?.length)return {start,action:base};
  const ordered=[...track].sort((a,b)=>a.at-b.at);
  let origin=start,previous:CardAct|undefined,held:PropKind|undefined,seated=ordered[0].type==="stand"?1:0,seatHeight=.49;
- let side:-1|1=1;
+ let side:-1|1=1,heldId:string|undefined;
  for(const action of ordered){
   if(t<action.at)break;
   if(previous){
    origin=walkPosition(origin,previous,action.at);
    seated=posture(previous,action.at,seated);
    held=inventory(previous,action.at,held);
+   if((previous.type==="take"||previous.type==="receive")&&held)heldId=previous.resourceId;
+   if(!held)heldId=undefined;
   }
   if(action.seatHeight!==undefined)seatHeight=action.seatHeight;
   if(action.facing!==undefined)side=action.facing;
@@ -109,5 +111,7 @@ export function resolveTrack(start:Vec3,base:CardAct,track:CardAct[]|undefined,t
  }
  if(!previous)return {start,action:{type:"idle",at:0,duration:.1},seated,seatHeight};
  const p=inventory(previous,t,held);
- return {start:origin,action:previous,heldItem:p,heldSide:side,seated:posture(previous,t,seated),seatHeight};
+ if((previous.type==="take"||previous.type==="receive")&&actionPhase(previous,t).held)heldId=previous.resourceId;
+ if(!p)heldId=undefined;
+ return {start:origin,action:previous,heldItem:p,heldId,heldSide:side,seated:posture(previous,t,seated),seatHeight};
 }
