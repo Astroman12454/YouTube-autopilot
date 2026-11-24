@@ -335,12 +335,13 @@ def compile_episode(sb,durations):
             distance=min(6.,duration*1.8)
             v["travel"]={"at":at,"duration":duration,"to":[x+direction*distance,y,z]}
             if model=="car_sedan":v["heading"]=direction*math.pi/2
+            elif model=="city_bus":v["heading"]=0 if direction>0 else math.pi
             if model=="train_carriage":
                 rails=[p for p in authored["pieces"] if p["kind"]=="rail_tracks"]
-                if not rails:authored["pieces"].append({"id":v["id"]+"_rails","kind":"rail_tracks","position":[x+direction*distance/2,0,z],"scale":max(1.4,(distance+8.2*v.get("scale",1))/12)})
-                else:
-                    rails[0]["position"]=[x+direction*distance/2,0,z]
-                    rails[0]["scale"]=max(rails[0].get("scale",1),(distance+8.2*v.get("scale",1))/12)
+                rail={"position":[x+direction*distance/2,0,z],"scale":1,"railLength":max(12.,distance+8.2*v.get("scale",1)+1),"railGauge":1.66*v.get("scale",1)}
+                if not rails:authored["pieces"].append({"id":v["id"]+"_rails","kind":"rail_tracks",**rail})
+                else:rails[0].update(rail)
+                v["position"]=[x,.165,z];v["travel"]["to"]=[x+direction*distance,.165,z]
             events.append({"sound":{"train_carriage":"train_roll","city_bus":"bus_roll","car_sedan":"car_pass"}[model],
                            "at":at,"duration":duration,"gain_db":-18,"pan_from":.25 if direction>0 else .75,"pan_to":.75 if direction>0 else .25})
             events.sort(key=lambda e:e["at"])
