@@ -1,0 +1,49 @@
+// The stage is the single owner of physical props and their action anchors.
+// An authored scene supplies positions, IDs and bindings; no random objects.
+import React from "react";
+import {CardActor,CardSpec} from "./CardActor";
+import {CardAct,PropKind} from "./actions";
+import {Vec3} from "./motion";
+import {Chair,ChairSpec,Desk,DeskSpec,HingedDoor,DoorSpec,PeriodPhone,PhoneSpec,GroundedProp,currentDoorTarget,phoneReceiverAnchor,chairSeat} from "./StageProps";
+
+type BoundDoor={id:string;actorId:string;spec:Omit<DoorSpec,"action">};
+type BoundPhone={id:string;actorId:string;spec:Omit<PhoneSpec,"action">};
+type BoundChair={id:string;actorId?:string;spec:ChairSpec};
+type BoundObject={id:string;actorId?:string;kind:PropKind;position:Vec3;grip?:Vec3};
+export type InteractionLayout={
+ desks?:{id:string;spec:DeskSpec}[];chairs?:BoundChair[];
+ doors?:BoundDoor[];phones?:BoundPhone[];objects?:BoundObject[];
+};
+export const InteractionStage:React.FC<{cast:CardSpec[];layout?:InteractionLayout;frame:number;fps:number}>=({cast,layout={},frame,fps})=>{
+ const t=frame/fps;
+ const find=(id:string|undefined)=>cast.find(c=>c.id===id);
+ const boundDoors=(layout.doors??[]).flatMap(d=>{
+  const actor=find(d.actorId);
+  return actor?.action.type==="open_door"?[{...d,spec:{...d.spec,action:actor.action}}]:[];
+ });
+ const boundPhones=(layout.phones??[]).map(p=>{
+  const actor=find(p.actorId);
+  return {...p,spec:{...p.spec,action:actor?.action.type==="phone"?actor.action:undefined}};
+ });
+ const actors=cast.map(c=>{
+  let a:CardAct={...c.action};
+  const door=boundDoors.find(d=>d.actorId===c.id);
+  if(door)a={...a,target:currentDoorTarget(door.spec,t)};
+  const phone=boundPhones.find(p=>p.actorId===c.id);
+  if(phone&&a.type==="phone")a={...a,target:phoneReceiverAnchor(phone.spec),prop:"receiver"};
+  const chair=(layout.chairs??[]).find(v=>v.actorId===c.id);
+  if(chair&&["sit","stand"].includes(a.type))a={...a,seatHeight:chair.spec.seatHeight??.49,target:chairSeat(chair.spec)};
+  const object=(layout.objects??[]).find(o=>o.actorId===c.id);
+  if(object&&a.type==="take")a={...a,target:object.grip??object.position,prop:object.kind};
+  if(object&&a.type==="write")a={...a,target:object.grip??object.position,prop:"pen"};
+  return {...c,action:a};
+ });
+ return <>
+  {(layout.desks??[]).map(d=><Desk key={d.id} spec={d.spec}/>)}
+  {(layout.chairs??[]).map(c=><Chair key={c.id} spec={c.spec}/>)}
+  {boundDoors.map(d=><HingedDoor key={d.id} spec={d.spec} t={t}/>)}
+  {boundPhones.map(p=><PeriodPhone key={p.id} spec={p.spec} t={t}/>)}
+  {(layout.objects??[]).map(o=><GroundedProp key={o.id} kind={o.kind} position={o.position} action={find(o.actorId)?.action} t={t}/>)}
+  {actors.map(spec=><CardActor key={spec.id} spec={spec} frame={frame} fps={fps}/>)}
+ </>;
+};
