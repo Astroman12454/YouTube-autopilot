@@ -57,6 +57,18 @@ jobs:
           assert sb['provider_preferences']['video']==['render3d']
           assert sb['provenance']['test_only'] is True
           assert sb['provenance']['publication_allowed'] is False
+          forecast = check.get('speech_pacing_preflight') or {}
+          # A green asset inventory is NOT enough: check empirically observed
+          # narrator cadence + legible evidence holds before requesting new TTS.
+          assert forecast.get('required') is True, forecast
+          assert forecast.get('ready_for_voice') is True, forecast
+          assert forecast.get('source_run_id') == 45289948410, forecast
+          assert forecast.get('remaining_margin_s', -1) >= 1.5, forecast
+          assert forecast.get('safety_total_s', 999) <= 58.5, forecast
+          print('Private START preconditions: 15 resources OK; voice forecast:',
+                forecast['estimated_total_s'], 's; conservative forecast:',
+                forecast['safety_total_s'], 's; margin:',
+                forecast['remaining_margin_s'], 's. No voice credits spent.')
           print('All 15 script-to-resource contracts verified; private only, render starts remain unauthorized.')
           PY
 
