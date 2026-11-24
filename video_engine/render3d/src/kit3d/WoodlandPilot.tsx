@@ -6,7 +6,8 @@ import {ThreeCanvas} from "@remotion/three";
 import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
 import {camFromKeys,Vec3} from "./motion";
-import {CardActor,CardSpec} from "./CardActor";
+import {CardSpec} from "./CardActor";
+import {InteractionStage} from "./InteractionStage";
 import {rng,tex,beam,woodlandSoil} from "./paint";
 
 export type WoodlandPilotProps={duration_s:number;mode:"approach"|"discovery"|"tree"};
@@ -86,7 +87,7 @@ export const WoodlandPilot:React.FC<WoodlandPilotProps>=({mode,duration_s})=>{
    <directionalLight position={[-5,9,5]} intensity={2.0} color="#fff0cc" castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024}/>
    <Ground/>{grove.map((a,i)=><BarkTree key={i} {...a}/>)}
    {mode!=="approach"&&<HollowTree/>}
-   {mode!=="tree"&&cast.map(spec=><CardActor key={spec.id} spec={spec} frame={frame} fps={fps}/>)}
+   {mode!=="tree"&&<InteractionStage cast={cast} frame={frame} fps={fps}/>}
   </ThreeCanvas>
   <AbsoluteFill style={{pointerEvents:"none",background:"radial-gradient(ellipse at center, transparent 55%, rgba(12,19,12,.30) 100%)"}}/>
  </AbsoluteFill>;
