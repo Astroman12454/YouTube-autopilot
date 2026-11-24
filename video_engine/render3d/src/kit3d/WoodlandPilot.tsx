@@ -12,7 +12,7 @@ import {Lighting,LIGHT_PRESETS} from "./Lighting";
 import {Atmosphere} from "./Atmosphere";
 import {rng,tex,beam,mossy,grass,woodlandSoil} from "./paint";
 
-export type WoodlandPilotProps={duration_s:number;mode:"approach"|"discovery"|"tree"};
+export type WoodlandPilotProps={duration_s:number;mode:"approach"|"discovery"|"tree";cast?:CardSpec[]};
 const BarkTree:React.FC<{x:number;z:number;scale:number;seed:number}>=({x,z,scale,seed})=>{
  const random=useMemo(()=>rng(seed),[seed]);
  const crown=useMemo(()=>Array.from({length:6},()=>[(random()-.5)*1.9,3.2+random()*1.5,(random()-.5)*1.4,.8+random()*.45] as const),[seed]);
@@ -81,9 +81,9 @@ function woodlandCamera(mode:WoodlandPilotProps["mode"],last:number):CameraKey[]
  return [{f:0,pos:[-.25,3.65,15.3],look:[.05,1.95,0],fov:44},{f:last,pos:[.55,3.48,14.65],path:[[.16,3.60,15.0]],look:[.28,1.88,0],fov:44}];
 }
 const woodlandDirection:CameraDirection={creep:.0004,depthOfField:false};
-export const WoodlandPilot:React.FC<WoodlandPilotProps>=({mode,duration_s})=>{
+export const WoodlandPilot:React.FC<WoodlandPilotProps>=({mode,duration_s,cast:authoredCast})=>{
  const frame=useCurrentFrame(),{width,height,durationInFrames,fps}=useVideoConfig();
- const cast=useMemo(()=>makeCast(mode).map(c=>({...c,tint:LIGHT_PRESETS.overcast.tint})),[mode]);
+ const cast=useMemo(()=>(authoredCast??makeCast(mode)).map(c=>({...c,tint:LIGHT_PRESETS.overcast.tint})),[mode,authoredCast]);
  const grove=useMemo(()=>{const r=rng(119);return Array.from({length:36},(_,i)=>({x:(r()-.5)*23,z:-3-r()*18,scale:.6+r()*.8,seed:123+i}));},[]);
  return <AbsoluteFill style={{background:"#a4afa0"}}>
   <ThreeCanvas width={width} height={height} shadows gl={{antialias:true}}>
