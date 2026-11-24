@@ -516,6 +516,10 @@ def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx
     # 1) candidatos por palabra clave, con el instante en que se dicen
     cands = []
     for action, kws, prio in RULES:
+        # A keyword is not a spatial connection. NarrativeEvidence owns
+        # sourced relations; never draw a generic red diagonal over a set.
+        if action == "connect_line":
+            continue
         if action == "ink_morph":
             # A verb like 'discovered' does not authorize a shapeless
             # blob to grow inside a crime reconstruction. The ink morph
@@ -587,8 +591,6 @@ def plan_scene(scene: dict, words: list, dur: float, lead: float, mood: str, idx
             a["dur"] = 2.6
         if action == "raft_drift":
             a["dur"] = max(2.5, dur - cue)
-        if action == "connect_line":
-            a.update({"x": 0.28, "y": 0.42, "x2": 0.72, "y2": 0.7})
         actions.append(a)
     # 2) fecha o lugar ya respaldados por el guion (rótulo inferior) → sello, si la frase lo menciona
     lt = scene.get("lower_third")
