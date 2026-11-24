@@ -48,37 +48,17 @@
       "url": "https://www.nationalgallery.org.uk/research/research-centre/archive/record/NGA26",
       "accessed_at": "2026-11-24",
       "independence_group": "gallery"
-    },
-    {
-      "source_id": "ng_painting",
-      "type": "institutional_archive",
-      "primary": true,
-      "publisher": "National Gallery",
-      "title": "The Duke of Wellington, NG6322",
-      "url": "https://www.nationalgallery.org.uk/paintings/francisco-de-goya-the-duke-of-wellington",
-      "accessed_at": "2026-11-24",
-      "independence_group": "gallery"
-    },
-    {
-      "source_id": "royal",
-      "type": "institutional_archive",
-      "primary": true,
-      "publisher": "Royal Society",
-      "title": "The National Gallery: the missing masterpiece",
-      "url": "https://royalsociety.org/news-resources/history-of-science-resources/wolfson-archive/national-gallery/",
-      "accessed_at": "2026-11-24",
-      "independence_group": "royal"
     }
   ],
   "claims": [
     {
       "claim_id": "c01",
-      "text": "A Goya worth one hundred and forty thousand pounds disappeared after just nineteen days on display.",
+      "text": "A Goya costing one hundred and forty thousand pounds vanished nineteen days after going on display.",
       "status": "verified_fact",
       "impact": "high",
       "source_ids": [
         "ng_story",
-        "royal"
+        "ng_archive"
       ]
     },
     {
@@ -92,7 +72,7 @@
     },
     {
       "claim_id": "c03",
-      "text": "Anonymous letters demanded money for television licences for elderly people.",
+      "text": "Bunton wrote anonymous notes demanding money for pensioners' television licences.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -102,17 +82,16 @@
     },
     {
       "claim_id": "c04",
-      "text": "Four years later, the painting turned up at Birmingham New Street station.",
+      "text": "Four years later the portrait turned up at Birmingham New Street railway station.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
-        "ng_story",
-        "royal"
+        "ng_story"
       ]
     },
     {
       "claim_id": "c05",
-      "text": "Weeks later, Kempton Bunton surrendered to police and admitted taking the portrait.",
+      "text": "Weeks later Kempton Bunton went to the police and admitted taking the portrait.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -122,7 +101,7 @@
     },
     {
       "claim_id": "c06",
-      "text": "But the court convicted him only of stealing the frame.",
+      "text": "In nineteen sixty-five, the court convicted him only of stealing the frame.",
       "status": "verified_fact",
       "impact": "high",
       "source_ids": [
@@ -140,12 +119,11 @@
     },
     {
       "claim_id": "c08",
-      "text": "The painting was recovered. Who actually took it remains disputed.",
+      "text": "The portrait was returned, but the two confessions tell different stories.",
       "status": "verified_fact",
       "impact": "high",
       "source_ids": [
-        "ng_archive",
-        "ng_painting"
+        "ng_archive"
       ]
     }
   ],
@@ -173,14 +151,14 @@
     "music": "mystery",
     "violence_level": "none",
     "global_negative": "comic gags, caricature, recognizable faces, gore, weapons, invented evidence, fake archival documents",
-    "hook_text": "A GOYA VANISHED. THE FRAME WAS THE CRIME."
+    "hook_text": "A GOYA VANISHED. TWO MEN CONFESSED."
   },
   "narration": {
-    "full_text": "A Goya worth one hundred and forty thousand pounds disappeared after just nineteen days on display. The National Gallery offered five thousand pounds for its safe return. Anonymous letters demanded money for television licences for elderly people. Four years later, the painting turned up at Birmingham New Street station. Weeks later, Kempton Bunton surrendered to police and admitted taking the portrait. But the court convicted him only of stealing the frame. In nineteen sixty-nine, his son confessed to the theft. The painting was recovered. Who actually took it remains disputed.",
+    "full_text": "A Goya costing one hundred and forty thousand pounds vanished nineteen days after going on display. The National Gallery offered five thousand pounds for its safe return. Bunton wrote anonymous notes demanding money for pensioners' television licences. Four years later the portrait turned up at Birmingham New Street railway station. Weeks later Kempton Bunton went to the police and admitted taking the portrait. In nineteen sixty-five, the court convicted him only of stealing the frame. In nineteen sixty-nine, his son confessed to the theft. The portrait was returned, but the two confessions tell different stories.",
     "segments": [
       {
         "scene_id": "s01",
-        "text": "A Goya worth one hundred and forty thousand pounds disappeared after just nineteen days on display.",
+        "text": "A Goya costing one hundred and forty thousand pounds vanished nineteen days after going on display.",
         "claim_ids": [
           "c01"
         ]
@@ -194,42 +172,36 @@
       },
       {
         "scene_id": "s03",
-        "text": "Anonymous letters demanded money for television licences for elderly people.",
+        "text": "Bunton wrote anonymous notes demanding money for pensioners' television licences.",
         "claim_ids": [
           "c03"
         ]
       },
       {
         "scene_id": "s04",
-        "text": "Four years later, the painting turned up at Birmingham New Street station.",
+        "text": "Four years later the portrait turned up at Birmingham New Street railway station.",
         "claim_ids": [
           "c04"
         ]
       },
       {
         "scene_id": "s05",
-        "text": "Weeks later, Kempton Bunton surrendered to police and admitted taking the portrait.",
+        "text": "Weeks later Kempton Bunton went to the police and admitted taking the portrait.",
         "claim_ids": [
           "c05"
         ]
       },
       {
         "scene_id": "s06",
-        "text": "But the court convicted him only of stealing the frame.",
+        "text": "In nineteen sixty-five, the court convicted him only of stealing the frame. In nineteen sixty-nine, his son confessed to the theft.",
         "claim_ids": [
-          "c06"
-        ]
-      },
-      {
-        "scene_id": "s07",
-        "text": "In nineteen sixty-nine, his son confessed to the theft.",
-        "claim_ids": [
+          "c06",
           "c07"
         ]
       },
       {
         "scene_id": "s08",
-        "text": "The painting was recovered. Who actually took it remains disputed.",
+        "text": "The portrait was returned, but the two confessions tell different stories.",
         "claim_ids": [
           "c08"
         ]
@@ -242,9 +214,9 @@
       "order": 1,
       "duration_s": 6,
       "required": true,
-      "shot_type": "reconstruction_3d",
-      "character_action": "Symbolic empty picture display in a 1961 museum gallery; anonymous visitor facing the missing portrait.",
-      "visual_prompt": "Symbolic empty picture display in a 1961 museum gallery; anonymous visitor facing the missing portrait. Sober ink-and-paper documentary illustration, not archival footage.",
+      "shot_type": "evidence_board",
+      "character_action": "Reveal the documented disappearance, not a fabricated photograph.",
+      "visual_prompt": "Restrained documentary title graphic with the documented value and disappearance of the Goya portrait.",
       "evidence_basis": {
         "claim_ids": [
           "c01"
@@ -255,81 +227,23 @@
       "lower_third": null,
       "camera": {
         "shot": "medium",
-        "movement": "dolly_in"
+        "movement": "hold"
       },
       "environment": {
-        "location": "Illustrative historical setting",
+        "location": "National Gallery case record",
         "lighting": "soft"
       },
       "pacing": {
         "min_readable_s": 2.4,
         "purpose": "visual_explanation"
       },
-      "staging": {
-        "spec": {
-          "kind": "interior",
-          "time": "day",
-          "weather": "clear",
-          "density": "low",
-          "wall": {
-            "style": "paneled",
-            "color": "#aaa497"
-          },
-          "floor": {
-            "style": "wood",
-            "color": "#776c5c"
-          },
-          "backdrop": "none",
-          "light": {
-            "type": "overhead",
-            "x": 0.52,
-            "shadow": "soft",
-            "haze": false
-          },
-          "items": [
-            {
-              "type": "empty_frame",
-              "layer": "wall",
-              "x": 0.54,
-              "y": 0.5,
-              "scale": 0.9
-            },
-            {
-              "type": "bench",
-              "layer": "back",
-              "x": 0.18,
-              "scale": 0.6
-            }
-          ]
-        },
-        "spec_locked": true,
-        "setting": "generated",
-        "camera": "dolly_in",
-        "figures": [
-          {
-            "cast_id": "visitor",
-            "start": [
-              -1.05,
-              0.12
-            ],
-            "pose": "stand"
-          }
-        ],
-        "props": [],
-        "brief": {
-          "primary_subject": "empty_frame"
-        }
-      },
       "visual_requirements": {
-        "props": [
-          "empty_frame"
-        ],
-        "cast_ids": [
-          "visitor"
-        ],
+        "props": [],
+        "cast_ids": [],
         "actions": [],
         "sound_cues": [
-          "low_hum"
+          "paper",
+          "pin"
         ],
         "evidence_claim_ids": [
           "c01"
@@ -338,21 +252,50 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "A Goya worth one hundred and forty thousand pounds disappeared after just nineteen days on display.",
+            "quote": "A Goya costing one hundred and forty thousand pounds vanished nineteen days after going on display.",
             "claim_ids": [
               "c01"
             ],
             "anchors": [
               {
                 "function": "physical_detail",
-                "kind": "prop",
-                "id": "empty_frame",
+                "kind": "evidence_node",
+                "id": "n_0",
                 "claim_id": "c01",
-                "trigger": "disappeared"
+                "trigger": "vanished"
               }
             ]
           }
         ]
+      },
+      "board": {
+        "title": "THE MISSING GOYA",
+        "items": [
+          {
+            "type": "note",
+            "text": "£140,000 · GONE IN 19 DAYS"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "The valuable portrait disappeared after nineteen days.",
+        "preferred_module": "document_reveal",
+        "nodes": [
+          {
+            "id": "n_0",
+            "kind": "document",
+            "claim_id": "c01",
+            "label": "£140,000 · 19 DAYS ON DISPLAY",
+            "meta": {
+              "document_type": "DOCUMENTED THEFT",
+              "source_label": "National Gallery"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c01"
       }
     },
     {
@@ -492,7 +435,7 @@
         "visual_action": {
           "type": "actor_write",
           "claim_id": "c03",
-          "trigger": "letters",
+          "trigger": "wrote",
           "source_checked": true
         }
       },
@@ -515,7 +458,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "Anonymous letters demanded money for television licences for elderly people.",
+            "quote": "Bunton wrote anonymous notes demanding money for pensioners' television licences.",
             "claim_ids": [
               "c03"
             ],
@@ -525,7 +468,7 @@
                 "kind": "actor_action",
                 "id": "actor_write",
                 "claim_id": "c03",
-                "trigger": "letters"
+                "trigger": "wrote"
               }
             ]
           }
@@ -550,10 +493,10 @@
       "lower_third": null,
       "camera": {
         "shot": "medium",
-        "movement": "dolly_in"
+        "movement": "pan_right"
       },
       "environment": {
-        "location": "Illustrative historical setting",
+        "location": "Illustrative British railway station in 1965",
         "lighting": "soft"
       },
       "pacing": {
@@ -563,7 +506,7 @@
       "staging": {
         "recipe_id": "rail_yard",
         "setting": "generated",
-        "camera": "dolly_in",
+        "camera": "pan_right",
         "figures": [],
         "props": [],
         "brief": {
@@ -587,7 +530,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "Four years later, the painting turned up at Birmingham New Street station.",
+            "quote": "Four years later the portrait turned up at Birmingham New Street railway station.",
             "claim_ids": [
               "c04"
             ],
@@ -597,7 +540,7 @@
                 "kind": "prop",
                 "id": "rail_tracks",
                 "claim_id": "c04",
-                "trigger": "station"
+                "trigger": "railway station"
               }
             ]
           }
@@ -622,7 +565,7 @@
       "lower_third": null,
       "camera": {
         "shot": "medium",
-        "movement": "dolly_in"
+        "movement": "pan_left"
       },
       "environment": {
         "location": "Illustrative historical setting",
@@ -635,7 +578,7 @@
       "staging": {
         "setting": "generated",
         "recipe_id": "historic_street",
-        "camera": "dolly_in",
+        "camera": "pan_left",
         "figures": [
           {
             "cast_id": "bunton",
@@ -656,7 +599,7 @@
         "visual_action": {
           "type": "actor_walk",
           "claim_id": "c05",
-          "trigger": "surrendered",
+          "trigger": "went",
           "source_checked": true
         }
       },
@@ -677,7 +620,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "Weeks later, Kempton Bunton surrendered to police and admitted taking the portrait.",
+            "quote": "Weeks later Kempton Bunton went to the police and admitted taking the portrait.",
             "claim_ids": [
               "c05"
             ],
@@ -687,7 +630,7 @@
                 "kind": "actor_action",
                 "id": "actor_walk",
                 "claim_id": "c05",
-                "trigger": "surrendered"
+                "trigger": "went"
               }
             ]
           }
@@ -697,102 +640,14 @@
     {
       "scene_id": "s06",
       "order": 6,
-      "duration_s": 4.5,
+      "duration_s": 8,
       "required": true,
-      "shot_type": "evidence_board",
+      "shot_type": "timeline",
       "character_action": "Reveal source-backed factual graphic timed to narration.",
       "visual_prompt": "Source-backed ORYNAX documentary evidence graphic with clear typography and restrained motion; no fabricated originals.",
       "evidence_basis": {
         "claim_ids": [
-          "c06"
-        ],
-        "reconstruction_type": "illustrative"
-      },
-      "label": "Illustration",
-      "lower_third": null,
-      "camera": {
-        "shot": "medium",
-        "movement": "hold"
-      },
-      "environment": {
-        "location": "Documentary evidence graphic",
-        "lighting": "soft"
-      },
-      "pacing": {
-        "min_readable_s": 2.4,
-        "purpose": "visual_explanation"
-      },
-      "board": {
-        "title": "CASE RECORD",
-        "items": [
-          {
-            "type": "note",
-            "text": "FRAME THEFT CONVICTION"
-          }
-        ],
-        "links": []
-      },
-      "narrative_evidence": {
-        "objective": "reveal",
-        "idea": "Reveal the verified fact as the narrator says it.",
-        "preferred_module": "document_reveal",
-        "nodes": [
-          {
-            "id": "n_5",
-            "kind": "document",
-            "claim_id": "c06",
-            "label": "FRAME THEFT CONVICTION",
-            "meta": {
-              "document_type": "DOCUMENTED FACT",
-              "source_label": "National Gallery Archive"
-            }
-          }
-        ],
-        "relations": [],
-        "takeaway_claim_id": "c06"
-      },
-      "visual_requirements": {
-        "props": [],
-        "cast_ids": [],
-        "actions": [],
-        "sound_cues": [
-          "paper",
-          "pin"
-        ],
-        "evidence_claim_ids": [
-          "c06"
-        ]
-      },
-      "narration_visual_lock": {
-        "beats": [
-          {
-            "quote": "But the court convicted him only of stealing the frame.",
-            "claim_ids": [
-              "c06"
-            ],
-            "anchors": [
-              {
-                "function": "physical_detail",
-                "kind": "evidence_node",
-                "id": "n_5",
-                "claim_id": "c06",
-                "trigger": "frame"
-              }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "scene_id": "s07",
-      "order": 7,
-      "duration_s": 4.5,
-      "required": true,
-      "shot_type": "evidence_board",
-      "character_action": "Reveal source-backed factual graphic timed to narration.",
-      "visual_prompt": "Source-backed ORYNAX documentary evidence graphic with clear typography and restrained motion; no fabricated originals.",
-      "evidence_basis": {
-        "claim_ids": [
+          "c06",
           "c07"
         ],
         "reconstruction_type": "illustrative"
@@ -812,27 +667,43 @@
         "purpose": "visual_explanation"
       },
       "board": {
-        "title": "CASE RECORD",
+        "title": "TWO TURNING POINTS",
         "items": [
           {
             "type": "note",
-            "text": "1969: A SECOND CONFESSION"
+            "text": "1965: FRAME THEFT"
+          },
+          {
+            "type": "note",
+            "text": "1969: SON CONFESSED"
           }
         ],
         "links": []
       },
       "narrative_evidence": {
-        "objective": "reveal",
-        "idea": "Reveal the verified fact as the narrator says it.",
-        "preferred_module": "document_reveal",
+        "objective": "sequence",
+        "idea": "Two documented developments four years apart.",
+        "preferred_module": "timeline_build",
         "nodes": [
           {
-            "id": "n_6",
-            "kind": "document",
-            "claim_id": "c07",
-            "label": "1969: A SECOND CONFESSION",
+            "id": "n_5",
+            "kind": "event",
+            "claim_id": "c06",
+            "label": "Convicted of stealing the frame",
             "meta": {
-              "document_type": "DOCUMENTED FACT",
+              "order": 0,
+              "date_label": "1965",
+              "source_label": "National Gallery Archive"
+            }
+          },
+          {
+            "id": "n_6",
+            "kind": "event",
+            "claim_id": "c07",
+            "label": "Son confessed to the theft",
+            "meta": {
+              "order": 1,
+              "date_label": "1969",
               "source_label": "National Gallery Archive"
             }
           }
@@ -845,15 +716,30 @@
         "cast_ids": [],
         "actions": [],
         "sound_cues": [
-          "paper",
           "pin"
         ],
         "evidence_claim_ids": [
+          "c06",
           "c07"
         ]
       },
       "narration_visual_lock": {
         "beats": [
+          {
+            "quote": "In nineteen sixty-five, the court convicted him only of stealing the frame.",
+            "claim_ids": [
+              "c06"
+            ],
+            "anchors": [
+              {
+                "function": "judicial_outcome",
+                "kind": "evidence_node",
+                "id": "n_5",
+                "claim_id": "c06",
+                "trigger": "convicted"
+              }
+            ]
+          },
           {
             "quote": "In nineteen sixty-nine, his son confessed to the theft.",
             "claim_ids": [
@@ -874,7 +760,7 @@
     },
     {
       "scene_id": "s08",
-      "order": 8,
+      "order": 7,
       "duration_s": 4.5,
       "required": true,
       "shot_type": "evidence_board",
@@ -897,7 +783,7 @@
         "lighting": "soft"
       },
       "pacing": {
-        "min_readable_s": 2.4,
+        "min_readable_s": 3,
         "purpose": "visual_explanation"
       },
       "board": {
@@ -905,21 +791,21 @@
         "items": [
           {
             "type": "note",
-            "text": "WHO TOOK THE PAINTING?"
+            "text": "TWO CONFLICTING CONFESSIONS"
           }
         ],
         "links": []
       },
       "narrative_evidence": {
         "objective": "reveal",
-        "idea": "Reveal the verified fact as the narrator says it.",
+        "idea": "Both father and son confessed, while only the frame theft resulted in conviction.",
         "preferred_module": "document_reveal",
         "nodes": [
           {
             "id": "n_7",
             "kind": "document",
             "claim_id": "c08",
-            "label": "WHO TOOK THE PAINTING?",
+            "label": "TWO CONFLICTING CONFESSIONS",
             "meta": {
               "document_type": "DOCUMENTED FACT",
               "source_label": "National Gallery Archive"
@@ -944,7 +830,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "The painting was recovered. Who actually took it remains disputed.",
+            "quote": "The portrait was returned, but the two confessions tell different stories.",
             "claim_ids": [
               "c08"
             ],
@@ -954,7 +840,7 @@
                 "kind": "evidence_node",
                 "id": "n_7",
                 "claim_id": "c08",
-                "trigger": "disputed"
+                "trigger": "two confessions"
               }
             ]
           }
@@ -1004,7 +890,8 @@
     "narration_visual_lock_required": true,
     "next_owner_candidate": true,
     "style_trial": "stickman_2d",
-    "test_scope": "Next owner-selected private production, requires no-credit resource audit and explicit START; never auto-publish."
+    "test_scope": "Next owner-selected private production, requires no-credit resource audit and explicit START; never auto-publish.",
+    "test_only": true
   },
   "timing": "audio_led"
 }
