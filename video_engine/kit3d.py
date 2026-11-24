@@ -307,6 +307,8 @@ def compile_episode(sb,durations):
                 if typ in ("enter_vehicle","exit_vehicle"):
                     if len(layout.get("vehicles",[]))!=1:
                         raise ValueError(f"{sid}: boarding needs an identified sedan")
+                    if any(x["type"] not in ("actor_enter_vehicle","actor_exit_vehicle","actor_idle") for x in acts):
+                        raise ValueError(f"{sid}: author walking or other activity in separate shots from boarding")
                     v=layout["vehicles"][0]
                     if dur<1.2:raise ValueError(f"{sid}: boarding duration too short")
                     occupants=v.setdefault("occupants",[])
@@ -332,6 +334,7 @@ def compile_episode(sb,durations):
                     elif track[-1]["type"] not in ("enter_vehicle","exit_vehicle") and math.dist(pos,anchor)>.4:
                         raise ValueError(f"{sid}: actor needs approach to vehicle")
                     action["resourceId"]=v["id"];action["target"]=v["position"]
+                    action["facing"]=1 if v["position"][0]>=origin[0] else -1
                 if typ=="open_fixture":
                     pieces=[p for p in (authored or {}).get("pieces",[]) if p["kind"] in fixture_kinds]
                     if len(pieces)!=1:raise ValueError(f"{sid}: ambiguous fixture opening")
