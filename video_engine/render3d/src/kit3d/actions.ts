@@ -3,10 +3,10 @@
 import {M,clamp,lerp,Vec3} from "./motion";
 
 export type PropKind="paper"|"book"|"briefcase"|"envelope"|"receiver"|"pen"|"cup";
-export type ActionKind="idle"|"walk"|"run"|"point"|"look"|"read"|"talk"|"listen"|"sit"|"stand"|"crouch"|"take"|"carry"|"phone"|"write"|"open_door"|"handshake"|"give"|"receive"|"type"|"raise_hands"|"inspect"|"enter_vehicle"|"exit_vehicle"|"open_fixture";
+export type ActionKind="idle"|"walk"|"run"|"point"|"look"|"read"|"talk"|"listen"|"sit"|"stand"|"crouch"|"take"|"carry"|"phone"|"write"|"open_door"|"handshake"|"give"|"receive"|"type"|"raise_hands"|"inspect"|"enter_vehicle"|"exit_vehicle"|"open_fixture"|"place";
 export type CardAct={
  type:ActionKind;at:number;duration:number;to?:Vec3;via?:Vec3[];target?:Vec3;
- prop?:PropKind;resourceId?:string;partnerId?:string;fixtureLow?:boolean;seatHeight?:number;facing?:-1|1;machine?:{position:Vec3;scale:number;rate:number};
+ prop?:PropKind;resourceId?:string;partnerId?:string;placement?:Vec3;contained?:boolean;fixtureLow?:boolean;seatHeight?:number;facing?:-1|1;machine?:{position:Vec3;scale:number;rate:number};
 };
 export const ACTION_LIBRARY:Record<ActionKind,{minDuration:number;target:boolean;prop?:PropKind}>={
  idle:{minDuration:.1,target:false},walk:{minDuration:.6,target:false},run:{minDuration:.45,target:false},
@@ -15,7 +15,7 @@ export const ACTION_LIBRARY:Record<ActionKind,{minDuration:number;target:boolean
  sit:{minDuration:.75,target:false},stand:{minDuration:.75,target:false},crouch:{minDuration:.65,target:false},
  take:{minDuration:.8,target:true},carry:{minDuration:.4,target:false},phone:{minDuration:1.1,target:true,prop:"receiver"},
  write:{minDuration:.7,target:true,prop:"pen"},open_door:{minDuration:.85,target:true},
- handshake:{minDuration:1.2,target:true},give:{minDuration:1.0,target:true},receive:{minDuration:1.0,target:true},type:{minDuration:.8,target:true},raise_hands:{minDuration:.65,target:false},inspect:{minDuration:.7,target:true},enter_vehicle:{minDuration:1.5,target:true},exit_vehicle:{minDuration:1.5,target:true},open_fixture:{minDuration:1.0,target:true}
+ handshake:{minDuration:1.2,target:true},give:{minDuration:1.0,target:true},receive:{minDuration:1.0,target:true},type:{minDuration:.8,target:true},raise_hands:{minDuration:.65,target:false},inspect:{minDuration:.7,target:true},enter_vehicle:{minDuration:1.5,target:true},exit_vehicle:{minDuration:1.5,target:true},open_fixture:{minDuration:1.0,target:true},place:{minDuration:.9,target:true}
 };
 export function typingKey(t:number,a:CardAct){
  const m=a.machine;if(!m)return null;
@@ -32,13 +32,13 @@ export function actionPhase(a:CardAct,t:number){
  const transfer=smooth(u,.38,.62);
  const seated=a.type==="sit"?smooth(u,.05,.90):a.type==="stand"?1-smooth(u,.05,.90):a.type==="crouch"?.66*smooth(u,.05,.9):0;
  const reciprocal=["handshake","give","receive"].includes(a.type);
- const temporary=["talk","inspect","open_door","open_fixture","write","type"].includes(a.type);
+ const temporary=["place","talk","inspect","open_door","open_fixture","write","type"].includes(a.type);
  const release=temporary?1-smooth(u,.84,1):1;
  return {u,active,reach,grip,lift,transfer,seated,
   gesture:reciprocal?reach*(1-smooth(u,.72,1)):["take","phone","open_door","open_fixture","write","type"].includes(a.type)?reach*release:smooth(u,0,.75)*release,
   speaking:a.type==="talk"&&active?Math.pow(Math.max(0,Math.sin(t*15.2)),.7)*smooth(u,0,.12)*(1-smooth(u,.84,1)):0,
   nod:a.type==="listen"&&active?Math.sin(u*Math.PI*4)*.065:0,
-  held:a.type==="receive"?u>=.5:a.type==="give"?u<.5:a.type==="take"||a.type==="phone"?u>=.40:true
+  held:a.type==="receive"?u>=.5:a.type==="give"?u<.5:a.type==="place"?u<.62:a.type==="phone"?u>=.40&&u<.88:a.type==="take"?u>=.40:true
  };
 }
 export function doorAngle(a:CardAct,t:number,maximum=Math.PI/2){
@@ -93,7 +93,7 @@ function posture(a:CardAct,t:number,previous:Posture):Posture{
 function inventory(a:CardAct,t:number,held:PropKind|undefined){
  const p=actionPhase(a,t);
  if(a.type==="take"||a.type==="receive")return p.held?(a.prop??held):held;
- if(a.type==="give")return p.held?(held??a.prop):undefined;
+ if(a.type==="give"||a.type==="place")return p.held?(held??a.prop):undefined;
  if(a.type==="carry")return held??a.prop;
  return held;
 }
@@ -120,7 +120,7 @@ export function resolveTrack(start:Vec3,base:CardAct,track:CardAct[]|undefined,t
  }
  if(!previous)return {start,action:{type:"idle",at:0,duration:.1},...body,seatHeight};
  const p=inventory(previous,t,held);
- if(["take","receive","give","carry"].includes(previous.type)&&p&&actionPhase(previous,t).held)heldId=previous.resourceId??heldId;
+ if(["take","receive","give","carry","place"].includes(previous.type)&&p&&actionPhase(previous,t).held)heldId=previous.resourceId??heldId;
  if(!p)heldId=undefined;
  const poseBlend=M.smooth(clamp((t-previous.at)/Math.min(.24,Math.max(.08,previous.duration*.28))));
  return {start:origin,action:previous,heldItem:p,heldId,heldSide:side,...posture(previous,t,body),seatHeight,priorAction,priorAt:previous.at,poseBlend};
