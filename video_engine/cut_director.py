@@ -94,6 +94,24 @@ def _same_actual_set(previous: dict, scene: dict) -> bool:
     return bool(isinstance(a, str) and a.strip() and a == b)
 
 
+def _moving_join(previous,scene,previous_frames,frames,fps):
+    """Use a short moving dissolve only where it cannot obscure a contact
+    or reveal, or overlap the end of a spoken statement."""
+    if min(previous_frames,frames)<fps*1.0:return False
+    if not all((s.get("_kit3d") or {}).get("composition") in ("KitScene","WoodlandKitPilot") for s in (previous,scene)):return False
+    if _has_early_visual_event(scene,.35):return False
+    if _physical_action(previous) or _physical_action(scene):return False
+    a=(previous["_kit3d"]["props"].get("camera") or [])
+    b=(scene["_kit3d"]["props"].get("camera") or [])
+    if len(a)<2 or len(b)<2:return False
+    def direction(k,j):
+        p,q=k[j]["pos"],k[j+1]["pos"]
+        return [q[i]-p[i] for i in range(3)]
+    u=direction(a,len(a)-2);v=direction(b,0)
+    # Same direction of movement, not a decorative dissolve on stills.
+    nu=math.sqrt(sum(x*x for x in u));nv=math.sqrt(sum(x*x for x in v))
+    return nu>1e-4 and nv>1e-4 and sum(x*y for x,y in zip(u,v))>.25*nu*nv
+
 def plan_cuts(sb: dict, scene_plans: list, *, fps: int = FPS) -> dict:
     """Plan boundaries in existing chronological/narration order.
 
@@ -122,7 +140,10 @@ def plan_cuts(sb: dict, scene_plans: list, *, fps: int = FPS) -> dict:
         style, reason = "hard", "narration_begins_new_visual_idea"
         if prev is not None:
             previous = scenes[prev["scene_id"]]
-            if _same_actual_set(previous, sc):
+            if _moving_join(previous,sc,prev["frames"],frames,fps):
+                overlap=FADE_FRAMES
+                style,reason="dissolve","continuous_native_camera_motion"
+            elif _same_actual_set(previous, sc):
                 reason = "same_location_match_cut"
             elif sc.get("shot_type") in EVIDENCE_TYPES or previous.get("shot_type") in EVIDENCE_TYPES:
                 reason = "protect_documentary_evidence_readability"
