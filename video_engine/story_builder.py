@@ -45,7 +45,7 @@ def planning_context(script: dict) -> dict:
             "Open on a specific verified anomaly or consequential fact, in the first 5-8 spoken words. No channel intro or generic teaser.",
             "One new consequential idea per visual beat. Explain context only when necessary to understand the clue.",
             "Use a documented contradiction, discovery or changed understanding rather than an invented twist. Finish with the actual outcome or a specific documented uncertainty.",
-            "Write natural English narration. Prefer concrete verbs and nouns; remove filler, not verified details. Duration follows the story, up to the configured technical limit.",
+            "Write natural English narration. Prefer concrete verbs and nouns; remove filler, not verified details. Aim for 3 spoken words per second across the finished video, with time for intelligible evidence and natural pauses. This is a creative planning target, not a rejection threshold.",
             "For each sentence choose a visible subject and verbatim trigger. Use a real actor_action anchor or the existing evidence modules. No invented dialogue, guilt, injuries or case-specific attack choreography.",
             "If the required resource is not in this inventory, retain its requirement for preproduction; never substitute idle movement. Do not call paid APIs.",
         ],
@@ -227,7 +227,7 @@ def build(script: dict, plan: dict) -> dict:
     words = sum(len(s["text"].split()) for s in sentences)
     return {
         "schema_version": "1.3.0", "content_profile": "true_crime", "episode_id": plan["episode_id"],
-        "language": "en-US", "target_duration_s": max(30, min(120, round(words / 2.3))), "aspect_ratio": "9:16",
+        "language": "en-US", "target_duration_s": max(30, min(120, round(words / 3.0))), "aspect_ratio": "9:16",
         "case": case, "persons": plan.get("persons", []), "sources": sources, "claims": claims,
         "cast": plan.get("cast", script.get("cast", [])),
         "style": {"look": LOOK, "render_style": plan.get("render_style", "ai_illustrated"), "music": plan.get("music", "auto"),
