@@ -6,8 +6,8 @@ import math
 from . import kit3d_paths
 
 ASPECT=1080/1920
-FULL={"walk","run","carry","sit","stand","crouch","open_door","raise_hands","enter_vehicle","exit_vehicle"}
-CONTACT={"take","give","receive","handshake","write","type","phone","point","read","inspect"}
+FULL={"walk","run","carry","sit","stand","crouch","open_door","open_fixture","raise_hands","enter_vehicle","exit_vehicle"}
+CONTACT={"take","give","receive","handshake","write","type","phone","point","read","inspect","open_fixture"}
 CONVERSATION={"talk","listen"}
 
 def _actions(card):
