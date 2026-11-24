@@ -1,11 +1,8 @@
 name: ORYNAX — Experimental 2.5D kit pilot
+# Manual-only: do not consume Actions minutes on ordinary code/storyboard commits.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/orynax-kit3d-pilot.yml'
-      - 'video_engine/render3d/src/kit3d/**'
+
 permissions:
   contents: read
 concurrency:
