@@ -78,7 +78,9 @@ def legacy_reason(sc):
     native_actions=set(ACTIONS)|{"vehicle_pass"}
     if _instrument(st,"actor_work"):native_actions.add("actor_work")
     if route and required<=route[2] and requested<=native_actions:
-        return None
+        # The earlier renderer is the honest route for non-chest storage.
+        if not ("actor_stash" in requested and "rustic_chest" not in kinds):
+            return None
     # Don't send a native-only action into a legacy renderer.
     if requested-old_actions:return None
     if st.get("setting")=="generated":
@@ -263,6 +265,7 @@ def events_for_cast(cast,duration,woodland,*,floor=None,weather=None):
     Preserve a quiet mix; no generated sound for an unshown action."""
     events=[]
     step_sound={"wood":"footstep_wood","planks":"footstep_wood","tile":"footstep_stone","concrete":"footstep_stone","street":"footstep_stone","stone":"footstep_stone","grass":"footstep_soft","carpet":"footstep_soft","sand":"footstep_soft","snow":"footstep_soft","dirt":"footstep_mud" if weather=="rain" else "footstep_gravel"}.get(floor,"footstep_soft" if woodland else "footstep_wood")
+    if woodland and floor=="dirt" and weather!="rain":step_sound="footstep_soft"
     def add(sound,at,gain,pan):
         if 0 <= at < duration:
             p=kit3d_paths.actor_position(c,at)
@@ -359,7 +362,11 @@ def compile_episode(sb,durations):
         ordered=sorted(figures,key=lambda f:f.get("start",[0,0])[0])
         for i,f in enumerate(ordered):
             cid=f["cast_id"];acts=actual.get(cid,[])
-            if planned and not acts and not any(a["type"] in ("actor_talk","actor_meet") for aa in actual.values() for a in aa):raise ValueError(f"{sid}: directed motion missing for {cid}")
+            # A named secondary figure may observe a single actor action.
+            # Do not require everyone to duplicate the primary gesture.
+            # Explicit group locomotion, however, must be delivered for each.
+            if not acts and set(planned)&{"actor_walk","actor_run"}:
+                raise ValueError(f"{sid}: directed movement missing for {cid}")
             acts=sorted(acts or [{"type":"actor_idle","at":0}],key=lambda a:float(a.get("at",0)))
             x=(-3.1+i*1.05) if kind=="approach" else (-2.10+i*1.05) if kind=="discovery" else (-.95+i*1.8)
             z=.35+(i%2)*.32
@@ -650,13 +657,16 @@ def compile_episode(sb,durations):
             events.append({"sound":{"train_carriage":"train_roll","city_bus":"bus_roll","car_sedan":"car_pass"}[model],
                            "at":at,"duration":duration,"gain_db":-18,"pan_from":.25 if direction>0 else .75,"pan_to":.75 if direction>0 else .25})
             events.sort(key=lambda e:e["at"])
-        if comp=="KitScene" or (comp=="WoodlandKitPilot" and props["mode"]=="tree"):
+        if comp=="KitScene" or comp=="WoodlandKitPilot":
             if "vehicle_pass" in planned:
                 camera=kit3d_direction.transit_plan(layout,authored,d,cast)
             elif any(v.get("occupants") for v in layout.get("vehicles",[])):
                 camera=kit3d_direction.boarding_plan(layout,d)
             else:
                 base=kit3d_direction.plan(cast,layout,authored,d,sc) if cast else kit3d_direction.object_plan(sc,layout,authored,d)
+                if comp=="WoodlandKitPilot" and props["mode"]=="discovery" and base:
+                    # The cavity is itself a visible subject of the discovery.
+                    base=kit3d_direction.discovery_plan(cast,d)
                 camera=kit3d_direction.phrase_plan(sc,cast,layout,authored,d,base)
             if camera:props["camera"]=camera
         # Reuse the actual authored time/weather. Do not imply that it
