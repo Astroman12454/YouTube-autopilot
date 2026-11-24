@@ -18,7 +18,7 @@ import urllib.request
 
 # Debe coincidir con las claves de FLOOR, TOP y WALL de Composer.tsx (lo comprueba un test).
 FLOOR_TYPES = ["train_carriage", "city_bus", "luggage_trolley", "warehouse_rack", "hotel_luggage_cart", "hospital_bed", "privacy_screen", "filing_cabinet", "interview_table", "kitchen_sink", "waiting_seats", "table", "desk", "counter", "chair", "armchair", "sofa", "bed", "bookshelf", "cabinet", "floor_lamp", "plant",
-               "tv_crt", "boxes", "crate", "barrel", "safe", "trash_can", "bench", "streetlamp", "tree", "pine", "bush", "stylized_red_stain",
+               "tv_crt", "boxes", "crate", "barrel", "safe", "trash_can", "bench", "streetlamp", "tree", "hollow_tree", "pine", "bush", "stylized_red_stain",
                "fence", "car_sedan", "car_police", "van", "mailbox", "phone_booth", "early_public_call_box", "hydrant", "door", "rock", "tent",
                "boat", "raft", "rug", "coat_rack", "stretcher", "podium", "dummy_bed", "raincoat_raft", "ladder", "shredder",
                "file_boxes", "camera_tripod", "marquee", "vault_door", "farmhouse", "rustic_table", "stool",
@@ -28,7 +28,7 @@ FLOOR_TYPES = ["train_carriage", "city_bus", "luggage_trolley", "warehouse_rack"
 TOP_TYPES = ["microscope", "document_tray", "phone", "typewriter", "desk_lamp", "papers", "cash", "bottle", "computer_crt", "cash_register", "radio",
              "ashtray", "briefcase", "spoon_tools", "dummy_head", "ledger", "headphones", "magnifier", "ransom_note",
              "sealed_envelope", "written_message_envelope", "period_diary", "cipher_sheet", "ticket_stub", "fingerprint_kit", "evidence_bag", "police_notebook"]
-WALL_TYPES = ["window", "blinds", "frame", "empty_frame", "clock", "wall_shelf", "sign", "poster", "monitors", "mirror",
+WALL_TYPES = ["window", "blinds", "frame", "empty_frame", "clock", "wall_shelf", "sign", "graffiti", "poster", "monitors", "mirror",
               "bars", "map_pinned", "vent_grille", "ticker_board", "two_way_mirror", "wanted_poster",
               "barn_beam", "barn_crossbeam", "shutter_window", "garage_shutter", "theater_marquee"]
 FRONT_OK = {"chair", "armchair", "plant", "rock", "bush", "trash_can", "crate", "boxes", "barrel", "hydrant", "table", "rug",
@@ -222,6 +222,11 @@ def sanitize_spec(spec: dict, mood: str | None = None, forbidden: list[str] | No
             continue
         item = {"type": t, "layer": layer, "x": _clamp(it.get("x"), 0, 1, 0.5), "scale": _clamp(it.get("scale"), 0.5, 1.8, 1.0),
                 "flip": bool(it.get("flip"))}
+        if t == "graffiti":
+            inscription = it.get("text")
+            if not isinstance(inscription, str) or not inscription.strip():
+                continue
+            item["text"] = "\n".join(line[:42] for line in inscription.strip().splitlines()[:4])
         if layer == "wall":
             item["y"] = _clamp(it.get("y"), 0, 1, 0.45)
         if HEX.match(str(it.get("color", ""))):
