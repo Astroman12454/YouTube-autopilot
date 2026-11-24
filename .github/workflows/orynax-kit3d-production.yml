@@ -1,7 +1,11 @@
 name: ORYNAX — 2.0 private episode production
-# Manual dispatch only until the owner has watched a complete 2.0 episode.
+# Manual dispatch or a single explicit owner request for Bella only.
 # This workflow is deliberately separate from the auto-publication trigger.
 on:
+  push:
+    branches: [main]
+    paths:
+      - preproduction/owner-start-bella-kit3d.json
   workflow_dispatch:
     inputs:
       episode_id:
@@ -27,7 +31,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   private-production:
-    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner && inputs.confirm == 'INICIAR'
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner && (inputs.confirm == 'INICIAR' || github.event_name == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 65
     env:
@@ -41,8 +45,8 @@ jobs:
       ORYNAX_DEPTH: 'off'
       IMAGE_BUDGET_USD: '0'
       BUFFER_API_KEY: ''
-      EP: ${{ inputs.episode_id }}
-      MAX_BUDGET: ${{ inputs.max_budget }}
+      EP: ${{ inputs.episode_id || '2026-11-24-bella-wych-elm-1943-01-stickman-en' }}
+      MAX_BUDGET: ${{ inputs.max_budget || '0.02' }}
       OUT: /tmp/orynax-kit3d-private
     steps:
       - uses: actions/checkout@v4
@@ -55,6 +59,10 @@ jobs:
           import json, os, re
           from pathlib import Path
           ep=os.environ["EP"]
+          if os.environ.get("GITHUB_EVENT_NAME")=="push":
+              request=json.loads(Path("preproduction/owner-start-bella-kit3d.json").read_text(encoding="utf-8"))
+              if request!={"episode_id":ep,"confirm":"INICIAR","publish_authorized":False,"max_budget_usd":0.02}:
+                  raise SystemExit("Invalid explicit private owner request")
           if not re.fullmatch(r"[a-z0-9][a-z0-9-]{4,100}-en",ep):
               raise SystemExit("Invalid episode ID")
           story=Path("storyboards")/(ep+".json")
