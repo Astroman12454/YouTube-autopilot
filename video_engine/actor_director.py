@@ -29,7 +29,8 @@ ACTOR_ACTIONS = ["actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor
 # segunda tanda (ActorMore.tsx), verificadas con fotogramas en experiments/action_sheet.py
 ACTOR_ACTIONS += ["actor_run", "actor_look", "actor_sit", "actor_door", "actor_window", "actor_examine"]
 REACTION_ACTIONS = ("actor_react", "actor_raise_hands", "actor_crouch")
-ACTOR_ACTIONS += list(REACTION_ACTIONS)
+PAIR_ACTIONS = ("actor_exchange", "actor_meet")
+ACTOR_ACTIONS += list(REACTION_ACTIONS) + list(PAIR_ACTIONS)
 MAX_PEOPLE = 2          # regla editorial: como mucho 2 personas por plano, con acciones independientes (sin conversaciones cara a cara)
 STRIDE = 2 * 2 * 278 * math.sin(math.radians(22))   # igual que ActorActions.tsx
 
@@ -419,12 +420,12 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     # A source-checked visual_action must also be an actual delivered 2D rig.
     # Resolve the already authored cast and its explicit walk_to, never invent
     # a path, a person or an action from the narration cue alone.
-    if forced.get("type") in REACTION_ACTIONS and not (
+    if forced.get("type") in REACTION_ACTIONS + PAIR_ACTIONS and not (
             visual_approved and visual_checked.get("type") == forced.get("type")):
         forced = {}
     if not forced and visual_approved and figs:
         typ = visual_checked["type"]
-        if typ in REACTION_ACTIONS:
+        if typ in REACTION_ACTIONS + PAIR_ACTIONS:
             at = _cue(words, re.compile(re.escape(str(visual_checked.get("trigger") or "")), re.I),
                       lead, dur, .20)
             forced = {"type": typ, "at": at, "dur": round(min(1.2, max(.25, dur-at)), 3)}
@@ -505,6 +506,17 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             # ActorActions renders the seated person 250*scale pixels left
             # of the desk. Use that actual position for guard and camera.
             a["x"] = round(float(a.get("ox", .3)) - 250 * float(a["scale"]) / W, 4)
+        if a["type"] in PAIR_ACTIONS:
+            if len(figs) != 2 or figs[0]["cast_id"] == figs[1]["cast_id"]:
+                return None
+            partner = casts[figs[1]["cast_id"]]
+            px, _, _ = _figure_place(figs[1])
+            side = 1 if px >= a["x"] else -1
+            gap = min(.32, 315 * float(a["scale"]) / W)
+            center = max(.25, min(.75, (float(a["x"])+px)/2))
+            a.update(x=round(center-side*gap/2,4), x2=round(center+side*gap/2,4),
+                     partner_look=costume.look_for(sb,partner), partner_cast_id=str(partner["cast_id"]),
+                     kind="cash" if obj=="cash" else "papers", face=side)
         a["why"] = "storyboard:" + forced["type"]
         a["footstep_sound"] = _floor_sound(setting, st.get("spec"))
         actions.append(a)
@@ -706,7 +718,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         actions.append(a)
 
     # personajes secundarios: actúan en reposo y miran al protagonista
-    for f in figs[1:MAX_PEOPLE]:
+    for f in ([] if actions and actions[0].get("type") in PAIR_ACTIONS else figs[1:MAX_PEOPLE]):
         c = casts[f["cast_id"]]
         x, y, s = _figure_place(f)
         if premium:        # mismo suelo y misma profundidad que el principal → misma escala (antes salía un 11 % menor)

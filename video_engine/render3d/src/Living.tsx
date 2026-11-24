@@ -40,6 +40,7 @@ export type Action = {
   count?: number; gap?: number; scale?: number; fig_scale?: number; rim?: string;
   layer?: "bg" | "fg" | "front";   // front: delante del primer término del decorado (stage_guard.py)
   // Actor 2D (ActorActions.tsx): vestuario (nombre o Look), expresión, objetos, contenedor, posiciones y seguimiento
+  partner_look?: string | import("./Actor").Look;
   look?: string | import("./Actor").Look; expr?: "neutral" | "focused" | "nervous" | "relieved" | "surprised"; carry?: boolean; amp?: number;
   scroll?: boolean; glance?: number; seed?: number; face?: 1 | -1; src?: "wall" | "surface";
   ox?: number; oy?: number; container?: string; cx?: number; cy?: number; era?: number; desk?: boolean;     // "bg": anclada a la pared/fondo (misma capa de paralaje que el objeto que anima)
@@ -147,15 +148,23 @@ const WORLD: Record<string, (a: Action, t: number) => React.ReactNode> = {
   vehicle_pass: (a, t) => {
     const p = Easing.inOut(Easing.quad)(prog(t, a, a.dur ?? 2.6));
     const dir = a.kind === "left" ? -1 : 1;
-    const x = (dir > 0 ? -0.45 + 1.9 * p : 1.45 - 1.9 * p) * W, y = (a.y ?? 0.78) * H;
-    return (
-      <g transform={`translate(${x} ${y}) scale(${dir} 1)`}>
-        <polygon points="330,-70 1100,-200 1100,120 330,-10" fill="rgba(255,236,180,.22)" />
-        <path d="M -340 0 L -340 -110 Q -310 -150 -220 -160 L -130 -250 L 170 -250 L 250 -160 Q 340 -150 360 -110 L 360 0 Z" fill="#14161b" stroke={INK} strokeWidth={8} />
-        <rect x={330} y={-90} width={40} height={30} rx={8} fill="#ffe7a8" />
-        {[-210, 230].map((cx) => <circle key={cx} cx={cx} cy={0} r={62} fill="#0b0b0c" stroke={INK} strokeWidth={8} />)}
-      </g>
-    );
+    const scale = Math.max(.35, Math.min(1, a.scale ?? .72));
+    const x = (dir > 0 ? -.45 + 1.9*p : 1.45 - 1.9*p)*W;
+    const y = (a.y ?? .78)*H;
+    const angle = 1.9*W*p/(66*scale)*180/Math.PI;
+    return <g transform={`translate(${x} ${y}) scale(${dir*scale} ${scale})`}>
+      <ellipse cx={0} cy={0} rx={385} ry={19} fill="#111" opacity={.24}/>
+      <path d="M -360 -40 L -360 -150 Q -330 -190 -240 -200 L -150 -290 L 170 -290 L 250 -200 Q 350 -190 380 -150 L 380 -40 Z" fill="#343a40" stroke={INK} strokeWidth={8}/>
+      <path d="M -130 -276 L 150 -276 L 210 -205 L -200 -205 Z" fill="#929da6" stroke={INK} strokeWidth={5}/>
+      <path d="M 16 -275 V -202 M 20 -194 V -55 M -200 -194 V -55" stroke={INK} strokeWidth={5}/>
+      <rect x={332} y={-139} width={42} height={27} rx={7} fill="#ead9ae" stroke={INK} strokeWidth={4}/>
+      <rect x={-357} y={-139} width={25} height={24} rx={5} fill="#813f3c"/>
+      {[-220,240].map(cx => <g key={cx} transform={`translate(${cx} -70) rotate(${angle})`}>
+        <circle r={66} fill="#0b0b0c" stroke={INK} strokeWidth={8}/>
+        <circle r={28} fill="#777d82" stroke={INK} strokeWidth={4}/>
+        {[0,90,180,270].map(d=><path key={d} transform={`rotate(${d})`} d="M 0 -11 V -24" stroke="#22272b" strokeWidth={5}/>)}
+      </g>)}
+    </g>;
   },
   // Legacy silhouette overlay was a floating, unoccluded black head + torso.
   // It appeared on top of buildings and windows even when the storyboard

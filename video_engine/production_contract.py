@@ -84,7 +84,7 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
     from .murder_case_sets import RECIPE_SPECS, recipe_spec
     from .scene_catalog import BOARD_SHOTS, SETTINGS
     from .scene_director import FLOOR_TYPES, TOP_TYPES, WALL_TYPES
-    from .actor_director import ACTOR_ACTIONS, REACTION_ACTIONS
+    from .actor_director import ACTOR_ACTIONS, REACTION_ACTIONS, PAIR_ACTIONS
     from .animation_director import WORLD_ACTIONS, SCREEN_ACTIONS, ACTION_SOUND
     from .physical_layout import audit_scene
     from .light_consistency import audit as audit_light
@@ -377,12 +377,15 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
             elif action in ACTOR_ACTIONS and not figures:
                 findings.append(_issue("ASSET_ACTION", sid, f"Acción {action} sin personaje visible.",
                                        "Asignar un sujeto real del casting con posición y escala."))
+            elif action in PAIR_ACTIONS and len({f.get("cast_id") for f in figures if isinstance(f, dict)}) != 2:
+                findings.append(_issue("ASSET_ACTION", sid, f"{action} requiere dos personajes distintos.",
+                                       "Asignar ambos participantes documentados."))
             elif action in ("actor_walk", "actor_run") and not any(
                     isinstance(f, dict) and f.get("walk_to") for f in figures):
                 findings.append(_issue("ASSET_ACTION", sid, f"{action} sin destino de desplazamiento.",
                                        "Definir camino transitable y verificar colisiones."))
         explicit = st.get("visual_action")
-        for reaction in set(requested_actions) & set(REACTION_ACTIONS):
+        for reaction in set(requested_actions) & set(REACTION_ACTIONS + PAIR_ACTIONS):
             if not isinstance(explicit, dict) or explicit.get("type") != reaction:
                 findings.append(_issue("ASSET_ACTION_SOURCE", sid,
                                        f"Reacción {reaction} sin acción documentada.",

@@ -8,7 +8,7 @@
  */
 import React from "react";
 import { Easing } from "remotion";
-import { Actor, Arm, Pose, sitPose, standPose } from "./Actor";
+import { Actor, Arm, Pose, sitPose, solve, standPose } from "./Actor";
 import { AA, P, Prop, feetY, glanceAt, lookOf } from "./ActorActions";
 import { gaitEnvelope, motionEase, signedTurnWidth } from "./HumanMotion";
 import type { Action } from "./Living";
@@ -369,6 +369,35 @@ function actorReaction(a: AX, t: number) {
     gaze={[1, 0]} t={t} seed={seed} x={x} y={y} s={s} face={face} />;
 }
 
+// Coordinated performance: a single prop and two distinct cast appearances.
+function actorExchange(a: AX, t: number) {
+  const {x, y, s, seed} = P(a);
+  const second = (a.x2 ?? .68)*W;
+  const dir = second >= x ? 1 : -1;
+  const u = clamp01((t-a.at)/Math.max(.8,a.dur ?? 1.8));
+  const approach = io(seg(u,0,.40));
+  const release = io(seg(u,.55,1));
+  const mid = (x+second)/2;
+  const rest = solve(standPose(t)).arms[1].hd;
+  const weight = approach*(1-release);
+  const hand = (px:number, facing:number, w:number): [number,number] =>
+    [lerp(rest[0], facing*(mid-px)/s,w),lerp(rest[1],-330,w)];
+  const leftPose = standPose(t,[{ang:[5,14]},{ik:hand(x,dir,weight*(a.type==="actor_meet"?.45:1)),bend:1}]);
+  const rightPose = standPose(t,[{ang:[8,14]},{ik:hand(second,-dir,weight*(a.type==="actor_meet"?.3:1)),bend:1}]);
+  const receiving = u >= .5;
+  const owner = receiving ? second : x, facing = receiving ? -dir : dir;
+  const h = solve(receiving ? rightPose : leftPose).arms[1].hd;
+  const px = owner+facing*s*h[0], py = y+s*h[1];
+  const kind = a.kind === "cash" ? "cash" : "papers";
+  return <g>
+    <Actor pose={leftPose} look={lookOf(a)} expr="focused" gaze={[1,.25]} t={t} seed={seed}
+      x={x} y={y} s={s} face={dir as 1|-1}/>
+    <Actor pose={rightPose} look={lookOf({...a,look:a.partner_look})} expr="focused" gaze={[1,.25]} t={t} seed={seed+7}
+      x={second} y={y} s={s} face={-dir as 1|-1}/>
+    {a.type === "actor_exchange" ? <g transform={`translate(${px} ${py+18*s}) scale(${s*.7})`}><Prop kind={kind}/></g> : null}
+  </g>;
+}
+
 export const ACTOR_MORE: Record<string, (a: Action, t: number) => React.ReactNode> = {
   actor_run: (a, t) => actorRun(a as AX, t),
   actor_look: (a, t) => actorLook(a as AX, t),
@@ -379,6 +408,8 @@ export const ACTOR_MORE: Record<string, (a: Action, t: number) => React.ReactNod
   actor_react: (a, t) => actorReaction(a as AX, t),
   actor_raise_hands: (a, t) => actorReaction(a as AX, t),
   actor_crouch: (a, t) => actorReaction(a as AX, t),
+  actor_exchange: (a, t) => actorExchange(a as AX, t),
+  actor_meet: (a, t) => actorExchange(a as AX, t),
   insert_printout: (a, t) => insertPrintout(a as AX, t),
   fx_signal: (a, t) => fxSignal(a as AX, t),
 };
