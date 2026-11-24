@@ -156,7 +156,7 @@ RECIPE_SPECS = {
                                   it("tree", "back", .12, .88), it("bush", "back", .40, .60)],
                                  when="day", backdrop="forest", ground="dirt", tone="#605845"),
     "graffiti_wall": room([{**it("graffiti", "wall", .50, 1.16, .45), "text": "Who put Bella\ndown the wych elm?"},
-                           it("bench", "back", .13, .60)],
+                           it("bench", "back", .13, .60), it("crate", "back", .91, .50)],
                           wall="brick", floor="concrete", fixture="ambient", tone="#61554c"),
     "forest_path": outside([it("pine", "back", .14, .77),
                              it("pine", "back", .85, .72), it("rock", "mid", .46, .52)],
