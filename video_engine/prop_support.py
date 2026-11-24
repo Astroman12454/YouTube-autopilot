@@ -8,18 +8,21 @@ only toward an existing same-layer physical support.
 from __future__ import annotations
 from copy import deepcopy
 
-LAYER_SCALE = {"back": 1.0, "mid": 1.25, "front": 1.6}
+LAYERS = {"back": (1384, 1.0), "mid": (1440, 1.25), "front": (1770, 1.6)}
+LAYER_SCALE = {layer: scale for layer, (_, scale) in LAYERS.items()}
 # Composer.tsx SUPPORTS / surfaceHalf, base local pixel dimensions.
 SURFACES = {
     "table": (150, 170), "desk": (160, 200),
-    "counter": (224, 300), "cabinet": (420, 110),
+    "counter": (224, 320), "cabinet": (420, 110),
     "dummy_bed": (110, 200), "chess_table": (156, 220), "garage_workbench": (210, 300),
+    "rustic_table": (180, 210),
 }
 FLOOR_OK = {"briefcase", "papers", "cash", "bottle", "ransom_note"}
 TABLETOP = {
     "phone", "typewriter", "desk_lamp", "computer_crt", "cash_register",
     "radio", "ashtray", "spoon_tools", "dummy_head", "ledger",
     "headphones", "magnifier", "sealed_envelope", "cipher_sheet",
+    "period_diary", "written_message_envelope",
     "ticket_stub", "fingerprint_kit", "evidence_bag", "police_notebook",
 }
 INSET_PX = 12
