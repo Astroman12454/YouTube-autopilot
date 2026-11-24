@@ -54,7 +54,7 @@ const StickPerson: React.FC<{ f: Figure; t: number; total: number }> = ({ f, t, 
   const walking = !!f.walk_to && Math.abs(f.walk_to[0] - f.x) > .001 && p < 1;
   const facing = (f.walk_to ? Math.sign(f.walk_to[0] - f.x || 1) : 1) as 1 | -1;
   const scale = (0.95 + z3 * 0.09) * (f.height ?? 1);
-  const kind = walking ? "walk" : f.pose === "walk" ? "stand" : f.pose ?? "stand";
+  const kind = walking ? "walk" : f.pose ?? "stand";
   const sway = Math.sin(t * 2) * 6;
   const phase = cycleFromTravel(x3 * 250, f.x * 250, STRIDE * Math.max(.1, scale));
   const gait = walking ? gaitEnvelope(t, 0, total * .8, .22, .30) : 0;
