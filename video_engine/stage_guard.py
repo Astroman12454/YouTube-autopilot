@@ -197,10 +197,33 @@ def _overlap(p: tuple[float, float], q: tuple[float, float]) -> bool:
     return p[0] < q[1] + GAP and q[0] < p[1] + GAP
 
 
+def _actor_overlap(a: dict, b: dict) -> bool:
+    # Authored ensemble walks share a stage and can use the same strip of
+    # ground at DIFFERENT times. Compare simultaneous positions, not the
+    # union of every position occupied during the shot. Linear authored
+    # walks attain minimum separation at a phase boundary or a crossing.
+    if not (a.get("ensemble") and b.get("ensemble")
+            and a["type"] == b["type"] == "actor_walk"
+            and a.get("scroll") and b.get("scroll")):
+        return _overlap(_span(a), _span(b))
+    def timing(v):
+        start = float(v.get("at",0))
+        return start, start + max(.01,float(v.get("dur",1)))
+    def position(v,t):
+        start,end=timing(v)
+        k=max(0.,min(1.,(t-start)/(end-start)))
+        return float(v["x"])+(float(v.get("x2",v["x"]))-float(v["x"]))*k
+    bounds=sorted(set([0.,*timing(a),*timing(b)]))
+    distances=[position(a,t)-position(b,t) for t in bounds]
+    if any(x*y <= 0 for x,y in zip(distances,distances[1:])):
+        return True
+    return min(map(abs,distances)) < _half(a)+_half(b)+GAP
+
+
 def _free_actor_span(a: dict, kept: list[dict], solids, csol, floor: float) -> bool:
     """Check the corrected placement against other people AND physical props."""
     span = _span(a)
-    if any(_overlap(span, _span(k)) for k in kept):
+    if any(_actor_overlap(a,k) for k in kept):
         return False
     obstacles = [(lo, hi) for lo, hi, _ in solids]
     obstacles += [(lo, hi) for lo, hi, depth, _ in csol
@@ -417,7 +440,7 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
             notes.append(f"{sid}: {a['type']} quitado (más de {people_limit} personas en el plano)")
             a["_drop"] = True
             continue
-        clash = [k for k in active if _overlap(_span(a), _span(k))]
+        clash = [k for k in active if _actor_overlap(a,k)]
         if clash:
             old_x, old_x2 = a.get("x"), a.get("x2")
             if previous is None and _repair_secondary(a, active, solids, csol, floor):
@@ -428,7 +451,7 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
                         a["face"] = towards
                     else:
                         a["face"] = int(clash[0].get("face", 1))
-                clash = [k for k in active if _overlap(_span(a), _span(k))]
+                clash = [k for k in active if _actor_overlap(a,k)]
         if clash:
             notes.append(f"{sid}: {a['type']} quitado (su recorrido se cruza con otra persona)")
             a["_drop"] = True
