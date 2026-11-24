@@ -394,9 +394,15 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
                          if a in ACTION_SOUND}
         # Some actor sounds are produced by synced_audio.events_for_action,
         # not ACTION_SOUND; an authored action is still mandatory.
+        # The real floor governs footstep timbre; the generic gravel
+        # allowance used to approve a cue the actual actor never emitted.
+        from .actor_director import _floor_sound
+        ground_sound = (_floor_sound(st.get("setting") or "", spec)
+                        if isinstance(spec, dict) and spec.get("floor")
+                        else "footstep_gravel")
         physical_audio = {
-            "actor_walk": {"footstep_gravel"},
-            "actor_run": {"footstep_gravel"},
+            "actor_walk": {ground_sound},
+            "actor_run": {ground_sound},
             "actor_write": {"pen_scratch"},
             "actor_work": {"tool_tap", "cloth_rustle"},
             "actor_stash": {"lid_creak", "cloth_rustle", "soft_thud", "lid_latch"},
