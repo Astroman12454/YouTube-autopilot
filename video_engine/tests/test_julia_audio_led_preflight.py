@@ -170,3 +170,30 @@ def test_preproduction_rejects_footsteps_from_wrong_surface_before_voice():
     assert any(e["scene_id"] == "s07" and e["code"] in
                ("ASSET_SOUND_NO_ACTION", "AUDIO_PHANTOM_CONTACT")
                for e in report["blocking"]), report["blocking"]
+
+
+def test_julia_writer_uses_real_desk_anchor_instead_of_floating_paper():
+    from video_engine.actor_director import direct_scene, _anchors
+    from video_engine.murder_case_sets import recipe_spec
+    sb = candidate()
+    scene = next(s for s in sb["scenes"] if s["scene_id"] == "s06")
+    scene["staging"]["spec"] = recipe_spec("diary_desk")
+    surface = next(a for a in _anchors(scene)["surface"] if a["type"] == "desk")
+    anim = direct_scene(sb, scene, {"actions": []}, scene["duration_s"], [])
+    writer = next(a for a in anim["actions"] if a["type"] == "actor_write")
+    assert writer["ox"] == surface["x"]
+    assert writer["oy"] == surface["y"]
+    assert writer["y"] == surface["floor"]
+    assert writer["desk"] is False
+    assert abs(writer["x"] - (writer["ox"] - 250 * writer["scale"] / 1080)) < .0001
+
+
+def test_composed_door_and_writer_projection_regressions():
+    src = ROOT / "video_engine/render3d/src"
+    composer = (src / "Composer.tsx").read_text()
+    scene = (src / "Scene2D.tsx").read_text()
+    assert 'const exteriorDoor = it.type === "door" && spec?.kind === "exterior"' in composer
+    assert 'if (wy + 70 > GEN_GROUND - 30) return null' in composer
+    assert 'width={3 * W} height={3 * H} fill="url(#orynax-subject-light)"' in composer
+    assert 'if (writingSupport?.layer === "back") zoomFg = zoomBg' in scene
+    assert 'else if (writingSupport?.layer === "mid") zoomFg = zoomMid' in scene
