@@ -8,6 +8,7 @@ on:
 # Deliberately no schedule/dispatch and no publication, Cloudinary, Buffer or YouTube steps.
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: orynax-julia-wallace-approved-private-v1
   cancel-in-progress: false
@@ -121,13 +122,23 @@ jobs:
           set -euo pipefail
           python -m video_engine.preproduction_gate authorize "$STORY"             --report "$OUT/resource-check.json"             --authorization "$OUT/owner-private-start.json"             --confirm INICIAR
 
-      - name: Generate private Julia Wallace video with verified speech-led timing
+      - name: Recover the private narration from attempt three
+        uses: actions/download-artifact@v4
+        with:
+          name: ORYNAX-JULIA-15-SHOT-OWNER-REVIEW-PRIVATE
+          run-id: 45297426680
+          github-token: ${{ github.token }}
+          path: /tmp/orynax-julia-existing
+
+      - name: Generate private Julia Wallace video from the recovered narration
         timeout-minutes: 47
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ''
+          ORYNAX_EXISTING_NARRATION_ENGINE: gemini-3.8-flash-tts
         run: |
           set -euo pipefail
-          test -n "$GEMINI_API_KEY"
+          export ORYNAX_EXISTING_NARRATION_WAV="/tmp/orynax-julia-existing/$EPISODE/work/narration_single.wav"
+          printf '%s  %s\n' 'dbeb0e000c53fe2ff6a6694cca10339e1622c773246915a24ba93d7cf7806d2e' "$ORYNAX_EXISTING_NARRATION_WAV" | sha256sum --check
           python -m video_engine.generator "$STORY"             --provider render3d             --max-budget 0.02             --runs-dir "$OUT"             --start-authorization "$OUT/owner-private-start.json"             > "$OUT/render.log" 2>&1 || {
               tail -n 140 "$OUT/render.log"
               exit 1
