@@ -1,7 +1,7 @@
 // The stage is the single owner of physical props and their action anchors.
 // An authored scene supplies positions, IDs and bindings; no random objects.
 import React from "react";
-import {CardActor,CardSpec} from "./CardActor";
+import {CardActor,CardSpec,activeSpec} from "./CardActor";
 import {CardAct,PropKind} from "./actions";
 import {Vec3} from "./motion";
 import {VehicleSpec,PeriodSedan,seatOrigin} from "./Vehicle";
@@ -17,19 +17,20 @@ export type InteractionLayout={
 };
 export const InteractionStage:React.FC<{cast:CardSpec[];layout?:InteractionLayout;frame:number;fps:number}>=({cast,layout={},frame,fps})=>{
  const t=frame/fps;
- const find=(id:string|undefined)=>cast.find(c=>c.id===id);
+ const current=cast.map(c=>activeSpec(c,t));
+ const find=(id:string|undefined)=>current.find(c=>c.id===id);
+ const authored=(id:string|undefined,type:CardAct["type"])=>{const c=cast.find(c=>c.id===id);return (c?.track??(c?[c.action]:[])).find(a=>a.type===type);};
  const boundDoors=(layout.doors??[]).flatMap(d=>{
-  const actor=find(d.actorId);
-  return actor?.action.type==="open_door"?[{...d,spec:{...d.spec,action:actor.action}}]:[];
+  const action=authored(d.actorId,"open_door");
+  return [{...d,spec:{...d.spec,action:action??{type:"open_door" as const,at:Infinity,duration:1}}}];
  });
  const boundPhones=(layout.phones??[]).map(p=>{
-  const actor=find(p.actorId);
-  return {...p,spec:{...p.spec,action:actor?.action.type==="phone"?actor.action:undefined}};
+  return {...p,spec:{...p.spec,action:authored(p.actorId,"phone")}};
  });
- const actors=cast.map(c=>{
+ const actors=current.map(c=>{
   let a:CardAct={...c.action};
   const door=boundDoors.find(d=>d.actorId===c.id);
-  if(door)a={...a,target:currentDoorTarget(door.spec,t)};
+  if(door&&a.type==="open_door")a={...a,target:currentDoorTarget(door.spec,t)};
   const phone=boundPhones.find(p=>p.actorId===c.id);
   if(phone&&a.type==="phone")a={...a,target:phoneReceiverAnchor(phone.spec),prop:"receiver"};
   const chair=(layout.chairs??[]).find(v=>v.actorId===c.id);
@@ -48,7 +49,7 @@ export const InteractionStage:React.FC<{cast:CardSpec[];layout?:InteractionLayou
   {(layout.chairs??[]).map(c=><Chair key={c.id} spec={c.spec}/>)}
   {boundDoors.map(d=><HingedDoor key={d.id} spec={d.spec} t={t}/>)}
   {boundPhones.map(p=><PeriodPhone key={p.id} spec={p.spec} t={t}/>)}
-  {(layout.objects??[]).map(o=><GroundedProp key={o.id} kind={o.kind} position={o.position} action={find(o.actorId)?.action} t={t}/>)}
+  {(layout.objects??[]).map(o=><GroundedProp key={o.id} kind={o.kind} position={o.position} action={authored(o.actorId,"take")} t={t}/>)}
   {actors.map(spec=><CardActor key={spec.id} spec={spec} frame={frame} fps={fps}/>)}
  </>;
 };
