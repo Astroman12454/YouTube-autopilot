@@ -212,9 +212,17 @@ def _figure_place(f: dict) -> tuple[float, float, float]:
 
 
 def _cue(words: list, pat: re.Pattern, lead: float, dur: float, default: float) -> float:
-    for t, w in words:
-        if pat.search(str(w).lower()):
-            return round(min(max(lead + t - 0.1, 0.1), max(dur - 1.0, 0.1)), 2)
+    # Match a complete expression across consecutive spoken words.
+    # Map its character onset back onto the corresponding measured word.
+    chunks = [(float(t),str(w).lower()) for t,w in words]
+    sentence = " ".join(w for _,w in chunks)
+    match = pat.search(sentence)
+    if match and chunks:
+        offset = 0
+        for t,w in chunks:
+            if match.start() < offset+len(w)+1:
+                return round(min(max(lead+t-.1,.1),max(dur-1.,.1)),2)
+            offset += len(w)+1
     return round(min(default, max(dur - 1.0, 0.1)), 2)
 
 

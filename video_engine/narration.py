@@ -125,6 +125,32 @@ def _cut(src: Path, start: float, end: float, dest: Path) -> Path:
     return dest
 
 
+def combine_scene_word_rows(rows: list[dict]) -> list[dict]:
+    """Build one scene-local clock, matching successive WAV placements.
+
+    Use the actual audio slice length plus the existing inter-segment gap.
+    Old cached alignments without slice lengths retain their legacy offset.
+    """
+    merged = {}
+    for row in rows:
+        sid = row["scene_id"]
+        dest = merged.setdefault(sid, {"scene_id": sid, "words": [],
+                                      "confirmed_indices": [], "_next": 0.0})
+        off = dest["_next"]
+        index = len(dest["words"])
+        words = row["words"]
+        dest["words"].extend([[round(off+float(t), 4), w] for t,w in words])
+        dest["confirmed_indices"].extend(index+i for i in row.get("confirmed_indices", []))
+        length = row.get("segment_duration_s")
+        if length is not None:
+            dest["_next"] = off + float(length) + MIN_GAP_S
+        elif words:
+            dest["_next"] = off + float(words[-1][0]) + .4
+    for dest in merged.values():
+        dest.pop("_next")
+    return list(merged.values())
+
+
 def measured_cue_holds(sb: dict, rows: list[dict]) -> tuple[dict, list[str]]:
     """Check each trigger against the WAV alignment and reserve time after it."""
     if not (sb.get("provenance") or {}).get("narration_visual_lock_required"):
@@ -135,7 +161,7 @@ def measured_cue_holds(sb: dict, rows: list[dict]) -> tuple[dict, list[str]]:
 
     scenes = {scene["scene_id"]: scene for scene in sb["scenes"]}
     holds, missing = {}, []
-    for row in rows:
+    for row in combine_scene_word_rows(rows):
         sid = row["scene_id"]
         items = _items(row["words"])
         confirmed = set(row["confirmed_indices"])
@@ -172,6 +198,7 @@ def _aligned_segment_words(usable, counts, bounds, timed, direct_indices):
     for seg, n, (start, _end) in zip(usable, counts, bounds):
         rows.append({
             "scene_id": seg["scene_id"],
+            "segment_duration_s": round(_end-start, 6),
             "words": [[round(max(0.0, w[0] - start), 3), w[2]]
                       for w in timed[idx:idx + n]],
             "confirmed_indices": [j for j in range(n) if idx + j in direct_indices],

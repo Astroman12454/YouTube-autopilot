@@ -34,6 +34,9 @@ PHYSICAL_MOTION = frozenset({
     "actor_walk", "actor_run", "actor_take", "actor_stash", "actor_door",
     "actor_window", "actor_phone", "actor_write", "actor_read",
     "figure_walk", "figures_cross",
+    "actor_exchange", "actor_meet", "actor_handshake", "actor_sit",
+    "actor_enter_vehicle", "actor_exit_vehicle", "actor_contact_reaction",
+    "actor_react", "actor_raise_hands", "actor_crouch", "actor_offscreen_impact",
 })
 FADE_FRAMES = 6
 FPS = 30

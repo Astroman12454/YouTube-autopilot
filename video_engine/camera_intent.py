@@ -174,12 +174,29 @@ def stickman_camera(anim: dict | None, duration: float) -> dict | None:
         return anim
     # Preserve timing, direction and the camera director's existing keys.
     # The common fit below still protects the entire actor silhouette.
-    amount = .10 if typ == "actor_react" else .07 if typ in ("actor_talk", "actor_look") else .03
+    # Preserve custom motion and word-locked keys. Only change the automatic
+    # three-key actor camera: context, accent on the gesture, then a still hold.
+    if len(keys) != 3 or typ == "actor_idle":
+        return anim
     onset = max(0., min(duration, float(a.get("at") or 0.)))
-    return {**anim, "camera": [
-        {**k, "zoom": round(min(1.42, float(k.get("zoom", 1.08)) +
-                                amount * max(0., min(1., (float(k.get("t",0))-onset)/max(.8,duration-onset)))), 4)}
-        for k in keys]}
+    if duration - onset < 1.25:
+        return anim
+    if typ == "actor_talk" and onset < .4:
+        return anim  # continuous speech needs a gentle original move
+    first, middle, last = keys
+    before = max(.12, onset-.12)
+    accent = min(duration-.35, onset + (.62 if typ=="actor_react" else .85))
+    if accent <= before+.2:
+        return anim
+    amount = .05 if typ=="actor_react" else .02
+    target = {**last, "t": round(accent,3),
+              "zoom": round(min(1.42,float(last.get("zoom",1.08))+amount),4),
+              "ease":"inOut"}
+    return {**anim, "camera":[
+        {**first,"t":0.0},
+        {**first,"t":round(before,3),"ease":"linear"},
+        target,
+        {**target,"t":round(duration,3),"ease":"linear"}]}
 
 
 def fit_actor_camera(anim: dict | None, duration: float, hook: bool = False) -> dict | None:

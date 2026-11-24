@@ -92,11 +92,19 @@ def _norm(w: str) -> str:
 
 def _cue_time(keyword: str, words: list, dur: float, lead: float) -> float | None:
     """Instante (s, relativo al plano) en que se dice la palabra clave; None si no aparece."""
-    k = keyword.split()[0]
-    for t, w in words:
-        nw = _norm(w)
-        if nw == k or re.fullmatch(re.escape(k) + r"(s|es|ed|d|ing)", nw or ""):
-            return round(min(max(lead + t - 0.08, 0.25), max(dur - 0.9, 0.3)), 2)
+    # A phrase must match in full; "car" must not activate "car accident"
+    # when the narration mentions a different car earlier.
+    target = [_norm(w) for w in keyword.split() if _norm(w)]
+    observed = [(float(t), _norm(w)) for t,w in words if _norm(w)]
+    if not target:
+        return None
+    for i, (t, token) in enumerate(observed):
+        if len(target) == 1:
+            matched = token == target[0] or re.fullmatch(re.escape(target[0]) + r"(s|es|ed|d|ing)", token)
+        else:
+            matched = [w for _,w in observed[i:i+len(target)]] == target
+        if matched:
+            return round(min(max(lead+t-.08,.25),max(dur-.9,.3)),2)
     return None
 
 
@@ -937,9 +945,6 @@ def load_words(work_dir: Path) -> dict[str, list]:
     p = Path(work_dir) / "words.json"
     if not p.exists():
         return {}
-    out: dict[str, list] = {}
-    for seg in json.loads(p.read_text(encoding="utf-8")):
-        lst = out.setdefault(seg["scene_id"], [])
-        off = (lst[-1][0] + 0.4) if lst else 0.0
-        lst.extend([[off + t, w] for t, w in seg["words"]])
-    return out
+    from .narration import combine_scene_word_rows
+    return {row["scene_id"]: row["words"]
+            for row in combine_scene_word_rows(json.loads(p.read_text(encoding="utf-8")))}
