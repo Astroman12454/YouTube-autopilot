@@ -24,7 +24,7 @@ from .providers.base import PolicyRejected, ProviderError, VideoJob
 from .quality_check import check_clip, check_final
 from .references import ReferenceBuilder, extract_last_frame
 from .state import RunState
-from .subtitles import group_lines, word_timings, write_ass
+
 from .validate import StoryboardError, load_storyboard, validate_storyboard
 from .narration import build_narration
 
@@ -288,7 +288,7 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     manifest["subtitles_policy"] = {
         "video_overlay": "forbidden", "burned": False,
         "viewer_choice": "platform_closed_captions",
-        "sidecar_only": True,
+        "sidecar_only": False, "generated": False,
     }
     if cfg.get("output", {}).get("burn_subtitles") is not False:
         manifest["errors"] = [
@@ -866,19 +866,11 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         if total_s - end > 4:
             manifest["warnings"].append(f"{total_s - end:.1f}s finales sin narración")
 
-    # Subtítulos (la pista ya está en tiempos de montaje → desfase 0)
+    # ORYNAX: never generate subtitles or sidecar files. Speech alignment
+    # used for animation timing remains independent of caption delivery.
     subs = None
-    if (sb.get("subtitles") or {}).get("enabled", True):
-        timed, method = word_timings(narration, nar.script_text, cfg, log,
-                                     use_whisper=use_whisper and "silence" not in nar.engines)
-        lines = group_lines(timed, (sb.get("subtitles") or {}).get("max_chars_per_line", 28))
-        subs = write_ass(lines, out_dir / "subs.ass", 0.0, sb, o["width"], o["height"])
-        manifest["subtitles"] = {"path": str(subs), "srt_path": str(subs.with_suffix(".srt")), "method": method,
-                                 "lines": len(lines), "burned": False, "delivery": "sidecar_only"}
-        extra = getattr(word_timings, "last_extra", None)
-        if extra and (extra["leading_words"] > 3 or extra["trailing_words"] > 3):
-            manifest["voice"]["extra_speech"] = extra
-            manifest["warnings"].append(f"la voz dice texto que no está en el guion: {extra}")
+    manifest["subtitles"] = {"enabled": False, "burned": False,
+                             "delivery": "platform_closed_captions"}
 
     sfx_track = None
     try:
