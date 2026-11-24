@@ -1215,7 +1215,7 @@ const Scene2DInner: React.FC<SceneProps> = (props) => {
           {libFront ? <image href={staticFile(`orynax/${libBg}/front.svg`)} x={0} y={0} width={W} height={H} /> : null}
           <WorldActions anim={props.animation} t={t} layer="front" />
           <Ambience items={props.ambience} t={t} layer="front" uid="v2" />
-          {props.setting === "generated" && props.spec && <ComposedSubjectLight spec={spec3!} />}
+          {props.setting === "generated" && props.spec && <ComposedSubjectLight spec={props.spec} />}
         </g>
       </svg>
       <ScreenActions anim={props.animation} t={t} />
