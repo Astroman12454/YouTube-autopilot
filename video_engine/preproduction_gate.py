@@ -215,6 +215,14 @@ def check(sb: dict) -> dict:
                     "fix": "Repair the actual walk/solid geometry before TTS.",
                     "blocking": True,
                 })
+            # Rehearse the very same strict foley/visible-action contract
+            # that previously failed only AFTER the first voice synthesis.
+            # Sound libraries, authored cues, scenic context and contact
+            # onsets must all agree before another paid narration call.
+            from .audio_contract import enforce as enforce_audio
+            audio = enforce_audio(rehearsed, timeline)
+            motion_preflight["audio_qa"] = audio
+            motion_preflight["blocking"].extend(audio.get("blocking") or [])
             motion_preflight["ready_for_render"] = not motion_preflight["blocking"]
             blocking.extend(motion_preflight["blocking"])
         except Exception as exc:
