@@ -7,7 +7,7 @@ import math
 import re
 import os
 import zlib
-from . import kit3d_paths, kit3d_direction
+from . import kit3d_paths, kit3d_direction, kit3d_people
 
 RECIPES = {
     "hollow_woodland": ("WoodlandKitPilot", "discovery", {"hollow_tree"}),
@@ -283,7 +283,7 @@ def compile_episode(sb,durations):
         ordered=sorted(figures,key=lambda f:f.get("start",[0,0])[0])
         for i,f in enumerate(ordered):
             cid=f["cast_id"];acts=actual.get(cid,[])
-            if planned and not acts:raise ValueError(f"{sid}: directed motion missing for {cid}")
+            if planned and not acts and not any(a["type"] in ("actor_talk","actor_meet") for aa in actual.values() for a in aa):raise ValueError(f"{sid}: directed motion missing for {cid}")
             acts=sorted(acts or [{"type":"actor_idle","at":0}],key=lambda a:float(a.get("at",0)))
             x=(-3.1+i*1.05) if kind=="approach" else (-2.10+i*1.05) if kind=="discovery" else (-.95+i*1.8)
             z=.35+(i%2)*.32
@@ -362,10 +362,12 @@ def compile_episode(sb,durations):
                             action["target"]=[(float(a["ox"])-.5)*7,1.45,-1.0]
                         if "target" not in action:raise ValueError(f"{sid}: no authored 3D target")
                 if typ in ("talk","listen","handshake","give","receive"):
-                    if len(ordered)!=2:raise ValueError(f"{sid}: paired interaction needs exactly two cast members")
-                    action["target"]=[0,1.26,.5] if typ not in ("talk","listen") else [(-.46 if i else .46) if paired else (-.95+(1-i)*1.8),1.5,.5]
+                    partner_id=a.get("partner_cast_id")
+                    if not partner_id and len(ordered)==2:partner_id=next(f["cast_id"] for f in ordered if f["cast_id"]!=cid)
+                    if typ in ("handshake","give","receive") and not partner_id:raise ValueError(f"{sid}: paired contact needs identified partner")
+                    if partner_id:action["partnerId"]=partner_id
+                    action["target"]=[0,1.26,.5] if typ not in ("talk","listen") else [pos[0],1.5,pos[2]]
                     action["facing"]=1 if i==0 else -1
-                    if a.get("partner_cast_id"):action["partnerId"]=a["partner_cast_id"]
                     if typ in ("give","receive"):
                         if a.get("kind") not in (None,"papers","paper","envelope"):
                             raise ValueError(f"{sid}: unsupported exchange object {a.get('kind')!r}")
@@ -464,6 +466,8 @@ def compile_episode(sb,durations):
                     layout["objects"].append({"id":action["resourceId"],"kind":action["prop"],"position":action["target"],"initiallyHeld":True})
         if authored is not None:
             kit3d_paths.choreograph(cast,layout,authored)
+        kit3d_people.coordinate(cast)
+        for card in cast:card["expressions"]=kit3d_direction.reactions(card)
         props={"duration_s":d,"cast":cast}
         if comp=="WoodlandKitPilot":
             props["mode"]="tree" if recipe=="hollow_woodland" and not cast else kind
