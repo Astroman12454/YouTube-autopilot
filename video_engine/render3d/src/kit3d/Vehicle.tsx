@@ -6,9 +6,10 @@ import {RoundedBoxGeometry} from "three/examples/jsm/geometries/RoundedBoxGeomet
 import {Vec3,M,clamp,lerp3} from "./motion";
 import {useMemo,useEffect} from "react";
 export type VehicleCue={at:number;duration:number};
+export type VehicleDoor=VehicleCue&{side:-1|1;row?:"front"|"rear";closeAt?:number;closeDuration?:number};
 export type VehicleSpec={id:string;position:Vec3;heading?:number;color?:string;roof?:string;
  style?:"period_sedan"|"finned_1950s";travel?:VehicleCue&{to:Vec3};
- door?:VehicleCue&{side:-1|1;closeAt?:number;closeDuration?:number};
+ door?:VehicleDoor;doors?:VehicleDoor[];
  headlights?:boolean;occupants?:OccupantSpec[]};
 export type OccupantSpec={actorId:string;seat:"driver"|"passenger"|"rear_left"|"rear_right";enter?:VehicleCue;exit?:VehicleCue};
 const W=1.9,L=4.7,R=.34;
@@ -17,18 +18,20 @@ export function vehicleState(s:VehicleSpec,t:number){
  const to=s.travel?.to??s.position,pos=lerp3(s.position,to,u);
  const distance=Math.hypot(pos[0]-s.position[0],pos[2]-s.position[2]);
  const heading=s.heading??(s.travel?Math.atan2(to[0]-s.position[0],to[2]-s.position[2]):0);
- const d=s.door;
- let door=d?M.smooth(clamp((t-d.at)/Math.max(.01,d.duration))):0;
- if(d?.closeAt!=null)door*=1-M.smooth(clamp((t-d.closeAt)/Math.max(.01,d.closeDuration??d.duration)));
- // Door animation is only allowed while the vehicle is stopped.
- if(s.travel&&t>s.travel.at&&t<s.travel.at+s.travel.duration)door=0;
- return {pos,heading,distance,doorAngle:door*Math.PI*.38};
+ return {pos,heading,distance,doorAngle:doorOpening(s,t,s.door?.side??1,s.door?.row??"front")};
+}
+export function doorOpening(s:VehicleSpec,t:number,side:-1|1,row:"front"|"rear"){
+ if(s.travel&&t>s.travel.at&&t<s.travel.at+s.travel.duration)return 0;
+ const cues=(s.doors??(s.door?[s.door]:[])).filter(d=>d.side===side&&(d.row??"front")===row);
+ let angle=0;
+ for(const d of cues){let u=M.smooth(clamp((t-d.at)/Math.max(.01,d.duration)));if(d.closeAt!=null)u*=1-M.smooth(clamp((t-d.closeAt)/Math.max(.01,d.closeDuration??d.duration)));angle=Math.max(angle,u*Math.PI*.38);}
+ return angle;
 }
 export function localToWorld(s:VehicleSpec,t:number,p:Vec3):Vec3{
  const v=vehicleState(s,t),c=Math.cos(v.heading),n=Math.sin(v.heading);
  return [v.pos[0]+p[0]*c+p[2]*n,v.pos[1]+p[1],v.pos[2]-p[0]*n+p[2]*c];
 }
-const SEATS:Record<NonNullable<VehicleSpec["occupants"]>[number]["seat"],Vec3>={
+export const SEATS:Record<NonNullable<VehicleSpec["occupants"]>[number]["seat"],Vec3>={
  driver:[-.39,.31,.27],passenger:[.39,.31,.27],rear_left:[-.39,.31,-.72],rear_right:[.39,.31,-.72]
 };
 export const seatOrigin=(s:VehicleSpec,t:number,seat:keyof typeof SEATS)=>localToWorld(s,t,SEATS[seat]);
@@ -40,11 +43,9 @@ export function occupantState(s:VehicleSpec,o:OccupantSpec,t:number){
  const progress=(cue:VehicleCue)=>clamp((t-cue.at)/Math.max(.01,cue.duration));
  let u=o.enter?progress(o.enter):1;
  if(o.exit)u*=1-progress(o.exit);
- const moving=Boolean(s.travel&&t>s.travel.at&&t<s.travel.at+s.travel.duration);
- const front=o.seat==="driver"||o.seat==="passenger";
- if(moving||!front)u=1;
+
  const q=M.smooth(clamp((u-.25)/.50)),entry=u<=.25?outside:q<.48?lerp3(outside,threshold,q/.48):lerp3(threshold,seat,(q-.48)/.52);
- return {pos:localToWorld(s,t,entry),seated:M.smooth(clamp((u-.26)/.48)),inside:u>=.75,side};
+ return {pos:localToWorld(s,t,entry),seated:M.smooth(clamp((u-.26)/.48)),inside:u>=.75,side,progress:u,scaleBlend:M.smooth(clamp((u-.25)/.50))};
 }
 
 const Box:React.FC<{p:Vec3;size:Vec3;c:string;round?:number;metal?:boolean}>=({p,size,c,round=0,metal=false})=>{
@@ -76,8 +77,13 @@ export const PeriodSedan:React.FC<{spec:VehicleSpec;t:number}>=({spec:s,t})=>{
   <Box p={[0,1.49,-.18]} size={[1.66,.13,1.93]} c={roof} round={.055}/>
   {[-1,1].map(d=><group key={d}>
     {[-1.08,.79].map(z=><Box key={z} p={[d*.78,1.17,z]} size={[.075,.61,.075]} c={roof}/>)}
-    <Box p={[d*.91,.64,-.68]} size={[.12,.50,.88]} c={c} round={.04}/>
-    <group position={[d*.91,.62,.78]} rotation={[0,-d*(s.door?.side===d?v.doorAngle:0),0]}>
+    <group position={[d*.91,.62,-.18]} rotation={[0,-d*doorOpening(s,t,d as -1|1,"rear"),0]}>
+      <Box p={[0,.02,-.45]} size={[.12,.50,.90]} c={c} round={.04}/>
+      <Box p={[d*.065,.17,-.72]} size={[.035,.04,.15]} c={chrome} metal/>
+      <Box p={[0,.38,-.85]} size={[.055,.48,.055]} c={roof}/>
+      <Box p={[0,.63,-.44]} size={[.055,.05,.86]} c={roof}/>
+    </group>
+    <group position={[d*.91,.62,.78]} rotation={[0,-d*doorOpening(s,t,d as -1|1,"front"),0]}>
       <Box p={[0,0,-.46]} size={[.115,.51,.93]} c={c} round={.045}/>
       <Box p={[d*.065,.17,-.73]} size={[.035,.04,.15]} c={chrome} metal/>
       <Box p={[0,.38,-.86]} size={[.055,.48,.055]} c={roof}/>
