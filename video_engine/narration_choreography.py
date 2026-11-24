@@ -339,6 +339,16 @@ def apply(sb: dict, words_by_scene: dict, durations: dict, *,
                     actual = float(matched[0]["at"])
                 except (TypeError, ValueError, KeyError):
                     actual = float("nan")
+                if sid in native and sid not in protected and math.isfinite(actual):
+                    # Reuse the director's actual action, not a guessed new
+                    # gesture. The native compiler will generate the movement,
+                    # paths and all contact sounds from this measured start.
+                    action=matched[0]
+                    length=float(action.get("dur",.8))
+                    start=e["at"]
+                    if length>0 and start+length<=duration+.001:
+                        proposed.setdefault("action_retimes",[]).append((action,start))
+                        continue
                 if not math.isfinite(actual) or abs(actual-e["at"]) > .23:
                     result["blocking"].append(_problem(
                         "CHOREO_GESTURE_DESYNC", sid,
@@ -417,6 +427,8 @@ def apply(sb: dict, words_by_scene: dict, durations: dict, *,
     for sc, v2, proposed, events in prepared:
         if "narration_cues" in proposed:
             v2["narration_cues"] = proposed["narration_cues"]
+        for action,start in proposed.get("action_retimes",[]):
+            action["at"]=start
         if "camera" in proposed:
             sc["animation"]["camera"] = proposed["camera"]
             sc["animation"]["pattern"] = "narration_focused"
