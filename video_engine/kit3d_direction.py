@@ -98,7 +98,7 @@ def reactions(card):
             result.append({"at":at,"duration":min(.30,max(.10,d*.25)),"expression":expression})
     return result
 
-def transit_plan(layout,authored,duration):
+def transit_plan(layout,authored,duration,cast=()):
     """Follow a single authored moving vehicle while retaining its full body."""
     moving=[(v,"car_sedan") for v in layout.get("vehicles",[]) if v.get("travel")]
     moving.extend((p,p["kind"]) for p in (authored or {}).get("pieces",[]) if p.get("travel"))
@@ -114,6 +114,20 @@ def transit_plan(layout,authored,duration):
     end=max(1,round(duration*30)-1)
     begin=max(0,min(end-1,round(a["at"]*30)));stop=max(begin+1,min(end,round((a["at"]+a["duration"])*30)))
     delta=[a["to"][i]-v["position"][i] for i in range(3)]
+    occupied={o["actorId"] for o in v.get("occupants",[])}
+    # If people remain outside or a boarding phase is visible, use a single
+    # wider composition for the complete movement, rather than tracking the
+    # vehicle out of the shot while leaving a required person off-screen.
+    if any(c["id"] not in occupied for c in cast) or any(o.get("enter") or o.get("exit") for o in v.get("occupants",[])):
+        all_points=pts+[[p[i]+delta[i] for i in range(3)] for p in pts]
+        for n in range(9):
+            all_points.extend(_bounds(cast,duration*n/8,True))
+        for offset in ([0,0,0],delta):
+            for lx in (-1.7,1.7):
+                for lz in (-2.45,2.45):
+                    all_points.extend([[x+lx*math.cos(v.get("heading",0))+lz*math.sin(v.get("heading",0))+offset[0],y+h+offset[1],z-lx*math.sin(v.get("heading",0))+lz*math.cos(v.get("heading",0))+offset[2]] for h in (0,2.25)])
+        pos,look=_fit(all_points,50,1.18)
+        return [{"f":0,"pos":pos,"look":look,"fov":50},{"f":end,"pos":_push(pos,look,.025),"look":look,"fov":50,"ease":"smooth"}]
     keys=[{"f":0,"pos":pos,"look":look,"fov":52}]
     if begin>0:keys.append({**keys[0],"f":begin})
     keys.append({"f":stop,"pos":[pos[i]+delta[i] for i in range(3)],"look":[look[i]+delta[i] for i in range(3)],"fov":52,"ease":"smooth"})
