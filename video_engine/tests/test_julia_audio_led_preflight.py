@@ -193,7 +193,34 @@ def test_composed_door_and_writer_projection_regressions():
     composer = (src / "Composer.tsx").read_text()
     scene = (src / "Scene2D.tsx").read_text()
     assert 'const exteriorDoor = it.type === "door" && spec?.kind === "exterior"' in composer
-    assert 'if (wy + 70 > GEN_GROUND - 30) return null' in composer
+    assert 'if (wy + 70 > rearGround - 30) return null' in composer
     assert 'width={3 * W} height={3 * H} fill="url(#orynax-subject-light)"' in composer
     assert 'if (writingSupport?.layer === "back") zoomFg = zoomBg' in scene
     assert 'else if (writingSupport?.layer === "mid") zoomFg = zoomMid' in scene
+
+
+def test_reconstruction_does_not_invent_red_connection_from_keyword():
+    from video_engine.animation_director import plan_scene
+    scene = next(s for s in candidate()["scenes"] if s["scene_id"] == "s11")
+    from video_engine.murder_case_sets import recipe_spec
+    scene["staging"]["spec"] = recipe_spec("early_call_box_street")
+    words = [(i * .25, w) for i, w in enumerate(
+        "Police traced the call to a public telephone box".split())]
+    anim = plan_scene(scene, words, 4.0, .12, "mystery", 0, {}, [], None)
+    assert not any(a["type"] == "connect_line" for a in anim["actions"])
+    assert not any(e["sound"] == "string_pull" for e in anim["sfx"])
+
+
+def test_vehicle_footprint_matches_rendered_geometry():
+    from video_engine.stage_guard import composer_solids
+    from video_engine.physical_layout import SOLIDS_HALF
+    for kind, half in (("car_sedan", 384), ("car_police", 384), ("van", 404)):
+        (lo, hi, floor, label), = composer_solids({"items": [
+            {"type": kind, "layer": "back", "x": .5, "scale": 1}]})
+        assert label == kind
+        assert abs((hi-lo) * 1080 / 2 - half) < 1e-6
+        assert SOLIDS_HALF[kind] == half
+    composer = (ROOT / "video_engine/render3d/src/Composer.tsx").read_text()
+    assert 'const rearGround = GEN_GROUND - 115' in composer
+    assert 'height={rearGround - top}' in composer
+    assert composer.count('cy={-70} r={66}') == 2
