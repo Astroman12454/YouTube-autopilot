@@ -136,6 +136,83 @@ def check(sb: dict) -> dict:
             "detail": "No finished narrated English script to use as a shot list.",
             "fix": "Write and verify the script BEFORE authoring audiovisual resources.",
         })
+    # Rehearse the *actual* no-AV3 2D animation pipeline before any paid
+    # narration. Asset names in a catalog are insufficient: actors must be
+    # delivered with motion in the scene animation, and their generated contact
+    # sound must be present. This dry rehearsal makes no voice or render call.
+    motion_preflight = {"checked": False, "ready_for_render": False,
+                        "blocking": [], "scenes": [], "voice_credits_spent": False,
+                        "media_render_started": False}
+    has_checked_action = any(
+        isinstance(sc, dict) and
+        isinstance((sc.get("staging") or {}).get("visual_action"), dict) and
+        (sc.get("staging") or {})["visual_action"].get("source_checked") is True
+        for sc in (original.get("scenes") or [])
+    )
+    if has_checked_action and not blocking and prepared.get("scenes"):
+        try:
+            from . import animation_director
+            from .production_contract import verify_delivered_actions
+            rehearsed = deepcopy(prepared)
+            timeline = {}
+            words = {}
+            voice_scene_times = {
+                row["scene_id"]: row["safety_duration_s"]
+                for row in pacing.get("scenes", [])
+            }
+            for sc in rehearsed["scenes"]:
+                sid = sc["scene_id"]
+                narration = " ".join(str(seg.get("text") or "")
+                                     for seg in segments
+                                     if isinstance(seg, dict) and seg.get("scene_id") == sid)
+                sc["_text"] = narration
+                words[sid] = [[round(i * .24, 3), word]
+                              for i, word in enumerate(narration.split())]
+                timeline[sid] = float(voice_scene_times.get(
+                    sid, sc.get("duration_s") or 4.0))
+            rehearsed, animation_report = animation_director.direct(
+                rehearsed, timeline, words, "mystery", av3_on=False)
+            motion_preflight = verify_delivered_actions(rehearsed)
+            motion_preflight["voice_credits_spent"] = False
+            motion_preflight["media_render_started"] = False
+            for sid, detail in (animation_report.get("actor2d_errors") or {}).items():
+                motion_preflight["blocking"].append({
+                    "code": "PREPRODUCTION_ACTOR2D_FAILED", "scene_id": sid,
+                    "detail": detail,
+                    "fix": "Repair the physical 2D actor plan before speech synthesis.",
+                    "blocking": True,
+                })
+            # An authored action is delivered only if its contact foley is
+            # also synthesized when the rig promises physical contact.
+            foley_actions = {"actor_write", "actor_walk", "actor_run"}
+            for sc in rehearsed.get("scenes") or []:
+                action_types = {a.get("type") for a in
+                                ((sc.get("animation") or {}).get("actions") or [])
+                                if isinstance(a, dict)}
+                if not action_types & foley_actions:
+                    continue
+                sounds = [s for s in ((sc.get("animation") or {}).get("sfx") or [])
+                          if isinstance(s, dict) and s.get("sound")]
+                if not sounds:
+                    motion_preflight["blocking"].append({
+                        "code": "PREPRODUCTION_MOTION_SOUND_MISSING",
+                        "scene_id": sc.get("scene_id", "?"),
+                        "detail": "An authored physical motion has no delivered sound events.",
+                        "fix": "Wire synchronized foley to the existing action before TTS.",
+                        "blocking": True,
+                    })
+            motion_preflight["ready_for_render"] = not motion_preflight["blocking"]
+            blocking.extend(motion_preflight["blocking"])
+        except Exception as exc:
+            failure = {
+                "code": "PREPRODUCTION_DELIVERED_MOTION_ERROR",
+                "scene_id": "episode",
+                "detail": f"Dry actor/foley rehearsal failed: {type(exc).__name__}: {str(exc)[:180]}",
+                "fix": "Repair and rerun the pre-TTS motion rehearsal.",
+                "blocking": True,
+            }
+            motion_preflight["blocking"].append(failure)
+            blocking.append(failure)
     scenes = []
     prepared_scenes = {sc.get("scene_id"): sc
                        for sc in prepared.get("scenes") or []
@@ -203,6 +280,7 @@ def check(sb: dict) -> dict:
         "scene_count": len(scenes),
         "scenes": scenes,
         "speech_pacing_preflight": pacing,
+        "delivered_action_preflight": motion_preflight,
         "blocking": blocking,
         "review": list(readiness.get("review") or []),
         "next_action": ("Fix each listed scene resource and repeat this check."
