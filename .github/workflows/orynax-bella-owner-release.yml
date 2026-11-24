@@ -1,0 +1,114 @@
+name: ORYNAX — Bella Wych Elm approved final release
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/orynax-bella-owner-release.yml
+permissions:
+  contents: read
+  actions: read
+  issues: write
+concurrency:
+  group: orynax-publisher-exclusive
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EPISODE: 2026-11-24-bella-wych-elm-1943-01-stickman-en
+      GH_TOKEN: ${{ github.token }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+      CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+      CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 225a20580447d6b4c50b70bb9ad11049d8b44b67
+      - name: Verify immutable owner-approved artifact identity
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/14972610200" > /tmp/approved-artifact.json
+          python3 - <<'PY'
+          import json
+          m=json.load(open('/tmp/approved-artifact.json'))
+          assert m['id']==14972610200 and not m['expired']
+          assert m['workflow_run']['id']==45499514303
+          assert m['workflow_run']['head_sha']=='225a20580447d6b4c50b70bb9ad11049d8b44b67'
+          assert m['digest']=='sha256:0e762d4be1f1f48af3e257ca889e1fdeb9950a40bb1e478a7186a00874b0308f'
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: ORYNAX-2-PRIVATE-REVIEW-45499514303
+          run-id: 45499514303
+          github-token: ${{ github.token }}
+          path: release-asset
+      - name: Release the exact approved MP4 through existing publisher, never regenerate
+        env:
+          ORYNAX_MANUAL_RELEASE_AUTHORIZED: 'YES'
+        run: |
+          set -euo pipefail
+          PYTHONPATH=publisher python3 - <<'PY'
+          import json, os, hashlib
+          from pathlib import Path
+          from datetime import datetime, timedelta, timezone
+          from auto_editorial import build
+          from autopilot_publish import run_episode
+          from publication_gate import GateError
+          ep=os.environ['EPISODE']
+          root=Path('release-asset')/ep/'output'
+          video=root/'final.mp4'
+          raw=json.loads((root/'manifest.json').read_text())
+          assert raw.get('episode_id')==ep and raw.get('status')=='succeeded'
+          assert raw.get('visual_gate',{}).get('passed') is True, 'Visual gate failed'
+          assert raw.get('experimental') is True, 'Expected private experimental render'
+          assert video.is_file() and video.stat().st_size>0
+          assert raw.get('disclosure',{}).get('synthetic_media') is True
+          # Require the original manifest to demonstrate no burned subtitles.
+          # The immutable renderer manifest still proves clean video policy.
+          policy=raw.get('subtitles_policy') or {}
+          captions=raw.get('subtitles')
+          assert policy.get('burned') is False and policy.get('video_overlay')=='forbidden'
+          assert policy.get('viewer_choice')=='platform_closed_captions'
+          assert captions is None or captions.get('burned') is False
+          if captions is None:
+              captions={'burned':False,'delivery':'platform_closed_captions','sidecar_generated':False}
+          sha=hashlib.sha256(video.read_bytes()).hexdigest()
+          # This is explicit owner approval of the exact archived revision,
+          # not a blanket permission to publish experimental videos.
+          approval={'episode_id':ep,'editorial_approved':True,'visual_approved':True,
+                    'video_sha256':sha,'approved_channels':['youtube','tiktok','instagram'],
+                    'authorization':'ORYNAX_APPROVE_LIVE',
+                    'review_scope':'Owner explicitly requested publication on 2026-11-24; artifact 14972610200 only. Visual gate must independently pass.'}
+          manifest=dict(raw,subtitles=captions,ready_for_publish=True,owner_manual_release_exception={
+              'source_run':45499514303,'artifact_id':14972610200,'video_sha256':sha,
+              'owner_publication_requested':True})
+          sb=json.loads(Path('storyboards',ep+'.json').read_text())
+          editorial=build(sb)
+          # Use sourced case facts, not generic filler, for each platform.
+          editorial['hooks']={'youtube':'Who Put Bella Down the Wych Elm?',
+                              'tiktok':'The mystery of Bella in the Wych Elm.',
+                              'instagram':'The unsolved Wych Elm mystery of 1943'}
+          editorial['hashtags']={'youtube':['#BellaWychElm','#TrueCrime','#UnsolvedMystery','#Shorts'],
+                                  'tiktok':['#TrueCrimeTok','#UnsolvedMystery','#HistoricalMystery','#Orynax'],
+                                  'instagram':['#TrueCrime','#UnsolvedMystery','#HistoricalMystery','#Orynax']}
+          slot=(datetime.now(timezone.utc)+timedelta(minutes=5)).replace(microsecond=0).isoformat().replace('+00:00','Z')
+          Path('release-approval.json').write_text(json.dumps(approval,indent=2))
+          result=run_episode(ep,manifest,editorial,video,approval,execute=True,due_at=slot)
+          result['scheduled_for_utc']=slot
+          Path('release-result.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          if result.get('status')!='QUEUED_IN_BUFFER':
+              raise GateError('All three platform submissions not confirmed')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bella-owner-release-result
+          path: |
+            release-result.json
+            release-approval.json
+          if-no-files-found: warn
+          retention-days: 30
