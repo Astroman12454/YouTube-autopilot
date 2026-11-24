@@ -94,6 +94,9 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
   if(a.type==="point"&&side===(gaze[0]<0?-1:1)){
    const ang=Math.atan2(gaze[1],Math.abs(gaze[0])||.1),ux=side*Math.cos(ang),uy=Math.sin(ang);
    target=[shoulder,[shoulder[0]+ux*55,shoulder[1]+uy*55],[shoulder[0]+ux*108,shoulder[1]+uy*108]];k=gesture;
+  }else if(a.type==="enter_vehicle"||a.type==="exit_vehicle"){
+   const u=phase.u,reach=a.type==="enter_vehicle"?M.smooth(clamp(u/.10))*(1-M.smooth(clamp((u-.24)/.10))):M.smooth(clamp((u-.62)/.12))*(1-M.smooth(clamp((u-.91)/.09)));
+   if(side===handSide){target=[shoulder,rest[1],targetLocal];k=reach;}
   }else if(a.type==="raise_hands"){
    target=[shoulder,[side*83,-337-bob],[side*84,-410-bob]];k=gesture;
   }else if(a.type==="inspect"){
