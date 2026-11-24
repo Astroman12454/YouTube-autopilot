@@ -232,13 +232,13 @@ const FLOOR: Record<string, (c: string, t: number) => React.ReactNode> = {
     <rect x={-330} y={-160} width={660} height={18} fill={shade(c, 0.8)} /><rect x={-330} y={-70} width={660} height={18} fill={shade(c, 0.8)} /></g>,
   car_sedan: (c) => <g><path d="M -360 -40 L -360 -150 Q -330 -190 -240 -200 L -150 -290 L 170 -290 L 250 -200 Q 350 -190 380 -150 L 380 -40 Z" fill={c} stroke={INK} strokeWidth={8} />
     <path d="M -130 -276 L 150 -276 L 210 -205 L -200 -205 Z" fill="#1a2230" stroke={INK} strokeWidth={5} />
-    {[-220, 240].map((x) => <g key={x}><circle cx={x} cy={-40} r={66} fill="#0b0b0c" stroke={INK} strokeWidth={8} /><circle cx={x} cy={-40} r={26} fill="#6f737a" /></g>)}
+    {[-220, 240].map((x) => <g key={x}><circle cx={x} cy={-70} r={66} fill="#0b0b0c" stroke={INK} strokeWidth={8} /><circle cx={x} cy={-70} r={26} fill="#6f737a" /></g>)}
     <rect x={-362} y={-130} width={40} height={30} rx={8} fill="#ffe7a8" stroke={INK} strokeWidth={4} /></g>,
   car_police: (c, t) => <g>{FLOOR.car_sedan(c, t)}<rect x={-60} y={-322} width={56} height={32} fill={Math.floor(t * 3) % 2 ? "#ff3a3a" : "#5a1414"} stroke={INK} strokeWidth={4} />
     <rect x={4} y={-322} width={56} height={32} fill={Math.floor(t * 3) % 2 ? "#16224a" : "#3d6dff"} stroke={INK} strokeWidth={4} /></g>,
   van: (c) => <g><path d="M -380 -40 L -380 -380 L 200 -380 L 300 -240 L 400 -220 L 400 -40 Z" fill={c} stroke={INK} strokeWidth={8} />
     <path d="M 210 -360 L 290 -245 L 210 -245 Z" fill="#1a2230" stroke={INK} strokeWidth={5} />
-    {[-240, 260].map((x) => <g key={x}><circle cx={x} cy={-40} r={66} fill="#0b0b0c" stroke={INK} strokeWidth={8} /><circle cx={x} cy={-40} r={26} fill="#6f737a" /></g>)}</g>,
+    {[-240, 260].map((x) => <g key={x}><circle cx={x} cy={-70} r={66} fill="#0b0b0c" stroke={INK} strokeWidth={8} /><circle cx={x} cy={-70} r={26} fill="#6f737a" /></g>)}</g>,
   mailbox: (c) => <g stroke={INK} strokeWidth={5}><rect x={-8} y={-200} width={16} height={200} fill="#3a3a3a" /><path d="M -60 -200 L -60 -260 Q 0 -300 60 -260 L 60 -200 Z" fill={c} /></g>,
   phone_booth: (c) => <g stroke={INK} strokeWidth={SW}><rect x={-110} y={-620} width={220} height={620} fill={c} /><rect x={-86} y={-540} width={172} height={460} fill="#cfe0e6" opacity={0.7} />
     <rect x={-110} y={-660} width={220} height={50} fill={shade(c, 0.8)} /></g>,
@@ -583,18 +583,22 @@ const Sky: React.FC<{ time: string }> = ({ time }) => {
     {time === "day" && <circle cx={860} cy={260} r={70} fill="#fff4cf" opacity={0.9} />}</g>;
 };
 
-const Backdrop: React.FC<{ kind: string; time: string }> = ({ kind, time }) => {
+const Backdrop: React.FC<{ kind: string; time: string; groundColor: string }> = ({ kind, time, groundColor }) => {
   const dark = time !== "day";
   if (kind === "city" || kind === "suburb") {
     const n = kind === "city" ? 7 : 5;
-    return <g>{Array.from({ length: n }).map((_, i) => {
+    // Distant buildings sit on a rear ground plane, not the same line as
+    // foreground pedestrians. Keep the space between both planes grounded.
+    const rearGround = GEN_GROUND - 115;
+    return <g><rect y={rearGround} width={W} height={GEN_GROUND - rearGround + 1}
+      fill={shade(groundColor, .85)} />{Array.from({ length: n }).map((_, i) => {
       const w = W / n + 30, x = i * (W / n) - 15, top = kind === "city" ? 300 + rnd(i) * 450 : 850 + rnd(i) * 200;
-      return <g key={i}><rect x={x} y={top} width={w} height={GEN_GROUND - top} fill={dark ? (i % 2 ? "#1b1d24" : "#23252d") : (i % 2 ? "#a49c8c" : "#b8ae9b")} stroke={INK} strokeWidth={5} />
+      return <g key={i}><rect x={x} y={top} width={w} height={rearGround - top} fill={dark ? (i % 2 ? "#1b1d24" : "#23252d") : (i % 2 ? "#a49c8c" : "#b8ae9b")} stroke={INK} strokeWidth={5} />
         {kind === "suburb" && <path d={`M ${x - 10} ${top} L ${x + w / 2} ${top - 120} L ${x + w + 10} ${top} Z`} fill={dark ? "#2a1e1a" : "#7d4a3a"} stroke={INK} strokeWidth={5} />}
         {Array.from({ length: 10 }).map((_, k) => {
           const lit = dark && rnd(i * 10 + k) > 0.6;
           const wy = top + 40 + Math.floor(k / 2) * 120;
-          if (wy + 70 > GEN_GROUND - 30) return null;
+          if (wy + 70 > rearGround - 30) return null;
           return <rect key={k} x={x + 24 + (k % 2) * (w / 2)} y={wy} width={w / 4} height={70}
             fill={lit ? "#f2c879" : dark ? "#2e3240" : "#d9e6ee"} stroke={INK} strokeWidth={3} />;
         })}</g>;
@@ -820,7 +824,7 @@ export const ComposedBack: React.FC<{ spec: GenSpec; t: number; part?: "base" | 
   const items = spec.items ?? [];
   return (
     <g>
-      {part !== "rest" && part !== "mid" && (interior ? <WallSurface style={wall.style} color={wall.color} /> : <><Sky time={spec.time} /><Backdrop kind={spec.backdrop ?? "city"} time={spec.time} /></>)}
+      {part !== "rest" && part !== "mid" && (interior ? <WallSurface style={wall.style} color={wall.color} /> : <><Sky time={spec.time} /><Backdrop kind={spec.backdrop ?? "city"} time={spec.time} groundColor={floor.color} /></>)}
       {part !== "rest" && part !== "mid" && <FloorSurface style={floor.style} color={floor.color} t={t} />}
       {part === "mid" && placeFloor(items, "mid", t, spec)}
       {part !== "base" && part !== "mid" && <>{items.filter((it) => it.layer === "wall" && WALL[it.type]).map((it, i) => {
