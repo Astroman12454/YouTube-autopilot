@@ -53,7 +53,7 @@
   "claims": [
     {
       "claim_id": "c01",
-      "text": "A Goya costing one hundred and forty thousand pounds vanished nineteen days after going on display.",
+      "text": "The Goya vanished, frame and all, after just nineteen days on display.",
       "status": "verified_fact",
       "impact": "high",
       "source_ids": [
@@ -154,11 +154,11 @@
     "hook_text": "A GOYA VANISHED. TWO MEN CONFESSED."
   },
   "narration": {
-    "full_text": "A Goya costing one hundred and forty thousand pounds vanished nineteen days after going on display. The National Gallery offered five thousand pounds for its safe return. Bunton wrote anonymous notes demanding money for pensioners' television licences. Four years later the portrait turned up at Birmingham New Street railway station. Weeks later Kempton Bunton went to the police and admitted taking the portrait. In nineteen sixty-five, the court convicted him only of stealing the frame. In nineteen sixty-nine, his son confessed to the theft. The portrait was returned, but the two confessions tell different stories.",
+    "full_text": "The Goya vanished, frame and all, after just nineteen days on display. The National Gallery offered five thousand pounds for its safe return. Bunton wrote anonymous notes demanding money for pensioners' television licences. Four years later the portrait turned up at Birmingham New Street railway station. Weeks later Kempton Bunton went to the police and admitted taking the portrait. In nineteen sixty-five, the court convicted him only of stealing the frame. In nineteen sixty-nine, his son confessed to the theft. The portrait was returned, but the two confessions tell different stories.",
     "segments": [
       {
         "scene_id": "s01",
-        "text": "A Goya costing one hundred and forty thousand pounds vanished nineteen days after going on display.",
+        "text": "The Goya vanished, frame and all, after just nineteen days on display.",
         "claim_ids": [
           "c01"
         ]
@@ -214,23 +214,23 @@
       "order": 1,
       "duration_s": 6,
       "required": true,
-      "shot_type": "evidence_board",
-      "character_action": "Reveal the documented disappearance, not a fabricated photograph.",
-      "visual_prompt": "Restrained documentary title graphic with the documented value and disappearance of the Goya portrait.",
+      "shot_type": "reconstruction_3d",
+      "character_action": "A generic museum visitor looks toward a symbolic empty picture display; the actual frame was also stolen.",
+      "visual_prompt": "Sober 1961 museum interior in black-ink stickman style. A symbolic empty frame marks the missing painting, not a surviving exhibit or a claim about the actual crime scene. Anonymous visitor, simple gallery bench and period wall trim.",
       "evidence_basis": {
         "claim_ids": [
           "c01"
         ],
         "reconstruction_type": "illustrative"
       },
-      "label": "Illustration",
+      "label": "Symbolic illustration",
       "lower_third": null,
       "camera": {
         "shot": "medium",
-        "movement": "hold"
+        "movement": "dolly_in"
       },
       "environment": {
-        "location": "National Gallery case record",
+        "location": "Illustrative 1961 British museum gallery",
         "lighting": "soft"
       },
       "pacing": {
@@ -238,12 +238,15 @@
         "purpose": "visual_explanation"
       },
       "visual_requirements": {
-        "props": [],
-        "cast_ids": [],
+        "props": [
+          "empty_frame"
+        ],
+        "cast_ids": [
+          "visitor"
+        ],
         "actions": [],
         "sound_cues": [
-          "paper",
-          "pin"
+          "low_hum"
         ],
         "evidence_claim_ids": [
           "c01"
@@ -252,15 +255,15 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "A Goya costing one hundred and forty thousand pounds vanished nineteen days after going on display.",
+            "quote": "The Goya vanished, frame and all, after just nineteen days on display.",
             "claim_ids": [
               "c01"
             ],
             "anchors": [
               {
                 "function": "physical_detail",
-                "kind": "evidence_node",
-                "id": "n_0",
+                "kind": "prop",
+                "id": "empty_frame",
                 "claim_id": "c01",
                 "trigger": "vanished"
               }
@@ -268,34 +271,66 @@
           }
         ]
       },
-      "board": {
-        "title": "THE MISSING GOYA",
-        "items": [
+      "staging": {
+        "setting": "generated",
+        "camera": "dolly_in",
+        "spec_locked": true,
+        "brief": {
+          "primary_subject": "empty_frame"
+        },
+        "figures": [
           {
-            "type": "note",
-            "text": "£140,000 · GONE IN 19 DAYS"
+            "cast_id": "visitor",
+            "start": [
+              -0.9,
+              0.12
+            ],
+            "pose": "stand"
           }
         ],
-        "links": []
-      },
-      "narrative_evidence": {
-        "objective": "reveal",
-        "idea": "The valuable portrait disappeared after nineteen days.",
-        "preferred_module": "document_reveal",
-        "nodes": [
-          {
-            "id": "n_0",
-            "kind": "document",
-            "claim_id": "c01",
-            "label": "£140,000 · 19 DAYS ON DISPLAY",
-            "meta": {
-              "document_type": "DOCUMENTED THEFT",
-              "source_label": "National Gallery"
+        "props": [],
+        "spec": {
+          "kind": "interior",
+          "time": "day",
+          "weather": "clear",
+          "density": "medium",
+          "wall": {
+            "style": "paneled",
+            "color": "#aaa497"
+          },
+          "floor": {
+            "style": "wood",
+            "color": "#776c5c"
+          },
+          "backdrop": "none",
+          "light": {
+            "type": "overhead",
+            "x": 0.52,
+            "shadow": "soft",
+            "haze": false
+          },
+          "items": [
+            {
+              "type": "empty_frame",
+              "layer": "wall",
+              "x": 0.54,
+              "y": 0.42,
+              "scale": 0.95
+            },
+            {
+              "type": "bench",
+              "layer": "back",
+              "x": 0.19,
+              "scale": 0.6
+            },
+            {
+              "type": "plant",
+              "layer": "front",
+              "x": 0.88,
+              "scale": 0.4
             }
-          }
-        ],
-        "relations": [],
-        "takeaway_claim_id": "c01"
+          ]
+        }
       }
     },
     {
