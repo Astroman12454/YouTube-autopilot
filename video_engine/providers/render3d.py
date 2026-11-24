@@ -46,9 +46,12 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
         kit = scene.get("_kit3d")
         if not isinstance(kit, dict):
             raise ProviderError("KIT3D scene has no compiled source-backed payload")
-        if kit.get("composition") not in ("KitScene", "WoodlandKitPilot"):
+        if kit.get("composition") in ("KitScene", "WoodlandKitPilot"):
+            return kit["composition"], {**kit["props"], "duration_s": job.duration_s}
+        if kit.get("composition") != "legacy" or kit.get("reason") not in ("existing_legacy_action", "existing_legacy_required_prop", "existing_legacy_catalog"):
             raise ProviderError("KIT3D unsupported composition")
-        return kit["composition"], {**kit["props"], "duration_s": job.duration_s}
+        # A preselected legacy scene keeps its original assets, audio and
+        # rendering path; no retry/fallback after a native render failure.
     st = scene.get("staging") or {}
     # Exportaciones 2D pre-renderizadas por Motion Canvas o DragonBones.
     # El plan de frames es determinista y se integra con Remotion, sin depender de un runtime legado.
