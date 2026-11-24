@@ -20,7 +20,7 @@ from .providers.render3d import build_props, RENDER_DIR
 from .validate import load_storyboard
 
 
-def render_stills(sb: dict, out: Path) -> dict:
+def render_stills(sb: dict, out: Path, *, owner_preview: bool = False) -> dict:
     # The previous stills used *undirected* storyboard data, so a staged
     # last-scene blackout could be invisible to the proof and only discovered
     # after a 40-minute render. Use the same deterministic animation director
@@ -28,7 +28,27 @@ def render_stills(sb: dict, out: Path) -> dict:
     from .animation_director import direct
     sb = copy.deepcopy(sb)
     durations = {sc["scene_id"]: sc["duration_s"] for sc in sb.get("scenes", [])}
-    sb, directed_report = direct(sb, durations, {}, "dread", av3_on=True)
+    words = {}
+    mood = "dread"
+    if owner_preview:
+        from .production_readiness import run as prepare
+        from .preproduction_pacing import benchmark
+        from .shot_pacing import action_time_floor
+        pacing = benchmark(sb)
+        sb, _ = prepare(sb)
+        mood = "mystery"
+        safe = {row["scene_id"]: row["safety_duration_s"]
+                for row in pacing.get("scenes", [])}
+        for sc in sb["scenes"]:
+            sid = sc["scene_id"]
+            text = " ".join(seg["text"] for seg in sb["narration"]["segments"]
+                            if seg["scene_id"] == sid)
+            sc["_text"] = text
+            words[sid] = [[round(i * .24, 3), w] for i, w in enumerate(text.split())]
+            durations[sid] = max(float(safe.get(sid, sc["duration_s"])),
+                                 action_time_floor(sc, len(text.split()) * .24, text))
+            sc["duration_s"] = durations[sid]
+    sb, directed_report = direct(sb, durations, words, mood, av3_on=not owner_preview)
     out.mkdir(parents=True, exist_ok=True)
     entries, pictures, errors = [], [], []
     for scene in sorted(sb.get("scenes") or [], key=lambda x: x["order"]):
@@ -37,19 +57,19 @@ def render_stills(sb: dict, out: Path) -> dict:
         job = VideoJob(scene_id=sid, prompt="", duration_s=duration,
                        extra={"scene": scene, "cast": sb.get("cast") or [],
                               "render_style": (sb.get("style") or {}).get("render_style", "stylized_3d"),
-                              "mood": "dread"})
+                              "mood": mood})
         comp, props = build_props(job)
         params = out / f"{sid}.json"
         params.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
         stamps = [("middle", .5)]
-        if sid == sorted(sb["scenes"], key=lambda x: x["order"])[-1]["scene_id"]:
+        if owner_preview or sid == sorted(sb["scenes"], key=lambda x: x["order"])[-1]["scene_id"]:
             stamps += [("start", .12), ("end", .83)]
         for label, frac in stamps:
             frame = max(0, min(int(duration * 30)-1, round(duration * 30 * frac)))
             image_file = out / f"{sid}_{label}.png"
             cmd = ["npx", "remotion", "still", "src/index.ts", comp,
                    str(image_file), f"--props={params}",
-                   f"--frame={frame}", "--scale=0.25", "--log=error"]
+                   f"--frame={frame}", "--scale=0.35" if owner_preview else "--scale=0.25", "--log=error"]
             if (props.get("animation") or {}).get("atmos") or comp == "Scene3D":
                 cmd += ["--gl=swangle"]
             try:
@@ -95,6 +115,11 @@ def render_stills(sb: dict, out: Path) -> dict:
               "ready_to_proceed": not errors and len(pictures) == len(sb["scenes"]),
               "final_video_produced": False, "publication_authorized": False,
               "warning": "Real directed scene stills; movement, audio and full render require separate QA."}
+    if owner_preview:
+        report["purpose"] = "PRIVATE_OWNER_SCENE_REVIEW"
+        report["owner_approved"] = False
+        report["timing"] = "estimated before neural narration"
+        report["scene_narration"] = {sc["scene_id"]: sc.get("_text", "") for sc in sb["scenes"]}
     (out / "visual_draft_report.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return report
@@ -104,8 +129,9 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("storyboard")
     parser.add_argument("--output-dir", required=True)
+    parser.add_argument("--owner-preview", action="store_true")
     args = parser.parse_args()
-    result = render_stills(load_storyboard(args.storyboard), Path(args.output_dir))
+    result = render_stills(load_storyboard(args.storyboard), Path(args.output_dir), owner_preview=args.owner_preview)
     print(json.dumps({"ready": result["ready_to_proceed"],
                       "errors": result["errors"],
                       "samples": len(result["images"])}))
