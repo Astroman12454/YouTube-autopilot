@@ -41,7 +41,7 @@ function heldProp(g:CanvasRenderingContext2D,kind:PropKind,at:Pt){
   g.stroke();
  }g.restore();
 }
-function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,distance:number,walkWeight:number,gaze:Pt,targetLocal:Pt){
+function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,distance:number,walkWeight:number,gaze:Pt,targetLocal:Pt,travelFacing:number){
  const size=s.look.size??1,life=idle(frame,s.seed),bl=blinkAt(frame,s.seed),a=s.action;
  const phase=actionPhase(a,frame/fps),gesture=phase.gesture;
  if(s.seated!==undefined)phase.seated=clamp(s.seated);
@@ -55,7 +55,7 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
   const ph=((cycle+(side===1?.5:0))%1+1)%1;
   const swing=ph>=.5,stepPhase=swing?(ph-.5)*2:ph*2;
   const local=swing?lerp(-step/2,step/2,M.smooth(stepPhase)):lerp(step/2,-step/2,stepPhase);
-  const foot:Pt=[side*20+walkWeight*local*PIX,-8-walkWeight*(swing?Math.sin(stepPhase*Math.PI)*28:0)];
+  const foot:Pt=[side*20+walkWeight*local*PIX*travelFacing,-8-walkWeight*(swing?Math.sin(stepPhase*Math.PI)*28:0)];
   const hip:Pt=[side*18,-190-bob];
   const knee:Pt=[lerp(hip[0],foot[0],.55)+phase.seated*58*(a.facing??1),-100+drop*.38-(swing?walkWeight*9:0)];
   limb(g,[hip,knee,foot],s.look.trousers??"#39372f",20);
@@ -67,7 +67,7 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
  // continuity rather than changing the entire drawing at a cue.
  for(const side of [-1,1]){
   const shoulder:Pt=[side*37,-319-bob];
-  const wave=Math.sin((cycle+(side===1?0:.5))*2*Math.PI)*32*walkWeight;
+  const wave=Math.sin((cycle+(side===1?0:.5))*2*Math.PI)*32*walkWeight*travelFacing;
   const rest:Arm=[shoulder,[side*50+wave*.55,-270-bob],[side*49+wave,-220-bob]];
   let target:Arm=rest,k=0;
   if(s.action.type==="point"&&side===(gaze[0]<0?-1:1)){
@@ -156,7 +156,11 @@ export const CardActor:React.FC<{spec:CardSpec;frame:number;fps:number}>=({spec,
  const dy=target[1]-y-1.36;
  const norm=Math.hypot(dx,dy)||1,size=spec.look.size??1;
  const local:Pt=[dx*PIX/size,-(target[1]-y)*PIX/size];
- draw(canvas.getContext("2d")!,spec,frame,fps,state.distance,state.walkWeight,[dx/norm,-dy/norm],local);
+ const before=walkPosition(spec.start,spec.action,(frame-1)/fps),after=walkPosition(spec.start,spec.action,(frame+1)/fps);
+ const along=(after[0]-before[0])*Math.cos(yaw)-(after[2]-before[2])*Math.sin(yaw);
+ const total=Math.hypot(after[0]-before[0],after[2]-before[2]);
+ const travelFacing=total>.000001?clamp(along/total,-1,1):1;
+ draw(canvas.getContext("2d")!,spec,frame,fps,state.distance,state.walkWeight,[dx/norm,-dy/norm],local,travelFacing);
  texture.needsUpdate=true;
  const h=H/PIX,w=W/PIX;
  return <group position={state.pos}>
