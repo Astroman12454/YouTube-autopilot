@@ -957,7 +957,10 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
   const hand = (tense ? 2.4 : 1.4) * (Math.sin(frame * 0.13) + 0.6 * Math.sin(frame * 0.31 + 1.3));   // cámara en mano sutil
   const shake = (props.hook && frame < 12 ? Math.sin(frame * 2.7) * (12 - frame) * 1.2 : 0) + hand;
   const flash = interpolate(frame, [0, props.hook ? 6 : 3], [props.hook ? 0.55 : 0.18, 0], { extrapolateRight: "clamp" });
-  const figs = [...props.figures].sort((a, b) => a.z - b.z);
+  // Both rendering modes must honour the stage guard: articulated actors replace
+  // legacy storyboard figures. Otherwise the procedural (AV3-off) path paints
+  // the same cast twice, bypassing every actor collision/placement correction.
+  const figs = props.animation?.replace_figures ? [] : [...props.figures].sort((a, b) => a.z - b.z);
   // decorados detallados con anclajes (Sets2D): desplazamiento de seguimiento y hueco del cuadro descolgado
   const acts = props.animation?.actions ?? [];
   const walkA = acts.find((a) => a.type === "actor_walk" && (a as { scroll?: boolean }).scroll);
@@ -987,7 +990,6 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
   if (anim?.av3) {
     const hide = new Set(anim.hide_items ?? []);
     const spec3 = props.spec ? { ...props.spec, items: (props.spec.items ?? []).filter((it) => !hide.has(it.type)) } : props.spec;
-    const figs3 = anim.replace_figures ? [] : figs;
     const atmos = anim.atmos ?? [];
     const css = (z: number) => `translate(${W / 2 + panX * z + shake}px, ${H * 0.55}px) scale(${z * punch}) translate(${-fx}px, ${-fy}px)`;
     const wakes = (anim.actions ?? []).filter((a) => a.type === "raft_launch" && t >= a.at).map((a) => {
@@ -1041,7 +1043,7 @@ export const Scene2D: React.FC<SceneProps> = (props) => {
           </svg> : null}
           <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
             <g transform={tf(zoomFg)}>
-          {figs3.map((f) => <Person key={f.id} f={f} t={t} total={total} />)}
+          {figs.map((f) => <Person key={f.id} f={f} t={t} total={total} />)}
               {/* personas antes que los muebles delanteros del decorado (mostradores, mesas): quedan detrás de ellos */}
               <WorldActions anim={anim} t={t} layer="fg" />
           {props.setting === "shop_day" && <ShopCounter />}
