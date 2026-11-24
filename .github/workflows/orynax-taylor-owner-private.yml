@@ -1,0 +1,95 @@
+name: ORYNAX — Taylor private owner video
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/orynax-taylor-owner-private.yml
+permissions:
+  contents: read
+concurrency:
+  group: orynax-taylor-owner-private
+  cancel-in-progress: false
+jobs:
+  private-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    env:
+      ORYNAX_EXPERIMENTAL: '1'
+      ORYNAX_PUBLISH_ENABLED: 'NO'
+      ORYNAX_MANUAL_RELEASE_AUTHORIZED: 'NO'
+      CLOUDINARY_UPLOAD_ENABLED: 'NO'
+      ORYNAX_AV3: 'off'
+      ORYNAX_ANIMATION: 'on'
+      ORYNAX_DEPTH: 'off'
+      IMAGE_BUDGET_USD: '0'
+      BUFFER_API_KEY: ''
+      STORY: storyboards/2026-11-24-william-desmond-taylor-1922-01-stickman-en.json
+      EPISODE: 2026-11-24-william-desmond-taylor-1922-01-stickman-en
+      OUT: /tmp/orynax-taylor
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install local planning and rendering dependencies
+        run: |
+          python -m pip install -q -r video_engine/requirements.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core
+      - name: Existing resource preflight before any paid narration
+        run: |
+          set -euo pipefail
+          mkdir -p "$OUT"
+          python -m video_engine.preproduction_gate check "$STORY" --report "$OUT/resource-check.json"
+          python -m video_engine.preproduction_gate authorize "$STORY" --report "$OUT/resource-check.json" --authorization "$OUT/owner-private-start.json" --confirm INICIAR
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: video_engine/render3d/package-lock.json
+      - name: Install local compositor
+        working-directory: video_engine/render3d
+        run: |
+          npm ci --no-audit --no-fund
+          npm run setup:premium2d
+          npx remotion browser ensure
+      - name: Generate owner-requested private video with neural narration
+        timeout-minutes: 48
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          set -euo pipefail
+          python -m video_engine.generator "$STORY" --provider render3d --max-budget 0.02 --runs-dir "$OUT" --start-authorization "$OUT/owner-private-start.json" > "$OUT/render.log" 2>&1 || {
+            tail -n 140 "$OUT/render.log"
+            exit 1
+          }
+          tail -n 60 "$OUT/render.log"
+      - name: Inspect finished file streams for owner handoff
+        if: always()
+        run: |
+          FILM="$OUT/$EPISODE/output/final.mp4"
+          if [ -s "$FILM" ]; then
+            ffprobe -v error -show_streams -show_format -of json "$FILM" > "$OUT/video-probe.json"
+          fi
+      - name: Preserve any usable scenes if production is interrupted
+        if: always()
+        run: |
+          python -m video_engine.private_checkpoint --run-dir "$OUT/$EPISODE" --output-dir "$OUT/private-review" || true
+      - name: Deliver all available visual material and audio privately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORYNAX-TAYLOR-PRIVATE-OWNER-REVIEW
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            /tmp/orynax-taylor/resource-check.json
+            /tmp/orynax-taylor/render.log
+            /tmp/orynax-taylor/video-probe.json
+            /tmp/orynax-taylor/private-review/
+            /tmp/orynax-taylor/*/state.json
+            /tmp/orynax-taylor/*/clips/*.mp4
+            /tmp/orynax-taylor/*/output/
+            /tmp/orynax-taylor/*/work/narration*.wav
+            /tmp/orynax-taylor/*/work/sfx.wav
+            /tmp/orynax-taylor/*/work/music.wav
