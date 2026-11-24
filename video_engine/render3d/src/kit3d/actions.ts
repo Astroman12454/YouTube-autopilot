@@ -111,7 +111,7 @@ export function resolveTrack(start:Vec3,base:CardAct,track:CardAct[]|undefined,t
  }
  if(!previous)return {start,action:{type:"idle",at:0,duration:.1},seated,seatHeight};
  const p=inventory(previous,t,held);
- if((previous.type==="take"||previous.type==="receive")&&actionPhase(previous,t).held)heldId=previous.resourceId;
+ if(["take","receive","give","carry"].includes(previous.type)&&p&&actionPhase(previous,t).held)heldId=previous.resourceId??heldId;
  if(!p)heldId=undefined;
  return {start:origin,action:previous,heldItem:p,heldId,heldSide:side,seated:posture(previous,t,seated),seatHeight};
 }
