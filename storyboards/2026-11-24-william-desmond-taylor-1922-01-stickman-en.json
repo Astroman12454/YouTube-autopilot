@@ -3,7 +3,7 @@
   "content_profile": "true_crime",
   "episode_id": "2026-11-24-william-desmond-taylor-1922-01-stickman-en",
   "language": "en-US",
-  "target_duration_s": 46,
+  "target_duration_s": 58,
   "aspect_ratio": "9:16",
   "case": {
     "case_id": "william-desmond-taylor-1922",
@@ -83,7 +83,7 @@
     },
     {
       "claim_id": "c04",
-      "text": "When officers arrived, people from the film industry were already going through his belongings.",
+      "text": "Police arrived at Taylor's bungalow.",
       "status": "verified_fact",
       "impact": "high",
       "source_ids": [
@@ -129,6 +129,25 @@
         "history",
         "latimes"
       ]
+    },
+    {
+      "claim_id": "c09",
+      "text": "A film actress met him that night, the last person known to have seen him alive.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "dib"
+      ]
+    },
+    {
+      "claim_id": "c10",
+      "text": "People from the film industry were already going through his belongings.",
+      "status": "verified_fact",
+      "impact": "high",
+      "source_ids": [
+        "history",
+        "latimes"
+      ]
     }
   ],
   "cast": [
@@ -136,6 +155,16 @@
       "cast_id": "officer",
       "representation": "generic_figure",
       "description": "Anonymous illustrative adult police officer, not a likeness."
+    },
+    {
+      "cast_id": "director",
+      "representation": "silhouette",
+      "description": "Generic adult film director; no likeness."
+    },
+    {
+      "cast_id": "actress",
+      "representation": "silhouette",
+      "description": "Generic adult actress; no likeness or implied guilt."
     }
   ],
   "style": {
@@ -147,7 +176,7 @@
     "hook_text": "A HOLLYWOOD DIRECTOR WAS MURDERED"
   },
   "narration": {
-    "full_text": "A Hollywood director was murdered in his own home. On February second, nineteen twenty-two, William Desmond Taylor was found dead in Los Angeles. Police had been called about an apparent natural death. When officers arrived, people from the film industry were already going through his belongings. A studio employee removed letters from the house and destroyed them. The murder triggered a wave of newspaper coverage across North America. Despite years of speculation, no one was ever prosecuted. William Desmond Taylor's murder remains unsolved.",
+    "full_text": "A Hollywood director was murdered in his own home. On February second, nineteen twenty-two, William Desmond Taylor was found dead in Los Angeles. A film actress met him that night, the last person known to have seen him alive. Police had been called about an apparent natural death. Police arrived at Taylor's bungalow. People from the film industry were already going through his belongings. A studio employee removed letters from the house and destroyed them. The murder triggered a wave of newspaper coverage across North America. Despite years of speculation, no one was ever prosecuted. William Desmond Taylor's murder remains unsolved.",
     "segments": [
       {
         "scene_id": "s01",
@@ -165,41 +194,55 @@
       },
       {
         "scene_id": "s03",
+        "text": "A film actress met him that night, the last person known to have seen him alive.",
+        "claim_ids": [
+          "c09"
+        ]
+      },
+      {
+        "scene_id": "s04",
         "text": "Police had been called about an apparent natural death.",
         "claim_ids": [
           "c03"
         ]
       },
       {
-        "scene_id": "s04",
-        "text": "When officers arrived, people from the film industry were already going through his belongings.",
+        "scene_id": "s05",
+        "text": "Police arrived at Taylor's bungalow.",
         "claim_ids": [
           "c04"
         ]
       },
       {
-        "scene_id": "s05",
+        "scene_id": "s06",
+        "text": "People from the film industry were already going through his belongings.",
+        "claim_ids": [
+          "c10"
+        ]
+      },
+      {
+        "scene_id": "s07",
         "text": "A studio employee removed letters from the house and destroyed them.",
         "claim_ids": [
           "c05"
         ]
       },
       {
-        "scene_id": "s06",
+        "scene_id": "s08",
         "text": "The murder triggered a wave of newspaper coverage across North America.",
         "claim_ids": [
           "c06"
         ]
       },
       {
-        "scene_id": "s07",
+        "scene_id": "s09",
         "text": "Despite years of speculation, no one was ever prosecuted.",
         "claim_ids": [
           "c07"
         ]
       },
       {
-        "scene_id": "s08",
+        "scene_id": "s10",
         "text": "William Desmond Taylor's murder remains unsolved.",
         "claim_ids": [
           "c08"
@@ -389,6 +432,102 @@
     {
       "scene_id": "s03",
       "order": 3,
+      "duration_s": 7,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrative meeting of two anonymous adults, no invented conversation or suspect implication.",
+      "visual_prompt": "Two anonymous adults meeting in a generic period parlor, sober historical stickman illustration. No facial likeness or specific conversation.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c09"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Illustrative 1922 parlor",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "period_parlor",
+        "camera": "hold",
+        "figures": [
+          {
+            "cast_id": "director",
+            "start": [
+              -0.55,
+              0.12
+            ]
+          },
+          {
+            "cast_id": "actress",
+            "start": [
+              0.55,
+              0.12
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "figures"
+        },
+        "visual_action": {
+          "type": "actor_meet",
+          "claim_id": "c09",
+          "trigger": "met",
+          "source_checked": true
+        }
+      },
+      "visual_requirements": {
+        "recipe": "period_parlor",
+        "props": [],
+        "cast_ids": [
+          "director",
+          "actress"
+        ],
+        "actions": [
+          "actor_meet"
+        ],
+        "sound_cues": [
+          "low_hum"
+        ],
+        "evidence_claim_ids": [
+          "c09"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "A film actress met him that night, the last person known to have seen him alive.",
+            "claim_ids": [
+              "c09"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "actor_action",
+                "id": "actor_meet",
+                "claim_id": "c09",
+                "trigger": "met"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
       "duration_s": 5,
       "required": true,
       "shot_type": "reconstruction_3d",
@@ -459,8 +598,8 @@
       }
     },
     {
-      "scene_id": "s04",
-      "order": 4,
+      "scene_id": "s05",
+      "order": 5,
       "duration_s": 7,
       "required": true,
       "shot_type": "reconstruction_3d",
@@ -505,7 +644,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "When officers arrived, people from the film industry were already going through his belongings.",
+            "quote": "Police arrived at Taylor's bungalow.",
             "claim_ids": [
               "c04"
             ],
@@ -551,16 +690,16 @@
       }
     },
     {
-      "scene_id": "s05",
-      "order": 5,
-      "duration_s": 6,
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 5,
       "required": true,
       "shot_type": "evidence_board",
       "character_action": "Reveal documented fact, no fabricated original material.",
       "visual_prompt": "Sober ORYNAX historical documentary typography and ink illustration, 1922. Source-backed graphic, not a facsimile.",
       "evidence_basis": {
         "claim_ids": [
-          "c05"
+          "c10"
         ],
         "reconstruction_type": "illustrative"
       },
@@ -583,29 +722,29 @@
         "items": [
           {
             "type": "note",
-            "text": "LETTERS REMOVED AND DESTROYED"
+            "text": "SCENE ALREADY DISTURBED"
           }
         ],
         "links": []
       },
       "narrative_evidence": {
         "objective": "reveal",
-        "idea": "Reveal the verified fact at the spoken cue.",
+        "idea": "Reveal the verified fact.",
         "preferred_module": "document_reveal",
         "nodes": [
           {
             "id": "n_fact",
             "kind": "document",
-            "claim_id": "c05",
-            "label": "LETTERS REMOVED AND DESTROYED",
+            "claim_id": "c10",
+            "label": "SCENE ALREADY DISTURBED",
             "meta": {
               "document_type": "DOCUMENTED FACT",
-              "source_label": "Dictionary of Irish Biography"
+              "source_label": "Historical reporting"
             }
           }
         ],
         "relations": [],
-        "takeaway_claim_id": "c05"
+        "takeaway_claim_id": "c10"
       },
       "visual_requirements": {
         "props": [],
@@ -614,6 +753,68 @@
         "sound_cues": [
           "paper",
           "pin"
+        ],
+        "evidence_claim_ids": [
+          "c10"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "People from the film industry were already going through his belongings.",
+            "claim_ids": [
+              "c10"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "evidence_node",
+                "id": "n_fact",
+                "claim_id": "c10",
+                "trigger": "going through"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 6,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Camera reveals a symbolic sealed envelope representing the documented missing correspondence, not an original letter.",
+      "visual_prompt": "Historical period desk with a generic sealed envelope, no readable writing or fabricated original material.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c05"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "Illustrative early twentieth-century desk",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "visual_requirements": {
+        "recipe": "letter_desk",
+        "props": [
+          "sealed_envelope"
+        ],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "low_hum"
         ],
         "evidence_claim_ids": [
           "c05"
@@ -629,19 +830,29 @@
             "anchors": [
               {
                 "function": "physical_detail",
-                "kind": "evidence_node",
-                "id": "n_fact",
+                "kind": "prop",
+                "id": "sealed_envelope",
                 "claim_id": "c05",
                 "trigger": "letters"
               }
             ]
           }
         ]
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "letter_desk",
+        "camera": "dolly_in",
+        "figures": [],
+        "props": [],
+        "brief": {
+          "primary_subject": "sealed_envelope"
+        }
       }
     },
     {
-      "scene_id": "s06",
-      "order": 6,
+      "scene_id": "s08",
+      "order": 8,
       "duration_s": 5,
       "required": true,
       "shot_type": "evidence_board",
@@ -729,8 +940,8 @@
       }
     },
     {
-      "scene_id": "s07",
-      "order": 7,
+      "scene_id": "s09",
+      "order": 9,
       "duration_s": 6,
       "required": true,
       "shot_type": "evidence_board",
@@ -818,8 +1029,8 @@
       }
     },
     {
-      "scene_id": "s08",
-      "order": 8,
+      "scene_id": "s10",
+      "order": 10,
       "duration_s": 5,
       "required": true,
       "shot_type": "evidence_board",
