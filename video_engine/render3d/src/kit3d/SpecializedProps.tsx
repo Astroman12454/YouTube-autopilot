@@ -5,7 +5,7 @@ import {PaintedBox,WindowFrame} from "./Environment";
 const B:React.FC<{p:Vec3;s:Vec3;c:string}>=({p,s,c})=><mesh position={p} castShadow receiveShadow><boxGeometry args={s}/><meshToonMaterial color={c}/></mesh>;
 const C:React.FC<{p:Vec3;r:number;h:number;c:string;rot?:Vec3}>=({p,r,h,c,rot=[0,0,0]})=><mesh position={p} rotation={rot} castShadow receiveShadow><cylinderGeometry args={[r,r,h,16]}/><meshToonMaterial color={c}/></mesh>;
 const S:React.FC<{p:Vec3;s:Vec3;c:string}>=({p,s,c})=><mesh position={p} scale={s} castShadow><icosahedronGeometry args={[1,1]}/><meshToonMaterial color={c}/></mesh>;
-export const SPECIAL_MODELS=["train_carriage","city_bus","rail_tracks","luggage_trolley","hotel_luggage_cart","streetlamp","gas_streetlamp","tree","pine","bush","rock","fence","farmhouse","wood_cabin","period_shopfront","hospital_bed","privacy_screen","warehouse_rack","counter","kitchen_sink","barn_beam","barn_crossbeam","hay_bale","garage_shutter","garage_workbench","sofa","church_pew","podium","diner_booth","cinema_seats","tent","microscope","typewriter","cash_register","chess_table","early_public_call_box","marquee","fingerprint_kit","evidence_bag","map_pinned"] as const;
+export const SPECIAL_MODELS=["train_carriage","city_bus","rail_tracks","luggage_trolley","hotel_luggage_cart","streetlamp","gas_streetlamp","tree","pine","bush","rock","fence","farmhouse","wood_cabin","period_shopfront","hospital_bed","privacy_screen","warehouse_rack","counter","kitchen_sink","barn_beam","barn_crossbeam","hay_bale","garage_shutter","garage_workbench","sofa","church_pew","podium","diner_booth","cinema_seats","tent","microscope","typewriter","cash_register","chess_table","early_public_call_box","marquee","fingerprint_kit","evidence_bag","map_pinned","poster"] as const;
 const Rail:React.FC<{length?:number;gauge?:number}>=({length=12,gauge=1.42})=> <group>
  {[-gauge/2,gauge/2].map(z=><B key={z} p={[0,.11,z]} s={[length,.11,.08]} c="#777b7c"/>)}
  {Array.from({length:Math.max(1,Math.floor(length/.5))},(_,i)=><B key={i} p={[-length/2+.25+i*.5,.04,0]} s={[.21,.08,gauge+.53]} c="#64513b"/>)}
@@ -134,6 +134,12 @@ export const SpecializedProp:React.FC<{kind:string;distance?:number;cue?:Machine
  <mesh position={[0,.008,0]} rotation={[-Math.PI/2,0,0]} receiveShadow><planeGeometry args={[.25,.34]}/><meshStandardMaterial color="#d8ded6" transparent opacity={.62} roughness={.38} side={2}/></mesh>
  <B p={[0,.016,-.15]} s={[.25,.008,.021]} c="#a5ada0"/>
  <B p={[.065,.018,.06]} s={[.08,.004,.07]} c="#e7ddc8"/>
+ </group>;
+ if(k==="poster")return <group rotation={[0,0,-.025]}>
+ <B p={[0,0,0]} s={[.57,.76,.018]} c="#ded3b7"/>
+ <B p={[0,.25,.012]} s={[.42,.072,.008]} c="#514c42"/>
+ <B p={[0,-.015,.013]} s={[.40,.36,.009]} c="#887361"/>
+ {Array.from({length:3},(_,i)=><B key={i} p={[0,-.25+i*.038,.013]} s={[.37-i*.035,.012,.008]} c="#7d7161"/>)}
  </group>;
  if(k==="map_pinned")return <group>
  <B p={[0,0,0]} s={[1.22,.84,.035]} c="#d0c4a8"/>
