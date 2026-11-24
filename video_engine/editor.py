@@ -186,7 +186,7 @@ def bed_filter(vdur: float, idx: int) -> str:
             f"afade=t=in:d=1.5,afade=t=out:st={max(vdur - 2, 0):.3f}:d=2[bed{idx}]")
 
 
-MUSIC_BELOW_VOICE_LU = 10.0   # la música (antes del ducking) 10 LU por debajo de la voz → en pausas se oye clara
+MUSIC_BELOW_VOICE_LU = 15.0   # la música (antes del ducking) 10 LU por debajo de la voz → en pausas se oye clara
 DUCK = "threshold=0.03:ratio=2.5:attack=25:release=300"   # bajo la voz baja ~5 dB más (medido: ≈ −17,5 LU bajo la voz; en pausas ≈ −11 LU)
 
 
@@ -272,7 +272,7 @@ def final_mix(video: Path, narration: Path, subs_ass: Path | None, dest: Path, n
                     f"[mus0][nar3]sidechaincompress={DUCK}[mus];")
         mix.append("[mus]")
     afilter += (f"{''.join(mix)}amix=inputs={len(mix)}:duration=first:normalize=0,"
-                f"loudnorm=I={lufs}:TP=-1.5:LRA=11,"
+                f"loudnorm=I={lufs}:TP=-2.0:LRA=11,"
                 # loudnorm en una pasada puede pasarse del pico, sobre todo con efectos transitorios (pasos, golpes);
                 # limitador final a −3,6 dBFS: el AAC añade 1–2 dB de pico en transitorios tipo ruido; así el pico verdadero queda < −1 dBTP (puerta A01)
                 # (el limitador actúa sobre la señal sobremuestreada a 192 kHz de loudnorm: así ve los picos entre muestras)
