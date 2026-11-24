@@ -50,7 +50,7 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
  const crouch=clamp(s.crouched??(a.type==="crouch"?phase.seated/.66:0));
  if(a.type==="crouch"&&s.seated===undefined)phase.seated=0;
  // Lower the torso modestly when reaching toward a low supported object.
- const reachDown=["take","write","phone","open_fixture"].includes(a.type)?clamp((targetLocal[1]+215)/85,0,1)*36*gesture*(a.type==="take"||a.type==="phone"?1-phase.lift:1):0;
+ const reachDown=["take","write","phone","open_fixture","place"].includes(a.type)?clamp((targetLocal[1]+215)/85,0,1)*36*gesture*(a.type==="take"||a.type==="phone"?1-phase.lift:1):0;
  const drop=phase.seated*Math.max(0,190-(a.seatHeight??s.seatHeight??.49)*PIX/size)+crouch*96+reachDown;
  g.clearRect(0,0,W,H);g.save();g.translate(W/2,BASE);g.scale(size,size);g.lineCap="round";g.lineJoin="round";
  // The step cycle follows ACTUAL world travel. Each stance foot moves
@@ -108,19 +108,20 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
    const dx=end[0]-shoulder[0],dy=end[1]-shoulder[1],d=Math.hypot(dx,dy)||1,reach=Math.min(1,108/d);
    const hand:Pt=[shoulder[0]+dx*reach,shoulder[1]+dy*reach];
    target=[shoulder,[lerp(shoulder[0],hand[0],.55)+side*8,lerp(shoulder[1],hand[1],.55)+12],hand];k=gesture;
-  }else if(side===handSide&&["take","phone","write","open_door","open_fixture","handshake","give","receive","carry"].includes(a.type)){
+  }else if(side===handSide&&["take","phone","write","open_door","open_fixture","handshake","give","receive","carry","place"].includes(a.type)){
    let grip:Pt=targetLocal;
    if(a.type==="take")grip=mix(targetLocal,[side*50,-230-bob],phase.lift);
-   if(a.type==="phone")grip=mix(targetLocal,[side*61,-400-bob],phase.lift);
+   if(a.type==="phone")grip=mix(targetLocal,[side*61,-400-bob],M.smooth(clamp((phase.u-.40)/.20))*(1-M.smooth(clamp((phase.u-.69)/.19))));
+   if(a.type==="place")grip=phase.u<.62?mix(carryGoal(side,bob),targetLocal,M.smooth(clamp(phase.u/.62))):mix(targetLocal,rest[2],M.smooth(clamp((phase.u-.62)/.38)));
    if(a.type==="write")grip=[targetLocal[0]+Math.sin(phase.u*36)*6*gesture,targetLocal[1]];
    if(a.type==="carry")grip=carryGoal(side,bob);
    if(a.type==="give"||a.type==="receive")grip=transferGoal(side,bob,targetLocal,phase.u,a.type==="receive");
    const dx=grip[0]-shoulder[0],dy=grip[1]-shoulder[1],d=Math.hypot(dx,dy)||1,reach=Math.min(1,108/d);
    const end:Pt=[shoulder[0]+dx*reach,shoulder[1]+dy*reach];
    const elbow:Pt=[lerp(shoulder[0],end[0],.52)-side*9,lerp(shoulder[1],end[1],.52)+15];
-   target=[shoulder,elbow,end];k=["carry","give","receive"].includes(a.type)?1:gesture;
+   target=[shoulder,elbow,end];k=["carry","give","receive","place"].includes(a.type)?1:gesture;
   }
-  if(s.heldItem&&side===handSide&&k===0){target=[shoulder,[side*46,-270-bob],carryGoal(side,bob)];k=1;}
+  if(s.heldItem&&side===handSide&&k===0&&a.type!=="place"){target=[shoulder,[side*46,-270-bob],carryGoal(side,bob)];k=1;}
   return {goal:armMix(rest,target,k)[2],k};
 
   }
@@ -149,8 +150,8 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
   g.save();g.translate(0,-276-bob);g.scale(.7+.3*gesture,.7+.3*gesture);g.fillStyle="#e7ddc5";g.strokeStyle=LINE;g.lineWidth=3;g.fillRect(-46,-26,92,56);g.strokeRect(-46,-26,92,56);for(let i=0;i<4;i++){g.fillStyle="#928a79";g.fillRect(-37,-17+i*10,72,2);}g.restore();
  }
  if(held&&a.type!=="read"){
-  const direct=phase.held&&["take","carry","phone","write","give","receive"].includes(a.type)?a.prop??(a.type==="phone"?"receiver":a.type==="write"?"pen":a.type==="carry"?"briefcase":undefined):undefined;
-  const kind=direct??s.heldItem;if(kind){heldProp(g,kind,held);ellipse(g,held[0],held[1],6,8,"#e9d4b9",1.5);}
+  const direct=phase.held&&["take","carry","phone","write","give","receive","place"].includes(a.type)?a.prop??(a.type==="phone"?"receiver":a.type==="write"?"pen":a.type==="carry"?"briefcase":undefined):undefined;
+  const kind=(a.type==="place"&&!phase.held)?undefined:direct??s.heldItem;if(kind){heldProp(g,kind,held);ellipse(g,held[0],held[1],6,8,"#e9d4b9",1.5);}
  }
  const gazeBlend=s.poseBlend??1,oldGesture=s.priorAction?actionPhase(s.priorAction,s.priorAt??a.at).gesture:0;
  const eyes=mix([priorGaze[0]*oldGesture,priorGaze[1]*oldGesture],[gaze[0]*gesture,gaze[1]*gesture],s.priorAction?gazeBlend:1);
