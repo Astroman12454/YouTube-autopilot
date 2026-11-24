@@ -252,6 +252,7 @@ def compile_episode(sb,durations):
                 typ=ACTIONS[a["type"]]
                 if typ=="write" and _typing(st,a):typ="type"
                 if typ=="give" and a.get("_partner"):typ="receive"
+                if typ=="talk" and a.get("_partner"):typ="listen"
                 at=max(0,min(float(a.get("at",0)),max(0,d-.35)))
                 dur=max(.1,min(float(a.get("dur",.8)),d-at))
                 action={"type":typ,"at":at,"duration":dur}
@@ -263,9 +264,9 @@ def compile_episode(sb,durations):
                     if recipe=="hollow_woodland":action["target"]=[2.15,1.66,-.25]
                     elif a.get("ox") is not None:action["target"]=[(float(a["ox"])-.5)*7,1.45,-1.0]
                     else:raise ValueError(f"{sid}: no authored 3D target")
-                if typ in ("talk","handshake","give","receive"):
+                if typ in ("talk","listen","handshake","give","receive"):
                     if len(ordered)!=2:raise ValueError(f"{sid}: paired interaction needs exactly two cast members")
-                    action["target"]=[0,1.26,.5] if typ!="talk" else [(-.46 if i else .46) if paired else (-.95+(1-i)*1.8),1.5,.5]
+                    action["target"]=[0,1.26,.5] if typ not in ("talk","listen") else [(-.46 if i else .46) if paired else (-.95+(1-i)*1.8),1.5,.5]
                     action["facing"]=1 if i==0 else -1
                     if a.get("partner_cast_id"):action["partnerId"]=a["partner_cast_id"]
                     if typ in ("give","receive"):
