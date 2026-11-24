@@ -306,7 +306,18 @@ function actorPoint(a: AA, t: number) {
   const u = Math.max(0, t - a.at), raise = out(seg(u, 0, 0.5));
   const pose = standPose(t, [{ ang: [8, 14] }, { ang: [lerp(-4, 84, raise), lerp(14, 4, raise)] }]);
   pose.lean = 4 + 4 * raise;
-  return <Actor pose={pose} look={lookOf(a)} expr={raise > 0.5 ? "focused" : "neutral"} gaze={[1, -0.1]} t={t} seed={seed} x={x} y={y} s={s} face={face} />;
+  let gaze: [number,number] = [1,-.1];
+  if (a.ox != null && a.oy != null) {
+    const shoulder=solve(pose).arms[1].s;
+    const dx=((a.ox*W-x)*face)/s-shoulder[0];
+    const dy=(a.oy*H-y)/s-shoulder[1];
+    const len=Math.max(1,Math.hypot(dx,dy));
+    const rest=solve(standPose(t)).arms[1].hd;
+    pose.arms[1]={ik:[lerp(rest[0],shoulder[0]+190*dx/len,raise),
+                       lerp(rest[1],shoulder[1]+190*dy/len,raise)],bend:1};
+    gaze=[1,Math.max(-.8,Math.min(.8,dy/len))];
+  }
+  return <Actor pose={pose} look={lookOf(a)} expr={raise > 0.5 ? "focused" : "neutral"} gaze={gaze} t={t} seed={seed} x={x} y={y} s={s} face={face} />;
 }
 
 /* ------------------------------------------------------------------ leer un periódico o informe */
