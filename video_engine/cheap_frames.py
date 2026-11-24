@@ -51,6 +51,7 @@ def render_stills(sb: dict, out: Path, *, owner_preview: bool = False) -> dict:
     sb, directed_report = direct(sb, durations, words, mood, av3_on=not owner_preview)
     out.mkdir(parents=True, exist_ok=True)
     entries, pictures, errors = [], [], []
+    delivered_cast = {}
     for scene in sorted(sb.get("scenes") or [], key=lambda x: x["order"]):
         sid = scene["scene_id"]
         duration = float(scene["duration_s"])
@@ -59,6 +60,19 @@ def render_stills(sb: dict, out: Path, *, owner_preview: bool = False) -> dict:
                               "render_style": (sb.get("style") or {}).get("render_style", "stylized_3d"),
                               "mood": mood})
         comp, props = build_props(job)
+        if owner_preview:
+            required = set((scene.get("visual_requirements") or {}).get("cast_ids") or [])
+            animation = props.get("animation") or {}
+            ids = {a.get("cast_id") for a in animation.get("actions", [])
+                   if a.get("cast_id")}
+            ids.update(a.get("partner_cast_id") for a in animation.get("actions", [])
+                       if a.get("partner_cast_id"))
+            if not animation.get("replace_figures"):
+                ids.update(f.get("id") for f in props.get("figures", []) if f.get("id"))
+            delivered_cast[sid] = sorted(ids)
+            print(f"[owner-preview] {sid}: required={sorted(required)} delivered={sorted(ids)}", flush=True)
+            if len(required) >= 3 and not required <= ids:
+                errors.append(f"{sid}: ensemble members missing in final render props: {sorted(required-ids)}")
         params = out / f"{sid}.json"
         params.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
         stamps = [("middle", .5)]
@@ -118,6 +132,7 @@ def render_stills(sb: dict, out: Path, *, owner_preview: bool = False) -> dict:
     if owner_preview:
         report["purpose"] = "PRIVATE_OWNER_SCENE_REVIEW"
         report["owner_approved"] = False
+        report["delivered_cast"] = delivered_cast
         report["timing"] = "estimated before neural narration"
         report["scene_narration"] = {sc["scene_id"]: sc.get("_text", "") for sc in sb["scenes"]}
     (out / "visual_draft_report.json").write_text(
