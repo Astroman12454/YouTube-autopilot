@@ -261,11 +261,11 @@
     "hook_text": "ONE CALL. A STREET THAT DID NOT EXIST."
   },
   "narration": {
-    "full_text": "A phone call began the mystery. Wallace reached his chess club. The message was written on an envelope. The caller used the name Qualtrough. The address: 25 Menlove Gardens East. Wallace wrote it in his diary. Wallace went looking for Menlove Gardens East. But that street did not exist. Wallace arrived home. He found Julia had been murdered. Police traced the call to a public telephone box. Four hundred yards from Wallace's home. Wallace stood trial for murder. Convicted in April 1931. In May, his conviction was overturned. Julia's murder remains unsolved. Who made the call? Who killed her?",
+    "full_text": "A phone call changed everything. Wallace reached his chess club. The message was written on an envelope. The caller used the name Qualtrough. The address: 25 Menlove Gardens East. Wallace wrote it in his diary. Wallace went looking for Menlove Gardens East. But that street did not exist. Wallace arrived home. He found Julia had been murdered. Police traced the call to a telephone box. Four hundred yards from Wallace's home. Wallace stood trial for murder. Convicted in April 1931. In May, his conviction was overturned. Julia's murder remains unsolved. Who made the call? Who killed her?",
     "segments": [
       {
         "scene_id": "s01",
-        "text": "A phone call began the mystery.",
+        "text": "A phone call changed everything.",
         "claim_ids": [
           "c02"
         ]
@@ -335,7 +335,7 @@
       },
       {
         "scene_id": "s11",
-        "text": "Police traced the call to a public telephone box.",
+        "text": "Police traced the call to a telephone box.",
         "claim_ids": [
           "c08"
         ]
@@ -425,7 +425,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "A phone call began the mystery.",
+            "quote": "A phone call changed everything.",
             "claim_ids": [
               "c02"
             ],
@@ -1281,7 +1281,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "Police traced the call to a public telephone box.",
+            "quote": "Police traced the call to a telephone box.",
             "claim_ids": [
               "c08"
             ],
@@ -1396,7 +1396,7 @@
       "duration_s": 3.2,
       "required": true,
       "shot_type": "reconstruction_3d",
-      "character_action": "Source-linked illustrative action only; no perpetrator identity claim.",
+      "character_action": "Source-confirmed 1931 trial illustrated by a generic anonymous person sitting in a period courtroom; seated posture is illustrative, not a claim about Wallace's exact historic seat.",
       "visual_prompt": "1931 courtroom with anonymous male silhouette attending a source-confirmed trial. No fabricated jury verdict documents, individual judge identity or asserted historical seating.",
       "evidence_basis": {
         "claim_ids": [
@@ -1476,6 +1476,10 @@
           "claim_id": "c17",
           "trigger": "stood trial",
           "source_checked": true
+        },
+        "actor_action": {
+          "type": "actor_sit",
+          "kind": "sit_down"
         }
       }
     },
