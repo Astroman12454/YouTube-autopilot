@@ -17,14 +17,14 @@ def script():
     return json.loads(SB.read_text(encoding="utf-8"))
 
 
-def test_real_voice_benchmark_would_not_approve_original_120_word_script():
+def test_longer_script_can_use_extended_duration_without_forced_cutting():
     sb=script()
     for seg in sb["narration"]["segments"]:
         seg["text"] += " The historical investigation continued with several further documented details."
     r=benchmark(sb)
-    assert not r["ready_for_voice"]
     assert r["safety_total_s"] > 60
-    assert {f["code"] for f in r["blocking"]} == {"VOICE_PACING_FORECAST_OVER_LIMIT"}
+    assert r["max_video_s"] == 120
+    assert r["ready_for_voice"] == (r["safety_total_s"] <= r["max_video_s"])
 
 
 def test_revised_script_fits_real_empirical_reading_budget_with_10pct_slack():

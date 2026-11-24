@@ -30,7 +30,7 @@
     "target_duration_s": {
       "type": "number",
       "minimum": 25,
-      "maximum": 60
+      "maximum": 120
     },
     "aspect_ratio": {
       "const": "9:16"

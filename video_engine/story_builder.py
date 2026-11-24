@@ -123,11 +123,12 @@ def build(script: dict, plan: dict) -> dict:
     words = sum(len(s["text"].split()) for s in sentences)
     return {
         "schema_version": "1.3.0", "content_profile": "true_crime", "episode_id": plan["episode_id"],
-        "language": "en-US", "target_duration_s": max(30, min(60, round(words / 2.3))), "aspect_ratio": "9:16",
+        "language": "en-US", "target_duration_s": max(30, min(120, round(words / 2.3))), "aspect_ratio": "9:16",
         "case": case, "persons": plan.get("persons", []), "sources": sources, "claims": claims,
         "cast": plan.get("cast", script.get("cast", [])),
         "style": {"look": LOOK, "render_style": plan.get("render_style", "ai_illustrated"), "music": plan.get("music", "auto"),
-                  "violence_level": "none", "global_negative": NEGATIVE},
+                  "violence_level": "none", "global_negative": NEGATIVE,
+                  **({"stickman_profile": plan.get("stickman_profile", "crime_noir")} if plan.get("render_style") == "stickman_2d" else {})},
         "narration": {"full_text": " ".join(s["text"] for s in sentences), "segments": segments},
         "scenes": scenes,
         "audio": {"use_clip_ambient": False, "ambient_library_tags": [], "music": {"enabled": False, "track_id": None, "license_ref": None}},

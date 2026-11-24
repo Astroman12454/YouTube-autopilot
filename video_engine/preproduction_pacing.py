@@ -3,7 +3,7 @@
 The earlier Julia test spent a voice call only to discover a 70.18s cut.
 An observed 15-scene recording now provides per-shot empirical rates.
 This does NOT predict the exact future TTS duration; actual WAV + verified
-Whisper timing remain hard blockers. It catches unavoidable (>60s) plans
+Whisper timing remain hard blockers. It catches plans exceeding the configured technical limit
 BEFORE the next charge using REAL scene narration + sourced reading holds.
 """
 from __future__ import annotations
@@ -34,7 +34,8 @@ def benchmark(sb: dict) -> dict:
             raise ValueError("unsupported empirical voice benchmark")
         rates = {s["scene_id"]: s for s in doc["scenes"]}
         multiplier = float(doc.get("safety_multiplier") or 1.10)
-        limit = float(doc.get("max_total_s") or 60)
+        from .config import load_config
+        limit = float(load_config()["output"]["max_duration_s"])
         if not 1.0 <= multiplier <= 1.35 or limit < 25:
             raise ValueError("invalid benchmark safety/maximum policy")
         by_scene = {}
@@ -76,11 +77,11 @@ def benchmark(sb: dict) -> dict:
                 "code":"VOICE_PACING_FORECAST_OVER_LIMIT",
                 "scene_id":"episode",
                 "detail":f"Estimated safety voice+evidence edit {stressed_total:.2f}s exceeds {limit:.0f}s",
-                "fix":"Shorten the verified script or recompose genuine reading needs; no TTS yet."})
+                "fix":"Split into coherent episodes if necessary; preserve verified information and natural speech."})
         else:
             result["review"].append({
                 "code":"VOICE_FORECAST_NOT_GUARANTEE","scene_id":"episode",
-                "detail":"Measured TTS and actual readable shots can vary; stop before rendering if they exceed 60s."})
+                "detail":f"Actual speech and reading time may vary; allow natural timing up to {limit:.0f}s."})
     except (OSError, ValueError, TypeError, KeyError, IndexError) as exc:
         result["blocking"].append({
             "code":"VOICE_PACING_FORECAST_INVALID","scene_id":"episode",

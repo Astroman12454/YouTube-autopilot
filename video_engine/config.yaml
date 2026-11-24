@@ -7,7 +7,7 @@ output:
   loudness_lufs: -13   # dialogue-first social mix; retain true-peak protection
   burn_subtitles: false   # subtítulos solo como .srt aparte (cada app ofrece los suyos)
   min_duration_s: 25
-  max_duration_s: 60
+  max_duration_s: 120
 
 providers:
   # Precios en USD por segundo de vídeo generado. Fuentes en video_engine/README.md.

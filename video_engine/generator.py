@@ -233,11 +233,11 @@ def audio_led_timing(sb, plan, cfg, run_dir, allow_fallback, log, state, manifes
         sp.timeline_s = pace.duration_s
         decisions.append(pace.to_dict())
     plan.video_seconds = round(sum(sp.timeline_s for sp in plan.scenes), 2)
-    limit = float(cfg.get("output", {}).get("max_duration_s") or 60.0)
+    limit = float(cfg.get("output", {}).get("max_duration_s") or 120.0)
     if plan.video_seconds > limit + 1e-7:
         raise RuntimeError(
             f"SHOT_PACING_EXCEEDS_TOTAL: {plan.video_seconds:.2f}s exceeds "
-            f"maximum {limit:.0f}s; edit/split narration rather than speed up "
+            f"technical maximum {limit:.0f}s; split into coherent episodes rather than speed up "
             "the voice or remove essential reading time")
     manifest["timing"] = {"mode": "audio_led", "voice": used,
                           "alignment_method": method,
