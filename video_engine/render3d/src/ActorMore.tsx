@@ -134,11 +134,26 @@ function actorSit(a: AX, t: number) {
   const pose = lerpPose(standPose(t, standArms), sitPose(sitArms, 8), k);
   pose.lean += 26 * Math.sin(Math.PI * k0);                                          // se echa hacia delante al cambiar de postura
   pose.legs = pose.legs.map(([th, kn]) => [th, Math.min(-3, kn)]) as Pose["legs"];
+  // Fit the seated pelvis to the real chair seat, with feet grounded.
+  const cs = a.chair_scale ?? s;
+  const seat = a.chair_scale != null ? 120*cs : 160*s;
+  if (k > 0) {
+    const sitting = sitPose(sitArms,8);
+    let best = sitting.legs, err = Infinity;
+    for(let thigh=70;thigh<=115;thigh+=2) {
+      const legs:Pose["legs"]=[[thigh,-90],[thigh-4,-86]];
+      const hip = -solve({...sitting,legs}).pelvis[1]*s;
+      if(Math.abs(hip-seat)<err){err=Math.abs(hip-seat);best=legs;}
+    }
+    pose.legs=lerpPose(standPose(t,standArms),{...sitting,legs:best},k).legs;
+  }
   const done = t > a.at + (a.dur ?? 1.3);
   const expr = a.expr ?? (a.kind === "stand_up" ? "focused" : "nervous");
   return (
     <g>
-      <g transform={`translate(${x} ${y}) scale(${s * face} ${s})`}><Chair /></g>
+      <g transform={`translate(${x} ${y}) scale(${cs * face} ${cs})`}>
+        {a.chair_scale != null ? <g stroke={INK} strokeWidth={5} fill={a.chair_color ?? "#5b3b22"}><rect x={-60} y={-120} width={120} height={20}/><rect x={-60} y={-260} width={20} height={160}/><rect x={-56} y={-100} width={14} height={100}/><rect x={42} y={-100} width={14} height={100}/></g> : <Chair />}
+      </g>
       <Actor pose={pose} look={lookOf(a)} expr={expr} gaze={done ? glanceAt(t, seed) : [1, 0.3]} t={t} seed={seed} x={x} y={y} s={s} face={face} />
     </g>
   );

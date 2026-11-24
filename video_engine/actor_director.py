@@ -186,6 +186,23 @@ def _anchors(sc: dict) -> dict:
 SAFE_X = (0.24, 0.76)   # zona segura horizontal: con los zooms de cámara (hasta ~1,35) el personaje sigue entero
 
 
+def _bind_chair(a: dict, st: dict, hide: set) -> None:
+    """Use the authored chair instead of creating a second chair."""
+    chairs = [it for it in (st.get("spec") or {}).get("items", [])
+              if it.get("type") == "chair" and it.get("layer") in ("back", "mid")]
+    if len(chairs) != 1:
+        return
+    chair = chairs[0]
+    gy, ls = LAYER[chair["layer"]]
+    cs = ls * max(.5,min(1.8,float(chair.get("scale") or 1)))
+    x = float(chair.get("x", .5))
+    if not .24 <= x <= .76 or not 100 <= 120*cs/float(a.get("scale") or 1) <= 180:
+        return
+    a.update(x=x,y=gy/H,chair_scale=cs,chair_color=chair.get("color") or "#5b3b22",
+             face=-1 if chair.get("flip") else 1)
+    hide.add("chair")
+
+
 def _figure_place(f: dict) -> tuple[float, float, float]:
     """Posición equivalente a la figura antigua de Scene2D (x·250 px desde el centro, suelo GROUND + z·55),
     limitada a la zona segura del encuadre."""
@@ -546,6 +563,8 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
                      vehicle_color=car.get("color") or "#343a40",
                      vehicle_flip=bool(car.get("flip")),kind=car["type"],scale=min(ms,vs*.9))
             hide.add(car["type"])
+        if a["type"] == "actor_sit":
+            _bind_chair(a, st, hide)
         a["why"] = "storyboard:" + forced["type"]
         a["footstep_sound"] = _floor_sound(setting, st.get("spec"))
         actions.append(a)
@@ -577,6 +596,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             a["kind"] = "street" if re.search(r"\b(street|road|car)\b", seg) else "sky"
         elif verb == "sit":
             a.update(kind="stand_up" if re.search(r"\b(stood up|got up|rose)\b", seg) else "sit_down")
+            _bind_chair(a, st, hide)
         else:
             door = next(iter(anchors.get("doors") or []), None)
             if door:       # la puerta del propio decorado: se anima encima de ella, con su tamaño exacto
@@ -636,7 +656,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             # height. Match objDim() in ActorActions.tsx.
             widths = {"painting": 120, "cash": 32, "papers": 38,
                       "briefcase": 90, "bag": 80}
-            half_width = widths.get(a["kind"], 60)
+            half_width = 100 if a["kind"] == "painting" and a.get("portrait") == "gioconda" else widths.get(a["kind"], 60)
             pickup_x = float(a["ox"]) - face * (half_width + 65 + 70) * scale / W
             pickup_x = max(0.02, min(0.98, pickup_x))
             destination = max(0.14, min(0.86, pickup_x + face * 0.18))

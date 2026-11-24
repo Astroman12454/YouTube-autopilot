@@ -260,7 +260,7 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
     floor = floor_of(setting, set_anchors)
     solids = _solids(spec)
     csol = composer_solids(spec)
-    acts = [dict(a) for a in anim["actions"]]
+    acts = [dict(a, _source_index=i) for i,a in enumerate(anim["actions"])]
     if setting == "insert" and any(a.get("type") in PEOPLE for a in acts):
         # plano de detalle de objetos a gran escala: una persona entera delante tiene una escala imposible
         notes.append(f"{sid}: plano de detalle (insert) sin personas")
@@ -383,14 +383,22 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
     for a in people:
         if a.get("_drop"):
             continue
-        if sum(heads(k) for k in kept) + heads(a) > MAX_PEOPLE:
+        # Consecutive phases of a documented pickup/carry are one actor.
+        previous = next((k for k in kept
+                         if k.get("_source_index") == a.get("handoff_from")
+                         and k["type"] == "actor_take"
+                         and a["type"] == "actor_walk" and a.get("carry")
+                         and k.get("cast_id") and k.get("cast_id") == a.get("cast_id")
+                         and float(a.get("at",0)) >= float(k.get("at",0))+float(k.get("dur",4))-.02), None)
+        active = [k for k in kept if k is not previous]
+        if sum(heads(k) for k in active) + heads(a) > MAX_PEOPLE:
             notes.append(f"{sid}: {a['type']} quitado (más de {MAX_PEOPLE} personas en el plano)")
             a["_drop"] = True
             continue
-        clash = [k for k in kept if _overlap(_span(a), _span(k))]
+        clash = [k for k in active if _overlap(_span(a), _span(k))]
         if clash:
             old_x, old_x2 = a.get("x"), a.get("x2")
-            if _repair_secondary(a, kept, solids, csol, floor):
+            if previous is None and _repair_secondary(a, active, solids, csol, floor):
                 notes.append(f"{sid}: {a['type']} recolocado sin solape: {old_x}/{old_x2} → {a.get('x')}/{a.get('x2')}")
                 if a["type"] not in MOVING:
                     towards = 1 if float(clash[0].get("x", .5)) > a["x"] else -1
@@ -398,7 +406,7 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
                         a["face"] = towards
                     else:
                         a["face"] = int(clash[0].get("face", 1))
-                clash = [k for k in kept if _overlap(_span(a), _span(k))]
+                clash = [k for k in active if _overlap(_span(a), _span(k))]
         if clash:
             notes.append(f"{sid}: {a['type']} quitado (su recorrido se cruza con otra persona)")
             a["_drop"] = True
@@ -421,7 +429,14 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
             pointer["face"] = 1 if float(other["x"]) > float(pointer["x"]) else -1
             notes.append(f"{sid}: actor_point a {abs(ox_ - px):.2f} del señalado (la mano le tocaba) → {need:.2f}")
     out = dict(anim)
-    out["actions"] = [a for a in acts if not a.get("_drop")]
+    surviving = [a for a in acts if not a.get("_drop")]
+    indices = {a["_source_index"]: i for i,a in enumerate(surviving)}
+    for a in surviving:
+        for field in ("handoff_from","follow_action"):
+            if field in a:
+                a[field] = indices.get(a[field], -1)
+        a.pop("_source_index",None)
+    out["actions"] = surviving
     if any(a.get("type") in PEOPLE for a in out["actions"]):
         out["replace_figures"] = True        # las figuras antiguas del storyboard no se dibujan además (duplicados)
     return out, notes

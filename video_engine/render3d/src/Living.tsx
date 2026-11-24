@@ -43,6 +43,7 @@ export type Action = {
   // Actor 2D (ActorActions.tsx): vestuario (nombre o Look), expresión, objetos, contenedor, posiciones y seguimiento
   partner_look?: string | import("./Actor").Look;
   vehicle_scale?: number; vehicle_color?: string; vehicle_flip?: boolean;
+  chair_scale?: number; chair_color?: string;
   look?: string | import("./Actor").Look; expr?: "neutral" | "focused" | "nervous" | "relieved" | "surprised"; carry?: boolean; amp?: number;
   scroll?: boolean; glance?: number; seed?: number; face?: 1 | -1; src?: "wall" | "surface";
   ox?: number; oy?: number; container?: string; cx?: number; cy?: number; era?: number; desk?: boolean;     // "bg": anclada a la pared/fondo (misma capa de paralaje que el objeto que anima)

@@ -216,11 +216,10 @@ function actorWalk(a: AA, t: number) {
   // this actor's mirrored local space, then settle into the regular carry grip.
   const frame = carryFrame(a,t);
   const held = a.carry ? <g transform={`translate(${frame.px} ${frame.py}) rotate(${frame.angle}) scale(${frame.size})`}>
-    <g transform={`scale(${dir} 1)`}><Prop kind={a.kind ?? "bundle"} portrait={a.portrait} file={a.asset_file} w={a.asset_w} h={a.asset_h} /></g></g> : null;
+    <Prop kind={a.kind ?? "bundle"} portrait={a.portrait} file={a.asset_file} w={a.asset_w} h={a.asset_h} /></g> : null;
   if (a.carry) {
-    pose.arms = (twoHanded || frame.k < 1)
-      ? [{ik:frame.far,bend:1},{ik:frame.near,bend:1}]
-      : [{ang:[8,18]},{ik:frame.near,bend:1}];
+    pose.arms = carryingArms;
+    if (frame.k < 1) pose.arms = [{ik:frame.far,bend:1},{ik:frame.near,bend:1}];
     if (twoHanded) {
       pose.lean = (pose.lean ?? 0) + 5;
       pose.legs = pose.legs.map(([th, kn]) => [th * 0.84, kn - 7]) as Pose["legs"];
