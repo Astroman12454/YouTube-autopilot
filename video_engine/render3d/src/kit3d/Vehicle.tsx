@@ -45,7 +45,13 @@ export function occupantState(s:VehicleSpec,o:OccupantSpec,t:number){
  if(o.exit)u*=1-progress(o.exit);
 
  const q=M.smooth(clamp((u-.25)/.50)),entry=u<=.25?outside:q<.48?lerp3(outside,threshold,q/.48):lerp3(threshold,seat,(q-.48)/.52);
- return {pos:localToWorld(s,t,entry),seated:M.smooth(clamp((u-.26)/.48)),inside:u>=.75,side,progress:u,scaleBlend:M.smooth(clamp((u-.25)/.50))};
+ const outsideTime=o.enter&&t<o.enter.at?o.enter.at:o.exit&&t>o.exit.at+o.exit.duration?o.exit.at+o.exit.duration:t;
+ const pos=localToWorld(s,u<=.25?outsideTime:t,entry);
+ const row=o.seat.startsWith("rear")?"rear":"front";
+ const angle=-side*doorOpening(s,t,side,row);
+ const hingeZ=row==="rear"?-.18:.78,handleZ=row==="rear"?-.72:-.73,handleX=side*.065;
+ const handle=localToWorld(s,t,[side*.91+handleX*Math.cos(angle)+handleZ*Math.sin(angle),.79,hingeZ-handleX*Math.sin(angle)+handleZ*Math.cos(angle)]);
+ return {pos,seated:M.smooth(clamp((u-.26)/.48)),inside:u>=.75,side,progress:u,scaleBlend:M.smooth(clamp((u-.25)/.50)),handle};
 }
 
 const Box:React.FC<{p:Vec3;size:Vec3;c:string;round?:number;metal?:boolean}>=({p,size,c,round=0,metal=false})=>{
