@@ -668,6 +668,7 @@ def compile_episode(sb,durations):
                     # The cavity is itself a visible subject of the discovery.
                     base=kit3d_direction.discovery_plan(cast,d)
                 camera=kit3d_direction.phrase_plan(sc,cast,layout,authored,d,base)
+            camera=kit3d_direction.rhythmic_camera(sc,cast,layout,authored,d,camera)
             if camera:props["camera"]=camera
         # Reuse the actual authored time/weather. Do not imply that it
         # rained, was smoky or dark simply because a story is unsettling.
@@ -683,6 +684,19 @@ def compile_episode(sb,durations):
             elif weather in ("fog","mist") and authored and authored.get("exterior"):
                 props["effects"]=[{"kind":"mist","density":.42,"seed":zlib.crc32(sid.encode())%997}]
                 if not props.get("night"):props["lightMood"]="overcast"
+        # Ambient depth adds motion without fabricating an event or weather.
+        if comp=="KitScene" and not props.get("effects"):
+            props["effects"]=[{"kind":"dust","density":.12 if not (authored or {}).get("exterior") else .08,
+                               "origin":[0,1.8,-.8],"size":[8,3.4,6],"seed":zlib.crc32(sid.encode())%997}]
+        # Short editorial accents at actual phrase-driven changes, not
+        # arbitrary per-second noises. Physical contact always takes priority.
+        for i,e in enumerate(sc.get("narration_choreography",[])):
+            at=float(e.get("at",0))
+            if e.get("kind")!="prop" or i%3!=0 or not .15<=at<d-.15:continue
+            if any(abs(at-float(s["at"]))<.22 for s in events):continue
+            if kit3d_direction._prop_geometry(sc,layout,authored,e.get("id")):
+                events.append({"sound":"reveal_hit","at":round(at,4),"gain_db":-24,"pan":.5})
+        events.sort(key=lambda e:e["at"])
         # Replace the old rig's contact timings with the actual new rig's.
         audio=sc.setdefault("animation",{})
         audio["sfx"]=kit3d_direction.spatialize(events,props.get("camera",[]))
