@@ -236,7 +236,7 @@ def build(script: dict, plan: dict) -> dict:
         "narration": {"full_text": " ".join(s["text"] for s in sentences), "segments": segments},
         "scenes": scenes,
         "audio": {"use_clip_ambient": False, "ambient_library_tags": [], "music": {"enabled": False, "track_id": None, "license_ref": None}},
-        "subtitles": {"enabled": True, "style": "documentary_bold", "max_chars_per_line": 28, "position": "lower_safe"},
+        "subtitles": {"enabled": False},
         "budget": {"currency": "USD", "max_total": 0.5, "max_attempts_per_scene": 2},
         "provider_preferences": {"video": ["render3d"], "resolution": "720p"},
         "disclosure": {"synthetic_visuals": True, "sources_in_description": True,
