@@ -52,12 +52,38 @@ def _norm(w: str) -> str:
     return re.sub(r"[^\w]", "", w.lower())
 
 
+# Whisper commonly writes spoken calendar ordinals as digits. Normalize
+# only a day following a month; never treat arbitrary "first"/"one" as
+# interchangeable or certify interpolated timestamps as measured.
+_MONTHS = frozenset("january february march april may june july august september october november december".split())
+_DAY_ORDINALS = dict(zip(
+    "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth".split(),
+    range(1, 21)))
+_DAY_ORDINALS["thirtieth"] = 30
+
+
+def _alignment_tokens(words: list[str]) -> list[str]:
+    tokens = [_norm(w) for w in words]
+    for i in range(1, len(tokens)):
+        if tokens[i-1] not in _MONTHS:
+            continue
+        token = tokens[i]
+        day = _DAY_ORDINALS.get(token)
+        if day is None:
+            match = re.fullmatch(r"([0-9]{1,2})(?:st|nd|rd|th)?", token)
+            if match and 1 <= int(match.group(1)) <= 31:
+                day = int(match.group(1))
+        if day is not None:
+            tokens[i] = str(day)
+    return tokens
+
+
 def align(script_words: list[str], recognized: list[tuple[float, float, str]]) -> list[tuple[float, float, str]]:
     """Alinea palabras del guion con las reconocidas (difflib) e interpola las no emparejadas."""
     import difflib
 
-    a = [_norm(w) for w in script_words]
-    b = [_norm(w[2]) for w in recognized]
+    a = _alignment_tokens(script_words)
+    b = _alignment_tokens([w[2] for w in recognized])
     times: list[tuple[float, float] | None] = [None] * len(a)
     for block in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_matching_blocks():
         for k in range(block.size):
@@ -85,8 +111,8 @@ def extra_speech(script_words: list[str], recognized: list[tuple[float, float, s
     """Detecta voz que no está en el guion (p. ej. instrucciones leídas en alto) al principio o al final."""
     import difflib
 
-    a = [_norm(w) for w in script_words]
-    b = [_norm(r[2]) for r in recognized]
+    a = _alignment_tokens(script_words)
+    b = _alignment_tokens([r[2] for r in recognized])
     blocks = [bl for bl in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_matching_blocks() if bl.size >= 2]
     if not blocks:
         return {"leading_words": len(b), "trailing_words": 0, "leading_text": " ".join(r[2] for r in recognized)[:200]}
@@ -108,8 +134,8 @@ def word_timings(audio: Path, script: str, cfg: dict, log, use_whisper: bool = T
                 # align() interpolator also fills missing words, but those
                 # fabricated timestamps must NOT trigger visual reveals.
                 import difflib
-                a = [_norm(w) for w in words]
-                b = [_norm(w[2]) for w in recognized]
+                a = _alignment_tokens(words)
+                b = _alignment_tokens([w[2] for w in recognized])
                 direct = {block.a + j
                           for block in difflib.SequenceMatcher(
                               a=a, b=b, autojunk=False).get_matching_blocks()
