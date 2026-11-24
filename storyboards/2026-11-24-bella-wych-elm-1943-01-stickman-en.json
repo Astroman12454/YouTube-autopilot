@@ -3,7 +3,7 @@
   "content_profile": "true_crime",
   "episode_id": "2026-11-24-bella-wych-elm-1943-01-stickman-en",
   "language": "en-US",
-  "target_duration_s": 49,
+  "target_duration_s": 36,
   "aspect_ratio": "9:16",
   "case": {
     "case_id": "bella-wych-elm-1943",
@@ -276,7 +276,7 @@
     {
       "scene_id": "s01",
       "order": 1,
-      "duration_s": 5,
+      "duration_s": 3.5,
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Close view of hollow tree; no remains visible.",
@@ -346,7 +346,7 @@
     {
       "scene_id": "s02",
       "order": 2,
-      "duration_s": 6,
+      "duration_s": 4.2,
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Four anonymous teenage boys walking together in a wide shot; illustrative blocking, no exact historical route.",
@@ -474,7 +474,7 @@
     {
       "scene_id": "s03",
       "order": 3,
-      "duration_s": 6,
+      "duration_s": 3.9,
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Four boys stop beside the hollow tree. One indicates the dark cavity, others look towards it. Gesture illustrative; no visible human remains.",
@@ -586,7 +586,7 @@
     {
       "scene_id": "s04",
       "order": 4,
-      "duration_s": 5,
+      "duration_s": 3.5,
       "required": true,
       "shot_type": "evidence_board",
       "character_action": "Source-backed fact illustration, not archival evidence.",
@@ -674,7 +674,7 @@
     {
       "scene_id": "s05",
       "order": 5,
-      "duration_s": 5,
+      "duration_s": 3.2,
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Two investigators examine records on a desk, not original documents.",
@@ -770,7 +770,7 @@
     {
       "scene_id": "s06",
       "order": 6,
-      "duration_s": 5,
+      "duration_s": 4.2,
       "required": true,
       "shot_type": "evidence_board",
       "character_action": "Source-backed fact illustration, not archival evidence.",
@@ -858,7 +858,7 @@
     {
       "scene_id": "s07",
       "order": 7,
-      "duration_s": 5,
+      "duration_s": 4,
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Chalk inscription on brickwork, wording documented; no author shown or invented.",
@@ -928,7 +928,7 @@
     {
       "scene_id": "s08",
       "order": 8,
-      "duration_s": 7,
+      "duration_s": 6,
       "required": true,
       "shot_type": "timeline",
       "character_action": "Documented chronology of the investigation.",
@@ -1045,7 +1045,7 @@
     {
       "scene_id": "s09",
       "order": 9,
-      "duration_s": 5,
+      "duration_s": 3.7,
       "required": true,
       "shot_type": "evidence_board",
       "character_action": "Source-backed fact illustration, not archival evidence.",
