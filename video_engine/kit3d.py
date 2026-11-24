@@ -644,7 +644,7 @@ def compile_episode(sb,durations):
             elif any(v.get("occupants") for v in layout.get("vehicles",[])):
                 camera=kit3d_direction.boarding_plan(layout,d)
             else:
-                base=kit3d_direction.plan(cast,layout,authored,d,sc)
+                base=kit3d_direction.plan(cast,layout,authored,d,sc) if cast else kit3d_direction.object_plan(sc,layout,authored,d)
                 camera=kit3d_direction.phrase_plan(sc,cast,layout,authored,d,base)
             if camera:props["camera"]=camera
         # Reuse the actual authored time/weather. Do not imply that it
@@ -663,5 +663,5 @@ def compile_episode(sb,durations):
                 if not props.get("night"):props["lightMood"]="overcast"
         # Replace the old rig's contact timings with the actual new rig's.
         sc.setdefault("animation",{})["sfx"]=events
-        report.append({"scene_id":sid,"composition":comp,"cast":[c["id"] for c in cast],"sound_events":len(events)})
+        report.append({"scene_id":sid,"composition":comp,"cast":[c["id"] for c in cast],"sound_events":len(events),"camera_keys":len(props.get("camera",[]))})
     return report
