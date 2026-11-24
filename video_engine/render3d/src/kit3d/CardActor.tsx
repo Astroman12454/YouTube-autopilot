@@ -7,11 +7,12 @@ import * as THREE from "three";
 import {M,clamp,lerp,idle,blinkAt,Vec3} from "./motion";
 import {CardAct,PropKind,actionPhase,actionProgress,walkPosition} from "./actions";
 export type {CardAct} from "./actions";
+import {Expression,ExpressionCue,drawExpression,faceState} from "./expressions";
 
 type Pt=[number,number];
 type Arm=[Pt,Pt,Pt];
-export type CardLook={coat:string;hair:string;hat?:"flatcap"|"none";trousers?:string;size?:number};
-export type CardSpec={id:string;seed:number;start:Vec3;look:CardLook;action:CardAct};
+export type CardLook={coat:string;hair:string;hat?:"flatcap"|"bowler"|"fedora"|"police"|"none";trousers?:string;size?:number;outfit?:"coat"|"suit"|"uniform"|"dress"|"apron";trim?:string;hairStyle?:"short"|"bob"|"bun"|"bald";glasses?:boolean};
+export type CardSpec={id:string;seed:number;start:Vec3;look:CardLook;action:CardAct;expression?:Expression;expressions?:ExpressionCue[]};
 const W=384,H=768,BASE=748,PIX=240,LINE="#2c2722";
 const mix=(a:Pt,b:Pt,k:number):Pt=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];
 const armMix=(a:Arm,b:Arm,k:number):Arm=>[mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k)];
@@ -90,6 +91,12 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
   if(s.action.type==="point"&&k>.4){const dx=arm[2][0]-arm[1][0],dy=arm[2][1]-arm[1][1],n=Math.hypot(dx,dy)||1;g.beginPath();g.moveTo(...arm[2]);g.lineTo(arm[2][0]+dx/n*14,arm[2][1]+dy/n*14);g.lineWidth=5;g.strokeStyle=LINE;g.stroke();}
  }
  g.beginPath();g.moveTo(-39,-329-bob);g.quadraticCurveTo(-57,-276-bob,-40,-190-bob);g.quadraticCurveTo(0,-176-bob,40,-190-bob);g.quadraticCurveTo(57,-276-bob,39,-329-bob);g.closePath();g.fillStyle=coat;g.fill();g.lineWidth=5;g.strokeStyle=LINE;g.stroke();
+ // Period costume details, adapted from the kit's outfit/hat extensions.
+ const outfit=s.look.outfit??"coat",trim=s.look.trim??"#c7b58d";
+ if(outfit==="dress"){g.beginPath();g.moveTo(-37,-244-bob);g.lineTo(-68,-155-bob);g.quadraticCurveTo(0,-139-bob,68,-155-bob);g.lineTo(37,-244-bob);g.closePath();g.fillStyle=s.look.coat;g.fill();g.strokeStyle=LINE;g.lineWidth=4;g.stroke();g.fillStyle=trim;g.fillRect(-39,-245-bob,78,8);}
+ if(outfit==="apron"){g.fillStyle="#e7dfcd";g.fillRect(-26,-285-bob,52,84);g.strokeStyle=LINE;g.lineWidth=3;g.strokeRect(-26,-285-bob,52,84);}
+ if(outfit==="suit"||outfit==="uniform"){g.beginPath();g.moveTo(-26,-326-bob);g.lineTo(0,-284-bob);g.lineTo(26,-326-bob);g.closePath();g.fillStyle="#ded5c3";g.fill();g.fillStyle=outfit==="uniform"?"#222a35":"#67443d";g.beginPath();g.moveTo(-5,-320-bob);g.lineTo(5,-320-bob);g.lineTo(9,-281-bob);g.lineTo(0,-273-bob);g.lineTo(-9,-281-bob);g.closePath();g.fill();}
+ if(outfit==="uniform"){g.fillStyle=trim;g.fillRect(19,-299-bob,12,13);g.fillRect(-39,-322-bob,18,5);g.fillRect(21,-322-bob,18,5);}
  // Collar, coat seam and buttons distinguish the period outfits.
  g.beginPath();g.moveTo(-28,-326-bob);g.lineTo(0,-298-bob);g.lineTo(28,-326-bob);g.strokeStyle="#e1d5b9";g.lineWidth=5;g.stroke();
  for(let j=0;j<3;j++)ellipse(g,1,-275+j*24-bob,3,3,"#b5a17d");
@@ -99,17 +106,19 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
  if(held&&phase.held){const kind=a.prop??(a.type==="phone"?"receiver":a.type==="write"?"pen":a.type==="carry"?"briefcase":undefined);if(kind&&["take","carry","phone","write","give","receive"].includes(a.type))heldProp(g,kind,held);}
  g.save();g.translate(0,-400-bob);g.rotate(life.headTilt*Math.PI/180+gesture*gaze[1]*.12+phase.nod);
  const shade=g.createRadialGradient(-22,-25,8,0,0,75);shade.addColorStop(0,"#fffaf0");shade.addColorStop(1,"#d6cabc");
+ if(s.look.hairStyle==="bob"||s.look.hairStyle==="bun"){ellipse(g,-4,8,69,67,s.look.hair,5);if(s.look.hairStyle==="bun")ellipse(g,-49,-41,24,24,s.look.hair,4);}
  g.beginPath();g.ellipse(0,0,65,61,0,0,Math.PI*2);g.fillStyle=shade;g.fill();g.strokeStyle=LINE;g.lineWidth=6;g.stroke();
- g.fillStyle=s.look.hair;g.beginPath();g.ellipse(-8,-47,49,17,-.12,Math.PI,Math.PI*2);g.fill();
+ if(s.look.hairStyle!=="bald"){g.fillStyle=s.look.hair;g.beginPath();g.ellipse(-8,-47,49,17,-.12,Math.PI,Math.PI*2);g.fill();}
  if(s.look.hat==="flatcap"){g.beginPath();g.ellipse(0,-54,65,18,-.08,0,Math.PI*2);g.fillStyle="#6d6049";g.fill();g.lineWidth=4;g.stroke();ellipse(g,29,-42,42,7,"#504637",3);}
- const lx=clamp(gaze[0],-1,1)*12*gesture,ly=clamp(gaze[1],-1,1)*6*gesture;
- for(const side of [-1,1]){
-  ellipse(g,side*24+lx,-4+ly,6,Math.max(1,(10+gesture*3)*(1-bl)),LINE);
-  g.beginPath();g.moveTo(side*24-10+lx,-25-gesture*8);g.quadraticCurveTo(side*24+lx,-30-gesture*9,side*24+10+lx,-25-gesture*8);g.lineWidth=4;g.stroke();
+ if(s.look.hat==="bowler"||s.look.hat==="fedora"||s.look.hat==="police"){
+  const hc=s.look.hat==="police"?"#293443":"#403932";
+  g.beginPath();g.ellipse(0,-63,49,32,0,Math.PI,Math.PI*2);g.lineTo(49,-48);g.lineTo(-49,-48);g.closePath();g.fillStyle=hc;g.fill();g.strokeStyle=LINE;g.lineWidth=4;g.stroke();
+  ellipse(g,0,-49,70,10,hc,4);if(s.look.hat==="police")ellipse(g,0,-72,8,9,trim,2);
  }
- if(a.type==="talk"&&phase.speaking>.1)ellipse(g,lx*.6,24,8,3+phase.speaking*10,LINE);
- else if(s.action.type==="point"&&gesture>.65)ellipse(g,lx*.6,24,8,6,LINE);
- else{g.beginPath();g.moveTo(lx*.6-10,24);g.quadraticCurveTo(lx*.6,22-gesture*3,lx*.6+10,24);g.lineWidth=4;g.stroke();}
+ const fallback:Expression=a.type==="point"?"shock":a.type==="read"||a.type==="write"?"think":a.type==="look"?"think":"neutral";
+ const cues=s.expressions??(fallback!=="neutral"?[{at:a.at+.12,duration:.3,expression:fallback}]:[]);
+ drawExpression(g,faceState(cues,frame/fps,s.expression??"neutral"),[gaze[0]*gesture,gaze[1]*gesture],bl,phase.speaking);
+ if(s.look.glasses){g.strokeStyle=LINE;g.lineWidth=3;for(const side of [-1,1]){g.beginPath();g.roundRect(side*24-18,-20,36,29,8);g.stroke();}g.beginPath();g.moveTo(-6,-8);g.lineTo(6,-8);g.stroke();}
  g.restore();g.restore();
 }
 export function cardState(s:CardSpec,frame:number,fps:number){
