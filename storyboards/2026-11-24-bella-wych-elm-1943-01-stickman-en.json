@@ -1,0 +1,1176 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-24-bella-wych-elm-1943-01-stickman-en",
+  "language": "en-US",
+  "target_duration_s": 49,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "bella-wych-elm-1943",
+    "title": "Who Put Bella in the Wych Elm?",
+    "jurisdiction": "Worcestershire, England, United Kingdom",
+    "event_date": "1943-04-18",
+    "judicial_status": "unsolved",
+    "judicial_status_source_ids": [
+      "archive",
+      "abc"
+    ],
+    "judicial_status_checked_at": "2026-11-24"
+  },
+  "persons": [],
+  "sources": [
+    {
+      "source_id": "archive",
+      "type": "academic",
+      "primary": true,
+      "publisher": "Worcestershire Archive and Archaeology Service",
+      "title": "Monthly Mystery: Who put ‘Bella’ in the wych elm?",
+      "url": "https://www.explorethepast.co.uk/2016/09/monthly-mystery-who-put-bella-in-the-wych-elm/",
+      "accessed_at": "2026-11-24",
+      "independence_group": "worcestershire_archive"
+    },
+    {
+      "source_id": "abc",
+      "type": "news",
+      "primary": false,
+      "publisher": "ABC News",
+      "title": "Unravelling the 80-year-old mystery of the woman found in a wych elm in Hagley Wood",
+      "url": "https://www.abc.net.au/news/2023-04-07/mystery-over-who-put-bella-down-the-wych-elm-/102171844",
+      "accessed_at": "2026-11-24",
+      "independence_group": "abc"
+    },
+    {
+      "source_id": "police",
+      "type": "official",
+      "primary": true,
+      "publisher": "West Mercia Police",
+      "title": "FOI 389886",
+      "url": "https://www.westmercia.police.uk/foi-ai/west-mercia-police/2025/february/foi-389886/",
+      "accessed_at": "2026-11-24",
+      "independence_group": "west_mercia_police"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "A woman's remains were found inside a hollow tree.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "archive",
+        "abc"
+      ]
+    },
+    {
+      "claim_id": "c02",
+      "text": "In April nineteen forty-three, four boys entered Hagley Wood in England.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "archive",
+        "abc"
+      ]
+    },
+    {
+      "claim_id": "c03",
+      "text": "The boys discovered human remains inside a hollow wych elm.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "archive",
+        "abc"
+      ]
+    },
+    {
+      "claim_id": "c04",
+      "text": "Police recovered clothing, shoes and a wedding ring.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "archive"
+      ]
+    },
+    {
+      "claim_id": "c05",
+      "text": "Police searched missing-person records for a match.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "archive"
+      ]
+    },
+    {
+      "claim_id": "c06",
+      "text": "Investigators circulated details of the woman's teeth in dental journals.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "archive"
+      ]
+    },
+    {
+      "claim_id": "c07",
+      "text": "Graffiti appeared asking who put Bella down the wych elm.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "archive",
+        "abc"
+      ]
+    },
+    {
+      "claim_id": "c08",
+      "text": "The investigation began in April nineteen forty-three.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "archive"
+      ]
+    },
+    {
+      "claim_id": "c09",
+      "text": "Police closed the case in two thousand five.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "archive"
+      ]
+    },
+    {
+      "claim_id": "c10",
+      "text": "The woman's identity and the murder remain unsolved.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "archive",
+        "abc"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "boy_1",
+      "representation": "generic_figure",
+      "description": "Anonymous teenage boy 1, period clothing, no likeness.",
+      "traits": {
+        "presentation": "masculine"
+      },
+      "visual_description": "Generic teenage boy in period clothing."
+    },
+    {
+      "cast_id": "boy_2",
+      "representation": "generic_figure",
+      "description": "Anonymous teenage boy 2, period clothing, no likeness.",
+      "traits": {
+        "presentation": "masculine"
+      },
+      "visual_description": "Generic teenage boy in period clothing."
+    },
+    {
+      "cast_id": "boy_3",
+      "representation": "generic_figure",
+      "description": "Anonymous teenage boy 3, period clothing, no likeness.",
+      "traits": {
+        "presentation": "masculine"
+      },
+      "visual_description": "Generic teenage boy in period clothing."
+    },
+    {
+      "cast_id": "boy_4",
+      "representation": "generic_figure",
+      "description": "Anonymous teenage boy 4, period clothing, no likeness.",
+      "traits": {
+        "presentation": "masculine"
+      },
+      "visual_description": "Generic teenage boy in period clothing."
+    },
+    {
+      "cast_id": "officer",
+      "representation": "generic_figure",
+      "description": "Anonymous police officer, 1940s British uniform."
+    },
+    {
+      "cast_id": "investigator",
+      "representation": "generic_figure",
+      "description": "Anonymous adult investigator, period clothing."
+    }
+  ],
+  "style": {
+    "look": "ORYNAX sober minimalist documentary stickman, dark ink, paper, restrained gestures",
+    "render_style": "stickman_2d",
+    "music": "mystery",
+    "violence_level": "none",
+    "global_negative": "photorealism, identifiable suspects, gore, murder reenactment, invented evidence or archival documents",
+    "hook_text": "THEY FOUND HER INSIDE A TREE"
+  },
+  "narration": {
+    "full_text": "A woman's remains were found inside a hollow tree. In April nineteen forty-three, four boys entered Hagley Wood in England. The boys discovered human remains inside a hollow wych elm. Police recovered clothing, shoes and a wedding ring. Police searched missing-person records for a match. Investigators circulated details of the woman's teeth in dental journals. Graffiti appeared asking who put Bella down the wych elm. The investigation began in April nineteen forty-three. Police closed the case in two thousand five. The woman's identity and the murder remain unsolved.",
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "A woman's remains were found inside a hollow tree.",
+        "claim_ids": [
+          "c01"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "In April nineteen forty-three, four boys entered Hagley Wood in England.",
+        "claim_ids": [
+          "c02"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "The boys discovered human remains inside a hollow wych elm.",
+        "claim_ids": [
+          "c03"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "Police recovered clothing, shoes and a wedding ring.",
+        "claim_ids": [
+          "c04"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "Police searched missing-person records for a match.",
+        "claim_ids": [
+          "c05"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "Investigators circulated details of the woman's teeth in dental journals.",
+        "claim_ids": [
+          "c06"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "Graffiti appeared asking who put Bella down the wych elm.",
+        "claim_ids": [
+          "c07"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "The investigation began in April nineteen forty-three. Police closed the case in two thousand five.",
+        "claim_ids": [
+          "c08",
+          "c09"
+        ]
+      },
+      {
+        "scene_id": "s09",
+        "text": "The woman's identity and the murder remain unsolved.",
+        "claim_ids": [
+          "c10"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Close view of hollow tree; no remains visible.",
+      "visual_prompt": "Close view of hollow tree; no remains visible. Historical illustrative stickman, no graphic remains or invented evidence.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c01"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "Hagley Wood",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "hollow_woodland",
+        "camera": "dolly_in",
+        "figures": [],
+        "props": [],
+        "brief": {
+          "primary_subject": "hollow_tree"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "hollow_woodland",
+        "props": [
+          "hollow_tree"
+        ],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [],
+        "evidence_claim_ids": [
+          "c01"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "A woman's remains were found inside a hollow tree.",
+            "claim_ids": [
+              "c01"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "prop",
+                "id": "hollow_tree",
+                "claim_id": "c01",
+                "trigger": "hollow tree"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 6,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Four anonymous teenage boys walking together in a wide shot; illustrative blocking, no exact historical route.",
+      "visual_prompt": "Four anonymous teenage boys walking together in a wide shot; illustrative blocking, no exact historical route. Historical illustrative stickman, no graphic remains or invented evidence.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c02"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "pan_right"
+      },
+      "environment": {
+        "location": "Hagley Wood",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "forest_path",
+        "camera": "pan_right",
+        "figures": [
+          {
+            "cast_id": "boy_1",
+            "start": [
+              -1.4256,
+              0.1
+            ],
+            "walk_to": [
+              -1.1232,
+              0.1
+            ]
+          },
+          {
+            "cast_id": "boy_2",
+            "start": [
+              -0.6264000000000001,
+              0.1
+            ],
+            "walk_to": [
+              -0.32400000000000007,
+              0.1
+            ]
+          },
+          {
+            "cast_id": "boy_3",
+            "start": [
+              0.17280000000000015,
+              0.1
+            ],
+            "walk_to": [
+              0.47519999999999996,
+              0.1
+            ]
+          },
+          {
+            "cast_id": "boy_4",
+            "start": [
+              0.9719999999999999,
+              0.1
+            ],
+            "walk_to": [
+              1.2743999999999995,
+              0.1
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "figures"
+        },
+        "visual_action": {
+          "type": "actor_walk",
+          "claim_id": "c02",
+          "trigger": "entered",
+          "source_checked": true
+        }
+      },
+      "visual_requirements": {
+        "recipe": "forest_path",
+        "props": [],
+        "cast_ids": [
+          "boy_1",
+          "boy_2",
+          "boy_3",
+          "boy_4"
+        ],
+        "actions": [
+          "actor_walk"
+        ],
+        "sound_cues": [
+          "footstep_soft"
+        ],
+        "evidence_claim_ids": [
+          "c02"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "In April nineteen forty-three, four boys entered Hagley Wood in England.",
+            "claim_ids": [
+              "c02"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "actor_action",
+                "id": "actor_walk",
+                "claim_id": "c02",
+                "trigger": "entered"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 6,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Four boys stop beside the hollow tree. One indicates the dark cavity, others look towards it. Gesture illustrative; no visible human remains.",
+      "visual_prompt": "Four boys stop beside the hollow tree. One indicates the dark cavity, others look towards it. Gesture illustrative; no visible human remains. Historical illustrative stickman, no graphic remains or invented evidence.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c03"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Hagley Wood",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "hollow_woodland",
+        "camera": "hold",
+        "figures": [
+          {
+            "cast_id": "boy_1",
+            "start": [
+              0.4319999999999999,
+              0.15
+            ]
+          },
+          {
+            "cast_id": "boy_2",
+            "start": [
+              -0.21599999999999994,
+              0.15
+            ]
+          },
+          {
+            "cast_id": "boy_3",
+            "start": [
+              -0.864,
+              0.15
+            ]
+          },
+          {
+            "cast_id": "boy_4",
+            "start": [
+              -1.512,
+              0.15
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "hollow_tree"
+        },
+        "visual_action": {
+          "type": "actor_point",
+          "claim_id": "c03",
+          "trigger": "discovered",
+          "source_checked": true
+        }
+      },
+      "visual_requirements": {
+        "recipe": "hollow_woodland",
+        "props": [
+          "hollow_tree"
+        ],
+        "cast_ids": [
+          "boy_1",
+          "boy_2",
+          "boy_3",
+          "boy_4"
+        ],
+        "actions": [
+          "actor_point"
+        ],
+        "sound_cues": [],
+        "evidence_claim_ids": [
+          "c03"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "The boys discovered human remains inside a hollow wych elm.",
+            "claim_ids": [
+              "c03"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "actor_action",
+                "id": "actor_point",
+                "claim_id": "c03",
+                "trigger": "discovered"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Source-backed fact illustration, not archival evidence.",
+      "visual_prompt": "Source-backed fact illustration, not archival evidence. Historical illustrative stickman, no graphic remains or invented evidence.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c04"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-verified case graphic",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "board": {
+        "title": "CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "CLOTHING · SHOES · WEDDING RING"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Reveal the documented fact.",
+        "preferred_module": "document_reveal",
+        "nodes": [
+          {
+            "id": "n_fact",
+            "kind": "document",
+            "claim_id": "c04",
+            "label": "CLOTHING · SHOES · WEDDING RING",
+            "meta": {
+              "document_type": "DOCUMENTED FACT",
+              "source_label": "Worcestershire Archives"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c04"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c04"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Police recovered clothing, shoes and a wedding ring.",
+            "claim_ids": [
+              "c04"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "evidence_node",
+                "id": "n_fact",
+                "claim_id": "c04",
+                "trigger": "recovered"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Two investigators examine records on a desk, not original documents.",
+      "visual_prompt": "Two investigators examine records on a desk, not original documents. Historical illustrative stickman, no graphic remains or invented evidence.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c05"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "Illustrative police archive",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "police_archive",
+        "camera": "dolly_in",
+        "figures": [
+          {
+            "cast_id": "officer",
+            "start": [
+              -0.7343999999999999,
+              0.15
+            ]
+          },
+          {
+            "cast_id": "investigator",
+            "start": [
+              0.8639999999999998,
+              0.15
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "figures"
+        },
+        "visual_action": {
+          "type": "actor_examine",
+          "claim_id": "c05",
+          "trigger": "searched",
+          "source_checked": true
+        }
+      },
+      "visual_requirements": {
+        "recipe": "police_archive",
+        "props": [],
+        "cast_ids": [
+          "officer",
+          "investigator"
+        ],
+        "actions": [
+          "actor_examine"
+        ],
+        "sound_cues": [
+          "paper_unfold"
+        ],
+        "evidence_claim_ids": [
+          "c05"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Police searched missing-person records for a match.",
+            "claim_ids": [
+              "c05"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "actor_action",
+                "id": "actor_examine",
+                "claim_id": "c05",
+                "trigger": "searched"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Source-backed fact illustration, not archival evidence.",
+      "visual_prompt": "Source-backed fact illustration, not archival evidence. Historical illustrative stickman, no graphic remains or invented evidence.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c06"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-verified case graphic",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "board": {
+        "title": "CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "DENTAL JOURNALS"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Reveal the documented fact.",
+        "preferred_module": "document_reveal",
+        "nodes": [
+          {
+            "id": "n_fact",
+            "kind": "document",
+            "claim_id": "c06",
+            "label": "DENTAL JOURNALS",
+            "meta": {
+              "document_type": "DOCUMENTED FACT",
+              "source_label": "Worcestershire Archives"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c06"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c06"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Investigators circulated details of the woman's teeth in dental journals.",
+            "claim_ids": [
+              "c06"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "evidence_node",
+                "id": "n_fact",
+                "claim_id": "c06",
+                "trigger": "dental journals"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Chalk inscription on brickwork, wording documented; no author shown or invented.",
+      "visual_prompt": "Chalk inscription on brickwork, wording documented; no author shown or invented. Historical illustrative stickman, no graphic remains or invented evidence.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c07"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "Illustrative brick wall",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "graffiti_wall",
+        "camera": "dolly_in",
+        "figures": [],
+        "props": [],
+        "brief": {
+          "primary_subject": "graffiti"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "graffiti_wall",
+        "props": [
+          "graffiti"
+        ],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [],
+        "evidence_claim_ids": [
+          "c07"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Graffiti appeared asking who put Bella down the wych elm.",
+            "claim_ids": [
+              "c07"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "prop",
+                "id": "graffiti",
+                "claim_id": "c07",
+                "trigger": "graffiti"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 7,
+      "required": true,
+      "shot_type": "timeline",
+      "character_action": "Documented chronology of the investigation.",
+      "visual_prompt": "Documented chronology of the investigation. Historical illustrative stickman, no graphic remains or invented evidence.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c08",
+          "c09"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-verified case graphic",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "board": {
+        "title": "THE INVESTIGATION",
+        "items": [
+          {
+            "type": "note",
+            "text": "1943–2005"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "sequence",
+        "idea": "Contrast discovery and closure dates.",
+        "preferred_module": "timeline_build",
+        "nodes": [
+          {
+            "id": "n_start",
+            "kind": "event",
+            "claim_id": "c08",
+            "label": "Investigation begins",
+            "meta": {
+              "order": 0,
+              "date_label": "APR 1943",
+              "source_label": "Worcestershire Archives"
+            }
+          },
+          {
+            "id": "n_end",
+            "kind": "event",
+            "claim_id": "c09",
+            "label": "Case closed",
+            "meta": {
+              "order": 1,
+              "date_label": "2005",
+              "source_label": "Worcestershire Archives"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c09"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c08",
+          "c09"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "The investigation began in April nineteen forty-three.",
+            "claim_ids": [
+              "c08"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "evidence_node",
+                "id": "n_start",
+                "claim_id": "c08",
+                "trigger": "April"
+              }
+            ]
+          },
+          {
+            "quote": "Police closed the case in two thousand five.",
+            "claim_ids": [
+              "c09"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "evidence_node",
+                "id": "n_end",
+                "claim_id": "c09",
+                "trigger": "closed"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s09",
+      "order": 9,
+      "duration_s": 5,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Source-backed fact illustration, not archival evidence.",
+      "visual_prompt": "Source-backed fact illustration, not archival evidence. Historical illustrative stickman, no graphic remains or invented evidence.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c10"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-verified case graphic",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "board": {
+        "title": "CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "IDENTITY UNKNOWN · CASE UNSOLVED"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "close",
+        "idea": "Reveal the documented fact.",
+        "preferred_module": "unsolved_questions",
+        "nodes": [
+          {
+            "id": "n_fact",
+            "kind": "unknown",
+            "claim_id": "c10",
+            "label": "IDENTITY UNKNOWN · CASE UNSOLVED",
+            "meta": {
+              "source_label": "Worcestershire Archives"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c10"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c10"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "The woman's identity and the murder remain unsolved.",
+            "claim_ids": [
+              "c10"
+            ],
+            "anchors": [
+              {
+                "function": "unresolved",
+                "kind": "evidence_node",
+                "id": "n_fact",
+                "claim_id": "c10",
+                "trigger": "remain unsolved"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": false
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.02,
+    "max_attempts_per_scene": 1
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "1080p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": true,
+    "reconstruction_note": "Illustrative stickman scenes and sourced fact graphics, not original footage or exact historical locations. No perpetrator is depicted."
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": false
+  },
+  "provenance": {
+    "created_by": "chatgpt",
+    "experimental_only": true,
+    "publication_allowed": false,
+    "asset_preflight_required": true,
+    "narration_visual_lock_required": true,
+    "next_owner_candidate": true,
+    "style_trial": "stickman_2d",
+    "test_scope": "Private owner-selected new story; no automatic publication, no media generation before preflight.",
+    "test_only": true
+  },
+  "timing": "audio_led"
+}
