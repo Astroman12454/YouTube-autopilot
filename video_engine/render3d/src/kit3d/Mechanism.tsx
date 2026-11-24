@@ -7,7 +7,7 @@ export type MechanismSpec={id:string;kind:MechanismKind;position:Vec3;scale?:num
 export const opening=(s:MechanismSpec,t:number)=>s.action?M.smooth(clamp(((t-s.action.at)/Math.max(.01,s.action.duration)-.28)/.55)):0;
 export function handlePosition(s:MechanismSpec,t:number):Vec3{
  const u=opening(s,t),a=u*Math.PI*.37,k=s.kind;
- let local:Vec3=k==="filing_cabinet"?[0,1.18,.282+.34*u]:k==="rustic_chest"?[0,.50+.50*Math.sin(a),-.26+.50*Math.cos(a)]:[-.57+1.08*Math.cos(a),0,.09+1.08*Math.sin(a)];
+ let local:Vec3=k==="filing_cabinet"?[0,1.18,.282+.34*u]:k==="rustic_chest"?[0,.48+.02*Math.cos(a)+.50*Math.sin(a),-.26+.50*Math.cos(a)-.02*Math.sin(a)]:[-.57+1.08*Math.cos(a),0,.09+1.08*Math.sin(a)];
  const p=s.position,scale=s.scale??1;
  return [p[0]+local[0]*scale,p[1]+local[1]*scale,p[2]+local[2]*scale];
 }
