@@ -360,8 +360,7 @@ def _verb_sfx(typ: str, a: dict, dur: float) -> list[dict]:
     if typ == "actor_door":
         return [{"sound": "door_creak", "at": round(at + 0.5, 2), "gain_db": -11, "av3": True}] + _steps(at + 1.5, 0.55, min(dur, at + 2.7), -16)
     if typ == "actor_examine":
-        return [{"sound": "paper_unfold", "at": round(at, 2), "gain_db": -14, "av3": True},
-                {"sound": "reveal_hit", "at": round(float(a.get("reveal", at + 1.6)), 2), "gain_db": -12, "av3": True}]
+        return synced_audio.events_for_action(a, dur)
     if typ == "insert_printout":
         return [{"sound": "paper_slide", "at": round(at, 2), "gain_db": -15, "av3": True},
                 {"sound": "reveal_hit", "at": round(float(a.get("reveal", at + 1.2)), 2), "gain_db": -11, "av3": True}]
@@ -812,7 +811,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             y, s = floor, ms
         # regla editorial: nada de conversaciones cara a cara. El segundo personaje hace algo propio (tomar notas,
         # esperar nervioso) mirando a otro lado; solo «señalar» le mira, porque la acción es identificarle.
-        sec = {"type": "actor_examine" if actions and actions[0].get("type") == "actor_examine" else "actor_idle", "at": 0, "x": x, "y": y, "scale": s, "look": costume.look_for(sb, c),
+        sec = {"type": "actor_read" if actions and actions[0].get("type") == "actor_examine" else "actor_idle", "at": 0, "x": x, "y": y, "scale": s, "look": costume.look_for(sb, c),
                "cast_id": str(c.get("cast_id")),
                "seed": sum(map(ord, str(c.get("cast_id")))) % 17, "why": "secondary"}
         if verb == "point":
@@ -822,8 +821,8 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             if verb == "talk":                                                   # habla hacia fuera; el otro, detrás, a lo suyo
                 actions[0]["face"] = -1 if x > actions[0].get("x", mx) else 1
                 sec["face"] = actions[0]["face"]
-        if sec["type"] == "actor_examine":
-            sec.update(kind="papers", expr="focused", reveal=dur+1)
+        if sec["type"] == "actor_read":
+            sec.update(kind="papers", expr="focused", at=.35)
         actions.append(sec)
 
     # Research-approved Julia-style narration choreography: before any
