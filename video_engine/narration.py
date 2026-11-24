@@ -131,6 +131,7 @@ def measured_cue_holds(sb: dict, rows: list[dict]) -> tuple[dict, list[str]]:
         return {}, []
 
     from .narration_choreography import MIN_HOLD_S, TRANSITION_S, _at, _items
+    from .shot_pacing import COORDINATED_ACTION_SECONDS
 
     scenes = {scene["scene_id"]: scene for scene in sb["scenes"]}
     holds, missing = {}, []
@@ -139,6 +140,13 @@ def measured_cue_holds(sb: dict, rows: list[dict]) -> tuple[dict, list[str]]:
         items = _items(row["words"])
         confirmed = set(row["confirmed_indices"])
         cursor = 0
+        visual = (scenes[sid].get("staging") or {}).get("visual_action") or {}
+        motion_seconds = COORDINATED_ACTION_SECONDS.get(visual.get("type"))
+        if motion_seconds and visual.get("source_checked") and visual.get("trigger"):
+            motion_match = _at(items, visual["trigger"], after=0)
+            if motion_match is not None:
+                holds[sid] = max(holds.get(sid, 0.0),
+                                 SEGMENT_LEAD_S + items[motion_match[0]]["t"] + motion_seconds + .30)
         beats = (scenes[sid].get("narration_visual_lock") or {}).get("beats") or []
         for beat in beats:
             phrase = beat["quote"]

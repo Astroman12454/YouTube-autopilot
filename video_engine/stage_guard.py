@@ -284,8 +284,25 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
                 a["count"] = MAX_PEOPLE
             if float(a.get("gap", 0.2)) < 2 * _half(a) + GAP:
                 a["gap"] = round(2 * _half(a) + GAP, 3)
+        # Move the coordinated pair as a unit, preserving reach and spacing.
+        if a["type"] in ("actor_exchange","actor_meet","actor_handshake","actor_contact_reaction") and a.get("x2") is not None:
+            x1, x2 = float(a["x"]), float(a["x2"])
+            mid, offset = (x1+x2)/2, (x2-x1)/2
+            lo, hi = X_MIN+abs(offset)+_half(a)*.4, X_MAX-abs(offset)-_half(a)*.4
+            candidates = [mid] + [lo+(hi-lo)*i/80 for i in range(81)] if lo <= mid <= hi else [lo+(hi-lo)*i/80 for i in range(81)]
+            placed = False
+            if lo <= hi:
+                for center in sorted(candidates,key=lambda v:abs(v-mid)):
+                    trial = dict(a,x=round(center-offset,4),x2=round(center+offset,4))
+                    if _free_actor_span(trial, [], solids, csol, floor):
+                        a.update(trial)
+                        placed = True
+                        break
+            if not placed:
+                notes.append(f"{sid}: no free stage space for {a['type']}")
+                a["_drop"] = True
         # 2) zona transitable y 3) objetos sólidos
-        if a["type"] not in ("actor_enter_vehicle","actor_exit_vehicle"):
+        elif a["type"] not in ("actor_enter_vehicle","actor_exit_vehicle"):
             _clamp_x(a, notes, sid)
         _stop_before_solids(a, solids, notes, sid)
         # Composer furnishings have true width and depth. Moving actors may
@@ -364,6 +381,8 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
         return 2 if a["type"] in ("actor_exchange", "actor_meet", "actor_handshake", "actor_contact_reaction") else int(a.get("count", 1)) if a["type"] == "figures_cross" else 1
     kept: list[dict] = []
     for a in people:
+        if a.get("_drop"):
+            continue
         if sum(heads(k) for k in kept) + heads(a) > MAX_PEOPLE:
             notes.append(f"{sid}: {a['type']} quitado (más de {MAX_PEOPLE} personas en el plano)")
             a["_drop"] = True

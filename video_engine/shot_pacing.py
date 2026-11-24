@@ -23,6 +23,28 @@ READING_WPS = 2.85
 MAX_SINGLE_FACT_S = 3.2
 OVERVIEW_HOLD_S = 1.45
 
+# Physical choreography needs enough screen time to finish at natural speed.
+COORDINATED_ACTION_SECONDS = {
+    "actor_exchange": 1.8, "actor_meet": 2.4, "actor_handshake": 1.8,
+    "actor_contact_reaction": 1.8, "actor_enter_vehicle": 2.8,
+    "actor_exit_vehicle": 2.8,
+}
+
+
+def action_time_floor(scene: dict, spoken_s: float, narration: str) -> float:
+    visual = (scene.get("staging") or {}).get("visual_action") or {}
+    seconds = COORDINATED_ACTION_SECONDS.get(visual.get("type"))
+    if not seconds or not visual.get("source_checked"):
+        return 0.0
+    tokens = re.findall(r"[a-z0-9]+", narration.lower())
+    trigger = re.findall(r"[a-z0-9]+", str(visual.get("trigger") or "").lower())
+    if not tokens or not trigger:
+        return seconds + LEAD_S + TAIL_S
+    index = next((i for i in range(len(tokens)-len(trigger)+1)
+                  if tokens[i:i+len(trigger)] == trigger), None)
+    offset = spoken_s * index / len(tokens) if index is not None else 0.0
+    return LEAD_S + offset + seconds + TAIL_S
+
 
 @dataclass(frozen=True)
 class ShotPace:
@@ -143,7 +165,11 @@ def choose_shot_pace(sb: dict, scene: dict, speech_durations_s: list[float],
         speech += BETWEEN_SEGMENTS_S * (len(speech_durations_s) - 1)
     narration_floor = (max(MIN_SHOT_S, speech + LEAD_S + TAIL_S)
                        if speech_durations_s else max(MIN_SHOT_S, float(scene.get("duration_s") or MIN_SHOT_S)))
-    reading = max(reading_floor(sb, scene), cue_floor_s)
+    narration = " ".join(str(seg.get("text") or "") for seg in
+                         (sb.get("narration") or {}).get("segments") or []
+                         if seg.get("scene_id") == scene.get("scene_id"))
+    motion_floor = action_time_floor(scene, speech, narration)
+    reading = max(reading_floor(sb, scene), cue_floor_s, motion_floor)
     pace = scene.get("pacing") or {}
     authored = float(pace.get("min_readable_s") or 0.0)
     if authored and not 2 <= authored <= MAX_SHOT_S:

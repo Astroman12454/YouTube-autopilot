@@ -183,6 +183,8 @@ def check(sb: dict) -> dict:
                               for i, word in enumerate(narration.split())]
                 timeline[sid] = float(voice_scene_times.get(
                     sid, sc.get("duration_s") or 4.0))
+                from .shot_pacing import action_time_floor
+                timeline[sid] = max(timeline[sid], action_time_floor(sc, len(narration.split()) * .24, narration))
             rehearsed, animation_report = animation_director.direct(
                 rehearsed, timeline, words, "mystery", av3_on=False)
             motion_preflight = verify_delivered_actions(rehearsed)

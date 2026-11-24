@@ -18,6 +18,7 @@ import math
 import re
 
 from . import asset_library, costume, synced_audio
+from .shot_pacing import COORDINATED_ACTION_SECONDS
 
 W, H = 1080, 1920
 GROUND = 1390
@@ -437,7 +438,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         if typ in REACTION_ACTIONS + PAIR_ACTIONS + VEHICLE_ACTIONS:
             at = _cue(words, re.compile(re.escape(str(visual_checked.get("trigger") or "")), re.I),
                       lead, dur, .20)
-            forced = {"type": typ, "at": at, "dur": round(min(2.8 if typ in VEHICLE_ACTIONS else 1.8 if typ in PAIR_ACTIONS else 1.2, max(.25, dur-at)), 3)}
+            forced = {"type": typ, "at": at, "dur": round(min(COORDINATED_ACTION_SECONDS.get(typ, 1.2), max(.25, dur-at)), 3)}
         elif typ == "actor_write":
             forced = {"type": typ, "at": 0.20,
                       "dur": round(min(1.45, max(0.85, dur - 0.5)), 3)}
@@ -785,8 +786,8 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
                 updated_at = round(onset, 3)
                 gesture["at"] = updated_at
                 if "dur" in gesture:
-                    gesture["dur"] = round(min(
-                        float(gesture["dur"]), dur - updated_at - .08), 3)
+                    natural = COORDINATED_ACTION_SECONDS.get(gesture["type"], float(gesture["dur"]))
+                    gesture["dur"] = round(min(natural, dur - updated_at - .08), 3)
                 # The generated foley belongs to this single authored actor,
                 # not to a guessed atmosphere. Rebuild it from its UPDATED
                 # motion rather than shifting SFX independently.
