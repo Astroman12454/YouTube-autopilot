@@ -6,9 +6,9 @@ const B:React.FC<{p:Vec3;s:Vec3;c:string}>=({p,s,c})=><mesh position={p} castSha
 const C:React.FC<{p:Vec3;r:number;h:number;c:string;rot?:Vec3}>=({p,r,h,c,rot=[0,0,0]})=><mesh position={p} rotation={rot} castShadow receiveShadow><cylinderGeometry args={[r,r,h,16]}/><meshToonMaterial color={c}/></mesh>;
 const S:React.FC<{p:Vec3;s:Vec3;c:string}>=({p,s,c})=><mesh position={p} scale={s} castShadow><icosahedronGeometry args={[1,1]}/><meshToonMaterial color={c}/></mesh>;
 export const SPECIAL_MODELS=["train_carriage","city_bus","rail_tracks","luggage_trolley","hotel_luggage_cart","streetlamp","gas_streetlamp","tree","pine","bush","rock","fence","farmhouse","wood_cabin","period_shopfront","hospital_bed","privacy_screen","warehouse_rack","counter","kitchen_sink","barn_beam","barn_crossbeam","hay_bale","garage_shutter","garage_workbench","sofa","church_pew","podium","diner_booth","cinema_seats","tent","microscope","typewriter","cash_register","chess_table","early_public_call_box","marquee"] as const;
-const Rail:React.FC=()=> <group>
- {[-.71,.71].map(z=><B key={z} p={[0,.11,z]} s={[12,.11,.08]} c="#777b7c"/>)}
- {Array.from({length:24},(_,i)=><B key={i} p={[-5.75+i*.5,.04,0]} s={[.21,.08,1.95]} c="#64513b"/>)}
+const Rail:React.FC<{length?:number;gauge?:number}>=({length=12,gauge=1.42})=> <group>
+ {[-gauge/2,gauge/2].map(z=><B key={z} p={[0,.11,z]} s={[length,.11,.08]} c="#777b7c"/>)}
+ {Array.from({length:Math.max(1,Math.floor(length/.5))},(_,i)=><B key={i} p={[-length/2+.25+i*.5,.04,0]} s={[.21,.08,gauge+.53]} c="#64513b"/>)}
  </group>;
 const Transit:React.FC<{bus:boolean;distance?:number}>=({bus,distance=0})=>{
  const len=bus?6.2:8.2,base=bus?.37:.65,h=bus?2.55:2.9,n=bus?5:7,c=bus?"#846143":"#516057";
@@ -62,9 +62,9 @@ export const machinePhase=(cue:MachineCue|undefined,t:number)=>{
  const i=Math.floor(elapsed*rate),p=elapsed*rate-i;
  return {index:dt>=0&&dt<cue.duration?i:-1,press:dt>=0&&dt<cue.duration?Math.sin(p*Math.PI):0,progress:clamp(elapsed/Math.max(.01,cue.duration))};
 };
-export const SpecializedProp:React.FC<{kind:string;distance?:number;cue?:MachineCue;t?:number}>=({kind:k,distance=0,cue,t=0})=>{
+export const SpecializedProp:React.FC<{kind:string;distance?:number;cue?:MachineCue;t?:number;railLength?:number;railGauge?:number}>=({kind:k,distance=0,cue,t=0,railLength,railGauge})=>{
  const m=machinePhase(cue,t);
- if(k==="rail_tracks")return <Rail/>;
+ if(k==="rail_tracks")return <Rail length={railLength} gauge={railGauge}/>;
  if(k==="train_carriage"||k==="city_bus")return <Transit bus={k==="city_bus"} distance={distance}/>;
  if(k==="farmhouse"||k==="wood_cabin"||k==="period_shopfront")return <Building shop={k==="period_shopfront"} cabin={k==="wood_cabin"}/>;
  if(k==="tree"||k==="pine")return <Tree pine={k==="pine"}/>;
