@@ -100,6 +100,12 @@ export const StickBody: React.FC<{
     <g transform={`translate(${k.headC[0]} ${k.headC[1]}) rotate(${headTilt})`}>
       <circle r={r + 6} fill={halo} />
       <circle r={r} fill={faceless ? ink : theme.face} stroke={ink} strokeWidth={10} />
+      {!faceless && (look?.hairStyle === "bob" || look?.hairStyle === "long" || look?.hairStyle === "bun") ? (
+        <g fill={ink}>
+          <path d={`M ${-r*.94} ${r*.15} Q ${-r*1.18} ${-r*.55} ${-r*.6} ${-r*.92} Q 0 ${-r*1.17} ${r*.68} ${-r*.7} L ${r*.3} ${-r*.51} Q ${-r*.3} ${-r*.65} ${-r*.52} ${-r*.05} L ${-r*.51} ${r*.48} Z`}/>
+          {look.hairStyle==="bun" ? <circle cx={-r*.96} cy={r*.13} r={r*.34}/> : <path d={`M ${-r*.95} ${-r*.12} L ${-r*1.02} ${look.hairStyle==="long"?r*1.25:r*.72} L ${-r*.58} ${r*.55} L ${-r*.48} 0 Z`}/>}
+        </g>
+      ) : null}
       {hatStyle==="police" ? <g fill={ink}><path d={`M ${-r*.9} ${-r*.58} L ${-r*.95} ${-r*1.25} Q 0 ${-r*1.65} ${r*.95} ${-r*1.25} L ${r*.9} ${-r*.58} Z`}/><path d={`M ${r*.12} ${-r*.58} H ${r*1.4} L ${r*.8} ${-r*.35} Z`}/></g>
        :hatStyle==="cap"?<g fill={ink}><path d={`M ${-r} ${-r*.55} Q ${-r} ${-r*1.5} 0 ${-r*1.3} Q ${r} ${-r*1.3} ${r} ${-r*.55} Z`}/><path d={`M 0 ${-r*.55} H ${r*1.45} L ${r} ${-r*.36} Z`}/></g>
        :hatStyle==="cloche"?<path d={`M ${-r} 0 Q ${-r*1.15} ${-r*1.4} 0 ${-r*1.35} Q ${r*1.15} ${-r*1.4} ${r} ${-r*.1} Q 0 ${-r*.6} ${-r} 0 Z`} fill={ink}/>
@@ -112,6 +118,7 @@ export const StickBody: React.FC<{
       {far}
       {look?.coat||look?.tie||look?.badge ? <path d={poly([k.neck,k.chest,k.pelvis])} fill="none" stroke={farInk} strokeWidth={w+22} strokeLinecap="round"/>:null}
       {near}
+      {look?.skirt ? <path d={`M ${k.pelvis[0]-13} ${k.pelvis[1]-7} L ${k.pelvis[0]+13} ${k.pelvis[1]-7} L ${k.pelvis[0]+42} ${k.pelvis[1]+88} L ${k.pelvis[0]-42} ${k.pelvis[1]+88} Z`} fill={ink} stroke={halo} strokeWidth={3} strokeLinejoin="round"/>:null}
       {foot(0,farInk)}{foot(1,ink)}
       {accent ? <circle cx={k.chest[0] + 4} cy={k.chest[1] + 40} r={9} fill={accent} stroke={ink} strokeWidth={3} /> : null}
       {head}
