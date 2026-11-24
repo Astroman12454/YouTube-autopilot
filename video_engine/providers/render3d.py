@@ -155,7 +155,12 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
     from ..actor_director import SET_ANCHORS
     from ..stage_guard import constrain, constrain_figures
     props["animation"], n1 = constrain(props["animation"], props["setting"], st.get("spec"), job.scene_id, SET_ANCHORS)
-    props["figures"], n2 = constrain_figures(props["figures"], job.scene_id)
+    # Articulated actors already contain the complete staged cast. Do not
+    # run the legacy two-person filter on invisible duplicate figures.
+    if (props["animation"] or {}).get("replace_figures"):
+        props["figures"], n2 = [], []
+    else:
+        props["figures"], n2 = constrain_figures(props["figures"], job.scene_id)
     if n1 or n2:
         props["stage_notes"] = n1 + n2
         print("[stage_guard] " + " | ".join(n1 + n2), flush=True)
