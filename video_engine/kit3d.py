@@ -4,6 +4,7 @@ Private use until a full episode has been approved by the owner.
 """
 from __future__ import annotations
 import math
+import re
 import os
 import zlib
 
@@ -105,6 +106,12 @@ HAIR = ["#59412f","#382c23","#645039","#453525"]
 def enabled():
     return os.environ.get("ORYNAX_KIT3D","").lower() == "on"
 
+TRANSIT_MODELS={"train_carriage","city_bus","car_sedan"}
+def _typing(st,a=None):
+    cue=st.get("visual_action") or {}
+    return bool((cue.get("source_checked") and re.search(r"\b(?:type[ds]?|typing|typewriter)\b",str(cue.get("trigger","")),re.I))
+                or (a or {}).get("kind")=="typewriter")
+
 def preflight(sb):
     """Cheap compatibility check before the existing paid voice step."""
     errors=[]
@@ -124,16 +131,20 @@ def preflight(sb):
             continue
         missing=set(req.get("props") or [])-route[2]
         requested=set(req.get("actions") or [])
-        actions=requested-ACTIONS.keys()
+        actions=requested-ACTIONS.keys()-{"vehicle_pass"}
         if route[1]=="authored":
             try:
                 layout,_=_layout(st)
             except (ValueError, KeyError, TypeError) as exc:
                 errors.append(f"{sid}: {exc}")
                 continue
+            if "vehicle_pass" in requested and len([i for i in (st.get("spec") or {}).get("items",[]) if i.get("type") in TRANSIT_MODELS])!=1:
+                errors.append(f"{sid}: moving transit needs exactly one identified vehicle")
+            if "actor_write" in requested and _typing(st) and not any(p["kind"]=="typewriter" for p in _layout(st)[1]["pieces"]):
+                errors.append(f"{sid}: typing requires a supported typewriter")
             needs={"actor_phone":"phones","actor_take":"objects","actor_write":"objects","actor_door":"doors","actor_sit":"chairs"}
             for action,bucket in needs.items():
-                if action in requested and not layout.get(bucket):errors.append(f"{sid}: {action} lacks physical {bucket}")
+                if action in requested and not layout.get(bucket) and not (action=="actor_write" and _typing(st)):errors.append(f"{sid}: {action} lacks physical {bucket}")
         if missing or actions:
             errors.append(f"{sid}: kit needs models {sorted(missing)} or actions {sorted(actions)}")
         ids={f.get("cast_id") for f in st.get("figures",[])}
@@ -191,6 +202,10 @@ def events_for_cast(cast,duration,woodland):
             elif typ in ("handshake","give"):
                 add("cloth_rustle" if typ=="handshake" else "paper_handling",at+.50*d,-23,pan)
             elif typ=="crouch":add("cloth_rustle",at+.20*d,-25,pan)
+            elif typ=="type":
+                rate=a["machine"]["rate"]
+                for n in range(int(math.ceil(d*rate))):
+                    if (n+.5)/rate<d:add("typewriter_key",at+(n+.5)/rate,-17,pan)
             elif typ=="write":
                 # CardActor's pen has a sin(phase.u*36) stroke: 36 radians
                 # across the complete action, not 36 radians every second.
@@ -234,6 +249,7 @@ def compile_episode(sb,durations):
             origin=[x,0,z];pos=origin[:];track=[]
             for a in acts:
                 typ=ACTIONS[a["type"]]
+                if typ=="write" and _typing(st,a):typ="type"
                 if typ=="give" and a.get("_partner"):typ="receive"
                 at=max(0,min(float(a.get("at",0)),max(0,d-.35)))
                 dur=max(.1,min(float(a.get("dur",.8)),d-at))
@@ -251,6 +267,20 @@ def compile_episode(sb,durations):
                     action["target"]=[0,1.17,.5] if typ!="talk" else [(-.46 if i else .46) if paired else (-.95+(1-i)*1.8),1.5,.5]
                     if typ in ("give","receive"):action["prop"]="paper"
                 if typ=="read":action["prop"]="paper"
+                if typ=="type":
+                    machines=[p for p in (authored or {}).get("pieces",[]) if p["kind"]=="typewriter"]
+                    if len(machines)!=1:raise ValueError(f"{sid}: typing needs exactly one physical typewriter")
+                    m=machines[0]
+                    if m.get("machine"):raise ValueError(f"{sid}: typewriter already bound")
+                    rate=4.5
+                    m["machine"]={"kind":"type","at":at,"duration":dur,"rate":rate}
+                    action["machine"]={"position":m["position"],"scale":m["scale"],"rate":rate}
+                    action["target"]=m["position"];action["seatHeight"]=.49
+                    approach=[m["position"][0],0,m["position"][2]+.48]
+                    if not track:origin=approach;pos=approach
+                    elif math.dist(pos,approach)>.4:raise ValueError(f"{sid}: typing requires authored approach")
+                    if not any(math.dist(ch["spec"]["position"],approach)<.35 for ch in layout["chairs"]):
+                        layout["chairs"].append({"id":m["id"]+"_seat","actorId":cid,"spec":{"position":approach,"seatHeight":.49}})
                 if typ in ("phone","take","write","open_door","sit"):
                     bucket={"phone":"phones","take":"objects","write":"objects","open_door":"doors","sit":"chairs"}[typ]
                     candidates=layout.get(bucket,[])
@@ -290,6 +320,30 @@ def compile_episode(sb,durations):
                 props["inscription"]=graffiti["text"]
         sc["_kit3d"]={"composition":comp,"props":props}
         events=events_for_cast(cast,d,comp=="WoodlandKitPilot" or bool(authored and authored.get("exterior")))
+        if "vehicle_pass" in planned:
+            cues=[a for a in anim.get("actions",[]) if a.get("type")=="vehicle_pass"]
+            if len(cues)!=1 or not authored:raise ValueError(f"{sid}: missing unambiguous transport cue")
+            a=cues[0]
+            moving=[(p,p["kind"]) for p in authored["pieces"] if p["kind"] in ("train_carriage","city_bus")]
+            moving.extend((v,"car_sedan") for v in layout["vehicles"])
+            if len(moving)!=1:raise ValueError(f"{sid}: expected one vehicle")
+            v,model=moving[0]
+            at=max(0.,float(a.get("at",0)));duration=min(float(a.get("dur",2.6)),d-at)
+            if duration<.4:raise ValueError(f"{sid}: transport cue too short")
+            direction=-1 if a.get("kind")=="left" else 1
+            x,y,z=v["position"]
+            distance=min(6.,duration*1.8)
+            v["travel"]={"at":at,"duration":duration,"to":[x+direction*distance,y,z]}
+            if model=="car_sedan":v["heading"]=direction*math.pi/2
+            if model=="train_carriage":
+                rails=[p for p in authored["pieces"] if p["kind"]=="rail_tracks"]
+                if not rails:authored["pieces"].append({"id":v["id"]+"_rails","kind":"rail_tracks","position":[x+direction*distance/2,0,z],"scale":max(1.4,(distance+8.2*v.get("scale",1))/12)})
+                else:
+                    rails[0]["position"]=[x+direction*distance/2,0,z]
+                    rails[0]["scale"]=max(rails[0].get("scale",1),(distance+8.2*v.get("scale",1))/12)
+            events.append({"sound":{"train_carriage":"train_roll","city_bus":"bus_roll","car_sedan":"car_pass"}[model],
+                           "at":at,"duration":duration,"gain_db":-18,"pan_from":.25 if direction>0 else .75,"pan_to":.75 if direction>0 else .25})
+            events.sort(key=lambda e:e["at"])
         # Replace the old rig's contact timings with the actual new rig's.
         sc.setdefault("animation",{})["sfx"]=events
         report.append({"scene_id":sid,"composition":comp,"cast":[c["id"] for c in cast],"sound_events":len(events)})
