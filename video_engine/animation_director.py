@@ -856,6 +856,21 @@ def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list
                 sc["animation"] = a = av3mod.enhance(sc, a, dur, mood, idx, sb=sb, words=words_by_scene.get(sid, []), lead=lead)
             except Exception as err:  # noqa: BLE001
                 report.setdefault("av3_errors", {})[sid] = str(err)[:160]
+        # Source-backed 2D actors are required visual content, not an optional
+        # AV3 atmospheric effect. Keep them when AV3 is OFF (the private
+        # procedural Julia renderer uses that setting). Only accept explicit
+        # source-checked cues; never create a generic human for empty shots.
+        verified_action = (sc.get("staging") or {}).get("visual_action") or {}
+        if (not av3_on and sc.get("shot_type", "reconstruction_3d") == "reconstruction_3d"
+                and isinstance(verified_action, dict)
+                and verified_action.get("source_checked") is True):
+            try:
+                directed = actor_director.direct_scene(
+                    sb, sc, a, dur, words_by_scene.get(sid, []), lead=lead)
+                if directed is not None:
+                    sc["animation"] = a = directed
+            except Exception as err:
+                report.setdefault("actor2d_errors", {})[sid] = str(err)[:180]
         if sc.get("shot_type", "reconstruction_3d") == "reconstruction_3d":
             narration = actor_director._seg_text(sb, sc) if av3_on else ""
             if av3_on:
