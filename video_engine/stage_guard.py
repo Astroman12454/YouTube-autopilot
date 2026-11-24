@@ -299,6 +299,25 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
                         placed = True
                         break
             if not placed:
+                # A coordinated encounter is the subject, not background
+                # decoration. Try the free foreground lane in front of the
+                # existing furniture before removing both people.
+                original_y = float(a.get("y", floor))
+                depths = sorted({round(max(original_y, depth + .015), 4)
+                                 for _, _, depth, _ in csol
+                                 if original_y < depth + .015 <= floor + DEPTH})
+                for y in depths:
+                    for center in sorted(candidates, key=lambda v: abs(v-mid)) if lo <= hi else []:
+                        trial = dict(a, x=round(center-offset,4),
+                                     x2=round(center+offset,4), y=y)
+                        if _free_actor_span(trial, [], solids, csol, floor):
+                            a.update(trial)
+                            placed = True
+                            notes.append(f"{sid}: {a['type']} placed in clear foreground lane")
+                            break
+                    if placed:
+                        break
+            if not placed:
                 notes.append(f"{sid}: no free stage space for {a['type']}")
                 a["_drop"] = True
         # 2) zona transitable y 3) objetos sólidos
@@ -438,7 +457,10 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
         a.pop("_source_index",None)
     out["actions"] = surviving
     if any(a.get("type") in PEOPLE for a in out["actions"]):
-        out["replace_figures"] = True        # las figuras antiguas del storyboard no se dibujan además (duplicados)
+        out["replace_figures"] = True
+    elif any(a.get("type") in PEOPLE for a in acts):
+        # Never hide the authored cast when every articulated rig was removed.
+        out["replace_figures"] = False
     return out, notes
 
 
