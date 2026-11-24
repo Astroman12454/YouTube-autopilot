@@ -100,7 +100,7 @@ LOW_ACTIONS = {"actor_stash", "actor_work", "actor_sit"}     # la acción ocurre
 
 
 # Decorados compuestos (Composer.tsx): medio ancho en px a escala 1 de cada mueble sólido y suelo/escala de cada capa
-COMPOSER_HALF = {"train_carriage": 478, "city_bus": 448, "luggage_trolley": 150, "warehouse_rack": 176, "hotel_luggage_cart": 148, "hospital_bed": 249, "privacy_screen": 175, "filing_cabinet": 90, "interview_table": 205, "kitchen_sink": 194, "waiting_seats": 225, "table": 170, "desk": 200, "counter": 320, "rustic_table": 210, "garage_workbench": 300, "bed": 300, "sofa": 260, "bookshelf": 130, "cabinet": 110, "crate": 100,
+COMPOSER_HALF = {"hollow_tree": 138, "train_carriage": 478, "city_bus": 448, "luggage_trolley": 150, "warehouse_rack": 176, "hotel_luggage_cart": 148, "hospital_bed": 249, "privacy_screen": 175, "filing_cabinet": 90, "interview_table": 205, "kitchen_sink": 194, "waiting_seats": 225, "table": 170, "desk": 200, "counter": 320, "rustic_table": 210, "garage_workbench": 300, "bed": 300, "sofa": 260, "bookshelf": 130, "cabinet": 110, "crate": 100,
                  "boxes": 140, "bench": 200, "phone_booth": 110, "early_public_call_box": 150, "door": 110, "armchair": 140, "chair": 60, "tv_crt": 120, "safe": 120,
                  "barrel": 70, "car_sedan": 384, "car_police": 384, "van": 404, "file_boxes": 100, "vault_door": 150, "podium": 90,
                  "tent": 200, "boat": 300, "chess_table": 220, "shredder": 50, "dummy_bed": 200, "stretcher": 180, "raincoat_raft": 200, "coat_rack": 40}
@@ -266,6 +266,9 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
         notes.append(f"{sid}: plano de detalle (insert) sin personas")
         acts = [a for a in acts if a.get("type") not in PEOPLE]
     people = [a for a in acts if a.get("type") in PEOPLE]
+    # Authored ensemble only: preserve existing two-person rule elsewhere.
+    ensemble = 2 < len({a.get("cast_id") for a in people if a.get("ensemble") and a.get("cast_id")}) <= 4
+    people_limit = 4 if ensemble else MAX_PEOPLE
     for a in people:
         # 1) suelo: nunca por encima de la línea de suelo; poca profundidad hacia cámara; sin cambiar de altura al andar
         y = a.get("y")
@@ -410,8 +413,8 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
                          and k.get("cast_id") and k.get("cast_id") == a.get("cast_id")
                          and float(a.get("at",0)) >= float(k.get("at",0))+float(k.get("dur",4))-.02), None)
         active = [k for k in kept if k is not previous]
-        if sum(heads(k) for k in active) + heads(a) > MAX_PEOPLE:
-            notes.append(f"{sid}: {a['type']} quitado (más de {MAX_PEOPLE} personas en el plano)")
+        if sum(heads(k) for k in active) + heads(a) > people_limit:
+            notes.append(f"{sid}: {a['type']} quitado (más de {people_limit} personas en el plano)")
             a["_drop"] = True
             continue
         clash = [k for k in active if _overlap(_span(a), _span(k))]
@@ -421,7 +424,7 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
                 notes.append(f"{sid}: {a['type']} recolocado sin solape: {old_x}/{old_x2} → {a.get('x')}/{a.get('x2')}")
                 if a["type"] not in MOVING:
                     towards = 1 if float(clash[0].get("x", .5)) > a["x"] else -1
-                    if a["type"] == "actor_point":
+                    if a["type"] == "actor_point" and a.get("ox") is None:
                         a["face"] = towards
                     else:
                         a["face"] = int(clash[0].get("face", 1))
@@ -434,7 +437,7 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
     # 6) distancia de interacción: quien señala no puede tocar al señalado con la mano
     pointer = next((a for a in kept if a["type"] == "actor_point"), None)
     other = next((a for a in kept if a is not pointer), None) if pointer else None
-    if pointer and other:
+    if pointer and other and pointer.get("ox") is None:
         need = POINT_REACH * float(pointer.get("scale") or 1)
         px, ox_ = float(pointer.get("x", 0.4)), float(other.get("x", 0.6))
         if abs(ox_ - px) < need:
@@ -447,6 +450,10 @@ def constrain(anim: dict | None, setting: str, spec: dict | None = None, sid: st
                 pointer["x"] = round(min(X_MAX - 0.05, max(X_MIN + 0.05, ox_ - side * need)), 3)
             pointer["face"] = 1 if float(other["x"]) > float(pointer["x"]) else -1
             notes.append(f"{sid}: actor_point a {abs(ox_ - px):.2f} del señalado (la mano le tocaba) → {need:.2f}")
+    # Keep an object-directed pointing gesture aimed at its target after layout repairs.
+    for a in kept:
+        if a["type"] in ("actor_point", "actor_look") and a.get("ox") is not None:
+            a["face"] = 1 if float(a["ox"]) >= float(a["x"]) else -1
     out = dict(anim)
     surviving = [a for a in acts if not a.get("_drop")]
     indices = {a["_source_index"]: i for i,a in enumerate(surviving)}
