@@ -36,12 +36,13 @@ const Armchair:React.FC=()=> <group>
  {[-1,1].map(s=><Box key={s} p={[s*.35,.54,0]} d={[.16,.33,.68]} c="#746052"/>)}
  <Box p={[0,.48,.03]} d={[.55,.12,.55]} c="#93816f"/>
  </group>;
-const Clock:React.FC=()=> <group rotation={[Math.PI/2,0,0]}>
+const Clock:React.FC<{t:number}>=({t})=> <group rotation={[Math.PI/2,0,0]}>
  <Cylinder p={[0,0,0]} r={.25} h={.075} c="#493a2c"/>
  <Cylinder p={[0,.043,0]} r={.217} h={.018} c="#e3d9bd"/>
  {Array.from({length:12},(_,i)=><group key={i} rotation={[0,i*Math.PI/6,0]}><Box p={[0,.06,.18]} d={[.013,.012,.045]} c="#443b32"/></group>)}
  <group rotation={[0,.9,0]}><Box p={[0,.07,.047]} d={[.018,.015,.11]} c="#443b32"/></group>
- <group rotation={[0,-1.2,0]}><Box p={[0,.075,.075]} d={[.012,.015,.16]} c="#443b32"/></group>
+ <group rotation={[0,-1.2-t*Math.PI/1800,0]}><Box p={[0,.075,.075]} d={[.012,.015,.16]} c="#443b32"/></group>
+ <group rotation={[0,-t*Math.PI/30,0]}><Box p={[0,.084,.09]} d={[.007,.008,.19]} c="#8d493b"/></group>
  </group>;
 const Crate:React.FC=()=> <group>
  <PaintedBox position={[0,.24,0]} size={[.63,.48,.49]} material="planks" color="#a68b69"/>
@@ -70,7 +71,7 @@ export const AuthoredPiece:React.FC<{piece:SetPiece;t?:number}>=({piece:s,t=0})=
    k==="filing_cabinet"?<FilingCabinet/>:
    k==="file_boxes"?<FileBoxes/>:
    k==="armchair"?<Armchair/>:
-   k==="clock"?<Clock/>:
+   k==="clock"?<Clock t={t}/>:
    k==="crate"?<Crate/>:
    k==="bench"||k==="waiting_seats"?<Bench/>:
    k==="bed"?<Bed/>:
