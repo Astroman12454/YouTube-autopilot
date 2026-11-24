@@ -84,7 +84,7 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
     from .murder_case_sets import RECIPE_SPECS, recipe_spec
     from .scene_catalog import BOARD_SHOTS, SETTINGS
     from .scene_director import FLOOR_TYPES, TOP_TYPES, WALL_TYPES
-    from .actor_director import ACTOR_ACTIONS
+    from .actor_director import ACTOR_ACTIONS, REACTION_ACTIONS
     from .animation_director import WORLD_ACTIONS, SCREEN_ACTIONS, ACTION_SOUND
     from .physical_layout import audit_scene
     from .light_consistency import audit as audit_light
@@ -375,6 +375,11 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
                 findings.append(_issue("ASSET_ACTION", sid, f"{action} sin destino de desplazamiento.",
                                        "Definir camino transitable y verificar colisiones."))
         explicit = st.get("visual_action")
+        for reaction in set(requested_actions) & set(REACTION_ACTIONS):
+            if not isinstance(explicit, dict) or explicit.get("type") != reaction:
+                findings.append(_issue("ASSET_ACTION_SOURCE", sid,
+                                       f"Reacción {reaction} sin acción documentada.",
+                                       "Añadir visual_action con claim verificado y disparador narrado."))
         if isinstance(explicit, dict):
             claimed = explicit.get("claim_id")
             trigger = str(explicit.get("trigger") or "").lower()

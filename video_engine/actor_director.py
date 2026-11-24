@@ -28,6 +28,8 @@ SET_ANCHORS = {"gallery_interior": {"painting": [0.62, 0.5], "floor": 0.815}, "s
 ACTOR_ACTIONS = ["actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor_point", "actor_read", "actor_take", "actor_stash", "actor_write", "actor_work"]
 # segunda tanda (ActorMore.tsx), verificadas con fotogramas en experiments/action_sheet.py
 ACTOR_ACTIONS += ["actor_run", "actor_look", "actor_sit", "actor_door", "actor_window", "actor_examine"]
+REACTION_ACTIONS = ("actor_react", "actor_raise_hands", "actor_crouch")
+ACTOR_ACTIONS += list(REACTION_ACTIONS)
 MAX_PEOPLE = 2          # regla editorial: como mucho 2 personas por plano, con acciones independientes (sin conversaciones cara a cara)
 STRIDE = 2 * 2 * 278 * math.sin(math.radians(22))   # igual que ActorActions.tsx
 
@@ -417,9 +419,16 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     # A source-checked visual_action must also be an actual delivered 2D rig.
     # Resolve the already authored cast and its explicit walk_to, never invent
     # a path, a person or an action from the narration cue alone.
+    if forced.get("type") in REACTION_ACTIONS and not (
+            visual_approved and visual_checked.get("type") == forced.get("type")):
+        forced = {}
     if not forced and visual_approved and figs:
         typ = visual_checked["type"]
-        if typ == "actor_write":
+        if typ in REACTION_ACTIONS:
+            at = _cue(words, re.compile(re.escape(str(visual_checked.get("trigger") or "")), re.I),
+                      lead, dur, .20)
+            forced = {"type": typ, "at": at, "dur": round(min(1.2, max(.25, dur-at)), 3)}
+        elif typ == "actor_write":
             forced = {"type": typ, "at": 0.20,
                       "dur": round(min(1.45, max(0.85, dur - 0.5)), 3)}
         elif typ == "actor_walk" and isinstance(figs[0].get("walk_to"), list):

@@ -341,6 +341,31 @@ function fxSignal(a: AX, t: number) {
   );
 }
 
+/** Generic, non-graphic reactions. Feet remain on the same world floor and
+ * all limbs use the shared solved rig, so both visual styles behave alike. */
+function actorReaction(a: AX, t: number) {
+  const {x, y, s, face, seed} = P(a);
+  const duration = Math.max(.25, a.dur ?? 1.2);
+  const u = clamp01((t - a.at) / duration);
+  const k = io(clamp01(u * 2.4));
+  const resting = standPose(t);
+  const arms: [Arm, Arm] = a.type === "actor_raise_hands"
+    ? [{ang: [108, 58]}, {ang: [110, 58]}]
+    : a.type === "actor_crouch"
+      ? [{ang: [28, 34]}, {ang: [36, 45]}]
+      : [{ang: [32, 36]}, {ang: [46, 42]}];
+  const goal: Pose = {
+    ...resting,
+    lean: a.type === "actor_crouch" ? 24 : -8,
+    head: a.type === "actor_crouch" ? 14 : -7,
+    legs: a.type === "actor_crouch" ? [[32, -62], [28, -54]] : [[8, -11], [-8, -14]],
+    arms,
+  };
+  const pose = lerpPose(resting, goal, k);
+  return <Actor pose={pose} look={lookOf(a)} expr={k > .4 ? "surprised" : "neutral"}
+    gaze={[1, 0]} t={t} seed={seed} x={x} y={y} s={s} face={face} />;
+}
+
 export const ACTOR_MORE: Record<string, (a: Action, t: number) => React.ReactNode> = {
   actor_run: (a, t) => actorRun(a as AX, t),
   actor_look: (a, t) => actorLook(a as AX, t),
@@ -348,6 +373,9 @@ export const ACTOR_MORE: Record<string, (a: Action, t: number) => React.ReactNod
   actor_door: (a, t) => actorDoor(a as AX, t),
   actor_window: (a, t) => actorWindow(a as AX, t),
   actor_examine: (a, t) => actorExamine(a as AX, t),
+  actor_react: (a, t) => actorReaction(a as AX, t),
+  actor_raise_hands: (a, t) => actorReaction(a as AX, t),
+  actor_crouch: (a, t) => actorReaction(a as AX, t),
   insert_printout: (a, t) => insertPrintout(a as AX, t),
   fx_signal: (a, t) => fxSignal(a as AX, t),
 };

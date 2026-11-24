@@ -66,7 +66,8 @@ export const RigFigure: React.FC<{ pose: Pose; x: number; y: number; s: number; 
   extra?: (h: [number, number][]) => React.ReactNode; look?: Look | null; t?: number; seed?: number }> =
   ({ pose, x, y, s, face = 1, rim = "#a9c8d8", rimDir = [4, -3], extra, look, t = 0, seed = 0 }) => {
     const stick = useStick();
-    if (stick && !look) look = LOOKS.inspector ?? Object.values(LOOKS)[0];
+    if (stick && !look) look = {...(LOOKS.worker_smock ?? Object.values(LOOKS)[0]),
+      silhouette: true, hat: "none", badge: false};
     if (look) {
       const ap: APose = { lean: pose.lean, head: pose.head, legs: [pose.leg[0], pose.leg[1]], arms: [{ ang: pose.arm[0] }, { ang: pose.arm[1] }] };
       const hands = solve(ap).arms.map((a) => a.hd as [number, number]);

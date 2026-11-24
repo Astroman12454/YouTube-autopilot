@@ -79,3 +79,27 @@ def test_stickman_profile_default_and_unknown_runtime_value():
     assert build_props(job)[1]["stickman_profile"] == "clean"
     job.extra["stickman_profile"] = "invalid"
     assert build_props(job)[1]["stickman_profile"] == "clean"
+
+
+def test_stickman_profiles_do_not_restyle_documentary_boards():
+    sb = _storyboard()
+    scene = next(s for s in sb["scenes"] if s["shot_type"] == "evidence_board")
+    job = VideoJob(scene_id=scene["scene_id"], prompt="", duration_s=4,
+                   extra={"scene": scene, "cast": sb.get("cast", []),
+                          "render_style": "stickman_2d", "stickman_profile": "crime_noir"})
+    comp, props = build_props(job)
+    assert comp == "Board2D"
+    assert "stickman" not in props and "stickman_profile" not in props
+
+
+def test_reaction_actions_are_registered_in_shared_catalogs():
+    from video_engine.actor_director import REACTION_ACTIONS, ACTOR_ACTIONS
+    from video_engine.animation_director import WORLD_ACTIONS
+    from video_engine.stage_guard import PEOPLE
+    from video_engine.narration_visual_lock import ACTION_FUNCTIONS, ACTION_PHRASES
+    for action in REACTION_ACTIONS:
+        assert action in ACTOR_ACTIONS
+        assert action in WORLD_ACTIONS
+        assert action in PEOPLE
+        assert action in ACTION_FUNCTIONS["physical_detail"]
+        assert action in ACTION_PHRASES

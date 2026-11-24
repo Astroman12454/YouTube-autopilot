@@ -21,7 +21,7 @@ GAP = 0.05                           # aire mínimo entre dos personas (≈ 54 p
 MAX_PEOPLE = 2
 PEOPLE = {"actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor_point", "actor_read", "actor_take", "actor_stash",
           "actor_write", "actor_work", "actor_run", "actor_look", "actor_sit", "actor_door", "actor_window", "actor_examine",
-          "figure_walk", "figures_cross"}
+          "actor_react", "actor_raise_hands", "actor_crouch", "figure_walk", "figures_cross"}
 MOVING = {"actor_walk", "actor_run", "figure_walk", "figures_cross"}
 SOLID = {"table", "desk", "counter", "bookshelf", "cabinet", "crate", "boxes", "barrel", "safe", "car_sedan", "car_police", "van",
          "file_boxes", "vault_door", "bed", "sofa", "podium", "phone_booth", "tent", "boat",
