@@ -400,7 +400,7 @@ const TOP: Record<string, (c: string, t: number) => React.ReactNode> = {
   // A message physically written on an envelope was described in Wallace
   // and Beattie's case statements. These lines are decorative blanks, NOT
   // a facsimile of Beattie's actual note or a fake handwritten quotation.
-  written_message_envelope: () => <g stroke={INK} strokeWidth={4}>
+  written_message_envelope: () => <g transform="translate(0 -98)" stroke={INK} strokeWidth={4}>
     <rect x={-117} y={-56} width={234} height={140} rx={6}
       fill="#e6d8b9" transform="rotate(-6)"/>
     <path d="M -111 -45 L 0 26 L 111 -45" fill="none" stroke="#b6a183" strokeWidth={4}
@@ -413,7 +413,7 @@ const TOP: Record<string, (c: string, t: number) => React.ReactNode> = {
   </g>,
   // Illustrative diary: the source says Wallace copied the address into his
   // diary; no exact original pages or readable, invented handwritten text.
-  period_diary: () => <g stroke={INK} strokeWidth={4}>
+  period_diary: () => <g transform="translate(0 -30)" stroke={INK} strokeWidth={4}>
     <rect x={-130} y={-150} width={260} height={178} rx={8} fill="#62493c"/>
     <rect x={-113} y={-142} width={223} height={161} rx={5} fill="#eee6ce"/>
     <path d="M 1 -143 L 1 18" stroke="#ac967e" strokeWidth={4}/>
@@ -443,7 +443,7 @@ const TOP: Record<string, (c: string, t: number) => React.ReactNode> = {
     <rect x={-60} y={-30} width={130} height={10} fill="#f4f1ea" transform="rotate(4)" /><circle cx={40} cy={-26} r={6} fill="#b3261e" stroke="none" /></g>,
   briefcase: (c) => <g stroke={INK} strokeWidth={5}><rect x={-90} y={-110} width={180} height={110} rx={10} fill={c} /><path d="M -30 -110 L -30 -140 L 30 -140 L 30 -110" fill="none" /></g>,
 };
-const SUPPORTS = { table: 150, desk: 160, counter: 224, cabinet: 420, bookshelf: 0, tv_crt: 0, dummy_bed: 110, chess_table: 156, garage_workbench: 210 } as Record<string, number>;
+const SUPPORTS = { table: 150, desk: 160, counter: 224, cabinet: 420, bookshelf: 0, tv_crt: 0, dummy_bed: 110, chess_table: 156, garage_workbench: 210, rustic_table: 180 } as Record<string, number>;
 
 /* ------------------------------------------------------------- piezas de pared */
 const WALL: Record<string, (c: string, t: number, night: boolean) => React.ReactNode> = {
@@ -795,7 +795,8 @@ const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number
     // a generic 0.25 scene fraction (270px). Otherwise a telephone can float
     // beside a tiny cabinet while the engine thinks it is on its top.
     const surfaceHalf: Record<string, number> = {
-      table: 170, desk: 200, chess_table: 220, counter: 300, cabinet: 110, dummy_bed: 200,
+      table: 170, desk: 200, chess_table: 220, counter: 320, cabinet: 110, dummy_bed: 200,
+      garage_workbench: 300, rustic_table: 210,
     };
     const supports = furniture.map((f) => {
       const hs = L.s * Math.max(0.5, Math.min(1.8, f.scale ?? 1));
