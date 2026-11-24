@@ -5,14 +5,14 @@ import React,{useMemo,useEffect} from "react";
 import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
 import {M,clamp,lerp,idle,blinkAt,Vec3} from "./motion";
-import {CardAct,PropKind,actionPhase,actionProgress,walkPosition} from "./actions";
+import {CardAct,PropKind,actionPhase,actionProgress,walkPosition,resolveTrack} from "./actions";
 export type {CardAct} from "./actions";
 import {Expression,ExpressionCue,drawExpression,faceState} from "./expressions";
 
 type Pt=[number,number];
 type Arm=[Pt,Pt,Pt];
 export type CardLook={coat:string;hair:string;hat?:"flatcap"|"bowler"|"fedora"|"police"|"none";trousers?:string;size?:number;outfit?:"coat"|"suit"|"uniform"|"dress"|"apron";trim?:string;hairStyle?:"short"|"bob"|"bun"|"bald";glasses?:boolean};
-export type CardSpec={id:string;seed:number;start:Vec3;look:CardLook;action:CardAct;expression?:Expression;expressions?:ExpressionCue[];shadow?:boolean;tint?:string};
+export type CardSpec={id:string;seed:number;start:Vec3;look:CardLook;action:CardAct;track?:CardAct[];expression?:Expression;expressions?:ExpressionCue[];shadow?:boolean;tint?:string};
 const W=384,H=768,BASE=748,PIX=240,LINE="#2c2722";
 const mix=(a:Pt,b:Pt,k:number):Pt=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];
 const armMix=(a:Arm,b:Arm,k:number):Arm=>[mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k)];
@@ -121,7 +121,9 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
  if(s.look.glasses){g.strokeStyle=LINE;g.lineWidth=3;for(const side of [-1,1]){g.beginPath();g.roundRect(side*24-18,-20,36,29,8);g.stroke();}g.beginPath();g.moveTo(-6,-8);g.lineTo(6,-8);g.stroke();}
  g.restore();g.restore();
 }
+export function activeSpec(s:CardSpec,t:number):CardSpec{return {...s,...resolveTrack(s.start,s.action,s.track,t),track:undefined};}
 export function cardState(s:CardSpec,frame:number,fps:number){
+ s=activeSpec(s,frame/fps);
  const t=frame/fps,a=s.action,u=actionProgress(a,t);
  const pos=walkPosition(s.start,a,t);
  const distance=Math.hypot(pos[0]-s.start[0],pos[2]-s.start[2]);
@@ -134,6 +136,7 @@ export const CardActor:React.FC<{spec:CardSpec;frame:number;fps:number}>=({spec,
  const {canvas,texture}=useMemo(()=>{const canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;return {canvas,texture};},[]);
  const depth=useMemo(()=>new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:texture,alphaTest:.45,side:THREE.DoubleSide}),[texture]);
  useEffect(()=>()=>{depth.dispose();texture.dispose();},[texture,depth]);
+ spec=activeSpec(spec,frame/fps);
  const state=cardState(spec,frame,fps),[x,y,z]=state.pos;
  const yaw=Math.atan2(camera.position.x-x,camera.position.z-z);
  const target=spec.action.target??[x+1,y+1.2,z];
