@@ -5,14 +5,14 @@ import React,{useMemo,useEffect} from "react";
 import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
 import {M,clamp,lerp,idle,blinkAt,Vec3} from "./motion";
-import {CardAct,PropKind,actionPhase,actionProgress,walkPosition,resolveTrack,typingKey} from "./actions";
+import {CardAct,PropKind,actionPhase,actionProgress,walkPosition,walkDistance,resolveTrack,typingKey} from "./actions";
 export type {CardAct} from "./actions";
 import {Expression,ExpressionCue,drawExpression,faceState} from "./expressions";
 
 type Pt=[number,number];
 type Arm=[Pt,Pt,Pt];
 export type CardLook={coat:string;hair:string;hat?:"flatcap"|"bowler"|"fedora"|"police"|"none";trousers?:string;size?:number;outfit?:"coat"|"suit"|"uniform"|"dress"|"apron";trim?:string;hairStyle?:"short"|"bob"|"bun"|"bald";glasses?:boolean};
-export type CardSpec={id:string;seed:number;start:Vec3;look:CardLook;action:CardAct;track?:CardAct[];expression?:Expression;expressions?:ExpressionCue[];shadow?:boolean;tint?:string;seated?:number};
+export type CardSpec={id:string;seed:number;start:Vec3;look:CardLook;action:CardAct;track?:CardAct[];expression?:Expression;expressions?:ExpressionCue[];shadow?:boolean;tint?:string;seated?:number;seatHeight?:number;heldItem?:PropKind;heldSide?:-1|1};
 const W=384,H=768,BASE=748,PIX=240,LINE="#2c2722";
 const mix=(a:Pt,b:Pt,k:number):Pt=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];
 const armMix=(a:Arm,b:Arm,k:number):Arm=>[mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k)];
@@ -45,8 +45,8 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
  const size=s.look.size??1,life=idle(frame,s.seed),bl=blinkAt(frame,s.seed),a=s.action;
  const phase=actionPhase(a,frame/fps),gesture=phase.gesture;
  if(s.seated!==undefined)phase.seated=clamp(s.seated);
- if(a.type==="type")phase.seated=1;
- const drop=phase.seated*Math.max(0,190-(a.seatHeight??.49)*PIX/size);
+ if(a.type==="type"&&s.seated===undefined)phase.seated=1;
+ const drop=phase.seated*Math.max(0,190-(a.seatHeight??s.seatHeight??.49)*PIX/size);
  g.clearRect(0,0,W,H);g.save();g.translate(W/2,BASE);g.scale(size,size);g.lineCap="round";g.lineJoin="round";
  // The step cycle follows ACTUAL world travel. Each stance foot moves
  // backwards in card space while the body advances; no gait while stationary.
@@ -61,7 +61,7 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
   limb(g,[hip,knee,foot],s.look.trousers??"#39372f",20);
   ellipse(g,foot[0]+8,foot[1],21,9,"#292621");
  }
- let held:Pt|null=null;const handSide=(a.facing??(gaze[0]<0?-1:1));
+ let held:Pt|null=null;const handSide=(a.facing??s.heldSide??(gaze[0]<0?-1:1));
  const coat=g.createLinearGradient(-46,-330,46,-184);coat.addColorStop(0,s.look.coat);coat.addColorStop(1,"#3b3b32");
  // Separate shoulders, elbow and hand anchors. Pose blends preserve joint
  // continuity rather than changing the entire drawing at a cue.
@@ -94,6 +94,7 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
    const elbow:Pt=[lerp(shoulder[0],end[0],.52)-side*9,lerp(shoulder[1],end[1],.52)+15];
    target=[shoulder,elbow,end];k=a.type==="carry"?1:gesture;
   }
+  if(s.heldItem&&side===handSide&&k===0){target=[shoulder,[side*46,-270-bob],[side*50,-230-bob]];k=1;}
   const arm=armMix(rest,target,k);limb(g,arm,LINE,21);limb(g,arm,s.look.coat,14);ellipse(g,...arm[2],10,10,"#e9d4b9",2);
   if(side===handSide)held=arm[2];
   if(s.action.type==="point"&&k>.4){const dx=arm[2][0]-arm[1][0],dy=arm[2][1]-arm[1][1],n=Math.hypot(dx,dy)||1;g.beginPath();g.moveTo(...arm[2]);g.lineTo(arm[2][0]+dx/n*14,arm[2][1]+dy/n*14);g.lineWidth=5;g.strokeStyle=LINE;g.stroke();}
@@ -111,7 +112,10 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
  if(s.action.type==="read"&&gesture>.04){
   g.save();g.translate(0,-276-bob);g.scale(.7+.3*gesture,.7+.3*gesture);g.fillStyle="#e7ddc5";g.strokeStyle=LINE;g.lineWidth=3;g.fillRect(-46,-26,92,56);g.strokeRect(-46,-26,92,56);for(let i=0;i<4;i++){g.fillStyle="#928a79";g.fillRect(-37,-17+i*10,72,2);}g.restore();
  }
- if(held&&phase.held){const kind=a.prop??(a.type==="phone"?"receiver":a.type==="write"?"pen":a.type==="carry"?"briefcase":undefined);if(kind&&["take","carry","phone","write","give","receive"].includes(a.type))heldProp(g,kind,held);}
+ if(held&&a.type!=="read"){
+  const direct=phase.held&&["take","carry","phone","write","give","receive"].includes(a.type)?a.prop??(a.type==="phone"?"receiver":a.type==="write"?"pen":a.type==="carry"?"briefcase":undefined):undefined;
+  const kind=direct??s.heldItem;if(kind)heldProp(g,kind,held);
+ }
  g.save();g.translate(0,-400-bob);g.rotate(life.headTilt*Math.PI/180+gesture*gaze[1]*.12+phase.nod);
  const shade=g.createRadialGradient(-22,-25,8,0,0,75);shade.addColorStop(0,"#fffaf0");shade.addColorStop(1,"#d6cabc");
  if(s.look.hairStyle==="bob"||s.look.hairStyle==="bun"){ellipse(g,-4,8,69,67,s.look.hair,5);if(s.look.hairStyle==="bun")ellipse(g,-49,-41,24,24,s.look.hair,4);}
@@ -134,7 +138,7 @@ export function cardState(s:CardSpec,frame:number,fps:number){
  s=activeSpec(s,frame/fps);
  const t=frame/fps,a=s.action,u=actionProgress(a,t);
  const pos=walkPosition(s.start,a,t);
- const distance=Math.hypot(pos[0]-s.start[0],pos[2]-s.start[2]);
+ const distance=walkDistance(s.start,a,t);
  const walking=["walk","run","carry"].includes(a.type)&&Boolean(a.to);
  const walkWeight=walking?Math.min(M.smooth(u/.12),M.smooth((1-u)/.12)):0;
  return {pos,distance,walkWeight,gesture:actionPhase(a,t).gesture};
