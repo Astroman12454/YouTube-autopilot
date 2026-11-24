@@ -13,7 +13,7 @@ import {solveLimb,carryGoal,transferGoal} from "./pose";
 type Pt=[number,number];
 type Arm=[Pt,Pt,Pt];
 export type CardLook={coat:string;hair:string;hat?:"flatcap"|"bowler"|"fedora"|"police"|"none";trousers?:string;size?:number;outfit?:"coat"|"suit"|"uniform"|"dress"|"apron";trim?:string;hairStyle?:"short"|"bob"|"bun"|"bald";glasses?:boolean};
-export type CardSpec={id:string;seed:number;start:Vec3;look:CardLook;action:CardAct;track?:CardAct[];expression?:Expression;expressions?:ExpressionCue[];shadow?:boolean;tint?:string;seated?:number;seatHeight?:number;heldItem?:PropKind;heldId?:string;heldSide?:-1|1};
+export type CardSpec={id:string;seed:number;start:Vec3;look:CardLook;action:CardAct;track?:CardAct[];expression?:Expression;expressions?:ExpressionCue[];shadow?:boolean;tint?:string;seated?:number;crouched?:number;seatHeight?:number;priorAction?:CardAct;priorAt?:number;poseBlend?:number;heldItem?:PropKind;heldId?:string;heldSide?:-1|1};
 const W=384,H=768,BASE=748,PIX=240,LINE="#2c2722";
 const mix=(a:Pt,b:Pt,k:number):Pt=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];
 const armMix=(a:Arm,b:Arm,k:number):Arm=>[mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k)];
@@ -42,25 +42,34 @@ function heldProp(g:CanvasRenderingContext2D,kind:PropKind,at:Pt){
   g.stroke();
  }g.restore();
 }
-function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,distance:number,walkWeight:number,gaze:Pt,targetLocal:Pt,travelFacing:number){
+function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,distance:number,walkWeight:number,gaze:Pt,targetLocal:Pt,travelFacing:number,priorLocal:Pt,priorGaze:Pt){
  const size=s.look.size??1,life=idle(frame,s.seed),bl=blinkAt(frame,s.seed),a=s.action;
  const phase=actionPhase(a,frame/fps),gesture=phase.gesture;
  if(s.seated!==undefined)phase.seated=clamp(s.seated);
  if(a.type==="type"&&s.seated===undefined)phase.seated=1;
+ const crouch=clamp(s.crouched??(a.type==="crouch"?phase.seated/.66:0));
+ if(a.type==="crouch"&&s.seated===undefined)phase.seated=0;
  // Lower the torso modestly when reaching toward a low supported object.
- const reachDown=["take","write","phone","open_fixture"].includes(a.type)?clamp((targetLocal[1]+215)/85,0,1)*36*phase.reach*(a.type==="take"||a.type==="phone"?1-phase.lift:1):0;
- const drop=phase.seated*Math.max(0,190-(a.seatHeight??s.seatHeight??.49)*PIX/size)+reachDown;
+ const reachDown=["take","write","phone","open_fixture"].includes(a.type)?clamp((targetLocal[1]+215)/85,0,1)*36*gesture*(a.type==="take"||a.type==="phone"?1-phase.lift:1):0;
+ const drop=phase.seated*Math.max(0,190-(a.seatHeight??s.seatHeight??.49)*PIX/size)+crouch*96+reachDown;
  g.clearRect(0,0,W,H);g.save();g.translate(W/2,BASE);g.scale(size,size);g.lineCap="round";g.lineJoin="round";
  // The step cycle follows ACTUAL world travel. Each stance foot moves
  // backwards in card space while the body advances; no gait while stationary.
- const step=a.type==="run"?.64:.42,cycle=distance/(2*step),bob=life.bob*PIX+walkWeight*(a.type==="run"?9:4)*Math.sin(cycle*4*Math.PI)**2-drop;
- for(const side of [-1,1]){
+ const step=a.type==="run"?.64:.42,cycle=distance/(2*step);
+ let bob=life.bob*PIX+walkWeight*(a.type==="run"?9:4)*Math.sin(cycle*4*Math.PI)**2-drop;
+ const feet=([-1,1] as const).map(side=>{
   const ph=((cycle+(side===1?.5:0))%1+1)%1;
   const swing=ph>=.5,stepPhase=swing?(ph-.5)*2:ph*2;
   const local=swing?lerp(-step/2,step/2,M.smooth(stepPhase)):lerp(step/2,-step/2,stepPhase);
-  const foot:Pt=[side*20+walkWeight*local*PIX*travelFacing,-8-walkWeight*(swing?Math.sin(stepPhase*Math.PI)*28:0)];
+  const foot:Pt=[side*20+walkWeight*local*PIX/size*travelFacing,-8-walkWeight*(swing?Math.sin(stepPhase*Math.PI)*28:0)];
+  // Adjust pelvis BEFORE solving so both foot targets remain reachable.
+  const dx=foot[0]-side*18,maxHeight=Math.sqrt(Math.max(0,191.8**2-dx*dx));
+  bob=Math.min(bob,-190-foot[1]+maxHeight);
+  return {side,foot};
+ });
+ for(const {side,foot} of feet){
   const hip:Pt=[side*18,-190-bob];
-  const leg=solveLimb(hip,foot,94,98,phase.seated>.15?-(a.facing??1):-side);
+  const leg=solveLimb(hip,foot,94,98,phase.seated+crouch>.15?-(a.facing??(travelFacing<0?-1:1)):-side);
   limb(g,leg,s.look.trousers??"#39372f",20);
   ellipse(g,leg[2][0]+8*travelFacing,leg[2][1],21,9,"#292621");
  }
@@ -73,8 +82,10 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
   const shoulder:Pt=[side*37,-319-bob];
   const wave=Math.sin((cycle+(side===1?0:.5))*2*Math.PI)*32*walkWeight*travelFacing;
   const rest:Arm=[shoulder,[side*50+wave*.55,-270-bob],[side*49+wave,-220-bob]];
+  function armGoal(a:CardAct,sample:number,gaze:Pt,targetLocal:Pt){
+   const phase=actionPhase(a,sample),gesture=phase.gesture,handSide=a.facing??(s.heldItem?s.heldSide:undefined)??(gaze[0]<0?-1:1);
   let target:Arm=rest,k=0;
-  if(s.action.type==="point"&&side===(gaze[0]<0?-1:1)){
+  if(a.type==="point"&&side===(gaze[0]<0?-1:1)){
    const ang=Math.atan2(gaze[1],Math.abs(gaze[0])||.1),ux=side*Math.cos(ang),uy=Math.sin(ang);
    target=[shoulder,[shoulder[0]+ux*55,shoulder[1]+uy*55],[shoulder[0]+ux*108,shoulder[1]+uy*108]];k=gesture;
   }else if(a.type==="raise_hands"){
@@ -86,7 +97,7 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
   }else if(a.type==="talk"&&side===(s.heldItem?-handSide:handSide)){
    const wave=phase.speaking*14;target=[shoulder,[side*69,-278-bob],[side*(90+wave),-300-bob-wave]];k=gesture;
   }else if(a.type==="type"){
-   const key=typingKey(frame/fps,a),hit=key&&key.index%2===(side===1?1:0)?key.press:0;
+   const key=typingKey(sample,a),hit=key&&key.index%2===(side===1?1:0)?key.press:0;
    const end:Pt=[targetLocal[0]+side*(hit?0:20),targetLocal[1]-8*(1-hit)];
    const dx=end[0]-shoulder[0],dy=end[1]-shoulder[1],d=Math.hypot(dx,dy)||1,reach=Math.min(1,108/d);
    const hand:Pt=[shoulder[0]+dx*reach,shoulder[1]+dy*reach];
@@ -104,7 +115,13 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
    target=[shoulder,elbow,end];k=["carry","give","receive"].includes(a.type)?1:gesture;
   }
   if(s.heldItem&&side===handSide&&k===0){target=[shoulder,[side*46,-270-bob],carryGoal(side,bob)];k=1;}
-  const goal=armMix(rest,target,k)[2];
+  return {goal:armMix(rest,target,k)[2],k};
+
+  }
+  const current=armGoal(a,frame/fps,gaze,targetLocal);
+  const k=current.k,prior=s.priorAction;
+  const blend=s.poseBlend??1;
+  const goal=prior&&blend<1?mix(armGoal(prior,s.priorAt??a.at,priorGaze,priorLocal).goal,current.goal,blend):current.goal;
   const arm=solveLimb(shoulder,goal,55,55,side);
   limb(g,arm,LINE,21);limb(g,arm,s.look.coat,14);
   hands.push({point:arm[2]});
@@ -164,16 +181,23 @@ export const CardActor:React.FC<{spec:CardSpec;frame:number;fps:number}>=({spec,
  spec=activeSpec(spec,frame/fps);
  const state=cardState(spec,frame,fps),[x,y,z]=state.pos;
  const yaw=Math.atan2(camera.position.x-x,camera.position.z-z);
- const target=(spec.action.type==="type"?typingKey(frame/fps,spec.action)?.position:undefined)??spec.action.target??[x+1,y+1.2,z];
+ const target=(spec.action.type==="type"?typingKey(frame/fps,spec.action)?.position:undefined)??spec.action.target??[x,y+1.36,z];
  const dx=(target[0]-x)*Math.cos(yaw)-(target[2]-z)*Math.sin(yaw);
  const dy=target[1]-y-1.36;
  const norm=Math.hypot(dx,dy)||1,size=spec.look.size??1;
+ const old=spec.priorAction?.target??target;
+ const oldDx=(old[0]-x)*Math.cos(yaw)-(old[2]-z)*Math.sin(yaw),oldDy=old[1]-y-1.36,oldNorm=Math.hypot(oldDx,oldDy)||1;
+ const priorLocal:Pt=[oldDx*PIX/size,-(old[1]-y)*PIX/size],priorGaze:Pt=[oldDx/oldNorm,-oldDy/oldNorm];
  const local:Pt=[dx*PIX/size,-(target[1]-y)*PIX/size];
  const before=walkPosition(spec.start,spec.action,(frame-1)/fps),after=walkPosition(spec.start,spec.action,(frame+1)/fps);
  const along=(after[0]-before[0])*Math.cos(yaw)-(after[2]-before[2])*Math.sin(yaw);
  const total=Math.hypot(after[0]-before[0],after[2]-before[2]);
- const travelFacing=total>.000001?clamp(along/total,-1,1):1;
- draw(canvas.getContext("2d")!,spec,frame,fps,state.distance,state.walkWeight,[dx/norm,-dy/norm],local,travelFacing);
+ const points=[spec.start,...(spec.action.via??[]),...(spec.action.to?[spec.action.to]:[])];
+ const last=points[points.length-1],prev=points[Math.max(0,points.length-2)];
+ const fallback=(last[0]-prev[0])*Math.cos(yaw)-(last[2]-prev[2])*Math.sin(yaw),fallbackLength=Math.hypot(last[0]-prev[0],last[2]-prev[2]);
+ const travelFacing=total>.000001?clamp(along/total,-1,1):fallbackLength>1e-6?clamp(fallback/fallbackLength,-1,1):spec.action.facing??1;
+ const gaze:Pt=state.walkWeight>.001?[travelFacing,0]:[dx/norm,-dy/norm];
+ draw(canvas.getContext("2d")!,spec,frame,fps,state.distance,state.walkWeight,gaze,local,travelFacing,priorLocal,priorGaze);
  texture.needsUpdate=true;
  const h=H/PIX,w=W/PIX;
  return <group position={state.pos}>
