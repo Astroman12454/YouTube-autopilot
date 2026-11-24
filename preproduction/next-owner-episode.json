@@ -1,9 +1,9 @@
 {
-  "episode_id": "2026-11-24-william-desmond-taylor-1922-01-stickman-en",
-  "storyboard": "storyboards/2026-11-24-william-desmond-taylor-1922-01-stickman-en.json",
+  "episode_id": "2026-11-24-bella-wych-elm-1943-01-stickman-en",
+  "storyboard": "storyboards/2026-11-24-bella-wych-elm-1943-01-stickman-en.json",
   "render_style": "stickman_2d",
   "state": "visual_review_pending",
   "owner_start_authorized": false,
   "publication_authorized": false,
-  "selection": "Owner requested corrected acted scenes for visual review before any further paid render."
+  "selection": "Bella: owner requested four-person ensemble, hollow tree and graffiti verification before any paid generation."
 }
