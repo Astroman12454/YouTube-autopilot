@@ -83,7 +83,7 @@ def test_stickman_profile_default_and_unknown_runtime_value():
 
 def test_stickman_profiles_do_not_restyle_documentary_boards():
     sb = _storyboard()
-    scene = next(s for s in sb["scenes"] if s["shot_type"] == "evidence_board")
+    scene = next(s for s in sb["scenes"] if s["shot_type"] == "document")
     job = VideoJob(scene_id=scene["scene_id"], prompt="", duration_s=4,
                    extra={"scene": scene, "cast": sb.get("cast", []),
                           "render_style": "stickman_2d", "stickman_profile": "crime_noir"})
