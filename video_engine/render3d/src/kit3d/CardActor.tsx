@@ -8,6 +8,7 @@ import {M,clamp,lerp,idle,blinkAt,Vec3} from "./motion";
 import {CardAct,PropKind,actionPhase,actionProgress,walkPosition,walkDistance,resolveTrack,typingKey} from "./actions";
 export type {CardAct} from "./actions";
 import {Expression,ExpressionCue,drawExpression,faceState} from "./expressions";
+import {solveLimb,carryGoal,transferGoal} from "./pose";
 
 type Pt=[number,number];
 type Arm=[Pt,Pt,Pt];
@@ -17,7 +18,7 @@ const W=384,H=768,BASE=748,PIX=240,LINE="#2c2722";
 const mix=(a:Pt,b:Pt,k:number):Pt=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];
 const armMix=(a:Arm,b:Arm,k:number):Arm=>[mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k)];
 const limb=(g:CanvasRenderingContext2D,p:Arm,color:string,width:number)=>{
- g.beginPath();g.moveTo(...p[0]);g.quadraticCurveTo(...p[1],...p[2]);g.lineWidth=width;g.strokeStyle=color;g.stroke();
+ g.beginPath();g.moveTo(...p[0]);g.lineTo(...p[1]);g.lineTo(...p[2]);g.lineWidth=width;g.strokeStyle=color;g.stroke();
 };
 const ellipse=(g:CanvasRenderingContext2D,x:number,y:number,rx:number,ry:number,c:string,outline=0)=>{
  g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fillStyle=c;g.fill();if(outline){g.lineWidth=outline;g.strokeStyle=LINE;g.stroke();}
@@ -57,11 +58,12 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
   const local=swing?lerp(-step/2,step/2,M.smooth(stepPhase)):lerp(step/2,-step/2,stepPhase);
   const foot:Pt=[side*20+walkWeight*local*PIX*travelFacing,-8-walkWeight*(swing?Math.sin(stepPhase*Math.PI)*28:0)];
   const hip:Pt=[side*18,-190-bob];
-  const knee:Pt=[lerp(hip[0],foot[0],.55)+phase.seated*58*(a.facing??1),-100+drop*.38-(swing?walkWeight*9:0)];
-  limb(g,[hip,knee,foot],s.look.trousers??"#39372f",20);
-  ellipse(g,foot[0]+8,foot[1],21,9,"#292621");
+  const leg=solveLimb(hip,foot,94,98,phase.seated>.15?-(a.facing??1):-side);
+  limb(g,leg,s.look.trousers??"#39372f",20);
+  ellipse(g,leg[2][0]+8*travelFacing,leg[2][1],21,9,"#292621");
  }
- let held:Pt|null=null;const handSide=(a.facing??s.heldSide??(gaze[0]<0?-1:1));
+ let held:Pt|null=null;const hands:{point:Pt;finger?:Pt}[]=[];
+ const handSide=(a.facing??(s.heldItem?s.heldSide:undefined)??(gaze[0]<0?-1:1));
  const coat=g.createLinearGradient(-46,-330,46,-184);coat.addColorStop(0,s.look.coat);coat.addColorStop(1,"#3b3b32");
  // Separate shoulders, elbow and hand anchors. Pose blends preserve joint
  // continuity rather than changing the entire drawing at a cue.
@@ -75,7 +77,7 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
    target=[shoulder,[shoulder[0]+ux*55,shoulder[1]+uy*55],[shoulder[0]+ux*108,shoulder[1]+uy*108]];k=gesture;
   }else if(a.type==="read"){
    target=[shoulder,[side*59,-254-bob],[side*29,-276-bob]];k=gesture;
-  }else if(a.type==="talk"&&side===handSide){
+  }else if(a.type==="talk"&&side===(s.heldItem?-handSide:handSide)){
    const wave=phase.speaking*14;target=[shoulder,[side*69,-278-bob],[side*(90+wave),-300-bob-wave]];k=gesture;
   }else if(a.type==="type"){
    const key=typingKey(frame/fps,a),hit=key&&key.index%2===(side===1?1:0)?key.press:0;
@@ -88,16 +90,20 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
    if(a.type==="take")grip=mix(targetLocal,[side*50,-230-bob],phase.lift);
    if(a.type==="phone")grip=mix(targetLocal,[side*61,-400-bob],phase.lift);
    if(a.type==="write")grip=[targetLocal[0]+Math.sin(phase.u*36)*6*gesture,targetLocal[1]];
-   if(a.type==="carry")grip=[side*49,-220-bob];
+   if(a.type==="carry")grip=carryGoal(side,bob);
+   if(a.type==="give"||a.type==="receive")grip=transferGoal(side,bob,targetLocal,phase.u,a.type==="receive");
    const dx=grip[0]-shoulder[0],dy=grip[1]-shoulder[1],d=Math.hypot(dx,dy)||1,reach=Math.min(1,108/d);
    const end:Pt=[shoulder[0]+dx*reach,shoulder[1]+dy*reach];
    const elbow:Pt=[lerp(shoulder[0],end[0],.52)-side*9,lerp(shoulder[1],end[1],.52)+15];
-   target=[shoulder,elbow,end];k=a.type==="carry"?1:gesture;
+   target=[shoulder,elbow,end];k=["carry","give","receive"].includes(a.type)?1:gesture;
   }
-  if(s.heldItem&&side===handSide&&k===0){target=[shoulder,[side*46,-270-bob],[side*50,-230-bob]];k=1;}
-  const arm=armMix(rest,target,k);limb(g,arm,LINE,21);limb(g,arm,s.look.coat,14);ellipse(g,...arm[2],10,10,"#e9d4b9",2);
+  if(s.heldItem&&side===handSide&&k===0){target=[shoulder,[side*46,-270-bob],carryGoal(side,bob)];k=1;}
+  const goal=armMix(rest,target,k)[2];
+  const arm=solveLimb(shoulder,goal,55,55,side);
+  limb(g,arm,LINE,21);limb(g,arm,s.look.coat,14);
+  hands.push({point:arm[2]});
   if(side===handSide)held=arm[2];
-  if(s.action.type==="point"&&k>.4){const dx=arm[2][0]-arm[1][0],dy=arm[2][1]-arm[1][1],n=Math.hypot(dx,dy)||1;g.beginPath();g.moveTo(...arm[2]);g.lineTo(arm[2][0]+dx/n*14,arm[2][1]+dy/n*14);g.lineWidth=5;g.strokeStyle=LINE;g.stroke();}
+  if(s.action.type==="point"&&k>.4){const dx=arm[2][0]-arm[1][0],dy=arm[2][1]-arm[1][1],n=Math.hypot(dx,dy)||1;hands[hands.length-1].finger=[arm[2][0]+dx/n*14,arm[2][1]+dy/n*14];}
  }
  g.beginPath();g.moveTo(-39,-329-bob);g.quadraticCurveTo(-57,-276-bob,-40,-190-bob);g.quadraticCurveTo(0,-176-bob,40,-190-bob);g.quadraticCurveTo(57,-276-bob,39,-329-bob);g.closePath();g.fillStyle=coat;g.fill();g.lineWidth=5;g.strokeStyle=LINE;g.stroke();
  // Period costume details, adapted from the kit's outfit/hat extensions.
@@ -109,12 +115,13 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
  // Collar, coat seam and buttons distinguish the period outfits.
  g.beginPath();g.moveTo(-28,-326-bob);g.lineTo(0,-298-bob);g.lineTo(28,-326-bob);g.strokeStyle="#e1d5b9";g.lineWidth=5;g.stroke();
  for(let j=0;j<3;j++)ellipse(g,1,-275+j*24-bob,3,3,"#b5a17d");
+ for(const h of hands){ellipse(g,...h.point,10,10,"#e9d4b9",2);if(h.finger){g.beginPath();g.moveTo(...h.point);g.lineTo(...h.finger);g.strokeStyle=LINE;g.lineWidth=5;g.stroke();}}
  if(s.action.type==="read"&&gesture>.04){
   g.save();g.translate(0,-276-bob);g.scale(.7+.3*gesture,.7+.3*gesture);g.fillStyle="#e7ddc5";g.strokeStyle=LINE;g.lineWidth=3;g.fillRect(-46,-26,92,56);g.strokeRect(-46,-26,92,56);for(let i=0;i<4;i++){g.fillStyle="#928a79";g.fillRect(-37,-17+i*10,72,2);}g.restore();
  }
  if(held&&a.type!=="read"){
   const direct=phase.held&&["take","carry","phone","write","give","receive"].includes(a.type)?a.prop??(a.type==="phone"?"receiver":a.type==="write"?"pen":a.type==="carry"?"briefcase":undefined):undefined;
-  const kind=direct??s.heldItem;if(kind)heldProp(g,kind,held);
+  const kind=direct??s.heldItem;if(kind){heldProp(g,kind,held);ellipse(g,held[0],held[1],6,8,"#e9d4b9",1.5);}
  }
  g.save();g.translate(0,-400-bob);g.rotate(life.headTilt*Math.PI/180+gesture*gaze[1]*.12+phase.nod);
  const shade=g.createRadialGradient(-22,-25,8,0,0,75);shade.addColorStop(0,"#fffaf0");shade.addColorStop(1,"#d6cabc");
