@@ -6,6 +6,7 @@ on:
       - .github/workflows/orynax-taylor-owner-private.yml
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: orynax-taylor-owner-private
   cancel-in-progress: false
@@ -53,12 +54,24 @@ jobs:
           npm ci --no-audit --no-fund
           npm run setup:premium2d
           npx remotion browser ensure
-      - name: Generate owner-requested private video with neural narration
+      - name: Recover previously generated narration without new TTS charges
+        uses: actions/download-artifact@v4
+        with:
+          name: ORYNAX-TAYLOR-PRIVATE-OWNER-REVIEW
+          run-id: 45403736535
+          github-token: ${{ github.token }}
+          path: /tmp/orynax-taylor-reuse
+      - name: Generate private video using original saved narration only
         timeout-minutes: 48
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ''
+          ORYNAX_EXISTING_NARRATION_ENGINE: existing_wav
         run: |
           set -euo pipefail
+          export ORYNAX_EXISTING_NARRATION_WAV="/tmp/orynax-taylor-reuse/$EPISODE/work/narration_single.wav"
+          test -s "$ORYNAX_EXISTING_NARRATION_WAV"
+          mkdir -p "$OUT/$EPISODE/work"
+          cp "$ORYNAX_EXISTING_NARRATION_WAV" "$OUT/$EPISODE/work/narration_single.wav"
           python -m video_engine.generator "$STORY" --provider render3d --max-budget 0.02 --runs-dir "$OUT" --start-authorization "$OUT/owner-private-start.json" > "$OUT/render.log" 2>&1 || {
             tail -n 140 "$OUT/render.log"
             exit 1
