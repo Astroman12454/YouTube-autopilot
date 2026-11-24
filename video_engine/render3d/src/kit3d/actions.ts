@@ -32,7 +32,7 @@ export function actionPhase(a:CardAct,t:number){
  const transfer=smooth(u,.38,.62);
  const seated=a.type==="sit"?smooth(u,.05,.90):a.type==="stand"?1-smooth(u,.05,.90):a.type==="crouch"?.66*smooth(u,.05,.9):0;
  const reciprocal=["handshake","give","receive"].includes(a.type);
- const temporary=["place","talk","inspect","open_door","open_fixture","write","type"].includes(a.type);
+ const temporary=["phone","place","talk","inspect","open_door","open_fixture","write","type"].includes(a.type);
  const release=temporary?1-smooth(u,.84,1):1;
  return {u,active,reach,grip,lift,transfer,seated,
   gesture:reciprocal?reach*(1-smooth(u,.72,1)):["take","phone","open_door","open_fixture","write","type"].includes(a.type)?reach*release:smooth(u,0,.75)*release,
@@ -103,7 +103,8 @@ export function resolveTrack(start:Vec3,base:CardAct,track:CardAct[]|undefined,t
  if(!track?.length)return {start,action:base};
  const ordered=[...track].sort((a,b)=>a.at-b.at);
  let origin=start,previous:CardAct|undefined,priorAction:CardAct|undefined,held:PropKind|undefined,body:Posture={seated:ordered[0].type==="stand"?1:0,crouched:0},seatHeight=.49;
- let side:-1|1=1,heldId:string|undefined;
+ let side:-1|1=ordered[0].facing??1,heldId:string|undefined;
+ if(["give","place"].includes(ordered[0].type)){held=ordered[0].prop;heldId=ordered[0].resourceId;}
  for(const action of ordered){
   if(t<action.at)break;
   if(previous){
@@ -115,10 +116,10 @@ export function resolveTrack(start:Vec3,base:CardAct,track:CardAct[]|undefined,t
    if(!held)heldId=undefined;
   }
   if(action.seatHeight!==undefined)seatHeight=action.seatHeight;
-  if(action.facing!==undefined)side=action.facing;
+  if(action.facing!==undefined&&(!held||["take","receive","give","place"].includes(action.type)))side=action.facing;
   previous=action;
  }
- if(!previous)return {start,action:{type:"idle",at:0,duration:.1},...body,seatHeight};
+ if(!previous)return {start,action:{type:"idle",at:0,duration:.1},...body,seatHeight,heldItem:held,heldId,heldSide:side};
  const p=inventory(previous,t,held);
  if(["take","receive","give","carry","place"].includes(previous.type)&&p&&actionPhase(previous,t).held)heldId=previous.resourceId??heldId;
  if(!p)heldId=undefined;
