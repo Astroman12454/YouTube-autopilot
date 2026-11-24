@@ -1,0 +1,9 @@
+{
+  "episode_id": "2026-11-24-goya-wellington-1961-01-stickman-en",
+  "storyboard": "storyboards/2026-11-24-goya-wellington-1961-01-stickman-en.json",
+  "render_style": "stickman_2d",
+  "state": "preflight_pending",
+  "owner_start_authorized": false,
+  "publication_authorized": false,
+  "selection": "Next explicitly requested owner production; not an automatic queue item."
+}
