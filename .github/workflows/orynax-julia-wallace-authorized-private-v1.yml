@@ -65,6 +65,18 @@ jobs:
           assert forecast.get('source_run_id') == 45289948410, forecast
           assert forecast.get('remaining_margin_s', -1) >= 1.5, forecast
           assert forecast.get('safety_total_s', 999) <= 58.5, forecast
+          delivered = check.get('delivered_action_preflight') or {}
+          assert delivered.get('checked') is True, delivered
+          assert delivered.get('ready_for_render') is True and not delivered.get('blocking'), delivered
+          assert (delivered.get('path_qa') or {}).get('safe_for_render') is True, delivered
+          actual = {row['scene_id']: set(row.get('delivered') or [])
+                    for row in delivered['scenes']}
+          for sid, action in {
+              's06': 'actor_write', 's07': 'actor_walk',
+              's09': 'actor_walk', 's13': 'actor_sit',
+          }.items():
+              assert action in actual.get(sid, set()), (sid, action, actual)
+          print('AV3-OFF actors, synchronized contact sounds and full physical paths verified BEFORE TTS.')
           print('Private START preconditions: 15 resources OK; voice forecast:',
                 forecast['estimated_total_s'], 's; conservative forecast:',
                 forecast['safety_total_s'], 's; margin:',
