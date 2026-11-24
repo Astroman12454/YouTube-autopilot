@@ -17,7 +17,7 @@ import urllib.error
 import urllib.request
 
 # Debe coincidir con las claves de FLOOR, TOP y WALL de Composer.tsx (lo comprueba un test).
-FLOOR_TYPES = ["hospital_bed", "privacy_screen", "filing_cabinet", "interview_table", "kitchen_sink", "waiting_seats", "table", "desk", "counter", "chair", "armchair", "sofa", "bed", "bookshelf", "cabinet", "floor_lamp", "plant",
+FLOOR_TYPES = ["train_carriage", "city_bus", "luggage_trolley", "warehouse_rack", "hotel_luggage_cart", "hospital_bed", "privacy_screen", "filing_cabinet", "interview_table", "kitchen_sink", "waiting_seats", "table", "desk", "counter", "chair", "armchair", "sofa", "bed", "bookshelf", "cabinet", "floor_lamp", "plant",
                "tv_crt", "boxes", "crate", "barrel", "safe", "trash_can", "bench", "streetlamp", "tree", "pine", "bush", "stylized_red_stain",
                "fence", "car_sedan", "car_police", "van", "mailbox", "phone_booth", "early_public_call_box", "hydrant", "door", "rock", "tent",
                "boat", "raft", "rug", "coat_rack", "stretcher", "podium", "dummy_bed", "raincoat_raft", "ladder", "shredder",
@@ -75,6 +75,7 @@ streets). Never two "high" scenes in a row; alternate person / object / location
 LIGHT is the main tool to tell scenes apart. The episode mood is "{{mood}}": {{mood_hint}}. Choose a light type,
 a light colour (hex), shadow "soft" or "hard" and haze true/false for each scene, varied but within that mood.
 Keep one continuity anchor across the episode (a palette bias and 1–2 recurring props).
+Use train_carriage and city_bus as stationary contextual illustrations; do not request their boarding or driving animation.
 Every bright window/lamplight/neon/television/police flash must match an actual present window or light-emitting prop at its x-position; otherwise use natural day/moon ambient light. Never choose a spotlight just because the mood is mysterious. No invented rays, police sirens or decorative lamps.
 
 

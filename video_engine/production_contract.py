@@ -20,6 +20,12 @@ import re
 # Unambiguous *place* vocabulary, never infer proof, a suspect or a physical
 # action from these keywords. Specific phrases precede general ones.
 LOCATION_RECIPES = [
+    (r"\b(railway platform|train platform|station platform)\b", "railway_platform"),
+    (r"\b(bus stop|bus station)\b", "bus_stop"),
+    (r"\b(parking lot|car park|parking area)\b", "parking_area"),
+    (r"\b(warehouse interior|inside the warehouse)\b", "warehouse_interior"),
+    (r"\b(hotel lobby|hotel reception)\b", "hotel_lobby"),
+    (r"\b(hotel room|motel room)\b", "hotel_room"),
     (r"\b(hospital waiting room|clinic waiting room)\b", "hospital_waiting_room"),
     (r"\b(hospital room|hospital ward|patient room)\b", "hospital_room"),
     (r"\b(interview room|interrogation room)\b", "interview_room"),

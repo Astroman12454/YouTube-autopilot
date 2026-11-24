@@ -23,7 +23,7 @@ PEOPLE = {"actor_idle", "actor_walk", "actor_talk", "actor_phone", "actor_point"
           "actor_write", "actor_work", "actor_run", "actor_look", "actor_sit", "actor_door", "actor_window", "actor_examine",
           "actor_react", "actor_raise_hands", "actor_crouch", "actor_exchange", "actor_meet", "actor_handshake", "actor_enter_vehicle", "actor_exit_vehicle", "actor_contact_reaction", "actor_offscreen_impact", "figure_walk", "figures_cross"}
 MOVING = {"actor_walk", "actor_run", "figure_walk", "figures_cross"}
-SOLID = {"hospital_bed", "privacy_screen", "filing_cabinet", "interview_table", "kitchen_sink", "waiting_seats", "table", "desk", "counter", "bookshelf", "cabinet", "crate", "boxes", "barrel", "safe", "car_sedan", "car_police", "van",
+SOLID = {"train_carriage", "city_bus", "luggage_trolley", "warehouse_rack", "hotel_luggage_cart", "hospital_bed", "privacy_screen", "filing_cabinet", "interview_table", "kitchen_sink", "waiting_seats", "table", "desk", "counter", "bookshelf", "cabinet", "crate", "boxes", "barrel", "safe", "car_sedan", "car_police", "van",
          "file_boxes", "vault_door", "bed", "sofa", "podium", "phone_booth", "tent", "boat",
          "bench", "chair", "armchair", "tv_crt", "shredder", "stretcher", "dummy_bed", "coat_rack",
          "wood_cabin", "period_shopfront", "early_public_call_box", "horse_cart", "gas_streetlamp", "church_pew", "cinema_seats", "diner_booth", "chess_table", "garage_workbench"}
@@ -100,7 +100,7 @@ LOW_ACTIONS = {"actor_stash", "actor_work", "actor_sit"}     # la acción ocurre
 
 
 # Decorados compuestos (Composer.tsx): medio ancho en px a escala 1 de cada mueble sólido y suelo/escala de cada capa
-COMPOSER_HALF = {"hospital_bed": 249, "privacy_screen": 175, "filing_cabinet": 90, "interview_table": 205, "kitchen_sink": 194, "waiting_seats": 225, "table": 170, "desk": 200, "counter": 320, "rustic_table": 210, "garage_workbench": 300, "bed": 300, "sofa": 260, "bookshelf": 130, "cabinet": 110, "crate": 100,
+COMPOSER_HALF = {"train_carriage": 478, "city_bus": 448, "luggage_trolley": 150, "warehouse_rack": 176, "hotel_luggage_cart": 148, "hospital_bed": 249, "privacy_screen": 175, "filing_cabinet": 90, "interview_table": 205, "kitchen_sink": 194, "waiting_seats": 225, "table": 170, "desk": 200, "counter": 320, "rustic_table": 210, "garage_workbench": 300, "bed": 300, "sofa": 260, "bookshelf": 130, "cabinet": 110, "crate": 100,
                  "boxes": 140, "bench": 200, "phone_booth": 110, "early_public_call_box": 150, "door": 110, "armchair": 140, "chair": 60, "tv_crt": 120, "safe": 120,
                  "barrel": 70, "car_sedan": 384, "car_police": 384, "van": 404, "file_boxes": 100, "vault_door": 150, "podium": 90,
                  "tent": 200, "boat": 300, "chess_table": 220, "shredder": 50, "dummy_bed": 200, "stretcher": 180, "raincoat_raft": 200, "coat_rack": 40}

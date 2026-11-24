@@ -47,6 +47,42 @@ const rnd = (i: number) => ((Math.sin(i * 127.1) * 43758.5453) % 1 + 1) % 1;
 // Todas dibujan con la base en (0,0) y crecen hacia arriba (y negativa).
 const FLOOR: Record<string, (c: string, t: number) => React.ReactNode> = {
   // Rural historical mystery kit. Every piece shares GEN_GROUND and ink palette.
+  train_carriage: (c) => <g stroke={INK} strokeWidth={6}>
+    <rect x={-475} y={-415} width={950} height={345} rx={26} fill={c}/>
+    <path d="M -445 -407 Q 0 -460 445 -407" stroke="#434a50" strokeWidth={20} fill="none"/>
+    {[-333,-165,3,171,339].map(x=><g key={x}><rect x={x-61} y={-340} width={122} height={115} rx={9} fill="#657781"/><path d={`M ${x-50} -325 l 45 87`} stroke="#b7c2c4" strokeWidth={5} opacity={.45}/></g>)}
+    <path d="M -463 -165 H 463" stroke="#a1a5a4" strokeWidth={12}/>
+    {[-320,-220,220,320].map(x=><g key={x}><circle cx={x} cy={-45} r={41} fill="#24292d"/><circle cx={x} cy={-45} r={17} fill="#82888a"/></g>)}
+    <path d="M -475 -55 H 475" stroke="#41494c" strokeWidth={18}/>
+  </g>,
+  city_bus: (c) => <g stroke={INK} strokeWidth={6}>
+    <rect x={-445} y={-375} width={890} height={315} rx={27} fill={c}/>
+    <path d="M -423 -344 H 422 V -228 H -423 Z" fill="#56666f"/>
+    {[-275,-105,65,235].map(x=><path key={x} d={`M ${x} -344 V -228`} strokeWidth={10}/>)}
+    <rect x={315} y={-221} width={98} height={151} fill="#414b50"/>
+    <path d="M 364 -221 V -70 M -431 -186 H 309" stroke="#9ba3a4" strokeWidth={7}/>
+    {[-275,278].map(x=><g key={x}><circle cx={x} cy={-60} r={56} fill="#161a1e"/><circle cx={x} cy={-60} r={24} fill="#889095"/></g>)}
+    <rect x={419} y={-129} width={20} height={30} rx={5} fill="#f1e5bb"/>
+  </g>,
+  luggage_trolley: (c) => <g stroke={INK} strokeWidth={5}>
+    <path d="M -105 -33 H 113 L 143 -265 H 105" fill="none" stroke="#889397" strokeWidth={14}/>
+    <rect x={-102} y={-51} width={212} height={22} fill="#69757a"/>
+    <rect x={-75} y={-162} width={151} height={111} rx={10} fill={c}/>
+    <rect x={-51} y={-238} width={111} height={76} rx={8} fill="#777575"/>
+    <path d="M -10 -243 V -253 H 24 V -243" fill="none"/>
+    {[-82,89].map(x=><circle key={x} cx={x} cy={-15} r={12} fill="#34393c"/>)}
+  </g>,
+  warehouse_rack: (c) => <g stroke={INK} strokeWidth={5}>
+    <path d="M -168 0 V -530 M 168 0 V -530 M -168 -10 H 168 M -168 -180 H 168 M -168 -350 H 168 M -168 -530 H 168" fill="none" stroke="#687176" strokeWidth={15}/>
+    {[[-110,-180],[29,-180],[-100,-350],[24,-350]].map(([x,y],i)=><g key={i}><rect x={x} y={y-111} width={108} height={111} fill={c}/><path d={`M ${x+53} ${y-111} V ${y}`} stroke="#545658" strokeWidth={5}/><rect x={x+13} y={y-35} width={30} height={15} fill="#c4c3b7"/></g>)}
+  </g>,
+  hotel_luggage_cart: (c) => <g stroke={INK} strokeWidth={5}>
+    <path d="M -125 -35 V -330 Q 0 -460 125 -330 V -35 M -125 -35 H 125" fill="none" stroke="#a29b86" strokeWidth={13}/>
+    <rect x={-145} y={-49} width={290} height={24} rx={6} fill="#626769"/>
+    {[-110,110].map(x=><circle key={x} cx={x} cy={-14} r={11} fill="#32373a"/>)}
+    <rect x={-98} y={-155} width={187} height={106} rx={9} fill={c}/>
+    <path d="M -28 -156 V -172 H 25 V -156" fill="none" strokeWidth={9}/>
+  </g>,
   hospital_bed: (c) => <g stroke={INK} strokeWidth={6}>
     <rect x={-246} y={-160} width={492} height={38} rx={9} fill="#aeb8bb"/>
     <rect x={-239} y={-201} width={478} height={48} rx={12} fill="#d9ddda"/>
@@ -821,13 +857,14 @@ const placeFloor = (items: GenItem[], layer: "back" | "mid" | "front", t: number
       // Shadow is drawn in world space, before the furniture, so zoom and
       // parallax move the contact point together with the prop.
       const hw = ({
+        train_carriage: 478, city_bus: 448, luggage_trolley: 150, warehouse_rack: 176, hotel_luggage_cart: 148,
         hospital_bed: 249, privacy_screen: 175, filing_cabinet: 90, interview_table: 205, kitchen_sink: 194, waiting_seats: 225,
         desk: 200, table: 170, chess_table: 220, early_public_call_box: 150, counter: 320, bed: 300,
         sofa: 260, bookshelf: 130, cabinet: 110, crate: 100,
         boxes: 140, car_sedan: 384, car_police: 384, van: 404,
       } as Record<string, number>)[it.type] ?? 90;
       const lightX = spec?.light && spec.light.type !== "ambient" ? (spec.light.x ?? .5) * W : null;
-      const shadow = (spec?.kind === "interior" || (spec?.kind === "exterior" && ["car_sedan","car_police","van","bench","tree","streetlamp","fence","door","phone_booth","early_public_call_box"].includes(it.type)))
+      const shadow = (spec?.kind === "interior" || (spec?.kind === "exterior" && ["car_sedan","car_police","van","city_bus","train_carriage","luggage_trolley","bench","tree","streetlamp","fence","door","phone_booth","early_public_call_box"].includes(it.type)))
         ? <FurnitureContactShadow kind={it.type} width={hw} lightX={lightX} x={x} floorY={L.y} scale={s} />
         : null;
       // An exterior doorway is an architectural opening, not freestanding

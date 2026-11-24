@@ -11,7 +11,7 @@ from .prop_support import LAYERS, SURFACES
 
 SUPPORT_HEIGHTS = {name: height for name, (height, _) in SURFACES.items()}
 SUPPORT_HALF = {name: half for name, (_, half) in SURFACES.items()}
-SOLIDS_HALF = {"hospital_bed": 249, "privacy_screen": 175, "filing_cabinet": 90, "interview_table": 205, "kitchen_sink": 194, "waiting_seats": 225, "table": 170, "desk": 200, "counter": 320, "cabinet": 110, "rustic_table": 210,
+SOLIDS_HALF = {"train_carriage": 478, "city_bus": 448, "luggage_trolley": 150, "warehouse_rack": 176, "hotel_luggage_cart": 148, "hospital_bed": 249, "privacy_screen": 175, "filing_cabinet": 90, "interview_table": 205, "kitchen_sink": 194, "waiting_seats": 225, "table": 170, "desk": 200, "counter": 320, "cabinet": 110, "rustic_table": 210,
                "bed": 300, "sofa": 260, "safe": 120, "crate": 100,
                "car_sedan": 384, "car_police": 384, "van": 404,
                "wood_cabin": 290, "period_shopfront": 330, "horse_cart": 300, "cinema_seats": 260, "diner_booth": 305,
