@@ -1046,7 +1046,7 @@ const Scene2DInner: React.FC<SceneProps> = (props) => {
   // A hand and the table it touches must project through the same camera
   // transform. Independent parallax made the paper float away from the desk
   // during camera moves, despite matching world-coordinate anchors.
-  const writer = acts.find(a => a.type === "actor_write" && a.ox != null && a.oy != null && !a.desk);
+  const writer = acts.find(a => ["actor_write", "actor_phone", "actor_take"].includes(a.type) && a.ox != null && a.oy != null && !a.desk && a.src !== "wall");
   const writingSupport = props.setting === "generated" && writer
     ? (props.spec?.items ?? []).find(it => ["desk", "table"].includes(it.type) &&
         Math.abs(it.x - writer.ox!) < .005)
