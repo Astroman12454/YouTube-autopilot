@@ -235,7 +235,7 @@ def compile_episode(sb,durations):
             if a.get("cast_id") and a.get("type") in ACTIONS:
                 actual.setdefault(a["cast_id"],[]).append(a)
                 if a.get("partner_cast_id") and a["type"] in ("actor_handshake","actor_exchange","actor_meet"):
-                    partner={**a,"cast_id":a["partner_cast_id"],"_partner":True}
+                    partner={**a,"cast_id":a["partner_cast_id"],"partner_cast_id":a["cast_id"],"_partner":True}
                     actual.setdefault(partner["cast_id"],[]).append(partner)
         cast=[];figures=st.get("figures",[])
         ordered=sorted(figures,key=lambda f:f.get("start",[0,0])[0])
@@ -247,7 +247,7 @@ def compile_episode(sb,durations):
             z=.35+(i%2)*.32
             paired=any(a["type"] in ("actor_handshake","actor_exchange","actor_meet") for a in acts)
             if paired and len(ordered)==2:x=(-.46 if i==0 else .46);z=.5
-            origin=[x,0,z];pos=origin[:];track=[]
+            origin=[x,0,z];pos=origin[:];track=[];held_resource=None;held_kind=None
             for a in acts:
                 typ=ACTIONS[a["type"]]
                 if typ=="write" and _typing(st,a):typ="type"
@@ -265,8 +265,14 @@ def compile_episode(sb,durations):
                     else:raise ValueError(f"{sid}: no authored 3D target")
                 if typ in ("talk","handshake","give","receive"):
                     if len(ordered)!=2:raise ValueError(f"{sid}: paired interaction needs exactly two cast members")
-                    action["target"]=[0,1.17,.5] if typ!="talk" else [(-.46 if i else .46) if paired else (-.95+(1-i)*1.8),1.5,.5]
-                    if typ in ("give","receive"):action["prop"]="paper"
+                    action["target"]=[0,1.26,.5] if typ!="talk" else [(-.46 if i else .46) if paired else (-.95+(1-i)*1.8),1.5,.5]
+                    action["facing"]=1 if i==0 else -1
+                    if a.get("partner_cast_id"):action["partnerId"]=a["partner_cast_id"]
+                    if typ in ("give","receive"):
+                        if a.get("kind") not in (None,"papers","paper","envelope"):
+                            raise ValueError(f"{sid}: unsupported exchange object {a.get('kind')!r}")
+                        action["prop"]=held_kind or ("envelope" if a.get("kind")=="envelope" else "paper")
+                        action["resourceId"]=held_resource or f"{sid}_handoff_{at:.3f}"
                 if typ=="read":action["prop"]="paper"
                 if typ=="type":
                     machines=[p for p in (authored or {}).get("pieces",[]) if p["kind"]=="typewriter"]
@@ -289,7 +295,10 @@ def compile_episode(sb,durations):
                     bound=min(candidates,key=lambda q:abs((q.get("position") or q["spec"].get("position",q["spec"].get("hinge")))[0]-pos[0]))
                     if bound.get("actorId") not in (None,"",cid):raise ValueError(f"{sid}: shared object already bound")
                     bound["actorId"]=cid
-                    if typ=="take":action["prop"]=bound["kind"]
+                    action["resourceId"]=bound["id"]
+                    if typ=="take":
+                        action["prop"]=bound["kind"]
+                        held_resource=bound["id"];held_kind=bound["kind"]
                     if typ=="write":action["prop"]="pen"
                     target=bound.get("grip") or bound.get("position") or bound["spec"].get("position",bound["spec"].get("hinge"))
                     if typ=="open_door":target=[target[0]+.8,1.08,target[2]]
@@ -304,11 +313,24 @@ def compile_episode(sb,durations):
                 if track and at < track[-1]["at"]+track[-1]["duration"]-.01:
                     raise ValueError(f"{sid}: overlapping actions for {cid}")
                 track.append(action)
+                if typ=="give":held_resource=None;held_kind=None
+                elif typ=="receive":held_resource=action.get("resourceId");held_kind=action.get("prop")
                 if action.get("to"):pos=action["to"]
             card={"id":cid,"seed":zlib.crc32(cid.encode())%997,"start":origin,"look":_look(people[cid],list(people).index(cid)),"action":track[0]}
             # Replay even single-action tracks consistently for grip and posture.
             card["track"]=track
             cast.append(card)
+        # Pair both halves of each exchange by source cast IDs and time. The
+        # receiver inherits the actual object ID and kind, not a second copy.
+        by_id={c["id"]:c for c in cast}
+        for giver in cast:
+            for action in giver.get("track") or [giver["action"]]:
+                if action["type"]!="give":continue
+                receiver=by_id.get(action.get("partnerId"))
+                if receiver is None:raise ValueError(f"{sid}: exchange partner missing")
+                mate=next((a for a in receiver.get("track") or [receiver["action"]] if a["type"]=="receive" and abs(a["at"]-action["at"])<.02),None)
+                if mate is None:raise ValueError(f"{sid}: exchange receiver cue missing")
+                mate.update(resourceId=action["resourceId"],prop=action["prop"],duration=action["duration"],target=action["target"])
         if authored is not None:
             kit3d_paths.choreograph(cast,layout,authored)
         props={"duration_s":d,"cast":cast}
