@@ -126,6 +126,8 @@ ACTION_PHRASES = {
     "actor_react": r"\b(?:react|startl|recoil|flinch|shock|surpris)\w*\b",
     "actor_raise_hands": r"\b(?:hands|surrender)\w*\b",
     "actor_crouch": r"\b(?:crouch|duck|kneel)\w*\b",
+    "actor_point": r"\b(?:point|found|discover|noticed)\w*\b",
+    "actor_look": r"\b(?:look|found|discover|noticed|examin|search)\w*\b",
     "actor_walk": r"\b(?:walk|went|go|going|left|leav|arriv|approach|head|enter|cross)\w*\b",
     "actor_run": r"\b(?:run|ran|fled|flee|runn)\w*\b",
     "actor_phone": r"\b(?:phone|call|telephone|dial)\w*\b",
