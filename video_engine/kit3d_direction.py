@@ -252,6 +252,83 @@ def object_plan(scene,layout,authored,duration):
     return [{"f":0,"pos":pos,"look":look,"fov":fov},
             {"f":last,"pos":_push(pos,look,.055),"look":look,"fov":fov,"ease":"smooth"}]
 
+def rhythmic_camera(scene,cast,layout,authored,duration,base):
+    """Generate purposeful wide/detail reframing inside long native shots.
+    Existing measured phrase moves take precedence. No new story events.
+    The cadence is an authoring target, never a validation gate.
+    """
+    if any(v.get("travel") or v.get("occupants") for v in layout.get("vehicles",[])):
+        return base
+    if any(p.get("travel") for p in (authored or {}).get("pieces",[])):
+        return base
+    st=scene.get("staging") or {}
+    primary=(st.get("brief") or {}).get("primary_subject")
+    if not primary:
+        required=(scene.get("visual_requirements") or {}).get("props",[])
+        if len(required)==1:primary=required[0]
+    geo=_prop_geometry(scene,layout,authored,primary) if isinstance(primary,str) else None
+    last=max(1,round(duration*30)-1)
+    # Preserve word-locked compositions including their existing approach.
+    source=sorted(base or [],key=lambda k:k["f"])
+    if not source:
+        if not geo:return base
+        (x,y,z),(hx,hy)=geo
+        pos,look=_fit([[x-hx,y-hy,z],[x+hx,y+hy,z]],42,1.30,minimum=.8)
+        source=[{"f":0,"pos":pos,"look":look,"fov":42},
+                {"f":last,"pos":_push(pos,look,.035),"look":look,"fov":42}]
+    if len(source)>2:
+        # During holds after phrase-directed moves, preserve the subject and
+        # add a gradual pull-back rather than parking on duplicate keys.
+        result=[source[0]]
+        for a,b in zip(source,source[1:]):
+            gap=b["f"]-a["f"]
+            if gap>60 and a["look"]==b["look"] and a["pos"]==b["pos"]:
+                for f in range(a["f"]+60,b["f"],60):
+                    u=(f-a["f"])/gap
+                    result.append({**a,"f":f,"pos":_push(a["pos"],a["look"],-.10*u),"ease":"linear"})
+                b={**b,"pos":_push(b["pos"],b["look"],-.10),"ease":"linear"}
+            result.append(b)
+        return result
+    # Use subject geometry, not a blind zoom. Reserve wide framing for
+    # locomotion/contact and group shots. Detail shots reveal the surroundings.
+    moving=any(a["type"] in FULL for c in cast for a in _actions(c))
+    wide=moving or len(cast)>2
+    pts=[]
+    if cast:
+        for i in range(13):pts.extend(_bounds(cast,duration*i/12,wide))
+        for c in cast:
+            size=c["look"].get("size",1)
+            for a in _actions(c):
+                for x,y,z in a.get("via",[]):
+                    pts.extend([[x-.43*size,y,z],[x+.43*size,y+2.12*size,z]])
+    if geo:
+        (x,y,z),(hx,hy)=geo
+        pts.extend([[x-hx,y-hy,z],[x+hx,y+hy,z]])
+    if st.get("recipe_id")=="hollow_woodland":
+        pts.extend([[1.7,.82,-.25],[2.60,2.51,-.25]])
+    if not pts:return source
+    # First frame already shows the narrated subject. Fast ease into the
+    # next composition and keep a slow drift between visual beats.
+    count=max(1,math.ceil(last/60))
+    beats=[round(i*last/count) for i in range(count+1)]
+    out=[]
+    for i,f in enumerate(beats):
+        fov=46 if wide else 42
+        pad=(1.22 if wide else 1.18)+(0.17 if i%2 else 0)
+        if not cast:pad=1.32 if i%2==0 else 1.68
+        yaw=(.035 if i%2 else -.035) if not moving else 0
+        pitch=.035 if cast else .10
+        pos,look=_fit(pts,fov,pad,yaw=yaw,pitch=pitch,minimum=2.1 if cast else .8)
+        key={"f":f,"pos":pos,"look":look,"fov":fov,"roll":0 if moving else (.65 if i%2 else -.65),"ease":"smooth"}
+        if i:
+            previous=out[-1]
+            # Ease across 0.45 s, leaving the rest of the beat for drift.
+            start=max(previous["f"]+1,f-14)
+            if start<f:
+                out.append({**previous,"f":start,"pos":_push(previous["pos"],previous["look"],.018),"ease":"linear"})
+        out.append(key)
+    return out
+
 def spatialize(events,keys):
     """Map short contact sounds to the actual camera's horizontal projection.
     Preserve moving vehicle envelopes already authored in the transport cue.
