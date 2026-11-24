@@ -73,6 +73,12 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
   limb(g,leg,s.look.trousers??"#39372f",20);
   ellipse(g,leg[2][0]+8*travelFacing,leg[2][1],21,9,"#292621");
  }
+ // Upper-body weight shift around the pelvis; feet remain grounded.
+ const lean=walkWeight*travelFacing*(a.type==="run"?.11:.055)+crouch*(a.facing??travelFacing)*.065;
+ const pivot=-190-bob,cos=Math.cos(lean),sin=Math.sin(lean);
+ const unlean=(p:Pt):Pt=>[p[0]*cos+(p[1]-pivot)*sin,-p[0]*sin+(p[1]-pivot)*cos+pivot];
+ targetLocal=unlean(targetLocal);priorLocal=unlean(priorLocal);
+ g.save();g.translate(0,pivot);g.rotate(lean);g.translate(0,-pivot);
  let held:Pt|null=null;const hands:{point:Pt;finger?:Pt}[]=[];
  const handSide=(a.facing??(s.heldItem?s.heldSide:undefined)??(gaze[0]<0?-1:1));
  const coat=g.createLinearGradient(-46,-330,46,-184);coat.addColorStop(0,s.look.coat);coat.addColorStop(1,"#3b3b32");
@@ -146,7 +152,9 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
   const direct=phase.held&&["take","carry","phone","write","give","receive"].includes(a.type)?a.prop??(a.type==="phone"?"receiver":a.type==="write"?"pen":a.type==="carry"?"briefcase":undefined):undefined;
   const kind=direct??s.heldItem;if(kind){heldProp(g,kind,held);ellipse(g,held[0],held[1],6,8,"#e9d4b9",1.5);}
  }
- g.save();g.translate(0,-400-bob);g.rotate(life.headTilt*Math.PI/180+gesture*gaze[1]*.12+phase.nod);
+ const gazeBlend=s.poseBlend??1,oldGesture=s.priorAction?actionPhase(s.priorAction,s.priorAt??a.at).gesture:0;
+ const eyes=mix([priorGaze[0]*oldGesture,priorGaze[1]*oldGesture],[gaze[0]*gesture,gaze[1]*gesture],s.priorAction?gazeBlend:1);
+ g.save();g.translate(0,-400-bob);g.rotate(life.headTilt*Math.PI/180+eyes[1]*.12+phase.nod);
  const shade=g.createRadialGradient(-22,-25,8,0,0,75);shade.addColorStop(0,"#fffaf0");shade.addColorStop(1,"#d6cabc");
  if(s.look.hairStyle==="bob"||s.look.hairStyle==="bun"){ellipse(g,-4,8,69,67,s.look.hair,5);if(s.look.hairStyle==="bun")ellipse(g,-49,-41,24,24,s.look.hair,4);}
  g.beginPath();g.ellipse(0,0,65,61,0,0,Math.PI*2);g.fillStyle=shade;g.fill();g.strokeStyle=LINE;g.lineWidth=6;g.stroke();
@@ -159,9 +167,9 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
  }
  const fallback:Expression=a.type==="point"?"shock":a.type==="read"||a.type==="write"||a.type==="inspect"?"think":a.type==="look"?"think":"neutral";
  const cues=s.expressions??(fallback!=="neutral"?[{at:a.at+.12,duration:.3,expression:fallback}]:[]);
- drawExpression(g,faceState(cues,frame/fps,s.expression??"neutral"),[gaze[0]*gesture,gaze[1]*gesture],bl,phase.speaking);
+ drawExpression(g,faceState(cues,frame/fps,s.expression??"neutral"),eyes,bl,phase.speaking);
  if(s.look.glasses){g.strokeStyle=LINE;g.lineWidth=3;for(const side of [-1,1]){g.beginPath();g.roundRect(side*24-18,-20,36,29,8);g.stroke();}g.beginPath();g.moveTo(-6,-8);g.lineTo(6,-8);g.stroke();}
- g.restore();g.restore();
+ g.restore();g.restore();g.restore();
 }
 export function activeSpec(s:CardSpec,t:number):CardSpec{return {...s,...resolveTrack(s.start,s.action,s.track,t),track:undefined};}
 export function cardState(s:CardSpec,frame:number,fps:number){
