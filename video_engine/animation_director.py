@@ -672,8 +672,10 @@ def sanitize(anim: dict, dur: float) -> dict | None:
                                   **({"ease": k["ease"]} if k.get("ease") in ("in", "out", "inOut", "linear") else {})})
         except (KeyError, TypeError, ValueError):
             continue
+    from . import kit3d
+    allowed=set(ACTIONS)|({"actor_place"} if kit3d.enabled() else set())
     for a in (anim.get("actions") or [])[:3]:
-        if not isinstance(a, dict) or a.get("type") not in ACTIONS:
+        if not isinstance(a, dict) or a.get("type") not in allowed:
             continue
         b = {"type": a["type"], "at": round(min(max(float(a.get("at", 0.5)), 0), max(dur - 0.3, 0)), 2)}
         for f in ("dur", "x", "y", "x2", "y2", "ox", "oy", "scale", "reveal", "period", "amp", "radius"):
