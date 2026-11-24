@@ -176,13 +176,6 @@ def build(script: dict, plan: dict) -> dict:
                 scene["staging"]["continuity_id"] = continuity.strip()
             claim_ids = set(sen.get("claim_ids") or [])
             explicit = sp.get("visual_action")
-            source_ids = {x.get("source_id") for x in script.get("sources", [])
-                          if isinstance(x, dict) and x.get("url")}
-            verified = {
-                c.get("claim_id") for c in script.get("claims", [])
-                if isinstance(c, dict) and c.get("status") == "verified_fact"
-                and any(sid in source_ids for sid in (c.get("source_ids") or []))
-            }
             if (isinstance(explicit, dict) and explicit.get("claim_id") in claim_ids
                     and explicit.get("claim_id") in verified
                     and (explicit.get("type") in ("rotary_dial", "cipher_reveal", "evidence_seal")
