@@ -11,6 +11,7 @@ permissions:
 concurrency:
   group: orynax-goya-stickman-owner-private
   cancel-in-progress: false
+  # Owner-approved retry: revised museum opener and four physical scenes.
 jobs:
   private-preview:
     runs-on: ubuntu-latest
