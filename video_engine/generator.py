@@ -507,8 +507,18 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         log.log("early_visual_release_block", count=early_quality["blocking_count"])
         return finish("review_required")
 
+    from . import kit3d
+    if kit3d.enabled():
+        errors = kit3d.preflight(sb)
+        if requested_provider != "render3d":
+            errors.append("KIT3D requires the render3d provider")
+        if errors:
+            manifest["errors"] = errors
+            return finish("review_required")
+        manifest["kit3d"] = {"mode": "private_opt_in", "compatible": True}
+
     # ilustraciones IA (solo con presupuesto explícito; si no, dibujo vectorial)
-    if (sb.get("style") or {}).get("render_style") == "ai_illustrated":
+    if not kit3d.enabled() and (sb.get("style") or {}).get("render_style") == "ai_illustrated":
         from .image_scenes import generate as gen_images
         img_budget = float(os.environ.get("IMAGE_BUDGET_USD", "0") or 0)
         images, iinfo = gen_images(sb, run_dir / "work" / "images", img_budget, log)
@@ -798,6 +808,13 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
             for x in integrated["blocking"]
         ]
         return finish("review_required")
+
+    if kit3d.enabled():
+        try:
+            manifest["kit3d"]["scenes"] = kit3d.compile_episode(sb, _reveal_durations)
+        except (ValueError, KeyError, TypeError) as exc:
+            manifest["errors"] = ["KIT3D compilation: " + str(exc)]
+            return finish("review_required")
 
     # Recover only cryptographically matching scene inputs from a prior
     # private checkpoint. Never silently trust a clip merely because its
