@@ -435,7 +435,7 @@ def _follow_actor_camera(anim: dict, dur: float, hook: bool = False) -> dict:
     scroll-enabled actors linearly from x to x2; free-running and exiting
     actors are intentionally excluded because their positions differ.
     """
-    if hook or dur < 1.5:
+    if hook or dur < 1.5 or anim.get("pattern") == "actor_ensemble":
         return anim
     candidates = [a for a in anim.get("actions", []) if isinstance(a, dict)
                   and ((a.get("type") == "actor_walk" and a.get("scroll") is True)
