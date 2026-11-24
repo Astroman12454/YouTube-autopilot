@@ -9,7 +9,8 @@ export type VehicleCue={at:number;duration:number};
 export type VehicleSpec={id:string;position:Vec3;heading?:number;color?:string;roof?:string;
  style?:"period_sedan"|"finned_1950s";travel?:VehicleCue&{to:Vec3};
  door?:VehicleCue&{side:-1|1;closeAt?:number;closeDuration?:number};
- headlights?:boolean;occupants?:{actorId:string;seat:"driver"|"passenger"|"rear_left"|"rear_right"}[]};
+ headlights?:boolean;occupants?:OccupantSpec[]};
+export type OccupantSpec={actorId:string;seat:"driver"|"passenger"|"rear_left"|"rear_right";enter?:VehicleCue;exit?:VehicleCue};
 const W=1.9,L=4.7,R=.34;
 export function vehicleState(s:VehicleSpec,t:number){
  const u=s.travel?M.smooth(clamp((t-s.travel.at)/Math.max(.01,s.travel.duration))):0;
@@ -31,6 +32,21 @@ const SEATS:Record<NonNullable<VehicleSpec["occupants"]>[number]["seat"],Vec3>={
  driver:[-.39,.31,.27],passenger:[.39,.31,.27],rear_left:[-.39,.31,-.72],rear_right:[.39,.31,-.72]
 };
 export const seatOrigin=(s:VehicleSpec,t:number,seat:keyof typeof SEATS)=>localToWorld(s,t,SEATS[seat]);
+// Front-door boarding uses shared world coordinates. A scene must author
+// the door and actor arrival; rear boarding is not silently substituted.
+export function occupantState(s:VehicleSpec,o:OccupantSpec,t:number){
+ const seat=SEATS[o.seat],side=seat[0]<0?-1:1;
+ const outside:Vec3=[side*1.48,0,seat[2]-.08],threshold:Vec3=[side*.94,.12,seat[2]];
+ const progress=(cue:VehicleCue)=>clamp((t-cue.at)/Math.max(.01,cue.duration));
+ let u=o.enter?progress(o.enter):1;
+ if(o.exit)u*=1-progress(o.exit);
+ const moving=Boolean(s.travel&&t>s.travel.at&&t<s.travel.at+s.travel.duration);
+ const front=o.seat==="driver"||o.seat==="passenger";
+ if(moving||!front)u=1;
+ const q=M.smooth(clamp((u-.20)/.63)),entry=u<=.20?outside:q<.48?lerp3(outside,threshold,q/.48):lerp3(threshold,seat,(q-.48)/.52);
+ return {pos:localToWorld(s,t,entry),seated:M.smooth(clamp((u-.26)/.48)),inside:u>=.83,side};
+}
+
 const Box:React.FC<{p:Vec3;size:Vec3;c:string;round?:number;metal?:boolean}>=({p,size,c,round=0,metal=false})=>{
  const [w,h,d]=size;
  const geo=useMemo(()=>round>0?new RoundedBoxGeometry(w,h,d,3,Math.min(round,w*.45,h*.45,d*.45)):null,[w,h,d,round]);
