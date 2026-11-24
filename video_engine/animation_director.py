@@ -37,7 +37,7 @@ ACTIONS = WORLD_ACTIONS + SCREEN_ACTIONS
 # Sonido de cada acción (sfx.py) y ganancia relativa (dB). Sin sonido adecuado → None (mejor nada que algo falso).
 ACTION_SOUND = {
     "grate_open": ("metal_scrape", -4), "door_open": ("door_creak", -5), "raft_drift": ("water_lap", -8),
-    "vehicle_pass": ("car_pass", -6), "shadow_pass": ("tension_swell", -10), "flashlight_sweep": ("switch_click", -8),
+    "vehicle_pass": ("car_pass", -12), "shadow_pass": ("tension_swell", -10), "flashlight_sweep": ("switch_click", -8),
     "searchlight_sweep": ("low_hum", -14), "evidence_highlight": ("reveal_hit", -7), "light_on": ("switch_click", -6),
     "light_off": ("tension_swell", -9), "clock_spin": ("clock_tick", -9), "object_drop": ("metal_clatter", -6),
     "document_slide": ("paper_slide", -6), "letter_unfold": ("paper_unfold", -6), "photo_drop": ("photo_flick", -7),
@@ -46,7 +46,8 @@ ACTION_SOUND = {
     "rotary_dial": ("switch_click", -12), "cipher_reveal": ("paper_slide", -12),
     "evidence_seal": ("paper_slide", -13),
 }
-AMBIENT_BED = {"rural_exterior": "rural_wind_bed", "rural_interior": "barn_ambience", "prison": "prison_tone", "office": "office_hum", "street": "street_night", "water": "water_bed",
+AMBIENT_BED = {"clinical":"clinical_room","interview":"room_tone","transport":"station_air",
+               "parking":"street_night","warehouse":"warehouse_air","hotel":"hotel_room_tone","rural_exterior": "rural_wind_bed", "rural_interior": "barn_ambience", "prison": "prison_tone", "office": "office_hum", "street": "street_night", "water": "water_bed",
                "rain": "rain_bed", "interior": "room_tone", "exterior": "wind_bed"}
 
 # (acción, palabras clave, prioridad). Orden = preferencia ante empates.
@@ -101,6 +102,13 @@ def _cue_time(keyword: str, words: list, dur: float, lead: float) -> float | Non
 
 def _place_of(scene: dict) -> str:
     st = scene.get("staging") or {}
+    recipe = st.get("recipe_id")
+    by_recipe = {"hospital_room":"clinical","hospital_waiting_room":"clinical","clinical_lab":"clinical",
+                 "interview_room":"interview","records_office":"office","railway_platform":"transport",
+                 "bus_stop":"transport","parking_area":"parking","warehouse_interior":"warehouse",
+                 "hotel_lobby":"hotel","hotel_room":"hotel","domestic_kitchen":"interior"}
+    if recipe in by_recipe:
+        return by_recipe[recipe]
     if st.get("rural_set"):
         return "rural_exterior" if (st.get("spec") or {}).get("kind") == "exterior" else "rural_interior"
     s = (st.get("setting") or "") + " " + " ".join(

@@ -431,10 +431,17 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
                         if isinstance(spec, dict) and spec.get("floor")
                         else "footstep_gravel")
         physical_audio = {
-            "actor_exchange": {"paper_slide","cloth_rustle"},
+            "actor_exchange": {"paper_slide","cloth_rustle","paper_handling"},
+            "actor_handshake": {"cloth_rustle"},
+            "actor_sit": {"chair_shift","seat_contact"},
+            "actor_read": {"paper_handling"},
+            "actor_phone": {"handset_lift"},
+            "actor_react": {"cloth_rustle"},
+            "actor_raise_hands": {"cloth_rustle"},
+            "actor_crouch": {"cloth_rustle"},
             "actor_offscreen_impact": {"soft_thud"},
-            "actor_enter_vehicle": {"door_creak","soft_thud"},
-            "actor_exit_vehicle": {"door_creak","soft_thud"},
+            "actor_enter_vehicle": {"car_hinge","car_latch","seat_contact"},
+            "actor_exit_vehicle": {"car_hinge","car_latch",ground_sound},
             "actor_walk": {ground_sound},
             "actor_run": {ground_sound},
             "actor_write": {"pen_scratch"},

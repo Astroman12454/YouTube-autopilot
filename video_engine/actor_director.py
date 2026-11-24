@@ -343,13 +343,9 @@ def _verb_sfx(typ: str, a: dict, dur: float) -> list[dict]:
     at = float(a.get("at", 0.2))
     if typ == "actor_offscreen_impact":
         return [{"sound":"soft_thud","at":round(at,3),"gain_db":-14,"av3":True}]
-    if typ == "actor_exchange":
-        return [{"sound":"paper_slide" if a.get("kind")!="cash" else "cloth_rustle",
-                 "at":round(at+.5*float(a.get("dur",1.8)),3),"gain_db":-16,"av3":True}]
-    if typ in VEHICLE_ACTIONS:
-        return [{"sound":"door_creak","at":round(at,3),"gain_db":-15,"av3":True},
-                {"sound":"soft_thud","at":round(min(dur-.05,at+.91*float(a.get("dur",2.8))),3),"gain_db":-17,"av3":True}]
-    if typ in ("actor_run", "actor_walk", "actor_door", "actor_write", "actor_work", "actor_stash", "actor_take"):
+    if typ in ("actor_run", "actor_walk", "actor_door", "actor_write", "actor_work", "actor_stash", "actor_take",
+               "actor_exchange", "actor_handshake", "actor_sit", "actor_phone", "actor_read",
+               "actor_react", "actor_raise_hands", "actor_crouch") + VEHICLE_ACTIONS:
         return synced_audio.events_for_action(a, dur)
     if typ == "actor_run":
         return _steps(at, a.get("period", 0.62) / 2, dur, -13)
@@ -561,7 +557,8 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
                 return None
             a.update(x=cx,y=gy/H,ox=cx,oy=gy/H,vehicle_scale=vs,
                      vehicle_color=car.get("color") or "#343a40",
-                     vehicle_flip=bool(car.get("flip")),kind=car["type"],scale=min(ms,vs*.9))
+                     vehicle_flip=bool(car.get("flip")),kind=car["type"],scale=min(ms,vs*.9),
+                     footstep_sound=_floor_sound(setting, st.get("spec")))
             hide.add(car["type"])
         if a["type"] == "actor_sit":
             _bind_chair(a, st, hide)
@@ -724,6 +721,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             ox = _figure_place(figs[1])[0]
             a["face"] = 1 if ox >= mx else -1
         actions.append(a)
+        sfx += _verb_sfx(typ, a, dur)
         camera = _cam(dur, 1.1, 1.28, mx if len(figs) < 2 else 0.5, floor - 0.2, dur * 0.4) if (not premium or lib) else camera
     else:   # walk
         run = bool(V["run"].search(seg))

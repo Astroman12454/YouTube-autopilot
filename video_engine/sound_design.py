@@ -319,7 +319,52 @@ def lantern_handle(seed=73):
     return _norm((np.sin(2 * np.pi * 690 * t) * .3 + _hp(n, 6) * .23) * _env(len(t), .002, .04))
 
 
-EVENTS = {"wood_creak_old": wood_creak_old, "footstep_mud": footstep_mud, "lantern_handle": lantern_handle,
+# Short foley sounds designed for the visible mechanical contact, rather than
+# using a dramatic hit or a generic wooden creak for every object.
+def car_latch(seed=81):
+    t = _t(.24)
+    n = _rng(seed).uniform(-1,1,len(t))
+    body = np.sin(2*np.pi*95*t)*np.exp(-t*31)
+    click = _hp(n,5)*np.exp(-t*94)*.33
+    return _norm((body+click)*np.minimum(1,t/.002))
+
+
+def car_hinge(seed=82):
+    t = _t(.42)
+    n = _rng(seed).uniform(-1,1,len(t))
+    f = 260+55*np.sin(2*np.pi*4*t)
+    tone = np.sin(2*np.pi*np.cumsum(f)/SR)*.25
+    return _norm((tone+_lp(n,15)*.35)*np.sin(np.pi*t/.42)**2)
+
+
+def seat_contact(seed=83):
+    t = _t(.34)
+    n = _rng(seed).uniform(-1,1,len(t))
+    return _norm((.45*np.sin(2*np.pi*83*t)+.2*_lp(n,18))*_env(len(t),.012,.09))
+
+
+def chair_shift(seed=84):
+    t = _t(.39)
+    n = _rng(seed).uniform(-1,1,len(t))
+    tone = np.sin(2*np.pi*np.cumsum(135+27*np.sin(2*np.pi*8*t))/SR)
+    return _norm((tone*.3+_lp(n,10)*.4)*_env(len(t),.025,.11))
+
+
+def handset_lift(seed=85):
+    t = _t(.16)
+    n = _rng(seed).uniform(-1,1,len(t))
+    return _norm((.4*np.sin(2*np.pi*460*t)+.3*_hp(n,5))*_env(len(t),.001,.022))
+
+
+def paper_handling(seed=86):
+    t = _t(.38)
+    n = _rng(seed).uniform(-1,1,len(t))
+    env = np.sin(np.pi*t/.38)**2
+    return _norm(_hp(_lp(n,3),13)*env*(.7+.3*np.sin(2*np.pi*12*t)**2))
+
+
+EVENTS = {"car_latch":car_latch,"car_hinge":car_hinge,"seat_contact":seat_contact,
+          "chair_shift":chair_shift,"handset_lift":handset_lift,"paper_handling":paper_handling, "wood_creak_old": wood_creak_old, "footstep_mud": footstep_mud, "lantern_handle": lantern_handle,
           "metal_scrape": metal_scrape, "door_creak": door_creak, "water_lap": water_lap, "car_pass": car_pass,
           "tension_swell": tension_swell, "switch_click": switch_click, "low_hum": low_hum, "reveal_hit": reveal_hit,
           "clock_tick": clock_tick, "metal_clatter": metal_clatter, "paper_slide": paper_slide, "paper_unfold": paper_unfold,
@@ -341,6 +386,14 @@ def bed(kind: str, d: float, seed: int = 21) -> np.ndarray:
         x = _lp(n, 60) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.35 * t) ** 2)
     elif kind == "street_night":
         x = _lp(n, 120) * 0.8 + np.sin(2 * np.pi * 52 * t) * 0.05
+    elif kind == "clinical_room":
+        x = _lp(n,150)*.7 + .025*np.sin(2*np.pi*50*t)
+    elif kind == "station_air":
+        x = _lp(n,95)*(.6+.15*np.sin(2*np.pi*.16*t))
+    elif kind == "warehouse_air":
+        x = _lp(n,220)*.75 + _lp(n,40)*.10
+    elif kind == "hotel_room_tone":
+        x = _lp(n,270)*.8
     elif kind == "office_hum":
         x = np.sin(2 * np.pi * 60 * t) * 0.2 + np.sin(2 * np.pi * 120 * t) * 0.1 + _lp(n, 200) * 0.5
     elif kind == "prison_tone":
@@ -383,6 +436,14 @@ def acoustic_space(anim: dict) -> str:
     setting = str(anim.get("setting") or "").lower()
     place = str(anim.get("place") or "").lower()
     src = setting + " " + place
+    if place in ("transport","parking"):
+        return "dry"
+    if place == "warehouse":
+        return "hall"
+    if place in ("clinical","interview"):
+        return "stone"
+    if place == "hotel":
+        return "room"
     if any(v in src for v in ("street", "outdoor", "exterior", "water", "forest", "bay", "open_air")):
         return "dry"
     if any(v in src for v in ("gallery", "museum", "cathedral", "church")):
@@ -442,11 +503,15 @@ def render_scene(anim: dict, d: float) -> tuple[np.ndarray, np.ndarray]:
         L[: len(b)] += b[:n]
         R[: len(b)] += b[:n]
     space = acoustic_space(anim)
-    for ev in anim.get("sfx", []):
+    for ordinal, ev in enumerate(anim.get("sfx", [])):
         fn = EVENTS.get(ev.get("sound"))
         if not fn:
             continue
-        out = fn()
+        # Rotate deterministic surface/contact variations, without changing timing.
+        name = ev.get("sound")
+        varied = name in ("footstep_gravel","footstep_wood","footstep_stone","footstep_soft","footstep_mud",
+                          "paper_handling","cloth_rustle","chair_shift","pen_scratch")
+        out = fn(seed=100+ordinal*37) if varied else fn()
         pan = None
         if isinstance(out, tuple):
             out, pan = out

@@ -99,6 +99,33 @@ def events_for_action(a: dict, scene_duration: float) -> list[dict]:
         # takeState: comienza a despegar en .34 y a tirar en .48.
         sound = "metal_scrape" if a.get("src") == "wall" else "paper_slide"
         _add(out, sound, at + .34 * action_dur, -15, dur)
+    elif typ in ("actor_enter_vehicle", "actor_exit_vehicle"):
+        # ActorMore: door starts opening .05, travel .27-.73, latch .95.
+        # The mirrored exit reverses the visual phases, not their order in sound.
+        d = max(.1, float(a.get("dur",2.8)))
+        pan = max(.16,min(.84,float(a.get("ox",a.get("x",.5)))))
+        _add(out,"car_hinge",at+.05*d,-16,dur,pan)
+        if typ == "actor_enter_vehicle":
+            _add(out,"seat_contact",at+.69*d,-19,dur,pan)
+        else:
+            _add(out,a.get("footstep_sound","footstep_gravel"),at+.73*d,-20,dur,pan)
+        _add(out,"car_latch",at+.95*d,-14,dur,pan)
+    elif typ == "actor_exchange":
+        pan = max(.16,min(.84,(float(a.get("x",.35))+float(a.get("x2",.65)))/2))
+        _add(out,"paper_handling" if a.get("kind")!="cash" else "paper_slide",at+.43*float(a.get("dur",1.8)),-15,dur,pan)
+    elif typ == "actor_handshake":
+        _add(out,"cloth_rustle",at+.36*float(a.get("dur",1.8)),-23,dur)
+    elif typ == "actor_sit":
+        d=max(.1,float(a.get("dur",1.3)))
+        _add(out,"chair_shift",at+.38*d,-20,dur)
+        if a.get("kind")!="stand_up":
+            _add(out,"seat_contact",at+.90*d,-21,dur)
+    elif typ == "actor_phone":
+        _add(out,"handset_lift",at+.08,-20,dur)
+    elif typ == "actor_read":
+        _add(out,"paper_handling",at+.08,-18,dur)
+    elif typ in ("actor_react","actor_raise_hands","actor_crouch"):
+        _add(out,"cloth_rustle",at+.12,-25,dur)
     elif typ == "actor_door":
         # actorDoor: hoja se mueve entre at+.5 y at+1.5, paso at+1.5.
         _add(out, "door_creak", at + .5, -11, dur)
