@@ -77,6 +77,10 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
   if(s.action.type==="point"&&side===(gaze[0]<0?-1:1)){
    const ang=Math.atan2(gaze[1],Math.abs(gaze[0])||.1),ux=side*Math.cos(ang),uy=Math.sin(ang);
    target=[shoulder,[shoulder[0]+ux*55,shoulder[1]+uy*55],[shoulder[0]+ux*108,shoulder[1]+uy*108]];k=gesture;
+  }else if(a.type==="raise_hands"){
+   target=[shoulder,[side*83,-337-bob],[side*84,-410-bob]];k=gesture;
+  }else if(a.type==="inspect"){
+   if(side===handSide){target=[shoulder,[side*53,-264-bob],targetLocal];k=.65*gesture;}
   }else if(a.type==="read"){
    target=[shoulder,[side*59,-254-bob],[side*29,-276-bob]];k=gesture;
   }else if(a.type==="talk"&&side===(s.heldItem?-handSide:handSide)){
@@ -136,7 +140,7 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
   g.beginPath();g.ellipse(0,-63,49,32,0,Math.PI,Math.PI*2);g.lineTo(49,-48);g.lineTo(-49,-48);g.closePath();g.fillStyle=hc;g.fill();g.strokeStyle=LINE;g.lineWidth=4;g.stroke();
   ellipse(g,0,-49,70,10,hc,4);if(s.look.hat==="police")ellipse(g,0,-72,8,9,trim,2);
  }
- const fallback:Expression=a.type==="point"?"shock":a.type==="read"||a.type==="write"?"think":a.type==="look"?"think":"neutral";
+ const fallback:Expression=a.type==="point"?"shock":a.type==="read"||a.type==="write"||a.type==="inspect"?"think":a.type==="look"?"think":"neutral";
  const cues=s.expressions??(fallback!=="neutral"?[{at:a.at+.12,duration:.3,expression:fallback}]:[]);
  drawExpression(g,faceState(cues,frame/fps,s.expression??"neutral"),[gaze[0]*gesture,gaze[1]*gesture],bl,phase.speaking);
  if(s.look.glasses){g.strokeStyle=LINE;g.lineWidth=3;for(const side of [-1,1]){g.beginPath();g.roundRect(side*24-18,-20,36,29,8);g.stroke();}g.beginPath();g.moveTo(-6,-8);g.lineTo(6,-8);g.stroke();}
