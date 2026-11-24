@@ -483,6 +483,19 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         if (a.get("type") == "actor_walk" and a.get("x2") is not None
                 and a.get("dur") is not None and not a.get("exit")):
             a["scroll"] = True
+        # Forced writing must resolve the same physical support as inferred
+        # writing. Without ox/oy the renderer falls back to x=.3 and a floating
+        # sheet, even when the recipe already has an authored desk.
+        if a["type"] == "actor_write":
+            surf = min((s for s in anchors["surface"] if s["type"] in ("desk", "table")),
+                       key=lambda s: abs(s["x"] - a["x"]), default=None)
+            if surf:
+                a.update(ox=surf["x"], oy=surf["y"], y=surf["floor"], desk=False)
+            elif a.get("ox") is None or a.get("oy") is None:
+                a.update(ox=max(.36, min(.72, mx + .20)), y=floor, desk=True)
+            # ActorActions renders the seated person 250*scale pixels left
+            # of the desk. Use that actual position for guard and camera.
+            a["x"] = round(float(a.get("ox", .3)) - 250 * float(a["scale"]) / W, 4)
         a["why"] = "storyboard:" + forced["type"]
         a["footstep_sound"] = _floor_sound(setting, st.get("spec"))
         actions.append(a)
@@ -490,7 +503,12 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             camera = st["actor_camera"]
         else:
             fx = a.get("ox", a["x"]) if forced["type"] in ("actor_door", "actor_window", "actor_look") else a["x"] + 0.05
-            camera = _cam(dur, 1.08, 1.3, (a["x"] + fx) / 2, a["y"] - 0.2, dur * 0.4)
+            if a["type"] == "actor_write":
+                # Keep the writer and the whole tabletop in the same shot.
+                camera = _cam(dur, 1.04, 1.12, (a["x"] + a["ox"]) / 2,
+                              a.get("oy", a["y"] - .13) - .10, dur * .4)
+            else:
+                camera = _cam(dur, 1.08, 1.3, (a["x"] + fx) / 2, a["y"] - 0.2, dur * 0.4)
         sfx += _verb_sfx(forced["type"], a, dur)
     elif verb in ("examine", "window", "sit", "door"):
         typ = {"examine": "actor_examine", "window": "actor_window", "sit": "actor_sit", "door": "actor_door"}[verb]
