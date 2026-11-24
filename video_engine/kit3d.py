@@ -38,7 +38,7 @@ SPECIAL_MODELS={"train_carriage","city_bus","rail_tracks","luggage_trolley","hot
 AUTHORED_MODELS=TABLES | SURFACE_PROPS.keys() | STATIC_PIECES | SPECIAL_MODELS | {"chair","stool","door","car_sedan"}
 ACTIONS.update({"actor_phone":"phone","actor_write":"write","actor_take":"take",
                 "actor_door":"open_door","actor_handshake":"handshake",
-                "actor_exchange":"give","actor_meet":"talk","actor_raise_hands":"raise_hands",
+                "actor_exchange":"give","actor_place":"place","actor_meet":"talk","actor_raise_hands":"raise_hands",
                 "actor_window":"look","actor_enter_vehicle":"enter_vehicle","actor_exit_vehicle":"exit_vehicle"})
 WALLS={"wood":"planks","brick":"brick","stone":"stone","paneled":"planks",
        "plain":"plaster","wallpaper":"plaster","plaster":"plaster","concrete":"stone","tiles":"stone"}
@@ -165,6 +165,8 @@ def preflight(sb):
                 errors.append(f"{sid}: typing requires a supported typewriter")
             if requested & {"actor_enter_vehicle","actor_exit_vehicle"} and len(layout["vehicles"])!=1:
                 errors.append(f"{sid}: boarding requires one physical sedan")
+            if "actor_place" in requested and not layout["desks"] and not any(p["kind"] in SPECIAL_SURFACES for p in _layout(st)[1]["pieces"]):
+                errors.append(f"{sid}: deposit requires a physical surface")
             needs={"actor_phone":"phones","actor_take":"objects","actor_write":"objects","actor_door":"doors","actor_sit":"chairs"}
             for action in requested:
                 fixtures=_opening_fixture(st,action)
@@ -220,7 +222,10 @@ def events_for_cast(cast,duration,woodland):
                     add("footstep_soft" if woodland else "footstep_wood",at+d*_inverse_smooth(n*step/dist),-20,pan)
                 origin=a["to"]
             elif typ=="read": add("paper_unfold",at+.18*d,-18,pan)
-            elif typ=="phone": add("handset_lift",at+.40*d,-20,pan)
+            elif typ=="phone":
+                add("handset_lift",at+.40*d,-20,pan)
+                add("handset_lift",at+.88*d,-23,pan)
+            elif typ=="place":add("paper_slide" if a.get("prop") in ("paper","book","envelope") else "soft_thud",at+.62*d,-21,pan)
             elif typ=="open_door": add("door_creak",at+.32*d,-16,pan)
             elif typ=="take":
                 add("paper_slide" if a.get("prop") in ("paper","book","envelope") else "cloth_rustle",at+.40*d,-18,pan)
@@ -381,6 +386,31 @@ def compile_episode(sb,durations):
                     elif math.dist(pos,approach)>.4:raise ValueError(f"{sid}: typing requires authored approach")
                     if not any(math.dist(ch["spec"]["position"],approach)<.35 for ch in layout["chairs"]):
                         layout["chairs"].append({"id":m["id"]+"_seat","actorId":cid,"spec":{"position":approach,"seatHeight":.49}})
+                if typ=="place":
+                    # The surface, not the actor's old position, owns the final object.
+                    surfaces=[(q["spec"]["position"],q["spec"].get("height",.8),q["spec"].get("width",1.6)) for q in layout.get("desks",[])]
+                    for p in (authored or {}).get("pieces",[]):
+                        if p["kind"] in SPECIAL_SURFACES:
+                            w,h,_=SPECIAL_SURFACES[p["kind"]];scale=p.get("scale",1)
+                            surfaces.append((p["position"],h*scale,w*scale))
+                    if not surfaces:raise ValueError(f"{sid}: deposit lacks supported surface")
+                    desired=(float(a["ox"])-.5)*7 if a.get("ox") is not None else pos[0]
+                    if len(surfaces)>1 and a.get("ox") is None:raise ValueError(f"{sid}: ambiguous deposit surface")
+                    (px,py,pz),h,w=min(surfaces,key=lambda q:abs(q[0][0]-desired))
+                    px=max(px-w/2+.17,min(px+w/2-.17,desired))
+                    place=[px,py+h,pz+.08]
+                    prop=held_kind or {"papers":"paper","paper":"paper","book":"book","envelope":"envelope","briefcase":"briefcase","cup":"cup"}.get(a.get("kind"))
+                    if not prop:raise ValueError(f"{sid}: deposit needs a known carried object")
+                    resource=held_resource or f"{sid}_{cid}_placed_{at:.3f}"
+                    action.update(prop=prop,resourceId=resource,placement=place,target=[place[0],place[1]+.03,place[2]])
+                    side=1 if pos[0]<px else -1
+                    action["facing"]=side
+                    approach=[px-side*.22,0,pz+.62]
+                    if not track:origin=approach;pos=approach
+                    elif math.dist(pos,approach)>.5:raise ValueError(f"{sid}: deposit needs authored approach")
+                    if not held_resource:
+                        if track:raise ValueError(f"{sid}: depositing an object not held")
+                        layout["objects"].append({"id":resource,"kind":prop,"position":place,"initiallyHeld":True})
                 if typ in ("phone","take","write","open_door","sit"):
                     bucket={"phone":"phones","take":"objects","write":"objects","open_door":"doors","sit":"chairs"}[typ]
                     candidates=layout.get(bucket,[])
@@ -390,6 +420,7 @@ def compile_episode(sb,durations):
                     bound["actorId"]=cid
                     action["resourceId"]=bound["id"]
                     if typ=="take":
+                        if held_resource:raise ValueError(f"{sid}: pickup requires a free hand")
                         action["prop"]=bound["kind"]
                         held_resource=bound["id"];held_kind=bound["kind"]
                     if typ=="write":action["prop"]="pen"
@@ -406,7 +437,7 @@ def compile_episode(sb,durations):
                 if track and at < track[-1]["at"]+track[-1]["duration"]-.01:
                     raise ValueError(f"{sid}: overlapping actions for {cid}")
                 track.append(action)
-                if typ=="give":held_resource=None;held_kind=None
+                if typ in ("give","place"):held_resource=None;held_kind=None
                 elif typ=="receive":held_resource=action.get("resourceId");held_kind=action.get("prop")
                 if action.get("to"):pos=action["to"]
             card={"id":cid,"seed":zlib.crc32(cid.encode())%997,"start":origin,"look":_look(people[cid],list(people).index(cid)),"action":track[0]}
@@ -424,7 +455,13 @@ def compile_episode(sb,durations):
                 if receiver is None:raise ValueError(f"{sid}: exchange partner missing")
                 mate=next((a for a in receiver.get("track") or [receiver["action"]] if a["type"]=="receive" and abs(a["at"]-action["at"])<.02),None)
                 if mate is None:raise ValueError(f"{sid}: exchange receiver cue missing")
+                old_id=mate.get("resourceId")
                 mate.update(resourceId=action["resourceId"],prop=action["prop"],duration=action["duration"],target=action["target"])
+                for later in receiver.get("track") or [receiver["action"]]:
+                    if later["at"]>mate["at"] and later.get("resourceId")==old_id:
+                        later.update(resourceId=action["resourceId"],prop=action["prop"])
+                if authored is not None and not any(o["id"]==action["resourceId"] for o in layout["objects"]):
+                    layout["objects"].append({"id":action["resourceId"],"kind":action["prop"],"position":action["target"],"initiallyHeld":True})
         if authored is not None:
             kit3d_paths.choreograph(cast,layout,authored)
         props={"duration_s":d,"cast":cast}
