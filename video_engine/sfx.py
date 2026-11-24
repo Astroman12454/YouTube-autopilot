@@ -288,7 +288,7 @@ def build_sfx_track(scenes_timeline: list[tuple[dict, float, float]], total_s: f
     track = np.zeros(int(total_s * SR) + SR)
     w = whoosh()
     for k, (scene, start, dur) in enumerate(scenes_timeline):
-        if k == 0:
+        if k == 0 and not (scene.get("animation") or {}).get("kit3d_sound_owned"):
             hit = low_hit()
             track[: len(hit)] += hit[: len(track)] * 0.8
         elif scene.get("audio_transition") == "whoosh":
@@ -304,7 +304,8 @@ def build_sfx_track(scenes_timeline: list[tuple[dict, float, float]], total_s: f
     from .sound_design import render_scene
     for scene, start, dur in scenes_timeline:
         anim = scene.get("animation") or {}
-        if anim.get("sfx") or anim.get("bed"):
+        native=bool(anim.get("kit3d_sound_owned"))
+        if native or anim.get("sfx") or anim.get("bed"):
             # escena viva: efectos ligados a sus acciones + fondo ambiental (sound_design.py)
             # La reverberación pertenece al decorado, no a un preset global.
             acoustic_anim = dict(anim)
@@ -318,7 +319,7 @@ def build_sfx_track(scenes_timeline: list[tuple[dict, float, float]], total_s: f
                 right[i:j] += r_[: j - i]
             # Some illustration shots also have director-level atmospheric events.
             # Keep them, but layer editorial contact sounds on top exactly once.
-            if not (scene.get("board") or {}).get("evidence_family"):
+            if native or not (scene.get("board") or {}).get("evidence_family"):
                 continue
         for off, sig in effects_for_scene(scene, dur):
             i = int((start + off) * SR)
