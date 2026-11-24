@@ -3,10 +3,10 @@
 import {M,clamp,lerp,Vec3} from "./motion";
 
 export type PropKind="paper"|"book"|"briefcase"|"envelope"|"receiver"|"pen"|"cup";
-export type ActionKind="idle"|"walk"|"run"|"point"|"look"|"read"|"talk"|"listen"|"sit"|"stand"|"crouch"|"take"|"carry"|"phone"|"write"|"open_door"|"handshake"|"give"|"receive"|"type"|"raise_hands"|"inspect"|"enter_vehicle"|"exit_vehicle"|"open_fixture"|"place";
+export type ActionKind="idle"|"walk"|"run"|"point"|"look"|"read"|"talk"|"listen"|"sit"|"stand"|"crouch"|"take"|"carry"|"phone"|"write"|"open_door"|"handshake"|"give"|"receive"|"type"|"raise_hands"|"inspect"|"enter_vehicle"|"exit_vehicle"|"open_fixture"|"place"|"operate";
 export type CardAct={
  type:ActionKind;at:number;duration:number;to?:Vec3;via?:Vec3[];target?:Vec3;
- prop?:PropKind;resourceId?:string;partnerId?:string;placement?:Vec3;contained?:boolean;fixtureLow?:boolean;seatHeight?:number;facing?:-1|1;machine?:{position:Vec3;scale:number;rate:number};
+ prop?:PropKind;resourceId?:string;partnerId?:string;placement?:Vec3;contained?:boolean;fixtureLow?:boolean;closing?:boolean;containerId?:string;seatHeight?:number;facing?:-1|1;machine?:{position:Vec3;scale:number;rate:number;kind?:"type"|"register"|"scope"};
 };
 export const ACTION_LIBRARY:Record<ActionKind,{minDuration:number;target:boolean;prop?:PropKind}>={
  idle:{minDuration:.1,target:false},walk:{minDuration:.6,target:false},run:{minDuration:.45,target:false},
@@ -15,7 +15,7 @@ export const ACTION_LIBRARY:Record<ActionKind,{minDuration:number;target:boolean
  sit:{minDuration:.75,target:false},stand:{minDuration:.75,target:false},crouch:{minDuration:.65,target:false},
  take:{minDuration:.8,target:true},carry:{minDuration:.4,target:false},phone:{minDuration:1.1,target:true,prop:"receiver"},
  write:{minDuration:.7,target:true,prop:"pen"},open_door:{minDuration:.85,target:true},
- handshake:{minDuration:1.2,target:true},give:{minDuration:1.0,target:true},receive:{minDuration:1.0,target:true},type:{minDuration:.8,target:true},raise_hands:{minDuration:.65,target:false},inspect:{minDuration:.7,target:true},enter_vehicle:{minDuration:1.5,target:true},exit_vehicle:{minDuration:1.5,target:true},open_fixture:{minDuration:1.0,target:true},place:{minDuration:.9,target:true}
+ handshake:{minDuration:1.2,target:true},give:{minDuration:1.0,target:true},receive:{minDuration:1.0,target:true},type:{minDuration:.8,target:true},raise_hands:{minDuration:.65,target:false},inspect:{minDuration:.7,target:true},enter_vehicle:{minDuration:1.5,target:true},exit_vehicle:{minDuration:1.5,target:true},open_fixture:{minDuration:1.0,target:true},place:{minDuration:.9,target:true},operate:{minDuration:.9,target:true}
 };
 export function typingKey(t:number,a:CardAct){
  const m=a.machine;if(!m)return null;
@@ -32,7 +32,7 @@ export function actionPhase(a:CardAct,t:number){
  const transfer=smooth(u,.38,.62);
  const seated=a.type==="sit"?smooth(u,.05,.90):a.type==="stand"?1-smooth(u,.05,.90):a.type==="crouch"?.66*smooth(u,.05,.9):0;
  const reciprocal=["handshake","give","receive"].includes(a.type);
- const temporary=["phone","place","talk","inspect","open_door","open_fixture","write","type"].includes(a.type);
+ const temporary=["phone","place","talk","inspect","open_door","open_fixture","write","type","operate"].includes(a.type);
  const release=temporary?1-smooth(u,.84,1):1;
  return {u,active,reach,grip,lift,transfer,seated,
   gesture:reciprocal?reach*(1-smooth(u,.72,1)):["take","phone","open_door","open_fixture","write","type"].includes(a.type)?reach*release:smooth(u,0,.75)*release,
@@ -83,7 +83,7 @@ function posture(a:CardAct,t:number,previous:Posture):Posture{
   weight=M.smooth(clamp((p.u-.05)/.85));
  }else if(a.type==="type"){
   target={seated:1,crouched:0};weight=M.smooth(clamp(p.u/.18));
- }else if(a.type==="open_fixture"&&a.fixtureLow){
+ }else if((a.type==="open_fixture"||a.type==="place")&&a.fixtureLow){
   target={seated:0,crouched:1};weight=M.smooth(clamp(p.u/.28));
  }else if(["walk","run","carry"].includes(a.type)&&a.to){
   target={seated:0,crouched:0};weight=M.smooth(clamp(p.u/.18));
@@ -104,7 +104,8 @@ export function resolveTrack(start:Vec3,base:CardAct,track:CardAct[]|undefined,t
  const ordered=[...track].sort((a,b)=>a.at-b.at);
  let origin=start,previous:CardAct|undefined,priorAction:CardAct|undefined,held:PropKind|undefined,body:Posture={seated:ordered[0].type==="stand"?1:0,crouched:0},seatHeight=.49;
  let side:-1|1=ordered[0].facing??1,heldId:string|undefined;
- if(["give","place"].includes(ordered[0].type)){held=ordered[0].prop;heldId=ordered[0].resourceId;}
+ const first=ordered.find(a=>["take","receive","give","place","carry"].includes(a.type));
+ if(first&&["give","place"].includes(first.type)){held=first.prop;heldId=first.resourceId;}
  for(const action of ordered){
   if(t<action.at)break;
   if(previous){
