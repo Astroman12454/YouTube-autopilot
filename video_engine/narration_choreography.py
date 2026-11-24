@@ -101,7 +101,7 @@ def _focus(scene: dict, prop: str) -> tuple[float, float] | None:
 def apply(sb: dict, words_by_scene: dict, durations: dict, *,
           alignment_method: str | None, confirmed_by_scene: dict | None = None,
           lead: float = 0.12, fps: int = FPS,
-          protected_scene_ids=()) -> dict:
+          protected_scene_ids=(), native_scene_ids=()) -> dict:
     """Apply verified word-synced evidence entrances and safe physical camera.
 
     Do not infer temporal positions from words-per-minute or authored scene
@@ -130,6 +130,7 @@ def apply(sb: dict, words_by_scene: dict, durations: dict, *,
         return result
     confirmed_by_scene = confirmed_by_scene or {}
     protected = set(protected_scene_ids or ())
+    native = set(native_scene_ids or ())
     by_scene = defaultdict(list)
     for seg in (sb.get("narration") or {}).get("segments") or []:
         if isinstance(seg, dict):
@@ -355,6 +356,11 @@ def apply(sb: dict, words_by_scene: dict, durations: dict, *,
                     "The renderer has no physical camera animation to synchronize."))
                 continue
             actions = animation.get("actions") or []
+            if sid in native:
+                # Native camera is built from 3D geometry after this pass.
+                # Keep measured prop cues, do not overwrite legacy camera keys.
+                prepared.append((sc, v2, proposed, events))
+                continue
             if (sid in protected or animation.get("pattern") == "follow_actor"
                     or any(isinstance(a, dict) and a.get("type") in MOVING_ACTORS
                            for a in actions)):
