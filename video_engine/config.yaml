@@ -5,7 +5,7 @@ output:
   height: 1920
   fps: 30
   loudness_lufs: -14   # dialogue-first social mix; retain true-peak protection
-  burn_subtitles: false   # ORYNAX no genera subtítulos; los ofrece cada plataforma
+  burn_subtitles: true   # ORYNAX: subtítulos integrados por defecto
   min_duration_s: 25
   max_duration_s: 120
 

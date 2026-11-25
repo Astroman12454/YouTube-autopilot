@@ -1,12 +1,5 @@
-# ORYNAX — subtítulos opcionales de cada plataforma
+# ORYNAX — subtítulos integrados (decisión actual del propietario)
 
-**Decisión del propietario:** no incrustar subtítulos de la narración en los MP4 de ORYNAX. El espectador puede activar o desactivar los subtítulos ofrecidos por YouTube, Instagram o TikTok cuando estén disponibles. La precisión y disponibilidad de subtítulos automáticos depende de la plataforma.
+Los nuevos MP4 llevan subtítulos de la narración en inglés, por defecto. `output.burn_subtitles: true` es la fuente de verdad, incluidos storyboards antiguos con un flag desactivado. Se reutilizan las marcas temporales de voz y los inicios reales de montaje, sin otra síntesis. Frases cortas de hasta cuatro palabras, texto blanco con contorno oscuro en zona segura inferior, sin sustituir la animación. Se conservan ASS/SRT cuando se generan. El manifiesto declara si realmente se incrustaron. Los MP4 ya archivados no cambian.
 
-En `video_engine/config.yaml` ya figuraba `output.burn_subtitles: false`.
-El generador ahora comprueba ese valor antes de gastar créditos. El mezclador de vídeo también rechaza directamente cualquier intento de pasar `burn_subs=True`; esto protege frente a otro script que llame al editor sin pasar por el generador.
-
-Los ficheros auxiliares SRT/ASS son **sidecars separados**, nunca una capa visual del vídeo. Se conservan para verificar palabras/voz y, si algún día se decide, proporcionar pistas de accesibilidad de forma separada. No estamos prometiendo que las tres plataformas ofrezcan exactamente las mismas opciones.
-
-No confundir subtítulos con gráficos legítimos: una fecha, el título del caso, un documento histórico o una etiqueta probatoria puntual sí pueden aparecer cuando cuentan la historia y están verificados. Está prohibido disfrazar una transcripción completa como títulos o `lower_third`.
-
-Regla permanente: ninguna producción ni publicación nueva sin orden explícita del usuario.
+El propietario puede desactivar el ajuste global. No usar títulos o evidencias como transcripción duplicada. La publicación de un vídeo continúa requiriendo aprobación explícita.

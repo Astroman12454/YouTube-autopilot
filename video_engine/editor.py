@@ -231,10 +231,9 @@ def final_mix(video: Path, narration: Path, subs_ass: Path | None, dest: Path, n
               ambient_volume: float, lufs: float, burn_subs: bool, bed: bool = True, sfx: Path | None = None,
               music: Path | None = None, music_volume: float = 0.14, music_gain: float | None = None) -> Path:
     """Ambiente (+ fondo) + música + efectos + narración tratada, con ducking bajo la voz y normalizado a `lufs`."""
-    # Hard rule for every caller, not only generator.py. An SRT/ASS sidecar
-    # may exist for alignment/platform accessibility, never as burned pixels.
-    if burn_subs:
-        raise ValueError("ORYNAX clean-video policy: burned subtitles are forbidden.")
+    # Captions are an editorial output setting; require an actual track.
+    if burn_subs and (subs_ass is None or not subs_ass.is_file()):
+        raise ValueError("Caption overlay requested without an ASS track.")
     delay_ms = int(narration_offset * 1000)
     vdur = media_duration(video)
     amb_src = "[0:a]"

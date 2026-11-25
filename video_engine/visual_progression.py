@@ -265,6 +265,10 @@ def audit(storyboard: dict) -> dict:
     planned_seconds = sum(max(0., _number(sc.get("duration_s"), 0.)) for sc in scenes)
     informative_seconds = sum(x["duration_s"] for x in information_beats)
     info_share = informative_seconds / planned_seconds if planned_seconds else 0.
+    cinematic = (storyboard.get("editorial_flags") or {}).get("narrative_format") == "cinematic_fear"
+    animated_seconds = sum(max(0., _number(sc.get("duration_s"),0.)) for sc in scenes
+                           if sc.get("shot_type","reconstruction_3d")=="reconstruction_3d")
+    animated_share = animated_seconds/planned_seconds if planned_seconds else 0.
     if true_crime:
         if storyboard.get("timing") != "audio_led":
             issues.append(_issue(
@@ -272,8 +276,13 @@ def audit(storyboard: dict) -> dict:
                 "Investigative footage uses fixed scene durations instead of confirmed speech-led editing.",
                 "Plan audio_led narration and align each spoken segment before rendering; "
                 "never retime actors or guess audio offsets from word counts."))
-        required = max(2, (2 * n + 4) // 5)  # ceil(40% of scene count)
-        if len(information_beats) < required or info_share + 1e-8 < .4:
+        if cinematic and animated_share < .80:
+            issues.append(_issue(
+                "VSEQ_INFO_DENSITY", str(scenes[-1].get("scene_id")), "review",
+                f"Cinematic fear: only {animated_share:.0%} of planned runtime is reconstruction; aim for 85–90%.",
+                "Show each grounded fact through a physical action or animated insert; keep explanatory cards exceptional."))
+        required = max(2, (2 * n + 4) // 5)  # documentary only
+        if not cinematic and (len(information_beats) < required or info_share + 1e-8 < .4):
             issues.append(_issue(
                 "VSEQ_INFO_DENSITY", str(scenes[-1].get("scene_id")), "blocking",
                 f"Only {len(information_beats)}/{n} sourced explanatory shots "
@@ -281,18 +290,18 @@ def audit(storyboard: dict) -> dict:
                 "for a long investigative true-crime short.",
                 "Replace atmospheric shots with sourced, renderable case-file, "
                 "evidence-board, chronology or geographic explanations; never invent evidence."))
-        if not any("evidence" in x["purposes"] for x in information_beats):
+        if not cinematic and not any("evidence" in x["purposes"] for x in information_beats):
             issues.append(_issue(
                 "VSEQ_NO_EVIDENCE", str(scenes[-1].get("scene_id")), "blocking",
                 "No sourced document or evidence explanation appears on screen.",
                 "Show verified case facts in an evidence board or document; "
                 "mark reconstructed visuals as illustrative."))
-        if not any("orientation" in x["purposes"] for x in information_beats):
+        if not cinematic and not any("orientation" in x["purposes"] for x in information_beats):
             issues.append(_issue(
                 "VSEQ_NO_ORIENTATION", str(scenes[-1].get("scene_id")), "blocking",
                 "No source-backed timeline, geographic orientation or relationship diagram.",
                 "Use an attributed map, chronology or verified facts relationship diagram."))
-        if longest_reconstruction_run > 3:
+        if not cinematic and longest_reconstruction_run > 3:
             # A sourced character action is not an atmospheric filler.
             # Preserve the existing block for long scenery-only sequences;
             # leave genuinely performed scenes to the owner's visual review.
@@ -337,7 +346,10 @@ def audit(storyboard: dict) -> dict:
         "scene_count": n, "longest_identical_run": longest_identical,
         "new_claim_count": len(seen_claims), "beats": beats,
         "information_coverage": {
-            "required": true_crime, "explanatory_shots": len(information_beats),
+            "required": true_crime and not cinematic, "explanatory_shots": len(information_beats),
+            "narrative_format": "cinematic_fear" if cinematic else "documentary",
+            "reconstruction_share": round(animated_share,3),
+            "target_reconstruction_share": .85 if cinematic else None,
             "explanatory_share": round(info_share, 3),
             "longest_reconstruction_run": longest_reconstruction_run,
             "beats": information_beats,

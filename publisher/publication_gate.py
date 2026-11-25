@@ -20,8 +20,8 @@ def approve_gate(episode_id, manifest, approval, sha256, platform, state):
     if platform not in PLATFORMS: raise GateError("Unknown platform")
     if manifest.get("episode_id") != episode_id or manifest.get("status")!="succeeded" or manifest.get("ready_for_publish") is not True:
         raise GateError("Renderer has not approved final MP4")
-    # ORYNAX does not generate subtitle tracks or sidecars. Publication
-    # must never depend on a subtitle manifest; clean MP4 is enforced by the editor.
+    # Caption policy is editorial; both archived clean and new captioned MP4s
+    # may be released after the same exact-video owner approval.
     if (manifest.get("disclosure") or {}).get("synthetic_media") is not True:
         raise GateError("Synthetic media disclosure missing")
     if approval.get("episode_id")!=episode_id or approval.get("editorial_approved") is not True or approval.get("visual_approved") is not True:

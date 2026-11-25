@@ -170,17 +170,57 @@ def group_lines(timed: list, max_chars: int, max_dur: float = 2.2) -> list[tuple
     return lines
 
 
+def placed_caption_lines(rows: list, placements: list, video_s: float, tempo: float = 1.0,
+                         max_chars: int = 26) -> list:
+    """Reuse speech alignment and final montage placements, no new TTS/ASR.
+    The stored word clock is relative to each segment before the final fit.
+    End each caption within its actual spoken segment; never span a cut's
+    silent tail. Short phrases preserve the animated scene behind the text.
+    """
+    by_scene = {}
+    for row in rows:
+        by_scene.setdefault(row["scene_id"], []).append(row)
+    result=[]
+    for placement in placements:
+        pending=by_scene.get(placement.get("scene_id")) or []
+        if not pending:
+            continue
+        row=pending.pop(0)
+        start=float(placement["start_s"])
+        end=min(video_s,float(placement.get("end_s",start+placement["duration_s"])))
+        words=row.get("words") or []
+        timed=[]
+        for i,(at,word) in enumerate(words):
+            a=start+float(at)/max(1.,tempo)
+            b=start+float(words[i+1][0])/max(1.,tempo) if i+1<len(words) else end
+            if a<end:
+                timed.append((max(start,a),min(end,max(a+.05,b)),str(word)))
+        cur=[]
+        for item in timed:
+            if cur and (len(cur)>=4 or len(" ".join([x[2] for x in cur]+[item[2]]))>max_chars
+                        or item[1]-cur[0][0]>1.45 or cur[-1][2].endswith((".","?","!",";"))):
+                result.append((cur[0][0],cur[-1][1]," ".join(x[2] for x in cur)))
+                cur=[]
+            cur.append(item)
+        if cur:
+            result.append((cur[0][0],cur[-1][1]," ".join(x[2] for x in cur)))
+    result.sort(key=lambda x:x[0])
+    return [(a,min(b,result[i+1][0]) if i+1<len(result) else b,t)
+            for i,(a,b,t) in enumerate(result)
+            if min(b,result[i+1][0] if i+1<len(result) else b)>a]
+
+
 def write_ass(lines: list, dest: Path, offset_s: float, sb: dict, width: int, height: int) -> Path:
     subs = pysubs2.SSAFile()
     subs.info["PlayResX"] = str(width)
     subs.info["PlayResY"] = str(height)
     position = (sb.get("subtitles") or {}).get("position", "lower_safe")
     style = pysubs2.SSAStyle(
-        fontname="DejaVu Sans", fontsize=68, bold=True,
+        fontname="DejaVu Sans", fontsize=62, bold=True,
         primarycolor=pysubs2.Color(255, 255, 255), outlinecolor=pysubs2.Color(0, 0, 0),
         backcolor=pysubs2.Color(0, 0, 0, 120), outline=5, shadow=2,
         alignment=pysubs2.Alignment.BOTTOM_CENTER if position == "lower_safe" else pysubs2.Alignment.MIDDLE_CENTER,
-        marginv=int(height * 0.25) if position == "lower_safe" else 0, marginl=110, marginr=150,
+        marginv=int(height * 0.20) if position == "lower_safe" else 0, marginl=100, marginr=180,
     )
     subs.styles["Default"] = style
     for s, e, text in lines:

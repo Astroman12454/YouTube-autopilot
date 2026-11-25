@@ -283,20 +283,14 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         log.log("finished", status=status, ready=manifest["ready_for_publish"])
         return manifest
 
-    # ORYNAX editorial policy: clean video, platform-controlled subtitles.
-    # Fail BEFORE TTS or rendering if a branch/config tries to burn captions.
+    # New owner policy: default on, including legacy storyboards with an
+    # obsolete disabled flag. The engine config is the single output switch.
+    burn_captions = bool(cfg.get("output", {}).get("burn_subtitles", True))
     manifest["subtitles_policy"] = {
-        "video_overlay": "forbidden", "burned": False,
-        "viewer_choice": "platform_closed_captions",
+        "video_overlay": "enabled" if burn_captions else "forbidden",
+        "burned": False, "viewer_choice": "embedded" if burn_captions else "platform_closed_captions",
         "sidecar_only": False, "generated": False,
     }
-    if cfg.get("output", {}).get("burn_subtitles") is not False:
-        manifest["errors"] = [
-            "SUBTITLE_POLICY: ORYNAX videos must not burn captions into MP4. "
-            "Set output.burn_subtitles: false."
-        ]
-        log.log("subtitle_policy_block", errors=manifest["errors"])
-        return finish("invalid")
 
     try:
         manifest["warnings"] += validate_storyboard(sb)
@@ -920,11 +914,28 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         if total_s - end > 4:
             manifest["warnings"].append(f"{total_s - end:.1f}s finales sin narración")
 
-    # ORYNAX: never generate subtitles or sidecar files. Speech alignment
-    # used for animation timing remains independent of caption delivery.
+    # Reuse the already aligned narration clock and exact final placements.
     subs = None
-    manifest["subtitles"] = {"enabled": False, "burned": False,
+    manifest["subtitles"] = {"enabled": burn_captions, "burned": False,
                              "delivery": "platform_closed_captions"}
+    if burn_captions:
+        from .subtitles import placed_caption_lines, word_timings, group_lines, write_ass
+        words_file = run_dir / "work" / "words.json"
+        rows = json.loads(words_file.read_text(encoding="utf-8")) if words_file.exists() else []
+        lines = placed_caption_lines(rows,nar.placements,total_s,getattr(nar,"tempo",1.0))
+        method = "existing_segment_alignment"
+        if not lines:
+            # Legacy non-segment mode: align the final voice-only track locally.
+            timed, method = word_timings(narration,nar.script_text,cfg,log)
+            lines = group_lines(timed,26,max_dur=1.45)
+        if lines:
+            subs = write_ass(lines,out_dir/"subs.ass",0.0,
+                             {"subtitles":{"position":"lower_safe"}},o["width"],o["height"])
+            manifest["subtitles"].update({"delivery":"embedded","method":method,"cue_count":len(lines)})
+        else:
+            manifest["warnings"].append("Caption alignment unavailable; retained video without embedded captions.")
+        manifest["subtitles_policy"]["generated"] = bool(subs)
+
 
     sfx_track = None
     try:
@@ -959,8 +970,10 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     manifest["voice_mix"] = voice_mix
     log.log("voice_mix_gain", **voice_mix)
     final = final_mix(video, narration, subs, out_dir / "final.mp4", 0.0,
-                      AMBIENT_VOLUME, o["loudness_lufs"], burn_subs=False, sfx=sfx_track,
+                      AMBIENT_VOLUME, o["loudness_lufs"], burn_subs=bool(subs and burn_captions), sfx=sfx_track,
                       music=music_track, music_volume=mcfg.get("volume", 0.3), music_gain=mgain)
+    manifest["subtitles"]["burned"] = bool(subs and burn_captions)
+    manifest["subtitles_policy"]["burned"] = bool(subs and burn_captions)
     try:
         from .editor import make_cover
         first_fig = next((sp for sp in passed
