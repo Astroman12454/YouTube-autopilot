@@ -15,6 +15,12 @@ REQUIRED={
     "tools/render.mjs":"ca0dbd27b5cd8b8e3cb6a97117d2c6b48b86451c40d9516dce06676579d792ba",
 }
 def verify_source():
+    if not (ROOT/"source-manifest.json").is_file() and (ROOT/"source-kit-bundle.zip").is_file():
+        try:
+            from .install_bundle import install
+        except ImportError:
+            from install_bundle import install
+        install()
     if not (ROOT/"source-manifest.json").is_file():
         raise FileNotFoundError("Exact source-kit overlay is not installed. Install the owner ZIP package; no old-renderer fallback.")
     m=json.loads((ROOT/"source-manifest.json").read_text())
