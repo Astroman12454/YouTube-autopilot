@@ -34,7 +34,7 @@
       "source_id": "ae",
       "publisher": "A&E",
       "title": "The Mysterious Unsolved Murders of Sisters Barbara and Patricia Grimes",
-      "url": "https://www.aetv.com/articles/murders-of-barbara-and-patricia-grimes",
+      "url": "https://preview.aetv.com/articles/murders-of-barbara-and-patricia-grimes",
       "type": "news",
       "primary": false,
       "accessed_at": "2026-11-25",
@@ -49,6 +49,16 @@
       "primary": false,
       "accessed_at": "2026-11-25",
       "independence_group": "people"
+    },
+    {
+      "source_id": "chronicle",
+      "publisher": "The Columbia Chronicle",
+      "title": "Chicago History Cop making headway in Grimes sisters’ murder case",
+      "url": "https://columbiachronicle.com/metro/chicago-history-cop-making-headway-in-grimes-sisters-murder-case/",
+      "type": "news",
+      "primary": false,
+      "accessed_at": "2026-11-25",
+      "independence_group": "chronicle"
     }
   ],
   "claims": [
@@ -90,8 +100,8 @@
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
-        "ae",
-        "people"
+        "people",
+        "chronicle"
       ]
     },
     {
@@ -153,7 +163,8 @@
       "impact": "medium",
       "source_ids": [
         "cbs",
-        "people"
+        "people",
+        "chronicle"
       ]
     }
   ],
@@ -438,9 +449,9 @@
       "order": 3,
       "duration_s": 4.8,
       "required": true,
-      "shot_type": "reconstruction_3d",
-      "character_action": "Illustrative rotary telephone on a desk, not the actual device; no invented conversation.",
-      "visual_prompt": "Illustrative rotary telephone on a desk, not the actual device; no invented conversation. Documentary stickman, non-graphic, no invented historical evidence.",
+      "shot_type": "evidence_board",
+      "character_action": "Illustrative period telephone and a source-backed missing-person report summary, no original recording or inferred call transcript.",
+      "visual_prompt": "Illustrative period telephone and a source-backed missing-person report summary, no original recording or inferred call transcript.",
       "evidence_basis": {
         "claim_ids": [
           "c03"
@@ -454,31 +465,21 @@
         "movement": "hold"
       },
       "environment": {
-        "location": "telephone_desk",
+        "location": "Source-verified communication graphic",
         "lighting": "soft"
       },
       "pacing": {
         "min_readable_s": 2.4,
         "purpose": "visual_explanation"
       },
-      "staging": {
-        "setting": "generated",
-        "recipe_id": "telephone_desk",
-        "camera": "hold",
-        "figures": [],
-        "props": [],
-        "brief": {
-          "primary_subject": "phone"
-        }
-      },
       "visual_requirements": {
-        "recipe": "telephone_desk",
-        "props": [
-          "phone"
-        ],
+        "props": [],
         "cast_ids": [],
         "actions": [],
-        "sound_cues": [],
+        "sound_cues": [
+          "paper",
+          "pin"
+        ],
         "evidence_claim_ids": [
           "c03"
         ]
@@ -493,14 +494,43 @@
             "anchors": [
               {
                 "function": "communication",
-                "kind": "prop",
-                "id": "phone",
+                "kind": "evidence_node",
+                "id": "n_call",
                 "claim_id": "c03",
                 "trigger": "called"
               }
             ]
           }
         ]
+      },
+      "board": {
+        "title": "THE CALL",
+        "items": [
+          {
+            "type": "note",
+            "text": "MOTHER CALLS POLICE"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Document the reported call without recreating its words.",
+        "preferred_module": "call_trace",
+        "nodes": [
+          {
+            "id": "n_call",
+            "kind": "communication",
+            "claim_id": "c03",
+            "label": "Mother calls police",
+            "meta": {
+              "channel": "telephone",
+              "source_label": "A&E and case reporting"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c03"
       }
     },
     {
