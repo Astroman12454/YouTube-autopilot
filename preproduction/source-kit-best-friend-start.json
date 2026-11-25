@@ -1,6 +1,6 @@
 {
-  "episode": "best-friend",
-  "confirm": "INICIAR",
-  "publish": false,
-  "bundle_sha256": "43a13018dc085030251d116cf545383c596ca7fb1791120a2f82ff1392862f42"
+    "episode": "best-friend",
+    "confirm": "INICIAR",
+    "publish": false,
+    "bundle_sha256": "43a13018dc085030251d116cf545383c596ca7fb1791120a2f82ff1392862f42"
 }
