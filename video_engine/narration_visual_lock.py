@@ -136,7 +136,7 @@ ACTION_PHRASES = {
     "actor_examine": r"\b(?:examin\w*|inspect\w*|search\w*|going through|went through|looked through|sort\w*)\b",
     "actor_write": r"\b(?:wrot|write|writing|recorded|noted)\w*\b",
     "actor_read": r"\b(?:read|reading|examined|studied)\w*\b",
-    "actor_door": r"\b(?:door|open|enter|leave|left)\w*\b",
+    "actor_door": r"\b(?:door|open|clos|shut|enter|leave|left)\w*\b",
     "actor_window": r"\b(?:window|looked out)\w*\b",
 }
 
