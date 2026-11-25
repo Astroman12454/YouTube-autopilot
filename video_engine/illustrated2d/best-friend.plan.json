@@ -19,7 +19,8 @@
           "action": "talk",
           "expression": "smile",
           "facing": 1,
-          "view": "profile"
+          "view": "profile",
+          "lookAt": "viewer"
         },
         {
           "id": "viewer",
@@ -27,7 +28,8 @@
           "action": "listen",
           "expression": "smile",
           "facing": -1,
-          "view": "profile"
+          "view": "profile",
+          "lookAt": "friend"
         }
       ],
       "focus": "wide",
@@ -44,7 +46,8 @@
           "action": "listen",
           "expression": "smile",
           "facing": 1,
-          "view": "profile"
+          "view": "profile",
+          "lookAt": "viewer"
         },
         {
           "id": "viewer",
@@ -52,7 +55,8 @@
           "action": "talk",
           "expression": "smile",
           "facing": -1,
-          "view": "profile"
+          "view": "profile",
+          "lookAt": "friend"
         }
       ],
       "focus": "viewer",
@@ -83,7 +87,8 @@
           "action": "talk",
           "expression": "neutral",
           "facing": 1,
-          "view": "profile"
+          "view": "profile",
+          "lookAt": "viewer"
         },
         {
           "id": "viewer",
@@ -91,7 +96,8 @@
           "action": "listen",
           "expression": "fear",
           "facing": -1,
-          "view": "profile"
+          "view": "profile",
+          "lookAt": "detective"
         }
       ],
       "focus": "detective",
@@ -108,7 +114,8 @@
           "action": "listen",
           "expression": "neutral",
           "facing": 1,
-          "view": "profile"
+          "view": "profile",
+          "lookAt": "viewer"
         },
         {
           "id": "viewer",
@@ -116,7 +123,8 @@
           "action": "talk",
           "expression": "angry",
           "facing": -1,
-          "view": "profile"
+          "view": "profile",
+          "lookAt": "detective"
         }
       ],
       "focus": "viewer",
@@ -133,7 +141,8 @@
           "action": "talk",
           "expression": "neutral",
           "facing": 1,
-          "view": "profile"
+          "view": "profile",
+          "lookAt": "viewer"
         },
         {
           "id": "viewer",
@@ -141,7 +150,8 @@
           "action": "listen",
           "expression": "sad",
           "facing": -1,
-          "view": "profile"
+          "view": "profile",
+          "lookAt": "detective"
         }
       ],
       "focus": "viewer",
@@ -176,7 +186,8 @@
           "action": "talk",
           "expression": "smile",
           "facing": 1,
-          "view": "profile"
+          "view": "profile",
+          "lookAt": "viewer"
         },
         {
           "id": "viewer",
@@ -184,7 +195,8 @@
           "action": "listen",
           "expression": "neutral",
           "facing": -1,
-          "view": "profile"
+          "view": "profile",
+          "lookAt": "friend"
         }
       ],
       "focus": "friend",
@@ -212,21 +224,35 @@
                 ]
               },
               {
-                "f": 10,
+                "f": 15,
                 "v": [
-                  40,
-                  80
+                  55,
+                  118
                 ]
               },
               {
-                "f": 24,
+                "f": 28,
                 "v": [
                   27,
                   3
                 ]
               }
             ]
-          }
+          },
+          "contacts": [
+            {
+              "side": "right",
+              "target": [
+                318.75,
+                592.5
+              ],
+              "from": 0,
+              "to": 15,
+              "fadeIn": 9,
+              "fadeOut": 0,
+              "grip": "grip"
+            }
+          ]
         }
       ],
       "focus": "viewer",
@@ -258,7 +284,7 @@
                 "ease": "hold"
               },
               {
-                "f": 1,
+                "f": 15,
                 "v": "viewer"
               }
             ]
@@ -272,7 +298,7 @@
         },
         {
           "type": "lift",
-          "frame": 24
+          "frame": 15
         }
       ],
       "shots": [
@@ -301,7 +327,8 @@
           "action": "listen",
           "expression": "neutral",
           "facing": 1,
-          "view": "profile"
+          "view": "profile",
+          "lookAt": "viewer"
         },
         {
           "id": "viewer",
@@ -309,7 +336,8 @@
           "action": "listen",
           "expression": "sad",
           "facing": -1,
-          "view": "profile"
+          "view": "profile",
+          "lookAt": "detective"
         }
       ],
       "focus": "viewer",
@@ -326,7 +354,8 @@
           "action": "talk",
           "expression": "smile",
           "facing": 1,
-          "view": "profile"
+          "view": "profile",
+          "lookAt": "viewer"
         },
         {
           "id": "viewer",
@@ -334,7 +363,8 @@
           "action": "listen",
           "expression": "sad",
           "facing": -1,
-          "view": "profile"
+          "view": "profile",
+          "lookAt": "friend"
         }
       ],
       "focus": "friend",

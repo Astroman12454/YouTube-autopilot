@@ -16,7 +16,7 @@ function bodyGeometry(a,f){
  const sampleTrack=(k,frame,def)=>{if(!k?.length)return def;if(frame<=k[0].f)return k[0].v;if(frame>=k.at(-1).f)return k.at(-1).v;const i=k.findIndex(v=>v.f>frame),p=k[i-1],q=k[i];let u=(frame-p.f)/(q.f-p.f);if(p.ease==="hold")u=0;else if(p.ease!=="linear")u=smooth(u);return p.v+(q.v-p.v)*u};
  const arms={},legs={},head=transform([0,0]);
  for(const side of [-1,1]){
-  const name=side<0?"left":"right",shoulder=transform([side*28,49]),handTarget=transform(a[name+"Hand"]||[side*44,117]);
+  const name=side<0?"left":"right",shoulder=transform([side*28,49]);let handTarget=transform(a[name+"Hand"]||[side*44,117]);const contact=a[name+"WorldTarget"],weight=clamp(a[name+"ContactWeight"]??0,0,1);if(contact){const local=[(contact[0]-a.x)/(scale*sign),(contact[1]-a.y)/scale];handTarget=handTarget.map((v,i)=>v+(local[i]-v)*weight);}
   const arm=solveJoint(shoulder,handTarget,39,40,-side);
   arms[name]={start:shoulder,joint:arm.joint,end:arm.end,world:world(arm.end),grip:a[name+"Grip"]||(a.action==="point"&&side===1?"point":(side===1&&["phone","drink","radio","write","receive","offer","open","drive"].includes(a.action)||a.action==="drive"?"grip":"relaxed"))};
   let foot=[side*18+sit*25,201]; 
@@ -52,13 +52,13 @@ function drawMasterBody(g,a,c,f,drawHead){
   else if(l.grip==="grip"){oval(0,2,7.5,8,skin);line([[-4,1],[4,1],[4,5]],shade,1);line([[-4,4],[2,4]],shade,.8);}
   else{shape([[-6,-5],[5,-5],[8,2],[5,10],[2,12],[-4,10],[-7,5]],skin,shade,.9);for(let i=-1;i<=1;i++)line([[i*3,4],[i*3,9]],shade,.6);}
   g.restore();};
- const drawArm=(l,name)=>{limb(l,shirt,15);line([l.joint,l.end],shirt,13);drawHand(l,name);};
+ const drawArm=(l,name)=>{limb(l,shirt,15);line([l.joint,l.end],shirt,13);const cuff=l.end.map((x,i)=>x+(l.joint[i]-x)*.14);line([cuff,l.end],dark,12);drawHand(l,name);};
  g.save();g.translate(a.x,a.y);g.scale((a.scale??1)*(a.facing===-1?-1:1),a.scale??1);
- for(const name of ["left","right"]){const l=b.legs[name];limb(l,pants,20);const [x,y]=l.end;shape([[x-11,y-4],[x+7,y-4],[x+17,y+2],[x+17,y+7],[x-12,y+7]],"#303238",ink,1);line([[x-10,y+5],[x+15,y+5]],"#55565b",1);}
+ if(a.groundShadow!==false){const feet=Object.values(b.legs).map(l=>l.end);oval((feet[0][0]+feet[1][0])/2,Math.max(feet[0][1],feet[1][1])+8,37,5,"#15161a30");}for(const name of ["left","right"]){const l=b.legs[name];limb(l,pants,20);const [x,y]=l.end;shape([[x-11,y-4],[x+7,y-4],[x+17,y+2],[x+17,y+7],[x-12,y+7]],"#303238",ink,1);line([[x-10,y+5],[x+15,y+5]],"#55565b",1);}
  drawArm(b.arms.left,"left");
  const T=b.transform,view=a.view||"front";
  const torso=[[-11,32],[-28,40],[-35,53],[-30,83],[-24,111],[24,111],[30,83],[35,53],[28,40],[11,32]].map(T);
- shape(torso,shirt);
+ const cloth=g.createLinearGradient(-32,36,32,110);cloth.addColorStop(0,shirt);cloth.addColorStop(1,dark);shape(torso,cloth);
  shape([[20,43],[35,53],[30,83],[24,111],[15,108]].map(T),dark,null);
  if(view!=="back"){
   shape([[-11,32],[0,46],[-10,57],[-20,39]].map(T),"#d6d4c9",dark,.7);shape([[11,32],[0,46],[10,57],[20,39]].map(T),"#d6d4c9",dark,.7);

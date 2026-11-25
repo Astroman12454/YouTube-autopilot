@@ -5,7 +5,7 @@ function faceState(a,c,f){
  const tick=((f+(c.seed||0)*31)%113+113)%113,blink=tick<5?1-Math.abs(tick-2.5)/2.5:0;
  const yaw=clamp(a.yaw??({front:0,threeQuarter:.48,profile:.95,back:1.8}[a.view||"front"]??0),-1.8,1.8);
  const voice=clamp(Number(a.talk)||0,0,1);
- return {yaw,open:Math.max(.035,open*(1-blink)),raise,brow,curve,mouth:Math.max(mouth,voice*.72),gazeX:clamp(a.gazeX??a.gaze??0,-1,1),gazeY:clamp(a.gazeY??0,-1,1)};
+ return {yaw,open:Math.max(.035,open*(1-blink)),raise,brow,curve,mouth:a.speechActive?voice*.86:Math.max(mouth,voice*.72),round:clamp(a.mouthRound??.3,0,1),gazeX:clamp(a.gazeX??a.gaze??0,-1,1),gazeY:clamp(a.gazeY??0,-1,1)};
 }
 
 function drawMasterHead(g,a,c,f){
@@ -36,7 +36,7 @@ function drawMasterHead(g,a,c,f){
   path([M(x-w,y),Q(x,y-h-1,x+w,y)],null,edge,.85);
  }
  const nose=shift*.9;path([M(nose,1),Q(nose+turn*6-1,7,nose+turn*5+2,10)],null,shade,1.4);
- const mx=shift*.8,my=20,mw=8+Math.abs(s.curve)*2;
+ const mx=shift*.8,my=20,mw=(8+Math.abs(s.curve)*2)*(a.speechActive?1-.38*s.round:1);
  if(s.mouth>.15){const mh=2+s.mouth*6;path([M(mx-mw*.75,my),Q(mx,my-2-s.curve*2,mx+mw*.75,my),Q(mx,my+mh*2,mx-mw*.75,my),Z],"#593a35");if(s.curve>.3)path([M(mx-mw*.58,my),Q(mx,my+3,mx+mw*.58,my)],null,"#f5e5cc",2);}
  else path([M(mx-mw,my-s.curve*2),Q(mx,my+s.curve*7,mx+mw,my-s.curve*2)],null,"#67483e",1.8);
  if(c.beard){path([M(-21+shift*.3,15),Q(0,34,21+shift*.3,15),Q(18,33,0,36),Q(-18,33,-21+shift*.3,15),Z],"#493e352b");}

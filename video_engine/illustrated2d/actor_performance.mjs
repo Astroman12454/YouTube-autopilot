@@ -1,0 +1,19 @@
+function actorPerformance(actors,layers,frame,dialogue){
+ const byId=new Map(layers.map(l=>[l.id,l])),actorMap=new Map(actors.map(a=>[a.id,a]));
+ const clamp=(v,l=0,h=1)=>Math.max(l,Math.min(h,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)};
+ const point=(target,offset=[0,0])=>{if(Array.isArray(target))return [target[0]+offset[0],target[1]+offset[1]];const l=byId.get(target);if(!l)return null;const a=actorMap.get(target);if(a)return [a.x+offset[0],a.y+(a.sitAmount??(a.seated?1:0))*35*(a.scale??1)+offset[1]];const center=l.type==="image";return [l.x+(center?(l.w||0)/2:0)+offset[0],l.y+(center?(l.h||0)/2:0)+offset[1]];};
+ return actors.map(a=>{
+  const p={...a,_posed:true},s=a.scale??1,sign=a.facing===-1?-1:1;
+  const look=point(a.lookAt);if(look){const dx=(look[0]-a.x)*sign,dy=look[1]-a.y;p.gazeX=a.gazeX??clamp(dx/(80*s),-1,1);p.gazeY=a.gazeY??clamp(dy/(120*s),-1,1);if(a.yaw===undefined)p.yaw=clamp(dx/(105*s),-.95,.95);}
+  for(const c of a.contacts||[]){if(frame<c.from||frame>c.to)continue;const pt=point(c.target,c.offset);if(!pt)continue;const fadeIn=c.fadeIn??6,fadeOut=c.fadeOut??6,w=Math.min(fadeIn?smooth((frame-c.from)/fadeIn):1,fadeOut?smooth((c.to-frame)/fadeOut):1);p[c.side+"WorldTarget"]=pt;p[c.side+"ContactWeight"]=w;if(c.grip)p[c.side+"Grip"]=c.grip;}
+  const cue=(dialogue||[]).find(d=>d.actor===a.cast&&frame>=d.from&&frame<=d.to);
+  if(cue){const k=frame-cue.from;p.talk=clamp(cue.amplitude[k]||0);p.speechActive=true;p.mouthRound=clamp(cue.round?.[k]??.3);}
+  else if(a.dialogueOnly){p.talk=0;p.speechActive=true;}
+  return p;
+ });
+}
+
+function compileContacts(contacts,start,n){
+ return (contacts||[]).map(c=>{if(!["left","right"].includes(c.side)||!(typeof c.target==="string"||Array.isArray(c.target)&&c.target.length===2&&c.target.every(Number.isFinite)))throw Error("Invalid hand contact");const from=c.from??0,to=c.to??n-1;if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to>=n||to<from)throw Error("Contact outside beat");return {...c,from:start+from,to:start+to};});
+}
+export {actorPerformance,compileContacts};
