@@ -1,0 +1,118 @@
+name: ORYNAX — Grimes Sisters approved final release
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/orynax-grimes-owner-release.yml
+permissions:
+  contents: read
+  actions: read
+  issues: write
+concurrency:
+  group: orynax-publisher-exclusive
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      EPISODE: 2026-11-25-grimes-sisters-1956-01-stickman-en
+      GH_TOKEN: ${{ github.token }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+      CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+      CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d93b01dbb22d217f612551a41a44626ae75c095f
+      - name: Verify immutable owner-approved artifact identity
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15026275994" > /tmp/approved-artifact.json
+          python3 - <<'PY'
+          import json
+          m=json.load(open('/tmp/approved-artifact.json'))
+          assert m['id']==15026275994 and not m['expired']
+          assert m['workflow_run']['id']==45619611183
+          assert m['workflow_run']['head_sha']=='d93b01dbb22d217f612551a41a44626ae75c095f'
+          assert m['digest']=='sha256:bf3aeb7664597bc856e0d9c0a36692c8fe0d9702ffa0424c1a210019a4e3d781'
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: ORYNAX-REVIEWED-PRODUCTION-45619611183
+          run-id: 45619611183
+          github-token: ${{ github.token }}
+          path: release-asset
+      - name: Release the exact approved MP4 through existing publisher, never regenerate
+        env:
+          ORYNAX_MANUAL_RELEASE_AUTHORIZED: 'YES'
+        run: |
+          set -euo pipefail
+          PYTHONPATH=publisher python3 - <<'PY'
+          import json, os, hashlib
+          from pathlib import Path
+          from datetime import datetime, timedelta, timezone
+          from auto_editorial import build
+          from autopilot_publish import run_episode
+          from publication_gate import GateError
+          ep=os.environ['EPISODE']
+          root=Path('release-asset')/ep/'output'
+          video=root/'final.mp4'
+          raw=json.loads((root/'manifest.json').read_text())
+          assert raw.get('episode_id')==ep and raw.get('status')=='succeeded'
+          # Release only the exact owner-approved revised artifact after its original visual gate passed.
+          assert raw.get('visual_gate',{}).get('passed') is True
+          assert all(c.get('passed') is True for c in raw.get('qa',{}).get('checks',[])) and raw.get('qa',{}).get('checks')
+          print('Original visual QA:', json.dumps(raw.get('visual_gate',{}), default=str))
+          assert raw.get('experimental') is True, 'Expected private experimental render'
+          assert video.is_file() and video.stat().st_size>0
+          assert raw.get('disclosure',{}).get('synthetic_media') is True
+          # Require the original manifest to demonstrate no burned subtitles.
+          # The immutable renderer manifest still proves clean video policy.
+          policy=raw.get('subtitles_policy') or {}
+          captions=raw.get('subtitles')
+          assert policy.get('burned') is False and policy.get('video_overlay')=='forbidden'
+          assert policy.get('viewer_choice')=='platform_closed_captions'
+          assert captions is None or captions.get('burned') is False
+          if captions is None:
+              captions={'burned':False,'delivery':'platform_closed_captions','sidecar_generated':False}
+          sha=hashlib.sha256(video.read_bytes()).hexdigest()
+          assert sha=='0dd92274b76de2544a492404f03e14bf610156810d3a762963e73deb5ca128f1'
+          # This is explicit owner approval of the exact archived revision,
+          # not a blanket permission to publish experimental videos.
+          approval={'episode_id':ep,'editorial_approved':True,'visual_approved':True,
+                    'video_sha256':sha,'approved_channels':['youtube','tiktok','instagram'],
+                    'authorization':'ORYNAX_APPROVE_LIVE',
+                    'review_scope':'Owner explicitly requested publication of the revised MP4 on 2026-11-25; artifact 15026275994 only. Original visual and technical gates passed.'}
+          manifest=dict(raw,subtitles=captions,ready_for_publish=True,owner_manual_release_exception={
+              'source_run':45619611183,'artifact_id':15026275994,'video_sha256':sha,
+              'owner_publication_requested':True,'visual_gate_override':False})
+          sb=json.loads(Path('storyboards',ep+'.json').read_text())
+          editorial=build(sb)
+          # Use sourced case facts, not generic filler, for each platform.
+          editorial['hooks']={'youtube':'Two Sisters Went to the Movies and Never Came Home',
+                              'tiktok':'Two sisters vanished after going to an Elvis movie.',
+                              'instagram':'The unsolved mystery of the Grimes sisters'}
+          editorial['hashtags']={'youtube':['#GrimesSisters','#TrueCrime','#UnsolvedMystery','#Shorts'],
+                                  'tiktok':['#TrueCrimeTok','#GrimesSisters','#UnsolvedMystery','#Orynax'],
+                                  'instagram':['#TrueCrime','#GrimesSisters','#UnsolvedMystery','#Orynax']}
+          slot=(datetime.now(timezone.utc)+timedelta(minutes=2)).replace(microsecond=0).isoformat().replace('+00:00','Z')
+          Path('release-approval.json').write_text(json.dumps(approval,indent=2))
+          result=run_episode(ep,manifest,editorial,video,approval,execute=True,due_at=slot)
+          result['scheduled_for_utc']=slot
+          Path('release-result.json').write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          if result.get('status')!='QUEUED_IN_BUFFER':
+              raise GateError('All three platform submissions not confirmed')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grimes-owner-release-result
+          path: |
+            release-result.json
+            release-approval.json
+          if-no-files-found: warn
+          retention-days: 30
