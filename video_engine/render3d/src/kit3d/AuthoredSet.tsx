@@ -93,11 +93,25 @@ function WallWithOpenings({spec:s}:{spec:AuthoredSetSpec}){
  return <PaintedBox key={i+":"+j} position={[cx,cy,-3.5]} size={[w,h,.16]} material={s.wall??"plaster"} repeat={[Math.max(.1,w*.4),Math.max(.1,h*.55)]} color={s.wallColor??"#c0b7a5"}/>;
  }))}</group>;
 }
-export const AuthoredSet:React.FC<{spec:AuthoredSetSpec;t?:number}>=({spec:s,t=0})=>
+// Architectural detail only: no invented evidence or exact historical
+// property. Backdrop volumes are placed behind all authored interactions.
+const DistantBuildings:React.FC<{suburb:boolean}>=({suburb})=><group>
+ {Array.from({length:8},(_,i)=>{
+  const x=-17+i*4.8,z=-12-(i%3)*2.4,h=suburb?2.6+(i%2)*.6:4.2+(i%4)*1.3;
+  return <group key={i} position={[x,0,z]}>
+   <Box p={[0,h/2,0]} d={[3.7,h,2.5]} c={["#55585a","#68645e","#5e6164"][i%3]}/>
+   {suburb&&<mesh position={[0,h+.36,0]} rotation={[0,Math.PI/4,0]}><coneGeometry args={[2.45,.75,4]}/><meshToonMaterial color="#484344"/></mesh>}
+   {Array.from({length:suburb?1:Math.floor(h/1.3)},(_,j)=><group key={j}>{[-1,0,1].map(col=><Box key={col} p={[col*1.03,.95+j*1.17,1.27]} d={[.51,.66,.035]} c="#42494e"/>)}</group>)}
+  </group>;
+ })}
+ </group>;
+export const AuthoredSet:React.FC<{spec:AuthoredSetSpec;t?:number;cinematicFear?:boolean}>=({spec:s,t=0,cinematicFear=false})=>
  <group>
   <PaintedBox position={[0,-.08,0]} size={s.exterior?[40,.16,40]:[10,.16,12]} material={s.floor??"planks"} repeat={[4,4]} color={s.floorColor??"#c2b7a8"}/>
   {!s.exterior&&<><WallWithOpenings spec={s}/>
   <PaintedBox position={[-5,1.8,-.2]} size={[.16,3.6,6.5]} material={s.wall??"plaster"} repeat={[3,2]} color={s.wallColor??"#c0b7a5"}/></>}
+  {cinematicFear&&!s.exterior&&<PaintedBox position={[-4.95,.105,-.2]} size={[.07,.21,6.5]} material="beam" repeat={[1,4]} color="#706458"/>}
+  {cinematicFear&&s.exterior&&(s.backdrop==="city"||s.backdrop==="suburb")&&<DistantBuildings suburb={s.backdrop==="suburb"}/>}
   {s.exterior&&s.backdrop==="forest"&&Array.from({length:12},(_,i)=><group key={i} position={[-10+(i%6)*4,0,-7-Math.floor(i/6)*4]} scale={.8+(i%3)*.15}><SpecializedProp kind="pine"/></group>)}
   {s.exterior&&s.backdrop==="hills"&&Array.from({length:5},(_,i)=><mesh key={i} position={[-16+i*8,-1,-15-i%2*3]} scale={[7,3.7,5]}><sphereGeometry args={[1,18,12]}/><meshToonMaterial color="#697459"/></mesh>)}
   {!s.exterior&&s.pieces.some(p=>p.kind==="cinema_seats")&&<group position={[0,2.05,-3.28]}>

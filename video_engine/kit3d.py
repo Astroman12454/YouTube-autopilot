@@ -310,7 +310,10 @@ def events_for_cast(cast,duration,woodland,*,floor=None,weather=None):
                 add("handset_lift",at+.40*d,-20,pan)
                 add("handset_lift",at+.88*d,-23,pan)
             elif typ=="place":add("paper_slide" if a.get("prop") in ("paper","book","envelope") else "soft_thud",at+.62*d,-21,pan)
-            elif typ=="open_door": add("door_creak",at+.32*d,-16,pan)
+            elif typ=="open_door":
+                if not a.get("closing"):add("lid_latch",at+.28*d,-23,pan)
+                add("door_creak",at+.32*d,-18,pan)
+                if a.get("closing"):add("lid_latch",at+.88*d,-20,pan)
             elif typ=="take":
                 add("paper_slide" if a.get("prop") in ("paper","book","envelope") else "cloth_rustle",at+.40*d,-18,pan)
             elif typ=="sit":
@@ -611,7 +614,20 @@ def compile_episode(sb,durations):
                         held_resource=bound["id"];held_kind=bound["kind"]
                     if typ=="write":action["prop"]="pen"
                     target=bound.get("grip") or bound.get("position") or bound["spec"].get("position",bound["spec"].get("hinge"))
-                    if typ=="open_door":target=[target[0]+.8,1.08,target[2]]
+                    if typ=="open_door":
+                        # The door state belongs to the bound object, not a
+                        # one-shot gesture. Closing requires a sourced cue.
+                        cue=st.get("visual_action") or {}
+                        closing=bool(cue.get("source_checked") and re.search(r"\b(?:clos(?:ed|ing|es)|shut)\b",str(cue.get("trigger","")),re.I))
+                        spec_d=bound["spec"]
+                        previous=bound.setdefault("actions",[])
+                        if not previous and closing:spec_d["initialOpen"]=True
+                        initial=not previous[-1].get("closing",False) if previous else bool(spec_d.get("initialOpen"))
+                        action["closing"]=closing
+                        action["initialOpen"]=initial
+                        previous.append(action)
+                        offset=spec_d["width"]-.10
+                        target=[target[0]+(0 if initial else offset),spec_d["handleHeight"],target[2]+(offset if initial else 0)]
                     if typ=="phone":target=[target[0],target[1]+.17,target[2]]
                     if typ=="sit":target=[target[0],0,target[2]]
                     action["target"]=target
@@ -743,6 +759,21 @@ def compile_episode(sb,durations):
         if comp=="KitScene" and not props.get("effects"):
             props["effects"]=[{"kind":"dust","density":.12 if not (authored or {}).get("exterior") else .08,
                                "origin":[0,1.8,-.8],"size":[8,3.4,6],"seed":zlib.crc32(sid.encode())%997}]
+        if cinematic and comp=="KitScene" and authored:
+            # Match real fixtures in world coordinates; no arbitrary
+            # floating light or new historical source of illumination.
+            practicals=props.setdefault("practicals",[])
+            dark=props.get("lightMood") in ("night","moonlight","dusk")
+            for piece in authored.get("pieces",[]):
+                model=piece["kind"]
+                x,y,z=piece["position"];scale=piece.get("scale",1)
+                if model in ("streetlamp","gas_streetlamp") and dark:
+                    practicals.append({"position":[x,y+2.86*scale,z],"color":"#ffd5a1",
+                                       "intensity":3.2,"distance":4.0,"flicker":model=="gas_streetlamp"})
+                elif model=="oil_lantern":
+                    practicals.append({"position":[x,y+.39*scale,z],"color":"#ffca88",
+                                       "intensity":1.5,"distance":2.6,"flicker":True})
+            if not practicals:props.pop("practicals",None)
         if cinematic and comp=="KitScene":
             # A living world is atmospheric, not an invented historical event.
             # Keep rain/mist tied to the authored weather; use subtle dust otherwise.

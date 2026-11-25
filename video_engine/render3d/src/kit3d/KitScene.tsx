@@ -26,7 +26,7 @@ export const KitScene:React.FC<KitSceneProps>=({set,authored,cast,layout,camera,
    <CinematicCamera keys={keys} frame={frame} fps={fps} direction={direction} cast={litCast} vehicles={layout?.vehicles} editorial_cuts={editorial_cuts}/>
    <Lighting mood={mood} t={frame/fps} practicals={practicals} cinematicFear={cinematicFear}/>
    <WorldInk enabled={cinematicFear} frame={frame}>
-    {set==="authored"?(authored&&<AuthoredSet spec={authored} t={frame/fps}/>):<Environment kind={set} night={night} inscription={inscription}/>}
+    {set==="authored"?(authored&&<AuthoredSet spec={authored} t={frame/fps} cinematicFear={cinematicFear}/>):<Environment kind={set} night={night} inscription={inscription}/>}
     <InteractionStage cast={litCast} layout={layout} frame={frame} fps={fps}/>
    </WorldInk>
    <Atmosphere effects={effects} t={frame/fps}/>

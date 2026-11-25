@@ -7,12 +7,20 @@ import {CardAct,PropKind,doorAngle,doorHandle,actionPhase} from "./actions";
 const wood="#78563b",dark="#42372d",metal="#a79775";
 const Block:React.FC<{position:Vec3;size:Vec3;color:string}>=({position,size,color})=><mesh position={position} castShadow receiveShadow><boxGeometry args={size}/><meshToonMaterial color={color}/></mesh>;
 
-export type DoorSpec={hinge:Vec3;width:number;height:number;handleHeight:number;action:CardAct;color?:string};
+export type DoorSpec={hinge:Vec3;width:number;height:number;handleHeight:number;action:CardAct;actions?:CardAct[];initialOpen?:boolean;color?:string};
+export function boundDoorAngle(s:DoorSpec,t:number){
+ let angle=s.initialOpen?-Math.PI/2:0;
+ for(const a of [...(s.actions??[s.action])].sort((a,b)=>a.at-b.at)){
+  if(t<a.at)break;
+  angle=doorAngle(a,t);
+ }
+ return angle;
+}
 export function currentDoorTarget(s:DoorSpec,t:number):Vec3{
- return doorHandle(s.hinge,s.width-.10,s.handleHeight,doorAngle(s.action,t));
+ return doorHandle(s.hinge,s.width-.10,s.handleHeight,boundDoorAngle(s,t));
 }
 export const HingedDoor:React.FC<{spec:DoorSpec;t:number}>=({spec:s,t})=>{
- const a=doorAngle(s.action,t),c=s.color??wood;
+ const a=boundDoorAngle(s,t),c=s.color??wood;
  return <group position={s.hinge}>
   <Block position={[-.07,s.height/2,0]} size={[.14,s.height+.13,.20]} color={dark}/>
   <Block position={[s.width+.07,s.height/2,0]} size={[.14,s.height+.13,.20]} color={dark}/>

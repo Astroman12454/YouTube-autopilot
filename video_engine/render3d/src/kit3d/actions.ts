@@ -6,7 +6,7 @@ export type PropKind="paper"|"book"|"briefcase"|"envelope"|"receiver"|"pen"|"cup
 export type ActionKind="idle"|"walk"|"run"|"point"|"look"|"read"|"talk"|"listen"|"sit"|"stand"|"crouch"|"take"|"carry"|"phone"|"write"|"open_door"|"handshake"|"give"|"receive"|"type"|"raise_hands"|"inspect"|"enter_vehicle"|"exit_vehicle"|"open_fixture"|"place"|"operate";
 export type CardAct={
  type:ActionKind;at:number;duration:number;to?:Vec3;via?:Vec3[];target?:Vec3;
- prop?:PropKind;resourceId?:string;partnerId?:string;placement?:Vec3;contained?:boolean;fixtureLow?:boolean;paperReview?:boolean;closing?:boolean;containerId?:string;seatHeight?:number;facing?:-1|1;machine?:{position:Vec3;scale:number;rate:number;kind?:"type"|"register"|"scope"};
+ prop?:PropKind;resourceId?:string;partnerId?:string;placement?:Vec3;contained?:boolean;fixtureLow?:boolean;paperReview?:boolean;closing?:boolean;initialOpen?:boolean;containerId?:string;seatHeight?:number;facing?:-1|1;machine?:{position:Vec3;scale:number;rate:number;kind?:"type"|"register"|"scope"};
 };
 export const ACTION_LIBRARY:Record<ActionKind,{minDuration:number;target:boolean;prop?:PropKind}>={
  idle:{minDuration:.1,target:false},walk:{minDuration:.6,target:false},run:{minDuration:.45,target:false},
@@ -46,7 +46,9 @@ export function actionPhase(a:CardAct,t:number){
 }
 export function doorAngle(a:CardAct,t:number,maximum=Math.PI/2){
  // Reach and grip precede the swing; the door does not move by itself.
- return -maximum*smooth(actionProgress(a,t),.32,.88);
+ const u=smooth(actionProgress(a,t),.32,.88);
+ const from=a.initialOpen??Boolean(a.closing),to=!a.closing;
+ return -maximum*lerp(Number(from),Number(to),u);
 }
 export function doorHandle(hinge:Vec3,width:number,handleHeight:number,angle:number):Vec3{
  return [hinge[0]+Math.cos(angle)*width,hinge[1]+handleHeight,hinge[2]-Math.sin(angle)*width];

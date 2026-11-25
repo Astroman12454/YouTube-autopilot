@@ -8,7 +8,7 @@ import {VehicleSpec,PeriodSedan,occupantState} from "./Vehicle";
 import {MechanismSpec,handlePosition} from "./Mechanism";
 import {Chair,ChairSpec,Desk,DeskSpec,HingedDoor,DoorSpec,PeriodPhone,PhoneSpec,GroundedProp,currentDoorTarget,phoneReceiverAnchor,chairSeat} from "./StageProps";
 
-type BoundDoor={id:string;actorId:string;spec:Omit<DoorSpec,"action">};
+type BoundDoor={id:string;actorId:string;spec:Omit<DoorSpec,"action">;actions?:CardAct[]};
 type BoundPhone={id:string;actorId:string;spec:Omit<PhoneSpec,"action">};
 type BoundChair={id:string;actorId?:string;spec:ChairSpec};
 type BoundObject={id:string;actorId?:string;kind:PropKind;position:Vec3;grip?:Vec3;initiallyHeld?:boolean};
@@ -37,7 +37,7 @@ export const InteractionStage:React.FC<{cast:CardSpec[];layout?:InteractionLayou
  const authored=(id:string|undefined,type:CardAct["type"],resourceId?:string)=>{const c=cast.find(c=>c.id===id);return (c?.track??(c?[c.action]:[])).find(a=>a.type===type&&(!a.resourceId||a.resourceId===resourceId));};
  const boundDoors=(layout.doors??[]).flatMap(d=>{
   const action=authored(d.actorId,"open_door",d.id);
-  return [{...d,spec:{...d.spec,action:action??{type:"open_door" as const,at:Infinity,duration:1}}}];
+  return [{...d,spec:{...d.spec,actions:d.actions,action:action??{type:"open_door" as const,at:Infinity,duration:1}}}];
  });
  const boundPhones=(layout.phones??[]).map(p=>{
   return {...p,spec:{...p.spec,action:authored(p.actorId,"phone",p.id)}};
