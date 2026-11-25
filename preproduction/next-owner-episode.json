@@ -1,8 +1,8 @@
 {
   "episode_id": "2026-11-25-what-if-best-friend-serial-killer-01-en",
   "storyboard": "storyboards/2026-11-25-what-if-best-friend-serial-killer-01-en.json",
-  "state": "owner_private_production_requested",
-  "owner_start_authorized": true,
+  "state": "owner_rejected_visual_result_reset_required",
+  "owner_start_authorized": false,
   "publication_authorized": false,
   "target": {
     "words": 115,
@@ -30,5 +30,5 @@
   ],
   "render_style": "stickman_2d",
   "publish_authorized": false,
-  "notes": "One private fictional episode, exact preflight and renderer compilation required before paid narration or render."
+  "notes": "Do not reuse the rejected native render. Visual reset based on exact uploaded source kit."
 }

@@ -1,5 +1,5 @@
 {
-  "state": "owner_private_production_requested",
+  "state": "owner_rejected_visual_result",
   "episode_id": "2026-11-25-what-if-best-friend-serial-killer-01-en",
   "format": "cinematic_fear",
   "story_mode": "fictional_simulation",
@@ -266,6 +266,10 @@
     "consequence and closing question"
   ],
   "storyboard_path": "storyboards/2026-11-25-what-if-best-friend-serial-killer-01-en.json",
-  "render_authorized": true,
-  "publish_authorized": false
+  "render_authorized": false,
+  "publish_authorized": false,
+  "rejection": {
+    "run_id": 45664160196,
+    "reason": "Repeated frontal dialogue compositions, actors swap world position with speaker order, inadequate set and action variety. Do not rerender via current native director."
+  }
 }
