@@ -1,0 +1,5 @@
+node_modules/
+render.mjs
+episodes/*/web/
+episodes/*/audio/*.wav
+**/__pycache__/
