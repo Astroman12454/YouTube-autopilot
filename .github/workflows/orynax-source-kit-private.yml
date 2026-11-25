@@ -1,5 +1,9 @@
 name: ORYNAX — Source-kit reset private episode
 on:
+  push:
+    branches: [main]
+    paths:
+      - preproduction/source-kit-best-friend-start.json
   workflow_dispatch:
     inputs:
       confirm:
@@ -14,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   render:
-    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner && inputs.confirm == 'INICIAR'
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner && (github.event_name == 'push' || inputs.confirm == 'INICIAR')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -24,6 +28,15 @@ jobs:
       IMAGE_BUDGET_USD: '0'
     steps:
       - uses: actions/checkout@v4
+      - name: Verify exact one-off owner request
+        if: github.event_name == 'push'
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("preproduction/source-kit-best-friend-start.json")
+          assert json.loads(p.read_text()) == {"episode":"best-friend","confirm":"INICIAR","publish":False,"bundle_sha256":"43a13018dc085030251d116cf545383c596ca7fb1791120a2f82ff1392862f42"}
+          PY
       - name: Install exact original bundle and verify it before downloading dependencies
         run: |
           set -euo pipefail
