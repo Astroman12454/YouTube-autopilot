@@ -55,6 +55,25 @@ la autoridad sobre el tiempo definitivo. Una sola ejecución de producción
 autorizada conserva su comprobación de seguridad antes del TTS; los renders
 de prueba y los workflows de comprobación por cada commit quedan descartados.
  
+## Prevención de regresiones y lanzamiento único
+
+El informe revisa el reparto, el aspecto, las acciones y el objeto físico
+del payload nativo realmente compilado, no solo las acciones solicitadas.
+Un plano con mobiliario o un personaje inactivo no equivale a una acción.
+La comprobación estática no certifica la imagen final: revisar el plan y
+el resultado de cada producción, conservar los clips y la voz originales.
+
+El recibo se emite exclusivamente fuera de GitHub Actions. Para producir
+un episodio futuro, preparar el informe local y el recibo con
+`ORYNAX_KIT3D=on`, guardarlos en `preproduction/<episode_id>.resources.json`
+y `preproduction/<episode_id>.start.json`, respectivamente, y, solo después
+de la aprobación explícita, actualizar `preproduction/production-request.json`
+con {"episode_id":"<episode_id>","confirm":"INICIAR","publish_authorized":false,"max_budget_usd":0.02}.
+El workflow único `orynax-reviewed-production.yml` comprueba esos archivos
+y su huella antes de instalar el renderer. No emitir recibos dentro del runner.
+Los workflows históricos que se autoautorizaban no son vías de producción.
+No se inicia ni publica nada mediante la edición de este documento.
+
 ## Comandos de solo revisión
 
 ```bash

@@ -20,6 +20,8 @@ from copy import deepcopy
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
+import os
 from pathlib import Path
 
 from .production_readiness import run as readiness_run
@@ -80,6 +82,9 @@ RENDER_DEPENDENCIES = (
     "kit3d_direction.py",
     "kit3d_paths.py",
     "kit3d_people.py",
+    "costume.py",
+    "motion_path_qa.py",
+    "render_resume.py",
     "render3d/src/Root.tsx",
     "render3d/package-lock.json",
     "render3d/src/kit3d/Atmosphere.tsx",
@@ -143,6 +148,86 @@ def _names(value: object) -> set[str]:
     return {v for v in value if isinstance(v, str) and v}
 
 
+def review_compiled_native(sb: dict, durations: dict) -> dict:
+    """Review the ACTUAL compositor payload. Never certify decoded pixels.
+
+    Reuses the existing preflight, and records the previously recurring
+    errors as concrete material defects, not another post-render score.
+    """
+    from . import kit3d_paths
+    cast_defs={c["cast_id"]:c for c in sb.get("cast",[])}
+    issues=[]
+    rows=[]
+    def problem(sid,detail):
+        issues.append({"code":"PREPRODUCTION_DELIVERED_MOTION_ERROR",
+                       "scene_id":sid,"detail":detail,
+                       "fix":"Correct the native action, physical subject or cast before START.",
+                       "blocking":True})
+    for sc in sb.get("scenes",[]):
+        sid=sc["scene_id"]
+        if sc.get("shot_type","reconstruction_3d")!="reconstruction_3d":
+            continue
+        native=sc.get("_kit3d") or {}
+        comp=native.get("composition")
+        if comp=="legacy":
+            rows.append({"scene_id":sid,"composition":comp,
+                         "reason":native.get("reason"),"visual_review":"legacy_route_not_native"})
+            continue
+        if comp not in ("KitScene","WoodlandKitPilot"):
+            problem(sid,"No actual native composition was compiled.")
+            continue
+        props=native.get("props") or {}
+        cast=props.get("cast") or []
+        actual={c["id"]:c for c in cast}
+        req=sc.get("visual_requirements") or {}
+        requested=set(req.get("actions") or [])
+        expected=set(req.get("cast_ids") or [])
+        if expected-set(actual):
+            problem(sid,"Required characters absent from native renderer: "+str(sorted(expected-set(actual))))
+        duration=float(durations[sid])
+        layout=props.get("layout") or {}
+        objects={p["id"]:p for p in layout.get("objects",[])}
+        active=[]
+        for card in cast:
+            cid=card["id"];look=card.get("look") or {}
+            declared=str((cast_defs.get(cid,{}).get("traits") or {}).get("presentation") or "").lower()
+            if declared in ("female","feminine") and look.get("presentation")!="feminine":
+                problem(sid,cid+": actual rig ignored feminine presentation")
+            if declared in ("male","masculine") and look.get("presentation")!="masculine":
+                problem(sid,cid+": actual rig ignored masculine presentation")
+            for a in card.get("track") or [card["action"]]:
+                typ=a.get("type");start=float(a.get("at",0));length=float(a.get("duration",0))
+                if typ not in ("idle",None) and length>0:
+                    active.append((cid,typ))
+                if typ in ("walk","run","carry"):
+                    before=kit3d_paths.actor_position(card,start)
+                    after=kit3d_paths.actor_position(card,start+length)
+                    if math.dist(before,after)<.15:
+                        problem(sid,cid+": compiled walk has no perceptible displacement")
+                if typ=="inspect" and a.get("paperReview"):
+                    if a.get("resourceId") not in objects:
+                        problem(sid,cid+": paper handling has no actual tabletop document")
+        physical=set(req.get("props") or [])
+        paper_needed="actor_examine" in requested and bool(physical & {"papers","document_tray","police_notebook","paper","document"})
+        if paper_needed and not any(a.get("paperReview") and a.get("resourceId") in objects
+                                   for c in cast for a in (c.get("track") or [c["action"]])):
+            problem(sid,"Document examination was reduced to an unbound gesture; no physical paper handling.")
+        anchors=[a for b in (sc.get("narration_visual_lock") or {}).get("beats",[]) for a in b.get("anchors",[]) if isinstance(a,dict)]
+        from .narration_visual_lock import DECOR_ONLY
+        grounded_object=any(a.get("kind")=="prop" and a.get("id") not in DECOR_ONLY for a in anchors)
+        # A set full of furniture and a camera zoom are not a narrative event.
+        # A sourced physical insert can be deliberately actor-free.
+        if not active and not grounded_object and "vehicle_pass" not in requested:
+            problem(sid,"Native reconstruction contains neither performed action nor a grounded physical subject.")
+        if (sc.get("staging") or {}).get("recipe_id")=="cinema_interior" and not cast:
+            if not any("empty" in str(b.get("quote","")).lower() for b in (sc.get("narration_visual_lock") or {}).get("beats",[])):
+                problem(sid,"Cinema visit has no visible visitors.")
+        rows.append({"scene_id":sid,"composition":comp,"cast":sorted(actual),
+                     "active_actions":active,"duration_s":duration,
+                     "sound_events":len((sc.get("animation") or {}).get("sfx",[]))})
+    return {"scenes":rows,"blocking":issues,"pixel_verification":False}
+
+
 def check(sb: dict) -> dict:
     """Audit a finished source-backed script without spending media credits."""
     original = deepcopy(sb)
@@ -193,7 +278,11 @@ def check(sb: dict) -> dict:
     stickman_actions = ((original.get("style") or {}).get("render_style") == "stickman_2d"
         and any((sc.get("visual_requirements") or {}).get("actions")
                 for sc in prepared.get("scenes") or [] if isinstance(sc, dict)))
-    if (has_checked_action or stickman_actions) and not blocking and prepared.get("scenes"):
+    from . import kit3d
+    native_requested = kit3d.enabled() and any(
+        sc.get("shot_type","reconstruction_3d")=="reconstruction_3d"
+        for sc in prepared.get("scenes") or [])
+    if (has_checked_action or stickman_actions or native_requested) and not blocking and prepared.get("scenes"):
         try:
             from . import animation_director
             from .production_contract import verify_delivered_actions
@@ -216,8 +305,9 @@ def check(sb: dict) -> dict:
                               for i, word in enumerate(narration.split())]
                 timeline[sid] = float(voice_scene_times.get(
                     sid, sc.get("duration_s") or 4.0))
-                from .shot_pacing import action_time_floor
-                timeline[sid] = max(timeline[sid], action_time_floor(sc, len(narration.split()) * word_step, narration))
+                from .shot_pacing import choose_shot_pace
+                estimated=choose_shot_pace(rehearsed,sc,[len(narration.split())*word_step])
+                timeline[sid] = max(timeline[sid],estimated.duration_s)
             rehearsed, animation_report = animation_director.direct(
                 rehearsed, timeline, words, "mystery", av3_on=False)
             motion_preflight = verify_delivered_actions(rehearsed)
@@ -233,6 +323,9 @@ def check(sb: dict) -> dict:
                     # selected native renderer. No new paid requests.
                     native_preview=deepcopy(rehearsed)
                     motion_preflight["kit3d_compilation"]=kit3d.compile_episode(native_preview,timeline)
+                    native_review=review_compiled_native(native_preview,timeline)
+                    motion_preflight["native_review"]=native_review
+                    motion_preflight["blocking"].extend(native_review["blocking"])
                     # Expose the actual selected renderer's shot plan before
                     # starting any runner or paid voice. This is the same
                     # compiled data used by the compositor, not a new test.
@@ -324,6 +417,9 @@ def check(sb: dict) -> dict:
             # Sound libraries, authored cues, scenic context and contact
             # onsets must all agree before another paid narration call.
             from .audio_contract import enforce as enforce_audio
+            # Keep the old action/contact contract for its own representation.
+            # Also expose the native replacement foley rather than mistaking
+            # pre-compile SFX for the final mix.
             audio = enforce_audio(rehearsed, timeline)
             motion_preflight["audio_qa"] = audio
             motion_preflight["blocking"].extend(audio.get("blocking") or [])
@@ -397,6 +493,8 @@ def check(sb: dict) -> dict:
     return {
         "version": 1, "episode_id": original.get("episode_id"),
         "stage": "02_RESOURCE_CHECK_AFTER_SCRIPT",
+        "renderer_mode": "native_kit3d" if kit3d.enabled() else "legacy",
+        "execution_location": "github_actions" if os.environ.get("GITHUB_ACTIONS")=="true" else "local",
         "status": "BLOCKED" if blocking else "READY_FOR_OWNER_REVIEW",
         "ready_for_start_authorization": not blocking,
         "start_authorized": False,
@@ -424,6 +522,8 @@ def authorize(sb: dict, report: dict, confirmation: str) -> dict:
     """Explicit action; a merely successful resource check is never START."""
     if confirmation != "INICIAR":
         raise ValueError("PREPRODUCTION_OWNER_CONFIRMATION_REQUIRED")
+    if os.environ.get("GITHUB_ACTIONS")=="true":
+        raise ValueError("PREPRODUCTION_LOCAL_APPROVAL_REQUIRED: create the reviewed receipt outside GitHub Actions before triggering production")
     fresh = check(sb)
     if (not fresh["ready_for_start_authorization"]
             or report.get("status") != "READY_FOR_OWNER_REVIEW"
@@ -431,7 +531,11 @@ def authorize(sb: dict, report: dict, confirmation: str) -> dict:
             or report.get("blocking")
             or report.get("storyboard_sha256") != fresh["storyboard_sha256"]
             or report.get("engine_sha256") != fresh["engine_sha256"]
-            or report.get("episode_id") != fresh["episode_id"]):
+            or report.get("episode_id") != fresh["episode_id"]
+            or report.get("renderer_mode") != fresh["renderer_mode"]
+            or report.get("execution_location") != "local"
+            or digest(report.get("delivered_action_preflight",{}).get("production_shot_plan",[]))
+                != digest(fresh.get("delivered_action_preflight",{}).get("production_shot_plan",[]))):
         raise ValueError(
             "PREPRODUCTION_NOT_READY_OR_STALE: fix assets, refresh script "
             "inventory and review before approving the start")
@@ -440,6 +544,8 @@ def authorize(sb: dict, report: dict, confirmation: str) -> dict:
         "storyboard_sha256": fresh["storyboard_sha256"],
         "engine_sha256": fresh["engine_sha256"],
         "preflight_report_sha256": digest(report),
+        "renderer_mode": fresh["renderer_mode"],
+        "approval_origin": "local_review",
         "approved_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "permission": "EPISODE_RENDER_ONLY",
         "publish_authorized": False,
@@ -483,6 +589,9 @@ def validate_launch(sb: dict, authorization_file: str | Path | None) -> dict:
     # Every launch checks the real renderer and sound inventories again,
     # even when a prior approval file exists.
     fresh = check(sb)
+    if auth.get("approval_origin")!="local_review" or auth.get("renderer_mode")!=fresh["renderer_mode"]:
+        result["errors"]=["PREPRODUCTION_RENDERER_MISMATCH: a local reviewed receipt for this renderer is required"]
+        return result
     if not fresh["ready_for_start_authorization"]:
         result["errors"] = [
             f"PREPRODUCTION_RESOURCE_MISSING: {x.get('scene_id')}: "

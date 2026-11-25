@@ -1,10 +1,7 @@
 name: ORYNAX — Grimes private episode production
 # One explicitly requested private production; no automatic publication.
 on:
-  push:
-    branches: [main]
-    paths:
-      - preproduction/owner-start-grimes-kit3d.json
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   private-production:
-    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.event_name == 'push'
+    if: false # archived; use ORYNAX — One reviewed production
     runs-on: ubuntu-latest
     timeout-minutes: 65
     env:
