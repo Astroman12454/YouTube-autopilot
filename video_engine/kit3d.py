@@ -716,9 +716,10 @@ def compile_episode(sb,durations):
             if cinematic and camera:
                 camera=kit3d_direction.cinematic_camera(sc,cast,layout,authored,d,camera)
             if camera:props["camera"]=camera
-            if cinematic and comp=="KitScene":
+            if cinematic and comp in ("KitScene","WoodlandKitPilot"):
                 props["direction"]=kit3d_direction.cinematic_lens(sc,cast,layout,authored,d,camera or [])
                 props["cinematicFear"]=True
+                for card in cast:card["cinematicFear"]=True
         # Reuse the actual authored time/weather. Do not imply that it
         # rained, was smoky or dark simply because a story is unsettling.
         spec=st.get("spec") or {}
@@ -756,6 +757,16 @@ def compile_episode(sb,durations):
             if any(abs(at-float(s["at"]))<.22 for s in events):continue
             if kit3d_direction._prop_geometry(sc,layout,authored,e.get("id")):
                 events.append({"sound":"reveal_hit","at":round(at,4),"gain_db":-24,"pan":.5})
+        if cinematic:
+            # Music accents tied to meaningful camera motion, not syllables.
+            keys=props.get("camera",[])
+            for previous, current in zip(keys,keys[1:]):
+                at=current["f"]/30
+                if not .25<at<d-.15 or current["f"]-previous["f"]>18:continue
+                shift=math.dist(previous["pos"],current["pos"])
+                if shift<.24 or any(abs(at-float(e["at"]))<.35 for e in events):continue
+                events.append({"sound":"tension_swell","at":round(max(0,at-.28),4),"gain_db":-27,"pan":.5})
+                if len([e for e in events if e.get("sound")=="tension_swell"])>=2:break
         events.sort(key=lambda e:e["at"])
         # Replace the old rig's contact timings with the actual new rig's.
         audio=sc.setdefault("animation",{})

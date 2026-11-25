@@ -76,7 +76,13 @@ export const InteractionStage:React.FC<{cast:CardSpec[];layout?:InteractionLayou
    const size=c.look.size??1,boarding=["enter_vehicle","exit_vehicle"].includes(a.type);
    return {...c,start:state.pos,seated:state.seated,crouched:0,seatHeight:.40,look:{...c.look,size:lerp(size,Math.min(size,.66),state.scaleBlend)},shadow:!state.inside,action:boarding?{...a,target:state.handle,seatHeight:.40}:{type:"idle" as const,at:0,duration:.1}};
   }
-  return {...c,action:a};
+  // Existing secondary actors observe the authored action without inventing new witnesses.
+  let attentionTarget:Vec3|undefined;
+  if(c.cinematicFear&&a.type==="idle"){
+   const performer=current.find(o=>o.id!==c.id&&["talk","point","inspect","take","open_door","open_fixture","give"].includes(o.action.type)&&t>=o.action.at&&t<=o.action.at+o.action.duration);
+   if(performer){const q=walkPosition(performer.start,performer.action,t);attentionTarget=[q[0],q[1]+1.55*(performer.look.size??1),q[2]];}
+  }
+  return {...c,action:a,attentionTarget};
  });
  return <>
   {(layout.vehicles??[]).map(v=><PeriodSedan key={v.id} spec={v} t={t}/>)}

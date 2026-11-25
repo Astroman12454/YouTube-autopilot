@@ -25,9 +25,9 @@ export function planks(seed=1){
   const L=52+r()*10,H=30+r()*6;
   g.fillStyle=hsl(H,42,L);g.fillRect(i*w,0,w,512);
   for(let k=0;k<14;k++){g.strokeStyle=hsl(H-4,40,L-10-r()*8,.5);g.lineWidth=1+r()*2;g.beginPath();const x=i*w+4+r()*(w-8);g.moveTo(x,0);g.bezierCurveTo(x+r()*6-3,170,x+r()*6-3,340,x+r()*4-2,512);g.stroke();}
-  const cut=r()*512;g.fillStyle="rgba(40,24,14,.9)";g.fillRect(i*w,cut,w,4);
+  const cut=r()*512;g.fillStyle="rgba(40,24,14,.9)";g.fillRect(i*w,cut,w,2);
   for(const y of [cut-18,cut+18]){g.fillStyle="#2b2620";for(const x of [.3,.7]){g.beginPath();g.arc(i*w+w*x,y,2.6,0,7);g.fill();}}
-  g.fillStyle="rgba(30,18,10,.95)";g.fillRect(i*w,0,3,512);
+  g.fillStyle="rgba(30,18,10,.95)";g.fillRect(i*w,0,2,512);
   if(r()<.5){g.fillStyle=hsl(H,40,L-16,.8);g.beginPath();g.ellipse(i*w+w/2,r()*512,5,9,0,0,7);g.fill();}
  }return c;
 }
@@ -35,7 +35,7 @@ export function stone(seed=4,hue=36,sat=14,lig=66,bw=128,bh=64){
  const [c,g]=cv(512,512),r=rng(seed);g.fillStyle="#4a4238";g.fillRect(0,0,512,512);
  for(let row=0;row<512/bh;row++)for(let col=-1;col<512/bw+1;col++){
   const x=col*bw+(row%2)*bw/2,y=row*bh,L=lig-6+r()*12;
-  g.fillStyle=hsl(hue+r()*8-4,sat,L);g.beginPath();g.roundRect(x+3,y+3,bw-6,bh-6,6);g.fill();
+  g.fillStyle=hsl(hue+r()*8-4,sat,L);g.beginPath();g.roundRect(x+1.5,y+1.5,bw-3,bh-3,3);g.fill();
   g.fillStyle=hsl(hue,sat,L+7,.6);g.fillRect(x+6,y+5,bw-14,5);
   g.fillStyle=hsl(hue,sat,L-12,.5);g.fillRect(x+6,y+bh-10,bw-12,5);
   for(let k=0;k<6;k++){g.fillStyle=hsl(hue,sat,L-8-r()*8,.6);g.beginPath();g.ellipse(x+r()*bw,y+r()*bh,2+r()*5,1+r()*3,0,0,7);g.fill();}

@@ -4,7 +4,7 @@ import React,{useMemo,useEffect} from "react";
 import * as THREE from "three";
 import {rng} from "./paint";
 import {Vec3,clamp} from "./motion";
-export type AmbientSpec={kind:"dust"|"rain"|"mist"|"smoke"|"leaves";origin?:Vec3;size?:Vec3;density?:number;seed?:number;at?:number;duration?:number};
+export type AmbientSpec={kind:"dust"|"rain"|"mist"|"smoke"|"leaves";origin?:Vec3;size?:Vec3;density?:number;seed?:number;at?:number;duration?:number;physical?:boolean};
 const wrap=(x:number,n:number)=>((x%n)+n)%n;
 const DustRain:React.FC<{spec:AmbientSpec;t:number}>=({spec:s,t})=>{
  const rain=s.kind==="rain",leaves=s.kind==="leaves",density=clamp(s.density??.5,0,1);
@@ -45,6 +45,47 @@ const Puffs:React.FC<{spec:AmbientSpec;t:number}>=({spec:s,t})=>{
   </sprite>;
  })}</>;
 };
+// Real 3D geometry in one instanced mesh per particle class.
+const PhysicalParticles:React.FC<{spec:AmbientSpec;t:number}>=({spec:s,t})=>{
+ const rain=s.kind==="rain",leaves=s.kind==="leaves",density=clamp(s.density??.5,0,1);
+ const count=Math.max(1,Math.round((rain?180:leaves?42:80)*density));
+ const origin=s.origin??[0,2,-1],size=s.size??[9,5,8],dt=t-(s.at??0);
+ const seeds=useMemo(()=>{const r=rng(s.seed??79);return Array.from({length:count},()=>[r(),r(),r(),r()]);},[count,s.seed]);
+ const mesh=useMemo(()=>{
+  const geo=rain?new THREE.CylinderGeometry(.009,.006,.24,5):new THREE.IcosahedronGeometry(1,0);
+  const mat=new THREE.MeshBasicMaterial({color:rain?"#c5d5de":leaves?"#8b8050":"#e8dec4",transparent:true,opacity:rain?.28:leaves?.70:.34,depthWrite:false});
+  const m=new THREE.InstancedMesh(geo,mat,count);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false;return m;
+ },[rain,leaves,count]);
+ useEffect(()=>()=>{mesh.geometry.dispose();(mesh.material as THREE.Material).dispose();mesh.dispose();},[mesh]);
+ const obj=new THREE.Object3D();
+ seeds.forEach(([x,y,z,k],i)=>{
+  obj.position.set(origin[0]+wrap(x*size[0]+dt*(rain?.55:leaves?.27:.07),size[0])-size[0]/2,
+   origin[1]+wrap(y*size[1]+dt*(rain?-7.2:leaves?-.38:.11),size[1])-size[1]/2,
+   origin[2]+(z-.5)*size[2]+Math.sin(dt*.8+k*6)*.14);
+  obj.rotation.set(rain?0:dt*.6+k*4,dt*.4+k*6,rain?-.12:dt*.8+k*2);
+  if(rain)obj.scale.set(1,.65+k,1);
+  else if(leaves)obj.scale.set(.045+k*.03,.008,.025+k*.02);
+  else obj.scale.setScalar(.009+k*.012);
+  obj.updateMatrix();mesh.setMatrixAt(i,obj.matrix);
+ });
+ mesh.instanceMatrix.needsUpdate=true;
+ return <primitive object={mesh} dispose={null}/>;
+};
+const PhysicalPuffs:React.FC<{spec:AmbientSpec;t:number}>=({spec:s,t})=>{
+ const mist=s.kind==="mist",dt=t-(s.at??0),density=clamp(s.density??.4,0,1);
+ const origin=s.origin??[0,.3,-3],size=s.size??[7,1,4];
+ const seeds=useMemo(()=>{const r=rng(s.seed??31);return Array.from({length:mist?8:6},()=>[r(),r(),r()]);},[s.seed,mist]);
+ const geometry=useMemo(()=>new THREE.SphereGeometry(1,16,12),[]);
+ useEffect(()=>()=>geometry.dispose(),[geometry]);
+ return <>{seeds.map(([a,b,c],i)=>{
+  const p=wrap(dt*(mist?.13:.55)+a,1),r=mist?size[0]*(.18+b*.12):.13+p*.45;
+  return <mesh key={i} geometry={geometry} position={[mist?origin[0]+(p-.5)*size[0]:origin[0]+p*.45,mist?origin[1]+b*.25:origin[1]+p*size[1],origin[2]+(c-.5)*size[2]*(mist?1:.12)]} scale={[r*(mist?1.65:1),r*(mist?.15:1),r*(mist?.55:1)]}>
+   <shaderMaterial transparent depthWrite={false} uniforms={{opacity:{value:Math.sin(p*Math.PI)*density*(mist?.13:.28)},tint:{value:new THREE.Color(mist?"#c3d1c9":"#c7c2b8")}}}
+    vertexShader={"varying vec3 n;varying vec3 v;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}"}
+    fragmentShader={"uniform float opacity;uniform vec3 tint;varying vec3 n;varying vec3 v;void main(){float edge=pow(max(0.,dot(normalize(n),normalize(v))),1.8);gl_FragColor=vec4(tint,edge*opacity);}"}/>
+  </mesh>;
+ })}</>;
+};
 export const Atmosphere:React.FC<{effects?:AmbientSpec[];t:number}>=({effects=[],t})=>
  <>{effects.map((s,i)=>t<(s.at??0)||t>(s.at??0)+(s.duration??Infinity)?null:
- s.kind==="mist"||s.kind==="smoke"?<Puffs key={i} spec={s} t={t}/>:<DustRain key={i} spec={s} t={t}/>)}</>;
+ s.kind==="mist"||s.kind==="smoke"?(s.physical?<PhysicalPuffs key={i} spec={s} t={t}/>:<Puffs key={i} spec={s} t={t}/>):(s.physical?<PhysicalParticles key={i} spec={s} t={t}/>:<DustRain key={i} spec={s} t={t}/>))}</>;

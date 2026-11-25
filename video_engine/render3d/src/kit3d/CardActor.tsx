@@ -13,7 +13,7 @@ import {solveLimb,carryGoal,transferGoal} from "./pose";
 type Pt=[number,number];
 type Arm=[Pt,Pt,Pt];
 export type CardLook={coat:string;hair:string;hat?:"flatcap"|"bowler"|"fedora"|"police"|"none";trousers?:string;size?:number;outfit?:"coat"|"suit"|"uniform"|"dress"|"apron";trim?:string;hairStyle?:"short"|"bob"|"bun"|"bald"|"long";glasses?:boolean;presentation?:"feminine"|"masculine"|"unspecified";silhouette?:boolean};
-export type CardSpec={id:string;seed:number;start:Vec3;look:CardLook;action:CardAct;track?:CardAct[];expression?:Expression;expressions?:ExpressionCue[];shadow?:boolean;tint?:string;seated?:number;crouched?:number;seatHeight?:number;priorAction?:CardAct;priorAt?:number;poseBlend?:number;heldItem?:PropKind;heldId?:string;heldSide?:-1|1};
+export type CardSpec={id:string;seed:number;start:Vec3;look:CardLook;action:CardAct;track?:CardAct[];expression?:Expression;expressions?:ExpressionCue[];shadow?:boolean;tint?:string;seated?:number;crouched?:number;seatHeight?:number;priorAction?:CardAct;priorAt?:number;poseBlend?:number;heldItem?:PropKind;heldId?:string;heldSide?:-1|1;cinematicFear?:boolean;attentionTarget?:Vec3;};
 const W=384,H=768,BASE=748,PIX=240,LINE="#2c2722";
 const mix=(a:Pt,b:Pt,k:number):Pt=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];
 const armMix=(a:Arm,b:Arm,k:number):Arm=>[mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k)];
@@ -178,8 +178,9 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
  // During travel the head and gaze turn in the direction of movement,
  // independently of the progress of a hand gesture.
  if(walkWeight>.001){eyes[0]=lerp(eyes[0],travelFacing,walkWeight);eyes[1]=lerp(eyes[1],0,walkWeight);}
+ if(s.cinematicFear&&s.attentionTarget&&a.type==="idle"){eyes[0]=gaze[0]*.7;eyes[1]=gaze[1]*.55;}
  g.save();g.translate(0,-400-bob);g.rotate(life.headTilt*Math.PI/180+eyes[1]*.12+phase.nod+(reviewing?gesture*(.10+.04*Math.sin(phase.u*9)):0));
- const shade=g.createRadialGradient(-22,-25,8,0,0,75);shade.addColorStop(0,"#fffaf0");shade.addColorStop(1,"#d6cabc");
+ const shade=g.createRadialGradient(-22,-25,8,0,0,75);shade.addColorStop(0,s.cinematicFear?"#ffffff":"#fffaf0");shade.addColorStop(1,s.cinematicFear?"#ece8e2":"#d6cabc");
  const hs=s.look.hairStyle??"short",longHair=hs==="long",bobHair=hs==="bob";
  // Hair silhouette must be visible beyond the face, not a tiny cap.
  // Long hair reaches the shoulders; the bob has a separate curved hem.
@@ -241,7 +242,9 @@ export const CardActor:React.FC<{spec:CardSpec;frame:number;fps:number}>=({spec,
  const last=points[points.length-1],prev=points[Math.max(0,points.length-2)];
  const fallback=(last[0]-prev[0])*Math.cos(yaw)-(last[2]-prev[2])*Math.sin(yaw),fallbackLength=Math.hypot(last[0]-prev[0],last[2]-prev[2]);
  const travelFacing=total>.000001?clamp(along/total,-1,1):fallbackLength>1e-6?clamp(fallback/fallbackLength,-1,1):spec.action.facing??1;
- const gaze:Pt=state.walkWeight>.001?[travelFacing,0]:[dx/norm,-dy/norm];
+ const attention=spec.attentionTarget;
+ const adx=attention?(attention[0]-x)*Math.cos(yaw)-(attention[2]-z)*Math.sin(yaw):dx,ady=attention?attention[1]-y-1.36:dy,anorm=Math.hypot(adx,ady)||1;
+ const gaze:Pt=state.walkWeight>.001?[travelFacing,0]:[adx/anorm,-ady/anorm];
  draw(canvas.getContext("2d")!,spec,frame,fps,state.distance,state.walkWeight,gaze,local,travelFacing,priorLocal,priorGaze);
  texture.needsUpdate=true;
  const h=H/PIX,w=W/PIX;
