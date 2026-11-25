@@ -892,10 +892,11 @@ def direct(sb: dict, durations: dict[str, float], words_by_scene: dict[str, list
         # AV3 atmospheric effect. Keep them when AV3 is OFF (the private
         # procedural Julia renderer uses that setting). Only accept explicit
         # source-checked cues; never create a generic human for empty shots.
+        from .fictional_simulation import action_approved
         verified_action = (sc.get("staging") or {}).get("visual_action") or {}
         if (not av3_on and sc.get("shot_type", "reconstruction_3d") == "reconstruction_3d"
                 and isinstance(verified_action, dict)
-                and verified_action.get("source_checked") is True):
+                and (verified_action.get("source_checked") is True or action_approved(sb,sc))):
             try:
                 directed = actor_director.direct_scene(
                     sb, sc, a, dur, words_by_scene.get(sid, []), lead=lead)

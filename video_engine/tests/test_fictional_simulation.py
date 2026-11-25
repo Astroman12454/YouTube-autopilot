@@ -27,3 +27,15 @@ def test_fiction_exact_cue():
     sb["scenes"][0]["fiction_beats"][0]["anchors"][0]["trigger"]="nonexistent phrase"
     assert audit(sb)
     assert not action_approved(sb,sb["scenes"][0])
+
+
+def test_fiction_director_av3_off_delivers_authored_motion(monkeypatch):
+    from video_engine.production_contract import prepare, verify_delivered_actions
+    from video_engine.animation_director import direct
+    monkeypatch.setenv("ORYNAX_KIT3D","on")
+    sb, report=prepare(example(),strict=True)
+    assert not report["blocking"], report["blocking"]
+    durations={sc["scene_id"]:sc["duration_s"] for sc in sb["scenes"]}
+    words={s["scene_id"]:[[i/3,w] for i,w in enumerate(s["text"].split())] for s in sb["narration"]["segments"]}
+    sb,_=direct(sb,durations,words,"psycho",av3_on=False)
+    assert not verify_delivered_actions(sb)["blocking"]

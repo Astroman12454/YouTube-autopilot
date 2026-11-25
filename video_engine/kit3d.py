@@ -411,6 +411,10 @@ def compile_episode(sb,durations):
                 if typ=="talk" and a.get("_partner"):typ="listen"
                 at=max(0,min(float(a.get("at",0)),max(0,d-.35)))
                 dur=max(.1,min(float(a.get("dur",.8)),d-at))
+                # Sustained fictional dialogue/attention should not stop mid-sentence.
+                # Do not stretch physical contact, locomotion or real-case gestures.
+                if fiction and typ in ("talk","listen","look") and len(acts)==1:
+                    dur=max(dur,d-at-.08)
                 action={"type":typ,"at":at,"duration":dur}
                 if typ in ("walk","run"):
                     dx=float(a.get("x2",0))-float(a.get("x",0))

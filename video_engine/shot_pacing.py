@@ -31,10 +31,10 @@ COORDINATED_ACTION_SECONDS = {
 }
 
 
-def action_time_floor(scene: dict, spoken_s: float, narration: str) -> float:
+def action_time_floor(scene: dict, spoken_s: float, narration: str, *, fiction_approved: bool = False) -> float:
     visual = (scene.get("staging") or {}).get("visual_action") or {}
     seconds = COORDINATED_ACTION_SECONDS.get(visual.get("type"))
-    if not seconds or not visual.get("source_checked"):
+    if not seconds or not (visual.get("source_checked") or fiction_approved):
         return 0.0
     tokens = re.findall(r"[a-z0-9]+", narration.lower())
     trigger = re.findall(r"[a-z0-9]+", str(visual.get("trigger") or "").lower())
@@ -172,7 +172,8 @@ def choose_shot_pace(sb: dict, scene: dict, speech_durations_s: list[float],
     narration = " ".join(str(seg.get("text") or "") for seg in
                          (sb.get("narration") or {}).get("segments") or []
                          if seg.get("scene_id") == scene.get("scene_id"))
-    motion_floor = action_time_floor(scene, speech, narration)
+    from .fictional_simulation import action_approved
+    motion_floor = action_time_floor(scene, speech, narration, fiction_approved=action_approved(sb,scene))
     reading = max(reading_floor(sb, scene), cue_floor_s, motion_floor)
     pace = scene.get("pacing") or {}
     authored = float(pace.get("min_readable_s") or 0.0)
