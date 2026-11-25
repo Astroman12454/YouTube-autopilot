@@ -1,0 +1,81 @@
+name: ORYNAX — Source-kit reset private episode
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type INICIAR to render one complete private episode"
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: orynax-source-kit-private
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner && inputs.confirm == 'INICIAR'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ORYNAX_PUBLISH_ENABLED: 'NO'
+      ORYNAX_MANUAL_RELEASE_AUTHORIZED: 'NO'
+      CLOUDINARY_UPLOAD_ENABLED: 'NO'
+      IMAGE_BUDGET_USD: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install exact original bundle and verify it before downloading dependencies
+        run: |
+          set -euo pipefail
+          python3 video_engine/visual_reset/install_bundle.py
+          python3 -c 'from video_engine.visual_reset.build_project import verify_source; verify_source()'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ORYNAX-REVIEWED-PRODUCTION-45664160196
+          run-id: 45664160196
+          github-token: ${{ github.token }}
+          path: /tmp/source-audio
+      - name: Recover existing narration and music before rendering
+        run: |
+          set -euo pipefail
+          test -x "$(command -v ffmpeg)"
+          test -x "$(command -v ffprobe)"
+          ep=/tmp/source-audio/2026-11-25-what-if-best-friend-serial-killer-01-en
+          mkdir -p /tmp/source-kit-delivery
+          test -s "$ep/work/narration.wav"
+          test -s "$ep/work/music.wav"
+          python3 - "$ep/work/narration.wav" <<'PY'
+          import subprocess,sys
+          duration=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",sys.argv[1]],text=True))
+          if abs(duration-44.4)>0.15: raise SystemExit(f"Unexpected original narration length: {duration}")
+          PY
+          cp "$ep/work/narration.wav" /tmp/source-kit-delivery/narration.wav
+          cp "$ep/work/music.wav" /tmp/source-kit-delivery/music.wav
+          for ext in srt ass; do
+            if test -s "$ep/output/subs.$ext"; then cp "$ep/output/subs.$ext" /tmp/source-kit-delivery/; fi
+          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install source renderer only
+        working-directory: video_engine/visual_reset
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Render one complete episode with the original source-kit engine
+        run: |
+          set -euo pipefail
+          python3 -m video_engine.visual_reset.render_episode video_engine/visual_reset/episodes/best-friend --output /tmp/source-kit-delivery/visual-master.mp4 --frames /tmp/source-kit-frames --confirm INICIAR
+      - name: Finish with previously paid audio, without burned subtitles
+        run: |
+          set -euo pipefail
+          python3 -m video_engine.visual_reset.finish_in_repo /tmp/source-kit-delivery/visual-master.mp4 --voice /tmp/source-kit-delivery/narration.wav --music /tmp/source-kit-delivery/music.wav --output /tmp/source-kit-delivery/ORYNAX-best-friend-source-kit.mp4
+          ffprobe -v error -show_streams -show_format /tmp/source-kit-delivery/ORYNAX-best-friend-source-kit.mp4 > /tmp/source-kit-delivery/media-report.txt
+      - name: Preserve completed private video and audio
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORYNAX-SOURCE-KIT-PRIVATE-${{ github.run_id }}
+          path: /tmp/source-kit-delivery/
+          retention-days: 14
+          if-no-files-found: warn
