@@ -1,0 +1,16 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+import {buildCatalog} from './art_library.mjs';
+import {buildStageCatalog} from './stage_library.mjs';
+import {compileFilm} from './director.mjs';
+import {validateProject} from './engine.mjs';
+const [,,planFile,out]=process.argv;
+if(!planFile||!out)throw Error('Usage: node prepare.mjs plan.json output-directory');
+const plan=JSON.parse(await readFile(planFile,'utf8'));
+const {project,files}=compileFilm(plan,buildCatalog(),buildStageCatalog());
+validateProject(project);
+const dir=resolve(out);await mkdir(join(dir,'art'),{recursive:true});
+for(const [name,body] of Object.entries(files))await writeFile(join(dir,'art',name),body);
+await writeFile(join(dir,'project.json'),JSON.stringify(project,null,2));
+await writeFile(join(dir,'events.json'),JSON.stringify({fps:30,frames:project.frames,events:project.events},null,2));
+console.log(JSON.stringify({id:project.id,frames:project.frames,shots:project.shots.length,assets:Object.keys(files).length,events:project.events.length,renderStarted:false}));

@@ -201,14 +201,36 @@
       "movement": "push",
       "props": [
         {
+          "id": "nightstand",
+          "type": "image",
+          "asset": "prop_table",
+          "x": 290,
+          "y": 560,
+          "w": 120,
+          "h": 80,
+          "depth": 1
+        },
+        {
           "id": "phone",
           "asset": "prop_phone",
-          "x": 335,
-          "y": 593,
+          "x": 318.75,
+          "y": 592.5,
           "w": 35,
           "h": 60,
-          "holder": "viewer",
-          "depth": 3
+          "depth": 3,
+          "tracks": {
+            "holder": [
+              {
+                "f": 0,
+                "v": null,
+                "ease": "hold"
+              },
+              {
+                "f": 1,
+                "v": "viewer"
+              }
+            ]
+          }
         }
       ],
       "sounds": [
