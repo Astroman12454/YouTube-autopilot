@@ -5,6 +5,7 @@ import {resolve,dirname,relative,isAbsolute} from 'node:path';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {validateProject,drawFrame} from './engine.mjs';
+import {actorAssetIds} from './rig.mjs';
 globalThis.Path2D=Path2D;
 const [,,projectFile,output,confirmation]=process.argv;
 if(!projectFile||!output||confirmation!=='INICIAR')throw Error('Usage: node render.mjs project.json output.mp4 INICIAR');
@@ -14,6 +15,7 @@ function assetPath(name){const file=resolve(root,name),r=relative(root,file);if(
 const images={};
 for(const [id,name] of Object.entries(project.assets||{}))images[id]=await loadImage(assetPath(name));
 for(const set of Object.values(project.sets))for(const layer of set.layers)if(['image','handProp'].includes(layer.type)&&!images[layer.asset])throw Error('Missing asset '+layer.asset);
+for(const c of Object.values(project.cast))for(const id of actorAssetIds(c))if(!images[id])throw Error('Missing cast artwork '+id);
 const audio=project.audio?assetPath(project.audio):null;
 if(audio)await stat(audio);
 const width=project.outputWidth||1080,height=project.outputHeight||1920;
