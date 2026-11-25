@@ -1,9 +1,28 @@
 {
-  "episode_id": "2026-11-24-bella-wych-elm-1943-01-stickman-en",
-  "storyboard": "storyboards/2026-11-24-bella-wych-elm-1943-01-stickman-en.json",
-  "render_style": "stickman_2d",
-  "state": "visual_review_pending",
+  "episode_id": "2026-11-25-grimes-sisters-1956-01-stickman-en",
+  "storyboard": "storyboards/2026-11-25-grimes-sisters-1956-01-stickman-en.json",
+  "state": "storyboard_draft_pending_resource_preflight",
   "owner_start_authorized": false,
   "publication_authorized": false,
-  "selection": "Bella: owner requested four-person ensemble, hollow tree and graffiti verification before any paid generation."
+  "target": {
+    "words": 83,
+    "words_per_second": 3,
+    "estimated_speech_s": 27.7,
+    "shot_s": 2,
+    "approximate_shots": 17,
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "resource_notes": [
+    "Existing cinema_interior and theater_exterior recipes found in murder_case_sets.py; no new cinema generator required.",
+    "Exact storyboard, props, animation delivery, camera framing, and sound requirements still need the existing static preproduction gate.",
+    "No victim remains or speculative route, perpetrators, or death scene depicted.",
+    "Do not regenerate Bella or trigger rendering/voice here."
+  ],
+  "sources": [
+    "https://www.cbsnews.com/chicago/news/grimes-sisters-murder/",
+    "https://www.aetv.com/articles/murders-of-barbara-and-patricia-grimes",
+    "https://people.com/grimes-sisters-vanished-elvis-movie-unsolved-murder-11706931"
+  ]
 }

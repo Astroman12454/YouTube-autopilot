@@ -1,0 +1,936 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "true_crime",
+  "episode_id": "2026-11-25-grimes-sisters-1956-01-stickman-en",
+  "language": "en-US",
+  "target_duration_s": 34,
+  "aspect_ratio": "9:16",
+  "case": {
+    "case_id": "grimes-sisters-1956",
+    "title": "The Grimes Sisters",
+    "jurisdiction": "Chicago, Illinois, United States",
+    "event_date": "1956-12-28",
+    "judicial_status": "unsolved",
+    "judicial_status_source_ids": [
+      "cbs",
+      "ae",
+      "people"
+    ],
+    "judicial_status_checked_at": "2026-11-25"
+  },
+  "persons": [],
+  "sources": [
+    {
+      "source_id": "cbs",
+      "publisher": "CBS Chicago",
+      "title": "The Unsolved 1956 Murder of the Grimes Sisters",
+      "url": "https://www.cbsnews.com/chicago/news/grimes-sisters-murder/",
+      "type": "news",
+      "primary": false,
+      "accessed_at": "2026-11-25",
+      "independence_group": "cbs"
+    },
+    {
+      "source_id": "ae",
+      "publisher": "A&E",
+      "title": "The Mysterious Unsolved Murders of Sisters Barbara and Patricia Grimes",
+      "url": "https://www.aetv.com/articles/murders-of-barbara-and-patricia-grimes",
+      "type": "news",
+      "primary": false,
+      "accessed_at": "2026-11-25",
+      "independence_group": "ae"
+    },
+    {
+      "source_id": "people",
+      "publisher": "People",
+      "title": "Inside the Murders of Barbara and Patricia Grimes",
+      "url": "https://people.com/grimes-sisters-vanished-elvis-movie-unsolved-murder-11706931",
+      "type": "news",
+      "primary": false,
+      "accessed_at": "2026-11-25",
+      "independence_group": "people"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "c01",
+      "text": "Two sisters went to see Elvis. They never returned home.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "cbs",
+        "ae",
+        "people"
+      ]
+    },
+    {
+      "claim_id": "c02",
+      "text": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes visited Chicago's Brighton Theater.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "cbs",
+        "ae",
+        "people"
+      ]
+    },
+    {
+      "claim_id": "c03",
+      "text": "When the girls failed to return, their mother called the police.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "ae",
+        "people"
+      ]
+    },
+    {
+      "claim_id": "c04",
+      "text": "Hundreds of officers joined the search for the sisters.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "people"
+      ]
+    },
+    {
+      "claim_id": "c05",
+      "text": "Even Elvis made a public appeal for their safe return.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "ae",
+        "people"
+      ]
+    },
+    {
+      "claim_id": "c06",
+      "text": "Twenty-five days later, their bodies were discovered.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "cbs",
+        "ae",
+        "people"
+      ]
+    },
+    {
+      "claim_id": "c07",
+      "text": "A man confessed, then withdrew his confession. The charges were dropped.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "ae",
+        "people"
+      ]
+    },
+    {
+      "claim_id": "c08",
+      "text": "Decades later, the case remains unsolved.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "cbs",
+        "ae",
+        "people"
+      ]
+    }
+  ],
+  "cast": [
+    {
+      "cast_id": "sister_a",
+      "representation": "generic_figure",
+      "description": "Generic fully clothed teenage girl in a modest 1950s winter coat; no likeness.",
+      "traits": {
+        "presentation": "feminine"
+      }
+    },
+    {
+      "cast_id": "sister_b",
+      "representation": "generic_figure",
+      "description": "Generic fully clothed teenage girl in a different modest winter coat; no likeness.",
+      "traits": {
+        "presentation": "feminine"
+      }
+    },
+    {
+      "cast_id": "officer",
+      "representation": "generic_figure",
+      "description": "Anonymous adult police officer in period clothing; illustrative."
+    }
+  ],
+  "style": {
+    "look": "ORYNAX sober minimalist documentary stickman, dark ink, paper, restrained gestures",
+    "render_style": "stickman_2d",
+    "music": "mystery",
+    "violence_level": "none",
+    "global_negative": "graphic violence, depiction of victims' bodies, identifiable suspects, fabricated evidence, film footage, historical likenesses",
+    "hook_text": "TWO SISTERS. ONE MOVIE. NO RETURN."
+  },
+  "narration": {
+    "full_text": "Two sisters went to see Elvis. They never returned home. On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes visited Chicago's Brighton Theater. When the girls failed to return, their mother called the police. Hundreds of officers joined the search for the sisters. Even Elvis made a public appeal for their safe return. Twenty-five days later, their bodies were discovered. A man confessed, then withdrew his confession. The charges were dropped. Decades later, the case remains unsolved. What happened to the Grimes sisters?",
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "Two sisters went to see Elvis. They never returned home.",
+        "claim_ids": [
+          "c01"
+        ]
+      },
+      {
+        "scene_id": "s02",
+        "text": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes visited Chicago's Brighton Theater.",
+        "claim_ids": [
+          "c02"
+        ]
+      },
+      {
+        "scene_id": "s03",
+        "text": "When the girls failed to return, their mother called the police.",
+        "claim_ids": [
+          "c03"
+        ]
+      },
+      {
+        "scene_id": "s04",
+        "text": "Hundreds of officers joined the search for the sisters.",
+        "claim_ids": [
+          "c04"
+        ]
+      },
+      {
+        "scene_id": "s05",
+        "text": "Even Elvis made a public appeal for their safe return.",
+        "claim_ids": [
+          "c05"
+        ]
+      },
+      {
+        "scene_id": "s06",
+        "text": "Twenty-five days later, their bodies were discovered.",
+        "claim_ids": [
+          "c06"
+        ]
+      },
+      {
+        "scene_id": "s07",
+        "text": "A man confessed, then withdrew his confession. The charges were dropped.",
+        "claim_ids": [
+          "c07"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "Decades later, the case remains unsolved. What happened to the Grimes sisters?",
+        "claim_ids": [
+          "c08"
+        ]
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 3.8,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Two generic clothed silhouettes outside an illustrative 1950s cinema; no exact reconstruction of their route.",
+      "visual_prompt": "Two generic clothed silhouettes outside an illustrative 1950s cinema; no exact reconstruction of their route. Documentary stickman, non-graphic, no invented historical evidence.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c01"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "theater_exterior",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "theater_exterior",
+        "camera": "dolly_in",
+        "figures": [
+          {
+            "cast_id": "sister_a",
+            "start": [
+              -0.45,
+              0.15
+            ]
+          },
+          {
+            "cast_id": "sister_b",
+            "start": [
+              0.45,
+              0.15
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "marquee"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "theater_exterior",
+        "props": [
+          "marquee"
+        ],
+        "cast_ids": [
+          "sister_a",
+          "sister_b"
+        ],
+        "actions": [],
+        "sound_cues": [],
+        "evidence_claim_ids": [
+          "c01"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Two sisters went to see Elvis. They never returned home.",
+            "claim_ids": [
+              "c01"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "prop",
+                "id": "marquee",
+                "claim_id": "c01",
+                "trigger": "Elvis"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 4.8,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrative period cinema, seated audience suggested by empty seats and a neutral movie poster; no film footage.",
+      "visual_prompt": "Illustrative period cinema, seated audience suggested by empty seats and a neutral movie poster; no film footage. Documentary stickman, non-graphic, no invented historical evidence.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c02"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "cinema_interior",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "cinema_interior",
+        "camera": "dolly_in",
+        "figures": [],
+        "props": [],
+        "brief": {
+          "primary_subject": "cinema_seats"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "cinema_interior",
+        "props": [
+          "cinema_seats"
+        ],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [],
+        "evidence_claim_ids": [
+          "c02"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes visited Chicago's Brighton Theater.",
+            "claim_ids": [
+              "c02"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "prop",
+                "id": "cinema_seats",
+                "claim_id": "c02",
+                "trigger": "Brighton Theater"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 4.1,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Illustrative rotary telephone on a desk, not the actual device; no invented conversation.",
+      "visual_prompt": "Illustrative rotary telephone on a desk, not the actual device; no invented conversation. Documentary stickman, non-graphic, no invented historical evidence.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c03"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "telephone_desk",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "telephone_desk",
+        "camera": "dolly_in",
+        "figures": [],
+        "props": [],
+        "brief": {
+          "primary_subject": "telephone"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "telephone_desk",
+        "props": [
+          "telephone"
+        ],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [],
+        "evidence_claim_ids": [
+          "c03"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "When the girls failed to return, their mother called the police.",
+            "claim_ids": [
+              "c03"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "prop",
+                "id": "telephone",
+                "claim_id": "c03",
+                "trigger": "called"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 3.4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Generic police records desk and investigators; no invented search route.",
+      "visual_prompt": "Generic police records desk and investigators; no invented search route. Documentary stickman, non-graphic, no invented historical evidence.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c04"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "police_archive",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "police_archive",
+        "camera": "dolly_in",
+        "figures": [
+          {
+            "cast_id": "officer",
+            "start": [
+              0,
+              0.15
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "desk"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "police_archive",
+        "props": [
+          "desk"
+        ],
+        "cast_ids": [
+          "officer"
+        ],
+        "actions": [],
+        "sound_cues": [],
+        "evidence_claim_ids": [
+          "c04"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Hundreds of officers joined the search for the sisters.",
+            "claim_ids": [
+              "c04"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "prop",
+                "id": "desk",
+                "claim_id": "c04",
+                "trigger": "search"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 3.8,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Sourced summary of the public appeal; no imitation of Elvis's voice or image.",
+      "visual_prompt": "Sourced summary of the public appeal; no imitation of Elvis's voice or image. Documentary stickman, non-graphic, no invented historical evidence.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c05"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-backed graphic",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "board": {
+        "title": "CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "PUBLIC APPEAL"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Sourced summary of the public appeal; no imitation of Elvis's voice or image.",
+        "preferred_module": "document_reveal",
+        "nodes": [
+          {
+            "id": "n_fact",
+            "kind": "document",
+            "claim_id": "c05",
+            "label": "PUBLIC APPEAL",
+            "meta": {
+              "document_type": "DOCUMENTED FACT",
+              "source_label": "Case reporting"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c05"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c05"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Even Elvis made a public appeal for their safe return.",
+            "claim_ids": [
+              "c05"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "evidence_node",
+                "id": "n_fact",
+                "claim_id": "c05",
+                "trigger": "public appeal"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 2.8,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "A non-graphic date card marking the discovery; no bodies, location reconstruction or perpetrator.",
+      "visual_prompt": "A non-graphic date card marking the discovery; no bodies, location reconstruction or perpetrator. Documentary stickman, non-graphic, no invented historical evidence.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c06"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-backed graphic",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "board": {
+        "title": "CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "25 DAYS LATER"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "A non-graphic date card marking the discovery; no bodies, location reconstruction or perpetrator.",
+        "preferred_module": "document_reveal",
+        "nodes": [
+          {
+            "id": "n_fact",
+            "kind": "document",
+            "claim_id": "c06",
+            "label": "25 DAYS LATER",
+            "meta": {
+              "document_type": "DOCUMENTED FACT",
+              "source_label": "Case reporting"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c06"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c06"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Twenty-five days later, their bodies were discovered.",
+            "claim_ids": [
+              "c06"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "evidence_node",
+                "id": "n_fact",
+                "claim_id": "c06",
+                "trigger": "Twenty-five days"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 4.1,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Sourced legal development illustrated through an abstract case-file card; no named suspect or invented confession text.",
+      "visual_prompt": "Sourced legal development illustrated through an abstract case-file card; no named suspect or invented confession text. Documentary stickman, non-graphic, no invented historical evidence.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c07"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-backed graphic",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "board": {
+        "title": "CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "CONFESSION WITHDRAWN"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "reveal",
+        "idea": "Sourced legal development illustrated through an abstract case-file card; no named suspect or invented confession text.",
+        "preferred_module": "document_reveal",
+        "nodes": [
+          {
+            "id": "n_fact",
+            "kind": "document",
+            "claim_id": "c07",
+            "label": "CONFESSION WITHDRAWN",
+            "meta": {
+              "document_type": "DOCUMENTED FACT",
+              "source_label": "Case reporting"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c07"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c07"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "A man confessed, then withdrew his confession. The charges were dropped.",
+            "claim_ids": [
+              "c07"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "evidence_node",
+                "id": "n_fact",
+                "claim_id": "c07",
+                "trigger": "withdrew"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 4.4,
+      "required": true,
+      "shot_type": "evidence_board",
+      "character_action": "Restrained unresolved case card, with the names of the sisters; no insinuation against any person.",
+      "visual_prompt": "Restrained unresolved case card, with the names of the sisters; no insinuation against any person. Documentary stickman, non-graphic, no invented historical evidence.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c08"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "hold"
+      },
+      "environment": {
+        "location": "Source-backed graphic",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "board": {
+        "title": "CASE RECORD",
+        "items": [
+          {
+            "type": "note",
+            "text": "CASE UNSOLVED"
+          }
+        ],
+        "links": []
+      },
+      "narrative_evidence": {
+        "objective": "close",
+        "idea": "Restrained unresolved case card, with the names of the sisters; no insinuation against any person.",
+        "preferred_module": "unsolved_questions",
+        "nodes": [
+          {
+            "id": "n_fact",
+            "kind": "unknown",
+            "claim_id": "c08",
+            "label": "CASE UNSOLVED",
+            "meta": {
+              "document_type": "DOCUMENTED FACT",
+              "source_label": "Case reporting"
+            }
+          }
+        ],
+        "relations": [],
+        "takeaway_claim_id": "c08"
+      },
+      "visual_requirements": {
+        "props": [],
+        "cast_ids": [],
+        "actions": [],
+        "sound_cues": [
+          "pin"
+        ],
+        "evidence_claim_ids": [
+          "c08"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Decades later, the case remains unsolved. What happened to the Grimes sisters?",
+            "claim_ids": [
+              "c08"
+            ],
+            "anchors": [
+              {
+                "function": "unresolved",
+                "kind": "evidence_node",
+                "id": "n_fact",
+                "claim_id": "c08",
+                "trigger": "unsolved"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": true,
+      "track_id": null,
+      "license_ref": null
+    }
+  },
+  "subtitles": {
+    "enabled": false
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.02,
+    "max_attempts_per_scene": 1
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "1080p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": true,
+    "reconstruction_note": "Illustrative stickman scenes and sourced fact graphics, not original footage or exact historical locations. No perpetrator is depicted."
+  },
+  "editorial_flags": {
+    "minor_victim_reviewed": true
+  },
+  "provenance": {
+    "created_by": "chatgpt",
+    "experimental_only": true,
+    "publication_allowed": false,
+    "asset_preflight_required": true,
+    "narration_visual_lock_required": true,
+    "next_owner_candidate": true,
+    "style_trial": "stickman_2d",
+    "test_scope": "Private new candidate. Static preproduction gate must pass before owner start; no automatic publication.",
+    "test_only": true
+  },
+  "timing": "audio_led"
+}
