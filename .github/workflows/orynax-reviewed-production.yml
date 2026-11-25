@@ -127,7 +127,20 @@ jobs:
       - name: Install audiovisual utilities
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core fontconfig
+          # Official OFL upstream, pinned source revision. Optional fallback
+          # preserves production if network or font setup fails.
+          fontdir="$HOME/.local/share/fonts/orynax"
+          mkdir -p "$fontdir"
+          upstream="https://raw.githubusercontent.com/googlefonts/lilitaone/d3687864827cfeca4a14baaeaee95d151c37a6b9"
+          if curl -fsSL --connect-timeout 5 --max-time 20 "$upstream/fonts/ttf/LilitaOne-Regular.ttf" -o "$fontdir/LilitaOne.ttf.tmp" && curl -fsSL --connect-timeout 5 --max-time 20 "$upstream/OFL.txt" -o "$fontdir/OFL.txt.tmp" && fc-scan --format "%{family}" "$fontdir/LilitaOne.ttf.tmp" | grep -q "Lilita One"; then
+            mv "$fontdir/LilitaOne.ttf.tmp" "$fontdir/LilitaOne.ttf"
+            mv "$fontdir/OFL.txt.tmp" "$fontdir/OFL.txt"
+            fc-cache -f "$fontdir"
+          else
+            rm -f "$fontdir/"*.tmp
+            echo "Lilita One unavailable; use installed fallback font"
+          fi
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface

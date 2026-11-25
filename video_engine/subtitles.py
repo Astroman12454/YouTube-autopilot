@@ -215,10 +215,16 @@ def write_ass(lines: list, dest: Path, offset_s: float, sb: dict, width: int, he
     subs.info["PlayResX"] = str(width)
     subs.info["PlayResY"] = str(height)
     position = (sb.get("subtitles") or {}).get("position", "lower_safe")
+    import subprocess
+    try:
+        match=subprocess.run(["fc-match","-f","%{family}","Lilita One"],capture_output=True,text=True,timeout=3,check=False).stdout
+    except (OSError,subprocess.TimeoutExpired):
+        match=""
+    lilita="Lilita One" in match
     style = pysubs2.SSAStyle(
-        fontname="DejaVu Sans", fontsize=round(width*0.083), bold=True,
+        fontname="Lilita One" if lilita else "DejaVu Sans", fontsize=round(width*(104/1080 if lilita else .083)), bold=not lilita,
         primarycolor=pysubs2.Color(255, 255, 255), outlinecolor=pysubs2.Color(0, 0, 0),
-        backcolor=pysubs2.Color(0, 0, 0, 120), outline=round(width*.007), shadow=3,
+        backcolor=pysubs2.Color(0, 0, 0, 120), outline=round(width*(9/1080 if lilita else .007)), shadow=3,
         alignment=pysubs2.Alignment.MIDDLE_CENTER,
         marginv=0, marginl=90, marginr=90,
     )

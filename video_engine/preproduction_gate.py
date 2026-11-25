@@ -92,6 +92,7 @@ RENDER_DEPENDENCIES = (
     "render3d/src/Root.tsx",
     "render3d/package-lock.json",
     "render3d/src/kit3d/Atmosphere.tsx",
+    "render3d/src/kit3d/WorldInk.tsx",
     "render3d/src/kit3d/AuthoredSet.tsx",
     "render3d/src/kit3d/CardActor.tsx",
     "render3d/src/kit3d/CinematicCamera.tsx",

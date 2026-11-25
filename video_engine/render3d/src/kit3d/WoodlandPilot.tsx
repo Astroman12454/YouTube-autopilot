@@ -6,6 +6,7 @@ import {ThreeCanvas} from "@remotion/three";
 import * as THREE from "three";
 import {CameraKey,Vec3} from "./motion";
 import {CinematicCamera,CinematicLens,CameraDirection} from "./CinematicCamera";
+import {WorldInk} from "./WorldInk";
 import {CardSpec} from "./CardActor";
 import {InteractionStage} from "./InteractionStage";
 import {Lighting,LIGHT_PRESETS} from "./Lighting";
@@ -89,9 +90,11 @@ export const WoodlandPilot:React.FC<WoodlandPilotProps>=({mode,duration_s,cast:a
   <ThreeCanvas width={width} height={height} shadows gl={{antialias:true}}>
    <CinematicCamera keys={camera?.length?camera:woodlandCamera(mode,Math.max(1,durationInFrames-1))} frame={frame} fps={fps} direction={direction??woodlandDirection} cast={cast} editorial_cuts={editorial_cuts}/>
    <Lighting mood="overcast" focus={[0,0,-2]} extent={12} t={frame/fps} cinematicFear={cinematicFear}/>
-   <Ground/>{grove.map((a,i)=><BarkTree key={i} {...a}/>)}
-   {mode!=="approach"&&<HollowTree/>}
-   {mode!=="tree"&&<InteractionStage cast={cast} frame={frame} fps={fps}/>}
+   <WorldInk enabled={cinematicFear} frame={frame}>
+    <Ground/>{grove.map((a,i)=><BarkTree key={i} {...a}/>)}
+    {mode!=="approach"&&<HollowTree/>}
+    {mode!=="tree"&&<InteractionStage cast={cast} frame={frame} fps={fps}/>}
+   </WorldInk>
    <Atmosphere effects={[{kind:"leaves",origin:[0,2,-2],size:[11,4,6],density:.22,seed:73,physical:cinematicFear}]} t={frame/fps}/>
    {cinematicFear&&mode==="tree"&&direction?.depthOfField&&<CinematicLens keys={camera?.length?camera:woodlandCamera(mode,Math.max(1,durationInFrames-1))} frame={frame} fps={fps} direction={direction} cast={cast} editorial_cuts={editorial_cuts}/>}
   </ThreeCanvas>

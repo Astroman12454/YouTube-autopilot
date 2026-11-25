@@ -11,6 +11,7 @@ import {InteractionStage,InteractionLayout} from "./InteractionStage";
 import {CardSpec} from "./CardActor";
 import {Lighting,LightMood,PracticalLight,LIGHT_PRESETS} from "./Lighting";
 import {Atmosphere,AmbientSpec} from "./Atmosphere";
+import {WorldInk} from "./WorldInk";
 export type KitSceneProps={duration_s:number;set:SetKind|"authored";authored?:AuthoredSetSpec;cast:CardSpec[];layout?:InteractionLayout;camera?:CameraKey[];night?:boolean;inscription?:string;lightMood?:LightMood;practicals?:PracticalLight[];effects?:AmbientSpec[];direction?:CameraDirection;editorial_cuts?:number[];cinematicFear?:boolean};
 export const defaultKitProps:KitSceneProps={duration_s:5,set:"archive",cast:[]};
 export const KitScene:React.FC<KitSceneProps>=({set,authored,cast,layout,camera,night=false,inscription,lightMood,practicals,effects,direction,editorial_cuts,cinematicFear=false})=>{
@@ -24,8 +25,10 @@ export const KitScene:React.FC<KitSceneProps>=({set,authored,cast,layout,camera,
   <ThreeCanvas width={width} height={height} shadows gl={{antialias:true}}>
    <CinematicCamera keys={keys} frame={frame} fps={fps} direction={direction} cast={litCast} vehicles={layout?.vehicles} editorial_cuts={editorial_cuts}/>
    <Lighting mood={mood} t={frame/fps} practicals={practicals} cinematicFear={cinematicFear}/>
-   {set==="authored"?(authored&&<AuthoredSet spec={authored} t={frame/fps}/>):<Environment kind={set} night={night} inscription={inscription}/>}
-   <InteractionStage cast={litCast} layout={layout} frame={frame} fps={fps}/>
+   <WorldInk enabled={cinematicFear} frame={frame}>
+    {set==="authored"?(authored&&<AuthoredSet spec={authored} t={frame/fps}/>):<Environment kind={set} night={night} inscription={inscription}/>}
+    <InteractionStage cast={litCast} layout={layout} frame={frame} fps={fps}/>
+   </WorldInk>
    <Atmosphere effects={effects} t={frame/fps}/>
    <CinematicLens keys={keys} frame={frame} fps={fps} direction={direction} cast={litCast} vehicles={layout?.vehicles} editorial_cuts={editorial_cuts}/>
   </ThreeCanvas>
