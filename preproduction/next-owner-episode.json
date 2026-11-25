@@ -1,7 +1,7 @@
 {
   "episode_id": "2026-11-25-grimes-sisters-1956-01-stickman-en",
   "storyboard": "storyboards/2026-11-25-grimes-sisters-1956-01-stickman-en.json",
-  "state": "storyboard_draft_pending_resource_preflight",
+  "state": "resource_preflight_requested",
   "owner_start_authorized": false,
   "publication_authorized": false,
   "target": {
@@ -24,5 +24,6 @@
     "https://www.cbsnews.com/chicago/news/grimes-sisters-murder/",
     "https://www.aetv.com/articles/murders-of-barbara-and-patricia-grimes",
     "https://people.com/grimes-sisters-vanished-elvis-movie-unsolved-murder-11706931"
-  ]
+  ],
+  "render_style": "stickman_2d"
 }

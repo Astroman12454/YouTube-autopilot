@@ -1,0 +1,28 @@
+name: ORYNAX — Grimes resource preflight only
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/orynax-grimes-resource-preflight.yml'
+      - 'storyboards/2026-11-25-grimes-sisters-1956-01-stickman-en.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install static Python dependencies
+        run: python -m pip install --disable-pip-version-check jsonschema pyyaml numpy pillow
+      - name: Check exact storyboard and existing resources, no media or credentials
+        env:
+          ORYNAX_KIT3D: "1"
+        run: |
+          python -m video_engine.preproduction_gate check storyboards/2026-11-25-grimes-sisters-1956-01-stickman-en.json --report /tmp/grimes-resources.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: grimes-resource-report
+          path: /tmp/grimes-resources.json

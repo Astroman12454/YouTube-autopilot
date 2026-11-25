@@ -90,7 +90,8 @@
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
-        "people"
+        "people",
+        "ae"
       ]
     },
     {
@@ -422,13 +423,13 @@
         "figures": [],
         "props": [],
         "brief": {
-          "primary_subject": "telephone"
+          "primary_subject": "phone"
         }
       },
       "visual_requirements": {
         "recipe": "telephone_desk",
         "props": [
-          "telephone"
+          "phone"
         ],
         "cast_ids": [],
         "actions": [],
@@ -448,7 +449,7 @@
               {
                 "function": "physical_detail",
                 "kind": "prop",
-                "id": "telephone",
+                "id": "phone",
                 "claim_id": "c03",
                 "trigger": "called"
               }
