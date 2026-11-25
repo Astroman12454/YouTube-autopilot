@@ -1,7 +1,7 @@
 {
-  "episode_id": "2026-11-25-grimes-sisters-1956-01-stickman-en",
-  "storyboard": "storyboards/2026-11-25-grimes-sisters-1956-01-stickman-en.json",
-  "state": "owner_private_regeneration_requested",
+  "episode_id": "2026-11-25-what-if-best-friend-serial-killer-01-en",
+  "storyboard": "storyboards/2026-11-25-what-if-best-friend-serial-killer-01-en.json",
+  "state": "owner_private_production_requested",
   "owner_start_authorized": true,
   "publication_authorized": false,
   "target": {
@@ -28,5 +28,7 @@
     "https://www.aetv.com/articles/murders-of-barbara-and-patricia-grimes",
     "https://people.com/grimes-sisters-vanished-elvis-movie-unsolved-murder-11706931"
   ],
-  "render_style": "stickman_2d"
+  "render_style": "stickman_2d",
+  "publish_authorized": false,
+  "notes": "One private fictional episode, exact preflight and renderer compilation required before paid narration or render."
 }

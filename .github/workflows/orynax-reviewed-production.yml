@@ -45,6 +45,8 @@ jobs:
           normal={"episode_id":ep,"confirm":"INICIAR","publish_authorized":False,"max_budget_usd":0.02}
           inline=request=={**normal,"episode_id":"2026-11-25-grimes-sisters-1956-01-stickman-en",
                            "mode":"owner_requested_inline_preflight","revision":"5d86143178cdff79298dc98c7fa8c8db521a2b01"}
+          inline=inline or request=={**normal,"episode_id":"2026-11-25-what-if-best-friend-serial-killer-01-en",
+                           "mode":"owner_requested_inline_preflight","revision":"94efb7f3698257d3b1888ddce4b1846fd67170e2"}
           if request!=normal and not inline:
               raise SystemExit("Invalid explicit private owner request")
           if not re.fullmatch(r"[a-z0-9][a-z0-9-]{4,100}-en",ep):
@@ -60,6 +62,8 @@ jobs:
               return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode("utf-8")).hexdigest()
           report=Path("preproduction")/(ep+".resources.json")
           receipt=Path("preproduction")/(ep+".start.json")
+          if inline and ep=="2026-11-25-what-if-best-friend-serial-killer-01-en" and sb.get("content_profile")!="fictional_simulation":
+              raise SystemExit("Fiction profile mismatch")
           if inline:
               # Explicit owner start: actual check occurs in this same job,
               # before npm, browser, voice, or render. No fake local receipt.
@@ -90,7 +94,7 @@ jobs:
           cache-dependency-path: video_engine/requirements.txt
       - name: Install Python dependencies
         run: python -m pip install -q -r video_engine/requirements.txt
-      - name: Check exact native resources before production (explicit Grimes request)
+      - name: Check exact native resources before production (explicit owner request)
         if: env.ORYNAX_INLINE_PREFLIGHT == '1'
         run: |
           set -euo pipefail

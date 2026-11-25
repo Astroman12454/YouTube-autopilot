@@ -1,5 +1,5 @@
 {
-  "state": "storyboard_authored_preflight_pending",
+  "state": "owner_private_production_requested",
   "episode_id": "2026-11-25-what-if-best-friend-serial-killer-01-en",
   "format": "cinematic_fear",
   "story_mode": "fictional_simulation",
@@ -248,7 +248,7 @@
     }
   ],
   "resource_review": {
-    "status": "authored_not_executed",
+    "status": "pending_runtime_preflight",
     "notes": [
       "Replaced unimplemented portrait/contact screen and birthday dressing with direct dialogue, physical telephone and empty-chair callback. Preserved betrayal and consequences.",
       "All requested rigs have existing native registrations; exact compilation, physical layout and measured voice must be checked."
@@ -265,5 +265,7 @@
     "ethical emotional conflict",
     "consequence and closing question"
   ],
-  "storyboard_path": "storyboards/2026-11-25-what-if-best-friend-serial-killer-01-en.json"
+  "storyboard_path": "storyboards/2026-11-25-what-if-best-friend-serial-killer-01-en.json",
+  "render_authorized": true,
+  "publish_authorized": false
 }

@@ -546,7 +546,7 @@ def check(sb: dict) -> dict:
     }
 
 
-def _explicit_grimes_request(sb: dict) -> bool:
+def _explicit_inline_request(sb: dict) -> bool:
     """Narrow exception: owner explicitly requested this one private regeneration.
     Never use a generic environment flag or a fabricated local review.
     """
@@ -559,9 +559,13 @@ def _explicit_grimes_request(sb: dict) -> bool:
         return False
     try:
         request=json.loads((ROOT.parent/"preproduction/production-request.json").read_text())
-        return (request=={"episode_id":"2026-11-25-grimes-sisters-1956-01-stickman-en","confirm":"INICIAR",
+        grimes={"episode_id":"2026-11-25-grimes-sisters-1956-01-stickman-en","confirm":"INICIAR",
                          "publish_authorized":False,"max_budget_usd":0.02,
                          "mode":"owner_requested_inline_preflight","revision":"5d86143178cdff79298dc98c7fa8c8db521a2b01"}
+        fiction={"episode_id":"2026-11-25-what-if-best-friend-serial-killer-01-en","confirm":"INICIAR",
+                 "publish_authorized":False,"max_budget_usd":0.02,
+                 "mode":"owner_requested_inline_preflight","revision":"94efb7f3698257d3b1888ddce4b1846fd67170e2"}
+        return ((request==grimes or (request==fiction and sb.get("content_profile")=="fictional_simulation"))
                 and sb.get("episode_id")==request["episode_id"]
                 and digest(sb)==digest(json.loads((ROOT.parent/"storyboards"/(request["episode_id"]+".json")).read_text())))
     except (OSError,ValueError,TypeError):
@@ -572,7 +576,7 @@ def authorize(sb: dict, report: dict, confirmation: str) -> dict:
     """Explicit action; a merely successful resource check is never START."""
     if confirmation != "INICIAR":
         raise ValueError("PREPRODUCTION_OWNER_CONFIRMATION_REQUIRED")
-    inline = _explicit_grimes_request(sb)
+    inline = _explicit_inline_request(sb)
     if os.environ.get("GITHUB_ACTIONS")=="true" and not inline:
         raise ValueError("PREPRODUCTION_LOCAL_APPROVAL_REQUIRED: create the reviewed receipt outside GitHub Actions before triggering production")
     fresh = check(sb)
@@ -641,7 +645,7 @@ def validate_launch(sb: dict, authorization_file: str | Path | None) -> dict:
     # even when a prior approval file exists.
     fresh = check(sb)
     origins={"local_review"}
-    if _explicit_grimes_request(sb):
+    if _explicit_inline_request(sb):
         origins.add("explicit_owner_inline_preflight")
     if auth.get("approval_origin") not in origins or auth.get("renderer_mode")!=fresh["renderer_mode"]:
         result["errors"]=["PREPRODUCTION_RENDERER_MISMATCH: a valid reviewed receipt for this renderer is required"]
