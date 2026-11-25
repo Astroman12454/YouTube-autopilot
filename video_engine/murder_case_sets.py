@@ -259,7 +259,7 @@ RECIPE_SPECS = {
                             it("cash_register", "mid", .67, .69),
                             it("window", "wall", .24, .65, .28)],
                            wall="tiles", floor="tile", fixture="window", fixture_x=.24),
-    "cinema_interior": room([it("cinema_seats", "mid", .53, .87),
+    "cinema_interior": room([it("cinema_seats", "back", .53, .87),
                              it("poster", "wall", .18, .6, .29),
                              it("door", "back", .86, .54)],
                             wall="paneled", floor="carpet", fixture="overhead", fixture_x=.52, when="night"),

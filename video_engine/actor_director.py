@@ -497,7 +497,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
                     distance = abs(x2-x)
                     if distance < .035:
                         return None
-                    walk_time=max(.8,distance/.10) if pair_walk else max(.35,distance/.13)
+                    walk_time=max(.35,distance/.13)
                     at = min(max(.08, onset+i*.08), max(.08,dur-walk_time-.10))
                     a.update(type="actor_walk", at=round(at,3), x2=x2,
                              dur=round(min(dur-at-.08,walk_time),3),

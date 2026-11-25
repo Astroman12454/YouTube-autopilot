@@ -1,11 +1,11 @@
 {
   "episode_id": "2026-11-25-grimes-sisters-1956-01-stickman-en",
   "storyboard": "storyboards/2026-11-25-grimes-sisters-1956-01-stickman-en.json",
-  "state": "owner_private_start_requested",
-  "owner_start_authorized": true,
+  "state": "regeneration_pending_local_review",
+  "owner_start_authorized": false,
   "publication_authorized": false,
   "target": {
-    "words": 114,
+    "words": 115,
     "words_per_second": 3,
     "estimated_speech_s": 38,
     "shot_s": 2,
@@ -19,14 +19,13 @@
     "Existing cinema_interior and theater_exterior recipes found in murder_case_sets.py; no new cinema generator required.",
     "Exact storyboard, props, animation delivery, camera framing, and sound requirements still need the existing static preproduction gate.",
     "No victim remains or speculative route, perpetrators, or death scene depicted.",
-    "Do not regenerate Bella or trigger rendering/voice here."
+    "Do not regenerate Bella or trigger rendering/voice here.",
+    "Previous no-render report 45594510765 identified slow paired walking and projected cinema seat collision. Corrected stride duration and separated auditorium seats from foreground visitor lane; local native review still required. No approval receipt has been issued."
   ],
   "sources": [
     "https://www.cbsnews.com/chicago/news/grimes-sisters-murder/",
     "https://www.aetv.com/articles/murders-of-barbara-and-patricia-grimes",
     "https://people.com/grimes-sisters-vanished-elvis-movie-unsolved-murder-11706931"
   ],
-  "render_style": "stickman_2d",
-  "preflight_run_id": 45575434228,
-  "preflight_head_sha": "2ac4806cf395ad6e590a9dfc3f96ee3eed8add47"
+  "render_style": "stickman_2d"
 }
