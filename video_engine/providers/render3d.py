@@ -37,6 +37,10 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
         # Valid v2 relationships are already inside narrative_v2, with
         # independent claim IDs checked by evidence_scenes.py.
         board["links"] = []
+        if isinstance(board.get("narrative_v2"),dict) and board["narrative_v2"].get("version")==2:
+            from ..evidence_motion import evidence_typing_tracks
+            board["narrative_v2"]={**board["narrative_v2"],
+                "typing_tracks":evidence_typing_tracks(board["narrative_v2"],job.duration_s)}
         board.update({"duration_s": job.duration_s, "shot_type": shot,
                       "lower_third": scene.get("lower_third"), "hook": bool(scene.get("_hook")),
                       "mood": job.extra.get("mood", "dread"), "hook_text": scene.get("_hook_text")})

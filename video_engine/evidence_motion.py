@@ -46,6 +46,96 @@ def document_key_frames(label: str, total: int, fact: int, fps: int = FPS) -> li
             for i, index in enumerate(indices)]
 
 
+def _display(value, limit):
+    text = str(value or "").strip()
+    return text[:limit-1].rstrip()+"…" if len(text)>limit else text
+
+
+def evidence_typing_tracks(data: dict, duration: float, fps: int = FPS) -> dict:
+    """Single authoring clock for the visible factual text and its key sounds.
+    The exact text and frame indices are passed to Remotion by build_props.
+    No additional media, no inferred facts, no changes to historical dates.
+    """
+    total = max(1, math.floor(max(duration,.1)*fps+.5))
+    f0,f1,f2 = [max(3,math.floor(total*r+.5)) for r in (.12,.38,.65)]
+    nodes = data.get("nodes") or []
+    relations = data.get("relations") or []
+    module = data.get("module")
+    timed = {(c.get("node_id"),c.get("claim_id")):c["frame"]
+             for c in data.get("narration_cues") or []
+             if isinstance(c,dict) and type(c.get("frame")) is int and 0<=c["frame"]<total}
+    def onset(n,fallback):
+        return timed.get((n.get("id"),n.get("claim_id")),fallback)
+    def relation_onset():
+        return next((c["frame"] for c in data.get("narration_cues") or []
+                     if c.get("relation_id") is not None and type(c.get("frame")) is int
+                     and 0<=c["frame"]<total),f2)
+    fields=[]
+    def add(key,value,limit,start):
+        text=_display(value,limit)
+        indices=[i for i,ch in enumerate(text) if not ch.isspace()]
+        if indices:
+            fields.append((max(0,start),key,text,indices))
+    def node(n,start,limit=90,value=None):
+        add(n["id"],n.get("label") if value is None else value,limit,start)
+    if module=="timeline_build":
+        ordered=sorted(nodes,key=lambda n:(n.get("meta") or {}).get("order",999))[:4]
+        for n,default in zip(ordered,timeline_reveal_frames(total,len(ordered))):
+            start=onset(n,default)+7
+            add(n["id"]+":date",(n.get("meta") or {}).get("date_label"),24,start)
+            node(n,start,105)
+    elif module=="document_reveal" and nodes:
+        n=nodes[0];node(n,onset(n,f1)+3,95)
+    elif module in ("call_trace","object_reveal") and nodes:
+        n=nodes[0];node(n,onset(n,f0)+6)
+    elif module=="map_route":
+        for i,n in enumerate(nodes[:3]):
+            node(n,onset(n,f0+i*13)+6,54,(n.get("meta") or {}).get("place_label") or n.get("label"))
+    elif module=="distance_fact" and nodes:
+        n=nodes[0];start=onset(n,f1)+6;meta=n.get("meta") or {}
+        for key in ("from_label","to_label","distance_label"):
+            add(n["id"]+":"+key,meta.get(key),32,start)
+        node(n,start,130)
+    elif module=="layout_explain":
+        for i,n in enumerate(nodes[:3]):
+            node(n,onset(n,f0+i*12)+6,50)
+        rel=next((r for r in relations if r.get("type")=="spatial_relation"),None)
+        if rel:add("relation",rel.get("label"),75,relation_onset()+6)
+    elif module in ("real_connection_board","contradiction_compare"):
+        for i,n in enumerate(nodes[:2]):
+            node(n,onset(n,(f0,f1)[i])+6)
+        rel=next((r for r in relations if r.get("type") in (("contradicts",) if module=="contradiction_compare" else ("calls","message_about","same_address","same_document","located_in","reported_by","mentioned_in","present_at"))),None)
+        if rel:add("relation",rel.get("topic") or rel.get("label") if module=="contradiction_compare" else rel.get("label"),65 if module=="contradiction_compare" else 75,relation_onset()+6)
+    elif module=="media_escalation":
+        for i,n in enumerate(sorted(nodes,key=lambda n:(n.get("meta") or {}).get("order",999))[:3]):
+            node(n,onset(n,f0+i*13)+6,64)
+    elif module=="unsolved_questions":
+        seen=set();shown=[]
+        for n in nodes[:4]:
+            key=" ".join(_display(n.get("label"),90).lower().split())
+            if key and key not in seen:
+                seen.add(key);shown.append(n)
+        for i,n in enumerate(shown[:3]):
+            node(n,onset(n,max(1,f0-4) if i==0 else f1+(i-1)*10)+6)
+    # Stable sort preserves dates before their facts when they share an onset.
+    fields.sort(key=lambda f:f[0])
+    tracks={};cursor=0
+    end=max(0,total-1-math.floor(.85*fps+.5))
+    for i,(requested,key,text,indices) in enumerate(fields):
+        remaining=sum(len(f[3]) for f in fields[i:])
+        # In a constrained scene, compress progressively, never omit letters.
+        # Respect the spoken cue even if a legacy scene lacks its reading hold.
+        start=min(total-1,max(requested,cursor))
+        limit=max(start,end)
+        span=min(math.floor((len(indices)-1)*fps/15+.5),
+                 max(0,math.floor((limit-start)*len(indices)/max(1,remaining))))
+        frames=[start+math.floor(j*span/max(1,len(indices)-1)+.5)
+                for j in range(len(indices))]
+        tracks[key]={"text":text,"keys":[{"frame":f,"index":idx} for f,idx in zip(frames,indices)]}
+        cursor=frames[-1]+1
+    return tracks
+
+
 def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
     board = scene.get("board") or {}
     family = board.get("evidence_family")
@@ -113,11 +203,7 @@ def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
             fact = node_frame(nodes[0], f1)
             emit(max(0, fact-10) if timed else f0, "paper", .11)
             emit(fact, "pin", .035)  # subtle accent at the first visible key
-            label = str(nodes[0].get("label") or "").strip()[:95]
-            for frame, index in document_key_frames(label, total, fact, fps):
-                if 0 <= frame < total:
-                    events.append({"frame":frame,"at":frame/fps,"sound":"typewriter_key",
-                                   "gain":.55,"seed":ord(label[index])+index})
+            # Typing is planned globally below, including this document.
         elif module == "call_trace":
             call = node_frame(nodes[0], f0)
             emit(call, "paper", .08)
@@ -137,9 +223,18 @@ def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
             for i, n in enumerate(nodes[:3]):
                 default = max(1, f0 - 4) if i == 0 else f1 + (i-1)*10
                 emit(node_frame(n, default), "pin", .08)
-        # A document may legitimately have up to 95 separate key events.
-        # Never truncate the typing track with the generic UI accent limit.
-        return sorted(events if module == "document_reveal" else events[:24], key=lambda x: x["frame"])
+        # The same precomputed tracks are passed to the visual renderer.
+        keys=[]
+        for track in evidence_typing_tracks(v2,duration,fps).values():
+            for key in track["keys"]:
+                frame,index=key["frame"],key["index"]
+                keys.append({"frame":frame,"at":frame/fps,"sound":"typewriter_key",
+                             "gain":.46,"seed":ord(track["text"][index])+index})
+        # Multiple glyphs in a cramped legacy shot must not clip the mix.
+        counts={}
+        for key in keys:counts[key["frame"]]=counts.get(key["frame"],0)+1
+        for key in keys:key["gain"]/=max(1,counts[key["frame"]])**.5
+        return sorted(events[:24]+keys,key=lambda x:x["frame"])
     if family not in FAMILIES:
         return []
     count_frames = max(1, round(max(duration, .1) * fps))

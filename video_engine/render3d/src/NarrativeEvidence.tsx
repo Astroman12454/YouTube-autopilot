@@ -55,6 +55,7 @@ export type NarrativeEvidenceData = {
   relations: EvidenceRelation[];
   disclosure: string;
   draw_route?: boolean;
+  typing_tracks?: Record<string,{text:string;keys:{frame:number;index:number}[]}>;
   // Frame-exact, verified Whisper cues from narration_choreography.py.
   narration_cues?: {node_id?:string;relation_id?:string;frame:number;claim_id:string;function:string}[];
 };
@@ -209,6 +210,19 @@ function Shell({data,children,f}: {data:NarrativeEvidenceData;children:React.Rea
     <div style={{position:"absolute",left:80,top:1760,width:900,height:2,background:"#4b6671"}}/>
   </AbsoluteFill>;
 }
+// The provider compiles these exact characters and frames in Python. The
+// audio mixer consumes the same tracks. Static fallback is only for direct
+// component previews outside the normal provider.
+function TypedFact({data,id,fallback}:{data:NarrativeEvidenceData;id:string;fallback:string}){
+  const frame=useCurrentFrame();
+  const track=data.typing_tracks?.[id];
+  if(!track)return <>{fallback}</>;
+  const chars=Array.from(track.text);
+  let shown=0;
+  for(const key of track.keys){if(key.frame>frame)break;shown=key.index+1;}
+  if(track.keys.length&&frame>=track.keys[track.keys.length-1].frame)shown=chars.length;
+  return <><span>{chars.slice(0,shown).join("")}</span><span style={{visibility:"hidden"}}>{chars.slice(shown).join("")}</span></>;
+}
 const itemLabel=(n:EvidenceNode)=>nText(n.label,90);
 const mainNodes=(d:NarrativeEvidenceData)=>d.nodes.slice(0,4);
 // A cue can only address an existing sourced node; old storyboards retain
@@ -265,10 +279,7 @@ export const TimelineBuild:React.FC<Props>=({data})=>{
       timeline.to(selector(`[data-card="${i}"]`), {borderColor: copper,
         boxShadow: "0 0 0 2px #e9aa6744, 0 22px 70px #000a",
         duration: sec(8), ease: "power1.out"}, t+sec(4));
-      timeline.from(selector(`[data-date="${i}"]`), {opacity: 0, letterSpacing: "14px",
-        duration: sec(14), ease: "power3.out"}, t+sec(3));
-      timeline.from(selector(`[data-text="${i}"]`), {y: 22, opacity: 0,
-        duration: sec(12), ease: "power3.out"}, t+sec(6));
+      // Text has its own frame-exact typing track; avoid a competing fade.
     });
     // At the end, gently clear the accent borders while every date stays up.
     timeline.to(selector("[data-card]"), {borderColor: "#416170",
@@ -296,8 +307,8 @@ export const TimelineBuild:React.FC<Props>=({data})=>{
         overflowWrap:"anywhere"}}>
         {date(n)?<div data-date={i} style={{fontFamily:mono,textTransform:"uppercase",
           letterSpacing:"2.5px",fontSize:30,fontWeight:800,color:"#995c36",
-          marginBottom:16}}>{nText(date(n),70)}</div>:null}
-        <div data-text={i}>{nText(n.label,105)}</div>
+          marginBottom:16}}><TypedFact data={data} id={n.id+":date"} fallback={date(n)}/></div>:null}
+        <div data-text={i}><TypedFact data={data} id={n.id} fallback={nText(n.label,105)}/></div>
       </div>)}
     </div>
     {/* No redundant paragraph at the bottom: keep all dated findings readable. */}
@@ -362,7 +373,7 @@ export const MapRoute:React.FC<Props>=({data})=>{
       y={lakeBodomContext?(i===0?635:1155):(pos.y+35)} w={lakeBodomContext?410:440} h={154} small
       frame={f} start={nodeRevealFrame(data,p,marks[0]+i*13)}>
       <Line text={"PLACE "+(i+1)} color={cyan} size={20}/>
-      {nText(p.meta?.place_label||p.label,54)}
+      <TypedFact data={data} id={p.id} fallback={nText(p.meta?.place_label||p.label,54)}/>
     </Card>;})}
     <Caption data={data} f={f} start={captionRevealFrame(data,marks[2])}/>
   </Shell>;
@@ -390,11 +401,11 @@ export const DistanceFact:React.FC<Props>=({data})=>{
     </div>
     <Card frame={f} start={t} x={110} y={550} w={370} h={235} small fontSize={35}>
       <Line text="REFERENCE A" color={cyan} size={19}/>
-      {from}
+      <TypedFact data={data} id={n.id+":from_label"} fallback={from}/>
     </Card>
     <Card frame={f} start={t} x={598} y={550} w={370} h={235} small fontSize={35}>
       <Line text="REFERENCE B" color={cyan} size={19}/>
-      {to}
+      <TypedFact data={data} id={n.id+":to_label"} fallback={to}/>
     </Card>
     <svg width={W} height={H} style={{position:"absolute",inset:0}}>
       <circle cx={265} cy={910} r={24} fill={cyan} opacity={appear}/>
@@ -408,7 +419,7 @@ export const DistanceFact:React.FC<Props>=({data})=>{
     <div style={{position:"absolute",left:120,top:1050,width:840,
       fontFamily:sans,fontWeight:900,fontSize:76,lineHeight:1.08,textAlign:"center",
       color:paper,opacity:appear,letterSpacing:-2}}>
-      {distance}
+      <TypedFact data={data} id={n.id+":distance_label"} fallback={distance}/>
     </div>
     <div style={{position:"absolute",left:140,top:1255,width:800,
       textAlign:"center",fontFamily:mono,fontSize:29,color:muted,
@@ -419,7 +430,7 @@ export const DistanceFact:React.FC<Props>=({data})=>{
     <div style={{position:"absolute",left:130,top:1490,width:820,
       fontFamily:sans,fontSize:30,lineHeight:1.35,color:paper,
       textAlign:"center",opacity:appear}}>
-      {nText(n.label,130)}
+      <TypedFact data={data} id={n.id} fallback={nText(n.label,130)}/>
     </div>
   </Shell>;
 };
@@ -464,7 +475,7 @@ export const DocumentReveal:React.FC<Props>=({data})=>{
         STREET DID NOT EXIST · VERIFIED</div>:null}
       <div style={{fontFamily:mono,fontSize:label.length>82?49:56,color:ink,fontWeight:700,lineHeight:1.24,
         overflowWrap:"anywhere",whiteSpace:"pre-wrap"}}>
-        <span>{chars.slice(0,shown).join("")}</span><span style={{visibility:"hidden"}}>{chars.slice(shown).join("")}</span>
+        {data.typing_tracks?.[n.id]?<TypedFact data={data} id={n.id} fallback={label}/>:<><span>{chars.slice(0,shown).join("")}</span><span style={{visibility:"hidden"}}>{chars.slice(shown).join("")}</span></>}
       </div>
       {ref(n)?<div style={{marginTop:55,fontFamily:mono,fontSize:26,color:"#765a48"}}>{ref(n)}</div>:null}
       <div style={{position:"absolute",bottom:45,left:80,fontFamily:mono,fontSize:19,color:"#826d58"}}>
@@ -512,7 +523,7 @@ export const CallTrace:React.FC<Props>=({data})=>{
                 width={330-i*55} height={13} fill="#a2a19a" opacity={pulse}/>)}</g>}
         </g>}
       </svg>
-      <div style={{fontSize:56,fontWeight:800,marginTop:25,lineHeight:1.18}}>{itemLabel(n)}</div>
+      <div style={{fontSize:56,fontWeight:800,marginTop:25,lineHeight:1.18}}><TypedFact data={data} id={n.id} fallback={itemLabel(n)}/></div>
       {chan==="TELEPHONE"?<div style={{fontFamily:mono,fontSize:21,letterSpacing:2.5,
         color:"#b5c8ce",marginTop:35}}>HISTORICAL ACCOUNT · NO AUDIO RECREATION</div>:null}
     </Card>
@@ -557,7 +568,7 @@ export const ObjectReveal:React.FC<Props>=({data})=>{
         <path d={"M "+(540-112*focus)+" 455 H "+(540+112*focus)} stroke={copper} strokeWidth={5}/>
       </svg>
       <div style={{padding:"0 46px",marginTop:-30,fontFamily:sans,fontSize:51,fontWeight:800,color:paper,
-        lineHeight:1.15,overflowWrap:"anywhere",opacity:up}}>{itemLabel(n)}</div>
+        lineHeight:1.15,overflowWrap:"anywhere",opacity:up}}><TypedFact data={data} id={n.id} fallback={itemLabel(n)}/></div>
       <div style={{fontFamily:mono,fontSize:19,color:muted,padding:"24px 46px"}}>
         SYMBOLIC OBJECT · NOT A REPLICA
       </div>
@@ -578,20 +589,18 @@ export const LayoutExplain:React.FC<Props>=({data})=>{
         return <g key={n.id} opacity={v}>
           <rect x={x} y={y} width={390} height={280} rx={13} fill="#233e4a" stroke={copper} strokeWidth={8}/>
           <path d={"M "+(x+18)+" "+(y+18)+" H "+(x+372)+" V "+(y+262)} stroke="#5b8192" strokeWidth={3} fill="none"/>
-          {wrapLabel(n.label,17,3).map((piece,j)=>
-            <text key={j} x={x+195} y={y+104+j*58}
-              fontFamily={sans} textAnchor="middle"
-              fontSize={32} fontWeight={800} fill={paper}>
-              {piece}
-            </text>
-          )}
+          <foreignObject x={x+25} y={y+54} width={340} height={205}>
+            <div style={{display:"flex",alignItems:"center",justifyContent:"center",height:"100%",fontFamily:sans,fontWeight:800,fontSize:32,color:paper,textAlign:"center",lineHeight:1.22,overflowWrap:"anywhere"}}>
+              <div><TypedFact data={data} id={n.id} fallback={nText(n.label,50)}/></div>
+            </div>
+          </foreignObject>
         </g>;
       })}
     </svg>
     {relation?<Card x={154} y={1170} w={775} h={137} frame={f} start={relationRevealFrame(data,marks[2])} small
       border={copper} bg="#2c3940">
       <Line text="DOCUMENTED SPATIAL LINK" color={copper} size={21}/>
-      {nText(relation.label,75)}
+      <TypedFact data={data} id="relation" fallback={nText(relation.label,75)}/>
     </Card>:null}
     <Caption data={data} f={f} start={captionRevealFrame(data,marks[2])}/>
   </Shell>;
@@ -614,11 +623,11 @@ export const RealConnectionBoard:React.FC<Props>=({data})=>{
   return <Shell data={data} f={f}>
     <Card x={95} y={450} w={890} h={265} frame={f} start={nodeRevealFrame(data,nodes[0],marks[0])}>
       <Line text="DOCUMENTED FACT 01" color={cyan} size={25}/>
-      {itemLabel(nodes[0])}
+      <TypedFact data={data} id={nodes[0].id} fallback={itemLabel(nodes[0])}/>
     </Card>
     <Card x={95} y={1010} w={890} h={265} frame={f} start={nodeRevealFrame(data,nodes[1],marks[1])}>
       <Line text="DOCUMENTED FACT 02" color={cyan} size={25}/>
-      {itemLabel(nodes[1])}
+      <TypedFact data={data} id={nodes[1].id} fallback={itemLabel(nodes[1])}/>
     </Card>
     <svg width={W} height={H} style={{position:"absolute",inset:0}}>
       <path d={"M 540 738 L 540 "+(738+252*t)} stroke={copper}
@@ -627,7 +636,7 @@ export const RealConnectionBoard:React.FC<Props>=({data})=>{
     <div style={{position:"absolute",top:817,left:218,width:645,textAlign:"center",
       background:"#142b38",border:"2px solid "+copper,borderRadius:11,padding:"22px 28px",
       opacity:t,fontSize:40,fontFamily:sans,fontWeight:800,color:"#ffe7bf"}}>
-      {nText(r?.label,75)}
+      <TypedFact data={data} id="relation" fallback={nText(r?.label,75)}/>
     </div>
     <Caption data={data} f={f} start={captionRevealFrame(data,marks[2])}/>
   </Shell>;
@@ -639,16 +648,16 @@ export const ContradictionCompare:React.FC<Props>=({data})=>{
   return <Shell data={data} f={f}>
     <Card x={78} y={485} w={449} h={625} frame={f} start={nodeRevealFrame(data,nodes[0],marks[0])} bg="#243b43" border={cyan}>
       <Line text={ref(nodes[0])||"ACCOUNT A"} color={cyan} size={22}/>
-      <div style={{marginTop:50,fontSize:48,lineHeight:1.2}}>{itemLabel(nodes[0])}</div>
+      <div style={{marginTop:50,fontSize:48,lineHeight:1.2}}><TypedFact data={data} id={nodes[0].id} fallback={itemLabel(nodes[0])}/></div>
     </Card>
     <Card x={548} y={485} w={449} h={625} frame={f} start={nodeRevealFrame(data,nodes[1],marks[1])} bg="#443336" border={rust}>
       <Line text={ref(nodes[1])||"ACCOUNT B"} color="#e9a6a0" size={22}/>
-      <div style={{marginTop:50,fontSize:48,lineHeight:1.2}}>{itemLabel(nodes[1])}</div>
+      <div style={{marginTop:50,fontSize:48,lineHeight:1.2}}><TypedFact data={data} id={nodes[1].id} fallback={itemLabel(nodes[1])}/></div>
     </Card>
     <Card x={135} y={1170} w={810} h={152} frame={f} start={relationRevealFrame(data,marks[2])}
       small bg="#322e38" border={rust}>
       <Line text="SPECIFIC DOCUMENTED DISCREPANCY" color={rust} size={20}/>
-      {nText(r?.topic || r?.label,65)}
+      <TypedFact data={data} id="relation" fallback={nText(r?.topic || r?.label,65)}/>
     </Card>
     <Caption data={data} f={f} start={captionRevealFrame(data,marks[2])}/>
   </Shell>;
@@ -670,7 +679,7 @@ export const MediaEscalation:React.FC<Props>=({data})=>{
         </div>
         <div style={{height:5,background:"#7e6e58",margin:"18px 0 23px"}}/>
         <div style={{fontFamily:sans,fontWeight:900,fontSize:39,color:ink,lineHeight:1.13}}> 
-          {nText(n.label,64)}
+          <TypedFact data={data} id={n.id} fallback={nText(n.label,64)}/>
         </div>
         <div style={{marginTop:15,color:"#6a625a",fontFamily:mono,fontSize:20}}> 
           {date(n) || "DATED SOURCE REQUIRED"}
@@ -704,7 +713,7 @@ export const UnsolvedQuestions:React.FC<Props>=({data})=>{
         i===0 ? Math.max(1,marks[0]-4) : marks[1]+(i-1)*10)} small fontSize={38}
       border="#4d727c" bg="#1c3441">
       <Line text={"UNANSWERED "+(i+1)} color={copper} size={18}/>
-      {itemLabel(n)}
+      <TypedFact data={data} id={n.id} fallback={itemLabel(n)}/>
     </Card>)}
     <Caption data={data} f={f} start={captionRevealFrame(data,marks[2])}/>
   </Shell>;

@@ -89,7 +89,8 @@ owner release approval stay separate.
    ```
    Only catalogue types; ≤2 actions per shot, ≥0.9 s apart; no action more than 3× per video; never the same camera
    pattern twice in a row; `date_stamp.text` only from the shot's `lower_third`.
-5. **Rhythm targets.** Something meaningful changes every ~1–3 s (action, reveal, cut) — not a rule to force.
+5. **Permanent visual defaults (all future episodes).** Source-compiled evidence modules automatically type factual text with frame-synchronized mechanical keys, retaining a complete reading hold wherever timing permits. Do not type ornamental headings, legal disclosures or repeat the narrator as a second paragraph. Dates, calls, timelines, press and case facts use the same evidence clock, not separate random sound tracks. Cast identity/age/presentation, meaningful physical actions and relevant objects must be planned for every reconstruction. Check the compiled shot plan before starting GitHub Actions, not by producing test clips.
+6. **Rhythm targets.** Something meaningful changes every ~1–3 s (action, reveal, cut) — not a rule to force.
    First second: strongest image + hook title; mid-video: a re-hook (reveal); last shot: open or conclusive ending.
 
 ## Do not

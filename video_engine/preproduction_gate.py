@@ -236,6 +236,7 @@ def check(sb: dict) -> dict:
                     # starting any runner or paid voice. This is the same
                     # compiled data used by the compositor, not a new test.
                     from .editorial_pacing import cut_frames
+                    from .evidence_motion import evidence_typing_tracks
                     planned_shots=[]
                     for shot in native_preview["scenes"]:
                         sid=shot["scene_id"]
@@ -269,6 +270,8 @@ def check(sb: dict) -> dict:
                             "set_pieces":(props.get("authored") or {}).get("pieces",[]),
                             "camera_keys":props.get("camera",[]),
                             "evidence":shot.get("narrative_evidence"),
+                            "evidence_typing":evidence_typing_tracks(
+                                (shot.get("board") or {}).get("narrative_v2") or {},seconds),
                             "sound_events":(shot.get("animation") or {}).get("sfx",[]),
                             "takes":takes})
                     motion_preflight["production_shot_plan"]=planned_shots
