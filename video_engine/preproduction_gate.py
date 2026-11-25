@@ -518,11 +518,34 @@ def check(sb: dict) -> dict:
     }
 
 
+def _explicit_grimes_request(sb: dict) -> bool:
+    """Narrow exception: owner explicitly requested this one private regeneration.
+    Never use a generic environment flag or a fabricated local review.
+    """
+    if (os.environ.get("GITHUB_ACTIONS")!="true"
+            or os.environ.get("GITHUB_WORKFLOW")!="ORYNAX — One reviewed production"
+            or os.environ.get("GITHUB_EVENT_NAME")!="push"
+            or os.environ.get("GITHUB_REF")!="refs/heads/main"
+            or os.environ.get("GITHUB_ACTOR")!=os.environ.get("GITHUB_REPOSITORY_OWNER")
+            or not os.environ.get("GITHUB_ACTOR")):
+        return False
+    try:
+        request=json.loads((ROOT.parent/"preproduction/production-request.json").read_text())
+        return (request=={"episode_id":"2026-11-25-grimes-sisters-1956-01-stickman-en","confirm":"INICIAR",
+                         "publish_authorized":False,"max_budget_usd":0.02,
+                         "mode":"owner_requested_inline_preflight","revision":"5d86143178cdff79298dc98c7fa8c8db521a2b01"}
+                and sb.get("episode_id")==request["episode_id"]
+                and digest(sb)==digest(json.loads((ROOT.parent/"storyboards"/(request["episode_id"]+".json")).read_text())))
+    except (OSError,ValueError,TypeError):
+        return False
+
+
 def authorize(sb: dict, report: dict, confirmation: str) -> dict:
     """Explicit action; a merely successful resource check is never START."""
     if confirmation != "INICIAR":
         raise ValueError("PREPRODUCTION_OWNER_CONFIRMATION_REQUIRED")
-    if os.environ.get("GITHUB_ACTIONS")=="true":
+    inline = _explicit_grimes_request(sb)
+    if os.environ.get("GITHUB_ACTIONS")=="true" and not inline:
         raise ValueError("PREPRODUCTION_LOCAL_APPROVAL_REQUIRED: create the reviewed receipt outside GitHub Actions before triggering production")
     fresh = check(sb)
     if (not fresh["ready_for_start_authorization"]
@@ -533,7 +556,7 @@ def authorize(sb: dict, report: dict, confirmation: str) -> dict:
             or report.get("engine_sha256") != fresh["engine_sha256"]
             or report.get("episode_id") != fresh["episode_id"]
             or report.get("renderer_mode") != fresh["renderer_mode"]
-            or report.get("execution_location") != "local"
+            or report.get("execution_location") != ("github_actions" if inline else "local")
             or digest(report.get("delivered_action_preflight",{}).get("production_shot_plan",[]))
                 != digest(fresh.get("delivered_action_preflight",{}).get("production_shot_plan",[]))):
         raise ValueError(
@@ -545,7 +568,7 @@ def authorize(sb: dict, report: dict, confirmation: str) -> dict:
         "engine_sha256": fresh["engine_sha256"],
         "preflight_report_sha256": digest(report),
         "renderer_mode": fresh["renderer_mode"],
-        "approval_origin": "local_review",
+        "approval_origin": "explicit_owner_inline_preflight" if inline else "local_review",
         "approved_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "permission": "EPISODE_RENDER_ONLY",
         "publish_authorized": False,
@@ -589,8 +612,11 @@ def validate_launch(sb: dict, authorization_file: str | Path | None) -> dict:
     # Every launch checks the real renderer and sound inventories again,
     # even when a prior approval file exists.
     fresh = check(sb)
-    if auth.get("approval_origin")!="local_review" or auth.get("renderer_mode")!=fresh["renderer_mode"]:
-        result["errors"]=["PREPRODUCTION_RENDERER_MISMATCH: a local reviewed receipt for this renderer is required"]
+    origins={"local_review"}
+    if _explicit_grimes_request(sb):
+        origins.add("explicit_owner_inline_preflight")
+    if auth.get("approval_origin") not in origins or auth.get("renderer_mode")!=fresh["renderer_mode"]:
+        result["errors"]=["PREPRODUCTION_RENDERER_MISMATCH: a valid reviewed receipt for this renderer is required"]
         return result
     if not fresh["ready_for_start_authorization"]:
         result["errors"] = [

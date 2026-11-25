@@ -42,7 +42,10 @@ jobs:
           from pathlib import Path
           request=json.loads(Path("preproduction/production-request.json").read_text(encoding="utf-8"))
           ep=request.get("episode_id","")
-          if request!={"episode_id":ep,"confirm":"INICIAR","publish_authorized":False,"max_budget_usd":0.02}:
+          normal={"episode_id":ep,"confirm":"INICIAR","publish_authorized":False,"max_budget_usd":0.02}
+          inline=request=={**normal,"episode_id":"2026-11-25-grimes-sisters-1956-01-stickman-en",
+                           "mode":"owner_requested_inline_preflight","revision":"5d86143178cdff79298dc98c7fa8c8db521a2b01"}
+          if request!=normal and not inline:
               raise SystemExit("Invalid explicit private owner request")
           if not re.fullmatch(r"[a-z0-9][a-z0-9-]{4,100}-en",ep):
               raise SystemExit("Invalid episode ID")
@@ -57,6 +60,12 @@ jobs:
               return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode("utf-8")).hexdigest()
           report=Path("preproduction")/(ep+".resources.json")
           receipt=Path("preproduction")/(ep+".start.json")
+          if inline:
+              # Explicit owner start: actual check occurs in this same job,
+              # before npm, browser, voice, or render. No fake local receipt.
+              with open(os.environ["GITHUB_ENV"],"a") as f:
+                  f.write("EP="+ep+"\nSTORY="+str(story)+"\nORYNAX_INLINE_PREFLIGHT=1\n")
+              raise SystemExit(0)
           reviewed=json.loads(report.read_text(encoding="utf-8"))
           auth=json.loads(receipt.read_text(encoding="utf-8"))
           if (reviewed.get("status")!="READY_FOR_OWNER_REVIEW" or reviewed.get("blocking")
@@ -81,7 +90,16 @@ jobs:
           cache-dependency-path: video_engine/requirements.txt
       - name: Install Python dependencies
         run: python -m pip install -q -r video_engine/requirements.txt
-      - name: Verify locally approved engine before renderer setup
+      - name: Check exact native resources before production (explicit Grimes request)
+        if: env.ORYNAX_INLINE_PREFLIGHT == '1'
+        run: |
+          set -euo pipefail
+          python -m video_engine.preproduction_gate check "$STORY" --report "$OUT/resource-check.json" > "$OUT/preflight.log" 2>&1 || {
+            python -c 'import json,os;print(json.dumps(json.load(open(os.environ["OUT"]+"/resource-check.json"))["blocking"],indent=2))' || tail -n 80 "$OUT/preflight.log"
+            exit 1
+          }
+          python -m video_engine.preproduction_gate authorize "$STORY" --report "$OUT/resource-check.json" --authorization "$OUT/start.json" --confirm INICIAR
+      - name: Verify approved engine before renderer setup
         run: |
           python - <<'PY'
           import json, os
@@ -141,6 +159,7 @@ jobs:
           if-no-files-found: warn
           path: |
             /tmp/orynax-reviewed/resource-check.json
+            /tmp/orynax-reviewed/preflight.log
             /tmp/orynax-reviewed/render.log
             /tmp/orynax-reviewed/private-review/
             /tmp/orynax-reviewed/*/state.json

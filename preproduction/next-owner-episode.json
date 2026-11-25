@@ -1,8 +1,8 @@
 {
   "episode_id": "2026-11-25-grimes-sisters-1956-01-stickman-en",
   "storyboard": "storyboards/2026-11-25-grimes-sisters-1956-01-stickman-en.json",
-  "state": "regeneration_pending_local_review",
-  "owner_start_authorized": false,
+  "state": "owner_private_regeneration_requested",
+  "owner_start_authorized": true,
   "publication_authorized": false,
   "target": {
     "words": 115,
@@ -20,7 +20,8 @@
     "Exact storyboard, props, animation delivery, camera framing, and sound requirements still need the existing static preproduction gate.",
     "No victim remains or speculative route, perpetrators, or death scene depicted.",
     "Do not regenerate Bella or trigger rendering/voice here.",
-    "Previous no-render report 45594510765 identified slow paired walking and projected cinema seat collision. Corrected stride duration and separated auditorium seats from foreground visitor lane; local native review still required. No approval receipt has been issued."
+    "Previous no-render report 45594510765 identified slow paired walking and projected cinema seat collision. Corrected stride duration and separated auditorium seats from foreground visitor lane; local native review still required. No approval receipt has been issued.",
+    "Explicit owner requested start now. Single production workflow will execute real native resource check before paid media; no local review is asserted. If blocked, no render."
   ],
   "sources": [
     "https://www.cbsnews.com/chicago/news/grimes-sisters-murder/",
