@@ -1,0 +1,10 @@
+# ORYNAX illustrated 2D production foundation
+Reference analysis: original owner-provided vertical illustration. Distinguish it from the older round-headed kit: human-proportioned actors, readable expressions, stable room geometry, multiple camera framings, close-up clues, progressive writing, delayed reflections, localized lights and a closing visual callback. This code uses independently authored art; do not copy the reference characters, script, soundtrack, or watermark.
+
+## Current implementation
+- CPU Canvas 2D composition and sequential streaming to FFmpeg. No Three.js, headless Chromium, WebGL or intermediate JPEG files.
+- Named cast, stage layers, independent camera and world transforms, per-property keyframes, actor faces and articulated arms, hand-attached assets, source-linked delayed reflections, progressive documents, lights and deterministic particles.
+- Any story is authored as a project JSON with fps=30, frames, cast, sets, shots, optional assets and pre-mixed audio. Each shot references a persistent set; change the camera instead of relocating actors. Artwork and props are local files. Assets must be produced or sourced before rendering.
+- Current rig is a procedural foundation, not a verified visual match. Need custom multi-view illustrated artwork, background art, natural dialogue/locomotion choreography and a complete rendered episode before promotion. No automatic generation of arbitrary assets yet. No automatic publication or render trigger.
+- Preserve ORYNAX's US English narration, about 3 words/s, no burned captions. Compose Foley on actual event frames, use the existing audio editor for the premix. The runner accepts a single premixed audio file; it does not itself create narration, music or effects.
+- Run `npm install --no-audit --no-fund`, `node --test engine.test.mjs`, then only for an approved project `node render.mjs /path/project.json /path/output.mp4 INICIAR`. Requires Node 22 and FFmpeg. Use 576x1024 for authoring coordinates and 1080x1920 output by default. Rendering runtime and image quality are not benchmarked.
