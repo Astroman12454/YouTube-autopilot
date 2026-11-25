@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {gesturePose,transportStages,objectiveLayers} from './performance_language.mjs';
+test('gesture moves smoothly from neutral and preserves explicitly authored hand targets',()=>{assert.equal(gesturePose({action:'celebrate'},0).rightHand[1],118);assert.equal(gesturePose({action:'celebrate'},30).rightHand[1],-2);assert.deepEqual(gesturePose({action:'drink',rightHand:[1,2]},30).rightHand,[1,2]);assert.ok(gesturePose({action:'drive'},30).seated)});
+test('check marks appear at authored time',()=>{const s=objectiveLayers({items:[{label:'Call home',doneAt:20}]},100,150);assert.equal(s.layers.at(-1).from,120)});
+test('three transport sets and six original assets',()=>{const l=transportStages({assets:{},files:{},sets:{}});assert.equal(Object.keys(l.files).length,6);assert.equal(Object.keys(l.sets).length,3);assert.ok(l.assets.prop_bus);assert.ok(l.sets.bus_interior.slots.left)});

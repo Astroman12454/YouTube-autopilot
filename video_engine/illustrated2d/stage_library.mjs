@@ -1,3 +1,4 @@
+import {transportStages} from './performance_language.mjs';
 import {marketStage} from './simulation_language.mjs';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
@@ -40,7 +41,7 @@ function buildStageCatalog(){
  interview:{background:"set_interview",slots:{center:{x:288,y:435,scale:1.2},left:{x:170,y:435,scale:1.2},right:{x:405,y:435,scale:1.2}},focus:{table:[288,650,1.35],left:[170,490,1.65],right:[405,490,1.65]},props:[["chair_l","prop_chair",121,555,95,180,-1],["chair_r","prop_chair",357,555,95,180,-1],["table","prop_table",114,650,348,232,1],["book","prop_book",250,660,65,50,2]]},
  street:{background:"set_street",slots:{center:{x:288,y:470,scale:1.1},left:{x:155,y:490,scale:1.05},right:{x:425,y:490,scale:1.05}},focus:{street:[288,520,1.2]},props:[]}};
  for(const [id,c] of Object.entries(configs)){sets[id]={...c,lights:id==="street"?[{x:142,y:401,radius:180,color:"rgba(236,187,105,.16)"}]:[{x:385,y:230,radius:320,color:"rgba(240,192,133,.13)"}]};}
- return marketStage({files,assets,sets});
+ return transportStages(marketStage({files,assets,sets}));
 }
 
 function composeStage(catalog,id,actors=[],extras=[]){const s=catalog.sets[id];if(!s)throw Error("Unknown set "+id);const layers=[{id:"background",type:"image",asset:s.background,x:0,y:0,w:576,h:1024,depth:-10}];for(const [name,asset,x,y,w,h,depth] of s.props)layers.push({id:name,type:"image",asset,x,y,w,h,depth});for(const a of actors){const pos=s.slots[a.slot||"center"];if(!pos)throw Error("Unknown stage slot");layers.push({...pos,...a,id:a.id,type:"actor",depth:a.depth??0});}layers.push(...extras);for(const [i,l] of s.lights.entries())layers.push({...l,type:"light",id:"ambient_"+i,depth:10});layers.sort((a,b)=>(a.depth??0)-(b.depth??0));if(new Set(layers.map(l=>l.id)).size!==layers.length)throw Error("Duplicate stage layer");return {layers,slots:s.slots,focus:s.focus};}

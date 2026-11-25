@@ -1,4 +1,5 @@
-function simulationLayers(spec,from,to){
+import {objectiveLayers} from './performance_language.mjs';
+function simulationLayers(spec,from,to){if(spec.kind==='objectives')return objectiveLayers(spec,from,to);
  const safe=(s)=>String(s??"").slice(0,75);
  const layers=[],add=(l)=>layers.push({depth:2,...l});
  const rect=(id,x,y,w,h,color)=>add({id,type:"rect",x,y,w,h,color});
