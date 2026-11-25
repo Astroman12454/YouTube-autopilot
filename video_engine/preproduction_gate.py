@@ -48,6 +48,7 @@ RENDER_DEPENDENCIES = (
     "historical_reconstruction.py",
     "visual_gate.py",
     "shot_pacing.py",
+    "narration.py",
     "audio_contract.py",
     "sound_design.py",
     "sfx.py",

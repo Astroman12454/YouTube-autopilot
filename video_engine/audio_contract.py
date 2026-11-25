@@ -98,7 +98,8 @@ def enforce(sb: dict, durations: dict[str, float]) -> dict:
             from . import sfx as evidence_sfx
             legacy = {"paper": evidence_sfx.paper,
                       "pin": evidence_sfx.pin,
-                      "stamp": evidence_sfx.stamp}
+                      "stamp": evidence_sfx.stamp,
+                      "typewriter_key": evidence_sfx.type_key}
             timed = evidence_cues(sc, dur)
             for sound in planned:
                 if sound not in legacy:

@@ -188,7 +188,18 @@ def measured_cue_holds(sb: dict, rows: list[dict]) -> tuple[dict, list[str]]:
                                         for i in range(*found)):
                     missing.append(f"{sid}: {trigger or phrase}")
                     continue
-                floor = SEGMENT_LEAD_S + items[found[0]]["t"] + TRANSITION_S + MIN_HOLD_S
+                onset = SEGMENT_LEAD_S + items[found[0]]["t"]
+                floor = onset + TRANSITION_S + MIN_HOLD_S
+                sc = scenes[sid]
+                module = ((sc.get("board") or {}).get("narrative_v2") or {}).get("module") or (sc.get("narrative_evidence") or {}).get("preferred_module")
+                if module == "document_reveal" and anchor.get("kind") == "evidence_node":
+                    # At least one frame per visible glyph plus the reading
+                    # hold; use already verified narration, no extra TTS.
+                    claim = next((c for c in sb.get("claims",[]) if c.get("claim_id")==anchor.get("claim_id")),{})
+                    label = str(claim.get("text") or "").strip()[:95]
+                    glyphs = sum(not ch.isspace() for ch in label)
+                    if glyphs:
+                        floor = max(floor,onset + glyphs/30 + .85 + 2/30)
                 holds[sid] = max(holds.get(sid, 0.0), floor)
     return holds, missing
 

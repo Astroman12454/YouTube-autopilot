@@ -29,6 +29,23 @@ def timeline_reveal_frames(total_frames: int, event_count: int) -> list[int]:
             for i in range(n)]
 
 
+def document_key_frames(label: str, total: int, fact: int, fps: int = FPS) -> list[tuple[int, int]]:
+    """Same deterministic clock as documentKeyFrames in NarrativeEvidence.tsx.
+    Index is a Unicode character index; whitespace uses no audible key.
+    Reserve 0.85s at the end for the complete fact. No early factual reveal.
+    In unusually short legacy shots several glyphs may share a frame.
+    """
+    indices = [i for i, ch in enumerate(label) if not ch.isspace()]
+    if not indices:
+        return []
+    start = min(total - 1, max(0, fact))
+    end = max(start, total - 1 - math.floor(.85 * fps + .5))
+    # Aim at roughly 15 glyphs/s, faster only when the real narration needs it.
+    span = min(end - start, math.floor((len(indices)-1)*fps/15 + .5))
+    return [(start + math.floor(i*span/max(1,len(indices)-1) + .5), index)
+            for i, index in enumerate(indices)]
+
+
 def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
     board = scene.get("board") or {}
     family = board.get("evidence_family")
@@ -95,7 +112,12 @@ def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
         elif module == "document_reveal":
             fact = node_frame(nodes[0], f1)
             emit(max(0, fact-10) if timed else f0, "paper", .11)
-            emit(fact, "pin", .07)  # sourced quotation becomes visible
+            emit(fact, "pin", .035)  # subtle accent at the first visible key
+            label = str(nodes[0].get("label") or "").strip()[:95]
+            for frame, index in document_key_frames(label, total, fact, fps):
+                if 0 <= frame < total:
+                    events.append({"frame":frame,"at":frame/fps,"sound":"typewriter_key",
+                                   "gain":.55,"seed":ord(label[index])+index})
         elif module == "call_trace":
             call = node_frame(nodes[0], f0)
             emit(call, "paper", .08)
@@ -115,7 +137,9 @@ def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
             for i, n in enumerate(nodes[:3]):
                 default = max(1, f0 - 4) if i == 0 else f1 + (i-1)*10
                 emit(node_frame(n, default), "pin", .08)
-        return sorted(events[:24], key=lambda x: x["frame"])
+        # A document may legitimately have up to 95 separate key events.
+        # Never truncate the typing track with the generic UI accent limit.
+        return sorted(events if module == "document_reveal" else events[:24], key=lambda x: x["frame"])
     if family not in FAMILIES:
         return []
     count_frames = max(1, round(max(duration, .1) * fps))

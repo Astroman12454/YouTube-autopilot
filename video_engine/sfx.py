@@ -204,8 +204,12 @@ def effects_for_scene(scene: dict, duration: float) -> list[tuple[float, np.ndar
     if board.get("evidence_family"):
         from .evidence_motion import cues
         sounds = {"paper": paper, "pin": pin, "stamp": stamp}
-        events = [(ev["at"], sounds[ev["sound"]]() * ev["gain"])
-                  for ev in cues(scene, duration) if ev["sound"] in sounds]
+        events = []
+        for ev in cues(scene, duration):
+            if ev["sound"] == "typewriter_key":
+                events.append((ev["at"], type_key(ev.get("seed",0)) * ev["gain"]))
+            elif ev["sound"] in sounds:
+                events.append((ev["at"], sounds[ev["sound"]]() * ev["gain"]))
         if shot == "document" and board.get("type_reveal") and board.get("evidence_family") == "case_file":
             # Case-file renderer filters empty rows and shows a maximum of 7.
             # Never type invisible rows or emit phantom keypresses.

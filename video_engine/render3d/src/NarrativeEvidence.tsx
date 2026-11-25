@@ -424,16 +424,31 @@ export const DistanceFact:React.FC<Props>=({data})=>{
   </Shell>;
 };
 
+// Frame-for-frame twin of evidence_motion.document_key_frames.
+export function documentKeyFrames(label:string,total:number,fact:number,fps:number):{frame:number;index:number}[]{
+ const chars=Array.from(label),indices=chars.map((ch,i)=>/\s/u.test(ch)?-1:i).filter(i=>i>=0);
+ if(!indices.length)return [];
+ const start=Math.min(total-1,Math.max(0,fact));
+ const end=Math.max(start,total-1-Math.floor(.85*fps+.5));
+ const span=Math.min(end-start,Math.floor((indices.length-1)*fps/15+.5));
+ return indices.map((index,i)=>({index,frame:start+Math.floor(i*span/Math.max(1,indices.length-1)+.5)}));
+}
 export const DocumentReveal:React.FC<Props>=({data})=>{
-  const {f,marks}=useMotion();
+  const {f,marks,durationInFrames}=useMotion();
+  const {fps}=useVideoConfig();
   const n=data.nodes[0];
   const factAt=nodeRevealFrame(data,n,marks[1]);
   const open=rise(f,data.narration_cues?.length?Math.max(0,factAt-10):marks[0]);
-  // Facts remain intact and readable. The previous character-by-character
-  // typewriter hid a sourced sentence until late in the shot.
   const reveal=rise(f,factAt,14);
   const nonexistentAddress=n.meta?.address_status==="nonexistent";
-  const label=itemLabel(n);
+  const label=Array.from(String(n.label??"").trim()).slice(0,95).join("");
+  const chars=Array.from(label);
+  const keys=documentKeyFrames(label,durationInFrames,factAt,fps);
+  let shown=0;
+  for(const key of keys){if(key.frame>f)break;shown=key.index+1;}
+  if(keys.length&&f>=keys[keys.length-1].frame)shown=chars.length;
+  // The invisible suffix reserves the final line breaks. Text must not jump
+  // as a word grows, and the first audible key is the first visible glyph.
   return <Shell data={data} f={f}>
     <div style={{position:"absolute",left:125,top:410,width:830,height:850,background:"#f0e5ca",
       borderRadius:11,boxShadow:"25px 35px 90px #0009",
@@ -447,9 +462,10 @@ export const DocumentReveal:React.FC<Props>=({data})=>{
         // The verdict on this address may not appear BEFORE the spoken cue.
         opacity:data.narration_cues?.length?reveal:1}}>
         STREET DID NOT EXIST · VERIFIED</div>:null}
-      <div style={{fontFamily:mono,fontSize:56,color:ink,fontWeight:700,lineHeight:1.24,
-        overflowWrap:"anywhere",opacity:reveal,
-        transform:"translateY("+Math.round((1-reveal)*18)+"px)"}}>{label}</div>
+      <div style={{fontFamily:mono,fontSize:label.length>82?49:56,color:ink,fontWeight:700,lineHeight:1.24,
+        overflowWrap:"anywhere",whiteSpace:"pre-wrap"}}>
+        <span>{chars.slice(0,shown).join("")}</span><span style={{visibility:"hidden"}}>{chars.slice(shown).join("")}</span>
+      </div>
       {ref(n)?<div style={{marginTop:55,fontFamily:mono,fontSize:26,color:"#765a48"}}>{ref(n)}</div>:null}
       <div style={{position:"absolute",bottom:45,left:80,fontFamily:mono,fontSize:19,color:"#826d58"}}>
         RECREATED TYPOGRAPHY · NOT AN ORIGINAL

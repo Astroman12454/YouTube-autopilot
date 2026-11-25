@@ -137,8 +137,12 @@ def reading_floor(sb: dict, scene: dict) -> float:
     if module == "timeline_build" or shot == "timeline":
         return round(0.42 + sum(_duration_for_fact(t) for t in texts[:4])
                      + OVERVIEW_HOLD_S, 2)
-    # Document: one intelligible paragraph/line, not a 2fps typewriter.
-    if module == "document_reveal" or shot == "document":
+    # Document: type each visible glyph and retain the completed text.
+    if module == "document_reveal":
+        glyphs=sum(not ch.isspace() for ch in texts[0][:95])
+        return round(max(.64+_duration_for_fact(texts[0])+1.35,
+                         .5+glyphs/30+.85+2/30),2)
+    if shot == "document":
         return round(0.64 + sum(_duration_for_fact(t) for t in texts[:3])
                      + 1.35, 2)
     # Calls, comparisons and evidence: meaningful label stays on screen.
