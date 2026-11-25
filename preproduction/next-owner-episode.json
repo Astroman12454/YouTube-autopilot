@@ -1,15 +1,15 @@
 {
   "episode_id": "2026-11-25-grimes-sisters-1956-01-stickman-en",
   "storyboard": "storyboards/2026-11-25-grimes-sisters-1956-01-stickman-en.json",
-  "state": "resource_preflight_requested",
+  "state": "expanded_storyboard_pending_resource_preflight",
   "owner_start_authorized": false,
   "publication_authorized": false,
   "target": {
-    "words": 83,
+    "words": 128,
     "words_per_second": 3,
-    "estimated_speech_s": 27.7,
+    "estimated_speech_s": 42.7,
     "shot_s": 2,
-    "approximate_shots": 17,
+    "approximate_shots": 21,
     "fps": 30,
     "width": 1080,
     "height": 1920

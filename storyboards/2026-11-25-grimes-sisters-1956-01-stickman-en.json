@@ -3,7 +3,7 @@
   "content_profile": "true_crime",
   "episode_id": "2026-11-25-grimes-sisters-1956-01-stickman-en",
   "language": "en-US",
-  "target_duration_s": 34,
+  "target_duration_s": 42,
   "aspect_ratio": "9:16",
   "case": {
     "case_id": "grimes-sisters-1956",
@@ -42,9 +42,9 @@
     },
     {
       "source_id": "people",
-      "publisher": "People via Yahoo",
+      "publisher": "People",
       "title": "2 Sisters Vanished After an Elvis Movie — Their Deaths Led to a Stunning Twist",
-      "url": "https://nz.news.yahoo.com/2-sisters-vanished-elvis-movie-160000233.html",
+      "url": "https://people.com/grimes-sisters-vanished-elvis-movie-unsolved-murder-11706931",
       "type": "news",
       "primary": false,
       "accessed_at": "2026-11-25",
@@ -65,7 +65,7 @@
     },
     {
       "claim_id": "c02",
-      "text": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes went to the Brighton Theater, a Chicago cinema.",
+      "text": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes went to the Brighton Theater, a Chicago cinema showing Love Me Tender.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -76,7 +76,7 @@
     },
     {
       "claim_id": "c03",
-      "text": "When the girls failed to return, their mother called the police.",
+      "text": "When the girls failed to return by midnight, their mother called the police.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -86,7 +86,7 @@
     },
     {
       "claim_id": "c04",
-      "text": "By then, hundreds of officers were searching for the sisters.",
+      "text": "By then, hundreds of officers were searching for the sisters during one of Chicago's largest missing person investigations.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -96,7 +96,7 @@
     },
     {
       "claim_id": "c05",
-      "text": "Even Elvis made a public appeal for their safe return.",
+      "text": "Even Elvis Presley made a public appeal, urging the sisters to return to their family.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -127,7 +127,7 @@
     },
     {
       "claim_id": "c08",
-      "text": "Decades later, the Grimes sisters' murder remains unsolved.",
+      "text": "The Grimes sisters' murder remains unsolved.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -138,12 +138,22 @@
     },
     {
       "claim_id": "c09",
-      "text": "The man later withdrew his confession.",
+      "text": "He later withdrew his confession, alleging that police had forced him to sign it.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
         "people",
         "ae"
+      ]
+    },
+    {
+      "claim_id": "c10",
+      "text": "Decades later, retired detectives continued examining the case in search of answers.",
+      "status": "verified_fact",
+      "impact": "medium",
+      "source_ids": [
+        "cbs",
+        "people"
       ]
     }
   ],
@@ -168,6 +178,11 @@
       "cast_id": "officer",
       "representation": "generic_figure",
       "description": "Anonymous adult police officer in period clothing; illustrative."
+    },
+    {
+      "cast_id": "investigator_retired",
+      "representation": "generic_figure",
+      "description": "Anonymous older adult investigator, contemporary plain clothing, no likeness."
     }
   ],
   "style": {
@@ -179,7 +194,7 @@
     "hook_text": "TWO SISTERS. ONE MOVIE. NO RETURN."
   },
   "narration": {
-    "full_text": "Two sisters went to see an Elvis movie and never came home. On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes went to the Brighton Theater, a Chicago cinema. When the girls failed to return, their mother called the police. Even Elvis made a public appeal for their safe return. By then, hundreds of officers were searching for the sisters. Their bodies were found on January twenty-second, nineteen fifty-seven. Five days later, a man signed a confession. He later withdrew it. Decades later, the Grimes sisters' murder remains unsolved.",
+    "full_text": "Two sisters went to see an Elvis movie and never came home. On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes went to the Brighton Theater, a Chicago cinema showing Love Me Tender. When the girls failed to return by midnight, their mother called the police. Even Elvis Presley made a public appeal, urging the sisters to return to their family. By then, hundreds of officers were searching for the sisters during one of Chicago's largest missing person investigations. Their bodies were found on January twenty-second, nineteen fifty-seven. Five days later, a man signed a confession. He later withdrew his confession, alleging that police had forced him to sign it. Decades later, retired detectives continued examining the case in search of answers. The Grimes sisters' murder remains unsolved.",
     "segments": [
       {
         "scene_id": "s01",
@@ -190,35 +205,35 @@
       },
       {
         "scene_id": "s02",
-        "text": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes went to the Brighton Theater, a Chicago cinema.",
+        "text": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes went to the Brighton Theater, a Chicago cinema showing Love Me Tender.",
         "claim_ids": [
           "c02"
         ]
       },
       {
         "scene_id": "s03",
-        "text": "When the girls failed to return, their mother called the police.",
+        "text": "When the girls failed to return by midnight, their mother called the police.",
         "claim_ids": [
           "c03"
         ]
       },
       {
         "scene_id": "s04",
-        "text": "Even Elvis made a public appeal for their safe return.",
+        "text": "Even Elvis Presley made a public appeal, urging the sisters to return to their family.",
         "claim_ids": [
           "c05"
         ]
       },
       {
         "scene_id": "s05",
-        "text": "By then, hundreds of officers were searching for the sisters.",
+        "text": "By then, hundreds of officers were searching for the sisters during one of Chicago's largest missing person investigations.",
         "claim_ids": [
           "c04"
         ]
       },
       {
         "scene_id": "s06",
-        "text": "Their bodies were found on January twenty-second, nineteen fifty-seven. Five days later, a man signed a confession. He later withdrew it.",
+        "text": "Their bodies were found on January twenty-second, nineteen fifty-seven. Five days later, a man signed a confession. He later withdrew his confession, alleging that police had forced him to sign it.",
         "claim_ids": [
           "c06",
           "c07",
@@ -227,7 +242,14 @@
       },
       {
         "scene_id": "s07",
-        "text": "Decades later, the Grimes sisters' murder remains unsolved.",
+        "text": "Decades later, retired detectives continued examining the case in search of answers.",
+        "claim_ids": [
+          "c10"
+        ]
+      },
+      {
+        "scene_id": "s08",
+        "text": "The Grimes sisters' murder remains unsolved.",
         "claim_ids": [
           "c08"
         ]
@@ -344,7 +366,7 @@
     {
       "scene_id": "s02",
       "order": 2,
-      "duration_s": 6.1,
+      "duration_s": 7.4,
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Period cinema interior: empty seats and an illustrative movie poster, no original footage; cut from wide auditorium to tighter seat view.",
@@ -384,7 +406,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes went to the Brighton Theater, a Chicago cinema.",
+            "quote": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes went to the Brighton Theater, a Chicago cinema showing Love Me Tender.",
             "claim_ids": [
               "c02"
             ],
@@ -414,7 +436,7 @@
     {
       "scene_id": "s03",
       "order": 3,
-      "duration_s": 4.1,
+      "duration_s": 4.8,
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Illustrative rotary telephone on a desk, not the actual device; no invented conversation.",
@@ -464,7 +486,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "When the girls failed to return, their mother called the police.",
+            "quote": "When the girls failed to return by midnight, their mother called the police.",
             "claim_ids": [
               "c03"
             ],
@@ -484,7 +506,7 @@
     {
       "scene_id": "s04",
       "order": 4,
-      "duration_s": 3.8,
+      "duration_s": 5.4,
       "required": true,
       "shot_type": "evidence_board",
       "character_action": "Illustrated source-backed factual summary, not an original record.",
@@ -521,7 +543,7 @@
       },
       "narrative_evidence": {
         "objective": "reveal",
-        "idea": "Even Elvis made a public appeal for their safe return.",
+        "idea": "Even Elvis Presley made a public appeal, urging the sisters to return to their family.",
         "preferred_module": "document_reveal",
         "nodes": [
           {
@@ -552,7 +574,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "Even Elvis made a public appeal for their safe return.",
+            "quote": "Even Elvis Presley made a public appeal, urging the sisters to return to their family.",
             "claim_ids": [
               "c05"
             ],
@@ -572,7 +594,7 @@
     {
       "scene_id": "s05",
       "order": 5,
-      "duration_s": 3.8,
+      "duration_s": 6.4,
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Anonymous investigator reviewing papers in an illustrative police archive.",
@@ -642,7 +664,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "By then, hundreds of officers were searching for the sisters.",
+            "quote": "By then, hundreds of officers were searching for the sisters during one of Chicago's largest missing person investigations.",
             "claim_ids": [
               "c04"
             ],
@@ -662,7 +684,7 @@
     {
       "scene_id": "s06",
       "order": 6,
-      "duration_s": 7.4,
+      "duration_s": 10.8,
       "required": true,
       "shot_type": "timeline",
       "character_action": "Source-backed chronology of discovery, confession and withdrawal.",
@@ -786,7 +808,7 @@
             ]
           },
           {
-            "quote": "He later withdrew it.",
+            "quote": "He later withdrew his confession, alleging that police had forced him to sign it.",
             "claim_ids": [
               "c09"
             ],
@@ -806,7 +828,95 @@
     {
       "scene_id": "s07",
       "order": 7,
-      "duration_s": 3.1,
+      "duration_s": 4.4,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Anonymous retired investigator examining records at a desk; no original case material.",
+      "visual_prompt": "Anonymous retired investigator examining records at a desk; no original case material.",
+      "evidence_basis": {
+        "claim_ids": [
+          "c10"
+        ],
+        "reconstruction_type": "illustrative"
+      },
+      "label": "Illustration",
+      "lower_third": null,
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "Illustrative present-day records office",
+        "lighting": "soft"
+      },
+      "pacing": {
+        "min_readable_s": 2.4,
+        "purpose": "visual_explanation"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "records_office",
+        "camera": "dolly_in",
+        "figures": [
+          {
+            "cast_id": "investigator_retired",
+            "start": [
+              -0.2,
+              0.15
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "figures"
+        },
+        "visual_action": {
+          "type": "actor_examine",
+          "claim_id": "c10",
+          "trigger": "examining",
+          "source_checked": true
+        }
+      },
+      "visual_requirements": {
+        "recipe": "records_office",
+        "props": [],
+        "cast_ids": [
+          "investigator_retired"
+        ],
+        "actions": [
+          "actor_examine"
+        ],
+        "sound_cues": [
+          "paper_unfold"
+        ],
+        "evidence_claim_ids": [
+          "c10"
+        ]
+      },
+      "narration_visual_lock": {
+        "beats": [
+          {
+            "quote": "Decades later, retired detectives continued examining the case in search of answers.",
+            "claim_ids": [
+              "c10"
+            ],
+            "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "actor_action",
+                "id": "actor_examine",
+                "claim_id": "c10",
+                "trigger": "examining"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 2.4,
       "required": true,
       "shot_type": "evidence_board",
       "character_action": "Illustrated source-backed factual summary, not an original record.",
@@ -843,7 +953,7 @@
       },
       "narrative_evidence": {
         "objective": "close",
-        "idea": "Decades later, the Grimes sisters' murder remains unsolved.",
+        "idea": "The Grimes sisters' murder remains unsolved.",
         "preferred_module": "unsolved_questions",
         "nodes": [
           {
@@ -874,7 +984,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "Decades later, the Grimes sisters' murder remains unsolved.",
+            "quote": "The Grimes sisters' murder remains unsolved.",
             "claim_ids": [
               "c08"
             ],
