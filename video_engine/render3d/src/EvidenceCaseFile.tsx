@@ -15,9 +15,10 @@ export const EvidenceCaseFile: React.FC<Board2DProps> = (props) => {
   const startFrame = Math.round(fps * .2);
   const window = Math.floor(durationInFrames * .72) - startFrame;
   // Exactly the same characters/frames as the existing typewriter sound planner.
-  const canType = props.shot_type === "document" && Boolean(props.type_reveal) && chars > 0 && chars <= window;
+  const typing=props.legacy_typing;
+  const canType = Boolean(typing) || (props.shot_type === "document" && Boolean(props.type_reveal) && chars > 0 && chars <= window);
   const framesPerChar = Math.max(1, Math.floor(window / Math.max(1, chars)));
-  let remaining = canType ? Math.min(chars, Math.max(0, Math.floor((frame - startFrame) / framesPerChar) + 1)) : chars;
+  let remaining = typing ? typing.keys.reduce((last,k)=>k.frame<=frame?k.index+1:last,0) : canType ? Math.min(chars, Math.max(0, Math.floor((frame - startFrame) / framesPerChar) + 1)) : chars;
   const palette = variant === 0
     ? {bg:"#302922",paper:"#e8dfc6",ink:"#29251f",accent:"#9d3127"}
     : variant === 1
@@ -27,9 +28,9 @@ export const EvidenceCaseFile: React.FC<Board2DProps> = (props) => {
   const stampStart = Math.floor(Math.min(durationInFrames * .45, 48));
   const stampIn = spring({frame:frame-stampStart,fps,config:{damping:10}});
   const visibleLines = lines.map(line => {
-    const visible = line.slice(0,Math.max(0,remaining));
-    remaining -= line.length + 1;
-    return visible;
+    const glyphs=Array.from(line),count=Math.max(0,remaining);
+    remaining -= glyphs.length + 1;
+    return <>{glyphs.slice(0,count).join("")}<span style={{visibility:"hidden"}}>{glyphs.slice(count).join("")}</span></>;
   });
   const title = (props.title || "CASE FILE").slice(0, 80);
   // A single editorial hero per scene: no extra case facts are invented.

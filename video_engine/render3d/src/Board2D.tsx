@@ -24,7 +24,8 @@ export type Board2DProps = {
   route?: number[];                                     // map: orden de los puntos a unir
   events?: { date: string; text: string }[];            // timeline
   lines?: string[];          // document: líneas mecanografiadas
-  type_reveal?: boolean;     // opt-in: revelado tecla a tecla, con SFX por carácter visible
+  type_reveal?: boolean;     // legacy direct-preview compatibility
+  legacy_typing?: {text:string;keys:{frame:number;index:number}[]};
   display_mode?: "survivor_status";  // sourced victim/survivor outcome infographic, no faux portraits
   stamp?: string | null;     // document: sello
   date?: { month: string; day: string; year: string } | null;  // calendar
@@ -417,7 +418,9 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
     const framesPerChar = Math.max(1, Math.floor(typingWindow / Math.max(1, chars)));
     // monoespaciada: 0,6 em por carácter; la línea más larga debe caber entera en 660 px (sin saltos raros)
     const lineSize = Math.max(32, Math.min(48, ...lines.map((ln) => Math.floor(660 / (Math.max(ln.length, 1) * 0.61)))));
-    let left = canType
+    const typing=props.legacy_typing;
+    const visibleIndex=typing?typing.keys.reduce((last,k)=>k.frame<=frame?k.index:last,-1):undefined;
+    let left = typing ? (visibleIndex===undefined?0:visibleIndex+1) : canType
       ? Math.min(chars, Math.max(0, Math.floor((frame - typingStartFrame) / framesPerChar) + 1))
       : chars;
     const stampIn = spring({ frame: frame - Math.floor(Math.min(durationInFrames * 0.45, 48)), fps, config: { damping: 9 } });
@@ -429,9 +432,10 @@ const Board2DInner: React.FC<Board2DProps> = (props) => {
           {props.title ? <div style={{ fontFamily: "'DejaVu Sans Mono', monospace", fontSize: fitFont(props.title, 660, 44, 30), fontWeight: 700,
             color: "#2b2b2b", letterSpacing: 4, marginBottom: 50, textAlign: "center" }}>{props.title}</div> : null}
           {lines.map((ln, i) => {
-            const shown = ln.slice(0, Math.max(0, left)); left -= ln.length + 1;
+            const glyphs=Array.from(ln),n=Math.max(0,left);
+            const shown=glyphs.slice(0,n).join(""); left-=glyphs.length+1;
             return <div key={i} style={{ fontFamily: "'DejaVu Sans Mono', monospace", fontSize: lineSize, color: "#262626",
-              lineHeight: 1.5, minHeight: lineSize * 1.5 }}>{shown}</div>;
+              lineHeight: 1.5, minHeight: lineSize * 1.5 }}>{shown}<span style={{visibility:"hidden"}}>{glyphs.slice(n).join("")}</span></div>;
           })}
           {props.stamp ? <div style={{ position: "absolute", right: 60, bottom: 110, transform: `rotate(-12deg) scale(${1.6 - 0.6 * stampIn})`,
             opacity: stampIn, border: "8px solid #b3261e", color: "#b3261e", padding: "10px 24px", fontSize: 58, fontWeight: 800,

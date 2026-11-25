@@ -41,6 +41,10 @@ def build_props(job: VideoJob) -> tuple[str, dict]:
             from ..evidence_motion import evidence_typing_tracks
             board["narrative_v2"]={**board["narrative_v2"],
                 "typing_tracks":evidence_typing_tracks(board["narrative_v2"],job.duration_s)}
+        from ..evidence_motion import legacy_document_tracks
+        legacy_typing=legacy_document_tracks(scene,job.duration_s)
+        if legacy_typing:
+            board["legacy_typing"]=legacy_typing
         board.update({"duration_s": job.duration_s, "shot_type": shot,
                       "lower_third": scene.get("lower_third"), "hook": bool(scene.get("_hook")),
                       "mood": job.extra.get("mood", "dread"), "hook_text": scene.get("_hook_text")})

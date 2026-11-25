@@ -67,6 +67,7 @@ RENDER_DEPENDENCIES = (
     "render3d/src/ActorActions.tsx",
     "render3d/src/ActorMore.tsx",
     "render3d/src/Board2D.tsx",
+    "render3d/src/EvidenceCaseFile.tsx",
     "render3d/src/Living.tsx",
     "render3d/package.json",
     "synced_audio.py",

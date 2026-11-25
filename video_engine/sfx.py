@@ -201,7 +201,15 @@ def effects_for_scene(scene: dict, duration: float) -> list[tuple[float, np.ndar
     # Documentary SFX are scheduled from the same visible frame boundaries
     # used by Remotion, not from arbitrary .2/.45-second sound presets.
     board = scene.get("board") or {}
-    if board.get("evidence_family"):
+    from .evidence_motion import legacy_document_tracks
+    legacy_typing=legacy_document_tracks(scene,duration)
+    def legacy_keys():
+        counts={}
+        for key in legacy_typing.get("keys",[]):
+            counts[key["frame"]]=counts.get(key["frame"],0)+1
+        return [(key["frame"]/30,type_key(ord(legacy_typing["text"][key["index"]])+key["index"])*.46/counts[key["frame"]]**.5)
+                for key in legacy_typing.get("keys",[])]
+    if board.get("evidence_family") or (board.get("narrative_v2") or {}).get("version")==2:
         from .evidence_motion import cues
         sounds = {"paper": paper, "pin": pin, "stamp": stamp}
         events = []
@@ -210,12 +218,7 @@ def effects_for_scene(scene: dict, duration: float) -> list[tuple[float, np.ndar
                 events.append((ev["at"], type_key(ev.get("seed",0)) * ev["gain"]))
             elif ev["sound"] in sounds:
                 events.append((ev["at"], sounds[ev["sound"]]() * ev["gain"]))
-        if shot == "document" and board.get("type_reveal") and board.get("evidence_family") == "case_file":
-            # Case-file renderer filters empty rows and shows a maximum of 7.
-            # Never type invisible rows or emit phantom keypresses.
-            shown_lines = [line for line in (board.get("lines") or []) if line][:7]
-            for i, (at, ch) in enumerate(typing_key_cues(shown_lines, duration)):
-                events.append((at, type_key(ord(ch) + i)))
+        events.extend(legacy_keys())
         return sorted(events, key=lambda item: item[0])
     st = scene.get("staging") or {}
     names = scene.get("sfx")
@@ -241,10 +244,8 @@ def effects_for_scene(scene: dict, duration: float) -> list[tuple[float, np.ndar
     if shot == "document":
         # Un texto fijo no debe producir tecleo, aunque un storyboard antiguo lo solicite.
         names = [n for n in names if n != "typewriter"]
-    if shot == "document" and (scene.get("board") or {}).get("type_reveal"):
-        lines = (scene.get("board") or {}).get("lines") or []
-        for i, (at, ch) in enumerate(typing_key_cues(lines, duration)):
-            out.append((at, type_key(ord(ch) + i)))
+    if shot == "document":
+        out.extend(legacy_keys())
     for n in names:
         if n == "typewriter":
             out.append((0.2, typewriter(duration * 0.68)))

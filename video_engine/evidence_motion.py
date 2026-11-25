@@ -136,6 +136,26 @@ def evidence_typing_tracks(data: dict, duration: float, fps: int = FPS) -> dict:
     return tracks
 
 
+def legacy_document_tracks(scene: dict, duration: float, fps: int = FPS) -> dict:
+    """Default for the remaining legacy document / case-file compositions."""
+    board=scene.get("board") or {}
+    if (board.get("narrative_v2") or {}).get("version")==2:
+        return {}
+    family=board.get("evidence_family")
+    shot=scene.get("shot_type")
+    if family=="case_file":
+        lines=board.get("lines") if shot=="document" else [i.get("text") for i in board.get("items") or [] if isinstance(i,dict)]
+        lines=[s for s in lines or [] if s][:7]
+    elif shot=="document" and not family:
+        lines=board.get("lines") or []
+    else:
+        return {}
+    full="\n".join(lines)
+    total=max(1,math.floor(max(duration,.1)*fps+.5))
+    keys=document_key_frames(full,total,math.floor(.2*fps+.5),fps)
+    return {"text":full,"keys":[{"frame":frame,"index":i} for frame,i in keys]} if keys else {}
+
+
 def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
     board = scene.get("board") or {}
     family = board.get("evidence_family")
@@ -254,8 +274,7 @@ def cues(scene: dict, duration: float, fps: int = FPS) -> list[dict]:
         shown = [line for line in (lines or []) if line][:7]
         characters = len("\n".join(shown))
         window = math.floor(count_frames * .72) - round(fps * .2)
-        can_type = (scene.get("shot_type") == "document" and bool(board.get("type_reveal"))
-                    and 0 < characters <= window)
+        can_type = bool(legacy_document_tracks(scene,duration,fps))
         if not can_type:
             for i, _ in enumerate(shown):
                 add(10 + i * 8, "pin", .09)
