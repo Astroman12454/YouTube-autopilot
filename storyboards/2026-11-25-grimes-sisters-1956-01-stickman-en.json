@@ -65,7 +65,7 @@
     },
     {
       "claim_id": "c02",
-      "text": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes went to the Brighton Theater, a Chicago cinema showing Love Me Tender.",
+      "text": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes visited Chicago's Brighton cinema to watch Love Me Tender.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -86,7 +86,7 @@
     },
     {
       "claim_id": "c04",
-      "text": "By then, hundreds of officers were searching for the sisters during one of Chicago's largest missing person investigations.",
+      "text": "Hundreds of officers were searching in one of Chicago's largest missing person investigations.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -96,7 +96,7 @@
     },
     {
       "claim_id": "c05",
-      "text": "Even Elvis Presley made a public appeal, urging the sisters to return to their family.",
+      "text": "Elvis Presley made a public appeal, asking the sisters to come home.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -138,7 +138,7 @@
     },
     {
       "claim_id": "c09",
-      "text": "He later withdrew his confession, alleging that police had forced him to sign it.",
+      "text": "He withdrew his confession, claiming police had forced him to sign.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -194,7 +194,7 @@
     "hook_text": "TWO SISTERS. ONE MOVIE. NO RETURN."
   },
   "narration": {
-    "full_text": "Two sisters went to see an Elvis movie and never came home. On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes went to the Brighton Theater, a Chicago cinema showing Love Me Tender. When the girls failed to return by midnight, their mother called the police. Even Elvis Presley made a public appeal, urging the sisters to return to their family. By then, hundreds of officers were searching for the sisters during one of Chicago's largest missing person investigations. Their bodies were found on January twenty-second, nineteen fifty-seven. Five days later, a man signed a confession. He later withdrew his confession, alleging that police had forced him to sign it. Decades later, retired detectives continued examining the case in search of answers. The Grimes sisters' murder remains unsolved.",
+    "full_text": "Two sisters went to see an Elvis movie and never came home. On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes visited Chicago's Brighton cinema to watch Love Me Tender. When the girls failed to return by midnight, their mother called the police. Elvis Presley made a public appeal, asking the sisters to come home. Hundreds of officers were searching in one of Chicago's largest missing person investigations. Their bodies were found on January twenty-second, nineteen fifty-seven. Five days later, a man signed a confession. He withdrew his confession, claiming police had forced him to sign. Decades later, retired detectives continued examining the case in search of answers. The Grimes sisters' murder remains unsolved.",
     "segments": [
       {
         "scene_id": "s01",
@@ -205,7 +205,7 @@
       },
       {
         "scene_id": "s02",
-        "text": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes went to the Brighton Theater, a Chicago cinema showing Love Me Tender.",
+        "text": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes visited Chicago's Brighton cinema to watch Love Me Tender.",
         "claim_ids": [
           "c02"
         ]
@@ -219,21 +219,21 @@
       },
       {
         "scene_id": "s04",
-        "text": "Even Elvis Presley made a public appeal, urging the sisters to return to their family.",
+        "text": "Elvis Presley made a public appeal, asking the sisters to come home.",
         "claim_ids": [
           "c05"
         ]
       },
       {
         "scene_id": "s05",
-        "text": "By then, hundreds of officers were searching for the sisters during one of Chicago's largest missing person investigations.",
+        "text": "Hundreds of officers were searching in one of Chicago's largest missing person investigations.",
         "claim_ids": [
           "c04"
         ]
       },
       {
         "scene_id": "s06",
-        "text": "Their bodies were found on January twenty-second, nineteen fifty-seven. Five days later, a man signed a confession. He later withdrew his confession, alleging that police had forced him to sign it.",
+        "text": "Their bodies were found on January twenty-second, nineteen fifty-seven. Five days later, a man signed a confession. He withdrew his confession, claiming police had forced him to sign.",
         "claim_ids": [
           "c06",
           "c07",
@@ -366,7 +366,7 @@
     {
       "scene_id": "s02",
       "order": 2,
-      "duration_s": 7.4,
+      "duration_s": 6.4,
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Period cinema interior: empty seats and an illustrative movie poster, no original footage; cut from wide auditorium to tighter seat view.",
@@ -406,7 +406,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes went to the Brighton Theater, a Chicago cinema showing Love Me Tender.",
+            "quote": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes visited Chicago's Brighton cinema to watch Love Me Tender.",
             "claim_ids": [
               "c02"
             ],
@@ -506,7 +506,7 @@
     {
       "scene_id": "s04",
       "order": 4,
-      "duration_s": 5.4,
+      "duration_s": 4.4,
       "required": true,
       "shot_type": "evidence_board",
       "character_action": "Illustrated source-backed factual summary, not an original record.",
@@ -543,7 +543,7 @@
       },
       "narrative_evidence": {
         "objective": "reveal",
-        "idea": "Even Elvis Presley made a public appeal, urging the sisters to return to their family.",
+        "idea": "Elvis Presley made a public appeal, asking the sisters to come home.",
         "preferred_module": "document_reveal",
         "nodes": [
           {
@@ -574,7 +574,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "Even Elvis Presley made a public appeal, urging the sisters to return to their family.",
+            "quote": "Elvis Presley made a public appeal, asking the sisters to come home.",
             "claim_ids": [
               "c05"
             ],
@@ -594,7 +594,7 @@
     {
       "scene_id": "s05",
       "order": 5,
-      "duration_s": 6.4,
+      "duration_s": 4.8,
       "required": true,
       "shot_type": "reconstruction_3d",
       "character_action": "Anonymous investigator reviewing papers in an illustrative police archive.",
@@ -664,7 +664,7 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "By then, hundreds of officers were searching for the sisters during one of Chicago's largest missing person investigations.",
+            "quote": "Hundreds of officers were searching in one of Chicago's largest missing person investigations.",
             "claim_ids": [
               "c04"
             ],
@@ -684,7 +684,7 @@
     {
       "scene_id": "s06",
       "order": 6,
-      "duration_s": 10.8,
+      "duration_s": 9.8,
       "required": true,
       "shot_type": "timeline",
       "character_action": "Source-backed chronology of discovery, confession and withdrawal.",
@@ -808,7 +808,7 @@
             ]
           },
           {
-            "quote": "He later withdrew his confession, alleging that police had forced him to sign it.",
+            "quote": "He withdrew his confession, claiming police had forced him to sign.",
             "claim_ids": [
               "c09"
             ],
