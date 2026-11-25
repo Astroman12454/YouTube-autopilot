@@ -3,7 +3,7 @@ import {frameSubject,graphicScene} from './visual_language.mjs';
 import {composeStage,cameraFor} from './stage_library.mjs';
 function compileFilm(plan,art,stages){
  const supported=new Set(["idle","walk","talk","listen","phone","read","write","reach","recoil","sit","point","offer","receive","open","knock","inspect","look","embrace","shrug","celebrate","despair","drink","wave","radio","drive","wait"]);
- const expressions=new Set(["neutral","fear","angry","sad","smile","blink","talk"]);
+ const expressions=new Set(["neutral","fear","angry","sad","smile","blink","talk","doubt","shock","tired","relief","focus"]);
  if(!plan.id||!Array.isArray(plan.beats)||!plan.beats.length||!plan.cast)throw Error("Film needs id, cast, and directed beats");
  const cast={},assets={...art.assets,...stages.assets},files={...art.files,...stages.files},sets={},shots=[],events=[],anchors={},missing=[];
  for(const [id,design] of Object.entries(plan.cast)){if(!art.cast[design])missing.push("cast:"+id+":"+design);else cast[id]=art.cast[design]}
