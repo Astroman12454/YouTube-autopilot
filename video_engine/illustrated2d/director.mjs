@@ -1,0 +1,33 @@
+import {composeStage,cameraFor} from './stage_library.mjs';
+function compileFilm(plan,art,stages){
+ const supported=new Set(["idle","walk","talk","listen","phone","read","write","reach","recoil","sit","point","offer","receive","open","knock","inspect","look","embrace"]);
+ const expressions=new Set(["neutral","fear","angry","sad","smile","blink","talk"]);
+ if(!plan.id||!Array.isArray(plan.beats)||!plan.beats.length||!plan.cast)throw Error("Film needs id, cast, and directed beats");
+ const cast={},assets={...art.assets,...stages.assets},files={...art.files,...stages.files},sets={},shots=[],events=[],anchors={},missing=[];
+ for(const [id,design] of Object.entries(plan.cast)){if(!art.cast[design])missing.push("cast:"+id+":"+design);else cast[id]=art.cast[design]}
+ let cursor=0;const require=(ok,message)=>{if(!ok)missing.push(message)};
+ const addAsset=(key,svg)=>{if(!/^[a-z0-9_-]+$/i.test(key))throw Error("Invalid asset id");if(assets[key])throw Error("Duplicate asset "+key);assets[key]="art/"+key+".svg";files[key+".svg"]=svg;return key};
+ for(const [key,spec] of Object.entries(plan.resources||{})){if(spec.type==="document"){const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");const lines=[spec.title,...(spec.lines||[])].filter(Boolean).slice(0,10);addAsset(key,`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 300 400"><rect x="3" y="3" width="294" height="394" rx="3" fill="#c5b28f" stroke="#534638"/><rect x="14" y="14" width="272" height="372" fill="none" stroke="#998567"/>${lines.map((l,i)=>`<text x="25" y="${45+i*29}" font-size="${i===0?17:12}" font-family="Georgia" fill="#3d332b">${esc(l)}</text>`).join("")}</svg>`)}else missing.push("resource:"+key+":"+spec.type)}
+ for(const [i,b] of plan.beats.entries()){
+   const a=cursor,n=b.frames,end=a+n-1;if(!Number.isInteger(n)||n<1)throw Error("Invalid beat length "+i);cursor+=n;
+   const stage=stages.sets[b.stage];if(!stage){missing.push("stage:"+b.stage);continue}const location=b.location||b.stage;
+   const actors=[],extras=[],local=new Set();for(const v of b.actors||[]){if(local.has(v.id))throw Error("Duplicate actor in beat "+v.id);local.add(v.id);require(!!cast[v.id],"actor:"+v.id);require(supported.has(v.action||"idle"),"action:"+v.action);require(expressions.has(v.expression||"neutral"),"expression:"+v.expression);
+     const key=location+"/"+v.id,previous=anchors[key],slot=v.slot||previous?.slot||"center";if(!stage.slots[slot]){missing.push("slot:"+location+":"+slot);continue}const pos=stage.slots[slot];if(previous&&previous.slot!==slot&&!v.move)throw Error("Actor teleports between cuts: "+key);
+     const tracks={};for(const [k,ks] of Object.entries(v.tracks||{}))tracks[k]=ks.map(x=>({...x,f:a+x.f}));
+     if(v.move){const from=previous?stage.slots[previous.slot]:pos;tracks.x=[{f:a,v:from.x},{f:end,v:pos.x}];tracks.y=[{f:a,v:from.y},{f:end,v:pos.y}]}
+     anchors[key]={slot};actors.push({...v,cast:v.id,type:"actor",slot,tracks,actionStart:a,x:pos.x,y:pos.y,scale:v.scale||pos.scale});}
+   for(const p of b.props||[]){require(!!assets[p.asset],"asset:"+p.asset);const tracks={};for(const [k,ks] of Object.entries(p.tracks||{}))tracks[k]=ks.map(x=>({...x,f:a+x.f}));if(p.holder)require(local.has(p.holder),"holder:"+p.holder);for(const k of tracks.holder||[])if(k.v)require(local.has(k.v),"holder:"+k.v);extras.push({...p,type:p.type||"prop",tracks,depth:p.depth??3});}
+   for(const effect of b.effects||[]){const tracks={};for(const [k,ks] of Object.entries(effect.tracks||{}))tracks[k]=ks.map(x=>({...x,f:a+x.f}));extras.push({...effect,tracks,from:a+(effect.from||0),to:a+(effect.to??n-1),depth:effect.depth??4});}
+   for(const sound of b.sounds||[]){if(!["ring","lift","paper","pen","knock","step","door","tap"].includes(sound.type))missing.push("sound:"+sound.type);if(!Number.isInteger(sound.frame)||sound.frame<0||sound.frame>=n)throw Error("Sound outside beat");events.push({...sound,frame:a+sound.frame});}
+   const stageCopy=composeStage(stages,b.stage,actors,extras);for(const omit of b.omit||[]){const j=stageCopy.layers.findIndex(l=>l.id===omit);if(j>=0)stageCopy.layers.splice(j,1)}
+   const setId="beat_"+i;sets[setId]=stageCopy;
+   const focus=(f)=>{if(f==="wide")return {x:288,y:512,zoom:1};const actor=actors.find(v=>v.id===f);if(actor)return {x:actor.x,y:actor.y+22,zoom:1.8};const item=stageCopy.layers.find(l=>l.id===f);if(item)return {x:item.x+(item.type==="image"?(item.w||0)/2:0),y:item.y+(item.type==="image"?(item.h||0)/2:0),zoom:1.55};if(stageCopy.focus[f])return cameraFor(stageCopy,f);throw Error("Unknown camera subject "+f)};
+   const clip=(c)=>{const z=Math.max(1,Math.min(2.4,c.zoom)),hw=288/z,hh=512/z;return {x:Math.max(hw,Math.min(576-hw,c.x)),y:Math.max(hh,Math.min(1024-hh,c.y)),zoom:z}};
+   const directions=b.shots||[{frames:n,focus:b.focus||"wide",movement:b.movement||"hold"}];let start=a;
+   for(const [j,d] of directions.entries()){if(!Number.isInteger(d.frames)||d.frames<1)throw Error("Invalid shot duration");const stop=start+d.frames-1;const c=clip(focus(d.focus||"wide"));let finish=c;if(d.movement==="push")finish=clip({...c,zoom:c.zoom*1.12});else if(d.movement==="pull")finish=clip({...c,zoom:Math.max(1,c.zoom*.87)});else if(d.movement==="reveal")finish=clip(focus(d.to||"wide"));else if(d.movement==="pan")finish=clip({...c,x:c.x+30});else if(d.movement&&d.movement!=="hold")throw Error("Unknown camera movement "+d.movement);const camera={...c,tracks:{}};if(stop>start)for(const k of ["x","y","zoom"])camera.tracks[k]=[{f:start,v:c[k]},{f:stop,v:finish[k]}];shots.push({id:"shot_"+i+"_"+j,a:start,b:stop,set:setId,camera,vignette:b.vignette??.48});start=stop+1;}
+   if(start!==end+1)throw Error("Shots do not cover beat "+i);
+ }
+ if(missing.length)throw Error("Missing resources (no render): "+[...new Set(missing)].join(", "));
+ const project={id:plan.id,fps:30,frames:cursor,width:576,height:1024,outputWidth:1080,outputHeight:1920,cast,sets,shots,assets,events};return {project,files};
+}
+export {compileFilm};

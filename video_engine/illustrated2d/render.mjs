@@ -14,7 +14,7 @@ const root=dirname(resolve(projectFile));
 function assetPath(name){const file=resolve(root,name),r=relative(root,file);if(r.startsWith('..')||isAbsolute(r))throw Error('Asset escapes project');return file}
 const images={};
 for(const [id,name] of Object.entries(project.assets||{}))images[id]=await loadImage(assetPath(name));
-for(const set of Object.values(project.sets))for(const layer of set.layers)if(['image','handProp'].includes(layer.type)&&!images[layer.asset])throw Error('Missing asset '+layer.asset);
+for(const set of Object.values(project.sets))for(const layer of set.layers)if(['image','handProp','prop'].includes(layer.type)&&!images[layer.asset])throw Error('Missing asset '+layer.asset);
 for(const c of Object.values(project.cast))for(const id of actorAssetIds(c))if(!images[id])throw Error('Missing cast artwork '+id);
 const audio=project.audio?assetPath(project.audio):null;
 if(audio)await stat(audio);

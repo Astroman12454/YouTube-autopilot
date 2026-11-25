@@ -1,0 +1,431 @@
+{
+  "id": "best-friend-illustrated2d",
+  "cast": {
+    "viewer": "analyst",
+    "friend": "friend",
+    "detective": "detective",
+    "relative_a": "witness",
+    "relative_b": "relative"
+  },
+  "beats": [
+    {
+      "frames": 91,
+      "stage": "study",
+      "location": "friend_room",
+      "actors": [
+        {
+          "id": "friend",
+          "slot": "left",
+          "action": "talk",
+          "expression": "smile",
+          "facing": 1,
+          "view": "profile"
+        },
+        {
+          "id": "viewer",
+          "slot": "right",
+          "action": "listen",
+          "expression": "smile",
+          "facing": -1,
+          "view": "profile"
+        }
+      ],
+      "focus": "wide",
+      "movement": "push"
+    },
+    {
+      "frames": 86,
+      "stage": "study",
+      "location": "friend_room",
+      "actors": [
+        {
+          "id": "friend",
+          "slot": "left",
+          "action": "listen",
+          "expression": "smile",
+          "facing": 1,
+          "view": "profile"
+        },
+        {
+          "id": "viewer",
+          "slot": "right",
+          "action": "talk",
+          "expression": "smile",
+          "facing": -1,
+          "view": "profile"
+        }
+      ],
+      "focus": "viewer",
+      "movement": "hold"
+    },
+    {
+      "frames": 146,
+      "stage": "interview",
+      "location": "interview",
+      "actors": [
+        {
+          "id": "detective",
+          "slot": "left",
+          "action": "talk",
+          "expression": "neutral",
+          "facing": 1,
+          "view": "profile"
+        },
+        {
+          "id": "viewer",
+          "slot": "right",
+          "action": "listen",
+          "expression": "fear",
+          "facing": -1,
+          "view": "profile"
+        }
+      ],
+      "focus": "detective",
+      "movement": "push"
+    },
+    {
+      "frames": 86,
+      "stage": "interview",
+      "location": "interview",
+      "actors": [
+        {
+          "id": "detective",
+          "slot": "left",
+          "action": "listen",
+          "expression": "neutral",
+          "facing": 1,
+          "view": "profile"
+        },
+        {
+          "id": "viewer",
+          "slot": "right",
+          "action": "talk",
+          "expression": "angry",
+          "facing": -1,
+          "view": "profile"
+        }
+      ],
+      "focus": "viewer",
+      "movement": "hold"
+    },
+    {
+      "frames": 140,
+      "stage": "interview",
+      "location": "interview",
+      "actors": [
+        {
+          "id": "detective",
+          "slot": "left",
+          "action": "talk",
+          "expression": "neutral",
+          "facing": 1,
+          "view": "profile"
+        },
+        {
+          "id": "viewer",
+          "slot": "right",
+          "action": "listen",
+          "expression": "sad",
+          "facing": -1,
+          "view": "profile"
+        }
+      ],
+      "focus": "viewer",
+      "movement": "pull"
+    },
+    {
+      "frames": 119,
+      "stage": "study",
+      "location": "friend_room",
+      "actors": [
+        {
+          "id": "friend",
+          "slot": "left",
+          "action": "talk",
+          "expression": "smile",
+          "facing": 1,
+          "view": "profile"
+        },
+        {
+          "id": "viewer",
+          "slot": "right",
+          "action": "listen",
+          "expression": "neutral",
+          "facing": -1,
+          "view": "profile"
+        }
+      ],
+      "focus": "friend",
+      "movement": "push"
+    },
+    {
+      "frames": 66,
+      "stage": "bedroom",
+      "location": "late_night",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center",
+          "action": "phone",
+          "expression": "smile",
+          "facing": 1,
+          "view": "front",
+          "tracks": {
+            "rightHand": [
+              {
+                "f": 0,
+                "v": [
+                  55,
+                  118
+                ]
+              },
+              {
+                "f": 10,
+                "v": [
+                  40,
+                  80
+                ]
+              },
+              {
+                "f": 24,
+                "v": [
+                  27,
+                  3
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "focus": "viewer",
+      "movement": "push",
+      "props": [
+        {
+          "id": "phone",
+          "asset": "prop_phone",
+          "x": 335,
+          "y": 593,
+          "w": 35,
+          "h": 60,
+          "holder": "viewer",
+          "depth": 3
+        }
+      ],
+      "sounds": [
+        {
+          "type": "ring",
+          "frame": 0
+        },
+        {
+          "type": "lift",
+          "frame": 24
+        }
+      ]
+    },
+    {
+      "frames": 87,
+      "stage": "interview",
+      "location": "interview",
+      "actors": [
+        {
+          "id": "detective",
+          "slot": "left",
+          "action": "listen",
+          "expression": "neutral",
+          "facing": 1,
+          "view": "profile"
+        },
+        {
+          "id": "viewer",
+          "slot": "right",
+          "action": "listen",
+          "expression": "sad",
+          "facing": -1,
+          "view": "profile"
+        }
+      ],
+      "focus": "viewer",
+      "movement": "push"
+    },
+    {
+      "frames": 86,
+      "stage": "study",
+      "location": "friend_room",
+      "actors": [
+        {
+          "id": "friend",
+          "slot": "left",
+          "action": "talk",
+          "expression": "smile",
+          "facing": 1,
+          "view": "profile"
+        },
+        {
+          "id": "viewer",
+          "slot": "right",
+          "action": "listen",
+          "expression": "sad",
+          "facing": -1,
+          "view": "profile"
+        }
+      ],
+      "focus": "friend",
+      "movement": "pull",
+      "vignette": 0.65
+    },
+    {
+      "frames": 129,
+      "stage": "hallway",
+      "location": "waiting",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "action": "look",
+          "expression": "sad",
+          "facing": 1,
+          "view": "profile"
+        },
+        {
+          "id": "relative_a",
+          "slot": "center",
+          "action": "sit",
+          "expression": "sad",
+          "facing": 1,
+          "view": "front"
+        },
+        {
+          "id": "relative_b",
+          "slot": "right",
+          "action": "sit",
+          "expression": "sad",
+          "facing": -1,
+          "view": "profile"
+        }
+      ],
+      "focus": "wide",
+      "movement": "hold",
+      "props": [
+        {
+          "id": "seat_a",
+          "type": "image",
+          "asset": "prop_chair",
+          "x": 231,
+          "y": 560,
+          "w": 100,
+          "h": 190,
+          "depth": -1
+        },
+        {
+          "id": "seat_b",
+          "type": "image",
+          "asset": "prop_chair",
+          "x": 371,
+          "y": 580,
+          "w": 100,
+          "h": 190,
+          "depth": -1
+        }
+      ]
+    },
+    {
+      "frames": 149,
+      "stage": "bedroom",
+      "location": "home",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center",
+          "action": "look",
+          "expression": "sad",
+          "facing": 1,
+          "view": "front"
+        }
+      ],
+      "focus": "viewer",
+      "movement": "pull"
+    },
+    {
+      "frames": 81,
+      "stage": "study",
+      "location": "empty_room",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "action": "look",
+          "expression": "sad",
+          "facing": 1,
+          "view": "profile"
+        }
+      ],
+      "focus": "empty_chair",
+      "movement": "hold",
+      "omit": [
+        "chair",
+        "table",
+        "lamp",
+        "book"
+      ],
+      "props": [
+        {
+          "id": "empty_chair",
+          "type": "image",
+          "asset": "prop_chair",
+          "x": 360,
+          "y": 520,
+          "w": 140,
+          "h": 266,
+          "depth": 0
+        }
+      ]
+    },
+    {
+      "frames": 66,
+      "stage": "study",
+      "location": "empty_room",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "action": "look",
+          "expression": "sad",
+          "facing": 1,
+          "view": "profile"
+        }
+      ],
+      "focus": "viewer",
+      "movement": "reveal",
+      "omit": [
+        "chair",
+        "table",
+        "lamp",
+        "book"
+      ],
+      "props": [
+        {
+          "id": "empty_chair",
+          "type": "image",
+          "asset": "prop_chair",
+          "x": 360,
+          "y": 520,
+          "w": 140,
+          "h": 266,
+          "depth": 0
+        }
+      ],
+      "shots": [
+        {
+          "frames": 30,
+          "focus": "viewer",
+          "movement": "hold"
+        },
+        {
+          "frames": 36,
+          "focus": "empty_chair",
+          "movement": "pull"
+        }
+      ]
+    }
+  ]
+}

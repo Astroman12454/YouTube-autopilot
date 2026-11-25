@@ -6,6 +6,7 @@ const designs={
   analyst:{skin:'#c49b86',shade:'#987363',hair:'#302a2a',highlight:'#5a4942',shirt:'#a7aaad',dark:'#72777e',pants:'#3c4148',hairStyle:'short',beard:false,seed:1},
   witness:{skin:'#b38166',shade:'#895b4a',hair:'#271d1d',highlight:'#51403a',shirt:'#8e655e',dark:'#644745',pants:'#48434b',hairStyle:'long',beard:false,seed:2},
   detective:{skin:'#a67556',shade:'#78503b',hair:'#252424',highlight:'#55504a',shirt:'#68736e',dark:'#424e4b',pants:'#333b3d',hairStyle:'short',beard:true,seed:3},
+  relative:{skin:'#b99c82',shade:'#806450',hair:'#4a4946',highlight:'#74716a',shirt:'#696050',dark:'#45413a',pants:'#43464b',hairStyle:'swept',beard:true,seed:5},
   friend:{skin:'#e0b6a0',shade:'#ae8574',hair:'#795b39',highlight:'#a18058',shirt:'#4b606b',dark:'#324650',pants:'#343942',hairStyle:'swept',beard:false,seed:4}
 };
 const svg=(w,h,body)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w*4}" height="${h*4}">${body}</svg>`;
