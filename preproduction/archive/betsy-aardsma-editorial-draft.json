@@ -1,0 +1,217 @@
+{
+  "state": "superseded_editorial_direction",
+  "episode_id": "2026-11-25-betsy-aardsma-1969-01-fear-en",
+  "format": "cinematic_fear",
+  "language": "en-US",
+  "case_title": "The unsolved murder of Betsy Aardsma",
+  "event_date": "1969-11-28",
+  "sources": [
+    {
+      "id": "inquirer_2008",
+      "url": "https://www.inquirer.com/philly/news/breaking/20080730_After_39_years_an_unsolved_murder_at_Penn_State_fascinates.html",
+      "publisher": "The Philadelphia Inquirer",
+      "published": "2008-07-30",
+      "notes": "Full article read: graduate student, library shelves, coursework, noise, students finding her, state police investigation and decades of unresolved motive."
+    },
+    {
+      "id": "cdt_2023",
+      "url": "https://www.centredaily.com/news/local/community/article279868709.html",
+      "publisher": "Centre Daily Times",
+      "published": "2023-09-28",
+      "notes": "Full article read: victim age, graduate student from Michigan, killed in Pattee Library, no charges as of article."
+    },
+    {
+      "id": "publisher_2014",
+      "url": "https://www.simonandschuster.com/books/Murder-in-the-Stacks/David-Dekok/9780762780877",
+      "publisher": "Simon & Schuster / Globe Pequot",
+      "published": "2014-09-02",
+      "notes": "Publisher page read: date November 28 1969, age, English studies, location. Author's proposed identification is a theory, not judicial fact."
+    },
+    {
+      "id": "gazette_2025",
+      "url": "https://www.statecollege.com/centre-county-gazette/echoes-in-pattee-library/",
+      "publisher": "Centre County Gazette",
+      "published": "2025-11-26",
+      "notes": "Indexed excerpt labels murder unsolved; full page returned 403. Status must be rechecked against a fully accessible current source before final storyboard."
+    }
+  ],
+  "narration": "What if a routine library visit became your last? For Betsy Aardsma, that nightmare became reality. She was twenty-two, studying English at Penn State. On November twenty-eighth, nineteen sixty-nine, she went to the library to work on a paper. Other students heard a disturbance. They found her on the floor. She had been murdered. State police investigated, and years later, they were still looking for answers. Decades later, nobody had been charged with her death. How could a crime in a place full of books leave so few answers?",
+  "word_count": 89,
+  "nominal_spoken_seconds": 29.7,
+  "target_video_seconds": [
+    38,
+    45
+  ],
+  "target_animated_share": 0.9,
+  "beats": [
+    {
+      "kind": "rhetorical_hook",
+      "text": "What if a routine library visit became your last?",
+      "recipe": "university_library_stacks",
+      "visual": "Open on an illustrative book and rows of shelves; pull back into the room. This question is hypothetical, not a reenactment of an attack.",
+      "actions": [],
+      "props": [
+        "bookshelf"
+      ],
+      "sound": "quiet room tone and a low suspense score; no fabricated impact."
+    },
+    {
+      "kind": "fact",
+      "text": "For Betsy Aardsma, that nightmare became reality.",
+      "sources": [
+        "inquirer_2008",
+        "cdt_2023"
+      ],
+      "recipe": "university_library_stacks",
+      "visual": "Introduce the adult student in the illustrated library, not a photograph or exact floor plan.",
+      "actions": [
+        "actor_walk"
+      ],
+      "props": [
+        "bookshelf"
+      ],
+      "sound": "physical footsteps if walking is selected."
+    },
+    {
+      "kind": "fact",
+      "text": "She was twenty-two, studying English at Penn State.",
+      "sources": [
+        "cdt_2023",
+        "publisher_2014"
+      ],
+      "recipe": "university_library_reading_room",
+      "visual": "Show a student reading; keep the book and hands visible.",
+      "actions": [
+        "actor_read"
+      ],
+      "props": [
+        "desk",
+        "period_diary"
+      ],
+      "sound": "paper movement."
+    },
+    {
+      "kind": "fact",
+      "text": "On November twenty-eighth, nineteen sixty-nine, she went to the library to work on a paper.",
+      "sources": [
+        "inquirer_2008",
+        "publisher_2014"
+      ],
+      "recipe": "university_library_stacks",
+      "visual": "Walk through an illustrative library with clearly visible shelves.",
+      "actions": [
+        "actor_walk"
+      ],
+      "props": [
+        "bookshelf"
+      ],
+      "sound": "footsteps."
+    },
+    {
+      "kind": "fact",
+      "text": "Other students heard a disturbance. They found her on the floor.",
+      "sources": [
+        "inquirer_2008"
+      ],
+      "recipe": "university_library_stacks",
+      "visual": "Non-graphic cut to reacting students looking at the same out-of-frame point; no victim body, no perpetrator or attack depiction.",
+      "actions": [
+        "actor_look"
+      ],
+      "props": [
+        "bookshelf"
+      ],
+      "sound": "suspense accent only; do not fabricate a scream."
+    },
+    {
+      "kind": "fact",
+      "text": "She had been murdered.",
+      "sources": [
+        "inquirer_2008",
+        "cdt_2023"
+      ],
+      "recipe": "university_library_stacks",
+      "visual": "Quiet library composition; no recreation of the killing.",
+      "actions": [],
+      "props": [
+        "bookshelf"
+      ],
+      "sound": "brief score reduction."
+    },
+    {
+      "kind": "fact",
+      "text": "State police investigated, and years later, they were still looking for answers.",
+      "sources": [
+        "inquirer_2008"
+      ],
+      "recipe": "records_office",
+      "visual": "Investigator handling actual paper at desk; then a camera move towards an archival shelf.",
+      "actions": [
+        "actor_examine"
+      ],
+      "props": [
+        "desk",
+        "document_tray"
+      ],
+      "sound": "paper handling."
+    },
+    {
+      "kind": "fact",
+      "text": "Decades later, nobody had been charged with her death.",
+      "sources": [
+        "cdt_2023"
+      ],
+      "recipe": "records_office",
+      "visual": "Investigator examining a physical case document without invented readable evidence.",
+      "actions": [
+        "actor_examine"
+      ],
+      "props": [
+        "desk",
+        "document_tray"
+      ],
+      "sound": "paper handling then quiet."
+    },
+    {
+      "kind": "rhetorical_close",
+      "text": "How could a crime in a place full of books leave so few answers?",
+      "recipe": "university_library_stacks",
+      "visual": "Return to the opening shelves and slowly pull back, no new factual assertion.",
+      "actions": [],
+      "props": [
+        "bookshelf"
+      ],
+      "sound": "restrained score ending."
+    }
+  ],
+  "resource_review": {
+    "existing_native_models": [
+      "bookshelf",
+      "desk",
+      "chair",
+      "clock",
+      "period_diary",
+      "document_tray",
+      "window"
+    ],
+    "existing_native_actions": [
+      "actor_walk",
+      "actor_read",
+      "actor_look",
+      "actor_examine"
+    ],
+    "new_recipes": [
+      "university_library_stacks",
+      "university_library_reading_room"
+    ],
+    "unresolved": [
+      "Full storyboard needs authored cast IDs, verified claim IDs and exact narration anchors; rhetorical hook and close require explicit handling in the source-locked validator, not bogus claims.",
+      "Check whether the second date and judicial status are supported by independent current accessible reporting; do not use disputed date from weaker sources.",
+      "Run existing source/resource preflight on finished storyboard before authorization. Verify actual compiled actor paths, props and caption overlay.",
+      "Do not depict the assault, speculate about a suspect, or fabricate historical actions."
+    ],
+    "render_authorized": false,
+    "publish_authorized": false
+  },
+  "superseded_reason": "Owner requests fictional second-person simulations rather than real case retellings with hypothetical hooks."
+}
