@@ -157,7 +157,7 @@ def transit_plan(layout,authored,duration,cast=()):
 PROP_EXTENTS={"phone":(.22,.20),"typewriter":(.30,.25),"cash_register":(.30,.27),
               "microscope":(.19,.40),"fingerprint_kit":(.23,.17),"evidence_bag":(.13,.03),"sealed_envelope":(.16,.08),"written_message_envelope":(.16,.08),
               "papers":(.17,.08),"document_tray":(.17,.08),"police_notebook":(.16,.08),
-              "period_diary":(.16,.08),"hollow_tree":(.46,.83),"graffiti":(2.4,1.18),
+              "period_diary":(.16,.08),"chair":(.28,.50),"hollow_tree":(.46,.83),"graffiti":(2.4,1.18),
               "cinema_seats":(.89,.60),"marquee":(1.74,1.95),"poster":(.34,.55)}
 def _prop_geometry(scene,layout,authored,name):
     if name=="hollow_tree" and (scene.get("staging") or {}).get("recipe_id")=="hollow_woodland":

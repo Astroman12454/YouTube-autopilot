@@ -946,7 +946,7 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
                 lines = group_lines(timed,19,max_dur=.82,max_words=1)
             if lines:
                 subs = write_ass(lines,out_dir/"subs.ass",0.0,
-                                 {"subtitles":{"position":"lower_safe"}},o["width"],o["height"])
+                                 {"subtitles":{"position":"lower_safe"},"content_profile":sb.get("content_profile")},o["width"],o["height"])
                 manifest["subtitles"].update({"delivery":"embedded","method":method,"cue_count":len(lines),"font":caption_font()})
             else:
                 manifest["warnings"].append("Caption alignment unavailable; retained video without embedded captions.")

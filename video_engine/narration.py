@@ -153,7 +153,9 @@ def combine_scene_word_rows(rows: list[dict]) -> list[dict]:
 
 def measured_cue_holds(sb: dict, rows: list[dict]) -> tuple[dict, list[str]]:
     """Check each trigger against the WAV alignment and reserve time after it."""
-    if not (sb.get("provenance") or {}).get("narration_visual_lock_required"):
+    from .fictional_simulation import enabled, timed_beats, action_approved
+    fiction=enabled(sb)
+    if not fiction and not (sb.get("provenance") or {}).get("narration_visual_lock_required"):
         return {}, []
 
     from .narration_choreography import MIN_HOLD_S, TRANSITION_S, _at, _items
@@ -168,12 +170,12 @@ def measured_cue_holds(sb: dict, rows: list[dict]) -> tuple[dict, list[str]]:
         cursor = 0
         visual = (scenes[sid].get("staging") or {}).get("visual_action") or {}
         motion_seconds = COORDINATED_ACTION_SECONDS.get(visual.get("type"))
-        if motion_seconds and visual.get("source_checked") and visual.get("trigger"):
+        if motion_seconds and (visual.get("source_checked") or action_approved(sb,scenes[sid])) and visual.get("trigger"):
             motion_match = _at(items, visual["trigger"], after=0)
             if motion_match is not None:
                 holds[sid] = max(holds.get(sid, 0.0),
                                  SEGMENT_LEAD_S + items[motion_match[0]]["t"] + motion_seconds + .30)
-        beats = (scenes[sid].get("narration_visual_lock") or {}).get("beats") or []
+        beats = timed_beats(scenes[sid]) if fiction else (scenes[sid].get("narration_visual_lock") or {}).get("beats") or []
         for beat in beats:
             phrase = beat["quote"]
             match = _at(items, phrase, after=cursor)
@@ -247,7 +249,7 @@ def _single_call_segments(sb, cfg, work_dir: Path, usable: list, allow_fallback:
         return method, direct, bounds, rows, missing
 
     method, direct, bounds, rows, missing = align_take(cfg)
-    strict = (sb.get("provenance") or {}).get("narration_visual_lock_required")
+    strict = sb.get("content_profile")=="fictional_simulation" or (sb.get("provenance") or {}).get("narration_visual_lock_required")
     if strict and used != "silence" and (missing or len(direct) < .8 * sum(counts)):
         subtitles_cfg = cfg["subtitles"]
         retry_model = subtitles_cfg.get("whisper_retry_model", "small.en"

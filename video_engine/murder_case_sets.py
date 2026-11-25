@@ -138,6 +138,18 @@ RECIPE_SPECS = {
                        fixture="window", fixture_x=.22, tone="#796959"),
     # Generic illustrative interiors for suspense; only use when the
     # episode's factual or explicitly hypothetical context supports them.
+    "fiction_conversation_room": room([it("armchair","back",.17,.72),
+                                          it("window","wall",.72,.67,.25),
+                                          it("clock","wall",.22,.50,.15)],
+                                         wall="paneled",floor="wood",fixture="window",fixture_x=.72),
+    "fiction_interview": room([it("interview_table","back",.51,.64),
+                                  it("two_way_mirror","wall",.70,.55,.34),
+                                  it("clock","wall",.23,.50,.15)],
+                                 wall="concrete",floor="tile",fixture="ambient",tone="#747c80"),
+    "fiction_empty_chair": room([it("chair","back",.66,.64),
+                                    it("window","wall",.70,.64,.25),
+                                    it("clock","wall",.24,.50,.18)],
+                                   wall="paneled",floor="wood",when="night",fixture="window",fixture_x=.70),
     "domestic_hallway": room([it("door","back",.70,.90),
                                it("mirror","wall",.20,.58,.31),
                                it("clock","wall",.44,.52,.19)],

@@ -66,6 +66,12 @@ def audit(sb):
                 pool=req.get("actions",[]) if a.get("kind")=="actor_action" else req.get("props",[])
                 if a.get("kind") not in ("prop","actor_action") or a.get("id") not in pool or not includes(b.get("quote",""),a.get("trigger","")):
                     fail("Anchor must name a declared drawable resource and exact spoken trigger.")
+        visible={f.get("cast_id") for f in st.get("figures",[])}
+        if st.get("fiction_target_cast_id") and st["fiction_target_cast_id"] not in visible:
+            fail("Reaction target must be in the actual fictional cast.")
+        expressions=st.get("fiction_expressions") or {}
+        if set(expressions)-visible or set(expressions.values())-{"neutral","smile","stern","shock","nervous","think"}:
+            fail("Unrecognized fictional expression or actor.")
         explicit=st.get("visual_action") or {}
         if explicit and not action_approved(sb,sc):
             fail("Fiction action needs a matching local spoken anchor, not source_checked.")

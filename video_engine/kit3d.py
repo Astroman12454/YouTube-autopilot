@@ -357,6 +357,7 @@ def compile_episode(sb,durations):
     Keep existing evidence boards. No hardcoded identities or demo fallback."""
     report=[]
     cinematic=(sb.get("editorial_flags") or {}).get("narrative_format")=="cinematic_fear"
+    fiction=sb.get("content_profile")=="fictional_simulation"
     people={c["cast_id"]:c for c in sb.get("cast",[])}
     for sc in sb.get("scenes",[]):
         if sc.get("shot_type","reconstruction_3d")!="reconstruction_3d":
@@ -507,6 +508,9 @@ def compile_episode(sb,durations):
                                         action["duration"]=max(dur,d-at-.08)
                                         if at>.25:
                                             track.append({"type":"look","at":0.,"duration":at,"target":target,"facing":side})
+                        if "target" not in action and fiction and st.get("fiction_target_cast_id") in visible and st["fiction_target_cast_id"]!=cid:
+                            action["partnerId"]=st["fiction_target_cast_id"]
+                            action["target"]=[0,1.6,.5]  # resolved to actual cast position below
                         if "target" not in action and typ=="inspect":
                             objects=layout.get("objects",[])
                             if len(objects)==1:action["target"]=objects[0]["position"]
@@ -667,7 +671,21 @@ def compile_episode(sb,durations):
         if authored is not None:
             kit3d_paths.choreograph(cast,layout,authored)
         kit3d_people.coordinate(cast)
-        for card in cast:card["expressions"]=kit3d_direction.reactions(card, cinematic=cinematic, others=cast)
+        for card in cast:
+            card["expressions"]=kit3d_direction.reactions(card, cinematic=cinematic, others=cast)
+            if fiction:
+                # Original fictional performance, not inferred real emotions.
+                for act in card.get("track") or [card["action"]]:
+                    if act["type"]=="look" and act.get("partnerId"):
+                        partner=next((other for other in cast if other["id"]==act["partnerId"]),None)
+                        if partner:
+                            q=kit3d_paths.actor_position(partner,act["at"])
+                            act["target"]=[q[0],q[1]+1.67*partner["look"].get("size",1),q[2]]
+                expression=(st.get("fiction_expressions") or {}).get(card["id"])
+                if expression in ("neutral","smile","stern","shock","nervous","think"):
+                    at=max(0.,float(card["action"]["at"]))
+                    card["expression"]=expression if at<.2 else "neutral"
+                    card["expressions"]=[{"at":at,"duration":.24,"expression":expression}]
         props={"duration_s":d,"cast":cast}
         if comp=="WoodlandKitPilot":
             props["mode"]="tree" if recipe=="hollow_woodland" and not cast else kind

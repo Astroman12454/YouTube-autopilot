@@ -1,5 +1,5 @@
 {
-  "state": "fictional_editorial_draft_not_authorized",
+  "state": "storyboard_authored_preflight_pending",
   "episode_id": "2026-11-25-what-if-best-friend-serial-killer-01-en",
   "format": "cinematic_fear",
   "story_mode": "fictional_simulation",
@@ -7,125 +7,263 @@
   "title": "What If Your Best Friend Was a Serial Killer?",
   "fictional": true,
   "disclosure": "Fictional scenario. No real case or person is depicted.",
-  "narration": "What if your best friend was a serial killer? Yesterday, he was sitting across from you, laughing. Today, a detective places his photograph on the table. He's been arrested for multiple murders. Your first instinct is to defend him. Then the detective asks, 'How well did you really know him?' You remember the birthdays, the late-night calls, the secrets you shared. None of those memories proves you should have known. But now every one feels different. Outside, you see the victims' families waiting. Your friendship was real to you. Their loss is real, too. His name is still in your contacts. What would you say to him now?",
-  "word_count": 108,
-  "nominal_spoken_seconds": 36,
+  "narration": "What if your best friend was a serial killer? Yesterday, you were laughing together. Today, a detective tells you he's been arrested for multiple murders. Your first instinct is to defend him. Then comes the question: how well did you really know him? You remember hours of conversation and all the secrets you shared. You remember the late-night calls. None of those memories proves you should have known. But now every one feels different. Outside the interview room, you see the victims' families waiting. Your friendship was real to you, and their loss is real too. You stare at the empty chair where he used to sit. What would you say to him now?",
+  "word_count": 114,
+  "nominal_spoken_seconds": 38,
   "target_animated_share": 1,
   "beats": [
     {
       "text": "What if your best friend was a serial killer?",
-      "psychological_function": "Recognition and threat",
-      "visual": "Frame zero: familiar friend laughing across a table, match to the same face on a fictional police portrait. Keep the fiction label legible.",
-      "resources": [
-        "two fictional adult cast members",
-        "interview_room",
-        "portrait insert",
-        "talk",
-        "camera match"
-      ],
-      "duration_s": 3.2
+      "visual": "Two original adult friends talk; the familiar smiling friend is already visible at frame zero.",
+      "resources": {
+        "recipe": "fiction_conversation_room",
+        "props": [
+          "armchair"
+        ],
+        "cast_ids": [
+          "friend",
+          "viewer"
+        ],
+        "actions": [
+          "actor_meet"
+        ],
+        "sound_cues": []
+      }
     },
     {
-      "text": "Yesterday, he was sitting across from you, laughing. Today, a detective places his photograph on the table.",
-      "psychological_function": "Contrast and information gap",
-      "visual": "Memory of the conversation, then the investigator slides a physical portrait across the interview table; protagonist turns to it.",
-      "resources": [
-        "actor_talk",
-        "actor_examine",
-        "paper",
-        "interview_table",
-        "portrait insert"
-      ],
-      "duration_s": 5.9
+      "text": "Yesterday, you were laughing together.",
+      "visual": "The same two friends laugh and talk; closer reverse composition.",
+      "resources": {
+        "recipe": "fiction_conversation_room",
+        "props": [
+          "armchair"
+        ],
+        "cast_ids": [
+          "viewer",
+          "friend"
+        ],
+        "actions": [
+          "actor_meet"
+        ],
+        "sound_cues": []
+      }
     },
     {
-      "text": "He's been arrested for multiple murders. Your first instinct is to defend him.",
-      "psychological_function": "Revelation and conflict",
-      "visual": "Detective speaks; protagonist shakes head and gestures in disbelief. No attack visualization.",
-      "resources": [
-        "actor_talk",
-        "actor_react",
-        "actor_listen"
-      ],
-      "duration_s": 4.6
+      "text": "Today, a detective tells you he's been arrested for multiple murders.",
+      "visual": "A detective speaks while the protagonist listens, visibly stunned.",
+      "resources": {
+        "recipe": "fiction_interview",
+        "props": [
+          "interview_table"
+        ],
+        "cast_ids": [
+          "detective",
+          "viewer"
+        ],
+        "actions": [
+          "actor_meet"
+        ],
+        "sound_cues": []
+      }
     },
     {
-      "text": "Then the detective asks, 'How well did you really know him?'",
-      "psychological_function": "New question",
-      "visual": "Close-up of detective, then cut to protagonist's face and brief silence.",
-      "resources": [
-        "actor_talk",
-        "actor_look",
-        "facial reaction"
-      ],
-      "duration_s": 3.9
+      "text": "Your first instinct is to defend him.",
+      "visual": "The protagonist speaks and gestures towards the detective.",
+      "resources": {
+        "recipe": "fiction_interview",
+        "props": [
+          "interview_table"
+        ],
+        "cast_ids": [
+          "viewer",
+          "detective"
+        ],
+        "actions": [
+          "actor_meet"
+        ],
+        "sound_cues": []
+      }
     },
     {
-      "text": "You remember the birthdays, the late-night calls, the secrets you shared.",
-      "psychological_function": "Concrete emotional memories",
-      "visual": "Three distinct memory compositions: friends together at a birthday table, answering a phone, speaking together privately.",
-      "resources": [
-        "actor_talk",
-        "actor_phone",
-        "phone",
-        "table",
-        "birthday table dressing"
-      ],
-      "duration_s": 3.9
+      "text": "Then comes the question: how well did you really know him?",
+      "visual": "The detective speaks; the protagonist's expression changes.",
+      "resources": {
+        "recipe": "fiction_interview",
+        "props": [
+          "interview_table"
+        ],
+        "cast_ids": [
+          "detective",
+          "viewer"
+        ],
+        "actions": [
+          "actor_meet"
+        ],
+        "sound_cues": []
+      }
     },
     {
-      "text": "None of those memories proves you should have known. But now every one feels different.",
-      "psychological_function": "Reinterpretation without victim-blaming",
-      "visual": "Repeat the opening composition with protagonist looking at the photograph instead of the friend.",
-      "resources": [
-        "actor_look",
-        "portrait insert",
-        "camera match"
-      ],
-      "duration_s": 5.2
+      "text": "You remember hours of conversation and all the secrets you shared.",
+      "visual": "Return to the same original friends, talking and listening.",
+      "resources": {
+        "recipe": "fiction_conversation_room",
+        "props": [
+          "armchair"
+        ],
+        "cast_ids": [
+          "friend",
+          "viewer"
+        ],
+        "actions": [
+          "actor_meet"
+        ],
+        "sound_cues": []
+      }
     },
     {
-      "text": "Outside, you see the victims' families waiting. Your friendship was real to you. Their loss is real, too.",
-      "psychological_function": "Human consequences and payoff",
-      "visual": "Protagonist passes a small group of fictional grieving adults in a waiting room; no identifiable victims.",
-      "resources": [
-        "actor_walk",
-        "actor_sit",
-        "hospital_waiting_room",
-        "fictional adult cast"
-      ],
-      "duration_s": 6.2
+      "text": "You remember the late-night calls.",
+      "visual": "The protagonist picks up the physical desk telephone and listens.",
+      "resources": {
+        "recipe": "telephone_desk",
+        "props": [
+          "desk",
+          "phone"
+        ],
+        "cast_ids": [
+          "viewer"
+        ],
+        "actions": [
+          "actor_phone"
+        ],
+        "sound_cues": [
+          "handset_lift"
+        ]
+      }
     },
     {
-      "text": "His name is still in your contacts. What would you say to him now?",
-      "psychological_function": "Unsettling resolution",
-      "visual": "Close-up of a generic fictional contact entry, then protagonist lowers the phone and looks at the empty chair. No communication with the arrested friend is asserted.",
-      "resources": [
-        "mobile phone",
-        "contact screen",
-        "actor_look",
-        "chair"
-      ],
-      "duration_s": 4.9
+      "text": "None of those memories proves you should have known.",
+      "visual": "The protagonist looks toward the detective, troubled rather than culpable.",
+      "resources": {
+        "recipe": "fiction_interview",
+        "props": [
+          "interview_table"
+        ],
+        "cast_ids": [
+          "viewer",
+          "detective"
+        ],
+        "actions": [
+          "actor_react"
+        ],
+        "sound_cues": []
+      }
+    },
+    {
+      "text": "But now every one feels different.",
+      "visual": "Repeat the opening conversation as a subjective recollection.",
+      "resources": {
+        "recipe": "fiction_conversation_room",
+        "props": [
+          "armchair"
+        ],
+        "cast_ids": [
+          "friend",
+          "viewer"
+        ],
+        "actions": [
+          "actor_meet"
+        ],
+        "sound_cues": []
+      }
+    },
+    {
+      "text": "Outside the interview room, you see the victims' families waiting.",
+      "visual": "The protagonist looks toward two original fictional adults waiting; no graphic imagery.",
+      "resources": {
+        "recipe": "hospital_waiting_room",
+        "props": [
+          "waiting_seats"
+        ],
+        "cast_ids": [
+          "viewer",
+          "relative_a",
+          "relative_b"
+        ],
+        "actions": [
+          "actor_react"
+        ],
+        "sound_cues": []
+      }
+    },
+    {
+      "text": "Your friendship was real to you, and their loss is real too.",
+      "visual": "The protagonist stands alone at home, looking toward the closed doorway.",
+      "resources": {
+        "recipe": "quiet_sitting_room",
+        "props": [
+          "door"
+        ],
+        "cast_ids": [
+          "viewer"
+        ],
+        "actions": [
+          "actor_look"
+        ],
+        "sound_cues": []
+      }
+    },
+    {
+      "text": "You stare at the empty chair where he used to sit.",
+      "visual": "The same protagonist stares at the real empty chair.",
+      "resources": {
+        "recipe": "fiction_empty_chair",
+        "props": [
+          "chair"
+        ],
+        "cast_ids": [
+          "viewer"
+        ],
+        "actions": [
+          "actor_look"
+        ],
+        "sound_cues": []
+      }
+    },
+    {
+      "text": "What would you say to him now?",
+      "visual": "Close composition on protagonist, then widen to the unoccupied chair.",
+      "resources": {
+        "recipe": "fiction_empty_chair",
+        "props": [
+          "chair"
+        ],
+        "cast_ids": [
+          "viewer"
+        ],
+        "actions": [
+          "actor_look"
+        ],
+        "sound_cues": []
+      }
     }
   ],
   "resource_review": {
-    "status": "draft_inventory_only",
-    "unresolved": [
-      "Explicit fiction-compatible storyboard schema and production path without false verified claims.",
-      "Verify or implement portrait-on-paper physical handling, generic mobile contact screen, birthday table dressing and listening/reaction bindings; do not substitute unrelated assets.",
-      "Compile and run existing no-render resource checks on exact storyboard before owner START."
+    "status": "authored_not_executed",
+    "notes": [
+      "Replaced unimplemented portrait/contact screen and birthday dressing with direct dialogue, physical telephone and empty-chair callback. Preserved betrayal and consequences.",
+      "All requested rigs have existing native registrations; exact compilation, physical layout and measured voice must be checked."
     ],
     "render_authorized": false,
     "publish_authorized": false
   },
-  "revision": "psychological_suspense_v2",
-  "planned_seconds": 37.8,
+  "revision": "resource_bound_v3",
+  "planned_seconds": 46.7,
   "retention_hypotheses": [
     "recognition contrast at frame zero",
     "question followed by real reveal",
     "memory callback",
     "ethical emotional conflict",
     "consequence and closing question"
-  ]
+  ],
+  "storyboard_path": "storyboards/2026-11-25-what-if-best-friend-serial-killer-01-en.json"
 }

@@ -1,0 +1,1278 @@
+{
+  "schema_version": "1.3.0",
+  "content_profile": "fictional_simulation",
+  "episode_id": "2026-11-25-what-if-best-friend-serial-killer-01-en",
+  "language": "en-US",
+  "target_duration_s": 46.7,
+  "aspect_ratio": "9:16",
+  "fiction": {
+    "disclosure": "Fictional scenario. No real case or person is depicted.",
+    "original_characters": true
+  },
+  "cast": [
+    {
+      "cast_id": "viewer",
+      "representation": "generic_figure",
+      "description": "Original adult protagonist, charcoal coat, short hair",
+      "clothing_color": "#495663",
+      "traits": {
+        "hair_style": "short",
+        "hat": "none",
+        "presentation": "masculine"
+      }
+    },
+    {
+      "cast_id": "friend",
+      "representation": "generic_figure",
+      "description": "Original adult friend, muted rust coat, short hair",
+      "clothing_color": "#805448",
+      "traits": {
+        "hair_style": "short",
+        "hat": "none",
+        "presentation": "masculine"
+      }
+    },
+    {
+      "cast_id": "detective",
+      "representation": "generic_figure",
+      "description": "Original adult detective, dark suit, short hair",
+      "clothing_color": "#3e4149",
+      "traits": {
+        "hair_style": "short",
+        "hat": "none",
+        "presentation": "masculine"
+      }
+    },
+    {
+      "cast_id": "relative_a",
+      "representation": "generic_figure",
+      "description": "Original adult waiting family member, gray coat, bob hair",
+      "clothing_color": "#68616d",
+      "traits": {
+        "hair_style": "bob",
+        "hat": "none",
+        "presentation": "feminine"
+      }
+    },
+    {
+      "cast_id": "relative_b",
+      "representation": "generic_figure",
+      "description": "Original adult waiting family member, muted brown coat",
+      "clothing_color": "#696050",
+      "traits": {
+        "hair_style": "short",
+        "hat": "none",
+        "presentation": "masculine"
+      }
+    }
+  ],
+  "style": {
+    "look": "Original inked 2.5D suspense animation with 3D environments",
+    "render_style": "stickman_2d",
+    "stickman_profile": "crime_noir",
+    "music": "psycho",
+    "hook_text": "WHAT IF YOUR BEST FRIEND WAS A SERIAL KILLER?"
+  },
+  "narration": {
+    "full_text": "What if your best friend was a serial killer? Yesterday, you were laughing together. Today, a detective tells you he's been arrested for multiple murders. Your first instinct is to defend him. Then comes the question: how well did you really know him? You remember hours of conversation and all the secrets you shared. You remember the late-night calls. None of those memories proves you should have known. But now every one feels different. Outside the interview room, you see the victims' families waiting. Your friendship was real to you, and their loss is real too. You stare at the empty chair where he used to sit. What would you say to him now?",
+    "segments": [
+      {
+        "scene_id": "s01",
+        "text": "What if your best friend was a serial killer?"
+      },
+      {
+        "scene_id": "s02",
+        "text": "Yesterday, you were laughing together."
+      },
+      {
+        "scene_id": "s03",
+        "text": "Today, a detective tells you he's been arrested for multiple murders."
+      },
+      {
+        "scene_id": "s04",
+        "text": "Your first instinct is to defend him."
+      },
+      {
+        "scene_id": "s05",
+        "text": "Then comes the question: how well did you really know him?"
+      },
+      {
+        "scene_id": "s06",
+        "text": "You remember hours of conversation and all the secrets you shared."
+      },
+      {
+        "scene_id": "s07",
+        "text": "You remember the late-night calls."
+      },
+      {
+        "scene_id": "s08",
+        "text": "None of those memories proves you should have known."
+      },
+      {
+        "scene_id": "s09",
+        "text": "But now every one feels different."
+      },
+      {
+        "scene_id": "s10",
+        "text": "Outside the interview room, you see the victims' families waiting."
+      },
+      {
+        "scene_id": "s11",
+        "text": "Your friendship was real to you, and their loss is real too."
+      },
+      {
+        "scene_id": "s12",
+        "text": "You stare at the empty chair where he used to sit."
+      },
+      {
+        "scene_id": "s13",
+        "text": "What would you say to him now?"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "order": 1,
+      "duration_s": 3.6,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Two original adult friends talk; the familiar smiling friend is already visible at frame zero.",
+      "visual_prompt": "Two original adult friends talk; the familiar smiling friend is already visible at frame zero. Original 2.5D psychological suspense animation, no graphic violence.",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "fiction_conversation_room",
+        "lighting": "cinematic"
+      },
+      "pacing": {
+        "min_readable_s": 2.2,
+        "purpose": "dramatic_beat"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "fiction_conversation_room",
+        "camera": "dolly_in",
+        "figures": [
+          {
+            "cast_id": "friend",
+            "start": [
+              -0.375,
+              0.65
+            ]
+          },
+          {
+            "cast_id": "viewer",
+            "start": [
+              0.375,
+              0.65
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "figures"
+        },
+        "visual_action": {
+          "type": "actor_meet",
+          "trigger": "What",
+          "fiction_checked": true
+        },
+        "actor_action": {
+          "type": "actor_meet",
+          "at": 0.12,
+          "dur": 2.1
+        },
+        "fiction_expressions": {
+          "friend": "smile",
+          "viewer": "smile"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "fiction_conversation_room",
+        "props": [
+          "armchair"
+        ],
+        "cast_ids": [
+          "friend",
+          "viewer"
+        ],
+        "actions": [
+          "actor_meet"
+        ],
+        "sound_cues": []
+      },
+      "fiction_beats": [
+        {
+          "quote": "What if your best friend was a serial killer?",
+          "anchors": [
+            {
+              "kind": "actor_action",
+              "id": "actor_meet",
+              "trigger": "What"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene_id": "s02",
+      "order": 2,
+      "duration_s": 2.8,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "The same two friends laugh and talk; closer reverse composition.",
+      "visual_prompt": "The same two friends laugh and talk; closer reverse composition. Original 2.5D psychological suspense animation, no graphic violence.",
+      "camera": {
+        "shot": "close",
+        "movement": "orbit"
+      },
+      "environment": {
+        "location": "fiction_conversation_room",
+        "lighting": "cinematic"
+      },
+      "pacing": {
+        "min_readable_s": 2.2,
+        "purpose": "dramatic_beat"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "fiction_conversation_room",
+        "camera": "orbit",
+        "figures": [
+          {
+            "cast_id": "viewer",
+            "start": [
+              -0.375,
+              0.65
+            ]
+          },
+          {
+            "cast_id": "friend",
+            "start": [
+              0.375,
+              0.65
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "figures"
+        },
+        "visual_action": {
+          "type": "actor_meet",
+          "trigger": "Yesterday",
+          "fiction_checked": true
+        },
+        "actor_action": {
+          "type": "actor_meet",
+          "at": 0.12,
+          "dur": 2.1
+        },
+        "fiction_expressions": {
+          "friend": "smile",
+          "viewer": "smile"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "fiction_conversation_room",
+        "props": [
+          "armchair"
+        ],
+        "cast_ids": [
+          "viewer",
+          "friend"
+        ],
+        "actions": [
+          "actor_meet"
+        ],
+        "sound_cues": []
+      },
+      "fiction_beats": [
+        {
+          "quote": "Yesterday, you were laughing together.",
+          "anchors": [
+            {
+              "kind": "actor_action",
+              "id": "actor_meet",
+              "trigger": "Yesterday"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene_id": "s03",
+      "order": 3,
+      "duration_s": 4.2,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "A detective speaks while the protagonist listens, visibly stunned.",
+      "visual_prompt": "A detective speaks while the protagonist listens, visibly stunned. Original 2.5D psychological suspense animation, no graphic violence.",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "fiction_interview",
+        "lighting": "cinematic"
+      },
+      "pacing": {
+        "min_readable_s": 2.2,
+        "purpose": "dramatic_beat"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "fiction_interview",
+        "camera": "dolly_in",
+        "figures": [
+          {
+            "cast_id": "detective",
+            "start": [
+              -0.375,
+              0.65
+            ]
+          },
+          {
+            "cast_id": "viewer",
+            "start": [
+              0.375,
+              0.65
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "figures"
+        },
+        "visual_action": {
+          "type": "actor_meet",
+          "trigger": "Today",
+          "fiction_checked": true
+        },
+        "actor_action": {
+          "type": "actor_meet",
+          "at": 0.12,
+          "dur": 2.1
+        },
+        "fiction_expressions": {
+          "detective": "stern",
+          "viewer": "shock"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "fiction_interview",
+        "props": [
+          "interview_table"
+        ],
+        "cast_ids": [
+          "detective",
+          "viewer"
+        ],
+        "actions": [
+          "actor_meet"
+        ],
+        "sound_cues": []
+      },
+      "fiction_beats": [
+        {
+          "quote": "Today, a detective tells you he's been arrested for multiple murders.",
+          "anchors": [
+            {
+              "kind": "actor_action",
+              "id": "actor_meet",
+              "trigger": "Today"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene_id": "s04",
+      "order": 4,
+      "duration_s": 2.9,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "The protagonist speaks and gestures towards the detective.",
+      "visual_prompt": "The protagonist speaks and gestures towards the detective. Original 2.5D psychological suspense animation, no graphic violence.",
+      "camera": {
+        "shot": "close",
+        "movement": "orbit"
+      },
+      "environment": {
+        "location": "fiction_interview",
+        "lighting": "cinematic"
+      },
+      "pacing": {
+        "min_readable_s": 2.2,
+        "purpose": "dramatic_beat"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "fiction_interview",
+        "camera": "orbit",
+        "figures": [
+          {
+            "cast_id": "viewer",
+            "start": [
+              -0.375,
+              0.65
+            ]
+          },
+          {
+            "cast_id": "detective",
+            "start": [
+              0.375,
+              0.65
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "figures"
+        },
+        "visual_action": {
+          "type": "actor_meet",
+          "trigger": "Your",
+          "fiction_checked": true
+        },
+        "actor_action": {
+          "type": "actor_meet",
+          "at": 0.12,
+          "dur": 2.1
+        },
+        "fiction_expressions": {
+          "viewer": "nervous",
+          "detective": "stern"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "fiction_interview",
+        "props": [
+          "interview_table"
+        ],
+        "cast_ids": [
+          "viewer",
+          "detective"
+        ],
+        "actions": [
+          "actor_meet"
+        ],
+        "sound_cues": []
+      },
+      "fiction_beats": [
+        {
+          "quote": "Your first instinct is to defend him.",
+          "anchors": [
+            {
+              "kind": "actor_action",
+              "id": "actor_meet",
+              "trigger": "Your"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene_id": "s05",
+      "order": 5,
+      "duration_s": 4.2,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "The detective speaks; the protagonist's expression changes.",
+      "visual_prompt": "The detective speaks; the protagonist's expression changes. Original 2.5D psychological suspense animation, no graphic violence.",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_out"
+      },
+      "environment": {
+        "location": "fiction_interview",
+        "lighting": "cinematic"
+      },
+      "pacing": {
+        "min_readable_s": 2.2,
+        "purpose": "dramatic_beat"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "fiction_interview",
+        "camera": "dolly_out",
+        "figures": [
+          {
+            "cast_id": "detective",
+            "start": [
+              -0.375,
+              0.65
+            ]
+          },
+          {
+            "cast_id": "viewer",
+            "start": [
+              0.375,
+              0.65
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "figures"
+        },
+        "visual_action": {
+          "type": "actor_meet",
+          "trigger": "Then",
+          "fiction_checked": true
+        },
+        "actor_action": {
+          "type": "actor_meet",
+          "at": 0.12,
+          "dur": 2.1
+        },
+        "fiction_expressions": {
+          "detective": "stern",
+          "viewer": "think"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "fiction_interview",
+        "props": [
+          "interview_table"
+        ],
+        "cast_ids": [
+          "detective",
+          "viewer"
+        ],
+        "actions": [
+          "actor_meet"
+        ],
+        "sound_cues": []
+      },
+      "fiction_beats": [
+        {
+          "quote": "Then comes the question: how well did you really know him?",
+          "anchors": [
+            {
+              "kind": "actor_action",
+              "id": "actor_meet",
+              "trigger": "Then"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene_id": "s06",
+      "order": 6,
+      "duration_s": 4.2,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Return to the same original friends, talking and listening.",
+      "visual_prompt": "Return to the same original friends, talking and listening. Original 2.5D psychological suspense animation, no graphic violence.",
+      "camera": {
+        "shot": "wide",
+        "movement": "pan"
+      },
+      "environment": {
+        "location": "fiction_conversation_room",
+        "lighting": "cinematic"
+      },
+      "pacing": {
+        "min_readable_s": 2.2,
+        "purpose": "dramatic_beat"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "fiction_conversation_room",
+        "camera": "pan",
+        "figures": [
+          {
+            "cast_id": "friend",
+            "start": [
+              -0.375,
+              0.65
+            ]
+          },
+          {
+            "cast_id": "viewer",
+            "start": [
+              0.375,
+              0.65
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "figures"
+        },
+        "visual_action": {
+          "type": "actor_meet",
+          "trigger": "You",
+          "fiction_checked": true
+        },
+        "actor_action": {
+          "type": "actor_meet",
+          "at": 0.12,
+          "dur": 2.1
+        },
+        "fiction_expressions": {
+          "friend": "smile",
+          "viewer": "neutral"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "fiction_conversation_room",
+        "props": [
+          "armchair"
+        ],
+        "cast_ids": [
+          "friend",
+          "viewer"
+        ],
+        "actions": [
+          "actor_meet"
+        ],
+        "sound_cues": []
+      },
+      "fiction_beats": [
+        {
+          "quote": "You remember hours of conversation and all the secrets you shared.",
+          "anchors": [
+            {
+              "kind": "actor_action",
+              "id": "actor_meet",
+              "trigger": "You"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene_id": "s07",
+      "order": 7,
+      "duration_s": 2.8,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "The protagonist picks up the physical desk telephone and listens.",
+      "visual_prompt": "The protagonist picks up the physical desk telephone and listens. Original 2.5D psychological suspense animation, no graphic violence.",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "telephone_desk",
+        "lighting": "cinematic"
+      },
+      "pacing": {
+        "min_readable_s": 2.2,
+        "purpose": "dramatic_beat"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "telephone_desk",
+        "camera": "dolly_in",
+        "figures": [
+          {
+            "cast_id": "viewer",
+            "start": [
+              0,
+              0.65
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "phone"
+        },
+        "visual_action": {
+          "type": "actor_phone",
+          "trigger": "You",
+          "fiction_checked": true
+        },
+        "actor_action": {
+          "type": "actor_phone",
+          "at": 0.12,
+          "dur": 2.1
+        },
+        "fiction_expressions": {
+          "viewer": "smile"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "telephone_desk",
+        "props": [
+          "desk",
+          "phone"
+        ],
+        "cast_ids": [
+          "viewer"
+        ],
+        "actions": [
+          "actor_phone"
+        ],
+        "sound_cues": [
+          "handset_lift"
+        ]
+      },
+      "fiction_beats": [
+        {
+          "quote": "You remember the late-night calls.",
+          "anchors": [
+            {
+              "kind": "actor_action",
+              "id": "actor_phone",
+              "trigger": "You"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene_id": "s08",
+      "order": 8,
+      "duration_s": 3.6,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "The protagonist looks toward the detective, troubled rather than culpable.",
+      "visual_prompt": "The protagonist looks toward the detective, troubled rather than culpable. Original 2.5D psychological suspense animation, no graphic violence.",
+      "camera": {
+        "shot": "close",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "fiction_interview",
+        "lighting": "cinematic"
+      },
+      "pacing": {
+        "min_readable_s": 2.2,
+        "purpose": "dramatic_beat"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "fiction_interview",
+        "camera": "dolly_in",
+        "figures": [
+          {
+            "cast_id": "viewer",
+            "start": [
+              -0.375,
+              0.65
+            ]
+          },
+          {
+            "cast_id": "detective",
+            "start": [
+              0.375,
+              0.65
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "figures"
+        },
+        "visual_action": {
+          "type": "actor_react",
+          "trigger": "None",
+          "fiction_checked": true
+        },
+        "actor_action": {
+          "type": "actor_react",
+          "at": 0.12,
+          "dur": 2.1,
+          "ox": 0.66,
+          "oy": 0.45
+        },
+        "fiction_expressions": {
+          "viewer": "think",
+          "detective": "neutral"
+        },
+        "fiction_target_cast_id": "detective"
+      },
+      "visual_requirements": {
+        "recipe": "fiction_interview",
+        "props": [
+          "interview_table"
+        ],
+        "cast_ids": [
+          "viewer",
+          "detective"
+        ],
+        "actions": [
+          "actor_react"
+        ],
+        "sound_cues": []
+      },
+      "fiction_beats": [
+        {
+          "quote": "None of those memories proves you should have known.",
+          "anchors": [
+            {
+              "kind": "actor_action",
+              "id": "actor_react",
+              "trigger": "None"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene_id": "s09",
+      "order": 9,
+      "duration_s": 2.8,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Repeat the opening conversation as a subjective recollection.",
+      "visual_prompt": "Repeat the opening conversation as a subjective recollection. Original 2.5D psychological suspense animation, no graphic violence.",
+      "camera": {
+        "shot": "medium",
+        "movement": "orbit"
+      },
+      "environment": {
+        "location": "fiction_conversation_room",
+        "lighting": "cinematic"
+      },
+      "pacing": {
+        "min_readable_s": 2.2,
+        "purpose": "dramatic_beat"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "fiction_conversation_room",
+        "camera": "orbit",
+        "figures": [
+          {
+            "cast_id": "friend",
+            "start": [
+              -0.375,
+              0.65
+            ]
+          },
+          {
+            "cast_id": "viewer",
+            "start": [
+              0.375,
+              0.65
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "figures"
+        },
+        "visual_action": {
+          "type": "actor_meet",
+          "trigger": "But",
+          "fiction_checked": true
+        },
+        "actor_action": {
+          "type": "actor_meet",
+          "at": 0.12,
+          "dur": 2.1
+        },
+        "fiction_expressions": {
+          "friend": "smile",
+          "viewer": "think"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "fiction_conversation_room",
+        "props": [
+          "armchair"
+        ],
+        "cast_ids": [
+          "friend",
+          "viewer"
+        ],
+        "actions": [
+          "actor_meet"
+        ],
+        "sound_cues": []
+      },
+      "fiction_beats": [
+        {
+          "quote": "But now every one feels different.",
+          "anchors": [
+            {
+              "kind": "actor_action",
+              "id": "actor_meet",
+              "trigger": "But"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene_id": "s10",
+      "order": 10,
+      "duration_s": 3.9,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "The protagonist looks toward two original fictional adults waiting; no graphic imagery.",
+      "visual_prompt": "The protagonist looks toward two original fictional adults waiting; no graphic imagery. Original 2.5D psychological suspense animation, no graphic violence.",
+      "camera": {
+        "shot": "wide",
+        "movement": "dolly_out"
+      },
+      "environment": {
+        "location": "hospital_waiting_room",
+        "lighting": "cinematic"
+      },
+      "pacing": {
+        "min_readable_s": 2.2,
+        "purpose": "dramatic_beat"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "hospital_waiting_room",
+        "camera": "dolly_out",
+        "figures": [
+          {
+            "cast_id": "viewer",
+            "start": [
+              -0.75,
+              0.65
+            ]
+          },
+          {
+            "cast_id": "relative_a",
+            "start": [
+              0,
+              0.65
+            ]
+          },
+          {
+            "cast_id": "relative_b",
+            "start": [
+              0.75,
+              0.65
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "figures"
+        },
+        "visual_action": {
+          "type": "actor_react",
+          "trigger": "Outside",
+          "fiction_checked": true
+        },
+        "actor_action": {
+          "type": "actor_react",
+          "at": 0.12,
+          "dur": 2.1,
+          "ox": 0.66,
+          "oy": 0.45
+        },
+        "fiction_expressions": {
+          "viewer": "think",
+          "relative_a": "think",
+          "relative_b": "neutral"
+        },
+        "fiction_target_cast_id": "relative_a"
+      },
+      "visual_requirements": {
+        "recipe": "hospital_waiting_room",
+        "props": [
+          "waiting_seats"
+        ],
+        "cast_ids": [
+          "viewer",
+          "relative_a",
+          "relative_b"
+        ],
+        "actions": [
+          "actor_react"
+        ],
+        "sound_cues": []
+      },
+      "fiction_beats": [
+        {
+          "quote": "Outside the interview room, you see the victims' families waiting.",
+          "anchors": [
+            {
+              "kind": "actor_action",
+              "id": "actor_react",
+              "trigger": "Outside"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene_id": "s11",
+      "order": 11,
+      "duration_s": 4.6,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "The protagonist stands alone at home, looking toward the closed doorway.",
+      "visual_prompt": "The protagonist stands alone at home, looking toward the closed doorway. Original 2.5D psychological suspense animation, no graphic violence.",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_in"
+      },
+      "environment": {
+        "location": "quiet_sitting_room",
+        "lighting": "cinematic"
+      },
+      "pacing": {
+        "min_readable_s": 2.2,
+        "purpose": "dramatic_beat"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "quiet_sitting_room",
+        "camera": "dolly_in",
+        "figures": [
+          {
+            "cast_id": "viewer",
+            "start": [
+              0,
+              0.65
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "door"
+        },
+        "visual_action": {
+          "type": "actor_look",
+          "trigger": "Your",
+          "fiction_checked": true
+        },
+        "actor_action": {
+          "type": "actor_look",
+          "at": 0.12,
+          "dur": 2.1,
+          "ox": 0.66,
+          "oy": 0.45
+        },
+        "fiction_expressions": {
+          "viewer": "think"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "quiet_sitting_room",
+        "props": [
+          "door"
+        ],
+        "cast_ids": [
+          "viewer"
+        ],
+        "actions": [
+          "actor_look"
+        ],
+        "sound_cues": []
+      },
+      "fiction_beats": [
+        {
+          "quote": "Your friendship was real to you, and their loss is real too.",
+          "anchors": [
+            {
+              "kind": "actor_action",
+              "id": "actor_look",
+              "trigger": "Your"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene_id": "s12",
+      "order": 12,
+      "duration_s": 4.2,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "The same protagonist stares at the real empty chair.",
+      "visual_prompt": "The same protagonist stares at the real empty chair. Original 2.5D psychological suspense animation, no graphic violence.",
+      "camera": {
+        "shot": "medium",
+        "movement": "dolly_out"
+      },
+      "environment": {
+        "location": "fiction_empty_chair",
+        "lighting": "cinematic"
+      },
+      "pacing": {
+        "min_readable_s": 2.2,
+        "purpose": "dramatic_beat"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "fiction_empty_chair",
+        "camera": "dolly_out",
+        "figures": [
+          {
+            "cast_id": "viewer",
+            "start": [
+              0,
+              0.65
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "chair"
+        },
+        "visual_action": {
+          "type": "actor_look",
+          "trigger": "You",
+          "fiction_checked": true
+        },
+        "actor_action": {
+          "type": "actor_look",
+          "at": 0.12,
+          "dur": 2.1,
+          "ox": 0.66,
+          "oy": 0.45
+        },
+        "fiction_expressions": {
+          "viewer": "nervous"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "fiction_empty_chair",
+        "props": [
+          "chair"
+        ],
+        "cast_ids": [
+          "viewer"
+        ],
+        "actions": [
+          "actor_look"
+        ],
+        "sound_cues": []
+      },
+      "fiction_beats": [
+        {
+          "quote": "You stare at the empty chair where he used to sit.",
+          "anchors": [
+            {
+              "kind": "actor_action",
+              "id": "actor_look",
+              "trigger": "You"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene_id": "s13",
+      "order": 13,
+      "duration_s": 2.9,
+      "required": true,
+      "shot_type": "reconstruction_3d",
+      "character_action": "Close composition on protagonist, then widen to the unoccupied chair.",
+      "visual_prompt": "Close composition on protagonist, then widen to the unoccupied chair. Original 2.5D psychological suspense animation, no graphic violence.",
+      "camera": {
+        "shot": "close",
+        "movement": "orbit"
+      },
+      "environment": {
+        "location": "fiction_empty_chair",
+        "lighting": "cinematic"
+      },
+      "pacing": {
+        "min_readable_s": 2.2,
+        "purpose": "dramatic_beat"
+      },
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "fiction_empty_chair",
+        "camera": "orbit",
+        "figures": [
+          {
+            "cast_id": "viewer",
+            "start": [
+              0,
+              0.65
+            ]
+          }
+        ],
+        "props": [],
+        "brief": {
+          "primary_subject": "chair"
+        },
+        "visual_action": {
+          "type": "actor_look",
+          "trigger": "What",
+          "fiction_checked": true
+        },
+        "actor_action": {
+          "type": "actor_look",
+          "at": 0.12,
+          "dur": 2.1,
+          "ox": 0.66,
+          "oy": 0.45
+        },
+        "fiction_expressions": {
+          "viewer": "think"
+        }
+      },
+      "visual_requirements": {
+        "recipe": "fiction_empty_chair",
+        "props": [
+          "chair"
+        ],
+        "cast_ids": [
+          "viewer"
+        ],
+        "actions": [
+          "actor_look"
+        ],
+        "sound_cues": []
+      },
+      "fiction_beats": [
+        {
+          "quote": "What would you say to him now?",
+          "anchors": [
+            {
+              "kind": "actor_action",
+              "id": "actor_look",
+              "trigger": "What"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "use_clip_ambient": false,
+    "ambient_library_tags": [],
+    "music": {
+      "enabled": false
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "position": "lower_safe",
+    "max_chars_per_line": 19
+  },
+  "budget": {
+    "currency": "USD",
+    "max_total": 0.02,
+    "max_attempts_per_scene": 1
+  },
+  "provider_preferences": {
+    "video": [
+      "render3d"
+    ],
+    "resolution": "720p"
+  },
+  "disclosure": {
+    "synthetic_visuals": true,
+    "sources_in_description": false,
+    "reconstruction_note": "Fictional scenario. No real case or person is depicted."
+  },
+  "editorial_flags": {
+    "narrative_format": "cinematic_fear"
+  },
+  "provenance": {
+    "created_by": "chatgpt",
+    "asset_preflight_required": true,
+    "editorial_review": "Original fictional simulation, resources authored; no render approval."
+  },
+  "timing": "audio_led"
+}

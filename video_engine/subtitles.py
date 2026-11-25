@@ -241,6 +241,10 @@ def write_ass(lines: list, dest: Path, offset_s: float, sb: dict, width: int, he
         tag = r"{\pos(" + str(width//2) + "," + str(round(height*.66) if position=="lower_safe" else height//2) + r")\fscx88\fscy88\t(0,70,\fscx100\fscy100)}"
         subs.append(pysubs2.SSAEvent(start=start,end=end,text=tag+text))
         plain.append(pysubs2.SSAEvent(start=start,end=end,text=text))
+    if sb.get("content_profile")=="fictional_simulation":
+        # A brief, legible fiction disclosure, distinct from the spoken captions.
+        notice=r"{\an8\pos("+str(width//2)+","+str(round(height*.10))+r")\fs"+str(round(width*.037))+r"\bord3\shad0}FICTIONAL SCENARIO"
+        subs.append(pysubs2.SSAEvent(start=0,end=3000,text=notice,layer=1))
     dest.parent.mkdir(parents=True, exist_ok=True)
     subs.save(str(dest))
     plain.save(str(dest.with_suffix(".srt")))
