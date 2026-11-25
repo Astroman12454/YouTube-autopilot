@@ -12,7 +12,7 @@ import {solveLimb,carryGoal,transferGoal} from "./pose";
 
 type Pt=[number,number];
 type Arm=[Pt,Pt,Pt];
-export type CardLook={coat:string;hair:string;hat?:"flatcap"|"bowler"|"fedora"|"police"|"none";trousers?:string;size?:number;outfit?:"coat"|"suit"|"uniform"|"dress"|"apron";trim?:string;hairStyle?:"short"|"bob"|"bun"|"bald";glasses?:boolean};
+export type CardLook={coat:string;hair:string;hat?:"flatcap"|"bowler"|"fedora"|"police"|"none";trousers?:string;size?:number;outfit?:"coat"|"suit"|"uniform"|"dress"|"apron";trim?:string;hairStyle?:"short"|"bob"|"bun"|"bald"|"long";glasses?:boolean;presentation?:"feminine"|"masculine"|"unspecified";silhouette?:boolean};
 export type CardSpec={id:string;seed:number;start:Vec3;look:CardLook;action:CardAct;track?:CardAct[];expression?:Expression;expressions?:ExpressionCue[];shadow?:boolean;tint?:string;seated?:number;crouched?:number;seatHeight?:number;priorAction?:CardAct;priorAt?:number;poseBlend?:number;heldItem?:PropKind;heldId?:string;heldSide?:-1|1};
 const W=384,H=768,BASE=748,PIX=240,LINE="#2c2722";
 const mix=(a:Pt,b:Pt,k:number):Pt=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];
@@ -57,11 +57,13 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
  // backwards in card space while the body advances; no gait while stationary.
  const step=a.type==="run"?.64:.42,cycle=distance/(2*step);
  let bob=life.bob*PIX+walkWeight*(a.type==="run"?9:4)*Math.sin(cycle*4*Math.PI)**2-drop;
+ // Keep front-facing idle stance separate from the side-on walking stride.
+ const strideFacing=Math.abs(travelFacing);
  const feet=([-1,1] as const).map(side=>{
   const ph=((cycle+(side===1?.5:0))%1+1)%1;
   const swing=ph>=.5,stepPhase=swing?(ph-.5)*2:ph*2;
   const local=swing?lerp(-step/2,step/2,M.smooth(stepPhase)):lerp(step/2,-step/2,stepPhase);
-  const foot:Pt=[side*20+walkWeight*local*PIX/size*travelFacing,-8-walkWeight*(swing?Math.sin(stepPhase*Math.PI)*28:0)];
+  const foot:Pt=[side*(20-8*walkWeight*strideFacing)+walkWeight*local*PIX/size*travelFacing,-8-walkWeight*(swing?Math.sin(stepPhase*Math.PI)*28:0)];
   // Adjust pelvis BEFORE solving so both foot targets remain reachable.
   const dx=foot[0]-side*18,maxHeight=Math.sqrt(Math.max(0,191.8**2-dx*dx));
   bob=Math.min(bob,-190-foot[1]+maxHeight);
@@ -161,11 +163,27 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
  }
  const gazeBlend=s.poseBlend??1,oldGesture=s.priorAction?actionPhase(s.priorAction,s.priorAt??a.at).gesture:0;
  const eyes=mix([priorGaze[0]*oldGesture,priorGaze[1]*oldGesture],[gaze[0]*gesture,gaze[1]*gesture],s.priorAction?gazeBlend:1);
+ // During travel the head and gaze turn in the direction of movement,
+ // independently of the progress of a hand gesture.
+ if(walkWeight>.001){eyes[0]=lerp(eyes[0],travelFacing,walkWeight);eyes[1]=lerp(eyes[1],0,walkWeight);}
  g.save();g.translate(0,-400-bob);g.rotate(life.headTilt*Math.PI/180+eyes[1]*.12+phase.nod);
  const shade=g.createRadialGradient(-22,-25,8,0,0,75);shade.addColorStop(0,"#fffaf0");shade.addColorStop(1,"#d6cabc");
- if(s.look.hairStyle==="bob"||s.look.hairStyle==="bun"){ellipse(g,-4,8,69,67,s.look.hair,5);if(s.look.hairStyle==="bun")ellipse(g,-49,-41,24,24,s.look.hair,4);}
- g.beginPath();g.ellipse(0,0,65,61,0,0,Math.PI*2);g.fillStyle=shade;g.fill();g.strokeStyle=LINE;g.lineWidth=6;g.stroke();
- if(s.look.hairStyle!=="bald"){g.fillStyle=s.look.hair;g.beginPath();g.ellipse(-8,-47,49,17,-.12,Math.PI,Math.PI*2);g.fill();}
+ const hs=s.look.hairStyle??"short",longHair=hs==="long",bobHair=hs==="bob";
+ // Hair silhouette must be visible beyond the face, not a tiny cap.
+ // Long hair reaches the shoulders; the bob has a separate curved hem.
+ if(longHair||bobHair){
+  g.beginPath();g.moveTo(-67,-20);g.bezierCurveTo(-77,-72,72,-86,70,-17);
+  g.lineTo(longHair?78:68,longHair?105:58);g.quadraticCurveTo(0,longHair?121:80,longHair?-78:-68,longHair?105:58);
+  g.closePath();g.fillStyle=s.look.hair;g.fill();g.lineWidth=5;g.strokeStyle=LINE;g.stroke();
+ }else if(hs==="bun"){ellipse(g,-48,-40,25,24,s.look.hair,4);ellipse(g,0,-9,69,65,s.look.hair,5);}
+ g.beginPath();g.ellipse(0,0,65,61,0,0,Math.PI*2);g.fillStyle=s.look.silhouette?"#34312e":shade;g.fill();g.strokeStyle=LINE;g.lineWidth=6;g.stroke();
+ if(longHair||bobHair){
+  g.beginPath();g.moveTo(-64,2);g.bezierCurveTo(-84,-64,-21,-80,15,-61);
+  g.quadraticCurveTo(66,-64,67,-3);g.quadraticCurveTo(35,-24,15,-50);
+  g.quadraticCurveTo(-4,-17,-47,-21);g.lineTo(-61,longHair?77:40);
+  g.quadraticCurveTo(-72,32,-64,2);g.fillStyle=s.look.hair;g.fill();
+  g.beginPath();g.moveTo(58,-26);g.quadraticCurveTo(72,5,63,longHair?79:44);g.lineTo(50,longHair?68:34);g.quadraticCurveTo(61,5,58,-26);g.fill();
+ }else if(hs!=="bald"){g.fillStyle=s.look.hair;g.beginPath();g.ellipse(-8,-47,49,17,-.12,Math.PI,Math.PI*2);g.fill();}
  if(s.look.hat==="flatcap"){g.beginPath();g.ellipse(0,-54,65,18,-.08,0,Math.PI*2);g.fillStyle="#6d6049";g.fill();g.lineWidth=4;g.stroke();ellipse(g,29,-42,42,7,"#504637",3);}
  if(s.look.hat==="bowler"||s.look.hat==="fedora"||s.look.hat==="police"){
   const hc=s.look.hat==="police"?"#293443":"#403932";
@@ -174,7 +192,7 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
  }
  const fallback:Expression=a.type==="point"?"shock":a.type==="read"||a.type==="write"||a.type==="inspect"?"think":a.type==="look"?"think":"neutral";
  const cues=s.expressions??(fallback!=="neutral"?[{at:a.at+.12,duration:.3,expression:fallback}]:[]);
- drawExpression(g,faceState(cues,frame/fps,s.expression??"neutral"),eyes,bl,phase.speaking);
+ if(!s.look.silhouette){g.save();g.translate(12*walkWeight*travelFacing,0);g.scale(1-.13*walkWeight*strideFacing,1);drawExpression(g,faceState(cues,frame/fps,s.expression??"neutral"),eyes,bl,phase.speaking);g.restore();}
  if(s.look.glasses){g.strokeStyle=LINE;g.lineWidth=3;for(const side of [-1,1]){g.beginPath();g.roundRect(side*24-18,-20,36,29,8);g.stroke();}g.beginPath();g.moveTo(-6,-8);g.lineTo(6,-8);g.stroke();}
  g.restore();g.restore();g.restore();
 }

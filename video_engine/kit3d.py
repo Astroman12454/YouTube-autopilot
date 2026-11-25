@@ -241,13 +241,33 @@ def preflight(sb):
     return errors
 
 def _look(c,i):
-    desc=(c.get("description") or c.get("visual_description") or "").lower()
-    police="police officer" in desc
-    boy="teenage" in desc
-    return {"coat":c.get("clothing_color") or ("#364658" if police else COATS[i%4]),
-            "hair":HAIR[i%4], "hat":"police" if police else "flatcap" if boy and i%4==1 else "none",
-            "outfit":"uniform" if police else "coat" if boy else "suit",
-            "size":.94 if boy else 1.10}
+    # Presentation belongs to the cast, not to the age or role classifier.
+    from . import costume
+    desc=" ".join(str(c.get(k) or "") for k in ("description","visual_description")).lower()
+    traits=c.get("traits") or {}
+    police=bool(re.search(r"\b(?:police officer|policewoman|policeman|constable)\b",desc))
+    teen=bool(re.search(r"\b(?:teenage|teenager|adolescent|teen)\b",desc))
+    child=bool(re.search(r"\b(?:child|young child|little girl|little boy)\b",desc))
+    explicit=str(traits.get("presentation") or "").lower()
+    if explicit in ("female","feminine","male","masculine"):
+        feminine=explicit in ("female","feminine")
+    else:
+        feminine=costume.is_female({**c,"visual_description":desc}) or bool(re.search(r"\b(?:sister|sisters)\b",desc))
+    hair_style=traits.get("hair_style")
+    if hair_style not in ("short","bob","bun","bald","long"):
+        hair_style=("bob" if i%2==0 else "long") if feminine else "short"
+    hair=costume.HAIR.get(traits.get("hair_color"),HAIR[i%4])
+    coat=c.get("clothing_color") or ("#364658" if police else (["#62798a","#80605f","#5e766a","#806b4f"][i%4] if feminine else COATS[i%4]))
+    hat="police" if police else "flatcap" if teen and not feminine and i%4==1 else "none"
+    if traits.get("hat") in ("flatcap","bowler","fedora","police","none"):
+        hat=traits["hat"]
+    outfit="uniform" if police else "coat" if teen or child or feminine or "coat" in desc else "suit"
+    if re.search(r"\b(?:dress|skirt)\b",desc) and not police:outfit="dress"
+    # Generic historical illustration, no invented identifying likeness.
+    return {"coat":coat,"hair":hair,"hat":hat,"hairStyle":hair_style,
+            "outfit":outfit,"size":.72 if child else .94 if teen else 1.10,
+            "glasses":bool(traits.get("glasses")),"silhouette":c.get("representation")=="silhouette",
+            "presentation":"feminine" if feminine else "masculine" if explicit in ("male","masculine") else "unspecified"}
 
 def _smooth(u):
     return u*u*u*(u*(u*6-15)+10)

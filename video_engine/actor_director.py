@@ -446,7 +446,11 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         return out
     # An explicitly researched ensemble has its own wide-shot blocking.
     # The authored cast is the limit, never a crowd invented by inference.
-    if visual_approved and 3 <= len(figs) <= 4 and len({f["cast_id"] for f in figs}) == len(figs):
+    # Two named walkers are also an ensemble. Previously the second actor
+    # could be routed through the passive-secondary branch.
+    pair_walk = (len(figs)==2 and visual_checked.get("type")=="actor_walk"
+                 and all(isinstance(f.get("walk_to"),list) or f.get("path") for f in figs))
+    if visual_approved and (3 <= len(figs) <= 4 or pair_walk) and len({f["cast_id"] for f in figs}) == len(figs):
         typ = visual_checked["type"]
         if typ in ("actor_walk", "actor_point", "actor_look"):
             from .prop_support import LAYERS
@@ -462,6 +466,20 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
             actions, effects = [], []
             onset = _cue(words, re.compile(re.escape(str(visual_checked.get("trigger") or "")), re.I),
                          lead, dur, .15)
+            # For short, illustrative two-person walks, use a common travel
+            # vector so both silhouettes actually walk together. Preserve
+            # direction and the relative spacing; do not alter exact routes.
+            travel_override = None
+            if pair_walk and (sc.get("evidence_basis") or {}).get("reconstruction_type")=="illustrative":
+                starts=[group_x(f.get("start") or [0,0]) for f in figs]
+                ends=[group_x(f.get("walk_to") or f["path"][-1]) for f in figs]
+                deltas=[b-a for a,b in zip(starts,ends)]
+                if deltas[0]*deltas[1]>0 and abs(deltas[0]-deltas[1])<.025:
+                    sign=1 if deltas[0]>0 else -1
+                    room=(.85-max(starts)) if sign>0 else (min(starts)-.15)
+                    target=min(room,max(abs(deltas[0]),abs(deltas[1]),min(.17,max(.10,(dur-.5)*.075))))
+                    if target>=max(abs(deltas[0]),abs(deltas[1])):
+                        travel_override=sign*target
             for i, f in enumerate(figs):
                 c = casts[f["cast_id"]]
                 pos = f.get("start") or [0, 0]
@@ -475,13 +493,14 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
                     path = f.get("walk_to") or ((f.get("path") or [None,None])[-1])
                     if not isinstance(path,list):
                         return None
-                    x2 = group_x(path)
+                    x2 = x+travel_override if travel_override is not None else group_x(path)
                     distance = abs(x2-x)
                     if distance < .035:
                         return None
-                    at = min(max(.08, onset+i*.08), max(.08,dur-1.2))
+                    walk_time=max(.8,distance/.10) if pair_walk else max(.35,distance/.13)
+                    at = min(max(.08, onset+i*.08), max(.08,dur-walk_time-.10))
                     a.update(type="actor_walk", at=round(at,3), x2=x2,
-                             dur=round(min(dur-at-.08,max(.35,distance/.13)),3),
+                             dur=round(min(dur-at-.08,walk_time),3),
                              scroll=True, amp=.62, period=.78, face=1 if x2>x else -1,
                              footstep_sound=_floor_sound(setting,st.get("spec")))
                     effects.extend(synced_audio.events_for_action(a,dur))
