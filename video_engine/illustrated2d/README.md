@@ -1,10 +1,11 @@
-# ORYNAX illustrated 2D production foundation
-Reference analysis: original owner-provided vertical illustration. Distinguish it from the older round-headed kit: human-proportioned actors, readable expressions, stable room geometry, multiple camera framings, close-up clues, progressive writing, delayed reflections, localized lights and a closing visual callback. This code uses independently authored art; do not copy the reference characters, script, soundtrack, or watermark.
-
-## Current implementation
-- CPU Canvas 2D composition and sequential streaming to FFmpeg. No Three.js, headless Chromium, WebGL or intermediate JPEG files.
-- Named cast, stage layers, independent camera and world transforms, per-property keyframes, actor faces and articulated arms, hand-attached assets, source-linked delayed reflections, progressive documents, lights and deterministic particles.
-- Any story is authored as a project JSON with fps=30, frames, cast, sets, shots, optional assets and pre-mixed audio. Each shot references a persistent set; change the camera instead of relocating actors. Artwork and props are local files. Assets must be produced or sourced before rendering.
-- Current rig is a procedural foundation, not a verified visual match. Need custom multi-view illustrated artwork, background art, natural dialogue/locomotion choreography and a complete rendered episode before promotion. No automatic generation of arbitrary assets yet. No automatic publication or render trigger.
-- Preserve ORYNAX's US English narration, about 3 words/s, no burned captions. Compose Foley on actual event frames, use the existing audio editor for the premix. The runner accepts a single premixed audio file; it does not itself create narration, music or effects.
-- Run `npm install --no-audit --no-fund`, `node --test engine.test.mjs`, then only for an approved project `node render.mjs /path/project.json /path/output.mp4 INICIAR`. Requires Node 22 and FFmpeg. Use 576x1024 for authoring coordinates and 1080x1920 output by default. Rendering runtime and image quality are not benchmarked.
+# ORYNAX illustrated 2D production
+This independent production route uses original editable vector art and a CPU Canvas compositor, not the previous Three.js renderer. It is not yet the default scheduled production engine. The owner reference is a quality target, not a claim of matching its visual fidelity.
+## Authoring a new film
+Create a directed plan JSON based on best-friend.plan.json: id, cast mapping to original designs, ordered beats with integer frame durations, persistent location, stage, actors, actions and expressions, props, timed effects, sound cues, and optional camera directions. Use the same location identifier to preserve actor positions across cuts; explicit movement is needed to move between slots. Use multiple shots per beat where necessary. Five cast designs, six reusable stage layouts and ten prop illustrations are provided. The compiler creates all 146 original vector parts, plus episode-specific document art when requested. Unsupported assets, stages, expressions or actions are reported before export; arbitrary new artwork and automated narrative-to-plan interpretation are not implemented.
+## Produce
+1. From repo root: node video_engine/illustrated2d/prepare.mjs video_engine/illustrated2d/best-friend.plan.json /tmp/film
+2. Recover or generate aligned English narration and music before rendering, with voice at approximately 3 words/s.
+3. Install dependency in illustrated2d via npm install --no-audit --no-fund. Run node --test there.
+4. With owner approval: node video_engine/illustrated2d/render.mjs /tmp/film/project.json /tmp/film/visual.mp4 INICIAR
+5. python -m video_engine.illustrated2d.finish --visual /tmp/film/visual.mp4 --voice /path/narration.wav --music /path/music.wav --events /tmp/film/events.json --output /tmp/film/final.mp4
+The private workflow pins the prior voice/music for the 44.4-second reference episode. Foley is synthesized deterministically at the authored frame; it is basic, not a sound library of recorded effects. No burned captions or automatic publishing. Rendering progress every 90 frames; actual performance and visual quality must be reviewed.

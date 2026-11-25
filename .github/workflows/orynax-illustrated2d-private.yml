@@ -1,0 +1,95 @@
+name: ORYNAX — Illustrated 2D private production
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "INICIAR for one private episode"
+        required: true
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - preproduction/illustrated2d-best-friend-start.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: orynax-illustrated2d-private
+  cancel-in-progress: false
+jobs:
+  produce:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner && (github.event_name == 'push' || inputs.confirm == 'INICIAR')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ORYNAX_PUBLISH_ENABLED: 'NO'
+      ORYNAX_MANUAL_RELEASE_AUTHORIZED: 'NO'
+      IMAGE_BUDGET_USD: '0'
+      CLOUDINARY_UPLOAD_ENABLED: 'NO'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check owner approval for the single private episode
+        if: github.event_name == 'push'
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          assert json.loads(Path("preproduction/illustrated2d-best-friend-start.json").read_text()) == {"episode":"best-friend-illustrated2d","confirm":"INICIAR","publish":False}
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare all required artwork and run offline logic checks
+        run: |
+          set -euo pipefail
+          node video_engine/illustrated2d/prepare.mjs video_engine/illustrated2d/best-friend.plan.json /tmp/illustrated-film
+          cd video_engine/illustrated2d
+          node --test
+      - uses: actions/download-artifact@v4
+        with:
+          name: ORYNAX-REVIEWED-PRODUCTION-45664160196
+          run-id: 45664160196
+          github-token: ${{ github.token }}
+          path: /tmp/illustrated-audio
+      - name: Recover and verify existing audio
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          fi
+          ep=/tmp/illustrated-audio/2026-11-25-what-if-best-friend-serial-killer-01-en
+          test -s "$ep/work/narration.wav"
+          test -s "$ep/work/music.wav"
+          mkdir -p /tmp/illustrated-delivery
+          cp "$ep/work/narration.wav" /tmp/illustrated-film/voice.wav
+          cp "$ep/work/music.wav" /tmp/illustrated-film/music.wav
+          python3 - <<'PY'
+          import subprocess
+          for f in ("voice.wav","music.wav"):
+              s=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1","/tmp/illustrated-film/"+f],text=True))
+              if abs(s-44.4)>.15: raise SystemExit(f"Audio clock mismatch {f}: {s}")
+          PY
+          if test -s "$ep/output/subs.srt"; then cp "$ep/output/subs.srt" /tmp/illustrated-delivery/subs.srt; fi
+      - name: Install only CPU canvas renderer
+        working-directory: video_engine/illustrated2d
+        run: npm install --no-audit --no-fund
+      - name: Render the complete original 2D episode
+        timeout-minutes: 12
+        run: |
+          node video_engine/illustrated2d/render.mjs /tmp/illustrated-film/project.json /tmp/illustrated-delivery/visual.mp4 INICIAR
+      - name: Mix narration, score and frame-synchronized Foley
+        run: |
+          python3 -m video_engine.illustrated2d.finish --visual /tmp/illustrated-delivery/visual.mp4 --voice /tmp/illustrated-film/voice.wav --music /tmp/illustrated-film/music.wav --events /tmp/illustrated-film/events.json --output /tmp/illustrated-delivery/ORYNAX-best-friend-illustrated2d.mp4
+          ffprobe -v error -show_streams -show_format /tmp/illustrated-delivery/ORYNAX-best-friend-illustrated2d.mp4 > /tmp/illustrated-delivery/media-report.txt
+      - name: Deliver private output, preserve visual master if mixing fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORYNAX-ILLUSTRATED2D-PRIVATE-${{ github.run_id }}
+          path: |
+            /tmp/illustrated-delivery/
+            /tmp/illustrated-film/project.json
+            /tmp/illustrated-film/events.json
+          retention-days: 14
+          if-no-files-found: warn
