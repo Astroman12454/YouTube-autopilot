@@ -208,12 +208,14 @@ def check(sb: dict) -> dict:
                                      for seg in segments
                                      if isinstance(seg, dict) and seg.get("scene_id") == sid)
                 sc["_text"] = narration
-                words[sid] = [[round(i * .24, 3), word]
+                from .editorial_pacing import TARGET_WORDS_PER_S
+                word_step = 1.0 / TARGET_WORDS_PER_S
+                words[sid] = [[round(i * word_step, 3), word]
                               for i, word in enumerate(narration.split())]
                 timeline[sid] = float(voice_scene_times.get(
                     sid, sc.get("duration_s") or 4.0))
                 from .shot_pacing import action_time_floor
-                timeline[sid] = max(timeline[sid], action_time_floor(sc, len(narration.split()) * .24, narration))
+                timeline[sid] = max(timeline[sid], action_time_floor(sc, len(narration.split()) * word_step, narration))
             rehearsed, animation_report = animation_director.direct(
                 rehearsed, timeline, words, "mystery", av3_on=False)
             motion_preflight = verify_delivered_actions(rehearsed)
@@ -229,6 +231,47 @@ def check(sb: dict) -> dict:
                     # selected native renderer. No new paid requests.
                     native_preview=deepcopy(rehearsed)
                     motion_preflight["kit3d_compilation"]=kit3d.compile_episode(native_preview,timeline)
+                    # Expose the actual selected renderer's shot plan before
+                    # starting any runner or paid voice. This is the same
+                    # compiled data used by the compositor, not a new test.
+                    from .editorial_pacing import cut_frames
+                    planned_shots=[]
+                    for shot in native_preview["scenes"]:
+                        sid=shot["scene_id"]
+                        seconds=float(timeline[sid])
+                        native=shot.get("_kit3d") or {}
+                        props=native.get("props") or {}
+                        cast=props.get("cast") or []
+                        objects=(props.get("layout") or {}).get("objects",[])
+                        frames=[0,*cut_frames(seconds,30),max(1,round(seconds*30))]
+                        takes=[]
+                        for a,b in zip(frames,frames[1:]):
+                            active=[]
+                            for card in cast:
+                                for action in card.get("track") or [card["action"]]:
+                                    start=float(action["at"])
+                                    stop=start+float(action["duration"])
+                                    if action["type"]!="idle" and start<b/30 and stop>a/30:
+                                        active.append({"actor":card["id"],"action":action["type"],
+                                                       "resource":action.get("resourceId"),
+                                                       "from_s":round(max(a/30,start),3),
+                                                       "to_s":round(min(b/30,stop),3)})
+                            takes.append({"from_s":round(a/30,3),"to_s":round(b/30,3),
+                                          "overlapping_actions":active})
+                        planned_shots.append({"scene_id":sid,
+                            "composition":native.get("composition") or shot.get("shot_type"),
+                            "estimated_duration_s":seconds,
+                            "cast":[{"id":card["id"],"look":card["look"],
+                                     "start":card["start"],
+                                     "actions":card.get("track") or [card["action"]]} for card in cast],
+                            "physical_objects":objects,
+                            "set_pieces":(props.get("authored") or {}).get("pieces",[]),
+                            "camera_keys":props.get("camera",[]),
+                            "evidence":shot.get("narrative_evidence"),
+                            "sound_events":(shot.get("animation") or {}).get("sfx",[]),
+                            "takes":takes})
+                    motion_preflight["production_shot_plan"]=planned_shots
+                    motion_preflight["timings_are_estimates"]=True
             motion_preflight["voice_credits_spent"] = False
             motion_preflight["media_render_started"] = False
             for sid, detail in (animation_report.get("actor2d_errors") or {}).items():

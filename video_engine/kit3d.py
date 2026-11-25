@@ -145,7 +145,7 @@ COATS = ["#646b50","#6c5140","#475d64","#887044"]
 HAIR = ["#59412f","#382c23","#645039","#453525"]
 
 def enabled():
-    return os.environ.get("ORYNAX_KIT3D","").lower() == "on"
+    return os.environ.get("ORYNAX_KIT3D","").strip().lower() in {"on","1","true","yes"}
 
 TRANSIT_MODELS={"train_carriage","city_bus","car_sedan"}
 def _typing(st,a=None):

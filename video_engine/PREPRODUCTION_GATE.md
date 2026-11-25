@@ -34,9 +34,31 @@ Secuencia completa, incluida la producción privada de pruebas:
    el guion; comprobar colisiones, fotogramas, cortes, sonido y resultado
    audiovisual. El vídeo terminado vuelve al propietario para aprobación.
 
+## Preproducción fuera de GitHub Actions (política de ahorro)
+ 
+Las ediciones normales del motor y storyboard no deben iniciar un workflow.
+Revisar primero el guion, reparto, acción visible, objetos, sonidos, iluminación
+y cada toma aproximada de dos segundos contra el código real. Ejecutar la
+comprobación existente en una copia local del repositorio, usando el mismo
+renderizador nativo de producción. No descargar Chromium ni generar imágenes,
+audio o clips para este paso. Si no se dispone de copia local, completar la
+revisión de código y declarar la comprobación ejecutable pendiente; no simular
+un resultado favorable ni lanzar workflows repetidos por cada corrección.
+ 
+El informe incluye `delivered_action_preflight.production_shot_plan`: reparto
+y aspecto compilados, trayectorias y acciones, objetos físicos, cámara, sonidos
+y acciones que coinciden con cada toma estimada. Es una planificación, no una
+prueba de los píxeles finales. Resolver los planos vacíos, personajes inmóviles,
+interacciones sin objeto y tomas de relleno antes de autorizar producción.
+Los datos de voz preliminares usan tres palabras por segundo; Whisper conserva
+la autoridad sobre el tiempo definitivo. Una sola ejecución de producción
+autorizada conserva su comprobación de seguridad antes del TTS; los renders
+de prueba y los workflows de comprobación por cada commit quedan descartados.
+ 
 ## Comandos de solo revisión
 
 ```bash
+ORYNAX_KIT3D=on ORYNAX_AV3=off ORYNAX_PUBLISH_ENABLED=NO \
 python -m video_engine.preproduction_gate check \
   storyboards/EPISODE.json \
   --report /tmp/orynax/preflight/EPISODE.resources.json
