@@ -1,0 +1,72 @@
+function solveJoint(origin,target,l1,l2,bend=1){
+ const dx=target[0]-origin[0],dy=target[1]-origin[1],distance=Math.hypot(dx,dy),ux=distance>1e-8?dx/distance:0,uy=distance>1e-8?dy/distance:1;
+ const d=Math.max(Math.abs(l1-l2)+.001,Math.min(l1+l2-.001,distance));
+ const along=(l1*l1-l2*l2+d*d)/(2*d),perp=Math.sqrt(Math.max(0,l1*l1-along*along));
+ return {joint:[origin[0]+ux*along-bend*uy*perp,origin[1]+uy*along+bend*ux*perp],end:[origin[0]+ux*d,origin[1]+uy*d]};
+}
+
+function bodyGeometry(a,f){
+ const clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+ const scale=a.scale??1,sign=a.facing===-1?-1:1;
+ const t=Math.max(0,(f-(a.actionStart??0))/30),sit=clamp(a.sitAmount??(a.seated?1:0),0,1);
+ const walking=a.action==="walk",phase=t*(a.actionSpeed||1),lean=clamp(a.bodyLean??(walking?4:a.action==="despair"?12:a.action==="recoil"?-7:0),-22,22)*Math.PI/180;
+ const bob=walking?2.3*Math.sin(phase*Math.PI*2)**2:0,hip=[0,104+sit*35-bob];
+ const transform=(p)=>{const x=p[0],y=p[1]-104;return [hip[0]+x*Math.cos(lean)-y*Math.sin(lean),hip[1]+x*Math.sin(lean)+y*Math.cos(lean)]};
+ const world=(p)=>[a.x+sign*scale*p[0],a.y+scale*p[1]];
+ const sampleTrack=(k,frame,def)=>{if(!k?.length)return def;if(frame<=k[0].f)return k[0].v;if(frame>=k.at(-1).f)return k.at(-1).v;const i=k.findIndex(v=>v.f>frame),p=k[i-1],q=k[i];let u=(frame-p.f)/(q.f-p.f);if(p.ease==="hold")u=0;else if(p.ease!=="linear")u=smooth(u);return p.v+(q.v-p.v)*u};
+ const arms={},legs={},head=transform([0,0]);
+ for(const side of [-1,1]){
+  const name=side<0?"left":"right",shoulder=transform([side*28,49]),handTarget=transform(a[name+"Hand"]||[side*44,117]);
+  const arm=solveJoint(shoulder,handTarget,39,40,-side);
+  arms[name]={start:shoulder,joint:arm.joint,end:arm.end,world:world(arm.end),grip:a[name+"Grip"]||(a.action==="point"&&side===1?"point":(side===1&&["phone","drink","radio","write","receive","offer","open","drive"].includes(a.action)||a.action==="drive"?"grip":"relaxed"))};
+  let foot=[side*18+sit*25,201]; 
+  if(walking&&!sit){
+   const cycle=phase+(side<0?0:.5),step=Math.floor(cycle),u=cycle-step,rate=Math.max(.1,a.actionSpeed||1),start=(a.actionStart??0)+(step-(side<0?0:.5))*30/rate;
+   const travel=!!a.tracks?.x?.length;
+   if(travel){const old=sampleTrack(a.tracks.x,start,a.x),next=sampleTrack(a.tracks.x,start+30/rate,a.x);const wx=u<.6?old:old+(next-old)*smooth((u-.6)/.4);foot[0]=side*18+sign*(wx-a.x)/scale;}
+   else foot[0]=side*18+(u<.6?11-22*u/.6:-11+22*smooth((u-.6)/.4));
+   if(u>=.6)foot[1]-=12*Math.sin(Math.PI*(u-.6)/.4);
+  }
+  const pelvis=transform([side*15,104]),leg=solveJoint(pelvis,foot,50,51,side===1?-1:1);
+  legs[name]={start:pelvis,joint:leg.joint,end:leg.end,world:world(leg.end)};
+ }
+ return {head,hip,arms,legs,lean,sit,world,transform};
+}
+
+function blendBodyPose(current,previous,u){
+ const k=Math.max(0,Math.min(1,u)),t=k*k*(3-2*k),p={...current};
+ for(const key of ["leftHand","rightHand"]){if(previous[key]&&current[key])p[key]=previous[key].map((x,i)=>x+(current[key][i]-x)*t);}
+ for(const key of ["headTilt","bodyLean"]){if(previous[key]!==undefined||current[key]!==undefined)p[key]=(previous[key]||0)+((current[key]||0)-(previous[key]||0))*t;}
+ const a=previous.sitAmount??(previous.seated?1:0),b=current.sitAmount??(current.seated?1:0);p.sitAmount=a+(b-a)*t;
+ return p;
+}
+
+function drawMasterBody(g,a,c,f,drawHead){
+ const b=bodyGeometry(a,f),ink="#3b3435",shirt=c.shirt||"#81939c",dark=c.dark||"#596872",pants=c.pants||"#424850",skin=c.skin||"#d6a47e",shade=c.shade||"#ad7d64";
+ const line=(points,color,width)=>{g.beginPath();points.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.strokeStyle=color;g.lineWidth=width;g.lineJoin="round";g.lineCap="round";g.stroke()};
+ const shape=(points,fill,stroke=ink,width=1.3)=>{g.beginPath();points.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.lineJoin="round";g.stroke();}};
+ const oval=(x,y,rx,ry,color)=>{g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fillStyle=color;g.fill()};
+ const limb=(l,color,width)=>{line([l.start,l.joint,l.end],ink,width+2.3);line([l.start,l.joint,l.end],color,width);line([l.start,l.joint,l.end],color,width-1);};
+ const drawHand=(l,side)=>{const [x,y]=l.end,angle=Math.atan2(l.end[1]-l.joint[1],l.end[0]-l.joint[0])-Math.PI/2;g.save();g.translate(x,y);g.rotate(angle);if(side==="left")g.scale(-1,1);
+  if(l.grip==="point"){shape([[-6,-5],[5,-5],[6,5],[2,11],[-2,10],[-2,21],[-6,21],[-7,6]],skin,shade,.85);}
+  else if(l.grip==="grip"){oval(0,2,7.5,8,skin);line([[-4,1],[4,1],[4,5]],shade,1);line([[-4,4],[2,4]],shade,.8);}
+  else{shape([[-6,-5],[5,-5],[8,2],[5,10],[2,12],[-4,10],[-7,5]],skin,shade,.9);for(let i=-1;i<=1;i++)line([[i*3,4],[i*3,9]],shade,.6);}
+  g.restore();};
+ const drawArm=(l,name)=>{limb(l,shirt,15);line([l.joint,l.end],shirt,13);drawHand(l,name);};
+ g.save();g.translate(a.x,a.y);g.scale((a.scale??1)*(a.facing===-1?-1:1),a.scale??1);
+ for(const name of ["left","right"]){const l=b.legs[name];limb(l,pants,20);const [x,y]=l.end;shape([[x-11,y-4],[x+7,y-4],[x+17,y+2],[x+17,y+7],[x-12,y+7]],"#303238",ink,1);line([[x-10,y+5],[x+15,y+5]],"#55565b",1);}
+ drawArm(b.arms.left,"left");
+ const T=b.transform,view=a.view||"front";
+ const torso=[[-11,32],[-28,40],[-35,53],[-30,83],[-24,111],[24,111],[30,83],[35,53],[28,40],[11,32]].map(T);
+ shape(torso,shirt);
+ shape([[20,43],[35,53],[30,83],[24,111],[15,108]].map(T),dark,null);
+ if(view!=="back"){
+  shape([[-11,32],[0,46],[-10,57],[-20,39]].map(T),"#d6d4c9",dark,.7);shape([[11,32],[0,46],[10,57],[20,39]].map(T),"#d6d4c9",dark,.7);
+  line([[0,47],[0,109]].map(T),dark,1);
+  for(let i=0;i<4;i++){const [x,y]=T([3,60+i*12]);oval(x,y,1.3,1.3,"#ddd6c7");}
+ }else line([[-18,47],[0,51],[18,47]].map(T),dark,1);
+ line([[-21,106],[21,106]].map(T),dark,1.3);
+ drawArm(b.arms.right,"right");
+ g.save();g.translate(...b.head);g.rotate(b.lean+(a.headTilt||0)*Math.PI/180);drawHead(g,a,c,f);g.restore();g.restore();
+}
+export {solveJoint,bodyGeometry,blendBodyPose,drawMasterBody};
