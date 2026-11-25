@@ -41,6 +41,7 @@ RENDER_DEPENDENCIES = (
     "animation_director.py",
     "actor_director.py",
     "narration_visual_lock.py",
+    "fictional_simulation.py",
     "narration_choreography.py",
     "evidence_narrative_design.py",
     "NARRATIVE_EVIDENCE_MODULES.json",
@@ -141,7 +142,7 @@ def requires_check(sb: dict, provider: str | None, plan_only: bool = False) -> b
     """
     if plan_only or provider == "mock":
         return False
-    return (sb.get("content_profile") == "true_crime"
+    return (sb.get("content_profile") in ("true_crime","fictional_simulation")
             or bool((sb.get("provenance") or {}).get("asset_preflight_required")))
 
 
@@ -218,6 +219,8 @@ def review_compiled_native(sb: dict, durations: dict) -> dict:
                                    for c in cast for a in (c.get("track") or [c["action"]])):
             problem(sid,"Document examination was reduced to an unbound gesture; no physical paper handling.")
         anchors=[a for b in (sc.get("narration_visual_lock") or {}).get("beats",[]) for a in b.get("anchors",[]) if isinstance(a,dict)]
+        from .fictional_simulation import enabled, visual_anchors
+        if enabled(sb):anchors=visual_anchors(sc)
         from .narration_visual_lock import DECOR_ONLY
         grounded_object=any(a.get("kind")=="prop" and a.get("id") not in DECOR_ONLY for a in anchors)
         # A set full of furniture and a camera zoom are not a narrative event.

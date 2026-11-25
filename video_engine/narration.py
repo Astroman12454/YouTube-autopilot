@@ -33,7 +33,7 @@ def require_verified_alignment(sb: dict, method: str, direct_words: int, total_w
     """
     strict = bool((sb.get("provenance") or {}).get("asset_preflight_required"))
     investigative = (strict and
-                     str(sb.get("content_profile") or "").lower() == "true_crime" and
+                     str(sb.get("content_profile") or "").lower() in ("true_crime","fictional_simulation") and
                      len(sb.get("scenes") or []) >= 6)
     if investigative and (method != "whisper" or total_words < 1 or
                           direct_words / max(1, total_words) < .8):
@@ -268,7 +268,7 @@ def _single_call_segments(sb, cfg, work_dir: Path, usable: list, allow_fallback:
     # Correct actual audio BEFORE scene pacing/rendering, not after the edit.
     # Keep the original WAV untouched. The second assembly call repeats the
     # same deterministic transformation from the same original audio.
-    if (sb.get("timing") == "audio_led" and sb.get("content_profile") == "true_crime"
+    if (sb.get("timing") == "audio_led" and sb.get("content_profile") in ("true_crime","fictional_simulation")
             and str(sb.get("language", "en")).startswith("en") and used != "silence"):
         from .editorial_pacing import speech_tempo
         target = float(cfg["voice"].get("target_words_per_second", 3.0))

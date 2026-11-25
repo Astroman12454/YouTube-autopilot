@@ -115,6 +115,8 @@ def validate_storyboard(sb: dict) -> list[str]:
         errors += e2
         warnings += w2
 
+    from .fictional_simulation import audit as audit_fiction
+    errors.extend(audit_fiction(sb))
     if errors:
         raise StoryboardError(errors)
     return warnings

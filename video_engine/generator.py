@@ -303,6 +303,8 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     # inspect all scene assets/sounds in a zero-credit report and authorize
     # that exact storyboard AND the unchanged engine. No start based on a
     # completed narrative, a green visual test or an old preview alone.
+    if sb.get("content_profile")=="fictional_simulation":
+        manifest["disclosure"].update({"fictional":True,"reconstruction_note":(sb.get("fiction") or {}).get("disclosure")})
     from .preproduction_gate import requires_check, validate_launch
     requested_provider = (provider_name or
                           (sb.get("provider_preferences") or {}).get("video", ["mock"])[0])

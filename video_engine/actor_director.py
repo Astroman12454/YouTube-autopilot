@@ -421,6 +421,8 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
         and visual_checked.get("claim_id") in (req.get("evidence_claim_ids") or [])
         and visual_checked.get("claim_id") in checked_claims
     )
+    from .fictional_simulation import action_approved
+    visual_approved = visual_approved or action_approved(sb,sc)
     from . import kit3d
     kit_place=kit3d.enabled() and visual_approved and visual_checked.get("type")=="actor_place"
     authored = st.get("actor_action") or (visual_checked if visual_approved else None)
@@ -918,7 +920,7 @@ def direct_scene(sb: dict, sc: dict, anim: dict, dur: float, words: list, lead: 
     # spoken word. Then re-synthesize footsteps/pen contact sounds from that
     # identical updated trajectory. Never create a gesture from a cue alone.
     visual = st.get("visual_action") or {}
-    if (isinstance(visual, dict) and visual.get("source_checked") is True
+    if (isinstance(visual, dict) and (visual.get("source_checked") is True or action_approved(sb,sc))
             and isinstance(visual.get("trigger"), str) and words):
         wanted = re.findall(r"[a-z0-9]+", visual["trigger"].lower())
         observed = [re.sub(r"[^a-z0-9]", "", str(w).lower()) for _, w in words]

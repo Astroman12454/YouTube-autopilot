@@ -106,6 +106,8 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
         strict = bool((output.get("provenance") or {}).get("asset_preflight_required"))
     actors = {p.get("cast_id") for p in output.get("cast", [])
               if isinstance(p, dict) and p.get("cast_id")}
+    from .fictional_simulation import enabled as fiction_enabled, action_approved
+    fiction = fiction_enabled(output)
     verified = _verified(output)
     catalog = set(FLOOR_TYPES) | set(TOP_TYPES) | set(WALL_TYPES)
     # The Python catalog is a promise, not proof that Composer actually draws
@@ -137,7 +139,7 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
         if not scene_claims:
             scene_claims = {cid for seg in relevant for cid in seg.get("claim_ids", [])}
         missing_claims = scene_claims - verified
-        if strict and not scene_claims:
+        if strict and not fiction and not scene_claims:
             findings.append(_issue("ASSET_SOURCE", sid, "Escena sin afirmación identificable.",
                                    "Atribuir el plano a claim_ids contrastados."))
         if missing_claims:
@@ -155,7 +157,7 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
             findings.append(_issue("ASSET_BRIEF", sid, "Inventario visual vacío.",
                                    "Indicar como mínimo decorado, props, sujetos, acciones y sonidos previstos."))
         brief_claims = set(req.get("evidence_claim_ids") or [])
-        if strict and not brief_claims:
+        if strict and not fiction and not brief_claims:
             findings.append(_issue("ASSET_SOURCE", sid,
                                    "Faltan claim_ids del desglose visual.",
                                    "Vincular los elementos de la escena con hechos investigados."))
@@ -411,8 +413,7 @@ def prepare(sb: dict, *, strict: bool | None = None) -> tuple[dict, dict]:
         if isinstance(explicit, dict):
             claimed = explicit.get("claim_id")
             trigger = str(explicit.get("trigger") or "").lower()
-            if (not explicit.get("source_checked") or claimed not in verified or
-                    claimed not in scene_claims or not trigger or trigger not in said):
+            if not (action_approved(output,sc) if fiction else (explicit.get("source_checked") and claimed in verified and claimed in scene_claims and trigger and trigger in said)):
                 findings.append(_issue("ASSET_ACTION_SOURCE", sid,
                                        "Animación de prueba sin claim verificado o disparador narrado.",
                                        "Verificar relación acción-fuente-frase; no inferir pruebas."))

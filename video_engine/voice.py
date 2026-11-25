@@ -252,7 +252,7 @@ def synthesize(sb: dict, cfg: dict, dest: Path, allow_fallback: bool, log,
     style = voice.get("style_prompt") or vcfg.get("style_by_language", {}).get(lang) or vcfg["style_default"]
     if (sb.get("editorial_flags") or {}).get("narrative_format")=="cinematic_fear" and not voice.get("style_prompt"):
         style += " Speak as a restrained psychological suspense narrator. Start with immediate personal curiosity, sharpen the emphasis on the disturbing anomaly, then build controlled tension and end unresolved when appropriate. Vary pitch and cadence naturally, no shouting or melodrama, no spoken directions. Keep every word clear."
-    if lang == "en" and sb.get("content_profile") == "true_crime":
+    if lang == "en" and sb.get("content_profile") in ("true_crime","fictional_simulation"):
         target = float(vcfg.get("target_words_per_second", 3.0))
         style += f" Delivery requirement: {target:g} spoken words per second, brisk and natural; avoid prolonged pauses. This takes precedence over slower style guidance."
     voice_name = voice.get("voice_name") or vcfg["voice_name"]

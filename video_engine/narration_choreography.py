@@ -107,7 +107,9 @@ def apply(sb: dict, words_by_scene: dict, durations: dict, *,
     Do not infer temporal positions from words-per-minute or authored scene
     duration. Failed episode -> NO changes anywhere, including prior scenes.
     """
-    result = {"version": 1, "required": bool((sb.get("provenance") or {}).get(
+    from .fictional_simulation import enabled, timed_beats, audit
+    fiction=enabled(sb)
+    result = {"version": 1, "required": fiction or bool((sb.get("provenance") or {}).get(
                   "narration_visual_lock_required")),
               "policy": "spoken_word_controls_visible_event",
               "blocking": [], "review": [], "scenes": [], "changed": 0,
@@ -117,7 +119,7 @@ def apply(sb: dict, words_by_scene: dict, durations: dict, *,
         result["ready_for_render"] = True
         return result
 
-    pre = audit_visual(sb, phase="delivered")
+    pre = {"blocking":[_problem("CHOREO_FICTION", "episode", e) for e in audit(sb)]} if fiction else audit_visual(sb, phase="delivered")
     if pre["blocking"]:
         result["blocking"].extend(pre["blocking"])
         result["ready_for_render"] = False
@@ -152,7 +154,7 @@ def apply(sb: dict, words_by_scene: dict, durations: dict, *,
                 "Several voice segments in one shot lack exact shared offsets; "
                 "combine the narrated sentences in one segment or supply verified offsets."))
             continue
-        cues = (sc.get("narration_visual_lock") or {}).get("beats") or []
+        cues = timed_beats(sc) if fiction else (sc.get("narration_visual_lock") or {}).get("beats") or []
         duration = durations.get(sid)
         try:
             duration = float(duration)
