@@ -132,8 +132,8 @@ jobs:
           # preserves production if network or font setup fails.
           fontdir="$HOME/.local/share/fonts/orynax"
           mkdir -p "$fontdir"
-          upstream="https://raw.githubusercontent.com/googlefonts/lilitaone/d3687864827cfeca4a14baaeaee95d151c37a6b9"
-          if curl -fsSL --connect-timeout 5 --max-time 20 "$upstream/fonts/ttf/LilitaOne-Regular.ttf" -o "$fontdir/LilitaOne.ttf.tmp" && curl -fsSL --connect-timeout 5 --max-time 20 "$upstream/OFL.txt" -o "$fontdir/OFL.txt.tmp" && fc-scan --format "%{family}" "$fontdir/LilitaOne.ttf.tmp" | grep -q "Lilita One"; then
+          upstream="https://raw.githubusercontent.com/google/fonts/90abd17b4f97671435798b6147b698aa9087612f/ofl/lilitaone"
+          if curl -fsSL --connect-timeout 5 --max-time 20 "$upstream/LilitaOne-Regular.ttf" -o "$fontdir/LilitaOne.ttf.tmp" && curl -fsSL --connect-timeout 5 --max-time 20 "$upstream/OFL.txt" -o "$fontdir/OFL.txt.tmp" && fc-scan --format "%{family}" "$fontdir/LilitaOne.ttf.tmp" | grep -q "Lilita One"; then
             mv "$fontdir/LilitaOne.ttf.tmp" "$fontdir/LilitaOne.ttf"
             mv "$fontdir/OFL.txt.tmp" "$fontdir/OFL.txt"
             fc-cache -f "$fontdir"

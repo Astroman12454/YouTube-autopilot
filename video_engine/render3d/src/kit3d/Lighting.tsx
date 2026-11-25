@@ -31,7 +31,16 @@ export const Lighting:React.FC<{mood:LightMood;focus?:Vec3;extent?:number;practi
    shadow-bias={-.0006} shadow-normalBias={.025} shadow-radius={2}/>
   {practicals.map((l,i)=>{
    const flicker=l.flicker?1+.045*Math.sin(t*8.4+(l.seed??i)*1.7)+.025*Math.sin(t*17.7+i):1;
-   return <pointLight key={i} position={l.position} color={l.color??"#ffe2a3"} intensity={(l.intensity??4)*flicker} distance={l.distance??4}/>;
+   return <group key={i} position={l.position}>
+    <pointLight color={l.color??"#ffe2a3"} intensity={(l.intensity??4)*flicker} distance={l.distance??4}/>
+    {cinematicFear&&<mesh scale={Math.min(.26,Math.max(.06,(l.distance??4)*.035))}>
+     <sphereGeometry args={[1,16,12]}/>
+     <shaderMaterial transparent depthWrite={false} blending={THREE.AdditiveBlending}
+      uniforms={{tint:{value:new THREE.Color(l.color??"#ffe2a3")},power:{value:Math.min(.22,(l.intensity??4)*.035*flicker)}}}
+      vertexShader={"varying vec3 n;varying vec3 v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}"}
+      fragmentShader={"uniform vec3 tint;uniform float power;varying vec3 n;varying vec3 v;void main(){float a=pow(max(0.,dot(normalize(n),normalize(v))),2.);gl_FragColor=vec4(tint,a*power);}"}/>
+    </mesh>}
+   </group>;
   })}
  </>;
 };

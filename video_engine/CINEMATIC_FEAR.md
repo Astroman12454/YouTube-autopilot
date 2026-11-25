@@ -10,3 +10,5 @@ Scope: new episodes using `editorial_flags.narrative_format=cinematic_fear`. The
 - Sound: restrained suspense narration, psychological score, accents tied to real composition changes, existing contact Foley. No invented impact sounds.
 
 Not yet verified in decoded production frames. Not a claim of complete reproduction of every kit feature: new historical sets/actions still require episode-specific authoring; Full transition toolkit and four-layer/frame coverage require further implementation or verification. WorldInk adds geometry crease lines to eligible opaque props, not a full normal/depth silhouette pass. Continuous camera moves are reported separately from actual cuts. No separate render or quality gate.
+
+- Actual quiet same-set lateral motion can now use a 6-frame directional reveal; other transitions remain hard or moving dissolves as appropriate. Authored practical lights receive a subtle local halo. The existing native report includes non-blocking planned A–G layer inventory per two-second interval, not proof of pixels or a new threshold. Lilita One upstream commit and both font/license paths verified against Google Fonts repository.

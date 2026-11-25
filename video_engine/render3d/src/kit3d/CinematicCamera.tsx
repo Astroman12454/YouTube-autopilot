@@ -49,7 +49,7 @@ export function directedCamera(keys:CameraKey[],frame:number,fps:number,directio
   if(t<cue.at)continue;
   const target=resolveSubject(cue.subject,t,cast,vehicles,fps);
   if(!target)continue;
-  const u=M.smooth(clamp((t-cue.at)/Math.max(.05,cue.duration)));
+  const u=cue.at===0&&cue.duration<=.05?1:M.smooth(clamp((t-cue.at)/Math.max(.05,cue.duration)));
   focus=lerp3(focus,target,u);aperture=aperture+((cue.aperture??.5)-aperture)*u;
  }
  // Cut on the authored clock while the same actors keep moving in world time.
@@ -74,5 +74,5 @@ export const CinematicLens:React.FC<CinematicCameraProps>=({keys,frame,fps,direc
  // Disabled by default, especially for low-cost production and documentary evidence.
  // DepthOfField uses actual scene depth, not a full-frame blur.
  if(!direction?.depthOfField)return null;
- return <EffectComposer multisampling={0}><DepthOfField target={target} focalLength={.025+.045*state.aperture} bokehScale={state.aperture*8.0} height={480}/></EffectComposer>;
+ return <EffectComposer multisampling={0}><DepthOfField target={target} focalLength={.025+.045*state.aperture} bokehScale={state.aperture*12.0} height={480}/></EffectComposer>;
 };

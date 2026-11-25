@@ -142,6 +142,21 @@ def _cinematic_join(previous,scene,previous_frames,frames,fps):
     return nu>1e-4 and nv>1e-4 and sum(x*y for x,y in zip(u,v))>.25*nu*nv
 
 
+def _bridge_effect(previous, scene):
+    """Choose an actual motion-matched transition only after _cinematic_join
+    has established quiet, measured edges and identical native sets."""
+    a=previous["_kit3d"]["props"]["camera"]
+    b=scene["_kit3d"]["props"]["camera"]
+    def velocity(keys,i,j):
+        return [q-p for p,q in zip(keys[i]["pos"],keys[j]["pos"])]
+    u,v=velocity(a,-2,-1),velocity(b,0,1)
+    # Sideways camera travel can support a soft directional reveal. For
+    # dolly movement keep the dissolve. No full-screen decorative flashes.
+    if abs(u[0])>.16 and abs(v[0])>.16 and u[0]*v[0]>0 and abs(u[0])>1.6*abs(u[2]) and abs(v[0])>1.6*abs(v[2]):
+        return "smoothleft" if u[0]>0 else "smoothright"
+    return "fade"
+
+
 def plan_cuts(sb: dict, scene_plans: list, *, fps: int = FPS) -> dict:
     """Plan boundaries in existing chronological/narration order.
 
@@ -169,11 +184,13 @@ def plan_cuts(sb: dict, scene_plans: list, *, fps: int = FPS) -> dict:
         sc = scenes[sid]
         overlap = 0
         style, reason = "hard", "narration_begins_new_visual_idea"
+        effect="fade"
         if prev is not None:
             previous = scenes[prev["scene_id"]]
             if cinematic and _cinematic_join(previous,sc,prev["frames"],frames,fps):
                 overlap=FADE_FRAMES
                 style,reason="dissolve","cinematic_same_set_motion_bridge"
+                effect=_bridge_effect(previous,sc)
             elif _moving_join(previous,sc,prev["frames"],frames,fps):
                 overlap=FADE_FRAMES
                 style,reason="dissolve","continuous_native_camera_motion"
@@ -199,7 +216,7 @@ def plan_cuts(sb: dict, scene_plans: list, *, fps: int = FPS) -> dict:
                     reason = "short_scene_requires_hard_cut"
             decisions.append({
                 "from_scene": prev["scene_id"], "to_scene": sid,
-                "style": style, "overlap_frames": overlap,
+                "style": style, "effect":effect if overlap else None, "overlap_frames": overlap,
                 "overlap_s": round(overlap / fps, 4),
                 "reason": reason,
                 "transition_start_s": round((elapsed_frames-overlap)/fps, 4),

@@ -227,9 +227,29 @@ def review_compiled_native(sb: dict, durations: dict) -> dict:
         if (sc.get("staging") or {}).get("recipe_id")=="cinema_interior" and not cast:
             if not any("empty" in str(b.get("quote","")).lower() for b in (sc.get("narration_visual_lock") or {}).get("beats",[])):
                 problem(sid,"Cinema visit has no visible visitors.")
+        # Informational layer inventory: use the existing report, not a
+        # new gate or a claim that rendered pixels have been verified.
+        layer_inventory=[]
+        if props.get("cinematicFear"):
+            tracks=[a for c in cast for a in (c.get("track") or [c["action"]])]
+            keys=props.get("camera") or []
+            for n in range(max(1,math.ceil(duration/2))):
+                lo=n*2;hi=min(duration,lo+2)
+                running=[a for a in tracks if a.get("at",0)<hi and a.get("at",0)+a.get("duration",0)>lo]
+                layers=[]
+                if any(a.get("type") not in ("idle",None) for a in running) or grounded_object:layers.append("A")
+                if any(c.get("expressions") and not c.get("look",{}).get("silhouette") for c in cast):layers.append("B")
+                if cast:layers.append("C")
+                if len(cast)>1 and any(a.get("type") not in ("idle",None) for a in running):layers.append("D")
+                if any(a.get("resourceId") for a in running) or props.get("effects"):layers.append("E")
+                if props.get("effects") or comp=="WoodlandKitPilot":layers.append("F")
+                if len(keys)>1 and any(math.dist(a["pos"],b["pos"])>.01 and a["f"]<hi*30 and b["f"]>lo*30 for a,b in zip(keys,keys[1:])):layers.append("G")
+                layer_inventory.append({"start_s":lo,"end_s":hi,"planned_layers":layers,
+                                        "target":len(layers)>=4 and ("A" in layers or "D" in layers) and "F" in layers and "G" in layers})
         rows.append({"scene_id":sid,"composition":comp,"cast":sorted(actual),
                      "active_actions":active,"duration_s":duration,
-                     "sound_events":len((sc.get("animation") or {}).get("sfx",[]))})
+                     "sound_events":len((sc.get("animation") or {}).get("sfx",[])),
+                     "planned_motion_layers":layer_inventory})
     return {"scenes":rows,"blocking":issues,"pixel_verification":False}
 
 

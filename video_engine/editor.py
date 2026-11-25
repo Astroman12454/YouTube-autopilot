@@ -140,8 +140,10 @@ def concat_directed(clips: list[Path], dest: Path, cut_plan: dict) -> tuple[Path
         if cut["style"] == "dissolve" and frames > 0:
             seconds = frames / fps
             offset = (merged_frames - frames) / fps
+            effect=cut.get("effect") or "fade"
+            if effect not in ("fade","smoothleft","smoothright"):effect="fade"
             filters += [
-                f"[{v}][v{i}]xfade=transition=fade:duration={seconds:.6f}:"
+                f"[{v}][v{i}]xfade=transition={effect}:duration={seconds:.6f}:"
                 f"offset={offset:.6f}[{nxt_v}]",
                 f"[{a}][a{i}]acrossfade=d={seconds:.6f}:"
                 f"c1=tri:c2=tri[{nxt_a}]",

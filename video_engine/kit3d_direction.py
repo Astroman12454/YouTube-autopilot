@@ -475,5 +475,11 @@ def cinematic_lens(scene,cast,layout,authored,duration,camera):
                           for a in _actions(card) if a["type"] in ("walk","run") and a["duration"]>=.8]
     if not protected and len(camera)>1:
         result["depthOfField"]=True
-        result["focus"]=[{"at":k["f"]/30,"duration":.38,"subject":{"kind":"point","position":k["look"]},"aperture":.35} for k in camera]
+        # Keep the established subject sharp at frame zero. Follow the fitted
+        # optical target as the camera moves instead of repeatedly lagging.
+        result["focus"]=[{"at":0.,"duration":.05,"subject":{"kind":"point","position":camera[0]["look"]},"aperture":.48}]
+        for a,b in zip(camera,camera[1:]):
+            if math.dist(a["look"],b["look"])>.15:
+                result["focus"].append({"at":a["f"]/30,"duration":max(.10,(b["f"]-a["f"])/30),
+                                        "subject":{"kind":"point","position":b["look"]},"aperture":.48})
     return result
