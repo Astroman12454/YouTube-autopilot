@@ -1,0 +1,116 @@
+{
+  "state": "superseded_by_psychological_rewrite",
+  "episode_id": "2026-11-25-what-if-best-friend-serial-killer-01-en",
+  "format": "cinematic_fear",
+  "story_mode": "fictional_simulation",
+  "language": "en-US",
+  "title": "What If Your Best Friend Was a Serial Killer?",
+  "fictional": true,
+  "disclosure": "Fictional scenario. No real case or person is depicted.",
+  "narration": "What if your best friend was a serial killer? You have known them for years. You tell them everything. Then one evening, your phone rings. It's the police. They ask you to come in. You don't understand why. An investigator tells you your closest friend has been arrested. Suddenly, every ordinary memory feels different. Even their smile. You think about the victims, their families, and everything they lost. You realize you can never see your friend the same way again. Would you ever trust your own judgment again?",
+  "word_count": 88,
+  "nominal_spoken_seconds": 29.3,
+  "target_animated_share": 1,
+  "beats": [
+    {
+      "duration_s": 3.5,
+      "text": "What if your best friend was a serial killer?",
+      "visual": "Open on two friends sitting together; the second person's smiling face is revealed by a quick camera move.",
+      "resources": [
+        "two adult fictional characters",
+        "chairs",
+        "table",
+        "talk"
+      ]
+    },
+    {
+      "duration_s": 4,
+      "text": "You have known them for years. You tell them everything.",
+      "visual": "Shared conversation, one friend listening and nodding; close-up on their familiar face.",
+      "resources": [
+        "talk",
+        "listen",
+        "face reactions"
+      ]
+    },
+    {
+      "duration_s": 4,
+      "text": "Then one evening, your phone rings. It's the police.",
+      "visual": "Phone vibrates or rings on a desk; protagonist turns, reaches, lifts receiver.",
+      "resources": [
+        "phone",
+        "desk",
+        "actor_phone",
+        "ring sound"
+      ]
+    },
+    {
+      "duration_s": 4,
+      "text": "They ask you to come in. You don't understand why.",
+      "visual": "Protagonist on phone, then a change of location to interview room.",
+      "resources": [
+        "actor_phone",
+        "interview_room",
+        "actor_sit"
+      ]
+    },
+    {
+      "duration_s": 4,
+      "text": "An investigator tells you your closest friend has been arrested.",
+      "visual": "Two figures at interview table; investigator speaks, protagonist reacts.",
+      "resources": [
+        "actor_talk",
+        "actor_react",
+        "interview_table"
+      ]
+    },
+    {
+      "duration_s": 4,
+      "text": "Suddenly, every ordinary memory feels different. Even their smile.",
+      "visual": "Return to the opening conversation as an illustrative memory; tighter composition on familiar face.",
+      "resources": [
+        "actor_talk",
+        "actor_look",
+        "camera reveal"
+      ]
+    },
+    {
+      "duration_s": 5,
+      "text": "You think about the victims, their families, and everything they lost.",
+      "visual": "Quiet, non-graphic symbolic memorial; protagonist looks down. No identifiable victim or attack shown.",
+      "resources": [
+        "actor_look",
+        "symbolic memorial"
+      ]
+    },
+    {
+      "duration_s": 4,
+      "text": "You realize you can never see your friend the same way again.",
+      "visual": "Protagonist alone in the original room; empty second chair.",
+      "resources": [
+        "chair",
+        "table",
+        "actor_sit"
+      ]
+    },
+    {
+      "duration_s": 4,
+      "text": "Would you ever trust your own judgment again?",
+      "visual": "Close on protagonist's face, then pull back to the empty chair.",
+      "resources": [
+        "actor_look",
+        "camera pullback"
+      ]
+    }
+  ],
+  "resource_review": {
+    "status": "draft_inventory_only",
+    "unresolved": [
+      "Explicit fiction-compatible schema and production path without fabricated claims or bypassing historical factual checks.",
+      "Verify phone ring and symbolic memorial resources, real cast IDs and exact spoken action anchors.",
+      "Complete native resource preflight and compile before owner authorization."
+    ],
+    "render_authorized": false,
+    "publish_authorized": false
+  }
+}
