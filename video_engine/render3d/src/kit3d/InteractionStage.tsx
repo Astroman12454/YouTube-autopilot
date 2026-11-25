@@ -21,7 +21,10 @@ export function groundedState(o:BoundObject,cast:CardSpec[],t:number){
   if(a.type==="take"&&phase.held)visible=false;
   if(a.type==="place"&&!phase.held){position=a.placement??a.target??position;visible=true;}
  }
- return {visible,position};
+ // A review temporarily lifts the already existing sheet; it is never
+ // duplicated on the desk while it is visible in the actor's hands.
+ const reviewing=cast.some(c=>(c.track??[c.action]).some(a=>a.resourceId===o.id&&a.type==="inspect"&&a.paperReview&&t>=a.at&&t<a.at+a.duration&&actionPhase(a,t).held));
+ return {visible:visible&&!reviewing,position};
 }
 export type InteractionLayout={
  desks?:{id:string;spec:DeskSpec}[];chairs?:BoundChair[];

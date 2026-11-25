@@ -303,6 +303,9 @@ def events_for_cast(cast,duration,woodland,*,floor=None,weather=None):
                     add(step_sound,at+d*_inverse_smooth(n*step/dist),-20,pan)
                 origin=a["to"]
             elif typ=="read": add("paper_unfold",at+.18*d,-18,pan)
+            elif typ=="inspect" and a.get("paperReview"):
+                add("paper_unfold",at+.28*d,-19,pan)
+                add("paper_slide",at+.82*d,-24,pan)
             elif typ=="phone":
                 add("handset_lift",at+.40*d,-20,pan)
                 add("handset_lift",at+.88*d,-23,pan)
@@ -480,6 +483,26 @@ def compile_episode(sb,durations):
                         if "target" not in action and a["type"]=="actor_window":
                             windows=[p for p in (authored or {}).get("pieces",[]) if p["kind"] in ("window","shutter_window")]
                             if len(windows)==1:action["target"]=windows[0]["position"]
+                        if typ=="inspect" and a.get("kind") in ("papers","paper","printout","lib"):
+                            # Bind the real paper on its real tabletop, not a
+                            # screen-space guess. The same resource is lifted,
+                            # read, and returned by CardActor/InteractionStage.
+                            papers=[o for o in layout.get("objects",[]) if o["kind"] in ("paper","book")]
+                            if len(papers)==1 and authored is not None:
+                                paper=papers[0];target=paper.get("grip") or paper["position"]
+                                side=1 if pos[0]<=target[0] else -1
+                                approach=[target[0]-side*.20,0,target[2]+.62]
+                                if not track or math.dist(pos,approach)<.40:
+                                    if not track:
+                                        origin=approach[:];pos=approach[:]
+                                    action.update(target=target,resourceId=paper["id"],prop=paper["kind"],facing=side,paperReview=True)
+                                    paper["actorId"]=cid
+                                    # Let the investigation continue until the
+                                    # next authored action or the end of the shot.
+                                    if len(acts)==1:
+                                        action["duration"]=max(dur,d-at-.08)
+                                        if at>.25:
+                                            track.append({"type":"look","at":0.,"duration":at,"target":target,"facing":side})
                         if "target" not in action and typ=="inspect":
                             objects=layout.get("objects",[])
                             if len(objects)==1:action["target"]=objects[0]["position"]
@@ -698,6 +721,11 @@ def compile_episode(sb,durations):
             mood={"night":"night","dusk":"dusk","evening":"dusk","day":"day"}.get(spec.get("time"))
             if mood and (not authored or authored.get("exterior") or mood in ("night","dusk")):
                 props["lightMood"]=mood
+            if authored and recipe=="cinema_interior":
+                # A cinema is a lit interior even at night. Keep its seats
+                # and performers readable; projector light belongs to the set.
+                props["lightMood"]="interior"
+                props["practicals"]=[{"position":[0,2.1,-2.65],"color":"#d9e4fa","intensity":4.5,"distance":6.0}]
             if weather=="rain" and authored and authored.get("exterior"):
                 props["effects"]=[{"kind":"rain","density":.55,"seed":zlib.crc32(sid.encode())%997}]
                 sc.setdefault("animation",{})["bed"]="rain_bed"

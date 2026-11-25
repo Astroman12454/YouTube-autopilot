@@ -6,7 +6,7 @@ export type PropKind="paper"|"book"|"briefcase"|"envelope"|"receiver"|"pen"|"cup
 export type ActionKind="idle"|"walk"|"run"|"point"|"look"|"read"|"talk"|"listen"|"sit"|"stand"|"crouch"|"take"|"carry"|"phone"|"write"|"open_door"|"handshake"|"give"|"receive"|"type"|"raise_hands"|"inspect"|"enter_vehicle"|"exit_vehicle"|"open_fixture"|"place"|"operate";
 export type CardAct={
  type:ActionKind;at:number;duration:number;to?:Vec3;via?:Vec3[];target?:Vec3;
- prop?:PropKind;resourceId?:string;partnerId?:string;placement?:Vec3;contained?:boolean;fixtureLow?:boolean;closing?:boolean;containerId?:string;seatHeight?:number;facing?:-1|1;machine?:{position:Vec3;scale:number;rate:number;kind?:"type"|"register"|"scope"};
+ prop?:PropKind;resourceId?:string;partnerId?:string;placement?:Vec3;contained?:boolean;fixtureLow?:boolean;paperReview?:boolean;closing?:boolean;containerId?:string;seatHeight?:number;facing?:-1|1;machine?:{position:Vec3;scale:number;rate:number;kind?:"type"|"register"|"scope"};
 };
 export const ACTION_LIBRARY:Record<ActionKind,{minDuration:number;target:boolean;prop?:PropKind}>={
  idle:{minDuration:.1,target:false},walk:{minDuration:.6,target:false},run:{minDuration:.45,target:false},
@@ -38,10 +38,10 @@ export function actionPhase(a:CardAct,t:number){
  const temporary=["phone","place","talk","inspect","open_door","open_fixture","write","type","operate"].includes(a.type);
  const release=temporary?1-smooth(u,.84,1):1;
  return {u,active,reach,grip,lift,transfer,seated,
-  gesture:reciprocal?reach*(1-smooth(u,.72,1)):["take","phone","open_door","open_fixture","write","type"].includes(a.type)?reach*release:smooth(u,0,.75)*release,
+  gesture:a.type==="inspect"&&a.paperReview?smooth(u,0,.20)*(1-smooth(u,.84,1)):reciprocal?reach*(1-smooth(u,.72,1)):["take","phone","open_door","open_fixture","write","type"].includes(a.type)?reach*release:smooth(u,0,.75)*release,
   speaking:a.type==="talk"&&active?Math.pow(Math.max(0,Math.sin(t*15.2)),.7)*smooth(u,0,.12)*(1-smooth(u,.84,1)):0,
   nod:a.type==="listen"&&active?Math.sin(Math.PI*clamp((u-.36)/.25))*.09:0,
-  held:a.type==="receive"?u>=.5:a.type==="give"?u<.5:a.type==="place"?u<.62:a.type==="phone"?u>=.40&&u<.88:a.type==="take"?u>=.40:true
+  held:a.type==="inspect"&&a.paperReview?u>=.28&&u<.82:a.type==="receive"?u>=.5:a.type==="give"?u<.5:a.type==="place"?u<.62:a.type==="phone"?u>=.40&&u<.88:a.type==="take"?u>=.40:true
  };
 }
 export function doorAngle(a:CardAct,t:number,maximum=Math.PI/2){

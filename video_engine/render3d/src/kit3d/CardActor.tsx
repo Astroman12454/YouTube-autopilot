@@ -50,7 +50,9 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
  const crouch=clamp(s.crouched??(a.type==="crouch"?phase.seated/.66:0));
  if(a.type==="crouch"&&s.seated===undefined)phase.seated=0;
  // Lower the torso modestly when reaching toward a low supported object.
- const reachDown=["take","write","phone","open_fixture","place"].includes(a.type)?clamp((targetLocal[1]+215)/85,0,1)*36*gesture*(a.type==="take"||a.type==="phone"?1-phase.lift:1):0;
+ const reviewing=a.type==="inspect"&&a.paperReview===true;
+ const paperLift=reviewing?M.smooth(clamp((phase.u-.28)/.22))*(1-M.smooth(clamp((phase.u-.64)/.18))):0;
+ const reachDown=reviewing?clamp((targetLocal[1]+245)/85,0,1)*48*gesture*(1-paperLift):["take","write","phone","open_fixture","place"].includes(a.type)?clamp((targetLocal[1]+215)/85,0,1)*36*gesture*(a.type==="take"||a.type==="phone"?1-phase.lift:1):0;
  const drop=phase.seated*Math.max(0,190-(a.seatHeight??s.seatHeight??.49)*PIX/size)+crouch*(a.fixtureLow?135:96)+reachDown;
  g.clearRect(0,0,W,H);g.save();g.translate(W/2,BASE);g.scale(size,size);g.lineCap="round";g.lineJoin="round";
  // The step cycle follows ACTUAL world travel. Each stance foot moves
@@ -102,7 +104,12 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
   }else if(a.type==="raise_hands"){
    target=[shoulder,[side*83,-337-bob],[side*84,-410-bob]];k=gesture;
   }else if(a.type==="inspect"){
-   if(side===handSide){target=[shoulder,[side*53,-264-bob],targetLocal];k=.65*gesture;}
+   if(a.paperReview){
+    const lift=M.smooth(clamp((phase.u-.28)/.22))*(1-M.smooth(clamp((phase.u-.64)/.18)));
+    const contact:Pt=[targetLocal[0]+side*18,targetLocal[1]];
+    const scan:Pt=[side*30,-269-bob+Math.sin(phase.u*10)*4];
+    target=[shoulder,[side*50,-270-bob],mix(contact,scan,lift)];k=gesture;
+   }else if(side===handSide){target=[shoulder,[side*53,-264-bob],targetLocal];k=.85*gesture;}
   }else if(a.type==="read"){
    target=[shoulder,[side*59,-254-bob],[side*29,-276-bob]];k=gesture;
   }else if(a.type==="talk"&&side===(s.heldItem?-handSide:handSide)){
@@ -157,7 +164,12 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
  if(s.action.type==="read"&&gesture>.04){
   g.save();g.translate(0,-276-bob);g.scale(.7+.3*gesture,.7+.3*gesture);g.fillStyle="#e7ddc5";g.strokeStyle=LINE;g.lineWidth=3;g.fillRect(-46,-26,92,56);g.strokeRect(-46,-26,92,56);for(let i=0;i<4;i++){g.fillStyle="#928a79";g.fillRect(-37,-17+i*10,72,2);}g.restore();
  }
- if(held&&a.type!=="read"){
+ if(reviewing&&phase.held&&hands.length===2){
+  const center=mix(hands[0].point,hands[1].point,.5);
+  heldProp(g,a.prop??"paper",center);
+  for(const h of hands)ellipse(g,...h.point,7,8,"#e9d4b9",1.5);
+ }
+ if(held&&a.type!=="read"&&!reviewing){
   const direct=phase.held&&["take","carry","phone","write","give","receive","place"].includes(a.type)?a.prop??(a.type==="phone"?"receiver":a.type==="write"?"pen":a.type==="carry"?"briefcase":undefined):undefined;
   const kind=(a.type==="place"&&!phase.held)?undefined:direct??s.heldItem;if(kind){heldProp(g,kind,held);ellipse(g,held[0],held[1],6,8,"#e9d4b9",1.5);}
  }
@@ -166,7 +178,7 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
  // During travel the head and gaze turn in the direction of movement,
  // independently of the progress of a hand gesture.
  if(walkWeight>.001){eyes[0]=lerp(eyes[0],travelFacing,walkWeight);eyes[1]=lerp(eyes[1],0,walkWeight);}
- g.save();g.translate(0,-400-bob);g.rotate(life.headTilt*Math.PI/180+eyes[1]*.12+phase.nod);
+ g.save();g.translate(0,-400-bob);g.rotate(life.headTilt*Math.PI/180+eyes[1]*.12+phase.nod+(reviewing?gesture*(.10+.04*Math.sin(phase.u*9)):0));
  const shade=g.createRadialGradient(-22,-25,8,0,0,75);shade.addColorStop(0,"#fffaf0");shade.addColorStop(1,"#d6cabc");
  const hs=s.look.hairStyle??"short",longHair=hs==="long",bobHair=hs==="bob";
  // Hair silhouette must be visible beyond the face, not a tiny cap.

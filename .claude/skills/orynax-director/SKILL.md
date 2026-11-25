@@ -58,7 +58,13 @@ owner release approval stay separate.
    documentary panels or pad with unrelated background images.
 2. **Write visual cues the director can act on.** Concrete verbs and objects in the sentence and `visual_prompt`
    ("carved the vent", "launched a raft", "the letter demanded", "investigators traced the bills"). Abstract
-   sentences only get camera + ambient. Check which `RULES` keyword will fire.
+   sentences should use a sourced explanatory graphic instead of a long idle reconstruction. Check which `RULES` keyword will fire.
+   Every reconstruction must show a meaningful source-backed action or a concrete case-specific object reveal.
+   Never substitute empty furniture for a visit, or an idle person beside a desk for an investigation.
+   For a cinema visit, show the authored visitors in the auditorium with a readable screen and seats; for
+   an examination, bind the actual document to the actor's hands, with reach, handling, gaze and return.
+   Internal two-second edits should reveal a different meaningful detail or phase of the same ongoing action,
+   not rely on optical zoom alone. Preserve genuine evidence-reading holds and never invent case events.
 3. **Dry-run the automatic plan** (no TTS, no cost):
    ```python
    import json

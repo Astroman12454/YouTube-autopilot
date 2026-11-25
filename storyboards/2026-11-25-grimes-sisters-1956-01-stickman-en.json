@@ -75,7 +75,7 @@
     },
     {
       "claim_id": "c02",
-      "text": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes visited Chicago's Brighton cinema to watch Love Me Tender.",
+      "text": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes went to Chicago's Brighton cinema to watch Love Me Tender.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -205,7 +205,7 @@
     "hook_text": "TWO SISTERS. ONE MOVIE. NO RETURN."
   },
   "narration": {
-    "full_text": "Two sisters went to see an Elvis movie and never came home. On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes visited Chicago's Brighton cinema to watch Love Me Tender. When the girls failed to return by midnight, their mother called the police. Elvis Presley made a public appeal, asking the sisters to come home. Hundreds of officers were searching in one of Chicago's largest missing person investigations. Their bodies were found on January twenty-second, nineteen fifty-seven. Five days later, a man signed a confession. He withdrew his confession, claiming police had forced him to sign. Decades later, retired detectives continued examining the case in search of answers. The Grimes sisters' murder remains unsolved.",
+    "full_text": "Two sisters went to see an Elvis movie and never came home. On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes went to Chicago's Brighton cinema to watch Love Me Tender. When the girls failed to return by midnight, their mother called the police. Elvis Presley made a public appeal, asking the sisters to come home. Hundreds of officers were searching in one of Chicago's largest missing person investigations. Their bodies were found on January twenty-second, nineteen fifty-seven. Five days later, a man signed a confession. He withdrew his confession, claiming police had forced him to sign. Decades later, retired detectives continued examining the case in search of answers. The Grimes sisters' murder remains unsolved.",
     "segments": [
       {
         "scene_id": "s01",
@@ -216,7 +216,7 @@
       },
       {
         "scene_id": "s02",
-        "text": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes visited Chicago's Brighton cinema to watch Love Me Tender.",
+        "text": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes went to Chicago's Brighton cinema to watch Love Me Tender.",
         "claim_ids": [
           "c02"
         ]
@@ -380,8 +380,8 @@
       "duration_s": 6.4,
       "required": true,
       "shot_type": "reconstruction_3d",
-      "character_action": "Period cinema interior: empty seats and an illustrative movie poster, no original footage; cut from wide auditorium to tighter seat view.",
-      "visual_prompt": "Period cinema interior: empty seats and an illustrative movie poster, no original footage; cut from wide auditorium to tighter seat view.",
+      "character_action": "The two anonymous, fully clothed sisters walk along an illustrative cinema aisle past individual seats as the generic screen glows. No exact seating, route, film footage or original cinema reconstruction is claimed.",
+      "visual_prompt": "The two anonymous, fully clothed sisters walk along an illustrative cinema aisle past individual seats as the generic screen glows. No exact seating, route, film footage or original cinema reconstruction is claimed.",
       "evidence_basis": {
         "claim_ids": [
           "c02"
@@ -392,7 +392,7 @@
       "lower_third": null,
       "camera": {
         "shot": "wide",
-        "movement": "hold"
+        "movement": "pan_right"
       },
       "environment": {
         "location": "Illustrative Chicago cinema interior",
@@ -407,9 +407,16 @@
         "props": [
           "cinema_seats"
         ],
-        "cast_ids": [],
-        "actions": [],
-        "sound_cues": [],
+        "cast_ids": [
+          "sister_a",
+          "sister_b"
+        ],
+        "actions": [
+          "actor_walk"
+        ],
+        "sound_cues": [
+          "footstep_soft"
+        ],
         "evidence_claim_ids": [
           "c02"
         ]
@@ -417,11 +424,18 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes visited Chicago's Brighton cinema to watch Love Me Tender.",
+            "quote": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes went to Chicago's Brighton cinema to watch Love Me Tender.",
             "claim_ids": [
               "c02"
             ],
             "anchors": [
+              {
+                "function": "physical_detail",
+                "kind": "actor_action",
+                "id": "actor_walk",
+                "claim_id": "c02",
+                "trigger": "went"
+              },
               {
                 "function": "physical_detail",
                 "kind": "prop",
@@ -436,11 +450,40 @@
       "staging": {
         "setting": "generated",
         "recipe_id": "cinema_interior",
-        "camera": "hold",
-        "figures": [],
+        "camera": "pan_right",
+        "figures": [
+          {
+            "cast_id": "sister_a",
+            "start": [
+              -1.1,
+              0.15
+            ],
+            "walk_to": [
+              -0.48,
+              0.15
+            ]
+          },
+          {
+            "cast_id": "sister_b",
+            "start": [
+              -0.18,
+              0.15
+            ],
+            "walk_to": [
+              0.44,
+              0.15
+            ]
+          }
+        ],
         "props": [],
         "brief": {
           "primary_subject": "cinema_seats"
+        },
+        "visual_action": {
+          "type": "actor_walk",
+          "claim_id": "c02",
+          "trigger": "went",
+          "source_checked": true
         }
       }
     },
@@ -627,8 +670,8 @@
       "duration_s": 4.8,
       "required": true,
       "shot_type": "reconstruction_3d",
-      "character_action": "Anonymous investigator reviewing papers in an illustrative police archive.",
-      "visual_prompt": "Anonymous investigator reviewing papers in an illustrative police archive.",
+      "character_action": "Anonymous investigator stands within reach of the existing desk, lifts a generic paper, examines it in both hands and returns it to the tabletop. Illustrative handling only; no original evidence or readable invented document.",
+      "visual_prompt": "Anonymous investigator stands within reach of the existing desk, lifts a generic paper, examines it in both hands and returns it to the tabletop. Illustrative handling only; no original evidence or readable invented document.",
       "evidence_basis": {
         "claim_ids": [
           "c04"
@@ -664,7 +707,7 @@
         ],
         "props": [],
         "brief": {
-          "primary_subject": "figures"
+          "primary_subject": "papers"
         },
         "visual_action": {
           "type": "actor_examine",
@@ -676,7 +719,8 @@
       "visual_requirements": {
         "recipe": "police_archive",
         "props": [
-          "desk"
+          "desk",
+          "papers"
         ],
         "cast_ids": [
           "officer"
@@ -861,8 +905,8 @@
       "duration_s": 4.4,
       "required": true,
       "shot_type": "reconstruction_3d",
-      "character_action": "Anonymous retired investigator examining records at a desk; no original case material.",
-      "visual_prompt": "Anonymous retired investigator examining records at a desk; no original case material.",
+      "character_action": "Anonymous investigator stands within reach of the existing desk, lifts a generic paper, examines it in both hands and returns it to the tabletop. Illustrative handling only; no original evidence or readable invented document.",
+      "visual_prompt": "Anonymous investigator stands within reach of the existing desk, lifts a generic paper, examines it in both hands and returns it to the tabletop. Illustrative handling only; no original evidence or readable invented document.",
       "evidence_basis": {
         "claim_ids": [
           "c10"
@@ -898,7 +942,7 @@
         ],
         "props": [],
         "brief": {
-          "primary_subject": "figures"
+          "primary_subject": "document_tray"
         },
         "visual_action": {
           "type": "actor_examine",
@@ -909,7 +953,9 @@
       },
       "visual_requirements": {
         "recipe": "records_office",
-        "props": [],
+        "props": [
+          "document_tray"
+        ],
         "cast_ids": [
           "investigator_retired"
         ],

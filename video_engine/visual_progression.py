@@ -215,12 +215,29 @@ def audit(storyboard: dict) -> dict:
                 "VSEQ_STALL", sid, "review",
                 "Three scenes add no new sourced fact, action, or visual location.",
                 "Make the narrative advance or deliberately shorten the passage."))
-        if i == 0 and shot == "reconstruction_3d":
-            has_subject = bool(
-                (spec.get("items") or []) or (st.get("figures") or []) or
-                (st.get("brief") or {}).get("primary_subject"))
-            if not has_subject and camera_mode in (
-                    "hold", "static", "none", "unspecified"):
+        if shot == "reconstruction_3d":
+            # Reuse the existing progression gate. A set full of furniture
+            # is not by itself a meaningful scene; neither is an idle actor.
+            from .narration_visual_lock import DECOR_ONLY
+            anchors=[a for b in (sc.get("narration_visual_lock") or {}).get("beats",[])
+                     for a in b.get("anchors",[]) if isinstance(a,dict)]
+            concrete=[a for a in anchors if a.get("kind")=="prop"
+                      and a.get("id") not in DECOR_ONLY
+                      and a.get("claim_id") in existing]
+            active=bool(acts-{"idle","actor_idle","neutral_hold"})
+            locked=bool((storyboard.get("provenance") or {}).get("narration_visual_lock_required"))
+            # Seats and marquees establish context but don't depict attending
+            # a movie without visitors or a source-checked empty-venue fact.
+            cinema_empty=(st.get("recipe_id")=="cinema_interior"
+                          and not st.get("figures") and not active
+                          and not any("empty" in str(b.get("quote","")).lower()
+                                      for b in (sc.get("narration_visual_lock") or {}).get("beats",[])))
+            if strict and locked and (cinema_empty or (not active and not concrete)):
+                issues.append(_issue(
+                    "VSEQ_HOOK_IMAGE", sid, "blocking",
+                    "Reconstruction has no meaningful visible action or case-specific visual subject.",
+                    "Author a real source-backed action, or focus on a relevant evidence object; use an explanatory graphic if no physical action is documented."))
+            elif i==0 and not (spec.get("items") or st.get("figures") or concrete or active):
                 issues.append(_issue(
                     "VSEQ_HOOK_IMAGE", sid, "review",
                     "Opening lacks a grounded visible subject or deliberate visual reveal.",

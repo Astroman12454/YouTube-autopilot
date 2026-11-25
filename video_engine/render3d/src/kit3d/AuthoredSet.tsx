@@ -100,5 +100,12 @@ export const AuthoredSet:React.FC<{spec:AuthoredSetSpec;t?:number}>=({spec:s,t=0
   <PaintedBox position={[-5,1.8,-.2]} size={[.16,3.6,6.5]} material={s.wall??"plaster"} repeat={[3,2]} color={s.wallColor??"#c0b7a5"}/></>}
   {s.exterior&&s.backdrop==="forest"&&Array.from({length:12},(_,i)=><group key={i} position={[-10+(i%6)*4,0,-7-Math.floor(i/6)*4]} scale={.8+(i%3)*.15}><SpecializedProp kind="pine"/></group>)}
   {s.exterior&&s.backdrop==="hills"&&Array.from({length:5},(_,i)=><mesh key={i} position={[-16+i*8,-1,-15-i%2*3]} scale={[7,3.7,5]}><sphereGeometry args={[1,18,12]}/><meshToonMaterial color="#697459"/></mesh>)}
+  {!s.exterior&&s.pieces.some(p=>p.kind==="cinema_seats")&&<group position={[0,2.05,-3.28]}>
+   {/* Generic cinema screen: moving projection light only, no fabricated
+       footage or historical movie frame. */}
+   <Box p={[0,0,-.04]} d={[3.94,1.98,.10]} c="#342c2b"/>
+   <mesh position={[0,0,.025]}><planeGeometry args={[3.70,1.74]}/><meshBasicMaterial color={`rgb(${Math.round(186+8*Math.sin(t*8))},${Math.round(192+7*Math.sin(t*7))},${Math.round(203+9*Math.sin(t*5))})`}/></mesh>
+   {[-2.08,2.08].map(x=><Box key={x} p={[x,0,.04]} d={[.26,2.22,.18]} c="#79443d"/>)}
+  </group>}
   {s.pieces.map(piece=><AuthoredPiece key={piece.id} piece={piece} t={t}/>)}
  </group>;
