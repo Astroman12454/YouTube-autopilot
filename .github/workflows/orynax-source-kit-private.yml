@@ -48,15 +48,28 @@ jobs:
           run-id: 45664160196
           github-token: ${{ github.token }}
           path: /tmp/source-audio
+      - name: Ensure FFmpeg and FFprobe are available
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version | sed -n '1p'
+          ffprobe -version | sed -n '1p'
       - name: Recover existing narration and music before rendering
         run: |
           set -euo pipefail
-          test -x "$(command -v ffmpeg)"
-          test -x "$(command -v ffprobe)"
-          ep=/tmp/source-audio/2026-11-25-what-if-best-friend-serial-killer-01-en
           mkdir -p /tmp/source-kit-delivery
-          test -s "$ep/work/narration.wav"
-          test -s "$ep/work/music.wav"
+          find /tmp/source-audio -type f -name '*.wav' -printf '%P %s bytes\n'
+          ep=/tmp/source-audio/2026-11-25-what-if-best-friend-serial-killer-01-en
+          if [ ! -s "$ep/work/narration.wav" ] || [ ! -s "$ep/work/music.wav" ]; then
+            mapfile -t voices < <(find /tmp/source-audio -type f -path '*/2026-11-25-what-if-best-friend-serial-killer-01-en/work/narration.wav')
+            if [ "${#voices[@]}" -ne 1 ]; then echo "::error::Expected one exact episode narration"; exit 1; fi
+            ep="$(dirname "$(dirname "${voices[0]}")")"
+          fi
+          test -s "$ep/work/narration.wav" || { echo "::error::Missing original narration"; exit 1; }
+          test -s "$ep/work/music.wav" || { echo "::error::Missing original music"; exit 1; }
           python3 - "$ep/work/narration.wav" <<'PY'
           import subprocess,sys
           duration=float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",sys.argv[1]],text=True))
