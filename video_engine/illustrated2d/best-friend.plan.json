@@ -56,7 +56,21 @@
         }
       ],
       "focus": "viewer",
-      "movement": "hold"
+      "movement": "hold",
+      "shots": [
+        {
+          "frames": 43,
+          "focus": "viewer",
+          "framing": "portrait",
+          "movement": "hold"
+        },
+        {
+          "frames": 43,
+          "focus": "friend",
+          "framing": "medium",
+          "movement": "push"
+        }
+      ]
     },
     {
       "frames": 146,
@@ -131,7 +145,25 @@
         }
       ],
       "focus": "viewer",
-      "movement": "pull"
+      "movement": "pull",
+      "shots": [
+        {
+          "frames": 80,
+          "focus": "viewer",
+          "framing": "portrait",
+          "movement": "push"
+        },
+        {
+          "frames": 60,
+          "focus": "viewer",
+          "graphic": {
+            "kind": "portrait",
+            "subject": "viewer",
+            "palette": "blue"
+          },
+          "movement": "hold"
+        }
+      ]
     },
     {
       "frames": 119,
@@ -242,6 +274,20 @@
           "type": "lift",
           "frame": 24
         }
+      ],
+      "shots": [
+        {
+          "frames": 45,
+          "focus": "viewer",
+          "framing": "medium",
+          "movement": "hold"
+        },
+        {
+          "frames": 21,
+          "focus": "viewer",
+          "framing": "portrait",
+          "movement": "hold"
+        }
       ]
     },
     {
@@ -293,7 +339,28 @@
       ],
       "focus": "friend",
       "movement": "pull",
-      "vignette": 0.65
+      "vignette": 0.32,
+      "shots": [
+        {
+          "frames": 44,
+          "focus": "wide",
+          "graphic": {
+            "kind": "comparison",
+            "subjects": [
+              "friend",
+              "viewer"
+            ],
+            "palette": "red"
+          },
+          "movement": "hold"
+        },
+        {
+          "frames": 42,
+          "focus": "viewer",
+          "framing": "portrait",
+          "movement": "hold"
+        }
+      ]
     },
     {
       "frames": 129,
@@ -400,6 +467,23 @@
           "h": 266,
           "depth": 0
         }
+      ],
+      "shots": [
+        {
+          "frames": 40,
+          "focus": "empty_chair",
+          "movement": "hold"
+        },
+        {
+          "frames": 41,
+          "focus": "empty_chair",
+          "graphic": {
+            "kind": "object",
+            "subject": "empty_chair",
+            "palette": "neutral"
+          },
+          "movement": "hold"
+        }
       ]
     },
     {
@@ -440,6 +524,7 @@
         {
           "frames": 30,
           "focus": "viewer",
+          "framing": "portrait",
           "movement": "hold"
         },
         {

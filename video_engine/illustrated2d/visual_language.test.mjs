@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {frameSubject,graphicScene} from './visual_language.mjs';
+test('portrait puts face near the center and fills frame',()=>{const a={type:'actor',x:150,y:440,scale:1.2};const c=frameSubject(a,'portrait');assert.ok(c.zoom>4);assert.equal(c.x,150);assert.equal(c.y,446);assert.ok(frameSubject(a,'medium').zoom<c.zoom)});
+test('detail uses actual prop center and image aspect ratio',()=>{const c=frameSubject({type:'image',x:10,y:20,w:70,h:90},'detail');assert.equal(c.x,45);assert.equal(c.y,65);assert.ok(c.zoom>3)});
+test('graphic portrait uses same cast without moving source actor',()=>{const a={id:'a',type:'actor',cast:'same',x:150,y:440,scale:1.2};const g=graphicScene({kind:'portrait',subject:'a',palette:'blue'},[a],{layers:[]},0,30);assert.equal(g.layers.at(-1).cast,'same');assert.equal(a.x,150);assert.equal(g.layers.at(-1).x,288)});
