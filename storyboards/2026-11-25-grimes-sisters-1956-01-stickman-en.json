@@ -42,23 +42,13 @@
     },
     {
       "source_id": "people",
-      "publisher": "People",
-      "title": "Inside the Murders of Barbara and Patricia Grimes",
-      "url": "https://people.com/grimes-sisters-vanished-elvis-movie-unsolved-murder-11706931",
+      "publisher": "People via Yahoo",
+      "title": "2 Sisters Vanished After an Elvis Movie — Their Deaths Led to a Stunning Twist",
+      "url": "https://nz.news.yahoo.com/2-sisters-vanished-elvis-movie-160000233.html",
       "type": "news",
       "primary": false,
       "accessed_at": "2026-11-25",
       "independence_group": "people"
-    },
-    {
-      "source_id": "fox",
-      "publisher": "FOX 32 Chicago",
-      "title": "Chicago crime files: Cook County coroner’s secret archive heads to auction",
-      "url": "https://www.fox32chicago.com/news/chicago-crime-files-cook-county-coroners-secret-archive-heads-auction.amp",
-      "type": "news",
-      "primary": false,
-      "accessed_at": "2026-11-25",
-      "independence_group": "fox"
     }
   ],
   "claims": [
@@ -75,7 +65,7 @@
     },
     {
       "claim_id": "c02",
-      "text": "Barbara and Patricia Grimes visited Chicago's Brighton Theater on December twenty-eighth, nineteen fifty-six.",
+      "text": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes went to the Brighton Theater, a Chicago cinema.",
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
@@ -100,8 +90,8 @@
       "status": "verified_fact",
       "impact": "medium",
       "source_ids": [
-        "people",
-        "fox"
+        "ae",
+        "people"
       ]
     },
     {
@@ -189,7 +179,7 @@
     "hook_text": "TWO SISTERS. ONE MOVIE. NO RETURN."
   },
   "narration": {
-    "full_text": "Two sisters went to see an Elvis movie and never came home. Barbara and Patricia Grimes visited Chicago's Brighton Theater on December twenty-eighth, nineteen fifty-six. When the girls failed to return, their mother called the police. Even Elvis made a public appeal for their safe return. By then, hundreds of officers were searching for the sisters. Their bodies were found on January twenty-second, nineteen fifty-seven. Five days later, a man signed a confession. He later withdrew it. Decades later, the Grimes sisters' murder remains unsolved.",
+    "full_text": "Two sisters went to see an Elvis movie and never came home. On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes went to the Brighton Theater, a Chicago cinema. When the girls failed to return, their mother called the police. Even Elvis made a public appeal for their safe return. By then, hundreds of officers were searching for the sisters. Their bodies were found on January twenty-second, nineteen fifty-seven. Five days later, a man signed a confession. He later withdrew it. Decades later, the Grimes sisters' murder remains unsolved.",
     "segments": [
       {
         "scene_id": "s01",
@@ -200,7 +190,7 @@
       },
       {
         "scene_id": "s02",
-        "text": "Barbara and Patricia Grimes visited Chicago's Brighton Theater on December twenty-eighth, nineteen fifty-six.",
+        "text": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes went to the Brighton Theater, a Chicago cinema.",
         "claim_ids": [
           "c02"
         ]
@@ -325,7 +315,7 @@
           "actor_walk"
         ],
         "sound_cues": [
-          "footstep_soft"
+          "footstep_stone"
         ],
         "evidence_claim_ids": [
           "c01"
@@ -354,11 +344,11 @@
     {
       "scene_id": "s02",
       "order": 2,
-      "duration_s": 4.8,
+      "duration_s": 6.1,
       "required": true,
-      "shot_type": "evidence_board",
-      "character_action": "Illustrated source-backed factual summary, not an original record.",
-      "visual_prompt": "Illustrated source-backed factual summary, not an original record.",
+      "shot_type": "reconstruction_3d",
+      "character_action": "Period cinema interior: empty seats and an illustrative movie poster, no original footage; cut from wide auditorium to tighter seat view.",
+      "visual_prompt": "Period cinema interior: empty seats and an illustrative movie poster, no original footage; cut from wide auditorium to tighter seat view.",
       "evidence_basis": {
         "claim_ids": [
           "c02"
@@ -368,11 +358,11 @@
       "label": "Illustration",
       "lower_third": null,
       "camera": {
-        "shot": "medium",
+        "shot": "wide",
         "movement": "hold"
       },
       "environment": {
-        "location": "Source-verified graphic",
+        "location": "Illustrative Chicago cinema interior",
         "lighting": "soft"
       },
       "pacing": {
@@ -380,12 +370,13 @@
         "purpose": "visual_explanation"
       },
       "visual_requirements": {
-        "props": [],
+        "recipe": "cinema_interior",
+        "props": [
+          "cinema_seats"
+        ],
         "cast_ids": [],
         "actions": [],
-        "sound_cues": [
-          "pin"
-        ],
+        "sound_cues": [],
         "evidence_claim_ids": [
           "c02"
         ]
@@ -393,50 +384,31 @@
       "narration_visual_lock": {
         "beats": [
           {
-            "quote": "Barbara and Patricia Grimes visited Chicago's Brighton Theater on December twenty-eighth, nineteen fifty-six.",
+            "quote": "On December twenty-eighth, nineteen fifty-six, Barbara and Patricia Grimes went to the Brighton Theater, a Chicago cinema.",
             "claim_ids": [
               "c02"
             ],
             "anchors": [
               {
                 "function": "physical_detail",
-                "kind": "evidence_node",
-                "id": "n_fact",
+                "kind": "prop",
+                "id": "cinema_seats",
                 "claim_id": "c02",
-                "trigger": "Brighton Theater"
+                "trigger": "cinema"
               }
             ]
           }
         ]
       },
-      "board": {
-        "title": "CASE RECORD",
-        "items": [
-          {
-            "type": "note",
-            "text": "BRIGHTON THEATER · DEC 1956"
-          }
-        ],
-        "links": []
-      },
-      "narrative_evidence": {
-        "objective": "reveal",
-        "idea": "Barbara and Patricia Grimes visited Chicago's Brighton Theater on December twenty-eighth, nineteen fifty-six.",
-        "preferred_module": "document_reveal",
-        "nodes": [
-          {
-            "id": "n_fact",
-            "kind": "document",
-            "claim_id": "c02",
-            "label": "BRIGHTON THEATER · DEC 1956",
-            "meta": {
-              "document_type": "DOCUMENTED FACT",
-              "source_label": "Case reporting"
-            }
-          }
-        ],
-        "relations": [],
-        "takeaway_claim_id": "c02"
+      "staging": {
+        "setting": "generated",
+        "recipe_id": "cinema_interior",
+        "camera": "hold",
+        "figures": [],
+        "props": [],
+        "brief": {
+          "primary_subject": "cinema_seats"
+        }
       }
     },
     {
