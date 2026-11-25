@@ -78,7 +78,12 @@ function draw(g:CanvasRenderingContext2D,s:CardSpec,frame:number,fps:number,dist
   ellipse(g,leg[2][0]+8*travelFacing,leg[2][1],21,9,"#292621");
  }
  // Upper-body weight shift around the pelvis; feet remain grounded.
- const lean=walkWeight*travelFacing*(a.type==="run"?.11:.055)+crouch*(a.facing??travelFacing)*.065;
+ // Meaningful observation posture: a slight lean toward the actual
+ // visible subject, only while stationary and free of a held object.
+ const attentive=s.cinematicFear&&!s.heldItem&&walkWeight<.01&&phase.seated<.01&&crouch<.01&&
+  (a.type==="idle"&&s.attentionTarget!==undefined||a.type==="listen"||a.type==="look");
+ const attentionLean=attentive?clamp(gaze[0],-1,1)*.038*(a.type==="idle"?1:gesture):0;
+ const lean=walkWeight*travelFacing*(a.type==="run"?.11:.055)+crouch*(a.facing??travelFacing)*.065+attentionLean;
  const pivot=-190-bob,cos=Math.cos(lean),sin=Math.sin(lean);
  const unlean=(p:Pt):Pt=>[p[0]*cos+(p[1]-pivot)*sin,-p[0]*sin+(p[1]-pivot)*cos+pivot];
  targetLocal=unlean(targetLocal);priorLocal=unlean(priorLocal);

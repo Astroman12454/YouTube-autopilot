@@ -880,14 +880,27 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     video, cut_assembly = concat_directed(
         norm, run_dir / "work" / "video.mp4", final_cut_plan)
     # Store the very same frame clock supplied to procedural renderers.
+    import math
     from .editorial_pacing import cut_frames
     internal = []
+    composition_moves = []
+    montage_scenes={s["scene_id"]:s for s in sb["scenes"]}
     if provider.name == "render3d":
         for span in cut_assembly["scenes"]:
+            native=(montage_scenes[span["scene_id"]].get("_kit3d") or {}).get("props") or {}
+            if (native.get("direction") or {}).get("continuous"):
+                keys=native.get("camera") or []
+                for a,b in zip(keys,keys[1:]):
+                    f=round(b["f"]*o["fps"]/30)
+                    if 0<f<span["duration_frames"] and (math.dist(a["pos"],b["pos"])>.15 or math.dist(a["look"],b["look"])>.10):
+                        composition_moves.append({"scene_id":span["scene_id"],"local_frame":f,
+                                                  "start_s":round((span["start_frame"]+f)/o["fps"],4)})
+                continue
             for f in cut_frames(span["duration_s"], o["fps"]):
                 internal.append({"scene_id": span["scene_id"], "local_frame": f,
                                  "start_s": round((span["start_frame"] + f) / o["fps"], 4)})
     cut_assembly["internal_camera_cuts"] = internal
+    cut_assembly["continuous_composition_moves"] = composition_moves
     manifest["cut_assembly"] = cut_assembly
     scene_starts = {sp["scene_id"]: sp["start_s"]
                     for sp in cut_assembly["scenes"]}
@@ -919,21 +932,28 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
     manifest["subtitles"] = {"enabled": burn_captions, "burned": False,
                              "delivery": "platform_closed_captions"}
     if burn_captions:
-        from .subtitles import placed_caption_lines, word_timings, group_lines, write_ass
-        words_file = run_dir / "work" / "words.json"
-        rows = json.loads(words_file.read_text(encoding="utf-8")) if words_file.exists() else []
-        lines = placed_caption_lines(rows,nar.placements,total_s,getattr(nar,"tempo",1.0))
-        method = "existing_segment_alignment"
-        if not lines:
-            # Legacy non-segment mode: align the final voice-only track locally.
-            timed, method = word_timings(narration,nar.script_text,cfg,log)
-            lines = group_lines(timed,19,max_dur=.82,max_words=2)
-        if lines:
-            subs = write_ass(lines,out_dir/"subs.ass",0.0,
-                             {"subtitles":{"position":"lower_safe"}},o["width"],o["height"])
-            manifest["subtitles"].update({"delivery":"embedded","method":method,"cue_count":len(lines)})
-        else:
-            manifest["warnings"].append("Caption alignment unavailable; retained video without embedded captions.")
+        from .subtitles import placed_caption_lines, word_timings, group_lines, write_ass, caption_font
+        try:
+            words_file = run_dir / "work" / "words.json"
+            rows = json.loads(words_file.read_text(encoding="utf-8")) if words_file.exists() else []
+            lines = placed_caption_lines(rows,nar.placements,total_s,getattr(nar,"tempo",1.0))
+            method = "existing_segment_alignment"
+            if not lines:
+                # Legacy non-segment mode: align the final voice-only track locally.
+                timed, method = word_timings(narration,nar.script_text,cfg,log)
+                lines = group_lines(timed,19,max_dur=.82,max_words=1)
+            if lines:
+                subs = write_ass(lines,out_dir/"subs.ass",0.0,
+                                 {"subtitles":{"position":"lower_safe"}},o["width"],o["height"])
+                manifest["subtitles"].update({"delivery":"embedded","method":method,"cue_count":len(lines),"font":caption_font()})
+            else:
+                manifest["warnings"].append("Caption alignment unavailable; retained video without embedded captions.")
+        except Exception as err:
+            # Preserve the expensive completed render for owner review; never
+            # represent a missing overlay as delivered.
+            subs=None
+            manifest["warnings"].append("Caption setup failed: "+str(err)[:200])
+            log.log("subtitle_overlay_setup_error",error=str(err)[:300])
         manifest["subtitles_policy"]["generated"] = bool(subs)
 
 

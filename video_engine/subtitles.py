@@ -171,7 +171,7 @@ def group_lines(timed: list, max_chars: int, max_dur: float = 2.2, max_words: in
 
 
 def placed_caption_lines(rows: list, placements: list, video_s: float, tempo: float = 1.0,
-                         max_chars: int = 19) -> list:
+                         max_chars: int = 19, max_words: int = 1) -> list:
     """Reuse speech alignment and final montage placements, no new TTS/ASR.
     The stored word clock is relative to each segment before the final fit.
     End each caption within its actual spoken segment; never span a cut's
@@ -197,7 +197,7 @@ def placed_caption_lines(rows: list, placements: list, video_s: float, tempo: fl
                 timed.append((max(start,a),min(end,max(a+.05,b)),str(word)))
         cur=[]
         for item in timed:
-            if cur and (len(cur)>=2 or len(" ".join([x[2] for x in cur]+[item[2]]))>max_chars
+            if cur and (len(cur)>=max_words or len(" ".join([x[2] for x in cur]+[item[2]]))>max_chars
                         or item[1]-cur[0][0]>.82 or cur[-1][2].endswith((".","?","!",";"))):
                 result.append((cur[0][0],cur[-1][1]," ".join(x[2] for x in cur)))
                 cur=[]
@@ -210,19 +210,24 @@ def placed_caption_lines(rows: list, placements: list, video_s: float, tempo: fl
             if min(b,result[i+1][0] if i+1<len(result) else b)>a]
 
 
-def write_ass(lines: list, dest: Path, offset_s: float, sb: dict, width: int, height: int) -> Path:
-    subs = pysubs2.SSAFile()
-    subs.info["PlayResX"] = str(width)
-    subs.info["PlayResY"] = str(height)
-    position = (sb.get("subtitles") or {}).get("position", "lower_safe")
+def caption_font() -> str:
     import subprocess
     try:
         match=subprocess.run(["fc-match","-f","%{family}","Lilita One"],capture_output=True,text=True,timeout=3,check=False).stdout
     except (OSError,subprocess.TimeoutExpired):
         match=""
-    lilita="Lilita One" in match
+    return "Lilita One" if "Lilita One" in match else "DejaVu Sans"
+
+
+def write_ass(lines: list, dest: Path, offset_s: float, sb: dict, width: int, height: int) -> Path:
+    subs = pysubs2.SSAFile()
+    subs.info["PlayResX"] = str(width)
+    subs.info["PlayResY"] = str(height)
+    position = (sb.get("subtitles") or {}).get("position", "lower_safe")
+    font=caption_font()
+    lilita=font=="Lilita One"
     style = pysubs2.SSAStyle(
-        fontname="Lilita One" if lilita else "DejaVu Sans", fontsize=round(width*(104/1080 if lilita else .083)), bold=not lilita,
+        fontname=font, fontsize=round(width*(104/1080 if lilita else .083)), bold=not lilita,
         primarycolor=pysubs2.Color(255, 255, 255), outlinecolor=pysubs2.Color(0, 0, 0),
         backcolor=pysubs2.Color(0, 0, 0, 120), outline=round(width*(9/1080 if lilita else .007)), shadow=3,
         alignment=pysubs2.Alignment.MIDDLE_CENTER,
