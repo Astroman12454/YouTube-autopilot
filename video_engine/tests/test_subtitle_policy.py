@@ -20,5 +20,5 @@ def test_caption_clock_respects_actual_placement_and_fit():
     lines=placed_caption_lines(rows,placements,5,1.2)
     assert lines[0][0]==2.0
     assert lines[-1][1]<=3.5
-    assert all(len(t.split())<=4 for _,_,t in lines)
+    assert all(len(t.split())<=2 for _,_,t in lines)
     assert all(a<b for a,b,_ in lines)

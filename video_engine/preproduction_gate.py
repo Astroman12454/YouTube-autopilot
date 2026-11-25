@@ -55,6 +55,7 @@ RENDER_DEPENDENCIES = (
     "story_builder.py",
     "audio_contract.py",
     "sound_design.py",
+    "music.py",
     "sfx.py",
     "scene_catalog.py",
     "murder_case_sets.py",

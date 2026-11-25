@@ -85,7 +85,7 @@ def plan(cast,layout,authored,duration,scene):
     return [{"f":0,"pos":pos,"look":look,"fov":fov},
             {"f":last,"pos":end,"look":look,"fov":fov,"ease":"smooth"}]
 
-def reactions(card):
+def reactions(card, cinematic=False, others=()):
     """Performance cues only: concentration, gaze, listening. Do not invent
     fear, guilt or surprise from generic actions in documentary accounts."""
     result=[]
@@ -96,6 +96,24 @@ def reactions(card):
                     "run":"neutral","talk":"neutral","look":"neutral","point":"neutral"}.get(typ)
         if expression:
             result.append({"at":at,"duration":min(.30,max(.10,d*.25)),"expression":expression})
+    if cinematic:
+        # Neutral, source-safe attentional acting on observed action beats.
+        # Do not manufacture fear or guilt in real witnesses. Explicit reaction
+        # tracks may use a nervous/shocked face only when authored separately.
+        for a in _actions(card):
+            typ=a["type"];at=a["at"];length=a["duration"]
+            if typ in ("inspect","read","write","type","phone","listen","look"):
+                for j in range(1,max(1,int(length/.70))):
+                    t=at+j*.70
+                    if t<at+length-.15:
+                        result.append({"at":t,"duration":.22,"expression":"think" if j%2==0 else "neutral"})
+            elif typ=="idle" and len(others)>1:
+                for other in others:
+                    if other["id"]==card["id"]:continue
+                    for action in _actions(other):
+                        if action["type"] in ("talk","point","give","inspect","open_door","open_fixture") and at<=action["at"]<at+length:
+                            result.append({"at":action["at"],"duration":.25,"expression":"think"})
+        result.sort(key=lambda x:x["at"])
     return result
 
 def transit_plan(layout,authored,duration,cast=()):
@@ -380,3 +398,57 @@ def discovery_plan(cast,duration):
     last=max(1,round(duration*30)-1)
     return [{"f":0,"pos":pos,"look":look,"fov":46},
             {"f":last,"pos":_push(pos,look,.035),"look":look,"fov":46,"ease":"smooth"}]
+
+
+def cinematic_camera(scene,cast,layout,authored,duration,base):
+    """Continuous world-space composition; preserve all contact envelopes.
+    Use a stronger lateral arc and alternating shot scale only for stable
+    single-subject or grounded-object shots; keep locomotion and contact safe.
+    """
+    if any(v.get("travel") or v.get("occupants") for v in layout.get("vehicles",[])) or any(p.get("travel") for p in (authored or {}).get("pieces",[])):
+        return base
+    if any(a["type"] in FULL|CONTACT for c in cast for a in _actions(c)):
+        return base
+    if len(cast)>1:return base
+    # Preserve measured phrase-driven object framing when present.
+    if scene.get("narration_choreography") or scene.get("timed_attention"):
+        return base
+    if not base:return base
+    st=scene.get("staging") or {}
+    primary=(st.get("brief") or {}).get("primary_subject")
+    geo=_prop_geometry(scene,layout,authored,primary) if isinstance(primary,str) else None
+    if not cast and not geo:return base
+    last=max(1,round(duration*30)-1)
+    pts=[]
+    if cast:
+        for j in range(9):pts.extend(_bounds(cast,duration*j/8,False))
+    if geo:
+        (x,y,z),(hx,hy)=geo
+        pts.extend([[x-hx,y-hy,z],[x+hx,y+hy,z]])
+    if not pts:return base
+    count=max(1,math.ceil(duration/2.0))
+    keys=[]
+    for i in range(count+1):
+        f=round(i*last/count)
+        fov=[42,47,39,44][i%4]
+        yaw=[-.11,.13,-.06,.08][i%4]
+        pos,look=_fit(pts,fov,[1.30,1.44,1.23,1.38][i%4],yaw=yaw,pitch=.035,minimum=2.1 if cast else .85)
+        key={"f":f,"pos":pos,"look":look,"fov":fov,"roll":[-.8,.8,-.5,.5][i%4],"ease":"smooth"}
+        if keys and f-keys[-1]["f"]>16:
+            prior=keys[-1]
+            keys.append({**prior,"f":f-15,"pos":_push(prior["pos"],prior["look"],.025),"ease":"linear"})
+        keys.append(key)
+    return keys
+
+def cinematic_lens(scene,cast,layout,authored,duration,camera):
+    # Lens uses the actual framed target, not a fake foreground or invented
+    # story object. Selective focus is restricted to stationary inserts and
+    # single-person portraits; multi-person/contact/transport stay sharp.
+    protected=any(a["type"] in FULL|CONTACT for c in cast for a in _actions(c))
+    protected=protected or bool(layout.get("vehicles")) or len(cast)>1
+    if not camera:return {"continuous":True}
+    result={"continuous":True}
+    if not protected and len(camera)>1:
+        result["depthOfField"]=True
+        result["focus"]=[{"at":k["f"]/30,"duration":.38,"subject":{"kind":"point","position":k["look"]},"aperture":.35} for k in camera]
+    return result

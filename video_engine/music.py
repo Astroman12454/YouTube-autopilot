@@ -432,6 +432,8 @@ def pick_mood(sb: dict) -> str:
     explicit = (sb.get("style") or {}).get("music")
     if explicit in ("dread", "pursuit", "mystery", "tension_v1"):
         return explicit
+    if (sb.get("editorial_flags") or {}).get("narrative_format")=="cinematic_fear":
+        return "psycho"
     case = sb.get("case") or {}
     text = " ".join([case.get("title", ""), case.get("case_id", ""), (sb.get("narration") or {}).get("full_text", "")]).lower()
     score = {m: sum(text.count(w) for w in ws) for m, ws in _KEYWORDS.items()}

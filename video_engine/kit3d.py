@@ -353,6 +353,7 @@ def compile_episode(sb,durations):
     """Materialize actual scene props after final narration choreography.
     Keep existing evidence boards. No hardcoded identities or demo fallback."""
     report=[]
+    cinematic=(sb.get("editorial_flags") or {}).get("narrative_format")=="cinematic_fear"
     people={c["cast_id"]:c for c in sb.get("cast",[])}
     for sc in sb.get("scenes",[]):
         if sc.get("shot_type","reconstruction_3d")!="reconstruction_3d":
@@ -650,7 +651,7 @@ def compile_episode(sb,durations):
         if authored is not None:
             kit3d_paths.choreograph(cast,layout,authored)
         kit3d_people.coordinate(cast)
-        for card in cast:card["expressions"]=kit3d_direction.reactions(card)
+        for card in cast:card["expressions"]=kit3d_direction.reactions(card, cinematic=cinematic, others=cast)
         props={"duration_s":d,"cast":cast}
         if comp=="WoodlandKitPilot":
             props["mode"]="tree" if recipe=="hollow_woodland" and not cast else kind
@@ -712,7 +713,12 @@ def compile_episode(sb,durations):
                     base=kit3d_direction.discovery_plan(cast,d)
                 camera=kit3d_direction.phrase_plan(sc,cast,layout,authored,d,base)
             camera=kit3d_direction.rhythmic_camera(sc,cast,layout,authored,d,camera)
+            if cinematic and camera:
+                camera=kit3d_direction.cinematic_camera(sc,cast,layout,authored,d,camera)
             if camera:props["camera"]=camera
+            if cinematic and comp=="KitScene":
+                props["direction"]=kit3d_direction.cinematic_lens(sc,cast,layout,authored,d,camera or [])
+                props["cinematicFear"]=True
         # Reuse the actual authored time/weather. Do not imply that it
         # rained, was smoky or dark simply because a story is unsettling.
         spec=st.get("spec") or {}
@@ -736,6 +742,12 @@ def compile_episode(sb,durations):
         if comp=="KitScene" and not props.get("effects"):
             props["effects"]=[{"kind":"dust","density":.12 if not (authored or {}).get("exterior") else .08,
                                "origin":[0,1.8,-.8],"size":[8,3.4,6],"seed":zlib.crc32(sid.encode())%997}]
+        if cinematic and comp=="KitScene":
+            # A living world is atmospheric, not an invented historical event.
+            # Keep rain/mist tied to the authored weather; use subtle dust otherwise.
+            for fx in props.get("effects",[]):
+                fx["physical"]=True
+                if fx["kind"]=="dust":fx["density"]=max(.18,float(fx.get("density",0)))
         # Short editorial accents at actual phrase-driven changes, not
         # arbitrary per-second noises. Physical contact always takes priority.
         for i,e in enumerate(sc.get("narration_choreography",[])):

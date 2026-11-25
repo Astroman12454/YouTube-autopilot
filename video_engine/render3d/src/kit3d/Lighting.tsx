@@ -14,15 +14,16 @@ export const LIGHT_PRESETS:Record<LightMood,Preset>={
  moonlight:{sky:"#819ac0",ground:"#404651",fill:.57,key:"#bdd3fa",intensity:.88,fog:"#293443",near:8,far:24,az:105,el:49,tint:"#b7c9e1",vignette:.30}
 };
 export type PracticalLight={position:Vec3;color?:string;intensity?:number;distance?:number;flicker?:boolean;seed?:number};
-export const Lighting:React.FC<{mood:LightMood;focus?:Vec3;extent?:number;practicals?:PracticalLight[];t:number;fog?:boolean}>=({mood,focus=[0,0,0],extent=10,practicals=[],t,fog=true})=>{
- const p=LIGHT_PRESETS[mood],az=p.az*Math.PI/180,el=p.el*Math.PI/180;
+export const Lighting:React.FC<{mood:LightMood;focus?:Vec3;extent?:number;practicals?:PracticalLight[];t:number;fog?:boolean;cinematicFear?:boolean}>=({mood,focus=[0,0,0],extent=10,practicals=[],t,fog=true,cinematicFear=false})=>{
+ const p=LIGHT_PRESETS[mood],dark=mood==="night"||mood==="moonlight",az=(cinematicFear?95:p.az)*Math.PI/180,el=p.el*Math.PI/180;
  const position:Vec3=[focus[0]+Math.cos(el)*Math.cos(az)*18,focus[1]+Math.sin(el)*18,focus[2]+Math.cos(el)*Math.sin(az)*18];
  const target=useMemo(()=>new THREE.Object3D(),[]);
  target.position.set(...focus);target.updateMatrixWorld();
  return <>
   <color attach="background" args={[p.fog]}/>
   {fog&&<fog attach="fog" args={[p.fog,p.near,p.far]}/>}
-  <hemisphereLight args={[p.sky,p.ground,p.fill]}/>
+  <hemisphereLight args={[p.sky,p.ground,cinematicFear?(dark?Math.max(.82,p.fill):p.fill*.88):p.fill]}/>
+  {cinematicFear&&<directionalLight position={[-5,4,-4]} color={dark?"#91b7ef":"#d3c7ab"} intensity={dark?.65:.33}/>}
   <primitive object={target}/>
   <directionalLight position={position} target={target} color={p.key} intensity={p.intensity} castShadow
    shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-extent} shadow-camera-right={extent}

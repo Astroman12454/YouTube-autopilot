@@ -171,7 +171,7 @@ def group_lines(timed: list, max_chars: int, max_dur: float = 2.2) -> list[tuple
 
 
 def placed_caption_lines(rows: list, placements: list, video_s: float, tempo: float = 1.0,
-                         max_chars: int = 26) -> list:
+                         max_chars: int = 19) -> list:
     """Reuse speech alignment and final montage placements, no new TTS/ASR.
     The stored word clock is relative to each segment before the final fit.
     End each caption within its actual spoken segment; never span a cut's
@@ -197,8 +197,8 @@ def placed_caption_lines(rows: list, placements: list, video_s: float, tempo: fl
                 timed.append((max(start,a),min(end,max(a+.05,b)),str(word)))
         cur=[]
         for item in timed:
-            if cur and (len(cur)>=4 or len(" ".join([x[2] for x in cur]+[item[2]]))>max_chars
-                        or item[1]-cur[0][0]>1.45 or cur[-1][2].endswith((".","?","!",";"))):
+            if cur and (len(cur)>=2 or len(" ".join([x[2] for x in cur]+[item[2]]))>max_chars
+                        or item[1]-cur[0][0]>.82 or cur[-1][2].endswith((".","?","!",";"))):
                 result.append((cur[0][0],cur[-1][1]," ".join(x[2] for x in cur)))
                 cur=[]
             cur.append(item)
@@ -216,16 +216,21 @@ def write_ass(lines: list, dest: Path, offset_s: float, sb: dict, width: int, he
     subs.info["PlayResY"] = str(height)
     position = (sb.get("subtitles") or {}).get("position", "lower_safe")
     style = pysubs2.SSAStyle(
-        fontname="DejaVu Sans", fontsize=62, bold=True,
+        fontname="DejaVu Sans", fontsize=round(width*0.083), bold=True,
         primarycolor=pysubs2.Color(255, 255, 255), outlinecolor=pysubs2.Color(0, 0, 0),
-        backcolor=pysubs2.Color(0, 0, 0, 120), outline=5, shadow=2,
-        alignment=pysubs2.Alignment.BOTTOM_CENTER if position == "lower_safe" else pysubs2.Alignment.MIDDLE_CENTER,
-        marginv=int(height * 0.20) if position == "lower_safe" else 0, marginl=100, marginr=180,
+        backcolor=pysubs2.Color(0, 0, 0, 120), outline=round(width*.007), shadow=3,
+        alignment=pysubs2.Alignment.MIDDLE_CENTER,
+        marginv=0, marginl=90, marginr=90,
     )
     subs.styles["Default"] = style
+    plain = pysubs2.SSAFile()
     for s, e, text in lines:
-        subs.append(pysubs2.SSAEvent(start=int((s + offset_s) * 1000), end=int((e + offset_s) * 1000), text=text))
+        start,end=int((s + offset_s) * 1000),int((e + offset_s) * 1000)
+        # Render the source kit\'s restrained 70 ms pop, without leaking ASS tags into SRT.
+        tag = r"{\pos(" + str(width//2) + "," + str(round(height*.66) if position=="lower_safe" else height//2) + r")\fscx88\fscy88\t(0,70,\fscx100\fscy100)}"
+        subs.append(pysubs2.SSAEvent(start=start,end=end,text=tag+text))
+        plain.append(pysubs2.SSAEvent(start=start,end=end,text=text))
     dest.parent.mkdir(parents=True, exist_ok=True)
     subs.save(str(dest))
-    subs.save(str(dest.with_suffix(".srt")))
+    plain.save(str(dest.with_suffix(".srt")))
     return dest

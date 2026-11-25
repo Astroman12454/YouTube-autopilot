@@ -13,7 +13,7 @@ import {VehicleSpec,vehicleState,occupantState} from "./Vehicle";
 export type SubjectRef={kind:"point";position:Vec3}|{kind:"actor";id:string;offset?:Vec3}|{kind:"vehicle";id:string;offset?:Vec3};
 export type FollowCue={at:number;duration:number;subject:SubjectRef;offset?:Vec3;weight?:number;release?:number;mode?:"look"|"track"};
 export type FocusCue={at:number;duration:number;subject:SubjectRef;aperture?:number};
-export type CameraDirection={follow?:FollowCue[];focus?:FocusCue[];creep?:number;kicks?:CameraOptions["kicks"];depthOfField?:boolean};
+export type CameraDirection={follow?:FollowCue[];focus?:FocusCue[];creep?:number;kicks?:CameraOptions["kicks"];depthOfField?:boolean;continuous?:boolean};
 const plus=(a:Vec3,b:Vec3):Vec3=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
 export function resolveSubject(ref:SubjectRef,t:number,cast:CardSpec[],vehicles:VehicleSpec[],fps:number):Vec3|undefined{
  if(ref.kind==="point")return ref.position;
@@ -56,7 +56,7 @@ export function directedCamera(keys:CameraKey[],frame:number,fps:number,directio
  // Change focal length (not actor coordinates) and preserve the tracked target.
  const shot=editorialIndex(frame,editorial_cuts)%4;
  const focal=[1,.91,1.04,.94][shot];
- c.fov=clamp(c.fov*focal,22,75);
+ if(!direction.continuous)c.fov=clamp(c.fov*focal,22,75);
  return {...c,focus,aperture:clamp(aperture,0,1)};
 }
 export type CinematicCameraProps={keys:CameraKey[];frame:number;fps:number;direction?:CameraDirection;cast?:CardSpec[];vehicles?:VehicleSpec[];editorial_cuts?:number[]};
@@ -74,5 +74,5 @@ export const CinematicLens:React.FC<CinematicCameraProps>=({keys,frame,fps,direc
  // Disabled by default, especially for low-cost production and documentary evidence.
  // DepthOfField uses actual scene depth, not a full-frame blur.
  if(!direction?.depthOfField)return null;
- return <EffectComposer multisampling={0}><DepthOfField target={target} focalLength={.025+.045*state.aperture} bokehScale={state.aperture*2.6} height={480}/></EffectComposer>;
+ return <EffectComposer multisampling={0}><DepthOfField target={target} focalLength={.025+.045*state.aperture} bokehScale={state.aperture*8.0} height={480}/></EffectComposer>;
 };
