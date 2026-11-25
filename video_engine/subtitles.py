@@ -155,11 +155,11 @@ def word_timings(audio: Path, script: str, cfg: dict, log, use_whisper: bool = T
     return _proportional(words, audio_duration(audio)), "proportional"
 
 
-def group_lines(timed: list, max_chars: int, max_dur: float = 2.2) -> list[tuple[float, float, str]]:
+def group_lines(timed: list, max_chars: int, max_dur: float = 2.2, max_words: int | None = None) -> list[tuple[float, float, str]]:
     lines, cur, start = [], [], None
     for s, e, w in timed:
         candidate = " ".join([*(x[2] for x in cur), w])
-        if cur and (len(candidate) > max_chars or e - start > max_dur or cur[-1][2][-1:] in ".!?;"):
+        if cur and (len(candidate) > max_chars or e - start > max_dur or cur[-1][2][-1:] in ".!?;" or (max_words is not None and len(cur)>=max_words)):
             lines.append((start, cur[-1][1], " ".join(x[2] for x in cur)))
             cur, start = [], None
         if start is None:

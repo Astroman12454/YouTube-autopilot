@@ -5,7 +5,7 @@ import {AbsoluteFill,useCurrentFrame,useVideoConfig} from "remotion";
 import {ThreeCanvas} from "@remotion/three";
 import * as THREE from "three";
 import {CameraKey,Vec3} from "./motion";
-import {CinematicCamera,CameraDirection} from "./CinematicCamera";
+import {CinematicCamera,CinematicLens,CameraDirection} from "./CinematicCamera";
 import {CardSpec} from "./CardActor";
 import {InteractionStage} from "./InteractionStage";
 import {Lighting,LIGHT_PRESETS} from "./Lighting";
@@ -93,6 +93,7 @@ export const WoodlandPilot:React.FC<WoodlandPilotProps>=({mode,duration_s,cast:a
    {mode!=="approach"&&<HollowTree/>}
    {mode!=="tree"&&<InteractionStage cast={cast} frame={frame} fps={fps}/>}
    <Atmosphere effects={[{kind:"leaves",origin:[0,2,-2],size:[11,4,6],density:.22,seed:73,physical:cinematicFear}]} t={frame/fps}/>
+   {cinematicFear&&mode==="tree"&&direction?.depthOfField&&<CinematicLens keys={camera?.length?camera:woodlandCamera(mode,Math.max(1,durationInFrames-1))} frame={frame} fps={fps} direction={direction} cast={cast} editorial_cuts={editorial_cuts}/>}
   </ThreeCanvas>
   <AbsoluteFill style={{pointerEvents:"none",background:"radial-gradient(ellipse at center, transparent 55%, rgba(12,19,12,.30) 100%)"}}/>
  </AbsoluteFill>;

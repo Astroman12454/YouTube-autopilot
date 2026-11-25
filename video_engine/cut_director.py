@@ -112,6 +112,36 @@ def _moving_join(previous,scene,previous_frames,frames,fps):
     nu=math.sqrt(sum(x*x for x in u));nv=math.sqrt(sum(x*x for x in v))
     return nu>1e-4 and nv>1e-4 and sum(x*y for x,y in zip(u,v))>.25*nu*nv
 
+def _cinematic_join(previous,scene,previous_frames,frames,fps):
+    """A moving same-location dissolve only in the quiet edge of a scene.
+    Unlike the documentary rule, an earlier action does not forbid a join
+    when both edges are clear. Protect action contacts and exact word cues.
+    """
+    if not _same_actual_set(previous,scene) or min(previous_frames,frames)<fps*2:
+        return False
+    if _has_early_visual_event(scene,.40):return False
+    def edge_busy(s,lo,hi):
+        native=(s.get("_kit3d") or {}).get("props") or {}
+        return any(a.get("type") not in ("idle","listen","look") and float(a["at"])<hi
+                   and float(a["at"])+float(a["duration"])>lo
+                   for c in native.get("cast",[]) for a in (c.get("track") or [c["action"]]))
+    if edge_busy(previous,previous_frames/fps-.42,previous_frames/fps) or edge_busy(scene,0,.42):
+        return False
+    a=(previous.get("_kit3d") or {}).get("props") or {}
+    b=(scene.get("_kit3d") or {}).get("props") or {}
+    if not a.get("camera") or not b.get("camera"):return False
+    if a.get("set")!=b.get("set") or a.get("authored")!=b.get("authored"):return False
+    # Permit only the same direction of camera travel and no late cue.
+    if any(float(e.get("at",0))>previous_frames/fps-.42 for e in previous.get("narration_choreography") or []):return False
+    def velocity(keys,tail):
+        k1,k2=keys[-2:] if tail else keys[:2]
+        return [q-p for p,q in zip(k1["pos"],k2["pos"])]
+    if len(a["camera"])<2 or len(b["camera"])<2:return False
+    u,v=velocity(a["camera"],True),velocity(b["camera"],False)
+    nu,nv=math.sqrt(sum(x*x for x in u)),math.sqrt(sum(x*x for x in v))
+    return nu>1e-4 and nv>1e-4 and sum(x*y for x,y in zip(u,v))>.25*nu*nv
+
+
 def plan_cuts(sb: dict, scene_plans: list, *, fps: int = FPS) -> dict:
     """Plan boundaries in existing chronological/narration order.
 
@@ -122,6 +152,7 @@ def plan_cuts(sb: dict, scene_plans: list, *, fps: int = FPS) -> dict:
         raise ValueError("FPS must be a positive integer")
     scenes = {sc.get("scene_id"): sc for sc in sb.get("scenes") or []
               if isinstance(sc, dict)}
+    cinematic=(sb.get("editorial_flags") or {}).get("narrative_format")=="cinematic_fear"
     decisions = []
     spans = []
     elapsed_frames = 0
@@ -140,7 +171,10 @@ def plan_cuts(sb: dict, scene_plans: list, *, fps: int = FPS) -> dict:
         style, reason = "hard", "narration_begins_new_visual_idea"
         if prev is not None:
             previous = scenes[prev["scene_id"]]
-            if _moving_join(previous,sc,prev["frames"],frames,fps):
+            if cinematic and _cinematic_join(previous,sc,prev["frames"],frames,fps):
+                overlap=FADE_FRAMES
+                style,reason="dissolve","cinematic_same_set_motion_bridge"
+            elif _moving_join(previous,sc,prev["frames"],frames,fps):
                 overlap=FADE_FRAMES
                 style,reason="dissolve","continuous_native_camera_motion"
             elif _same_actual_set(previous, sc):

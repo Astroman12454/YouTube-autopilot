@@ -927,7 +927,7 @@ def run(storyboard_path: str, provider_name: str | None, runs_dir: str, max_budg
         if not lines:
             # Legacy non-segment mode: align the final voice-only track locally.
             timed, method = word_timings(narration,nar.script_text,cfg,log)
-            lines = group_lines(timed,26,max_dur=1.45)
+            lines = group_lines(timed,19,max_dur=.82,max_words=2)
         if lines:
             subs = write_ass(lines,out_dir/"subs.ass",0.0,
                              {"subtitles":{"position":"lower_safe"}},o["width"],o["height"])

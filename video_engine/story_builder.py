@@ -42,7 +42,8 @@ def planning_context(script: dict) -> dict:
     return {
         "case": script.get("case"),
         "authoring": [
-            "Open on a specific verified anomaly or consequential fact, in the first 5-8 spoken words. No channel intro or generic teaser.",
+            "Default cinematic_fear: triple hook in the first 1–2 sentences, context → disturbing anomaly → truthful snapback. A What if… question must be explicitly hypothetical, never passed off as historical fact. Start with a concrete visible subject/action. No channel intro or generic teaser.",
+            "Target 85–90% physical reconstruction; zero standalone evidence cards is acceptable. Turn facts into physical props, people and actions wherever possible. For each ~2s composition, select a real subject, action, reaction where supported, ambient motion and a camera move.",
             "One new consequential idea per visual beat. Explain context only when necessary to understand the clue.",
             "Frame zero shows the specific hook subject, not a generic establishing shot. Develop a second meaningful visual beat within the first 2.5 seconds. Compose a new view about every two seconds within a shot, following the verified clause or physical clue.",
             "Use simultaneous meaningful action, gaze, posture, relevant prop motion, ambient detail and perspective depth. Keep the cast and contact point readable. Do not manufacture events or animate solely to reach a metric.",
@@ -127,6 +128,8 @@ def build(script: dict, plan: dict) -> dict:
     claims = [{"claim_id": c["claim_id"], "text": c["text"], "status": c.get("status", "unverified"),
                "impact": c.get("impact", "medium"), "source_ids": c.get("source_ids", [])} for c in script.get("claims", [])]
     sentences = script["sentences"]
+    # New cinematic stories use the actual native stickman pipeline by default.
+    plan = {**plan, "render_style": plan.get("render_style", "stickman_2d")}
     shots = plan.get("shots", {})
     segments, scenes = [], []
     source_ids = {s["source_id"] for s in sources if str(s.get("url") or "").startswith("https://")}
@@ -239,7 +242,7 @@ def build(script: dict, plan: dict) -> dict:
         "narration": {"full_text": " ".join(s["text"] for s in sentences), "segments": segments},
         "scenes": scenes,
         "audio": {"use_clip_ambient": False, "ambient_library_tags": [], "music": {"enabled": False, "track_id": None, "license_ref": None}},
-        "subtitles": {"enabled": True, "position": "lower_safe", "max_chars_per_line": 26},
+        "subtitles": {"enabled": True, "position": "lower_safe", "max_chars_per_line": 19},
         "budget": {"currency": "USD", "max_total": 0.5, "max_attempts_per_scene": 2},
         "provider_preferences": {"video": ["render3d"], "resolution": "720p"},
         "disclosure": {"synthetic_visuals": True, "sources_in_description": True,

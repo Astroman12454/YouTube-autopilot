@@ -51,6 +51,7 @@ RENDER_DEPENDENCIES = (
     "visual_gate.py",
     "shot_pacing.py",
     "narration.py",
+    "voice.py",
     "subtitles.py",
     "story_builder.py",
     "audio_contract.py",
