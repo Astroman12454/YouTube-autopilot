@@ -1,8 +1,8 @@
 {
   "episode_id": "2026-11-25-grimes-sisters-1956-01-stickman-en",
   "storyboard": "storyboards/2026-11-25-grimes-sisters-1956-01-stickman-en.json",
-  "state": "expanded_storyboard_pending_resource_preflight",
-  "owner_start_authorized": false,
+  "state": "owner_private_start_requested",
+  "owner_start_authorized": true,
   "publication_authorized": false,
   "target": {
     "words": 114,
@@ -26,5 +26,7 @@
     "https://www.aetv.com/articles/murders-of-barbara-and-patricia-grimes",
     "https://people.com/grimes-sisters-vanished-elvis-movie-unsolved-murder-11706931"
   ],
-  "render_style": "stickman_2d"
+  "render_style": "stickman_2d",
+  "preflight_run_id": 45575434228,
+  "preflight_head_sha": "2ac4806cf395ad6e590a9dfc3f96ee3eed8add47"
 }
