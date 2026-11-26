@@ -10,8 +10,8 @@ function bodyGeometry(a,f){
  const clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
  const scale=a.scale??1,sign=a.facing===-1?-1:1;
  const t=Math.max(0,(f-(a.actionStart??0))/30),sit=clamp(a.sitAmount??(a.seated?1:0),0,1);
- const walking=a.action==="walk",phase=t*(a.actionSpeed||1),lean=clamp(a.bodyLean??(walking?4:a.action==="despair"?12:a.action==="recoil"?-7:0),-22,22)*Math.PI/180;
- const bob=walking?(a.gait?1.2*(a.gaitWeight??1):2.3*Math.sin(phase*Math.PI*2)**2):0,hip=[0,104+sit*35-bob];if(walking&&a.gait&&!sit){let lower=0;for(const side of [-1,1]){const ft=gaitFoot(a,side<0?"left":"right",f);if(!ft||ft.swing)continue;const width=(a.bodyWidth??1)*(a.view==="profile"?.66:a.view==="threeQuarter"?.84:1),dx=ft.local[0]-side*15*width*Math.cos(lean);const reach=Math.sqrt(Math.max(1,100.8**2-dx**2));lower=Math.max(lower,ft.local[1]-hip[1]-side*15*width*Math.sin(lean)-reach);}hip[1]+=Math.min(22,Math.max(0,lower));}
+ const walking=!!a.gait||["walk","run","stairs_up","stairs_down"].includes(a.action),phase=t*(a.actionSpeed||1),lean=clamp(a.bodyLean??(walking?4:a.action==="despair"?12:a.action==="recoil"?-7:0),a.fullBody?-90:-22,a.fullBody?90:22)*Math.PI/180;
+ const bob=walking?(a.gait?1.2*(a.gaitWeight??1):2.3*Math.sin(phase*Math.PI*2)**2):0,hip=[a.hipOffset?.[0]??0,104+sit*35+(a.hipOffset?.[1]??0)-bob];if(walking&&a.gait&&!sit){let lower=0;for(const side of [-1,1]){const ft=gaitFoot(a,side<0?"left":"right",f);if(!ft||ft.swing)continue;const width=(a.bodyWidth??1)*(a.view==="profile"?.66:a.view==="threeQuarter"?.84:1),dx=ft.local[0]-side*15*width*Math.cos(lean);const reach=Math.sqrt(Math.max(1,100.8**2-dx**2));lower=Math.max(lower,ft.local[1]-hip[1]-side*15*width*Math.sin(lean)-reach);}hip[1]+=Math.min(22,Math.max(0,lower));}
  const viewWidth=a.view==="profile"?.66:a.view==="threeQuarter"?.84:1,bodyWidth=(a.bodyWidth??1)*viewWidth;const transform=(p)=>{const x=p[0]*bodyWidth,y=p[1]-104-(a.breath||0)*Math.max(0,Math.min(1,(104-p[1])/60));return [hip[0]+x*Math.cos(lean)-y*Math.sin(lean),hip[1]+x*Math.sin(lean)+y*Math.cos(lean)]};
  const world=(p)=>[a.x+sign*scale*p[0],a.y+scale*p[1]];
  const sampleTrack=(k,frame,def)=>{if(!k?.length)return def;if(frame<=k[0].f)return k[0].v;if(frame>=k.at(-1).f)return k.at(-1).v;const i=k.findIndex(v=>v.f>frame),p=k[i-1],q=k[i];let u=(frame-p.f)/(q.f-p.f);if(p.ease==="hold")u=0;else if(p.ease!=="linear")u=smooth(u);return p.v+(q.v-p.v)*u};
@@ -20,7 +20,7 @@ function bodyGeometry(a,f){
   const name=side<0?"left":"right",shoulder=transform([side*28,49]);let handTarget=transform(a[name+"Hand"]||[side*44,117]);const contact=a[name+"WorldTarget"],weight=clamp(a[name+"ContactWeight"]??0,0,1);if(contact){const local=[(contact[0]-a.x)/(scale*sign),(contact[1]-a.y)/scale];handTarget=handTarget.map((v,i)=>v+(local[i]-v)*weight);}
   const arm=solveJoint(shoulder,handTarget,39,40,-side);
   arms[name]={start:shoulder,joint:arm.joint,end:arm.end,world:world(arm.end),grip:a[name+"Grip"]||(a.action==="point"&&side===1?"point":(side===1&&["phone","drink","radio","write","receive","offer","open","drive"].includes(a.action)||a.action==="drive"?"grip":"relaxed"))};
-  let foot=[side*18+sit*25,201]; 
+  let foot=a[name+"Foot"]||[side*18+sit*25,201]; 
   if(walking&&!sit&&a.gait){foot=gaitFoot(a,name,f).local;}else if(walking&&!sit){
    const cycle=phase+(side<0?0:.5),step=Math.floor(cycle),u=cycle-step,rate=Math.max(.1,a.actionSpeed||1),start=(a.actionStart??0)+(step-(side<0?0:.5))*30/rate;
    const travel=!!a.tracks?.x?.length;
@@ -36,8 +36,9 @@ function bodyGeometry(a,f){
 
 function blendBodyPose(current,previous,u){
  const k=Math.max(0,Math.min(1,u)),t=k*k*(3-2*k),p={...current};
- for(const key of ["leftHand","rightHand"]){if(previous[key]&&current[key])p[key]=previous[key].map((x,i)=>x+(current[key][i]-x)*t);}
+ for(const key of ["leftHand","rightHand","leftFoot","rightFoot","hipOffset"]){const defaults={leftHand:[-44,118],rightHand:[44,118],leftFoot:[-18,201],rightFoot:[18,201],hipOffset:[0,0]};if(previous[key]||current[key]){const a=previous[key]||defaults[key],b=current[key]||defaults[key];p[key]=a.map((x,i)=>x+(b[i]-x)*t);}}
  for(const key of ["headTilt","bodyLean"]){if(previous[key]!==undefined||current[key]!==undefined)p[key]=(previous[key]||0)+((current[key]||0)-(previous[key]||0))*t;}
+ if(previous.fullBody||current.fullBody)p.fullBody=true;
  const a=previous.sitAmount??(previous.seated?1:0),b=current.sitAmount??(current.seated?1:0);p.sitAmount=a+(b-a)*t;
  return p;
 }

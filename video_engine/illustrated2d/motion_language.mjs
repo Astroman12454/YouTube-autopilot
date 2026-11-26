@@ -1,5 +1,5 @@
 function locomotionPath(actor,first,last,at){
- if(actor.action!=="walk"||!actor.tracks?.x?.length||last-first<4||actor.motionProfile===false)return actor;
+ if(!["walk","run","stairs_up","stairs_down","carry"].includes(actor.action)||!actor.tracks?.x?.length||last-first<4||actor.motionProfile===false)return actor;
  const frames=[...new Set([first,last,...(actor.tracks.x||[]).map(k=>k.f),...(actor.tracks.y||[]).map(k=>k.f)])].filter(f=>f>=first&&f<=last).sort((a,b)=>a-b);
  const points=frames.map(f=>{const p=at(actor,f);return [p.x,p.y];});
  const lengths=points.slice(1).map((p,i)=>Math.hypot(p[0]-points[i][0],p[1]-points[i][1])),total=lengths.reduce((a,b)=>a+b,0);
@@ -10,7 +10,7 @@ function locomotionPath(actor,first,last,at){
  const pointAt=f=>{let d=total*progress(f);for(let i=0;i<lengths.length;i++){const len=lengths[i];if(d<=len||i===lengths.length-1){const u=len?Math.max(0,Math.min(1,d/len)):0;return points[i].map((p,j)=>p+(points[i+1][j]-p)*u);}d-=len;}return points.at(-1);};
  const tracks={...actor.tracks};for(const [i,key] of ["x","y"].entries())tracks[key]=Array.from({length:duration+1},(_,j)=>({f:first+j,v:pointAt(first+j)[i],ease:"linear"}));
  const sign=points.at(-1)[0]<points[0][0]?-1:points.at(-1)[0]>points[0][0]?1:actor.facing===-1?-1:1;
- const intervals=Math.max(2,Math.min(Math.floor(duration/4),Math.ceil(total/(24*scale))+1));
+ const intervals=Math.max(2,Math.min(Math.floor(duration/4),Math.ceil(total/((actor.action==="run"?35:24)*scale))+1));
  const interval=duration/intervals,foot=(side,f)=>{const p=pointAt(f);return [p[0]+side*18*scale*sign,p[1]+201*scale];};
  const feet={left:[],right:[]},contacts=[];let current={left:foot(-1,first),right:foot(1,first)};
  for(let i=0;i<intervals;i++){
@@ -19,7 +19,7 @@ function locomotionPath(actor,first,last,at){
   feet[side].push({start,end:Math.max(start+1,end),from:current[side],to});current[side]=to;
   contacts.push({frame:Math.max(start+1,end),side});
  }
- return {...actor,facing:sign,tracks,gait:{first,last,scale,feet,contacts,initial:{left:foot(-1,first),right:foot(1,first)},distance:total,stepCount:intervals}};
+ return {...actor,facing:sign,tracks,gait:{first,last,scale,feet,contacts,initial:{left:foot(-1,first),right:foot(1,first)},distance:total,stepCount:intervals,lift:actor.action==="run"?18:actor.action.startsWith("stairs_")?17:10}};
 }
 
 function gaitFoot(a,side,f){
@@ -28,7 +28,7 @@ function gaitFoot(a,side,f){
  for(const step of gait.feet[side]){
   if(f<step.start)break;
   if(f>=step.end){p=step.to;continue;}
-  const u=(f-step.start)/(step.end-step.start),e=u*u*(3-2*u);p=step.from.map((x,i)=>x+(step.to[i]-x)*e);p[1]-=Math.sin(Math.PI*u)**2*10*gait.scale;swing=true;break;
+  const u=(f-step.start)/(step.end-step.start),e=u*u*(3-2*u);p=step.from.map((x,i)=>x+(step.to[i]-x)*e);p[1]-=Math.sin(Math.PI*u)**2*(gait.lift??10)*gait.scale;swing=true;break;
  }
  return {local:[(p[0]-a.x)/(scale*sign),(p[1]-a.y)/scale],world:p,swing};
 }
@@ -36,13 +36,13 @@ function gaitFoot(a,side,f){
 function motionAccent(p,a,f){
  if(!a.masterBody||a.motionProfile===false)return p;
  const action=a.action||"idle",t=f-(a.actionStart??0),out={...p};
- if(a.gait&&action==="walk"){
+ if(a.gait&&["walk","run","stairs_up","stairs_down","carry"].includes(action)){
   const elapsed=f-a.gait.first,left=a.gait.last-f,weight=Math.max(0,Math.min(1,elapsed/8,left/8)),contacts=a.gait.contacts;
   let previous=a.gait.first,next=a.gait.last;for(const k of contacts){if(k.frame<=f)previous=k.frame;else{next=k.frame;break;}}
   const u=Math.max(0,Math.min(1,(f-previous)/Math.max(1,next-previous))),wave=Math.sin(Math.PI*2*u)*(contacts.filter(k=>k.frame<=f).length%2?-1:1);
-  if(a.leftHand===undefined&&!a.tracks?.leftHand)out.leftHand=[-46+12*wave*weight,116-4*Math.abs(wave)*weight];
-  if(a.rightHand===undefined&&!a.tracks?.rightHand)out.rightHand=[46-12*wave*weight,116-4*Math.abs(wave)*weight];
-  if(a.bodyLean===undefined&&!a.tracks?.bodyLean)out.bodyLean=4*weight;
+  if(action!=="carry"&&a.leftHand===undefined&&!a.tracks?.leftHand)out.leftHand=[-46+12*wave*weight,116-4*Math.abs(wave)*weight];
+  if(action!=="carry"&&a.rightHand===undefined&&!a.tracks?.rightHand)out.rightHand=[46-12*wave*weight,116-4*Math.abs(wave)*weight];
+  if(a.bodyLean===undefined&&!a.tracks?.bodyLean)out.bodyLean=(action==="run"?12:action==="stairs_up"?8:action==="stairs_down"?-3:4)*weight;
   out.gaitWeight=weight;
  }
  const actions={reach:16,offer:20,receive:16,point:18,open:22,inspect:18};

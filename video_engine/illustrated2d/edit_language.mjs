@@ -26,7 +26,7 @@ function eventClock(beat,actors,first,last,existing){
  const events=[];const add=(type,frame)=>{if(frame>=first&&frame<=last&&!existing.some(e=>e.type===type&&Math.abs(e.frame-frame)<=2)&&!events.some(e=>e.type===type&&Math.abs(e.frame-frame)<=2))events.push({type,frame});};
  for(const d of beat.doors||[]){const keys=d.keys||[];for(let i=1;i<keys.length;i++)if(Math.abs(keys[i].v-keys[i-1].v)>.05)add("door",first+keys[i-1].f+1);}
  for(const t of beat.transfers||[])add("lift",first+t.frame);
- for(const a of actors){if(a.action!=="walk"||!a.tracks?.x?.length)continue;if(a.gait){for(const k of a.gait.contacts)add("step",k.frame);continue;}const interval=15/Math.max(.1,a.actionSpeed||1);for(let t=interval;t<=last-first;t+=interval)add("step",first+Math.round(t));}
+ for(const a of actors){if(!["walk","run","stairs_up","stairs_down","carry"].includes(a.action)||!a.tracks?.x?.length)continue;if(a.gait){for(const k of a.gait.contacts)add("step",k.frame);continue;}const interval=15/Math.max(.1,a.actionSpeed||1);for(let t=interval;t<=last-first;t+=interval)add("step",first+Math.round(t));}
  return events;
 }
 export {fitCamera,clipCamera,groupCamera,transitionAlpha,eventClock};
