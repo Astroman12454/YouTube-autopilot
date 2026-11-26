@@ -1,0 +1,130 @@
+{
+  "id": "word-choreography-example",
+  "cast": {
+    "a": "analyst",
+    "b": "friend"
+  },
+  "lines": [
+    {
+      "text": "You listen, nod, then walk across the room.",
+      "frames": 120,
+      "stage": "study",
+      "subject": "a",
+      "intent": "establish",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "left"
+        }
+      ],
+      "wordPhases": [
+        {
+          "action": "listen",
+          "from": 0
+        },
+        {
+          "action": "nod",
+          "fromWord": "nod"
+        },
+        {
+          "action": "walk",
+          "fromWord": "walk",
+          "destination": "right"
+        },
+        {
+          "action": "idle",
+          "fromWord": "room"
+        }
+      ]
+    },
+    {
+      "text": "You greet your friend and shake hands.",
+      "frames": 90,
+      "stage": "hallway",
+      "subject": "a",
+      "other": "b",
+      "intent": "establish",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "center"
+        },
+        {
+          "id": "b",
+          "slot": "right"
+        }
+      ],
+      "pairActions": [
+        {
+          "kind": "handshake",
+          "a": "a",
+          "b": "b",
+          "contactWord": "shake"
+        }
+      ]
+    },
+    {
+      "text": "You reach for the letter, then put it down.",
+      "frames": 120,
+      "stage": "study",
+      "subject": "a",
+      "intent": "establish",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "right",
+          "action": "reach"
+        }
+      ],
+      "props": [
+        {
+          "id": "letter",
+          "asset": "prop_letter",
+          "x": 450,
+          "y": 525,
+          "w": 35,
+          "h": 45,
+          "persistent": true
+        }
+      ],
+      "objectActions": [
+        {
+          "kind": "pick_up",
+          "actor": "a",
+          "prop": "letter",
+          "frameWord": "reach"
+        },
+        {
+          "kind": "put_down",
+          "actor": "a",
+          "prop": "letter",
+          "frameWord": "put",
+          "point": [
+            450,
+            525
+          ]
+        }
+      ],
+      "cameraSequence": {
+        "camera": [
+          {
+            "frame": 0,
+            "subject": "a",
+            "framing": "medium"
+          },
+          {
+            "frameWord": "letter",
+            "subject": "letter",
+            "framing": "detail"
+          },
+          {
+            "frameWord": "down",
+            "subject": "a",
+            "framing": "medium"
+          }
+        ]
+      }
+    }
+  ],
+  "wordAlignmentFile": "word-choreography.fixture.json"
+}
