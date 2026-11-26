@@ -5,12 +5,11 @@ function productionStages(lib){
  const T=(x,y,v,size=12,c="#41545c")=>`<text x="${x}" y="${y}" font-family="sans-serif" font-weight="bold" font-size="${size}" fill="${c}">${v}</text>`;
  const G=(id,a,b,x2="1",y2="1")=>`<linearGradient id="${id}" x2="${x2}" y2="${y2}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
  const svg=b=>`<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="2048" viewBox="0 0 576 1024">${b}</svg>`;
+ // Front elevation: horizontal floor and wall lines, no vanishing point.
  const architecture=(p,{tile=false,wood=false,horizon=650}={})=>{
- const [wall,shade,fl,low,edge]=p;let b=`<defs>${G("wall",wall,shade)}${G("floor",fl,low,"0","1")}${G("ceiling",wall,shade,"0","1")}</defs>`;
- b+=R(0,0,576,1024,"url(#wall)")+P("M0 0H576L490 88H86Z","url(#ceiling)")+P(`M0 0L86 88V${horizon}L0 ${horizon+65}Z`,shade)+P(`M576 0L490 88V${horizon}L576 ${horizon+65}Z`,shade)+P(`M0 ${horizon+65}L86 ${horizon}H490L576 ${horizon+65}V1024H0Z`,"url(#floor)")+P(`M0 ${horizon+65}L86 ${horizon}H490L576 ${horizon+65}`,"none",edge,7);
- if(tile){for(let y=88;y<horizon;y+=65)b+=P(`M86 ${y}H490`,"none",edge+"66",1);for(let x=86;x<490;x+=67)b+=P(`M${x} 88V${horizon}`,"none",edge+"55",1);}
- for(let i=-5;i<=5;i++)b+=P(`M${288+i*39} ${horizon}L${288+i*138} 1024`,"none",edge+(wood?"88":"55"),wood?1.7:1);
- for(const d of [48,102,188,310])b+=P(`M0 ${horizon+d}H576`,"none",edge+"55",1);
+ const [wall,shade,fl,low,edge]=p;let b=R(0,0,576,horizon,wall)+R(0,horizon,576,1024-horizon,fl)+R(0,0,576,80,shade)+R(0,horizon-9,576,9,edge)+R(0,920,576,104,low+"38");
+ if(tile){for(let y=80;y<horizon;y+=70)b+=P(`M0 ${y}H576`,"none",edge+"55",1);for(let x=0;x<576;x+=72)b+=P(`M${x} 80V${horizon}`,"none",edge+"44",1);}
+ if(wood)for(let y=horizon+60;y<1024;y+=76)b+=P(`M0 ${y}H576`,"none",edge+"55",1);
  return b;
  };
  const frame=(x,y,w,h,content,c="#6a777b")=>R(x+5,y+6,w,h,"#263b4426",3)+R(x,y,w,h,c,3)+R(x+5,y+5,w-10,h-10,"#e5e2d1",2)+content;
