@@ -81,7 +81,7 @@ function directNarrative(script,art,stages){
   }
   locations.set(scope,existing);
   const a=actors.find(p=>p.id===primary),other=actors.find(p=>p.id===secondary);
-  const speaker=line.speaker||line.dialogueActor;if(speaker&&!line.speechOffscreen)require(actors.some(q=>q.id===speaker),"Speaking actor must be visible or explicitly offscreen at sentence "+i);
+  const speaker=line.speaker||line.dialogueActor;if(speaker&&!line.speechOffscreen)require(actors.some(q=>q.id===speaker),"Speaking actor must be visible or explicitly offscreen at sentence "+i);if(speaker&&!line.speechOffscreen){const talker=actors.find(q=>q.id===speaker);if(talker&&!line.actors?.find(q=>q.id===speaker)?.action)talker.action='talk';}
   const setAction=(action)=>{a.action=action;};
   const pos=a?stage.slots[a.slot]:null;
   const size={prop_phone:[29,51],prop_letter:[52,68],prop_photo:[56,64],prop_book:[63,48],prop_pen:[10,45],prop_mug:[44,40]};
