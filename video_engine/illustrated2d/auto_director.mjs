@@ -27,6 +27,19 @@ function inferIntent(text){
  return found.length===1?found[0]:null;
 }
 
+// Only direct ASR word matches may establish an automatic action cue.
+function automaticActionWord(line,intent){
+ if(line.autoVisual===false||line.actionWord!==undefined||line.actionSequence||line.wordPhases||line.actors?.some(a=>a.actionSequence||a.wordPhases)||nonLiteral(line.text)||!line.wordClock?.length)return null;
+ const words=line.wordClock,n=line.frames;
+ const patterns={phone:[/^(?:answers?|answered)$/i,/^(?:picks?|picked)$/i],drop_object:[/^(?:drops?|dropped|dropping)$/i]};
+ const rules=patterns[intent];if(!rules)return null;
+ const matches=words.filter((w,i)=>w.confirmed&&rules.some(re=>re.test(w.word))&&(intent!=="phone"||(!/^pick/i.test(w.word)||words[i+1]?.word==="up"&&words[i+1]?.confirmed)));
+ const min=intent==="phone"?2:6,max=n-(intent==="phone"?5:6);
+ if(matches.length!==1||matches[0].frame<min||matches[0].frame>max)return null;
+ // resolveWordCue requires the word itself to be unique in the whole sentence.
+ const w=matches[0];if(words.filter(q=>q.word===w.word).length!==1)return null;
+ return {phrase:w.word};
+}
 function directNarrative(script,art,stages){
  if(!script?.id||!script.cast||!Array.isArray(script.lines)||!script.lines.length)throw Error("Narrative requires id, cast and timed lines");
  const cast=script.cast,beats=[],coverage=[],locations=new Map(),orientations=new Map(),sceneContexts=new Map();let cursor=0,previousShot="",previousScene=null;
@@ -35,7 +48,7 @@ function directNarrative(script,art,stages){
  const allowed=new Set(["look","conversation","phone","read","write","drink","sit","walk","reaction","inspect","wait","transfer","diagram","inventory","decision","objectives","timeline","schematic","sequence","decision_tree","branch_compare","countdown","progress","consequences","establish","drop_object"]);
  for(const name of Object.keys(CLIPS))allowed.add(name);
  const emotions={afraid:"fear",terrified:"fear",relieved:"relief",confused:"doubt",shocked:"shock",sad:"sad"};
- for(const [i,rawLine] of script.lines.entries()){const {line,report:wordChoreography}=expandWordChoreography(rawLine,resolveWordCue);
+ for(const [i,rawLine] of script.lines.entries()){const {line,report:wordChoreography}=expandWordChoreography(rawLine,resolveWordCue);const autoCue=automaticActionWord(line,line.intent||inferIntent(line.text));if(autoCue){line.actionWord=autoCue;wordChoreography.push({event:"automatic_action",word:autoCue,frame:resolveWordCue(line,autoCue)});}
   require(typeof line.text==="string"&&line.text.trim(),"Missing sentence "+i);
   const n=line.frames;if(line.actionWord!==undefined&&!["phone","drop_object","transfer"].includes(line.intent||inferIntent(line.text)))throw Error("Word action cue supports phone, transfer and object release; use wordPhases for other actions");require(Number.isInteger(n)&&n>=15,"Sentence requires >=15 measured frames: "+i);
   const scene=sceneChoice(line,stages,previousScene,sceneContexts);const selectedStage=scene.selected;const stage=stages.sets[selectedStage];require(stage,"Unknown stage at sentence "+i);
