@@ -2,7 +2,7 @@ import {hairDetails,facialDetails} from './character_detail.mjs';
 function faceState(a,c,f){
  const expressions={neutral:[1,0,0,0,0],smile:[.68,.45,.85,.07,0],fear:[1.37,1,.06,.72,.30],sad:[.72,.50,-.76,.04,.95],angry:[.68,-.52,-.48,.08,-.82],blink:[.04,0,0,0,0],talk:[1,.1,.15,.6,0],doubt:[.85,.68,-.28,.04,.56],shock:[1.5,1.15,0,.95,.4],tired:[.46,-.1,-.28,.03,.25],relief:[.64,.22,.55,.05,.12],focus:[.72,-.16,-.12,.01,-.32]};
  const clamp=(x,l,h)=>Math.max(l,Math.min(h,x));const base=expressions[a.expression||"neutral"]||expressions.neutral,next=expressions[a.nextExpression]||base,t=clamp(a.expressionMix??0,0,1);
- const [open,raise,curve,mouth,brow]=base.map((v,i)=>v+(next[i]-v)*t);
+ const emotion=expressions[a.emotionExpression]||base,weight=clamp(a.emotionWeight??0,0,1);const [open,raise,curve,mouth,brow]=base.map((v,i)=>{const x=v+(next[i]-v)*t;return x+(emotion[i]-x)*weight;});
  const tick=((f+(c.seed||0)*31)%113+113)%113,blink=tick<5?1-Math.abs(tick-2.5)/2.5:0;
  const yaw=clamp(a.yaw??({front:0,threeQuarter:.48,profile:.95,back:1.8}[a.view||"front"]??0),-1.8,1.8);
  const voice=clamp(Number(a.talk)||0,0,1);const micro=a.microExpression===false?0:Math.sin((f+(c.seed||0)*17)/23)*.035;
