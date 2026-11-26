@@ -19,14 +19,16 @@ SOUNDS = {"ring":(.66,720), "lift":(.12,180), "paper":(.28,850),
           "brake":(.64,410), "train_roll":(.85,55), "rain_drop":(.15,1100),
           "wind_gust":(.75,80), "breath":(.46,160), "heartbeat":(.78,48),
           "soft_impact":(.19,75), "notification":(.34,950), "switch":(.065,700),
-          "drawer_slide":(.5,210), "cabinet_close":(.23,135)}
+          "drawer_slide":(.5,210), "cabinet_close":(.23,135),
+          "tension_hit":(.85,82), "tension_swell":(1.25,155), "room_creak":(.62,145)}
 AMBIENCE = {"room":(52,.009,.014), "night":(43,.004,.009),
             "tile":(65,.008,.012), "hall":(58,.009,.018),
             "street":(74,.016,.031), "night_street":(61,.009,.021),
             "bus":(89,.023,.023), "market":(67,.012,.028),
             "silence":(0,0,0), "office":(58,.007,.013), "lobby":(62,.011,.021),
             "station":(47,.017,.033), "car":(81,.018,.017), "warehouse":(45,.009,.019),
-            "rain":(38,.003,.055), "wind":(32,.005,.036)}
+            "rain":(38,.003,.055), "wind":(32,.005,.036),
+            "horror_room":(57,.028,.035), "horror_hall":(51,.034,.041), "horror_study":(61,.027,.03)}
 def clamp(x, lo=0., hi=1.):
     return min(hi,max(lo,x))
 def effect(name, seed, surface="wood"):
@@ -41,7 +43,16 @@ def effect(name, seed, surface="wood"):
         high=white-slow
         attack=clamp(t/.004)
         env=attack*(1-u)**2
-        if name=="ring":
+        if name=="tension_hit":
+            tone=math.sin(math.tau*(freq*t-18*t*t))+.35*math.sin(math.tau*freq*2.17*t)
+            yield (tone*.66+slow*.4)*min(1.,t/.018)*math.exp(-t*5.5)*.17
+        elif name=="tension_swell":
+            tone=math.sin(math.tau*(freq*t+30*t*t))*.19+slow*.8
+            yield tone*math.sin(math.pi*u)**2*.13
+        elif name=="room_creak":
+            tone=math.sin(math.tau*(freq*t+36*t*t))*.35+slow*.6
+            yield tone*math.sin(math.pi*u)**2*.11
+        elif name=="ring":
             gate=1. if t<.24 or .34<t<.58 else 0.
             tone=(math.sin(math.tau*freq*t)+.42*math.sin(math.tau*freq*1.33*t))*.65
             yield tone*gate*min(1.,t/.014)*min(1.,(seconds-t)/.025)*.12
@@ -177,6 +188,9 @@ def render_soundscape(data, destination, library=None):
             right=.992*right+.008*rng.uniform(-1,1)
             a=min(1.,(j-start)/fade,(stop-1-j)/fade)*section["ambientGain"]
             low=hum*(math.sin(math.tau*hz*t)*.55+math.sin(math.tau*hz*2.013*t)*.25)
+            if kind.startswith("horror_"):
+                low+=hum*.30*math.sin(math.tau*(hz*1.07*t+.07*math.sin(.6*t)))
+                low+=hum*.14*math.sin(math.tau*hz*3.1*t)*(.5+.5*math.sin(.4*t))
             pcm[2*j]+=a*(low+noise*left*5)
             pcm[2*j+1]+=a*(low+noise*right*5)
     recorded=0; synthesized=0
