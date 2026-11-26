@@ -6,7 +6,6 @@ import {createCanvas,loadImage,Path2D} from '@napi-rs/canvas';
 import {readFile,mkdir,stat,rename,rm} from 'node:fs/promises';
 import {resolve,dirname,relative,isAbsolute} from 'node:path';
 import {spawn} from 'node:child_process';
-import {once} from 'node:events';
 import {validateProject,drawFrame} from './engine.mjs';
 import {actorAssetIds} from './rig.mjs';
 globalThis.Path2D=Path2D;
@@ -94,19 +93,18 @@ async function main(){
  const check=()=>{if(failure)throw failure;if(budget&&performance.now()-start>budget*1000)throw Error('Render budget exceeded');};
  try{
   const startLoad=performance.now();
-  let renderers;
-  if(count===1)renderers=[await makeRenderer(project,root)];
-  else{const pool=Array.from({length:count},()=>workerRenderer(project,root,workers));await Promise.all(pool.map(w=>w.init));renderers=pool.map(w=>w.render);}
+  const pool=Array.from({length:count},()=>workerRenderer(project,root,workers));await Promise.all(pool.map(w=>w.init));const renderers=pool.map(w=>w.render);
   check();console.log(JSON.stringify({stage:'asset_load',seconds:(performance.now()-startLoad)/1000,used:usedArt(project,actorAssetIds).length,workers:count,cores,budgetSeconds:budget}));
   const args=['-hide_banner','-loglevel','error','-n','-f','image2pipe','-framerate','30','-vcodec','mjpeg','-i','pipe:0'];
   if(audio)args.push('-i',audio,'-map','0:v:0','-map','1:a:0','-af','apad','-c:a','aac','-b:a','192k');else args.push('-an');
   args.push('-t',String(project.frames/30),'-c:v','libx264','-preset','veryfast','-crf','19','-threads',String(Math.max(1,Math.min(4,cores-count+1))),'-pix_fmt','yuv420p','-movflags','+faststart',temporary);
   ff=spawn('ffmpeg',args,{stdio:['pipe','inherit','inherit']});
   const finished=new Promise(resolve=>{ff.once('error',e=>{failure??=e;resolve(-1);});ff.once('close',code=>{if(code!==0)failure??=Error('FFmpeg failed '+code);resolve(code);});});
+  const drain=()=>new Promise((resolve,reject)=>{const input=ff.stdin;const cleanup=()=>{input.off('drain',onDrain);input.off('error',onError);input.off('close',onClose);};const onDrain=()=>{cleanup();resolve();};const onError=e=>{cleanup();reject(e);};const onClose=()=>onError(failure||Error('Encoder input closed'));input.once('drain',onDrain);input.once('error',onError);input.once('close',onClose);if(input.destroyed)onClose();});
   ff.stdin.on('error',e=>{failure??=e;});
   await orderedBatches(renderers,project.frames,6,async result=>{
    check();timing.draw+=result.timing.draw;timing.jpeg+=result.timing.jpeg;
-   for(const bytes of result.buffers){check();const t=performance.now();if(!ff.stdin.write(bytes))await Promise.race([once(ff.stdin,'drain'),finished.then(()=>{throw failure||Error('Encoder closed');})]);timing.pipe+=performance.now()-t;written++;}
+   for(const bytes of result.buffers){check();const t=performance.now();if(!ff.stdin.write(bytes))await drain();timing.pipe+=performance.now()-t;written++;}
    if(written-lastReport>=90||written===project.frames){const elapsed=(performance.now()-start)/1000,rate=written/Math.max(.001,elapsed),eta=(project.frames-written)/rate;console.log(JSON.stringify({stage:'render_progress',frames:written,total:project.frames,elapsedSeconds:+elapsed.toFixed(1),fps:+rate.toFixed(2),estimatedRemainingSeconds:Math.round(eta),overBudget:budget>0&&elapsed+eta>budget}));lastReport=written;}
   });
   const t=performance.now();ff.stdin.end();const code=await finished;timing.finalize=performance.now()-t;check();if(code!==0)throw Error('FFmpeg failed '+code);
