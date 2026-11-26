@@ -1,0 +1,60 @@
+{
+  "id": "semantic-contract",
+  "semantic": true,
+  "protagonist": "viewer",
+  "cast": {
+    "viewer": "analyst",
+    "friend": "friend"
+  },
+  "aliases": {
+    "friend": [
+      "your friend",
+      "Alex"
+    ]
+  },
+  "lines": [
+    {
+      "text": "You are in the study.",
+      "frames": 45,
+      "stage": "study",
+      "location": "home",
+      "intent": "establish",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left"
+        },
+        {
+          "id": "friend",
+          "slot": "right"
+        }
+      ]
+    },
+    {
+      "text": "Alex talks to you; then you read a book.",
+      "frames": 100
+    },
+    {
+      "text": "You feel worried, then look closely at the photograph.",
+      "frames": 90
+    },
+    {
+      "text": "You answer the phone and wait.",
+      "frames": 90,
+      "stage": "bedroom",
+      "location": "night",
+      "sequence": [
+        {
+          "text": "You answer the phone.",
+          "frames": 60,
+          "intent": "phone"
+        },
+        {
+          "text": "You wait.",
+          "frames": 30,
+          "intent": "wait"
+        }
+      ]
+    }
+  ]
+}
