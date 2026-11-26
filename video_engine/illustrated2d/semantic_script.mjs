@@ -3,16 +3,16 @@ function semanticIntent(text,infer){
  const t=text.toLowerCase().replace(/[’]/g,"'");
  if(/\b(?:not|never|cannot|can't|don't|doesn't|didn't|won't|wouldn't|shouldn't|without|instead of|pretends? to|imagines?|dreams? of|almost|might|could|would)\b/.test(t))return null;
  const matches=[
- ["conversation",/\b(?:talks? to|speaks? (?:to|with)|asks?|tells?|explains? to|answers? a question)\b/],
- ["phone",/\b(?:answers? (?:the|a|his|her|your) (?:phone|call)|picks? up (?:the|a|his|her|your) phone|calls? (?:you|him|her|them|home|the police))\b/],
+ ["conversation",/\b(?:(?:talks?|talked) to|(?:speaks?|spoke) (?:to|with)|(?:asks?|asked)|(?:tells?|told)|explains? to|answers? a question)\b/],
+ ["phone",/\b(?:(?:answers?|answered) (?:the|a|his|her|your) (?:phone|call)|(?:picks?|picked) up (?:the|a|his|her|your) phone|(?:calls?|called) (?:you|him|her|them|home|the police))\b/],
  ["read",/\b(?:reads?|reading)\b/],
- ["write",/\b(?:writes?|writing|jots? down)\b/],
- ["drink",/\b(?:drinks?|sips?)\b/],
- ["sit",/\b(?:sits? down|takes? a seat|is seated)\b/],
- ["walk",/\b(?:walks?|walking|heads?) (?:towards?|to|across|into)\b/],
+ ["write",/\b(?:writes?|writing|wrote|jots? down)\b/],
+ ["drink",/\b(?:drinks?|drank|sips?|sipped)\b/],
+ ["sit",/\b(?:(?:sits?|sat) down|(?:takes?|took) a seat|is seated)\b/],
+ ["walk",/\b(?:walks?|walking|walked|heads?) (?:towards?|to|across|into)\b/],
  ["reaction",/\b(?:feels?|looks?|becomes?|is|are) (?:afraid|terrified|relieved|confused|sad|shocked|angry|happy|exhausted|worried|nervous)\b/],
- ["inspect",/\b(?:examines?|inspects?|looks? closely at|studies)\b/],
- ["wait",/\b(?:waits?|waiting)\b/]
+ ["inspect",/\b(?:examines?|examined|inspects?|inspected|looks? closely at|studies)\b/],
+ ["wait",/\b(?:waits?|waiting|waited)\b/]
  ].filter(([,re])=>re.test(t)).map(([k])=>k);
  // Require one unambiguous action; never pick the first of several.
  const candidates=[...new Set([...matches,...inferredVisualActions(text)])];if(candidates.length>1)return null;
@@ -43,18 +43,23 @@ function normalizeNarrative(input,infer){
   for(const [j,part] of parts.entries()){
    const {sequence,frames,text,...defaults}=line;
    // Line-level intent/actor lists apply only to unsplit lines. Per-clause semantics override.
-   const shared={...defaults};if(parts.length>1){delete shared.intent;delete shared.actors;delete shared.other;delete shared.asset;delete shared.expression;delete shared.graphic;delete shared.destination;delete shared.meetingPoint;delete shared.transition;delete shared.narrativeBeat;}
+   const shared={...defaults};if(parts.length>1){delete shared.intent;delete shared.subject;delete shared.actors;delete shared.other;delete shared.participants;delete shared.asset;delete shared.expression;delete shared.graphic;delete shared.destination;delete shared.meetingPoint;delete shared.transition;delete shared.narrativeBeat;}
    const p={...shared,...part},stage=p.stage||context.stage,location=p.location||(stage===context.stage?context.location:stage);
    if(!stage)throw Error("No established location in sentence "+i);
-   const intent=p.intent||semanticIntent(p.text,infer);
+   const simultaneous=!p.intent&&!p.actors&&!nonLiteral(p.text)?p.text.match(/^(.+?)\s+while\s+(.+)$/i):null;
+   const safeGestures=new Set(["nod","shake_head","cover_mouth","rub_eyes","cross_arms","hands_on_hips","yawn","stretch","facepalm"]);
+   const lead=simultaneous?startsWithActor(simultaneous[1]):null,reactor=simultaneous?startsWithActor(simultaneous[2]):null;
+   const leadIntent=simultaneous?semanticIntent(simultaneous[1],infer):null,reactIntent=simultaneous?semanticIntent(simultaneous[2],infer):null;
+   const parallel=Boolean(simultaneous&&lead&&reactor&&lead!==reactor&&leadIntent==="conversation"&&safeGestures.has(reactIntent)&&resolve(simultaneous[1]).includes(reactor));
+   const intent=p.intent||(parallel?leadIntent:semanticIntent(p.text,infer));
    if(!intent)throw Error("Unresolved meaning at sentence "+i+", clause "+j+": "+p.text);
    const graphic=["diagram","inventory","decision","objectives","timeline","schematic","sequence","decision_tree","branch_compare","countdown","progress","consequences"].includes(intent),needsActor=!graphic&&intent!=="establish";
    const named=resolve(p.text),leading=startsWithActor(p.text);
-   const subject=p.subject||p.actors?.[0]?.id||leading||(named.length===1?named[0]:undefined)||(!named.length&&/^(?:reads?|writes?|walks?|drinks?|sits?|feels?|looks?|waits?|answers?|examines?|inspects?|scrolls?|swipes?|turns?|flips?|drops?|nods?|shakes?|covers?|searches?|checks?|facepalms?)\b/i.test(p.text.trim())?context.subject:undefined);
+   const subject=p.subject||p.actors?.[0]?.id||leading||(named.length===1&&!/^(?:he|she|they)\b/i.test(p.text.trim())?named[0]:undefined)||(!named.length&&/^(?:reads?|writes?|walks?|drinks?|sits?|feels?|looks?|waits?|answers?|examines?|examined|inspects?|inspected|scrolls?|swipes?|turns?|flips?|drops?|nods?|shakes?|covers?|searches?|checks?|facepalms?|he|she|they|waited|walked|stood|nodded|crossed|rubbed|checked|dropped)\b/i.test(p.text.trim())?context.subject:undefined);
    if(needsActor&&(!subject||!Object.hasOwn(cast,subject)))throw Error("Unresolved actor at sentence "+i+", clause "+j);
    const other=p.other||p.actors?.[1]?.id||(named.filter(x=>x!==subject).length===1?named.find(x=>x!==subject):undefined);
    if(["conversation","transfer"].includes(intent)&&(!other||other===subject||!Object.hasOwn(cast,other)))throw Error("Unresolved interlocutor at sentence "+i+", clause "+j);
-   const row={...p,stage,location,intent};delete row.sequence;
+   const row={...p,stage,location,intent};delete row.sequence;if(parallel&&!p.other&&subject===lead&&other===reactor)row.actors=[{id:lead},{id:reactor,action:reactIntent}];
    if(subject)row.subject=subject;if(other)row.other=other;
    if(!row.asset&&["read","inspect"].includes(intent)){const found=objects.filter(([,re])=>re.test(p.text));if(found.length===1)row.asset=found[0][0];else throw Error("Object must be identified at sentence "+i+", clause "+j);}
    if(!row.expression&&intent==="reaction"){const e=Object.keys(emotions).find(x=>phrase(p.text,x));if(e)row.expression=emotions[e];}
