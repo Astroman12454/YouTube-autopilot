@@ -36,3 +36,17 @@ test('a subjective insert hides its observer and held props without changing the
  assert.deepEqual(stateAt(project,30).layers.map(l=>l.id),['background']);
  assert.ok(project.sets.beat_0.layers.some(l=>l.id==='phone'));
 });
+
+test('creature transformation follows its frame clock, persists and can resolve back to human',()=>{
+ const {project}=compileFilm({id:'persistent-form',visualStyle:'noir',cast:{a:'analyst'},beats:[
+  {stage:'horror_hall',frames:60,actors:[{id:'a'}],creatureReveal:{actor:'a',kind:'long_arms',frame:18,duration:12}},
+  {stage:'horror_entry',frames:30,actors:[{id:'a'}]},
+  {stage:'horror_entry',frames:30,actors:[{id:'a'}],creatureReveal:{actor:'a',kind:'human',frame:4,duration:10}}
+ ]},buildCatalog(),buildStageCatalog());
+ const actor=f=>stateAt(project,f).layers.find(l=>l.id==='a');
+ assert.equal(actor(17).creatureAmount,0);
+ assert.equal(actor(24).creatureAmount,.5);
+ assert.equal(actor(61).creatureAmount,1);
+ assert.equal(actor(61).creatureKind,'long_arms');
+ assert.equal(actor(104).creatureAmount,0);
+});

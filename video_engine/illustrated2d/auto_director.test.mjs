@@ -39,3 +39,15 @@ test('noir director frames the basement recess and returns to the same authored 
  assert.deepEqual(plan.beats[1].shots.map(s=>s.focus),['a','doorway']);
  assert.equal(plan.beats[1].shots.reduce((sum,s)=>sum+s.frames,0),75);
 });
+
+test('literal uncanny actions are directed, while speculation stays human',()=>{
+ const art=buildCatalog(),stages=buildStageCatalog();
+ const input={id:'unnatural-face',visualStyle:'noir',cast:{a:'relative'},lines:[
+  {text:'You look at the stranger, as if his face stretches.',intent:'look',stage:'horror_entry',subject:'a',frames:60},
+  {text:'His face stretches.',subject:'a',frames:75}
+ ]};
+ const {plan}=directNarrative(input,art,stages);
+ assert.equal(plan.beats[0].creatureReveal,undefined);
+ assert.equal(plan.beats[1].creatureReveal.kind,'distorted');
+ assert.equal(plan.beats[1].shots[1].role,'uncanny_reveal');
+});

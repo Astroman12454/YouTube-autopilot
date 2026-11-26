@@ -1,3 +1,4 @@
+import {creatureTracks} from './uncanny_direction.mjs';
 import {documentSVG,photoSVG,phoneScreenSVG,surveillanceSVG} from './evidence_direction.mjs';
 import {compileCameraSequence} from './cinematic_camera.mjs';
 import {compileAtmosphere} from './cinematic_atmosphere.mjs';
@@ -39,11 +40,11 @@ function compileFilm(plan,art,stages){
  const expressions=new Set(["neutral","fear","angry","sad","smile","blink","talk","doubt","shock","tired","relief","focus"]);
  if(!plan.id||!Array.isArray(plan.beats)||!plan.beats.length||!plan.cast)throw Error("Film needs id, cast, and directed beats");
  const cast={},assets={...art.assets,...stages.assets},files={...art.files,...stages.files},sets={},shots=[],events=[],anchors={},sceneMemory=new Map(),missing=[];
- for(const [id,design] of Object.entries(plan.cast)){if(!art.cast[design])missing.push("cast:"+id+":"+design);else cast[id]=['horror','noir'].includes(plan.visualStyle)?{...art.cast[design],horror:true,noir:plan.visualStyle==='noir',adultAnatomy:plan.visualStyle==='noir',anatomyHeadScale:.57,skin:mixColor(art.cast[design].skin,'#85847b',.30),shade:mixColor(art.cast[design].shade,'#45454a',.47),hair:mixColor(art.cast[design].hair,'#141a1e',.55),highlight:mixColor(art.cast[design].highlight,'#444b4b',.55),shirt:mixColor(art.cast[design].shirt,'#333f43',.68),dark:mixColor(art.cast[design].dark,'#19242a',.65),pants:mixColor(art.cast[design].pants,'#222a2e',.55),headWidth:(art.cast[design].headWidth??1)*.92,headHeight:(art.cast[design].headHeight??1)*1.04}:art.cast[design]}
+ for(const [id,design] of Object.entries(plan.cast)){if(!art.cast[design])missing.push("cast:"+id+":"+design);else cast[id]=['horror','noir'].includes(plan.visualStyle)?{...art.cast[design],horror:true,noir:plan.visualStyle==='noir',adultAnatomy:plan.visualStyle==='noir',anatomyHeadScale:plan.visualStyle==="noir"?.50:.57,skin:mixColor(art.cast[design].skin,'#85847b',.30),shade:mixColor(art.cast[design].shade,'#45454a',.47),hair:mixColor(art.cast[design].hair,'#141a1e',.55),highlight:mixColor(art.cast[design].highlight,'#444b4b',.55),shirt:mixColor(art.cast[design].shirt,'#333f43',.68),dark:mixColor(art.cast[design].dark,'#19242a',.65),pants:mixColor(art.cast[design].pants,'#222a2e',.55),headWidth:(art.cast[design].headWidth??1)*.92,headHeight:(art.cast[design].headHeight??1)*1.04}:art.cast[design]}
  let cursor=0;const require=(ok,message)=>{if(!ok)missing.push(message)};
  const addAsset=(key,svg)=>{if(!/^[a-z0-9_-]+$/i.test(key))throw Error("Invalid asset id");if(assets[key])throw Error("Duplicate asset "+key);assets[key]="art/"+key+".svg";files[key+".svg"]=svg;return key};
  const evidence={};for(const [key,spec] of Object.entries(plan.resources||{})){if(spec.type==="document"){addAsset(key,documentSVG(spec,false));evidence[key]={...spec,type:"document"};}else if(spec.type==="surveillance"){const background=stages.sets[spec.stage]?.background;if(!background||!assets[background])throw Error("Unknown surveillance stage "+spec.stage);for(const q of spec.actors||[]){if(!cast[q.subject]?.masterBody||!Number.isFinite(q.x)||!Number.isFinite(q.y))throw Error("Invalid surveillance cast or position "+q.subject);}addAsset(key,surveillanceSVG());evidence[key]={...spec,background};}else if(spec.type==="phone_screen"){addAsset(key,phoneScreenSVG());evidence[key]={...spec};}else if(spec.type==="photo"){if(!cast[spec.subject]?.masterBody||!cast[spec.subject]?.masterFace)throw Error("Photo requires a master illustrated cast member: "+spec.subject);if(spec.expression&&!expressions.has(spec.expression))throw Error("Unknown photo expression");addAsset(key,photoSVG());evidence[key]={...spec};}else missing.push("resource:"+key+":"+spec.type);}
- let previousVisual=null;const journeys=new Map(),furnitureMemory=new Map(),screenMemory=new Map(),portableMemory=new Map(),lightMemory=new Map(),surfaceMemory=new Map();
+ let previousVisual=null;const creatureMemory=new Map();const journeys=new Map(),furnitureMemory=new Map(),screenMemory=new Map(),portableMemory=new Map(),lightMemory=new Map(),surfaceMemory=new Map();
  for(const [i,originalBeat] of plan.beats.entries()){
    let b=originalBeat;
    const a=cursor,n=b.frames,end=a+n-1;if(!Number.isInteger(n)||n<1)throw Error("Invalid beat length "+i);cursor+=n;
@@ -51,6 +52,8 @@ function compileFilm(plan,art,stages){
    const authoredIds=new Set((b.props||[]).map(p=>p.id));
    b=restoreScene(b,memory,visible);b={...b,props:b.props.filter(p=>!p.portable||authoredIds.has(p.id)||!p.holder&&!portable.has(p.id))};
    b=restorePortable(b,portable,visible);b=planGroupMotion(b,stage,at,locomotionPath,routeAround,routeTracks);
+   if(b.creatureReveal&&plan.visualStyle!=="noir")throw Error("Creature reveals require the noir rig");
+   if(b.creatureReveal&&!b.actors?.some(v=>v.id===b.creatureReveal.actor))throw Error("Creature reveal needs a visible actor");
    const actors=[],extras=[],local=new Set();for(const v of b.actors||[]){if(local.has(v.id))throw Error("Duplicate actor in beat "+v.id);local.add(v.id);require(!!cast[v.id],"actor:"+v.id);require(supported.has(v.action||"idle"),"action:"+v.action);require(expressions.has(v.expression||"neutral"),"expression:"+v.expression);
      const key=location+"/"+v.id,previous=anchors[key],slot=v.slot||previous?.slot||"center";if(!stage.slots[slot]){missing.push("slot:"+location+":"+slot);continue}const pos=stage.slots[slot];if(previous&&previous.slot!==slot&&!v.move&&!v.portal)throw Error("Actor teleports between cuts: "+key);
      const tracks={};for(const [k,ks] of Object.entries(v.tracks||{}))tracks[k]=ks.map(x=>({...x,f:a+x.f}));
@@ -69,8 +72,14 @@ function compileFilm(plan,art,stages){
        }
        Object.assign(tracks,routeTracks(route,a,end,scales));
      }
+     const creatureKey=JSON.stringify([world,v.id]),reveal=b.creatureReveal?.actor===v.id?b.creatureReveal:null;
+     const creature=creatureTracks(reveal,creatureMemory.get(creatureKey),a,end);
+     if(creature?.tracks){
+       tracks.creatureAmount=creature.tracks;
+       if(creature.amount>0)creatureMemory.set(creatureKey,creature);else creatureMemory.delete(creatureKey);
+     }
      const actionPhases=compileActionSequence(v.actionSequence,a,n,supported,expressions);if(actionPhases&&(v.move||v.seat||b.groupPerformance?.turns))throw Error('Action sequence cannot overlap separate movement, fixed seat or group turns');
-     const actor=continueActor({...v,actionPhases,action:v.portal?"walk":v.action||"idle",expression:v.expression||"neutral",cast:v.id,type:"actor",masterBody:!!cast[v.id]?.masterBody,adultAnatomy:!!cast[v.id]?.adultAnatomy,bodyWidth:cast[v.id]?.bodyWidth??1,contacts:compileContacts(v.contacts,a,n),slot,tracks,actionStart:a,x:pos.x,y:pos.y,scale:v.scale??pos.scale,scaleOverride:v.scale},previous,a,n,at);let moved=actionPhases?compilePhaseMotion(actor,stage,b,a,end,at,locomotionPath,routeAround,routeTracks,namedRoute):locomotionPath(actor,a,end,at);if(b.perspective&&!moved.gait&&!actionPhases)moved=perspectiveTracks(moved,b.perspective,a,end,at);actors.push(moved);}
+     const actor=continueActor({...v,...(creature?{creatureKind:creature.kind,creatureAmount:creature.amount}:{}),actionPhases,action:v.portal?"walk":v.action||"idle",expression:v.expression||"neutral",cast:v.id,type:"actor",masterBody:!!cast[v.id]?.masterBody,adultAnatomy:!!cast[v.id]?.adultAnatomy,bodyWidth:cast[v.id]?.bodyWidth??1,contacts:compileContacts(v.contacts,a,n),slot,tracks,actionStart:a,x:pos.x,y:pos.y,scale:v.scale??pos.scale,scaleOverride:v.scale},previous,a,n,at);let moved=actionPhases?compilePhaseMotion(actor,stage,b,a,end,at,locomotionPath,routeAround,routeTracks,namedRoute):locomotionPath(actor,a,end,at);if(b.perspective&&!moved.gait&&!actionPhases)moved=perspectiveTracks(moved,b.perspective,a,end,at);actors.push(moved);}
    for(const p of b.props||[]){if(p.type!=="mechanism")require(!!assets[p.asset],"asset:"+p.asset);const tracks={};for(const [k,ks] of Object.entries(p.tracks||{}))tracks[k]=ks.map(x=>({...x,f:a+x.f}));if(p.holder)require(local.has(p.holder),"holder:"+p.holder);for(const k of tracks.holder||[])if(k.v)require(local.has(k.v),"holder:"+k.v);extras.push({...p,type:p.type||"prop",tracks,depth:p.depth??3});}
    for(const effect of b.effects||[]){const tracks={};for(const [k,ks] of Object.entries(effect.tracks||{}))tracks[k]=ks.map(x=>({...x,f:a+x.f}));extras.push({...effect,tracks,from:a+(effect.from||0),to:a+(effect.to??n-1),depth:effect.depth??4});}
    for(const sound of b.sounds||[]){if(!EFFECTS.has(sound.type))missing.push("sound:"+sound.type);if(!Number.isInteger(sound.frame)||sound.frame<0||sound.frame>=n)throw Error("Sound outside beat");events.push({...sound,frame:a+sound.frame});}

@@ -11,6 +11,8 @@ function bodyGeometry(a,f){
  const clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
  const scale=a.scale??1,sign=a.facing===-1?-1:1;
  const t=Math.max(0,(f-(a.actionStart??0))/30),sit=clamp(a.sitAmount??(a.seated?1:0),0,1);
+ const creature=Math.max(0,Math.min(1,a.creatureAmount??0));
+ const longArms=["long_arms","hollow"].includes(a.creatureKind)?creature:0;
  const walking=!!a.gait||["walk","run","stairs_up","stairs_down"].includes(a.action),phase=t*(a.actionSpeed||1),lean=clamp(a.bodyLean??(walking?4:a.action==="despair"?12:a.action==="recoil"?-7:0),a.fullBody?-90:-22,a.fullBody?90:22)*Math.PI/180;
  const standingRise=a.adultAnatomy&&!walking&&!sit&&!a.fullBody&&
   ["idle","wait","listen","look","talk"].includes(a.action||"idle")&&!a.tracks?.hipOffset&&Math.abs(a.hipOffset?.[1]??0)<.3?2.6:0;
@@ -18,10 +20,20 @@ function bodyGeometry(a,f){
  const viewWidth=a.view==="profile"?.66:a.view==="threeQuarter"?.84:1,bodyWidth=(a.bodyWidth??1)*viewWidth;const transform=(p)=>{const x=p[0]*bodyWidth,y=p[1]-104-(a.breath||0)*Math.max(0,Math.min(1,(104-p[1])/60));return [hip[0]+x*Math.cos(lean)-y*Math.sin(lean),hip[1]+x*Math.sin(lean)+y*Math.cos(lean)]};
  const world=(p)=>[a.x+sign*scale*p[0],a.y+scale*p[1]];
  const sampleTrack=(k,frame,def)=>{if(!k?.length)return def;if(frame<=k[0].f)return k[0].v;if(frame>=k.at(-1).f)return k.at(-1).v;const i=k.findIndex(v=>v.f>frame),p=k[i-1],q=k[i];let u=(frame-p.f)/(q.f-p.f);if(p.ease==="hold")u=0;else if(p.ease!=="linear")u=smooth(u);return p.v+(q.v-p.v)*u};
- const arms={},legs={},head=transform([0,0]);
+ const arms={},legs={},head=transform([longArms*3,-longArms*5]);
+ const standingFront=a.adultAnatomy&&!walking&&!sit&&!a.fullBody&&(!a.view||a.view==="front")
+  &&["idle","wait","listen","look","talk"].includes(a.action||"idle");
  for(const side of [-1,1]){
-  const name=side<0?"left":"right",shoulder=transform([side*28,49]);let handTarget=transform(a[name+"Hand"]||[side*44,117]);const contact=a[name+"WorldTarget"],weight=clamp(a[name+"ContactWeight"]??0,0,1);if(contact){const local=[(contact[0]-a.x)/(scale*sign),(contact[1]-a.y)/scale];handTarget=handTarget.map((v,i)=>v+(local[i]-v)*weight);}
-  const arm=solveJoint(shoulder,handTarget,39,40,a[name+"ElbowBend"]===1?1:a[name+"ElbowBend"]===-1?-1:-side);
+  const name=side<0?"left":"right",shoulder=transform([side*(28-4*longArms),49+side*3*longArms]);
+  const hand=a[name+"Hand"]||[side*44,117];
+  const controlled=a.occupiedHands?.includes(name)||a.tracks?.[name+"Hand"]||a[name+"WorldTarget"];
+  const stretch=controlled?0:longArms;
+  let handTarget=transform([hand[0]+side*7*stretch,hand[1]+(side<0?36:45)*stretch]);const contact=a[name+"WorldTarget"],weight=clamp(a[name+"ContactWeight"]??0,0,1);if(contact){const local=[(contact[0]-a.x)/(scale*sign),(contact[1]-a.y)/scale];handTarget=handTarget.map((v,i)=>v+(local[i]-v)*weight);}
+  const arm=solveJoint(shoulder,handTarget,39+7*stretch,40+32*stretch,a[name+"ElbowBend"]===1?1:a[name+"ElbowBend"]===-1?-1:-side);
+  if(standingFront&&!controlled&&a.action!=="talk"){
+   const center=(shoulder[0]+arm.end[0])/2,projection=.46+stretch*.39;
+   arm.joint[0]=center+(arm.joint[0]-center)*projection;
+  }
   arms[name]={start:shoulder,joint:arm.joint,end:arm.end,world:world(arm.end),curl:Math.max(0,Math.min(1,a[name+"FingerCurl"]??(.38+.24*Math.sin(f/37+(side===1?1.4:0))))),grip:a[name+"Grip"]||(a.occupiedHands?.includes(name)?(["read","inspect"].includes(a.action)?"pinch":"grip"):null)||(a.action==="point"&&side===1?"point":(side===1&&["phone","drink","radio","write","receive","offer","open","drive"].includes(a.action)||a.action==="drive"?"grip":"relaxed"))};
   let foot=[...(a[name+"Foot"]||[side*18+sit*25,201])]; 
   if(walking&&!sit&&a.gait){foot=gaitFoot(a,name,f).local;}else if(walking&&!sit){
@@ -32,6 +44,10 @@ function bodyGeometry(a,f){
    if(u>=.6)foot[1]-=12*Math.sin(Math.PI*(u-.6)/.4);
   }
   const pelvis=transform([side*15,104]),leg=solveJoint(pelvis,foot,50,51,side===1?-1:1);
+  if(standingFront&&!a[name+"Foot"]){
+   const central=(leg.end[0]+pelvis[0])/2;
+   leg.joint[0]=central+(leg.joint[0]-central)*.40;
+  }
   legs[name]={start:pelvis,joint:leg.joint,end:leg.end,world:world(leg.end)};
  }
  return {head,hip,arms,legs,lean,sit,world,transform};

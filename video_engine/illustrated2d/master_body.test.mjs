@@ -5,3 +5,11 @@ test('prop attachment uses the same solved grip as the illustrated body',()=>{co
 test('sitting lowers the head and standing keeps feet near the floor',()=>{const a={x:100,y:400,scale:1};const stand=bodyGeometry(a,0),sit=bodyGeometry({...a,seated:true},0);assert.ok(sit.head[1]-stand.head[1]>30);assert.ok(Math.abs(stand.legs.left.end[1]-201)<.01);assert.ok(Math.abs(sit.legs.left.end[1]-201)<.01)});
 test('linear walking stance locks a world foot through frames inside the same step',()=>{const a={action:'walk',actionStart:0,scale:1,y:400,tracks:{x:[{f:0,v:100,ease:'linear'},{f:90,v:190}]}};const one=bodyGeometry({...a,x:103},3),two=bodyGeometry({...a,x:109},9);assert.ok(Math.abs(one.legs.left.world[0]-two.legs.left.world[0])<1e-6);const three=bodyGeometry({...a,x:118},18),four=bodyGeometry({...a,x:124},24);assert.ok(Math.abs(three.legs.right.world[0]-four.legs.right.world[0])<1e-6);assert.ok(Math.abs(one.legs.right.world[0]-two.legs.right.world[0])>1e-3)});
 test('pose transitions interpolate sitting and hand positions',()=>{const p=blendBodyPose({leftHand:[0,0],seated:true},{leftHand:[10,20],seated:false},.5);assert.deepEqual(p.leftHand,[5,10]);assert.equal(p.sitAmount,.5)});
+
+test('the creature rig lengthens free arms while the shoes maintain the same support',()=>{
+ const base={x:100,y:300,scale:1.5,adultAnatomy:true,action:'listen'};
+ const human=bodyGeometry(base,30),creature=bodyGeometry({...base,creatureKind:'hollow',creatureAmount:1},30);
+ assert.ok(creature.arms.right.world[1]-human.arms.right.world[1]>55);
+ assert.deepEqual(creature.legs.right.world,human.legs.right.world);
+ assert.deepEqual(creature.legs.left.world,human.legs.left.world);
+});
