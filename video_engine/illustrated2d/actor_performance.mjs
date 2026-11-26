@@ -1,8 +1,9 @@
+import {mechanismGeometry} from './mechanisms.mjs';
 import {doorGeometry} from './scene_physics.mjs';
 function actorPerformance(actors,layers,frame,dialogue){
  const byId=new Map(layers.map(l=>[l.id,l])),actorMap=new Map(actors.map(a=>[a.id,a]));
  const clamp=(v,l=0,h=1)=>Math.max(l,Math.min(h,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)};
- const point=(target,offset=[0,0])=>{if(Array.isArray(target))return [target[0]+offset[0],target[1]+offset[1]];const l=byId.get(target);if(!l)return null;if(l.type==="door"){const h=doorGeometry(l).handle;return [h[0]+offset[0],h[1]+offset[1]];}const a=actorMap.get(target);if(a)return [a.x+offset[0],a.y+(a.sitAmount??(a.seated?1:0))*35*(a.scale??1)+offset[1]];const center=l.type==="image";return [l.x+(center?(l.w||0)/2:0)+offset[0],l.y+(center?(l.h||0)/2:0)+offset[1]];};
+ const point=(target,offset=[0,0])=>{if(Array.isArray(target))return [target[0]+offset[0],target[1]+offset[1]];const l=byId.get(target);if(!l)return null;if(l.type==="mechanism"){const h=mechanismGeometry(l).handle;return [h[0]+offset[0],h[1]+offset[1]];}if(l.type==="door"){const h=doorGeometry(l).handle;return [h[0]+offset[0],h[1]+offset[1]];}const a=actorMap.get(target);if(a)return [a.x+offset[0],a.y+(a.sitAmount??(a.seated?1:0))*35*(a.scale??1)+offset[1]];const center=l.type==="image";return [l.x+(center?(l.w||0)/2:0)+offset[0],l.y+(center?(l.h||0)/2:0)+offset[1]];};
  return actors.map(a=>{
   const p={...a,_posed:true},s=a.scale??1,sign=a.facing===-1?-1:1;
   const look=point(a.lookAt);if(look){const dx=(look[0]-a.x)*sign,dy=look[1]-a.y;p.gazeX=a.gazeX??clamp(dx/(80*s),-1,1);p.gazeY=a.gazeY??clamp(dy/(120*s),-1,1);if(a.yaw===undefined)p.yaw=clamp(dx/(105*s),-.95,.95);}

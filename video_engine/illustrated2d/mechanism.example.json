@@ -1,0 +1,76 @@
+{
+  "id": "mechanism-example",
+  "cast": {
+    "a": "analyst"
+  },
+  "beats": [
+    {
+      "frames": 60,
+      "stage": "office",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "center",
+          "action": "open"
+        }
+      ],
+      "props": [
+        {
+          "id": "desk_drawer",
+          "type": "mechanism",
+          "kind": "drawer",
+          "x": 320,
+          "y": 520,
+          "w": 86,
+          "h": 45,
+          "depth": 2,
+          "open": 0,
+          "persistent": true
+        }
+      ],
+      "mechanismCommands": [
+        {
+          "id": "desk_drawer",
+          "actor": "a",
+          "from": 10,
+          "to": 45,
+          "open": 1
+        }
+      ],
+      "shots": [
+        {
+          "frames": 60,
+          "focus": "desk_drawer",
+          "framing": "detail"
+        }
+      ]
+    },
+    {
+      "frames": 60,
+      "stage": "office",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "center",
+          "action": "open"
+        }
+      ],
+      "mechanismCommands": [
+        {
+          "id": "desk_drawer",
+          "actor": "a",
+          "from": 10,
+          "to": 45,
+          "open": 0
+        }
+      ],
+      "shots": [
+        {
+          "frames": 60,
+          "focus": "desk_drawer",
+          "framing": "detail"
+        }
+      ]
+    }
+  ]
+}
