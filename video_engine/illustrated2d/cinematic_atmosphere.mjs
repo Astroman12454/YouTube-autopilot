@@ -54,9 +54,9 @@ function drawCinematicFX(g,l,f){
 function drawFloorReflections(g,spec,actors,frame,bodyGeometry,draw){
  if(!spec)return;const [x,y,w,h]=spec.rect;
  for(const a of actors){if(!a.masterBody||a.groundShadow===false)continue;
- const b=bodyGeometry(a,frame),ground=Math.max(...Object.values(b.legs).map(v=>v.world[1]));
+ const b=bodyGeometry(a,frame),ground=Math.max(...Object.values(b.legs).map(v=>v.world[1]))+7*(a.scale??1);
  if(ground<y||ground>y+h||a.x<x-80||a.x>x+w+80)continue;
- g.save();g.beginPath();g.rect(x,Math.max(y,ground),w,Math.max(0,y+h-Math.max(y,ground)));g.clip();g.globalAlpha=spec.opacity;
+ g.save();g.beginPath();g.rect(x,Math.max(y,ground),w,Math.max(0,y+h-Math.max(y,ground)));g.clip();g.globalAlpha*=spec.opacity;
  g.translate(0,ground);g.scale(1,-spec.compression);g.translate(0,-ground);draw({...a,groundShadow:false});g.restore();
  }
 }
