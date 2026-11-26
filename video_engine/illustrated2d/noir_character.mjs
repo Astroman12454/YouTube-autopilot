@@ -10,7 +10,7 @@ function drawNoirHead(g,a,c,f,faceState){
  const lit=tint(skin,'#d9c6b2',.28),mid=tint(skin,shade,.33),deep=tint(shade,'#20252a',.38),side=c.lightDirection===1?1:-1;
  const jaw=1+(seed===2?.07:seed===4?-.10:0),brow=seed===3?-.8:0,nose=seed===5?1.5:seed===4?-1:0;
  g.save();g.scale((c.headWidth??1)*.96,c.headHeight??1);
- path([M(-9,22),L(-11,39),Q(0,49,11,39),L(9,22),Z],grad(-12,27,12,39,[[0,skin],[.6,shade],[1,deep]]),ink,.7);
+ if(!c.adultAnatomy)path([M(-9,22),L(-11,39),Q(0,49,11,39),L(9,22),Z],grad(-12,27,12,39,[[0,skin],[.6,shade],[1,deep]]),ink,.7);
  for(const k of [-1,1]){path([M(k*20,-8),Q(k*28,-11,k*26,2),Q(k*25,10,k*20,11),Z],shade,ink,.6);path([M(k*23,-3),Q(k*26,0,k*22,5)],null,deep,.8);}
  const outline=[M(-22,-19),B(-21,-35,-8,-40,5,-38),B(19,-37,24,-26,24,-10),B(25,4,22,16,17*jaw,23),Q(9*jaw,34,0,35),Q(-10*jaw,34,-18*jaw,23),B(-24,15,-25,0,-22,-19),Z];
  path(outline,grad(side*24,-17,-side*25,9,[[0,lit],[.46,skin],[.72,mid],[1,deep]]),ink,1.1);
@@ -21,7 +21,8 @@ function drawNoirHead(g,a,c,f,faceState){
  if(hs==='long')path([M(-24,-12),Q(-30,-38,-6,-44),Q(17,-47,25,-25),Q(31,0,29,37),L(18,43),Q(22,10,18,-20),Q(3,-30,-15,-19),Q(-20,10,-17,42),L(-29,36),Z],hair,ink,1);
  else if(hs==='swept')path([M(-23,-15),Q(-29,-32,-15,-40),Q(1,-48,20,-37),Q(30,-29,24,-10),L(17,-24),Q(0,-38,-13,-24),Z],hair,ink,.9);
  else path([M(-24,-16),Q(-30,-34,-15,-39),Q(0,-47,18,-38),Q(28,-28,24,-12),Q(16,-25,6,-28),Q(-5,-23,-17,-25),Z],hair,ink,.9);
- for(let i=0;i<14;i++){const x=-20+i*3.15,y=-29-Math.sin(i*Math.PI/13)*8;path([M(x,y),Q(x+3+(hs==='swept'?4:0),y-5,x+6,y-2)],null,tint(hair,c.highlight||'#73726c',.55)+'80',.55);}
+ for(let i=0;i<22;i++){const x=-21+i*1.9,y=-28-Math.sin(i*Math.PI/21)*9,offset=Math.sin(seed*3+i*1.7)*1.5;path([M(x,y+offset),B(x+1,y-4,x+4+(hs==='swept'?4:0),y-7,x+6,y-1)],null,tint(hair,c.highlight||'#73726c',.48)+(i%3===0?'85':'45'),.42);}
+ if(hs==='long')for(const k of [-1,1])for(let i=0;i<5;i++){const x=k*(19+i*1.6);path([M(x,-18),B(x+k*3,-1,x-k*2,22,x+k*2,35)],null,tint(hair,c.highlight||'#73726c',.4)+'65',.5);}
  if(Math.abs(s.yaw)>1.15){path(outline,hair);g.restore();return;}
  for(const k of [-1,1]){
   const x=k*(10.7+(seed===2?.6:0)),y=-4+k*.35+brow,raise=fear?2.7:s.raise*1.4,open=cold?2.1:Math.max(.13,Math.min(fear?4.3:3.0,3.35*s.open));
@@ -41,11 +42,14 @@ function drawNoirHead(g,a,c,f,faceState){
  }
  path([M(-2,-5),Q(-1,2,-4.5-nose*.4,9),Q(-6,13,0,13),Q(5+nose,12,4+nose,8),Q(1,0,2,-4),Z],grad(-4,0,5,11,[[0,lit+'66'],[.5,skin],[1,shade]]));
  path([M(-5,10),Q(-3,14,0,12),Q(3,14,5+nose,10)],null,deep,.8);
+ path([M(-3,10),Q(-4,11,-2,11.5)],null,ink,.7);path([M(2,11.5),Q(4,11,4+nose,10)],null,ink,.65);
+ path([M(-2,-2),Q(-1,3,-2.8,8)],null,lit+'99',.7);
  path([M(-1,13),L(-1,16)],null,shade,.7);
  const y=20,round=a.speechActive?s.round:0,w=(smile?10.5+age:7.2)*(1-round*.42),curve=smile?2.7:fear?-1.1:0,opening=a.speechActive?Math.min(7,s.mouth*(5.5+round*2)):cold&&!smile?0:Math.min(5,Math.max(fear?1.3:0,s.mouth*4));
  path([M(-w,y-curve),Q(-2,y-1.5-opening*.22,w,y-curve+(cold?.7:0)),Q(3,y+opening*1.55+1,-w,y-curve),Z],opening>.7?'#292225':tint(shade,skin,.2),deep,.65);
  if(smile&&opening>1.8)path([M(-w+2,y-curve+1),Q(0,y+1,w-2,y-curve+1),L(w-3,y+2.2),Q(0,y+3,-w+3,y+2),Z],'#a49d8d');
  path([M(-w,y-curve),Q(0,y+curve*.55,w,y-curve+(cold?.7:0))],null,ink,.9);
+ path([M(-w*.7,y+.5+opening*.6),Q(0,y+2.2+opening*1.2,w*.67,y+.6+opening*.5)],null,tint(skin,'#b89b8f',.3)+'9a',.8);
  path([M(-4,25),Q(1,27,5,24.8)],null,lit+'88',.75);
  if(smile||age>.45)for(const k of [-1,1])path([M(k*9,12),Q(k*14,16,k*13,23)],null,deep+'99',.62);
  if(fear){path([M(-3,-17),Q(0,-20,4,-17)],null,shade,.7);path([M(-5,-20),Q(0,-23,5,-20)],null,shade+'88',.55);}
@@ -58,19 +62,23 @@ function drawNoirBody(g,a,c,f,bodyGeometry,faceState,drawHand){
  const b=bodyGeometry(a,f),shirt=c.shirt||'#43494b',dark=c.dark||'#252a2e',pants=c.pants||'#22282b',ink='#111619';
  const poly=(p,col)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=col;g.fill()};
  const line=(p,col,w=.8)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=col;g.lineWidth=w;g.lineJoin='round';g.lineCap='round';g.stroke()};
- const segment=(p,q,w1,w2,col)=>{const dx=q[0]-p[0],dy=q[1]-p[1],n=Math.hypot(dx,dy)||1,x=-dy/n,y=dx/n;const l=(v,w,s)=>[v[0]+x*w*s,v[1]+y*w*s];poly([l(p,w1,1),l(q,w2,1),l(q,w2,-1),l(p,w1,-1)],col);poly([p,q,l(q,w2,-1),l(p,w1,-1)],ink+'55');line([l(p,w1,1),l(q,w2,1)],'#7b80804a',.8)};
+ const segment=(p,q,w1,w2,col)=>{const dx=q[0]-p[0],dy=q[1]-p[1],n=Math.hypot(dx,dy)||1,x=-dy/n,y=dx/n;const l=(v,w,s)=>[v[0]+x*w*s,v[1]+y*w*s],a=l(p,w1,1),z=l(p,w1,-1),b=l(q,w2,1),d=l(q,w2,-1);const side=c.lightDirection===1?-1:1,gr=g.createLinearGradient(...(side===1?a:z),...(side===1?z:a));gr.addColorStop(0,col);gr.addColorStop(.65,col);gr.addColorStop(1,dark);g.beginPath();g.moveTo(...a);g.quadraticCurveTo((a[0]+b[0])/2+x*.8,(a[1]+b[1])/2+y*.8,...b);g.quadraticCurveTo(q[0],q[1]+1,...d);g.quadraticCurveTo((d[0]+z[0])/2-x*.6,(d[1]+z[1])/2-y*.6,...z);g.closePath();g.fillStyle=gr;g.fill();line([side===1?a:z,side===1?b:d],'#aab2ac30',.7);};
  const arm=(l,name)=>{segment(l.start,l.joint,9,7.8,shirt);segment(l.joint,l.end,7.8,5.8,shirt);const q=l.end.map((v,i)=>v+(l.joint[i]-v)*.15);segment(q,l.end,6.2,5.8,dark);const bend=l.joint;line([[bend[0]-3,bend[1]-2],[bend[0]+4,bend[1]+2]],ink+'85',.7);drawHand(g,l,c,name)};
  g.save();g.translate(a.x,a.y);g.scale((a.scale??1)*(a.facing===-1?-1:1),a.scale??1);
  if(a.groundShadow!==false){const feet=Object.values(b.legs).map(l=>l.end);g.beginPath();g.ellipse((feet[0][0]+feet[1][0])/2,Math.max(feet[0][1],feet[1][1])+8,30,3,0,0,Math.PI*2);g.fillStyle='#090e1170';g.fill();}
- for(const l of Object.values(b.legs)){segment(l.start,l.joint,12,9,pants);segment(l.joint,l.end,9,6.5,pants);const [x,y]=l.end;poly([[x-8,y-5],[x+7,y-5],[x+13,y+1],[x+13,y+7],[x-9,y+7]],ink);}
+ for(const l of Object.values(b.legs)){segment(l.start,l.joint,13,10,pants);segment(l.joint,l.end,10,7,pants);const [x,y]=l.end;poly([[x-9,y-5],[x+6,y-5],[x+14,y],[x+16,y+5],[x+13,y+8],[x-10,y+8]],ink);line([[x-8,y+6],[x+13,y+6]],'#72797990',.9);line([[x+2,y-3],[x+9,y+1]],'#72797950',.65);}
  arm(b.arms.left,'left');
  const T=b.transform;
  poly([[-10,34],[-28,41],[-35,52],[-28,81],[-23,111],[23,111],[28,82],[35,52],[28,41],[10,34]].map(T),(()=>{const gr=g.createLinearGradient(-30,45,30,110);gr.addColorStop(0,shirt);gr.addColorStop(.62,shirt);gr.addColorStop(1,dark);return gr;})());
- poly([[8,35],[28,41],[35,52],[28,82],[23,111],[3,110],[10,78]].map(T),dark);
+ poly([[8,35],[28,41],[35,52],[28,82],[23,111],[3,110],[10,78]].map(T),dark+'75');
+ // The neck is separate from the scaled head, connected to the original clavicle geometry.
+ if(c.adultAnatomy){const neck=g.createLinearGradient(-9,19,9,36);neck.addColorStop(0,c.skin||'#a5988b');neck.addColorStop(1,c.shade||'#625952');poly([[-7,20],[-8,32],[-14,39],[0,46],[14,39],[8,32],[7,20]].map(T),neck);poly([[-7,20],[7,20],[7,27],[-6,30]].map(T),'#14191b60');}
  if(c.wardrobe==='suit'){poly([[-10,34],[0,44],[10,34],[9,75],[-9,75]].map(T),'#9c9e98');poly([[0,44],[-3,50],[0,79],[4,50]].map(T),'#513e41');poly([[-12,35],[-24,43],[-7,70],[-13,78],[-2,108]].map(T),dark);poly([[12,35],[24,43],[7,70],[13,78],[2,108]].map(T),dark);}else if(c.wardrobe==='jacket'){poly([[-12,34],[-18,43],[-4,66],[0,49],[4,66],[18,43],[12,34]].map(T),dark);line([[0,49],[0,109]].map(T),ink,1.2);}else{poly([[-10,34],[0,45],[10,34],[16,43],[0,51],[-16,43]].map(T),dark);line([[-15,42],[0,49],[15,42]].map(T),'#777e794d',.9);}
  line([[-27,49],[-19,74],[-22,104]].map(T),'#90918b44',1);line([[4,55],[3,106]].map(T),'#10171b',1);
  for(let i=0;i<5;i++)line([[-23+i,84+i*4],[-14+i,89+i*4]].map(T),'#14191d55',.65);
+ for(const k of [-1,1]){line([[k*28,44],[k*22,57],[k*26,70]].map(T),'#aab0a43c',.85);line([[k*24,94],[k*17,102],[k*8,106]].map(T),'#14191d80',.8);}
+ if(c.wardrobe==='blouse'||c.wardrobe==='jacket')for(let i=0;i<4;i++){const [x,y]=T([2,63+i*11]);g.beginPath();g.ellipse(x,y,1.15,1.15,0,0,Math.PI*2);g.fillStyle='#858a8060';g.fill();}
  arm(b.arms.right,'right');
- g.save();g.translate(...b.head);g.rotate(b.lean+(a.headTilt||0)*Math.PI/180);drawNoirHead(g,a,c,f,faceState);g.restore();g.restore();
+ g.save();g.translate(...b.head);g.rotate(b.lean+(a.headTilt||0)*Math.PI/180);if(c.adultAnatomy){g.translate(0,6);g.scale(c.anatomyHeadScale??.59,c.anatomyHeadScale??.59);}drawNoirHead(g,a,c,f,faceState);g.restore();g.restore();
 }
 export {drawNoirHead,drawNoirBody};
