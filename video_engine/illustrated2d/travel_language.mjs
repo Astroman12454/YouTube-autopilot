@@ -44,7 +44,7 @@ function drawTravelScenery(g,l,f){
 
 function drawTravelVehicle(g,l,img){
  const model=VEHICLES[l.kind],s=l.scale??1,d=l.direction===-1?-1:1;
- g.save();g.translate(l.x,l.y);g.scale(s*d,s);const moving=l.tracks?.wheelAngle?.length>1,roll=l.wheelAngle||0;const ground=Math.max(...model.wheels.map(q=>q[1]))-model.h+model.radius;g.save();g.beginPath();g.ellipse(0,ground+3,model.w*.44,Math.max(4,model.radius*.23),0,0,Math.PI*2);g.fillStyle="rgba(24,35,43,.24)";g.fill();g.restore();g.drawImage(img,-model.w/2,-model.h,model.w,model.h);
+ g.save();g.translate(l.x,l.y);g.scale(s*d,s);const ground=Math.max(...model.wheels.map(q=>q[1]))-model.h+model.radius;g.save();g.beginPath();g.ellipse(0,ground+3,model.w*.44,Math.max(4,model.radius*.23),0,0,Math.PI*2);g.fillStyle="rgba(24,35,43,.24)";g.fill();g.restore();g.drawImage(img,-model.w/2,-model.h,model.w,model.h);
  for(const [x,y,r] of model.wheels){g.save();g.translate(x-model.w/2,y-model.h);g.rotate((l.wheelAngle||0)*d);g.strokeStyle="#53656b";g.lineWidth=2;for(let i=0;i<4;i++){g.rotate(Math.PI/2);g.beginPath();g.moveTo(0,0);g.lineTo(r-1,0);g.stroke();}g.restore();}
  g.restore();
 }
