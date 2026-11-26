@@ -15,8 +15,13 @@ function actorPerformance(actors,layers,frame,dialogue){
   const gt=a.gazeTransition;if(gt&&frame>=gt.from&&frame<gt.from+gt.frames&&a.view!=="back"){const u=smooth((frame-gt.from)/gt.frames),defaults={yaw:({front:0,threeQuarter:.48,profile:.95}[a.view]??0),headYaw:p.yaw??({front:0,threeQuarter:.48,profile:.95}[a.view]??0),gazeX:0,gazeY:0};for(const k of ["yaw","headYaw","gazeX","gazeY"]){if(!Number.isFinite(gt.face[k])||a.tracks?.[k]||a[k]!==undefined)continue;const goal=p[k]??defaults[k];if(Number.isFinite(goal))p[k]=gt.face[k]+(goal-gt.face[k])*u;}}
   for(const c of a.contacts||[]){if(frame<c.from||frame>c.to)continue;const pt=c.partner?dynamicContactPoint(c,a,actorMap,frame,bodyGeometry):point(c.target,c.offset);if(!pt)continue;const fadeIn=c.fadeIn??6,fadeOut=c.fadeOut??6,w=Math.min(fadeIn?smooth((frame-c.from)/fadeIn):1,fadeOut?smooth((c.to-frame)/fadeOut):1);p[c.side+"WorldTarget"]=pt;p[c.side+"ContactWeight"]=w;if(c.grip)p[c.side+"Grip"]=c.grip;}
   const cue=(dialogue||[]).find(d=>d.actor===a.cast&&frame>=d.from&&frame<=d.to);
-  if(cue){const k=frame-cue.from;p.talk=clamp(cue.amplitude[k]||0);p.speechActive=true;p.mouthRound=clamp(cue.round?.[k]??.3);}
-  else if(a.dialogueOnly){p.talk=0;p.speechActive=true;}
+  if(cue){
+   const k=frame-cue.from,amp=clamp(cue.amplitude[k]||0),before=clamp(cue.amplitude[Math.max(0,k-2)]||0);
+   p.talk=amp;p.speechActive=true;p.mouthRound=clamp(cue.round?.[k]??.3);
+   // Speech-driven emphasis without overriding authored pose, contact or grip.
+   if(a.secondaryMotion!==false&&!a.tracks?.headTilt)p.headTilt=(p.headTilt||0)+(amp-before)*2.4;
+   if(a.secondaryMotion!==false&&!a.tracks?.breath)p.breath=(p.breath||0)+amp*.65;
+  }else if(a.dialogueOnly||Array.isArray(dialogue)&&(a.action==="talk"||p.talk>0)){p.talk=0;p.speechActive=true;}
   for(const l of layers){if(l.type!=='prop'||l.holder!==a.id||l.side!=='both'||!l.rigidGrip||!l.gripPoints)continue;const solved=solveRigidGrip(l,p,frame,bodyGeometry);if(!solved)continue;for(const side of ['left','right']){p[side+'WorldTarget']=solved[side];p[side+'ContactWeight']=1;p[side+'Grip']='grip';}}
   if(a.frontFacing){p.view="front";p.yaw=0;p.headYaw=0;p.gazeX=clamp(p.gazeX??0,-.45,.45);p.gazeY=clamp(p.gazeY??0,-.5,.5);}
   return p;
