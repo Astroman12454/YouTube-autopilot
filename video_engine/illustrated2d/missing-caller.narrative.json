@@ -1,0 +1,201 @@
+{
+  "id": "missing-caller-orynax-01-en",
+  "cast": {
+    "viewer": "analyst",
+    "friend": "friend",
+    "detective": "detective"
+  },
+  "resources": {
+    "missing_friend_photo": {
+      "type": "photo",
+      "subject": "friend",
+      "caption": "MISSING PERSON",
+      "detail": "Fictional reconstruction",
+      "expression": "neutral"
+    },
+    "missing_report": {
+      "type": "document",
+      "style": "report",
+      "title": "MISSING PERSON REPORT",
+      "lines": [
+        "Status: Unresolved",
+        "Last contact: Ten years ago",
+        "No confirmed contact since."
+      ],
+      "footer": "FICTIONAL DOCUMENT"
+    },
+    "sealed_note": {
+      "type": "document",
+      "style": "letter",
+      "title": "SEALED NOTE",
+      "lines": [
+        "Private statement",
+        "Don't forget me."
+      ],
+      "footer": "FICTIONAL DOCUMENT"
+    }
+  },
+  "lines": [
+    {
+      "text": "What if someone missing for ten years called your phone tonight?",
+      "stage": "bedroom_night",
+      "intent": "phone",
+      "frames": 110,
+      "subject": "viewer",
+      "callDirection": "incoming",
+      "actors": [
+        {
+          "id": "viewer",
+          "expression": "shock"
+        }
+      ],
+      "location": "home_bedroom"
+    },
+    {
+      "text": "The voice whispers, 'Don't forget me.' Then the call suddenly ends.",
+      "stage": "bedroom_night",
+      "intent": "reaction",
+      "frames": 110,
+      "subject": "viewer",
+      "expression": "shock",
+      "location": "home_bedroom"
+    },
+    {
+      "text": "You look at an old photograph of the friend who vanished without a trace.",
+      "stage": "study",
+      "intent": "inspect",
+      "frames": 140,
+      "subject": "viewer",
+      "asset": "missing_friend_photo",
+      "location": "home_study"
+    },
+    {
+      "text": "The last missing person report says nobody has heard from him in ten years.",
+      "stage": "study",
+      "intent": "read",
+      "frames": 140,
+      "subject": "viewer",
+      "asset": "missing_report",
+      "location": "home_study"
+    },
+    {
+      "text": "The next morning, you enter the hallway outside the police interview room.",
+      "stage": "hallway",
+      "intent": "room_entry",
+      "frames": 120,
+      "subject": "viewer",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "right"
+        }
+      ],
+      "portal": {
+        "edge": "left"
+      },
+      "location": "police_hall"
+    },
+    {
+      "text": "You tell a detective exactly what you heard on the phone last night.",
+      "stage": "interview",
+      "intent": "conversation",
+      "frames": 130,
+      "subject": "viewer",
+      "other": "detective",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "right",
+          "expression": "doubt"
+        },
+        {
+          "id": "detective",
+          "slot": "left"
+        }
+      ],
+      "location": "police_interview"
+    },
+    {
+      "text": "The detective shows you the original photograph from the old investigation.",
+      "stage": "interview",
+      "intent": "inspect",
+      "frames": 110,
+      "subject": "detective",
+      "other": "viewer",
+      "asset": "missing_friend_photo",
+      "actors": [
+        {
+          "id": "detective",
+          "slot": "left"
+        },
+        {
+          "id": "viewer",
+          "slot": "right",
+          "expression": "doubt"
+        }
+      ],
+      "location": "police_interview"
+    },
+    {
+      "text": "Then the detective reads a note that was never made public.",
+      "stage": "interview",
+      "intent": "read",
+      "frames": 110,
+      "subject": "detective",
+      "other": "viewer",
+      "asset": "sealed_note",
+      "actors": [
+        {
+          "id": "detective",
+          "slot": "left"
+        },
+        {
+          "id": "viewer",
+          "slot": "right",
+          "expression": "shock"
+        }
+      ],
+      "location": "police_interview"
+    },
+    {
+      "text": "The words are identical to what you heard. Suddenly, you no longer feel safe.",
+      "stage": "interview",
+      "intent": "reaction",
+      "frames": 140,
+      "subject": "viewer",
+      "expression": "fear",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "right"
+        },
+        {
+          "id": "detective",
+          "slot": "left",
+          "action": "listen"
+        }
+      ],
+      "location": "police_interview"
+    },
+    {
+      "text": "If that phone rings again tonight, would you answer it?",
+      "stage": "bedroom_night",
+      "intent": "reaction",
+      "frames": 100,
+      "subject": "viewer",
+      "expression": "doubt",
+      "props": [
+        {
+          "id": "phone_on_table",
+          "asset": "prop_phone",
+          "x": 375,
+          "y": 590,
+          "w": 29,
+          "h": 51,
+          "depth": 3
+        }
+      ],
+      "location": "home_bedroom"
+    }
+  ]
+}
