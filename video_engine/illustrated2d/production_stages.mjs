@@ -61,6 +61,15 @@ function productionStages(lib){
   const grain=Array.from({length:18},(_,i)=>{const x=12+(i*37)%552,y=890+(i*29)%110;return P(`M${x} ${y}l${8+i%5} -1`,"none","#364c5020",.7);}).join("");
   lib.files[key]=source.replace("</svg>",grain+"</svg>");
  }
+ // Separately drawn architectural insert views; never replace a shot containing a cast member.
+ const detailViews={
+  archive:()=>R(0,0,576,1024,"#637b80")+R(0,0,576,1024,"#8fa3a52b")+metalShelves(45,154,486)+R(25,550,526,14,"#40565c")+R(0,720,576,304,"#657d80")+P("M0 720H576","none","#a1afaa",5)+R(130,643,316,172,"#a58e70",4,"#655f55")+R(144,659,288,40,"#d6c8a7",3)+R(244,680,84,12,"#756b59",3),
+  hospital_corridor:()=>R(0,0,576,1024,"#afc5c3")+R(0,0,576,1024,"#d2dfd944")+R(72,170,432,721,"#5c7983",5)+R(88,187,400,692,"#96b1b6",3)+R(117,220,342,263,"#c5dbd9",2)+P("M119 222H315L119 415Z","#eef9f453")+R(115,508,346,343,"#87a5a9",3)+R(397,588,57,13,"#e4d9bc",4)+R(134,93,308,48,"#e6e6d9",3)+T(158,125,"EXAM ROOM",29)+R(0,905,576,119,"#829b9a"),
+  diner:()=>R(0,0,576,1024,"#b0a291")+window(42,79,492,438,false)+R(36,520,504,20,"#85786b",3)+R(36,572,504,236,"#8a615b",12)+R(48,583,480,215,"#ac8071",8)+P("M154 586V798M288 586V798M422 586V798","none","#d6ad94",3)+P("M0 835H576V1024H0Z","#917b64")+P("M10 835H566","none","#c6b29a",4),
+  motel_exterior:()=>R(0,0,576,1024,"#c0cbd0")+R(0,208,576,610,"#b6a890")+P("M0 205H576L553 128H23Z","#6f7a79")+R(40,266,218,512,"#6e898c",4)+R(52,280,194,484,"#839d9d",3)+R(199,525,29,9,"#dfd0ae",3)+R(316,282,224,245,"#6b8d97",3)+R(326,292,204,225,"#b0ccd0",3)+P("M428 292V517","none","#627e89",5)+R(70,232,130,24,"#e2d5bc",2)+T(114,250,"01",16)+R(0,818,576,206,"#87958e"),
+  motel_exterior_night:()=>R(0,0,576,1024,"#31475a")+R(0,208,576,610,"#67797b")+P("M0 205H576L553 128H23Z","#455c69")+R(40,266,218,512,"#4a626d",4)+R(52,280,194,484,"#536b79",3)+R(199,525,29,9,"#c5b18c",3)+R(316,282,224,245,"#4b6976",3)+R(326,292,204,225,"#c3ad82",3)+P("M428 292V517","none","#6b7e82",5)+R(70,232,130,24,"#9eab9e",2)+T(114,250,"01",16)+R(0,818,576,206,"#425660")
+ };
+ for(const [id,render] of Object.entries(detailViews)){if(!lib.sets[id])continue;const asset="set_insert_"+id;lib.assets[asset]="art/"+asset+".svg";lib.files[asset+".svg"]=svg(render());lib.sets[id].detailViews={architecture:asset};}
  // Render foreground silhouettes as separate reusable transparent assets. Only use on wide establishing shots by explicit framing request.
  const foregrounds={doorway:P("M0 0H48L30 1024H0ZM576 0H528L546 1024H576Z","#273941")+P("M48 0L30 1024M528 0L546 1024","none","#657980",3),
  domestic:P("M0 820Q27 795 47 825L52 1024H0Z","#34494d")+P("M0 843Q25 822 47 844","none","#78908b",3),
