@@ -1,0 +1,68 @@
+// Practical light choreography, sampled deterministically on the measured frame clock.
+// Levels are relative illumination; avoid rapid strobing or repeated full-screen flashes.
+const PRACTICAL_MOTIONS={
+ light_flicker:{level:[[0,1],[.18,1],[.29,.43],[.43,.95],[.62,.58],[.77,1],[1,1]],minFrames:60},
+ light_blackout:{level:[[0,1],[.28,1],[.42,.09],[1,.09]],minFrames:30,persist:.09},
+ light_restore:{level:[[0,.09],[.18,.09],[.47,1],[1,1]],minFrames:30,persist:1},
+ light_dim:{level:[[0,1],[.25,1],[1,.45]],persist:.45},
+ light_brighten:{level:[[0,.45],[.2,.45],[1,1]],persist:1},
+ light_fail:{level:[[0,1],[.24,.92],[.54,.45],[.76,.15],[1,.08]],persist:.08},
+ unstable_fluorescent:{level:[[0,.94],[.25,.70],[.5,.94],[.75,.76],[1,.94]],minFrames:60},
+ passing_headlights:{level:[[0,.75],[.3,1.16],[.65,1.16],[1,.75]],source:[[0,[-80,380]],[1,[656,380]]],color:"#d5be9a",radius:360},
+ searchlight_sweep:{level:[[0,.65],[.28,1.10],[.72,1.10],[1,.65]],source:[[0,[-100,220]],[1,[676,480]]],radius:220},
+ flashlight_search:{level:[[0,.55],[.22,.85],[.65,1.08],[1,.6]],source:[[0,[90,450]],[.5,[288,300]],[1,[486,430]]],radius:155},
+ phone_glow:{level:[[0,.64],[.28,.93],[.82,.93],[1,.64]],source:[[0,[288,570]],[1,[288,570]]],color:"#91c6e0",radius:145},
+ tv_glow:{level:[[0,.78],[.25,.94],[.5,.82],[.75,.98],[1,.80]],source:[[0,[510,390]],[1,[510,390]]],color:"#7cadd0",radius:300,minFrames:60},
+ emergency_glow:{level:[[0,.72],[.38,1.05],[.7,.76],[1,.72]],source:[[0,[288,135]],[1,[288,135]]],color:"#a0605c",radius:360,minFrames:60},
+ door_light:{level:[[0,.58],[.22,.60],[.82,1.08],[1,1.08]],source:[[0,[440,400]],[1,[440,400]]],color:"#cfb78b",radius:230},
+ moon_cloud:{level:[[0,.85],[.3,.56],[.7,.56],[1,.85]],color:"#a0bfd1",radius:460},
+ distant_lightning:{level:[[0,.75],[.42,.75],[.55,1.18],[.77,.75],[1,.75]],color:"#bccbd9",radius:520,minFrames:45},
+ power_surge:{level:[[0,.75],[.25,1.12],[.5,.8],[.75,.94],[1,.85]],minFrames:60},
+ candle_flutter:{level:[[0,.82],[.3,.92],[.55,.78],[.8,.9],[1,.82]],color:"#d4ab75",radius:180,minFrames:60},
+ window_pulse:{level:[[0,.76],[.4,1.03],[.65,1.03],[1,.76]],source:[[0,[110,250]],[1,[110,250]]],color:"#a5c2cd",radius:300},
+ shadow_pass:{level:[[0,1],[.24,.9],[.48,.51],[.72,.91],[1,1]],source:[[0,[80,220]],[1,[500,220]]],radius:420}
+};
+const RULES=[
+ ["light_blackout",/\b(?:lights? (?:go|goes|went) out|power (?:cuts?|cut) out|lights? (?:shut|switch|switched|turn|turned) off)\b/i],
+ ["light_restore",/\b(?:lights? (?:return|returns|returned|come back|came back|turn on|turned on)|power (?:returns|returned))\b/i],
+ ["light_flicker",/\b(?:lights?|bulbs?|lamp) (?:flickers?|flickered|flickering|blinks?|blinked)\b/i],
+ ["light_dim",/\b(?:lights?|lamp) (?:dims?|dimmed|dimming)\b/i],
+ ["light_fail",/\b(?:bulb|light) (?:dies|died|fails|failed)\b/i],
+ ["passing_headlights",/\bheadlights? (?:sweep|swept|pass|passed)\b/i],
+ ["flashlight_search",/\b(?:flashlight|torch) (?:sweeps?|swept|moves?|moved)\b/i],
+ ["phone_glow",/\b(?:phone|screen) (?:lights?|lit) up\b/i],
+ ["distant_lightning",/\blightning (?:flashes?|flashed)\b/i],
+ ["shadow_pass",/\b(?:a|the) shadow (?:passes|passed|moves|moved)\b/i]
+];
+function inferPractical(line){
+ if(line.practicalMotion===false)return null;
+ if(typeof line.practicalMotion==="string")return {kind:line.practicalMotion};
+ if(line.practicalMotion)return line.practicalMotion;
+ const t=line.text||"";if(/\b(?:never|didn't|doesn't|don't|cannot|can't|without|imagines?)\b/i.test(t))return null;
+ const matches=RULES.filter(([,re])=>re.test(t));
+ return matches.length===1?{kind:matches[0][0]}:null;
+}
+function compilePractical(spec,first,last,previous=1){
+ const p=spec&&PRACTICAL_MOTIONS[spec.kind];if(spec&&!p)throw Error("Unknown practical motion "+spec.kind);
+ if(!p)return {motion:previous<.999?{kind:"held_light",first,last,level:[[0,previous],[1,previous]]}:null,next:previous};
+ const n=last-first+1,level=p.level.map(([f,v])=>[f,v]);
+ if(previous!==1&&spec.kind!=="light_restore"&&spec.kind!=="light_brighten")for(const k of level)k[1]=Math.min(k[1],previous);
+ // Short shots get a single smooth dip rather than repeated flicker.
+ const safe=p.minFrames&&n<p.minFrames?[[0,level[0][1]],[.5,Math.min(...level.map(k=>k[1]))],[1,level.at(-1)[1]]]:level;
+ const motion={kind:spec.kind,first,last,level:safe,source:spec.source?[[0,spec.source],[1,spec.source]]:p.source,color:p.color,radius:spec.radius||p.radius};
+ return {motion,next:p.persist===undefined?previous:p.persist};
+}
+function sampleKeys(keys,u){if(!keys)return null;if(u<=keys[0][0])return keys[0][1];if(u>=keys.at(-1)[0])return keys.at(-1)[1];const j=keys.findIndex(k=>k[0]>u),a=keys[j-1],b=keys[j];let t=(u-a[0])/(b[0]-a[0]);t=t*t*(3-2*t);return Array.isArray(a[1])?a[1].map((v,i)=>v+(b[1][i]-v)*t):a[1]+(b[1]-a[1])*t;}
+function samplePractical(m,f,lighting){
+ if(!m)return null;const u=Math.max(0,Math.min(1,(f-m.first)/Math.max(1,m.last-m.first)));
+ const level=sampleKeys(m.level,u),source=sampleKeys(m.source,u)||lighting?.shadowSource||[288,160],radius=m.radius||lighting?.dynamicLight?.radius||380;
+ return {level,source,radius,color:m.color||lighting?.key||"#a5b9c1"};
+}
+function practicalLightingState(base,q){if(!base||!q)return base;const level=q.level;return {...base,key:q.color,strength:Math.max(.01,(base.strength??.23)*level),ambient:(base.ambient??.05)*level,shadowSource:q.source,shadowStrength:(base.shadowStrength??.25)*level,dynamicLight:{source:q.source,strength:Math.max(.01,(base.strength??.23)*level),radius:q.radius},direction:q.source[0]<288?-1:1};}
+function drawPracticalMotion(g,q,w,h){if(!q)return;g.save();
+ const darkness=Math.max(0,Math.min(.78,(1-q.level)*.86));
+ if(darkness){g.fillStyle="rgba(3,7,12,"+darkness+")";g.fillRect(0,0,w,h);}
+ const color=q.color,alpha=Math.max(.012,Math.min(.14,q.level*.075)),rgba=(a)=>"rgba("+[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)).join(",")+","+a+")";
+ if(q.level>.16){const gr=g.createRadialGradient(q.source[0],q.source[1],0,q.source[0],q.source[1],q.radius);gr.addColorStop(0,rgba(alpha));gr.addColorStop(1,rgba(0));g.fillStyle=gr;g.fillRect(0,0,w,h);}
+ g.restore();}
+export {PRACTICAL_MOTIONS,inferPractical,compilePractical,samplePractical,practicalLightingState,drawPracticalMotion};
