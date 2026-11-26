@@ -112,7 +112,7 @@
       "text": "Your hands begin to tremble. You haven't said a word.",
       "stage": "horror_living_room",
       "location": "lounge",
-      "intent": "reaction",
+      "intent": "hands_tremble",
       "frames": 100,
       "subject": "viewer",
       "actors": [
@@ -139,7 +139,7 @@
       "text": "The lights flicker. He smiles slowly, without blinking.",
       "stage": "horror_living_room",
       "location": "lounge",
-      "intent": "reaction",
+      "intent": "slow_uncanny_smile",
       "frames": 80,
       "subject": "visitor",
       "actors": [
@@ -157,7 +157,8 @@
         "ambientGain": 0.2
       },
       "scoreReveal": true,
-      "holdFrames": 15
+      "holdFrames": 15,
+      "practicalMotion": "light_flicker"
     },
     {
       "text": "You notice a folded note in your hand. It is written in your handwriting.",
@@ -211,7 +212,7 @@
       "text": "The lights go out. You hold your breath.",
       "stage": "horror_living_room",
       "location": "lounge",
-      "intent": "reaction",
+      "intent": "hold_breath",
       "frames": 80,
       "subject": "viewer",
       "actors": [
@@ -266,7 +267,7 @@
       "text": "He whispers, \"Too late. You answered in your head.\"",
       "stage": "horror_living_room",
       "location": "lounge",
-      "intent": "reaction",
+      "intent": "establish",
       "frames": 90,
       "subject": "visitor",
       "speaker": "visitor",
@@ -286,7 +287,10 @@
         "ambientGain": 0.04,
         "editEffects": false
       },
-      "holdFrames": 38
+      "holdFrames": 38,
+      "montage": {
+        "minFrames": 21
+      }
     }
   ]
 }
