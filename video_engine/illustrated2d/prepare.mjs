@@ -1,7 +1,8 @@
+import {attachWordRows} from './word_clock.mjs';
 import {normalizeNarrative} from './semantic_script.mjs';
 import {expandResources} from './resource_factory.mjs';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
-import {resolve,join} from 'node:path';
+import {resolve,join,dirname} from 'node:path';
 import {buildCatalog} from './art_library.mjs';
 import {buildStageCatalog} from './stage_library.mjs';
 import {directNarrative,inferIntent} from './auto_director.mjs';
@@ -9,7 +10,7 @@ import {compileFilm} from './director.mjs';
 import {validateProject} from './engine.mjs';
 const [,,planFile,out,dialogueFile]=process.argv;
 if(!planFile||!out)throw Error('Usage: node prepare.mjs plan.json output-directory');
-const input=JSON.parse(await readFile(planFile,'utf8'));const {art,stages,report}=expandResources(input,buildCatalog(),buildStageCatalog());const semantic=input.lines?normalizeNarrative(input,inferIntent):{script:input,report:null};const directed=input.lines?directNarrative(semantic.script,art,stages):null;const plan=directed?.plan||input;
+let input=JSON.parse(await readFile(planFile,'utf8'));if(input.wordAlignmentFile){input=attachWordRows(input,JSON.parse(await readFile(resolve(dirname(planFile),input.wordAlignmentFile),'utf8')));}const {art,stages,report}=expandResources(input,buildCatalog(),buildStageCatalog());const semantic=input.lines?normalizeNarrative(input,inferIntent):{script:input,report:null};const directed=input.lines?directNarrative(semantic.script,art,stages):null;const plan=directed?.plan||input;
 const {project,files}=compileFilm(plan,art,stages);
 if(dialogueFile){const dialogue=JSON.parse(await readFile(dialogueFile,"utf8"));if(dialogue.fps!==30||!Array.isArray(dialogue.cues))throw Error("Invalid dialogue envelope");for(const c of dialogue.cues){if(!project.cast[c.actor]||!Number.isInteger(c.from)||!Number.isInteger(c.to)||c.from<0||c.to>=project.frames||c.to<c.from||!Array.isArray(c.amplitude)||c.amplitude.length!==c.to-c.from+1||c.amplitude.some(v=>!Number.isFinite(v)||v<0||v>1))throw Error("Invalid dialogue cue");}project.dialogue=dialogue.cues;}
 validateProject(project);

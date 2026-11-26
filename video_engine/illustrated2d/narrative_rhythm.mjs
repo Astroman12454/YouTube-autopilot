@@ -1,3 +1,4 @@
+import {resolveWordCue} from './word_clock.mjs';
 function narrativeRhythm(line,n){
  const tokens=line.text.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g)||[],words=tokens.map(v=>v.toLowerCase()),w=tokens.length,rate=w*30/n;
  const explicit=line.narrativeBeat;
@@ -6,8 +7,9 @@ function narrativeRhythm(line,n){
  if(!explicit){for(const [k,re] of markers){const m=re.exec(line.text);if(m){kind=k;wordIndex=(line.text.slice(0,m.index).match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g)||[]).length;break;}}}
  if(!["context","hook","question","uncertainty","reveal","reaction","resolution"].includes(kind))throw Error("Unknown narrative beat kind");
  let cue=null,timing="none";
- if(explicit?.frame!==undefined){if(!Number.isInteger(explicit.frame)||explicit.frame<0||explicit.frame>=n)throw Error("Narrative cue outside sentence");cue=explicit.frame;timing="authored";}
- else if(wordIndex!==null){cue=Math.min(n-1,Math.round(n*wordIndex/Math.max(1,w)));timing="estimated";}
+ if(explicit?.word!==undefined){if(explicit.frame!==undefined)throw Error('Use frame or word, not both');cue=resolveWordCue(line,explicit.word);timing='confirmed_word';}
+ else if(explicit?.frame!==undefined){if(!Number.isInteger(explicit.frame)||explicit.frame<0||explicit.frame>=n)throw Error("Narrative cue outside sentence");cue=explicit.frame;timing="authored";}
+ else if(wordIndex!==null){const match=line.wordClock?.[wordIndex];if(match?.confirmed){cue=match.frame;timing="confirmed_word";}else{cue=Math.min(n-1,Math.round(n*wordIndex/Math.max(1,w)));timing="estimated";}}
  else if(explicit&&kind!=="context"){cue=Math.round((n-1)*.5);timing="estimated";}
  return {kind,cue,timing,words:w,wordsPerSecond:Math.round(rate*100)/100,targetWordsPerSecond:3};
 }

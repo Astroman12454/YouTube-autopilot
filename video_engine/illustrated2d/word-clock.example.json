@@ -1,0 +1,45 @@
+{
+  "id": "word-clock-example",
+  "cast": {
+    "viewer": "analyst"
+  },
+  "lines": [
+    {
+      "text": "You answer your phone.",
+      "frames": 60,
+      "stage": "study",
+      "subject": "viewer",
+      "intent": "phone",
+      "actionWord": "answer"
+    },
+    {
+      "text": "You inspect the letter, but recognize the signature.",
+      "frames": 90,
+      "stage": "study",
+      "subject": "viewer",
+      "intent": "inspect",
+      "asset": "prop_letter",
+      "narrativeBeat": {
+        "kind": "reveal",
+        "word": "recognize"
+      },
+      "wordSounds": [
+        {
+          "type": "tap",
+          "word": "signature",
+          "source": "viewer",
+          "gain": 0.3
+        }
+      ]
+    },
+    {
+      "text": "You drop your phone.",
+      "frames": 60,
+      "stage": "study",
+      "subject": "viewer",
+      "intent": "drop_object",
+      "actionWord": "drop"
+    }
+  ],
+  "wordAlignmentFile": "word-clock.fixture.json"
+}

@@ -1,0 +1,103 @@
+[
+  {
+    "scene_id": "phone",
+    "words": [
+      [
+        0,
+        "You"
+      ],
+      [
+        0.7,
+        "answer"
+      ],
+      [
+        1,
+        "your"
+      ],
+      [
+        1.4,
+        "phone."
+      ]
+    ],
+    "confirmed_indices": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "scene_id": "letter",
+    "words": [
+      [
+        0,
+        "You"
+      ],
+      [
+        0.25,
+        "inspect"
+      ],
+      [
+        0.5,
+        "the"
+      ],
+      [
+        0.8,
+        "letter,"
+      ],
+      [
+        1.2,
+        "but"
+      ],
+      [
+        1.65,
+        "recognize"
+      ],
+      [
+        2,
+        "the"
+      ],
+      [
+        2.45,
+        "signature."
+      ]
+    ],
+    "confirmed_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "scene_id": "drop",
+    "words": [
+      [
+        0,
+        "You"
+      ],
+      [
+        0.9,
+        "drop"
+      ],
+      [
+        1.2,
+        "your"
+      ],
+      [
+        1.5,
+        "phone."
+      ]
+    ],
+    "confirmed_indices": [
+      0,
+      1,
+      2,
+      3
+    ]
+  }
+]
