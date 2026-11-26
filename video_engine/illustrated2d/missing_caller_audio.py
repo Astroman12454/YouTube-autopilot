@@ -55,6 +55,8 @@ def main():
                     if "to" in contact:contact["to"]=frame(contact["to"])
                     for name in ("fadeIn","fadeOut"):
                         if name in contact:contact[name]=max(0,round(contact[name]*frames/old))
+            mirror=line.get("environment",{}).get("mirror")
+            if mirror and "delayFrames" in mirror:mirror["delayFrames"]=max(0,min(90,round(mirror["delayFrames"]*frames/old)))
             if "narrativeBeat" in line and "frame" in line["narrativeBeat"]:
                 line["narrativeBeat"]["frame"]=frame(line["narrativeBeat"]["frame"])
         frames+=max(0,min(45,int(line.get("holdFrames",0))))
