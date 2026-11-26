@@ -39,7 +39,7 @@ function objectRecipe(intent,line,a,pos,n,prop){
  const matched=line.text.toLowerCase().match(/\b(?:drops?|dropping|dropped) (?:the|a|his|her|your) (phone|book|letter|mug|box|object)\b/)?.[1],entry=catalog[matched];
  const asset=line.asset||entry?.[0];if(!asset)throw Error("Drop requires an identified object");
  const w=(line.objectSize?.[0]??entry?.[1]??40)*scale,h=(line.objectSize?.[1]??entry?.[2]??40)*scale;
- const id=prop("featured_dropped_object",asset,{holder:a.id,side:"right",w,h,persistent:true});
+ const id=prop(line.objectId||"featured_dropped_object",asset,{holder:a.id,side:"right",w,h,persistent:true,...(line.portable?{portable:true}:{})});
  const release=line.actionWord!==undefined?resolveWordCue(line,line.actionWord):Math.min(n-6,Math.max(6,Math.round(n*.28))),floor=line.drop?.floor??pos.y+210*scale;
  if(n<30||release<6||release>n-6)throw Error("Dropping an object needs time before and after release");
  a.tracks={...a.tracks,rightHand:[{f:0,v:[40,78]},{f:release,v:[40,78]},{f:Math.min(n-1,release+8),v:[56,110]}]};
