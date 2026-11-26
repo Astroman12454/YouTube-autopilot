@@ -1,0 +1,75 @@
+{
+  "id": "auto-direction-contract",
+  "cast": {
+    "viewer": "analyst",
+    "friend": "friend"
+  },
+  "lines": [
+    {
+      "text": "You are at home.",
+      "frames": 45,
+      "stage": "study",
+      "location": "home",
+      "intent": "establish",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left"
+        },
+        {
+          "id": "friend",
+          "slot": "right"
+        }
+      ]
+    },
+    {
+      "text": "Your friend talks to you.",
+      "frames": 90,
+      "stage": "study",
+      "location": "home",
+      "subject": "friend",
+      "other": "viewer"
+    },
+    {
+      "text": "You read a letter.",
+      "frames": 80,
+      "stage": "study",
+      "location": "home",
+      "subject": "viewer",
+      "intent": "read"
+    },
+    {
+      "text": "You feel afraid.",
+      "frames": 60,
+      "stage": "study",
+      "location": "home",
+      "subject": "viewer",
+      "intent": "reaction",
+      "expression": "fear"
+    },
+    {
+      "text": "You answer the phone.",
+      "frames": 75,
+      "stage": "bedroom",
+      "location": "night",
+      "subject": "viewer",
+      "intent": "phone"
+    },
+    {
+      "text": "You weigh two options.",
+      "frames": 75,
+      "stage": "bedroom",
+      "location": "night",
+      "intent": "decision",
+      "graphic": {
+        "kind": "decision",
+        "title": "WHAT WOULD YOU DO?",
+        "options": [
+          "Ask for help",
+          "Wait"
+        ],
+        "selected": 0
+      }
+    }
+  ]
+}

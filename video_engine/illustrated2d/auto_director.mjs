@@ -1,0 +1,77 @@
+function inferIntent(text){
+ const t=text.toLowerCase();
+ const rules=[
+ ["phone",/\b(?:answers? (?:the|a|his|her|your) (?:phone|call)|picks? up (?:the|a|his|her|your) phone|calls? (?:you|him|her|them|home|the police))\b/],
+ ["conversation",/\b(?:talks? to|speaks? to|asks? (?:you|him|her|them)|tells? (?:you|him|her|them))\b/],
+ ["read",/\b(?:reads?|reading) (?:the|a|his|her|your) (?:letter|book|note|document)\b/],
+ ["write",/\b(?:writes?|writing) (?:the|a|his|her|your) (?:letter|note|message)\b/],
+ ["drink",/\b(?:drinks?|sips?) (?:the|a|his|her|your|some) (?:coffee|tea|water)\b/],
+ ["sit",/\b(?:sits? down|takes? a seat|is seated)\b/],
+ ["walk",/\b(?:walks?|walking) (?:toward|to|across|into)\b/],
+ ["reaction",/\b(?:feels? (?:afraid|terrified|relieved|confused|sad)|is (?:afraid|terrified|relieved|shocked|confused))\b/],
+ ["inspect",/\b(?:examines?|inspects?) (?:the|a|his|her|your) (?:photo|picture|letter|document)\b/],
+ ["wait",/\b(?:waits?|waiting)\b/]
+ ];
+ const found=rules.filter(([,r])=>r.test(t)).map(([k])=>k);
+ return found.length===1?found[0]:null;
+}
+
+function directNarrative(script,art,stages){
+ if(!script?.id||!script.cast||!Array.isArray(script.lines)||!script.lines.length)throw Error("Narrative requires id, cast and timed lines");
+ const cast=script.cast,beats=[],coverage=[],locations=new Map();let cursor=0,previousShot="";
+ const assets={...art.assets,...stages.assets};for(const [id,d] of Object.entries(cast))if(!art.cast[d])throw Error("Unknown cast design "+id);
+ const require=(condition,message)=>{if(!condition)throw Error(message)};
+ const allowed=new Set(["conversation","phone","read","write","drink","sit","walk","reaction","inspect","wait","transfer","diagram","inventory","decision","objectives","establish"]);
+ const emotions={afraid:"fear",terrified:"fear",relieved:"relief",confused:"doubt",shocked:"shock",sad:"sad"};
+ for(const [i,line] of script.lines.entries()){
+  require(typeof line.text==="string"&&line.text.trim(),"Missing sentence "+i);
+  const n=line.frames;require(Number.isInteger(n)&&n>=15,"Sentence requires >=15 measured frames: "+i);
+  const stage=stages.sets[line.stage];require(stage,"Unknown stage at sentence "+i);
+  const intent=line.intent||inferIntent(line.text);require(allowed.has(intent),"Unsupported or ambiguous visual intent at sentence "+i+": "+line.text);
+  const location=line.location||line.stage,existing=locations.get(location)||{},used=new Set(),actors=[],props=[],sounds=[];
+  const explicit=line.actors||[];const primary=line.subject||explicit[0]?.id;const secondary=line.other||explicit[1]?.id;
+  const graphic=["diagram","inventory","decision","objectives"].includes(intent);
+  require(graphic||intent==="establish"||cast[primary],"Missing subject at sentence "+i);
+  const participants=explicit.length?explicit:(primary?[{id:primary},...(secondary?[{id:secondary}]:[])]:[]);
+  for(const [j,p] of participants.entries()){
+   require(cast[p.id]&&!actors.some(a=>a.id===p.id),"Invalid cast at sentence "+i);
+   const old=existing[p.id],pref=p.slot||old||(participants.length===1?"center":j===0?"left":j===1?"right":"center"),slot=stage.slots[pref]&&!used.has(pref)?pref:Object.keys(stage.slots).find(k=>!used.has(k));
+   require(slot,"No available stage anchor at sentence "+i);require(!old||old===slot||p.move||intent==="walk","Unexplained relocation at sentence "+i);
+   used.add(slot);existing[p.id]=slot;actors.push({...p,slot,action:p.action||"listen",expression:p.expression||"neutral",facing:p.facing??(j===1?-1:1),view:p.view||(participants.length>1?"threeQuarter":"front")});
+  }
+  locations.set(location,existing);
+  const a=actors.find(p=>p.id===primary),other=actors.find(p=>p.id===secondary);
+  const setAction=(action)=>{a.action=action;};
+  const pos=a?stage.slots[a.slot]:null;
+  const size={prop_phone:[29,51],prop_letter:[52,68],prop_photo:[56,64],prop_book:[63,48],prop_pen:[10,45],prop_mug:[44,40]};
+  const prop=(id,asset,opts={})=>{require(assets[asset]||script.resources?.[asset],"Missing asset "+asset+" at sentence "+i);const [w,h]=size[asset]||[60,75];props.push({id,asset,w,h,x:pos?.x||288,y:(pos?.y||420)+100,depth:3,...opts});return id;};
+  const sound=(type,frame)=>sounds.push({type,frame:Math.min(n-1,Math.max(0,frame))});
+  let focus=primary||"wide",insert=null;
+  if(intent==="conversation"){require(other,"Conversation requires interlocutor at sentence "+i);setAction("talk");other.action="listen";a.lookAt=other.id;other.lookAt=a.id;}
+  if(intent==="reaction"){setAction("listen");a.expression=line.expression||emotions[line.text.toLowerCase().match(/\b(afraid|terrified|relieved|confused|shocked|sad)\b/)?.[1]]||"doubt";}
+  if(intent==="wait")setAction("wait");
+  if(intent==="sit"){setAction("sit");const seat=line.seat||stage.props.find(p=>p[1]==="prop_chair"&&Math.abs(p[2]+p[4]/2-pos.x)<70)?.[0];require(seat,"Seat must be specified or available at sentence "+i);a.seat=seat;}
+  if(intent==="walk"){setAction("walk");require(line.destination&&stage.slots[line.destination],"Walking requires destination at sentence "+i);require(!line.actors?.find(p=>p.id===a.id)?.slot||a.slot!==line.destination,"Specify starting position separately");const old=existing[a.id];require(old!==line.destination,"Walking needs distinct start and destination");a.slot=line.destination;a.move=line.obstacles?.length?{avoid:true}:true;existing[a.id]=a.slot; // first occurrence has no previous anchor: explicit tracks provide start
+   if(!beats.some(b=>b.location===location&&b.actors.some(x=>x.id===a.id)))throw Error("Walking requires a prior establishing sentence for "+a.id);
+   for(let f=9;f<n;f+=15)sound("step",f);
+  }
+  if(intent==="phone"){setAction("phone");const pickup=Math.min(n-5,Math.max(8,Math.round(n*.25))),lift=Math.min(n-1,pickup+12),sign=a.facing===-1?-1:1,s=a.scale||pos.scale;
+   const point=[pos.x+sign*s*48,pos.y+s*112];prop("featured_phone","prop_phone",{x:point[0],y:point[1],tracks:{holder:[{f:0,v:null,ease:"hold"},{f:pickup,v:a.id}]}});
+   a.contacts=[{side:"right",target:point,from:0,to:lift,fadeIn:pickup,fadeOut:lift-pickup,grip:"grip"}];a.tracks={...(a.tracks||{}),rightHand:[{f:0,v:[48,112]},{f:pickup,v:[48,112]},{f:lift,v:[27,3]}]};sound("ring",0);sound("lift",pickup);insert="featured_phone";
+  }
+  if(["read","write","drink","inspect"].includes(intent)){setAction(intent);let asset=line.asset||({read:"prop_letter",write:"prop_pen",drink:"prop_mug",inspect:"prop_photo"}[intent]);insert=prop("featured_object",asset,{holder:a.id});if(intent==="write"){for(let f=8;f<n;f+=12)sound("pen",f);}if(intent==="read"||intent==="inspect")sound("paper",Math.min(8,n-1));}
+  const transfers=[];
+  if(intent==="transfer"){require(other&&line.asset&&Array.isArray(line.meetingPoint),"Transfer requires recipient, object and shared point");setAction("offer");other.action="receive";a.lookAt=other.id;other.lookAt=a.id;const obj=prop("featured_object",line.asset);transfers.push({prop:obj,from:a.id,to:other.id,point:line.meetingPoint,frame:Math.floor(n*.5)});sound("lift",Math.floor(n*.5));}
+  let shots;
+  if(graphic){require(line.graphic?.kind===intent,"Graphic intent requires authored factual/fictional data at sentence "+i);shots=[{frames:n,focus:"wide",graphic:line.graphic,movement:"hold"}];}
+  else if(intent==="establish"){shots=[{frames:n,focus:"wide",movement:"hold"}];}
+  else if(n>=60&&insert){const m=intent==="phone"?Math.min(n-30,Math.max(18,Math.round(n*.24))):Math.round(n*.37);shots=[{frames:m,focus:insert,framing:"detail",movement:"hold",...(intent==="phone"?{}:{graphic:{kind:"object",subject:insert,palette:"paper"}})},{frames:n-m,focus,framing:"medium",movement:"hold"}];}
+  else if(n>=70&&intent==="conversation"){const m=Math.round(n*.58);shots=[{frames:m,focus,framing:"medium",movement:"hold"},{frames:n-m,focus:other.id,framing:"portrait",movement:"hold"}];}
+  else{const framing=intent==="reaction"?"portrait":intent==="walk"||intent==="sit"||intent==="transfer"?"full":"medium";const key=focus+"/"+framing;shots=[{frames:n,focus:intent==="walk"||intent==="transfer"?"wide":focus,framing,movement:key===previousShot?"push":"hold"}];}
+  previousShot=shots.at(-1).focus+"/"+(shots.at(-1).framing||"");
+  beats.push({frames:n,stage:line.stage,location,actors,props,sounds,shots,transfers,obstacles:line.obstacles||[],...(line.lighting?{lighting:line.lighting}:{})});
+  coverage.push({sentence:i,text:line.text,from:cursor,to:cursor+n-1,intent,actors:actors.map(x=>x.id),assets:props.map(x=>x.asset),sounds:sounds.map(x=>x.type),shots:shots.length});cursor+=n;
+ }
+ return {plan:{id:script.id,cast,beats,resources:script.resources||{}},coverage:{frames:cursor,sentences:coverage}};
+}
+export {inferIntent,directNarrative};
