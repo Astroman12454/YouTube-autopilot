@@ -1,3 +1,4 @@
+import {CLIPS} from './action_library.mjs';
 function inferIntent(text){
  const t=text.toLowerCase();
  const rules=[
@@ -22,6 +23,7 @@ function directNarrative(script,art,stages){
  const assets={...art.assets,...stages.assets};for(const [id,d] of Object.entries(cast))if(!art.cast[d])throw Error("Unknown cast design "+id);
  const require=(condition,message)=>{if(!condition)throw Error(message)};
  const allowed=new Set(["conversation","phone","read","write","drink","sit","walk","reaction","inspect","wait","transfer","diagram","inventory","decision","objectives","timeline","schematic","sequence","establish"]);
+ for(const name of Object.keys(CLIPS))allowed.add(name);
  const emotions={afraid:"fear",terrified:"fear",relieved:"relief",confused:"doubt",shocked:"shock",sad:"sad"};
  for(const [i,line] of script.lines.entries()){
   require(typeof line.text==="string"&&line.text.trim(),"Missing sentence "+i);
@@ -49,7 +51,7 @@ function directNarrative(script,art,stages){
   let focus=primary||"wide",insert=null;
   if(intent==="conversation"){require(other,"Conversation requires interlocutor at sentence "+i);setAction("talk");other.action="listen";a.lookAt=other.id;other.lookAt=a.id;}
   if(intent==="reaction"){setAction("listen");a.expression=line.expression||emotions[line.text.toLowerCase().match(/\b(afraid|terrified|relieved|confused|shocked|sad)\b/)?.[1]]||"doubt";}
-  if(intent==="wait")setAction("wait");
+  if(intent==="wait")setAction("wait");if(Object.hasOwn(CLIPS,intent))setAction(intent);
   if(intent==="sit"){setAction("sit");const seat=line.seat||stage.props.find(p=>p[1]==="prop_chair"&&Math.abs(p[2]+p[4]/2-pos.x)<70)?.[0];require(seat,"Seat must be specified or available at sentence "+i);a.seat=seat;}
   if(intent==="walk"){setAction("walk");require(line.destination&&stage.slots[line.destination],"Walking requires destination at sentence "+i);require(!line.actors?.find(p=>p.id===a.id)?.slot||a.slot!==line.destination,"Specify starting position separately");const old=existing[a.id];require(old!==line.destination,"Walking needs distinct start and destination");a.slot=line.destination;a.move=line.obstacles?.length?{avoid:true}:true;existing[a.id]=a.slot; // first occurrence has no previous anchor: explicit tracks provide start
    if(!beats.some(b=>b.location===location&&b.actors.some(x=>x.id===a.id)))throw Error("Walking requires a prior establishing sentence for "+a.id);
@@ -70,7 +72,7 @@ function directNarrative(script,art,stages){
   else{const framing=intent==="reaction"?"portrait":intent==="walk"||intent==="sit"||intent==="transfer"?"full":"medium";const key=focus+"/"+framing;shots=[{frames:n,focus:intent==="walk"||intent==="transfer"?"wide":focus,framing,movement:key===previousShot?"push":"hold"}];}
   for(const shot of shots){if(!shot.graphic&&shot.focus!=="wide")shot.follow=true;if(intent==="walk"&&!shot.graphic){shot.focus=primary;shot.framing="full";shot.movement="follow";shot.follow=true;}if(intent==="transfer"&&!shot.graphic){shot.group=[primary,secondary];shot.follow=true;}}if(line.transition)shots[0].transition=line.transition;
   previousShot=shots.at(-1).focus+"/"+(shots.at(-1).framing||"");
-  beats.push({frames:n,stage:line.stage,location,actors,props,sounds,shots,transfers,obstacles:line.obstacles||[],...(line.environment?{environment:line.environment}:{}),...(line.groupPerformance?{groupPerformance:line.groupPerformance}:{}),...(line.scenarioState?{scenarioState:line.scenarioState}:{}),...(line.scenarioMeter?{scenarioMeter:line.scenarioMeter}:{}),...(line.parallax?{parallax:line.parallax}:{}),...(line.audio?{audio:line.audio}:{}),...(line.lighting?{lighting:line.lighting}:{})});
+  beats.push({frames:n,stage:line.stage,location,actors,props,sounds,shots,transfers,obstacles:line.obstacles||[],...(line.pairActions?{pairActions:line.pairActions}:{}),...(line.environment?{environment:line.environment}:{}),...(line.groupPerformance?{groupPerformance:line.groupPerformance}:{}),...(line.scenarioState?{scenarioState:line.scenarioState}:{}),...(line.scenarioMeter?{scenarioMeter:line.scenarioMeter}:{}),...(line.parallax?{parallax:line.parallax}:{}),...(line.audio?{audio:line.audio}:{}),...(line.lighting?{lighting:line.lighting}:{})});
   coverage.push({sentence:i,text:line.text,from:cursor,to:cursor+n-1,intent,actors:actors.map(x=>x.id),assets:props.map(x=>x.asset),sounds:sounds.map(x=>x.type),shots:shots.length});cursor+=n;
  }
  return {plan:{id:script.id,cast,beats,resources:script.resources||{},simulation:script.simulation},coverage:{frames:cursor,sentences:coverage}};

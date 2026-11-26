@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {CLIPS,clipPose,clipEvents,pairActions} from './action_library.mjs';import {bodyGeometry} from './master_body.mjs';
+test('every clip preserves arm segment length',()=>{for(const name of Object.keys(CLIPS))for(let f=0;f<90;f++){const p=clipPose({id:'a',action:name,x:200,y:400,scale:1.2},f);for(const a of Object.values(bodyGeometry(p,f).arms))assert.ok(Math.abs(Math.hypot(a.joint[0]-a.start[0],a.joint[1]-a.start[1])-39)<1e-6)}});
+test('explicit hand tracks take precedence',()=>assert.deepEqual(clipPose({action:'cover_mouth',rightHand:[5,6]},20).rightHand,[5,6]));
+test('typing produces timed repeating cues',()=>assert.deepEqual(clipEvents([{action:'type_keyboard',actionStart:0}],0,80,[]).map(e=>e.frame),[9,18,27,45,54,63]));
+test('paired grip meets at shared reachable point',()=>{const a=[{id:'a',x:215,y:400,scale:1.2,facing:1,action:'handshake',contacts:[]},{id:'b',x:355,y:400,scale:1.2,facing:-1,action:'handshake',contacts:[]}];pairActions({pairActions:[{kind:'handshake',a:'a',b:'b'}]},a,0,59,bodyGeometry,clipPose);assert.deepEqual(a[0].contacts[0].target,a[1].contacts[0].target)});

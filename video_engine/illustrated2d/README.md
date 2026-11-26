@@ -33,3 +33,6 @@ Master rig secondary breathing/lean and authored reaction pulse; `groupPerforman
 
 ## Locomotion and gesture timing
 The director now compiles walking tracks into a path-distance velocity profile with acceleration and braking, preserves polyline waypoints, computes alternating world-space foot targets and landing cues, and uses the same inverse-kinematics body for draw and prop anchors. Moderate horizontal test path preserved endpoints and planted feet; very rapid or large vertical paths can still exceed reach. Gesture anticipation applies only to selected unkeyed, non-contact gestures; explicit animation remains authoritative. No new render gate. Full raster/visual quality still needs review; no paid render dispatched.
+
+## Choreographed action library
+23 additional timed master-rig clips with interpolated hand/head/body channels, optional looping and frame-based Foley. Manual director and explicit timed narrative intents accept clip IDs. `pairActions` coordinates static handshake, high-five and shoulder-touch contacts with reach checks. Prop-related clips still require authored props/contact placements. No general moving-body collision physics. JS checks exercised 2070 poses, shared hand reach and typing cue timing; actual raster review and Node CI not executed. No render dispatched.
