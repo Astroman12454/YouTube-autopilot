@@ -24,7 +24,7 @@ function transitionAlpha(shot,f){
 
 function eventClock(beat,actors,first,last,existing){
  const events=[];const add=(type,frame,source)=>{if(frame>=first&&frame<=last&&!existing.some(e=>e.type===type&&e.source===source&&Math.abs(e.frame-frame)<=2)&&!events.some(e=>e.type===type&&e.source===source&&Math.abs(e.frame-frame)<=2))events.push({type,frame,source});};
- for(const d of beat.doors||[]){const keys=d.keys||[];for(let i=1;i<keys.length;i++)if(Math.abs(keys[i].v-keys[i-1].v)>.05)add("door",first+keys[i-1].f+1,d.id);}
+ for(const d of beat.doors||[]){const keys=d.keys||[];for(let i=1;i<keys.length;i++)if(Math.abs(keys[i].v-keys[i-1].v)>.05){add("door",first+keys[i-1].f+1,d.id);if(keys[i].v<=.05)add("latch",first+keys[i].f,d.id);}}
  for(const t of beat.transfers||[])add("lift",first+t.frame,t.from);
  for(const a of actors){if(a.actionPhases?.length)continue;if(!["walk","run","stairs_up","stairs_down","carry"].includes(a.action)||!a.tracks?.x?.length)continue;if(a.gait){for(const k of a.gait.contacts)add("step",k.frame,a.id);continue;}const interval=15/Math.max(.1,a.actionSpeed||1);for(let t=interval;t<=last-first;t+=interval)add("step",first+Math.round(t),a.id);}
  return events;
