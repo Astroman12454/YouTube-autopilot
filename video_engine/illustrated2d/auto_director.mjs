@@ -18,7 +18,7 @@ function inferIntent(text){
 
 function directNarrative(script,art,stages){
  if(!script?.id||!script.cast||!Array.isArray(script.lines)||!script.lines.length)throw Error("Narrative requires id, cast and timed lines");
- const cast=script.cast,beats=[],coverage=[],locations=new Map();let cursor=0,previousShot="";
+ const cast=script.cast,beats=[],coverage=[],locations=new Map(),orientations=new Map();let cursor=0,previousShot="";
  const assets={...art.assets,...stages.assets};for(const [id,d] of Object.entries(cast))if(!art.cast[d])throw Error("Unknown cast design "+id);
  const require=(condition,message)=>{if(!condition)throw Error(message)};
  const allowed=new Set(["conversation","phone","read","write","drink","sit","walk","reaction","inspect","wait","transfer","diagram","inventory","decision","objectives","establish"]);
@@ -37,7 +37,7 @@ function directNarrative(script,art,stages){
    require(cast[p.id]&&!actors.some(a=>a.id===p.id),"Invalid cast at sentence "+i);
    const old=existing[p.id],pref=p.slot||old||(participants.length===1?"center":j===0?"left":j===1?"right":"center"),slot=stage.slots[pref]&&!used.has(pref)?pref:Object.keys(stage.slots).find(k=>!used.has(k));
    require(slot,"No available stage anchor at sentence "+i);require(!old||old===slot||p.move||intent==="walk","Unexplained relocation at sentence "+i);
-   used.add(slot);existing[p.id]=slot;actors.push({...p,slot,action:p.action||"listen",expression:p.expression||"neutral",facing:p.facing??(j===1?-1:1),view:p.view||(participants.length>1?"threeQuarter":"front")});
+   used.add(slot);existing[p.id]=slot;const key=location+"/"+p.id,oldDirection=orientations.get(key);const facing=p.facing??(participants.length>1?(stage.slots[slot].x<=288?1:-1):(oldDirection?.facing??1)),view=p.view||(participants.length>1?"threeQuarter":oldDirection?.view||"front");orientations.set(key,{facing,view});actors.push({...p,slot,action:p.action||"listen",expression:p.expression||"neutral",facing,view});
   }
   locations.set(location,existing);
   const a=actors.find(p=>p.id===primary),other=actors.find(p=>p.id===secondary);

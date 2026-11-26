@@ -1,0 +1,48 @@
+function restoreScene(beat,memory,visible){
+ const props=(beat.props||[]).map(p=>({...p})),doors=(beat.doors||[]).map(d=>({...d}));
+ const forgotten=new Set(beat.forget||[]);
+ for(const id of forgotten)memory.delete(id);
+ for(const [id,entry] of memory){
+  if(entry.kind==="prop"){
+   const i=props.findIndex(p=>p.id===id);
+   if(i>=0){props[i]={...entry.spec,...props[i],persistent:props[i].persistent??true};}
+   else if(!entry.spec.holder||visible.has(entry.spec.holder))props.push({...entry.spec});
+  }else{
+   const i=doors.findIndex(d=>d.id===id);
+   if(i>=0)doors[i]={...entry.spec,...doors[i],persistent:doors[i].persistent??true};
+   else doors.push({...entry.spec});
+  }
+ }
+ return {...beat,props,doors};
+}
+
+function rememberScene(beat,stage,memory,frame,at,resolveHand){
+ for(const [kind,items] of [["prop",beat.props||[]],["door",beat.doors||[]]]){
+  for(const item of items){
+   if(item.persistent===false){memory.delete(item.id);continue;}
+   if(!item.persistent)continue;
+   const layer=stage.layers.find(l=>l.id===item.id);
+   if(!layer){memory.delete(item.id);continue;}
+   const final=at(layer,frame);
+   if(kind==="prop"){
+    const {tracks,from,to,...spec}=final;
+    if(spec.holder&&resolveHand){const point=resolveHand(spec.holder,spec.side||"right");if(point){spec.x=point[0];spec.y=point[1];}}
+    memory.set(item.id,{kind,spec:{...spec,persistent:true}});
+   }else{
+    const {keys,tracks,actor,contactFrom,contactTo,fadeIn,fadeOut,from,to,...spec}=final;
+    memory.set(item.id,{kind,spec:{...spec,persistent:true,keys:[{f:0,v:final.open??0}]}});
+   }
+  }
+ }
+}
+
+function continueActor(actor,previous,first,length,at){
+ if(!previous||previous.end!==first-1||previous.slot!==actor.slot)return actor;
+ const before=at(previous.pose,first-1);
+ const out={...actor};
+ if(before.action===out.action&&["idle","talk","listen","look"].includes(out.action)&&!Object.keys(out.tracks||{}).length)out.actionStart=before.actionStart??first;
+ if(before.expression!==out.expression&&before.expression&&out.expression&&out.expressionMix===undefined&&!out.tracks?.expression&&!out.tracks?.expressionMix&&!out.nextExpression){out.expressionFrom=before.expression;out.expressionStart=first;out.expressionFrames=Math.min(10,Math.max(1,length-1));}
+ if(before.action!==out.action&&length>1){out.transitionFrom={...before,transitionFrom:undefined,atFrame:first-1};out.transitionFrames=Math.min(12,length-1);out.transitionStart=first;}
+ return out;
+}
+export {restoreScene,rememberScene,continueActor};
