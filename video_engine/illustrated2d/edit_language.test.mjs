@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {fitCamera,clipCamera,groupCamera,transitionAlpha,eventClock} from './edit_language.mjs';
+test('camera fits horizontal and vertical subject bounds',()=>{const c=fitCamera(250,420,163.2,212.4,.86);assert.ok(c.zoom*163.2<=576);assert.ok(c.zoom*212.4<=1024);assert.ok(clipCamera({x:0,y:0,zoom:4}).x>=72)});
+test('group framing includes distinct characters',()=>{const c=groupCamera([{x:160,y:430,scale:1.2},{x:423,y:435,scale:1.2}]);assert.ok(c.zoom<1.3);assert.ok(c.x>160&&c.x<423)});
+test('dip transition consumes no extra narrative frames',()=>{const s={a:20,b:79,transition:{kind:'dip',frames:6}};assert.equal(transitionAlpha(s,20),1);assert.equal(transitionAlpha(s,26),0)});
+test('scene sound cues follow action frame and avoid near duplicate events',()=>{const e=eventClock({doors:[{keys:[{f:0,v:0},{f:15,v:1}]}],transfers:[{frame:30}]},[{action:'walk',tracks:{x:[{f:0,v:0},{f:59,v:100}]}}],0,59,[{type:'lift',frame:30}]);assert.ok(e.some(x=>x.type==='door'));assert.ok(e.some(x=>x.type==='step'));assert.ok(!e.some(x=>x.type==='lift'))});
