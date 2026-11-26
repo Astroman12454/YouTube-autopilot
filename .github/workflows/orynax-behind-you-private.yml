@@ -1,0 +1,86 @@
+name: ORYNAX — Behind You private production
+on:
+  push:
+    branches: [main]
+    paths:
+      - preproduction/illustrated2d-behind-you-start.json
+permissions:
+  contents: read
+concurrency:
+  group: orynax-illustrated2d-private
+  cancel-in-progress: false
+jobs:
+  produce:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ORYNAX_PUBLISH_ENABLED: 'NO'
+      ORYNAX_MANUAL_RELEASE_AUTHORIZED: 'NO'
+      CLOUDINARY_UPLOAD_ENABLED: 'NO'
+      IMAGE_BUDGET_USD: '0'
+      ORYNAX_RENDER_MAX_SECONDS: '720'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact owner-approved private episode
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          assert json.loads(Path("preproduction/illustrated2d-behind-you-start.json").read_text()) == {"episode":"behind-you-orynax-01-en","confirm":"INICIAR","publish":False}
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compile all scene resources before generating voice
+        run: node video_engine/illustrated2d/prepare.mjs video_engine/illustrated2d/behind-you.narrative.json /tmp/orynax-preflight
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/orynax/models
+          key: orynax-kokoro-local-v1
+      - name: Install minimal CPU audio dependencies
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          fi
+          python -m pip install --disable-pip-version-check 'numpy<3' 'PyYAML<7' 'kokoro-onnx>=0.4,<1'
+      - name: Generate new original voice and score
+        timeout-minutes: 5
+        run: python -m video_engine.illustrated2d.missing_caller_audio video_engine/illustrated2d/behind-you.narrative.json /tmp/orynax-audio --episode behind-you-orynax-01-en --music-style dread
+      - name: Compile final measured narration clock
+        run: node video_engine/illustrated2d/prepare.mjs /tmp/orynax-audio/timed.narrative.json /tmp/orynax-film
+      - name: Install native CPU canvas
+        working-directory: video_engine/illustrated2d
+        run: npm install --no-audit --no-fund
+      - name: Render one full private episode
+        timeout-minutes: 12
+        run: |
+          mkdir -p /tmp/orynax-delivery
+          set -o pipefail
+          node video_engine/illustrated2d/render.mjs /tmp/orynax-film/project.json /tmp/orynax-delivery/visual.mp4 INICIAR | tee /tmp/orynax-delivery/render-profile.jsonl
+      - name: Mix voice music and synchronized Foley
+        run: |
+          set -o pipefail
+          python -m video_engine.illustrated2d.finish --visual /tmp/orynax-delivery/visual.mp4 --voice /tmp/orynax-audio/voice.wav --music /tmp/orynax-audio/music.wav --events /tmp/orynax-film/events.json --output /tmp/orynax-delivery/ORYNAX-behind-you.mp4 | tee /tmp/orynax-delivery/audio-profile.jsonl
+          ffprobe -v error -show_streams -show_format /tmp/orynax-delivery/ORYNAX-behind-you.mp4 > /tmp/orynax-delivery/media-report.txt
+      - name: Deliver private video and available intermediate files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORYNAX-BEHIND-YOU-PRIVATE-${{ github.run_id }}
+          path: |
+            /tmp/orynax-delivery/ORYNAX-behind-you.mp4
+            /tmp/orynax-delivery/*profile.jsonl
+            /tmp/orynax-delivery/media-report.txt
+            /tmp/orynax-audio/voice.wav
+            /tmp/orynax-audio/music.wav
+            /tmp/orynax-audio/timed.narrative.json
+            /tmp/orynax-film/project.json
+            /tmp/orynax-film/events.json
+            /tmp/orynax-film/sentence-coverage.json
+          retention-days: 14
+          if-no-files-found: warn
