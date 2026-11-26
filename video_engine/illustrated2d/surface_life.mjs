@@ -16,10 +16,11 @@ function surfaceState(line){
  if(line.surfaceMotion===false)return {disabled:true};
  if(line.surfaceMotion&&typeof line.surfaceMotion==='object')return {...line.surfaceMotion};
  const t=line.text||'',out={};
- if(/\b(?:no rain|not raining|never rains|without rain)\b/i.test(t))return out;
+ if(/\b(?:no rain|not raining|without rain)\b/i.test(t))out.rain=false;
  if(/\b(?:rain stops|rain stopped|stops raining|stopped raining)\b/i.test(t))out.rain=false;
- else if(/\b(?:rain|raining|raindrops|downpour)\b/i.test(t))out.rain=true;
- if(/\b(?:wind|breeze|draught|draft)\b/i.test(t)&&! /\b(?:no wind|without wind)\b/i.test(t))out.wind=.8;
+ else if(out.rain!==false&&/\b(?:rain|raining|raindrops|downpour)\b/i.test(t)&&! /\b(?:never rains|imagines? rain|might rain|could rain|will rain)\b/i.test(t))out.rain=true;
+ if(/\b(?:wind (?:stops|stopped|dies down|died down)|no wind|without wind)\b/i.test(t))out.wind=0;
+ else if(/\b(?:wind|breeze|draught|draft)\b/i.test(t))out.wind=.8;
  if(/\b(?:train|carriage) (?:stops?|stopped|comes? to a stop|came to a stop)\b/i.test(t))out.trainMoving=false;
  else if(/\b(?:train|carriage) (?:moves?|moved|pulls? away|pulled away|speeds? up|sped up|rolls?|rolled)\b/i.test(t))out.trainMoving=true;
  if(/\b(?:tv|television) (?:turns?|turned|switches?|switched) off\b/i.test(t))out.screenOn=false;
@@ -46,7 +47,7 @@ function drawSurfaceLife(g,asset,f,state={},lightLevel=1){
  });
  // Curtains are drawn with a fixed rail and progressively displaced folds, not rigid translation.
  for(const [i,[x,y,w,h,side]] of (profile.curtains||[]).entries()){
-  const amp=state.wind===undefined?1.5:2+state.wind*10,sway=(u)=>side*amp*u*u*Math.sin(t*1.15+i*1.7+u*1.5);
+  const amp=state.wind===undefined?1.5:state.wind*12,sway=(u)=>side*amp*u*u*Math.sin(t*1.15+i*1.7+u*1.5);
   const top=x,bottom=x+sway(1),gr=g.createLinearGradient(x,y,x+w,y);gr.addColorStop(0,'#22292c');gr.addColorStop(.38,'#3e484a');gr.addColorStop(.62,'#2d3437');gr.addColorStop(1,'#20272a');
   g.beginPath();g.moveTo(top,y);g.lineTo(top+w,y);g.bezierCurveTo(top+w+sway(.35),y+h*.32,top+w+sway(.75),y+h*.72,bottom+w,y+h);g.quadraticCurveTo(bottom+w*.5,y+h+3,bottom,y+h);g.bezierCurveTo(top+sway(.75),y+h*.72,top+sway(.35),y+h*.32,top,y);g.closePath();g.fillStyle=gr;g.fill();
   for(let k=1;k<5;k++){const px=x+w*k/5;g.beginPath();g.moveTo(px,y+2);g.bezierCurveTo(px+sway(.35),y+h*.32,px+sway(.75),y+h*.72,px+sway(1),y+h-2);g.strokeStyle=k%2?'rgba(144,158,155,.20)':'rgba(10,18,22,.39)';g.lineWidth=k%2?1.3:2;g.stroke();}
