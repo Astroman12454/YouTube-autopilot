@@ -74,7 +74,7 @@ jobs:
       - name: Prepare licensed local Foley recordings
         run: python -m video_engine.illustrated2d.prepare_recorded_foley /tmp/orynax-recorded-foley
       - name: Compile final measured narration clock
-        run: node video_engine/illustrated2d/prepare.mjs /tmp/orynax-audio/timed.narrative.json /tmp/orynax-film
+        run: node video_engine/illustrated2d/prepare.mjs /tmp/orynax-audio/timed.narrative.json /tmp/orynax-film /tmp/orynax-audio/dialogue.json
       - name: Install native CPU canvas
         working-directory: video_engine/illustrated2d
         run: npm install --no-audit --no-fund
@@ -104,6 +104,7 @@ jobs:
             /tmp/orynax-audio/voice.wav
             /tmp/orynax-audio/music.wav
             /tmp/orynax-audio/timed.narrative.json
+            /tmp/orynax-audio/dialogue.json
             /tmp/orynax-film/project.json
             /tmp/orynax-film/events.json
             /tmp/orynax-film/sentence-coverage.json
