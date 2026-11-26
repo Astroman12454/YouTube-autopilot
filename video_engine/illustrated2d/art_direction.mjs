@@ -28,7 +28,7 @@ function mixColor(hex,tint,amount){
 function litCast(c,lighting){
  if(!lighting)return c;const k=lighting.strength??.15;
  const out={...c,lightDirection:lighting.direction??-1};
- if(c.horror){const strength=Math.max(.03,Math.min(.55,k));for(const name of ['skin','shirt','highlight'])if(c[name])out[name]=mixColor(c[name],lighting.key,strength*.65);for(const name of ['shade','dark','pants'])if(c[name])out[name]=mixColor(c[name],lighting.fill,.16+(1-strength)*.15);return out;}
+ if(c.horror){const strength=Math.max(.01,Math.min(.55,k));out.lightIntensity=Math.min(1,strength/.30);const ambient=Math.max(.02,Math.min(.2,lighting.ambient??.07)),darkening=Math.max(0,.20-strength-ambient*.45)*1.8;for(const name of ['skin','shirt','highlight'])if(c[name])out[name]=mixColor(mixColor(c[name],lighting.key,strength*.65),lighting.fill,darkening);for(const name of ['shade','dark','pants'])if(c[name])out[name]=mixColor(c[name],lighting.fill,.16+(1-strength)*.15);return out;}
  for(const name of ["skin","shirt","highlight"])if(c[name])out[name]=mixColor(c[name],lighting.key,k);
  for(const name of ["shade","dark","pants"])if(c[name])out[name]=mixColor(c[name],lighting.fill,k*.7);
  return out;
