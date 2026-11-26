@@ -10,7 +10,7 @@ function artProfiles(){
 
 function lightingFor(stage,override){
  const moods={study:{key:"#ffe6b8",fill:"#658ca5",strength:.19,direction:-1,ambient:.10},bedroom:{key:"#e9c59e",fill:"#547ba4",strength:.13,direction:1,ambient:.13},interview:{key:"#e2f2f6",fill:"#7298ac",strength:.20,direction:-1,ambient:.08},hallway:{key:"#f5e5bc",fill:"#8295a6",strength:.17,direction:1,ambient:.08},street:{key:"#efc98b",fill:"#59799e",strength:.18,direction:-1,ambient:.14},city_day:{key:"#fff2c9",fill:"#91bfcd",strength:.24,direction:-1,ambient:.04},city_night:{key:"#f3d99f",fill:"#536d9e",strength:.18,direction:1,ambient:.14},market:{key:"#f7f7e8",fill:"#9bbfc8",strength:.19,direction:-1,ambient:.04},default:{key:"#fff0d6",fill:"#829bac",strength:.15,direction:-1,ambient:.05}};
- return {...(moods[stage]||moods.default),...(override||{})};
+ const variant={study_night:{key:'#e7cb9a',fill:'#536f95',strength:.20,direction:-1,ambient:.14},interview_warm:{...moods.interview,key:'#f0dfbd',fill:'#85949b'},hallway_old:{...moods.hallway,key:'#e8d5b0',fill:'#8c958a'},street_night:{key:'#e8cf94',fill:'#50698b',strength:.21,direction:-1,ambient:.14}};return {...(moods[stage]||variant[stage]||moods.default),...(override||{})};
 }
 
 function mixColor(hex,tint,amount){

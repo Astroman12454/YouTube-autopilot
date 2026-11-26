@@ -22,7 +22,7 @@ function drawMasterHead(g,a,c,f){
  if(c.hairStyle==="long")path([M(-31,-17),Q(-38,7,-30,40),Q(-19,45,-13,31),L(18,29),Q(22,44,31,42),Q(39,5,30,-18),Z],hair);
  if(!back){const near=turn<0?1:-1;ellipse(near*31,2,6,10,shade);if(!profile)ellipse(-near*31,2,6*(1-Math.abs(turn)*.55),10,skin);}else{ellipse(-31,2,5,9,shade);ellipse(31,2,5,9,shade);}
  const lightDir=c.lightDirection??-1;const grad=g.createLinearGradient(26*lightDir,-34,-30*lightDir,32);grad.addColorStop(0,skin);grad.addColorStop(.75,skin);grad.addColorStop(1,shade);
- path([M(-32,-8),C(-32,-33,-17,-43,0,-43),C(21,-43,33,-27,33,-5),Q(33+Math.max(0,turn)*7,1,33+Math.max(0,turn)*7,7),Q(31,12,32,16),C(33,20,23+turn*6,35,turn*8,37),C(-23+turn*5,35,-33,16,-32,-8),Z],back?hair:grad,edge,.65);
+ path([M(-32,-8),C(-32,-33,-17,-43,0,-43),C(21,-43,33,-27,33,-5),Q(33+Math.max(0,turn)*7,1,33+Math.max(0,turn)*7,7),Q(31,12,32,16),C(33,20,23+turn*6,35,turn*8,37),C(-23+turn*5,35,-32,20,-32,16),Q(-31,12,-33+Math.min(0,turn)*7,7),Q(-33+Math.min(0,turn)*7,1,-32,-8),Z],back?hair:grad,edge,.65);
  if(back){path([M(-25,-15),Q(-7,-39,19,-29),Q(27,-25,27,-13)],null,highlight,1.1);if(c.hairStyle==="long")ellipse(0,-41,13,12,hair);hairDetails(g,c,turn,true);g.restore();return;}
  if(c.hairStyle==="long"){path([M(-32,-4),Q(-38,-25,-21,-39),Q(4,-53,24,-36),Q(36,-27,32,-5),L(24,-16),Q(13,-20,5,-29),Q(-12,-12,-25,-14),L(-30,8),Z],hair);ellipse(-10,-43,12,10,hair)}
  else if(c.hairStyle==="swept")path([M(-32,-3),Q(-37,-31,-17,-40),Q(13,-48,30,-29),L(32,-9),Q(18,-24,9,-24),Q(-5,-18,-21,-22),L(-29,-3),Z],hair);
