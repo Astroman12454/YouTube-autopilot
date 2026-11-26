@@ -1,9 +1,10 @@
 function compileActionSequence(sequence,first,n,supported,expressions){
  if(sequence===undefined)return null;
  if(!Array.isArray(sequence)||!sequence.length||sequence.length>16)throw Error("Action sequence needs 1–16 phases");
- const rootMotion=new Set(["walk","run","stairs_up","stairs_down","carry","enter_vehicle","exit_vehicle"]);
+ const rootMotion=new Set(["enter_vehicle","exit_vehicle"]);
  let cursor=0;return sequence.map((q,i)=>{
- if(!Number.isInteger(q.frames)||q.frames<2||!supported.has(q.action)||rootMotion.has(q.action))throw Error("Invalid stationary action phase "+i);
+ if(!Number.isInteger(q.frames)||q.frames<2||!supported.has(q.action)||rootMotion.has(q.action))throw Error("Invalid action phase "+i);
+ if(q.facing!==undefined&&![1,-1].includes(q.facing))throw Error("Invalid phase facing");if(q.view!==undefined&&!["front","threeQuarter","profile","back"].includes(q.view))throw Error("Invalid phase view");
  if(q.expression!==undefined&&!expressions.has(q.expression))throw Error("Unknown phase expression");
  if(q.speed!==undefined&&(!Number.isFinite(q.speed)||q.speed<.25||q.speed>3))throw Error("Invalid phase speed");
  if(q.seated!==undefined&&typeof q.seated!=="boolean")throw Error("Invalid phase seated state");
@@ -20,6 +21,7 @@ function sequenceActor(actor,f,index){
  const a={...actor,action:q.action,actionStart:q.start,actionSpeed:q.speed??actor.actionSpeed??1,actionPhases:undefined,actionSequence:undefined};
  if(i>0){delete a.transitionFrom;delete a.expressionFrom;}
  if(q.expression!==undefined)a.expression=q.expression;
+ if(q.facing!==undefined)a.facing=q.facing;if(q.view!==undefined)a.view=q.view;if(q.gait)a.gait=q.gait;else delete a.gait;
  if(q.lookAt!==undefined)a.lookAt=q.lookAt;
  if(q.seated!==undefined){a.seated=q.seated;a.sitAmount=q.seated?1:0;}
  return a;
@@ -44,7 +46,7 @@ function sequencePose(actor,f,pose,blend){
 function sequenceSounds(actors,first,last,existing,clipEvents){
  const events=[];
  for(const a of actors){if(!a.actionPhases?.length){events.push(...clipEvents([a],first,last,[...existing,...events]));continue;}
- for(const q of a.actionPhases){events.push(...clipEvents([sequenceActor(a,q.start)],q.start,q.end,[...existing,...events]));}}
+ for(const q of a.actionPhases){events.push(...clipEvents([sequenceActor(a,q.start)],q.start,q.end,[...existing,...events]));for(const k of q.gait?.contacts||[])if(![...existing,...events].some(e=>e.type==="step"&&e.source===a.id&&Math.abs(e.frame-k.frame)<=2))events.push({type:"step",frame:k.frame,source:a.id});}}
  return events;
 }
 export {compileActionSequence,sequenceActor,sequencePose,sequenceSounds};

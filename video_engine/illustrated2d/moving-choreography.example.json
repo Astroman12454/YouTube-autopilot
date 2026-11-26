@@ -1,0 +1,90 @@
+{
+  "id": "moving-object-choreography",
+  "cast": {
+    "a": "analyst"
+  },
+  "beats": [
+    {
+      "frames": 240,
+      "stage": "hallway",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "left",
+          "action": "idle",
+          "actionSequence": [
+            {
+              "frames": 35,
+              "action": "reach",
+              "facing": 1
+            },
+            {
+              "frames": 135,
+              "action": "carry",
+              "destination": "right"
+            },
+            {
+              "frames": 35,
+              "action": "reach"
+            },
+            {
+              "frames": 35,
+              "action": "listen",
+              "facing": -1,
+              "view": "threeQuarter"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "letter",
+          "asset": "prop_letter",
+          "x": 180,
+          "y": 560,
+          "w": 35,
+          "h": 45,
+          "persistent": true
+        }
+      ],
+      "objectActions": [
+        {
+          "kind": "pick_up",
+          "actor": "a",
+          "prop": "letter",
+          "frame": 20
+        },
+        {
+          "kind": "put_down",
+          "actor": "a",
+          "prop": "letter",
+          "frame": 190,
+          "point": [
+            463,
+            560
+          ]
+        }
+      ],
+      "shots": [
+        {
+          "frames": 240,
+          "focus": "a",
+          "framing": "full",
+          "movement": "follow"
+        }
+      ]
+    },
+    {
+      "frames": 30,
+      "stage": "hallway",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "right",
+          "action": "listen",
+          "facing": -1
+        }
+      ]
+    }
+  ]
+}
