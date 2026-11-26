@@ -2,26 +2,32 @@ function directMontage({frames:n,intent,primary,secondary,insert,actors=[],sound
  const opts=line.montage||{},min=opts.minFrames??21;
  if(!Number.isInteger(min)||min<15||min>90)throw Error("Invalid montage minimum");
  const one=(focus,framing,role,extra={})=>({focus,framing,role,movement:"hold",follow:focus!=="wide",...extra});
- const group=()=>one("wide","full","establish",{group:[primary,secondary],follow:true});
+ const group=()=>one("wide","full","establish",{group:actors.map(a=>a.id),follow:true});
  const timeline=(cuts)=>{let p=0;return cuts.map(({at,...shot},i)=>{const end=i===cuts.length-1?n:cuts[i+1].at;const frames=end-at;if(at!==p||frames<1)throw Error("Invalid montage coverage");p=end;return {...shot,frames};});};
  const use=(segments)=>{const cuts=segments.map(([at,shot])=>({at,...shot}));if(cuts.some((c,i)=>i&&c.at-cuts[i-1].at<min)||n-cuts.at(-1).at<min)return null;return timeline(cuts);};
  const a=actors.find(a=>a.id===primary),b=actors.find(a=>a.id===secondary);
  const reaction=(id,kind="portrait")=>one(id,kind,"reaction",{composition:{lead:0,headroom:.05}});
  if(intent==="conversation"&&a&&b){
- const turns=(line.groupPerformance?.turns||[]).filter(t=>t.speaker===primary||t.speaker===secondary);
- const firstSpeaker=turns[0]?.speaker||primary,listener=firstSpeaker===primary?secondary:primary;
+ const turns=(line.groupPerformance?.turns||[]).filter(t=>actors.some(a=>a.id===t.speaker)).sort((a,b)=>a.from-b.from);
+ if(turns.length){
+  const speakerShot=id=>one(id,"medium","dialogue_turn",{composition:{lookToward:actors.find(q=>q.id!==id)?.id,lead:.12,headroom:.06}});
+  const boundaries=[0,...new Set(turns.filter(t=>t.from>0&&t.from<n).map(t=>t.from))].sort((a,b)=>a-b);
+  if(boundaries.some((f,i)=>(boundaries[i+1]??n)-f<min))return [{...group(),role:"dialogue_group_short_turns",frames:n}];
+  return boundaries.map((from,i)=>{const speaker=turns.find(t=>t.from===from)?.speaker;return {...(speaker?speakerShot(speaker):group()),frames:(boundaries[i+1]??n)-from};});
+ }
+ const firstSpeaker=primary,listener=secondary;
  const dialogue=(id,other)=>one(id,"medium","dialogue",{composition:{lookToward:other,lead:.14,headroom:.06}});
  if(n>=min*3){
  const turn=turns.find(t=>t.from>=min&&t.from<=n-min&&t.speaker!==firstSpeaker);
  const trigger=(line.emotionalEvents||[]).find(e=>e.actors?.includes(listener)&&Number.isInteger(e.from));
  const second=Math.max(min,Math.min(n-min*2,Math.round(n*.24)));
  const third=Math.max(second+min,Math.min(n-min,turn?.from??(trigger?trigger.from+Math.min(trigger.attack??8,8):Math.round(n*.68))));
- const opener=previousShot.startsWith(firstSpeaker+"/")?group():dialogue(firstSpeaker,listener);
+ const opener=actors.length>2||b.action&&b.action!=="listen"||previousShot.startsWith(firstSpeaker+"/")?group():dialogue(firstSpeaker,listener);
  const middle=opener.group?dialogue(firstSpeaker,listener):group();
- return use([[0,opener],[second,middle],[third,turn?dialogue(turn.speaker,turn.speaker===primary?secondary:primary):reaction(listener)]])||[ {...dialogue(firstSpeaker,listener),frames:n} ];
+ return use([[0,opener],[second,middle],[third,turn?dialogue(turn.speaker,turn.speaker===primary?secondary:primary):reaction(listener,b.action&&b.action!=="listen"?"medium":"portrait")]])||[ {...dialogue(firstSpeaker,listener),frames:n} ];
  }
- if(n>=min*2){const cut=Math.max(min,Math.min(n-min,Math.round(n*.6)));return use([[0,dialogue(firstSpeaker,listener)],[cut,reaction(listener)]]);}
- return [{...dialogue(firstSpeaker,listener),frames:n}];
+ if(n>=min*2){const cut=Math.max(min,Math.min(n-min,Math.round(n*.6)));return use([[0,actors.length>2||b.action&&b.action!=="listen"?group():dialogue(firstSpeaker,listener)],[cut,reaction(listener,b.action&&b.action!=="listen"?"medium":"portrait")]]);}
+ return [{...(actors.length>2||b.action&&b.action!=="listen"?group():dialogue(firstSpeaker,listener)),frames:n}];
  }
  if(insert&&n>=min*2){
  const cue=sounds.find(s=>["lift","paper","pen","sip","tap"].includes(s.type)),hit=cue?.frame??Math.round(n*.35);
