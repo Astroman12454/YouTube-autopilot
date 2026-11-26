@@ -46,7 +46,7 @@ function motionAccent(p,a,f){
   out.gaitWeight=weight;
  }
  const actions={reach:16,offer:20,receive:16,point:18,open:22,inspect:18};
- if(actions[action]&&a.rightHand===undefined&&!a.tracks?.rightHand&&!a.rightWorldTarget&&!a.contacts?.some(c=>c.side==="right")){
+ if(actions[action]&&!a.occupiedHands?.includes("right")&&a.rightHand===undefined&&!a.tracks?.rightHand&&!a.rightWorldTarget&&!a.contacts?.some(c=>c.side==="right")){
   const duration=actions[action],u=Math.max(0,Math.min(1,t/duration));const k=u<.22?-.12*Math.sin(Math.PI*u/.22):((u-.22)/.78)**2*(3-2*(u-.22)/.78);
   const h=p.rightHand||[55,118];out.rightHand=[55+(h[0]-55)*k,118+(h[1]-118)*k];
  }
