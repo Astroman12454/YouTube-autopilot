@@ -1,13 +1,23 @@
 import {resolveWordCue} from './word_clock.mjs';
 const RULES=[
-["scroll_phone",/\b(?:scrolls?|scrolling|swipes?) (?:through|on) (?:the|a|his|her|your) (?:phone|messages|screen)\b/],
-["turn_page",/\b(?:turns?|turning|flips?) (?:the|a|another) page\b/],
-["drop_object",/\b(?:drops?|dropping) (?:the|a|his|her|your) (?:phone|book|letter|mug|box|object)\b/],
-["nod",/\b(?:nods?|nodding)(?: (?:slowly|in agreement|his head|her head|your head))?\b/],
-["shake_head",/\b(?:shakes?|shaking) (?:his|her|your|their|the) head\b/],
-["cover_mouth",/\b(?:covers?|covering) (?:his|her|your|their) mouth\b/],
-["search_pocket",/\b(?:searches?|searching|checks?|checking) (?:his|her|your|their) pockets?\b/],
-["facepalm",/\b(?:facepalms?|facepalming)\b/]
+["scroll_phone",/\b(?:scrolls?|scrolled|scrolling|swipes?|swiped) (?:through|on) (?:the|a|his|her|your) (?:phone|messages|screen)\b/],
+["turn_page",/\b(?:turns?|turned|turning|flips?|flipped) (?:the|a|another) page\b/],
+["drop_object",/\b(?:drops?|dropping|dropped) (?:the|a|his|her|your) (?:phone|book|letter|mug|box|object)\b/],
+["nod",/\b(?:nods?|nodding|nodded)(?: (?:slowly|in agreement|his head|her head|your head))?\b/],
+["shake_head",/\b(?:shakes?|shaking|shook) (?:his|her|your|their|the) head\b/],
+["cover_mouth",/\b(?:covers?|covering|covered) (?:his|her|your|their) mouth\b/],
+["search_pocket",/\b(?:searches?|searched|searching|checks?|checked|checking) (?:his|her|your|their) pockets?\b/],
+["facepalm",/\b(?:facepalms?|facepalming|facepalmed)\b/],
+["rub_eyes",/\b(?:rubs?|rubbed|rubbing) (?:his|her|their|your) eyes\b/],
+["cross_arms",/\b(?:crosses|crossed|crossing) (?:his|her|their|your) arms\b/],
+["hands_on_hips",/\b(?:puts?|placed|places?) (?:his|her|their|your) hands on (?:his|her|their|your) hips\b/],
+["yawn",/\b(?:yawns?|yawned|yawning)\b/],
+["stretch",/\b(?:stretches|stretched|stretching) (?:his|her|their|your) arms\b/],
+["crouch",/\b(?:crouches|crouched|crouching) down\b/],
+["kneel",/\b(?:kneels?|knelt|kneeling) down\b/],
+["lie_down",/\b(?:lies|lay|lying) down\b/],
+["stand_up",/\b(?:stands?|stood|standing) up\b/],
+["check_watch",/\b(?:checks?|checked|checking) (?:his|her|their|your) watch\b/]
 ];
 function inferredVisualActions(text){const t=text.toLowerCase().replace(/[’]/g,"'");return RULES.filter(([,r])=>r.test(t)).map(([id])=>id);}
 
@@ -26,7 +36,7 @@ function objectRecipe(intent,line,a,pos,n,prop){
  }
  if(intent==="drop_object"){
  const catalog={phone:["prop_phone",29,51,"plastic"],book:["prop_book",63,48,"paper"],letter:["prop_letter",52,68,"paper"],mug:["prop_mug",44,40,"glass"],box:["prop_box",50,45,"wood"]};
- const matched=line.text.toLowerCase().match(/\b(?:drops?|dropping) (?:the|a|his|her|your) (phone|book|letter|mug|box|object)\b/)?.[1],entry=catalog[matched];
+ const matched=line.text.toLowerCase().match(/\b(?:drops?|dropping|dropped) (?:the|a|his|her|your) (phone|book|letter|mug|box|object)\b/)?.[1],entry=catalog[matched];
  const asset=line.asset||entry?.[0];if(!asset)throw Error("Drop requires an identified object");
  const w=(line.objectSize?.[0]??entry?.[1]??40)*scale,h=(line.objectSize?.[1]??entry?.[2]??40)*scale;
  const id=prop("featured_dropped_object",asset,{holder:a.id,side:"right",w,h,persistent:true});
