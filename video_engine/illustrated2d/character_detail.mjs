@@ -8,7 +8,12 @@ function drawDetailedHand(g,l,c,side){
  else if(mode==="grip"||mode==="fist"){path([M(-6,-5),Q(0,-7,5,-4),Q(10,-2,9,5),Q(8,10,3,11),L(-4,10),Q(-10,8,-8,2),Z],gr);for(let i=0;i<3;i++)path([M(-2+i*3,3),Q(-1+i*3,6,-2+i*3,8)],null,shade,.65);path([M(-6,-1),Q(0,-1,1,4),Q(-1,7,-5,5)],skin,shade,.7);}
  else if(mode==="pinch"){path([M(-5,-5),Q(1,-6,5,-3),L(6,7),Q(3,13,-1,11),L(-6,5),Q(-10,1,-7,-1),Q(-5,-2,-2,3),L(0,5),L(3,1),Q(4,-1,6,1)],gr);path([M(0,6),Q(2,8,4,5)],null,shade,.8);}
  else if(mode==="open"){path([M(-5,-5),L(4,-5),Q(7,-3,7,1),L(12,7),Q(13,10,10,10),L(6,6),L(7,15),Q(6,18,4,15),L(3,9),L(2,19),Q(0,22,-2,19),L(-2,9),L(-4,16),Q(-7,18,-7,15),L(-5,6),L(-9,10),Q(-12,9,-10,6),L(-5,-5),Z],gr);path([M(-5,1),Q(0,3,5,2),M(-2,5),L(1,8)],null,shade,.6);}
- else{path([M(-5,-5),Q(0,-6,5,-4),L(7,2),Q(10,4,7,7),L(5,12),Q(4,14,2,12),Q(0,15,-2,12),Q(-4,14,-5,11),Q(-8,11,-8,8),L(-7,3),Z],gr);for(let i=0;i<3;i++)path([M(-4+i*3,6),L(-4+i*3,11)],null,shade,.55);path([M(5,-1),Q(1,1,3,5)],null,shade,.8);}
+ else{const curl=Math.max(0,Math.min(1,l.curl??.45)),tip=15-4*curl;
+ path([M(-5,-5),Q(0,-6,5,-4),L(7,2),Q(10,4,7,7),L(5,tip-2),Q(4,tip+1,2,tip-1),Q(0,tip+2,-2,tip),Q(-4,tip+1,-5,tip-1),Q(-8,tip-1,-8,8),L(-7,3),Z],gr);
+ for(let i=0;i<3;i++){const x=-4+i*3;path([M(x,6),Q(x+.7,8+curl,x,tip-1)],null,shade,.55);}
+ path([M(5,-1),Q(1,1,3,5)],null,shade,.8);
+ if(c.handDetail!==false){path([M(-3,-3),Q(0,-1,3,-3)],null,shade,.45);path([M(-3,5),Q(0,7,2,5)],null,shade,.45);}
+ }
  g.restore();
 }
 
@@ -45,11 +50,11 @@ function garmentDetails(g,b,a,c){
  const flex=Math.min(1,Math.abs(a.bodyLean||0)/45+(a.sitAmount||0)*.4);
  for(const side of [-1,1]){line([[side*25,79],[side*20,84+flex*4],[side*25,89]],dark,.85);line([[side*22,98],[side*14,100+flex*3]],dark,.7);}
  if(a.view!=="back"){
- if(wardrobe==="sweater"){for(let i=-17;i<=17;i+=4)line([[i,103],[i,109]],dark,.7);}
+ if(wardrobe==="sweater"){for(let i=-17;i<=17;i+=4)line([[i,103],[i,109]],dark,.7);for(let i=-16;i<=16;i+=5)line([[i,58],[i+.8,76],[i,92]],dark,.28);line([[-17,52],[0,55],[17,52]],shirt,.8);}
  else if(wardrobe==="hoodie"){line([[-19,37],[0,51],[19,37]],dark,2);line([[-7,43],[-9,66]],"#d7d7c8",1.1);line([[7,43],[9,66]],"#d7d7c8",1.1);line([[-22,88],[-12,80],[12,80],[22,88],[20,100],[-20,100],[-22,88]],dark,1.1);}
  else if(wardrobe==="tshirt"){line([[-12,34],[0,44],[12,34]],dark,2);line([[-24,105],[24,105]],dark,.85);}
  else if(wardrobe==="suit"){for(let i=0;i<3;i++)dot(3,79+i*9,1.7,"#c0b59d");line([[-25,66],[-12,66]],dark,1.4);}
- else if(wardrobe==="jacket"){for(let i=0;i<5;i++)dot(2,58+i*9,1.15,"#bdb8a4");}
+ else if(wardrobe==="jacket"){for(let i=0;i<5;i++)dot(2,58+i*9,1.15,"#bdb8a4");for(const side of [-1,1]){line([[side*19,43],[side*22,65],[side*20,103]],shirt,.65);line([[side*26,87],[side*15,87],[side*15,93]],dark,.7);}}
  }
  g.restore();
 }
