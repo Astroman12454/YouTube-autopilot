@@ -74,11 +74,48 @@ function drawNoirBody(g,a,c,f,bodyGeometry,faceState,drawHand){
  const b=bodyGeometry(a,f),shirt=c.shirt||'#43494b',dark=c.dark||'#252a2e',pants=c.pants||'#22282b',ink='#111619';
  const poly=(p,col)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fillStyle=col;g.fill()};
  const line=(p,col,w=.8)=>{g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.strokeStyle=col;g.lineWidth=w;g.lineJoin='round';g.lineCap='round';g.stroke()};
- const segment=(p,q,w1,w2,col)=>{const dx=q[0]-p[0],dy=q[1]-p[1],n=Math.hypot(dx,dy)||1,x=-dy/n,y=dx/n;const l=(v,w,s)=>[v[0]+x*w*s,v[1]+y*w*s],a=l(p,w1,1),z=l(p,w1,-1),b=l(q,w2,1),d=l(q,w2,-1);const side=c.lightDirection===1?-1:1,gr=g.createLinearGradient(...(side===1?a:z),...(side===1?z:a));gr.addColorStop(0,col);gr.addColorStop(.65,col);gr.addColorStop(1,dark);g.beginPath();g.moveTo(...a);g.quadraticCurveTo((a[0]+b[0])/2+x*.8,(a[1]+b[1])/2+y*.8,...b);g.quadraticCurveTo(q[0],q[1]+1,...d);g.quadraticCurveTo((d[0]+z[0])/2-x*.6,(d[1]+z[1])/2-y*.6,...z);g.closePath();g.fillStyle=gr;g.fill();line([side===1?a:z,side===1?b:d],'#aab2ac30',.7);};
- const arm=(l,name)=>{segment(l.start,l.joint,9,7.8,shirt);segment(l.joint,l.end,7.8,5.8,shirt);const q=l.end.map((v,i)=>v+(l.joint[i]-v)*.15);segment(q,l.end,6.2,5.8,dark);const bend=l.joint;line([[bend[0]-3,bend[1]-2],[bend[0]+4,bend[1]+2]],ink+'85',.7);drawHand(g,l,c,name)};
+ const normal=(p,q)=>{
+  const dx=q[0]-p[0],dy=q[1]-p[1],length=Math.hypot(dx,dy)||1;
+  return [-dy/length,dx/length];
+ };
+ const offset=(p,n,w)=>[p[0]+n[0]*w,p[1]+n[1]*w];
+ const lerp=(p,q,t)=>p.map((v,i)=>v+(q[i]-v)*t);
+ const limb=(l,widths,color)=>{
+  const {start,joint,end}=l,n0=normal(start,joint),n1=normal(joint,end);
+  const outline=side=>{
+   const a=offset(start,n0,widths[0]*side),b=offset(joint,n0,widths[1]*side);
+   const c=offset(joint,n1,widths[1]*side),d=offset(end,n1,widths[2]*side);
+   const softB=lerp(b,a,.18),softC=lerp(c,d,.18);
+   return {a,b,c,d,softB,softC};
+  };
+  const outer=outline(1),inner=outline(-1),lit=c.lightDirection===1?inner:outer,shade=lit===inner?outer:inner;
+  const fill=g.createLinearGradient(...lit.a,...shade.a);
+  fill.addColorStop(0,color);
+  fill.addColorStop(.55,color);
+  fill.addColorStop(1,dark);
+  g.beginPath();g.moveTo(...outer.a);
+  g.lineTo(...outer.softB);
+  g.bezierCurveTo(...outer.b,...outer.c,...outer.softC);
+  g.lineTo(...outer.d);
+  g.quadraticCurveTo(...end,...inner.d);
+  g.lineTo(...inner.softC);
+  g.bezierCurveTo(...inner.c,...inner.b,...inner.softB);
+  g.lineTo(...inner.a);g.closePath();
+  g.fillStyle=fill;g.fill();
+  line([lerp(lit.a,lit.softB,.24),lit.softB],'#aab2ac24',.7);
+  return n1;
+ };
+ const arm=(l,name)=>{
+  const sleeve=c.wardrobe==='hoodie'?1.12:c.wardrobe==='blouse'?.93:1;
+  const n=limb(l,[9.2,7.7,5.8].map(w=>w*sleeve),shirt);
+  const cuff=lerp(l.end,l.joint,.13);
+  poly([offset(cuff,n,6*sleeve),offset(l.end,n,5.8*sleeve),offset(l.end,n,-5.8*sleeve),offset(cuff,n,-6*sleeve)],dark);
+  line([offset(cuff,n,-4.5*sleeve),offset(cuff,n,4.5*sleeve)],'#aab2ac40',.7);
+  drawHand(g,l,c,name);
+ };
  g.save();g.translate(a.x,a.y);g.scale((a.scale??1)*(a.facing===-1?-1:1),a.scale??1);
  if(a.groundShadow!==false){const feet=Object.values(b.legs).map(l=>l.end);g.beginPath();g.ellipse((feet[0][0]+feet[1][0])/2,Math.max(feet[0][1],feet[1][1])+8,30,3,0,0,Math.PI*2);g.fillStyle='#090e1170';g.fill();}
- for(const l of Object.values(b.legs)){segment(l.start,l.joint,13,10,pants);segment(l.joint,l.end,10,7,pants);const [x,y]=l.end;poly([[x-9,y-5],[x+6,y-5],[x+14,y],[x+16,y+5],[x+13,y+8],[x-10,y+8]],ink);line([[x-8,y+6],[x+13,y+6]],'#72797990',.9);line([[x+2,y-3],[x+9,y+1]],'#72797950',.65);}
+ for(const l of Object.values(b.legs)){limb(l,[13,9.5,6.8],pants);const [x,y]=l.end;poly([[x-9,y-5],[x+6,y-5],[x+14,y],[x+16,y+5],[x+13,y+8],[x-10,y+8]],ink);line([[x-8,y+6],[x+13,y+6]],'#72797990',.9);line([[x+2,y-3],[x+9,y+1]],'#72797950',.65);}
  arm(b.arms.left,'left');
  const T=b.transform;
  const torso=[[-10,34],[-28,41],[-35,52],[-28,81],[-23,111],[23,111],[28,82],[35,52],[28,41],[10,34]].map(T);

@@ -22,7 +22,7 @@ function actorPerformance(actors,layers,frame,dialogue){
    if(a.secondaryMotion!==false&&!a.tracks?.headTilt)p.headTilt=(p.headTilt||0)+(amp-before)*2.4;
    if(a.adultAnatomy&&a.secondaryMotion!==false&&!a.tracks?.gazeY)p.gazeY=clamp((p.gazeY??0)+(before-amp)*.08,-1,1);
    if(a.secondaryMotion!==false&&!a.tracks?.breath)p.breath=(p.breath||0)+amp*.65;
-  }else if(a.dialogueOnly||Array.isArray(dialogue)&&(a.action==="talk"||p.talk>0)){p.talk=0;p.speechActive=true;}
+  }else if(a.dialogueOnly||Array.isArray(dialogue)&&!a.visualConversation&&(a.action==="talk"||p.talk>0)){p.talk=0;p.speechActive=true;}
   for(const l of layers){if(l.type!=='prop'||l.holder!==a.id||l.side!=='both'||!l.rigidGrip||!l.gripPoints)continue;const solved=solveRigidGrip(l,p,frame,bodyGeometry);if(!solved)continue;for(const side of ['left','right']){p[side+'WorldTarget']=solved[side];p[side+'ContactWeight']=1;p[side+'Grip']='grip';}}
   if(a.frontFacing){p.view="front";const visibleTurn=a.adultAnatomy&&!a.uncanny?clamp(p.headYaw??p.yaw??0,-.38,.38):0;p.yaw=0;p.headYaw=visibleTurn;p.gazeX=clamp((p.gazeX??0)-visibleTurn*.38,-.45,.45);p.gazeY=clamp(p.gazeY??0,-.5,.5);}
   return p;

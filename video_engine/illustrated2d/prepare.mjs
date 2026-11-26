@@ -16,8 +16,16 @@ let input=JSON.parse(await readFile(planFile,'utf8'));if(input.wordAlignmentFile
 const {project,files}=compileFilm(plan,art,stages);
 if(dialogueFile){const dialogue=JSON.parse(await readFile(dialogueFile,"utf8"));if(dialogue.fps!==30||!Array.isArray(dialogue.cues))throw Error("Invalid dialogue envelope");for(const c of dialogue.cues){if(!project.cast[c.actor]||!Number.isInteger(c.from)||!Number.isInteger(c.to)||c.from<0||c.to>=project.frames||c.to<c.from||!Array.isArray(c.amplitude)||c.amplitude.length!==c.to-c.from+1||c.amplitude.some(v=>!Number.isFinite(v)||v<0||v>1))throw Error("Invalid dialogue cue");}for(const c of dialogue.cues){if(c.round!==undefined&&(!Array.isArray(c.round)||c.round.length!==c.amplitude.length||c.round.some(v=>!Number.isFinite(v)||v<0||v>1)))throw Error('Invalid dialogue mouth-shape cue');}project.dialogue=dialogue.cues;}
 validateProject(project);
+const used=usedArt(project,actorAssetIds);
+const wanted=new Set();
+for(const id of used){
+ const name=project.assets[id]?.split('/').at(-1);
+ if(!name||!Object.hasOwn(files,name))throw Error('Missing compiled artwork (no render): '+id);
+ wanted.add(name);
+}
 const dir=resolve(out);await mkdir(join(dir,'art'),{recursive:true});
-const used=usedArt(project,actorAssetIds);const wanted=new Set(used.map(id=>project.assets[id]?.split('/').at(-1)));await Promise.all(Object.entries(files).filter(([name])=>wanted.has(name)).map(([name,body])=>writeFile(join(dir,'art',name),body)));project.assets=Object.fromEntries(used.map(id=>[id,project.assets[id]]));
+await Promise.all([...wanted].map(name=>writeFile(join(dir,'art',name),files[name])));
+project.assets=Object.fromEntries(used.map(id=>[id,project.assets[id]]));
 if(semantic.report)await writeFile(join(dir,'semantic-coverage.json'),JSON.stringify(semantic.report,null,2));
 if(directed){await writeFile(join(dir,'directed-plan.json'),JSON.stringify(plan,null,2));await writeFile(join(dir,'sentence-coverage.json'),JSON.stringify(directed.coverage,null,2));}
 await writeFile(join(dir,'resource-report.json'),JSON.stringify(report,null,2));

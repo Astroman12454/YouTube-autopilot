@@ -2,3 +2,15 @@ import test from 'node:test';import assert from 'node:assert/strict';import {rea
 const fixture=JSON.parse(readFileSync(new URL('./auto-direction.example.json',import.meta.url),'utf8'));
 test('directed timed sentences compile to full timeline',()=>{const a=buildCatalog(),s=buildStageCatalog(),d=directNarrative(fixture,a,s),p=validateProject(compileFilm(d.plan,a,s).project);assert.equal(p.frames,425);assert.equal(d.coverage.sentences.length,6);assert.ok(p.events.some(e=>e.type==='ring'))});
 test('unknown intent is not replaced by meaningless scene',()=>{assert.equal(inferIntent('Something complicated happens.'),null);assert.throws(()=>directNarrative({...fixture,lines:[{text:'Something complicated happens.',frames:60,stage:'study',subject:'viewer'}]},buildCatalog(),buildStageCatalog()),/Unsupported or ambiguous/)});
+
+test('audible conversation gives the declared speaker the speaking pose and camera', () => {
+ const input={id:'speaker-blocking',cast:{a:'analyst',b:'friend'},lines:[
+  {text:'Your friend tells you to wait.',frames:50,stage:'study',intent:'conversation',subject:'a',other:'b',speaker:'b'}
+ ]};
+ const {plan}=directNarrative(input,buildCatalog(),buildStageCatalog());
+ const [beat]=plan.beats;
+ assert.deepEqual(beat.actors.map(({id,action,lookAt})=>[id,action,lookAt]),[
+  ['a','listen','b'],['b','talk','a']
+ ]);
+ assert.equal(beat.shots[0].focus,'b');
+});

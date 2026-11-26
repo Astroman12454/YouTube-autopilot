@@ -1,18 +1,25 @@
 function locomotionPath(actor,first,last,at){
  if(!["walk","run","stairs_up","stairs_down","carry"].includes(actor.action)||!actor.tracks?.x?.length||last-first<4||actor.motionProfile===false)return actor;
- const frames=[...new Set([first,last,...(actor.tracks.x||[]).map(k=>k.f),...(actor.tracks.y||[]).map(k=>k.f)])].filter(f=>f>=first&&f<=last).sort((a,b)=>a-b);
- const points=frames.map(f=>{const p=at(actor,f);return [p.x,p.y];});
- const lengths=points.slice(1).map((p,i)=>Math.hypot(p[0]-points[i][0],p[1]-points[i][1])),total=lengths.reduce((a,b)=>a+b,0);
+ const frames=[...new Set([first,last,...(actor.tracks.x||[]).map(k=>k.f),...(actor.tracks.y||[]).map(k=>k.f),...(actor.tracks.scale||[]).map(k=>k.f)])].filter(f=>f>=first&&f<=last).sort((a,b)=>a-b);
+ const points=frames.map(f=>{const p=at(actor,f);return [p.x,p.y,p.scale??1];});
+ const contactY=p=>p[1]+201*p[2];
+ const lengths=points.slice(1).map((p,i)=>Math.hypot(p[0]-points[i][0],contactY(p)-contactY(points[i]))),total=lengths.reduce((a,b)=>a+b,0);
  if(total<.01)return actor;
  const duration=last-first,scale=actor.scale??1,ramp=Math.min(8,duration*.22);
  // Integrate a trapezoidal velocity profile: no overshoot, no cutting waypoint corners.
  const progress=f=>{const t=Math.max(0,Math.min(duration,f-first));const area=t<ramp?t*t/(2*ramp):t<=duration-ramp?t-ramp/2:duration-ramp-(duration-t)**2/(2*ramp);return area/(duration-ramp);};
  const pointAt=f=>{let d=total*progress(f);for(let i=0;i<lengths.length;i++){const len=lengths[i];if(d<=len||i===lengths.length-1){const u=len?Math.max(0,Math.min(1,d/len)):0;return points[i].map((p,j)=>p+(points[i+1][j]-p)*u);}d-=len;}return points.at(-1);};
- const tracks={...actor.tracks};for(const [i,key] of ["x","y"].entries())tracks[key]=Array.from({length:duration+1},(_,j)=>({f:first+j,v:pointAt(first+j)[i],ease:"linear"}));
+ const tracks={...actor.tracks};
+ const samples=Array.from({length:duration+1},(_,j)=>pointAt(first+j));
+ const channels=actor.tracks.scale?.length?["x","y","scale"]:["x","y"];
+ for(const [i,key] of channels.entries())tracks[key]=samples.map((p,j)=>({f:first+j,v:p[i],ease:"linear"}));
  const sign=actor.frontFacing?(actor.facing===-1?-1:1):points.at(-1)[0]<points[0][0]?-1:points.at(-1)[0]>points[0][0]?1:actor.facing===-1?-1:1;
  const frontal=actor.frontFacing&&actor.action==="walk",stride=frontal?34:actor.action==="run"?35:24;
  const intervals=Math.max(2,Math.min(Math.floor(duration/(frontal?9:5)),Math.ceil(total/(stride*scale))+1));
- const interval=duration/intervals,foot=(side,f)=>{const p=pointAt(f);return [p[0]+side*18*scale*sign,p[1]+201*scale];};
+ const interval=duration/intervals,foot=(side,f)=>{
+  const [x,y,localScale]=pointAt(f);
+  return [x+side*18*localScale*sign,y+201*localScale];
+ };
  const feet={left:[],right:[]},contacts=[];let current={left:foot(-1,first),right:foot(1,first)};
  for(let i=0;i<intervals;i++){
   const side=i%2===0?"left":"right",n=side==="left"?-1:1,start=first+Math.round(i*interval),end=first+Math.round((i+1)*interval*.85+i*interval*.15),landing=i>=intervals-2?last:Math.min(last,end+interval*.45);
@@ -29,7 +36,7 @@ function gaitFoot(a,side,f){
  for(const step of gait.feet[side]){
   if(f<step.start)break;
   if(f>=step.end){p=step.to;continue;}
-  const u=(f-step.start)/(step.end-step.start),e=u*u*(3-2*u);p=step.from.map((x,i)=>x+(step.to[i]-x)*e);p[1]-=Math.sin(Math.PI*u)**2*(gait.lift??10)*gait.scale;swing=true;break;
+  const u=(f-step.start)/(step.end-step.start),e=u*u*(3-2*u);p=step.from.map((x,i)=>x+(step.to[i]-x)*e);p[1]-=Math.sin(Math.PI*u)**2*(gait.lift??10)*scale;swing=true;break;
  }
  return {local:[(p[0]-a.x)/(scale*sign),(p[1]-a.y)/scale],world:p,swing};
 }

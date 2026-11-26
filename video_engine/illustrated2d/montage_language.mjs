@@ -13,7 +13,18 @@ function directMontage({frames:n,intent,primary,secondary,insert,actors=[],sound
   const speakerShot=id=>one(id,"medium","dialogue_turn",{composition:{lookToward:actors.find(q=>q.id!==id)?.id,lead:.12,headroom:.06}});
   const boundaries=[0,...new Set(turns.filter(t=>t.from>0&&t.from<n).map(t=>t.from))].sort((a,b)=>a-b);
   if(boundaries.some((f,i)=>(boundaries[i+1]??n)-f<min))return [{...group(),role:"dialogue_group_short_turns",frames:n}];
-  return boundaries.map((from,i)=>{const speaker=turns.find(t=>t.from===from)?.speaker;return {...(speaker?speakerShot(speaker):group()),frames:(boundaries[i+1]??n)-from};});
+  const shots=boundaries.map((from,i)=>{
+   const speaker=turns.find(t=>t.from===from)?.speaker;
+   return {...(speaker?speakerShot(speaker):group()),frames:(boundaries[i+1]??n)-from};
+  });
+  const first=shots[0];
+  if(shots.length===2&&first.focus!=="wide"&&first.frames>=min*2){
+   const establishFirst=previousShot.startsWith(first.focus+"/");
+   const context={...group(),frames:min};
+   const opening={...first,frames:first.frames-min};
+   shots.splice(0,1,...(establishFirst?[context,opening]:[opening,context]));
+  }
+  return shots;
  }
  const firstSpeaker=primary,listener=secondary;
  const dialogue=(id,other)=>one(id,"medium","dialogue",{composition:{lookToward:other,lead:.14,headroom:.06}});

@@ -4,3 +4,24 @@ const compile=p=>compileFilm(p,buildCatalog(),buildStageCatalog());
 test('complete episode compiles and exercises all frame drawing calls',()=>{const {project}=compile(plan);validateProject(project);assert.equal(project.frames,1332);assert.equal(project.shots.length,19);const grad={addColorStop(){}};const g=new Proxy({canvas:{width:1080,height:1920}},{get(o,k){if(k in o)return o[k];if(k==='createRadialGradient'||k==='createLinearGradient')return ()=>grad;return ()=>{}},set(o,k,v){o[k]=v;return true}});const imgs=Object.fromEntries(Object.keys(project.assets).map(id=>[id,{}]));for(let f=0;f<project.frames;f++)drawFrame(g,project,f,imgs);assert.equal(project.events[0].frame,668)});
 test('missing resources fail before rendering',()=>assert.throws(()=>compile({...plan,beats:[{...plan.beats[0],props:[{id:'absent',asset:'missing'}]}]}),/Missing resources/));
 test('same location does not permit unexplained actor teleportation',()=>assert.throws(()=>compile({...plan,beats:[plan.beats[0],{...plan.beats[1],actors:plan.beats[1].actors.map(a=>({...a,slot:a.slot==='left'?'right':'left'}))}]}),/teleports/));
+
+test('depth-changing walk connects calibrated anchors and frames the moving actor at the cut', () => {
+ const stages=buildStageCatalog(),stage=stages.sets.horror_closet;
+ const {project}=compileFilm({
+  id:'depth-continuity',visualStyle:'noir',cast:{a:'analyst'},
+  beats:[
+   {stage:'horror_closet',frames:30,actors:[{id:'a',slot:'closet'}]},
+   {stage:'horror_closet',frames:90,actors:[{id:'a',slot:'left',action:'walk',move:true}],
+    shots:[{frames:45,focus:'wide'},{frames:45,focus:'a',framing:'full'}]},
+   {stage:'horror_closet',frames:30,actors:[{id:'a',slot:'left'}]}
+  ]
+ },buildCatalog(),stages);
+ const walk=project.sets.beat_1.layers.find(l=>l.id==='a');
+ assert.equal(walk.tracks.scale[0].v,stage.slots.closet.scale);
+ assert.equal(walk.tracks.scale.at(-1).v,stage.slots.left.scale);
+ assert.equal(walk.tracks.y[0].v,stage.slots.closet.y);
+ assert.equal(walk.tracks.y.at(-1).v,stage.slots.left.y);
+ assert.equal(project.shots[2].camera.x,walk.tracks.x[45].v);
+ assert.equal(project.sets.beat_2.layers.find(l=>l.id==='a').scale,walk.tracks.scale.at(-1).v);
+ assert.ok(Math.abs(walk.gait.initial.left[1]+7*stage.slots.closet.scale-stage.slots.closet.groundY)<1e-8);
+});
