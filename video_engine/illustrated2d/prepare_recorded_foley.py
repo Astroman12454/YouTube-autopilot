@@ -10,10 +10,12 @@ def main():
     count=0
     for item in manifest["files"]:
         folder=mapping.get(item["kind"])
-        if not folder or item["license"]!="CC0-1.0":continue
-        dest=a.out.joinpath(*folder,Path(item["file"]).stem+".wav")
-        dest.parent.mkdir(parents=True,exist_ok=True)
-        subprocess.run(["ffmpeg","-v","error","-y","-i",str(root/item["file"]),"-ar","48000","-ac","1","-c:a","pcm_s16le",str(dest)],check=True,timeout=15)
-        count+=1
+        folders=([folder] if folder else [])+({"low_hit":[("tension_hit",)],"whoosh":[("tension_swell",)]}.get(item["kind"],[]))
+        if not folders or item["license"]!="CC0-1.0":continue
+        for folder in folders:
+            dest=a.out.joinpath(*folder,Path(item["file"]).stem+".wav")
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            subprocess.run(["ffmpeg","-v","error","-y","-i",str(root/item["file"]),"-ar","48000","-ac","1","-c:a","pcm_s16le",str(dest)],check=True,timeout=15)
+            count+=1
     print(json.dumps({"licensed_recordings":count,"source":"assets/audio/sfx/manifest.json"}))
 if __name__=="__main__":main()
