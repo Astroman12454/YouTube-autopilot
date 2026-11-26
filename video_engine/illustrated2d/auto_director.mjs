@@ -66,7 +66,7 @@ function directNarrative(script,art,stages){
  for(const [i,rawLine] of script.lines.entries()){const {line,report:wordChoreography}=expandWordChoreography(rawLine,resolveWordCue);const autoCue=automaticActionWord(line,line.intent||inferIntent(line.text));if(autoCue){line.actionWord=autoCue;wordChoreography.push({event:"automatic_action",word:autoCue,frame:resolveWordCue(line,autoCue)});}
   require(typeof line.text==="string"&&line.text.trim(),"Missing sentence "+i);
   const n=line.frames;if(line.actionWord!==undefined&&!["phone","drop_object","transfer"].includes(line.intent||inferIntent(line.text)))throw Error("Word action cue supports phone, transfer and object release; use wordPhases for other actions");require(Number.isInteger(n)&&n>=15,"Sentence requires >=15 measured frames: "+i);
-  const scene=sceneChoice(line,stages,previousScene,sceneContexts);const selectedStage=scene.selected;const stage=stages.sets[selectedStage];require(stage,"Unknown stage at sentence "+i);
+  const scene=sceneChoice(line,stages,previousScene,sceneContexts,script.visualStyle);const selectedStage=scene.selected;const stage=stages.sets[selectedStage];require(stage,"Unknown stage at sentence "+i);
   const intent=line.intent||inferIntent(line.text);require(allowed.has(intent),"Unsupported or ambiguous visual intent at sentence "+i+": "+line.text);
   const location=scene.location,scope=narrativeLocation(location,line.narrativeVisual),existing=locations.get(scope)||{},used=new Set(),actors=[],props=[],sounds=[];
   const explicit=line.actors||[];const primary=line.subject||explicit[0]?.id;const secondary=line.other||explicit[1]?.id;
