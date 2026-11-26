@@ -4,32 +4,43 @@ function sceneChoice(line,stages,previous,contexts){
  const blocked=/\b(?:not|never|instead of|imagines?|pretends?|might|would|could)\b/i.test(line.text);
  const inferred=blocked?[]:rules.filter(([,re])=>re.test(line.text)).map(([id])=>id);
  if(!explicit&&inferred.length>1)throw Error("Ambiguous scene location: "+line.text);
- const base=line.stage||line.stageVariant||inferred[0]||previous?.base;
- if(!base||!names[base])throw Error("Missing or unknown stage: "+base);
- const location=line.location||base,scopeKey=location+"|"+(line.narrativeVisual?.kind||"present")+"|"+(line.narrativeVisual?.branch||"");
+ const rawBase=line.stage||line.stageVariant||inferred[0]||previous?.base;
+ if(!rawBase||!names[rawBase])throw Error("Missing or unknown stage: "+rawBase);
+ const base=rawBase.endsWith("_night")&&names[rawBase.slice(0,-6)]?rawBase.slice(0,-6):rawBase;
+ const visual=typeof line.narrativeVisual==="string"?{kind:line.narrativeVisual}:line.narrativeVisual||{};
+ const mode=visual.kind||"present",branch=visual.branch||"default",world=JSON.stringify([mode,branch]);
+ // An omitted location continues a named set only within the same narrative world and stage family.
+ const location=line.location||(previous?.base===base&&previous.world===world?previous.location:base),scopeKey=JSON.stringify([location,mode,branch]);
  const prior=contexts.get(scopeKey),night=/^(?:at night|that night|later that night|after dark|at midnight)\b/i.test(line.text.trim()),day=/^(?:at dawn|the next morning|that morning|in daylight|at noon)\b/i.test(line.text.trim());
  const wanted=line.timeOfDay??(!blocked&&night?"night":!blocked&&day?"day":null);
  if(wanted&&!["night","day"].includes(wanted))throw Error("Unknown time of day");
  const family=base.replace(/_night$/,"");
- let selected=line.stageVariant||base,reason=line.stageVariant?"authored_variant":line.stage?"authored_stage":inferred.length?"inferred_location":"previous_location";
- if(!line.stageVariant&&line.autoVisual!==false&&!base.endsWith("_night")){
+ let selected=line.stageVariant||rawBase,reason=line.stageVariant?"authored_variant":line.stage?"authored_stage":inferred.length?"inferred_location":"previous_location";
+ const explicitNight=Boolean(line.stage?.endsWith("_night"));
+ if(!line.stageVariant&&!explicitNight&&line.autoVisual!==false){
    if(wanted==="night"&&names[family+"_night"]){selected=family+"_night";reason=line.timeOfDay?"authored_time":"literal_night";}
    else if(wanted==="day"){selected=base;reason=line.timeOfDay?"authored_time":"literal_day";}
    else if(prior?.base===base&&prior.selected&&names[prior.selected]){selected=prior.selected;reason="location_continuity";}
  }
  if(!names[selected])throw Error("Unknown stage variant "+selected);
  const changed=!previous||previous.location!==location||previous.selected!==selected||previous.scopeKey!==scopeKey;
- const result={base,selected,location,scopeKey,changed,reason};contexts.set(scopeKey,result);return result;
+ const result={base,selected,location,scopeKey,world,changed,reason};contexts.set(scopeKey,result);return result;
 }
 
 function sceneCoverage({line,n,intent,primary,actors,shots,scene,previousShot,rhythm}){
  const locked=line.autoVisual===false||line.montage===false||line.cameraSequence||line.groupMotion||line.actionSequence||line.groupPerformance||line.objectActions||line.objectPhysics||line.furnitureMoves||line.mechanismCommands||line.pairActions||line.travel||actors.some(a=>a.actionSequence||a.move||a.tracks?.x||a.tracks?.y)||shots.some(s=>s.graphic);
  if(locked)return {shots,reason:"authored_or_action_locked"};
  const a=actors.find(q=>q.id===primary);
- if(!a)return {shots,reason:"no_subject"};
+ if(!a){if(scene.changed&&intent==="establish"&&shots.length===1&&shots[0].focus==="wide"&&!shots[0].group)return {shots:[{...shots[0],foreground:true}],reason:"empty_location_establish"};return {shots,reason:"no_subject"};}
+ // Do not overwrite a reveal/reaction cut already timed by the narrative director.
+ if(shots.some(s=>["narrative_context","narrative_emphasis","reveal_detail","reveal_reaction"].includes(s.role)))return {shots,reason:"narrative_cut_preserved"};
  const min=line.montage?.minFrames??21,wide={focus:"wide",framing:"full",role:"location_establish",movement:"hold",foreground:true};
  const mid={focus:primary,framing:"medium",follow:true,role:"subject_context",movement:"hold"};
  const portrait={focus:primary,framing:"portrait",follow:true,role:"emotional_emphasis",movement:"hold",composition:{headroom:.045}};
+ // On arrival, first show both speakers in their shared environment, without adding cuts or moving the reaction cue.
+ if(scene.changed&&intent==="conversation"&&actors.length===2&&shots.length>=3&&shots[0].role==="dialogue"&&shots[1].group?.length===2&&shots[1].role==="establish"){
+ const [speaker,context,...rest]=shots;return {shots:[{...context,frames:speaker.frames},{...speaker,frames:context.frames},...rest],reason:"new_location_conversation_context"};
+ }
  if(scene.changed&&intent==="establish"&&actors.length===1&&n>=min*2){
  const cut=Math.max(min,Math.min(n-min,Math.round(n*.32)));return {shots:[{...wide,frames:cut},{...mid,frames:n-cut}],reason:"new_location_then_subject"};
  }
