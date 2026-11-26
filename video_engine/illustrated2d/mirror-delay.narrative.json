@@ -1,0 +1,449 @@
+{
+  "id": "mirror-delay-orynax-01-en",
+  "visualStyle": "noir",
+  "frontFacing": true,
+  "retimeAuthored": true,
+  "cast": {
+    "viewer": "analyst",
+    "double": "analyst"
+  },
+  "lines": [
+    {
+      "text": "What if you waved at your reflection, and it waved back a second late?",
+      "stage": "horror_bathroom",
+      "location": "bathroom",
+      "intent": "establish",
+      "frames": 140,
+      "stageMotion": false,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "action": "idle",
+          "expression": "doubt",
+          "tracks": {
+            "rightHand": [
+              {
+                "f": 0,
+                "v": [
+                  44,
+                  118
+                ]
+              },
+              {
+                "f": 20,
+                "v": [
+                  44,
+                  118
+                ]
+              },
+              {
+                "f": 40,
+                "v": [
+                  49,
+                  1
+                ]
+              },
+              {
+                "f": 70,
+                "v": [
+                  49,
+                  1
+                ]
+              },
+              {
+                "f": 90,
+                "v": [
+                  44,
+                  118
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "environment": {
+        "mirror": {
+          "source": "viewer",
+          "mode": "copy",
+          "delayFrames": 28,
+          "coverage": "wide"
+        }
+      },
+      "audio": {
+        "mood": "uneasy",
+        "ambientGain": 0.7,
+        "musicGain": 0.9
+      },
+      "narrativeBeat": {
+        "kind": "hook"
+      },
+      "scoreReveal": true
+    },
+    {
+      "text": "You lower your hand. Its hand stays pressed against the glass.",
+      "stage": "horror_bathroom",
+      "location": "bathroom",
+      "intent": "establish",
+      "frames": 110,
+      "stageMotion": false,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "action": "idle",
+          "expression": "fear",
+          "tracks": {
+            "rightHand": [
+              {
+                "f": 0,
+                "v": [
+                  49,
+                  1
+                ]
+              },
+              {
+                "f": 25,
+                "v": [
+                  44,
+                  118
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "environment": {
+        "mirror": {
+          "source": "viewer",
+          "mode": "independent",
+          "rightHand": [
+            49,
+            1
+          ],
+          "expression": "focus",
+          "coverage": "wide"
+        }
+      },
+      "audio": {
+        "mood": "tension",
+        "ambientGain": 0.55,
+        "musicGain": 1.05
+      }
+    },
+    {
+      "text": "Then it smiles. You haven't moved a muscle.",
+      "stage": "horror_bathroom",
+      "location": "bathroom",
+      "intent": "establish",
+      "frames": 80,
+      "stageMotion": false,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "action": "idle",
+          "expression": "shock"
+        }
+      ],
+      "environment": {
+        "mirror": {
+          "source": "viewer",
+          "mode": "independent",
+          "expression": "smile",
+          "uncanny": true,
+          "coverage": "reveal"
+        }
+      },
+      "audio": {
+        "mood": "reveal",
+        "ambientGain": 0.25,
+        "musicGain": 0.8
+      },
+      "scoreReveal": true,
+      "holdFrames": 15
+    },
+    {
+      "text": "You step into the hallway. Three knocks come from the bathroom.",
+      "stage": "horror_hall",
+      "location": "hall",
+      "intent": "room_entry",
+      "frames": 110,
+      "stageMotion": false,
+      "subject": "viewer",
+      "portal": {
+        "edge": "left"
+      },
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "action": "idle",
+          "expression": "fear"
+        }
+      ],
+      "sounds": [
+        {
+          "type": "knock",
+          "frame": 54,
+          "gain": 0.9,
+          "pan": 0.5
+        },
+        {
+          "type": "knock",
+          "frame": 70,
+          "gain": 0.9,
+          "pan": 0.5
+        },
+        {
+          "type": "knock",
+          "frame": 86,
+          "gain": 0.9,
+          "pan": 0.5
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.3,
+        "editEffects": false
+      },
+      "holdFrames": 12
+    },
+    {
+      "text": "When you return, words have appeared across the glass.",
+      "stage": "horror_bathroom",
+      "location": "bathroom",
+      "intent": "establish",
+      "frames": 90,
+      "stageMotion": false,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "action": "idle",
+          "expression": "shock"
+        }
+      ],
+      "environment": {
+        "mirror": {
+          "source": "viewer",
+          "mode": "independent",
+          "expression": "focus",
+          "uncanny": true,
+          "message": "LET ME OUT",
+          "coverage": "reveal"
+        }
+      },
+      "audio": {
+        "mood": "tension",
+        "ambientGain": 0.55,
+        "musicGain": 0.9
+      },
+      "scoreReveal": true
+    },
+    {
+      "text": "Let me out.",
+      "stage": "horror_bathroom",
+      "location": "bathroom",
+      "intent": "establish",
+      "frames": 30,
+      "stageMotion": false,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "action": "idle",
+          "expression": "fear"
+        }
+      ],
+      "environment": {
+        "mirror": {
+          "source": "viewer",
+          "mode": "independent",
+          "expression": "focus",
+          "uncanny": true,
+          "message": "LET ME OUT",
+          "coverage": "detail"
+        }
+      },
+      "voiceTreatment": "whisper",
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.13,
+        "editEffects": false
+      },
+      "holdFrames": 32
+    },
+    {
+      "text": "You freeze. The reflection moves closer, until its face fills the glass.",
+      "stage": "horror_bathroom",
+      "location": "bathroom",
+      "intent": "establish",
+      "frames": 120,
+      "stageMotion": false,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "action": "idle",
+          "expression": "shock",
+          "secondaryMotion": false
+        }
+      ],
+      "environment": {
+        "mirror": {
+          "source": "viewer",
+          "mode": "independent",
+          "expression": "focus",
+          "uncanny": true,
+          "coverage": "reveal",
+          "actorScaleFrom": 1.45,
+          "actorScale": 3.65,
+          "headY": 0.39
+        }
+      },
+      "sounds": [
+        {
+          "type": "breath",
+          "frame": 35,
+          "gain": 0.9
+        }
+      ],
+      "audio": {
+        "mood": "tension",
+        "ambientGain": 0.25,
+        "musicGain": 1.1
+      },
+      "scoreReveal": true
+    },
+    {
+      "text": "The reflection vanishes. Suddenly, the mirror is empty.",
+      "stage": "horror_bathroom",
+      "location": "bathroom",
+      "intent": "establish",
+      "frames": 80,
+      "stageMotion": false,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "action": "idle",
+          "expression": "fear"
+        }
+      ],
+      "environment": {
+        "mirror": {
+          "source": "viewer",
+          "mode": "empty",
+          "coverage": "reveal",
+          "glass": "#26343a"
+        }
+      },
+      "sounds": [
+        {
+          "type": "room_creak",
+          "frame": 12,
+          "gain": 0.55
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.12,
+        "editEffects": false
+      },
+      "holdFrames": 20
+    },
+    {
+      "text": "You hear your own voice coming from the doorway.",
+      "stage": "horror_bathroom",
+      "location": "bathroom",
+      "intent": "establish",
+      "frames": 90,
+      "stageMotion": false,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "action": "idle",
+          "expression": "shock"
+        },
+        {
+          "id": "double",
+          "slot": "center",
+          "action": "idle",
+          "expression": "focus",
+          "uncanny": true,
+          "secondaryMotion": false,
+          "microExpression": false
+        }
+      ],
+      "environment": {
+        "mirror": {
+          "source": "viewer",
+          "mode": "empty",
+          "coverage": "wide"
+        }
+      },
+      "sounds": [
+        {
+          "type": "room_creak",
+          "frame": 5,
+          "gain": 0.75,
+          "pan": -0.5
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.08,
+        "editEffects": false
+      }
+    },
+    {
+      "text": "Thank you for letting me out.",
+      "stage": "horror_bathroom",
+      "location": "bathroom",
+      "intent": "reaction",
+      "frames": 60,
+      "stageMotion": false,
+      "subject": "double",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "action": "idle",
+          "expression": "fear"
+        },
+        {
+          "id": "double",
+          "slot": "center",
+          "action": "idle",
+          "expression": "smile",
+          "uncanny": true,
+          "secondaryMotion": false,
+          "microExpression": false
+        }
+      ],
+      "environment": {
+        "mirror": {
+          "source": "viewer",
+          "mode": "empty",
+          "coverage": "wide"
+        }
+      },
+      "voiceTreatment": "whisper",
+      "sounds": [
+        {
+          "type": "breath",
+          "frame": 5,
+          "gain": 0.4
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.04,
+        "editEffects": false
+      },
+      "holdFrames": 40
+    }
+  ]
+}
