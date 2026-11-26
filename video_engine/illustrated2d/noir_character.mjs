@@ -7,13 +7,16 @@ function drawNoirHead(g,a,c,f,faceState){
  const oval=(x,y,rx,ry,col)=>{g.beginPath();g.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);g.fillStyle=col;g.fill()};
  const grad=(x,y,X,Y,stops)=>{const v=g.createLinearGradient(x,y,X,Y);for(const [k,col] of stops)v.addColorStop(k,col);return v;};
  const tint=(hex,other,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*(1-k)+parseInt(other.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
- const lit=tint(skin,'#d9c6b2',.28),mid=tint(skin,shade,.33),deep=tint(shade,'#20252a',.38),side=c.lightDirection===1?1:-1;
+ const intensity=Math.max(0,Math.min(1,c.lightIntensity??.45)),lit=tint(skin,'#d9c6b2',.12+intensity*.24),mid=tint(skin,shade,.24+intensity*.12),deep=tint(shade,'#20252a',.30+intensity*.13),side=c.lightDirection===1?1:-1;
+ const turn=Math.max(-.85,Math.min(.85,s.yaw||0)),turnAbs=Math.abs(turn),shift=turn*9;
+ const soft=(x,y,rx,ry,col,alpha)=>{g.save();g.translate(x,y);g.scale(rx,ry);const gr=g.createRadialGradient(0,0,0,0,0,1),rgb=[1,3,5].map(i=>parseInt(col.slice(i,i+2),16)).join(',');gr.addColorStop(0,'rgba('+rgb+','+alpha+')');gr.addColorStop(.55,'rgba('+rgb+','+(alpha*.55)+')');gr.addColorStop(1,'rgba('+rgb+',0)');g.fillStyle=gr;g.fillRect(-1,-1,2,2);g.restore();};
  const jaw=1+(seed===2?-.11:seed===3?.07:seed===5?.10:seed===4?-.05:0),brow=seed===3?-.8:seed===2?.45:0,nose=seed===5?1.5:seed===2?-1.25:seed===4?-1:0;
- g.save();g.scale((c.headWidth??1)*.96,c.headHeight??1);
+ g.save();g.scale((c.headWidth??1)*.96*(1-turnAbs*.12),c.headHeight??1);
  if(!c.adultAnatomy)path([M(-9,22),L(-11,39),Q(0,49,11,39),L(9,22),Z],grad(-12,27,12,39,[[0,skin],[.6,shade],[1,deep]]),ink,.7);
  for(const k of [-1,1]){path([M(k*20,-8),Q(k*28,-11,k*26,2),Q(k*25,10,k*20,11),Z],shade,ink,.6);path([M(k*23,-3),Q(k*26,0,k*22,5)],null,deep,.8);}
- const outline=[M(-22,-19),B(-21,-35,-8,-40,5,-38),B(19,-37,24,-26,24,-10),B(25,4,22,16,17*jaw,23),Q(9*jaw,34,0,35),Q(-10*jaw,34,-18*jaw,23),B(-24,15,-25,0,-22,-19),Z];
- path(outline,grad(side*24,-17,-side*25,9,[[0,lit],[.46,skin],[.72,mid],[1,deep]]),ink,1.1);
+ const outline=[M(-22,-19),B(-21,-35,-8,-40,5,-38),B(19,-37,24,-26,24,-10),B(25,4,22,16,17*jaw,23),Q(9*jaw+shift*.4,34,shift*.7,35),Q(-10*jaw+shift*.4,34,-18*jaw,23),B(-24,15,-25,0,-22,-19),Z];
+ path(outline,grad(side*24,-17,-side*25,9,[[0,lit],[.46,skin],[.72,mid],[1,deep]]),ink,.75);
+ g.save();g.beginPath();for(const [k,...v] of outline)g[k](...v);g.clip();soft(side*10,-17,19,16,lit,.22);soft(side*12,11,12,9,lit,.20);soft(-side*15,17,13,20,deep,.27);soft(shift,30,15,8,deep,.19);g.restore();
  // Soft plane transitions rather than a single opaque polygon splitting the face.
  path([M(side*20,-16),Q(side*10,-19,side*7,-9),Q(side*12,1,side*16,5),Q(side*20,9,side*17,18),Q(side*11,27,side*5,28),Q(side*16,19,side*12,12),Q(side*5,7,side*6,-2),Q(side*8,-12,side*20,-16),Z],tint(skin,lit,.45)+'55');
  path([M(-side*20,-17),Q(-side*12,-19,-side*6,-7),Q(-side*13,4,-side*14,10),Q(-side*20,17,-side*10,29),Q(-side*22,24,-side*23,6),Z],deep+'66');
@@ -25,21 +28,24 @@ function drawNoirHead(g,a,c,f,faceState){
  if(hs==='long')for(const k of [-1,1])for(let i=0;i<5;i++){const x=k*(19+i*1.6);path([M(x,-18),B(x+k*3,-1,x-k*2,22,x+k*2,35)],null,tint(hair,c.highlight||'#73726c',.4)+'65',.5);}
  if(Math.abs(s.yaw)>1.15){path(outline,hair);g.restore();return;}
  for(const k of [-1,1]){
-  const x=k*(10.7+(seed===2?.6:0)),y=-4+k*.35+brow,raise=fear?2.7+s.raise*.35:s.raise*1.4,open=cold?2.1:Math.max(.13,Math.min(fear?4.3:3.0,3.35*s.open));
+  const x=k*(10.7+(seed===2?.6:0))+shift*.70,y=-4+k*.35+brow,raise=fear?2.7+s.raise*.35:s.raise*1.4,open=cold?2.1:Math.max(.13,Math.min(fear?4.3:3.0,3.35*s.open));
+  const eyeScale=1-Math.max(0,k*turn)*.42;g.save();g.translate(x,0);g.scale(eyeScale,1);g.translate(-x,0);
   path([M(x-8.4,y-1),Q(x-5,y-8,x+2,y-7),Q(x+9,y-5,x+8,y+2),Q(x+4,y+8,x-4,y+6),Q(x-9,y+4,x-8.4,y-1),Z],deep+'9a');
   const inner=k<0?x+6:x-6,outer=k<0?x-7:x+7;const browTension=(s.brow||0)*1.1;
   path([M(outer,y-7-raise*.3),Q(x,y-10-raise,inner,y-7-raise*(fear?.95:.5)-browTension)],null,hair,1.65);
-  if(open<.45){path([M(x-6,y),Q(x,y+1.6,x+6,y)],null,ink,1.2);continue;}
+  if(open<.45){path([M(x-6,y),Q(x,y+1.6,x+6,y)],null,ink,1.2);g.restore();continue;}
   const eye=[M(x-6.3,y+.3),Q(x-1.5,y-open*1.65,x+6,y-.15),Q(x+1,y+open*.9,x-6.3,y+.3),Z];
   path(eye,tint('#c4c1b5',skin,.20),ink,.7);
   g.save();g.beginPath();for(const [m,...v] of eye)g[m](...v);g.clip();
   const gx=x+(cold?0:s.gazeX*1.7),gy=y+(cold?0:s.gazeY*.9);
   oval(gx,gy,cold?1.35:2.5,2.7,cold?'#343c3b':tint('#657574',shade,.35));
-  oval(gx,gy,cold?.8:1.15,1.8,ink);oval(gx-.62,gy-.88,.46,.46,'#d0c9b7');g.restore();
+  oval(gx,gy,cold?.8:1.15,1.8,ink);if(!cold){for(let i=0;i<7;i++){const t=i*2*Math.PI/7;path([M(gx+Math.cos(t)*1.35,gy+Math.sin(t)*1.35),L(gx+Math.cos(t)*2.2,gy+Math.sin(t)*2.35)],null,deep+'80',.24);}}oval(gx+side*.65,gy-.88,.45,.45,lit);g.restore();
   path([M(x-6.3,y+.3),Q(x-1.5,y-open*1.65,x+6,y-.15)],null,ink,1.05);
   path([M(x-6,y+4.7),Q(x,y+6.3+age*1.3,x+5.2,y+4.2)],null,deep+'bb',.63);
   if(fear||age>.3)path([M(x-6,y-11-raise),Q(x,y-13-raise,x+4,y-11-raise)],null,shade+'99',.5);
+  g.restore();
  }
+ g.save();g.translate(shift,0);
  path([M(-2,-5),Q(-1,2,-4.5-nose*.4,9),Q(-6,13,0,13),Q(5+nose,12,4+nose,8),Q(1,0,2,-4),Z],grad(-4,0,5,11,[[0,lit+'66'],[.5,skin],[1,shade]]));
  path([M(-5,10),Q(-3,14,0,12),Q(3,14,5+nose,10)],null,deep,.8);
  path([M(-3,10),Q(-4,11,-2,11.5)],null,ink,.7);path([M(2,11.5),Q(4,11,4+nose,10)],null,ink,.65);
@@ -53,8 +59,9 @@ function drawNoirHead(g,a,c,f,faceState){
  path([M(-4,25),Q(1,27,5,24.8)],null,lit+'88',.75);
  if(smile||age>.45)for(const k of [-1,1])path([M(k*9,12),Q(k*14,16,k*13,23)],null,deep+'99',.62);
  if(fear){path([M(-3,-17),Q(0,-20,4,-17)],null,shade,.7);path([M(-5,-20),Q(0,-23,5,-20)],null,shade+'88',.55);}
+ g.restore();
  if(c.beard){for(let i=0;i<31;i++){const x=-17+(i%16)*2.2,y=20+Math.floor(i/16)*4+Math.sin((i%16)*Math.PI/15)*6;path([M(x,y),L(x-.3,y+1.4)],null,hair+'b0',.62);}}
- if(c.glasses==='rect'){for(const k of [-1,1])path([M(k*10.7-8,-11),Q(k*10.7+8,-12,k*10.7+8,-10),L(k*10.7+7,3),Q(k*10.7,6,k*10.7-7,3),Z],null,'#252c30',1.3);path([M(-2,-5),Q(0,-7,2,-5)],null,'#252c30',1);}
+ if(c.glasses==='rect'){g.save();g.translate(shift*.70,0);for(const k of [-1,1])path([M(k*10.7-8,-11),Q(k*10.7+8,-12,k*10.7+8,-10),L(k*10.7+7,3),Q(k*10.7,6,k*10.7-7,3),Z],null,'#252c30',1.1);path([M(-2,-5),Q(0,-7,2,-5)],null,'#252c30',1);g.restore();}
  for(let i=0;i<10;i++){const x=-side*(12+(i%4)*1.9),y=8+Math.floor(i/4)*4;path([M(x,y),L(x-side*2.5,y+2)],null,deep+'60',.42);}
  g.restore();
 }
