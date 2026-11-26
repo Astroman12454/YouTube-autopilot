@@ -87,7 +87,7 @@ jobs:
       - name: Mix voice music and synchronized Foley
         run: |
           set -o pipefail
-          python -m video_engine.illustrated2d.finish --visual /tmp/orynax-delivery/visual.mp4 --voice /tmp/orynax-audio/voice.wav --music /tmp/orynax-audio/music.wav --events /tmp/orynax-film/events.json --output /tmp/orynax-delivery/ORYNAX-final.mp4 --foley-library /tmp/orynax-recorded-foley --lufs -13 --music-volume .24 | tee /tmp/orynax-delivery/audio-profile.jsonl
+          python -m video_engine.illustrated2d.finish --visual /tmp/orynax-delivery/visual.mp4 --voice /tmp/orynax-audio/voice.wav --music /tmp/orynax-audio/music.wav --events /tmp/orynax-film/events.json --output /tmp/orynax-delivery/ORYNAX-final.mp4 --foley-library /tmp/orynax-recorded-foley --cinematic-horror | tee /tmp/orynax-delivery/audio-profile.jsonl
           ffprobe -v error -show_streams -show_format /tmp/orynax-delivery/ORYNAX-final.mp4 > /tmp/orynax-delivery/media-report.txt
       - name: Deliver private video and available intermediate files
         if: always()
@@ -98,6 +98,7 @@ jobs:
             /tmp/orynax-delivery/ORYNAX-final.mp4
             /tmp/orynax-delivery/*profile.jsonl
             /tmp/orynax-delivery/synchronized-foley.wav
+            /tmp/orynax-delivery/voice-master.wav
             /tmp/orynax-delivery/directed-music.wav
             /tmp/orynax-delivery/media-report.txt
             /tmp/orynax-audio/voice.wav
