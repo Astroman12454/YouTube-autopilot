@@ -1,4 +1,4 @@
-import {documentSVG,photoSVG} from './evidence_direction.mjs';
+import {documentSVG,photoSVG,phoneScreenSVG} from './evidence_direction.mjs';
 import {compileCameraSequence} from './cinematic_camera.mjs';
 import {compileAtmosphere} from './cinematic_atmosphere.mjs';
 import {travelLayers} from './travel_language.mjs';
@@ -40,7 +40,7 @@ function compileFilm(plan,art,stages){
  for(const [id,design] of Object.entries(plan.cast)){if(!art.cast[design])missing.push("cast:"+id+":"+design);else cast[id]=plan.visualStyle==='horror'?{...art.cast[design],horror:true,skin:'#9b8c82',shade:'#51484a',hair:'#17191b',highlight:'#3c4142',shirt:'#454c50',dark:'#22292c',pants:'#1d2327',headWidth:(art.cast[design].headWidth??1)*.90,headHeight:(art.cast[design].headHeight??1)*1.08}:art.cast[design]}
  let cursor=0;const require=(ok,message)=>{if(!ok)missing.push(message)};
  const addAsset=(key,svg)=>{if(!/^[a-z0-9_-]+$/i.test(key))throw Error("Invalid asset id");if(assets[key])throw Error("Duplicate asset "+key);assets[key]="art/"+key+".svg";files[key+".svg"]=svg;return key};
- const evidence={};for(const [key,spec] of Object.entries(plan.resources||{})){if(spec.type==="document"){addAsset(key,documentSVG(spec,false));evidence[key]={...spec,type:"document"};}else if(spec.type==="photo"){if(!cast[spec.subject]?.masterBody||!cast[spec.subject]?.masterFace)throw Error("Photo requires a master illustrated cast member: "+spec.subject);if(spec.expression&&!expressions.has(spec.expression))throw Error("Unknown photo expression");addAsset(key,photoSVG());evidence[key]={...spec};}else missing.push("resource:"+key+":"+spec.type);}
+ const evidence={};for(const [key,spec] of Object.entries(plan.resources||{})){if(spec.type==="document"){addAsset(key,documentSVG(spec,false));evidence[key]={...spec,type:"document"};}else if(spec.type==="phone_screen"){addAsset(key,phoneScreenSVG());evidence[key]={...spec};}else if(spec.type==="photo"){if(!cast[spec.subject]?.masterBody||!cast[spec.subject]?.masterFace)throw Error("Photo requires a master illustrated cast member: "+spec.subject);if(spec.expression&&!expressions.has(spec.expression))throw Error("Unknown photo expression");addAsset(key,photoSVG());evidence[key]={...spec};}else missing.push("resource:"+key+":"+spec.type);}
  let previousVisual=null;const journeys=new Map(),furnitureMemory=new Map(),screenMemory=new Map(),portableMemory=new Map();
  for(const [i,originalBeat] of plan.beats.entries()){
    let b=originalBeat;
