@@ -16,26 +16,28 @@ function drawNoirHead(g,a,c,f,faceState){
  for(const k of [-1,1]){path([M(k*20,-8),Q(k*28,-11,k*26,2),Q(k*25,10,k*20,11),Z],shade,ink,.6);path([M(k*23,-3),Q(k*26,0,k*22,5)],null,deep,.8);}
  const outline=[M(-22,-19),B(-21,-35,-8,-40,5,-38),B(19,-37,24,-26,24,-10),B(25,4,22,16,17*jaw,23),Q(9*jaw+shift*.4,34,shift*.7,35),Q(-10*jaw+shift*.4,34,-18*jaw,23),B(-24,15,-25,0,-22,-19),Z];
  path(outline,grad(side*24,-17,-side*25,9,[[0,lit],[.46,skin],[.72,mid],[1,deep]]),ink,.75);
- g.save();g.beginPath();for(const [k,...v] of outline)g[k](...v);g.clip();soft(side*10,-17,19,16,lit,.22);soft(side*12,11,12,9,lit,.20);soft(-side*15,17,13,20,deep,.27);soft(shift,30,15,8,deep,.19);g.restore();
+ g.save();g.beginPath();for(const [k,...v] of outline)g[k](...v);g.clip();soft(side*10,-17,19,16,lit,.22);soft(side*12,11,12,9,lit,.20);soft(-side*15,17,13,20,deep,.27);soft(shift,30,15,8,deep,.19);soft(shift+side*9,12,10,7,tint(skin,'#ae7968',.55),.18);soft(shift-side*10,9,11,9,tint(shade,'#576a73',.44),.19);soft(shift,8,6,6,tint(skin,'#b58a79',.55),.15);soft(shift,-5,5,12,lit,.13);
+ // Stable, tiny skin marks use cast identity, never time-varying random noise.
+ for(let i=0;i<62;i++){const u=Math.sin((seed*79+i)*127.1)*43758.5453,v=Math.sin((seed*89+i)*311.7)*43758.5453,x=-21+42*(u-Math.floor(u)),y=-28+59*(v-Math.floor(v));if(Math.abs(x-shift)<8&&y>15&&y<24)continue;oval(x,y,.12+(i%4)*.055,.12+(i%3)*.06,i%3?deep+'30':lit+'45');}g.restore();
  // Soft plane transitions rather than a single opaque polygon splitting the face.
  path([M(side*20,-16),Q(side*10,-19,side*7,-9),Q(side*12,1,side*16,5),Q(side*20,9,side*17,18),Q(side*11,27,side*5,28),Q(side*16,19,side*12,12),Q(side*5,7,side*6,-2),Q(side*8,-12,side*20,-16),Z],tint(skin,lit,.45)+'55');
  path([M(-side*20,-17),Q(-side*12,-19,-side*6,-7),Q(-side*13,4,-side*14,10),Q(-side*20,17,-side*10,29),Q(-side*22,24,-side*23,6),Z],deep+'66');
- const hs=c.hairStyle||'short';
- if(hs==='long')path([M(-24,-12),Q(-30,-38,-6,-44),Q(17,-47,25,-25),Q(31,0,29,37),L(18,43),Q(22,10,18,-20),Q(3,-30,-15,-19),Q(-20,10,-17,42),L(-29,36),Z],hair,ink,1);
- else if(hs==='swept')path([M(-23,-15),Q(-29,-32,-15,-40),Q(1,-48,20,-37),Q(30,-29,24,-10),L(17,-24),Q(0,-38,-13,-24),Z],hair,ink,.9);
- else path([M(-24,-16),Q(-30,-34,-15,-39),Q(0,-47,18,-38),Q(28,-28,24,-12),Q(16,-25,6,-28),Q(-5,-23,-17,-25),Z],hair,ink,.9);
- for(let i=0;i<22;i++){const x=-21+i*1.9,y=-28-Math.sin(i*Math.PI/21)*9,offset=Math.sin(seed*3+i*1.7)*1.5;path([M(x,y+offset),B(x+1,y-4,x+4+(hs==='swept'?4:0),y-7,x+6,y-1)],null,tint(hair,c.highlight||'#73726c',.48)+(i%3===0?'85':'45'),.42);}
+ const hs=c.hairStyle||'short',hairLight=tint(hair,c.highlight||'#73726c',.40),hairDark=tint(hair,'#0e1519',.48),hairFill=grad(side*23,-40,-side*20,12,[[0,hairLight],[.37,hair],[1,hairDark]]);
+ if(hs==='long')path([M(-24,-12),Q(-30,-38,-6,-44),Q(17,-47,25,-25),Q(31,0,29,37),L(18,43),Q(22,10,18,-20),Q(3,-30,-15,-19),Q(-20,10,-17,42),L(-29,36),Z],hairFill,ink,.65);
+ else if(hs==='swept')path([M(-23,-15),Q(-29,-32,-15,-40),Q(1,-48,20,-37),Q(30,-29,24,-10),L(17,-24),Q(0,-38,-13,-24),Z],hairFill,ink,.65);
+ else path([M(-24,-16),Q(-30,-34,-15,-39),Q(0,-47,18,-38),Q(28,-28,24,-12),Q(16,-25,6,-28),Q(-5,-23,-17,-25),Z],hairFill,ink,.65);
+ for(let i=0;i<34;i++){const x=-21+i*1.23,y=-28-Math.sin(i*Math.PI/33)*9,offset=Math.sin(seed*3+i*1.7)*1.5;path([M(x,y+offset),B(x+1,y-4,x+4+(hs==='swept'?4:0),y-7,x+6,y-1)],null,tint(hair,c.highlight||'#73726c',.48)+(i%3===0?'85':'45'),.42);}
  if(hs==='long')for(const k of [-1,1])for(let i=0;i<5;i++){const x=k*(19+i*1.6);path([M(x,-18),B(x+k*3,-1,x-k*2,22,x+k*2,35)],null,tint(hair,c.highlight||'#73726c',.4)+'65',.5);}
  if(Math.abs(s.yaw)>1.15){path(outline,hair);g.restore();return;}
  for(const k of [-1,1]){
   const x=k*(10.7+(seed===2?.6:0))+shift*.70,y=-4+k*.35+brow,raise=fear?2.7+s.raise*.35:s.raise*1.4,open=cold?2.1:Math.max(.13,Math.min(fear?4.3:3.0,3.35*s.open));
   const eyeScale=1-Math.max(0,k*turn)*.42;g.save();g.translate(x,0);g.scale(eyeScale,1);g.translate(-x,0);
-  path([M(x-8.4,y-1),Q(x-5,y-8,x+2,y-7),Q(x+9,y-5,x+8,y+2),Q(x+4,y+8,x-4,y+6),Q(x-9,y+4,x-8.4,y-1),Z],deep+'9a');
+  soft(x,y-.5,9.5,7.8,deep,.48);soft(x,y+4,7.8,3.5,tint(shade,'#58616b',.35),.25);
   const inner=k<0?x+6:x-6,outer=k<0?x-7:x+7;const browTension=(s.brow||0)*1.1;
-  path([M(outer,y-7-raise*.3),Q(x,y-10-raise,inner,y-7-raise*(fear?.95:.5)-browTension)],null,hair,1.65);
+  path([M(outer,y-7-raise*.3),Q(x,y-10-raise,inner,y-7-raise*(fear?.95:.5)-browTension)],null,hair,1.35);for(let i=0;i<8;i++){const u=i/7,px=outer+(inner-outer)*u,py=y-7-Math.sin(Math.PI*u)*(2.5+raise*.5)-raise*.3;path([M(px,py+.5),Q(px+(inner-outer)*.04,py-.8,px+(inner-outer)*.08,py-1.15)],null,hair+'a0',.32);}
   if(open<.45){path([M(x-6,y),Q(x,y+1.6,x+6,y)],null,ink,1.2);g.restore();continue;}
   const eye=[M(x-6.3,y+.3),Q(x-1.5,y-open*1.65,x+6,y-.15),Q(x+1,y+open*.9,x-6.3,y+.3),Z];
-  path(eye,tint('#c4c1b5',skin,.20),ink,.7);
+  path(eye,grad(x,y-open*1.6,x,y+open,[[0,tint('#919b98',shade,.37)],[.52,tint('#d0cec2',skin,.22)],[1,tint('#b7b9af',skin,.24)]]),deep,.5);
   g.save();g.beginPath();for(const [m,...v] of eye)g[m](...v);g.clip();
   const gx=x+(cold?0:s.gazeX*1.7),gy=y+(cold?0:s.gazeY*.9);
   oval(gx,gy,cold?1.35:2.5,2.7,cold?'#343c3b':tint('#657574',shade,.35));
@@ -52,7 +54,10 @@ function drawNoirHead(g,a,c,f,faceState){
  path([M(-2,-2),Q(-1,3,-2.8,8)],null,lit+'99',.7);
  path([M(-1,13),L(-1,16)],null,shade,.7);
  const y=20,round=a.speechActive?s.round:0,w=(smile?10.5+age:7.2)*(1-round*.42),curve=Math.max(-2,Math.min(3,(s.curve||0)*3.1+(fear?-.95:0))),opening=a.speechActive?Math.min(7,s.mouth*(5.5+round*2)):cold&&!smile?0:Math.min(5,Math.max(fear?1.3:0,s.mouth*4));
- path([M(-w,y-curve),Q(-2,y-1.5-opening*.22,w,y-curve+(cold?.7:0)),Q(3,y+opening*1.55+1,-w,y-curve),Z],opening>.7?'#292225':tint(shade,skin,.2),deep,.65);
+ const upperLip=tint(skin,'#785451',.40),lowerLip=tint(skin,'#be9688',.27);
+ path([M(-w,y-curve),Q(-w*.40,y-3-opening*.18,0,y-1.9),Q(w*.38,y-3-opening*.18,w,y-curve+(cold?.7:0)),Q(0,y+1,-w,y-curve),Z],upperLip);
+ path([M(-w,y-curve),Q(-2,y-1.5-opening*.22,w,y-curve+(cold?.7:0)),Q(3,y+opening*1.55+1,-w,y-curve),Z],opening>.7?'#292225':tint(shade,skin,.2),deep,.48);
+ path([M(-w,y-curve),Q(0,y+opening*1.55+2,w,y-curve+(cold?.7:0)),Q(0,y+opening*1.55+4,-w,y-curve),Z],lowerLip+'95');
  if(smile&&opening>1.8)path([M(-w+2,y-curve+1),Q(0,y+1,w-2,y-curve+1),L(w-3,y+2.2),Q(0,y+3,-w+3,y+2),Z],'#a49d8d');
  path([M(-w,y-curve),Q(0,y+curve*.55,w,y-curve+(cold?.7:0))],null,ink,.9);
  path([M(-w*.7,y+.5+opening*.6),Q(0,y+2.2+opening*1.2,w*.67,y+.6+opening*.5)],null,tint(skin,'#b89b8f',.3)+'9a',.8);
@@ -79,11 +84,13 @@ function drawNoirBody(g,a,c,f,bodyGeometry,faceState,drawHand){
  const torso=[[-10,34],[-28,41],[-35,52],[-28,81],[-23,111],[23,111],[28,82],[35,52],[28,41],[10,34]].map(T);
  const lightSide=c.lightDirection===1?1:-1,bodyGrad=g.createLinearGradient(...T([lightSide*34,48]),...T([-lightSide*33,94]));bodyGrad.addColorStop(0,shirt);bodyGrad.addColorStop(.48,shirt);bodyGrad.addColorStop(1,dark);
  g.beginPath();g.moveTo(...torso[0]);for(let i=1;i<torso.length;i++){const p=torso[i],q=torso[(i+1)%torso.length];g.quadraticCurveTo(...p,(p[0]+q[0])/2,(p[1]+q[1])/2);}g.quadraticCurveTo(...torso[0],...torso[0]);g.closePath();g.fillStyle=bodyGrad;g.fill();
+ // Fine weave and cloth shading follow the torso transform and stay clipped to its silhouette.
+ g.save();g.clip();for(let i=0;i<38;i++){const x=-30+(i%13)*4.8,y=44+Math.floor(i/13)*21;line([[x,y],[x+.6,y+15]].map(T),'#a1a9a215',.32);}for(let i=0;i<8;i++){const y=55+i*6.5;line([[-26,y],[0,y+1.2],[26,y]].map(T),'#12191d20',.38);}g.restore();
  poly([[8,35],[28,41],[35,52],[28,82],[23,111],[3,110],[10,78]].map(([x,y])=>T([-lightSide*x,y])),dark+'42');
  for(const k of [-1,1]){const shoulder=T([k*29,49]),near=T([k*24,54]);line([shoulder,near],dark+'90',1.4);const elbow=b.arms[k<0?'left':'right'].joint;line([[elbow[0]-3,elbow[1]-1],[elbow[0]+2,elbow[1]+1]],'#a1a7a040',.8);}
  // The neck is separate from the scaled head, connected to the original clavicle geometry.
  if(c.adultAnatomy){const neck=g.createLinearGradient(-9,19,9,36);neck.addColorStop(0,c.skin||'#a5988b');neck.addColorStop(1,c.shade||'#625952');poly([[-7,20],[-8,32],[-14,39],[0,46],[14,39],[8,32],[7,20]].map(T),neck);poly([[-7,20],[7,20],[7,27],[-6,30]].map(T),'#14191b60');}
- if(c.wardrobe==='suit'){poly([[-10,34],[0,44],[10,34],[9,75],[-9,75]].map(T),'#9c9e98');poly([[0,44],[-3,50],[0,79],[4,50]].map(T),'#513e41');poly([[-12,35],[-24,43],[-7,70],[-13,78],[-2,108]].map(T),dark);poly([[12,35],[24,43],[7,70],[13,78],[2,108]].map(T),dark);}else if(c.wardrobe==='jacket'){poly([[-12,34],[-18,43],[-4,66],[0,49],[4,66],[18,43],[12,34]].map(T),dark);line([[0,49],[0,109]].map(T),ink,1.2);}else{poly([[-10,34],[0,45],[10,34],[16,43],[0,51],[-16,43]].map(T),dark);line([[-15,42],[0,49],[15,42]].map(T),'#777e794d',.9);}
+ if(c.wardrobe==='hoodie'){poly([[-19,36],[-27,43],[-13,54],[0,61],[13,54],[27,43],[19,36],[0,46]].map(T),dark);line([[-17,40],[0,53],[17,40]].map(T),'#969f963d',1.1);for(const k of [-1,1])line([[k*6,48],[k*8,65],[k*8,76]].map(T),'#9ca39b85',.9);poly([[-22,94],[-13,83],[13,83],[22,94],[19,104],[-19,104]].map(T),dark+'60');}else if(c.wardrobe==='sweater'){for(let i=-18;i<=18;i+=3)line([[i,102],[i,110]].map(T),'#a3aaa042',.55);line([[-15,36],[0,46],[15,36]].map(T),dark,3);}else if(c.wardrobe==='suit'){poly([[-10,34],[0,44],[10,34],[9,75],[-9,75]].map(T),'#9c9e98');poly([[0,44],[-3,50],[0,79],[4,50]].map(T),'#513e41');poly([[-12,35],[-24,43],[-7,70],[-13,78],[-2,108]].map(T),dark);poly([[12,35],[24,43],[7,70],[13,78],[2,108]].map(T),dark);}else if(c.wardrobe==='jacket'){poly([[-12,34],[-18,43],[-4,66],[0,49],[4,66],[18,43],[12,34]].map(T),dark);line([[0,49],[0,109]].map(T),ink,1.2);}else{poly([[-10,34],[0,45],[10,34],[16,43],[0,51],[-16,43]].map(T),dark);line([[-15,42],[0,49],[15,42]].map(T),'#777e794d',.9);}
  line([[-27,49],[-19,74],[-22,104]].map(T),'#90918b44',1);line([[4,55],[3,106]].map(T),'#10171b',1);
  for(let i=0;i<5;i++)line([[-23+i,84+i*4],[-14+i,89+i*4]].map(T),'#14191d55',.65);
  for(const k of [-1,1]){line([[k*28,44],[k*22,57],[k*26,70]].map(T),'#aab0a43c',.85);line([[k*24,94],[k*17,102],[k*8,106]].map(T),'#14191d80',.8);}
