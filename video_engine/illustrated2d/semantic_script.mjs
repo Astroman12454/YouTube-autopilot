@@ -45,7 +45,7 @@ function normalizeNarrative(input,infer,stages=null){
    const {sequence,frames,text,...defaults}=line;
    // Line-level intent/actor lists apply only to unsplit lines. Per-clause semantics override.
    const shared={...defaults};if(parts.length>1){delete shared.intent;delete shared.subject;delete shared.actors;delete shared.other;delete shared.participants;delete shared.asset;delete shared.expression;delete shared.graphic;delete shared.destination;delete shared.meetingPoint;delete shared.transition;delete shared.narrativeBeat;}
-   const p={...shared,...part},selected=stages?sceneChoice(p,stages,previousScene,sceneContexts):null,stage=selected?.selected||p.stage||context.stage,location=selected?.location||p.location||(stage===context.stage?context.location:stage);if(selected)previousScene=selected;
+   const p={...shared,...part},selected=stages?sceneChoice(p,stages,previousScene,sceneContexts,input.visualStyle):null,stage=selected?.selected||p.stage||context.stage,location=selected?.location||p.location||(stage===context.stage?context.location:stage);if(selected)previousScene=selected;
    if(!stage)throw Error("No established location in sentence "+i);
    const simultaneous=!p.intent&&!p.actors&&!nonLiteral(p.text)?p.text.match(/^(.+?)\s+while\s+(.+)$/i):null;
    const safeGestures=new Set(["nod","shake_head","cover_mouth","rub_eyes","cross_arms","hands_on_hips","yawn","stretch","facepalm"]);
