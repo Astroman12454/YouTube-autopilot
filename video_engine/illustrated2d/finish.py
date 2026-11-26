@@ -12,7 +12,11 @@ def main():
     p=argparse.ArgumentParser()
     for name in ("visual","voice","music","events","output"):p.add_argument("--"+name,type=Path,required=True)
     p.add_argument('--foley-library',type=Path,default=None,help='Optional local licensed PCM WAV library')
-    a=p.parse_args(); data=json.loads(a.events.read_text());expected=data["frames"]/data["fps"]
+    p.add_argument('--music-volume',type=float,default=.14,help='Music level before voice ducking; default preserves the existing mix')
+    a=p.parse_args()
+    if not math.isfinite(a.music_volume) or not 0 <= a.music_volume <= .5:
+        p.error('--music-volume must be between 0 and 0.5')
+    data=json.loads(a.events.read_text());expected=data["frames"]/data["fps"]
     if a.output.exists():raise FileExistsError(a.output)
     for path in (a.visual,a.voice,a.music):
         if not path.is_file():raise FileNotFoundError(path)
@@ -28,5 +32,5 @@ def main():
     base=a.output.parent/"silent-master-with-track.mp4"
     subprocess.run(["ffmpeg","-v","error","-n","-i",str(a.visual),"-f","lavfi","-i","anullsrc=r=48000:cl=stereo","-map","0:v:0","-map","1:a:0","-c:v","copy","-c:a","aac","-t",str(expected),str(base)],check=True)
     from video_engine.editor import final_mix
-    final_mix(base,a.voice,None,a.output,0.0,0.0,-14.0,False,bed=False,sfx=fx,music=shaped)
+    final_mix(base,a.voice,None,a.output,0.0,0.0,-14.0,False,bed=False,sfx=fx,music=shaped,music_volume=a.music_volume)
 if __name__=="__main__":main()
