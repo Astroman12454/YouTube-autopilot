@@ -1,0 +1,292 @@
+{
+  "id": "the-visitor-orynax-01-en",
+  "visualStyle": "noir",
+  "frontFacing": true,
+  "retimeAuthored": true,
+  "cast": {
+    "viewer": "analyst",
+    "visitor": "relative"
+  },
+  "resources": {
+    "warning_note": {
+      "type": "document",
+      "style": "letter",
+      "title": "WARNING",
+      "lines": [
+        "DON'T ANSWER HIM."
+      ],
+      "footer": ""
+    }
+  },
+  "lines": [
+    {
+      "text": "What if a stranger entered your house and knew exactly what you were thinking?",
+      "stage": "horror_entry",
+      "location": "entry",
+      "intent": "establish",
+      "frames": 140,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "doubt"
+        },
+        {
+          "id": "visitor",
+          "slot": "right",
+          "expression": "focus",
+          "uncanny": true,
+          "secondaryMotion": false
+        }
+      ],
+      "sounds": [],
+      "audio": {
+        "mood": "uneasy",
+        "ambientGain": 0.65
+      },
+      "narrativeBeat": {
+        "kind": "hook"
+      },
+      "scoreReveal": true
+    },
+    {
+      "text": "Rain runs down the windows. You turn toward the stranger.",
+      "stage": "horror_living_room",
+      "location": "lounge",
+      "intent": "establish",
+      "frames": 100,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "doubt",
+          "lookAt": "visitor",
+          "action": "look_right_slow"
+        },
+        {
+          "id": "visitor",
+          "slot": "right",
+          "expression": "focus",
+          "uncanny": true
+        }
+      ],
+      "surfaceMotion": {
+        "rain": true,
+        "wind": 0.55
+      },
+      "audio": {
+        "mood": "tension",
+        "ambientGain": 0.65
+      }
+    },
+    {
+      "text": "He whispers, \"You were just wondering whether to let me in.\"",
+      "stage": "horror_living_room",
+      "location": "lounge",
+      "intent": "conversation",
+      "frames": 110,
+      "subject": "visitor",
+      "other": "viewer",
+      "speaker": "visitor",
+      "actors": [
+        {
+          "id": "visitor",
+          "slot": "right",
+          "expression": "focus",
+          "uncanny": true
+        },
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "shock"
+        }
+      ],
+      "voiceTreatment": "whisper",
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.32
+      },
+      "holdFrames": 10
+    },
+    {
+      "text": "Your hands begin to tremble. You haven't said a word.",
+      "stage": "horror_living_room",
+      "location": "lounge",
+      "intent": "reaction",
+      "frames": 100,
+      "subject": "viewer",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "fear",
+          "action": "hands_tremble"
+        }
+      ],
+      "audio": {
+        "mood": "tension",
+        "ambientGain": 0.4
+      },
+      "sounds": [
+        {
+          "type": "heartbeat",
+          "frame": 14,
+          "gain": 0.65
+        }
+      ]
+    },
+    {
+      "text": "The lights flicker. He smiles slowly, without blinking.",
+      "stage": "horror_living_room",
+      "location": "lounge",
+      "intent": "reaction",
+      "frames": 80,
+      "subject": "visitor",
+      "actors": [
+        {
+          "id": "visitor",
+          "slot": "right",
+          "expression": "focus",
+          "action": "slow_uncanny_smile",
+          "uncanny": true,
+          "blink": false
+        }
+      ],
+      "audio": {
+        "mood": "reveal",
+        "ambientGain": 0.2
+      },
+      "scoreReveal": true,
+      "holdFrames": 15
+    },
+    {
+      "text": "You notice a folded note in your hand. It is written in your handwriting.",
+      "stage": "horror_living_room",
+      "location": "lounge",
+      "intent": "inspect",
+      "frames": 140,
+      "subject": "viewer",
+      "asset": "warning_note",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "shock"
+        }
+      ],
+      "audio": {
+        "mood": "tension",
+        "ambientGain": 0.3
+      },
+      "sounds": [
+        {
+          "type": "paper",
+          "frame": 12,
+          "gain": 0.65
+        }
+      ]
+    },
+    {
+      "text": "It says, \"Don't answer him.\"",
+      "stage": "horror_living_room",
+      "location": "lounge",
+      "intent": "inspect",
+      "frames": 50,
+      "subject": "viewer",
+      "asset": "warning_note",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "fear"
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.15
+      },
+      "holdFrames": 30
+    },
+    {
+      "text": "The lights go out. You hold your breath.",
+      "stage": "horror_living_room",
+      "location": "lounge",
+      "intent": "reaction",
+      "frames": 80,
+      "subject": "viewer",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "fear",
+          "action": "hold_breath"
+        }
+      ],
+      "sounds": [
+        {
+          "type": "breath",
+          "frame": 16,
+          "gain": 0.6
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.12,
+        "editEffects": false
+      },
+      "holdFrames": 23
+    },
+    {
+      "text": "When the lights return, he is standing right beside you.",
+      "stage": "horror_living_room",
+      "location": "lounge",
+      "intent": "establish",
+      "frames": 100,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "shock"
+        },
+        {
+          "id": "visitor",
+          "slot": "center",
+          "expression": "focus",
+          "uncanny": true,
+          "secondaryMotion": false
+        }
+      ],
+      "audio": {
+        "mood": "reveal",
+        "ambientGain": 0.2
+      },
+      "scoreReveal": true
+    },
+    {
+      "text": "He whispers, \"Too late. You answered in your head.\"",
+      "stage": "horror_living_room",
+      "location": "lounge",
+      "intent": "reaction",
+      "frames": 90,
+      "subject": "visitor",
+      "speaker": "visitor",
+      "actors": [
+        {
+          "id": "visitor",
+          "slot": "right",
+          "expression": "smile",
+          "action": "talk",
+          "uncanny": true,
+          "blink": false
+        }
+      ],
+      "voiceTreatment": "whisper",
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.04,
+        "editEffects": false
+      },
+      "holdFrames": 38
+    }
+  ]
+}
