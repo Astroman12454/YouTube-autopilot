@@ -10,7 +10,7 @@ function artProfiles(){
 
 function lightingFor(stage,override){
  if(stage.startsWith('horror_')){
- const sources={horror_bedroom:[117,230],horror_closet:[117,230],horror_hall:[288,70],horror_entry:[490,213],horror_study:[433,244],horror_stairs:[408,180],horror_bathroom:[415,157]};
+ const sources={horror_bedroom:[117,230],horror_closet:[117,230],horror_hall:[288,70],horror_entry:[490,213],horror_study:[433,244],horror_stairs:[408,180],horror_bathroom:[415,157],horror_platform:[288,108],horror_train:[288,157],horror_train_dark:[288,157]};
  const source=sources[stage]||[118,170],warm=stage==="horror_entry";
  return {key:warm?'#c6b6a0':'#a5b9c1',fill:'#222b32',strength:.23,direction:source[0]<288?-1:1,ambient:.07,shadowSource:source,shadowStrength:.27,dynamicLight:{source,strength:.24,radius:400},...(override||{})};
  }
