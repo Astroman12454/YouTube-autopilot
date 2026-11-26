@@ -1,0 +1,54 @@
+{
+  "id": "stage-expansion-example",
+  "cast": {
+    "a": "analyst"
+  },
+  "beats": [
+    {
+      "frames": 30,
+      "stage": "stairwell",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "left",
+          "action": "idle"
+        }
+      ]
+    },
+    {
+      "frames": 180,
+      "stage": "stairwell",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "right",
+          "action": "stairs_up",
+          "move": {
+            "route": "stairs_up"
+          },
+          "view": "profile"
+        }
+      ],
+      "shots": [
+        {
+          "frames": 180,
+          "focus": "a",
+          "framing": "full",
+          "follow": true
+        }
+      ]
+    },
+    {
+      "frames": 45,
+      "stage": "car_interior",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "left",
+          "action": "sit",
+          "seat": "driver_seat"
+        }
+      ]
+    }
+  ]
+}
