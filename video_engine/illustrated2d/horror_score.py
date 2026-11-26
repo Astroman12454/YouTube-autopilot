@@ -22,8 +22,15 @@ def write_horror_score(duration, destination, cues=()):
     shape=np.minimum(1,freq/120)*np.exp(-freq/650)*np.minimum(1,850/np.maximum(freq,1))
     noise=np.fft.irfft(spectrum*shape,n)
     noise=noise/(np.std(noise)+1e-9)*.021
-    left=(base+noise)*envelope
-    right=(base+np.roll(noise,43)*.84)*envelope
+    # Grow tension before a reveal, then release; upper harmonics remain audible on phones.
+    tension=np.full(n,.68)
+    for cue in cues:
+        tension+=.40*np.exp(-((t-cue+.55)/1.2)**2)
+    tension=np.minimum(1.35,tension)
+    partial=(.036*np.sin(2*np.pi*(182.2*t+.11*np.sin(t)))+
+             .021*np.sin(2*np.pi*(193.8*t+.16*np.sin(.4*t))))*(.3+.7*tension)
+    left=(base*tension+partial+noise)*envelope
+    right=(base*tension+partial+np.roll(noise,43)*.84)*envelope
     root=Path(__file__).resolve().parents[2]/"assets"/"audio"/"vcsl"
     def sample(name, start, gain, pitch):
         source=root/name
