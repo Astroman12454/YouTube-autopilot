@@ -9,7 +9,7 @@ function locomotionPath(actor,first,last,at){
  const progress=f=>{const t=Math.max(0,Math.min(duration,f-first));const area=t<ramp?t*t/(2*ramp):t<=duration-ramp?t-ramp/2:duration-ramp-(duration-t)**2/(2*ramp);return area/(duration-ramp);};
  const pointAt=f=>{let d=total*progress(f);for(let i=0;i<lengths.length;i++){const len=lengths[i];if(d<=len||i===lengths.length-1){const u=len?Math.max(0,Math.min(1,d/len)):0;return points[i].map((p,j)=>p+(points[i+1][j]-p)*u);}d-=len;}return points.at(-1);};
  const tracks={...actor.tracks};for(const [i,key] of ["x","y"].entries())tracks[key]=Array.from({length:duration+1},(_,j)=>({f:first+j,v:pointAt(first+j)[i],ease:"linear"}));
- const sign=points.at(-1)[0]<points[0][0]?-1:points.at(-1)[0]>points[0][0]?1:actor.facing===-1?-1:1;
+ const sign=actor.frontFacing?(actor.facing===-1?-1:1):points.at(-1)[0]<points[0][0]?-1:points.at(-1)[0]>points[0][0]?1:actor.facing===-1?-1:1;
  const intervals=Math.max(2,Math.min(Math.floor(duration/4),Math.ceil(total/((actor.action==="run"?35:24)*scale))+1));
  const interval=duration/intervals,foot=(side,f)=>{const p=pointAt(f);return [p[0]+side*18*scale*sign,p[1]+201*scale];};
  const feet={left:[],right:[]},contacts=[];let current={left:foot(-1,first),right:foot(1,first)};
