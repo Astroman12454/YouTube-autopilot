@@ -27,11 +27,12 @@ function sceneChoice(line,stages,previous,contexts){
  const result={base,selected,location,scopeKey,world,changed,reason};contexts.set(scopeKey,result);return result;
 }
 
-function sceneCoverage({line,n,intent,primary,actors,shots,scene,previousShot,rhythm}){
+function sceneCoverage({line,n,intent,primary,actors,shots,scene,stage,previousShot,rhythm}){
  const locked=line.autoVisual===false||line.montage===false||line.cameraSequence||line.groupMotion||line.actionSequence||line.groupPerformance||line.objectActions||line.objectPhysics||line.furnitureMoves||line.mechanismCommands||line.pairActions||line.travel||actors.some(a=>a.actionSequence||a.move||a.tracks?.x||a.tracks?.y)||shots.some(s=>s.graphic);
  if(locked)return {shots,reason:"authored_or_action_locked"};
+ if(line.stageView&&intent==="establish"&&!actors.length&&stage?.focus?.[line.stageView])return {shots:[{frames:n,focus:line.stageView,framing:"full",movement:"hold",role:"architecture_detail"}],reason:"authored_room_view"};
  const a=actors.find(q=>q.id===primary);
- if(!a){if(scene.changed&&intent==="establish"&&shots.length===1&&shots[0].focus==="wide"&&!shots[0].group)return {shots:[{...shots[0],foreground:true}],reason:"empty_location_establish"};return {shots,reason:"no_subject"};}
+ if(!a){if(intent==="establish"&&shots.length===1&&shots[0].focus==="wide"&&!shots[0].group){if(scene.changed)return {shots:[{...shots[0],foreground:true}],reason:"empty_location_establish"};const view=previousShot.startsWith("room_left/")?"room_right":"room_left";if(n>=30&&stage?.focus?.[view])return {shots:[{...shots[0],focus:view,framing:"full",movement:"hold",role:"architecture_detail"}],reason:"alternate_room_coverage"};}return {shots,reason:"no_subject"};}
  // Do not overwrite a reveal/reaction cut already timed by the narrative director.
  if(shots.some(s=>["narrative_context","narrative_emphasis","reveal_detail","reveal_reaction"].includes(s.role)))return {shots,reason:"narrative_cut_preserved"};
  const min=line.montage?.minFrames??21,wide={focus:"wide",framing:"full",role:"location_establish",movement:"hold",foreground:true};
