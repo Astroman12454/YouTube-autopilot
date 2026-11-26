@@ -17,7 +17,8 @@ function directMontage({frames:n,intent,primary,secondary,insert,actors=[],sound
  const second=Math.max(min,Math.min(n-min*2,Math.round(n*.24)));
  const third=Math.max(second+min,Math.min(n-min,turn?.from??(trigger?trigger.from+Math.min(trigger.attack??8,8):Math.round(n*.68))));
  const opener=previousShot.startsWith(firstSpeaker+"/")?group():dialogue(firstSpeaker,listener);
- return use([[0,opener],[second,dialogue(firstSpeaker===primary?secondary:primary,firstSpeaker)],[third,turn?dialogue(turn.speaker,turn.speaker===primary?secondary:primary):reaction(listener)]])||[ {...dialogue(firstSpeaker,listener),frames:n} ];
+ const middle=opener.group?dialogue(firstSpeaker,listener):group();
+ return use([[0,opener],[second,middle],[third,turn?dialogue(turn.speaker,turn.speaker===primary?secondary:primary):reaction(listener)]])||[ {...dialogue(firstSpeaker,listener),frames:n} ];
  }
  if(n>=min*2){const cut=Math.max(min,Math.min(n-min,Math.round(n*.6)));return use([[0,dialogue(firstSpeaker,listener)],[cut,reaction(listener)]]);}
  return [{...dialogue(firstSpeaker,listener),frames:n}];
