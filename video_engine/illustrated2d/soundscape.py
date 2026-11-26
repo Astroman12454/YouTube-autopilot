@@ -20,7 +20,9 @@ SOUNDS = {"ring":(.66,720), "lift":(.12,180), "paper":(.28,850),
           "wind_gust":(.75,80), "breath":(.46,160), "heartbeat":(.78,48),
           "soft_impact":(.19,75), "notification":(.34,950), "switch":(.065,700),
           "drawer_slide":(.5,210), "cabinet_close":(.23,135),
-          "tension_hit":(.85,82), "tension_swell":(1.25,155), "room_creak":(.62,145)}
+          "tension_hit":(.85,82), "tension_swell":(1.25,155), "room_creak":(.62,145),
+          "door_scrape":(.73,390), "wall_tick":(.57,158), "pipe_moan":(1.23,87),
+          "fixture_buzz":(.52,116)}
 AMBIENCE = {"room":(52,.009,.014), "night":(43,.004,.009),
             "tile":(65,.008,.012), "hall":(58,.009,.018),
             "street":(74,.016,.031), "night_street":(61,.009,.021),
@@ -52,6 +54,21 @@ def effect(name, seed, surface="wood"):
         elif name=="room_creak":
             tone=math.sin(math.tau*(freq*t+36*t*t))*.35+slow*.6
             yield tone*math.sin(math.pi*u)**2*.11
+        elif name=="door_scrape":
+            strokes=sum(math.exp(-((u-at)/width)**2) for at,width in ((.20,.07),(.48,.09),(.77,.08)))
+            grain=.67+.33*math.sin(math.tau*(t*24+t*t*18))
+            yield (high*.38+slow*.55+.065*math.sin(math.tau*(freq*t-78*t*t)))*strokes*grain*.085
+        elif name=="wall_tick":
+            hits=sum(math.exp(-max(0,t-b)*62)*clamp((t-b)/.004) for b in (.022,.19,.35) if t>b)
+            yield (slow*.52+math.sin(math.tau*freq*t)*.43)*hits*.076
+        elif name=="pipe_moan":
+            fundamental=math.tau*(freq*t+6*math.sin(t*2))
+            tone=math.sin(fundamental)*.55+math.sin(fundamental*1.51)*.22
+            yield (tone+slow*.27)*math.sin(math.pi*u)**3*.075
+        elif name=="fixture_buzz":
+            tone=math.sin(math.tau*freq*t)*.5+math.sin(math.tau*freq*2*t)*.31
+            tremor=.38+.62*(.5+.5*math.sin(math.tau*(t*13+t*t*7)))
+            yield (tone+high*.18)*tremor*math.sin(math.pi*u)**2*.072
         elif name=="ring":
             gate=1. if t<.24 or .34<t<.58 else 0.
             tone=(math.sin(math.tau*freq*t)+.42*math.sin(math.tau*freq*1.33*t))*.65

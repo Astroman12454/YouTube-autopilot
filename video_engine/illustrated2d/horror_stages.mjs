@@ -29,7 +29,8 @@ function horrorStages(lib){
  const bed=E(139,653,121,19,"url(#contact-shadow)")+R(32,430,210,223,"#12171b",4)+R(41,446,192,129,"#454849",4)+P("M49 466Q80 452 127 464Q135 478 126 497Q88 503 49 494Q44 482 49 466Z","url(#fabric)","#82929145",1)+P("M141 464Q174 454 220 465Q227 482 220 495Q179 503 141 495Q137 482 141 464Z","url(#fabric)","#82929145",1)+R(35,505,204,129,"url(#fabric)",4)+P("M35 530Q140 544 239 528M35 595Q120 580 239 597","none","#141e2760",2)+P("M44 540Q65 551 88 542T126 548M154 515Q164 553 160 589T177 629M209 519Q196 545 211 573T220 627","none","#92a2a14a",1.6)+P("M41 610Q100 600 152 613T234 607","none","#121b2260",3)+R(45,634,14,19,"#101518")+R(211,634,14,19,"#101518");
  const bevel=(x,y,w,h)=>P(`M${x+w} ${y}H${x}V${y+h}`,"none","#91999255",1.7)+P(`M${x} ${y+h}H${x+w}V${y}`,"none","#0b111480",2.5);
  const door=(x,closed=true)=>R(x,154,154,496,"#0a0f12",2)+R(x+8,162,138,480,closed?"url(#wood)":"#090d10")+bevel(x+8,162,138,480)+ (closed?R(x+18,176,118,191,"#333b3c")+bevel(x+18,176,118,191)+R(x+18,377,118,248,"#242a2d")+bevel(x+18,377,118,248)+R(x+112,418,16,36,"url(#steel)",2)+E(x+125,436,5,6,"#777d79")+R(x+111,433,19,5,"url(#steel)",2):P(`M${x+13} 162H${x+40}V642H${x+13}Z`,"#22282b"));
- const hall=wall(5)+door(42)+door(385)+door(211,false)+architecture.hallRecess+architecture.runner(236,656,104,224)+R(244,58,88,10,"#829096")+P("M244 69H332L410 640H165Z","#a1b7bd0b");
+ const hall=wall(5)+architecture.dampPlaster(1,396,77,231)+architecture.dampPlaster(515,378,62,242)
+  +door(42)+architecture.doorWear(51,163,138,478)+door(385)+architecture.doorWear(394,163,138,478)+door(211,false)+architecture.hallRecess+architecture.runner(236,656,104,224)+R(244,58,88,10,"#829096")+P("M244 69H332L410 640H165Z","#a1b7bd0b");
  const slots={left:{x:157,y:478,scale:1.15},center:{x:288,y:478,scale:1.15},right:{x:425,y:478,scale:1.15}};
  // Fixed grain, paint wear and floor-board joints are drawn once into the SVG.
  const material=(seed)=>Array.from({length:85},(_,i)=>{const x=(i*137.91+seed*83)%576,y=100+(i*47.29)%530,len=2+i%9;return P(`M${x} ${y}l${len} ${i%3-1}`,"none",i%2?"#77818115":"#080e1420",.65);}).join("")+Array.from({length:6},(_,i)=>{const y=660+i*60,x=(i*163+seed*73)%576;return P(`M${x} ${y}v45`,"none","#111b202a",1.2);}).join("");
@@ -47,7 +48,7 @@ function horrorStages(lib){
  lib.sets.horror_closet.slots.closet={x:397,y:405,scale:.95};
  // Single-plane domestic entrances and study. All light beams use solid translucent polygons.
  const entry=wall(8)+R(176,125,228,525,"#101619")+R(187,135,206,507,"url(#wood)")+bevel(187,135,206,507)+R(199,149,182,220,"#283134")+bevel(199,149,182,220)+R(199,383,182,245,"#30383a")+bevel(199,383,182,245)+P("M194 142H386M194 635H386","none","#697174",2)+E(359,446,7,7,"#73756e")+R(36,260,91,351,"#24292c")+R(41,270,80,94,"#30383a")+R(43,376,76,93,"#30383a")+R(43,482,76,120,"#30383a")+P("M459 240H536V600H459Z","#1c2226")+R(468,249,59,100,"#39464c")+R(488,110,9,93,"#383b3b")+P("M461 203H524L550 242H436Z","#414549")+P("M447 242H539L576 641H405Z","#b6a8920e");
- set("horror_entry",entry+architecture.entryDetail,[],["left","right"]);
+ set("horror_entry",entry+architecture.doorWear(187,137,206,502)+architecture.dampPlaster(405,473,49,145)+architecture.entryDetail,[],["left","right"]);
  const study=wall(9)+R(25,135,167,447,"#171d21")+R(35,145,147,428,"#2b3438")+Array.from({length:4},(_,i)=>R(35,239+i*99,147,8,"#161b1e")+Array.from({length:8},(_,j)=>R(40+j*17,165+i*99+(j%3)*7,12,67-(j%3)*7,["#51534c","#45494b","#35464b","#625953"][j%4])).join("")).join("")+R(346,151,182,210,"#151b1e")+R(357,162,160,188,"#39464c")+R(430,162,5,188,"#192124")+R(357,250,160,6,"#192124")+P("M357 162H423L357 228Z","#92a4aa21")+R(231,610,302,24,"#3d3d3b")+R(243,634,12,141,"#1b2023")+R(510,634,12,141,"#1b2023");
  set("horror_study",study+architecture.studyDetail);
  const stairs=wall(12)+R(290,159,201,488,"#151a1d")+R(302,171,178,470,"#232c30")+P("M41 650H535V710H41Z","#171d21")+Array.from({length:7},(_,i)=>R(46+i*58,660-i*37,58,38,i%2?"#434748":"#343b3e")+P(`M${46+i*58} ${660-i*37}h58`,"none","#757b79",1)).join("")+P("M50 540L457 281M50 540V660M457 281V438","none","#1b2124",8);
@@ -77,14 +78,16 @@ function horrorStages(lib){
  // Three further frontal environments, built from distinct materials and readable architectural planes.
  const cushion=(x,y,w,h)=>P(`M${x+6} ${y+6}Q${x+w*.5} ${y-4} ${x+w-5} ${y+6}Q${x+w+2} ${y+h*.48} ${x+w-4} ${y+h-5}Q${x+w*.5} ${y+h+3} ${x+5} ${y+h-5}Q${x-2} ${y+h*.5} ${x+6} ${y+6}Z`,"url(#fabric)","#18262c",1.5)+P(`M${x+8} ${y+9}Q${x+w*.5} ${y+1} ${x+w-8} ${y+10}`,"none","#a4b1ad4d",1.2);
  const sofa=E(178,647,160,20,"url(#contact-shadow)")+R(33,417,290,221,"#141d22",12)+R(47,432,261,150,"url(#fabric)",10)+[0,1,2].map(i=>cushion(50+i*85,435+(i%2)*3,84,115)).join("")+[0,1,2].map(i=>cushion(54+i*83,548,82,54)).join("")+P("M51 599Q177 609 304 599L305 622H50Z","url(#fabric)") +cushion(33,514,39,103)+cushion(287,514,36,103)+R(53,615,16,29,"url(#wood)")+R(289,615,16,29,"url(#wood)")+P("M66 611H283","none","#a6b1ad35",1.5);
- const lounge=wall(37)+architecture.framedWindow(344,148,188,226)+architecture.loungeDetail+architecture.runner(120,648,226,260)+sofa+R(375,460,167,100,"#10171b",4)+R(382,468,153,84,"#23343b",3)+R(376,564,165,77,"url(#wood)")+R(381,579,155,2,"#81908730")+R(384,588,71,43,"#182529",2)+R(459,588,72,43,"#182529",2)+bevel(384,588,71,43)+bevel(459,588,72,43)+R(439,603,8,2,"#82908b")+R(476,603,8,2,"#82908b")+R(0,637,576,10,"#12191c");
+ const lounge=wall(37)+P("M272 195V237Q272 244 281 244H294","none","#242b2d",4)
+  +R(284,174,8,31,"url(#steel)",2)+P("M270 183H301L310 204H264Z","#67635c","#33363a",1.2)
+  +P("M266 203H307","none","#b3a48a5f",2)+architecture.framedWindow(344,148,188,226)+architecture.loungeDetail+architecture.runner(120,648,226,260)+sofa+R(375,460,167,100,"#10171b",4)+R(382,468,153,84,"#23343b",3)+R(376,564,165,77,"url(#wood)")+R(381,579,155,2,"#81908730")+R(384,588,71,43,"#182529",2)+R(459,588,72,43,"#182529",2)+bevel(384,588,71,43)+bevel(459,588,72,43)+R(439,603,8,2,"#82908b")+R(476,603,8,2,"#82908b")+R(0,637,576,10,"#12191c");
  set("horror_living_room",lounge,[],["left","right"]);lib.sets.horror_living_room.focus.window=[437,270,1.75];lib.sets.horror_living_room.focus.television=[455,510,2.2];
  const tiles=R(0,200,576,449,"url(#ceramic)")+Array.from({length:13},(_,i)=>R(i*48,200,1,449,"#222e32")).join("")+Array.from({length:10},(_,i)=>R(0,200+i*48,576,1,"#222e32")).join("");
  const kitchen=wall(41,"tile")+tiles+R(24,153,242,159,"url(#wood)",3)+R(29,160,111,143,"url(#wood)")+R(148,160,111,143,"url(#wood)")+bevel(29,160,111,143)+bevel(148,160,111,143)+R(130,222,4,28,"#848c84")+R(153,222,4,28,"#848c84")+R(15,485,546,25,"url(#steel)",2)+R(15,485,546,2,"#c1c6bc65")+R(19,507,537,5,"#10191c75")+R(19,512,537,127,"url(#wood)")+R(178,512,3,127,"#161d20")+R(350,512,3,127,"#161d20")+R(379,525,154,90,"#202b30")+R(392,543,128,58,"url(#glass)")+R(400,532,110,5,"#8b9491")+R(63,474,112,11,"#28343a",3)+P("M107 474V445Q107 424 125 424Q143 424 143 445V455","none","#a0aaa4",5)+R(410,150,127,165,"#131c21")+R(417,157,113,151,"url(#glass)")+R(473,157,4,151,"#26343b");
  set("horror_kitchen",kitchen,[],["left","right"]);lib.sets.horror_kitchen.focus.sink=[122,465,2.4];lib.sets.horror_kitchen.focus.window=[473,231,2.05];
  const street=architecture.street();
  set("horror_street",street,[],["left","right"]);lib.sets.horror_street.focus.lamp=[140,245,1.65];
- set("horror_basement",architecture.basement());
+ set("horror_basement",architecture.basement()+architecture.dampPlaster(368,345,96,312));
  lib.sets.horror_basement.focus.doorway=[292,467,1.85];
  set("horror_attic",architecture.attic());
  lib.sets.horror_attic.focus.window=[290,430,1.8];
@@ -101,6 +104,24 @@ function horrorStages(lib){
   if(focus)stage.suspenseFocus=focus;
  }
  lib.sets.horror_entry.focus.threshold=[289,613,2];
+ // Keep sound and light anchored to the visible source, even across a cut.
+ const coordinates={
+  horror_hall:{fixture:[288,64],door:[290,455],wall:[93,353]},
+  horror_entry:{fixture:[490,239],door:[357,445],wall:[103,338]},
+  horror_basement:{fixture:[295,163],door:[294,465],wall:[423,385],pipe:[447,181]},
+  horror_attic:{door:[139,524],wall:[460,355]},
+  horror_living_room:{fixture:[286,201],door:[69,353],wall:[120,300]},
+  horror_bedroom:{fixture:[281,459],door:[459,422],wall:[490,330]},
+  horror_closet:{fixture:[117,225],door:[436,417],wall:[493,359]},
+  horror_kitchen:{fixture:[473,215],door:[125,326],wall:[89,386],pipe:[106,480]},
+  horror_bathroom:{fixture:[412,164],door:[112,436],wall:[152,342],pipe:[430,606]},
+  horror_study:{fixture:[434,233],door:[81,383],wall:[220,324]},
+  horror_stairs:{fixture:[408,180],door:[397,413],wall:[121,305]}
+ };
+ for(const [id,source] of Object.entries(coordinates)){
+  lib.sets[id].practicalFixture=source.fixture;
+  lib.sets[id].soundOrigins={door_scrape:source.door,wall_tick:source.wall,pipe_moan:source.pipe??source.wall};
+ }
  // Calibrate each set in world units. The adult rig extends from roughly
  // -22 to +208 relative to its head anchor, including shoes. A standard
  // 2.05 m doorway of 496 units implies a 1.75 m adult about 423 units tall.

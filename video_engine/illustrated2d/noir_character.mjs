@@ -44,7 +44,7 @@ function drawNoirHead(g,a,c,f,faceState){
   const eye=[M(x-6.3,y+.3),Q(x-1.5,y-open*1.65,x+6,y-.15),Q(x+1,y+open*.9,x-6.3,y+.3),Z];
   path(eye,grad(x,y-open*1.6,x,y+open,[[0,tint('#919b98',shade,.37)],[.52,tint('#b9b9ac',skin,.37)],[1,tint('#8e9a96',skin,.41)]]),deep,.5);
   g.save();g.beginPath();for(const [m,...v] of eye)g[m](...v);g.clip();
-  const gx=x+(cold?0:s.gazeX*1.7),gy=y+(cold?0:s.gazeY*.9);
+  const gx=x+(s.gazeX*(cold?1.15:1.7)),gy=y+(s.gazeY*(cold?.65:.9));
   oval(gx,gy,cold?2.28:2.5,2.7,cold?'#343b39':tint('#657574',shade,.35));
   oval(gx,gy,cold?1.12:1.15,1.8,ink);if(!cold){for(let i=0;i<7;i++){const t=i*2*Math.PI/7;path([M(gx+Math.cos(t)*1.35,gy+Math.sin(t)*1.35),L(gx+Math.cos(t)*2.2,gy+Math.sin(t)*2.35)],null,deep+'80',.24);}}oval(gx+side*.65,gy-.88,cold?.28:.40,cold?.26:.37,lit);g.restore();
   path([M(x-6.3,y+.3),Q(x-1.5,y-open*1.65,x+6,y-.15)],null,ink,1.05);

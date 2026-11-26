@@ -51,3 +51,31 @@ test('literal uncanny actions are directed, while speculation stays human',()=>{
  assert.equal(plan.beats[1].creatureReveal.kind,'distorted');
  assert.equal(plan.beats[1].shots[1].role,'uncanny_reveal');
 });
+
+test('a noir episode can contrast a natural listener with an unsettling speaker and a spatial sound',()=>{
+ const art=buildCatalog(),stages=buildStageCatalog();
+ const {plan}=directNarrative({id:'uneasy-room',visualStyle:'noir',
+  cast:{a:'analyst',b:'relative'},characterProfiles:{a:'natural',b:'unsettling'},lines:[
+   {text:'The visitor tells you to wait.',intent:'conversation',subject:'a',other:'b',speaker:'b',stage:'horror_entry',frames:90},
+   {text:'A scratching sound comes from the door.',intent:'look',subject:'a',frames:60}
+  ]},art,stages);
+ const first=plan.beats[0].actors;
+ assert.equal(first.find(a=>a.id==='a').uneasyAround,'b');
+ assert.equal(first.find(a=>a.id==='b').uncanny,true);
+ const {project}=compileFilm(plan,art,stages);
+ assert.equal(project.sets.beat_0.layers.find(l=>l.id==='a').uncanny,false);
+});
+
+test('described room noises and fixture flicker compile to distinct positioned cues',()=>{
+ const art=buildCatalog(),stages=buildStageCatalog();
+ const {plan}=directNarrative({id:'room-acoustics',visualStyle:'noir',cast:{a:'analyst'},lines:[
+  {text:'You hear scratching behind the closed door.',stage:'horror_entry',frames:90,subject:'a'},
+  {text:'The lamp flickers.',frames:90,subject:'a'}
+ ]},art,stages);
+ const {project}=compileFilm(plan,art,stages);
+ const scratch=project.events.find(e=>e.type==='door_scrape'),buzz=project.events.find(e=>e.type==='fixture_buzz');
+ assert.deepEqual(scratch.origin,[357,445]);
+ assert.ok(scratch.pan>0&&scratch.frame<90);
+ assert.ok(buzz.frame>90&&buzz.pan>scratch.pan);
+ assert.deepEqual(project.shots.find(shot=>shot.a>=90).practicalMotion.source[0][1],[490,239]);
+});

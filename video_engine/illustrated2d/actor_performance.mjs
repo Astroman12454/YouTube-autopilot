@@ -12,6 +12,18 @@ function actorPerformance(actors,layers,frame,dialogue){
   const look=point(a.lookAt);if(look){const dx=(look[0]-a.x)*sign,dy=look[1]-a.y;p.gazeX=a.gazeX??clamp(dx/(80*s),-1,1);p.gazeY=a.gazeY??clamp(dy/(120*s),-1,1);if(a.yaw===undefined&&a.view!=="back")p.yaw=clamp(dx/(105*s),-.95,.95);if(a.headYaw===undefined&&a.yaw===undefined&&a.view!=="back"&&actorMap.has(a.lookAt))p.headYaw=clamp(dx/(155*s),-.72,.72);}
   if(a.emotionalLook){const q=point(a.emotionalLook.target);if(q){const w=clamp(a.emotionalLook.weight),dx=(q[0]-a.x)*sign,dy=q[1]-a.y;const x=clamp(dx/(80*s),-1,1),y=clamp(dy/(120*s),-1,1),yaw=clamp(dx/(105*s),-.95,.95);p.gazeX=(p.gazeX??0)*(1-w)+x*w;p.gazeY=(p.gazeY??0)*(1-w)+y*w;const initial=p.yaw??({front:0,threeQuarter:.48,profile:.95,back:1.8}[a.view]??0);p.yaw=initial*(1-w)+yaw*w;if(p.headYaw!==undefined&&!a.tracks?.headYaw&&a.headYaw===undefined)p.headYaw=p.headYaw*(1-w)+clamp(yaw,-.58,.58)*w;}}
   if(a.masterBody&&a.secondaryMotion!==false&&["idle","listen","wait","look","sit","talk"].includes(a.action||"idle")){const [gx,gy]=microGaze(a,frame);if(a.gazeX===undefined&&!a.tracks?.gazeX&&!a.emotionalLook)p.gazeX=clamp((p.gazeX??0)+gx,-1,1);if(a.gazeY===undefined&&!a.tracks?.gazeY&&!a.emotionalLook)p.gazeY=clamp((p.gazeY??0)+gy,-1,1);p.headTilt=(p.headTilt||0)+listenerReaction(a,actorMap,frame);}
+  if(a.uncanny&&a.lookAt&&actorMap.has(a.lookAt)&&!a.tracks?.gazeX&&!a.tracks?.gazeY&&look){
+   // Track the other person without the ordinary listener's scanning saccades.
+   p.gazeX=a.gazeX??clamp((look[0]-a.x)*sign/(95*s),-1,1);
+   p.gazeY=a.gazeY??clamp((look[1]-a.y)/(115*s),-1,1);
+  }
+  if(a.uneasyAround&&actorMap.has(a.uneasyAround)&&!a.uncanny&&!a.emotionalLook&&
+     !a.tracks?.gazeX&&!a.tracks?.gazeY&&a.gazeX===undefined&&a.gazeY===undefined){
+   const elapsed=frame-(a.actionStart??0);
+   const glance=elapsed<10?0:Math.sin(Math.PI*clamp((elapsed%92-13)/39))**2;
+   p.gazeX=(p.gazeX??0)*(1-.50*glance);
+   p.gazeY=clamp((p.gazeY??0)+.56*glance,-1,1);
+  }
   const gt=a.gazeTransition;if(gt&&frame>=gt.from&&frame<gt.from+gt.frames&&a.view!=="back"){const u=smooth((frame-gt.from)/gt.frames),defaults={yaw:({front:0,threeQuarter:.48,profile:.95}[a.view]??0),headYaw:p.yaw??({front:0,threeQuarter:.48,profile:.95}[a.view]??0),gazeX:0,gazeY:0};for(const k of ["yaw","headYaw","gazeX","gazeY"]){if(!Number.isFinite(gt.face[k])||a.tracks?.[k]||a[k]!==undefined)continue;const goal=p[k]??defaults[k];if(Number.isFinite(goal))p[k]=gt.face[k]+(goal-gt.face[k])*u;}}
   for(const c of a.contacts||[]){if(frame<c.from||frame>c.to)continue;const pt=c.partner?dynamicContactPoint(c,a,actorMap,frame,bodyGeometry):point(c.target,c.offset);if(!pt)continue;const fadeIn=c.fadeIn??6,fadeOut=c.fadeOut??6,w=Math.min(fadeIn?smooth((frame-c.from)/fadeIn):1,fadeOut?smooth((c.to-frame)/fadeOut):1);p[c.side+"WorldTarget"]=pt;p[c.side+"ContactWeight"]=w;if(c.grip)p[c.side+"Grip"]=c.grip;}
   const cue=(dialogue||[]).find(d=>d.actor===a.cast&&frame>=d.from&&frame<=d.to);
@@ -24,7 +36,7 @@ function actorPerformance(actors,layers,frame,dialogue){
    if(a.secondaryMotion!==false&&!a.tracks?.breath)p.breath=(p.breath||0)+amp*.65;
   }else if(a.dialogueOnly||Array.isArray(dialogue)&&!a.visualConversation&&(a.action==="talk"||p.talk>0)){p.talk=0;p.speechActive=true;}
   for(const l of layers){if(l.type!=='prop'||l.holder!==a.id||l.side!=='both'||!l.rigidGrip||!l.gripPoints)continue;const solved=solveRigidGrip(l,p,frame,bodyGeometry);if(!solved)continue;for(const side of ['left','right']){p[side+'WorldTarget']=solved[side];p[side+'ContactWeight']=1;p[side+'Grip']='grip';}}
-  if(a.frontFacing){p.view="front";const visibleTurn=a.adultAnatomy&&!a.uncanny?clamp(p.headYaw??p.yaw??0,-.38,.38):0;p.yaw=0;p.headYaw=visibleTurn;p.gazeX=clamp((p.gazeX??0)-visibleTurn*.38,-.45,.45);p.gazeY=clamp(p.gazeY??0,-.5,.5);}
+  if(a.frontFacing){p.view="front";const visibleTurn=a.adultAnatomy?clamp(p.headYaw??p.yaw??0,a.uncanny?-.30:-.38,a.uncanny?.30:.38):0;p.yaw=0;p.headYaw=visibleTurn;p.gazeX=clamp((p.gazeX??0)-visibleTurn*.38,-.45,.45);p.gazeY=clamp(p.gazeY??0,-.5,.5);}
   return p;
  });
 }

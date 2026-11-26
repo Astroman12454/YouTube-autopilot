@@ -187,12 +187,25 @@ function horrorArchitecture({R,P,E}){
    +P("M457 544H527M484 541V649","none","#93806950",2)
    +E(93,672,88,19,"url(#contact-shadow)");
  };
+ // Local traces of damp and peeling paint follow the architecture rather than covering the frame.
+ const dampPlaster=(x,y,w,h)=>E(x+w*.5,y+h*.68,w*.51,h*.49,"url(#contact-shadow)")
+  +P(`M${x} ${y+h*.69}q${w*.16} -13 ${w*.27} -4t${w*.34} 4t${w*.37} -9l6 ${h*.19}l${-w} 2Z`,"#83908025")
+  +Array.from({length:12},(_,i)=>{
+   const px=x+((i*23)%97)*w/100,py=y+h*(.16+(i*11%61)/100),length=h*(.1+(i%4)*.04);
+   return P(`M${px} ${py}q-2 ${length*.32} -.8 ${length}`,"none",i%3?"#78796824":"#1b252b36",.65+i%3*.65);
+  }).join("");
+ const doorWear=(x,y,w,h)=>P(`M${x+6} ${y+32}v${h-64}M${x+w-4} ${y+38}v${h-70}`,"none","#a393794a",1.6)
+  +P(`M${x+8} ${y+h-18}q${w*.4} -7 ${w*.85} -2`,"none","#9b907545",2)
+  +Array.from({length:9},(_,i)=>{
+   const px=x+w*(.07+(i*9%82)/100),py=y+h-12-(i*5%34);
+   return P(`M${px} ${py}l${2+i%7} -${2+i%5}`,"none",i%2?"#aaa08758":"#151a1e70",.65);
+  }).join("");
  const foreground=(side)=>{
   const s=side==="right"?`<g transform="translate(576 0) scale(-1 1)">`:"<g>";
   return s+P("M0 0H62L45 108L36 779L62 1024H0Z","#0e151c")
    +P("M60 0L45 114L35 780L62 1024L53 1024L28 780L36 112L51 0Z","#6f686250")
    +P("M0 714L26 692V781L0 806Z","#1a2025")+"</g>";
  };
- return {defs,floor,architecture,framedWindow,runner,hallRecess,entryDetail,closetDepth,bedroomDetail,loungeDetail,studyDetail,street,basement,attic,foreground};
+ return {defs,floor,architecture,framedWindow,runner,hallRecess,entryDetail,closetDepth,bedroomDetail,loungeDetail,studyDetail,street,basement,attic,dampPlaster,doorWear,foreground};
 }
 export {horrorArchitecture};
