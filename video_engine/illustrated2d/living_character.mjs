@@ -49,6 +49,8 @@ function listenerReaction(a,actors,f){
 }
 
 function blinkAmount(a,c,f){
+ if(a.blink===false||a.uncanny===true&&a.blink!==true)return 0;
+ if(Number.isFinite(a.blinkAmount))return Math.max(0,Math.min(1,a.blinkAmount));
  const seed=seedOf(a)+(c.seed||0)*31,period=128+seed%47,phase=f+seed*23,cycle=Math.floor(phase/period),local=((phase%period)+period)%period;
  const hash=Math.sin((cycle+seed)*83.1)*43758.5453,random=hash-Math.floor(hash),onset=12+Math.floor(random*(period-28)),duration=a.expression==="tired"?8:6;
  const blink=(at)=>{const u=(local-at)/duration;return u>=0&&u<=1?Math.sin(Math.PI*u)**2:0;};
