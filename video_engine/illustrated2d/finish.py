@@ -4,19 +4,20 @@ from array import array
 from pathlib import Path
 from video_engine.illustrated2d.soundscape import render_soundscape, music_expression
 
-def make_foley(data,dest):
-    return render_soundscape(data,dest)
+def make_foley(data,dest,library=None):
+    return render_soundscape(data,dest,library)
 def duration(p):
     return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(p)],text=True))
 def main():
     p=argparse.ArgumentParser()
     for name in ("visual","voice","music","events","output"):p.add_argument("--"+name,type=Path,required=True)
+    p.add_argument('--foley-library',type=Path,default=None,help='Optional local licensed PCM WAV library')
     a=p.parse_args(); data=json.loads(a.events.read_text());expected=data["frames"]/data["fps"]
     if a.output.exists():raise FileExistsError(a.output)
     for path in (a.visual,a.voice,a.music):
         if not path.is_file():raise FileNotFoundError(path)
     if abs(duration(a.voice)-expected)>.15 or abs(duration(a.visual)-expected)>.15:raise ValueError("Audio or video differs from measured clock")
-    a.output.parent.mkdir(parents=True,exist_ok=True);fx=a.output.parent/"synchronized-foley.wav";stats=make_foley(data,fx)
+    a.output.parent.mkdir(parents=True,exist_ok=True);fx=a.output.parent/"synchronized-foley.wav";stats=make_foley(data,fx,a.foley_library)
     print(json.dumps({"soundscape":stats}))
     shaped=a.music
     if data.get("sections"):
