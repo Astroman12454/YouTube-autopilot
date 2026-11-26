@@ -1,3 +1,4 @@
+import {documentSVG,photoSVG} from './evidence_direction.mjs';
 import {compileCameraSequence} from './cinematic_camera.mjs';
 import {compileAtmosphere} from './cinematic_atmosphere.mjs';
 import {travelLayers} from './travel_language.mjs';
@@ -39,7 +40,7 @@ function compileFilm(plan,art,stages){
  for(const [id,design] of Object.entries(plan.cast)){if(!art.cast[design])missing.push("cast:"+id+":"+design);else cast[id]=art.cast[design]}
  let cursor=0;const require=(ok,message)=>{if(!ok)missing.push(message)};
  const addAsset=(key,svg)=>{if(!/^[a-z0-9_-]+$/i.test(key))throw Error("Invalid asset id");if(assets[key])throw Error("Duplicate asset "+key);assets[key]="art/"+key+".svg";files[key+".svg"]=svg;return key};
- for(const [key,spec] of Object.entries(plan.resources||{})){if(spec.type==="document"){const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");const lines=[spec.title,...(spec.lines||[])].filter(Boolean).slice(0,10);addAsset(key,`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 300 400"><rect x="3" y="3" width="294" height="394" rx="3" fill="#c5b28f" stroke="#534638"/><rect x="14" y="14" width="272" height="372" fill="none" stroke="#998567"/>${lines.map((l,i)=>`<text x="25" y="${45+i*29}" font-size="${i===0?17:12}" font-family="Georgia" fill="#3d332b">${esc(l)}</text>`).join("")}</svg>`)}else missing.push("resource:"+key+":"+spec.type)}
+ const evidence={};for(const [key,spec] of Object.entries(plan.resources||{})){if(spec.type==="document"){addAsset(key,documentSVG(spec));evidence[key]={type:"document"};}else if(spec.type==="photo"){if(!cast[spec.subject]?.masterBody||!cast[spec.subject]?.masterFace)throw Error("Photo requires a master illustrated cast member: "+spec.subject);if(spec.expression&&!expressions.has(spec.expression))throw Error("Unknown photo expression");addAsset(key,photoSVG());evidence[key]={...spec};}else missing.push("resource:"+key+":"+spec.type);}
  let previousVisual=null;const journeys=new Map();
  for(const [i,originalBeat] of plan.beats.entries()){
    let b=originalBeat;
@@ -63,6 +64,6 @@ function compileFilm(plan,art,stages){
    if(start!==end+1)throw Error("Shots do not cover beat "+i);previousVisual=visual;
  }
  if(missing.length)throw Error("Missing resources (no render): "+[...new Set(missing)].join(", "));
- const audio=buildSoundPlan(plan,events.sort((a,b)=>a.frame-b.frame));const project={id:plan.id,fps:30,frames:cursor,width:576,height:1024,outputWidth:1080,outputHeight:1920,cast,sets,shots,assets,events:audio.events,audioSections:audio.sections,simulationLog:sim.log};return {project,files};
+ const audio=buildSoundPlan(plan,events.sort((a,b)=>a.frame-b.frame));const project={id:plan.id,fps:30,frames:cursor,width:576,height:1024,outputWidth:1080,outputHeight:1920,cast,sets,shots,assets,evidence,events:audio.events,audioSections:audio.sections,simulationLog:sim.log};return {project,files};
 }
 export {compileFilm};

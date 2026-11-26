@@ -24,16 +24,16 @@ function hairDetails(g,c,turn,back){
  if(back)path([[-20,-10],[turn*5,-20],[22,-7]],highlight,.65);g.restore();
 }
 
-function facialDetails(g,c,s,shift,profile){
+function facialDetails(g,c,s,shift,profile,eyes){
  const shade=c.shade||"#a77b63",hair=c.hair||"#393332",age=c.ageDetail??0,glasses=c.glasses||"none";
  const path=(pts,col,w=.8)=>{g.beginPath();g.moveTo(...pts[0]);g.quadraticCurveTo(...pts[1],...pts[2]);g.strokeStyle=col;g.lineWidth=w;g.lineCap="round";g.stroke();};
  g.save();g.globalAlpha*=.65;
- const xs=profile?[s.yaw>0?17:-17]:[-12+shift*.72,12+shift*.72];
+ const xs=eyes?eyes.map(e=>e.x):profile?[s.yaw>0?17:-17]:[-12+shift*.72,12+shift*.72];
  for(const x of xs){if(s.open<.65||age>.3)path([[x-5,5],[x,8+age*2],[x+5,6]],shade,.75);if(age>.45)path([[x-7,-12],[x,-14],[x+7,-12]],shade,.65);}
  if(s.curve>.4){path([[shift-15,15],[shift-18,19],[shift-15,23]],shade,.65);path([[shift+15,15],[shift+18,19],[shift+15,23]],shade,.65);}
  if(c.beard){for(let i=0;i<22;i++){const x=-19+(i%11)*3.8+shift*.2,y=19+Math.floor(i/11)*4+Math.sin(i%11*Math.PI/10)*7;path([[x,y],[x-.3,y+1],[x+.3,y+1.8]],hair,.65);}}
  g.restore();
- if(glasses!=="none"){g.save();g.strokeStyle=c.frameColor||"#34454d";g.lineWidth=1.7;for(const x of xs){g.beginPath();if(glasses==="round")g.ellipse(x,-3,9,8,0,0,Math.PI*2);else{g.moveTo(x-9,-10);g.lineTo(x+9,-10);g.quadraticCurveTo(x+10,4,x+5,5);g.lineTo(x-5,5);g.quadraticCurveTo(x-10,4,x-9,-10);}g.stroke();}if(xs.length===2)path([[xs[0]+9,-4],[shift,-7],[xs[1]-9,-4]],c.frameColor||"#34454d",1.5);g.restore();}
+ if(glasses!=="none"){g.save();g.strokeStyle=c.frameColor||"#34454d";g.lineWidth=1.7;for(const [i,x] of xs.entries()){const r=eyes?Math.min(9,eyes[i].w*1.65):9;g.beginPath();if(glasses==="round")g.ellipse(x,-3,r,8,0,0,Math.PI*2);else{g.moveTo(x-r,-10);g.lineTo(x+r,-10);g.quadraticCurveTo(x+r+1,4,x+r*.55,5);g.lineTo(x-r*.55,5);g.quadraticCurveTo(x-r-1,4,x-r,-10);}g.stroke();}if(xs.length===2)path([[Math.min(...xs)+5,-4],[shift,-7],[Math.max(...xs)-5,-4]],c.frameColor||"#34454d",1.5);g.restore();}
 }
 
 function garmentDetails(g,b,a,c){

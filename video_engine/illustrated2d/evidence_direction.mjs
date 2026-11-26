@@ -1,0 +1,40 @@
+function faceLayout(yaw){
+ const t=Math.max(-1,Math.min(1,yaw)),a=Math.abs(t),sign=t<0?-1:1,shift=t*18;
+ // Positive yaw faces right. Near eye lies left of the nose; the far eye foreshortens continuously.
+ const near={x:sign*(-12+15*a),w:5.4,hScale:1,side:-sign};
+ const far={x:sign*(12+15*a),w:5.1*Math.max(0,1-a*1.16),hScale:Math.max(.5,1-a*.35),side:sign};
+ return {turn:t,shift,nose:shift*.96,mouth:shift*.83,eyes:a<.01?[{x:-12,w:5.4,hScale:1,side:-1},{x:12,w:5.4,hScale:1,side:1}]:[near,...(far.w>.55?[far]:[])]};
+}
+
+function documentSVG(spec){
+ const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
+ const themes={file:["#e8e0cd","#263f50","#8d5c43"],letter:["#f4ebd7","#44372f","#8c745f"],report:["#edf0e9","#344e59","#647d83"],statement:["#ede5d5","#293f4b","#8c6255"]},[paper,ink,accent]=themes[spec.style]||themes.file;
+ const wrap=(v,max)=>{const words=String(v).trim().split(/\s+/),rows=[];let line="";for(const word of words){if(line&&line.length+word.length+1>max){rows.push(line);line=word;}else line+=(line?" ":"")+word;}if(line)rows.push(line);return rows;};
+ const title=wrap(spec.title||"DOCUMENT",22),rows=(spec.lines||[]).flatMap(v=>String(v).trim()?wrap(v,29):[""]);
+ if(title.length>2||rows.length>11||[...title,...rows].some(v=>v.length>36))throw Error("Document needs shorter readable text or a second page");
+ const start=title.length===2?116:92,step=Math.min(25,Math.floor((345-start)/Math.max(1,rows.length)));
+ const text=(str,x,y,size,weight,color)=>`<text x="${x}" y="${y}" font-family="sans-serif" font-size="${size}" font-weight="${weight}" fill="${color}">${esc(str)}</text>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 300 400"><rect x="2" y="2" width="296" height="396" rx="4" fill="${paper}" stroke="${accent}" stroke-width="2"/><rect x="18" y="18" width="264" height="364" fill="none" stroke="${accent}" opacity=".35"/><rect x="22" y="23" width="256" height="5" fill="${accent}"/>${title.map((v,i)=>text(v,26,55+i*23,19,"bold",ink)).join("")}<path d="M26 ${start-19}H274" stroke="${accent}" stroke-width="1.5"/>${rows.map((v,i)=>text(v,26,start+i*step,14.2,v.includes(":")?"bold":"normal",ink)).join("")}<path d="M26 355H274" stroke="${accent}" opacity=".5"/>${text(spec.footer||"FICTIONAL DOCUMENT",26,373,10,"bold",accent)}</svg>`;
+}
+
+function photoSVG(){return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 300 400"><rect x="2" y="2" width="296" height="396" rx="4" fill="#f1eadb" stroke="#82776b" stroke-width="2"/><rect x="16" y="16" width="268" height="305" fill="#80969c"/><path d="M16 321H284" stroke="#c7bfb0" stroke-width="2"/></svg>`;}
+
+function drawEvidenceAsset(g,img,spec,cast,x,y,w,h,drawActor,images){
+ g.drawImage(img,x,y,w,h);if(spec?.type!=="photo")return;
+ const c=cast[spec.subject];if(!c)throw Error("Missing photographed actor "+spec.subject);
+ g.save();g.translate(x,y);g.scale(w/300,h/400);g.beginPath();g.rect(16,16,268,305);g.clip();
+ const gr=g.createLinearGradient(16,16,284,321);gr.addColorStop(0,"#b8c7c8");gr.addColorStop(1,"#5b737f");g.fillStyle=gr;g.fillRect(16,16,268,305);
+ g.fillStyle="#d8ddd6";g.fillRect(16,250,268,71);
+ const a={id:spec.subject,cast:spec.subject,masterBody:!!c.masterBody,bodyWidth:c.bodyWidth??1,x:150,y:132,scale:2.35,action:"idle",expression:spec.expression||"neutral",view:"front",facing:1,yaw:spec.yaw??.18,secondaryMotion:false,groundShadow:false,headTilt:0,_posed:true};
+ drawActor(g,a,c,30,images);g.restore();
+ g.save();g.translate(x,y);g.scale(w/300,h/400);g.fillStyle="#384850";g.textBaseline="top";g.font="bold 15px sans-serif";g.fillText(spec.caption||"PHOTOGRAPH",24,337,252);if(spec.detail){g.font="12px sans-serif";g.fillText(spec.detail,24,359,252);}g.restore();
+}
+
+function evidenceShots({line,n,primary,other,insert,resource}){
+ if(!resource||!["document","photo"].includes(resource.type)||!insert||line.montage===false||line.cameraSequence||line.actionSequence||line.groupMotion||line.objectActions||line.objectPhysics||line.pairActions)return null;
+ const reaction=other?.id||primary;
+ const intro=Math.max(15,Math.min(30,Math.round(n*.23))),tail=Math.max(15,Math.min(24,Math.round(n*.20)));
+ if(n-intro-tail<30){if(n-intro<30)return null;return [{frames:intro,focus:primary,framing:"medium",follow:true,role:"present_evidence"},{frames:n-intro,focus:insert,graphic:{kind:"object",subject:insert,palette:"paper",evidence:true},role:"evidence_insert"}];}
+ return [{frames:intro,focus:primary,framing:"medium",follow:true,role:"present_evidence"},{frames:n-intro-tail,focus:insert,graphic:{kind:"object",subject:insert,palette:"paper",evidence:true},role:"evidence_insert"},{frames:tail,focus:reaction,framing:"portrait",follow:true,role:"evidence_reaction"}];
+}
+export {faceLayout,documentSVG,photoSVG,drawEvidenceAsset,evidenceShots};

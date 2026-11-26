@@ -24,7 +24,15 @@
         "",
         "STATEMENT 02",
         "SIGNED: YOUR NAME"
-      ]
+      ],
+      "style": "statement"
+    },
+    "friend_photo": {
+      "type": "photo",
+      "subject": "friend",
+      "expression": "smile",
+      "caption": "PERSON AT THE STATION",
+      "detail": "FICTIONAL PHOTOGRAPH"
     }
   },
   "lines": [
@@ -181,7 +189,7 @@
       "stage": "interview",
       "subject": "viewer",
       "intent": "inspect",
-      "asset": "prop_photo",
+      "asset": "friend_photo",
       "actors": [
         {
           "id": "viewer",
