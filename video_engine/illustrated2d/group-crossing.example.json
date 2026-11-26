@@ -1,0 +1,60 @@
+{
+  "id": "group-crossing-example",
+  "cast": {
+    "a": "analyst",
+    "b": "friend"
+  },
+  "beats": [
+    {
+      "frames": 180,
+      "stage": "hallway",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "left"
+        },
+        {
+          "id": "b",
+          "slot": "right"
+        }
+      ],
+      "groupMotion": {
+        "members": [
+          {
+            "id": "a",
+            "destination": "right"
+          },
+          {
+            "id": "b",
+            "destination": "left"
+          }
+        ]
+      },
+      "shots": [
+        {
+          "frames": 180,
+          "focus": "wide",
+          "group": [
+            "a",
+            "b"
+          ],
+          "follow": true
+        }
+      ]
+    },
+    {
+      "frames": 30,
+      "stage": "hallway",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "right"
+        },
+        {
+          "id": "b",
+          "slot": "left"
+        }
+      ]
+    }
+  ]
+}

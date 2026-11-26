@@ -1,3 +1,4 @@
+import {routeVia} from './group_motion.mjs';
 import {gripOffsets} from './coordinated_contact.mjs';
 function compilePhaseMotion(actor,stage,beat,first,last,at,locomotionPath,routeAround,routeTracks,namedRoute){
  if(!actor.actionPhases?.length)return actor;
@@ -10,7 +11,7 @@ function compilePhaseMotion(actor,stage,beat,first,last,at,locomotionPath,routeA
  if(moving.has(q.action)){
  if(!q.destination||!stage.slots[q.destination]||q.destination===slot||q.frames<9)throw Error("Movement phase needs distinct destination and at least 9 frames");
  const target=stage.slots[q.destination],to=[target.x,target.y],from=[x,y];
- const route=q.route?namedRoute(stage,q.route,slot,q.destination):routeAround(from,to,beat.obstacles||[],q.radius??18,q.bounds||[0,0,576,1024]);
+ const route=q.route?namedRoute(stage,q.route,slot,q.destination):routeVia(from,to,q.waypoints,beat.obstacles||[],q.radius??18,q.bounds||[0,0,576,1024],routeAround);
  const move=locomotionPath({...actor,action:q.action,x,y,facing,tracks:routeTracks(route,q.start,q.end)},q.start,q.end,at);
  if(!move.gait)throw Error("No phase gait");p.gait=move.gait;facing=move.facing;xs=move.tracks.x;ys=move.tracks.y;x=to[0];y=to[1];slot=q.destination;
  }else{

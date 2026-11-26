@@ -1,3 +1,4 @@
+import {planGroupMotion} from './group_motion.mjs';
 import {compilePhaseMotion,applyObjectActions} from './phase_motion.mjs';
 import {compileActionSequence,sequenceActor,sequenceSounds} from './action_sequence.mjs';
 import {branchSimulation,interfaceLayers} from './simulation_interface.mjs';
@@ -37,7 +38,7 @@ function compileFilm(plan,art,stages){
  for(const [i,originalBeat] of plan.beats.entries()){
    let b=originalBeat;
    const a=cursor,n=b.frames,end=a+n-1;if(!Number.isInteger(n)||n<1)throw Error("Invalid beat length "+i);cursor+=n;
-   const stage=stages.sets[b.stage];if(!stage){missing.push("stage:"+b.stage);continue}const visual=narrativeVisual(b.narrativeVisual),location=narrativeLocation(b.location||b.stage,visual);const memory=sceneMemory.get(location)||new Map();sceneMemory.set(location,memory);b=restoreScene(b,memory,new Set((b.actors||[]).map(v=>v.id)));
+   const stage=stages.sets[b.stage];if(!stage){missing.push("stage:"+b.stage);continue}const visual=narrativeVisual(b.narrativeVisual),location=narrativeLocation(b.location||b.stage,visual);const memory=sceneMemory.get(location)||new Map();sceneMemory.set(location,memory);b=restoreScene(b,memory,new Set((b.actors||[]).map(v=>v.id)));b=planGroupMotion(b,stage,at,locomotionPath,routeAround,routeTracks);
    const actors=[],extras=[],local=new Set();for(const v of b.actors||[]){if(local.has(v.id))throw Error("Duplicate actor in beat "+v.id);local.add(v.id);require(!!cast[v.id],"actor:"+v.id);require(supported.has(v.action||"idle"),"action:"+v.action);require(expressions.has(v.expression||"neutral"),"expression:"+v.expression);
      const key=location+"/"+v.id,previous=anchors[key],slot=v.slot||previous?.slot||"center";if(!stage.slots[slot]){missing.push("slot:"+location+":"+slot);continue}const pos=stage.slots[slot];if(previous&&previous.slot!==slot&&!v.move)throw Error("Actor teleports between cuts: "+key);
      const tracks={};for(const [k,ks] of Object.entries(v.tracks||{}))tracks[k]=ks.map(x=>({...x,f:a+x.f}));
