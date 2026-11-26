@@ -1,0 +1,72 @@
+{
+  "id": "resource-factory-contract",
+  "cast": {
+    "visitor": "visitor_design"
+  },
+  "generated": {
+    "characters": {
+      "visitor_design": {
+        "base": "analyst",
+        "shirt": "#a45a49",
+        "dark": "#723e38",
+        "hair": "#393030",
+        "bodyWidth": 1.05,
+        "wardrobe": "jacket"
+      }
+    },
+    "objects": {
+      "visitor_card": {
+        "kind": "card",
+        "color": "#d6d5c2",
+        "accent": "#90a9af",
+        "label": "VISITOR"
+      },
+      "visitor_bag": {
+        "kind": "bag",
+        "color": "#526c7a"
+      }
+    },
+    "scenarios": {
+      "reception": {
+        "base": "study",
+        "palette": {
+          "#c7b49a": "#b9c6c9",
+          "#9c9e91": "#839ca2"
+        },
+        "sign": "RECEPTION",
+        "props": [
+          {
+            "id": "bag",
+            "asset": "visitor_bag",
+            "x": 410,
+            "y": 630,
+            "w": 80,
+            "h": 73,
+            "depth": 1
+          }
+        ]
+      }
+    }
+  },
+  "lines": [
+    {
+      "text": "You arrive at reception.",
+      "frames": 45,
+      "stage": "reception",
+      "subject": "visitor",
+      "intent": "establish"
+    },
+    {
+      "text": "You inspect a visitor card.",
+      "frames": 75,
+      "stage": "reception",
+      "subject": "visitor",
+      "intent": "inspect",
+      "asset": "visitor_card",
+      "objectSize": [
+        66,
+        42
+      ]
+    }
+  ]
+}
