@@ -16,7 +16,10 @@ def parts(line, cast):
         raise ValueError("Unknown speaker "+str(speaker))
     primary=line.get("subject") or ((line.get("actors") or [{}])[0].get("id"))
     conversation=line.get("intent")=="conversation"
-    if speaker is None and conversation and primary in cast:speaker=primary
+    # Infer only when a named/explicit subject is doing the speaking.
+    direct=re.match(r"^(?:then |suddenly |at last )?(?:you|he|she|they|the [a-z ]+?|[a-z]+)\\s+(?:says?|said|speaks?|spoke|whispers?|whispered|asks?|asked|answers?|answered|tells?|told|talks?|talked)\\b",text.strip(),re.I)
+    reported=bool(direct and (line.get("subject") or len(line.get("actors") or [])==1) and primary in cast and not line.get("speechOffscreen"))
+    if speaker is None and (conversation or reported) and primary in cast:speaker=primary
     matches=list(QUOTES.finditer(text))
     if speaker is not None and matches:
         result=[];at=0
@@ -32,7 +35,7 @@ def parts(line, cast):
         return [(text,speaker,"dialogue")]
     # An illustrative conversation follows the measured narration envelope,
     # not a claim that these are the literal words spoken by the character.
-    if conversation and primary in cast:
+    if (conversation or reported) and primary in cast and not line.get("speechOffscreen"):
         return [(text,primary,"illustrative")]
     return [(text,None,"narration")]
 
