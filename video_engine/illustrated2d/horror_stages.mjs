@@ -42,6 +42,21 @@ function horrorStages(lib){
  lib.sets.horror_bathroom.slots.left={x:156,y:440,scale:1.16};
  lib.sets.horror_bathroom.slots.center={x:270,y:450,scale:1.1};
  lib.sets.horror_bathroom.focus.mirror=[415,397,2.2];
+ // Original frontal underground railway, metal panels and glass, distinct from domestic sets.
+ const metal=(x,y,w,h)=>R(x,y,w,h,"#1b242a")+R(x+3,y+3,w-6,h-6,"#404c52")+R(x+5,y+5,w-10,2,"#87918d45");
+ const platform=wall(27)+R(0,95,576,536,"#273238")+Array.from({length:7},(_,i)=>R(i*83,95,2,536,"#171e22")).join("")+R(0,250,576,320,"#10191e")+R(15,263,546,290,"#35444c")+R(20,271,536,5,"#748187")+R(244,263,7,290,"#141d21")+R(0,631,576,32,"#7d7460")+Array.from({length:28},(_,i)=>R(i*21,637,11,18,"#aaa082")).join("")+R(0,665,576,7,"#141b20")+R(45,104,485,13,"#6d7d7e")+R(45,108,485,4,"#b2bbb4")+R(13,135,23,486,"#1c2529")+R(540,135,23,486,"#1c2529");
+ set("horror_platform",platform,[],["left","right"]);
+ lib.sets.horror_platform.focus.window=[288,400,1.55];
+ const trainWall=wall(31)+R(0,72,576,574,"#434d50")+R(0,76,576,82,"#252e33")+R(20,153,536,8,"#8e9c98")+R(0,547,576,7,"#1a242a")+R(0,642,576,10,"#151b20");
+ const trainWindow=(x)=>metal(x,210,159,180)+R(x+11,222,137,156,"#131e25")+P(`M${x+13} 225h61l-61 82z`,"#7f9ba41b")+R(x+78,222,3,156,"#313c42");
+ const trainDoor=metal(203,183,170,460)+R(212,194,152,440,"#303b40")+R(286,194,3,440,"#10181e")+R(220,215,57,175,"#111b22")+R(299,215,57,175,"#111b22")+R(224,219,49,4,"#687c83")+R(303,219,49,4,"#687c83");
+ const rails=R(0,411,190,7,"#78817e")+R(386,411,190,7,"#78817e")+R(177,412,7,232,"#465459")+R(392,412,7,232,"#465459")+R(20,118,536,6,"#7a8785");
+ const seats=R(28,541,141,78,"#202e35",4)+R(31,531,135,41,"#4e5b5b",5)+R(407,541,141,78,"#202e35",4)+R(410,531,135,41,"#4e5b5b",5)+R(31,610,135,5,"#151c20")+R(410,610,135,5,"#151c20");
+ const carriage=trainWall+trainWindow(27)+trainWindow(390)+trainDoor+rails+seats+R(267,115,42,7,"#b59c6a");
+ set("horror_train",carriage,[],["left","right"]);
+ // A darker carriage is a distinct background with the same spatial anchors.
+ set("horror_train_dark",carriage+R(0,0,576,1024,"#060a1261"),[],["left","right"]);
+ for(const id of ["horror_train","horror_train_dark"]){lib.sets[id].slots.left={x:185,y:467,scale:1.15};lib.sets[id].slots.right={x:420,y:467,scale:1.15};lib.sets[id].focus.doorway=[288,400,1.8];}
  return lib;
 }
 export {horrorStages};
