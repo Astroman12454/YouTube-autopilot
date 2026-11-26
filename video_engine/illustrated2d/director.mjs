@@ -40,7 +40,7 @@ function compileFilm(plan,art,stages){
  for(const [id,design] of Object.entries(plan.cast)){if(!art.cast[design])missing.push("cast:"+id+":"+design);else cast[id]=art.cast[design]}
  let cursor=0;const require=(ok,message)=>{if(!ok)missing.push(message)};
  const addAsset=(key,svg)=>{if(!/^[a-z0-9_-]+$/i.test(key))throw Error("Invalid asset id");if(assets[key])throw Error("Duplicate asset "+key);assets[key]="art/"+key+".svg";files[key+".svg"]=svg;return key};
- const evidence={};for(const [key,spec] of Object.entries(plan.resources||{})){if(spec.type==="document"){addAsset(key,documentSVG(spec));evidence[key]={type:"document"};}else if(spec.type==="photo"){if(!cast[spec.subject]?.masterBody||!cast[spec.subject]?.masterFace)throw Error("Photo requires a master illustrated cast member: "+spec.subject);if(spec.expression&&!expressions.has(spec.expression))throw Error("Unknown photo expression");addAsset(key,photoSVG());evidence[key]={...spec};}else missing.push("resource:"+key+":"+spec.type);}
+ const evidence={};for(const [key,spec] of Object.entries(plan.resources||{})){if(spec.type==="document"){addAsset(key,documentSVG(spec,false));evidence[key]={...spec,type:"document"};}else if(spec.type==="photo"){if(!cast[spec.subject]?.masterBody||!cast[spec.subject]?.masterFace)throw Error("Photo requires a master illustrated cast member: "+spec.subject);if(spec.expression&&!expressions.has(spec.expression))throw Error("Unknown photo expression");addAsset(key,photoSVG());evidence[key]={...spec};}else missing.push("resource:"+key+":"+spec.type);}
  let previousVisual=null;const journeys=new Map(),furnitureMemory=new Map(),screenMemory=new Map(),portableMemory=new Map();
  for(const [i,originalBeat] of plan.beats.entries()){
    let b=originalBeat;
