@@ -1,0 +1,52 @@
+const RULES=[
+["scroll_phone",/\b(?:scrolls?|scrolling|swipes?) (?:through|on) (?:the|a|his|her|your) (?:phone|messages|screen)\b/],
+["turn_page",/\b(?:turns?|turning|flips?) (?:the|a|another) page\b/],
+["drop_object",/\b(?:drops?|dropping) (?:the|a|his|her|your) (?:phone|book|letter|mug|box|object)\b/],
+["nod",/\b(?:nods?|nodding)(?: (?:slowly|in agreement|his head|her head|your head))?\b/],
+["shake_head",/\b(?:shakes?|shaking) (?:his|her|your|their|the) head\b/],
+["cover_mouth",/\b(?:covers?|covering) (?:his|her|your|their) mouth\b/],
+["search_pocket",/\b(?:searches?|searching|checks?|checking) (?:his|her|your|their) pockets?\b/],
+["facepalm",/\b(?:facepalms?|facepalming)\b/]
+];
+function inferredVisualActions(text){const t=text.toLowerCase().replace(/[’]/g,"'");return RULES.filter(([,r])=>r.test(t)).map(([id])=>id);}
+
+function nonLiteral(text){return /\b(?:not|never|cannot|can't|don't|doesn't|didn't|won't|wouldn't|shouldn't|without|instead of|pretends? to|imagines?|dreams? of|almost|might|could|would)\b/i.test(text.replace(/[’]/g,"'"));}
+
+function objectRecipe(intent,line,a,pos,n,prop){
+ if(!a||!pos)return null;
+ const scale=a.scale||pos.scale||1;
+ if(intent==="scroll_phone"){
+ const id=prop("featured_phone","prop_phone",{holder:a.id,side:"left",w:29*scale,h:51*scale,angle:-8});
+ return {insert:id,action:"scroll_phone"};
+ }
+ if(intent==="turn_page"){
+ const id=prop("featured_book","prop_book",{holder:a.id,side:"left",w:76*scale,h:52*scale,gripAnchor:[-.34,0],angle:0});
+ return {insert:id,action:"turn_page"};
+ }
+ if(intent==="drop_object"){
+ const catalog={phone:["prop_phone",29,51,"plastic"],book:["prop_book",63,48,"paper"],letter:["prop_letter",52,68,"paper"],mug:["prop_mug",44,40,"glass"],box:["prop_box",50,45,"wood"]};
+ const matched=line.text.toLowerCase().match(/\b(?:drops?|dropping) (?:the|a|his|her|your) (phone|book|letter|mug|box|object)\b/)?.[1],entry=catalog[matched];
+ const asset=line.asset||entry?.[0];if(!asset)throw Error("Drop requires an identified object");
+ const w=(line.objectSize?.[0]??entry?.[1]??40)*scale,h=(line.objectSize?.[1]??entry?.[2]??40)*scale;
+ const id=prop("featured_dropped_object",asset,{holder:a.id,side:"right",w,h,persistent:true});
+ const release=Math.min(n-6,Math.max(6,Math.round(n*.28))),floor=line.drop?.floor??pos.y+210*scale;
+ if(n<30)throw Error("Dropping an object needs at least 30 frames");
+ a.tracks={...a.tracks,rightHand:[{f:0,v:[40,78]},{f:release,v:[40,78]},{f:Math.min(n-1,release+8),v:[56,110]}]};
+ return {insert:id,action:"reach",physics:[{prop:id,frame:release,floor,material:entry?.[3]||"wood",...line.drop}],release};
+ }
+ return null;
+}
+
+function chooseVisualContext(line,intent){
+ if(line.autoVisual===false)return {};
+ const t=line.text.toLowerCase(),literal=!nonLiteral(t),context={};
+ if(!line.audio&&intent==="reaction"){
+ const expression=line.expression||({terrified:"fear",afraid:"fear",shocked:"shock",relieved:"relief",sad:"sad"}[t.match(/\b(terrified|afraid|shocked|relieved|sad)\b/)?.[1]]);
+ if(expression)context.audio={mood:expression==="relief"?"hope":expression==="sad"?"grief":"tension"};
+ }
+ if(!line.atmosphere&&literal&&/\b(?:foggy|thick fog|dense fog|fog fills)\b/.test(t)&&["street","city_day","city_night","station_platform"].includes(line.stage)){
+ context.atmosphere={effects:[{kind:"fog",origin:[288,685],radius:135,opacity:.28,count:10},{kind:"fog",origin:[288,895],radius:110,opacity:.15,count:7,front:true}]};
+ }
+ return context;
+}
+export {inferredVisualActions,nonLiteral,objectRecipe,chooseVisualContext};

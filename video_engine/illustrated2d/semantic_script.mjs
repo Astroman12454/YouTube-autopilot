@@ -1,3 +1,4 @@
+import {inferredVisualActions,nonLiteral} from './visual_recipes.mjs';
 function semanticIntent(text,infer){
  const t=text.toLowerCase().replace(/[’]/g,"'");
  if(/\b(?:not|never|cannot|can't|don't|doesn't|didn't|won't|wouldn't|shouldn't|without|instead of|pretends? to|imagines?|dreams? of|almost|might|could|would)\b/.test(t))return null;
@@ -14,8 +15,8 @@ function semanticIntent(text,infer){
  ["wait",/\b(?:waits?|waiting)\b/]
  ].filter(([,re])=>re.test(t)).map(([k])=>k);
  // Require one unambiguous action; never pick the first of several.
- if(matches.length>1)return null;
- return matches[0]||infer(text);
+ const candidates=[...new Set([...matches,...inferredVisualActions(text)])];if(candidates.length>1)return null;
+ return candidates[0]||infer(text);
 }
 
 function normalizeNarrative(input,infer){
@@ -49,7 +50,7 @@ function normalizeNarrative(input,infer){
    if(!intent)throw Error("Unresolved meaning at sentence "+i+", clause "+j+": "+p.text);
    const graphic=["diagram","inventory","decision","objectives","timeline","schematic","sequence","decision_tree","branch_compare","countdown","progress","consequences"].includes(intent),needsActor=!graphic&&intent!=="establish";
    const named=resolve(p.text),leading=startsWithActor(p.text);
-   const subject=p.subject||p.actors?.[0]?.id||leading||(named.length===1?named[0]:undefined)||(!named.length&&/^(?:reads?|writes?|walks?|drinks?|sits?|feels?|looks?|waits?|answers?|examines?|inspects?)\b/i.test(p.text.trim())?context.subject:undefined);
+   const subject=p.subject||p.actors?.[0]?.id||leading||(named.length===1?named[0]:undefined)||(!named.length&&/^(?:reads?|writes?|walks?|drinks?|sits?|feels?|looks?|waits?|answers?|examines?|inspects?|scrolls?|swipes?|turns?|flips?|drops?|nods?|shakes?|covers?|searches?|checks?|facepalms?)\b/i.test(p.text.trim())?context.subject:undefined);
    if(needsActor&&(!subject||!Object.hasOwn(cast,subject)))throw Error("Unresolved actor at sentence "+i+", clause "+j);
    const other=p.other||p.actors?.[1]?.id||(named.filter(x=>x!==subject).length===1?named.find(x=>x!==subject):undefined);
    if(["conversation","transfer"].includes(intent)&&(!other||other===subject||!Object.hasOwn(cast,other)))throw Error("Unresolved interlocutor at sentence "+i+", clause "+j);

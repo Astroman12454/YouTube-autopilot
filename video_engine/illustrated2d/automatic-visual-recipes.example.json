@@ -1,0 +1,36 @@
+{
+  "id": "automatic-visual-recipes",
+  "cast": {
+    "viewer": "analyst"
+  },
+  "protagonist": "viewer",
+  "semantic": true,
+  "lines": [
+    {
+      "text": "You scroll through your phone.",
+      "frames": 90,
+      "stage": "study"
+    },
+    {
+      "text": "You turn a page.",
+      "frames": 75
+    },
+    {
+      "text": "You drop your phone.",
+      "frames": 120
+    },
+    {
+      "text": "You are terrified.",
+      "frames": 60
+    },
+    {
+      "text": "You wait in dense fog.",
+      "frames": 90,
+      "stage": "city_night"
+    },
+    {
+      "text": "You nod slowly.",
+      "frames": 45
+    }
+  ]
+}
