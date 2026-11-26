@@ -1,8 +1,11 @@
-function sceneChoice(line,stages,previous,contexts){
+function sceneChoice(line,stages,previous,contexts,visualStyle=null){
  const names=stages.sets,explicit=line.stageVariant||line.stage;
  const rules=[["archive",/\b(?:in|inside|enters?|entered) (?:the|an|a) (?:archive|records room)\b/i],["hospital_corridor",/\b(?:in|inside|enters?|entered) (?:the|a) hospital (?:corridor|hallway)\b/i],["diner",/\b(?:in|inside|enters?|entered) (?:the|a) (?:diner|cafeteria)\b/i],["motel_exterior",/\b(?:outside|in front of|arrives? at|arrived at) (?:the|a) motel\b/i],["parking_garage",/\b(?:in|inside|enters?|entered) (?:the|a) parking garage\b/i],["bathroom",/\b(?:in|inside|enters?|entered) (?:the|a|your|his|her) bathroom\b/i],["bedroom",/\b(?:in|inside|enters?|entered) (?:the|a|your|his|her) bedroom\b/i],["living_room",/\b(?:in|inside|enters?|entered) (?:the|a|your|his|her) living room\b/i],["office",/\b(?:in|inside|enters?|entered) (?:the|an|your|his|her) office\b/i],["interview",/\b(?:in|inside|enters?|entered) (?:the|an) interview room\b/i],["hallway",/\b(?:in|inside|enters?|entered) (?:the|a) (?:hallway|corridor)\b/i],["reception_lobby",/\b(?:in|inside|enters?|entered) (?:the|a) (?:reception|lobby)\b/i],["warehouse",/\b(?:in|inside|enters?|entered) (?:the|a|an) warehouse\b/i],["street",/\b(?:on|onto|along) (?:the|a|your|his|her) (?:street|road)\b/i]];
  const blocked=/\b(?:not|never|instead of|imagines?|pretends?|might|would|could|without|almost|didn.t|doesn.t|can.t|won.t)\b/i.test(line.text);
- const inferred=blocked?[]:rules.filter(([,re])=>re.test(line.text)).map(([id])=>id);
+ const noir=["noir","horror"].includes(visualStyle);
+ const noirMap={bedroom:"horror_bedroom",bathroom:"horror_bathroom",living_room:"horror_living_room",office:"horror_study",hallway:"horror_hall",street:"horror_street"};
+ const extra=noir?[["horror_kitchen",/\b(?:in|inside|enters?|entered|walks? into) (?:the|a|your|his|her) kitchen\b/i],["horror_train",/\b(?:inside|aboard|boards?|boarded|on) (?:the|a|your|his|her) (?:train|carriage)\b/i],["horror_stairs",/\b(?:on|at|climbs?|climbed) (?:the|a|your|his|her) (?:stairs|staircase)\b/i]]:[];
+ const inferred=blocked?[]:[...new Set([...rules,...extra].filter(([,re])=>re.test(line.text)).map(([id])=>noir&&names[noirMap[id]]?noirMap[id]:id).filter(id=>names[id]))];
  if(!explicit&&inferred.length>1)throw Error("Ambiguous scene location: "+line.text);
  const rawBase=line.stage||line.stageVariant||inferred[0]||previous?.base;
  if(!rawBase||!names[rawBase])throw Error("Missing or unknown stage: "+rawBase);
