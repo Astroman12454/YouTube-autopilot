@@ -38,24 +38,17 @@
                 ]
               },
               {
-                "f": 40,
+                "f": 42,
                 "v": [
                   49,
                   1
                 ]
               },
               {
-                "f": 70,
+                "f": 120,
                 "v": [
                   49,
                   1
-                ]
-              },
-              {
-                "f": 90,
-                "v": [
-                  44,
-                  118
                 ]
               }
             ]
@@ -416,7 +409,7 @@
         {
           "id": "double",
           "slot": "center",
-          "action": "idle",
+          "action": "talk",
           "expression": "smile",
           "uncanny": true,
           "secondaryMotion": false,
@@ -427,7 +420,7 @@
         "mirror": {
           "source": "viewer",
           "mode": "empty",
-          "coverage": "wide"
+          "coverage": "subject"
         }
       },
       "voiceTreatment": "whisper",
