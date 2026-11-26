@@ -122,7 +122,7 @@ function drawLayer(g,l,ctx){const {p,f,room,images,posed=new Map(),lighting}=ctx
  g.beginPath();g.rect(x,y,w,h);g.clip();g.fillStyle=l.glass||"#454b53";g.fillRect(x,y,w,h);
  if(mode!=="empty"){
   const old=mode==="copy"&&sample===f&&posed.has(l.source)?posed.get(l.source):poseActor(at(source,sample),sample);
-  const a={...old,x:x+w/2,y:y+h*(l.headY??.44),scale:l.actorScale||1,view:"front",facing:-(old.facing||1),groundShadow:false,_posed:true};
+  const a={...old,x:x+w/2,y:y+h*(l.headY??.44),scale:l.actorScaleFrom===undefined?(l.actorScale||1):l.actorScaleFrom+((l.actorScale||1)-l.actorScaleFrom)*clamp((f-(l.from||0))/Math.max(1,(l.to||f)-(l.from||0))),view:"front",facing:-(old.facing||1),groundShadow:false,_posed:true};
   delete a.leftWorldTarget;delete a.rightWorldTarget;delete a.leftContactWeight;delete a.rightContactWeight;delete a.gait;
   if(mode==="independent"){Object.assign(a,{action:"idle",expression:l.reflectionExpression||"neutral",uncanny:l.uncanny,secondaryMotion:false,microExpression:false,talk:0,headTilt:0,bodyLean:0,breath:0,leftHand:[-44,118],rightHand:l.reflectionHand||[44,118]});}
   const cast=p.cast[old.cast];g.save();g.globalAlpha*=l.reflectionLight??1;drawActor(g,a,cast,sample,images);g.restore();
