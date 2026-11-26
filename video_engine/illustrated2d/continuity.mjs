@@ -16,7 +16,7 @@ function restoreScene(beat,memory,visible){
  return {...beat,props,doors};
 }
 
-function rememberScene(beat,stage,memory,frame,at,resolveHand){
+function rememberScene(beat,stage,memory,frame,at,resolveHand,resolveTransform){
  for(const [kind,items] of [["prop",beat.props||[]],["door",beat.doors||[]]]){
   for(const item of items){
    if(item.persistent===false){memory.delete(item.id);continue;}
@@ -26,7 +26,7 @@ function rememberScene(beat,stage,memory,frame,at,resolveHand){
    const final=at(layer,frame);
    if(kind==="prop"){
     const {tracks,from,to,...spec}=final;
-    if(spec.holder&&resolveHand){const point=resolveHand(spec.holder,spec.side||"right");if(point){spec.x=point[0];spec.y=point[1];}}
+    if(spec.holder&&resolveTransform){const tr=resolveTransform(spec);if(tr){spec.x=tr.x;spec.y=tr.y;spec.angle=tr.angle*180/Math.PI;}}else if(spec.holder&&resolveHand){const point=resolveHand(spec.holder,spec.side||"right");if(point){spec.x=point[0];spec.y=point[1];}}
     memory.set(item.id,{kind,spec:{...spec,persistent:true}});
    }else{
     const {keys,tracks,actor,contactFrom,contactTo,fadeIn,fadeOut,from,to,...spec}=final;

@@ -2709,7 +2709,7 @@ function clipPose(a,f){
 function clipEvents(actors,first,last,existing){
  const events=[];
  for(const a of actors){const c=CLIPS[a.action];if(!c?.cues)continue;const duration=c.duration/Math.max(.1,a.actionSpeed??1),start=a.actionStart??first;
- for(let base=start;base<=last;base+=duration){for(const [type,phase] of c.cues){const frame=Math.round(base+duration*phase);if(frame>=first&&frame<=last&&!existing.some(e=>e.type===type&&e.source===a.id&&Math.abs(e.frame-frame)<=1)&&!events.some(e=>e.type===type&&e.source===a.id&&e.frame===frame))events.push({type:a.action==="type_keyboard"&&type==="tap"?"keyboard":a.action==="scroll_phone"&&type==="tap"?"phone_tap":type,frame,source:a.id});}if(!c.loop)break;}}
+ for(let base=start;base<=last;base+=duration){for(const [rawType,phase] of c.cues){const type=a.action==="type_keyboard"&&rawType==="tap"?"keyboard":a.action==="scroll_phone"&&rawType==="tap"?"phone_tap":rawType;const frame=Math.round(base+duration*phase);if(frame>=first&&frame<=last&&!existing.some(e=>e.type===type&&e.source===a.id&&Math.abs(e.frame-frame)<=1)&&!events.some(e=>e.type===type&&e.source===a.id&&e.frame===frame))events.push({type,frame,source:a.id});}if(!c.loop)break;}}
  return events;
 }
 
