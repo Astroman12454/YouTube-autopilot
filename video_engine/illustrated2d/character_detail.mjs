@@ -15,6 +15,7 @@ function drawDetailedHand(g,l,c,side){
  path([M(5,-1),Q(1,1,3,5)],null,shade,.8);
  if(c.handDetail!==false){path([M(-3,-3),Q(0,-1,3,-3)],null,shade,.45);path([M(-3,5),Q(0,7,2,5)],null,shade,.45);}
  }
+ if(c.noir){path([M(-4,-3),Q(0,-2,4,-3)],null,shade+'85',.55);if(mode==='open'||mode==='relaxed'){for(let i=0;i<3;i++){const x=-4+i*3;path([M(x,9),Q(x+.5,10,x+1.4,9)],null,skin+'a0',.55);}}}
  g.restore();
 }
 
