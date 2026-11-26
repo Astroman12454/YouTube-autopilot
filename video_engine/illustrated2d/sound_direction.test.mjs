@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {buildSoundPlan} from './sound_direction.mjs';
+test('adjacent equal ambience merges and explicit silence preserves frames',()=>{const p=buildSoundPlan({beats:[{frames:30,stage:'study'},{frames:30,stage:'study'},{frames:30,stage:'street',audio:{mood:'silence',ambience:'silence',fxGain:.5}}]},[{frame:65,type:'step',pan:-.5}]);assert.equal(p.sections.length,2);assert.equal(p.sections[0].to,60);assert.equal(p.sections[1].musicGain,0);assert.equal(p.events[0].gain,.5);assert.equal(p.events[0].frame,65)});

@@ -17,5 +17,5 @@ for(const [name,body] of Object.entries(files))await writeFile(join(dir,'art',na
 if(directed){await writeFile(join(dir,'directed-plan.json'),JSON.stringify(plan,null,2));await writeFile(join(dir,'sentence-coverage.json'),JSON.stringify(directed.coverage,null,2));}
 await writeFile(join(dir,'resource-report.json'),JSON.stringify(report,null,2));
 await writeFile(join(dir,'project.json'),JSON.stringify(project,null,2));
-await writeFile(join(dir,'events.json'),JSON.stringify({fps:30,frames:project.frames,events:project.events},null,2));
+await writeFile(join(dir,'events.json'),JSON.stringify({fps:30,frames:project.frames,events:project.events,sections:project.audioSections||[]},null,2));
 console.log(JSON.stringify({id:project.id,frames:project.frames,shots:project.shots.length,assets:Object.keys(files).length,events:project.events.length,renderStarted:false}));

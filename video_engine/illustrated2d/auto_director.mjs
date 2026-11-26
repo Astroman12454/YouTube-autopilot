@@ -59,7 +59,7 @@ function directNarrative(script,art,stages){
    const point=[pos.x+sign*s*48,pos.y+s*112];prop("featured_phone","prop_phone",{x:point[0],y:point[1],tracks:{holder:[{f:0,v:null,ease:"hold"},{f:pickup,v:a.id}]}});
    a.contacts=[{side:"right",target:point,from:0,to:lift,fadeIn:pickup,fadeOut:lift-pickup,grip:"grip"}];a.tracks={...(a.tracks||{}),rightHand:[{f:0,v:[48,112]},{f:pickup,v:[48,112]},{f:lift,v:[27,3]}]};sound("ring",0);sound("lift",pickup);insert="featured_phone";
   }
-  if(["read","write","drink","inspect"].includes(intent)){setAction(intent);let asset=line.asset||({read:"prop_letter",write:"prop_pen",drink:"prop_mug",inspect:"prop_photo"}[intent]);insert=prop("featured_object",asset,{holder:a.id});if(intent==="write"){for(let f=8;f<n;f+=12)sound("pen",f);}if(intent==="read"||intent==="inspect")sound("paper",Math.min(8,n-1));}
+  if(["read","write","drink","inspect"].includes(intent)){setAction(intent);let asset=line.asset||({read:"prop_letter",write:"prop_pen",drink:"prop_mug",inspect:"prop_photo"}[intent]);insert=prop("featured_object",asset,{holder:a.id});if(intent==="write"){for(let f=8;f<n;f+=12)sound("pen",f);}if(intent==="read"||intent==="inspect")sound("paper",Math.min(8,n-1));if(intent==="drink")sound("sip",Math.min(n-1,Math.round(n*.45)));}
   const transfers=[];
   if(intent==="transfer"){require(other&&line.asset&&Array.isArray(line.meetingPoint),"Transfer requires recipient, object and shared point");setAction("offer");other.action="receive";a.lookAt=other.id;other.lookAt=a.id;const obj=prop("featured_object",line.asset);transfers.push({prop:obj,from:a.id,to:other.id,point:line.meetingPoint,frame:Math.floor(n*.5)});sound("lift",Math.floor(n*.5));}
   let shots;
@@ -70,7 +70,7 @@ function directNarrative(script,art,stages){
   else{const framing=intent==="reaction"?"portrait":intent==="walk"||intent==="sit"||intent==="transfer"?"full":"medium";const key=focus+"/"+framing;shots=[{frames:n,focus:intent==="walk"||intent==="transfer"?"wide":focus,framing,movement:key===previousShot?"push":"hold"}];}
   for(const shot of shots){if(!shot.graphic&&shot.focus!=="wide")shot.follow=true;if(intent==="walk"&&!shot.graphic){shot.focus=primary;shot.framing="full";shot.movement="follow";shot.follow=true;}if(intent==="transfer"&&!shot.graphic){shot.group=[primary,secondary];shot.follow=true;}}if(line.transition)shots[0].transition=line.transition;
   previousShot=shots.at(-1).focus+"/"+(shots.at(-1).framing||"");
-  beats.push({frames:n,stage:line.stage,location,actors,props,sounds,shots,transfers,obstacles:line.obstacles||[],...(line.lighting?{lighting:line.lighting}:{})});
+  beats.push({frames:n,stage:line.stage,location,actors,props,sounds,shots,transfers,obstacles:line.obstacles||[],...(line.audio?{audio:line.audio}:{}),...(line.lighting?{lighting:line.lighting}:{})});
   coverage.push({sentence:i,text:line.text,from:cursor,to:cursor+n-1,intent,actors:actors.map(x=>x.id),assets:props.map(x=>x.asset),sounds:sounds.map(x=>x.type),shots:shots.length});cursor+=n;
  }
  return {plan:{id:script.id,cast,beats,resources:script.resources||{}},coverage:{frames:cursor,sentences:coverage}};

@@ -1,3 +1,4 @@
+import {buildSoundPlan} from './sound_direction.mjs';
 import {eventClock,groupCamera} from './edit_language.mjs';
 import {routeAround,routeTracks,applyInteractions} from './scene_physics.mjs';
 import {lightingFor} from './art_direction.mjs';
@@ -24,7 +25,7 @@ function compileFilm(plan,art,stages){
      const actor={...v,cast:v.id,type:"actor",masterBody:!!cast[v.id]?.masterBody,bodyWidth:cast[v.id]?.bodyWidth??1,contacts:compileContacts(v.contacts,a,n),slot,tracks,actionStart:a,x:pos.x,y:pos.y,scale:v.scale||pos.scale};if(previous&&previous.end===a-1&&previous.slot===slot&&previous.pose.action!==actor.action){actor.transitionFrom={...previous.pose,atFrame:a-1};actor.transitionFrames=Math.min(12,n-1);if(actor.transitionFrames<1)delete actor.transitionFrom;}anchors[key]={slot,end,pose:{...actor,transitionFrom:undefined}};actors.push(actor);}
    for(const p of b.props||[]){require(!!assets[p.asset],"asset:"+p.asset);const tracks={};for(const [k,ks] of Object.entries(p.tracks||{}))tracks[k]=ks.map(x=>({...x,f:a+x.f}));if(p.holder)require(local.has(p.holder),"holder:"+p.holder);for(const k of tracks.holder||[])if(k.v)require(local.has(k.v),"holder:"+k.v);extras.push({...p,type:p.type||"prop",tracks,depth:p.depth??3});}
    for(const effect of b.effects||[]){const tracks={};for(const [k,ks] of Object.entries(effect.tracks||{}))tracks[k]=ks.map(x=>({...x,f:a+x.f}));extras.push({...effect,tracks,from:a+(effect.from||0),to:a+(effect.to??n-1),depth:effect.depth??4});}
-   for(const sound of b.sounds||[]){if(!["ring","lift","paper","pen","knock","step","door","tap"].includes(sound.type))missing.push("sound:"+sound.type);if(!Number.isInteger(sound.frame)||sound.frame<0||sound.frame>=n)throw Error("Sound outside beat");events.push({...sound,frame:a+sound.frame});}
+   for(const sound of b.sounds||[]){if(!["ring","lift","paper","pen","knock","step","door","tap","cloth","sip","latch","page"].includes(sound.type))missing.push("sound:"+sound.type);if(!Number.isInteger(sound.frame)||sound.frame<0||sound.frame>=n)throw Error("Sound outside beat");events.push({...sound,frame:a+sound.frame});}
    const stageCopy=applyInteractions(b,composeStage(stages,b.stage,actors,extras),actors,a,end);for(const actor of actors){if(actor.lookAt&&typeof actor.lookAt==="string"&&!stageCopy.layers.some(l=>l.id===actor.lookAt))throw Error("Unknown gaze target "+actor.lookAt);for(const c of actor.contacts)if(typeof c.target==="string"&&!stageCopy.layers.some(l=>l.id===c.target))throw Error("Unknown contact target "+c.target);}for(const omit of b.omit||[]){const j=stageCopy.layers.findIndex(l=>l.id===omit);if(j>=0)stageCopy.layers.splice(j,1)}
    events.push(...eventClock(b,actors,a,end,events));const setId="beat_"+i;sets[setId]=stageCopy;
    const focus=(f,framing="medium")=>{if(f==="wide")return {x:288,y:512,zoom:1};const actor=actors.find(v=>v.id===f);if(actor)return frameSubject(actor,framing);const item=stageCopy.layers.find(l=>l.id===f);if(item&&item.h&&item.w)return frameSubject(item,"detail");if(stageCopy.focus[f])return cameraFor(stageCopy,f);throw Error("Unknown camera subject "+f)};
@@ -34,6 +35,6 @@ function compileFilm(plan,art,stages){
    if(start!==end+1)throw Error("Shots do not cover beat "+i);
  }
  if(missing.length)throw Error("Missing resources (no render): "+[...new Set(missing)].join(", "));
- const project={id:plan.id,fps:30,frames:cursor,width:576,height:1024,outputWidth:1080,outputHeight:1920,cast,sets,shots,assets,events:events.sort((a,b)=>a.frame-b.frame)};return {project,files};
+ const audio=buildSoundPlan(plan,events.sort((a,b)=>a.frame-b.frame));const project={id:plan.id,fps:30,frames:cursor,width:576,height:1024,outputWidth:1080,outputHeight:1920,cast,sets,shots,assets,events:audio.events,audioSections:audio.sections};return {project,files};
 }
 export {compileFilm};
