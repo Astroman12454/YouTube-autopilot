@@ -289,9 +289,9 @@
                 592.5
               ],
               "from": 0,
-              "to": 15,
+              "to": 28,
               "fadeIn": 9,
-              "fadeOut": 0,
+              "fadeOut": 13,
               "grip": "grip"
             }
           ]
@@ -467,7 +467,8 @@
           "action": "sit",
           "expression": "sad",
           "facing": 1,
-          "view": "front"
+          "view": "front",
+          "seat": "seat_a"
         },
         {
           "id": "relative_b",
@@ -475,7 +476,8 @@
           "action": "sit",
           "expression": "sad",
           "facing": -1,
-          "view": "profile"
+          "view": "profile",
+          "seat": "seat_b"
         }
       ],
       "focus": "wide",

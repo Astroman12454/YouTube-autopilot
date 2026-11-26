@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {doorGeometry,seatPosition,routeAround,routeTracks,applyInteractions} from './scene_physics.mjs';
+test('door handle moves with opening',()=>{const d={x:188,y:182,w:200,h:459};assert.ok(doorGeometry({...d,open:1}).handle[0]<doorGeometry(d).handle[0])});
+test('seat aligns pelvis',()=>{const p=seatPosition({scale:1.2},{x:100,y:500,w:100,h:190});assert.equal(p[0],150);assert.ok(Math.abs(p[1]+139*1.2-604.5)<1e-6)});
+test('declared obstacle detour',()=>{const r=routeAround([60,300],[500,300],[{x:220,y:250,w:100,h:100}],20);assert.ok(r.length>2);assert.equal(routeTracks(r,0,90).x.at(-1).f,90)});
+test('shared-point transfer',()=>{const a={id:'a',contacts:[]},b={id:'b',contacts:[]},p={id:'p',type:'prop',tracks:{}};applyInteractions({transfers:[{prop:'p',from:'a',to:'b',frame:30,point:[1,2]}]},{layers:[a,b,p]},[a,b],0,59);assert.equal(p.tracks.holder[1].v,'b');assert.deepEqual(a.contacts[0].target,b.contacts[0].target)});

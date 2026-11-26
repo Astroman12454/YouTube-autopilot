@@ -1,0 +1,46 @@
+function doorGeometry(l){
+ const k=Math.max(0,Math.min(1,l.open??0)),a=k*Math.PI*.47,sign=l.hinge==="right"?-1:1,x=l.x+(sign<0?l.w:0),w=l.w*Math.cos(a)*sign,skew=l.w*Math.sin(a)*.19;
+ const pt=(u,v)=>[x+w*u,l.y+l.h*v+skew*u];return {corners:[pt(0,0),pt(1,0),pt(1,1),pt(0,1)],handle:pt(.84,.57),pt};
+}
+
+function drawDoor(g,l){
+ const d=doorGeometry(l),shape=(p,c,s)=>{g.beginPath();p.forEach((v,i)=>i?g.lineTo(...v):g.moveTo(...v));g.closePath();g.fillStyle=c;g.fill();g.strokeStyle=s;g.lineWidth=2;g.stroke();};
+ g.fillStyle=l.interior||"#293943";g.fillRect(l.x,l.y,l.w,l.h);shape(d.corners,l.color||"#819b9d","#4c656a");
+ for(const [a,b] of [[.05,.48],[.53,.94]])shape([d.pt(.09,a),d.pt(.89,a),d.pt(.89,b),d.pt(.09,b)],l.panel||"#a3b7b4","#627a7c");
+ g.beginPath();g.ellipse(...d.handle,5,5,0,0,Math.PI*2);g.fillStyle="#dcc093";g.fill();
+}
+
+function seatPosition(actor,seat){
+ if(!seat||!(seat.w>0)||!(seat.h>0))throw Error("Seat anchor requires furniture dimensions");
+ const q=seat.seatAnchor||[.5,.55],s=actor.scale??1;return [seat.x+seat.w*q[0],seat.y+seat.h*q[1]-139*s];
+}
+
+function routeAround(from,to,obstacles=[],radius=18,bounds=[0,0,576,1024]){
+ const valid=p=>p[0]>=bounds[0]+radius&&p[0]<=bounds[2]-radius&&p[1]>=bounds[1]+radius&&p[1]<=bounds[3]-radius;
+ const rects=obstacles.map(r=>[r.x-radius,r.y-radius,r.x+r.w+radius,r.y+r.h+radius]);
+ const inside=(p,r)=>p[0]>r[0]&&p[0]<r[2]&&p[1]>r[1]&&p[1]<r[3];
+ const clear=(a,b)=>{for(const r of rects){let lo=0,hi=1;for(let j=0;j<2;j++){const d=b[j]-a[j];if(Math.abs(d)<1e-8){if(a[j]<=r[j]||a[j]>=r[j+2]){lo=2;break;}continue;}const u=(r[j]-a[j])/d,v=(r[j+2]-a[j])/d;lo=Math.max(lo,Math.min(u,v));hi=Math.min(hi,Math.max(u,v));}if(lo<hi-1e-8&&hi>0&&lo<1)return false;}return true;};
+ if(!valid(from)||!valid(to)||rects.some(r=>inside(from,r)||inside(to,r)))throw Error("Walk endpoint blocked");
+ const pts=[from,to,...rects.flatMap(r=>[[r[0]-.1,r[1]-.1],[r[2]+.1,r[1]-.1],[r[0]-.1,r[3]+.1],[r[2]+.1,r[3]+.1]]).filter(p=>valid(p)&&!rects.some(r=>inside(p,r)))];
+ const dist=pts.map(()=>Infinity),prev=pts.map(()=>-1),seen=new Set();dist[0]=0;
+ while(seen.size<pts.length){let i=-1;for(let j=0;j<pts.length;j++)if(!seen.has(j)&&(i<0||dist[j]<dist[i]))i=j;if(i<0||!Number.isFinite(dist[i])||i===1)break;seen.add(i);for(let j=0;j<pts.length;j++)if(!seen.has(j)&&clear(pts[i],pts[j])){const d=dist[i]+Math.hypot(pts[i][0]-pts[j][0],pts[i][1]-pts[j][1]);if(d<dist[j]){dist[j]=d;prev[j]=i;}}}
+ if(!Number.isFinite(dist[1]))throw Error("No walkable path");const route=[];for(let i=1;i>=0;i=prev[i]){route.unshift(pts[i]);if(i===0)break;}return route;
+}
+
+function routeTracks(route,start,end){
+ const lengths=route.slice(1).map((p,i)=>Math.hypot(p[0]-route[i][0],p[1]-route[i][1])),total=lengths.reduce((a,b)=>a+b,0);
+ if(end-start<route.length-1)throw Error("Not enough frames for route");let acc=0,prev=start-1;
+ const keys=route.map((p,i)=>{if(i)acc+=lengths[i-1];const f=i===0?start:i===route.length-1?end:Math.max(prev+1,Math.min(end-route.length+1+i,start+Math.round((end-start)*acc/(total||1))));prev=f;return {f,p};});
+ return Object.fromEntries(["x","y"].map((k,j)=>[k,keys.map(q=>({f:q.f,v:q.p[j],ease:"linear"}))]));
+}
+
+function applyInteractions(beat,stage,actors,first,last){
+ const layers=stage.layers,find=id=>layers.find(l=>l.id===id),person=id=>{const a=actors.find(a=>a.id===id);if(!a)throw Error("Unknown interaction actor "+id);return a;};
+ const frame=n=>{if(!Number.isInteger(n)||first+n<first||first+n>last)throw Error("Interaction outside beat");return first+n;};
+ const contact=(a,side,target,from,to,fadeIn,fadeOut)=>{if(!["left","right"].includes(side))throw Error("Invalid interaction hand");(a.contacts??=[]).push({side,target,from,to,fadeIn,fadeOut,grip:"grip"});};
+ for(const a of actors)if(a.seat){const [x,y]=seatPosition(a,find(a.seat));a.x=x;a.y=y;a.groundShadow=false;}
+ for(const d of beat.doors||[]){if(find(d.id)||!(d.w>0)||!(d.h>0))throw Error("Invalid door "+d.id);const layer={...d,type:"door",depth:d.depth??-2,open:d.open??0,tracks:{open:(d.keys||[{f:0,v:d.open??0}]).map(k=>({...k,f:frame(k.f)}))}};layers.push(layer);if(d.actor)contact(person(d.actor),d.side||"right",d.id,frame(d.contactFrom??0),frame(d.contactTo??last-first),d.fadeIn??6,d.fadeOut??6);}
+ for(const t of beat.transfers||[]){const p=find(t.prop),a=person(t.from),b=person(t.to);if(!p||p.type!=="prop"||a===b||!Array.isArray(t.point)||t.point.length!==2||!t.point.every(Number.isFinite)||p.tracks?.holder?.length)throw Error("Invalid prop transfer");const f=frame(t.frame),start=Math.max(first,f-(t.lead??10)),end=Math.min(last,f+(t.trail??10)),left=t.fromSide||"right",right=t.toSide||"right";contact(a,left,t.point,start,end,f-start,end-f);contact(b,right,t.point,start,end,f-start,end-f);p.holder=a.id;p.side=left;p.tracks={...(p.tracks||{}),holder:f===first?[{f,v:b.id}]:[{f:first,v:a.id,ease:"hold"},{f,v:b.id}],side:f===first?[{f,v:right}]:[{f:first,v:left,ease:"hold"},{f,v:right}]};}
+ for(const a of actors){const i=layers.findIndex(l=>l.id===a.id&&l.type==="actor");if(i>=0)layers[i]={...layers[i],...a};}layers.sort((a,b)=>(a.depth??0)-(b.depth??0));return stage;
+}
+export {doorGeometry,drawDoor,seatPosition,routeAround,routeTracks,applyInteractions};
