@@ -12,12 +12,14 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("script", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument("--episode", default="missing-caller-orynax-01-en")
+    p.add_argument("--music-style", choices=["mystery","dread","psycho"], default="mystery")
     a=p.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     script=json.loads(a.script.read_text())
     cfg=load_config()["voice"]
     lines=script["lines"]
-    if not lines or script["id"]!="missing-caller-orynax-01-en":
+    if not lines or script["id"]!=a.episode:
         raise ValueError("Incorrect episode")
     raw=[]
     for i,line in enumerate(lines):
@@ -46,7 +48,7 @@ def main():
     if abs(audio_duration(voice)-total/30)>.035:
         raise ValueError("Narration clock mismatch")
     (a.out/"timed.narrative.json").write_text(json.dumps(script,indent=2))
-    write_track(total/30,a.out/"music.wav",style="mystery")
+    write_track(total/30,a.out/"music.wav",style=a.music_style)
     print(json.dumps({"voice":"kokoro/am_michael","words":words,"frames":total,"seconds":total/30,"wordsPerSecond":words/(total/30),"tempo":factor,"timing":"measured_sentence"}),flush=True)
 
 if __name__=="__main__":
