@@ -10,8 +10,8 @@ function locomotionPath(actor,first,last,at){
  const pointAt=f=>{let d=total*progress(f);for(let i=0;i<lengths.length;i++){const len=lengths[i];if(d<=len||i===lengths.length-1){const u=len?Math.max(0,Math.min(1,d/len)):0;return points[i].map((p,j)=>p+(points[i+1][j]-p)*u);}d-=len;}return points.at(-1);};
  const tracks={...actor.tracks};for(const [i,key] of ["x","y"].entries())tracks[key]=Array.from({length:duration+1},(_,j)=>({f:first+j,v:pointAt(first+j)[i],ease:"linear"}));
  const sign=actor.frontFacing?(actor.facing===-1?-1:1):points.at(-1)[0]<points[0][0]?-1:points.at(-1)[0]>points[0][0]?1:actor.facing===-1?-1:1;
- const frontal=actor.frontFacing&&actor.action==="walk",stride=frontal?46:actor.action==="run"?35:24;
- const intervals=Math.max(2,Math.min(Math.floor(duration/(frontal?10:4)),Math.ceil(total/(stride*scale))+1));
+ const frontal=actor.frontFacing&&actor.action==="walk",stride=frontal?34:actor.action==="run"?35:24;
+ const intervals=Math.max(2,Math.min(Math.floor(duration/(frontal?9:5)),Math.ceil(total/(stride*scale))+1));
  const interval=duration/intervals,foot=(side,f)=>{const p=pointAt(f);return [p[0]+side*18*scale*sign,p[1]+201*scale];};
  const feet={left:[],right:[]},contacts=[];let current={left:foot(-1,first),right:foot(1,first)};
  for(let i=0;i<intervals;i++){
@@ -20,7 +20,7 @@ function locomotionPath(actor,first,last,at){
   feet[side].push({start,end:Math.max(start+1,end),from:current[side],to});current[side]=to;
   contacts.push({frame:Math.max(start+1,end),side});
  }
- return {...actor,facing:sign,tracks,gait:{first,last,scale,feet,contacts,initial:{left:foot(-1,first),right:foot(1,first)},distance:total,stepCount:intervals,lift:actor.action==="run"?18:actor.action.startsWith("stairs_")?17:10}};
+ return {...actor,facing:sign,tracks,gait:{first,last,scale,feet,contacts,initial:{left:foot(-1,first),right:foot(1,first)},distance:total,stepCount:intervals,lift:actor.action==="run"?18:actor.action.startsWith("stairs_")?17:7.5}};
 }
 
 function gaitFoot(a,side,f){
