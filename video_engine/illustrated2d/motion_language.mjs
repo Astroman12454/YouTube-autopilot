@@ -14,7 +14,7 @@ function locomotionPath(actor,first,last,at){
  const interval=duration/intervals,foot=(side,f)=>{const p=pointAt(f);return [p[0]+side*18*scale*sign,p[1]+201*scale];};
  const feet={left:[],right:[]},contacts=[];let current={left:foot(-1,first),right:foot(1,first)};
  for(let i=0;i<intervals;i++){
-  const side=i%2===0?"left":"right",n=side==="left"?-1:1,start=first+Math.round(i*interval),end=first+Math.round((i+1)*interval*.85+i*interval*.15),landing=i>=intervals-2?last:Math.min(last,end+interval*.6);
+  const side=i%2===0?"left":"right",n=side==="left"?-1:1,start=first+Math.round(i*interval),end=first+Math.round((i+1)*interval*.85+i*interval*.15),landing=i>=intervals-2?last:Math.min(last,end+interval*.45);
   const to=foot(n,landing);
   feet[side].push({start,end:Math.max(start+1,end),from:current[side],to});current[side]=to;
   contacts.push({frame:Math.max(start+1,end),side});
@@ -40,8 +40,8 @@ function motionAccent(p,a,f){
   const elapsed=f-a.gait.first,left=a.gait.last-f,weight=Math.max(0,Math.min(1,elapsed/8,left/8)),contacts=a.gait.contacts;
   let previous=a.gait.first,next=a.gait.last;for(const k of contacts){if(k.frame<=f)previous=k.frame;else{next=k.frame;break;}}
   const u=Math.max(0,Math.min(1,(f-previous)/Math.max(1,next-previous))),wave=Math.sin(Math.PI*2*u)*(contacts.filter(k=>k.frame<=f).length%2?-1:1);
-  if(action!=="carry"&&a.leftHand===undefined&&!a.tracks?.leftHand)out.leftHand=[-46+12*wave*weight,116-4*Math.abs(wave)*weight];
-  if(action!=="carry"&&a.rightHand===undefined&&!a.tracks?.rightHand)out.rightHand=[46-12*wave*weight,116-4*Math.abs(wave)*weight];
+  if(action!=="carry"&&!a.occupiedHands?.includes("left")&&a.leftHand===undefined&&!a.tracks?.leftHand)out.leftHand=[-46+12*wave*weight,116-4*Math.abs(wave)*weight];
+  if(action!=="carry"&&!a.occupiedHands?.includes("right")&&a.rightHand===undefined&&!a.tracks?.rightHand)out.rightHand=[46-12*wave*weight,116-4*Math.abs(wave)*weight];
   if(a.bodyLean===undefined&&!a.tracks?.bodyLean)out.bodyLean=(action==="run"?12:action==="stairs_up"?8:action==="stairs_down"?-3:4)*weight;
   out.gaitWeight=weight;
  }
