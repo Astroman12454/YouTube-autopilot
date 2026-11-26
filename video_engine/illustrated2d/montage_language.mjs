@@ -38,8 +38,8 @@ function directMontage({frames:n,intent,primary,secondary,insert,actors=[],sound
  if(["walk","run","stairs_up","stairs_down","carry","transfer"].includes(intent)&&n>=min*3){
  // Do not hide the action's completion or change sides of the scene.
  const cut=Math.max(min,Math.min(n-min,Math.round(n*.30)));
- const opening=intent==="transfer"&&secondary?group():one(primary,"full","movement_context",{movement:"follow"});
- const end=intent==="transfer"&&secondary?{...group(),role:"handover"}:one(primary,"full","movement_follow",{movement:"follow",composition:{motionLead:.12}});
+ const opening=intent==="transfer"&&secondary?group():one("wide","full","movement_context");
+ const end=intent==="transfer"&&secondary?one(secondary,"medium","handover",{composition:{lookToward:primary,lead:.1}}):one(primary,"full","movement_follow",{movement:"follow",composition:{motionLead:.12}});
  return use([[0,opening],[cut,end]]);
  }
  return null;

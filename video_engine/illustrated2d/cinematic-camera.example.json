@@ -1,0 +1,67 @@
+{
+  "id": "camera-choreography",
+  "cast": {
+    "a": "analyst"
+  },
+  "beats": [
+    {
+      "frames": 90,
+      "stage": "study",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "left",
+          "action": "listen"
+        }
+      ],
+      "props": [
+        {
+          "id": "letter",
+          "asset": "prop_letter",
+          "x": 330,
+          "y": 810,
+          "w": 50,
+          "h": 60
+        }
+      ],
+      "shots": [
+        {
+          "frames": 90,
+          "focus": "wide",
+          "cameraSequence": {
+            "camera": [
+              {
+                "frame": 0,
+                "subject": "wide"
+              },
+              {
+                "frame": 35,
+                "subject": "letter",
+                "framing": "detail"
+              },
+              {
+                "frame": 89,
+                "subject": "a",
+                "framing": "portrait",
+                "offset": [
+                  0,
+                  -5
+                ]
+              }
+            ],
+            "focus": [
+              {
+                "frame": 0,
+                "subject": "letter"
+              },
+              {
+                "frame": 89,
+                "subject": "a"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
