@@ -24,7 +24,7 @@ function directNarrative(script,art,stages){
  const cast=script.cast,beats=[],coverage=[],locations=new Map(),orientations=new Map();let cursor=0,previousShot="";
  const assets={...art.assets,...stages.assets};for(const [id,d] of Object.entries(cast))if(!art.cast[d])throw Error("Unknown cast design "+id);
  const require=(condition,message)=>{if(!condition)throw Error(message)};
- const allowed=new Set(["conversation","phone","read","write","drink","sit","walk","reaction","inspect","wait","transfer","diagram","inventory","decision","objectives","timeline","schematic","sequence","establish"]);
+ const allowed=new Set(["conversation","phone","read","write","drink","sit","walk","reaction","inspect","wait","transfer","diagram","inventory","decision","objectives","timeline","schematic","sequence","decision_tree","branch_compare","countdown","progress","consequences","establish"]);
  for(const name of Object.keys(CLIPS))allowed.add(name);
  const emotions={afraid:"fear",terrified:"fear",relieved:"relief",confused:"doubt",shocked:"shock",sad:"sad"};
  for(const [i,line] of script.lines.entries()){
@@ -34,7 +34,7 @@ function directNarrative(script,art,stages){
   const intent=line.intent||inferIntent(line.text);require(allowed.has(intent),"Unsupported or ambiguous visual intent at sentence "+i+": "+line.text);
   const location=line.location||line.stage,scope=narrativeLocation(location,line.narrativeVisual),existing=locations.get(scope)||{},used=new Set(),actors=[],props=[],sounds=[];
   const explicit=line.actors||[];const primary=line.subject||explicit[0]?.id;const secondary=line.other||explicit[1]?.id;
-  const graphic=["diagram","inventory","decision","objectives","timeline","schematic","sequence"].includes(intent);
+  const graphic=["diagram","inventory","decision","objectives","timeline","schematic","sequence","decision_tree","branch_compare","countdown","progress","consequences"].includes(intent);
   require(graphic||intent==="establish"||cast[primary],"Missing subject at sentence "+i);
   const participants=explicit.length?explicit:(primary?[{id:primary},...(secondary?[{id:secondary}]:[])]:[]);
   for(const [j,p] of participants.entries()){
@@ -76,7 +76,7 @@ function directNarrative(script,art,stages){
   if(!graphic&&intent!=="establish"&&line.montage!==false){const improved=directMontage({frames:n,intent,primary,secondary,insert,actors,sounds,line,previousShot});if(improved)shots=improved;}
   for(const shot of shots){if(!shot.graphic&&shot.focus!=="wide")shot.follow=true;if((intent==="walk"||FULL_BODY.has(intent))&&!shot.graphic&&!shot.role){shot.focus=primary;shot.framing="full";shot.movement="follow";shot.follow=true;}if(intent==="transfer"&&!shot.graphic&&!shot.role){shot.group=[primary,secondary];shot.follow=true;}}if(line.transition)shots[0].transition=line.transition;
   previousShot=shots.at(-1).focus+"/"+(shots.at(-1).framing||"");
-  beats.push({frames:n,stage:line.stage,location,...(line.narrativeVisual?{narrativeVisual:line.narrativeVisual}:{}),actors,props:[...props,...(line.mechanisms||[])],sounds,shots,transfers,...(line.mechanismCommands?{mechanismCommands:line.mechanismCommands}:{}),obstacles:line.obstacles||[],...(line.pairActions?{pairActions:line.pairActions}:{}),...(line.environment?{environment:line.environment}:{}),...(line.groupPerformance?{groupPerformance:line.groupPerformance}:{}),...(line.emotionalEvents?{emotionalEvents:line.emotionalEvents}:{}),...(line.scenarioState?{scenarioState:line.scenarioState}:{}),...(line.scenarioMeter?{scenarioMeter:line.scenarioMeter}:{}),...(line.parallax?{parallax:line.parallax}:{}),...(line.depthSettings?{depthSettings:line.depthSettings}:{}),...(line.perspective?{perspective:line.perspective}:{}),...(line.audio?{audio:line.audio}:{}),...(line.lighting?{lighting:line.lighting}:{})});
+  beats.push({frames:n,stage:line.stage,location,...(line.narrativeVisual?{narrativeVisual:line.narrativeVisual}:{}),actors,props:[...props,...(line.mechanisms||[])],sounds,shots,transfers,...(line.mechanismCommands?{mechanismCommands:line.mechanismCommands}:{}),obstacles:line.obstacles||[],...(line.pairActions?{pairActions:line.pairActions}:{}),...(line.environment?{environment:line.environment}:{}),...(line.groupPerformance?{groupPerformance:line.groupPerformance}:{}),...(line.emotionalEvents?{emotionalEvents:line.emotionalEvents}:{}),...(line.scenarioState?{scenarioState:line.scenarioState}:{}),...(line.scenarioMeter?{scenarioMeter:line.scenarioMeter}:{}),...(line.scenarioHUD?{scenarioHUD:line.scenarioHUD}:{}),...(line.parallax?{parallax:line.parallax}:{}),...(line.depthSettings?{depthSettings:line.depthSettings}:{}),...(line.perspective?{perspective:line.perspective}:{}),...(line.audio?{audio:line.audio}:{}),...(line.lighting?{lighting:line.lighting}:{})});
   coverage.push({sentence:i,text:line.text,from:cursor,to:cursor+n-1,intent,actors:actors.map(x=>x.id),assets:props.map(x=>x.asset),sounds:sounds.map(x=>x.type),shots:shots.length});cursor+=n;
  }
  return {plan:{id:script.id,cast,beats,resources:script.resources||{},simulation:script.simulation},coverage:{frames:cursor,sentences:coverage}};

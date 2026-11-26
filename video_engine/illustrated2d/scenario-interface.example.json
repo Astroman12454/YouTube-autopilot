@@ -1,0 +1,122 @@
+{
+  "id": "scenario-interface-example",
+  "cast": {
+    "a": "analyst"
+  },
+  "simulation": {
+    "initial": {
+      "energy": 80,
+      "trust": 50
+    }
+  },
+  "beats": [
+    {
+      "frames": 90,
+      "stage": "study",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "center",
+          "action": "thinking"
+        }
+      ],
+      "scenarioMeter": [
+        "energy",
+        "trust"
+      ],
+      "scenarioHUD": {
+        "countdown": {
+          "seconds": 10
+        }
+      }
+    },
+    {
+      "frames": 90,
+      "stage": "study",
+      "actors": [],
+      "shots": [
+        {
+          "frames": 90,
+          "focus": "wide",
+          "graphic": {
+            "kind": "decision_tree",
+            "question": "CHOOSE A PATH",
+            "options": [
+              {
+                "label": "A",
+                "outcome": "Wait"
+              },
+              {
+                "label": "B",
+                "outcome": "Ask"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "frames": 60,
+      "stage": "study",
+      "narrativeVisual": {
+        "kind": "hypothesis",
+        "branch": "A"
+      },
+      "actors": [
+        {
+          "id": "a",
+          "slot": "center",
+          "action": "wait"
+        }
+      ],
+      "scenarioState": {
+        "variable": "energy",
+        "delta": -30
+      }
+    },
+    {
+      "frames": 60,
+      "stage": "study",
+      "narrativeVisual": {
+        "kind": "hypothesis",
+        "branch": "B"
+      },
+      "actors": [
+        {
+          "id": "a",
+          "slot": "center",
+          "action": "listen"
+        }
+      ],
+      "scenarioState": {
+        "variable": "energy",
+        "delta": 10
+      }
+    },
+    {
+      "frames": 120,
+      "stage": "study",
+      "actors": [],
+      "shots": [
+        {
+          "frames": 120,
+          "focus": "wide",
+          "graphic": {
+            "kind": "branch_compare",
+            "variable": "energy",
+            "branches": [
+              {
+                "scope": "hypothesis:A",
+                "label": "WAIT"
+              },
+              {
+                "scope": "hypothesis:B",
+                "label": "ASK"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

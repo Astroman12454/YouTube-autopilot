@@ -47,7 +47,7 @@ function normalizeNarrative(input,infer){
    if(!stage)throw Error("No established location in sentence "+i);
    const intent=p.intent||semanticIntent(p.text,infer);
    if(!intent)throw Error("Unresolved meaning at sentence "+i+", clause "+j+": "+p.text);
-   const graphic=["diagram","inventory","decision","objectives"].includes(intent),needsActor=!graphic&&intent!=="establish";
+   const graphic=["diagram","inventory","decision","objectives","timeline","schematic","sequence","decision_tree","branch_compare","countdown","progress","consequences"].includes(intent),needsActor=!graphic&&intent!=="establish";
    const named=resolve(p.text),leading=startsWithActor(p.text);
    const subject=p.subject||p.actors?.[0]?.id||leading||(named.length===1?named[0]:undefined)||(!named.length&&/^(?:reads?|writes?|walks?|drinks?|sits?|feels?|looks?|waits?|answers?|examines?|inspects?)\b/i.test(p.text.trim())?context.subject:undefined);
    if(needsActor&&(!subject||!Object.hasOwn(cast,subject)))throw Error("Unresolved actor at sentence "+i+", clause "+j);
