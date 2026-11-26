@@ -17,7 +17,7 @@ function horrorStages(lib){
  set("horror_hall",hall,[],["left","right"]);
  // Wardrobe opening stays on a flat frontal plane; only the door surface moves.
  const open=R(345,195,190,455,"#111618")+R(354,204,172,438,"#090e11")+R(366,288,148,5,"#454849")+P("M368 298V580M382 298L399 317V588M486 298L464 317V570","none","#252c2f",5)+R(360,604,160,6,"#343b3e");
- put("prop_horror_closet_panel",172,438,R(0,0,172,438,"#22292b")+R(7,9,158,420,"#343b3b")+R(17,22,138,394,"#242b2e")+E(148,224,5,8,"#858b88"));
+ put("prop_horror_closet_panel",172,438,R(0,0,172,438,"#22292b")+R(7,9,158,420,"#343b3b")+R(17,22,138,394,"#242b2e")+E(30,354,5,8,"#858b88"));
  set("horror_closet",wall(3)+window+bed+open);
  return lib;
 }
