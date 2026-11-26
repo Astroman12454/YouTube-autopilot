@@ -6,19 +6,30 @@ function simulateObject(initial,config,first,last){
  let {x,y,angle=0,vx=0,vy=0,spin=0}=initial;
  if(![x,y,angle,vx,vy,spin].every(Number.isFinite)||x<bounds[0]+radius||x>bounds[1]-radius||y>floor-radius+.01)throw Error("Object starts outside physics region");
  const events=[],tracks={x:[],y:[],angle:[]},bottom=floor-radius,dt=1/120;
- let grounded=y>=bottom-.01&&vy>=0&&Math.abs(vy)<20;
+ const platforms=(config.platforms||[]).map(p=>{if(!Array.isArray(p.x)||p.x.length!==2||![...p.x,p.y].every(Number.isFinite)||p.x[0]>=p.x[1]||p.y<=radius||p.y>=floor)throw Error("Invalid support platform");return {left:p.x[0],right:p.x[1],y:p.y,id:p.id||"platform"};});
+ const supports=[...platforms,{left:bounds[0],right:bounds[1],y:floor,id:"floor"}].sort((a,b)=>a.y-b.y);
+ const over=(p,xx)=>xx>=p.left&&xx<=p.right;
+ let support=supports.find(p=>over(p,x)&&Math.abs(y-(p.y-radius))<.01&&Math.abs(vy)<20)||null;
+ let grounded=!!support;
+ if(grounded)vy=0;
+ const hit=(speed,f,source)=>{if(speed>24&&!events.some(e=>f-e.frame<4))events.push({frame:f,type:mat.sound,gain:Math.min(1.2,.18+speed/500),contact:source});};
  for(let f=first;f<=last;f++){
   for(const [k,v] of Object.entries({x,y,angle}))tracks[k].push({f,v,ease:"linear"});
   if(f===last)break;
   for(let step=0;step<4;step++){
+   if(grounded&&!over(support,x)){grounded=false;support=null;}
+   const oldX=x,oldY=y;
    if(!grounded)vy+=gravity*dt;
    x+=vx*dt;y+=vy*dt;angle+=spin*dt;
-   if(x<bounds[0]+radius||x>bounds[1]-radius){x=Math.max(bounds[0]+radius,Math.min(bounds[1]-radius,x));vx*=-bounce;}
-   if(y>=bottom){y=bottom;if(vy>0){const impact=vy;if(impact>24&&!events.some(e=>f+1-e.frame<4))events.push({frame:f+1,type:mat.sound,gain:Math.min(1.2,.18+impact/500)});vy=-impact*bounce;grounded=Math.abs(vy)<22;if(grounded)vy=0;spin*=.65;}}
-   if(grounded){y=bottom;vy=0;vx*=Math.exp(-friction*dt);spin*=Math.exp(-friction*dt);if(Math.abs(vx)<.4)vx=0;if(Math.abs(spin)<.4)spin=0;}
+   if(x<bounds[0]+radius||x>bounds[1]-radius){hit(Math.abs(vx),f+1,"wall");x=Math.max(bounds[0]+radius,Math.min(bounds[1]-radius,x));vx*=-bounce;}
+   if(grounded&&!over(support,x)){grounded=false;support=null;}
+   if(!grounded&&vy>=0){const surface=supports.find(p=>{const top=p.y-radius;if(oldY>top+.01||y<top)return false;const u=y===oldY?1:(top-oldY)/(y-oldY);return over(p,oldX+(x-oldX)*u);});
+    if(surface){y=surface.y-radius;const impact=vy;hit(impact,f+1,surface.id);vy=-impact*bounce;grounded=Math.abs(vy)<22;if(grounded){vy=0;support=surface;}spin*=.65;}}
+   if(y>bottom){y=bottom;hit(Math.max(0,vy),f+1,"floor");vy=0;grounded=true;support=supports.find(p=>p.id==="floor");}
+   if(grounded){y=support.y-radius;vy=0;vx*=Math.exp(-friction*dt);spin*=Math.exp(-friction*dt);if(Math.abs(vx)<.4)vx=0;if(Math.abs(spin)<.4)spin=0;}
   }
  }
- return {tracks,events,resting:grounded&&Math.abs(vx)<1&&Math.abs(spin)<1,final:{x,y,angle,vx,vy,spin}};
+ return {tracks,events,resting:grounded&&Math.abs(vx)<1&&Math.abs(spin)<1,final:{x,y,angle,vx,vy,spin,support:grounded?support?.id:null}};
 }
 
 function applyObjectPhysics(beat,stage,first,last,at,poseActor,actorPerformance,hand,propTransform){
