@@ -1,3 +1,4 @@
+import {inferredPerformance} from './performance_expansion.mjs';
 import {resolveWordCue} from './word_clock.mjs';
 const RULES=[
 ["scroll_phone",/\b(?:scrolls?|scrolled|scrolling|swipes?|swiped) (?:through|on) (?:the|a|his|her|your) (?:phone|messages|screen)\b/],
@@ -19,7 +20,7 @@ const RULES=[
 ["stand_up",/\b(?:stands?|stood|standing) up\b/],
 ["check_watch",/\b(?:checks?|checked|checking) (?:his|her|their|your) watch\b/]
 ];
-function inferredVisualActions(text){const t=text.toLowerCase().replace(/[’]/g,"'");return RULES.filter(([,r])=>r.test(t)).map(([id])=>id);}
+function inferredVisualActions(text){const t=text.toLowerCase().replace(/[’]/g,"'");return [...new Set([...RULES.filter(([,r])=>r.test(t)).map(([id])=>id),...inferredPerformance(t)])];}
 
 function nonLiteral(text){return /\b(?:not|never|cannot|can't|don't|doesn't|didn't|won't|wouldn't|shouldn't|without|instead of|pretends? to|imagines?|dreams? of|almost|might|could|would)\b/i.test(text.replace(/[’]/g,"'"));}
 
