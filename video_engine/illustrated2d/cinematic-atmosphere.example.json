@@ -1,0 +1,102 @@
+{
+  "id": "cinematic-atmosphere-example",
+  "cast": {
+    "a": "analyst"
+  },
+  "beats": [
+    {
+      "frames": 90,
+      "stage": "hallway",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "center",
+          "action": "listen"
+        }
+      ],
+      "atmosphere": {
+        "effects": [
+          {
+            "kind": "fog",
+            "origin": [
+              288,
+              680
+            ],
+            "radius": 125
+          },
+          {
+            "kind": "smoke",
+            "origin": [
+              180,
+              720
+            ],
+            "radius": 80
+          },
+          {
+            "kind": "dust",
+            "origin": [
+              288,
+              730
+            ]
+          },
+          {
+            "kind": "embers",
+            "origin": [
+              260,
+              710
+            ],
+            "front": true
+          },
+          {
+            "kind": "beam",
+            "origin": [
+              130,
+              190
+            ],
+            "target": [
+              450,
+              750
+            ],
+            "radius": 80
+          }
+        ],
+        "lights": [
+          {
+            "frame": 0,
+            "color": "#f4d39d",
+            "source": [
+              80,
+              200
+            ],
+            "strength": 0.3
+          },
+          {
+            "frame": 89,
+            "color": "#7fa8d3",
+            "source": [
+              500,
+              220
+            ],
+            "strength": 0.22
+          }
+        ],
+        "reflection": {
+          "rect": [
+            0,
+            650,
+            576,
+            374
+          ]
+        }
+      },
+      "shots": [
+        {
+          "frames": 90,
+          "focus": "a",
+          "framing": "full",
+          "follow": true
+        }
+      ]
+    }
+  ]
+}
