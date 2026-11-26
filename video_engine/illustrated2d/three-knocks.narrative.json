@@ -1,0 +1,422 @@
+{
+  "id": "three-knocks-orynax-01-en",
+  "frontFacing": true,
+  "cast": {
+    "viewer": "analyst",
+    "double": "analyst",
+    "third": "analyst",
+    "sister": "witness"
+  },
+  "resources": {
+    "warning_note": {
+      "type": "document",
+      "style": "letter",
+      "title": "WARNING",
+      "lines": [
+        "If it sounds like you,",
+        "don't answer."
+      ],
+      "footer": "FICTIONAL DOCUMENT"
+    }
+  },
+  "lines": [
+    {
+      "text": "Imagine hearing your own voice outside your bedroom at three in the morning.",
+      "stage": "bedroom_night",
+      "location": "bedroom",
+      "intent": "reaction",
+      "frames": 130,
+      "subject": "viewer",
+      "expression": "fear",
+      "sounds": [
+        {
+          "type": "knock",
+          "frame": 7,
+          "gain": 0.8
+        },
+        {
+          "type": "knock",
+          "frame": 23,
+          "gain": 0.75
+        },
+        {
+          "type": "knock",
+          "frame": 39,
+          "gain": 0.8
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.45
+      }
+    },
+    {
+      "text": "Three knocks. Then the voice says, 'Please. Let me in.'",
+      "stage": "bedroom_night",
+      "location": "bedroom",
+      "intent": "cover_mouth",
+      "frames": 100,
+      "subject": "viewer",
+      "actors": [
+        {
+          "id": "viewer",
+          "expression": "shock"
+        }
+      ],
+      "audio": {
+        "mood": "uneasy"
+      },
+      "sounds": [
+        {
+          "type": "knock",
+          "frame": 0,
+          "gain": 0.8
+        },
+        {
+          "type": "knock",
+          "frame": 10,
+          "gain": 0.8
+        },
+        {
+          "type": "knock",
+          "frame": 20,
+          "gain": 0.8
+        }
+      ]
+    },
+    {
+      "text": "You step into the hallway. Nobody is there.",
+      "stage": "hallway_old",
+      "location": "hall",
+      "intent": "room_entry",
+      "frames": 80,
+      "subject": "viewer",
+      "portal": {
+        "edge": "left"
+      },
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "fear"
+        }
+      ],
+      "audio": {
+        "mood": "tension"
+      }
+    },
+    {
+      "text": "A note lies on the floor beside your door.",
+      "stage": "hallway_old",
+      "location": "hall",
+      "intent": "establish",
+      "frames": 90,
+      "subject": "viewer",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "action": "listen",
+          "expression": "doubt"
+        }
+      ],
+      "props": [
+        {
+          "id": "note_ground",
+          "type": "image",
+          "asset": "warning_note",
+          "x": 355,
+          "y": 718,
+          "w": 62,
+          "h": 82,
+          "angle": 12,
+          "depth": 2
+        }
+      ]
+    },
+    {
+      "text": "You read it: 'If it sounds like you, don't answer.'",
+      "stage": "hallway_old",
+      "location": "hall",
+      "intent": "read",
+      "frames": 100,
+      "subject": "viewer",
+      "asset": "warning_note",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "shock"
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.2
+      }
+    },
+    {
+      "text": "You call your sister. She tells you to stop joking.",
+      "stage": "hallway_old",
+      "location": "hall",
+      "intent": "phone",
+      "frames": 100,
+      "subject": "viewer",
+      "callDirection": "outgoing",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "fear"
+        }
+      ],
+      "audio": {
+        "mood": "uneasy"
+      }
+    },
+    {
+      "text": "At her house, someone with your face is standing beside her.",
+      "stage": "living_room_night",
+      "location": "sister_home",
+      "intent": "establish",
+      "frames": 110,
+      "actors": [
+        {
+          "id": "sister",
+          "slot": "left",
+          "action": "listen",
+          "expression": "doubt"
+        },
+        {
+          "id": "double",
+          "slot": "right",
+          "action": "listen",
+          "expression": "smile"
+        }
+      ],
+      "audio": {
+        "mood": "reveal",
+        "musicGain": 0.5
+      }
+    },
+    {
+      "text": "She lowers the phone. Your double smiles directly at her.",
+      "stage": "living_room_night",
+      "location": "sister_home",
+      "intent": "establish",
+      "frames": 100,
+      "actors": [
+        {
+          "id": "sister",
+          "slot": "left",
+          "action": "listen",
+          "expression": "fear",
+          "tracks": {
+            "rightHand": [
+              {
+                "f": 0,
+                "v": [
+                  43,
+                  5
+                ]
+              },
+              {
+                "f": 20,
+                "v": [
+                  44,
+                  118
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "double",
+          "slot": "right",
+          "action": "listen",
+          "expression": "smile"
+        }
+      ],
+      "props": [
+        {
+          "id": "sister_phone",
+          "asset": "prop_phone",
+          "holder": "sister",
+          "side": "right",
+          "w": 29,
+          "h": 51,
+          "depth": 3
+        }
+      ],
+      "audio": {
+        "mood": "tension"
+      }
+    },
+    {
+      "text": "Back in your hallway, you hear the door latch behind you.",
+      "stage": "hallway_old",
+      "location": "hall",
+      "intent": "reaction",
+      "frames": 110,
+      "subject": "viewer",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "shock"
+        }
+      ],
+      "sounds": [
+        {
+          "type": "latch",
+          "frame": 12,
+          "gain": 0.9
+        },
+        {
+          "type": "breath",
+          "frame": 25,
+          "gain": 0.6
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.25
+      }
+    },
+    {
+      "text": "Another you is there. Its smile is exactly like yours.",
+      "stage": "hallway_old",
+      "location": "hall",
+      "intent": "establish",
+      "frames": 100,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "action": "listen",
+          "expression": "fear"
+        },
+        {
+          "id": "third",
+          "slot": "right",
+          "action": "listen",
+          "expression": "smile"
+        }
+      ],
+      "sounds": [
+        {
+          "type": "heartbeat",
+          "frame": 8,
+          "gain": 0.85
+        }
+      ],
+      "audio": {
+        "mood": "reveal",
+        "musicGain": 0.8
+      }
+    },
+    {
+      "text": "It raises a finger to its lips. Your phone starts ringing.",
+      "stage": "hallway_old",
+      "location": "hall",
+      "intent": "establish",
+      "frames": 110,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "action": "listen",
+          "expression": "shock"
+        },
+        {
+          "id": "third",
+          "slot": "right",
+          "action": "listen",
+          "expression": "smile",
+          "tracks": {
+            "rightHand": [
+              {
+                "f": 0,
+                "v": [
+                  44,
+                  118
+                ]
+              },
+              {
+                "f": 25,
+                "v": [
+                  12,
+                  22
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "ringing_phone",
+          "asset": "prop_phone",
+          "holder": "viewer",
+          "side": "right",
+          "w": 29,
+          "h": 51,
+          "depth": 3
+        }
+      ],
+      "sounds": [
+        {
+          "type": "ring",
+          "frame": 32,
+          "gain": 0.85
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.2
+      }
+    },
+    {
+      "text": "The double whispers, 'Don't answer. That's how I got here.'",
+      "stage": "hallway_old",
+      "location": "hall",
+      "intent": "conversation",
+      "frames": 100,
+      "subject": "third",
+      "other": "viewer",
+      "actors": [
+        {
+          "id": "third",
+          "slot": "right",
+          "expression": "smile"
+        },
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "fear"
+        }
+      ],
+      "props": [
+        {
+          "id": "ringing_phone",
+          "asset": "prop_phone",
+          "holder": "viewer",
+          "side": "right",
+          "w": 29,
+          "h": 51,
+          "depth": 3
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.08
+      },
+      "sounds": [
+        {
+          "type": "heartbeat",
+          "frame": 15,
+          "gain": 0.7
+        }
+      ]
+    }
+  ]
+}
