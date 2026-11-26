@@ -1,0 +1,489 @@
+{
+  "id": "camera-warning-orynax-01-en",
+  "visualStyle": "noir",
+  "frontFacing": true,
+  "retimeAuthored": true,
+  "cast": {
+    "viewer": "analyst",
+    "intruder": "relative"
+  },
+  "resources": {
+    "hall_alert": {
+      "type": "surveillance",
+      "stage": "horror_hall",
+      "timestamp": "02:13:00",
+      "actors": [
+        {
+          "subject": "intruder",
+          "x": 288,
+          "y": 478,
+          "scale": 1.15,
+          "expression": "focus",
+          "uncanny": true
+        }
+      ],
+      "label": "CAM 01",
+      "caption": "MOTION DETECTED",
+      "center": [
+        288,
+        465
+      ]
+    },
+    "bedroom_alert": {
+      "type": "surveillance",
+      "stage": "horror_bedroom",
+      "timestamp": "02:13:12",
+      "actors": [
+        {
+          "subject": "intruder",
+          "x": 235,
+          "y": 478,
+          "scale": 1.15,
+          "expression": "focus",
+          "uncanny": true
+        }
+      ],
+      "label": "CAM 02",
+      "caption": "MOTION DETECTED",
+      "center": [
+        288,
+        470
+      ]
+    },
+    "close_alert": {
+      "type": "surveillance",
+      "stage": "horror_bedroom",
+      "timestamp": "02:13:26",
+      "actors": [
+        {
+          "subject": "viewer",
+          "x": 288,
+          "y": 478,
+          "scale": 1.15,
+          "expression": "shock"
+        },
+        {
+          "subject": "intruder",
+          "x": 394,
+          "y": 465,
+          "scale": 1.15,
+          "expression": "focus",
+          "uncanny": true
+        }
+      ],
+      "label": "CAM 02",
+      "caption": "MOTION DETECTED",
+      "center": [
+        320,
+        505
+      ]
+    },
+    "close_detail": {
+      "type": "surveillance",
+      "stage": "horror_bedroom",
+      "timestamp": "02:13:27",
+      "actors": [
+        {
+          "subject": "viewer",
+          "x": 288,
+          "y": 478,
+          "scale": 1.15,
+          "expression": "shock"
+        },
+        {
+          "subject": "intruder",
+          "x": 370,
+          "y": 473,
+          "scale": 1.15,
+          "expression": "focus",
+          "uncanny": true
+        }
+      ],
+      "label": "CAM 02",
+      "caption": "PLAYBACK PAUSED",
+      "center": [
+        330,
+        490
+      ],
+      "zoom": 1.75
+    }
+  },
+  "lines": [
+    {
+      "text": "At two thirteen, your security camera shows a stranger standing inside your house.",
+      "stage": "horror_study",
+      "location": "study",
+      "intent": "inspect",
+      "frames": 130,
+      "stageMotion": false,
+      "subject": "viewer",
+      "asset": "hall_alert",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center",
+          "expression": "shock"
+        }
+      ],
+      "audio": {
+        "mood": "uneasy",
+        "musicGain": 0.85
+      },
+      "sounds": [
+        {
+          "type": "notification",
+          "frame": 3,
+          "gain": 0.9
+        }
+      ],
+      "narrativeBeat": {
+        "kind": "hook"
+      },
+      "scoreReveal": true
+    },
+    {
+      "text": "You walk into the hallway, but there is nobody there.",
+      "stage": "horror_hall",
+      "location": "hall",
+      "intent": "room_entry",
+      "frames": 100,
+      "stageMotion": false,
+      "subject": "viewer",
+      "portal": {
+        "edge": "left"
+      },
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "fear"
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.25
+      }
+    },
+    {
+      "text": "Another alert. The stranger is now standing beside your bed.",
+      "stage": "horror_hall",
+      "location": "hall",
+      "intent": "inspect",
+      "frames": 100,
+      "stageMotion": false,
+      "subject": "viewer",
+      "asset": "bedroom_alert",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "shock"
+        }
+      ],
+      "sounds": [
+        {
+          "type": "notification",
+          "frame": 4,
+          "gain": 0.9
+        }
+      ],
+      "audio": {
+        "mood": "reveal",
+        "musicGain": 0.65
+      },
+      "scoreReveal": true
+    },
+    {
+      "text": "You check the bedroom. The bed is empty. The closet is closed.",
+      "stage": "horror_bedroom",
+      "location": "bedroom",
+      "intent": "establish",
+      "frames": 120,
+      "stageMotion": false,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center",
+          "expression": "doubt",
+          "action": "look"
+        }
+      ],
+      "audio": {
+        "mood": "uneasy",
+        "musicGain": 0.45
+      }
+    },
+    {
+      "text": "The third picture shows the room you're standing in. And this time, you're in it.",
+      "stage": "horror_bedroom",
+      "location": "bedroom",
+      "intent": "inspect",
+      "frames": 150,
+      "stageMotion": false,
+      "subject": "viewer",
+      "asset": "close_alert",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center",
+          "expression": "shock"
+        }
+      ],
+      "audio": {
+        "mood": "reveal",
+        "musicGain": 0.55
+      },
+      "sounds": [
+        {
+          "type": "notification",
+          "frame": 8,
+          "gain": 0.9
+        }
+      ],
+      "scoreReveal": true
+    },
+    {
+      "text": "The stranger is inches from your face. You can't see him.",
+      "stage": "horror_bedroom",
+      "location": "bedroom",
+      "intent": "inspect",
+      "frames": 110,
+      "stageMotion": false,
+      "subject": "viewer",
+      "asset": "close_detail",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center",
+          "expression": "fear"
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.12
+      },
+      "holdFrames": 14
+    },
+    {
+      "text": "You drop your phone and stare into the empty room.",
+      "stage": "horror_bedroom",
+      "location": "bedroom",
+      "intent": "drop_object",
+      "frames": 100,
+      "stageMotion": false,
+      "subject": "viewer",
+      "asset": "prop_phone",
+      "objectId": "fallen_phone",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center",
+          "expression": "shock"
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.15
+      }
+    },
+    {
+      "text": "Three knocks come from inside the closet. Then everything falls silent.",
+      "stage": "horror_bedroom",
+      "location": "bedroom",
+      "intent": "reaction",
+      "frames": 110,
+      "stageMotion": false,
+      "subject": "viewer",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center",
+          "expression": "fear"
+        }
+      ],
+      "sounds": [
+        {
+          "type": "knock",
+          "frame": 7,
+          "gain": 1
+        },
+        {
+          "type": "knock",
+          "frame": 22,
+          "gain": 1
+        },
+        {
+          "type": "knock",
+          "frame": 37,
+          "gain": 1
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.06
+      },
+      "holdFrames": 8
+    },
+    {
+      "text": "The closet door slides open by itself. Someone is standing inside.",
+      "stage": "horror_closet",
+      "location": "bedroom",
+      "intent": "establish",
+      "frames": 110,
+      "stageMotion": false,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center",
+          "expression": "shock",
+          "action": "listen"
+        },
+        {
+          "id": "intruder",
+          "slot": "closet",
+          "expression": "focus",
+          "action": "idle",
+          "uncanny": true,
+          "secondaryMotion": false,
+          "microExpression": false,
+          "depth": 0
+        }
+      ],
+      "props": [
+        {
+          "id": "closet_fixed",
+          "type": "image",
+          "asset": "prop_horror_closet_panel",
+          "x": 440,
+          "y": 204,
+          "w": 86,
+          "h": 438,
+          "depth": 5
+        },
+        {
+          "id": "closet_panel",
+          "type": "image",
+          "asset": "prop_horror_closet_panel",
+          "x": 354,
+          "y": 204,
+          "w": 86,
+          "h": 438,
+          "depth": 4,
+          "tracks": {
+            "x": [
+              {
+                "f": 0,
+                "v": 354
+              },
+              {
+                "f": 15,
+                "v": 354
+              },
+              {
+                "f": 65,
+                "v": 440
+              }
+            ]
+          }
+        }
+      ],
+      "sounds": [
+        {
+          "type": "drawer_slide",
+          "frame": 16,
+          "gain": 1,
+          "durationFrames": 49
+        },
+        {
+          "type": "heartbeat",
+          "frame": 60,
+          "gain": 0.8
+        }
+      ],
+      "audio": {
+        "mood": "tension",
+        "musicGain": 0.75
+      },
+      "scoreReveal": true,
+      "holdFrames": 14
+    },
+    {
+      "text": "The man looks at you. In your own voice, he says:",
+      "stage": "horror_closet",
+      "location": "bedroom",
+      "intent": "establish",
+      "frames": 110,
+      "stageMotion": false,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center",
+          "expression": "fear",
+          "action": "listen"
+        },
+        {
+          "id": "intruder",
+          "slot": "closet",
+          "expression": "focus",
+          "action": "idle",
+          "uncanny": true,
+          "secondaryMotion": false,
+          "microExpression": false
+        }
+      ],
+      "props": [
+        {
+          "id": "closet_fixed",
+          "type": "image",
+          "asset": "prop_horror_closet_panel",
+          "x": 440,
+          "y": 204,
+          "w": 86,
+          "h": 438,
+          "depth": 5
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.08
+      }
+    },
+    {
+      "text": "Motion detected.",
+      "stage": "horror_closet",
+      "location": "bedroom",
+      "intent": "reaction",
+      "frames": 30,
+      "stageMotion": false,
+      "subject": "intruder",
+      "actors": [
+        {
+          "id": "intruder",
+          "slot": "closet",
+          "expression": "focus",
+          "uncanny": true,
+          "secondaryMotion": false,
+          "microExpression": false
+        }
+      ],
+      "props": [
+        {
+          "id": "closet_fixed",
+          "type": "image",
+          "asset": "prop_horror_closet_panel",
+          "x": 440,
+          "y": 204,
+          "w": 86,
+          "h": 438,
+          "depth": 5
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.03
+      },
+      "voiceTreatment": "whisper",
+      "holdFrames": 40
+    }
+  ]
+}
