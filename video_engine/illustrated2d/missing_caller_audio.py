@@ -1,0 +1,53 @@
+"""Produce a new, sentence-aligned US English narration, without paid API calls."""
+import argparse
+import json
+import math
+import subprocess
+from pathlib import Path
+from video_engine.config import load_config
+from video_engine.voice import _kokoro_tts, audio_duration
+from video_engine.music import write_track
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("script", type=Path)
+    p.add_argument("out", type=Path)
+    a=p.parse_args()
+    a.out.mkdir(parents=True, exist_ok=True)
+    script=json.loads(a.script.read_text())
+    cfg=load_config()["voice"]
+    lines=script["lines"]
+    if not lines or script["id"]!="missing-caller-orynax-01-en":
+        raise ValueError("Incorrect episode")
+    raw=[]
+    for i,line in enumerate(lines):
+        dest=a.out/f"sentence-{i:02d}.wav"
+        _kokoro_tts(line["text"],dest,"en",cfg)
+        d=audio_duration(dest)
+        if not math.isfinite(d) or d<=0:
+            raise ValueError("Empty narration")
+        raw.append((dest,d))
+    words=sum(len(l["text"].split()) for l in lines)
+    factor=max(.75,min(1.35,sum(d for _,d in raw)/(words/3)))
+    segments=[]
+    for i,(line,(src,d)) in enumerate(zip(lines,raw)):
+        # Use a common tempo for the whole episode and place each line at an
+        # actual frame boundary. No invented word-level timestamps.
+        frames=max(15,math.ceil(d/factor*30)+2)
+        line["frames"]=frames
+        segment=a.out/f"aligned-{i:02d}.wav"
+        subprocess.run(["ffmpeg","-v","error","-y","-i",str(src),"-af",f"atempo={factor},apad,atrim=end_sample={frames*800}","-ar","24000","-ac","1","-c:a","pcm_s16le",str(segment)],check=True,timeout=45)
+        segments.append(segment)
+    listing=a.out/"voice-list.txt"
+    listing.write_text("".join(f"file '{f.resolve()}'\n" for f in segments))
+    voice=a.out/"voice.wav"
+    subprocess.run(["ffmpeg","-v","error","-y","-f","concat","-safe","0","-i",str(listing),"-c:a","pcm_s16le",str(voice)],check=True,timeout=60)
+    total=sum(l["frames"] for l in lines)
+    if abs(audio_duration(voice)-total/30)>.035:
+        raise ValueError("Narration clock mismatch")
+    (a.out/"timed.narrative.json").write_text(json.dumps(script,indent=2))
+    write_track(total/30,a.out/"music.wav",style="mystery")
+    print(json.dumps({"voice":"kokoro/am_michael","words":words,"frames":total,"seconds":total/30,"wordsPerSecond":words/(total/30),"tempo":factor,"timing":"measured_sentence"}),flush=True)
+
+if __name__=="__main__":
+    main()
