@@ -33,7 +33,14 @@
         }
       ],
       "focus": "wide",
-      "movement": "push"
+      "movement": "push",
+      "lighting": {
+        "key": "#fff0ca",
+        "fill": "#7d9eb1",
+        "strength": 0.22,
+        "ambient": 0.07,
+        "direction": -1
+      }
     },
     {
       "frames": 86,
@@ -74,7 +81,14 @@
           "framing": "medium",
           "movement": "push"
         }
-      ]
+      ],
+      "lighting": {
+        "key": "#fff0ca",
+        "fill": "#7d9eb1",
+        "strength": 0.22,
+        "ambient": 0.07,
+        "direction": -1
+      }
     },
     {
       "frames": 146,
@@ -101,7 +115,14 @@
         }
       ],
       "focus": "detective",
-      "movement": "push"
+      "movement": "push",
+      "lighting": {
+        "key": "#eaf7f5",
+        "fill": "#7895b4",
+        "strength": 0.19,
+        "ambient": 0.05,
+        "direction": 1
+      }
     },
     {
       "frames": 86,
@@ -128,7 +149,14 @@
         }
       ],
       "focus": "viewer",
-      "movement": "hold"
+      "movement": "hold",
+      "lighting": {
+        "key": "#eaf7f5",
+        "fill": "#7895b4",
+        "strength": 0.19,
+        "ambient": 0.05,
+        "direction": 1
+      }
     },
     {
       "frames": 140,
@@ -173,7 +201,14 @@
           },
           "movement": "hold"
         }
-      ]
+      ],
+      "lighting": {
+        "key": "#eaf7f5",
+        "fill": "#7895b4",
+        "strength": 0.19,
+        "ambient": 0.05,
+        "direction": 1
+      }
     },
     {
       "frames": 119,
@@ -200,7 +235,14 @@
         }
       ],
       "focus": "friend",
-      "movement": "push"
+      "movement": "push",
+      "lighting": {
+        "key": "#fff0ca",
+        "fill": "#7d9eb1",
+        "strength": 0.22,
+        "ambient": 0.07,
+        "direction": -1
+      }
     },
     {
       "frames": 66,
@@ -341,7 +383,14 @@
         }
       ],
       "focus": "viewer",
-      "movement": "push"
+      "movement": "push",
+      "lighting": {
+        "key": "#eaf7f5",
+        "fill": "#7895b4",
+        "strength": 0.19,
+        "ambient": 0.05,
+        "direction": 1
+      }
     },
     {
       "frames": 86,
@@ -390,7 +439,14 @@
           "framing": "portrait",
           "movement": "hold"
         }
-      ]
+      ],
+      "lighting": {
+        "key": "#fff0ca",
+        "fill": "#7d9eb1",
+        "strength": 0.22,
+        "ambient": 0.07,
+        "direction": -1
+      }
     },
     {
       "frames": 129,

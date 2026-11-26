@@ -11,7 +11,7 @@ function bodyGeometry(a,f){
  const t=Math.max(0,(f-(a.actionStart??0))/30),sit=clamp(a.sitAmount??(a.seated?1:0),0,1);
  const walking=a.action==="walk",phase=t*(a.actionSpeed||1),lean=clamp(a.bodyLean??(walking?4:a.action==="despair"?12:a.action==="recoil"?-7:0),-22,22)*Math.PI/180;
  const bob=walking?2.3*Math.sin(phase*Math.PI*2)**2:0,hip=[0,104+sit*35-bob];
- const transform=(p)=>{const x=p[0],y=p[1]-104;return [hip[0]+x*Math.cos(lean)-y*Math.sin(lean),hip[1]+x*Math.sin(lean)+y*Math.cos(lean)]};
+ const viewWidth=a.view==="profile"?.66:a.view==="threeQuarter"?.84:1,bodyWidth=(a.bodyWidth??1)*viewWidth;const transform=(p)=>{const x=p[0]*bodyWidth,y=p[1]-104;return [hip[0]+x*Math.cos(lean)-y*Math.sin(lean),hip[1]+x*Math.sin(lean)+y*Math.cos(lean)]};
  const world=(p)=>[a.x+sign*scale*p[0],a.y+scale*p[1]];
  const sampleTrack=(k,frame,def)=>{if(!k?.length)return def;if(frame<=k[0].f)return k[0].v;if(frame>=k.at(-1).f)return k.at(-1).v;const i=k.findIndex(v=>v.f>frame),p=k[i-1],q=k[i];let u=(frame-p.f)/(q.f-p.f);if(p.ease==="hold")u=0;else if(p.ease!=="linear")u=smooth(u);return p.v+(q.v-p.v)*u};
  const arms={},legs={},head=transform([0,0]);
@@ -58,12 +58,14 @@ function drawMasterBody(g,a,c,f,drawHead){
  drawArm(b.arms.left,"left");
  const T=b.transform,view=a.view||"front";
  const torso=[[-11,32],[-28,40],[-35,53],[-30,83],[-24,111],[24,111],[30,83],[35,53],[28,40],[11,32]].map(T);
- const cloth=g.createLinearGradient(-32,36,32,110);cloth.addColorStop(0,shirt);cloth.addColorStop(1,dark);shape(torso,cloth);
+ const lightDir=c.lightDirection??-1;const cloth=g.createLinearGradient(32*lightDir,36,-32*lightDir,110);cloth.addColorStop(0,shirt);cloth.addColorStop(1,dark);shape(torso,cloth);
  shape([[20,43],[35,53],[30,83],[24,111],[15,108]].map(T),dark,null);
  if(view!=="back"){
-  shape([[-11,32],[0,46],[-10,57],[-20,39]].map(T),"#d6d4c9",dark,.7);shape([[11,32],[0,46],[10,57],[20,39]].map(T),"#d6d4c9",dark,.7);
-  line([[0,47],[0,109]].map(T),dark,1);
-  for(let i=0;i<4;i++){const [x,y]=T([3,60+i*12]);oval(x,y,1.3,1.3,"#ddd6c7");}
+  const wardrobe=c.wardrobe||"jacket";
+  if(wardrobe==="sweater"){line([[-13,34],[0,42],[13,34]].map(T),dark,3.1);line([[-19,101],[19,101]].map(T),dark,1.2);}
+  else if(wardrobe==="suit"){shape([[-11,32],[0,47],[11,32],[14,80],[-14,80]].map(T),"#e7e3d6",dark,.6);shape([[0,44],[-5,50],[0,78],[5,50]].map(T),"#a75e4d",dark,.5);shape([[-13,33],[-25,42],[-9,69],[-18,83],[-4,107]].map(T),dark,null);shape([[13,33],[25,42],[9,69],[18,83],[4,107]].map(T),dark,null);}
+  else if(wardrobe==="blouse"){line([[-13,34],[-8,43],[0,47],[8,43],[13,34]].map(T),"#e0b9b2",2.4);line([[0,48],[0,104]].map(T),dark,.9);for(let i=0;i<4;i++){const [x,y]=T([0,59+i*10]);oval(x,y,1.3,1.3,"#e6c3ba");}}
+  else{shape([[-11,32],[0,46],[-10,57],[-20,39]].map(T),"#d6d4c9",dark,.7);shape([[11,32],[0,46],[10,57],[20,39]].map(T),"#d6d4c9",dark,.7);line([[0,47],[0,109]].map(T),dark,1.8);line([[-23,79],[-13,79]].map(T),dark,1.4);line([[13,79],[23,79]].map(T),dark,1.4);}
  }else line([[-18,47],[0,51],[18,47]].map(T),dark,1);
  line([[-21,106],[21,106]].map(T),dark,1.3);
  drawArm(b.arms.right,"right");

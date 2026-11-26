@@ -13,19 +13,19 @@ function drawMasterHead(g,a,c,f){
  const ellipse=(x,y,rx,ry,fill)=>{g.beginPath();g.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);g.fillStyle=fill;g.fill()};
  const path=(commands,fill,stroke,width=1)=>{g.beginPath();for(const [method,...args] of commands)g[method](...args);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.lineCap="round";g.lineJoin="round";g.stroke()}};
  const M=(...a)=>["moveTo",...a],Q=(...a)=>["quadraticCurveTo",...a],C=(...a)=>["bezierCurveTo",...a],L=(...a)=>["lineTo",...a],Z=["closePath"];
- g.save();
+ g.save();g.scale((c.headWidth??1)*(1-.16*Math.min(1,Math.abs(turn))),(c.headHeight??1));
  // Fixed head pivot and one silhouette; only features, gaze and visible side change.
  path([M(-12,25),L(-12,41),Q(0,49,12,41),L(12,25),Z],shade);
  if(c.hairStyle==="long")path([M(-31,-17),Q(-38,7,-30,40),Q(-19,45,-13,31),L(18,29),Q(22,44,31,42),Q(39,5,30,-18),Z],hair);
  if(!profile&&!back)ellipse(-31,2,6,10,shade);ellipse(31,2,6,10,skin);
- const grad=g.createLinearGradient(-26,-34,30,32);grad.addColorStop(0,skin);grad.addColorStop(.75,skin);grad.addColorStop(1,shade);
- path([M(-32,-8),C(-32,-33,-17,-43,0,-43),C(21,-43,33,-27,33,-5),C(33,16,23,35,0,37),C(-23,35,-33,16,-32,-8),Z],back?hair:grad,edge,.65);
+ const lightDir=c.lightDirection??-1;const grad=g.createLinearGradient(26*lightDir,-34,-30*lightDir,32);grad.addColorStop(0,skin);grad.addColorStop(.75,skin);grad.addColorStop(1,shade);
+ path([M(-32,-8),C(-32,-33,-17,-43,0,-43),C(21,-43,33,-27,33,-5),C(33,16,23+turn*6,35,turn*8,37),C(-23+turn*5,35,-33,16,-32,-8),Z],back?hair:grad,edge,.65);
  if(back){path([M(-25,-15),Q(-7,-39,19,-29),Q(27,-25,27,-13)],null,highlight,1.1);if(c.hairStyle==="long")ellipse(0,-41,13,12,hair);g.restore();return;}
  if(c.hairStyle==="long"){path([M(-32,-4),Q(-38,-25,-21,-39),Q(4,-53,24,-36),Q(36,-27,32,-5),L(24,-16),Q(13,-20,5,-29),Q(-12,-12,-25,-14),L(-30,8),Z],hair);ellipse(-10,-43,12,10,hair)}
  else if(c.hairStyle==="swept")path([M(-32,-3),Q(-37,-31,-17,-40),Q(13,-48,30,-29),L(32,-9),Q(18,-24,9,-24),Q(-5,-18,-21,-22),L(-29,-3),Z],hair);
  else path([M(-32,-3),Q(-36,-26,-20,-39),Q(3,-48,22,-35),Q(36,-26,32,-4),L(24,-18),Q(10,-27,-2,-21),Q(-14,-18,-25,-22),Z],hair);
  path([M(-21,-32),Q(-5,-42,15,-33)],null,highlight,.9);
- const eyes=profile?[turn>0?17:-17]:[-12+shift,12+shift];
+ const eyes=profile?[turn>0?17:-17]:[-12+shift*.72,12+shift*.72];
  for(const [i,x] of eyes.entries()){
   const y=-3,near=profile||i===(turn>0?1:0),w=near?5.4:5.1*(1-Math.abs(turn)*.38),h=5.3*s.open;
   const by=y-11-s.raise*3,tilt=s.brow*(i===0?1:-1);
