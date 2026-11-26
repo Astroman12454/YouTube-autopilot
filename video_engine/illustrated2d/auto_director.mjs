@@ -11,17 +11,17 @@ function inferIntent(text){
  if(nonLiteral(text))return null;
  const t=text.toLowerCase();
  const rules=[
- ["phone",/\b(?:answers? (?:the|a|his|her|your) (?:phone|call)|picks? up (?:the|a|his|her|your) phone|calls? (?:you|him|her|them|home|the police))\b/],
- ["conversation",/\b(?:talks? to|speaks? to|asks? (?:you|him|her|them)|tells? (?:you|him|her|them))\b/],
+ ["phone",/\b(?:(?:answers?|answered) (?:the|a|his|her|your) (?:phone|call)|(?:picks?|picked) up (?:the|a|his|her|your) phone|(?:calls?|called) (?:you|him|her|them|home|the police))\b/],
+ ["conversation",/\b(?:(?:talks?|talked) to|(?:speaks?|spoke) to|(?:asks?|asked) (?:you|him|her|them)|(?:tells?|told) (?:you|him|her|them))\b/],
  ["read",/\b(?:reads?|reading) (?:the|a|his|her|your) (?:letter|book|note|document)\b/],
- ["write",/\b(?:writes?|writing) (?:the|a|his|her|your) (?:letter|note|message)\b/],
- ["drink",/\b(?:drinks?|sips?) (?:the|a|his|her|your|some) (?:coffee|tea|water)\b/],
- ["sit",/\b(?:sits? down|takes? a seat|is seated)\b/],
- ["walk",/\b(?:walks?|walking) (?:toward|to|across|into)\b/],
+ ["write",/\b(?:writes?|writing|wrote) (?:the|a|his|her|your) (?:letter|note|message)\b/],
+ ["drink",/\b(?:drinks?|drank|sips?|sipped) (?:the|a|his|her|your|some) (?:coffee|tea|water)\b/],
+ ["sit",/\b(?:(?:sits?|sat) down|(?:takes?|took) a seat|is seated)\b/],
+ ["walk",/\b(?:walks?|walking|walked) (?:toward|to|across|into)\b/],
  ["reaction",/\b(?:feels? (?:afraid|terrified|relieved|confused|sad)|is (?:afraid|terrified|relieved|shocked|confused))\b/],
- ["inspect",/\b(?:examines?|inspects?) (?:the|a|his|her|your) (?:photo|picture|letter|document)\b/],
- ["look",/\b(?:watches?|watching) (?:the |a )?(?:television|TV)\b/],
- ["wait",/\b(?:waits?|waiting)\b/]
+ ["inspect",/\b(?:examines?|examined|inspects?|inspected) (?:the|a|his|her|your) (?:photo|picture|letter|document)\b/],
+ ["look",/\b(?:watches?|watched|watching) (?:the |a )?(?:television|TV)\b/],
+ ["wait",/\b(?:waits?|waiting|waited)\b/]
  ];
  const found=[...new Set([...rules.filter(([,r])=>r.test(t)).map(([k])=>k),...inferredVisualActions(text)])];
  return found.length===1?found[0]:null;
@@ -32,7 +32,7 @@ function directNarrative(script,art,stages){
  const cast=script.cast,beats=[],coverage=[],locations=new Map(),orientations=new Map(),sceneContexts=new Map();let cursor=0,previousShot="",previousScene=null;
  const assets={...art.assets,...stages.assets};for(const [id,d] of Object.entries(cast))if(!art.cast[d])throw Error("Unknown cast design "+id);
  const require=(condition,message)=>{if(!condition)throw Error(message)};
- const allowed=new Set(["conversation","phone","read","write","drink","sit","walk","reaction","inspect","wait","transfer","diagram","inventory","decision","objectives","timeline","schematic","sequence","decision_tree","branch_compare","countdown","progress","consequences","establish","drop_object"]);
+ const allowed=new Set(["look","conversation","phone","read","write","drink","sit","walk","reaction","inspect","wait","transfer","diagram","inventory","decision","objectives","timeline","schematic","sequence","decision_tree","branch_compare","countdown","progress","consequences","establish","drop_object"]);
  for(const name of Object.keys(CLIPS))allowed.add(name);
  const emotions={afraid:"fear",terrified:"fear",relieved:"relief",confused:"doubt",shocked:"shock",sad:"sad"};
  for(const [i,rawLine] of script.lines.entries()){const {line,report:wordChoreography}=expandWordChoreography(rawLine,resolveWordCue);
@@ -44,12 +44,12 @@ function directNarrative(script,art,stages){
   const explicit=line.actors||[];const primary=line.subject||explicit[0]?.id;const secondary=line.other||explicit[1]?.id;
   const graphic=["diagram","inventory","decision","objectives","timeline","schematic","sequence","decision_tree","branch_compare","countdown","progress","consequences"].includes(intent);
   require(graphic||intent==="establish"||cast[primary],"Missing subject at sentence "+i);
-  const participants=explicit.length?explicit:(primary?[{id:primary},...(secondary?[{id:secondary}]:[])]:[]);
+  const participants=explicit.length?explicit:(primary?[{id:primary},...(secondary?[{id:secondary}]:[]),...(line.participants||[]).filter(id=>id!==primary&&id!==secondary).map(id=>({id}))]:[]);
   for(const [j,p] of participants.entries()){
    require(cast[p.id]&&!actors.some(a=>a.id===p.id),"Invalid cast at sentence "+i);
    const old=existing[p.id],pref=p.slot||old||(participants.length===1?"center":j===0?"left":j===1?"right":"center"),reserved=new Set(participants.filter(q=>q.id!==p.id).map(q=>q.slot||existing[q.id]).filter(Boolean)),slot=stage.slots[pref]&&!used.has(pref)&&(!reserved.has(pref)||p.slot||old)?pref:Object.keys(stage.slots).find(k=>!used.has(k)&&!reserved.has(k));
    require(slot,"No available stage anchor at sentence "+i);require(!old||old===slot||p.move||intent==="walk","Unexplained relocation at sentence "+i);
-   used.add(slot);existing[p.id]=slot;const key=scope+"/"+p.id,oldDirection=orientations.get(key);const facing=p.facing??(participants.length>1?(stage.slots[slot].x<=288?1:-1):(oldDirection?.facing??1)),view=p.view||(participants.length>1?"threeQuarter":oldDirection?.view||"front");orientations.set(key,{facing,view});actors.push({...p,slot,action:p.action||"listen",expression:p.expression||"neutral",facing,view});
+   used.add(slot);existing[p.id]=slot;const key=scope+"/"+p.id,oldDirection=orientations.get(key);const facing=p.facing??(oldDirection?.facing??(participants.length>1?(stage.slots[slot].x<=288?1:-1):1)),view=p.view||(participants.length>1?"threeQuarter":oldDirection?.view||"front");orientations.set(key,{facing,view});actors.push({...p,slot,action:p.action||"listen",expression:p.expression||"neutral",facing,view});
   }
   locations.set(scope,existing);
   const a=actors.find(p=>p.id===primary),other=actors.find(p=>p.id===secondary);
@@ -59,9 +59,9 @@ function directNarrative(script,art,stages){
   const prop=(id,asset,opts={})=>{require(assets[asset]||script.resources?.[asset],"Missing asset "+asset+" at sentence "+i);const [w,h]=size[asset]||line.objectSize||[60,75];props.push({id,asset,w,h,x:pos?.x||288,y:(pos?.y||420)+100,depth:3,...opts});return id;};
   const sound=(type,frame)=>sounds.push({type,frame:Math.min(n-1,Math.max(0,frame)),source:primary});
   let focus=primary||"wide",insert=null;const recipe=objectRecipe(intent,line,a,pos,n,prop),visualContext=chooseVisualContext(line,intent);if(recipe){setAction(recipe.action);insert=recipe.insert;}
-  if(intent==="conversation"){require(other,"Conversation requires interlocutor at sentence "+i);setAction("talk");other.action="listen";a.lookAt=other.id;other.lookAt=a.id;}
-  if(intent==="reaction"){setAction("listen");a.expression=line.expression||line.actors?.find(p=>p.id===a.id)?.expression||emotions[line.text.toLowerCase().match(/\b(afraid|terrified|relieved|confused|shocked|sad)\b/)?.[1]]||"doubt";}
-  if(intent==="wait")setAction("wait");const watchingTV=intent==="look"&&/\b(?:watches?|watching) (?:the |a )?(?:television|TV)\b/i.test(line.text)&&!nonLiteral(line.text)&&stage.props.some(p=>p[0]==="television");if(watchingTV){setAction("look");a.lookAt="television";}if(Object.hasOwn(CLIPS,intent)&&!recipe)setAction(intent);if(["run","stairs_up","stairs_down","carry"].includes(intent)&&line.destination){require(stage.slots[line.destination],"Unknown destination");require(existing[a.id]!==line.destination,"Movement requires distinct destination");require(beats.some(b=>narrativeLocation(b.location,b.narrativeVisual)===scope&&b.actors.some(x=>x.id===a.id)),"Movement requires established starting position");a.slot=line.destination;a.move=stage.routes?.[intent]?{route:intent}:line.obstacles?.length?{avoid:true}:true;existing[a.id]=a.slot;}if(["carry","lift_box","lower_box"].includes(intent)){require(line.asset,"Load action requires asset");const obj=prop("featured_load",line.asset,{holder:a.id,side:"both",...(line.load||{})});if(intent!=="carry")require(line.load?.tracks?.holder,"Lift/lower requires authored holder timing");}
+  if(intent==="conversation"){require(other,"Conversation requires interlocutor at sentence "+i);setAction("talk");if(!line.actors?.find(p=>p.id===other.id)?.action)other.action="listen";a.lookAt=a.lookAt||other.id;other.lookAt=other.lookAt||a.id;for(const listener of actors.filter(q=>q.id!==a.id&&q.id!==other.id))if(!listener.lookAt)listener.lookAt=a.id;}
+  if(intent==="look")setAction("look");if(intent==="reaction"){setAction("listen");a.expression=line.expression||line.actors?.find(p=>p.id===a.id)?.expression||emotions[line.text.toLowerCase().match(/\b(afraid|terrified|relieved|confused|shocked|sad)\b/)?.[1]]||"doubt";}
+  if(intent==="wait")setAction("wait");const watchingTV=intent==="look"&&/\b(?:watches?|watched|watching) (?:the |a )?(?:television|TV)\b/i.test(line.text)&&!nonLiteral(line.text)&&stage.props.some(p=>p[0]==="television");if(watchingTV){setAction("look");a.lookAt="television";}if(Object.hasOwn(CLIPS,intent)&&!recipe)setAction(intent);if(["run","stairs_up","stairs_down","carry"].includes(intent)&&line.destination){require(stage.slots[line.destination],"Unknown destination");require(existing[a.id]!==line.destination,"Movement requires distinct destination");require(beats.some(b=>narrativeLocation(b.location,b.narrativeVisual)===scope&&b.actors.some(x=>x.id===a.id)),"Movement requires established starting position");a.slot=line.destination;a.move=stage.routes?.[intent]?{route:intent}:line.obstacles?.length?{avoid:true}:true;existing[a.id]=a.slot;}if(["carry","lift_box","lower_box"].includes(intent)){require(line.asset,"Load action requires asset");const obj=prop("featured_load",line.asset,{holder:a.id,side:"both",...(line.load||{})});if(intent!=="carry")require(line.load?.tracks?.holder,"Lift/lower requires authored holder timing");}
   if(intent==="sit"){setAction("sit");const seats=stage.props.filter(p=>stage.anchors?.[p[0]]?.seatAnchor||["prop_chair","prop_sofa","prop_bench","prop_vehicle_seat"].includes(p[1])).map(p=>({id:p[0],distance:Math.abs(p[2]+p[4]*(stage.anchors?.[p[0]]?.seatAnchor?.[0]??.5)-pos.x)})).filter(p=>p.distance<95).sort((a,b)=>a.distance-b.distance);const seat=line.seat||seats[0]?.id;require(seat,"Seat must be specified or available at sentence "+i);a.seat=seat;}
   if(intent==="walk"){setAction("walk");require(line.destination&&stage.slots[line.destination],"Walking requires destination at sentence "+i);require(!line.actors?.find(p=>p.id===a.id)?.slot||a.slot!==line.destination,"Specify starting position separately");const old=existing[a.id];require(old!==line.destination,"Walking needs distinct start and destination");a.slot=line.destination;a.move=line.obstacles?.length?{avoid:true}:true;existing[a.id]=a.slot; // first occurrence has no previous anchor: explicit tracks provide start
    if(!beats.some(b=>narrativeLocation(b.location,b.narrativeVisual)===scope&&b.actors.some(x=>x.id===a.id)))throw Error("Walking requires a prior establishing sentence for "+a.id);
