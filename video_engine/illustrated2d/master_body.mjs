@@ -19,7 +19,7 @@ function bodyGeometry(a,f){
  const arms={},legs={},head=transform([0,0]);
  for(const side of [-1,1]){
   const name=side<0?"left":"right",shoulder=transform([side*28,49]);let handTarget=transform(a[name+"Hand"]||[side*44,117]);const contact=a[name+"WorldTarget"],weight=clamp(a[name+"ContactWeight"]??0,0,1);if(contact){const local=[(contact[0]-a.x)/(scale*sign),(contact[1]-a.y)/scale];handTarget=handTarget.map((v,i)=>v+(local[i]-v)*weight);}
-  const arm=solveJoint(shoulder,handTarget,39,40,-side);
+  const arm=solveJoint(shoulder,handTarget,39,40,a[name+"ElbowBend"]===1?1:a[name+"ElbowBend"]===-1?-1:-side);
   arms[name]={start:shoulder,joint:arm.joint,end:arm.end,world:world(arm.end),curl:Math.max(0,Math.min(1,a[name+"FingerCurl"]??(.38+.24*Math.sin(f/37+(side===1?1.4:0))))),grip:a[name+"Grip"]||(a.action==="point"&&side===1?"point":(side===1&&["phone","drink","radio","write","receive","offer","open","drive"].includes(a.action)||a.action==="drive"?"grip":"relaxed"))};
   let foot=a[name+"Foot"]||[side*18+sit*25,201]; 
   if(walking&&!sit&&a.gait){foot=gaitFoot(a,name,f).local;}else if(walking&&!sit){
