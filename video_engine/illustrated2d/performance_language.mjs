@@ -2,14 +2,14 @@ function gesturePose(a,f){
  const action=a.action||"idle",t=Math.max(0,(f-(a.actionStart??0))/30),speed=a.actionSpeed??1;
  const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
  const idle={leftHand:[-44,118],rightHand:[44,118],headTilt:0};
- const targets={shrug:{leftHand:[-78,54],rightHand:[78,54],headTilt:-6},celebrate:{leftHand:[-58,-2],rightHand:[58,-2],headTilt:-4,expression:"smile"},despair:{leftHand:[-21,14],rightHand:[21,14],headTilt:12,expression:"sad"},drink:{rightHand:[19,18],headTilt:-7},wave:{rightHand:[56,10]},radio:{rightHand:[22,38],headTilt:5},drive:{leftHand:[-26,78],rightHand:[26,78],headTilt:0,seated:true},wait:{leftHand:[-26,111],rightHand:[26,111],headTilt:7,seated:true}};
+ const targets={shrug:{leftHand:[-78,54],rightHand:[78,54],headTilt:-6},celebrate:{leftHand:[-58,-2],rightHand:[58,-2],headTilt:-4,expression:"smile"},despair:{leftHand:[-21,14],rightHand:[21,14],headTilt:12,expression:"sad"},drink:{rightHand:[19,18],headTilt:-7},wave:{rightHand:[56,10]},radio:{rightHand:[22,38],headTilt:5},drive:{leftHand:[-26,78],rightHand:[26,78],headTilt:0,seated:true},wait:a.seated||a.seat?{leftHand:[-26,111],rightHand:[26,111],headTilt:7,seated:true}:{leftHand:[-43,117],rightHand:[43,117],headTilt:2}};
  const goal=targets[action];if(!goal)return null;
  const p={...a},ramp=ease(t*3*speed),release=Number.isFinite(a.actionDuration)?ease(Math.max(0,a.actionDuration-t)*4):1,k=ramp*release;
  for(const [key,def] of Object.entries(idle)){if(a[key]!==undefined)continue;const end=goal[key]??def;p[key]=Array.isArray(end)?def.map((x,i)=>x+(end[i]-x)*k):def+(end-def)*k;}
  if(action==="wave"&&a.rightHand===undefined)p.rightHand=[p.rightHand[0]+Math.sin(t*10)*9*k,p.rightHand[1]];
  if(action==="radio"&&a.talk===undefined)p.talk=.2+.65*Math.abs(Math.sin(t*11));
  if(goal.expression&&a.expression===undefined)p.expression=goal.expression;
- if(goal.seated)p.seated=true;
+ if(goal.seated&&a.seated!==false)p.seated=true;
  return p;
 }
 
