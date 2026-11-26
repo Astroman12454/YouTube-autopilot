@@ -1,5 +1,5 @@
 {
-  "script": "camera-warning",
+  "script": "mirror-delay",
   "confirm": "INICIAR",
   "publish": false
 }
