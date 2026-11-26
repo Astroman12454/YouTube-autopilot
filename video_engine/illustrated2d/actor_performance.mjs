@@ -20,6 +20,7 @@ function actorPerformance(actors,layers,frame,dialogue){
    p.talk=amp;p.speechActive=true;p.mouthRound=clamp(cue.round?.[k]??.3);
    // Speech-driven emphasis without overriding authored pose, contact or grip.
    if(a.secondaryMotion!==false&&!a.tracks?.headTilt)p.headTilt=(p.headTilt||0)+(amp-before)*2.4;
+   if(a.adultAnatomy&&a.secondaryMotion!==false&&!a.tracks?.gazeY)p.gazeY=clamp((p.gazeY??0)+(before-amp)*.08,-1,1);
    if(a.secondaryMotion!==false&&!a.tracks?.breath)p.breath=(p.breath||0)+amp*.65;
   }else if(a.dialogueOnly||Array.isArray(dialogue)&&(a.action==="talk"||p.talk>0)){p.talk=0;p.speechActive=true;}
   for(const l of layers){if(l.type!=='prop'||l.holder!==a.id||l.side!=='both'||!l.rigidGrip||!l.gripPoints)continue;const solved=solveRigidGrip(l,p,frame,bodyGeometry);if(!solved)continue;for(const side of ['left','right']){p[side+'WorldTarget']=solved[side];p[side+'ContactWeight']=1;p[side+'Grip']='grip';}}
