@@ -1,0 +1,246 @@
+{
+  "id": "case-file-simulation",
+  "cast": {
+    "viewer": "analyst",
+    "detective": "detective",
+    "friend": "friend"
+  },
+  "resources": {
+    "case_file": {
+      "type": "document",
+      "title": "CASE FILE",
+      "lines": [
+        "SUBJECT: YOU",
+        "ADDRESS: YOUR HOME",
+        "INTERVIEW REQUEST"
+      ]
+    },
+    "statements": {
+      "type": "document",
+      "title": "WITNESS STATEMENTS",
+      "lines": [
+        "STATEMENT 01",
+        "SIGNED: YOUR NAME",
+        "",
+        "STATEMENT 02",
+        "SIGNED: YOUR NAME"
+      ]
+    }
+  },
+  "lines": [
+    {
+      "text": "What if you found your own name in a detective's case file?",
+      "stage": "study",
+      "subject": "viewer",
+      "intent": "inspect",
+      "asset": "case_file",
+      "narrativeBeat": {
+        "kind": "hook"
+      },
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "doubt"
+        }
+      ],
+      "audio": {
+        "mood": "mystery"
+      },
+      "frames": 120
+    },
+    {
+      "text": "You examine the file. Your address is printed beneath your name.",
+      "stage": "study",
+      "subject": "viewer",
+      "intent": "inspect",
+      "asset": "case_file",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "shock"
+        }
+      ],
+      "narrativeBeat": {
+        "kind": "reveal"
+      },
+      "audio": {
+        "mood": "uneasy"
+      },
+      "frames": 110
+    },
+    {
+      "text": "Your phone rings, and a detective asks to speak with you.",
+      "stage": "study",
+      "subject": "viewer",
+      "intent": "phone",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "fear"
+        }
+      ],
+      "audio": {
+        "mood": "tension"
+      },
+      "frames": 110
+    },
+    {
+      "text": "At the station, you wait outside the interview room.",
+      "stage": "hallway",
+      "subject": "viewer",
+      "intent": "wait",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "doubt"
+        }
+      ],
+      "audio": {
+        "mood": "uneasy"
+      },
+      "frames": 90
+    },
+    {
+      "text": "The detective tells you that you are not a suspect.",
+      "stage": "interview",
+      "subject": "detective",
+      "other": "viewer",
+      "intent": "conversation",
+      "actors": [
+        {
+          "id": "detective",
+          "slot": "left",
+          "expression": "neutral"
+        },
+        {
+          "id": "viewer",
+          "slot": "right",
+          "expression": "fear"
+        }
+      ],
+      "audio": {
+        "mood": "uneasy"
+      },
+      "frames": 100
+    },
+    {
+      "text": "Instead, someone has been using your name to give false statements.",
+      "stage": "interview",
+      "subject": "viewer",
+      "intent": "reaction",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "right",
+          "expression": "shock"
+        },
+        {
+          "id": "detective",
+          "slot": "left",
+          "action": "listen"
+        }
+      ],
+      "narrativeBeat": {
+        "kind": "reveal"
+      },
+      "audio": {
+        "mood": "reveal"
+      },
+      "frames": 110
+    },
+    {
+      "text": "He shows you two statements, both signed with your name.",
+      "stage": "interview",
+      "subject": "detective",
+      "intent": "inspect",
+      "asset": "statements",
+      "actors": [
+        {
+          "id": "detective",
+          "slot": "left",
+          "expression": "focus"
+        },
+        {
+          "id": "viewer",
+          "slot": "right",
+          "action": "listen",
+          "expression": "doubt"
+        }
+      ],
+      "audio": {
+        "mood": "tension"
+      },
+      "frames": 100
+    },
+    {
+      "text": "Then he shows you a photograph of the person who came in.",
+      "stage": "interview",
+      "subject": "viewer",
+      "intent": "inspect",
+      "asset": "prop_photo",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "right",
+          "expression": "fear"
+        },
+        {
+          "id": "detective",
+          "slot": "left",
+          "action": "listen"
+        }
+      ],
+      "narrativeBeat": {
+        "kind": "uncertainty"
+      },
+      "audio": {
+        "mood": "mystery"
+      },
+      "frames": 120
+    },
+    {
+      "text": "It's your best friend, smiling at the camera.",
+      "stage": "street",
+      "subject": "friend",
+      "intent": "establish",
+      "actors": [
+        {
+          "id": "friend",
+          "slot": "center",
+          "action": "idle",
+          "expression": "smile"
+        }
+      ],
+      "lighting": {
+        "key": "#c4cde0",
+        "strength": 0.26
+      },
+      "audio": {
+        "mood": "reveal"
+      },
+      "frames": 80
+    },
+    {
+      "text": "Would you call your friend, or let the detective explain first?",
+      "stage": "interview",
+      "intent": "decision",
+      "graphic": {
+        "kind": "decision",
+        "title": "WHAT WOULD YOU DO?",
+        "options": [
+          "CALL YOUR FRIEND",
+          "LISTEN TO THE DETECTIVE"
+        ],
+        "footer": "FICTIONAL SCENARIO"
+      },
+      "audio": {
+        "mood": "mystery"
+      },
+      "frames": 110
+    }
+  ]
+}

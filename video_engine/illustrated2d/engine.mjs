@@ -17,7 +17,7 @@ import {poseActor,drawIllustratedActor} from './rig.mjs';
 // ORYNAX illustrated 2D scene compositor. Original art, no WebGL. Coordinates are independent of the camera.
 function clamp(n,a=0,b=1){return Math.min(b,Math.max(a,n))}
 
-function sample(keys,f,def){if(!keys?.length)return def; if(f<=keys[0].f)return keys[0].v;if(f>=keys.at(-1).f)return keys.at(-1).v;const i=keys.findIndex(k=>k.f>f),a=keys[i-1],b=keys[i];let t=(f-a.f)/(b.f-a.f);if(a.ease==="hold")t=0;else if(a.ease!=="linear")t=t*t*(3-2*t);if(typeof a.v==="number"&&typeof b.v==="number")return a.v+(b.v-a.v)*t;if(Array.isArray(a.v)&&Array.isArray(b.v)&&a.v.length===b.v.length)return a.v.map((v,j)=>v+(b.v[j]-v)*t);return a.v}
+function sample(keys,f,def){if(!keys?.length)return def; if(f<=keys[0].f)return keys[0].v;if(f>=keys.at(-1).f)return keys.at(-1).v;let lo=1,hi=keys.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(keys[mid].f>f)hi=mid;else lo=mid+1;}const i=lo,a=keys[i-1],b=keys[i];let t=(f-a.f)/(b.f-a.f);if(a.ease==="hold")t=0;else if(a.ease!=="linear")t=t*t*(3-2*t);if(typeof a.v==="number"&&typeof b.v==="number")return a.v+(b.v-a.v)*t;if(Array.isArray(a.v)&&Array.isArray(b.v)&&a.v.length===b.v.length)return a.v.map((v,j)=>v+(b.v[j]-v)*t);return a.v}
 
 function at(item,f){const o={...item};for(const [name,keys] of Object.entries(item.tracks||{}))o[name]=sample(keys,f,item[name]);return o}
 
