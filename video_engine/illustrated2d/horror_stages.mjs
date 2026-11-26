@@ -67,6 +67,33 @@ function horrorStages(lib){
  set("horror_kitchen",kitchen,[],["left","right"]);lib.sets.horror_kitchen.focus.sink=[122,465,2.4];lib.sets.horror_kitchen.focus.window=[473,231,2.05];
  const street=R(0,0,576,1024,"#151d23")+R(0,0,576,610,"#27343b")+R(0,101,163,509,"#263137")+R(179,44,220,565,"#30393e")+R(413,124,163,486,"#202b31")+Array.from({length:4},(_,i)=>R(32,153+i*94,91,57,"#17262e")+R(222,94+i*103,125,61,i===1?"#706b50":"#1b2a31")+R(446,180+i*89,92,52,"#15242c")).join("")+R(0,612,576,95,"#3d4647")+R(0,705,576,319,"#222c32")+R(0,702,576,5,"#6c7472")+R(86,192,7,441,"#151d20")+R(49,186,83,14,"#777d70",4)+P("M51 200H129L220 705H0Z","#b6ad7e12")+P("M0 829H576","none","#737b7550",3)+Array.from({length:5},(_,i)=>R(15+i*126,910,61,4,"#88918a66")).join("");
  set("horror_street",street,[],["left","right"]);lib.sets.horror_street.focus.lamp=[86,270,1.65];
+ // Calibrate each set in world units. The adult rig extends from roughly
+ // -22 to +208 relative to its head anchor, including shoes. A standard
+ // 2.05 m doorway of 496 units implies a 1.75 m adult about 423 units tall.
+ // A slot specifies a floor contact, not an arbitrary head coordinate.
+ const standing=(x,ground,scale)=>({x,y:ground-208*scale,scale,groundY:ground});
+ const calibrated={
+  horror_bedroom:{ground:715,scale:1.85,x:[116,288,460]},
+  horror_closet:{ground:715,scale:1.85,x:[116,288,460]},
+  horror_hall:{ground:704,scale:1.87,x:[116,288,460]},
+  horror_entry:{ground:705,scale:1.94,x:[116,288,460]},
+  horror_study:{ground:795,scale:1.84,x:[116,288,460]},
+  horror_stairs:{ground:755,scale:1.78,x:[116,288,460]},
+  horror_bathroom:{ground:794,scale:1.84,x:[116,288,460]},
+  horror_platform:{ground:727,scale:1.75,x:[116,288,460]},
+  horror_train:{ground:684,scale:1.73,x:[116,288,460]},
+  horror_train_dark:{ground:684,scale:1.73,x:[116,288,460]},
+  horror_living_room:{ground:715,scale:1.85,x:[116,288,460]},
+  horror_kitchen:{ground:726,scale:1.87,x:[116,288,460]},
+  horror_street:{ground:773,scale:1.52,x:[116,288,460]}
+ };
+ for(const [id,q] of Object.entries(calibrated)){
+  const st=lib.sets[id];if(!st)throw Error("Missing calibrated set "+id);
+  for(const [i,key] of ["left","center","right"].entries())st.slots[key]=standing(q.x[i],q.ground,q.scale);
+  st.humanScale={ground:q.ground,scale:q.scale,height:230*q.scale};
+ }
+ // The closet interior is a recessed plane and has its own floor.
+ lib.sets.horror_closet.slots.closet=standing(437,638,1.56);
  return lib;
 }
 export {horrorStages};
