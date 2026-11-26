@@ -18,6 +18,7 @@ function actorPerformance(actors,layers,frame,dialogue){
   if(cue){const k=frame-cue.from;p.talk=clamp(cue.amplitude[k]||0);p.speechActive=true;p.mouthRound=clamp(cue.round?.[k]??.3);}
   else if(a.dialogueOnly){p.talk=0;p.speechActive=true;}
   for(const l of layers){if(l.type!=='prop'||l.holder!==a.id||l.side!=='both'||!l.rigidGrip||!l.gripPoints)continue;const solved=solveRigidGrip(l,p,frame,bodyGeometry);if(!solved)continue;for(const side of ['left','right']){p[side+'WorldTarget']=solved[side];p[side+'ContactWeight']=1;p[side+'Grip']='grip';}}
+  if(a.frontFacing){p.view="front";p.yaw=0;p.headYaw=0;p.gazeX=clamp(p.gazeX??0,-.45,.45);p.gazeY=clamp(p.gazeY??0,-.5,.5);}
   return p;
  });
 }
