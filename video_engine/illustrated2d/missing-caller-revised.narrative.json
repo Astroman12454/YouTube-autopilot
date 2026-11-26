@@ -1,0 +1,241 @@
+{
+  "id": "missing-caller-orynax-02-en",
+  "cast": {
+    "viewer": "analyst",
+    "friend": "friend",
+    "detective": "detective"
+  },
+  "resources": {
+    "viewer_photo": {
+      "type": "photo",
+      "subject": "viewer",
+      "caption": "THE PHOTOGRAPH",
+      "detail": "Fictional reconstruction",
+      "expression": "neutral"
+    },
+    "locker_note": {
+      "type": "document",
+      "style": "letter",
+      "title": "THE NOTE",
+      "lines": [
+        "Locker nineteen.",
+        "Midnight.",
+        "Come alone."
+      ],
+      "footer": "FICTIONAL DOCUMENT"
+    },
+    "locker_report": {
+      "type": "document",
+      "style": "report",
+      "title": "MISSING PERSON REPORT",
+      "lines": [
+        "Date: November 26, 2016",
+        "Personal items: Locker 19",
+        "Case: Unresolved"
+      ],
+      "footer": "FICTIONAL DOCUMENT"
+    }
+  },
+  "lines": [
+    {
+      "text": "What if your friend called you ten years after he vanished?",
+      "stage": "bedroom_night",
+      "location": "home_bedroom",
+      "intent": "phone",
+      "frames": 110,
+      "subject": "viewer",
+      "callDirection": "incoming",
+      "actors": [
+        {
+          "id": "viewer",
+          "expression": "shock"
+        }
+      ]
+    },
+    {
+      "text": "He whispers one phrase: 'Check the envelope outside.' Then silence.",
+      "stage": "bedroom_night",
+      "location": "home_bedroom",
+      "intent": "reaction",
+      "frames": 100,
+      "subject": "viewer",
+      "expression": "doubt"
+    },
+    {
+      "text": "You step into the hallway. An envelope lies by the door.",
+      "stage": "hallway",
+      "location": "home_hall",
+      "intent": "room_entry",
+      "frames": 110,
+      "subject": "viewer",
+      "portal": {
+        "edge": "left"
+      },
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center"
+        }
+      ],
+      "props": [
+        {
+          "id": "envelope_on_floor",
+          "asset": "prop_letter",
+          "x": 440,
+          "y": 718,
+          "w": 45,
+          "h": 58,
+          "angle": 70,
+          "depth": 1
+        }
+      ]
+    },
+    {
+      "text": "Inside is a photograph of you, not your missing friend.",
+      "stage": "study",
+      "location": "home_study",
+      "intent": "inspect",
+      "frames": 100,
+      "subject": "viewer",
+      "asset": "viewer_photo",
+      "expression": "shock"
+    },
+    {
+      "text": "A handwritten note says: 'Locker nineteen. Midnight. Come alone.'",
+      "stage": "study",
+      "location": "home_study",
+      "intent": "read",
+      "frames": 90,
+      "subject": "viewer",
+      "asset": "locker_note"
+    },
+    {
+      "text": "Instead, you take the clues to the police.",
+      "stage": "hallway",
+      "location": "home_hall",
+      "intent": "room_exit",
+      "frames": 80,
+      "subject": "viewer",
+      "portal": {
+        "edge": "right"
+      },
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center"
+        }
+      ]
+    },
+    {
+      "text": "The detective writes down the locker number.",
+      "stage": "interview",
+      "location": "police_interview",
+      "intent": "write",
+      "frames": 70,
+      "subject": "detective",
+      "actors": [
+        {
+          "id": "detective",
+          "slot": "left"
+        },
+        {
+          "id": "viewer",
+          "slot": "right"
+        }
+      ]
+    },
+    {
+      "text": "He checks the report filed when your friend vanished.",
+      "stage": "interview",
+      "location": "police_interview",
+      "intent": "read",
+      "frames": 90,
+      "subject": "detective",
+      "asset": "locker_report",
+      "actors": [
+        {
+          "id": "detective",
+          "slot": "left"
+        },
+        {
+          "id": "viewer",
+          "slot": "right"
+        }
+      ]
+    },
+    {
+      "text": "Locker nineteen held your friend's belongings. The date matches.",
+      "stage": "interview",
+      "location": "police_interview",
+      "intent": "read",
+      "frames": 90,
+      "subject": "detective",
+      "asset": "locker_report",
+      "actors": [
+        {
+          "id": "detective",
+          "slot": "left"
+        },
+        {
+          "id": "viewer",
+          "slot": "right"
+        }
+      ]
+    },
+    {
+      "text": "You arrive at the station's locker room just before midnight.",
+      "stage": "locker_room",
+      "location": "station_lockers",
+      "intent": "establish",
+      "frames": 100,
+      "subject": "viewer",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center",
+          "action": "listen"
+        }
+      ]
+    },
+    {
+      "text": "You check your watch. The locker room is empty.",
+      "stage": "locker_room",
+      "location": "station_lockers",
+      "intent": "check_watch",
+      "frames": 90,
+      "subject": "viewer",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center"
+        }
+      ]
+    },
+    {
+      "text": "Your phone rings again. This time the voice is yours.",
+      "stage": "locker_room",
+      "location": "station_lockers",
+      "intent": "phone",
+      "frames": 100,
+      "subject": "viewer",
+      "callDirection": "incoming",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center",
+          "expression": "shock"
+        }
+      ]
+    },
+    {
+      "text": "Would you stay to find out why?",
+      "stage": "locker_room",
+      "location": "station_lockers",
+      "intent": "reaction",
+      "frames": 70,
+      "subject": "viewer",
+      "expression": "fear"
+    }
+  ],
+  "frontFacing": true
+}
