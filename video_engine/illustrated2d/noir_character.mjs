@@ -1,6 +1,6 @@
 // Adult illustrated portraits: curved anatomical landmarks, layered tonal planes and individual identity.
 function drawNoirHead(g,a,c,f,faceState){
- const s=faceState(a,c,f),fear=['fear','shock'].includes(a.expression),cold=a.uncanny===true,smile=a.expression==='smile',age=c.ageDetail||0,seed=c.seed||1;
+ const s=faceState(a,c,f),fear=s.open>1.17||['fear','shock'].includes(a.expression)&&!(a.expressionMix>.8),cold=a.uncanny===true,smile=s.curve>.43,age=c.ageDetail||0,seed=c.seed||1;
  const skin=c.skin||'#a5988b',shade=c.shade||'#625952',ink='#171a1c',hair=c.hair||'#202224';
  const M=(...v)=>['moveTo',...v],L=(...v)=>['lineTo',...v],Q=(...v)=>['quadraticCurveTo',...v],B=(...v)=>['bezierCurveTo',...v],Z=['closePath'];
  const path=(steps,fill,stroke=null,w=.65)=>{g.beginPath();for(const [k,...v] of steps)g[k](...v);if(fill){g.fillStyle=fill;g.fill();}if(stroke){g.strokeStyle=stroke;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.stroke();}};
