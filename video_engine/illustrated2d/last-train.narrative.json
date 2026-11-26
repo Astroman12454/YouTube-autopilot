@@ -1,0 +1,312 @@
+{
+  "id": "last-train-orynax-01-en",
+  "visualStyle": "noir",
+  "frontFacing": true,
+  "retimeAuthored": true,
+  "cast": {
+    "viewer": "analyst",
+    "woman": "witness",
+    "man": "relative"
+  },
+  "resources": {
+    "train_ticket": {
+      "type": "document",
+      "style": "report",
+      "title": "LAST TRAIN",
+      "lines": [
+        "PASSENGERS: 1",
+        "DESTINATION: NOWHERE",
+        "DATE: TOMORROW"
+      ],
+      "footer": "ONE WAY ONLY"
+    }
+  },
+  "lines": [
+    {
+      "text": "What if you took the last train home, and nobody on board was breathing?",
+      "stage": "horror_train",
+      "location": "train",
+      "intent": "establish",
+      "frames": 140,
+      "stageMotion": false,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "doubt"
+        },
+        {
+          "id": "man",
+          "slot": "center",
+          "expression": "focus",
+          "secondaryMotion": false,
+          "microExpression": false
+        },
+        {
+          "id": "woman",
+          "slot": "right",
+          "expression": "focus",
+          "secondaryMotion": false,
+          "microExpression": false
+        }
+      ],
+      "audio": {
+        "mood": "uneasy",
+        "ambience": "station",
+        "ambientGain": 0.8,
+        "musicGain": 0.9
+      },
+      "sounds": [
+        {
+          "type": "train_roll",
+          "frame": 4,
+          "gain": 0.8
+        }
+      ],
+      "narrativeBeat": {
+        "kind": "hook"
+      },
+      "scoreReveal": true
+    },
+    {
+      "text": "The woman across from you stares without blinking. Her lips barely move.",
+      "stage": "horror_train",
+      "location": "train",
+      "intent": "establish",
+      "frames": 120,
+      "stageMotion": false,
+      "actors": [
+        {
+          "id": "woman",
+          "slot": "right",
+          "expression": "focus",
+          "secondaryMotion": false,
+          "microExpression": false,
+          "uncanny": true,
+          "action": "listen"
+        }
+      ],
+      "audio": {
+        "mood": "tension",
+        "ambientGain": 0.45,
+        "musicGain": 0.85
+      }
+    },
+    {
+      "text": "She whispers, 'Whatever happens, don't look at the man next to me.'",
+      "stage": "horror_train",
+      "location": "train",
+      "intent": "conversation",
+      "frames": 120,
+      "stageMotion": false,
+      "subject": "woman",
+      "other": "viewer",
+      "actors": [
+        {
+          "id": "woman",
+          "slot": "right",
+          "expression": "fear",
+          "secondaryMotion": false,
+          "microExpression": false
+        },
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "doubt"
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.2
+      },
+      "voiceTreatment": "whisper",
+      "holdFrames": 10
+    },
+    {
+      "text": "But you look. He's smiling. His eyes never move.",
+      "stage": "horror_train",
+      "location": "train",
+      "intent": "reaction",
+      "frames": 90,
+      "stageMotion": false,
+      "subject": "man",
+      "actors": [
+        {
+          "id": "man",
+          "slot": "center",
+          "expression": "smile",
+          "secondaryMotion": false,
+          "microExpression": false,
+          "uncanny": true,
+          "action": "idle"
+        }
+      ],
+      "sounds": [
+        {
+          "type": "heartbeat",
+          "frame": 24,
+          "gain": 0.7
+        }
+      ],
+      "audio": {
+        "mood": "reveal",
+        "ambientGain": 0.15,
+        "musicGain": 0.9
+      },
+      "scoreReveal": true,
+      "holdFrames": 18
+    },
+    {
+      "text": "The lights go out. For a moment, you hear something breathing beside you.",
+      "stage": "horror_train_dark",
+      "location": "train",
+      "intent": "establish",
+      "frames": 130,
+      "stageMotion": false,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "shock",
+          "action": "listen"
+        }
+      ],
+      "sounds": [
+        {
+          "type": "switch",
+          "frame": 3,
+          "gain": 0.8
+        },
+        {
+          "type": "breath",
+          "frame": 36,
+          "gain": 0.9,
+          "pan": 0.65
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.08,
+        "editEffects": false
+      },
+      "holdFrames": 22
+    },
+    {
+      "text": "When the lights return, the carriage is empty. Except for a ticket in your hand.",
+      "stage": "horror_train",
+      "location": "train",
+      "intent": "read",
+      "frames": 150,
+      "stageMotion": false,
+      "subject": "viewer",
+      "asset": "train_ticket",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "fear"
+        }
+      ],
+      "sounds": [
+        {
+          "type": "switch",
+          "frame": 2,
+          "gain": 0.6
+        }
+      ],
+      "audio": {
+        "mood": "uneasy",
+        "ambientGain": 0.6,
+        "musicGain": 0.65
+      }
+    },
+    {
+      "text": "One passenger. Destination: nowhere. The ticket is dated tomorrow.",
+      "stage": "horror_train",
+      "location": "train",
+      "intent": "read",
+      "frames": 90,
+      "stageMotion": false,
+      "subject": "viewer",
+      "asset": "train_ticket",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "shock"
+        }
+      ],
+      "audio": {
+        "mood": "reveal",
+        "ambientGain": 0.15,
+        "musicGain": 0.6
+      },
+      "scoreReveal": true,
+      "holdFrames": 14
+    },
+    {
+      "text": "You hear the woman behind you again. This time, her voice is different.",
+      "stage": "horror_train",
+      "location": "train",
+      "intent": "conversation",
+      "frames": 130,
+      "stageMotion": false,
+      "subject": "woman",
+      "other": "viewer",
+      "actors": [
+        {
+          "id": "woman",
+          "slot": "right",
+          "expression": "smile",
+          "secondaryMotion": false,
+          "microExpression": false,
+          "uncanny": true
+        },
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "shock"
+        }
+      ],
+      "sounds": [
+        {
+          "type": "room_creak",
+          "frame": 8,
+          "gain": 0.75
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.12,
+        "editEffects": false
+      }
+    },
+    {
+      "text": "Don't look at the man. You're the man.",
+      "stage": "horror_train",
+      "location": "train",
+      "intent": "reaction",
+      "frames": 80,
+      "stageMotion": false,
+      "subject": "woman",
+      "actors": [
+        {
+          "id": "woman",
+          "slot": "right",
+          "expression": "smile",
+          "secondaryMotion": false,
+          "microExpression": false,
+          "uncanny": true,
+          "action": "talk"
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.04,
+        "editEffects": false
+      },
+      "voiceTreatment": "whisper",
+      "holdFrames": 38
+    }
+  ]
+}
