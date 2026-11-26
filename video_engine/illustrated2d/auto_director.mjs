@@ -43,6 +43,11 @@ function automaticActionWord(line,intent){
  const w=matches[0];if(words.filter(q=>q.word===w.word).length!==1)return null;
  return {phrase:w.word};
 }
+function phoneHand(u){
+ const k=Math.max(0,Math.min(1,u)),t=k*k*(3-2*k),rad=Math.PI/180;
+ const upper=(10+65*t)*rad,fore=(25+180*t)*rad;
+ return [28+39*Math.sin(upper)+40*Math.sin(fore),49+39*Math.cos(upper)+40*Math.cos(fore)];
+}
 function phoneDirection(line){
  if(line.callDirection==="incoming"||line.callDirection==="outgoing"||line.callDirection==="unknown")return line.callDirection;
  if(/\b(?:answers?|answered) (?:the|a|his|her|your) (?:phone|call)\b/i.test(line.text))return "incoming";
@@ -71,7 +76,7 @@ function directNarrative(script,art,stages){
    require(cast[p.id]&&!actors.some(a=>a.id===p.id),"Invalid cast at sentence "+i);
    const old=existing[p.id],pref=p.slot||old||(intent==="drive"&&p.id===primary&&stage.slots.left?"left":participants.length===1?"center":j===0?"left":j===1?"right":"center"),reserved=new Set(participants.filter(q=>q.id!==p.id).map(q=>q.slot||existing[q.id]).filter(Boolean)),slot=stage.slots[pref]&&!used.has(pref)&&(!reserved.has(pref)||p.slot||old)?pref:Object.keys(stage.slots).find(k=>!used.has(k)&&!reserved.has(k));
    require(slot,"No available stage anchor at sentence "+i);require(!old||old===slot||p.move||intent==="walk"||intent==="room_entry"||intent==="room_exit","Unexplained relocation at sentence "+i);
-   used.add(slot);existing[p.id]=slot;const key=scope+"/"+p.id,oldDirection=orientations.get(key);const facing=p.facing??(oldDirection?.facing??(participants.length>1?(stage.slots[slot].x<=288?1:-1):1)),view=p.view||(participants.length>1?"threeQuarter":oldDirection?.view||"front");orientations.set(key,{facing,view});actors.push({...p,slot,action:p.action||"listen",expression:p.expression||"neutral",facing,view});
+   used.add(slot);existing[p.id]=slot;const key=scope+"/"+p.id,oldDirection=orientations.get(key);const frontFacing=p.frontFacing??(script.frontFacing!==false&&(!p.view||p.view==="front")),facing=p.facing??(frontFacing?1:(oldDirection?.facing??(participants.length>1?(stage.slots[slot].x<=288?1:-1):1))),view=p.view||(frontFacing?"front":participants.length>1?"threeQuarter":oldDirection?.view||"front");orientations.set(key,{facing,view});actors.push({...p,slot,action:p.action||"listen",expression:p.expression||"neutral",facing,view,frontFacing});
   }
   locations.set(scope,existing);
   const a=actors.find(p=>p.id===primary),other=actors.find(p=>p.id===secondary);
@@ -92,8 +97,10 @@ function directNarrative(script,art,stages){
    // Footfall cues are derived from the authored walk cycle in compileFilm.
   }
   if(intent==="phone"){setAction("phone");const pickup=line.actionWord!==undefined?resolveWordCue(line,line.actionWord):Math.min(n-5,Math.max(8,Math.round(n*.25))),lift=Math.min(n-1,pickup+12),sign=a.facing===-1?-1:1,s=a.scale||pos.scale;
-   if(line.actionWord!==undefined&&(pickup<2||pickup>n-5))throw Error("Phone cue needs time before and after pickup");const point=[pos.x+sign*s*48,pos.y+s*112];prop("featured_phone","prop_phone",{x:point[0],y:point[1],tracks:{holder:[{f:0,v:null,ease:"hold"},{f:pickup,v:a.id}]}});
-   a.contacts=[{side:"right",target:point,from:0,to:lift,fadeIn:pickup,fadeOut:lift-pickup,grip:"grip"}];a.tracks={...(a.tracks||{}),rightHand:[{f:0,v:[48,112]},{f:pickup,v:[48,112]},{f:lift,v:[43,5]}]};const direction=phoneDirection(line);if(direction==="incoming"&&pickup>0)sounds.push({type:"ring",frame:0,durationFrames:pickup,source:primary});sound("lift",pickup);insert="featured_phone";
+   if(line.actionWord!==undefined&&(pickup<2||pickup>n-5))throw Error("Phone cue needs time before and after pickup");const begin=phoneHand(0),gripAnchor=[0,.24],point=[pos.x+sign*s*begin[0],pos.y+s*begin[1]-51*gripAnchor[1]];
+   prop("featured_phone","prop_phone",{x:point[0],y:point[1],side:"right",gripAnchor,tracks:{holder:[{f:0,v:null,ease:"hold"},{f:pickup,v:a.id}]}});
+   a.frontFacing=true;a.view="front";a.bodyLean=0;a.breath=0;a.rightElbowBend=1;a.rightGrip="grip";
+   a.tracks={...(a.tracks||{}),rightHand:[{f:0,v:begin},{f:pickup,v:begin},...Array.from({length:lift-pickup},(_,i)=>({f:pickup+i+1,v:phoneHand((i+1)/(lift-pickup)),ease:"linear"}))]};const direction=phoneDirection(line);if(direction==="incoming"&&pickup>0)sounds.push({type:"ring",frame:0,durationFrames:pickup,source:primary});sound("lift",pickup);insert="featured_phone";
   }
   if(["read","write","drink","inspect"].includes(intent)){setAction(intent);let asset=line.asset||({read:"prop_letter",write:"prop_pen",drink:"prop_mug",inspect:"prop_photo"}[intent]);const resource=script.resources?.[asset],evidence=["document","photo"].includes(resource?.type);insert=prop(line.objectId||"featured_object",asset,{holder:a.id,...(line.portable?{portable:true,persistent:true}:{}),...(evidence?{w:60,h:80,angle:0,side:"right",gripAnchor:[-.32,.42]}:{})});if(evidence&&["read","inspect"].includes(intent)&&!a.tracks?.rightHand&&!a.contacts?.length&&!a.actionSequence){a.tracks={...a.tracks,rightHand:[{f:0,v:[30,82]},{f:Math.min(n-1,12),v:[54,63]}].filter((q,i,ks)=>!i||q.f>ks[i-1].f)};}if(intent==="write"){const phaseRate=2*Math.PI*1.5*(a.actionSpeed??1)/30,period=Math.max(4,Math.round(2*Math.PI/phaseRate));for(let f=Math.max(1,Math.round(period*.25));f<n;f+=period)sound("pen",f);}if(intent==="read"||intent==="inspect")sound("paper",Math.min(8,n-1));if(intent==="drink")sound("sip",Math.min(n-1,Math.round(n*.45)));}
   const transfers=[];
