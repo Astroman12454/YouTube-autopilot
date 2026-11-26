@@ -1,0 +1,462 @@
+{
+  "id": "behind-you-orynax-01-en",
+  "visualStyle": "horror",
+  "frontFacing": true,
+  "cast": {
+    "viewer": "analyst",
+    "double": "analyst",
+    "double_final": "analyst"
+  },
+  "resources": {
+    "warning_note": {
+      "type": "document",
+      "style": "letter",
+      "title": "WARNING",
+      "lines": [
+        "DON'T LOOK",
+        "BEHIND YOU."
+      ],
+      "footer": "FICTIONAL DOCUMENT"
+    },
+    "self_call": {
+      "type": "phone_screen",
+      "caller": "YOUR NAME"
+    }
+  },
+  "lines": [
+    {
+      "text": "What if you woke up at three in the morning and saw yourself standing in your house?",
+      "stage": "horror_bedroom",
+      "location": "bedroom",
+      "intent": "reaction",
+      "frames": 170,
+      "stageMotion": false,
+      "subject": "viewer",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center",
+          "expression": "fear"
+        }
+      ],
+      "sounds": [
+        {
+          "type": "step",
+          "frame": 12,
+          "gain": 0.65,
+          "surface": "wood"
+        },
+        {
+          "type": "breath",
+          "frame": 42,
+          "gain": 0.5
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.32
+      }
+    },
+    {
+      "text": "Something drags its feet across the hallway. You go to look.",
+      "stage": "horror_hall",
+      "location": "hall",
+      "intent": "room_entry",
+      "frames": 110,
+      "stageMotion": false,
+      "subject": "viewer",
+      "portal": {
+        "edge": "left"
+      },
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "fear"
+        }
+      ],
+      "audio": {
+        "mood": "uneasy",
+        "ambientGain": 0.4
+      }
+    },
+    {
+      "text": "A man is waiting in the doorway. He has your face.",
+      "stage": "horror_hall",
+      "location": "hall",
+      "intent": "establish",
+      "frames": 110,
+      "stageMotion": false,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "action": "listen",
+          "expression": "fear"
+        },
+        {
+          "id": "double",
+          "slot": "center",
+          "action": "idle",
+          "expression": "focus",
+          "secondaryMotion": false,
+          "microExpression": false
+        }
+      ],
+      "sounds": [
+        {
+          "type": "heartbeat",
+          "frame": 12,
+          "gain": 0.7
+        }
+      ],
+      "audio": {
+        "mood": "reveal",
+        "musicGain": 0.55
+      }
+    },
+    {
+      "text": "You blink. The doorway is empty.",
+      "stage": "horror_hall",
+      "location": "hall",
+      "intent": "rub_eyes",
+      "frames": 60,
+      "stageMotion": false,
+      "subject": "viewer",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "expression": "shock"
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.15
+      }
+    },
+    {
+      "text": "Then three knocks come from inside your bedroom closet.",
+      "stage": "horror_bedroom",
+      "location": "bedroom",
+      "intent": "reaction",
+      "frames": 90,
+      "stageMotion": false,
+      "subject": "viewer",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center",
+          "expression": "shock"
+        }
+      ],
+      "sounds": [
+        {
+          "type": "knock",
+          "frame": 5,
+          "gain": 0.9
+        },
+        {
+          "type": "knock",
+          "frame": 17,
+          "gain": 0.88
+        },
+        {
+          "type": "knock",
+          "frame": 29,
+          "gain": 0.92
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.2
+      }
+    },
+    {
+      "text": "You slide the closet door open. Something is lying inside.",
+      "stage": "horror_closet",
+      "location": "bedroom",
+      "intent": "establish",
+      "frames": 100,
+      "stageMotion": false,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center",
+          "action": "open",
+          "expression": "fear",
+          "rightElbowBend": 1,
+          "tracks": {
+            "rightHand": [
+              {
+                "f": 0,
+                "v": [
+                  45,
+                  118
+                ]
+              },
+              {
+                "f": 12,
+                "v": [
+                  70,
+                  75
+                ]
+              },
+              {
+                "f": 27,
+                "v": [
+                  80,
+                  76
+                ]
+              },
+              {
+                "f": 40,
+                "v": [
+                  45,
+                  118
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "closet_fixed",
+          "type": "image",
+          "asset": "prop_horror_closet_panel",
+          "x": 440,
+          "y": 204,
+          "w": 86,
+          "h": 438,
+          "depth": 1
+        },
+        {
+          "id": "closet_panel",
+          "type": "image",
+          "asset": "prop_horror_closet_panel",
+          "x": 354,
+          "y": 204,
+          "w": 86,
+          "h": 438,
+          "depth": 0,
+          "tracks": {
+            "x": [
+              {
+                "f": 0,
+                "v": 354
+              },
+              {
+                "f": 12,
+                "v": 354
+              },
+              {
+                "f": 40,
+                "v": 440
+              }
+            ]
+          }
+        },
+        {
+          "id": "note_inside",
+          "type": "image",
+          "asset": "warning_note",
+          "x": 370,
+          "y": 602,
+          "w": 40,
+          "h": 34,
+          "angle": 9,
+          "depth": -1
+        }
+      ],
+      "sounds": [
+        {
+          "type": "drawer_slide",
+          "frame": 12,
+          "gain": 0.85
+        }
+      ],
+      "audio": {
+        "mood": "tension",
+        "musicGain": 0.65
+      }
+    },
+    {
+      "text": "You unfold the note. Don't look behind you.",
+      "stage": "horror_closet",
+      "location": "bedroom",
+      "intent": "read",
+      "frames": 80,
+      "stageMotion": false,
+      "subject": "viewer",
+      "asset": "warning_note",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center",
+          "expression": "fear"
+        }
+      ],
+      "props": [
+        {
+          "id": "closet_fixed",
+          "type": "image",
+          "asset": "prop_horror_closet_panel",
+          "x": 440,
+          "y": 204,
+          "w": 86,
+          "h": 438,
+          "depth": 1
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.12
+      }
+    },
+    {
+      "text": "Your phone starts ringing. The screen shows your own name.",
+      "stage": "horror_closet",
+      "location": "bedroom",
+      "intent": "read",
+      "frames": 100,
+      "stageMotion": false,
+      "subject": "viewer",
+      "asset": "self_call",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center",
+          "expression": "shock"
+        }
+      ],
+      "props": [
+        {
+          "id": "closet_fixed",
+          "type": "image",
+          "asset": "prop_horror_closet_panel",
+          "x": 440,
+          "y": 204,
+          "w": 86,
+          "h": 438,
+          "depth": 1
+        }
+      ],
+      "sounds": [
+        {
+          "type": "ring",
+          "frame": 2,
+          "gain": 0.92,
+          "durationFrames": 45
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.08
+      }
+    },
+    {
+      "text": "You don't answer. The ringing stops. You hear breathing.",
+      "stage": "horror_closet",
+      "location": "bedroom",
+      "intent": "reaction",
+      "frames": 90,
+      "stageMotion": false,
+      "subject": "viewer",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center",
+          "expression": "fear"
+        }
+      ],
+      "props": [
+        {
+          "id": "closet_fixed",
+          "type": "image",
+          "asset": "prop_horror_closet_panel",
+          "x": 440,
+          "y": 204,
+          "w": 86,
+          "h": 438,
+          "depth": 1
+        }
+      ],
+      "sounds": [
+        {
+          "type": "breath",
+          "frame": 26,
+          "gain": 0.85
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.06
+      }
+    },
+    {
+      "text": "A face appears beside yours. It whispers, 'I told you not to look.'",
+      "stage": "horror_closet",
+      "location": "bedroom",
+      "intent": "establish",
+      "frames": 130,
+      "stageMotion": false,
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "center",
+          "action": "listen",
+          "expression": "shock"
+        },
+        {
+          "id": "double_final",
+          "slot": "left",
+          "action": "listen",
+          "expression": "smile",
+          "secondaryMotion": false,
+          "microExpression": false,
+          "tracks": {
+            "opacity": [
+              {
+                "f": 0,
+                "v": 0
+              },
+              {
+                "f": 12,
+                "v": 0
+              },
+              {
+                "f": 24,
+                "v": 1
+              }
+            ]
+          }
+        }
+      ],
+      "props": [
+        {
+          "id": "closet_fixed",
+          "type": "image",
+          "asset": "prop_horror_closet_panel",
+          "x": 440,
+          "y": 204,
+          "w": 86,
+          "h": 438,
+          "depth": 1
+        }
+      ],
+      "sounds": [
+        {
+          "type": "heartbeat",
+          "frame": 20,
+          "gain": 0.65
+        }
+      ],
+      "audio": {
+        "mood": "silence",
+        "ambientGain": 0.03
+      },
+      "voiceTreatment": "whisper"
+    }
+  ]
+}
