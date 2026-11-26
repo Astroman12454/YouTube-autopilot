@@ -30,24 +30,19 @@
       "expression": "fear",
       "sounds": [
         {
-          "type": "knock",
+          "type": "breath",
           "frame": 7,
-          "gain": 0.8
-        },
-        {
-          "type": "knock",
-          "frame": 23,
-          "gain": 0.75
-        },
-        {
-          "type": "knock",
-          "frame": 39,
-          "gain": 0.8
+          "gain": 0.4
         }
       ],
       "audio": {
         "mood": "silence",
         "ambientGain": 0.45
+      },
+      "lighting": {
+        "strength": 0.16,
+        "ambient": 0.04,
+        "shadowStrength": 0.15
       }
     },
     {
@@ -64,7 +59,8 @@
         }
       ],
       "audio": {
-        "mood": "uneasy"
+        "mood": "silence",
+        "ambientGain": 0.25
       },
       "sounds": [
         {
@@ -196,6 +192,10 @@
       "audio": {
         "mood": "reveal",
         "musicGain": 0.5
+      },
+      "lighting": {
+        "strength": 0.15,
+        "ambient": 0.06
       }
     },
     {
@@ -312,6 +312,11 @@
       "audio": {
         "mood": "reveal",
         "musicGain": 0.8
+      },
+      "lighting": {
+        "strength": 0.14,
+        "ambient": 0.03,
+        "shadowStrength": 0.24
       }
     },
     {
