@@ -36,13 +36,28 @@ function rememberScene(beat,stage,memory,frame,at,resolveHand,resolveTransform){
  }
 }
 
+function restorePortable(beat,portable,visible){
+ const forgotten=new Set(beat.forget||[]),props=[...(beat.props||[])],explicit=new Set(props.map(p=>p.id));
+ for(const id of forgotten)portable.delete(id);
+ for(const [id,spec] of portable)if(!explicit.has(id)&&visible.has(spec.holder))props.push({...spec});
+ return {...beat,props};
+}
+function rememberPortable(beat,stage,portable,frame,at){
+ for(const p of beat.props||[]){
+  if(p.portable===false||p.persistent===false){portable.delete(p.id);continue;}
+  if(!p.portable)continue;
+  const l=stage.layers.find(q=>q.id===p.id);if(!l)continue;
+  const {tracks,from,to,...spec}=at(l,frame);
+  if(spec.holder)portable.set(p.id,{...spec,persistent:true,portable:true});else portable.delete(p.id);
+ }
+}
 function continueActor(actor,previous,first,length,at){
  if(!previous||previous.end!==first-1||previous.slot!==actor.slot)return actor;
  const before=at(previous.pose,first-1);
  const out={...actor};
  if(before.action===out.action&&["idle","talk","listen","look"].includes(out.action)&&!Object.keys(out.tracks||{}).length)out.actionStart=before.actionStart??first;
  if(before.expression!==out.expression&&before.expression&&out.expression&&out.expressionMix===undefined&&!out.tracks?.expression&&!out.tracks?.expressionMix&&!out.nextExpression){out.expressionFrom=before.expression;out.expressionStart=first;out.expressionFrames=Math.min(10,Math.max(1,length-1));}
- if(before.action!==out.action&&length>1){out.transitionFrom={...before,transitionFrom:undefined,atFrame:first-1};out.transitionFrames=Math.min(12,length-1);out.transitionStart=first;}
+ if(before.action!==out.action&&length>1){const moving=new Set(["walk","run","stairs_up","stairs_down","carry"]);out.transitionFrom={...before,transitionFrom:undefined,atFrame:first-1};out.transitionFrames=Math.min(moving.has(before.action)||moving.has(out.action)?8:12,length-1);out.transitionStart=first;}
  return out;
 }
-export {restoreScene,rememberScene,continueActor};
+export {restoreScene,rememberScene,restorePortable,rememberPortable,continueActor};
