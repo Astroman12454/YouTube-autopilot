@@ -1,3 +1,4 @@
+import {EXTRA_CLIPS} from './performance_expansion.mjs';
 const CLIPS={
   "nod": {
     "duration": 22,
@@ -2679,6 +2680,7 @@ const CLIPS={
     ]
   }
 };
+Object.assign(CLIPS,EXTRA_CLIPS);
 const FULL_BODY=new Set(["crouch","rise_crouch","kneel","rise_kneel","lie_down","get_up","sit_down","stand_up","run","stairs_up","stairs_down","carry","lift_box","lower_box","enter_vehicle","exit_vehicle"]);
 function clipPose(a,f){
  const c=CLIPS[a.action];if(!c)return null;
@@ -2686,7 +2688,9 @@ function clipPose(a,f){
  const interpolate=keys=>{if(u<=keys[0][0])return keys[0][1];if(u>=keys.at(-1)[0])return keys.at(-1)[1];const i=keys.findIndex(k=>k[0]>u),[x,v]=keys[i-1],[y,w]=keys[i];let t=(u-x)/(y-x);t=t*t*(3-2*t);return Array.isArray(v)?v.map((n,j)=>n+(w[j]-n)*t):v+(w-v)*t;};
  for(const [k,keys] of Object.entries(c))if(Array.isArray(keys)&&k!=="cues"&&a[k]===undefined&&!a.tracks?.[k])p[k]=interpolate(keys);
  if(FULL_BODY.has(a.action))p.fullBody=true;
- if(c.expression&&(!a.expression||a.expression==="neutral"))p.expression=c.expression;
+ if(c.expression&&(!a.expression||a.expression==="neutral"||c.expressionTo))p.expression=c.expression;
+ if(c.expressionTo)p.nextExpression=c.expressionTo;
+ for(const k of ["leftGrip","rightGrip","blink"])if(c[k]!==undefined&&a[k]===undefined&&!a.tracks?.[k])p[k]=c[k];
  return p;
 }
 
