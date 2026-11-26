@@ -1,0 +1,144 @@
+{
+  "id": "advanced-six-blocks",
+  "cast": {
+    "a": "analyst",
+    "b": "friend"
+  },
+  "simulation": {
+    "initial": {
+      "energy": 80
+    }
+  },
+  "beats": [
+    {
+      "frames": 90,
+      "stage": "street",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "left",
+          "action": "listen"
+        },
+        {
+          "id": "b",
+          "slot": "right",
+          "action": "listen",
+          "facing": -1
+        }
+      ],
+      "groupPerformance": {
+        "depthSort": true,
+        "turns": [
+          {
+            "speaker": "a",
+            "from": 0,
+            "to": 39
+          },
+          {
+            "speaker": "b",
+            "from": 40,
+            "to": 89
+          }
+        ]
+      },
+      "environment": {
+        "weather": {
+          "kind": "rain",
+          "count": 45
+        },
+        "vehicle": {
+          "asset": "prop_bus",
+          "fromX": -200,
+          "toX": 650,
+          "y": 600,
+          "w": 200,
+          "h": 100
+        },
+        "light": {
+          "start": 0.1,
+          "end": 0.4
+        }
+      },
+      "scenarioState": {
+        "variable": "energy",
+        "delta": -10,
+        "label": "FICTIONAL ENERGY"
+      },
+      "shots": [
+        {
+          "frames": 45,
+          "focus": "a",
+          "follow": true
+        },
+        {
+          "frames": 45,
+          "focus": "b",
+          "follow": true
+        }
+      ]
+    },
+    {
+      "frames": 90,
+      "stage": "street",
+      "actors": [],
+      "scenarioMeter": "energy",
+      "shots": [
+        {
+          "frames": 30,
+          "focus": "wide",
+          "graphic": {
+            "kind": "timeline",
+            "entries": [
+              {
+                "date": "DAY 1",
+                "label": "Arrival"
+              },
+              {
+                "date": "DAY 2",
+                "label": "Departure"
+              }
+            ]
+          }
+        },
+        {
+          "frames": 30,
+          "focus": "wide",
+          "graphic": {
+            "kind": "schematic",
+            "nodes": [
+              {
+                "id": "a",
+                "x": 0.2,
+                "y": 0.2,
+                "label": "Home"
+              },
+              {
+                "id": "b",
+                "x": 0.8,
+                "y": 0.8,
+                "label": "Station"
+              }
+            ],
+            "links": [
+              [
+                "a",
+                "b"
+              ]
+            ]
+          }
+        },
+        {
+          "frames": 30,
+          "focus": "wide",
+          "graphic": {
+            "kind": "sequence",
+            "entries": [
+              "Prepare",
+              "Depart"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
