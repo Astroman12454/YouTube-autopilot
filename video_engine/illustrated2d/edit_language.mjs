@@ -10,7 +10,7 @@ function clipCamera(camera,w=576,h=1024){
 
 function groupCamera(actors){
  if(!actors.length)return {x:288,y:512,zoom:1};
- const bounds=actors.map(a=>{const s=a.scale??1;return [a.x-65*s,a.y-48*s,a.x+65*s,a.y+208*s]});
+ const bounds=actors.map(a=>{const s=a.scale??1,bw=a.bodyWidth??1;if(a.adultAnatomy){const half=Math.max(49,51*bw,...['leftHand','rightHand'].map(k=>Math.abs(a[k]?.[0]??44)*bw+8));return [a.x-half*s,a.y-27*s,a.x+half*s,a.y+210*s];}return [a.x-65*s,a.y-48*s,a.x+65*s,a.y+208*s]});
  const x1=Math.min(...bounds.map(b=>b[0])),y1=Math.min(...bounds.map(b=>b[1])),x2=Math.max(...bounds.map(b=>b[2])),y2=Math.max(...bounds.map(b=>b[3]));
  return fitCamera((x1+x2)/2,(y1+y2)/2,x2-x1,y2-y1,.86);
 }
