@@ -10,7 +10,7 @@ function livingPose(p,a,f){
  const rest=["idle","listen","wait","look","sit","talk"].includes(a.action||"idle");
  const t=f/30,seed=seedOf(a),phase=seed*.17,[amplitude,rate,head,lean,bias]=profileFor({...a,...p}),safe=rest&&!protectedBody(a),out={...p};
  const wave=Math.sin(t*rate+phase),oldBreath=Math.sin(((f-(a.actionStart??0))/30)*2.2+phase);
- out.breath=safe?wave*amplitude+.18*Math.sin(t*rate*2+phase*.7):oldBreath*(rest?1.35:.55);
+ if(p.breath===undefined&&a.breath===undefined&&!a.tracks?.breath)out.breath=safe?wave*amplitude+.18*Math.sin(t*rate*2+phase*.7):oldBreath*(rest?1.35:.55);
  if(rest&&a.headTilt===undefined&&!a.tracks?.headTilt){const slow=Math.sin(t*.91+phase),tiny=Math.sin(t*2.3+phase*.5);out.headTilt=(p.headTilt||0)+head*(.76*slow+.24*tiny);}
  if(safe&&a.bodyLean===undefined&&!a.tracks?.bodyLean){out.bodyLean=(p.bodyLean||0)+bias+lean*Math.sin(t*.67+phase);}
  if(safe&&!a.tracks?.hipOffset&&!a.hipOffset&&!a.seated&&a.action!=="sit"){out.hipOffset=[1.6*Math.sin(t*.58+phase),.25*Math.sin(t*rate+phase)];}
