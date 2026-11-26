@@ -24,7 +24,7 @@ import {poseActor} from './rig.mjs';
 import {actorPerformance} from './actor_performance.mjs';
 import {buildSoundPlan,EFFECTS,actionSoundEvents,spatializeEvents} from './sound_direction.mjs';
 import {eventClock,groupCamera} from './edit_language.mjs';
-import {routeAround,routeTracks,applyInteractions} from './scene_physics.mjs';
+import {routeAround,routeTracks,portalRoute,applyInteractions} from './scene_physics.mjs';
 import {lightingFor} from './art_direction.mjs';
 import {compileContacts} from './actor_performance.mjs';
 import {simulationLayers,meterLayers} from './simulation_language.mjs';
@@ -52,7 +52,7 @@ function compileFilm(plan,art,stages){
    const actors=[],extras=[],local=new Set();for(const v of b.actors||[]){if(local.has(v.id))throw Error("Duplicate actor in beat "+v.id);local.add(v.id);require(!!cast[v.id],"actor:"+v.id);require(supported.has(v.action||"idle"),"action:"+v.action);require(expressions.has(v.expression||"neutral"),"expression:"+v.expression);
      const key=location+"/"+v.id,previous=anchors[key],slot=v.slot||previous?.slot||"center";if(!stage.slots[slot]){missing.push("slot:"+location+":"+slot);continue}const pos=stage.slots[slot];if(previous&&previous.slot!==slot&&!v.move&&!v.portal)throw Error("Actor teleports between cuts: "+key);
      const tracks={};for(const [k,ks] of Object.entries(v.tracks||{}))tracks[k]=ks.map(x=>({...x,f:a+x.f}));
-     if(v.portal){const q=v.portal,point=q.threshold;if(!["enter","exit"].includes(q.kind)||!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite)||n<12||v.move||v.actionSequence||tracks.x||tracks.y)throw Error("Portal requires an authored threshold and unoccupied movement tracks");const inside=[pos.x,pos.y],route=q.kind==="enter"?[point,inside]:[inside,point];Object.assign(tracks,routeTracks(route,a,end));}
+     if(v.portal){if(n<12||v.move||v.actionSequence||tracks.x||tracks.y)throw Error("Portal requires unoccupied movement tracks");const route=portalRoute(stage,slot,v.portal,b.obstacles||[],v.scale||pos.scale);Object.assign(tracks,routeTracks(route,a,end));}
      if(v.move){const from=previous?stage.slots[previous.slot]:pos;if(typeof v.move==="object"&&v.move.route){const route=namedRoute(stage,v.move.route,previous?.slot||slot,slot);Object.assign(tracks,routeTracks(route,a,end));}else if(typeof v.move==="object"&&v.move.avoid){const route=routeAround([from.x,from.y],[pos.x,pos.y],b.obstacles||[],v.move.radius??18,v.move.bounds||[0,0,576,1024]);Object.assign(tracks,routeTracks(route,a,end));}else if(end>a){tracks.x=[{f:a,v:from.x},{f:end,v:pos.x}];tracks.y=[{f:a,v:from.y},{f:end,v:pos.y}];}}
      const actionPhases=compileActionSequence(v.actionSequence,a,n,supported,expressions);if(actionPhases&&(v.move||v.seat||b.groupPerformance?.turns))throw Error('Action sequence cannot overlap separate movement, fixed seat or group turns');
      const actor=continueActor({...v,actionPhases,action:v.portal?"walk":v.action||"idle",expression:v.expression||"neutral",cast:v.id,type:"actor",masterBody:!!cast[v.id]?.masterBody,bodyWidth:cast[v.id]?.bodyWidth??1,contacts:compileContacts(v.contacts,a,n),slot,tracks,actionStart:a,x:pos.x,y:pos.y,scale:v.scale||pos.scale},previous,a,n,at);let moved=actionPhases?compilePhaseMotion(actor,stage,b,a,end,at,locomotionPath,routeAround,routeTracks,namedRoute):locomotionPath(actor,a,end,at);if(b.perspective&&!moved.gait&&!actionPhases)moved=perspectiveTracks(moved,b.perspective,a,end,at);actors.push(moved);}
