@@ -1,0 +1,45 @@
+function sceneChoice(line,stages,previous,contexts){
+ const names=stages.sets,explicit=line.stageVariant||line.stage;
+ const rules=[["bathroom",/\b(?:in|inside|enters?) (?:the|a|your|his|her) bathroom\b/i],["bedroom",/\b(?:in|inside|enters?) (?:the|a|your|his|her) bedroom\b/i],["living_room",/\b(?:in|inside|enters?) (?:the|a|your|his|her) living room\b/i],["office",/\b(?:in|inside|enters?) (?:the|an|your|his|her) office\b/i],["interview",/\b(?:in|inside|enters?) (?:the|an) interview room\b/i],["hallway",/\b(?:in|inside|enters?) (?:the|a) (?:hallway|corridor)\b/i],["reception_lobby",/\b(?:in|inside|enters?) (?:the|a) (?:reception|lobby)\b/i],["warehouse",/\b(?:in|inside|enters?) (?:the|a|an) warehouse\b/i],["street",/\b(?:on|onto|along) (?:the|a|your|his|her) (?:street|road)\b/i]];
+ const blocked=/\b(?:not|never|instead of|imagines?|pretends?|might|would|could)\b/i.test(line.text);
+ const inferred=blocked?[]:rules.filter(([,re])=>re.test(line.text)).map(([id])=>id);
+ if(!explicit&&inferred.length>1)throw Error("Ambiguous scene location: "+line.text);
+ const base=line.stage||line.stageVariant||inferred[0]||previous?.base;
+ if(!base||!names[base])throw Error("Missing or unknown stage: "+base);
+ const location=line.location||base,scopeKey=location+"|"+(line.narrativeVisual?.kind||"present")+"|"+(line.narrativeVisual?.branch||"");
+ const prior=contexts.get(scopeKey),night=/^(?:at night|that night|later that night|after dark|at midnight)\b/i.test(line.text.trim()),day=/^(?:at dawn|the next morning|that morning|in daylight|at noon)\b/i.test(line.text.trim());
+ const wanted=line.timeOfDay??(!blocked&&night?"night":!blocked&&day?"day":null);
+ if(wanted&&!["night","day"].includes(wanted))throw Error("Unknown time of day");
+ const family=base.replace(/_night$/,"");
+ let selected=line.stageVariant||base,reason=line.stageVariant?"authored_variant":line.stage?"authored_stage":inferred.length?"inferred_location":"previous_location";
+ if(!line.stageVariant&&line.autoVisual!==false&&!base.endsWith("_night")){
+   if(wanted==="night"&&names[family+"_night"]){selected=family+"_night";reason=line.timeOfDay?"authored_time":"literal_night";}
+   else if(wanted==="day"){selected=base;reason=line.timeOfDay?"authored_time":"literal_day";}
+   else if(prior?.base===base&&prior.selected&&names[prior.selected]){selected=prior.selected;reason="location_continuity";}
+ }
+ if(!names[selected])throw Error("Unknown stage variant "+selected);
+ const changed=!previous||previous.location!==location||previous.selected!==selected||previous.scopeKey!==scopeKey;
+ const result={base,selected,location,scopeKey,changed,reason};contexts.set(scopeKey,result);return result;
+}
+
+function sceneCoverage({line,n,intent,primary,actors,shots,scene,previousShot,rhythm}){
+ const locked=line.autoVisual===false||line.montage===false||line.cameraSequence||line.groupMotion||line.actionSequence||line.groupPerformance||line.objectActions||line.objectPhysics||line.furnitureMoves||line.mechanismCommands||line.pairActions||line.travel||actors.some(a=>a.actionSequence||a.move||a.tracks?.x||a.tracks?.y)||shots.some(s=>s.graphic);
+ if(locked)return {shots,reason:"authored_or_action_locked"};
+ const a=actors.find(q=>q.id===primary);
+ if(!a)return {shots,reason:"no_subject"};
+ const min=line.montage?.minFrames??21,wide={focus:"wide",framing:"full",role:"location_establish",movement:"hold",foreground:true};
+ const mid={focus:primary,framing:"medium",follow:true,role:"subject_context",movement:"hold"};
+ const portrait={focus:primary,framing:"portrait",follow:true,role:"emotional_emphasis",movement:"hold",composition:{headroom:.045}};
+ if(scene.changed&&intent==="establish"&&actors.length===1&&n>=min*2){
+ const cut=Math.max(min,Math.min(n-min,Math.round(n*.32)));return {shots:[{...wide,frames:cut},{...mid,frames:n-cut}],reason:"new_location_then_subject"};
+ }
+ if(scene.changed&&intent==="wait"&&actors.length===1&&n>=min*2){
+ const cut=Math.max(min,Math.min(n-min,Math.round(n*.36)));return {shots:[{...wide,frames:cut},{...portrait,frames:n-cut}],reason:"new_location_then_wait"};
+ }
+ if(!scene.changed&&intent==="establish"&&actors.length===1&&n>=min&&shots.length===1){return {shots:[{...(previousShot===primary+"/medium"?portrait:mid),frames:n}],reason:"avoid_repeated_wide"};}
+ if(!scene.changed&&intent==="wait"&&actors.length===1&&n>=min&&shots.length===1&&previousShot===primary+"/medium"){return {shots:[{...portrait,frames:n}],reason:"vary_repeated_wait"};}
+ // Reserve foreground architecture for wide, static context, never use it on action-critical or evidence shots.
+ if(scene.changed&&shots[0]?.focus==="wide"&&!shots[0].group&&["establish","wait"].includes(intent))return {shots:[{...shots[0],foreground:true},...shots.slice(1)],reason:"framed_location"};
+ return {shots,reason:"standard_montage"};
+}
+export {sceneChoice,sceneCoverage};

@@ -30,10 +30,10 @@ function drawEvidenceAsset(g,img,spec,cast,x,y,w,h,drawActor,images){
  g.save();g.translate(x,y);g.scale(w/300,h/400);g.fillStyle="#384850";g.textBaseline="top";g.font="bold 15px sans-serif";g.fillText(spec.caption||"PHOTOGRAPH",24,337,252);if(spec.detail){g.font="12px sans-serif";g.fillText(spec.detail,24,359,252);}g.restore();
 }
 
-function evidenceShots({line,n,primary,other,insert,resource}){
+function evidenceShots({line,n,primary,other,insert,resource,rhythm}){
  if(!resource||!["document","photo"].includes(resource.type)||!insert||line.montage===false||line.cameraSequence||line.actionSequence||line.groupMotion||line.objectActions||line.objectPhysics||line.pairActions)return null;
  const reaction=other?.id||primary;
- const intro=Math.max(15,Math.min(30,Math.round(n*.23))),tail=Math.max(15,Math.min(24,Math.round(n*.20)));
+ const words=line.wordClock||[],pattern=resource.type==='photo'?/^(?:photo|photograph|picture|image)$/i:/^(?:file|folder|document|letter|statement|statements|report|note|paper)$/i;const hits=words.filter(q=>q.confirmed&&pattern.test(q.word));const confirmed=rhythm?.timing==='confirmed_word'&&rhythm.kind==='reveal'?rhythm.cue:hits.length===1?hits[0].frame:null;const tail=Math.max(15,Math.min(24,Math.round(n*.20)));const latest=Math.max(15,n-30);const intro=confirmed===null?Math.max(15,Math.min(30,Math.round(n*.23))):Math.max(15,Math.min(latest,confirmed));
  if(n-intro-tail<30){if(n-intro<30)return null;return [{frames:intro,focus:primary,framing:"medium",follow:true,role:"present_evidence"},{frames:n-intro,focus:insert,graphic:{kind:"object",subject:insert,palette:"paper",evidence:true},role:"evidence_insert"}];}
  return [{frames:intro,focus:primary,framing:"medium",follow:true,role:"present_evidence"},{frames:n-intro-tail,focus:insert,graphic:{kind:"object",subject:insert,palette:"paper",evidence:true},role:"evidence_insert"},{frames:tail,focus:reaction,framing:"portrait",follow:true,role:"evidence_reaction"}];
 }
