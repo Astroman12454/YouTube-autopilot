@@ -5,7 +5,7 @@ function actionSoundEvents(beat,actors,stage,first,last,existing,at){
  const output=[],add=(type,frame,source,opts={})=>{if(frame<first||frame>last||existing.some(e=>e.type===type&&e.source===source&&Math.abs(e.frame-frame)<=2)||output.some(e=>e.type===type&&e.source===source&&Math.abs(e.frame-frame)<=2))return;output.push({type,frame,source,...opts});};
  for(const a of actors){
  for(const cue of a.emotionCues||[]){if(beat.audio?.emotionFoley!==true)continue;const f=cue.from+cue.attack;if(["fear","surprise"].includes(cue.kind))add("breath",f,a.id,{gain:.45*cue.intensity});if(cue.kind==="fear")add("heartbeat",f,a.id,{gain:.4*cue.intensity});}
- if(a.action==="sit_down")add("seat_creak",Math.min(last,first+27),a.id,{gain:.6});
+ if(a.action==="sit_down"&&a.seat)add("seat_creak",Math.min(last,first+Math.round(27/Math.max(.1,a.actionSpeed??1))),a.id,{gain:.6,surface:"fabric"});for(const p of a.actionPhases||[])if(p.action==="sit_down"&&a.seat)add("seat_creak",Math.min(p.end,p.start+Math.round(27/Math.max(.1,p.speed??1))),a.id,{gain:.6,surface:"fabric"});
  }
  for(const c of beat.mechanismCommands||[]){const l=stage.layers.find(v=>v.id===c.id);if(!l)continue;const start=first+(c.from??0),end=first+(c.to??last-first);if(l.kind==="drawer")add("drawer_slide",start,l.id,{gain:.7});if(l.kind==="cabinet"&&c.open===0)add("cabinet_close",end,l.id,{gain:.75});}
  // Sample the position of each source at the event frame. Manual pan remains authoritative.
