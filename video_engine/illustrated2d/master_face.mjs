@@ -32,13 +32,13 @@ function drawMasterHead(g,a,c,f){
  path([M(-21,-32),Q(-5,-42,15,-33)],null,highlight,.9);hairDetails(g,c,turn,false);g.restore();
  const eyes=layout.eyes;
  for(const eye of eyes){const {x,w,hScale,side}=eye;
-  const y=-3,h=5.3*s.open*hScale;
+  const y=-3,h=5.3*s.open*hScale;const visibility=Math.min(1,w/1.6);g.save();g.globalAlpha*=visibility;
   const by=y-11-s.raise*3,tilt=-s.brow*side;
   path([M(x-w-1,by+tilt*2),Q(x,by-2.4,x+w+1,by-tilt*2)],null,hair,2.3);
-  if(h<.7){path([M(x-w,y),Q(x,y+1,x+w,y)],null,edge,1.7);continue}
-  ellipse(x,y,w,h,"#f6e9d6");
+  if(h<.7){path([M(x-w,y),Q(x,y+1,x+w,y)],null,edge,Math.min(1.7,w));g.restore();continue}
+  ellipse(x,y,w,h,"#f6e9d6");g.save();g.beginPath();g.ellipse(x,y,Math.max(.1,w),Math.max(.1,h),0,0,Math.PI*2);g.clip();
   const irisX=x+s.gazeX*w*.38,irisY=y+s.gazeY*Math.min(h*.35,1.8);ellipse(irisX,irisY,Math.min(2.7,w*.68),Math.min(4.0,h*.89),"#342f2b");ellipse(irisX-.7,irisY-1.1,Math.min(.75,w*.22),Math.min(.9,h*.3),"#fff4df");
-  path([M(x-w,y),Q(x,y-h-1,x+w,y)],null,edge,.85);
+  g.restore();path([M(x-w,y),Q(x,y-h-1,x+w,y)],null,edge,Math.min(.85,w));g.restore();
  }
  const nose=layout.nose;path([M(nose,1),Q(nose+turn*6-1,7,nose+turn*5+2,10)],null,shade,1.4);
  const mx=layout.mouth,my=20,mw=(8+Math.abs(s.curve)*2)*(a.speechActive?1-.38*s.round:1);
