@@ -1,0 +1,59 @@
+{
+  "id": "narrative-mode-example",
+  "cast": {
+    "viewer": "analyst"
+  },
+  "beats": [
+    {
+      "frames": 60,
+      "stage": "study",
+      "location": "home",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "action": "read"
+        }
+      ],
+      "props": [
+        {
+          "id": "letter",
+          "asset": "prop_letter",
+          "w": 52,
+          "h": 68,
+          "holder": "viewer",
+          "persistent": true
+        }
+      ]
+    },
+    {
+      "frames": 60,
+      "stage": "study",
+      "location": "home",
+      "narrativeVisual": {
+        "kind": "hypothesis",
+        "branch": "alternative",
+        "label": "WHAT IF?"
+      },
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "right",
+          "action": "thinking"
+        }
+      ]
+    },
+    {
+      "frames": 60,
+      "stage": "study",
+      "location": "home",
+      "actors": [
+        {
+          "id": "viewer",
+          "slot": "left",
+          "action": "read"
+        }
+      ]
+    }
+  ]
+}

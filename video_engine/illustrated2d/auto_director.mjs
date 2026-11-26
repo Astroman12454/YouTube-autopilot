@@ -1,3 +1,4 @@
+import {narrativeLocation} from './narrative_effects.mjs';
 import {directMontage} from './montage_language.mjs';
 import {CLIPS,FULL_BODY} from './action_library.mjs';
 function inferIntent(text){
@@ -31,7 +32,7 @@ function directNarrative(script,art,stages){
   const n=line.frames;require(Number.isInteger(n)&&n>=15,"Sentence requires >=15 measured frames: "+i);
   const stage=stages.sets[line.stage];require(stage,"Unknown stage at sentence "+i);
   const intent=line.intent||inferIntent(line.text);require(allowed.has(intent),"Unsupported or ambiguous visual intent at sentence "+i+": "+line.text);
-  const location=line.location||line.stage,existing=locations.get(location)||{},used=new Set(),actors=[],props=[],sounds=[];
+  const location=line.location||line.stage,scope=narrativeLocation(location,line.narrativeVisual),existing=locations.get(scope)||{},used=new Set(),actors=[],props=[],sounds=[];
   const explicit=line.actors||[];const primary=line.subject||explicit[0]?.id;const secondary=line.other||explicit[1]?.id;
   const graphic=["diagram","inventory","decision","objectives","timeline","schematic","sequence"].includes(intent);
   require(graphic||intent==="establish"||cast[primary],"Missing subject at sentence "+i);
@@ -40,9 +41,9 @@ function directNarrative(script,art,stages){
    require(cast[p.id]&&!actors.some(a=>a.id===p.id),"Invalid cast at sentence "+i);
    const old=existing[p.id],pref=p.slot||old||(participants.length===1?"center":j===0?"left":j===1?"right":"center"),slot=stage.slots[pref]&&!used.has(pref)?pref:Object.keys(stage.slots).find(k=>!used.has(k));
    require(slot,"No available stage anchor at sentence "+i);require(!old||old===slot||p.move||intent==="walk","Unexplained relocation at sentence "+i);
-   used.add(slot);existing[p.id]=slot;const key=location+"/"+p.id,oldDirection=orientations.get(key);const facing=p.facing??(participants.length>1?(stage.slots[slot].x<=288?1:-1):(oldDirection?.facing??1)),view=p.view||(participants.length>1?"threeQuarter":oldDirection?.view||"front");orientations.set(key,{facing,view});actors.push({...p,slot,action:p.action||"listen",expression:p.expression||"neutral",facing,view});
+   used.add(slot);existing[p.id]=slot;const key=scope+"/"+p.id,oldDirection=orientations.get(key);const facing=p.facing??(participants.length>1?(stage.slots[slot].x<=288?1:-1):(oldDirection?.facing??1)),view=p.view||(participants.length>1?"threeQuarter":oldDirection?.view||"front");orientations.set(key,{facing,view});actors.push({...p,slot,action:p.action||"listen",expression:p.expression||"neutral",facing,view});
   }
-  locations.set(location,existing);
+  locations.set(scope,existing);
   const a=actors.find(p=>p.id===primary),other=actors.find(p=>p.id===secondary);
   const setAction=(action)=>{a.action=action;};
   const pos=a?stage.slots[a.slot]:null;
@@ -52,10 +53,10 @@ function directNarrative(script,art,stages){
   let focus=primary||"wide",insert=null;
   if(intent==="conversation"){require(other,"Conversation requires interlocutor at sentence "+i);setAction("talk");other.action="listen";a.lookAt=other.id;other.lookAt=a.id;}
   if(intent==="reaction"){setAction("listen");a.expression=line.expression||emotions[line.text.toLowerCase().match(/\b(afraid|terrified|relieved|confused|shocked|sad)\b/)?.[1]]||"doubt";}
-  if(intent==="wait")setAction("wait");if(Object.hasOwn(CLIPS,intent))setAction(intent);if(["run","stairs_up","stairs_down","carry"].includes(intent)&&line.destination){require(stage.slots[line.destination],"Unknown destination");require(existing[a.id]!==line.destination,"Movement requires distinct destination");require(beats.some(b=>b.location===location&&b.actors.some(x=>x.id===a.id)),"Movement requires established starting position");a.slot=line.destination;a.move=line.obstacles?.length?{avoid:true}:true;existing[a.id]=a.slot;}if(["carry","lift_box","lower_box"].includes(intent)){require(line.asset,"Load action requires asset");const obj=prop("featured_load",line.asset,{holder:a.id,side:"both",...(line.load||{})});if(intent!=="carry")require(line.load?.tracks?.holder,"Lift/lower requires authored holder timing");}
+  if(intent==="wait")setAction("wait");if(Object.hasOwn(CLIPS,intent))setAction(intent);if(["run","stairs_up","stairs_down","carry"].includes(intent)&&line.destination){require(stage.slots[line.destination],"Unknown destination");require(existing[a.id]!==line.destination,"Movement requires distinct destination");require(beats.some(b=>narrativeLocation(b.location,b.narrativeVisual)===scope&&b.actors.some(x=>x.id===a.id)),"Movement requires established starting position");a.slot=line.destination;a.move=line.obstacles?.length?{avoid:true}:true;existing[a.id]=a.slot;}if(["carry","lift_box","lower_box"].includes(intent)){require(line.asset,"Load action requires asset");const obj=prop("featured_load",line.asset,{holder:a.id,side:"both",...(line.load||{})});if(intent!=="carry")require(line.load?.tracks?.holder,"Lift/lower requires authored holder timing");}
   if(intent==="sit"){setAction("sit");const seat=line.seat||stage.props.find(p=>p[1]==="prop_chair"&&Math.abs(p[2]+p[4]/2-pos.x)<70)?.[0];require(seat,"Seat must be specified or available at sentence "+i);a.seat=seat;}
   if(intent==="walk"){setAction("walk");require(line.destination&&stage.slots[line.destination],"Walking requires destination at sentence "+i);require(!line.actors?.find(p=>p.id===a.id)?.slot||a.slot!==line.destination,"Specify starting position separately");const old=existing[a.id];require(old!==line.destination,"Walking needs distinct start and destination");a.slot=line.destination;a.move=line.obstacles?.length?{avoid:true}:true;existing[a.id]=a.slot; // first occurrence has no previous anchor: explicit tracks provide start
-   if(!beats.some(b=>b.location===location&&b.actors.some(x=>x.id===a.id)))throw Error("Walking requires a prior establishing sentence for "+a.id);
+   if(!beats.some(b=>narrativeLocation(b.location,b.narrativeVisual)===scope&&b.actors.some(x=>x.id===a.id)))throw Error("Walking requires a prior establishing sentence for "+a.id);
    // Footfall cues are derived from the authored walk cycle in compileFilm.
   }
   if(intent==="phone"){setAction("phone");const pickup=Math.min(n-5,Math.max(8,Math.round(n*.25))),lift=Math.min(n-1,pickup+12),sign=a.facing===-1?-1:1,s=a.scale||pos.scale;
@@ -75,7 +76,7 @@ function directNarrative(script,art,stages){
   if(!graphic&&intent!=="establish"&&line.montage!==false){const improved=directMontage({frames:n,intent,primary,secondary,insert,actors,sounds,line,previousShot});if(improved)shots=improved;}
   for(const shot of shots){if(!shot.graphic&&shot.focus!=="wide")shot.follow=true;if((intent==="walk"||FULL_BODY.has(intent))&&!shot.graphic&&!shot.role){shot.focus=primary;shot.framing="full";shot.movement="follow";shot.follow=true;}if(intent==="transfer"&&!shot.graphic&&!shot.role){shot.group=[primary,secondary];shot.follow=true;}}if(line.transition)shots[0].transition=line.transition;
   previousShot=shots.at(-1).focus+"/"+(shots.at(-1).framing||"");
-  beats.push({frames:n,stage:line.stage,location,actors,props:[...props,...(line.mechanisms||[])],sounds,shots,transfers,...(line.mechanismCommands?{mechanismCommands:line.mechanismCommands}:{}),obstacles:line.obstacles||[],...(line.pairActions?{pairActions:line.pairActions}:{}),...(line.environment?{environment:line.environment}:{}),...(line.groupPerformance?{groupPerformance:line.groupPerformance}:{}),...(line.emotionalEvents?{emotionalEvents:line.emotionalEvents}:{}),...(line.scenarioState?{scenarioState:line.scenarioState}:{}),...(line.scenarioMeter?{scenarioMeter:line.scenarioMeter}:{}),...(line.parallax?{parallax:line.parallax}:{}),...(line.depthSettings?{depthSettings:line.depthSettings}:{}),...(line.perspective?{perspective:line.perspective}:{}),...(line.audio?{audio:line.audio}:{}),...(line.lighting?{lighting:line.lighting}:{})});
+  beats.push({frames:n,stage:line.stage,location,...(line.narrativeVisual?{narrativeVisual:line.narrativeVisual}:{}),actors,props:[...props,...(line.mechanisms||[])],sounds,shots,transfers,...(line.mechanismCommands?{mechanismCommands:line.mechanismCommands}:{}),obstacles:line.obstacles||[],...(line.pairActions?{pairActions:line.pairActions}:{}),...(line.environment?{environment:line.environment}:{}),...(line.groupPerformance?{groupPerformance:line.groupPerformance}:{}),...(line.emotionalEvents?{emotionalEvents:line.emotionalEvents}:{}),...(line.scenarioState?{scenarioState:line.scenarioState}:{}),...(line.scenarioMeter?{scenarioMeter:line.scenarioMeter}:{}),...(line.parallax?{parallax:line.parallax}:{}),...(line.depthSettings?{depthSettings:line.depthSettings}:{}),...(line.perspective?{perspective:line.perspective}:{}),...(line.audio?{audio:line.audio}:{}),...(line.lighting?{lighting:line.lighting}:{})});
   coverage.push({sentence:i,text:line.text,from:cursor,to:cursor+n-1,intent,actors:actors.map(x=>x.id),assets:props.map(x=>x.asset),sounds:sounds.map(x=>x.type),shots:shots.length});cursor+=n;
  }
  return {plan:{id:script.id,cast,beats,resources:script.resources||{},simulation:script.simulation},coverage:{frames:cursor,sentences:coverage}};
