@@ -38,7 +38,8 @@ def main():
         frames=max(15,math.ceil(d/factor*30)+2)
         line["frames"]=frames
         segment=a.out/f"aligned-{i:02d}.wav"
-        subprocess.run(["ffmpeg","-v","error","-y","-i",str(src),"-af",f"atempo={factor},apad,atrim=end_sample={frames*800}","-ar","24000","-ac","1","-c:a","pcm_s16le",str(segment)],check=True,timeout=45)
+        treatment=",highpass=f=250,lowpass=f=3400,volume=0.80" if line.get("voiceTreatment")=="whisper" else ""
+        subprocess.run(["ffmpeg","-v","error","-y","-i",str(src),"-af",f"atempo={factor}{treatment},apad,atrim=end_sample={frames*800}","-ar","24000","-ac","1","-c:a","pcm_s16le",str(segment)],check=True,timeout=45)
         segments.append(segment)
     listing=a.out/"voice-list.txt"
     listing.write_text("".join(f"file '{f.resolve()}'\n" for f in segments))
