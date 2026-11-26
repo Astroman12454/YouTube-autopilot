@@ -27,6 +27,17 @@ function routeAround(from,to,obstacles=[],radius=18,bounds=[0,0,576,1024]){
  if(!Number.isFinite(dist[1]))throw Error("No walkable path");const route=[];for(let i=1;i>=0;i=prev[i]){route.unshift(pts[i]);if(i===0)break;}return route;
 }
 
+function portalRoute(stage,slot,spec,obstacles=[],scale=1){
+ const pos=stage.slots[slot],q=spec||{};
+ if(!pos||!["enter","exit"].includes(q.kind))throw Error("Unknown portal slot or direction");
+ let point=q.threshold;
+ if(!point){const edges=stage.edgeAccess||[],edge=q.edge||(pos.x<=288?"left":"right");if(!edges.includes(edge))throw Error("Portal requires an authored threshold");point=[edge==="left"?-Math.ceil(85*scale):576+Math.ceil(85*scale),pos.y];}
+ if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite))throw Error("Invalid portal threshold");
+ const inside=[pos.x,pos.y],from=q.kind==="enter"?point:inside,to=q.kind==="enter"?inside:point;
+ if(!obstacles.length)return [from,to];
+ const radius=q.radius??18,bounds=[Math.min(0,from[0],to[0])-radius-1,Math.min(0,from[1],to[1])-radius-1,Math.max(576,from[0],to[0])+radius+1,Math.max(1024,from[1],to[1])+radius+1];
+ return routeAround(from,to,obstacles,radius,bounds);
+}
 function routeTracks(route,start,end){
  const lengths=route.slice(1).map((p,i)=>Math.hypot(p[0]-route[i][0],p[1]-route[i][1])),total=lengths.reduce((a,b)=>a+b,0);
  if(end-start<route.length-1)throw Error("Not enough frames for route");let acc=0,prev=start-1;
@@ -43,4 +54,4 @@ function applyInteractions(beat,stage,actors,first,last){
  for(const t of beat.transfers||[]){const p=find(t.prop),a=person(t.from),b=person(t.to);if(!p||p.type!=="prop"||a===b||!Array.isArray(t.point)||t.point.length!==2||!t.point.every(Number.isFinite)||p.tracks?.holder?.length)throw Error("Invalid prop transfer");const f=frame(t.frame),start=Math.max(first,f-(t.lead??10)),end=Math.min(last,f+(t.trail??10)),left=t.fromSide||"right",right=t.toSide||"right";contact(a,left,t.point,start,end,f-start,end-f);contact(b,right,t.point,start,end,f-start,end-f);p.holder=a.id;p.side=left;p.tracks={...(p.tracks||{}),holder:f===first?[{f,v:b.id}]:[{f:first,v:a.id,ease:"hold"},{f,v:b.id}],side:f===first?[{f,v:right}]:[{f:first,v:left,ease:"hold"},{f,v:right}]};}
  for(const a of actors){const i=layers.findIndex(l=>l.id===a.id&&l.type==="actor");if(i>=0)layers[i]={...layers[i],...a};}layers.sort((a,b)=>(a.depth??0)-(b.depth??0));return stage;
 }
-export {doorGeometry,drawDoor,seatPosition,routeAround,routeTracks,applyInteractions};
+export {doorGeometry,drawDoor,seatPosition,routeAround,routeTracks,portalRoute,applyInteractions};
