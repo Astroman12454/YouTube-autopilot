@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {livingPose,microGaze,listenerReaction,blinkAmount} from './living_character.mjs';
+const a={id:'a',masterBody:true,action:'listen',actionStart:0};
+test('emotional idles differ and clock remains continuous',()=>{const p=livingPose({}, {...a,expression:'fear'},90);assert.notDeepEqual(p,livingPose({}, {...a,expression:'neutral'},90));assert.equal(p.breath,livingPose({}, {...a,expression:'fear',actionStart:80},90).breath);});
+test('contact actors keep authored hand and root geometry',()=>{const p=livingPose({rightHand:[50,90]},{...a,contacts:[{side:'right'}]},80);assert.deepEqual(p.rightHand,[50,90]);assert.equal(p.hipOffset,undefined);assert.equal(p.bodyLean,undefined);});
+test('listeners react to an active interlocutor and not to idle characters',()=>{const actor={...a,lookAt:'b'},talk=new Map([['b',{id:'b',action:'talk',actionStart:0}]]);assert.ok(Array.from({length:100},(_,f)=>listenerReaction(actor,talk,f)).some(v=>v>2));assert.equal(listenerReaction(actor,new Map([['b',{id:'b',action:'idle'}]]),45),0);});
+test('gaze and blink are deterministic and bounded',()=>{for(let f=0;f<500;f++){assert.deepEqual(microGaze(a,f),microGaze(a,f));assert.ok(blinkAmount(a,{seed:3},f)>=0&&blinkAmount(a,{seed:3},f)<=1);}});

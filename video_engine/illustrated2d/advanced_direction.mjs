@@ -1,13 +1,5 @@
-function secondaryMotion(p,a,f){
- if(!a.masterBody||a.secondaryMotion===false)return p;
- const t=(f-(a.actionStart??0))/30,seed=Array.from(a.id||a.cast||"actor").reduce((n,c)=>(n*31+c.charCodeAt(0))%997,0),phase=seed*.17;
- const breath=Math.sin(t*2.2+phase),rest=["idle","listen","wait","look","sit"].includes(a.action||"idle");
- const out={...p,breath:breath*(rest?1.35:.55)};
- if(rest&&a.headTilt===undefined&&!a.tracks?.headTilt)out.headTilt=(p.headTilt||0)+.8*Math.sin(t*1.1+phase);
- if(rest&&a.bodyLean===undefined&&!a.tracks?.bodyLean)out.bodyLean=(p.bodyLean||0)+.7*Math.sin(t*.8+phase);
- if(a.reaction){const q=a.reaction,dt=f-(q.frame??a.actionStart??0),length=q.duration??18;if(dt>=0&&dt<=length){const w=Math.sin(Math.PI*dt/length);out.bodyLean=(out.bodyLean||0)+(q.lean??-8)*w;out.headTilt=(out.headTilt||0)+(q.tilt??-5)*w;}}
- return out;
-}
+import {livingPose} from './living_character.mjs';
+function secondaryMotion(p,a,f){return livingPose(p,a,f);}
 
 function orchestrateGroup(beat,actors,first,last){
  const group=beat.groupPerformance;if(!group)return;

@@ -117,3 +117,6 @@ Optional plan `wordAlignmentFile` reads existing `words.json` rows relative to t
 
 ## Consolidation pass
 Compiled and traversed all 22 included projects (6447 frames, 110 shots) with the current modules and a finite-number mock Canvas, after fixes to scaled vehicle framing, mapped Foley deduplication, phase footfall ownership, and held-prop transform persistence. Added reproducible integrated examples test. These checks exercise source-level rendering calls, not actual raster output or audio playback. No paid workflow dispatched.
+
+## Living characters (phase 1)
+Default stationary master-body acting now uses emotion-dependent breathing, subtle posture/weight changes, independent eye micro-movements, nonuniform blink timing, and small listener head reactions to an explicitly targeted talking actor. Authored gaze and hand tracks, contacts, occupied hands, locomotion and full-body clips retain priority; contact-sensitive root motion uses the previous behavior. Phase blend includes breath. Verified 23 existing plans including the production case-file plan (7497 frames) through mock Canvas; native raster and perceived naturalness still require review. No paid render dispatched.

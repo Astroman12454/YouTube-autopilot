@@ -1,3 +1,4 @@
+import {microGaze,listenerReaction} from './living_character.mjs';
 import {bodyGeometry} from './master_body.mjs';
 import {solveRigidGrip,dynamicContactPoint} from './coordinated_contact.mjs';
 import {mechanismGeometry} from './mechanisms.mjs';
@@ -10,6 +11,7 @@ function actorPerformance(actors,layers,frame,dialogue){
   const p={...a,_posed:true},s=a.scale??1,sign=a.facing===-1?-1:1;
   const look=point(a.lookAt);if(look){const dx=(look[0]-a.x)*sign,dy=look[1]-a.y;p.gazeX=a.gazeX??clamp(dx/(80*s),-1,1);p.gazeY=a.gazeY??clamp(dy/(120*s),-1,1);if(a.yaw===undefined)p.yaw=clamp(dx/(105*s),-.95,.95);}
   if(a.emotionalLook){const q=point(a.emotionalLook.target);if(q){const w=clamp(a.emotionalLook.weight),dx=(q[0]-a.x)*sign,dy=q[1]-a.y;const x=clamp(dx/(80*s),-1,1),y=clamp(dy/(120*s),-1,1),yaw=clamp(dx/(105*s),-.95,.95);p.gazeX=(p.gazeX??0)*(1-w)+x*w;p.gazeY=(p.gazeY??0)*(1-w)+y*w;const initial=p.yaw??({front:0,threeQuarter:.48,profile:.95,back:1.8}[a.view]??0);p.yaw=initial*(1-w)+yaw*w;}}
+  if(a.masterBody&&a.secondaryMotion!==false&&["idle","listen","wait","look","sit","talk"].includes(a.action||"idle")){const [gx,gy]=microGaze(a,frame);if(a.gazeX===undefined&&!a.tracks?.gazeX&&!a.emotionalLook)p.gazeX=clamp((p.gazeX??0)+gx,-1,1);if(a.gazeY===undefined&&!a.tracks?.gazeY&&!a.emotionalLook)p.gazeY=clamp((p.gazeY??0)+gy,-1,1);p.headTilt=(p.headTilt||0)+listenerReaction(a,actorMap,frame);}
   for(const c of a.contacts||[]){if(frame<c.from||frame>c.to)continue;const pt=c.partner?dynamicContactPoint(c,a,actorMap,frame,bodyGeometry):point(c.target,c.offset);if(!pt)continue;const fadeIn=c.fadeIn??6,fadeOut=c.fadeOut??6,w=Math.min(fadeIn?smooth((frame-c.from)/fadeIn):1,fadeOut?smooth((c.to-frame)/fadeOut):1);p[c.side+"WorldTarget"]=pt;p[c.side+"ContactWeight"]=w;if(c.grip)p[c.side+"Grip"]=c.grip;}
   const cue=(dialogue||[]).find(d=>d.actor===a.cast&&frame>=d.from&&frame<=d.to);
   if(cue){const k=frame-cue.from;p.talk=clamp(cue.amplitude[k]||0);p.speechActive=true;p.mouthRound=clamp(cue.round?.[k]??.3);}
