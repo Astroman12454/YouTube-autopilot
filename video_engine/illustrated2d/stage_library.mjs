@@ -49,7 +49,7 @@ function buildStageCatalog(){
  const views={bedroom:{room_left:[190,460,1.42],room_right:[389,480,1.42]},study:{room_left:[165,460,1.45],room_right:[408,480,1.45]},living_room:{room_left:[174,465,1.4],room_right:[398,480,1.4]},office:{room_left:[175,475,1.4],room_right:[401,475,1.4]},interview:{room_left:[177,495,1.4],room_right:[399,495,1.4]},hallway:{room_left:[172,480,1.4],room_right:[404,480,1.4]},warehouse:{room_left:[175,475,1.4],room_right:[401,475,1.4]},reception_lobby:{room_left:[175,475,1.4],room_right:[401,475,1.4]},bathroom:{room_left:[173,475,1.4],room_right:[403,475,1.4]},street:{room_left:[175,510,1.4],room_right:[401,510,1.4]}};
  for(const [id,st] of Object.entries(catalog.sets)){const family=id.replace(/_(night|warm|old)$/,"");if(views[family])st.focus={...st.focus,...views[family]};}
  // Open frame edges for corridors and exterior circulation spaces. These are not hinged doors.
- for(const id of ["hallway","hallway_old","hospital_corridor","parking_garage","street","street_night","motel_exterior","motel_exterior_night"]){if(catalog.sets[id])catalog.sets[id].edgeAccess=["left","right"];}
+ for(const id of ["hallway","hallway_old","hospital_corridor","parking_garage","street","street_night","motel_exterior","motel_exterior_night"]){if(catalog.sets[id]){const st=catalog.sets[id];st.edgeAccess=["left","right"];if(["hallway","hallway_old","hospital_corridor","parking_garage"].includes(id)){st.slots=Object.fromEntries(Object.entries(st.slots).map(([name,v])=>[name,{...v,y:480,scale:1.15}]));}}}
  return catalog;
 }
 
