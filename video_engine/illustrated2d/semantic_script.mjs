@@ -1,4 +1,5 @@
 import {inferredVisualActions,nonLiteral} from './visual_recipes.mjs';
+import {sceneChoice} from './scene_direction.mjs';
 function semanticIntent(text,infer){
  const t=text.toLowerCase().replace(/[’]/g,"'");
  if(/\b(?:not|never|cannot|can't|don't|doesn't|didn't|won't|wouldn't|shouldn't|without|instead of|pretends? to|imagines?|dreams? of|almost|might|could|would)\b/.test(t))return null;
@@ -19,10 +20,10 @@ function semanticIntent(text,infer){
  return candidates[0]||infer(text);
 }
 
-function normalizeNarrative(input,infer){
+function normalizeNarrative(input,infer,stages=null){
  if(!input?.semantic&&!input?.lines?.some(l=>l.sequence))return {script:input,report:null};
  if(!input.cast||!Array.isArray(input.lines)||!input.lines.length)throw Error("Semantic narrative requires cast and lines");
- const cast=input.cast,aliases=new Map(),out=[],report=[],context={stage:null,location:null,subject:null};let cursor=0;
+ const cast=input.cast,aliases=new Map(),out=[],report=[],context={stage:null,location:null,subject:null};let cursor=0;let previousScene=null;const sceneContexts=new Map();
  const clean=x=>String(x).toLowerCase().replace(/[’]/g,"'").trim();
  const phrase=(text,word)=>new RegExp("(^|[^a-z0-9_])"+word.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?=$|[^a-z0-9_])","i").test(text);
  for(const id of Object.keys(cast)){
@@ -32,7 +33,7 @@ function normalizeNarrative(input,infer){
  }
  const resolve=(text)=>[...new Set([...aliases].filter(([name])=>phrase(text,name)).map(([,id])=>id))];
  const startsWithActor=(text)=>{const t=clean(text).replace(/^(?:then|next|afterwards|later)\s*,?\s*/,"");const a=[...aliases].filter(([name])=>t===name||t.startsWith(name+" ")).sort((a,b)=>b[0].length-a[0].length);return a[0]?.[1];};
- const objects=[["prop_book",/\b(?:book|novel|journal)\b/i],["prop_letter",/\b(?:letter|note|document)\b/i],["prop_photo",/\b(?:photo|picture|photograph)\b/i],["prop_pen",/\b(?:pen|pencil)\b/i],["prop_mug",/\b(?:coffee|tea|mug|cup)\b/i]];
+ const objects=[["prop_book",/\b(?:book|novel|journal)\b/i],["prop_letter",/\b(?:letter|note|document|report|statement|file)\b/i],["prop_photo",/\b(?:photo|picture|photograph)\b/i],["prop_pen",/\b(?:pen|pencil)\b/i],["prop_mug",/\b(?:coffee|tea|mug|cup)\b/i]];
  const emotions={afraid:"fear",terrified:"fear",worried:"fear",nervous:"doubt",relieved:"relief",confused:"doubt",shocked:"shock",sad:"sad",angry:"angry",happy:"smile",exhausted:"tired"};
  for(const [i,line] of input.lines.entries()){
   if(!Number.isInteger(line.frames)||line.frames<15||typeof line.text!=="string"||!line.text.trim())throw Error("Invalid measured sentence "+i);
@@ -44,7 +45,7 @@ function normalizeNarrative(input,infer){
    const {sequence,frames,text,...defaults}=line;
    // Line-level intent/actor lists apply only to unsplit lines. Per-clause semantics override.
    const shared={...defaults};if(parts.length>1){delete shared.intent;delete shared.subject;delete shared.actors;delete shared.other;delete shared.participants;delete shared.asset;delete shared.expression;delete shared.graphic;delete shared.destination;delete shared.meetingPoint;delete shared.transition;delete shared.narrativeBeat;}
-   const p={...shared,...part},stage=p.stage||context.stage,location=p.location||(stage===context.stage?context.location:stage);
+   const p={...shared,...part},selected=stages?sceneChoice(p,stages,previousScene,sceneContexts):null,stage=selected?.selected||p.stage||context.stage,location=selected?.location||p.location||(stage===context.stage?context.location:stage);if(selected)previousScene=selected;
    if(!stage)throw Error("No established location in sentence "+i);
    const simultaneous=!p.intent&&!p.actors&&!nonLiteral(p.text)?p.text.match(/^(.+?)\s+while\s+(.+)$/i):null;
    const safeGestures=new Set(["nod","shake_head","cover_mouth","rub_eyes","cross_arms","hands_on_hips","yawn","stretch","facepalm"]);
