@@ -3,7 +3,7 @@ function drawDetailedHand(g,l,c,side){
  const path=(steps,fill,stroke=shade,width=.75)=>{g.beginPath();for(const [k,...v] of steps)g[k](...v);if(fill){g.fillStyle=fill;g.fill();}if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.lineCap="round";g.lineJoin="round";g.stroke();}};
  const M=(...v)=>["moveTo",...v],L=(...v)=>["lineTo",...v],Q=(...v)=>["quadraticCurveTo",...v],Z=["closePath"];
  g.save();g.translate(...l.end);g.rotate(angle);g.scale((side==="left"?-1:1)*size,size);
- const gr=g.createLinearGradient(-7,0,7,7);gr.addColorStop(0,skin);gr.addColorStop(.76,skin);gr.addColorStop(1,shade);
+ const dir=c.lightDirection===1?1:-1,gr=g.createLinearGradient(dir*7,-3,-dir*7,9);gr.addColorStop(0,skin);gr.addColorStop(.42,skin);gr.addColorStop(1,shade);
  if(c.noir&&mode==="open"){path([M(-5,-5),Q(0,-7,5,-4),L(6,2),L(12,6),Q(14,9,11,10),L(6,7),L(8,16),Q(7,19,5,16),L(3,9),L(3,20),Q(1,23,-1,20),L(-1,9),L(-4,18),Q(-6,20,-7,17),L(-5,8),L(-9,12),Q(-12,12,-12,9),L(-7,3),Z],gr,shade,.65);for(let i=0;i<3;i++)path([M(-3+i*3,7),Q(-2+i*3,8,-1+i*3,7)],null,shade,.45);path([M(-5,0),Q(0,4,4,2),M(-3,4),Q(1,7,4,5)],null,shade,.55);}
  else if(mode==="point"){path([M(-5,-5),Q(1,-7,5,-4),L(6,3),Q(8,7,4,10),L(1,10),L(1,21),Q(-2,25,-4,21),L(-4,9),Q(-9,10,-9,5),L(-5,-5),Z],gr);path([M(-2,7),L(-2,10),M(2,4),L(2,8)],null,shade,.65);}
  else if(mode==="grip"||mode==="fist"){path([M(-6,-5),Q(0,-7,5,-4),Q(10,-2,9,5),Q(8,10,3,11),L(-4,10),Q(-10,8,-8,2),Z],gr);for(let i=0;i<3;i++)path([M(-2+i*3,3),Q(-1+i*3,6,-2+i*3,8)],null,shade,.65);path([M(-6,-1),Q(0,-1,1,4),Q(-1,7,-5,5)],skin,shade,.7);}
