@@ -49,14 +49,24 @@ jobs:
       - name: Install only production dependencies, concurrently
         run: |
           set -euo pipefail
-          command -v ffmpeg
-          command -v ffprobe
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            echo "FFmpeg missing; installing required codecs"
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version | sed -n '1p'
+          ffprobe -version | sed -n '1p'
           python -m pip install -q "google-genai>=2.24.0" "PyYAML>=6,<7" numpy pysubs2 faster-whisper &
           py=$!
           (cd video_engine/illustrated2d && npm install --no-audit --no-fund --prefer-offline) &
           js=$!
-          wait "$py"
-          wait "$js"
+          py_status=0; js_status=0
+          wait "$py" || py_status=$?
+          wait "$js" || js_status=$?
+          echo "Python dependencies: $py_status; Node dependencies: $js_status"
+          test "$py_status" = 0 && test "$js_status" = 0
+          python -c "import google.genai, yaml, numpy, pysubs2, faster_whisper"
+          (cd video_engine/illustrated2d && node --input-type=module -e "import {createCanvas} from '@napi-rs/canvas'; const c=createCanvas(2,2); if (!(await c.encode('jpeg',90)).length) process.exit(1)")
       - name: Generate one voice, align once and compose original score
         run: |
           time python -m video_engine.illustrated2d.production_audio video_engine/illustrated2d/case-file.production.json /tmp/orynax-film

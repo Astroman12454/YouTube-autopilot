@@ -1,1 +1,5 @@
-{"episode":"case-file-simulation","confirm":"INICIAR","publish":false}
+{
+  "episode": "case-file-simulation",
+  "confirm": "INICIAR",
+  "publish": false
+}
