@@ -43,7 +43,7 @@ function normalizeNarrative(input,infer){
   for(const [j,part] of parts.entries()){
    const {sequence,frames,text,...defaults}=line;
    // Line-level intent/actor lists apply only to unsplit lines. Per-clause semantics override.
-   const shared={...defaults};if(parts.length>1){delete shared.intent;delete shared.actors;delete shared.other;delete shared.asset;delete shared.expression;delete shared.graphic;delete shared.destination;delete shared.meetingPoint;delete shared.transition;}
+   const shared={...defaults};if(parts.length>1){delete shared.intent;delete shared.actors;delete shared.other;delete shared.asset;delete shared.expression;delete shared.graphic;delete shared.destination;delete shared.meetingPoint;delete shared.transition;delete shared.narrativeBeat;}
    const p={...shared,...part},stage=p.stage||context.stage,location=p.location||(stage===context.stage?context.location:stage);
    if(!stage)throw Error("No established location in sentence "+i);
    const intent=p.intent||semanticIntent(p.text,infer);

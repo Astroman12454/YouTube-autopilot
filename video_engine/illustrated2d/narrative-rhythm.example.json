@@ -1,0 +1,53 @@
+{
+  "id": "narrative-rhythm-example",
+  "cast": {
+    "viewer": "analyst"
+  },
+  "lines": [
+    {
+      "text": "You wait alone in the room.",
+      "frames": 60,
+      "stage": "study",
+      "subject": "viewer",
+      "intent": "wait",
+      "narrativeBeat": {
+        "kind": "hook",
+        "frame": 30
+      }
+    },
+    {
+      "text": "You inspect the letter, but the signature looks familiar.",
+      "frames": 90,
+      "stage": "study",
+      "subject": "viewer",
+      "intent": "inspect",
+      "asset": "prop_letter",
+      "narrativeBeat": {
+        "kind": "reveal",
+        "frame": 48
+      }
+    },
+    {
+      "text": "You are shocked by the discovery.",
+      "frames": 60,
+      "stage": "study",
+      "subject": "viewer",
+      "intent": "reaction",
+      "narrativeBeat": {
+        "kind": "reaction",
+        "frame": 30
+      }
+    },
+    {
+      "text": "You drop your phone without warning.",
+      "frames": 60,
+      "stage": "study",
+      "subject": "viewer",
+      "intent": "drop_object",
+      "narrativeBeat": {
+        "kind": "reveal",
+        "frame": 30
+      }
+    }
+  ]
+}
