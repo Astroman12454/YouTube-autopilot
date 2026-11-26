@@ -237,7 +237,7 @@
       "holdFrames": 23
     },
     {
-      "text": "When the lights return, he is standing right beside you.",
+      "text": "When the lights return, he is still staring at you.",
       "stage": "horror_living_room",
       "location": "lounge",
       "intent": "establish",
@@ -250,7 +250,7 @@
         },
         {
           "id": "visitor",
-          "slot": "center",
+          "slot": "right",
           "expression": "focus",
           "uncanny": true,
           "secondaryMotion": false
