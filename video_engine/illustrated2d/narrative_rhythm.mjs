@@ -29,4 +29,10 @@ function directRhythm({line,n,intent,primary,insert,shots,actors,previousShot,rh
  const finish=insert&&rhythm.kind==="reveal"?make(insert,"detail",n-split,"reveal_detail"):make(primary,"portrait",n-split,rhythm.kind==="reveal"?"reveal_reaction":"narrative_emphasis");
  return [start,finish];
 }
-export {narrativeRhythm,directRhythm};
+function narrativeTreatment(line,rhythm,context={}){
+ if(line.autoVisual===false)return {};
+ const key=rhythm.kind,colors={hook:{strength:.19,ambient:.11},uncertainty:{strength:.19,ambient:.13,shadowStrength:.21},reveal:{strength:.22,ambient:.09},resolution:{strength:.15,ambient:.05}};
+ const moods={hook:"uneasy",question:"mystery",uncertainty:"tension",reveal:"reveal",resolution:"calm"};
+ return {...(!line.audio&&!context.audio&&moods[key]?{audio:{mood:moods[key]}}:{}),...(!line.lighting&&colors[key]?{lighting:colors[key]}:{})};
+}
+export {narrativeRhythm,directRhythm,narrativeTreatment};
