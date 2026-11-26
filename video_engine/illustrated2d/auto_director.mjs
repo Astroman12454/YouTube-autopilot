@@ -66,7 +66,8 @@ function directNarrative(script,art,stages){
   if(["read","write","drink","inspect"].includes(intent)){setAction(intent);let asset=line.asset||({read:"prop_letter",write:"prop_pen",drink:"prop_mug",inspect:"prop_photo"}[intent]);insert=prop("featured_object",asset,{holder:a.id});if(intent==="write"){for(let f=8;f<n;f+=12)sound("pen",f);}if(intent==="read"||intent==="inspect")sound("paper",Math.min(8,n-1));if(intent==="drink")sound("sip",Math.min(n-1,Math.round(n*.45)));}
   const transfers=[];
   if(intent==="transfer"){require(other&&line.asset&&Array.isArray(line.meetingPoint),"Transfer requires recipient, object and shared point");setAction("offer");other.action="receive";a.lookAt=other.id;other.lookAt=a.id;const obj=prop("featured_object",line.asset);transfers.push({prop:obj,from:a.id,to:other.id,point:line.meetingPoint,frame:Math.floor(n*.5)});sound("lift",Math.floor(n*.5));}
-  if(a&&line.emotions)a.emotions=line.emotions;
+  if(a&&line.emotions)a.emotions=line.emotions;if(a&&line.actionSequence)a.actionSequence=line.actionSequence;
+  for(const p of line.props||[])props.push({...p});for(const e of line.sounds||[])sounds.push({...e});
   let shots;
   if(graphic){require(line.graphic?.kind===intent,"Graphic intent requires authored factual/fictional data at sentence "+i);shots=[{frames:n,focus:"wide",graphic:line.graphic,movement:"hold"}];}
   else if(intent==="establish"){shots=[{frames:n,focus:"wide",movement:"hold"}];}

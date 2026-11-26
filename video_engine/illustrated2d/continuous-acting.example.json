@@ -1,0 +1,104 @@
+{
+  "id": "continuous-acting-example",
+  "cast": {
+    "a": "analyst",
+    "b": "friend"
+  },
+  "beats": [
+    {
+      "frames": 120,
+      "stage": "study",
+      "location": "conversation",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "left",
+          "action": "idle",
+          "actionSequence": [
+            {
+              "frames": 30,
+              "action": "listen",
+              "lookAt": "b"
+            },
+            {
+              "frames": 45,
+              "action": "talk",
+              "lookAt": "b",
+              "expression": "focus"
+            },
+            {
+              "frames": 45,
+              "action": "nod",
+              "expression": "relief",
+              "lookAt": "b"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "slot": "right",
+          "action": "listen",
+          "actionSequence": [
+            {
+              "frames": 30,
+              "action": "talk",
+              "lookAt": "a"
+            },
+            {
+              "frames": 45,
+              "action": "listen",
+              "lookAt": "a"
+            },
+            {
+              "frames": 45,
+              "action": "thinking",
+              "lookAt": "a"
+            }
+          ]
+        }
+      ],
+      "shots": [
+        {
+          "frames": 120,
+          "focus": "wide",
+          "group": [
+            "a",
+            "b"
+          ],
+          "follow": true
+        }
+      ]
+    },
+    {
+      "frames": 90,
+      "stage": "office",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "center",
+          "action": "idle",
+          "actionSequence": [
+            {
+              "frames": 60,
+              "action": "type_keyboard",
+              "seated": true
+            },
+            {
+              "frames": 30,
+              "action": "check_watch",
+              "seated": true
+            }
+          ]
+        }
+      ],
+      "shots": [
+        {
+          "frames": 90,
+          "focus": "a",
+          "framing": "medium",
+          "follow": true
+        }
+      ]
+    }
+  ]
+}
