@@ -41,7 +41,7 @@ function propTransform(l,actor,frame,hand){
  if(![left,right].every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))throw Error("Invalid grip points");
  const a=hand(actor,"left",frame),b=hand(actor,"right",frame);
  const p=[left[0]*w,left[1]*h],q=[right[0]*w,right[1]*h],localLength=Math.hypot(q[0]-p[0],q[1]-p[1]);if(localLength<.001)throw Error("Coincident grip points");
- const dx=b[0]-a[0],dy=b[1]-a[1];if(Math.hypot(dx,dy)>.001)angle=Math.atan2(dy,dx)-Math.atan2(q[1]-p[1],q[0]-p[0]);
+ const dx=b[0]-a[0],dy=b[1]-a[1];if(!l.rigidGrip&&Math.hypot(dx,dy)>.001)angle=Math.atan2(dy,dx)-Math.atan2(q[1]-p[1],q[0]-p[0]);
  const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;
  x=(a[0]+b[0])/2-(mx*Math.cos(angle)-my*Math.sin(angle));y=(a[1]+b[1])/2-(mx*Math.sin(angle)+my*Math.cos(angle));
  }else if(actor){[x,y]=hand(actor,l.side||"right",frame);const anchor=l.gripAnchor||[0,0],ax=anchor[0]*w,ay=anchor[1]*h;x-=ax*Math.cos(angle)-ay*Math.sin(angle);y-=ax*Math.sin(angle)+ay*Math.cos(angle);}

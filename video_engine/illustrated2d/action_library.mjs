@@ -2713,7 +2713,7 @@ function clipEvents(actors,first,last,existing){
  return events;
 }
 
-function pairActions(beat,actors,first,last,bodyGeometry,poseActor){
+function pairActions(beat,actors,first,last,bodyGeometry,poseActor,at=(a)=>a){
  const events=[];
  for(const p of beat.pairActions||[]){
  if(!["handshake","high_five","shoulder_touch"].includes(p.kind))throw Error("Unknown pair action");
@@ -2721,13 +2721,13 @@ function pairActions(beat,actors,first,last,bodyGeometry,poseActor){
  const from=first+(p.from??0),to=first+(p.to??last-first),peak=Math.round(from+(to-from)*.5);
  if(!Number.isInteger(from)||!Number.isInteger(to)||from<first||to>last||to-from<12)throw Error("Invalid pair timing");
  const sideA=p.sideA||"right",sideB=p.sideB||"right";if(!["left","right"].includes(sideA)||!["left","right"].includes(sideB))throw Error("Invalid pair hand");
- const shoulder=(v,side)=>{const geo=bodyGeometry(poseActor(v,peak),peak);return geo.world(geo.arms[side].start);};
+ const shoulder=(v,side)=>{const geo=bodyGeometry(poseActor(at(v,peak),peak),peak);return geo.world(geo.arms[side].start);};
  const x=shoulder(a,sideA),y=shoulder(b,sideB);
  const point=p.point||(p.kind==="shoulder_touch"?y:[(x[0]+y[0])/2,(x[1]+y[1])/2+(p.kind==="handshake"?25:-40)]);
  if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite))throw Error("Invalid pair point");
  for(const [v,q] of (p.kind==="shoulder_touch"?[[a,x]]:[[a,x],[b,y]]))if(Math.hypot(point[0]-q[0],point[1]-q[1])>77*(v.scale??1))throw Error("Pair contact out of reach; bring actors closer");
- const add=(v,side)=>{(v.contacts??=[]).push({side,target:point,from,to,fadeIn:Math.floor((to-from)*.35),fadeOut:Math.floor((to-from)*.3),grip:p.kind==="handshake"?"grip":"relaxed"});};
- add(a,sideA);if(p.kind!=="shoulder_touch")add(b,sideB);a.lookAt=b.id;b.lookAt=a.id;
+ const add=(v,side,partner,partnerSide)=>{(v.contacts??=[]).push({side,target:point,...(p.follow&&!p.point?{partner:partner.id,partnerSide,kind:p.kind}:{}),from,to,fadeIn:Math.floor((to-from)*.35),fadeOut:Math.floor((to-from)*.3),grip:p.kind==="handshake"?"grip":"relaxed"});};
+ add(a,sideA,b,sideB);if(p.kind!=="shoulder_touch")add(b,sideB,a,sideA);a.lookAt=b.id;b.lookAt=a.id;
  if(p.kind==="high_five")events.push({type:"tap",frame:peak});
  }
  return events;

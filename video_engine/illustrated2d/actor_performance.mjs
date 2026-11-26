@@ -1,3 +1,5 @@
+import {bodyGeometry} from './master_body.mjs';
+import {solveRigidGrip,dynamicContactPoint} from './coordinated_contact.mjs';
 import {mechanismGeometry} from './mechanisms.mjs';
 import {doorGeometry} from './scene_physics.mjs';
 function actorPerformance(actors,layers,frame,dialogue){
@@ -8,10 +10,11 @@ function actorPerformance(actors,layers,frame,dialogue){
   const p={...a,_posed:true},s=a.scale??1,sign=a.facing===-1?-1:1;
   const look=point(a.lookAt);if(look){const dx=(look[0]-a.x)*sign,dy=look[1]-a.y;p.gazeX=a.gazeX??clamp(dx/(80*s),-1,1);p.gazeY=a.gazeY??clamp(dy/(120*s),-1,1);if(a.yaw===undefined)p.yaw=clamp(dx/(105*s),-.95,.95);}
   if(a.emotionalLook){const q=point(a.emotionalLook.target);if(q){const w=clamp(a.emotionalLook.weight),dx=(q[0]-a.x)*sign,dy=q[1]-a.y;const x=clamp(dx/(80*s),-1,1),y=clamp(dy/(120*s),-1,1),yaw=clamp(dx/(105*s),-.95,.95);p.gazeX=(p.gazeX??0)*(1-w)+x*w;p.gazeY=(p.gazeY??0)*(1-w)+y*w;const initial=p.yaw??({front:0,threeQuarter:.48,profile:.95,back:1.8}[a.view]??0);p.yaw=initial*(1-w)+yaw*w;}}
-  for(const c of a.contacts||[]){if(frame<c.from||frame>c.to)continue;const pt=point(c.target,c.offset);if(!pt)continue;const fadeIn=c.fadeIn??6,fadeOut=c.fadeOut??6,w=Math.min(fadeIn?smooth((frame-c.from)/fadeIn):1,fadeOut?smooth((c.to-frame)/fadeOut):1);p[c.side+"WorldTarget"]=pt;p[c.side+"ContactWeight"]=w;if(c.grip)p[c.side+"Grip"]=c.grip;}
+  for(const c of a.contacts||[]){if(frame<c.from||frame>c.to)continue;const pt=c.partner?dynamicContactPoint(c,a,actorMap,frame,bodyGeometry):point(c.target,c.offset);if(!pt)continue;const fadeIn=c.fadeIn??6,fadeOut=c.fadeOut??6,w=Math.min(fadeIn?smooth((frame-c.from)/fadeIn):1,fadeOut?smooth((c.to-frame)/fadeOut):1);p[c.side+"WorldTarget"]=pt;p[c.side+"ContactWeight"]=w;if(c.grip)p[c.side+"Grip"]=c.grip;}
   const cue=(dialogue||[]).find(d=>d.actor===a.cast&&frame>=d.from&&frame<=d.to);
   if(cue){const k=frame-cue.from;p.talk=clamp(cue.amplitude[k]||0);p.speechActive=true;p.mouthRound=clamp(cue.round?.[k]??.3);}
   else if(a.dialogueOnly){p.talk=0;p.speechActive=true;}
+  for(const l of layers){if(l.type!=='prop'||l.holder!==a.id||l.side!=='both'||!l.rigidGrip||!l.gripPoints)continue;const solved=solveRigidGrip(l,p,frame,bodyGeometry);if(!solved)continue;for(const side of ['left','right']){p[side+'WorldTarget']=solved[side];p[side+'ContactWeight']=1;p[side+'Grip']='grip';}}
   return p;
  });
 }

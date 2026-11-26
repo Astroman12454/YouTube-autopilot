@@ -1,0 +1,102 @@
+{
+  "id": "two-hand-choreography",
+  "cast": {
+    "a": "analyst"
+  },
+  "beats": [
+    {
+      "frames": 240,
+      "stage": "hallway",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "left",
+          "action": "idle",
+          "actionSequence": [
+            {
+              "frames": 35,
+              "action": "reach",
+              "facing": 1
+            },
+            {
+              "frames": 135,
+              "action": "carry",
+              "destination": "right"
+            },
+            {
+              "frames": 35,
+              "action": "reach"
+            },
+            {
+              "frames": 35,
+              "action": "listen",
+              "facing": -1,
+              "view": "threeQuarter"
+            }
+          ]
+        }
+      ],
+      "props": [
+        {
+          "id": "letter",
+          "asset": "prop_box",
+          "x": 145,
+          "y": 565,
+          "w": 64,
+          "h": 50,
+          "persistent": true,
+          "gripPoints": {
+            "left": [
+              -0.42,
+              0
+            ],
+            "right": [
+              0.42,
+              0
+            ]
+          }
+        }
+      ],
+      "objectActions": [
+        {
+          "kind": "pick_up",
+          "actor": "a",
+          "prop": "letter",
+          "frame": 20,
+          "side": "both"
+        },
+        {
+          "kind": "put_down",
+          "actor": "a",
+          "prop": "letter",
+          "frame": 190,
+          "point": [
+            428,
+            565
+          ],
+          "side": "both"
+        }
+      ],
+      "shots": [
+        {
+          "frames": 240,
+          "focus": "a",
+          "framing": "full",
+          "movement": "follow"
+        }
+      ]
+    },
+    {
+      "frames": 30,
+      "stage": "hallway",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "right",
+          "action": "listen",
+          "facing": -1
+        }
+      ]
+    }
+  ]
+}
