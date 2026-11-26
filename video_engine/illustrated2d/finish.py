@@ -34,5 +34,16 @@ def main():
     subprocess.run(["ffmpeg","-v","error","-n","-i",str(a.visual),"-f","lavfi","-i","anullsrc=r=48000:cl=stereo","-map","0:v:0","-map","1:a:0","-c:v","copy","-c:a","aac","-t",str(expected),str(base)],check=True)
     from video_engine.editor import final_mix
     final_mix(base,a.voice,None,a.output,0.0,0.0,-14.0,False,bed=False,sfx=fx,music=shaped,music_volume=a.music_volume)
-    print(json.dumps({"stage":"audio_finish","wallSeconds":round(time.monotonic()-started,2)}),flush=True)
+    # Decode the finished audio, not just inspect the existence of a stream.
+    # Force ordinary AAC-LC stereo and fast-start MP4 without re-encoding the picture.
+    verified=a.output.with_name(a.output.stem+"-compatible.mp4")
+    subprocess.run(["ffmpeg","-v","error","-n","-i",str(a.output),"-map","0:v:0","-map","0:a:0","-c:v","copy","-c:a","aac","-profile:a","aac_low","-b:a","192k","-ac","2","-ar","48000","-movflags","+faststart",str(verified)],check=True,timeout=90)
+    probe=subprocess.run(["ffmpeg","-hide_banner","-nostats","-i",str(verified),"-map","0:a:0","-af","volumedetect","-f","null","-"],capture_output=True,text=True,check=True,timeout=60)
+    import re
+    mean=re.search(r"mean_volume:\s*(-?[\d.]+) dB",probe.stderr)
+    peak=re.search(r"max_volume:\s*(-?[\d.]+) dB",probe.stderr)
+    if not mean or not peak or float(mean.group(1)) < -40:
+        raise RuntimeError("Final decoded audio is silent or too quiet; retaining original for diagnosis")
+    verified.replace(a.output)
+    print(json.dumps({"stage":"audio_finish","wallSeconds":round(time.monotonic()-started,2),"meanDbfs":float(mean.group(1)),"peakDbfs":float(peak.group(1)),"codec":"aac-lc-stereo"}),flush=True)
 if __name__=="__main__":main()
