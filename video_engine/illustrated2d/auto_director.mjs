@@ -61,7 +61,7 @@ function directNarrative(script,art,stages){
   }
   if(intent==="phone"){setAction("phone");const pickup=Math.min(n-5,Math.max(8,Math.round(n*.25))),lift=Math.min(n-1,pickup+12),sign=a.facing===-1?-1:1,s=a.scale||pos.scale;
    const point=[pos.x+sign*s*48,pos.y+s*112];prop("featured_phone","prop_phone",{x:point[0],y:point[1],tracks:{holder:[{f:0,v:null,ease:"hold"},{f:pickup,v:a.id}]}});
-   a.contacts=[{side:"right",target:point,from:0,to:lift,fadeIn:pickup,fadeOut:lift-pickup,grip:"grip"}];a.tracks={...(a.tracks||{}),rightHand:[{f:0,v:[48,112]},{f:pickup,v:[48,112]},{f:lift,v:[27,3]}]};sound("ring",0);sound("lift",pickup);insert="featured_phone";
+   a.contacts=[{side:"right",target:point,from:0,to:lift,fadeIn:pickup,fadeOut:lift-pickup,grip:"grip"}];a.tracks={...(a.tracks||{}),rightHand:[{f:0,v:[48,112]},{f:pickup,v:[48,112]},{f:lift,v:[43,5]}]};sound("ring",0);sound("lift",pickup);insert="featured_phone";
   }
   if(["read","write","drink","inspect"].includes(intent)){setAction(intent);let asset=line.asset||({read:"prop_letter",write:"prop_pen",drink:"prop_mug",inspect:"prop_photo"}[intent]);insert=prop("featured_object",asset,{holder:a.id});if(intent==="write"){for(let f=8;f<n;f+=12)sound("pen",f);}if(intent==="read"||intent==="inspect")sound("paper",Math.min(8,n-1));if(intent==="drink")sound("sip",Math.min(n-1,Math.round(n*.45)));}
   const transfers=[];

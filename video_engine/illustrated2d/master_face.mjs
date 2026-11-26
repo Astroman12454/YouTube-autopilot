@@ -25,7 +25,9 @@ function drawMasterHead(g,a,c,f){
  if(c.hairStyle==="long"){path([M(-32,-4),Q(-38,-25,-21,-39),Q(4,-53,24,-36),Q(36,-27,32,-5),L(24,-16),Q(13,-20,5,-29),Q(-12,-12,-25,-14),L(-30,8),Z],hair);ellipse(-10,-43,12,10,hair)}
  else if(c.hairStyle==="swept")path([M(-32,-3),Q(-37,-31,-17,-40),Q(13,-48,30,-29),L(32,-9),Q(18,-24,9,-24),Q(-5,-18,-21,-22),L(-29,-3),Z],hair);
  else path([M(-32,-3),Q(-36,-26,-20,-39),Q(3,-48,22,-35),Q(36,-26,32,-4),L(24,-18),Q(10,-27,-2,-21),Q(-14,-18,-25,-22),Z],hair);
- path([M(-21,-32),Q(-5,-42,15,-33)],null,highlight,.9);hairDetails(g,c,turn,false);
+ g.save();
+ if(c.hairStyle!=="curly"&&c.hairStyle!=="long"){g.beginPath();if(c.hairStyle==="swept"){g.moveTo(-32,-3);g.quadraticCurveTo(-37,-31,-17,-40);g.quadraticCurveTo(13,-48,30,-29);g.lineTo(32,-9);g.quadraticCurveTo(18,-24,9,-24);g.quadraticCurveTo(-5,-18,-21,-22);g.lineTo(-29,-3);}else{g.moveTo(-32,-3);g.quadraticCurveTo(-36,-26,-20,-39);g.quadraticCurveTo(3,-48,22,-35);g.quadraticCurveTo(36,-26,32,-4);g.lineTo(24,-18);g.quadraticCurveTo(10,-27,-2,-21);g.quadraticCurveTo(-14,-18,-25,-22);}g.closePath();g.clip();}
+ path([M(-21,-32),Q(-5,-42,15,-33)],null,highlight,.9);hairDetails(g,c,turn,false);g.restore();
  const eyes=profile?[turn>0?17:-17]:[-12+shift*.72,12+shift*.72];
  for(const [i,x] of eyes.entries()){
   const y=-3,near=profile||i===(turn>0?1:0),w=near?5.4:5.1*(1-Math.abs(turn)*.38),h=5.3*s.open;

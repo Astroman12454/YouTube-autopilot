@@ -19,7 +19,7 @@ function hairDetails(g,c,turn,back){
  const sign=style==="swept"?1:-1;
  if(style==="curly"){for(let i=0;i<9;i++){const x=-24+i*6,y=-32-Math.sin(i*Math.PI/8)*9;g.beginPath();g.ellipse(x,y,6.5,6,0,0,Math.PI*2);g.fillStyle=hair;g.fill();path([[x-3,y-2],[x,y-6],[x+3,y-2]],highlight,.85);}}
  else if(style==="buzz"){for(let i=0;i<17;i++){const x=-24+(i%9)*6,y=-30-Math.sin((i%9)*Math.PI/8)*8+Math.floor(i/9)*5;path([[x,y],[x+1,y-2],[x+2,y-1]],highlight,.7);}}
- else{for(let i=0;i<7;i++){const x=-24+i*7,off=Math.sin(seed+i*1.7)*1.7;path([[x,-24-Math.sin(i*Math.PI/6)*8],[x+sign*6,-42+off],[x+sign*12,-33+off]],highlight,.8);}}
+ else{for(let i=0;i<7;i++){const x=-18+i*6,off=Math.sin(seed+i*1.7)*1.7;path([[x,-25-Math.sin(i*Math.PI/6)*7],[x+sign*4,-38+off],[x+sign*7,-32+off]],highlight,.8);}}
  if(style==="long"){for(const k of [-1,1])for(let i=0;i<3;i++)path([[k*(27+i*2),-12],[k*(34+i),10],[k*(26+i*2),35]],highlight,.85);}
  if(back)path([[-20,-10],[turn*5,-20],[22,-7]],highlight,.65);g.restore();
 }

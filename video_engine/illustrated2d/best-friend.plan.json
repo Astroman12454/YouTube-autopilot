@@ -253,7 +253,7 @@
           "id": "viewer",
           "slot": "center",
           "action": "phone",
-          "expression": "smile",
+          "expression": "focus",
           "facing": 1,
           "view": "front",
           "tracks": {
@@ -275,8 +275,8 @@
               {
                 "f": 28,
                 "v": [
-                  27,
-                  3
+                  43,
+                  5
                 ]
               }
             ]
