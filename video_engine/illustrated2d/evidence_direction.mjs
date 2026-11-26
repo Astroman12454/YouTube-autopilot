@@ -41,7 +41,8 @@ function drawEvidenceAsset(g,img,spec,cast,x,y,w,h,drawActor,images){
   const wrap=(v,max)=>{const rows=[];let line="";for(const word of String(v).trim().split(/\s+/)){if(line&&line.length+word.length+1>max){rows.push(line);line=word;}else line+=(line?" ":"")+word;}if(line)rows.push(line);return rows;};
   const title=wrap(spec.title||"DOCUMENT",22),rows=(spec.lines||[]).flatMap(v=>String(v).trim()?wrap(v,29):[""]);
   const start=title.length===2?116:92,step=Math.min(25,Math.floor((345-start)/Math.max(1,rows.length))),ink=({file:"#263f50",letter:"#44372f",report:"#344e59",statement:"#293f4b"})[spec.style]||"#263f50";
-  g.save();g.translate(x,y);g.scale(w/300,h/400);g.textAlign="left";g.textBaseline="alphabetic";g.fillStyle=ink;
+  g.save();g.translate(x,y);g.scale(w/300,h/400);
+  const paper=g.createLinearGradient(4,4,296,396);paper.addColorStop(0,'rgba(255,255,255,.10)');paper.addColorStop(.58,'rgba(255,255,255,0)');paper.addColorStop(1,'rgba(52,42,31,.12)');g.fillStyle=paper;g.fillRect(4,4,292,392);g.strokeStyle='rgba(74,59,45,.18)';g.lineWidth=.8;g.beginPath();g.moveTo(278,384);g.lineTo(292,370);g.lineTo(292,390);g.stroke();g.textAlign="left";g.textBaseline="alphabetic";g.fillStyle=ink;
   g.font="bold 19px sans-serif";title.forEach((v,i)=>g.fillText(v,26,55+i*23,248));
   rows.forEach((v,i)=>{g.font=(v.includes(":")?"bold ":"")+"14.2px sans-serif";g.fillText(v,26,start+i*step,248);});
   g.font="bold 10px sans-serif";g.fillText(spec.footer||"FICTIONAL DOCUMENT",26,373,248);g.restore();return;
