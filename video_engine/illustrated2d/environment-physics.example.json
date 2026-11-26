@@ -1,0 +1,104 @@
+{
+  "id": "environment-physics-example",
+  "cast": {
+    "a": "analyst"
+  },
+  "beats": [
+    {
+      "frames": 150,
+      "stage": "hallway",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "left",
+          "action": "idle"
+        }
+      ],
+      "props": [
+        {
+          "id": "box",
+          "asset": "prop_box",
+          "x": 285,
+          "y": 440,
+          "w": 46,
+          "h": 38,
+          "persistent": true
+        },
+        {
+          "id": "drawer",
+          "type": "mechanism",
+          "kind": "drawer",
+          "x": 350,
+          "y": 510,
+          "w": 100,
+          "h": 60,
+          "open": 0,
+          "persistent": true
+        }
+      ],
+      "objectPhysics": [
+        {
+          "prop": "box",
+          "frame": 15,
+          "material": "wood",
+          "floor": 720,
+          "vx": 65,
+          "spin": 40
+        }
+      ],
+      "doors": [
+        {
+          "id": "door",
+          "x": 220,
+          "y": 300,
+          "w": 90,
+          "h": 320,
+          "persistent": true
+        }
+      ],
+      "mechanismCommands": [
+        {
+          "id": "drawer",
+          "from": 5,
+          "to": 25,
+          "open": 1
+        },
+        {
+          "id": "drawer",
+          "from": 80,
+          "to": 105,
+          "open": 0
+        },
+        {
+          "id": "door",
+          "from": 35,
+          "to": 55,
+          "open": 1
+        },
+        {
+          "id": "door",
+          "from": 95,
+          "to": 120,
+          "open": 0
+        }
+      ],
+      "shots": [
+        {
+          "frames": 150,
+          "focus": "wide"
+        }
+      ]
+    },
+    {
+      "frames": 30,
+      "stage": "hallway",
+      "actors": [
+        {
+          "id": "a",
+          "slot": "left",
+          "action": "idle"
+        }
+      ]
+    }
+  ]
+}

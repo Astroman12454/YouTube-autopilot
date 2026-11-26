@@ -19,16 +19,15 @@ function drawMechanism(g,l){
 }
 
 function applyMechanisms(beat,stage,actors,first,last){
- const events=[];
- for(const c of beat.mechanismCommands||[]){
- const l=stage.layers.find(v=>v.id===c.id&&v.type==="mechanism");if(!l)throw Error("Unknown mechanism "+c.id);
+ const events=[],managed=new Map();
+ for(const c of [...(beat.mechanismCommands||[])].sort((a,b)=>(a.from??0)-(b.from??0))){
+ const l=stage.layers.find(v=>v.id===c.id&&["mechanism","door"].includes(v.type));if(!l)throw Error("Unknown mechanism "+c.id);
  const start=first+(c.from??0),end=first+(c.to??last-first);
  if(!Number.isInteger(start)||!Number.isInteger(end)||start<first||end>last||end<=start||!Number.isFinite(c.open)||c.open<0||c.open>1)throw Error("Invalid mechanism command");
- if(l.tracks?.open?.length)throw Error("Mechanism already animated "+c.id);
- const initial=l.open??0;l.tracks={...(l.tracks||{}),open:[{f:start,v:initial},{f:end,v:c.open}]};
+ let keys=managed.get(l.id);if(!keys){const prior=l.tracks?.open||[];if(prior.length>1)throw Error("Mechanism already animated "+c.id);keys=prior.length?[{...prior[0],ease:"hold"}]:[{f:first,v:l.open??0,ease:"hold"}];managed.set(l.id,keys);}if(start<keys.at(-1).f)throw Error("Overlapping mechanism commands "+c.id);const initial=keys.at(-1).v;if(start===keys.at(-1).f)keys[keys.length-1]={f:start,v:initial};else keys.push({f:start,v:initial});keys.push({f:end,v:c.open,ease:"hold"});l.tracks={...(l.tracks||{}),open:keys};
  if(c.actor){const a=actors.find(v=>v.id===c.actor),side=c.side||"right";if(!a||!["left","right"].includes(side))throw Error("Invalid mechanism actor");
- (a.contacts??=[]).push({side,target:l.id,from:Math.max(first,start-6),to:Math.min(last,end+6),fadeIn:Math.min(6,start-first),fadeOut:Math.min(6,last-end),grip:"grip"});}
- if(Math.abs(initial-c.open)>.001){events.push({type:"latch",frame:start},{type:"door",frame:Math.min(end,start+2)});}
+ const from=Math.max(first,start-6),to=Math.min(last,end+6);if(a.contacts?.some(k=>k.side===side&&k.from<=to&&k.to>=from))throw Error("Mechanism hand contact overlaps");(a.contacts??=[]).push({side,target:l.id,from,to,fadeIn:start-from,fadeOut:to-end,grip:"grip"});}
+ if(Math.abs(initial-c.open)>.001){events.push({type:"latch",frame:start,source:l.id},{type:"door",frame:Math.min(end,start+2),source:l.id});}
  }
  for(const l of stage.layers.filter(v=>v.type==="mechanism"))mechanismGeometry(l);
  return events;
