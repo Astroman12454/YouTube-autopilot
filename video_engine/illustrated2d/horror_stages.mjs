@@ -29,6 +29,12 @@ function horrorStages(lib){
  set("horror_study",study);
  const stairs=wall(12)+R(290,159,201,488,"#151a1d")+R(302,171,178,470,"#232c30")+P("M41 650H535V710H41Z","#171d21")+Array.from({length:7},(_,i)=>R(46+i*58,660-i*37,58,38,i%2?"#434748":"#343b3e")+P(`M${46+i*58} ${660-i*37}h58`,"none","#757b79",1)).join("")+P("M50 540L457 281M50 540V660M457 281V438","none","#1b2124",8);
  set("horror_stairs",stairs);
+ // Frontal bathroom: the framed mirror is a dynamic clipped layer, never a black SVG beam.
+ const bath=wall(19)+R(0,90,576,560,"#303c40")+Array.from({length:8},(_,i)=>R(i*72,90,1,560,"#1f292d")).join("")+Array.from({length:8},(_,i)=>R(0,90+i*72,576,1,"#1f292d")).join("")+R(27,157,112,493,"#151e22")+R(36,168,94,471,"#273034")+E(119,438,4,5,"#737c7b")+R(291,191,248,411,"#151b20")+R(298,198,234,397,"#666b69")+R(303,203,224,387,"#34444b")+R(321,150,188,16,"#96a4a2")+P("M326 166H506L539 601H291Z","#b2c1c00c")+R(293,603,248,30,"#636b6b",3)+R(311,632,212,108,"#293339",2)+P("M394 603V574Q394 557 414 557Q434 557 434 574V590","none","#8d9694",5)+R(325,668,184,2,"#151b20");
+ set("horror_bathroom",bath,[],["left","right"]);
+ lib.sets.horror_bathroom.slots.left={x:156,y:440,scale:1.16};
+ lib.sets.horror_bathroom.slots.center={x:270,y:450,scale:1.1};
+ lib.sets.horror_bathroom.focus.mirror=[415,397,2.2];
  return lib;
 }
 export {horrorStages};
