@@ -6,21 +6,32 @@ function faceLayout(yaw){
  return {turn:t,shift,nose:shift*.96,mouth:shift*.83,eyes:[near,...(far.w>.08?[far]:[])]};
 }
 
-function documentSVG(spec){
+function documentSVG(spec,includeText=true){
  const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
  const themes={file:["#e8e0cd","#263f50","#8d5c43"],letter:["#f4ebd7","#44372f","#8c745f"],report:["#edf0e9","#344e59","#647d83"],statement:["#ede5d5","#293f4b","#8c6255"]},[paper,ink,accent]=themes[spec.style]||themes.file;
  const wrap=(v,max)=>{const words=String(v).trim().split(/\s+/),rows=[];let line="";for(const word of words){if(line&&line.length+word.length+1>max){rows.push(line);line=word;}else line+=(line?" ":"")+word;}if(line)rows.push(line);return rows;};
  const title=wrap(spec.title||"DOCUMENT",22),rows=(spec.lines||[]).flatMap(v=>String(v).trim()?wrap(v,29):[""]);
  if(title.length>2||rows.length>11||[...title,...rows].some(v=>v.length>36))throw Error("Document needs shorter readable text or a second page");
  const start=title.length===2?116:92,step=Math.min(25,Math.floor((345-start)/Math.max(1,rows.length)));
- const text=(str,x,y,size,weight,color)=>`<text x="${x}" y="${y}" font-family="sans-serif" font-size="${size}" font-weight="${weight}" fill="${color}">${esc(str)}</text>`;
+ const text=(str,x,y,size,weight,color)=>includeText?`<text x="${x}" y="${y}" font-family="sans-serif" font-size="${size}" font-weight="${weight}" fill="${color}">${esc(str)}</text>`:"";
  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 300 400"><rect x="2" y="2" width="296" height="396" rx="4" fill="${paper}" stroke="${accent}" stroke-width="2"/><rect x="18" y="18" width="264" height="364" fill="none" stroke="${accent}" opacity=".35"/><rect x="22" y="23" width="256" height="5" fill="${accent}"/>${title.map((v,i)=>text(v,26,55+i*23,19,"bold",ink)).join("")}<path d="M26 ${start-19}H274" stroke="${accent}" stroke-width="1.5"/>${rows.map((v,i)=>text(v,26,start+i*step,14.2,v.includes(":")?"bold":"normal",ink)).join("")}<path d="M26 355H274" stroke="${accent}" opacity=".5"/>${text(spec.footer||"FICTIONAL DOCUMENT",26,373,10,"bold",accent)}</svg>`;
 }
 
 function photoSVG(){return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 300 400"><rect x="2" y="2" width="296" height="396" rx="4" fill="#f1eadb" stroke="#82776b" stroke-width="2"/><rect x="16" y="16" width="268" height="305" fill="#80969c"/><path d="M16 321H284" stroke="#c7bfb0" stroke-width="2"/></svg>`;}
 
 function drawEvidenceAsset(g,img,spec,cast,x,y,w,h,drawActor,images){
- g.drawImage(img,x,y,w,h);if(spec?.type!=="photo")return;
+ g.drawImage(img,x,y,w,h);
+ if(spec?.type==="document"){
+  // Native Canvas text is reliable even when the SVG loader has no font support.
+  const wrap=(v,max)=>{const rows=[];let line="";for(const word of String(v).trim().split(/\s+/)){if(line&&line.length+word.length+1>max){rows.push(line);line=word;}else line+=(line?" ":"")+word;}if(line)rows.push(line);return rows;};
+  const title=wrap(spec.title||"DOCUMENT",22),rows=(spec.lines||[]).flatMap(v=>String(v).trim()?wrap(v,29):[""]);
+  const start=title.length===2?116:92,step=Math.min(25,Math.floor((345-start)/Math.max(1,rows.length))),ink=({file:"#263f50",letter:"#44372f",report:"#344e59",statement:"#293f4b"})[spec.style]||"#263f50";
+  g.save();g.translate(x,y);g.scale(w/300,h/400);g.textAlign="left";g.textBaseline="alphabetic";g.fillStyle=ink;
+  g.font="bold 19px sans-serif";title.forEach((v,i)=>g.fillText(v,26,55+i*23,248));
+  rows.forEach((v,i)=>{g.font=(v.includes(":")?"bold ":"")+"14.2px sans-serif";g.fillText(v,26,start+i*step,248);});
+  g.font="bold 10px sans-serif";g.fillText(spec.footer||"FICTIONAL DOCUMENT",26,373,248);g.restore();return;
+ }
+ if(spec?.type!=="photo")return;
  const c=cast[spec.subject];if(!c)throw Error("Missing photographed actor "+spec.subject);
  g.save();g.translate(x,y);g.scale(w/300,h/400);g.beginPath();g.rect(16,16,268,305);g.clip();
  const gr=g.createLinearGradient(16,16,284,321);gr.addColorStop(0,"#b8c7c8");gr.addColorStop(1,"#5b737f");g.fillStyle=gr;g.fillRect(16,16,268,305);
