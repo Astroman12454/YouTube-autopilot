@@ -4,7 +4,7 @@ function sceneChoice(line,stages,previous,contexts,visualStyle=null){
  const blocked=/\b(?:not|never|instead of|imagines?|pretends?|might|would|could|without|almost|didn.t|doesn.t|can.t|won.t)\b/i.test(line.text);
  const noir=["noir","horror"].includes(visualStyle);
  const noirMap={bedroom:"horror_bedroom",bathroom:"horror_bathroom",living_room:"horror_living_room",office:"horror_study",hallway:"horror_hall",street:"horror_street"};
- const extra=noir?[["horror_kitchen",/\b(?:in|inside|enters?|entered|walks? into) (?:the|a|your|his|her) kitchen\b/i],["horror_train",/\b(?:inside|aboard|boards?|boarded|on) (?:the|a|your|his|her) (?:train|carriage)\b/i],["horror_stairs",/\b(?:on|at|climbs?|climbed) (?:the|a|your|his|her) (?:stairs|staircase)\b/i]]:[];
+ const extra=noir?[["horror_basement",/\b(?:in|inside|enters?|entered|goes? down (?:to|into)|walks? into) (?:the|a|your|his|her) basement\b/i],["horror_attic",/\b(?:in|inside|enters?|entered|climbs? into|walks? into) (?:the|an|your|his|her) attic\b/i],["horror_kitchen",/\b(?:in|inside|enters?|entered|walks? into) (?:the|a|your|his|her) kitchen\b/i],["horror_train",/\b(?:inside|aboard|boards?|boarded|on) (?:the|a|your|his|her) (?:train|carriage)\b/i],["horror_stairs",/\b(?:on|at|climbs?|climbed) (?:the|a|your|his|her) (?:stairs|staircase)\b/i]]:[];
  const inferred=blocked?[]:[...new Set([...rules,...extra].filter(([,re])=>re.test(line.text)).map(([id])=>noir&&names[noirMap[id]]?noirMap[id]:id).filter(id=>names[id]))];
  if(!explicit&&inferred.length>1)throw Error("Ambiguous scene location: "+line.text);
  const rawBase=line.stage||line.stageVariant||inferred[0]||previous?.base;
@@ -37,6 +37,25 @@ function sceneCoverage({line,n,intent,primary,actors,shots,scene,stage,previousS
  if(line.stageView&&intent==="establish"&&!actors.length&&stage?.focus?.[line.stageView])return {shots:[{frames:n,focus:line.stageView,framing:"full",movement:"hold",role:"architecture_detail"}],reason:"authored_room_view"};
  const a=actors.find(q=>q.id===primary);
  if(!a){if(intent==="establish"&&shots.length===1&&shots[0].focus==="wide"&&!shots[0].group){if(scene.changed)return {shots:[{...shots[0],foreground:true}],reason:"empty_location_establish"};if(n>=45&&stage?.detailViews?.architecture&&!previousShot.startsWith("architecture/"))return {shots:[{frames:n,focus:"wide",architectureAsset:stage.detailViews.architecture,movement:"push",role:"independent_architecture"}],reason:"independent_architecture_insert"};const view=previousShot.startsWith("room_left/")?"room_right":"room_left";if(n>=30&&stage?.focus?.[view])return {shots:[{...shots[0],focus:view,framing:"full",movement:"hold",role:"architecture_detail"}],reason:"alternate_room_coverage"};}return {shots,reason:"no_subject"};}
+ const tensionTarget=stage?.suspenseFocus;
+ const environmentalLook={
+  doorway:/\b(?:stare|look|peer|glance)\w* (?:at|toward|into|through) (?:the )?(?:open |dark )?(?:doorway|door)\b/i,
+  threshold:/\b(?:light|shadow) (?:under|beneath) (?:the )?door\b/i,
+  closet:/\b(?:stare|look|peer|glance)\w* (?:at|toward|into) (?:the )?(?:open |dark )?(?:wardrobe|closet)\b/i,
+  window:/\b(?:stare|look|peer|glance)\w* (?:at|toward|through|out of) (?:the )?window\b/i,
+  mirror:/\b(?:stare|look|peer|glance)\w* (?:at|into) (?:the )?mirror\b/i
+ };
+ const blockedLook=/\b(?:not|never|without|cannot|can't|didn't|imagines?|pretends?)\b/i.test(line.text);
+ const minInsert=line.montage?.minFrames??21;
+ if(intent==="look"&&actors.length===1&&tensionTarget&&n>=minInsert*2&&!blockedLook
+    &&environmentalLook[tensionTarget]?.test(line.text)&&!line.practicalMotion&&!line.environment?.mirror
+    &&!actors[0].contacts?.length&&!actors[0].tracks?.leftHand&&!actors[0].tracks?.rightHand){
+   const cut=Math.max(minInsert,Math.min(n-minInsert,Math.round(n*.42)));
+   return {shots:[
+    {focus:primary,framing:"portrait",follow:true,movement:"hold",frames:cut,role:"look_setup"},
+    {focus:tensionTarget,framing:"full",movement:"push",frames:n-cut,role:"environmental_look",pointOfView:primary}
+   ],reason:"suspense_look_cut"};
+ }
  // Do not overwrite a reveal/reaction cut already timed by the narrative director.
  if(shots.some(s=>["narrative_context","narrative_emphasis","reveal_detail","reveal_reaction"].includes(s.role)))return {shots,reason:"narrative_cut_preserved"};
  const min=line.montage?.minFrames??21,wide=stage?.background?.startsWith("set_horror_")?{focus:primary,framing:"full",follow:true,role:"location_establish",movement:"hold"}:{focus:"wide",framing:"full",role:"location_establish",movement:"hold",foreground:true};

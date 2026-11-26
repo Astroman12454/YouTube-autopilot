@@ -27,7 +27,19 @@ function at(item,f){const o={...item};for(const [name,keys] of Object.entries(it
 
 function validateProject(p){if(p.fps!==30||!Number.isInteger(p.frames)||p.frames<1||!p.shots?.length||!p.sets||!p.cast)throw Error("Invalid film");let next=0;const ids=new Set;for(const s of p.shots){if(s.a!==next||!Number.isInteger(s.b)||s.b<s.a||!p.sets[s.set]||ids.has(s.id))throw Error("Invalid shot coverage "+s.id);ids.add(s.id);next=s.b+1}if(next!==p.frames)throw Error("Incomplete timeline");const types=new Set(["rect","ellipse","line","path","image","text","counter","mechanism","door","weather","actor","mirror","handProp","prop","particles","light","travel_scenery","travel_vehicle","cinematic_fx"]);for(const [set,room] of Object.entries(p.sets)){const ids=new Set(room.layers.map(l=>l.id));if(ids.size!==room.layers.length)throw Error("Duplicate layer "+set);for(const l of room.layers){if(!types.has(l.type))throw Error("Unsupported layer "+l.type);if(l.type==="actor"&&!p.cast[l.cast])throw Error("Unknown actor "+l.cast);if(["mirror","handProp"].includes(l.type)&&!room.layers.some(a=>a.id===l.source&&a.type==="actor"))throw Error("Missing source actor "+l.source);for(const k of Object.values(l.tracks||{}))if(k.some((x,i)=>!Number.isInteger(x.f)||i&&x.f<=k[i-1].f))throw Error("Unsorted animation keys "+l.id)}}return p}
 
-function stateAt(p,f){f=clamp(f,0,p.frames-1);let lo=0,hi=p.shots.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(p.shots[mid].b<f)lo=mid+1;else hi=mid;}const shot=p.shots[lo],room=p.sets[shot.set];return {shot,camera:at(shot.camera||{},f),layers:room.layers.map(l=>at(l,f)).filter(l=>l.visible!==false&&(l.from??0)<=f&&f<=(l.to??p.frames-1))}}
+function stateAt(p,f){
+ f=clamp(f,0,p.frames-1);
+ let lo=0,hi=p.shots.length-1;
+ while(lo<hi){const mid=(lo+hi)>>1;if(p.shots[mid].b<f)lo=mid+1;else hi=mid;}
+ const shot=p.shots[lo],room=p.sets[shot.set],observer=shot.pointOfView;
+ const layers=room.layers.map(l=>at(l,f)).filter(l=>{
+  if(l.visible===false||(l.from??0)>f||f>(l.to??p.frames-1))return false;
+  if(!observer)return true;
+  return !(l.type==="actor"&&l.id===observer||l.type==="prop"&&l.holder===observer||
+    ["handProp","mirror"].includes(l.type)&&l.source===observer);
+ });
+ return {shot,camera:at(shot.camera||{},f),layers};
+}
 
 function hand(a,side,f=0){if(side==="both"){const l=hand(a,"left",f),r=hand(a,"right",f);return [(l[0]+r[0])/2,(l[1]+r[1])/2];}if(a.masterBody)return bodyGeometry(a,f).arms[side].world;const x=side==="left"?-1:1;const h=a[side+"Hand"]||[x*58,120];return [a.x+(a.scale??1)*(a.facing===-1?-1:1)*h[0],a.y+(a.scale??1)*(h[1]-(a.bob||0))]}
 
@@ -148,5 +160,5 @@ function drawFrame(g,p,f,images={}){const {shot,camera:baseCamera,layers}=stateA
                      radius:practical.radius*.58,color:practical.color,from:f,speed:1},f);
  g.restore();
 }
-drawPracticalMotion(g,practical,w,h);g.restore();drawAtmosphere(g,w,h,lighting);if(shot.horror){g.save();const fall=g.createRadialGradient(w*.5,h*.43,h*.12,w*.5,h*.46,h*.72);fall.addColorStop(0,'rgba(6,10,15,.06)');fall.addColorStop(.55,'rgba(6,10,15,.21)');fall.addColorStop(1,shot.noir?'rgba(2,5,8,.39)':'rgba(2,5,8,.55)');g.fillStyle=fall;g.fillRect(0,0,w,h);g.restore();}const grad=g.createRadialGradient(w*.5,h*.48,h*.16,w*.5,h*.48,h*.64);grad.addColorStop(0,"rgba(0,0,0,0)");grad.addColorStop(1,`rgba(0,0,0,${shot.vignette??.26})`);g.fillStyle=grad;g.fillRect(0,0,w,h);drawNarrativeTreatment(g,shot.narrativeVisual,w,h,f);const handled=drawNarrativeTransition(g,shot,f,w,h);const dip=handled?0:transitionAlpha(shot,f);if(dip>0){g.save();g.globalAlpha=dip;g.fillStyle=shot.transition.color||"#151c25";g.fillRect(0,0,w,h);g.restore();}for(const l of shot.overlay||[])drawLayer(g,at(l,f),{p,f,room:p.sets[shot.set],images});g.restore()}
+drawPracticalMotion(g,practical,w,h);g.restore();drawAtmosphere(g,w,h,lighting);if(shot.horror){g.save();const fall=g.createRadialGradient(w*.5,h*.43,h*.12,w*.5,h*.46,h*.72);fall.addColorStop(0,'rgba(6,10,15,0)');fall.addColorStop(.55,shot.noir?'rgba(6,10,15,.065)':'rgba(6,10,15,.15)');fall.addColorStop(1,shot.noir?'rgba(2,5,8,.25)':'rgba(2,5,8,.46)');g.fillStyle=fall;g.fillRect(0,0,w,h);g.restore();}const grad=g.createRadialGradient(w*.5,h*.48,h*.16,w*.5,h*.48,h*.64);grad.addColorStop(0,"rgba(0,0,0,0)");grad.addColorStop(1,`rgba(0,0,0,${shot.vignette??.26})`);g.fillStyle=grad;g.fillRect(0,0,w,h);drawNarrativeTreatment(g,shot.narrativeVisual,w,h,f);const handled=drawNarrativeTransition(g,shot,f,w,h);const dip=handled?0:transitionAlpha(shot,f);if(dip>0){g.save();g.globalAlpha=dip;g.fillStyle=shot.transition.color||"#151c25";g.fillRect(0,0,w,h);g.restore();}for(const l of shot.overlay||[])drawLayer(g,at(l,f),{p,f,room:p.sets[shot.set],images});g.restore()}
 export {sample,at,validateProject,stateAt,hand,drawFrame};

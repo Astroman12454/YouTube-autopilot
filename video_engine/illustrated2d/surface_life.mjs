@@ -1,9 +1,13 @@
 // Material-specific environment animation in world coordinates, behind the cast.
 const SURFACES={
- set_horror_bedroom:{glass:[[44,135,69,88],[120,135,73,88],[44,229,69,103],[120,229,73,103]],curtains:[[23,112,46,242,1],[167,112,51,242,-1]],lamp:[281,460,70,42]},
- set_horror_closet:{glass:[[44,135,69,88],[120,135,73,88],[44,229,69,103],[120,229,73,103]],curtains:[[23,112,46,242,1],[167,112,51,242,-1]]},
+ set_horror_bedroom:{glass:[[44,135,71,102],[122,135,71,102],[44,243,71,89],[122,243,71,89]],curtains:[[21,112,32,243,1]],lamp:[281,460,70,42]},
+ set_horror_closet:{glass:[[44,135,71,102],[122,135,71,102],[44,243,71,89],[122,243,71,89]],curtains:[[21,112,32,243,1]]},
+ set_horror_basement:{spill:[299,711,152,37]},
+ set_horror_attic:{glass:[[207,350,80,91],[293,350,80,91],[207,447,80,78],[293,447,80,78]]},
+ set_horror_hall:{spill:[289,652,118,43]},
+ set_horror_entry:{spill:[290,652,111,31]},
  set_horror_study:{glass:[[357,162,73,88],[435,162,82,88],[357,256,73,94],[435,256,82,94]]},
- set_horror_living_room:{glass:[[344,148,90,107],[439,148,93,107],[344,260,90,114],[439,260,93,114]],screen:[382,468,153,84]},
+ set_horror_living_room:{glass:[[344,148,91,117],[442,148,90,117],[344,271,91,103],[442,271,90,103]],screen:[382,468,153,84]},
  set_horror_kitchen:{glass:[[417,157,56,151],[477,157,53,151]],steel:[15,485,546,25]},
  set_horror_bathroom:{glass:[],mirror:[303,203,224,387],steel:[293,603,248,30]},
  set_horror_train:{glass:[[38,222,67,156],[119,222,56,156],[401,222,67,156],[472,222,66,156],[220,215,57,175],[299,215,57,175]],train:true},
@@ -45,10 +49,19 @@ function drawSurfaceLife(g,asset,f,state={},lightLevel=1){
   if(state.rain){for(let j=0;j<13;j++){const u=hash(i*21+j),px=x+u*w,py=y+mod(t*(13+hash(j+50)*34)+hash(j+71)*h,h);const len=4+hash(j+23)*16;g.strokeStyle='rgba(153,186,201,.25)';g.lineWidth=.7;g.beginPath();g.moveTo(px,py);g.quadraticCurveTo(px+.7,py+len*.55,px-.3,py+len);g.stroke();g.fillStyle='rgba(191,212,218,.27)';g.beginPath();g.ellipse(px-.3,py+len,.8,1.8,0,0,Math.PI*2);g.fill();}}
   const u=(1+Math.sin(t*.43+i*.65))/2,cx=x+w*(.1+.8*u),gr=g.createLinearGradient(cx-w*.32,y,cx+w*.3,y+h*.15);gr.addColorStop(0,'rgba(155,185,195,0)');gr.addColorStop(.5,'rgba(155,185,195,'+(.055*level)+')');gr.addColorStop(1,'rgba(155,185,195,0)');g.fillStyle=gr;g.fillRect(x,y,w,h);
  });
+ if(profile.spill){
+  const [x,y,rx,ry]=profile.spill,variation=.88+.12*Math.sin(t*.71);
+  g.save();g.translate(x,y);g.scale(rx,ry);
+  const falloff=g.createRadialGradient(0,0,0,0,0,1);
+  falloff.addColorStop(0,`rgba(226,182,126,${.16*level*variation})`);
+  falloff.addColorStop(.45,`rgba(196,157,112,${.075*level*variation})`);
+  falloff.addColorStop(1,'rgba(168,119,89,0)');
+  g.fillStyle=falloff;g.fillRect(-1,-1,2,2);g.restore();
+ }
  // Curtains are drawn with a fixed rail and progressively displaced folds, not rigid translation.
  for(const [i,[x,y,w,h,side]] of (profile.curtains||[]).entries()){
   const amp=state.wind===undefined?1.5:state.wind*12,sway=(u)=>side*amp*u*u*Math.sin(t*1.15+i*1.7+u*1.5);
-  const top=x,bottom=x+sway(1),gr=g.createLinearGradient(x,y,x+w,y);gr.addColorStop(0,'#22292c');gr.addColorStop(.38,'#3e484a');gr.addColorStop(.62,'#2d3437');gr.addColorStop(1,'#20272a');
+  const top=x,bottom=x+sway(1),gr=g.createLinearGradient(x,y,x+w,y);gr.addColorStop(0,'#201e25');gr.addColorStop(.38,'#514851');gr.addColorStop(.62,'#332b35');gr.addColorStop(1,'#1a1b22');
   g.beginPath();g.moveTo(top,y);g.lineTo(top+w,y);g.bezierCurveTo(top+w+sway(.35),y+h*.32,top+w+sway(.75),y+h*.72,bottom+w,y+h);g.quadraticCurveTo(bottom+w*.5,y+h+3,bottom,y+h);g.bezierCurveTo(top+sway(.75),y+h*.72,top+sway(.35),y+h*.32,top,y);g.closePath();g.fillStyle=gr;g.fill();
   for(let k=1;k<5;k++){const px=x+w*k/5;g.beginPath();g.moveTo(px,y+2);g.bezierCurveTo(px+sway(.35),y+h*.32,px+sway(.75),y+h*.72,px+sway(1),y+h-2);g.strokeStyle=k%2?'rgba(144,158,155,.20)':'rgba(10,18,22,.39)';g.lineWidth=k%2?1.3:2;g.stroke();}
  }

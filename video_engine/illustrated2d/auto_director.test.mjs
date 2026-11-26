@@ -26,3 +26,16 @@ test('flashlight sweep creates a held resource and a practical bound to its angl
  assert.equal(torch.holder,'a');
  assert.ok(torch.tracks.angle[0].v<0&&torch.tracks.angle.at(-1).v>0);
 });
+
+test('noir director frames the basement recess and returns to the same authored location',()=>{
+ const stages=buildStageCatalog(),art=buildCatalog();
+ const {plan}=directNarrative({id:'basement-coverage',visualStyle:'noir',cast:{a:'analyst'},lines:[
+  {text:'You are in the basement.',intent:'establish',frames:90,subject:'a'},
+  {text:'You look into the dark doorway.',intent:'look',frames:75,subject:'a'}
+ ]},art,stages);
+ assert.equal(plan.beats[0].stage,'horror_basement');
+ assert.equal(plan.beats[1].location,plan.beats[0].location);
+ assert.deepEqual(plan.beats[1].actors[0].lookAt,[292,467]);
+ assert.deepEqual(plan.beats[1].shots.map(s=>s.focus),['a','doorway']);
+ assert.equal(plan.beats[1].shots.reduce((sum,s)=>sum+s.frames,0),75);
+});

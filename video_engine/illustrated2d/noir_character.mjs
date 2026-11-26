@@ -30,18 +30,18 @@ function drawNoirHead(g,a,c,f,faceState){
  if(hs==='long')for(const k of [-1,1])for(let i=0;i<5;i++){const x=k*(19+i*1.6);path([M(x,-18),B(x+k*3,-1,x-k*2,22,x+k*2,35)],null,tint(hair,c.highlight||'#73726c',.4)+'65',.5);}
  if(Math.abs(s.yaw)>1.15){path(outline,hair);g.restore();return;}
  for(const k of [-1,1]){
-  const x=k*(10.7+(seed===2?.6:0))+shift*.70,y=-4+k*.35+brow,raise=fear?2.7+s.raise*.35:s.raise*1.4,open=cold?2.1:Math.max(.13,Math.min(fear?4.3:3.0,3.35*s.open));
+  const x=k*(10.7+(seed===2?.6:0))+shift*.70,y=-4+k*.35+brow,raise=fear?2.7+s.raise*.35:s.raise*1.4,open=cold?2.05:Math.max(.13,Math.min(fear?3.9:2.65,3.12*s.open));
   const eyeScale=1-Math.max(0,k*turn)*.42;g.save();g.translate(x,0);g.scale(eyeScale,1);g.translate(-x,0);
   soft(x,y-.5,9.5,7.8,deep,.48);soft(x,y+4,7.8,3.5,tint(shade,'#58616b',.35),.25);
   const inner=k<0?x+6:x-6,outer=k<0?x-7:x+7;const browTension=(s.brow||0)*1.1;
   path([M(outer,y-7-raise*.3),Q(x,y-10-raise,inner,y-7-raise*(fear?.95:.5)-browTension)],null,hair,1.35);for(let i=0;i<8;i++){const u=i/7,px=outer+(inner-outer)*u,py=y-7-Math.sin(Math.PI*u)*(2.5+raise*.5)-raise*.3;path([M(px,py+.5),Q(px+(inner-outer)*.04,py-.8,px+(inner-outer)*.08,py-1.15)],null,hair+'a0',.32);}
   if(open<.45){path([M(x-6,y),Q(x,y+1.6,x+6,y)],null,ink,1.2);g.restore();continue;}
   const eye=[M(x-6.3,y+.3),Q(x-1.5,y-open*1.65,x+6,y-.15),Q(x+1,y+open*.9,x-6.3,y+.3),Z];
-  path(eye,grad(x,y-open*1.6,x,y+open,[[0,tint('#919b98',shade,.37)],[.52,tint('#d0cec2',skin,.22)],[1,tint('#b7b9af',skin,.24)]]),deep,.5);
+  path(eye,grad(x,y-open*1.6,x,y+open,[[0,tint('#919b98',shade,.37)],[.52,tint('#b9b9ac',skin,.37)],[1,tint('#8e9a96',skin,.41)]]),deep,.5);
   g.save();g.beginPath();for(const [m,...v] of eye)g[m](...v);g.clip();
   const gx=x+(cold?0:s.gazeX*1.7),gy=y+(cold?0:s.gazeY*.9);
-  oval(gx,gy,cold?1.35:2.5,2.7,cold?'#343c3b':tint('#657574',shade,.35));
-  oval(gx,gy,cold?.8:1.15,1.8,ink);if(!cold){for(let i=0;i<7;i++){const t=i*2*Math.PI/7;path([M(gx+Math.cos(t)*1.35,gy+Math.sin(t)*1.35),L(gx+Math.cos(t)*2.2,gy+Math.sin(t)*2.35)],null,deep+'80',.24);}}oval(gx+side*.65,gy-.88,.45,.45,lit);g.restore();
+  oval(gx,gy,cold?2.28:2.5,2.7,cold?'#343b39':tint('#657574',shade,.35));
+  oval(gx,gy,cold?1.12:1.15,1.8,ink);if(!cold){for(let i=0;i<7;i++){const t=i*2*Math.PI/7;path([M(gx+Math.cos(t)*1.35,gy+Math.sin(t)*1.35),L(gx+Math.cos(t)*2.2,gy+Math.sin(t)*2.35)],null,deep+'80',.24);}}oval(gx+side*.65,gy-.88,cold?.28:.40,cold?.26:.37,lit);g.restore();
   path([M(x-6.3,y+.3),Q(x-1.5,y-open*1.65,x+6,y-.15)],null,ink,1.05);
   path([M(x-6,y+4.7),Q(x,y+6.3+age*1.3,x+5.2,y+4.2)],null,deep+'bb',.63);
   if(fear||age>.3)path([M(x-6,y-11-raise),Q(x,y-13-raise,x+4,y-11-raise)],null,shade+'99',.5);

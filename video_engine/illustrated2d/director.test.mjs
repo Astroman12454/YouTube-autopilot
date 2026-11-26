@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {compileFilm} from './director.mjs';import {buildCatalog} from './art_library.mjs';import {buildStageCatalog} from './stage_library.mjs';import {validateProject,drawFrame} from './engine.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {compileFilm} from './director.mjs';import {buildCatalog} from './art_library.mjs';import {buildStageCatalog} from './stage_library.mjs';import {validateProject,drawFrame,stateAt} from './engine.mjs';
 const plan=JSON.parse(readFileSync(new URL('./best-friend.plan.json',import.meta.url),'utf8'));
 const compile=p=>compileFilm(p,buildCatalog(),buildStageCatalog());
 test('complete episode compiles and exercises all frame drawing calls',()=>{const {project}=compile(plan);validateProject(project);assert.equal(project.frames,1332);assert.equal(project.shots.length,19);const grad={addColorStop(){}};const g=new Proxy({canvas:{width:1080,height:1920}},{get(o,k){if(k in o)return o[k];if(k==='createRadialGradient'||k==='createLinearGradient')return ()=>grad;return ()=>{}},set(o,k,v){o[k]=v;return true}});const imgs=Object.fromEntries(Object.keys(project.assets).map(id=>[id,{}]));for(let f=0;f<project.frames;f++)drawFrame(g,project,f,imgs);assert.equal(project.events[0].frame,668)});
@@ -24,4 +24,15 @@ test('depth-changing walk connects calibrated anchors and frames the moving acto
  assert.equal(project.shots[2].camera.x,walk.tracks.x[45].v);
  assert.equal(project.sets.beat_2.layers.find(l=>l.id==='a').scale,walk.tracks.scale.at(-1).v);
  assert.ok(Math.abs(walk.gait.initial.left[1]+7*stage.slots.closet.scale-stage.slots.closet.groundY)<1e-8);
+});
+
+test('a subjective insert hides its observer and held props without changing the stage',()=>{
+ const {project}=compileFilm({id:'doorway-insert',cast:{a:'analyst'},beats:[
+  {stage:'horror_basement',frames:60,actors:[{id:'a',slot:'center'}],
+   props:[{id:'phone',asset:'prop_phone',holder:'a',w:25,h:50}],
+   shots:[{focus:'a',frames:30},{focus:'doorway',frames:30,pointOfView:'a'}]}
+ ]},buildCatalog(),buildStageCatalog());
+ assert.ok(stateAt(project,29).layers.some(l=>l.id==='a'));
+ assert.deepEqual(stateAt(project,30).layers.map(l=>l.id),['background']);
+ assert.ok(project.sets.beat_0.layers.some(l=>l.id==='phone'));
 });
