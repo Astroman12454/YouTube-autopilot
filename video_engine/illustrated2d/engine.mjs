@@ -24,7 +24,7 @@ function at(item,f){const o={...item};for(const [name,keys] of Object.entries(it
 
 function validateProject(p){if(p.fps!==30||!Number.isInteger(p.frames)||p.frames<1||!p.shots?.length||!p.sets||!p.cast)throw Error("Invalid film");let next=0;const ids=new Set;for(const s of p.shots){if(s.a!==next||!Number.isInteger(s.b)||s.b<s.a||!p.sets[s.set]||ids.has(s.id))throw Error("Invalid shot coverage "+s.id);ids.add(s.id);next=s.b+1}if(next!==p.frames)throw Error("Incomplete timeline");const types=new Set(["rect","ellipse","line","path","image","text","counter","mechanism","door","weather","actor","mirror","handProp","prop","particles","light","travel_scenery","travel_vehicle","cinematic_fx"]);for(const [set,room] of Object.entries(p.sets)){const ids=new Set(room.layers.map(l=>l.id));if(ids.size!==room.layers.length)throw Error("Duplicate layer "+set);for(const l of room.layers){if(!types.has(l.type))throw Error("Unsupported layer "+l.type);if(l.type==="actor"&&!p.cast[l.cast])throw Error("Unknown actor "+l.cast);if(["mirror","handProp"].includes(l.type)&&!room.layers.some(a=>a.id===l.source&&a.type==="actor"))throw Error("Missing source actor "+l.source);for(const k of Object.values(l.tracks||{}))if(k.some((x,i)=>!Number.isInteger(x.f)||i&&x.f<=k[i-1].f))throw Error("Unsorted animation keys "+l.id)}}return p}
 
-function stateAt(p,f){f=clamp(f,0,p.frames-1);const shot=p.shots.find(s=>s.a<=f&&f<=s.b),room=p.sets[shot.set];return {shot,camera:at(shot.camera||{},f),layers:room.layers.map(l=>at(l,f)).filter(l=>l.visible!==false&&(l.from??0)<=f&&f<=(l.to??p.frames-1))}}
+function stateAt(p,f){f=clamp(f,0,p.frames-1);let lo=0,hi=p.shots.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(p.shots[mid].b<f)lo=mid+1;else hi=mid;}const shot=p.shots[lo],room=p.sets[shot.set];return {shot,camera:at(shot.camera||{},f),layers:room.layers.map(l=>at(l,f)).filter(l=>l.visible!==false&&(l.from??0)<=f&&f<=(l.to??p.frames-1))}}
 
 function hand(a,side,f=0){if(side==="both"){const l=hand(a,"left",f),r=hand(a,"right",f);return [(l[0]+r[0])/2,(l[1]+r[1])/2];}if(a.masterBody)return bodyGeometry(a,f).arms[side].world;const x=side==="left"?-1:1;const h=a[side+"Hand"]||[x*58,120];return [a.x+(a.scale??1)*(a.facing===-1?-1:1)*h[0],a.y+(a.scale??1)*(h[1]-(a.bob||0))]}
 
@@ -62,13 +62,14 @@ function drawStageLife(g,asset,frame,x=0,y=0,w=576,h=1024){
   const mx=wx+ww/2,my=wy+wh/2;
   const panes=[[wx+10,wy+10,mx-wx-13,my-wy-13],[mx+3,wy+10,wx+ww-10-mx-3,my-wy-13],[wx+10,my+3,mx-wx-13,wy+wh-10-my-3],[mx+3,my+3,wx+ww-10-mx-3,wy+wh-10-my-3]];
   const u=osc(profile.night?13:19,i*1.7),cx=wx+ww*(.15+.7*u),r=ww*.58;
+  const light=g.createLinearGradient(cx-r,wy,cx+r,wy+wh*.22);
+  light.addColorStop(0,"rgba(220,238,245,0)");
+  light.addColorStop(.5,profile.night?"rgba(168,205,231,0.15)":"rgba(255,249,225,0.20)");
+  light.addColorStop(1,"rgba(220,238,245,0)");
+  g.globalAlpha=alpha*(.38+.48*osc(11,i));g.fillStyle=light;
   for(const [px,py,pw,ph] of panes){
    g.save();g.beginPath();g.rect(px,py,pw,ph);g.clip();
-   const light=g.createLinearGradient(cx-r,wy,cx+r,wy+wh*.22);
-   light.addColorStop(0,"rgba(220,238,245,0)");
-   light.addColorStop(.5,profile.night?"rgba(168,205,231,0.15)":"rgba(255,249,225,0.20)");
-   light.addColorStop(1,"rgba(220,238,245,0)");
-   g.globalAlpha=alpha*(.38+.48*osc(11,i));g.fillStyle=light;g.fillRect(px,py,pw,ph);g.restore();
+   g.fillRect(px,py,pw,ph);g.restore();
   }
  }
  for(const [i,[lx,ly,rx,ry]] of (profile.fixtures||[]).entries()){
