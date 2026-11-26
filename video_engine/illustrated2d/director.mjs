@@ -22,7 +22,7 @@ import {restoreScene,rememberScene,restorePortable,rememberPortable,continueActo
 import {at,hand} from './engine.mjs';
 import {poseActor} from './rig.mjs';
 import {actorPerformance} from './actor_performance.mjs';
-import {buildSoundPlan,EFFECTS,actionSoundEvents,spatializeEvents} from './sound_direction.mjs';
+import {buildSoundPlan,cinematicCutEvents,EFFECTS,actionSoundEvents,spatializeEvents} from './sound_direction.mjs';
 import {eventClock,groupCamera} from './edit_language.mjs';
 import {routeAround,routeTracks,portalRoute,applyInteractions} from './scene_physics.mjs';
 import {lightingFor,mixColor} from './art_direction.mjs';
@@ -74,6 +74,6 @@ function compileFilm(plan,art,stages){
    if(start!==end+1)throw Error("Shots do not cover beat "+i);previousVisual=visual;
  }
  if(missing.length)throw Error("Missing resources (no render): "+[...new Set(missing)].join(", "));
- const audio=buildSoundPlan(plan,events.sort((a,b)=>a.frame-b.frame));const project={id:plan.id,fps:30,frames:cursor,width:576,height:1024,outputWidth:1080,outputHeight:1920,cast,sets,shots,assets,evidence,events:audio.events,audioSections:audio.sections,simulationLog:sim.log};return {project,files};
+ events.push(...cinematicCutEvents(plan,shots,events));const audio=buildSoundPlan(plan,events.sort((a,b)=>a.frame-b.frame));const project={id:plan.id,fps:30,frames:cursor,width:576,height:1024,outputWidth:1080,outputHeight:1920,cast,sets,shots,assets,evidence,events:audio.events,audioSections:audio.sections,simulationLog:sim.log};return {project,files};
 }
 export {compileFilm};
