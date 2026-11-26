@@ -3,6 +3,10 @@ import math
 import random
 import wave
 from array import array
+from pathlib import Path
+from functools import lru_cache
+import hashlib
+import sys
 
 RATE = 48000
 SOUNDS = {"ring":(.66,720), "lift":(.12,180), "paper":(.28,850),
@@ -82,7 +86,61 @@ def effect(name, seed, surface="wood"):
         else:
             yield (slow*.8+math.sin(math.tau*freq*t)*.25)*env*.13
 
-def render_soundscape(data, destination):
+@lru_cache(maxsize=128)
+def load_recording(path):
+    """Read a local, authorized PCM sample, normalize to mono and resample to RATE."""
+    try:
+        with wave.open(str(path), "rb") as src:
+            channels, width, rate = src.getnchannels(), src.getsampwidth(), src.getframerate()
+            count = src.getnframes()
+            if channels not in (1, 2) or width != 2 or not 8000 <= rate <= 192000 or not 0 < count <= rate * 8:
+                return None
+            raw = array("h")
+            raw.frombytes(src.readframes(count))
+        if sys.byteorder != "little":
+            raw.byteswap()
+        mono = [sum(raw[i:i+channels])/(32768*channels) for i in range(0, len(raw), channels)]
+        if not mono or max(map(abs, mono)) < .001:
+            return None
+        peak = max(map(abs, mono))
+        gain = min(2., .18/peak)
+        n = max(1, round(len(mono)*RATE/rate))
+        out = []
+        fade = max(1, min(round(.008*RATE), n//2))
+        for j in range(n):
+            p = min(len(mono)-1, j*rate/RATE)
+            k = int(p)
+            u = p-k
+            value = mono[k]*(1-u) + mono[min(k+1,len(mono)-1)]*u
+            envelope = min(1., j/fade, (n-1-j)/fade)
+            out.append(value*gain*envelope)
+        return tuple(out)
+    except (OSError, EOFError, wave.Error, ValueError):
+        return None
+
+def recorded_effect(library, name, surface, seed):
+    if library is None or name not in SOUNDS:
+        return None
+    root = Path(library).resolve()
+    if not root.is_dir():
+        return None
+    # Only recognized event and surface names select files; no remote fetches.
+    candidates = [root / name]
+    if surface in ("wood","tile","pavement","carpet","gravel","grass","metal","concrete","stairs","glass","fabric"):
+        candidates.insert(0, root / name / surface)
+    for folder in candidates:
+        paths = sorted(p for p in folder.glob("*.wav") if p.is_file() and p.resolve().is_relative_to(root))
+        if not paths:
+            continue
+        digest = hashlib.sha256(str(seed).encode()).digest()
+        offset = int.from_bytes(digest[:4],"little") % len(paths)
+        for p in paths[offset:] + paths[:offset]:
+            sample = load_recording(str(p.resolve()))
+            if sample is not None:
+                return sample
+    return None
+
+def render_soundscape(data, destination, library=None):
     fps=data["fps"]; n=round(data["frames"]/fps*RATE)
     pcm=array("f",[0.])*(2*n)
     for index,section in enumerate(data.get("sections",[])):
@@ -101,12 +159,22 @@ def render_soundscape(data, destination):
             low=hum*(math.sin(math.tau*hz*t)*.55+math.sin(math.tau*hz*2.013*t)*.25)
             pcm[2*j]+=a*(low+noise*left*5)
             pcm[2*j+1]+=a*(low+noise*right*5)
+    recorded=0; synthesized=0
     for index,event in enumerate(data["events"]):
         start=round(event["frame"]/fps*RATE)
         if start<0 or start>=n:continue
         pan=clamp(event.get("pan",0),-1,1); gain=event.get("gain",1)
         left=math.sqrt((1-pan)/2)*gain; right=math.sqrt((1+pan)/2)*gain
-        for j,v in enumerate(effect(event["type"],event["frame"]*997+index,event.get("surface","wood"))):
+        seed=event["frame"]*997+index
+        surface=event.get("surface","wood")
+        recording=recorded_effect(library,event["type"],surface,seed)
+        if recording is not None:
+            recorded+=1
+            samples=recording
+        else:
+            synthesized+=1
+            samples=effect(event["type"],seed,surface)
+        for j,v in enumerate(samples):
             if start+j>=n:break
             pcm[2*(start+j)]+=left*v; pcm[2*(start+j)+1]+=right*v
     peak=max((abs(v) for v in pcm),default=0)
@@ -114,7 +182,7 @@ def render_soundscape(data, destination):
     out=array("h",(round(clamp(x*scale,-1,1)*32767) for x in pcm))
     with wave.open(str(destination),"wb") as f:
         f.setnchannels(2);f.setsampwidth(2);f.setframerate(RATE);f.writeframes(out.tobytes())
-    return {"peak_before_limit":peak,"gain":scale,"samples":n}
+    return {"peak_before_limit":peak,"gain":scale,"samples":n,"recorded_events":recorded,"synthesized_events":synthesized}
 
 def music_expression(data):
     sections=data.get("sections",[])
