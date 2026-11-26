@@ -17,10 +17,14 @@ function documentSVG(spec,includeText=true){
  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 300 400"><rect x="2" y="2" width="296" height="396" rx="4" fill="${paper}" stroke="${accent}" stroke-width="2"/><rect x="18" y="18" width="264" height="364" fill="none" stroke="${accent}" opacity=".35"/><rect x="22" y="23" width="256" height="5" fill="${accent}"/>${title.map((v,i)=>text(v,26,55+i*23,19,"bold",ink)).join("")}<path d="M26 ${start-19}H274" stroke="${accent}" stroke-width="1.5"/>${rows.map((v,i)=>text(v,26,start+i*step,14.2,v.includes(":")?"bold":"normal",ink)).join("")}<path d="M26 355H274" stroke="${accent}" opacity=".5"/>${text(spec.footer||"FICTIONAL DOCUMENT",26,373,10,"bold",accent)}</svg>`;
 }
 
+function phoneScreenSVG(){return '<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 180 320"><rect x="3" y="3" width="174" height="314" rx="20" fill="#11171b" stroke="#555d63" stroke-width="3"/><rect x="13" y="15" width="154" height="290" rx="12" fill="#202a30"/><rect x="68" y="22" width="44" height="6" rx="3" fill="#090c10"/><circle cx="90" cy="255" r="22" fill="#334d41"/><path d="M78 247Q81 243 86 247L91 253Q96 257 103 253L107 258Q102 269 90 265Q80 260 78 247Z" fill="#a7b8a9"/></svg>';}
 function photoSVG(){return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 300 400"><rect x="2" y="2" width="296" height="396" rx="4" fill="#f1eadb" stroke="#82776b" stroke-width="2"/><rect x="16" y="16" width="268" height="305" fill="#80969c"/><path d="M16 321H284" stroke="#c7bfb0" stroke-width="2"/></svg>`;}
 
 function drawEvidenceAsset(g,img,spec,cast,x,y,w,h,drawActor,images){
  g.drawImage(img,x,y,w,h);
+ if(spec?.type==="phone_screen"){
+  g.save();g.translate(x,y);g.scale(w/180,h/320);g.textAlign="center";g.textBaseline="middle";g.fillStyle="#a7b9bb";g.font="bold 12px sans-serif";g.fillText("INCOMING CALL",90,65,145);g.fillStyle="#e6e4dd";g.font="bold 22px sans-serif";g.fillText(String(spec.caller||"UNKNOWN").slice(0,24),90,114,144);g.fillStyle="#859497";g.font="12px sans-serif";g.fillText("Calling...",90,151,145);g.restore();return;
+ }
  if(spec?.type==="document"){
   // Native Canvas text is reliable even when the SVG loader has no font support.
   const wrap=(v,max)=>{const rows=[];let line="";for(const word of String(v).trim().split(/\s+/)){if(line&&line.length+word.length+1>max){rows.push(line);line=word;}else line+=(line?" ":"")+word;}if(line)rows.push(line);return rows;};
@@ -42,10 +46,10 @@ function drawEvidenceAsset(g,img,spec,cast,x,y,w,h,drawActor,images){
 }
 
 function evidenceShots({line,n,primary,other,insert,resource,rhythm}){
- if(!resource||!["document","photo"].includes(resource.type)||!insert||line.montage===false||line.cameraSequence||line.actionSequence||line.groupMotion||line.objectActions||line.objectPhysics||line.pairActions)return null;
+ if(!resource||!["document","photo","phone_screen"].includes(resource.type)||!insert||line.montage===false||line.cameraSequence||line.actionSequence||line.groupMotion||line.objectActions||line.objectPhysics||line.pairActions)return null;
  const reaction=other?.id||primary;
  const words=line.wordClock||[],pattern=resource.type==='photo'?/^(?:photo|photograph|picture|image)$/i:/^(?:file|folder|document|letter|statement|statements|report|note|paper)$/i;const hits=words.filter(q=>q.confirmed&&pattern.test(q.word));const confirmed=rhythm?.timing==='confirmed_word'&&rhythm.kind==='reveal'?rhythm.cue:hits.length===1?hits[0].frame:null;const detailWords=resource.type==="document"?[resource.title,...(resource.lines||[])].filter(Boolean).join(" ").trim().split(/\s+/).filter(Boolean).length:0;const desired=resource.type==="document"?Math.max(36,Math.min(150,Math.ceil(detailWords*30/3))):42;const tail=Math.max(15,Math.min(24,Math.round(n*.20)));const latest=Math.max(15,n-30);const intro=confirmed===null?Math.max(15,Math.min(30,Math.round(n*.23))):Math.max(15,Math.min(latest,confirmed));
  if(n-intro-tail<desired){if(n-intro<30)return null;return [{frames:intro,focus:primary,framing:"medium",follow:true,role:"present_evidence"},{frames:n-intro,focus:insert,graphic:{kind:"object",subject:insert,palette:"paper",evidence:true},role:"evidence_insert"}];}
  return [{frames:intro,focus:primary,framing:"medium",follow:true,role:"present_evidence"},{frames:n-intro-tail,focus:insert,graphic:{kind:"object",subject:insert,palette:"paper",evidence:true},role:"evidence_insert"},{frames:tail,focus:reaction,framing:"portrait",follow:true,role:"evidence_reaction"}];
 }
-export {faceLayout,documentSVG,photoSVG,drawEvidenceAsset,evidenceShots};
+export {faceLayout,documentSVG,photoSVG,phoneScreenSVG,drawEvidenceAsset,evidenceShots};
