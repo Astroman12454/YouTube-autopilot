@@ -1,0 +1,109 @@
+name: ORYNAX — Measured illustrated production
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - preproduction/illustrated2d-case-file-start.json
+permissions:
+  contents: read
+concurrency:
+  group: orynax-illustrated2d-private
+  cancel-in-progress: false
+jobs:
+  produce:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ORYNAX_PUBLISH_ENABLED: 'NO'
+      ORYNAX_MANUAL_RELEASE_AUTHORIZED: 'NO'
+      IMAGE_BUDGET_USD: '0'
+      CLOUDINARY_UPLOAD_ENABLED: 'NO'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify single episode authorization
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          assert json.loads(Path("preproduction/illustrated2d-case-file-start.json").read_text()) == {"episode":"case-file-simulation","confirm":"INICIAR","publish":False}
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare and check required artwork before paid voice
+        run: |
+          mkdir -p /tmp/orynax-film /tmp/orynax-delivery
+          time node video_engine/illustrated2d/prepare.mjs video_engine/illustrated2d/case-file.production.json /tmp/orynax-preflight
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/npm
+            ~/.cache/huggingface/hub
+          key: illustrated-voice-v1-${{ runner.os }}-py312-node22-whisper-base
+      - name: Install only production dependencies, concurrently
+        run: |
+          set -euo pipefail
+          command -v ffmpeg
+          command -v ffprobe
+          python -m pip install -q "google-genai>=2.24.0" "PyYAML>=6,<7" numpy pysubs2 faster-whisper &
+          py=$!
+          (cd video_engine/illustrated2d && npm install --no-audit --no-fund --prefer-offline) &
+          js=$!
+          wait "$py"
+          wait "$js"
+      - name: Generate one voice, align once and compose original score
+        run: |
+          time python -m video_engine.illustrated2d.production_audio video_engine/illustrated2d/case-file.production.json /tmp/orynax-film
+      - name: Compile measured timeline and required resources
+        run: |
+          time node video_engine/illustrated2d/prepare.mjs /tmp/orynax-film/measured.json /tmp/orynax-film
+      - name: Render complete 1080x1920 episode with detailed profile
+        run: |
+          set -o pipefail
+          time node video_engine/illustrated2d/render.mjs /tmp/orynax-film/project.json /tmp/orynax-delivery/visual.mp4 INICIAR | tee /tmp/orynax-delivery/render-profile.log
+      - name: Mix soundtrack without encoding video a second time
+        run: |
+          time python -m video_engine.illustrated2d.finish --visual /tmp/orynax-delivery/visual.mp4 --voice /tmp/orynax-film/voice.wav --music /tmp/orynax-film/music.wav --events /tmp/orynax-film/events.json --output /tmp/orynax-delivery/ORYNAX-case-file.mp4
+          ffprobe -v error -show_streams -show_format /tmp/orynax-delivery/ORYNAX-case-file.mp4 > /tmp/orynax-delivery/media-report.txt
+      - name: Deliver private finished video and diagnostics
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORYNAX-CASE-FILE-${{ github.run_id }}
+          compression-level: 0
+          path: |
+            /tmp/orynax-delivery/ORYNAX-case-file.mp4
+            /tmp/orynax-delivery/media-report.txt
+            /tmp/orynax-delivery/render-profile.log
+            /tmp/orynax-film/voice-report.json
+            /tmp/orynax-film/sentence-coverage.json
+            /tmp/orynax-film/measured.json
+            /tmp/orynax-film/words.json
+          retention-days: 14
+          if-no-files-found: error
+      - name: Preserve original take and visual master if a later step fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ORYNAX-CASE-FILE-RECOVERY-${{ github.run_id }}
+          compression-level: 0
+          path: |
+            /tmp/orynax-film/voice-original.wav
+            /tmp/orynax-film/voice.wav
+            /tmp/orynax-film/music.wav
+            /tmp/orynax-film/words.json
+            /tmp/orynax-film/measured.json
+            /tmp/orynax-film/voice-report.json
+            /tmp/orynax-film/run.log.jsonl
+            /tmp/orynax-film/project.json
+            /tmp/orynax-film/events.json
+            /tmp/orynax-delivery/visual.mp4
+            /tmp/orynax-delivery/render-profile.log
+          if-no-files-found: warn
+          retention-days: 14
