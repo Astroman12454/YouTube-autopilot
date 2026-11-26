@@ -42,8 +42,8 @@ function drawNoirHead(g,a,c,f,faceState){
  path([M(-2,-5),Q(-1,2,-4.5-nose*.4,9),Q(-6,13,0,13),Q(5+nose,12,4+nose,8),Q(1,0,2,-4),Z],grad(-4,0,5,11,[[0,lit+'66'],[.5,skin],[1,shade]]));
  path([M(-5,10),Q(-3,14,0,12),Q(3,14,5+nose,10)],null,deep,.8);
  path([M(-1,13),L(-1,16)],null,shade,.7);
- const y=20,w=smile?10.5+age:7.2,curve=smile?2.7:fear?-1.1:0,opening=cold&&!smile?0:Math.min(5,Math.max(fear?1.3:0,s.mouth*4));
- path([M(-w,y-curve),Q(-2,y-1.5,w,y-curve+(cold?.7:0)),Q(3,y+opening+2,-w,y-curve),Z],opening>.7?'#292225':tint(shade,skin,.2),deep,.65);
+ const y=20,round=a.speechActive?s.round:0,w=(smile?10.5+age:7.2)*(1-round*.42),curve=smile?2.7:fear?-1.1:0,opening=a.speechActive?Math.min(7,s.mouth*(5.5+round*2)):cold&&!smile?0:Math.min(5,Math.max(fear?1.3:0,s.mouth*4));
+ path([M(-w,y-curve),Q(-2,y-1.5-opening*.22,w,y-curve+(cold?.7:0)),Q(3,y+opening*1.55+1,-w,y-curve),Z],opening>.7?'#292225':tint(shade,skin,.2),deep,.65);
  if(smile&&opening>1.8)path([M(-w+2,y-curve+1),Q(0,y+1,w-2,y-curve+1),L(w-3,y+2.2),Q(0,y+3,-w+3,y+2),Z],'#a49d8d');
  path([M(-w,y-curve),Q(0,y+curve*.55,w,y-curve+(cold?.7:0))],null,ink,.9);
  path([M(-4,25),Q(1,27,5,24.8)],null,lit+'88',.75);
