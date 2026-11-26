@@ -1,3 +1,4 @@
+import {locomotionPath} from './motion_language.mjs';
 import {orchestrateGroup,environmentLayers,specializedGraphic,simulationState} from './advanced_direction.mjs';
 import {restoreScene,rememberScene,continueActor} from './continuity.mjs';
 import {at,hand} from './engine.mjs';
@@ -29,7 +30,7 @@ function compileFilm(plan,art,stages){
      const key=location+"/"+v.id,previous=anchors[key],slot=v.slot||previous?.slot||"center";if(!stage.slots[slot]){missing.push("slot:"+location+":"+slot);continue}const pos=stage.slots[slot];if(previous&&previous.slot!==slot&&!v.move)throw Error("Actor teleports between cuts: "+key);
      const tracks={};for(const [k,ks] of Object.entries(v.tracks||{}))tracks[k]=ks.map(x=>({...x,f:a+x.f}));
      if(v.move){const from=previous?stage.slots[previous.slot]:pos;if(typeof v.move==="object"&&v.move.avoid){const route=routeAround([from.x,from.y],[pos.x,pos.y],b.obstacles||[],v.move.radius??18,v.move.bounds||[0,0,576,1024]);Object.assign(tracks,routeTracks(route,a,end));}else if(end>a){tracks.x=[{f:a,v:from.x},{f:end,v:pos.x}];tracks.y=[{f:a,v:from.y},{f:end,v:pos.y}];}}
-     const actor=continueActor({...v,action:v.action||"idle",expression:v.expression||"neutral",cast:v.id,type:"actor",masterBody:!!cast[v.id]?.masterBody,bodyWidth:cast[v.id]?.bodyWidth??1,contacts:compileContacts(v.contacts,a,n),slot,tracks,actionStart:a,x:pos.x,y:pos.y,scale:v.scale||pos.scale},previous,a,n,at);actors.push(actor);}
+     const actor=continueActor({...v,action:v.action||"idle",expression:v.expression||"neutral",cast:v.id,type:"actor",masterBody:!!cast[v.id]?.masterBody,bodyWidth:cast[v.id]?.bodyWidth??1,contacts:compileContacts(v.contacts,a,n),slot,tracks,actionStart:a,x:pos.x,y:pos.y,scale:v.scale||pos.scale},previous,a,n,at);actors.push(locomotionPath(actor,a,end,at));}
    for(const p of b.props||[]){require(!!assets[p.asset],"asset:"+p.asset);const tracks={};for(const [k,ks] of Object.entries(p.tracks||{}))tracks[k]=ks.map(x=>({...x,f:a+x.f}));if(p.holder)require(local.has(p.holder),"holder:"+p.holder);for(const k of tracks.holder||[])if(k.v)require(local.has(k.v),"holder:"+k.v);extras.push({...p,type:p.type||"prop",tracks,depth:p.depth??3});}
    for(const effect of b.effects||[]){const tracks={};for(const [k,ks] of Object.entries(effect.tracks||{}))tracks[k]=ks.map(x=>({...x,f:a+x.f}));extras.push({...effect,tracks,from:a+(effect.from||0),to:a+(effect.to??n-1),depth:effect.depth??4});}
    for(const sound of b.sounds||[]){if(!["ring","lift","paper","pen","knock","step","door","tap","cloth","sip","latch","page"].includes(sound.type))missing.push("sound:"+sound.type);if(!Number.isInteger(sound.frame)||sound.frame<0||sound.frame>=n)throw Error("Sound outside beat");events.push({...sound,frame:a+sound.frame});}

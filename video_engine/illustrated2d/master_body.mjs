@@ -1,3 +1,4 @@
+import {gaitFoot} from './motion_language.mjs';
 function solveJoint(origin,target,l1,l2,bend=1){
  const dx=target[0]-origin[0],dy=target[1]-origin[1],distance=Math.hypot(dx,dy),ux=distance>1e-8?dx/distance:0,uy=distance>1e-8?dy/distance:1;
  const d=Math.max(Math.abs(l1-l2)+.001,Math.min(l1+l2-.001,distance));
@@ -10,7 +11,7 @@ function bodyGeometry(a,f){
  const scale=a.scale??1,sign=a.facing===-1?-1:1;
  const t=Math.max(0,(f-(a.actionStart??0))/30),sit=clamp(a.sitAmount??(a.seated?1:0),0,1);
  const walking=a.action==="walk",phase=t*(a.actionSpeed||1),lean=clamp(a.bodyLean??(walking?4:a.action==="despair"?12:a.action==="recoil"?-7:0),-22,22)*Math.PI/180;
- const bob=walking?2.3*Math.sin(phase*Math.PI*2)**2:0,hip=[0,104+sit*35-bob];
+ const bob=walking?(a.gait?1.2*(a.gaitWeight??1):2.3*Math.sin(phase*Math.PI*2)**2):0,hip=[0,104+sit*35-bob];if(walking&&a.gait&&!sit){let lower=0;for(const side of [-1,1]){const ft=gaitFoot(a,side<0?"left":"right",f);if(!ft||ft.swing)continue;const width=(a.bodyWidth??1)*(a.view==="profile"?.66:a.view==="threeQuarter"?.84:1),dx=ft.local[0]-side*15*width*Math.cos(lean);const reach=Math.sqrt(Math.max(1,100.8**2-dx**2));lower=Math.max(lower,ft.local[1]-hip[1]-side*15*width*Math.sin(lean)-reach);}hip[1]+=Math.min(22,Math.max(0,lower));}
  const viewWidth=a.view==="profile"?.66:a.view==="threeQuarter"?.84:1,bodyWidth=(a.bodyWidth??1)*viewWidth;const transform=(p)=>{const x=p[0]*bodyWidth,y=p[1]-104-(a.breath||0)*Math.max(0,Math.min(1,(104-p[1])/60));return [hip[0]+x*Math.cos(lean)-y*Math.sin(lean),hip[1]+x*Math.sin(lean)+y*Math.cos(lean)]};
  const world=(p)=>[a.x+sign*scale*p[0],a.y+scale*p[1]];
  const sampleTrack=(k,frame,def)=>{if(!k?.length)return def;if(frame<=k[0].f)return k[0].v;if(frame>=k.at(-1).f)return k.at(-1).v;const i=k.findIndex(v=>v.f>frame),p=k[i-1],q=k[i];let u=(frame-p.f)/(q.f-p.f);if(p.ease==="hold")u=0;else if(p.ease!=="linear")u=smooth(u);return p.v+(q.v-p.v)*u};
@@ -20,7 +21,7 @@ function bodyGeometry(a,f){
   const arm=solveJoint(shoulder,handTarget,39,40,-side);
   arms[name]={start:shoulder,joint:arm.joint,end:arm.end,world:world(arm.end),grip:a[name+"Grip"]||(a.action==="point"&&side===1?"point":(side===1&&["phone","drink","radio","write","receive","offer","open","drive"].includes(a.action)||a.action==="drive"?"grip":"relaxed"))};
   let foot=[side*18+sit*25,201]; 
-  if(walking&&!sit){
+  if(walking&&!sit&&a.gait){foot=gaitFoot(a,name,f).local;}else if(walking&&!sit){
    const cycle=phase+(side<0?0:.5),step=Math.floor(cycle),u=cycle-step,rate=Math.max(.1,a.actionSpeed||1),start=(a.actionStart??0)+(step-(side<0?0:.5))*30/rate;
    const travel=!!a.tracks?.x?.length;
    if(travel){const old=sampleTrack(a.tracks.x,start,a.x),next=sampleTrack(a.tracks.x,start+30/rate,a.x);const wx=u<.6?old:old+(next-old)*smooth((u-.6)/.4);foot[0]=side*18+sign*(wx-a.x)/scale;}
