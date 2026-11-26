@@ -1,7 +1,7 @@
 function sceneChoice(line,stages,previous,contexts){
  const names=stages.sets,explicit=line.stageVariant||line.stage;
  const rules=[["archive",/\b(?:in|inside|enters?|entered) (?:the|an|a) (?:archive|records room)\b/i],["hospital_corridor",/\b(?:in|inside|enters?|entered) (?:the|a) hospital (?:corridor|hallway)\b/i],["diner",/\b(?:in|inside|enters?|entered) (?:the|a) (?:diner|cafeteria)\b/i],["motel_exterior",/\b(?:outside|in front of|arrives? at|arrived at) (?:the|a) motel\b/i],["parking_garage",/\b(?:in|inside|enters?|entered) (?:the|a) parking garage\b/i],["bathroom",/\b(?:in|inside|enters?) (?:the|a|your|his|her) bathroom\b/i],["bedroom",/\b(?:in|inside|enters?) (?:the|a|your|his|her) bedroom\b/i],["living_room",/\b(?:in|inside|enters?) (?:the|a|your|his|her) living room\b/i],["office",/\b(?:in|inside|enters?) (?:the|an|your|his|her) office\b/i],["interview",/\b(?:in|inside|enters?) (?:the|an) interview room\b/i],["hallway",/\b(?:in|inside|enters?) (?:the|a) (?:hallway|corridor)\b/i],["reception_lobby",/\b(?:in|inside|enters?) (?:the|a) (?:reception|lobby)\b/i],["warehouse",/\b(?:in|inside|enters?) (?:the|a|an) warehouse\b/i],["street",/\b(?:on|onto|along) (?:the|a|your|his|her) (?:street|road)\b/i]];
- const blocked=/\b(?:not|never|instead of|imagines?|pretends?|might|would|could)\b/i.test(line.text);
+ const blocked=/\b(?:not|never|instead of|imagines?|pretends?|might|would|could|without|almost|didn.t|doesn.t|can.t|won.t)\b/i.test(line.text);
  const inferred=blocked?[]:rules.filter(([,re])=>re.test(line.text)).map(([id])=>id);
  if(!explicit&&inferred.length>1)throw Error("Ambiguous scene location: "+line.text);
  const rawBase=line.stage||line.stageVariant||inferred[0]||previous?.base;
@@ -49,7 +49,7 @@ function sceneCoverage({line,n,intent,primary,actors,shots,scene,stage,previousS
  const cut=Math.max(min,Math.min(n-min,Math.round(n*.36)));return {shots:[{...wide,frames:cut},{...portrait,frames:n-cut}],reason:"new_location_then_wait"};
  }
  if(!scene.changed&&intent==="establish"&&actors.length===1&&n>=min&&shots.length===1){return {shots:[{...(previousShot===primary+"/medium"?portrait:mid),frames:n}],reason:"avoid_repeated_wide"};}
- if(!scene.changed&&intent==="wait"&&actors.length===1&&n>=min&&shots.length===1&&previousShot===primary+"/medium"){return {shots:[{...portrait,frames:n}],reason:"vary_repeated_wait"};}
+ if(!scene.changed&&["wait","look","reaction"].includes(intent)&&actors.length===1&&n>=min&&shots.length===1&&previousShot===shots[0].focus+"/"+(shots[0].framing||"")){const next=shots[0].framing==="portrait"||shots[0].framing==="close"?{...mid,movement:"pull"}:{...portrait,movement:"push"};return {shots:[{...next,frames:n}],reason:"vary_repeated_stationary_coverage"};}
  // Reserve foreground architecture for wide, static context, never use it on action-critical or evidence shots.
  if(scene.changed&&shots[0]?.focus==="wide"&&!shots[0].group&&["establish","wait"].includes(intent))return {shots:[{...shots[0],foreground:true},...shots.slice(1)],reason:"framed_location"};
  return {shots,reason:"standard_montage"};
