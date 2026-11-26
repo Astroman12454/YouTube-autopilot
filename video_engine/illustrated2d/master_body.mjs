@@ -1,3 +1,4 @@
+import {drawDetailedHand,garmentDetails} from './character_detail.mjs';
 import {gaitFoot} from './motion_language.mjs';
 function solveJoint(origin,target,l1,l2,bend=1){
  const dx=target[0]-origin[0],dy=target[1]-origin[1],distance=Math.hypot(dx,dy),ux=distance>1e-8?dx/distance:0,uy=distance>1e-8?dy/distance:1;
@@ -49,12 +50,8 @@ function drawMasterBody(g,a,c,f,drawHead){
  const shape=(points,fill,stroke=ink,width=1.3)=>{g.beginPath();points.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.lineJoin="round";g.stroke();}};
  const oval=(x,y,rx,ry,color)=>{g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fillStyle=color;g.fill()};
  const limb=(l,color,width)=>{line([l.start,l.joint,l.end],ink,width+2.3);line([l.start,l.joint,l.end],color,width);line([l.start,l.joint,l.end],color,width-1);};
- const drawHand=(l,side)=>{const [x,y]=l.end,angle=Math.atan2(l.end[1]-l.joint[1],l.end[0]-l.joint[0])-Math.PI/2;g.save();g.translate(x,y);g.rotate(angle);if(side==="left")g.scale(-1,1);
-  if(l.grip==="point"){shape([[-6,-5],[5,-5],[6,5],[2,11],[-2,10],[-2,21],[-6,21],[-7,6]],skin,shade,.85);}
-  else if(l.grip==="grip"){oval(0,2,7.5,8,skin);line([[-4,1],[4,1],[4,5]],shade,1);line([[-4,4],[2,4]],shade,.8);}
-  else{shape([[-6,-5],[5,-5],[8,2],[5,10],[2,12],[-4,10],[-7,5]],skin,shade,.9);for(let i=-1;i<=1;i++)line([[i*3,4],[i*3,9]],shade,.6);}
-  g.restore();};
- const drawArm=(l,name)=>{limb(l,shirt,15);line([l.joint,l.end],shirt,13);const cuff=l.end.map((x,i)=>x+(l.joint[i]-x)*.14);line([cuff,l.end],dark,12);drawHand(l,name);};
+ const drawHand=(l,side)=>drawDetailedHand(g,l,c,side);
+ const drawArm=(l,name)=>{limb(l,shirt,c.sleeveWidth??15);line([l.joint,l.end],shirt,(c.sleeveWidth??15)-2);const cuff=l.end.map((x,i)=>x+(l.joint[i]-x)*.14);line([cuff,l.end],dark,12);drawHand(l,name);};
  g.save();g.translate(a.x,a.y);g.scale((a.scale??1)*(a.facing===-1?-1:1),a.scale??1);
  if(a.groundShadow!==false){const feet=Object.values(b.legs).map(l=>l.end);oval((feet[0][0]+feet[1][0])/2,Math.max(feet[0][1],feet[1][1])+8,37,5,"#15161a30");}for(const name of ["left","right"]){const l=b.legs[name];limb(l,pants,20);const [x,y]=l.end;shape([[x-11,y-4],[x+7,y-4],[x+17,y+2],[x+17,y+7],[x-12,y+7]],"#303238",ink,1);line([[x-10,y+5],[x+15,y+5]],"#55565b",1);}
  drawArm(b.arms.left,"left");
@@ -65,11 +62,12 @@ function drawMasterBody(g,a,c,f,drawHead){
  if(view!=="back"){
   const wardrobe=c.wardrobe||"jacket";
   if(wardrobe==="sweater"){line([[-13,34],[0,42],[13,34]].map(T),dark,3.1);line([[-19,101],[19,101]].map(T),dark,1.2);}
+  else if(wardrobe==="hoodie"||wardrobe==="tshirt"){line([[-12,34],[0,44],[12,34]].map(T),dark,2);}
   else if(wardrobe==="suit"){shape([[-11,32],[0,47],[11,32],[14,80],[-14,80]].map(T),"#e7e3d6",dark,.6);shape([[0,44],[-5,50],[0,78],[5,50]].map(T),"#a75e4d",dark,.5);shape([[-13,33],[-25,42],[-9,69],[-18,83],[-4,107]].map(T),dark,null);shape([[13,33],[25,42],[9,69],[18,83],[4,107]].map(T),dark,null);}
   else if(wardrobe==="blouse"){line([[-13,34],[-8,43],[0,47],[8,43],[13,34]].map(T),"#e0b9b2",2.4);line([[0,48],[0,104]].map(T),dark,.9);for(let i=0;i<4;i++){const [x,y]=T([0,59+i*10]);oval(x,y,1.3,1.3,"#e6c3ba");}}
   else{shape([[-11,32],[0,46],[-10,57],[-20,39]].map(T),"#d6d4c9",dark,.7);shape([[11,32],[0,46],[10,57],[20,39]].map(T),"#d6d4c9",dark,.7);line([[0,47],[0,109]].map(T),dark,1.8);line([[-23,79],[-13,79]].map(T),dark,1.4);line([[13,79],[23,79]].map(T),dark,1.4);}
  }else line([[-18,47],[0,51],[18,47]].map(T),dark,1);
- line([[-21,106],[21,106]].map(T),dark,1.3);
+ line([[-21,106],[21,106]].map(T),dark,1.3);garmentDetails(g,b,a,c);
  drawArm(b.arms.right,"right");
  g.save();g.translate(...b.head);g.rotate(b.lean+(a.headTilt||0)*Math.PI/180);drawHead(g,a,c,f);g.restore();g.restore();
 }

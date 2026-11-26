@@ -1,10 +1,10 @@
 function artProfiles(){
  return {
- analyst:{bodyWidth:.94,headWidth:.98,headHeight:1.04,wardrobe:"sweater",shirt:"#587b8b",dark:"#354e60",pants:"#394959"},
- friend:{bodyWidth:1.06,headWidth:1.07,headHeight:.96,wardrobe:"jacket",shirt:"#b26b4d",dark:"#774333",pants:"#393b46"},
- detective:{bodyWidth:1.12,headWidth:1.01,headHeight:1.02,wardrobe:"suit",shirt:"#526772",dark:"#293e4b",pants:"#263843"},
- witness:{bodyWidth:.83,headWidth:.94,headHeight:1.03,wardrobe:"blouse",shirt:"#ae777e",dark:"#76515f",pants:"#494457"},
- relative:{bodyWidth:1.04,headWidth:1.10,headHeight:.98,wardrobe:"sweater",shirt:"#8c9572",dark:"#59674f",pants:"#484b43"}
+ analyst:{handScale:.98,ageDetail:.1,glasses:"none",bodyWidth:.94,headWidth:.98,headHeight:1.04,wardrobe:"sweater",shirt:"#587b8b",dark:"#354e60",pants:"#394959"},
+ friend:{handScale:1.04,ageDetail:0,glasses:"none",bodyWidth:1.06,headWidth:1.07,headHeight:.96,wardrobe:"jacket",shirt:"#b26b4d",dark:"#774333",pants:"#393b46"},
+ detective:{handScale:1.06,ageDetail:.55,glasses:"rect",bodyWidth:1.12,headWidth:1.01,headHeight:1.02,wardrobe:"suit",shirt:"#526772",dark:"#293e4b",pants:"#263843"},
+ witness:{handScale:.92,ageDetail:0,glasses:"none",bodyWidth:.83,headWidth:.94,headHeight:1.03,wardrobe:"blouse",shirt:"#ae777e",dark:"#76515f",pants:"#494457"},
+ relative:{handScale:1.02,ageDetail:.7,glasses:"none",bodyWidth:1.04,headWidth:1.10,headHeight:.98,wardrobe:"sweater",shirt:"#8c9572",dark:"#59674f",pants:"#484b43"}
  };
 }
 
