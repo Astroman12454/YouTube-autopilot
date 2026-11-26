@@ -39,7 +39,7 @@ function directMontage({frames:n,intent,primary,secondary,insert,actors=[],sound
  return use([[0,detail],[Math.max(min,Math.min(n-min,hit+min)),reveal]]);
  }
  if(intent==="reaction"&&n>=min*2){
- const cut=Math.max(min,Math.min(n-min,Math.round(n*.42)));return use([[0,one(primary,"medium","reaction_context")],[cut,reaction(primary,"close")]]);
+ const cut=Math.max(min,Math.min(n-min,Math.round(n*.42)));return use([[0,one(primary,"medium","reaction_context")],[cut,{...reaction(primary,"close"),movement:n>=90?"push":"hold"}]]);
  }
  if(["walk","run","stairs_up","stairs_down","carry","transfer"].includes(intent)&&n>=min*3){
  // Do not hide the action's completion or change sides of the scene.
