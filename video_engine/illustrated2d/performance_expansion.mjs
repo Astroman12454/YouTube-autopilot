@@ -26,7 +26,7 @@ add("shock_dawns",25,{expressionMix:tracks(0,1,1),bodyLean:tracks(0,-7,-3)},{exp
 add("smile_fades",42,{expressionMix:tracks(0,1,1)},{expression:"smile",expressionTo:"focus"});
 add("slow_uncanny_smile",60,{expressionMix:tracks(0,1,1),headTilt:tracks(0,3,3)},{expression:"focus",expressionTo:"smile",blink:false});
 // 17–32: full-body emotion and breathing.
-add("startle_jump",22,{hipOffset:[[0,H],[.16,[0,4]],[.31,[0,-8]],[.55,[0,5]],[1,H]],leftHand:tracks(L,[-33,65]),rightHand:tracks(R,[33,65]),bodyLean:pulse(-9)},{expression:"shock"});
+add("startle_jump",22,{hipOffset:[[0,H],[.16,[0,4]],[.31,[0,-8]],[.55,[0,5]],[1,H]],leftFoot:[[0,F],[.16,F],[.31,[-18,193]],[.55,F],[1,F]],rightFoot:[[0,G],[.16,G],[.31,[18,193]],[.55,G],[1,G]],leftHand:tracks(L,[-33,65]),rightHand:tracks(R,[33,65]),bodyLean:pulse(-9)},{expression:"shock"});
 add("flinch",18,{bodyLean:pulse(-10),headTilt:pulse(-8),leftHand:tracks(L,[-29,72]),rightHand:tracks(R,[29,72])},{expression:"fear"});
 add("freeze_in_fear",45,{breath:[[0,2],[.18,.1],[1,.1]],bodyLean:tracks(0,-3,-3),headTilt:tracks(0,-2,-2)},{expression:"fear"});
 add("hold_breath",60,{breath:[[0,0],[.18,2.6],[.28,3],[.82,3],[1,0]]},{expression:"focus"});
