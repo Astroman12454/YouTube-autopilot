@@ -15,7 +15,7 @@ function applyFurnitureMoves(beat,stage,actors,first,last,at,poseActor,actorPerf
  const actorLayer=stage.layers.find(v=>v.id===a.id&&v.type==="actor");actorLayer.contacts=a.contacts;
  for(let f=start;f<=end;f++){const layers=stage.layers.map(v=>at(v,f)),posed=actorPerformance(layers.filter(v=>v.type==="actor").map(v=>poseActor(v,f)),layers,f,[]),o=layers.find(v=>v.id===l.id),h=hand(posed.find(v=>v.id===a.id),side,f),q=[o.x+center[0]+offset[0],o.y+center[1]+offset[1]];if(Math.hypot(h[0]-q[0],h[1]-q[1])>.75)throw Error("Furniture grip out of reach "+c.id+" frame "+f);}
  }
- const distance=Math.hypot(target[0]-origin[0],target[1]-origin[1]);if(distance>1){events.push({type:"drawer_slide",frame:start,source:l.id,gain:.5},{type:"box_set",frame:end,source:l.id,gain:.35});}
+ const distance=Math.hypot(target[0]-origin[0],target[1]-origin[1]);if(distance>1){const soft=/sofa|bench|chair|bed/.test(l.asset||"")||c.surface==="fabric";events.push({type:soft?"cloth":"drawer_slide",frame:start,source:l.id,gain:.5},{type:soft?"soft_impact":"box_set",frame:end,source:l.id,gain:.35,...(c.surface?{surface:c.surface}:{})});}
  }
  return events;
 }
