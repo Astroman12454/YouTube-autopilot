@@ -1,3 +1,4 @@
+import {horrorStages} from './horror_stages.mjs';
 import {productionStages} from './production_stages.mjs';
 import {detailedStages} from './detailed_stages.mjs';
 import {expandedStages} from './expanded_stages.mjs';
@@ -50,7 +51,7 @@ function buildStageCatalog(){
  for(const [id,st] of Object.entries(catalog.sets)){const family=id.replace(/_(night|warm|old)$/,"");if(views[family])st.focus={...st.focus,...views[family]};}
  // Open frame edges for corridors and exterior circulation spaces. These are not hinged doors.
  for(const id of ["hallway","hallway_old","hospital_corridor","parking_garage","street","street_night","motel_exterior","motel_exterior_night"]){if(catalog.sets[id]){const st=catalog.sets[id];st.edgeAccess=["left","right"];if(["hallway","hallway_old","hospital_corridor","parking_garage"].includes(id)){st.slots=Object.fromEntries(Object.entries(st.slots).map(([name,v])=>[name,{...v,y:480,scale:1.15}]));}}}
- return catalog;
+ return horrorStages(catalog);
 }
 
 function composeStage(catalog,id,actors=[],extras=[]){const s=catalog.sets[id];if(!s)throw Error("Unknown set "+id);const layers=[{id:"background",type:"image",asset:s.background,x:0,y:0,w:576,h:1024,depth:-10}];for(const [name,asset,x,y,w,h,depth] of s.props)layers.push({id:name,type:"image",asset,x,y,w,h,depth,...(s.anchors?.[name]||{})});for(const a of actors){const pos=s.slots[a.slot||"center"];if(!pos)throw Error("Unknown stage slot");layers.push({...pos,...a,id:a.id,type:"actor",depth:a.depth??0});}layers.push(...extras);for(const [i,l] of s.lights.entries())layers.push({...l,type:"light",id:"ambient_"+i,depth:10});layers.sort((a,b)=>(a.depth??0)-(b.depth??0));if(new Set(layers.map(l=>l.id)).size!==layers.length)throw Error("Duplicate stage layer");return {layers,slots:s.slots,focus:s.focus,foreground:s.foreground};}
