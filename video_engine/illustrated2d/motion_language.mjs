@@ -10,7 +10,8 @@ function locomotionPath(actor,first,last,at){
  const pointAt=f=>{let d=total*progress(f);for(let i=0;i<lengths.length;i++){const len=lengths[i];if(d<=len||i===lengths.length-1){const u=len?Math.max(0,Math.min(1,d/len)):0;return points[i].map((p,j)=>p+(points[i+1][j]-p)*u);}d-=len;}return points.at(-1);};
  const tracks={...actor.tracks};for(const [i,key] of ["x","y"].entries())tracks[key]=Array.from({length:duration+1},(_,j)=>({f:first+j,v:pointAt(first+j)[i],ease:"linear"}));
  const sign=actor.frontFacing?(actor.facing===-1?-1:1):points.at(-1)[0]<points[0][0]?-1:points.at(-1)[0]>points[0][0]?1:actor.facing===-1?-1:1;
- const intervals=Math.max(2,Math.min(Math.floor(duration/4),Math.ceil(total/((actor.action==="run"?35:24)*scale))+1));
+ const frontal=actor.frontFacing&&actor.action==="walk",stride=frontal?46:actor.action==="run"?35:24;
+ const intervals=Math.max(2,Math.min(Math.floor(duration/(frontal?10:4)),Math.ceil(total/(stride*scale))+1));
  const interval=duration/intervals,foot=(side,f)=>{const p=pointAt(f);return [p[0]+side*18*scale*sign,p[1]+201*scale];};
  const feet={left:[],right:[]},contacts=[];let current={left:foot(-1,first),right:foot(1,first)};
  for(let i=0;i<intervals;i++){
@@ -42,7 +43,7 @@ function motionAccent(p,a,f){
   const u=Math.max(0,Math.min(1,(f-previous)/Math.max(1,next-previous))),wave=Math.sin(Math.PI*2*u)*(contacts.filter(k=>k.frame<=f).length%2?-1:1);
   if(action!=="carry"&&!a.occupiedHands?.includes("left")&&a.leftHand===undefined&&!a.tracks?.leftHand)out.leftHand=[-46+12*wave*weight,116-4*Math.abs(wave)*weight];
   if(action!=="carry"&&!a.occupiedHands?.includes("right")&&a.rightHand===undefined&&!a.tracks?.rightHand)out.rightHand=[46-12*wave*weight,116-4*Math.abs(wave)*weight];
-  if(a.bodyLean===undefined&&!a.tracks?.bodyLean)out.bodyLean=(action==="run"?12:action==="stairs_up"?8:action==="stairs_down"?-3:4)*weight;
+  if(a.bodyLean===undefined&&!a.tracks?.bodyLean)out.bodyLean=(a.frontFacing&&action==="walk"?1.5:action==="run"?12:action==="stairs_up"?8:action==="stairs_down"?-3:4)*weight;
   out.gaitWeight=weight;
  }
  const actions={reach:16,offer:20,receive:16,point:18,open:22,inspect:18};
