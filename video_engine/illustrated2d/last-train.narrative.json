@@ -189,14 +189,29 @@
         "ambientGain": 0.08,
         "editEffects": false
       },
-      "holdFrames": 22
+      "holdFrames": 22,
+      "lighting": {
+        "key": "#8399a5",
+        "fill": "#111820",
+        "strength": 0.04,
+        "ambient": 0.025,
+        "shadowStrength": 0.08,
+        "dynamicLight": {
+          "source": [
+            288,
+            157
+          ],
+          "strength": 0.045,
+          "radius": 400
+        }
+      }
     },
     {
-      "text": "When the lights return, the carriage is empty. Except for a ticket in your hand.",
+      "text": "When the lights return, both passengers are gone. You're holding a ticket.",
       "stage": "horror_train",
       "location": "train",
       "intent": "read",
-      "frames": 150,
+      "frames": 120,
       "stageMotion": false,
       "subject": "viewer",
       "asset": "train_ticket",
@@ -245,11 +260,11 @@
       "holdFrames": 14
     },
     {
-      "text": "You hear the woman behind you again. This time, her voice is different.",
+      "text": "The woman appears beside you again. This time, her voice is different.",
       "stage": "horror_train",
       "location": "train",
       "intent": "conversation",
-      "frames": 130,
+      "frames": 120,
       "stageMotion": false,
       "subject": "woman",
       "other": "viewer",
