@@ -14,9 +14,18 @@ function livingPose(p,a,f){
  if(rest&&a.headTilt===undefined&&!a.tracks?.headTilt){const slow=Math.sin(t*.91+phase),tiny=Math.sin(t*2.3+phase*.5);out.headTilt=(p.headTilt||0)+head*(.76*slow+.24*tiny);}
  if(safe&&a.bodyLean===undefined&&!a.tracks?.bodyLean){out.bodyLean=(p.bodyLean||0)+bias+lean*Math.sin(t*.67+phase);}
  if(safe&&!a.tracks?.hipOffset&&!a.hipOffset&&!a.seated&&a.action!=="sit"){out.hipOffset=[1.6*Math.sin(t*.58+phase),.25*Math.sin(t*rate+phase)];}
- if(safe&&a.action==="talk"&&!a.tracks?.leftHand&&a.leftHand===undefined){
- const u=Math.max(0,Math.sin(t*1.15+phase)),w=u*u*(3-2*u),h=p.leftHand||[-55,118];
- out.leftHand=[h[0]+8*w,h[1]-18*w];
+ if(safe&&a.action==="talk"){
+ // Deterministic phrase-sized gesture envelopes: settle, emphasize, settle.
+ // Never replace an authored limb track or a contact-constrained pose.
+ const offset=(seed%19)/10,clock=t+offset,period=2.25+seed%7*.11,segment=Math.floor(clock/period),local=clock/period-segment;
+ const hash=Math.sin((segment+seed+1)*73.19)*43758.5453,variant=Math.floor((hash-Math.floor(hash))*4);
+ const rise=Math.min(1,Math.max(0,(local-.08)/.22)),fall=Math.min(1,Math.max(0,(.87-local)/.28)),k=Math.min(rise,fall),w=k*k*(3-2*k);
+ const emph=1+Math.sin(local*Math.PI*2)*.08;
+ const gestures=[[[-44,105],[41,75]],[[-33,78],[34,80]],[[-50,110],[60,63]],[[-48,92],[44,100]]],goals=gestures[variant];
+ for(const [i,side] of ["left","right"].entries()){
+ const key=side+"Hand",h=p[key]||[(i?1:-1)*44,118],goal=goals[i];
+ if(!a.tracks?.[key]&&a[key]===undefined)out[key]=h.map((v,j)=>v+(goal[j]-v)*w*emph);
+ }
  }
  if(a.reaction){const q=a.reaction,dt=f-(q.frame??a.actionStart??0),length=q.duration??18;if(dt>=0&&dt<=length){const w=Math.sin(Math.PI*dt/length);out.bodyLean=(out.bodyLean||0)+(q.lean??-8)*w;out.headTilt=(out.headTilt||0)+(q.tilt??-5)*w;}}
  return out;
