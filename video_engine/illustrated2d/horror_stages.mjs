@@ -1,8 +1,10 @@
 // Original flat, front-elevation nocturnal sets for the horror production profile.
 function horrorStages(lib){
- const R=(x,y,w,h,c,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}"/>`;
- const P=(d,c,stroke="none",sw=1)=>`<path d="${d}" fill="${c}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`;
- const E=(x,y,rx,ry,c)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/>`;
+ // Native SVG rasterizers need explicit opacity instead of CSS 8-digit hex.
+ const paint=(name,c)=>{const m=/^#([0-9a-f]{6})([0-9a-f]{2})$/i.exec(c);return m?`${name}="#${m[1]}" ${name}-opacity="${(parseInt(m[2],16)/255).toFixed(5)}"`:`${name}="${c}"`;};
+ const R=(x,y,w,h,c,rx=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" ${paint("fill",c)}/>`;
+ const P=(d,c,stroke="none",sw=1)=>`<path d="${d}" ${paint("fill",c)} ${paint("stroke",stroke)} stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`;
+ const E=(x,y,rx,ry,c)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" ${paint("fill",c)}/>`;
  const put=(id,w,h,b)=>{if(lib.assets[id])throw Error("Duplicate horror asset "+id);lib.assets[id]="art/"+id+".svg";lib.files[id+".svg"]=`<svg xmlns="http://www.w3.org/2000/svg" width="${w*2}" height="${h*2}" viewBox="0 0 ${w} ${h}">${b}</svg>`;};
  const noise=(seed)=>Array.from({length:340},(_,i)=>{const x=(i*137.507+seed*41)%576,y=(i*83.81+seed*33)%1024;return R(x,y,1+i%4,.5+i%2,i%3===0?"#89919712":"#00000023");}).join("");
  const wall=(seed)=>`<defs><linearGradient id="wall" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#10171c"/><stop offset=".57" stop-color="#313b40"/><stop offset="1" stop-color="#1d2629"/></linearGradient><radialGradient id="moon"><stop stop-color="#7893a2" stop-opacity=".28"/><stop offset="1" stop-color="#1d2629" stop-opacity="0"/></radialGradient></defs>`+R(0,0,576,650,"#30393e")+R(0,0,576,145,"#20292e")+R(0,565,576,85,"#293338")+R(0,650,576,374,"#242829")+R(0,641,576,13,"#13191c")+R(0,0,576,65,"#0b1014")+[705,782,875,984].map(y=>P(`M0 ${y}H576`,"none","#171b1d",3)).join("")+P("M22 104l12 41-8 21 20 29-5 49M511 79l-9 58 17 27-12 46M418 420l12 41-5 31","none","#11191c",1.5)+noise(seed);
