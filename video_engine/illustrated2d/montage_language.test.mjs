@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {directMontage,composeCamera} from './montage_language.mjs';
+const actors=[{id:'a',x:160,facing:1},{id:'b',x:420,facing:-1}];
+test('montage preserves exact measured frames and minimum shot duration',()=>{for(let n=15;n<=240;n++)for(const intent of ['conversation','phone','read','reaction','walk','transfer']){const q=directMontage({frames:n,intent,primary:'a',secondary:'b',actors,insert:['phone','read'].includes(intent)?'obj':null,sounds:[{type:'lift',frame:Math.floor(n*.3)}],line:{}});if(q){assert.equal(q.reduce((t,x)=>t+x.frames,0),n);assert.ok(q.every(x=>x.frames>=21||q.length===1))}}});
+test('dialogue look room keeps the screen direction',()=>{const p=new Map(actors.map(a=>[a.id,a]));assert.ok(composeCamera({x:160,y:430,zoom:3},actors[0],p,{lookToward:'b',lead:.14}).x>160);assert.ok(composeCamera({x:420,y:430,zoom:3},actors[1],p,{lookToward:'a',lead:.14}).x<420)});
