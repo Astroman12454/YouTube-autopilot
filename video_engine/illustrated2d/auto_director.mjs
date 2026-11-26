@@ -108,6 +108,13 @@ function directNarrative(script,art,stages){
   const transfers=[];
   if(intent==="transfer"){require(other&&line.asset&&Array.isArray(line.meetingPoint),"Transfer requires recipient, object and shared point");setAction("offer");other.action="receive";a.lookAt=other.id;other.lookAt=a.id;const obj=prop(line.objectId||"featured_object",line.asset,{...(line.portable?{portable:true,persistent:true}:{})});const handover=line.actionWord!==undefined?resolveWordCue(line,line.actionWord):Math.floor(n*.5);transfers.push({prop:obj,from:a.id,to:other.id,point:line.meetingPoint,frame:handover});sound("lift",handover);}
   if(a&&line.emotions)a.emotions=line.emotions;if(a&&line.actionSequence)a.actionSequence=line.actionSequence;for(const actor of actors){const lastMove=(actor.actionSequence||[]).filter(q=>q.destination).at(-1);if(lastMove){require(stage.slots[lastMove.destination],"Unknown phase destination");existing[actor.id]=lastMove.destination;}const lastFacing=(actor.actionSequence||[]).filter(q=>q.facing!==undefined).at(-1);if(lastFacing)orientations.set(scope+"/"+actor.id,{facing:lastFacing.facing,view:lastFacing.view||actor.view});}
+  // An explicitly authored action always wins. Otherwise, enrich static
+  // narration with a uniquely matched literal performance from the catalog.
+  if(a&&["establish","reaction","wait","look"].includes(intent)&&line.autoVisual!==false&&!nonLiteral(line.text)&&!a.contacts?.length&&!a.actionSequence&&!a.move&&!a.tracks?.leftHand&&!a.tracks?.rightHand){
+   const authored=line.actors?.find(q=>q.id===a.id)?.action;
+   const matches=inferredVisualActions(line.text).filter(id=>Object.hasOwn(CLIPS,id)&&!FULL_BODY.has(id)&&!["scroll_phone","turn_page","type_keyboard"].includes(id));
+   if(matches.length===1&&(!authored||["idle","listen","wait","look"].includes(authored))){a.action=matches[0];const clip=CLIPS[a.action];if(!clip.loop&&a.actionSpeed===undefined)a.actionSpeed=Math.max(.65,Math.min(2.5,clip.duration/Math.max(15,n-5)));}
+  }
   for(const p of line.props||[])props.push({...p});for(const e of line.sounds||[])sounds.push({...e});for(const e of timedSounds(line))sounds.push(e);
   let shots;
   if(graphic){require(line.graphic?.kind===intent,"Graphic intent requires authored factual/fictional data at sentence "+i);shots=[{frames:n,focus:"wide",graphic:line.graphic,movement:"hold"}];}
