@@ -140,10 +140,30 @@ def recorded_effect(library, name, surface, seed):
                 return sample
     return None
 
+def ambience_runs(sections):
+    """Keep the room tone continuous through music-only or effect-only edits."""
+    runs = []
+    for section in sections:
+        prev = runs[-1] if runs else None
+        if (prev and prev["to"] == section["from"]
+                and prev["ambience"] == section["ambience"]
+                and prev["ambientGain"] == section["ambientGain"]):
+            prev["to"] = section["to"]
+        else:
+            runs.append(dict(section))
+    return runs
+
+def event_sample_limit(event, fps, remaining):
+    """An optional authored stop prevents a sustained effect masking its next action."""
+    frames = event.get("durationFrames")
+    if isinstance(frames, (int, float)) and not isinstance(frames, bool) and math.isfinite(frames) and frames > 0:
+        return min(remaining, max(1, round(frames * RATE / fps)))
+    return remaining
+
 def render_soundscape(data, destination, library=None):
     fps=data["fps"]; n=round(data["frames"]/fps*RATE)
     pcm=array("f",[0.])*(2*n)
-    for index,section in enumerate(data.get("sections",[])):
+    for index,section in enumerate(ambience_runs(data.get("sections",[]))):
         kind=section["ambience"]
         hz,hum,noise=AMBIENCE[kind]
         if kind=="silence" or section["ambientGain"]==0:continue
@@ -174,9 +194,12 @@ def render_soundscape(data, destination, library=None):
         else:
             synthesized+=1
             samples=effect(event["type"],seed,surface)
+        limit=event_sample_limit(event,fps,n-start)
+        fade=max(1,min(round(.012*RATE),limit//2))
         for j,v in enumerate(samples):
-            if start+j>=n:break
-            pcm[2*(start+j)]+=left*v; pcm[2*(start+j)+1]+=right*v
+            if j>=limit:break
+            envelope=min(1.,(limit-1-j)/fade)
+            pcm[2*(start+j)]+=left*v*envelope; pcm[2*(start+j)+1]+=right*v*envelope
     peak=max((abs(v) for v in pcm),default=0)
     scale=min(1.,.65/max(peak,1e-9))
     out=array("h",(round(clamp(x*scale,-1,1)*32767) for x in pcm))
