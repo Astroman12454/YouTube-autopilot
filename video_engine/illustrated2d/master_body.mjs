@@ -37,10 +37,10 @@ function bodyGeometry(a,f){
 
 function blendBodyPose(current,previous,u){
  const k=Math.max(0,Math.min(1,u)),t=k*k*(3-2*k),p={...current};
- for(const key of ["leftHand","rightHand","leftFoot","rightFoot","hipOffset"]){const defaults={leftHand:[-44,118],rightHand:[44,118],leftFoot:[-18,201],rightFoot:[18,201],hipOffset:[0,0]};if(previous[key]||current[key]){const a=previous[key]||defaults[key],b=current[key]||defaults[key];p[key]=a.map((x,i)=>x+(b[i]-x)*t);}}
- for(const key of ["headTilt","bodyLean","breath"]){if(previous[key]!==undefined||current[key]!==undefined)p[key]=(previous[key]||0)+((current[key]||0)-(previous[key]||0))*t;}
+ for(const key of ["leftHand","rightHand","leftFoot","rightFoot","hipOffset"]){const defaults={leftHand:[-44,118],rightHand:[44,118],leftFoot:[-18,201],rightFoot:[18,201],hipOffset:[0,0]};if(!current.tracks?.[key]&&(previous[key]||current[key])){const a=previous[key]||defaults[key],b=current[key]||defaults[key];p[key]=a.map((x,i)=>x+(b[i]-x)*t);}}
+ for(const key of ["headTilt","bodyLean","breath"]){if(!current.tracks?.[key]&&(previous[key]!==undefined||current[key]!==undefined))p[key]=(previous[key]||0)+((current[key]||0)-(previous[key]||0))*t;}
  if(previous.fullBody||current.fullBody)p.fullBody=true;
- const a=previous.sitAmount??(previous.seated?1:0),b=current.sitAmount??(current.seated?1:0);p.sitAmount=a+(b-a)*t;
+ const a=previous.sitAmount??(previous.seated?1:0),b=current.sitAmount??(current.seated?1:0);if(!current.tracks?.sitAmount)p.sitAmount=a+(b-a)*t;
  return p;
 }
 
