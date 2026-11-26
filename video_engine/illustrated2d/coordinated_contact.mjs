@@ -21,7 +21,7 @@ function solveRigidGrip(l,a,f,bodyGeometry){
 function dynamicContactPoint(c,actor,others,f,bodyGeometry){
  const target=others.get(c.partner);if(!target)return null;
  const a=bodyGeometry(actor,f),b=bodyGeometry(target,f),x=a.world(a.arms[c.side].start),y=b.world(b.arms[c.partnerSide].start);
- if(c.kind==="shoulder_touch")return y;
+ if(c.kind==="shoulder_touch"||c.kind==="embrace")return y;
  return [(x[0]+y[0])/2,(x[1]+y[1])/2+(c.kind==="high_five"?-40:25)*Math.min(actor.scale??1,target.scale??1)];
 }
 export {gripOffsets,solveRigidGrip,dynamicContactPoint};
