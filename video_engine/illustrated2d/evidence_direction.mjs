@@ -2,8 +2,8 @@ function faceLayout(yaw){
  const t=Math.max(-1,Math.min(1,yaw)),a=Math.abs(t),sign=t<0?-1:1,shift=t*18;
  // Positive yaw faces right. Near eye lies left of the nose; the far eye foreshortens continuously.
  const near={x:sign*(-12+15*a),w:5.4,hScale:1,side:-sign};
- const far={x:sign*(12+15*a),w:5.1*Math.max(0,1-a*1.16),hScale:Math.max(.5,1-a*.35),side:sign};
- return {turn:t,shift,nose:shift*.96,mouth:shift*.83,eyes:a<.01?[{x:-12,w:5.4,hScale:1,side:-1},{x:12,w:5.4,hScale:1,side:1}]:[near,...(far.w>.55?[far]:[])]};
+ const far={x:sign*(12+15*a),w:5.4*Math.max(0,1-a*1.16),hScale:Math.max(.5,1-a*.35),side:sign};
+ return {turn:t,shift,nose:shift*.96,mouth:shift*.83,eyes:[near,...(far.w>.08?[far]:[])]};
 }
 
 function documentSVG(spec){
