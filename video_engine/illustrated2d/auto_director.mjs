@@ -49,7 +49,7 @@ function directNarrative(script,art,stages){
   const pos=a?stage.slots[a.slot]:null;
   const size={prop_phone:[29,51],prop_letter:[52,68],prop_photo:[56,64],prop_book:[63,48],prop_pen:[10,45],prop_mug:[44,40]};
   const prop=(id,asset,opts={})=>{require(assets[asset]||script.resources?.[asset],"Missing asset "+asset+" at sentence "+i);const [w,h]=size[asset]||line.objectSize||[60,75];props.push({id,asset,w,h,x:pos?.x||288,y:(pos?.y||420)+100,depth:3,...opts});return id;};
-  const sound=(type,frame)=>sounds.push({type,frame:Math.min(n-1,Math.max(0,frame))});
+  const sound=(type,frame)=>sounds.push({type,frame:Math.min(n-1,Math.max(0,frame)),source:primary});
   let focus=primary||"wide",insert=null;
   if(intent==="conversation"){require(other,"Conversation requires interlocutor at sentence "+i);setAction("talk");other.action="listen";a.lookAt=other.id;other.lookAt=a.id;}
   if(intent==="reaction"){setAction("listen");a.expression=line.expression||emotions[line.text.toLowerCase().match(/\b(afraid|terrified|relieved|confused|shocked|sad)\b/)?.[1]]||"doubt";}

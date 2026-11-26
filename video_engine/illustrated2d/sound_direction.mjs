@@ -1,15 +1,33 @@
+const EFFECTS=new Set(["ring","lift","paper","pen","knock","step","door","tap","cloth","sip","latch","page","keyboard","phone_tap","watch_tick","zipper","metal_clink","glass_set","box_set","seat_creak","engine_start","brake","train_roll","rain_drop","wind_gust","breath","heartbeat","soft_impact","notification","switch","drawer_slide","cabinet_close"]);
+const SURFACES=new Set(["wood","tile","pavement","carpet","gravel","grass","metal","concrete","stairs","glass","fabric"]);
+const STAGES={"study":["room","wood"],"bedroom":["night","carpet"],"bathroom":["tile","tile"],"hallway":["hall","tile"],"interview":["room","tile"],"street":["street","pavement"],"city_day":["street","pavement"],"city_night":["night_street","pavement"],"bus_interior":["bus","metal"],"market":["market","tile"],"stockroom":["room","concrete"],"stairwell":["hall","stairs"],"living_room":["room","carpet"],"office":["office","carpet"],"reception_lobby":["lobby","tile"],"locker_room":["tile","tile"],"station_platform":["station","concrete"],"car_interior":["car","fabric"],"warehouse":["warehouse","concrete"]};
+function actionSoundEvents(beat,actors,stage,first,last,existing,at){
+ const output=[],add=(type,frame,source,opts={})=>{if(frame<first||frame>last||existing.some(e=>e.type===type&&e.source===source&&Math.abs(e.frame-frame)<=2)||output.some(e=>e.type===type&&e.source===source&&Math.abs(e.frame-frame)<=2))return;output.push({type,frame,source,...opts});};
+ for(const a of actors){
+ for(const cue of a.emotionCues||[]){if(beat.audio?.emotionFoley!==true)continue;const f=cue.from+cue.attack;if(["fear","surprise"].includes(cue.kind))add("breath",f,a.id,{gain:.45*cue.intensity});if(cue.kind==="fear")add("heartbeat",f,a.id,{gain:.4*cue.intensity});}
+ if(a.action==="sit_down")add("seat_creak",Math.min(last,first+27),a.id,{gain:.6});
+ }
+ for(const c of beat.mechanismCommands||[]){const l=stage.layers.find(v=>v.id===c.id);if(!l)continue;const start=first+(c.from??0),end=first+(c.to??last-first);if(l.kind==="drawer")add("drawer_slide",start,l.id,{gain:.7});if(l.kind==="cabinet"&&c.open===0)add("cabinet_close",end,l.id,{gain:.75});}
+ // Sample the position of each source at the event frame. Manual pan remains authoritative.
+ return output;
+}
+function spatializeEvents(events,actors,layers,first,last,at){
+ const byId=new Map([...layers,...actors].map(x=>[x.id,x]));
+ return events.map(e=>{if(e.frame<first||e.frame>last||!e.source||e.pan!==undefined)return e;const raw=byId.get(e.source);if(!raw)return e;const p=at(raw,e.frame),x=p.x+(p.type==="image"||p.type==="mechanism"?(p.w||0)/2:0);if(!Number.isFinite(x))return e;return {...e,pan:Math.max(-.65,Math.min(.65,(x-288)/288*.65))};});
+}
 function buildSoundPlan(plan,events){
- const stageProfile={study:"room",bedroom:"night",bathroom:"tile",hallway:"hall",interview:"room",street:"street",city_day:"street",city_night:"night_street",bus_interior:"bus",market:"market",stockroom:"room"};
- const moods={calm:.8,uneasy:1,tension:1.15,reveal:.65,silence:0};
- const allowed=new Set(["room","night","tile","hall","street","night_street","bus","market","silence"]);
+ const stageProfile=Object.fromEntries(Object.entries(STAGES).map(([k,v])=>[k,v[0]]));
+ const moods={calm:.8,uneasy:1,tension:1.15,reveal:.65,silence:0,hope:.85,grief:.55,mystery:.9};
+ const allowed=new Set(["room","night","tile","hall","street","night_street","bus","market","silence","office","lobby","station","car","warehouse","rain","wind"]);
  const bounded=(x,def,min,max)=>{if(x===undefined)return def;if(!Number.isFinite(x)||x<min||x>max)throw Error("Invalid sound level");return x;};
  let cursor=0;const sections=[];
  for(const b of plan.beats){
   const a=b.audio||{},ambient=a.ambience||stageProfile[b.stage]||"room",mood=a.mood||"calm";if(!allowed.has(ambient)||!Object.hasOwn(moods,mood))throw Error("Unknown soundscape profile");
-  const section={from:cursor,to:cursor+b.frames,ambience:ambient,ambientGain:bounded(a.ambientGain,ambient==="silence"?0:.65,0,1.5),musicGain:bounded(a.musicGain,moods[mood],0,1.5),fxGain:bounded(a.fxGain,1,0,1.5)};
-  const last=sections.at(-1);if(last&&["ambience","ambientGain","musicGain","fxGain"].every(k=>last[k]===section[k]))last.to=section.to;else sections.push(section);
+  const surface=a.surface||STAGES[b.stage]?.[1]||"wood";if(!SURFACES.has(surface))throw Error("Unknown surface "+surface);
+  const section={surface,from:cursor,to:cursor+b.frames,ambience:ambient,ambientGain:bounded(a.ambientGain,ambient==="silence"?0:.65,0,1.5),musicGain:bounded(a.musicGain,moods[mood],0,1.5),fxGain:bounded(a.fxGain,1,0,1.5)};
+  const last=sections.at(-1);if(last&&["surface","ambience","ambientGain","musicGain","fxGain"].every(k=>last[k]===section[k]))last.to=section.to;else sections.push(section);
   cursor+=b.frames;
  }
- return {sections,events:events.map(e=>{const section=sections.find(x=>e.frame>=x.from&&e.frame<x.to);return {...e,gain:bounded(e.gain,1,0,2)*(section?.fxGain??1),pan:bounded(e.pan,0,-1,1),surface:e.surface|| (section?.ambience==="tile"?"tile":section?.ambience==="street"?"pavement":"wood")};})};
+ return {sections,events:events.map(e=>{const section=sections.find(x=>e.frame>=x.from&&e.frame<x.to);if(!EFFECTS.has(e.type))throw Error("Unknown sound "+e.type);if(e.surface&&!SURFACES.has(e.surface))throw Error("Unknown event surface "+e.surface);return {...e,gain:bounded(e.gain,1,0,2)*(section?.fxGain??1),pan:bounded(e.pan,0,-1,1),surface:e.surface||section?.surface||"wood"};})};
 }
-export {buildSoundPlan};
+export {EFFECTS,SURFACES,buildSoundPlan,actionSoundEvents,spatializeEvents};
