@@ -32,7 +32,27 @@ function sampleLight(base,cues,f,blendColor){
  return {...base,key:blendColor(a.color,b.color,u),strength,shadowSource:source,direction:source[0]<288?-1:1,shadowStrength:Math.min(.33,.08+strength*.4),dynamicLight:{source,strength,radius:mix(a.radius,b.radius)}};
 }
 
-function localLight(light,actor){if(!light?.dynamicLight)return light;const q=light.dynamicLight,d=Math.hypot(actor.x-q.source[0],actor.y-q.source[1]),attenuation=1/(1+(d/q.radius)**2);return {...light,strength:q.strength*attenuation,direction:q.source[0]<actor.x?-1:1};}
+function localLight(light,actor){
+ if(!light)return light;
+ const q=light.dynamicLight;
+ let result=light;
+ if(q){
+  const d=Math.hypot(actor.x-q.source[0],actor.y-q.source[1]),attenuation=1/(1+(d/q.radius)**2);
+  result={...light,strength:q.strength*attenuation,direction:q.source[0]<actor.x?-1:1};
+ }
+ const emitter=light.emitter;
+ if(!emitter)return result;
+ const dx=actor.x-emitter.source[0],dy=actor.y-emitter.source[1],dist=Math.hypot(dx,dy);
+ let contribution=.26*emitter.level/(1+(dist/emitter.radius)**2);
+ if(emitter.target&&dist>12){
+  const vx=emitter.target[0]-emitter.source[0],vy=emitter.target[1]-emitter.source[1];
+  const alignment=(dx*vx+dy*vy)/(dist*Math.hypot(vx,vy));
+  contribution*=clamp((alignment-.88)/.12,0,1);
+ }
+ if(contribution<.025)return result;
+ return {...result,key:emitter.color,strength:Math.min(.55,(result.strength??.15)+contribution),
+         direction:emitter.source[0]<actor.x?-1:1};
+}
 
 function rgba(hex,a){return "rgba("+[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(",")+","+clamp(a,0,1)+")";}
 

@@ -49,20 +49,39 @@ function compilePractical(spec,first,last,previous=1){
  if(previous!==1&&spec.kind!=="light_restore"&&spec.kind!=="light_brighten")for(const k of level)k[1]=Math.min(k[1],previous);
  // Short shots get a single smooth dip rather than repeated flicker.
  const safe=p.minFrames&&n<p.minFrames?[[0,level[0][1]],[.5,Math.min(...level.map(k=>k[1]))],[1,level.at(-1)[1]]]:level;
- const motion={kind:spec.kind,first,last,level:safe,source:spec.source?[[0,spec.source],[1,spec.source]]:p.source,color:p.color,radius:spec.radius||p.radius};
+ const motion={kind:spec.kind,first,last,level:safe,sourceProp:spec.sourceProp,source:spec.source?[[0,spec.source],[1,spec.source]]:p.source,color:p.color,radius:spec.radius||p.radius};
  return {motion,next:p.persist===undefined?previous:p.persist};
 }
-function sampleKeys(keys,u){if(!keys)return null;if(u<=keys[0][0])return keys[0][1];if(u>=keys.at(-1)[0])return keys.at(-1)[1];const j=keys.findIndex(k=>k[0]>u),a=keys[j-1],b=keys[j];let t=(u-a[0])/(b[0]-a[0]);t=t*t*(3-2*t);return Array.isArray(a[1])?a[1].map((v,i)=>v+(b[1][i]-v)*t):a[1]+(b[1]-a[1])*t;}
-function samplePractical(m,f,lighting){
- if(!m)return null;const u=Math.max(0,Math.min(1,(f-m.first)/Math.max(1,m.last-m.first)));
- const level=sampleKeys(m.level,u),source=sampleKeys(m.source,u)||lighting?.shadowSource||[288,160],radius=m.radius||lighting?.dynamicLight?.radius||380;
- return {level,source,radius,color:m.color||lighting?.key||"#a5b9c1"};
+function practicalSwitchFrame(motion){
+ if(!motion||!["light_blackout","light_restore","light_fail","light_flicker"].includes(motion.kind))return null;
+ // Align the cue to the midpoint of the first visible change in exposure.
+ for(let i=1;i<motion.level.length;i++){
+  const [t0,v0]=motion.level[i-1],[t1,v1]=motion.level[i];
+  if(Math.abs(v1-v0)>=.05)return motion.first+Math.round((motion.last-motion.first)*(t0+t1)*.5);
+ }
+ return null;
 }
-function practicalLightingState(base,q){if(!base||!q)return base;const level=q.level;return {...base,key:q.color,strength:Math.max(.01,(base.strength??.23)*level),ambient:(base.ambient??.05)*level,shadowSource:q.source,shadowStrength:(base.shadowStrength??.25)*level,dynamicLight:{source:q.source,strength:Math.max(.01,(base.strength??.23)*level),radius:q.radius},direction:q.source[0]<288?-1:1};}
+function sampleKeys(keys,u){if(!keys)return null;if(u<=keys[0][0])return keys[0][1];if(u>=keys.at(-1)[0])return keys.at(-1)[1];const j=keys.findIndex(k=>k[0]>u),a=keys[j-1],b=keys[j];let t=(u-a[0])/(b[0]-a[0]);t=t*t*(3-2*t);return Array.isArray(a[1])?a[1].map((v,i)=>v+(b[1][i]-v)*t):a[1]+(b[1]-a[1])*t;}
+function samplePractical(m,f,lighting,resolveProp){
+ if(!m)return null;const u=Math.max(0,Math.min(1,(f-m.first)/Math.max(1,m.last-m.first)));
+ const level=sampleKeys(m.level,u),radius=m.radius||lighting?.dynamicLight?.radius||380;
+ const color=m.color||lighting?.key||"#a5b9c1";
+ if(m.sourceProp){
+  const prop=resolveProp?.(m.sourceProp);
+  if(!prop)return null;
+  const directional=m.kind==="flashlight_search",direction=[Math.sin(prop.angle),-Math.cos(prop.angle)];
+  const source=directional?[prop.x+direction[0]*prop.h*.46,prop.y+direction[1]*prop.h*.46]:[prop.x,prop.y];
+  const target=directional?source.map((v,i)=>v+direction[i]*radius*2.4):null;
+  return {source,level,radius,color,target,localized:true};
+ }
+ const source=sampleKeys(m.source,u)||lighting?.shadowSource||[288,160];
+ return {level,source,radius,color};
+}
+function practicalLightingState(base,q){if(!base||!q)return base;const level=q.level;if(q.localized)return {...base,emitter:q};return {...base,key:q.color,strength:Math.max(.01,(base.strength??.23)*level),ambient:(base.ambient??.05)*level,shadowSource:q.source,shadowStrength:(base.shadowStrength??.25)*level,dynamicLight:{source:q.source,strength:Math.max(.01,(base.strength??.23)*level),radius:q.radius},direction:q.source[0]<288?-1:1};}
 function drawPracticalMotion(g,q,w,h){if(!q)return;g.save();
- const darkness=Math.max(0,Math.min(.78,(1-q.level)*.86));
+ const darkness=q.localized?0:Math.max(0,Math.min(.78,(1-q.level)*.86));
  if(darkness){g.fillStyle="rgba(3,7,12,"+darkness+")";g.fillRect(0,0,w,h);}
  const color=q.color,alpha=Math.max(.012,Math.min(.14,q.level*.075)),rgba=(a)=>"rgba("+[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)).join(",")+","+a+")";
  if(q.level>.16){const gr=g.createRadialGradient(q.source[0],q.source[1],0,q.source[0],q.source[1],q.radius);gr.addColorStop(0,rgba(alpha));gr.addColorStop(1,rgba(0));g.fillStyle=gr;g.fillRect(0,0,w,h);}
  g.restore();}
-export {PRACTICAL_MOTIONS,inferPractical,compilePractical,samplePractical,practicalLightingState,drawPracticalMotion};
+export {PRACTICAL_MOTIONS,inferPractical,compilePractical,practicalSwitchFrame,samplePractical,practicalLightingState,drawPracticalMotion};

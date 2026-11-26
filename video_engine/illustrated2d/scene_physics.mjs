@@ -38,11 +38,16 @@ function portalRoute(stage,slot,spec,obstacles=[],scale=1){
  const radius=q.radius??18,bounds=[Math.min(0,from[0],to[0])-radius-1,Math.min(0,from[1],to[1])-radius-1,Math.max(576,from[0],to[0])+radius+1,Math.max(1024,from[1],to[1])+radius+1];
  return routeAround(from,to,obstacles,radius,bounds);
 }
-function routeTracks(route,start,end){
+function routeTracks(route,start,end,scales){
  const lengths=route.slice(1).map((p,i)=>Math.hypot(p[0]-route[i][0],p[1]-route[i][1])),total=lengths.reduce((a,b)=>a+b,0);
  if(end-start<route.length-1)throw Error("Not enough frames for route");let acc=0,prev=start-1;
- const keys=route.map((p,i)=>{if(i)acc+=lengths[i-1];const f=i===0?start:i===route.length-1?end:Math.max(prev+1,Math.min(end-route.length+1+i,start+Math.round((end-start)*acc/(total||1))));prev=f;return {f,p};});
- return Object.fromEntries(["x","y"].map((k,j)=>[k,keys.map(q=>({f:q.f,v:q.p[j],ease:"linear"}))]));
+ const keys=route.map((p,i)=>{if(i)acc+=lengths[i-1];const f=i===0?start:i===route.length-1?end:Math.max(prev+1,Math.min(end-route.length+1+i,start+Math.round((end-start)*acc/(total||1))));prev=f;return {f,p,progress:total?acc/total:(f-start)/(end-start)};});
+ const tracks=Object.fromEntries(["x","y"].map((k,j)=>[k,keys.map(q=>({f:q.f,v:q.p[j],ease:"linear"}))]));
+ if(scales&&scales[0]!==scales[1]){
+  const [from,to]=scales;
+  tracks.scale=keys.map(({f,progress})=>({f,v:from+(to-from)*progress,ease:"linear"}));
+ }
+ return tracks;
 }
 
 function applyInteractions(beat,stage,actors,first,last){

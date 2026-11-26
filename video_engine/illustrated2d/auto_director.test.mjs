@@ -14,3 +14,15 @@ test('audible conversation gives the declared speaker the speaking pose and came
  ]);
  assert.equal(beat.shots[0].focus,'b');
 });
+
+test('flashlight sweep creates a held resource and a practical bound to its angle track',()=>{
+ const st=buildStageCatalog(),art=buildCatalog();
+ const {plan}=directNarrative({id:'flashlight',visualStyle:'noir',cast:{a:'analyst'},lines:[
+  {text:'Your flashlight sweeps the hall.',intent:'look',stage:'horror_hall',frames:90,subject:'a'}
+ ]},art,st);
+ const [beat]=plan.beats;
+ const torch=beat.props.find(p=>p.id===beat.practicalMotion.sourceProp);
+ assert.equal(torch.asset,'prop_flashlight');
+ assert.equal(torch.holder,'a');
+ assert.ok(torch.tracks.angle[0].v<0&&torch.tracks.angle.at(-1).v>0);
+});

@@ -4,28 +4,36 @@ function compilePhaseMotion(actor,stage,beat,first,last,at,locomotionPath,routeA
  if(!actor.actionPhases?.length)return actor;
  const moving=new Set(["walk","run","stairs_up","stairs_down","carry"]);
  if(actor.tracks?.x?.length||actor.tracks?.y?.length||actor.tracks?.facing?.length)throw Error("Sequence owns root tracks");
- let slot=actor.slot,x=actor.x,y=actor.y,facing=actor.facing===-1?-1:1;
- const tracks={...actor.tracks,x:[],y:[],facing:[]},phases=[];
+ let slot=actor.slot,x=actor.x,y=actor.y,scale=actor.scale??1,facing=actor.facing===-1?-1:1;
+ const authoredScale=actor.tracks?.scale;
+ const tracks={...actor.tracks,x:[],y:[],scale:[],facing:[]},phases=[];
  for(const q of actor.actionPhases){
- let p={...q},xs,ys;
- if(moving.has(q.action)){
- if(!q.destination||!stage.slots[q.destination]||q.destination===slot||q.frames<9)throw Error("Movement phase needs distinct destination and at least 9 frames");
- const target=stage.slots[q.destination],to=[target.x,target.y],from=[x,y];
- const route=q.route?namedRoute(stage,q.route,slot,q.destination):routeVia(from,to,q.waypoints,beat.obstacles||[],q.radius??18,q.bounds||[0,0,576,1024],routeAround);
- const move=locomotionPath({...actor,action:q.action,x,y,facing,tracks:routeTracks(route,q.start,q.end)},q.start,q.end,at);
- if(!move.gait)throw Error("No phase gait");p.gait=move.gait;facing=move.facing;xs=move.tracks.x;ys=move.tracks.y;x=to[0];y=to[1];slot=q.destination;
- }else{
- if(q.destination||q.route)throw Error("Stationary phase cannot move root");
- if(q.facing!==undefined)facing=q.facing;
- xs=[{f:q.start,v:x},{f:q.end,v:x}];ys=[{f:q.start,v:y},{f:q.end,v:y}];
+  const p={...q};
+  let root={x,y,scale,tracks:authoredScale?{scale:authoredScale}:{}};
+  if(moving.has(q.action)){
+   if(!q.destination||!stage.slots[q.destination]||q.destination===slot||q.frames<9)throw Error("Movement phase needs distinct destination and at least 9 frames");
+   const target=stage.slots[q.destination],from=[x,y],to=[target.x,target.y];
+   const route=q.route?namedRoute(stage,q.route,slot,q.destination):routeVia(from,to,q.waypoints,beat.obstacles||[],q.radius??18,q.bounds||[0,0,576,1024],routeAround);
+   route[0]=from;
+   const moveTracks=routeTracks(route,q.start,q.end,authoredScale?undefined:[scale,actor.scaleOverride??target.scale]);
+   if(authoredScale)moveTracks.scale=authoredScale;
+   root=locomotionPath({...actor,action:q.action,x,y,scale,facing,tracks:moveTracks},q.start,q.end,at);
+   if(!root.gait)throw Error("No phase gait");
+   p.gait=root.gait;facing=root.facing;slot=q.destination;
+  }else{
+   if(q.destination||q.route)throw Error("Stationary phase cannot move root");
+   if(q.facing!==undefined)facing=q.facing;
+  }
+  p.facing=facing;
+  for(let f=q.start;f<=q.end;f++){
+   const point=at(root,f);
+   for(const key of ["x","y","scale"])tracks[key].push({f,v:point[key],ease:"linear"});
+   tracks.facing.push({f,v:facing,ease:"hold"});
+  }
+  ({x,y,scale}=at(root,q.end));
+  phases.push(p);
  }
- p.facing=facing;
- for(let f=q.start;f<=q.end;f++){
- const point=at({x,y,tracks:{x:xs,y:ys}},f);
- tracks.x.push({f,v:point.x,ease:"linear"});tracks.y.push({f,v:point.y,ease:"linear"});tracks.facing.push({f,v:facing,ease:"hold"});
- }
- phases.push(p);
- }
+ if(!authoredScale&&tracks.scale.every(k=>k.v===actor.scale))delete tracks.scale;
  return {...actor,actionPhases:phases,tracks,finalSlot:slot};
 }
 

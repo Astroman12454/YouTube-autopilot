@@ -23,7 +23,7 @@ function planGroupMotion(beat,stage,at,locomotionPath,routeAround,routeTracks){
  for(const [i,m] of members.entries()){
  const a=byId.get(m.id),start=stage.slots[a?.slot],end=stage.slots[m.destination],action=m.action||"walk";
  if(!a||!start||!end||a.slot===m.destination||a.move||a.actionSequence||a.seat||a.tracks?.x||a.tracks?.y||!["walk","run","carry"].includes(action))throw Error("Invalid group member "+m.id);
- const scale=a.scale??start.scale,from=[start.x,start.y],to=[end.x,end.y],dx=to[0]-from[0],dy=to[1]-from[1],len=Math.hypot(dx,dy)||1,mid=[(from[0]+to[0])/2,(from[1]+to[1])/2],normal=[-dy/len,dx/len];
+ const scale=a.scale??start.scale,targetScale=a.scale??end.scale,from=[start.x,start.y],to=[end.x,end.y],dx=to[0]-from[0],dy=to[1]-from[1],len=Math.hypot(dx,dy)||1,mid=[(from[0]+to[0])/2,(from[1]+to[1])/2],normal=[-dy/len,dx/len];
  const waypoints=[[],...[-1,1,-1.45,1.45].map(k=>[mid.map((v,j)=>v+normal[j]*lane*k)])];
  const baseDelay=m.delay??i*stagger,rest=m.rest??8;
  if(!Number.isInteger(baseDelay)||!Number.isInteger(rest)||baseDelay<0||rest<0||baseDelay+rest>n-12||baseDelay===1||rest===1)throw Error("Invalid group timing "+m.id);
@@ -32,9 +32,12 @@ function planGroupMotion(beat,stage,at,locomotionPath,routeAround,routeTracks){
  const delay=baseDelay+extra,stop=n-1-rest;if(delay===1||stop-delay<10)continue;
  for(const via of waypoints){
  let route;try{route=routeVia(from,to,via,obstacles,18,bounds,routeAround);}catch{continue;}
- const motion=locomotionPath({...a,scale,x:from[0],y:from[1],action,tracks:routeTracks(route,delay,stop)},delay,stop,at);
+ const scaleKeys=a.tracks?.scale;
+ const track=routeTracks(route,delay,stop,scaleKeys?undefined:[scale,targetScale]);
+ if(scaleKeys)track.scale=scaleKeys;
+ const motion=locomotionPath({...a,scale,x:from[0],y:from[1],action,tracks:track},delay,stop,at);
  if(!motion.gait)continue;
- const samples=Array.from({length:n},(_,f)=>{const p=at(motion,f);return {x:p.x,y:p.y,scale};});
+ const samples=Array.from({length:n},(_,f)=>{const p=at(motion,f);return {x:p.x,y:p.y,scale:scaleKeys&&(f<delay||f>stop)?at({scale,tracks:{scale:scaleKeys}},f).scale:p.scale};});
  const safe=samples.every((p,f)=>staticActors.every(q=>clearanceMetric(p,q,padding)>=1)&&planned.every(q=>clearanceMetric(p,q.samples[f],padding)>=1));
  if(!safe)continue;
  chosen={samples,delay,stop,via,motion};break;
