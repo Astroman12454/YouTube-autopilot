@@ -25,6 +25,13 @@ function groupPose(a,f){
 function environmentLayers(spec,from,to,assets){
  if(!spec)return [];
  const layers=[];
+ if(spec.mirror){
+  const q=spec.mirror,mode=q.mode||"copy";
+  if(!["copy","independent","empty"].includes(mode)||typeof q.source!=="string")throw Error("Invalid mirror specification");
+  const x=q.x??303,y=q.y??203,w=q.w??224,h=q.h??387;
+  if(![x,y,w,h].every(Number.isFinite)||w<20||h<20||x<0||y<0||x+w>576||y+h>1024)throw Error("Invalid mirror bounds");
+  layers.push({id:"environment_mirror",type:"mirror",source:q.source,x,y,w,h,mode,from,to,depth:-1,delayFrames:Math.max(0,Math.min(90,q.delayFrames??0)),actorScale:q.actorScale??1.45,headY:q.headY??.35,glass:q.glass||"#3e4b50",reflectionExpression:q.expression,reflectionHand:q.rightHand,uncanny:!!q.uncanny,message:q.message,reflectionLight:q.light??1});
+ }
  if(spec.weather){const kind=spec.weather.kind||spec.weather;if(!["rain","snow","dust"].includes(kind))throw Error("Unsupported weather "+kind);
   layers.push({id:"environment_weather",type:"weather",kind,count:Math.max(1,Math.min(150,spec.weather.count??65)),speed:spec.weather.speed??1,opacity:spec.weather.opacity??.65,from,to,depth:8});
  }
