@@ -16,7 +16,7 @@ function drawGroundShadow(g,q){
  if(!q.strength)return;
  const ellipse=(x,y,rx,ry,strength)=>{g.save();g.translate(x,y);g.scale(rx,ry);const grad=g.createRadialGradient(0,0,0,0,0,1);grad.addColorStop(0,`rgba(18,24,30,${strength})`);grad.addColorStop(.52,`rgba(18,24,30,${strength*.74})`);grad.addColorStop(1,"rgba(18,24,30,0)");g.fillStyle=grad;g.fillRect(-1,-1,2,2);g.restore();};
  g.save();g.translate(q.x,q.ground);g.rotate(q.angle);ellipse(q.length*.5,0,q.radius+q.length*.5,Math.max(5,q.radius*.25),q.strength);g.restore();
- for(const p of q.feet)if(q.ground-p[1]<=16)ellipse(p[0],p[1]+5,q.radius*.42,4.5,Math.min(.36,q.strength*1.4));
+ for(const p of q.feet)if(q.ground-p[1]<=16){const contact=Math.max(0,1-(q.ground-p[1]-5)/13);ellipse(p[0],p[1]+5,q.radius*.46,5.5,Math.min(.32,q.strength*1.35)*contact);ellipse(p[0],p[1]+6,q.radius*.28,2.6,Math.min(.38,q.strength*1.65)*contact);}
 }
 
 function applyOcclusion(g,l,masks){
