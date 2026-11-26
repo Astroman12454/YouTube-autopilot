@@ -13,7 +13,7 @@ function livingPose(p,a,f){
  if(p.breath===undefined&&a.breath===undefined&&!a.tracks?.breath)out.breath=safe?wave*amplitude+.18*Math.sin(t*rate*2+phase*.7):oldBreath*(rest?1.35:.55);
  if(rest&&a.headTilt===undefined&&!a.tracks?.headTilt){const slow=Math.sin(t*.91+phase),tiny=Math.sin(t*2.3+phase*.5);out.headTilt=(p.headTilt||0)+head*(.76*slow+.24*tiny);}
  if(safe&&a.bodyLean===undefined&&!a.tracks?.bodyLean){out.bodyLean=(p.bodyLean||0)+bias+lean*Math.sin(t*.67+phase);}
- if(safe&&!a.tracks?.hipOffset&&!a.hipOffset&&!a.seated&&a.action!=="sit"){out.hipOffset=[1.6*Math.sin(t*.58+phase),.25*Math.sin(t*rate+phase)];}
+ if(safe&&!a.tracks?.hipOffset&&!a.hipOffset&&!a.seated&&a.action!=="sit"){out.hipOffset=[(a.adultAnatomy?2.8:1.6)*Math.sin(t*.58+phase),.25*Math.sin(t*rate+phase)];}
  if(safe&&a.action==="talk"){
  // Deterministic phrase-sized gesture envelopes: settle, emphasize, settle.
  // Never replace an authored limb track or a contact-constrained pose.
