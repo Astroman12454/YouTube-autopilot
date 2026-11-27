@@ -145,11 +145,12 @@ class Stage:
                 actor,heading,feet=stairs(fl,u,up=name=="retreat")
                 facing=1 if heading==PI else -1
                 target=actor+Vector((.11,1.61*facing,-.48+drift*.065))
-                cam=actor+Vector((.64,-1.30*facing,1.64))
-                dest=actor+Vector((-.05,.32*facing,.84))
+                toward_axis=1 if actor.x<0 else -1
+                cam=actor+Vector((.64*toward_axis,-1.30*facing,1.64))
+                dest=actor+Vector((.05*toward_axis,.32*facing,.84))
                 lens=23 if name=="retreat" else 22
                 shake*=2 if name=="retreat" else 1
-                self.arch_light.location=actor+Vector((.49,-.61*facing,2.12))
+                self.arch_light.location=actor+Vector((.49*toward_axis,-.61*facing,2.12))
                 self.arch_light.data.energy=19
             if name=="switchback":
                 actor=Vector(landing_point(0,u))
