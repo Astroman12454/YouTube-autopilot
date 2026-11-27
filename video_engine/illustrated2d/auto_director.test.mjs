@@ -221,3 +221,19 @@ test('an offscreen knock starts the reaction cut and keeps its spatial audio',()
  assert.equal(project.shots[1].role,'startle_recovery');
  assert.deepEqual(project.sets.beat_0.layers.find(l=>l.id==='a').startle.look,knock.origin);
 });
+
+test('a gasp and a swallow inferred from narration are timed, covered and rendered as face cues',()=>{
+ const art=buildCatalog(),stages=buildStageCatalog();
+ const {plan}=directNarrative({id:'facial-actions',visualStyle:'noir',cast:{a:'analyst'},lines:[
+  {stage:'horror_hall',subject:'a',text:'You gasp. Then you swallow hard.',frames:100},
+  {subject:'a',intent:'wait',text:'You look without flinching.',frames:40}
+ ]},art,stages);
+ const [first,next]=plan.beats;
+ assert.deepEqual(first.facialActions.map(c=>c.kind),['gasp','swallow']);
+ assert.ok(first.facialActions[1].frame>first.facialActions[0].frame);
+ assert.equal(first.shots.at(-1).role,'expression_detail');
+ assert.equal(next.facialActions,undefined);
+ const {project}=compileFilm(plan,art,stages);
+ assert.ok(project.events.some(e=>e.type==='breath'&&e.frame===first.facialActions[0].frame));
+ assert.equal(project.sets.beat_0.layers.find(l=>l.id==='a').facialCues.length,2);
+});

@@ -21,3 +21,13 @@ test('the startle pose builds and recovers without releasing an occupied hand',(
  assert.ok(peak.leftHand[1]<poseActor(control,27).leftHand[1]);
  assert.equal(poseActor(base,61).emotionExpression,undefined);
 });
+
+test('flinching protects a held object and independently moves the free arm',()=>{
+ const a={masterBody:true,adultAnatomy:true,action:'listen',occupiedHands:['right'],
+  facialCues:[{kind:'flinch',start:10,duration:20,intensity:1}]};
+ const base=poseActor(a,9),hit=poseActor(a,14);
+ assert.deepEqual(hit.rightHand,base.rightHand);
+ assert.ok(hit.leftHand[1]<base.leftHand[1]);
+ assert.ok(hit.faceSignals.squeeze>.85);
+ assert.ok(hit.bodyLean<0);
+});

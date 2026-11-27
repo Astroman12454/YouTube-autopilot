@@ -70,3 +70,11 @@ test('a late startle continues into the next beat of the room',()=>{
  const observer=project.sets.beat_1.layers.find(l=>l.id==='a');
  assert.deepEqual(observer.startle,{frame:25,intensity:.7});
 });
+
+test('a facial cue can finish naturally in the next contiguous beat',()=>{
+ const {project}=compileFilm({id:'face-continuity',visualStyle:'noir',cast:{a:'analyst'},beats:[
+  {stage:'horror_entry',frames:40,actors:[{id:'a'}],facialActions:[{actor:'a',kind:'swallow',frame:34}]},
+  {stage:'horror_entry',frames:55,actors:[{id:'a'}]}
+ ]},buildCatalog(),buildStageCatalog());
+ assert.deepEqual(project.sets.beat_1.layers.find(l=>l.id==='a').facialCues,[{kind:'swallow',start:34,duration:25,intensity:.85}]);
+});

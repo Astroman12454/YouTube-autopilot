@@ -19,7 +19,8 @@ function drawNoirHead(g,a,c,f,faceState){
  if(distortion)g.transform(1,.13*distortion,-.11*distortion,1,0,0);
  if(!c.adultAnatomy)path([M(-9,22),L(-11,39),Q(0,49,11,39),L(9,22),Z],grad(-12,27,12,39,[[0,skin],[.6,shade],[1,deep]]),ink,.7);
  for(const k of [-1,1]){path([M(k*20,-8),Q(k*28,-11,k*26,2),Q(k*25,10,k*20,11),Z],shade,ink,.6);path([M(k*23,-3),Q(k*26,0,k*22,5)],null,deep,.8);}
- const outline=[M(-22,-19),B(-21,-35,-8,-40,5,-38),B(19,-37,24,-26,24,-10),B(25,4,22,16,17*jaw,23),Q(9*jaw+shift*.4,34+distortion*9,shift*.7+distortion*5,35+distortion*8),Q(-10*jaw+shift*.4,34+distortion*8,-18*jaw,23),B(-24,15,-25,0,-22,-19),Z];
+ const jawDrop=s.jaw*6;
+ const outline=[M(-22,-19),B(-21,-35,-8,-40,5,-38),B(19,-37,24,-26,24,-10),B(25,4,22,16,17*jaw,23),Q(9*jaw+shift*.4,34+jawDrop+distortion*9,shift*.7+distortion*5,35+jawDrop+distortion*8),Q(-10*jaw+shift*.4,34+jawDrop+distortion*8,-18*jaw,23),B(-24,15,-25,0,-22,-19),Z];
  path(outline,grad(side*24,-17,-side*25,9,[[0,lit],[.46,skin],[.72,mid],[1,deep]]),ink,.75);
  g.save();g.beginPath();for(const [k,...v] of outline)g[k](...v);g.clip();soft(side*10,-17,19,16,lit,.22);soft(side*12,11,12,9,lit,.20);soft(-side*15,17,13,20,deep,.27);soft(shift,30,15,8,deep,.19);soft(shift+side*9,12,10,7,tint(skin,'#ae7968',.55),.18);soft(shift-side*10,9,11,9,tint(shade,'#576a73',.44),.19);soft(shift,8,6,6,tint(skin,'#b58a79',.55),.15);soft(shift,-5,5,12,lit,.13);
  // Stable, tiny skin marks use cast identity, never time-varying random noise.
@@ -35,7 +36,7 @@ function drawNoirHead(g,a,c,f,faceState){
  if(hs==='long')for(const k of [-1,1])for(let i=0;i<5;i++){const x=k*(19+i*1.6);path([M(x,-18),B(x+k*3,-1,x-k*2,22,x+k*2,35)],null,tint(hair,c.highlight||'#73726c',.4)+'65',.5);}
  if(Math.abs(s.yaw)>1.15){path(outline,hair);g.restore();return;}
  for(const k of [-1,1]){
-  const x=k*(10.7+(seed===2?.6:0))+shift*.70,y=-4+k*.35+brow+k*distortion*5,raise=fear?2.7+s.raise*.35:s.raise*1.4,open=cold?2.05:Math.max(.13,Math.min(fear?3.9:2.65,3.12*s.open))*(1+k*distortion*.37);
+  const x=k*(10.7+(seed===2?.6:0))+shift*.70,y=-4+k*.35+brow+k*distortion*5,raise=fear?2.7+s.raise*.35:s.raise*1.4,open=cold&&!a.faceSignals?2.05:Math.max(.13,Math.min(fear?4.7:2.65,3.12*s.open))*(1+k*distortion*.37);
   const eyeScale=1-Math.max(0,k*turn)*.42;g.save();g.translate(x,0);g.scale(eyeScale,1);g.translate(-x,0);
   soft(x,y-.5,9.5,7.8,deep,.48);soft(x,y+4,7.8,3.5,tint(shade,'#58616b',.35),.25);
   const inner=k<0?x+6:x-6,outer=k<0?x-7:x+7;const browTension=(s.brow||0)*1.1;
@@ -46,7 +47,7 @@ function drawNoirHead(g,a,c,f,faceState){
   g.save();g.beginPath();for(const [m,...v] of eye)g[m](...v);g.clip();
   const gx=x+(s.gazeX*(cold?1.15:1.7)),gy=y+(s.gazeY*(cold?.65:.9));
   oval(gx,gy,cold?2.28:2.5,2.7,cold?'#343b39':tint('#657574',shade,.35));
-  oval(gx,gy,cold?1.12:1.15,1.8,ink);if(!cold){for(let i=0;i<7;i++){const t=i*2*Math.PI/7;path([M(gx+Math.cos(t)*1.35,gy+Math.sin(t)*1.35),L(gx+Math.cos(t)*2.2,gy+Math.sin(t)*2.35)],null,deep+'80',.24);}}oval(gx+side*.65,gy-.88,cold?.28:.40,cold?.26:.37,lit);g.restore();
+  oval(gx,gy,(cold?1.12:1.15)*s.pupil,1.8*s.pupil,ink);if(!cold){for(let i=0;i<7;i++){const t=i*2*Math.PI/7;path([M(gx+Math.cos(t)*1.35,gy+Math.sin(t)*1.35),L(gx+Math.cos(t)*2.2,gy+Math.sin(t)*2.35)],null,deep+'80',.24);}}oval(gx+side*.65,gy-.88,cold?.28:.40,cold?.26:.37,lit);g.restore();
   path([M(x-6.3,y+.3),Q(x-1.5,y-open*1.65,x+6,y-.15)],null,ink,1.05);
   path([M(x-6,y+4.7),Q(x,y+6.3+age*1.3,x+5.2,y+4.2)],null,deep+'bb',.63);
   if(fear||age>.3)path([M(x-6,y-11-raise),Q(x,y-13-raise,x+4,y-11-raise)],null,shade+'99',.5);
@@ -58,15 +59,21 @@ function drawNoirHead(g,a,c,f,faceState){
  path([M(-3,10),Q(-4,11,-2,11.5)],null,ink,.7);path([M(2,11.5),Q(4,11,4+nose,10)],null,ink,.65);
  path([M(-2,-2),Q(-1,3,-2.8,8)],null,lit+'99',.7);
  path([M(-1,13),L(-1,16)],null,shade,.7);
- const y=20+distortion*3,round=a.speechActive?s.round:0,w=(smile?10.5+age:7.2)*(1-round*.42)+distortion*4.5,curve=Math.max(-2,Math.min(3,(s.curve||0)*3.1+(fear?-.95:0))),opening=distortion*6+(a.speechActive?Math.min(7,s.mouth*(5.5+round*2)):cold&&!smile?0:Math.min(5,Math.max(fear?1.3:0,s.mouth*4)));
+ const y=20+distortion*3+s.tremor*.85,round=a.speechActive?s.round:.36*s.jaw;
+ const w=(smile?10.5+age:7.2)*(1-round*.42)+distortion*4.5;
+ const curve=Math.max(-2,Math.min(3,(s.curve||0)*3.1+(fear?-.95:0)));
+ const opening=distortion*6+(a.speechActive?Math.min(7,s.mouth*(5.5+round*2)):
+  cold&&!smile&&!a.faceSignals?0:Math.min(8,Math.max(fear?1.2:0,s.mouth*4)+s.jaw*3.8));
+ const left=y-curve+s.smileAsym*2.1,right=y-curve+(cold?.7:0)-distortion*6-s.smileAsym*3.6;
+ const lower=y+opening*1.55+1+jawDrop*.19;
  const upperLip=tint(skin,'#785451',.40),lowerLip=tint(skin,'#be9688',.27);
- path([M(-w,y-curve),Q(-w*.40,y-3-opening*.18,0,y-1.9),Q(w*.38,y-3-opening*.18,w,y-curve+(cold?.7:0)-distortion*6),Q(0,y+1,-w,y-curve),Z],upperLip);
- path([M(-w,y-curve),Q(-2,y-1.5-opening*.22,w,y-curve+(cold?.7:0)-distortion*6),Q(3,y+opening*1.55+1,-w,y-curve),Z],opening>.7?'#292225':tint(shade,skin,.2),deep,.48);
- path([M(-w,y-curve),Q(0,y+opening*1.55+2,w,y-curve+(cold?.7:0)-distortion*6),Q(0,y+opening*1.55+4,-w,y-curve),Z],lowerLip+'95');
- if(smile&&opening>1.8)path([M(-w+2,y-curve+1),Q(0,y+1,w-2,y-curve+1),L(w-3,y+2.2),Q(0,y+3,-w+3,y+2),Z],'#a49d8d');
- path([M(-w,y-curve),Q(0,y+curve*.55,w,y-curve+(cold?.7:0)-distortion*6)],null,ink,.9);
- path([M(-w*.7,y+.5+opening*.6),Q(0,y+2.2+opening*1.2,w*.67,y+.6+opening*.5)],null,tint(skin,'#b89b8f',.3)+'9a',.8);
- path([M(-4,25),Q(1,27,5,24.8)],null,lit+'88',.75);
+ path([M(-w,left),Q(-w*.40,y-3-opening*.18,0,y-1.9),Q(w*.38,y-3-opening*.18,w,right),Q(0,y+1,-w,left),Z],upperLip);
+ path([M(-w,left),Q(-2,y-1.5-opening*.22,w,right),Q(3,lower,-w,left),Z],opening>.7?'#292225':tint(shade,skin,.2),deep,.48);
+ path([M(-w,left),Q(0,lower+1,w,right),Q(0,lower+3,-w,left),Z],lowerLip+'95');
+ if(smile&&opening>1.8)path([M(-w+2,left+1),Q(0,y+1,w-2,right+1),L(w-3,y+2.2),Q(0,y+3,-w+3,y+2),Z],'#a49d8d');
+ path([M(-w,left),Q(0,y+curve*.55,w,right)],null,ink,.9+s.tension*.33);
+ path([M(-w*.7,y+.5+opening*.6),Q(0,y+2.2+opening*.6,w*.67,y+.6+opening*.5)],null,lowerLip+'9a',.8);
+ path([M(-4,25+jawDrop),Q(1,27+jawDrop,5,24.8+jawDrop)],null,lit+'88',.75);
  if(smile||age>.45)for(const k of [-1,1])path([M(k*9,12),Q(k*14,16,k*13,23)],null,deep+'99',.62);
  if(fear){path([M(-3,-17),Q(0,-20,4,-17)],null,shade,.7);path([M(-5,-20),Q(0,-23,5,-20)],null,shade+'88',.55);}
  g.restore();
@@ -185,7 +192,13 @@ function drawNoirBody(g,a,c,f,bodyGeometry,faceState,drawHand){
  poly([[8,35],[28,41],[35,52],[28,82],[23,111],[3,110],[10,78]].map(([x,y])=>T([-lightSide*x,y])),dark+'42');
  for(const k of [-1,1]){const upper=b.arms[k<0?"left":"right"],seam=lerp(T([k*24,47]),upper.start,.7);line([T([k*23,42]),seam],dark+"48",.75);}
  // The neck is separate from the scaled head, connected to the original clavicle geometry.
- if(c.adultAnatomy){const neck=g.createLinearGradient(-9,19,9,36);neck.addColorStop(0,c.skin||'#a5988b');neck.addColorStop(1,c.shade||'#625952');poly([[-7,20],[-8,32],[-14,39],[0,46],[14,39],[8,32],[7,20]].map(T),neck);poly([[-7,20],[7,20],[7,27],[-6,30]].map(T),'#14191b60');}
+ if(c.adultAnatomy){const neck=g.createLinearGradient(-9,19,9,36);neck.addColorStop(0,c.skin||'#a5988b');neck.addColorStop(1,c.shade||'#625952');poly([[-7,20],[-8,32],[-14,39],[0,46],[14,39],[8,32],[7,20]].map(T),neck);poly([[-7,20],[7,20],[7,27],[-6,30]].map(T),'#14191b60');
+  const swallow=a.faceSignals?.throat??0;
+  if(swallow>0){
+   const y=32+5*swallow;
+   poly([[-2,y-2],[1,y-3],[4,y],[1,y+4],[-2,y+2]].map(T),mixColor(c.skin,c.shade,.48)+'92');
+   line([[-2,y-2],[1,y-3],[3,y]].map(T),'#c5ad994f',.8);
+  }}
  if(a.view==="back"){
   line([[-16,39],[-8,43],[0,44],[9,43],[16,39]].map(T),dark,2.6);
   line([[-27,51],[-16,54],[0,58],[16,54],[27,51]].map(T),'#a2a99c3b',.8);
