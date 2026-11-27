@@ -146,3 +146,35 @@ test('a narrated greeting becomes a bounded wave facing the recipient',()=>{
  assert.ok(actor.actionDuration<3);
  assert.ok(plan.beats[0].shots.some(shot=>shot.framing==='gesture'));
 });
+
+test('noir registry directs all new locations to usable original art and ambient motion',async()=>{
+ const {NOIR_LOCATIONS}=await import('./noir_catalog.mjs');
+ const art=buildCatalog(),stages=buildStageCatalog();
+ const lines=Object.entries(NOIR_LOCATIONS).map(([,location])=>({text:'You stand in the '+location.aliases[0]+'.',frames:65,subject:'a'}));
+ const {plan}=directNarrative({id:'catalog-production',visualStyle:'noir',cast:{a:'analyst'},lines},art,stages);
+ assert.deepEqual(plan.beats.map(beat=>beat.stage),Object.keys(NOIR_LOCATIONS));
+ const {project}=compileFilm(plan,art,stages);
+ validateProject(project);
+ for(const [i,id] of Object.keys(NOIR_LOCATIONS).entries()){
+  const location=NOIR_LOCATIONS[id],set=project.sets['beat_'+i];
+  assert.equal(set.layers.find(l=>l.id==='background').ambientMotion.kind,location.motion.kind);
+  const when=65*i;
+  assert.equal(project.audioSections.find(s=>s.from<=when&&when<s.to).surface,location.surface);
+ }
+});
+
+test('an inferred arrival and named approach animate different depth marks in a new set',()=>{
+ const art=buildCatalog(),stages=buildStageCatalog();
+ const {plan}=directNarrative({id:'tunnel-approach',visualStyle:'noir',cast:{a:'analyst'},lines:[
+  {text:'You enter the service tunnel.',frames:90,subject:'a'},
+  {text:'You walk toward the end.',frames:110,subject:'a',destination:'rear'}
+ ]},art,stages);
+ assert.equal(plan.beats[0].actors[0].portal.kind,'enter');
+ assert.equal(plan.beats[1].actors[0].move.route,'approach');
+ assert.equal(plan.beats[1].actors[0].view,'back');
+ const {project}=compileFilm(plan,art,stages);
+ const stage=stages.sets.horror_service_tunnel,actor=project.sets.beat_1.layers.find(l=>l.id==='a');
+ assert.equal(actor.tracks.scale[0].v,stage.slots.center.scale);
+ assert.equal(actor.tracks.scale.at(-1).v,stage.slots.rear.scale);
+ assert.ok(project.events.some(e=>e.type==='step'&&e.surface==='concrete'));
+});

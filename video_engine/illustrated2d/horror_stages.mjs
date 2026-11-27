@@ -1,3 +1,4 @@
+import {installNoirCatalog} from './noir_catalog_art.mjs';
 import {horrorArchitecture} from './horror_architecture.mjs';
 import {materialDefs,textureFill} from './material_surfaces.mjs';
 // Authored nocturnal sets for the horror production profile.
@@ -162,6 +163,7 @@ function horrorStages(lib){
  }
  // The closet interior is a recessed plane and has its own floor.
  lib.sets.horror_closet.slots.closet=standing(437,638,1.56);
+ installNoirCatalog(lib,{R,P,E,put,architecture});
  return lib;
 }
 export {horrorStages};

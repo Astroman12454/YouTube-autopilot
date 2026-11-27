@@ -84,7 +84,10 @@ function directNarrative(script,art,stages){
   const watcher=script.visualStyle==="noir"?directWatcher(line,stage,n):null;
   const reflection=script.visualStyle==="noir"?inferReflectionDelay(line,stage,line.subject||line.actors?.[0]?.id):null;
   if(reflection)line.environment={...line.environment,mirror:reflection};
-  const intent=line.intent||inferIntent(line.text)||(candidate?"reaction":roomNoise||practicalCue||houseDoorMotion||watcher||reflection||surfaces?.drip!==undefined&&stage.background==="set_horror_kitchen"?(line.subject||line.actors?.length?"reaction":"establish"):null);require(allowed.has(intent),"Unsupported or ambiguous visual intent at sentence "+i+": "+line.text);
+  const catalogLocation=stage.catalog&&scene.reason==="inferred_location";
+  const catalogIntent=catalogLocation&&/\b(?:you|he|she|they) (?:enters?|entered)\b/i.test(line.text)&&(line.subject||line.actors?.length)?"room_entry":
+   catalogLocation&&(!line.subject&&!line.actors?.length||/\b(?:you|he|she|they) (?:are|is|stand|stands|stood) (?:in|on|at|inside)\b/i.test(line.text))?"establish":null;
+  const intent=line.intent||inferIntent(line.text)||catalogIntent||(candidate?"reaction":roomNoise||practicalCue||houseDoorMotion||watcher||reflection||surfaces?.drip!==undefined&&stage.background==="set_horror_kitchen"?(line.subject||line.actors?.length?"reaction":"establish"):null);require(allowed.has(intent),"Unsupported or ambiguous visual intent at sentence "+i+": "+line.text);
   const location=scene.location,scope=narrativeLocation(location,line.narrativeVisual),existing=locations.get(scope)||{},used=new Set(),actors=[],props=[],sounds=[];
   const explicit=line.actors||[];const primary=line.subject||explicit[0]?.id;const secondary=line.other||explicit[1]?.id;
   const graphic=["diagram","inventory","decision","objectives","timeline","schematic","sequence","decision_tree","branch_compare","countdown","progress","consequences"].includes(intent);
@@ -129,7 +132,14 @@ function directNarrative(script,art,stages){
   if(intent==="drive"){setAction("drive");const wheel=stage.props.find(p=>p[0]==="wheel"),seat=stage.props.find(p=>p[0]==="driver_seat");if(wheel&&seat){a.seat=seat[0];a.seated=true;a.lookAt=a.lookAt||[pos.x,pos.y-120];if(!a.contacts?.length&&!a.tracks?.leftHand&&!a.tracks?.rightHand){a.contacts=[{side:"left",target:wheel[0],offset:[-wheel[4]*.28,0],from:0,to:n-1,fadeIn:0,fadeOut:0,grip:"grip"},{side:"right",target:wheel[0],offset:[wheel[4]*.28,0],from:0,to:n-1,fadeIn:0,fadeOut:0,grip:"grip"}];}}}
   if(intent==="sit"){setAction("sit_down");a.actionSpeed=a.actionSpeed??Math.max(1,34/Math.max(1,n-1));const seats=stage.props.filter(p=>stage.anchors?.[p[0]]?.seatAnchor||["prop_chair","prop_sofa","prop_bench","prop_vehicle_seat","prop_diner_booth","prop_medical_chair"].includes(p[1])).map(p=>({id:p[0],distance:Math.abs(p[2]+p[4]*(stage.anchors?.[p[0]]?.seatAnchor?.[0]??.5)-pos.x)})).filter(p=>p.distance<95).sort((a,b)=>a.distance-b.distance);const seat=line.seat||seats[0]?.id;require(seat,"Seat must be specified or available at sentence "+i);a.seat=seat;}
   if(intent==="stand_up"){a.actionSpeed=a.actionSpeed??Math.max(1,34/Math.max(1,n-1));if(line.seat)a.seat=line.seat;}
-  if(intent==="walk"){setAction("walk");require(line.destination&&stage.slots[line.destination],"Walking requires destination at sentence "+i);require(!line.actors?.find(p=>p.id===a.id)?.slot||a.slot!==line.destination,"Specify starting position separately");const old=existing[a.id];require(old!==line.destination,"Walking needs distinct start and destination");a.slot=line.destination;a.move=line.obstacles?.length?{avoid:true}:true;existing[a.id]=a.slot; // first occurrence has no previous anchor: explicit tracks provide start
+  if(intent==="walk"){setAction("walk");require(line.destination&&stage.slots[line.destination],"Walking requires destination at sentence "+i);require(!line.actors?.find(p=>p.id===a.id)?.slot||a.slot!==line.destination,"Specify starting position separately");const old=existing[a.id];require(old!==line.destination,"Walking needs distinct start and destination");a.slot=line.destination;
+   const approach=stage.routes?.approach;
+   a.move=line.obstacles?.length?{avoid:true}:approach?.from===old&&approach.to===a.slot?{route:"approach"}:true;
+   const authored=explicit.find(actor=>actor.id===a.id);
+   if(a.move.route==="approach"&&authored?.view===undefined&&authored?.frontFacing===undefined){
+    a.view="back";a.frontFacing=false;
+   }
+   existing[a.id]=a.slot; // first occurrence has no previous anchor: explicit tracks provide start
    if(!beats.some(b=>narrativeLocation(b.location,b.narrativeVisual)===scope&&b.actors.some(x=>x.id===a.id)))throw Error("Walking requires a prior establishing sentence for "+a.id);
    // Footfall cues are derived from the authored walk cycle in compileFilm.
   }
