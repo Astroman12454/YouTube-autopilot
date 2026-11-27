@@ -46,9 +46,32 @@ class NativeStoryTiming(unittest.TestCase):
         self.assertGreater(len({event["pan"] for event in cries}),1)
         self.assertEqual(cries[-1]["frame"]+cries[-1]["durationFrames"],spans["silence"][0])
         self.assertTrue(all(event["acoustic"]=="distant" for event in cries))
-        self.assertTrue(all(event["acoustic"]=="near" for event in events if event["type"]=="breath"))
+        self.assertTrue(all(event["acoustic"]=="near" for event in events if event["type"] in {"listener_breath","listener_gasp"}))
         for i in range(1,6):
             self.assertAlmostEqual(gait_distance(gait_contact(i,6)),i/6)
+
+    def test_subjective_breathing_arrives_before_the_scare_and_recovers(self):
+        shots, clock=schedule(self.plan(170),"pov")
+        data=audio_timeline(shots,clock,"pov")
+        spans={name:(start,stop) for name,start,stop,_ in shots}
+        breaths=[e for e in data["events"] if e["type"]=="listener_breath"]
+        gasp,=[e for e in data["events"] if e["type"]=="listener_gasp"]
+        self.assertLess(breaths[0]["frame"],spans["threshold"][1])
+        self.assertGreater(breaths[-1]["frame"],spans["collapse"][0])
+        self.assertTrue(all(e["frame"]+e["durationFrames"]<=spans["reveal"][0]
+                            or e["frame"]>=spans["turn_to_run"][0] for e in breaths))
+        self.assertLess(spans["lunge"][0],gasp["frame"])
+        self.assertLess(gasp["frame"],spans["lunge"][1])
+        early=[e["performance"]["effort"] for e in breaths if e["frame"]<spans["reveal"][0]]
+        late=[e["performance"]["effort"] for e in breaths if e["frame"]>=spans["turn_to_run"][0]]
+        self.assertGreater(max(late),max(early))
+        self.assertLess(late[-1],max(late))
+        cues=data["score"]
+        self.assertEqual(len(cues),3)
+        self.assertTrue(all(a["to"]<b["from"] for a,b in zip(cues,cues[1:])))
+        self.assertTrue(all(cue["to"]<=spans["still_face"][0]
+                            or cue["from"]>=spans["turn_to_run"][0] for cue in cues))
+        self.assertLess(sum(cue["to"]-cue["from"] for cue in cues),data["frames"]*.4)
 
     def test_unregistered_episode_cannot_fall_back_to_stock_visuals(self):
         plan=self.plan()

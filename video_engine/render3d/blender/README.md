@@ -15,6 +15,15 @@ The command verifies the WAV against the authored script and the measured timeli
 
 First-person framing is the default for this episode. Use `--view cinematic` for the earlier framing. The POV stages use the explorer’s eye position, a shared clock for stair contacts and Foley, a glove that follows the door lever’s arc, and a turn into the final run. The spatial audio mix uses stereo timing differences and short reflections for the shaft and passage. The measured Gemini voice track stays centred in both views.
 
+The first-person audio timeline adds continuous, changing rounds of breathing with a brief hold at the apparition. The voice stays dry and near. Exterior cues use the reflections of the corridor or concrete shaft. The ambient bed stays present during the gaps in the score.
+
+To review the mix without rendering picture, first generate the timeline with `render.py --check --view pov`, then reuse the production mixer.
+
+```sh
+python3 -m video_engine.illustrated2d.finish --audio-only \
+  --voice voice/voice.wav --events check/events.json --output audio/scp087-preview.wav
+```
+
 Use `--stills --frame 185 --frame 1205` with `render.py` to inspect a specific pose or transition without generating a video. The private workflow also exposes the view choice.
 
 For offline checks or short hardware profiling, use the Blender entry point.

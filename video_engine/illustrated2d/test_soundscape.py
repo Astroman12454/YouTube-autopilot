@@ -1,7 +1,7 @@
 import tempfile, unittest, wave
 from pathlib import Path
 from array import array
-from video_engine.illustrated2d.soundscape import render_soundscape, music_expression, mix_spatial, RATE
+from video_engine.illustrated2d.soundscape import render_soundscape, music_expression, mix_spatial, effect, RATE
 class SoundscapeTest(unittest.TestCase):
     def test_timed_stereo_and_headroom(self):
         data={"fps":30,"frames":30,"events":[{"type":"knock","frame":15,"pan":-1}]}
@@ -21,6 +21,17 @@ class SoundscapeTest(unittest.TestCase):
         self.assertGreater(pcm[0],pcm[2*first_right+1])
         self.assertTrue(any(pcm[2*round(.056*RATE):2*limit]))
         self.assertFalse(any(pcm[2*limit:]))
+
+    def test_listener_breath_and_gasp_are_deterministic_and_distinct(self):
+        settings={"seconds":.40,"effort":.78}
+        breath=list(effect("listener_breath",25,performance=settings))
+        gasp=list(effect("listener_gasp",25,performance=settings))
+        self.assertEqual(len(breath),round(.40*RATE))
+        self.assertEqual(breath,list(effect("listener_breath",25,performance=settings)))
+        self.assertNotEqual(breath,list(effect("listener_breath",88,performance=settings)))
+        self.assertGreater(max(map(abs,gasp)),max(map(abs,breath)))
+        self.assertEqual(breath[0],0.)
+        self.assertLess(abs(breath[-1]),.001)
 
     def test_music(self):
         self.assertEqual(music_expression({"fps":30,"sections":[]}),"1")

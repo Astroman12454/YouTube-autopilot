@@ -8,6 +8,8 @@ from functools import lru_cache
 import hashlib
 import sys
 
+from .listener_voice import close_breath, sob_below
+
 RATE = 48000
 SOUNDS = {"ring":(.66,720), "lift":(.12,180), "paper":(.28,850),
           "pen":(.12,1100), "knock":(.19,155), "step":(.22,95),
@@ -22,7 +24,8 @@ SOUNDS = {"ring":(.66,720), "lift":(.12,180), "paper":(.28,850),
           "drawer_slide":(.5,210), "cabinet_close":(.23,135),
           "tension_hit":(.85,82), "tension_swell":(1.25,155), "room_creak":(.62,145),
           "door_scrape":(.73,390), "wall_tick":(.57,158), "pipe_moan":(1.23,87),
-          "fixture_buzz":(.52,116), "distant_cry":(2.66,610)}
+          "fixture_buzz":(.52,116), "distant_cry":(2.66,610),
+          "listener_breath":(1.6,0), "listener_gasp":(.73,0)}
 AMBIENCE = {"room":(52,.009,.014), "night":(43,.004,.009),
             "tile":(65,.008,.012), "hall":(58,.009,.018),
             "street":(74,.016,.031), "night_street":(61,.009,.021),
@@ -30,11 +33,21 @@ AMBIENCE = {"room":(52,.009,.014), "night":(43,.004,.009),
             "silence":(0,0,0), "office":(58,.007,.013), "lobby":(62,.011,.021),
             "station":(47,.017,.033), "car":(81,.018,.017), "warehouse":(45,.009,.019),
             "rain":(38,.003,.055), "wind":(32,.005,.036),
-            "horror_room":(57,.028,.035), "horror_hall":(51,.034,.041), "horror_study":(61,.027,.03)}
+            "horror_room":(57,.028,.035), "horror_hall":(51,.034,.041), "horror_study":(61,.027,.03),
+            "campus_quiet":(60,.009,.035), "shaft_air":(41,.003,.035),
+            "shaft_hushed":(41,.0015,.021)}
 def clamp(x, lo=0., hi=1.):
     return min(hi,max(lo,x))
-def effect(name, seed, surface="wood"):
+def effect(name, seed, surface="wood", *, performance=None):
     seconds,freq=SOUNDS[name]
+    voice=performance or {}
+    if name in {"listener_breath","listener_gasp"}:
+        yield from close_breath(RATE,clamp(voice.get("seconds",seconds),.15,3.2),
+                                clamp(voice.get("effort",.45)),seed,gasp=name=="listener_gasp")
+        return
+    if name=="distant_cry" and voice.get("style")=="sob":
+        yield from sob_below(RATE,seed)
+        return
     if name == "distant_cry":
         # An offscreen voice and its stairwell reflections. Gain/distance belong to the event.
         total = round(seconds * RATE)
@@ -264,11 +277,19 @@ def render_soundscape(data, destination, library=None):
             right=.992*right+.008*rng.uniform(-1,1)
             a=min(1.,(j-start)/fade,(stop-1-j)/fade)*section["ambientGain"]
             low=hum*(math.sin(math.tau*hz*t)*.55+math.sin(math.tau*hz*2.013*t)*.25)
+            if kind in {"shaft_air","shaft_hushed","campus_quiet"}:
+                current=.74+.15*math.sin(t*.52)+.11*math.sin(t*1.37+.6)
+                if kind=="campus_quiet":
+                    low+=hum*.12*math.sin(math.tau*120*t+.055*math.sin(t*2))
+                left_noise=left*current
+                right_noise=right*(current+.07*math.sin(t*2.21))
+            else:
+                left_noise,right_noise=left,right
             if kind.startswith("horror_"):
                 low+=hum*.30*math.sin(math.tau*(hz*1.07*t+.07*math.sin(.6*t)))
                 low+=hum*.14*math.sin(math.tau*hz*3.1*t)*(.5+.5*math.sin(.4*t))
-            pcm[2*j]+=a*(low+noise*left*5)
-            pcm[2*j+1]+=a*(low+noise*right*5)
+            pcm[2*j]+=a*(low+noise*left_noise*5)
+            pcm[2*j+1]+=a*(low+noise*right_noise*5)
     recorded=0; synthesized=0
     for index,event in enumerate(data["events"]):
         start=round(event["frame"]/fps*RATE)
@@ -283,7 +304,7 @@ def render_soundscape(data, destination, library=None):
             samples=recording
         else:
             synthesized+=1
-            samples=effect(event["type"],seed,surface)
+            samples=effect(event["type"],seed,surface,performance=event.get("performance"))
         limit=event_sample_limit(event,fps,n-start)
         if event.get("acoustic") in ACOUSTICS:
             mix_spatial(pcm,samples,start,limit,gain,pan,event["acoustic"])

@@ -2,6 +2,11 @@
 from itertools import accumulate
 import math
 
+if __package__:
+    from .pov_audio import breathing, subjective_ambience, subjective_score
+else:
+    from pov_audio import breathing, subjective_ambience, subjective_score
+
 FPS = 30
 VIEW_MODES = ("pov","cinematic")
 POV_DOOR_START = .32
@@ -90,27 +95,32 @@ def audio_timeline(shots, boundaries, view="cinematic"):
         cue("step","turn_to_run",.58,.57,surface="concrete",pan=.14,acoustic="shaft")
         cue("cloth","turn_to_run",.54,.56,pan=-.22,acoustic="near")
         cue("cloth","collapse",.43,.70,pan=-.18,acoustic="near")
-        for name,when,gain in (("search",.48,.55),("reaction",.19,.66),("retreat",.22,.60),
-                               ("retreat",.69,.62),("collapse",.32,.63)):
-            cue("breath",name,when,gain,source="close breath",acoustic="near")
+        events.extend(breathing(by_name,FPS))
+        cue("fixture_buzz","threshold",.44,.20,pan=-.32,source="fluorescent far end",acoustic="passage")
+        cue("pipe_moan","deeper_steps",.73,.32,pan=.58,source="conduit beside rail",acoustic="shaft")
         cue("room_creak","same_cry",.58,.23,pan=.64,source="pipe behind rail",acoustic="shaft")
+        cue("wall_tick","search",.12,.22,pan=-.52,source="stairwell beyond lamp",acoustic="shaft")
     for name, when in [("switchback",.64),("same_cry",.19),("still_face",.44),("retreat",.50)]:
         part = by_name[name]
         options = {"durationFrames":by_name["silence"][1]-(part[1]+round((part[2]-part[1]-1)*when))} if name=="retreat" else {}
         pan={"switchback":-.58,"same_cry":-.24,"still_face":.06,"retreat":.46}[name] if pov else -.10
         if pov:
-            options.update(acoustic="distant")
+            options.update(acoustic="distant",performance={"style":"sob"})
         cue("distant_cry",name,when,.83,pan=pan,source="stairwell below",**options)
-    cue("tension_hit","lunge",.31,.72,source="face motion")
+    cue("tension_hit","lunge",.31,.43 if pov else .72,source="face motion")
     cue("soft_impact","collapse",.65 if pov else .51,.80,source="corridor floor",
         **({"acoustic":"passage"} if pov else {}))
     end=boundaries[-1]
     sting=by_name["lunge"][1]+round((by_name["lunge"][2]-by_name["lunge"][1]-1)*.31)
     silence=by_name["silence"][1]
     sting_stop=min(sting+24,silence-1)
-    return {"id":EPISODE,"view":view,"fps":FPS,"frames":end,"events":sorted(events,key=lambda e:e["frame"]),
+    events.sort(key=lambda e:e["frame"])
+    if pov:
+        return {"id":EPISODE,"view":view,"fps":FPS,"frames":end,"events":events,
+                "sections":subjective_ambience(by_name,end),"score":subjective_score(by_name)}
+    return {"id":EPISODE,"view":view,"fps":FPS,"frames":end,"events":events,
             "sections":[{"from":0,"to":boundaries[1],"surface":"tile","ambience":"hall","ambientGain":.52},
-                        {"from":boundaries[1],"to":silence,"surface":"concrete","ambience":"horror_hall","ambientGain":.37 if pov else .45},
+                        {"from":boundaries[1],"to":silence,"surface":"concrete","ambience":"horror_hall","ambientGain":.45},
                         {"from":silence,"to":end,"surface":"concrete","ambience":"hall","ambientGain":.24}],
             "score":[dict(kind="unease",energy=.50,**{"from":0,"to":boundaries[4]}),
                      dict(kind="dread",energy=.49,**{"from":boundaries[4],"to":sting}),
