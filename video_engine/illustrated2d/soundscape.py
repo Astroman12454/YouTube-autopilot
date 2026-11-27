@@ -22,7 +22,7 @@ SOUNDS = {"ring":(.66,720), "lift":(.12,180), "paper":(.28,850),
           "drawer_slide":(.5,210), "cabinet_close":(.23,135),
           "tension_hit":(.85,82), "tension_swell":(1.25,155), "room_creak":(.62,145),
           "door_scrape":(.73,390), "wall_tick":(.57,158), "pipe_moan":(1.23,87),
-          "fixture_buzz":(.52,116)}
+          "fixture_buzz":(.52,116), "distant_cry":(2.66,610)}
 AMBIENCE = {"room":(52,.009,.014), "night":(43,.004,.009),
             "tile":(65,.008,.012), "hall":(58,.009,.018),
             "street":(74,.016,.031), "night_street":(61,.009,.021),
@@ -35,6 +35,26 @@ def clamp(x, lo=0., hi=1.):
     return min(hi,max(lo,x))
 def effect(name, seed, surface="wood"):
     seconds,freq=SOUNDS[name]
+    if name == "distant_cry":
+        # An offscreen voice and its stairwell reflections. Gain/distance belong to the event.
+        total = round(seconds * RATE)
+        samples = array("f", [0.0]) * total
+        for at, length, pitch in ((.07, .54, freq), (.82, .35, freq - 76), (1.32, .61, freq - 16)):
+            phase = 0.0
+            for i in range(round(length * RATE)):
+                elapsed = i / RATE
+                u = elapsed / length
+                phase += math.tau * (pitch + 90 * math.sin(math.pi * u) - 117 * u
+                                     + 13 * math.sin(elapsed * 42)) / RATE
+                env = math.sin(math.pi * u) ** 1.6
+                signal = (math.sin(phase) + .18 * math.sin(2 * phase)
+                          + .08 * math.sin(3 * phase)) * env
+                for delay, gain in ((0, .10), (.092, .041), (.19, .024), (.321, .011), (.51, .007)):
+                    j = round((at + delay) * RATE) + i
+                    if j < total:
+                        samples[j] += signal * gain
+        yield from samples
+        return
     n=round(seconds*RATE)
     rng=random.Random(seed)
     slow=0.

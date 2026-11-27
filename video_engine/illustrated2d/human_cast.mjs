@@ -1,5 +1,11 @@
 // Human designs share the production rig. Their physical features are independent of scene temperament.
 const humanCast={
+ field_explorer:{
+  skin:"#be9a7f",shade:"#715b51",hair:"#3e3a34",highlight:"#797367",
+  shirt:"#b77143",dark:"#633f30",pants:"#5d5045",seed:8432,hairStyle:"receding",wardrobe:"jacket",
+  bodyWidth:1.03,headWidth:1.025,headHeight:1.06,handScale:.99,ageDetail:.61,
+  faceShape:{jaw:1.07,nose:.9,brow:-.65},fieldKit:true
+ },
  miriam:{
   skin:"#c7ab92",shade:"#826557",hair:"#aaa9a2",highlight:"#d4d0be",
   shirt:"#68626f",dark:"#494350",pants:"#4f4b54",seed:101,hairStyle:"bun",wardrobe:"sweater",

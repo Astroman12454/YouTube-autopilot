@@ -259,6 +259,22 @@ function drawNoirBody(g,a,c,f,bodyGeometry,faceState,drawHand){
    poly([[-2,y-2],[1,y-3],[4,y],[1,y+4],[-2,y+2]].map(T),mixColor(c.skin,c.shade,.48)+'92');
    line([[-2,y-2],[1,y-3],[3,y]].map(T),'#c5ad994f',.8);
   }}
+ if(c.fieldKit){
+  const back=a.view==="back";
+  if(back){
+   poly([[-22,40],[20,42],[24,75],[20,91],[-20,90],[-25,78]].map(T),'#303432');
+   poly([[-17,46],[15,47],[17,56],[-17,55]].map(T),'#55564a');
+   line([[-16,71],[16,71],[17,83],[-17,83],[-16,71]].map(T),'#8b8266',1.1);
+  }else{
+   for(const side of [-1,1]){
+    poly([[side*14,35],[side*21,42],[side*17,88],[side*10,90]].map(T),'#303430');
+    line([[side*16,56],[side*21,57],[side*20,64],[side*15,63]].map(T),'#9f9272',1.2);
+   }
+   poly([[5,54],[15,54],[16,62],[5,62]].map(T),'#c0a47d');
+   line([[8,58],[13,58]].map(T),'#493d30',1.1);
+   line([[-26,90],[0,97],[24,92]].map(T),'#584639',2.1);
+  }
+ }
  if(a.view==="back"){
   line([[-16,39],[-8,43],[0,44],[9,43],[16,39]].map(T),dark,2.6);
   line([[-27,51],[-16,54],[0,58],[16,54],[27,51]].map(T),'#a2a99c3b',.8);
@@ -276,6 +292,17 @@ function drawNoirBody(g,a,c,f,bodyGeometry,faceState,drawHand){
   }
   finishSleeve(sleeve);
  }
- g.save();g.translate(...b.head);g.rotate(b.lean+(a.headTilt||0)*Math.PI/180);if(c.adultAnatomy){g.translate(0,6);g.scale(c.anatomyHeadScale??.59,c.anatomyHeadScale??.59);}drawNoirHead(g,a,c,f,faceState);g.restore();g.restore();
+ g.save();g.translate(...b.head);g.rotate(b.lean+(a.headTilt||0)*Math.PI/180);if(c.adultAnatomy){g.translate(0,6);g.scale(c.anatomyHeadScale??.59,c.anatomyHeadScale??.59);}drawNoirHead(g,a,c,f,faceState);
+ if(c.fieldKit){
+  const yaw=faceState(a,c,f).yaw;
+  const arc=(commands,col,w)=>{g.beginPath();for(const [k,...v] of commands)g[k](...v);g.strokeStyle=col;g.lineWidth=w;g.lineCap="round";g.stroke();};
+  const M=(...v)=>["moveTo",...v],Q=(...v)=>["quadraticCurveTo",...v];
+  arc([M(-23,-3),Q(-29,-41,0,-40),Q(28,-42,24,-3)],"#242a2c",3.4);
+  for(const k of [-1,1]){
+   g.beginPath();g.ellipse(k*23,0,3.8,8,k*.11,0,Math.PI*2);g.fillStyle="#252b2e";g.fill();
+   if(Math.abs(yaw)<1.14&&k===1)arc([M(24,3),Q(24,16,11,18)],"#343b3b",1.8);
+  }
+ }
+ g.restore();g.restore();
 }
 export {drawNoirHead,drawNoirBody};

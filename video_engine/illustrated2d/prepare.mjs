@@ -1,3 +1,4 @@
+import {buildScp087Episode} from './scp087_episode.mjs';
 import {usedArt} from './render_resources.mjs';
 import {actorAssetIds} from './rig.mjs';
 import {attachWordRows} from './word_clock.mjs';
@@ -12,7 +13,16 @@ import {compileFilm} from './director.mjs';
 import {validateProject} from './engine.mjs';
 const [,,planFile,out,dialogueFile]=process.argv;
 if(!planFile||!out)throw Error('Usage: node prepare.mjs plan.json output-directory');
-let input=JSON.parse(await readFile(planFile,'utf8'));if(input.wordAlignmentFile){input=attachWordRows(input,JSON.parse(await readFile(resolve(dirname(planFile),input.wordAlignmentFile),'utf8')));}const {art,stages,report}=expandResources(input,buildCatalog(),buildStageCatalog());const semantic=input.lines?normalizeNarrative(input,inferIntent,stages):{script:input,report:null};const directed=input.lines?directNarrative(semantic.script,art,stages):null;const plan=directed?.plan||input;
+let input=JSON.parse(await readFile(planFile,'utf8'));
+const scp087=input.scenario==='scp087-exploration';
+if(input.wordAlignmentFile&&!scp087){
+ input=attachWordRows(input,JSON.parse(await readFile(resolve(dirname(planFile),input.wordAlignmentFile),'utf8')));
+}
+const {art,stages,report}=expandResources(input,buildCatalog(),buildStageCatalog());
+const episode=scp087?buildScp087Episode(input,stages):null;
+const semantic=input.lines&&!episode?normalizeNarrative(input,inferIntent,stages):{script:input,report:null};
+const directed=input.lines&&!episode?directNarrative(semantic.script,art,stages):null;
+const plan=episode||directed?.plan||input;
 const {project,files}=compileFilm(plan,art,stages);
 if(dialogueFile){const dialogue=JSON.parse(await readFile(dialogueFile,"utf8"));if(dialogue.fps!==30||!Array.isArray(dialogue.cues))throw Error("Invalid dialogue envelope");for(const c of dialogue.cues){if(!project.cast[c.actor]||!Number.isInteger(c.from)||!Number.isInteger(c.to)||c.from<0||c.to>=project.frames||c.to<c.from||!Array.isArray(c.amplitude)||c.amplitude.length!==c.to-c.from+1||c.amplitude.some(v=>!Number.isFinite(v)||v<0||v>1))throw Error("Invalid dialogue cue");}for(const c of dialogue.cues){if(c.round!==undefined&&(!Array.isArray(c.round)||c.round.length!==c.amplitude.length||c.round.some(v=>!Number.isFinite(v)||v<0||v>1)))throw Error('Invalid dialogue mouth-shape cue');}project.dialogue=dialogue.cues;}
 validateProject(project);
