@@ -124,10 +124,10 @@ class Stage:
                 heading=0
                 progress=interval(u,.14,.76) if name=="collapse" else 1
                 crouch=.22*progress
-                feet=flat_feet(u*10,.08*(1-progress))
-                pitch=-.30*progress
-                cam=dolly((.22,-2.64,.88),(.05,-2.38,.67),u)
-                dest=(-.86,-.73,.93); lens=31
+                feet=flat_feet(u*10*(1-progress),.08*(1-progress))
+                pitch=-.10*progress
+                cam=dolly((-1.76,-3.75,1.08),(-1.69,-3.65,.94),u)
+                dest=(-.82,mix(-.92,-1.48,progress),mix(1.03,.51,progress)); lens=27
                 power=31*(1-progress)
                 if name=="empty_exit":
                     cam=dolly((-.2,-2.50,1.65),(-.19,-2.39,1.64),u)
@@ -220,8 +220,8 @@ class Stage:
                            arm=arm,blink=blink,fear=fear)
         if name in {"collapse","empty_exit"}:
             progress=interval(u,.14,.77) if name=="collapse" else 1
-            self.explorer.root.rotation_euler.y=1.37*progress
-            self.explorer.root.location.z=.16*progress
+            self.explorer.root.rotation_euler.x=1.69*progress
+            self.explorer.root.location.z=.18*progress
         self.explorer.beam(target,power,cone)
         for piece in self.entity.children:
             piece.hide_render=not visible

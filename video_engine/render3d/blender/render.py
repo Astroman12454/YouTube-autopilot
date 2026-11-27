@@ -4,6 +4,8 @@ from bisect import bisect_right
 import json
 from pathlib import Path
 import sys
+import subprocess
+import time
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from timetable import FPS, audio_timeline, schedule
@@ -21,7 +23,7 @@ def main(args):
     cli.add_argument("--samples",type=int)
     cli.add_argument("--scale",type=int,choices=(25,33,40,50,75,100),help="Percentage of the 1080×1920 delivery raster")
     cli.add_argument("--denoise",action="store_true")
-    cli.add_argument("--backend",choices=("eevee","cycles"),default="eevee")
+    cli.add_argument("--backend",choices=("eevee","cycles","raster"),default="eevee")
     cli.add_argument("--range",nargs=2,type=int,metavar=("START","STOP"),help="Zero-based half-open frame range")
     cli.add_argument("--threads",type=int,default=2)
     options=cli.parse_args(args)
@@ -77,6 +79,13 @@ def main(args):
     if options.shots and (not options.stills or set(options.shots)-{name for name,*_ in shots}):
         cli.error("--shots requires --stills and known shot names")
     frames=[(a+b-1)//2 for name,a,b,_ in shots if first<=(a+b-1)//2<stop and (not options.shots or name in options.shots)] if options.stills else range(first,min(stop,first+(options.limit or stop-first)))
+    if options.backend=="raster":
+        from raster import Raster
+        width=s.render.resolution_x*s.render.resolution_percentage//100
+        height=s.render.resolution_y*s.render.resolution_percentage//100
+        raster=Raster(stage,width,height)
+        write_raster(raster,stage,shots,starts,frames,options,frame_dir)
+        return
     for f in frames:
         name,a,b,_=shots[bisect_right(starts,f)-1]
         s.frame_set(f+1)
@@ -88,6 +97,43 @@ def main(args):
         temp.replace(final)
         if options.stills or f%30==0:
             print(f"ORYNAX 3D: frame {f+1}/{timeline['frames']} {name}",flush=True)
+
+
+def write_raster(raster,stage,shots,starts,frames,options,frame_dir):
+    args=["ffmpeg","-hide_banner","-loglevel","error","-y","-f","rawvideo","-pix_fmt","rgba",
+          "-video_size",f"{raster.width}x{raster.height}","-framerate",str(FPS),"-i","pipe:0"]
+    target=options.out/"visual.mp4"
+    partial=target.with_name("visual.part.mp4")
+    if not options.stills and target.exists():
+        raise FileExistsError(target)
+    started=time.monotonic()
+    encoder=None
+    try:
+        if not options.stills:
+            encoder=subprocess.Popen([*args,"-vf","vflip","-an","-c:v","libx264","-threads","2",
+                                      "-preset","veryfast","-crf","17","-pix_fmt","yuv420p",str(partial)],
+                                     stdin=subprocess.PIPE)
+        for count,f in enumerate(frames,1):
+            name,start,stop,_=shots[bisect_right(starts,f)-1]
+            stage.frame(name,(f-start)/max(1,stop-start-1),f)
+            pic=raster.render(name)
+            if encoder:
+                encoder.stdin.write(pic)
+            else:
+                subprocess.run([*args,"-vf","vflip","-frames:v","1","-threads","1",
+                                str(frame_dir/f"{f:05d}-{name}.png")],input=pic,check=True)
+            if options.stills or count%30==0 or count==len(frames):
+                print(f"ORYNAX raster: {count}/{len(frames)} {name} ({time.monotonic()-started:.1f}s)",flush=True)
+        if encoder:
+            encoder.stdin.close()
+            if encoder.wait()!=0:
+                raise RuntimeError("FFmpeg could not encode the rendered frames")
+            partial.replace(target)
+    except BaseException:
+        if encoder and encoder.poll() is None:
+            encoder.terminate()
+            encoder.wait()
+        raise
 
 
 if __name__=="__main__":

@@ -1,0 +1,161 @@
+"""Offscreen raster delivery for the Blender scene on CPU-only Linux.
+
+The meshes, evaluated transforms, light aims and camera come from Blender.
+Two depth passes supply actual shadows for the moving lamp and hall practical.
+"""
+import math
+from pathlib import Path
+
+import bpy
+from mathutils import Matrix
+import moderngl as gl
+import numpy as np
+
+
+SHADERS = Path(__file__).with_name("shaders")
+TRANSFORMS = 192
+
+
+def source(name):
+    return (SHADERS/name).read_text()
+
+
+def perspective(fov, aspect, near, far):
+    a=1/math.tan(fov*.5)
+    return Matrix(((a/aspect,0,0,0),(0,a,0,0),(0,0,(far+near)/(near-far),(2*far*near)/(near-far)),(0,0,-1,0)))
+
+
+def packed(mat):
+    return np.asarray(mat,dtype="f4").T.tobytes()
+
+
+def properties(material):
+    if not material:
+        return (.23,.24,.24,.76,0,0,0)
+    surface=material.node_tree.nodes.get("Principled BSDF") if material.use_nodes else None
+    if surface is None:
+        return (*material.diffuse_color[:3],.76,0,0,0)
+    settings=surface.inputs
+    return (*material.diffuse_color[:3],settings["Roughness"].default_value,
+            settings["Metallic"].default_value,settings["Emission Strength"].default_value,
+            .74 if settings["Normal"].is_linked else .0)
+
+
+def mesh_data(obj, evaluated, index):
+    transformed = evaluated.to_mesh()
+    try:
+        transformed.calc_loop_triangles()
+        loops=np.empty(len(transformed.loop_triangles)*3,dtype="i4")
+        transformed.loop_triangles.foreach_get("loops",loops)
+        if not loops.size:
+            return None
+        corner=np.empty(len(transformed.loops)*3,dtype="f4")
+        transformed.corner_normals.foreach_get("vector",corner)
+        normal=corner.reshape(-1,3)[loops]
+        mapping=np.empty(len(transformed.loops),dtype="i4")
+        transformed.loops.foreach_get("vertex_index",mapping)
+        verts=np.empty(len(transformed.vertices)*3,dtype="f4")
+        transformed.vertices.foreach_get("co",verts)
+        points=verts.reshape(-1,3)[mapping[loops]]
+        if not index:
+            transform=np.asarray(evaluated.matrix_world,dtype="f4")
+            points=points@transform[:3,:3].T+transform[:3,3]
+            normal=normal@np.linalg.inv(transform[:3,:3])
+        data=np.empty((len(loops),14),dtype="f4")
+        data[:,:3],data[:,3:6]=points,normal
+        data[:,6:13]=properties(evaluated.active_material)
+        data[:,13]=index
+        return data
+    finally:
+        evaluated.to_mesh_clear()
+
+
+class Raster:
+    def __init__(self, stage, width, height):
+        self.stage,self.width,self.height=stage,width,height
+        self.ctx=ctx=gl.create_standalone_context(require=330,backend="egl")
+        print("ORYNAX OpenGL:",ctx.info["GL_RENDERER"],flush=True)
+        self.picture=ctx.program(vertex_shader=source("raster.vert"),fragment_shader=source("raster.frag"))
+        self.depth=ctx.program(vertex_shader=source("shadow.vert"),fragment_shader=source("shadow.frag"))
+        self.dynamic=[]
+        blocks=[]
+        deps=bpy.context.evaluated_depsgraph_get()
+        for obj in bpy.context.scene.objects:
+            if obj.type not in {"MESH","CURVE"}:
+                continue
+            index=len(self.dynamic)+1 if obj.parent else 0
+            data=mesh_data(obj,obj.evaluated_get(deps),index)
+            if data is not None:
+                blocks.append(data)
+                if index:
+                    self.dynamic.append(obj)
+        if len(self.dynamic)>=TRANSFORMS:
+            raise RuntimeError("Too many animated objects for the software rasterizer")
+        self.geometry=ctx.buffer(np.concatenate(blocks).tobytes())
+        self.view=ctx.vertex_array(self.picture,[(self.geometry,"3f 3f 3f 4f f","position","normal","base","surface","actor")])
+        self.casters=ctx.vertex_array(self.depth,[(self.geometry,"3f 40x f","position","actor")])
+        self.mats=np.repeat(np.eye(4,dtype="f4")[None,:,:],TRANSFORMS,axis=0)
+        self.matrices=ctx.buffer(reserve=self.mats.nbytes)
+        self.matrices.bind_to_uniform_block(0)
+        self.picture["Transforms"].binding=0
+        self.depth["Transforms"].binding=0
+        self.color=ctx.texture((width,height),4)
+        self.frame=ctx.framebuffer(self.color,ctx.depth_renderbuffer((width,height)))
+        self.shadows=[]
+        for size in (768,640):
+            texture=ctx.depth_texture((size,size))
+            texture.filter=(gl.LINEAR,gl.LINEAR)
+            texture.repeat_x=texture.repeat_y=False
+            texture.compare_func="<="
+            self.shadows.append((ctx.framebuffer(depth_attachment=texture),texture))
+        self.picture["torch_shadow"].value=0
+        self.picture["hall_shadow"].value=1
+        self.lights=[stage.explorer.spot,stage.hall_light]
+        self.lights.extend(next(o for o in bpy.context.scene.objects if o.name.startswith(name))
+                           for name in ("Cool academic","Rear corridor pool"))
+        self.lights.append(stage.arch_light)
+        ctx.enable(gl.DEPTH_TEST)
+        print(f"ORYNAX raster geometry: {sum(len(b) for b in blocks)//3} triangles, {len(self.dynamic)} animated objects",flush=True)
+
+    def render(self, role):
+        bpy.context.view_layer.update()
+        for index,obj in enumerate(self.dynamic,1):
+            if obj.hide_render:
+                self.mats[index]=np.eye(4,dtype="f4")
+                self.mats[index,3,2]=5000
+            else:
+                self.mats[index]=np.asarray(obj.matrix_world,dtype="f4").T
+        self.matrices.write(self.mats)
+        ctx=self.ctx
+        camera=self.stage.camera
+        world=camera.matrix_world
+        main=perspective(camera.data.angle_y,self.width/self.height,.028,55)@world.inverted()
+        active_light=self.lights[0].data.energy>.01
+        campus=role in {"threshold","equipment","door","hall_comparison","collapse","empty_exit"}
+        for index,(buffer,texture) in enumerate(self.shadows):
+            fixture=self.lights[index]
+            angle=fixture.data.spot_size if index==0 else 2.17
+            model=perspective(angle,1,.04,18)@fixture.matrix_world.inverted()
+            buffer.use()
+            buffer.clear(depth=1)
+            if (index==0 and active_light) or (index==1 and campus):
+                self.depth["camera"].write(packed(model))
+                self.casters.render()
+            texture.use(index)
+            self.picture["torch_camera" if index==0 else "hall_camera"].write(packed(model))
+        brightness=(.085,.032,.026,.031,.056)
+        falloff=(.12,.78,.66,.72,.45)
+        data=[]
+        for index,lamp in enumerate(self.lights):
+            m=lamp.matrix_world
+            direction=-m.to_3x3().col[2]
+            spread=math.cos(lamp.data.spot_size*.5) if index==0 else 0
+            data.extend((*m.translation,lamp.data.energy*brightness[index],*direction,spread,*lamp.data.color,falloff[index]))
+        self.frame.use()
+        self.frame.clear(.028,.035,.047,1,depth=1)
+        self.picture["camera"].write(packed(main))
+        self.picture["eye"].value=tuple(world.translation)
+        self.picture["lights"].write(np.asarray(data,dtype="f4").tobytes())
+        self.picture["practical"].value=(1.47,.33 if campus else 1.,.38 if campus else .88)
+        self.view.render()
+        return self.frame.read(components=4)

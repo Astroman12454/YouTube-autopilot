@@ -23,4 +23,10 @@ blender -b -t 2 --python-exit-code 1 -P video_engine/render3d/blender/render.py 
 
 Eevee is the default. Cycles is available for CPU reference frames or ray-traced production on a suitable machine. Use `--denoise` with a Cycles build that includes Open Image Denoise. The `--range START STOP` debug option uses zero-based, half-open frame offsets. Each range is still driven by the original episode clock.
 
+## CPU-only production
+
+On a Linux machine with Mesa EGL, install `moderngl==5.12.0` for the Python version reported by Blender and make it available on `PYTHONPATH`. The production command accepts `--backend raster` and uses the same Blender meshes, stage clock, camera and lights. The raster path streams native 1080p frames directly to FFmpeg and uses separate depth maps for the torch and the corridor light. It has its own film curve and approximates the Blender materials, so the grade differs from Eevee.
+
+Use `--assemble-visual PATH` to mix a previously completed native raster without rendering it again. Assembly checks the exact expected frame count, resolution and frame rate before mixing audio.
+
 [SCP-087 and source credits](../../../preproduction/scp-087-exploration-credits.md)
