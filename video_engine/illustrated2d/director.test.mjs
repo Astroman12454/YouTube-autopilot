@@ -50,3 +50,14 @@ test('creature transformation follows its frame clock, persists and can resolve 
  assert.equal(actor(61).creatureKind,'long_arms');
  assert.equal(actor(104).creatureAmount,0);
 });
+
+test('a delayed mirror can sample the previous shot in the same physical room',()=>{
+ const frames=45,stage='horror_bathroom';
+ const {project}=compileFilm({id:'delayed-cut',visualStyle:'noir',cast:{a:'analyst'},beats:[
+  {stage,frames,actors:[{id:'a',tracks:{rightHand:[{f:0,v:[44,118]},{f:35,v:[49,1]}]}}]},
+  {stage,frames,actors:[{id:'a'}],environment:{mirror:{source:'a',delayFrames:30}}}
+ ]},buildCatalog(),buildStageCatalog());
+ const mirror=project.sets.beat_1.layers.find(l=>l.type==='mirror');
+ assert.deepEqual(mirror.history,[{id:'beat_0',start:0,end:44,stage}]);
+ assert.equal(project.sets.beat_0.layers.find(l=>l.id==='a').tracks.rightHand[1].f,35);
+});

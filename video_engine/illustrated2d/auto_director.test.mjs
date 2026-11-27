@@ -108,3 +108,29 @@ test('a kitchen drip lands on a continuous clock and stops when the tap stops',(
  const {project}=compileFilm(plan,art,stages);
  assert.deepEqual(project.events.filter(e=>e.source==='kitchen_faucet').map(e=>e.frame),[13,52,91]);
 });
+
+test('a literal apparition waits in a subjective frame with a pause in music',()=>{
+ const art=buildCatalog(),stages=buildStageCatalog();
+ const {plan}=directNarrative({id:'watcher',visualStyle:'noir',cast:{a:'analyst'},lines:[
+  {stage:'horror_hall',subject:'a',frames:100,text:'A figure stands in the dark doorway, then vanishes.'}
+ ]},art,stages);
+ assert.equal(plan.beats[0].shots.at(-1).pointOfView,'a');
+ const {project}=compileFilm(plan,art,stages);
+ const watcher=project.sets.beat_0.layers.find(l=>l.type==='watcher');
+ assert.equal(watcher.from,54);
+ assert.equal(watcher.exit,83);
+ assert.equal(project.audioSections.length,3);
+ assert.ok(project.audioSections[1].musicGain<project.audioSections[0].musicGain);
+ assert.equal(project.audioSections[1].ambience,project.audioSections[0].ambience);
+});
+
+test('an inferred reflected wave follows the same visible actor with a delay',()=>{
+ const art=buildCatalog(),stages=buildStageCatalog();
+ const {plan}=directNarrative({id:'glass-wave',visualStyle:'noir',cast:{a:'analyst'},lines:[
+  {stage:'horror_bathroom',subject:'a',frames:120,text:'You wave. Your reflection waves back a second late.'}
+ ]},art,stages);
+ const beat=plan.beats[0];
+ assert.equal(beat.environment.mirror.delayFrames,30);
+ assert.equal(beat.environment.mirror.source,'a');
+ assert.ok(beat.actors[0].tracks.rightHand.length>2);
+});

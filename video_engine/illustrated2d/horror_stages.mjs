@@ -41,6 +41,7 @@ function horrorStages(lib){
  const hallTrim=E(511,128,31,31,"#11181c")+E(511,128,26,26,"#474a45")+E(511,128,23,23,"#272e2e")+R(0,614,576,7,"#535b592c")+R(8,81,12,530,"#172024")+R(556,81,12,530,"#172024")+R(8,350,22,44,"#394347",2)+R(12,359,12,23,"#a6aba1",2)+R(16,362,4,14,"#586260");
  set("horror_hall",hall+hallTrim,[],["left","right"]);
  lib.sets.horror_hall.focus.doorway=[288,393,1.8];
+ lib.sets.horror_hall.watchPoint={focus:"doorway",bounds:[250,216,77,380]};
  // Wardrobe opening stays on a flat frontal plane; only the door surface moves.
  const open=R(345,195,190,455,"#111618")+R(354,204,172,438,"#090e11")+R(366,288,148,5,"#454849")+P("M368 298V580M382 298L399 317V588M486 298L464 317V570","none","#252c2f",5)+R(360,604,160,6,"#343b3e");
  put("prop_horror_closet_panel",172,438,R(0,0,172,438,"#22292b")+R(7,9,158,420,"#343b3b")+R(17,22,138,394,"#242b2e")+E(30,354,5,8,"#858b88"));
@@ -89,6 +90,7 @@ function horrorStages(lib){
  set("horror_street",street,[],["left","right"]);lib.sets.horror_street.focus.lamp=[140,245,1.65];
  set("horror_basement",architecture.basement()+architecture.dampPlaster(368,345,96,312));
  lib.sets.horror_basement.focus.doorway=[292,467,1.85];
+ lib.sets.horror_basement.watchPoint={focus:"doorway",bounds:[246,250,93,384]};
  set("horror_attic",architecture.attic());
  lib.sets.horror_attic.focus.window=[290,430,1.8];
  set("horror_porch",architecture.porch(),[],["left","right"]);

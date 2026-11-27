@@ -44,7 +44,20 @@ function buildSoundPlan(plan,events){
   const a=b.audio||{},horror=["noir","horror"].includes(plan.visualStyle),ambient=a.ambience||(horror&&b.stage.startsWith("horror_")?(/hall|entry|stairs|platform|train/.test(b.stage)?"horror_hall":/study/.test(b.stage)?"horror_study":"horror_room"):stageProfile[b.stage])||"room",mood=a.mood||"calm";if(!allowed.has(ambient)||!Object.hasOwn(moods,mood))throw Error("Unknown soundscape profile");
   const surface=a.surface||STAGES[b.stage]?.[1]||"wood";if(!SURFACES.has(surface))throw Error("Unknown surface "+surface);
   const section={surface,from:cursor,to:cursor+b.frames,ambience:ambient,ambientGain:bounded(a.ambientGain,ambient==="silence"?0:horror?.8:.65,0,1.5),musicGain:bounded(a.musicGain,moods[mood],0,1.5),fxGain:bounded(a.fxGain,1,0,1.5)};
-  const last=sections.at(-1);if(last&&["surface","ambience","ambientGain","musicGain","fxGain"].every(k=>last[k]===section[k]))last.to=section.to;else sections.push(section);
+   const window=b.watcher&&horror&&a.editEffects!==false&&a.musicGain===undefined&&section.musicGain>0;
+  const start=window?Math.max(0,b.watcher.reveal-16):0;
+  const end=window?Math.min(b.frames,b.watcher.reveal+20):0;
+  const spans=window?[
+   {...section,to:cursor+start},
+   {...section,from:cursor+start,to:cursor+end,musicGain:section.musicGain*.16},
+   {...section,from:cursor+end}
+  ]:[section];
+  for(const span of spans){
+   if(span.from===span.to)continue;
+   const last=sections.at(-1);
+   if(last&&["surface","ambience","ambientGain","musicGain","fxGain"].every(k=>last[k]===span[k]))last.to=span.to;
+   else sections.push(span);
+  }
   cursor+=b.frames;
  }
  return {sections,events:events.map(e=>{const section=sections.find(x=>e.frame>=x.from&&e.frame<x.to);if(!EFFECTS.has(e.type))throw Error("Unknown sound "+e.type);if(e.surface&&!SURFACES.has(e.surface))throw Error("Unknown event surface "+e.surface);return {...e,gain:bounded(e.gain,1,0,2)*(section?.fxGain??1),pan:bounded(e.pan,0,-1,1),surface:e.surface||section?.surface||"wood"};})};
