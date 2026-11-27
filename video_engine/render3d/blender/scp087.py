@@ -198,7 +198,7 @@ class Stage:
                         actor=Vector(flight_point(0,.40))
                         heading=0
                         target=Vector((-LANE,2.22,-1.32))
-                        cam=(-.71,.25,1.46); dest=target; lens=28
+                        cam=(-.72,.82,1.48); dest=target; lens=28
                     else:
                         cam=actor+Vector((.095,-.071,1.51))
                         dest=self.entity.location
