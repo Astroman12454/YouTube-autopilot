@@ -61,3 +61,12 @@ test('a delayed mirror can sample the previous shot in the same physical room',(
  assert.deepEqual(mirror.history,[{id:'beat_0',start:0,end:44,stage}]);
  assert.equal(project.sets.beat_0.layers.find(l=>l.id==='a').tracks.rightHand[1].f,35);
 });
+
+test('a late startle continues into the next beat of the room',()=>{
+ const {project}=compileFilm({id:'startle-across-cut',visualStyle:'noir',cast:{a:'analyst'},beats:[
+  {stage:'horror_entry',frames:30,actors:[{id:'a'}],scare:{actor:'a',kind:'sound',frame:25,intensity:.7}},
+  {stage:'horror_entry',frames:50,actors:[{id:'a'}]}
+ ]},buildCatalog(),buildStageCatalog());
+ const observer=project.sets.beat_1.layers.find(l=>l.id==='a');
+ assert.deepEqual(observer.startle,{frame:25,intensity:.7});
+});

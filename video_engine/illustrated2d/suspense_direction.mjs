@@ -12,7 +12,7 @@ function inferReflectionDelay(line,stage,source){
 function directWatcher(line,stage,frames){
  if(line.watcher===false||!stage.watchPoint)return null;
  const inferred=line.autoVisual!==false&&!negated.test(line.text)&&
-  /\b(?:figure|silhouette) (?:stands?|stood|waits?|waited|appears?|appeared|lingers?|lingered|emerges?|emerged) (?:in|inside|at) (?:the |a )?(?:dark |open )?(?:doorway|door|end of the hall)\b/i.test(line.text);
+  /\b(?:figure|silhouette) (?:suddenly |abruptly )?(?:stands?|stood|waits?|waited|appears?|appeared|lingers?|lingered|emerges?|emerged) (?:in|inside|at) (?:the |a )?(?:dark |open )?(?:doorway|door|end of the hall)\b/i.test(line.text);
  if(!inferred&&!line.watcher)return null;
  const spec=line.watcher||{};
  const reveal=spec.frame??Math.round((frames-1)*.54),exit=spec.exit??(/\b(?:vanishes?|vanished|disappears?|disappeared)\b/i.test(line.text)?Math.round((frames-1)*.84):null);
@@ -23,11 +23,11 @@ function directWatcher(line,stage,frames){
 function compileWatcher(watcher,first,last){
  if(!watcher)return null;
  const enter=first+watcher.reveal,exit=watcher.exit===null?null:first+watcher.exit;
- return {...watcher,id:"doorway_watcher",type:"watcher",depth:-6,from:enter+1,to:last,enter,exit};
+ return {...watcher,id:"doorway_watcher",type:"watcher",depth:-6,from:watcher.abrupt?enter:enter+1,to:last,enter,exit};
 }
 
 function drawWatcher(g,l,f){
- const clamp=v=>Math.max(0,Math.min(1,v)),fade=clamp((f-l.enter)/9)*(l.exit===null?1:1-clamp((f-l.exit)/6));
+ const clamp=v=>Math.max(0,Math.min(1,v)),fade=clamp(l.abrupt?(f-l.enter+1)/2:(f-l.enter)/9)*(l.exit===null?1:1-clamp((f-l.exit)/6));
  if(fade<=0)return;
  const [x,y,w,h]=l.bounds,bodyHeight=h*.80,dy=Math.sin(f/57)*.65;
  g.save();g.beginPath();g.rect(x,y,w,h);g.clip();

@@ -1,3 +1,4 @@
+import {poseStartle} from './scare_direction.mjs';
 import {poseCreature} from './uncanny_direction.mjs';
 import {sequencePose} from './action_sequence.mjs';
 import {emotionalPose} from './emotional_direction.mjs';
@@ -14,7 +15,7 @@ function rawPose(a,f){const clip=clipPose(a,f);if(clip)return clip;const gesture
 
 function poseSingle(a,f){a=groupPose(a,f);let p=rawPose(a,f);if(!a.masterBody)return p;const start=a.transitionStart??a.actionStart??0;if(a.transitionFrom&&f-start<(a.transitionFrames??12)){const old=rawPose({...a.transitionFrom,masterBody:false},a.transitionFrom.atFrame??f);p=blendBodyPose(p,old,(f-start)/(a.transitionFrames??12));}if(a.expressionFrom&&f<(a.expressionStart??0)+(a.expressionFrames??10)){let t=Math.max(0,Math.min(1,(f-(a.expressionStart??0))/(a.expressionFrames??10)));p={...p,expression:a.expressionFrom,nextExpression:p.expression,expressionMix:t*t*(3-2*t)};}return emotionalPose(secondaryMotion(motionAccent(p,a,f),a,f),a,f);}
 
-function poseActor(a,f){return poseCreature(sequencePose(a,f,poseSingle,blendBodyPose),f);}
+function poseActor(a,f){return poseStartle(poseCreature(sequencePose(a,f,poseSingle,blendBodyPose),f),a,f);}
 
 function elbowFor(s,h,side,l1=38,l2=40){const dx=h[0]-s[0],dy=h[1]-s[1],raw=Math.hypot(dx,dy),d=Math.max(0.001,Math.min(l1+l2-.001,Math.max(Math.abs(l1-l2)+.001,raw))),ux=raw>0?dx/raw:0,uy=raw>0?dy/raw:1;const along=(l1*l1-l2*l2+d*d)/(2*d),height=Math.sqrt(Math.max(0,l1*l1-along*along));return [s[0]+ux*along+side*uy*height,s[1]+uy*along-side*ux*height]}
 

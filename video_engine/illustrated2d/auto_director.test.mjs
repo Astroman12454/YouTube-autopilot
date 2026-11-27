@@ -178,3 +178,46 @@ test('an inferred arrival and named approach animate different depth marks in a 
  assert.equal(actor.tracks.scale.at(-1).v,stage.slots.rear.scale);
  assert.ok(project.events.some(e=>e.type==='step'&&e.surface==='concrete'));
 });
+
+test('a sudden apparition cuts on a visible event and carries its startle into the reaction shot',()=>{
+ const art=buildCatalog(),stages=buildStageCatalog();
+ const {plan}=directNarrative({id:'startle-figure',visualStyle:'noir',cast:{a:'analyst'},lines:[
+  {text:'A figure suddenly appears in the dark doorway.',stage:'horror_hall',frames:100,subject:'a'}
+ ]},art,stages);
+ const [beat]=plan.beats;
+ const {project}=compileFilm(plan,art,stages);
+ const source=project.sets.beat_0.layers.find(l=>l.type==='watcher');
+ assert.equal(source.from,beat.scare.frame);
+ assert.deepEqual(project.shots.map(s=>s.role),['scare_setup','scare_reveal','startle_recovery']);
+ assert.equal(project.shots[1].pointOfView,'a');
+ assert.equal(project.shots[2].cameraImpulse.frame,source.from);
+ assert.ok(project.events.some(e=>e.source==='apparition'&&e.frame===source.from));
+});
+
+test('a door slam hits the latch, impact sound and character on the same beat',()=>{
+ const art=buildCatalog(),stages=buildStageCatalog();
+ const {plan}=directNarrative({id:'slammed-door',visualStyle:'noir',cast:{a:'analyst'},lines:[
+  {text:'The front door slams shut.',stage:'horror_entry',frames:100,subject:'a'}
+ ]},art,stages);
+ const {project}=compileFilm(plan,art,stages);
+ const layers=project.sets.beat_0.layers;
+ const door=layers.find(l=>l.id==='house_front_door');
+ const actor=layers.find(l=>l.id==='a'),impact=actor.startle.frame;
+ assert.deepEqual(door.tracks.open.at(-1),{f:impact,v:0});
+ assert.ok(door.tracks.open[0].v>0);
+ assert.equal(project.events.find(e=>e.type==='soft_impact').frame,impact);
+ assert.equal(project.events.find(e=>e.type==='latch').frame,impact);
+});
+
+test('an offscreen knock starts the reaction cut and keeps its spatial audio',()=>{
+ const art=buildCatalog(),stages=buildStageCatalog();
+ const {plan}=directNarrative({id:'offscreen-knock',visualStyle:'noir',cast:{a:'analyst'},lines:[
+  {text:'You hear a sudden knock at the door.',stage:'horror_entry',frames:100,subject:'a'}
+ ]},art,stages);
+ const {project}=compileFilm(plan,art,stages);
+ const knock=project.events.find(e=>e.type==='knock');
+ assert.equal(project.shots[1].a,knock.frame);
+ assert.ok(knock.pan>0);
+ assert.equal(project.shots[1].role,'startle_recovery');
+ assert.deepEqual(project.sets.beat_0.layers.find(l=>l.id==='a').startle.look,knock.origin);
+});

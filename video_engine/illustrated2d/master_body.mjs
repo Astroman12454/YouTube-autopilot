@@ -44,7 +44,9 @@ function bodyGeometry(a,f){
   const lift=smooth(clamp((elevation+23)/43,0,1));
   const bend=explicitBend===1||explicitBend===-1?explicitBend:
    a.adultAnatomy&&!a.fullBody?side*(2*lift-1):-side;
-  const arm=solveJoint(shoulder,handTarget,39+7*stretch,40+32*stretch,bend);
+  const defensiveForeshortening=a.adultAnatomy&&!controlled&&explicitBend===undefined?
+   1-.58*clamp(a.startleProjection??0,0,1):1;
+  const arm=solveJoint(shoulder,handTarget,39+7*stretch,40+32*stretch,bend*defensiveForeshortening);
   const quietArm=a.adultAnatomy&&!walking&&!sit&&!a.fullBody&&!controlled&&
    ["idle","wait","listen","look","wave"].includes(a.action||"idle");
   if(quietArm&&explicitBend!==1&&explicitBend!==-1){

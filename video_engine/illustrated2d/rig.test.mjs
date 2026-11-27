@@ -9,3 +9,15 @@ test('adult listening rests the hands near the hips while preserving authored ge
  assert.ok(Math.abs(pose.leftHand[0])<40 && pose.leftHand[1]>120);
  assert.deepEqual(poseActor({...actor,leftHand:[-55,90]},0).leftHand,[-55,90]);
 });
+
+test('the startle pose builds and recovers without releasing an occupied hand',()=>{
+ const base={x:130,y:400,scale:1.7,adultAnatomy:true,masterBody:true,action:'listen',
+  rightHand:[42,103],occupiedHands:['right'],startle:{frame:20,intensity:.9}};
+ const control={...base,startle:undefined};
+ const peak=poseActor(base,27);
+ assert.ok(peak.bodyLean<(poseActor(control,27).bodyLean??0)-5);
+ assert.equal(peak.emotionExpression,'shock');
+ assert.deepEqual(peak.rightHand,[42,103]);
+ assert.ok(peak.leftHand[1]<poseActor(control,27).leftHand[1]);
+ assert.equal(poseActor(base,61).emotionExpression,undefined);
+});

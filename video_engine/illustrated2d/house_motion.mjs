@@ -14,13 +14,16 @@ function stageDoor(beat,stage){
  if(!motion)return beat;
  if(!spec||!Number.isFinite(motion.open)||motion.open<0||motion.open>1)throw Error("Unusable house door motion");
  const previous=beat.doors.find(d=>d.id===spec.id);
- const open=previous?.open??spec.open;
- const last=beat.frames-1,start=Math.round(last*.24),end=Math.max(start+1,Math.round(last*.83));
- if(last<2||Math.abs(open-motion.open)<.01)return beat;
+ const open=previous?.open??(motion.impactFrame!==undefined?.74:spec.open);
+ const last=beat.frames-1;
+ const slam=motion.impactFrame!==undefined;
+ const end=slam?Math.min(last,motion.impactFrame):Math.max(1,Math.round(last*.83));
+ const start=slam?Math.max(0,end-8):Math.min(end-1,Math.round(last*.24));
+ if(last<2||end<1||Math.abs(open-motion.open)<.01)return beat;
  const keys=[{f:0,v:open,ease:"hold"}];
  if(start>0)keys.push({f:start,v:open});
  else delete keys[0].ease;
  keys.push({f:Math.min(last,end),v:motion.open});
- return {...beat,doors:[...beat.doors.filter(d=>d.id!==spec.id),{...spec,open,keys,persistent:true}]};
+ return {...beat,doors:[...beat.doors.filter(d=>d.id!==spec.id),{...spec,open,keys,persistent:true,slam}]};
 }
 export {inferHouseDoor,stageDoor};

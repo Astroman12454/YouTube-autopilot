@@ -20,7 +20,9 @@ function spatializeEvents(events,actors,layers,first,last,at){
 function cinematicCutEvents(plan,shots,existing=[]){
  if(!["noir","horror"].includes(plan.visualStyle))return [];
  const beats=[];let cursor=0;for(const b of plan.beats){beats.push({start:cursor,end:cursor+b.frames,beat:b});cursor+=b.frames;}
- const out=[];let last=-1000;
+ const out=beats.filter(({beat})=>beat.scare?.kind==="apparition"&&beat.audio?.editEffects!==false&&beat.audio?.mood!=="silence")
+  .map(({start,beat})=>({type:"tension_hit",frame:start+beat.scare.frame,gain:.45*beat.scare.intensity,pan:0,source:"apparition",durationFrames:19}));
+ let last=-1000;
  for(const shot of shots){
   const f=shot.a;if(f<15||f-last<85||shot.b-f<15)continue;
   const b=beats.find(x=>f>=x.start&&f<x.end)?.beat;if(!b)continue;
@@ -45,9 +47,10 @@ function buildSoundPlan(plan,events){
   const a=b.audio||{},catalog=NOIR_LOCATIONS[b.stage],horror=["noir","horror"].includes(plan.visualStyle),ambient=a.ambience||catalog?.ambience||(horror&&b.stage.startsWith("horror_")?(/hall|entry|stairs|platform|train/.test(b.stage)?"horror_hall":/study/.test(b.stage)?"horror_study":"horror_room"):stageProfile[b.stage])||"room",mood=a.mood||"calm";if(!allowed.has(ambient)||!Object.hasOwn(moods,mood))throw Error("Unknown soundscape profile");
   const surface=a.surface||catalog?.surface||STAGES[b.stage]?.[1]||"wood";if(!SURFACES.has(surface))throw Error("Unknown surface "+surface);
   const section={surface,from:cursor,to:cursor+b.frames,ambience:ambient,ambientGain:bounded(a.ambientGain,ambient==="silence"?0:horror?.8:.65,0,1.5),musicGain:bounded(a.musicGain,moods[mood],0,1.5),fxGain:bounded(a.fxGain,1,0,1.5)};
-   const window=b.watcher&&horror&&a.editEffects!==false&&a.musicGain===undefined&&section.musicGain>0;
-  const start=window?Math.max(0,b.watcher.reveal-16):0;
-  const end=window?Math.min(b.frames,b.watcher.reveal+20):0;
+   const pivot=b.scare?.frame??b.watcher?.reveal;
+  const window=pivot!==undefined&&horror&&a.editEffects!==false&&a.musicGain===undefined&&section.musicGain>0;
+  const start=window?Math.max(0,pivot-16):0;
+  const end=window?Math.min(b.frames,pivot+20):0;
   const spans=window?[
    {...section,to:cursor+start},
    {...section,from:cursor+start,to:cursor+end,musicGain:section.musicGain*.16},

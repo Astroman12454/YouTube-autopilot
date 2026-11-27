@@ -1,4 +1,5 @@
 const noiseRules=[
+ ["knock",/\b(?:sudden |sharp )?(?:knock|knocks|knocking) (?:at|on|from) (?:the |a )?(?:front |closed )?door\b/i],
  ["door_scrape",/\b(?:scratch(?:ing|es)?|scrap(?:ing|es?))(?: sounds?| noises?)?(?: (?:comes?|came|echoes?|echoed))? (?:from |behind |against |under |at )+(?:the |a )?(?:closed )?door\b/i],
  ["wall_tick",/\b(?:tapping|ticks?|knocking)(?: sounds?| noises?)?(?: (?:comes?|came|echoes?|echoed))? (?:from |inside |within |behind |in )+(?:the |a )?walls?\b/i],
  ["pipe_moan",/\b(?:pipes? (?:moans?|groans?|rattles?|hums?)|(?:groan|moan|hum) (?:from|in) (?:the )?pipes?)\b/i]
@@ -12,7 +13,7 @@ function inferRoomNoise(line){
 
 function directRoomNoise(line,kind,stage,frames,resolveWordCue,existing){
  if(!kind||existing.some(cue=>cue.type===kind))return null;
- const origin=stage.soundOrigins?.[kind]??[288,450];
+ const origin=stage.soundOrigins?.[kind]??(kind==="knock"?stage.soundOrigins?.door_scrape:null)??[288,450];
  const match=noiseRules.find(([type])=>type===kind)?.[1].exec(line.text);
  const word=match?.[0].split(/\s+/).find(token=>line.wordClock?.filter(row=>row.confirmed&&row.word===token.toLowerCase()).length===1);
  const frame=word?resolveWordCue(line,word):Math.round((frames-1)*.43);
