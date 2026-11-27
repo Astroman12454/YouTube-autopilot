@@ -15,7 +15,7 @@ function expandResources(input,art,stages){
   const base=art.cast[c.base],out={...base};
   for(const k of ["skin","shade","hair","highlight","shirt","dark","pants"])out[k]=color(c[k],base[k]);
   for(const k of ["bodyWidth","headWidth","headHeight"])out[k]=num(c[k],base[k]||1,.78,1.22);
-  if(c.hairStyle&&!["short","swept","long","curly","buzz"].includes(c.hairStyle))throw Error("Unsupported hairstyle "+id);
+  if(c.hairStyle&&!["short","swept","long","curly","buzz","bun","receding","bob"].includes(c.hairStyle))throw Error("Unsupported hairstyle "+id);
   if(c.wardrobe&&!["sweater","jacket","suit","blouse","hoodie","tshirt"].includes(c.wardrobe))throw Error("Unsupported wardrobe "+id);
   out.handScale=num(c.handScale,base.handScale??1,.85,1.15);out.sleeveWidth=num(c.sleeveWidth,base.sleeveWidth??15,12,18);out.ageDetail=num(c.ageDetail,base.ageDetail??0,0,1);if(c.glasses&&!["none","round","rect"].includes(c.glasses))throw Error("Unsupported glasses "+id);out.glasses=c.glasses??base.glasses??"none";out.frameColor=color(c.frameColor,base.frameColor??"#34454d");out.hairStyle=c.hairStyle||base.hairStyle;out.wardrobe=c.wardrobe||base.wardrobe;out.beard=c.beard===undefined?base.beard:!!c.beard;out.seed=Array.from(id).reduce((v,x)=>(v*31+x.charCodeAt(0))%997,1);
   art.cast[id]=out;report.characters.push({id,base:c.base});

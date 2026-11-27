@@ -50,7 +50,7 @@ function scareShots(scare,n,{actor,focus}){
 
 function poseStartle(pose,a,frame){
  const cue=a.startle;
- if(!cue||a.uncanny||a.fullBody||a.gait||a.secondaryMotion===false)return pose;
+ if(!cue||a.uncanny&&!a.humanManner||a.fullBody||a.gait||a.secondaryMotion===false)return pose;
  const elapsed=frame-cue.frame-2;
  if(elapsed<0||elapsed>=36)return pose;
  const kick=smooth(elapsed/4)*(1-smooth((elapsed-4)/16))*cue.intensity;

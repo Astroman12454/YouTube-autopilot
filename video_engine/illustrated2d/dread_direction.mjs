@@ -20,10 +20,14 @@ function directRoomNoise(line,kind,stage,frames,resolveWordCue,existing){
  return {type:kind,frame,origin,pan:Math.max(-.68,Math.min(.68,(origin[0]-288)/360)),gain:kind==="wall_tick"?.65:.73};
 }
 
-function characterDirection(profile,appearance){
- const role=appearance.presence??profile??(appearance.uncanny?"unsettling":"natural");
+function characterDirection(profile,appearance,design){
+ const fallback=appearance.uncanny===undefined?design?.defaultPresence:(appearance.uncanny?"unsettling":"natural");
+ const role=appearance.presence??profile??fallback??"natural";
  if(!["natural","unsettling"].includes(role))throw Error("Unknown character presence "+role);
- return {...appearance,presence:role,uncanny:appearance.uncanny??role==="unsettling"};
+ const uncanny=appearance.uncanny??role==="unsettling";
+ return {...appearance,presence:role,uncanny,
+  ...(design?.restPosture!==undefined?{restPosture:design.restPosture}:{}),
+  ...(uncanny&&design?.humanManner?{humanManner:design.humanManner}:{})};
 }
 
 function directUneasyPair(line,actors,primary,secondary){
