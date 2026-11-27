@@ -1,0 +1,26 @@
+# ORYNAX native 3D renderer
+
+Blender 4.3 or compatible, FFmpeg and Python 3.11+ are required. The native backend uses metres, manually authored camera coverage driven by the measured sentence clock, procedural PBR materials and real mesh occlusion. It shares Gemini narration and the existing mix bus with the rest of ORYNAX. SCP-087 is the first episode supported by this backend. Other episode catalogs still use their current providers.
+
+## Private production
+
+On a machine with a graphics-capable Blender install, run from the repository root.
+
+```sh
+python3 -m video_engine.render3d.blender.produce \
+  voice/measured.json voice/voice.wav output/scp087-3d --confirm INICIAR
+```
+
+The command verifies the WAV against the authored script and the measured timeline, then renders at 1080 × 1920 and 30 FPS, mixes the original audio and checks the encoded streams. The optional `--stills` flag renders representative frames without encoding a full episode. The matching GitHub Actions job is private and needs a Linux runner labeled `orynax-gpu` with Blender, Python and FFmpeg. Supply a successful run ID from the existing private Gemini workflow to reuse narration.
+
+For offline checks or short hardware profiling, use the Blender entry point.
+
+```sh
+python3 video_engine/render3d/blender/render.py preproduction/scp-087-voice-request.json /tmp/scp087-check --check
+blender -b -t 2 --python-exit-code 1 -P video_engine/render3d/blender/render.py -- \
+  voice/measured.json /tmp/scp087-frame --stills --shots reveal --preview --backend cycles
+```
+
+Eevee is the default. Cycles is available for CPU reference frames or ray-traced production on a suitable machine. Use `--denoise` with a Cycles build that includes Open Image Denoise. The `--range START STOP` debug option uses zero-based, half-open frame offsets. Each range is still driven by the original episode clock.
+
+[SCP-087 and source credits](../../../preproduction/scp-087-exploration-credits.md)

@@ -1,0 +1,94 @@
+"""Blender entry point for ORYNAX's native 3D backend."""
+import argparse
+from bisect import bisect_right
+import json
+from pathlib import Path
+import sys
+
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from timetable import FPS, audio_timeline, schedule
+
+
+def main(args):
+    cli=argparse.ArgumentParser()
+    cli.add_argument("plan",type=Path)
+    cli.add_argument("out",type=Path)
+    cli.add_argument("--check",action="store_true")
+    cli.add_argument("--stills",action="store_true")
+    cli.add_argument("--shots",nargs="+",help="When taking stills, select named shots")
+    cli.add_argument("--limit",type=int,help="Render the first N frames for a render smoke test")
+    cli.add_argument("--preview",action="store_true")
+    cli.add_argument("--samples",type=int)
+    cli.add_argument("--scale",type=int,choices=(25,33,40,50,75,100),help="Percentage of the 1080×1920 delivery raster")
+    cli.add_argument("--denoise",action="store_true")
+    cli.add_argument("--backend",choices=("eevee","cycles"),default="eevee")
+    cli.add_argument("--range",nargs=2,type=int,metavar=("START","STOP"),help="Zero-based half-open frame range")
+    cli.add_argument("--threads",type=int,default=2)
+    options=cli.parse_args(args)
+    plan=json.loads(options.plan.read_text())
+    shots,sentences=schedule(plan)
+    options.out.mkdir(parents=True,exist_ok=True)
+    timeline=audio_timeline(shots,sentences)
+    (options.out/"events.json").write_text(json.dumps(timeline,indent=2))
+    (options.out/"shots.json").write_text(json.dumps([dict(name=n,first=a,stop=b,line=l) for n,a,b,l in shots],indent=2))
+    print(f"ORYNAX 3D: {len(shots)} shots, {timeline['frames']} frames, {len(timeline['events'])} audio events.",flush=True)
+    if options.check:
+        return
+    import bpy
+    from scp087 import Stage
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    s=bpy.context.scene
+    s.render.engine="BLENDER_EEVEE_NEXT" if options.backend=="eevee" else "CYCLES"
+    s.eevee.taa_render_samples=options.samples or (8 if options.preview else 32)
+    s.eevee.use_raytracing=False
+    s.unit_settings.system="METRIC"
+    s.render.threads_mode="FIXED"
+    s.render.threads=options.threads
+    s.cycles.samples=options.samples or (3 if options.preview else 18)
+    s.cycles.use_denoising=options.denoise and options.backend=="cycles"
+    s.cycles.max_bounces=3 if options.preview else 5
+    s.cycles.diffuse_bounces=1 if options.preview else 2
+    s.cycles.glossy_bounces=1
+    s.cycles.transmission_bounces=1
+    s.cycles.sample_clamp_indirect=2.0
+    s.render.resolution_x=1080
+    s.render.resolution_y=1920
+    s.render.resolution_percentage=options.scale or (40 if options.preview else 100)
+    s.render.fps=FPS
+    s.render.image_settings.file_format="PNG"
+    s.render.image_settings.color_mode="RGB"
+    s.render.image_settings.compression=10
+    s.render.use_persistent_data=True
+    s.view_settings.view_transform="AgX"
+    s.view_settings.look="AgX - Medium High Contrast"
+    s.view_settings.exposure=.76
+    s.world=bpy.data.worlds.new("Night · weak indirect ambient")
+    s.world.use_nodes=True
+    node=s.world.node_tree.nodes.get("Background")
+    node.inputs["Color"].default_value=(.24,.32,.38,1)
+    node.inputs["Strength"].default_value=.10
+    frame_dir=options.out/("stills" if options.stills else "frames")
+    frame_dir.mkdir(exist_ok=True)
+    stage=Stage()
+    starts=[row[1] for row in shots]
+    first,stop=options.range or (0,timeline["frames"])
+    if not 0<=first<stop<=timeline["frames"]:
+        cli.error("Frame range is outside the episode")
+    if options.shots and (not options.stills or set(options.shots)-{name for name,*_ in shots}):
+        cli.error("--shots requires --stills and known shot names")
+    frames=[(a+b-1)//2 for name,a,b,_ in shots if first<=(a+b-1)//2<stop and (not options.shots or name in options.shots)] if options.stills else range(first,min(stop,first+(options.limit or stop-first)))
+    for f in frames:
+        name,a,b,_=shots[bisect_right(starts,f)-1]
+        s.frame_set(f+1)
+        stage.frame(name,(f-a)/max(1,b-a-1),f)
+        final=frame_dir/(f"{f:05d}-{name}.png" if options.stills else f"{f:05d}.png")
+        temp=final.with_name(final.stem+".part.png")
+        s.render.filepath=str(temp.resolve())
+        bpy.ops.render.render(write_still=True)
+        temp.replace(final)
+        if options.stills or f%30==0:
+            print(f"ORYNAX 3D: frame {f+1}/{timeline['frames']} {name}",flush=True)
+
+
+if __name__=="__main__":
+    main(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else sys.argv[1:])
