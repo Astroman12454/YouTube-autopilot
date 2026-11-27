@@ -246,6 +246,30 @@ class Stage:
                     power=153
                     cone=.47
 
+        if self.subjective:
+            # The beam leads the reveal, weakens during the recoil, then
+            # comes back on the treads rather than lighting the whole shaft.
+            self.explorer.spot.data.color=(.77,.88,.83)
+            if name=="threshold":
+                voltage=ramp(u,.39,.47)*(1-ramp(u,.48,.67))
+                self.hall_light.data.energy*=1-.32*voltage
+            elif name=="search":
+                power=44+26*ramp(u,.28,.82)
+                cone=.51
+            elif name=="reveal":
+                power=82+35*ramp(u,.22,.72)
+                cone=.46
+            elif name=="still_face":
+                power=104
+                cone=.43
+                target.x+=.029*math.sin(2.4*elapsed)
+            elif name=="reaction":
+                power=62
+                cone=.48
+            elif name=="lunge":
+                power=127*(1-.67*ramp(u,.43,.82))
+                cone=.45
+
         overrides=None
         camcorder_visible=True
         fall=0

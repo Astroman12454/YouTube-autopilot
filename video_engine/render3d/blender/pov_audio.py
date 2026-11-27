@@ -49,7 +49,7 @@ def subjective_score(shots):
         return {"kind":kind,"energy":energy,"from":position(shots,*start),"to":position(shots,*stop)}
     return [
         phrase("unease",.32,("hall_comparison",.78),("switchback",.16)),
-        phrase("dread",.39,("search",.34),("reveal",.64)),
+        phrase("dread",.37,("search",.28),("reveal",.45)),
         phrase("pressure",.43,("turn_to_run",.72),("retreat",.76)),
     ]
 
@@ -60,7 +60,8 @@ def subjective_ambience(shots, end):
         (position(shots,"weak_beam"),"concrete","shaft_air",.46),
         (position(shots,"hall_comparison"),"tile","campus_quiet",.36),
         (position(shots,"thirteen_steps"),"concrete","shaft_air",.43),
-        (position(shots,"still_face"),"concrete","shaft_hushed",.29),
+        (position(shots,"still_face"),"concrete","shaft_hushed",.24),
+        (position(shots,"reaction"),"concrete","shaft_hushed",.15),
         (position(shots,"turn_to_run"),"concrete","shaft_air",.41),
         (position(shots,"silence"),"concrete","shaft_hushed",.30),
         (position(shots,"collapse"),"tile","campus_quiet",.28),

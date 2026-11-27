@@ -99,6 +99,7 @@ def audio_timeline(shots, boundaries, view="cinematic"):
         cue("pipe_moan","deeper_steps",.73,.32,pan=.58,source="conduit beside rail",acoustic="shaft")
         cue("room_creak","same_cry",.58,.23,pan=.64,source="pipe behind rail",acoustic="shaft")
         cue("wall_tick","search",.12,.22,pan=-.52,source="stairwell beyond lamp",acoustic="shaft")
+        cue("metal_clink","reaction",.21,.16,pan=-.61,source="loose fitting in the shaft",acoustic="shaft")
     for name, when in [("switchback",.64),("same_cry",.19),("still_face",.44),("retreat",.50)]:
         part = by_name[name]
         options = {"durationFrames":by_name["silence"][1]-(part[1]+round((part[2]-part[1]-1)*when))} if name=="retreat" else {}
