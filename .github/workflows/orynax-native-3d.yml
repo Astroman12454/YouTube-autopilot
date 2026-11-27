@@ -6,6 +6,13 @@ name: ORYNAX — native 3D production
         description: Type INICIAR to render one private 3D master
         required: true
         type: string
+      view:
+        description: Point of view for the episode
+        type: choice
+        default: pov
+        options:
+          - pov
+          - cinematic
       voice_run:
         description: Successful ORYNAX SCP-087 Gemini narration run ID
         required: true
@@ -36,10 +43,11 @@ jobs:
           path: ${{ runner.temp }}/orynax-voice-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Render and mix the private master
         env:
+          VIEW: ${{ inputs.view }}
           VOICE: ${{ runner.temp }}/orynax-voice-${{ github.run_id }}-${{ github.run_attempt }}
           OUT: ${{ runner.temp }}/orynax-native-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
-          python3 -m video_engine.render3d.blender.produce             "$VOICE/measured.json" "$VOICE/voice.wav" "$OUT" --confirm INICIAR
+          python3 -m video_engine.render3d.blender.produce             "$VOICE/measured.json" "$VOICE/voice.wav" "$OUT" --confirm INICIAR --view "$VIEW"
       - uses: actions/upload-artifact@v4
         with:
           name: ORYNAX-SCP-087-Exploration-I-3D

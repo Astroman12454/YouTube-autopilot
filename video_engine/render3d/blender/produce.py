@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from .timetable import FPS, audio_timeline, schedule
+from .timetable import FPS, VIEW_MODES, audio_timeline, schedule
 
 ROOT=Path(__file__).resolve().parents[3]
 SCRIPT=Path(__file__).with_name("render.py")
@@ -37,6 +37,7 @@ def main():
     cli.add_argument("--assemble-visual",type=Path,help="Reuse a completed native 1080p render with matching frame count")
     cli.add_argument("--threads",type=int,default=4)
     cli.add_argument("--stills",action="store_true")
+    cli.add_argument("--view",choices=VIEW_MODES,default="pov")
     cli.add_argument("--denoise",action="store_true",help="Enable Cycles denoising on Blender builds with OIDN")
     a=cli.parse_args()
     plan,voice,out=(p.resolve() for p in (a.plan,a.voice,a.output))
@@ -46,7 +47,7 @@ def main():
     original=json.loads(REQUEST.read_text())
     if [row["text"] for row in measured["lines"]] != [row["text"] for row in original["lines"]]:
         cli.error("Measured narration differs from the approved script")
-    shots,boundaries=schedule(measured)
+    shots,boundaries=schedule(measured,a.view)
     seconds=float(subprocess.check_output(["ffprobe","-v","error","-select_streams","a:0",
         "-show_entries","stream=duration","-of","csv=p=0",str(voice)],text=True).strip())
     if abs(seconds-boundaries[-1]/FPS)>.15:
@@ -58,7 +59,7 @@ def main():
         visual=a.assemble_visual.resolve()
         verify_visual(visual,boundaries[-1])
         out.mkdir(parents=True)
-        (out/"events.json").write_text(json.dumps(audio_timeline(shots,boundaries),indent=2))
+        (out/"events.json").write_text(json.dumps(audio_timeline(shots,boundaries,a.view),indent=2))
         (out/"shots.json").write_text(json.dumps([
             dict(name=name,first=start,stop=stop,line=line) for name,start,stop,line in shots],indent=2))
     else:
@@ -67,7 +68,7 @@ def main():
             settings.append("--denoise")
         modules=["--python-use-system-env"] if a.backend=="raster" else []
         run([a.blender,"-b","-t",a.threads,*modules,"--python-exit-code",1,"-P",SCRIPT,"--",plan,out,
-             "--threads",a.threads,"--backend",a.backend,*settings])
+             "--threads",a.threads,"--backend",a.backend,"--view",a.view,*settings])
         if a.stills:
             return
         visual=out/"visual.mp4"

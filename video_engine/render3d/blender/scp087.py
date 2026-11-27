@@ -4,8 +4,9 @@ import bpy
 from mathutils import Vector
 from character import Explorer, build_presence
 from geometry import aim, light
-from timetable import STAIR_FIRST_STEP, STAIR_MOVEMENT_STEPS
-from sets import DROP, LANE, LENGTH, STEP_COUNT, TREAD, build_campus, build_stairwell, flight_point, landing_point
+from pov import hand_targets, optical_pose, ramp, walk_position
+from timetable import FPS, POV_DOOR_START, POV_RETREAT_STEPS, STAIR_FIRST_STEP, STAIR_MOVEMENT_STEPS, entity_lunge, gait_distance
+from sets import DROP, LANE, LENGTH, STEP_COUNT, TREAD, build_campus, build_stairwell, flight_point, landing_point, shaft_air
 
 PI=math.pi
 
@@ -33,9 +34,9 @@ def flat_feet(stride=0, lift=0):
             (.102,-phase*.191,max(0,math.cos(stride))*lift)]
 
 
-def stairs(flight, t, up=False):
+def stairs(flight, t, up=False, travel=STAIR_MOVEMENT_STEPS):
     # Horizontal roots interpolate between treads; each boot remains on one tread during stance.
-    progress=STAIR_FIRST_STEP+STAIR_MOVEMENT_STEPS*t
+    progress=STAIR_FIRST_STEP+travel*t
     index=int(progress)
     phase=progress-index
     def sample(step):
@@ -53,9 +54,11 @@ def stairs(flight, t, up=False):
 
 
 class Stage:
-    def __init__(self):
+    def __init__(self,view="cinematic"):
+        self.subjective=view=="pov"
         concrete, steel = build_stairwell()
         self.hinge,self.hall_light=build_campus(concrete,steel)
+        self.air=shaft_air()
         self.explorer=Explorer()
         self.entity=build_presence()
         self.entity_home=Vector((LANE,LENGTH-.22,-4*DROP+.65))
@@ -72,7 +75,7 @@ class Stage:
         data.dof.aperture_fstop=4.5
 
     def frame(self,name,u,global_frame):
-        elapsed=global_frame/30
+        elapsed=global_frame/FPS
         drift=math.sin(elapsed*4.1)
         shake=drift*.23
         actor=Vector((-.83,-1.44,0))
@@ -82,8 +85,9 @@ class Stage:
         arm=None
         power=80
         cone=.64
-        door=-1.59
+        door=1.57 if self.subjective else -1.59
         visible=False
+        self.air.default_value=.021 if self.subjective and name not in {"threshold","equipment","door","hall_comparison","collapse","empty_exit"} else 0
         self.arch_light.data.energy=13
         self.arch_light.location=(-1.40,1.16,-.05)
         cam,dest,lens=((-1.89,-2.67,1.49),(-.78,-.71,1.30),30)
@@ -142,7 +146,8 @@ class Stage:
                 fl=0 if name!="deeper_steps" else 2
                 if name=="retreat":
                     fl=3
-                actor,heading,feet=stairs(fl,u,up=name=="retreat")
+                actor,heading,feet=stairs(fl,u,up=name=="retreat",
+                    travel=POV_RETREAT_STEPS if self.subjective and name=="retreat" else STAIR_MOVEMENT_STEPS)
                 facing=1 if heading==PI else -1
                 target=actor+Vector((.11,1.61*facing,-.48+drift*.065))
                 toward_axis=1 if actor.x<0 else -1
@@ -160,7 +165,7 @@ class Stage:
                 cam=(.02,3.79,1.62); dest=(.06,4.40,-2.20); lens=27
                 self.arch_light.location=(-.79,4.37,-.82)
                 self.arch_light.data.energy=43
-            if name in {"same_cry","search","reveal","still_face","reaction","lunge","silence"}:
+            if name in {"same_cry","search","reveal","still_face","reaction","lunge","silence","turn_to_run"}:
                 actor=Vector(flight_point(3,.84))
                 actor.z-=.07
                 heading=0
@@ -187,7 +192,7 @@ class Stage:
                         dest=actor+Vector((-.027,-.005,1.62)); lens=45
                         turn=.12
                     elif name=="lunge":
-                        jump=interval(u,.27,.53)
+                        jump=entity_lunge(u)
                         self.entity.location.y+=.53*jump
                         self.entity.location.z+=.33*jump
                         target=self.entity.location+Vector((jump*.50,0,jump*.12))
@@ -206,6 +211,13 @@ class Stage:
                     if name=="reaction":
                         self.arch_light.location=actor+Vector((-.49,-.48,1.86))
                         self.arch_light.data.energy=19
+                if name=="turn_to_run":
+                    heading=PI*ramp(u,.14,.90)
+                    forward=Vector((math.sin(heading),-math.cos(heading),0))
+                    target=actor+forward*1.42+Vector((0,0,.48))
+                    feet=flat_feet(u*math.pi,.045)
+                    shake*=1.6
+                    power=96
                 if name=="reveal":
                     power=133
                 elif name in {"still_face","lunge"}:
@@ -213,20 +225,50 @@ class Stage:
                     power=153
                     cone=.47
 
+        overrides=None
+        camcorder_visible=True
+        fall=0
+        if name in {"collapse","empty_exit"}:
+            fall=interval(u,.14,.77) if name=="collapse" else 1
+        if self.subjective:
+            position=walk_position(name,u)
+            if position is not None:
+                actor=Vector(position)
+            if name=="door":
+                door=1.57*ramp(u,POV_DOOR_START,.62)
+                feet=flat_feet(gait_distance(u)*math.tau*3,.06)
+            if name=="threshold":
+                feet=flat_feet(gait_distance(u)*math.tau*3,.065)
+            if name=="switchback":
+                feet=flat_feet(gait_distance(u)*math.tau*2,.06)
+            if name=="silence":
+                heading=PI
+            if name=="empty_exit":
+                # The observer has fallen facing the university corridor.
+                # Keep the lens just beyond the ear as the head turns toward the stairs.
+                target=Vector((-.89,.84,.68))
+            self.hinge.rotation_euler.z=door
+            overrides,camcorder_visible=hand_targets(name,u,global_frame,heading,actor,self.hinge,fall)
         self.hinge.rotation_euler.z=door
         fear=interval(u,.2,.8) if name in {"reaction","collapse"} else 0
         blink=max(0,1-abs(global_frame%101-50)/3)
         self.explorer.pose(actor,heading,feet,pitch=pitch,turn=turn,shake=shake,crouch=crouch,
-                           arm=arm,blink=blink,fear=fear)
+                           arm=arm,blink=blink,fear=fear,hand_overrides=overrides,
+                           brace=fall if self.subjective else 0)
         if name in {"collapse","empty_exit"}:
-            progress=interval(u,.14,.77) if name=="collapse" else 1
-            self.explorer.root.rotation_euler.x=1.69*progress
-            self.explorer.root.location.z=.18*progress
+            self.explorer.root.rotation_euler.x=1.69*fall
+            self.explorer.root.location.z=.18*fall
+        self.explorer.visibility(self.subjective,camcorder_visible)
         self.explorer.beam(target,power,cone)
         for piece in self.entity.children:
             piece.hide_render=not visible
+        roll=0
+        if self.subjective:
+            cam,dest,lens,roll=optical_pose(name,u,global_frame,self.explorer,target,fall)
         self.camera.location=cam
         self.camera.data.lens=lens
-        self.camera.data.dof.use_dof=name in {"equipment","still_face","reaction","lunge"}
+        self.camera.data.dof.use_dof=(not self.subjective and name in {"equipment","still_face","reaction","lunge"})
         self.camera.data.dof.focus_distance=max(.30,(Vector(dest)-Vector(cam)).length)
         aim(self.camera,dest)
+        if roll:
+            self.camera.rotation_euler.rotate_axis("Z",roll)

@@ -4,9 +4,10 @@ import bpy
 from mathutils import Vector
 
 
-def material(name, color, *, roughness=.75, metallic=0, texture=None, emission=0):
+def material(name, color, *, roughness=.75, metallic=0, texture=None, emission=0, finish="uniform"):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
+    mat["orynax_finish"]=finish
     mat.diffuse_color = (*color, 1)
     nodes, links = mat.node_tree.nodes, mat.node_tree.links
     surface = nodes.get("Principled BSDF")
@@ -21,7 +22,14 @@ def material(name, color, *, roughness=.75, metallic=0, texture=None, emission=0
         coarse = nodes.new("ShaderNodeTexNoise")
         coarse.inputs["Scale"].default_value = light_scale
         coarse.inputs["Detail"].default_value = 2
-        links.new(coords.outputs["Object"], coarse.inputs["Vector"])
+        if finish=="concrete":
+            stretch=nodes.new("ShaderNodeVectorMath")
+            stretch.operation="MULTIPLY"
+            stretch.inputs[1].default_value=(1.6,1.6,.34)
+            links.new(coords.outputs["Object"],stretch.inputs[0])
+            links.new(stretch.outputs["Vector"],coarse.inputs["Vector"])
+        else:
+            links.new(coords.outputs["Object"], coarse.inputs["Vector"])
         ramp = nodes.new("ShaderNodeValToRGB")
         ramp.color_ramp.elements[0].position = .21
         ramp.color_ramp.elements[0].color = (*(n * .47 for n in color), 1)

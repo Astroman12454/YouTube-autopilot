@@ -37,11 +37,50 @@ def half_deck(name, y, side, height, floor):
     mesh(name,vertices,[top,*sides],floor,bevel=.012)
 
 
+def curved_wall(y, side, top, height, surface):
+    count=49
+    outer=1.81
+    inner=1.62
+    vertices=[(radius*math.cos(i*math.pi/(count-1)),y+side*radius*math.sin(i*math.pi/(count-1)),z)
+              for radius in (inner,outer) for z in (top-height,top) for i in range(count)]
+    quads=[]
+    for i in range(count-1):
+        quads.append((i,i+count,i+count+1,i+1))
+        quads.append((2*count+i,2*count+i+1,3*count+i+1,3*count+i))
+    curved_count=len(quads)
+    for i in range(count-1):
+        quads.append((count+i,3*count+i,3*count+i+1,count+i+1))
+        quads.append((i,i+1,2*count+i+1,2*count+i))
+    if side<0:
+        quads=[tuple(reversed(face)) for face in quads]
+    wall=mesh("Continuous curved concrete retaining wall",vertices,quads,surface)
+    for polygon in wall.data.polygons:
+        polygon.use_smooth=polygon.index<curved_count
+    return wall
+
+
+def shaft_air():
+    """Bounded atmosphere so lamps reveal airborne dust without veiling the corridor."""
+    mat=material("Suspended dust in the stair shaft",(.30,.34,.33))
+    nodes=mat.node_tree.nodes
+    output=nodes.get("Material Output")
+    for link in list(output.inputs["Surface"].links):
+        mat.node_tree.links.remove(link)
+    scatter=nodes.new("ShaderNodeVolumeScatter")
+    scatter.inputs["Color"].default_value=(.47,.52,.50,1)
+    scatter.inputs["Density"].default_value=.021
+    scatter.inputs["Anisotropy"].default_value=.24
+    mat.node_tree.links.new(scatter.outputs["Volume"],output.inputs["Volume"])
+    volume=block("Bounded shaft atmosphere",(0,1.88,-5.25),(3.14,6.81,14.95),mat)
+    volume["orynax_volume"]=True
+    return scatter.inputs["Density"]
+
+
 def build_stairwell():
-    concrete=material("Poured concrete · damp aggregate",(.23,.25,.238),texture=(2.2,68,.025))
-    steps=material("Worn stair nosings",(.27,.282,.262),texture=(4,79,.016))
-    edge=material("Galvanized steel handrails",(.17,.19,.18),roughness=.41,metallic=.65,texture=(7,49,.007))
-    divider=material("Rough shuttered partition",(.14,.155,.155),texture=(3.4,74,.028))
+    concrete=material("Poured concrete · damp aggregate",(.23,.25,.238),texture=(2.2,68,.025),finish="concrete")
+    steps=material("Worn stair nosings",(.27,.282,.262),texture=(4,79,.016),finish="concrete")
+    edge=material("Galvanized steel handrails",(.17,.19,.18),roughness=.41,metallic=.65,texture=(7,49,.007),finish="metal")
+    divider=material("Rough shuttered partition",(.14,.155,.155),texture=(3.4,74,.028),finish="concrete")
     paint=material("Dark aged enamel",(.085,.101,.093),roughness=.53,texture=(4,48,.01))
     bolt=material("Oxidized construction joints",(.065,.074,.071),texture=(4,28,.01))
     height=(FLIGHTS+1)*DROP
@@ -53,12 +92,7 @@ def build_stairwell():
                 block("Formwork control joint",(side*1.616,y,z+.84),(.006,.008,1.58),bolt)
     for side in (-1,1):
         y = LENGTH if side==1 else 0
-        for k in range(28):
-            angle=math.pi*(k+.5)/28
-            wall_top=2.75 if side==1 else -.41
-            obj=block("Curved concrete retaining wall",(1.70*math.cos(angle),y+side*1.70*math.sin(angle),wall_top-height/2),
-                      (.21,.22,height),concrete,.004)
-            obj.rotation_euler.z=side*angle
+        curved_wall(y,side,2.75 if side==1 else -.41,height,concrete)
     for flight in range(FLIGHTS):
         even=flight%2==0
         side=1 if even else -1
@@ -80,6 +114,14 @@ def build_stairwell():
             tube("Rail bracket",[(wall_x,y,top+.90),(wall_x,y,top+.83),(math.copysign(1.626,x),y,top+.79)],.014,edge)
         arc=[(1.50*math.cos(i*math.pi/22),y_end+side*1.50*math.sin(i*math.pi/22),land_z+.88) for i in range(23)]
         tube("Handrail bends around landing",arc,.027,edge)
+    conduit=material("Aged electrical conduit",(.088,.107,.105),metallic=.45,
+                     roughness=.53,texture=(5,46,.012),finish="metal")
+    for side in (-1,1):
+        x=side*1.57
+        for y in (.63,3.21):
+            tube("Recessed service conduit",[(x,y,2.31),(x,y,-FLIGHTS*DROP+.35)],.018,conduit)
+            for n in range(FLIGHTS):
+                block("Conduit saddle",(x,y,-n*DROP+.27),(.062,.096,.031),edge,.007)
     block("Ceiling above service stairs",(0,LENGTH/2,2.59),(3.42,4.02,.22),concrete)
     # Top floor is open on the incoming lane and stepped on the other side.
     block("Blocked former passage",(.86,-.21,1.1),(1.49,.34,2.2),concrete,.012)
@@ -88,9 +130,9 @@ def build_stairwell():
 
 def build_campus(concrete, steel):
     plaster=material("Campus painted brick",(.36,.365,.326),texture=(2,56,.016))
-    floor=material("Old terrazzo with worn polish",(.20,.198,.174),roughness=.53,texture=(2,91,.009))
+    floor=material("Old terrazzo with worn polish",(.20,.198,.174),roughness=.53,texture=(2,91,.009),finish="terrazzo")
     seam=material("Grout and door gasket",(.085,.085,.072),texture=(5,65,.008))
-    leaf=material("Institution green powder coat",(.105,.161,.155),roughness=.47,metallic=.33,texture=(3,65,.012))
+    leaf=material("Institution green powder coat",(.105,.161,.155),roughness=.47,metallic=.33,texture=(3,65,.012),finish="metal")
     warm=material("Corridor diffuser",(.80,.62,.34),emission=2)
     glass=material("Wire glass in corridor door",(.20,.31,.30),roughness=.23,metallic=.39)
     block("Campus corridor floor",(-.84,-3.45,-.14),(2.98,6.90,.28),floor,.006)
@@ -127,6 +169,10 @@ def build_campus(concrete, steel):
     hinge=empty("Steel service door · hinge at left jamb",(-1.45,-.30,.03))
     attach(block("Solid steel door",(.564,-.023,1.073),(1.128,.052,2.146),leaf,.016),hinge)
     attach(block("Pressed steel inset",(.564,-.052,1.088),(1.02,.012,2.014),leaf,.016),hinge)
+    attach(block("Scratched lower kick plate",(.564,-.062,.184),(.99,.016,.242),steel,.009),hinge)
+    attach(block("Aged door identification plate",(.535,-.063,1.619),(.245,.012,.097),steel,.008),hinge)
+    for x in (.445,.625):
+        attach(block("Plate screw",(x,-.071,1.619),(.012,.005,.012),leaf,.003),hinge)
     attach(block("Latch backing plate",(.991,-.073,1.033),(.055,.017,.18),steel,.005),hinge)
     attach(tube("Brushed steel lever",[(.99,-.080,1.06),(.99,-.134,1.06),(.89,-.134,1.06)],.016,steel),hinge)
     for z in (.23,1.08,1.86):

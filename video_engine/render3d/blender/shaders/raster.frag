@@ -11,6 +11,8 @@ uniform sampler2DShadow hall_shadow;
 uniform vec3 eye;
 uniform vec4 lights[15];
 uniform vec3 practical;
+uniform float airborne;
+uniform mat4 torch_camera;
 out vec4 pixel;
 
 float lattice(vec3 p) {
@@ -43,13 +45,59 @@ vec3 direct_light(vec3 n, vec3 v, vec3 d, vec3 power, vec3 c, float rough, float
     return power * lambert * (c * (1.0-metal*.62) +
                              mix(vec3(.035),c,metal) * spec * mix(2.0,.33,rough));
 }
+vec3 lit_air(vec3 direction, float distance) {
+    // Integrate along the camera ray only to the first surface. The torch shadow
+    // map also applies to the medium, so concrete blocks the beam and its dust.
+    float range = min(distance, 6.0);
+    float scatter = 0.0;
+    for (int j=0; j<5; ++j) {
+        vec3 p = eye + direction * (range * ((float(j)+.5)/5.0));
+        vec3 delta = p - lights[0].xyz;
+        float d2 = max(dot(delta,delta),.01);
+        float a = dot(delta * inversesqrt(d2),lights[1].xyz);
+        float cone = smoothstep(lights[1].w,mix(lights[1].w,1.0,.36),a);
+        if (cone>.01) {
+            vec4 light_clip = torch_camera * vec4(p,1);
+            vec3 uv = light_clip.xyz/light_clip.w*.5+.5;
+            float unblocked = texture(torch_shadow,vec3(clamp(uv.xy,0.0,1.0),uv.z-.002));
+            scatter += cone*unblocked/(d2+1.18);
+        }
+    }
+    return lights[2].rgb * (scatter*range*lights[0].w*airborne*.059);
+}
+
 void main() {
     vec3 n = normalize(world_normal);
     vec3 v = normalize(eye - world);
+
     float broad = noise3(local * vec3(3.35,3.35,2.15) + world*.12);
-    float small = lattice(floor(local*156.0));
-    float texture_strength = pbr.w;
-    float dirt = mix(1.0,.65 + .67*broad + .13*(small-.5),texture_strength);
+    float fine = lattice(floor(local*132.0));
+    float close_up = 1.0-smoothstep(.0012,.007,max(length(dFdx(local)),length(dFdy(local))));
+    float dirt = pbr.w>.5 ? .81+.33*broad+.045*(fine-.5)*close_up : 1.0;
+    float rough = pbr.x;
+    if(pbr.w>1.5 && pbr.w<2.5) {
+        float runoff = noise3(local*vec3(11.0,11.0,.63));
+        float damp = smoothstep(.54,.81,runoff);
+        dirt *= 1.0-mix(.19,.075,abs(n.z))*damp;
+        rough *= 1.0-.34*damp;
+    } else if(pbr.w>2.5 && pbr.w<3.5) {
+        float grain=noise3(local*vec3(38.,8.,145.));
+        dirt += (.20*grain-.07)*close_up;
+        rough=mix(rough*.7,rough*1.22,broad);
+    } else if(pbr.w>3.5 && pbr.w<4.5) {
+        float weave=sin(local.x*720.)*sin((local.y+local.z)*890.);
+        dirt+=weave*.062*close_up;
+    } else if(pbr.w>4.5) {
+        vec2 grains=local.xy*156.0;
+        vec2 cell=floor(grains);
+        float pick=lattice(vec3(cell,9.2));
+        vec2 center=.33+.34*vec2(lattice(vec3(cell,2.)),lattice(vec3(cell,5.)));
+        float radial=length(fract(grains)-center);
+        float size=mix(.10,.25,pick);
+        float chip=step(.49,pick)*(1.-smoothstep(size-.045,size+.045,radial));
+        dirt += chip*.24*close_up;
+        rough *= .96-.14*broad;
+    }
     vec3 color = albedo*dirt;
     vec3 illumination = color * mix(vec3(.036,.047,.061),vec3(.079,.091,.107),max(0.0,n.z));
     illumination += color * pbr.z * .48;
@@ -72,9 +120,10 @@ void main() {
         if(k!=0 && k!=4) cone *= (1.0-smoothstep(-.56,-.05,world.y));
         if(k==4) cone*=practical.y;
         float amount=point.w*cone/(d2+tint.w);
-        if(amount>.001) illumination+=direct_light(n,v,d,tint.rgb*amount,color,pbr.x,pbr.y);
+        if(amount>.001) illumination+=direct_light(n,v,d,tint.rgb*amount,color,rough,pbr.y);
     }
     float dist=length(eye-world);
+    if (airborne>0 && lights[0].w>.02) illumination+=lit_air(-v,dist);
     illumination=mix(illumination,vec3(.011,.015,.021),min(.23,dist*.012)*practical.z);
     vec3 film=illumination * practical.x;
     film=(film*(2.1*film+.037))/(film*(2.1*film+.62)+.128);

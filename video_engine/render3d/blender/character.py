@@ -1,5 +1,6 @@
 """A continuous explorer silhouette with contact-driven legs and carried equipment."""
 import math
+import bpy
 from mathutils import Euler, Vector
 from geometry import aim, attach, block, ellipsoid, empty, light, loft, material, place_segment, tube
 
@@ -36,7 +37,7 @@ def face_shell(name, mat, *, entity=False):
 
 class Explorer:
     def __init__(self):
-        cloth=material("Waxed expedition jacket",(.275,.169,.074),texture=(5,130,.004))
+        cloth=material("Waxed expedition jacket",(.275,.169,.074),texture=(5,130,.004),finish="fabric")
         seams=material("Double-stitched panels",(.088,.056,.027),texture=(10,110,.003))
         trousers=material("Heavy charcoal twill",(.061,.080,.078),texture=(7,112,.004))
         leather=material("Boot leather and headset padding",(.042,.049,.047),texture=(6,96,.004),roughness=.56)
@@ -87,35 +88,59 @@ class Explorer:
         attach(tube("Boom microphone",[(.113,-.008,-.010),(.103,-.071,-.047),(.055,-.103,-.054)],.005,hardware),self.head)
         attach(ellipsoid("Microphone capsule",(.053,-.103,-.054),(.013,.007,.007),leather),self.head)
         self.legs, self.arms = [], []
+        glove=material("Weathered brown leather gloves",(.089,.071,.050),roughness=.68,texture=(10,120,.002),finish="fabric")
+        seam=material("Glove seams",(.042,.039,.032),roughness=.82)
+        self.gloves=[]
+        self.fingers=[]
+        self.bare_hands=[]
         for side in (-1,1):
             self.legs.append((side,
                 self.limb("Tapered trouser thigh",.098,.074,trousers),
                 self.limb("Tapered trouser calf",.069,.052,trousers),
                 attach(ellipsoid("Trouser knee articulation",(0,0,0),(.072,.073,.080),trousers),self.root),
                 attach(block("Boot toe and sole",(0,0,0),(.153,.292,.108),leather,.040),self.root)))
+            grip=empty("Hand contact anchor",parent=self.root)
+            bare=attach(ellipsoid("Closed bare grip",(0,0,0),(.040,.051,.043),skin),grip)
+            self.bare_hands.append(bare)
+            detail=[attach(ellipsoid("Stitched glove palm",(0,.004,.004),(.037,.046,.031),glove),grip)]
+            for k in range(4):
+                x=(k-1.5)*.015
+                finger=attach(ellipsoid("Curled glove finger",(x,-.033,.004),(.010,.024,.013),glove),grip)
+                detail.append(finger)
+                self.fingers.append((side,k,x,finger))
+                detail.append(attach(tube("Glove knuckle seam",[(x,-.031,.015),(x,-.020,.023),(x,-.004,.028)],.0016,seam),grip))
+            thumb=attach(ellipsoid("Glove thumb",(-side*.038,-.018,.008),(.013,.025,.014),glove),grip)
+            thumb.rotation_euler.z=-side*.38
+            self.gloves.extend([*detail,thumb])
             self.arms.append((side,
                 self.limb("Continuous jacket upper sleeve",.078,.061,cloth),
-                self.limb("Tapered sleeve with cuff",.060,.048,cloth),
+                self.limb("Tapered sleeve with cuff",.060,.042,cloth,cuff=True),
                 attach(ellipsoid("Covered elbow",(0,0,0),(.064,.061,.068),cloth),self.root),
-                attach(ellipsoid("Closed grip",(0,0,0),(.040,.051,.043),skin),self.root)))
+                grip))
         self.camcorder=empty("Handheld tape camera",parent=self.root)
         attach(block("Camcorder molded shell",(0,-.045,.029),(.125,.232,.106),hardware,.017),self.camcorder)
         attach(ellipsoid("Camcorder front lens",(0,-.169,.034),(.042,.017,.035),glass),self.camcorder)
         attach(block("Folded LCD panel",(-.067,-.052,.036),(.009,.081,.058),screen,.007),self.camcorder)
-        attach(ellipsoid("Record status light",(-.031,.072,.054),(.008,.003,.006),red),self.camcorder)
+        attach(block("Camera rear viewfinder bezel",(0,.075,.050),(.079,.012,.048),hardware,.006),self.camcorder)
+        attach(block("Rear viewfinder in standby",(0,.082,.050),(.059,.006,.031),screen,.004),self.camcorder)
+        attach(ellipsoid("Record status light",(-.040,.078,.046),(.006,.003,.005),red),self.camcorder)
         self.lamp=empty("Handheld inspection floodlight",parent=self.root)
         attach(block("Folded floodlight housing",(0,-.052,-.035),(.195,.093,.149),hardware,.018),self.lamp)
         attach(block("Lamp lens",(0,-.104,-.032),(.151,.016,.103),front,.012),self.lamp)
         attach(tube("Rubberized lamp handle",[(-.075,-.029,.027),(-.071,-.007,.065),(.071,-.007,.065),(.075,-.027,.028)],.014,leather),self.lamp)
         for x in (-.078,.078):
             attach(ellipsoid("Lamp fixing screw",(x,-.101,-.067),(.006,.004,.006),silver),self.lamp)
+        self.head_meshes=tuple(self.head.children)
+        self.torso_meshes=tuple(o for o in self.body.children if o.type!="EMPTY")
+        self.held_modules=tuple(self.camcorder.children)
         self.spot=light("Moving floodlight · physical spot","SPOT",(.81,.90,.82),80,(0,0,0),size=.045)
 
-    def limb(self,name,r1,r2,mat):
+    def limb(self,name,r1,r2,mat,*,cuff=False):
+        end=.94 if cuff else 1.12
         return attach(loft(name,[(-.092,r1*.72,r1*.74,0),(.018,r1,r1*.99,0),
-            (.45,r1*.92,r1*.89,0),(.92,r2,r2*.94,0),(1.12,r2*.75,r2*.78,0)],mat,16),self.root)
+            (.45,r1*.92,r1*.89,0),(.85,r2,r2*.94,0),(end,r2*.75,r2*.78,0)],mat,16),self.root)
 
-    def pose(self, pos, heading, feet, *, pitch=0, turn=0, shake=0, crouch=0, arm=None,blink=0,fear=0):
+    def pose(self, pos, heading, feet, *, pitch=0, turn=0, shake=0, crouch=0, arm=None,blink=0,fear=0,hand_overrides=None,brace=0):
         self.root.location=pos
         self.root.rotation_euler=(0,0,heading)
         # Pitch around the hip rather than the floor; limbs follow the same transform.
@@ -140,27 +165,50 @@ class Explorer:
             joint.location=knee
             boot.location=foot+Vector((0,-.049,.055))
             boot.rotation_euler.z=side*.07
+        for side,k,x,finger in self.fingers:
+            opened=brace if side==-1 else 0
+            finger.location=(x*(1+.3*opened),-.033-.012*opened,.004-.004*opened)
+            finger.rotation_euler.z=(1.5-k)*.095*opened
         for side,upper,lower,joint,hand in self.arms:
             shoulder=rotation@Vector((side*.198,.015,1.395))+offset
             hand.location=(side*.204,-.198 if side==1 else -.165,1.19-crouch if side==1 else 1.12-crouch)
             hand.location.y+=shake*.024
             if side==1 and arm is not None:
                 hand.location=arm
+            if hand_overrides is not None:
+                hand.location=hand_overrides[side]
+                reach=hand.location-shoulder
+                if reach.length>.548:
+                    hand.location=shoulder+reach.normalized()*.548
             elbow=solve_joint(shoulder,hand.location,.291,.263,(side*.7,.36,-.85))
             place_segment(upper,shoulder,elbow)
             place_segment(lower,elbow,hand.location)
             joint.location=elbow
+            hand.rotation_euler.x=.12
             equipment=self.lamp if side==1 else self.camcorder
             equipment.location=hand.location
             equipment.rotation_euler.x=shake*.2-.07
 
+    def visibility(self, subjective, camcorder=True):
+        for obj in (*self.head_meshes,*self.torso_meshes,*self.bare_hands):
+            obj.hide_render=subjective
+        for _,upper,lower,joint,boot in self.legs:
+            for obj in (upper,lower,joint,boot):
+                obj.hide_render=subjective
+        for obj in (arm[1] for arm in self.arms):
+            obj.hide_render=subjective
+        for obj in self.gloves:
+            obj.hide_render=not subjective
+        for obj in self.held_modules:
+            obj.hide_render=not camcorder
+
     def beam(self, target, power, cone):
         bpy_update()
         local=Vector((0,-.125,-.032))
-        self.spot.location=self.lamp.matrix_world@local
+        rotation=(Vector(target)-self.lamp.matrix_world.translation).to_track_quat("-Y","Z")
+        self.lamp.rotation_euler=(self.root.matrix_world.to_quaternion().inverted()@rotation).to_euler()
+        self.spot.location=self.lamp.matrix_world.translation+rotation@local
         aim(self.spot,target)
-        self.lamp.rotation_euler=(self.root.matrix_world.to_quaternion().inverted()@
-            (Vector(target)-self.spot.location).to_track_quat("-Y","Z")).to_euler()
         self.spot.data.energy=power
         self.spot.data.spot_size=cone
         self.spot.data.spot_blend=.57
@@ -168,7 +216,6 @@ class Explorer:
 
 def bpy_update():
     # Pose changes are batched before resolving the lens origin in world coordinates.
-    import bpy
     bpy.context.view_layer.update()
 
 

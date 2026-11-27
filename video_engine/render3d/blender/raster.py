@@ -36,9 +36,11 @@ def properties(material):
     if surface is None:
         return (*material.diffuse_color[:3],.76,0,0,0)
     settings=surface.inputs
+    finish={"uniform":0,"concrete":2,"metal":3,"fabric":4,"terrazzo":5}.get(material.get("orynax_finish"),0)
+    texture_profile=finish or int(settings["Normal"].is_linked)
     return (*material.diffuse_color[:3],settings["Roughness"].default_value,
             settings["Metallic"].default_value,settings["Emission Strength"].default_value,
-            .74 if settings["Normal"].is_linked else .0)
+            texture_profile)
 
 
 def mesh_data(obj, evaluated, index):
@@ -81,7 +83,8 @@ class Raster:
         blocks=[]
         deps=bpy.context.evaluated_depsgraph_get()
         for obj in bpy.context.scene.objects:
-            if obj.type not in {"MESH","CURVE"}:
+            if obj.type not in {"MESH","CURVE"} or obj.get("orynax_volume"):
+
                 continue
             index=len(self.dynamic)+1 if obj.parent else 0
             data=mesh_data(obj,obj.evaluated_get(deps),index)
@@ -157,5 +160,6 @@ class Raster:
         self.picture["eye"].value=tuple(world.translation)
         self.picture["lights"].write(np.asarray(data,dtype="f4").tobytes())
         self.picture["practical"].value=(1.47,.33 if campus else 1.,.38 if campus else .88)
+        self.picture["airborne"].value=float(self.stage.air.default_value)
         self.view.render()
         return self.frame.read(components=4)

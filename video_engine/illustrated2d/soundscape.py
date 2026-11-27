@@ -208,6 +208,45 @@ def event_sample_limit(event, fps, remaining):
         return min(remaining, max(1, round(frames * RATE / fps)))
     return remaining
 
+# Reflection times approximate rooms, not camera cuts. A near breath stays mostly dry.
+ACOUSTICS = {
+    "near": (.82, ()),
+    "passage": (.54, ((.038,.18,-.32),(.087,.08,.38))),
+    "shaft": (.37, ((.056,.23,-.45),(.121,.13,.47),(.197,.075,-.28))),
+    "distant": (.17, ((.076,.20,-.26),(.163,.10,.23),(.285,.055,-.18))),
+}
+
+
+def mix_spatial(pcm, samples, start, limit, gain, pan, profile):
+    lowpass, reflections=ACOUSTICS[profile]
+    # Interaural time difference, bounded to the travel time across a human head.
+    right_delay=round(max(0, -pan)*.00062*RATE)
+    left_delay=round(max(0, pan)*.00062*RATE)
+    attenuate=.83 if profile=="distant" else 1.0
+    left=math.sqrt((1-pan)/2)*gain*attenuate
+    right=math.sqrt((1+pan)/2)*gain*attenuate
+    taps=[(0,left,right,left_delay,right_delay)]
+    for seconds,level,side in reflections:
+        reflection_pan=clamp(pan*.6+side,-1,1)
+        taps.append((round(seconds*RATE),math.sqrt((1-reflection_pan)/2)*gain*level,
+                     math.sqrt((1+reflection_pan)/2)*gain*level,0,0))
+    low=0.0
+    filtered=array("f")
+    for j,v in enumerate(samples):
+        if j>=limit:
+            break
+        low+=lowpass*(v-low)
+        filtered.append(low)
+    fade=max(1,min(round(.012*RATE),limit//2))
+    for delay,l,r,dl,dr in taps:
+        for channel, extra, level in ((0,dl,l),(1,dr,r)):
+            offset=delay+extra
+            length=min(len(filtered),limit-offset)
+            for j in range(length):
+                envelope=min(1.,(limit-1-offset-j)/fade)
+                pcm[2*(start+offset+j)+channel]+=filtered[j]*level*envelope
+
+
 def render_soundscape(data, destination, library=None):
     fps=data["fps"]; n=round(data["frames"]/fps*RATE)
     pcm=array("f",[0.])*(2*n)
@@ -246,6 +285,9 @@ def render_soundscape(data, destination, library=None):
             synthesized+=1
             samples=effect(event["type"],seed,surface)
         limit=event_sample_limit(event,fps,n-start)
+        if event.get("acoustic") in ACOUSTICS:
+            mix_spatial(pcm,samples,start,limit,gain,pan,event["acoustic"])
+            continue
         fade=max(1,min(round(.012*RATE),limit//2))
         for j,v in enumerate(samples):
             if j>=limit:break

@@ -8,7 +8,7 @@ import subprocess
 import time
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from timetable import FPS, audio_timeline, schedule
+from timetable import FPS, VIEW_MODES, audio_timeline, schedule
 
 
 def main(args):
@@ -16,8 +16,10 @@ def main(args):
     cli.add_argument("plan",type=Path)
     cli.add_argument("out",type=Path)
     cli.add_argument("--check",action="store_true")
+    cli.add_argument("--view",choices=VIEW_MODES,default="pov")
     cli.add_argument("--stills",action="store_true")
     cli.add_argument("--shots",nargs="+",help="When taking stills, select named shots")
+    cli.add_argument("--frame",action="append",type=int,help="Review an exact zero-based frame as a still")
     cli.add_argument("--limit",type=int,help="Render the first N frames for a render smoke test")
     cli.add_argument("--preview",action="store_true")
     cli.add_argument("--samples",type=int)
@@ -28,9 +30,9 @@ def main(args):
     cli.add_argument("--threads",type=int,default=2)
     options=cli.parse_args(args)
     plan=json.loads(options.plan.read_text())
-    shots,sentences=schedule(plan)
+    shots,sentences=schedule(plan,options.view)
     options.out.mkdir(parents=True,exist_ok=True)
-    timeline=audio_timeline(shots,sentences)
+    timeline=audio_timeline(shots,sentences,options.view)
     (options.out/"events.json").write_text(json.dumps(timeline,indent=2))
     (options.out/"shots.json").write_text(json.dumps([dict(name=n,first=a,stop=b,line=l) for n,a,b,l in shots],indent=2))
     print(f"ORYNAX 3D: {len(shots)} shots, {timeline['frames']} frames, {len(timeline['events'])} audio events.",flush=True)
@@ -71,7 +73,7 @@ def main(args):
     node.inputs["Strength"].default_value=.10
     frame_dir=options.out/("stills" if options.stills else "frames")
     frame_dir.mkdir(exist_ok=True)
-    stage=Stage()
+    stage=Stage(options.view)
     starts=[row[1] for row in shots]
     first,stop=options.range or (0,timeline["frames"])
     if not 0<=first<stop<=timeline["frames"]:
@@ -79,6 +81,10 @@ def main(args):
     if options.shots and (not options.stills or set(options.shots)-{name for name,*_ in shots}):
         cli.error("--shots requires --stills and known shot names")
     frames=[(a+b-1)//2 for name,a,b,_ in shots if first<=(a+b-1)//2<stop and (not options.shots or name in options.shots)] if options.stills else range(first,min(stop,first+(options.limit or stop-first)))
+    if options.frame:
+        if not options.stills or any(f<first or f>=stop for f in options.frame):
+            cli.error("--frame requires --stills and frames inside the selected range")
+        frames=sorted(set(options.frame))
     if options.backend=="raster":
         from raster import Raster
         width=s.render.resolution_x*s.render.resolution_percentage//100
