@@ -1,6 +1,6 @@
 import {directFacialActions} from './facial_performance.mjs';
 import {directScare,scareShots} from './scare_direction.mjs';
-import {inferReflectionDelay,directWatcher} from './suspense_direction.mjs';
+import {inferReflectionDelay,directWatcher,watcherShots} from './suspense_direction.mjs';
 import {inferHouseDoor} from './house_motion.mjs';
 import {inferRoomNoise,directRoomNoise,directUneasyPair} from './dread_direction.mjs';
 import {directCreatureReveal} from './uncanny_direction.mjs';
@@ -67,7 +67,7 @@ function phoneDirection(line){
 }
 function directNarrative(script,art,stages){
  if(!script?.id||!script.cast||!Array.isArray(script.lines)||!script.lines.length)throw Error("Narrative requires id, cast and timed lines");
- const cast=script.cast,beats=[],coverage=[],locations=new Map(),orientations=new Map(),sceneContexts=new Map();let cursor=0,previousShot="",previousScene=null;
+ const cast=script.cast,beats=[],coverage=[],locations=new Map(),orientations=new Map(),sceneContexts=new Map();const presenceCast=new Map();let cursor=0,previousShot="",previousScene=null,priorPresence=null;
  const assets={...art.assets,...stages.assets};for(const [id,d] of Object.entries(cast))if(!art.cast[d])throw Error("Unknown cast design "+id);
  const require=(condition,message)=>{if(!condition)throw Error(message)};
  const allowed=new Set(["drive","room_entry","room_exit","look","conversation","phone","read","write","drink","sit","walk","reaction","inspect","wait","wave","transfer","diagram","inventory","decision","objectives","timeline","schematic","sequence","decision_tree","branch_compare","countdown","progress","consequences","establish","drop_object"]);
@@ -83,7 +83,10 @@ function directNarrative(script,art,stages){
   const houseDoorMotion=script.visualStyle==="noir"?inferHouseDoor(line,stage):null;
   const surfaces=["noir","horror"].includes(script.visualStyle)?surfaceState(line):null;
   const practicalCue=["noir","horror"].includes(script.visualStyle)||line.practicalMotion?inferPractical(line):null;
-  const watcher=script.visualStyle==="noir"?directWatcher(line,stage,n):null;
+  const horror=["noir","horror"].includes(script.visualStyle);
+  const watcher=horror?directWatcher(line,stage,n,resolveWordCue,priorPresence?.scope===scene.scopeKey&&priorPresence.stage===selectedStage?priorPresence.watcher:null,presenceCast):null;
+  priorPresence=watcher?{scope:scene.scopeKey,stage:selectedStage,watcher}:null;
+  if(watcher)watcher.beatFrames=n;
   const reflection=script.visualStyle==="noir"?inferReflectionDelay(line,stage,line.subject||line.actors?.[0]?.id):null;
   if(reflection)line.environment={...line.environment,mirror:reflection};
   const facialActions=script.visualStyle==="noir"||line.facialActions
@@ -242,14 +245,16 @@ function directNarrative(script,art,stages){
    if(authored?.view===undefined&&authored?.frontFacing===undefined){a.frontFacing=false;a.view="threeQuarter";}
 
   }
-  if(watcher&&!line.cameraSequence&&line.montage!==false&&!insert&&!line.actionSequence&&!line.groupPerformance
-     &&["establish","look","reaction","wait"].includes(intent)){
-   const hold={focus:watcher.focus,movement:"hold",role:"watcher_hold",...(a?{pointOfView:a.id}:{})};
-   if(a&&!a.lookAt)a.lookAt=stage.focus[watcher.focus].slice(0,2);
-   const cut=a&&n>=64?Math.max(18,Math.min(n-28,watcher.reveal-12)):0;
-   shots=cut?[{focus:a.id,framing:"portrait",movement:"hold",follow:true,frames:cut,role:"look_setup"},
-    {...hold,frames:n-cut}]:[{...hold,frames:n}];
-   previousShot=watcher.focus+"/full";
+  if(watcher){
+   const target=watcher.target??primary;
+   if(watcher.placement==="pursuit")require(actors.some(p=>p.id===target),"Pursuit needs a visible target at sentence "+i);
+   const pursuit=watcher.placement==="pursuit";
+   if(!pursuit&&a&&!a.lookAt)a.lookAt=stage.focus[watcher.focus].slice(0,2);
+   if(!line.cameraSequence&&line.montage!==false&&!insert&&!line.actionSequence&&!line.groupPerformance&&!line.groupMotion
+      &&(["establish","look","reaction","wait"].includes(intent)||pursuit&&["walk","run","room_entry","room_exit"].includes(intent))){
+    shots=watcherShots(watcher,n,target);
+    previousShot=watcher.focus+"/full";
+   }
   }
   const strangeSound=directRoomNoise(line,roomNoise,stage,n,resolveWordCue,sounds);
   if(strangeSound){
@@ -259,8 +264,15 @@ function directNarrative(script,art,stages){
     if(!a.reaction&&!a.actionSequence&&!a.tracks?.bodyLean)a.soundReactionFrame=strangeSound.frame;
    }
   }
-  const scare=script.visualStyle==="noir"&&["establish","look","reaction","wait"].includes(intent)
+  const scare=(script.visualStyle==="noir"||horror&&watcher)&&watcher?.placement!=="pursuit"&&["establish","look","reaction","wait"].includes(intent)
    ?directScare(line,n,{actor:primary,watcher,door:houseDoorMotion,sound:strangeSound,resolveWordCue}):null;
+  if(watcher?.sound){
+   const contactFrame=watcher.sound==="tap"&&watcher.placement==="window"?Math.min(n-1,watcher.exit??n-1,watcher.reveal+8):watcher.reveal;
+   const existing=sounds.find(event=>event.type===watcher.sound&&Math.abs(event.frame-contactFrame)<=2);
+   watcher.contactFrame=existing?.frame??contactFrame;
+   if(!existing)sounds.push({type:watcher.sound,frame:contactFrame,gain:.45,source:"doorway_watcher",
+    ...(watcher.placement==="window"?{surface:"glass"}:{})});
+  }
   if(scare?.kind==="sound")for(const actor of actors)if(actor.id===scare.actor){
    delete actor.soundReactionFrame;
    if(actor.lookAt===strangeSound.origin){
@@ -289,7 +301,7 @@ function directNarrative(script,art,stages){
   }
   if(script.visualStyle==="noir")directUneasyPair(line,actors,primary,secondary);
   beats.push({frames:n,stage:selectedStage,location,...(facialActions.length?{facialActions}:{}),...(scare?{scare}:{}),...(watcher?{watcher}:{}),...(houseDoorMotion?{houseDoorMotion}:{}),...(creatureReveal?{creatureReveal}:{}),...(surfaces?{surfaceState:surfaces}:{}),...(practicalMotion?{practicalMotion}:{}),...(line.narrativeVisual?{narrativeVisual:line.narrativeVisual}:{}),actors,...visualContext,...narrativeTreatment(line,rhythm,visualContext),...(recipe?.physics?{objectPhysics:recipe.physics}:{}),...(line.atmosphere?{atmosphere:line.atmosphere}:{}),...(line.travel?{travel:line.travel}:{}),...(line.objectPhysics?{objectPhysics:line.objectPhysics}:{}),...(line.furnitureMoves?{furnitureMoves:line.furnitureMoves}:{}),...(line.doors?{doors:line.doors}:{}),...(line.groupMotion?{groupMotion:line.groupMotion}:{}),...(line.objectActions?{objectActions:line.objectActions}:{}),props:[...props,...(line.mechanisms||[])],sounds,shots,transfers,...((watchingTV||line.screenStates)?{screenStates:{...(watchingTV?{television:{on:true}}:{}),...(line.screenStates||{})}}:{}),...(line.stageMotion===false?{stageMotion:false}:{}),...(line.forget?{forget:line.forget}:{}),...(line.mechanismCommands?{mechanismCommands:line.mechanismCommands}:{}),obstacles:line.obstacles||[],...(line.pairActions?{pairActions:line.pairActions}:{}),...(line.environment?{environment:line.environment}:{}),...(line.groupPerformance?{groupPerformance:line.groupPerformance}:{}),...(line.emotionalEvents?{emotionalEvents:line.emotionalEvents}:{}),...(line.scenarioState?{scenarioState:line.scenarioState}:{}),...(line.scenarioMeter?{scenarioMeter:line.scenarioMeter}:{}),...(line.scenarioHUD?{scenarioHUD:line.scenarioHUD}:{}),...(line.parallax?{parallax:line.parallax}:{}),...((line.depthSettings||intent==="conversation"&&!line.groupMotion&&!line.actionSequence&&!line.groupPerformance&&!line.pairActions)?{depthSettings:{...(intent==="conversation"?{sortActors:true,attachProps:true}:{}),...(line.depthSettings||{})}}:{}),...(line.perspective?{perspective:line.perspective}:{}),...(line.audio?{audio:line.audio}:{}),...(line.lighting?{lighting:line.lighting}:{})});
-  coverage.push({sentence:i,text:line.text,from:cursor,to:cursor+n-1,intent,stage:selectedStage,stageReason:scene.reason,coverageReason:scare?"timed_scare":directed.reason,...(facialActions.length?{facialActions}:{}),...(scare?{scare}:{}),...(creatureReveal?{creatureReveal}:{}),actors:actors.map(x=>x.id),assets:props.map(x=>x.asset),sounds:sounds.map(x=>x.type),shots:shots.length,recipe:recipe?intent:null,derivedAtmosphere:!!visualContext.atmosphere,derivedMood:visualContext.audio?.mood||null,physics:!!recipe?.physics,wordChoreography,wordClock:line.wordClock?{confirmed:line.wordClock.filter(q=>q.confirmed).length,total:line.wordClock.length,actionFrame:line.actionWord!==undefined?resolveWordCue(line,line.actionWord):null}:null,rhythm,cutFrames:shots.slice(0,-1).map((_,j)=>shots.slice(0,j+1).reduce((sum,v)=>sum+v.frames,0))});cursor+=n;
+  coverage.push({sentence:i,text:line.text,from:cursor,to:cursor+n-1,intent,stage:selectedStage,stageReason:scene.reason,coverageReason:scare?"timed_scare":watcher?"horror_presence":directed.reason,...(facialActions.length?{facialActions}:{}),...(scare?{scare}:{}),...(watcher?{watcher}:{}),...(creatureReveal?{creatureReveal}:{}),actors:actors.map(x=>x.id),assets:props.map(x=>x.asset),sounds:sounds.map(x=>x.type),shots:shots.length,recipe:recipe?intent:null,derivedAtmosphere:!!visualContext.atmosphere,derivedMood:visualContext.audio?.mood||null,physics:!!recipe?.physics,wordChoreography,wordClock:line.wordClock?{confirmed:line.wordClock.filter(q=>q.confirmed).length,total:line.wordClock.length,actionFrame:line.actionWord!==undefined?resolveWordCue(line,line.actionWord):null}:null,rhythm,cutFrames:shots.slice(0,-1).map((_,j)=>shots.slice(0,j+1).reduce((sum,v)=>sum+v.frames,0))});cursor+=n;
  }
  return {plan:{id:script.id,cast,characterProfiles:script.characterProfiles,beats,resources:script.resources||{},simulation:script.simulation,visualStyle:script.visualStyle},coverage:{frames:cursor,words:coverage.reduce((sum,v)=>sum+v.rhythm.words,0),targetWordsPerSecond:3,wordsPerSecond:Math.round(coverage.reduce((sum,v)=>sum+v.rhythm.words,0)*3000/cursor)/100,sentences:coverage}};
 }

@@ -114,6 +114,47 @@ function horrorStages(lib){
   open:0,material:"oak",interior:"#101920",color:"#403e36",panel:"#35332d",warmSpill:true,depth:-5};
  lib.sets.horror_hall.houseDoor={id:"house_hall_door",focus:"doorway",x:219,y:162,w:138,h:480,
   open:.84,material:"oak",recess:true,color:"#3f413b",panel:"#333833",depth:-5};
+ // Separate glass panes from solid frames so apparitions remain outside the building.
+ const windowPoint=(bounds,barX,barWidth,barY,barHeight)=>{
+  const [x,y,w,h]=bounds;
+  const columns=barX===null?[[x,w]]:[[x,barX-x],[barX+barWidth,x+w-barX-barWidth]];
+  const rows=barY===null?[[y,h]]:[[y,barY-y],[barY+barHeight,y+h-barY-barHeight]];
+  return {focus:"window",bounds,panes:rows.flatMap(([y,h])=>columns.map(([x,w])=>[x,y,w,h]))};
+ };
+ for(const [id,point] of Object.entries({
+  horror_bedroom:windowPoint([44,135,149,197],115.5,7,237.44,6),
+  horror_closet:windowPoint([44,135,149,197],115.5,7,237.44,6),
+  horror_living_room:windowPoint([344,148,188,226],435,7,265.52,6),
+  horror_kitchen:windowPoint([417,157,113,151],473,4,null,0),
+  horror_study:windowPoint([357,162,160,188],430,5,250,6),
+  horror_attic:windowPoint([207,350,166,175],287,7,441,6),
+  horror_train:windowPoint([401,222,137,156],468,3,null,0),
+  horror_train_dark:windowPoint([401,222,137,156],468,3,null,0)
+ })){
+  const stage=lib.sets[id],[x,y,w,h]=point.bounds;
+  stage.focus.apparition_window=[x+w*.5,y+h*.5,2.55];
+  stage.focus.window??=stage.focus.apparition_window;
+  point.focus="apparition_window";
+  stage.apparitionPoints={window:point};
+ }
+ lib.sets.horror_closet.watchPoint={focus:"closet",bounds:[374,298,130,315]};
+ lib.sets.horror_entry.apparitionPoints={shadow:{focus:"front_door",bounds:[189,139,202,500],door:"house_front_door"}};
+ lib.sets.horror_hall.apparitionPoints={shadow:{focus:"side_door",bounds:[395,164,130,475]}};
+ lib.sets.horror_hall.focus.side_door=[460,398,1.85];
+ for(const id of ["horror_hall","horror_entry","horror_basement","horror_street","horror_porch","horror_train","horror_train_dark"]){
+  const stage=lib.sets[id];
+  stage.apparitionPoints={...stage.apparitionPoints,pursuit:{focus:"pursuit",bounds:[83,493,id==="horror_basement"?635:650,715]}};
+  stage.focus.pursuit=[288,504,1.13];
+ }
+ for(const [id,bounds] of Object.entries({
+  horror_entry:[47,136,116,473],horror_hall:[85,190,130,435],horror_basement:[366,225,155,398],
+  horror_bedroom:[198,154,139,277],horror_kitchen:[278,226,122,254],horror_living_room:[51,154,202,246],
+  horror_study:[200,153,137,423]
+ })){
+  const stage=lib.sets[id],[x,y,w,h]=bounds;
+  stage.apparitionPoints={...stage.apparitionPoints,wallShadow:{focus:"wall_shadow",bounds}};
+  stage.focus.wall_shadow=[x+w*.5,y+h*.5,1.75];
+ }
  // Keep sound and light anchored to the visible source, even across a cut.
  const coordinates={
   horror_porch:{fixture:[415,207],door:[356,429],wall:[470,390]},
