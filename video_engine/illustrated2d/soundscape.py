@@ -246,7 +246,7 @@ def music_expression(data):
         gain=section["musicGain"]; delta=gain-prev
         if abs(delta)>1e-9:
             start=section["from"]/fps
-            width=min(.25,(section["to"]-section["from"])/fps)
+            width=min(section.get("musicRampFrames", .25*fps),(section["to"]-section["from"]))/fps
             terms.append(f"({delta:.6f})*clip((t-{start:.6f})/{max(.001,width):.6f},0,1)")
         prev=gain
     return "+".join(terms)

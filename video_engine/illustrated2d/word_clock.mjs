@@ -38,4 +38,4 @@ function resolveWordCue(line,spec){
 }
 
 function timedSounds(line){return (line.wordSounds||[]).map(({word,...event})=>({...event,frame:resolveWordCue(line,word)}));}
-export {attachWordRows,resolveWordCue,timedSounds};
+export {tokens,attachWordRows,resolveWordCue,timedSounds};

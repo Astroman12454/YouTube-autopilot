@@ -1,3 +1,4 @@
+import {poseSuspense} from './suspense_performance.mjs';
 import {posePresenceTurn} from './suspense_direction.mjs';
 import {microGaze,listenerReaction} from './living_character.mjs';
 import {bodyGeometry} from './master_body.mjs';
@@ -38,7 +39,7 @@ function actorPerformance(actors,layers,frame,dialogue){
   }else if(a.dialogueOnly||Array.isArray(dialogue)&&!a.visualConversation&&(a.action==="talk"||p.talk>0)){p.talk=0;p.speechActive=true;}
   for(const l of layers){if(l.type!=='prop'||l.holder!==a.id||l.side!=='both'||!l.rigidGrip||!l.gripPoints)continue;const solved=solveRigidGrip(l,p,frame,bodyGeometry);if(!solved)continue;for(const side of ['left','right']){p[side+'WorldTarget']=solved[side];p[side+'ContactWeight']=1;p[side+'Grip']='grip';}}
   if(a.frontFacing){p.view="front";const visibleTurn=a.adultAnatomy?clamp(p.headYaw??p.yaw??0,a.uncanny?-.30:-.38,a.uncanny?.30:.38):0;p.yaw=0;p.headYaw=visibleTurn;p.gazeX=clamp((p.gazeX??0)-visibleTurn*.38,-.45,.45);p.gazeY=clamp(p.gazeY??0,-.5,.5);}
-  return posePresenceTurn(a,p,frame);
+  return posePresenceTurn(a,poseSuspense(a,p,frame,p.speechActive||a.action==="talk"),frame);
  });
 }
 

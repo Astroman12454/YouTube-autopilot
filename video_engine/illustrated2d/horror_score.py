@@ -1,53 +1,74 @@
-"""Original atmospheric horror score using generated tones and the repo's CC0 samples."""
-from pathlib import Path
-import subprocess
+"""Render an original, deterministic score from the picture timeline."""
+from array import array
+import hashlib
+import math
 import wave
-import numpy as np
 
-RATE=48000
+RATE = 24000
+PROFILES = {"unease", "dread", "pressure", "release", "sting"}
+ROOTS = (48.999, 51.913, 55.0, 58.270, 61.735, 65.406)
+INTERVALS = (1.059463, 1.189207, 1.334840, 1.414214)
 
-def write_horror_score(duration, destination, cues=()):
-    n=round(duration*RATE)
-    t=np.arange(n,dtype=np.float64)/RATE
-    rng=np.random.default_rng(582)
-    # Slow inharmonic beating, audible even on small speakers, no repetitive pop rhythm.
-    envelope=np.minimum(1,t/.9)*np.minimum(1,np.maximum(0,duration-t)/.7)
-    base=(.105*np.sin(2*np.pi*(59*t+.17*np.sin(.49*t)))+
-          .062*np.sin(2*np.pi*(62.2*t+.23*np.sin(.34*t)))+
-          .038*np.sin(2*np.pi*(91.7*t+.4*np.sin(.21*t)))+
-          .023*np.sin(2*np.pi*121.7*t))*(.64+.36*np.sin(.23*t)**2)
-    # Band-limited breath-like noise. Deterministic phase and smooth envelope.
-    spectrum=np.fft.rfft(rng.normal(size=n))
-    freq=np.fft.rfftfreq(n,1/RATE)
-    shape=np.minimum(1,freq/120)*np.exp(-freq/650)*np.minimum(1,850/np.maximum(freq,1))
-    noise=np.fft.irfft(spectrum*shape,n)
-    noise=noise/(np.std(noise)+1e-9)*.021
-    # Grow tension before a reveal, then release; upper harmonics remain audible on phones.
-    tension=np.full(n,.68)
-    for cue in cues:
-        tension+=.40*np.exp(-((t-cue+.55)/1.2)**2)
-    tension=np.minimum(1.35,tension)
-    partial=(.036*np.sin(2*np.pi*(182.2*t+.11*np.sin(t)))+
-             .021*np.sin(2*np.pi*(193.8*t+.16*np.sin(.4*t))))*(.3+.7*tension)
-    left=(base*tension+partial+noise)*envelope
-    right=(base*tension+partial+np.roll(noise,43)*.84)*envelope
-    root=Path(__file__).resolve().parents[2]/"assets"/"audio"/"vcsl"
-    def sample(name, start, gain, pitch):
-        source=root/name
-        if not source.is_file(): return
-        raw=subprocess.check_output(["ffmpeg","-v","error","-i",str(source),"-af",f"asetrate={int(RATE*pitch)},aresample={RATE}","-ar",str(RATE),"-ac","1","-f","f32le","-"],timeout=25)
-        sig=np.frombuffer(raw,dtype="<f4").astype(float)
-        i=max(0,round(start*RATE)); m=min(len(sig),n-i)
-        if m<=0:return
-        sig=sig[:m];fade=np.minimum(1,np.arange(m)/max(1,.05*RATE))*np.minimum(1,np.arange(m-1,-1,-1)/max(1,.2*RATE))
-        sig=sig*fade*gain/(np.max(np.abs(sig))+1e-9)
-        left[i:i+m]+=sig*.90;right[i:i+m]+=sig
-    sample("Vibes_bowed_A2_rr1_Main.flac",.5,.13,.74)
-    for i,start in enumerate(cues):
-        sample("susCymb1_cresc_2s.flac",max(0,start-1.6),.12+.02*(i%3),.72)
-        sample("Vibes_bowed_E3_rr1_Main.flac",max(0,start-.4),.12,.91)
-    pcm=np.stack([left,right],axis=1)
-    pcm=np.clip(pcm,-.90,.90)
-    with wave.open(str(destination),"wb") as out:
-        out.setnchannels(2);out.setsampwidth(2);out.setframerate(RATE);out.writeframes((pcm*32767).astype("<i2").tobytes())
-    return destination
+
+def render_score(data, destination):
+    fps, frames = data["fps"], data["frames"]
+    size = round(frames * RATE / fps)
+    pcm = array("h", [0]) * (2 * size)
+    seed = hashlib.blake2s(str(data.get("id", "orynax")).encode(), digest_size=4).digest()
+    root = ROOTS[seed[0] % len(ROOTS)]
+    interval = INTERVALS[seed[1] % len(INTERVALS)]
+    tempo = 1.22 + (seed[2] % 8) * .085
+    finish = 0
+    for part in data.get("score", []):
+        a, b = part["from"], part["to"]
+        kind, energy = part["kind"], part["energy"]
+        if not isinstance(a, int) or not isinstance(b, int) or not finish <= a < b <= frames:
+            raise ValueError("Invalid score clock")
+        if kind not in PROFILES or not math.isfinite(energy) or not 0 <= energy <= 1:
+            raise ValueError("Unknown score profile or energy")
+        first, last = round(a * RATE / fps), round(b * RATE / fps)
+        count = last - first
+        if count < 1:
+            raise ValueError("Score span needs at least one sample")
+        sting = kind == "sting"
+        attack = max(1, min(count // 3, round(RATE * (.010 if sting else .19))))
+        release = max(1, min(count // 3, round(RATE * (.22 if sting else .15))))
+        for j in range(count):
+            now = (first + j) / RATE
+            elapsed = j / RATE
+            u = j / count
+            env = min(1., j / attack, (count - 1 - j) / release)
+            if sting:
+                # Slight downward bend on the bass and upper scraping partials.
+                ring = math.exp(-elapsed * 5.8)
+                bend = math.tau * (root * elapsed + 15 * (1 - math.exp(-elapsed * 9)) / 9)
+                left = .17 * math.sin(bend) + ring * (.11 * math.sin(bend * 3.03) + .07 * math.sin(bend * 5.52))
+                right = left + .032 * ring * math.sin(bend * 5.45 + .35)
+                env *= math.exp(-elapsed * 4.0)
+            else:
+                center = math.tau * root * now
+                wobble = .24 * math.sin(now * 1.19 + seed[3] / 73)
+                low = .098 * math.sin(center) + .061 * math.sin(center * 2 + wobble)
+                bow = math.sin(center * 3 * interval + 1.12 * math.sin(now * 1.77))
+                metal = math.sin(center * 4.03 + .82 * math.sin(now * .91))
+                swell = .48 + .52 * math.sin(math.tau * tempo * now / 4.3) ** 2
+                if kind == "pressure":
+                    pulse = (max(0., math.cos(math.tau * tempo * now)) ** 4) * (.39 + .61 * u)
+                    left = (low * .61 + .081 * bow + .042 * metal) * (.77 + pulse * .56)
+                    right = left + .043 * pulse * math.sin(center * 2.02)
+                elif kind == "release":
+                    left = (.76 * low + .052 * math.sin(center * 3 / 2)) * (1 - .57 * u)
+                    right = left + .022 * math.sin(center * 2.01 - wobble)
+                else:
+                    color = .095 if kind == "dread" else .058
+                    left = .75 * low + swell * (color * bow + .025 * metal)
+                    right = left + .036 * swell * math.sin(center * 3.012 * interval - wobble)
+            idx = 2 * (first + j)
+            pcm[idx] = round(32767 * max(-.85, min(.85, left * env * energy)))
+            pcm[idx + 1] = round(32767 * max(-.85, min(.85, right * env * energy)))
+        finish = b
+    with wave.open(str(destination), "wb") as output:
+        output.setnchannels(2)
+        output.setsampwidth(2)
+        output.setframerate(RATE)
+        output.writeframes(pcm.tobytes())

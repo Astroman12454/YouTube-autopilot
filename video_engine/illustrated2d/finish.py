@@ -3,14 +3,44 @@ import argparse,json,math,random,subprocess,wave,time
 from array import array
 from pathlib import Path
 from video_engine.illustrated2d.soundscape import render_soundscape, music_expression
+from video_engine.illustrated2d.horror_score import render_score
 
 def make_foley(data,dest,library=None):
     return render_soundscape(data,dest,library)
 def duration(p):
     return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(p)],text=True))
+def prepare_music(data, music, destination, expected):
+    """Apply script dynamics to the supplied track and the original score."""
+    score = None
+    if data.get("score"):
+        score = destination / "original-score.wav"
+        render_score(data, score)
+    if music is None:
+        if score is None:
+            raise ValueError("Supply --music or a timeline with a directed score")
+        return score
+    if not data.get("sections") and score is None:
+        return music
+    shaped = destination / "directed-music.wav"
+    expr = music_expression(data)
+    filters = f"volume='{expr}':eval=frame,apad,atrim=0:{expected}"
+    cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(music)]
+    if score is None:
+        cmd += ["-af", filters]
+    else:
+        cmd += ["-i", str(score), "-filter_complex",
+                f"[0:a]{filters},aresample=48000,aformat=channel_layouts=stereo[bed];"
+                "[1:a]aresample=48000,volume=0.78[score];"
+                "[bed][score]amix=inputs=2:normalize=0:duration=first,"
+                "alimiter=limit=0.92:level=false:latency=true[music]",
+                "-map", "[music]"]
+    subprocess.run([*cmd, "-ar", "48000", "-ac", "2", str(shaped)], check=True, timeout=90)
+    return shaped
+
 def main():
     p=argparse.ArgumentParser()
-    for name in ("visual","voice","music","events","output"):p.add_argument("--"+name,type=Path,required=True)
+    for name in ("visual","voice","events","output"):p.add_argument("--"+name,type=Path,required=True)
+    p.add_argument("--music",type=Path,help="Optional external bed when the timeline has its own score")
     p.add_argument('--foley-library',type=Path,default=None,help='Optional local licensed PCM WAV library')
     p.add_argument('--music-volume',type=float,default=.14,help='Music level before voice ducking; default preserves the existing mix')
     p.add_argument('--lufs',type=float,default=-14.0,choices=[-14.0,-13.0,-12.0])
@@ -22,15 +52,11 @@ def main():
     data=json.loads(a.events.read_text());expected=data["frames"]/data["fps"]
     if a.output.exists():raise FileExistsError(a.output)
     for path in (a.visual,a.voice,a.music):
-        if not path.is_file():raise FileNotFoundError(path)
+        if path is not None and not path.is_file():raise FileNotFoundError(path)
     if abs(duration(a.voice)-expected)>.15 or abs(duration(a.visual)-expected)>.15:raise ValueError("Audio or video differs from measured clock")
     a.output.parent.mkdir(parents=True,exist_ok=True);fx=a.output.parent/"synchronized-foley.wav";stats=make_foley(data,fx,a.foley_library)
     print(json.dumps({"soundscape":stats,"stage":"foley","elapsedSeconds":round(time.monotonic()-started,2)}),flush=True)
-    shaped=a.music
-    if data.get("sections"):
-        shaped=a.output.parent/"directed-music.wav"
-        expr=music_expression(data)
-        subprocess.run(["ffmpeg","-v","error","-y","-i",str(a.music),"-af",f"volume='{expr}':eval=frame,apad,atrim=0:{expected}","-ar","48000","-ac","2",str(shaped)],check=True)
+    shaped=prepare_music(data,a.music,a.output.parent,expected)
     if a.cinematic_horror:
         from video_engine.illustrated2d.horror_mix import mix_horror
         mix_horror(a.visual,a.voice,shaped,fx,a.output,timeline_seconds=expected)
