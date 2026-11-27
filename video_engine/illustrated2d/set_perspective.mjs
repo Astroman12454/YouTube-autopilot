@@ -41,15 +41,41 @@ function materialPlane(P,{seam=650,horizon=345,vanish=288,material="wood",ink="#
  return seams;
 }
 
-function roomEnvelope(P,{seam=650,backTop=90,left=69,right=510,wall="#20292e",ceiling="#172127",trim="#807564",sideDepth=94,topDepth=115}={}){
- const poly=(p,color)=>P(pointsPath(p,true),color);
+function roomEnvelope(P,{seam=650,backTop=126,left=69,right=510,wall="#20292e",ceiling="#172127",trim="#807564",
+ depth=1.90,vanishing=[288,355]}={}){
+ const [vx,vy]=vanishing,extend=([x,y],scale=depth)=>[vx+(x-vx)*scale,vy+(y-vy)*scale];
+ const L=[left,backTop],R=[right,backTop],A=[left,seam],B=[right,seam];
+ const plane=(p,color)=>P(pointsPath(p,true),color);
  const line=(p,color,w)=>P(pointsPath(p),"none",color,w);
- return poly([[0,0],[576,0],[576,backTop-topDepth],[right,backTop],[left,backTop],[0,backTop-topDepth]],ceiling)
-  +poly([[0,backTop-topDepth],[left,backTop],[left,seam],[0,seam+sideDepth]],wall)
-  +poly([[576,backTop-topDepth],[right,backTop],[right,seam],[576,seam+sideDepth]],wall)
-  +line([[0,backTop-topDepth+4],[left,backTop+4],[right,backTop+4],[576,backTop-topDepth+4]],trim,2.2)
-  +line([[0,seam+sideDepth],[left,seam],[right,seam],[576,seam+sideDepth]],trim,5)
-  +line([[0,seam+sideDepth+3],[left,seam+3],[right,seam+3],[576,seam+sideDepth+3]],"#11192260",2);
+ const roof=fade=>[extend(L,fade),L,R,extend(R,fade)];
+ const wallPanel=(corner,base,fade)=>[extend(corner,fade),corner,base,extend(base,fade)];
+ let art=plane(roof(depth),ceiling)+plane(wallPanel(L,A,depth),wall)+plane(wallPanel(R,B,depth),wall);
+ // Translucent planes separate the ceiling from the side returns as they recede toward the back wall.
+ art+=plane(roof(depth),"#101a2428")+plane(wallPanel(L,A,depth),"#b4a17f16")+plane(wallPanel(R,B,depth),"#10182046")
+  +line([extend(L),L,R,extend(R)],trim,2.5);
+ const wallBand=(from,to)=>[extend(from),from,to,extend(to)];
+ for(const x of [left,right]){
+  const floor=[x,seam],cap=[x,seam-11],lineAbove=[x,seam-16];
+  art+=plane(wallBand(floor,cap),trim)+line([extend(lineAbove),lineAbove],"#d9cbb046",1.45)
+   +line([extend(floor),floor],"#0d192290",2.55)
+   +line([[x,backTop],[x,seam-14]],"#11191e88",2);
+ }
+ art+=plane([[left,seam-10],[right,seam-10],B,A],trim)+line([A,B],"#141f2780",2);
+ return art;
+}
+
+// A path, roadway, platform or aisle gets two receding boundaries and transverse paving seams.
+function depthStrip(P,{far,near,fill,edge,joint,rows=7}){
+ const pair=t=>[0,1].map(i=>[0,1].map(j=>far[i][j]+(near[i][j]-far[i][j])*t));
+ const shape=(p,c)=>P(pointsPath(p,true),c);
+ const line=(p,c,w)=>P(pointsPath(p),"none",c,w);
+ let art=shape([far[0],far[1],near[1],near[0]],fill)
+  +line([far[0],near[0]],edge,2.8)+line([far[1],near[1]],edge,2.8);
+ for(let i=1;i<=rows;i++){
+  const t=(i/(rows+1))**1.65;
+  art+=line(pair(t),joint,.75+t*1.7);
+ }
+ return art;
 }
 
 function renderCorridor({R,P,E},{style="house"}={}){
@@ -172,4 +198,4 @@ function renderCorridor({R,P,E},{style="house"}={}){
   slots:{left:leftMark,center:middle,right:rightMark,rear},
   route:{from:"center",to:"rear",points:[[middle.x,middle.y],[rear.x,rear.y]]}};
 }
-export {materialPlane,roomEnvelope,renderCorridor,projector,pointsPath};
+export {materialPlane,roomEnvelope,depthStrip,renderCorridor,projector,pointsPath};

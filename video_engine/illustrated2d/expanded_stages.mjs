@@ -1,4 +1,4 @@
-import {materialPlane,roomEnvelope} from './set_perspective.mjs';
+import {depthStrip,materialPlane,roomEnvelope} from './set_perspective.mjs';
 function expandedStages(lib){
  const R=(x,y,w,h,c,rx=0,stroke="none")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" stroke="${stroke}"/>`;
  const P=(d,c,stroke="none",sw=1)=>`<path d="${d}" fill="${c}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`;
@@ -6,7 +6,7 @@ function expandedStages(lib){
  const T=(x,y,t,size=19,c="#344b55")=>`<text x="${x}" y="${y}" font-family="sans-serif" font-weight="bold" font-size="${size}" text-anchor="middle" fill="${c}">${t}</text>`;
  const put=(id,w,h,b)=>{if(lib.assets[id])throw Error("Duplicate stage asset "+id);lib.assets[id]="art/"+id+".svg";lib.files[id+".svg"]=`<svg xmlns="http://www.w3.org/2000/svg" width="${w*2}" height="${h*2}" viewBox="0 0 ${w} ${h}">${b}</svg>`;};
  const interior=(wall,floor)=>R(0,0,576,650,wall)+R(0,650,576,374,floor)
-  +materialPlane(P,{material:"tile",ink:"#445a6265"})+roomEnvelope(P,{wall:"#71898a",ceiling:"#829595",trim:"#5d777c",left:49,right:527,sideDepth:66})
+  +materialPlane(P,{material:"tile",ink:"#445a6265"})+roomEnvelope(P,{wall:"#71898a",ceiling:"#829595",trim:"#5d777c",left:49,right:527})
   +Array.from({length:3},(_,i)=>R(150+i*110,60,75,12,"#f5eee0",4)).join("");
  const window=(x,y,w,h)=>R(x,y,w,h,"#6c8893",4)+R(x+6,y+6,w-12,h-12,"#b5ced1")+P(`M${x+6} ${y+h*.75}L${x+w*.35} ${y+h*.45}L${x+w*.65} ${y+h*.66}L${x+w-6} ${y+h*.38}V${y+h-6}H${x+6}Z`,"#79989e")+P(`M${x+w/2} ${y+6}V${y+h-6}`,"none","#6c8893",5);
  const slots={left:{x:145,y:440,scale:1.15},center:{x:288,y:440,scale:1.2},right:{x:431,y:440,scale:1.15}};
@@ -37,8 +37,11 @@ function expandedStages(lib){
  set("office",interior("#c2cbc7","#9ba9a5")+window(90,100,170,255)+window(280,100,206,255)+R(90,377,400,6,"#718b92"),[["office_chair","prop_chair",237,536,100,190,-1],["desk","prop_table",125,666,326,217,1],["laptop","prop_laptop",218,638,145,97,2],["keyboard","prop_keyboard",221,710,130,48,2]],{anchors:{office_chair:{seatAnchor:[.5,.55]}}});
  set("reception_lobby",interior("#bdcbc9","#91a1a1")+R(118,126,340,150,"#88a6ad",4)+T(288,208,"RECEPTION",30),[["counter","prop_counter",100,585,376,230,1],["reader","prop_card_reader",385,541,48,68,2],["bench","prop_bench",35,520,170,114,-1]],{anchors:{bench:{seatAnchor:[.5,.55]}}});
  set("locker_room",interior("#9eb1b4","#8c9b9e"),[["locker_a","prop_locker",40,205,120,250,-2],["locker_b","prop_locker",162,205,120,250,-2],["locker_c","prop_locker",284,205,120,250,-2],["locker_d","prop_locker",406,205,120,250,-2],["bench","prop_bench",158,642,260,175,1]],{anchors:{bench:{seatAnchor:[.5,.55]}}});
- set("station_platform",R(0,0,576,1024,"#c7d3d0")+R(0,0,576,140,"#536e79")+P("M0 141H576L489 415H87Z","#8ea7ac")+R(0,415,576,609,"#9ba7a7")+materialPlane(P,{seam:630,material:"concrete",ink:"#52636b68"})+R(0,840,576,12,"#d2b86d")+R(0,880,576,144,"#435660")+T(288,99,"PLATFORM",31,"#f1eee0"),[["bench","prop_bench",50,560,220,148,-1],["rail","prop_rail",327,690,210,120,1]],{anchors:{bench:{seatAnchor:[.5,.55]}}});
- set("car_interior",R(0,0,576,1024,"#667e85")+P("M38 90H538L492 430H84Z","#c6dada","#425d67",12)+P("M88 359L221 250L338 322L486 218V423H88Z","#87a5ac")+R(0,434,576,190,"#465e69")+P("M0 625H576V1024H0Z","#a0aeac")+materialPlane(P,{seam:625,material:"concrete",ink:"#3d51566b"}),[["driver_seat","prop_vehicle_seat",98,540,145,221,-1],["passenger_seat","prop_vehicle_seat",332,540,145,221,-1],["wheel","prop_steering_wheel",118,479,104,104,2]],{slots:{left:{x:170,y:430,scale:1.1},center:{x:288,y:440,scale:1.1},right:{x:404,y:430,scale:1.1}},anchors:{driver_seat:{seatAnchor:[.5,.63]},passenger_seat:{seatAnchor:[.5,.63]}}});
+ set("station_platform",R(0,0,576,1024,"#c7d3d0")+R(0,0,576,140,"#536e79")+P("M0 141H576L489 415H87Z","#8ea7ac")+R(0,415,576,609,"#9ba7a7")+materialPlane(P,{seam:630,material:"concrete",ink:"#52636b68"})+R(0,840,576,12,"#d2b86d")+R(0,880,576,144,"#435660")
+  +depthStrip(P,{far:[[262,884],[319,884]],near:[[171,1024],[405,1024]],fill:"#3c4d57",edge:"#a6aba38c",joint:"#222f38b0",rows:5})+T(288,99,"PLATFORM",31,"#f1eee0"),[["bench","prop_bench",50,560,220,148,-1],["rail","prop_rail",327,690,210,120,1]],{anchors:{bench:{seatAnchor:[.5,.55]}}});
+ set("car_interior",R(0,0,576,1024,"#667e85")+P("M38 90H538L492 430H84Z","#c6dada","#425d67",12)+P("M88 359L221 250L338 322L486 218V423H88Z","#87a5ac")+R(0,434,576,190,"#465e69")+P("M0 625H576V1024H0Z","#a0aeac")+materialPlane(P,{seam:625,material:"concrete",ink:"#3d51566b"})
+  +P("M0 625L159 613L171 824L91 1024H0ZM576 625L421 613L405 824L489 1024H576Z","#435a63")
+  +P("M0 625L159 613L171 824L91 1024M576 625L421 613L405 824L489 1024","none","#95a39b90",3),[["driver_seat","prop_vehicle_seat",98,540,145,221,-1],["passenger_seat","prop_vehicle_seat",332,540,145,221,-1],["wheel","prop_steering_wheel",118,479,104,104,2]],{slots:{left:{x:170,y:430,scale:1.1},center:{x:288,y:440,scale:1.1},right:{x:404,y:430,scale:1.1}},anchors:{driver_seat:{seatAnchor:[.5,.63]},passenger_seat:{seatAnchor:[.5,.63]}}});
  set("warehouse",interior("#a5b4b4","#8b9d9d")+Array.from({length:3},(_,i)=>R(70+i*150,160,135,310,"#789298",2)+R(76+i*150,173,123,284,"#a9b8b5")+P(`M${70+i*150} 255h135M${70+i*150} 360h135`,"none","#566f75",6)).join(""),[["stack","prop_box_stack",382,500,150,180,-1],["suitcase","prop_suitcase",55,650,82,107,1]]);
  return lib;
 }

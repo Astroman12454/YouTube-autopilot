@@ -1,4 +1,4 @@
-import {materialPlane,roomEnvelope} from './set_perspective.mjs';
+import {depthStrip,materialPlane,roomEnvelope} from './set_perspective.mjs';
 import {NOIR_LOCATIONS} from './noir_catalog.mjs';
 
 // Original elevation and perspective artwork; architectural definitions below
@@ -18,11 +18,11 @@ function installNoirCatalog(lib,{R,P,E,put,architecture}){
   +P(`M${x+9} ${y+h-9}l${w*.19} ${-h*.12}h${w*.49}l${w*.19} ${h*.12}Z`,"#333b37")
   +P(`M${x+w*.27} ${y+h*.28}v${h*.58}H${x+w*.75}V${y+h*.30}Z`,"#1a262c");
  const room=(floor="concrete",ceiling=129)=>R(0,0,576,655,"url(#plaster)")+
-  architecture.floor(640,286,floor)+roomEnvelope(P,{seam:640,backTop:ceiling,left:76,right:500,sideDepth:88,
+  architecture.floor(640,286,floor)+roomEnvelope(P,{seam:640,backTop:ceiling,left:76,right:500,
    wall:"#263238",ceiling:"#151d22",trim:"#90866c50"});
  const pane=(x,y,w,h)=>architecture.framedWindow(x,y,w,h);
  const road=(material)=>R(0,0,576,580,"url(#street-sky)")+P("M0 541L214 379L282 413L395 350L576 494V738H0Z","#27383c")+R(0,633,576,391,"url(#concrete-floor)")+materialPlane(P,{seam:635,material,ink:"#17262d5b"});
- const path=P("M251 537H309L486 1024H55Z","#474b45")+P("M251 537L55 1024M309 537L486 1024","none","#9b98744f",3);
+ const path=depthStrip(P,{far:[[251,537],[309,537]],near:[[55,1024],[486,1024]],fill:"#474b45",edge:"#9b98744f",joint:"#302e2a62",rows:8});
  const trunk=(x,base,height,lean,w,color)=>{
   const top=x+lean,right=top+w*.18;
   return P(`M${x-w*.42} ${base}Q${x-w*.2} ${base-height*.5} ${top} ${base-height}L${right} ${base-height}Q${x+w*.35} ${base-height*.39} ${x+w*.50} ${base}Z`,color)
@@ -47,6 +47,7 @@ function installNoirCatalog(lib,{R,P,E,put,architecture}){
  +Array.from({length:14},(_,i)=>{const q=(i+1)/15,y=463+q*q*560;return P(`M${253-228*q*q} ${y}H${339+206*q*q}`,"none","#151e24",1+q*3);}).join("")
  +P("M179 810V606M411 810V606M223 650V510M370 650V510","none","#312e2b",8)
  +P("M160 824L253 463M414 831L339 463","none","#9a896645",2.4)
+ +P("M63 927L191 611L252 471M513 933L395 606L340 470","none","#604e3d80",5)
  +P("M177 607L223 510L247 467M409 608L370 510L343 466","none","#5a56504e",2.4);
  const tunnel=room()+brick(139,165,291,467)+doorway(226,243,125,380)+fixture(289,170,102)
  +P("M0 547L215 566M576 424L365 499","none","#677674",5)
@@ -103,8 +104,10 @@ function installNoirCatalog(lib,{R,P,E,put,architecture}){
   +pane(124,243,335,244)+P("M111 231L145 199H454L482 231Z","#303e43")
   +P("M105 239H485M117 240V645M470 240V645","none","#65716d",7)
   +P("M156 535H407V552H156ZM172 551V624M395 549V625","none","#303a3d",7)
+  +depthStrip(P,{far:[[134,627],[451,627]],near:[[35,728],[559,728]],fill:"#46575b",edge:"#7f8d8070",joint:"#27343d82",rows:3})
   +R(500,287,5,355,"#596764")+R(477,269,53,42,"#707d79",2)+E(294,207,122,44,"url(#window-pool)");
  const funfair=road("concrete")+P("M35 628L541 623L563 682H12Z","#394143")
+ +depthStrip(P,{far:[[173,683],[408,683]],near:[[-62,1024],[626,1024]],fill:"#384247",edge:"#7870677a",joint:"#272c2f8e",rows:5})
   +P("M103 387L288 234L473 387Z","#524345","#262b30",6)
   +P("M289 240L184 383H268ZM289 240L349 383H438Z","#897353")
   +P("M101 387H475V408H101Z","#6d6250")+P("M144 410V653M232 410V636M344 410V643M433 410V650","none","#4c514b",6)
@@ -146,7 +149,7 @@ function installNoirCatalog(lib,{R,P,E,put,architecture}){
    anchors:["horror_motel_room","horror_cabin"].includes(id)?{chair:{seatAnchor:[.5,.55]}}:undefined,
    lights:[],edgeAccess:["left","right"],
    slots:{left,center,right,rear},routes:{approach:{from:"center",to:"rear",points:approach}},
-   focus:{center:[288,510,1.12],room_left:[164,474,1.45],room_right:[412,474,1.45],[location.focus]:location.mark},
+   focus:{center:[288,510,1.12],room_left:[164,474,1.45],room_right:[412,474,1.45],...(location.family==="outdoor"?{}:{interior_axis:[288,512,1]}),[location.focus]:location.mark},
    suspenseFocus:location.focus,practicalFixture:location.fixture,
    soundOrigins:{door_scrape:location.mark.slice(0,2),wall_tick:[112,375],pipe_moan:location.pipe??[432,237]},
    catalog:{name:location.name,family:location.family,aliases:location.aliases,ambience:location.ambience,surface:location.surface,

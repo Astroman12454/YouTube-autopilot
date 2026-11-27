@@ -1,4 +1,4 @@
-import {materialPlane,roomEnvelope,renderCorridor} from './set_perspective.mjs';
+import {depthStrip,materialPlane,roomEnvelope,renderCorridor} from './set_perspective.mjs';
 function detailedStages(lib){
  const R=(x,y,w,h,fill,rx=0,stroke="none")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" rx="${rx}" stroke="${stroke}"/>`;
  const P=(d,fill,stroke="none",sw=1)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
@@ -8,7 +8,7 @@ function detailedStages(lib){
  const wall=(colors,material="wood")=>{
   const [wall,shade,floor,trim]=colors;
   return R(0,0,576,650,wall)+R(0,650,576,374,floor)+materialPlane(P,{material,ink:trim+"98"})
-   +roomEnvelope(P,{left:51,right:523,wall:shade,ceiling:shade,trim,sideDepth:67})
+   +roomEnvelope(P,{left:51,right:523,wall:shade,ceiling:shade,trim})
    +R(0,930,576,94,trim+"25");
  };
  const framed=(x,y,w,h,b)=>R(x+4,y+6,w,h,"#23343c25",2)+R(x,y,w,h,"#56666a",2)+R(x+5,y+5,w-10,h-10,"#e5e0cf",1)+b;
@@ -21,7 +21,8 @@ function detailedStages(lib){
  const corridors={hallway:renderCorridor({R,P,E},{style:"day"}),hallway_old:renderCorridor({R,P,E},{style:"old"})};
  const street=night=>{const sky=night?"#344c65":"#b5d4dc",road=night?"#3d4d59":"#7c9095",ground=night?"#526560":"#a2b39b";let b=R(0,0,576,1024,sky)+E(460,122,39,39,night?"#e1e4db":"#f7e5b6")+P("M0 400L100 220L220 340L320 200L450 335L576 265V640H0Z",night?"#40576a":"#91aeb3")+R(0,550,576,474,ground);
  for(let i=0;i<4;i++){const x=-34+i*166,y=306+i%2*42,w=152,h=240;b+=P(`M${x-10} ${y}L${x+w/2} ${y-68}L${x+w+10} ${y}Z`,night?"#3d4b59":"#687f85")+R(x,y,w,h,night?"#7a8487":"#bcb4a0",1)+R(x+19,y+30,43,58,night?"#d2bd8d":"#adcbd1",2)+R(x+90,y+30,43,58,night?"#ac9e7b":"#adcbd1",2)+R(x+57,y+126,42,114,night?"#455761":"#778684",2)+P(`M${x+40} ${y+30}V${y+88}M${x+111} ${y+30}V${y+88}`,"none","#5d737a",2);}
- b+=P("M0 604L576 604V678H0Z",night?"#727d7b":"#c9c7b5")+R(0,678,576,346,road)+P("M0 682H576M0 930H576","none","#dbd6c1",3)+Array.from({length:5},(_,i)=>R(i*137,810,80,5,"#e3ddc5")).join("")+R(47,385,8,235,"#465d64")+P("M51 385Q55 357 87 359","none","#465d64",7)+E(87,360,17,7,night?"#f0d79e":"#d1d6ce")+plant(536,596);return b+materialPlane(P,{seam:685,material:"asphalt",vanish:426,ink:"#2b3d464f"});};
+ b+=P("M0 604L576 604V678H0Z",night?"#727d7b":"#c9c7b5")+R(0,678,576,346,road)+P("M0 682H576M0 930H576","none","#dbd6c1",3)+Array.from({length:5},(_,i)=>R(i*137,810,80,5,"#e3ddc5")).join("")+R(47,385,8,235,"#465d64")+P("M51 385Q55 357 87 359","none","#465d64",7)+E(87,360,17,7,night?"#f0d79e":"#d1d6ce")+plant(536,596);return b+materialPlane(P,{seam:685,material:"asphalt",vanish:426,ink:"#2b3d464f"})
+  +depthStrip(P,{far:[[447,686],[485,686]],near:[[538,1024],[668,1024]],fill:night?"#526265":"#a0abaa",edge:"#c2b69b74",joint:"#43575c8a",rows:5});};
  const designs=[["study","study",study(false)],["study_night","study",study(true)],["interview","interview",interview(false)],["interview_warm","interview",interview(true)],["hallway","hallway",corridors.hallway.art],["hallway_old","hallway",corridors.hallway_old.art],["street","street",street(false)],["street_night","street",street(true)]];
  for(const [id,base,body] of designs){const old=lib.sets[base],asset="set_detail_"+id;lib.assets[asset]="art/"+asset+".svg";lib.files[asset+".svg"]=svg(body);lib.sets[id]={...old,background:asset,slots:Object.fromEntries(Object.entries(old.slots).map(([k,v])=>[k,{...v}])),props:old.props.map(p=>[...p]),focus:{...old.focus},lights:[]};}
  for(const id of ["hallway","hallway_old"]){

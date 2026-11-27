@@ -252,6 +252,11 @@ function directNarrative(script,art,stages){
    if(authored?.view===undefined&&authored?.frontFacing===undefined){a.frontFacing=false;a.view="threeQuarter";}
 
   }
+  if(intent==="walk"&&a?.move?.route==="approach"&&stage.focus.interior_axis&&
+     !line.cameraSequence&&line.montage!==false&&!line.groupMotion&&!line.groupPerformance){
+   shots=[{frames:n,focus:"interior_axis",movement:"hold",role:"depth_traversal"}];
+   previousShot="interior_axis/full";
+  }
   if(watcher){
    const target=watcher.target??primary;
    if(watcher.placement==="pursuit")require(actors.some(p=>p.id===target),"Pursuit needs a visible target at sentence "+i);

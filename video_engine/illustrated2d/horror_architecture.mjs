@@ -13,15 +13,15 @@ function horrorArchitecture({R,P,E}){
   <linearGradient id="street-asphalt" x2="0%" y2="100%"><stop offset="0" stop-color="#4a5353"/><stop offset=".42" stop-color="#2b363b"/><stop offset="1" stop-color="#141e28"/></linearGradient>
   <linearGradient id="porch-brick" x2="95%" y2="100%"><stop offset="0" stop-color="#51423c"/><stop offset="1" stop-color="#24282e"/></linearGradient>
  </defs>`;
- const floor=(seam=650,vanish=288,material="wood")=>{
+ const floor=(seam=650,vanish=288,material="wood",horizon=355)=>{
   const fill={wood:"oak-parquet",tile:"tile-floor",concrete:"concrete-floor"}[material];
-  const grain=materialPlane(P,{seam,vanish,material});
+  const grain=materialPlane(P,{seam,vanish,material,horizon});
   return R(0,seam,576,1024-seam,`url(#${fill})`)+grain+(material==="concrete"?
    P(`M417 ${seam}L386 739l31 28-19 56 18 26-36 88`,"none","#1b242851",1.1)+
    P("M185 836l-51 17-40-7-94 23","none","#9091853e",.8):"");
  };
- const architecture=(seed)=>roomEnvelope(P,{left:seed%2?42:30,right:seed%2?545:531,backTop:82,
-  sideDepth:82,wall:"url(#wall-return)",trim:"#877b6574"});
+ const architecture=(seed)=>roomEnvelope(P,{left:seed%2?41:67,right:seed%2?542:509,backTop:132,
+  depth:2.25,vanishing:[seed%2?316:270,366],wall:"url(#wall-return)",trim:"#736c5d"});
  const framedWindow=(x,y,w,h)=>{
   const middle=x+w*.5,bar=y+h*.52;
   const sx=x+w*.2,base=y+h;
@@ -56,22 +56,12 @@ function horrorArchitecture({R,P,E}){
   +P("M391 294q-9 7-18 20l8 29 7-5 1 153 33-5-1-178-16-7Z","url(#cloth-edge)")
   +P("M484 295q14 9 21 21l-5 30-8-6-1 168-15-7-9-190Z","#3c4140")
   +P("M381 602H497M354 641H526","none","#86847755",1.7);
- const bedroomDetail=curtain(19,112,32,252)+E(119,379,126,234,"url(#window-pool)")
-  +P("M43 564Q86 546 123 556T230 558L236 627Q182 638 137 620T41 629Z","#404850")
-  +P("M45 571Q87 557 125 569T231 568M43 601Q84 585 127 599T231 599","none","#938d9856",1.5)
-  +P("M78 512Q75 549 83 565M178 514Q186 543 175 565","none","#adb5bd44",1.2);
+ const bedroomWindowDetail=curtain(19,112,32,252)+E(119,379,126,234,"url(#window-pool)");
  const loungeDetail=E(437,275,193,259,"url(#window-pool)")
   +R(51,174,103,135,"#201d22",2)+R(56,180,93,122,"#827361",1)+R(62,186,81,110,"#302d30")
   +P("M66 269L94 227L116 246L139 206V291H66Z","#70665d")
   +curtain(522,131,39,255);
- const studyDetail=E(439,335,151,230,"url(#window-pool)")
-  +P("M227 608L260 585H501L532 608Z","#676053","#292c2b",1.5)
-  +P("M228 610H532V635H228Z","url(#wood)","#161a1c",1.4)
-  +P("M236 613H522","none","#b09a7a62",1.4)
-  +P("M242 635H505V654H242Z","#262322")
-  +P("M326 593l35-8 31 10-37 9Z","#a0987f")
-  +P("M332 596l26 6 25-7","none","#484035",1.3)
-  +E(388,779,152,22,"url(#contact-shadow)");
+ const studyLighting=E(443,332,143,201,"url(#window-pool)");
  const street=()=>{
   const windows=(x,y,w,rows,warmIndex)=>Array.from({length:rows},(_,i)=>{
    const top=y+i*84;
@@ -82,7 +72,9 @@ function horrorArchitecture({R,P,E}){
    +P("M0 267L85 237L136 255L178 204L219 207L265 162L307 184L365 169L414 234L483 189L576 267V623H0Z","#26343b")
    +P("M178 160L302 118L420 177V613H178Z","url(#porch-brick)")
    +P("M157 165L296 111L448 171L438 190L296 136L169 185Z","#1c262d")
-   +P("M420 177L515 237V612H420Z","#222e34")
+   +P("M420 177L515 237V612H420Z","#28343a")
+   +P("M420 201L515 255M420 215L515 267M420 592L515 599","none","#796b5951",1.65)
+   +P("M441 249L486 272V322L441 302ZM441 332L486 351V401L441 384Z","#172934","#526065",1.5)
    +P("M0 153L129 187L160 224V615H0Z","#2d3538")
    +P("M576 111L462 212L439 253V619H576Z","#29343a")
    +Array.from({length:25},(_,i)=>P(`M179 ${194+i*16}H419`,"none","#b3a3911e",.7)).join("")
@@ -120,6 +112,8 @@ function horrorArchitecture({R,P,E}){
    +P("M364 211L339 250V635L364 669Z","#242b30")
    +P("M219 211H364L339 250H246Z","#232a30")
    +R(246,250,93,385,"url(#recess)")+P("M218 674L247 634H339L367 674Z","#676056")
+   +P("M121 674L132 192L147 175L153 674ZM438 668L431 172L416 185L411 671Z","#202a31")
+   +P("M136 674V193M421 669V184","none","#92918052",2)
    +P("M65 177H434Q446 178 446 194V518","none","#1b2226",14)
    +P("M65 173H433Q450 173 450 193V518","none","#777a71",3)
    +P("M164 163V186M381 163V186","none","#5c605b",7)
@@ -153,6 +147,8 @@ function horrorArchitecture({R,P,E}){
    +P("M32 536L61 570V677L30 644Z","#282526")
    +R(451,526,85,127,"url(#wood)",2)
    +P("M457 544H527M484 541V649","none","#93806950",2)
+   +P("M451 526L433 541V671L451 653ZM451 526L433 541H508L536 526Z","#413831","#222629",1.3)
+   +P("M433 671L451 653H536","none","#9d896d64",2)
    +E(93,672,88,19,"url(#contact-shadow)");
  };
  // Local traces of damp and peeling paint follow the architecture rather than covering the frame.
@@ -176,6 +172,8 @@ function horrorArchitecture({R,P,E}){
   return R(0,0,576,715,"url(#street-sky)")
    +P("M0 735L185 619H512L576 719V1024H0Z","url(#concrete-floor)")
    +R(44,105,488,550,"url(#wall-return)")+siding
+   +P("M44 148L9 177V666L44 654ZM532 148L574 179V695L532 654Z","#283035")
+   +P("M44 148L9 177M532 148L574 179M44 654L9 666M532 654L574 695","none","#aaa48b50",1.8)
    +P("M10 140L290 34L565 142L550 163L290 61L24 158Z","#252b2d")
    +P("M26 151L290 55L550 151","none","#696c62",3)
    +R(183,170,214,485,"#151d22",4)+R(191,180,198,466,"url(#wood)")
@@ -224,6 +222,6 @@ function horrorArchitecture({R,P,E}){
    +P("M60 0L45 114L35 780L62 1024L53 1024L28 780L36 112L51 0Z","#6f686250")
    +P("M0 714L26 692V781L0 806Z","#1a2025")+"</g>";
  };
- return {defs,floor,architecture,framedWindow,runner,staircase,entryDetail,closetDepth,bedroomDetail,loungeDetail,studyDetail,street,basement,attic,porch,dampPlaster,doorWear,foreground};
+ return {defs,floor,architecture,framedWindow,runner,staircase,entryDetail,closetDepth,bedroomWindowDetail,loungeDetail,studyLighting,street,basement,attic,porch,dampPlaster,doorWear,foreground};
 }
 export {horrorArchitecture};
