@@ -1,13 +1,13 @@
-name: ORYNAX — SCP-087 Gemini narration
+name: ORYNAX — SCP-970 Gemini narration
 'on':
   push:
     branches: [main]
-    paths: [preproduction/scp-087-voice-request.json]
+    paths: [preproduction/scp-970-voice-request.json]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: orynax-scp-087-gemini-voice
+  group: orynax-scp-970-gemini-voice
   cancel-in-progress: false
 jobs:
   narration:
@@ -27,10 +27,10 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
-          data = json.loads(Path("preproduction/scp-087-voice-request.json").read_text())
+          data = json.loads(Path("preproduction/scp-970-voice-request.json").read_text())
           assert data.pop("publish") is False and data.pop("confirm") == "INICIAR"
-          assert data["id"] == "orynax-scp-087-the-stairwell" and len(data["lines"]) == 8
-          Path("/tmp/scp-087-voice-plan.json").write_text(json.dumps(data))
+          assert data["id"] == "orynax-scp-970-the-recursive-room" and len(data["lines"]) == 8
+          Path("/tmp/scp-970-voice-plan.json").write_text(json.dumps(data))
           PY
       - name: Install speech and alignment dependencies
         run: |
@@ -43,16 +43,16 @@ jobs:
           ffprobe -version | sed -n '1p'
           python -m pip install -q 'google-genai>=2.24.0' 'PyYAML>=6,<7' numpy pysubs2 faster-whisper
       - name: Generate and align Gemini narration
-        run: python -m video_engine.illustrated2d.production_audio /tmp/scp-087-voice-plan.json /tmp/orynax-scp-087-gemini
+        run: python -m video_engine.illustrated2d.production_audio /tmp/scp-970-voice-plan.json /tmp/orynax-scp-970-gemini
       - name: Deliver private narration
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ORYNAX-SCP-087-GEMINI-VOICE
+          name: ORYNAX-SCP-970-GEMINI-VOICE
           path: |
-            /tmp/orynax-scp-087-gemini/voice-original.wav
-            /tmp/orynax-scp-087-gemini/voice.wav
-            /tmp/orynax-scp-087-gemini/measured.json
-            /tmp/orynax-scp-087-gemini/voice-report.json
+            /tmp/orynax-scp-970-gemini/voice-original.wav
+            /tmp/orynax-scp-970-gemini/voice.wav
+            /tmp/orynax-scp-970-gemini/measured.json
+            /tmp/orynax-scp-970-gemini/voice-report.json
           if-no-files-found: warn
           retention-days: 7
