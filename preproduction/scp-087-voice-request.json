@@ -1,35 +1,40 @@
 {
   "id": "orynax-scp-087-the-stairwell",
+  "scenario": "scp087-exploration",
   "confirm": "INICIAR",
   "publish": false,
   "lines": [
     {
-      "text": "A child is crying somewhere below you. You go down a flight. The crying is exactly as far away as it was before.",
-      "frames": 247
+      "text": "You are D-eight-four-three-two. Control sends you through a service door on campus. You carry a video camera and wear a headset.",
+      "frames": 210
     },
     {
-      "text": "It started with a plain door on a college campus. Behind it, there was a concrete staircase with no lights.",
-      "frames": 216
+      "text": "You aim the lamp down the stairs. It only reaches the first few steps. The same lamp lights the hallway just fine.",
+      "frames": 220
     },
     {
-      "text": "You lift your flashlight. It lights the next few steps. Beyond them, even the beam seems to disappear.",
-      "frames": 221
+      "text": "Thirteen steps lead to a semicircular landing. You turn back on yourself. Then you hear a child crying from below.",
+      "frames": 200
     },
     {
-      "text": "At each landing the stairs double back. You go down another flight. The crying doesn't get any louder.",
-      "frames": 209
+      "text": "You go down another flight. The crying is still just as far away. You keep going for fifty flights.",
+      "frames": 190
     },
     {
-      "text": "You stop walking. The sound continues. Then your beam catches something pale, just above the landing.",
-      "frames": 213
+      "text": "You stop. Your lamp catches a face at the bottom of the stairs. There are no pupils, no nostrils, and no mouth.",
+      "frames": 220
     },
     {
-      "text": "It's a face. There are no pupils. No mouth. It hangs there, looking up at you.",
-      "frames": 184
+      "text": "The face stares without moving. The crying is still coming from somewhere deeper.",
+      "frames": 130
     },
     {
-      "text": "You back away. The face stays where it is. Somewhere below it, the child is still crying.",
-      "frames": 212
+      "text": "Then the face jerks toward you. You run back up. On the last flight, the crying finally stops.",
+      "frames": 180
+    },
+    {
+      "text": "You reach the service door and collapse. The camera never sees the face again.",
+      "frames": 140
     }
   ]
 }

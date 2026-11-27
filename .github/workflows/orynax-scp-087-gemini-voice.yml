@@ -29,7 +29,7 @@ jobs:
           from pathlib import Path
           data = json.loads(Path("preproduction/scp-087-voice-request.json").read_text())
           assert data.pop("publish") is False and data.pop("confirm") == "INICIAR"
-          assert data["id"] == "orynax-scp-087-the-stairwell" and len(data["lines"]) == 7
+          assert data["id"] == "orynax-scp-087-the-stairwell" and len(data["lines"]) == 8
           Path("/tmp/scp-087-voice-plan.json").write_text(json.dumps(data))
           PY
       - name: Install speech and alignment dependencies
