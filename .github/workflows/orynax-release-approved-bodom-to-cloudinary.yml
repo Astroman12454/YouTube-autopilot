@@ -1,73 +1,27 @@
-name: ORYNAX — Host Owner-Approved Bodom Final Cut
-on:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/orynax-release-approved-bodom-to-cloudinary.yml
+name: ORYNAX — Stage approved SCP-087 video for Buffer
+'on':
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
-concurrency:
-  group: orynax-bodom-approved-media-host
-  cancel-in-progress: false
 jobs:
-  host-vetted-film:
+  host-approved-video:
+    if: github.actor == github.repository_owner && github.ref_name == 'release/scp087-buffer-media'
     runs-on: ubuntu-latest
-    timeout-minutes: 22
+    timeout-minutes: 8
     env:
       CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
       CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
       CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
       CLOUDINARY_UPLOAD_ENABLED: 'YES'
-      ORYNAX_PUBLISH_ENABLED: 'NO'
-      ORYNAX_MANUAL_RELEASE_AUTHORIZED: 'NO'
     steps:
       - uses: actions/checkout@v4
-      - name: Get exact archived source video, no scene or voice rendering
-        uses: actions/download-artifact@v4
+      - name: Verify the approved master and host it for Buffer
+        run: |
+          set -euo pipefail
+          echo '482d9c57b0ab14667996bd22d4f931494329f406ae3a08f38f70f9eb4806f8d1  preproduction/media/ORYNAX-SCP-087-POV-final.mp4' | sha256sum -c
+          python3 publisher/cloudinary_upload.py --video preproduction/media/ORYNAX-SCP-087-POV-final.mp4 --episode-id orynax-scp-087-exploration-i-pov-en --execute --output media.json
+      - uses: actions/upload-artifact@v4
         with:
-          name: ORYNAX-BODOM-REBUILT-COMPLETE-PRIVATE-REVIEW
-          run-id: 45224299721
-          github-token: ${{ github.token }}
-          path: /tmp/orynax-original
-      - name: Install system FFmpeg for the existing approved edit
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core
-      - name: Confirm FFmpeg and approved input
-        run: |
-          set -euo pipefail
-          command -v ffmpeg
-          command -v ffprobe
-          SOURCE_VIDEO=$(find /tmp/orynax-original -type f -name 'ORYNAX_LAKE_BODOM_REBUILT_REVIEW.mp4' -print -quit)
-          test -n "$SOURCE_VIDEO"
-          test -s "$SOURCE_VIDEO"
-          echo "SOURCE_VIDEO=$SOURCE_VIDEO" >> "$GITHUB_ENV"
-          test -s publisher/prepare_lake_bodom_approved_release.py
-      - name: Apply exactly the approved door crop and animated mystery closing
-        timeout-minutes: 13
-        run: |
-          set -euo pipefail
-          python3 publisher/prepare_lake_bodom_approved_release.py \
-            --source "$SOURCE_VIDEO" \
-            --destination /tmp/orynax-approved/ORYNAX_Lake_Bodom_Version_Final_Revisada.mp4 \
-            --report /tmp/orynax-approved/verified-edit.json
-      - name: Upload approved MP4 to permanent Cloudinary video URL
-        timeout-minutes: 4
-        run: |
-          set -euo pipefail
-          python3 publisher/cloudinary_upload.py \
-            --video /tmp/orynax-approved/ORYNAX_Lake_Bodom_Version_Final_Revisada.mp4 \
-            --episode-id 2026-11-23-lake-bodom-1960-02-editorial-rebuild-en \
-            --execute --output /tmp/orynax-approved/cloudinary-media.json
-      - name: Keep media URL and verification proof, never publish automatically
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ORYNAX-LAKE-BODOM-APPROVED-MEDIA-URL
-          path: |
-            /tmp/orynax-approved/cloudinary-media.json
-            /tmp/orynax-approved/verified-edit.json
-          if-no-files-found: warn
-          retention-days: 14
+          name: ORYNAX-SCP-087-BUFFER-MEDIA
+          path: media.json
+          retention-days: 7
