@@ -134,3 +134,15 @@ test('an inferred reflected wave follows the same visible actor with a delay',()
  assert.equal(beat.environment.mirror.source,'a');
  assert.ok(beat.actors[0].tracks.rightHand.length>2);
 });
+
+test('a narrated greeting becomes a bounded wave facing the recipient',()=>{
+ const art=buildCatalog(),stages=buildStageCatalog();
+ const {plan}=directNarrative({id:'greeting',visualStyle:'noir',cast:{a:'analyst',b:'relative'},lines:[
+  {text:'You wave at the stranger.',subject:'a',other:'b',stage:'horror_entry',frames:90}
+ ]},art,stages);
+ const actor=plan.beats[0].actors.find(a=>a.id==='a');
+ assert.equal(actor.action,'wave');
+ assert.equal(actor.lookAt,'b');
+ assert.ok(actor.actionDuration<3);
+ assert.ok(plan.beats[0].shots.some(shot=>shot.framing==='gesture'));
+});

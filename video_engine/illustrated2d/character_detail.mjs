@@ -1,10 +1,14 @@
 function drawDetailedHand(g,l,c,side){
- const skin=c.skin||"#d6a47e",shade=c.shade||"#ad7d64",size=c.handScale??1,angle=Math.atan2(l.end[1]-l.joint[1],l.end[0]-l.joint[0])-Math.PI/2,mode=l.grip||"relaxed";
+ const skin=c.skin||"#d6a47e",shade=c.shade||"#ad7d64",size=c.handScale??1,angle=Math.atan2(l.end[1]-l.joint[1],l.end[0]-l.joint[0])-Math.PI/2+(l.wristTurn??0),mode=l.grip||"relaxed";
  const path=(steps,fill,stroke=shade,width=.75)=>{g.beginPath();for(const [k,...v] of steps)g[k](...v);if(fill){g.fillStyle=fill;g.fill();}if(stroke){g.strokeStyle=stroke;g.lineWidth=width;g.lineCap="round";g.lineJoin="round";g.stroke();}};
  const M=(...v)=>["moveTo",...v],L=(...v)=>["lineTo",...v],Q=(...v)=>["quadraticCurveTo",...v],Z=["closePath"];
  g.save();g.translate(...l.end);g.rotate(angle);g.scale((side==="left"?-1:1)*size,size);
  const dir=c.lightDirection===1?1:-1,gr=g.createLinearGradient(dir*7,-3,-dir*7,9);gr.addColorStop(0,skin);gr.addColorStop(.42,skin);gr.addColorStop(1,shade);
- if(c.noir&&mode==="open"){path([M(-5,-5),Q(0,-7,5,-4),L(6,2),L(12,6),Q(14,9,11,10),L(6,7),L(8,16),Q(7,19,5,16),L(3,9),L(3,20),Q(1,23,-1,20),L(-1,9),L(-4,18),Q(-6,20,-7,17),L(-5,8),L(-9,12),Q(-12,12,-12,9),L(-7,3),Z],gr,shade,.65);for(let i=0;i<3;i++)path([M(-3+i*3,7),Q(-2+i*3,8,-1+i*3,7)],null,shade,.45);path([M(-5,0),Q(0,4,4,2),M(-3,4),Q(1,7,4,5)],null,shade,.55);}
+ if(c.noir&&mode==="open"){
+ const palm=Math.max(0,Math.min(1,l.palmOpen??1));
+ const fingers=(steps,fill,stroke,width)=>path(steps.map(([verb,...coords])=>[verb,...coords.map((v,i)=>
+  coords[i-i%2+1]>3?(i%2?3+(v-3)*(.56+.44*palm):v*(.68+.32*palm)):v)]),fill,stroke,width);
+ fingers([M(-5,-5),Q(0,-7,5,-4),L(6,2),L(12,6),Q(14,9,11,10),L(6,7),L(8,16),Q(7,19,5,16),L(3,9),L(3,20),Q(1,23,-1,20),L(-1,9),L(-4,18),Q(-6,20,-7,17),L(-5,8),L(-9,12),Q(-12,12,-12,9),L(-7,3),Z],gr,shade,.65);for(let i=0;i<3;i++)fingers([M(-3+i*3,7),Q(-2+i*3,8,-1+i*3,7)],null,shade,.45);path([M(-5,0),Q(0,4,4,2),M(-3,4),Q(1,7,4,5)],null,shade,.55);}
  else if(c.noir&&mode==="relaxed"){
   const curl=Math.max(0,Math.min(1,l.curl??.36)),bend=3*curl;
   path([M(-4,-5),Q(1,-6,4,-4),Q(6,0,5,4),Q(8,7,5,9),

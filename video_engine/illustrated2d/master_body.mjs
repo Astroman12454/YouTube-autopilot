@@ -13,7 +13,12 @@ function bodyGeometry(a,f){
  const t=Math.max(0,(f-(a.actionStart??0))/30),sit=clamp(a.sitAmount??(a.seated?1:0),0,1);
  const creature=Math.max(0,Math.min(1,a.creatureAmount??0));
  const longArms=["long_arms","hollow"].includes(a.creatureKind)?creature:0;
- const walking=!!a.gait||["walk","run","stairs_up","stairs_down"].includes(a.action),phase=t*(a.actionSpeed||1),lean=clamp(a.bodyLean??(walking?4:a.action==="despair"?12:a.action==="recoil"?-7:0),a.fullBody?-90:-22,a.fullBody?90:22)*Math.PI/180;
+ const walking=!!a.gait||["walk","run","stairs_up","stairs_down"].includes(a.action),phase=t*(a.actionSpeed||1);
+ const waveHand=a.waveHand||(a.action==="wave"?"right":null);
+ const waveTarget=waveHand&&a[waveHand+"Hand"];
+ const waveLean=a.adultAnatomy&&waveTarget&&!a.tracks?.bodyLean&&!a.fullBody&&!walking?
+  (waveHand==="left"?-1:1)*2.7*smooth(clamp((92-waveTarget[1])/65,0,1)):0;
+ const lean=clamp((a.bodyLean??(walking?4:a.action==="despair"?12:a.action==="recoil"?-7:0))+waveLean,a.fullBody?-90:-22,a.fullBody?90:22)*Math.PI/180;
  const standingRise=a.adultAnatomy&&!walking&&!sit&&!a.fullBody&&
   ["idle","wait","listen","look","talk"].includes(a.action||"idle")&&!a.tracks?.hipOffset&&Math.abs(a.hipOffset?.[1]??0)<.3?2.6:0;
  const bob=walking?(a.gait?1.2*(a.gaitWeight??1):2.3*Math.sin(phase*Math.PI*2)**2):0,hip=[a.hipOffset?.[0]??0,104+sit*35+(a.hipOffset?.[1]??0)-bob-standingRise];if(walking&&a.gait&&!sit){let lower=0;for(const side of [-1,1]){const ft=gaitFoot(a,side<0?"left":"right",f);if(!ft||ft.swing)continue;const width=(a.bodyWidth??1)*(a.view==="profile"?.66:a.view==="threeQuarter"?.84:1),dx=ft.local[0]-side*15*width*Math.cos(lean);const reach=Math.sqrt(Math.max(1,100.8**2-dx**2));lower=Math.max(lower,ft.local[1]-hip[1]-side*15*width*Math.sin(lean)-reach);}hip[1]+=Math.min(22,Math.max(0,lower));}
@@ -24,17 +29,33 @@ function bodyGeometry(a,f){
  const standingFront=a.adultAnatomy&&!walking&&!sit&&!a.fullBody&&(!a.view||a.view==="front")
   &&["idle","wait","listen","look","talk"].includes(a.action||"idle");
  for(const side of [-1,1]){
-  const name=side<0?"left":"right",shoulder=transform([side*(28-4*longArms),49+side*3*longArms]);
-  const hand=a[name+"Hand"]||[side*44,117];
-  const controlled=a.occupiedHands?.includes(name)||a.tracks?.[name+"Hand"]||a[name+"WorldTarget"];
+  const name=side<0?"left":"right",hand=a[name+"Hand"]||[side*44,117];
+  const engaged=a.occupiedHands?.includes(name)||a[name+"WorldTarget"];
+  const controlled=engaged||a.tracks?.[name+"Hand"];
+  const armRaise=a.adultAnatomy&&!engaged&&!a.fullBody?smooth(clamp((77-hand[1])/58,0,1)):0;
+  const shoulder=transform([side*(28-4*longArms+2*armRaise),49+side*3*longArms-6*armRaise]);
   const stretch=controlled?0:longArms;
   let handTarget=transform([hand[0]+side*7*stretch,hand[1]+(side<0?36:45)*stretch]);const contact=a[name+"WorldTarget"],weight=clamp(a[name+"ContactWeight"]??0,0,1);if(contact){const local=[(contact[0]-a.x)/(scale*sign),(contact[1]-a.y)/scale];handTarget=handTarget.map((v,i)=>v+(local[i]-v)*weight);}
-  const arm=solveJoint(shoulder,handTarget,39+7*stretch,40+32*stretch,a[name+"ElbowBend"]===1?1:a[name+"ElbowBend"]===-1?-1:-side);
-  if(standingFront&&!controlled&&a.action!=="talk"){
-   const center=(shoulder[0]+arm.end[0])/2,projection=.46+stretch*.39;
+  const explicitBend=a[name+"ElbowBend"];
+  // A raised wrist needs the elbow below and outside the hand. The bend
+  // changes through foreshortening instead of snapping to the other solution.
+  const up=[Math.sin(lean),-Math.cos(lean)];
+  const elevation=(handTarget[0]-shoulder[0])*up[0]+(handTarget[1]-shoulder[1])*up[1];
+  const lift=smooth(clamp((elevation+23)/43,0,1));
+  const bend=explicitBend===1||explicitBend===-1?explicitBend:
+   a.adultAnatomy&&!a.fullBody?side*(2*lift-1):-side;
+  const arm=solveJoint(shoulder,handTarget,39+7*stretch,40+32*stretch,bend);
+  const quietArm=a.adultAnatomy&&!walking&&!sit&&!a.fullBody&&!controlled&&
+   ["idle","wait","listen","look","wave"].includes(a.action||"idle");
+  if(quietArm&&explicitBend!==1&&explicitBend!==-1){
+   const center=(shoulder[0]+arm.end[0])/2,projection=1-(.54-.39*stretch)*(1-smooth(clamp(armRaise*3.5,0,1)));
    arm.joint[0]=center+(arm.joint[0]-center)*projection;
   }
-  arms[name]={start:shoulder,joint:arm.joint,end:arm.end,world:world(arm.end),curl:Math.max(0,Math.min(1,a[name+"FingerCurl"]??(.38+.24*Math.sin(f/37+(side===1?1.4:0))))),grip:a[name+"Grip"]||(a.occupiedHands?.includes(name)?(["read","inspect"].includes(a.action)?"pinch":"grip"):null)||(a.action==="point"&&side===1?"point":(side===1&&["phone","drink","radio","write","receive","offer","open","drive"].includes(a.action)||a.action==="drive"?"grip":"relaxed"))};
+  const waving=!engaged&&a.adultAnatomy&&waveHand===name;
+  const axis=Math.atan2(arm.end[1]-arm.joint[1],arm.end[0]-arm.joint[0]);
+  const palmUp=-Math.PI/2,delta=Math.atan2(Math.sin(palmUp-axis),Math.cos(palmUp-axis));
+  const wristTurn=waving?clamp(delta,-.48,.48)*armRaise:0;
+  arms[name]={start:shoulder,armRaise,wristTurn,palmOpen:waving?armRaise:undefined,joint:arm.joint,end:arm.end,world:world(arm.end),curl:Math.max(0,Math.min(1,a[name+"FingerCurl"]??(.38+.24*Math.sin(f/37+(side===1?1.4:0))))),grip:a[name+"Grip"]||(waving?"open":null)||(a.occupiedHands?.includes(name)?(["read","inspect"].includes(a.action)?"pinch":"grip"):null)||(a.action==="point"&&side===1?"point":(side===1&&["phone","drink","radio","write","receive","offer","open","drive"].includes(a.action)||a.action==="drive"?"grip":"relaxed"))};
   let foot=[...(a[name+"Foot"]||[side*18+sit*25,201])]; 
   if(walking&&!sit&&a.gait){foot=gaitFoot(a,name,f).local;}else if(walking&&!sit){
    const cycle=phase+(side<0?0:.5),step=Math.floor(cycle),u=cycle-step,rate=Math.max(.1,a.actionSpeed||1),start=(a.actionStart??0)+(step-(side<0?0:.5))*30/rate;

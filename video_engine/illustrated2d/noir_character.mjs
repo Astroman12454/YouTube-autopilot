@@ -106,40 +106,46 @@ function drawNoirBody(g,a,c,f,bodyGeometry,faceState,drawHand){
  };
  const offset=(p,n,w)=>[p[0]+n[0]*w,p[1]+n[1]*w];
  const lerp=(p,q,t)=>p.map((v,i)=>v+(q[i]-v)*t);
- const limb=(l,widths,color)=>{
+ const traceLimb=(l,widths)=>{
   const {start,joint,end}=l,n0=normal(start,joint),n1=normal(joint,end);
   const outline=side=>{
    const a=offset(start,n0,widths[0]*side),b=offset(joint,n0,widths[1]*side);
    const c=offset(joint,n1,widths[1]*side),d=offset(end,n1,widths[2]*side);
-   const softB=lerp(b,a,.18),softC=lerp(c,d,.18);
-   return {a,b,c,d,softB,softC};
+   return {a,b,c,d,softB:lerp(b,a,.20),softC:lerp(c,d,.20)};
   };
-  const outer=outline(1),inner=outline(-1),lit=c.lightDirection===1?inner:outer,shade=lit===inner?outer:inner;
-  const fill=g.createLinearGradient(...lit.a,...shade.a);
-  fill.addColorStop(0,color);
-  fill.addColorStop(.55,color);
-  fill.addColorStop(1,dark);
-  g.beginPath();g.moveTo(...outer.a);
-  g.lineTo(...outer.softB);
+  const outer=outline(1),inner=outline(-1);
+  g.moveTo(...outer.a);
+  g.quadraticCurveTo(...lerp(outer.a,outer.b,.42),...outer.softB);
   g.bezierCurveTo(...outer.b,...outer.c,...outer.softC);
-  g.lineTo(...outer.d);
-  g.quadraticCurveTo(...end,...inner.d);
-  g.lineTo(...inner.softC);
-  g.bezierCurveTo(...inner.c,...inner.b,...inner.softB);
-  g.lineTo(...inner.a);
+  g.lineTo(...outer.d);g.quadraticCurveTo(...end,...inner.d);
+  g.lineTo(...inner.softC);g.bezierCurveTo(...inner.c,...inner.b,...inner.softB);
+  g.quadraticCurveTo(...lerp(inner.a,inner.b,.42),...inner.a);
   const cap=lerp(start,joint,-widths[0]*.72/(Math.hypot(joint[0]-start[0],joint[1]-start[1])||1));
   g.quadraticCurveTo(...cap,...outer.a);g.closePath();
-  g.fillStyle=fill;g.fill();
-  line([lerp(lit.a,lit.softB,.24),lit.softB],'#aab2ac24',.7);
-  return n1;
  };
- const arm=(l,name)=>{
-  const sleeveBase=c.wardrobe==='hoodie'?1.12:c.wardrobe==='blouse'?.93:1;
-  const sleeve=sleeveBase*(1-stretch*.22);
-  const n=limb(l,[9.2,7.7,5.8].map(w=>w*sleeve),shirt);
-  const cuff=lerp(l.end,l.joint,.13);
+ const clothLight=(p,q,color)=>{const gr=g.createLinearGradient(...p,...q);gr.addColorStop(0,color);gr.addColorStop(.45,color);gr.addColorStop(1,dark);return gr;};
+ const legFabric=(l)=>{
+  const n=normal(l.start,l.joint),side=c.lightDirection===1?-1:1;
+  g.beginPath();traceLimb(l,[13,9.5,6.8]);
+  g.fillStyle=clothLight(offset(l.start,n,13*side),offset(l.start,n,-13*side),pants);g.fill();
+ };
+ const T=b.transform;
+ const sleeveBase=c.wardrobe==='hoodie'?1.12:c.wardrobe==='blouse'?.93:1;
+ const sleeve=sleeveBase*(1-stretch*.22);
+ const sleeves=Object.entries(b.arms).map(([name,l])=>{
+  // Extend the garment into the chest at its shoulder socket. Only the
+  // fabric overlaps here: the arm and hand anchors keep their rig geometry.
+  const root=lerp(l.start,T([0,44]),.26);
+  const fabric={...l,start:root};
+  const widths=[12.2+1.7*l.armRaise,8.2,5.8].map(w=>w*sleeve);
+  return {name,l,fabric,widths};
+ });
+ const finishSleeve=({l,name})=>{
+  const n=normal(l.joint,l.end),cuff=lerp(l.end,l.joint,.115);
   poly([offset(cuff,n,6*sleeve),offset(l.end,n,5.8*sleeve),offset(l.end,n,-5.8*sleeve),offset(cuff,n,-6*sleeve)],dark);
   line([offset(cuff,n,-4.5*sleeve),offset(cuff,n,4.5*sleeve)],'#aab2ac40',.7);
+  const crease=lerp(l.joint,l.end,.12);
+  line([offset(crease,n,-3.9*sleeve),l.joint,offset(crease,n,3.9*sleeve)],'#19222938',.8);
   if(stretch>.01&&!a.occupiedHands?.includes(name)){
    g.save();const [x,y]=l.end;g.translate(x,y);g.scale(1+stretch*.1,1+stretch*.48);g.translate(-x,-y);
    drawHand(g,l,c,name);g.restore();
@@ -148,26 +154,36 @@ function drawNoirBody(g,a,c,f,bodyGeometry,faceState,drawHand){
  g.save();g.translate(a.x,a.y);g.scale((a.scale??1)*(a.facing===-1?-1:1),a.scale??1);
  if(a.groundShadow!==false){const feet=Object.values(b.legs).map(l=>l.end);g.beginPath();g.ellipse((feet[0][0]+feet[1][0])/2,Math.max(feet[0][1],feet[1][1])+8,30,3,0,0,Math.PI*2);g.fillStyle='#090e1170';g.fill();}
  for(const [name,l] of Object.entries(b.legs)){
-  limb(l,[13,9.5,6.8],pants);const [x,y]=l.end;
+  legFabric(l);const [x,y]=l.end;
   const front=!a.view||a.view==="front"||a.view==="back",direction=front&&name==="left"?-1:1;
   const toe=front?11:16,point=(dx,dy)=>[x+dx*direction,y+dy];
   poly([point(-7,-5),point(6,-5),point(toe-2,0),point(toe,5),point(toe-2,8),point(-8,8)],ink);
   line([point(-6,6),point(toe-2,6)],'#72797980',.9);line([point(1,-3),point(6,1)],'#72797950',.65);
  }
- arm(b.arms.left,'left');
- const T=b.transform;
  const hips=[[-23,101],[-22,115],[-14,124],[-7,123],[0,119],[7,123],[14,124],[22,115],[23,101]].map(T);
  const wool=g.createLinearGradient(...T([-24,104]),...T([25,121]));
  wool.addColorStop(0,mixColor(pants,dark,.55));wool.addColorStop(.55,pants);wool.addColorStop(1,mixColor(pants,'#14181d',.23));
  poly(hips,wool);line([[0,111],[0,119],[-5,124]].map(T),'#14191d77',.75);
 
  const torso=[[-10,34],[-24,39],[-32,48],[-33,57],[-28,77],[-25,99],[-23,111],[21,112],[26,103],[28,79],[33,57],[32,48],[24,39],[10,34]].map(([x,y])=>T([x*(1-.16*stretch),y]));
- const lightSide=c.lightDirection===1?1:-1,bodyGrad=g.createLinearGradient(...T([lightSide*34,48]),...T([-lightSide*33,94]));bodyGrad.addColorStop(0,shirt);bodyGrad.addColorStop(.48,shirt);bodyGrad.addColorStop(1,dark);
- g.beginPath();g.moveTo(...torso[0]);for(let i=1;i<torso.length;i++){const p=torso[i],q=torso[(i+1)%torso.length];g.quadraticCurveTo(...p,(p[0]+q[0])/2,(p[1]+q[1])/2);}g.quadraticCurveTo(...torso[0],...torso[0]);g.closePath();g.fillStyle=bodyGrad;g.fill();
+ const lightSide=c.lightDirection===1?1:-1,bodyGrad=clothLight(T([lightSide*48,38]),T([-lightSide*54,98]),shirt);
+ const traceTorso=()=>{
+  g.moveTo(...torso[0]);
+  for(let i=1;i<torso.length;i++){
+   const p=torso[i],q=torso[(i+1)%torso.length];
+   g.quadraticCurveTo(...p,(p[0]+q[0])/2,(p[1]+q[1])/2);
+  }
+  g.quadraticCurveTo(...torso[0],...torso[0]);g.closePath();
+ };
+ // Use one fill and one light field for the upper garment, including both sleeves.
+ g.beginPath();traceTorso();
+ for(const {fabric,widths} of sleeves)traceLimb(fabric,widths);
+ g.fillStyle=bodyGrad;g.fill();
+ g.beginPath();traceTorso();
  // Fine weave and cloth shading follow the torso transform and stay clipped to its silhouette.
  g.save();g.clip();for(let i=0;i<38;i++){const x=-30+(i%13)*4.8,y=44+Math.floor(i/13)*21;line([[x,y],[x+.6,y+15]].map(T),'#a1a9a215',.32);}for(let i=0;i<8;i++){const y=55+i*6.5;line([[-26,y],[0,y+1.2],[26,y]].map(T),'#12191d20',.38);}g.restore();
  poly([[8,35],[28,41],[35,52],[28,82],[23,111],[3,110],[10,78]].map(([x,y])=>T([-lightSide*x,y])),dark+'42');
- for(const k of [-1,1]){const shoulder=T([k*29,49]),near=T([k*24,54]);line([shoulder,near],dark+'90',1.4);const elbow=b.arms[k<0?'left':'right'].joint;line([[elbow[0]-3,elbow[1]-1],[elbow[0]+2,elbow[1]+1]],'#a1a7a040',.8);}
+ for(const k of [-1,1]){const upper=b.arms[k<0?"left":"right"],seam=lerp(T([k*24,47]),upper.start,.7);line([T([k*23,42]),seam],dark+"48",.75);}
  // The neck is separate from the scaled head, connected to the original clavicle geometry.
  if(c.adultAnatomy){const neck=g.createLinearGradient(-9,19,9,36);neck.addColorStop(0,c.skin||'#a5988b');neck.addColorStop(1,c.shade||'#625952');poly([[-7,20],[-8,32],[-14,39],[0,46],[14,39],[8,32],[7,20]].map(T),neck);poly([[-7,20],[7,20],[7,27],[-6,30]].map(T),'#14191b60');}
  if(c.wardrobe==='hoodie'){poly([[-19,36],[-27,43],[-13,54],[0,61],[13,54],[27,43],[19,36],[0,46]].map(T),dark);line([[-17,40],[0,53],[17,40]].map(T),'#969f963d',1.1);for(const k of [-1,1])line([[k*6,48],[k*8,65],[k*8,76]].map(T),'#9ca39b85',.9);poly([[-22,94],[-13,83],[13,83],[22,94],[19,104],[-19,104]].map(T),dark+'60');}else if(c.wardrobe==='sweater'){for(let i=-18;i<=18;i+=3)line([[i,102],[i,110]].map(T),'#a3aaa042',.55);line([[-15,36],[0,46],[15,36]].map(T),dark,3);}else if(c.wardrobe==='suit'){poly([[-10,34],[0,44],[10,34],[9,75],[-9,75]].map(T),'#9c9e98');poly([[0,44],[-3,50],[0,79],[4,50]].map(T),'#513e41');poly([[-12,35],[-24,43],[-7,70],[-13,78],[-2,108]].map(T),dark);poly([[12,35],[24,43],[7,70],[13,78],[2,108]].map(T),dark);}else if(c.wardrobe==='jacket'){poly([[-12,34],[-18,43],[-4,66],[0,49],[4,66],[18,43],[12,34]].map(T),dark);line([[0,49],[0,109]].map(T),ink,1.2);}else{poly([[-10,34],[0,45],[10,34],[16,43],[0,51],[-16,43]].map(T),dark);line([[-15,42],[0,49],[15,42]].map(T),'#777e794d',.9);}
@@ -175,7 +191,14 @@ function drawNoirBody(g,a,c,f,bodyGeometry,faceState,drawHand){
  for(let i=0;i<5;i++)line([[-23+i,84+i*4],[-14+i,89+i*4]].map(T),'#14191d55',.65);
  for(const k of [-1,1]){line([[k*28,44],[k*22,57],[k*26,70]].map(T),'#aab0a43c',.85);line([[k*24,94],[k*17,102],[k*8,106]].map(T),'#14191d80',.8);}
  if(c.wardrobe==='blouse'||c.wardrobe==='jacket')for(let i=0;i<4;i++){const [x,y]=T([2,63+i*11]);g.beginPath();g.ellipse(x,y,1.15,1.15,0,0,Math.PI*2);g.fillStyle='#858a8060';g.fill();}
- arm(b.arms.right,'right');
+ for(const sleeve of sleeves){
+  const {l,fabric,widths,name}=sleeve;
+  const sign=name==="right"?1:-1,center=T([0,82])[0];
+  if((l.end[0]-center)*sign<21){
+   g.beginPath();traceLimb(fabric,widths);g.fillStyle=bodyGrad;g.fill();
+  }
+  finishSleeve(sleeve);
+ }
  g.save();g.translate(...b.head);g.rotate(b.lean+(a.headTilt||0)*Math.PI/180);if(c.adultAnatomy){g.translate(0,6);g.scale(c.anatomyHeadScale??.59,c.anatomyHeadScale??.59);}drawNoirHead(g,a,c,f,faceState);g.restore();g.restore();
 }
 export {drawNoirHead,drawNoirBody};

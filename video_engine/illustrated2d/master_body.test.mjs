@@ -13,3 +13,29 @@ test('the creature rig lengthens free arms while the shoes maintain the same sup
  assert.deepEqual(creature.legs.right.world,human.legs.right.world);
  assert.deepEqual(creature.legs.left.world,human.legs.left.world);
 });
+
+test('both arms lift with the elbow below the wrist, while the wrist tracks stay smooth',()=>{
+ for(const side of ['left','right']){
+  const sign=side==='left'?-1:1;
+  const base={x:120,y:300,scale:1.6,adultAnatomy:true,action:'wave',waveHand:side};
+  let previous;
+  for(let i=0;i<=40;i++){
+   const a={...base,[side+'Hand']:[sign*(37+i*.49),122-i*2.65]};
+   const arm=bodyGeometry(a,i).arms[side];
+   if(previous)assert.ok(dist(arm.joint,previous.joint)<8);
+   previous=arm;
+  }
+  assert.ok(previous.joint[1]>previous.end[1]+18);
+  assert.ok(sign*(previous.joint[0]-previous.start[0])>0);
+  assert.ok(Math.abs(previous.wristTurn)<=.48);
+  assert.equal(previous.grip,'open');
+ }
+});
+
+test('shoulder compensation preserves a reachable locked contact',()=>{
+ const base={x:120,y:300,scale:1.6,adultAnatomy:true,facing:-1,action:'phone'};
+ const target=[60,342];
+ const b=bodyGeometry({...base,rightWorldTarget:target,rightContactWeight:1},23);
+ assert.ok(dist(b.arms.right.world,target)<1e-6);
+ assert.equal(b.arms.right.armRaise,0);
+});
