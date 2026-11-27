@@ -1,0 +1,35 @@
+{
+  "id": "orynax-scp-087-the-stairwell",
+  "confirm": "INICIAR",
+  "publish": false,
+  "lines": [
+    {
+      "text": "A child is crying somewhere below you. You go down a flight. The crying is exactly as far away as it was before.",
+      "frames": 247
+    },
+    {
+      "text": "It started with a plain door on a college campus. Behind it, there was a concrete staircase with no lights.",
+      "frames": 216
+    },
+    {
+      "text": "You lift your flashlight. It lights the next few steps. Beyond them, even the beam seems to disappear.",
+      "frames": 221
+    },
+    {
+      "text": "At each landing the stairs double back. You go down another flight. The crying doesn't get any louder.",
+      "frames": 209
+    },
+    {
+      "text": "You stop walking. The sound continues. Then your beam catches something pale, just above the landing.",
+      "frames": 213
+    },
+    {
+      "text": "It's a face. There are no pupils. No mouth. It hangs there, looking up at you.",
+      "frames": 184
+    },
+    {
+      "text": "You back away. The face stays where it is. Somewhere below it, the child is still crying.",
+      "frames": 212
+    }
+  ]
+}
