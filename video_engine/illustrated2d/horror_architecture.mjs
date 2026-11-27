@@ -200,12 +200,42 @@ function horrorArchitecture({R,P,E}){
    const px=x+w*(.07+(i*9%82)/100),py=y+h-12-(i*5%34);
    return P(`M${px} ${py}l${2+i%7} -${2+i%5}`,"none",i%2?"#aaa08758":"#151a1e70",.65);
   }).join("");
+ const porch=()=>{
+  const siding=Array.from({length:18},(_,i)=>{
+   const y=124+i*34;
+   return P(`M49 ${y}H528`,"none","#141c22",2)+P(`M49 ${y+2}H528`,"none","#83918a53",.9);
+  }).join("");
+  return R(0,0,576,715,"url(#street-sky)")
+   +P("M0 735L185 619H512L576 719V1024H0Z","url(#concrete-floor)")
+   +R(44,105,488,550,"url(#wall-return)")+siding
+   +P("M10 140L290 34L565 142L550 163L290 61L24 158Z","#252b2d")
+   +P("M26 151L290 55L550 151","none","#696c62",3)
+   +R(183,170,214,485,"#151d22",4)+R(191,180,198,466,"url(#wood)")
+   +R(201,193,178,197,"#303a3d")+R(201,406,178,229,"#35342d")
+   +P("M202 389H378M203 628H377","none","#9a8d7656",2)
+   +E(356,429,5,6,"#8e8b74")
+   +R(67,251,98,173,"#111b22")+R(75,260,82,150,"url(#night-pane)")
+   +P("M116 260V410M76 333H156","none","#1a2326",4)
+   +R(416,252,84,145,"#171f23")+R(423,260,70,126,"url(#night-pane)")
+   +R(456,260,4,127,"#263239")+R(424,319,69,4,"#263239")
+   +P("M29 665H547L569 698H5Z","#5b5b52")
+   +P("M5 698H569V723H5Z","#373e3e")
+   +P("M5 722H569L576 760H0Z","#4d514a")
+   +P("M0 760H576V773H0Z","#30373c")
+   +P("M16 169V710M555 169V710","none","#202a30",19)
+   +P("M9 170V710M548 170V710","none","#8485785a",3)
+   +R(403,184,22,42,"#1a2226",3)+R(407,189,14,29,"#b39362",2)
+   +E(414,218,128,156,"url(#lamp-pool)")
+   +E(316,723,135,36,"url(#threshold-spill)")
+   +P("M202 672H395L418 704H176Z","#342b2e","#65544a",2)
+   +P("M192 696H402","none","#a18a745e",1.1);
+ };
  const foreground=(side)=>{
   const s=side==="right"?`<g transform="translate(576 0) scale(-1 1)">`:"<g>";
   return s+P("M0 0H62L45 108L36 779L62 1024H0Z","#0e151c")
    +P("M60 0L45 114L35 780L62 1024L53 1024L28 780L36 112L51 0Z","#6f686250")
    +P("M0 714L26 692V781L0 806Z","#1a2025")+"</g>";
  };
- return {defs,floor,architecture,framedWindow,runner,hallRecess,entryDetail,closetDepth,bedroomDetail,loungeDetail,studyDetail,street,basement,attic,dampPlaster,doorWear,foreground};
+ return {defs,floor,architecture,framedWindow,runner,hallRecess,entryDetail,closetDepth,bedroomDetail,loungeDetail,studyDetail,street,basement,attic,porch,dampPlaster,doorWear,foreground};
 }
 export {horrorArchitecture};

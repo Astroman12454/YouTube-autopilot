@@ -4,11 +4,12 @@ const SURFACES={
  set_horror_closet:{glass:[[44,135,71,102],[122,135,71,102],[44,243,71,89],[122,243,71,89]],curtains:[[21,112,32,243,1]]},
  set_horror_basement:{spill:[299,711,152,37]},
  set_horror_attic:{glass:[[207,350,80,91],[293,350,80,91],[207,447,80,78],[293,447,80,78]]},
- set_horror_hall:{spill:[289,652,118,43]},
+ set_horror_hall:{spill:[289,652,118,43],clock:[511,128,22]},
+ set_horror_porch:{glass:[[75,260,39,72],[119,260,38,72],[75,337,39,73],[119,337,38,73],[423,260,32,58],[461,260,33,58]],wetFloor:[0,773,576,251]},
  set_horror_entry:{spill:[290,652,111,31]},
  set_horror_study:{glass:[[357,162,73,88],[435,162,82,88],[357,256,73,94],[435,256,82,94]]},
- set_horror_living_room:{glass:[[344,148,91,117],[442,148,90,117],[344,271,91,103],[442,271,90,103]],screen:[382,468,153,84]},
- set_horror_kitchen:{glass:[[417,157,56,151],[477,157,53,151]],steel:[15,485,546,25]},
+ set_horror_living_room:{glass:[[344,148,91,117],[442,148,90,117],[344,271,91,103],[442,271,90,103]],curtains:[[526,131,34,249,1]],screen:[382,468,153,84]},
+ set_horror_kitchen:{glass:[[417,157,56,151],[477,157,53,151]],steel:[15,485,546,25],drip:[143,455,480]},
  set_horror_bathroom:{glass:[],mirror:[303,203,224,387],steel:[293,603,248,30]},
  set_horror_train:{glass:[[38,222,67,156],[119,222,56,156],[401,222,67,156],[472,222,66,156],[220,215,57,175],[299,215,57,175]],train:true},
  set_horror_train_dark:{glass:[[38,222,67,156],[119,222,56,156],[401,222,67,156],[472,222,66,156],[220,215,57,175],[299,215,57,175]],train:true},
@@ -29,16 +30,29 @@ function surfaceState(line){
  else if(/\b(?:train|carriage) (?:moves?|moved|pulls? away|pulled away|speeds? up|sped up|rolls?|rolled)\b/i.test(t))out.trainMoving=true;
  if(/\b(?:tv|television) (?:turns?|turned|switches?|switched) off\b/i.test(t))out.screenOn=false;
  else if(/\b(?:tv|television) (?:turns?|turned|switches?|switched) on\b/i.test(t))out.screenOn=true;
+ if(/\b(?:faucet|tap) (?:stops?|stopped) dripping\b|\b(?:no |without )dripping\b/i.test(t))out.drip=false;
+ else if(/\b(?:faucet|tap) (?:drips?|dripped|is dripping|keeps dripping|starts dripping)\b/i.test(t)
+    &&!/\b(?:might|could|imagines?|never|doesn't)\b/i.test(t))out.drip=true;
  return out;
 }
 function mergeSurfaceState(old={},next={}){
  if(next.disabled)return {...old,disabled:true};
  const state={...old,...next,disabled:false};
- for(const k of ['rain','trainMoving','screenOn'])if(state[k]!==undefined&&typeof state[k]!=='boolean')throw Error('Invalid surface state '+k);
+ for(const k of ['rain','trainMoving','screenOn','drip'])if(state[k]!==undefined&&typeof state[k]!=='boolean')throw Error('Invalid surface state '+k);
  if(state.wind!==undefined&&(!Number.isFinite(state.wind)||state.wind<0||state.wind>1))throw Error('Invalid wind strength');
  return state;
 }
 function rectClip(g,r,fn){g.save();g.beginPath();g.rect(...r);g.clip();fn(...r);g.restore();}
+const DRIP_PERIOD=39,DRIP_LAND=13;
+function surfaceDripEvents(asset,state,first,last){
+ const drip=SURFACES[asset]?.drip;
+ if(!drip||!state.drip||state.disabled)return [];
+ const out=[],start=first+mod(DRIP_LAND-first,DRIP_PERIOD);
+ for(let frame=start;frame<=last;frame+=DRIP_PERIOD){
+  out.push({type:"rain_drop",frame,gain:.45,source:"kitchen_faucet",pan:(drip[0]-288)/360});
+ }
+ return out;
+}
 function drawSurfaceLife(g,asset,f,state={},lightLevel=1){
  const profile=SURFACES[asset];if(!profile||state.disabled||!Number.isFinite(f))return;
  const t=f/30,level=clamp(lightLevel,.05,1.2);
@@ -49,6 +63,35 @@ function drawSurfaceLife(g,asset,f,state={},lightLevel=1){
   if(state.rain){for(let j=0;j<13;j++){const u=hash(i*21+j),px=x+u*w,py=y+mod(t*(13+hash(j+50)*34)+hash(j+71)*h,h);const len=4+hash(j+23)*16;g.strokeStyle='rgba(153,186,201,.25)';g.lineWidth=.7;g.beginPath();g.moveTo(px,py);g.quadraticCurveTo(px+.7,py+len*.55,px-.3,py+len);g.stroke();g.fillStyle='rgba(191,212,218,.27)';g.beginPath();g.ellipse(px-.3,py+len,.8,1.8,0,0,Math.PI*2);g.fill();}}
   const u=(1+Math.sin(t*.43+i*.65))/2,cx=x+w*(.1+.8*u),gr=g.createLinearGradient(cx-w*.32,y,cx+w*.3,y+h*.15);gr.addColorStop(0,'rgba(155,185,195,0)');gr.addColorStop(.5,'rgba(155,185,195,'+(.055*level)+')');gr.addColorStop(1,'rgba(155,185,195,0)');g.fillStyle=gr;g.fillRect(x,y,w,h);
  });
+ if(profile.clock){
+  const [x,y,r]=profile.clock;
+  g.save();g.translate(x,y);
+  for(let i=0;i<12;i++){
+   const a=i*Math.PI/6;
+   g.fillStyle=i%3?"rgba(160,163,147,.35)":"rgba(191,189,167,.7)";
+   g.beginPath();g.ellipse(Math.sin(a)*r*.82,-Math.cos(a)*r*.82,i%3?1:1.5,i%3?1:1.5,0,0,Math.PI*2);g.fill();
+  }
+  const needle=(fraction,len,color,width)=>{
+   const a=fraction*Math.PI*2;g.beginPath();g.moveTo(0,0);g.lineTo(Math.sin(a)*r*len,-Math.cos(a)*r*len);
+   g.lineWidth=width;g.strokeStyle=color;g.stroke();
+  };
+  needle(.87+t/43200,.47,"#807869",1.8);
+  needle(.22+t/3600,.65,"#a9a28e",1.4);
+  needle(.47+Math.floor(t)/60,.76,"#ad876f",1);
+  g.restore();
+ }
+ if(profile.drip&&state.drip){
+  const [x,y,basin]=profile.drip,phase=mod(f,DRIP_PERIOD);
+  if(phase<DRIP_LAND){
+   const u=phase/DRIP_LAND;
+   g.fillStyle=`rgba(189,212,217,${.48*level})`;g.beginPath();
+   g.ellipse(x,y+(basin-y)*u*u,1.3,2.3+u,0,0,Math.PI*2);g.fill();
+  }else if(phase<DRIP_LAND+10){
+   const u=(phase-DRIP_LAND)/10;
+   g.strokeStyle=`rgba(174,201,208,${.50*level*(1-u)})`;g.lineWidth=1;g.beginPath();
+   g.ellipse(x,basin,2+u*11,1+u*2.7,0,0,Math.PI*2);g.stroke();
+  }
+ }
  if(profile.spill){
   const [x,y,rx,ry]=profile.spill,variation=.88+.12*Math.sin(t*.71);
   g.save();g.translate(x,y);g.scale(rx,ry);
@@ -76,4 +119,4 @@ function surfaceReflection(asset,state={}){
  if(asset==='set_horror_street'&&state.rain)return {rect:[0,705,576,319],opacity:.15,compression:.30};
  return null;
 }
-export {SURFACES,surfaceState,mergeSurfaceState,drawSurfaceLife,surfaceReflection};
+export {SURFACES,surfaceState,mergeSurfaceState,drawSurfaceLife,surfaceReflection,surfaceDripEvents};

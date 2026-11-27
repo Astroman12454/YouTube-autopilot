@@ -38,7 +38,7 @@ function horrorStages(lib){
  const bedside=E(285,645,49,12,"url(#contact-shadow)")+R(246,520,77,121,"#171e22",3)+R(251,527,67,30,"#454b4a")+R(253,562,63,64,"#333c40")+E(285,543,3,3,"#93948a")+R(281,459,5,62,"#555b5a")+P("M264 441H302L313 473H254Z","#525854")+R(266,470,35,3,"#93948a")+P("M38 508Q83 501 114 523T235 518M42 555Q97 568 155 550T233 564","none","#74838b33",1.3);
  set("horror_bedroom",wall(3)+window+bed+cabinet+bedside+architecture.bedroomDetail);
  lib.sets.horror_bedroom.focus.window=[117,250,1.85];
- const hallTrim=R(0,614,576,7,"#535b592c")+R(8,81,12,530,"#172024")+R(556,81,12,530,"#172024")+R(8,350,22,44,"#394347",2)+R(12,359,12,23,"#a6aba1",2)+R(16,362,4,14,"#586260");
+ const hallTrim=E(511,128,31,31,"#11181c")+E(511,128,26,26,"#474a45")+E(511,128,23,23,"#272e2e")+R(0,614,576,7,"#535b592c")+R(8,81,12,530,"#172024")+R(556,81,12,530,"#172024")+R(8,350,22,44,"#394347",2)+R(12,359,12,23,"#a6aba1",2)+R(16,362,4,14,"#586260");
  set("horror_hall",hall+hallTrim,[],["left","right"]);
  lib.sets.horror_hall.focus.doorway=[288,393,1.8];
  // Wardrobe opening stays on a flat frontal plane; only the door surface moves.
@@ -84,19 +84,21 @@ function horrorStages(lib){
  set("horror_living_room",lounge,[],["left","right"]);lib.sets.horror_living_room.focus.window=[437,270,1.75];lib.sets.horror_living_room.focus.television=[455,510,2.2];
  const tiles=R(0,200,576,449,"url(#ceramic)")+Array.from({length:13},(_,i)=>R(i*48,200,1,449,"#222e32")).join("")+Array.from({length:10},(_,i)=>R(0,200+i*48,576,1,"#222e32")).join("");
  const kitchen=wall(41,"tile")+tiles+R(24,153,242,159,"url(#wood)",3)+R(29,160,111,143,"url(#wood)")+R(148,160,111,143,"url(#wood)")+bevel(29,160,111,143)+bevel(148,160,111,143)+R(130,222,4,28,"#848c84")+R(153,222,4,28,"#848c84")+R(15,485,546,25,"url(#steel)",2)+R(15,485,546,2,"#c1c6bc65")+R(19,507,537,5,"#10191c75")+R(19,512,537,127,"url(#wood)")+R(178,512,3,127,"#161d20")+R(350,512,3,127,"#161d20")+R(379,525,154,90,"#202b30")+R(392,543,128,58,"url(#glass)")+R(400,532,110,5,"#8b9491")+R(63,474,112,11,"#28343a",3)+P("M107 474V445Q107 424 125 424Q143 424 143 445V455","none","#a0aaa4",5)+R(410,150,127,165,"#131c21")+R(417,157,113,151,"url(#glass)")+R(473,157,4,151,"#26343b");
- set("horror_kitchen",kitchen,[],["left","right"]);lib.sets.horror_kitchen.focus.sink=[122,465,2.4];lib.sets.horror_kitchen.focus.window=[473,231,2.05];
+ set("horror_kitchen",kitchen,[],["left","right"]);lib.sets.horror_kitchen.focus.sink=[122,465,2.4];lib.sets.horror_kitchen.focus.faucet=[143,467,4.4];lib.sets.horror_kitchen.focus.window=[473,231,2.05];
  const street=architecture.street();
  set("horror_street",street,[],["left","right"]);lib.sets.horror_street.focus.lamp=[140,245,1.65];
  set("horror_basement",architecture.basement()+architecture.dampPlaster(368,345,96,312));
  lib.sets.horror_basement.focus.doorway=[292,467,1.85];
  set("horror_attic",architecture.attic());
  lib.sets.horror_attic.focus.window=[290,430,1.8];
+ set("horror_porch",architecture.porch(),[],["left","right"]);
+ lib.sets.horror_porch.focus.doorway=[292,406,1.65];
  for(const [id,side,focus] of [
   ["horror_hall","left","doorway"],["horror_entry","left","threshold"],
   ["horror_bedroom","right","window"],["horror_closet","left","closet"],
   ["horror_living_room","left","window"],["horror_study","right",null],
   ["horror_stairs","left",null],["horror_bathroom","right","mirror"],
-  ["horror_kitchen","left","window"],["horror_basement","right","doorway"],["horror_attic","left","window"]
+  ["horror_kitchen","left","window"],["horror_basement","right","doorway"],["horror_attic","left","window"],["horror_porch","right","doorway"]
  ]){
   const stage=lib.sets[id],asset=id+"_foreground";
   put(asset,576,1024,architecture.foreground(side));
@@ -104,8 +106,14 @@ function horrorStages(lib){
   if(focus)stage.suspenseFocus=focus;
  }
  lib.sets.horror_entry.focus.threshold=[289,613,2];
+ lib.sets.horror_entry.focus.front_door=[289,394,1.6];
+ lib.sets.horror_entry.houseDoor={id:"house_front_door",focus:"front_door",x:188,y:135,w:204,h:507,
+  open:0,material:"oak",interior:"#101920",color:"#403e36",panel:"#35332d",warmSpill:true,depth:-5};
+ lib.sets.horror_hall.houseDoor={id:"house_hall_door",focus:"doorway",x:219,y:162,w:138,h:480,
+  open:.84,material:"oak",recess:true,color:"#3f413b",panel:"#333833",depth:-5};
  // Keep sound and light anchored to the visible source, even across a cut.
  const coordinates={
+  horror_porch:{fixture:[415,207],door:[356,429],wall:[470,390]},
   horror_hall:{fixture:[288,64],door:[290,455],wall:[93,353]},
   horror_entry:{fixture:[490,239],door:[357,445],wall:[103,338]},
   horror_basement:{fixture:[295,163],door:[294,465],wall:[423,385],pipe:[447,181]},
@@ -142,7 +150,8 @@ function horrorStages(lib){
   horror_kitchen:{ground:726,scale:1.87,x:[116,288,460]},
   horror_street:{ground:773,scale:1.52,x:[116,288,460]},
   horror_basement:{ground:738,scale:1.83,x:[116,288,460]},
-  horror_attic:{ground:737,scale:1.63,x:[116,288,460]}
+  horror_attic:{ground:737,scale:1.63,x:[116,288,460]},
+  horror_porch:{ground:761,scale:1.72,x:[116,288,460]}
  };
  for(const [id,q] of Object.entries(calibrated)){
   const st=lib.sets[id];if(!st)throw Error("Missing calibrated set "+id);

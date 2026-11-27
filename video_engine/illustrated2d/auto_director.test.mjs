@@ -79,3 +79,32 @@ test('described room noises and fixture flicker compile to distinct positioned c
  assert.ok(buzz.frame>90&&buzz.pan>scratch.pan);
  assert.deepEqual(project.shots.find(shot=>shot.a>=90).practicalMotion.source[0][1],[490,239]);
 });
+
+test('noir directs an opening house door, preserves it across cuts, and closes it with a latch',()=>{
+ const art=buildCatalog(),stages=buildStageCatalog();
+ const {plan}=directNarrative({id:'house-doors',visualStyle:'noir',cast:{a:'analyst'},lines:[
+  {text:'You wait at the front door.',intent:'wait',subject:'a',stage:'horror_entry',frames:60},
+  {text:'The front door inches open.',subject:'a',frames:90},
+  {text:'You wait another moment.',subject:'a',intent:'wait',frames:45},
+  {text:'The door swings shut.',subject:'a',frames:90}
+ ]},art,stages);
+ assert.equal(plan.beats[1].shots.at(-1).role,'house_door');
+ const {project}=compileFilm(plan,art,stages);
+ const door=i=>project.sets['beat_'+i].layers.find(l=>l.id==='house_front_door');
+ assert.equal(door(1).tracks.open[0].v,0);
+ assert.equal(door(2).open,.84);
+ assert.equal(door(3).tracks.open[0].v,.84);
+ assert.equal(door(3).tracks.open.at(-1).v,0);
+ assert.ok(project.events.some(e=>e.type==='latch'&&e.source==='house_front_door'));
+});
+
+test('a kitchen drip lands on a continuous clock and stops when the tap stops',()=>{
+ const art=buildCatalog(),stages=buildStageCatalog();
+ const {plan}=directNarrative({id:'sink',visualStyle:'noir',cast:{a:'analyst'},lines:[
+  {text:'The faucet drips.',stage:'horror_kitchen',subject:'a',frames:68},
+  {text:'You listen.',intent:'wait',subject:'a',frames:52},
+  {text:'The faucet stops dripping.',subject:'a',frames:50}
+ ]},art,stages);
+ const {project}=compileFilm(plan,art,stages);
+ assert.deepEqual(project.events.filter(e=>e.source==='kitchen_faucet').map(e=>e.frame),[13,52,91]);
+});

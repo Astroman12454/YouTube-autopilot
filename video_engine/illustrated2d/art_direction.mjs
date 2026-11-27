@@ -10,8 +10,8 @@ function artProfiles(){
 
 function lightingFor(stage,override){
  if(stage.startsWith('horror_')){
- const sources={horror_bedroom:[117,230],horror_closet:[117,230],horror_hall:[289,643],horror_entry:[489,247],horror_study:[433,244],horror_stairs:[408,180],horror_bathroom:[415,157],horror_platform:[288,108],horror_train:[288,157],horror_train_dark:[288,157],horror_living_room:[437,270],horror_kitchen:[473,231],horror_basement:[295,163],horror_attic:[289,430],horror_street:[143,201]};
- const source=sources[stage]||[118,170],warm=["horror_hall","horror_entry","horror_street","horror_basement"].includes(stage);
+ const sources={horror_bedroom:[117,230],horror_closet:[117,230],horror_hall:[289,643],horror_entry:[489,247],horror_study:[433,244],horror_stairs:[408,180],horror_bathroom:[415,157],horror_platform:[288,108],horror_train:[288,157],horror_train_dark:[288,157],horror_living_room:[437,270],horror_kitchen:[473,231],horror_basement:[295,163],horror_attic:[289,430],horror_porch:[415,207],horror_street:[143,201]};
+ const source=sources[stage]||[118,170],warm=["horror_hall","horror_entry","horror_street","horror_basement","horror_porch"].includes(stage);
  return {key:warm?'#c6b6a0':'#a5b9c1',fill:'#222b32',strength:.23,direction:source[0]<288?-1:1,ambient:.07,shadowSource:source,shadowStrength:.27,dynamicLight:{source,strength:.24,radius:400},...(override||{})};
  }
  const moods={study:{key:"#ffe6b8",fill:"#658ca5",strength:.19,direction:-1,ambient:.10},bedroom:{key:"#e9c59e",fill:"#547ba4",strength:.13,direction:1,ambient:.13},interview:{key:"#e2f2f6",fill:"#7298ac",strength:.20,direction:-1,ambient:.08},hallway:{key:"#f5e5bc",fill:"#8295a6",strength:.17,direction:1,ambient:.08},street:{key:"#efc98b",fill:"#59799e",strength:.18,direction:-1,ambient:.14},city_day:{key:"#fff2c9",fill:"#91bfcd",strength:.24,direction:-1,ambient:.04},city_night:{key:"#f3d99f",fill:"#536d9e",strength:.18,direction:1,ambient:.14},market:{key:"#f7f7e8",fill:"#9bbfc8",strength:.19,direction:-1,ambient:.04},default:{key:"#fff0d6",fill:"#829bac",strength:.15,direction:-1,ambient:.05}};

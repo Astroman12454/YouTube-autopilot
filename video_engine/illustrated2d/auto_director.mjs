@@ -1,3 +1,4 @@
+import {inferHouseDoor} from './house_motion.mjs';
 import {inferRoomNoise,directRoomNoise,directUneasyPair} from './dread_direction.mjs';
 import {directCreatureReveal} from './uncanny_direction.mjs';
 import {sceneChoice,sceneCoverage} from './scene_direction.mjs';
@@ -73,8 +74,10 @@ function directNarrative(script,art,stages){
   const candidate=line.creatureReveal||script.visualStyle==="noir"
    ?directCreatureReveal(line,line.subject||line.actors?.[0]?.id,resolveWordCue):null;
   const roomNoise=script.visualStyle==="noir"?inferRoomNoise(line):null;
+  const houseDoorMotion=script.visualStyle==="noir"?inferHouseDoor(line,stage):null;
+  const surfaces=["noir","horror"].includes(script.visualStyle)?surfaceState(line):null;
   const practicalCue=["noir","horror"].includes(script.visualStyle)||line.practicalMotion?inferPractical(line):null;
-  const intent=line.intent||inferIntent(line.text)||(candidate?"reaction":roomNoise||practicalCue?(line.subject||line.actors?.length?"reaction":"establish"):null);require(allowed.has(intent),"Unsupported or ambiguous visual intent at sentence "+i+": "+line.text);
+  const intent=line.intent||inferIntent(line.text)||(candidate?"reaction":roomNoise||practicalCue||houseDoorMotion||surfaces?.drip!==undefined&&stage.background==="set_horror_kitchen"?(line.subject||line.actors?.length?"reaction":"establish"):null);require(allowed.has(intent),"Unsupported or ambiguous visual intent at sentence "+i+": "+line.text);
   const location=scene.location,scope=narrativeLocation(location,line.narrativeVisual),existing=locations.get(scope)||{},used=new Set(),actors=[],props=[],sounds=[];
   const explicit=line.actors||[];const primary=line.subject||explicit[0]?.id;const secondary=line.other||explicit[1]?.id;
   const graphic=["diagram","inventory","decision","objectives","timeline","schematic","sequence","decision_tree","branch_compare","countdown","progress","consequences"].includes(intent);
@@ -178,6 +181,25 @@ function directNarrative(script,art,stages){
     {frames:n-cut,focus:subject,framing:["long_arms","hollow"].includes(creatureReveal.kind)?"full":"portrait",movement:"push",follow:true,role:"uncanny_reveal"}];
    previousShot=subject+"/"+shots[1].framing;
   }
+  if(houseDoorMotion&&!line.cameraSequence&&line.montage!==false&&!insert&&!line.actionSequence&&!line.groupPerformance
+    &&["establish","look","reaction","wait"].includes(intent)){
+   const view=stage.houseDoor.focus,doorShot={focus:view,framing:"full",movement:"push",role:"house_door",...(a?{pointOfView:a.id}:{})};
+   if(a&&!a.lookAt)a.lookAt=stage.focus[view].slice(0,2);
+   if(a&&n>=64){
+    const cut=Math.round(n*.23);
+    shots=[{focus:a.id,framing:"portrait",frames:cut,movement:"hold",follow:true,role:"look_setup"},
+     {...doorShot,frames:n-cut}];
+   }else shots=[{...doorShot,frames:n}];
+   previousShot=view+"/full";
+  }
+  if(surfaces?.drip===true&&stage.focus.faucet&&!line.cameraSequence&&line.montage!==false&&!insert
+     &&["establish","look","reaction","wait"].includes(intent)&&!line.actionSequence){
+   const detail={focus:"faucet",movement:"hold",role:"house_detail",...(a?{pointOfView:a.id}:{})};
+   const cut=a&&n>=61?Math.max(39,Math.min(n-21,Math.round(n*.6))):n;
+   shots=[{...detail,frames:cut}];
+   if(cut<n)shots.push({focus:a.id,framing:"portrait",frames:n-cut,movement:"hold",follow:true,role:"reaction"});
+   previousShot=shots.at(-1).focus+"/"+(shots.at(-1).framing||"");
+  }
   const strangeSound=directRoomNoise(line,roomNoise,stage,n,resolveWordCue,sounds);
   if(strangeSound){
    sounds.push(strangeSound);
@@ -187,7 +209,7 @@ function directNarrative(script,art,stages){
    }
   }
   if(script.visualStyle==="noir")directUneasyPair(line,actors,primary,secondary);
-  beats.push({frames:n,stage:selectedStage,location,...(creatureReveal?{creatureReveal}:{}),...(['noir','horror'].includes(script.visualStyle)?{surfaceState:surfaceState(line)}:{}),...(practicalMotion?{practicalMotion}:{}),...(line.narrativeVisual?{narrativeVisual:line.narrativeVisual}:{}),actors,...visualContext,...narrativeTreatment(line,rhythm,visualContext),...(recipe?.physics?{objectPhysics:recipe.physics}:{}),...(line.atmosphere?{atmosphere:line.atmosphere}:{}),...(line.travel?{travel:line.travel}:{}),...(line.objectPhysics?{objectPhysics:line.objectPhysics}:{}),...(line.furnitureMoves?{furnitureMoves:line.furnitureMoves}:{}),...(line.doors?{doors:line.doors}:{}),...(line.groupMotion?{groupMotion:line.groupMotion}:{}),...(line.objectActions?{objectActions:line.objectActions}:{}),props:[...props,...(line.mechanisms||[])],sounds,shots,transfers,...((watchingTV||line.screenStates)?{screenStates:{...(watchingTV?{television:{on:true}}:{}),...(line.screenStates||{})}}:{}),...(line.stageMotion===false?{stageMotion:false}:{}),...(line.forget?{forget:line.forget}:{}),...(line.mechanismCommands?{mechanismCommands:line.mechanismCommands}:{}),obstacles:line.obstacles||[],...(line.pairActions?{pairActions:line.pairActions}:{}),...(line.environment?{environment:line.environment}:{}),...(line.groupPerformance?{groupPerformance:line.groupPerformance}:{}),...(line.emotionalEvents?{emotionalEvents:line.emotionalEvents}:{}),...(line.scenarioState?{scenarioState:line.scenarioState}:{}),...(line.scenarioMeter?{scenarioMeter:line.scenarioMeter}:{}),...(line.scenarioHUD?{scenarioHUD:line.scenarioHUD}:{}),...(line.parallax?{parallax:line.parallax}:{}),...((line.depthSettings||intent==="conversation"&&!line.groupMotion&&!line.actionSequence&&!line.groupPerformance&&!line.pairActions)?{depthSettings:{...(intent==="conversation"?{sortActors:true,attachProps:true}:{}),...(line.depthSettings||{})}}:{}),...(line.perspective?{perspective:line.perspective}:{}),...(line.audio?{audio:line.audio}:{}),...(line.lighting?{lighting:line.lighting}:{})});
+  beats.push({frames:n,stage:selectedStage,location,...(houseDoorMotion?{houseDoorMotion}:{}),...(creatureReveal?{creatureReveal}:{}),...(surfaces?{surfaceState:surfaces}:{}),...(practicalMotion?{practicalMotion}:{}),...(line.narrativeVisual?{narrativeVisual:line.narrativeVisual}:{}),actors,...visualContext,...narrativeTreatment(line,rhythm,visualContext),...(recipe?.physics?{objectPhysics:recipe.physics}:{}),...(line.atmosphere?{atmosphere:line.atmosphere}:{}),...(line.travel?{travel:line.travel}:{}),...(line.objectPhysics?{objectPhysics:line.objectPhysics}:{}),...(line.furnitureMoves?{furnitureMoves:line.furnitureMoves}:{}),...(line.doors?{doors:line.doors}:{}),...(line.groupMotion?{groupMotion:line.groupMotion}:{}),...(line.objectActions?{objectActions:line.objectActions}:{}),props:[...props,...(line.mechanisms||[])],sounds,shots,transfers,...((watchingTV||line.screenStates)?{screenStates:{...(watchingTV?{television:{on:true}}:{}),...(line.screenStates||{})}}:{}),...(line.stageMotion===false?{stageMotion:false}:{}),...(line.forget?{forget:line.forget}:{}),...(line.mechanismCommands?{mechanismCommands:line.mechanismCommands}:{}),obstacles:line.obstacles||[],...(line.pairActions?{pairActions:line.pairActions}:{}),...(line.environment?{environment:line.environment}:{}),...(line.groupPerformance?{groupPerformance:line.groupPerformance}:{}),...(line.emotionalEvents?{emotionalEvents:line.emotionalEvents}:{}),...(line.scenarioState?{scenarioState:line.scenarioState}:{}),...(line.scenarioMeter?{scenarioMeter:line.scenarioMeter}:{}),...(line.scenarioHUD?{scenarioHUD:line.scenarioHUD}:{}),...(line.parallax?{parallax:line.parallax}:{}),...((line.depthSettings||intent==="conversation"&&!line.groupMotion&&!line.actionSequence&&!line.groupPerformance&&!line.pairActions)?{depthSettings:{...(intent==="conversation"?{sortActors:true,attachProps:true}:{}),...(line.depthSettings||{})}}:{}),...(line.perspective?{perspective:line.perspective}:{}),...(line.audio?{audio:line.audio}:{}),...(line.lighting?{lighting:line.lighting}:{})});
   coverage.push({sentence:i,text:line.text,from:cursor,to:cursor+n-1,intent,stage:selectedStage,stageReason:scene.reason,coverageReason:directed.reason,...(creatureReveal?{creatureReveal}:{}),actors:actors.map(x=>x.id),assets:props.map(x=>x.asset),sounds:sounds.map(x=>x.type),shots:shots.length,recipe:recipe?intent:null,derivedAtmosphere:!!visualContext.atmosphere,derivedMood:visualContext.audio?.mood||null,physics:!!recipe?.physics,wordChoreography,wordClock:line.wordClock?{confirmed:line.wordClock.filter(q=>q.confirmed).length,total:line.wordClock.length,actionFrame:line.actionWord!==undefined?resolveWordCue(line,line.actionWord):null}:null,rhythm,cutFrames:shots.slice(0,-1).map((_,j)=>shots.slice(0,j+1).reduce((sum,v)=>sum+v.frames,0))});cursor+=n;
  }
  return {plan:{id:script.id,cast,characterProfiles:script.characterProfiles,beats,resources:script.resources||{},simulation:script.simulation,visualStyle:script.visualStyle},coverage:{frames:cursor,words:coverage.reduce((sum,v)=>sum+v.rhythm.words,0),targetWordsPerSecond:3,wordsPerSecond:Math.round(coverage.reduce((sum,v)=>sum+v.rhythm.words,0)*3000/cursor)/100,sentences:coverage}};
