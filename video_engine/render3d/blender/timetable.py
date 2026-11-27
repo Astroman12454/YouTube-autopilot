@@ -4,17 +4,16 @@ import math
 
 if __package__:
     from .pov_audio import breathing, subjective_ambience, subjective_score
+    from .stair_gait import STAIR_SHOTS, contacts, travel_for
 else:
     from pov_audio import breathing, subjective_ambience, subjective_score
+    from stair_gait import STAIR_SHOTS, contacts, travel_for
 
 FPS = 30
 VIEW_MODES = ("pov","cinematic")
 POV_DOOR_START = .32
 LUNGE_START = .27
 LUNGE_END = .53
-STAIR_FIRST_STEP = .38
-STAIR_MOVEMENT_STEPS = 11.88
-POV_RETREAT_STEPS = 8.30
 EPISODE = "orynax-scp-087-the-stairwell"
 SCENARIO = "scp087-exploration"
 SHOTS = (
@@ -77,13 +76,13 @@ def audio_timeline(shots, boundaries, view="cinematic"):
         **({"pan":.25,"acoustic":"passage"} if pov else {}))
     cue("switch","weak_beam",.08,.55,source="floodlamp",
         **({"pan":-.30,"acoustic":"near"} if pov else {}))
-    for name in ("thirteen_steps","deeper_steps","retreat"):
-        stride=POV_RETREAT_STEPS if pov and name=="retreat" else STAIR_MOVEMENT_STEPS
-        for step in range(1, int(STAIR_FIRST_STEP+stride)+1):
-            when=(step-STAIR_FIRST_STEP)/stride
-            cue("step",name,when,.76 if name=="retreat" else .58,
-                surface="concrete",pan=(.17 if pov else .10)*(1 if step%2 else -1),
-                **({"acoustic":"shaft"} if pov else {}))
+    for name in STAIR_SHOTS:
+        climbing=name=="retreat"
+        for step,when in contacts(travel_for(name,pov)):
+            weight=(1.07 if step%4==0 else .97 if step%2 else 1.)
+            details={"acoustic":"footwell","performance":{"style":"boot","climb":climbing,"tread":step}} if pov else {}
+            cue("step",name,when,(.78 if climbing else .65)*weight,
+                surface="concrete",pan=(.17 if pov else .10)*(1 if step%2 else -1),**details)
     if pov:
         for name,count,surface in (("threshold",6,"tile"),("switchback",4,"concrete")):
             for step in range(1,count):

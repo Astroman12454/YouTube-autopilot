@@ -36,7 +36,7 @@ def properties(material):
     if surface is None:
         return (*material.diffuse_color[:3],.76,0,0,0)
     settings=surface.inputs
-    finish={"uniform":0,"concrete":2,"metal":3,"fabric":4,"terrazzo":5}.get(material.get("orynax_finish"),0)
+    finish={"uniform":0,"concrete":2,"metal":3,"fabric":4,"terrazzo":5,"tread":6}.get(material.get("orynax_finish"),0)
     texture_profile=finish or int(settings["Normal"].is_linked)
     return (*material.diffuse_color[:3],settings["Roughness"].default_value,
             settings["Metallic"].default_value,settings["Emission Strength"].default_value,

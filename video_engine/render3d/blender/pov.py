@@ -2,7 +2,8 @@
 import math
 from mathutils import Quaternion, Vector
 
-from timetable import FPS, POV_RETREAT_STEPS, STAIR_FIRST_STEP, STAIR_MOVEMENT_STEPS, gait_distance
+from timetable import FPS, gait_distance
+from stair_gait import STAIR_SHOTS, head_response, progress, travel_for
 
 FLOOR_CONTACT = (-1.09,-2.66,.044)
 WALKING = {"threshold", "door", "thirteen_steps", "switchback", "deeper_steps", "retreat"}
@@ -33,7 +34,12 @@ def hand_targets(name,u,frame,heading,actor,hinge,fall):
     """Reach for the real lever in actor space. The lamp stays in the other hand."""
     left=Vector((-.195,-.36,1.18))
     right=Vector((.168,-.43,1.23))
-    gait_phase=(STAIR_FIRST_STEP+STAIR_MOVEMENT_STEPS*u)*math.tau if name in WALKING else frame/FPS*3.2
+    if name in STAIR_SHOTS:
+        gait_phase=progress(u,travel_for(name,True))*math.tau
+    elif name in WALKING:
+        gait_phase=gait_distance(u)*math.tau*4
+    else:
+        gait_phase=frame/FPS*3.2
     left.z+=.012*math.sin(gait_phase)
     right.z+=.013*math.sin(gait_phase+.4)
     camcorder_visible=name in {"equipment","threshold"}
@@ -80,18 +86,27 @@ def optical_pose(name,u,frame,explorer,focus,fall):
     forward=(root.to_3x3()@Vector((0,-1,0))).normalized()
     t=frame/FPS
     walking=name in WALKING
-    steps=POV_RETREAT_STEPS if name=="retreat" else STAIR_MOVEMENT_STEPS
-    stride=(STAIR_FIRST_STEP+steps*u)*math.tau if name in {"thirteen_steps","retreat","deeper_steps"} else gait_distance(u)*math.tau*5
-    # Fade the gait at the edge of edits. Quiet breathing is continuous across holds.
+    stride=gait_distance(u)*math.tau*5
     envelope=ramp(u,0,.13)*(1-ramp(u,.88,1)) if walking else 0
-    impact=.017 if name=="retreat" else .009
-    pivot=Vector((.012*math.sin(stride*.5)*envelope,0,
-                  .005*math.sin(t*2.7)+impact*math.sin(stride)*envelope))
-    eye+=root.to_3x3()@pivot
+    breathing=.004*math.sin(t*2.7)
+    lateral=.010*math.sin(stride*.5)*envelope
+    fore=0.
+    vertical=.008*math.sin(stride)*envelope
+    roll=.007*math.sin(stride*.5)*envelope
+    if name in STAIR_SHOTS:
+        lateral,fore,vertical,roll=head_response(name,u)
+    eye+=root.to_3x3()@Vector((lateral,-fore,breathing+vertical))
     dest=eye+forward*2.5
     dest.z-=.70
     lens=21
-    roll=.008*math.sin(stride*.5)*envelope
+    if name in STAIR_SHOTS:
+        # Eyes pick up the next few treads, then lead the head into the landing.
+        arriving=ramp(u,.63,.98)
+        climb=name=="retreat"
+        distance=(2.10 if climb else 1.18)+.62*arriving
+        drop=(.46 if climb else 1.98)-(.40*arriving)
+        dest=eye+forward*distance+Vector((0,0,-drop-vertical*.42))
+        lens=18.5 if climb else 19.5
     if name in {"threshold","door"}:
         dest=Vector((-.88,.24,1.46))
         if name=="door":

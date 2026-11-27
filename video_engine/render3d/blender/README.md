@@ -15,6 +15,8 @@ The command verifies the WAV against the authored script and the measured timeli
 
 First-person framing is the default for this episode. Use `--view cinematic` for the earlier framing. The POV stages use the explorer’s eye position, a shared clock for stair contacts and Foley, a glove that follows the door lever’s arc, and a turn into the final run. The spatial audio mix uses stereo timing differences and short reflections for the shaft and passage. The measured Gemini voice track stays centred in both views.
 
+On stairs, the same tread contacts drive both Foley and camera weight transfer. The climb anticipates the upper landing and the descent follows the next few treads. The two boot sounds emphasize different parts of the sole. Cast form ties and lift joints are part of the wall geometry, and the handrail meets the curve at matching endpoints.
+
 The first-person audio timeline adds continuous, changing rounds of breathing with a brief hold at the apparition. The voice stays dry and near. Exterior cues use the reflections of the corridor or concrete shaft. The ambient bed stays present during the gaps in the score.
 
 To review the mix without rendering picture, first generate the timeline with `render.py --check --view pov`, then reuse the production mixer.

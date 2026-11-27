@@ -76,20 +76,45 @@ def shaft_air():
     return scatter.inputs["Density"]
 
 
+def cast_wall(side, height, surface):
+    """Pour panels with actual recessed form ties and narrow construction joints."""
+    rows,columns=14,6
+    top=2.8
+    vertices=[]
+    faces=[]
+    for row in range(rows):
+        z0=top-height+height*row/rows+.001
+        z1=top-height+height*(row+1)/rows-.001
+        for col in range(columns):
+            y0=LENGTH*col/columns+.0012
+            y1=LENGTH*(col+1)/columns-.0012
+            y,z=(y0+y1)*.5,(z0+z1)*.5+.042*math.sin(row*3+col)
+            radius=.018+.004*math.sin(5*row+col*2)
+            rect=[(y1,z),(y1,z1),(y,z1),(y0,z1),(y0,z),(y0,z0),(y,z0),(y1,z0)]
+            circle=[(y+radius*math.cos(i*math.pi/4),z+radius*math.sin(i*math.pi/4)) for i in range(8)]
+            recessed=[(y+(a-y)*.66,z+(b-z)*.66) for a,b in circle]
+            first=len(vertices)
+            vertices.extend((side*x,a,b) for x,ring in ((1.62,rect),(1.62,circle),(1.637,recessed)) for a,b in ring)
+            for i in range(8):
+                j=(i+1)%8
+                faces.extend(((first+i,first+j,first+8+j,first+8+i),
+                              (first+8+i,first+8+j,first+16+j,first+16+i)))
+            faces.append(tuple(range(first+16,first+24)))
+    if side>0:
+        faces=[tuple(reversed(face)) for face in faces]
+    mesh("Exposed poured panels with recessed form ties",vertices,faces,surface)
+    block("Concrete backing behind formwork",(side*1.735,LENGTH/2,top-height*.5),(.19,LENGTH,height),surface)
+
+
 def build_stairwell():
     concrete=material("Poured concrete · damp aggregate",(.23,.25,.238),texture=(2.2,68,.025),finish="concrete")
-    steps=material("Worn stair nosings",(.27,.282,.262),texture=(4,79,.016),finish="concrete")
+    steps=material("Worn stair nosings",(.23,.249,.231),roughness=.82,texture=(5.1,124,.010),finish="tread")
+    inserts=material("Worn inset abrasive mineral",(.105,.126,.119),roughness=.76,texture=(7,158,.007),finish="tread")
     edge=material("Galvanized steel handrails",(.17,.19,.18),roughness=.41,metallic=.65,texture=(7,49,.007),finish="metal")
     divider=material("Rough shuttered partition",(.14,.155,.155),texture=(3.4,74,.028),finish="concrete")
-    paint=material("Dark aged enamel",(.085,.101,.093),roughness=.53,texture=(4,48,.01))
-    bolt=material("Oxidized construction joints",(.065,.074,.071),texture=(4,28,.01))
     height=(FLIGHTS+1)*DROP
     for side in (-1,1):
-        block("Continuous poured side wall",(side*1.72,LENGTH/2,-height/2+2.8),(.20,LENGTH,height),concrete)
-        for i in range(FLIGHTS+1):
-            z=-i*DROP
-            for y in (.28,.92,1.56,2.21,2.86,3.50):
-                block("Formwork control joint",(side*1.616,y,z+.84),(.006,.008,1.58),bolt)
+        cast_wall(side,height,concrete)
     for side in (-1,1):
         y = LENGTH if side==1 else 0
         curved_wall(y,side,2.75 if side==1 else -.41,height,concrete)
@@ -101,7 +126,10 @@ def build_stairwell():
             _,y,top=flight_point(flight,(i+.01)*TREAD)
             cy=y+side*TREAD*.5
             block(f"Flight {flight+1} · tread {i+1:02}",(x,cy,top-.179),(1.53,TREAD+.009,.358),steps,.009)
-            block("Weathered anti-slip insert",(x,cy+side*TREAD*.32,top+.0008),(1.42,.027,.0016),paint)
+            # Slightly recessed abrasive inserts run close to the rounded nosing.
+            for gap in (.069,.091):
+                block("Mineral anti-slip inlay",(x,cy+side*gap,top+.0008),(1.43,.013,.002),inserts,.001)
+            block("Rounded exposed nosing",(x,cy+side*(TREAD*.5-.010),top-.010),(1.52,.022,.022),steps,.009)
         y_end=LENGTH if even else 0
         land_z=-(flight+1)*DROP
         half_deck(f"Semicircular landing {flight+1}",y_end,side,land_z,concrete)
@@ -112,8 +140,12 @@ def build_stairwell():
         for i in (1,4,8,12):
             _,y,top=flight_point(flight,i*TREAD)
             tube("Rail bracket",[(wall_x,y,top+.90),(wall_x,y,top+.83),(math.copysign(1.626,x),y,top+.79)],.014,edge)
-        arc=[(1.50*math.cos(i*math.pi/22),y_end+side*1.50*math.sin(i*math.pi/22),land_z+.88) for i in range(23)]
-        tube("Handrail bends around landing",arc,.027,edge)
+        arc=[(1.54*math.cos(i*math.pi/22),y_end+side*1.54*math.sin(i*math.pi/22),land_z+.94) for i in range(23)]
+        tube("Handrail bends around landing",arc,.028,edge)
+        for k in (4,11,18):
+            x,y,h=arc[k]
+            tube("Curved landing rail fixing",[(x,y,h),(x,y,h-.065),
+                (x*1.053,y_end+(y-y_end)*1.053,h-.092)],.013,edge)
     conduit=material("Aged electrical conduit",(.088,.107,.105),metallic=.45,
                      roughness=.53,texture=(5,46,.012),finish="metal")
     for side in (-1,1):

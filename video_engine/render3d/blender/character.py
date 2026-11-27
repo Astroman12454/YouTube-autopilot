@@ -156,7 +156,7 @@ class Explorer:
             brow.location.z=.008*fear
             brow.rotation_euler.y=sign*.065*fear
         for index,(side,upper,lower,joint,boot) in enumerate(self.legs):
-            foot=Vector(feet[index])
+            foot=Vector(feet[index][:3])
             ankle=foot+Vector((0,.031,.091))
             hi=rotation@Vector((side*.102,.019,.883))+offset
             knee=solve_joint(hi,ankle,.440,.425,(0,-1,0))
@@ -164,7 +164,7 @@ class Explorer:
             place_segment(lower,knee,ankle)
             joint.location=knee
             boot.location=foot+Vector((0,-.049,.055))
-            boot.rotation_euler.z=side*.07
+            boot.rotation_euler=(feet[index][3] if len(feet[index])==4 else 0,0,side*.07)
         for side,k,x,finger in self.fingers:
             opened=brace if side==-1 else 0
             finger.location=(x*(1+.3*opened),-.033-.012*opened,.004-.004*opened)

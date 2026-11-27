@@ -38,9 +38,32 @@ AMBIENCE = {"room":(52,.009,.014), "night":(43,.004,.009),
             "shaft_hushed":(41,.0015,.021)}
 def clamp(x, lo=0., hi=1.):
     return min(hi,max(lo,x))
+
+def boot_on_concrete(seed, climbing):
+    """A planted boot loads heel first downhill and spreads the toe uphill."""
+    rng=random.Random(seed)
+    low=mid=0.
+    body=rng.uniform(79,97) if climbing else rng.uniform(66,82)
+    toe_at=.034 if climbing else .062
+    for sample in range(round(RATE*.211)):
+        t=sample/RATE
+        noise=rng.uniform(-1,1)
+        low+=.065*(noise-low)
+        mid+=.23*(noise-mid)
+        attack=clamp(t/.0035)
+        strike=math.sin(math.tau*(body*t-31*t*t))*math.exp(-t*(35 if climbing else 31))
+        weight=(.53 if climbing else .78)*strike
+        sole=(mid-low)*.78+(noise-mid)*.27
+        toe=math.exp(-((t-toe_at)/.024)**2)
+        grit=(noise-mid)*math.exp(-t*56)*(.27 if climbing else .36)
+        yield attack*(weight+sole*toe*(1.15 if climbing else .83)+grit)*.191
+
 def effect(name, seed, surface="wood", *, performance=None):
     seconds,freq=SOUNDS[name]
     voice=performance or {}
+    if name=="step" and voice.get("style")=="boot":
+        yield from boot_on_concrete(seed,voice.get("climb",False))
+        return
     if name in {"listener_breath","listener_gasp"}:
         yield from close_breath(RATE,clamp(voice.get("seconds",seconds),.15,3.2),
                                 clamp(voice.get("effort",.45)),seed,gasp=name=="listener_gasp")
@@ -224,6 +247,7 @@ def event_sample_limit(event, fps, remaining):
 # Reflection times approximate rooms, not camera cuts. A near breath stays mostly dry.
 ACOUSTICS = {
     "near": (.82, ()),
+    "footwell": (.64, ((.044,.19,-.22),(.103,.095,.34),(.162,.042,-.18))),
     "passage": (.54, ((.038,.18,-.32),(.087,.08,.38))),
     "shaft": (.37, ((.056,.23,-.45),(.121,.13,.47),(.197,.075,-.28))),
     "distant": (.17, ((.076,.20,-.26),(.163,.10,.23),(.285,.055,-.18))),

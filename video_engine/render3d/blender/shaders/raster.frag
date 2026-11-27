@@ -75,8 +75,16 @@ void main() {
     float close_up = 1.0-smoothstep(.0012,.007,max(length(dFdx(local)),length(dFdy(local))));
     float dirt = pbr.w>.5 ? .81+.33*broad+.045*(fine-.5)*close_up : 1.0;
     float rough = pbr.x;
-    if(pbr.w>1.5 && pbr.w<2.5) {
-        float runoff = noise3(local*vec3(11.0,11.0,.63));
+    if((pbr.w>1.5 && pbr.w<2.5) || pbr.w>5.5) {
+        float worn_tread=step(5.5,pbr.w);
+        float aggregate=noise3(world*mix(63.,106.,worn_tread));
+        dirt+=(aggregate-.5)*mix(.19,.31,worn_tread)*close_up;
+        vec3 dx=dFdx(world),dy=dFdy(world);
+        vec3 r1=cross(dy,n),r2=cross(n,dx);
+        float det=dot(dx,r1);
+        vec3 grad=sign(det)*(dFdx(aggregate)*r1+dFdy(aggregate)*r2);
+        n=normalize(n-grad/max(abs(det),.000001)*mix(.00063,.00048,worn_tread)*close_up);
+        float runoff = noise3(world*vec3(7.5,7.5,1.1)+broad*.58);
         float damp = smoothstep(.54,.81,runoff);
         dirt *= 1.0-mix(.19,.075,abs(n.z))*damp;
         rough *= 1.0-.34*damp;

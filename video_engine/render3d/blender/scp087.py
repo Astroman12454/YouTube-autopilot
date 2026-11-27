@@ -5,7 +5,8 @@ from mathutils import Vector
 from character import Explorer, build_presence
 from geometry import aim, light
 from pov import hand_targets, optical_pose, ramp, walk_position
-from timetable import FPS, POV_DOOR_START, POV_RETREAT_STEPS, STAIR_FIRST_STEP, STAIR_MOVEMENT_STEPS, entity_lunge, gait_distance
+from timetable import FPS, POV_DOOR_START, entity_lunge, gait_distance
+from stair_gait import STANDARD_TRAVEL, progress, travel_for, transfer
 from sets import DROP, LANE, LENGTH, STEP_COUNT, TREAD, build_campus, build_stairwell, flight_point, landing_point, shaft_air
 
 PI=math.pi
@@ -34,22 +35,36 @@ def flat_feet(stride=0, lift=0):
             (.102,-phase*.191,max(0,math.cos(stride))*lift)]
 
 
-def stairs(flight, t, up=False, travel=STAIR_MOVEMENT_STEPS):
-    # Horizontal roots interpolate between treads; each boot remains on one tread during stance.
-    progress=STAIR_FIRST_STEP+travel*t
-    index=int(progress)
-    phase=progress-index
+def stairs(flight, t, up=False, travel=STANDARD_TRAVEL):
+    stride=progress(t,travel)
+    index=math.floor(stride)
+    phase=stride-index
+
     def sample(step):
         return Vector(flight_point(flight,(STEP_COUNT-.5-step if up else step+.5)*TREAD))
+
     previous,following=sample(index),sample(index+1)
     pos=previous.lerp(following,phase)
+    pos.z=mix(previous.z,following.z,.64*phase+.36*ease(phase))+transfer(phase,up)*.60
     feet=[]
     for leg in range(2):
         swing=leg!=index%2
-        p=sample(index-1).lerp(following,ease(phase)) if swing else previous.copy()
-        p.z+=math.sin(phase*PI)*.21 if swing else 0
+        if swing:
+            behind=sample(index-1)
+            # Clear the riser before advancing the shoe. Downhill stays high
+            # until the foot has passed the nosing, then lowers into contact.
+            takeoff=interval(phase,0,.44 if up else .24)
+            reach=interval(phase,.17,.86)
+            settle=interval(phase,.56,1)
+            p=behind.lerp(following,reach)
+            clearance=max(behind.z,following.z)+(.095 if up else .068)
+            p.z=mix(mix(behind.z,clearance,takeoff),following.z,settle)
+            tilt=(-.15 if up else -.08)*math.sin(PI*phase)
+        else:
+            p=previous
+            tilt=0
         local_y=(p.y-pos.y)*(1 if (flight%2==1)!=up else -1)
-        feet.append((-.105 if leg==0 else .105,local_y,p.z-pos.z))
+        feet.append((-.105 if leg==0 else .105,local_y,p.z-pos.z,tilt))
     return pos,PI if (flight%2==0)!=up else 0,feet
 
 
@@ -147,9 +162,15 @@ class Stage:
                 if name=="retreat":
                     fl=3
                 actor,heading,feet=stairs(fl,u,up=name=="retreat",
-                    travel=POV_RETREAT_STEPS if self.subjective and name=="retreat" else STAIR_MOVEMENT_STEPS)
+                    travel=travel_for(name,self.subjective))
+                pitch=.109 if name=="retreat" else .042
                 facing=1 if heading==PI else -1
-                target=actor+Vector((.11,1.61*facing,-.48+drift*.065))
+                if self.subjective and name=="retreat":
+                    target=actor+Vector((.072,1.73*facing,.51+drift*.059))
+                    power=65
+                    cone=.57
+                else:
+                    target=actor+Vector((.11,1.61*facing,-.48+drift*.065))
                 toward_axis=1 if actor.x<0 else -1
                 cam=actor+Vector((.64*toward_axis,-1.30*facing,1.64))
                 dest=actor+Vector((.05*toward_axis,.32*facing,.84))

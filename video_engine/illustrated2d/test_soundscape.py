@@ -33,6 +33,14 @@ class SoundscapeTest(unittest.TestCase):
         self.assertEqual(breath[0],0.)
         self.assertLess(abs(breath[-1]),.001)
 
+    def test_boot_sounds_separate_ascent_from_descent(self):
+        ascent=list(effect("step",6,"concrete",performance={"style":"boot","climb":True}))
+        descent=list(effect("step",6,"concrete",performance={"style":"boot","climb":False}))
+        self.assertEqual(len(ascent),len(descent))
+        self.assertNotEqual(ascent,descent)
+        self.assertNotEqual(ascent,list(effect("step",7,"concrete",performance={"style":"boot","climb":True})))
+        self.assertGreater(max(map(abs,descent)),max(map(abs,ascent)))
+
     def test_music(self):
         self.assertEqual(music_expression({"fps":30,"sections":[]}),"1")
         self.assertIn("clip",music_expression({"fps":30,"sections":[{"from":0,"to":30,"musicGain":1},{"from":30,"to":60,"musicGain":0}]}))

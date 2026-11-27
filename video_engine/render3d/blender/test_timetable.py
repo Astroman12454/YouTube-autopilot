@@ -1,5 +1,6 @@
 import unittest
 
+from stair_gait import STAIR_SHOTS, contacts, head_response, progress, travel_for, transfer
 from timetable import EPISODE, FPS, SCENARIO, SHOTS, audio_timeline, gait_contact, gait_distance, schedule
 
 
@@ -72,6 +73,27 @@ class NativeStoryTiming(unittest.TestCase):
         self.assertTrue(all(cue["to"]<=spans["still_face"][0]
                             or cue["from"]>=spans["turn_to_run"][0] for cue in cues))
         self.assertLess(sum(cue["to"]-cue["from"] for cue in cues),data["frames"]*.4)
+
+    def test_native_steps_use_the_same_contacts_as_picture(self):
+        shots,clock=schedule(self.plan(170),"pov")
+        data=audio_timeline(shots,clock,"pov")
+        roles={name:(start,stop) for name,start,stop,_ in shots}
+        for name in STAIR_SHOTS:
+            start,stop=roles[name]
+            travel=travel_for(name,True)
+            steps=[e for e in data["events"] if start<=e["frame"]<stop
+                   and e.get("performance",{}).get("style")=="boot"]
+            expect=list(contacts(travel))
+            self.assertEqual(len(steps),len(expect))
+            for event,(index,u) in zip(steps,expect):
+                self.assertAlmostEqual(progress(u,travel),index,places=5)
+                self.assertLessEqual(abs(event["frame"]-start-u*(stop-start-1)),.501)
+                self.assertEqual(event["performance"]["climb"],name=="retreat")
+                self.assertEqual(event["acoustic"],"footwell")
+            self.assertEqual(head_response(name,0),(0.,0.,0.,0.))
+            self.assertEqual(head_response(name,1),(0.,0.,0.,0.))
+            self.assertTrue(all(abs(head_response(name,k/100)[2])<.030 for k in range(101)))
+        self.assertLess(transfer(.2,False),transfer(.2,True))
 
     def test_unregistered_episode_cannot_fall_back_to_stock_visuals(self):
         plan=self.plan()
