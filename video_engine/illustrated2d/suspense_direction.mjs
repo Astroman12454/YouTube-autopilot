@@ -133,9 +133,14 @@ function watcherPosition(l,f,target,room,sample){
  if(!target)return null;
  const raw=room?.layers.find(q=>q.type==="actor"&&q.id===l.target),lag=raw&&sample?sample(raw,Math.max(raw.actionStart??0,f-10)):target;
  const [lo,hi,back,front]=l.bounds,scale=target.scale??1,ground=target.y+221*scale;
- const x=clamp(lag.x+l.side*l.gap,lo,hi);
- const y=clamp(ground-95*scale,back,front);
- return {x,y,height:153*scale,gait:Math.hypot(target.x-lag.x,target.y-lag.y)>.9};
+ const y=clamp(ground-95*scale,back,front),lane=l.walkway;
+ const gait=Math.hypot(target.x-lag.x,target.y-lag.y)>.9;
+ if(lane){
+  const ratio=(y-lane.y)/Math.max(1,ground-lane.y),width=Math.max(18,(y-lane.y)*lane.spread-26);
+  const lagX=lane.x+(lag.x-lane.x)*ratio+l.side*Math.min(48,l.gap*.52);
+  return {x:clamp(lagX,lane.x-width,lane.x+width),y,height:184*scale*ratio,gait};
+ }
+ return {x:clamp(lag.x+l.side*l.gap,lo,hi),y,height:153*scale,gait};
 }
 
 function drawWatcher(g,l,f,{target,room,sample,light,doorOpen=0}={}){
@@ -154,7 +159,10 @@ function drawWatcher(g,l,f,{target,room,sample,light,doorOpen=0}={}){
  const drift=projection?l.bounds[2]*(-.16+.30*smooth(dt/64))+5*sway:pane?l.bounds[2]*(-.22+.27*approach):l.placement==="doorway"?4*sway:0;
  g.save();
  if(l.placement!=="pursuit"){
-  g.beginPath();for(const box of l.panes??[l.bounds])g.rect(...box);g.clip();
+  g.beginPath();
+  if(l.polygon){l.polygon.forEach((point,i)=>i?g.lineTo(...point):g.moveTo(...point));g.closePath();}
+  else for(const box of l.panes??[l.bounds])g.rect(...box);
+  g.clip();
  }
  if(l.placement==="pursuit"){
   g.save();g.translate(pos.x,pos.y);g.scale(height*.19,height*.036);

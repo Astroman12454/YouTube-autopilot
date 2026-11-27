@@ -1,3 +1,4 @@
+import {materialPlane,roomEnvelope,renderCorridor} from './set_perspective.mjs';
 function productionStages(lib){
  const R=(x,y,w,h,c,rx=0,stroke="none")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${c}" stroke="${stroke}"/>`;
  const P=(d,c,stroke="none",sw=1)=>`<path d="${d}" fill="${c}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"/>`;
@@ -5,12 +6,13 @@ function productionStages(lib){
  const T=(x,y,v,size=12,c="#41545c")=>`<text x="${x}" y="${y}" font-family="sans-serif" font-weight="bold" font-size="${size}" fill="${c}">${v}</text>`;
  const G=(id,a,b,x2="1",y2="1")=>`<linearGradient id="${id}" x2="${x2}" y2="${y2}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
  const svg=b=>`<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="2048" viewBox="0 0 576 1024">${b}</svg>`;
- // Front elevation: horizontal floor and wall lines, no vanishing point.
  const architecture=(p,{tile=false,wood=false,horizon=650}={})=>{
- const [wall,shade,fl,low,edge]=p;let b=R(0,0,576,horizon,wall)+R(0,horizon,576,1024-horizon,fl)+R(0,0,576,80,shade)+R(0,horizon-9,576,9,edge)+R(0,920,576,104,low+"38");
- if(tile){for(let y=80;y<horizon;y+=70)b+=P(`M0 ${y}H576`,"none",edge+"55",1);for(let x=0;x<576;x+=72)b+=P(`M${x} 80V${horizon}`,"none",edge+"44",1);}
- if(wood)for(let y=horizon+60;y<1024;y+=76)b+=P(`M0 ${y}H576`,"none",edge+"55",1);
- return b;
+  const [wall,shade,fl,low,edge]=p;
+  let b=`<defs>${G("floor-plane",fl,low,"0%","100%")}${G("wall-plane",wall,shade,"0%","100%")}</defs>`
+   +R(0,0,576,horizon,"url(#wall-plane)")+R(0,horizon,576,1024-horizon,"url(#floor-plane)");
+  if(tile){for(let y=80;y<horizon;y+=70)b+=P(`M0 ${y}H576`,"none",edge+"50",.85);for(let x=0;x<576;x+=72)b+=P(`M${x} 80V${horizon}`,"none",edge+"58",1);}
+  return b+materialPlane(P,{seam:horizon,material:tile?"tile":wood?"wood":"concrete",ink:low+"ae"})
+   +roomEnvelope(P,{seam:horizon,left:46,right:532,backTop:90,wall:shade,ceiling:edge,trim:edge,sideDepth:66});
  };
  const frame=(x,y,w,h,content,c="#6a777b")=>R(x+5,y+6,w,h,"#263b4426",3)+R(x,y,w,h,c,3)+R(x+5,y+5,w-10,h-10,"#e5e2d1",2)+content;
  const window=(x,y,w,h,night)=>frame(x,y,w,h,R(x+9,y+9,w-18,h-18,night?"#304b65":"#b9d5dc")+P(`M${x+9} ${y+h-9}V${y+h*.63}L${x+w*.32} ${y+h*.42}L${x+w*.57} ${y+h*.65}L${x+w-9} ${y+h*.39}V${y+h-9}Z`,night?"#425971":"#8aa8ac")+P(`M${x+9} ${y+9}H${x+w*.45}L${x+9} ${y+h*.58}Z`,"#ffffff30")+R(x+w/2-2,y+8,4,h-16,"#84928f")+R(x+8,y+h/2-2,w-16,4,"#84928f"))+R(x-7,y+h,w+14,8,"#c2b7a4",2);
@@ -44,11 +46,13 @@ function productionStages(lib){
  const metalShelves=(x,y,w)=>R(x,y,w,380,"#53686d",3)+R(x+6,y+8,w-12,365,"#87979a",2)+Array.from({length:4},(_,i)=>{const yy=y+20+i*88;return R(x+4,yy+71,w-8,7,"#435960",1)+Array.from({length:3},(_,j)=>{const xx=x+10+j*(w-22)/3,ww=(w-30)/3;return R(xx,yy+6,ww,62,["#ab987e","#b7ad92","#8d9f9e"][(i+j)%3],2,"#6c6c60")+R(xx+5,yy+16,ww-10,13,"#e5ddc9",1)+P(`M${xx+8} ${yy+21}h${ww-17}`,"none","#82918c",1);}).join("");}).join("");
  const archive=architecture(["#a5b6b1","#788c8e","#929e9b","#677a7d","#627c80"])+metalShelves(88,151,183)+metalShelves(310,151,183)+fixture(160,54,256)+R(80,552,416,10,"#667a7a",2);
  setRoom("archive",archive,[["archive_cart","prop_archive_cart",72,655,135,149,1],["archive_box","prop_archive_box",390,697,85,67,1]],{}, {shelves:[288,345,1.45]});
- const hospital=architecture(["#d5dfd9","#9fb8b7","#abbfbb","#7e9b9c","#78979b"],{tile:true})+R(102,162,164,438,"#73939b",4,"#5a727d")+R(111,172,146,419,"#9db5b8",2)+R(126,187,116,157,"#c6dbd9",2)+P("M126 187H199L126 275Z","#eef8f34f")+R(220,375,14,5,"#e4d9bc",2)+R(116,131,137,25,"#e9e6d7",2)+T(130,148,"EXAM ROOM",13)+frame(317,166,154,162,R(326,175,136,144,"#b8d1ce")+P("M332 278L357 240L381 259L411 213L450 237","none","#779c98",2))+fixture(144,55,288)+R(87,408,404,12,"#91a9aa")+R(87,430,404,5,"#d7e1d9");
- setRoom("hospital_corridor",hospital,[["medical_chair_l","prop_medical_chair",60,620,95,163,-1],["medical_chair_r","prop_medical_chair",420,620,95,163,-1]],{medical_chair_l:{seatAnchor:[.5,.63]},medical_chair_r:{seatAnchor:[.5,.63]}},{exam_door:[183,378,1.55]});
+ const hospital=renderCorridor({R,P,E},{style:"medical"});
+ setRoom("hospital_corridor",hospital.art,[["medical_chair_l","prop_medical_chair",60,620,95,163,-1],["medical_chair_r","prop_medical_chair",420,620,95,163,-1]],{medical_chair_l:{seatAnchor:[.5,.63]},medical_chair_r:{seatAnchor:[.5,.63]}},{exam_door:[...hospital.sideDoor.focus,1.55],corridor_axis:[288,512,1.06]});
+ lib.sets.hospital_corridor.edgeGround=954;
+ lib.sets.hospital_corridor.practicalFixture=hospital.fixture;
  const diner=architecture(["#d5c4aa","#9da69e","#b0a48e","#80786c","#7c8a82"],{tile:true})+window(100,120,376,267,false)+R(92,394,392,11,"#8c9a94")+R(92,417,392,105,"#a88270",4)+P("M96 431H480M96 507H480","none","#e3cfb4",3)+pendant(171,84,95)+pendant(405,84,95)+R(88,567,400,6,"#7a7368",2);
  setRoom("diner",diner,[["booth","prop_diner_booth",103,535,370,243,-1],["table","prop_table",171,723,234,156,2],["mug","prop_mug",212,721,45,41,3]],{booth:{seatAnchor:[.5,.72]}},{window:[288,285,1.4]});
- const motel=night=>{const sky=night?"#273a50":"#adcad1",wall=night?"#728587":"#c4b49b",roof=night?"#475866":"#826e60";let b=R(0,0,576,1024,sky)+E(460,120,33,33,night?"#d7dfd7":"#f3e3b4")+P("M0 390L78 300L178 343L285 250L384 355L490 279L576 340V628H0Z",night?"#374e61":"#8eaaa9")+R(0,420,576,252,wall)+P("M0 419H576L554 369H23Z",roof)+R(0,420,576,14,"#586b70");for(let i=0;i<3;i++){const x=22+i*185;b+=R(x,451,168,207,"#748483",3)+R(x+7,458,154,193,wall,2)+R(x+12,477,67,172,night?"#4d6574":"#859c98",2,"#526a6c")+R(x+88,477,62,88,night?"#c1ae87":"#a3c3c8",2,"#657b80")+P(`M${x+119} 479V563`,"none","#6b7d7b",2)+E(x+70,566,4,4,"#d9c4a0")+T(x+31,470,String(i+1).padStart(2,"0"),12,night?"#e7d8bd":"#53666a")+R(x+7,650,154,7,"#52666d");}return b+R(0,672,576,352,night?"#43535b":"#9a9e94")+P("M0 694H576M0 820H576","none","#dad2ba",3)+P("M125 696L70 1024M290 696V1024M455 696L510 1024","none",night?"#9ca7a2":"#dddac7",2)+R(486,214,6,206,"#425962")+R(441,209,112,64,night?"#9d8069":"#d2b6a0",5,"#50646b")+T(456,248,"MOTEL",24,night?"#f1e0bd":"#3a525d");};
+ const motel=night=>{const sky=night?"#273a50":"#adcad1",wall=night?"#728587":"#c4b49b",roof=night?"#475866":"#826e60";let b=R(0,0,576,1024,sky)+E(460,120,33,33,night?"#d7dfd7":"#f3e3b4")+P("M0 390L78 300L178 343L285 250L384 355L490 279L576 340V628H0Z",night?"#374e61":"#8eaaa9")+R(0,420,576,252,wall)+P("M0 419H576L554 369H23Z",roof)+R(0,420,576,14,"#586b70");for(let i=0;i<3;i++){const x=22+i*185;b+=R(x,451,168,207,"#748483",3)+R(x+7,458,154,193,wall,2)+R(x+12,477,67,172,night?"#4d6574":"#859c98",2,"#526a6c")+R(x+88,477,62,88,night?"#c1ae87":"#a3c3c8",2,"#657b80")+P(`M${x+119} 479V563`,"none","#6b7d7b",2)+E(x+70,566,4,4,"#d9c4a0")+T(x+31,470,String(i+1).padStart(2,"0"),12,night?"#e7d8bd":"#53666a")+R(x+7,650,154,7,"#52666d");}return b+R(0,672,576,352,night?"#43535b":"#9a9e94")+P("M0 694H576M0 820H576","none","#dad2ba",3)+P("M125 696L70 1024M290 696V1024M455 696L510 1024","none",night?"#9ca7a2":"#dddac7",2)+R(486,214,6,206,"#425962")+R(441,209,112,64,night?"#9d8069":"#d2b6a0",5,"#50646b")+T(456,248,"MOTEL",24,night?"#f1e0bd":"#3a525d")+materialPlane(P,{seam:822,material:"asphalt",vanish:375,ink:"#293a405f"});};
  setRoom("motel_exterior",motel(false),[],{}, {entrances:[288,540,1.3]});
  setRoom("motel_exterior_night",motel(true),[],{}, {entrances:[288,540,1.3]});
  const garage=architecture(["#97a7a8","#61747a","#839495","#4a6169","#526a71"])+P("M0 108H576M0 124H576","none","#455c65",12)+fixture(110,57,356)+Array.from({length:3},(_,i)=>R(75+i*170,165,37,486,"#758b8e",2)+R(77+i*170,501,33,22,"#c9b679")+R(77+i*170,550,33,22,"#c9b679")).join("")+P("M0 742H576M110 742L44 1024M290 742V1024M466 742L530 1024","none","#c0c0a9",3);

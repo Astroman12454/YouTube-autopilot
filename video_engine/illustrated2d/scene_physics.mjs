@@ -64,7 +64,7 @@ function portalRoute(stage,slot,spec,obstacles=[],scale=1){
  const pos=stage.slots[slot],q=spec||{};
  if(!pos||!["enter","exit"].includes(q.kind))throw Error("Unknown portal slot or direction");
  let point=q.threshold;
- if(!point){const edges=stage.edgeAccess||[],edge=q.edge||(pos.x<=288?"left":"right");if(!edges.includes(edge))throw Error("Portal requires an authored threshold");point=[edge==="left"?-Math.ceil(85*scale):576+Math.ceil(85*scale),pos.y];}
+ if(!point){const edges=stage.edgeAccess||[],edge=q.edge||(pos.x<=288?"left":"right");if(!edges.includes(edge))throw Error("Portal requires an authored threshold");point=[edge==="left"?-Math.ceil(85*scale):576+Math.ceil(85*scale),stage.edgeGround===undefined?pos.y:stage.edgeGround-208*scale];}
  if(!Array.isArray(point)||point.length!==2||!point.every(Number.isFinite))throw Error("Invalid portal threshold");
  const inside=[pos.x,pos.y],from=q.kind==="enter"?point:inside,to=q.kind==="enter"?inside:point;
  if(!obstacles.length)return [from,to];

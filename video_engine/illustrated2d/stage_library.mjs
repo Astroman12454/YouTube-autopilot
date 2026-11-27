@@ -20,6 +20,22 @@ function line(x,y,x2,y2,c,w=1){return path(`M${x} ${y}L${x2} ${y2}`,"none",c,w)}
 
 function room(wall,floor,trim,{tile=false,wood=false,window=true,door=true}={}){let s=`<defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="${wall}"/><stop offset="1" stop-color="#22252b"/></linearGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="${floor}"/><stop offset="1" stop-color="#252124"/></linearGradient><linearGradient id="night" x2="0" y2="1"><stop stop-color="#162633"/><stop offset="1" stop-color="#627079"/></linearGradient></defs>`;s+=rect(0,0,576,700,"url(#wall)")+path("M0 0H83V680L0 748Z","#25272c")+path("M576 0H493V680L576 748Z","#2a292d")+path("M0 748L83 680H493L576 748V1024H0Z","url(#floor)")+path("M0 736L83 668H493L576 736","none",trim,9);for(let y=120;y<670;y+=75){if(tile)s+=line(84,y,492,y,"#535452",1.5);else s+=line(87,y,490,y+3,"#ffffff08")}if(tile)for(let x=84;x<493;x+=67)s+=line(x,70,x,668,"#535452",1.5);for(let i=-6;i<=6;i++)s+=line(288+i*37,683,288+i*130,1024,wood?"#3b302b":"#37373b",1.8);for(const y of [715,755,815,895,997])s+=line(0,y,576,y,"#363337",1.2);if(window){s+=rect(320,125,146,219,"#241f21","#75695e",3)+rect(328,133,130,203,"url(#night)");s+=path("M330 287L354 248L380 273L409 218L457 274V336H330Z","#25333e");s+=line(393,133,393,336,"#5d554e",6)+line(328,231,458,231,"#5d554e",6)+rect(309,340,168,11,trim);s+=path("M313 115Q350 134 338 190L319 348H298L302 115Z","#53474a")+path("M470 115Q440 139 450 192L469 348H489L482 115Z","#53474a")}if(door){s+=rect(101,234,139,437,"#302b29",trim,2)+rect(108,240,125,428,"#504239","#242228");s+=rect(119,256,102,164,"#5f4d40","#372d2b",4)+rect(119,435,102,216,"#59493f","#372d2b",4)+ellipse(213,453,5,5,"#baa47b","#382e25")}return s}
 
+// SVG colors with inline alpha are not interpreted consistently by native rasterizers.
+function normalizeStageAlpha(svg){
+ return svg.replace(/<[^>]*\s(?:fill|stroke|stop-color)="#[0-9a-f]{8}"[^>]*>/gi,tag=>{
+  const matches=[...tag.matchAll(/\s(fill|stroke|stop-color)="#([0-9a-f]{6})([0-9a-f]{2})"/gi)];
+  for(const [attribute,kind,rgb,alpha] of matches){
+   const opacity=kind==="stop-color"?"stop-opacity":kind+"-opacity";
+   const attributeOpacity=new RegExp(`\\s${opacity}="([.\\d]+)"`);
+   const own=attributeOpacity.exec(tag);
+   const value=Number((parseInt(alpha,16)/255*(own?Number(own[1]):1)).toFixed(4));
+   if(own)tag=tag.replace(own[0],` ${opacity}="${value}"`);
+   tag=tag.replace(attribute,` ${kind}="#${rgb}"${own?"":` ${opacity}="${value}"`}`);
+  }
+  return tag;
+ });
+}
+
 function buildStageCatalog(){
  const files={},assets={},sets={};const add=(id,w,h,s)=>{files[id+".svg"]=svg(w,h,s);assets[id]="art/"+id+".svg";return id};
  add("set_bath",576,1024,room("#7e817b","#555c5e","#73716b",{tile:true,window:false,door:false})+rect(95,165,135,285,"#3d4b51","#9d9385",8)+path("M110 178L217 178L117 305Z","#68777d")+rect(105,457,115,9,"#b0a99a")+rect(100,470,132,173,"#595d59","#242b2c")+path("M109 485H223M109 540H223M109 599H223","none","#303738",2)+ellipse(210,510,4,4,"#c8b89b")+rect(365,365,123,228,"#777872","#3c4042",5)+path("M377 367V582M391 367V582M405 367V582M419 367V582M433 367V582M447 367V582M461 367V582M475 367V582","none","#969890",1.5));
@@ -52,10 +68,15 @@ function buildStageCatalog(){
  for(const [id,st] of Object.entries(catalog.sets)){const family=id.replace(/_(night|warm|old)$/,"");if(views[family])st.focus={...st.focus,...views[family]};}
  // Open frame edges for corridors and exterior circulation spaces. These are not hinged doors.
  for(const id of ["hallway","hallway_old","hospital_corridor","parking_garage","street","street_night","motel_exterior","motel_exterior_night"]){if(catalog.sets[id]){const st=catalog.sets[id];st.edgeAccess=["left","right"];if(["hallway","hallway_old","hospital_corridor","parking_garage"].includes(id)){st.slots=Object.fromEntries(Object.entries(st.slots).map(([name,v])=>[name,{...v,y:480,scale:1.15}]));}}}
- return horrorStages(catalog);
+ horrorStages(catalog);
+ for(const asset of new Set(Object.values(catalog.sets).map(stage=>stage.background))){
+  const key=asset+".svg";
+  catalog.files[key]=normalizeStageAlpha(catalog.files[key]);
+ }
+ return catalog;
 }
 
-function composeStage(catalog,id,actors=[],extras=[]){const s=catalog.sets[id];if(!s)throw Error("Unknown set "+id);const layers=[{id:"background",type:"image",asset:s.background,x:0,y:0,w:576,h:1024,depth:-10,...(s.ambientMotion?{ambientMotion:s.ambientMotion}:{})}];for(const [name,asset,x,y,w,h,depth] of s.props)layers.push({id:name,type:"image",asset,x,y,w,h,depth,...(s.anchors?.[name]||{})});for(const a of actors){const pos=s.slots[a.slot||"center"];if(!pos)throw Error("Unknown stage slot");layers.push({...pos,...a,id:a.id,type:"actor",depth:a.depth??0});}layers.push(...extras);for(const [i,l] of s.lights.entries())layers.push({...l,type:"light",id:"ambient_"+i,depth:10});layers.sort((a,b)=>(a.depth??0)-(b.depth??0));if(new Set(layers.map(l=>l.id)).size!==layers.length)throw Error("Duplicate stage layer");return {layers,slots:s.slots,focus:s.focus,foreground:s.foreground};}
+function composeStage(catalog,id,actors=[],extras=[]){const s=catalog.sets[id];if(!s)throw Error("Unknown set "+id);const layers=[{id:"background",type:"image",asset:s.background,x:0,y:0,w:576,h:1024,depth:-10,...(s.ambientMotion?{ambientMotion:s.ambientMotion}:{}),...(s.surfaceProfile?{surfaceProfile:s.surfaceProfile}:{})}];for(const [name,asset,x,y,w,h,depth] of s.props)layers.push({id:name,type:"image",asset,x,y,w,h,depth,...(s.anchors?.[name]||{})});for(const a of actors){const pos=s.slots[a.slot||"center"];if(!pos)throw Error("Unknown stage slot");layers.push({...pos,...a,id:a.id,type:"actor",depth:a.depth??0});}layers.push(...extras);for(const [i,l] of s.lights.entries())layers.push({...l,type:"light",id:"ambient_"+i,depth:10});layers.sort((a,b)=>(a.depth??0)-(b.depth??0));if(new Set(layers.map(l=>l.id)).size!==layers.length)throw Error("Duplicate stage layer");return {layers,slots:s.slots,focus:s.focus,foreground:s.foreground};}
 
 function cameraFor(stage,focus="wide"){if(focus==="wide")return {x:288,y:512,zoom:1};const f=stage.focus[focus];if(!f)throw Error("Unknown focus "+focus);return {x:f[0],y:f[1],zoom:f[2]};}
 export {buildStageCatalog,composeStage,cameraFor};

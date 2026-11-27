@@ -1,3 +1,4 @@
+import {materialPlane,roomEnvelope,projector,pointsPath} from './set_perspective.mjs';
 // Original set dressing in the same 576×1024 coordinates as the stage rig.
 function horrorArchitecture({R,P,E}){
  const defs=`<defs>
@@ -13,37 +14,14 @@ function horrorArchitecture({R,P,E}){
   <linearGradient id="porch-brick" x2="95%" y2="100%"><stop offset="0" stop-color="#51423c"/><stop offset="1" stop-color="#24282e"/></linearGradient>
  </defs>`;
  const floor=(seam=650,vanish=288,material="wood")=>{
-  const tiled=material==="tile";
   const fill={wood:"oak-parquet",tile:"tile-floor",concrete:"concrete-floor"}[material];
-  const base=R(0,seam,576,1024-seam,`url(#${fill})`);
-  if(material==="concrete"){
-   return base+E(141,802,119,43,"url(#contact-shadow)")
-    +P(`M417 ${seam}L386 739l31 28-19 56 18 26-36 88`,"none","#1b242851",1.6)
-    +P("M185 836l-51 17-40-7-94 23","none","#9091853e",1.1);
-  }
-  return base+Array.from({length:tiled?9:14},(_,i)=>{
-   const near=(i-3)*(tiled?122:68),far=vanish+(near-vanish)*.35;
-   return P(`M${far} ${seam}L${near} 1024`,"none","#120f1254",tiled?2.8:2.2)
-    +P(`M${far+1} ${seam}L${near+4} 1024`,"none",tiled?"#b2bac438":"#c2967427",.8);
-  }).join("")
-  +[.08,.18,.32,.52,.79].map((t,j)=>{
-   const y=seam+(1024-seam)*t;
-   if(tiled)return P(`M0 ${y}H576`,"none","#1c262b88",1.3+t*2);
-   return Array.from({length:6},(_,i)=>{
-    const x=i*109+((j*37)%65)-50;
-    return P(`M${x} ${y}h${26+i*4+t*18}`,"none","#12131872",1.1+t*1.6);
-   }).join("");
-  }).join("");
+  const grain=materialPlane(P,{seam,vanish,material});
+  return R(0,seam,576,1024-seam,`url(#${fill})`)+grain+(material==="concrete"?
+   P(`M417 ${seam}L386 739l31 28-19 56 18 26-36 88`,"none","#1b242851",1.1)+
+   P("M185 836l-51 17-40-7-94 23","none","#9091853e",.8):"");
  };
- const architecture=(seed)=>{
-  const left=seed%2===1,edge=left?70:506,outer=left?0:576;
-  return P(`M${outer} 0H${edge}V637L${outer} 718Z`,"url(#wall-return)")
-   +P(`M${outer} 66L${edge} 117V132L${outer} 93Z`,"#877e7155")
-   +P(`M${outer} 692L${edge} 626V649L${outer} 724Z`,"url(#wood)")
-   +P(`M${edge} 95V628`,"none","#c9aa8240",2)
-   +R(0,0,576,64,"#171d21")
-   +P("M0 63H576V69H0Z","#605c5250");
- };
+ const architecture=(seed)=>roomEnvelope(P,{left:seed%2?42:30,right:seed%2?545:531,backTop:82,
+  sideDepth:82,wall:"url(#wall-return)",trim:"#877b6574"});
  const framedWindow=(x,y,w,h)=>{
   const middle=x+w*.5,bar=y+h*.52;
   const sx=x+w*.2,base=y+h;
@@ -64,17 +42,6 @@ function horrorArchitecture({R,P,E}){
   +P(`M${x+3} ${y}h${w-6}l${w*.24} ${l-4}H${x-w*.22}Z`,"#534042","#796063",1)
   +P(`M${x+11} ${y+7}h${w-20}l${w*.20} ${l-18}H${x-w*.12}Z`,"#322c31","#926d685e",1.6)
   +Array.from({length:18},(_,i)=>P(`M${x-w*.12+i*w*.071} ${y+l-5}l-2 8`,"none","#9b7c6966",.8)).join("");
- const hallRecess=R(219,162,138,480,"url(#recess)")
-  +P("M219 162L251 218V596L219 642Z","#252b2c")
-  +P("M357 162L326 218V596L357 642Z","#11191e")
-  +P("M219 162H357L326 218H251Z","#111619")
-  +P("M219 642L251 595H326L357 642Z","#393630")
-  +R(257,237,63,348,"#11191d",1)
-  +R(262,244,51,340,"#171e20",1)
-  +P("M263 583H312V587H263Z","#e2b27e90")
-  +E(289,592,45,23,"url(#threshold-spill)")
-  +P("M251 219V596L219 642M326 219V596L357 642","none","#77797055",1.6)
-  +E(289,654,98,36,"url(#threshold-spill)");
  const entryDetail=E(480,300,178,242,"url(#lamp-pool)")
   +P("M12 470H145L135 493H9Z","#56463c")+R(13,493,120,119,"url(#wood)",2)
   +R(20,503,105,27,"#342f2c",2)+E(73,517,4,2,"#afa089")+R(21,539,104,63,"#38312d")
@@ -125,6 +92,7 @@ function horrorArchitecture({R,P,E}){
    +R(0,612,576,93,"#3e4849")+P("M0 614H576M0 682H576","none","#82918d66",1.6)
    +P("M91 612L45 704M238 612L227 704M389 612L425 704M505 612L558 704","none","#171e2470",1.5)
    +R(0,705,576,319,"url(#street-asphalt)")+R(0,700,576,6,"#79807a")
+   +materialPlane(P,{seam:705,vanish:370,material:"asphalt",ink:"#18252c45"})
    +P("M0 823L576 866","none","#151c2340",3)
    +P("M31 915L112 922M183 929L266 935M367 944L453 952","none","#b1a9974a",3.4)
    +E(83,784,120,64,"url(#lamp-pool)")+E(337,743,112,21,"url(#window-pool)")
@@ -144,9 +112,9 @@ function horrorArchitecture({R,P,E}){
   }).join("");
   return R(0,0,576,690,"url(#plaster)")+bricks
    +P("M0 0H576V154L472 134H104L0 155Z","#151e24")
+   +floor(674,315,"concrete")
    +P("M0 154L104 134V675L0 761Z","#282f34")
    +P("M576 154L472 134V675L576 761Z","#20292f")
-   +floor(674,315,"concrete")
    +R(213,204,157,470,"#111a1f")
    +P("M219 211L246 250V635L219 669Z","#383c3c")
    +P("M364 211L339 250V635L364 669Z","#242b30")
@@ -162,10 +130,10 @@ function horrorArchitecture({R,P,E}){
    +E(299,711,152,37,"url(#lamp-pool)");
  };
  const attic=()=>{
-  const beams=Array.from({length:6},(_,i)=>{
-   const a=37+i*92,x=288+(a-288)*.46;
-   return P(`M${a} 655L${x} 352`,"none","#151b21",3)
-    +P(`M${a+3} 655L${x+1} 352`,"none","#a2968150",1);
+  const beams=[0,1,2,3].map(i=>{
+   const y=135+i*51,span=155+i*26,foot=358+i*25;
+   return P(`M${288-span} ${foot}L288 ${y}L${288+span} ${foot}`,"none",i%2?"#322c2a":"#453b34",6+i*1.4)
+    +P(`M${288-span} ${foot-3}L288 ${y-3}L${288+span} ${foot-3}`,"none","#937c6342",1.1);
   }).join("");
   return R(0,0,576,675,"#151c24")
    +P("M288 45L576 344V674H0V344Z","url(#plaster)")
@@ -175,7 +143,7 @@ function horrorArchitecture({R,P,E}){
    +P("M288 59L0 347M288 59L576 347","none","#7e6b5f55",3)
    +P("M85 373H491M119 307H457","none","#2a2627",15)
    +P("M85 369H491M119 302H457","none","#86715a55",2)
-   +floor(655,288)+beams
+   +beams+floor(655,288)
    +R(190,332,199,226,"#181d21")
    +framedWindow(207,350,166,175)
    +E(289,534,156,172,"url(#window-pool)")
@@ -221,7 +189,7 @@ function horrorArchitecture({R,P,E}){
    +P("M29 665H547L569 698H5Z","#5b5b52")
    +P("M5 698H569V723H5Z","#373e3e")
    +P("M5 722H569L576 760H0Z","#4d514a")
-   +P("M0 760H576V773H0Z","#30373c")
+   +P("M0 760H576V773H0Z","#30373c")+materialPlane(P,{seam:773,material:"concrete",ink:"#18242a65"})
    +P("M16 169V710M555 169V710","none","#202a30",19)
    +P("M9 170V710M548 170V710","none","#8485785a",3)
    +R(403,184,22,42,"#1a2226",3)+R(407,189,14,29,"#b39362",2)
@@ -230,12 +198,32 @@ function horrorArchitecture({R,P,E}){
    +P("M202 672H395L418 704H176Z","#342b2e","#65544a",2)
    +P("M192 696H402","none","#a18a745e",1.1);
  };
+ const staircase=()=>{
+  const project=projector({x:344,y:390,eye:1.57,focal:637});
+  const polygon=(points,fill,stroke="none",width=1)=>P(pointsPath(points.map(project),true),fill,stroke,width);
+  const line=(points,color,width)=>P(pointsPath(points.map(project)),"none",color,width);
+  const near=2.4,far=5.27,rise=.168,tread=.32,left=-.62,right=.62;
+  let built=polygon([[left,0,near],[right,0,near],[right,1.75,far],[left,1.75,far]],"#10191e");
+  for(let i=8;i>=0;i--){
+   const z=near+i*tread,y=i*rise,up=y+rise;
+   built+=polygon([[left,up,z],[right,up,z],[right,up,z+tread],[left,up,z+tread]],
+    i%2?"#595752":"#5c5c55","#292b2b",1.2)
+    +polygon([[left,y,z],[right,y,z],[right,up,z],[left,up,z]],"#33373a","#282d30",1.2)
+    +line([[left+.025,up,z+.010],[right-.025,up,z+.010]],"#9c917465",1.7);
+  }
+  for(const side of [left,right]){
+   const posts=[0,3,6,9].map(i=>[side,.93+i*rise,near+i*tread]);
+   built+=line(posts,"#202629",6)+line(posts.map(([x,y,z])=>[x,y+.013,z]),"#7d756751",1.5);
+   for(const [x,y,z] of posts)built+=line([[x,y-.94,z],[x,y,z]],"#24282b",3.8);
+  }
+  return built;
+ };
  const foreground=(side)=>{
   const s=side==="right"?`<g transform="translate(576 0) scale(-1 1)">`:"<g>";
   return s+P("M0 0H62L45 108L36 779L62 1024H0Z","#0e151c")
    +P("M60 0L45 114L35 780L62 1024L53 1024L28 780L36 112L51 0Z","#6f686250")
    +P("M0 714L26 692V781L0 806Z","#1a2025")+"</g>";
  };
- return {defs,floor,architecture,framedWindow,runner,hallRecess,entryDetail,closetDepth,bedroomDetail,loungeDetail,studyDetail,street,basement,attic,porch,dampPlaster,doorWear,foreground};
+ return {defs,floor,architecture,framedWindow,runner,staircase,entryDetail,closetDepth,bedroomDetail,loungeDetail,studyDetail,street,basement,attic,porch,dampPlaster,doorWear,foreground};
 }
 export {horrorArchitecture};

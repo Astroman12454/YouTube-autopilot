@@ -66,6 +66,13 @@ function sceneCoverage({line,n,intent,primary,actors,shots,scene,stage,previousS
  // Do not overwrite a reveal/reaction cut already timed by the narrative director.
  if(shots.some(s=>["narrative_context","narrative_emphasis","reveal_detail","reveal_reaction"].includes(s.role)))return {shots,reason:"narrative_cut_preserved"};
  const min=line.montage?.minFrames??21,wide=stage?.background?.startsWith("set_horror_")&&stage.background!=="set_horror_porch"&&!stage.catalog?{focus:primary,framing:"full",follow:true,role:"location_establish",movement:"hold"}:{focus:"wide",framing:"full",role:"location_establish",movement:"hold",foreground:true};
+ if(scene.changed&&stage.focus.corridor_axis&&["establish","look","wait"].includes(intent)&&actors.length===1&&n>=min*2){
+  const cut=Math.max(min,Math.min(n-min,Math.round(n*.36)));
+  return {shots:[
+   {focus:"corridor_axis",frames:cut,movement:"hold",role:"location_establish"},
+   {focus:primary,framing:"medium",frames:n-cut,follow:true,movement:"hold",role:"subject_context"}
+  ],reason:"corridor_axis_then_subject"};
+ }
  const mid={focus:primary,framing:"medium",follow:true,role:"subject_context",movement:"hold"};
  const portrait={focus:primary,framing:"portrait",follow:true,role:"emotional_emphasis",movement:"hold",composition:{headroom:.045}};
  // On arrival, first show both speakers in their shared environment, without adding cuts or moving the reaction cue.

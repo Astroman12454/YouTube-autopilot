@@ -4,7 +4,6 @@ const SURFACES={
  set_horror_closet:{glass:[[44,135,71,102],[122,135,71,102],[44,243,71,89],[122,243,71,89]],curtains:[[21,112,32,243,1]]},
  set_horror_basement:{spill:[299,711,152,37]},
  set_horror_attic:{glass:[[207,350,80,91],[293,350,80,91],[207,447,80,78],[293,447,80,78]]},
- set_horror_hall:{spill:[289,652,118,43],clock:[511,128,22]},
  set_horror_porch:{glass:[[75,260,39,72],[119,260,38,72],[75,337,39,73],[119,337,38,73],[423,260,32,58],[461,260,33,58]],wetFloor:[0,773,576,251]},
  set_horror_entry:{spill:[290,652,111,31]},
  set_horror_study:{glass:[[357,162,73,88],[435,162,82,88],[357,256,73,94],[435,256,82,94]]},
@@ -53,8 +52,8 @@ function surfaceDripEvents(asset,state,first,last){
  }
  return out;
 }
-function drawSurfaceLife(g,asset,f,state={},lightLevel=1){
- const profile=SURFACES[asset];if(!profile||state.disabled||!Number.isFinite(f))return;
+function drawSurfaceLife(g,asset,f,state={},lightLevel=1,profile=SURFACES[asset]){
+ if(!profile||state.disabled||!Number.isFinite(f))return;
  const t=f/30,level=clamp(lightLevel,.05,1.2);
  g.save();
  // Moving outside lights, droplets and specular glints are clipped to each pane.

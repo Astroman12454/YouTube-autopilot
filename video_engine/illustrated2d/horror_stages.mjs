@@ -1,3 +1,4 @@
+import {materialPlane,renderCorridor} from './set_perspective.mjs';
 import {installNoirCatalog} from './noir_catalog_art.mjs';
 import {horrorArchitecture} from './horror_architecture.mjs';
 import {materialDefs,textureFill} from './material_surfaces.mjs';
@@ -29,9 +30,7 @@ function horrorStages(lib){
  const cabinet=E(440,652,110,15,"url(#contact-shadow)")+R(345,195,190,455,"#111618",3)+R(355,205,170,435,"url(#wood)",1)+R(360,215,78,415,"url(#wood)")+R(442,215,78,415,"url(#wood)")+P("M360 215H438V630H360Z","none","#11191d",2)+P("M442 215H520V630H442Z","none","#11191d",2)+P("M365 225V614M515 225V614","none","#4b5050",2)+E(426,438,4,7,"#777978")+E(452,438,4,7,"#777978");
  const bed=E(139,653,121,19,"url(#contact-shadow)")+R(32,430,210,223,"#12171b",4)+R(41,446,192,129,"#454849",4)+P("M49 466Q80 452 127 464Q135 478 126 497Q88 503 49 494Q44 482 49 466Z","url(#fabric)","#82929145",1)+P("M141 464Q174 454 220 465Q227 482 220 495Q179 503 141 495Q137 482 141 464Z","url(#fabric)","#82929145",1)+R(35,505,204,129,"url(#fabric)",4)+P("M35 530Q140 544 239 528M35 595Q120 580 239 597","none","#141e2760",2)+P("M44 540Q65 551 88 542T126 548M154 515Q164 553 160 589T177 629M209 519Q196 545 211 573T220 627","none","#92a2a14a",1.6)+P("M41 610Q100 600 152 613T234 607","none","#121b2260",3)+R(45,634,14,19,"#101518")+R(211,634,14,19,"#101518");
  const bevel=(x,y,w,h)=>P(`M${x+w} ${y}H${x}V${y+h}`,"none","#91999255",1.7)+P(`M${x} ${y+h}H${x+w}V${y}`,"none","#0b111480",2.5);
- const door=(x,closed=true)=>R(x,154,154,496,"#0a0f12",2)+R(x+8,162,138,480,closed?"url(#wood)":"#090d10")+bevel(x+8,162,138,480)+ (closed?R(x+18,176,118,191,"#333b3c")+bevel(x+18,176,118,191)+R(x+18,377,118,248,"#242a2d")+bevel(x+18,377,118,248)+R(x+112,418,16,36,"url(#steel)",2)+E(x+125,436,5,6,"#777d79")+R(x+111,433,19,5,"url(#steel)",2):P(`M${x+13} 162H${x+40}V642H${x+13}Z`,"#22282b"));
- const hall=wall(5)+architecture.dampPlaster(1,396,77,231)+architecture.dampPlaster(515,378,62,242)
-  +door(42)+architecture.doorWear(51,163,138,478)+door(385)+architecture.doorWear(394,163,138,478)+door(211,false)+architecture.hallRecess+architecture.runner(236,656,104,224)+R(244,58,88,10,"#829096")+P("M244 69H332L410 640H165Z","#a1b7bd0b");
+ const corridor=renderCorridor({R,P,E});
  const slots={left:{x:157,y:478,scale:1.15},center:{x:288,y:478,scale:1.15},right:{x:425,y:478,scale:1.15}};
  // Fixed grain, paint wear and floor-board joints are drawn once into the SVG.
  const material=(seed)=>Array.from({length:85},(_,i)=>{const x=(i*137.91+seed*83)%576,y=100+(i*47.29)%530,len=2+i%9;return P(`M${x} ${y}l${len} ${i%3-1}`,"none",i%2?"#77818115":"#080e1420",.65);}).join("")+Array.from({length:6},(_,i)=>{const y=660+i*60,x=(i*163+seed*73)%576;return P(`M${x} ${y}v45`,"none","#111b202a",1.2);}).join("");
@@ -39,10 +38,14 @@ function horrorStages(lib){
  const bedside=E(285,645,49,12,"url(#contact-shadow)")+R(246,520,77,121,"#171e22",3)+R(251,527,67,30,"#454b4a")+R(253,562,63,64,"#333c40")+E(285,543,3,3,"#93948a")+R(281,459,5,62,"#555b5a")+P("M264 441H302L313 473H254Z","#525854")+R(266,470,35,3,"#93948a")+P("M38 508Q83 501 114 523T235 518M42 555Q97 568 155 550T233 564","none","#74838b33",1.3);
  set("horror_bedroom",wall(3)+window+bed+cabinet+bedside+architecture.bedroomDetail);
  lib.sets.horror_bedroom.focus.window=[117,250,1.85];
- const hallTrim=E(511,128,31,31,"#11181c")+E(511,128,26,26,"#474a45")+E(511,128,23,23,"#272e2e")+R(0,614,576,7,"#535b592c")+R(8,81,12,530,"#172024")+R(556,81,12,530,"#172024")+R(8,350,22,44,"#394347",2)+R(12,359,12,23,"#a6aba1",2)+R(16,362,4,14,"#586260");
- set("horror_hall",hall+hallTrim,[],["left","right"]);
- lib.sets.horror_hall.focus.doorway=[288,393,1.8];
- lib.sets.horror_hall.watchPoint={focus:"doorway",bounds:[250,216,77,380]};
+ set("horror_hall",corridor.art,[],["left","right"]);
+ const hallStage=lib.sets.horror_hall,[hallX,hallY,hallW,hallH]=corridor.opening;
+ Object.assign(hallStage,{slots:corridor.slots,routes:{approach:corridor.route},edgeGround:971,
+  surfaceProfile:{clock:[...corridor.clock,10],spill:[288,hallY+hallH+14,62,28]},
+  humanScale:{ground:corridor.slots.center.groundY,scale:corridor.slots.center.scale,height:230*corridor.slots.center.scale}});
+ hallStage.focus.doorway=[...corridor.doorway,1.72];
+ hallStage.focus.corridor_axis=[288,512,1.08];
+ hallStage.watchPoint={focus:"doorway",bounds:[hallX+18,hallY+22,hallW-33,hallH-42]};
  // Wardrobe opening stays on a flat frontal plane; only the door surface moves.
  const open=R(345,195,190,455,"#111618")+R(354,204,172,438,"#090e11")+R(366,288,148,5,"#454849")+P("M368 298V580M382 298L399 317V588M486 298L464 317V570","none","#252c2f",5)+R(360,604,160,6,"#343b3e");
  put("prop_horror_closet_panel",172,438,R(0,0,172,438,"#22292b")+R(7,9,158,420,"#343b3b")+R(17,22,138,394,"#242b2e")+E(30,354,5,8,"#858b88"));
@@ -53,8 +56,11 @@ function horrorStages(lib){
  set("horror_entry",entry+architecture.doorWear(187,137,206,502)+architecture.dampPlaster(405,473,49,145)+architecture.entryDetail,[],["left","right"]);
  const study=wall(9)+R(25,135,167,447,"#171d21")+R(35,145,147,428,"#2b3438")+Array.from({length:4},(_,i)=>R(35,239+i*99,147,8,"#161b1e")+Array.from({length:8},(_,j)=>R(40+j*17,165+i*99+(j%3)*7,12,67-(j%3)*7,["#51534c","#45494b","#35464b","#625953"][j%4])).join("")).join("")+R(346,151,182,210,"#151b1e")+R(357,162,160,188,"#39464c")+R(430,162,5,188,"#192124")+R(357,250,160,6,"#192124")+P("M357 162H423L357 228Z","#92a4aa21")+R(231,610,302,24,"#3d3d3b")+R(243,634,12,141,"#1b2023")+R(510,634,12,141,"#1b2023");
  set("horror_study",study+architecture.studyDetail);
- const stairs=wall(12)+R(290,159,201,488,"#151a1d")+R(302,171,178,470,"#232c30")+P("M41 650H535V710H41Z","#171d21")+Array.from({length:7},(_,i)=>R(46+i*58,660-i*37,58,38,i%2?"#434748":"#343b3e")+P(`M${46+i*58} ${660-i*37}h58`,"none","#757b79",1)).join("")+P("M50 540L457 281M50 540V660M457 281V438","none","#1b2124",8);
+ const stairs=wall(12)+P("M212 224H489V655H212Z","#242c30")
+  +P("M212 224L264 273V626L212 655Z","#3e4141")+P("M489 224L438 273V626L489 655Z","#272d32")
+  +R(265,273,170,355,"url(#recess)")+E(341,337,90,113,"url(#lamp-pool)")+architecture.staircase();
  set("horror_stairs",stairs);
+ lib.sets.horror_stairs.focus.steps=[342,608,1.24];
  // Frontal bathroom: the framed mirror is a dynamic clipped layer, never a black SVG beam.
  const bath=wall(19,"tile")+R(0,90,576,560,"url(#ceramic)")+Array.from({length:8},(_,i)=>R(i*72,90,1,560,"#1f292d")).join("")+Array.from({length:8},(_,i)=>R(0,90+i*72,576,1,"#1f292d")).join("")+R(27,157,112,493,"#151e22")+R(36,168,94,471,"#273034")+E(119,438,4,5,"#737c7b")+R(291,191,248,411,"#151b20")+R(298,198,234,397,"url(#steel)")+R(303,203,224,387,"#34444b")+R(321,150,188,16,"#96a4a2")+P("M326 166H506L539 601H291Z","#b2c1c00c")+P("M293 603Q300 599 313 599H521Q539 599 541 607V625Q534 635 521 635H313Q294 633 293 625Z","url(#ceramic)","#9ca7a36b",1)+E(417,611,61,9,"#25343a")+E(417,610,43,5,"#142128")+E(417,613,3,1.5,"#9ba5a0")+R(311,632,212,108,"#293339",2)+P("M394 603V574Q394 557 414 557Q434 557 434 574V590","none","#8d9694",5)+R(325,668,184,2,"#151b20");
  const bathDetail=R(155,268,81,7,"#777e7b")+R(160,275,5,92,"#5d686b")+R(224,275,5,92,"#5d686b")+P("M166 278H220L217 370Q193 378 169 370Z","#566569")+P("M177 283V365M193 283V367M208 283V365","none","#899b9b55",1.2)+R(356,591,13,12,"#919d97",3)+R(350,579,22,12,"#353d3d",2)+R(466,575,22,26,"#6a736b",3)+R(469,569,15,6,"#9a9e91",2);
@@ -64,10 +70,11 @@ function horrorStages(lib){
  lib.sets.horror_bathroom.focus.mirror=[415,397,2.2];
  // Original frontal underground railway, metal panels and glass, distinct from domestic sets.
  const metal=(x,y,w,h)=>R(x,y,w,h,"#1b242a")+R(x+3,y+3,w-6,h-6,"url(#steel)")+R(x+5,y+5,w-10,2,"#87918d45");
- const platform=wall(27)+R(0,95,576,536,"#273238")+Array.from({length:7},(_,i)=>R(i*83,95,2,536,"#171e22")).join("")+R(0,250,576,320,"#10191e")+R(15,263,546,290,"#35444c")+R(20,271,536,5,"#748187")+R(244,263,7,290,"#141d21")+R(0,631,576,32,"#7d7460")+Array.from({length:28},(_,i)=>R(i*21,637,11,18,"#aaa082")).join("")+R(0,665,576,7,"#141b20")+R(45,104,485,13,"#6d7d7e")+R(45,108,485,4,"#b2bbb4")+R(13,135,23,486,"#1c2529")+R(540,135,23,486,"#1c2529");
+ const platform=wall(27)+R(0,95,576,536,"#273238")+Array.from({length:7},(_,i)=>R(i*83,95,2,536,"#171e22")).join("")+R(0,250,576,320,"#10191e")+R(15,263,546,290,"#35444c")+R(20,271,536,5,"#748187")+R(244,263,7,290,"#141d21")+R(0,631,576,32,"#7d7460")+Array.from({length:28},(_,i)=>R(i*21,637,11,18,"#aaa082")).join("")+R(0,665,576,7,"#141b20")+R(45,104,485,13,"#6d7d7e")+R(45,108,485,4,"#b2bbb4")+materialPlane(P,{seam:673,material:"concrete",ink:"#19222770"})+R(13,135,23,486,"#1c2529")+R(540,135,23,486,"#1c2529");
  set("horror_platform",platform,[],["left","right"]);
  lib.sets.horror_platform.focus.window=[288,400,1.55];
- const trainWall=wall(31)+R(0,72,576,574,"#434d50")+R(0,76,576,82,"#252e33")+R(20,153,536,8,"#8e9c98")+R(0,547,576,7,"#1a242a")+R(0,642,576,10,"#151b20");
+ const trainWall=wall(31,"tile")+R(0,72,576,574,"#434d50")+R(0,76,576,82,"#252e33")+P("M0 74L123 126H454L576 74M0 112L116 147H459L576 112","none","#9caba845",3)
+  +P("M85 91L169 133M491 91L407 133","none","#aab3a16b",5)+R(20,153,536,8,"#8e9c98")+R(0,547,576,7,"#1a242a")+R(0,642,576,10,"#151b20");
  const trainWindow=(x)=>metal(x,210,159,180)+R(x+11,222,137,156,"#131e25")+P(`M${x+13} 225h61l-61 82z`,"#7f9ba41b")+R(x+78,222,3,156,"#313c42");
  const trainDoor=metal(203,183,170,460)+R(212,194,152,440,"#303b40")+R(286,194,3,440,"#10181e")+R(220,215,57,175,"#111b22")+R(299,215,57,175,"#111b22")+R(224,219,49,4,"#687c83")+R(303,219,49,4,"#687c83");
  const rails=R(0,411,190,7,"#78817e")+R(386,411,190,7,"#78817e")+R(177,412,7,232,"#465459")+R(392,412,7,232,"#465459")+R(20,118,536,6,"#7a8785");
@@ -112,7 +119,7 @@ function horrorStages(lib){
  lib.sets.horror_entry.focus.front_door=[289,394,1.6];
  lib.sets.horror_entry.houseDoor={id:"house_front_door",focus:"front_door",x:188,y:135,w:204,h:507,
   open:0,material:"oak",interior:"#101920",color:"#403e36",panel:"#35332d",warmSpill:true,depth:-5};
- lib.sets.horror_hall.houseDoor={id:"house_hall_door",focus:"doorway",x:219,y:162,w:138,h:480,
+ lib.sets.horror_hall.houseDoor={id:"house_hall_door",focus:"doorway",x:hallX,y:hallY,w:hallW,h:hallH,
   open:.84,material:"oak",recess:true,color:"#3f413b",panel:"#333833",depth:-5};
  // Separate glass panes from solid frames so apparitions remain outside the building.
  const windowPoint=(bounds,barX,barWidth,barY,barHeight)=>{
@@ -139,15 +146,16 @@ function horrorStages(lib){
  }
  lib.sets.horror_closet.watchPoint={focus:"closet",bounds:[374,298,130,315]};
  lib.sets.horror_entry.apparitionPoints={shadow:{focus:"front_door",bounds:[189,139,202,500],door:"house_front_door"}};
- lib.sets.horror_hall.apparitionPoints={shadow:{focus:"side_door",bounds:[395,164,130,475]}};
- lib.sets.horror_hall.focus.side_door=[460,398,1.85];
+ hallStage.apparitionPoints={shadow:{focus:"side_door",bounds:corridor.sideDoor.bounds,polygon:corridor.sideDoor.polygon}};
+ hallStage.focus.side_door=[...corridor.sideDoor.focus,1.68];
  for(const id of ["horror_hall","horror_entry","horror_basement","horror_street","horror_porch","horror_train","horror_train_dark"]){
   const stage=lib.sets[id];
   stage.apparitionPoints={...stage.apparitionPoints,pursuit:{focus:"pursuit",bounds:[83,493,id==="horror_basement"?635:650,715]}};
   stage.focus.pursuit=[288,504,1.13];
+  if(id==="horror_hall")Object.assign(stage.apparitionPoints.pursuit,{bounds:[85,491,568,650],walkway:corridor.walkway});
  }
  for(const [id,bounds] of Object.entries({
-  horror_entry:[47,136,116,473],horror_hall:[85,190,130,435],horror_basement:[366,225,155,398],
+  horror_entry:[47,136,116,473],horror_hall:[125,322,68,207],horror_basement:[366,225,155,398],
   horror_bedroom:[198,154,139,277],horror_kitchen:[278,226,122,254],horror_living_room:[51,154,202,246],
   horror_study:[200,153,137,423]
  })){
@@ -158,7 +166,7 @@ function horrorStages(lib){
  // Keep sound and light anchored to the visible source, even across a cut.
  const coordinates={
   horror_porch:{fixture:[415,207],door:[356,429],wall:[470,390]},
-  horror_hall:{fixture:[288,64],door:[290,455],wall:[93,353]},
+  horror_hall:{fixture:corridor.fixture,door:[hallX+hallW*.82,hallY+hallH*.51],wall:corridor.wall},
   horror_entry:{fixture:[490,239],door:[357,445],wall:[103,338]},
   horror_basement:{fixture:[295,163],door:[294,465],wall:[423,385],pipe:[447,181]},
   horror_attic:{door:[139,524],wall:[460,355]},
@@ -182,10 +190,9 @@ function horrorStages(lib){
  const calibrated={
   horror_bedroom:{ground:715,scale:1.85,x:[116,288,460]},
   horror_closet:{ground:715,scale:1.85,x:[116,288,460]},
-  horror_hall:{ground:704,scale:1.87,x:[116,288,460]},
   horror_entry:{ground:705,scale:1.94,x:[116,288,460]},
   horror_study:{ground:795,scale:1.84,x:[116,288,460]},
-  horror_stairs:{ground:755,scale:1.78,x:[116,288,460]},
+  horror_stairs:{ground:844,scale:1.83,x:[116,288,460]},
   horror_bathroom:{ground:794,scale:1.84,x:[116,288,460]},
   horror_platform:{ground:727,scale:1.75,x:[116,288,460]},
   horror_train:{ground:684,scale:1.73,x:[116,288,460]},

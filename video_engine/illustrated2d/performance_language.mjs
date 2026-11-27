@@ -1,3 +1,4 @@
+import {materialPlane} from './set_perspective.mjs';
 function gesturePose(a,f){
  const action=a.action||"idle",t=Math.max(0,(f-(a.actionStart??0))/30),speed=a.actionSpeed??1;
  const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
@@ -18,11 +19,11 @@ function transportStages(lib){
  const P=(d,c,stroke="none",sw=1)=>`<path d="${d}" fill="${c}" stroke="${stroke}" stroke-width="${sw}"/>`;
  const E=(x,y,rx,ry,c)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/>`;
  const put=(id,w,h,b)=>{lib.assets[id]="art/"+id+".svg";lib.files[id+".svg"]=`<svg xmlns="http://www.w3.org/2000/svg" width="${w*2}" height="${h*2}" viewBox="0 0 ${w} ${h}">${b}</svg>`};
- const skyline=(night)=>R(0,0,576,1024,night?"#314d63":"#b5d8dc")+Array.from({length:8},(_,i)=>{const h=135+i%3*40,x=i*79-24;return R(x,385-h,72,h,night?"#536572":"#a3b8b9")+Array.from({length:6},(_,j)=>R(x+9+j%3*21,395-h+Math.floor(j/3)*42,13,25,night?(j%2?"#dfba77":"#334d60"):"#d5e2e0")).join("")}).join("")+R(0,385,576,639,night?"#59626b":"#c0b9a8")+P("M0 725H576V1024H0Z",night?"#3e454e":"#7a8586")+P("M0 752H576","none","#e0d5b7",6)+P("M0 953H576","none","#e0d5b7",6);
+ const skyline=(night)=>R(0,0,576,1024,night?"#314d63":"#b5d8dc")+Array.from({length:8},(_,i)=>{const h=135+i%3*40,x=i*79-24;return R(x,385-h,72,h,night?"#536572":"#a3b8b9")+Array.from({length:6},(_,j)=>R(x+9+j%3*21,395-h+Math.floor(j/3)*42,13,25,night?(j%2?"#dfba77":"#334d60"):"#d5e2e0")).join("")}).join("")+R(0,385,576,639,night?"#59626b":"#c0b9a8")+P("M0 725H576V1024H0Z",night?"#3e454e":"#7a8586")+materialPlane(P,{seam:727,material:"asphalt",vanish:392,ink:"#26364160"})+P("M0 752H576","none","#e0d5b7",6)+P("M0 953H576","none","#e0d5b7",6);
  put("set_city_day",576,1024,skyline(false));put("set_city_night",576,1024,skyline(true));
  const bus=R(12,21,340,131,"#3e7c83",14)+R(21,29,322,70,"#cad9d7",6)+Array.from({length:5},(_,i)=>R(31+i*58,37,49,53,"#496871",4)).join("")+R(14,108,336,15,"#e4cda3")+R(296,30,44,119,"#43636b",5)+R(305,38,26,48,"#9dc2c4",4)+E(77,151,23,23,"#28333a")+E(77,151,11,11,"#a5b0b0")+E(282,151,23,23,"#28333a")+E(282,151,11,11,"#a5b0b0")+R(338,110,12,13,"#f6dd9c",3);
  put("prop_bus",365,185,bus);
- put("set_bus_interior",576,1024,R(0,0,576,1024,"#6b9398")+R(0,76,576,80,"#c1d4cd")+P("M0 164H576V512H0Z","#abc7c7")+Array.from({length:3},(_,i)=>R(28+i*190,173,160,310,"#476e7d",8)+R(37+i*190,185,142,285,"#90b5be",5)+P(`M${37+i*190} 425L${179+i*190} 320V470H${37+i*190}Z`,"#7c969c")).join("")+R(0,512,576,130,"#527c83")+P("M0 640H576V1024H0Z","#8e9693")+P("M0 805L576 805M0 934L576 934","none","#676e6e",3)+R(22,159,9,720,"#e0b65d")+R(545,159,9,720,"#e0b65d"));
+ put("set_bus_interior",576,1024,R(0,0,576,1024,"#6b9398")+R(0,76,576,80,"#c1d4cd")+P("M0 164H576V512H0Z","#abc7c7")+Array.from({length:3},(_,i)=>R(28+i*190,173,160,310,"#476e7d",8)+R(37+i*190,185,142,285,"#90b5be",5)+P(`M${37+i*190} 425L${179+i*190} 320V470H${37+i*190}Z`,"#7c969c")).join("")+R(0,512,576,130,"#527c83")+P("M0 640H576V1024H0Z","#8e9693")+materialPlane(P,{seam:640,material:"concrete",ink:"#526566b0"})+P("M0 115L138 155H438L576 115M145 160H430","none","#52767a",4)+R(22,159,9,720,"#e0b65d")+R(545,159,9,720,"#e0b65d"));
  put("prop_bus_seat",135,215,R(18,2,100,129,"#315c76",15)+R(24,11,88,108,"#52819a",11)+P("M12 126H122L134 154H1Z","#638fa1","#334e60",2)+R(15,154,9,59,"#444e52")+R(111,154,9,59,"#444e52"));
  put("prop_radio",64,115,R(24,0,7,25,"#35474d",2)+R(5,23,54,90,"#303b42",8)+R(12,31,40,24,"#8eafaa",3)+Array.from({length:4},(_,i)=>R(14,65+i*6,36,2,"#77878b")).join("")+E(31,99,6,6,"#a5b4a8"));
  const slots={left:{x:145,y:450,scale:1.2},center:{x:288,y:450,scale:1.25},right:{x:431,y:450,scale:1.2}};

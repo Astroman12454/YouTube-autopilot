@@ -1,3 +1,4 @@
+import {materialPlane,roomEnvelope} from './set_perspective.mjs';
 import {NOIR_LOCATIONS} from './noir_catalog.mjs';
 
 // Original elevation and perspective artwork; architectural definitions below
@@ -17,19 +18,17 @@ function installNoirCatalog(lib,{R,P,E,put,architecture}){
   +P(`M${x+9} ${y+h-9}l${w*.19} ${-h*.12}h${w*.49}l${w*.19} ${h*.12}Z`,"#333b37")
   +P(`M${x+w*.27} ${y+h*.28}v${h*.58}H${x+w*.75}V${y+h*.30}Z`,"#1a262c");
  const room=(floor="concrete",ceiling=129)=>R(0,0,576,655,"url(#plaster)")+
-  P(`M0 0H576V${ceiling}L425 ${ceiling+34}H152L0 ${ceiling-10}Z`,"#151d22")+
-  P(`M0 ${ceiling-10}L152 ${ceiling+34}V618L0 701Z`,"#263238")+
-  P(`M576 ${ceiling}L425 ${ceiling+34}V618L576 701Z`,"#273136")+
-  architecture.floor(640,286,floor)+P("M0 687L152 628H425L576 687","none","#a39a7844",7);
+  architecture.floor(640,286,floor)+roomEnvelope(P,{seam:640,backTop:ceiling,left:76,right:500,sideDepth:88,
+   wall:"#263238",ceiling:"#151d22",trim:"#90866c50"});
  const pane=(x,y,w,h)=>architecture.framedWindow(x,y,w,h);
- const road=R(0,0,576,580,"url(#street-sky)")+P("M0 541L214 379L282 413L395 350L576 494V738H0Z","#27383c")+R(0,633,576,391,"url(#concrete-floor)");
+ const road=(material)=>R(0,0,576,580,"url(#street-sky)")+P("M0 541L214 379L282 413L395 350L576 494V738H0Z","#27383c")+R(0,633,576,391,"url(#concrete-floor)")+materialPlane(P,{seam:635,material,ink:"#17262d5b"});
  const path=P("M251 537H309L486 1024H55Z","#474b45")+P("M251 537L55 1024M309 537L486 1024","none","#9b98744f",3);
  const trunk=(x,base,height,lean,w,color)=>{
   const top=x+lean,right=top+w*.18;
   return P(`M${x-w*.42} ${base}Q${x-w*.2} ${base-height*.5} ${top} ${base-height}L${right} ${base-height}Q${x+w*.35} ${base-height*.39} ${x+w*.50} ${base}Z`,color)
    +P(`M${top+3} ${base-height*.88}l${-height*.13} ${-height*.16}m${height*.15} ${height*.24}l${height*.21} ${-height*.24}m${-height*.18} ${height*.39}l${-height*.18} ${-height*.12}`,"none",color,Math.max(2,w*.13));
  };
- const forest=road+path+Array.from({length:18},(_,i)=>{
+ const forest=road("earth")+path+Array.from({length:18},(_,i)=>{
   const x=(i*83+31)%598,base=594+(i%5)*41,height=257+(i*71)%363;
   if(x>218&&x<351&&i%3===0)return "";
   return trunk(x,base,height,(i%5-2)*13,12+(i%4)*11,["#253438","#202e34","#1a242a"][i%3]);
@@ -37,7 +36,7 @@ function installNoirCatalog(lib,{R,P,E,put,architecture}){
  +P("M0 872q77-23 119 14m341 33q55-26 116-22","none","#9a9a654c",2);
  const gravestone=(x,y,w,h)=>outline(`M${x} ${y+h}V${y+h*.28}Q${x+w*.5} ${y-h*.24} ${x+w} ${y+h*.28}V${y+h}Z`,"url(#plaster)")
   +P(`M${x+w*.16} ${y+h*.70}h${w*.65}`,"none","#1b252bd1",1.5);
- const cemetery=road+path+P("M105 623V356H472V626M119 609V377H458V609","none","#1d282e",11)+Array.from({length:16},(_,i)=>{
+ const cemetery=road("earth")+path+P("M105 623V356H472V626M119 609V377H458V609","none","#1d282e",11)+Array.from({length:16},(_,i)=>{
   const x=114+i*23;return P(`M${x} 602v-225l4 -13 4 13v225`,"none","#333b38",2);
  }).join("")+Array.from({length:10},(_,i)=>gravestone(i<5?28+i*29:434+(i-5)*24,460+(i%5)*47,35+(i%3)*12,74+(i%4)*14)).join("")
  +trunk(533,668,475,-21,38,"#1a262a");
@@ -46,7 +45,9 @@ function installNoirCatalog(lib,{R,P,E,put,architecture}){
   const y=445+(i*27)%230,x=(i*97)%555;return P(`M${x} ${y}h${10+i%7*7}`,"none","#a2a99935",1);
  }).join("")+P("M253 463H339L545 1024H25Z","url(#wood)")
  +Array.from({length:14},(_,i)=>{const q=(i+1)/15,y=463+q*q*560;return P(`M${253-228*q*q} ${y}H${339+206*q*q}`,"none","#151e24",1+q*3);}).join("")
- +P("M179 810V606M411 810V606M223 650V510M370 650V510","none","#312e2b",8);
+ +P("M179 810V606M411 810V606M223 650V510M370 650V510","none","#312e2b",8)
+ +P("M160 824L253 463M414 831L339 463","none","#9a896645",2.4)
+ +P("M177 607L223 510L247 467M409 608L370 510L343 466","none","#5a56504e",2.4);
  const tunnel=room()+brick(139,165,291,467)+doorway(226,243,125,380)+fixture(289,170,102)
  +P("M0 547L215 566M576 424L365 499","none","#677674",5)
  +P("M0 388L196 422V633M576 355L372 401V636","none","#6b6356",8);
@@ -98,12 +99,12 @@ function installNoirCatalog(lib,{R,P,E,put,architecture}){
  +outline("M213 419H369V536H213Z","#17242b")+P("M235 520L259 460H327L353 520","none","#85877154",4)
  +[52,480].map(x=>R(x,149,53,508,"url(#plaster)")+Array.from({length:6},(_,i)=>P(`M${x} ${476+i*19}l53 -15v8l-53 15Z`,"#85724e")).join("")).join("")
  +P("M121 101H455M144 173H432","none","#1b2529",19)+fixture(289,135,182);
- const shelter=road+P("M0 701L576 685V706L0 723Z","#81847a")+P("M37 864L223 856M349 850L533 842","none","#a8a18b50",3)
+ const shelter=road("concrete")+P("M0 701L576 685V706L0 723Z","#81847a")+P("M37 864L223 856M349 850L533 842","none","#a8a18b50",3)
   +pane(124,243,335,244)+P("M111 231L145 199H454L482 231Z","#303e43")
   +P("M105 239H485M117 240V645M470 240V645","none","#65716d",7)
   +P("M156 535H407V552H156ZM172 551V624M395 549V625","none","#303a3d",7)
   +R(500,287,5,355,"#596764")+R(477,269,53,42,"#707d79",2)+E(294,207,122,44,"url(#window-pool)");
- const funfair=road+P("M35 628L541 623L563 682H12Z","#394143")
+ const funfair=road("concrete")+P("M35 628L541 623L563 682H12Z","#394143")
   +P("M103 387L288 234L473 387Z","#524345","#262b30",6)
   +P("M289 240L184 383H268ZM289 240L349 383H438Z","#897353")
   +P("M101 387H475V408H101Z","#6d6250")+P("M144 410V653M232 410V636M344 410V643M433 410V650","none","#4c514b",6)
