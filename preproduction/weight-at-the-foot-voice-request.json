@@ -1,0 +1,14 @@
+{
+  "id": "orynax-the-weight-at-the-foot",
+  "scenario": "bedroom-weight",
+  "confirm": "INICIAR",
+  "publish": false,
+  "lines": [
+    {"text": "I woke up because the bed dipped. I live alone. I stayed still and watched the blanket pull tight at my feet.", "frames": 218, "tailFrames": 12},
+    {"text": "I thought something was sitting on the edge. Then the mattress went flat again. Whatever it was had stood up.", "frames": 201, "tailFrames": 14},
+    {"text": "A car passed outside. Its headlights swept across the wall. For a second I saw a head just above the footboard.", "frames": 223, "tailFrames": 15},
+    {"text": "I watched until the light went away. Nothing crossed the doorway. Nothing touched the floor.", "frames": 158, "tailFrames": 18},
+    {"text": "Then the mattress dipped beside my pillow. I felt the whole bed tilt toward it.", "frames": 159, "tailFrames": 20},
+    {"text": "I kept looking at the footboard. In the dark beside my ear, someone took a breath. Then it held it, waiting for me to turn.", "frames": 269, "tailFrames": 47}
+  ]
+}

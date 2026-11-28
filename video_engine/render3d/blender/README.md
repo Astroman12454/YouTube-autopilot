@@ -13,6 +13,15 @@ python3 -m video_engine.render3d.blender.produce \
   voice-goatman/measured.json voice-goatman/voice.wav output/goatman --confirm INICIAR
 ```
 
+**The Weight at the Foot** uses the same Kokoro bundle and the generic `local_voice` command. Its mattress and quilt have matching pressure shapes, including their cast shadows in the raster backend.
+
+```sh
+python3 -m video_engine.render3d.blender.local_voice \
+  preproduction/weight-at-the-foot-voice-request.json voice-weight kokoro-v1.0.int8.onnx voices-v1.0.bin
+python3 -m video_engine.render3d.blender.produce \
+  voice-weight/measured.json voice-weight/voice.wav output/weight --confirm INICIAR
+```
+
 ## Private production
 
 On a machine with a graphics-capable Blender install, run from the repository root.

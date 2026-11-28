@@ -94,7 +94,7 @@ void main() {
         float grain=noise3(local*vec3(38.,8.,145.));
         dirt += (.20*grain-.07)*close_up;
         rough=mix(rough*.7,rough*1.22,broad);
-    } else if(pbr.w>3.5 && pbr.w<4.5) {
+    } else if((pbr.w>3.5 && pbr.w<4.5) || (pbr.w>7.5 && pbr.w<8.5)) {
         float weave=sin(local.x*720.)*sin((local.y+local.z)*890.);
         dirt+=weave*.062*close_up;
     } else if(pbr.w>4.5 && pbr.w<5.5) {
@@ -110,7 +110,7 @@ void main() {
     }
     vec3 color = albedo*dirt;
     vec3 illumination = color * mix(vec3(.036,.047,.061),vec3(.079,.091,.107),max(0.0,n.z));
-    illumination += color * pbr.z * .48 * (pbr.w>6.5 ? bulb : 1.0);
+    illumination += color * pbr.z * .48 * (pbr.w>6.5 && pbr.w<7.5 ? bulb : 1.0);
     for(int k=0; k<5; ++k) {
         vec4 point=lights[k*3], direction=lights[k*3+1], tint=lights[k*3+2];
         vec3 ray=point.xyz-world;

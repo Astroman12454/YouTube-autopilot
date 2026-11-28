@@ -3,8 +3,9 @@ from dataclasses import dataclass
 from typing import Callable
 
 if __package__:
-    from . import goatman_plan, recursive_plan, timetable
+    from . import bedroom_plan, goatman_plan, recursive_plan, timetable
 else:
+    import bedroom_plan
     import goatman_plan
     import recursive_plan
     import timetable
@@ -24,6 +25,13 @@ class Episode:
 
 
 EPISODES={
+    bedroom_plan.SCENARIO: Episode(
+        "weight-at-the-foot-voice-request.json", "bedroom", bedroom_plan.schedule, bedroom_plan.audio_timeline,
+        ("wake", "look_feet", "release", "passing_head", "pillow_weight", "listen"),
+        "ORYNAX | The Weight at the Foot", "ORYNAX-The-Weight-at-the-Foot-POV.mp4",
+        "Original ORYNAX fiction in the bedside-creature creepypasta tradition.",
+        license=None,
+    ),
     goatman_plan.SCENARIO: Episode(
         "goatman-voice-request.json", "goatman_trailer", goatman_plan.schedule, goatman_plan.audio_timeline,
         ("arrival", "count", "cal", "fourth", "knocks", "outside_voice", "turn_to_you", "door_glass", "your_jacket"),

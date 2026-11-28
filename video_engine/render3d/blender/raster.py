@@ -17,7 +17,10 @@ TRANSFORMS = 256
 
 
 def source(name):
-    return (SHADERS/name).read_text()
+    code=(SHADERS/name).read_text()
+    if '#include "cloth.glsl"' in code:
+        code=code.replace('#include "cloth.glsl"', (SHADERS/"cloth.glsl").read_text())
+    return code
 
 
 def perspective(fov, aspect, near, far):
@@ -36,7 +39,7 @@ def properties(material):
     if surface is None:
         return (*material.diffuse_color[:3],.76,0,0,0)
     settings=surface.inputs
-    finish={"uniform":0,"concrete":2,"metal":3,"fabric":4,"terrazzo":5,"tread":6,"lamp":7}.get(material.get("orynax_finish"),0)
+    finish={"uniform":0,"concrete":2,"metal":3,"fabric":4,"terrazzo":5,"tread":6,"lamp":7,"pressure-fabric":8}.get(material.get("orynax_finish"),0)
     texture_profile=finish or int(settings["Normal"].is_linked)
     return (*material.diffuse_color[:3],settings["Roughness"].default_value,
             settings["Metallic"].default_value,settings["Emission Strength"].default_value,
@@ -96,7 +99,7 @@ class Raster:
             raise RuntimeError("Too many animated objects for the software rasterizer")
         self.geometry=ctx.buffer(np.concatenate(blocks).tobytes())
         self.view=ctx.vertex_array(self.picture,[(self.geometry,"3f 3f 3f 4f f","position","normal","base","surface","actor")])
-        self.casters=ctx.vertex_array(self.depth,[(self.geometry,"3f 40x f","position","actor")])
+        self.casters=ctx.vertex_array(self.depth,[(self.geometry,"3f 36x f f","position","material_profile","actor")])
         self.mats=np.repeat(np.eye(4,dtype="f4")[None,:,:],TRANSFORMS,axis=0)
         self.matrices=ctx.buffer(reserve=self.mats.nbytes)
         self.matrices.bind_to_uniform_block(0)
@@ -132,6 +135,10 @@ class Raster:
             else:
                 self.mats[index]=np.asarray(obj.matrix_world,dtype="f4").T
         self.matrices.write(self.mats)
+        dents=getattr(self.stage,"raster_dents",((0.,0.,0.,0.),)*2)
+        cloth=np.asarray(dents,dtype="f4").tobytes()
+        self.picture["cloth_dents"].write(cloth)
+        self.depth["cloth_dents"].write(cloth)
         ctx=self.ctx
         camera=self.stage.camera
         world=camera.matrix_world
