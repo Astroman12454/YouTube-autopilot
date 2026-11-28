@@ -5,13 +5,11 @@ from pathlib import Path
 import subprocess
 import sys
 
-from .timetable import FPS, VIEW_MODES, audio_timeline, schedule
+from .timetable import FPS, VIEW_MODES
+from .episodes import episode_for
 
 ROOT=Path(__file__).resolve().parents[3]
 SCRIPT=Path(__file__).with_name("render.py")
-REQUEST=ROOT/"preproduction/scp-087-voice-request.json"
-ATTRIBUTION=("Adapted from SCP-087 by Zaeyde and Exploration I from the SCP Wiki. "
-             "https://scp-wiki.wikidot.com/scp-087 | https://scp-wiki.wikidot.com/document-087-i")
 
 
 def run(args):
@@ -44,10 +42,11 @@ def main():
     if out.exists():
         cli.error("Use a new output directory for this production")
     measured=json.loads(plan.read_text())
-    original=json.loads(REQUEST.read_text())
+    episode=episode_for(measured)
+    original=json.loads((ROOT/"preproduction"/episode.request).read_text())
     if [row["text"] for row in measured["lines"]] != [row["text"] for row in original["lines"]]:
         cli.error("Measured narration differs from the approved script")
-    shots,boundaries=schedule(measured,a.view)
+    shots,boundaries=episode.schedule(measured,a.view)
     seconds=float(subprocess.check_output(["ffprobe","-v","error","-select_streams","a:0",
         "-show_entries","stream=duration","-of","csv=p=0",str(voice)],text=True).strip())
     if abs(seconds-boundaries[-1]/FPS)>.15:
@@ -59,11 +58,11 @@ def main():
         visual=a.assemble_visual.resolve()
         verify_visual(visual,boundaries[-1])
         out.mkdir(parents=True)
-        (out/"events.json").write_text(json.dumps(audio_timeline(shots,boundaries,a.view),indent=2))
+        (out/"events.json").write_text(json.dumps(episode.audio_timeline(shots,boundaries,a.view),indent=2))
         (out/"shots.json").write_text(json.dumps([
             dict(name=name,first=start,stop=stop,line=line) for name,start,stop,line in shots],indent=2))
     else:
-        settings=["--stills","--shots","threshold","thirteen_steps","switchback","reveal","reaction","lunge"] if a.stills else []
+        settings=["--stills","--shots",*episode.stills] if a.stills else []
         if a.denoise:
             settings.append("--denoise")
         modules=["--python-use-system-env"] if a.backend=="raster" else []
@@ -79,10 +78,10 @@ def main():
     finished=out/"mix/finished.mp4"
     run([sys.executable,"-m","video_engine.illustrated2d.finish","--visual",visual,
          "--voice",voice,"--events",out/"events.json","--cinematic-horror","--output",finished])
-    video=out/"ORYNAX-SCP-087-Exploration-I-3D.mp4"
+    video=out/episode.output
     run(["ffmpeg","-v","error","-n","-i",finished,"-map","0","-c","copy","-movflags","+faststart",
-         "-metadata","title=ORYNAX | SCP-087 | Exploration I | 3D",
-         "-metadata","copyright=CC BY-SA 3.0","-metadata",f"comment={ATTRIBUTION}",video])
+         "-metadata",f"title={episode.title}",
+         "-metadata","copyright=CC BY-SA 3.0","-metadata",f"comment={episode.credit}",video])
     run(["ffmpeg","-xerror","-v","error","-i",video,"-map","0:v:0","-map","0:a:0","-f","null","-"])
     print(video)
 

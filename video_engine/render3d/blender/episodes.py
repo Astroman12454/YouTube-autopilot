@@ -1,0 +1,42 @@
+"""Private native episode registry shared by preparation and Blender."""
+from dataclasses import dataclass
+from typing import Callable
+
+if __package__:
+    from . import recursive_plan, timetable
+else:
+    import recursive_plan
+    import timetable
+
+
+@dataclass(frozen=True)
+class Episode:
+    request: str
+    stage_module: str
+    schedule: Callable
+    audio_timeline: Callable
+    stills: tuple[str, ...]
+    title: str
+    output: str
+    credit: str
+
+
+EPISODES={
+    timetable.SCENARIO: Episode("scp-087-voice-request.json","scp087",timetable.schedule,
+        timetable.audio_timeline,("threshold","thirteen_steps","switchback","reveal","reaction","lunge"),
+        "ORYNAX | SCP-087 | Exploration I | 3D","ORYNAX-SCP-087-Exploration-I-3D.mp4",
+        "Adapted from SCP-087 by Zaeyde and Exploration I from the SCP Wiki. "
+        "https://scp-wiki.wikidot.com/scp-087 | https://scp-wiki.wikidot.com/document-087-i"),
+    recursive_plan.SCENARIO: Episode("scp-970-voice-request.json","recursive_room",recursive_plan.schedule,
+        recursive_plan.audio_timeline,("same_room","place_marker","upright_marker","window","double_raises","stop"),
+        "ORYNAX | SCP-970 | The Recursive Room","ORYNAX-SCP-970-The-Recursive-Room-POV.mp4",
+        "Adapted from SCP-970 by Freudian, from the SCP Wiki. https://scp-wiki.wikidot.com/scp-970 "
+        "| CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/"),
+}
+
+
+def episode_for(plan):
+    try:
+        return EPISODES[plan.get("scenario")]
+    except KeyError:
+        raise ValueError("No native stage registered for this episode") from None

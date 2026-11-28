@@ -4,11 +4,13 @@ from bisect import bisect_right
 import json
 from pathlib import Path
 import sys
+from importlib import import_module
 import subprocess
 import time
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from timetable import FPS, VIEW_MODES, audio_timeline, schedule
+from timetable import FPS, VIEW_MODES
+from episodes import episode_for
 
 
 def main(args):
@@ -30,16 +32,17 @@ def main(args):
     cli.add_argument("--threads",type=int,default=2)
     options=cli.parse_args(args)
     plan=json.loads(options.plan.read_text())
-    shots,sentences=schedule(plan,options.view)
+    episode=episode_for(plan)
+    shots,sentences=episode.schedule(plan,options.view)
     options.out.mkdir(parents=True,exist_ok=True)
-    timeline=audio_timeline(shots,sentences,options.view)
+    timeline=episode.audio_timeline(shots,sentences,options.view)
     (options.out/"events.json").write_text(json.dumps(timeline,indent=2))
     (options.out/"shots.json").write_text(json.dumps([dict(name=n,first=a,stop=b,line=l) for n,a,b,l in shots],indent=2))
     print(f"ORYNAX 3D: {len(shots)} shots, {timeline['frames']} frames, {len(timeline['events'])} audio events.",flush=True)
     if options.check:
         return
     import bpy
-    from scp087 import Stage
+    Stage=import_module(episode.stage_module).Stage
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s=bpy.context.scene
     s.render.engine="BLENDER_EEVEE_NEXT" if options.backend=="eevee" else "CYCLES"

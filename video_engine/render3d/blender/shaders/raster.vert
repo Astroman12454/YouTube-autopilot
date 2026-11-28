@@ -1,5 +1,5 @@
 #version 330
-layout(std140) uniform Transforms { mat4 poses[192]; };
+layout(std140) uniform Transforms { mat4 poses[256]; };
 uniform mat4 camera;
 uniform mat4 torch_camera;
 uniform mat4 hall_camera;

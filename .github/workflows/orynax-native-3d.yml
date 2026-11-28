@@ -6,6 +6,13 @@ name: ORYNAX — native 3D production
         description: Type INICIAR to render one private 3D master
         required: true
         type: string
+      episode:
+        description: Approved native episode
+        type: choice
+        default: scp-087
+        options:
+          - scp-087
+          - scp-970
       view:
         description: Point of view for the episode
         type: choice
@@ -14,7 +21,7 @@ name: ORYNAX — native 3D production
           - pov
           - cinematic
       voice_run:
-        description: Successful ORYNAX SCP-087 Gemini narration run ID
+        description: Successful Gemini narration run ID for the same episode
         required: true
         type: string
 permissions:
@@ -37,7 +44,7 @@ jobs:
           python3 -m unittest discover -s video_engine/render3d/blender -p 'test_*.py'
       - uses: actions/download-artifact@v4
         with:
-          name: ORYNAX-SCP-087-GEMINI-VOICE
+          name: ${{ inputs.episode == 'scp-970' && 'ORYNAX-SCP-970-GEMINI-VOICE' || 'ORYNAX-SCP-087-GEMINI-VOICE' }}
           run-id: ${{ inputs.voice_run }}
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/orynax-voice-${{ github.run_id }}-${{ github.run_attempt }}
@@ -50,10 +57,11 @@ jobs:
           python3 -m video_engine.render3d.blender.produce             "$VOICE/measured.json" "$VOICE/voice.wav" "$OUT" --confirm INICIAR --view "$VIEW"
       - uses: actions/upload-artifact@v4
         with:
-          name: ORYNAX-SCP-087-Exploration-I-3D
+          name: ${{ inputs.episode == 'scp-970' && 'ORYNAX-SCP-970-The-Recursive-Room-POV' || 'ORYNAX-SCP-087-Exploration-I-3D' }}
           retention-days: 14
           path: |
-            ${{ runner.temp }}/orynax-native-${{ github.run_id }}-${{ github.run_attempt }}/ORYNAX-SCP-087-Exploration-I-3D.mp4
+            ${{ runner.temp }}/orynax-native-${{ github.run_id }}-${{ github.run_attempt }}/ORYNAX-SCP-*-3D.mp4
+            ${{ runner.temp }}/orynax-native-${{ github.run_id }}-${{ github.run_attempt }}/ORYNAX-SCP-*-POV.mp4
             ${{ runner.temp }}/orynax-native-${{ github.run_id }}-${{ github.run_attempt }}/shots.json
-            preproduction/scp-087-exploration-credits.md
+            preproduction/${{ inputs.episode == 'scp-970' && 'scp-970-recursive-room-credits.md' || 'scp-087-exploration-credits.md' }}
           if-no-files-found: error

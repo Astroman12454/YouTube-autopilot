@@ -1,5 +1,5 @@
 #version 330
-layout(std140) uniform Transforms { mat4 poses[192]; };
+layout(std140) uniform Transforms { mat4 poses[256]; };
 uniform mat4 camera;
 in vec3 position;
 in float actor;

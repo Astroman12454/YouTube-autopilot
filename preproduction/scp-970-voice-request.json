@@ -1,0 +1,40 @@
+{
+  "id": "orynax-scp-970-the-recursive-room",
+  "scenario": "scp970-recursive-room",
+  "confirm": "INICIAR",
+  "publish": false,
+  "lines": [
+    {
+      "text": "You walk straight through the door. Somehow, you enter the room you just left. The same lamp is still flickering.",
+      "frames": 200
+    },
+    {
+      "text": "To prove it, you leave a red flashlight on the desk. Then you cross the room and open the door again.",
+      "frames": 210
+    },
+    {
+      "text": "There’s another red flashlight on the desk. Only this one is standing up. And the chair has turned to face the door.",
+      "frames": 220
+    },
+    {
+      "text": "You hear three knocks from the next room. You wait. Three more come from the door behind you.",
+      "frames": 180
+    },
+    {
+      "text": "You turn back. The handle is already moving. Through the little window, you see someone wearing your jacket.",
+      "frames": 180
+    },
+    {
+      "text": "You back away. The person on the other side stays perfectly still. Then they raise the same flashlight you left on the desk.",
+      "frames": 230
+    },
+    {
+      "text": "You run through the door at the other end. You’re back at the desk. This time both flashlights are gone.",
+      "frames": 200
+    },
+    {
+      "text": "Then you hear your own footsteps on the other side of the wall. They stop right where you’re standing.",
+      "frames": 190
+    }
+  ]
+}

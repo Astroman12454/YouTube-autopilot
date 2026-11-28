@@ -2,6 +2,8 @@
 
 Blender 4.3 or compatible, FFmpeg and Python 3.11+ are required. The native backend uses metres, manually authored camera coverage driven by the measured sentence clock, procedural PBR materials and real mesh occlusion. It shares Gemini narration and the existing mix bus with the rest of ORYNAX. SCP-087 is the first episode supported by this backend. Other episode catalogs still use their current providers.
 
+The registry also supports **SCP-970 · The Recursive Room**. Select `scp-970` in the private narration and native production workflows, or pass its measured Gemini plan to the same CLI. The stage is authored for `--view pov` and includes repeated records rooms, three flashlight states, and the double behind the wired inspection window. The release filename is `ORYNAX-SCP-970-The-Recursive-Room-POV.mp4`.
+
 ## Private production
 
 On a machine with a graphics-capable Blender install, run from the repository root.

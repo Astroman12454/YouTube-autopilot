@@ -1,9 +1,17 @@
-name: ORYNAX — SCP-087 Gemini narration
+name: ORYNAX — Private Gemini narration
 'on':
   push:
     branches: [main]
     paths: [preproduction/scp-087-voice-request.json]
   workflow_dispatch:
+    inputs:
+      episode:
+        description: Approved native episode
+        type: choice
+        default: scp-087
+        options:
+          - scp-087
+          - scp-970
 permissions:
   contents: read
 concurrency:
@@ -15,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
+      EPISODE: ${{ inputs.episode || 'scp-087' }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
@@ -25,12 +34,19 @@ jobs:
         run: |
           test -n "$GEMINI_API_KEY"
           python - <<'PY'
-          import json
+          import json, os
           from pathlib import Path
-          data = json.loads(Path("preproduction/scp-087-voice-request.json").read_text())
+          episode = os.environ["EPISODE"]
+          expected = {
+              "scp-087": "orynax-scp-087-the-stairwell",
+              "scp-970": "orynax-scp-970-the-recursive-room",
+          }[episode]
+          data = json.loads(Path(f"preproduction/{episode}-voice-request.json").read_text())
           assert data.pop("publish") is False and data.pop("confirm") == "INICIAR"
-          assert data["id"] == "orynax-scp-087-the-stairwell" and len(data["lines"]) == 8
-          Path("/tmp/scp-087-voice-plan.json").write_text(json.dumps(data))
+          assert data["id"] == expected and len(data["lines"]) == 8
+          Path("/tmp/orynax-voice-plan.json").write_text(json.dumps(data))
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              env.write(f"VOICE_ARTIFACT=ORYNAX-{episode.upper()}-GEMINI-VOICE\n")
           PY
       - name: Install speech and alignment dependencies
         run: |
@@ -43,16 +59,16 @@ jobs:
           ffprobe -version | sed -n '1p'
           python -m pip install -q 'google-genai>=2.24.0' 'PyYAML>=6,<7' numpy pysubs2 faster-whisper
       - name: Generate and align Gemini narration
-        run: python -m video_engine.illustrated2d.production_audio /tmp/scp-087-voice-plan.json /tmp/orynax-scp-087-gemini
+        run: python -m video_engine.illustrated2d.production_audio /tmp/orynax-voice-plan.json /tmp/orynax-gemini
       - name: Deliver private narration
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ORYNAX-SCP-087-GEMINI-VOICE
+          name: ${{ env.VOICE_ARTIFACT }}
           path: |
-            /tmp/orynax-scp-087-gemini/voice-original.wav
-            /tmp/orynax-scp-087-gemini/voice.wav
-            /tmp/orynax-scp-087-gemini/measured.json
-            /tmp/orynax-scp-087-gemini/voice-report.json
+            /tmp/orynax-gemini/voice-original.wav
+            /tmp/orynax-gemini/voice.wav
+            /tmp/orynax-gemini/measured.json
+            /tmp/orynax-gemini/voice-report.json
           if-no-files-found: warn
           retention-days: 7

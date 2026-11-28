@@ -13,7 +13,7 @@ import numpy as np
 
 
 SHADERS = Path(__file__).with_name("shaders")
-TRANSFORMS = 192
+TRANSFORMS = 256
 
 
 def source(name):
@@ -134,7 +134,7 @@ class Raster:
         world=camera.matrix_world
         main=perspective(camera.data.angle_y,self.width/self.height,.028,55)@world.inverted()
         active_light=self.lights[0].data.energy>.01
-        campus=role in {"threshold","equipment","door","hall_comparison","collapse","empty_exit"}
+        campus=getattr(self.stage,"raster_interior",False) or role in {"threshold","equipment","door","hall_comparison","collapse","empty_exit"}
         for index,(buffer,texture) in enumerate(self.shadows):
             fixture=self.lights[index]
             angle=fixture.data.spot_size if index==0 else 2.17
