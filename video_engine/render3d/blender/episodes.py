@@ -3,8 +3,9 @@ from dataclasses import dataclass
 from typing import Callable
 
 if __package__:
-    from . import recursive_plan, timetable
+    from . import goatman_plan, recursive_plan, timetable
 else:
+    import goatman_plan
     import recursive_plan
     import timetable
 
@@ -19,9 +20,17 @@ class Episode:
     title: str
     output: str
     credit: str
+    license: str | None = "CC BY-SA 3.0"
 
 
 EPISODES={
+    goatman_plan.SCENARIO: Episode(
+        "goatman-voice-request.json", "goatman_trailer", goatman_plan.schedule, goatman_plan.audio_timeline,
+        ("arrival", "count", "cal", "fourth", "knocks", "outside_voice", "turn_to_you", "door_glass", "your_jacket"),
+        "ORYNAX | One Too Many", "ORYNAX-One-Too-Many-Goatman-POV.mp4",
+        "Original ORYNAX script inspired by the internet campfire story Anansi's Goatman Story.",
+        license=None,
+    ),
     timetable.SCENARIO: Episode("scp-087-voice-request.json","scp087",timetable.schedule,
         timetable.audio_timeline,("threshold","thirteen_steps","switchback","reveal","reaction","lunge"),
         "ORYNAX | SCP-087 | Exploration I | 3D","ORYNAX-SCP-087-Exploration-I-3D.mp4",

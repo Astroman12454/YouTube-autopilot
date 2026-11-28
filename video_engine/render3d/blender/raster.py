@@ -113,10 +113,13 @@ class Raster:
             self.shadows.append((ctx.framebuffer(depth_attachment=texture),texture))
         self.picture["torch_shadow"].value=0
         self.picture["hall_shadow"].value=1
-        self.lights=[stage.explorer.spot,stage.hall_light]
-        self.lights.extend(next(o for o in bpy.context.scene.objects if o.name.startswith(name))
-                           for name in ("Cool academic","Rear corridor pool"))
-        self.lights.append(stage.arch_light)
+        self.lights=getattr(stage, "raster_lights", None)
+        if self.lights is None:
+            self.lights=[stage.explorer.spot,stage.hall_light]
+            self.lights.extend(next(o for o in bpy.context.scene.objects if o.name.startswith(name))
+                               for name in ("Cool academic","Rear corridor pool"))
+            self.lights.append(stage.arch_light)
+        self.picture["hall_mask"].value=getattr(stage,"raster_hall_mask",1.0)
         ctx.enable(gl.DEPTH_TEST)
         print(f"ORYNAX raster geometry: {sum(len(b) for b in blocks)//3} triangles, {len(self.dynamic)} animated objects",flush=True)
 

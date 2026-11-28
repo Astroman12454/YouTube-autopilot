@@ -4,6 +4,15 @@ Blender 4.3 or compatible, FFmpeg and Python 3.11+ are required. The native back
 
 The registry also supports **SCP-970 · The Recursive Room**. Select `scp-970` in the private narration and native production workflows, or pass its measured Gemini plan to the same CLI. The stage is authored for `--view pov` and includes repeated records rooms, three flashlight states, and the double behind the wired inspection window. The release filename is `ORYNAX-SCP-970-The-Recursive-Room-POV.mp4`.
 
+**One Too Many** is an original first-person trailer story inspired by [Anansi's Goatman Story](https://creepypasta.fandom.com/wiki/Anansi%27s_Goatman_Story). It uses the same recording inside and outside the door, with spatial treatment for the exterior copy. To recreate its measured WAV, install `kokoro-onnx==0.5.0` and supply the matching [Kokoro v1.0 compact model and voice bundle](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0).
+
+```sh
+python3 -m video_engine.render3d.blender.goatman_voice \
+  preproduction/goatman-voice-request.json voice-goatman kokoro-v1.0.int8.onnx voices-v1.0.bin
+python3 -m video_engine.render3d.blender.produce \
+  voice-goatman/measured.json voice-goatman/voice.wav output/goatman --confirm INICIAR
+```
+
 ## Private production
 
 On a machine with a graphics-capable Blender install, run from the repository root.

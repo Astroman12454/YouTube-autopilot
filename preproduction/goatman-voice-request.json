@@ -1,0 +1,16 @@
+{
+  "id": "orynax-goatman-one-too-many",
+  "scenario": "goatman-trailer",
+  "confirm": "INICIAR",
+  "publish": false,
+  "lines": [
+    {"text": "Four of us came out here. But when the rain drove us into the trailer, I counted four people sitting across from me.", "frames": 228},
+    {"text": "I knew every face. June was by the window. Cal had his red jacket on. Eli was sitting next to the door.", "frames": 218},
+    {"text": "The fourth person was wedged in beside Eli. He leaned into the light just enough for me to recognize that jacket.", "frames": 205},
+    {"text": "You've got my seat.", "frames": 69},
+    {"text": "Cal had said it from his seat. I was looking right at him when something knocked on the trailer door.", "frames": 194},
+    {"text": "You've got my seat.", "frames": 72},
+    {"text": "Same voice. Same little catch on the last word. Cal hadn't moved his lips. Then I noticed the fourth person turn toward me.", "frames": 228},
+    {"text": "I looked through the glass. Whoever was out there was wearing my jacket. I looked down. My jacket was still hanging right beside the door.", "frames": 264}
+  ]
+}

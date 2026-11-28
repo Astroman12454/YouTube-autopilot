@@ -13,6 +13,7 @@ uniform vec4 lights[15];
 uniform vec3 practical;
 uniform float bulb;
 uniform float airborne;
+uniform float hall_mask;
 uniform mat4 torch_camera;
 out vec4 pixel;
 
@@ -126,7 +127,7 @@ void main() {
             if(cone>.002) cone*=visibility(hall_shadow,hall_uv,.0010,.0029);
         }
         if(k==2 || k==3) cone=pow(max(0.0,dot(-d,direction.xyz)),1.45);
-        if(k!=0 && k!=4) cone *= (1.0-smoothstep(-.56,-.05,world.y));
+        if(k!=0 && k!=4) cone *= (1.0-hall_mask*smoothstep(-.56,-.05,world.y));
         if(k==4) cone*=practical.y;
         float amount=point.w*cone/(d2+tint.w);
         if(amount>.001) illumination+=direct_light(n,v,d,tint.rgb*amount,color,rough,pbr.y);

@@ -79,9 +79,10 @@ def main():
     run([sys.executable,"-m","video_engine.illustrated2d.finish","--visual",visual,
          "--voice",voice,"--events",out/"events.json","--cinematic-horror","--output",finished])
     video=out/episode.output
+    license_tag=["-metadata",f"copyright={episode.license}"] if episode.license else []
     run(["ffmpeg","-v","error","-n","-i",finished,"-map","0","-c","copy","-movflags","+faststart",
          "-metadata",f"title={episode.title}",
-         "-metadata","copyright=CC BY-SA 3.0","-metadata",f"comment={episode.credit}",video])
+         *license_tag,"-metadata",f"comment={episode.credit}",video])
     run(["ffmpeg","-xerror","-v","error","-i",video,"-map","0:v:0","-map","0:a:0","-f","null","-"])
     print(video)
 
