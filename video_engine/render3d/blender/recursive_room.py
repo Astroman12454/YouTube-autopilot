@@ -6,6 +6,8 @@ from mathutils import Quaternion, Vector
 from character import Explorer
 from geometry import aim, attach, block, ellipsoid, empty, light, loft, material, place_segment, tube
 from pov import ramp
+from recursive_hand import PlacementArm
+from recursive_performance import lamp_output, marker_pose
 from sets import shaft_air
 
 LENGTH=5.45
@@ -92,15 +94,15 @@ def room_set():
     m={
         "wall":material("Damp records room plaster",(.239,.261,.233),texture=(4,93,.014),finish="concrete"),
         "lower":material("Worn painted waist rail",(.105,.151,.134),texture=(6,110,.010),finish="concrete"),
-        "floor":material("Polished grit in old linoleum",(.226,.211,.176),texture=(6,144,.009),finish="terrazzo",roughness=.63),
+        "floor":material("Polished grit in old linoleum",(.161,.154,.136),texture=(6,144,.009),finish="terrazzo",roughness=.63),
         "ceiling":material("Brown ceiling board",(.157,.154,.139),texture=(3,55,.007)),
         "trim":material("Brushed door trim",(.22,.231,.199),roughness=.43,metallic=.53,texture=(6,73,.006),finish="metal"),
         "frame":material("Dark powder lacquer",(.063,.082,.072),roughness=.52,metallic=.32,texture=(5,65,.007),finish="metal"),
         "metal":material("Faded institutional olive",(.131,.201,.167),roughness=.49,metallic=.27,texture=(6,140,.009),finish="metal"),
-        "wood":material("Dark walnut veneer and scuffs",(.246,.158,.086),roughness=.69,texture=(5.1,93,.009)),
+        "wood":material("Dark walnut veneer and scuffs",(.179,.101,.058),roughness=.69,texture=(5.1,93,.009)),
         "wire":material("Black rubber and Bakelite",(.031,.039,.039),roughness=.68,texture=(8,150,.004)),
-        "warm":material("Small amber desk light",(.93,.583,.28),emission=1.1),
-        "cold":material("Opal fluorescent tube",(.68,.81,.70),emission=1.15),
+        "warm":material("Small amber desk light",(.93,.583,.28),emission=1.4,finish="lamp"),
+        "cold":material("Opal fluorescent tube",(.68,.81,.70),emission=.48),
         "paper":material("Worn cream record folder",(.438,.398,.282),texture=(6,79,.004)),
         "red":material("Chipped deep red torch body",(.52,.048,.036),texture=(8,135,.004),roughness=.33,finish="metal"),
     }
@@ -146,7 +148,13 @@ def build_double(m):
         attach(tube("Familiar shoulder harness",[(side*.111,.11,1.01),(side*.126,.103,1.30),
                (side*.14,0,1.47),(side*.153,-.114,1.37),(side*.139,-.12,1.11)],.017,bag),presence)
         attach(block("Recognizable metal buckle",(side*.127,-.130,1.24),(.035,.013,.037),m["trim"],.005),presence)
-    attach(ellipsoid("Backlit unlit face",(0,.0,1.60),(.092,.092,.119),shade),presence)
+    head=empty("Unnaturally still head and neck",(-.014,.009,1.61),presence)
+    skull=attach(loft("Tapered head with obscured features",[
+        (-.111,.027,.052,-.021),(-.074,.060,.063,-.010),(-.017,.083,.078,-.007),
+        (.058,.092,.081,.005),(.121,.076,.070,.012),(.155,.018,.034,.016)],
+        shade,28,subdiv=1),head)
+    skull.rotation_euler.y=.10
+
     attach(ellipsoid("Neck",(0,.006,1.49),(.060,.048,.057),shade),presence)
     attach(block("Dark work trousers",(0,0,.502),(.264,.182,.72),m["wire"],.056),presence)
     arm=[]
@@ -154,7 +162,7 @@ def build_double(m):
         arm.append(attach(loft(name,[(0,a,a,0),(.09,a,a,0),(.86,b,b,0),(1,b,b,0)],jacket,20),presence))
     marker=red_marker("The double's inspection torch",m)
     marker.parent=presence
-    return presence,arm,marker
+    return presence,head,arm,marker
 
 
 def ease(u):
@@ -172,12 +180,18 @@ class Stage:
         if view!="pov":
             raise ValueError("SCP-970 is staged in first person")
         m,self.chairs,self.doors,self.markers=room_set()
-        self.double,self.arm,self.double_marker=build_double(m)
+        self.double,self.double_head,self.arm,self.double_marker=build_double(m)
+        self.placement=PlacementArm()
+        self.desk_emitter=m["warm"].node_tree.nodes.get("Principled BSDF").inputs["Emission Strength"]
+        self.raster_exposure=1.04
+        self.raster_lamp_output=1.0
         self.explorer=Explorer()
         self.explorer.visibility(True,False)
-        self.hero_lamp=tuple(self.explorer.lamp.children)
-        for item in self.hero_lamp:
-            item.hide_render=True
+        # Only the close-range placement rig enters the frame.
+        for item in self.explorer.root.children_recursive:
+            if item.type in {"MESH","CURVE"}:
+                item.hide_render=True
+                item["orynax_raster_exclude"]=True
         self.air=shaft_air()
         self.air.default_value=0
         self.hall_light=light("Overhead fluorescent", "AREA",(.65,.82,.78),128,(0,-2.67,2.40),
@@ -201,8 +215,6 @@ class Stage:
         zone=0
         x,y,yaw,lens=0.,-4.34,0.,19.
         motion=0.
-        reach=None
-        target=None
         look=None
         if role=="through":
             y=mix(-4.33,-6.64,ease(u))
@@ -211,13 +223,12 @@ class Stage:
             if u>.55: zone=1
         elif role=="same_room":
             zone=1; y=-LENGTH-mix(1.19,1.42,ease(u))
-            look=(-.83,-LENGTH-2.39,1.23)
+            look=(-.95,-LENGTH-2.28,1.06)
         elif role=="place_marker":
             zone=1; x=-.27; y=-LENGTH-1.99
             look=(-.84,-LENGTH-2.33,.94)
             yaw=.76
-            target=Vector((-.76,-LENGTH-2.31,.912))
-            reach=ramp(u,.08,.49)*(1-ramp(u,.56,.94))
+            lens=18.5
         elif role in {"second_crossing","run_through"}:
             zone=1 if role=="second_crossing" else 2
             y=-zone*LENGTH-mix(3.04,6.46,ease(u))
@@ -245,8 +256,10 @@ class Stage:
                 y=-zone*LENGTH-1.16-(.39*ease(u) if role=="back_away" else .40 if role=="double_raises" else 0)
                 yaw=math.pi*(.68+.32*ease(u)) if role=="turn_back" else math.pi
                 if role!="turn_back":
-                    look=(0,-zone*LENGTH+.04,1.50)
-                    lens=26 if role=="window" else 22
+                    look=(.008,-zone*LENGTH+.04,1.55)
+                    if role=="double_raises":
+                        look=(.051,-zone*LENGTH+.04,1.54+.07*ramp(u,.49,.77))
+                    lens=26 if role=="window" else 23
                 if role=="turn_back":
                     self.doors[2][1].rotation_euler.y=.20*ramp(u,.46,.73)
             elif role in {"echo_walk","stop"}:
@@ -270,28 +283,37 @@ class Stage:
         body=Vector((x,y,0))
         orient=Quaternion((0,0,1),yaw)
         walking=motion*math.sin(math.tau*(f/17))
-        self.explorer.pose(body,yaw,[(-.1,0,0),(.1,0,0)],
-            pitch=.025+motion*.024,hand_overrides={
-                -1:Vector((-.18,-.38,1.11+.018*walking)),
-                 1:Vector((.172,-.37,1.12-.019*walking))
-            } if target is None else {
-                -1:Vector((-.18,-.31,1.24)),
-                 1:Vector((.18,-.26,1.14)).lerp(orient.inverted()@(target-body),reach)})
+        self.explorer.pose(body,yaw,[(-.1,0,0),(.1,0,0)],pitch=.025+motion*.024)
         bpy.context.view_layer.update()
-        if target is not None and u<.51:
-            hand=self.explorer.arms[1][-1]
-            self.markers[1].location=hand.matrix_world.translation+Vector((.022,0,-.028))
-            self.markers[1].rotation_euler.x=math.pi*.5
-        self.double.location=(0,-2*LENGTH+.68,0)
-        self.double.rotation_euler.z=0
+        resting=Vector((-.88,-LENGTH-2.43,.928))
+        if role=="place_marker":
+            travel,hand,opening=marker_pose(u)
+            self.markers[1].location=resting+Vector(travel)
+            self.placement.pose(resting+Vector(hand),opening,True)
+        else:
+            self.placement.pose(resting,0,False)
+        drift=.0
+        tilt=0.
+        if role=="window":
+            drift=.17*ramp(u,.45,.84)
+            tilt=.13*ramp(u,.52,.90)
+        elif role=="back_away":
+            drift=.17
+            tilt=.13
+        elif role=="double_raises":
+            drift=.17+.38*ramp(u,.61,.78)
+            tilt=.13+.31*ramp(u,.65,.80)
+        self.double.location=(-.36+drift*.77,-2*LENGTH+.92-drift,0)
+        self.double.rotation_euler.z=.23-.18*ramp(drift,0,.55)
+        self.double_head.rotation_euler=(.14+.36*tilt,-tilt,.11-tilt*.70)
         show=role in {"window","back_away","double_raises"}
         for child in self.double.children_recursive:
             if child.type in {"MESH","CURVE"}:
                 child.hide_render=not show
-        lift=ramp(u,.27,.78) if role=="double_raises" else 0
+        lift=ramp(u,.24,.60) if role=="double_raises" else 0
         shoulder=Vector((-.193,-.015,1.385))
         elbow=Vector((-.239,-.03-.143*lift,1.115+.041*lift))
-        grip=Vector((-.212,-.19-.264*lift,.935+.481*lift))
+        grip=Vector((-.212,-.19-.264*lift,.935+.520*lift))
         place_segment(self.arm[0],shoulder,elbow)
         place_segment(self.arm[1],elbow,grip)
         self.double_marker.location=grip
@@ -300,21 +322,28 @@ class Stage:
         center=-zone*LENGTH
         self.hall_light.location=(0,center-2.67,2.40)
         aim(self.hall_light,(.045,center-2.67,.45))
-        flicker=(.96+.04*math.sin(time*7.3))*(1-.34*ramp(u,.20,.27)*(1-ramp(u,.32,.57))) if role=="same_room" else 1
-        self.hall_light.data.energy=(82 if role in {"turn_back","window","double_raises","stop"} else 144)*flicker
+        flicker=lamp_output(u) if role=="same_room" else 1.
+        self.raster_lamp_output=flicker
+        self.desk_emitter.default_value=1.4*flicker
+        self.hall_light.data.energy=43 if show or role in {"turn_back","stop"} else 69
         self.cool.location=(.85,center-.46,2.28); aim(self.cool,(-.70,center-2.81,.91))
+        self.cool.data.energy=11
         if show:
-            self.rear.location=(.29,-2*LENGTH+1.38,2.14)
-            aim(self.rear,(0,-2*LENGTH+.28,1.40))
-            self.rear.data.energy=66
+            self.rear.location=(.35,-2*LENGTH+1.02,2.28)
+            aim(self.rear,(-.17,-2*LENGTH+.35,1.56))
+            self.rear.data.energy=42 if role=="double_raises" else 30
         else:
             self.rear.location=(-.19,center-4.64,2.34)
             aim(self.rear,(.14,center-3,1.06))
-            self.rear.data.energy=32
-        self.arch_light.location=(-1.04,center-2.14,1.239)
-        self.arch_light.data.energy=22*flicker
+            self.rear.data.energy=14
+        self.arch_light.location=(-.96,center-2.11,1.269)
+        self.arch_light.data.energy=(13 if role in {"place_marker","upright_marker","missing_marker"} else 10)*flicker
         self.explorer.beam((0,center-4,1.2),0,.56)
         eye=self.explorer.head.matrix_world@Vector((0,-.087,.031))
+        if role=="double_raises":
+            recoil=ramp(u,.63,.78)
+            eye.y-=.051*recoil
+            eye.z+=.028*recoil
         eye.x+=.015*walking
         eye.z+=.020*walking+.004*math.sin(time*2.6)
         if look is None:

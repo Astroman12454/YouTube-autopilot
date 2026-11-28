@@ -11,6 +11,7 @@ uniform sampler2DShadow hall_shadow;
 uniform vec3 eye;
 uniform vec4 lights[15];
 uniform vec3 practical;
+uniform float bulb;
 uniform float airborne;
 uniform mat4 torch_camera;
 out vec4 pixel;
@@ -75,7 +76,7 @@ void main() {
     float close_up = 1.0-smoothstep(.0012,.007,max(length(dFdx(local)),length(dFdy(local))));
     float dirt = pbr.w>.5 ? .81+.33*broad+.045*(fine-.5)*close_up : 1.0;
     float rough = pbr.x;
-    if((pbr.w>1.5 && pbr.w<2.5) || pbr.w>5.5) {
+    if((pbr.w>1.5 && pbr.w<2.5) || (pbr.w>5.5 && pbr.w<6.5)) {
         float worn_tread=step(5.5,pbr.w);
         float aggregate=noise3(world*mix(63.,106.,worn_tread));
         dirt+=(aggregate-.5)*mix(.19,.31,worn_tread)*close_up;
@@ -95,7 +96,7 @@ void main() {
     } else if(pbr.w>3.5 && pbr.w<4.5) {
         float weave=sin(local.x*720.)*sin((local.y+local.z)*890.);
         dirt+=weave*.062*close_up;
-    } else if(pbr.w>4.5) {
+    } else if(pbr.w>4.5 && pbr.w<5.5) {
         vec2 grains=local.xy*156.0;
         vec2 cell=floor(grains);
         float pick=lattice(vec3(cell,9.2));
@@ -108,7 +109,7 @@ void main() {
     }
     vec3 color = albedo*dirt;
     vec3 illumination = color * mix(vec3(.036,.047,.061),vec3(.079,.091,.107),max(0.0,n.z));
-    illumination += color * pbr.z * .48;
+    illumination += color * pbr.z * .48 * (pbr.w>6.5 ? bulb : 1.0);
     for(int k=0; k<5; ++k) {
         vec4 point=lights[k*3], direction=lights[k*3+1], tint=lights[k*3+2];
         vec3 ray=point.xyz-world;

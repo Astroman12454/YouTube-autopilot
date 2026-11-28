@@ -1,6 +1,11 @@
 """Timeline and story-specific Foley for SCP-970's first-person adaptation."""
 from itertools import accumulate
 
+if __package__:
+    from .recursive_performance import CONTACT, LAMP_DIPS
+else:
+    from recursive_performance import CONTACT, LAMP_DIPS
+
 EPISODE_ID="orynax-scp-970-the-recursive-room"
 SCENARIO="scp970-recursive-room"
 SHOTS=(
@@ -48,14 +53,16 @@ def audio_timeline(shots,boundaries,view):
         cue("door",role,.27,.42,pan=.22)
         for i,u in enumerate((.26,.50,.72,.91)):
             cue("step",role,u,.76 if role=="run_through" else .51,pan=(-1)**i*.15,surface="tile",acoustic="footwell")
-    cue("fixture_buzz","same_room",.24,.25,pan=-.28)
-    cue("tap","place_marker",.52,.58,pan=-.42,source="flashlight on laminate")
+    for dip in LAMP_DIPS:
+        cue("fixture_buzz","same_room",dip,.34,pan=-.28)
+    cue("tap","place_marker",CONTACT,.54,pan=-.42,source="flashlight on laminate")
     cue("cloth","place_marker",.33,.48,acoustic="near")
     for role in ("knocks_ahead","knocks_behind"):
         for u in (.22,.34,.47):
             cue("knock",role,u,.52,acoustic="distant",pan=-.25 if role=="knocks_ahead" else .43,source="other side of the door")
     cue("latch","turn_back",.59,.37,pan=.26,acoustic="distant")
-    cue("listener_gasp","double_raises",.65,.43,acoustic="near",performance={"seconds":.45,"effort":.85})
+    cue("cloth","double_raises",.71,.29,acoustic="distant",pan=-.21)
+    cue("listener_gasp","double_raises",.72,.50,acoustic="near",performance={"seconds":.45,"effort":.85})
     for role,u,duration,effort in (("through",.11,1.17,.24),("place_marker",.07,1.32,.27),
            ("second_crossing",.28,.91,.42),("knocks_behind",.60,1.24,.44),
            ("back_away",.18,1.16,.63),("run_through",.21,.82,.92),("missing_marker",.09,.98,.86),
@@ -74,6 +81,6 @@ def audio_timeline(shots,boundaries,view):
             {"from":lookup["run_through"][0],"to":boundaries[-1],"ambience":"campus_quiet","ambientGain":.28,"surface":"tile"}],
         score=[
             {"from":frame("upright_marker",.10),"to":frame("turned_chair",.79),"kind":"unease","energy":.29},
-            {"from":frame("window",.14),"to":frame("double_raises",.35),"kind":"dread","energy":.31},
+            {"from":frame("turn_back",.23),"to":frame("window",.43),"kind":"dread","energy":.26},
             {"from":frame("run_through",.07),"to":lookup["missing_marker"][0],"kind":"pressure","energy":.39},
         ])
