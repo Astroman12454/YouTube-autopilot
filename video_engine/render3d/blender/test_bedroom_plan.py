@@ -26,4 +26,4 @@ class BedroomPlanTests(unittest.TestCase):
         breath=next(event for event in self.sound["events"] if event.get("pan")==.92)
         self.assertEqual(breath["frame"],self.frame("listen",bedroom_plan.CLOSE_BREATH))
         self.assertLess(breath["frame"]+round(breath["performance"]["seconds"]*30),self.boundaries[-1]-30)
-        self.assertTrue(all(beat["to"]<=self.ranges["listen"][0] for beat in self.sound["score"]))
+        self.assertTrue(all(beat["to"]<=breath["frame"]-30 for beat in self.sound["score"]))

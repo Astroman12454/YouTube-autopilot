@@ -5,9 +5,22 @@ import math
 import wave
 
 RATE = 24000
-PROFILES = {"unease", "dread", "pressure", "release", "sting"}
+PROFILES = {"unease", "dread", "pressure", "release", "sting", "bedside"}
 ROOTS = (48.999, 51.913, 55.0, 58.270, 61.735, 65.406)
 INTERVALS = (1.059463, 1.189207, 1.334840, 1.414214)
+
+
+def bedside(now, root, interval, seed):
+    """A breathing bowed pad with low-mid partials audible on phone speakers."""
+    phase = math.tau * root * now
+    bow = math.sin(now * .77 + seed / 57)
+    beating = phase * 4 * interval + .48 * math.sin(now * 1.43)
+    center = (.13 * math.sin(phase * 2 + .25 * bow)
+              + .115 * math.sin(phase * 4 - .38 * bow)
+              + .068 * math.sin(phase * 6 + .55 * bow))
+    swell = .60 + .40 * (math.sin(now * .91 + .38) ** 2)
+    thin = .091 * swell
+    return center + thin * math.sin(beating + .32), center + thin * math.sin(beating - .32)
 
 
 def render_score(data, destination):
@@ -31,14 +44,28 @@ def render_score(data, destination):
         if count < 1:
             raise ValueError("Score span needs at least one sample")
         sting = kind == "sting"
-        attack = max(1, min(count // 3, round(RATE * (.010 if sting else .19))))
-        release = max(1, min(count // 3, round(RATE * (.22 if sting else .15))))
+        swells = []
+        for swell in part.get("swells", ()):
+            midpoint, width = swell["frame"], swell["width"]
+            if not a <= midpoint < b or not math.isfinite(width) or width <= 0:
+                raise ValueError("Score swell must have a positive width within its span")
+            swells.append((midpoint / fps, fps / width))
+        fade_in, fade_out = ((1.15, 2.0) if kind == "bedside" else
+                             (.010, .22) if sting else (.19, .15))
+        attack = max(1, min(count // 3, round(RATE * fade_in)))
+        release = max(1, min(count // 3, round(RATE * fade_out)))
         for j in range(count):
             now = (first + j) / RATE
             elapsed = j / RATE
             u = j / count
             env = min(1., j / attack, (count - 1 - j) / release)
-            if sting:
+            if kind == "bedside":
+                left, right = bedside(now, root, interval, seed[3])
+                # A modest swell changes string pressure without masking the dialogue.
+                accent = max((math.exp(-((now - center) * inverse_width)**2)
+                              for center, inverse_width in swells), default=0.)
+                env *= .78 + .22 * accent
+            elif sting:
                 # Slight downward bend on the bass and upper scraping partials.
                 ring = math.exp(-elapsed * 5.8)
                 bend = math.tau * (root * elapsed + 15 * (1 - math.exp(-elapsed * 9)) / 9)

@@ -66,6 +66,10 @@ def audio_timeline(shots,boundaries,view):
                   {"from":lookup["listen"][0],"to":boundaries[-1],"ambience":"night","ambientGain":.15,"surface":"wood"},
                 ],
                 score=[
-                    {"from":frame("look_feet",.42),"to":frame("release",.84),"kind":"unease","energy":.28},
-                    {"from":frame("passing_head",.38),"to":frame("dark_door",.55),"kind":"dread","energy":.32},
+                    {"from":0,"to":frame("listen",.37),"kind":"bedside","energy":.31,
+                     "swells":[
+                         {"frame":frame("look_feet",.40),"width":39},
+                         {"frame":frame("passing_head",.40),"width":58},
+                         {"frame":frame("pillow_weight",.45),"width":55},
+                     ]},
                 ])
