@@ -40,7 +40,7 @@ def render_narration(request, output, model, voices, identity, speed):
         master.setparams((2,2,RATE,0,"NONE","not compressed"))
         for line in plan["lines"]:
             spoken, rate = synthesize(engine, line["text"], identity, speed)
-            lead = 4
+            lead = line.get("leadFrames",4)
             length = round(len(spoken)/rate*FPS)+lead+line.get("tailFrames",12)
             master.writeframes(place_samples(spoken,rate,"pan=stereo|c0=c0|c1=c0",length,lead))
             line["frames"] = length

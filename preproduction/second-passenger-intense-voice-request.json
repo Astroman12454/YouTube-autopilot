@@ -1,0 +1,14 @@
+{
+  "id": "orynax-the-second-passenger-intense",
+  "scenario": "second-passenger-intense",
+  "confirm": "INICIAR",
+  "publish": false,
+  "lines": [
+    {"text": "I got in alone. The elevator counted two.", "frames": 110, "tailFrames": 16},
+    {"text": "I held my breath.", "frames": 140, "tailFrames": 95},
+    {"text": "The doors opened.", "frames": 259, "tailFrames": 90, "leadFrames": 126},
+    {"text": "I ran.", "frames": 122, "tailFrames": 96},
+    {"text": "It dropped to one.", "frames": 124, "tailFrames": 63},
+    {"text": "Then I heard it behind me.", "frames": 179, "tailFrames": 107}
+  ]
+}
