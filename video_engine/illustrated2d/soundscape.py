@@ -23,7 +23,7 @@ SOUNDS = {"ring":(.66,720), "lift":(.12,180), "paper":(.28,850),
           "soft_impact":(.19,75), "notification":(.34,950), "switch":(.065,700),
           "drawer_slide":(.5,210), "cabinet_close":(.23,135),
           "tension_hit":(.85,82), "tension_swell":(1.25,155), "room_creak":(.62,145),
-          "door_scrape":(.73,390), "wall_tick":(.57,158), "pipe_moan":(1.23,87),
+          "door_scrape":(.73,390), "pavement_scrape":(.31,260), "wall_tick":(.57,158), "pipe_moan":(1.23,87),
           "fixture_buzz":(.52,116), "distant_cry":(2.66,610),
           "listener_breath":(1.6,0), "listener_gasp":(.73,0)}
 AMBIENCE = {"room":(52,.009,.014), "night":(43,.004,.009),
@@ -110,6 +110,11 @@ def effect(name, seed, surface="wood", *, performance=None):
         elif name=="room_creak":
             tone=math.sin(math.tau*(freq*t+36*t*t))*.35+slow*.6
             yield tone*math.sin(math.pi*u)**2*.11
+        elif name=="pavement_scrape":
+            skid=math.exp(-((t-.094)/.062)**2)
+            grit=.53*high+.47*slow
+            rasp=grit*(.72+.28*math.sin(math.tau*41*t)**2)
+            yield (.23*rasp*skid+.083*math.sin(math.tau*78*t)*math.exp(-t*39))*attack
         elif name=="door_scrape":
             strokes=sum(math.exp(-((u-at)/width)**2) for at,width in ((.20,.07),(.48,.09),(.77,.08)))
             grain=.67+.33*math.sin(math.tau*(t*24+t*t*18))

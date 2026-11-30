@@ -1,0 +1,14 @@
+{
+  "id": "orynax-the-last-bus-home",
+  "scenario": "last-bus-home",
+  "confirm": "INICIAR",
+  "publish": false,
+  "lines": [
+    {"text": "Every time I stopped walking, the footsteps behind me stopped half a beat later.", "frames": 151, "tailFrames": 19},
+    {"text": "I looked across the street. A man stood under the only working streetlight, smiling like he'd just recognized me.", "frames": 189, "tailFrames": 12},
+    {"text": "I hurried to the bus shelter. He didn't follow. I could still see him under the lamp.", "frames": 179, "tailFrames": 12},
+    {"text": "I stopped again. His shoes didn't move. Behind me, one more step scraped across the pavement.", "frames": 181, "tailFrames": 20},
+    {"text": "I looked toward the bench. Nobody was there. Then I heard someone breathe. Right next to my face.", "frames": 203, "tailFrames": 21},
+    {"text": "I turned my head. There it was again. The same smile. And across the road, the other man was still under the light.", "frames": 237, "tailFrames": 36}
+  ]
+}
