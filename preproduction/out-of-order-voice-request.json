@@ -1,0 +1,14 @@
+{
+  "id": "orynax-out-of-order",
+  "scenario": "out-of-order",
+  "confirm": "INICIAR",
+  "publish": false,
+  "lines": [
+    {"text": "The dryer was unplugged. I could see the plug on the floor.", "frames": 151, "tailFrames": 27},
+    {"text": "Then something knocked from inside.", "frames": 132, "tailFrames": 83},
+    {"text": "I leaned in. There was a hand against the glass.", "frames": 160, "tailFrames": 57},
+    {"text": "The latch opened by itself. The drum was empty.", "frames": 178, "tailFrames": 77},
+    {"text": "Then I heard those same two knocks behind me.", "frames": 201, "tailFrames": 104},
+    {"text": "The lock was on my side.", "frames": 137, "tailFrames": 59}
+  ]
+}
