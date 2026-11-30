@@ -1,0 +1,46 @@
+{
+  "episode_id": "orynax-last-bus-home-continuous-en",
+  "status": "succeeded",
+  "ready_for_publish": true,
+  "disclosure": {
+    "synthetic_media": true
+  },
+  "title": "The Last Bus Home",
+  "sha256": "ad229acc5560f5140db3f9c9d75632f1f06fa011dd0bfaec1bf27b87daef1ed1",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "duration_s": 43.133333,
+    "fps": 30,
+    "audio_codec": "aac",
+    "codec": "h264"
+  },
+  "qa": {
+    "checks": [
+      {
+        "name": "resolution",
+        "passed": true
+      },
+      {
+        "name": "duration",
+        "passed": true
+      },
+      {
+        "name": "audio_stream",
+        "passed": true
+      },
+      {
+        "name": "codec_h264",
+        "passed": true
+      },
+      {
+        "name": "full_decode",
+        "passed": true
+      },
+      {
+        "name": "single_take",
+        "passed": true
+      }
+    ]
+  }
+}
