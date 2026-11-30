@@ -77,6 +77,9 @@ def main(args):
     frame_dir=options.out/("stills" if options.stills else "frames")
     frame_dir.mkdir(exist_ok=True)
     stage=Stage(options.view)
+    configure_timeline=getattr(stage,"configure_timeline",None)
+    if configure_timeline is not None:
+        configure_timeline(sentences)
     starts=[row[1] for row in shots]
     first,stop=options.range or (0,timeline["frames"])
     if not 0<=first<stop<=timeline["frames"]:

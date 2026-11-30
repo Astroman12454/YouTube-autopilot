@@ -5,23 +5,9 @@ from types import SimpleNamespace
 
 import bpy
 
-from bedroom import smooth, engage
 from character import face_shell
 from geometry import aim, attach, block, ellipsoid, empty, light, loft, material, tube
-from last_bus_plan import BREATH, CONTACTS, REVEAL, SCRAPE
-
-
-def mix(a,b,t):
-    return tuple(p + (q-p)*t for p,q in zip(a,b))
-
-
-def contact_motion(role,u):
-    contacts=CONTACTS.get(role,())
-    if not contacts:
-        return 0.,0.
-    impact=sum(math.exp(-((u-beat)/.025)**2) for beat in contacts)
-    sway=sum((-1)**i * math.exp(-((u-beat)/.058)**2) for i,beat in enumerate(contacts))
-    return impact,sway
+from last_bus_camera import StreetCamera, curve
 
 
 class Stranger:
@@ -219,64 +205,18 @@ class Stage:
         self.rim=rim
         self.raster_lights=(primary,fill,bounce,street,rim)
 
-    def frame(self,role,u,frame):
+    def configure_timeline(self, boundaries):
+        self.path=StreetCamera(boundaries)
+
+    def frame(self, role, u, frame):
         t=frame/30
-        impact,sway=contact_motion(role,u)
-        shelter=(.41,4.39,1.71)
-        eye=(.28,-2.14,1.70)
-        focal=(.22,6.58,1.30)
-        lens=25.
-        surprise=0.
-        appearance=role in ("near_face","two_men")
+        eye,focal,lens,roll=self.path.pose(frame)
+        close=curve(((self.path.reveal-9,(0.,)),(self.path.reveal+18,(1.,))),frame)[0]
         self.far.pose(t,1.12,-.009,.15)
-        self.near.root.location=(-.31,5.38,.16 if appearance else -6.)
-        close=engage(u,REVEAL-.16,.26) if role=="near_face" else float(role=="two_men")
+        self.near.root.location=curve(self.path.stranger,frame)
         self.near.pose(t,.72,-.035+.112*close,-.13-.17*close)
         self.rim.data.energy=21.+6.*close
-        if role=="walking":
-            eye=(.28,-5.49+3.35*(u+.07*math.sin(math.pi*u)),1.71)
-            lens=22.
-        elif role=="stop":
-            focal=mix((.22,6.58,1.30),(-.96,6.22,1.40),engage(u,.20,.67))
-            lens=22.
-        elif role=="look_across":
-            focal=mix((-.96,6.22,1.40),(-5.81,7.09,1.52),smooth(u))
-            lens=26.
-        elif role=="under_lamp":
-            focal=(-5.82,7.17,1.43)
-            eye=(.27,-1.93,1.70)
-            lens=44.
-        elif role=="hurry":
-            eye=mix((.27,-1.93,1.72),shelter,u+.079*math.sin(math.pi*u))
-            focal=mix((-.36,6.84,1.31),(.58,6.65,1.39),smooth(u))
-            lens=22.
-        elif role in ("lamp_again","still_shoes","extra_step"):
-            eye=shelter
-            focal=(-5.82,7.04,1.15)
-            lens=34.
-            if role=="still_shoes":
-                focal=(-5.84,7.03,.45)
-                lens=56.
-            elif role=="extra_step":
-                focal=mix((-5.82,7.04,1.15),(-3.70,6.88,1.28),engage(u,SCRAPE,.23))
-                surprise=engage(u,SCRAPE,.15)*.006
-        elif role in ("empty_bench","near_breath"):
-            eye=shelter
-            focal=(1.78,5.92,.72) if role=="empty_bench" else mix((1.51,5.67,.91),(.95,6.03,1.36),engage(u,BREATH,.41))
-            lens=23.
-            surprise=engage(u,BREATH,.20)*.013 if role=="near_breath" else 0.
-        elif role=="near_face":
-            recoil=engage(u,REVEAL+.13,.24)
-            eye=(shelter[0]+.11*recoil,shelter[1]-.13*recoil,shelter[2]+.025*recoil)
-            focal=mix((.95,6.03,1.36),(-.30,5.30,1.72),engage(u,REVEAL-.19,.29))
-            lens=30.
-            surprise=.018*recoil
-        elif role=="two_men":
-            eye=(.50,4.21,1.73)
-            focal=(-2.76,6.91,1.45)
-            lens=16.5
-            surprise=.015
-        self.camera.location=(eye[0]+sway*.021,eye[1],eye[2]-.025*impact+.004*math.sin(t*2.15))
+        self.camera.location=eye
         self.camera.data.lens=lens
         aim(self.camera,focal)
-        self.camera.rotation_euler.rotate_axis("Z",surprise+.020*sway+.0032*math.sin(t*2.13))
+        self.camera.rotation_euler.rotate_axis("Z",roll)

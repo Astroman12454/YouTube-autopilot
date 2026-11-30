@@ -3,7 +3,7 @@ from itertools import accumulate
 
 EPISODE_ID = "orynax-the-last-bus-home"
 SCENARIO = "last-bus-home"
-SHOTS = (
+BEATS = (
     (("walking", .73), ("stop", 1.)),
     (("look_across", .36), ("under_lamp", 1.)),
     (("hurry", .61), ("lamp_again", 1.)),
@@ -19,28 +19,41 @@ REVEAL = .31
 
 def schedule(plan, view):
     durations = [line["frames"] for line in plan.get("lines", ())]
-    if plan.get("id") != EPISODE_ID or view != "pov" or len(durations) != len(SHOTS):
+    if plan.get("id") != EPISODE_ID or view != "pov" or len(durations) != len(BEATS):
         raise ValueError("The Last Bus Home needs its six measured narration lines and POV")
     if any(type(n) is not int or not 48 <= n <= 750 for n in durations):
         raise ValueError("Invalid measured narration length")
     boundaries = list(accumulate(durations, initial=0))
-    shots = []
-    for line, (duration, sequence) in enumerate(zip(durations, SHOTS)):
-        start = offset = boundaries[line]
+    return [("continuous", 0, boundaries[-1], 0)], boundaries
+
+
+def beat_ranges(boundaries):
+    result = {}
+    for offset, limit, sequence in zip(boundaries, boundaries[1:], BEATS):
+        start = offset
         for role, end in sequence:
-            stop = offset + round(duration * end)
-            shots.append((role, start, stop, line))
+            stop = offset + round((limit - offset) * end)
+            result[role] = (start, stop)
             start = stop
-    return shots, boundaries
+    return result
+
+
+def beat_frame(beats, role, u):
+    start, stop = beats[role]
+    return start + round((stop - start - 1) * u)
+
+
+def walking_contacts(beats):
+    return {role: tuple(beat_frame(beats, role, u) for u in contacts)
+            for role, contacts in CONTACTS.items()}
 
 
 def audio_timeline(shots, boundaries, view):
-    lookup = {name:(start,stop) for name,start,stop,_ in shots}
+    lookup = beat_ranges(boundaries)
     events = []
 
     def frame(role,u):
-        a,b=lookup[role]
-        return a+round((b-a-1)*u)
+        return beat_frame(lookup, role, u)
 
     def cue(kind,role,u,gain,acoustic="near",**settings):
         events.append(dict(type=kind,frame=frame(role,u),gain=gain,acoustic=acoustic,**settings))

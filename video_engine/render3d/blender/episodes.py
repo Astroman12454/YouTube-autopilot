@@ -28,7 +28,7 @@ class Episode:
 EPISODES={
     last_bus_plan.SCENARIO: Episode(
         "last-bus-home-voice-request.json", "last_bus", last_bus_plan.schedule, last_bus_plan.audio_timeline,
-        ("walking", "under_lamp", "still_shoes", "empty_bench", "near_face", "two_men"),
+        ("continuous",),
         "ORYNAX | The Last Bus Home", "ORYNAX-The-Last-Bus-Home-POV.mp4",
         "Original ORYNAX fiction inspired by The Smiling Man by blue_tidal; original characters and ending.",
         license=None,
