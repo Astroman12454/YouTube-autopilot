@@ -1,0 +1,14 @@
+{
+  "id": "orynax-the-second-passenger",
+  "scenario": "second-passenger",
+  "confirm": "INICIAR",
+  "publish": false,
+  "lines": [
+    {"text": "The elevator counted two passengers. I'd stepped in alone. Then someone took a breath right above my head.", "frames": 193, "tailFrames": 16},
+    {"text": "The panel said floor three. Then four. But through the crack in the doors I could still see the same red mark.", "frames": 232, "tailFrames": 10},
+    {"text": "Something tapped the ceiling light. Once. Then again. The second tap tilted the cover.", "frames": 171, "tailFrames": 14},
+    {"text": "I finally looked up. There was a man folded into the corner of the ceiling. His hand was hanging over my shoulder.", "frames": 229, "tailFrames": 18},
+    {"text": "The doors opened. I stumbled into the hallway. When I turned around, the display had dropped to one passenger.", "frames": 170, "tailFrames": 13},
+    {"text": "As the doors slid shut, he turned his head to watch me leave. The elevator took him up without me.", "frames": 238, "tailFrames": 36}
+  ]
+}

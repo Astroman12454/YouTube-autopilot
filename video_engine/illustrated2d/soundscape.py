@@ -11,7 +11,7 @@ import sys
 from .listener_voice import close_breath, sob_below
 
 RATE = 48000
-SOUNDS = {"ring":(.66,720), "lift":(.12,180), "paper":(.28,850),
+SOUNDS = {"ring":(.66,720), "lift_chime":(.59,659.25), "lift":(.12,180), "paper":(.28,850),
           "pen":(.12,1100), "knock":(.19,155), "step":(.22,95),
           "door":(.48,115), "tap":(.10,520), "cloth":(.20,380),
           "sip":(.28,260), "latch":(.12,630), "page":(.32,1250),
@@ -130,6 +130,10 @@ def effect(name, seed, surface="wood", *, performance=None):
             tone=math.sin(math.tau*freq*t)*.5+math.sin(math.tau*freq*2*t)*.31
             tremor=.38+.62*(.5+.5*math.sin(math.tau*(t*13+t*t*7)))
             yield (tone+high*.18)*tremor*math.sin(math.pi*u)**2*.072
+        elif name=="lift_chime":
+            bell=math.sin(math.tau*freq*t)+.25*math.sin(math.tau*freq*2.01*t)
+            relay=math.sin(math.tau*freq*3.03*t)*.13*math.exp(-t*38)
+            yield (.117*bell+relay)*min(1.,t/.014)*math.exp(-t*11)
         elif name=="ring":
             gate=1. if t<.24 or .34<t<.58 else 0.
             tone=(math.sin(math.tau*freq*t)+.42*math.sin(math.tau*freq*1.33*t))*.65
