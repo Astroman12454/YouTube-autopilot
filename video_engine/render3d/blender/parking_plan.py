@@ -50,9 +50,15 @@ def audio_timeline(shots,bounds,view):
         hit("step","last_step",.72,.35,"passage",frames=14,surface="concrete")
     for i,frame in enumerate(c["steps"]):
         events.append(dict(type="step",frame=frame,gain=.46,acoustic="footwell",pan=(-1)**i*.14,surface="concrete"))
-    frame=c["mid"]+23
-    events.append(dict(type="listener_breath",frame=frame,gain=.56,acoustic="near",pan=.08,durationFrames=22,
-                       performance={"seconds":.71,"effort":.43}))
+    for frame,gain,pan,space,seconds,effort in (
+        (c["stop"]+10,.36,-.09,"near",.61,.25),
+        (c["far"]+41,.66,.28,"distant",.68,.37),
+        (c["mid"]+34,1.08,.43,"passage",.78,.53),
+        (hush-43,1.77,.77,"near",.90,.73),
+    ):
+        if frame+round(seconds*30)<hush:
+            events.append(dict(type="listener_breath",frame=frame,gain=gain,acoustic=space,pan=pan,
+                               durationFrames=round(seconds*30),performance={"seconds":seconds,"effort":effort}))
     hit("signal_break","strike",.87,.44,"near",frames=10)
     hit("switch","cut",.67,.17,"near",frames=6)
     return dict(id=EPISODE_ID,view=view,fps=30,frames=bounds[-1],events=sorted(events,key=lambda e:e["frame"]),
@@ -62,7 +68,6 @@ def audio_timeline(shots,bounds,view):
             {"from":0,"to":hush,"ambience":"night","ambientGain":.42,"surface":"concrete"},
             {"from":hush,"to":bounds[-1],"ambience":"silence","ambientGain":0.,"surface":"concrete"},
         ],score=[
-            {"from":0,"to":hush,"kind":"after_hours","energy":.40,
-             "swells":[{"frame":c["far"],"width":46},{"frame":c["mid"],"width":49}]},
+            {"from":0,"to":hush,"kind":"approach","energy":.51},
             {"from":c["strike"],"to":c["cut"],"kind":"sting","energy":.55},
         ])

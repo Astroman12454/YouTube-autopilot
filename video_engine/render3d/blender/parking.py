@@ -125,6 +125,29 @@ class Stage:
             attach(tube("Hooked long finger on concrete",[(x,-.005,.071),(x-.014,-.014,.028),
                          (x-.036,-.02,-.043-(i%2)*.018)],.0095,flesh),self.grip)
 
+        self.claw=empty("Arm that reaches out of the pillar's occlusion")
+        dirty=material("Split blackened cuffs",(.057,.053,.038),roughness=.92,
+                       texture=(5,117,.010),finish="fabric")
+        scar=material("Wet split skin on knuckles",(.144,.122,.082),roughness=.75,
+                      texture=(7,140,.008),finish="concrete")
+        attach(tube("Long flattened wrist in the torn cuff",[(.32,.16,-.06),(.19,.084,-.014),
+                     (.095,.024,.002),(.012,0,.001)],.031,dirty),self.claw)
+        palm=attach(ellipsoid("Narrow palm bent against the aris",(0.,-.015,.002),(.061,.030,.044),scar),
+                    self.claw)
+        palm.rotation_euler.y=-.32
+        self.fingers=[]
+        for i,z in enumerate((.031,.010,-.014,-.036)):
+            base=empty("Knuckle curling at the light boundary",(-.032,-.023,z),self.claw)
+            length=(.113,.148,.154,.118)[i]
+            attach(tube("First bent phalanx",[(0,0,0),(-length*.35,-.021,-.013),
+                     (-length*.68,-.040,-.024)],.009,scar),base)
+            tip=empty("Terminal finger curl",(-length*.68,-.039,-.024),base)
+            attach(tube("Terminal phalanx wrapping the concrete",[(0.,0.,0.),(-length*.31,-.008,-.020),
+                       (-length*.41,.008,-.039)],.0067,scar),tip)
+            self.fingers.append((base,tip))
+        attach(tube("Thumb kept beneath the column",[(.043,-.004,.003),(.011,-.032,-.044),
+                    (-.017,-.052,-.057)],.012,scar),self.claw)
+
     def lights(self):
         self.sensor=light("Physically projected sensor light","SPOT",(.71,.81,.65),0.,(0,8.39,2.334),
                           target=(.96,8.29,.50),size=.28)
@@ -148,8 +171,8 @@ class Stage:
                   (m["ring"]+19,(-.178,-.042)),(m["far"]+8,(.073,.022)),
                   (m["mid"]-10,(.026,-.008)),(m["mid"]+26,(.171,.037)),
                   (m["near"]+18,(.461,-.017)),(m["hush"]+3,(.339,-.005)),
-                  (m["reveal"]-3,(.339,-.005)),(m["strike"]-4,(.597,.363)),
-                  (m["cut"],(.592,.402)))).items()))
+                  (m["reveal"]-3,(.339,-.005)),(m["strike"]-4,(.707,.106)),
+                  (m["cut"],(.685,.115)))).items()))
 
     def frame(self,role,u,frame):
         t=frame/30.
@@ -169,11 +192,11 @@ class Stage:
             energy=86.*ease(frame,m["near"],m["near"]+5)*(1.-ease(frame,m["hush"]-9,m["hush"]))
         elif frame>=m["reveal"]:
             bay=.06
-            energy=38.*ease(frame,m["reveal"],m["reveal"]+5)*(1.-.78*ease(frame,m["strike"],m["cut"]))
+            energy=41.*ease(frame,m["reveal"],m["reveal"]+5)*(1.-.78*ease(frame,m["strike"],m["cut"]))
         self.sensor.location=(.09,bay-.20,2.338)
         if frame>=m["reveal"]:
             self.sensor.location=(.03,-.83,2.41)
-            aim(self.sensor,(1.17,-.17,1.81))
+            aim(self.sensor,(1.23,-.27,1.76))
         else:
             aim(self.sensor,(1.13,bay-.26,1.21))
         active=energy*pulse*(1.-.89*dip)
@@ -191,12 +214,21 @@ class Stage:
             (0,(1.665,8.64,0.)),(m["far"]+7,(1.515,8.51,0.)),
             (m["mid"]-5,(1.488,4.11,0.)),(m["mid"]+10,(1.350,4.11,0.)),
             (m["near"]-4,(1.487,.296,0.)),(m["hush"],(1.468,.296,0.)),
-            (m["reveal"],(1.437,.295,0.)),(m["strike"],(.876,-.13,0.)),
+            (m["reveal"],(1.437,.295,0.)),(m["strike"],(1.70,.57,0.)),
         )
         self.entity.location=curve(root_keys,frame)
         twist=ease(frame,m["reveal"]+4,m["strike"]-2)
         self.entity.rotation_euler=(.035,.013+.065*twist,-.25-.20*twist)
         self.head.rotation_euler=(.12+.27*twist,-.31+.67*twist,-.181-.26*twist)
+        reach=ease(frame,m["reveal"]+2,m["strike"]-3)
+        jab=ease(frame,m["strike"]-3,m["cut"]-1)
+        self.claw.location=(1.68-.45*reach-.27*jab,.20-.42*reach-.27*jab,
+                            1.65+.083*reach+.12*jab)
+        self.claw.rotation_euler=(-.08+.51*jab,.03-.38*reach,-.04-.66*jab)
+        for i,(base,tip) in enumerate(self.fingers):
+            curl=ease(frame,m["reveal"]+8+i*2,m["strike"]-2+i)
+            base.rotation_euler.y=(.12+.09*i)*curl+.14*jab
+            tip.rotation_euler.y=(.65+.12*(i%2))*curl-.42*jab
         x,y,z=curve(self.eye,frame)
         yaw,pitch=curve(self.yaw,frame)
         impact=sum(math.exp(-((frame-f)/2.8)**2) for f in m["steps"])

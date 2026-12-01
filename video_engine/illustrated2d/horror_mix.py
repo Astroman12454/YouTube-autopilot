@@ -21,7 +21,8 @@ def mix_graph(first, pov, music_duck_ratio=2.8, silence=()):
         effects=f"{foley}volume=2.4[f];"
     mute=""
     for start,stop in silence:
-        mute+=f",aeval=exprs='if(between(t,{start:.6f},{stop:.6f}),0,val(ch))'"
+        gate=f"between(t,{start:.6f},{stop:.6f})"
+        mute+=f",aeval=exprs='if({gate},0,val(0))|if({gate},0,val(1))':channel_layout=stereo"
     return (lead+music+effects+"[v][md][f]amix=inputs=3:normalize=0:duration=first,"
             "alimiter=limit=0.69:attack=2:release=70:level=false:latency=true,aresample=48000"+mute+"[a]")
 

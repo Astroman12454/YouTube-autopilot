@@ -39,6 +39,12 @@ def render_narration(request, output, model, voices, identity, speed):
     with wave.open(str(output/"voice.wav"), "wb") as master:
         master.setparams((2,2,RATE,0,"NONE","not compressed"))
         for line in plan["lines"]:
+            if not line["text"].strip():
+                frames=line["frames"]
+                if type(frames) is not int or frames<=0:
+                    raise ValueError("A narration rest needs a positive duration in frames")
+                master.writeframes(bytes(frames*SAMPLES_PER_FRAME*4))
+                continue
             spoken, rate = synthesize(engine, line["text"], identity, speed)
             lead = line.get("leadFrames",4)
             length = round(len(spoken)/rate*FPS)+lead+line.get("tailFrames",12)
