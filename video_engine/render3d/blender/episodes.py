@@ -3,9 +3,10 @@ from dataclasses import dataclass
 from typing import Callable
 
 if __package__:
-    from . import bedroom_plan, elevator_cut_plan, goatman_plan, last_bus_plan, laundry_plan, recursive_plan, second_passenger_plan, timetable
+    from . import bedroom_plan, cinema_plan, elevator_cut_plan, goatman_plan, last_bus_plan, laundry_plan, recursive_plan, second_passenger_plan, timetable
 else:
     import bedroom_plan
+    import cinema_plan
     import elevator_cut_plan
     import goatman_plan
     import last_bus_plan
@@ -29,6 +30,12 @@ class Episode:
 
 
 EPISODES={
+    cinema_plan.SCENARIO: Episode(
+        "row-seven-voice-request.json", "cinema", cinema_plan.schedule,
+        cinema_plan.audio_timeline, ("continuous",),
+        "ORYNAX | Row Seven", "ORYNAX-Row-Seven-POV.mp4",
+        "Original ORYNAX fiction, characters, animation and score.", license=None,
+    ),
     laundry_plan.SCENARIO: Episode(
         "out-of-order-voice-request.json", "laundry", laundry_plan.schedule,
         laundry_plan.audio_timeline, ("power", "hand", "empty", "bolt", "crack", "inside"),

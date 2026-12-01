@@ -1,0 +1,13 @@
+{
+  "id": "orynax-row-seven",
+  "scenario": "row-seven",
+  "confirm": "INICIAR",
+  "publish": false,
+  "lines": [
+    {"text": "I was closing the cinema. The screen came on by itself.", "frames": 181, "tailFrames": 88},
+    {"text": "I stopped walking. Something behind me didn't.", "frames": 160, "tailFrames": 86},
+    {"text": "I watched its shadow cross the screen. It stopped level with my row.", "frames": 233, "tailFrames": 106},
+    {"text": "Then a seat folded down. Right next to me.", "frames": 161, "tailFrames": 72},
+    {"text": "I hadn't seen anyone sit down.", "frames": 191, "tailFrames": 136}
+  ]
+}

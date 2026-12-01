@@ -76,7 +76,11 @@ def main():
     shaped=prepare_music(data,a.music,a.output.parent,expected)
     if a.cinematic_horror or a.audio_only:
         from video_engine.illustrated2d.horror_mix import mix_horror
-        mix_horror(a.visual,a.voice,shaped,fx,a.output,timeline_seconds=expected,pov=data.get("view")=="pov")
+        duck=data.get("musicDuckRatio",2.8)
+        if not math.isfinite(duck) or not 1<=duck<=20:
+            raise ValueError("Invalid music duck ratio")
+        mix_horror(a.visual,a.voice,shaped,fx,a.output,timeline_seconds=expected,
+                   pov=data.get("view")=="pov",music_duck_ratio=duck)
         verified=a.output
     else:
         # The CPU master is silent; add a silent track for the existing ORYNAX editor.

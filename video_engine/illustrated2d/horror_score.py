@@ -5,7 +5,7 @@ import math
 import wave
 
 RATE = 24000
-PROFILES = {"unease", "dread", "pressure", "release", "sting", "bedside"}
+PROFILES = {"unease", "dread", "pressure", "release", "sting", "bedside", "after_hours"}
 ROOTS = (48.999, 51.913, 55.0, 58.270, 61.735, 65.406)
 INTERVALS = (1.059463, 1.189207, 1.334840, 1.414214)
 
@@ -21,6 +21,23 @@ def bedside(now, root, interval, seed):
     swell = .60 + .40 * (math.sin(now * .91 + .38) ** 2)
     thin = .091 * swell
     return center + thin * math.sin(beating + .32), center + thin * math.sin(beating - .32)
+
+
+def after_hours(now,elapsed,root,interval):
+    """Slow bowed chords and felt-piano notes above the bass's masking range."""
+    phase=math.tau*root*now
+    bow=.12*math.sin(phase*2+.24*math.sin(elapsed*.95))
+    fifth=.058*math.sin(phase*3+.68*math.sin(elapsed*.62))
+    upper=.041*math.sin(phase*4*interval+.19*math.sin(elapsed*1.21))
+    note=int(elapsed/1.82)
+    beat=elapsed-note*1.82
+    motif=(1.,1.189207,1.059463,1.498307)
+    chord=root*5*motif[note%len(motif)]
+    tone=math.tau*chord*beat
+    hammer=.16*min(1.,beat/.052)*math.exp(-beat*2.6)
+    piano=hammer*(math.sin(tone)+.28*math.sin(tone*2.01)+.105*math.sin(tone*3.04))
+    air=.019*math.sin(phase*5.01+.43*math.sin(elapsed*.811))
+    return bow+fifth+upper+piano+air,bow+fifth+upper+piano*.88-air
 
 
 def render_score(data, destination):
@@ -50,7 +67,7 @@ def render_score(data, destination):
             if not a <= midpoint < b or not math.isfinite(width) or width <= 0:
                 raise ValueError("Score swell must have a positive width within its span")
             swells.append((midpoint / fps, fps / width))
-        fade_in, fade_out = ((1.15, 2.0) if kind == "bedside" else
+        fade_in, fade_out = ((.24, .12) if kind == "after_hours" else (1.15, 2.0) if kind == "bedside" else
                              (.010, .22) if sting else (.19, .15))
         attack = max(1, min(count // 3, round(RATE * fade_in)))
         release = max(1, min(count // 3, round(RATE * fade_out)))
@@ -59,8 +76,9 @@ def render_score(data, destination):
             elapsed = j / RATE
             u = j / count
             env = min(1., j / attack, (count - 1 - j) / release)
-            if kind == "bedside":
-                left, right = bedside(now, root, interval, seed[3])
+            if kind in {"bedside", "after_hours"}:
+                left, right = (after_hours(now,elapsed,root,interval) if kind=="after_hours"
+                               else bedside(now,root,interval,seed[3]))
                 # A modest swell changes string pressure without masking the dialogue.
                 accent = max((math.exp(-((now - center) * inverse_width)**2)
                               for center, inverse_width in swells), default=0.)
