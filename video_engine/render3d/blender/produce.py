@@ -31,7 +31,7 @@ def main():
     cli.add_argument("output",type=Path)
     cli.add_argument("--confirm",required=True,choices=["INICIAR"])
     cli.add_argument("--blender",default="blender")
-    cli.add_argument("--backend",choices=("eevee","cycles","raster"),default="eevee")
+    cli.add_argument("--backend",choices=("eevee","cycles","raster"))
     cli.add_argument("--assemble-visual",type=Path,help="Reuse a completed native 1080p render with matching frame count")
     cli.add_argument("--threads",type=int,default=4)
     cli.add_argument("--stills",action="store_true")
@@ -43,6 +43,7 @@ def main():
         cli.error("Use a new output directory for this production")
     measured=json.loads(plan.read_text())
     episode=episode_for(measured)
+    a.backend=a.backend or episode.backend
     original=json.loads((ROOT/"preproduction"/episode.request).read_text())
     if [row["text"] for row in measured["lines"]] != [row["text"] for row in original["lines"]]:
         cli.error("Measured narration differs from the approved script")

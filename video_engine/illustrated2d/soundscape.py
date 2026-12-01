@@ -22,7 +22,7 @@ SOUNDS = {"ring":(.66,720), "lift_chime":(.59,659.25), "lift":(.12,180), "paper"
           "wind_gust":(.75,80), "breath":(.46,160), "heartbeat":(.78,48),
           "soft_impact":(.19,75), "notification":(.34,950), "switch":(.065,700),
           "drawer_slide":(.5,210), "cabinet_close":(.23,135),
-          "tension_hit":(.85,82), "tension_swell":(1.25,155), "room_creak":(.62,145),
+          "tension_hit":(.85,82), "signal_break":(.42,74), "tension_swell":(1.25,155), "room_creak":(.62,145),
           "door_scrape":(.73,390), "pavement_scrape":(.31,260), "wall_tick":(.57,158), "pipe_moan":(1.23,87),
           "fixture_buzz":(.52,116), "distant_cry":(2.66,610),
           "listener_breath":(1.6,0), "listener_gasp":(.73,0)}
@@ -101,7 +101,12 @@ def effect(name, seed, surface="wood", *, performance=None):
         high=white-slow
         attack=clamp(t/.004)
         env=attack*(1-u)**2
-        if name=="tension_hit":
+        if name=="signal_break":
+            envelope=min(1.,t/.006)*math.exp(-t*15.)
+            transient=math.exp(-t*49.)*(.25*high+.18*slow)
+            thud=.25*math.sin(math.tau*(freq*t-30*t*t))
+            yield (thud+transient)*envelope
+        elif name=="tension_hit":
             tone=math.sin(math.tau*(freq*t-18*t*t))+.35*math.sin(math.tau*freq*2.17*t)
             yield (tone*.66+slow*.4)*min(1.,t/.018)*math.exp(-t*5.5)*.17
         elif name=="tension_swell":

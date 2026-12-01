@@ -79,8 +79,11 @@ def main():
         duck=data.get("musicDuckRatio",2.8)
         if not math.isfinite(duck) or not 1<=duck<=20:
             raise ValueError("Invalid music duck ratio")
+        silence=[(span["from"]/data["fps"],span["to"]/data["fps"]) for span in data.get("masterSilence",[])]
+        if any(not 0<=start<stop<=expected for start,stop in silence):
+            raise ValueError("Invalid master silence span")
         mix_horror(a.visual,a.voice,shaped,fx,a.output,timeline_seconds=expected,
-                   pov=data.get("view")=="pov",music_duck_ratio=duck)
+                   pov=data.get("view")=="pov",music_duck_ratio=duck,silence=silence)
         verified=a.output
     else:
         # The CPU master is silent; add a silent track for the existing ORYNAX editor.

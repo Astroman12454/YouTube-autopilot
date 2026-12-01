@@ -1,0 +1,12 @@
+{
+  "id": "orynax-level-b2",
+  "scenario": "level-b2",
+  "confirm": "INICIAR",
+  "publish": false,
+  "lines": [
+    {"text": "These lights only come on if someone walks underneath.", "frames": 173, "leadFrames": 14, "tailFrames": 67},
+    {"text": "The one at the end just turned on.", "frames": 151, "leadFrames": 19, "tailFrames": 65},
+    {"text": "Now it's under the next one.", "frames": 165, "leadFrames": 18, "tailFrames": 87},
+    {"text": "I haven't moved. Why is mine turning on?", "frames": 244, "leadFrames": 22, "tailFrames": 124}
+  ]
+}

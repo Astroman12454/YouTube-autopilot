@@ -27,12 +27,13 @@ def main(args):
     cli.add_argument("--samples",type=int)
     cli.add_argument("--scale",type=int,choices=(25,33,40,50,75,100),help="Percentage of the 1080×1920 delivery raster")
     cli.add_argument("--denoise",action="store_true")
-    cli.add_argument("--backend",choices=("eevee","cycles","raster"),default="eevee")
+    cli.add_argument("--backend",choices=("eevee","cycles","raster"))
     cli.add_argument("--range",nargs=2,type=int,metavar=("START","STOP"),help="Zero-based half-open frame range")
     cli.add_argument("--threads",type=int,default=2)
     options=cli.parse_args(args)
     plan=json.loads(options.plan.read_text())
     episode=episode_for(plan)
+    options.backend=options.backend or episode.backend
     shots,sentences=episode.schedule(plan,options.view)
     options.out.mkdir(parents=True,exist_ok=True)
     timeline=episode.audio_timeline(shots,sentences,options.view)
@@ -43,6 +44,8 @@ def main(args):
         return
     import bpy
     Stage=import_module(episode.stage_module).Stage
+    if getattr(Stage,"raster_only",False) and options.backend!="raster":
+        cli.error("The found-footage stage requires the raster backend")
     bpy.ops.wm.read_factory_settings(use_empty=True)
     s=bpy.context.scene
     s.render.engine="BLENDER_EEVEE_NEXT" if options.backend=="eevee" else "CYCLES"

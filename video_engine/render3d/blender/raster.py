@@ -107,6 +107,16 @@ class Raster:
         self.depth["Transforms"].binding=0
         self.color=ctx.texture((width,height),4)
         self.frame=ctx.framebuffer(self.color,ctx.depth_renderbuffer((width,height)))
+        self.tape=None
+        if getattr(stage,"found_footage",False):
+            self.tape=ctx.program(vertex_shader=source("found_footage.vert"),
+                                  fragment_shader=source("found_footage.frag"))
+            self.tape_view=ctx.vertex_array(self.tape,[])
+            self.tape_buffer=ctx.simple_framebuffer((width,height),components=4)
+            self.color.filter=(gl.LINEAR,gl.LINEAR)
+            self.color.repeat_x=self.color.repeat_y=False
+            self.tape["picture"].value=2
+            self.tape["size"].value=(width,height)
         self.shadows=[]
         for size in (768,640):
             texture=ctx.depth_texture((size,size))
@@ -173,4 +183,13 @@ class Raster:
         self.picture["bulb"].value=getattr(self.stage,"raster_lamp_output",1.0)
         self.picture["airborne"].value=float(self.stage.air.default_value)
         self.view.render()
-        return self.frame.read(components=4)
+        if self.tape is None:
+            return self.frame.read(components=4)
+        self.tape_buffer.use()
+        self.color.use(2)
+        self.tape["tape"].value=self.stage.tape
+        self.tape["frame"].value=self.stage.tape_frame
+        ctx.disable(gl.DEPTH_TEST)
+        self.tape_view.render(mode=gl.TRIANGLES,vertices=3)
+        ctx.enable(gl.DEPTH_TEST)
+        return self.tape_buffer.read(components=4)

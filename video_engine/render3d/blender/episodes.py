@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from typing import Callable
 
 if __package__:
-    from . import bedroom_plan, cinema_plan, elevator_cut_plan, goatman_plan, last_bus_plan, laundry_plan, recursive_plan, second_passenger_plan, timetable
+    from . import bedroom_plan, cinema_plan, elevator_cut_plan, goatman_plan, last_bus_plan, laundry_plan, parking_plan, recursive_plan, second_passenger_plan, timetable
 else:
     import bedroom_plan
     import cinema_plan
@@ -11,6 +11,7 @@ else:
     import goatman_plan
     import last_bus_plan
     import laundry_plan
+    import parking_plan
     import recursive_plan
     import second_passenger_plan
     import timetable
@@ -27,9 +28,16 @@ class Episode:
     output: str
     credit: str
     license: str | None = "CC BY-SA 3.0"
+    backend: str = "eevee"
 
 
 EPISODES={
+    parking_plan.SCENARIO: Episode(
+        "level-b2-voice-request.json", "parking", parking_plan.schedule,
+        parking_plan.audio_timeline, ("continuous",),
+        "ORYNAX | Level B2", "ORYNAX-Level-B2-POV.mp4",
+        "Original ORYNAX fiction, characters, animation and score.", license=None, backend="raster",
+    ),
     cinema_plan.SCENARIO: Episode(
         "row-seven-voice-request.json", "cinema", cinema_plan.schedule,
         cinema_plan.audio_timeline, ("continuous",),
