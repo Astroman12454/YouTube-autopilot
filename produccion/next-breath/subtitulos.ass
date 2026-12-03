@@ -1,0 +1,30 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Captions,DejaVu Sans,68,&H00FFFFFF,&H00FFFFFF,&H00121010,&H80100B05,-1,0,0,0,100,100,0,0,1,7,2,5,85,85,0,1
+Style: Card,DejaVu Sans,71,&H00FFFFFF,&H00FFFFFF,&H00040A10,&H00040A10,-1,0,0,0,100,100,0,0,1,4,0,5,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.08,0:00:01.84,Captions,,0,0,0,,{\pos(540,1286)}The recording breathes\Nbefore you do.
+Dialogue: 1,0:00:02.66,0:00:04.43,Captions,,0,0,0,,{\pos(540,1286)}If it breathes first,\Ncut the return.
+Dialogue: 1,0:00:04.58,0:00:06.50,Captions,,0,0,0,,{\pos(540,1286)}Take 6. 1\Nmic. Just you.
+Dialogue: 1,0:00:09.57,0:00:10.60,Captions,,0,0,0,,{\pos(540,1286)}You hold your breath.
+Dialogue: 1,0:00:15.08,0:00:16.17,Captions,,0,0,0,,{\pos(540,1286)}You cut the return.
+Dialogue: 1,0:00:19.58,0:00:20.95,Captions,,0,0,0,,{\pos(540,1286)}That's not in\Nthe headphones.
+Dialogue: 1,0:00:25.08,0:00:26.66,Captions,,0,0,0,,{\pos(540,1286)}You unplug\Nthe only mic.
+Dialogue: 1,0:00:27.58,0:00:28.77,Captions,,0,0,0,,{\pos(540,1286)}The meter still moves.
+Dialogue: 1,0:00:30.08,0:00:31.68,Captions,,0,0,0,,{\pos(540,1286)}The glass fogs\Nfrom outside.
+Dialogue: 1,0:00:32.58,0:00:34.34,Captions,,0,0,0,,{\pos(540,1286)}Nobody's in\Nthe control room.
+Dialogue: 1,0:00:35.08,0:00:36.50,Captions,,0,0,0,,{\pos(540,1286)}Something\Nkeeps recording.
+Dialogue: 1,0:00:40.08,0:00:41.62,Captions,,0,0,0,,{\pos(540,1286)}You can still\Nerase the take.
+Dialogue: 1,0:00:42.58,0:00:44.02,Captions,,0,0,0,,{\pos(540,1286)}That reflection\Nis standing.
+Dialogue: 1,0:00:50.00,0:00:52.50,Card,,0,0,0,,{\move(540,544,540,652,0,2500)\1c&H004453E6&}WHAT DO YOU DO?
+Dialogue: 1,0:00:50.20,0:00:52.50,Card,,0,0,0,,{\move(540,743,540,819,0,2300)\1c&H003BC3F6&}A  KEEP RECORDING
+Dialogue: 1,0:00:50.20,0:00:52.50,Card,,0,0,0,,{\move(540,886,540,970,0,2300)\1c&H00E0EBF8&}B  ERASE THE TAKE

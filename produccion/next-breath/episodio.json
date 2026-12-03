@@ -1,0 +1,175 @@
+{
+  "id": "orynax-the-next-breath-en",
+  "fps": 30,
+  "frames": 1575,
+  "shots": [
+    {
+      "role": "opening_meter",
+      "first": 0,
+      "stop": 75,
+      "visual": "Micrófono con filtro, auricular y vúmetro en el mismo encuadre. El indicador salta en dos pulsos.",
+      "voice": "The recording breathes before you do.",
+      "foley": "Clic de grabación y dos inhalaciones filtradas"
+    },
+    {
+      "role": "talkback",
+      "first": 75,
+      "stop": 135,
+      "visual": "Rejilla de talkback al lado del mezclador. El LED pulsa con la advertencia del técnico.",
+      "voice": "If it breathes first, cut the return.",
+      "foley": "Aviso por talkback"
+    },
+    {
+      "role": "booth",
+      "first": 135,
+      "stop": 210,
+      "visual": "Cabina, cristal, micrófono y piloto de grabación. La tablilla indica TAKE 6.",
+      "voice": "Take six. One mic. Just you.",
+      "foley": "Relé y ambiente"
+    },
+    {
+      "role": "headphones",
+      "first": 210,
+      "stop": 285,
+      "visual": "Auriculares apoyados. Una mano los toma por la diadema.",
+      "voice": "",
+      "foley": "Espuma y respiración doble en el auricular"
+    },
+    {
+      "role": "held_breath",
+      "first": 285,
+      "stop": 375,
+      "visual": "Mano apoyada sobre la mesa. Los dedos se tensan y la cámara deja de subir y bajar con la respiración.",
+      "voice": "You hold your breath.",
+      "foley": "La respiración del protagonista cesa"
+    },
+    {
+      "role": "held_meter",
+      "first": 375,
+      "stop": 450,
+      "visual": "Vúmetro en detalle. El mismo patrón enciende dos grupos de LEDs.",
+      "voice": "",
+      "foley": "Dos inhalaciones idénticas"
+    },
+    {
+      "role": "cut_return",
+      "first": 450,
+      "stop": 510,
+      "visual": "El índice acciona el conmutador RETURN.",
+      "voice": "You cut the return.",
+      "foley": "Clic de interruptor"
+    },
+    {
+      "role": "return_off",
+      "first": 510,
+      "stop": 585,
+      "visual": "Piloto RETURN OFF, con el nivel de grabación aún activo.",
+      "voice": "",
+      "foley": "Las inhalaciones pasan al otro lado del cristal"
+    },
+    {
+      "role": "headphones_down",
+      "first": 585,
+      "stop": 660,
+      "visual": "La mano deja los auriculares sobre la mesa y abre los dedos.",
+      "voice": "That's not in the headphones.",
+      "foley": "Contacto suave y caída de cable"
+    },
+    {
+      "role": "glass",
+      "first": 660,
+      "stop": 750,
+      "visual": "El cristal vibra. Al otro lado, la lámpara del control fluctúa sin que se vea a nadie.",
+      "voice": "",
+      "foley": "Respiración amortiguada tras el cristal"
+    },
+    {
+      "role": "unplug",
+      "first": 750,
+      "stop": 825,
+      "visual": "La mano saca el conector del único micrófono.",
+      "voice": "You unplug the only mic.",
+      "foley": "Conector metálico"
+    },
+    {
+      "role": "dead_input_meter",
+      "first": 825,
+      "stop": 900,
+      "visual": "El vúmetro reacciona otra vez con INPUT oscuro.",
+      "voice": "The meter still moves.",
+      "foley": "Dos inhalaciones y zumbido"
+    },
+    {
+      "role": "condensation",
+      "first": 900,
+      "stop": 975,
+      "visual": "Una mancha de vaho se forma en el cristal al ritmo de las inhalaciones.",
+      "voice": "The glass fogs from outside.",
+      "foley": "Aire contra el otro lado del cristal"
+    },
+    {
+      "role": "empty_control",
+      "first": 975,
+      "stop": 1050,
+      "visual": "Se ve el taburete vacío del control detrás de la condensación.",
+      "voice": "Nobody's in the control room.",
+      "foley": "Zumbido del fluorescente"
+    },
+    {
+      "role": "reels",
+      "first": 1050,
+      "stop": 1110,
+      "visual": "La cinta sigue corriendo; los carretes responden al motor.",
+      "voice": "Something keeps recording.",
+      "foley": "Bobina sobre su eje"
+    },
+    {
+      "role": "ear",
+      "first": 1110,
+      "stop": 1200,
+      "visual": "Vista lateral. La cámara corrige hacia el hombro al oír el mismo patrón cerca.",
+      "voice": "",
+      "foley": "Dos inhalaciones muy cerca, a la derecha"
+    },
+    {
+      "role": "armed_rec",
+      "first": 1200,
+      "stop": 1275,
+      "visual": "El piloto REC persiste. El índice duda junto a ERASE.",
+      "voice": "You can still erase the take.",
+      "foley": "Rueda y roce del dedo"
+    },
+    {
+      "role": "reflection",
+      "first": 1275,
+      "stop": 1350,
+      "visual": "En el cristal se perfila un hombro alto donde el taburete sigue vacío.",
+      "voice": "That reflection is standing.",
+      "foley": "Tensión de cristal y golpe leve"
+    },
+    {
+      "role": "erase_controls",
+      "first": 1350,
+      "stop": 1425,
+      "visual": "Primerísimo plano de dos controles del grabador. El dedo tiembla sin apretar.",
+      "voice": "",
+      "foley": "Descenso de música y roce de manga"
+    },
+    {
+      "role": "close_presence",
+      "first": 1425,
+      "stop": 1500,
+      "visual": "Un hombro oscuro entra silueteado por el borde de la cabina y tapa la luz junto al espectador. La cámara se aparta.",
+      "voice": "",
+      "foley": "Última respiración al oído y golpe sobre la mesa"
+    },
+    {
+      "role": "choice",
+      "first": 1500,
+      "stop": 1575,
+      "visual": "El grabador sigue encendido. Sobre negro aparecen las opciones A KEEP RECORDING y B ERASE THE TAKE.",
+      "voice": "Keep recording, or erase it?",
+      "foley": "Clic de grabación que enlaza con el inicio"
+    }
+  ]
+}
