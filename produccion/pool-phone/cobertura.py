@@ -1,0 +1,25 @@
+"""Subject, eyeline, lens and change in camera position for each authored shot."""
+COVERAGE = {
+    # eye, target, focal length, camera travel (metres), scene dependency names
+    "ringing_phone": ((-1.68,-2.14,1.58),(-1.59,-1.03,1.10),36,(.075,.18,-.045),("phone","ring","tiled_desk")),
+    "cut_cable": ((-1.22,-1.79,1.32),(-1.22,-1.19,1.055),39,(.057,.14,-.080),("phone","copper_ends","tiled_desk")),
+    "pool_overview": ((2.67,.04,1.73),(-.28,5.91,.54),17,(.20,.52,-.006),("basin","lane_ropes","pool_fixtures")),
+    "key_handover": ((-.665,-1.90,1.51),(-.78,-1.13,1.09),35,(.047,.14,-.045),("maya","brass_key","tiled_desk")),
+    "whistle_on_desk": ((-2.17,-1.60,1.30),(-1.99,-1.20,1.045),40,(.072,.12,-.043),("whistle","tiled_desk")),
+    "security_feed": ((-.46,-1.94,1.60),(-.49,-1.365,1.44),32,(.048,.13,-.028),("mobile","cctv_diagram")),
+    "shaking_ladder": ((2.78,1.18,1.22),(1.85,2.58,-.12),25,(-.08,.32,-.14),("ladder","water","splash")),
+    "lane_4": ((-2.42,.56,1.32),(-1.84,1.68,-.08),23,(.19,.25,-.105),("plate_4","lane_ropes","splash")),
+    "lane_3": ((-1.42,.54,1.35),(-.77,1.80,-.08),23,(.16,.24,-.14),("plate_3","lane_ropes","splash")),
+    "empty_chair": ((2.66,1.18,1.55),(2.80,3.98,1.26),27,(.096,.34,-.065),("stand","towel")),
+    "lane_2": ((.57,.56,1.32),(.50,1.50,-.10),26,(-.16,.24,-.14),("plate_2","lane_ropes","splash")),
+    "lane_1": ((2.08,.81,1.12),(1.61,1.55,-.10),28,(-.16,.16,-.145),("plate_1","lane_ropes","splash")),
+    "water_at_gate": ((.22,-.74,.61),(.59,.53,.038),29,(.11,.16,-.105),("gate","wet_reflection","drain_grate")),
+    "maya_message": ((-.51,-1.95,1.60),(-.49,-1.365,1.48),35,(.067,.10,-.024),("mobile","message")),
+    "empty_pool_photo": ((2.69,1.50,2.17),(.04,5.74,-.68),18,(-.16,.40,-.18),("basin","ladder","drain")),
+    "gate_latch": ((1.19,-.45,1.15),(1.40,.405,1.07),37,(.12,.13,-.036),("gate","latch")),
+    "speaker": ((1.67,-.71,1.70),(1.75,.41,2.02),40,(.16,.24,.046),("speaker","speaker_led")),
+    "key_in_hand": ((.70,-.72,1.50),(1.00,-.05,1.19),38,(.087,.16,-.040),("brass_key","pov_hand","gate")),
+    "whistle_return": ((-1.73,-1.70,1.40),(-1.99,-1.20,1.045),38,(-.085,.14,-.068),("whistle","tiled_desk")),
+    "hand_over_gate": ((.76,-.85,1.53),(.71,.34,1.66),27,(.06,-.12,.088),("gate","arm","fingers","wet_reflection")),
+    "choice": ((.76,-.85,1.53),(.71,.34,1.66),27,(.04,.04,.05),("choice_overlay",)),
+}

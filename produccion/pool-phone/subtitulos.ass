@@ -1,0 +1,38 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Captions,DejaVu Sans,68,&H00FFFFFF,&H00FFFFFF,&H00121010,&H80100B05,-1,0,0,0,100,100,0,0,1,7,2,5,85,85,0,1
+Style: Display,DejaVu Sans Mono,53,&H00DBECFD,&H00FFFFFF,&H0030241B,&H0014100E,-1,0,0,0,100,100,2,0,1,2,0,5,0,0,0,1
+Style: Choice,DejaVu Sans,63,&H00FFFFFF,&H00FFFFFF,&H00040A10,&H00040A10,-1,0,0,0,100,100,0,0,1,4,0,5,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.08,0:00:02.13,Captions,,0,0,0,,{\pos(540,1286)}The pool phone\Nrings with no cord.
+Dialogue: 1,0:00:02.58,0:00:03.94,Captions,,0,0,0,,{\pos(540,1286)}If it rings,\Ndon't answer.
+Dialogue: 1,0:00:05.08,0:00:07.40,Captions,,0,0,0,,{\pos(540,1286)}Closing shift. Four\Nlanes. One way out.
+Dialogue: 1,0:00:07.58,0:00:09.04,Captions,,0,0,0,,{\pos(540,1286)}Maya leaves you\Nthe gate key.
+Dialogue: 1,0:00:10.08,0:00:11.08,Captions,,0,0,0,,{\pos(540,1286)}And her red whistle.
+Dialogue: 1,0:00:12.58,0:00:14.33,Captions,,0,0,0,,{\pos(540,1286)}Your phone shows\Na drained pool.
+Dialogue: 1,0:00:15.08,0:00:16.22,Captions,,0,0,0,,{\pos(540,1286)}But there's\Nwater in it.
+Dialogue: 1,0:00:17.58,0:00:18.92,Captions,,0,0,0,,{\pos(540,1286)}A splash in lane 4.
+Dialogue: 1,0:00:20.08,0:00:21.10,Captions,,0,0,0,,{\pos(540,1286)}Then lane 3.
+Dialogue: 1,0:00:22.58,0:00:23.12,Captions,,0,0,0,,{\pos(540,1286)}Maya?
+Dialogue: 1,0:00:25.08,0:00:26.95,Captions,,0,0,0,,{\pos(540,1286)}Lane 2. It's\Ncrossing the pool.
+Dialogue: 1,0:00:27.58,0:00:28.27,Captions,,0,0,0,,{\pos(540,1286)}Lane 1.
+Dialogue: 1,0:00:30.08,0:00:31.48,Captions,,0,0,0,,{\pos(540,1286)}Water reaches\Nyour gate.
+Dialogue: 1,0:00:32.58,0:00:34.90,Captions,,0,0,0,,{\pos(540,1286)}Maya texts. The pool's\Nbeen dry all week.
+Dialogue: 1,0:00:35.08,0:00:36.70,Captions,,0,0,0,,{\pos(540,1286)}Her photo\Nshows bare tile.
+Dialogue: 1,0:00:37.58,0:00:38.88,Captions,,0,0,0,,{\pos(540,1286)}Someone\Ngrabs the gate.
+Dialogue: 1,0:00:40.22,0:00:41.61,Captions,,0,0,0,,{\pos(540,1286)}Answer it. I\Nhave your key.
+Dialogue: 1,0:00:42.58,0:00:43.97,Captions,,0,0,0,,{\pos(540,1286)}The key is still\Nin your hand.
+Dialogue: 1,0:00:45.08,0:00:46.20,Captions,,0,0,0,,{\pos(540,1286)}Her whistle's\Nstill here.
+Dialogue: 1,0:00:35.00,0:00:37.50,Display,,0,0,0,,{\pos(540,240)\fs53}MAYA'S PHOTO
+Dialogue: 1,0:00:50.00,0:00:52.50,Display,,0,0,0,,{\move(540,550,540,625,0,2000)\fs71\1c&H004453E6&}WHAT DO YOU DO?
+Dialogue: 1,0:00:50.20,0:00:52.50,Choice,,0,0,0,,{\move(540,755,540,781,0,2100)\1c&H003BC3F6&}A  PICK UP
+Dialogue: 1,0:00:50.20,0:00:52.50,Choice,,0,0,0,,{\move(540,900,540,927,0,2100)\1c&H00E0EBF8&}B  WALK AWAY

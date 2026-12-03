@@ -1,0 +1,175 @@
+{
+  "id": "orynax-the-pool-phone-en",
+  "fps": 30,
+  "frames": 1575,
+  "shots": [
+    {
+      "role": "ringing_phone",
+      "first": 0,
+      "stop": 75,
+      "visual": "Teléfono de piscina rojo. La carcasa vibra y la luz de llamada pulsa.",
+      "voice": "The pool phone rings with no cord.",
+      "foley": "Timbre metálico desde el primer fotograma"
+    },
+    {
+      "role": "cut_cable",
+      "first": 75,
+      "stop": 150,
+      "visual": "Enchufe cortado y cobre expuesto. El cable tiembla con el timbre.",
+      "voice": "If it rings, don't answer.",
+      "foley": "Cola del timbre, voz de Maya recordada"
+    },
+    {
+      "role": "pool_overview",
+      "first": 150,
+      "stop": 225,
+      "visual": "Vista desde recepción. Azulejos, corcheras y verja sitúan las cuatro calles, la orilla y la salida.",
+      "voice": "Closing shift. Four lanes. One way out.",
+      "foley": "Ventilación y agua"
+    },
+    {
+      "role": "key_handover",
+      "first": 225,
+      "stop": 300,
+      "visual": "Maya desliza una llave de latón hacia el espectador. Su mano se retira.",
+      "voice": "Maya leaves you the gate key.",
+      "foley": "Llave contra azulejo"
+    },
+    {
+      "role": "whistle_on_desk",
+      "first": 300,
+      "stop": 375,
+      "visual": "Silbato rojo con cordón húmedo. El cordón acaba de caer.",
+      "voice": "And her red whistle.",
+      "foley": "Roce de cordón"
+    },
+    {
+      "role": "security_feed",
+      "first": 375,
+      "stop": 450,
+      "visual": "Móvil con la cámara local. La imagen muestra el vaso vacío y el piloto LIVE parpadea.",
+      "voice": "Your phone shows a drained pool.",
+      "foley": "Toque de pantalla"
+    },
+    {
+      "role": "shaking_ladder",
+      "first": 450,
+      "stop": 525,
+      "visual": "Escalera de acero. Una ondulación corta el reflejo entre los dos montantes.",
+      "voice": "But there's water in it.",
+      "foley": "Chapoteo suave"
+    },
+    {
+      "role": "lane_4",
+      "first": 525,
+      "stop": 600,
+      "visual": "Calle 4 y agua a su alrededor. Algo desplaza la corchera.",
+      "voice": "A splash in lane four.",
+      "foley": "Salpicadura lejana, a la izquierda"
+    },
+    {
+      "role": "lane_3",
+      "first": 600,
+      "stop": 675,
+      "visual": "La boya de la calle 3 se hunde y vuelve a subir.",
+      "voice": "Then lane three.",
+      "foley": "Salpicadura más cercana"
+    },
+    {
+      "role": "empty_chair",
+      "first": 675,
+      "stop": 750,
+      "visual": "Silla de vigilancia vacía. Una toalla se desliza por el asiento.",
+      "voice": "Maya?",
+      "foley": "Crujido seco"
+    },
+    {
+      "role": "lane_2",
+      "first": 750,
+      "stop": 825,
+      "visual": "La calle 2 vibra bajo un piloto frío.",
+      "voice": "Lane two. It's crossing the pool.",
+      "foley": "Salpicadura más próxima"
+    },
+    {
+      "role": "lane_1",
+      "first": 825,
+      "stop": 900,
+      "visual": "Una onda llega a la placa de la calle 1, junto al borde cercano.",
+      "voice": "Lane one.",
+      "foley": "Golpe de agua contra cerámica"
+    },
+    {
+      "role": "water_at_gate",
+      "first": 900,
+      "stop": 975,
+      "visual": "El agua cruza la junta del azulejo hasta la base de la verja.",
+      "voice": "Water reaches your gate.",
+      "foley": "Agua y respiración cercana"
+    },
+    {
+      "role": "maya_message",
+      "first": 975,
+      "stop": 1050,
+      "visual": "Móvil. Entra y vibra un mensaje de Maya desde fuera.",
+      "voice": "Maya texts. The pool's been dry all week.",
+      "foley": "Vibración"
+    },
+    {
+      "role": "empty_pool_photo",
+      "first": 1050,
+      "stop": 1125,
+      "visual": "La foto de Maya ocupa el encuadre. Se ve el mismo vaso con la escalera y el desagüe expuestos.",
+      "voice": "Her photo shows bare tile.",
+      "foley": "La música deja espacio a la voz"
+    },
+    {
+      "role": "gate_latch",
+      "first": 1125,
+      "stop": 1200,
+      "visual": "La barra de la verja se sacude desde el lado de la piscina.",
+      "voice": "Someone grabs the gate.",
+      "foley": "Hierro contra hierro"
+    },
+    {
+      "role": "speaker",
+      "first": 1200,
+      "stop": 1275,
+      "visual": "Altavoz de megafonía junto a la verja. El LED pulsa al oírse la voz de Maya.",
+      "voice": "Answer it. I have your key.",
+      "foley": "Voz filtrada y un silbido breve"
+    },
+    {
+      "role": "key_in_hand",
+      "first": 1275,
+      "stop": 1350,
+      "visual": "Vuelve la llave de latón en tu mano y el pestillo sigue puesto.",
+      "voice": "The key is still in your hand.",
+      "foley": "Metal en contacto con el guante"
+    },
+    {
+      "role": "whistle_return",
+      "first": 1350,
+      "stop": 1425,
+      "visual": "El silbato sigue en el mostrador. Tiembla por el timbre de fondo.",
+      "voice": "Her whistle's still here.",
+      "foley": "Timbre, baja la música antes del golpe"
+    },
+    {
+      "role": "hand_over_gate",
+      "first": 1425,
+      "stop": 1500,
+      "visual": "Un brazo mojado y demasiado largo cae por encima de la verja. Los dedos se cierran sobre la barra.",
+      "voice": "",
+      "foley": "Impacto sincronizado"
+    },
+    {
+      "role": "choice",
+      "first": 1500,
+      "stop": 1575,
+      "visual": "Negro. Tarjeta animada «WHAT DO YOU DO?» con A «PICK UP» y B «WALK AWAY».",
+      "voice": "What do you do?",
+      "foley": "Último timbre que enlaza con el inicial"
+    }
+  ]
+}
