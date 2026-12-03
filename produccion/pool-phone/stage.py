@@ -8,11 +8,12 @@ import sys
 from types import SimpleNamespace
 
 import bpy
-from mathutils import Vector
+from mathutils import Quaternion, Vector
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1]/"video_engine/render3d/blender")]
 from cobertura import COVERAGE
+from contact_arm import ContactArm
 from geometry import aim, attach, block, ellipsoid, empty, light, loft, material, mesh, tube
 from second_passenger import glyphs
 
@@ -249,23 +250,17 @@ class Pool:
             (-.033,-.156,.009),(-.070,-.090,.010),(-.024,-.024,.010)],.006,self.redtag,self.whistle)
         self.assets["whistle"]=self.whistle
 
-        def hand(name, sleeve, skin):
-            root=empty(name)
-            pipe("Tapered cuff and forearm",[(0,-.24,-.03),(0,-.10,-.018),(0,-.006,-.009)],.044,sleeve,root)
-            orb("Palm",(0,.022,-.002),(.041,.032,.019),skin,root)
-            for j in range(4):
-                x=(j-1.5)*.017
-                pipe("Bent joint of a working hand",[(x,.031,.008),(x,.057,.006),(x+.003,.078-j*.005,-.009)],.0082,skin,root)
-            pipe("Thumb is opposed",[(-.037,.017,.007),(-.049,.045,.001),(-.032,.060,-.010)],.013,skin,root)
-            return root
-        self.maya=hand("Maya's hand in a navy cuff",self.bluecloth,self.skin)
-        self.pov=hand("POV canvas glove",self.bluecloth,self.handmat)
+        self.maya=ContactArm("Maya's arm",self.bluecloth,self.pipeblack,self.skin)
+        self.pov=ContactArm("Attendant's arm",self.bluecloth,self.pipeblack,self.handmat)
         self.assets.update(maya=self.maya,pov_hand=self.pov)
         self.mobile=empty("Smartphone and left hand")
         box("Mobile rounded metal body",(0,0,0),(.165,.033,.310),self.pipeblack,self.mobile,edge=.014)
         box("Fluorescent phone glass",(0,-.018,0),(.149,.010,.278),self.glass,self.mobile,edge=.009)
-        orb("Left thumb holding the case",(.074,-.028,-.08),(.019,.011,.027),self.handmat,self.mobile)
-        pipe("Cuff below the phone",[(-.08,.013,-.238),(-.059,.024,-.144),(-.046,.023,-.117)],.043,self.bluecloth,self.mobile)
+        self.phone_arm=ContactArm("Left hand holding the phone",self.bluecloth,self.pipeblack,self.handmat,parent=self.mobile,side=-1)
+        self.phone_arm.root.location=(.100,.003,-.112)
+        self.phone_arm.root.rotation_mode="QUATERNION"
+        self.phone_arm.root.rotation_quaternion=Quaternion((1,0,0),math.pi/2) @ Quaternion((0,1,0),math.pi)
+        self.phone_arm.pose(grip=.46,wrist=.14,forearm=(.025,.11),thumb=.93)
         self.assets["mobile"]=self.mobile
         self.cctv=empty("CCTV shows empty tiled basin",parent=self.mobile)
         texts("POOL CAM",(0,-.025,.105),.020,self.white,self.cctv)
@@ -332,18 +327,9 @@ class Pool:
             self.drops.append(orb("Arc of pool droplets",(0,0,0),(.014,.014,.026),self.foam,self.splash))
         self.assets["splash"]=self.splash
 
-        self.arm=empty("Only an oversized wet arm, coming from beyond the gate")
-        pipe("Soaked sleeve extends above the rail",
-             [(.19,.12,1.06),(.17,.18,.79),(.065,.14,.53),(.008,.06,.29),(0,0,.093)],.074,self.figure,self.arm)
-        orb("Back of long knuckled hand",(0,-.006,.032),(.061,.039,.098),self.dead_skin,self.arm)
-        self.fingers=[]
-        for i in range(4):
-            root=empty("Finger curl joint",((i-1.5)*.031,-.031,-.03),self.arm)
-            pipe("Segmented pale finger",[(0,0,.012),(.009,-.021,-.111),(.009,-.008,-.199-i*.011),(-.007,.043,-.267)],
-                 .012,self.dead_skin,root)
-            self.fingers.append(root)
-        pipe("Hooked thumb on near side",[(-.051,-.004,.042),(-.085,-.037,-.047),(-.067,-.056,-.129)],.019,self.dead_skin,self.arm)
-        self.assets.update(arm=self.arm,fingers=tuple(self.fingers),choice_overlay=bpy.context.scene)
+        self.arm=ContactArm("Elongated figure reaching over the gate",self.figure,self.figure,self.dead_skin)
+        self.arm.root.scale=(1.51,2.50,1.57)
+        self.assets.update(arm=self.arm,fingers=self.arm.fingers,choice_overlay=bpy.context.scene)
 
     def light_rig(self):
         ambient=light("Motivated reception bounce","SPOT",(.69,.86,.81),38,(0,-1.3,2.52),target=(0,3,1))
@@ -391,18 +377,27 @@ class Pool:
         self.phone.rotation_euler.z=.022*math.sin(n*48)*math.exp(-n*.34) if dial else 0.
         self.ring_led.hide_render=not dial or math.sin(n*11)<-.22
         self.cable.rotation_euler.z=.026*math.sin(n*18)*math.exp(-n*.55) if dial else 0.
-        self.key.location=(-.78,-1.044-.15*ease(n/.71),1.085)
-        self.key.rotation_euler=(0,0,-.28+.32*ease(n/.8))
-        self.maya.location=(-.791,-.948-.15*ease(n/.7)+.24*ease((n-1.09)/.9),1.106)
-        self.maya.rotation_euler.z=math.pi+.12
+        slide=ease((n-.14)/.66)
+        self.key.location=(-.78,-1.044-.15*slide,1.085)
+        self.key.rotation_euler=(0,0,-.21+.23*slide)
+        if role=="key_handover":
+            release=ease((n-.81)/.26)
+            withdraw=ease((n-.99)/.82)
+            self.maya.root.location=(-.789-.044*withdraw,-.974-.15*slide+.31*withdraw,1.121+.048*withdraw)
+            self.maya.root.rotation_euler=(0,0,math.pi+.12+.13*withdraw)
+            self.maya.pose(grip=.18+.35*ease(n/.26)-.40*release,wrist=-.10+.20*release,
+                           forearm=(-.060-.033*withdraw,.068),thumb=.56-.36*release)
         if role=="key_in_hand":
-            self.key.location=(.991+.012*math.sin(n*6),-.070,1.196+.016*math.sin(n*5))
-            self.key.rotation_euler=(1.26,.44*math.sin(n*3),-.14)
-            self.pov.location=(.988,-.098,1.149+.016*math.sin(n*5))
-            self.pov.rotation_euler=(.53,.1,-.28)
+            turn=.24*math.sin(n*3.1)
+            self.pov.root.location=(.986+.012*math.sin(n*6),-.110,1.12+.016*math.sin(n*5))
+            self.pov.root.rotation_euler=(1.02,.12+turn,-.27)
+            self.pov.pose(grip=.68,wrist=.07,forearm=(-.101,.061),thumb=.96)
+            grip=self.pov.root.rotation_euler.to_matrix()
+            self.key.location=self.pov.root.location+grip@Vector((-.006,.088,-.020))
+            self.key.rotation_euler=self.pov.root.rotation_euler
         show(self.key,role in ("key_handover","key_in_hand","whistle_on_desk"))
-        show(self.maya,role=="key_handover")
-        show(self.pov,role=="key_in_hand")
+        self.maya.visible(role=="key_handover")
+        self.pov.visible(role=="key_in_hand")
         self.whistle.rotation_euler.y=.10*math.sin(n*13)*math.exp(-n*1.8) if role=="whistle_on_desk" else .031*math.sin(n*16)
         self.mobile.location=(-.49+.009*math.sin(n*6),-1.358+.016*math.sin(n*3.1),1.47+.018*math.sin(n*2.6))
         self.mobile.rotation_euler=(.046,-.057+.026*math.sin(n*5),.016+.044*math.sin(n*2.7))
@@ -439,11 +434,12 @@ class Pool:
                 obj.hide_render=not 0.<=vertex<=.51
             obj.location=(x+(.18+j*.096)*math.cos(bearing)*vertex,y+(.28+j*.041)*math.sin(bearing)*vertex,
                           -.234+max(0.,(1.2+j*.092)*vertex-3.84*vertex*vertex))
-        show(self.arm,role=="hand_over_gate")
-        self.arm.location=(.715+.033*math.sin(n*3),.569-.11*ease((n-.13)/.46),2.18-.539*ease((n-.26)/.46))
-        self.arm.rotation_euler=(.13+.16*math.sin(n*4),-.095,.077*math.sin(n*5))
-        for j,finger in enumerate(self.fingers):
-            finger.rotation_euler.x=.58*ease((n-.59-j*.032)/.48)+.10*math.sin(n*7+j)
+        self.arm.visible(role=="hand_over_gate")
+        if role=="hand_over_gate":
+            catch=ease((n-.49)/.26)
+            self.arm.root.location=(.715+.019*math.sin(n*3),.569-.116*ease((n-.13)/.41),2.26-.474*ease((n-.22)/.48))
+            self.arm.root.rotation_euler=(-math.pi/2+.24*(1-catch),-.12,.071*math.sin(n*5)*(1-catch))
+            self.arm.pose(grip=.16+.65*catch,wrist=.11-.23*catch,forearm=(.083,.112),thumb=.30+.56*catch)
 
 
 def configure_water(raster):

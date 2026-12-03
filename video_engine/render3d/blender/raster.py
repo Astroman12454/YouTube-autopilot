@@ -68,7 +68,13 @@ def mesh_data(obj, evaluated, index):
             normal=normal@np.linalg.inv(transform[:3,:3])
         data=np.empty((len(loops),14),dtype="f4")
         data[:,:3],data[:,3:6]=points,normal
-        data[:,6:13]=properties(evaluated.active_material)
+        if obj.get("orynax_deform") and len(transformed.materials)>1:
+            slots=np.empty(len(transformed.loop_triangles),dtype="i4")
+            transformed.loop_triangles.foreach_get("material_index",slots)
+            palette=np.asarray([properties(mat) for mat in transformed.materials],dtype="f4")
+            data[:,6:13]=palette[np.repeat(slots,3)]
+        else:
+            data[:,6:13]=properties(evaluated.active_material)
         data[:,13]=index
         return data
     finally:
@@ -83,7 +89,9 @@ class Raster:
         self.picture=ctx.program(vertex_shader=source("raster.vert"),fragment_shader=source("raster.frag"))
         self.depth=ctx.program(vertex_shader=source("shadow.vert"),fragment_shader=source("shadow.frag"))
         self.dynamic=[]
+        self.deforming=[]
         blocks=[]
+        offset=0
         deps=bpy.context.evaluated_depsgraph_get()
         for obj in bpy.context.scene.objects:
             if obj.type not in {"MESH","CURVE"} or obj.get("orynax_volume") or obj.get("orynax_raster_exclude"):
@@ -95,6 +103,9 @@ class Raster:
                 blocks.append(data)
                 if index:
                     self.dynamic.append(obj)
+                    if obj.get("orynax_deform"):
+                        self.deforming.append((obj,index,offset,data.nbytes))
+                offset+=data.nbytes
         if len(self.dynamic)>=TRANSFORMS:
             raise RuntimeError("Too many animated objects for the software rasterizer")
         self.geometry=ctx.buffer(np.concatenate(blocks).tobytes())
@@ -138,6 +149,15 @@ class Raster:
 
     def render(self, role):
         bpy.context.view_layer.update()
+        if self.deforming:
+            deps=bpy.context.evaluated_depsgraph_get()
+            for obj,index,offset,size in self.deforming:
+                if obj.hide_render:
+                    continue
+                data=mesh_data(obj,obj.evaluated_get(deps),index)
+                if data is None or data.nbytes!=size:
+                    raise ValueError(f"{obj.name}: animated geometry must preserve its topology")
+                self.geometry.write(data.tobytes(),offset=offset)
         for index,obj in enumerate(self.dynamic,1):
             if obj.hide_render:
                 self.mats[index]=np.eye(4,dtype="f4")
