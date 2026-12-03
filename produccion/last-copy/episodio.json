@@ -1,0 +1,175 @@
+{
+  "id": "orynax-the-last-copy-en",
+  "fps": 30,
+  "frames": 1575,
+  "shots": [
+    {
+      "role": "opening_copy",
+      "first": 0,
+      "stop": 75,
+      "visual": "Una fotocopiadora expulsa la foto de un archivista de espaldas. La tapa está abierta.",
+      "voice": "The copier prints a picture of your back.",
+      "foley": "Rodillos y aviso de página"
+    },
+    {
+      "role": "sam_rule",
+      "first": 75,
+      "stop": 150,
+      "visual": "Desde detrás del mostrador, Sam acerca la mano al plano y señala el papel sin tocarlo.",
+      "voice": "Leave the last page. It wants out.",
+      "foley": "Voz cercana de Sam"
+    },
+    {
+      "role": "archive_overview",
+      "first": 150,
+      "stop": 225,
+      "visual": "Pasillo del archivo y reloj digital en el mostrador. Tiembla una cadena bajo la lámpara.",
+      "voice": "2:06 AM. Last shift.",
+      "foley": "Ventilación y cadena"
+    },
+    {
+      "role": "badge_slide",
+      "first": 225,
+      "stop": 300,
+      "visual": "La mano de Sam desliza su acreditación azul y la deja.",
+      "voice": "Sam leaves you his badge.",
+      "foley": "Plástico sobre madera"
+    },
+    {
+      "role": "sealed_door",
+      "first": 300,
+      "stop": 375,
+      "visual": "El sello rojo sobre la junta de la puerta se tensa.",
+      "voice": "Red tape seals the only door.",
+      "foley": "Crujido del adhesivo"
+    },
+    {
+      "role": "hall_feed",
+      "first": 375,
+      "stop": 450,
+      "visual": "Móvil en tu mano. La cámara de seguridad enseña el pasillo vacío.",
+      "voice": "The hall looks empty on your phone.",
+      "foley": "Toque de pantalla"
+    },
+    {
+      "role": "page_4",
+      "first": 450,
+      "stop": 525,
+      "visual": "Copia 4. Junto al fondo del pasillo impreso se ve una figura alta.",
+      "voice": "Page four. Something's at the far end.",
+      "foley": "Rodillos lejanos"
+    },
+    {
+      "role": "empty_aisle",
+      "first": 525,
+      "stop": 600,
+      "visual": "Pasillo real. La luz del extremo parpadea y el fondo se queda vacío.",
+      "voice": "You look. Nothing there.",
+      "foley": "Reactancia y respiración"
+    },
+    {
+      "role": "page_3",
+      "first": 600,
+      "stop": 675,
+      "visual": "Copia 3 en la bandeja. La figura está entre las estanterías, a media distancia.",
+      "voice": "Page three. It's closer.",
+      "foley": "Papel que golpea la bandeja"
+    },
+    {
+      "role": "empty_chair",
+      "first": 675,
+      "stop": 750,
+      "visual": "Silla de Sam vacía. Gira sobre su eje.",
+      "voice": "Sam? His chair's empty.",
+      "foley": "Rodamiento de silla"
+    },
+    {
+      "role": "page_2",
+      "first": 750,
+      "stop": 825,
+      "visual": "Copia 2. La figura invade el borde de la mesa impresa.",
+      "voice": "Page two. Beside your desk.",
+      "foley": "Motor y golpe grave"
+    },
+    {
+      "role": "sliding_folder",
+      "first": 825,
+      "stop": 900,
+      "visual": "Estantería con la muesca triangular. Una carpeta sale dos centímetros y se detiene.",
+      "voice": "A folder slides. Nobody touches it.",
+      "foley": "Cartón arrastrado"
+    },
+    {
+      "role": "page_1",
+      "first": 900,
+      "stop": 975,
+      "visual": "Copia 1. La figura extiende solo la mano hacia tu espalda.",
+      "voice": "Page one. It's right behind you.",
+      "foley": "Doble golpe y respiración"
+    },
+    {
+      "role": "sam_message",
+      "first": 975,
+      "stop": 1050,
+      "visual": "Tu móvil vibra. El texto de Sam dice que ya está fuera.",
+      "voice": "Sam texts. He's outside.",
+      "foley": "Vibración"
+    },
+    {
+      "role": "door_handle",
+      "first": 1050,
+      "stop": 1125,
+      "visual": "La manilla de la puerta baja sola. El marco contiene la vibración.",
+      "voice": "Someone tries the door.",
+      "foley": "Manilla y pestillo"
+    },
+    {
+      "role": "speaker",
+      "first": 1125,
+      "stop": 1200,
+      "visual": "El altavoz junto a la puerta se enciende y habla con la voz de Sam.",
+      "voice": "Open up. I've got my badge.",
+      "foley": "Misma voz por altavoz"
+    },
+    {
+      "role": "badge_in_hand",
+      "first": 1200,
+      "stop": 1275,
+      "visual": "Giras la mano con la acreditación de Sam sujeta entre pulgar y dedos.",
+      "voice": "His badge is still in your hand.",
+      "foley": "Plástico sobre el guante"
+    },
+    {
+      "role": "seal_return",
+      "first": 1275,
+      "stop": 1350,
+      "visual": "Vuelve el sello rojo. La cinta cede un poco sin romperse.",
+      "voice": "The seal never broke.",
+      "foley": "Tensión del papel adhesivo"
+    },
+    {
+      "role": "last_page",
+      "first": 1350,
+      "stop": 1425,
+      "visual": "La última copia empieza a salir de la máquina y tu índice se detiene delante.",
+      "voice": "The last page starts to come out.",
+      "foley": "Rodillos lentos"
+    },
+    {
+      "role": "copy_tray_grab",
+      "first": 1425,
+      "stop": 1500,
+      "visual": "Desde el hueco bajo la tapa se descuelga una mano alargada. Los dedos cierran el agarre sobre el borde de la máquina.",
+      "voice": "",
+      "foley": "Golpe y crujido de plástico"
+    },
+    {
+      "role": "choice",
+      "first": 1500,
+      "stop": 1575,
+      "visual": "Negro con tarjeta en movimiento. «WHAT DO YOU DO?» A «TAKE THE PAGE» / B «LEAVE IT».",
+      "voice": "What do you do?",
+      "foley": "Aviso de página que enlaza con el inicio"
+    }
+  ]
+}
