@@ -494,13 +494,17 @@ def main():
     parser.add_argument("--gl",type=Path)
     parser.add_argument("--stills",action="store_true")
     parser.add_argument("--audio",type=Path)
+    parser.add_argument("--range",nargs=2,type=int,metavar=("START","STOP"),help="Render a silent half-open frame range")
     args=parser.parse_args(sys.argv[sys.argv.index("--")+1:])
-    if not args.stills and (args.audio is None or not args.audio.is_file()):
+    if not args.stills and not args.range and (args.audio is None or not args.audio.is_file()):
         parser.error("Provide the prepared soundtrack as --audio")
     if args.gl:sys.path.insert(0,str(args.gl))
     import raster
     configure_water(raster)
     rows=json.loads((HERE/"episodio.json").read_text())["shots"]
+    start_frame,stop_frame=args.range or (0,rows[-1]["stop"])
+    if not 0<=start_frame<stop_frame<=rows[-1]["stop"]:
+        parser.error("Frame range is outside the episode")
     assert tuple(COVERAGE)==tuple(row["role"] for row in rows)
     stage=Pool()
     assert set(stage.assets)==set(ASSETS)
@@ -511,11 +515,18 @@ def main():
     engine=raster.Raster(stage,width,height)
     if not args.stills:
         args.output.parent.mkdir(exist_ok=True,parents=True)
+        audio=["-i",str(args.audio),"-map","1:a:0","-c:a","copy"] if not args.range else []
+        input_audio=audio[:2]
+        map_audio=audio[2:]
+        # A patch starts its file clock at zero but evaluates ASS on the episode clock.
+        video_filter=f"vflip,scale=1080:1920:flags=bicubic,ass={HERE/'subtitulos.ass'}"
+        if start_frame:
+            video_filter=f"setpts=PTS+{start_frame}, {video_filter},setpts=PTS-STARTPTS"
         cmd=["ffmpeg","-v","error","-n","-f","rawvideo","-pix_fmt","rgba","-s",f"{width}x{height}","-framerate","30","-i","pipe:0",
-             "-i",str(args.audio),"-map","0:v:0","-map","1:a:0","-filter_threads","1",
-             "-vf",f"vflip,scale=1080:1920:flags=bicubic,ass={HERE/'subtitulos.ass'}","-c:v","libx264","-preset","ultrafast",
+             *input_audio,"-map","0:v:0",*map_audio,"-filter_threads","1",
+             "-vf",video_filter,"-c:v","libx264","-preset","ultrafast",
              "-crf","20","-maxrate","4M","-bufsize","6M","-threads","2","-pix_fmt","yuv420p",
-             "-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709","-c:a","copy","-movflags","+faststart",str(args.output)]
+             "-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709","-movflags","+faststart",str(args.output)]
         encoder=subprocess.Popen(cmd,stdin=subprocess.PIPE)
     else:
         args.output.mkdir(exist_ok=True,parents=True)
@@ -523,7 +534,8 @@ def main():
     try:
         for i,row in enumerate(rows):
             role,start,stop=(row[k] for k in ("role","first","stop"))
-            frames=[start+29] if args.stills else range(start,stop)
+            if stop<=start_frame or start>=stop_frame:continue
+            frames=[start+29] if args.stills else range(max(start,start_frame),min(stop,stop_frame))
             for f in frames:
                 stage.pose(role,f,start)
                 ripple={"lane_4":(-1.62,2.28),"lane_3":(-.74,2.06),"lane_2":(.51,1.82),"lane_1":(1.56,1.51),

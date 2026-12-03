@@ -15,7 +15,7 @@ Style: Choice,DejaVu Sans,63,&H00FFFFFF,&H00FFFFFF,&H00040A10,&H00040A10,-1,0,0,
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 1,0:00:00.08,0:00:02.13,Captions,,0,0,0,,{\pos(540,1286)}The pool phone\Nrings with no cord.
 Dialogue: 1,0:00:02.58,0:00:03.94,Captions,,0,0,0,,{\pos(540,1286)}If it rings,\Ndon't answer.
-Dialogue: 1,0:00:05.08,0:00:07.40,Captions,,0,0,0,,{\pos(540,1286)}Closing shift. Four\Nlanes. One way out.
+Dialogue: 1,0:00:05.08,0:00:07.40,Captions,,0,0,0,,{\pos(540,1286)}Closing shift. 4 lanes.\N1 way out.
 Dialogue: 1,0:00:07.58,0:00:09.04,Captions,,0,0,0,,{\pos(540,1286)}Maya leaves you\Nthe gate key.
 Dialogue: 1,0:00:10.08,0:00:11.08,Captions,,0,0,0,,{\pos(540,1286)}And her red whistle.
 Dialogue: 1,0:00:12.58,0:00:14.33,Captions,,0,0,0,,{\pos(540,1286)}Your phone shows\Na drained pool.
@@ -33,6 +33,6 @@ Dialogue: 1,0:00:40.22,0:00:41.61,Captions,,0,0,0,,{\pos(540,1286)}Answer it. I\
 Dialogue: 1,0:00:42.58,0:00:43.97,Captions,,0,0,0,,{\pos(540,1286)}The key is still\Nin your hand.
 Dialogue: 1,0:00:45.08,0:00:46.20,Captions,,0,0,0,,{\pos(540,1286)}Her whistle's\Nstill here.
 Dialogue: 1,0:00:35.00,0:00:37.50,Display,,0,0,0,,{\pos(540,240)\fs53}MAYA'S PHOTO
-Dialogue: 1,0:00:50.00,0:00:52.50,Display,,0,0,0,,{\move(540,550,540,625,0,2000)\fs71\1c&H004453E6&}WHAT DO YOU DO?
-Dialogue: 1,0:00:50.20,0:00:52.50,Choice,,0,0,0,,{\move(540,755,540,781,0,2100)\1c&H003BC3F6&}A  PICK UP
-Dialogue: 1,0:00:50.20,0:00:52.50,Choice,,0,0,0,,{\move(540,900,540,927,0,2100)\1c&H00E0EBF8&}B  WALK AWAY
+Dialogue: 1,0:00:50.00,0:00:52.50,Display,,0,0,0,,{\move(540,550,540,642,0,2500)\fs71\1c&H004453E6&}WHAT DO YOU DO?
+Dialogue: 1,0:00:50.20,0:00:52.50,Choice,,0,0,0,,{\move(540,755,540,819,0,2300)\1c&H003BC3F6&}A  PICK UP
+Dialogue: 1,0:00:50.20,0:00:52.50,Choice,,0,0,0,,{\move(540,900,540,968,0,2300)\1c&H00E0EBF8&}B  WALK AWAY

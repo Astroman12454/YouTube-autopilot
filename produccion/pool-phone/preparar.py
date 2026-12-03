@@ -139,6 +139,8 @@ def captions(build, cues):
     digits={"four":"4","three":"3","two":"2","one":"1"}
     for a,b,raw in cues:
         text=re.sub(r"(lane) (four|three|two|one)",lambda m:m[1]+" "+digits[m[2].lower()],raw,flags=re.IGNORECASE)
+        if raw=="Closing shift. Four lanes. One way out.":
+            text="Closing shift. 4 lanes. 1 way out."
         if raw=="What do you do?": continue
         words=text.split()
         if font.getlength(text)>860:
@@ -148,9 +150,9 @@ def captions(build, cues):
         lines.append(ass(a,b,"Captions",r"{\pos(540,1286)}"+text))
     lines += [
         ass(35,37.5,"Display",r"{\pos(540,240)\fs53}MAYA'S PHOTO"),
-        ass(50,52.5,"Display",r"{\move(540,550,540,625,0,2000)\fs71\1c&H004453E6&}WHAT DO YOU DO?"),
-        ass(50.2,52.5,"Choice",r"{\move(540,755,540,781,0,2100)\1c&H003BC3F6&}A  PICK UP"),
-        ass(50.2,52.5,"Choice",r"{\move(540,900,540,927,0,2100)\1c&H00E0EBF8&}B  WALK AWAY"),
+        ass(50,52.5,"Display",r"{\move(540,550,540,642,0,2500)\fs71\1c&H004453E6&}WHAT DO YOU DO?"),
+        ass(50.2,52.5,"Choice",r"{\move(540,755,540,819,0,2300)\1c&H003BC3F6&}A  PICK UP"),
+        ass(50.2,52.5,"Choice",r"{\move(540,900,540,968,0,2300)\1c&H00E0EBF8&}B  WALK AWAY"),
     ]
     build.write_text(ASS_HEADER+"\n".join(lines)+"\n")
 
