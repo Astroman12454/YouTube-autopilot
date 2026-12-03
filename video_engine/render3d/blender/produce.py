@@ -77,8 +77,9 @@ def main():
                  "-frames:v",boundaries[-1],"-c:v","libx264","-preset","fast","-crf",17,"-pix_fmt","yuv420p",visual])
         verify_visual(visual,boundaries[-1])
     finished=out/"mix/finished.mp4"
+    score_settings=["--present-score"] if a.view=="pov" else []
     run([sys.executable,"-m","video_engine.illustrated2d.finish","--visual",visual,
-         "--voice",voice,"--events",out/"events.json","--cinematic-horror","--output",finished])
+         "--voice",voice,"--events",out/"events.json","--cinematic-horror",*score_settings,"--output",finished])
     video=out/episode.output
     license_tag=["-metadata",f"copyright={episode.license}"] if episode.license else []
     run(["ffmpeg","-v","error","-n","-i",finished,"-map","0","-c","copy","-movflags","+faststart",

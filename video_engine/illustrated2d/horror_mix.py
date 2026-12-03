@@ -8,11 +8,18 @@ VOICE_FILTER=("aresample=48000,aformat=channel_layouts=stereo,highpass=f=80,"
               "loudnorm=I=-13:TP=-3.0:LRA=4,aresample=48000")
 
 
-def mix_graph(first, pov, music_duck_ratio=2.8, silence=()):
+def mix_graph(first, pov, music_duck_ratio=2.8, silence=(), present_score=False):
     voice, score, foley=(f"[{index}:a]" for index in range(first,first+3))
     lead=f"{voice}asplit={3 if pov else 2}[v][vm]{'[vf]' if pov else ''};"
-    music=(f"{score}volume={.88 if pov else 1.15},equalizer=f=2300:t=q:w=1.1:g=-4[m];"
-           f"[m][vm]sidechaincompress=threshold=0.07:ratio={music_duck_ratio:g}:attack=18:release=300[md];")
+    music_level=.88 if pov else 1.15
+    score_tone=""
+    threshold=.07
+    if present_score:
+        music_level*=1.38
+        score_tone=",equalizer=f=390:t=q:w=0.9:g=2.5"
+        threshold=.06
+    music=(f"{score}volume={music_level:g}{score_tone},equalizer=f=2300:t=q:w=1.1:g=-4[m];"
+           f"[m][vm]sidechaincompress=threshold={threshold:g}:ratio={music_duck_ratio:g}:attack=18:release=300[md];")
     if pov:
         # The dry air and room cues remain audible under most narration.
         effects=(f"{foley}volume=2.55[fx];"
@@ -27,7 +34,8 @@ def mix_graph(first, pov, music_duck_ratio=2.8, silence=()):
             "alimiter=limit=0.69:attack=2:release=70:level=false:latency=true,aresample=48000"+mute+"[a]")
 
 
-def mix_horror(visual, voice, music, foley, output, *, timeline_seconds=None, pov=False, music_duck_ratio=2.8, silence=()):
+def mix_horror(visual, voice, music, foley, output, *, timeline_seconds=None, pov=False, music_duck_ratio=2.8,
+               silence=(), present_score=False):
     voice_master=Path(output).parent/"voice-master.wav"
     # Pad the normalized voice before it becomes the input and sidechain clock.
     align = (f",apad,atrim=end_sample={round(timeline_seconds * 48000)}"
@@ -41,6 +49,7 @@ def mix_horror(visual, voice, music, foley, output, *, timeline_seconds=None, po
     else:
         encoding=["-map","[a]","-c:a","pcm_s16le"]
     subprocess.run(["ffmpeg","-v","error","-n",*picture,"-i",str(voice_master),
-                    "-i",str(music),"-i",str(foley),"-filter_complex",mix_graph(bool(picture),pov,music_duck_ratio,silence),
+                    "-i",str(music),"-i",str(foley),"-filter_complex",
+                    mix_graph(bool(picture),pov,music_duck_ratio,silence,present_score),
                     *encoding,"-ac","2","-ar","48000",str(output)],check=True,timeout=120)
     return voice_master

@@ -2,6 +2,8 @@
 
 Aplica estas instrucciones al guion, la dirección de fotografía, el diseño sonoro, el render, la revisión y la entrega de **todos los próximos vídeos de ORYNAX**. El formato editorial es YouTube Shorts vertical 9:16, de 20 a 40 segundos, con terror psicológico, creepypasta, analog horror o found footage. Busca inquietud desde el primer fotograma, escalada y un motivo para volver a ver el corto.
 
+Desde diciembre de 2026, aplica las [normas ORYNAX v2](preproduction/normas-orynax-v2.md) y la guía del formato al preparar un episodio. Las reglas más recientes prevalecen donde haya diferencias. Consulta [La Norma](preproduction/la-norma.md), [Investigación 3D](preproduction/investigacion-3d.md) y [Medición editorial](preproduction/medicion-editorial.md).
+
 ## Historia y ritmo
 
 - Parte de un lugar cotidiano o liminal reconocible, vacío y ligeramente alterado. Resume la premisa en una frase inquietante.

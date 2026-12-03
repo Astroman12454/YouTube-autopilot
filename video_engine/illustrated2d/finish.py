@@ -57,12 +57,15 @@ def main():
     p.add_argument('--music-volume',type=float,default=.14,help='Music level before voice ducking; default preserves the existing mix')
     p.add_argument('--lufs',type=float,default=-14.0,choices=[-14.0,-13.0,-12.0])
     p.add_argument('--cinematic-horror',action='store_true',help='Use the narration-first horror mix')
+    p.add_argument('--present-score',action='store_true',help='Bring out the tension score on phone speakers')
     a=p.parse_args()
     if a.audio_only:
         if a.visual or a.output.suffix.lower()!=".wav":
             p.error("--audio-only uses a WAV output and no visual master")
     elif not a.visual:
         p.error("--visual is required when finishing video")
+    if a.present_score and not (a.cinematic_horror or a.audio_only):
+        p.error("--present-score uses the cinematic horror mix")
     if not math.isfinite(a.music_volume) or not 0 <= a.music_volume <= .5:
         p.error('--music-volume must be between 0 and 0.5')
     started=time.monotonic()
@@ -83,7 +86,7 @@ def main():
         if any(not 0<=start<stop<=expected for start,stop in silence):
             raise ValueError("Invalid master silence span")
         mix_horror(a.visual,a.voice,shaped,fx,a.output,timeline_seconds=expected,
-                   pov=data.get("view")=="pov",music_duck_ratio=duck,silence=silence)
+                   pov=data.get("view")=="pov",music_duck_ratio=duck,silence=silence,present_score=a.present_score)
         verified=a.output
     else:
         # The CPU master is silent; add a silent track for the existing ORYNAX editor.

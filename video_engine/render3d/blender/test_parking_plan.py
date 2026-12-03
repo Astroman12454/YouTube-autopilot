@@ -2,6 +2,7 @@ import json
 import subprocess
 from array import array
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 import parking_plan as episode
@@ -43,12 +44,21 @@ class ParkingPlanTests(unittest.TestCase):
     def test_silence_gate_preserves_stereo_before_and_after(self):
         blank="anullsrc=r=48000:cl=stereo:d=0.5"
         stereo="aevalsrc=0.06*sin(2*PI*240*t)|0.01*sin(2*PI*410*t):s=48000:d=0.5"
-        graph=mix_graph(False,True,silence=[(.2,.3)])
-        output=subprocess.check_output(["ffmpeg","-v","error","-f","lavfi","-i",blank,
-               "-f","lavfi","-i",stereo,"-f","lavfi","-i",blank,"-filter_complex",graph,
-               "-map","[a]","-ac","2","-f","s16le","pipe:1"])
-        pcm=array("h")
-        pcm.frombytes(output)
-        self.assertTrue(any(l!=r for l,r in zip(pcm[:18000:2],pcm[1:18000:2])))
-        self.assertFalse(any(pcm[20160:27840]))
-        self.assertTrue(any(l!=r for l,r in zip(pcm[30000::2],pcm[30001::2])))
+        peaks=[]
+        with TemporaryDirectory() as temp:
+            voice=Path(temp)/"silence.wav"
+            score=Path(temp)/"score.wav"
+            # Use PCM files like production. Concurrent lavfi inputs can deliver EOF out of order.
+            for source,stem in ((blank,voice),(stereo,score)):
+                subprocess.run(["ffmpeg","-v","error","-f","lavfi","-i",source,"-ac","2",str(stem)],check=True)
+            for present in (False,True):
+                graph=mix_graph(False,True,silence=[(.2,.3)],present_score=present)
+                output=subprocess.check_output(["ffmpeg","-v","error","-i",str(voice),"-i",str(score),"-i",str(voice),
+                       "-filter_complex",graph,"-map","[a]","-ac","2","-f","s16le","pipe:1"])
+                pcm=array("h",output)
+                self.assertEqual(len(pcm),48000)
+                self.assertTrue(any(l!=r for l,r in zip(pcm[:18000:2],pcm[1:18000:2])))
+                self.assertFalse(any(pcm[20160:27840]))
+                self.assertTrue(any(l!=r for l,r in zip(pcm[30000::2],pcm[30001::2])))
+                peaks.append(max(map(abs,pcm[:18000])))
+        self.assertGreater(peaks[1],1.3*peaks[0])
