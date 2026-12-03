@@ -1,0 +1,311 @@
+{
+  "id": "orynax-hospital-call-button-en",
+  "view": "pov",
+  "fps": 30,
+  "frames": 1575,
+  "events": [
+    {
+      "type": "lift_chime",
+      "frame": 0,
+      "gain": 0.43,
+      "pan": -0.15,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "lift_chime",
+      "frame": 8,
+      "gain": 0.37,
+      "pan": -0.13,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "notification",
+      "frame": 39,
+      "gain": 0.22,
+      "pan": -0.19,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "switch",
+      "frame": 79,
+      "gain": 0.36,
+      "pan": 0.25,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "listener_breath",
+      "frame": 162,
+      "gain": 0.34,
+      "pan": 0.06,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "cloth",
+      "frame": 172,
+      "gain": 0.32,
+      "pan": 0.28,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "paper",
+      "frame": 247,
+      "gain": 0.61,
+      "pan": -0.11,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "tap",
+      "frame": 264,
+      "gain": 0.33,
+      "pan": 0.06,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "glass_set",
+      "frame": 323,
+      "gain": 0.5,
+      "pan": -0.22,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "phone_tap",
+      "frame": 382,
+      "gain": 0.35,
+      "pan": 0.08,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "pavement_scrape",
+      "frame": 457,
+      "gain": 0.57,
+      "pan": -0.27,
+      "surface": "tile",
+      "acoustic": "passage"
+    },
+    {
+      "type": "cloth",
+      "frame": 488,
+      "gain": 0.29,
+      "pan": -0.23,
+      "surface": "tile",
+      "acoustic": "passage"
+    },
+    {
+      "type": "lift_chime",
+      "frame": 547,
+      "gain": 0.26,
+      "pan": -0.44,
+      "surface": "tile",
+      "acoustic": "passage"
+    },
+    {
+      "type": "metal_clink",
+      "frame": 621,
+      "gain": 0.34,
+      "pan": 0.24,
+      "surface": "tile",
+      "acoustic": "passage"
+    },
+    {
+      "type": "seat_creak",
+      "frame": 688,
+      "gain": 0.41,
+      "pan": -0.29,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "lift_chime",
+      "frame": 769,
+      "gain": 0.43,
+      "pan": 0.29,
+      "surface": "tile",
+      "acoustic": "passage"
+    },
+    {
+      "type": "pavement_scrape",
+      "frame": 837,
+      "gain": 0.52,
+      "pan": -0.18,
+      "surface": "tile",
+      "acoustic": "passage"
+    },
+    {
+      "type": "box_set",
+      "frame": 868,
+      "gain": 0.47,
+      "pan": 0.12,
+      "surface": "tile",
+      "acoustic": "passage"
+    },
+    {
+      "type": "latch",
+      "frame": 923,
+      "gain": 0.62,
+      "pan": 0.18,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "listener_breath",
+      "frame": 938,
+      "gain": 0.46,
+      "pan": -0.2,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "notification",
+      "frame": 982,
+      "gain": 0.34,
+      "pan": -0.03,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "cloth",
+      "frame": 1064,
+      "gain": 0.68,
+      "pan": 0.44,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "listener_breath",
+      "frame": 1097,
+      "gain": 0.39,
+      "pan": 0.33,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "room_creak",
+      "frame": 1130,
+      "gain": 0.52,
+      "pan": 0.33,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "listener_breath",
+      "frame": 1179,
+      "gain": 0.58,
+      "pan": 0.52,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "tap",
+      "frame": 1221,
+      "gain": 0.32,
+      "pan": -0.25,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "paper",
+      "frame": 1289,
+      "gain": 0.51,
+      "pan": 0.09,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "switch",
+      "frame": 1303,
+      "gain": 0.36,
+      "pan": -0.19,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "drawer_slide",
+      "frame": 1384,
+      "gain": 0.41,
+      "pan": -0.25,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "tension_hit",
+      "frame": 1438,
+      "gain": 0.72,
+      "pan": 0.21,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "metal_clink",
+      "frame": 1449,
+      "gain": 0.72,
+      "pan": 0.26,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "lift_chime",
+      "frame": 1557,
+      "gain": 0.43,
+      "pan": -0.15,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "lift_chime",
+      "frame": 1565,
+      "gain": 0.37,
+      "pan": -0.13,
+      "surface": "tile",
+      "acoustic": "near"
+    }
+  ],
+  "musicDuckRatio": 2.9,
+  "sections": [
+    {
+      "from": 0,
+      "to": 1575,
+      "ambience": "horror_hall",
+      "ambientGain": 0.24
+    }
+  ],
+  "score": [
+    {
+      "from": 0,
+      "to": 1575,
+      "kind": "after_hours",
+      "energy": 0.7,
+      "swells": [
+        {
+          "frame": 120,
+          "width": 44
+        },
+        {
+          "frame": 450,
+          "width": 44
+        },
+        {
+          "frame": 840,
+          "width": 44
+        },
+        {
+          "frame": 1110,
+          "width": 44
+        },
+        {
+          "frame": 1440,
+          "width": 44
+        }
+      ]
+    }
+  ]
+}

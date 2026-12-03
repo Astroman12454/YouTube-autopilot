@@ -11,6 +11,17 @@ from contact_arm import ContactArm
 
 
 class ContactArmChecks(unittest.TestCase):
+    def test_pointing_does_not_open_the_rest_of_the_hand(self):
+        sleeve,cuff,skin=(bpy.data.materials.new(name) for name in ("sleeve","cuff","hand"))
+        arm=ContactArm("Pointing check",sleeve,cuff,skin)
+        tips=[rings[-1][0] for _,rings in arm.fingers]
+        arm.pose(grip=.72)
+        closed=[arm.mesh.data.vertices[i].co.copy() for i in tips]
+        arm.pose(grip=.72,index_extension=1.)
+        pointed=[arm.mesh.data.vertices[i].co.copy() for i in tips]
+        self.assertGreater(pointed[0].y-closed[0].y,.025)
+        self.assertEqual(pointed[1:],closed[1:])
+
     def test_silhouette_continues_from_cuff_to_each_digit(self):
         for side in (-1,1):
             with self.subTest(side=side):

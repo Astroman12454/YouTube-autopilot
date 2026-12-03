@@ -1,0 +1,175 @@
+{
+  "id": "orynax-hospital-call-button-en",
+  "fps": 30,
+  "frames": 1575,
+  "shots": [
+    {
+      "role": "call_light",
+      "first": 0,
+      "stop": 75,
+      "visual": "Pulsador rojo sujeto al raíl de una cama de hospital. Se enciende y vibra sin contacto.",
+      "voice": "Your call button lights up by itself.",
+      "foley": "Doble timbre, ventilación"
+    },
+    {
+      "role": "nurse_pa",
+      "first": 75,
+      "stop": 150,
+      "visual": "Rejilla de megafonía sobre la cabecera. El piloto parpadea con la voz de Lena.",
+      "voice": "Don't press it. It lets them in.",
+      "foley": "Voz filtrada de Lena"
+    },
+    {
+      "role": "bed_overview",
+      "first": 150,
+      "stop": 225,
+      "visual": "Vista desde la cama. La cortina se mueve y el despertador marca las 2:17 AM.",
+      "voice": "2:17 AM. Room one.",
+      "foley": "Respiración y tela"
+    },
+    {
+      "role": "wristband",
+      "first": 225,
+      "stop": 300,
+      "visual": "Pulsera de ingreso. Lena la ajusta alrededor de tu muñeca y el extremo de papel cede.",
+      "voice": "Lena fastens your wristband.",
+      "foley": "Papel que se cierra"
+    },
+    {
+      "role": "nurse_badge",
+      "first": 300,
+      "stop": 375,
+      "visual": "Acreditación azul con el nombre LENA. La enfermera la desliza hasta dejarla en la bandeja.",
+      "voice": "She leaves her badge on the tray.",
+      "foley": "Plástico contra acero"
+    },
+    {
+      "role": "hall_feed",
+      "first": 375,
+      "stop": 450,
+      "visual": "Móvil sostenido. En cámara de seguridad parece que el pasillo está vacío. El punto LIVE parpadea.",
+      "voice": "Your phone shows an empty hall.",
+      "foley": "Clic de pantalla"
+    },
+    {
+      "role": "stretcher",
+      "first": 450,
+      "stop": 525,
+      "visual": "Camilla vacía por arriba. Una rueda gira sola mientras la sábana roza el suelo.",
+      "voice": "A stretcher rolls on its own.",
+      "foley": "Rueda y goma"
+    },
+    {
+      "role": "room_4",
+      "first": 525,
+      "stop": 600,
+      "visual": "Placa ROOM 4. A través de la rendija cruza la sombra de la camilla.",
+      "voice": "It passes room four.",
+      "foley": "Timbre distante"
+    },
+    {
+      "role": "iv_pole",
+      "first": 600,
+      "stop": 675,
+      "visual": "Poste de suero junto a ROOM 3. La sombra le va por delante.",
+      "voice": "Then room three.",
+      "foley": "Metal que roza baldosas"
+    },
+    {
+      "role": "empty_station",
+      "first": 675,
+      "stop": 750,
+      "visual": "Silla de enfermería vacía. El asiento sigue girando.",
+      "voice": "Lena? Her chair's empty.",
+      "foley": "Rodamiento y crujido"
+    },
+    {
+      "role": "room_2",
+      "first": 750,
+      "stop": 825,
+      "visual": "Señal ROOM 2 sobre una puerta. Su luz pasa de ámbar a rojo.",
+      "voice": "Two. Closer now.",
+      "foley": "Timbre más próximo"
+    },
+    {
+      "role": "stopping_wheel",
+      "first": 825,
+      "stop": 900,
+      "visual": "La rueda de la camilla se detiene junto al número 1, justo bajo tu mirilla.",
+      "voice": "One. It stops outside your room.",
+      "foley": "Frenazo breve"
+    },
+    {
+      "role": "door_latch",
+      "first": 900,
+      "stop": 975,
+      "visual": "Pestillo de tu puerta. Se mueve desde fuera y queda bloqueado.",
+      "voice": "The lock holds.",
+      "foley": "Golpe seco y respiración"
+    },
+    {
+      "role": "lena_text",
+      "first": 975,
+      "stop": 1050,
+      "visual": "El móvil vibra. Mensaje de Lena desde fuera, con el texto legible.",
+      "voice": "Lena texts. She's outside.",
+      "foley": "Vibración"
+    },
+    {
+      "role": "curtain",
+      "first": 1050,
+      "stop": 1125,
+      "visual": "La cortina del lado de la cama avanza hacia la cámara, aunque la puerta sigue cerrada.",
+      "voice": "Her voice comes from inside.",
+      "foley": "Roce de tela a la derecha"
+    },
+    {
+      "role": "under_bed",
+      "first": 1125,
+      "stop": 1200,
+      "visual": "Borde de la cama y rejilla baja. La sábana se tensa con la voz que sale de debajo.",
+      "voice": "Press it. I'm right beside you.",
+      "foley": "Misma voz de Lena, más cerca"
+    },
+    {
+      "role": "badge_return",
+      "first": 1200,
+      "stop": 1275,
+      "visual": "Acreditación azul. Tiembla sobre la bandeja mientras el impostor habla.",
+      "voice": "Her badge is still here.",
+      "foley": "Plástico y respiración"
+    },
+    {
+      "role": "wristband_zero",
+      "first": 1275,
+      "stop": 1350,
+      "visual": "Mano del protagonista. La pulsera gira y ahora se lee ROOM 0.",
+      "voice": "Your wristband says room zero.",
+      "foley": "Papel y un clic en la cabecera"
+    },
+    {
+      "role": "reach_button",
+      "first": 1350,
+      "stop": 1425,
+      "visual": "El protagonista extiende el índice y se detiene antes de tocar el pulsador; el pulsador se desplaza solo.",
+      "voice": "Your hand stops. The button moves.",
+      "foley": "Plástico arrastrándose"
+    },
+    {
+      "role": "rail_grab",
+      "first": 1425,
+      "stop": 1500,
+      "visual": "Una mano demasiado larga emerge desde debajo de la cama y se cierra sobre el raíl. La cara queda fuera de campo.",
+      "voice": "",
+      "foley": "Impacto sincronizado y chasquido del raíl"
+    },
+    {
+      "role": "choice",
+      "first": 1500,
+      "stop": 1575,
+      "visual": "Negro con tarjeta en movimiento. «WHAT DO YOU DO?» A «PRESS CALL» / B «STAY STILL».",
+      "voice": "What do you do?",
+      "foley": "Último doble timbre"
+    }
+  ]
+}

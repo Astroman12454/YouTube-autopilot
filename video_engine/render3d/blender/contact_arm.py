@@ -87,9 +87,9 @@ class ContactArm:
         mod.render_levels=1
         return obj,section,fingers,thumb
 
-    def pose(self, *, grip=0., wrist=0., forearm=(0.,0.), thumb=0.):
+    def pose(self, *, grip=0., wrist=0., forearm=(0.,0.), thumb=0., index_extension=0.):
         """Close the grip in flexion. The elbow and wrist remain connected."""
-        state=(grip,wrist,*forearm,thumb)
+        state=(grip,wrist,*forearm,thumb,index_extension)
         if state==self.rest_pose:
             return
         self.rest_pose=state
@@ -125,6 +125,9 @@ class ContactArm:
             splay=(i-1.5)*(.071-.052*curl)
             # Each turn flexes toward the palm. Distal joints close in sequence.
             bend=(.19+.95*curl,.27+1.48*curl,.32+1.89*curl)
+            if i==0:
+                extension=min(1.,max(0.,index_extension))
+                bend=tuple(ang*(1-extension)+.07*extension for ang in bend)
             self._digit(points,rings,origin,lengths,bend,splay,(.010,.0096,.0091,.0080)[i],.0083)
         thumb_origin=sum((Vector(points[k]) for k in (
             self.rings[10][0],self.rings[11][0],self.rings[12][0],self.rings[12][19],

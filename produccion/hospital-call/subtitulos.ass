@@ -1,0 +1,36 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Captions,DejaVu Sans,68,&H00FFFFFF,&H00FFFFFF,&H00121010,&H80100B05,-1,0,0,0,100,100,0,0,1,7,2,5,85,85,0,1
+Style: Card,DejaVu Sans,71,&H00FFFFFF,&H00FFFFFF,&H00040A10,&H00040A10,-1,0,0,0,100,100,0,0,1,4,0,5,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.08,0:00:02.16,Captions,,0,0,0,,{\pos(540,1286)}Your call button\Nlights up by itself.
+Dialogue: 1,0:00:02.58,0:00:04.14,Captions,,0,0,0,,{\pos(540,1286)}Don't press it.\NIt lets them in.
+Dialogue: 1,0:00:05.08,0:00:07.16,Captions,,0,0,0,,{\pos(540,1286)}2:17 AM. Room 1.
+Dialogue: 1,0:00:07.58,0:00:09.14,Captions,,0,0,0,,{\pos(540,1286)}Lena fastens\Nyour wristband.
+Dialogue: 1,0:00:10.07,0:00:11.73,Captions,,0,0,0,,{\pos(540,1286)}She leaves her\Nbadge on the tray.
+Dialogue: 1,0:00:12.58,0:00:14.27,Captions,,0,0,0,,{\pos(540,1286)}Your phone shows\Nan empty hall.
+Dialogue: 1,0:00:15.08,0:00:16.70,Captions,,0,0,0,,{\pos(540,1286)}A stretcher\Nrolls on its own.
+Dialogue: 1,0:00:17.58,0:00:18.90,Captions,,0,0,0,,{\pos(540,1286)}It passes room 4.
+Dialogue: 1,0:00:20.08,0:00:21.12,Captions,,0,0,0,,{\pos(540,1286)}Then room 3.
+Dialogue: 1,0:00:22.58,0:00:24.09,Captions,,0,0,0,,{\pos(540,1286)}Lena? Her\Nchair's empty.
+Dialogue: 1,0:00:25.08,0:00:26.11,Captions,,0,0,0,,{\pos(540,1286)}2. Closer now.
+Dialogue: 1,0:00:27.58,0:00:29.41,Captions,,0,0,0,,{\pos(540,1286)}1. It stops outside\Nyour room.
+Dialogue: 1,0:00:30.08,0:00:31.09,Captions,,0,0,0,,{\pos(540,1286)}The lock holds.
+Dialogue: 1,0:00:32.58,0:00:34.29,Captions,,0,0,0,,{\pos(540,1286)}Lena texts.\NShe's outside.
+Dialogue: 1,0:00:35.08,0:00:36.62,Captions,,0,0,0,,{\pos(540,1286)}Her voice comes\Nfrom inside.
+Dialogue: 1,0:00:37.66,0:00:39.22,Captions,,0,0,0,,{\pos(540,1286)}Press it. I'm\Nright beside you.
+Dialogue: 1,0:00:40.08,0:00:41.33,Captions,,0,0,0,,{\pos(540,1286)}Her badge\Nis still here.
+Dialogue: 1,0:00:42.58,0:00:44.30,Captions,,0,0,0,,{\pos(540,1286)}Your wristband\Nsays room 0.
+Dialogue: 1,0:00:45.08,0:00:47.10,Captions,,0,0,0,,{\pos(540,1286)}Your hand stops.\NThe button moves.
+Dialogue: 1,0:00:50.00,0:00:52.50,Card,,0,0,0,,{\move(540,544,540,652,0,2500)\1c&H004453E6&}WHAT DO YOU DO?
+Dialogue: 1,0:00:50.20,0:00:52.50,Card,,0,0,0,,{\move(540,743,540,819,0,2300)\1c&H003BC3F6&}A  PRESS CALL
+Dialogue: 1,0:00:50.20,0:00:52.50,Card,,0,0,0,,{\move(540,886,540,970,0,2300)\1c&H00E0EBF8&}B  STAY STILL
