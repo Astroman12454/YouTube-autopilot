@@ -339,7 +339,7 @@ class Ward:
         box("Almost invisible corner of a shoe in the feed",(.034,-.038,.004),(.012,.002,.006),self.rubber,self.cctv,edge=0)
         self.live=label("LIVE",(0,-.028,-.096),.018,self.white,self.cctv)
         self.msg=empty("Lena's incoming message",parent=self.mobile)
-        for text,z,size in (("LENA",.092,.023),("I'M OUTSIDE.",.041,.018),("KEEP IT",-.008,.018),("LOCKED.",-.042,.020)):
+        for text,z,size in (("LENA",.095,.023),("I'M OUTSIDE.",.057,.017),("KEEP IT LOCKED.",.012,.0135)):
             label(text,(0,-.026,z),size,self.white,self.msg)
         self.assets.update(mobile=self.mobile,hall_screen=self.cctv,message=self.msg,choice_overlay=bpy.context.scene)
 
