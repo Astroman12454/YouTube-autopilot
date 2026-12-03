@@ -1,0 +1,167 @@
+{
+  "id": "orynax-the-other-exit-en",
+  "fps": 30,
+  "frames": 1500,
+  "shots": [
+    {
+      "role": "rise_hook",
+      "first": 0,
+      "stop": 75,
+      "visual": "Cono naranja subiendo por los escalones hacia la cámara, con luz de salida detrás.",
+      "voice": "That cone's rolling uphill.",
+      "foley": "Golpes de goma en los cantos"
+    },
+    {
+      "role": "notice",
+      "first": 75,
+      "stop": 150,
+      "visual": "Aviso municipal bajo una luz intermitente. Se lee AT 11 PM USE WEST.",
+      "voice": "At eleven, the sign sends you west.",
+      "foley": "Lluvia sobre la marquesina"
+    },
+    {
+      "role": "fork",
+      "first": 150,
+      "stop": 225,
+      "visual": "Vista de la bifurcación desde el acceso. Hay dos salidas señalizadas. El agua cruza el suelo.",
+      "voice": "Two exits. One road above.",
+      "foley": "Goteo en el canal"
+    },
+    {
+      "role": "east_tile",
+      "first": 225,
+      "stop": 300,
+      "visual": "Señal EAST junto a tres flechas de cerámica. Una está rota. La luz cálida se corta.",
+      "voice": "The east stair has a broken arrow.",
+      "foley": "Un zumbido se apaga"
+    },
+    {
+      "role": "puddle",
+      "first": 300,
+      "stop": 375,
+      "visual": "Charco bajo la salida este. La luz ámbar y el agua reflejan la sombrilla amarilla atrapada en la valla.",
+      "voice": "",
+      "foley": "Agua contra el borde"
+    },
+    {
+      "role": "umbrella",
+      "first": 375,
+      "stop": 450,
+      "visual": "La sombrilla amarilla da golpes en la valla encima de la escalera este. La varilla rota apunta hacia el pasillo.",
+      "voice": "Same yellow umbrella every night.",
+      "foley": "Viento y nylon"
+    },
+    {
+      "role": "push_cone",
+      "first": 450,
+      "stop": 525,
+      "visual": "El cono naranja vacila al borde del primer escalón de la salida este. La punta de una zapatilla lo empuja suavemente.",
+      "voice": "You nudge the cone down the east stair.",
+      "foley": "Roce y primer golpe de goma"
+    },
+    {
+      "role": "fall",
+      "first": 525,
+      "stop": 600,
+      "visual": "Escalera este desde el rellano inferior. El cono cae hacia cámara, golpeando tres peldaños.",
+      "voice": "",
+      "foley": "Golpes descendentes"
+    },
+    {
+      "role": "choose_west",
+      "first": 600,
+      "stop": 675,
+      "visual": "Bajo la bóveda de la bifurcación, se barre de EAST a WEST. Un fluorescente frío se enciende sobre WEST.",
+      "voice": "You take the other exit.",
+      "foley": "Pasos y fluorescente"
+    },
+    {
+      "role": "rail",
+      "first": 675,
+      "stop": 750,
+      "visual": "Cámara frente a la barandilla de la salida oeste. Sus postes desfilan en paralaje al subir.",
+      "voice": "",
+      "foley": "Dos pisadas en escalera"
+    },
+    {
+      "role": "umbrella_repeat",
+      "first": 750,
+      "stop": 825,
+      "visual": "La misma sombrilla amarilla golpea contra la valla al terminar la subida. Misma varilla, mismo lado.",
+      "voice": "There's the umbrella again.",
+      "foley": "Viento y nylon"
+    },
+    {
+      "role": "west_tile",
+      "first": 825,
+      "stop": 900,
+      "visual": "Primer plano del azulejo. Está rota la misma punta de la flecha. Lo ilumina ahora un fluorescente azul.",
+      "voice": "Same chip in the arrow.",
+      "foley": "Golpe de lluvia y relé"
+    },
+    {
+      "role": "drain",
+      "first": 900,
+      "stop": 975,
+      "visual": "Desagüe en el rellano. El agua sube por la pendiente y sobrepasa el bordillo.",
+      "voice": "",
+      "foley": "El agua ocupa el plano"
+    },
+    {
+      "role": "road",
+      "first": 975,
+      "stop": 1050,
+      "visual": "Cartel NORTH ROAD tras la malla. La lluvia y un barrido de faros revelan que la valla da al mismo lado.",
+      "voice": "This is still your side of the road.",
+      "foley": "Vehículo arriba"
+    },
+    {
+      "role": "lights_out",
+      "first": 1050,
+      "stop": 1125,
+      "visual": "La luz de los escalones se apaga desde abajo. La barandilla de arriba recibe un reflejo naranja ascendente.",
+      "voice": "",
+      "foley": "Primer golpe grave y goma"
+    },
+    {
+      "role": "rise_repeat",
+      "first": 1125,
+      "stop": 1200,
+      "visual": "Mismo ángulo del inicio. El cono rueda desde abajo y sube tres peldaños en dirección al espectador.",
+      "voice": "Now it's coming back up.",
+      "foley": "Golpes ascendentes"
+    },
+    {
+      "role": "landing",
+      "first": 1200,
+      "stop": 1275,
+      "visual": "El cono llega al rellano y gira hacia el trayecto que llevó al espectador allí. La cámara retrocede.",
+      "voice": "",
+      "foley": "Vibración de goma y paso atrás"
+    },
+    {
+      "role": "shadow",
+      "first": 1275,
+      "stop": 1350,
+      "visual": "Una sombra demasiado alta atraviesa el muro sin separarse del lado de la escalera. Vuelve a verse la flecha rota.",
+      "voice": "Don't look for what's casting it.",
+      "foley": "Paso fuera de cuadro"
+    },
+    {
+      "role": "rail_choice",
+      "first": 1350,
+      "stop": 1425,
+      "visual": "Encuadre sobre el pasamanos de la valla, luego hacia la escalera oscurecida. Algo corta el ámbar de la calle desde arriba.",
+      "voice": "",
+      "foley": "Golpe seco y viento"
+    },
+    {
+      "role": "choice",
+      "first": 1425,
+      "stop": 1500,
+      "visual": "Fondo casi negro. Tarjeta dinámica A FOLLOW THE ARROW / B CLIMB THE RAIL.",
+      "voice": "What do you do?",
+      "foley": "Último golpe de goma, empalma con la subida inicial"
+    }
+  ]
+}

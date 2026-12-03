@@ -1,0 +1,31 @@
+{
+  "title": "Both Exits Lead to the Same Side",
+  "description": "Take the other stairs. Same umbrella. Same cracked tile. Now the cone is coming back up. Comment A or B. #POVHorror #Creepypasta #ScaryStories",
+  "format": "la-norma-compact",
+  "hook": "action-against-gravity",
+  "experiment": "paired visual evidence and spatial contradiction",
+  "durationSeconds": 50,
+  "language": "en-US",
+  "syntheticMedia": true,
+  "editorialTest": {
+    "comparisonEpisode": "orynax-the-next-breath-en",
+    "primaryVariable": "visual match cuts versus recurring sound",
+    "firstAnomalySeconds": 0,
+    "evidenceRepeatSeconds": [
+      25,
+      27.5
+    ],
+    "revealSeconds": 37.5,
+    "carryForward": [
+      "English US voice",
+      "compact duration",
+      "tag set",
+      "A/B close"
+    ],
+    "lookbackHours": [
+      24,
+      72,
+      168
+    ]
+  }
+}
