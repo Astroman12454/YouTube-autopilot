@@ -14,7 +14,9 @@ Usa el histórico y los cortes de edad descritos en la [guía de analítica de O
 
 | Momento | Campos |
 |---|---|
-| Antes de publicar | Episodio, plataforma, formato, duración, familia de gancho, segundo de la primera anomalía o pista, segundo de revelación, hashtags y hora local. |
+| Antes de publicar | Episodio, plataforma, formato, duración, familia de gancho, segundo de la primera anomalía o pista, segundo de revelación, hashtags y hora local. Para terror, registra también la familia del miedo, las dos pistas que vuelven y el mecanismo del giro. |
 | A las 24 h, 72 h y 7 días | Enlace o ID de Buffer, fecha de publicación, fecha de captura, última actualización de métricas, visitas, likes, comentarios, compartidos, guardados y segundos medios vistos si están disponibles. |
 
 Compara medianas dentro de una misma plataforma, formato y edad de publicación. Usa como métricas principales las visitas a 72 h y los segundos medios vistos cuando estén disponibles. Mira también los compartidos por 1.000 visitas. Si Buffer aún no ha actualizado el dato, conserva el desfase y espera el siguiente corte. Para un campo ausente, deja la celda vacía. Para probar un cambio nuevo, registra una variable principal y dedica varias publicaciones comparables a cada variante antes de convertir el resultado en regla.
+
+Al probar familias de terror distintas, conserva de entrada el rango de duración y los hashtags del formato. La historia, el escenario y la puesta en escena también influyen en las visitas. Trata las primeras diferencias entre familias como hipótesis para los siguientes episodios.
