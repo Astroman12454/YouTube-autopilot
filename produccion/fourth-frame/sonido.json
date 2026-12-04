@@ -1,0 +1,279 @@
+{
+  "id": "orynax-the-fourth-frame-en",
+  "view": "pov",
+  "fps": 30,
+  "frames": 1425,
+  "events": [
+    {
+      "type": "switch",
+      "frame": 0,
+      "gain": 0.66,
+      "pan": -0.06,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "drawer_slide",
+      "frame": 6,
+      "gain": 0.34,
+      "pan": 0.11,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "fixture_buzz",
+      "frame": 85,
+      "gain": 0.38,
+      "pan": -0.2,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "rain_drop",
+      "frame": 173,
+      "gain": 0.5,
+      "pan": -0.13,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "soft_impact",
+      "frame": 255,
+      "gain": 0.86,
+      "pan": 0.19,
+      "surface": "tile",
+      "acoustic": "passage"
+    },
+    {
+      "type": "tap",
+      "frame": 267,
+      "gain": 0.48,
+      "pan": 0.12,
+      "surface": "tile",
+      "acoustic": "passage"
+    },
+    {
+      "type": "fixture_buzz",
+      "frame": 314,
+      "gain": 0.52,
+      "pan": 0.23,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "switch",
+      "frame": 387,
+      "gain": 0.68,
+      "pan": -0.1,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "drawer_slide",
+      "frame": 395,
+      "gain": 0.61,
+      "pan": 0.12,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "paper",
+      "frame": 462,
+      "gain": 0.5,
+      "pan": -0.18,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "switch",
+      "frame": 547,
+      "gain": 0.72,
+      "pan": 0.24,
+      "surface": "tile",
+      "acoustic": "passage"
+    },
+    {
+      "type": "signal_break",
+      "frame": 550,
+      "gain": 0.32,
+      "pan": 0.15,
+      "surface": "tile",
+      "acoustic": "passage"
+    },
+    {
+      "type": "paper",
+      "frame": 614,
+      "gain": 0.34,
+      "pan": -0.2,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "rain_drop",
+      "frame": 637,
+      "gain": 0.65,
+      "pan": 0.13,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "drawer_slide",
+      "frame": 692,
+      "gain": 0.73,
+      "pan": 0.11,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "cloth",
+      "frame": 716,
+      "gain": 0.24,
+      "pan": -0.3,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "paper",
+      "frame": 766,
+      "gain": 0.51,
+      "pan": 0.1,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "cloth",
+      "frame": 841,
+      "gain": 0.52,
+      "pan": -0.3,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "wall_tick",
+      "frame": 919,
+      "gain": 0.47,
+      "pan": 0.23,
+      "surface": "tile",
+      "acoustic": "passage"
+    },
+    {
+      "type": "glass_set",
+      "frame": 1014,
+      "gain": 0.53,
+      "pan": 0.27,
+      "surface": "tile",
+      "acoustic": "passage"
+    },
+    {
+      "type": "paper",
+      "frame": 1071,
+      "gain": 0.72,
+      "pan": -0.16,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "tap",
+      "frame": 1096,
+      "gain": 0.4,
+      "pan": 0.12,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "soft_impact",
+      "frame": 1134,
+      "gain": 0.52,
+      "pan": 0.24,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "rain_drop",
+      "frame": 1157,
+      "gain": 0.57,
+      "pan": -0.15,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "drawer_slide",
+      "frame": 1225,
+      "gain": 0.55,
+      "pan": 0.18,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "wind_gust",
+      "frame": 1287,
+      "gain": 0.69,
+      "pan": -0.2,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "glass_set",
+      "frame": 1322,
+      "gain": 0.65,
+      "pan": 0.31,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "tension_hit",
+      "frame": 1325,
+      "gain": 0.72,
+      "pan": 0.16,
+      "surface": "tile",
+      "acoustic": "near"
+    },
+    {
+      "type": "switch",
+      "frame": 1422,
+      "gain": 0.66,
+      "pan": -0.06,
+      "surface": "tile",
+      "acoustic": "near"
+    }
+  ],
+  "musicDuckRatio": 2.9,
+  "sections": [
+    {
+      "from": 0,
+      "to": 1425,
+      "ambience": "rain",
+      "ambientGain": 0.33
+    }
+  ],
+  "score": [
+    {
+      "from": 0,
+      "to": 1425,
+      "kind": "pressure",
+      "energy": 0.66,
+      "swells": [
+        {
+          "frame": 90,
+          "width": 44
+        },
+        {
+          "frame": 450,
+          "width": 44
+        },
+        {
+          "frame": 750,
+          "width": 44
+        },
+        {
+          "frame": 1110,
+          "width": 44
+        },
+        {
+          "frame": 1320,
+          "width": 44
+        }
+      ]
+    }
+  ]
+}

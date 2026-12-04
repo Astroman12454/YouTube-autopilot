@@ -1,0 +1,159 @@
+{
+  "id": "orynax-the-fourth-frame-en",
+  "fps": 30,
+  "frames": 1425,
+  "shots": [
+    {
+      "role": "hook",
+      "first": 0,
+      "stop": 75,
+      "visual": "Foto instantánea y escaparate en el mismo encuadre. En el papel, un zapato rojo yace de lado. Detrás del papel sigue erguido.",
+      "voice": "The picture shows a shoe falling.",
+      "foley": "Obturador y motor"
+    },
+    {
+      "role": "note",
+      "first": 75,
+      "stop": 150,
+      "visual": "Nota de la tienda al lado de la cámara. Dice LEAVE FRAME 3 FACE DOWN. Luce el neón.",
+      "voice": "The note says leave photo 3 face down.",
+      "foley": "Zumbido eléctrico"
+    },
+    {
+      "role": "shop",
+      "first": 150,
+      "stop": 225,
+      "visual": "Escaparate de la zapatería después del cierre. Se lee 2 AM en el reloj digital de la tienda y SAMPLE 17 sobre el zócalo.",
+      "voice": "Two A.M. Sample seventeen.",
+      "foley": "Noche y lluvia"
+    },
+    {
+      "role": "fall",
+      "first": 225,
+      "stop": 300,
+      "visual": "El zapato rojo se inclina y cae dentro del escaparate.",
+      "voice": "Now it falls.",
+      "foley": "Golpe de cuero y madera"
+    },
+    {
+      "role": "lit",
+      "first": 300,
+      "stop": 375,
+      "visual": "En el lado opuesto, una lámpara de vitrina rota despacio sobre el zapato caído.",
+      "voice": "That light's still on.",
+      "foley": "Filamento y un roce lejano"
+    },
+    {
+      "role": "shot_two",
+      "first": 375,
+      "stop": 450,
+      "visual": "El objetivo de la cámara instantánea se retrae y sale la segunda foto.",
+      "voice": "",
+      "foley": "Disparo seco y motor"
+    },
+    {
+      "role": "photo_two",
+      "first": 450,
+      "stop": 525,
+      "visual": "La segunda foto revela poco a poco la lámpara apagada.",
+      "voice": "The next photo shows it dark.",
+      "foley": "Papel y tensión musical"
+    },
+    {
+      "role": "lights_out",
+      "first": 525,
+      "stop": 600,
+      "visual": "La lámpara real parpadea, se apaga y la bandeja pierde su luz ámbar.",
+      "voice": "",
+      "foley": "Chasquido y cese del zumbido"
+    },
+    {
+      "role": "sill",
+      "first": 600,
+      "stop": 675,
+      "visual": "La primera foto del zapato y la segunda foto quedan sobre el alféizar. Una gota cae entre las dos.",
+      "voice": "You leave both by the glass.",
+      "foley": "Papel y gota"
+    },
+    {
+      "role": "shot_three",
+      "first": 675,
+      "stop": 750,
+      "visual": "La cámara escupe sola la tercera foto. La mano se retira del disparador.",
+      "voice": "Your finger's off the shutter.",
+      "foley": "Motor sin disparo"
+    },
+    {
+      "role": "photo_three",
+      "first": 750,
+      "stop": 825,
+      "visual": "La tercera foto se revela. Una manga con puño naranja aparece al otro lado del cristal.",
+      "voice": "That's your sleeve.",
+      "foley": "Papel tensándose"
+    },
+    {
+      "role": "cuff",
+      "first": 825,
+      "stop": 900,
+      "visual": "Plano detalle de tu puño naranja pegado a la cámara. La mano retrocede.",
+      "voice": "",
+      "foley": "Roce de la manga"
+    },
+    {
+      "role": "behind",
+      "first": 900,
+      "stop": 975,
+      "visual": "La manga del escaparate entra desde arriba. Se mantiene la cara fuera de campo.",
+      "voice": "The glass is still locked.",
+      "foley": "Cristal y golpe del marco"
+    },
+    {
+      "role": "knuckles",
+      "first": 975,
+      "stop": 1050,
+      "visual": "Por debajo de la sombra, los nudillos del escaparate avanzan hacia el vidrio.",
+      "voice": "",
+      "foley": "Tirantez del cristal"
+    },
+    {
+      "role": "flip",
+      "first": 1050,
+      "stop": 1125,
+      "visual": "La mano gira la tercera foto y deja visible el reverso gris.",
+      "voice": "You turn it face down.",
+      "foley": "Cartulina sobre metal"
+    },
+    {
+      "role": "paused",
+      "first": 1125,
+      "stop": 1200,
+      "visual": "Los nudillos quedan a un dedo del cristal. En primer término la lluvia sigue cayendo.",
+      "voice": "The hand stops.",
+      "foley": "Golpe musical amortiguado"
+    },
+    {
+      "role": "counter",
+      "first": 1200,
+      "stop": 1275,
+      "visual": "Led verde del contador de fotos. Queda una toma y el motor trata de arrastrarla.",
+      "voice": "One shot left.",
+      "foley": "Motor breve"
+    },
+    {
+      "role": "break_pause",
+      "first": 1275,
+      "stop": 1350,
+      "visual": "El extremo de la tercera foto se levanta con el viento. La mano detrás del vidrio vuelve a moverse.",
+      "voice": "",
+      "foley": "Cartulina, golpe seco y pulso"
+    },
+    {
+      "role": "choice",
+      "first": 1350,
+      "stop": 1425,
+      "visual": "Corte a negro con elección. A TAKE ONE MORE / B HOLD IT DOWN.",
+      "voice": "What do you do?",
+      "foley": "Último clic que enlaza con el inicio"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "The Photo Shows You on the Wrong Side of the Glass",
+  "description": "First the shoe falls. Then the light goes out. The third photo shows your sleeve behind the glass. Comment A or B. #POVHorror #Creepypasta #ScaryStories",
+  "format": "la-norma-compact",
+  "hook": "prediction-in-the-frame",
+  "experiment": "analog photo predicts near-future events; physical intervention changes the rule",
+  "durationSeconds": 47.5,
+  "language": "en-US",
+  "syntheticMedia": true,
+  "editorialTest": {
+    "primaryVariable": "anticipation followed by payoff at the same window",
+    "predictionSeconds": [0, 15, 25],
+    "payoffSeconds": [7.5, 17.5, 30],
+    "unexpectedReversalSeconds": 37.5,
+    "lookbackHours": [24, 72, 168]
+  }
+}

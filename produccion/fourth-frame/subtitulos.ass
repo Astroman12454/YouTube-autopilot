@@ -1,0 +1,30 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Captions,DejaVu Sans,68,&H00FFFFFF,&H00FFFFFF,&H00121010,&H80100B05,-1,0,0,0,100,100,0,0,1,7,2,5,85,85,0,1
+Style: Card,DejaVu Sans,71,&H00FFFFFF,&H00FFFFFF,&H00040A10,&H00040A10,-1,0,0,0,100,100,0,0,1,4,0,5,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.08,0:00:01.68,Captions,,0,0,0,,{\pos(540,1286)}The picture shows\Na shoe falling.
+Dialogue: 1,0:00:02.58,0:00:04.87,Captions,,0,0,0,,{\pos(540,1286)}The note says leave\Nphoto 3 face down.
+Dialogue: 1,0:00:05.08,0:00:07.11,Captions,,0,0,0,,{\pos(540,1286)}2 A.M. Sample 17.
+Dialogue: 1,0:00:07.58,0:00:08.53,Captions,,0,0,0,,{\pos(540,1286)}Now it falls.
+Dialogue: 1,0:00:10.09,0:00:11.28,Captions,,0,0,0,,{\pos(540,1286)}That light's still on.
+Dialogue: 1,0:00:15.08,0:00:16.76,Captions,,0,0,0,,{\pos(540,1286)}The next photo\Nshows it dark.
+Dialogue: 1,0:00:20.08,0:00:21.59,Captions,,0,0,0,,{\pos(540,1286)}You leave both\Nby the glass.
+Dialogue: 1,0:00:22.58,0:00:24.07,Captions,,0,0,0,,{\pos(540,1286)}Your finger's\Noff the shutter.
+Dialogue: 1,0:00:25.08,0:00:26.08,Captions,,0,0,0,,{\pos(540,1286)}That's your sleeve.
+Dialogue: 1,0:00:30.08,0:00:31.42,Captions,,0,0,0,,{\pos(540,1286)}The glass is\Nstill locked.
+Dialogue: 1,0:00:35.08,0:00:36.36,Captions,,0,0,0,,{\pos(540,1286)}You turn it face down.
+Dialogue: 1,0:00:37.58,0:00:38.62,Captions,,0,0,0,,{\pos(540,1286)}The hand stops.
+Dialogue: 1,0:00:40.08,0:00:41.10,Captions,,0,0,0,,{\pos(540,1286)}1 shot left.
+Dialogue: 1,0:00:45.00,0:00:47.50,Card,,0,0,0,,{\move(540,544,540,652,0,2500)\1c&H004453E6&}WHAT DO YOU DO?
+Dialogue: 1,0:00:45.20,0:00:47.50,Card,,0,0,0,,{\move(540,743,540,819,0,2300)\1c&H003BC3F6&}A  TAKE ONE MORE
+Dialogue: 1,0:00:45.20,0:00:47.50,Card,,0,0,0,,{\move(540,886,540,970,0,2300)\1c&H00E0EBF8&}B  HOLD IT DOWN
