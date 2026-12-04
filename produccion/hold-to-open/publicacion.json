@@ -1,0 +1,16 @@
+{
+  "title": "The Second Elevator Does the Opposite",
+  "description": "Hold the button. One elevator opens. The other closes. Then you let go and both open. Comment A or B. #POVHorror #Creepypasta #ScaryStories",
+  "format": "la-norma-compact",
+  "hook": "twin-doors-open-uncommanded",
+  "experiment": "paired control-and-response test, with no delay between clue and payoff",
+  "durationSeconds": 47.5,
+  "language": "en-US",
+  "syntheticMedia": true,
+  "editorialTest": {
+    "primaryVariable": "live physical test with two responses in one frame",
+    "evidenceSeconds": [10, 17.5, 27.5],
+    "ruleBreakSeconds": 32.5,
+    "lookbackHours": [24, 72, 168]
+  }
+}

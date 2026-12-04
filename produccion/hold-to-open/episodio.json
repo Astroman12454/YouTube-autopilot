@@ -1,0 +1,159 @@
+{
+  "id": "orynax-hold-to-open-en",
+  "fps": 30,
+  "frames": 1425,
+  "shots": [
+    {
+      "role": "hook",
+      "first": 0,
+      "stop": 75,
+      "visual": "Los dos ascensores abren a la vez. A tiene luz cálida. En B la luz fría tarda en encender.",
+      "voice": "Both lifts open by themselves.",
+      "foley": "Dos motores que arrancan juntos"
+    },
+    {
+      "role": "rule",
+      "first": 75,
+      "stop": 150,
+      "visual": "Placa con una instrucción sobre el botón central. El halo del botón palpita.",
+      "voice": "Hold the button. Keep the doors open.",
+      "foley": "Zumbido eléctrico"
+    },
+    {
+      "role": "lobby",
+      "first": 150,
+      "stop": 225,
+      "visual": "Reloj del vestíbulo a las 12:06 AM, plan de evacuación de la planta 6 y hojas secas moviéndose junto a la puerta exterior.",
+      "voice": "Twelve oh six. Sixth floor.",
+      "foley": "Viento aislado"
+    },
+    {
+      "role": "press",
+      "first": 225,
+      "stop": 300,
+      "visual": "Índice sobre botón central. El botón cede y prende en verde.",
+      "voice": "You press.",
+      "foley": "Clic bajo el dedo"
+    },
+    {
+      "role": "first_test",
+      "first": 300,
+      "stop": 375,
+      "visual": "Regreso al encuadre doble. A queda abierta. B se cierra con un movimiento brusco.",
+      "voice": "A stays open. B closes.",
+      "foley": "Motor B y vibración"
+    },
+    {
+      "role": "threshold",
+      "first": 375,
+      "stop": 450,
+      "visual": "Detalle del umbral de B. El felpudo gris se arruga bajo las hojas de acero.",
+      "voice": "",
+      "foley": "Metal y goma"
+    },
+    {
+      "role": "release",
+      "first": 450,
+      "stop": 525,
+      "visual": "El dedo se levanta del botón. La luz verde se apaga.",
+      "voice": "Then you let go.",
+      "foley": "Retorno del botón"
+    },
+    {
+      "role": "second_test",
+      "first": 525,
+      "stop": 600,
+      "visual": "Mismo encuadre doble. A se cierra. B vuelve a abrirse.",
+      "voice": "Now it's the other way around.",
+      "foley": "Dos motores en direcciones distintas"
+    },
+    {
+      "role": "dial",
+      "first": 600,
+      "stop": 675,
+      "visual": "Indicador mecánico de B. La aguja apunta al sótano 2 aunque la cabina está a tu altura.",
+      "voice": "B says it's in the basement.",
+      "foley": "Golpe de aguja"
+    },
+    {
+      "role": "handrail",
+      "first": 675,
+      "stop": 750,
+      "visual": "En el cristal del pasillo, la luz de B se mueve sobre el suelo. Dentro, un pasamanos vibra sin que nadie lo toque.",
+      "voice": "But you can see inside.",
+      "foley": "Resonancia metálica"
+    },
+    {
+      "role": "press_again",
+      "first": 750,
+      "stop": 825,
+      "visual": "Vuelves a pulsar. El dedo tapa parte del aro verde.",
+      "voice": "You try one more time.",
+      "foley": "Clic y respiración corta"
+    },
+    {
+      "role": "third_test",
+      "first": 825,
+      "stop": 900,
+      "visual": "A se abre. B se cierra hasta quedar una rendija. Se ve una sombra alta al fondo.",
+      "voice": "",
+      "foley": "Deslizamiento y motor forzado"
+    },
+    {
+      "role": "no_contact",
+      "first": 900,
+      "stop": 975,
+      "visual": "El dedo se retira del panel y la mano queda bien visible. El botón exterior está apagado.",
+      "voice": "Your hand is off the button.",
+      "foley": "El muelle vuelve"
+    },
+    {
+      "role": "both_open",
+      "first": 975,
+      "stop": 1050,
+      "visual": "A y B vuelven a abrir juntas. El piloto de B cambia a rojo.",
+      "voice": "Both doors open anyway.",
+      "foley": "Dos motores y alarma amortiguada"
+    },
+    {
+      "role": "inside_button",
+      "first": 1050,
+      "stop": 1125,
+      "visual": "Panel interior de B. Una mano alargada entra desde arriba y mantiene hundido el botón OPEN.",
+      "voice": "Someone else is holding it.",
+      "foley": "Motor y roce de uñas"
+    },
+    {
+      "role": "outside_button",
+      "first": 1125,
+      "stop": 1200,
+      "visual": "Panel exterior vacío. La luz verde se enciende sola mientras el clic vuelve a oírse desde dentro.",
+      "voice": "",
+      "foley": "Clic dentro de B"
+    },
+    {
+      "role": "stairs",
+      "first": 1200,
+      "stop": 1275,
+      "visual": "El piloto EXIT ilumina el pasillo de la escalera. Girar hacia allí revela que la salida queda detrás del protagonista.",
+      "voice": "The stairs are behind you.",
+      "foley": "Un paso atrás y zumbido"
+    },
+    {
+      "role": "grip",
+      "first": 1275,
+      "stop": 1350,
+      "visual": "Desde B, la manga oscura y unos dedos demasiado largos pasan por la rendija y apartan las puertas. La cámara retrocede.",
+      "voice": "",
+      "foley": "Impacto en el carril"
+    },
+    {
+      "role": "choice",
+      "first": 1350,
+      "stop": 1425,
+      "visual": "Negro y tarjeta de decisión. A TAKE LIFT A / B RUN TO THE STAIRS.",
+      "voice": "What do you do?",
+      "foley": "Repique doble de ascensor que empalma con el inicio"
+    }
+  ]
+}

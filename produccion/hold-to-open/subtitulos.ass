@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Captions,DejaVu Sans,68,&H00FFFFFF,&H00FFFFFF,&H00121010,&H80100B05,-1,0,0,0,100,100,0,0,1,7,2,5,85,85,0,1
+Style: Card,DejaVu Sans,71,&H00FFFFFF,&H00FFFFFF,&H00040A10,&H00040A10,-1,0,0,0,100,100,0,0,1,4,0,5,0,0,0,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.08,0:00:01.82,Captions,,0,0,0,,{\pos(540,1286)}Both lifts open\Nby themselves.
+Dialogue: 1,0:00:02.58,0:00:04.59,Captions,,0,0,0,,{\pos(540,1286)}Hold the button.\NKeep the doors open.
+Dialogue: 1,0:00:05.08,0:00:06.85,Captions,,0,0,0,,{\pos(540,1286)}12:06 AM. Floor 6.
+Dialogue: 1,0:00:07.58,0:00:08.29,Captions,,0,0,0,,{\pos(540,1286)}You press.
+Dialogue: 1,0:00:10.09,0:00:11.95,Captions,,0,0,0,,{\pos(540,1286)}A stays open.\NB closes.
+Dialogue: 1,0:00:15.08,0:00:16.12,Captions,,0,0,0,,{\pos(540,1286)}Then you let go.
+Dialogue: 1,0:00:17.58,0:00:19.17,Captions,,0,0,0,,{\pos(540,1286)}Now it's the other\Nway around.
+Dialogue: 1,0:00:20.08,0:00:21.55,Captions,,0,0,0,,{\pos(540,1286)}B says it's in\Nthe basement.
+Dialogue: 1,0:00:22.58,0:00:23.90,Captions,,0,0,0,,{\pos(540,1286)}But you can\Nsee inside.
+Dialogue: 1,0:00:25.08,0:00:26.37,Captions,,0,0,0,,{\pos(540,1286)}You try 1 more time.
+Dialogue: 1,0:00:30.08,0:00:31.58,Captions,,0,0,0,,{\pos(540,1286)}Your hand is\Noff the button.
+Dialogue: 1,0:00:32.58,0:00:34.18,Captions,,0,0,0,,{\pos(540,1286)}Both doors\Nopen anyway.
+Dialogue: 1,0:00:35.08,0:00:36.51,Captions,,0,0,0,,{\pos(540,1286)}Someone else\Nis holding it.
+Dialogue: 1,0:00:40.08,0:00:41.52,Captions,,0,0,0,,{\pos(540,1286)}The stairs are\Nbehind you.
+Dialogue: 1,0:00:45.00,0:00:47.50,Card,,0,0,0,,{\move(540,544,540,652,0,2500)\1c&H004453E6&}WHAT DO YOU DO?
+Dialogue: 1,0:00:45.20,0:00:47.50,Card,,0,0,0,,{\move(540,743,540,819,0,2300)\1c&H003BC3F6&}A  TAKE LIFT A
+Dialogue: 1,0:00:45.20,0:00:47.50,Card,,0,0,0,,{\move(540,886,540,970,0,2300)\1c&H00E0EBF8&}B  RUN TO THE STAIRS
