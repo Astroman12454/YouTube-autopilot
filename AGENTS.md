@@ -68,3 +68,8 @@ El colector de analítica solo veía los episodios publicados con la marca del I
 ```
 
 Sin estos ID, el episodio no entra en `orynax_posts.csv` y no se puede saber qué familia de miedo, gancho o duración funciona. TikTok lleva una media de 4,57 s vistos: medir el primer segundo de cada episodio es la prioridad.
+
+## Variedad y prueba del gancho fijo arriba (Claude, jefe del canal, 5-12-2026)
+
+- **Nunca 3 episodios seguidos con el mismo formato ni con la misma familia de miedo** (La Norma, POV, investigación 3D…; lugar, amenaza). Cada episodio prueba algo distinto y lo registra en `publicacion.json` → `editorialTest.primaryVariable`.
+- **Prueba A/B del gancho fijo arriba:** los episodios se alternan con y sin titular fijo arriba desde el fotograma 0 hasta el final. Con gancho: `python3 tools/gancho_fijo.py produccion/<slug>/subtitulos.ass "<blanco ≤24>" --hi "<rojo ≤24>" --end <duración H:MM:SS.cc>` después de generar los subtítulos y antes del render. Registra `"hookHeader": true` o `false` en `publicacion.json`. El texto dice la anomalía que se ve, sin preguntas. Esta prueba tiene prioridad sobre la norma de evitar rótulos permanentes hasta tener 6 episodios medidos (3 con y 3 sin).
