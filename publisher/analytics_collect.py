@@ -24,6 +24,37 @@ def ledger_posts(comment_bodies):
     return [{"episode_id":ep,"platform":network,"post_id":pid}
             for (ep,network),pid in sorted(results.items())]
 
+PRODUCTION_DIR=Path(__file__).resolve().parents[1]/"produccion"
+NETWORKS=("youtube","tiktok","instagram")
+
+def production_posts(root=PRODUCTION_DIR):
+    """Episodios de produccion/<slug>/ (terror desde dic. 2026): no pasan por el Issue #1, así que el colector no los veía
+    y el histórico se quedó en los true crime de noviembre. Se vinculan con
+    publicacion.json -> "buffer_post_ids": {"youtube": "...", "tiktok": "...", "instagram": "..."}."""
+    out=[]
+    for pub in sorted(Path(root).glob("*/publicacion.json")):
+        try:
+            data=json.loads(pub.read_text(encoding="utf-8"))
+        except (OSError,ValueError):
+            continue
+        ids=data.get("buffer_post_ids") or {}
+        ep=data.get("episode_id") or pub.parent.name
+        for net in NETWORKS:
+            pid=ids.get(net)
+            if isinstance(pid,str) and re.fullmatch(r"[A-Za-z0-9_-]+",pid):
+                out.append({"episode_id":ep,"platform":net,"post_id":pid})
+    return out
+
+def merge_ledgers(*ledgers):
+    seen={}
+    for ledger in ledgers:
+        for item in ledger:
+            key=(item["episode_id"],item["platform"])
+            if key in seen and seen[key]["post_id"]!=item["post_id"]:
+                raise ValueError("Conflicting Buffer IDs for "+item["episode_id"]+" "+item["platform"])
+            seen[key]=item
+    return [seen[k] for k in sorted(seen)]
+
 def github_comments(repo,token):
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+",repo):
         raise ValueError("Unexpected repository")
@@ -97,7 +128,7 @@ def main():
     token=os.getenv("GH_TOKEN") or os.getenv("GITHUB_TOKEN")
     if not api_key or not repo or not token:
         raise SystemExit("Missing read-only API credentials, cannot invent performance")
-    ledger=ledger_posts(github_comments(repo,token))
+    ledger=merge_ledgers(ledger_posts(github_comments(repo,token)),production_posts())
     result=collect(ledger,lambda pid:buffer_post(pid,api_key))
     Path(args.output).write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     print(f"ORYNAX metrics captured {result['retrieved']}/{result['tracked_posts']} posts; errors {len(result['errors'])}")

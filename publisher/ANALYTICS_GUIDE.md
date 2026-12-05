@@ -3,6 +3,7 @@
 ## Objetivo y cadencia
 - **4 vídeos originales/día × 3 plataformas = 12 publicaciones/día** (objetivo de producción; no afirmación de que ya se alcance).
 - El pipeline `.github/workflows/orynax-deep-analytics.yml` ejecuta **diariamente a las 07:20 UTC** y puede lanzarse manualmente.
+- Los episodios de `produccion/<slug>/` se vinculan con `publicacion.json` → `buffer_post_ids` (5-12-2026), además del Issue #1.
 - Consume la API de Buffer **solo en lectura**, identifica los posts reales a través de `ORYNAX-PUBLISH-CLAIM:<episode>:<platform>:<sha> / BUFFER_POST_ID:<id>` en el Issue #1 y conserva los datos históricos en la rama privada `analytics`.
 - Resultados disponibles en `analytics_data/latest/dashboard.html`, `analytics.json`, `orynax_posts.csv` y `orynax_cohorts.csv`. CSV UTF-8 con BOM para abrir directamente desde iPhone/iPad/Excel.
 

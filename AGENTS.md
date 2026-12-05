@@ -58,3 +58,13 @@ Revisa la imagen y la mezcla finales, incluido el primer segundo, los tiempos de
 3. Ubicación y segundo del detalle oculto.
 4. Cómo enlazan el último y el primer momento.
 5. Tabla de control de calidad con las diez puntuaciones.
+
+## Vincular cada publicación con sus cifras (5-12-2026)
+
+El colector de analítica solo veía los episodios publicados con la marca del Issue #1, así que ningún episodio de `produccion/` tenía cifras en el histórico. Al publicar un episodio, añade a su `publicacion.json` los ID de Buffer de cada red:
+
+```json
+"buffer_post_ids": {"youtube": "<id>", "tiktok": "<id>", "instagram": "<id>"}
+```
+
+Sin estos ID, el episodio no entra en `orynax_posts.csv` y no se puede saber qué familia de miedo, gancho o duración funciona. TikTok lleva una media de 4,57 s vistos: medir el primer segundo de cada episodio es la prioridad.

@@ -1,6 +1,6 @@
 import unittest
 from analytics_engine import analyze,normalize_metrics,classify,hashtags
-from analytics_collect import ledger_posts,collect
+from analytics_collect import ledger_posts,collect,production_posts,merge_ledgers
 
 EP="2026-11-18-db-cooper-flight-305-01-en"
 def row(network,views,likes,comments,at="2026-11-18T20:00:00+00:00",day="2026-11-17T12:00:00Z"):
@@ -42,6 +42,17 @@ class AnalyticsTests(unittest.TestCase):
   h="ORYNAX-PUBLISH-CLAIM:"+EP+":youtube:"+"a"*64
   self.assertEqual(ledger_posts([h]),[])
   self.assertEqual(len(ledger_posts([h+" / BUFFER_POST_ID:abc123"])),1)
+ def test_production_episodes_are_tracked(self):
+  import json,tempfile,pathlib
+  with tempfile.TemporaryDirectory() as d:
+   ep=pathlib.Path(d)/"hold-to-open";ep.mkdir()
+   (ep/"publicacion.json").write_text(json.dumps({"title":"T","buffer_post_ids":{"tiktok":"abc123","instagram":"bad id!"}}))
+   (pathlib.Path(d)/"draft").mkdir();(pathlib.Path(d)/"draft"/"publicacion.json").write_text("{}")
+   got=production_posts(d)
+  self.assertEqual(got,[{"episode_id":"hold-to-open","platform":"tiktok","post_id":"abc123"}])
+  merged=merge_ledgers([{"episode_id":"x-en","platform":"youtube","post_id":"p1"}],got)
+  self.assertEqual(len(merged),2)
+  with self.assertRaises(ValueError):merge_ledgers(got,[{"episode_id":"hold-to-open","platform":"tiktok","post_id":"other"}])
  def test_ledger_conflict_rejected(self):
   prefix="ORYNAX-PUBLISH-CLAIM:"+EP+":youtube:"+"a"*64+" / BUFFER_POST_ID:"
   with self.assertRaises(ValueError):ledger_posts([prefix+"id1",prefix+"id2"])
