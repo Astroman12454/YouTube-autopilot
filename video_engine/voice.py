@@ -276,6 +276,8 @@ def synthesize(sb: dict, cfg: dict, dest: Path, allow_fallback: bool, log,
             return _kokoro_tts(text, dest, lang, vcfg), "kokoro"
         except Exception as err:  # noqa: BLE001 — sin modelo o sin red: seguimos con espeak
             log.log("voice_error", model="kokoro", error=str(err)[:300])
+    if sb.get("content_profile") in ("true_crime", "fictional_simulation") and engine not in ("espeak-ng", "silence"):
+        raise RuntimeError("Production narration requires neural TTS (Gemini or Kokoro); refusing robotic voice or silence")
     if engine != "silence" and shutil.which("espeak-ng"):
         return _espeak(text, dest, lang), "espeak-ng"
     return _silence(max(len(text.split()) / 2.2, 1.0), dest), "silence"
