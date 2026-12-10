@@ -1,0 +1,30 @@
+name: ORYNAX — BTK private neural production
+on:
+  push:
+    branches: [main]
+    paths: [preproduction/btk-neural-production.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  narration:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -q 'google-genai>=2.24.0' 'PyYAML>=6,<7' numpy pysubs2 faster-whisper
+          sudo apt-get install -y ffmpeg
+      - run: python -m video_engine.illustrated2d.production_audio preproduction/btk-neural-production.json /tmp/btk-neural
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORYNAX-BTK-NEURAL-${{ github.run_id }}
+          path: /tmp/btk-neural/
+          retention-days: 14
