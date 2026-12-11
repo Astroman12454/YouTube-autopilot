@@ -1,0 +1,944 @@
+{
+ "episode_id": "2026-11-26-united-232-01-en",
+ "title": "United Flight 232",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "air",
+ "music": "tension_v2",
+ "characters": [],
+ "sources": [
+  {
+   "id": "ntsb",
+   "title": "NTSB AAR-90/06 — United Airlines flight 232, Sioux Gateway Airport (abstract)",
+   "url": "https://webarchive.library.unt.edu/web/20090118094256/http://www.ntsb.gov/publictn/1990/AAR9006.htm"
+  },
+  {
+   "id": "faa",
+   "title": "FAA Lessons Learned — United Airlines flight 232, McDonnell Douglas DC-10, N1819U",
+   "url": "https://www.faa.gov/lessons_learned/transport_airplane/accidents/N1819U"
+  },
+  {
+   "id": "wiki",
+   "title": "United Airlines Flight 232 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/United_Airlines_Flight_232"
+  },
+  {
+   "id": "nasa",
+   "title": "NASA Safety Message — United Airlines flight 232 crash (2008)",
+   "url": "https://sma.nasa.gov/docs/default-source/safety-messages/safetymessage-2008-08-01-unitedairlinesflight232crash-vits.pdf"
+  },
+  {
+   "id": "tdia",
+   "title": "This Day in Aviation — N1819U",
+   "url": "https://www.thisdayinaviation.com/tag/n1819u/"
+  },
+  {
+   "id": "jalopnik",
+   "title": "How the crash of United Flight 232 changed the way we fly (Jalopnik)",
+   "url": "https://www.jalopnik.com/how-the-crash-of-unitedflight-232-changed-the-way-we-f-1606999239/"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "On July 19, 1989, flight 232 departed Denver at 14:09 CDT with 285 passengers and 11 crewmembers on board.",
+   "source_ids": [
+    "faa"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "The planned route was Denver to Chicago O'Hare, continuing to Philadelphia.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "The planned cruising altitude was 37,000 feet and the climb was uneventful.",
+   "source_ids": [
+    "faa"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "The stage 1 fan rotor of the No. 2 tail-mounted engine separated and fragmented in cruise, leading to the loss of all three hydraulic systems that powered the flight controls.",
+   "source_ids": [
+    "ntsb",
+    "faa"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "The DC-10 had three independent hydraulic systems, designed so that one remaining system would still permit full control of the airplane.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "The crew steered with differential engine thrust: left wing engine at idle, right engine at full power; right turns were easier than left turns.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "Dennis Fitch, a United captain and DC-10 flight instructor travelling as a passenger, came to the cockpit and worked the throttles with one in each hand.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "The engine failed at 15:16 CDT and the crash happened at about 16:00, roughly 44 minutes later.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "The crew lined up with Runway 22 at Sioux Gateway Airport, Sioux City, Iowa, which had been permanently closed a year earlier.",
+   "source_ids": [
+    "wiki",
+    "ntsb"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "On final approach the airplane was at 220 knots with a sink rate of 1,850 feet per minute; a safe landing needed about 140 knots and 300 feet per minute.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "The right wing struck the ground first; the airplane cartwheeled, broke apart and burned.",
+   "source_ids": [
+    "wiki",
+    "jalopnik",
+    "tdia"
+   ]
+  },
+  {
+   "id": "c12",
+   "text": "Of the 296 people on board, 112 died and 184 survived.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c13",
+   "text": "The NTSB lauded the crew, saying their performance greatly exceeded reasonable expectations.",
+   "source_ids": [
+    "jalopnik"
+   ]
+  },
+  {
+   "id": "c14",
+   "text": "The fan disk failure was caused by a fatigue crack that started at a metallurgical defect on the disk bore.",
+   "source_ids": [
+    "faa"
+   ]
+  },
+  {
+   "id": "c15",
+   "text": "The defect dated from when the titanium ingot was cast, 18 years before the accident.",
+   "source_ids": [
+    "tdia"
+   ]
+  },
+  {
+   "id": "c16",
+   "text": "Penetrant residue in the crack indicated it should have been detectable at the last inspection.",
+   "source_ids": [
+    "nasa"
+   ]
+  },
+  {
+   "id": "c17",
+   "text": "Afterwards the FAA mandated inspections of CF6 fan parts and required DC-10 hydraulic modifications to prevent a total loss of hydraulic power.",
+   "source_ids": [
+    "jalopnik"
+   ]
+  },
+  {
+   "id": "c18",
+   "text": "Disk fragments and hydraulic parts were later found near Alta, Iowa.",
+   "source_ids": [
+    "wiki"
+   ]
+  }
+ ],
+ "metadata": {
+  "youtube_title": "They Lost Every Control, So They Flew This Jet With Throttles Only",
+  "hashtags": [
+   "#United232",
+   "#AviationDisaster",
+   "#TrueStory"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "This plane lost all its flight controls. The pilots steered it with engine power alone. And one hundred eighty-four people survived.",
+   "claim_ids": [
+    "c4",
+    "c6",
+    "c12"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "slate",
+    "tag": "1989",
+    "beats": [
+     {
+      "head": "NO FLIGHT",
+      "hi": "CONTROLS",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "vehicle",
+       "vehicle": "trijet",
+       "motion": "fly",
+       "y": 0.45
+      }
+     },
+     {
+      "on": "steered",
+      "pre": "Steered with",
+      "head": "ENGINES ONLY",
+      "tone": "yellow",
+      "graphic": {
+       "type": "icons",
+       "icon": "engine",
+       "n": 3,
+       "filled": 2,
+       "lost": 1,
+       "label": "1 engine destroyed"
+      }
+     },
+     {
+      "on": "one hundred",
+      "head": "184",
+      "hi": "SURVIVED",
+      "bg": "navy",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 296,
+       "filled": 184,
+       "label": "of 296 on board"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "July nineteenth, nineteen eighty-nine. United flight two thirty-two leaves Denver for Chicago, with two hundred ninety-six people on board.",
+   "claim_ids": [
+    "c1",
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "tag": "19 Jul 1989",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "JULY 19",
+      "hi": "1989",
+      "graphic": {
+       "type": "map",
+       "bbox": [
+        -106.5,
+        37.0,
+        -86.0,
+        45.5
+       ],
+       "labels": [
+        {
+         "lon": -99.5,
+         "lat": 38.3,
+         "text": "Kansas"
+        },
+        {
+         "lon": -93.4,
+         "lat": 42.0,
+         "text": "Iowa"
+        }
+       ],
+       "points": [
+        {
+         "lon": -104.88,
+         "lat": 39.77,
+         "label": "Denver",
+         "side": "down"
+        },
+        {
+         "lon": -87.9,
+         "lat": 41.98,
+         "label": "Chicago",
+         "side": "up",
+         "tone": "white"
+        }
+       ],
+       "routes": [
+        {
+         "coords": [
+          [
+           -104.88,
+           39.77
+          ],
+          [
+           -96.5,
+           41.6
+          ],
+          [
+           -87.9,
+           41.98
+          ]
+         ],
+         "dashed": true,
+         "tone": "grey",
+         "draw": false
+        },
+        {
+         "coords": [
+          [
+           -104.88,
+           39.77
+          ],
+          [
+           -100.5,
+           40.9
+          ],
+          [
+           -96.5,
+           41.6
+          ]
+         ],
+         "icon": "plane",
+         "seconds": 5
+        }
+       ]
+      }
+     },
+     {
+      "on": "United",
+      "head": "UNITED 232",
+      "sub": "DC-10"
+     },
+     {
+      "on": "two hundred",
+      "head": "296",
+      "hi": "ON BOARD",
+      "hi_tone": "white",
+      "sub": "Denver to Chicago"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "At thirty-seven thousand feet, the tail engine explodes. Its fan disk shatters, and the shrapnel tears through the tail.",
+   "claim_ids": [
+    "c3",
+    "c4"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "slate",
+    "tag": "37,000 ft",
+    "transition": "zoom",
+    "beats": [
+     {
+      "head": "CRUISING",
+      "graphic": {
+       "type": "vehicle",
+       "vehicle": "trijet",
+       "motion": "fly",
+       "y": 0.45
+      }
+     },
+     {
+      "on": "explodes.",
+      "head": "TAIL ENGINE",
+      "hi": "EXPLODES",
+      "hi_tone": "red",
+      "flash": true,
+      "shake": true,
+      "graphic": {
+       "type": "vehicle",
+       "vehicle": "trijet",
+       "motion": "fly",
+       "y": 0.45,
+       "damaged": true
+      }
+     },
+     {
+      "on": "shrapnel",
+      "head": "SHRAPNEL",
+      "hi": "IN THE TAIL",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The DC-10 has three hydraulic systems, so one can always fly the plane. The shrapnel cuts all three.",
+   "claim_ids": [
+    "c4",
+    "c5"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "tag": "Hydraulics",
+    "beats": [
+     {
+      "head": "3 SYSTEMS",
+      "tone": "ice",
+      "graphic": {
+       "type": "icons",
+       "icon": "drop",
+       "n": 3,
+       "filled": 3,
+       "tone": "ice",
+       "label": "3 independent systems"
+      }
+     },
+     {
+      "on": "always",
+      "head": "1 IS ENOUGH",
+      "graphic": {
+       "type": "icons",
+       "icon": "drop",
+       "n": 3,
+       "filled": 1,
+       "tone": "ice",
+       "label": "to fly the plane"
+      }
+     },
+     {
+      "on": "cuts",
+      "head": "0 / 3",
+      "tone": "red",
+      "shake": true,
+      "graphic": {
+       "type": "icons",
+       "icon": "drop",
+       "n": 3,
+       "filled": 0,
+       "lost": 3,
+       "tone": "ice",
+       "label": "all three cut"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Every control surface is dead. So they steer with engine power alone. Left engine at idle, right engine at full power.",
+   "claim_ids": [
+    "c4",
+    "c6"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "tag": "Controls",
+    "transition": "slide",
+    "beats": [
+     {
+      "head": "CONTROLS",
+      "hi": "DEAD",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "icons",
+       "icon": "square",
+       "n": 3,
+       "filled": 0,
+       "lost": 3,
+       "label": "rudder · ailerons · elevators"
+      }
+     },
+     {
+      "on": "steer",
+      "pre": "Steering with",
+      "head": "THROTTLES",
+      "tone": "yellow",
+      "graphic": {
+       "type": "icons",
+       "icon": "engine",
+       "n": 2,
+       "filled": 2,
+       "label": "left · right"
+      }
+     },
+     {
+      "on": "left",
+      "head": "LEFT: IDLE",
+      "hi": "RIGHT: FULL",
+      "graphic": {
+       "type": "icons",
+       "icon": "engine",
+       "n": 2,
+       "filled": 1,
+       "tone": "yellow",
+       "label": "left · right"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "A DC-10 instructor flying as a passenger comes to the cockpit and takes the throttles, one in each hand.",
+   "claim_ids": [
+    "c7"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "tag": "In the cabin",
+    "beats": [
+     {
+      "pre": "A passenger",
+      "head": "DC-10",
+      "hi": "INSTRUCTOR",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 1,
+       "tone": "yellow"
+      }
+     },
+     {
+      "on": "cockpit",
+      "head": "4 IN THE",
+      "hi": "COCKPIT",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 4,
+       "filled": 4,
+       "label": "3 crew + 1 passenger"
+      }
+     },
+     {
+      "on": "one",
+      "head": "ONE THROTTLE",
+      "hi": "IN EACH HAND",
+      "graphic": {
+       "type": "icons",
+       "icon": "engine",
+       "n": 2,
+       "filled": 2,
+       "tone": "yellow"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Right turns are easier than left. Forty-four minutes after the blast, they line up with a runway closed a year earlier.",
+   "claim_ids": [
+    "c6",
+    "c8",
+    "c9",
+    "c18"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "tag": "Iowa",
+    "transition": "zoom",
+    "beats": [
+     {
+      "head": "ONLY RIGHT",
+      "hi": "TURNS",
+      "graphic": {
+       "type": "map",
+       "bbox": [
+        -106.5,
+        37.0,
+        -86.0,
+        45.5
+       ],
+       "labels": [
+        {
+         "lon": -93.4,
+         "lat": 42.0,
+         "text": "Iowa"
+        }
+       ],
+       "points": [
+        {
+         "lon": -104.88,
+         "lat": 39.77,
+         "label": "Denver",
+         "side": "down",
+         "tone": "white"
+        },
+        {
+         "lon": -87.9,
+         "lat": 41.98,
+         "label": "Chicago",
+         "side": "up",
+         "tone": "white"
+        },
+        {
+         "lon": -95.31,
+         "lat": 42.67,
+         "label": "Debris found",
+         "tone": "red",
+         "side": "up",
+         "size": 28
+        }
+       ],
+       "routes": [
+        {
+         "coords": [
+          [
+           -104.88,
+           39.77
+          ],
+          [
+           -100.5,
+           40.9
+          ],
+          [
+           -96.5,
+           41.6
+          ]
+         ],
+         "draw": false
+        }
+       ],
+       "zoom": 0.12
+      }
+     },
+     {
+      "on": "Forty-four",
+      "head": "44 MIN",
+      "tone": "yellow",
+      "sub": "after the blast",
+      "graphic": {
+       "type": "map",
+       "bbox": [
+        -106.5,
+        37.0,
+        -86.0,
+        45.5
+       ],
+       "labels": [
+        {
+         "lon": -93.4,
+         "lat": 42.0,
+         "text": "Iowa"
+        }
+       ],
+       "points": [
+        {
+         "lon": -104.88,
+         "lat": 39.77,
+         "label": "Denver",
+         "side": "down",
+         "tone": "white"
+        },
+        {
+         "lon": -87.9,
+         "lat": 41.98,
+         "label": "Chicago",
+         "side": "up",
+         "tone": "white"
+        },
+        {
+         "lon": -95.31,
+         "lat": 42.67,
+         "label": "Debris found",
+         "tone": "red",
+         "side": "up",
+         "size": 28
+        },
+        {
+         "lon": -96.38,
+         "lat": 42.4,
+         "label": "Sioux City",
+         "side": "left"
+        }
+       ],
+       "routes": [
+        {
+         "coords": [
+          [
+           -104.88,
+           39.77
+          ],
+          [
+           -100.5,
+           40.9
+          ],
+          [
+           -96.5,
+           41.6
+          ]
+         ],
+         "draw": false
+        }
+       ],
+       "zoom": 0.12
+      }
+     },
+     {
+      "on": "closed",
+      "head": "RUNWAY 22",
+      "hi": "CLOSED",
+      "hi_tone": "red",
+      "sub": "closed a year earlier"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "They come in at two hundred twenty knots. A safe landing needs about one hundred forty. The right wing hits first, and the jet cartwheels and burns.",
+   "claim_ids": [
+    "c10",
+    "c11"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "tag": "Final approach",
+    "beats": [
+     {
+      "head": "SPEED",
+      "graphic": {
+       "type": "counter",
+       "from": 0,
+       "to": 220,
+       "unit": "knots",
+       "tone": "red"
+      }
+     },
+     {
+      "on": "safe",
+      "head": "SAFE",
+      "tone": "green",
+      "graphic": {
+       "type": "counter",
+       "from": 220,
+       "to": 140,
+       "unit": "knots",
+       "tone": "green"
+      }
+     },
+     {
+      "on": "right",
+      "head": "RIGHT WING",
+      "hi": "HITS FIRST",
+      "hi_tone": "red",
+      "bg": "slate",
+      "ground": true,
+      "shake": true,
+      "graphic": {
+       "type": "vehicle",
+       "vehicle": "trijet",
+       "motion": "crash"
+      }
+     },
+     {
+      "on": "cartwheels",
+      "head": "CARTWHEELS",
+      "tone": "red",
+      "graphic": {
+       "type": "vehicle",
+       "vehicle": "trijet",
+       "motion": "wreck"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "One hundred twelve people die. One hundred eighty-four survive. Investigators said the crew went far beyond reasonable expectations.",
+   "claim_ids": [
+    "c12",
+    "c13"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "tag": "Sioux City",
+    "beats": [
+     {
+      "head": "112",
+      "hi": "DIED",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 296,
+       "filled": 0,
+       "lost": 112
+      }
+     },
+     {
+      "on": "eighty-four",
+      "head": "184",
+      "hi": "SURVIVED",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 296,
+       "filled": 184,
+       "lost": 112
+      }
+     },
+     {
+      "on": "Investigators",
+      "pre": "The NTSB on the crew",
+      "head": "BEYOND",
+      "hi": "EXPECTATIONS",
+      "graphic": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "The cause was a tiny flaw in the titanium, there since the disk was made. It grew into a crack that inspections missed.",
+   "claim_ids": [
+    "c14",
+    "c15",
+    "c16"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "tag": "Why?",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "WHY DID IT",
+      "hi": "FAIL?",
+      "hi_tone": "white",
+      "graphic": {
+       "type": "vehicle",
+       "vehicle": "trijet",
+       "motion": "still",
+       "y": 0.55
+      }
+     },
+     {
+      "on": "titanium",
+      "head": "A FLAW IN THE",
+      "hi": "TITANIUM",
+      "graphic": {
+       "type": "timeline",
+       "items": [
+        {
+         "date": "Ingot cast",
+         "label": "flaw in the titanium"
+        }
+       ]
+      }
+     },
+     {
+      "on": "crack",
+      "head": "A CRACK",
+      "hi": "GROWS",
+      "graphic": {
+       "type": "timeline",
+       "items": [
+        {
+         "date": "Ingot cast",
+         "label": "flaw in the titanium"
+        },
+        {
+         "date": "18 years",
+         "label": "fatigue crack grows"
+        }
+       ]
+      }
+     },
+     {
+      "on": "inspections",
+      "head": "INSPECTIONS",
+      "hi": "MISSED IT",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "timeline",
+       "items": [
+        {
+         "date": "Ingot cast",
+         "label": "flaw in the titanium"
+        },
+        {
+         "date": "18 years",
+         "label": "fatigue crack grows"
+        },
+        {
+         "date": "1989",
+         "label": "disk bursts",
+         "tone": "red"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "After two thirty-two, these fan parts got new inspections, and DC-10 hydraulics were changed. Follow for the next one.",
+   "claim_ids": [
+    "c17"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "tag": "Today",
+    "beats": [
+     {
+      "head": "NEW",
+      "hi": "INSPECTIONS",
+      "graphic": {
+       "type": "icons",
+       "icon": "engine",
+       "n": 3,
+       "filled": 3,
+       "tone": "green"
+      }
+     },
+     {
+      "on": "hydraulics",
+      "head": "SAFER",
+      "hi": "HYDRAULICS",
+      "graphic": {
+       "type": "icons",
+       "icon": "drop",
+       "n": 3,
+       "filled": 3,
+       "tone": "ice"
+      }
+     },
+     {
+      "on": "Follow",
+      "head": "FOLLOW",
+      "hi": "FOR MORE",
+      "graphic": null
+     }
+    ]
+   }
+  }
+ ]
+}

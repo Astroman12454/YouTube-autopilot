@@ -1,0 +1,322 @@
+"""Produce un episodio completo: valida → voz → tiempos por palabra → render Remotion → música → mezcla → QA.
+
+Uso:
+  python -m cutaway.engine.run episodes/<id>.json --out out/<id>
+  opciones: --voice auto|gemini|kokoro|silence   --no-render (solo audio y props)   --frames 0-90 (render parcial)
+
+Salida en --out: final.mp4, props.json, voice.wav, music.wav, contact.jpg, manifest.json, run.log.jsonl
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from video_engine.config import load_config
+from video_engine.log import RunLogger, write_job_summary
+
+from . import qa, timeline
+from video_engine.voice import audio_duration
+from .validate import hook_header, load_and_validate, words
+
+ROOT = Path(__file__).resolve().parents[2]
+RENDER = ROOT / "cutaway" / "render"
+FPS = 30
+STYLE = ("Gripping short-form documentary narrator in American English telling a real disaster or survival story: "
+         "warm, expressive voice with a lively melodic range, brisk but unhurried pace of about 180 words per minute, short natural pauses between sentences, "
+         "questions sound like questions, tension without sensationalism. Lean on the key number or name in each sentence, "
+         "let the last words of a revelation land, and sound genuinely surprised at the twist.")
+# Humor de Earl (Luis, 11-12-2026, Short de referencia @elrizoloco): voz masculina muy animada, rapidísima y casi sin pausas
+# (medido: 96 % del tiempo hablando, una sola pausa de 0,28 s en 22,6 s), hablándole al espectador de tú y con remate en cada frase.
+HUMOR_STYLE = ("Fast, punchy comedic narrator talking straight to the viewer as 'you', in American English: animated and a bit sarcastic, "
+               "big pitch swings, rapid-fire delivery with almost no pauses between sentences, every sentence ends on a punchline; "
+               "deadpan on the joke, then straight into the next line, like a viral TikTok 'what would you do' explainer.")
+HUMOR_VOICE = "Puck"
+HUMOR_WPS = 3.4
+TARGET_WPS = 3.0      # punto medio pedido por Luis (24-11-2026) entre 2,0 (v1) y 3,6 (Shorts de referencia)
+MAX_TEMPO = 1.25      # nunca acelerar más que esto (suena natural hasta ~1,25 con atempo)
+MIN_TEMPO = 0.9       # ni frenar más que esto
+
+
+def channel() -> dict:
+    p = ROOT / "channel.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def narration_text(ep: dict) -> str:
+    from . import bleep   # «^palabra» = taco que se tapa con un pitido (humor de Earl): la voz y la alineación leen el texto limpio
+    return bleep.clean(" ".join(s["narration"].strip() for s in ep["scenes"]))
+
+
+def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, str]:
+    from video_engine import voice
+
+    cfg = copy.deepcopy(load_config())
+    humor = ep.get("format") == "humor"
+    cfg["voice"]["style_default"] = cfg["voice"]["style_by_language"]["en"] = ep.get("voice", {}).get("style") or (HUMOR_STYLE if humor else STYLE)
+    sb = {"language": "en-US", "narration": {"full_text": narration_text(ep), "voice": {"voice_name": HUMOR_VOICE} if humor else {}}}
+    engine = {"auto": None, "gemini": None, "kokoro": "kokoro", "silence": "silence"}[mode]
+    return voice.synthesize(sb, cfg, dest, allow_fallback=mode != "gemini", log=log, engine=engine)
+
+
+def word_times(ep: dict, audio: Path, log: RunLogger) -> tuple[list, str]:
+    from video_engine.voice import audio_duration
+
+    script = narration_text(ep)
+    if os.environ.get("CUTAWAY_ALIGN", "forced") == "forced":
+        try:   # alineación forzada del guion exacto (wav2vec2): todas las palabras con su tiempo real
+            from . import force_align
+
+            timed, match = force_align.align(words(script), audio)
+            log.log("subtitles_forced", match=match, words=len(timed))
+            if match >= 0.85:
+                word_times.match = match
+                return timed, "forced"
+        except Exception as err:  # noqa: BLE001 — sin torch/transformers o sin modelo: Whisper
+            log.log("forced_align_error", error=str(err)[:300])
+    try:
+        from video_engine import subtitles
+
+        cfg = copy.deepcopy(load_config())
+        sub = cfg["subtitles"]
+        sub["language"] = "en"
+        sub["whisper_model"] = os.environ.get("CUTAWAY_WHISPER_MODEL", "small.en")
+        ws = words(script)
+        # OJO: nada de initial_prompt con el guion: Whisper lo toma como «ya dicho» y se salta esa parte del audio.
+        sub["expected_words"] = len(ws)
+        names = sorted({w.strip(".,;:!?\"'()") for w in ws[1:] if w[:1].isupper() or any(c.isdigit() for c in w)})
+        sub["hotwords"] = " ".join(n for n in names if n)[:300]          # nombres propios, fechas y cifras
+        timed, method = subtitles.word_timings(audio, script, cfg, log)
+        if method == "whisper":
+            direct = len(getattr(subtitles.word_timings, "last_direct_match_indices", []) or [])
+            word_times.match = round(direct / max(1, len(ws)), 3)
+            return timed, method
+    except Exception as err:  # noqa: BLE001 — sin Whisper: reparto proporcional
+        log.log("align_error", error=str(err)[:300])
+    word_times.match = 0.0
+    return timeline.proportional(words(script), audio_duration(audio)), "proportional"
+
+
+def tighten(voice_wav: Path, n_words: int, dest: Path, log: RunLogger, target_wps: float = TARGET_WPS, keep_pause: float = 0.3) -> Path:
+    """Ritmo de Short: acorta los silencios (sin cortar palabras) y, si aún va lenta, acelera sin cambiar el tono."""
+    tight = dest.with_name("voice_tight.wav")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(voice_wav), "-af",
+                    "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05:"
+                    f"stop_periods=-1:stop_duration={keep_pause + 0.1:.2f}:stop_threshold=-42dB:stop_silence={keep_pause:.2f}", str(tight)], check=True)
+    dur = audio_duration(tight)
+    wps = n_words / max(dur, 0.1)
+    tempo = min(MAX_TEMPO, max(MIN_TEMPO, target_wps / max(wps, 0.1)))
+    if abs(tempo - 1) > 0.02:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tight), "-af", f"atempo={tempo:.3f}", str(dest)], check=True)
+    else:
+        shutil.copyfile(tight, dest)
+    log.log("voice_paced", raw_s=round(audio_duration(voice_wav), 2), tight_s=round(dur, 2), tempo=round(tempo, 3),
+            wps=round(n_words / max(audio_duration(dest), 0.1), 2))
+    return dest
+
+
+def needs_webgl(props: Path) -> bool:
+    try:
+        scenes = json.loads(Path(props).read_text(encoding="utf-8"))["scenes"]
+        # 3D: estilo investigación y escenarios 3D de dibujos del humor (bg "toon_*")
+        return any(s["visual"].get("kind") == "inv" or str(s["visual"].get("bg", "")).startswith("toon_")
+                   or any(str(b.get("bg", "")).startswith("toon_") for b in s["visual"].get("beats", [])) for s in scenes)
+    except (OSError, ValueError, KeyError):
+        return False
+
+
+def render(props: Path, out: Path, log: RunLogger, frames: str | None = None) -> None:
+    cmd = ["npx", "remotion", "render", "src/index.ts", "Episode", str(out), f"--props={props}", "--log=error",
+           f"--concurrency={os.environ.get('CUTAWAY_CONCURRENCY', '100%')}"]
+    if os.environ.get("REMOTION_BROWSER_EXECUTABLE"):
+        cmd.append(f"--browser-executable={os.environ['REMOTION_BROWSER_EXECUTABLE']}")
+    if frames:
+        cmd.append(f"--frames={frames}")
+    if needs_webgl(props):   # estilo investigación: decorados 3D con Three.js → WebGL por software (SwiftShader), sin GPU
+        cmd.append("--gl=swangle")
+    t0 = time.time()
+    try:
+        subprocess.run(cmd, cwd=RENDER, check=True, timeout=3600)
+    except subprocess.CalledProcessError:
+        # Chrome puede caerse por memoria («Target closed») con escenas de mucha gente: reintento con un solo hilo.
+        log.log("render_retry", reason="browser_crash", concurrency=1)
+        cmd = [c for c in cmd if not c.startswith("--concurrency=")] + ["--concurrency=1"]
+        subprocess.run(cmd, cwd=RENDER, check=True, timeout=3600)
+    if needs_webgl(props) and "--concurrency=1" not in cmd:
+        # WebGL por software con varias pestañas a la vez puede devolver fotogramas rotos (imagen repetida en bandas, 11-12-2026):
+        # si aparece alguno se repite el render con una sola pestaña, que no los produce.
+        from .qa import broken_frames
+        bad = broken_frames(out)
+        if bad:
+            log.log("render_retry", reason="broken_frames", n=len(bad), first=bad[:5], concurrency=1)
+            cmd = [c for c in cmd if not c.startswith("--concurrency=")] + ["--concurrency=1"]
+            subprocess.run(cmd, cwd=RENDER, check=True, timeout=5400)
+    log.log("render_done", seconds=round(time.time() - t0, 1))
+
+
+# Niveles medidos en los Shorts de referencia: música ~20 dB bajo la voz, efectos con picos ~12 dB bajo la voz, master −14 LUFS.
+VOICE_LUFS, MUSIC_LUFS, SFX_LUFS = -16, -36, -28
+
+
+# Tope de bitrate (3-12-2026): el acabado «ink» con CRF 22 dio 108 MB en 56 s (Koepcke) y GitHub rechaza archivos de >100 MB en `renders`.
+# 8 Mb/s → ~60 MB por minuto; QA bloquea si final.mp4 pasa de MAX_FILE_MB.
+MAX_VIDEO_RATE = "8M"
+
+
+def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: float, sfx_wav: Path | None = None) -> None:
+    lead = int(timeline.LEAD_S * 1000)
+    voice = (f"[1:a]adelay={lead}|{lead},aformat=channel_layouts=stereo,"
+             f"acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=2,loudnorm=I={VOICE_LUFS}:TP=-2:LRA=6,aresample=48000,apad=whole_dur={duration + 0.5:.3f}[v]")
+    # 10-12-2026 (Indianapolis): en ffmpeg 6.1 (Ubuntu 24.04) loudnorm saca 192 kHz y sidechaincompress con dos ritmos de muestreo
+    # distintos se queda colgado (30 min hasta el timeout); ffmpeg 8 no. aresample=48000 tras cada loudnorm + apad con duración fija.
+    music = f"[2:a]aformat=channel_layouts=stereo,loudnorm=I={MUSIC_LUFS}:TP=-9:LRA=11,aresample=48000[m0]"
+    if sfx_wav is not None:
+        graph = (f"{voice};{music};[3:a]aformat=channel_layouts=stereo,loudnorm=I={SFX_LUFS}:TP=-6:LRA=18,aresample=48000[s];[v]asplit[v1][v2];"
+                 f"[m0][v2]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=400[md];"
+                 f"[v1][md][s]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-2:LRA=9[a]")
+        inputs = ["-i", str(video), "-i", str(voice_wav), "-i", str(music_wav), "-i", str(sfx_wav)]
+    else:
+        graph = (f"{voice};{music};[v]asplit[v1][v2];"
+                 f"[m0][v2]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=400[md];"
+                 f"[v1][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-2:LRA=9[a]")
+        inputs = ["-i", str(video), "-i", str(voice_wav), "-i", str(music_wav)]
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs,
+                    "-filter_complex", graph, "-map", "0:v", "-map", "[a]", "-t", f"{duration:.3f}",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-maxrate", MAX_VIDEO_RATE, "-bufsize", "16M", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(dest)], check=True, timeout=1800)
+
+
+def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool = True, frames: str | None = None) -> dict:
+    out = Path(out).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    log = RunLogger(out)
+    ep = load_and_validate(ep_path)
+    log.log("episode_valid", episode=ep["episode_id"], scenes=len(ep["scenes"]), words=len(words(narration_text(ep))))
+
+    voice_raw, engine = synthesize(ep, out / "voice_raw.wav", voice_mode, log)
+    log.log("voice_done", engine=engine)
+    voice_wav = (tighten(voice_raw, len(words(narration_text(ep))), out / "voice.wav", log, *((HUMOR_WPS, 0.12) if ep.get("format") == "humor" else ()))
+                 if engine != "silence" else voice_raw)
+    timed, method = word_times(ep, voice_wav, log)
+    if do_render and ep.get("format") == "humor" and (engine == "silence" or method not in {"forced", "whisper"}):
+        raise RuntimeError("El render de humor exige voz real y alineación de las palabras.")
+    from . import acting   # pausas antes de revelaciones y ritmo por escena, sobre la voz ya alineada
+    if engine != "silence" and acting.needed(ep):
+        voice_wav, timed = acting.perform(ep, voice_wav, timed, out / "voice_acted.wav")
+        log.log("voice_acted", duration_s=round(timed[-1][1], 2))
+    from . import bleep
+    if engine != "silence" and bleep.flagged(ep):
+        voice_wav, timed = bleep.apply(ep, voice_wav, timed, out / "voice_bleeped.wav")
+        log.log("bleeps", n=len(bleep.flagged(ep)))
+    from . import photos   # fotos reales (dominio público / CC) que pida el episodio
+    got = photos.fetch(ep, log); need = sum(1 for _ in photos._graphics(ep))
+    log.log("photos", available=got, requested=need)
+    if got < need:   # nunca publicar el marco de muestra: mejor fallar antes de gastar el render
+        raise RuntimeError(f"faltan {need - got} foto(s) reales: revisa url/licencia en el episodio (run.log.jsonl: photo_error)")
+    ep.setdefault("_id", ep_path.stem)
+    tl = timeline.build(ep, timed, FPS)
+    log.log("timeline", method=method, duration_s=round(tl["duration_s"], 2), cuts=[round(c, 2) for c in tl["cuts_s"]])
+
+    ch = channel()
+    props = {"format": ep.get("format"), "voiceEngine": engine, "wordAlignment": method, "fps": FPS, "width": 1080, "height": 1920, "total_frames": tl["total_frames"],
+             "title": {"text": ep["title"], "part": ep.get("part") if (ep.get("parts") or 1) > 1 else None, "seconds": ep.get("title_seconds", 2.4)} if ep.get("title_card", ep.get("style") not in ("infographic", "investigation")) else None,
+             "captions": ep.get("captions", True), "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"), "loop": bool(ep.get("loop")),
+             "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True),
+             "scenes": tl["scenes"], "watermark": ep.get("watermark"), "header": ep.get("header"), "hookHeader": hook_header(ep), "countdown": ep.get("format") == "humor"}
+    from .shots import check_props   # norma de ritmo (Luis, 2-12-2026): nunca renderizar un 3D con planos de más de 2,2 s
+    from .locations import check_props as check_locs   # norma de Luis (2-12-2026): el fondo también cambia, ≥8 escenarios por vídeo
+    rhythm = check_props(props, FPS) + check_locs(props)
+    if rhythm:
+        raise RuntimeError("ritmo: " + "; ".join(rhythm))
+    props_path = out / "props.json"
+    props_path.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
+
+    from video_engine import music
+
+    music_wav = music.write_track(tl["duration_s"] + 0.5, out / "music.wav", ep.get("music", "pursuit" if ep.get("style") == "infographic" else "dread"), sorted(set(tl["cuts_s"] + info_beat_times(tl))))   # infografía: música con pulso y acentos en cada titular
+    sfx_wav = None
+    if ep.get("sfx", True):
+        from cutaway.engine import sfx
+        sfx_wav = sfx.write(tl["scenes"], FPS, tl["duration_s"] + 0.5, out / "sfx.wav")
+        log.log("sfx_done")
+    from cutaway.engine import payoff
+    reveals = payoff.apply(ep, tl, FPS, music_wav, sfx_wav)   # silencio antes de la revelación y golpe en ella
+    if reveals:
+        log.log("payoff", at=[round(x, 2) for x in reveals])
+    manifest = {"episode_id": ep["episode_id"], "title": ep["title"], "part": ep.get("part"), "brand": ch.get("brand"),
+                "voice_engine": engine, "alignment": method, "alignment_match": getattr(word_times, "match", None), "duration_s": round(tl["duration_s"], 2),
+                "scenes": [{"id": s["id"], "start_s": round(s["start"] / FPS, 2), "seconds": round(s["frames"] / FPS, 2)} for s in tl["scenes"]],
+                "sources": ep["sources"], "claims": ep["claims"], "metadata": ep.get("metadata", {}), "synthetic_media": True}
+    if do_render:
+        silent = out / "silent.mp4"
+        render(props_path, silent, log, frames)
+        if ep.get("look", "clean") == "ink":   # acabado de tinta y papel, aplicado con ffmpeg (barato) tras Remotion
+            from cutaway.engine import ink
+            t_ink = time.time()
+            inked = out / "silent_ink.mp4"
+            ink.apply(silent, inked, ep.get("captions_position", "bottom"))
+            inked.replace(silent)
+            log.log("ink_done", seconds=round(time.time() - t_ink, 1))
+        final = out / "final.mp4"
+        mix(silent, voice_wav, music_wav, final, tl["duration_s"] if not frames else qa.duration(silent), sfx_wav)
+        silent.unlink(missing_ok=True)
+        report = qa.check(final, tl["duration_s"] if not frames else None, engine, method, "humor" if ep.get("format") == "humor" else ep.get("style", "cutaway"))
+        qa.contact_sheet(final, out / "contact.jpg")
+        cover_at = cover_time(tl)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{cover_at:.2f}", "-i", str(final), "-frames:v", "1", "-q:v", "2", str(out / "cover.jpg")], check=False)
+        manifest["cover_s"] = cover_at
+        manifest["qa"] = report
+        log.log("qa", **report)
+    (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    write_job_summary(f"### {ep['episode_id']}\n- duración: {manifest['duration_s']} s · voz: {engine} · alineación: {method}\n"
+                      + (f"- QA: {'OK' if manifest['qa']['passed'] else 'FALLA'} {manifest['qa'].get('problems', [])}\n" if do_render else ""))
+    return manifest
+
+
+def info_beat_times(tl: dict) -> list[float]:
+    """Cambios de titular de las escenas info (s absolutos): la música marca un acento en cada uno, como en los explicativos."""
+    out = []
+    for s in tl["scenes"]:
+        if s["visual"].get("kind") in ("info", "inv"):
+            out += [s["start"] / 30 + float(b.get("at", 0)) for b in (s["visual"].get("beats") or [])[1:]]
+    return out
+
+
+def cover_time(tl: dict) -> float:
+    """Portada (26-11-2026): el fotograma donde el gancho ya está completo. En infografía, el final del primer titular
+    (texto entero + gráfico entrado); en el resto, 1,4 s (después de la entrada del primer plano)."""
+    s0 = tl["scenes"][0]; fps = tl.get("fps", 30)
+    beats = (s0["visual"].get("beats") or []) if s0["visual"].get("kind") == "info" else []
+    if beats:
+        nxt = beats[1]["at"] if len(beats) > 1 else s0["frames"] / fps
+        return round(max(0.8, min(nxt - 0.15, 2.5)), 2)
+    return round(min(1.4, s0["frames"] / fps * 0.8), 2)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("episode")
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--voice", default="auto", choices=["auto", "gemini", "kokoro", "silence"])
+    ap.add_argument("--no-render", action="store_true")
+    ap.add_argument("--frames", default=None)
+    a = ap.parse_args(argv)
+    ep_path = Path(a.episode)
+    out = Path(a.out) if a.out else ROOT / "out" / ep_path.stem
+    if shutil.which("npx") is None and not a.no_render:
+        print("Falta Node/npx para renderizar", file=sys.stderr)
+        return 2
+    m = produce(ep_path, out, a.voice, not a.no_render, a.frames)
+    ok = m.get("qa", {}).get("passed", True)
+    print(json.dumps({"episode": m["episode_id"], "duration_s": m["duration_s"], "voice": m["voice_engine"], "qa_passed": ok}))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

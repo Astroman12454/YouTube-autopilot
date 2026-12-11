@@ -1,0 +1,1766 @@
+{
+ "episode_id": "2026-12-03-juliane-koepcke-01-en",
+ "title": "Juliane Koepcke — LANSA 508",
+ "style": "cutaway",
+ "part": 1,
+ "parts": 1,
+ "pillar": "survival",
+ "music": "tension_v2",
+ "captions": true,
+ "title_card": false,
+ "hook": {
+  "type": "stakes"
+ },
+ "loop": false,
+ "protagonist": {
+  "name": "Juliane Koepcke",
+  "goal": "get out of the Amazon alive after falling two miles"
+ },
+ "promise": {
+  "line": "And the fall was the easy part.",
+  "payoff": "s13"
+ },
+ "characters": [
+  {
+   "id": "juliane",
+   "label": "Juliane",
+   "color": "#2f6bff",
+   "style": "stick",
+   "age": "teen",
+   "gear": "long_hair"
+  },
+  {
+   "id": "juliane_today",
+   "label": "Juliane today",
+   "color": "#3ddc84",
+   "style": "stick",
+   "age": "adult",
+   "gear": "long_hair"
+  },
+  {
+   "id": "father",
+   "label": "Her father",
+   "color": "#ffcc1a",
+   "style": "stick",
+   "gear": "cap"
+  },
+  {
+   "id": "loggers",
+   "label": "Loggers",
+   "color": "#ff7a1a",
+   "style": "stick",
+   "gear": "hardhat"
+  }
+ ],
+ "sources": [
+  {
+   "id": "wiki_jk",
+   "title": "Juliane Koepcke — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Juliane_Koepcke"
+  },
+  {
+   "id": "wiki_508",
+   "title": "LANSA Flight 508 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/LANSA_Flight_508"
+  },
+  {
+   "id": "bbc",
+   "title": "Juliane Koepcke: How I survived a plane crash (BBC)",
+   "url": "https://bbc.in/2HqSMU4"
+  },
+  {
+   "id": "vice",
+   "title": "The Woman Who Fell to Earth (Vice)",
+   "url": "https://www.vice.com/en_ca/read/the-woman-who-fell-to-earth-508-v17n9"
+  },
+  {
+   "id": "jrnl",
+   "title": "Werner Herzog's Wings of Hope interview (TheJournal.ie)",
+   "url": "https://jrnl.ie/2302815"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "LANSA Flight 508 was struck by lightning and disintegrated in mid-air.",
+   "source_ids": [
+    "wiki_jk",
+    "wiki_508"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "Juliane Koepcke, 17, fell about 3,000 m (two miles) while still strapped to her seat.",
+   "source_ids": [
+    "wiki_jk",
+    "wiki_508"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "The crash happened on 24 December 1971 over the Peruvian rainforest; 92 people were aboard (86 passengers, 6 crew).",
+   "source_ids": [
+    "wiki_508",
+    "wiki_jk"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "She woke under her seat with a broken collarbone; she shouted for her mother but only heard the jungle.",
+   "source_ids": [
+    "wiki_jk",
+    "bbc",
+    "vice"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "At the crash site she found a bag of sweets; she had a deep cut on her arm.",
+   "source_ids": [
+    "bbc",
+    "wiki_jk"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "Her father, a zoologist, had told her that if lost in the jungle she should find water and follow it downstream, because it leads to people.",
+   "source_ids": [
+    "vice",
+    "jrnl",
+    "wiki_jk"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "For days she followed a creek, walking in the water because it was safer.",
+   "source_ids": [
+    "bbc",
+    "wiki_jk"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "Botfly larvae infested the wound on her arm, and the sweets ran out.",
+   "source_ids": [
+    "wiki_jk",
+    "bbc"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "After nine days, following the creek to a river, she found a lumberjacks' camp and hut.",
+   "source_ids": [
+    "wiki_jk",
+    "wiki_508"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "The returning lumberjacks found her and poured gasoline onto her wound.",
+   "source_ids": [
+    "wiki_jk"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "They took her 11 hours by canoe to a more inhabited area; she was the sole survivor of the 92 people aboard.",
+   "source_ids": [
+    "wiki_jk",
+    "wiki_508"
+   ]
+  },
+  {
+   "id": "c12",
+   "text": "She became a mammalogist and since 2000 directs the Panguana research station in the Peruvian rainforest.",
+   "source_ids": [
+    "wiki_jk"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Lightning rips apart a plane with ninety two aboard.",
+   "claim_ids": [
+    "c1",
+    "c3"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "world",
+    "sky": "storm",
+    "vehicles": [
+     {
+      "type": "electra",
+      "x": [
+       0.25,
+       0.62
+      ],
+      "y": [
+       0.36,
+       0.42
+      ],
+      "scale": 0.75,
+      "facing": "right",
+      "wobble": 2,
+      "lights": true,
+      "break": {
+       "at": 0.05,
+       "start": 1.6,
+       "angle": 24,
+       "drift": 0.14,
+       "drop": 0.35,
+       "duration": 1.6
+      }
+     }
+    ],
+    "fx": [
+     {
+      "type": "rain"
+     },
+     {
+      "type": "lightning",
+      "at": [
+       0.5,
+       0.3
+      ],
+      "start": 0.3
+     },
+     {
+      "type": "lightning",
+      "at": [
+       0.55,
+       0.32
+      ],
+      "start": 1.4
+     },
+     {
+      "type": "flash",
+      "start": 1.5
+     },
+     {
+      "type": "explosion",
+      "at": [
+       0.5,
+       0.4
+      ],
+      "start": 1.6
+     },
+     {
+      "type": "debris",
+      "at": [
+       0.5,
+       0.4
+      ],
+      "start": 1.6,
+      "count": 22,
+      "burst": true,
+      "size": 0.6,
+      "material": "metal"
+     },
+     {
+      "type": "shake",
+      "start": 1.5,
+      "end": 2.3
+     }
+    ],
+    "callouts": [
+     {
+      "text": "LANSA 508",
+      "target": "vehicle:0",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.1,
+      "end": 1.4
+     },
+     {
+      "text": "LIGHTNING",
+      "at": [
+       0.5,
+       0.33
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 1.0,
+      "end": 2.2
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.32,
+      "y": 0.37,
+      "zoom": 1.7
+     },
+     "to": {
+      "x": 0.55,
+      "y": 0.42,
+      "zoom": 1.9
+     }
+    }
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Seventeen year old Juliane Koepcke falls two miles, still strapped to her seat. And the fall was the easy part.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "storm",
+    "aspect": 2.6,
+    "ground": {
+     "y": 0.94,
+     "material": "jungle"
+    },
+    "props": [
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.1,
+       0.94
+      ],
+      "scale": 0.9900000000000001
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.3,
+       0.94
+      ],
+      "scale": 1.1550000000000002
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.5,
+       0.94
+      ],
+      "scale": 1.32
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.7,
+       0.94
+      ],
+      "scale": 0.9900000000000001
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.9,
+       0.94
+      ],
+      "scale": 1.1550000000000002
+     },
+     {
+      "type": "seat_row",
+      "at": [
+       0.5,
+       0.12
+      ],
+      "scale": 1.0,
+      "snap": false,
+      "anim": {
+       "start": 0,
+       "end": 5.2,
+       "dy": 0.66,
+       "rotate": 540,
+       "ease": "linear"
+      }
+     }
+    ],
+    "fx": [
+     {
+      "type": "rain"
+     },
+     {
+      "type": "lightning",
+      "at": [
+       0.3,
+       0.1
+      ],
+      "start": 2.0
+     }
+    ],
+    "sounds": [
+     {
+      "type": "wind",
+      "start": 0,
+      "end": 5.2,
+      "gain": 1.2
+     },
+     {
+      "type": "impact",
+      "start": 5.2
+     }
+    ],
+    "hud": [
+     {
+      "label": "Altitude",
+      "from": 10000,
+      "to": 0,
+      "unit": "ft",
+      "pos": "tr",
+      "when": [
+       0,
+       5.2
+      ],
+      "alert": true
+     }
+    ],
+    "callouts": [
+     {
+      "text": "JULIANE, 17",
+      "target": "prop:5",
+      "side": "right",
+      "color": "#ffd23a",
+      "start": 0.3,
+      "end": 3.6
+     },
+     {
+      "text": "STRAPPED IN",
+      "target": "prop:5",
+      "side": "left",
+      "color": "#ffffff",
+      "start": 1.6,
+      "end": 3.6
+     }
+    ],
+    "camera": {
+     "auto": false,
+     "keys": [
+      {
+       "t": 0,
+       "x": 0.5,
+       "y": 0.1,
+       "zoom": 2.2
+      },
+      {
+       "t": 2.6,
+       "x": 0.5,
+       "y": 0.43,
+       "zoom": 2.1
+      },
+      {
+       "t": 5.2,
+       "x": 0.5,
+       "y": 0.76,
+       "zoom": 1.9
+      },
+      {
+       "t": 8,
+       "x": 0.5,
+       "y": 0.8,
+       "zoom": 1.4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "It is Christmas Eve, nineteen seventy one, over the Peruvian Amazon.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "map",
+    "transition": "zoom",
+    "bbox": [
+     -80,
+     -14,
+     -71,
+     -6
+    ],
+    "highlight": [
+     "Peru"
+    ],
+    "points": [
+     {
+      "lon": -77.04,
+      "lat": -12.05,
+      "label": "Lima",
+      "color": "#ffffff"
+     },
+     {
+      "lon": -74.55,
+      "lat": -8.38,
+      "label": "Pucallpa",
+      "color": "#ffd23a"
+     },
+     {
+      "lon": -74.95,
+      "lat": -9.38,
+      "label": "Crash site",
+      "color": "#ff3b30",
+      "pulse": true
+     }
+    ],
+    "route": {
+     "coords": [
+      [
+       -77.04,
+       -12.05
+      ],
+      [
+       -75.8,
+       -10.6
+      ],
+      [
+       -74.95,
+       -9.38
+      ]
+     ],
+     "vehicle": "airliner",
+     "dashed": true
+    },
+    "title": "92 on board · Dec 24, 1971"
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Juliane wakes under her seat with a broken collarbone.",
+   "claim_ids": [
+    "c4"
+   ],
+   "pause_before": 0.3,
+   "visual": {
+    "kind": "world",
+    "sky": "overcast",
+    "transition": "fade",
+    "ground": {
+     "y": 0.74,
+     "material": "jungle"
+    },
+    "props": [
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.06,
+       0.74
+      ],
+      "scale": 0.9
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.24,
+       0.74
+      ],
+      "scale": 1.05
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.78,
+       0.74
+      ],
+      "scale": 1.2
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.95,
+       0.74
+      ],
+      "scale": 0.9
+     },
+     {
+      "type": "seat_row",
+      "at": [
+       0.6,
+       0.74
+      ],
+      "scale": 0.5,
+      "rotate": -14,
+      "label": "empty"
+     },
+     {
+      "type": "debris",
+      "at": [
+       0.3,
+       0.74
+      ],
+      "scale": 0.6
+     }
+    ],
+    "actors": [
+     {
+      "character": "juliane",
+      "pose": "kneel",
+      "at": [
+       0.42,
+       0.74
+      ],
+      "scale": 0.85,
+      "emote": [
+       {
+        "type": "fear",
+        "at": 0.4,
+        "dur": 1.8
+       }
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "rain",
+      "intensity": 0.4
+     },
+     {
+      "type": "fog",
+      "intensity": 0.5
+     }
+    ],
+    "callouts": [
+     {
+      "text": "BROKEN COLLARBONE",
+      "target": "actor:0",
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 1.2
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.66,
+      "zoom": 2.2
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.7,
+      "zoom": 2.8
+     }
+    }
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "She calls for her mother. Only the jungle answers.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "overcast",
+    "transition": "whip",
+    "ground": {
+     "y": 0.74,
+     "material": "jungle"
+    },
+    "props": [
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.08,
+       0.74
+      ],
+      "scale": 1.125
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.2,
+       0.74
+      ],
+      "scale": 1.3125
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.34,
+       0.74
+      ],
+      "scale": 1.5
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.66,
+       0.74
+      ],
+      "scale": 1.125
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.8,
+       0.74
+      ],
+      "scale": 1.3125
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.93,
+       0.74
+      ],
+      "scale": 1.5
+     }
+    ],
+    "actors": [
+     {
+      "character": "juliane",
+      "pose": "look",
+      "at": [
+       0.5,
+       0.74
+      ],
+      "scale": 0.8,
+      "emote": [
+       {
+        "type": "question",
+        "at": 0.4,
+        "dur": 1.8
+       }
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "fog",
+      "intensity": 0.7
+     }
+    ],
+    "callouts": [
+     {
+      "text": "MOM?",
+      "target": "actor:0",
+      "side": "up",
+      "color": "#ffffff",
+      "start": 0.1,
+      "end": 1.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.68,
+      "zoom": 2.6
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.55,
+      "zoom": 1.1
+     }
+    }
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "She has one bag of sweets and an open wound on her arm.",
+   "claim_ids": [
+    "c5"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "overcast",
+    "transition": "zoom",
+    "ground": {
+     "y": 0.74,
+     "material": "jungle"
+    },
+    "props": [
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.06,
+       0.74
+      ],
+      "scale": 0.9
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.24,
+       0.74
+      ],
+      "scale": 1.05
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.78,
+       0.74
+      ],
+      "scale": 1.2
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.95,
+       0.74
+      ],
+      "scale": 0.9
+     },
+     {
+      "type": "candy_bag",
+      "at": [
+       0.56,
+       0.74
+      ],
+      "scale": 0.6
+     }
+    ],
+    "actors": [
+     {
+      "character": "juliane",
+      "pose": "kneel",
+      "at": [
+       0.47,
+       0.74
+      ],
+      "scale": 0.8,
+      "emote": [
+       {
+        "type": "sad",
+        "at": 0.4,
+        "dur": 1.8
+       }
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "BAG OF SWEETS",
+      "target": "prop:4",
+      "side": "right",
+      "color": "#ffd23a",
+      "start": 0.3
+     },
+     {
+      "text": "DEEP CUT",
+      "target": "actor:0",
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 1.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.52,
+      "y": 0.68,
+      "zoom": 3.0
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.69,
+      "zoom": 2.6
+     }
+    }
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Then she remembers her father's advice.",
+   "claim_ids": [
+    "c6"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "dusk",
+    "transition": "slide",
+    "ground": {
+     "y": 0.74,
+     "material": "jungle"
+    },
+    "props": [
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.06,
+       0.74
+      ],
+      "scale": 0.9
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.24,
+       0.74
+      ],
+      "scale": 1.05
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.78,
+       0.74
+      ],
+      "scale": 1.2
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.95,
+       0.74
+      ],
+      "scale": 0.9
+     },
+     {
+      "type": "hut",
+      "at": [
+       0.72,
+       0.74
+      ],
+      "scale": 0.55
+     }
+    ],
+    "actors": [
+     {
+      "character": "father",
+      "pose": "point",
+      "at": [
+       0.42,
+       0.74
+      ],
+      "scale": 0.8,
+      "facing": "right"
+     },
+     {
+      "character": "juliane",
+      "pose": "stand",
+      "at": [
+       0.5,
+       0.74
+      ],
+      "scale": 0.62,
+      "facing": "left",
+      "emote": [
+       {
+        "type": "idea",
+        "at": 0.4,
+        "dur": 1.8
+       }
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "HER FATHER: ZOOLOGIST",
+      "target": "actor:0",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.3
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.66,
+      "zoom": 2.0
+     },
+     "to": {
+      "x": 0.47,
+      "y": 0.67,
+      "zoom": 2.5
+     }
+    }
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Find water. Follow it downstream. It leads to people.",
+   "claim_ids": [
+    "c6"
+   ],
+   "visual": {
+    "kind": "card",
+    "style": "list",
+    "transition": "zoom",
+    "background": "jungle",
+    "title": "Her father's rule",
+    "items": [
+     {
+      "label": "Find a creek"
+     },
+     {
+      "label": "Follow it downstream"
+     },
+     {
+      "label": "Creek becomes river"
+     },
+     {
+      "label": "River leads to people"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "She wades down a creek for days, because the water is safer.",
+   "claim_ids": [
+    "c7"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "overcast",
+    "transition": "whip",
+    "ground": {
+     "y": 0.7,
+     "material": "jungle"
+    },
+    "water": {
+     "y": 0.73
+    },
+    "seabed": {
+     "y": 0.8,
+     "material": "mud"
+    },
+    "props": [
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.05,
+       0.7
+      ],
+      "scale": 1.08
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.2,
+       0.7
+      ],
+      "scale": 1.26
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.8,
+       0.7
+      ],
+      "scale": 1.44
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.95,
+       0.7
+      ],
+      "scale": 1.08
+     }
+    ],
+    "actors": [
+     {
+      "character": "juliane",
+      "pose": "walk",
+      "path": [
+       [
+        0.3,
+        0.8
+       ],
+       [
+        0.7,
+        0.8
+       ]
+      ],
+      "progress": [
+       0,
+       1
+      ],
+      "scale": 0.8,
+      "snap": false
+     }
+    ],
+    "fx": [
+     {
+      "type": "rain",
+      "intensity": 0.5
+     }
+    ],
+    "sounds": [
+     {
+      "type": "rushing_water",
+      "start": 0,
+      "gain": 0.6
+     }
+    ],
+    "hud": [
+     {
+      "label": "Day",
+      "from": 1,
+      "to": 8,
+      "pos": "tr",
+      "when": [
+       0.3,
+       3.8
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "SAFER IN THE WATER",
+      "target": "actor:0",
+      "side": "up",
+      "color": "#7ad0ff",
+      "start": 1.0
+     }
+    ],
+    "camera": {
+     "follow": "juliane",
+     "from": {
+      "x": 0.4,
+      "y": 0.72,
+      "zoom": 2.2
+     },
+     "to": {
+      "x": 0.6,
+      "y": 0.72,
+      "zoom": 2.4
+     }
+    }
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "Fly larvae infest her wound. The sweets run out.",
+   "claim_ids": [
+    "c8"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "overcast",
+    "transition": "fade",
+    "ground": {
+     "y": 0.7,
+     "material": "jungle"
+    },
+    "water": {
+     "y": 0.73
+    },
+    "seabed": {
+     "y": 0.8,
+     "material": "mud"
+    },
+    "props": [
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.06,
+       0.7
+      ],
+      "scale": 0.9
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.24,
+       0.7
+      ],
+      "scale": 1.05
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.78,
+       0.7
+      ],
+      "scale": 1.2
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.95,
+       0.7
+      ],
+      "scale": 0.9
+     },
+     {
+      "type": "candy_bag",
+      "at": [
+       0.56,
+       0.73
+      ],
+      "scale": 0.45,
+      "snap": false,
+      "anim": {
+       "start": 1.8,
+       "end": 3.2,
+       "dy": 0.06,
+       "rotate": 40,
+       "opacity": 0,
+       "ease": "in"
+      }
+     }
+    ],
+    "actors": [
+     {
+      "character": "juliane",
+      "pose": "stand",
+      "at": [
+       0.48,
+       0.8
+      ],
+      "scale": 0.8,
+      "snap": false,
+      "emote": [
+       {
+        "type": "sad",
+        "at": 0.4,
+        "dur": 1.8
+       }
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "pulse",
+      "start": 0.2
+     }
+    ],
+    "callouts": [
+     {
+      "text": "BOTFLY LARVAE",
+      "target": "actor:0",
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 0.3,
+      "end": 1.8
+     },
+     {
+      "text": "NO FOOD LEFT",
+      "target": "prop:4",
+      "side": "right",
+      "color": "#ffd23a",
+      "start": 1.9
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.72,
+      "zoom": 2.8
+     },
+     "to": {
+      "x": 0.52,
+      "y": 0.73,
+      "zoom": 3.2
+     }
+    }
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "On day nine, the creek becomes a river, and she finds a loggers' hut.",
+   "claim_ids": [
+    "c9"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "transition": "zoom",
+    "ground": {
+     "y": 0.66,
+     "material": "jungle"
+    },
+    "water": {
+     "y": 0.7
+    },
+    "seabed": {
+     "y": 0.86,
+     "material": "mud"
+    },
+    "props": [
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.05,
+       0.66
+      ],
+      "scale": 0.9
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.18,
+       0.66
+      ],
+      "scale": 1.05
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.92,
+       0.66
+      ],
+      "scale": 1.2
+     },
+     {
+      "type": "hut",
+      "at": [
+       0.74,
+       0.66
+      ],
+      "scale": 0.6
+     }
+    ],
+    "actors": [
+     {
+      "character": "juliane",
+      "pose": "walk",
+      "path": [
+       [
+        0.3,
+        0.74
+       ],
+       [
+        0.56,
+        0.68
+       ]
+      ],
+      "progress": [
+       0,
+       0.9
+      ],
+      "scale": 0.8,
+      "snap": false,
+      "emote": [
+       {
+        "type": "relief",
+        "at": 0.4,
+        "dur": 1.8
+       }
+      ]
+     }
+    ],
+    "hud": [
+     {
+      "label": "Day",
+      "from": 9,
+      "to": 9,
+      "pos": "tr"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "LOGGERS' HUT",
+      "target": "prop:3",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 2.0
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.4,
+      "y": 0.66,
+      "zoom": 1.6
+     },
+     "to": {
+      "x": 0.62,
+      "y": 0.62,
+      "zoom": 2.0
+     }
+    }
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "Loggers find her and pour gasoline on the wound.",
+   "claim_ids": [
+    "c10"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "transition": "whip",
+    "ground": {
+     "y": 0.72,
+     "material": "jungle"
+    },
+    "props": [
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.06,
+       0.72
+      ],
+      "scale": 0.9
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.94,
+       0.72
+      ],
+      "scale": 1.05
+     },
+     {
+      "type": "hut",
+      "at": [
+       0.78,
+       0.72
+      ],
+      "scale": 0.6
+     },
+     {
+      "type": "jerrycan",
+      "at": [
+       0.48,
+       0.72
+      ],
+      "scale": 0.45
+     }
+    ],
+    "actors": [
+     {
+      "character": "juliane",
+      "pose": "sit",
+      "at": [
+       0.54,
+       0.72
+      ],
+      "scale": 0.8,
+      "facing": "left",
+      "emote": [
+       {
+        "type": "relief",
+        "at": 0.4,
+        "dur": 1.8
+       }
+      ]
+     },
+     {
+      "character": "loggers",
+      "pose": "kneel",
+      "at": [
+       0.44,
+       0.72
+      ],
+      "scale": 0.8,
+      "facing": "right"
+     },
+     {
+      "character": "loggers",
+      "pose": "stand",
+      "at": [
+       0.34,
+       0.72
+      ],
+      "scale": 0.8,
+      "facing": "right"
+     },
+     {
+      "character": "loggers",
+      "pose": "point",
+      "at": [
+       0.26,
+       0.72
+      ],
+      "scale": 0.8,
+      "facing": "right"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "LOGGERS",
+      "target": "actor:2",
+      "side": "up",
+      "color": "#ff7a1a",
+      "start": 0.2,
+      "end": 1.8
+     },
+     {
+      "text": "GASOLINE",
+      "target": "prop:3",
+      "side": "down",
+      "color": "#ffd23a",
+      "start": 1.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.42,
+      "y": 0.66,
+      "zoom": 1.7
+     },
+     "to": {
+      "x": 0.46,
+      "y": 0.67,
+      "zoom": 2.0
+     }
+    }
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "They take her eleven hours downriver by canoe. Of ninety two people, Juliane alone lived.",
+   "claim_ids": [
+    "c11"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "world",
+    "sky": "dusk",
+    "transition": "zoom",
+    "ground": {
+     "y": 0.66,
+     "material": "jungle"
+    },
+    "water": {
+     "y": 0.7
+    },
+    "seabed": {
+     "y": 0.9,
+     "material": "mud"
+    },
+    "props": [
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.04,
+       0.66
+      ],
+      "scale": 0.81
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.16,
+       0.66
+      ],
+      "scale": 0.9450000000000001
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.3,
+       0.66
+      ],
+      "scale": 1.08
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.7,
+       0.66
+      ],
+      "scale": 0.81
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.84,
+       0.66
+      ],
+      "scale": 0.9450000000000001
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.96,
+       0.66
+      ],
+      "scale": 1.08
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "canoe",
+      "x": [
+       0.25,
+       0.75
+      ],
+      "y": 0.693,
+      "scale": 0.7,
+      "facing": "right",
+      "bob": true
+     }
+    ],
+    "actors": [
+     {
+      "character": "loggers",
+      "pose": "sit",
+      "in": 0,
+      "seat": -0.09,
+      "scale": 0.7
+     },
+     {
+      "character": "juliane",
+      "pose": "sit",
+      "in": 0,
+      "seat": 0.0,
+      "scale": 0.7
+     },
+     {
+      "character": "loggers",
+      "pose": "sit",
+      "in": 0,
+      "seat": 0.09,
+      "scale": 0.7
+     }
+    ],
+    "hud": [
+     {
+      "label": "Downriver",
+      "from": 0,
+      "to": 11,
+      "unit": "h",
+      "pos": "tr",
+      "when": [
+       0.2,
+       3.4
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "11 HOURS BY CANOE",
+      "target": "vehicle:0",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.3,
+      "end": 3.4
+     },
+     {
+      "text": "1 OF 92 SURVIVED",
+      "target": "actor:1",
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 3.6
+     }
+    ],
+    "camera": {
+     "follow": "vehicle:0",
+     "from": {
+      "x": 0.35,
+      "y": 0.66,
+      "zoom": 1.8
+     },
+     "to": {
+      "x": 0.65,
+      "y": 0.68,
+      "zoom": 2.6
+     }
+    }
+   }
+  },
+  {
+   "id": "s14",
+   "narration": "Today Juliane runs a research station in that same jungle. Would you have waited by the wreck, or followed the water?",
+   "claim_ids": [
+    "c12"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "transition": "fade",
+    "ground": {
+     "y": 0.7,
+     "material": "jungle"
+    },
+    "props": [
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.05,
+       0.7
+      ],
+      "scale": 0.9
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.2,
+       0.7
+      ],
+      "scale": 1.05
+     },
+     {
+      "type": "jungle_tree",
+      "at": [
+       0.88,
+       0.7
+      ],
+      "scale": 1.2
+     },
+     {
+      "type": "hut",
+      "at": [
+       0.66,
+       0.7
+      ],
+      "scale": 0.6
+     },
+     {
+      "type": "seat_row",
+      "at": [
+       0.3,
+       0.7
+      ],
+      "scale": 0.45,
+      "rotate": -10,
+      "label": "empty",
+      "appear": 3.4
+     }
+    ],
+    "actors": [
+     {
+      "character": "juliane_today",
+      "pose": "walk",
+      "path": [
+       [
+        0.4,
+        0.7
+       ],
+       [
+        0.52,
+        0.7
+       ]
+      ],
+      "progress": [
+       0,
+       0.6
+      ],
+      "scale": 0.85,
+      "facing": "right"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "PANGUANA STATION",
+      "target": "prop:3",
+      "side": "up",
+      "color": "#3ddc84",
+      "start": 0.3,
+      "end": 3.2
+     },
+     {
+      "text": "WAIT OR WALK?",
+      "at": [
+       0.42,
+       0.5
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 3.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.55,
+      "y": 0.62,
+      "zoom": 1.8
+     },
+     "to": {
+      "x": 0.42,
+      "y": 0.6,
+      "zoom": 1.5
+     }
+    }
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "17-Year-Old Fell 2 Miles Strapped to Her Seat and Lived",
+  "hashtags": [
+   "#JulianeKoepcke",
+   "#Survival",
+   "#TrueStory"
+  ]
+ }
+}

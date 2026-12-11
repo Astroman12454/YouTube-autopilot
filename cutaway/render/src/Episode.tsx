@@ -1,0 +1,253 @@
+import React from "react";
+import { CameraMotionBlur } from "@remotion/motion-blur";
+import { SpeechCtx, mouthAt } from "./Speech";
+import { AbsoluteFill, Sequence, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { noise2D } from "@remotion/noise";
+import { Card } from "./Card";
+import { MapScene } from "./MapScene";
+import { InfoScene } from "./InfoScene";
+import { InvScene } from "./InvScene";
+import { World } from "./World";
+import { TexDefs } from "./Textures";
+import { CaptionWord, EpisodeProps, Hud, SceneProps } from "./types";
+import { EASE, clamp } from "./util";
+
+// ------------------------------------------------------------------ fuentes locales (OFL), sin red
+const FONTS: [string, string, string][] = [["700", "normal", "montserrat-latin-700-normal"], ["800", "italic", "montserrat-latin-800-italic"],
+  ["900", "normal", "montserrat-latin-900-normal"], ["900", "italic", "montserrat-latin-900-italic"]];
+if (typeof window !== "undefined" && typeof FontFace !== "undefined") {
+  const h = delayRender("fonts");
+  Promise.all(FONTS.map(([w, s, f]) => new FontFace("Montserrat", `url(${staticFile(`fonts/${f}.woff2`)}) format('woff2')`, { weight: w, style: s }).load()
+    .then((ff) => { (document.fonts as unknown as { add: (f: FontFace) => void }).add(ff); })))
+    .then(() => continueRender(h)).catch(() => continueRender(h));
+  // fuentes del estilo investigación (periódico, informe, transcripción); OFL salvo DejaVu (licencia libre de Bitstream Vera)
+  const EXTRA: [string, string, string][] = [["Anton", "anton-regular.ttf", "400"], ["Bitter", "bitter-wght.ttf", "100 900"], ["Crimson Text", "crimson-text-regular.ttf", "400"], ["DejaVu Sans Mono", "dejavu-sans-mono.ttf", "400 700"]];
+  const h2 = delayRender("fonts-inv");
+  Promise.all(EXTRA.map(([fam, f, w]) => new FontFace(fam, `url(${staticFile(`fonts/${f}`)}) format('truetype')`, { weight: w }).load()
+    .then((ff) => { (document.fonts as unknown as { add: (f: FontFace) => void }).add(ff); })))
+    .then(() => continueRender(h2)).catch(() => continueRender(h2));
+}
+
+const FADE = 5;
+const MORPH = 16;   // transición «morph»: la escena nueva se abre en iris sobre la anterior mientras se asienta (sin corte)
+
+// ------------------------------------------------------------------ subtítulos: 1–2 palabras
+function chunks(words: CaptionWord[]): CaptionWord[][] {
+  const out: CaptionWord[][] = []; let cur: CaptionWord[] = [];
+  for (const w of words) {
+    const len = cur.map((x) => x.w).join(" ").length + w.w.length + 1;
+    // 1–2 palabras por subtítulo (≤ 14 caracteres), como en los Shorts de referencia; corta siempre tras puntuación
+    if (cur.length && (cur.length >= 2 || len > 14 || /[.!?;:,]$/.test(cur[cur.length - 1].w))) { out.push(cur); cur = []; }
+    cur.push(w);
+  }
+  if (cur.length) out.push(cur);
+  return out;
+}
+
+const Captions: React.FC<{ scenes: SceneProps[]; mode?: string; pos?: string }> = ({ scenes, mode, pos }) => {
+  const frame = useCurrentFrame();
+  const vis = mode === "karaoke" ? scenes : scenes.filter((s) => s.visual.kind !== "info");   // en infografía el titular ya cuenta la historia (salvo humor)
+  if (mode === "karaoke") {   // humor (referencia @elrizoloco, 11-12-2026): 2–3 palabras bajo el personaje, la que suena en amarillo
+    const ws = vis.flatMap((s) => s.words);
+    const i = ws.findIndex((x, j) => frame >= x.s && frame < (ws[j + 1]?.s ?? x.e + 6) && frame <= x.e + 10);
+    if (i < 0) return null;
+    // grupos de hasta 3 palabras que nunca cruzan el final de una frase o una coma
+    let a = 0; for (let j = 0, n = 0; j <= i; j++) { if (n === 3 || (j > 0 && /[.!?,:]$/.test(ws[j - 1].w))) { a = j; n = 0; } n++; }
+    let e = a; while (e < ws.length && e - a < 3 && (e === a || !/[.!?,:]$/.test(ws[e - 1].w))) e++;
+    const grp = ws.slice(a, e);
+    const k = EASE.out(clamp((frame - ws[a].s) / 3));
+    return <div style={{ position: "absolute", left: 40, right: 40, top: 1600, textAlign: "center", transform: `scale(${0.85 + 0.15 * k})` }}>
+      {grp.map((w, j) => <span key={j} style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize: 74, margin: "0 12px", color: a + j === i ? "#FFE14D" : "#fff",
+        WebkitTextStroke: "12px #000", paintOrder: "stroke fill", textShadow: "0 5px 0 rgba(0,0,0,.5)" }}>{w.w.replace(/^\^/, "").replace(/[.,;:!?"]+$/g, "").toUpperCase().replace(/^(\w)\w*$/, (m) => (w.w.startsWith("^") ? m[0] + "#$%!" : m))}</span>)}
+    </div>;
+  }
+  if (mode === "word") {   // una sola palabra cada vez, grande y amarilla (medido en explicativos virales: obliga a seguir mirando)
+    const ws = vis.flatMap((s) => s.words);
+    const w = ws.find((x, i) => frame >= x.s && frame < (ws[i + 1]?.s ?? x.e + 6) && frame <= x.e + 10);
+    if (!w) return null;
+    const k = EASE.out(clamp((frame - w.s) / 3));
+    const txt = w.w.replace(/[.,;:!?"]+$/g, "").toUpperCase();
+    return <div style={{ position: "absolute", left: 40, right: 40, top: pos === "top" ? 250 : 1300, textAlign: "center", transform: `scale(${0.8 + 0.2 * k}) rotate(${-2 + 2 * k}deg)` }}>
+      <span style={{ fontFamily: "Montserrat", fontWeight: 900, fontStyle: "italic", fontSize: Math.min(pos === "top" ? 96 : 120, 1500 / Math.max(4, txt.length)), color: pos === "top" ? "#fff" : "#FFE14D",
+        WebkitTextStroke: "14px #000", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,.55)" }}>{txt}</span></div>;
+  }
+  const all = vis.flatMap((s) => chunks(s.words));
+  const cur = all.find((c) => frame >= c[0].s && frame <= c[c.length - 1].e + 4);
+  if (!cur) return null;
+  const pop = EASE.out(clamp((frame - cur[0].s) / 4));
+  const lines: string[] = []; let line = "";
+  for (const w of cur) { if ((line + " " + w.w).trim().length > 14 && line) { lines.push(line); line = w.w; } else line = (line + " " + w.w).trim(); }
+  if (line) lines.push(line);
+  return (
+    <div style={{ position: "absolute", left: 50, right: 50, top: pos === "top" ? 250 : 1240, textAlign: "center", transform: `scale(${0.88 + 0.12 * pop})` }}>
+      {lines.map((l, i) => <div key={i} style={{ fontFamily: "Montserrat", fontWeight: 900, fontStyle: "italic", fontSize: 92, lineHeight: 1.05, color: "#FFE14D",
+        WebkitTextStroke: "16px #000", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,.55)", letterSpacing: 0.5 }}>{l.toUpperCase()}</div>)}
+    </div>
+  );
+};
+
+const clockStr = (sec: number) => { const s = Math.max(0, Math.round(sec)); const hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
+  return hh ? `${hh}:${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}` : `${mm}:${String(ss).padStart(2, "0")}`; };
+
+const HudBox: React.FC<{ h: Hud; t: number; dur: number; i: number }> = ({ h, t, dur, i }) => {
+  const [w0, w1] = h.when ?? [0, Math.max(0.5, dur * 0.85)];
+  const lin = h.format === "clock";   // un reloj corre a ritmo constante
+  const q = clamp((t - w0) / Math.max(0.1, w1 - w0));
+  const v = h.from + (h.to - h.from) * (lin ? q : EASE.inOut(q));
+  const pos = h.pos ?? "tl";
+  const style: React.CSSProperties = { position: "absolute", top: pos.startsWith("t") ? 210 + i * 150 : undefined, bottom: pos.startsWith("b") ? 560 + i * 150 : undefined,
+    left: pos.endsWith("l") ? 60 : undefined, right: pos.endsWith("r") ? 60 : undefined, padding: "14px 26px", borderRadius: 18,
+    border: "4px solid rgba(255,255,255,.9)", background: "rgba(0,0,0,.45)", color: "#fff", fontFamily: "Montserrat", fontWeight: 900, opacity: clamp((t - (h.when ? w0 - 0.3 : 0)) / 0.3) };
+  if (h.alert && Math.floor(t * 2.5) % 2 === 0) { style.borderColor = "#ff3b30"; style.background = "rgba(120,0,0,.55)"; }
+  const txt = h.format === "clock" ? clockStr(v) : v.toLocaleString("en-US", { maximumFractionDigits: h.decimals ?? 0, minimumFractionDigits: h.decimals ?? 0 });
+  return <div style={style}><div style={{ fontSize: 26, letterSpacing: 3, opacity: 0.85 }}>{h.label.toUpperCase()}</div>
+    <div style={{ fontSize: 64, lineHeight: 1, fontVariantNumeric: "tabular-nums" }}>{txt}{h.unit ? " " + h.unit : ""}</div></div>;
+};
+
+/** Mapas y tarjetas tampoco se quedan quietos: composición nueva cada ~2 s (empuje rápido + deriva) con algo de inclinación. */
+function drift(t: number, dur: number, id: string): string {
+  const n = Math.max(1, Math.round(dur / 2)); const seg = dur / n; const k = Math.min(n - 1, Math.floor(t / seg)); const lt = t - k * seg;
+  const Z = [1.0, 1.1, 1.04, 1.14]; const sd = id.length;
+  const z0 = k === 0 ? 1.12 : Z[(k - 1 + sd) % 4], z1 = Z[(k + sd) % 4];
+  const q = EASE.out(clamp(lt / 0.45));
+  const z = (z0 + (z1 - z0) * q) * (1 + 0.12 * lt / seg);
+  const r = 1.4 * Math.sin(t * 0.6 + sd) + (k % 2 ? 0.8 : -0.8) * q;
+  const x = ((k + sd) % 2 ? 1 : -1) * (lt / seg - 0.5) * 80, y = 8 * Math.cos(t * 0.5 + sd);
+  return `translate(${x}px, ${y}px) rotate(${r}deg) scale(${z})`;
+}
+
+const SceneBody: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = ({ s, p, first }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps, dur = s.frames / fps;
+  const v = s.visual;
+  const tr = first ? "cut" : ((v as { transition?: string }).transition ?? "fade");
+  const q = EASE.out(clamp(frame / 9));
+  const opacity = tr === "cut" || tr === "flash" ? 1 : tr === "morph" ? clamp(frame / 6) : clamp(frame / (tr === "fade" ? FADE : 7));
+  const mq = tr === "morph" ? EASE.inOut(clamp(frame / MORPH)) : 1;   // fundido corto también en barridos: cuenta como movimiento, no como corte
+  const transform = tr === "whip" ? `translateX(${(1 - q) * 1080}px)` : tr === "slide" ? `translateY(${(1 - q) * 1920}px)` : tr === "zoom" ? `scale(${1 + (1 - q) * 0.35})`
+    : tr === "morph" && mq < 1 ? `scale(${0.9 + 0.1 * mq})` : undefined;
+  const clip = tr === "morph" && mq < 1 ? `circle(${mq * 120}% at 50% 52%)` : undefined;
+  const blur = tr === "whip" && frame < 9 ? `blur(${(1 - q) * 14}px)` : undefined;
+  return (
+    <AbsoluteFill style={{ opacity, transform, filter: blur, clipPath: clip }}>
+      {tr === "flash" && frame < 8 ? <AbsoluteFill style={{ background: "#fff", opacity: 1 - frame / 8, zIndex: 5 }} /> : null}
+      {v.kind === "world" ? <World v={v} t={t} dur={dur} uid={s.id} chars={p.characters} /> : null}
+      {v.kind === "info" ? <InfoScene v={v} t={t} dur={dur} uid={s.id} /> : null}
+      {v.kind === "inv" ? <InvScene v={v} t={t} dur={dur} uid={s.id} opener={first} /> : null}
+      {v.kind === "map" || v.kind === "card" ? <AbsoluteFill style={{ transform: drift(t, dur, s.id) }}>
+        {v.kind === "map" ? <MapScene v={v} t={t} dur={dur} /> : null}
+        {v.kind === "card" ? <Card v={v} t={t} dur={dur} uid={s.id} /> : null}
+      </AbsoluteFill> : null}
+      {v.kind === "world" ? (v.hud ?? []).map((h, i) => <HudBox key={i} h={h} t={t} dur={dur} i={i} />) : null}
+    </AbsoluteFill>
+  );
+};
+
+/** Barridos, deslizamientos y zooms de entrada con desenfoque de cámara real (@remotion/motion-blur): solo sus primeros
+ *  fotogramas, porque cada muestra vuelve a dibujar la escena. `motion_blur: false` en el episodio lo desactiva. */
+const MB_FRAMES = 9;
+const Scene: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = ({ s, p, first }) => {
+  const frame = useCurrentFrame();
+  const tr = first ? "cut" : ((s.visual as { transition?: string }).transition ?? "fade");
+  const body = <SceneBody s={s} p={p} first={first} />;
+  if (p.motionBlur !== false && frame < MB_FRAMES && (tr === "whip" || tr === "slide" || tr === "zoom")) {
+    return <CameraMotionBlur shutterAngle={180} samples={6}>{body}</CameraMotionBlur>;
+  }
+  return body;
+};
+
+const LOOP = 14;
+const LoopIn: React.FC<{ s: SceneProps; p: EpisodeProps }> = ({ s, p }) => {
+  const f = useCurrentFrame();
+  return <AbsoluteFill style={{ opacity: EASE.inOut(clamp(f / (LOOP - 2))) }}><SceneBody s={s} p={p} first /></AbsoluteFill>;
+};
+
+const Title: React.FC<{ text: string; part?: number; frames: number }> = ({ text, part, frames }) => {
+  const f = useCurrentFrame();
+  const a = EASE.out(clamp(f / 6)), out = clamp((frames - f) / 6);
+  const words = text.toUpperCase().split(" "); const lines: string[] = []; let l = "";
+  for (const w of words) { if ((l + " " + w).trim().length > 13 && l) { lines.push(l); l = w; } else l = (l + " " + w).trim(); }
+  if (l) lines.push(l);
+  return <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", opacity: out }}>
+    <div style={{ transform: `scale(${0.8 + 0.2 * a})`, textAlign: "center", marginTop: -180 }}>
+      {lines.map((x, i) => <div key={i} style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize: 104, lineHeight: 1.02, color: "#fff", WebkitTextStroke: "14px #000", paintOrder: "stroke fill", textShadow: "0 8px 0 rgba(0,0,0,.5)" }}>{x}</div>)}
+      {part ? <div style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize: 84, color: "#FFC93C", WebkitTextStroke: "12px #000", paintOrder: "stroke fill", marginTop: 18 }}>PART {part}</div> : null}
+    </div>
+  </AbsoluteFill>;
+};
+
+/** Cabecera fija de serie (recopilatorios «Every Way…»): quien llega a mitad de vídeo sabe de qué va; etiqueta «Part N» abajo. */
+const Header: React.FC<{ text: string; label?: string }> = ({ text, label }) => {
+  const f = useCurrentFrame(); const a = EASE.out(clamp(f / 8));
+  const words = text.split(" "); const lines: string[] = []; let l = "";
+  for (const w of words) { if ((l + " " + w).trim().length > 24 && l) { lines.push(l); l = w; } else l = (l + " " + w).trim(); }
+  if (l) lines.push(l);
+  return <>
+    <div style={{ position: "absolute", top: 118, width: "100%", display: "flex", flexDirection: "column", alignItems: "center", opacity: a }}>
+      {lines.map((x, i) => <div key={i} style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: 46, lineHeight: 1.12, color: "#111", background: "#fff",
+        padding: "2px 22px", borderRadius: 12, marginTop: i ? -4 : 0, boxShadow: "0 4px 14px rgba(0,0,0,.3)" }}>{x}</div>)}
+    </div>
+    {label ? <div style={{ position: "absolute", top: 1556, width: "100%", display: "flex", justifyContent: "center", opacity: a }}>
+      <div style={{ fontFamily: "Montserrat", fontWeight: 800, fontSize: 44, color: "#111", background: "#fff", padding: "4px 26px", borderRadius: 12, boxShadow: "0 4px 14px rgba(0,0,0,.3)" }}>{label}</div>
+    </div> : null}
+  </>;
+};
+
+/** Gancho fijo arriba (5-12-2026): titular del desastre visible desde el FOTOGRAMA 0 y durante todo el vídeo, legible sin sonido.
+ *  Los Shorts virales de referencia llevan el titular fijo arriba; nuestros vídeos se abandonan en 1–4 s (TikTok) con un primer
+ *  fotograma que no dice qué pasa. Entra ya visible (golpe de escala, sin fundido) y queda por debajo de la barra de TikTok/Reels. */
+export const HOOK_TOP = 236;
+const HookHeader: React.FC<{ text: string; hi?: string }> = ({ text, hi }) => {
+  const f = useCurrentFrame();
+  const punch = 1 + 0.08 * (1 - EASE.out(clamp(f / 7)));
+  const line = (t: string, color: string, key: string) => <div key={key} style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize: 64, lineHeight: 1.04,
+    color, WebkitTextStroke: "10px #000", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,.45)", textAlign: "center", letterSpacing: 0.5 }}>{t}</div>;
+  return <>
+    <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: HOOK_TOP + 260, pointerEvents: "none",
+      background: "linear-gradient(180deg, rgba(0,0,0,.38) 0%, rgba(0,0,0,.22) 60%, rgba(0,0,0,0) 100%)" }} />
+    <div style={{ position: "absolute", top: HOOK_TOP, left: 60, right: 60, display: "flex", flexDirection: "column", alignItems: "center",
+      transform: `scale(${punch})`, transformOrigin: "50% 0%" }}>
+      {line(text.toUpperCase(), "#fff", "t")}
+      {hi ? line(hi.toUpperCase(), "#FF3B30", "h") : null}
+    </div>
+  </>;
+};
+
+/** Cuenta atrás arriba a la derecha (humor, referencia @elrizoloco): segundos que quedan de vídeo; en rojo los dos últimos. */
+const Countdown: React.FC<{ total: number; fps: number }> = ({ total, fps }) => {
+  const f = useCurrentFrame(); const left = Math.max(0, Math.ceil((total - f) / fps));
+  return <div style={{ position: "absolute", top: 120, right: 56, fontFamily: "Montserrat", fontWeight: 900, fontSize: 52, color: left <= 2 ? "#FF3B30" : "#fff",
+    WebkitTextStroke: "9px #000", paintOrder: "stroke fill" }}>{`0:${String(left).padStart(2, "0")}`}</div>;
+};
+
+const Grain: React.FC = () => {
+  const f = useCurrentFrame();
+  return <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.42) 100%)", opacity: 0.9 + 0.1 * noise2D("g", f / 3, 0) }} />;
+};
+
+export const Episode: React.FC<EpisodeProps> = (p) => {
+  const titleFrames = Math.round((p.title?.seconds ?? 2.4) * p.fps);
+  const frame = useCurrentFrame();
+  const words = React.useMemo(() => p.scenes.flatMap((s) => s.words ?? []), [p.scenes]);
+  return (
+    <SpeechCtx.Provider value={mouthAt(words, frame)}>
+    <AbsoluteFill style={{ backgroundColor: "#000" }}>
+      <TexDefs />
+      {p.scenes.map((s, i) => (
+        <Sequence key={s.id} from={s.start} durationInFrames={s.frames + (i < p.scenes.length - 1 ? ((p.scenes[i + 1].visual as { transition?: string }).transition === "morph" ? MORPH : FADE) : 0)} layout="none">
+          <Scene s={s} p={p} first={i === 0} />
+        </Sequence>
+      ))}
+      {p.loop && p.scenes.length > 1 ? (   // final en bucle: los últimos fotogramas se funden con el principio, así al repetirse no hay salto
+        <Sequence from={Math.max(0, p.total_frames - LOOP)} durationInFrames={LOOP} layout="none"><LoopIn s={p.scenes[0]} p={p} /></Sequence>) : null}
+      <Grain />
+      {p.title ? <Sequence from={0} durationInFrames={titleFrames}><Title text={p.title.text} part={p.title.part} frames={titleFrames} /></Sequence> : null}
+      {(p as { countdown?: boolean }).countdown ? <Countdown total={p.total_frames} fps={p.fps} /> : null}
+      {p.captions ? <Captions scenes={p.scenes} mode={p.captionsStyle} pos={p.captionsPosition} /> : null}
+      {p.header ? <Header text={p.header.text} label={p.header.label} /> : p.hookHeader ? <HookHeader text={p.hookHeader.text} hi={p.hookHeader.hi} /> : null}
+      {p.watermark ? <div style={{ position: "absolute", top: 120, width: "100%", textAlign: "center", fontFamily: "Montserrat", fontWeight: 900, fontSize: 30, letterSpacing: 6, color: "rgba(255,255,255,.55)" }}>{p.watermark}</div> : null}
+    </AbsoluteFill>
+    </SpeechCtx.Provider>
+  );
+};

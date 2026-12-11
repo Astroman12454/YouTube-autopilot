@@ -1,0 +1,110 @@
+"""Normas de viralidad (análisis de 19 vídeos, 3-12-2026): guion (validate._viral_rules) y ficha de publicación (release_rules)."""
+import copy
+import json
+from pathlib import Path
+
+import pytest
+
+from cutaway.engine import release_rules as rr
+from cutaway.engine.validate import _viral_rules, MAX_WORDS
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def ep(first="Geese slam into both engines.", last="Would you have turned back for the airport?", extra=0):
+    return {"episode_id": "2026-12-05-test-case-01-en", "hook": {"type": "stakes"},
+            "scenes": [{"id": "s1", "narration": first + " The plane drops."},
+                       {"id": "s2", "narration": "word " * extra + "They land on the river."},
+                       {"id": "s3", "narration": "Everyone lives. " + last}]}
+
+
+def errs(e):
+    out = []
+    _viral_rules(e, out)
+    return out
+
+
+def test_good_script_passes():
+    assert errs(ep()) == []
+
+
+def test_long_or_question_opening_blocked():
+    assert any("viral a" in x for x in errs(ep(first="On a cold January afternoon in New York a plane takes off normally.")))
+    assert any("viral a" in x for x in errs(ep(first="What would you do?")))
+
+
+def test_spoken_question_at_end_required():
+    assert any("viral b" in x for x in errs(ep(last="Everyone was fine.")))
+
+
+def test_length_capped():
+    assert any("viral c" in x for x in errs(ep(extra=MAX_WORDS)))
+
+
+def test_old_episodes_untouched():
+    e = ep(first="What would you do?")
+    e["episode_id"] = "2026-12-02-old-case-01-en"
+    assert errs(e) == []
+
+
+def rel(**kw):
+    r = {"question": "Would you have turned back for the airport?", "hashtag_set": "B",
+         "yt_hook": {"event": "Plane Lands on a River", "people": "155 People"},
+         "youtube": {"title": "155 People, One Plane Lands on a River #shorts", "text": "x #DisasterStory #Documentary"},
+         "instagram": {"text": "x #DisasterStory #Documentary #Sully"}, "tiktok": {"text": "x #DisasterStory #Documentary"}}
+    r.update(kw)
+    return r
+
+
+@pytest.fixture
+def prev_is_a(monkeypatch):
+    monkeypatch.setattr(rr, "previous_set", lambda rid: "A")
+
+
+def test_good_release_passes(prev_is_a):
+    assert rr.check("2026-12-05-test-case-01-en", rel(), ep()) == []
+
+
+def test_title_must_name_event_and_people(prev_is_a):
+    r = rel(youtube={"title": "The Tiny Crack Nobody Saw #shorts", "text": "x #DisasterStory #Documentary"})
+    e = rr.check("2026-12-05-test-case-01-en", r, ep())
+    assert any("yt_hook.event" in x for x in e) and any("tiny" in x for x in e)
+
+
+def test_question_must_match_spoken_ending(prev_is_a):
+    e = rr.check("2026-12-05-test-case-01-en", rel(question="Who is to blame?"), ep())
+    assert any("misma pregunta" in x for x in e)
+
+
+def test_hashtag_sets_alternate_and_dont_mix(prev_is_a):
+    assert any("toca el otro" in x for x in rr.check("2026-12-05-test-case-01-en", rel(hashtag_set="A",
+               youtube={"title": "155 People, One Plane Lands on a River #shorts", "text": "x #TrueStory #MaydayAtlas"},
+               instagram={"text": "#TrueStory #MaydayAtlas"}, tiktok={"text": "#TrueStory #MaydayAtlas"}), ep()))
+    mixed = rel(tiktok={"text": "x #DisasterStory #Documentary #TrueStory"})
+    assert any("otro conjunto" in x for x in rr.check("2026-12-05-test-case-01-en", mixed, ep()))
+
+
+def test_publisher_refuses_bad_release(tmp_path, monkeypatch, prev_is_a):
+    import sys
+    sys.path.insert(0, str(ROOT / "publisher"))
+    import mayday_publish
+    f = tmp_path / "2026-12-05-test-case-01-en.json"
+    f.write_text(json.dumps(rel(question="Who is to blame?", yt_hook={})))
+    with pytest.raises(ValueError, match="normas de publicación"):
+        mayday_publish.load_release(str(f))
+
+
+def test_all_releases_pass():
+    for f in sorted((ROOT / "episodes" / "releases").glob("*.json")):
+        assert rr.check_file(f) == [], f.name
+
+
+def test_channel_sets_distinct():
+    s = rr.hashtag_sets()
+    assert set(s) == {"A", "B"} and not set(s["A"]) & set(s["B"])
+
+
+def test_previous_set_follows_production_order():
+    """Dos casos del mismo día: la melaza (B) se produjo antes que los Andes, aunque «andes» va antes por orden alfabético."""
+    from cutaway.engine.release_rules import previous_set
+    assert previous_set("2026-12-04-andes-flight-571-01-en") == "B"

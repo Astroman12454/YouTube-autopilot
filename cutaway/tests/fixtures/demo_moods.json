@@ -1,0 +1,249 @@
+{
+ "episode_id": "2026-11-26-demo-moods-en",
+ "title": "Engine demo: faces",
+ "style": "cutaway",
+ "part": 1,
+ "parts": 1,
+ "pillar": "survival",
+ "hook": {
+  "type": "stakes"
+ },
+ "characters": [
+  {
+   "id": "c0",
+   "label": "neutral",
+   "color": "#2f6bff",
+   "gear": "hair",
+   "style": "cartoon"
+  },
+  {
+   "id": "c1",
+   "label": "fear",
+   "color": "#c0392b",
+   "gear": "hair",
+   "style": "cartoon"
+  },
+  {
+   "id": "c2",
+   "label": "shock",
+   "color": "#27ae60",
+   "gear": "hair",
+   "style": "cartoon"
+  },
+  {
+   "id": "c3",
+   "label": "pain",
+   "color": "#8e44ad",
+   "gear": "hair",
+   "style": "cartoon"
+  },
+  {
+   "id": "c4",
+   "label": "relief",
+   "color": "#e67e22",
+   "gear": "hair",
+   "style": "cartoon"
+  },
+  {
+   "id": "c5",
+   "label": "determined",
+   "color": "#16a085",
+   "gear": "hair",
+   "style": "cartoon"
+  }
+ ],
+ "sources": [
+  {
+   "id": "x",
+   "title": "Demo",
+   "url": "https://en.wikipedia.org/wiki/Facial_expression"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Demo of facial expressions.",
+   "source_ids": [
+    "x"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Six people. Six faces. Fear, shock, pain, relief and grim determination, drawn by the engine side by side, all at once.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "ground": {
+     "y": 0.62,
+     "material": "asphalt"
+    },
+    "camera": {
+     "auto": false,
+     "from": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.0
+     }
+    },
+    "actors": [
+     {
+      "character": "c0",
+      "pose": "stand",
+      "at": [
+       0.12,
+       0.62
+      ],
+      "mood": "neutral",
+      "label": true,
+      "scale": 1.1
+     },
+     {
+      "character": "c1",
+      "pose": "stand",
+      "at": [
+       0.272,
+       0.62
+      ],
+      "mood": "fear",
+      "label": true,
+      "scale": 1.1
+     },
+     {
+      "character": "c2",
+      "pose": "stand",
+      "at": [
+       0.424,
+       0.62
+      ],
+      "mood": "shock",
+      "label": true,
+      "scale": 1.1
+     },
+     {
+      "character": "c3",
+      "pose": "stand",
+      "at": [
+       0.576,
+       0.62
+      ],
+      "mood": "pain",
+      "label": true,
+      "scale": 1.1
+     },
+     {
+      "character": "c4",
+      "pose": "stand",
+      "at": [
+       0.728,
+       0.62
+      ],
+      "mood": "relief",
+      "label": true,
+      "scale": 1.1
+     },
+     {
+      "character": "c5",
+      "pose": "stand",
+      "at": [
+       0.88,
+       0.62
+      ],
+      "mood": "determined",
+      "label": true,
+      "scale": 1.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "And the same faces up close, so every eyebrow and every mouth can be checked properly before a real episode uses them on screen. Fear widens the eyes. Pain squeezes them shut. Relief turns the mouth into a smile.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "ground": {
+     "y": 0.62,
+     "material": "asphalt"
+    },
+    "camera": {
+     "auto": false,
+     "from": {
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 2.6
+     }
+    },
+    "actors": [
+     {
+      "character": "c0",
+      "pose": "stand",
+      "at": [
+       0.36,
+       0.62
+      ],
+      "mood": "neutral",
+      "scale": 0.9
+     },
+     {
+      "character": "c1",
+      "pose": "stand",
+      "at": [
+       0.415,
+       0.62
+      ],
+      "mood": "fear",
+      "scale": 0.9
+     },
+     {
+      "character": "c2",
+      "pose": "stand",
+      "at": [
+       0.47,
+       0.62
+      ],
+      "mood": "shock",
+      "scale": 0.9
+     },
+     {
+      "character": "c3",
+      "pose": "stand",
+      "at": [
+       0.525,
+       0.62
+      ],
+      "mood": "pain",
+      "scale": 0.9
+     },
+     {
+      "character": "c4",
+      "pose": "stand",
+      "at": [
+       0.58,
+       0.62
+      ],
+      "mood": "relief",
+      "scale": 0.9
+     },
+     {
+      "character": "c5",
+      "pose": "stand",
+      "at": [
+       0.635,
+       0.62
+      ],
+      "mood": "determined",
+      "scale": 0.9
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,324 @@
+{
+ "episode_id": "2026-11-26-info-demo-cockpit-en",
+ "title": "Engine demo: cockpit and storm",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "air",
+ "loop": true,
+ "hook": {
+  "type": "number"
+ },
+ "characters": [
+  {
+   "id": "crew",
+   "label": "Crew",
+   "color": "#1f2a44",
+   "gear": "headset"
+  }
+ ],
+ "sources": [
+  {
+   "id": "af",
+   "title": "Air France Flight 447 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Air_France_Flight_447"
+  },
+  {
+   "id": "bea",
+   "title": "BEA final report AF447 (2012)",
+   "url": "https://bea.aero/docspa/2009/f-cp090601.en/pdf/f-cp090601.en.pdf"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Air France 447, Rio de Janeiro to Paris, crashed into the Atlantic on 1 June 2009; all 228 people on board died.",
+   "source_ids": [
+    "af",
+    "bea"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "Ice crystals blocked the pitot tubes, the autopilot disconnected and the stall warning sounded repeatedly.",
+   "source_ids": [
+    "bea"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "The aircraft was crossing a zone of storms near the equator (intertropical convergence zone).",
+   "source_ids": [
+    "bea"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Two hundred twenty-eight people. One frozen sensor. And a warning the pilots kept ignoring.",
+   "claim_ids": [
+    "c1",
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "storm",
+    "tag": "1 June 2009",
+    "beats": [
+     {
+      "head": "228",
+      "hi": "ON BOARD",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 228,
+       "filled": 228
+      }
+     },
+     {
+      "on": "sensor.",
+      "head": "1 FROZEN",
+      "hi": "SENSOR",
+      "hi_tone": "ice"
+     },
+     {
+      "on": "warning",
+      "head": "STALL",
+      "tone": "red",
+      "pop": "!"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Over the Atlantic, the jet flies into a wall of storms near the equator.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "info",
+    "tag": "Atlantic",
+    "transition": "morph",
+    "beats": [
+     {
+      "head": "ATLANTIC",
+      "graphic": {
+       "type": "map",
+       "bbox": [
+        -45,
+        -8,
+        -15,
+        12
+       ],
+       "points": [
+        {
+         "lon": -30.6,
+         "lat": 3.0,
+         "label": "Last position",
+         "tone": "red"
+        }
+       ],
+       "storms": [
+        {
+         "lon": -31.5,
+         "lat": 2.5,
+         "size": 170,
+         "label": "Storm cells"
+        },
+        {
+         "lon": -28,
+         "lat": 5.5,
+         "size": 110
+        }
+       ],
+       "arrows": [
+        {
+         "from": [
+          -38,
+          -4
+         ],
+         "to": [
+          -30.8,
+          2.7
+         ],
+         "tone": "yellow",
+         "bend": 0.1
+        }
+       ]
+      }
+     },
+     {
+      "on": "wall",
+      "head": "A WALL OF",
+      "hi": "STORMS",
+      "graphic": {
+       "type": "map",
+       "bbox": [
+        -45,
+        -8,
+        -15,
+        12
+       ],
+       "points": [
+        {
+         "lon": -30.6,
+         "lat": 3.0,
+         "label": "Last position",
+         "tone": "red"
+        }
+       ],
+       "storms": [
+        {
+         "lon": -31.5,
+         "lat": 2.5,
+         "size": 170,
+         "label": "Storm cells"
+        },
+        {
+         "lon": -28,
+         "lat": 5.5,
+         "size": 110
+        }
+       ],
+       "arrows": [
+        {
+         "from": [
+          -38,
+          -4
+         ],
+         "to": [
+          -30.8,
+          2.7
+         ],
+         "tone": "yellow",
+         "bend": 0.1
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Ice blocks the speed sensors. The autopilot switches off. The stall warning sounds again and again.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "tag": "Cockpit",
+    "transition": "morph",
+    "beats": [
+     {
+      "head": "ICE",
+      "tone": "ice",
+      "graphic": {
+       "type": "cockpit",
+       "view": "storm",
+       "bank": 8,
+       "pitch": 6,
+       "throttles": [
+        0.9,
+        0.9
+       ],
+       "shake": true
+      }
+     },
+     {
+      "on": "autopilot",
+      "head": "AUTOPILOT",
+      "hi": "OFF",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "cockpit",
+       "view": "storm",
+       "bank": -12,
+       "pitch": 14,
+       "alarms": [
+        "AP OFF"
+       ],
+       "throttles": [
+        0.9,
+        0.9
+       ],
+       "shake": true
+      }
+     },
+     {
+      "on": "stall",
+      "head": "STALL",
+      "tone": "red",
+      "graphic": {
+       "type": "cockpit",
+       "view": "storm",
+       "bank": -6,
+       "pitch": 16,
+       "alarms": [
+        "STALL",
+        "AP OFF"
+       ],
+       "stall": true,
+       "throttles": [
+        1,
+        1
+       ],
+       "shake": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "In the cockpit the crew is confused. Nobody understands why the plane keeps falling toward the sea.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "night",
+    "ground": {
+     "y": 0.62,
+     "material": "metal"
+    },
+    "actors": [
+     {
+      "character": "crew",
+      "pose": "sit",
+      "at": [
+       0.4,
+       0.62
+      ],
+      "emote": [
+       {
+        "type": "question",
+        "at": 0.3,
+        "dur": 2
+       }
+      ]
+     },
+     {
+      "character": "crew",
+      "pose": "point",
+      "at": [
+       0.62,
+       0.62
+      ],
+      "facing": "left",
+      "emote": [
+       {
+        "type": "alarm",
+        "at": 1.2,
+        "dur": 1.8
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

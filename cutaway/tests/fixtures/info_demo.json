@@ -1,0 +1,269 @@
+{
+ "episode_id": "2026-11-25-info-demo-ships-en",
+ "title": "Every Way a Ship Can Sink",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "sea",
+ "music": "tension_v2",
+ "header": {
+  "text": "Every Way a Ship Can Sink Explained",
+  "label": "Part 1"
+ },
+ "characters": [],
+ "sources": [
+  {
+   "id": "eoi",
+   "title": "RMS Empress of Ireland — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/RMS_Empress_of_Ireland"
+  },
+  {
+   "id": "lus",
+   "title": "RMS Lusitania — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/RMS_Lusitania"
+  },
+  {
+   "id": "tit",
+   "title": "Titanic — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Titanic"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Empress of Ireland sank in the St. Lawrence on 29 May 1914 after the collier Storstad hit her in fog.",
+   "source_ids": [
+    "eoi"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "She sank in about 14 minutes.",
+   "source_ids": [
+    "eoi"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "Titanic took about two hours and forty minutes to sink.",
+   "source_ids": [
+    "tit"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "Lusitania was torpedoed on 7 May 1915 and sank in 18 minutes; a second explosion followed the torpedo and its cause is debated (coal dust, boiler, munitions).",
+   "source_ids": [
+    "lus"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Fog. Two ships see each other on radar? No. In nineteen fourteen there is no radar, only lights in the mist.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "fog",
+    "tag": "Cause 2",
+    "beats": [
+     {
+      "head": "FOG",
+      "graphic": {
+       "type": "chapter",
+       "n": "#2",
+       "of": 4
+      }
+     },
+     {
+      "on": "radar?",
+      "head": "RADAR?",
+      "tone": "green",
+      "graphic": {
+       "type": "radar",
+       "blips": [
+        {
+         "x": -0.5,
+         "y": 0.4,
+         "dx": 0.35,
+         "dy": -0.2,
+         "label": "Storstad"
+        },
+        {
+         "x": 0.3,
+         "y": -0.3,
+         "dx": -0.1,
+         "dy": 0.15,
+         "label": "Empress",
+         "tone": "yellow"
+        }
+       ]
+      }
+     },
+     {
+      "on": "no",
+      "head": "1914:",
+      "hi": "NO RADAR",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "calendar",
+       "month": "May",
+       "year": 1914,
+       "day": 29
+      }
+     },
+     {
+      "on": "lights",
+      "head": "ONLY",
+      "hi": "LIGHTS",
+      "hi_tone": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "The collier Storstad hits the Empress of Ireland in the side. Water pours in below the waterline.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "slate",
+    "tag": "St. Lawrence",
+    "beats": [
+     {
+      "head": "STORSTAD",
+      "hi": "HITS",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "vehicle",
+       "vehicle": "liner",
+       "motion": "drift",
+       "y": 0.55,
+       "hole": {
+        "x": 0.1,
+        "y": 0.2,
+        "start": 0.4,
+        "label": "breach"
+       }
+      }
+     },
+     {
+      "on": "Water",
+      "head": "WATER",
+      "hi": "POURS IN",
+      "hi_tone": "ice"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "She is gone in fourteen minutes. Titanic took nearly three hours.",
+   "claim_ids": [
+    "c2",
+    "c3"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "navy",
+    "tag": "Empress, 1914",
+    "beats": [
+     {
+      "head": "14 MINUTES",
+      "tone": "red",
+      "graphic": {
+       "type": "clock",
+       "minutes": 14
+      }
+     },
+     {
+      "on": "Titanic",
+      "head": "VS TITANIC",
+      "graphic": {
+       "type": "bars",
+       "unit": "min",
+       "items": [
+        {
+         "label": "Titanic",
+         "value": 160,
+         "text": "2 h 40 min",
+         "tone": "grey"
+        },
+        {
+         "label": "Empress of Ireland",
+         "value": 14,
+         "text": "14 min",
+         "tone": "red"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Lusitania, nineteen fifteen. One torpedo, then a second blast. What caused it? Coal dust, or something in the cargo?",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "tag": "1915",
+    "beats": [
+     {
+      "head": "LUSITANIA",
+      "graphic": {
+       "type": "cards",
+       "items": [
+        {
+         "label": "Theory 1",
+         "text": "Coal dust"
+        },
+        {
+         "label": "Theory 2",
+         "text": "Boiler"
+        }
+       ]
+      }
+     },
+     {
+      "on": "second",
+      "head": "A SECOND",
+      "hi": "BLAST",
+      "hi_tone": "red",
+      "flash": true
+     },
+     {
+      "on": "Coal",
+      "head": "WHAT WAS IT?",
+      "graphic": {
+       "type": "cards",
+       "items": [
+        {
+         "label": "Theory 1",
+         "text": "Coal dust"
+        },
+        {
+         "label": "Theory 2",
+         "text": "Boiler"
+        },
+        {
+         "label": "Theory 3",
+         "text": "Munitions"
+        }
+       ],
+       "question": "Still debated"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

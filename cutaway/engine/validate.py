@@ -1,0 +1,943 @@
+"""Validación estricta de un episodio (episodes/<id>.json) antes de gastar voz o render.
+
+Devuelve una lista de errores legibles; un episodio solo se produce si la lista está vacía.
+Formato completo: cutaway/EPISODE_FORMAT.md.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+SPEC = json.loads((Path(__file__).resolve().parents[1] / "spec.json").read_text(encoding="utf-8"))
+LIM = SPEC["limits"]
+ID_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9-]{3,80}-en$")
+WORD_RE = re.compile(r"[A-Za-z0-9’'$%.,-]+")
+
+
+def words(text: str) -> list[str]:
+    """Mismo troceo que la alineación de subtítulos (text.split())."""
+    return text.split()
+
+
+def _pt(p, where: str, errs: list[str]) -> None:
+    if not (isinstance(p, (list, tuple)) and len(p) == 2 and all(isinstance(x, (int, float)) for x in p)):
+        errs.append(f"{where}: punto inválido {p!r} (se espera [x, y] normalizado)")
+    elif not (-0.3 <= p[0] <= 1.3 and -0.3 <= p[1] <= 1.3):
+        errs.append(f"{where}: punto {p} fuera del mundo (usa valores entre 0 y 1)")
+
+
+def _num_or_pair(v, where: str, errs: list[str]) -> None:
+    if v is None:
+        return
+    if isinstance(v, (int, float)):
+        return
+    if isinstance(v, list) and len(v) == 2 and all(isinstance(x, (int, float)) for x in v):
+        return
+    errs.append(f"{where}: se espera número o [desde, hasta], no {v!r}")
+
+
+def _world(v: dict, where: str, chars: set[str], errs: list[str]) -> None:
+    if v.get("sky", "day") not in SPEC["skies"]:
+        errs.append(f"{where}.sky: '{v.get('sky')}' no existe ({', '.join(SPEC['skies'])})")
+    mats = set(SPEC["materials"])
+    if "ground" in v:
+        g = v["ground"]
+        if not isinstance(g.get("y"), (int, float)):
+            errs.append(f"{where}.ground.y es obligatorio")
+        if g.get("material") not in mats and not str(g.get("material", "")).startswith("#"):
+            errs.append(f"{where}.ground.material '{g.get('material')}' no existe")
+        for i, p in enumerate(g.get("profile") or []):
+            _pt(p, f"{where}.ground.profile[{i}]", errs)
+    if "water" in v:
+        _num_or_pair(v["water"].get("y"), f"{where}.water.y", errs)
+    for i, s in enumerate(v.get("shapes") or []):
+        if s.get("material") not in mats and not str(s.get("material", "")).startswith("#"):
+            errs.append(f"{where}.shapes[{i}].material '{s.get('material')}' no existe")
+        if len(s.get("points") or []) < 3:
+            errs.append(f"{where}.shapes[{i}] necesita al menos 3 puntos")
+        for j, p in enumerate(s.get("points") or []):
+            _pt(p, f"{where}.shapes[{i}].points[{j}]", errs)
+    for i, tn in enumerate(v.get("tunnels") or []):
+        if len(tn.get("points") or []) < 2:
+            errs.append(f"{where}.tunnels[{i}] necesita al menos 2 puntos")
+        for j, p in enumerate(tn.get("points") or []):
+            _pt(p, f"{where}.tunnels[{i}].points[{j}]", errs)
+        if tn.get("material") and tn["material"] not in mats:
+            errs.append(f"{where}.tunnels[{i}].material '{tn['material']}' no existe")
+    if "mountain" in v:
+        if len(v["mountain"].get("points") or []) < 3:
+            errs.append(f"{where}.mountain necesita al menos 3 puntos")
+    if "building" in v:
+        b = v["building"]
+        if not (isinstance(b.get("floors"), int) and 1 <= b["floors"] <= 14):
+            errs.append(f"{where}.building.floors debe ser 1–14")
+    n_tun = len(v.get("tunnels") or [])
+    for i, a in enumerate(v.get("actors") or []):
+        w = f"{where}.actors[{i}]"
+        if a.get("mood") not in (None, "neutral", "fear", "shock", "pain", "relief", "determined"):
+            errs.append(f"{w}.mood: neutral|fear|shock|pain|relief|determined")
+        for j, q in enumerate(a.get("emote") or []):
+            if q.get("type") not in SPEC["emotes"] or not isinstance(q.get("at"), (int, float)):
+                errs.append(f"{w}.emote[{j}]: {{type ({', '.join(SPEC['emotes'])}), at (s), dur?}}")
+        for j, q in enumerate(a.get("say") or []):   # bocadillos: frases con fuente o exclamaciones genéricas; nunca citas inventadas
+            if not str(q.get("text", "")).strip() or len(str(q.get("text"))) > 40 or not isinstance(q.get("at"), (int, float)):
+                errs.append(f"{w}.say[{j}]: {{text ≤40 caracteres, at (s), dur?}}")
+        if a.get("character") not in chars:
+            errs.append(f"{w}.character '{a.get('character')}' no está en characters")
+        if a.get("pose") not in SPEC["poses"]:
+            errs.append(f"{w}.pose '{a.get('pose')}' no existe ({', '.join(SPEC['poses'])})")
+        if a.get("in") is not None:
+            vs = v.get("vehicles") or []
+            if not (isinstance(a["in"], int) and 0 <= a["in"] < len(vs)):
+                errs.append(f"{w}.in={a.get('in')} no existe (hay {len(vs)} vehículos)")
+        elif not (a.get("at") or a.get("path") or a.get("on_tunnel") is not None):
+            errs.append(f"{w}: indica at, path, on_tunnel o in")
+        if a.get("on_tunnel") is not None and not (isinstance(a["on_tunnel"], int) and 0 <= a["on_tunnel"] < n_tun):
+            errs.append(f"{w}.on_tunnel={a.get('on_tunnel')} no existe (hay {n_tun} túneles)")
+        if a.get("at"):
+            _pt(a["at"], f"{w}.at", errs)
+        for j, p in enumerate(a.get("path") or []):
+            _pt(p, f"{w}.path[{j}]", errs)
+        pr = a.get("progress")
+        if pr is not None and not (isinstance(pr, list) and len(pr) == 2 and all(0 <= x <= 1 for x in pr)):
+            errs.append(f"{w}.progress debe ser [a, b] entre 0 y 1")
+    for i, vh in enumerate(v.get("vehicles") or []):
+        w = f"{where}.vehicles[{i}]"
+        if vh.get("type") not in SPEC["vehicles"]:
+            errs.append(f"{w}.type '{vh.get('type')}' no existe ({', '.join(SPEC['vehicles'])})")
+        if vh.get("path"):
+            if not isinstance(vh["path"], list) or len(vh["path"]) < 2:
+                errs.append(f"{w}.path necesita al menos 2 puntos")
+            else:
+                for j, q in enumerate(vh["path"]):
+                    _pt(q, f"{w}.path[{j}]", errs)
+        for k in ("x", "y"):
+            if k not in vh and not vh.get("path"):
+                errs.append(f"{w}.{k} es obligatorio (o usa path)")
+            if k in vh:
+                _num_or_pair(vh.get(k), f"{w}.{k}", errs)
+        _num_or_pair(vh.get("tilt"), f"{w}.tilt", errs)
+    for i, p in enumerate(v.get("props") or []):
+        if p.get("type") not in SPEC["props"]:
+            errs.append(f"{where}.props[{i}].type '{p.get('type')}' no existe ({', '.join(SPEC['props'])})")
+        if p.get("at"):
+            _pt(p["at"], f"{where}.props[{i}].at", errs)
+        if p.get("type") == "lottie":
+            src = str(p.get("src") or "")
+            if not src.endswith(".json") or "/" in src or not (Path(__file__).resolve().parents[1] / "render" / "public" / "lottie" / src).is_file():
+                errs.append(f"{where}.props[{i}].src '{src}' no existe en cutaway/render/public/lottie/")
+    for i, f in enumerate(v.get("fx") or []):
+        if f.get("type") not in SPEC["fx"]:
+            errs.append(f"{where}.fx[{i}].type '{f.get('type')}' no existe ({', '.join(SPEC['fx'])})")
+    for i, c in enumerate(v.get("callouts") or []):
+        if len(str(c.get("text", ""))) > LIM["callout_chars"] or not c.get("text"):
+            errs.append(f"{where}.callouts[{i}].text vacío o de más de {LIM['callout_chars']} caracteres")
+        tg = c.get("target")
+        if tg is not None:
+            import re as _re
+            mm = _re.fullmatch(r"(vehicle|actor|prop|fx):(\d+)", str(tg))
+            lst = {"vehicle": "vehicles", "actor": "actors", "prop": "props", "fx": "fx"}
+            if not mm or int(mm.group(2)) >= len(v.get(lst[mm.group(1)]) or []):
+                errs.append(f"{where}.callouts[{i}].target '{tg}' no existe (vehicle:N, actor:N, prop:N o fx:N)")
+        if c.get("at") is not None or tg is None:
+            _pt(c.get("at"), f"{where}.callouts[{i}].at", errs)
+    cam = v.get("camera") or {}
+    for k in ("from", "to"):
+        if k in cam:
+            c = cam[k]
+            if not all(isinstance(c.get(x), (int, float)) for x in ("x", "y", "zoom")) or not (0.5 <= c.get("zoom", 1) <= 4):
+                errs.append(f"{where}.camera.{k} necesita x, y y zoom (0.5–4)")
+    fol = cam.get("follow")
+    if fol:
+        import re as _re
+        m = _re.fullmatch(r"vehicle:(\d+)", str(fol))
+        if m:
+            if int(m.group(1)) >= len(v.get("vehicles") or []):
+                errs.append(f"{where}.camera.follow '{fol}' no existe (hay {len(v.get('vehicles') or [])} vehículos)")
+        elif fol not in chars:
+            errs.append(f"{where}.camera.follow '{fol}' no es un personaje ni vehicle:N")
+    for i, h in enumerate(v.get("hud") or []):
+        if not h.get("label") or not isinstance(h.get("from"), (int, float)) or not isinstance(h.get("to"), (int, float)):
+            errs.append(f"{where}.hud[{i}] necesita label, from y to numéricos")
+
+
+def _map(v: dict, where: str, errs: list[str]) -> None:
+    bb = v.get("bbox")
+    if bb is not None and not (isinstance(bb, list) and len(bb) == 4 and bb[0] < bb[2] and bb[1] < bb[3]):
+        errs.append(f"{where}.bbox debe ser [lon0, lat0, lon1, lat1] con lon0<lon1 y lat0<lat1")
+    for i, p in enumerate(v.get("points") or []):
+        if not (-180 <= p.get("lon", 999) <= 180 and -90 <= p.get("lat", 999) <= 90):
+            errs.append(f"{where}.points[{i}] lon/lat fuera de rango")
+    r = v.get("route")
+    if r and (len(r.get("coords") or []) < 2):
+        errs.append(f"{where}.route necesita al menos 2 coordenadas")
+    if r and r.get("vehicle") and r["vehicle"] not in SPEC["vehicles"]:
+        errs.append(f"{where}.route.vehicle '{r['vehicle']}' no existe")
+
+
+def _card(v: dict, where: str, errs: list[str]) -> None:
+    if v.get("style") not in SPEC["card_styles"]:
+        errs.append(f"{where}.style '{v.get('style')}' no existe ({', '.join(SPEC['card_styles'])})")
+    if v.get("style") in ("timeline", "list", "compare") and not v.get("items"):
+        errs.append(f"{where}: el estilo {v.get('style')} necesita items")
+    if v.get("style") == "stat" and v.get("value") in (None, ""):
+        errs.append(f"{where}: el estilo stat necesita value")
+    for i, it in enumerate(v.get("items") or []):
+        if len(str(it.get("label", ""))) > LIM["card_label_chars"]:
+            errs.append(f"{where}.items[{i}].label supera {LIM['card_label_chars']} caracteres")
+    if len(v.get("items") or []) > 5:
+        errs.append(f"{where}: máximo 5 items")
+
+
+NUM_WORDS = {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen",
+             "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "sixty",
+             "seventy", "eighty", "ninety", "hundred", "thousand", "million", "billion", "half", "first", "last", "only"}
+HOOK_TYPES = ("ending_first", "question", "number", "contradiction", "stakes")
+
+
+def _hook(ep: dict, errs: list[str]) -> None:
+    """Gancho de los 3 primeros segundos (26-11-2026): obligatorio desde los episodios del 27-11-2026.
+    ending_first = el desenlace primero («7 of 7 survived») · question = pregunta imposible · number = cifra que impacta ·
+    contradiction = dos hechos que chocan («…but she told no one») · stakes = lo que está en juego y el reloj."""
+    h = ep.get("hook")
+    date = str(ep.get("episode_id", ""))[:10]
+    if h is None:
+        if date >= "2026-11-27":
+            errs.append(f"hook obligatorio: {{type: {'|'.join(HOOK_TYPES)}}} (ver «Ganchos» en EPISODE_FORMAT.md)")
+        return
+    t = h.get("type") if isinstance(h, dict) else None
+    if t not in HOOK_TYPES:
+        errs.append(f"hook.type '{t}' no existe ({', '.join(HOOK_TYPES)})")
+        return
+    s1 = ep["scenes"][0] if ep.get("scenes") else {}
+    nar = str(s1.get("narration", ""))
+    first = re.split(r"(?<=[.?!])\s+", nar.strip())[0] if nar.strip() else ""
+    ws = [_norm(w) for w in words(nar)]
+    n_first = len(words(first))
+    if n_first > 14:
+        errs.append(f"hook: la primera frase tiene {n_first} palabras (máximo 14: el gancho tiene que oírse en ~3 s)")
+    if len(ws) > 22:
+        errs.append(f"hook: la escena 1 tiene {len(ws)} palabras (máximo 22)")
+    has_num = any(w in NUM_WORDS or any(ch.isdigit() for ch in w) for w in [_norm(x) for x in words(first)])
+    if t == "question" and not first.endswith("?"):
+        errs.append("hook question: la primera frase debe ser una pregunta (terminar en ?)")
+    if t in ("number", "stakes") and not has_num:
+        errs.append(f"hook {t}: la primera frase necesita una cifra")
+    if t == "contradiction" and not ({"but", "yet", "except", "still", "never", "nobody", "no"} & set(ws)):
+        errs.append("hook contradiction: la escena 1 necesita el choque (but / yet / never / nobody…)")
+    if t == "ending_first":
+        last = set((ep["scenes"][-1] or {}).get("claim_ids") or [])
+        if not set(s1.get("claim_ids") or []) & (last | {c for s in ep["scenes"][-3:] for c in (s.get("claim_ids") or [])}):
+            errs.append("hook ending_first: la escena 1 debe adelantar un hecho del desenlace (comparte un claim con las últimas escenas)")
+    v = s1.get("visual") or {}
+    if v.get("kind") == "info":
+        b0 = (v.get("beats") or [{}])[0]
+        if b0.get("graphic") is None and not b0.get("pop") and not b0.get("flash"):
+            errs.append("hook: el primer beat necesita algo que se mueva ya en el fotograma 0 (graphic, pop o flash)")
+
+
+PLAN_RULES_FROM = "2026-12-03"
+STORY_RULES_FROM = "2026-12-02"
+
+
+VIRAL_RULES_FROM = "2026-12-03"
+MAX_WORDS = 175   # ≈ 58–60 s con la voz actual (Ralston: 165 palabras = 56 s)
+
+
+def _sentences(text: str) -> list[str]:
+    return [x.strip() for x in re.split(r"(?<=[.!?])\s+", str(text).strip()) if x.strip()]
+
+
+VARIETY_FROM = "2026-12-06"
+VARIETY_MAX_RUN = 2   # Luis, 5-12-2026: nunca 3 vídeos seguidos del mismo pilar ni del mismo estilo
+
+
+def _case_key(ep_id: str) -> str:
+    return re.sub(r"-\d{2}-[a-z]{2}$", "", ep_id[11:])
+
+
+def previous_videos(ep_id: str, n: int = VARIETY_MAX_RUN) -> list[dict]:
+    """Los n vídeos anteriores (por fecha e id; las partes de un mismo caso cuentan como un vídeo), leídos de episodes/*.json."""
+    root = Path(__file__).resolve().parents[2] / "episodes"
+    out, seen = [], {_case_key(ep_id)}
+    for f in sorted(root.glob("20*.json"), reverse=True):
+        if f.stem >= ep_id:
+            continue
+        key = _case_key(f.stem)
+        if key in seen:
+            continue
+        seen.add(key)
+        try:
+            e = json.loads(f.read_text())
+        except ValueError:
+            continue
+        out.append({"id": f.stem, "style": e.get("style", "cutaway"), "pillar": e.get("pillar")})
+        if len(out) == n:
+            break
+    return out
+
+
+def _variety_rules(ep: dict, errs: list[str]) -> None:
+    """Luis (5-12-2026): el estilo depende del vídeo y cada vídeo prueba cosas distintas; nunca 3 seguidos del mismo tema (pilar)
+    ni del mismo estilo. Además cada episodio dice qué prueba (`experiment`) para poder medirlo en `learn`."""
+    eid = str(ep.get("episode_id", ""))
+    if eid[:10] < VARIETY_FROM:
+        return
+    prev = previous_videos(eid)
+    if len(prev) == VARIETY_MAX_RUN:
+        style = ep.get("style", "cutaway")
+        if all(p["style"] == style for p in prev):
+            errs.append(f"variedad: serían 3 vídeos seguidos en estilo '{style}' ({', '.join(p['id'] for p in prev)}); elige otro estilo")
+        if ep.get("pillar") and all(p["pillar"] == ep.get("pillar") for p in prev):
+            errs.append(f"variedad: serían 3 vídeos seguidos del pilar '{ep.get('pillar')}'; elige otro tema")
+    if not (isinstance(ep.get("experiment"), str) and 8 <= len(ep["experiment"]) <= 140):
+        errs.append("experiment: qué prueba este vídeo frente a los anteriores (8–140 caracteres), p. ej. «gancho ending_first + titular fijo en corte»")
+
+
+HOOK_HEADER_FROM = "2026-12-06"
+HOOK_HEADER_MAX = 24
+
+
+def hook_header(ep: dict) -> dict | None:
+    """Gancho fijo arriba (5-12-2026): {text, hi?} si el episodio lo lleva y su primera escena no trae ya titular propio
+    (inv/info tienen titular por beat)."""
+    h = ep.get("hook") or {}
+    if not h.get("header"):
+        return None
+    first = ((ep.get("scenes") or [{}])[0].get("visual") or {}).get("kind")
+    if first in ("inv", "info") and not h.get("header_always"):
+        return None
+    return {"text": h["header"], "hi": h.get("header_hi")}
+
+
+def _hook_header_rules(ep: dict, errs: list[str]) -> None:
+    """Gancho fijo arriba, obligatorio desde el 6-12-2026 en vídeos cuya primera escena no tiene titular (corte transversal):
+    el primer fotograma tiene que decir qué desastre es sin sonido (TikTok: mediana ~4 s vistos; primer fotograma sin contexto)."""
+    h = ep.get("hook") or {}
+    first = ((ep.get("scenes") or [{}])[0].get("visual") or {}).get("kind")
+    needs = str(ep.get("episode_id", ""))[:10] >= HOOK_HEADER_FROM and first not in ("inv", "info")
+    if needs and not h.get("header"):
+        errs.append("hook.header obligatorio (gancho fijo arriba, ≤24 caracteres; hook.header_hi opcional en rojo): "
+                    "el suceso físico que se ve, p. ej. «50-FT WAVE OF MOLASSES» + «HITS BOSTON»")
+    claims = " ".join(c.get("text", "") for c in ep.get("claims", [])).lower()
+    for k in ("header", "header_hi"):
+        t = h.get(k)
+        if t is None:
+            continue
+        if not isinstance(t, str) or not t.strip() or len(t) > HOOK_HEADER_MAX:
+            errs.append(f"hook.{k}: texto de 1–{HOOK_HEADER_MAX} caracteres")
+            continue
+        if t.rstrip().endswith("?"):
+            errs.append(f"hook.{k}: no puede ser una pregunta (muestra el desastre pasando)")
+        for num in re.findall(r"\d[\d,.]*", t):
+            if num.replace(",", "") not in claims.replace(",", ""):
+                errs.append(f"hook.{k}: la cifra {num} no aparece en ninguna claim")
+
+
+def _viral_rules(ep: dict, errs: list[str]) -> None:
+    """Normas de viralidad (análisis de 19 vídeos, 3-12-2026), obligatorias desde el 3-12-2026:
+    a) TikTok decide en 1–2 s (todos los vídeos se abandonan a los 4–8 s): la primera frase es el desastre ocurriendo, ≤10 palabras
+       y no es una pregunta (el gancho `question` ya no vale);
+    b) casi nadie comenta (9 comentarios en 19 vídeos): la última frase del vídeo es una pregunta dicha en voz alta (sale en subtítulos);
+    c) duración 50–60 s: como mucho MAX_WORDS palabras de narración."""
+    if str(ep.get("episode_id", ""))[:10] < VIRAL_RULES_FROM:
+        return
+    sc = ep.get("scenes") or []
+    if not sc:
+        return
+    first = (_sentences(sc[0].get("narration", "")) or [""])[0]
+    if len(words(first)) > 10:
+        errs.append(f"viral a (TikTok, 1–2 s): la primera frase tiene {len(words(first))} palabras; máximo 10 y tiene que ser el desastre pasando")
+    if first.endswith("?") or (ep.get("hook") or {}).get("type") == "question":
+        errs.append("viral a: no empezar con una pregunta: la primera frase muestra el desastre ocurriendo")
+    last = (_sentences(sc[-1].get("narration", "")) or [""])[-1]
+    if not last.endswith("?"):
+        errs.append("viral b (comentarios): la última frase de la última escena debe ser una pregunta de opinión o dilema, dicha en voz alta")
+    elif len(words(last)) > 16:
+        errs.append("viral b: la pregunta final debe ser corta (≤16 palabras)")
+    total = sum(len(words(s.get("narration", ""))) for s in sc)
+    if total > MAX_WORDS:
+        errs.append(f"viral c (duración): {total} palabras de narración; máximo {MAX_WORDS} (≈60 s)")
+
+
+def _story_rules(ep: dict, errs: list[str]) -> None:
+    """Tres reglas de historia (Luis, 1-12-2026, de un análisis de 39 mil vs 3 millones de vistas), obligatorias desde el 2-12-2026:
+    1) en los primeros 5 s pasa algo con riesgo (no un plano quieto); 2) hay un protagonista con nombre y una meta, presentado en las
+    2 primeras escenas; 3) se promete algo en los primeros ~10 s y la respuesta no se da hasta las 2 últimas escenas (reveal)."""
+    if str(ep.get("episode_id", ""))[:10] < STORY_RULES_FROM:
+        return
+    sc = ep.get("scenes") or []
+    if len(sc) < 3:
+        return
+    n = len(sc)
+    nar = [" " + _plain(s.get("narration", "")) + " " for s in sc]
+    # 1) acción en los primeros 5 s
+    v = sc[0].get("visual") or {}
+    k = v.get("kind")
+    moving = (k == "world" and (v.get("fx") or any(a.get("action") or a.get("emote") for a in v.get("actors") or [])))\
+        or (k == "inv" and (v.get("alert") or v.get("sky") == "storm" or v.get("lost") is not None or any(b.get("flash") for b in v.get("beats") or [])))\
+        or (k == "info" and (v.get("beats") or [{}])[0].get("graphic") is not None)\
+        or k == "map"
+    if not moving:
+        errs.append("regla 1 (primeros 5 s): la escena 1 debe mostrar algo pasando con riesgo (world: fx o actor con action/emote; "
+                    "inv: alert, storm, lost o flash; info: graphic en el primer beat)")
+    # 2) protagonista
+    pr = ep.get("protagonist")
+    if not isinstance(pr, dict) or not pr.get("name") or not pr.get("goal"):
+        errs.append("regla 2: falta protagonist {name, goal} — a quién le pasa (persona o grupo con nombre) y qué quiere o arriesga")
+    else:
+        toks = [w for w in _plain(pr["name"]).split() if len(w) >= 3]
+        def said(i: int) -> bool:
+            return any(f" {w} " in nar[i] for w in toks)
+        if not toks or not (said(0) or said(1)):
+            errs.append(f"regla 2: el protagonista «{pr['name']}» debe nombrarse en la narración de las 2 primeras escenas")
+        if not (said(n - 1) or said(n - 2)):
+            errs.append(f"regla 2: el protagonista «{pr['name']}» debe volver en las 2 últimas escenas (cómo acaba para él)")
+    # 3) promesa al principio, respuesta al final
+    pm = ep.get("promise")
+    if not isinstance(pm, dict) or not pm.get("line") or not pm.get("payoff"):
+        errs.append("regla 3: falta promise {line, payoff} — la pregunta o promesa de los primeros 10 s y la escena que la responde")
+        return
+    line = _plain(pm["line"])
+    head = " ".join(_plain(s.get("narration", "")) for s in sc[:2])
+    pos = head.find(line)
+    if not line or pos < 0:
+        errs.append("regla 3: promise.line debe estar, tal cual, en la narración de las 2 primeras escenas")
+    elif len(head[: pos + len(line)].split()) > 32:
+        errs.append("regla 3: la promesa debe oírse en los primeros ~10 s (≤32 palabras desde el inicio)")
+    ids = [s.get("id") for s in sc]
+    if pm["payoff"] not in ids:
+        errs.append(f"regla 3: promise.payoff '{pm['payoff']}' no es una escena")
+        return
+    j = ids.index(pm["payoff"])
+    if j < n - 2:
+        errs.append("regla 3: la respuesta (promise.payoff) debe estar en una de las 2 últimas escenas")
+    if not sc[j].get("reveal"):
+        errs.append("regla 3: la escena de la respuesta debe llevar reveal: true")
+    before = {c for s in sc[:j] for c in (s.get("claim_ids") or [])}
+    if set(sc[j].get("claim_ids") or []) <= before:
+        errs.append("regla 3: la escena de la respuesta debe traer al menos un dato nuevo (un claim que no salga antes): no des la respuesta antes")
+
+
+def _norm(w: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", w.lower())
+
+
+def beat_word_indices(narration: str, beats: list[dict]) -> list[int | None]:
+    """Índice de palabra (dentro de la escena) donde arranca cada beat de una escena info; None si `on` no aparece.
+    Se busca en orden: cada beat a partir de la palabra siguiente al anterior. El primer beat siempre es 0."""
+    ws = [_norm(w) for w in words(narration)]
+    out: list[int | None] = []
+    pos = 0
+    for k, b in enumerate(beats):
+        if k == 0:
+            out.append(0)
+            continue
+        target = [_norm(w) for w in words(str(b.get("on") or ""))]
+        found = None
+        if target:
+            for j in range(pos, len(ws) - len(target) + 1):
+                if ws[j:j + len(target)] == target:
+                    found = j
+                    break
+        out.append(found)
+        if found is not None:
+            pos = found + 1
+    return out
+
+
+def _info_graphic(g: dict, where: str, errs: list[str]) -> None:
+    t = g.get("type")
+    if t not in SPEC["info_graphics"]:
+        errs.append(f"{where}.type '{t}' no existe ({', '.join(SPEC['info_graphics'])})")
+        return
+    for k in ("tone", "unit_tone", "b_tone"):
+        if k in g and g[k] not in SPEC["info_tones"]:
+            errs.append(f"{where}.{k} '{g[k]}' no existe ({', '.join(SPEC['info_tones'])})")
+    if t == "vehicle":
+        if g.get("vehicle") not in SPEC["vehicles"]:
+            errs.append(f"{where}.vehicle '{g.get('vehicle')}' no existe")
+        if g.get("motion", "still") not in SPEC["info_motions"]:
+            errs.append(f"{where}.motion '{g.get('motion')}' no existe ({', '.join(SPEC['info_motions'])})")
+    elif t == "map":
+        bb = g.get("bbox")
+        if not (isinstance(bb, list) and len(bb) == 4 and bb[0] < bb[2] and bb[1] < bb[3]):
+            errs.append(f"{where}.bbox obligatorio: [lon0, lat0, lon1, lat1] con lon0<lon1 y lat0<lat1")
+        for i, r in enumerate(g.get("routes") or ([g["route"]] if g.get("route") else [])):
+            if len(r.get("coords") or []) < 2:
+                errs.append(f"{where}.routes[{i}] necesita al menos 2 coordenadas")
+        ll = lambda q: isinstance(q, (list, tuple)) and len(q) == 2 and -180 <= q[0] <= 180 and -90 <= q[1] <= 90
+        for key in ("points", "blasts", "tokens", "storms"):
+            for i, p in enumerate(g.get(key) or []):
+                if not ll([p.get("lon", 999), p.get("lat", 999)]):
+                    errs.append(f"{where}.{key}[{i}] lon/lat fuera de rango")
+        for i, a in enumerate(g.get("arrows") or []):
+            if not (ll(a.get("from")) and ll(a.get("to"))):
+                errs.append(f"{where}.arrows[{i}]: from y to = [lon, lat]")
+        for i, f in enumerate(g.get("fills") or []):
+            if not f.get("country") or (f.get("tone") not in (None, *SPEC["info_fills"]) and not re.match(r"^#[0-9a-fA-F]{6}$", str(f.get("color", "")))):
+                errs.append(f"{where}.fills[{i}]: country + tone ({', '.join(SPEC['info_fills'])}) o color #RRGGBB")
+        for i, f in enumerate(g.get("faces") or []):
+            if not f.get("country") or f.get("mood", "neutral") not in ("angry", "worried", "happy", "neutral"):
+                errs.append(f"{where}.faces[{i}]: country + mood angry|worried|happy|neutral")
+    elif t == "icons":
+        n = g.get("n")
+        if not (isinstance(n, int) and 1 <= n <= 400):
+            errs.append(f"{where}.n debe ser un entero entre 1 y 400")
+        if g.get("icon", "person") not in SPEC["info_icons"]:
+            errs.append(f"{where}.icon '{g.get('icon')}' no existe ({', '.join(SPEC['info_icons'])})")
+        if isinstance(n, int) and not 0 <= int(g.get("filled", n)) + int(g.get("lost", 0)) <= n + int(g.get("lost", 0)):
+            errs.append(f"{where}: filled fuera de rango")
+    elif t == "counter":
+        if not isinstance(g.get("to"), (int, float)):
+            errs.append(f"{where}.to (número) obligatorio")
+    elif t == "versus":
+        if not g.get("a") or not g.get("b"):
+            errs.append(f"{where}: versus necesita a (rumor/creencia) y b (lo que pasó)")
+    elif t == "timeline":
+        its = g.get("items") or []
+        if not 1 <= len(its) <= 5:
+            errs.append(f"{where}.items: entre 1 y 5")
+    elif t == "chapter":
+        if g.get("n") in (None, ""):
+            errs.append(f"{where}.n (número del capítulo) obligatorio")
+    elif t == "radar":
+        bl = g.get("blips") or []
+        if not 1 <= len(bl) <= 6:
+            errs.append(f"{where}.blips: entre 1 y 6 ecos")
+        for i, b in enumerate(bl):
+            for k in ("x", "y"):
+                if not isinstance(b.get(k, 0), (int, float)) or abs(b.get(k, 0)) > 1:
+                    errs.append(f"{where}.blips[{i}].{k} entre -1 y 1 (relativo al centro)")
+    elif t == "bars":
+        its = g.get("items") or []
+        if not 2 <= len(its) <= 4:
+            errs.append(f"{where}.items: entre 2 y 4 barras")
+        for i, it in enumerate(its):
+            if not isinstance(it.get("value"), (int, float)) or it["value"] < 0:
+                errs.append(f"{where}.items[{i}].value: número ≥ 0 (proporción real, con fuente)")
+    elif t == "clock":
+        if not isinstance(g.get("minutes"), (int, float)) or not 0 < g["minutes"] <= 60:
+            errs.append(f"{where}.minutes: número entre 0 y 60")
+    elif t == "calendar":
+        if not g.get("month") or not g.get("year"):
+            errs.append(f"{where}: calendar necesita month y year")
+    elif t == "cards":
+        its = g.get("items") or []
+        if not 1 <= len(its) <= 3:
+            errs.append(f"{where}.items: entre 1 y 3 tarjetas")
+        for k in ("pick",):
+            if k in g and not (isinstance(g[k], int) and 0 <= g[k] < len(its)):
+                errs.append(f"{where}.pick: índice de una tarjeta")
+    elif t == "globe":
+        if not (isinstance(g.get("lon"), (int, float)) and isinstance(g.get("lat"), (int, float)) and -180 <= g["lon"] <= 180 and -90 <= g["lat"] <= 90):
+            errs.append(f"{where}: globe necesita lon y lat del lugar")
+        if not 1 <= float(g.get("zoom", 9)) <= 40:
+            errs.append(f"{where}.zoom entre 1 y 40")
+    elif t == "photo":
+        from .photos import host_ok, license_ok
+        if not host_ok(str(g.get("url", ""))):
+            errs.append(f"{where}.url: solo https de fuentes con licencia clara (Wikimedia Commons, NASA, NOAA, NTSB, LOC, DVIDS, .mil/.gov de EE. UU.)")
+        if not license_ok(g.get("license", "")):
+            errs.append(f"{where}.license: Public domain, CC0, CC BY o CC BY-SA (comprobada en la página de la foto)")
+        if not str(g.get("credit", "")).strip():
+            errs.append(f"{where}.credit obligatorio (autor/organismo tal como lo pide la licencia)")
+    elif t == "cockpit":
+        if g.get("view", "sky") not in ("sky", "night", "storm", "sea", "ground") or len(g.get("alarms") or []) > 3 \
+                or not all(isinstance(x, (int, float)) and 0 <= x <= 1 for x in (g.get("throttles") or [0])):
+            errs.append(f"{where}: cockpit {{view sky|night|storm|sea|ground, bank, pitch, alarms ≤3 (textos reales del avión), throttles 0–1, stall?, shake?}}")
+    elif t == "descent":
+        if not isinstance(g.get("to"), (int, float)) or g.get("object", "cage") not in ("cage", "diver", "sub"):
+            errs.append(f"{where}: descent necesita to (número) y object cage|diver|sub")
+    elif t == "scale_stack":
+        ref = g.get("ref") or {}
+        if not isinstance(g.get("value"), (int, float)) or not isinstance(ref.get("value"), (int, float)) or ref["value"] <= 0 \
+                or ref.get("icon", "tower") not in ("tower", "building", "person", "bus") or not 0 < g["value"] / ref["value"] <= 30:
+            errs.append(f"{where}: scale_stack necesita value y ref {{label, value>0, icon tower|building|person|bus}}, con value/ref ≤ 30")
+    elif t == "thermo":
+        if not isinstance(g.get("to"), (int, float)):
+            errs.append(f"{where}.to (temperatura con fuente) obligatorio")
+    elif t == "flow":
+        if not 1 <= int(g.get("pipes", 2)) <= 3:
+            errs.append(f"{where}.pipes: entre 1 y 3")
+    elif t == "lens":
+        if g.get("subject", "worm") not in ("worm", "bacteria", "crack", "text") or (g.get("subject") == "text" and not g.get("text")):
+            errs.append(f"{where}.subject: worm|bacteria|crack|text (text necesita text)")
+    elif t == "chart":
+        pts = g.get("points") or []
+        if not (2 <= len(pts) <= 12 and all(isinstance(x, (int, float)) for x in pts)):
+            errs.append(f"{where}.points: entre 2 y 12 números (datos con fuente)")
+    elif t == "section":
+        ls = g.get("layers") or []
+        if not 1 <= len(ls) <= 5:
+            errs.append(f"{where}.layers: entre 1 y 5")
+        for i, l in enumerate(ls):
+            if l.get("material") not in SPEC["info_layers"] and not re.match(r"^#[0-9a-fA-F]{6}$", str(l.get("color", ""))):
+                errs.append(f"{where}.layers[{i}]: material ({', '.join(SPEC['info_layers'])}) o color #RRGGBB")
+
+
+def _info(v: dict, narration: str, where: str, errs: list[str]) -> None:
+    beats = v.get("beats")
+    if not isinstance(beats, list) or not beats:
+        errs.append(f"{where}.beats: lista obligatoria (al menos 1 beat)")
+        return
+    if len(beats) > LIM["info_max_beats"]:
+        errs.append(f"{where}: máximo {LIM['info_max_beats']} beats por escena")
+    for k in ("bg",):
+        if k in v and v[k] not in SPEC["info_backgrounds"]:
+            errs.append(f"{where}.bg '{v[k]}' no existe ({', '.join(SPEC['info_backgrounds'])})")
+    if len(str(v.get("tag", ""))) > LIM["info_tag_chars"]:
+        errs.append(f"{where}.tag supera {LIM['info_tag_chars']} caracteres")
+    idx = beat_word_indices(narration, beats)
+    n = len(words(narration))
+    marks = [i for i in idx if i is not None] + [n]
+    for k, b in enumerate(beats):
+        w = f"{where}.beats[{k}]"
+        if k > 0 and idx[k] is None:
+            errs.append(f"{w}.on '{b.get('on')}' no aparece en la narración de la escena después del beat anterior")
+        if not (b.get("head") or b.get("hi") or b.get("pre")):
+            errs.append(f"{w}: necesita head (o hi/pre): el titular cuenta la historia")
+        for f, lim in (("head", "info_head_chars"), ("hi", "info_head_chars"), ("pre", "info_head_chars"), ("sub", "info_sub_chars"), ("note", "info_sub_chars"), ("tag", "info_tag_chars")):
+            if len(str(b.get(f) or "")) > LIM[lim]:
+                errs.append(f"{w}.{f} supera {LIM[lim]} caracteres")
+        for f in ("tone", "hi_tone", "note_tone"):
+            if f in b and b[f] not in SPEC["info_tones"]:
+                errs.append(f"{w}.{f} '{b[f]}' no existe ({', '.join(SPEC['info_tones'])})")
+        if "pause" in b and not (isinstance(b["pause"], (int, float)) and 0 <= b["pause"] <= 0.8):
+            errs.append(f"{w}.pause: segundos entre 0 y 0,8")
+        if b.get("pop") not in (None, "?", "!", "?!"):
+            errs.append(f"{w}.pop: ?, ! o ?!")
+        if "bg" in b and b["bg"] not in SPEC["info_backgrounds"]:
+            errs.append(f"{w}.bg '{b['bg']}' no existe")
+        g = b.get("graphic")
+        for j, gg in enumerate(g if isinstance(g, list) else ([g] if g else [])):
+            _info_graphic(gg, f"{w}.graphic" + (f"[{j}]" if isinstance(g, list) else ""), errs)
+    if beats and beats[0].get("graphic") is None and "graphic" not in beats[0]:
+        pass   # un titular solo sobre fondo es válido
+    # ritmo de la referencia: el titular cambia cada 2–3 s → como mucho ~14 palabras entre cambios
+    good = [i for i in idx if i is not None]
+    for a, b in zip(good, good[1:] + [n]):
+        if b - a > LIM["info_beat_words"]:
+            errs.append(f"{where}: {b - a} palabras sin cambiar de titular (máximo {LIM['info_beat_words']}; añade un beat)")
+            break
+
+
+def _plain(s: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", " ", str(s).lower())).strip()
+
+
+def _inv_screen(sc: dict, claim_text: str, where: str, errs: list[str]) -> None:
+    t = sc.get("type")
+    if t not in SPEC["inv_screens"]:
+        errs.append(f"{where}.type '{t}' no existe ({', '.join(SPEC['inv_screens'])})")
+        return
+    if t == "transcript":
+        lines = sc.get("lines") or []
+        if not 1 <= len(lines) <= LIM["inv_lines"]:
+            errs.append(f"{where}.lines: entre 1 y {LIM['inv_lines']} líneas")
+        for i, l in enumerate(lines):
+            if not l.get("who") or not l.get("text"):
+                errs.append(f"{where}.lines[{i}]: who y text obligatorios")
+            elif len(l["text"]) > LIM["inv_line_chars"]:
+                errs.append(f"{where}.lines[{i}].text supera {LIM['inv_line_chars']} caracteres")
+            # nada de transcripciones inventadas: cada frase debe estar, tal cual, en una afirmación con fuente de la escena
+            elif _plain(l["text"]).strip(". ") not in claim_text:
+                errs.append(f"{where}.lines[{i}].text no aparece en las claims de la escena (solo transcripciones con fuente)")
+    elif t == "news":
+        if not sc.get("headline") or len(sc["headline"]) > LIM["inv_headline_chars"]:
+            errs.append(f"{where}.headline obligatorio (≤{LIM['inv_headline_chars']} caracteres)")
+        if len(str(sc.get("body", ""))) > 260:
+            errs.append(f"{where}.body supera 260 caracteres")
+    elif t == "report":
+        if not sc.get("agency") or not sc.get("title"):
+            errs.append(f"{where}: agency y title obligatorios (organismo real del informe citado)")
+        lines = sc.get("lines") or []
+        if not 1 <= len(lines) <= LIM["inv_lines"]:
+            errs.append(f"{where}.lines: entre 1 y {LIM['inv_lines']} líneas")
+        for i in sc.get("hl") or []:
+            if not (isinstance(i, int) and 0 <= i < len(lines)):
+                errs.append(f"{where}.hl: índices de lines")
+        for i, l in enumerate(lines):
+            if len(str(l)) > LIM["inv_line_chars"]:
+                errs.append(f"{where}.lines[{i}] supera {LIM['inv_line_chars']} caracteres")
+            elif _plain(l) not in claim_text:   # un informe en pantalla parece cita: cada línea, tal cual, en una claim con fuente
+                errs.append(f"{where}.lines[{i}] no aparece en las claims de la escena (el informe solo muestra texto con fuente)")
+    elif t == "file":
+        if not sc.get("title") or not 1 <= len(sc.get("fields") or []) <= 4:
+            errs.append(f"{where}: title y 1–4 fields {{k, v}}")
+        if sc.get("icon", "plane") not in SPEC["inv_icons"]:
+            errs.append(f"{where}.icon '{sc.get('icon')}' no existe ({', '.join(SPEC['inv_icons'])})")
+        if len(str(sc.get("stamp", ""))) > 12:
+            errs.append(f"{where}.stamp supera 12 caracteres")
+
+
+def _inv(v: dict, narration: str, claim_text: str, framing: bool, where: str, errs: list[str]) -> None:
+    if v.get("set") not in SPEC["inv_sets"]:
+        errs.append(f"{where}.set '{v.get('set')}' no existe ({', '.join(SPEC['inv_sets'])})")
+    for k, opts in (("sky", "inv_skies"), ("cam", "inv_cams")):
+        if k in v and v[k] not in SPEC[opts]:
+            errs.append(f"{where}.{k} '{v[k]}' no existe ({', '.join(SPEC[opts])})")
+    lv = v.get("level")
+    if lv is not None and not (isinstance(lv, list) and len(lv) == 2 and all(isinstance(x, (int, float)) and 0 <= x <= 1 for x in lv)):
+        errs.append(f"{where}.level: [inicio, fin] entre 0 y 1 (solo set mine)")
+    for f, only in (("level", "mine"), ("air", "mine"), ("breach", "mine"), ("capsule", "drillsite"), ("landing", "ditching"), ("rescue", "ditching")):
+        if f in v and v.get("set") != only:
+            errs.append(f"{where}.{f} solo vale para set {only}")
+    if "lost" in v and not isinstance(v["lost"], (int, float)):
+        errs.append(f"{where}.lost: segundos desde el inicio de la escena")
+    beats = v.get("beats")
+    if not isinstance(beats, list) or not beats:
+        errs.append(f"{where}.beats: lista obligatoria (al menos 1 beat)")
+        return
+    if len(beats) > LIM["inv_max_beats"]:
+        errs.append(f"{where}: máximo {LIM['inv_max_beats']} beats por escena")
+    idx = beat_word_indices(narration, beats)
+    n = len(words(narration))
+    for k, b in enumerate(beats):
+        w = f"{where}.beats[{k}]"
+        if k > 0 and idx[k] is None:
+            errs.append(f"{w}.on '{b.get('on')}' no aparece en la narración de la escena después del beat anterior")
+        for f in ("head", "hi"):
+            if len(str(b.get(f) or "")) > LIM["inv_head_chars"]:
+                errs.append(f"{w}.{f} supera {LIM['inv_head_chars']} caracteres")
+        for f in ("tone", "hi_tone"):
+            if f in b and b[f] not in SPEC["inv_tones"]:
+                errs.append(f"{w}.{f} '{b[f]}' no existe ({', '.join(SPEC['inv_tones'])})")
+        if "date" in b and (not isinstance(b["date"], dict) or not b["date"].get("big") or len(str(b["date"]["big"])) > 10 or len(str(b["date"].get("small", ""))) > 24):
+            errs.append(f"{w}.date: {{big ≤10, small ≤24}}")
+        sc = b.get("screen")
+        if sc:
+            if framing:
+                errs.append(f"{w}.screen: una escena framing (sin claims) no puede mostrar pruebas")
+            _inv_screen(sc, claim_text, f"{w}.screen", errs)
+    good = [i for i in idx if i is not None]
+    for a, b in zip(good, good[1:] + [n]):
+        if b - a > LIM["inv_beat_words"]:
+            errs.append(f"{where}: {b - a} palabras sin cambiar de titular o pantalla (máximo {LIM['inv_beat_words']}; añade un beat)")
+            break
+
+
+def _common(v: dict, where: str, errs: list[str]) -> None:
+    """Transición y sonidos explícitos (cualquier tipo de escena)."""
+    if v.get("transition", "fade") not in SPEC["transitions"]:
+        errs.append(f"{where}.transition '{v.get('transition')}' no existe ({', '.join(SPEC['transitions'])})")
+    for i, snd in enumerate(v.get("sounds") or []):
+        w = f"{where}.sounds[{i}]"
+        if snd.get("type") not in SPEC["sounds"]:
+            errs.append(f"{w}.type '{snd.get('type')}' no existe ({', '.join(SPEC['sounds'])})")
+        if snd.get("params") is not None and (not isinstance(snd["params"], list) or len(snd["params"]) > 21
+                                              or not all(x is None or isinstance(x, (int, float)) for x in snd["params"])):
+            errs.append(f"{w}.params: lista de hasta 21 números de ZzFX")
+        for k in ("start", "end", "gain", "pan"):
+            if k in snd and not isinstance(snd[k], (int, float)):
+                errs.append(f"{w}.{k} debe ser un número")
+    for i, a in enumerate(v.get("actors") or []):
+        if "crowd" in a and not (isinstance(a["crowd"], int) and 1 <= a["crowd"] <= 40):
+            errs.append(f"{where}.actors[{i}].crowd debe ser un entero entre 1 y 40")
+    for i, h in enumerate(v.get("hud") or []):
+        if h.get("format", "number") not in ("number", "clock"):
+            errs.append(f"{where}.hud[{i}].format debe ser number o clock")
+
+
+# Objetos que son dibujos 2D del decorado (no rótulos ni cifras): en un vídeo con escenarios 3D tienen que ser 3D (Luis, 11-12-2026).
+FLAT_OBJECTS = {"fire_river", "rocket", "shark", "gull"}
+
+
+def _toon_rules(ep: dict, errs: list[str]) -> None:
+    """Escenarios 3D de dibujos (bg toon_*): todo el vídeo en 3D, sin mezclar fondos planos ni objetos 2D del decorado.
+    Luis, 11-12-2026: «al principio la habitación está en 2D, la cuna está en 2D… deberían ser normas aplicadas»."""
+    bgs, flat = [], []
+    for i, sc in enumerate(ep["scenes"]):
+        v = sc.get("visual", {})
+        if v.get("kind") != "info":
+            continue
+        bgs.append((i, v.get("bg", "")))
+        for b in v.get("beats", []):
+            bgs.append((i, b.get("bg", v.get("bg", ""))))
+            gs = b.get("graphic") or []
+            for g in gs if isinstance(gs, list) else [gs]:
+                if isinstance(g, dict) and g.get("type") in FLAT_OBJECTS:
+                    flat.append((i, g["type"]))
+                if isinstance(g, dict) and g.get("type") == "mascot" and g.get("pose") == "sit" and str(b.get("bg", v.get("bg", ""))).startswith("toon_"):
+                    flat.append((i, "sentado sin asiento 3D (flotaría): de pie"))
+    if not any(str(b).startswith("toon_") for _, b in bgs):
+        return
+    for i, b in bgs:
+        if not str(b).startswith("toon_"):
+            errs.append(f"scenes[{i}]: fondo «{b}» plano en un vídeo con escenarios 3D (todo el vídeo en toon_*)")
+            break
+    for i, t in flat:
+        errs.append(f"scenes[{i}]: objeto 2D «{t}» en un vídeo con escenarios 3D (tiene que estar en el escenario 3D)")
+
+
+def _humor_rules(ep: dict, errs: list[str]) -> None:
+    """Humor de Earl (Luis, 11-12-2026, referencia @elrizoloco): de tú al espectador, corto, cortes secos, subtítulos karaoke."""
+    if ep.get("format") != "humor":
+        return
+    first = re.split(r"(?<=[.!?])\s+", ep["scenes"][0]["narration"].strip())[0].lower()
+    if not re.search(r"\byou('re|'ve|'d|'ll)?\b|\byour\b", first):
+        errs.append("humor: la primera frase le habla al espectador de tú («you…», «if you…»)")
+    n = sum(len(s["narration"].split()) for s in ep["scenes"])
+    if not 55 <= n <= 100:
+        errs.append(f"humor: {n} palabras; entre 55 y 100 (20–32 s como el Short de referencia)")
+    for i, sc in enumerate(ep["scenes"][1:], 1):
+        if sc.get("visual", {}).get("transition", "cut") != "cut":
+            errs.append(f"scenes[{i}]: humor con cortes secos entre escenas (transition: cut)")
+    if not 2 <= len(ep.get("claims", [])) <= 3:
+        errs.append("humor: incluye de dos a tres datos comprobables")
+    for i, sc in enumerate(ep["scenes"]):
+        visual = sc.get("visual", {})
+        if visual.get("kind") != "info" or not str(visual.get("bg", "")).startswith("toon_"):
+            errs.append(f"scenes[{i}]: el humor requiere escenario 3D toon")
+        for beat in visual.get("beats", []):
+            value = beat.get("graphic") or []
+            graphics = value if isinstance(value, list) else [value]
+            for graphic in graphics:
+                if isinstance(graphic, dict) and graphic.get("type") == "mascot":
+                    if graphic.get("who") == "earl" or graphic.get("look") != "3d":
+                        errs.append(f"scenes[{i}]: usa el personaje propio de ORYNAX en 3D")
+    if ep.get("captions_style") != "karaoke":
+        errs.append("humor: captions_style karaoke (subtítulos de 2–3 palabras con la que suena en amarillo)")
+
+
+def validate(ep: dict) -> list[str]:
+    errs: list[str] = []
+    for k in ("episode_id", "title", "scenes", "sources", "claims", "characters"):
+        if k not in ep:
+            errs.append(f"falta el campo obligatorio '{k}'")
+    if errs:
+        return errs
+    if not ID_RE.match(ep["episode_id"]):
+        errs.append("episode_id debe ser AAAA-MM-DD-slug-en (minúsculas y guiones)")
+    # Norma de Luis (25-11-2026): un vídeo = 1 parte; como mucho 2 si la historia lo merece de verdad.
+    if str(ep["episode_id"])[:10] >= "2026-11-26" and int(ep.get("parts") or 1) > 2:
+        errs.append("parts: como mucho 2 partes por caso (norma de 25-11-2026)")
+    _hook(ep, errs)
+    _story_rules(ep, errs)
+    _viral_rules(ep, errs)
+    _hook_header_rules(ep, errs)
+    _variety_rules(ep, errs)
+    _toon_rules(ep, errs)
+    _humor_rules(ep, errs)
+    for i, sc in enumerate(ep["scenes"]):   # voz que actúa (acting.py)
+        if "pause_before" in sc and not (isinstance(sc["pause_before"], (int, float)) and 0 <= sc["pause_before"] <= 0.8):
+            errs.append(f"scenes[{i}].pause_before: segundos entre 0 y 0,8")
+        if sc.get("pace") not in (None, "fast", "slow"):
+            errs.append(f"scenes[{i}].pace: fast o slow")
+        if sc.get("reveal") not in (None, True, False):
+            errs.append(f"scenes[{i}].reveal: true o false")
+    if ep.get("loop") not in (None, True, False):
+        errs.append("loop: true o false")
+    if ep.get("captions_position", "bottom") not in ("bottom", "top"):
+        errs.append("captions_position: bottom o top")
+    if ep.get("captions_style", "chunk") not in ("chunk", "word", "karaoke"):
+        errs.append("captions_style: chunk (bloques), word (una palabra) o karaoke (2–3 palabras con la que suena en amarillo)")
+    if ep.get("look", "clean") not in SPEC.get("looks", ["clean"]):
+        errs.append(f"look: {' o '.join(SPEC.get('looks', ['clean']))}")
+    # Luis, 3-12-2026: «el efecto papel queda fatal» → prohibido el acabado ink en los episodios nuevos
+    if ep.get("look") == "ink" and str(ep.get("episode_id", ""))[:10] >= "2026-12-03":
+        errs.append("look: el acabado «ink» (papel con líneas) está prohibido desde el 3-12-2026 (Luis: queda fatal); usa clean")
+    if ep.get("payoff_silence") not in (None, True, False):
+        errs.append("payoff_silence: true o false")
+    hd = ep.get("header")
+    if hd is not None and (not isinstance(hd, dict) or not str(hd.get("text", "")).strip() or len(str(hd.get("text"))) > 48 or len(str(hd.get("label", ""))) > 14):
+        errs.append("header: {text ≤48 caracteres, label ≤14} (cabecera fija de serie)")
+    style = ep.get("style", "cutaway")
+    if style not in SPEC["episode_styles"]:
+        errs.append(f"style '{style}' no existe ({', '.join(SPEC['episode_styles'])})")
+    elif style == "investigation":
+        kinds = [(s.get("visual") or {}).get("kind") for s in ep["scenes"]]
+        if sum(k == "inv" for k in kinds) < 0.5 * len(kinds):
+            errs.append("style investigation: al menos el 50 % de las escenas deben ser kind inv")
+        # plano a plano escrito a mano (norma de Luis, 2-12-2026): desde el 3-12-2026 cada escena 3D lleva visual.plan
+        if str(ep.get("episode_id", "")) >= PLAN_RULES_FROM:
+            from .locations import BASES as _B
+            for i, sc in enumerate(ep.get("scenes", [])):
+                v = sc.get("visual") or {}
+                if v.get("kind") != "inv":
+                    continue
+                if not v.get("plan"):
+                    errs.append(f"scenes[{i}] ({sc.get('id')}): falta visual.plan (cada plano con su sitio según la frase)")
+                for p in v.get("plan") or []:
+                    if p.get("set") not in _B:
+                        errs.append(f"scenes[{i}] ({sc.get('id')}): plan con sitio desconocido '{p.get('set')}'")
+    elif style == "infographic":
+        kinds = [(s.get("visual") or {}).get("kind") for s in ep["scenes"]]
+        if sum(k == "info" for k in kinds) < 0.6 * len(kinds):
+            errs.append("style infographic: al menos el 60 % de las escenas deben ser kind info")
+    if ep.get("music", "dread") not in SPEC["music"]:
+        errs.append(f"music '{ep.get('music')}' no existe ({', '.join(SPEC['music'])})")
+    src = {s.get("id") for s in ep["sources"]}
+    for s in ep["sources"]:
+        if not str(s.get("url", "")).startswith("https://"):
+            errs.append(f"fuente {s.get('id')}: url https obligatoria")
+    claims = {}
+    for c in ep["claims"]:
+        claims[c.get("id")] = c
+        if not c.get("source_ids") or not set(c["source_ids"]) <= src:
+            errs.append(f"afirmación {c.get('id')}: source_ids vacío o con fuentes inexistentes")
+    chars = set()
+    for c in ep["characters"]:
+        chars.add(c.get("id"))
+        if c.get("style", "solid") not in SPEC["figure_styles"]:
+            errs.append(f"personaje {c.get('id')}: style '{c.get('style')}' no existe ({', '.join(SPEC['figure_styles'])})")
+        if c.get("age", "adult") not in SPEC["ages"]:
+            errs.append(f"personaje {c.get('id')}: age '{c.get('age')}' no existe ({', '.join(SPEC['ages'])})")
+        if c.get("gear", "none") not in SPEC["gear"]:
+            errs.append(f"personaje {c.get('id')}: gear '{c.get('gear')}' no existe ({', '.join(SPEC['gear'])})")
+        if not re.match(r"^#[0-9a-fA-F]{6}$", str(c.get("color", ""))):
+            errs.append(f"personaje {c.get('id')}: color debe ser #RRGGBB")
+    scenes = ep["scenes"]
+    if not 2 <= len(scenes) <= LIM["max_scenes"]:
+        errs.append(f"entre 2 y {LIM['max_scenes']} escenas (hay {len(scenes)})")
+    ids = [s.get("id") for s in scenes]
+    if len(set(ids)) != len(ids):
+        errs.append("ids de escena repetidos")
+    total = 0
+    for i, s in enumerate(scenes):
+        where = f"scenes[{i}] ({s.get('id')})"
+        ws = words(s.get("narration", ""))
+        n = len(ws)
+        bad = [w for w in ws if not WORD_RE.search(w) or not re.search(r"[A-Za-z0-9]", w)]
+        if bad:
+            errs.append(f"{where}: tokens sin letras {bad} (no uses guiones o símbolos sueltos)")
+        total += n
+        if n < LIM["min_scene_words"] or n > LIM["max_scene_words"]:
+            errs.append(f"{where}: narración de {n} palabras (entre {LIM['min_scene_words']} y {LIM['max_scene_words']})")
+        if i == 0 and n > LIM["hook_max_words"]:
+            errs.append(f"{where}: el gancho tiene {n} palabras (máximo {LIM['hook_max_words']})")
+        if not s.get("framing"):
+            cids = s.get("claim_ids") or []
+            if not cids:
+                errs.append(f"{where}: sin claim_ids (marca \"framing\": true solo si no afirma ningún hecho)")
+            for c in cids:
+                if c not in claims:
+                    errs.append(f"{where}: claim '{c}' no existe")
+        v = s.get("visual") or {}
+        kind = v.get("kind")
+        if kind not in SPEC["visual_kinds"]:
+            errs.append(f"{where}.visual.kind '{kind}' no existe ({', '.join(SPEC['visual_kinds'])})")
+        elif kind == "world":
+            _world(v, f"{where}.visual", chars, errs)
+        elif kind == "map":
+            _map(v, f"{where}.visual", errs)
+        elif kind == "info":
+            _info(v, s.get("narration", ""), f"{where}.visual", errs)
+        elif kind == "inv":
+            ctext = " | ".join(_plain(claims[c].get("text", "")) for c in (s.get("claim_ids") or []) if c in claims)
+            _inv(v, s.get("narration", ""), ctext, bool(s.get("framing")), f"{where}.visual", errs)
+        else:
+            _card(v, f"{where}.visual", errs)
+        _common(v, f"{where}.visual", errs)
+    if not LIM["min_words"] <= total <= LIM["max_words"]:
+        errs.append(f"narración total de {total} palabras (entre {LIM['min_words']} y {LIM['max_words']})")
+    return errs
+
+
+def load_and_validate(path: Path) -> dict:
+    ep = json.loads(Path(path).read_text(encoding="utf-8"))
+    errs = validate(ep)
+    if errs:
+        raise ValueError("Episodio inválido:\n- " + "\n- ".join(errs))
+    return ep

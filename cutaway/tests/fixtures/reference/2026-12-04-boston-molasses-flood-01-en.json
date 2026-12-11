@@ -1,0 +1,2904 @@
+{
+ "episode_id": "2026-12-04-boston-molasses-flood-01-en",
+ "title": "The Great Molasses Flood — a wave in Boston",
+ "style": "cutaway",
+ "part": 1,
+ "parts": 1,
+ "pillar": "land",
+ "music": "tension_v2",
+ "captions": true,
+ "title_card": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "loop": false,
+ "protagonist": {
+  "name": "Anthony",
+  "goal": "reach his sister Maria before the wave"
+ },
+ "promise": {
+  "line": "He has seconds to reach her.",
+  "payoff": "s14"
+ },
+ "characters": [
+  {
+   "id": "anthony",
+   "label": "Anthony",
+   "color": "#2f6bff",
+   "style": "stick",
+   "age": "child",
+   "gear": "cap"
+  },
+  {
+   "id": "maria",
+   "label": "Maria",
+   "color": "#ff5fa2",
+   "style": "stick",
+   "age": "child",
+   "gear": "long_hair"
+  },
+  {
+   "id": "sisters",
+   "label": "His sisters",
+   "color": "#b07aff",
+   "style": "stick",
+   "age": "child",
+   "gear": "long_hair"
+  },
+  {
+   "id": "worker",
+   "label": "Workers",
+   "color": "#ff7a1a",
+   "style": "stick",
+   "gear": "cap"
+  },
+  {
+   "id": "cadets",
+   "label": "Navy cadets",
+   "color": "#f2f2f2",
+   "style": "stick",
+   "gear": "sailor"
+  }
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Great Molasses Flood — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Great_Molasses_Flood"
+  },
+  {
+   "id": "britannica",
+   "title": "Great Molasses Flood — Britannica",
+   "url": "https://www.britannica.com/topic/Great-Molasses-Flood"
+  },
+  {
+   "id": "history",
+   "title": "The Great Molasses Flood of 1919 — History.com",
+   "url": "https://www.history.com/news/the-great-molasses-flood-of-1919"
+  },
+  {
+   "id": "history_sci",
+   "title": "Why the Great Molasses Flood Was So Deadly — History.com",
+   "url": "https://www.history.com/news/great-molasses-flood-science"
+  },
+  {
+   "id": "wikitree",
+   "title": "Antonio Di Stasio — WikiTree",
+   "url": "https://www.wikitree.com/wiki/DiStasio-13"
+  },
+  {
+   "id": "nbc",
+   "title": "Great Boston Molasses Flood of 1919 — NBC News",
+   "url": "https://www.nbcnews.com/news/us-news/great-boston-molasses-flood-1919-killed-21-after-2-million-n958326"
+  },
+  {
+   "id": "nbc_anniv",
+   "title": "100 years ago: the Great Molasses Flood — NBC Boston",
+   "url": "https://www.nbcboston.com/news/local/boston-100th-anniversary-great-molasses-flood-of-1919/533/"
+  },
+  {
+   "id": "mass",
+   "title": "Molasses Flood — Massachusetts Secretary of the Commonwealth",
+   "url": "https://www.sec.state.ma.us/divisions/state-house-tours/did-you-know/Molasses-Flood.htm"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "On January 15, 1919, a storage tank burst in Boston's North End, sending a wave of molasses through the streets; 21 people died and about 150 were injured.",
+   "source_ids": [
+    "wiki",
+    "britannica"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "Anthony (Antonio) di Stasio, about nine, was walking home from school with his sisters near the tank; his sister Maria Di Stasio, 10, was close to the tank.",
+   "source_ids": [
+    "wiki",
+    "wikitree",
+    "history"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "The tank burst at about 12:30 p.m. on January 15, 1919, in Boston's North End, on a day when temperatures had risen above 40 °F.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "The tank was 50 feet (15 m) tall and 90 feet (27 m) in diameter and could hold 2.3 million US gallons.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "The wave of molasses was about 25 feet (8 m) high at its peak and moved at an estimated 35 mph (56 km/h).",
+   "source_ids": [
+    "wiki",
+    "history_sci"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "The tank may have leaked from the day it was filled in 1915; it leaked so badly that it was painted brown to hide the leakage. USIA treasurer Arthur Jell skipped basic tests such as filling the tank with water to check for leaks.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "A 2014 investigation found the tank's steel was half as thick as it should have been.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "A steel section of the tank was hurled across Commercial Street, knocking out one of the uprights supporting the elevated railway; a streetcar was tipped momentarily off the tracks.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "The wave heavily damaged the Engine 31 firehouse and flattened homes, including the Clougherty house.",
+   "source_ids": [
+    "wiki",
+    "nbc"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "Anthony di Stasio stepped out to help his sister when the tank burst; the wave picked him up and carried him, tumbling on its crest.",
+   "source_ids": [
+    "wiki",
+    "wikitree"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "In the cold air the molasses thickened, making rescue harder.",
+   "source_ids": [
+    "nbc_anniv",
+    "history"
+   ]
+  },
+  {
+   "id": "c12",
+   "text": "The first responders were 116 cadets from the training ship USS Nantucket, who waded into the knee-deep molasses to pull out survivors.",
+   "source_ids": [
+    "wiki",
+    "mass"
+   ]
+  },
+  {
+   "id": "c13",
+   "text": "Anthony passed out, then opened his eyes to find three of his four sisters staring at him; his sister Maria was killed.",
+   "source_ids": [
+    "wiki",
+    "wikitree"
+   ]
+  },
+  {
+   "id": "c14",
+   "text": "The company (USIA) was found responsible after three years of hearings and paid $628,000 in damages; no one was sent to prison.",
+   "source_ids": [
+    "wiki"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "A wave of molasses is tearing through Boston.",
+   "claim_ids": [
+    "c1",
+    "c5"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "ground": {
+     "y": 0.74,
+     "material": "brick"
+    },
+    "props": [
+     {
+      "type": "house",
+      "at": [
+       0.06,
+       0.74
+      ],
+      "scale": 1.0,
+      "color": "#b55a3c"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.2,
+       0.74
+      ],
+      "scale": 1.15,
+      "color": "#8a6a4a"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.34,
+       0.74
+      ],
+      "scale": 0.95,
+      "color": "#a04848"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.48,
+       0.74
+      ],
+      "scale": 1.05,
+      "color": "#7a7f8a"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.12,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.36,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.6,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "bridge_truss",
+      "at": [
+       0.0,
+       0.5
+      ],
+      "to": [
+       1.0,
+       0.5
+      ],
+      "snap": false,
+      "color": "#4a5058"
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.73,
+       0.66
+      ],
+      "scale": 0.9,
+      "color": "#6b3f1f",
+      "snap": false,
+      "anim": {
+       "start": 0.0,
+       "end": 0.9,
+       "dx": -0.42000000000000004,
+       "dy": 0.020000000000000004,
+       "rotate": -140,
+       "ease": "out"
+      }
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.77,
+       0.66
+      ],
+      "scale": 0.9,
+      "color": "#6b3f1f",
+      "snap": false,
+      "anim": {
+       "start": 0.0,
+       "end": 0.9,
+       "dx": -0.18,
+       "dy": -0.020000000000000004,
+       "rotate": -140,
+       "ease": "out"
+      }
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.8300000000000001,
+       0.66
+      ],
+      "scale": 0.9,
+      "color": "#6b3f1f",
+      "snap": false,
+      "anim": {
+       "start": 0.0,
+       "end": 0.9,
+       "dx": 0.18,
+       "dy": -0.020000000000000004,
+       "rotate": 140,
+       "ease": "out"
+      }
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.8700000000000001,
+       0.66
+      ],
+      "scale": 0.9,
+      "color": "#6b3f1f",
+      "snap": false,
+      "anim": {
+       "start": 0.0,
+       "end": 0.9,
+       "dx": 0.42000000000000004,
+       "dy": 0.020000000000000004,
+       "rotate": 140,
+       "ease": "out"
+      }
+     }
+    ],
+    "actors": [
+     {
+      "character": "anthony",
+      "pose": "run",
+      "at": [
+       0.3,
+       0.74
+      ],
+      "scale": 0.8,
+      "facing": "left",
+      "emote": [
+       {
+        "type": "fear",
+        "at": 0.3,
+        "dur": 1.8
+       }
+      ]
+     },
+     {
+      "character": "maria",
+      "pose": "run",
+      "at": [
+       0.45,
+       0.74
+      ],
+      "scale": 0.8,
+      "facing": "left"
+     }
+    ],
+    "fx": [
+     {
+      "type": "debris",
+      "at": [
+       0.8,
+       0.64
+      ],
+      "start": 0.0,
+      "count": 20,
+      "burst": true,
+      "size": 0.7,
+      "material": "metal"
+     },
+     {
+      "type": "shake",
+      "start": 0.0,
+      "end": 0.8
+     },
+     {
+      "type": "tsunami",
+      "at": [
+       0.5,
+       0.74
+      ],
+      "dir": 180,
+      "radius": 0.16,
+      "color": "#3b1d0c",
+      "start": 0.1,
+      "end": 2.6
+     }
+    ],
+    "callouts": [
+     {
+      "text": "MOLASSES",
+      "at": [
+       0.7,
+       0.56
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 0.4
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.62,
+      "y": 0.6,
+      "zoom": 1.2
+     },
+     "to": {
+      "x": 0.4,
+      "y": 0.64,
+      "zoom": 1.5
+     },
+     "shot": 1.4
+    }
+   },
+   "id": "s1"
+  },
+  {
+   "narration": "Nine-year-old Anthony sees his sister Maria by the tank. He has seconds to reach her.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "ground": {
+     "y": 0.74,
+     "material": "brick"
+    },
+    "props": [
+     {
+      "type": "house",
+      "at": [
+       0.06,
+       0.74
+      ],
+      "scale": 1.0,
+      "color": "#b55a3c"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.2,
+       0.74
+      ],
+      "scale": 1.15,
+      "color": "#8a6a4a"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.34,
+       0.74
+      ],
+      "scale": 0.95,
+      "color": "#a04848"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.48,
+       0.74
+      ],
+      "scale": 1.05,
+      "color": "#7a7f8a"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.12,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.36,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.6,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "bridge_truss",
+      "at": [
+       0.0,
+       0.5
+      ],
+      "to": [
+       1.0,
+       0.5
+      ],
+      "snap": false,
+      "color": "#4a5058"
+     },
+     {
+      "type": "storage_tank",
+      "at": [
+       0.8,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#6b3f1f"
+     }
+    ],
+    "actors": [
+     {
+      "character": "anthony",
+      "pose": "look",
+      "at": [
+       0.4,
+       0.74
+      ],
+      "scale": 0.8,
+      "facing": "right"
+     },
+     {
+      "character": "maria",
+      "pose": "stand",
+      "at": [
+       0.68,
+       0.74
+      ],
+      "scale": 0.8,
+      "facing": "left",
+      "emote": [
+       {
+        "type": "question",
+        "at": 1.2,
+        "dur": 1.8
+       }
+      ]
+     }
+    ],
+    "fx": [],
+    "callouts": [
+     {
+      "text": "ANTHONY, 9",
+      "target": "actor:0",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.2
+     },
+     {
+      "text": "MARIA",
+      "target": "actor:1",
+      "side": "up",
+      "color": "#ff5fa2",
+      "start": 1.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.42,
+      "y": 0.66,
+      "zoom": 2.6
+     },
+     "to": {
+      "x": 0.7,
+      "y": 0.62,
+      "zoom": 2.2
+     },
+     "shot": 1.4
+    }
+   },
+   "id": "s2"
+  },
+  {
+   "narration": "Boston, January fifteenth, nineteen nineteen.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "ground": {
+     "y": 0.74,
+     "material": "brick"
+    },
+    "props": [
+     {
+      "type": "house",
+      "at": [
+       0.06,
+       0.74
+      ],
+      "scale": 1.0,
+      "color": "#b55a3c"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.2,
+       0.74
+      ],
+      "scale": 1.15,
+      "color": "#8a6a4a"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.34,
+       0.74
+      ],
+      "scale": 0.95,
+      "color": "#a04848"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.48,
+       0.74
+      ],
+      "scale": 1.05,
+      "color": "#7a7f8a"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.12,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.36,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.6,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "bridge_truss",
+      "at": [
+       0.0,
+       0.5
+      ],
+      "to": [
+       1.0,
+       0.5
+      ],
+      "snap": false,
+      "color": "#4a5058"
+     },
+     {
+      "type": "storage_tank",
+      "at": [
+       0.8,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#6b3f1f"
+     }
+    ],
+    "actors": [
+     {
+      "character": "worker",
+      "pose": "walk",
+      "at": [
+       0.25,
+       0.74
+      ],
+      "scale": 1.0,
+      "facing": "right"
+     },
+     {
+      "character": "worker",
+      "pose": "carry",
+      "at": [
+       0.55,
+       0.74
+      ],
+      "scale": 1.0,
+      "facing": "left"
+     }
+    ],
+    "fx": [],
+    "vehicles": [
+     {
+      "type": "train",
+      "x": [
+       -0.2,
+       1.2
+      ],
+      "y": 0.48,
+      "scale": 0.45,
+      "facing": "right",
+      "snap": false,
+      "color": "#2f5a3a"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "JAN 15, 1919",
+      "at": [
+       0.4,
+       0.56
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.2
+     }
+    ],
+    "transition": "zoom",
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.6,
+      "zoom": 1.0
+     },
+     "to": {
+      "x": 0.3,
+      "y": 0.66,
+      "zoom": 1.5
+     },
+     "shot": 1.4
+    }
+   },
+   "id": "s3"
+  },
+  {
+   "narration": "A fifty-foot tank holds two point three million gallons of molasses.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "ground": {
+     "y": 0.74,
+     "material": "brick"
+    },
+    "props": [
+     {
+      "type": "house",
+      "at": [
+       0.06,
+       0.74
+      ],
+      "scale": 1.0,
+      "color": "#b55a3c"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.2,
+       0.74
+      ],
+      "scale": 1.15,
+      "color": "#8a6a4a"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.34,
+       0.74
+      ],
+      "scale": 0.95,
+      "color": "#a04848"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.48,
+       0.74
+      ],
+      "scale": 1.05,
+      "color": "#7a7f8a"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.12,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.36,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.6,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "bridge_truss",
+      "at": [
+       0.0,
+       0.5
+      ],
+      "to": [
+       1.0,
+       0.5
+      ],
+      "snap": false,
+      "color": "#4a5058"
+     },
+     {
+      "type": "storage_tank",
+      "at": [
+       0.8,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#6b3f1f"
+     }
+    ],
+    "actors": [
+     {
+      "character": "worker",
+      "pose": "look",
+      "at": [
+       0.66,
+       0.74
+      ],
+      "scale": 1.0,
+      "facing": "right"
+     }
+    ],
+    "fx": [],
+    "callouts": [
+     {
+      "text": "50 FT TANK",
+      "target": "prop:8",
+      "side": "left",
+      "color": "#ffd23a",
+      "start": 0.2
+     },
+     {
+      "text": "2.3M GALLONS",
+      "at": [
+       0.8,
+       0.6
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 1.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.78,
+      "y": 0.58,
+      "zoom": 1.3
+     },
+     "to": {
+      "x": 0.6,
+      "y": 0.62,
+      "zoom": 1.0
+     },
+     "shot": 1.4
+    }
+   },
+   "id": "s4"
+  },
+  {
+   "narration": "It leaked from day one, so they painted it brown.",
+   "claim_ids": [
+    "c6"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "ground": {
+     "y": 0.74,
+     "material": "brick"
+    },
+    "props": [
+     {
+      "type": "house",
+      "at": [
+       0.06,
+       0.74
+      ],
+      "scale": 1.0,
+      "color": "#b55a3c"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.2,
+       0.74
+      ],
+      "scale": 1.15,
+      "color": "#8a6a4a"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.34,
+       0.74
+      ],
+      "scale": 0.95,
+      "color": "#a04848"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.48,
+       0.74
+      ],
+      "scale": 1.05,
+      "color": "#7a7f8a"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.12,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.36,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.6,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "bridge_truss",
+      "at": [
+       0.0,
+       0.5
+      ],
+      "to": [
+       1.0,
+       0.5
+      ],
+      "snap": false,
+      "color": "#4a5058"
+     },
+     {
+      "type": "storage_tank",
+      "at": [
+       0.8,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#6b3f1f"
+     }
+    ],
+    "actors": [
+     {
+      "character": "worker",
+      "pose": "climb",
+      "at": [
+       0.66,
+       0.66
+      ],
+      "scale": 0.9,
+      "snap": false,
+      "facing": "right"
+     }
+    ],
+    "fx": [
+     {
+      "type": "leak",
+      "at": [
+       0.68,
+       0.68
+      ],
+      "dir": 120,
+      "color": "#3b1d0c",
+      "start": 0.2
+     },
+     {
+      "type": "leak",
+      "at": [
+       0.9,
+       0.7
+      ],
+      "dir": 60,
+      "color": "#3b1d0c",
+      "start": 0.8
+     }
+    ],
+    "callouts": [
+     {
+      "text": "LEAKS",
+      "at": [
+       0.68,
+       0.66
+      ],
+      "side": "left",
+      "color": "#ff3b30",
+      "start": 0.3
+     },
+     {
+      "text": "PAINTED BROWN",
+      "at": [
+       0.8,
+       0.58
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 1.6
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.72,
+      "y": 0.64,
+      "zoom": 2.2
+     },
+     "to": {
+      "x": 0.8,
+      "y": 0.58,
+      "zoom": 1.4
+     },
+     "shot": 1.4
+    }
+   },
+   "id": "s5"
+  },
+  {
+   "narration": "No one tested it with water. Its steel was half as thick as it should be.",
+   "claim_ids": [
+    "c6",
+    "c7"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "ground": {
+     "y": 0.74,
+     "material": "brick"
+    },
+    "props": [
+     {
+      "type": "house",
+      "at": [
+       0.06,
+       0.74
+      ],
+      "scale": 1.0,
+      "color": "#b55a3c"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.2,
+       0.74
+      ],
+      "scale": 1.15,
+      "color": "#8a6a4a"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.34,
+       0.74
+      ],
+      "scale": 0.95,
+      "color": "#a04848"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.48,
+       0.74
+      ],
+      "scale": 1.05,
+      "color": "#7a7f8a"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.12,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.36,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.6,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "bridge_truss",
+      "at": [
+       0.0,
+       0.5
+      ],
+      "to": [
+       1.0,
+       0.5
+      ],
+      "snap": false,
+      "color": "#4a5058"
+     },
+     {
+      "type": "storage_tank",
+      "at": [
+       0.8,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#6b3f1f"
+     }
+    ],
+    "actors": [
+     {
+      "character": "maria",
+      "pose": "stand",
+      "at": [
+       0.66,
+       0.74
+      ],
+      "scale": 0.8,
+      "facing": "right"
+     },
+     {
+      "character": "anthony",
+      "pose": "walk",
+      "at": [
+       0.4,
+       0.74
+      ],
+      "scale": 0.8,
+      "facing": "right"
+     }
+    ],
+    "fx": [
+     {
+      "type": "crack",
+      "at": [
+       0.8,
+       0.66
+      ],
+      "start": 2.0,
+      "end": 3.4,
+      "color": "#121418"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "NEVER TESTED",
+      "at": [
+       0.8,
+       0.58
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 0.2
+     },
+     {
+      "text": "HALF THE STEEL",
+      "at": [
+       0.7000000000000001,
+       0.68
+      ],
+      "side": "left",
+      "color": "#ffd23a",
+      "start": 2.2
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.78,
+      "y": 0.6,
+      "zoom": 1.4
+     },
+     "to": {
+      "x": 0.7,
+      "y": 0.66,
+      "zoom": 2.6
+     },
+     "shot": 1.4
+    }
+   },
+   "id": "s6"
+  },
+  {
+   "narration": "At twelve thirty, it bursts.",
+   "claim_ids": [
+    "c3",
+    "c5"
+   ],
+   "pace": "fast",
+   "pause": 0.3,
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "ground": {
+     "y": 0.74,
+     "material": "brick"
+    },
+    "props": [
+     {
+      "type": "house",
+      "at": [
+       0.06,
+       0.74
+      ],
+      "scale": 1.0,
+      "color": "#b55a3c"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.2,
+       0.74
+      ],
+      "scale": 1.15,
+      "color": "#8a6a4a"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.34,
+       0.74
+      ],
+      "scale": 0.95,
+      "color": "#a04848"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.48,
+       0.74
+      ],
+      "scale": 1.05,
+      "color": "#7a7f8a"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.12,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.36,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.6,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "bridge_truss",
+      "at": [
+       0.0,
+       0.5
+      ],
+      "to": [
+       1.0,
+       0.5
+      ],
+      "snap": false,
+      "color": "#4a5058"
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.73,
+       0.66
+      ],
+      "scale": 0.9,
+      "color": "#6b3f1f",
+      "snap": false,
+      "anim": {
+       "start": 0.5,
+       "end": 1.4,
+       "dx": -0.42000000000000004,
+       "dy": 0.020000000000000004,
+       "rotate": -140,
+       "ease": "out"
+      }
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.77,
+       0.66
+      ],
+      "scale": 0.9,
+      "color": "#6b3f1f",
+      "snap": false,
+      "anim": {
+       "start": 0.5,
+       "end": 1.4,
+       "dx": -0.18,
+       "dy": -0.020000000000000004,
+       "rotate": -140,
+       "ease": "out"
+      }
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.8300000000000001,
+       0.66
+      ],
+      "scale": 0.9,
+      "color": "#6b3f1f",
+      "snap": false,
+      "anim": {
+       "start": 0.5,
+       "end": 1.4,
+       "dx": 0.18,
+       "dy": -0.020000000000000004,
+       "rotate": 140,
+       "ease": "out"
+      }
+     },
+     {
+      "type": "beam",
+      "at": [
+       0.8700000000000001,
+       0.66
+      ],
+      "scale": 0.9,
+      "color": "#6b3f1f",
+      "snap": false,
+      "anim": {
+       "start": 0.5,
+       "end": 1.4,
+       "dx": 0.42000000000000004,
+       "dy": 0.020000000000000004,
+       "rotate": 140,
+       "ease": "out"
+      }
+     },
+     {
+      "type": "storage_tank",
+      "at": [
+       0.8,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#6b3f1f",
+      "anim": {
+       "start": 0.5,
+       "end": 0.6,
+       "opacity": 0
+      }
+     }
+    ],
+    "actors": [
+     {
+      "character": "maria",
+      "pose": "fall",
+      "at": [
+       0.66,
+       0.74
+      ],
+      "scale": 0.8,
+      "facing": "left",
+      "emote": [
+       {
+        "type": "fear",
+        "at": 0.4,
+        "dur": 1.8
+       }
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "debris",
+      "at": [
+       0.8,
+       0.64
+      ],
+      "start": 0.5,
+      "count": 20,
+      "burst": true,
+      "size": 0.7,
+      "material": "metal"
+     },
+     {
+      "type": "shake",
+      "start": 0.5,
+      "end": 1.3
+     },
+     {
+      "type": "tsunami",
+      "at": [
+       0.5,
+       0.74
+      ],
+      "dir": 180,
+      "radius": 0.24,
+      "color": "#3b1d0c",
+      "start": 0.6,
+      "end": 3.0
+     },
+     {
+      "type": "flash",
+      "start": 0.5
+     }
+    ],
+    "callouts": [
+     {
+      "text": "12:30 PM",
+      "at": [
+       0.78,
+       0.5
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 0.1
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.76,
+      "y": 0.6,
+      "zoom": 1.4
+     },
+     "to": {
+      "x": 0.6,
+      "y": 0.64,
+      "zoom": 1.1
+     },
+     "shot": 1.4
+    }
+   },
+   "id": "s7"
+  },
+  {
+   "narration": "A wave twenty five feet high races out at thirty five miles an hour.",
+   "claim_ids": [
+    "c5"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "ground": {
+     "y": 0.74,
+     "material": "brick"
+    },
+    "props": [
+     {
+      "type": "house",
+      "at": [
+       0.06,
+       0.74
+      ],
+      "scale": 1.0,
+      "color": "#b55a3c"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.2,
+       0.74
+      ],
+      "scale": 1.15,
+      "color": "#8a6a4a"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.34,
+       0.74
+      ],
+      "scale": 0.95,
+      "color": "#a04848"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.48,
+       0.74
+      ],
+      "scale": 1.05,
+      "color": "#7a7f8a"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.12,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.36,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.6,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "bridge_truss",
+      "at": [
+       0.0,
+       0.5
+      ],
+      "to": [
+       1.0,
+       0.5
+      ],
+      "snap": false,
+      "color": "#4a5058"
+     }
+    ],
+    "actors": [
+     {
+      "character": "worker",
+      "pose": "run",
+      "at": [
+       0.3,
+       0.74
+      ],
+      "scale": 1.0,
+      "facing": "left",
+      "emote": [
+       {
+        "type": "fear",
+        "at": 0.3,
+        "dur": 1.8
+       }
+      ]
+     },
+     {
+      "character": "worker",
+      "pose": "run",
+      "at": [
+       0.18,
+       0.74
+      ],
+      "scale": 1.0,
+      "facing": "left"
+     }
+    ],
+    "fx": [
+     {
+      "type": "tsunami",
+      "at": [
+       0.5,
+       0.74
+      ],
+      "dir": 180,
+      "radius": 0.28,
+      "color": "#3b1d0c",
+      "start": 0.0,
+      "end": 3.6
+     },
+     {
+      "type": "debris",
+      "at": [
+       0.6,
+       0.66
+      ],
+      "start": 0.4,
+      "count": 16,
+      "burst": true,
+      "size": 0.5,
+      "material": "wood"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "25 FT HIGH",
+      "at": [
+       0.7,
+       0.5
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.2
+     },
+     {
+      "text": "35 MPH",
+      "at": [
+       0.4,
+       0.55
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 1.8
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.66,
+      "y": 0.6,
+      "zoom": 1.4
+     },
+     "to": {
+      "x": 0.35,
+      "y": 0.64,
+      "zoom": 2.0
+     },
+     "shot": 1.4
+    }
+   },
+   "id": "s8"
+  },
+  {
+   "narration": "It knocks out a pillar of the elevated railway.",
+   "claim_ids": [
+    "c8"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "ground": {
+     "y": 0.74,
+     "material": "brick"
+    },
+    "props": [
+     {
+      "type": "house",
+      "at": [
+       0.06,
+       0.74
+      ],
+      "scale": 1.0,
+      "color": "#b55a3c"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.2,
+       0.74
+      ],
+      "scale": 1.15,
+      "color": "#8a6a4a"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.34,
+       0.74
+      ],
+      "scale": 0.95,
+      "color": "#a04848"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.48,
+       0.74
+      ],
+      "scale": 1.05,
+      "color": "#7a7f8a"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.12,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.36,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.6,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "bridge_truss",
+      "at": [
+       0.0,
+       0.5
+      ],
+      "to": [
+       1.0,
+       0.5
+      ],
+      "snap": false,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.6,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058",
+      "anim": {
+       "start": 0.6,
+       "end": 1.4,
+       "rotate": -70,
+       "dx": -0.05
+      }
+     }
+    ],
+    "actors": [],
+    "fx": [
+     {
+      "type": "tsunami",
+      "at": [
+       0.5,
+       0.77
+      ],
+      "dir": 180,
+      "radius": 0.032,
+      "color": "#3b1d0c",
+      "start": 0.0,
+      "end": 2.5
+     },
+     {
+      "type": "tsunami",
+      "at": [
+       0.5,
+       0.74
+      ],
+      "dir": 180,
+      "radius": 0.22,
+      "color": "#3b1d0c",
+      "start": 0.0,
+      "end": 1.6
+     },
+     {
+      "type": "sparks",
+      "at": [
+       0.6,
+       0.52
+      ],
+      "start": 0.6
+     },
+     {
+      "type": "shake",
+      "start": 0.6,
+      "end": 1.4
+     }
+    ],
+    "vehicles": [
+     {
+      "type": "train",
+      "x": [
+       0.3,
+       0.45
+      ],
+      "y": 0.48,
+      "scale": 0.45,
+      "facing": "right",
+      "snap": false,
+      "wobble": 4,
+      "color": "#2f5a3a"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "ELEVATED RAILWAY",
+      "at": [
+       0.4,
+       0.46
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.2
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.6,
+      "y": 0.55,
+      "zoom": 2.2
+     },
+     "to": {
+      "x": 0.42,
+      "y": 0.52,
+      "zoom": 1.5
+     },
+     "shot": 1.4
+    }
+   },
+   "id": "s9"
+  },
+  {
+   "narration": "It crushes a firehouse and flattens homes.",
+   "claim_ids": [
+    "c9"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "ground": {
+     "y": 0.74,
+     "material": "brick"
+    },
+    "props": [
+     {
+      "type": "house",
+      "at": [
+       0.06,
+       0.74
+      ],
+      "scale": 1.0,
+      "color": "#b55a3c"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.2,
+       0.74
+      ],
+      "scale": 1.15,
+      "color": "#8a6a4a"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.34,
+       0.74
+      ],
+      "scale": 0.95,
+      "color": "#a04848"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.48,
+       0.74
+      ],
+      "scale": 1.05,
+      "color": "#7a7f8a"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.62,
+       0.74
+      ],
+      "scale": 1.2,
+      "color": "#a83a2a",
+      "label": "ENGINE 31",
+      "anim": {
+       "start": 1.2,
+       "end": 2.2,
+       "dy": 0.08,
+       "rotate": 12,
+       "ease": "in"
+      }
+     },
+     {
+      "type": "rubble",
+      "at": [
+       0.34,
+       0.74
+      ],
+      "scale": 1.0
+     }
+    ],
+    "actors": [],
+    "fx": [
+     {
+      "type": "tsunami",
+      "at": [
+       0.5,
+       0.77
+      ],
+      "dir": 180,
+      "radius": 0.05,
+      "color": "#3b1d0c",
+      "start": 0.0,
+      "end": 2.5
+     },
+     {
+      "type": "tsunami",
+      "at": [
+       0.5,
+       0.74
+      ],
+      "dir": 180,
+      "radius": 0.22,
+      "color": "#3b1d0c",
+      "start": 0.0,
+      "end": 2.4
+     },
+     {
+      "type": "debris",
+      "at": [
+       0.6,
+       0.62
+      ],
+      "start": 1.2,
+      "count": 18,
+      "burst": true,
+      "size": 0.6,
+      "material": "wood"
+     },
+     {
+      "type": "dust",
+      "intensity": 0.6
+     }
+    ],
+    "callouts": [
+     {
+      "text": "FIREHOUSE 31",
+      "at": [
+       0.62,
+       0.5
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.2
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.6,
+      "y": 0.58,
+      "zoom": 1.8
+     },
+     "to": {
+      "x": 0.4,
+      "y": 0.64,
+      "zoom": 2.4
+     },
+     "shot": 1.4
+    }
+   },
+   "id": "s10"
+  },
+  {
+   "narration": "Anthony runs to help Maria. The wave lifts him on its crest.",
+   "claim_ids": [
+    "c10"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "ground": {
+     "y": 0.74,
+     "material": "brick"
+    },
+    "props": [
+     {
+      "type": "house",
+      "at": [
+       0.06,
+       0.74
+      ],
+      "scale": 1.0,
+      "color": "#b55a3c"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.2,
+       0.74
+      ],
+      "scale": 1.15,
+      "color": "#8a6a4a"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.34,
+       0.74
+      ],
+      "scale": 0.95,
+      "color": "#a04848"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.48,
+       0.74
+      ],
+      "scale": 1.05,
+      "color": "#7a7f8a"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.12,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.36,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.6,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "bridge_truss",
+      "at": [
+       0.0,
+       0.5
+      ],
+      "to": [
+       1.0,
+       0.5
+      ],
+      "snap": false,
+      "color": "#4a5058"
+     }
+    ],
+    "actors": [
+     {
+      "character": "anthony",
+      "pose": "fall",
+      "at": [
+       0.45,
+       0.6
+      ],
+      "scale": 0.8,
+      "snap": false,
+      "emote": [
+       {
+        "type": "fear",
+        "at": 0.3,
+        "dur": 1.8
+       }
+      ],
+      "anim": {
+       "start": 0.0,
+       "end": 3.5,
+       "dx": 0.08,
+       "dy": -0.04
+      }
+     },
+     {
+      "character": "maria",
+      "pose": "struggle",
+      "at": [
+       0.64,
+       0.7
+      ],
+      "scale": 0.8,
+      "snap": false,
+      "facing": "left"
+     }
+    ],
+    "fx": [
+     {
+      "type": "tsunami",
+      "at": [
+       0.5,
+       0.77
+      ],
+      "dir": 180,
+      "radius": 0.059,
+      "color": "#3b1d0c",
+      "start": 0.0,
+      "end": 2.5
+     },
+     {
+      "type": "splash",
+      "at": [
+       0.45,
+       0.62
+      ],
+      "start": 1.6
+     },
+     {
+      "type": "debris",
+      "at": [
+       0.5,
+       0.62
+      ],
+      "start": 0.2,
+      "count": 12,
+      "burst": false,
+      "size": 0.5,
+      "material": "wood"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "ANTHONY",
+      "target": "actor:0",
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 1.8
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.47,
+      "y": 0.62,
+      "zoom": 2.2
+     },
+     "to": {
+      "x": 0.56,
+      "y": 0.64,
+      "zoom": 1.6
+     },
+     "shot": 1.4
+    }
+   },
+   "id": "s11"
+  },
+  {
+   "narration": "The molasses thickens like glue. Navy cadets wade in to pull people out.",
+   "claim_ids": [
+    "c11",
+    "c12"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "overcast",
+    "ground": {
+     "y": 0.74,
+     "material": "brick"
+    },
+    "props": [
+     {
+      "type": "house",
+      "at": [
+       0.06,
+       0.74
+      ],
+      "scale": 1.0,
+      "color": "#b55a3c"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.2,
+       0.74
+      ],
+      "scale": 1.15,
+      "color": "#8a6a4a"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.34,
+       0.74
+      ],
+      "scale": 0.95,
+      "color": "#a04848"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.48,
+       0.74
+      ],
+      "scale": 1.05,
+      "color": "#7a7f8a"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.12,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.36,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "pole",
+      "at": [
+       0.6,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#4a5058"
+     },
+     {
+      "type": "bridge_truss",
+      "at": [
+       0.0,
+       0.5
+      ],
+      "to": [
+       1.0,
+       0.5
+      ],
+      "snap": false,
+      "color": "#4a5058"
+     },
+     {
+      "type": "rubble",
+      "at": [
+       0.5,
+       0.74
+      ],
+      "scale": 1.2
+     }
+    ],
+    "actors": [
+     {
+      "character": "cadets",
+      "pose": "pull",
+      "at": [
+       0.3,
+       0.72
+      ],
+      "scale": 0.9,
+      "snap": false,
+      "facing": "right"
+     },
+     {
+      "character": "cadets",
+      "pose": "pull",
+      "at": [
+       0.68,
+       0.72
+      ],
+      "scale": 0.9,
+      "snap": false,
+      "facing": "left"
+     },
+     {
+      "character": "cadets",
+      "pose": "pull",
+      "at": [
+       0.2,
+       0.72
+      ],
+      "scale": 0.9,
+      "snap": false,
+      "facing": "right"
+     },
+     {
+      "character": "worker",
+      "pose": "struggle",
+      "at": [
+       0.5,
+       0.71
+      ],
+      "scale": 0.9,
+      "snap": false
+     }
+    ],
+    "fx": [
+     {
+      "type": "tsunami",
+      "at": [
+       0.5,
+       0.77
+      ],
+      "dir": 180,
+      "radius": 0.032,
+      "color": "#3b1d0c",
+      "start": 0.0,
+      "end": 0.01
+     },
+     {
+      "type": "steam",
+      "at": [
+       0.5,
+       0.7
+      ],
+      "intensity": 0.5
+     }
+    ],
+    "callouts": [
+     {
+      "text": "116 NAVY CADETS",
+      "at": [
+       0.3,
+       0.56
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.3
+     },
+     {
+      "text": "THICK AS GLUE",
+      "at": [
+       0.6,
+       0.7
+      ],
+      "side": "right",
+      "color": "#ff3b30",
+      "start": 2.0
+     }
+    ],
+    "transition": "fade",
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.66,
+      "zoom": 2.2
+     },
+     "to": {
+      "x": 0.3,
+      "y": 0.68,
+      "zoom": 3.0
+     },
+     "shot": 1.4
+    }
+   },
+   "id": "s12"
+  },
+  {
+   "narration": "Twenty-one people die. A hundred fifty are hurt.",
+   "claim_ids": [
+    "c1"
+   ],
+   "pause": 0.3,
+   "visual": {
+    "kind": "world",
+    "sky": "overcast",
+    "ground": {
+     "y": 0.74,
+     "material": "brick"
+    },
+    "props": [
+     {
+      "type": "house",
+      "at": [
+       0.06,
+       0.74
+      ],
+      "scale": 1.0,
+      "color": "#b55a3c"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.2,
+       0.74
+      ],
+      "scale": 1.15,
+      "color": "#8a6a4a"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.34,
+       0.74
+      ],
+      "scale": 0.95,
+      "color": "#a04848"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.48,
+       0.74
+      ],
+      "scale": 1.05,
+      "color": "#7a7f8a"
+     },
+     {
+      "type": "stretcher",
+      "at": [
+       0.3,
+       0.72
+      ],
+      "scale": 0.9,
+      "snap": false
+     },
+     {
+      "type": "stretcher",
+      "at": [
+       0.5,
+       0.72
+      ],
+      "scale": 0.9,
+      "snap": false
+     },
+     {
+      "type": "stretcher",
+      "at": [
+       0.7,
+       0.72
+      ],
+      "scale": 0.9,
+      "snap": false
+     }
+    ],
+    "actors": [
+     {
+      "character": "cadets",
+      "pose": "carry",
+      "at": [
+       0.24,
+       0.72
+      ],
+      "scale": 0.9,
+      "snap": false
+     },
+     {
+      "character": "cadets",
+      "pose": "carry",
+      "at": [
+       0.76,
+       0.72
+      ],
+      "scale": 0.9,
+      "snap": false
+     }
+    ],
+    "fx": [
+     {
+      "type": "tsunami",
+      "at": [
+       0.5,
+       0.77
+      ],
+      "dir": 180,
+      "radius": 0.023,
+      "color": "#3b1d0c",
+      "start": 0.0,
+      "end": 0.01
+     }
+    ],
+    "hud": [
+     {
+      "label": "Dead",
+      "from": 0,
+      "to": 21,
+      "pos": "tr"
+     },
+     {
+      "label": "Injured",
+      "from": 0,
+      "to": 150,
+      "pos": "tl"
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.5,
+      "y": 0.62,
+      "zoom": 1.2
+     },
+     "to": {
+      "x": 0.3,
+      "y": 0.68,
+      "zoom": 2.4
+     },
+     "shot": 1.4
+    }
+   },
+   "id": "s13"
+  },
+  {
+   "narration": "Anthony wakes to three of his four sisters staring at him. Maria is not one of them.",
+   "claim_ids": [
+    "c10",
+    "c13"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "world",
+    "sky": "dusk",
+    "ground": {
+     "y": 0.74,
+     "material": "wood"
+    },
+    "props": [
+     {
+      "type": "stretcher",
+      "at": [
+       0.5,
+       0.74
+      ],
+      "scale": 1.1
+     }
+    ],
+    "actors": [
+     {
+      "character": "anthony",
+      "pose": "lie",
+      "at": [
+       0.5,
+       0.728
+      ],
+      "scale": 0.8,
+      "snap": false,
+      "emote": [
+       {
+        "type": "sad",
+        "at": 1.0,
+        "dur": 3
+       }
+      ]
+     },
+     {
+      "character": "sisters",
+      "pose": "stand",
+      "at": [
+       0.36,
+       0.74
+      ],
+      "scale": 0.8,
+      "facing": "right"
+     },
+     {
+      "character": "sisters",
+      "pose": "stand",
+      "at": [
+       0.64,
+       0.74
+      ],
+      "scale": 0.8,
+      "facing": "left"
+     },
+     {
+      "character": "sisters",
+      "pose": "stand",
+      "at": [
+       0.72,
+       0.74
+      ],
+      "scale": 0.8,
+      "facing": "left"
+     }
+    ],
+    "callouts": [
+     {
+      "text": "3 OF 4 SISTERS",
+      "at": [
+       0.55,
+       0.58
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 0.6
+     },
+     {
+      "text": "NOT MARIA",
+      "at": [
+       0.62,
+       0.6
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 3.0
+     }
+    ],
+    "fx": [],
+    "camera": {
+     "auto": false,
+     "keys": [
+      {
+       "t": 0.0,
+       "x": 0.52,
+       "y": 0.64,
+       "zoom": 1.8
+      },
+      {
+       "t": 1.25,
+       "x": 0.5,
+       "y": 0.64,
+       "zoom": 2.02
+      },
+      {
+       "t": 1.5,
+       "x": 0.45,
+       "y": 0.68,
+       "zoom": 3.0
+      },
+      {
+       "t": 2.75,
+       "x": 0.47,
+       "y": 0.68,
+       "zoom": 3.36
+      },
+      {
+       "t": 3.0,
+       "x": 0.68,
+       "y": 0.64,
+       "zoom": 2.4
+      },
+      {
+       "t": 4.25,
+       "x": 0.66,
+       "y": 0.64,
+       "zoom": 2.69
+      },
+      {
+       "t": 4.5,
+       "x": 0.5,
+       "y": 0.66,
+       "zoom": 2.0
+      },
+      {
+       "t": 5.75,
+       "x": 0.52,
+       "y": 0.66,
+       "zoom": 2.24
+      },
+      {
+       "t": 6.0,
+       "x": 0.52,
+       "y": 0.64,
+       "zoom": 1.8
+      },
+      {
+       "t": 7.25,
+       "x": 0.5,
+       "y": 0.64,
+       "zoom": 2.02
+      },
+      {
+       "t": 7.5,
+       "x": 0.45,
+       "y": 0.68,
+       "zoom": 3.0
+      },
+      {
+       "t": 8.75,
+       "x": 0.47,
+       "y": 0.68,
+       "zoom": 3.36
+      }
+     ]
+    }
+   },
+   "id": "s14"
+  },
+  {
+   "narration": "Should the man who skipped the tests have gone to prison?",
+   "claim_ids": [
+    "c6",
+    "c14"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "dusk",
+    "ground": {
+     "y": 0.74,
+     "material": "brick"
+    },
+    "props": [
+     {
+      "type": "house",
+      "at": [
+       0.06,
+       0.74
+      ],
+      "scale": 1.0,
+      "color": "#b55a3c"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.2,
+       0.74
+      ],
+      "scale": 1.15,
+      "color": "#8a6a4a"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.34,
+       0.74
+      ],
+      "scale": 0.95,
+      "color": "#a04848"
+     },
+     {
+      "type": "house",
+      "at": [
+       0.48,
+       0.74
+      ],
+      "scale": 1.05,
+      "color": "#7a7f8a"
+     },
+     {
+      "type": "storage_tank",
+      "at": [
+       0.8,
+       0.74
+      ],
+      "scale": 1.5,
+      "color": "#6b3f1f"
+     }
+    ],
+    "actors": [
+     {
+      "character": "anthony",
+      "pose": "look",
+      "at": [
+       0.4,
+       0.74
+      ],
+      "scale": 0.8,
+      "facing": "right"
+     }
+    ],
+    "fx": [
+     {
+      "type": "leak",
+      "at": [
+       0.68,
+       0.68
+      ],
+      "dir": 120,
+      "color": "#3b1d0c",
+      "start": 0.2
+     }
+    ],
+    "callouts": [
+     {
+      "text": "NEVER TESTED",
+      "at": [
+       0.8,
+       0.58
+      ],
+      "side": "up",
+      "color": "#ff3b30",
+      "start": 0.2
+     },
+     {
+      "text": "PRISON?",
+      "at": [
+       0.5,
+       0.5
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 1.4
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.44,
+      "y": 0.66,
+      "zoom": 2.6
+     },
+     "to": {
+      "x": 0.7,
+      "y": 0.6,
+      "zoom": 1.4
+     },
+     "shot": 1.4
+    }
+   },
+   "id": "s15"
+  }
+ ],
+ "metadata": {
+  "youtube_title": "A 25-Foot Wave of Molasses Swallowed a Boston Street",
+  "hashtags": [
+   "#MolassesFlood",
+   "#Boston",
+   "#History"
+  ]
+ }
+}

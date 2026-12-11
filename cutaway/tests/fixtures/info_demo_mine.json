@@ -1,0 +1,199 @@
+{
+ "episode_id": "2026-11-26-info-demo-mine-en",
+ "title": "Engine demo: deep mine",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "land",
+ "music": "tension_v2",
+ "captions_style": "word",
+ "captions_position": "top",
+ "characters": [],
+ "sources": [
+  {
+   "id": "mp",
+   "title": "Mponeng Gold Mine — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mponeng_Gold_Mine"
+  },
+  {
+   "id": "bk",
+   "title": "Burj Khalifa — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Burj_Khalifa"
+  },
+  {
+   "id": "da",
+   "title": "Desulforudis audaxviator — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Desulforudis_audaxviator"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Mponeng in South Africa is among the deepest mines in the world, around four kilometres below the surface.",
+   "source_ids": [
+    "mp"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "The Burj Khalifa is 828 metres tall.",
+   "source_ids": [
+    "bk"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "Rock temperature at depth reaches about 60 °C and ice slurry is pumped down to cool the mine.",
+   "source_ids": [
+    "mp"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "The bacterium Desulforudis audaxviator was found in water deep inside Mponeng.",
+   "source_ids": [
+    "da"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Every day, miners ride a cage down into Mponeng, about four kilometres under South Africa.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "tag": "Mponeng",
+    "beats": [
+     {
+      "head": "GOING DOWN",
+      "graphic": {
+       "type": "descent",
+       "from": 0,
+       "to": 4000,
+       "object": "cage",
+       "seconds": 4
+      }
+     },
+     {
+      "on": "four",
+      "head": "4 KM",
+      "tone": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "That is almost five Burj Khalifas stacked on top of each other, straight down.",
+   "claim_ids": [
+    "c1",
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "tag": "Scale",
+    "transition": "morph",
+    "beats": [
+     {
+      "head": "HOW DEEP?",
+      "graphic": {
+       "type": "scale_stack",
+       "value": 4000,
+       "unit": "m",
+       "label": "4 km",
+       "ref": {
+        "label": "Burj Khalifa",
+        "value": 828,
+        "icon": "tower"
+       }
+      }
+     },
+     {
+      "on": "stacked",
+      "head": "STRAIGHT",
+      "hi": "DOWN"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Down there the rock is about sixty degrees, so ice slurry is pumped in to keep people alive.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "tag": "Heat",
+    "transition": "morph",
+    "beats": [
+     {
+      "head": "ROCK TEMP",
+      "graphic": {
+       "type": "thermo",
+       "from": 20,
+       "to": 60,
+       "waves": true
+      }
+     },
+     {
+      "on": "ice",
+      "head": "ICE SLURRY",
+      "tone": "ice",
+      "graphic": {
+       "type": "flow",
+       "pipes": 2,
+       "tone": "ice",
+       "label": "pumped down"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The pressure is enormous. Sometimes the rock simply bursts. And in the water deep below, scientists found life.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "tag": "Pressure",
+    "transition": "morph",
+    "beats": [
+     {
+      "head": "PRESSURE",
+      "graphic": {
+       "type": "burst",
+       "label": "rock burst",
+       "seconds": 3.4
+      }
+     },
+     {
+      "on": "bursts.",
+      "head": "ROCK BURST",
+      "tone": "red",
+      "shake": true
+     },
+     {
+      "on": "water",
+      "head": "LIFE",
+      "pop": "?",
+      "graphic": {
+       "type": "lens",
+       "subject": "bacteria",
+       "label": "D. audaxviator"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}
