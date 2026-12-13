@@ -1,3 +1,46 @@
+# ORYNAX desde el 13-12-2026: HUMOR con Rocco el mapache, con el motor común (lee esto primero)
+
+Decisión de Luis (13-12-2026): ORYNAX deja el terror y hace **Shorts de humor en 3D de dibujos** protagonizados por **Rocco**, un mapache
+caótico (sudadera turquesa, pañuelo naranja, cola anillada) con la voz **Puck**. Es un canal distinto de Mayday Atlas (Earl): ideas,
+historias y escenarios propios. El estándar de terror de más abajo queda ARCHIVADO: no lo apliques salvo que Luis lo pida.
+
+## Tu papel (Codex) y lo que puedes tocar
+- Tú llevas ORYNAX: ideas, guiones, plan de planos, revisión, render y publicación. Claude lleva Mayday Atlas, mantiene el motor común y
+  revisa cada día lo que haces. Luis aprueba.
+- Trabajas SOLO en `motor/episodes/` (episodios y fichas de publicación de ORYNAX) y en `peticiones_motor.md`.
+- **No edites nada más de `motor/`** (cutaway/, video_engine/, publisher/, scripts/): `motor-sync.yml` lo sobrescribe cada día con la versión
+  de Mayday Atlas. Si necesitas algo nuevo del motor (un escenario, un objeto, una pose, un efecto, un arreglo), apúntalo en
+  `peticiones_motor.md` (qué, para qué vídeo y cómo debe verse) y Claude lo construye en el motor; te llegará en la siguiente sincronización.
+- Nunca cambies `motor/channel.json` (personaje, voz, cuentas) sin que Luis lo pida.
+
+## Cómo se hace un vídeo (desde la carpeta `motor/`)
+1. Idea: situación absurda y cotidiana en EE. UU. llevada al extremo (formato «What if…», temas de actualidad: Navidad, Super Bowl, Hacienda…).
+   Un dato real con fuente al final («Real fact: …») que tenga que ver con la historia.
+2. Escribe `episodes/<AAAA-MM-DD>-<slug>-01-en.json` y `episodes/releases/<mismo id>.json`. Formato y ejemplos: `cutaway/EPISODE_FORMAT.md`
+   («Estilo del humor») y los episodios de referencia de `cutaway/tests/ref_episodes/` (p. ej. el de las luces de Navidad).
+3. Valida: `python3 -c "import json;from cutaway.engine import validate;print(validate.validate(json.load(open('episodes/<id>.json'))))"` y
+   `python -m cutaway.engine.release_rules episodes/releases/<id>.json`. Corrige hasta que no haya errores.
+4. Vista previa: `python -m cutaway.engine.preview episodes/<id>.json` → mira `out/preview/<id>/sheet.jpg` fotograma a fotograma.
+5. Hoja de planos: `python -m cutaway.engine.shotsheet episodes/<id>.json`, revísala y apruébala con `--approve`.
+6. Commit y push a main, y lanza el render SOLO con `bash scripts/dev/launch_render.sh episodes/<id>.json` (tests + hoja aprobada + preflight;
+   si algo falla, no lanza). No esperes al render con bucles: vuelve a mirar más tarde.
+7. Cuando el render pase el QA (rama `renders`, `cutaway_out/<id>/`), apúntalo en `episodes/_produced.json`, vuelve a pasar `release_rules`
+   (la alternancia de hashtags depende de ese registro) y publica con el flujo `motor-publish.yml` solo cuando Luis lo diga.
+
+## Normas que el motor hace cumplir (si no las cumples, el render no se lanza)
+- Empezar por el momento más loco (clímax en el fotograma 0) y luego volver al principio. De tú al espectador, un remate en cada frase,
+  55–100 palabras, primera frase de ≤10 palabras, la última frase es la pregunta para comentarios (abierta, NUNCA de dos opciones).
+- Todo en 3D de dibujos (escenarios `toon_*`), nada de fondos ni objetos 2D. Escenarios hechos para cada historia: no repitas ningún
+  escenario de los 3 vídeos de humor anteriores. Pide los nuevos en `peticiones_motor.md`.
+- Cámara dinámica por beat (`cam`: whip, orbit, spin, track, crane, dutch, vertigo; crash/push solo en planos de detalle con `insert`).
+  Cambio de composición como mucho cada 2,2 s.
+- Tamaños reales (persona 1,8 m, Rocco a 1/3 del alto), nada flota, nada atraviesa nada, nada delante del personaje.
+- Voz natural: la pone el motor (Puck, pausas cortas y sin cortes). No metas pausas a mano.
+- Cada error que señale Luis se arregla en el motor con un control automático: mira la tabla «Errores que NO se repiten» del CLAUDE.md
+  de Mayday Atlas (https://github.com/disaster-shorts-lab/disaster-autopilot/blob/main/CLAUDE.md).
+
+---
+
 # Estándar permanente de producción de ORYNAX
 
 Aplica estas instrucciones al guion, la dirección de fotografía, el diseño sonoro, el render, la revisión y la entrega de **todos los próximos vídeos de ORYNAX**. El formato editorial es YouTube Shorts vertical 9:16, de 20 a 40 segundos, con terror psicológico, creepypasta, analog horror o found footage. Busca inquietud desde el primer fotograma, escalada y un motivo para volver a ver el corto.
