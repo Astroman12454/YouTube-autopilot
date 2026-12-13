@@ -1,0 +1,504 @@
+{
+ "episode_id": "2026-12-13-raccoon-face-id-bin-01-en",
+ "title": "A smart trash can with Face ID calls the cops on its owner after Rocco fools it with a paper plate",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "Primer vídeo de Rocco en ORYNAX: clímax primero (policía en la acera), Face ID contra mapache, acera y desván nuevos",
+ "protagonist": {
+  "name": "Rocco",
+  "goal": "get into the trash can for dinner"
+ },
+ "promise": {
+  "line": "Will he get in?",
+  "payoff": "s8"
+ },
+ "characters": [],
+ "sources": [
+  {
+   "id": "npr",
+   "title": "NPR — There's No Stopping Toronto's 'Uber-Raccoon' (2018)",
+   "url": "https://www.npr.org/2018/09/16/647599627/theres-no-stopping-toronto-s-uber-raccoon"
+  },
+  {
+   "id": "global",
+   "title": "Global News — Raccoon caught on camera easily opening a 'raccoon-proof' green bin (2018)",
+   "url": "https://globalnews.ca/news/4139886/raccoon-video-opens-green-bin"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "The raccoon scourge was bad enough that the city spent CA$31 million on \"raccoon-resistant\" organic green-colored waste bins in 2016.",
+   "source_ids": [
+    "npr"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "A video posted on Facebook this past weekend, which shows a raccoon opening a green bin touted as “raccoon proof” in less than 30 seconds, proves these critters are unstoppable when hungry.",
+   "source_ids": [
+    "global"
+   ]
+  }
+ ],
+ "metadata": {
+  "youtube_title": "My Trash Can Called the Cops on Me",
+  "hashtags": [
+   "#Raccoon",
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your neighbor's trash can just called the cops on him.",
+   "claim_ids": [
+    "c1"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_curb_cops",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOUR NEIGHBOR'S",
+      "hi": "TRASH CAN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.42,
+       "prop": "pizza"
+      },
+      "bg": "toon_curb_cops",
+      "cam": "whip",
+      "hi_tone": "red"
+     },
+     {
+      "on": "cops",
+      "head": "CALLED THE",
+      "hi": "COPS ON HIM",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.42,
+       "prop": "pizza"
+      },
+      "bg": "toon_curb_cops",
+      "cam": "crash",
+      "insert": "tip",
+      "shake": true,
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Rewind. Rocco just wants dinner. Will he get in?",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_attic",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "",
+      "hi": "REWIND",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.42
+      },
+      "bg": "toon_attic",
+      "cam": "spin"
+     },
+     {
+      "on": "dinner",
+      "head": "ROCCO WANTS",
+      "hi": "DINNER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "happy",
+       "x": 0.42
+      },
+      "bg": "toon_attic",
+      "cam": "track"
+     },
+     {
+      "on": "will",
+      "head": "WILL HE",
+      "hi": "GET IN?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "smug",
+       "x": 0.42
+      },
+      "bg": "toon_attic",
+      "cam": "orbit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "But Gary bought a trash can with Face ID.",
+   "claim_ids": [
+    "c1"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_curb",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "GARY BOUGHT",
+      "hi": "A SMART BIN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "angry",
+       "x": 0.42
+      },
+      "bg": "toon_curb",
+      "cam": "whip"
+     },
+     {
+      "on": "face",
+      "head": "WITH",
+      "hi": "FACE ID",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_curb",
+      "cam": "push",
+      "insert": "tip"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Rocco scans his face. Access denied. Raccoon detected.",
+   "claim_ids": [
+    "c1"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_curb_denied",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SCAN",
+      "hi": "FACE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "stand",
+       "mood": "happy",
+       "x": 0.42
+      },
+      "bg": "toon_curb_denied",
+      "cam": "track"
+     },
+     {
+      "on": "access",
+      "head": "ACCESS",
+      "hi": "DENIED",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_curb_denied",
+      "cam": "crash",
+      "insert": "tip",
+      "shake": true,
+      "hi_tone": "red"
+     },
+     {
+      "on": "raccoon",
+      "head": "RACCOON",
+      "hi": "DETECTED",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.42
+      },
+      "bg": "toon_curb_denied",
+      "cam": "dutch"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "So he draws a human face on a paper plate.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_attic_plate",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "A HUMAN",
+      "hi": "FACE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.42,
+       "prop": "plate"
+      },
+      "bg": "toon_attic_plate",
+      "cam": "crane"
+     },
+     {
+      "on": "paper",
+      "head": "ON A",
+      "hi": "PAPER PLATE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.42,
+       "prop": "plate"
+      },
+      "bg": "toon_attic_plate",
+      "cam": "push",
+      "insert": "tip"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "The lid pops open. Welcome home, Gary.",
+   "claim_ids": [
+    "c1"
+   ],
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_curb_welcome",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE LID",
+      "hi": "POPS OPEN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.42,
+       "prop": "plate"
+      },
+      "bg": "toon_curb_welcome",
+      "cam": "whip",
+      "shake": true
+     },
+     {
+      "on": "welcome",
+      "head": "WELCOME HOME,",
+      "hi": "GARY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.42,
+       "prop": "plate"
+      },
+      "bg": "toon_curb_welcome",
+      "cam": "crash",
+      "insert": "tip"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Now the can thinks Rocco is Gary. So when the real Gary shows up...",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_curb_welcome",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ROCCO IS",
+      "hi": "GARY NOW",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.42,
+       "prop": "pizza"
+      },
+      "bg": "toon_curb_welcome",
+      "cam": "orbit"
+     },
+     {
+      "on": "real",
+      "head": "THE REAL",
+      "hi": "GARY?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.42,
+       "prop": "pizza"
+      },
+      "bg": "toon_curb_cops",
+      "cam": "whip",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Real fact: Toronto spent thirty-one million on raccoon-proof bins. A raccoon cracked one in thirty seconds. Rocco just used a plate.",
+   "claim_ids": [
+    "c1",
+    "c2"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_curb_cops",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "REAL",
+      "hi": "FACT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_curb_cops",
+      "cam": "orbit"
+     },
+     {
+      "on": "toronto",
+      "head": "$31 MILLION",
+      "hi": "RACCOON-PROOF BINS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_curb_cops",
+      "cam": "track"
+     },
+     {
+      "on": "cracked",
+      "head": "CRACKED IN",
+      "hi": "30 SECONDS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.42,
+       "prop": "pizza"
+      },
+      "bg": "toon_curb_cops",
+      "cam": "dutch",
+      "hi_tone": "red"
+     },
+     {
+      "on": "plate",
+      "head": "ROCCO USED",
+      "hi": "A PLATE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.42,
+       "prop": "plate"
+      },
+      "bg": "toon_curb_cops",
+      "cam": "spin"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "What's the weirdest thing a raccoon ever stole from you?",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_curb_cops",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "WHAT DID A",
+      "hi": "RACCOON STEAL?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.42,
+       "prop": "pizza"
+      },
+      "bg": "toon_curb_cops",
+      "cam": "orbit"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -3,3 +3,4 @@ __pycache__/
 
 # caché local de scripts/dev (huellas de pruebas)
 .cache/
+motor/out/
