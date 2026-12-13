@@ -18,6 +18,7 @@ import json
 import re
 from pathlib import Path
 
+from . import experiments as _exp
 from .validate import VIRAL_RULES_FROM, _plain, _sentences
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -69,7 +70,12 @@ def check(rid: str, rel: dict, ep: dict | None = None) -> list[str]:
     title = str(yt.get("title", ""))
     bare = re.sub(r"\s*#shorts\s*$", "", title, flags=re.I)
     hook = rel.get("yt_hook") or {}
-    if not hook.get("event") or not hook.get("people"):
+    exp = ep is not None and _exp.active(ep)   # humor con experimento (14-12-2026): título y final son piezas del experimento
+    if exp:
+        errs.extend(_exp.check_release(ep, rel))
+    if exp and not hook:
+        pass
+    elif not hook.get("event") or not hook.get("people"):
         errs.append("yt_hook {event, people}: qué pasa (físico y enorme) y a quién; los dos en el título de YouTube")
     else:
         for k in ("event", "people"):
@@ -82,7 +88,9 @@ def check(rid: str, rel: dict, ep: dict | None = None) -> list[str]:
         if w in low:
             errs.append(f"título de YouTube: «{w}» cuenta la causa diminuta; el título nombra el suceso enorme y a las personas")
     q = str(rel.get("question") or "").strip()
-    if not q.endswith("?"):
+    if exp and ep["exp"].get("ending") != "question":
+        pass   # final sin pregunta: question es opcional y solo va en el texto de las redes
+    elif not q.endswith("?"):
         errs.append("question: falta la pregunta para comentarios (termina en ?)")
     elif ep is not None:
         last = (_sentences((ep.get("scenes") or [{}])[-1].get("narration", "")) or [""])[-1]

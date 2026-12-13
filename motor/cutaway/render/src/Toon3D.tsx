@@ -244,6 +244,8 @@ const CAMS: Record<string, CamDef> = {
   toon_baggage: { pos: [0, 2.4, 8.5], look: [0, 1.4, -6], fov: 46, stand: 0.8, orbit: 0.9 },
   toon_hoa: { pos: [0, 3.0, 11], look: [0, 2.4, -4], fov: 44, stand: 1.1 },
   toon_clubhouse: { pos: [0, 2.4, 8.5], look: [0, 1.5, -6], fov: 46, stand: 0.6, orbit: 0.9 },
+  toon_carwash: { pos: [0, 2.4, 8.5], look: [0, 1.5, -6], fov: 46, stand: 0.6, orbit: 0.9 },
+  toon_washlot: { pos: [0, 3.0, 11], look: [0, 2.4, -5], fov: 44, stand: 1.1 },
   toon_curb: { pos: [0, 3.0, 11], look: [0, 2.2, -4], fov: 44, stand: 1.1 },
   toon_attic: { pos: [0, 2.2, 8.5], look: [0, 1.4, -1.5], fov: 46, stand: 0.6, orbit: 0.9 },
 };
@@ -251,7 +253,7 @@ const CAMS: Record<string, CamDef> = {
 const SUN: Record<string, [number, number, number]> = {
   toon_suburb: [6, 10, 6], toon_river: [-6, 9, 5], toon_nursery: [3, 9, 7], toon_corn: [-5, 10, 6], toon_airport: [6, 10, 6],
   toon_driveway: [6, 10, 6], toon_locked: [6, 10, 6], toon_cornroad: [-5, 10, 6],
-  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4], toon_coffee: [3, 9, 7], toon_garage: [4, 9, 6], toon_trailer: [6, 10, 6], toon_mall: [6, 10, 6], toon_oval: [3, 9, 7], toon_kitchen: [4, 9, 6], toon_gas: [6, 10, 6], toon_bowling: [3, 9, 6], toon_laundro: [4, 9, 6], toon_rodeo: [-6, 12, 4], toon_xmasyard: [5, 10, 7], toon_hardware: [3, 9, 6], toon_substation: [-5, 10, 6], toon_checkout: [3, 9, 6], toon_lot: [6, 10, 6], toon_dmv: [3, 9, 6], toon_heaven: [5, 10, 7], toon_cabin: [2, 9, 8], toon_baggage: [3, 9, 6], toon_hoa: [6, 10, 6], toon_clubhouse: [3, 9, 6], toon_curb: [5, 10, 7], toon_attic: [3, 9, 6],
+  toon_whitehouse: [6, 10, 6], toon_launch: [-6, 8, 6], toon_liftoff: [-6, 8, 6], toon_living: [4, 9, 6], toon_highway: [6, 10, 6], toon_forest: [4, 10, 4], toon_coffee: [3, 9, 7], toon_garage: [4, 9, 6], toon_trailer: [6, 10, 6], toon_mall: [6, 10, 6], toon_oval: [3, 9, 7], toon_kitchen: [4, 9, 6], toon_gas: [6, 10, 6], toon_bowling: [3, 9, 6], toon_laundro: [4, 9, 6], toon_rodeo: [-6, 12, 4], toon_xmasyard: [5, 10, 7], toon_hardware: [3, 9, 6], toon_substation: [-5, 10, 6], toon_checkout: [3, 9, 6], toon_lot: [6, 10, 6], toon_dmv: [3, 9, 6], toon_heaven: [5, 10, 7], toon_cabin: [2, 9, 8], toon_baggage: [3, 9, 6], toon_hoa: [6, 10, 6], toon_clubhouse: [3, 9, 6], toon_carwash: [3, 9, 6], toon_washlot: [6, 10, 6], toon_curb: [5, 10, 7], toon_attic: [3, 9, 6],
 };
 export const sunOf = (name: string) => SUN[toonBase(name)] ?? SUN.toon_suburb;
 export const PERSON_M = 1.8, MAX_PERSON_FRAC = 0.25;   // = world_rules.py: persona de 1,8 m y nunca más de 1/4 del alto de pantalla
@@ -336,6 +338,7 @@ const ROOMS: Record<string, RoomDef> = {
   toon_cabin: { hx: 1.9, z0: -14.2, z1: 9.4, ceil: 2.45, side: 0xeef0f2, ceilC: 0xf6f6f4, plane: true },
   toon_baggage: { hx: 6.5, z0: -12.2, z1: 9.4, ceil: 4.6, side: 0xdfe4ea, ceilC: 0xf2f4f6 },
   toon_clubhouse: { hx: 6.5, z0: -12.2, z1: 9.4, ceil: 4.4, side: 0xe6dcc4, ceilC: 0xf4eee2 },
+  toon_carwash: { hx: 5.5, z0: -12.2, z1: 9.4, ceil: 4.8, side: 0x2a4a7a, ceilC: 0x1d2a4a },
   toon_attic: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 3.4, side: 0xb08a5a, ceilC: 0x8a6a44 },
 };
 function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff") {
@@ -377,7 +380,7 @@ function completeRoom(k: Kit, r: RoomDef) {
   for (let z = r.z0 + 2; z < r.z1 - 1; z += 3.5) [-r.hx / 2, r.hx / 2].forEach((x) => { const l = k.box(1.2, 0.05, 0.5, 0xfff8e0, x, r.ceil - 0.03, z, 0.01); l.material = T(0xfff8e0, 0.9); l.userData.air = true; });
   k.box(2 * r.hx, 0.12, 0.04, 0xe8e2d6, 0, 0.06, r.z1 - 0.17, 0.005);   // rodapié de la pared de delante
   // paredes con detalle (nunca un panel liso: con los giros de cámara se ven enteras)
-  const trim = shade(r.side, 0.72), neon = toonBaseOf(k) === "toon_bowling";
+  const trim = shade(r.side, 0.72), neon = toonBaseOf(k) === "toon_bowling" || toonBaseOf(k) === "toon_carwash";
   [-1, 1].forEach((sgn) => {
     const x = sgn * (r.hx - 0.16), ry = -sgn * Math.PI / 2;
     k.box(0.04, 0.14, r.z1 - r.z0 - 0.4, trim, x, 0.07, (r.z0 + r.z1) / 2, 0.005);                       // rodapié
@@ -403,7 +406,7 @@ function completeRoom(k: Kit, r: RoomDef) {
   const ck = k.group(r.plane ? 1.0 : 1.5, Math.min(2.6, r.ceil - 0.55), r.z1 - 0.16); ck.rotation.y = Math.PI; k.cyl(0.25, 0.25, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; k.box(0.02, 0.16, 0.01, 0x1d1d22, 0, 0.06, -0.03, 0.005, ck);
   yard(k, r.z0 - 0.2); skyDome(k);
 }
-const INDOOR = new Set(["toon_nursery", "toon_living", "toon_coffee", "toon_garage", "toon_oval", "toon_kitchen", "toon_bowling", "toon_laundro", "toon_hardware", "toon_checkout", "toon_dmv", "toon_cabin", "toon_baggage", "toon_clubhouse", "toon_attic"]);
+const INDOOR = new Set(["toon_nursery", "toon_living", "toon_coffee", "toon_garage", "toon_oval", "toon_kitchen", "toon_bowling", "toon_laundro", "toon_hardware", "toon_checkout", "toon_dmv", "toon_cabin", "toon_baggage", "toon_clubhouse", "toon_attic", "toon_carwash"]);
 const NO_HILLS = new Set(["toon_launch", "toon_liftoff"]);
 
 /** Colinas lejanas en dos capas (el horizonte deja de ser una raya verde contra el cielo). */
@@ -2245,6 +2248,120 @@ function attic(): Built {
   return camera(k, "toon_attic");
 }
 
+// ------------------------------------------------------------------ vídeo del autolavado (13-12-2026, 00:00): el sensor confunde la gorra de Earl con un capó y le lavan a él en vez de a su camioneta
+let WASH: "" | "wax" | "scan" | "bill" | "mud" = "";
+const withWash = (fn: () => Built, mode: typeof WASH) => () => { WASH = mode; try { return fn(); } finally { WASH = ""; } };
+/** Rodillo de cepillo vertical (tiras de colores que giran) sobre su columna; se apoya en el suelo. */
+function washBrush(k: Kit, x: number, z: number, colors: number[], dir: number) {
+  const b = k.solid(k.group(x, 0, z), "brush"); k.box(0.3, 0.12, 0.3, 0x5a5e66, 0, 0.06, 0, 0.02, b); k.cyl(0.05, 0.05, 2.9, 0x8a8e96, 0, 1.55, 0, b, 10);
+  const rot = k.group(0, 0, 0, b);
+  for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2; const s = k.box(0.05, 2.3, 0.22, colors[i % colors.length], 0.42 * Math.cos(a), 1.4, 0.42 * Math.sin(a), 0.02, rot); s.rotation.y = -a; }
+  k.box(0.5, 0.12, 0.5, 0x5a5e66, 0, 3.0, 0, 0.03, b);
+  k.ups.push((t) => { rot.rotation.y = dir * t * 5; rot.scale.set(1 + 0.08 * Math.sin(t * 9), 1, 1 + 0.08 * Math.sin(t * 9)); });
+  return b;
+}
+/** Pompas de espuma que caen y se deshacen (detrás del personaje). */
+function foamFall(k: Kit, x0: number, x1: number, z: number, top: number, colors: number[]) {
+  const g = k.group(0, 0, 0); g.userData.air = true;
+  for (let i = 0; i < 18; i++) { const f = k.ball(0.09 + 0.07 * rnd(i), colors[i % colors.length], 0, 0, 0, g); const x = x0 + (x1 - x0) * rnd(i + 7), sp = 0.5 + 0.4 * rnd(i + 3);
+    k.ups.push((t) => { const u = (t * sp + rnd(i + 11)) % 1; f.position.set(x + 0.1 * Math.sin(t * 3 + i), top - (top - 0.2) * u, z + 0.3 * rnd(i + 5)); f.scale.setScalar(u > 0.85 ? (1 - u) * 6.6 : 1); }); }
+  return g;
+}
+/** Camioneta de Earl, roja y llena de barro (manchas en los costados y el capó). */
+function muddyTruck(k: Kit, x: number, z: number, ry: number, clean: boolean) {
+  const tr = k.car(0xd6262e, x, z, ry, true);
+  if (!clean) for (let i = 0; i < 14; i++) { const side = i % 2 ? 0.97 : -0.97; const m = k.box(0.25 + 0.35 * rnd(i), 0.12 + 0.2 * rnd(i + 3), 0.02, [0x6a4a2a, 0x5a3a1e][i % 2], -2.4 + 4.6 * rnd(i + 9), 0.5 + 0.7 * rnd(i + 4), side, 0.01, tr.body); m.rotation.z = rnd(i + 1) - 0.5; }
+  if (!clean) [0.2, 0.9, 1.6].forEach((px, i) => k.box(0.35, 0.02, 0.3 + 0.2 * rnd(i), 0x6a4a2a, px + 0.2, 1.73, -0.5 + 0.5 * i, 0.01, tr.body));
+  return tr;
+}
+/** Túnel de lavado: cinta transportadora con guía de ruedas, cuatro rodillos de colores que giran, arco de espuma tricolor, cortina de
+ *  tiras colgantes, arco de soplado, carteles de neón y la salida con luz de día. «wax»: arco de cera caliente arcoíris, cartel «HOT WAX»,
+ *  pantalla «HUMAN DETECTED · SHINE 100 %» y la camioneta de Earl, sucia, mirando desde la salida con los faros encendidos. */
+function carwash(): Built {
+  const wax = WASH === "wax";
+  const k = new Kit(); k.light(0xeaf6ff, 0xd8ecff, 0x6a7a8a, 3, 9, 6, 1.6);
+  flat(k, 0xffffff, 40, 40, 0, 0, -4).material = tiles("check", "#9aa4b0", "#8a94a0", 22);
+  flat(k, 0x3a3e46, 0.6, 22, -1.0, 0.006, -3);                          // cinta transportadora (carril de la rueda izquierda)
+  for (let z = -13; z < 8; z += 0.6) flat(k, 0x5a5e66, 0.6, 0.08, -1.0, 0.009, z);
+  [-1.34, -0.66].forEach((x) => k.box(0.06, 0.16, 12.6, 0xffd23a, x, 0.08, -6.6, 0.01));   // guías amarillas
+  // pared del fondo: puerta de salida abierta con luz de día
+  [-3.6, 3.6].forEach((x) => k.box(2.8, 5, 0.3, 0x2a6ad6, x, 2.5, -12.2, 0.05)); k.box(4.4, 1.6, 0.3, 0x2a6ad6, 0, 4.2, -12.2, 0.05);
+  label(k, ["EXIT ▸"], 1.6, 0.5, "#1d1d22", "#3aff7a", -3.6, 2.2, -12.03, 0, true);
+  flat(k, 0xb8bcc4, 8, 10, 0, 0.004, -17.5);   // explanada de salida (al otro lado de la puerta abierta)
+  // cuatro rodillos a los lados, detrás de Earl
+  [[-2.6, -1.4, 1], [2.6, -1.4, -1], [-2.6, -5.2, -1], [2.6, -5.2, 1]].forEach(([x, z, d], i) => washBrush(k, x, z, i % 2 ? [0x2a6ad6, 0x3ad0ff, 0xffffff] : [0xff4ab4, 0xffd23a, 0xffffff], d));
+  // arco de espuma (o de cera): pórtico con boquillas y cascada de pompas
+  const arch = (z: number, cols: number[], txt: string[], bg: string) => {
+    const a = k.solid(k.group(0, 0, z), "arch"); [-3.3, 3.3].forEach((x) => k.box(0.25, 3.6, 0.25, 0x8a8e96, x, 1.8, 0, 0.03, a)); k.box(6.85, 0.3, 0.3, 0x8a8e96, 0, 3.6, 0, 0.04, a);
+    for (let x = -2.8; x <= 2.81; x += 0.4) k.cyl(0.04, 0.06, 0.16, 0x3a3e46, x, 3.38, 0, a, 8);
+    const s = label(k, txt, 1.5, 0.45, bg, "#ffffff", 0, 0, 0, 0, true); s.removeFromParent(); s.position.set(-3.3, 2.1, 0.14); a.add(s);   // cartel en el poste (fuera de la franja del titular)
+    foamFall(k, -2.8, 2.8, z - 0.2, 3.3, cols);
+  };
+  arch(-3.3, [0xff8ad6, 0x8ad6ff, 0xfff27a], ["TRIPLE FOAM"], "#d63a9a");
+  arch(-8.0, wax ? [0xff4a4a, 0xffb02a, 0xffe24a, 0x4ad66a, 0x4a8aff, 0xa04aff] : [0xffffff, 0xd8f0ff], wax ? ["HOT WAX"] : ["SPOT-FREE RINSE"], wax ? "#d6262e" : "#2a6ad6");
+  // cortina de tiras que cuelgan y se balancean
+  const cur = k.group(0, 3.4, -10.4); cur.userData.air = true;
+  for (let i = 0; i < 16; i++) { const s = k.box(0.22, 1.8, 0.02, [0x3ad0ff, 0xff4ab4][i % 2], -3 + i * 0.4, -0.9, 0, 0.004, cur); k.ups.push((t) => { s.rotation.x = 0.25 * Math.sin(t * 4 + i * 0.7); }); }
+  // pantalla colgada (plano de detalle)
+  const sc = k.group(3.6, 2.3, -6.6); sc.rotation.y = -0.3; sc.userData.air = true; k.box(1.9, 1.0, 0.12, 0x1d1d22, 0, 0, 0, 0.03, sc);
+  [-0.7, 0.7].forEach((x) => k.box(0.03, 0.5, 0.03, 0x8a8e96, x, 0.75, 0, 0.005, sc));
+  const st = label(k, wax ? ["HUMAN DETECTED", "WAXING...", "SHINE 100%"] : ["SCANNING VEHICLE", "HOOD: TRUCKER HAT", "WASH: STARTED"], 1.8, 0.9, "#0a0a12", wax ? "#ffd23a" : "#3aff7a", 0, 0, 0, 0, true);
+  st.removeFromParent(); st.position.z = 0.07; sc.add(st); k.focus = st;
+  // semáforo de entrada «STOP / GO»
+  const tl = k.solid(k.group(-4.6, 0, -6.6), "pole"); k.cyl(0.06, 0.06, 2.4, 0x5a5e66, 0, 1.2, 0, tl, 8); k.box(0.4, 0.8, 0.3, 0x1d1d22, 0, 2.7, 0, 0.05, tl);
+  const red = k.ball(0.12, 0xff2a2a, 0, 2.9, 0.16, tl), grn = k.ball(0.12, 0x2aff5a, 0, 2.5, 0.16, tl);
+  k.ups.push((t) => { const on = Math.sin(t * 2) > 0; red.material = T(0xff2a2a, on ? 0.95 : 0.1); grn.material = T(0x2aff5a, on ? 0.1 : 0.95); });
+  if (wax) {   // la camioneta, sucia, al otro lado de la salida abierta, mirando a Earl con los faros encendidos (plano de detalle)
+    const tr = muddyTruck(k, 0, -16.5, Math.PI / 2, false);
+    [0.6, -0.6].forEach((z) => { const h = k.box(0.06, 0.16, 0.36, 0xfff6c8, 2.36, 0.72, z, 0.04, tr.body); h.material = T(0xfff6c8, 1); });
+  }
+  return camera(k, "toon_carwash");
+}
+/** Fuera del autolavado: edificio del túnel con la boca de entrada, cartel gigante «SUDZ EXPRESS · UNLIMITED», quiosco de pago con
+ *  pantalla, aspiradoras de monedas con mangueras, caseta del encargado (con él dentro) y la camioneta de Earl llena de barro.
+ *  «scan»: la pantalla del quiosco dice «HOOD DETECTED: TRUCKER HAT». «bill»: Earl ya brilla, la pantalla cobra «HUMAN WASH +$40»
+ *  y la camioneta pita (ondas) celosa. */
+function washlot(): Built {
+  const scan = WASH === "scan", bill = WASH === "bill";
+  const k = new Kit(); k.light(); k.ground(0x7cc95a);
+  flat(k, 0x9a9ea6, 34, 20, 0, 0.008, -5);   // asfalto del recinto (se anda por él: aparcamiento, no calzada)
+  for (let x = -12; x <= 12; x += 3) if (Math.abs(x) > 4) flat(k, 0xf4f4f0, 0.1, 4, x, 0.012, -3);
+  // edificio del túnel (12 × 5 m) con boca de entrada y franja de colores
+  const bd = k.solid(k.group(0, 0, -11.5), "building");
+  [-4.1, 4.1].forEach((x) => k.box(3.8, 4.6, 6, 0xf4f4f0, x, 2.3, 0, 0.05, bd)); k.box(12, 1.2, 6, 0xf4f4f0, 0, 4.0, 0, 0.05, bd);
+  k.box(4.4, 3.4, 0.1, 0x1d2a3a, 0, 1.7, -1.0, 0.01, bd);
+  [0xff4ab4, 0xffd23a, 0x3ad0ff].forEach((c, i) => k.box(12.1, 0.25, 6.05, c, 0, 3.55 + i * 0.25, 0, 0.01, bd));
+  const tl = label(k, ["SUDZ", "EXPRESS"], 2.6, 1.1, "#2a6ad6", "#ffffff", 0, 0, 0, 0, true); tl.removeFromParent(); tl.position.set(4.1, 2.2, 3.06); bd.add(tl);   // carteles en las fachadas, a la altura de los ojos
+  const ul = label(k, ["UNLIMITED", "WASH CLUB"], 2.4, 1.0, "#ffd23a", "#d6262e", 0, 0, 0); ul.removeFromParent(); ul.position.set(-4.1, 2.2, 3.06); bd.add(ul);
+  foamFall(k, -2, 2, -8.3, 3.2, [0xff8ad6, 0x8ad6ff, 0xffffff]);   // espuma asomando por la boca
+  // quiosco de pago (plano de detalle) con pantalla
+  const ks = k.solid(k.group(3.0, 0, -4.4), "kiosk"); ks.rotation.y = -0.35; k.box(0.7, 1.2, 0.5, 0x2a6ad6, 0, 0.6, 0, 0.06, ks); k.box(0.8, 0.7, 0.55, 0x2a6ad6, 0, 1.55, 0, 0.08, ks);
+  k.box(0.9, 0.12, 0.65, 0xffd23a, 0, 1.96, 0, 0.03, ks);
+  const scr = label(k, scan ? ["SCANNING...", "HOOD DETECTED:", "TRUCKER HAT", "WASH THE HAT"] : bill ? ["HUMAN WASH", "NOT IN PLAN", "+$40", "THANK YOU!"] : ["UNLIMITED", "WASH CLUB", "MEMBER: EARL", "WELCOME!"], 0.6, 0.5, "#0a0a12", bill ? "#ff4a4a" : "#3aff7a", 0, 0, 0, 0, true);
+  scr.removeFromParent(); scr.position.set(0, 1.58, 0.28); ks.add(scr); k.focus = scr;
+  const eye = k.ball(0.06, 0xff2a2a, 0, 1.88, 0.3, ks); k.ups.push((t) => { eye.material = T(0xff2a2a, Math.sin(t * 7) > 0 ? 0.95 : 0.2); });   // ojo del escáner
+  // aspiradoras de monedas con manguera
+  [[-7.5, -4.2], [-10.5, -4.2], [7.5, -4.2], [10.5, -4.2]].forEach(([x, z], i) => { const v = k.solid(k.group(x, 0, z), "vacuum"); k.cyl(0.3, 0.35, 1.1, [0xffd23a, 0x2a6ad6][i % 2], 0, 0.55, 0, v, 14);
+    k.cyl(0.04, 0.04, 2.6, 0x8a8e96, 0, 1.3, 0, v, 8); k.box(0.7, 0.4, 0.1, 0xffffff, 0, 2.5, 0, 0.02, v);
+    const vl = label(k, ["VACUUM"], 0.64, 0.3, "#ffffff", "#2a6ad6", 0, 0, 0); vl.removeFromParent(); vl.position.set(0, 2.5, 0.06); v.add(vl);
+    const hose = k.mesh(new THREE.TorusGeometry(0.45, 0.04, 6, 16, Math.PI * 1.3), 0x1d1d22, 0.2, 1.4, 0.32, 0.01, v); hose.rotation.z = -0.8; });
+  // caseta del encargado (Dustin) con ventanilla
+  const bo = k.solid(k.group(-5.2, 0, -6.6), "booth"); k.box(1.8, 2.5, 1.6, 0xf4f4f0, 0, 1.25, 0, 0.05, bo); k.box(2.0, 0.15, 1.8, 0xd6262e, 0, 2.58, 0, 0.03, bo);
+  k.box(1.2, 0.8, 0.04, 0xcfe9ff, 0, 1.5, 0.81, 0.01, bo);
+  const att = extra(k, -5.2, -5.4, 0xd6262e, 0x3a4a6a, 7, false, 0.3);
+  const cap = k.group(0, 1.78, 0, att); k.cyl(0.16, 0.16, 0.08, 0xd6262e, 0, 0, 0, cap, 12); k.box(0.2, 0.02, 0.14, 0xd6262e, 0, -0.03, 0.14, 0.005, cap);
+  if (bill) { const rc = k.group(0.4, 1.1, 0.25, att); k.box(0.2, 0.5, 0.01, 0xffffff, 0, 0, 0, 0.002, rc); }   // le enseña el tique
+  // camioneta de Earl, sucia, a la derecha; en «bill» pita celosa (ondas)
+  const tr = muddyTruck(k, 7.6, -0.9, Math.PI, false);
+  if (WASH === "mud") k.focus = tr.g;   // «mud»: plano de detalle de la camioneta llena de barro
+  if (bill) { const w = k.group(5.0, 1.1, -0.9); w.userData.air = true; [0, 1, 2].forEach((i) => { const r = k.mesh(new THREE.TorusGeometry(0.3, 0.03, 6, 20, Math.PI * 0.6), 0xffd23a, 0, 0, 0, 0.005, w); r.rotation.set(0, Math.PI / 2, -Math.PI * 0.3);
+      k.ups.push((t) => { const u = (t * 1.5 + i / 3) % 1; r.scale.setScalar(0.5 + 2.2 * u); r.visible = u < 0.9; }); });
+    const hl = [0.6, -0.6].map((z) => k.box(0.06, 0.16, 0.36, 0xfff6c8, 2.36, 0.72, z, 0.04, tr.body)); k.ups.push((t) => hl.forEach((h) => { h.material = T(0xfff6c8, Math.sin(t * 8) > 0 ? 1 : 0.1); })); }
+  [[-14, -2], [14, -2.5]].forEach(([x, z], i) => k.tree(x, z, 1.4, [0x4caf50, 0x43a047][i], 60 + i));
+  [[-9, 2.5], [9, 2.5]].forEach(([x, z]) => streetLamp(k, x, z, false));
+  return camera(k, "toon_washlot");
+}
+
 const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_driveway: () => suburb("driveway"), toon_locked: () => suburb("locked"), toon_cornroad: () => corn(true), toon_river: river, toon_nursery: nursery, toon_corn: () => corn(), toon_airport: airport,
   toon_whitehouse: whitehouse, toon_launch: () => launch(false), toon_liftoff: () => launch(true), toon_living: living, toon_highway: highway, toon_forest: forest, toon_coffee: coffee,
   toon_suburb_tip: withTip(() => suburb("driveway"), "roll"), toon_living_tip: withTip(living), toon_airport_tip: withTip(airport), toon_whitehouse_tip: withTip(whitehouse), toon_liftoff_tip: withTip(() => launch(true)),
@@ -2263,6 +2380,7 @@ const SETS: Record<string, () => Built> = { toon_suburb: () => suburb(), toon_dr
   toon_dmv: withDmv(dmv, ""), toon_dmv_wait: withDmv(dmv, "wait"), toon_heaven: heaven,
   toon_cabin: withArm(cabin, ""), toon_cabin_war: withArm(cabin, "war"), toon_baggage: withArm(baggage, ""), toon_baggage_row: withArm(baggage, "row"),
   toon_hoa: withHoa(hoa, ""), toon_hoa_spy: withHoa(hoa, "spy"), toon_hoa_paved: withHoa(hoa, "paved"), toon_clubhouse: withHoa(clubhouse, ""), toon_clubhouse_fines: withHoa(clubhouse, "fines"),
+  toon_carwash: withWash(carwash, ""), toon_carwash_wax: withWash(carwash, "wax"), toon_washlot: withWash(washlot, ""), toon_washlot_scan: withWash(washlot, "scan"), toon_washlot_bill: withWash(washlot, "bill"), toon_washlot_mud: withWash(washlot, "mud"),
   toon_curb: withBin(curb, ""), toon_curb_denied: withBin(curb, "denied"), toon_curb_welcome: withBin(curb, "welcome"), toon_curb_cops: withBin(curb, "cops"),
   toon_attic: withBin(attic, ""), toon_attic_plate: withBin(attic, "plate") };
 export const TOON_SETS = Object.keys(SETS);

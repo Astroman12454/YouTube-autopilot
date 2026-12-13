@@ -358,6 +358,13 @@ Los gráficos y escenarios NO siguen la referencia: escenarios 3D de dibujos y E
 
 **Respiración de la voz (Luis, 11-12-2026: «va demasiado seguido, no hay espacio entre frases»):** la voz sigue rápida (3,4 palabras/s al hablar), pero `acting` añade silencio tras cada punto (+0,28 s → ~0,4 s), pregunta (+0,38 s) o exclamación (+0,34 s) y uno corto tras cada coma (+0,10 s). Cifras en `acting.GAPS_HUMOR`; test `test_humor_voice_breathes_between_sentences`.
 
+### Experimentos del humor (14-12-2026)
+Cada episodio de humor lleva `"exp"` con una opción de cada pieza de `cutaway/experiments.json` (pídela con `python -m cutaway.engine.experiments plan`).
+El validador comprueba que el guion y la ficha cumplan cada opción (p. ej. `fact: none` → escenas con `framing: true` y sin «Real fact»;
+`ending: loop` → `loop: true`; `title: what_if` → título «What If…?»; `length` → rango de palabras). Con `exp`, el dato real, la pregunta final,
+`hook`, `protagonist`/`promise` y `yt_hook` pasan a ser opcionales en el humor. `question` en la ficha solo es obligatoria con `ending: question`
+(si no, puede ir solo en el texto de las redes).
+
 ### Qué ideas elige Luis para el humor (entrenamiento por tandas, 11-12-2026; 5.ª tanda: 7 de 10 aciertos)
 **Sí:** un gesto cotidiano muy americano y reconocible (propinas, Costco, darse de baja del gimnasio, «no ice», «Bless you», Apple Watch,
 Tesla, gender reveal); la tecnología o un objeto de casa que se rebela contra Earl; una reacción desproporcionada de la gente o de las

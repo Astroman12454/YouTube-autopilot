@@ -6,6 +6,7 @@ Formato completo: cutaway/EPISODE_FORMAT.md.
 from __future__ import annotations
 
 import json
+from . import experiments as _exp
 import re
 from pathlib import Path
 
@@ -202,8 +203,9 @@ def _hook(ep: dict, errs: list[str]) -> None:
     contradiction = dos hechos que chocan («…but she told no one») · stakes = lo que está en juego y el reloj."""
     h = ep.get("hook")
     date = str(ep.get("episode_id", ""))[:10]
+    exp = _exp.active(ep)   # humor con experimento (14-12-2026): la entrada es una pieza más del experimento
     if h is None:
-        if date >= "2026-11-27":
+        if date >= "2026-11-27" and not exp:
             errs.append(f"hook obligatorio: {{type: {'|'.join(HOOK_TYPES)}}} (ver «Ganchos» en EPISODE_FORMAT.md)")
         return
     t = h.get("type") if isinstance(h, dict) else None
@@ -226,7 +228,7 @@ def _hook(ep: dict, errs: list[str]) -> None:
         errs.append(f"hook {t}: la primera frase necesita una cifra")
     if t == "contradiction" and not ({"but", "yet", "except", "still", "never", "nobody", "no"} & set(ws)):
         errs.append("hook contradiction: la escena 1 necesita el choque (but / yet / never / nobody…)")
-    if t == "ending_first":
+    if t == "ending_first" and not exp:
         last = set((ep["scenes"][-1] or {}).get("claim_ids") or [])
         if not set(s1.get("claim_ids") or []) & (last | {c for s in ep["scenes"][-3:] for c in (s.get("claim_ids") or [])}):
             errs.append("hook ending_first: la escena 1 debe adelantar un hecho del desenlace (comparte un claim con las últimas escenas)")
@@ -417,6 +419,10 @@ def _viral_rules(ep: dict, errs: list[str]) -> None:
     if not sc:
         return
     first = (_sentences(sc[0].get("narration", "")) or [""])[0]
+    if _exp.active(ep):   # humor con experimento: entrada y final los decide exp (experiments.check); se mantiene lo corto
+        if len(words(first)) > 12:
+            errs.append(f"viral a: la primera frase tiene {len(words(first))} palabras; máximo 12 (se oye en ~2 s)")
+        return
     if len(words(first)) > 10:
         errs.append(f"viral a (TikTok, 1–2 s): la primera frase tiene {len(words(first))} palabras; máximo 10 y tiene que ser el desastre pasando")
     if first.endswith("?") or (ep.get("hook") or {}).get("type") == "question":
@@ -452,6 +458,8 @@ def _story_rules(ep: dict, errs: list[str]) -> None:
     if not moving:
         errs.append("regla 1 (primeros 5 s): la escena 1 debe mostrar algo pasando con riesgo (world: fx o actor con action/emote; "
                     "inv: alert, storm, lost o flash; info: graphic en el primer beat)")
+    if _exp.active(ep):   # humor con experimento (Luis, 14-12-2026): protagonista, promesa y respuesta son piezas que se prueban
+        return
     # 2) protagonista
     pr = ep.get("protagonist")
     if not isinstance(pr, dict) or not pr.get("name") or not pr.get("goal"):
@@ -863,6 +871,13 @@ def _humor_rules(ep: dict, errs: list[str]) -> None:
     """Humor de Earl (Luis, 11-12-2026, referencia @elrizoloco): de tú al espectador, corto, cortes secos, subtítulos karaoke."""
     if ep.get("format") != "humor":
         return
+    if _exp.active(ep):   # primera frase y duración: las decide exp (experiments.check)
+        for i, sc in enumerate(ep["scenes"][1:], 1):
+            if sc.get("visual", {}).get("transition", "cut") != "cut":
+                errs.append(f"scenes[{i}]: humor con cortes secos entre escenas (transition: cut)")
+        if ep.get("captions_style") != "karaoke":
+            errs.append("humor: captions_style karaoke (subtítulos de 2–3 palabras con la que suena en amarillo)")
+        return
     first = re.split(r"(?<=[.!?])\s+", ep["scenes"][0]["narration"].strip())[0].lower()
     if not re.search(r"\byou('re|'ve|'d|'ll)?\b|\byour\b", first):
         errs.append("humor: la primera frase le habla al espectador de tú («you…», «if you…»)")
@@ -898,6 +913,7 @@ def validate(ep: dict) -> list[str]:
     _toon_rules(ep, errs)
     _channel_humor_rules(ep, errs)
     _humor_rules(ep, errs)
+    errs.extend(_exp.check(ep))
     for i, sc in enumerate(ep["scenes"]):   # voz que actúa (acting.py)
         if "pause_before" in sc and not (isinstance(sc["pause_before"], (int, float)) and 0 <= sc["pause_before"] <= 0.8):
             errs.append(f"scenes[{i}].pause_before: segundos entre 0 y 0,8")
@@ -1008,7 +1024,8 @@ def validate(ep: dict) -> list[str]:
         else:
             _card(v, f"{where}.visual", errs)
         _common(v, f"{where}.visual", errs)
-    if not LIM["min_words"] <= total <= LIM["max_words"]:
+    wr = _exp.word_range(ep)
+    if wr is None and not LIM["min_words"] <= total <= LIM["max_words"]:
         errs.append(f"narración total de {total} palabras (entre {LIM['min_words']} y {LIM['max_words']})")
     return errs
 

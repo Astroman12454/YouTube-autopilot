@@ -1,0 +1,96 @@
+"""Experimentos del humor (Luis, 14-12-2026): cada vídeo prueba una combinación distinta de piezas y se mide.
+El banco no fuerza el dato real, la pregunta final ni la entrada de siempre; lo que dice cada opción se cumple de verdad."""
+import copy
+import json
+from pathlib import Path
+
+from cutaway.engine import experiments as X
+from cutaway.engine.validate import validate
+from cutaway.engine import release_rules
+
+BASE = {
+    "episode_id": "2026-12-20-test-humor-01-en", "title": "t", "style": "infographic", "part": 1, "parts": 1, "pillar": "comedy",
+    "music": "pursuit", "format": "humor", "captions_style": "karaoke", "loop": False, "experiment": "prueba del banco de variables",
+    "variety_exception": "test", "characters": [], "sources": [], "claims": [],
+    "scenes": [],
+}
+G = {"type": "mascot", "who": "earl", "pose": "panic", "mood": "shock", "x": 0.5}
+
+
+def _ep(lines: list[str], exp: dict, **kw) -> dict:
+    e = copy.deepcopy(BASE)
+    e["exp"] = exp
+    for i, t in enumerate(lines):
+        e["scenes"].append({"id": f"s{i+1}", "narration": t, "framing": True, "pace": "fast", "visual": {"kind": "info", "bg": "toon_carwash", "transition": "cut",
+                            "beats": [{"head": "EARL", "graphic": G, "bg": "toon_carwash"}]}})
+    e.update(kw)
+    return e
+
+
+EXP = {"opening": "mid_action", "format": "story", "ending": "twist", "fact": "none", "length": "short", "pov": "third",
+       "joke": "escalation", "pace": "fast", "music": "pursuit", "topic": "tech", "title": "i_statement"}
+SHORT = ["Earl is stuck inside the car wash.", "The brushes think his hat is a hood.", "Triple foam hits him in the face.",
+         "Hot wax turns his mullet into chrome.", "His truck drives out without him, sparkling clean.", "Earl waves goodbye from the dryer."]
+
+
+def _exp_errs(e):
+    return [x for x in validate(e) if x.startswith("exp")]
+
+
+def test_bank_is_complete():
+    for d, spec in X.bank().items():
+        assert spec["label"] and len(spec["options"]) >= 3, d
+        for o, v in spec["options"].items():
+            assert v.get("how"), f"{d}.{o}"
+    assert all("words" in v for v in X.bank()["length"]["options"].values())
+
+
+def test_humor_needs_an_experiment_from_the_cutoff():
+    e = _ep(SHORT, EXP)
+    del e["exp"]
+    assert any("exp: falta" in x for x in validate(e))
+
+
+def test_no_fact_no_question_and_short_is_allowed():
+    errs = [x for x in validate(_ep(SHORT, EXP)) if not x.startswith(("variedad", "escenarios:"))]   # esas dependen de los vídeos anteriores
+    assert errs == [], errs
+
+
+def test_options_are_really_applied():
+    assert any("fact none" in x for x in _exp_errs(_ep(SHORT[:-1] + ["Real fact: car washes are big business."], EXP)))
+    assert any("ending question" in x for x in _exp_errs(_ep(SHORT, {**EXP, "ending": "question"})))
+    assert any("ending twist" in x for x in _exp_errs(_ep(SHORT[:-1] + ["Would you do it?"], EXP)))
+    assert any("pov second" in x for x in _exp_errs(_ep(SHORT, {**EXP, "pov": "second"})))
+    assert any("length long" in x for x in _exp_errs(_ep(SHORT, {**EXP, "length": "long"})))
+    assert any("opening pov" in x for x in _exp_errs(_ep(SHORT, {**EXP, "opening": "pov"})))
+    assert any("ending loop" in x for x in _exp_errs(_ep(SHORT, {**EXP, "ending": "loop"})))
+    assert any("music" in x for x in _exp_errs(_ep(SHORT, {**EXP, "music": "dread"})))
+    assert any("no existe" in x for x in _exp_errs(_ep(SHORT, {**EXP, "opening": "nope"})))
+
+
+def test_release_title_follows_the_title_option():
+    e = _ep(SHORT, {**EXP, "title": "what_if"})
+    rel = {"youtube": {"title": "I Got Washed Instead of My Truck"}}
+    assert any("what_if" in x for x in X.check_release(e, rel))
+    assert not X.check_release(e, {"youtube": {"title": "What If the Car Wash Washed You?"}})
+
+
+def test_plan_gives_a_valid_combination():
+    B = X.bank()
+    for mode in ("explore", "exploit"):
+        p = X.plan(mode, seed="t")
+        assert set(p["exp"]) == set(B)
+        for d, o in p["exp"].items():
+            assert o in B[d]["options"]
+
+
+def test_scores_are_relative_to_the_channel_median(monkeypatch):
+    eps = [{"episode_id": f"e{i}", "exp": EXP, "format": "humor"} for i in range(3)]
+    perf = {f"e{i}": {"id": f"e{i}", "published_at": "2026-12-14T19:00", "stats": {"youtube": {"views": v, "measured_at": "2026-12-16T19:00"}}}
+            for i, v in enumerate((100, 200, 400))}
+    monkeypatch.setattr(X, "_perf", lambda: perf)
+    s = X.scores(eps)
+    assert s == {"e0": 0.5, "e1": 1.0, "e2": 2.0}
+    young = {k: {**v, "stats": {"youtube": {"views": 5, "measured_at": "2026-12-14T20:00"}}} for k, v in perf.items()}
+    monkeypatch.setattr(X, "_perf", lambda: young)
+    assert X.scores(eps) == {}   # menos de 24 h: no cuenta

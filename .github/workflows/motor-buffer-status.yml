@@ -1,0 +1,29 @@
+name: Motor - Estado en Buffer (solo lectura)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "id del episodio o episodes/<id>.json"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: motor
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Estado en Buffer
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          ID="$(basename "${{ inputs.episode }}" .json)"
+          git fetch origin renders --depth=1
+          git show "origin/renders:cutaway_out/$ID/published.json" > /tmp/published.json
+          python3 publisher/buffer_post_status.py /tmp/published.json

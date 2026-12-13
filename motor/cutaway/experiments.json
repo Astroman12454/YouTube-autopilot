@@ -1,0 +1,113 @@
+{
+ "note": "Banco de variables del humor (Luis, 14-12-2026: «probar 1000 cosas distintas para ver qué se hace viral»). Cada vídeo de humor lleva \"exp\": {pieza: opción}. `python -m cutaway.engine.experiments plan` propone la combinación del siguiente vídeo (explotar lo que gana o explorar lo poco probado) y `report` cruza cada opción con las cifras. Las opciones con \"ready\": false necesitan algo nuevo en el motor: se construyen antes de usarlas. Añadir opciones nuevas aquí cuando se te ocurran (con su \"how\").",
+ "dims": {
+  "opening": {
+   "label": "Entrada (primeros 2 s)",
+   "options": {
+    "climax_first": {"how": "Fotograma 0 = el momento más loco; luego «Rewind.» y la historia desde el principio (hook.type ending_first)."},
+    "mid_action": {"how": "Empieza en plena acción, sin rewind: la historia ya está pasando y avanza en orden."},
+    "pov": {"how": "Primera frase «POV: …» (el espectador es Earl o el testigo)."},
+    "absurd_question": {"how": "Primera frase = la pregunta absurda «What if…?» dicha en voz alta (termina en ?)."},
+    "bold_claim": {"how": "Primera frase = afirmación imposible en presente («Earl is legally a car now.»)."},
+    "list_promise": {"how": "Primera frase anuncia una lista («3 ways your car wash hates you.») y el vídeo la cumple."},
+    "silent_title": {"how": "0,6–0,8 s de silencio con el titular gigante antes de la primera palabra (scenes[0].pause_before ≥ 0.5)."}
+   }
+  },
+  "format": {
+   "label": "Formato",
+   "options": {
+    "what_if_escalation": {"how": "«What if…» y la consecuencia crece en cada frase hasta un final físico absurdo."},
+    "fake_tutorial": {"how": "Tutorial falso «How to … in 3 steps» que sale fatal; titulares STEP 1/2/3."},
+    "top_list": {"how": "Top 3/5 cuenta atrás («Number 3…»), cada punto peor que el anterior."},
+    "fake_ad": {"how": "Anuncio/teletienda falso («Tired of…? Introducing…»), con letra pequeña al final."},
+    "diary": {"how": "Diario de Earl por días u horas («Day 1… Day 3… Day 30…»), titulares con la fecha."},
+    "rules": {"how": "Reglas absurdas de un sitio («Rule 1 of the car wash: …»), una por escena."},
+    "story": {"how": "Historia contada en orden, sin estructura fija, con un giro."}
+   }
+  },
+  "ending": {
+   "label": "Final",
+   "options": {
+    "question": {"how": "Última frase = pregunta para comentarios (= release.question)."},
+    "twist": {"how": "Giro final inesperado en la última frase; sin pregunta."},
+    "loop": {"how": "La última frase enlaza con la primera para que el vídeo se repita sin corte (loop: true)."},
+    "hard_cut": {"how": "Corte seco en pleno caos, a mitad de remate; sin pregunta ni cierre."},
+    "callback": {"how": "Vuelve el primer chiste o el primer objeto como remate final."},
+    "cliffhanger": {"how": "Termina con «Part 2?» o con algo a punto de pasar."}
+   }
+  },
+  "fact": {
+   "label": "Dato real",
+   "options": {
+    "none": {"how": "Sin dato real: todo es humor (escenas con framing: true, sin claims)."},
+    "end": {"how": "«Real fact: …» al final, con su claim y fuente."},
+    "start": {"how": "El dato real abre el vídeo y la locura sale de él."},
+    "woven": {"how": "El dato real dentro de un chiste a mitad del vídeo, sin anunciarlo."}
+   }
+  },
+  "length": {
+   "label": "Duración",
+   "options": {
+    "short": {"how": "30–50 palabras (≈12–18 s).", "words": [30, 50]},
+    "medium": {"how": "55–90 palabras (≈20–30 s).", "words": [55, 90]},
+    "long": {"how": "95–130 palabras (≈35–45 s).", "words": [95, 130]}
+   }
+  },
+  "pov": {
+   "label": "Quién narra",
+   "options": {
+    "second": {"how": "De tú al espectador (you/your en la primera frase)."},
+    "third": {"how": "En tercera persona: «Earl…» (el nombre en la primera frase)."},
+    "first": {"how": "Earl en primera persona: «I…/my…» en la primera frase."}
+   }
+  },
+  "joke": {
+   "label": "Mecánica de chiste",
+   "options": {
+    "escalation": {"how": "Cada frase sube un nivel la consecuencia."},
+    "literal_machine": {"how": "Una máquina o app se toma todo al pie de la letra."},
+    "institution_overreacts": {"how": "Una institución (FBI, HOA, banco, iglesia) reacciona de forma desproporcionada."},
+    "role_reversal": {"how": "Los papeles se invierten (la cosa trata a Earl como a una cosa)."},
+    "deadpan": {"how": "Todo contado muy serio, como un documental, con lo absurdo dicho sin reírse."},
+    "petty_war": {"how": "Guerra mezquina que escala entre Earl y alguien (vecino, empleado, máquina)."}
+   }
+  },
+  "pace": {
+   "label": "Ritmo de voz",
+   "options": {
+    "fast": {"how": "Todas las escenas con pace fast."},
+    "build": {"how": "Empieza normal y acelera: pace fast solo en la segunda mitad."},
+    "beat_pause": {"how": "Normal con una pausa seca antes del remate final (reveal en la penúltima o última escena)."}
+   }
+  },
+  "music": {
+   "label": "Música",
+   "options": {
+    "pursuit": {"how": "music pursuit (la de siempre)."},
+    "tension_v2": {"how": "music tension_v2: tensión seria para contrastar con lo absurdo."},
+    "mystery": {"how": "music mystery."},
+    "dread": {"how": "music dread: épica/drama exagerado para algo trivial."}
+   }
+  },
+  "topic": {
+   "label": "Tema",
+   "options": {
+    "everyday_us": {"how": "Gesto cotidiano muy americano (Costco, propinas, HOA, DMV)."},
+    "tech": {"how": "Tecnología o app que se rebela."},
+    "seasonal": {"how": "Fecha o actualidad de EE. UU. (Navidad, Super Bowl, Hacienda, Black Friday)."},
+    "relationships": {"how": "Familia, pareja, vecinos, compañeros de trabajo."},
+    "travel": {"how": "Aviones, aeropuertos, carretera, hoteles."}
+   }
+  },
+  "title": {
+   "label": "Título de YouTube",
+   "options": {
+    "i_statement": {"how": "Frase en primera persona: «The Car Wash Washed Me Instead of My Truck»."},
+    "what_if": {"how": "Empieza por «What If…» y termina en ?."},
+    "pov": {"how": "Empieza por «POV:»."},
+    "question": {"how": "Pregunta directa al espectador (termina en ?), sin «What if»."},
+    "number": {"how": "Lleva una cifra o un precio («I Paid $40 to Get Washed»)."}
+   }
+  }
+ }
+}

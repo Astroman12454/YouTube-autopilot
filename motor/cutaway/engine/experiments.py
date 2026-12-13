@@ -1,0 +1,307 @@
+"""Experimentos del humor (Luis, 14-12-2026): «si hacemos todo el rato lo mismo no encontraremos la fórmula; 6 intentos al día,
+ver cuál coge más visitas y retención, repetir lo que sobresale y analizar lo que va mal».
+
+Cada vídeo de humor lleva `"exp": {pieza: opción}` con una opción de cada pieza del banco (`cutaway/experiments.json`).
+- `check(ep)` / `check_release(ep, rel)`: la opción elegida se cumple de verdad en el guion y la ficha (lo usa el validador).
+- `python -m cutaway.engine.experiments plan`: propone la combinación del siguiente vídeo. 2 de cada 3 vídeos EXPLOTAN (lo que va
+  ganando en cada pieza, cambiando solo una) y 1 de cada 3 EXPLORA (2–3 piezas con las opciones menos probadas).
+- `python -m cutaway.engine.experiments report`: cada opción con sus vídeos y su puntuación (cifras de `_performance.json`).
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import random
+import re
+import statistics
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+BANK_FILE = ROOT / "cutaway" / "experiments.json"
+EP_DIR = ROOT / "episodes"
+EXP_FROM = "2026-12-14"                                   # humor desde aquí: "exp" obligatorio
+EXP_EXEMPT = {"2026-12-14-car-wash-washed-earl-01-en"}    # producido antes de que existiera el banco
+EXPLORE_EVERY = 3                                         # 1 de cada 3 vídeos explora
+MIN_AGE_H = 24                                            # cifras con al menos 24 h de vida
+
+
+def bank() -> dict:
+    return json.loads(BANK_FILE.read_text(encoding="utf-8"))["dims"]
+
+
+def _sentences(text: str) -> list[str]:
+    return [x.strip() for x in re.split(r"(?<=[.!?])\s+", str(text).strip()) if x.strip()]
+
+
+def _words(text: str) -> list[str]:
+    return [w for w in str(text).split() if re.search(r"[A-Za-z0-9]", w)]
+
+
+def required(ep: dict) -> bool:
+    eid = str(ep.get("episode_id", ""))
+    return ep.get("format") == "humor" and eid[:10] >= EXP_FROM and eid not in EXP_EXEMPT
+
+
+def active(ep: dict) -> bool:
+    return ep.get("format") == "humor" and isinstance(ep.get("exp"), dict)
+
+
+def word_range(ep: dict) -> tuple[int, int] | None:
+    if not active(ep):
+        return None
+    o = bank()["length"]["options"].get(ep["exp"].get("length"), {})
+    return tuple(o["words"]) if "words" in o else None
+
+
+def check(ep: dict) -> list[str]:
+    """Que la combinación exista y que el guion haga de verdad lo que dice cada opción."""
+    errs: list[str] = []
+    if ep.get("format") != "humor":
+        return errs
+    if not active(ep):
+        if required(ep):
+            errs.append("exp: falta la combinación del experimento ({pieza: opción}); pídela con `python -m cutaway.engine.experiments plan`")
+        return errs
+    B, x = bank(), ep["exp"]
+    for d, spec in B.items():
+        o = x.get(d)
+        if o not in spec["options"]:
+            errs.append(f"exp.{d}: «{o}» no existe ({', '.join(spec['options'])})")
+        elif spec["options"][o].get("ready") is False:
+            errs.append(f"exp.{d}: «{o}» aún no está construido en el motor (ready: false)")
+    for d in x:
+        if d not in B:
+            errs.append(f"exp.{d}: pieza desconocida ({', '.join(B)})")
+    if errs:
+        return errs
+    sc = ep.get("scenes") or []
+    if not sc:
+        return errs
+    first = (_sentences(sc[0].get("narration", "")) or [""])[0]
+    last = (_sentences(sc[-1].get("narration", "")) or [""])[-1]
+    f_low = first.lower()
+    nar_all = " ".join(s.get("narration", "") for s in sc)
+    n = len(_words(nar_all))
+    # entrada
+    op = x["opening"]
+    if op == "climax_first" and (ep.get("hook") or {}).get("type") != "ending_first":
+        errs.append("exp.opening climax_first: hook.type ending_first")
+    if op == "pov" and not f_low.startswith("pov"):
+        errs.append("exp.opening pov: la primera frase empieza por «POV: …»")
+    if op == "absurd_question" and not first.endswith("?"):
+        errs.append("exp.opening absurd_question: la primera frase es la pregunta (termina en ?)")
+    if op != "absurd_question" and first.endswith("?"):
+        errs.append(f"exp.opening {op}: la primera frase no es una pregunta (eso es absurd_question)")
+    if op == "silent_title" and not (sc[0].get("pause_before") or 0) >= 0.5:
+        errs.append("exp.opening silent_title: scenes[0].pause_before ≥ 0.5 (titular sin voz antes de hablar)")
+    if op == "list_promise" and not re.search(r"\b(\d+|three|five|two|four)\b", f_low):
+        errs.append("exp.opening list_promise: la primera frase anuncia cuántas cosas («3 ways…»)")
+    # final
+    en = x["ending"]
+    if en == "question" and not last.endswith("?"):
+        errs.append("exp.ending question: la última frase es la pregunta para comentarios")
+    if en != "question" and last.endswith("?") and en != "cliffhanger":
+        errs.append(f"exp.ending {en}: no acabes con pregunta (eso es ending question)")
+    if en == "loop" and not ep.get("loop"):
+        errs.append("exp.ending loop: loop: true (la última frase enlaza con la primera)")
+    # dato real
+    fa = x["fact"]
+    used = {c for s in sc for c in (s.get("claim_ids") or [])}
+    if fa == "none":
+        if used or "real fact" in nar_all.lower():
+            errs.append("exp.fact none: sin dato real (ninguna escena con claim_ids ni «Real fact»; escenas con framing: true)")
+    elif not used:
+        errs.append(f"exp.fact {fa}: el dato real lleva su claim (claim_ids) y fuente")
+    elif fa == "start" and not (sc[0].get("claim_ids") or sc[1].get("claim_ids") if len(sc) > 1 else False):
+        errs.append("exp.fact start: el dato real va en las 2 primeras escenas")
+    elif fa == "end" and not any(s.get("claim_ids") for s in sc[-2:]):
+        errs.append("exp.fact end: el dato real va en las 2 últimas escenas")
+    # duración
+    lo, hi = B["length"]["options"][x["length"]]["words"]
+    if not lo <= n <= hi:
+        errs.append(f"exp.length {x['length']}: {n} palabras; entre {lo} y {hi}")
+    # quién narra
+    pv = x["pov"]
+    if pv == "second" and not re.search(r"\byou('re|'ve|'d|'ll)?\b|\byour\b", f_low):
+        errs.append("exp.pov second: la primera frase le habla al espectador (you/your)")
+    if pv == "third" and "earl" not in f_low and "rocco" not in f_low:
+        errs.append("exp.pov third: el personaje se nombra en la primera frase («Earl…»)")
+    if pv == "first" and not re.search(r"\b(i|i'm|i've|my|me)\b", f_low):
+        errs.append("exp.pov first: el personaje habla en primera persona en la primera frase (I/my)")
+    # ritmo y música
+    pa = x["pace"]
+    if pa == "fast" and not all(s.get("pace") == "fast" for s in sc):
+        errs.append("exp.pace fast: todas las escenas con pace fast")
+    if pa == "build" and (sc[0].get("pace") == "fast" or sc[-2].get("pace") != "fast"):
+        errs.append("exp.pace build: empieza sin pace fast y la segunda mitad con pace fast")
+    if pa == "beat_pause" and not any(s.get("reveal") for s in sc[-2:]):
+        errs.append("exp.pace beat_pause: reveal: true en una de las 2 últimas escenas (pausa antes del remate)")
+    if ep.get("music") != x["music"]:
+        errs.append(f"exp.music {x['music']}: music del episodio = {x['music']}")
+    return errs
+
+
+def check_release(ep: dict, rel: dict) -> list[str]:
+    errs: list[str] = []
+    if not active(ep):
+        return errs
+    x = ep["exp"]
+    t = str((rel.get("youtube") or {}).get("title", "")).strip()
+    ts = x.get("title")
+    if ts == "what_if" and not (t.lower().startswith("what if") and t.endswith("?")):
+        errs.append("exp.title what_if: el título empieza por «What If…» y termina en ?")
+    if ts == "pov" and not t.lower().startswith("pov"):
+        errs.append("exp.title pov: el título empieza por «POV:»")
+    if ts == "question" and (not t.endswith("?") or t.lower().startswith("what if")):
+        errs.append("exp.title question: pregunta al espectador (termina en ?) sin «What if»")
+    if ts == "number" and not re.search(r"\d", t):
+        errs.append("exp.title number: el título lleva una cifra")
+    if ts == "i_statement" and (t.endswith("?") or not re.search(r"\b(i|me|my|i'm)\b", t.lower())):
+        errs.append("exp.title i_statement: frase en primera persona (I/Me/My), sin pregunta")
+    return errs
+
+
+# ------------------------------------------------------------------ cifras
+def _episodes() -> list[dict]:
+    out = []
+    for f in sorted(EP_DIR.glob("20*.json")):
+        try:
+            e = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        if active(e):
+            out.append(e)
+    return out
+
+
+def _perf() -> dict[str, dict]:
+    try:
+        v = json.loads((EP_DIR / "_performance.json").read_text(encoding="utf-8")).get("videos", [])
+    except (OSError, ValueError):
+        return {}
+    return {x["id"]: x for x in v}
+
+
+def _age_h(entry: dict, st: dict) -> float | None:
+    try:
+        pub = dt.datetime.fromisoformat(str(entry.get("published_at"))[:16])
+        mea = dt.datetime.fromisoformat(str(st.get("measured_at"))[:16])
+    except ValueError:
+        return None
+    return (mea - pub).total_seconds() / 3600
+
+
+def scores(eps: list[dict] | None = None) -> dict[str, float]:
+    """Puntuación por vídeo = media en las redes de (visitas / mediana de visitas de esa red), con % visto si lo hay.
+    1,0 = vídeo mediano del canal; 2,0 = el doble. Solo cifras con ≥24 h de vida."""
+    eps = eps if eps is not None else _episodes()
+    perf = _perf()
+    by_net: dict[str, dict[str, float]] = {}
+    ret: dict[str, dict[str, float]] = {}
+    for e in eps:
+        p = perf.get(e["episode_id"])
+        if not p:
+            continue
+        for net, st in (p.get("stats") or {}).items():
+            age = _age_h(p, st)
+            if age is not None and age < MIN_AGE_H:
+                continue
+            if st.get("views") is not None:
+                by_net.setdefault(net, {})[e["episode_id"]] = float(st["views"])
+            if st.get("avg_view_pct") is not None:
+                ret.setdefault(net, {})[e["episode_id"]] = float(st["avg_view_pct"])
+    out: dict[str, list[float]] = {}
+    for table in (by_net, ret):
+        for net, vals in table.items():
+            med = statistics.median(vals.values()) if vals else 0
+            if med <= 0:
+                continue
+            for eid, v in vals.items():
+                out.setdefault(eid, []).append(v / med)
+    return {k: sum(v) / len(v) for k, v in out.items()}
+
+
+def option_stats(eps: list[dict] | None = None) -> dict[str, dict[str, dict]]:
+    eps = eps if eps is not None else _episodes()
+    sc = scores(eps)
+    B = bank()
+    st = {d: {o: {"n": 0, "scored": [], "ids": []} for o in spec["options"]} for d, spec in B.items()}
+    for e in eps:
+        for d, o in e["exp"].items():
+            if d in st and o in st[d]:
+                st[d][o]["n"] += 1
+                st[d][o]["ids"].append(e["episode_id"])
+                if e["episode_id"] in sc:
+                    st[d][o]["scored"].append(sc[e["episode_id"]])
+    for d in st:
+        for o in st[d]:
+            s = st[d][o]["scored"]
+            st[d][o]["score"] = round(statistics.mean(s), 2) if s else None
+    return st
+
+
+def plan(mode: str | None = None, seed: str | None = None) -> dict:
+    eps = _episodes()
+    B = bank()
+    st = option_stats(eps)
+    rnd = random.Random(seed or dt.datetime.now().strftime("%Y-%m-%d-%H"))
+    if mode is None:
+        mode = "explore" if len(eps) % EXPLORE_EVERY == EXPLORE_EVERY - 1 or not any(st[d][o]["score"] is not None for d in st for o in st[d]) else "exploit"
+    last = eps[-1]["exp"] if eps else {}
+    ready = {d: [o for o, v in spec["options"].items() if v.get("ready") is not False] for d, spec in B.items()}
+
+    def least(d: str, avoid: str | None = None) -> str:
+        cands = [o for o in ready[d] if o != avoid] or ready[d]
+        m = min(st[d][o]["n"] for o in cands)
+        return rnd.choice([o for o in cands if st[d][o]["n"] == m])
+
+    def best(d: str) -> str | None:
+        sc = [(st[d][o]["score"], o) for o in ready[d] if st[d][o]["score"] is not None and len(st[d][o]["scored"]) >= 2]
+        return max(sc)[1] if sc else None
+
+    pick, why = {}, {}
+    if mode == "exploit":
+        for d in B:
+            b = best(d)
+            pick[d], why[d] = (b, "la que mejor va") if b else (least(d, last.get(d)), "aún sin datos: la menos probada")
+        d = rnd.choice(list(B))
+        pick[d], why[d] = least(d, pick[d]), "la única pieza que cambia (probar contra la que gana)"
+    else:
+        for d in B:
+            pick[d], why[d] = least(d, last.get(d)), "la menos probada"
+    return {"mode": mode, "exp": pick, "why": why, "how": {d: B[d]["options"][o]["how"] for d, o in pick.items()}}
+
+
+def report() -> str:
+    st = option_stats()
+    B = bank()
+    lines = []
+    for d, spec in B.items():
+        lines.append(f"\n{spec['label']} ({d})")
+        for o, v in sorted(st[d].items(), key=lambda kv: -(kv[1]["score"] or -1)):
+            s = "—" if v["score"] is None else f"{v['score']:.2f}"
+            lines.append(f"  {o:24s} vídeos {v['n']:2d}  con cifras {len(v['scored']):2d}  puntuación {s}")
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    a = argv if argv is not None else sys.argv[1:]
+    cmd = a[0] if a else "plan"
+    if cmd == "plan":
+        mode = a[1] if len(a) > 1 and a[1] in ("explore", "exploit") else None
+        p = plan(mode)
+        print(f"Modo: {p['mode']}  (2 de cada {EXPLORE_EVERY} explotan, 1 explora)")
+        print('"exp": ' + json.dumps(p["exp"], ensure_ascii=False))
+        for d, o in p["exp"].items():
+            print(f"  {d:8s} {o:24s} {p['why'][d]} · {p['how'][d]}")
+        return 0
+    if cmd == "report":
+        print(report())
+        return 0
+    print("uso: python -m cutaway.engine.experiments plan [explore|exploit] | report")
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
