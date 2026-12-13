@@ -405,10 +405,11 @@ if __name__ == "__main__":
             begin, end = edges[index:index+2]
             for f in range(begin, end, 2):
                 stage(index, 2 * (f - begin) / (end - begin), schedule["mouth"][f])
-                if index == 2 and schedule.get("extra_cut") is not None and f >= schedule["extra_cut"]:
+                extra=schedule["extra_cuts"].get(str(index))
+                if extra is not None and f >= extra:
                     camera.location.x += .55
                     camera.location.z += .19
-                    aim = Vector((-.11,.10,1.46))
+                    aim = Vector((-.11,.10,1.46) if index==2 else (.36,.13,1.06))
                     camera.rotation_euler = (aim-camera.location).to_track_quat("-Z","Y").to_euler()
                     camera_data.lens *= 1.22
                     bpy.context.view_layer.update()

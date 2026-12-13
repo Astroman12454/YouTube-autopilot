@@ -29,21 +29,23 @@ def schedule(speech: Path, out: Path):
     end_voice = voice["groups"][-1][-1]["e"]
     frames = max(750, math.ceil((end_voice + .25) * FPS))
     shots = len(plan["shots"])
-    if frames > shots * 66:
-        raise ValueError(f"{frames/FPS:.2f} s de voz exceden la capacidad de los 15 planos")
+    if frames > 35 * FPS:
+        raise ValueError(f"{frames/FPS:.2f} s de voz exceden la duración acordada")
     groups = [[{**word, "s": round(word["s"]*FPS), "e":round(word["e"]*FPS)}
                for word in group] for group in voice["groups"]]
+    required = math.ceil(frames/FPS/2.2-1e-9)
+    inserts = [2,7][:max(0,required - (shots-1))]
+    maxima = [100 if i in inserts else 66 for i in range(shots)]
     cuts = [0]
     for i, group in enumerate(groups[1:], 1):
-        earliest = max(cuts[-1] + 30, frames - (shots-i)*66)
-        latest = min(cuts[-1]+66, frames-45-(shots-i-1)*30)
+        earliest = max(cuts[-1] + 30, frames - sum(maxima[i:]))
+        latest = min(cuts[-1]+maxima[i-1], frames-45-(shots-i-1)*30)
         preferred = group[0]["s"] if i == shots-1 else group[0]["s"] - 2
+        if earliest > latest:
+            raise ValueError("No se pueden mantener los cortes dentro del ritmo acordado")
         cuts.append(max(earliest,min(latest,preferred)))
     cuts.append(frames)
-    # A longer natural read needs one additional, clearly different insert under the 2.2 s rule.
-    extra_cut = None
-    if len(cuts)-2 < math.ceil(frames/FPS/2.2-1e-9):
-        extra_cut = cuts[2] + 2 * round((cuts[3]-cuts[2])/4)
+    extra_cuts = {i:cuts[i]+2*round((cuts[i+1]-cuts[i])/4) for i in inserts}
     # Derive the mouth opening from the actual aligned soundtrack and its short-term envelope.
     signal = np.abs(audio)
     mouth = []
@@ -53,7 +55,7 @@ def schedule(speech: Path, out: Path):
         level = float(np.sqrt(np.mean(chunk**2))) if len(chunk) else 0
         mouth.append(float(np.clip((level - .015)*5.5, 0, .87)))
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"cuts":cuts, "extra_cut":extra_cut, "mouth":mouth, "groups":groups, "rates":voice["rates"]})+"\n")
+    out.write_text(json.dumps({"cuts":cuts, "extra_cuts":extra_cuts, "mouth":mouth, "groups":groups, "rates":voice["rates"]})+"\n")
 
 
 def track(pitch, length, sr, noise, drop=False):
@@ -64,7 +66,7 @@ def track(pitch, length, sr, noise, drop=False):
     return (sweep*.74 + noise[:len(t)]*.26)*attack*release
 
 
-def mix(speech, dest, cuts):
+def mix(speech, dest, cuts, editorial):
     voice, sr = read(speech / "voice.wav")
     samples = round(cuts[-1] * sr / FPS)
     mix = np.zeros(samples, dtype=np.float32)
@@ -82,7 +84,7 @@ def mix(speech, dest, cuts):
     music *= voice_rms * 10**(-19/20) / max(float(np.sqrt(np.mean(music*music))), .001)
     music *= np.minimum(1, np.arange(samples)[::-1]/(sr*.24))
     mix += music
-    for i, cut in enumerate(cuts[:-1]):
+    for cut in editorial[:-1]:
         start=round(cut*sr/FPS)
         t=np.arange(round(.09*sr))/sr
         swoosh=noise[:len(t)]*np.sin(np.pi*t/.09)**2
@@ -153,14 +155,13 @@ def finalize(speech, timeline, directory, out):
     data=json.loads(timeline.read_text())
     cuts=data["cuts"]
     duration=cuts[-1]/FPS
-    extra_cut=data["extra_cut"]
-    editorial=sorted([*cuts,extra_cut]) if extra_cut is not None else cuts
+    editorial=sorted([*cuts,*data["extra_cuts"].values()])
     if not (25<=duration<=35 and all(b-a<=66 for a,b in zip(editorial,editorial[1:]))
             and len(editorial)-2>=math.ceil(duration/2.2-1e-9)):
         raise ValueError("Duración o separación de cortes fuera de rango")
     if cuts[-1]-cuts[-2] < 45:
         raise ValueError("La pregunta final queda menos de 1,5 s en pantalla")
-    voice_rms_margin=mix(speech,out/"mix.wav",cuts)
+    voice_rms_margin=mix(speech,out/"mix.wav",cuts,editorial)
     output=out/"candidate.mp4"
     args=["ffmpeg","-v","error","-y","-f","rawvideo","-pixel_format","rgb24","-video_size","1080x1920",
           "-framerate","30","-i","-","-i",str(out/"mix.wav"),"-c:v","libx264","-preset","veryfast",
