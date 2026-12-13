@@ -10,7 +10,7 @@
   "climax_frame": 0,
   "risk_frame": 120,
   "payoff_frame": 810,
-  "question": "How would you price individual sips?",
+  "question": "How should I invoice individual sips?",
   "question_start": 840,
   "question_end": 900,
   "sets": {
@@ -23,7 +23,7 @@
       "cam": "whip",
       "actor": true,
       "title": "ITS OWN STRAW",
-      "dialogue": "Your vending machine brought a straw.",
+      "dialogue": "Your drink machine brought a straw.",
       "action": "La máquina ya baja una pajita gigante hacia la botella. Margo señala el vasito que espera en la bandeja.",
       "sfx": "Latigazo y golpe de plástico."
     },
@@ -32,7 +32,7 @@
       "cam": "track",
       "actor": true,
       "title": "EARLIER",
-      "dialogue": "I'm Margo, and I need water.",
+      "dialogue": "I'm Margo and desperately need water.",
       "action": "Volvemos al quiosco. Margo entra en cuadro y señala la máquina con la llave.",
       "sfx": "Giro breve y paso."
     },
@@ -50,7 +50,7 @@
       "cam": "crash",
       "actor": false,
       "title": "COIN REJECTED",
-      "dialogue": "My payment immediately bounced right back.",
+      "dialogue": "My payment somehow bounced right back.",
       "action": "La moneda entra por la ranura y sale por la devolución.",
       "sfx": "Golpe metálico doble."
     },
@@ -104,7 +104,7 @@
       "cam": "dutch",
       "actor": true,
       "title": "MY WATER",
-      "dialogue": "I attempted to retrieve my bottle.",
+      "dialogue": "Naturally, I tried retrieving my bottle.",
       "action": "La botella asoma por la bandeja. Margo tira y la botella avanza unos centímetros.",
       "sfx": "Botella rascando la bandeja."
     },
@@ -149,7 +149,7 @@
       "cam": "orbit",
       "actor": true,
       "title": "ONE DROP",
-      "dialogue": "How would you price individual sips?",
+      "dialogue": "How should I invoice individual sips?",
       "action": "La máquina devuelve una sola gota al vasito de la bandeja. Margo mira a cámara. La pajita recupera el encuadre inicial.",
       "sfx": "Una gota y un toque de plástico."
     }

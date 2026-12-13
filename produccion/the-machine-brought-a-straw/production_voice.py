@@ -132,7 +132,12 @@ def main(out):
     for attempt in range(1,4):
         try:
             provider = synthesize(" ".join(lines), plan["voice"]["name"], out/"voice-original.wav", exhausted, DIRECTIONS[attempt-1])
-            compress(out/"voice-original.wav", out/"voice.wav")
+            stats=compress(out/"voice-original.wav", out/"voice.wav")
+            if stats["longest_gap_s"] > .22:
+                # The discrete 10 ms detector may still see a long gap after the overlap.
+                # Reprocess only this existing take and verify its measured result.
+                compress(out/"voice.wav", out/"voice-tight.wav")
+                (out/"voice-tight.wav").replace(out/"voice.wav")
             check_voice(out/"voice.wav")
             groups = align_audio(engine, out/"voice.wav", lines)
         except (ValueError, RuntimeError) as err:
