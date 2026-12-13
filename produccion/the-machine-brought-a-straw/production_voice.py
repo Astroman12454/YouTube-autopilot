@@ -11,7 +11,6 @@ from pathlib import Path
 import numpy as np
 
 from google import genai
-from google.genai import errors
 from faster_whisper import WhisperModel
 
 from pauses import check_voice, compress, read, write
@@ -26,11 +25,13 @@ DIRECTION = (
 )
 
 
-def synthesize(script, name, candidate):
+def synthesize(script, name, candidate, exhausted):
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
                           http_options={"api_version":"v1beta", "timeout":90000, "retry_options":{"attempts":1}})
     model_names = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-2.5-flash-preview-tts")
     for model in model_names:
+        if model in exhausted:
+            continue
         try:
             if model.startswith("gemini-2.5"):
                 answer = client.models.generate_content(
@@ -47,9 +48,12 @@ def synthesize(script, name, candidate):
                 if audio is None or not audio.data:
                     continue
                 data, rate = audio.data, audio.sample_rate or 24000
-        except errors.APIError as exc:
-            code = getattr(exc, "code", "unknown")
-            print(f"{model}: Gemini respondió {code}", flush=True)
+        except Exception as exc:
+            if not (type(exc).__module__.startswith("google.genai") or isinstance(exc, StopIteration)):
+                raise
+            code = getattr(exc, "code", getattr(exc, "status_code", "unknown"))
+            print(f"{model}: Gemini respondió {code} ({type(exc).__name__})", flush=True)
+            exhausted.add(model)
             continue
         if not isinstance(data, bytes):
             data = base64.b64decode(data)
@@ -60,7 +64,7 @@ def synthesize(script, name, candidate):
                 file.setparams((1, 2, rate, 0, "NONE", "not compressed"))
                 file.writeframes(data)
         return model
-    raise RuntimeError("Gemini no devolvió audio con Achird en los modelos configurados")
+    raise RuntimeError("Los modelos Gemini configurados no devolvieron audio con Achird")
 
 
 def canonical(s):
@@ -114,15 +118,18 @@ def main(out):
     engine = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=2)
     last_error = None
     best = None
+    exhausted = set()
     for attempt in range(1,4):
         try:
-            provider = synthesize(" ".join(lines), plan["voice"]["name"], out/"voice-original.wav")
+            provider = synthesize(" ".join(lines), plan["voice"]["name"], out/"voice-original.wav", exhausted)
             compress(out/"voice-original.wav", out/"voice.wav")
             check_voice(out/"voice.wav")
             groups = align_audio(engine, out/"voice.wav", lines)
         except (ValueError, RuntimeError) as err:
             print(f"Intento {attempt}: {err}", flush=True)
             last_error = err
+            if len(exhausted) == 3:
+                break
             continue
         report = {"voice": plan["voice"]["name"], "model":provider, "language":"en-US",
                   "groups": groups, "rates": [round(len(g)/(g[-1]["e"]-g[0]["s"]), 3) for g in groups]}
