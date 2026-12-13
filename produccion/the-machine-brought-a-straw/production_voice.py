@@ -4,8 +4,11 @@ import json
 import os
 import re
 import sys
+import subprocess
 import wave
 from pathlib import Path
+
+import numpy as np
 
 from google import genai
 from google.genai import errors
@@ -65,7 +68,12 @@ def canonical(s):
 
 
 def align_audio(model, path, lines):
-    segments, _ = model.transcribe(str(path), language="en", word_timestamps=True, beam_size=5,
+    pcm = subprocess.check_output(["ffmpeg","-v","error","-i",str(path),"-vn","-ac","1","-ar","16000",
+                                   "-f","f32le","-"])
+    samples = np.frombuffer(pcm, dtype="<f4")
+    if len(samples) < 16000:
+        raise ValueError("El PCM para alinear está incompleto")
+    segments, _ = model.transcribe(samples, language="en", word_timestamps=True, beam_size=5,
                                   vad_filter=False, condition_on_previous_text=False)
     aligned = [w for s in segments for w in s.words if canonical(w.word)]
     expected = [w for line in lines for w in line.split()]
@@ -89,7 +97,7 @@ def main(out):
         raise RuntimeError("Falta GEMINI_API_KEY en los secretos de ORYNAX")
     plan = read_plan()
     lines = [shot["dialogue"] for shot in plan["shots"]]
-    engine = WhisperModel("base.en", device="cpu", compute_type="int8", cpu_threads=2)
+    engine = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=2)
     last_error = None
     for attempt in range(1,4):
         try:
