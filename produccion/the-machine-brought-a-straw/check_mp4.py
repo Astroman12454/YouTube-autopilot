@@ -60,7 +60,7 @@ def contact(video, duration, cuts, destination):
     frames=np.frombuffer(raw,dtype=np.uint8).reshape(-1,h,w,3)
     if len(frames)!=len(numbers):
         raise ValueError("No se pudieron leer todos los fotogramas de la hoja de contacto")
-    sheet=Image.new("RGB",(5*164+12,3*282+12),"#181e27")
+    sheet=Image.new("RGB",(5*164+12,math.ceil(len(numbers)/5)*282+12),"#181e27")
     draw=ImageDraw.Draw(sheet)
     for i,(center,frame) in enumerate(zip(numbers,frames)):
         x,y=12+i%5*164,12+i//5*282

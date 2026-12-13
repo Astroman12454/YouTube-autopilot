@@ -21,6 +21,7 @@ root, hips, chest, head = map(get, inventory["major"])
 arms = [[get(part) for part in arm] for arm in inventory["arms"]]
 brows = list(map(get, inventory["brows"]))
 eyes = list(map(get, inventory["eyes"]))
+pupils = [get(name) for group in inventory["pupils"] for name in group]
 eye_scale = [o.scale.z for o in eyes]
 soles = [o for o in root.children_recursive if o.name.startswith("Gum sole")]
 actor_meshes = [o for o in root.children_recursive if o.type == "MESH"]
@@ -309,9 +310,11 @@ def stage(index, t, speech=None):
         head.rotation_euler.z += .14 * math.sin(t * 3 + index)
         head.rotation_euler.x += (-.24 if index in (0, 8, 12) else .08) * ease
         jaw.value = .10 + .48 * abs(math.sin((t + .02) * 9)) if speech is None else speech
+        blink = max(0, 1 - abs(t - (.52 + .16 * (index % 4))) / .075)
         for eye, scale in zip(eyes, eye_scale):
-            blink = max(0, 1 - abs(t - (.52 + .16 * (index % 4))) / .075)
             eye.scale.z = scale * (1 - .91 * blink)
+        for pupil in pupils:
+            pupil.hide_render = blink > .50
         brows[0].rotation_euler.y += .20 * ease
         arms[1][0].rotation_euler.x -= .74 + .28 * ease
         arms[1][0].rotation_euler.y += .42 * math.sin(t * 3)
@@ -402,6 +405,13 @@ if __name__ == "__main__":
             begin, end = edges[index:index+2]
             for f in range(begin, end, 2):
                 stage(index, 2 * (f - begin) / (end - begin), schedule["mouth"][f])
+                if index == 2 and schedule.get("extra_cut") is not None and f >= schedule["extra_cut"]:
+                    camera.location.x += .55
+                    camera.location.z += .19
+                    aim = Vector((-.11,.10,1.46))
+                    camera.rotation_euler = (aim-camera.location).to_track_quat("-Z","Y").to_euler()
+                    camera_data.lens *= 1.22
+                    bpy.context.view_layer.update()
                 scene.render.filepath = str(out / f"frame-{f:04}.jpg")
                 bpy.ops.render.render(write_still=True)
         sys.exit(0)

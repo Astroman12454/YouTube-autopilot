@@ -40,6 +40,10 @@ def schedule(speech: Path, out: Path):
         preferred = group[0]["s"] if i == shots-1 else group[0]["s"] - 2
         cuts.append(max(earliest,min(latest,preferred)))
     cuts.append(frames)
+    # A longer natural read needs one additional, clearly different insert under the 2.2 s rule.
+    extra_cut = None
+    if len(cuts)-2 < math.ceil(frames/FPS/2.2-1e-9):
+        extra_cut = cuts[2] + 2 * round((cuts[3]-cuts[2])/4)
     # Derive the mouth opening from the actual aligned soundtrack and its short-term envelope.
     signal = np.abs(audio)
     mouth = []
@@ -49,7 +53,7 @@ def schedule(speech: Path, out: Path):
         level = float(np.sqrt(np.mean(chunk**2))) if len(chunk) else 0
         mouth.append(float(np.clip((level - .015)*5.5, 0, .87)))
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"cuts":cuts, "mouth":mouth, "groups":groups, "rates":voice["rates"]})+"\n")
+    out.write_text(json.dumps({"cuts":cuts, "extra_cut":extra_cut, "mouth":mouth, "groups":groups, "rates":voice["rates"]})+"\n")
 
 
 def track(pitch, length, sr, noise, drop=False):
@@ -149,7 +153,10 @@ def finalize(speech, timeline, directory, out):
     data=json.loads(timeline.read_text())
     cuts=data["cuts"]
     duration=cuts[-1]/FPS
-    if not (25<=duration<=35 and all(b-a<=66 for a,b in zip(cuts,cuts[1:])) and len(cuts)-2>=math.ceil(duration/2.2)):
+    extra_cut=data["extra_cut"]
+    editorial=sorted([*cuts,extra_cut]) if extra_cut is not None else cuts
+    if not (25<=duration<=35 and all(b-a<=66 for a,b in zip(editorial,editorial[1:]))
+            and len(editorial)-2>=math.ceil(duration/2.2-1e-9)):
         raise ValueError("Duración o separación de cortes fuera de rango")
     if cuts[-1]-cuts[-2] < 45:
         raise ValueError("La pregunta final queda menos de 1,5 s en pantalla")
@@ -177,7 +184,7 @@ def finalize(speech, timeline, directory, out):
         if run.wait():
             raise RuntimeError("Falló la mezcla FFmpeg")
     metadata={"duration":duration,"frames":frames,"music_below_voice_db":round(voice_rms_margin,2),
-              "rates":data["rates"],"cuts_s":[round(c/FPS,3) for c in cuts],
+              "rates":data["rates"],"cuts_s":[round(c/FPS,3) for c in editorial],
               "phrases":[s["dialogue"] for s in plan["shots"]]}
     (out/"render-report.json").write_text(json.dumps(metadata,indent=2)+"\n")
 
