@@ -16,33 +16,44 @@ from faster_whisper import WhisperModel
 from pauses import check_voice, compress, read, write
 from storyboard import read_plan
 
-DIRECTION = (
-    "Speak the supplied script verbatim as Margo, in American English. Deliver dry animated comedy "
-    "with clear, compact phrases, approximately six words every two seconds. Keep talking through "
-    "commas without stopping, only the tiny gap a fast talker leaves between sentences, no dramatic "
-    "pauses. Start already in the middle of the action. Sound increasingly baffled, then dry on "
-    "the last question. Say only the script, with even pace and no breaths added for effect."
+DIRECTIONS = (
+    "Speak the script verbatim as Margo, in American English. Take thirty-one seconds to read the "
+    "90 spoken words. The speed is steady, about 175 words per minute. Each six-word sentence takes "
+    "about two seconds of actual articulated speech. Sound like a relaxed, dry comedy actor who "
+    "takes her time with each syllable; draw out the vowels slightly and make the consonants clear. "
+    "Carry straight through commas. Leave only a tiny transition between sentences. Do not spend the "
+    "timing budget on pauses. Finish the words of the question clearly. Do not read these directions.",
+    "Read only the script in American English. Rehearse it at 175 words per minute and keep that "
+    "pace in delivery. Thirty seconds of speech for all fifteen sentences. Give each short sentence "
+    "two full seconds of speech. Enunciate every word, with relaxed vowels and a small comic change "
+    "in expression. Keep talking through commas with no dramatic pauses. No improvised words.",
+    "Voice Margo like normal conversation in a quiet room, not an excited announcer. The delivery "
+    "is deliberately slow, about three clearly spoken words each second, so the complete ninety-word "
+    "read takes thirty seconds. Stretch spoken vowels a little, keep tiny sentence gaps, and move "
+    "smoothly through commas. Read the script verbatim and use no words outside the script.",
 )
 
 
-def synthesize(script, name, candidate, exhausted):
+def synthesize(script, name, candidate, exhausted, direction, attempt):
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
                           http_options={"api_version":"v1beta", "timeout":90000, "retry_options":{"attempts":1}})
-    model_names = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-2.5-flash-preview-tts")
+    models = ("gemini-2.5-flash-preview-tts", "gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts")
+    shift = (attempt - 1) % len(models)
+    model_names = models[shift:] + models[:shift]
     for model in model_names:
         if model in exhausted:
             continue
         try:
             if model.startswith("gemini-2.5"):
                 answer = client.models.generate_content(
-                    model=model, contents=f"{DIRECTION}\n\nScript:\n{script}",
+                    model=model, contents=f"{direction}\n\nScript:\n{script}",
                     config={"response_modalities":["AUDIO"], "speech_config":{"voice_config":{
                         "prebuilt_voice_config":{"voice_name":name}}}})
                 part = next(p.inline_data for p in answer.candidates[0].content.parts if p.inline_data)
                 data, rate = part.data, 24000
             else:
                 result = client.interactions.create(model=model,
-                    input=[{"type":"text", "text":script, "annotations":[{"type":"speech_metadata","style":DIRECTION}]}],
+                    input=[{"type":"text", "text":script, "annotations":[{"type":"speech_metadata","style":direction}]}],
                     response_format={"type":"audio"}, generation_config={"speech_config":[{"voice":name}]})
                 audio = result.output_audio
                 if audio is None or not audio.data:
@@ -121,7 +132,7 @@ def main(out):
     exhausted = set()
     for attempt in range(1,4):
         try:
-            provider = synthesize(" ".join(lines), plan["voice"]["name"], out/"voice-original.wav", exhausted)
+            provider = synthesize(" ".join(lines), plan["voice"]["name"], out/"voice-original.wav", exhausted, DIRECTIONS[attempt-1], attempt)
             compress(out/"voice-original.wav", out/"voice.wav")
             check_voice(out/"voice.wav")
             groups = align_audio(engine, out/"voice.wav", lines)
@@ -135,7 +146,8 @@ def main(out):
                   "groups": groups, "rates": [round(len(g)/(g[-1]["e"]-g[0]["s"]), 3) for g in groups]}
         rates = report["rates"]
         score = sum(max(2.7-rate, rate-3.3, 0) ** 2 for rate in rates)
-        print(f"Intento {attempt}, palabras/s por frase:", rates, flush=True)
+        print(f"Intento {attempt} ({provider}), duración de voz {groups[-1][-1]['e']:.2f} s, palabras/s por frase:",
+              rates, flush=True)
         if best is None or score < best[0]:
             best = (score, report, (out/"voice.wav").read_bytes())
         if score == 0:
