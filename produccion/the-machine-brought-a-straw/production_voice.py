@@ -14,7 +14,7 @@ from google import genai
 from google.genai import errors
 from faster_whisper import WhisperModel
 
-from pauses import check_voice, compress
+from pauses import check_voice, compress, read, write
 from storyboard import read_plan
 
 DIRECTION = (
@@ -76,13 +76,25 @@ def align_audio(model, path, lines):
     if len(samples) < 16000:
         raise ValueError("El PCM para alinear está incompleto")
     segments, _ = model.transcribe(samples, language="en", word_timestamps=True, beam_size=5,
-                                  vad_filter=False, condition_on_previous_text=False, hotwords="Margo, vending machine, thumb, per sip, tennis court")
+                                  vad_filter=False, condition_on_previous_text=False)
     aligned = [w for s in segments for w in s.words if canonical(w.word)]
     expected = [w for line in lines for w in line.split()]
     # The speech model can join a contraction with punctuation. Only accept genuine time stamps.
-    if [canonical(w.word) for w in aligned] != [canonical(w) for w in expected]:
+    names = [canonical(w) for w in expected]
+    if [canonical(w.word) for w in aligned[:len(names)]] != names:
         actual = " ".join(w.word.strip() for w in aligned)
         raise ValueError(f"La transcripción no coincide con los 90 términos del guion: {actual}")
+    extras = aligned[len(names):]
+    if extras:
+        y,sr=read(path)
+        stop=round((aligned[len(names)-1].end+.025)*sr)
+        tail=y[stop:]
+        if len(tail) and np.max(np.abs(tail)) > .022:
+            raise ValueError("Se detectó voz adicional después de la pregunta final")
+        y=y[:min(len(y),stop)]
+        fade=round(.012*sr)
+        y[-fade:]*=np.linspace(1,0,fade)
+        write(path,y,sr)
     words = [{"text":e, "s":w.start, "e":w.end} for e,w in zip(expected, aligned)]
     groups, cursor = [], 0
     for line in lines:
