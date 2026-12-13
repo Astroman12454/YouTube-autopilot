@@ -20,6 +20,10 @@ get = bpy.data.objects.__getitem__
 root, hips, chest, head = map(get, inventory["major"])
 arms = [[get(part) for part in arm] for arm in inventory["arms"]]
 brows = list(map(get, inventory["brows"]))
+eyes = list(map(get, inventory["eyes"]))
+eye_scale = [o.scale.z for o in eyes]
+soles = [o for o in root.children_recursive if o.name.startswith("Gum sole")]
+actor_meshes = [o for o in root.children_recursive if o.type == "MESH"]
 jaw_spec = inventory["mouth"][0]
 jaw = bpy.data.shape_keys[jaw_spec[0]].key_blocks[jaw_spec[1]]
 rest = {obj.name: obj.rotation_euler.copy() for obj in [hips, chest, head, *brows, *arms[0], *arms[1]]}
@@ -281,7 +285,7 @@ def show(obj, value):
         part.hide_render = not value
 
 
-def stage(index, t):
+def stage(index, t, speech=None):
     shot = plan["shots"][index]
     out = index in {0, 11, 12, 13, 14}
     zone = outside if out else inside
@@ -304,7 +308,10 @@ def stage(index, t):
             obj.rotation_euler = rest[obj.name]
         head.rotation_euler.z += .14 * math.sin(t * 3 + index)
         head.rotation_euler.x += (-.24 if index in (0, 8, 12) else .08) * ease
-        jaw.value = .10 + .48 * abs(math.sin((t + .02) * 9))
+        jaw.value = .10 + .48 * abs(math.sin((t + .02) * 9)) if speech is None else speech
+        for eye, scale in zip(eyes, eye_scale):
+            blink = max(0, 1 - abs(t - (.52 + .16 * (index % 4))) / .075)
+            eye.scale.z = scale * (1 - .91 * blink)
         brows[0].rotation_euler.y += .20 * ease
         arms[1][0].rotation_euler.x -= .74 + .28 * ease
         arms[1][0].rotation_euler.y += .42 * math.sin(t * 3)
@@ -360,6 +367,12 @@ def stage(index, t):
         lens *= 1 + .21 * min(1, t / .24)
     elif cam == "push":
         lens *= 1 + .10 * ease
+    p.x += .095 * t
+    look.z += .035 * math.sin(t * 2.4)
+    if shot["actor"] and soles:
+        bpy.context.view_layer.update()
+        foot = min((obj.matrix_world @ Vector(vertex)).z for obj in soles for vertex in obj.bound_box)
+        root.location.z += (.06 if out else .003) - foot
     camera.location = p + zone.location
     camera.rotation_euler = (look - p).to_track_quat("-Z", "Y").to_euler()
     if cam == "dutch":
@@ -368,7 +381,7 @@ def stage(index, t):
     bpy.context.view_layer.update()
     if shot["actor"]:
         ys = [world_to_camera_view(scene, camera, obj.matrix_world @ Vector(vertex)).y
-              for obj in root.children_recursive if obj.type == "MESH" and not obj.hide_render
+              for obj in actor_meshes if not obj.hide_render
               for vertex in obj.bound_box]
         height = max(ys) - min(ys)
         if height > .35:
@@ -379,6 +392,19 @@ if __name__ == "__main__":
     args = sys.argv[sys.argv.index("--") + 1:]
     out = Path(args[0]).resolve()
     out.mkdir(parents=True, exist_ok=True)
+    if len(args) > 1 and args[1] == "full":
+        schedule = json.loads(Path(args[2]).read_text())
+        edges = schedule["cuts"]
+        opening = int(args[3])
+        closing = min(int(args[4]), len(edges) - 1)
+        scene.render.resolution_percentage = 75
+        for index in range(opening, closing):
+            begin, end = edges[index:index+2]
+            for f in range(begin, end, 2):
+                stage(index, 2 * (f - begin) / (end - begin), schedule["mouth"][f])
+                scene.render.filepath = str(out / f"frame-{f:04}.jpg")
+                bpy.ops.render.render(write_still=True)
+        sys.exit(0)
     indices = [int(i) - 1 for i in args[1:]] or range(len(plan["shots"]))
     for index in indices:
         for frame in TIMES:

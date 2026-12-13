@@ -1,0 +1,124 @@
+name: ORYNAX Margo render final
+on:
+  workflow_dispatch:
+  push:
+    branches: [orynax/margo-the-machine-brought-a-straw]
+    paths:
+      - .github/workflows/orynax-margo-render.yml
+permissions:
+  contents: read
+  actions: read
+env:
+  VOICE_RUN: "49092152974"
+  EPISODE: produccion/the-machine-brought-a-straw
+jobs:
+  timeline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: produccion/the-machine-brought-a-straw
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: margo-voice-verified
+          path: delivery-input
+          run-id: ${{ env.VOICE_RUN }}
+          github-token: ${{ github.token }}
+      - name: Lock the frame timeline to the voice
+        run: |
+          python -m pip install 'Pillow>=10,<13' 'numpy>=1.26,<3'
+          python "$EPISODE/finish.py" schedule delivery-input delivery-input/timeline.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: margo-delivery-input
+          path: delivery-input
+          retention-days: 7
+
+  render:
+    needs: timeline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shot:
+          - {start: 0, end: 3}
+          - {start: 3, end: 6}
+          - {start: 6, end: 9}
+          - {start: 9, end: 12}
+          - {start: 12, end: 15}
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      LP_NUM_THREADS: "2"
+      SHOT_START: ${{ matrix.shot.start }}
+      SHOT_END: ${{ matrix.shot.end }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: produccion/the-machine-brought-a-straw
+      - uses: actions/download-artifact@v4
+        with:
+          name: margo-delivery-input
+          path: delivery-input
+      - name: Set up Blender 4.3.2 and Mesa
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libegl-mesa0 libgbm1 libgl1 libgl1-mesa-dri libglx-mesa0 libxrender1 libxfixes3 libxi6 libxkbcommon0
+          curl --retry 3 --fail --location --silent --show-error https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz --output "$RUNNER_TEMP/blender.tar.xz"
+          tar -xf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+      - name: Render animated frames
+        run: blender --background "$EPISODE/Margo.blend" --threads 2 --python-exit-code 1 --python "$EPISODE/render.py" -- frames full delivery-input/timeline.json "$SHOT_START" "$SHOT_END"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: margo-frames-${{ matrix.shot.start }}
+          path: frames/*.jpg
+          if-no-files-found: error
+          retention-days: 3
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: produccion/the-machine-brought-a-straw
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: margo-delivery-input
+          path: delivery-input
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: margo-frames-*
+          merge-multiple: true
+          path: frames
+      - name: Burn in the karaoke and mix English voice, music and effects
+        run: |
+          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          python -m pip install 'numpy>=1.26,<3' 'Pillow>=10,<13'
+          python "$EPISODE/finish.py" finalize delivery-input delivery-input/timeline.json frames delivery
+      - name: Measure the exported MP4 and enforce release criteria
+        run: python "$EPISODE/check_mp4.py" delivery
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: margo-render-qa
+          path: |
+            delivery/render-report.json
+            delivery/control-mp4.md
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: the-machine-brought-a-straw-final
+          path: |
+            delivery/the-machine-brought-a-straw.mp4
+            delivery/control-mp4.md
+          if-no-files-found: error
