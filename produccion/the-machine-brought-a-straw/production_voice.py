@@ -64,7 +64,9 @@ def synthesize(script, name, candidate):
 
 
 def canonical(s):
-    return re.sub(r"[^a-z0-9]", "", s.casefold())
+    token = re.sub(r"[^a-z0-9]", "", s.casefold())
+    # Whisper often writes the silent French terminal t in Margo.
+    return "margo" if token == "margot" else token
 
 
 def align_audio(model, path, lines):
@@ -74,7 +76,7 @@ def align_audio(model, path, lines):
     if len(samples) < 16000:
         raise ValueError("El PCM para alinear está incompleto")
     segments, _ = model.transcribe(samples, language="en", word_timestamps=True, beam_size=5,
-                                  vad_filter=False, condition_on_previous_text=False)
+                                  vad_filter=False, condition_on_previous_text=False, hotwords="Margo, vending machine, thumb, per sip, tennis court")
     aligned = [w for s in segments for w in s.words if canonical(w.word)]
     expected = [w for line in lines for w in line.split()]
     # The speech model can join a contraction with punctuation. Only accept genuine time stamps.
@@ -99,6 +101,7 @@ def main(out):
     lines = [shot["dialogue"] for shot in plan["shots"]]
     engine = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=2)
     last_error = None
+    best = None
     for attempt in range(1,4):
         try:
             provider = synthesize(" ".join(lines), plan["voice"]["name"], out/"voice-original.wav")
@@ -111,10 +114,17 @@ def main(out):
             continue
         report = {"voice": plan["voice"]["name"], "model":provider, "language":"en-US",
                   "groups": groups, "rates": [round(len(g)/(g[-1]["e"]-g[0]["s"]), 3) for g in groups]}
-        (out/"voice-report.json").write_text(json.dumps(report,indent=2)+"\n")
-        print("Palabras/s por frase:", report["rates"], flush=True)
-        return
-    raise RuntimeError("La voz no supera la validación") from last_error
+        rates = report["rates"]
+        score = sum(max(2.7-rate, rate-3.3, 0) ** 2 for rate in rates)
+        print(f"Intento {attempt}, palabras/s por frase:", rates, flush=True)
+        if best is None or score < best[0]:
+            best = (score, report, (out/"voice.wav").read_bytes())
+        if score == 0:
+            break
+    if best is None:
+        raise RuntimeError("La voz no supera la validación") from last_error
+    (out/"voice.wav").write_bytes(best[2])
+    (out/"voice-report.json").write_text(json.dumps(best[1],indent=2)+"\n")
 
 
 if __name__ == "__main__":
