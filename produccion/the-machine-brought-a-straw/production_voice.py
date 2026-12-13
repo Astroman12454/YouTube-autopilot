@@ -18,13 +18,13 @@ from storyboard import read_plan
 
 DIRECTIONS = (
     "Speak the script verbatim as Margo, in American English. Take thirty-one seconds to read the "
-    "90 spoken words. The speed is steady, about 175 words per minute. Each six-word sentence takes "
+    "90 spoken words. Keep the same deliberate cadence from the first line through the last question. The speed is steady, about 175 words per minute. Each six-word sentence takes "
     "about two seconds of actual articulated speech. Sound like a relaxed, dry comedy actor who "
     "takes her time with each syllable; draw out the vowels slightly and make the consonants clear. "
     "Carry straight through commas. Leave only a tiny transition between sentences. Do not spend the "
     "timing budget on pauses. Finish the words of the question clearly. Do not read these directions.",
     "Read only the script in American English. Rehearse it at 175 words per minute and keep that "
-    "pace in delivery. Thirty seconds of speech for all fifteen sentences. Give each short sentence "
+    "pace in delivery, including the last five sentences. Take a little more time articulating the words in the second half. Thirty seconds of speech for all fifteen sentences. Give each short sentence "
     "two full seconds of speech. Enunciate every word, with relaxed vowels and a small comic change "
     "in expression. Keep talking through commas with no dramatic pauses. No improvised words.",
     "Voice Margo like normal conversation in a quiet room, not an excited announcer. The delivery "
@@ -34,12 +34,11 @@ DIRECTIONS = (
 )
 
 
-def synthesize(script, name, candidate, exhausted, direction, attempt):
+def synthesize(script, name, candidate, exhausted, direction):
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
                           http_options={"api_version":"v1beta", "timeout":90000, "retry_options":{"attempts":1}})
     models = ("gemini-2.5-flash-preview-tts", "gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts")
-    shift = (attempt - 1) % len(models)
-    model_names = models[shift:] + models[:shift]
+    model_names = models
     for model in model_names:
         if model in exhausted:
             continue
@@ -132,7 +131,7 @@ def main(out):
     exhausted = set()
     for attempt in range(1,4):
         try:
-            provider = synthesize(" ".join(lines), plan["voice"]["name"], out/"voice-original.wav", exhausted, DIRECTIONS[attempt-1], attempt)
+            provider = synthesize(" ".join(lines), plan["voice"]["name"], out/"voice-original.wav", exhausted, DIRECTIONS[attempt-1])
             compress(out/"voice-original.wav", out/"voice.wav")
             check_voice(out/"voice.wav")
             groups = align_audio(engine, out/"voice.wav", lines)

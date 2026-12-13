@@ -2,12 +2,15 @@
   "episode_id": "2026-12-13-the-machine-brought-a-straw-en",
   "title": "The Machine Brought a Straw",
   "format": "humor",
-  "voice": {"name": "Achird", "language": "en-US"},
+  "voice": {
+    "name": "Achird",
+    "language": "en-US"
+  },
   "fps": 30,
   "climax_frame": 0,
   "risk_frame": 120,
   "payoff_frame": 810,
-  "question": "How much is one sip worth?",
+  "question": "How would you price individual sips?",
   "question_start": 840,
   "question_end": 900,
   "sets": {
@@ -15,20 +18,140 @@
     "municipal-tennis-court": "Pista municipal de tenis al aire libre. Red, valla, bancos, suelo continuo y colinas alrededor."
   },
   "shots": [
-    {"set":"municipal-tennis-court","cam":"whip","actor":true,"title":"ITS OWN STRAW","dialogue":"Your vending machine brought a straw.","action":"La máquina ya baja una pajita gigante hacia la botella. Margo señala el vasito que espera en la bandeja.","sfx":"Latigazo y golpe de plástico."},
-    {"set":"tennis-drinks-kiosk","cam":"track","actor":true,"title":"EARLIER","dialogue":"I'm Margo, and I'm absolutely parched.","action":"Volvemos al quiosco. Margo entra en cuadro y señala la máquina con la llave.","sfx":"Giro breve y paso."},
-    {"set":"tennis-drinks-kiosk","cam":"push","actor":false,"title":"LAST BOTTLE","dialogue":"That's the last bottle on sale.","action":"Una única botella queda iluminada entre dos filas vacías.","sfx":"Toque de cristal."},
-    {"set":"tennis-drinks-kiosk","cam":"crash","actor":false,"title":"COIN REJECTED","dialogue":"My coin went straight through it.","action":"La moneda entra por la ranura y sale por la devolución.","sfx":"Golpe metálico doble."},
-    {"set":"tennis-drinks-kiosk","cam":"orbit","actor":true,"title":"A CUP","dialogue":"Then it offered me a cup.","action":"El vaso sale por la bandeja. Margo ofrece la mano y alza una ceja.","sfx":"Pop y roce."},
-    {"set":"tennis-drinks-kiosk","cam":"push","actor":false,"title":"TINY CUP","dialogue":"The cup barely fit my thumb.","action":"Detalle del vasito junto a la moneda. El vaso cabe sobre ella.","sfx":"Clic seco."},
-    {"set":"tennis-drinks-kiosk","cam":"track","actor":true,"title":"CARD TAP","dialogue":"I tapped the reader with plastic.","action":"Margo presenta la tarjeta al lector. Se ilumina un círculo verde.","sfx":"Pitido de lector."},
-    {"set":"tennis-drinks-kiosk","cam":"crash","actor":false,"title":"STRAW FEE","dialogue":"It charged me for the straw.","action":"Un ticket con el dibujo de la pajita sale de la impresora. La moneda vuelve a girar.","sfx":"Impresión y tirón de papel."},
-    {"set":"tennis-drinks-kiosk","cam":"crane","actor":true,"title":"THAT STRAW","dialogue":"That straw was taller than me.","action":"La pajita emerge detrás de la máquina. Margo sigue la punta con la mirada y retrocede.","sfx":"Deslizamiento de plástico."},
-    {"set":"tennis-drinks-kiosk","cam":"dutch","actor":true,"title":"MY WATER","dialogue":"So I pulled on the bottle.","action":"La botella asoma por la bandeja. Margo tira y la botella avanza unos centímetros.","sfx":"Botella rascando la bandeja."},
-    {"set":"tennis-drinks-kiosk","cam":"orbit","actor":true,"title":"PULLED BACK","dialogue":"The machine pulled it right back.","action":"La bandeja se retrae con la botella. Margo da un paso atrás con las cejas levantadas.","sfx":"Golpe de muelle."},
-    {"set":"municipal-tennis-court","cam":"track","actor":true,"title":"MATCH POINT","dialogue":"Then it rolled onto the court.","action":"La máquina rueda hasta la línea de saque con su botella. Margo sigue a la máquina y al vasito que lleva en la bandeja.","sfx":"Ruedas y golpe en la línea."},
-    {"set":"municipal-tennis-court","cam":"crane","actor":true,"title":"GOING IN","dialogue":"It lowered the straw right in.","action":"La máquina gira la pajita hasta la boca de la botella. Margo espera junto a la bandeja.","sfx":"Toque de plástico contra el cuello."},
-    {"set":"municipal-tennis-court","cam":"push","actor":false,"title":"ONE SIP","dialogue":"It drank the whole damn bottle.","action":"A partir del segundo 27 el nivel azul se desploma y se forma una burbuja arriba.","sfx":"Sorbo largo a partir del segundo 27."},
-    {"set":"municipal-tennis-court","cam":"orbit","actor":true,"title":"ONE DROP","dialogue":"How much is one sip worth?","action":"La máquina devuelve una sola gota al vasito de la bandeja. Margo mira a cámara. La pajita recupera el encuadre inicial.","sfx":"Una gota y un toque de plástico."}
+    {
+      "set": "municipal-tennis-court",
+      "cam": "whip",
+      "actor": true,
+      "title": "ITS OWN STRAW",
+      "dialogue": "Your vending machine brought a straw.",
+      "action": "La máquina ya baja una pajita gigante hacia la botella. Margo señala el vasito que espera en la bandeja.",
+      "sfx": "Latigazo y golpe de plástico."
+    },
+    {
+      "set": "tennis-drinks-kiosk",
+      "cam": "track",
+      "actor": true,
+      "title": "EARLIER",
+      "dialogue": "I'm Margo, and I need water.",
+      "action": "Volvemos al quiosco. Margo entra en cuadro y señala la máquina con la llave.",
+      "sfx": "Giro breve y paso."
+    },
+    {
+      "set": "tennis-drinks-kiosk",
+      "cam": "push",
+      "actor": false,
+      "title": "LAST BOTTLE",
+      "dialogue": "Only one bottle of water remained.",
+      "action": "Una única botella queda iluminada entre dos filas vacías.",
+      "sfx": "Toque de cristal."
+    },
+    {
+      "set": "tennis-drinks-kiosk",
+      "cam": "crash",
+      "actor": false,
+      "title": "COIN REJECTED",
+      "dialogue": "My payment immediately bounced right back.",
+      "action": "La moneda entra por la ranura y sale por la devolución.",
+      "sfx": "Golpe metálico doble."
+    },
+    {
+      "set": "tennis-drinks-kiosk",
+      "cam": "orbit",
+      "actor": true,
+      "title": "A CUP",
+      "dialogue": "It offered a ridiculous little cup.",
+      "action": "El vaso sale por la bandeja. Margo ofrece la mano y alza una ceja.",
+      "sfx": "Pop y roce."
+    },
+    {
+      "set": "tennis-drinks-kiosk",
+      "cam": "push",
+      "actor": false,
+      "title": "TINY CUP",
+      "dialogue": "My thumb looked enormous beside it.",
+      "action": "Detalle del vasito junto a la moneda. El vaso cabe sobre ella.",
+      "sfx": "Clic seco."
+    },
+    {
+      "set": "tennis-drinks-kiosk",
+      "cam": "track",
+      "actor": true,
+      "title": "CARD TAP",
+      "dialogue": "I offered my contactless credit card.",
+      "action": "Margo presenta la tarjeta al lector. Se ilumina un círculo verde.",
+      "sfx": "Pitido de lector."
+    },
+    {
+      "set": "tennis-drinks-kiosk",
+      "cam": "crash",
+      "actor": false,
+      "title": "STRAW FEE",
+      "dialogue": "Apparently I'd purchased a drinking straw.",
+      "action": "Un ticket con el dibujo de la pajita sale de la impresora. La moneda vuelve a girar.",
+      "sfx": "Impresión y tirón de papel."
+    },
+    {
+      "set": "tennis-drinks-kiosk",
+      "cam": "crane",
+      "actor": true,
+      "title": "THAT STRAW",
+      "dialogue": "That enormous straw towered above me.",
+      "action": "La pajita emerge detrás de la máquina. Margo sigue la punta con la mirada y retrocede.",
+      "sfx": "Deslizamiento de plástico."
+    },
+    {
+      "set": "tennis-drinks-kiosk",
+      "cam": "dutch",
+      "actor": true,
+      "title": "MY WATER",
+      "dialogue": "I attempted to retrieve my bottle.",
+      "action": "La botella asoma por la bandeja. Margo tira y la botella avanza unos centímetros.",
+      "sfx": "Botella rascando la bandeja."
+    },
+    {
+      "set": "tennis-drinks-kiosk",
+      "cam": "orbit",
+      "actor": true,
+      "title": "PULLED BACK",
+      "dialogue": "The machine immediately reclaimed my bottle.",
+      "action": "La bandeja se retrae con la botella. Margo da un paso atrás con las cejas levantadas.",
+      "sfx": "Golpe de muelle."
+    },
+    {
+      "set": "municipal-tennis-court",
+      "cam": "track",
+      "actor": true,
+      "title": "MATCH POINT",
+      "dialogue": "It quietly rolled onto center court.",
+      "action": "La máquina rueda hasta la línea de saque con su botella. Margo sigue a la máquina y al vasito que lleva en la bandeja.",
+      "sfx": "Ruedas y golpe en la línea."
+    },
+    {
+      "set": "municipal-tennis-court",
+      "cam": "crane",
+      "actor": true,
+      "title": "GOING IN",
+      "dialogue": "It lowered its enormous striped straw.",
+      "action": "La máquina gira la pajita hasta la boca de la botella. Margo espera junto a la bandeja.",
+      "sfx": "Toque de plástico contra el cuello."
+    },
+    {
+      "set": "municipal-tennis-court",
+      "cam": "push",
+      "actor": false,
+      "title": "ONE SIP",
+      "dialogue": "It swallowed every drop of water.",
+      "action": "A partir del segundo 27 el nivel azul se desploma y se forma una burbuja arriba.",
+      "sfx": "Sorbo largo a partir del segundo 27."
+    },
+    {
+      "set": "municipal-tennis-court",
+      "cam": "orbit",
+      "actor": true,
+      "title": "ONE DROP",
+      "dialogue": "How would you price individual sips?",
+      "action": "La máquina devuelve una sola gota al vasito de la bandeja. Margo mira a cámara. La pajita recupera el encuadre inicial.",
+      "sfx": "Una gota y un toque de plástico."
+    }
   ]
 }
