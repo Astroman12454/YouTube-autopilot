@@ -1,0 +1,117 @@
+{
+  "episode_id": "2026-12-13-raccoon-face-id-bin-01-en",
+  "title": "A smart trash can with Face ID calls the cops on its owner after Rocco fools it with a paper plate",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 29.9,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.57
+    },
+    {
+      "id": "s2",
+      "start_s": 2.57,
+      "seconds": 2.73
+    },
+    {
+      "id": "s3",
+      "start_s": 5.3,
+      "seconds": 2.57
+    },
+    {
+      "id": "s4",
+      "start_s": 7.87,
+      "seconds": 3.43
+    },
+    {
+      "id": "s5",
+      "start_s": 11.3,
+      "seconds": 2.17
+    },
+    {
+      "id": "s6",
+      "start_s": 13.47,
+      "seconds": 2.1
+    },
+    {
+      "id": "s7",
+      "start_s": 15.57,
+      "seconds": 4.43
+    },
+    {
+      "id": "s8",
+      "start_s": 20.0,
+      "seconds": 7.27
+    },
+    {
+      "id": "s9",
+      "start_s": 27.27,
+      "seconds": 2.63
+    }
+  ],
+  "sources": [
+    {
+      "id": "npr",
+      "title": "NPR — There's No Stopping Toronto's 'Uber-Raccoon' (2018)",
+      "url": "https://www.npr.org/2018/09/16/647599627/theres-no-stopping-toronto-s-uber-raccoon"
+    },
+    {
+      "id": "global",
+      "title": "Global News — Raccoon caught on camera easily opening a 'raccoon-proof' green bin (2018)",
+      "url": "https://globalnews.ca/news/4139886/raccoon-video-opens-green-bin"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "The raccoon scourge was bad enough that the city spent CA$31 million on \"raccoon-resistant\" organic green-colored waste bins in 2016.",
+      "source_ids": [
+        "npr"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "A video posted on Facebook this past weekend, which shows a raccoon opening a green bin touted as “raccoon proof” in less than 30 seconds, proves these critters are unstoppable when hungry.",
+      "source_ids": [
+        "global"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "My Trash Can Called the Cops on Me",
+    "hashtags": [
+      "#Raccoon",
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.48,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 73.4,
+      "local_moving_pct": 73.2,
+      "dead_pct": 26.6,
+      "longest_dead_s": 0.17,
+      "moving_area_pct": 18.1,
+      "composition_change_s": 2.13,
+      "hard_cuts": 6
+    },
+    "duration_s": 29.9,
+    "lufs": -14.3,
+    "size_mb": 11.2
+  },
+  "audio_sync": {
+    "cuts": 8,
+    "on_beat_pct": 75.0,
+    "median_offset_ms": 42
+  }
+}

@@ -1,0 +1,13 @@
+{"ts": "2026-12-13T19:55:48", "event": "episode_valid", "episode": "2026-12-13-raccoon-face-id-bin-01-en", "scenes": 9, "words": 98}
+{"ts": "2026-12-13T19:55:48", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-13T19:55:58", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-13T19:55:58", "event": "voice_pauses", "before_s": 31.53, "after_s": 28.55, "removed_s": 2.98, "longest_gap_s": 0.18}
+{"ts": "2026-12-13T19:55:58", "event": "voice_paced", "raw_s": 31.53, "tight_s": 28.55, "tempo": 1.0, "wps": 3.43}
+{"ts": "2026-12-13T19:56:13", "event": "subtitles_forced", "match": 1.0, "words": 98}
+{"ts": "2026-12-13T19:56:13", "event": "voice_acted", "duration_s": 28.77}
+{"ts": "2026-12-13T19:56:13", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-13T19:56:13", "event": "timeline", "method": "forced", "duration_s": 29.9, "cuts": [2.57, 5.3, 7.87, 11.3, 13.47, 15.57, 20.0, 27.27]}
+{"ts": "2026-12-13T19:56:13", "event": "sfx_done"}
+{"ts": "2026-12-13T19:56:13", "event": "payoff", "at": [20.0]}
+{"ts": "2026-12-13T20:08:31", "event": "render_done", "seconds": 737.4}
+{"ts": "2026-12-13T20:09:15", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 73.4, "local_moving_pct": 73.2, "dead_pct": 26.6, "longest_dead_s": 0.17, "moving_area_pct": 18.1, "composition_change_s": 2.13, "hard_cuts": 6}, "duration_s": 29.9, "lufs": -14.3, "size_mb": 11.2}
