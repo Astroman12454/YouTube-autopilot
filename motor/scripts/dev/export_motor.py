@@ -18,10 +18,13 @@ FILES = [
     "video_engine/__init__.py", "video_engine/config.py", "video_engine/config.yaml", "video_engine/log.py", "video_engine/music.py",
     "video_engine/samples.py", "video_engine/subtitles.py", "video_engine/voice.py", "video_engine/channel.py",
     "publisher/mayday_publish.py", "publisher/buffer_check.py", "publisher/buffer_drafts.py", "publisher/buffer_preview.py",
-    "publisher/cloudinary_upload.py", "publisher/youtube_upload.py", "publisher/youtube_check.py", "publisher/channel_info.py",
+    "publisher/cloudinary_upload.py", "publisher/youtube_upload.py", "publisher/buffer_delete.py", "publisher/buffer_status.py", "publisher/youtube_check.py", "publisher/channel_info.py",
     "scripts/dev/launch_render.sh", "scripts/dev/push_renders.py", "scripts/dev/export_motor.py",
 ]
 CHANNEL_ONLY = {"channel.json", "episodes", "CLAUDE.md"}
+
+
+KEEP = ("cutaway/render/node_modules",)   # dependencias instaladas en el destino: se conservan al reinstalar el motor
 
 
 def tracked(paths: list[str]) -> list[str]:
@@ -34,12 +37,22 @@ def export(dest: Path) -> list[str]:
     for top in {f.split("/")[0] for f in files}:
         if top in CHANNEL_ONLY:
             raise SystemExit(f"{top} es del canal, no del motor")
-    # limpiar en el destino solo lo que es del motor (nunca episodes/ ni channel.json)
+    # limpiar en el destino solo lo que es del motor (nunca episodes/ ni channel.json). Las dependencias ya instaladas (node_modules)
+    # se apartan y se devuelven: antes se borraban y el render local fallaba hasta volver a pasar npm ci (13-12-2026, vídeo de Rocco).
+    import tempfile
+    park = Path(tempfile.mkdtemp(prefix="motor-keep-"))
+    kept = [k for k in KEEP if (dest / k).is_dir()]
+    for k in kept:
+        shutil.move(str(dest / k), str(park / k.replace("/", "__")))
     for t in TREES:
         shutil.rmtree(dest / t, ignore_errors=True)
     for f in files:
         (dest / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / f, dest / f)
+    for k in kept:
+        (dest / k).parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(park / k.replace("/", "__")), str(dest / k))
+    shutil.rmtree(park, ignore_errors=True)
     # episodios de Mayday que usan los tests del motor como referencia → cutaway/tests/ref_episodes/
     import re
     names = set()

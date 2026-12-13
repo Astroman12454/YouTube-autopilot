@@ -1,0 +1,31 @@
+name: Motor - Borrar posts de Buffer
+
+on:
+  workflow_dispatch:
+    inputs:
+      post_ids:
+        description: "ids de Buffer separados por comas (solo programadas o borradores)"
+        required: true
+      confirm:
+        description: "escribe BORRAR para confirmar"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  delete:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: motor
+    if: ${{ inputs.confirm == 'BORRAR' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Borrar en Buffer
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: cd publisher && python buffer_delete.py "${{ inputs.post_ids }}"
