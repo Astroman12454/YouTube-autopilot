@@ -41,7 +41,7 @@
       "cam": "push",
       "actor": false,
       "title": "LAST BOTTLE",
-      "dialogue": "Only one bottle of water remained.",
+      "dialogue": "One bottle of water was available.",
       "action": "Una única botella queda iluminada entre dos filas vacías.",
       "sfx": "Toque de cristal."
     },
@@ -95,7 +95,7 @@
       "cam": "crane",
       "actor": true,
       "title": "THAT STRAW",
-      "dialogue": "That enormous straw towered above me.",
+      "dialogue": "That giant straw towered above me.",
       "action": "La pajita emerge detrás de la máquina. Margo sigue la punta con la mirada y retrocede.",
       "sfx": "Deslizamiento de plástico."
     },
@@ -131,7 +131,7 @@
       "cam": "crane",
       "actor": true,
       "title": "GOING IN",
-      "dialogue": "It lowered its enormous striped straw.",
+      "dialogue": "It lowered its giant striped straw.",
       "action": "La máquina gira la pajita hasta la boca de la botella. Margo espera junto a la bandeja.",
       "sfx": "Toque de plástico contra el cuello."
     },

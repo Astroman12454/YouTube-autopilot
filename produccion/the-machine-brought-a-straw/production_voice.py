@@ -149,6 +149,25 @@ def main(out):
         report = {"voice": plan["voice"]["name"], "model":provider, "language":"en-US",
                   "groups": groups, "rates": [round(len(g)/(g[-1]["e"]-g[0]["s"]), 3) for g in groups]}
         rates = report["rates"]
+        floor=max(1.,2.7/min(rates))
+        ceiling=min(1.10,3.3/max(rates))
+        if 1 < floor <= ceiling:
+            tempo=(floor+ceiling)/2
+            sped=out/"voice-sped.wav"
+            subprocess.run(["ffmpeg","-v","error","-y","-i",str(out/"voice.wav"),
+                            "-af",f"atempo={tempo:.6f}",str(sped)],check=True)
+            try:
+                check_voice(sped)
+                aligned=align_audio(engine,sped,lines)
+            except ValueError:
+                pass
+            else:
+                measured=[round(len(g)/(g[-1]["e"]-g[0]["s"]),3) for g in aligned]
+                if all(2.7<=rate<=3.3 for rate in measured):
+                    sped.replace(out/"voice.wav")
+                    groups=aligned
+                    report.update(groups=groups,rates=measured,global_tempo=tempo)
+                    rates=measured
         score = sum(max(2.7-rate, rate-3.3, 0) ** 2 for rate in rates)
         print(f"Intento {attempt} ({provider}), duración de voz {groups[-1][-1]['e']:.2f} s, palabras/s por frase:",
               rates, flush=True)

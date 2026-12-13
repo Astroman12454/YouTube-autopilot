@@ -135,18 +135,35 @@ def overlay(frame, image, plan, index, line_group, face, headline):
     current = max([i for i,w in enumerate(line_group) if w["s"]<=frame] or [0])
     start=0 if final else current//3*3
     indices=range(start,min(len(line_group),start+(6 if final else 3)))
-    rows=wrap(indices,line_group,face,draw)
+    if final:
+        groups=[list(indices)[:4],list(indices)[4:]]
+        rows=[[(i,line_group[i]["text"].upper().strip(".,!"),0) for i in items] for items in groups]
+        rows=[[(i,word,draw.textlength(word,font=face)) for i,word,_ in row] for row in rows]
+    else:
+        rows=wrap(indices,line_group,face,draw)
     for j,row in enumerate(rows):
+        if not row:
+            continue
         total=sum(length for _,_,length in row)+24*(len(row)-1)
-        x=(964-total)/2
+        scale=min(1.,830/total) if final else 1.
+        x=(964-total*scale)/2
         y=1464 - 106*(len(rows)-1-j)
         for i,word,length in row:
+            text_color=YELLOW if i==active else "#ffffff"
             bbox=draw.textbbox((x,y),word,font=face,anchor="lt",stroke_width=7)
-            if not (0 <= bbox[0] and bbox[2] <= 930 and bbox[3] <= 1570 and bbox[3]-bbox[1]>=70):
+            if not (0 <= bbox[0] and x+scale*(bbox[2]-x) <= 930 and bbox[3] <= 1570 and bbox[3]-bbox[1]>=70):
                 raise ValueError(f"Texto fuera del control de entrega: {word} {bbox}")
-            draw.text((x,y),word,font=face,anchor="lt",stroke_width=7,stroke_fill="#141319",
-                      fill=YELLOW if i==active else "#ffffff")
-            x += length+24
+            if scale < 1:
+                width=math.ceil(length)+20
+                glyph=Image.new("RGBA",(width,108))
+                ImageDraw.Draw(glyph).text((9,9),word,font=face,anchor="lt",stroke_width=7,
+                                           stroke_fill="#141319",fill=text_color)
+                glyph=glyph.resize((round(width*scale),108), Image.Resampling.LANCZOS)
+                image.paste(glyph,(round(x-9*scale),y-9),glyph)
+            else:
+                draw.text((x,y),word,font=face,anchor="lt",stroke_width=7,stroke_fill="#141319",fill=text_color)
+            x += (length+24)*scale
+
 
 
 def finalize(speech, timeline, directory, out):
