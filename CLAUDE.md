@@ -1,6 +1,6 @@
 # ORYNAX (YouTube-autopilot) — guía para Claude Code
 
-Responde a Luis en español. Proyecto: Shorts verticales de true crime generados y publicados automáticamente.
+Responde a Luis en español. Proyecto: Shorts verticales de HUMOR en 3D con Rocco el mapache (desde el 13-12-2026; antes true crime y terror).
 
 ## Motor común (Luis, 13-12-2026): ORYNAX produce HUMOR con personaje propio con el mismo motor que Mayday Atlas
 - `motor/` = motor común copiado de disaster-shorts-lab/disaster-autopilot (versión en `motor/MOTOR_VERSION`). NO se edita aquí:
@@ -9,6 +9,10 @@ Responde a Luis en español. Proyecto: Shorts verticales de true crime generados
 - Flujos: `motor-render.yml` (render), `motor-publish.yml` (Buffer de ORYNAX), `motor-sync.yml` (actualizar motor). Lanzar renders
   desde `motor/` con `bash scripts/dev/launch_render.sh episodes/<id>.json` (tests + hoja de planos + preflight).
 - El motor antiguo (`video_engine/` de la raíz) queda como estaba; los vídeos nuevos de humor van por `motor/`.
+- **Reparto (Luis, 13-12-2026): Claude PRODUCE ORYNAX** (idea, episodio, escenarios, render, QA, publicación, aviso a Luis), igual que
+  Mayday Atlas; ChatGPT solo PROPONE ideas y guiones en la nave (`guiones/propuestos/orynax/`). Arranque: un vídeo de prueba para Luis
+  y, cuando lo apruebe, 3 vídeos al día con producciones programadas y aprobación por defecto. Normas del humor: las del motor
+  (CLAUDE.md de disaster-autopilot), con Rocco (voz Puck) en lugar de Earl.
 
 ## Mapa
 - `video_engine/` motor: `generator.py` (orquestador), `animation_director.py` (escenas vivas), `sound_design.py`,

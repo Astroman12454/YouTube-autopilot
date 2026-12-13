@@ -4,14 +4,15 @@ Decisión de Luis (13-12-2026): ORYNAX deja el terror y hace **Shorts de humor e
 caótico (sudadera turquesa, pañuelo naranja, cola anillada) con la voz **Puck**. Es un canal distinto de Mayday Atlas (Earl): ideas,
 historias y escenarios propios. El estándar de terror de más abajo queda ARCHIVADO: no lo apliques salvo que Luis lo pida.
 
-## Tu papel (Codex) y lo que puedes tocar
-- Tú llevas ORYNAX: ideas, guiones, plan de planos, revisión, render y publicación. Claude lleva Mayday Atlas, mantiene el motor común y
-  revisa cada día lo que haces. Luis aprueba.
-- Trabajas SOLO en `motor/episodes/` (episodios y fichas de publicación de ORYNAX) y en `peticiones_motor.md`.
-- **No edites nada más de `motor/`** (cutaway/, video_engine/, publisher/, scripts/): `motor-sync.yml` lo sobrescribe cada día con la versión
-  de Mayday Atlas. Si necesitas algo nuevo del motor (un escenario, un objeto, una pose, un efecto, un arreglo), apúntalo en
-  `peticiones_motor.md` (qué, para qué vídeo y cómo debe verse) y Claude lo construye en el motor; te llegará en la siguiente sincronización.
-- Nunca cambies `motor/channel.json` (personaje, voz, cuentas) sin que Luis lo pida.
+## Tu papel (Codex) desde el 13-12-2026 (Luis): PROPONES, Claude PRODUCE
+- **Claude produce ORYNAX** (igual que Mayday Atlas): elige la idea, escribe el episodio en `motor/episodes/`, construye los
+  escenarios, renderiza, revisa el QA, publica y avisa a Luis. Luis aprueba.
+- **Tú propones** ideas y guiones de humor con Rocco en el repo de la nave: `Astroman12454/nave` → `guiones/propuestos/orynax/`
+  (formato en `mac/subjefe_prompt.md`, punto 2, y normas en `manuales/orynax.md`). Claude los lee y elige.
+- Si necesitas algo nuevo del motor para una idea (escenario, objeto, pose, efecto), apúntalo en `peticiones_motor.md`.
+- **No** escribas episodios en `motor/episodes/`, no edites nada de `motor/`, no crees ramas de producción (la rama
+  `orynax/margo-…` queda parada), no lances renders ni flujos de publicación y no cambies `motor/channel.json`.
+- La sección «Cómo se hace un vídeo» de abajo es la que sigue Claude; léela para que tus guiones encajen en el motor.
 
 ## Cómo se hace un vídeo (desde la carpeta `motor/`)
 1. Idea: situación absurda y cotidiana en EE. UU. llevada al extremo (formato «What if…», temas de actualidad: Navidad, Super Bowl, Hacienda…).
