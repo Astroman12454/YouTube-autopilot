@@ -1,0 +1,23 @@
+{
+  "episode_id": "2026-12-13-raccoon-face-id-bin-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b1efe7b4e5641fbcce368ae"
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b1efe7bbee0e9daae0097ad"
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b1efe7cbee0e9daae0097af"
+    }
+  },
+  "due_at": "2026-12-13T21:58:16.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797193337/mayday/episodes/2026-12-13-raccoon-face-id-bin-01-en/659b368f6a5af0519e60.mp4"
+}
