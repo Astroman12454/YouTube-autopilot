@@ -1,0 +1,113 @@
+"""Synthesize and align one continuous English performance of Margo's script."""
+import base64
+import json
+import os
+import re
+import sys
+import wave
+from pathlib import Path
+
+from google import genai
+from google.genai import errors
+from faster_whisper import WhisperModel
+
+from pauses import check_voice, compress
+from storyboard import read_plan
+
+DIRECTION = (
+    "Speak the supplied script verbatim as Margo, in American English. Deliver dry animated comedy "
+    "with clear, compact phrases, approximately six words every two seconds. Keep talking through "
+    "commas without stopping, only the tiny gap a fast talker leaves between sentences, no dramatic "
+    "pauses. Start already in the middle of the action. Sound increasingly baffled, then dry on "
+    "the last question. Say only the script, with even pace and no breaths added for effect."
+)
+
+
+def synthesize(script, name, candidate):
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
+                          http_options={"api_version":"v1beta", "timeout":90000, "retry_options":{"attempts":1}})
+    model_names = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts", "gemini-2.5-flash-preview-tts")
+    for model in model_names:
+        try:
+            if model.startswith("gemini-2.5"):
+                answer = client.models.generate_content(
+                    model=model, contents=f"{DIRECTION}\n\nScript:\n{script}",
+                    config={"response_modalities":["AUDIO"], "speech_config":{"voice_config":{
+                        "prebuilt_voice_config":{"voice_name":name}}}})
+                part = next(p.inline_data for p in answer.candidates[0].content.parts if p.inline_data)
+                data, rate = part.data, 24000
+            else:
+                result = client.interactions.create(model=model,
+                    input=[{"type":"text", "text":script, "annotations":[{"type":"speech_metadata","style":DIRECTION}]}],
+                    response_format={"type":"audio"}, generation_config={"speech_config":[{"voice":name}]})
+                audio = result.output_audio
+                if audio is None or not audio.data:
+                    continue
+                data, rate = audio.data, audio.sample_rate or 24000
+        except errors.APIError as exc:
+            code = getattr(exc, "code", "unknown")
+            print(f"{model}: Gemini respondió {code}", flush=True)
+            continue
+        if not isinstance(data, bytes):
+            data = base64.b64decode(data)
+        if data.startswith(b"RIFF"):
+            candidate.write_bytes(data)
+        else:
+            with wave.open(str(candidate), "wb") as file:
+                file.setparams((1, 2, rate, 0, "NONE", "not compressed"))
+                file.writeframes(data)
+        return model
+    raise RuntimeError("Gemini no devolvió audio con Achird en los modelos configurados")
+
+
+def canonical(s):
+    return re.sub(r"[^a-z0-9]", "", s.casefold())
+
+
+def align_audio(model, path, lines):
+    segments, _ = model.transcribe(str(path), language="en", word_timestamps=True, beam_size=5,
+                                  vad_filter=False, condition_on_previous_text=False)
+    aligned = [w for s in segments for w in s.words if canonical(w.word)]
+    expected = [w for line in lines for w in line.split()]
+    # The speech model can join a contraction with punctuation. Only accept genuine time stamps.
+    if [canonical(w.word) for w in aligned] != [canonical(w) for w in expected]:
+        actual = " ".join(w.word.strip() for w in aligned)
+        raise ValueError(f"La transcripción no coincide con los 90 términos del guion: {actual}")
+    words = [{"text":e, "s":w.start, "e":w.end} for e,w in zip(expected, aligned)]
+    groups, cursor = [], 0
+    for line in lines:
+        n = len(line.split())
+        group = words[cursor:cursor+n]
+        groups.append(group)
+        cursor += n
+    return groups
+
+
+def main(out):
+    out.mkdir(parents=True, exist_ok=True)
+    if not os.environ.get("GEMINI_API_KEY"):
+        raise RuntimeError("Falta GEMINI_API_KEY en los secretos de ORYNAX")
+    plan = read_plan()
+    lines = [shot["dialogue"] for shot in plan["shots"]]
+    engine = WhisperModel("base.en", device="cpu", compute_type="int8", cpu_threads=2)
+    last_error = None
+    for attempt in range(1,4):
+        try:
+            provider = synthesize(" ".join(lines), plan["voice"]["name"], out/"voice-original.wav")
+            compress(out/"voice-original.wav", out/"voice.wav")
+            check_voice(out/"voice.wav")
+            groups = align_audio(engine, out/"voice.wav", lines)
+        except (ValueError, RuntimeError) as err:
+            print(f"Intento {attempt}: {err}", flush=True)
+            last_error = err
+            continue
+        report = {"voice": plan["voice"]["name"], "model":provider, "language":"en-US",
+                  "groups": groups, "rates": [round(len(g)/(g[-1]["e"]-g[0]["s"]), 3) for g in groups]}
+        (out/"voice-report.json").write_text(json.dumps(report,indent=2)+"\n")
+        print("Palabras/s por frase:", report["rates"], flush=True)
+        return
+    raise RuntimeError("La voz no supera la validación") from last_error
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))
