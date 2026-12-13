@@ -74,6 +74,9 @@ def check(directory):
          ", ".join(map(str,report["rates"]))),
         ("Música al menos 15 dB por debajo",report["music_below_voice_db"]>=15,
          str(report["music_below_voice_db"])+" dB"),
+        ("Riesgo en los primeros cinco segundos",cuts[2]<=5,f"Última botella desde {cuts[2]:.3f} s"),
+        ("Remate en los últimos tres segundos",duration-(cuts[-3]+cuts[-2])/2<=3.001,
+         f"Sorbo a {((cuts[-3]+cuts[-2])/2):.3f} s"),
         ("Pregunta final visible al menos 1,5 s",cuts[-1]-cuts[-2]>=1.5-1e-6,
          f"Último plano {cuts[-1]-cuts[-2]:.3f} s"),
     ]
@@ -81,6 +84,8 @@ def check(directory):
     text.extend(f"| {title} | {'CUMPLE' if passed else 'NO CUMPLE'} | {detail} |" for title,passed,detail in checks)
     text+=["","## Cortes de montaje","","| Segundo | Separación |","|---:|---:|"]
     text.extend(f"| {b:.3f} | {b-a:.3f} |" for a,b in zip(cuts,cuts[1:]))
+    text+=["","## Velocidad por frase","","| Frase | Palabras/s |","|---|---:|"]
+    text.extend(f"| {phrase} | {rate:.3f} |" for phrase,rate in zip(report["phrases"],report["rates"]))
     text+=["","## Tramos por debajo del umbral","","| Inicio | Fin |","|---:|---:|"]
     text.extend(f"| {a:.3f} | {b:.3f} |" for a,b in quiet)
     text+=["","La revisión de actuación y continuidad de Margo acompaña a estas mediciones."]

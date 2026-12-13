@@ -174,7 +174,8 @@ def finalize(speech, timeline, directory, out):
         if run.wait():
             raise RuntimeError("Falló la mezcla FFmpeg")
     metadata={"duration":duration,"frames":frames,"music_below_voice_db":round(voice_rms_margin,2),
-              "rates":data["rates"],"cuts_s":[round(c/FPS,3) for c in cuts]}
+              "rates":data["rates"],"cuts_s":[round(c/FPS,3) for c in cuts],
+              "phrases":[s["dialogue"] for s in plan["shots"]]}
     (out/"render-report.json").write_text(json.dumps(metadata,indent=2)+"\n")
 
 
