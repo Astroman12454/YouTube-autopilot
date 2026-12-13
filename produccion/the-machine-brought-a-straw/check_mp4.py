@@ -7,6 +7,7 @@ import sys
 from fractions import Fraction
 
 import numpy as np
+from PIL import Image, ImageDraw
 
 
 def ffmpeg(video, filt):
@@ -49,6 +50,25 @@ def frame_analysis(video, duration):
     return dark.tolist(),quiet,changes
 
 
+def contact(video, duration, cuts, destination):
+    w,h=144,256
+    numbers=[min(round(duration*30)-1,round((a+b)*15)) for a,b in zip(cuts,cuts[1:])]
+    selector="+".join(f"eq(n\\,{f})" for f in numbers)
+    raw=sp.check_output(["ffmpeg","-v","error","-nostdin","-i",str(video),"-an","-vf",
+                         "select="+selector+",scale=144:256:flags=area","-fps_mode","passthrough",
+                         "-pix_fmt","rgb24","-f","rawvideo","-"])
+    frames=np.frombuffer(raw,dtype=np.uint8).reshape(-1,h,w,3)
+    if len(frames)!=len(numbers):
+        raise ValueError("No se pudieron leer todos los fotogramas de la hoja de contacto")
+    sheet=Image.new("RGB",(5*164+12,3*282+12),"#181e27")
+    draw=ImageDraw.Draw(sheet)
+    for i,(center,frame) in enumerate(zip(numbers,frames)):
+        x,y=12+i%5*164,12+i//5*282
+        sheet.paste(Image.fromarray(frame),(x,y))
+        draw.text((x,y+h+3),f"{i+1:02} · {center/30:.2f} s",fill="#fff2d6")
+    sheet.save(destination,quality=90)
+
+
 def check(directory):
     video=directory/"candidate.mp4"
     report=json.loads((directory/"render-report.json").read_text())
@@ -58,6 +78,7 @@ def check(directory):
     duration=float(stream["duration"])
     cuts=report["cuts_s"]
     dark,quiet,changes=frame_analysis(video,duration)
+    contact(video,duration,cuts,directory/"hoja-final.jpg")
     gap=max(b-a for a,b in zip(cuts,cuts[1:]))
     bad_cuts=[t for t in cuts[1:-1] if changes[round(t*30)-1]<3.4]
     maximum=max((b-a for a,b in quiet),default=0)

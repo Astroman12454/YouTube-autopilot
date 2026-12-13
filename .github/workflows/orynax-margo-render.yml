@@ -4,12 +4,11 @@ on:
   push:
     branches: [orynax/margo-the-machine-brought-a-straw]
     paths:
-      - .github/workflows/orynax-margo-render.yml
+      - produccion/the-machine-brought-a-straw/render-request.json
 permissions:
   contents: read
   actions: read
 env:
-  VOICE_RUN: "49092152974"
   EPISODE: produccion/the-machine-brought-a-straw
 jobs:
   timeline:
@@ -22,11 +21,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Read the approved voice run
+        id: request
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          request=json.loads((Path(os.environ["EPISODE"])/"render-request.json").read_text())
+          voice_run=request["voice_run"]
+          if type(voice_run) is not int or voice_run <= 0:
+              raise SystemExit("Se necesita un run de locución verificado")
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+              print(f"voice_run={voice_run}",file=out)
+          PY
       - uses: actions/download-artifact@v4
         with:
           name: margo-voice-verified
           path: delivery-input
-          run-id: ${{ env.VOICE_RUN }}
+          run-id: ${{ steps.request.outputs.voice_run }}
           github-token: ${{ github.token }}
       - name: Lock the frame timeline to the voice
         run: |
@@ -114,6 +126,7 @@ jobs:
           path: |
             delivery/render-report.json
             delivery/control-mp4.md
+            delivery/hoja-final.jpg
           if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
@@ -121,4 +134,5 @@ jobs:
           path: |
             delivery/the-machine-brought-a-straw.mp4
             delivery/control-mp4.md
+            delivery/hoja-final.jpg
           if-no-files-found: error

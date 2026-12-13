@@ -22,6 +22,9 @@ YELLOW = "#ffe14d"
 def schedule(speech: Path, out: Path):
     plan = read_plan()
     voice = json.loads((speech / "voice-report.json").read_text())
+    outside = [(i+1, rate) for i,rate in enumerate(voice["rates"]) if not 2.7 <= rate <= 3.3]
+    if outside:
+        raise ValueError(f"Voz fuera de 2,7–3,3 palabras/s antes del render: {outside}")
     audio, sr = read(speech / "voice.wav")
     end_voice = voice["groups"][-1][-1]["e"]
     frames = max(750, math.ceil((end_voice + .25) * FPS))
