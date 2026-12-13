@@ -1,0 +1,120 @@
+name: Motor - Render episodes
+
+# Renderiza episodios del motor de corte transversal (cutaway/).
+# - Solo a mano: Actions → "Mayday Atlas - Render episodes" → Run workflow (un episodio concreto).
+# Los MP4 se guardan en la rama "renders" (cutaway_out/<episodio>/). No publica en redes.
+# Norma de Luis (24-11-2026): no se renderiza nada sin su permiso explícito → solo ejecución manual.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Ruta del episodio (p. ej. episodes/2026-11-25-tham-luang-cave-01-en.json)"
+        required: true
+      voice:
+        description: "Voz: auto (Gemini y, si falla, Kokoro) | gemini | kokoro"
+        default: auto
+
+permissions:
+  contents: write
+
+concurrency:
+  group: motor-render
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04   # fijado (10-12-2026): ubuntu-latest pasó a 26.04 y ahí apt no encuentra ffmpeg
+    defaults:
+      run:
+        working-directory: motor
+    timeout-minutes: 75
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Episodios a renderizar
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "list=${{ inputs.episode }}" >> "$GITHUB_OUTPUT"
+          else
+            L=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'motor/episodes/*.json' | sed 's#^motor/##' | tr '\n' ' ')
+            echo "list=$L" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            motor/cutaway/requirements.txt
+            motor/cutaway/requirements-align.txt
+
+      - name: FFmpeg
+        run: |
+          sudo rm -f /var/lib/man-db/auto-update
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+
+      - name: Caché de paquetes Python instalados (11-12-2026, la instalación tardaba ~47 s en cada render)
+        id: pycache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.pythonLocation }}
+          key: pyenv-${{ runner.os }}-${{ env.pythonLocation }}-${{ hashFiles('motor/cutaway/requirements.txt', 'motor/cutaway/requirements-align.txt') }}
+
+      - name: Dependencias Python
+        if: steps.pycache.outputs.cache-hit != 'true'
+        run: |
+          pip install -r cutaway/requirements.txt
+          pip install -r cutaway/requirements-align.txt || echo "::warning::sin alineación forzada (se usará Whisper)"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: motor/cutaway/render/package-lock.json
+
+      - name: Dependencias del render
+        working-directory: motor/cutaway/render
+        run: |
+          npm ci --no-audit --no-fund
+          npx remotion browser ensure
+
+      - name: Caché de modelos (Whisper y Kokoro)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/orynax/models
+          key: models-v3
+
+      - name: Pruebas del motor
+        run: python -m pytest cutaway/tests -q
+
+      - name: Render
+        env:
+          CUTAWAY_CONCURRENCY: "1"   # una pestaña por Chrome (varias pestañas rompen el WebGL por software)
+          CUTAWAY_PROCS: "1"         # 11-12-2026: repartir en 4 Chrome fue MÁS lento en el runner (1073 s frente a 744 s): un solo proceso
+        run: |
+          set -e
+          mkdir -p /tmp/pub
+          for EP in ${{ steps.pick.outputs.list }}; do
+            ID=$(basename "$EP" .json)
+            echo "::group::$ID"
+            python -m cutaway.engine.run "$EP" --voice "${{ inputs.voice || 'auto' }}" --out "/tmp/pub/$ID" || echo "::warning::$ID no pasó el control técnico (ver manifest.json)"
+            rm -f /tmp/pub/$ID/voice.wav /tmp/pub/$ID/music.wav /tmp/pub/$ID/voice_acted.wav
+            echo "::endgroup::"
+          done
+
+      - name: Guardar en la rama renders
+        run: |
+          [ -n "$(ls -A /tmp/pub 2>/dev/null)" ] || { echo "nada que guardar"; exit 0; }
+          # Con la API de GitHub: sin clonar ni descargar la rama (>1 GB). 11-12-2026: el git anterior tardaba 67–69 s
+          GITHUB_TOKEN="${{ github.token }}" python scripts/dev/push_renders.py /tmp/pub
+          for D in /tmp/pub/*; do ID=$(basename "$D")
+            echo "- [$ID](https://github.com/${{ github.repository }}/blob/renders/cutaway_out/$ID/final.mp4) · [hoja de contacto](https://github.com/${{ github.repository }}/blob/renders/cutaway_out/$ID/contact.jpg)" >> "$GITHUB_STEP_SUMMARY"
+          done

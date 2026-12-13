@@ -1,0 +1,87 @@
+name: Motor - Publicar episodio
+# Solo manual. Publica un render que ya pasó el QA. Nunca se lanza solo.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "id del episodio (p. ej. 2026-11-25-aloha-243-01-en)"
+        required: true
+      mode:
+        description: "now = publicar ya, later = programar (delay_minutes), queue = cola de Buffer, draft = borrador"
+        required: true
+        default: draft
+      delay_minutes:
+        description: "solo con later: minutos desde ahora (parte 2: como mucho 120)"
+        required: false
+        default: "110"
+      networks:
+        description: "redes (instagram,tiktok,youtube); p. ej. youtube para reintentar solo esa"
+        required: false
+        default: "instagram,tiktok,youtube"
+      youtube_via:
+        description: "YouTube: auto = Buffer y si falla subida directa; buffer; direct = solo la API"
+        required: false
+        default: "auto"
+      confirm:
+        description: "escribe PUBLICAR para confirmar"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: motor-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: motor
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar confirmación
+        run: test "${{ inputs.confirm }}" = "PUBLICAR" || { echo "Falta escribir PUBLICAR"; exit 1; }
+      - name: Traer el render
+        run: |
+          ID="$(basename "${{ inputs.episode }}" .json)"
+          git fetch origin renders --depth=1
+          mkdir -p /tmp/ep
+          git show "origin/renders:cutaway_out/$ID/final.mp4" > /tmp/ep/final.mp4
+          git show "origin/renders:cutaway_out/$ID/manifest.json" > /tmp/ep/manifest.json
+      - name: Subir a Cloudinary y publicar en Buffer
+        env:
+          PUBLISH_CONFIRM: "YES"
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          YT_OAUTH_CLIENT_ID: ${{ secrets.YT_OAUTH_CLIENT_ID }}
+          YT_OAUTH_CLIENT_SECRET: ${{ secrets.YT_OAUTH_CLIENT_SECRET }}
+          YT_OAUTH_REFRESH_TOKEN: ${{ secrets.YT_OAUTH_REFRESH_TOKEN }}
+        run: |
+          ID="$(basename "${{ inputs.episode }}" .json)"
+          python3 publisher/mayday_publish.py --episode-id "$ID" --video /tmp/ep/final.mp4 --manifest /tmp/ep/manifest.json \
+            --release "episodes/releases/$ID.json" --mode "${{ inputs.mode }}" --delay-minutes "${{ inputs.delay_minutes || 110 }}" \
+            --networks "${{ inputs.networks || 'instagram,tiktok,youtube' }}" --youtube-via "${{ inputs.youtube_via || 'auto' }}" \
+            --output /tmp/ep/published.json
+      - name: Guardar el resultado en la rama renders
+        if: always()
+        working-directory: ${{ github.workspace }}
+        run: |
+          ID="$(basename "${{ inputs.episode }}" .json)"
+          [ -f /tmp/ep/published.json ] || exit 0
+          git config user.name "motor-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout -q -B renders origin/renders
+          mkdir -p "cutaway_out/$ID"
+          # reintento de una sola red: conserva en published.json lo que ya publicaron las otras
+          python3 - "cutaway_out/$ID/published.json" /tmp/ep/published.json <<'PY'
+          import json, sys, pathlib
+          old_p, new_p = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+          new = json.loads(new_p.read_text())
+          if old_p.exists():
+              old = json.loads(old_p.read_text())
+              posts = old.get("posts", {}); posts.update(new.get("posts", {})); new["posts"] = posts
+              new.setdefault("history", old.get("history", [])).append({k: old.get(k) for k in ("mode", "due_at", "posts")})
+          old_p.write_text(json.dumps(new, indent=2) + "\n")
+          PY
+          git add "cutaway_out/$ID/published.json" && git commit -qm "publicado: $ID (${{ inputs.mode }})" && git push -q origin renders || true

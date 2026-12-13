@@ -1,0 +1,356 @@
+{
+ "episode_id": "2026-12-01-inv-demo-mh370-en",
+ "title": "Where Is MH370?",
+ "style": "investigation",
+ "part": 1,
+ "parts": 1,
+ "pillar": "air",
+ "music": "mystery",
+ "captions": true,
+ "hook": {
+  "type": "contradiction"
+ },
+ "characters": [],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Malaysia Airlines Flight 370 (Wikipedia, summary of the official ICAO Annex 13 report and ATSB search)",
+   "url": "https://en.wikipedia.org/wiki/Malaysia_Airlines_Flight_370"
+  },
+  {
+   "id": "atsb",
+   "title": "ATSB: The search for MH370",
+   "url": "https://www.atsb.gov.au/mh370"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "At 01:21 on 8 March 2014, Malaysia Airlines Flight 370 disappeared from secondary radar shortly after waypoint IGARI.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "The aircraft has never been found; the latest search ended in January 2026 without locating it.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "At 01:19:30 the crew made the last radio transmission: Good night Malaysian three seven zero.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "Military radar tracked the aircraft turning back across the Malay Peninsula and out over the Strait of Malacca until 02:22.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "Automatic satellite handshakes continued for about six more hours. Final transmission received at 08:19:37. The aircraft did not respond to a ping at 09:15. Analysis placed the end of the flight in the southern Indian Ocean.",
+   "source_ids": [
+    "wiki",
+    "atsb"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "On 29 July 2015 a flaperon from the aircraft was found on Reunion Island, the first debris confirmed from the flight.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "The ATSB-led underwater search covered more than 120,000 square kilometres of seabed before being suspended in January 2017.",
+   "source_ids": [
+    "wiki",
+    "atsb"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "On 29 June 2026 Malaysia extended the Ocean Infinity search agreement to 30 June 2027.",
+   "source_ids": [
+    "wiki"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "At one twenty one AM, Malaysia Airlines Flight three seventy vanished from radar. Nobody has found it since.",
+   "claim_ids": [
+    "c1",
+    "c2"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "atc",
+    "sky": "night",
+    "cam": "push",
+    "lost": 2.2,
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "The last",
+      "hi": "signal",
+      "date": {
+       "big": "01:21",
+       "small": "March 8, 2014"
+      }
+     },
+     {
+      "on": "vanished",
+      "head": "Gone from",
+      "hi": "radar"
+     },
+     {
+      "on": "nobody",
+      "head": "Never",
+      "hi": "found",
+      "flash": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Two minutes earlier, the cockpit had radioed one last line. Good night, Malaysian three seven zero. Then, silence.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "atc",
+    "sky": "night",
+    "cam": "orbit",
+    "transition": "flash",
+    "beats": [
+     {
+      "head": "Two minutes",
+      "hi": "earlier"
+     },
+     {
+      "head": "His final",
+      "hi": "words",
+      "screen": {
+       "type": "transcript",
+       "title": "ATC transcript · 8 Mar 2014",
+       "lines": [
+        {
+         "time": "01:19",
+         "who": "MH370",
+         "text": "Good night, Malaysian three seven zero."
+        }
+       ],
+       "after": "No further contact"
+      },
+      "on": "good"
+     },
+     {
+      "on": "then",
+      "head": "Then…",
+      "hi": "silence",
+      "screen": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "But military radar kept watching. The plane turned around, crossed Malaysia, and flew out over the sea until two twenty two.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "cockpit",
+    "sky": "night",
+    "cam": "push",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "Military",
+      "hi": "radar"
+     },
+     {
+      "on": "turned",
+      "head": "The plane",
+      "hi": "turned back"
+     },
+     {
+      "on": "crossed",
+      "head": "Across",
+      "hi": "Malaysia"
+     },
+     {
+      "on": "until",
+      "head": "Last",
+      "hi": "contact",
+      "date": {
+       "big": "02:22"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Then a satellite kept hearing it. Automatic pings for six more hours. The math pointed to the southern Indian Ocean.",
+   "claim_ids": [
+    "c5"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "desk",
+    "sky": "night",
+    "cam": "push",
+    "transition": "zoom",
+    "beats": [
+     {
+      "head": "A satellite",
+      "hi": "was listening"
+     },
+     {
+      "on": "automatic",
+      "head": "Six more",
+      "hi": "hours",
+      "date": {
+       "big": "08:19",
+       "small": "Last ping"
+      }
+     },
+     {
+      "on": "the math",
+      "head": "Southern",
+      "hi": "Indian Ocean",
+      "screen": {
+       "type": "report",
+       "agency": "ATSB",
+       "title": "The search for MH370",
+       "lines": [
+        "Final transmission received at 08:19:37.",
+        "The aircraft did not respond to a ping at 09:15."
+       ],
+       "hl": [
+        1
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Sixteen months later, a piece of its wing washed up on Reunion Island. Searchers scanned more than one hundred twenty thousand square kilometers of seabed.",
+   "claim_ids": [
+    "c6",
+    "c7"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "ocean",
+    "sky": "night",
+    "cam": "drift",
+    "transition": "flash",
+    "beats": [
+     {
+      "head": "16 months",
+      "hi": "later",
+      "date": {
+       "big": "JUL 2015",
+       "small": "Reunion Island"
+      }
+     },
+     {
+      "head": "A piece",
+      "hi": "washes ashore",
+      "screen": {
+       "type": "file",
+       "title": "Debris report",
+       "icon": "plane",
+       "fields": [
+        {
+         "k": "Part",
+         "v": "Flaperon"
+        },
+        {
+         "k": "Found",
+         "v": "Reunion Island"
+        },
+        {
+         "k": "Date",
+         "v": "29 July 2015"
+        }
+       ],
+       "stamp": "Confirmed"
+      },
+      "on": "washed"
+     },
+     {
+      "on": "searchers",
+      "head": "120,000 km²",
+      "hi": "of seabed",
+      "tone": "yellow",
+      "screen": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "The plane itself is still missing. A new search runs until June twenty twenty seven. What do you think happened?",
+   "claim_ids": [
+    "c2",
+    "c8"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "hangar",
+    "sky": "night",
+    "cam": "orbit",
+    "transition": "fade",
+    "beats": [
+     {
+      "head": "Still",
+      "hi": "missing",
+      "screen": {
+       "type": "news",
+       "paper": "The Evening Ledger",
+       "date": "June 30, 2026",
+       "headline": "MH370 search extended to 2027",
+       "body": "Malaysia has extended its agreement with Ocean Infinity to keep searching the southern Indian Ocean until June 30, 2027."
+      }
+     },
+     {
+      "on": "a new search",
+      "head": "New search",
+      "hi": "until 2027"
+     },
+     {
+      "on": "what",
+      "head": "What",
+      "hi": "happened?",
+      "screen": null
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "The Plane That Vanished: MH370",
+  "hashtags": [
+   "#mh370",
+   "#aviation",
+   "#mystery"
+  ]
+ }
+}

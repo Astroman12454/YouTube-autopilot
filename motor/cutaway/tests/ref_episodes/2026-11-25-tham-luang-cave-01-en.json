@@ -1,0 +1,1346 @@
+{
+ "episode_id": "2026-11-25-tham-luang-cave-01-en",
+ "title": "The Tham Luang Cave",
+ "part": 1,
+ "parts": 3,
+ "pillar": "survival",
+ "music": "dread",
+ "captions": true,
+ "characters": [
+  {
+   "id": "boys",
+   "label": "Wild Boars",
+   "color": "#2f6bff",
+   "gear": "hair",
+   "age": "teen"
+  },
+  {
+   "id": "coach",
+   "label": "Coach Ek",
+   "color": "#ffcc1a",
+   "gear": "cap",
+   "age": "adult"
+  },
+  {
+   "id": "diver",
+   "label": "Diver",
+   "color": "#e8f4ff",
+   "gear": "mask",
+   "age": "adult"
+  },
+  {
+   "id": "rescuer",
+   "label": "Rescuers",
+   "color": "#ff7a1a",
+   "gear": "hardhat",
+   "age": "adult"
+  }
+ ],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Tham Luang cave rescue — Wikipedia",
+   "url": "https://www.wikiwand.com/en/Tham_Luang_cave_rescue"
+  },
+  {
+   "id": "history",
+   "title": "Thai soccer team becomes trapped in cave — HISTORY",
+   "url": "https://www.history.com/this-day-in-history/thai-soccer-team-becomes-trapped-in-cave"
+  },
+  {
+   "id": "reuters",
+   "title": "Timeline: Thai cave rescue that transfixed the world (Reuters via JPost)",
+   "url": "https://www.jpost.com/Breaking-News/Thai-cave-rescue-that-transfixed-the-world-for-17-days-593508"
+  },
+  {
+   "id": "print",
+   "title": "At last Thai teens are home — ThePrint",
+   "url": "https://theprint.in/global-pulse/at-last-thai-teens-are-home-but-how-did-they-get-there/81422"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "On 23 June 2018 the coach took the team to explore a cave, intending to stay about an hour.",
+   "source_ids": [
+    "history"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "The search took nine days until British divers found the group on 2 July 2018.",
+   "source_ids": [
+    "history",
+    "reuters"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "Twelve members of the Wild Boars, aged 11 to 16, and their 25-year-old assistant coach entered Tham Luang Nang Non on 23 June after practice.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "Heavy rainfall began shortly after they entered and partially flooded the cave, blocking their way out.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "Rain filled the tunnels and cut off their exit; they moved forward along elevated slopes and found a dry ledge about 4 km into the cave.",
+   "source_ids": [
+    "print",
+    "wiki"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "Rescue experts from several countries, including British cave divers, arrived to help in late June.",
+   "source_ids": [
+    "reuters"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "On 2 July British divers John Volanthen and Richard Stanton surfaced in a flooded chamber and found the boys alive, huddled together in the light of their torches on a muddy ledge.",
+   "source_ids": [
+    "reuters",
+    "wiki"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Twelve boys walked into a cave for one hour. Nine days later, nobody knew if they were still alive.",
+   "claim_ids": [
+    "c1",
+    "c2"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "ground": {
+     "y": 0.2,
+     "material": "rock",
+     "profile": [
+      [
+       -0.05,
+       0.27
+      ],
+      [
+       0.1,
+       0.24
+      ],
+      [
+       0.35,
+       0.12
+      ],
+      [
+       0.65,
+       0.08
+      ],
+      [
+       1.05,
+       0.15
+      ]
+     ]
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        0.0,
+        0.27
+       ],
+       [
+        0.1,
+        0.36
+       ],
+       [
+        0.22,
+        0.5
+       ],
+       [
+        0.34,
+        0.46
+       ],
+       [
+        0.45,
+        0.39
+       ],
+       [
+        0.56,
+        0.45
+       ],
+       [
+        0.66,
+        0.52
+       ],
+       [
+        0.74,
+        0.47
+       ],
+       [
+        0.79,
+        0.415
+       ],
+       [
+        0.88,
+        0.405
+       ],
+       [
+        1.05,
+        0.405
+       ]
+      ],
+      "width": 100
+     }
+    ],
+    "actors": [
+     {
+      "character": "coach",
+      "pose": "walk",
+      "on_tunnel": 0,
+      "progress": [
+       0.04,
+       0.24
+      ]
+     },
+     {
+      "character": "boys",
+      "pose": "walk",
+      "on_tunnel": 0,
+      "progress": [
+       0.01,
+       0.2
+      ]
+     },
+     {
+      "character": "boys",
+      "pose": "walk",
+      "on_tunnel": 0,
+      "progress": [
+       0.0,
+       0.17
+      ],
+      "scale": 0.94
+     },
+     {
+      "character": "boys",
+      "pose": "walk",
+      "on_tunnel": 0,
+      "progress": [
+       0.0,
+       0.13
+      ],
+      "scale": 0.94
+     }
+    ],
+    "props": [
+     {
+      "type": "pine",
+      "at": [
+       0.25,
+       0.2
+      ]
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.4,
+       0.12
+      ],
+      "scale": 1.2
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.75,
+       0.1
+      ]
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.2,
+      "y": 0.33,
+      "zoom": 1.5
+     },
+     "to": {
+      "x": 0.3,
+      "y": 0.4,
+      "zoom": 1.7
+     }
+    }
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "On June twenty third, 2018, the Wild Boars football team and their twenty five year old coach entered Tham Luang cave after practice.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "map",
+    "bbox": [
+     95,
+     9,
+     108,
+     23
+    ],
+    "highlight": [
+     "Thailand"
+    ],
+    "points": [
+     {
+      "lon": 99.868,
+      "lat": 20.382,
+      "label": "Tham Luang"
+     },
+     {
+      "lon": 100.5,
+      "lat": 13.75,
+      "label": "Bangkok",
+      "pulse": false,
+      "color": "#ffd23a"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "While they were inside, heavy monsoon rain began to flood the passages behind them.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "storm",
+    "ground": {
+     "y": 0.2,
+     "material": "rock",
+     "profile": [
+      [
+       -0.05,
+       0.27
+      ],
+      [
+       0.1,
+       0.24
+      ],
+      [
+       0.35,
+       0.12
+      ],
+      [
+       0.65,
+       0.08
+      ],
+      [
+       1.05,
+       0.15
+      ]
+     ]
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        0.0,
+        0.27
+       ],
+       [
+        0.1,
+        0.36
+       ],
+       [
+        0.22,
+        0.5
+       ],
+       [
+        0.34,
+        0.46
+       ],
+       [
+        0.45,
+        0.39
+       ],
+       [
+        0.56,
+        0.45
+       ],
+       [
+        0.66,
+        0.52
+       ],
+       [
+        0.74,
+        0.47
+       ],
+       [
+        0.79,
+        0.415
+       ],
+       [
+        0.88,
+        0.405
+       ],
+       [
+        1.05,
+        0.405
+       ]
+      ],
+      "width": 100
+     }
+    ],
+    "water": {
+     "y": [
+      0.58,
+      0.43
+     ],
+     "inTunnelsOnly": true,
+     "x": [
+      0.0,
+      0.4
+     ],
+     "color": "#5a6a52"
+    },
+    "actors": [
+     {
+      "character": "coach",
+      "pose": "stand",
+      "on_tunnel": 0,
+      "progress": [
+       0.42,
+       0.42
+      ]
+     },
+     {
+      "character": "boys",
+      "pose": "stand",
+      "on_tunnel": 0,
+      "progress": [
+       0.39,
+       0.39
+      ]
+     },
+     {
+      "character": "boys",
+      "pose": "sit",
+      "on_tunnel": 0,
+      "progress": [
+       0.45,
+       0.45
+      ],
+      "scale": 0.94
+     }
+    ],
+    "fx": [
+     {
+      "type": "rain",
+      "intensity": 1.3
+     },
+     {
+      "type": "lightning"
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.3,
+      "y": 0.4,
+      "zoom": 1.5
+     },
+     "to": {
+      "x": 0.3,
+      "y": 0.43,
+      "zoom": 1.7
+     }
+    }
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The water cut off the only way out. So they kept moving deeper, climbing toward higher ground.",
+   "claim_ids": [
+    "c5"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "storm",
+    "ground": {
+     "y": 0.2,
+     "material": "rock",
+     "profile": [
+      [
+       -0.05,
+       0.27
+      ],
+      [
+       0.1,
+       0.24
+      ],
+      [
+       0.35,
+       0.12
+      ],
+      [
+       0.65,
+       0.08
+      ],
+      [
+       1.05,
+       0.15
+      ]
+     ]
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        0.0,
+        0.27
+       ],
+       [
+        0.1,
+        0.36
+       ],
+       [
+        0.22,
+        0.5
+       ],
+       [
+        0.34,
+        0.46
+       ],
+       [
+        0.45,
+        0.39
+       ],
+       [
+        0.56,
+        0.45
+       ],
+       [
+        0.66,
+        0.52
+       ],
+       [
+        0.74,
+        0.47
+       ],
+       [
+        0.79,
+        0.415
+       ],
+       [
+        0.88,
+        0.405
+       ],
+       [
+        1.05,
+        0.405
+       ]
+      ],
+      "width": 100
+     }
+    ],
+    "water": {
+     "y": 0.43,
+     "inTunnelsOnly": true,
+     "x": [
+      0.0,
+      0.4
+     ],
+     "color": "#5a6a52"
+    },
+    "actors": [
+     {
+      "character": "coach",
+      "pose": "walk",
+      "on_tunnel": 0,
+      "progress": [
+       0.44,
+       0.8
+      ]
+     },
+     {
+      "character": "boys",
+      "pose": "walk",
+      "on_tunnel": 0,
+      "progress": [
+       0.41,
+       0.77
+      ]
+     },
+     {
+      "character": "boys",
+      "pose": "walk",
+      "on_tunnel": 0,
+      "progress": [
+       0.38,
+       0.74
+      ],
+      "scale": 0.94
+     }
+    ],
+    "camera": {
+     "follow": "coach",
+     "from": {
+      "x": 0.5,
+      "y": 0.45,
+      "zoom": 1.6
+     },
+     "to": {
+      "x": 0.5,
+      "y": 0.45,
+      "zoom": 1.6
+     }
+    }
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "They stopped on a dry ledge, about four kilometers inside the mountain.",
+   "claim_ids": [
+    "c5"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "ground": {
+     "y": 0.2,
+     "material": "rock",
+     "profile": [
+      [
+       -0.05,
+       0.27
+      ],
+      [
+       0.1,
+       0.24
+      ],
+      [
+       0.35,
+       0.12
+      ],
+      [
+       0.65,
+       0.08
+      ],
+      [
+       1.05,
+       0.15
+      ]
+     ]
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        0.0,
+        0.27
+       ],
+       [
+        0.1,
+        0.36
+       ],
+       [
+        0.22,
+        0.5
+       ],
+       [
+        0.34,
+        0.46
+       ],
+       [
+        0.45,
+        0.39
+       ],
+       [
+        0.56,
+        0.45
+       ],
+       [
+        0.66,
+        0.52
+       ],
+       [
+        0.74,
+        0.47
+       ],
+       [
+        0.79,
+        0.415
+       ],
+       [
+        0.88,
+        0.405
+       ],
+       [
+        1.05,
+        0.405
+       ]
+      ],
+      "width": 100
+     }
+    ],
+    "actors": [
+     {
+      "character": "coach",
+      "pose": "sit",
+      "on_tunnel": 0,
+      "at": [
+       0.835,
+       0
+      ],
+      "label": true
+     },
+     {
+      "character": "boys",
+      "pose": "huddle",
+      "on_tunnel": 0,
+      "at": [
+       0.81,
+       0
+      ]
+     },
+     {
+      "character": "boys",
+      "pose": "huddle",
+      "on_tunnel": 0,
+      "at": [
+       0.865,
+       0
+      ],
+      "scale": 0.94
+     },
+     {
+      "character": "boys",
+      "pose": "sit",
+      "on_tunnel": 0,
+      "at": [
+       0.9,
+       0
+      ],
+      "scale": 0.94
+     }
+    ],
+    "fx": [
+     {
+      "type": "darkness",
+      "intensity": 0.9
+     }
+    ],
+    "hud": [
+     {
+      "label": "From the entrance",
+      "from": 0,
+      "to": 4,
+      "unit": "KM",
+      "decimals": 1
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.74,
+      "y": 0.43,
+      "zoom": 1.7
+     },
+     "to": {
+      "x": 0.76,
+      "y": 0.41,
+      "zoom": 1.95
+     }
+    }
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Outside, the search grew into an international rescue, with cave experts arriving from several countries.",
+   "claim_ids": [
+    "c6"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "storm",
+    "ground": {
+     "y": 0.62,
+     "material": "earth",
+     "profile": [
+      [
+       -0.05,
+       0.66
+      ],
+      [
+       0.3,
+       0.62
+      ],
+      [
+       0.6,
+       0.6
+      ],
+      [
+       0.8,
+       0.42
+      ],
+      [
+       1.05,
+       0.3
+      ]
+     ]
+    },
+    "shapes": [
+     {
+      "material": "#0b0c0e",
+      "points": [
+       [
+        0.78,
+        0.6
+       ],
+       [
+        0.84,
+        0.49
+       ],
+       [
+        0.92,
+        0.47
+       ],
+       [
+        0.95,
+        0.6
+       ]
+      ]
+     }
+    ],
+    "actors": [
+     {
+      "character": "rescuer",
+      "pose": "walk",
+      "path": [
+       [
+        0.1,
+        0.65
+       ],
+       [
+        0.6,
+        0.62
+       ]
+      ]
+     },
+     {
+      "character": "rescuer",
+      "pose": "carry",
+      "path": [
+       [
+        0.0,
+        0.66
+       ],
+       [
+        0.45,
+        0.63
+       ]
+      ],
+      "scale": 0.95
+     },
+     {
+      "character": "rescuer",
+      "pose": "stand",
+      "at": [
+       0.7,
+       0.6
+      ]
+     },
+     {
+      "character": "diver",
+      "pose": "walk",
+      "path": [
+       [
+        0.2,
+        0.64
+       ],
+       [
+        0.72,
+        0.6
+       ]
+      ]
+     }
+    ],
+    "props": [
+     {
+      "type": "tent",
+      "at": [
+       0.18,
+       0.65
+      ]
+     },
+     {
+      "type": "tent",
+      "at": [
+       0.36,
+       0.63
+      ],
+      "color": "#2e6da4"
+     },
+     {
+      "type": "flag",
+      "at": [
+       0.5,
+       0.62
+      ]
+     },
+     {
+      "type": "pine",
+      "at": [
+       0.9,
+       0.36
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "rain"
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.45,
+      "y": 0.55,
+      "zoom": 1.3
+     },
+     "to": {
+      "x": 0.6,
+      "y": 0.52,
+      "zoom": 1.5
+     }
+    }
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "British cave divers pushed through flooded chambers in total darkness, laying guide lines as they went.",
+   "claim_ids": [
+    "c6",
+    "c7"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "ground": {
+     "y": 0.0,
+     "material": "rock"
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        -0.05,
+        0.5
+       ],
+       [
+        0.25,
+        0.46
+       ],
+       [
+        0.5,
+        0.55
+       ],
+       [
+        0.75,
+        0.5
+       ],
+       [
+        1.05,
+        0.53
+       ]
+      ],
+      "width": 170
+     }
+    ],
+    "water": {
+     "y": 0.3,
+     "inTunnelsOnly": true,
+     "color": "#3a6a7a"
+    },
+    "actors": [
+     {
+      "character": "diver",
+      "pose": "dive",
+      "path": [
+       [
+        0.05,
+        0.47
+       ],
+       [
+        0.45,
+        0.53
+       ],
+       [
+        0.7,
+        0.5
+       ]
+      ],
+      "lamp": true
+     },
+     {
+      "character": "diver",
+      "pose": "dive",
+      "path": [
+       [
+        -0.05,
+        0.51
+       ],
+       [
+        0.35,
+        0.5
+       ],
+       [
+        0.58,
+        0.54
+       ]
+      ],
+      "lamp": true,
+      "scale": 0.95
+     }
+    ],
+    "props": [
+     {
+      "type": "rope",
+      "at": [
+       0.0,
+       0.52
+      ],
+      "to": [
+       0.62,
+       0.56
+      ]
+     }
+    ],
+    "fx": [
+     {
+      "type": "darkness",
+      "intensity": 1.0
+     }
+    ],
+    "camera": {
+     "follow": "diver",
+     "from": {
+      "x": 0.4,
+      "y": 0.5,
+      "zoom": 1.9
+     },
+     "to": {
+      "x": 0.4,
+      "y": 0.5,
+      "zoom": 1.9
+     }
+    }
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "On July second, John Volanthen and Rick Stanton surfaced in a flooded chamber.",
+   "claim_ids": [
+    "c7"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "ground": {
+     "y": 0.0,
+     "material": "rock"
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        0.1,
+        0.52
+       ],
+       [
+        0.5,
+        0.48
+       ],
+       [
+        0.9,
+        0.5
+       ]
+      ],
+      "width": 420
+     }
+    ],
+    "water": {
+     "y": 0.47,
+     "inTunnelsOnly": true,
+     "color": "#3a6a7a"
+    },
+    "actors": [
+     {
+      "character": "diver",
+      "pose": "swim",
+      "path": [
+       [
+        0.3,
+        0.62
+       ],
+       [
+        0.42,
+        0.48
+       ]
+      ],
+      "lamp": true,
+      "label": "Volanthen",
+      "snap": false
+     },
+     {
+      "character": "diver",
+      "pose": "swim",
+      "path": [
+       [
+        0.2,
+        0.64
+       ],
+       [
+        0.3,
+        0.49
+       ]
+      ],
+      "lamp": true,
+      "label": "Stanton",
+      "snap": false
+     }
+    ],
+    "fx": [
+     {
+      "type": "bubbles",
+      "at": [
+       0.36,
+       0.6
+      ]
+     },
+     {
+      "type": "darkness",
+      "intensity": 0.8
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.38,
+      "y": 0.52,
+      "zoom": 1.8
+     },
+     "to": {
+      "x": 0.4,
+      "y": 0.5,
+      "zoom": 2.1
+     }
+    }
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Their torches found thirteen people huddled on a muddy ledge. All of them were alive.",
+   "claim_ids": [
+    "c7"
+   ],
+   "visual": {
+    "kind": "world",
+    "sky": "none",
+    "ground": {
+     "y": 0.2,
+     "material": "rock",
+     "profile": [
+      [
+       -0.05,
+       0.27
+      ],
+      [
+       0.1,
+       0.24
+      ],
+      [
+       0.35,
+       0.12
+      ],
+      [
+       0.65,
+       0.08
+      ],
+      [
+       1.05,
+       0.15
+      ]
+     ]
+    },
+    "tunnels": [
+     {
+      "points": [
+       [
+        0.0,
+        0.27
+       ],
+       [
+        0.1,
+        0.36
+       ],
+       [
+        0.22,
+        0.5
+       ],
+       [
+        0.34,
+        0.46
+       ],
+       [
+        0.45,
+        0.39
+       ],
+       [
+        0.56,
+        0.45
+       ],
+       [
+        0.66,
+        0.52
+       ],
+       [
+        0.74,
+        0.47
+       ],
+       [
+        0.79,
+        0.415
+       ],
+       [
+        0.88,
+        0.405
+       ],
+       [
+        1.05,
+        0.405
+       ]
+      ],
+      "width": 100
+     }
+    ],
+    "water": {
+     "y": 0.45,
+     "inTunnelsOnly": true,
+     "x": [
+      0.5,
+      0.8
+     ],
+     "color": "#3a6a7a"
+    },
+    "actors": [
+     {
+      "character": "diver",
+      "pose": "float",
+      "at": [
+       0.68,
+       0.47
+      ],
+      "lamp": true,
+      "facing": "right"
+     },
+     {
+      "character": "coach",
+      "pose": "sit",
+      "on_tunnel": 0,
+      "at": [
+       0.835,
+       0
+      ]
+     },
+     {
+      "character": "boys",
+      "pose": "huddle",
+      "on_tunnel": 0,
+      "at": [
+       0.81,
+       0
+      ]
+     },
+     {
+      "character": "boys",
+      "pose": "huddle",
+      "on_tunnel": 0,
+      "at": [
+       0.865,
+       0
+      ],
+      "scale": 0.94
+     },
+     {
+      "character": "boys",
+      "pose": "wave",
+      "on_tunnel": 0,
+      "at": [
+       0.9,
+       0
+      ],
+      "scale": 0.94,
+      "appear": 1.5
+     }
+    ],
+    "fx": [
+     {
+      "type": "spotlight",
+      "at": [
+       0.85,
+       0.39
+      ],
+      "radius": 0.12,
+      "intensity": 1.2
+     }
+    ],
+    "callouts": [
+     {
+      "text": "13 ALIVE",
+      "at": [
+       0.86,
+       0.33
+      ],
+      "side": "up",
+      "color": "#ffd23a",
+      "start": 2.2
+     }
+    ],
+    "camera": {
+     "from": {
+      "x": 0.74,
+      "y": 0.43,
+      "zoom": 1.7
+     },
+     "to": {
+      "x": 0.76,
+      "y": 0.41,
+      "zoom": 1.95
+     }
+    }
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "But getting them out alive would be even harder. Follow for part two.",
+   "framing": true,
+   "visual": {
+    "kind": "card",
+    "style": "text",
+    "value": "How do you get them out?",
+    "background": "rock"
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "12 Boys Walked Into a Cave for One Hour (Part 1)",
+  "hashtags": [
+   "#ThamLuang",
+   "#CaveRescue",
+   "#SurvivalStory"
+  ]
+ }
+}

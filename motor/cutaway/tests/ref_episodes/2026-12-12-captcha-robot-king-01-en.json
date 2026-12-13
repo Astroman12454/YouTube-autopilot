@@ -1,0 +1,482 @@
+{
+ "episode_id": "2026-12-12-captcha-robot-king-01-en",
+ "title": "Earl failed a CAPTCHA and became king of the robots",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "Humor absurdo con 5 escenarios nuevos de la historia (garaje, caravana, Mall, Despacho Oval, cocina); final en tostadora",
+ "protagonist": {
+  "name": "Earl",
+  "goal": "prove to a website that he is human"
+ },
+ "promise": {
+  "line": "Can Earl prove he's human?",
+  "payoff": "s7"
+ },
+ "variety_exception": "Luis 11-12-2026 23:32, respuesta a «¿construyo las piezas y lanzo el render aunque sea el 5.º vídeo de humor seguido?»: «Me encanta. Crea los escenarios… para que salga el vídeo perfecto»",
+ "characters": [],
+ "sources": [
+  {
+   "id": "uci",
+   "title": "UC Irvine ICS — New Scientist: Bots are better at beating 'are you a robot?' tests than humans are (2023)",
+   "url": "https://ics.uci.edu/2023/08/10/new-scientist-bots-are-better-at-beating-are-you-a-robot-tests-than-humans-are/"
+  },
+  {
+   "id": "scripps",
+   "title": "Scripps News — Study finds bots are better than humans at 'Are you a robot?' tests",
+   "url": "https://www.scrippsnews.com/science-and-tech/artificial-intelligence/study-finds-bots-are-better-than-humans-at-are-you-a-robot-tests"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c2",
+   "text": "Bots are better and faster than humans at online CAPTCHA tests designed to keep them out of websites.",
+   "source_ids": [
+    "uci",
+    "scripps"
+   ]
+  },
+  {
+   "id": "c1",
+   "text": "Web developers have long used CAPTCHA, also called \"bot tests,\" \"are you a robot?\" tests, as a security tool to prevent automated bots from accessing their websites.",
+   "source_ids": [
+    "scripps"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Fail one CAPTCHA, and you become king of the robots.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_garage_captcha",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FAIL ONE",
+      "hi": "CAPTCHA",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_garage_captcha",
+      "insert": "tip"
+     },
+     {
+      "on": "king",
+      "head": "KING OF THE",
+      "hi": "ROBOTS",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.36,
+       "prop": "crown"
+      },
+      "bg": "toon_mall_bots",
+      "shake": true
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s2",
+   "narration": "The website said: click every traffic light. Earl clicked the poles. Wrong. Can Earl prove he's human?",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_garage_captcha",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "CLICK EVERY",
+      "hi": "TRAFFIC LIGHT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_garage_captcha"
+     },
+     {
+      "on": "poles",
+      "head": "HE CLICKED",
+      "hi": "THE POLES",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_garage_captcha",
+      "insert": "tip"
+     },
+     {
+      "on": "wrong",
+      "head": "WRONG",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_garage_captcha",
+      "shake": true
+     },
+     {
+      "on": "can",
+      "head": "CAN EARL PROVE",
+      "hi": "HE'S HUMAN?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "scared",
+       "x": 0.36
+      },
+      "bg": "toon_garage_captcha"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Three hundred tries later, the internet decided Earl was a robot.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_garage_robot",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "300",
+      "hi": "TRIES",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "angry",
+       "x": 0.36
+      },
+      "bg": "toon_garage_robot"
+     },
+     {
+      "on": "robot",
+      "head": "EARL IS",
+      "hi": "A ROBOT",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_garage_robot",
+      "insert": "tip",
+      "shake": true
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s4",
+   "narration": "Then every robot vacuum in America followed him home.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_trailer_bots",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "EVERY",
+      "hi": "ROBOT VACUUM",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "walk",
+       "mood": "scared",
+       "x": 0.36,
+       "move": [
+        0.62,
+        0.42
+       ],
+       "move_s": 2.0
+      },
+      "bg": "toon_trailer_bots",
+      "insert": "tip"
+     },
+     {
+      "on": "followed",
+      "head": "FOLLOWED",
+      "hi": "HIM HOME",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_trailer_bots",
+      "shake": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "They crowned him king and marched on Washington.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mall_bots",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "KING OF THE",
+      "hi": "ROBOTS",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.36,
+       "prop": "crown"
+      },
+      "bg": "toon_mall_bots"
+     },
+     {
+      "on": "marched",
+      "head": "MARCH ON",
+      "hi": "WASHINGTON",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.36,
+       "prop": "crown"
+      },
+      "bg": "toon_mall_bots",
+      "insert": "tip"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s6",
+   "narration": "The President asked him to click every traffic light. He failed again.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_oval_ask",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE PRESIDENT",
+      "hi": "ASKS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "scared",
+       "x": 0.36,
+       "prop": "crown"
+      },
+      "bg": "toon_oval_ask"
+     },
+     {
+      "on": "click",
+      "head": "CLICK EVERY",
+      "hi": "TRAFFIC LIGHT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "scared",
+       "x": 0.36,
+       "prop": "crown"
+      },
+      "bg": "toon_oval_ask",
+      "insert": "tip"
+     },
+     {
+      "on": "failed",
+      "head": "FAILED",
+      "hi": "AGAIN",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.36,
+       "prop": "crown"
+      },
+      "bg": "toon_oval_ask",
+      "shake": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Then Earl read a real study: bots beat humans at these tests. Failing proves you're human.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_oval_study",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "A REAL",
+      "hi": "STUDY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "smug",
+       "x": 0.36,
+       "prop": "crown"
+      },
+      "bg": "toon_oval_study"
+     },
+     {
+      "on": "bots",
+      "head": "BOTS BEAT",
+      "hi": "HUMANS",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.36,
+       "prop": "crown"
+      },
+      "bg": "toon_oval_study",
+      "insert": "tip"
+     },
+     {
+      "on": "failing",
+      "head": "FAILING =",
+      "hi": "HUMAN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.36,
+       "prop": "crown"
+      },
+      "bg": "toon_oval_study"
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s8",
+   "narration": "Too late. Earl is a toaster now. Would you have clicked the pole?",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_kitchen_toast",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "TOO",
+      "hi": "LATE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "stand",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_kitchen_toast",
+      "insert": "tip"
+     },
+     {
+      "on": "toaster",
+      "head": "EARL IS",
+      "hi": "A TOASTER",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "stand",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_kitchen_toast",
+      "insert": "tip"
+     },
+     {
+      "on": "would",
+      "head": "WOULD YOU CLICK",
+      "hi": "THE POLE?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "stand",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_kitchen_toast",
+      "insert": "tip"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "I Failed a CAPTCHA. Now I'm King of the Robots",
+  "hashtags": [
+   "#Captcha",
+   "#Funny",
+   "#Robots"
+  ]
+ }
+}

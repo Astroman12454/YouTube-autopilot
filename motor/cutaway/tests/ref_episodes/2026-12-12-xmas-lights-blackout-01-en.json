@@ -1,0 +1,493 @@
+{
+ "episode_id": "2026-12-12-xmas-lights-blackout-01-en",
+ "title": "Earl's Christmas lights blacked out the whole town",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "Empieza por el clímax + tema de Navidad en EE. UU. + 3 escenarios nuevos de noche con nieve (jardín, ferretería, subestación)",
+ "protagonist": {
+  "name": "Earl",
+  "goal": "win the street's Christmas lights contest"
+ },
+ "promise": {
+  "line": "Will he pull it off?",
+  "payoff": "s7"
+ },
+ "variety_exception": "Luis 12-12-2026 17:35/17:44: «Solo renderiza vídeos de humor del nuevo personaje» · «sigue haciendo de humor»",
+ "characters": [],
+ "sources": [
+  {
+   "id": "cgd",
+   "title": "Center for Global Development — US Holiday Lights Use More Electricity Than El Salvador Does In a Year (2015)",
+   "url": "https://www.cgdev.org/blog/us-holiday-lights-use-more-electricity-el-salvador-does-year"
+  },
+  {
+   "id": "voa",
+   "title": "VOA — US Holiday Lights Use More Electricity Than Some Countries",
+   "url": "https://www.voanews.com/amp/mht-holiday-lights-use-more-electricity-than-some-countries/3116985.html"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Writing in a blog post, the Center for Global Development said seasonal decorative lights account for 6.6 billion kilowatt hours of electricity, that is more than the national electricity consumption of El Salvador, Ethiopia, Tanzania, Nepal or Cambodia.",
+   "source_ids": [
+    "voa"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "It’s also more than the national electricity consumption of many developing countries, such as El Salvador, Ethiopia, Tanzania, Nepal, or Cambodia.",
+   "source_ids": [
+    "cgd"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You plug in one more light. The whole town goes dark.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasyard_blackout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ONE MORE",
+      "hi": "LIGHT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_xmasyard_blackout",
+      "cam": "whip"
+     },
+     {
+      "on": "whole",
+      "head": "THE WHOLE TOWN",
+      "hi": "GOES DARK",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_xmasyard_blackout",
+      "cam": "vertigo",
+      "shake": true
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s2",
+   "narration": "Rewind. Earl wants to win the street's lights contest. Will he pull it off?",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasyard",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "REWIND",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_xmasyard",
+      "cam": "spin"
+     },
+     {
+      "on": "wants",
+      "head": "LIGHTS",
+      "hi": "CONTEST",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_xmasyard",
+      "cam": "track"
+     },
+     {
+      "on": "will",
+      "head": "WILL HE",
+      "hi": "PULL IT OFF?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_xmasyard",
+      "cam": "orbit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "He buys every light in the hardware store. The cashier starts crying.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hardware",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "EVERY",
+      "hi": "LIGHT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_hardware",
+      "cam": "whip"
+     },
+     {
+      "on": "hardware",
+      "head": "THE WHOLE",
+      "hi": "STORE",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_hardware",
+      "insert": "tip",
+      "cam": "crash",
+      "shake": true
+     },
+     {
+      "on": "cashier",
+      "head": "THE CASHIER",
+      "hi": "IS CRYING",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_hardware",
+      "cam": "dutch"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s4",
+   "narration": "He wraps the house, the trees and his car. The car still runs.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasyard_wrap",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE",
+      "hi": "HOUSE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_xmasyard_wrap",
+      "cam": "crane"
+     },
+     {
+      "on": "trees",
+      "head": "THE TREES",
+      "hi": "AND HIS CAR",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_xmasyard_wrap",
+      "cam": "orbit"
+     },
+     {
+      "on": "still",
+      "head": "THE CAR",
+      "hi": "STILL RUNS",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cross_arms",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_xmasyard_wrap",
+      "cam": "track"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s5",
+   "narration": "He flips the switch. The power meter spins like a fan.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasyard_on",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FLIP THE",
+      "hi": "SWITCH",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_xmasyard_on",
+      "cam": "whip",
+      "shake": true
+     },
+     {
+      "on": "power",
+      "head": "THE METER",
+      "hi": "SPINS",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_xmasyard_on",
+      "insert": "tip"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Across town, the power station starts smoking.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_substation",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "POWER",
+      "hi": "STATION",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "scared",
+       "x": 0.36
+      },
+      "bg": "toon_substation",
+      "cam": "whip"
+     },
+     {
+      "on": "smoking",
+      "head": "IT'S",
+      "hi": "SMOKING",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.36
+      },
+      "bg": "toon_substation",
+      "insert": "tip",
+      "cam": "crash",
+      "shake": true
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s7",
+   "narration": "Real fact: American holiday lights use more power in a year than all of El Salvador. Earl won the contest.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasyard_blackout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "REAL",
+      "hi": "FACT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_substation",
+      "cam": "orbit"
+     },
+     {
+      "on": "power",
+      "head": "U.S. HOLIDAY LIGHTS",
+      "hi": "> EL SALVADOR",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_substation",
+      "cam": "track"
+     },
+     {
+      "on": "salvador",
+      "head": "A WHOLE",
+      "hi": "COUNTRY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.36
+      },
+      "bg": "toon_xmasyard_blackout",
+      "cam": "dutch"
+     },
+     {
+      "on": "won",
+      "head": "EARL",
+      "hi": "WON",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_xmasyard_blackout",
+      "cam": "spin"
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s8",
+   "narration": "The prize? A flashlight. What would you put on your roof?",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmasyard_prize",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE",
+      "hi": "PRIZE?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.36
+      },
+      "bg": "toon_xmasyard_prize",
+      "cam": "crane"
+     },
+     {
+      "on": "flashlight",
+      "head": "A",
+      "hi": "FLASHLIGHT",
+      "hi_tone": "red",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.36
+      },
+      "bg": "toon_xmasyard_prize",
+      "insert": "tip"
+     },
+     {
+      "on": "what",
+      "head": "WHAT'S ON",
+      "hi": "YOUR ROOF?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.36
+      },
+      "bg": "toon_xmasyard_prize",
+      "cam": "orbit"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "My Christmas Lights Blacked Out the Whole Town",
+  "hashtags": [
+   "#Christmas",
+   "#ChristmasLights",
+   "#Funny"
+  ]
+ }
+}

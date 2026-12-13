@@ -1,0 +1,141 @@
+{
+ "episode_id": "2026-11-26-info-demo-globe-en",
+ "title": "Engine demo: globe and photo",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "air",
+ "hook": {
+  "type": "ending_first"
+ },
+ "characters": [],
+ "sources": [
+  {
+   "id": "sol",
+   "title": "1973 Sólheimasandur DC-3 crash — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/1973_S%C3%B3lheimasandur_DC-3_crash"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "On 21 November 1973 a US Navy C-117D (DC-3) made a forced landing on Sólheimasandur, Iceland; all seven people on board survived and the wreck is still there.",
+   "source_ids": [
+    "sol"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Everyone on board survived. And fifty-three years later, their plane is still lying on this black beach, broken, empty and silent.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "night",
+    "tag": "Iceland",
+    "beats": [
+     {
+      "head": "ALL",
+      "hi": "SURVIVED",
+      "graphic": {
+       "type": "globe",
+       "lon": -19.36,
+       "lat": 63.46,
+       "label": "Sólheimasandur",
+       "zoom": 10,
+       "seconds": 3.4,
+       "highlight": [
+        "Iceland"
+       ]
+      }
+     },
+     {
+      "on": "still",
+      "head": "STILL",
+      "hi": "THERE",
+      "pause": 0.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "This is the wreck today, on the black sand of Sólheimasandur, in the south of Iceland, where it came down in nineteen seventy-three. Tourists walk an hour across the sand just to stand next to it.",
+   "claim_ids": [
+    "c1"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "tag": "Today",
+    "transition": "morph",
+    "beats": [
+     {
+      "head": "TODAY",
+      "graphic": {
+       "type": "photo",
+       "url": "https://upload.wikimedia.org/wikipedia/commons/example.jpg",
+       "license": "CC BY-SA 4.0",
+       "credit": "Example author / Wikimedia Commons",
+       "caption": "Sólheimasandur, Iceland"
+      }
+     },
+     {
+      "on": "black",
+      "head": "BLACK SAND",
+      "tone": "yellow"
+     },
+     {
+      "on": "south",
+      "head": "SOUTH ICELAND"
+     },
+     {
+      "on": "came",
+      "head": "SINCE",
+      "hi": "1973"
+     },
+     {
+      "on": "Tourists",
+      "head": "1 HOUR",
+      "hi": "WALK"
+     },
+     {
+      "on": "stand",
+      "head": "STILL",
+      "hi": "STANDING"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Everyone on that flight walked away from it alive.",
+   "claim_ids": [
+    "c1"
+   ],
+   "pace": "slow",
+   "visual": {
+    "kind": "info",
+    "bg": "dark",
+    "tag": "1973",
+    "transition": "morph",
+    "beats": [
+     {
+      "head": "ALL",
+      "hi": "ALIVE",
+      "graphic": {
+       "type": "icons",
+       "icon": "person",
+       "n": 7,
+       "filled": 7
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

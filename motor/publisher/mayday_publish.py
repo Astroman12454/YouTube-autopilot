@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Publica un episodio de Mayday Atlas en Instagram, TikTok y YouTube a través de Buffer.
+
+1. Comprueba que el render pasó el QA (manifest.json) y que existe su ficha de publicación (episodes/releases/<id>.json).
+2. Sube final.mp4 a Cloudinary (subida firmada, id determinista, sin sobrescribir) y verifica que la URL es pública.
+3. Crea una publicación por red en Buffer: --mode now (publicar ya), queue (cola) o draft (borrador).
+Solo se ejecuta con PUBLISH_CONFIRM=YES (lo pone el workflow manual). Escribe el resultado en --output, sin secretos.
+"""
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from buffer_check import get_channels                     # noqa: E402
+from buffer_drafts import graphql, identify_accounts      # noqa: E402
+from buffer_preview import video_post_query                # noqa: E402
+import cloudinary_upload                                    # noqa: E402
+import youtube_upload                                       # noqa: E402
+
+
+def load_release(path):
+    r = json.loads(Path(path).read_text(encoding="utf-8"))
+    # Normas de viralidad de la ficha (3-12-2026): título suceso+personas, pregunta = la dicha al final, hashtags A/B alternos.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from cutaway.engine.release_rules import check_file   # noqa: E402
+    errs = check_file(path)
+    if errs:
+        raise ValueError("la ficha no cumple las normas de publicación:\n- " + "\n- ".join(errs))
+    for p in ("instagram", "tiktok", "youtube"):
+        if not r.get(p, {}).get("text"):
+            raise ValueError(f"falta el texto de {p}")
+    if not 1 <= len(r["youtube"].get("title", "")) <= 100:
+        raise ValueError("título de YouTube vacío o de más de 100 caracteres")
+    q = str(r.get("question") or "").strip()
+    if q:   # pregunta para comentarios (26-11-2026): va en cada texto, justo antes de los hashtags
+        if len(q) > 120 or not q.endswith("?"):
+            raise ValueError("question: una pregunta de ≤120 caracteres que termine en ?")
+        for p in ("instagram", "tiktok", "youtube"):
+            r[p]["text"] = with_question(r[p]["text"], q)
+    return r
+
+
+def with_question(text: str, q: str) -> str:
+    """Inserta «👇 <pregunta>» antes del bloque final de hashtags (o al final si no hay); no la duplica."""
+    if q in text:
+        return text
+    line = f"👇 {q}"
+    paras = text.rstrip().split("\n\n")
+    if len(paras) > 1 and paras[-1].lstrip().startswith("#"):
+        return "\n\n".join(paras[:-1] + [line, paras[-1]])
+    i = text.find(" #")
+    if "\n" not in text and i > 0:   # texto de una línea (TikTok): antes del primer hashtag
+        return f"{text[:i]} {line}{text[i:]}"
+    return f"{text.rstrip()}\n\n{line}"
+
+
+def direct_youtube(a, rel, due_at, buffer_error=None):
+    """Subida directa con la API de YouTube (respaldo de Buffer). Programado = privado con publishAt; borrador = privado."""
+    if not youtube_upload.configured():
+        return {"ok": False, "error": (f"Buffer: {buffer_error} · " if buffer_error else "") + "subida directa no configurada (faltan los secretos YT_OAUTH_*)"}
+    try:
+        r = youtube_upload.upload(a.video, rel["youtube"], publish_at=due_at, draft=a.mode == "draft")
+    except Exception as err:   # noqa: BLE001
+        return {"ok": False, "error": (f"Buffer: {buffer_error} · " if buffer_error else "") + f"directo: {err}"}
+    if buffer_error:
+        r["buffer_error"] = buffer_error
+    return r
+
+
+def publish_one(p, a, rel, video_url, ids, key, due_at):
+    """Una red. YouTube: Buffer primero y, si falla (límite diario, error), subida directa (--youtube-via auto)."""
+    if p == "youtube" and a.youtube_via == "direct":
+        return direct_youtube(a, rel, due_at)
+    q = video_post_query(p, rel[p], video_url, ids[p], save_to_draft=a.mode == "draft", share_now=a.mode == "now",
+                         due_at=due_at, category=str(rel["youtube"].get("category", "27")))
+    try:
+        return {"ok": True, "via": "buffer", "post_id": graphql(q, key)}
+    except Exception as err:   # noqa: BLE001 — una red no debe tumbar las otras
+        if p == "youtube" and a.youtube_via == "auto":
+            return direct_youtube(a, rel, due_at, buffer_error=str(err))
+        return {"ok": False, "error": str(err)}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--episode-id", required=True)
+    ap.add_argument("--video", required=True)
+    ap.add_argument("--manifest", required=True)
+    ap.add_argument("--release", required=True)
+    ap.add_argument("--mode", choices=["now", "later", "queue", "draft"], default="draft")
+    ap.add_argument("--delay-minutes", type=int, default=110, help="mode later: minutos desde ahora (parte 2 de un vídeo: ≤ 120)")
+    ap.add_argument("--networks", default="instagram,tiktok,youtube", help="redes separadas por comas (p. ej. youtube para reintentar solo esa)")
+    ap.add_argument("--youtube-via", choices=["auto", "buffer", "direct"], default="auto",
+                    help="auto = Buffer y, si falla (p. ej. límite de 2 Shorts/24 h), subida directa con la API; direct = solo la API")
+    ap.add_argument("--output", required=True)
+    a = ap.parse_args()
+    if os.environ.get("PUBLISH_CONFIRM") != "YES":
+        ap.error("bloqueado: falta PUBLISH_CONFIRM=YES")
+    man = json.loads(Path(a.manifest).read_text(encoding="utf-8"))
+    if not (man.get("qa") or {}).get("passed"):
+        raise SystemExit("el render no pasó el QA: no se publica")
+    rel = load_release(a.release)
+    due_at = None
+    if a.mode == "later":   # programado: la parte 2 de un vídeo sale como mucho 2 h después de la parte 1
+        from datetime import datetime, timedelta, timezone
+        due_at = (datetime.now(timezone.utc) + timedelta(minutes=max(10, min(a.delay_minutes, 120)))).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    out = {"episode_id": a.episode_id, "mode": a.mode, "posts": {}, "due_at": due_at}
+    up = cloudinary_upload.upload(a.video, a.episode_id, os.getenv("CLOUDINARY_CLOUD_NAME", ""), os.getenv("CLOUDINARY_API_KEY", ""),
+                                  os.getenv("CLOUDINARY_API_SECRET", ""), execute=True, prefix="mayday")
+    out["video_url"] = up["secure_url"]
+    key = os.getenv("BUFFER_API_KEY", "").strip()
+    ids = identify_accounts(get_channels(key))
+    nets = [n.strip() for n in a.networks.split(",") if n.strip()]
+    bad = [n for n in nets if n not in ("instagram", "tiktok", "youtube")]
+    if bad or not nets:
+        ap.error(f"--networks no válido: {a.networks}")
+    for p in nets:
+        out["posts"][p] = publish_one(p, a, rel, up["secure_url"], ids, key, due_at)
+        r = out["posts"][p]
+        print(p, ("OK" + (f" (directo: {r.get('url')})" if r.get("via") == "direct" else "") + (f" — AVISO: {r['warning']}" if r.get("warning") else ""))
+              if r["ok"] else "ERROR: " + r["error"])
+    Path(a.output).write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    return 0 if all(v["ok"] for v in out["posts"].values()) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

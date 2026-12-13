@@ -1,0 +1,61 @@
+{
+  "brand": "ORYNAX",
+  "display_name": "ORYNAX",
+  "tagline": "ANIMATED COMEDY",
+  "language": "en",
+  "label_kind": "CASE",
+  "accounts": {
+    "youtube": {
+      "handle": "orynax",
+      "buffer_names": [
+        "orynax"
+      ]
+    },
+    "tiktok": {
+      "handle": "orynaxx",
+      "buffer_names": [
+        "orynaxx"
+      ]
+    },
+    "instagram": {
+      "handle": "orynaxx",
+      "buffer_names": [
+        "orynaxx"
+      ]
+    }
+  },
+  "hashtags": {
+    "youtube": [
+      "#Shorts",
+      "#Funny"
+    ],
+    "tiktok": [
+      "#Comedy",
+      "#Animation",
+      "#ORYNAX"
+    ],
+    "instagram": [
+      "#Comedy",
+      "#Animation",
+      "#ORYNAX"
+    ]
+  },
+  "visual_style": "3D cartoon comedy",
+  "story_cta": "More on ORYNAX",
+  "hashtag_sets": {
+    "A": [
+      "#Funny",
+      "#ORYNAX"
+    ],
+    "B": [
+      "#Comedy",
+      "#Animation"
+    ]
+  },
+  "hashtag_sets_note": "A/B alternos por ficha (cutaway/engine/release_rules.py)",
+  "humor": {
+    "narrator": null,
+    "voice": "Fenrir",
+    "note": "Personaje propio de ORYNAX pendiente de que Luis lo elija (paso 3). Hasta entonces el validador no deja renderizar humor. Voz provisional: Fenrir (2.ª preferida de Luis; Achird es la de Earl en Mayday Atlas)."
+  }
+}

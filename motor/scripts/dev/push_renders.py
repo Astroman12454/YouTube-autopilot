@@ -1,0 +1,65 @@
+"""Guarda los renders en la rama `renders` con la API de GitHub, sin clonar ni descargar la rama.
+
+Luis (11-12-2026): «los vídeos no deberían tardar más de 10 minutos». La rama `renders` pesa más de 1 GB y git, aunque solo se suba un
+vídeo, tardaba más de un minuto (descarga + negociación). Con la API se suben solo los archivos nuevos (blobs) y se crea un commit
+encima del anterior.
+
+Uso (en Actions): GITHUB_TOKEN=… GITHUB_REPOSITORY=owner/repo python scripts/dev/push_renders.py /tmp/pub
+Cada subcarpeta de /tmp/pub es un episodio → cutaway_out/<id>/ (los archivos que ya no existen en esa carpeta se borran).
+"""
+from __future__ import annotations
+
+import base64
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+API = "https://api.github.com"
+
+
+def call(method: str, path: str, body: dict | None = None) -> dict:
+    req = urllib.request.Request(f"{API}/repos/{os.environ['GITHUB_REPOSITORY']}{path}", method=method,
+                                 data=json.dumps(body).encode() if body is not None else None,
+                                 headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
+                                          "Accept": "application/vnd.github+json", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=600) as r:
+        return json.loads(r.read() or b"{}")
+
+
+def main(pub: Path) -> None:
+    eps = sorted(d for d in pub.iterdir() if d.is_dir())
+    if not eps:
+        print("nada que guardar"); return
+    try:
+        parent = call("GET", "/git/ref/heads/renders")["object"]["sha"]
+        base = call("GET", f"/git/commits/{parent}")["tree"]["sha"]
+        old = call("GET", f"/git/trees/{base}?recursive=1").get("tree", [])
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+        parent, base, old = None, None, []
+    entries = []
+    for d in eps:
+        prefix = f"cutaway_out/{d.name}/"
+        new = set()
+        for f in sorted(p for p in d.rglob("*") if p.is_file()):
+            rel = prefix + f.relative_to(d).as_posix(); new.add(rel)
+            sha = call("POST", "/git/blobs", {"content": base64.b64encode(f.read_bytes()).decode(), "encoding": "base64"})["sha"]
+            entries.append({"path": rel, "mode": "100644", "type": "blob", "sha": sha})
+        entries += [{"path": t["path"], "mode": "100644", "type": "blob", "sha": None}
+                    for t in old if t["type"] == "blob" and t["path"].startswith(prefix) and t["path"] not in new]
+    tree = call("POST", "/git/trees", {**({"base_tree": base} if base else {}), "tree": entries})["sha"]
+    commit = call("POST", "/git/commits", {"message": "render: " + " ".join(d.name for d in eps), "tree": tree,
+                                           "parents": [parent] if parent else []})["sha"]
+    if parent:
+        call("PATCH", "/git/refs/heads/renders", {"sha": commit})
+    else:
+        call("POST", "/git/refs", {"ref": "refs/heads/renders", "sha": commit})
+    print(f"renders → {commit[:7]} ({len(entries)} cambios)")
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))

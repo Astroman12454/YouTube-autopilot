@@ -1,0 +1,125 @@
+"""Del audio narrado a la línea de tiempo: cada escena dura lo que tarda su narración; subtítulos por palabra."""
+from __future__ import annotations
+
+import copy
+
+from .validate import beat_word_indices, words
+
+LEAD_S = 0.25        # silencio antes de la primera palabra
+TAIL_S = 0.9         # respiro tras la última palabra
+MIN_SCENE_S = 1.4
+
+
+def scene_word_counts(ep: dict) -> list[int]:
+    return [len(words(s["narration"])) for s in ep["scenes"]]
+
+
+def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dict:
+    """timed: (inicio, fin, palabra) en segundos del audio, una entrada por palabra del guion (en orden)."""
+    counts = scene_word_counts(ep)
+    if sum(counts) != len(timed):
+        raise ValueError(f"palabras del guion ({sum(counts)}) y tiempos ({len(timed)}) no coinciden")
+    starts, idx = [], 0
+    for c in counts:
+        starts.append(timed[idx][0] + LEAD_S)
+        idx += c
+    end_audio = timed[-1][1] + LEAD_S + TAIL_S
+    bounds = [0.0] + starts[1:] + [end_audio]
+    # escenas demasiado cortas: se empuja el corte (la voz sigue sincronizada con sus palabras)
+    for i in range(1, len(bounds) - 1):
+        bounds[i] = max(bounds[i], bounds[i - 1] + MIN_SCENE_S)
+    bounds[-1] = max(bounds[-1], bounds[-2] + MIN_SCENE_S)
+    frames = [round(b * fps) for b in bounds]
+    scenes, idx = [], 0
+    for i, (s, c) in enumerate(zip(ep["scenes"], counts)):
+        ws = []
+        for (a, b, _w), raw in zip(timed[idx:idx + c], words(s["narration"])):
+            ws.append({"w": raw, "s": round((a + LEAD_S) * fps), "e": max(round((b + LEAD_S) * fps), round((a + LEAD_S) * fps) + 2)})
+        idx += c
+        vis = resolve_beats(s, ws, frames[i], fps)
+        nf = max(1, frames[i + 1] - frames[i])
+        if vis.get("kind") == "inv":   # director de planos del 3D: corte en cada beat y como mucho cada 2 s (ver shots.py)
+            from . import shots as _shots
+            if vis.get("plan"):   # plano a plano escrito a mano (norma de Luis, 2-12-2026): cada plano con su sitio según la frase
+                vis = {**vis, "shots": _shots.planned(resolve_plan(s, ws, frames[i], fps), nf / fps, i)}
+            else:
+                vis = {**vis, "shots": _shots.plan([b.get("at", 0.0) for b in vis.get("beats") or []], nf / fps, i)}
+        scenes.append({"id": s["id"], "start": frames[i], "frames": nf, "visual": vis, "words": ws})
+    dress(ep, scenes)
+    return {"scenes": scenes, "total_frames": frames[-1], "duration_s": frames[-1] / fps, "cuts_s": [f / fps for f in frames[1:-1]]}
+
+
+def proportional(text_words: list[str], duration: float) -> list[tuple[float, float, str]]:
+    """Reparto por longitud de palabra (respaldo sin Whisper)."""
+    weights = [max(2, len(w)) + (6 if w.endswith((".", "!", "?")) else 2 if w.endswith((",", ";", ":")) else 0) for w in text_words]
+    total = sum(weights)
+    out, t = [], 0.0
+    for w, k in zip(text_words, weights):
+        d = duration * k / total
+        out.append((t, t + d * 0.92, w))
+        t += d
+    return out
+
+
+def resolve_beats(scene: dict, ws: list[dict], start: int, fps: int) -> dict:
+    """Escenas info: cada beat recibe `at` (s desde el inicio de la escena) = cuando la voz dice su palabra `on`."""
+    v = scene["visual"]
+    if v.get("kind") not in ("info", "inv"):
+        return v
+    v = copy.deepcopy(v)
+    idx = beat_word_indices(scene["narration"], v["beats"])
+    last = 0.0
+    for k, (b, j) in enumerate(zip(v["beats"], idx)):
+        if k == 0:
+            b["at"] = 0.0
+            continue
+        if j is None or j >= len(ws):
+            raise ValueError(f"escena {scene['id']}: beat {k} sin palabra '{b.get('on')}'")
+        b["at"] = round(max(last + 0.6, (ws[j]["s"] - start) / fps - 0.1), 3)
+        last = b["at"]
+    return v
+
+
+def resolve_plan(scene: dict, ws: list[dict], start: int, fps: int) -> list[dict]:
+    """visual.plan: [{"set": sitio, "on": palabras donde entra el plano (el primero sin on), "view": encuadre opcional}] → con `at`."""
+    plan = copy.deepcopy(scene["visual"]["plan"])
+    idx = beat_word_indices(scene["narration"], plan)
+    for k, (p, j) in enumerate(zip(plan, idx)):
+        if k == 0:
+            p["at"] = 0.0
+            continue
+        if j is None or j >= len(ws):
+            raise ValueError(f"escena {scene['id']}: plano {k} sin palabra '{p.get('on')}'")
+        p["at"] = round(max(0.0, (ws[j]["s"] - start) / fps - 0.1), 3)
+    return plan
+
+
+def dress(ep: dict, scenes: list[dict]) -> None:
+    """Escenarios por plano del estilo 3D (2-12-2026, ver locations.py): el fondo cambia también en los cambios de plano
+    y cada episodio usa su propia variante de cada escenario."""
+    from . import locations as L
+    inv = [s for s in scenes if (s["visual"] or {}).get("kind") == "inv" and s["visual"].get("shots")]
+    if not inv:
+        return
+    fam = ep.get("world") or L.world([s["visual"].get("set") for s in inv])
+    for wide in (False, True):   # primero solo escenarios relacionados con la historia; el resto de la familia si faltan fondos
+        counter = [0]
+        for s in inv:
+            v = s["visual"]
+            if v.get("plan"):   # plano a plano escrito: ya trae su sitio
+                continue
+            L.plan_locs(v["shots"], v["set"], L.pool(v["set"], fam, v.get("inserts"), wide), [0] if v.get("inserts") is not None else counter)   # con inserts fijos, en su orden
+        if len({sh["base"] for s in inv for sh in s["visual"]["shots"]}) >= L.MIN_BACKGROUNDS:
+            break
+    # escena que empieza en un sitio distinto de donde acabó la anterior: fundido, no corte seco (QA, Ralston 2-12-2026)
+    for prev, cur in zip(scenes, scenes[1:]):
+        pv, cv = prev["visual"] or {}, cur["visual"] or {}
+        if cv.get("kind") == "inv" and pv.get("kind") == "inv" and cv.get("transition", "cut") == "cut" and pv.get("shots") and cv.get("shots") \
+                and pv["shots"][-1]["base"] != cv["shots"][0]["base"]:
+            cv["transition"] = "fade"
+    used = sorted({sh["base"] for s in inv for sh in s["visual"]["shots"]})
+    var = L.assign(ep.get("episode_id") or ep.get("_id", ""), used)
+    for s in inv:
+        for sh in s["visual"]["shots"]:
+            b = sh.pop("base")
+            sh["loc"] = var.get(b) or L.variant(b, 0) if b in L.BASES else L.variant(s["visual"]["set"], 0) if s["visual"]["set"] in L.BASES else {"id": b, "base": b, "sky": "night", "hue": 0, "lit": 0, "mood": "neutral", "weather": "none", "ang": 0, "hgt": 0, "lay": 0, "seed": 0}

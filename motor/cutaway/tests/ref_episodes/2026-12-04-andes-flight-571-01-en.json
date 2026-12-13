@@ -1,0 +1,813 @@
+{
+ "episode_id": "2026-12-04-andes-flight-571-01-en",
+ "title": "Andes Flight 571 — 72 days in the snow",
+ "style": "investigation",
+ "part": 1,
+ "parts": 1,
+ "pillar": "survival",
+ "world": "land",
+ "music": "tension_v2",
+ "captions": true,
+ "hook": {
+  "type": "ending_first"
+ },
+ "protagonist": {
+  "name": "Nando Parrado",
+  "goal": "get the survivors out of the Andes alive"
+ },
+ "promise": {
+  "line": "Nobody knows if anyone will find them.",
+  "payoff": "s13"
+ },
+ "characters": [],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "Uruguayan Air Force Flight 571 — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Uruguayan_Air_Force_Flight_571"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "On 13 October 1972 the Fairchild FH-227D of Uruguayan Air Force Flight 571 struck a mountain ridge in the Andes, which tore off both wings and the tail cone; the fuselage slid down a glacier at an estimated 350 km/h.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "Nando Parrado was unconscious for three days with a skull fracture; when he woke he learned his mother had died.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "Flight 571 carried 45 people (40 passengers and 5 crew), including 19 members of the Old Christians Club rugby team with families, supporters and friends.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "Search aircraft flew over the site but could not see the white fuselage against the snow; nighttime temperatures fell to -30 °C.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "Parrado's 19-year-old sister Susana died on day 9.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "On day 11 the survivors heard on a transistor radio that the search had been called off.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "After their food ran out, the survivors ate the bodies of the dead, the only way to survive.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "Close to midnight on 29 October, about 16 days after the crash, an avalanche hit the fuselage and killed 8 people.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "On 12 December (day 61) Parrado, Roberto Canessa and Antonio Vizintín began climbing; they climbed a ridge at 4,503 m (14,774 ft). Vizintín turned back and Parrado and Canessa continued.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c10",
+   "text": "The trek lasted about 10 days and covered roughly 60 km (37 miles).",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c11",
+   "text": "Parrado and Canessa reached a river and saw men on horseback across it; one of them was the Chilean arriero Sergio Catalán.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c12",
+   "text": "Catalán threw a note and a pencil across the river tied to a stone; the reply note began: 'I come from an airplane that crashed in the mountains.'",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c13",
+   "text": "Chilean Air Force helicopters reached the crash site on 22 December 1972; the last survivors were rescued on 23 December. 16 people survived the 72-day ordeal.",
+   "source_ids": [
+    "wiki"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "A plane slams into the Andes and loses both wings.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "hit571",
+    "sky": "day",
+    "cam": "push",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "Into the",
+      "hi": "Andes",
+      "date": {
+       "big": "Day 1",
+       "small": "Oct 13, 1972"
+      },
+      "flash": true
+     },
+     {
+      "on": "loses",
+      "head": "Both wings",
+      "hi": "gone"
+     }
+    ],
+    "plan": [
+     {
+      "set": "hit571",
+      "view": "wide"
+     },
+     {
+      "on": "andes",
+      "set": "hit571",
+      "view": "d2"
+     },
+     {
+      "on": "loses",
+      "set": "slide571",
+      "view": "d0"
+     },
+     {
+      "on": "wings",
+      "set": "slide571",
+      "view": "wide"
+     }
+    ],
+    "alert": true
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s2",
+   "narration": "Nando Parrado wakes from a three-day coma. His mother is dead. Nobody knows if anyone will find them.",
+   "claim_ids": [
+    "c2",
+    "c5"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "wreck571",
+    "sky": "day",
+    "cam": "push",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "Nando",
+      "hi": "Parrado",
+      "hi_tone": "yellow"
+     },
+     {
+      "on": "mother",
+      "head": "Mother",
+      "hi": "dead"
+     },
+     {
+      "on": "nobody knows",
+      "head": "Will anyone",
+      "hi": "find them?"
+     }
+    ],
+    "plan": [
+     {
+      "set": "wreck571",
+      "view": "d0"
+     },
+     {
+      "on": "coma",
+      "set": "inside571",
+      "view": "d0"
+     },
+     {
+      "on": "his mother",
+      "set": "sister571",
+      "view": "wide"
+     },
+     {
+      "on": "nobody knows",
+      "set": "wreck571",
+      "view": "wide"
+     },
+     {
+      "on": "find them",
+      "set": "wreck571",
+      "view": "d2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Flight five seventy one, October nineteen seventy two. Forty-five aboard, many from a rugby team.",
+   "claim_ids": [
+    "c3"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "mountaincrash",
+    "sky": "day",
+    "cam": "push",
+    "transition": "fade",
+    "beats": [
+     {
+      "head": "Flight",
+      "hi": "571"
+     },
+     {
+      "on": "forty-five",
+      "head": "45",
+      "hi": "aboard"
+     },
+     {
+      "on": "rugby",
+      "head": "Rugby",
+      "hi": "team"
+     }
+    ],
+    "plan": [
+     {
+      "set": "mountaincrash",
+      "view": "wide"
+     },
+     {
+      "on": "october",
+      "set": "hit571",
+      "view": "d0"
+     },
+     {
+      "on": "forty-five",
+      "set": "wreck571",
+      "view": "d1"
+     },
+     {
+      "on": "rugby",
+      "set": "inside571",
+      "view": "wide"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The white fuselage vanishes against the snow. At night, it's minus thirty.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "wreck571",
+    "sky": "dusk",
+    "cam": "push",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "Invisible",
+      "hi": "from the air"
+     },
+     {
+      "on": "at night",
+      "head": "-30°C",
+      "hi": "at night"
+     }
+    ],
+    "plan": [
+     {
+      "set": "wreck571",
+      "view": "d2"
+     },
+     {
+      "on": "against",
+      "set": "mountain",
+      "view": "wide"
+     },
+     {
+      "on": "at night",
+      "set": "inside571",
+      "view": "wide"
+     },
+     {
+      "on": "minus",
+      "set": "inside571",
+      "view": "d1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "On day nine, his sister Susana dies.",
+   "claim_ids": [
+    "c5"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "sister571",
+    "sky": "day",
+    "cam": "push",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "Day 9",
+      "hi": "Susana",
+      "hi_tone": "yellow"
+     }
+    ],
+    "plan": [
+     {
+      "set": "sister571",
+      "view": "wide"
+     },
+     {
+      "on": "susana",
+      "set": "sister571",
+      "view": "d0"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "On day eleven, a radio brings the news: the search is called off.",
+   "claim_ids": [
+    "c6"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "radio571",
+    "sky": "day",
+    "cam": "push",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "Day 11",
+      "hi": "radio"
+     },
+     {
+      "on": "search",
+      "head": "Search",
+      "hi": "called off"
+     }
+    ],
+    "plan": [
+     {
+      "set": "radio571",
+      "view": "wide"
+     },
+     {
+      "on": "radio",
+      "set": "radio571",
+      "view": "d0"
+     },
+     {
+      "on": "news",
+      "set": "inside571",
+      "view": "d0"
+     },
+     {
+      "on": "called off",
+      "set": "radio571",
+      "view": "d2"
+     }
+    ],
+    "alert": true
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Their food runs out. To survive, they eat the dead.",
+   "claim_ids": [
+    "c7"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "inside571",
+    "sky": "day",
+    "cam": "push",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "No",
+      "hi": "food"
+     },
+     {
+      "on": "to survive",
+      "head": "The only",
+      "hi": "way to survive"
+     }
+    ],
+    "plan": [
+     {
+      "set": "inside571",
+      "view": "d1"
+     },
+     {
+      "on": "to survive",
+      "set": "wreck571",
+      "view": "d1"
+     },
+     {
+      "on": "the dead",
+      "set": "inside571",
+      "view": "d0"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Then an avalanche buries them. Eight more die.",
+   "claim_ids": [
+    "c8"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "avalanche571",
+    "sky": "night",
+    "cam": "push",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "Avalanche",
+      "hi": "night 17"
+     },
+     {
+      "on": "eight",
+      "head": "8 more",
+      "hi": "dead"
+     }
+    ],
+    "plan": [
+     {
+      "set": "avalanche571",
+      "view": "wide"
+     },
+     {
+      "on": "buries",
+      "set": "avalanche571",
+      "view": "d0"
+     },
+     {
+      "on": "eight",
+      "set": "wreck571",
+      "view": "d2"
+     },
+     {
+      "on": "die",
+      "set": "avalanche571",
+      "view": "d1"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s9",
+   "narration": "On day sixty-one, Nando and Roberto Canessa start climbing a fifteen-thousand-foot ridge.",
+   "claim_ids": [
+    "c9"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "climb571",
+    "sky": "day",
+    "cam": "push",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "Day 61",
+      "hi": "they climb",
+      "hi_tone": "yellow"
+     },
+     {
+      "on": "canessa",
+      "head": "Roberto",
+      "hi": "Canessa"
+     },
+     {
+      "on": "ridge",
+      "head": "14,774",
+      "hi": "feet"
+     }
+    ],
+    "plan": [
+     {
+      "set": "climb571",
+      "view": "wide"
+     },
+     {
+      "on": "nando",
+      "set": "climb571",
+      "view": "d0"
+     },
+     {
+      "on": "canessa",
+      "set": "mountain",
+      "view": "wide"
+     },
+     {
+      "on": "climbing",
+      "set": "climb571",
+      "view": "d1"
+     },
+     {
+      "on": "ridge",
+      "set": "ridge571",
+      "view": "d2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "They walk for ten days, almost forty miles.",
+   "claim_ids": [
+    "c10"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "ridge571",
+    "sky": "day",
+    "cam": "push",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "10 days",
+      "hi": "on foot"
+     },
+     {
+      "on": "forty",
+      "head": "37",
+      "hi": "miles"
+     }
+    ],
+    "plan": [
+     {
+      "set": "ridge571",
+      "view": "wide"
+     },
+     {
+      "on": "ten days",
+      "set": "ridge571",
+      "view": "d0"
+     },
+     {
+      "on": "forty",
+      "set": "crevasse",
+      "view": "wide"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "Then, across a river, they see a man on horseback.",
+   "claim_ids": [
+    "c11"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "river571",
+    "sky": "day",
+    "cam": "push",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "A",
+      "hi": "river"
+     },
+     {
+      "on": "horseback",
+      "head": "A man",
+      "hi": "on horseback",
+      "hi_tone": "yellow"
+     }
+    ],
+    "plan": [
+     {
+      "set": "river571",
+      "view": "wide"
+     },
+     {
+      "on": "river",
+      "set": "river571",
+      "view": "d0"
+     },
+     {
+      "on": "a man",
+      "set": "note571",
+      "view": "d1"
+     },
+     {
+      "on": "horseback",
+      "set": "river571",
+      "view": "d1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "They throw back a note tied to a stone: I come from a plane that crashed in the mountains.",
+   "claim_ids": [
+    "c12"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "note571",
+    "sky": "day",
+    "cam": "push",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "A note",
+      "hi": "on a stone"
+     },
+     {
+      "on": "i come",
+      "head": "\"I come from a plane",
+      "hi": "that crashed\"",
+      "hi_tone": "yellow"
+     }
+    ],
+    "plan": [
+     {
+      "set": "note571",
+      "view": "d0"
+     },
+     {
+      "on": "stone",
+      "set": "note571",
+      "view": "wide"
+     },
+     {
+      "on": "i come",
+      "set": "river571",
+      "view": "d0"
+     },
+     {
+      "on": "plane",
+      "set": "note571",
+      "view": "d2"
+     },
+     {
+      "on": "mountains",
+      "set": "river571",
+      "view": "d2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s13",
+   "narration": "Helicopters reach the crash site. Sixteen survive, after seventy-two days.",
+   "claim_ids": [
+    "c13",
+    "c1"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "rescue571",
+    "sky": "day",
+    "cam": "orbit",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "Rescue",
+      "hi": "helicopters",
+      "hi_tone": "yellow"
+     },
+     {
+      "on": "sixteen",
+      "head": "16",
+      "hi": "survive",
+      "hi_tone": "yellow"
+     },
+     {
+      "on": "seventy-two",
+      "head": "72",
+      "hi": "days"
+     }
+    ],
+    "plan": [
+     {
+      "set": "rescue571",
+      "view": "d1"
+     },
+     {
+      "on": "crash site",
+      "set": "rescue571",
+      "view": "wide"
+     },
+     {
+      "on": "sixteen",
+      "set": "wreck571",
+      "view": "d0"
+     },
+     {
+      "on": "survive",
+      "set": "rescue571",
+      "view": "d0"
+     },
+     {
+      "on": "seventy-two",
+      "set": "rescue571",
+      "view": "d2"
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s14",
+   "narration": "Nando walked out to save them. Would you have climbed, or waited for rescue?",
+   "claim_ids": [
+    "c9",
+    "c11"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "ridge571",
+    "sky": "day",
+    "cam": "push",
+    "transition": "fade",
+    "beats": [
+     {
+      "head": "He walked",
+      "hi": "out",
+      "hi_tone": "yellow"
+     },
+     {
+      "on": "would you",
+      "head": "Climb or",
+      "hi": "wait?"
+     }
+    ],
+    "plan": [
+     {
+      "set": "ridge571",
+      "view": "d0"
+     },
+     {
+      "on": "save them",
+      "set": "climb571",
+      "view": "d0"
+     },
+     {
+      "on": "would you",
+      "set": "ridge571",
+      "view": "d2"
+     },
+     {
+      "on": "waited",
+      "set": "wreck571",
+      "view": "d2"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "Plane Crashed in the Andes, 16 Survived 72 Days in the Snow",
+  "hashtags": [
+   "#Andes",
+   "#Flight571",
+   "#SocietyOfTheSnow"
+  ]
+ }
+}

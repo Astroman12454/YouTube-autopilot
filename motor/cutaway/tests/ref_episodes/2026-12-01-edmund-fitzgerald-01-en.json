@@ -1,0 +1,401 @@
+{
+ "episode_id": "2026-12-01-edmund-fitzgerald-01-en",
+ "title": "The Edmund Fitzgerald",
+ "style": "investigation",
+ "part": 1,
+ "parts": 1,
+ "pillar": "sea",
+ "music": "mystery",
+ "captions": true,
+ "hook": {
+  "type": "contradiction"
+ },
+ "characters": [],
+ "sources": [
+  {
+   "id": "wiki",
+   "title": "SS Edmund Fitzgerald (Wikipedia, summary of the USCG Marine Board and NTSB reports)",
+   "url": "https://en.wikipedia.org/wiki/SS_Edmund_Fitzgerald"
+  },
+  {
+   "id": "ntsb",
+   "title": "NTSB Marine Accident Report MAR-78-03: SS Edmund Fitzgerald sinking in Lake Superior, November 10, 1975",
+   "url": "https://www.ntsb.gov/investigations/AccidentReports/Reports/MAR7803.pdf"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "The SS Edmund Fitzgerald sank in Lake Superior on November 10, 1975; all 29 crew were lost.",
+   "source_ids": [
+    "wiki",
+    "ntsb"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "No distress signal was received from the Edmund Fitzgerald.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c3",
+   "text": "The freighter was 729 feet long overall. By 6 p.m. the nearby Arthur M. Anderson reported waves as high as 25 feet.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c4",
+   "text": "About 3:30 p.m. Captain McSorley radioed the Arthur M. Anderson that the ship was taking on water, had lost two vent covers and a fence railing, and had developed a list.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c5",
+   "text": "About 7:10 p.m. the Anderson asked how she was doing and McSorley replied: We are holding our own. Ten minutes later the Anderson could no longer reach her by radio or see her on radar.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c6",
+   "text": "The wreck lies in 530 feet of water in two large pieces. No bodies were recovered.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c7",
+   "text": "U.S. Coast Guard Marine Board (1977): ineffective hatch closures let water gradually flood the cargo hold.",
+   "source_ids": [
+    "wiki"
+   ]
+  },
+  {
+   "id": "c8",
+   "text": "NTSB (1978): sudden flooding of the cargo hold after hatch covers collapsed under giant boarding seas.",
+   "source_ids": [
+    "wiki",
+    "ntsb"
+   ]
+  },
+  {
+   "id": "c9",
+   "text": "The Lake Carriers' Association blamed a grounding on Six Fathom Shoal; divers later found no evidence of a recent grounding there.",
+   "source_ids": [
+    "wiki"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Twenty nine men vanished on Lake Superior in one night. But not one of them ever called for help.",
+   "claim_ids": [
+    "c1",
+    "c2"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "freighter",
+    "sky": "storm",
+    "cam": "push",
+    "alert": true,
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "29 men",
+      "hi": "vanished",
+      "date": {
+       "big": "NOV 10",
+       "small": "1975 · Lake Superior"
+      }
+     },
+     {
+      "on": "but",
+      "head": "No",
+      "hi": "mayday",
+      "flash": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "The Edmund Fitzgerald was a seven hundred twenty nine foot freighter. That evening, waves around her reached twenty five feet.",
+   "claim_ids": [
+    "c3",
+    "c1"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "freighter",
+    "sky": "storm",
+    "cam": "drift",
+    "transition": "whip",
+    "beats": [
+     {
+      "head": "729 feet",
+      "hi": "of steel",
+      "screen": {
+       "type": "file",
+       "title": "Vessel file",
+       "icon": "ship",
+       "fields": [
+        {
+         "k": "Ship",
+         "v": "Edmund Fitzgerald"
+        },
+        {
+         "k": "Length",
+         "v": "729 ft"
+        },
+        {
+         "k": "Crew",
+         "v": "29"
+        }
+       ],
+       "stamp": "Lost"
+      }
+     },
+     {
+      "on": "that evening",
+      "head": "25-foot",
+      "hi": "waves",
+      "screen": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "At three thirty, Captain McSorley radioed a nearby ship. Two vents gone, a railing torn away, water coming in, and the ship was listing.",
+   "claim_ids": [
+    "c4"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "bridge",
+    "sky": "storm",
+    "cam": "push",
+    "transition": "flash",
+    "beats": [
+     {
+      "head": "The first",
+      "hi": "warning",
+      "date": {
+       "big": "3:30 PM"
+      }
+     },
+     {
+      "on": "two vents",
+      "head": "Vents",
+      "hi": "torn off"
+     },
+     {
+      "on": "water",
+      "head": "Taking on",
+      "hi": "water"
+     },
+     {
+      "on": "the ship",
+      "head": "And",
+      "hi": "listing"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "At seven ten, the other ship asked how they were doing. We are holding our own. Ten minutes later, she was gone.",
+   "claim_ids": [
+    "c5"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "bridge",
+    "sky": "storm",
+    "cam": "orbit",
+    "alert": true,
+    "transition": "zoom",
+    "beats": [
+     {
+      "head": "The last",
+      "hi": "message",
+      "date": {
+       "big": "7:10 PM"
+      }
+     },
+     {
+      "on": "we are",
+      "head": "His final",
+      "hi": "words",
+      "screen": {
+       "type": "transcript",
+       "title": "Radio log · Nov 10, 1975",
+       "lines": [
+        {
+         "time": "7:10 PM",
+         "who": "Fitzgerald",
+         "text": "We are holding our own."
+        }
+       ],
+       "after": "No further contact"
+      }
+     },
+     {
+      "on": "ten minutes",
+      "head": "Gone from",
+      "hi": "radar",
+      "screen": null,
+      "flash": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Today she lies five hundred thirty feet down, broken in two. No bodies were ever recovered.",
+   "claim_ids": [
+    "c6"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "seabed",
+    "sky": "night",
+    "cam": "push",
+    "transition": "fade",
+    "beats": [
+     {
+      "head": "530 feet",
+      "hi": "down"
+     },
+     {
+      "on": "broken",
+      "head": "Broken",
+      "hi": "in two"
+     },
+     {
+      "on": "no bodies",
+      "head": "No bodies",
+      "hi": "recovered"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "So what sank her? The Coast Guard blamed leaking hatches. The safety board said giant waves crushed the hatch covers. Shipowners blamed a shoal, but divers found no proof.",
+   "claim_ids": [
+    "c7",
+    "c8",
+    "c9"
+   ],
+   "reveal": true,
+   "visual": {
+    "kind": "inv",
+    "set": "desk",
+    "sky": "night",
+    "cam": "push",
+    "transition": "flash",
+    "beats": [
+     {
+      "head": "So what",
+      "hi": "sank her?"
+     },
+     {
+      "on": "the coast guard",
+      "head": "Theory 1",
+      "hi": "the hatches",
+      "screen": {
+       "type": "report",
+       "agency": "US Coast Guard",
+       "title": "Marine Board of Investigation, 1977",
+       "lines": [
+        "Ineffective hatch closures let water gradually flood the cargo hold."
+       ],
+       "hl": [
+        0
+       ]
+      }
+     },
+     {
+      "on": "the safety board",
+      "head": "Theory 2",
+      "hi": "the waves",
+      "screen": {
+       "type": "report",
+       "agency": "NTSB",
+       "title": "Marine Accident Report, 1978",
+       "lines": [
+        "Sudden flooding of the cargo hold after hatch covers collapsed under giant boarding seas."
+       ],
+       "hl": [
+        0
+       ]
+      }
+     },
+     {
+      "on": "shipowners",
+      "head": "Theory 3",
+      "hi": "a shoal",
+      "screen": {
+       "type": "file",
+       "title": "Six Fathom Shoal",
+       "icon": "ship",
+       "fields": [
+        {
+         "k": "Claimed by",
+         "v": "Lake Carriers' Assn."
+        },
+        {
+         "k": "Divers found",
+         "v": "No proof"
+        }
+       ],
+       "stamp": "Disputed"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Twenty nine men, no mayday, no answer. What do you think sank the Edmund Fitzgerald?",
+   "claim_ids": [
+    "c1",
+    "c2"
+   ],
+   "visual": {
+    "kind": "inv",
+    "set": "freighter",
+    "sky": "storm",
+    "cam": "orbit",
+    "transition": "fade",
+    "beats": [
+     {
+      "head": "No mayday.",
+      "hi": "No answer."
+     },
+     {
+      "on": "what",
+      "head": "What",
+      "hi": "sank her?"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "The Ship That Vanished Without a Mayday #shorts",
+  "hashtags": [
+   "#EdmundFitzgerald",
+   "#LakeSuperior",
+   "#Shipwreck",
+   "#TrueStory"
+  ]
+ }
+}

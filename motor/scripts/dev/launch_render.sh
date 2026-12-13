@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Lanza el render de un episodio en Actions SOLO si las pruebas pasan con el código tal como está ahora (2-12-2026:
+# el render del Ralston falló por un cambio en el backlog hecho después de la última pasada de pruebas).
+# Uso: scripts/dev/launch_render.sh episodes/<id>.json
+set -euo pipefail
+ep="$1"
+python3 -m pytest cutaway/tests -q -x 2>&1 | tail -3
+# Hoja de planos revisada y aprobada para ESTA versión del episodio y de los gráficos (norma de Luis, 2-12-2026)
+python3 -m cutaway.engine.shotsheet "$ep" --check || { echo "Revisa la hoja de planos (python -m cutaway.engine.shotsheet $ep) y apruébala"; exit 1; }
+# Chequeo previo obligatorio (2-12-2026): vista previa + vídeo proxy del episodio entero + el MISMO control de movimiento
+# que el QA de Actions. Si algo fallaría allí, no se lanza.
+REMOTION_BROWSER_EXECUTABLE="${REMOTION_BROWSER_EXECUTABLE:-/usr/bin/google-chrome}" python3 -m cutaway.engine.preflight "$ep" || { echo "Preflight NO superado: no se lanza el render"; exit 1; }
+git diff --quiet && git diff --cached --quiet || { echo "Hay cambios sin commit: súbelos antes de renderizar"; exit 1; }
+[ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main 2>/dev/null || echo x)" ] || git push -q origin HEAD:main
+# Repo y flujo según el canal: Mayday Atlas (cutaway-render.yml) u otro canal con el motor común en motor/ (motor-render.yml)
+REPO=$(git remote get-url origin | sed -E 's#(https://|git@)github.com[:/]##; s#\.git$##; s#^.*/git/##')
+WF=cutaway-render.yml; [ -f MOTOR_VERSION ] && WF=motor-render.yml
+gh api -X POST "repos/$REPO/actions/workflows/$WF/dispatches" -f ref=main -f "inputs[episode]=$ep"
+sleep 5; gh run list -R "$REPO" -w "$WF" -L 1 --json databaseId,status

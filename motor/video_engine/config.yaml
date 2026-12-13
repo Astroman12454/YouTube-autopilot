@@ -1,0 +1,92 @@
+# Configuración del motor audiovisual. Los secretos NUNCA van aquí: se leen de variables de entorno.
+
+output:
+  width: 1080
+  height: 1920
+  fps: 30
+  loudness_lufs: -13   # dialogue-first social mix; retain true-peak protection
+  burn_subtitles: false   # subtítulos solo como .srt aparte (cada app ofrece los suyos)
+  min_duration_s: 25
+  max_duration_s: 120
+
+providers:
+  # Precios en USD por segundo de vídeo generado. Fuentes en video_engine/README.md.
+  mock:
+    price_per_second: 0.0
+    durations: [4, 6, 8]
+  render3d:
+    # Three.js + Remotion (video_engine/render3d). Coste 0; usa CPU de GitHub Actions.
+    price_per_second: 0.0
+    durations: [3, 4, 5, 6, 7, 8, 10, 12]
+    poll_interval_s: 1
+    timeout_s: 1200
+  veo-3.1-lite:
+    model: veo-3.1-lite-generate-preview
+    durations: [4, 6, 8]
+    price_per_second: {"720p": 0.05, "1080p": 0.08}
+    supports_first_frame: true
+    supports_last_frame_durations: [8]
+    poll_interval_s: 10
+    timeout_s: 600
+
+voice:
+  provider: gemini          # gemini | silent
+  single_call: true         # 1 petición TTS por vídeo; se corta por segmentos con Whisper
+  model: gemini-3.8-flash-tts   # confirmado: funcionó en Actions (18-11-2026)
+  fallback_model: gemini-3.8-flash-lite-tts
+  voice_name: Charon
+  style_default: "Calm, serious true-crime documentary narrator in American English: low, warm voice, measured pace, short pauses after key facts, no sensationalism."
+  style_by_language:
+    en: "Calm, serious true-crime documentary narrator in American English: low, warm voice, measured pace, short pauses after key facts, no sensationalism."
+    es: "Narrador de documental de crímenes reales en español de España: voz grave, sobria y pausada, sin dramatismo exagerado."
+  # Estimación prudente por Short (unos 45 s de audio)
+  estimated_cost_usd: 0.02
+  # Respaldo local y gratuito si Gemini falla (solo con VOICE_FALLBACK / allow_fallback). Orden: Gemini → Kokoro → espeak → silencio.
+  kokoro:
+    enabled: true
+    speed: 0.95
+    voices: {en: am_michael, es: em_alex}
+
+images:
+  model: gemini-3.1-flash-image   # confirmado en la lista de modelos de la clave (18-11-2026)
+  estimated_cost_usd: 0.05
+
+subtitles:
+  whisper_model: base
+  language: en   # se sobrescribe con el idioma del storyboard
+
+retries:
+  http_attempts: 4
+  backoff_base_s: 4
+
+budget:
+  # Tope global por ejecución (además del de cada storyboard). El menor de los dos manda.
+  hard_cap_usd: 6.0
+  retry_overhead: 0.3
+
+# Música de tensión sintetizada (sin licencias). volume: nivel antes del ducking bajo la voz.
+music:
+  enabled: true
+  style: auto   # auto = según la tónica del caso (dread/pursuit/mystery); o fija uno
+  volume: 0.3
+  bpm: 64
+
+# Director visual: Gemini (texto, cupo gratuito) diseña cada lugar a partir del guion; si falla, escenarios base.
+visual_director:
+  enabled: true
+
+# Escenas vivas (director de animación). Despliegue gradual: apagado en la producción diaria hasta que Luis
+# apruebe el piloto; en ejecuciones manuales se elige con el input "animation" (ORYNAX_ANIMATION=on|off manda).
+# Parallax 2.5D de las ilustraciones IA (Depth Anything V2 Small, ONNX en CPU, Apache-2.0; ver depth_parallax.py).
+# Cada plano con parallax tarda ~2,5× en renderizar, por eso se limita a los primeros max_scenes (gancho incluido).
+# Vuelta atrás: enabled: false o ORYNAX_DEPTH=off.
+depth_parallax:
+  enabled: true
+  max_scenes: 3
+
+animation:
+  enabled: true
+  # AV3 (atmósfera WebGL Three.js, figuras articuladas, acciones nuevas, sonido por evento; ver video_engine/AV3.md).
+  # Activado por defecto a petición de Luis (20/11/2026). Si un plano AV3 falla al renderizar, se repite con el plan v2.
+  # Vuelta atrás: av3: false (o enabled: false para el motor anterior completo), o ORYNAX_AV3=off / ORYNAX_ANIMATION=off.
+  av3: true

@@ -1,0 +1,327 @@
+{
+ "episode_id": "2026-11-26-info-demo-maps-en",
+ "title": "Engine demo: maps",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "coldwar",
+ "music": "tension_v2",
+ "captions_style": "word",
+ "characters": [
+  {
+   "id": "crew",
+   "label": "Crew",
+   "color": "#1f2a44",
+   "gear": "military"
+  }
+ ],
+ "sources": [
+  {
+   "id": "cmc",
+   "title": "Cuban Missile Crisis — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cuban_Missile_Crisis"
+  },
+  {
+   "id": "ch",
+   "title": "Chernobyl disaster — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chernobyl_disaster"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "In October 1962 the US imposed a naval quarantine of Cuba after Soviet missiles were found there.",
+   "source_ids": [
+    "cmc"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "On 26 April 1986 reactor 4 at Chernobyl, Soviet Ukraine, exploded.",
+   "source_ids": [
+    "ch"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "October nineteen sixty-two. Soviet missiles are found in Cuba. Soviet ships sail on, and America blocks the sea.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "tag": "Oct 1962",
+    "beats": [
+     {
+      "head": "CUBA",
+      "pop": "?",
+      "graphic": {
+       "type": "map",
+       "bbox": [
+        -98,
+        15,
+        -60,
+        40
+       ],
+       "fills": [
+        {
+         "country": "Cuba",
+         "tone": "red"
+        }
+       ],
+       "faces": [
+        {
+         "country": "Cuba",
+         "mood": "worried",
+         "scale": 0.8
+        }
+       ],
+       "points": [
+        {
+         "lon": -77.0,
+         "lat": 38.9,
+         "label": "Washington",
+         "side": "right"
+        }
+       ]
+      }
+     },
+     {
+      "on": "ships",
+      "head": "SOVIET SHIPS",
+      "tone": "red",
+      "graphic": {
+       "type": "map",
+       "bbox": [
+        -98,
+        15,
+        -60,
+        40
+       ],
+       "fills": [
+        {
+         "country": "Cuba",
+         "tone": "red"
+        },
+        {
+         "country": "United States of America",
+         "tone": "blue"
+        }
+       ],
+       "arrows": [
+        {
+         "from": [
+          -62,
+          33
+         ],
+         "to": [
+          -75,
+          23.5
+         ],
+         "tone": "red",
+         "bend": 0.25,
+         "dashed": true
+        }
+       ],
+       "tokens": [
+        {
+         "lon": -62,
+         "lat": 34,
+         "to": [
+          -70,
+          28
+         ],
+         "text": "SU",
+         "tone": "red",
+         "seconds": 3
+        }
+       ]
+      }
+     },
+     {
+      "on": "America",
+      "head": "BLOCKADE",
+      "tone": "yellow",
+      "graphic": {
+       "type": "map",
+       "bbox": [
+        -98,
+        15,
+        -60,
+        40
+       ],
+       "fills": [
+        {
+         "country": "Cuba",
+         "tone": "red"
+        },
+        {
+         "country": "United States of America",
+         "tone": "blue"
+        }
+       ],
+       "arrows": [
+        {
+         "from": [
+          -62,
+          33
+         ],
+         "to": [
+          -75,
+          23.5
+         ],
+         "tone": "red",
+         "bend": 0.25,
+         "dashed": true
+        },
+        {
+         "from": [
+          -76,
+          36
+         ],
+         "to": [
+          -71,
+          26
+         ],
+         "tone": "blue",
+         "bend": -0.3
+        }
+       ],
+       "tokens": [
+        {
+         "lon": -71,
+         "lat": 27,
+         "text": "US",
+         "tone": "blue"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Nineteen eighty-six. Reactor four at Chernobyl explodes.",
+   "claim_ids": [
+    "c2"
+   ],
+   "visual": {
+    "kind": "info",
+    "tag": "26 Apr 1986",
+    "beats": [
+     {
+      "head": "CHERNOBYL",
+      "graphic": {
+       "type": "map",
+       "bbox": [
+        22,
+        44,
+        42,
+        56
+       ],
+       "fills": [
+        {
+         "country": "Ukraine",
+         "tone": "yellow"
+        }
+       ],
+       "blasts": [
+        {
+         "lon": 30.1,
+         "lat": 51.39,
+         "drop": false,
+         "big": true,
+         "delay": 0.8
+        }
+       ],
+       "points": [
+        {
+         "lon": 30.52,
+         "lat": 50.45,
+         "label": "Kyiv",
+         "side": "down",
+         "tone": "white"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Here a chart on an easel draws its line while the narrator keeps talking about the numbers.",
+   "claim_ids": [],
+   "visual": {
+    "kind": "info",
+    "bg": "paper",
+    "tag": "Demo",
+    "beats": [
+     {
+      "head": "DEMO CHART",
+      "graphic": {
+       "type": "chart",
+       "title": "Example values",
+       "points": [
+        10,
+        9,
+        8.5,
+        6,
+        3,
+        1
+       ],
+       "labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ]
+      }
+     },
+     {
+      "on": "while",
+      "head": "LINE DROPS",
+      "tone": "red"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s4",
+   "narration": "And here a speech bubble scene. The crew shouts as the alarm sounds across the whole airfield before impact.",
+   "claim_ids": [],
+   "visual": {
+    "kind": "world",
+    "sky": "day",
+    "ground": {
+     "y": 0.62,
+     "material": "asphalt"
+    },
+    "actors": [
+     {
+      "character": "crew",
+      "pose": "point",
+      "at": [
+       0.45,
+       0.62
+      ],
+      "say": [
+       {
+        "text": "Brace! Brace!",
+        "at": 0.4,
+        "dur": 2.4
+       }
+      ]
+     }
+    ]
+   },
+   "framing": true
+  }
+ ]
+}

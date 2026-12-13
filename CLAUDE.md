@@ -2,6 +2,14 @@
 
 Responde a Luis en español. Proyecto: Shorts verticales de true crime generados y publicados automáticamente.
 
+## Motor común (Luis, 13-12-2026): ORYNAX produce HUMOR con personaje propio con el mismo motor que Mayday Atlas
+- `motor/` = motor común copiado de disaster-shorts-lab/disaster-autopilot (versión en `motor/MOTOR_VERSION`). NO se edita aquí:
+  `motor-sync.yml` lo sobrescribe cada día. Las mejoras del motor se hacen en el repo de Mayday Atlas (o se proponen allí).
+- De ORYNAX son solo `motor/channel.json` (marca, cuentas, hashtags, `humor.narrator`, `humor.voice`) y `motor/episodes/`.
+- Flujos: `motor-render.yml` (render), `motor-publish.yml` (Buffer de ORYNAX), `motor-sync.yml` (actualizar motor). Lanzar renders
+  desde `motor/` con `bash scripts/dev/launch_render.sh episodes/<id>.json` (tests + hoja de planos + preflight).
+- El motor antiguo (`video_engine/` de la raíz) queda como estaba; los vídeos nuevos de humor van por `motor/`.
+
 ## Mapa
 - `video_engine/` motor: `generator.py` (orquestador), `animation_director.py` (escenas vivas), `sound_design.py`,
   `motion_qa.py`, `visual_gate.py`, `retention.py` (guion/historias), `qa_score.py` (QA por niveles), `learning/` (estadísticas), `config.yaml`. Render Remotion en `video_engine/render3d/src/` (`Scene2D.tsx`,

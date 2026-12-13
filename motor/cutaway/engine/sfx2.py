@@ -1,0 +1,397 @@
+"""Biblioteca de sonidos ampliada (procedural, numpy) y sonidos explícitos por escena.
+
+- `visual.sounds: [{"type": "stall_warning", "start": 1.2, "end": 4, "gain": 1}]` para lo que no se ve
+  (alarmas de cabina, radio, latido, reloj, bocinas, sirenas, motores que se paran…).
+- Sonidos automáticos por animación: vehículos que se parten o se abren, barcos que escoran, compartimentos
+  que se inundan, consolas de radar, relojes en pantalla, latido, personas andando o corriendo, aviones que pasan.
+Nada de voces ni grabaciones reales: sólo sonido sintetizado (sin audio de torre/CVR inventado).
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+from cutaway.engine import sfx as S
+from cutaway.engine import zzfx as Z
+
+SR = S.SR
+
+
+def _t(n):
+    return np.arange(n) / SR
+
+
+def _n(sec):
+    return max(1, int(sec * SR))
+
+
+# ----------------------------------------------------------------- cabina y alarmas
+def stall_warning(dur, seed):
+    """Vibrador de palanca (stick shaker): traqueteo grave a ~25 Hz."""
+    n = _n(dur); t = _t(n)
+    rattle = (np.sin(2 * np.pi * 25 * t) > 0.2).astype(float) * S._band(n, 60, 900, seed)
+    return rattle * 0.9
+
+
+def master_caution(dur, seed):
+    """Campanilla de aviso repetida (dos tonos)."""
+    n = _n(dur); t = _t(n); out = np.zeros(n)
+    for k in range(int(dur / 1.2) + 1):
+        i = int(k * 1.2 * SR); m = min(_n(0.5), n - i)
+        if m <= 0: break
+        tt = _t(m)
+        out[i:i + m] += (np.sin(2 * np.pi * 1320 * tt) + 0.6 * np.sin(2 * np.pi * 990 * tt)) * np.exp(-tt * 7)
+    return out * 0.45
+
+
+def cockpit_alarm(dur, seed):
+    """Pitido continuo intermitente (aviso de cabina genérico)."""
+    n = _n(dur); t = _t(n)
+    return np.sin(2 * np.pi * 1000 * t) * (np.sin(2 * np.pi * 3 * t) > 0) * 0.35
+
+
+def klaxon(dur, seed):
+    """Alarma de inmersión / evacuación ("aooga")."""
+    n = _n(dur); t = _t(n); per = 1.4; ph = (t % per) / per
+    f = 220 + 260 * np.clip(ph / 0.55, 0, 1)
+    tone = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * (ph < 0.7)
+    return S._lp(tone, 2500) * 0.35
+
+
+def siren(dur, seed):
+    n = _n(dur); t = _t(n)
+    f = 700 + 400 * np.sin(2 * np.pi * 0.35 * t)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.35
+
+
+def alarm_bell(dur, seed):
+    n = _n(dur); t = _t(n)
+    ring = np.sin(2 * np.pi * 2400 * t) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 18 * t)))
+    return S._lp(ring, 5000) * 0.25
+
+
+def beeps(dur, seed):
+    """Radar / consola: blips cortos espaciados."""
+    n = _n(dur); out = np.zeros(n)
+    for k in range(int(dur / 1.6) + 1):
+        i = int((k * 1.6 + 0.2) * SR); m = min(_n(0.09), n - i)
+        if m <= 0: break
+        out[i:i + m] += np.sin(2 * np.pi * 1760 * _t(m)) * np.exp(-_t(m) * 30)
+    return out * 0.5
+
+
+# ----------------------------------------------------------------- máquinas
+def engine_out(dur, seed):
+    """Motor a reacción que se apaga: silbido que baja y se apaga."""
+    n = _n(max(dur, 3.0)); t = _t(n); p = np.clip(t / (n / SR), 0, 1)
+    f = 900 * (1 - p) ** 1.5 + 60
+    whine = np.sin(2 * np.pi * np.cumsum(f) / SR) * (1 - p) ** 0.8
+    return whine * 0.4 + S._band(n, 100, 2500, seed) * (1 - p) ** 1.2 * 0.5
+
+
+def engine_start(dur, seed):
+    return engine_out(dur, seed)[::-1].copy()
+
+
+def sputter(dur, seed):
+    """Motor de pistón que falla (petardeos irregulares)."""
+    n = _n(dur); out = np.zeros(n); r = S._rng(seed); t = 0.0
+    while t < dur - 0.1:
+        i = int(t * SR); m = min(_n(0.06), n - i)
+        out[i:i + m] += S._band(m, 60, 1500, int(r.integers(1e6))) * np.exp(-_t(m) * 40)
+        t += r.choice([0.07, 0.07, 0.07, 0.3, 0.5])
+    return out * 0.8
+
+
+def flyby(seed, dur=3.0):
+    n = _n(dur); t = _t(n); e = np.exp(-((t - dur / 2) ** 2) / 0.35)
+    f = 500 * (1 + 0.25 * np.tanh(-(t - dur / 2) * 3))
+    return (S._band(n, 150, 5000, seed, tilt=-0.4) * 0.8 + np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.2) * e
+
+
+def ship_horn(dur, seed):
+    n = _n(dur); t = _t(n); e = np.clip(t / 0.15, 0, 1) * np.clip((dur - t) / 0.4, 0, 1)
+    return sum(np.sin(2 * np.pi * 73 * k * t) / k for k in (1, 2, 3, 4, 5)) * e * 0.3
+
+
+def train_horn(dur, seed):
+    n = _n(dur); t = _t(n); e = np.clip(t / 0.08, 0, 1) * np.clip((dur - t) / 0.2, 0, 1)
+    return S._lp(sum(np.sign(np.sin(2 * np.pi * f * t)) for f in (311, 370, 466)) / 3, 3000) * e * 0.35
+
+
+def bell(dur, seed):
+    n = _n(dur); out = np.zeros(n)
+    for k in range(int(dur / 1.0) + 1):
+        i = int(k * SR); m = min(_n(1.0), n - i)
+        if m <= 0: break
+        tt = _t(m); out[i:i + m] += sum(np.sin(2 * np.pi * f * tt) * a for f, a in ((880, 1), (1356, .5), (2200, .25))) * np.exp(-tt * 4)
+    return out * 0.3
+
+
+# ----------------------------------------------------------------- cuerpo y tensión
+def heartbeat(dur, seed, bpm=70):
+    n = _n(dur); out = np.zeros(n); per = 60 / bpm
+    for k in range(int(dur / per) + 1):
+        for off, a in ((0.0, 1.0), (0.22, 0.7)):
+            i = int((k * per + off) * SR); m = min(_n(0.18), n - i)
+            if m <= 0: continue
+            tt = _t(m); out[i:i + m] += np.sin(2 * np.pi * 52 * tt) * np.exp(-tt * 22) * a
+    return out
+
+
+def clock_tick(dur, seed):
+    n = _n(dur); out = np.zeros(n)
+    for k in range(int(dur) + 1):
+        i = int(k * SR); m = min(_n(0.03), n - i)
+        if m <= 0: break
+        out[i:i + m] += S._band(m, 2000, 9000, seed + k) * np.exp(-_t(m) * 200) * (1 if k % 2 else 0.7)
+    return out * 0.7
+
+
+def breathing(dur, seed):
+    """Respiración con regulador (buzo/astronauta): inspiración siseante y espiración con burbujas."""
+    n = _n(dur); out = np.zeros(n); per = 4.0
+    for k in range(int(dur / per) + 1):
+        i = int(k * per * SR); m = min(_n(1.4), n - i)
+        if m <= 0: break
+        out[i:i + m] += S.hiss(m, seed + k) * np.sin(np.linspace(0, np.pi, m)) * 0.5
+        j = i + _n(2.0); m2 = min(_n(1.3), n - j)
+        if m2 > 0:
+            out[j:j + m2] += S.bubbles(m2, seed + k, rate=22)[:m2] * 0.6
+    return out
+
+
+def radio_static(dur, seed):
+    n = _n(dur)
+    base = S._band(n, 400, 3500, seed) * 0.35
+    r = S._rng(seed); cr = np.zeros(n); idx = r.integers(0, n, size=int(dur * 30)); cr[idx] = r.uniform(-1, 1, len(idx))
+    return base * S._lfo(n, 0.9, seed, 0.6) + S._lp(cr, 4000) * 2
+
+
+# ----------------------------------------------------------------- materiales
+def metal_creak(dur, seed):
+    """Gemido de casco o estructura bajo tensión."""
+    n = _n(dur); t = _t(n); r = S._rng(seed); out = np.zeros(n)
+    for k in range(int(dur / 1.8) + 1):
+        i = int((k * 1.8 + r.uniform(0, 0.8)) * SR); m = min(_n(r.uniform(0.8, 1.6)), n - i)
+        if m <= 0: break
+        tt = _t(m); f = r.uniform(60, 140) * (1 + 0.3 * np.sin(2 * np.pi * r.uniform(0.5, 2) * tt))
+        out[i:i + m] += np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.sin(np.linspace(0, np.pi, m)) * 0.5
+    return S._lp(out, 900) * 0.8
+
+
+def metal_tear(seed, dur=1.6):
+    n = _n(dur); t = _t(n)
+    f = 1800 - 1200 * t / dur + 200 * np.sin(2 * np.pi * 13 * t)
+    scr = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.5 + 0.5 * S._band(n, 5, 40, seed))
+    return (scr * 0.4 + S._band(n, 200, 6000, seed + 1) * 0.5) * np.exp(-t * 1.6)
+
+
+def glass_break(seed):
+    n = _n(1.5); t = _t(n); out = S._band(n, 2500, 14000, seed) * np.exp(-t * 6) * 0.6
+    r = S._rng(seed)
+    for k in range(25):
+        i = int(r.uniform(0.05, 1.1) * SR); m = min(_n(0.04), n - i)
+        out[i:i + m] += np.sin(2 * np.pi * r.uniform(3000, 7000) * _t(m)) * np.exp(-_t(m) * 90) * r.uniform(0.2, 0.6)
+    return out
+
+
+def rushing_water(dur, seed):
+    n = _n(dur)
+    return S._band(n, 80, 5000, seed, tilt=-0.3) * S._lfo(n, 0.6, seed, 0.35)
+
+
+def ice_groan(dur, seed):
+    n = _n(dur); t = _t(n)
+    f = 45 + 30 * np.sin(2 * np.pi * 0.3 * t)
+    return S._lp(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)), 600) * S._lfo(n, 0.4, seed, 0.8) * 0.4
+
+
+def chime(seed):
+    """Campanilla suave de revelación (rótulos, datos, mapa)."""
+    n = _n(1.6); t = _t(n); r = S._rng(seed); f = r.choice([1046.5, 1174.7, 1318.5, 1568.0])
+    return sum(np.sin(2 * np.pi * f * k * t) * a for k, a in ((1, 1), (2, .3), (3, .12))) * np.exp(-t * 3.2) * 0.5
+
+
+def impact(seed):
+    return S.hit(seed) * 1.2
+
+
+def footsteps(dur, seed, rate=1.9, surface="ground"):
+    n = _n(dur); out = np.zeros(n); r = S._rng(seed)
+    lo, hi, dec = {"snow": (800, 7000, 25), "metal": (300, 5000, 18), "water": (300, 6000, 14)}.get(surface, (120, 3000, 45))
+    k = 0
+    while (k / rate) < dur - 0.1:
+        i = int((k / rate + r.uniform(-0.02, 0.02)) * SR); m = min(_n(0.12), n - i)
+        if 0 <= i and m > 0:
+            out[i:i + m] += S._band(m, lo, hi, seed + k) * np.exp(-_t(m) * dec) * r.uniform(0.6, 1)
+        k += 1
+    return out * 0.6
+
+
+# ----------------------------------------------------------------- registro de sonidos explícitos
+SOUNDS = {
+    # (función, ¿necesita duración?)
+    "stall_warning": stall_warning, "master_caution": master_caution, "cockpit_alarm": cockpit_alarm, "klaxon": klaxon,
+    "siren": siren, "alarm_bell": alarm_bell, "beeps": beeps, "engine_out": engine_out, "engine_start": engine_start,
+    "sputter": sputter, "ship_horn": ship_horn, "train_horn": train_horn, "bell": bell, "heartbeat": heartbeat,
+    "clock_tick": clock_tick, "breathing": breathing, "radio_static": radio_static, "metal_creak": metal_creak,
+    "rushing_water": rushing_water, "ice_groan": ice_groan,
+    "rain": lambda d, s: S.rain(_n(d), s), "wind": lambda d, s: S.wind(_n(d), s, strong=True), "sea": lambda d, s: S.sea(_n(d), s),
+    "fire": lambda d, s: S.fire(_n(d), s), "hiss": lambda d, s: S.hiss(_n(d), s), "geiger": lambda d, s: S.geiger(_n(d), s) * 0.5,
+    "bubbles": lambda d, s: S.bubbles(_n(d), s), "underwater": lambda d, s: S.underwater(_n(d), s), "cave": lambda d, s: S.cave(_n(d), s),
+    "rumble": lambda d, s: S.rumble_shake(d, s), "footsteps": lambda d, s: footsteps(d, s), "running": lambda d, s: footsteps(d, s, rate=3.0),
+    "drill": lambda d, s: S.engine(_n(d), s, "drill_rig"), "helicopter": lambda d, s: S.engine(_n(d), s, "helicopter"),
+    "jet_engine": lambda d, s: S.engine(_n(d), s, "airliner"), "ship_engine": lambda d, s: S.engine(_n(d), s, "ship"),
+    "train": lambda d, s: S.engine(_n(d), s, "train"),
+}
+ONESHOTS = {
+    "explosion": S.boom, "thunder": lambda s: S.thunder(s), "splash": S.splash, "crack": S.crack, "impact": impact,
+    "metal_tear": metal_tear, "chime": chime, "glass_break": glass_break, "whoosh": lambda s: S.whoosh(s, 0.8), "flyby": flyby,
+    "sonar": S.ping, "rubble": S.rubble, "roar": lambda s: S.roar(s, 3.0), "hit": S.hit, "pin": S.pin_drop,
+}
+ONESHOTS.update({k: (lambda s, k=k: Z.zzfx(Z.PRESETS[k], s)) for k in Z.PRESETS})   # ZzFX (MIT)
+ONESHOTS["zzfx"] = lambda s: Z.zzfx(Z.PRESETS["warning_blip"], s)                    # sin params: un pitido
+ALL = sorted(set(SOUNDS) | set(ONESHOTS))
+
+
+def render_sound(name: str, dur: float, seed: int) -> np.ndarray:
+    if name in SOUNDS:
+        return SOUNDS[name](max(0.3, dur), seed)
+    return ONESHOTS[name](seed)
+
+
+def _fade(x: np.ndarray, sec=0.25) -> np.ndarray:
+    m = min(len(x) // 2, _n(sec))
+    if m > 1:
+        x = x.copy(); x[:m] *= np.linspace(0, 1, m); x[-m:] *= np.linspace(1, 0, m)
+    return x
+
+
+AIR = {"airliner", "small_plane", "jet", "jumbo", "trijet", "tanker_plane", "bomber", "electra"}
+SHIPS = {"ship", "liner", "steamer", "cargo_ship", "ferry", "cruise", "tanker", "sailing_ship", "submarine", "boat"}
+WALK = {"walk": 1.9, "carry": 1.7, "pull": 1.3, "push": 1.4, "run": 3.0}
+
+
+def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) -> None:
+    """Sonidos explícitos de la escena y los que se deducen de sus animaciones."""
+    place = lambda x, at, g, pan=0.0: S._place(buf, x, start + at, g, pan)
+    # 1) explícitos
+    for k, snd in enumerate(v.get("sounds") or []):
+        a = float(snd.get("start", 0)); e = float(snd.get("end", dur))
+        if snd["type"] == "zzfx" and snd.get("params"):   # sonido diseñado en el editor de ZzFX
+            x = Z.zzfx(snd["params"], si * 97 + k)
+        else:
+            x = render_sound(snd["type"], max(0.3, e - a), si * 97 + k)
+        place(x if snd["type"] in Z.PRESETS or snd["type"] == "zzfx" else _fade(x), a, float(snd.get("gain", 1.0)) * 0.6, float(snd.get("pan", 0)))
+    if v.get("kind") == "inv":   # ambiente por decorado del estilo investigación
+        st = v.get("set")
+        bed = {"atc": ("radio_static", 0.12), "cockpit": ("jet_engine", 0.18), "ocean": ("sea", 0.3), "hangar": ("wind", 0.12), "desk": ("clock_tick", 0.12)}.get(st)
+        if bed:
+            place(_fade(render_sound(bed[0], dur, si * 53)), 0.0, bed[1])
+        if st == "atc":
+            place(_fade(render_sound("sonar", min(dur, 6.0), si * 59)), 0.2, 0.12)
+        if v.get("alert"):
+            place(_fade(render_sound("master_caution" if st == "cockpit" else "warning_blip", min(dur, 4.0), si * 61)), 0.3, 0.35)
+        if v.get("sky") == "storm":
+            place(_fade(render_sound("rain", dur, si * 67)), 0.0, 0.3); place(render_sound("thunder", 2.5, si * 71), 0.1, 0.45)
+        for k, b in enumerate(v.get("beats") or []):
+            sc = b.get("screen") or {}
+            if sc.get("type") == "transcript":
+                place(_fade(render_sound("clock_tick", 1.6, si * 73 + k)), float(b.get("at", 0)) + 0.35, 0.25)
+    if v.get("kind") == "info":   # sonido por gráfico (26-11-2026): cada animación suena como lo que es
+        for k, b in enumerate(v.get("beats") or []):
+            at = float(b.get("at", 0.0))
+            gs = b.get("graphic") if isinstance(b.get("graphic"), list) else ([b["graphic"]] if b.get("graphic") else [])
+            if b.get("bg") == "storm" or (k == 0 and v.get("bg") == "storm"):
+                place(_fade(render_sound("rain", min(dur - at, 6.0), si * 7 + k)), at, 0.35); place(render_sound("thunder", 2.5, si * 9 + k), at + 0.4, 0.5)
+            for j, g in enumerate(gs):
+                t = g.get("type"); sd = si * 101 + k * 7 + j
+                snd = lambda typ, a0, d, gain: place(_fade(render_sound(typ, max(0.3, d), sd)), at + a0, gain)
+                if t == "clock":
+                    snd("clock_tick", 0.2, float(g.get("seconds", 2.4)), 0.45)
+                elif t == "thermo":
+                    snd("hiss", 0.2, float(g.get("seconds", 1.8)), 0.3)
+                elif t == "burst":
+                    T = float(g.get("seconds", 2.2)); snd("rumble", 0.0, T * 0.8, 0.5); snd("crack", T * 0.5, 0.8, 0.6); snd("rubble", T * 0.75, 1.5, 0.6)
+                elif t == "descent":
+                    snd("rumble", 0.0, float(g.get("seconds", 3.0)), 0.3); snd("metal_creak", 0.1, float(g.get("seconds", 3.0)), 0.25)
+                elif t == "flow":
+                    snd("rushing_water", 0.0, 3.0, 0.3)
+                elif t == "cockpit":
+                    if g.get("alarms"):
+                        snd("master_caution", 0.15, 2.0, 0.45)
+                    if g.get("stall"):
+                        snd("stall_warning", 0.3, 2.0, 0.4)
+                elif t == "map":
+                    for i, bl in enumerate(g.get("blasts") or []):
+                        snd("explosion", 0.2 + float(bl.get("delay", i * 0.25)) + (0.6 if bl.get("drop") else 0.0), 1.8, 0.55)
+                    if g.get("arrows"):
+                        snd("whoosh", 0.15, 0.8, 0.35)
+                    if g.get("storms"):
+                        snd("wind", 0.0, 3.0, 0.35)
+        return
+    if v.get("kind") != "world":
+        return
+    # 2) vehículos
+    for k, vh in enumerate(v.get("vehicles") or []):
+        if vh.get("break"):
+            b = vh["break"]; place(metal_tear(si * 31 + k), b.get("start", 0), 0.7)
+            place(_fade(metal_creak(min(4.0, dur), si + k)), max(0, b.get("start", 0) - 1.0), 0.35)
+        if vh.get("hole"):
+            h = vh["hole"]; place(metal_tear(si * 37 + k, 1.0), h.get("start", 0), 0.6); place(S.roar(si + k, 2.5), h.get("start", 0), 0.5)
+        tilt = vh.get("tilt")
+        if vh.get("type") in SHIPS and (isinstance(tilt, list) or isinstance(vh.get("y"), list)):
+            place(_fade(metal_creak(dur, si * 5 + k)), 0, 0.3)
+        xs = vh.get("x")
+        if vh.get("type") in AIR and (vh.get("path") or (isinstance(xs, list) and abs(xs[1] - xs[0]) > 0.6)):
+            place(flyby(si + k, min(3.5, dur)), max(0, dur / 2 - 1.75), 0.45, 0.4 if (xs and isinstance(xs, list) and xs[1] > xs[0]) else -0.4)
+    # 3) agua que entra en un compartimento
+    w = v.get("water") or {}
+    if w.get("box") or (isinstance(w.get("y"), list) and not w.get("inTunnelsOnly")):
+        place(_fade(rushing_water(dur, si)), 0, 0.28)
+    # 4) objetos y pantalla
+    if any(p.get("type") == "console" for p in v.get("props") or []):
+        place(beeps(dur, si), 0, 0.35)
+    for h in v.get("hud") or []:
+        if h.get("format") == "clock":
+            a, e = (h.get("when") or [0, dur * 0.85]); place(clock_tick(max(0.5, e - a), si), a, 0.5)
+    if any(f.get("type") == "pulse" for f in v.get("fx") or []):
+        place(_fade(heartbeat(dur, si)), 0, 0.7)
+    if any(f.get("type") == "flicker" for f in v.get("fx") or []):
+        place(_fade(S._band(_n(dur), 50, 400, si) * 0.3 + np.sin(2 * np.pi * 50 * _t(_n(dur))) * 0.1), 0, 0.25)
+    # 5) pasos de quien anda o corre por el suelo
+    mat = (v.get("ground") or {}).get("material", "earth")
+    surface = "snow" if mat in ("snow", "ice") else "metal" if mat == "metal" else "ground"
+    walkers = [a for a in v.get("actors") or [] if a.get("pose") in WALK and a.get("path")]
+    for k, a in enumerate(walkers[:3]):
+        n = max(1, min(4, int(a.get("crowd", 1))))
+        app = float(a.get("appear", 0))
+        place(footsteps(max(0.3, dur - app), si * 11 + k, WALK[a["pose"]] * (1 + 0.15 * (n - 1)), surface), app, 0.35 * min(1.8, math.sqrt(n)))
+
+
+def camera_moves(buf: np.ndarray, v: dict, si: int, start: float, dur: float) -> None:
+    """Whoosh suave en uno de cada dos cambios de plano del director de cámara; sin campanilla en los rótulos (sonaba sin motivo)."""
+    cam = v.get("camera") or {}
+    if v.get("kind") == "world" and (cam.get("auto") is False or cam.get("keys")):
+        return
+    shot = float(cam.get("shot", 2.0)) if v.get("kind") == "world" else 2.0
+    n = max(1, round(dur / shot)); seg = dur / n
+    for k in range(1, n):
+        if (k + si) % 2 == 0:
+            S._place(buf, S.whoosh(si * 17 + k, 0.5), start + k * seg - 0.18, 0.11, 0.35 if k % 4 == 0 else -0.35)
+
+
+def transition_sound(buf: np.ndarray, v: dict, si: int, start: float) -> None:
+    tr = v.get("transition", "fade")
+    if tr == "cut":
+        return
+    if tr == "flash":
+        S._place(buf, S.hit(si + 3), start, 0.5)
+    elif tr in ("whip", "slide"):
+        S._place(buf, S.whoosh(si + 77, 0.45), start - 0.2, 0.35, 0.5 if si % 2 else -0.5)
+    elif tr == "zoom":
+        S._place(buf, S.whoosh(si + 79, 0.8), start - 0.45, 0.25)
+    else:
+        S._place(buf, S.whoosh(si + 77), start - 0.3, 0.16, 0.25 if si % 2 else -0.25)
