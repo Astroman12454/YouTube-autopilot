@@ -54,8 +54,8 @@
   },
   "hashtag_sets_note": "A/B alternos por ficha (cutaway/engine/release_rules.py)",
   "humor": {
-    "narrator": null,
+    "narrator": "rocco",
     "voice": "Fenrir",
-    "note": "Personaje propio de ORYNAX pendiente de que Luis lo elija (paso 3). Hasta entonces el validador no deja renderizar humor. Voz provisional: Fenrir (2.ª preferida de Luis; Achird es la de Earl en Mayday Atlas)."
+    "note": "Rocco, el mapache (elegido por Luis el 13-12-2026). Voz provisional Fenrir: Luis la confirma o elige otra con las muestras de voice-samples."
   }
 }

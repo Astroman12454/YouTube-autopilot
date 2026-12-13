@@ -1,3 +1,4 @@
+import { setNarrator } from "./Toon3D";
 import React from "react";
 import { CameraMotionBlur } from "@remotion/motion-blur";
 import { SpeechCtx, mouthAt } from "./Speech";
@@ -227,6 +228,7 @@ const Grain: React.FC = () => {
 };
 
 export const Episode: React.FC<EpisodeProps> = (p) => {
+  setNarrator((p as { narrator?: string }).narrator);   // personaje de humor del canal (motor común, 13-12-2026)
   const titleFrames = Math.round((p.title?.seconds ?? 2.4) * p.fps);
   const frame = useCurrentFrame();
   const words = React.useMemo(() => p.scenes.flatMap((s) => s.words ?? []), [p.scenes]);

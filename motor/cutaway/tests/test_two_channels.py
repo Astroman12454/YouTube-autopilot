@@ -23,3 +23,11 @@ def test_this_channel_has_its_narrator_and_voice():
     if h.get("narrator") is None:      # canal que aún no ha elegido personaje (no puede renderizar humor)
         return
     assert h["narrator"] in validate.NARRATORS and h.get("voice")
+
+
+def test_validator_and_renderer_know_the_same_narrators():
+    import re
+    src = (ROOT / "cutaway/render/src/Toon3D.tsx").read_text(encoding="utf-8")
+    names = set(re.findall(r"(\w+): buildEarl3D|(\w+): build\w+3D", re.search(r"export const NARRATORS = \{([^}]*)\}", src).group(1)))
+    found = {a or b for a, b in names}
+    assert found == validate.NARRATORS, (found, validate.NARRATORS)

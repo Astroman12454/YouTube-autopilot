@@ -814,7 +814,7 @@ def _common(v: dict, where: str, errs: list[str]) -> None:
 FLAT_OBJECTS = {"fire_river", "rocket", "shark", "gull"}
 
 
-NARRATORS = {"earl"}   # personajes de humor construidos en Toon3D.tsx (motor común; cada canal elige el suyo en channel.json → humor.narrator)
+NARRATORS = {"earl", "rocco"}   # personajes de humor construidos en Toon3D.tsx (motor común; cada canal elige el suyo en channel.json → humor.narrator)
 
 
 def _channel_humor_rules(ep: dict, errs: list[str], ch: dict | None = None) -> None:

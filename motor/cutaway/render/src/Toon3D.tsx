@@ -2164,6 +2164,107 @@ function buildEarl3D(k: Kit) {
   return { root, pose };
 }
 
+// ------------------------------------------------------------------ Rocco, el mapache de ORYNAX (Luis, 13-12-2026: personaje propio, «muy distinto de Earl»)
+// Mapache de pie, con sudadera turquesa con capucha y bolsillo, pañuelo naranja, cola anillada, orejas redondas y antifaz. Mismas piezas,
+// luz, contorno y sombra que los escenarios, mismas poses que Earl (RIG) y boca que habla con la voz. Mide lo mismo que una persona (1,8 m).
+function buildRocco3D(k: Kit) {
+  const root = k.group(0, 0, 0); root.userData.air = true;
+  const body = k.group(0, 0, 0, root);
+  const FUR = 0x8e939c, DARK = 0x3a3d44, LIGHT = 0xe6e3da, HOOD = 0x22a39a, SCARF = 0xff8a1a;
+  const leg = (x: number) => { const hip = k.group(x, 0.62, 0, body); const th = k.cyl(0.1, 0.095, 0.3, FUR, 0, -0.15, 0, hip); th.castShadow = true;
+    const knee = k.group(0, -0.3, 0, hip); k.cyl(0.095, 0.08, 0.26, FUR, 0, -0.13, 0, knee); k.box(0.17, 0.08, 0.26, DARK, 0, -0.27, 0.06, 0.04, knee); return { hip, knee }; };
+  const L = leg(-0.12), R = leg(0.12);
+  const torso = k.group(0, 0.62, 0, body);
+  const hoodie = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.3, 6, 16), T(HOOD)); hoodie.position.y = 0.33; hoodie.scale.set(1.08, 1, 0.85); hoodie.castShadow = true;
+  hoodie.add(new THREE.Mesh(hoodie.geometry, OUT(0.035))); torso.add(hoodie);
+  k.box(0.3, 0.14, 0.05, 0x1c8a82, 0, 0.2, 0.22, 0.04, torso);                     // bolsillo canguro
+  [-0.05, 0.05].forEach((x) => k.cyl(0.008, 0.008, 0.16, 0xffffff, x, 0.5, 0.22, torso, 6));   // cordones de la capucha
+  k.mesh(new THREE.TorusGeometry(0.2, 0.06, 10, 22), SCARF, 0, 0.64, 0.02, 0.02, torso).rotation.x = Math.PI / 2;   // pañuelo
+  const hood = k.mesh(new THREE.SphereGeometry(0.22, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), HOOD, 0, 0.6, -0.16, 0.02, torso); hood.rotation.x = -1.2;   // capucha caída
+  // cola anillada (gris oscuro y claro), curvada hacia arriba por detrás
+  const tail = k.group(0, 0.12, -0.2, torso);
+  for (let i = 0; i < 7; i++) { const a = -0.3 - i * 0.2; k.mesh(new THREE.SphereGeometry(0.1 - i * 0.004, 14, 10), i % 2 ? DARK : LIGHT, 0, -0.05 + i * 0.07 + Math.max(0, i - 3) * 0.03, -0.08 - i * 0.07 * Math.cos(a), 0.02, tail).scale.set(1, 1.25, 1); }
+  const arm = (x: number) => { const sh = k.group(x, 0.55, 0, torso); k.cyl(0.07, 0.062, 0.28, HOOD, 0, -0.14, 0, sh);
+    const el = k.group(0, -0.28, 0, sh); k.cyl(0.058, 0.05, 0.26, FUR, 0, -0.13, 0, el); const hand = k.ball(0.07, DARK, 0, -0.29, 0, el); return { sh, el, hand }; };
+  const LA = arm(-0.34), RA = arm(0.34);
+  const mkProps = (A: { el: THREE.Group }) => {
+    const phone = k.group(0, -0.34, 0.06, A.el); k.box(0.075, 0.15, 0.01, 0x1d1d22, 0, 0, 0, 0.004, phone);
+    const banana = k.group(0, -0.34, 0.07, A.el); const bb = k.mesh(new THREE.TorusGeometry(0.1, 0.026, 8, 12, 2.0), 0xffd23a, 0, 0.05, 0, 0.01, banana); bb.rotation.set(0, Math.PI / 2, 2.2); banana.scale.setScalar(1.7);
+    const soda = k.group(0, -0.34, 0.09, A.el); k.cyl(0.05, 0.05, 0.15, 0xd6262e, 0, 0, 0, soda); k.cyl(0.052, 0.052, 0.03, 0xe8e8e8, 0, 0.07, 0, soda);
+    const pizza = k.group(0, -0.34, 0.08, A.el); const sl = k.mesh(new THREE.ConeGeometry(0.16, 0.02, 3), 0xf2c060, 0, 0, 0, 0.005, pizza); sl.rotation.x = Math.PI / 2;
+    [[0.02, 0.03], [-0.03, -0.02], [0.03, -0.05]].forEach(([x, y]) => k.cyl(0.022, 0.022, 0.012, 0xc8282e, x, 0.012, y, pizza, 10));
+    return { phone, banana, soda, pizza };
+  };
+  const PL = mkProps(LA), PR = mkProps(RA);
+  // cabeza
+  const head = k.group(0, 0.66, 0, torso); head.scale.setScalar(1.42);
+  k.ball(0.3, FUR, 0, 0.3, 0, head).scale.set(1.08, 0.98, 1);
+  [-1, 1].forEach((s) => {   // mechones de las mejillas y orejas redondas con el interior oscuro
+    const ch = k.mesh(new THREE.ConeGeometry(0.09, 0.2, 8), LIGHT, s * 0.3, 0.2, 0.02, 0.02, head); ch.rotation.z = s * 1.9;
+    const ear = k.group(s * 0.2, 0.56, -0.02, head); k.mesh(new THREE.SphereGeometry(0.1, 14, 10), FUR, 0, 0, 0, 0.02, ear).scale.set(1, 1.1, 0.45);
+    k.mesh(new THREE.SphereGeometry(0.06, 12, 8), DARK, 0, -0.005, 0.03, 0.01, ear).scale.set(1, 1.1, 0.4); ear.rotation.z = -s * 0.35;
+  });
+  const nose = k.ball(0.055, 0x1d1d22, 0, 0.24, 0.31, head); nose.scale.set(1.2, 0.85, 1);
+  const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
+  const face = new THREE.Mesh(new THREE.SphereGeometry(0.312, 24, 16, Math.PI * 0.2, Math.PI * 0.6, Math.PI * 0.24, Math.PI * 0.56), new THREE.MeshBasicMaterial({ map: ft, transparent: true }));
+  face.position.set(0, 0.3, 0); face.scale.set(1.08, 0.98, 1); head.add(face);
+  const drawFace = (mood: string, open: number, t: number) => {
+    const c = fx; c.clearRect(0, 0, 256, 256);
+    c.fillStyle = "#ece9e0"; c.beginPath(); c.ellipse(128, 188, 62, 48, 0, 0, Math.PI * 2); c.fill();            // hocico claro
+    c.fillStyle = "#ece9e0"; [[86, 56], [170, 56]].forEach(([x, y]) => { c.beginPath(); c.ellipse(x, y, 30, 14, 0, 0, Math.PI * 2); c.fill(); });   // cejas claras
+    c.fillStyle = "#2b2d33"; c.beginPath(); c.moveTo(18, 92); c.quadraticCurveTo(128, 60, 238, 92); c.quadraticCurveTo(246, 140, 196, 146); c.quadraticCurveTo(128, 120, 60, 146); c.quadraticCurveTo(10, 140, 18, 92); c.fill();   // antifaz
+    const blink = Math.sin(t * 2.3 + 1) > 0.985;
+    [[88, 108], [168, 108]].forEach(([x, y], i) => {
+      c.fillStyle = "#fff"; c.lineWidth = 5; c.strokeStyle = "#111";
+      c.beginPath(); c.ellipse(x, y, mood === "shock" ? 28 : 24, blink ? 4 : mood === "shock" ? 32 : 26, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!blink) { c.fillStyle = "#3a2a12"; c.beginPath(); c.arc(x + 2, y + 3, 12, 0, Math.PI * 2); c.fill(); c.fillStyle = "#111"; c.beginPath(); c.arc(x + 2, y + 3, 6, 0, Math.PI * 2); c.fill(); c.fillStyle = "#fff"; c.beginPath(); c.arc(x + 7, y - 3, 4, 0, Math.PI * 2); c.fill(); }
+      const a = mood === "angry" ? 14 : mood === "scared" || mood === "shock" ? -12 : mood === "smug" ? -6 : 0, sg = i ? -1 : 1;
+      c.strokeStyle = "#ece9e0"; c.lineWidth = 9; c.beginPath(); c.moveTo(x - 22, y - 38 - (a * sg) / 2); c.lineTo(x + 22, y - 38 + (a * sg) / 2); c.stroke();
+    });
+    c.strokeStyle = "#111"; c.lineWidth = 6; c.fillStyle = "#4a1a1a";
+    if (open > 0.06) { c.beginPath(); c.ellipse(128, 206, 26 - 4 * open, 6 + 22 * open, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = "#fff"; c.fillRect(118, 200 - 22 * open * 0.5, 9, 10); c.fillRect(129, 200 - 22 * open * 0.5, 9, 10); }   // dos paletas
+    else if (mood === "happy" || mood === "smug") { c.beginPath(); c.moveTo(98, 200); c.quadraticCurveTo(128, 232, 158, 200); c.stroke(); c.fillStyle = "#fff"; c.fillRect(119, 206, 8, 10); c.fillRect(129, 206, 8, 10); }
+    else { c.beginPath(); c.ellipse(128, 210, 12, mood === "shock" ? 16 : 8, 0, 0, Math.PI * 2); c.fill(); c.stroke(); }
+    c.beginPath(); c.moveTo(128, 168); c.lineTo(128, 192); c.stroke();
+    ft.needsUpdate = true;
+  };
+  const deg = (a: number) => (a * Math.PI) / 180;
+  const pose = (p: Person3D, t: number, open: number, X: number, Z: number) => {
+    const run = p.pose === "run", walk = p.pose === "walk";
+    root.position.set(X, 0, Z);
+    body.rotation.y = run || walk ? Math.PI / 2.4 : 0.15 * Math.sin(t * 0.7);
+    const r = RIG[p.pose] ?? RIG.stand;
+    const kk = p.bt < 0.32 ? Math.min(1, p.bt / 0.32) : 1;
+    if (run || walk) {
+      const cyc = run ? t * 11 : t * 6.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
+      L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1;
+      L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.3 : 0.6); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.3 : 0.6);   // rodillas siempre hacia delante
+      LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0); LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
+      body.position.y = (run ? 0.06 : 0.025) * Math.abs(Math.sin(cyc)); torso.rotation.x = run ? 0.25 : 0.05;
+    } else {
+      L.hip.rotation.set(0, 0, -0.04); R.hip.rotation.set(0, 0, 0.04); L.knee.rotation.x = R.knee.rotation.x = 0; body.position.y = p.pose === "cheer" ? 0.12 * Math.abs(Math.sin(t * 5)) : 0; torso.rotation.x = 0;
+      LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk);
+    }
+    tail.rotation.set(0.15 * Math.sin(t * 2.4), 0.35 * Math.sin(t * (run ? 9 : 3.1)), 0);   // la cola no para
+    head.rotation.z = deg(r[4]) * kk * 0.6 + 0.03 * Math.sin(t * 3); head.position.y = 0.66 + 0.008 * Math.sin(t * 2.2);
+    torso.scale.set(1, 1 + 0.012 * Math.sin(t * 2.2), 1);
+    nose.position.y = 0.24 + 0.01 * open;
+    const useL = (run || walk) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
+    (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = p.prop === n; Po[n].visible = false; });
+    drawFace(p.mood, open, t);
+  };
+  root.updateMatrixWorld(true);
+  const hgt = new THREE.Box3().setFromObject(root).max.y;
+  root.scale.setScalar(PERSON_M / hgt);
+  root.visible = false;
+  return { root, pose };
+}
+/** Personaje de humor del canal (channel.json → humor.narrator), lo fija Episode.tsx con las props del render. */
+let NARRATOR = "earl";
+export const setNarrator = (n?: string | null) => { if (n) NARRATOR = n; };
+export const NARRATORS = { earl: buildEarl3D, rocco: buildRocco3D } as const;
+const buildNarrator = (k: Kit) => (NARRATORS[NARRATOR as keyof typeof NARRATORS] ?? buildEarl3D)(k);
+
 // ------------------------------------------------------------------ «cavity» (como el Workbench de Blender del taller de ChatGPT, 11-12-2026)
 // Pasada de normales + sombreador de curvatura: aclara los cantos convexos y oscurece los huecos, así cada forma se lee con volumen.
 export const CAVITY = LOOK === "clay";   // el acabado nuevo lleva cavity; el actual sigue igual hasta que Luis elija
@@ -2269,7 +2370,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   const rRef = useRef<THREE.WebGLRenderer | null>(null);
   const pRef = useRef<Post | null>(null);
   const b = useMemo(() => (SETS[name] ?? suburb)(), [name]);
-  const e3 = useMemo(() => { const k = new Kit(); k.s = b.s; return buildEarl3D(k); }, [b]);
+  const e3 = useMemo(() => { const k = new Kit(); k.s = b.s; return buildNarrator(k); }, [b]);
   useLayoutEffect(() => () => { rRef.current?.dispose(); rRef.current = null; }, []);
   useLayoutEffect(() => {
     if (!ref.current) return;
