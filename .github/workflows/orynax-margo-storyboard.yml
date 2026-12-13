@@ -1,0 +1,45 @@
+name: ORYNAX Margo storyboard
+on:
+  workflow_dispatch:
+  push:
+    branches: [orynax/margo-the-machine-brought-a-straw]
+    paths:
+      - produccion/the-machine-brought-a-straw/**
+      - .github/workflows/orynax-margo-storyboard.yml
+permissions:
+  contents: read
+jobs:
+  storyboard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      LP_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: produccion/the-machine-brought-a-straw
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up Blender 4.3.2
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1 libgl1-mesa-dri libxrender1 libxfixes3 libxi6 libxkbcommon0
+          curl --retry 3 --fail --location --silent --show-error https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz --output "$RUNNER_TEMP/blender.tar.xz"
+          tar -xf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+      - name: Verify the script and generate the 3D storyboard
+        run: |
+          python -m pip install 'Pillow>=10,<13'
+          python produccion/the-machine-brought-a-straw/storyboard.py "$GITHUB_WORKSPACE/preview" --script-only
+          blender --background produccion/the-machine-brought-a-straw/Margo.blend --threads 2 --python-exit-code 1 --python produccion/the-machine-brought-a-straw/render.py -- "$GITHUB_WORKSPACE/preview"
+          python produccion/the-machine-brought-a-straw/storyboard.py "$GITHUB_WORKSPACE/preview"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: the-machine-brought-a-straw
+          path: |
+            preview/paralelo-guion-planos.html
+            preview/guion-y-planos.md
+            preview/hoja-de-contacto.jpg
+          if-no-files-found: error
