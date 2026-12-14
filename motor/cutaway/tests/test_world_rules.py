@@ -155,6 +155,10 @@ def test_humor_videos_do_not_reuse_sets_from_the_last_three():
     errs = [e for e in validate.validate(bad) if e.startswith("escenarios:")]
     assert any("'whitehouse'" in e for e in errs) and any("'garage'" in e for e in errs)
     assert validate.toon_sites({"scenes": [{"visual": {"bg": "toon_driveway", "beats": [{"bg": "toon_suburb_bow"}]}}]}) == {"suburb"}
+    # Luis 14-12-2026: si la historia coincide de verdad, se reutiliza, pero justificado (nunca una historia pensada para reciclar)
+    bad["set_reuse"] = {"garage": "la historia vuelve al mismo garaje porque es la casa de Earl"}
+    errs = [e for e in validate.validate(bad) if e.startswith("escenarios:")]
+    assert not any("'garage'" in e for e in errs) and any("'whitehouse'" in e for e in errs)
 
 
 def test_camera_moves_match_the_renderer_and_keep_earl_size():

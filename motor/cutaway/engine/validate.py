@@ -360,8 +360,11 @@ def _humor_set_rules(ep: dict, errs: list[str]) -> None:
             continue
         if not prev:
             continue
+        reuse = ep.get("set_reuse") or {}   # Luis, 14-12-2026: si la historia coincide de verdad (dos historias en una casa por dentro), se reutiliza
         for site in sorted(sites & prev):
-            errs.append(f"escenarios: '{site}' ya salió en {f.stem}; cada vídeo de humor lleva escenarios nuevos de su historia (Luis, 12-12-2026)")
+            if len(str(reuse.get(site, "")).strip()) >= 20:
+                continue
+            errs.append(f"escenarios: '{site}' ya salió en {f.stem}; cada vídeo de humor lleva escenarios nuevos de su historia (Luis, 12-12-2026); solo si la historia lo pide por sí misma, justifícalo en set_reuse {{sitio: por qué}}")
         seen += 1
         if seen == HUMOR_SETS_WINDOW:
             break
