@@ -1,0 +1,65 @@
+{
+  "episode_id": "2026-12-14-donut-war-01-en",
+  "title": "POV: 10 Years of Romantic War With My Wife",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.985,
+  "duration_s": 18.67,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.07
+    },
+    {
+      "id": "s2",
+      "start_s": 3.07,
+      "seconds": 4.07
+    },
+    {
+      "id": "s3",
+      "start_s": 7.13,
+      "seconds": 5.03
+    },
+    {
+      "id": "s4",
+      "start_s": 12.17,
+      "seconds": 6.5
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "POV: 10 Years of Romantic War With My Wife",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.65,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 85.5,
+      "local_moving_pct": 85.5,
+      "dead_pct": 14.5,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 22.7,
+      "composition_change_s": 3.73,
+      "hard_cuts": 2
+    },
+    "duration_s": 18.67,
+    "lufs": -14.0,
+    "size_mb": 6.7
+  },
+  "audio_sync": {
+    "cuts": 3,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 51
+  }
+}

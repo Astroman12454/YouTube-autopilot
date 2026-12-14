@@ -1,0 +1,11 @@
+{"ts": "2026-12-14T13:28:52", "event": "episode_valid", "episode": "2026-12-14-donut-war-01-en", "scenes": 4, "words": 65}
+{"ts": "2026-12-14T13:28:52", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-14T13:28:59", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-14T13:28:59", "event": "voice_pauses", "before_s": 18.34, "after_s": 17.59, "removed_s": 0.75, "longest_gap_s": 0.16}
+{"ts": "2026-12-14T13:29:00", "event": "voice_paced", "raw_s": 18.34, "tight_s": 17.59, "tempo": 1.0, "wps": 3.7}
+{"ts": "2026-12-14T13:29:10", "event": "subtitles_forced", "match": 0.985, "words": 65}
+{"ts": "2026-12-14T13:29:10", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-14T13:29:10", "event": "timeline", "method": "forced", "duration_s": 18.67, "cuts": [3.07, 7.13, 12.17]}
+{"ts": "2026-12-14T13:29:11", "event": "sfx_done"}
+{"ts": "2026-12-14T13:41:03", "event": "render_done", "seconds": 712.4}
+{"ts": "2026-12-14T13:41:48", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 85.5, "local_moving_pct": 85.5, "dead_pct": 14.5, "longest_dead_s": 0.03, "moving_area_pct": 22.7, "composition_change_s": 3.73, "hard_cuts": 2}, "duration_s": 18.67, "lufs": -14.0, "size_mb": 6.7}
