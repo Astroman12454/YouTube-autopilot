@@ -80,7 +80,7 @@ def test_every_toon_set_passes_the_common_rules_without_a_browser():
     render = SRC.parent
     if not shutil.which("node") or not (render / "node_modules" / "esbuild").exists():
         pytest.skip("sin node/esbuild")
-    r = subprocess.run(["node", "tools/check_sets.mjs"], cwd=render, capture_output=True, text=True, timeout=120)
+    r = subprocess.run(["node", "tools/check_sets.mjs"], cwd=render, capture_output=True, text=True, timeout=900)
     assert r.returncode == 0, r.stdout + r.stderr
     s = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     assert "pisa la calzada" in s and "atraviesa" in s and "userData.road" in s

@@ -144,6 +144,12 @@ const BG: Record<string, [string, string]> = {
   toon_curb_cops: ["#0b1430", "#2a3a6a"],
   toon_attic: ["#7a5a36", "#b08a5a"],
   toon_attic_plate: ["#7a5a36", "#b08a5a"],
+  toon_saucerlot: ["#0b1430", "#2a3a6a"],
+  toon_saucerlot_film: ["#0b1430", "#2a3a6a"],
+  toon_saucerlot_owner: ["#0b1430", "#2a3a6a"],
+  toon_stash: ["#6a7484", "#9aa8b8"],
+  toon_stash_tax: ["#6a7484", "#9aa8b8"],
+  toon_stash_raid: ["#6a7484", "#9aa8b8"],
   toon_lot_swat: ["#7ec4f0", "#d7efff"],
   toon_garage: ["#7ec4f0", "#d7efff"],
   toon_garage_captcha: ["#7ec4f0", "#d7efff"],
@@ -160,7 +166,7 @@ const BG: Record<string, [string, string]> = {
 };
 
 const Background: React.FC<{ bg: string; ground: boolean; t: number; uid: string }> = ({ bg, ground, t, uid }) => {
-  const [a, b] = BG[bg] ?? BG.navy;
+  const [a, b] = BG[bg] ?? (bg.startsWith("toon_") ? ["#7ec4f0", "#d7efff"] : BG.navy);   // escenarios del kit (KitSets.ts): mismo degradado que los 3D
   return <g>
     <defs>
       <linearGradient id={`${uid}-bg`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={a} /><stop offset={ground ? 0.62 : 1} stopColor={b} /></linearGradient>

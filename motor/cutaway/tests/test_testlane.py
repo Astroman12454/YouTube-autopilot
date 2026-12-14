@@ -140,3 +140,13 @@ def test_buffer_failure_only_republishes(monkeypatch, tmp_path):
     assert T.fail(_now(13), "e", why, now=_now(12))["action"] == "republish"
     assert T.fail(_now(13), "e", why, now=_now(12)) == {"action": "none", "giveup": True}
     assert T.fail(_now(15), "e", "Buffer lleno (9 programadas de 10) hasta que caducó el hueco", now=_now(16))["giveup"]
+
+
+def test_kit_places_registered_and_described():
+    """Kit de escenarios (Luis, 14-12-2026): cada sitio del catálogo existe como fondo y la IA de las pruebas lo ve con su descripción."""
+    spec = json.loads((T.ROOT / "cutaway" / "spec.json").read_text(encoding="utf-8"))
+    kit = T._kit_places()
+    assert len(kit) >= 60
+    assert all(k in spec["info_backgrounds"] for k in kit)
+    txt = T._sets_text()
+    assert "toon_classroom" in txt and "school classroom" in txt
