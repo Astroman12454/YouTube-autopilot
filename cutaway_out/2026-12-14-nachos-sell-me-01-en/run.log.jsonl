@@ -1,0 +1,13 @@
+{"ts": "2026-12-14T20:16:54", "event": "episode_valid", "episode": "2026-12-14-nachos-sell-me-01-en", "scenes": 6, "words": 70}
+{"ts": "2026-12-14T20:16:54", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-14T20:17:03", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-14T20:17:03", "event": "voice_pauses", "before_s": 24.66, "after_s": 22.61, "removed_s": 2.05, "longest_gap_s": 0.22}
+{"ts": "2026-12-14T20:17:03", "event": "voice_paced", "raw_s": 24.66, "tight_s": 22.61, "tempo": 1.001, "wps": 3.1}
+{"ts": "2026-12-14T20:17:10", "event": "subtitles_forced", "match": 0.971, "words": 70}
+{"ts": "2026-12-14T20:17:10", "event": "voice_acted", "duration_s": 23.0}
+{"ts": "2026-12-14T20:17:10", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-14T20:17:10", "event": "timeline", "method": "forced", "duration_s": 24.17, "cuts": [3.87, 6.7, 9.77, 14.17, 17.9]}
+{"ts": "2026-12-14T20:17:10", "event": "sfx_done"}
+{"ts": "2026-12-14T20:17:10", "event": "payoff", "at": [14.17]}
+{"ts": "2026-12-14T20:31:04", "event": "render_done", "seconds": 833.8}
+{"ts": "2026-12-14T20:31:55", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 72.2, "local_moving_pct": 72.1, "dead_pct": 27.8, "longest_dead_s": 0.03, "moving_area_pct": 17.7, "composition_change_s": 2.68, "hard_cuts": 3}, "duration_s": 24.17, "lufs": -14.2, "size_mb": 12.1}

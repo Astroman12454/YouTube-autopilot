@@ -1,0 +1,89 @@
+{
+  "episode_id": "2026-12-14-nachos-sell-me-01-en",
+  "title": "I Paid $19 for Stadium Nachos",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.971,
+  "duration_s": 24.17,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.87
+    },
+    {
+      "id": "s2",
+      "start_s": 3.87,
+      "seconds": 2.83
+    },
+    {
+      "id": "s3",
+      "start_s": 6.7,
+      "seconds": 3.07
+    },
+    {
+      "id": "s4",
+      "start_s": 9.77,
+      "seconds": 4.4
+    },
+    {
+      "id": "s5",
+      "start_s": 14.17,
+      "seconds": 3.73
+    },
+    {
+      "id": "s6",
+      "start_s": 17.9,
+      "seconds": 6.27
+    }
+  ],
+  "sources": [
+    {
+      "id": "smith",
+      "title": "Smithsonian Magazine — The History of Baseball Stadium Nachos",
+      "url": "https://www.smithsonianmag.com/arts-culture/the-history-of-baseball-stadium-nachos-53046650/"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "bringing his version of the dish to the concession stand in 1976 at a Texas Rangers baseball game in Arlington, Texas.",
+      "source_ids": [
+        "smith"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "I Paid $19 for Stadium Nachos",
+    "hashtags": [
+      "#Comedy",
+      "#Animation"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 72.2,
+      "local_moving_pct": 72.1,
+      "dead_pct": 27.8,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 17.7,
+      "composition_change_s": 2.68,
+      "hard_cuts": 3
+    },
+    "duration_s": 24.17,
+    "lufs": -14.2,
+    "size_mb": 12.1
+  },
+  "audio_sync": {
+    "cuts": 5,
+    "on_beat_pct": 80.0,
+    "median_offset_ms": 69
+  }
+}
