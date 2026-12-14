@@ -61,7 +61,12 @@ jobs:
       - name: ¿Toca prueba?
         id: d
         if: inputs.episode == ''
+        env:
+          HAS_KEY: ${{ secrets.GEMINI_API_KEY_PRUEBAS != '' }}
         run: |
+          # 14-12-2026: la voz gratis de Gemini da ~10 peticiones al día; con la misma clave las pruebas dejaban sin voz a los vídeos
+          # de verdad. Sin su propia clave (secreto GEMINI_API_KEY_PRUEBAS, otro proyecto de Google) no se hace ninguna prueba.
+          [ "$HAS_KEY" = "true" ] || { echo "falta el secreto GEMINI_API_KEY_PRUEBAS: no hay pruebas"; echo "slot=" >> "$GITHUB_OUTPUT"; exit 0; }
           [ -f PAUSA_PRUEBAS ] && [ -z "${{ inputs.slot }}" ] && { echo "pruebas en pausa (a mano con slot sí se puede)"; echo "slot=" >> "$GITHUB_OUTPUT"; exit 0; }
           pip install -q pyyaml numpy
           if [ -n "${{ inputs.slot }}" ]; then
@@ -81,7 +86,7 @@ jobs:
         if: steps.d.outputs.slot != ''
         env:
           NAVE_DIR: ${{ github.workspace }}/nave_src
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_PRUEBAS }}   # todo Gemini de las pruebas con su clave propia
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
@@ -121,6 +126,7 @@ jobs:
       episode: ${{ needs.write.outputs.episode }}
       ref: ${{ needs.write.outputs.sha }}
       voice: gemini   # sin voz de reserva: una prueba nunca sale con peor voz
+      key: pruebas    # clave de Gemini propia de las pruebas: nunca gastan la cuota de voz de los vídeos de verdad
     secrets: inherit
 
   gate:
@@ -141,7 +147,7 @@ jobs:
         id: g
         env:
           GH_TOKEN: ${{ github.token }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_PRUEBAS }}   # todo Gemini de las pruebas con su clave propia
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: |
           ID="$(basename "${{ needs.write.outputs.episode }}" .json)"; R="${{ github.repository }}"
