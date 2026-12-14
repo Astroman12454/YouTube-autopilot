@@ -274,6 +274,8 @@ def previous_videos(ep_id: str, n: int = VARIETY_MAX_RUN) -> list[dict]:
             e = json.loads(f.read_text())
         except ValueError:
             continue
+        if e.get("lane") == "test":   # los vídeos de prueba (solo IG/TikTok) no cuentan para la variedad de los de verdad
+            continue
         out.append({"id": f.stem, "style": e.get("style", "cutaway"), "pillar": e.get("pillar")})
         if len(out) == n:
             break
@@ -286,7 +288,7 @@ def _variety_rules(ep: dict, errs: list[str]) -> None:
     eid = str(ep.get("episode_id", ""))
     if eid[:10] < VARIETY_FROM:
         return
-    prev = previous_videos(eid)
+    prev = [] if ep.get("lane") == "test" else previous_videos(eid)   # pruebas: su variedad la pone el experimento en exploración
     # excepción solo con permiso expreso de Luis para ESTE vídeo (p. ej. 11-12-2026: tercer humor seguido, el de las propinas)
     luis_ok = isinstance(ep.get("variety_exception"), str) and "Luis" in ep["variety_exception"] and len(ep["variety_exception"]) >= 20
     if len(prev) == VARIETY_MAX_RUN and not luis_ok:

@@ -1,6 +1,7 @@
 """Pruebas automáticas (encargo de Luis, 14-12-2026): 13:00, 15:00 y 17:00 de Madrid, margen para el retraso de los crons,
 la que llega tarde sale en cuanto esté, ideas de la nave sin repetir, Buffer gratis con sitio y guion filtrado por el validador."""
 import json
+from pathlib import Path
 from datetime import date, datetime, timedelta
 
 from cutaway.engine import testlane as T
@@ -150,3 +151,14 @@ def test_kit_places_registered_and_described():
     assert all(k in spec["info_backgrounds"] for k in kit)
     txt = T._sets_text()
     assert "toon_classroom" in txt and "school classroom" in txt
+
+
+def test_test_videos_do_not_break_variety_of_real_ones(monkeypatch, tmp_path):
+    """14-12-2026: dos pruebas seguidas (y su arreglo) dejaban inválidos los episodios de verdad por «3 seguidos del mismo estilo»."""
+    from cutaway.engine import validate as V
+    root = tmp_path / "episodes"; root.mkdir()
+    for i in range(3):
+        (root / f"2026-12-14-t{i}-01-en.json").write_text(json.dumps({"lane": "test", "style": "infographic", "pillar": "comedy"}))
+    real = Path(V.__file__).resolve()
+    monkeypatch.setattr(V, "Path", lambda *a: tmp_path / "x" / "y" / "z.py" if a and str(a[0]) == str(real) else Path(*a))
+    assert V.previous_videos("2026-12-15-real-01-en") == []
