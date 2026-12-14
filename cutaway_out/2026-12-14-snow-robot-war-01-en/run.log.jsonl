@@ -1,0 +1,13 @@
+{"ts": "2026-12-14T18:06:43", "event": "episode_valid", "episode": "2026-12-14-snow-robot-war-01-en", "scenes": 6, "words": 80}
+{"ts": "2026-12-14T18:06:43", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-14T18:06:52", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-14T18:06:52", "event": "voice_pauses", "before_s": 24.83, "after_s": 21.64, "removed_s": 3.19, "longest_gap_s": 0.2}
+{"ts": "2026-12-14T18:06:52", "event": "voice_paced", "raw_s": 24.83, "tight_s": 21.64, "tempo": 1.0, "wps": 3.7}
+{"ts": "2026-12-14T18:07:00", "event": "subtitles_forced", "match": 1.0, "words": 80}
+{"ts": "2026-12-14T18:07:00", "event": "voice_acted", "duration_s": 21.91}
+{"ts": "2026-12-14T18:07:00", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-14T18:07:00", "event": "timeline", "method": "forced", "duration_s": 23.07, "cuts": [6.03, 9.77, 12.0, 15.93, 19.37]}
+{"ts": "2026-12-14T18:07:01", "event": "sfx_done"}
+{"ts": "2026-12-14T18:07:01", "event": "payoff", "at": [19.37]}
+{"ts": "2026-12-14T18:16:34", "event": "render_done", "seconds": 573.2}
+{"ts": "2026-12-14T18:17:18", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 72.4, "local_moving_pct": 71.3, "dead_pct": 27.6, "longest_dead_s": 0.1, "moving_area_pct": 17.7, "composition_change_s": 2.88, "hard_cuts": 1}, "duration_s": 23.07, "lufs": -14.2, "size_mb": 8.7}

@@ -1,0 +1,89 @@
+{
+  "episode_id": "2026-12-14-snow-robot-war-01-en",
+  "title": "Can My Snow Robot Beat My Neighbor?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 23.07,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 6.03
+    },
+    {
+      "id": "s2",
+      "start_s": 6.03,
+      "seconds": 3.73
+    },
+    {
+      "id": "s3",
+      "start_s": 9.77,
+      "seconds": 2.23
+    },
+    {
+      "id": "s4",
+      "start_s": 12.0,
+      "seconds": 3.93
+    },
+    {
+      "id": "s5",
+      "start_s": 15.93,
+      "seconds": 3.43
+    },
+    {
+      "id": "s6",
+      "start_s": 19.37,
+      "seconds": 3.7
+    }
+  ],
+  "sources": [
+    {
+      "id": "npr",
+      "title": "NPR — Snowball Ban Overturned In Colorado Town After Request From 9-Year-Old Boy (4 Dec 2018)",
+      "url": "https://www.npr.org/2018/12/04/673282587/snowball-ban-overturned-in-colorado-town-after-request-from-boy-9"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "because of the nearly 100-year-old ban, which classified snowballs as a type of missile",
+      "source_ids": [
+        "npr"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "Can My Snow Robot Beat My Neighbor?",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 2.35,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 72.4,
+      "local_moving_pct": 71.3,
+      "dead_pct": 27.6,
+      "longest_dead_s": 0.1,
+      "moving_area_pct": 17.7,
+      "composition_change_s": 2.88,
+      "hard_cuts": 1
+    },
+    "duration_s": 23.07,
+    "lufs": -14.2,
+    "size_mb": 8.7
+  },
+  "audio_sync": {
+    "cuts": 5,
+    "on_beat_pct": 60.0,
+    "median_offset_ms": 77
+  }
+}
