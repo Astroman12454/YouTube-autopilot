@@ -9,6 +9,9 @@ Responde a Luis en español. Proyecto: Shorts verticales de HUMOR en 3D con Rocc
 - Flujos: `motor-render.yml` (render), `motor-publish.yml` (Buffer de ORYNAX), `motor-sync.yml` (actualizar motor). Lanzar renders
   desde `motor/` con `bash scripts/dev/launch_render.sh episodes/<id>.json` (tests + hoja de planos + preflight).
 - El motor antiguo (`video_engine/` de la raíz) queda como estaba; los vídeos nuevos de humor van por `motor/`.
+- **Confirmar que cada vídeo salió (13-12-2026):** después de la hora de salida, `motor-buffer-status.yml` (input `episode`, solo lectura)
+  da por red `status` (`sent`) y `externalLink`; las producciones lo lanzan con una comprobación `send_later` unos minutos después de la hora,
+  pasan el episodio a `published` en `_produced.json` con los enlaces y se los mandan a Luis. Borrar lo programado: `motor-buffer-delete.yml`.
 - **Reparto (Luis, 13-12-2026): Claude PRODUCE ORYNAX** (idea, episodio, escenarios, render, QA, publicación, aviso a Luis), igual que
   Mayday Atlas; ChatGPT solo PROPONE ideas y guiones en la nave (`guiones/propuestos/orynax/`). Arranque: un vídeo de prueba para Luis
   y, cuando lo apruebe, 3 vídeos al día con producciones programadas y aprobación por defecto. Normas del humor: las del motor
