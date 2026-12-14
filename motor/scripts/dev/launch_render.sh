@@ -15,5 +15,12 @@ git diff --quiet && git diff --cached --quiet || { echo "Hay cambios sin commit:
 # Repo y flujo según el canal: Mayday Atlas (cutaway-render.yml) u otro canal con el motor común en motor/ (motor-render.yml)
 REPO=$(git remote get-url origin | sed -E 's#(https://|git@)github.com[:/]##; s#\.git$##; s#^.*/git/##')
 WF=cutaway-render.yml; [ -f MOTOR_VERSION ] && WF=motor-render.yml
+# 14-12-2026: con --slot HH:MM la producción sigue sola en GitHub (auto-produce.yml): el mismo render, QA, Buffer y aviso
+SLOT=""; [ "${2:-}" = "--slot" ] && SLOT="${3:?falta la hora: --slot HH:MM}"
+AP=auto-produce.yml; [ -f MOTOR_VERSION ] && AP=motor-auto-produce.yml
+if [ -n "$SLOT" ]; then
+  gh api -X POST "repos/$REPO/actions/workflows/$AP/dispatches" -f ref=main -f "inputs[episode]=$ep" -f "inputs[slot]=$SLOT" -f "inputs[sha]=$(git rev-parse HEAD)"
+  sleep 5; gh run list -R "$REPO" -w "$AP" -L 1 --json databaseId,status,url; exit 0
+fi
 gh api -X POST "repos/$REPO/actions/workflows/$WF/dispatches" -f ref=main -f "inputs[episode]=$ep"
 sleep 5; gh run list -R "$REPO" -w "$WF" -L 1 --json databaseId,status

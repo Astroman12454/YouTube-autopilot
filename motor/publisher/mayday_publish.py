@@ -69,14 +69,33 @@ def direct_youtube(a, rel, due_at, buffer_error=None):
     return r
 
 
-def publish_one(p, a, rel, video_url, ids, key, due_at):
-    """Una red. YouTube: Buffer primero y, si falla (límite diario, error), subida directa (--youtube-via auto)."""
+def cover_url(video_url: str, cover_s) -> str | None:
+    """Portada como imagen sin subir nada: Cloudinary saca el fotograma del vídeo ya subido (so_<segundos>, .jpg)."""
+    if cover_s is None or "/video/upload/" not in video_url:
+        return None
+    base, ext = video_url.rsplit(".", 1)
+    return base.replace("/video/upload/", f"/video/upload/so_{float(cover_s):.2f}/", 1) + ".jpg" if ext.lower() == "mp4" else None
+
+
+def publish_one(p, a, rel, video_url, ids, key, due_at, cover_s=None):
+    """Una red. YouTube: Buffer primero y, si falla (límite diario, error), subida directa (--youtube-via auto).
+    Portada (14-12-2026): el fotograma con el título en grande. Si Buffer la rechazara, se publica igual SIN portada:
+    la portada nunca puede impedir que el vídeo salga."""
     if p == "youtube" and a.youtube_via == "direct":
         return direct_youtube(a, rel, due_at)
-    q = video_post_query(p, rel[p], video_url, ids[p], save_to_draft=a.mode == "draft", share_now=a.mode == "now",
-                         due_at=due_at, category=str(rel["youtube"].get("category", "27")))
+    kw = dict(save_to_draft=a.mode == "draft", share_now=a.mode == "now", due_at=due_at, category=str(rel["youtube"].get("category", "27")))
+    thumb = dict(thumb_ms=None if cover_s is None else round(float(cover_s) * 1000), thumb_url=cover_url(video_url, cover_s))
     try:
-        return {"ok": True, "via": "buffer", "post_id": graphql(q, key)}
+        if cover_s is not None:
+            try:
+                return {"ok": True, "via": "buffer", "post_id": graphql(video_post_query(p, rel[p], video_url, ids[p], **kw, **thumb), key),
+                        "cover_s": cover_s}
+            except Exception as err:   # noqa: BLE001
+                print(p, "portada rechazada por Buffer, se publica sin ella:", err)
+        r = {"ok": True, "via": "buffer", "post_id": graphql(video_post_query(p, rel[p], video_url, ids[p], **kw), key)}
+        if cover_s is not None:
+            r["warning"] = "sin portada (Buffer la rechazó)"
+        return r
     except Exception as err:   # noqa: BLE001 — una red no debe tumbar las otras
         if p == "youtube" and a.youtube_via == "auto":
             return direct_youtube(a, rel, due_at, buffer_error=str(err))
@@ -117,7 +136,7 @@ def main():
     if bad or not nets:
         ap.error(f"--networks no válido: {a.networks}")
     for p in nets:
-        out["posts"][p] = publish_one(p, a, rel, up["secure_url"], ids, key, due_at)
+        out["posts"][p] = publish_one(p, a, rel, up["secure_url"], ids, key, due_at, cover_s=man.get("cover_s"))
         r = out["posts"][p]
         print(p, ("OK" + (f" (directo: {r.get('url')})" if r.get("via") == "direct" else "") + (f" — AVISO: {r['warning']}" if r.get("warning") else ""))
               if r["ok"] else "ERROR: " + r["error"])

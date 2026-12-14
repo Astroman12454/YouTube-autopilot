@@ -1,0 +1,142 @@
+name: Motor - Producción automática (render → QA → Buffer)
+
+# Luis, 14-12-2026: «que GitHub asuma mucho más trabajo», sin perder NADA de calidad de vídeo ni de audio.
+# Lo lanza scripts/dev/launch_render.sh <episodio> --slot HH:MM DESPUÉS de las mismas comprobaciones de siempre
+# (pruebas, hoja de planos aprobada y preflight). Aquí no hay IA ni atajos:
+#   1. vuelve a comprobar que la hoja de planos aprobada es de ESTA versión del episodio
+#   2. el MISMO render de siempre (cutaway-render.yml, reutilizado tal cual: misma voz, música, mezcla y QA)
+#   3. si el QA no pasó → no se publica nada y se avisa
+#   4. la MISMA publicación de siempre (mayday-publish.yml, youtube_via=auto) para la hora de salida
+#   5. lo apunta en episodes/_produced.json y avisa a Luis (ntfy/Telegram si están los secretos)
+# La confirmación de que salió la hace auto-confirm.yml después de la hora.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "episodes/<id>.json"
+        required: true
+      slot:
+        description: "hora de salida en Madrid (HH:MM, p. ej. 19:00; 00:00 = medianoche siguiente)"
+        required: true
+      sha:
+        description: "commit aprobado (lo pone launch_render.sh): se renderiza EXACTAMENTE ese código"
+        required: true
+
+defaults:
+  run:
+    working-directory: motor
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hoja de planos aprobada para esta versión
+        run: |
+          pip install -q pyyaml numpy
+          python -m cutaway.engine.shotsheet "${{ inputs.episode }}" --check
+      - name: Hora de salida válida
+        run: python publisher/auto_produce.py slot "${{ inputs.slot }}"
+
+  render:
+    needs: check
+    uses: ./.github/workflows/motor-render.yml
+    with:
+      episode: ${{ inputs.episode }}
+      ref: ${{ inputs.sha }}
+    secrets: inherit
+
+  gate:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ok: ${{ steps.qa.outputs.ok }}
+      msg: ${{ steps.qa.outputs.msg }}
+      minutes: ${{ steps.slot.outputs.minutes }}
+      mode: ${{ steps.slot.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leer el control de calidad del render
+        id: qa
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ID="$(basename "${{ inputs.episode }}" .json)"
+          gh api "repos/${{ github.repository }}/contents/cutaway_out/$ID/manifest.json?ref=renders" -H "Accept: application/vnd.github.raw" > /tmp/manifest.json || echo '{}' > /tmp/manifest.json
+          python publisher/auto_produce.py gate /tmp/manifest.json
+      - name: Minutos hasta la salida
+        id: slot
+        run: python publisher/auto_produce.py slot "${{ inputs.slot }}"
+      - name: Aviso si el QA no pasó (no se publica)
+        if: steps.qa.outputs.ok != 'true'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          ID="$(basename "${{ inputs.episode }}" .json)"
+          python publisher/auto_produce.py notify "NO se publica $ID" "${{ steps.qa.outputs.msg }}" \
+            --url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          exit 1
+
+  publish:
+    needs: gate
+    if: needs.gate.outputs.ok == 'true'
+    uses: ./.github/workflows/motor-publish.yml
+    with:
+      episode: ${{ inputs.episode }}
+      mode: ${{ needs.gate.outputs.mode }}
+      delay_minutes: ${{ needs.gate.outputs.minutes }}
+      youtube_via: auto
+      confirm: PUBLICAR
+    secrets: inherit
+
+  record:
+    needs: [gate, publish]
+    if: always() && needs.gate.outputs.ok == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apuntar en _produced.json y avisar a Luis
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -e
+          EP="${{ inputs.episode }}"; ID="$(basename "$EP" .json)"; R="${{ github.repository }}"
+          raw() { gh api "repos/$R/contents/cutaway_out/$ID/$1?ref=renders" -H "Accept: application/vnd.github.raw"; }
+          raw manifest.json > /tmp/manifest.json
+          if ! raw published.json > /tmp/published.json || [ "${{ needs.publish.result }}" != "success" ]; then
+            python publisher/auto_produce.py notify "FALLÓ la programación de $ID" \
+              "El render está bien pero Buffer/YouTube no lo programó. Hay que revisarlo." --url "https://github.com/$R/actions/runs/${{ github.run_id }}"
+            exit 1
+          fi
+          git config user.name "motor-bot"; git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin main
+            python publisher/auto_produce.py record --episode "$EP" --manifest /tmp/manifest.json --published /tmp/published.json \
+              --slot "${{ inputs.slot }}" --render-run "${{ github.run_id }}" --publish-run "${{ github.run_id }}" --mode "${{ needs.gate.outputs.mode }}"
+            git add episodes/_produced.json
+            git diff --cached --quiet && break
+            git commit -qm "programado: $ID (${{ inputs.slot }}, producción automática)"
+            git push -q origin HEAD:main && break
+            git reset -q --hard HEAD~1; sleep $((i * 7))
+          done
+          TITLE=$(python -c "import json;print(json.load(open('/tmp/manifest.json')).get('title','$ID'))")
+          python publisher/auto_produce.py notify "$TITLE · sale a las ${{ inputs.slot }}" \
+            "${{ needs.gate.outputs.msg }}. Si no quieres que salga, dilo antes de esa hora (o lanza buffer-delete-posts.yml)." \
+            --url "https://github.com/$R/blob/renders/cutaway_out/$ID/final.mp4"
+          echo "- $TITLE · sale a las ${{ inputs.slot }} · [vídeo](https://github.com/$R/blob/renders/cutaway_out/$ID/final.mp4)" >> "$GITHUB_STEP_SUMMARY"

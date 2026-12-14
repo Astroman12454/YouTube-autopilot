@@ -13,6 +13,18 @@ on:
       voice:
         description: "Voz: auto (Gemini y, si falla, Kokoro) | gemini | kokoro"
         default: auto
+  # 14-12-2026: también lo llama auto-produce.yml (producción automática tras el guion): el MISMO render, sin copias
+  workflow_call:
+    inputs:
+      episode:
+        type: string
+        required: true
+      voice:
+        type: string
+        default: auto
+      ref:   # commit exacto aprobado (hoja de planos y preflight): otra producción puede haber tocado el motor después
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -35,11 +47,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
+          ref: ${{ inputs.ref }}
 
       - name: Episodios a renderizar
         id: pick
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ -n "${{ inputs.episode }}" ]; then
             echo "list=${{ inputs.episode }}" >> "$GITHUB_OUTPUT"
           else
             L=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'motor/episodes/*.json' | sed 's#^motor/##' | tr '\n' ' ')

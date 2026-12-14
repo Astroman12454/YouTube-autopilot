@@ -350,14 +350,19 @@ def _humor_set_rules(ep: dict, errs: list[str]) -> None:
     root = Path(__file__).resolve().parents[2] / "episodes"
     if eid[:10] < HUMOR_SETS_FROM or not sites or eid in _published_ids(root):   # lo ya publicado es historia
         return
+    if ep.get("lane") == "test":   # carril de prueba (Luis, 14-12-2026): solo IG/TikTok, lo escribe una IA gratuita con los escenarios ya hechos
+        return
     seen = 0
     for f in sorted(root.glob("20*.json"), reverse=True):
         if f.stem >= eid or _case_key(f.stem) == _case_key(eid):
             continue
         try:
-            prev = toon_sites(json.loads(f.read_text()))
+            pj = json.loads(f.read_text())
         except ValueError:
             continue
+        if pj.get("lane") == "test":   # los vídeos de prueba no cuentan para los escenarios de los vídeos de verdad
+            continue
+        prev = toon_sites(pj)
         if not prev:
             continue
         reuse = ep.get("set_reuse") or {}   # Luis, 14-12-2026: si la historia coincide de verdad (dos historias en una casa por dentro), se reutiliza

@@ -64,7 +64,7 @@ def rel(**kw):
 
 @pytest.fixture
 def prev_is_a(monkeypatch):
-    monkeypatch.setattr(rr, "previous_set", lambda rid: "A")
+    monkeypatch.setattr(rr, "previous_set", lambda rid, lane=None: "A")
 
 
 def test_good_release_passes(prev_is_a):

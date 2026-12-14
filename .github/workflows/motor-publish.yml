@@ -25,6 +25,16 @@ on:
       confirm:
         description: "escribe PUBLICAR para confirmar"
         required: true
+  # 14-12-2026: también lo llama auto-produce.yml, solo después de un render con el QA superado
+  workflow_call:
+    inputs:
+      episode: {type: string, required: true}
+      mode: {type: string, required: true}
+      delay_minutes: {type: string, required: false, default: "110"}
+      networks: {type: string, required: false, default: "instagram,tiktok,youtube"}
+      youtube_via: {type: string, required: false, default: "auto"}
+      confirm: {type: string, required: true}
+      ref: {type: string, required: false, default: ""}   # commit con la ficha (el carril de prueba la sube después de empezar)
 permissions:
   contents: write
 concurrency:
@@ -39,6 +49,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
       - name: Comprobar confirmación
         run: test "${{ inputs.confirm }}" = "PUBLICAR" || { echo "Falta escribir PUBLICAR"; exit 1; }
       - name: Traer el render

@@ -1,0 +1,70 @@
+name: Motor - Confirmar que los vídeos salieron
+
+# 14-12-2026: antes lo hacía Claude con una comprobación programada después de cada salida. Ahora GitHub, cada 30 min:
+# los episodios "scheduled" cuya hora pasó → estado en Buffer (solo lectura) → "published" con los enlaces y aviso a Luis.
+on:
+  schedule:
+    - cron: "20 7,17,22 * * *"
+    - cron: "50 19 * * *"
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: motor
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-confirm
+  cancel-in-progress: false
+
+jobs:
+  confirm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pendientes de confirmar
+        id: due
+        run: python publisher/auto_produce.py due
+      - name: Estado en Buffer, _produced.json y aviso
+        if: steps.due.outputs.list != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -e
+          R="${{ github.repository }}"
+          git config user.name "motor-bot"; git config user.email "actions@users.noreply.github.com"
+          for ID in ${{ steps.due.outputs.list }}; do
+            gh api "repos/$R/contents/cutaway_out/$ID/published.json?ref=renders" -H "Accept: application/vnd.github.raw" > /tmp/pub.json || continue
+            python3 - /tmp/pub.json /tmp/st.json <<'PY'
+          import json, os, sys
+          sys.path.insert(0, "publisher")
+          from buffer_post_status import status
+          pub = json.load(open(sys.argv[1])); key = os.environ["BUFFER_API_KEY"].strip(); out = {}
+          for net, p in (pub.get("posts") or {}).items():
+              out[net] = (status(p["post_id"], key) or {}) if p.get("post_id") else {"via": p.get("via"), "externalLink": p.get("url")}
+          json.dump(out, open(sys.argv[2], "w"))
+          print(json.dumps(out)[:600])
+          PY
+            for i in 1 2 3 4 5; do
+              git pull -q --rebase origin main
+              python publisher/auto_produce.py confirm "$ID" /tmp/st.json > /tmp/c.txt
+              git add episodes/_produced.json
+              git diff --cached --quiet && break
+              git commit -qm "estado de salida: $ID"
+              git push -q origin HEAD:main && break
+              git reset -q --hard HEAD~1; sleep $((i * 7))
+            done
+            if grep -q "sent=true" /tmp/c.txt; then
+              LINKS=$(python3 -c "import json;print(' '.join(f'{n}: {s.get(\"externalLink\")}' for n,s in json.load(open('/tmp/st.json')).items()))")
+              python publisher/auto_produce.py notify "publicado $ID" "$LINKS"
+            elif grep -q "failed=true" /tmp/c.txt; then
+              python publisher/auto_produce.py notify "FALLÓ la salida de $ID" "$(head -c 600 /tmp/st.json)"
+            fi
+          done

@@ -44,7 +44,14 @@ def _order() -> list[str]:
         return []
 
 
-def previous_set(rid: str) -> str | None:
+def _lane(rid: str) -> str:
+    try:
+        return json.loads((EP_DIR / f"{rid}.json").read_text(encoding="utf-8")).get("lane") or "main"
+    except (OSError, ValueError):
+        return "main"
+
+
+def previous_set(rid: str, lane: str | None = None) -> str | None:
     """Conjunto de la ficha anterior que tenga hashtag_set; None si no hay. Anterior = antes en _produced.json
     (si el episodio está ahí) o, si no, por orden de id. Partes del mismo caso: se saltan."""
     order = _order()
@@ -53,8 +60,9 @@ def previous_set(rid: str) -> str | None:
         earlier = [o for o in order[:order.index(rid)] if o in have]
     else:
         earlier = sorted(o for o in have if o < rid)
+    lane = lane or _lane(rid)   # los vídeos de prueba alternan entre ellos; no cambian la alternancia de los de verdad
     for oid in reversed(earlier):
-        if _case(oid) == _case(rid):
+        if _case(oid) == _case(rid) or _lane(oid) != lane:
             continue
         s = json.loads(have[oid].read_text(encoding="utf-8")).get("hashtag_set")
         if s:
@@ -101,7 +109,7 @@ def check(rid: str, rel: dict, ep: dict | None = None) -> list[str]:
     if s not in sets:
         errs.append(f"hashtag_set: {' o '.join(sets)} (alternando con la ficha anterior)")
     else:
-        prev = previous_set(rid)
+        prev = previous_set(rid, (ep or {}).get("lane") or None)
         if prev == s:
             errs.append(f"hashtag_set: la ficha anterior ya usó el conjunto {s}; toca el otro")
         other = [t for k, v in sets.items() if k != s for t in v if t not in sets[s]]
