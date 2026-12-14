@@ -257,8 +257,7 @@
      "how": "El personaje y extras del escenario que reaccionan (vecinos, público, empleados), sin voz propia."
     },
     "secondary": {
-     "how": "Personaje secundario fijo con voz propia que le lleva la contraria (el vecino que le molesta); diálogo entre los dos.",
-     "ready": false
+     "how": "Personaje secundario fijo con voz propia (channel.json → humor.secondary; Earl: Gary, el vecino perfecto que le denuncia, voz Iapetus) que le lleva la contraria; diálogo entre los dos. Las escenas que dice él llevan \"speaker\": \"secondary\" y en sus beats sale con el gráfico {\"type\": \"mascot\", \"who\": \"secondary\", \"x\": 0.7, \"pose\", \"mood\", \"prop\": clipboard|phone|tape|whistle|none}; Earl en la otra x (≥ 0,3 de distancia). Solo en escenarios 3D (toon_). Canal sin secundario: no se planifica."
     }
    },
    "since": "2026-12-14"

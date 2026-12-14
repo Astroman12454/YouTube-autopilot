@@ -115,3 +115,14 @@ def test_previous_set_follows_production_order():
     """Dos casos del mismo día: la melaza (B) se produjo antes que los Andes, aunque «andes» va antes por orden alfabético."""
     from cutaway.engine.release_rules import previous_set
     assert previous_set("2026-12-04-andes-flight-571-01-en") == "B"
+
+
+def test_first_frame_is_readable():
+    """Fotograma 0 (14-12-2026): sin latigazo ni destello en el primer beat del vídeo y con el titular ya entero (portada en TikTok/Reels)."""
+    from pathlib import Path
+    src = Path(__file__).resolve().parents[1] / "render" / "src"
+    info = (src / "InfoScene.tsx").read_text(encoding="utf-8")
+    assert 'open0 && beatCam === "whip" ? undefined : beatCam' in info
+    assert "bt={open0 ? bt + 1 :" in info
+    assert "cur.b.flash && !open0" in info
+    assert "uid={s.id} opener={first}" in next(x for x in (src / "Episode.tsx").read_text(encoding="utf-8").splitlines() if "<InfoScene" in x)

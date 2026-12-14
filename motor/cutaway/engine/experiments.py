@@ -26,6 +26,58 @@ EXPLORE_EVERY = 3                                         # 1 de cada 3 vídeos 
 MIN_AGE_H = 24                                            # cifras con al menos 24 h de vida
 
 
+def has_secondary() -> bool:
+    """¿Tiene este canal personaje secundario construido? (channel.json → humor.secondary). Sin él, «cast: secondary» no se planifica."""
+    p = ROOT / "channel.json"
+    try:
+        return bool(((json.loads(p.read_text(encoding="utf-8")).get("humor") or {}).get("secondary") or {}).get("character"))
+    except (OSError, ValueError):
+        return False
+
+
+NO_PAIR = {"toon_highway"}   # = Toon3D.tsx NO_PAIR: la acera no deja sitio a los dos personajes en todos los planos
+
+
+def _cast_errors(ep: dict, cast: str) -> list[str]:
+    """Reparto: con «secondary» el secundario sale (gráfico mascota who "secondary", solo en escenarios 3D toon_) y habla con su voz
+    (escenas speaker "secondary"); con «solo»/«crowd» no aparece ni habla."""
+    errs: list[str] = []
+    sc = ep.get("scenes") or []
+    spk = [s for s in sc if s.get("speaker") == "secondary"]
+    bad = [s.get("id") for s in sc if s.get("speaker") not in (None, "main", "secondary")]
+    if bad:
+        errs.append(f"speaker: solo «main» o «secondary» (escenas {bad})")
+    beats = [(s, b) for s in sc for b in ((s.get("visual") or {}).get("beats") or [])]
+    def mascots(b: dict) -> list[dict]:
+        g = b.get("graphic")
+        return [x for x in (g if isinstance(g, list) else [g] if g else []) if isinstance(x, dict) and x.get("type") == "mascot"]
+    sec_beats = [(s, b) for s, b in beats if any(m.get("who") == "secondary" for m in mascots(b))]
+    if cast != "secondary":
+        if spk or sec_beats:
+            errs.append(f"exp.cast {cast}: sin personaje secundario (ni speaker «secondary» ni mascota who «secondary»)")
+        return errs
+    if not has_secondary():
+        errs.append("exp.cast secondary: este canal aún no tiene personaje secundario (channel.json → humor.secondary)")
+    if not spk:
+        errs.append("exp.cast secondary: al menos una escena la dice el secundario (\"speaker\": \"secondary\")")
+    if len(spk) == len(sc):
+        errs.append("exp.cast secondary: es un diálogo; el personaje del canal también habla")
+    for s in spk:
+        if not any(m.get("who") == "secondary" for b in ((s.get("visual") or {}).get("beats") or []) for m in mascots(b)):
+            errs.append(f"exp.cast secondary: la escena {s.get('id')} la dice el secundario y no sale (mascota who «secondary»)")
+    for s, b in sec_beats:
+        bg = b.get("bg") or (s.get("visual") or {}).get("bg") or ""
+        if not str(bg).startswith("toon_"):
+            errs.append(f"exp.cast secondary: el secundario solo existe en 3D (escena {s.get('id')}: fondo «{bg}»)")
+        elif any(str(bg) == n or str(bg).startswith(n + "_") for n in NO_PAIR):
+            errs.append(f"exp.cast secondary: en «{bg}» no caben los dos personajes (NO_PAIR); el secundario sale en otro escenario")
+        ms = mascots(b)
+        xs = [m.get("x", 0.5) for m in ms if not m.get("move")]
+        if len(xs) >= 2 and max(xs) - min(xs) < 0.3:
+            errs.append(f"exp.cast secondary: escena {s.get('id')}: los dos personajes a menos de 0,3 de distancia (x) se pisan")
+    return errs
+
+
 def bank() -> dict:
     return json.loads(BANK_FILE.read_text(encoding="utf-8"))["dims"]
 
@@ -77,6 +129,8 @@ def check(ep: dict) -> list[str]:
             errs.append(f"exp.{d}: pieza desconocida ({', '.join(B)})")
     if errs:
         return errs
+    if "cast" in x:
+        errs += _cast_errors(ep, x["cast"])
     sc = ep.get("scenes") or []
     if not sc:
         return errs
@@ -255,6 +309,8 @@ def plan(mode: str | None = None, seed: str | None = None) -> dict:
         mode = "explore" if len(eps) % EXPLORE_EVERY == EXPLORE_EVERY - 1 or not any(st[d][o]["score"] is not None for d in st for o in st[d]) else "exploit"
     last = eps[-1]["exp"] if eps else {}
     ready = {d: [o for o, v in spec["options"].items() if v.get("ready") is not False and not v.get("retired")] for d, spec in B.items()}   # retired: descartada por el análisis diario
+    if "cast" in ready and not has_secondary():   # canal sin personaje secundario (aún): esa opción no se le pide
+        ready["cast"] = [o for o in ready["cast"] if o != "secondary"] or ready["cast"]
 
     def least(d: str, avoid: str | None = None) -> str:
         cands = [o for o in ready[d] if o != avoid] or ready[d]

@@ -825,6 +825,7 @@ def _common(v: dict, where: str, errs: list[str]) -> None:
 FLAT_OBJECTS = {"fire_river", "rocket", "shark", "gull"}
 
 
+SECONDARIES = {"gary"}   # personajes secundarios construidos en Toon3D.tsx (cast: secondary, 14-12-2026; channel.json → humor.secondary.character)
 NARRATORS = {"earl", "rocco"}   # personajes de humor construidos en Toon3D.tsx (motor común; cada canal elige el suyo en channel.json → humor.narrator)
 
 
@@ -841,6 +842,9 @@ def _channel_humor_rules(ep: dict, errs: list[str], ch: dict | None = None) -> N
     n = (ch.get("humor") or {}).get("narrator")
     if n not in NARRATORS:
         errs.append(f"channel.json: el canal {ch.get('brand')} no tiene personaje de humor construido (humor.narrator={n!r}; hay: {sorted(NARRATORS)})")
+    sec = ((ch.get("humor") or {}).get("secondary") or {})
+    if sec and (sec.get("character") not in SECONDARIES or not sec.get("voice")):
+        errs.append(f"channel.json: humor.secondary necesita character construido ({sorted(SECONDARIES)}) y voice")
 
 
 def _toon_rules(ep: dict, errs: list[str]) -> None:

@@ -55,6 +55,11 @@ def narrator() -> str:
     return (channel().get("humor") or {}).get("narrator") or "earl"
 
 
+def secondary() -> dict:
+    """Personaje secundario fijo del canal (channel.json → humor.secondary: character, voice, style); {} si el canal no tiene (cast: secondary)."""
+    return (channel().get("humor") or {}).get("secondary") or {}
+
+
 def channel() -> dict:
     p = ROOT / "channel.json"
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
@@ -65,8 +70,43 @@ def narration_text(ep: dict) -> str:
     return bleep.clean(" ".join(s["narration"].strip() for s in ep["scenes"]))
 
 
+def speaker_runs(ep: dict) -> list[tuple[str, list[dict]]]:
+    """Tramos seguidos de escenas con la misma voz: [("main"|"secondary", escenas), …] (cast: secondary, 14-12-2026)."""
+    runs: list[tuple[str, list[dict]]] = []
+    for s in ep["scenes"]:
+        who = "secondary" if s.get("speaker") == "secondary" else "main"
+        if runs and runs[-1][0] == who:
+            runs[-1][1].append(s)
+        else:
+            runs.append((who, [s]))
+    return runs
+
+
 def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, str]:
     from video_engine import voice
+
+    runs = speaker_runs(ep)
+    if ep.get("format") == "humor" and any(w == "secondary" for w, _ in runs) and mode != "silence":
+        # diálogo: cada tramo con su voz (el secundario con la suya y su estilo) y se pegan con una pausa corta de cambio de turno
+        sec = secondary()
+        if not sec.get("voice"):
+            raise RuntimeError("cast secondary: este canal no tiene personaje secundario (channel.json → humor.secondary)")
+        parts, engines = [], set()
+        for i, (who, scs) in enumerate(runs):
+            sub = {**ep, "scenes": [{**s, "speaker": None} for s in scs]}   # un tramo = una sola voz
+            if who == "secondary":
+                sub["voice"] = {**(ep.get("voice") or {}), "name": sec["voice"], "style": sec.get("style") or HUMOR_STYLE}
+            p, eng = synthesize(sub, dest.with_name(f"{dest.stem}_t{i:02d}.wav"), mode, log)
+            parts.append(p); engines.add(eng)
+        if len(engines) > 1:   # nunca mezclar Gemini con la voz de reserva: sonarían dos motores distintos
+            raise RuntimeError(f"cast secondary: los tramos salieron con motores distintos ({sorted(engines)})")
+        gap = 0.18
+        ins = sum((["-i", str(p)] for p in parts), [])
+        chain = "".join(f"[{i}:a]aresample=24000,aformat=channel_layouts=mono,apad=pad_dur={gap if i < len(parts) - 1 else 0}[a{i}];" for i in range(len(parts)))
+        chain += "".join(f"[a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=0:a=1[out]"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", chain, "-map", "[out]", str(dest)], check=True)
+        log.log("voice_dialogue", turns=len(parts), secondary_voice=sec["voice"])
+        return dest, engines.pop()
 
     cfg = copy.deepcopy(load_config())
     humor = ep.get("format") == "humor"
@@ -280,7 +320,7 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
              "title": {"text": ep["title"], "part": ep.get("part") if (ep.get("parts") or 1) > 1 else None, "seconds": ep.get("title_seconds", 2.4)} if ep.get("title_card", ep.get("style") not in ("infographic", "investigation")) else None,
              "captions": ep.get("captions", True), "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"), "loop": bool(ep.get("loop")),
              "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True),
-             "scenes": tl["scenes"], "watermark": ep.get("watermark"), "header": ep.get("header"), "hookHeader": hook_header(ep), "countdown": ep.get("format") == "humor", "narrator": narrator(), "upgrades": ep.get("upgrades", [])}
+             "scenes": tl["scenes"], "watermark": ep.get("watermark"), "header": ep.get("header"), "hookHeader": hook_header(ep), "countdown": ep.get("format") == "humor", "narrator": narrator(), "secondary": secondary().get("character"), "upgrades": ep.get("upgrades", [])}
     from .shots import check_props   # norma de ritmo (Luis, 2-12-2026): nunca renderizar un 3D con planos de más de 2,2 s
     from .locations import check_props as check_locs   # norma de Luis (2-12-2026): el fondo también cambia, ≥8 escenarios por vídeo
     rhythm = check_props(props, FPS) + check_locs(props)

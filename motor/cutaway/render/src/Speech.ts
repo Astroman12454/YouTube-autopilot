@@ -5,6 +5,8 @@ import { createContext } from "react";
 
 export type Word = { w: string; s: number; e: number };
 export const SpeechCtx = createContext(0);
+/** Quién habla en este fotograma (pieza «cast: secondary»): "main" = el personaje del canal, "secondary" = el secundario. Solo a ese se le mueve la boca. */
+export const SpeakerCtx = createContext<string>("main");
 
 const syllables = (w: string) => Math.max(1, (w.toLowerCase().replace(/[^a-z]/g, "").replace(/e$/, "").match(/[aeiouy]+/g) ?? []).length);
 

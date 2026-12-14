@@ -13,11 +13,13 @@ import { COMEDY_GRAPHICS, ComedyLayer, GroundCtx, EARL_SIZE } from "./Comedy";
 // tamaño del personaje del plano (o el elegido para Earl): la cámara 3D se ajusta a él
 // Earl en 3D (prototipo 11-12-2026): el gráfico mascota con look "3d" lo dibuja el escenario 3D, no el SVG
 const person3d = (gr: Record<string, unknown>[], bt: number) => {
-  const g = gr.find((x) => x.type === "mascot" && (x.look === "3d" || (x.who === "earl" && x.look !== "2d"))); if (!g) return null;   // Earl en 3D por defecto en escenarios 3D (Luis, 11-12-2026)
+  const g = gr.find((x) => x.type === "mascot" && x.who !== "secondary" && (x.look === "3d" || (x.who === "earl" && x.look !== "2d"))); if (!g) return null;   // Earl en 3D por defecto en escenarios 3D (Luis, 11-12-2026)
   const mv = g.move as [number, number] | undefined, md = (g.move_s as number) ?? 1.6, k = Math.min(1, Math.max(0, bt / md));
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2) : ((g.x as number) ?? 0.5);
   return { fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: g.prop as string | undefined, bt, size: g.size as number | undefined };
 };
+// personaje secundario (cast: secondary, 14-12-2026): gráfico mascota con who "secondary", siempre en 3D
+const person3d2 = (gr: Record<string, unknown>[], bt: number) => person3d(gr.filter((x) => x.who === "secondary").map((x) => ({ ...x, who: "earl", look: "3d" })), bt);
 const personSize = (gr: Record<string, unknown>[]) => (gr.find((g) => g.type === "mascot")?.size as number | undefined) ?? EARL_SIZE;
 import { COMEDY_SETS } from "./ComedySets";
 import { Toon3D } from "./Toon3D";
@@ -874,7 +876,9 @@ export const INFO_GRAPHICS = Object.keys(GRAPHICS);
 const asList = (g: InfoGraphic | InfoGraphic[] | null | undefined): G[] => (g ? (Array.isArray(g) ? g : [g]) : []) as G[];
 
 // --------------------------------------------------------------------------------- escena
-export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: string }> = ({ v, t, dur, uid }) => {
+/** opener = primera escena del vídeo (14-12-2026): el fotograma 0 es la portada en TikTok/Reels y decide si la gente sigue. En su
+ *  primer beat no hay latigazo de cámara (en el fotograma 0 miraba a un lado y Earl no salía), ni destello, y el titular ya está entero. */
+export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: string; opener?: boolean }> = ({ v, t, dur, uid, opener }) => {
   const beats = v.beats;
   // estado heredado por beat: etiqueta, fondo, suelo y gráfico persisten hasta que otro beat los cambia
   const st = useMemo(() => {
@@ -895,7 +899,9 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const bt = t - cur.at, rt = t - cur.runStart;
   const nextAt = k + 1 < st.length ? st[k + 1].at : dur;
   const xfade = clamp(bt / 0.4);
-  const camMove = (cur.b as { cam?: string }).cam;   // movimiento de cámara del beat (Toon3D.CAM_MOVES); con él, corte seco en vez de fundido
+  const open0 = !!opener && k === 0;
+  const beatCam = (cur.b as { cam?: string }).cam;   // movimiento de cámara del beat (Toon3D.CAM_MOVES); con él, corte seco en vez de fundido
+  const camMove = open0 && beatCam === "whip" ? undefined : beatCam;
   const punch = 1 + 0.025 * Math.exp(-bt * 5) * (k > 0 ? 1 : 0);
   const shake = cur.b.shake && bt < 0.6 ? 12 * (1 - bt / 0.6) * Math.sin(bt * 70) : 0;
   const push = 1 + 0.07 * EASE.inOut(clamp(t / Math.max(1, dur)));
@@ -913,8 +919,8 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
       <g opacity={prv && prv.bg !== cur.bg ? xfade : 1}><Background bg={cur.bg} ground={cur.ground} t={t} uid={`${uid}-b1`} /></g>
     </svg>
     {/* escenarios 3D de dibujos: lienzo transparente entre el cielo (SVG de detrás) y los personajes (SVG de delante) */}
-    {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") && !camMove ? <Toon3D name={prv.bg} t={t} shot={k - 1} size={personSize(prv.gr)} person={person3d(prv.gr, t - prv.gAt)} /> : null}
-    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={t} shot={k} insert={(cur.b as { insert?: string }).insert} move={camMove} bt={bt} bd={nextAt - cur.at} size={personSize(cur.gr)} person={person3d(cur.gr, t - cur.gAt)} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
+    {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") && !camMove ? <Toon3D name={prv.bg} t={t} shot={k - 1} size={personSize(prv.gr)} person={person3d(prv.gr, t - prv.gAt)} person2={person3d2(prv.gr, t - prv.gAt)} /> : null}
+    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={t} shot={k} insert={(cur.b as { insert?: string }).insert} move={camMove} bt={bt} bd={nextAt - cur.at} size={personSize(cur.gr)} person={person3d(cur.gr, t - cur.gAt)} person2={person3d2(cur.gr, t - cur.gAt)} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={in3d ? undefined : `${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
         {prv && cur.changed && xfade < 1 ? <g transform={in3d ? undefined : `translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}
@@ -922,8 +928,8 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
       </g>
     </svg>
     {prv && bt < 0.16 ? <Headline b={prv.b} tag={prv.tag} bt={9} out={1 - bt / 0.16} light={LIGHT.has(prv.bg)} /> : null}
-    <Headline b={cur.b} tag={cur.tag} bt={Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />
+    <Headline b={cur.b} tag={cur.tag} bt={open0 ? bt + 1 : Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />
     {cur.b.pop ? <Pop s={cur.b.pop} bt={bt} /> : null}
-    {cur.b.flash && bt < 0.25 ? <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: 0.55 * (1 - bt / 0.25) }} /> : null}
+    {cur.b.flash && !open0 && bt < 0.25 ? <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: 0.55 * (1 - bt / 0.25) }} /> : null}
   </div>;
 };

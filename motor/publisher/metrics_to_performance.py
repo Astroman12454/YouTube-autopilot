@@ -13,6 +13,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import re
 import sys
 import urllib.parse
 from pathlib import Path
@@ -83,7 +84,13 @@ def merge(perf: dict, metrics: dict, pub_dir: Path, now: str) -> int:
             pass
     direct = {eid: p["posts"]["youtube"]["post_id"] for eid, p in pubs.items()
               if (p.get("posts") or {}).get("youtube", {}).get("via") == "direct" and p["posts"]["youtube"].get("post_id")}
-    yt = youtube_stats(sorted(set(direct.values())))
+    # los que salen por Buffer también se miden con la API: Buffer refresca una vez al día y deja en 0 los recién publicados (14-12-2026)
+    ytid = dict(direct)
+    for eid, nets_ in metrics.items():
+        m = re.search(r"(?:shorts/|v=|youtu\.be/)([\w-]{11})", str(((nets_ or {}).get("youtube") or {}).get("link") or ""))
+        if m:
+            ytid.setdefault(eid, m.group(1))
+    yt = youtube_stats(sorted(set(ytid.values())))
     n = 0
     for eid in sorted(set(metrics) | set(direct)):
         pub = pubs.get(eid, {})
@@ -107,12 +114,14 @@ def merge(perf: dict, metrics: dict, pub_dir: Path, now: str) -> int:
             if d.get("link"):
                 v.setdefault("links", {})[net] = d["link"]
             s = buffer_stats(d.get("metrics") or {}, dur)
+            if net == "youtube" and ytid.get(eid) in yt:   # manda la API (más fresca); de Buffer solo el engagement
+                s = {k: x for k, x in s.items() if k not in yt[ytid[eid]]}
             if s:
                 _put(v, net, s, now, "buffer")
                 n += 1
-        if eid in direct and direct[eid] in yt:
-            v.setdefault("links", {})["youtube"] = f"https://youtube.com/shorts/{direct[eid]}"
-            _put(v, "youtube", yt[direct[eid]], now, "youtube_api")
+        if ytid.get(eid) in yt:
+            v.setdefault("links", {}).setdefault("youtube", f"https://youtube.com/shorts/{ytid[eid]}")
+            _put(v, "youtube", yt[ytid[eid]], now, "youtube_api")
             n += 1
     return n
 

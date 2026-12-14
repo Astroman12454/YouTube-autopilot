@@ -365,6 +365,17 @@ El validador comprueba que el guion y la ficha cumplan cada opción (p. ej. `fac
 `hook`, `protagonist`/`promise` y `yt_hook` pasan a ser opcionales en el humor. `question` en la ficha solo es obligatoria con `ending: question`
 (si no, puede ir solo en el texto de las redes).
 
+### Personaje secundario (pieza «cast: secondary», 14-12-2026)
+- Cada canal declara el suyo en `channel.json → humor.secondary` (`character`, `voice`, `style`). What If Earl: **Gary**, el vecino perfecto
+  que denuncia a Earl (polo salmón por dentro, caquis, gafas, raya al lado, carpeta de denuncias; voz **Iapetus**). Diseño aprobado por Luis.
+  Canal sin secundario (ORYNAX hasta que Luis apruebe el suyo): `experiments plan` no propone `cast: secondary`.
+- Escena que dice él: `"speaker": "secondary"` (las demás las dice el personaje del canal). La voz se hace por tramos, cada uno con la suya,
+  y se pegan con 0,18 s de cambio de turno; solo se le mueve la boca a quien habla.
+- Que salga: en los beats, `"graphic": [{"type": "mascot", "who": "earl", "x": 0.3, …}, {"type": "mascot", "who": "secondary", "x": 0.72,
+  "pose", "mood", "prop": clipboard (por defecto) | phone | tape | whistle | none}]`. Solo en escenarios 3D `toon_` y nunca en `NO_PAIR`
+  (`toon_highway`). Se colocan con la cámara de cada plano, a ≥ 1 m, enteros en pantalla; con los dos en plano `orbit`/`spin` pasan a `track`.
+- El validador exige: que hable al menos una escena, que no lo diga todo él, que salga en las escenas que dice y x separadas ≥ 0,3.
+
 ### Qué ideas elige Luis para el humor (entrenamiento por tandas, 11-12-2026; 5.ª tanda: 7 de 10 aciertos)
 **Sí:** un gesto cotidiano muy americano y reconocible (propinas, Costco, darse de baja del gimnasio, «no ice», «Bless you», Apple Watch,
 Tesla, gender reveal); la tecnología o un objeto de casa que se rebela contra Earl; una reacción desproporcionada de la gente o de las
