@@ -162,3 +162,10 @@ def test_test_videos_do_not_break_variety_of_real_ones(monkeypatch, tmp_path):
     real = Path(V.__file__).resolve()
     monkeypatch.setattr(V, "Path", lambda *a: tmp_path / "x" / "y" / "z.py" if a and str(a[0]) == str(real) else Path(*a))
     assert V.previous_videos("2026-12-15-real-01-en") == []
+
+
+def test_autofix_camera_and_review_is_not_too_strict():
+    ep = {"scenes": [{"visual": {"beats": [{"cam": "push"}, {"cam": "crash", "insert": "tip"}]}}], "experiment": "x" * 10}
+    T.autofix(ep, {})
+    assert [b["cam"] for b in ep["scenes"][0]["visual"]["beats"]] == ["orbit", "crash"]
+    assert "normal" in T.REVIEW and "summaries" in T.REVIEW and "cartoon arms" in T.REVIEW

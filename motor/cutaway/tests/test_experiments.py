@@ -106,7 +106,8 @@ def test_plan_never_picks_retired_options(monkeypatch):
         assert X.plan(mode, seed="r")["exp"]["opening"] == keep
 
 
-def test_plan_tries_boosted_options_first():
+def test_plan_tries_boosted_options_first(monkeypatch):
+    monkeypatch.setattr(X, "_episodes", lambda: [])   # sin historial: en cuanto los episodios usan todas las «boost», ya no son las menos probadas
     B = X.bank()
     boosted = {o for o, v in B["topic"]["options"].items() if v.get("boost")}
     assert boosted and X.plan("explore", seed="b")["exp"]["topic"] in boosted

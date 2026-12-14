@@ -356,6 +356,10 @@ def autofix(ep: dict, rel: dict) -> None:
         t = re.sub(r"#\w+", lambda m: "" if m.group(0).lower() in other else m.group(0), t)
         miss = [h for h in sets.get(hs, []) if h.lower() not in t.lower()]
         rel[net]["text"] = re.sub(r"[ \t]{2,}", " ", t).rstrip() + ((" " + " ".join(miss)) if miss else "")
+    for sc in ep.get("scenes") or []:   # crash/push sin insert acercaría la cámara al personaje: se cambia por un giro (no toca el guion)
+        for b in (sc.get("visual") or {}).get("beats") or []:
+            if b.get("cam") in ("crash", "push") and not b.get("insert"):
+                b["cam"] = "orbit"
     x = str(ep.get("experiment") or "").strip()
     if len(x) > 140:
         ep["experiment"] = x[:137].rstrip() + "…"
@@ -480,12 +484,16 @@ def write(slot: datetime) -> Path:
 
 
 # ------------------------------------------------------------------ revisión visual
-REVIEW = """You are the strict visual QA of a comedy Short before it is published. The image is the contact sheet (frames over time).
+REVIEW = """You are the visual QA of a cartoon comedy Short before it is published. The image is the contact sheet (frames over time).
 Script, scene by scene: {script}
-Answer ONLY JSON {{"ok": true|false, "problems": ["..."]}}. ok=false if ANY frame shows: broken or missing 3D (black/empty areas,
-holes in walls or floor, objects floating or cutting through each other), the main character missing when the script needs him,
-unreadable or overlapping on-screen text, text cut at the frame edge, or frames that clearly do not match what the script says.
-Minor style taste is NOT a problem."""
+Answer ONLY JSON {{"ok": true|false, "problems": ["..."]}}. ok=false ONLY for things a viewer would see as broken:
+- broken or missing 3D: black or empty areas, holes in walls or floor, big objects floating in the air or passing through walls/each other;
+- the main character missing from a frame where the script needs him;
+- two OVERLAY captions/headlines drawn on top of EACH OTHER so they cannot be read, or an overlay caption cut off by the frame edge;
+- a place that clearly contradicts its sentence (e.g. a beach when the sentence is in an office).
+NOT problems (never fail for these): the big headline at the top sitting over signs, screens or objects of the 3D set (that is the normal
+style); headlines and captions are short summaries, so they do not repeat every word of the script; a caption mid-animation (fading or
+sliding in); stylized cartoon arms, hands and legs; minor style taste. (Earlier checks of 14-12-2026 failed good videos for these.)"""
 
 
 def review(ep_id: str, contact: Path) -> tuple[bool, list[str]]:

@@ -597,7 +597,15 @@
     "toon_rooftop",
     "toon_skatepark",
     "toon_cemetery",
-    "toon_zoo"
+    "toon_zoo",
+    "toon_war_yard",
+    "toon_war_yes",
+    "toon_war_december",
+    "toon_proposal_park",
+    "toon_proposal_jets",
+    "toon_proposal_corn",
+    "toon_proposal_news",
+    "toon_proposal_firework"
   ],
   "info_tones": [
     "white",
