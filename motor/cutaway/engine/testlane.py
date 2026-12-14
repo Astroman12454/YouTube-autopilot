@@ -1,94 +1,85 @@
 """Carril de prueba (Luis, 14-12-2026): vídeos de PRUEBA solo en Instagram y TikTok, sin Claude, para probar ideas, formatos y estilos
 nuevos («somos muy repetitivos así nunca vamos a dar con la tecla»). Las ideas que mejor funcionen las rehace Claude bien para YouTube.
 
-- Horario: cada 2 h mientras sea de día en alguna parte de EE. UU. continental (del primer amanecer en Maine al último anochecer en
-  la costa oeste), sin pisar las salidas de los vídeos de verdad (±75 min). De noche en todo EE. UU., descanso.
-- Guion: una IA gratuita (cadena free_ai: Gemini, Groq…) escribe el episodio con los escenarios YA construidos y un experimento en
-  modo exploración (lo menos probado + una novedad propia). El validador del motor lo filtra; hasta 4 intentos con los errores.
+- Horario (encargo de Luis, 14-12-2026): 13:00, 15:00 y 17:00 de Madrid en los dos canales (channel.json → humor.test_slots).
+  Los crons de GitHub llegan tarde: cada hueco se empieza a producir hasta 2 h 50 min antes; si aun así llega tarde, sale en
+  cuanto esté (solo esa prueba), hasta 1 h 40 min después de su hora.
+- Idea: una premisa o un borrador de la sala de guionistas de la nave (guiones/propuestos/<canal>/) que no se haya usado; si no
+  queda ninguna, la IA propone una. Guion con las IAs gratuitas de nave/bots/ia.py (cadena Gemini, Groq…), con los escenarios YA
+  construidos y un experimento en modo exploración. El validador del motor lo filtra; hasta 7 intentos con los errores por ronda y
+  4 rondas por hueco.
 - Calidad: el MISMO render y QA técnico de siempre; además una revisión visual de la hoja de contacto con Gemini. Si algo falla,
-  no se publica (mejor perder una prueba que subir algo roto).
+  no se publica y se avisa a Luis (mejor perder una prueba que subir algo roto).
+- Buffer: el plan gratis admite 10 publicaciones programadas a la vez (humor.buffer_limit). Una prueba (2 posts) solo se programa si
+  quedan libres sus 2 + 3 de reserva para un vídeo de verdad; si no, espera a que salga algo.
+- Registro: "prueba": true en el episodio, en _produced.json y en _performance.json, para compararlas aparte.
 
 Uso:
   python -m cutaway.engine.testlane slots [AAAA-MM-DD]     horario de pruebas de ese día (hora de Madrid)
-  python -m cutaway.engine.testlane due                    ¿toca producir ahora? (slot en los próximos 25–85 min sin producir)
+  python -m cutaway.engine.testlane due                    ¿toca producir ahora? (hueco en la ventana y sin producir)
   python -m cutaway.engine.testlane write <ISO del slot>   escribe el episodio y su ficha (episodes/, lane "test")
   python -m cutaway.engine.testlane review <id> <contact.jpg>  revisión visual (sale 1 si hay algo roto)
+  python -m cutaway.engine.testlane gate <id> <manifest> <contact.jpg> <ISO del slot>  QA + revisión + sitio en Buffer + modo
 """
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
-import math
 import os
 import re
 import sys
+import time as _time
+import urllib.request
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
 EP_DIR = ROOT / "episodes"
+STATE = EP_DIR / "_testlane.json"
 MADRID = ZoneInfo("Europe/Madrid")
-EAST = [(44.815, -66.95)]                                    # West Quoddy Head (Maine): primer amanecer
-WEST = [(48.16, -124.73), (38.95, -123.74), (32.72, -117.17)]  # Cape Alava (WA), Point Arena y San Diego (CA): último anochecer
-GAP_MAIN = timedelta(minutes=75)                             # sin pisar las salidas de los vídeos de verdad
-EVERY = timedelta(hours=2)
-MAX_TRIES = 7   # 14-12-2026: la primera prueba bajó de 15 a 3 errores en 4 intentos; con más margen llega
-
-
-# ------------------------------------------------------------------ sol (ecuación de NOAA, precisión de ~1 min)
-def _sun_utc(d: date, lat: float, lon: float, rise: bool) -> datetime:
-    n = d.timetuple().tm_yday
-    g = 2 * math.pi / 365 * (n - 1 + 0.5)
-    eqt = 229.18 * (0.000075 + 0.001868 * math.cos(g) - 0.032077 * math.sin(g) - 0.014615 * math.cos(2 * g) - 0.040849 * math.sin(2 * g))
-    decl = 0.006918 - 0.399912 * math.cos(g) + 0.070257 * math.sin(g) - 0.006758 * math.cos(2 * g) + 0.000907 * math.sin(2 * g) \
-        - 0.002697 * math.cos(3 * g) + 0.00148 * math.sin(3 * g)
-    la = math.radians(lat)
-    ha = math.degrees(math.acos(math.cos(math.radians(90.833)) / (math.cos(la) * math.cos(decl)) - math.tan(la) * math.tan(decl)))
-    mins = 720 - 4 * (lon + (ha if rise else -ha)) - eqt
-    return datetime.combine(d, time(0), tzinfo=timezone.utc) + timedelta(minutes=mins)
-
-
-def window(d: date) -> tuple[datetime, datetime]:
-    """(primer amanecer, último anochecer) de EE. UU. continental para el día d de la costa este, en hora de Madrid."""
-    start = min(_sun_utc(d, la, lo, True) for la, lo in EAST)
-    end = max(_sun_utc(d, la, lo, False) for la, lo in WEST)
-    if end < start:   # el anochecer del oeste cae en el día UTC siguiente
-        end += timedelta(days=1)
-    return start.astimezone(MADRID), end.astimezone(MADRID)
+TEST_SLOTS = ["13:00", "15:00", "17:00"]   # encargo de Luis (14-12-2026), igual en los dos canales
+LEAD = timedelta(minutes=170)              # se empieza hasta 2 h 50 min antes (los crons de GitHub llegan con retraso)
+LATE = timedelta(minutes=100)              # si llega tarde, se sigue intentando y sale en cuanto esté
+MAX_TRIES = 7                              # intentos de la IA por ronda (con los errores del validador)
+MAX_ROUNDS = 4                             # rondas de guion por hueco antes de rendirse y avisar
+BUFFER_LIMIT = 10                          # Buffer gratis: publicaciones programadas a la vez
+BUFFER_RESERVE = 3                         # sitio que se deja libre para un vídeo de verdad (3 redes)
+IDEA_DIRS = ["mayday-atlas-humor"]         # canal sin humor.ideas_dirs: las de Earl
 
 
 def channel() -> dict:
     return json.loads((ROOT / "channel.json").read_text(encoding="utf-8"))
 
 
+def _at(d: date, hhmm: str) -> datetime:
+    h, m = (int(x) for x in hhmm.split(":"))
+    t = datetime.combine(d, time(h, m), tzinfo=MADRID)
+    return t + timedelta(days=1) if h < 6 else t   # 00:00 = medianoche siguiente
+
+
 def main_slots(d: date, ch: dict | None = None) -> list[datetime]:
-    """Salidas de los vídeos de verdad del canal (channel.json → humor.slots, «HH:MM» de Madrid; 00:00 = medianoche siguiente)."""
-    out = []
-    for s in ((ch or channel()).get("humor") or {}).get("slots") or []:
-        h, m = (int(x) for x in s.split(":"))
-        t = datetime.combine(d, time(h, m), tzinfo=MADRID)
-        out.append(t + timedelta(days=1) if h < 6 else t)
-    return out
+    """Salidas de los vídeos de verdad del canal (channel.json → humor.slots)."""
+    return [_at(d, s) for s in ((ch or channel()).get("humor") or {}).get("slots") or []]
 
 
 def slots(d: date, ch: dict | None = None) -> list[datetime]:
-    """Huecos de prueba del día d: cada 2 h dentro de la ventana de luz, a la hora en punto o y media, sin pisar las salidas de verdad."""
-    a, b = window(d)
-    t = a.replace(minute=0, second=0, microsecond=0)
-    t = t if t >= a else t + timedelta(minutes=30 if a.minute <= 30 else 60)
-    mains, out = main_slots(d, ch), []
-    while t <= b:
-        clash = [m for m in mains if abs(m - t) < GAP_MAIN]
-        if clash:   # se aparta media hora en vez de perder el hueco, si cabe
-            alt = [t + timedelta(minutes=k) for k in (-30, 30, -60, 60)]
-            alt = [x for x in alt if a <= x <= b and all(abs(m - x) >= GAP_MAIN for m in mains) and all(abs(o - x) >= EVERY * 0.75 for o in out)]
-            if alt:
-                out.append(alt[0])
-        else:
-            out.append(t)
-        t += EVERY
-    return out
+    """Huecos de prueba del día d (channel.json → humor.test_slots; por defecto 13:00, 15:00 y 17:00 de Madrid)."""
+    return [_at(d, s) for s in ((ch or channel()).get("humor") or {}).get("test_slots") or TEST_SLOTS]
+
+
+def _state() -> dict:
+    try:
+        return json.loads(STATE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"rounds": {}}
+
+
+def _save_state(st: dict) -> None:
+    cut = (datetime.now(MADRID) - timedelta(days=7)).isoformat()
+    st["rounds"] = {k: v for k, v in st.get("rounds", {}).items() if k >= cut[:10]}
+    STATE.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def produced_slots() -> set[str]:
@@ -104,14 +95,22 @@ def produced_slots() -> set[str]:
 
 
 def due(now: datetime | None = None) -> datetime | None:
-    """El hueco de prueba que hay que producir ahora: empieza dentro de 25–85 min y aún no tiene episodio (render ~15–20 min)."""
+    """El hueco de prueba que hay que producir ahora: su hora está entre 1 h 40 min atrás y 2 h 50 min adelante, aún no tiene
+    episodio y no se ha rendido (MAX_ROUNDS). El más antiguo primero: el que va tarde sale antes."""
     now = (now or datetime.now(timezone.utc)).astimezone(MADRID)
-    done = produced_slots()
+    done, rounds = produced_slots(), _state().get("rounds", {})
     for d in (now.date() - timedelta(days=1), now.date()):
         for s in slots(d):
-            if timedelta(minutes=25) <= s - now <= timedelta(minutes=85) and s.isoformat() not in done:
+            if -LATE <= s - now <= LEAD and s.isoformat() not in done and rounds.get(s.isoformat(), 0) < MAX_ROUNDS:
                 return s
     return None
+
+
+def timing(slot: datetime, now: datetime | None = None) -> tuple[int, str]:
+    """Minutos de espera para Buffer y modo: a su hora (later) o, si ya no da tiempo, en cuanto esté (now)."""
+    now = (now or datetime.now(timezone.utc)).astimezone(MADRID)
+    mins = int((slot - now).total_seconds() // 60) - 2
+    return (mins, "later") if mins >= 10 else (0, "now")
 
 
 def main_voice_ok(today: date | None = None) -> bool:
@@ -126,6 +125,89 @@ def main_voice_ok(today: date | None = None) -> bool:
         if e.get("id", "")[:10] == today.isoformat() and e.get("lane") != "test" and "kokoro" in json.dumps(e).lower():
             return False
     return True
+
+
+# ------------------------------------------------------------------ idea de partida (nave)
+def nave_dir() -> Path | None:
+    d = Path(os.environ.get("NAVE_DIR") or (ROOT / "nave_src"))
+    return d if (d / "guiones" / "propuestos").is_dir() else None
+
+
+_STOP = set("what if the a an you your of to in on and is was for with at by it his her he she they earl rocco buddy too being got gets became becomes into from that this like just then when who him them its are were has had have".split())
+
+
+def _words(t: str) -> set[str]:
+    return {w[:4] for w in re.findall(r"[a-z0-9]+", (t or "").lower()) if w not in _STOP and len(w) > 2}   # raíz corta: fined/fines
+
+
+def _used() -> tuple[set[str], list[set[str]]]:
+    """Ideas ya producidas en este canal: por clave (pruebas) y por palabras del caso/título (vídeos de verdad)."""
+    keys, words = set(), []
+    for f in EP_DIR.glob("20*.json"):
+        try:
+            e = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        if (e.get("idea") or {}).get("key"):
+            keys.add(e["idea"]["key"])
+        words.append(_words(" ".join(str(e.get(k) or "") for k in ("case", "title", "hook"))))
+    return keys, words
+
+
+def _taken(title: str, words: list[set[str]]) -> bool:
+    w = _words(title)
+    return bool(w) and any(len(w & x) / len(w) >= 0.5 for x in words)
+
+
+def pick_idea(ch: dict | None = None) -> dict | None:
+    """La idea más reciente sin usar de la nave: primero los borradores de la sala de guionistas (guion completo), luego las
+    premisas del bot de ideas. Nunca una que ya usó Claude (usado_por) o este canal. None si no queda ninguna."""
+    nd = nave_dir()
+    if not nd:
+        return None
+    ch = ch or channel()
+    keys, words = _used()
+    for sub in ((ch.get("humor") or {}).get("ideas_dirs") or IDEA_DIRS):
+        base = nd / "guiones" / "propuestos" / sub
+        for f in sorted((base / "borradores").glob("*/*.json"), key=lambda x: (x.parent.name, x.name), reverse=True):
+            try:
+                b = json.loads(f.read_text(encoding="utf-8"))
+            except ValueError:
+                continue
+            ep = b.get("episode") or {}
+            key = f"{sub}/borradores/{f.parent.name}/{f.name}"
+            title = b.get("title") or ep.get("title") or ep.get("case") or f.stem
+            if b.get("usado_por") or key in keys or _taken(title, words):
+                continue
+            lines = [str(sc.get("narration") or "") for sc in ep.get("scenes") or []]
+            return {"key": key, "title": title, "premise": b.get("premise") or ep.get("case") or "",
+                    "script": [x for x in lines if x][:20]}
+        for f in sorted(base.glob("20*.json"), reverse=True):
+            try:
+                d = json.loads(f.read_text(encoding="utf-8"))
+            except ValueError:
+                continue
+            for i, idea in enumerate(d.get("ideas") or [] if isinstance(d, dict) else d):
+                key = f"{sub}/{f.name}#{i}"
+                title = idea.get("title") or ""
+                if idea.get("usado_por") or key in keys or _taken(title, words):
+                    continue
+                return {"key": key, "title": title, "premise": idea.get("premise") or "", "cold_open": idea.get("cold_open") or "",
+                        "beats": idea.get("beats") or []}
+    return None
+
+
+def ask(prompt: str, timeout: int = 400) -> tuple[str, str, dict]:
+    """IAs gratuitas de la nave (nave/bots/ia.py, encargo de Luis); sin la nave, su copia en el motor (free_ai)."""
+    nd = nave_dir()
+    f = nd / "bots" / "ia.py" if nd else None
+    if f and f.exists():
+        spec = importlib.util.spec_from_file_location("nave_ia", f)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.preguntar(prompt, timeout=timeout)
+    from . import free_ai
+    return free_ai.preguntar(prompt, timeout=timeout)
 
 
 # ------------------------------------------------------------------ guion con IA gratuita
@@ -160,7 +242,7 @@ def _humor_doc() -> str:
     return "\n".join(out)[:20000]
 
 
-def build_prompt(slot: datetime, plan: dict, errors: list[str] | None = None, prev: str | None = None) -> str:
+def build_prompt(slot: datetime, plan: dict, errors: list[str] | None = None, prev: str | None = None, idea: dict | None = None) -> str:
     from . import experiments
     ch = channel()
     hum = ch.get("humor") or {}
@@ -173,6 +255,8 @@ def build_prompt(slot: datetime, plan: dict, errors: list[str] | None = None, pr
     prev_set = release_rules.previous_set(eid.replace("<slug>", "zzz"), "test")
     hs = "B" if prev_set == "A" else "A"
     tags = release_rules.hashtag_sets().get(hs, [])
+    idea_txt = ("IDEA TO USE (from the channel's writers' room; keep its core joke, rewrite freely to fit the experiment and the EXISTING sets; "
+                "ignore any set it mentions that is not in the list above): " + json.dumps(idea, ensure_ascii=False)) if idea else "Choose the idea yourself (new, not in the recent list)."
     base = f"""You write ONE test episode (JSON) for the comedy YouTube Shorts / TikTok / Instagram channel «{ch.get('brand')}».
 Narrator/main character: {hum.get('narrator')} (in the JSON his slot is always who "earl"; the renderer swaps in the channel's character).
 This is a TEST video, only for TikTok and Instagram: its purpose is to TRY SOMETHING NEW (a new idea, format, structure, rhythm,
@@ -206,6 +290,8 @@ CHECKLIST (the validator rejects these most often):
 - Release: yt_hook {{event, people}} and BOTH words must appear in the YouTube title.
 
 RECENT VIDEOS (do NOT repeat these ideas): {json.dumps([e.get('case') or e.get('title') for e in recent], ensure_ascii=False)}
+
+{idea_txt}
 
 Answer with ONLY a JSON object: {{"episode": {{...}}, "release": {{...}}}}"""
     base = base.replace("{hs}", hs).replace("{tags}", " ".join(tags))
@@ -259,20 +345,28 @@ def check(ep: dict, rel: dict) -> list[str]:
 
 
 def write(slot: datetime) -> Path:
-    from . import experiments, free_ai
+    from . import experiments
     plan = experiments.plan("explore", seed=slot.isoformat())
     B = experiments.bank()
     if "fact" in plan["exp"] and "none" in B.get("fact", {}).get("options", {}):
         plan["exp"]["fact"] = "none"   # sin Claude nadie comprueba la fuente: las pruebas no afirman datos reales
+    idea = pick_idea()
+    print("idea:", (idea or {}).get("key") or "la elige la IA", (idea or {}).get("title") or "")
     errors, prev, log = None, None, []
     for i in range(MAX_TRIES):
-        txt, model, _ = free_ai.preguntar(build_prompt(slot, plan, errors, prev), timeout=400)
+        try:
+            txt, model, _ = ask(build_prompt(slot, plan, errors, prev, idea), timeout=400)
+        except RuntimeError as e:   # todas las IAs sin cuota: se reintenta en el siguiente cron
+            raise SystemExit(f"IAs gratuitas sin respuesta: {e}")
         prev = txt
         try:
             out = _parse(txt)
             ep, rel = out["episode"], out["release"]
             ep["lane"], ep["test_slot"], ep["exp"] = "test", slot.isoformat(), {**(ep.get("exp") or {}), **plan["exp"]}   # manda el plan
             ep["written_by"] = model
+            ep["prueba"] = True   # Luis: se comparan aparte de los vídeos de verdad
+            if idea:
+                ep["idea"] = {"key": idea["key"], "title": idea["title"]}
             autofix(ep, rel)
             errors = check(ep, rel)
         except (ValueError, KeyError, TypeError) as e:
@@ -309,18 +403,92 @@ def review(ep_id: str, contact: Path) -> tuple[bool, list[str]]:
     return bool(r.get("ok")), [str(x) for x in r.get("problems") or []] + [f"(revisado por {model})"]
 
 
+# ------------------------------------------------------------------ Buffer: sitio libre (plan gratis)
+def _buffer(query: str, key: str) -> dict:
+    req = urllib.request.Request("https://api.buffer.com", data=json.dumps({"query": query}).encode(), method="POST",
+                                 headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        out = json.load(r)
+    if out.get("errors"):
+        raise RuntimeError("Buffer: " + "; ".join(str(e.get("message")) for e in out["errors"]))
+    return out.get("data") or {}
+
+
+def buffer_scheduled(key: str) -> int:
+    """Publicaciones programadas ahora mismo en el Buffer del canal (todas sus organizaciones). Solo lectura."""
+    n = 0
+    for org in (_buffer("query { account { organizations { id } } }", key).get("account") or {}).get("organizations") or []:
+        q = ('query { posts(input: { organizationId: %s, filter: { status: [scheduled] } }%s) '
+             '{ edges { node { id } } } }')
+        try:
+            data = _buffer(q % (json.dumps(str(org["id"])), ", first: 100"), key)
+        except RuntimeError:   # por si la API no acepta «first»: la página por defecto basta para saber si hay sitio
+            data = _buffer(q % (json.dumps(str(org["id"])), ""), key)
+        n += len(((data.get("posts") or {}).get("edges")) or [])
+    return n
+
+
+def wait_room(slot: datetime, need: int = 2, key: str | None = None, poll: int = 300) -> tuple[bool, str]:
+    """Espera (como mucho hasta que el hueco caduque) a que el Buffer gratis tenga sitio para la prueba y la reserva."""
+    key = key or os.environ.get("BUFFER_API_KEY", "")
+    limit = int(((channel().get("humor") or {}).get("buffer_limit")) or BUFFER_LIMIT)
+    if not key:
+        return False, "falta el secreto BUFFER_API_KEY"
+    while True:
+        try:
+            n = buffer_scheduled(key)
+        except Exception as e:   # noqa: BLE001  (sin poder contar no se programa: el límite manda)
+            return False, f"no se pudo contar lo programado en Buffer: {e}"
+        if n + need + BUFFER_RESERVE <= limit:
+            return True, f"Buffer: {n} programadas + {need} de la prueba (límite {limit}, reserva {BUFFER_RESERVE})"
+        if datetime.now(MADRID) + timedelta(seconds=poll) > slot + LATE:
+            return False, f"Buffer lleno ({n} programadas de {limit}) hasta que caducó el hueco"
+        print(f"Buffer: {n} programadas; espero sitio…", flush=True)
+        _time.sleep(poll)
+
+
+def _auto_produce():
+    spec = importlib.util.spec_from_file_location("auto_produce", ROOT / "publisher" / "auto_produce.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def gate(ep_id: str, manifest: Path, contact: Path, slot: datetime) -> dict:
+    """QA técnico de siempre → revisión visual → sitio en Buffer → minutos y modo. Cualquier fallo: no se publica."""
+    m = json.loads(manifest.read_text()) if manifest.exists() and manifest.stat().st_size else {}
+    ok, msg = _auto_produce().gate(m)
+    if not ok:
+        return {"ok": False, "msg": msg}
+    if not contact.exists() or not contact.stat().st_size:
+        return {"ok": False, "msg": "falta la hoja de contacto: sin revisión visual no se publica"}
+    try:
+        vok, probs = review(ep_id, contact)
+    except Exception as e:   # noqa: BLE001
+        return {"ok": False, "msg": f"revisión visual sin respuesta: {e}"}
+    if not vok:
+        return {"ok": False, "msg": "revisión visual: " + " · ".join(probs)}
+    rok, rmsg = wait_room(slot)
+    if not rok:
+        return {"ok": False, "msg": rmsg}
+    mins, mode = timing(slot)
+    return {"ok": True, "msg": f"{msg}; revisión visual OK; {rmsg}", "minutes": mins, "mode": mode}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("slots"); s.add_argument("day", nargs="?")
     sub.add_parser("due")
+    sub.add_parser("idea")
     w = sub.add_parser("write"); w.add_argument("slot")
     r = sub.add_parser("review"); r.add_argument("episode"); r.add_argument("contact")
+    g = sub.add_parser("gate"); g.add_argument("episode"); g.add_argument("manifest"); g.add_argument("contact"); g.add_argument("slot")
     a = ap.parse_args(argv)
     out = os.environ.get("GITHUB_OUTPUT")
 
     def put(**kv):
-        line = "".join(f"{k}={v}\n" for k, v in kv.items())
+        line = "".join(f"{k}={str(v).replace(chr(10), ' ')}\n" for k, v in kv.items())
         print(line, end="")
         if out:
             with open(out, "a") as f:
@@ -328,20 +496,33 @@ def main(argv: list[str] | None = None) -> int:
 
     if a.cmd == "slots":
         d = date.fromisoformat(a.day) if a.day else datetime.now(MADRID).date()
-        w0, w1 = window(d)
-        print(f"luz en EE. UU.: {w0:%H:%M} → {w1:%H:%M} (Madrid)")
         print("pruebas:", ", ".join(f"{x:%H:%M}" for x in slots(d)), "| de verdad:", ", ".join(f"{x:%H:%M}" for x in main_slots(d)))
     elif a.cmd == "due":
         s_ = due() if main_voice_ok() else None
         put(slot=s_.isoformat() if s_ else "", hhmm=f"{s_:%H:%M}" if s_ else "")
+    elif a.cmd == "idea":
+        print(json.dumps(pick_idea(), ensure_ascii=False, indent=1))
     elif a.cmd == "write":
-        p = write(datetime.fromisoformat(a.slot))
-        put(episode=p.relative_to(ROOT).as_posix())
+        slot = datetime.fromisoformat(a.slot)
+        try:
+            p = write(slot)
+        except SystemExit as e:   # ronda fallida: se apunta y el siguiente cron lo reintenta (hasta MAX_ROUNDS)
+            st = _state()
+            n = st.setdefault("rounds", {}).get(slot.isoformat(), 0) + 1
+            st["rounds"][slot.isoformat()] = n
+            _save_state(st)
+            put(episode="", failed="true", giveup=str(n >= MAX_ROUNDS).lower(), msg=f"ronda {n}/{MAX_ROUNDS}: {str(e.code)[:300]}")
+            return 0
+        put(episode=p.relative_to(ROOT).as_posix(), failed="false", giveup="false", msg="")
     elif a.cmd == "review":
         ok, probs = review(a.episode, Path(a.contact))
         print("revisión visual:", "OK" if ok else "NO", *probs, sep="\n  ")
-        put(ok=str(ok).lower(), msg=" · ".join(probs)[:400].replace("\n", " "))
+        put(ok=str(ok).lower(), msg=" · ".join(probs)[:400])
         return 0 if ok else 1
+    elif a.cmd == "gate":
+        res = gate(a.episode, Path(a.manifest), Path(a.contact), datetime.fromisoformat(a.slot))
+        print("puerta:", "OK" if res["ok"] else "NO", res["msg"])
+        put(ok=str(res["ok"]).lower(), msg=res["msg"][:500], minutes=res.get("minutes", 0), mode=res.get("mode", ""))
     return 0
 
 

@@ -74,7 +74,16 @@ def youtube_stats(ids: list[str]) -> dict[str, dict]:
     return out
 
 
-def merge(perf: dict, metrics: dict, pub_dir: Path, now: str) -> int:
+def _is_test(pub_dir: Path, eid: str, perf_dir: Path | None) -> bool:
+    for d in [x for x in (perf_dir, Path(__file__).resolve().parents[1] / "episodes") if x]:
+        try:
+            return json.loads((d / f"{eid}.json").read_text(encoding="utf-8")).get("lane") == "test"
+        except (OSError, ValueError):
+            continue
+    return False
+
+
+def merge(perf: dict, metrics: dict, pub_dir: Path, now: str, perf_dir: Path | None = None) -> int:
     vids = {v["id"]: v for v in perf.setdefault("videos", [])}
     pubs = {}
     for f in sorted(pub_dir.glob("*/published.json")):
@@ -109,6 +118,8 @@ def merge(perf: dict, metrics: dict, pub_dir: Path, now: str) -> int:
             v = {"id": eid, "published_at": None, "links": {}, "stats": {}}
             perf["videos"].append(v)
             vids[eid] = v
+        if _is_test(pub_dir, eid, perf_dir):   # Luis (14-12-2026): las pruebas de IG/TikTok se comparan aparte
+            v["prueba"] = True
         if not v.get("published_at") and pub.get("due_at"):
             v["published_at"] = str(pub["due_at"])[:16]
         nets = dict(metrics.get(eid) or {})
@@ -145,7 +156,7 @@ def main(argv=None) -> int:
     perf_path = Path(a[2])
     perf = json.loads(perf_path.read_text(encoding="utf-8"))
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")
-    n = merge(perf, metrics, Path(a[1]), now)
+    n = merge(perf, metrics, Path(a[1]), now, perf_path.parent)
     perf_path.write_text(json.dumps(perf, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{n} cifras guardadas en {perf_path} ({now} UTC)")
     return 0

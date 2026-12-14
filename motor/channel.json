@@ -56,6 +56,22 @@
   "humor": {
     "narrator": "rocco",
     "voice": "Puck",
-    "note": "Rocco, el mapache, con voz Puck (elegidos por Luis el 13-12-2026). Achird es la voz de Earl (Mayday Atlas)."
+    "note": "Rocco, el mapache, con voz Puck (elegidos por Luis el 13-12-2026). Achird es la voz de Earl (Mayday Atlas).",
+    "slots": [
+      "18:00",
+      "20:30",
+      "23:00"
+    ],
+    "test_slots": [
+      "13:00",
+      "15:00",
+      "17:00"
+    ],
+    "ideas_dirs": [
+      "orynax-humor",
+      "orynax"
+    ],
+    "buffer_limit": 10,
+    "test_note": "Encargo de Luis (14-12-2026): pruebas solo IG + TikTok a estas horas (Madrid), igual que Earl."
   }
 }

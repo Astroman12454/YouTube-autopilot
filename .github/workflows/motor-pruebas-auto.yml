@@ -1,0 +1,213 @@
+name: Motor - Pruebas automáticas (IG + TikTok, sin Claude)
+
+# Encargo de Luis (14-12-2026, nave/bandeja/claude/pruebas-tiktok-ig.md): vídeos de PRUEBA solo en Instagram y TikTok
+# (nunca YouTube) a las 13:00, 15:00 y 17:00 de Madrid, igual en los dos canales; las salidas normales no se tocan.
+# Todo lo hace GitHub con IAs gratuitas, sin gastar uso de Claude (cutaway/engine/testlane.py):
+#   1. ¿toca? hueco de prueba entre 2 h 50 min antes y 1 h 40 min después de su hora, sin producir (los crons llegan tarde)
+#   2. idea de la nave (borrador de la sala de guionistas o premisa sin usar) → guion con nave/bots/ia.py → validador del motor
+#   3. el MISMO render y QA de siempre (sin voz de reserva) → revisión visual con Gemini → sitio en el Buffer gratis (10 a la vez)
+#   4. Buffer solo Instagram + TikTok a su hora; si llega tarde, en cuanto esté (solo esa)
+#   5. "prueba": true en _produced.json (y en _performance.json al medir); aviso a Luis SOLO si algo falla
+# Pausa: crea el archivo PAUSA_PRUEBAS junto a channel.json (o desactiva este flujo en Actions).
+on:
+  schedule:
+    - cron: "10,40 8-16 * * *"
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "forzar un hueco (ISO, p. ej. 2026-12-15T13:00:00+01:00); vacío = el que toque"
+        required: false
+      episode:
+        description: "retomar un episodio de prueba YA renderizado (episodes/<id>.json): solo revisión y publicación"
+        required: false
+
+defaults:
+  run:
+    working-directory: motor
+
+permissions:
+  contents: write
+
+concurrency:
+  group: motor-pruebas-auto
+  cancel-in-progress: false
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      episode: ${{ steps.w.outputs.episode || steps.r.outputs.episode }}
+      sha: ${{ steps.c.outputs.sha || steps.r.outputs.sha }}
+      slot: ${{ steps.d.outputs.slot || steps.r.outputs.slot }}
+      hhmm: ${{ steps.d.outputs.hhmm || steps.r.outputs.hhmm }}
+      rendered: ${{ steps.r.outputs.episode != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retomar uno ya renderizado
+        id: r
+        if: inputs.episode != ''
+        run: |
+          python3 -c "import json;from datetime import datetime;s=json.load(open('${{ inputs.episode }}'))['test_slot'];print('episode=${{ inputs.episode }}');print('slot='+s);print('hhmm='+datetime.fromisoformat(s).strftime('%H:%M'))" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: inputs.episode == ''
+        with:
+          python-version: "3.12"
+      - name: ¿Toca prueba?
+        id: d
+        if: inputs.episode == ''
+        run: |
+          [ -f PAUSA_PRUEBAS ] && [ -z "${{ inputs.slot }}" ] && { echo "pruebas en pausa (a mano con slot sí se puede)"; echo "slot=" >> "$GITHUB_OUTPUT"; exit 0; }
+          pip install -q pyyaml numpy
+          if [ -n "${{ inputs.slot }}" ]; then
+            echo "slot=${{ inputs.slot }}" >> "$GITHUB_OUTPUT"
+            python3 -c "from datetime import datetime;print('hhmm='+datetime.fromisoformat('${{ inputs.slot }}').strftime('%H:%M'))" >> "$GITHUB_OUTPUT"
+          else
+            python -m cutaway.engine.testlane due
+          fi
+      - name: Ideas e IAs gratuitas de la nave (repo público)
+        if: steps.d.outputs.slot != ''
+        uses: actions/checkout@v4
+        with:
+          repository: Astroman12454/nave
+          path: nave_src
+      - name: Guion con IA gratuita (validado por el motor)
+        id: w
+        if: steps.d.outputs.slot != ''
+        env:
+          NAVE_DIR: ${{ github.workspace }}/nave_src
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+        run: python -m cutaway.engine.testlane write "${{ steps.d.outputs.slot }}"
+      - name: Subir el episodio (o apuntar la ronda fallida)
+        id: c
+        if: steps.d.outputs.slot != ''
+        run: |
+          git config user.name "motor-bot"; git config user.email "actions@users.noreply.github.com"
+          EP="${{ steps.w.outputs.episode }}"
+          if [ -n "$EP" ]; then
+            ID="$(basename "$EP" .json)"; git add "$EP" "episodes/releases/$ID.json"
+            git commit -qm "prueba: $ID (IA gratuita, ${{ steps.d.outputs.hhmm }})"
+          else
+            git add episodes/_testlane.json; git commit -qm "prueba ${{ steps.d.outputs.hhmm }}: ronda de guion fallida" || true
+          fi
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((i * 7)); done
+          [ -n "$EP" ] && echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT" || true
+      - name: Aviso si la IA no consiguió el guion (tras todas las rondas)
+        if: steps.w.outputs.giveup == 'true'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python publisher/auto_produce.py notify "Prueba de las ${{ steps.d.outputs.hhmm }}: NO sale" \
+            "Las IAs gratuitas no lograron un guion válido. ${{ steps.w.outputs.msg }}" \
+            --url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+  render:
+    needs: write
+    if: needs.write.outputs.episode != '' && needs.write.outputs.rendered != 'true'
+    uses: ./.github/workflows/motor-render.yml
+    with:
+      episode: ${{ needs.write.outputs.episode }}
+      ref: ${{ needs.write.outputs.sha }}
+      voice: gemini   # sin voz de reserva: una prueba nunca sale con peor voz
+    secrets: inherit
+
+  gate:
+    needs: [write, render]
+    if: always() && needs.write.outputs.episode != '' && (needs.render.result == 'success' || needs.render.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 240   # puede esperar a que haya sitio en el Buffer gratis
+    outputs:
+      ok: ${{ steps.g.outputs.ok }}
+      msg: ${{ steps.g.outputs.msg }}
+      minutes: ${{ steps.g.outputs.minutes }}
+      mode: ${{ steps.g.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.write.outputs.sha }}   # el episodio se subió después de empezar el flujo
+      - name: QA técnico + revisión visual + sitio en Buffer
+        id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          ID="$(basename "${{ needs.write.outputs.episode }}" .json)"; R="${{ github.repository }}"
+          gh api "repos/$R/contents/cutaway_out/$ID/manifest.json?ref=renders" -H "Accept: application/vnd.github.raw" > /tmp/manifest.json || echo '{}' > /tmp/manifest.json
+          gh api "repos/$R/contents/cutaway_out/$ID/contact.jpg?ref=renders" -H "Accept: application/vnd.github.raw" > /tmp/contact.jpg || true
+          pip install -q pyyaml numpy
+          python -m cutaway.engine.testlane gate "$ID" /tmp/manifest.json /tmp/contact.jpg "${{ needs.write.outputs.slot }}"
+
+  publish:
+    needs: [write, gate]
+    if: always() && needs.gate.outputs.ok == 'true'
+    uses: ./.github/workflows/motor-publish.yml
+    with:
+      episode: ${{ needs.write.outputs.episode }}
+      mode: ${{ needs.gate.outputs.mode }}
+      delay_minutes: ${{ needs.gate.outputs.minutes }}
+      networks: instagram,tiktok   # las pruebas nunca van a YouTube
+      youtube_via: buffer
+      confirm: PUBLICAR
+      ref: ${{ needs.write.outputs.sha }}
+    secrets: inherit
+
+  record:
+    needs: [write, render, gate, publish]
+    if: always() && needs.write.outputs.episode != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apuntar en _produced.json (y avisar solo si falló)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GATE_MSG: ${{ needs.gate.outputs.msg }}
+        run: |
+          EP="${{ needs.write.outputs.episode }}"; ID="$(basename "$EP" .json)"; R="${{ github.repository }}"; HH="${{ needs.write.outputs.hhmm }}"
+          git config user.name "motor-bot"; git config user.email "actions@users.noreply.github.com"
+          raw() { gh api "repos/$R/contents/cutaway_out/$ID/$1?ref=renders" -H "Accept: application/vnd.github.raw"; }
+          raw manifest.json > /tmp/manifest.json || echo '{}' > /tmp/manifest.json
+          OK=""
+          if [ "${{ needs.publish.result }}" = "success" ] && raw published.json > /tmp/published.json \
+             && python3 -c "import json,sys;p=json.load(open('/tmp/published.json'))['posts'];sys.exit(0 if all(p.get(n,{}).get('ok') for n in ('instagram','tiktok')) else 1)"; then OK=1; fi
+          if [ -n "$OK" ]; then WHY=""
+          elif [ "${{ needs.render.result }}" = "failure" ] || [ "${{ needs.render.result }}" = "cancelled" ]; then WHY="el render falló"
+          elif [ "${{ needs.gate.outputs.ok }}" != "true" ]; then WHY="${GATE_MSG:-no pasó la puerta de calidad}"
+          else WHY="Buffer no la programó en Instagram y TikTok"; fi
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin main
+            if [ -n "$OK" ]; then
+              python publisher/auto_produce.py record --episode "$EP" --manifest /tmp/manifest.json --published /tmp/published.json \
+                --slot "$HH" --render-run "${{ github.run_id }}" --publish-run "${{ github.run_id }}" --mode "${{ needs.gate.outputs.mode }}"
+            else
+              WHY="$WHY" python3 - "$ID" <<'PY'
+          import json, os, sys
+          p = "episodes/_produced.json"; d = json.load(open(p)); i = sys.argv[1]
+          e = next((x for x in d["episodes"] if x.get("id") == i), None) or (d["episodes"].append({"id": i}) or d["episodes"][-1])
+          e.update({"lane": "test", "prueba": True, "status": "not_published", "note": "Prueba no publicada: " + os.environ["WHY"][:400]})
+          json.dump(d, open(p, "w"), ensure_ascii=False, indent=2); open(p, "a").write("\n")
+          PY
+            fi
+            git add episodes/_produced.json; git diff --cached --quiet && break
+            git commit -qm "prueba: $ID ($([ -n "$OK" ] && echo programada || echo no publicada))"
+            git push -q origin HEAD:main && break
+            git reset -q --hard HEAD~1; sleep $((i * 7))
+          done
+          if [ -z "$OK" ]; then
+            python publisher/auto_produce.py notify "Prueba de las $HH: NO sale ($ID)" "$WHY" \
+              --url "https://github.com/$R/actions/runs/${{ github.run_id }}"
+            exit 1
+          fi
+          echo "- Prueba $ID · $HH (${{ needs.gate.outputs.mode }}) · solo IG + TikTok · [vídeo](https://github.com/$R/blob/renders/cutaway_out/$ID/final.mp4)" >> "$GITHUB_STEP_SUMMARY"

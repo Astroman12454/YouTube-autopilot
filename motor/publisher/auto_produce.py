@@ -84,6 +84,7 @@ def record(ep_id: str, manifest: dict, published: dict, slot: str, render_run: s
     try:
         if json.loads(epf.read_text(encoding="utf-8")).get("lane") == "test":
             e["lane"] = "test"
+            e["prueba"] = True   # Luis (14-12-2026): las pruebas se comparan aparte
     except (OSError, ValueError):
         pass
     _save(d)
