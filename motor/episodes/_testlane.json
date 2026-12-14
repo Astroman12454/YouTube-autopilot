@@ -1,0 +1,12 @@
+{
+ "rounds": {},
+ "fails": {
+  "2026-12-14T17:00:00+01:00": [
+   {
+    "episode": "2026-12-14-car-wash-god-01-en",
+    "why": "el render falló"
+   }
+  ]
+ },
+ "pubfails": {}
+}

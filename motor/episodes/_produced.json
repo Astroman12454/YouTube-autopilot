@@ -48,6 +48,13 @@
         "publish_run": 49314099045
       },
       "note": "Producción automática (GitHub) 18:00. QA superado (16.33 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2026-12-14-car-wash-god-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: el render falló"
     }
   ]
 }
