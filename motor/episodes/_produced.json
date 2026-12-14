@@ -68,8 +68,26 @@
       "case": "Rocco's snow war diary with neighbor Todd: literal snow robot (gift-wrapped snow, frozen pork shoulder, steamroller); sets: snow_duel, snow_dump, snow_gift, snow_ham, snow_roller, snow_rematch",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "queued",
-      "note": "Producción 20:30 del 14-12 (Claude)"
+      "status": "scheduled",
+      "note": "Producción 20:30 (Claude). Buffer IG 6b20334aeade056de171c28f, TT 6b20334a0e7abff5fdd82bad, YT 6b20334b092222675d453251",
+      "render_run": 49355010596,
+      "render": {
+        "qa": "passed",
+        "duration_s": 23.07,
+        "voice": "gemini-3.8-flash-tts"
+      },
+      "scheduled_at": "2026-12-14T20:29+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-14T19:28:50.000Z",
+        "publish_run": 49358634455
+      }
     }
   ]
 }
