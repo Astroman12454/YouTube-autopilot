@@ -4,9 +4,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+from cutaway.tests.refdata import mayday_only   # noqa: E402  (export_motor copia episodios de Mayday: en el otro canal no están)
 sys.path.insert(0, str(ROOT / "scripts" / "dev"))
 
 
+@mayday_only
 def test_export_keeps_installed_node_modules(tmp_path):
     from export_motor import export
     nm = tmp_path / "cutaway" / "render" / "node_modules" / "pkg"
