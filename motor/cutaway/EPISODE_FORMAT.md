@@ -377,6 +377,12 @@ nevera inteligente → dieta · Tesla → solo va a Ohio · «Bless you» → se
 Amazon → caja del tamaño de Kansas · timbre Ring que no deja entrar ni a Earl · «Accept All Cookies» → las cookies le aceptan a él · GPS → por un lago hasta Canadá · «expert» en LinkedIn → le llama la NASA · Alexa literal → le trae un caballo · alarma del coche → banda de vecinos de gira · un punto menos de crédito → el banco se lleva al perro y a la abuela · camioneta → pide el divorcio · Carolina Reaper → dragón · Costco → canoa, 400 perritos y esposa ·
 ensalada frita (comida «sana» en EE. UU.) · su casa le denuncia (en caricatura, sin violencia).
 
+**Ideas locas que Luis quiere probar (14-12-2026: «ese tipo de ideas locas es lo que estoy buscando para que la gente se quede»):** vídeos con
+un personaje secundario (el vecino que le molesta), relaciones imposibles («What if his boyfriend was from another planet?»), vidas alternativas
+en otra época con ascenso épico («nace siervo en 1442 y acaba de rey»). En el banco: `topic` alt_life / sci_fi / rivalry / romance,
+`format` life_story y la pieza `cast` (solo, crowd, secondary). La esclavitud no se usa como chiste (Luis: «nunca humor sobre víctimas reales»):
+el arco «de abajo del todo a rey» se cuenta con un campesino o un siervo medieval.
+
 ### Humor con Mayday Mike (Luis, 10-12-2026)
 Guías de supervivencia en broma al estilo de los Shorts de humor de personaje plano, en inglés y con chistes de EE. UU., pero con
 **personaje propio** (nunca copiar el de otro canal): Mayday Mike, socorrista torpe con casco amarillo, chaleco naranja y bigote

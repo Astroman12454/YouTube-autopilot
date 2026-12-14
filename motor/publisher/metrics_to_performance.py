@@ -19,7 +19,8 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(__file__))
 
-KEYS = {"views": "views", "reactions": "likes", "likes": "likes", "comments": "comments", "shares": "shares", "saves": "saves"}
+KEYS = {"views": "views", "reactions": "likes", "likes": "likes", "comments": "comments", "shares": "shares", "saves": "saves",
+        "reach": "reach", "impressions": "impressions", "follows": "follows"}   # todo lo que da Buffer (Luis: «fijarse en todos los detalles»)
 HISTORY_MAX = 12
 
 
@@ -36,6 +37,9 @@ def buffer_stats(m: dict, duration: float | None) -> dict:
         v = _num(m.get(k))
         if v is not None:
             out[dst] = int(v)
+    er = _num(m.get("engagementRate"))
+    if er is not None:
+        out["engagement_rate"] = round(er, 2)
     t = _num(m.get("averageTimeWatched"))
     if t is not None:
         t = t / 1000 if t > 600 else t   # Buffer da segundos; si viniera en milisegundos se convierte
@@ -119,7 +123,7 @@ def _put(v: dict, net: str, s: dict, now: str, src: str) -> None:
     cur["measured_at"] = now
     cur["source"] = src
     h = cur.setdefault("history", [])
-    h.append({"at": now, **{k: s[k] for k in ("views", "likes", "comments", "shares", "avg_view_pct") if k in s}})
+    h.append({"at": now, **{k: s[k] for k in ("views", "likes", "comments", "shares", "saves", "follows", "avg_view_s", "avg_view_pct") if k in s}})
     del h[:-HISTORY_MAX]
 
 
