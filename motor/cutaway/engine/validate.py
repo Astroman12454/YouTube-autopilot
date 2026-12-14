@@ -10,6 +10,15 @@ from . import experiments as _exp
 import re
 from pathlib import Path
 
+def _caricatures_ok() -> bool:
+    """Personajes nuevos = los aprueba Luis (CLAUDE.md). Hasta entonces el validador no deja usar `extras`."""
+    try:
+        ch = json.loads((Path(__file__).resolve().parents[2] / "channel.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return bool((ch.get("humor") or {}).get("caricatures_approved"))
+
+
 SPEC = json.loads((Path(__file__).resolve().parents[1] / "spec.json").read_text(encoding="utf-8"))
 LIM = SPEC["limits"]
 ID_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9-]{3,80}-en$")
@@ -698,6 +707,21 @@ def _info(v: dict, narration: str, where: str, errs: list[str]) -> None:
             errs.append(f"{w}.pop: ?, ! o ?!")
         if "bg" in b and b["bg"] not in SPEC["info_backgrounds"]:
             errs.append(f"{w}.bg '{b['bg']}' no existe")
+        if "extras" in b:   # caricaturas a los lados de Earl (14-12-2026): ["tourist", "texan:2e8b3a"] (tipo[:color de camiseta])
+            ex = b["extras"]
+            if not isinstance(ex, list) or not 1 <= len(ex) <= 2:
+                errs.append(f"{w}.extras: lista de 1 o 2 caricaturas")
+            else:
+                for e in ex:
+                    tp, _, col = str(e).partition(":")
+                    if tp not in SPEC["caricatures"]:
+                        errs.append(f"{w}.extras '{tp}' no existe ({', '.join(SPEC['caricatures'])})")
+                    if col and not re.fullmatch(r"[0-9a-fA-F]{6}", col):
+                        errs.append(f"{w}.extras '{e}': color en hex de 6 cifras (tourist:2e8b3a)")
+            if not str(b.get("bg", "")).startswith("toon_"):
+                errs.append(f"{w}.extras: solo en escenarios 3D (toon_*)")
+            if not _caricatures_ok():
+                errs.append(f"{w}.extras: las caricaturas esperan el visto bueno de Luis a su aspecto (channel.json → humor.caricatures_approved)")
         g = b.get("graphic")
         for j, gg in enumerate(g if isinstance(g, list) else ([g] if g else [])):
             _info_graphic(gg, f"{w}.graphic" + (f"[{j}]" if isinstance(g, list) else ""), errs)

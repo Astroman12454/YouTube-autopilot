@@ -171,6 +171,11 @@ def _taken(title: str, words: list[set[str]]) -> bool:
     return bool(w) and any(len(w & x) / len(w) >= 0.5 for x in words)
 
 
+def _focus() -> dict:
+    from . import experiments
+    return experiments.focus()
+
+
 def pick_idea(ch: dict | None = None) -> dict | None:
     """La idea más reciente sin usar de la nave: primero los borradores de la sala de guionistas (guion completo), luego las
     premisas del bot de ideas. Nunca una que ya usó Claude (usado_por) o este canal. None si no queda ninguna."""
@@ -179,8 +184,31 @@ def pick_idea(ch: dict | None = None) -> dict | None:
         return None
     ch = ch or channel()
     keys, words = _used()
+    def premises(base: Path, sub: str, files: list[Path]) -> dict | None:
+        for f in files:
+            try:
+                d = json.loads(f.read_text(encoding="utf-8"))
+            except ValueError:
+                continue
+            for i, idea in enumerate(d.get("ideas") or [] if isinstance(d, dict) else d):
+                key = f"{sub}/{f.name}#{i}"
+                title = idea.get("title") or ""
+                if idea.get("usado_por") or idea.get("ready") is False or key in keys or _taken(title, words):
+                    continue   # ready: false → espera a que el motor tenga sus escenarios nuevos (sets_nuevos)
+                out = {"key": key, "title": title, "premise": idea.get("premise") or "", "cold_open": idea.get("cold_open") or "",
+                       "beats": idea.get("beats") or []}
+                if idea.get("sets"):
+                    out["sets"] = idea["sets"]
+                return out
+        return None
+
     for sub in ((ch.get("humor") or {}).get("ideas_dirs") or IDEA_DIRS):
         base = nd / "guiones" / "propuestos" / sub
+        # Ideas del formato fijado por Luis (foco-<opción>.json, p. ej. foco-us_satire.json) van antes que todo lo demás
+        foc = [base / f"foco-{o}.json" for o in _focus().values()]
+        got = premises(base, sub, [f for f in foc if f.exists()])
+        if got:
+            return got
         for f in sorted((base / "borradores").glob("*/*.json"), key=lambda x: (x.parent.name, x.name), reverse=True):
             try:
                 b = json.loads(f.read_text(encoding="utf-8"))
@@ -194,18 +222,9 @@ def pick_idea(ch: dict | None = None) -> dict | None:
             lines = [str(sc.get("narration") or "") for sc in ep.get("scenes") or []]
             return {"key": key, "title": title, "premise": b.get("premise") or ep.get("case") or "",
                     "script": [x for x in lines if x][:20]}
-        for f in sorted(base.glob("20*.json"), reverse=True):
-            try:
-                d = json.loads(f.read_text(encoding="utf-8"))
-            except ValueError:
-                continue
-            for i, idea in enumerate(d.get("ideas") or [] if isinstance(d, dict) else d):
-                key = f"{sub}/{f.name}#{i}"
-                title = idea.get("title") or ""
-                if idea.get("usado_por") or key in keys or _taken(title, words):
-                    continue
-                return {"key": key, "title": title, "premise": idea.get("premise") or "", "cold_open": idea.get("cold_open") or "",
-                        "beats": idea.get("beats") or []}
+        got = premises(base, sub, sorted(base.glob("20*.json"), reverse=True))
+        if got:
+            return got
     return None
 
 

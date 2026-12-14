@@ -234,13 +234,16 @@
     "text",
     "compare"
   ],
+  "caricatures": ["tourist", "texan", "frat", "karen", "gymbro", "fan", "florida", "influencer"],
   "music": [
     "dread",
     "mystery",
     "pursuit",
     "tension_v2",
     "cold_case",
-    "conspiracy"
+    "conspiracy",
+    "club",
+    "stadium"
   ],
   "limits": {
     "min_words": 60,
@@ -394,7 +397,10 @@
     "cross",
     "gull",
     "fire_river",
-    "rocket"
+    "rocket",
+    "maze",
+    "xray",
+    "sfx_words"
   ],
   "info_backgrounds": [
     "navy",
@@ -598,6 +604,39 @@
     "toon_skatepark",
     "toon_cemetery",
     "toon_zoo",
+    "toon_arena",
+    "toon_stadium",
+    "toon_festival",
+    "toon_festcamp",
+    "toon_concert",
+    "toon_club",
+    "toon_clubhall",
+    "toon_backstage",
+    "toon_concourse",
+    "toon_themepark",
+    "toon_convention",
+    "toon_warehouse",
+    "toon_timesquare",
+    "toon_speedway",
+    "toon_wrestling",
+    "toon_tailgate",
+    "toon_fitness",
+    "toon_villa",
+    "toon_techstore",
+    "toon_graduation",
+    "toon_vegas",
+    "toon_hollywood",
+    "toon_swamp",
+    "toon_bbq",
+    "toon_boardwalk",
+    "toon_springbreak",
+    "toon_pickleball",
+    "toon_streamer",
+    "toon_tinyflat",
+    "toon_doorbuster",
+    "toon_nachostand",
+    "toon_nachomaze",
+    "toon_nachomenu",
     "toon_war_yard",
     "toon_war_yes",
     "toon_war_december",
@@ -605,7 +644,7 @@
     "toon_proposal_jets",
     "toon_proposal_corn",
     "toon_proposal_news",
-    "toon_proposal_firework"
+    "toon_proposal_firework", "toon_speakerhome", "toon_speakerrock", "toon_speakerflood", "toon_speakerlawn", "toon_speakerkitchen", "toon_speakerfuneral"
   ],
   "info_tones": [
     "white",

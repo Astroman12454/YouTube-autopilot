@@ -57,6 +57,10 @@
     "life_story": {
      "how": "La vida entera en 30–45 s: de lo más bajo a lo más alto (o al revés), con saltos de tiempo y la edad o el año en el titular de cada escena.",
      "boost": true
+    },
+    "spiral": {
+     "how": "Espiral de giros (referencia @elrizoloco «¿Y si te pierdes en Fabrik?», 14-12-2026; la quiere Luis como estilo por defecto). Frase 1 = situación cotidiana de EE. UU. en pregunta («What if you got lost at Coachella?»). Luego 4–5 giros, cada uno MÁS absurdo y en una frase, con salto de tiempo («You go in Friday. You find the exit on Tuesday.»), un grupo de caricaturas que te adopta (beat `extras`, p. ej. 2 tourist o 2 texan: muy grandes, exagerados; solo cuando channel.json → humor.caricatures_approved; si no, cuéntalo con Earl y el gag gráfico), una consecuencia física imposible contada como dato (gráfico xray: «the bass moved your liver to your shoulder»), y un remate final con un sitio real cercano y lo que te ha cambiado («You walk out in Indio and can only say 'untz untz'»). El cierre y la duración los marcan las piezas ending y length (en la referencia: pregunta abierta «How long would YOU last?» y ~22 s). Cada giro con su gag visual: maze (perdido, el día cambia arriba), xray, sfx_words, mascot, o caricaturas.",
+     "boost": true
     }
    }
   },
@@ -194,6 +198,14 @@
     },
     "dread": {
      "how": "music dread: épica/drama exagerado para algo trivial."
+    },
+    "club": {
+     "how": "music club: techno de discoteca a 126 ppm con bombo constante bajo la voz (como la referencia de Fabrik). Para discotecas, festivales, conciertos, Las Vegas, fiestas.",
+     "boost": true
+    },
+    "stadium": {
+     "how": "music stadium: pisotón-pisotón-palmada y órgano de pabellón. Para deporte, estadios, tailgate, graduaciones, 4 de julio.",
+     "boost": true
     }
    }
   },
@@ -229,6 +241,10 @@
     },
     "romance": {
      "how": "Pareja o cita absurda (primera cita, conocer a los suegros, aniversario) llevada al extremo.",
+     "boost": true
+    },
+    "us_satire": {
+     "how": "Sátira de la vida cotidiana en EE. UU. en primera persona («What if you woke up at Coachella?», «What if you were a Boston Celtics fan?», «What if you ran into a mega-YouTuber on the street?»). Se ríe de tipos de gente y costumbres lo justo para que se rían los aludidos Y sus rivales: el que hace el ridículo es Earl (el fan más intenso, el que paga de más); exagerar precios, colas, obsesiones y rivalidades, cada bando caricaturizado por igual. Nada de política, religión ni aspecto físico. Marcas, festivales y equipos se pueden NOMBRAR en texto; en pantalla solo logos de parodia parecidos, nunca el oficial. Famosos reales: nunca su cara ni su voz, solo un personaje inventado parecido («the billionaire YouTuber»).",
      "boost": true
     }
    }

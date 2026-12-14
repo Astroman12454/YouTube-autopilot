@@ -402,7 +402,70 @@ const RocketG: React.FC<GP> = ({ g, bt, t }) => {
   </g>;
 };
 
-export const COMEDY_GRAPHICS: Record<string, React.FC<GP>> = { mascot: MascotG, shark: SharkG, cross: CrossG, gull: GullG, fire_river: FireRiverG, rocket: RocketG };
+
+/* ---------------------------------------------------------------------------------------------
+ * Gags gráficos de la referencia @elrizoloco «¿Y si te pierdes en Fabrik?» (Luis, 14-12-2026): en mitad del 3D, un panel que cuenta el
+ * chiste como un diagrama. maze: laberinto con «YOU ARE HERE» y la etiqueta del día que cambia; xray: radiografía con un órgano que se
+ * va de sitio; sfx_words: onomatopeyas que se amontonan («USA! USA!», «BOOM BOOM»).
+ * --------------------------------------------------------------------------------------------- */
+const rnd = (i: number) => { const v = Math.sin(i * 91.7 + 13.1) * 43758.5453; return v - Math.floor(v); };
+const mazeCache = new Map<number, number[][]>();
+function mazeWalls(seed: number, n: number) {   // laberinto perfecto por búsqueda en profundidad; 1 = pared derecha, 2 = pared abajo
+  const key = seed * 100 + n; const c = mazeCache.get(key); if (c) return c;
+  const cells = [...Array(n)].map(() => [...Array(n)].map(() => 3)); const seen = [...Array(n)].map(() => Array(n).fill(false));
+  const st: [number, number][] = [[0, 0]]; seen[0][0] = true; let i = 0;
+  while (st.length) { const [x, y] = st[st.length - 1]; const nb = ([[1, 0], [-1, 0], [0, 1], [0, -1]] as [number, number][]).filter(([dx, dy]) => x + dx >= 0 && y + dy >= 0 && x + dx < n && y + dy < n && !seen[y + dy][x + dx]);
+    if (!nb.length) { st.pop(); continue; } const [dx, dy] = nb[Math.floor(rnd(seed + i++) * nb.length)]; const nx = x + dx, ny = y + dy;
+    if (dx === 1) cells[y][x] &= ~1; if (dx === -1) cells[ny][nx] &= ~1; if (dy === 1) cells[y][x] &= ~2; if (dy === -1) cells[ny][nx] &= ~2;
+    seen[ny][nx] = true; st.push([nx, ny]); }
+  mazeCache.set(key, cells); return cells;
+}
+const MazeG: React.FC<GP> = ({ g, bt, t }) => {
+  const n = 10, S = 600, x0 = (SW - S) / 2, y0 = 860, cs = S / n; const cells = mazeWalls(Number(g.seed ?? 7), n);
+  const at = Number(g.at ?? 0); const cx = Math.floor(rnd(at * 3 + 1) * n), cy = Math.floor(rnd(at * 5 + 2) * n);
+  const k = EASE.out(clamp(bt / 0.35)), flip = EASE.out(clamp((bt - 0.1) / 0.3));
+  const path: string[] = [];
+  cells.forEach((row, y) => row.forEach((w, x) => { if (w & 1 && x < n - 1) path.push(`M ${x0 + (x + 1) * cs} ${y0 + y * cs} v ${cs}`); if (w & 2 && y < n - 1) path.push(`M ${x0 + x * cs} ${y0 + (y + 1) * cs} h ${cs}`); }));
+  return <g opacity={k}>
+    <rect x={x0 - 40} y={y0 - 230} width={S + 80} height={S + 270} rx={28} fill="#120a24" opacity={0.94} />
+    <rect x={SW / 2 - 170} y={y0 - 205} width={340} height={44} rx={8} fill="#d6262e" /><text x={SW / 2} y={y0 - 172} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={30} fill="#fff">{String(g.label ?? "LOST SINCE").toUpperCase()}</text>
+    <g transform={`translate(${SW / 2},${y0 - 105}) scale(1,${0.2 + 0.8 * flip})`}><rect x={-230} y={-50} width={460} height={100} rx={12} fill="#f4f4f2" stroke="#1d1d22" strokeWidth={5} />
+      <text y={26} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={74} fill="#1d1d22">{String(g.day ?? "FRIDAY").toUpperCase()}</text></g>
+    <rect x={x0} y={y0} width={S} height={S} fill="none" stroke="#ff3a8a" strokeWidth={8} />
+    <path d={path.join(" ")} stroke="#7a5aff" strokeWidth={7} strokeLinecap="round" fill="none" style={{ filter: "drop-shadow(0 0 8px #7a5aff)" }} />
+    <rect x={x0 + S - 6} y={y0 + 4} width={14} height={cs - 8} fill="#120a24" />
+    <text x={x0 + S - 10} y={y0 - 14} textAnchor="end" fontFamily="Montserrat" fontWeight={900} fontSize={30} fill="#3aff7a">{String(g.exit ?? "EXIT")}</text>
+    <circle cx={x0 + (cx + 0.5) * cs} cy={y0 + (cy + 0.5) * cs} r={16 + 4 * Math.sin(t * 8)} fill="#ff2a2a" stroke="#fff" strokeWidth={4} />
+    <text x={x0 + (cx + 0.5) * cs + (cx > n / 2 ? -26 : 26)} y={y0 + (cy + 0.5) * cs - 22} textAnchor={cx > n / 2 ? "end" : "start"} fontFamily="Montserrat" fontWeight={900} fontSize={28} fill="#fff" stroke="#120a24" strokeWidth={6} paintOrder="stroke">{String(g.here ?? "YOU ARE HERE")}</text>
+  </g>;
+};
+const SPOTS: Record<string, [number, number]> = { belly: [0, 120], chest: [0, 0], heart: [-30, -10], shoulder: [-120, -70], head: [0, -230], hand: [-200, 160], foot: [-55, 460], knee: [-55, 320], ear: [62, -230] };
+const XrayG: React.FC<GP> = ({ g, bt, t }) => {
+  const k = EASE.out(clamp(bt / 0.3)), mv = EASE.inOut(clamp((bt - 0.5) / 1.0)); const cx = SW / 2 + 60, cy = 1020, glow = { filter: "drop-shadow(0 0 10px #6ad8ff)" };
+  const a = SPOTS[String(g.from ?? "belly")] ?? SPOTS.belly, b = SPOTS[String(g.to ?? "shoulder")] ?? SPOTS.shoulder; const ox = a[0] + (b[0] - a[0]) * mv, oy = a[1] + (b[1] - a[1]) * mv;
+  const shake = g.speaker === false ? 0 : 5 * Math.sin(t * 40);
+  return <g opacity={k}>
+    <rect x={70} y={600} width={SW - 140} height={960} rx={28} fill="#0a1a3a" opacity={0.95} />
+    {g.speaker === false ? null : <g transform={`translate(240,${cy + 150})`}>{[0, 1, 2, 3].map((i) => { const r = 120 + ((t * 260 + i * 110) % 440); return <circle key={i} r={r} fill="none" stroke="#6ad8ff" strokeWidth={4} opacity={0.5 * (1 - r / 560)} />; })}
+      <rect x={-95} y={-150} width={190} height={300} rx={14} fill="#1d1d22" stroke="#6ad8ff" strokeWidth={4} /><circle r={70 + 4 * Math.sin(t * 40)} fill="#2a2a30" stroke="#6ad8ff" strokeWidth={4} /></g>}
+    <g transform={`translate(${cx + shake},${cy})`} stroke="#bfeeff" strokeWidth={9} fill="none" strokeLinecap="round" style={glow}>
+      <circle cy={-230} r={95} fill="#0e2a52" /><circle cx={-32} cy={-240} r={22} /><circle cx={32} cy={-240} r={22} />
+      <path d="M 0 -135 V 230" />{[-80, -40, 0, 40, 80].map((y) => <path key={y} d={`M -95 ${y} Q 0 ${y + 30} 95 ${y}`} />)}
+      <path d="M -150 -110 H 150 M -150 -110 L -200 160 M 150 -110 L 200 160 M -80 230 Q 0 280 80 230 M -55 250 V 470 M 55 250 V 470" />
+    </g>
+    <ellipse cx={cx + ox + shake} cy={cy + oy} rx={58} ry={38} fill="#ff4a5a" stroke="#fff" strokeWidth={4} />
+    <text x={cx + ox + shake} y={cy + oy - 52} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={34} fill="#ff4a5a" stroke="#0a1a3a" strokeWidth={6} paintOrder="stroke">{String(g.organ ?? "LIVER").toUpperCase()}</text>
+  </g>;
+};
+const SFX_COL = ["#ff3a8a", "#3ad0ff", "#ffd23a", "#3aff7a", "#ff7a3a"];
+const SfxWordsG: React.FC<GP> = ({ g, bt }) => {
+  const words = ((g.words as string[] | undefined) ?? ["BOOM"]).slice(0, 8); const every = Number(g.every ?? 0.35);
+  return <g>{words.map((w, i) => { const k = clamp((bt - i * every) / 0.18); if (k <= 0) return null; const s = 0.6 + 0.4 * EASE.out(k) + 0.25 * Math.max(0, 1 - (bt - i * every) / 0.3);
+    const x = 200 + rnd(i * 7 + 3) * 680, y = 640 + (i % 4) * 110 + rnd(i * 3) * 40, r = (rnd(i * 11) - 0.5) * 24;
+    return <g key={i} transform={`translate(${x},${y}) rotate(${r}) scale(${s})`}><text textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={64} fill={SFX_COL[i % SFX_COL.length]} stroke="#1d1d22" strokeWidth={10} paintOrder="stroke">{String(w).toUpperCase()}</text></g>; })}</g>;
+};
+
+export const COMEDY_GRAPHICS: Record<string, React.FC<GP>> = { mascot: MascotG, shark: SharkG, cross: CrossG, gull: GullG, fire_river: FireRiverG, rocket: RocketG, maze: MazeG, xray: XrayG, sfx_words: SfxWordsG };
 
 /** Fondos de humor: colores planos vivos con rayos de sol giratorios (*_burst), mar con olas y playa. */
 export const ComedyLayer: React.FC<{ bg: string; t: number }> = ({ bg, t }) => {

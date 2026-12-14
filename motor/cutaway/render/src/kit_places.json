@@ -5492,19 +5492,4215 @@
     ]
    ]
   },
-  {"name": "war_yard", "desc": "suburban front yard invaded by two army tanks, a helicopter and his girlfriend", "indoor": false, "ground": "#7cc95a", "sky": ["#5aa8e8", "#f2f8ff"], "props": [["house", 0, -18, 0, {"c": "#e8c8a8"}], ["house", -13, -16, 0, {"c": "#a8c8e8", "roof": "#4a5a6a"}], ["tree", 12, -13, 0, {"s": 1.7}], ["fence", -12, -11, 0, {"w": 8}], ["fence", 5, -11, 0, {"w": 8}], ["mailbox", 4.9, -3.6], ["tank", -3.9, -5.6, 0.35], ["tank", 4.0, -6.4, -2.75], ["chopper", 1.9, -7, -0.3, {"y": 4.6, "c": "#6a7a3a", "text": "ARMY"}], ["figure", -2.0, -2.6, 0.25, {"dress": true, "hair": true, "c": "#e8508a"}]]},
-  {"name": "war_yes", "desc": "the same yard: his girlfriend hugging the tank driver under a big heart", "indoor": false, "ground": "#7cc95a", "sky": ["#5aa8e8", "#f2f8ff"], "props": [["house", 0, -18, 0, {"c": "#e8c8a8"}], ["house", -13, -16, 0, {"c": "#a8c8e8", "roof": "#4a5a6a"}], ["tree", 12, -13, 0, {"s": 1.7}], ["fence", -12, -11, 0, {"w": 8}], ["fence", 5, -11, 0, {"w": 8}], ["mailbox", 4.9, -3.6], ["tank", 2.9, -6.2, -2.9], ["figure", -2.25, -2.6, 0.25, {"c": "#55662a", "pants": "#44542a", "cap": true, "capC": "#44542a", "focus": true}], ["figure", -1.15, -2.4, 0.2, {"dress": true, "hair": true, "veil": true, "c": "#ffffff"}], ["heart", -1.65, -2.8, 0, {"y": 2.65, "s": 0.8}], ["porta_potty", -4.6, -7]]},
-  {"name": "war_december", "desc": "the same yard in December snow with a calendar sign", "indoor": false, "ground": "#eef4fa", "sky": ["#8ab8e0", "#f4f8ff"], "props": [["house", 0, -18, 0, {"c": "#e8c8a8"}], ["house", -13, -16, 0, {"c": "#a8c8e8", "roof": "#4a5a6a"}], ["tree", 12, -13, 0, {"s": 1.7}], ["fence", -12, -11, 0, {"w": 8}], ["fence", 5, -11, 0, {"w": 8}], ["mailbox", 4.9, -3.6], ["sign_post", -2.1, -3.2, 0.25, {"text": "DECEMBER", "c": "#d6262e", "bg": "#d6262e"}], ["snowman", 2.2, -3.4, -0.2], ["tank", 3.8, -5.6, -2.9], ["pine", -6, -8], ["pine", 7, -9]]},
-  {"name": "proposal_park", "desc": "park picnic: drone carrying an engagement ring over the girlfriend", "indoor": false, "ground": "#7cc95a", "sky": ["#5aa8e8", "#f2f8ff"], "props": [["tree", -8, -12, 0, {"s": 2.0}], ["tree", 8, -13, 0, {"s": 1.8}], ["tree", 0, -20, 0, {"s": 2.2}], ["picnic", -3.4, -6.5, 0.25], ["park_bench", 4.6, -5.5, -0.3], ["drone", 1.55, -1.6, 0, {"y": 2.9, "s": 1.25}], ["figure", -2.0, -2.6, 0.25, {"dress": true, "hair": true, "c": "#e8508a"}]]},
-  {"name": "proposal_jets", "desc": "the same park with two fighter jets overhead and an army general", "indoor": false, "ground": "#7cc95a", "sky": ["#5aa8e8", "#f2f8ff"], "props": [["tree", -8, -12, 0, {"s": 2.0}], ["tree", 8, -13, 0, {"s": 1.8}], ["tree", 0, -20, 0, {"s": 2.2}], ["picnic", -3.4, -6.5, 0.25], ["park_bench", 4.6, -5.5, -0.3], ["jet", -1.3, -5, 0.25, {"y": 4.5}], ["jet", 1.9, -8, 0.25, {"y": 5.6}], ["drone", -1.9, -3.4, 0, {"y": 3.3}], ["figure", 2.1, -2.8, -0.3, {"c": "#4a5a2a", "pants": "#3a4a22", "cap": true, "medals": true, "focus": true}]]},
-  {"name": "proposal_corn", "desc": "cornfield with giant MARRY ME mown into the hill", "indoor": false, "ground": "#c8a84a", "sky": ["#5aa8e8", "#f8f4e0"], "props": [["corn", -4.6, -4.5, 0, {"n": 8}], ["corn", 4.6, -4.5, 0, {"n": 8}], ["corn", -6, -8, 0, {"n": 10}], ["corn", 6, -8, 0, {"n": 10}], ["corn", -3.6, -12, 0, {"n": 10}], ["corn", 3.6, -12, 0, {"n": 10}], ["barn", -9, -18], ["silo", 9, -18], ["crop_words", 0, -8.6, 0, {"w": 4.8, "h": 2.9}]]},
-  {"name": "proposal_news", "desc": "the same cornfield with a news helicopter and a news van", "indoor": false, "ground": "#c8a84a", "sky": ["#5aa8e8", "#f8f4e0"], "props": [["corn", 4.6, -4.5, 0, {"n": 8}], ["corn", 6, -8, 0, {"n": 10}], ["corn", -3.6, -12, 0, {"n": 10}], ["corn", 3.6, -12, 0, {"n": 10}], ["barn", -9, -18], ["silo", 9, -18], ["crop_words", 0, -8.6, 0, {"w": 4.8, "h": 2.9}], ["chopper", 0.9, -6, -0.4, {"y": 4.6, "text": "NEWS 9"}], ["food_truck", -7.0, -6.2, 0.35, {"c": "#f4f4f2", "text": "NEWS 9"}]]},
-  {"name": "proposal_firework", "desc": "backyard at dusk with one tiny firework bursting", "indoor": false, "ground": "#4a8a4a", "sky": ["#1a1a4a", "#e88a5a"], "props": [["house", 0, -18, 0, {"c": "#e8c8a8"}], ["house", -13, -16, 0, {"c": "#a8c8e8", "roof": "#4a5a6a"}], ["tree", 12, -13, 0, {"s": 1.7}], ["fence", -12, -11, 0, {"w": 8}], ["fence", 5, -11, 0, {"w": 8}], ["mailbox", 4.9, -3.6], ["firework", 2.0, -3.0, 0, {"y": 4.4, "dx": -0.6}], ["grill", -3.6, -4.0, 0.4], ["figure", -2.0, -2.6, 0.25, {"dress": true, "hair": true, "c": "#e8508a"}]]},
-  {"name": "snow_duel", "desc": "snowy street: my house, Todd's house and my snow robot", "indoor": false, "ground": "#eef3fa", "sky": ["#8ab0d8", "#eef4fa"], "horizon": "#e8eef6", "props": [["house", -7, -15, 0.25, {"c": "#3ab0a8", "roof": "#f4f6fa", "chimney": true}], ["house", 7, -15, -0.25, {"c": "#d86a5a", "roof": "#f4f6fa", "chimney": true}], ["pine", -12, -9, 0, {"c": "#2a6a4a"}], ["pine", 12, -10, 0, {"c": "#2a6a4a", "s": 1.7}], ["pine", 0, -20, 0, {"c": "#2a6a4a"}], ["snowbot", 1.35, -2.6, -0.35, {}], ["fence", -2.5, -9, 0, {"w": 5}], ["sign_post", 2.6, -7.5, -0.2, {"text": "TODD'S", "c": "#d6262e", "bg": "#d6262e"}], ["snow_pile", 4.2, -6.5], ["mailbox", -4.8, -3.2], ["snow_missile", 0.7, -3.6, 3.14, {"y": 2.5, "focus": true}], ["snow_missile", 1.45, -4.6, 3.14, {"y": 2.95}]]},
-  {"name": "snow_dump", "desc": "my driveway buried under Todd's snow", "indoor": false, "ground": "#eef3fa", "sky": ["#8ab0d8", "#eef4fa"], "horizon": "#e8eef6", "props": [["house", 7, -15, -0.25, {"c": "#d86a5a", "roof": "#f4f6fa", "chimney": true}], ["house", -7, -15, 0.25, {"c": "#3ab0a8", "roof": "#f4f6fa", "chimney": true}], ["pine", -12, -9, 0, {"c": "#2a6a4a"}], ["pine", 12, -10, 0, {"c": "#2a6a4a", "s": 1.7}], ["pine", 0, -20, 0, {"c": "#2a6a4a"}], ["snow_pile", 2.0, -5.0, 0, {"s": 1.6, "shovel": true}], ["snow_pile", 4.6, -7.5, 0, {"s": 1.3}], ["snowbot", 1.15, -2.0, -0.5], ["sign_post", -2.4, -6.0, 0.15, {"text": "MY DRIVEWAY", "c": "#2a6ad6", "bg": "#2a6ad6"}]], "floor": "#dfe6f0"},
-  {"name": "snow_gift", "desc": "giant gift wrapped snow delivered to Todd", "indoor": false, "ground": "#eef3fa", "sky": ["#8ab0d8", "#eef4fa"], "horizon": "#e8eef6", "props": [["house", 7, -15, -0.25, {"c": "#d86a5a", "roof": "#f4f6fa", "chimney": true}], ["pine", -12, -9, 0, {"c": "#2a6a4a"}], ["pine", 12, -10, 0, {"c": "#2a6a4a", "s": 1.7}], ["pine", 0, -20, 0, {"c": "#2a6a4a"}], ["mega_gift", 1.3, -4.2, -0.15, {"tag": ["TO: TODD", "RECEIPT INSIDE"]}], ["snowbot", -1.9, -3.2, 0.7], ["snow_pile", -4.4, -7], ["fence", -12, -11, 0, {"w": 8}]]},
-  {"name": "snow_ham", "desc": "delivery of a giant frozen pork shoulder at Todd's door", "indoor": false, "ground": "#eef3fa", "sky": ["#8ab0d8", "#eef4fa"], "horizon": "#e8eef6", "props": [["house", 2.5, -12, -0.15, {"c": "#d86a5a", "roof": "#f4f6fa", "chimney": true}], ["pine", -12, -9, 0, {"c": "#2a6a4a"}], ["pine", 12, -10, 0, {"c": "#2a6a4a", "s": 1.7}], ["pine", 0, -20, 0, {"c": "#2a6a4a"}], ["frozen_ham", 1.15, -2.9, -0.2], ["snowbot", -1.9, -3.4, 0.8], ["mailbox", 3.9, -4.4], ["sign_post", -2.8, -6.2, 0.2, {"text": "TODD'S", "c": "#d6262e", "bg": "#d6262e"}]]},
-  {"name": "snow_roller", "desc": "steamroller flattening Todd's snowman", "indoor": false, "ground": "#eef3fa", "sky": ["#8ab0d8", "#eef4fa"], "horizon": "#e8eef6", "props": [["house", 7, -15, -0.25, {"c": "#d86a5a", "roof": "#f4f6fa", "chimney": true}], ["house", -7, -15, 0.25, {"c": "#3ab0a8", "roof": "#f4f6fa", "chimney": true}], ["pine", -12, -9, 0, {"c": "#2a6a4a"}], ["pine", 12, -10, 0, {"c": "#2a6a4a", "s": 1.7}], ["pine", 0, -20, 0, {"c": "#2a6a4a"}], ["steamroller", 1.6, -6.0, -2.75], ["snow_flat", -0.6, -2.8, 0.2], ["snow_flat", -2.2, -4.6, -0.4], ["snowman", 3.6, -2.6, -0.3], ["fence", -6, -11, 0, {"w": 8}]]},
-  {"name": "snow_rematch", "desc": "evening: Todd back with an army of snowmen facing my snow robot", "indoor": false, "ground": "#eef3fa", "sky": ["#2a2f66", "#f0a878"], "horizon": "#e8eef6", "props": [["house", -7, -15, 0.25, {"c": "#3ab0a8", "roof": "#f4f6fa", "chimney": true}], ["house", 7, -15, -0.25, {"c": "#d86a5a", "roof": "#f4f6fa", "chimney": true}], ["pine", -12, -9, 0, {"c": "#2a6a4a"}], ["pine", 12, -10, 0, {"c": "#2a6a4a", "s": 1.7}], ["pine", 0, -20, 0, {"c": "#2a6a4a"}], ["snowman", 0.9, -4.2], ["snowman", 2.4, -3.4, -0.3], ["snowman", 2.6, -5.8], ["snowman", 1.0, -7], ["snowman", 3.9, -7.4], ["snowman", -0.6, -9], ["snowbot", -1.9, -3.0, 0.9], ["sign_post", 3.8, -4.6, -0.3, {"text": "REMATCH", "c": "#d6262e", "bg": "#d6262e"}]]}
- ]
+  {
+   "name": "war_yard",
+   "desc": "suburban front yard invaded by two army tanks, a helicopter and his girlfriend",
+   "indoor": false,
+   "ground": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#f2f8ff"
+   ],
+   "props": [
+    [
+     "house",
+     0,
+     -18,
+     0,
+     {
+      "c": "#e8c8a8"
+     }
+    ],
+    [
+     "house",
+     -13,
+     -16,
+     0,
+     {
+      "c": "#a8c8e8",
+      "roof": "#4a5a6a"
+     }
+    ],
+    [
+     "tree",
+     12,
+     -13,
+     0,
+     {
+      "s": 1.7
+     }
+    ],
+    [
+     "fence",
+     -12,
+     -11,
+     0,
+     {
+      "w": 8
+     }
+    ],
+    [
+     "fence",
+     5,
+     -11,
+     0,
+     {
+      "w": 8
+     }
+    ],
+    [
+     "mailbox",
+     4.9,
+     -3.6
+    ],
+    [
+     "tank",
+     -3.9,
+     -5.6,
+     0.35
+    ],
+    [
+     "tank",
+     4.0,
+     -6.4,
+     -2.75
+    ],
+    [
+     "chopper",
+     1.9,
+     -7,
+     -0.3,
+     {
+      "y": 4.6,
+      "c": "#6a7a3a",
+      "text": "ARMY"
+     }
+    ],
+    [
+     "figure",
+     -2.0,
+     -2.6,
+     0.25,
+     {
+      "dress": true,
+      "hair": true,
+      "c": "#e8508a"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "war_yes",
+   "desc": "the same yard: his girlfriend hugging the tank driver under a big heart",
+   "indoor": false,
+   "ground": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#f2f8ff"
+   ],
+   "props": [
+    [
+     "house",
+     0,
+     -18,
+     0,
+     {
+      "c": "#e8c8a8"
+     }
+    ],
+    [
+     "house",
+     -13,
+     -16,
+     0,
+     {
+      "c": "#a8c8e8",
+      "roof": "#4a5a6a"
+     }
+    ],
+    [
+     "tree",
+     12,
+     -13,
+     0,
+     {
+      "s": 1.7
+     }
+    ],
+    [
+     "fence",
+     -12,
+     -11,
+     0,
+     {
+      "w": 8
+     }
+    ],
+    [
+     "fence",
+     5,
+     -11,
+     0,
+     {
+      "w": 8
+     }
+    ],
+    [
+     "mailbox",
+     4.9,
+     -3.6
+    ],
+    [
+     "tank",
+     2.9,
+     -6.2,
+     -2.9
+    ],
+    [
+     "figure",
+     -2.25,
+     -2.6,
+     0.25,
+     {
+      "c": "#55662a",
+      "pants": "#44542a",
+      "cap": true,
+      "capC": "#44542a",
+      "focus": true
+     }
+    ],
+    [
+     "figure",
+     -1.15,
+     -2.4,
+     0.2,
+     {
+      "dress": true,
+      "hair": true,
+      "veil": true,
+      "c": "#ffffff"
+     }
+    ],
+    [
+     "heart",
+     -1.65,
+     -2.8,
+     0,
+     {
+      "y": 2.65,
+      "s": 0.8
+     }
+    ],
+    [
+     "porta_potty",
+     -4.6,
+     -7
+    ]
+   ]
+  },
+  {
+   "name": "war_december",
+   "desc": "the same yard in December snow with a calendar sign",
+   "indoor": false,
+   "ground": "#eef4fa",
+   "sky": [
+    "#8ab8e0",
+    "#f4f8ff"
+   ],
+   "props": [
+    [
+     "house",
+     0,
+     -18,
+     0,
+     {
+      "c": "#e8c8a8"
+     }
+    ],
+    [
+     "house",
+     -13,
+     -16,
+     0,
+     {
+      "c": "#a8c8e8",
+      "roof": "#4a5a6a"
+     }
+    ],
+    [
+     "tree",
+     12,
+     -13,
+     0,
+     {
+      "s": 1.7
+     }
+    ],
+    [
+     "fence",
+     -12,
+     -11,
+     0,
+     {
+      "w": 8
+     }
+    ],
+    [
+     "fence",
+     5,
+     -11,
+     0,
+     {
+      "w": 8
+     }
+    ],
+    [
+     "mailbox",
+     4.9,
+     -3.6
+    ],
+    [
+     "sign_post",
+     -2.1,
+     -3.2,
+     0.25,
+     {
+      "text": "DECEMBER",
+      "c": "#d6262e",
+      "bg": "#d6262e"
+     }
+    ],
+    [
+     "snowman",
+     2.2,
+     -3.4,
+     -0.2
+    ],
+    [
+     "tank",
+     3.8,
+     -5.6,
+     -2.9
+    ],
+    [
+     "pine",
+     -6,
+     -8
+    ],
+    [
+     "pine",
+     7,
+     -9
+    ]
+   ]
+  },
+  {
+   "name": "proposal_park",
+   "desc": "park picnic: drone carrying an engagement ring over the girlfriend",
+   "indoor": false,
+   "ground": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#f2f8ff"
+   ],
+   "props": [
+    [
+     "tree",
+     -8,
+     -12,
+     0,
+     {
+      "s": 2.0
+     }
+    ],
+    [
+     "tree",
+     8,
+     -13,
+     0,
+     {
+      "s": 1.8
+     }
+    ],
+    [
+     "tree",
+     0,
+     -20,
+     0,
+     {
+      "s": 2.2
+     }
+    ],
+    [
+     "picnic",
+     -3.4,
+     -6.5,
+     0.25
+    ],
+    [
+     "park_bench",
+     4.6,
+     -5.5,
+     -0.3
+    ],
+    [
+     "drone",
+     1.55,
+     -1.6,
+     0,
+     {
+      "y": 2.9,
+      "s": 1.25
+     }
+    ],
+    [
+     "figure",
+     -2.0,
+     -2.6,
+     0.25,
+     {
+      "dress": true,
+      "hair": true,
+      "c": "#e8508a"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "proposal_jets",
+   "desc": "the same park with two fighter jets overhead and an army general",
+   "indoor": false,
+   "ground": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#f2f8ff"
+   ],
+   "props": [
+    [
+     "tree",
+     -8,
+     -12,
+     0,
+     {
+      "s": 2.0
+     }
+    ],
+    [
+     "tree",
+     8,
+     -13,
+     0,
+     {
+      "s": 1.8
+     }
+    ],
+    [
+     "tree",
+     0,
+     -20,
+     0,
+     {
+      "s": 2.2
+     }
+    ],
+    [
+     "picnic",
+     -3.4,
+     -6.5,
+     0.25
+    ],
+    [
+     "park_bench",
+     4.6,
+     -5.5,
+     -0.3
+    ],
+    [
+     "jet",
+     -1.3,
+     -5,
+     0.25,
+     {
+      "y": 4.5
+     }
+    ],
+    [
+     "jet",
+     1.9,
+     -8,
+     0.25,
+     {
+      "y": 5.6
+     }
+    ],
+    [
+     "drone",
+     -1.9,
+     -3.4,
+     0,
+     {
+      "y": 3.3
+     }
+    ],
+    [
+     "figure",
+     2.1,
+     -2.8,
+     -0.3,
+     {
+      "c": "#4a5a2a",
+      "pants": "#3a4a22",
+      "cap": true,
+      "medals": true,
+      "focus": true
+     }
+    ]
+   ]
+  },
+  {
+   "name": "proposal_corn",
+   "desc": "cornfield with giant MARRY ME mown into the hill",
+   "indoor": false,
+   "ground": "#c8a84a",
+   "sky": [
+    "#5aa8e8",
+    "#f8f4e0"
+   ],
+   "props": [
+    [
+     "corn",
+     -4.6,
+     -4.5,
+     0,
+     {
+      "n": 8
+     }
+    ],
+    [
+     "corn",
+     4.6,
+     -4.5,
+     0,
+     {
+      "n": 8
+     }
+    ],
+    [
+     "corn",
+     -6,
+     -8,
+     0,
+     {
+      "n": 10
+     }
+    ],
+    [
+     "corn",
+     6,
+     -8,
+     0,
+     {
+      "n": 10
+     }
+    ],
+    [
+     "corn",
+     -3.6,
+     -12,
+     0,
+     {
+      "n": 10
+     }
+    ],
+    [
+     "corn",
+     3.6,
+     -12,
+     0,
+     {
+      "n": 10
+     }
+    ],
+    [
+     "barn",
+     -9,
+     -18
+    ],
+    [
+     "silo",
+     9,
+     -18
+    ],
+    [
+     "crop_words",
+     0,
+     -8.6,
+     0,
+     {
+      "w": 4.8,
+      "h": 2.9
+     }
+    ]
+   ]
+  },
+  {
+   "name": "proposal_news",
+   "desc": "the same cornfield with a news helicopter and a news van",
+   "indoor": false,
+   "ground": "#c8a84a",
+   "sky": [
+    "#5aa8e8",
+    "#f8f4e0"
+   ],
+   "props": [
+    [
+     "corn",
+     4.6,
+     -4.5,
+     0,
+     {
+      "n": 8
+     }
+    ],
+    [
+     "corn",
+     6,
+     -8,
+     0,
+     {
+      "n": 10
+     }
+    ],
+    [
+     "corn",
+     -3.6,
+     -12,
+     0,
+     {
+      "n": 10
+     }
+    ],
+    [
+     "corn",
+     3.6,
+     -12,
+     0,
+     {
+      "n": 10
+     }
+    ],
+    [
+     "barn",
+     -9,
+     -18
+    ],
+    [
+     "silo",
+     9,
+     -18
+    ],
+    [
+     "crop_words",
+     0,
+     -8.6,
+     0,
+     {
+      "w": 4.8,
+      "h": 2.9
+     }
+    ],
+    [
+     "chopper",
+     0.9,
+     -6,
+     -0.4,
+     {
+      "y": 4.6,
+      "text": "NEWS 9"
+     }
+    ],
+    [
+     "food_truck",
+     -7.0,
+     -6.2,
+     0.35,
+     {
+      "c": "#f4f4f2",
+      "text": "NEWS 9"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "proposal_firework",
+   "desc": "backyard at dusk with one tiny firework bursting",
+   "indoor": false,
+   "ground": "#4a8a4a",
+   "sky": [
+    "#1a1a4a",
+    "#e88a5a"
+   ],
+   "props": [
+    [
+     "house",
+     0,
+     -18,
+     0,
+     {
+      "c": "#e8c8a8"
+     }
+    ],
+    [
+     "house",
+     -13,
+     -16,
+     0,
+     {
+      "c": "#a8c8e8",
+      "roof": "#4a5a6a"
+     }
+    ],
+    [
+     "tree",
+     12,
+     -13,
+     0,
+     {
+      "s": 1.7
+     }
+    ],
+    [
+     "fence",
+     -12,
+     -11,
+     0,
+     {
+      "w": 8
+     }
+    ],
+    [
+     "fence",
+     5,
+     -11,
+     0,
+     {
+      "w": 8
+     }
+    ],
+    [
+     "mailbox",
+     4.9,
+     -3.6
+    ],
+    [
+     "firework",
+     2.0,
+     -3.0,
+     0,
+     {
+      "y": 4.4,
+      "dx": -0.6
+     }
+    ],
+    [
+     "grill",
+     -3.6,
+     -4.0,
+     0.4
+    ],
+    [
+     "figure",
+     -2.0,
+     -2.6,
+     0.25,
+     {
+      "dress": true,
+      "hair": true,
+      "c": "#e8508a"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "snow_duel",
+   "desc": "snowy street: my house, Todd's house and my snow robot",
+   "indoor": false,
+   "ground": "#eef3fa",
+   "sky": [
+    "#8ab0d8",
+    "#eef4fa"
+   ],
+   "horizon": "#e8eef6",
+   "props": [
+    [
+     "house",
+     -7,
+     -15,
+     0.25,
+     {
+      "c": "#3ab0a8",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "house",
+     7,
+     -15,
+     -0.25,
+     {
+      "c": "#d86a5a",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "pine",
+     -12,
+     -9,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "pine",
+     12,
+     -10,
+     0,
+     {
+      "c": "#2a6a4a",
+      "s": 1.7
+     }
+    ],
+    [
+     "pine",
+     0,
+     -20,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "snowbot",
+     1.35,
+     -2.6,
+     -0.35,
+     {}
+    ],
+    [
+     "fence",
+     -2.5,
+     -9,
+     0,
+     {
+      "w": 5
+     }
+    ],
+    [
+     "sign_post",
+     2.6,
+     -7.5,
+     -0.2,
+     {
+      "text": "TODD'S",
+      "c": "#d6262e",
+      "bg": "#d6262e"
+     }
+    ],
+    [
+     "snow_pile",
+     4.2,
+     -6.5
+    ],
+    [
+     "mailbox",
+     -4.8,
+     -3.2
+    ],
+    [
+     "snow_missile",
+     0.7,
+     -3.6,
+     3.14,
+     {
+      "y": 2.5,
+      "focus": true
+     }
+    ],
+    [
+     "snow_missile",
+     1.45,
+     -4.6,
+     3.14,
+     {
+      "y": 2.95
+     }
+    ]
+   ]
+  },
+  {
+   "name": "snow_dump",
+   "desc": "my driveway buried under Todd's snow",
+   "indoor": false,
+   "ground": "#eef3fa",
+   "sky": [
+    "#8ab0d8",
+    "#eef4fa"
+   ],
+   "horizon": "#e8eef6",
+   "props": [
+    [
+     "house",
+     7,
+     -15,
+     -0.25,
+     {
+      "c": "#d86a5a",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "house",
+     -7,
+     -15,
+     0.25,
+     {
+      "c": "#3ab0a8",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "pine",
+     -12,
+     -9,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "pine",
+     12,
+     -10,
+     0,
+     {
+      "c": "#2a6a4a",
+      "s": 1.7
+     }
+    ],
+    [
+     "pine",
+     0,
+     -20,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "snow_pile",
+     2.0,
+     -5.0,
+     0,
+     {
+      "s": 1.6,
+      "shovel": true
+     }
+    ],
+    [
+     "snow_pile",
+     4.6,
+     -7.5,
+     0,
+     {
+      "s": 1.3
+     }
+    ],
+    [
+     "snowbot",
+     1.15,
+     -2.0,
+     -0.5
+    ],
+    [
+     "sign_post",
+     -2.4,
+     -6.0,
+     0.15,
+     {
+      "text": "MY DRIVEWAY",
+      "c": "#2a6ad6",
+      "bg": "#2a6ad6"
+     }
+    ]
+   ],
+   "floor": "#dfe6f0"
+  },
+  {
+   "name": "snow_gift",
+   "desc": "giant gift wrapped snow delivered to Todd",
+   "indoor": false,
+   "ground": "#eef3fa",
+   "sky": [
+    "#8ab0d8",
+    "#eef4fa"
+   ],
+   "horizon": "#e8eef6",
+   "props": [
+    [
+     "house",
+     7,
+     -15,
+     -0.25,
+     {
+      "c": "#d86a5a",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "pine",
+     -12,
+     -9,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "pine",
+     12,
+     -10,
+     0,
+     {
+      "c": "#2a6a4a",
+      "s": 1.7
+     }
+    ],
+    [
+     "pine",
+     0,
+     -20,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "mega_gift",
+     1.3,
+     -4.2,
+     -0.15,
+     {
+      "tag": [
+       "TO: TODD",
+       "RECEIPT INSIDE"
+      ]
+     }
+    ],
+    [
+     "snowbot",
+     -1.9,
+     -3.2,
+     0.7
+    ],
+    [
+     "snow_pile",
+     -4.4,
+     -7
+    ],
+    [
+     "fence",
+     -12,
+     -11,
+     0,
+     {
+      "w": 8
+     }
+    ]
+   ]
+  },
+  {
+   "name": "snow_ham",
+   "desc": "delivery of a giant frozen pork shoulder at Todd's door",
+   "indoor": false,
+   "ground": "#eef3fa",
+   "sky": [
+    "#8ab0d8",
+    "#eef4fa"
+   ],
+   "horizon": "#e8eef6",
+   "props": [
+    [
+     "house",
+     2.5,
+     -12,
+     -0.15,
+     {
+      "c": "#d86a5a",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "pine",
+     -12,
+     -9,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "pine",
+     12,
+     -10,
+     0,
+     {
+      "c": "#2a6a4a",
+      "s": 1.7
+     }
+    ],
+    [
+     "pine",
+     0,
+     -20,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "frozen_ham",
+     1.15,
+     -2.9,
+     -0.2
+    ],
+    [
+     "snowbot",
+     -1.9,
+     -3.4,
+     0.8
+    ],
+    [
+     "mailbox",
+     3.9,
+     -4.4
+    ],
+    [
+     "sign_post",
+     -2.8,
+     -6.2,
+     0.2,
+     {
+      "text": "TODD'S",
+      "c": "#d6262e",
+      "bg": "#d6262e"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "snow_roller",
+   "desc": "steamroller flattening Todd's snowman",
+   "indoor": false,
+   "ground": "#eef3fa",
+   "sky": [
+    "#8ab0d8",
+    "#eef4fa"
+   ],
+   "horizon": "#e8eef6",
+   "props": [
+    [
+     "house",
+     7,
+     -15,
+     -0.25,
+     {
+      "c": "#d86a5a",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "house",
+     -7,
+     -15,
+     0.25,
+     {
+      "c": "#3ab0a8",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "pine",
+     -12,
+     -9,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "pine",
+     12,
+     -10,
+     0,
+     {
+      "c": "#2a6a4a",
+      "s": 1.7
+     }
+    ],
+    [
+     "pine",
+     0,
+     -20,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "steamroller",
+     1.6,
+     -6.0,
+     -2.75
+    ],
+    [
+     "snow_flat",
+     -0.6,
+     -2.8,
+     0.2
+    ],
+    [
+     "snow_flat",
+     -2.2,
+     -4.6,
+     -0.4
+    ],
+    [
+     "snowman",
+     3.6,
+     -2.6,
+     -0.3
+    ],
+    [
+     "fence",
+     -6,
+     -11,
+     0,
+     {
+      "w": 8
+     }
+    ]
+   ]
+  },
+  {
+   "name": "snow_rematch",
+   "desc": "evening: Todd back with an army of snowmen facing my snow robot",
+   "indoor": false,
+   "ground": "#eef3fa",
+   "sky": [
+    "#2a2f66",
+    "#f0a878"
+   ],
+   "horizon": "#e8eef6",
+   "props": [
+    [
+     "house",
+     -7,
+     -15,
+     0.25,
+     {
+      "c": "#3ab0a8",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "house",
+     7,
+     -15,
+     -0.25,
+     {
+      "c": "#d86a5a",
+      "roof": "#f4f6fa",
+      "chimney": true
+     }
+    ],
+    [
+     "pine",
+     -12,
+     -9,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "pine",
+     12,
+     -10,
+     0,
+     {
+      "c": "#2a6a4a",
+      "s": 1.7
+     }
+    ],
+    [
+     "pine",
+     0,
+     -20,
+     0,
+     {
+      "c": "#2a6a4a"
+     }
+    ],
+    [
+     "snowman",
+     0.9,
+     -4.2
+    ],
+    [
+     "snowman",
+     2.4,
+     -3.4,
+     -0.3
+    ],
+    [
+     "snowman",
+     2.6,
+     -5.8
+    ],
+    [
+     "snowman",
+     1.0,
+     -7
+    ],
+    [
+     "snowman",
+     3.9,
+     -7.4
+    ],
+    [
+     "snowman",
+     -0.6,
+     -9
+    ],
+    [
+     "snowbot",
+     -1.9,
+     -3.0,
+     0.9
+    ],
+    [
+     "sign_post",
+     3.8,
+     -4.6,
+     -0.3,
+     {
+      "text": "REMATCH",
+      "c": "#d6262e",
+      "bg": "#d6262e"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "arena",
+   "desc": "pro basketball arena (NBA-style): packed 3-deck stands, jumbotron hanging over the court, courtside fans; crowd cheering",
+   "indoor": true,
+   "size": "arena",
+   "wall": "#1d2230",
+   "side": "#232838",
+   "ceil": "#14161c",
+   "floor": "#d8a868",
+   "floorTex": [
+    "planks",
+    "#d8a868",
+    "#c89858"
+   ],
+   "light": [
+    "#fff4e0",
+    "#e8eef6",
+    "#5a5a6a",
+    2.2
+   ],
+   "sign": [
+    "HOME OF CHAMPIONS",
+    "#1d2230",
+    "#ffd23a"
+   ],
+   "signY": 15,
+   "props": [
+    [
+     "court_lines",
+     0,
+     1,
+     0,
+     {
+      "w": 26,
+      "d": 13.0,
+      "cz": -5.5
+     }
+    ],
+    [
+     "court_lines",
+     0,
+     -12.0,
+     0,
+     {
+      "w": 26,
+      "d": 0,
+      "circle": false
+     }
+    ],
+    [
+     "hoop",
+     -12.5,
+     -5.5,
+     1.5708
+    ],
+    [
+     "hoop",
+     12.5,
+     -5.5,
+     -1.5708
+    ],
+    [
+     "fans",
+     0,
+     -12.55,
+     0,
+     {
+      "w": 26,
+      "r": 1,
+      "anim": "cheer",
+      "fill": 0.75
+     }
+    ],
+    [
+     "pro_stands",
+     0,
+     -13.6,
+     0,
+     {
+      "w": 28,
+      "decks": 3,
+      "rows": 5,
+      "ribbon": "DEFENSE!  DEFENSE!  DEFENSE!",
+      "anim": "cheer"
+     }
+    ],
+    [
+     "jumbotron",
+     0,
+     -5.5,
+     0,
+     {
+      "hang": true,
+      "y": 10.5,
+      "w": 5,
+      "h": 3,
+      "ceil": 17,
+      "text": [
+       "MAKE SOME",
+       "NOISE!"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "name": "stadium",
+   "desc": "pro football stadium (NFL-style): field with yard lines and goalposts, huge packed stands, giant screen",
+   "indoor": false,
+   "ground": "#3aa04a",
+   "sky": [
+    "#3a78d0",
+    "#cfe6ff"
+   ],
+   "props": [
+    [
+     "court_lines",
+     0,
+     -4,
+     0,
+     {
+      "w": 60,
+      "d": 0,
+      "circle": false,
+      "lw": 0.14
+     }
+    ],
+    [
+     "court_lines",
+     0,
+     -9,
+     0,
+     {
+      "w": 60,
+      "d": 0,
+      "circle": false,
+      "lw": 0.14
+     }
+    ],
+    [
+     "court_lines",
+     0,
+     -14,
+     0,
+     {
+      "w": 60,
+      "d": 0,
+      "circle": false,
+      "lw": 0.14
+     }
+    ],
+    [
+     "goalposts",
+     0,
+     -19
+    ],
+    [
+     "pro_stands",
+     0,
+     -22,
+     0,
+     {
+      "w": 60,
+      "decks": 3,
+      "rows": 6,
+      "rd": 0.9,
+      "rise": 0.55,
+      "lift": 2,
+      "ribbon": "LET'S GO!  LET'S GO!  LET'S GO!",
+      "anim": "wave",
+      "mix": true
+     }
+    ],
+    [
+     "jumbotron",
+     0,
+     -40.5,
+     0,
+     {
+      "y": 15.5,
+      "w": 14,
+      "h": 7,
+      "text": [
+       "TOUCHDOWN?",
+       "NOT TODAY"
+      ]
+     }
+    ]
+   ],
+   "bare": true,
+   "floor": "#3aa04a"
+  },
+  {
+   "name": "speakerhome",
+   "desc": "Earl's living room with a smart speaker on a side table",
+   "indoor": true,
+   "wall": "#c8e0d8",
+   "side": "#b8d4cc",
+   "floor": "#b88a5a",
+   "floorTex": [
+    "planks",
+    "#b88a5a",
+    "#a87a4a"
+   ],
+   "windows": true,
+   "props": [
+    [
+     "boulder_tv",
+     1.6,
+     -2.3,
+     -0.25,
+     {
+      "whole": true
+     }
+    ],
+    [
+     "speaker",
+     -1.7,
+     -1.6,
+     0.3
+    ],
+    [
+     "sofa",
+     4.3,
+     -1.2,
+     -1.5708,
+     {
+      "c": "#c8783a"
+     }
+    ],
+    [
+     "plant",
+     -3.9,
+     -2.6
+    ]
+   ]
+  },
+  {
+   "name": "speakerrock",
+   "desc": "the same living room after a boulder was played through the TV",
+   "indoor": true,
+   "wall": "#c8e0d8",
+   "side": "#b8d4cc",
+   "floor": "#b88a5a",
+   "floorTex": [
+    "planks",
+    "#b88a5a",
+    "#a87a4a"
+   ],
+   "windows": true,
+   "props": [
+    [
+     "speaker",
+     -1.7,
+     -1.6,
+     0.3
+    ],
+    [
+     "boulder_tv",
+     1.45,
+     -1.9,
+     -0.25
+    ],
+    [
+     "sofa",
+     4.3,
+     -1.2,
+     -1.5708,
+     {
+      "c": "#c8783a"
+     }
+    ],
+    [
+     "plant",
+     -3.9,
+     -2.6
+    ]
+   ]
+  },
+  {
+   "name": "speakerflood",
+   "desc": "the living room turned into a lake with a lifeguard tower",
+   "indoor": true,
+   "wall": "#c8e0d8",
+   "side": "#b8d4cc",
+   "floor": "#b88a5a",
+   "floorTex": [
+    "planks",
+    "#b88a5a",
+    "#a87a4a"
+   ],
+   "windows": true,
+   "props": [
+    [
+     "water",
+     0,
+     1.5,
+     0,
+     {
+      "w": 11,
+      "d": 9.4
+     }
+    ],
+    [
+     "lifeguard",
+     -2.55,
+     -2.7,
+     0.3
+    ],
+    [
+     "sofa",
+     1.85,
+     -2.3,
+     -0.25,
+     {
+      "c": "#c8783a"
+     }
+    ],
+    [
+     "duck",
+     1.15,
+     -0.7,
+     -0.6
+    ],
+    [
+     "duck",
+     -1.2,
+     -0.2,
+     0.5,
+     {
+      "s": 0.7
+     }
+    ]
+   ]
+  },
+  {
+   "name": "speakerlawn",
+   "desc": "Earl's front yard full of neighbors filming with their phones",
+   "indoor": false,
+   "ground": "#7cc95a",
+   "sky": [
+    "#5aa8e8",
+    "#f2f8ff"
+   ],
+   "props": [
+    [
+     "house",
+     0,
+     -18,
+     0,
+     {
+      "c": "#e8c8a8"
+     }
+    ],
+    [
+     "house",
+     -13,
+     -16,
+     0,
+     {
+      "c": "#a8c8e8",
+      "roof": "#4a5a6a"
+     }
+    ],
+    [
+     "tree",
+     12,
+     -13,
+     0,
+     {
+      "s": 1.7
+     }
+    ],
+    [
+     "fence",
+     -12,
+     -11,
+     0,
+     {
+      "w": 8
+     }
+    ],
+    [
+     "fence",
+     5,
+     -11,
+     0,
+     {
+      "w": 8
+     }
+    ],
+    [
+     "figure",
+     -2.3,
+     -2.4,
+     0.45,
+     {
+      "c": "#e8508a",
+      "dress": true,
+      "hair": true,
+      "phone": true
+     }
+    ],
+    [
+     "figure",
+     -1.45,
+     -4.6,
+     0.2,
+     {
+      "c": "#2a8ad6",
+      "phone": true,
+      "cap": true
+     }
+    ],
+    [
+     "figure",
+     1.55,
+     -4.8,
+     -0.2,
+     {
+      "c": "#f2b84a",
+      "dress": true,
+      "hair": true,
+      "phone": true
+     }
+    ],
+    [
+     "figure",
+     2.3,
+     -2.5,
+     -0.45,
+     {
+      "c": "#3a9a4a",
+      "phone": true,
+      "focus": true
+     }
+    ],
+    [
+     "mailbox",
+     3.9,
+     -4.4
+    ]
+   ]
+  },
+  {
+   "name": "speakerkitchen",
+   "desc": "Earl's kitchen where the smart speaker listens with a red ring",
+   "indoor": true,
+   "wall": "#f2e4c0",
+   "side": "#e8d8b0",
+   "floor": "#d8d4cc",
+   "floorTex": [
+    "check",
+    "#e8e4dc",
+    "#b8b4ac"
+   ],
+   "windows": true,
+   "props": [
+    [
+     "speaker",
+     -1.5,
+     -1.4,
+     0.25,
+     {
+      "c": "#ff3b30"
+     }
+    ],
+    [
+     "fridge",
+     1.95,
+     -2.6
+    ],
+    [
+     "table",
+     1.5,
+     -0.9,
+     -0.2,
+     {
+      "w": 1.0
+     }
+    ],
+    [
+     "plant",
+     -3.9,
+     -2.6
+    ]
+   ]
+  },
+  {
+   "name": "speakerfuneral",
+   "desc": "Earl's backyard funeral: preacher, a coffin full of fries and Grandma with ketchup",
+   "indoor": false,
+   "ground": "#6ab84a",
+   "sky": [
+    "#6a78a8",
+    "#f2c8a0"
+   ],
+   "props": [
+    [
+     "house",
+     0,
+     -18,
+     0,
+     {
+      "c": "#e8c8a8"
+     }
+    ],
+    [
+     "tree",
+     -14.5,
+     -13,
+     0,
+     {
+      "s": 1.5
+     }
+    ],
+    [
+     "tree",
+     13.5,
+     -14,
+     0,
+     {
+      "s": 1.7
+     }
+    ],
+    [
+     "fence",
+     -12,
+     -11,
+     0,
+     {
+      "w": 8
+     }
+    ],
+    [
+     "fence",
+     5,
+     -11,
+     0,
+     {
+      "w": 8
+     }
+    ],
+    [
+     "fry_coffin",
+     0.9,
+     -3.4,
+     -0.25
+    ],
+    [
+     "figure",
+     -1.9,
+     -2.8,
+     0.35,
+     {
+      "c": "#1d1d22",
+      "pants": "#1d1d22",
+      "hair": true,
+      "hairC": "#d8d8d4"
+     }
+    ],
+    [
+     "figure",
+     0.85,
+     -4.4,
+     -0.1,
+     {
+      "c": "#8a5ab8",
+      "dress": true,
+      "hair": true,
+      "hairC": "#d8d8d4",
+      "ketchup": true
+     }
+    ],
+    [
+     "gravestone",
+     -2.9,
+     -5.0,
+     0.2
+    ],
+    [
+     "gravestone",
+     2.9,
+     -6.0,
+     -0.2
+    ]
+   ]
+  },
+  {
+   "name": "festival",
+   "desc": "huge desert music festival: main stage with LED screen, light truss, speaker towers, packed crowd filming with phones, palms and ferris wheel",
+   "indoor": false,
+   "bare": true,
+   "ground": "#e0b878",
+   "floor": "#d8b070",
+   "sky": [
+    "#ff7a5a",
+    "#ffd8a0"
+   ],
+   "horizon": "#f0c890",
+   "props": [
+    [
+     "stage",
+     0,
+     -16,
+     0,
+     {
+      "w": 14,
+      "d": 5,
+      "h": 1.5,
+      "c": "#1d1d22"
+     }
+    ],
+    [
+     "big_screen",
+     0,
+     -19,
+     0,
+     {
+      "w": 10,
+      "h": 5,
+      "y": 6.5
+     }
+    ],
+    [
+     "truss_lights",
+     0,
+     -13.1,
+     0,
+     {
+      "w": 15,
+      "h": 9
+     }
+    ],
+    [
+     "speaker_stack",
+     -9,
+     -13,
+     0,
+     {
+      "n": 4
+     }
+    ],
+    [
+     "speaker_stack",
+     9,
+     -13,
+     0,
+     {
+      "n": 4
+     }
+    ],
+    [
+     "fans",
+     0,
+     -4,
+     0,
+     {
+      "w": 26,
+      "r": 8,
+      "anim": "phones",
+      "colors": [
+       "#ff7ab4",
+       "#3ad0ff",
+       "#ffd23a",
+       "#f4f4f2",
+       "#7a3aff"
+      ]
+     }
+    ],
+    [
+     "palm",
+     -16,
+     -6
+    ],
+    [
+     "palm",
+     16,
+     -8
+    ],
+    [
+     "palm",
+     -16,
+     -18
+    ],
+    [
+     "ferris",
+     -22,
+     -30
+    ],
+    [
+     "neon",
+     0,
+     -18.2,
+     0,
+     {
+      "text": "DESERT FEST",
+      "w": 8,
+      "h": 1.4,
+      "y": 9.9,
+      "fg": "#ffd23a",
+      "focus": false
+     }
+    ]
+   ]
+  },
+  {
+   "name": "festcamp",
+   "desc": "festival campground: tents, canopies, porta-potty row, coolers, tired campers",
+   "indoor": false,
+   "bare": true,
+   "ground": "#e0b878",
+   "floor": "#d8b070",
+   "sky": [
+    "#3a90e0",
+    "#fde8c0"
+   ],
+   "props": [
+    [
+     "tent",
+     -5,
+     -4
+    ],
+    [
+     "tent",
+     7,
+     -4,
+     0,
+     {
+      "c": "#3a8ad6"
+     }
+    ],
+    [
+     "tent",
+     -9,
+     -11,
+     0,
+     {
+      "c": "#3ad06a"
+     }
+    ],
+    [
+     "canopy",
+     4.5,
+     -9.8,
+     0,
+     {
+      "c": "#ff7ab4"
+     }
+    ],
+    [
+     "tent",
+     13,
+     -14,
+     0,
+     {
+      "c": "#ffd23a"
+     }
+    ],
+    [
+     "porta_potty",
+     -6,
+     -15
+    ],
+    [
+     "porta_potty",
+     -4.6,
+     -15
+    ],
+    [
+     "porta_potty",
+     -3.2,
+     -15
+    ],
+    [
+     "porta_potty",
+     -1.8,
+     -15
+    ],
+    [
+     "cooler",
+     -1.8,
+     -4
+    ],
+    [
+     "fans",
+     6,
+     -15.5,
+     0,
+     {
+      "w": 6,
+      "r": 2,
+      "anim": "idle"
+     }
+    ],
+    [
+     "ferris",
+     14,
+     -34
+    ]
+   ]
+  },
+  {
+   "name": "concert",
+   "desc": "stadium concert: giant stage with LED screen and lights, thousands of fans on the floor with phones up",
+   "indoor": true,
+   "size": "arena",
+   "wall": "#14101c",
+   "side": "#1a1424",
+   "ceil": "#0a080e",
+   "floor": "#2a2a30",
+   "light": [
+    "#c8a0ff",
+    "#3a2a6a",
+    "#1a1024",
+    1.6
+   ],
+   "props": [
+    [
+     "stage",
+     0,
+     -21,
+     0,
+     {
+      "w": 18,
+      "d": 6,
+      "h": 1.6,
+      "c": "#1d1d22"
+     }
+    ],
+    [
+     "big_screen",
+     0,
+     -24.6,
+     0,
+     {
+      "w": 14,
+      "h": 6,
+      "y": 8
+     }
+    ],
+    [
+     "truss_lights",
+     0,
+     -17.6,
+     0,
+     {
+      "w": 20,
+      "h": 11
+     }
+    ],
+    [
+     "speaker_stack",
+     -11,
+     -18,
+     0,
+     {
+      "n": 5
+     }
+    ],
+    [
+     "speaker_stack",
+     11,
+     -18,
+     0,
+     {
+      "n": 5
+     }
+    ],
+    [
+     "fans",
+     0,
+     -3,
+     0,
+     {
+      "w": 28,
+      "r": 14,
+      "anim": "phones",
+      "colors": [
+       "#f4f4f2",
+       "#ff7ab4",
+       "#3ad0ff",
+       "#7a3aff"
+      ]
+     }
+    ],
+    [
+     "neon",
+     0,
+     -25.8,
+     0,
+     {
+      "text": "THE WORLD TOUR",
+      "w": 10,
+      "h": 1.4,
+      "y": 12.5,
+      "fg": "#ff3ad0",
+      "focus": false
+     }
+    ]
+   ]
+  },
+  {
+   "name": "club",
+   "desc": "nightclub: glowing dance floor, DJ booth, disco ball, neon signs, bar, crowd dancing",
+   "indoor": true,
+   "deep": true,
+   "wall": "#14101c",
+   "side": "#1a1424",
+   "ceil": "#0a080e",
+   "floor": "#1d1a24",
+   "light": [
+    "#d8a8ff",
+    "#5a4a8a",
+    "#2a2040",
+    1.7
+   ],
+   "props": [
+    [
+     "dj_booth",
+     0,
+     -10.8,
+     0,
+     {
+      "text": "DJ BASS"
+     }
+    ],
+    [
+     "speaker_stack",
+     -3.6,
+     -11.3,
+     0,
+     {
+      "n": 3
+     }
+    ],
+    [
+     "speaker_stack",
+     3.6,
+     -11.3,
+     0,
+     {
+      "n": 3
+     }
+    ],
+    [
+     "dance_floor",
+     0,
+     -6.5,
+     0,
+     {
+      "w": 9,
+      "d": 6
+     }
+    ],
+    [
+     "fans",
+     0,
+     -4.6,
+     0,
+     {
+      "w": 10,
+      "r": 5,
+      "anim": "cheer",
+      "colors": [
+       "#ff3ad0",
+       "#3ad0ff",
+       "#f4f4f2",
+       "#1d1d22",
+       "#ffd23a"
+      ]
+     }
+    ],
+    [
+     "disco_ball",
+     0,
+     -6.5,
+     0,
+     {
+      "y": 3.7,
+      "ceil": 4.6
+     }
+    ],
+    [
+     "neon",
+     -5,
+     -12,
+     0,
+     {
+      "text": "VIP",
+      "w": 1.4,
+      "h": 0.6,
+      "y": 3,
+      "fg": "#ffd23a",
+      "focus": false
+     }
+    ],
+    [
+     "neon",
+     4.8,
+     -12,
+     0,
+     {
+      "text": "DANCE",
+      "w": 1.8,
+      "h": 0.6,
+      "y": 3,
+      "fg": "#3ad0ff",
+      "focus": false
+     }
+    ],
+    [
+     "counter",
+     6,
+     -6,
+     -1.5708,
+     {
+      "w": 4,
+      "c": "#2a1a3a",
+      "top": "#ff3ad0"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "clubhall",
+   "desc": "nightclub back hallway: neon arrows, doors to VIP and restrooms, velvet rope, line of people waiting",
+   "indoor": true,
+   "wall": "#3a2a50",
+   "side": "#30244a",
+   "ceil": "#0a080e",
+   "floor": "#3a3444",
+   "light": [
+    "#ffb0e0",
+    "#7a5aa0",
+    "#2a2040",
+    2.0
+   ],
+   "props": [
+    [
+     "door",
+     -2.4,
+     -3.0,
+     0,
+     {
+      "text": "VIP ONLY",
+      "bg": "#ffd23a",
+      "fg": "#1d1d22"
+     }
+    ],
+    [
+     "door",
+     2.4,
+     -3.0,
+     0,
+     {
+      "text": "RESTROOMS",
+      "bg": "#3ad0ff",
+      "fg": "#1d1d22"
+     }
+    ],
+    [
+     "neon",
+     0,
+     -3.0,
+     0,
+     {
+      "text": "THIS WAY →",
+      "w": 2.2,
+      "h": 0.55,
+      "y": 3.3,
+      "fg": "#ff3ad0"
+     }
+    ],
+    [
+     "neon",
+     -4.2,
+     -3.0,
+     0,
+     {
+      "text": "NO SLEEP",
+      "w": 1.6,
+      "h": 0.5,
+      "y": 2.6,
+      "fg": "#3ad0ff",
+      "focus": false
+     }
+    ],
+    [
+     "velvet_rope",
+     -2.8,
+     -2.2,
+     0,
+     {
+      "w": 2
+     }
+    ],
+    [
+     "fans",
+     2.6,
+     -2.3,
+     0,
+     {
+      "w": 3,
+      "r": 1,
+      "anim": "idle",
+      "fill": 1
+     }
+    ]
+   ]
+  },
+  {
+   "name": "backstage",
+   "desc": "arena backstage tunnels: concrete corridor, road cases, doors to locker room and press room",
+   "indoor": true,
+   "deep": true,
+   "wall": "#8a8e96",
+   "side": "#7a7e86",
+   "ceil": "#5a5e66",
+   "floor": "#6a6e76",
+   "light": [
+    "#f4f8ff",
+    "#c8d0dc",
+    "#5a5e66",
+    1.6
+   ],
+   "sign": [
+    "TO COURT →",
+    "#ffd23a",
+    "#1d1d22"
+   ],
+   "props": [
+    [
+     "road_case",
+     -4.6,
+     -9,
+     0.3,
+     {
+      "n": 2,
+      "text": "STAGE A"
+     }
+    ],
+    [
+     "road_case",
+     4.8,
+     -7,
+     -0.2,
+     {
+      "n": 3,
+      "text": "FRAGILE"
+     }
+    ],
+    [
+     "door",
+     -2.6,
+     -12.0,
+     0,
+     {
+      "text": "LOCKER ROOM"
+     }
+    ],
+    [
+     "door",
+     2.6,
+     -12.0,
+     0,
+     {
+      "text": "PRESS"
+     }
+    ],
+    [
+     "road_case",
+     -5.2,
+     -4,
+     0.1,
+     {
+      "n": 1
+     }
+    ],
+    [
+     "trash_can",
+     5.4,
+     -3.2
+    ]
+   ]
+  },
+  {
+   "name": "concourse",
+   "desc": "stadium concourse: food stands with crazy prices, menu boards, fans lining up",
+   "indoor": true,
+   "deep": true,
+   "wall": "#3a3e4a",
+   "side": "#2a2e36",
+   "ceil": "#2a2a30",
+   "floor": "#8a8e96",
+   "light": [
+    "#fff4e0",
+    "#d8dce4",
+    "#5a5e66",
+    1.6
+   ],
+   "sign": [
+    "SECTION 112",
+    "#2a6ad6",
+    "#ffffff"
+   ],
+   "props": [
+    [
+     "counter",
+     -2.6,
+     -11,
+     0,
+     {
+      "w": 4,
+      "c": "#d6262e",
+      "top": "#f2f2ee"
+     }
+    ],
+    [
+     "menu_board",
+     -2.6,
+     -11.9,
+     0,
+     {
+      "text": [
+       "NACHOS $18",
+       "BEER $19"
+      ]
+     }
+    ],
+    [
+     "counter",
+     3.2,
+     -11,
+     0,
+     {
+      "w": 3,
+      "c": "#ffd23a",
+      "top": "#f2f2ee"
+     }
+    ],
+    [
+     "fans",
+     5.6,
+     -5,
+     -1.5708,
+     {
+      "w": 5,
+      "r": 1,
+      "anim": "idle",
+      "fill": 1
+     }
+    ],
+    [
+     "trash_can",
+     -5.6,
+     -3.5,
+     0,
+     {
+      "c": "#3a3e46"
+     }
+    ],
+    [
+     "tv",
+     -5.9,
+     -8,
+     1.5708
+    ]
+   ]
+  },
+  {
+   "name": "themepark",
+   "desc": "giant theme park: parody fairy-tale castle, roller coaster, zigzag queue, 240-minute wait sign, churro truck",
+   "indoor": false,
+   "bare": true,
+   "ground": "#7cc95a",
+   "floor": "#e8d8c0",
+   "props": [
+    [
+     "castle",
+     0,
+     -34
+    ],
+    [
+     "coaster",
+     14,
+     -20,
+     0,
+     {
+      "w": 24,
+      "h": 13
+     }
+    ],
+    [
+     "queue_rails",
+     -4.5,
+     -4,
+     0,
+     {
+      "w": 6,
+      "n": 3
+     }
+    ],
+    [
+     "sign_post",
+     -1,
+     -3.2,
+     0,
+     {
+      "text": "WAIT 240 MIN",
+      "c": "#d6262e",
+      "bg": "#d6262e"
+     }
+    ],
+    [
+     "fans",
+     5,
+     -4,
+     0,
+     {
+      "w": 5,
+      "r": 3,
+      "anim": "idle",
+      "colors": [
+       "#ff7ab4",
+       "#3a8ad6",
+       "#ffd23a",
+       "#f4f4f2"
+      ]
+     }
+    ],
+    [
+     "food_truck",
+     -9,
+     -12,
+     0.4,
+     {
+      "text": "CHURROS $14"
+     }
+    ],
+    [
+     "palm",
+     -12,
+     -6
+    ],
+    [
+     "palm",
+     11,
+     -9
+    ],
+    [
+     "ticket_booth",
+     9,
+     -4.5,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "name": "convention",
+   "desc": "comic convention hall: booths, banners, cosplayers in bright costumes, autograph line",
+   "indoor": true,
+   "deep": true,
+   "wall": "#2a3a5a",
+   "side": "#24324e",
+   "ceil": "#1a2438",
+   "floor": "#8a94a4",
+   "light": [
+    "#fff4e0",
+    "#d8dce4",
+    "#4a5a7a",
+    1.8
+   ],
+   "sign": [
+    "MEGA-CON",
+    "#d6262e",
+    "#ffd23a"
+   ],
+   "props": [
+    [
+     "stall",
+     -3.5,
+     -10,
+     0,
+     {
+      "c": "#d6262e"
+     }
+    ],
+    [
+     "stall",
+     0,
+     -11,
+     0,
+     {
+      "c": "#2a6ad6"
+     }
+    ],
+    [
+     "stall",
+     3.5,
+     -10,
+     0,
+     {
+      "c": "#3ad06a"
+     }
+    ],
+    [
+     "display_case",
+     -5.6,
+     -6,
+     1.5708
+    ],
+    [
+     "fans",
+     4.2,
+     -5.5,
+     0,
+     {
+      "w": 4,
+      "r": 2,
+      "anim": "cheer",
+      "colors": [
+       "#d6262e",
+       "#2a6ad6",
+       "#3ad06a",
+       "#7a3aff",
+       "#ffd23a",
+       "#1d1d22"
+      ],
+      "signs": [
+       "FREE HUGS"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "name": "warehouse",
+   "desc": "giant members-only warehouse store: towering pallet racks, free-sample stands, huge carts",
+   "indoor": true,
+   "deep": true,
+   "ceilH": 7.5,
+   "wall": "#d8d8d4",
+   "side": "#c8c8c4",
+   "ceil": "#8a8e96",
+   "floor": "#a8a8a4",
+   "light": [
+    "#ffffff",
+    "#e8eef6",
+    "#8a8478",
+    1.8
+   ],
+   "sign": [
+    "MEMBERS ONLY",
+    "#d6262e",
+    "#ffffff"
+   ],
+   "signY": 6.6,
+   "props": [
+    [
+     "rack",
+     0,
+     -11,
+     0,
+     {
+      "w": 12,
+      "h": 6.2
+     }
+    ],
+    [
+     "rack",
+     -5.6,
+     -5,
+     1.5708,
+     {
+      "w": 7,
+      "h": 6.2
+     }
+    ],
+    [
+     "rack",
+     5.6,
+     -5,
+     -1.5708,
+     {
+      "w": 7,
+      "h": 6.2
+     }
+    ],
+    [
+     "sample_stand",
+     1.6,
+     -6.5,
+     0
+    ],
+    [
+     "shopping_cart",
+     -2.6,
+     -6,
+     0.4
+    ],
+    [
+     "shopping_cart",
+     3.4,
+     -3.8,
+     -0.3
+    ]
+   ]
+  },
+  {
+   "name": "timesquare",
+   "desc": "Times Square-style plaza at night: towers covered in giant glowing screens, New Year's ball, packed crowd",
+   "indoor": false,
+   "bare": true,
+   "ground": "#3a3a40",
+   "floor": "#4a4a50",
+   "sky": [
+    "#0a1030",
+    "#2a3a7a"
+   ],
+   "horizon": "#2a3a7a",
+   "props": [
+    [
+     "billboard_tower",
+     -11,
+     -18,
+     0,
+     {
+      "w": 9,
+      "h": 26,
+      "screens": [
+       [
+        "SALE"
+       ],
+       [
+        "DRINK",
+        "COLA"
+       ],
+       [
+        "NEW",
+        "SHOW"
+       ]
+      ]
+     }
+    ],
+    [
+     "billboard_tower",
+     0,
+     -24,
+     0,
+     {
+      "w": 8,
+      "h": 28,
+      "ball": true,
+      "screens": [
+       [
+        "HAPPY",
+        "NEW YEAR"
+       ],
+       [
+        "2027"
+       ]
+      ],
+      "seed": 2
+     }
+    ],
+    [
+     "billboard_tower",
+     11,
+     -18,
+     0,
+     {
+      "w": 9,
+      "h": 30,
+      "screens": [
+       [
+        "BURGERS"
+       ],
+       [
+        "MUSICAL"
+       ],
+       [
+        "TONIGHT"
+       ]
+      ],
+      "seed": 1
+     }
+    ],
+    [
+     "billboard_tower",
+     -16,
+     -6,
+     1.5708,
+     {
+      "w": 8,
+      "h": 22,
+      "seed": 3
+     }
+    ],
+    [
+     "billboard_tower",
+     16,
+     -6,
+     -1.5708,
+     {
+      "w": 8,
+      "h": 22,
+      "seed": 4
+     }
+    ],
+    [
+     "fans",
+     0,
+     -6,
+     0,
+     {
+      "w": 20,
+      "r": 6,
+      "anim": "cheer",
+      "signs": [
+       "HAPPY NEW YEAR"
+      ]
+     }
+    ],
+    [
+     "hydrant",
+     4.6,
+     -2.6
+    ]
+   ]
+  },
+  {
+   "name": "speedway",
+   "desc": "oval race track: stock cars with numbers, concrete wall, huge grandstand",
+   "indoor": false,
+   "bare": true,
+   "ground": "#7cc95a",
+   "floor": "#4a4a50",
+   "props": [
+    [
+     "race_car",
+     -5,
+     -9,
+     0,
+     {
+      "c": "#d6262e",
+      "num": 3
+     }
+    ],
+    [
+     "race_car",
+     1.5,
+     -11,
+     0.05,
+     {
+      "c": "#ffd23a",
+      "num": 24
+     }
+    ],
+    [
+     "race_car",
+     8,
+     -9.5,
+     -0.05,
+     {
+      "c": "#2a6ad6",
+      "num": 88
+     }
+    ],
+    [
+     "pro_stands",
+     0,
+     -17,
+     0,
+     {
+      "w": 60,
+      "decks": 2,
+      "rows": 6,
+      "rd": 0.9,
+      "rise": 0.55,
+      "anim": "wave",
+      "mix": true,
+      "ribbon": "SPEEDWAY 500"
+     }
+    ],
+    [
+     "barrier",
+     -3,
+     -5.5
+    ],
+    [
+     "barrier",
+     3,
+     -5.5
+    ],
+    [
+     "flag",
+     9,
+     -4
+    ]
+   ]
+  },
+  {
+   "name": "wrestling",
+   "desc": "pro wrestling arena: ring with ropes, booing crowd, light truss, giant screen",
+   "indoor": true,
+   "size": "arena",
+   "wall": "#14101c",
+   "side": "#1a1424",
+   "ceil": "#0a080e",
+   "floor": "#2a2a30",
+   "light": [
+    "#fff0d0",
+    "#3a2a6a",
+    "#1a1024",
+    1.8
+   ],
+   "props": [
+    [
+     "ring",
+     0,
+     -8,
+     0,
+     {
+      "w": 7,
+      "text": "SATURDAY SLAM"
+     }
+    ],
+    [
+     "fans",
+     0,
+     -12.6,
+     0,
+     {
+      "w": 22,
+      "r": 1,
+      "anim": "boo",
+      "fill": 0.85
+     }
+    ],
+    [
+     "pro_stands",
+     0,
+     -14,
+     0,
+     {
+      "w": 28,
+      "decks": 3,
+      "rows": 5,
+      "anim": "cheer",
+      "ribbon": "SATURDAY SLAM",
+      "mix": true
+     }
+    ],
+    [
+     "jumbotron",
+     0,
+     -8,
+     0,
+     {
+      "hang": true,
+      "y": 11.5,
+      "w": 5,
+      "h": 3,
+      "ceil": 17,
+      "text": [
+       "BOOOO!"
+      ]
+     }
+    ],
+    [
+     "truss_lights",
+     0,
+     -4.3,
+     0,
+     {
+      "w": 12,
+      "h": 7
+     }
+    ]
+   ]
+  },
+  {
+   "name": "tailgate",
+   "desc": "stadium parking lot tailgate: pickup trucks, grills, canopies, coolers, team flags, fans partying",
+   "indoor": false,
+   "bare": true,
+   "ground": "#7cc95a",
+   "floor": "#55555a",
+   "props": [
+    [
+     "car",
+     -5.5,
+     -5,
+     1.2,
+     {
+      "c": "#d6262e",
+      "truck": true
+     }
+    ],
+    [
+     "car",
+     6.5,
+     -7,
+     -1.0,
+     {
+      "c": "#f4f4f2",
+      "truck": true
+     }
+    ],
+    [
+     "canopy",
+     0,
+     -10.5,
+     0,
+     {
+      "c": "#2a6ad6"
+     }
+    ],
+    [
+     "grill",
+     -3.2,
+     -3.6,
+     0.3
+    ],
+    [
+     "cooler",
+     3.2,
+     -3.4
+    ],
+    [
+     "fans",
+     6.2,
+     -13,
+     0,
+     {
+      "w": 5,
+      "r": 2,
+      "anim": "cheer",
+      "colors": [
+       "#2a6ad6",
+       "#f4f4f2"
+      ]
+     }
+    ],
+    [
+     "flag",
+     -7,
+     -13
+    ],
+    [
+     "billboard_tower",
+     0,
+     -34,
+     0,
+     {
+      "w": 40,
+      "h": 16,
+      "c": "#8a8e96",
+      "screens": [
+       [
+        "GAME DAY"
+       ]
+      ]
+     }
+    ],
+    [
+     "lamp",
+     -9,
+     -12
+    ]
+   ]
+  },
+  {
+   "name": "fitness",
+   "desc": "hardcore commercial gym: squat racks, treadmills, dumbbells, ring light for filming gym bros",
+   "indoor": true,
+   "deep": true,
+   "wall": "#2a2a30",
+   "side": "#3a3a40",
+   "ceil": "#1d1d22",
+   "floor": "#3a3a40",
+   "floorTex": [
+    "check",
+    "#3a3a40",
+    "#34343a"
+   ],
+   "light": [
+    "#ffffff",
+    "#d8dce4",
+    "#4a4a50",
+    1.8
+   ],
+   "sign": [
+    "NO PAIN NO GAIN",
+    "#d6262e",
+    "#ffffff"
+   ],
+   "props": [
+    [
+     "squat_rack",
+     -3,
+     -10.5,
+     0
+    ],
+    [
+     "squat_rack",
+     0,
+     -10.5,
+     0
+    ],
+    [
+     "squat_rack",
+     3,
+     -10.5,
+     0
+    ],
+    [
+     "treadmill",
+     -5.4,
+     -5,
+     0
+    ],
+    [
+     "treadmill",
+     -5.4,
+     -7.4,
+     0
+    ],
+    [
+     "dumbbells",
+     5.2,
+     -6,
+     -1.5708
+    ],
+    [
+     "weight_bench",
+     3,
+     -6.6,
+     0.3
+    ],
+    [
+     "ring_light",
+     1.4,
+     -5,
+     0.4
+    ],
+    [
+     "mirror_station",
+     5.8,
+     -9.6,
+     -1.5708,
+     {
+      "w": 2.4
+     }
+    ]
+   ]
+  },
+  {
+   "name": "villa",
+   "desc": "reality-show love villa: big modern house, pool, loungers, palms, neon sign",
+   "indoor": false,
+   "ground": "#7cc95a",
+   "floor": "#e8e2d6",
+   "props": [
+    [
+     "house",
+     0,
+     -18,
+     0,
+     {
+      "c": "#f4f4f2",
+      "roof": "#3a3e46",
+      "s": 2.2
+     }
+    ],
+    [
+     "pool",
+     0,
+     -7,
+     0,
+     {
+      "w": 8,
+      "d": 4
+     }
+    ],
+    [
+     "lounger",
+     -5.6,
+     -6,
+     0.3
+    ],
+    [
+     "lounger",
+     5.6,
+     -6,
+     -0.3
+    ],
+    [
+     "palm",
+     -8,
+     -11
+    ],
+    [
+     "palm",
+     8,
+     -12
+    ],
+    [
+     "neon",
+     0,
+     -13.6,
+     0,
+     {
+      "text": "LOVE VILLA",
+      "w": 4,
+      "h": 0.9,
+      "y": 4.6,
+      "fg": "#ff3ad0"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "techstore",
+   "desc": "minimalist tech store: long light-wood tables with glowing phones, big screen, white walls",
+   "indoor": true,
+   "deep": true,
+   "wall": "#f4f4f2",
+   "side": "#ececea",
+   "ceil": "#ffffff",
+   "floor": "#d8d8d4",
+   "light": [
+    "#ffffff",
+    "#f4f8ff",
+    "#c8c8c4",
+    2.0
+   ],
+   "props": [
+    [
+     "glass_table",
+     0,
+     -9,
+     0,
+     {
+      "w": 5
+     }
+    ],
+    [
+     "glass_table",
+     -3.4,
+     -5,
+     0,
+     {
+      "w": 2.4
+     }
+    ],
+    [
+     "glass_table",
+     3.4,
+     -5,
+     0,
+     {
+      "w": 2.4
+     }
+    ],
+    [
+     "big_screen",
+     0,
+     -12,
+     0,
+     {
+      "w": 6,
+      "h": 2.6,
+      "y": 2.8
+     }
+    ]
+   ]
+  },
+  {
+   "name": "graduation",
+   "desc": "college graduation ceremony outdoors: stage, banner, graduates cheering",
+   "indoor": false,
+   "ground": "#7cc95a",
+   "props": [
+    [
+     "stage",
+     0,
+     -11,
+     0,
+     {
+      "w": 10,
+      "d": 3,
+      "h": 0.9,
+      "c": "#1d2a5a"
+     }
+    ],
+    [
+     "neon",
+     0,
+     -13,
+     0,
+     {
+      "text": "CLASS OF 2026",
+      "w": 6,
+      "h": 1.0,
+      "y": 3.4,
+      "bg": "#1d2a5a",
+      "fg": "#ffd23a"
+     }
+    ],
+    [
+     "fans",
+     0,
+     -5,
+     0,
+     {
+      "w": 12,
+      "r": 4,
+      "anim": "cheer",
+      "colors": [
+       "#1d2a5a",
+       "#1d1d22"
+      ]
+     }
+    ],
+    [
+     "tree",
+     -10,
+     -12
+    ],
+    [
+     "tree",
+     10,
+     -14
+    ],
+    [
+     "flag",
+     6,
+     -10
+    ]
+   ]
+  },
+  {
+   "name": "vegas",
+   "desc": "Las Vegas strip at night: casino towers with neon screens, 24-hour wedding chapel, palms, limo",
+   "indoor": false,
+   "bare": true,
+   "ground": "#3a3a40",
+   "floor": "#5a4a5a",
+   "sky": [
+    "#0a1030",
+    "#2a3a7a"
+   ],
+   "horizon": "#3a2a6a",
+   "props": [
+    [
+     "billboard_tower",
+     -10,
+     -18,
+     0,
+     {
+      "w": 10,
+      "h": 24,
+      "screens": [
+       [
+        "LUCKY"
+       ],
+       [
+        "777"
+       ]
+      ],
+      "c": "#5a1a3a"
+     }
+    ],
+    [
+     "billboard_tower",
+     10,
+     -20,
+     0,
+     {
+      "w": 10,
+      "h": 28,
+      "screens": [
+       [
+        "JACKPOT"
+       ],
+       [
+        "ALL YOU",
+        "CAN EAT"
+       ]
+      ],
+      "seed": 2,
+      "c": "#1a2a5a"
+     }
+    ],
+    [
+     "storefront",
+     0,
+     -14,
+     0,
+     {
+      "text": "WEDDING CHAPEL 24/7",
+      "c": "#f4d8e8",
+      "w": 7
+     }
+    ],
+    [
+     "palm",
+     -5,
+     -6
+    ],
+    [
+     "palm",
+     5,
+     -7
+    ],
+    [
+     "car",
+     -8.5,
+     -1.5,
+     1.5708,
+     {
+      "c": "#f4f4f2"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "hollywood",
+   "desc": "Hollywood boulevard: walk-of-fame stars on the sidewalk, tour bus, palms, theater front, sign on the hills",
+   "indoor": false,
+   "bare": true,
+   "ground": "#c8a878",
+   "floor": "#c8bca8",
+   "props": [
+    [
+     "star_tile",
+     -1.5,
+     -2
+    ],
+    [
+     "star_tile",
+     1.5,
+     -2.5,
+     0,
+     {
+      "text": "YOU?"
+     }
+    ],
+    [
+     "star_tile",
+     -0.5,
+     -4.5,
+     0,
+     {
+      "text": "NOBODY"
+     }
+    ],
+    [
+     "tour_bus",
+     -3,
+     -9,
+     0,
+     {
+      "text": "STAR HOMES TOUR"
+     }
+    ],
+    [
+     "storefront",
+     6,
+     -13,
+     0,
+     {
+      "text": "CHINESE THEATER",
+      "c": "#d6262e",
+      "w": 8
+     }
+    ],
+    [
+     "palm",
+     -10,
+     -3.5
+    ],
+    [
+     "palm",
+     9,
+     -6
+    ],
+    [
+     "palm",
+     -12,
+     -14
+    ],
+    [
+     "neon",
+     0,
+     -70,
+     0,
+     {
+      "text": "HOLLYWOOD",
+      "w": 36,
+      "h": 5,
+      "y": 14,
+      "bg": "#8a7a5a",
+      "fg": "#ffffff",
+      "focus": false
+     }
+    ]
+   ]
+  },
+  {
+   "name": "swamp",
+   "desc": "Florida swamp: murky water, alligators, airboat, mangroves",
+   "indoor": false,
+   "ground": "#5a7a3a",
+   "sky": [
+    "#5aa0d0",
+    "#e8f0d8"
+   ],
+   "props": [
+    [
+     "water",
+     0,
+     -26,
+     0,
+     {
+      "w": 80,
+      "d": 30,
+      "c": "#4a7a5a"
+     }
+    ],
+    [
+     "gator",
+     -2.6,
+     -5,
+     0.4
+    ],
+    [
+     "gator",
+     4,
+     -8,
+     -0.6
+    ],
+    [
+     "airboat",
+     2,
+     -14,
+     0.2
+    ],
+    [
+     "tree",
+     -8,
+     -9,
+     0,
+     {
+      "c": "#3a6a2a"
+     }
+    ],
+    [
+     "tree",
+     9,
+     -6,
+     0,
+     {
+      "c": "#3a6a2a"
+     }
+    ],
+    [
+     "bush",
+     -5,
+     -3
+    ],
+    [
+     "sign_post",
+     -6,
+     -4,
+     0.2,
+     {
+      "text": "DON'T FEED THE GATORS",
+      "c": "#d6262e",
+      "bg": "#d6262e"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "bbq",
+   "desc": "Texas BBQ joint: smokers, picnic tables, menu board, long line of people, SOLD OUT",
+   "indoor": true,
+   "deep": true,
+   "wall": "#6a4a2e",
+   "side": "#5a3e26",
+   "ceil": "#3a2414",
+   "floor": "#8a6a4a",
+   "floorTex": [
+    "planks",
+    "#8a6a4a",
+    "#7a5a3e"
+   ],
+   "light": [
+    "#ffd8a0",
+    "#c8a880",
+    "#6a4a2a",
+    1.6
+   ],
+   "sign": [
+    "SMOKEHOUSE",
+    "#1d1d22",
+    "#ffd23a"
+   ],
+   "props": [
+    [
+     "counter",
+     -1,
+     -10.6,
+     0,
+     {
+      "w": 5,
+      "c": "#5a3a24",
+      "top": "#3a2414"
+     }
+    ],
+    [
+     "menu_board",
+     -1,
+     -11.9,
+     0,
+     {
+      "text": [
+       "BRISKET",
+       "SOLD OUT"
+      ]
+     }
+    ],
+    [
+     "smoker",
+     -4.6,
+     -7.5,
+     1.5708
+    ],
+    [
+     "picnic",
+     0.6,
+     -5.6,
+     0
+    ],
+    [
+     "picnic",
+     -3,
+     -3.6,
+     0.2
+    ],
+    [
+     "fans",
+     5.6,
+     -4,
+     -1.5708,
+     {
+      "w": 7,
+      "r": 1,
+      "anim": "idle",
+      "fill": 1
+     }
+    ]
+   ]
+  },
+  {
+   "name": "boardwalk",
+   "desc": "beach boardwalk on the Fourth of July: hot dog eating contest table, cheering crowd, ferris wheel, ocean",
+   "indoor": false,
+   "bare": true,
+   "ground": "#e8d8a8",
+   "floor": "#b88a5a",
+   "props": [
+    [
+     "water",
+     0,
+     -70,
+     0,
+     {
+      "w": 300,
+      "d": 80
+     }
+    ],
+    [
+     "contest_table",
+     0,
+     -6,
+     0,
+     {
+      "w": 6,
+      "text": "HOT DOG CHAMPIONSHIP"
+     }
+    ],
+    [
+     "fans",
+     0,
+     -9,
+     0,
+     {
+      "w": 16,
+      "r": 3,
+      "anim": "cheer",
+      "colors": [
+       "#d6262e",
+       "#f4f4f2",
+       "#2a6ad6"
+      ],
+      "signs": [
+       "USA! USA!"
+      ]
+     }
+    ],
+    [
+     "ferris",
+     14,
+     -22
+    ],
+    [
+     "flag",
+     -7,
+     -5
+    ],
+    [
+     "flag",
+     7,
+     -5
+    ],
+    [
+     "food_truck",
+     -10,
+     -14,
+     0.3,
+     {
+      "text": "FRANKS"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "springbreak",
+   "desc": "spring break beach party: speakers, crowd dancing in swimwear, umbrellas, palms, ocean",
+   "indoor": false,
+   "bare": true,
+   "ground": "#f0dca0",
+   "sky": [
+    "#3a90e0",
+    "#dff1ff"
+   ],
+   "props": [
+    [
+     "water",
+     0,
+     -60,
+     0,
+     {
+      "w": 300,
+      "d": 80
+     }
+    ],
+    [
+     "speaker_stack",
+     -9,
+     -7,
+     0.3,
+     {
+      "n": 3
+     }
+    ],
+    [
+     "speaker_stack",
+     9,
+     -7,
+     -0.3,
+     {
+      "n": 3
+     }
+    ],
+    [
+     "fans",
+     0,
+     -6,
+     0,
+     {
+      "w": 14,
+      "r": 4,
+      "anim": "cheer",
+      "colors": [
+       "#ff7ab4",
+       "#3ad0ff",
+       "#ffd23a",
+       "#3ad06a",
+       "#ff7a3a"
+      ]
+     }
+    ],
+    [
+     "umbrella",
+     -8,
+     -3,
+     0,
+     {
+      "c": "#d6262e"
+     }
+    ],
+    [
+     "palm",
+     -13,
+     -12
+    ],
+    [
+     "palm",
+     11,
+     -8
+    ],
+    [
+     "lifeguard",
+     9,
+     -14
+    ]
+   ]
+  },
+  {
+   "name": "pickleball",
+   "desc": "neighborhood pickleball courts: blue court, net, seniors waiting their turn, fence",
+   "indoor": false,
+   "bare": true,
+   "ground": "#7cc95a",
+   "floor": "#3a6ac0",
+   "props": [
+    [
+     "court_lines",
+     0,
+     -2,
+     0,
+     {
+      "w": 7,
+      "d": 7,
+      "circle": false
+     }
+    ],
+    [
+     "net",
+     0,
+     -5.5,
+     0,
+     {
+      "w": 7
+     }
+    ],
+    [
+     "court_lines",
+     0,
+     -9,
+     0,
+     {
+      "w": 7,
+      "d": 0,
+      "circle": false
+     }
+    ],
+    [
+     "fans",
+     0,
+     -12,
+     0,
+     {
+      "w": 6,
+      "r": 1,
+      "anim": "idle",
+      "colors": [
+       "#f4f4f2",
+       "#ffd23a",
+       "#ff7ab4"
+      ],
+      "fill": 1
+     }
+    ],
+    [
+     "park_bench",
+     -6,
+     -6,
+     1.2
+    ],
+    [
+     "fence",
+     -6,
+     -15,
+     0,
+     {
+      "w": 12
+     }
+    ],
+    [
+     "fence",
+     6,
+     -15,
+     0,
+     {
+      "w": 12
+     }
+    ]
+   ]
+  },
+  {
+   "name": "streamer",
+   "desc": "gamer streamer bedroom: RGB lights, gaming desk with screens, ring light, LIVE neon sign",
+   "indoor": true,
+   "wall": "#2a2050",
+   "side": "#322658",
+   "ceil": "#14101c",
+   "floor": "#3a3450",
+   "light": [
+    "#e0c8ff",
+    "#6a5a9a",
+    "#2a2040",
+    2.0
+   ],
+   "props": [
+    [
+     "desk_pc",
+     -2.2,
+     -2.5,
+     0
+    ],
+    [
+     "ring_light",
+     2.4,
+     -2.2,
+     -0.3
+    ],
+    [
+     "neon",
+     0,
+     -3.0,
+     0,
+     {
+      "text": "LIVE",
+      "w": 1.4,
+      "h": 0.55,
+      "y": 3.2,
+      "fg": "#ff3a4a"
+     }
+    ],
+    [
+     "neon",
+     2.6,
+     -3.0,
+     0,
+     {
+      "text": "GG",
+      "w": 1.0,
+      "h": 0.5,
+      "y": 2.4,
+      "fg": "#3ad0ff",
+      "focus": false
+     }
+    ],
+    [
+     "bed",
+     4.4,
+     -1.6,
+     1.5708
+    ]
+   ]
+  },
+  {
+   "name": "tinyflat",
+   "desc": "tiny New York studio apartment: bed next to the stove, toilet in the kitchen, one window",
+   "indoor": true,
+   "windows": true,
+   "wall": "#e8dcc8",
+   "side": "#d8ccb8",
+   "floor": "#b89a7a",
+   "floorTex": [
+    "planks",
+    "#b89a7a",
+    "#a88a6a"
+   ],
+   "props": [
+    [
+     "bed",
+     -3.2,
+     -2.2,
+     0
+    ],
+    [
+     "stove",
+     -0.6,
+     -2.8,
+     0
+    ],
+    [
+     "fridge",
+     0.6,
+     -2.8,
+     0
+    ],
+    [
+     "toilet",
+     2,
+     -2.8,
+     0
+    ],
+    [
+     "sink_vanity",
+     3.4,
+     -2.8,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "doorbuster",
+   "desc": "big-box store entrance before Black Friday: giant store front, DOORBUSTER neon, huge crowd at the doors, carts",
+   "indoor": false,
+   "bare": true,
+   "ground": "#3a3a40",
+   "floor": "#55555a",
+   "sky": [
+    "#2a3a6a",
+    "#e8a878"
+   ],
+   "props": [
+    [
+     "storefront",
+     0,
+     -15,
+     0,
+     {
+      "text": "MEGA MART",
+      "c": "#2a6ad6",
+      "w": 22,
+      "h": 7
+     }
+    ],
+    [
+     "neon",
+     0,
+     -12.9,
+     0,
+     {
+      "text": "DOORBUSTER 6AM",
+      "w": 5,
+      "h": 0.9,
+      "y": 5.6,
+      "fg": "#ffd23a"
+     }
+    ],
+    [
+     "fans",
+     0,
+     -6.5,
+     0,
+     {
+      "w": 16,
+      "r": 6,
+      "anim": "cheer",
+      "signs": [
+       "$99 TV!"
+      ]
+     }
+    ],
+    [
+     "shopping_cart",
+     -5.6,
+     -3,
+     0.5
+    ],
+    [
+     "shopping_cart",
+     5.4,
+     -3.4,
+     -0.4
+    ],
+    [
+     "lamp",
+     -10,
+     -6
+    ],
+    [
+     "lamp",
+     10,
+     -6
+    ]
+   ]
+  },
+    {"name": "nachostand", "desc": "stadium nacho stand: counter, price menu boards, cheese vats, line of fans", "indoor": true, "deep": true, "wall": "#8a2a22", "side": "#6e201a", "ceil": "#2a2a30", "floor": "#8a8e96", "light": ["#fff4e0", "#f0e4d8", "#6a5e5a", 1.8], "sign": ["NACHO KING", "#ffd23a", "#8a2a22"], "props": [["counter", 0, -10.5, 0, {"w": 6, "c": "#ffd23a", "top": "#f2f2ee", "register": true}], ["nachos", -1.6, -10.4], ["nachos", 1.2, -10.4], ["menu_board", -3.6, -11.9, 0, {"text": ["NACHOS $19", "CHEESE $6", "NAPKIN $2"]}], ["menu_board", 3.6, -11.9, 0, {"text": ["WATER $9", "ICE $4", "SMILE $3"]}], ["fans", 5.4, -5.5, -1.5708, {"w": 5, "r": 1, "anim": "idle", "fill": 1}], ["vending", -5.4, -8, 1.5708, {"c": "#ffd23a"}], ["trash_can", -5.4, -3.4, 0, {"c": "#3a3e46"}]]},
+    {"name": "nachomaze", "desc": "endless stadium concourse: identical doors all marked section 112", "indoor": true, "deep": true, "wall": "#7a8290", "side": "#6a7280", "ceil": "#4a4e58", "floor": "#5a5e66", "light": ["#f4f8ff", "#c8d0dc", "#5a5e66", 1.6], "sign": ["SECTION 112 →", "#2a6ad6", "#ffffff"], "props": [["door", -4, -11.9, 0, {"text": "SEC 112"}], ["door", 0, -11.9, 0, {"text": "SEC 112"}], ["door", 4, -11.9, 0, {"text": "SEC 112"}], ["door", -5.9, -8, 1.5708, {"text": "SEC 112"}], ["door", 5.9, -8, -1.5708, {"text": "SEC 112"}], ["door", -5.9, -4, 1.5708, {"text": "SEC 112"}], ["door", 5.9, -4, -1.5708, {"text": "SEC 112"}], ["trash_can", -2, -11.2, 0, {"c": "#3a3e46"}]]},
+    {"name": "nachomenu", "desc": "nacho stand with a new menu item: the raccoon nachos; customer waiting", "indoor": true, "deep": true, "wall": "#1d2a4a", "side": "#18223c", "ceil": "#14161c", "floor": "#c8a878", "light": ["#fff4e0", "#e8eef6", "#5a5a6a", 1.9], "sign": ["NEW ON THE MENU", "#d6262e", "#ffffff"], "props": [["counter", 0, -10.5, 0, {"w": 5, "c": "#d6262e", "top": "#ffd23a", "register": true}], ["nachos", -1.2, -10.4], ["nachos", 0.3, -10.4], ["menu_board", 0, -11.9, 0, {"text": ["RACCOON", "NACHOS", "$19"]}], ["menu_board", -3.8, -11.9, 0, {"text": ["EXTRA", "CHEESE $6"]}], ["figure", 1.7, -7.5, -0.3, {"c": "#2a6ad6"}], ["fans", -5.4, -5.5, 1.5708, {"w": 5, "r": 1, "anim": "phones", "fill": 1}]]}
+  ]
 }

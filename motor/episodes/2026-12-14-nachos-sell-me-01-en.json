@@ -1,0 +1,350 @@
+{
+ "episode_id": "2026-12-14-nachos-sell-me-01-en",
+ "title": "I Paid $19 for Stadium Nachos",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "Espiral de giros en un estadio en primera persona (POV), los nachos acaban vendiéndome, música de estadio",
+ "characters": [],
+ "sources": [
+  {
+   "id": "smith",
+   "title": "Smithsonian Magazine — The History of Baseball Stadium Nachos",
+   "url": "https://www.smithsonianmag.com/arts-culture/the-history-of-baseball-stadium-nachos-53046650/"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "bringing his version of the dish to the concession stand in 1976 at a Texas Rangers baseball game in Arlington, Texas.",
+   "source_ids": [
+    "smith"
+   ]
+  }
+ ],
+ "exp": {
+  "opening": "pov",
+  "format": "spiral",
+  "ending": "question",
+  "fact": "end",
+  "length": "medium",
+  "pov": "first",
+  "joke": "role_reversal",
+  "pace": "beat_pause",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "number",
+  "cast": "solo",
+  "upgrade": "none"
+ },
+ "metadata": {
+  "youtube_title": "I Paid $19 for Stadium Nachos",
+  "hashtags": [
+   "#Comedy",
+   "#Animation"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "POV: I paid nineteen dollars for stadium nachos.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nachostand",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "POV:",
+      "hi": "$19 NACHOS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.42,
+       "prop": "hotdog"
+      },
+      "bg": "toon_nachostand",
+      "cam": "whip"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s2",
+   "narration": "I go to find my seat. It is now Tuesday.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nachomaze",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FINDING",
+      "hi": "MY SEAT",
+      "graphic": [
+       {
+        "type": "maze",
+        "label": "LOST SINCE",
+        "day": "SUNDAY",
+        "at": 0,
+        "seed": 7
+       },
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "think",
+        "mood": "happy",
+        "x": 0.42
+       }
+      ],
+      "bg": "toon_nachomaze",
+      "cam": "track"
+     },
+     {
+      "head": "IT IS NOW",
+      "hi": "TUESDAY",
+      "graphic": [
+       {
+        "type": "maze",
+        "label": "LOST SINCE",
+        "day": "TUESDAY",
+        "at": 2,
+        "seed": 7
+       },
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "shock",
+        "x": 0.42
+       }
+      ],
+      "bg": "toon_nachomaze",
+      "cam": "dutch",
+      "on": "tuesday",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s3",
+   "narration": "The touchdown horn moved my stomach into my shoulder.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_stadium",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "TOUCHDOWN",
+      "hi": "HORN",
+      "graphic": [
+       {
+        "type": "sfx_words",
+        "words": [
+         "BWAAA",
+         "BWAAA",
+         "BWAAA"
+        ]
+       },
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "shock",
+        "x": 0.42
+       }
+      ],
+      "bg": "toon_stadium",
+      "cam": "crane",
+      "shake": true
+     },
+     {
+      "head": "STOMACH:",
+      "hi": "NOW SHOULDER",
+      "graphic": [
+       {
+        "type": "xray",
+        "organ": "STOMACH",
+        "from": "belly",
+        "to": "shoulder"
+       },
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "scared",
+        "x": 0.42
+       }
+      ],
+      "bg": "toon_stadium",
+      "cam": "track",
+      "on": "stomach",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s4",
+   "narration": "A nacho stand adopts me. By the fourth quarter, I'm on the menu.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nachostand",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ADOPTED BY",
+      "hi": "A NACHO STAND",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "wave",
+       "mood": "happy",
+       "x": 0.42
+      },
+      "bg": "toon_nachostand",
+      "cam": "orbit"
+     },
+     {
+      "head": "FOURTH",
+      "hi": "QUARTER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_nachostand",
+      "cam": "track",
+      "on": "fourth"
+     },
+     {
+      "head": "NOW I'M",
+      "hi": "ON THE MENU",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_nachomenu",
+      "cam": "dutch",
+      "on": "menu",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s5",
+   "narration": "Then some guy in section one twelve orders me. With extra cheese.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nachomenu",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SECTION 112",
+      "hi": "ORDERS ME",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "scared",
+       "x": 0.42
+      },
+      "bg": "toon_nachomenu",
+      "cam": "track"
+     },
+     {
+      "head": "WITH EXTRA",
+      "hi": "CHEESE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.42
+      },
+      "bg": "toon_nachomenu",
+      "cam": "vertigo",
+      "on": "extra",
+      "hi_tone": "red",
+      "shake": true
+     }
+    ]
+   },
+   "reveal": true,
+   "pause_before": 0.5,
+   "framing": true
+  },
+  {
+   "id": "s6",
+   "narration": "Real fact: ballpark nachos go back to 1976, at a Texas Rangers game. How long would you last?",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_stadium",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "REAL FACT:",
+      "hi": "SINCE 1976",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.42
+      },
+      "bg": "toon_stadium",
+      "cam": "orbit"
+     },
+     {
+      "head": "TEXAS",
+      "hi": "RANGERS GAME",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.42
+      },
+      "bg": "toon_stadium",
+      "cam": "dutch",
+      "on": "texas"
+     },
+     {
+      "head": "HOW LONG",
+      "hi": "WOULD YOU LAST?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "happy",
+       "x": 0.42
+      },
+      "bg": "toon_nachomaze",
+      "cam": "orbit",
+      "on": "how"
+     }
+    ]
+   },
+   "claim_ids": [
+    "c1"
+   ]
+  }
+ ],
+ "variety_exception": "Luis 13-12-2026: ORYNAX hace solo humor con Rocco, 3 vídeos al día"
+}

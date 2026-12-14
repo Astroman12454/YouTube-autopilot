@@ -790,6 +790,74 @@ def _level(data: np.ndarray, style: str) -> np.ndarray:
     return np.tanh(data * 1.2) / 1.2 * 0.98
 
 
+
+# ------------------------------------------------ humor de EE. UU. (Luis, 14-12-2026: referencia @elrizoloco «¿Y si te pierdes en Fabrik?»)
+# La referencia lleva un bombo de discoteca constante bajo la voz (medido: graves 30–120 Hz siempre por encima de la voz). Dos fondos:
+def club(duration, cuts=None, seed=111):
+    """Discoteca/festival: techno a 126 ppm, bombo a negras, bajo en contratiempo con «sidechain», charles y palmas;
+    filtro que se abre poco a poco y golpe en cada corte. Pensado para ir por debajo de la voz."""
+    rng = np.random.default_rng(seed)
+    n = int(duration * SR); t = np.arange(n) / SR; L = np.zeros(n); R = np.zeros(n)
+    beat = 60 / 126; roots = [55.0, 55.0, 49.0, 58.27]
+    k = 0; s = 0.0
+    while s < duration:
+        bar = int(k // 4)
+        _put(L, R, int(s * SR), _kick(int(0.35 * SR)), 0.42)
+        root = roots[bar % 4]
+        _put(L, R, int((s + beat / 2) * SR), _808(root, int(beat * 0.45 * SR)), 0.16)          # bajo en contratiempo
+        _put(L, R, int((s + beat / 2) * SR), _hat(int(0.05 * SR), rng, 90), 0.07, 0.65)         # charles abierto
+        _put(L, R, int((s + beat / 4) * SR), _hat(int(0.02 * SR), rng, 220), 0.03, 0.35)
+        if k % 2 == 1:
+            _put(L, R, int(s * SR), _clap(int(0.15 * SR), rng), 0.09, 0.5)
+        s += beat; k += 1
+    # acorde de sintetizador cortado (stab) cada 2 compases, con filtro que se abre
+    s = 0.0
+    while s < duration - 0.5:
+        m = int(0.25 * SR); tt = np.arange(m) / SR; f0 = [220, 261.63, 329.63]
+        open_ = 0.3 + 0.7 * min(1.0, s / max(duration, 1))
+        stab = sum(np.tanh(np.sin(2 * np.pi * f * tt) * (1 + 4 * open_)) for f in f0) * np.exp(-tt * 9) / 3
+        _put(L, R, int((s + beat * 1.5) * SR), stab, 0.05, 0.3 if int(s) % 2 else 0.7)
+        s += beat * 8
+    for c in (cuts or []):
+        if 0.6 < c < duration - 0.8:
+            _put(L, R, int(c * SR), _boom(int(0.9 * SR)), 0.18)
+    # «sidechain»: todo se agacha un poco en cada bombo (el pulso de discoteca)
+    duck = 1 - 0.35 * np.exp(-((t % beat) / 0.09))
+    L *= duck; R *= duck
+    return _finish(L, R, t, duration)
+
+
+def stadium(duration, cuts=None, seed=121):
+    """Estadio/evento deportivo: pisotón-pisotón-palmada (dos bombos y una palmada), órgano de pabellón y
+    «hey!» de público sintético en los cortes."""
+    rng = np.random.default_rng(seed)
+    n = int(duration * SR); t = np.arange(n) / SR; L = np.zeros(n); R = np.zeros(n)
+    beat = 60 / 92; s = 0.0; k = 0
+    while s < duration:
+        _put(L, R, int(s * SR), _kick(int(0.4 * SR)), 0.4)
+        _put(L, R, int((s + beat) * SR), _kick(int(0.4 * SR)), 0.4)
+        clap = sum(_clap(int(0.2 * SR), np.random.default_rng(seed + k * 7 + j)) for j in range(5)) / 3   # muchas palmas a la vez
+        _put(L, R, int((s + beat * 2) * SR), clap, 0.22)
+        s += beat * 4; k += 1
+    # órgano: arpegio ascendente «charge» cada 4 tiempos dobles
+    notes = [261.63, 329.63, 392.0, 523.25]
+    s = beat * 8
+    while s < duration - 1.5:
+        for i, f in enumerate(notes):
+            m = int(0.22 * SR); tt = np.arange(m) / SR
+            org = (np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(2 * np.pi * f * 2 * tt) + 0.25 * np.sin(2 * np.pi * f * 3 * tt)) * np.minimum(1, tt / 0.01) * np.exp(-tt * 2)
+            _put(L, R, int((s + i * beat / 2) * SR), org, 0.05, 0.4 + 0.2 * (i % 2))
+        s += beat * 16
+    for c in (cuts or []):
+        if 0.8 < c < duration - 0.8:
+            m = int(0.25 * SR)
+            hey = np.diff(rng.uniform(-1, 1, m), prepend=0) * np.exp(-np.arange(m) / SR * 14) * np.sin(2 * np.pi * 300 * np.arange(m) / SR)
+            _put(L, R, int(c * SR), hey, 0.08)
+    return _finish(L, R, t, duration)
+
+
+STYLES.update({"club": lambda d, cuts, bpm: club(d, cuts), "stadium": lambda d, cuts, bpm: stadium(d, cuts)})
+
 def write_track(duration: float, dest: Path, style: str = "dread", cuts: list[float] | None = None,  # noqa: F811
                 bpm: float = 64) -> Path:
     fn = STYLES.get(style) or STYLES["dread"]

@@ -169,3 +169,31 @@ def test_autofix_camera_and_review_is_not_too_strict():
     T.autofix(ep, {})
     assert [b["cam"] for b in ep["scenes"][0]["visual"]["beats"]] == ["orbit", "crash"]
     assert "normal" in T.REVIEW and "summaries" in T.REVIEW and "cartoon arms" in T.REVIEW
+
+
+def test_pick_idea_prefers_focus_file(monkeypatch, tmp_path):
+    nave = tmp_path / "nave"; base = nave / "guiones" / "propuestos" / "mayday-atlas-humor"
+    (base / "borradores" / "2026-12-13").mkdir(parents=True)
+    (base / "borradores" / "2026-12-13" / "d.json").write_text(json.dumps({"title": "A draft about a toaster", "episode": {}}))
+    (base / "foco-us_satire.json").write_text(json.dumps({"ideas": [{"title": "What if you woke up at Coachella?", "premise": "p"}]}))
+    eps = tmp_path / "eps"; eps.mkdir()
+    monkeypatch.setattr(T, "EP_DIR", eps)
+    monkeypatch.setenv("NAVE_DIR", str(nave))
+    monkeypatch.setattr(T, "_focus", lambda: {"topic": "us_satire"})
+    assert "Coachella" in T.pick_idea({"humor": {}})["title"]
+    monkeypatch.setattr(T, "_focus", lambda: {})
+    assert "toaster" in T.pick_idea({"humor": {}})["title"]
+
+
+def test_pick_idea_skips_ideas_waiting_for_new_sets(monkeypatch, tmp_path):
+    nave = tmp_path / "nave"; base = nave / "guiones" / "propuestos" / "mayday-atlas-humor"
+    base.mkdir(parents=True)
+    (base / "foco-us_satire.json").write_text(json.dumps({"ideas": [
+        {"title": "What if you went to a NASCAR race?", "premise": "p", "ready": False, "sets_nuevos": ["speedway"]},
+        {"title": "What if you went to the DMV?", "premise": "p", "ready": True, "sets": ["toon_dmv"]}]}))
+    eps = tmp_path / "eps"; eps.mkdir()
+    monkeypatch.setattr(T, "EP_DIR", eps)
+    monkeypatch.setenv("NAVE_DIR", str(nave))
+    monkeypatch.setattr(T, "_focus", lambda: {"topic": "us_satire"})
+    i = T.pick_idea({"humor": {}})
+    assert "DMV" in i["title"] and i["sets"] == ["toon_dmv"]

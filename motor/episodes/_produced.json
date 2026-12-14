@@ -94,6 +94,15 @@
         "instagram": "https://www.instagram.com/reel/Dg8NMvYBHY8/",
         "tiktok": "https://tiktok.com/@orynaxx/video/7719244003543207201"
       }
+    },
+    {
+      "id": "2026-12-14-nachos-sell-me-01-en",
+      "case": "I Paid $19 for Stadium Nachos (POV spiral: lost since Sunday, horn moves stomach, nacho stand adopts Rocco and sells him); sets: nachostand, nachomaze, nachomenu, stadium",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "queued",
+      "note": "Producción 23:00 (Claude)",
+      "scheduled_at": "2026-12-14T23:00+0100"
     }
   ]
 }

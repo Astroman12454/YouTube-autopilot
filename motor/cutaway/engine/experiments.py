@@ -26,6 +26,16 @@ EXPLORE_EVERY = 3                                         # 1 de cada 3 vídeos 
 MIN_AGE_H = 24                                            # cifras con al menos 24 h de vida
 
 
+def focus() -> dict:
+    """Opciones fijadas por el canal (channel.json → humor.focus_exp, p. ej. {"topic": "us_satire"}): el plan las usa SIEMPRE
+    mientras estén ahí (Luis, 14-12-2026: «que los siguientes vídeos sean de este estilo»). Se quitan del channel.json para volver a explorar."""
+    try:
+        f = (json.loads((ROOT / "channel.json").read_text(encoding="utf-8")).get("humor") or {}).get("focus_exp") or {}
+    except (OSError, ValueError):
+        return {}
+    return f if isinstance(f, dict) else {}
+
+
 def has_secondary() -> bool:
     """¿Tiene este canal personaje secundario construido? (channel.json → humor.secondary). Sin él, «cast: secondary» no se planifica."""
     p = ROOT / "channel.json"
@@ -333,6 +343,9 @@ def plan(mode: str | None = None, seed: str | None = None) -> dict:
     else:
         for d in B:
             pick[d], why[d] = least(d, last.get(d)), "la menos probada"
+    for d, o in focus().items():   # formato fijado por el canal: manda sobre explorar/explotar
+        if d in ready and o in ready[d]:
+            pick[d], why[d] = o, "fijada por el canal (humor.focus_exp)"
     return {"mode": mode, "exp": pick, "why": why, "how": {d: B[d]["options"][o]["how"] for d, o in pick.items()}}
 
 

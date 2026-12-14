@@ -877,7 +877,7 @@ const GRAPHICS: Record<string, React.FC<GP>> = {
   ...COMEDY_GRAPHICS,
 };
 export const INFO_GRAPHICS = Object.keys(GRAPHICS);
-// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section": case "chapter": case "radar": case "bars": case "clock": case "calendar": case "cards": case "chart": case "descent": case "scale_stack": case "thermo": case "burst": case "flow": case "lens": case "cockpit": case "globe": case "photo": case "mascot": case "shark": case "cross": case "gull": case "fire_river": case "rocket":
+// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section": case "chapter": case "radar": case "bars": case "clock": case "calendar": case "cards": case "chart": case "descent": case "scale_stack": case "thermo": case "burst": case "flow": case "lens": case "cockpit": case "globe": case "photo": case "mascot": case "shark": case "cross": case "gull": case "fire_river": case "rocket": case "maze": case "xray": case "sfx_words":
 
 const asList = (g: InfoGraphic | InfoGraphic[] | null | undefined): G[] => (g ? (Array.isArray(g) ? g : [g]) : []) as G[];
 
@@ -926,7 +926,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     </svg>
     {/* escenarios 3D de dibujos: lienzo transparente entre el cielo (SVG de detrás) y los personajes (SVG de delante) */}
     {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") && !camMove ? <Toon3D name={prv.bg} t={t} shot={k - 1} size={personSize(prv.gr)} person={person3d(prv.gr, t - prv.gAt)} person2={person3d2(prv.gr, t - prv.gAt)} /> : null}
-    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={t} shot={k} insert={(cur.b as { insert?: string }).insert} move={camMove} bt={bt} bd={nextAt - cur.at} size={personSize(cur.gr)} person={person3d(cur.gr, t - cur.gAt)} person2={person3d2(cur.gr, t - cur.gAt)} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
+    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={t} shot={k} insert={(cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={bt} bd={nextAt - cur.at} size={personSize(cur.gr)} person={person3d(cur.gr, t - cur.gAt)} person2={person3d2(cur.gr, t - cur.gAt)} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={in3d ? undefined : `${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
         {prv && cur.changed && xfade < 1 ? <g transform={in3d ? undefined : `translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}

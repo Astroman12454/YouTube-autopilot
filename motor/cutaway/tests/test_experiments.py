@@ -111,3 +111,38 @@ def test_plan_tries_boosted_options_first(monkeypatch):
     B = X.bank()
     boosted = {o for o, v in B["topic"]["options"].items() if v.get("boost")}
     assert boosted and X.plan("explore", seed="b")["exp"]["topic"] in boosted
+
+
+def test_channel_focus_fixes_the_option(monkeypatch):
+    monkeypatch.setattr(X, "focus", lambda: {"topic": "us_satire"})
+    for mode in ("explore", "exploit"):
+        for seed in ("a", "b", "c"):
+            assert X.plan(mode, seed=seed)["exp"]["topic"] == "us_satire"
+
+
+def test_focus_ignores_unknown_options(monkeypatch):
+    monkeypatch.setattr(X, "focus", lambda: {"topic": "does_not_exist"})
+    assert X.plan("explore", seed="z")["exp"]["topic"] in X.bank()["topic"]["options"]
+
+
+def test_spiral_format_and_new_music_exist():
+    B = X.bank()
+    assert "spiral" in B["format"]["options"] and {"club", "stadium"} <= set(B["music"]["options"])
+
+
+def test_club_and_stadium_music_render(tmp_path):
+    from video_engine import music
+    for s in ("club", "stadium"):
+        out = music.write_track(6, tmp_path / f"{s}.wav", s, [2, 4])
+        assert out.stat().st_size > 6 * 44100 * 2
+
+
+def test_extras_need_luis_approval_and_known_types(monkeypatch):
+    import cutaway.engine.validate as V
+    ep = copy.deepcopy(next(e for e in [json.loads(p.read_text()) for p in sorted((Path(__file__).resolve().parents[2] / "episodes").glob("2026-12-14-*-en.json"))] if e.get("format") == "humor"))
+    b = ep["scenes"][1]["visual"]["beats"][0]; b["extras"] = ["tourist", "nobody"]
+    monkeypatch.setattr(V, "_caricatures_ok", lambda: False)
+    errs = " ".join(V.validate(ep))
+    assert "visto bueno de Luis" in errs and "'nobody' no existe" in errs
+    monkeypatch.setattr(V, "_caricatures_ok", lambda: True); b["extras"] = ["tourist", "fan:2e8b3a"]
+    assert "extras" not in " ".join(V.validate(ep))

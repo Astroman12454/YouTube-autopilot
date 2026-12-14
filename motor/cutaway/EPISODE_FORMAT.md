@@ -365,6 +365,21 @@ El validador comprueba que el guion y la ficha cumplan cada opción (p. ej. `fac
 `hook`, `protagonist`/`promise` y `yt_hook` pasan a ser opcionales en el humor. `question` en la ficha solo es obligatoria con `ending: question`
 (si no, puede ir solo en el texto de las redes).
 
+**Espiral de giros, caricaturas y gags gráficos (Luis, 14-12-2026; referencia @elrizoloco «¿Y si te pierdes en Fabrik?», 22 s):**
+situación cotidiana → 4–5 giros cada vez más absurdos, con saltos de tiempo, gente exagerada y un dato físico imposible → remate con un
+sitio real cercano. Piezas para contarlo (todas en beats de escenarios `toon_*`):
+- `"extras": ["tourist", "tourist"]` (1–2): caricaturas grandes a los lados de Earl (Earl pasa al centro). Tipos: tourist (gorro de
+  pescador, sandalias con calcetines, cámara), texan (sombrero enorme, hebilla, bigote), frat (gorra al revés, vaso rojo), karen
+  (melena asimétrica, móvil, señala), gymbro (torso enorme), fan (barriga pintada y mano de espuma), florida (quemado, mullet), influencer
+  (palo de selfi). Color de camiseta opcional: `"fan:5a2a8a"`. Sátira de costumbres y estéticas; nunca razas, religiones ni víctimas.
+  No con `cast: secondary` en el mismo beat. Si chocan con el escenario, no salen (prueba otro sitio).
+- `"graphic": {"type": "maze", "label": "LOST SINCE", "day": "SATURDAY", "at": 0, "seed": 7}`: panel de laberinto con «YOU ARE HERE»;
+  repite el beat cambiando `day` y `at` para que el punto salte (sábado → domingo → lunes).
+- `"graphic": {"type": "xray", "organ": "LIVER", "from": "belly", "to": "shoulder"}`: radiografía con altavoz que vibra y el órgano que se
+  va de sitio (belly, chest, heart, shoulder, head, hand, knee, foot, ear; `speaker: false` sin altavoz).
+- `"graphic": {"type": "sfx_words", "words": ["UNTZ", "UNTZ", "UNTZ"]}`: onomatopeyas de colores que se amontonan (cánticos, ruido).
+- Música: `club` (discoteca, festival, Vegas) o `stadium` (deporte, estadio, 4 de julio), además de las de siempre.
+
 ### Personaje secundario (pieza «cast: secondary», 14-12-2026)
 - Cada canal declara el suyo en `channel.json → humor.secondary` (`character`, `voice`, `style`). What If Earl: **Gary**, el vecino perfecto
   que denuncia a Earl (polo salmón por dentro, caquis, gafas, raya al lado, carpeta de denuncias; voz **Iapetus**). Diseño aprobado por Luis.

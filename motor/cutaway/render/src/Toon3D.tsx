@@ -2820,6 +2820,81 @@ function buildGary3D(k: Kit) {
   return { root, pose };
 }
 
+
+// ------------------------------------------------------------------ caricaturas (Luis, 14-12-2026: referencia @elrizoloco, «salen 2 alemanes y
+// los hace muy grandes y gordos, ese tipo de cosas»): tipos de gente de EE. UU. exagerados, para sátira suave (se ríe de costumbres y
+// estéticas, nunca de razas ni de cuerpos reales concretos). Salen a los lados de Earl con el campo del beat `extras` (máx. 2) y se
+// mueven (celebran, señalan, se balancean). Mismo acabado, luz y contorno que Earl.
+type CarSpec = { belly: number; w: number; h: number; skin: number; shirt: number; shirt2?: number; pants: number; shorts?: boolean; shoes: number; socks?: boolean;
+  hat?: "bucket" | "cowboy" | "cap_back" | "headband" | "none"; hatC?: number; hair?: number; mullet?: boolean; bob?: boolean; shades?: boolean; stache?: boolean;
+  prop?: "camera" | "cup" | "phone" | "foam" | "shaker" | "selfie" | "none"; mode: "cheer" | "point" | "sway"; tank?: boolean; buckle?: boolean; paint?: number };
+export const CARICATURES: Record<string, CarSpec> = {
+  tourist: { belly: 0.56, w: 1.15, h: 1.0, skin: 0xf6c8b0, shirt: 0x2aa8c8, shirt2: 0xffd23a, pants: 0xc8b48a, shorts: true, shoes: 0x8a5a3a, socks: true, hat: "bucket", hatC: 0xf4efe0, shades: true, prop: "camera", mode: "cheer" },
+  texan: { belly: 0.6, w: 1.2, h: 1.05, skin: 0xe8b090, shirt: 0xc83a3a, shirt2: 0xf4f4f2, pants: 0x3a5a8a, shoes: 0x6a3a1a, hat: "cowboy", hatC: 0xf2e8d0, stache: true, buckle: true, prop: "none", mode: "point" },
+  frat: { belly: 0.36, w: 1.3, h: 1.12, skin: 0xf0c0a0, shirt: 0xf4f4f2, pants: 0x7a8a9a, shorts: true, shoes: 0xf4f4f2, hat: "cap_back", hatC: 0x2a4a8a, tank: true, shades: true, prop: "cup", mode: "cheer" },
+  karen: { belly: 0.4, w: 1.05, h: 1.02, skin: 0xf4d0b8, shirt: 0xb8a0c8, pants: 0x2a2a3a, shoes: 0x1d1d22, hair: 0xe8c878, bob: true, hat: "none", prop: "phone", mode: "point" },
+  gymbro: { belly: 0.3, w: 1.5, h: 1.08, skin: 0xd8a080, shirt: 0x1d1d22, pants: 0x3a3a40, shorts: true, shoes: 0xf4f4f2, hat: "headband", hatC: 0xd6262e, tank: true, prop: "shaker", mode: "cheer" },
+  fan: { belly: 0.58, w: 1.15, h: 1.0, skin: 0xf0c0a0, shirt: 0x2e8b3a, pants: 0x3a5a8a, shoes: 0xf4f4f2, hat: "none", hair: 0x5a3a1a, paint: 0x2e8b3a, prop: "foam", mode: "cheer" },
+  florida: { belly: 0.55, w: 1.15, h: 1.0, skin: 0xf08a70, shirt: 0xff7a3a, shirt2: 0x3ad06a, pants: 0x3a6ab0, shorts: true, shoes: 0xffd23a, hat: "none", hair: 0x8a5a2a, mullet: true, shades: true, prop: "cup", mode: "sway" },
+  influencer: { belly: 0.34, w: 1.0, h: 1.05, skin: 0xe8c0a0, shirt: 0xff7ab4, pants: 0xf4f4f2, shoes: 0xf4f4f2, hair: 0x2a1a10, hat: "none", shades: true, prop: "selfie", mode: "sway" },
+};
+export function buildCaricature(k: Kit, type: string, tint?: number) {
+  const sp = { ...(CARICATURES[type] ?? CARICATURES.tourist) }; if (tint !== undefined) { sp.shirt = tint; if (sp.paint !== undefined) sp.paint = tint; }
+  const root = k.group(0, 0, 0); root.userData.air = true; const body = k.group(0, 0, 0, root);
+  const legC = sp.shorts ? sp.skin : sp.pants, hipY = 0.62;
+  const legs = [-1, 1].map((s) => { const hip = k.group(s * 0.16 * sp.w, hipY, 0, body); k.cyl(0.11, 0.1, 0.34, sp.pants, 0, -0.12, 0, hip, 14); k.cyl(0.085, 0.08, 0.3, legC, 0, -0.36, 0, hip, 12);
+    if (sp.socks) k.cyl(0.088, 0.088, 0.12, 0xffffff, 0, -0.5, 0, hip, 12); k.box(0.18, 0.09, 0.3, sp.shoes, 0, -0.57, 0.06, 0.04, hip); return hip; });
+  const torso = k.group(0, hipY, 0, body);
+  const R0 = sp.belly; const tb = new THREE.Mesh(new THREE.SphereGeometry(R0, 28, 20), T(sp.paint ?? sp.shirt)); tb.scale.set(sp.w, 1.15 * sp.h, 0.95); tb.position.y = R0 * 1.05; tb.castShadow = true; tb.add(new THREE.Mesh(tb.geometry, OUT(0.025))); torso.add(tb);
+  if (sp.paint !== undefined) { const nv = k.ball(R0 * 0.08, 0xd8a080, 0, R0 * 0.7, R0 * 0.93, torso); void nv; }
+  if (sp.shirt2) for (let i = 0; i < 7; i++) { const a = rnd(i + 3) * Math.PI * 1.2 - 0.6, yy = R0 * (0.4 + 1.3 * rnd(i + 9)); k.ball(R0 * 0.16, sp.shirt2, Math.sin(a) * R0 * sp.w * 0.9, yy, Math.cos(a) * R0 * 0.84, torso).scale.set(1, 1, 0.35); }   // estampado (flores, rayas)
+  if (sp.buckle) k.box(0.2, 0.13, 0.04, 0xf2c84a, 0, R0 * 0.22, R0 * 0.93, 0.02, torso);
+  if (sp.tank) [-1, 1].forEach((s) => k.box(0.06, 0.3, 0.06, sp.shirt, s * 0.18 * sp.w, R0 * 2.0, R0 * 0.45, 0.02, torso));
+  const shY = R0 * 1.75, armC = sp.tank || sp.paint !== undefined ? sp.skin : sp.shirt;
+  const arms = [-1, 1].map((s) => { const sh = k.group(s * R0 * sp.w * 0.95, shY, 0, torso); k.ball(0.11 * Math.max(1, sp.w * 0.8), armC, 0, 0, 0, sh); k.cyl(0.085 * Math.max(1, sp.w * 0.7), 0.075, 0.36, armC, 0, -0.2, 0, sh, 12);
+    const el = k.group(0, -0.38, 0, sh); k.cyl(0.07, 0.065, 0.32, sp.skin, 0, -0.16, 0, el, 12); const hand = k.ball(0.085, sp.skin, 0, -0.34, 0, el); void hand; return { sh, el }; });
+  // accesorio en la mano derecha (o colgado del cuello)
+  const RA = arms[1];
+  if (sp.prop === "cup") k.cyl(0.07, 0.055, 0.16, 0xd6262e, 0, -0.42, 0.06, RA.el, 14);
+  if (sp.prop === "phone") k.box(0.09, 0.17, 0.02, 0x1d1d22, 0, -0.44, 0.07, 0.01, RA.el);
+  if (sp.prop === "shaker") k.cyl(0.06, 0.06, 0.24, 0x3ad0ff, 0, -0.46, 0.05, RA.el, 14);
+  if (sp.prop === "foam") { const f = k.box(0.22, 0.46, 0.06, sp.paint ?? sp.shirt, 0, -0.62, 0.06, 0.04, RA.el); void f; k.box(0.07, 0.2, 0.06, sp.paint ?? sp.shirt, 0, -0.92, 0.06, 0.03, RA.el); }
+  if (sp.prop === "selfie") { k.cyl(0.012, 0.012, 0.9, 0x1d1d22, 0, -0.8, 0.05, RA.el, 6); k.box(0.1, 0.18, 0.02, 0x1d1d22, 0, -1.25, 0.05, 0.01, RA.el); }
+  if (sp.prop === "camera") { k.box(0.24, 0.16, 0.12, 0x1d1d22, 0, R0 * 1.25, R0 * 0.95, 0.03, torso); k.cyl(0.05, 0.05, 0.08, 0x3a3e46, 0, R0 * 1.25, R0 * 0.95 + 0.08, torso, 12).rotation.x = Math.PI / 2; }
+  // cabeza pequeña sobre el cuerpo grande
+  const head = k.group(0, R0 * 2.25, 0, torso); const hs = 0.21;
+  const skull = k.ball(hs, sp.skin, 0, hs, 0, head); skull.add(new THREE.Mesh(skull.geometry, OUT(0.02)));
+  if (sp.hair !== undefined && !sp.bob) { const h = k.mesh(new THREE.SphereGeometry(hs * 1.04, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.45), sp.hair, 0, hs * 1.08, -0.01, 0.02, head); void h; }
+  if (sp.mullet) k.box(0.3, 0.34, 0.1, sp.hair ?? 0x8a5a2a, 0, hs * 0.55, -hs * 0.95, 0.05, head);
+  if (sp.bob) { const h = k.mesh(new THREE.SphereGeometry(hs * 1.12, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.62), sp.hair ?? 0xe8c878, 0.02, hs * 0.92, -0.03, 0.02, head); h.scale.set(1.15, 1.05, 1.1); h.rotation.z = 0.25; }   // corte asimétrico
+  if (sp.hat === "bucket") { k.cyl(hs * 0.95, hs * 1.05, 0.16, sp.hatC ?? 0xf4efe0, 0, hs * 1.75, 0, head, 18); k.cyl(hs * 1.55, hs * 1.55, 0.025, sp.hatC ?? 0xf4efe0, 0, hs * 1.6, 0, head, 20); }
+  if (sp.hat === "cowboy") { k.cyl(hs * 2.3, hs * 2.3, 0.03, sp.hatC ?? 0xf2e8d0, 0, hs * 1.62, 0, head, 24); k.cyl(hs * 0.85, hs * 1.0, 0.3, sp.hatC ?? 0xf2e8d0, 0, hs * 1.85, 0, head, 18); k.cyl(hs * 1.0, hs * 1.0, 0.04, 0x6a3a1a, 0, hs * 1.68, 0, head, 18); }
+  if (sp.hat === "cap_back") { k.mesh(new THREE.SphereGeometry(hs * 1.05, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), sp.hatC ?? 0x2a4a8a, 0, hs * 1.1, 0, 0.02, head); k.box(0.22, 0.025, 0.16, sp.hatC ?? 0x2a4a8a, 0, hs * 1.15, -hs * 1.05, 0.01, head); }
+  if (sp.hat === "headband") k.cyl(hs * 1.03, hs * 1.03, 0.06, sp.hatC ?? 0xd6262e, 0, hs * 1.45, 0, head, 18);
+  const fc = document.createElement("canvas"); fc.width = 128; fc.height = 128; const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
+  const face = new THREE.Mesh(new THREE.SphereGeometry(hs * 1.01, 20, 14, Math.PI * 0.22, Math.PI * 0.56, Math.PI * 0.25, Math.PI * 0.55), new THREE.MeshBasicMaterial({ map: ft, transparent: true })); face.position.y = hs; head.add(face);
+  const drawFace = (open: number) => { const c = fx; c.clearRect(0, 0, 128, 128); c.lineWidth = 4; c.strokeStyle = "#1d1d22";
+    if (sp.shades) { c.fillStyle = "#1d1d22"; c.fillRect(30, 40, 30, 18); c.fillRect(68, 40, 30, 18); c.fillRect(58, 44, 12, 4); }
+    else [[48, 50], [80, 50]].forEach(([x, y]) => { c.fillStyle = "#fff"; c.beginPath(); c.ellipse(x, y, 10, 12, 0, 0, 7); c.fill(); c.stroke(); c.fillStyle = "#1d1d22"; c.beginPath(); c.arc(x + 1, y + 2, 5, 0, 7); c.fill(); });
+    if (sp.paint !== undefined) { c.fillStyle = `#${(sp.paint).toString(16).padStart(6, "0")}`; c.fillRect(22, 66, 14, 8); c.fillRect(92, 66, 14, 8); }
+    if (sp.stache) { c.fillStyle = "#5a3a1a"; c.beginPath(); c.ellipse(64, 80, 24, 8, 0, 0, 7); c.fill(); }
+    c.fillStyle = "#5a1a1a"; c.beginPath(); c.ellipse(64, 94, 18 - 4 * open, 4 + 14 * open, 0, 0, 7); c.fill(); c.stroke(); ft.needsUpdate = true; };
+  drawFace(0.5);
+  const pose = (t: number, X: number, Z: number, side: number, ph: number) => {
+    root.position.set(X, 0, Z); body.rotation.y = -side * 0.25;
+    const L = arms[0], Rr = arms[1]; const tt = t * 1 + ph;
+    if (sp.mode === "cheer") { const up = 2.6 + 0.3 * Math.sin(tt * 9); L.sh.rotation.set(0, 0, -up); Rr.sh.rotation.set(0, 0, up); L.el.rotation.set(0, 0, -0.2); Rr.el.rotation.set(0, 0, 0.2); body.position.y = 0.1 * Math.abs(Math.sin(tt * 4.5)); }
+    else if (sp.mode === "point") { L.sh.rotation.set(0, 0, -0.15); Rr.sh.rotation.set(-1.3, 0, 0.3 * side); Rr.el.rotation.set(0, 0, 0); body.position.y = 0; body.rotation.z = 0.05 * Math.sin(tt * 3); }
+    else { L.sh.rotation.set(0, 0, -0.2 - 0.1 * Math.sin(tt * 2)); Rr.sh.rotation.set(0, 0, sp.prop === "selfie" ? 2.7 : 0.6 + 0.2 * Math.sin(tt * 2)); body.rotation.z = 0.08 * Math.sin(tt * 1.8); body.position.y = 0; }
+    legs.forEach((h, i) => { h.rotation.x = sp.mode === "cheer" ? 0.15 * Math.sin(tt * 9 + i * Math.PI) : 0; });
+    drawFace(0.35 + 0.35 * Math.abs(Math.sin(tt * 6)));
+  };
+  root.updateMatrixWorld(true);
+  const hgt = new THREE.Box3().setFromObject(root).max.y; root.scale.setScalar((PERSON_M * 1.08) / hgt);   // un poco más altos que Earl: «muy grandes»
+  root.visible = false;
+  return { root, pose };
+}
+
 /** Personaje de humor del canal (channel.json → humor.narrator), lo fija Episode.tsx con las props del render. */
 let NARRATOR = "earl";
 export const setNarrator = (n?: string | null) => { if (n) NARRATOR = n; };
@@ -2926,10 +3001,10 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
 export const moveBlur = (move: string | undefined, u: number) => (move === "whip" ? 5 * Math.max(0, 1 - u / 0.22) : move === "crash" ? 6 * Math.max(0, 1 - u / 0.2) : 0);
 
 export const ON_TWOS = true;
-type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number };
+type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[] };
 // Rapier (física 3D, rapier3d.ts) se carga antes de construir ningún escenario: así un escenario puede usar physicsDrop().
 export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner {...p} /> : null);
-const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2 }) => {
+const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
   const t = ON_TWOS ? Math.floor(tRaw * 15 + 1e-4) / 15 : tRaw;
@@ -2942,11 +3017,15 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   const b = useMemo(() => (SETS[name] ?? suburb)(), [name]);
   const e3 = useMemo(() => { const k = new Kit(); k.s = b.s; return buildNarrator(k); }, [b]);
   const e2 = useMemo(() => { const k = new Kit(); k.s = b.s; return buildSecondary(k); }, [b]);
+  // caricaturas a los lados de Earl (beat.extras, máx. 2; no con el secundario en plano)
+  const exKey = (extras ?? []).slice(0, 2).join(",");
+  const ex = useMemo(() => exKey ? exKey.split(",").map((ty) => { const [tp, tc] = ty.split(":"); const k = new Kit(); k.s = b.s; return buildCaricature(k, tp, tc ? parseInt(tc, 16) : undefined); }) : [], [b, exKey]);
+  const solids = useMemo(() => { b.s.updateMatrixWorld(true); return b.s.children.filter((o) => o.userData.kind && !o.userData.air).map((o) => new THREE.Box3().setFromObject(o)); }, [b]);
   useLayoutEffect(() => () => { rRef.current?.dispose(); rRef.current = null; }, []);
   useLayoutEffect(() => {
     if (!ref.current) return;
     const btq = move ? (ON_TWOS ? Math.floor(bt * 15 + 1e-4) / 15 : bt) : 0;
-    const key = `${t}|${shot}|${insert}|${move}|${btq}|${person ? `${person.fx}|${person.pose}|${person.mood}` : ""}|${person2 ? `${person2.fx}|${person2.pose}|${person2.mood}` : ""}|${speaker}|${size}`;
+    const key = `${t}|${shot}|${insert}|${move}|${btq}|${person ? `${person.fx}|${person.pose}|${person.mood}` : ""}|${person2 ? `${person2.fx}|${person2.pose}|${person2.mood}` : ""}|${speaker}|${size}|${exKey}`;
     if (rRef.current && key === last.current) return;
     last.current = key;
     if (!rRef.current) {
@@ -2957,8 +3036,16 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     e3.root.visible = !!person;
     let pivot: THREE.Vector3 | null = null;
     const pair = person && e2 && person2 ? pairWorld(b.name, person.fx, person2.fx, person.size ?? size, t, shot) : null;   // nunca uno encima del otro
-    const w1 = pair ? pair[0] : person ? personWorld(b.name, person.fx, person.size ?? size, t, shot) : null, w2 = pair ? pair[1] : null;
+    const exOn = ex.length > 0 && !person2;   // con caricaturas, Earl en el centro y ellas a los lados (como los alemanes de la referencia)
+    const w1 = pair ? pair[0] : person ? personWorld(b.name, exOn ? 0.5 : person.fx, person.size ?? size, t, shot) : null, w2 = pair ? pair[1] : null;
     if (person && w1) { e3.pose(person, t, mouth, w1.X, w1.Z); pivot = new THREE.Vector3(w1.X, 1.0, w1.Z); }
+    ex.forEach((c, i) => {   // a ±0,95 m de Earl y un poco por detrás; se esconde si choca con algo del escenario
+      c.root.visible = false; if (!exOn || !w1 || insert) return;
+      const side = ex.length === 1 ? 1 : i ? 1 : -1, X = w1.X + side * 0.95, Z = w1.Z - 0.35;
+      const box = new THREE.Box3(new THREE.Vector3(X - 0.5, 0.05, Z - 0.45), new THREE.Vector3(X + 0.5, 2.0, Z + 0.45));
+      if (solids.some((q) => q.intersectsBox(box))) return;
+      c.pose(t, X, Z, side, i * 1.7); c.root.visible = true;
+    });
     if (e2) e2.root.visible = !!person2;
     if (e2 && person2 && w2) {   // el secundario: mismo suelo, misma escala; la cámara mira al punto medio entre los dos
       e2.pose(person2, t, mouth2, w2.X, w2.Z);
