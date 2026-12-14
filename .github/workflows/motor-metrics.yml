@@ -1,0 +1,53 @@
+name: Motor - Cifras diarias → motor/episodes/_performance.json (solo lectura en Buffer y YouTube)
+
+# Luis, 14-12-2026: medir cada día los vídeos para saber qué experimento funciona (motor/cutaway/engine/experiments.py).
+# Solo LEE Buffer y YouTube; lo único que escribe es motor/episodes/_performance.json en main.
+on:
+  schedule:
+    - cron: "27 6 * * *"
+    - cron: "27 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: motor-metrics
+  cancel-in-progress: false
+
+jobs:
+  metrics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Lo publicado (rama renders)
+        run: |
+          git fetch origin renders --depth=1
+          mkdir -p /tmp/pub
+          for f in $(git ls-tree -r --name-only origin/renders cutaway_out | grep '/published.json$'); do
+            d=$(dirname "$f"); id=$(basename "$d"); mkdir -p "/tmp/pub/$id"
+            git show "origin/renders:$f" > "/tmp/pub/$id/published.json"
+            git show "origin/renders:$d/manifest.json" > "/tmp/pub/$id/manifest.json" 2>/dev/null || rm -f "/tmp/pub/$id/manifest.json"
+          done
+      - name: Cifras de Buffer y de YouTube
+        working-directory: motor
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          YT_OAUTH_CLIENT_ID: ${{ secrets.YT_OAUTH_CLIENT_ID }}
+          YT_OAUTH_CLIENT_SECRET: ${{ secrets.YT_OAUTH_CLIENT_SECRET }}
+          YT_OAUTH_REFRESH_TOKEN: ${{ secrets.YT_OAUTH_REFRESH_TOKEN }}
+        run: |
+          python3 publisher/buffer_post_metrics.py /tmp/pub | tail -n 40
+          python3 publisher/metrics_to_performance.py metrics.json /tmp/pub episodes/_performance.json
+          python3 -m cutaway.engine.experiments report || true
+      - name: Guardar en main
+        run: |
+          git config user.name "metrics-bot"; git config user.email "metrics-bot@users.noreply.github.com"
+          git add motor/episodes/_performance.json
+          git diff --cached --quiet && { echo "sin cambios"; exit 0; }
+          git commit -qm "Cifras diarias: motor/episodes/_performance.json"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1

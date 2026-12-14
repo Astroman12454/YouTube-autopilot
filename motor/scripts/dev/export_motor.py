@@ -18,7 +18,7 @@ FILES = [
     "video_engine/__init__.py", "video_engine/config.py", "video_engine/config.yaml", "video_engine/log.py", "video_engine/music.py",
     "video_engine/samples.py", "video_engine/subtitles.py", "video_engine/voice.py", "video_engine/channel.py",
     "publisher/mayday_publish.py", "publisher/buffer_check.py", "publisher/buffer_drafts.py", "publisher/buffer_preview.py",
-    "publisher/cloudinary_upload.py", "publisher/youtube_upload.py", "publisher/buffer_delete.py", "publisher/buffer_status.py", "publisher/buffer_post_status.py", "publisher/youtube_check.py", "publisher/channel_info.py",
+    "publisher/cloudinary_upload.py", "publisher/youtube_upload.py", "publisher/buffer_delete.py", "publisher/buffer_status.py", "publisher/buffer_post_status.py", "publisher/youtube_check.py", "publisher/channel_info.py", "publisher/buffer_post_metrics.py", "publisher/metrics_to_performance.py",
     "scripts/dev/launch_render.sh", "scripts/dev/push_renders.py", "scripts/dev/export_motor.py",
 ]
 CHANNEL_ONLY = {"channel.json", "episodes", "CLAUDE.md"}
