@@ -1,0 +1,224 @@
+{
+ "episode_id": "2026-12-14-donut-war-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-14T17:00:00+01:00",
+ "title": "POV: 10 Years of Romantic War With My Wife",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "Visual item-swapping through time to emphasize the pettiness of the war.",
+ "protagonist": {
+  "name": "Rocco",
+  "goal": "win petty romantic war"
+ },
+ "promise": {
+  "line": "Will he get revenge?",
+  "payoff": "s4"
+ },
+ "characters": [],
+ "sources": [],
+ "claims": [],
+ "exp": {
+  "opening": "mid_action",
+  "format": "life_story",
+  "ending": "callback",
+  "fact": "none",
+  "length": "medium",
+  "pov": "first",
+  "joke": "petty_war",
+  "pace": "build",
+  "music": "dread",
+  "topic": "romance",
+  "title": "pov",
+  "cast": "solo",
+  "upgrade": "none"
+ },
+ "metadata": {
+  "youtube_title": "POV: 10 Years of Romantic War With My Wife",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "I'm currently hiding under our diner table because she stole my donut.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_coffee",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 20:",
+      "hi": "THE STOLEN DONUT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_coffee",
+      "cam": "whip",
+      "hi_tone": "red"
+     },
+     {
+      "on": "because",
+      "head": "HIDING UNDER",
+      "hi": "THE TABLE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "angry",
+       "x": 0.42
+      },
+      "bg": "toon_coffee",
+      "cam": "push",
+      "insert": "tip"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "At age twenty-five, we got married just so I could legally inherit her favorite coffee mug.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_living",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 25:",
+      "hi": "PETTY MARRIAGE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "smug",
+       "mood": "happy",
+       "x": 0.42,
+       "prop": "drink"
+      },
+      "bg": "toon_living",
+      "cam": "orbit"
+     },
+     {
+      "on": "legally",
+      "head": "LEGALLY STEALING",
+      "hi": "THE MUG",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "smug",
+       "x": 0.42,
+       "prop": "drink"
+      },
+      "bg": "toon_living",
+      "cam": "dutch",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "At twenty-eight, she replaced my syrup with vinegar, so I bought her dream car and immediately towed it.",
+   "pace": "fast",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_garage",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 28:",
+      "hi": "VINEGAR SYRUP",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "angry",
+       "mood": "angry",
+       "x": 0.42
+      },
+      "bg": "toon_garage",
+      "cam": "spin"
+     },
+     {
+      "on": "bought",
+      "head": "TOWING HER",
+      "hi": "DREAM CAR",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "flex",
+       "mood": "smug",
+       "x": 0.42,
+       "prop": "phone"
+      },
+      "bg": "toon_garage",
+      "cam": "crash",
+      "insert": "tip",
+      "shake": true,
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Now at age thirty, after ten years of warfare, she finally surrendered by gifting me that same moldy donut.",
+   "pace": "fast",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_coffee",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 30:",
+      "hi": "WAR ENDS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.42
+      },
+      "bg": "toon_coffee",
+      "cam": "track"
+     },
+     {
+      "on": "surrendered",
+      "head": "THE RETURN OF",
+      "hi": "THE DONUT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.42,
+       "prop": "hotdog"
+      },
+      "bg": "toon_coffee",
+      "cam": "orbit",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  }
+ ],
+ "written_by": "gemini/gemini-3-flash-preview",
+ "prueba": true
+}
