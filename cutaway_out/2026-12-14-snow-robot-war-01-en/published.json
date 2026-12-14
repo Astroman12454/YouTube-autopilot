@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-14-snow-robot-war-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b20334aeade056de171c28f",
+      "cover_s": 2.35
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b20334a0e7abff5fdd82bad",
+      "cover_s": 2.35
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b20334b092222675d453251",
+      "cover_s": 2.35
+    }
+  },
+  "due_at": "2026-12-14T19:28:50.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797272391/mayday/episodes/2026-12-14-snow-robot-war-01-en/20e3ccf6b2453bab9c85.mp4"
+}
