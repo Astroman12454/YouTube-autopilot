@@ -166,7 +166,7 @@ const BG: Record<string, [string, string]> = {
 };
 
 const Background: React.FC<{ bg: string; ground: boolean; t: number; uid: string }> = ({ bg, ground, t, uid }) => {
-  const [a, b] = BG[bg] ?? BG.navy;
+  const [a, b] = BG[bg] ?? (bg.startsWith("toon_") ? ["#7ec4f0", "#d7efff"] : BG.navy);   // escenarios del kit (KitSets.ts): mismo degradado que los 3D
   return <g>
     <defs>
       <linearGradient id={`${uid}-bg`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={a} /><stop offset={ground ? 0.62 : 1} stopColor={b} /></linearGradient>
