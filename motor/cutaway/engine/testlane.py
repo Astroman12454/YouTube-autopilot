@@ -532,7 +532,7 @@ def buffer_scheduled(key: str) -> int:
 
 def wait_room(slot: datetime, need: int = 2, key: str | None = None, poll: int = 300) -> tuple[bool, str]:
     """Espera (como mucho hasta que el hueco caduque) a que el Buffer gratis tenga sitio para la prueba y la reserva."""
-    key = key or os.environ.get("BUFFER_API_KEY", "")
+    key = (key or os.environ.get("BUFFER_API_KEY", "")).strip()   # el secreto puede traer un salto de línea al final
     limit = int(((channel().get("humor") or {}).get("buffer_limit")) or BUFFER_LIMIT)
     if not key:
         return False, "falta el secreto BUFFER_API_KEY"
