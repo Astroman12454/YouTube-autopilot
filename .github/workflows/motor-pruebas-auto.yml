@@ -7,7 +7,10 @@ name: Motor - Pruebas automáticas (IG + TikTok, sin Claude)
 #   2. idea de la nave (borrador de la sala de guionistas o premisa sin usar) → guion con nave/bots/ia.py → validador del motor
 #   3. el MISMO render y QA de siempre (sin voz de reserva) → revisión visual con Gemini → sitio en el Buffer gratis (10 a la vez)
 #   4. Buffer solo Instagram + TikTok a su hora; si llega tarde, en cuanto esté (solo esa)
-#   5. "prueba": true en _produced.json (y en _performance.json al medir); aviso a Luis SOLO si algo falla
+#   5. "prueba": true en _produced.json (y en _performance.json al medir)
+#   6. si algo falla se arregla SOLO (Luis, 14-12-2026: «que el motor arregle los fallos y lo suba él»): vídeo rechazado → la IA
+#      corrige ese guion con los fallos concretos y se vuelve a renderizar (3 vídeos por hueco); Buffer → se reintenta la publicación.
+#      Solo si el hueco se pierde del todo llega un aviso al móvil.
 # Pausa: crea el archivo PAUSA_PRUEBAS junto a channel.json (o desactiva este flujo en Actions).
 on:
   schedule:
@@ -27,6 +30,7 @@ defaults:
 
 permissions:
   contents: write
+  actions: write   # relanzarse sola para arreglar una prueba rechazada
 
 concurrency:
   group: motor-pruebas-auto
@@ -186,6 +190,7 @@ jobs:
           elif [ "${{ needs.render.result }}" = "failure" ] || [ "${{ needs.render.result }}" = "cancelled" ]; then WHY="el render falló"
           elif [ "${{ needs.gate.outputs.ok }}" != "true" ]; then WHY="${GATE_MSG:-no pasó la puerta de calidad}"
           else WHY="Buffer no la programó en Instagram y TikTok"; fi
+          ACT=""; GIVE="false"
           for i in 1 2 3 4 5; do
             git pull -q --rebase origin main
             if [ -n "$OK" ]; then
@@ -199,15 +204,29 @@ jobs:
           e.update({"lane": "test", "prueba": True, "status": "not_published", "note": "Prueba no publicada: " + os.environ["WHY"][:400]})
           json.dump(d, open(p, "w"), ensure_ascii=False, indent=2); open(p, "a").write("\n")
           PY
+              # arreglo automático (Luis, 14-12-2026): reescribir y renderizar otra vez, reintentar Buffer o dar el hueco por perdido
+              [ -z "$ACT" ] && { python -m cutaway.engine.testlane fail "${{ needs.write.outputs.slot }}" "$ID" "$WHY" | tee /tmp/fix.txt; \
+                ACT=$(sed -n 's/^action=//p' /tmp/fix.txt); GIVE=$(sed -n 's/^giveup=//p' /tmp/fix.txt); }
             fi
-            git add episodes/_produced.json; git diff --cached --quiet && break
-            git commit -qm "prueba: $ID ($([ -n "$OK" ] && echo programada || echo no publicada))"
+            git add episodes/_produced.json episodes/_testlane.json 2>/dev/null; git diff --cached --quiet && break
+            git commit -qm "prueba: $ID ($([ -n "$OK" ] && echo programada || echo "rechazada: $ACT"))"
             git push -q origin HEAD:main && break
-            git reset -q --hard HEAD~1; sleep $((i * 7))
+            git reset -q --hard HEAD~1; ACT=""; sleep $((i * 7))   # se repite la decisión sobre el main nuevo
           done
           if [ -z "$OK" ]; then
-            python publisher/auto_produce.py notify "Prueba de las $HH: NO sale ($ID)" "$WHY" \
-              --url "https://github.com/$R/actions/runs/${{ github.run_id }}"
-            exit 1
+            WF=$(echo "${{ github.workflow_ref }}" | sed 's#.*/\.github/workflows/##; s#@.*##')
+            if [ "$ACT" = "rewrite" ]; then
+              gh api -X POST "repos/$R/actions/workflows/$WF/dispatches" -f ref=main -f "inputs[slot]=${{ needs.write.outputs.slot }}"
+              echo "- Prueba $HH rechazada ($WHY): la IA la corrige y se vuelve a renderizar sola" >> "$GITHUB_STEP_SUMMARY"
+            elif [ "$ACT" = "republish" ]; then
+              gh api -X POST "repos/$R/actions/workflows/$WF/dispatches" -f ref=main -f "inputs[episode]=$EP"
+              echo "- Prueba $HH: Buffer falló, se reintenta la publicación" >> "$GITHUB_STEP_SUMMARY"
+            fi
+            if [ "$GIVE" = "true" ]; then
+              python publisher/auto_produce.py notify "Prueba de las $HH perdida ($ID)" "Tras los arreglos automáticos no salió: $WHY" \
+                --url "https://github.com/$R/actions/runs/${{ github.run_id }}"
+              exit 1
+            fi
+            exit 0
           fi
           echo "- Prueba $ID · $HH (${{ needs.gate.outputs.mode }}) · solo IG + TikTok · [vídeo](https://github.com/$R/blob/renders/cutaway_out/$ID/final.mp4)" >> "$GITHUB_STEP_SUMMARY"

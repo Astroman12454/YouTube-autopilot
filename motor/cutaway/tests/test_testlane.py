@@ -110,3 +110,33 @@ def test_gate_blocks_on_qa_and_review(monkeypatch, tmp_path):
     c.write_bytes(b"jpg")
     monkeypatch.setattr(T, "review", lambda e, p: (False, ["texto encima"]))
     assert "texto encima" in T.gate("x", m, c, _now(13))["msg"]
+
+
+def test_rejected_video_is_fixed_automatically(monkeypatch, tmp_path):
+    monkeypatch.setattr(T, "EP_DIR", tmp_path)
+    monkeypatch.setattr(T, "STATE", tmp_path / "_testlane.json")
+    monkeypatch.setattr(T, "channel", lambda: CH)
+    (tmp_path / "releases").mkdir()
+    ep = {"episode_id": "2026-12-15-cart-01-en", "lane": "test", "test_slot": _iso(13), "exp": {"length": "short"}, "idea": {"key": "k", "title": "t"}}
+    (tmp_path / "2026-12-15-cart-01-en.json").write_text(json.dumps(ep))
+    assert T.due(_now(11)) == _now(15) or T.due(_now(11)) is None   # con su vídeo vivo, la de las 13:00 no se repite
+    r = T.fail(_now(13), "2026-12-15-cart-01-en", "revisión visual: texts overlap", now=_now(11))
+    assert r == {"action": "rewrite", "giveup": False}
+    assert T.due(_now(11)) == _now(13)                       # vuelve a tocar: se arregla
+    fx = T._last_fail(_now(13))
+    assert fx["ep"]["idea"]["key"] == "k" and "overlap" in fx["why"]
+    assert "texts overlap" in T.fix_prompt(_now(13), {"exp": {}}, fx)
+    for n in (2, 3):
+        (tmp_path / f"2026-12-15-cart-r{n}-01-en.json").write_text(json.dumps({**ep, "episode_id": f"x{n}"}))
+        r = T.fail(_now(13), f"2026-12-15-cart-r{n}-01-en", "QA NO superado", now=_now(11))
+    assert r["giveup"] and T.due(_now(11)) != _now(13)        # 3 vídeos rechazados: se da por perdida y se avisa
+    assert T.fail(_now(15), "x", "QA", now=_now(16, 50))["giveup"]   # sin tiempo para arreglarla
+
+
+def test_buffer_failure_only_republishes(monkeypatch, tmp_path):
+    monkeypatch.setattr(T, "STATE", tmp_path / "_testlane.json")
+    why = "Buffer no la programó en Instagram y TikTok"
+    assert T.fail(_now(13), "e", why, now=_now(12))["action"] == "republish"
+    assert T.fail(_now(13), "e", why, now=_now(12))["action"] == "republish"
+    assert T.fail(_now(13), "e", why, now=_now(12)) == {"action": "none", "giveup": True}
+    assert T.fail(_now(15), "e", "Buffer lleno (9 programadas de 10) hasta que caducó el hueco", now=_now(16))["giveup"]

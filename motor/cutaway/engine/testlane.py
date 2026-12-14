@@ -44,6 +44,8 @@ LEAD = timedelta(minutes=170)              # se empieza hasta 2 h 50 min antes (
 LATE = timedelta(minutes=100)              # si llega tarde, se sigue intentando y sale en cuanto esté
 MAX_TRIES = 7                              # intentos de la IA por ronda (con los errores del validador)
 MAX_ROUNDS = 4                             # rondas de guion por hueco antes de rendirse y avisar
+MAX_RENDERS = 3                            # vídeos por hueco: el primero + 2 arreglos automáticos (Luis: «que se arregle solo»)
+RETRY_NEEDS = timedelta(minutes=40)        # un arreglo (guion + render + revisión) necesita ~40 min antes de que caduque el hueco
 BUFFER_LIMIT = 10                          # Buffer gratis: publicaciones programadas a la vez
 BUFFER_RESERVE = 3                         # sitio que se deja libre para un vídeo de verdad (3 redes)
 IDEA_DIRS = ["mayday-atlas-humor"]         # canal sin humor.ideas_dirs: las de Earl
@@ -78,13 +80,21 @@ def _state() -> dict:
 
 def _save_state(st: dict) -> None:
     cut = (datetime.now(MADRID) - timedelta(days=7)).isoformat()
-    st["rounds"] = {k: v for k, v in st.get("rounds", {}).items() if k >= cut[:10]}
+    for key in ("rounds", "fails", "pubfails"):
+        st[key] = {k: v for k, v in st.get(key, {}).items() if k >= cut[:10]}
     STATE.write_text(json.dumps(st, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
+def failed_episodes() -> set[str]:
+    return {x["episode"] for v in _state().get("fails", {}).values() for x in v}
+
+
 def produced_slots() -> set[str]:
-    done = set()
+    """Huecos que ya tienen un episodio de prueba vivo (los rechazados por el QA no cuentan: se arreglan y se repiten)."""
+    done, bad = set(), failed_episodes()
     for f in EP_DIR.glob("20*.json"):
+        if f.stem in bad:
+            continue
         try:
             e = json.loads(f.read_text(encoding="utf-8"))
         except ValueError:
@@ -98,10 +108,12 @@ def due(now: datetime | None = None) -> datetime | None:
     """El hueco de prueba que hay que producir ahora: su hora está entre 1 h 40 min atrás y 2 h 50 min adelante, aún no tiene
     episodio y no se ha rendido (MAX_ROUNDS). El más antiguo primero: el que va tarde sale antes."""
     now = (now or datetime.now(timezone.utc)).astimezone(MADRID)
-    done, rounds = produced_slots(), _state().get("rounds", {})
+    st = _state()
+    done, rounds, fails = produced_slots(), st.get("rounds", {}), st.get("fails", {})
     for d in (now.date() - timedelta(days=1), now.date()):
         for s in slots(d):
-            if -LATE <= s - now <= LEAD and s.isoformat() not in done and rounds.get(s.isoformat(), 0) < MAX_ROUNDS:
+            k = s.isoformat()
+            if -LATE <= s - now <= LEAD and k not in done and rounds.get(k, 0) < MAX_ROUNDS and len(fails.get(k, [])) < MAX_RENDERS:
                 return s
     return None
 
@@ -344,18 +356,76 @@ def check(ep: dict, rel: dict) -> list[str]:
     return errs
 
 
+def fail(slot: datetime, episode: str, why: str, now: datetime | None = None) -> dict:
+    """Una prueba rechazada (render, QA, revisión visual o Buffer). Decide el arreglo automático, sin Luis:
+    - Buffer falló pero el vídeo está bien → se reintenta solo la publicación (como mucho 2 veces);
+    - el vídeo no pasó → la IA corrige ESE guion con los fallos concretos y se vuelve a renderizar (MAX_RENDERS por hueco);
+    - no queda tiempo o intentos → se da por perdida (solo entonces se avisa a Luis)."""
+    now = (now or datetime.now(timezone.utc)).astimezone(MADRID)
+    st, k = _state(), slot.isoformat()
+    time_left = slot + LATE - now >= RETRY_NEEDS
+    w = why.lower()
+    if "buffer" in w and ("no la programó" in w or "no se pudo contar" in w):
+        n = st.setdefault("pubfails", {}).get(k, 0) + 1
+        st["pubfails"][k] = n
+        _save_state(st)
+        if n <= 2 and slot + LATE > now:
+            return {"action": "republish", "giveup": False}
+        return {"action": "none", "giveup": True}
+    if "lleno" in w or "falta el secreto" in w:   # sin sitio hasta que caducó o falta configuración: rehacer no lo arregla
+        return {"action": "none", "giveup": True}
+    lst = st.setdefault("fails", {}).setdefault(k, [])
+    if not any(x["episode"] == episode for x in lst):
+        lst.append({"episode": episode, "why": why[:600]})
+    _save_state(st)
+    if len(lst) < MAX_RENDERS and time_left:
+        return {"action": "rewrite", "giveup": False}
+    return {"action": "none", "giveup": True}
+
+
+def _last_fail(slot: datetime) -> dict | None:
+    lst = _state().get("fails", {}).get(slot.isoformat()) or []
+    for x in reversed(lst):
+        f = EP_DIR / f"{x['episode']}.json"
+        if f.exists():
+            return {**x, "n": len(lst), "ep": json.loads(f.read_text(encoding="utf-8")),
+                    "rel": json.loads((EP_DIR / "releases" / f"{x['episode']}.json").read_text(encoding="utf-8"))
+                    if (EP_DIR / "releases" / f"{x['episode']}.json").exists() else {}}
+    return None
+
+
+def fix_prompt(slot: datetime, plan: dict, fx: dict, errors: list[str] | None = None, prev: str | None = None) -> str:
+    base = build_prompt(slot, plan, None, None, None)
+    base += ("\n\nTHIS SLOT ALREADY HAS AN EPISODE THAT WAS RENDERED BUT REJECTED by the quality check. Do NOT write a new idea: fix THIS "
+             "episode so the problems below cannot happen again, and keep everything that was fine (idea, jokes, structure). Typical fixes: "
+             "fewer/shorter on-screen words so texts never overlap (one headline at a time), headlines that stay inside the frame, every "
+             "scene showing exactly what its sentence says (right set, the character present), simpler camera moves where the frame broke, "
+             "no objects that could float or cut through others. Keep the same \"exp\".\n"
+             f"PROBLEMS FOUND: {fx['why']}\n\nREJECTED EPISODE: {json.dumps({'episode': fx['ep'], 'release': fx['rel']}, ensure_ascii=False)[:40000]}")
+    if errors:
+        base += ("\n\nYOUR PREVIOUS ANSWER FAILED THE VALIDATOR. Change ONLY what these errors mention:\n- " + "\n- ".join(errors[:40])
+                 + f"\n\nPrevious answer:\n{(prev or '')[:40000]}")
+    return base
+
+
 def write(slot: datetime) -> Path:
     from . import experiments
     plan = experiments.plan("explore", seed=slot.isoformat())
     B = experiments.bank()
     if "fact" in plan["exp"] and "none" in B.get("fact", {}).get("options", {}):
         plan["exp"]["fact"] = "none"   # sin Claude nadie comprueba la fuente: las pruebas no afirman datos reales
-    idea = pick_idea()
-    print("idea:", (idea or {}).get("key") or "la elige la IA", (idea or {}).get("title") or "")
+    fx = _last_fail(slot)
+    if fx:   # arreglo automático del vídeo rechazado: mismo plan e idea, la IA corrige los fallos concretos
+        plan["exp"] = {**plan["exp"], **(fx["ep"].get("exp") or {})}
+        idea = fx["ep"].get("idea")
+        print(f"arreglo {fx['n']}/{MAX_RENDERS - 1} de {fx['episode']}: {fx['why'][:300]}")
+    else:
+        idea = pick_idea()
+        print("idea:", (idea or {}).get("key") or "la elige la IA", (idea or {}).get("title") or "")
     errors, prev, log = None, None, []
     for i in range(MAX_TRIES):
         try:
-            txt, model, _ = ask(build_prompt(slot, plan, errors, prev, idea), timeout=400)
+            txt, model, _ = ask(fix_prompt(slot, plan, fx, errors, prev) if fx else build_prompt(slot, plan, errors, prev, idea), timeout=400)
         except RuntimeError as e:   # todas las IAs sin cuota: se reintenta en el siguiente cron
             raise SystemExit(f"IAs gratuitas sin respuesta: {e}")
         prev = txt
@@ -367,6 +437,8 @@ def write(slot: datetime) -> Path:
             ep["prueba"] = True   # Luis: se comparan aparte de los vídeos de verdad
             if idea:
                 ep["idea"] = {"key": idea["key"], "title": idea["title"]}
+            if fx:
+                ep["fixes"] = fx["episode"]   # arreglo automático de este episodio rechazado
             autofix(ep, rel)
             errors = check(ep, rel)
         except (ValueError, KeyError, TypeError) as e:
@@ -375,9 +447,11 @@ def write(slot: datetime) -> Path:
         print(log[-1], *errors[:8], sep="\n  ")
         if not errors:
             eid = ep["episode_id"]
+            if fx:   # nuevo id: el render del rechazado se conserva en la rama renders
+                eid = re.sub(r"(-r\d+)?-01-en$", "", fx["episode"]) + f"-r{fx['n'] + 1}-01-en"
             if not re.fullmatch(r"20\d\d-\d\d-\d\d-[a-z0-9-]+-01-en", eid) or (EP_DIR / f"{eid}.json").exists():
-                eid = f"{slot.date().isoformat()}-test-{slot.strftime('%H%M')}-01-en"
-                ep["episode_id"] = eid
+                eid = f"{slot.date().isoformat()}-test-{slot.strftime('%H%M')}-{len(list(EP_DIR.glob(slot.date().isoformat() + '-test-*')))}-01-en"
+            ep["episode_id"] = eid
             p = EP_DIR / f"{eid}.json"
             p.write_text(json.dumps(ep, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             (EP_DIR / "releases" / f"{eid}.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -483,6 +557,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("idea")
     w = sub.add_parser("write"); w.add_argument("slot")
     r = sub.add_parser("review"); r.add_argument("episode"); r.add_argument("contact")
+    fl = sub.add_parser("fail"); fl.add_argument("slot"); fl.add_argument("episode"); fl.add_argument("why")
     g = sub.add_parser("gate"); g.add_argument("episode"); g.add_argument("manifest"); g.add_argument("contact"); g.add_argument("slot")
     a = ap.parse_args(argv)
     out = os.environ.get("GITHUB_OUTPUT")
@@ -519,6 +594,9 @@ def main(argv: list[str] | None = None) -> int:
         print("revisión visual:", "OK" if ok else "NO", *probs, sep="\n  ")
         put(ok=str(ok).lower(), msg=" · ".join(probs)[:400])
         return 0 if ok else 1
+    elif a.cmd == "fail":
+        r_ = fail(datetime.fromisoformat(a.slot), a.episode, a.why)
+        put(action=r_["action"], giveup=str(r_["giveup"]).lower())
     elif a.cmd == "gate":
         res = gate(a.episode, Path(a.manifest), Path(a.contact), datetime.fromisoformat(a.slot))
         print("puerta:", "OK" if res["ok"] else "NO", res["msg"])
