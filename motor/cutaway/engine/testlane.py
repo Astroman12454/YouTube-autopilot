@@ -242,23 +242,6 @@ def _toon_backgrounds() -> list[str]:
     return [b for b in spec["info_backgrounds"] if b.startswith("toon_")]
 
 
-def _kit_places() -> dict[str, str]:
-    """Sitios del kit de escenarios (render/src/kit_places.json): nombre → qué es, para que la IA elija el que encaja con cada frase."""
-    try:
-        d = json.loads((ROOT / "cutaway" / "render" / "src" / "kit_places.json").read_text(encoding="utf-8"))
-        return {f"toon_{x['name']}": x["desc"] for x in d["places"]}
-    except (OSError, ValueError, KeyError):
-        return {}
-
-
-def _sets_text() -> str:
-    kit = _kit_places()
-    other = [b for b in _toon_backgrounds() if b not in kit]
-    return ("GENERIC SETS (use these first; each one is a complete 3D place):\n" + "\n".join(f"- {k}: {v}" for k, v in kit.items())
-            + "\nSTORY-SPECIFIC SETS (built for other videos; they contain their own screens, signs and gags, e.g. a tip screen, a CAPTCHA, "
-            "bananas price sign — use one ONLY if its place really fits your sentence): " + ", ".join(other))
-
-
 def _humor_doc() -> str:
     """Secciones del humor de EPISODE_FORMAT.md (las mismas que lee Claude)."""
     txt = (ROOT / "cutaway" / "EPISODE_FORMAT.md").read_text(encoding="utf-8")
@@ -295,10 +278,7 @@ EXPERIMENT YOU MUST APPLY (the validator checks it): {json.dumps(plan['exp'])}
 How each option is done: {json.dumps(how, ensure_ascii=False)}
 On top of that, add ONE novelty of your own (describe it in the field "experiment").
 
-HARD RULES: only the 3D sets that already exist (bg "toon_*"). Every beat's bg must SHOW the place its sentence talks about (a story in a
-school uses toon_classroom / toon_hallway / toon_cafeteria, not a supermarket); never a set whose own signs or screens contradict the sentence.
-"insert" (crash/push camera) zooms into the set's own sign or screen: use it only when that sign/screen fits the sentence.
-{_sets_text()}
+HARD RULES: only the 3D sets that already exist (any "toon_*" bg from this list): {', '.join(_toon_backgrounds())}.
 Punchline in every sentence, fast cuts, dynamic camera, English for a US audience. Never jokes about slavery, real victims or real tragedies.
 Keep {hum.get('narrator')} as the channel's character. The episode_id is "{eid}" (choose a short slug). Add "lane": "test" and "test_slot": "{slot.isoformat()}".
 

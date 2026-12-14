@@ -51,10 +51,8 @@ def test_info_graphics_known_to_renderer():
         assert f'case "{g}"' in src, g
     for i in spec["info_icons"]:
         assert f"  {i}: (c)" in src, i
-    kit = {f"toon_{x['name']}" for x in json.loads((ROOT / "cutaway" / "render" / "src" / "kit_places.json").read_text())["places"]}
-    assert 'bg.startsWith("toon_")' in src   # los sitios del kit de escenarios usan el degradado común de los 3D
     for b in spec["info_backgrounds"]:
-        assert b in kit or f"{b}: [" in src, b
+        assert f"{b}: [" in src, b
 
 
 def test_demo_fixture_uses_every_new_graphic_and_is_valid():
