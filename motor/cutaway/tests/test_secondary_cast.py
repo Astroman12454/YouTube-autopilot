@@ -71,3 +71,28 @@ def test_no_pair_list_matches_renderer():
     assert set(re.findall(r'"(\w+)"', re.search(r"export const NO_PAIR = new Set\(\[([^\]]*)\]", src).group(1))) == experiments.NO_PAIR
     e = _ep(); e["scenes"][1]["visual"]["bg"] = "toon_highway_cult"
     assert any("NO_PAIR" in x for x in experiments._cast_errors(e, "secondary"))
+
+
+def test_dialogue_is_redone_with_one_model_when_a_model_runs_out(monkeypatch, tmp_path):
+    """14-12-2026: el modelo de voz se quedó sin cupo a mitad del vídeo y Earl y Gary salieron de modelos distintos → se rehace entero con el que queda."""
+    import subprocess
+    from video_engine import voice
+    monkeypatch.setattr(voice, "_EXHAUSTED", set())
+    calls = []
+
+    def fake(sub, dest, mode, log):
+        m = "gemini-b" if ("gemini-a" in voice._EXHAUSTED or len(calls) >= 1) else "gemini-a"
+        calls.append(m)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.2", str(dest)], check=True)
+        return dest, m
+
+    orig = run.synthesize
+    monkeypatch.setattr(run, "synthesize", fake)
+    monkeypatch.setattr(run, "secondary", lambda: {"voice": "Iapetus", "style": "dry"})   # no depende del canal (ORYNAX no tiene secundario)
+    ep = {"format": "humor", "scenes": [{"narration": "a"}, {"narration": "b", "speaker": "secondary"}, {"narration": "c"}]}
+
+    class L:
+        def log(self, *a, **k):
+            pass
+    out, eng = orig(ep, tmp_path / "v.wav", "gemini", L())
+    assert eng == "gemini-b" and out.exists() and calls[:3] == ["gemini-a", "gemini-b", "gemini-b"] and calls[3:] == ["gemini-b"] * 3

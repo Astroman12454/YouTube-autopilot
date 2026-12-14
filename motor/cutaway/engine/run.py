@@ -91,13 +91,25 @@ def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, s
         sec = secondary()
         if not sec.get("voice"):
             raise RuntimeError("cast secondary: este canal no tiene personaje secundario (channel.json → humor.secondary)")
-        parts, engines = [], set()
-        for i, (who, scs) in enumerate(runs):
-            sub = {**ep, "scenes": [{**s, "speaker": None} for s in scs]}   # un tramo = una sola voz
-            if who == "secondary":
-                sub["voice"] = {**(ep.get("voice") or {}), "name": sec["voice"], "style": sec.get("style") or HUMOR_STYLE}
-            p, eng = synthesize(sub, dest.with_name(f"{dest.stem}_t{i:02d}.wav"), mode, log)
-            parts.append(p); engines.add(eng)
+        def turns() -> tuple[list[Path], list[str]]:
+            ps, es = [], []
+            for i, (who, scs) in enumerate(runs):
+                sub = {**ep, "scenes": [{**s, "speaker": None} for s in scs]}   # un tramo = una sola voz
+                if who == "secondary":
+                    sub["voice"] = {**(ep.get("voice") or {}), "name": sec["voice"], "style": sec.get("style") or HUMOR_STYLE}
+                p, eng = synthesize(sub, dest.with_name(f"{dest.stem}_t{i:02d}.wav"), mode, log)
+                ps.append(p); es.append(eng)
+            return ps, es
+
+        parts, order = turns()
+        engines = set(order)
+        if len(engines) > 1 and all(e.startswith("gemini") for e in engines):
+            # 14-12-2026: un modelo de voz de Gemini se quedó sin cupo a mitad del vídeo y Earl y Gary salieron de modelos distintos.
+            # Se rehace el diálogo entero con el último modelo que respondió (mismas voces), en vez de perder el vídeo.
+            voice._EXHAUSTED.update(engines - {order[-1]})
+            log.log("voice_dialogue_redo", models=sorted(engines), keep=order[-1])
+            parts, order = turns()
+            engines = set(order)
         if len(engines) > 1:   # nunca mezclar Gemini con la voz de reserva: sonarían dos motores distintos
             raise RuntimeError(f"cast secondary: los tramos salieron con motores distintos ({sorted(engines)})")
         gap = 0.18
