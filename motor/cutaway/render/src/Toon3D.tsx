@@ -2970,7 +2970,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     if (insert && b.focus) {   // plano de detalle: la cámara se pone delante de la pantalla (cambia de composición de verdad)
       b.s.updateMatrixWorld(true); const p = b.focus.getWorldPosition(new THREE.Vector3()), n = new THREE.Vector3(0, 0, 1).applyQuaternion(b.focus.getWorldQuaternion(new THREE.Quaternion()));
       const w = new THREE.Box3().setFromObject(b.focus).getSize(new THREE.Vector3()).x;
-      c.position.copy(p).addScaledVector(n, Math.max(1.6, w * 2.9) * (1 - 0.06 * Math.min(1, t % 3))).add(new THREE.Vector3(0.08 * Math.sin(t * 0.9), 0.05, 0));
+      c.position.copy(p).addScaledVector(n, (b.focus.userData.dist ?? Math.max(1.6, w * 2.9)) * (1 - 0.06 * Math.min(1, t % 3))).add(new THREE.Vector3(0.08 * Math.sin(t * 0.9), 0.05, 0));
       c.fov = 40; c.updateProjectionMatrix(); c.lookAt(p); c.updateMatrixWorld(); e3.root.visible = false; if (e2) e2.root.visible = false;
       if (move) applyMove(c, move, btq, bd, p.clone(), p.clone(), true, room); else { confine(c.position, room); c.lookAt(p); c.updateMatrixWorld(); }
     } else if (move) {

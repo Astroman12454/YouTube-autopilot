@@ -1,0 +1,320 @@
+{
+ "episode_id": "2026-12-14-snow-robot-war-01-en",
+ "title": "Can My Snow Robot Beat My Neighbor?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "tension_v2",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Pregunta absurda + dato real al inicio, diario por días, robot literal, guerra con el vecino, ritmo que acelera, final en bucle",
+ "characters": [],
+ "sources": [
+  {
+   "id": "npr",
+   "title": "NPR — Snowball Ban Overturned In Colorado Town After Request From 9-Year-Old Boy (4 Dec 2018)",
+   "url": "https://www.npr.org/2018/12/04/673282587/snowball-ban-overturned-in-colorado-town-after-request-from-boy-9"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "because of the nearly 100-year-old ban, which classified snowballs as a type of missile",
+   "source_ids": [
+    "npr"
+   ]
+  }
+ ],
+ "exp": {
+  "opening": "absurd_question",
+  "format": "diary",
+  "ending": "loop",
+  "fact": "start",
+  "length": "medium",
+  "pov": "first",
+  "joke": "literal_machine",
+  "pace": "build",
+  "music": "tension_v2",
+  "topic": "rivalry",
+  "title": "question",
+  "cast": "solo",
+  "upgrade": "none"
+ },
+ "metadata": {
+  "youtube_title": "Can My Snow Robot Beat My Neighbor?",
+  "hashtags": [
+   "#Comedy",
+   "#Animation"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Can my snow robot beat my neighbor? Day one: Todd throws a snowball. One Colorado town banned those as missiles.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_snow_duel",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "DAY 1:",
+      "hi": "SNOW WAR",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.42
+      },
+      "bg": "toon_snow_duel",
+      "cam": "dutch"
+     },
+     {
+      "head": "TODD",
+      "hi": "FIRES FIRST",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_snow_duel",
+      "cam": "track",
+      "on": "todd",
+      "shake": true
+     },
+     {
+      "head": "SNOWBALLS =",
+      "hi": "MISSILES",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_snow_duel",
+      "cam": "push",
+      "on": "colorado",
+      "insert": "tip",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "Day two: Todd shovels onto my driveway. I tell my robot, send it back.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_snow_dump",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "DAY 2:",
+      "hi": "TODD STRIKES",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.42
+      },
+      "bg": "toon_snow_dump",
+      "cam": "dutch",
+      "shake": true,
+      "hi_tone": "red"
+     },
+     {
+      "head": "SEND IT",
+      "hi": "BACK",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "angry",
+       "x": 0.42
+      },
+      "bg": "toon_snow_dump",
+      "cam": "track",
+      "on": "send"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s3",
+   "narration": "It sends it back. Gift wrapped. With a receipt.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_snow_gift",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "GIFT",
+      "hi": "WRAPPED",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_snow_gift",
+      "cam": "vertigo"
+     },
+     {
+      "head": "WITH A",
+      "hi": "RECEIPT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_snow_gift",
+      "cam": "push",
+      "on": "receipt",
+      "insert": "tip"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s4",
+   "narration": "Day five: I say, give Todd the cold shoulder. It mails him frozen pork.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_snow_ham",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "DAY 5:",
+      "hi": "COLD SHOULDER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "smug",
+       "x": 0.42
+      },
+      "bg": "toon_snow_ham",
+      "cam": "crane"
+     },
+     {
+      "head": "IT MAILS HIM",
+      "hi": "FROZEN PORK",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_snow_ham",
+      "cam": "crash",
+      "on": "mails",
+      "insert": "tip",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "pace": "fast",
+   "framing": true
+  },
+  {
+   "id": "s5",
+   "narration": "Day nine: I say, crush his snowman. It rents a steamroller.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_snow_roller",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "DAY 9:",
+      "hi": "CRUSH IT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "angry",
+       "x": 0.42
+      },
+      "bg": "toon_snow_roller",
+      "cam": "orbit"
+     },
+     {
+      "head": "IT RENTS A",
+      "hi": "STEAMROLLER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.42
+      },
+      "bg": "toon_snow_roller",
+      "cam": "whip",
+      "on": "rents",
+      "shake": true,
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "pace": "fast",
+   "framing": true
+  },
+  {
+   "id": "s6",
+   "narration": "Day thirty: Todd wants a rematch. So I have to ask again.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_snow_rematch",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "DAY 30:",
+      "hi": "REMATCH",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "wave",
+       "mood": "scared",
+       "x": 0.42
+      },
+      "bg": "toon_snow_rematch",
+      "cam": "crane",
+      "shake": true
+     },
+     {
+      "head": "ASKING",
+      "hi": "AGAIN...",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "smug",
+       "x": 0.42
+      },
+      "bg": "toon_snow_rematch",
+      "cam": "track",
+      "on": "ask"
+     }
+    ]
+   },
+   "pace": "fast",
+   "framing": true,
+   "reveal": true
+  }
+ ],
+ "variety_exception": "Luis 13-12-2026: ORYNAX hace solo humor con Rocco, 3 vídeos al día"
+}

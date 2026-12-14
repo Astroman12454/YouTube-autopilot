@@ -107,6 +107,7 @@ export const PROPS: Record<string, PropFn> = {
     if (o.hair) { const h = C(o, "hairC", 0x6a3a1a); k.ball(0.21, h, 0, 1.66, -0.05, g); if (o.dress) k.box(0.36, 0.42, 0.14, h, 0, 1.45, -0.14, 0.07, g); }
     if (o.cap) { const c = C(o, "capC", 0x2a4a2a); k.cyl(0.21, 0.21, 0.12, c, 0, 1.76, 0, g, 16); k.box(0.3, 0.03, 0.18, 0x1d1d22, 0, 1.71, 0.18, 0.01, g); k.ball(0.035, 0xf2c84a, 0, 1.77, 0.21, g); }
     if (o.medals) for (let i = 0; i < 6; i++) k.ball(0.028, [0xf2c84a, 0xd6262e, 0x2a6ad6][i % 3], -0.14 + (i % 3) * 0.07, 1.25 - Math.floor(i / 3) * 0.08, 0.14, g);
+    if (o.focus) { k.focus = k.group(0, o.focusY ?? 1.25, 0, g); k.focus.userData.dist = 3.6; }   // plano de detalle (insert): busto
     if (o.veil) { const v = k.box(0.42, 0.5, 0.06, 0xffffff, 0, 1.55, -0.2, 0.03, g); void v; k.box(0.3, 0.05, 0.2, 0xffffff, 0, 1.8, -0.02, 0.02, g); } },
   tank(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); const c = C(o, "c", 0x6a7a3a), d = A.shade(c, 0.75);
     [-1, 1].forEach((s) => { k.box(3.6, 0.7, 0.5, 0x2a2a26, 0, 0.35, s * 0.85, 0.3, g); for (let i = -2; i <= 2; i++) k.cyl(0.24, 0.24, 0.52, 0x55554a, i * 0.68, 0.35, s * 0.85, g, 14).rotation.x = Math.PI / 2; });
@@ -119,6 +120,7 @@ export const PROPS: Record<string, PropFn> = {
     k.box(0.5, 0.18, 0.5, 0x3a3e46, 0, 0, 0, 0.07, g); const rots: O[] = []; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { k.box(0.06, 0.04, 0.42, 0x1d1d22, a * 0.3, 0.02, b * 0.3, 0.01, g).rotation.y = a * b * 0.78; const r = k.group(a * 0.46, 0.12, b * 0.46, g); k.box(0.46, 0.015, 0.05, 0x8a8e96, 0, 0, 0, 0.005, r); rots.push(r); });
     k.box(0.01, 0.35, 0.01, 0x1d1d22, 0, -0.26, 0, 0.001, g); k.box(0.3, 0.2, 0.22, 0xd6262e, 0, -0.52, 0, 0.04, g);
     const ring = new A.THREE.Mesh(new A.THREE.TorusGeometry(0.11, 0.028, 8, 20), A.T(0xf2c84a, 0.5)); ring.position.set(0, -0.33, 0); g.add(ring); k.ball(0.055, 0xdff8ff, 0, -0.2, 0, g);
+    k.focus = g;
     k.ups.push((t: number) => { g.position.y = (o.y ?? 3.0) + 0.12 * Math.sin(t * 2.4); g.position.x = x + 0.15 * Math.sin(t * 1.3); rots.forEach((r, i) => { r.rotation.y = t * 30 + i; }); }); },
   jet(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 4.2, z); g.userData.air = true; g.rotation.y = ry; g.scale.setScalar(o.s ?? 0.8); const c = 0x8a94a4;
     const body = k.cyl(0.28, 0.34, 2.6, c, 0, 0, 0, g, 14); body.rotation.z = Math.PI / 2; const nose = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.28, 0.8, 14), A.T(c)); nose.rotation.z = -Math.PI / 2; nose.position.x = 1.7; g.add(nose);
@@ -368,4 +370,28 @@ export const PROPS: Record<string, PropFn> = {
   shopping_cart(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "cart"); k.box(0.55, 0.45, 0.85, 0xb8bcc4, 0, 0.75, 0, 0.02, g); legs4(k, g, 0.5, 0.75, 0.53, 0x8a8e96, 0.03); k.box(0.55, 0.04, 0.04, 0xd6262e, 0, 1.0, 0.5, 0.01, g); void o; },
   conveyor(A, k, x, z, ry, o) { PROPS.counter(A, k, x, z, ry, { w: 2.4, c: "#2a2a30", top: "#1d1d22", register: true, ...o }); },
   crib(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "bed"); k.box(1.3, 0.1, 0.7, 0xf4f4f2, 0, 0.45, 0, 0.02, g); legs4(k, g, 1.3, 0.7, 1.0, 0xf4f4f2, 0.05); for (let i = -6; i <= 6; i++) [-1, 1].forEach((s) => k.box(0.025, 0.5, 0.025, 0xf4f4f2, i * 0.1, 0.75, s * 0.33, 0.005, g)); k.box(1.2, 0.12, 0.62, 0xbfe2f8, 0, 0.55, 0, 0.04, g); void o; },
+  // ---- guerra de nieve (ORYNAX, 14-12-2026)
+  snowbot(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); const c = C(o, "c", 0xff6a1a); [-1, 1].forEach((s) => k.box(0.22, 0.34, 1.15, 0x23232a, s * 0.5, 0.17, 0, 0.1, g));
+    k.box(0.85, 0.55, 0.85, c, 0, 0.55, -0.1, 0.14, g); const au = k.cyl(0.24, 0.24, 1.3, 0x8a8e96, 0, 0.27, 0.72, g, 14); au.rotation.z = Math.PI / 2;
+    k.box(1.36, 0.14, 0.34, c, 0, 0.56, 0.7, 0.04, g); k.box(0.62, 0.46, 0.3, 0x2a2a32, 0, 1.08, 0.02, 0.08, g);
+    [-1, 1].forEach((s) => glow(A, k.ball(0.075, 0x6ae8ff, s * 0.14, 1.12, 0.19, g), 0x6ae8ff)); k.box(0.24, 0.035, 0.03, 0x6ae8ff, 0, 0.96, 0.18, 0.005, g);
+    const ch = k.cyl(0.09, 0.12, 0.6, c, 0.36, 1.1, -0.35, g, 10); ch.rotation.z = -0.5; const an = k.cyl(0.015, 0.015, 0.34, 0x8a8e96, -0.2, 1.48, 0, g, 6); void an; glow(A, k.ball(0.055, 0xd6262e, -0.2, 1.68, 0, g), 0xd6262e);
+    if (o.focus) { const f = k.group(0, 1.08, 0.2, g); k.focus = f; } },
+  snow_missile(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 2.2, z); g.userData.air = true; g.rotation.y = ry; k.ball(0.22, 0xf8fbff, 0, 0, 0, g); [[0, 0.22], [0, -0.22]].forEach(([a, b]) => k.box(0.16, 0.12, 0.04, 0xd6262e, -0.2 + a, b, 0, 0.01, g));
+    [0.36, 0.55, 0.72].forEach((d, i) => k.ball(0.09 - i * 0.022, [0xffb02a, 0xff7a1a, 0xd6262e][i], -d, 0, 0, g)); if (o.focus) { g.userData.dist = 3.2; k.focus = g; } },
+  snow_pile(A, k, x, z, ry, o) { const s = o.s ?? 1; const g = G(k, x, z, ry, "pile"); [[0, 0.3, 0, 0.62], [0.55, 0.2, 0.1, 0.42], [-0.55, 0.18, 0.05, 0.4], [0.15, 0.72, -0.05, 0.36], [-0.25, 0.55, 0.05, 0.34]].forEach(([a, b, c, r]) => k.ball(r * s, 0xf6f9ff, a * s, b * s, c * s, g));
+    if (o.shovel) { const h = k.cyl(0.03, 0.03, 1.2, 0x8a5a34, 0.1 * s, 1.35 * s, 0.1, g, 8); h.rotation.z = -0.35; k.box(0.36, 0.34, 0.05, 0xd6262e, -0.1 * s, 0.85 * s, 0.34 * s, 0.02, g); } },
+  mega_gift(A, k, x, z, ry, o) { const s = o.s ?? 1; const g = G(k, x, z, ry, "prop"); const c = C(o, "c", 0xd6262e), r = 0xffd23a; k.box(1.7 * s, 1.5 * s, 1.3 * s, c, 0, 0.75 * s, 0, 0.05, g); k.box(1.8 * s, 0.24 * s, 1.4 * s, A.shade(c, 0.85), 0, 1.55 * s, 0, 0.05, g);
+    k.box(0.26 * s, 1.72 * s, 1.44 * s, r, 0, 0.86 * s, 0, 0.02, g); k.box(1.84 * s, 0.25 * s, 0.26 * s, r, 0, 1.56 * s, 0.6 * s, 0.02, g); [-1, 1].forEach((d) => k.ball(0.2 * s, r, d * 0.22 * s, 1.82 * s, 0, g));
+    if (o.tag) { const m = A.label(k, Array.isArray(o.tag) ? o.tag : [o.tag], 0.68 * s, 0.48 * s, "#ffffff", "#1d1d22", x + Math.sin(ry) * (0.74 * s) + 0.49 * s, 0.62 * s, z + Math.cos(ry) * (0.74 * s), ry); m.userData.dist = 4.6 * s; k.focus = m; } },
+  frozen_ham(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); k.box(1.25, 0.6, 0.85, 0xc89a62, 0, 0.3, 0, 0.03, g); k.box(1.3, 0.05, 0.9, 0x8ad0f0, 0, 0.62, 0, 0.02, g);
+    const ham = k.ball(0.42, 0xd8707a, -0.08, 0.98, 0, g); ham.scale.set(1.35, 0.9, 0.95); const rind = k.ball(0.34, 0xf2d8c0, -0.45, 0.98, 0, g); rind.scale.set(0.5, 0.95, 0.95); const bone = k.cyl(0.08, 0.08, 0.42, 0xfaf4e4, 0.6, 1.1, 0, g, 10); bone.rotation.z = -1.1; k.ball(0.12, 0xfaf4e4, 0.8, 1.2, 0, g);
+    [[-0.3, 1.34, 0.12], [0.12, 1.36, -0.05], [0.3, 1.2, 0.3], [-0.55, 1.15, 0.28]].forEach(([a, b, c]) => k.box(0.14, 0.14, 0.14, 0xcdf0ff, a, b, c, 0.03, g));
+    const m = A.label(k, o.text ?? ["FROZEN", "SHOULDER"], 1.0, 0.45, "#ffffff", "#1d4a9a", x + Math.sin(ry) * 0.44, 0.31, z + Math.cos(ry) * 0.44, ry); m.userData.dist = 4.0; k.focus = m; },
+  steamroller(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); const c = C(o, "c", 0xffc41a); const dr = k.cyl(0.62, 0.62, 1.5, 0x8a909a, 1.15, 0.62, 0, g, 24); dr.rotation.x = Math.PI / 2;
+    const hub = k.cyl(0.2, 0.2, 1.56, 0x3a3e46, 1.15, 0.62, 0, g, 14); hub.rotation.x = Math.PI / 2; k.box(1.7, 0.55, 1.2, c, -0.25, 0.9, 0, 0.08, g);
+    [-1, 1].forEach((s) => { const w = k.cyl(0.46, 0.46, 0.3, 0x1d1d22, -0.85, 0.46, s * 0.62, g, 18); w.rotation.x = Math.PI / 2; }); k.box(0.7, 0.12, 0.2, c, 0.7, 1.25, 0, 0.02, g);
+    [-1, 1].forEach((s) => k.box(0.07, 1.1, 0.07, 0x2a2a30, -0.6, 1.7, s * 0.5, 0.01, g)); k.box(1.1, 0.1, 1.2, c, -0.45, 2.28, 0, 0.04, g); glow(A, k.ball(0.09, 0xff8a1a, -0.45, 2.42, 0, g), 0xff8a1a); },
+  snow_flat(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pile"); const d = k.cyl(0.75, 0.8, 0.08, 0xfafdff, 0, 0.04, 0, g, 24); d.scale.z = 0.8; const n = k.cyl(0.02, 0.07, 0.34, 0xff7a1a, 0.25, 0.13, 0.2, g, 8); n.rotation.z = Math.PI / 2;
+    [-0.18, 0.08].forEach((a) => k.ball(0.06, 0x1d1d22, a, 0.11, -0.06, g)); k.cyl(0.24, 0.24, 0.05, 0x1d1d22, -0.62, 0.1, -0.2, g, 16); k.cyl(0.15, 0.15, 0.2, 0x1d1d22, -0.62, 0.22, -0.2, g, 16); void o; },
 };

@@ -62,6 +62,14 @@
       "prueba": true,
       "status": "not_published",
       "note": "Prueba no publicada: el render falló"
+    },
+    {
+      "id": "2026-12-14-snow-robot-war-01-en",
+      "case": "Rocco's snow war diary with neighbor Todd: literal snow robot (gift-wrapped snow, frozen pork shoulder, steamroller); sets: snow_duel, snow_dump, snow_gift, snow_ham, snow_roller, snow_rematch",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "queued",
+      "note": "Producción 20:30 del 14-12 (Claude)"
     }
   ]
 }
