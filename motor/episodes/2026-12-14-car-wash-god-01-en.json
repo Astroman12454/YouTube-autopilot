@@ -1,0 +1,367 @@
+{
+ "episode_id": "2026-12-14-car-wash-god-01-en",
+ "title": "I Became A Galactic God At The Car Wash",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "lane": "test",
+ "test_slot": "2026-12-14T17:00:00+01:00",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "Visual glitches on the UI headlines that intensify as Earl becomes more divine throughout history.",
+ "characters": [],
+ "sources": [],
+ "claims": [],
+ "exp": {
+  "opening": "climax_first",
+  "format": "rules",
+  "ending": "hard_cut",
+  "fact": "none",
+  "length": "long",
+  "pov": "third",
+  "joke": "deadpan",
+  "pace": "beat_pause",
+  "music": "mystery",
+  "topic": "alt_life",
+  "title": "i_statement",
+  "cast": "solo",
+  "upgrade": "none"
+ },
+ "metadata": {
+  "youtube_title": "I Became A Galactic God At The Car Wash",
+  "hashtags": [
+   "#Comedy",
+   "#Animation"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Earl is currently a galactic entity made of pure suds and starlight.",
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_carwash_wax",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YEAR 3000",
+      "hi": "GALACTIC GOD",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "flex",
+       "mood": "smug",
+       "x": 0.42
+      },
+      "bg": "toon_carwash_wax",
+      "cam": "orbit"
+     },
+     {
+      "on": "made",
+      "head": "SUDS AND",
+      "hi": "STARLIGHT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "stand",
+       "mood": "smug",
+       "x": 0.42
+      },
+      "bg": "toon_carwash_wax",
+      "cam": "track"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s2",
+   "narration": "Rewind. In 1442, Earl was just a peasant. Rule 1 of the car wash: never look the brushes in the eye or you lose your soul.",
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_farm",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "REWIND: 1442",
+      "hi": "PEASANT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.42
+      },
+      "bg": "toon_farm",
+      "cam": "spin"
+     },
+     {
+      "on": "Rule",
+      "head": "RULE 1",
+      "hi": "NO EYE CONTACT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "scared",
+       "x": 0.42
+      },
+      "bg": "toon_farm",
+      "cam": "whip"
+     },
+     {
+      "on": "brushes",
+      "head": "LOSE YOUR",
+      "hi": "SOUL",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_farm",
+      "cam": "dutch",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s3",
+   "narration": "By 1650, Earl is a wealthy merchant because he followed Rule 2: always tip the soap with your firstborn son.",
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_market",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YEAR 1650",
+      "hi": "MERCHANT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "stand",
+       "mood": "happy",
+       "x": 0.42
+      },
+      "bg": "toon_market",
+      "cam": "track"
+     },
+     {
+      "on": "because",
+      "head": "RULE 2",
+      "hi": "TIP THE SOAP",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.42
+      },
+      "bg": "toon_market",
+      "cam": "crane"
+     },
+     {
+      "on": "the",
+      "head": "GIVE THE",
+      "hi": "SOAP A SON",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "happy",
+       "x": 0.42
+      },
+      "bg": "toon_market",
+      "cam": "whip",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s4",
+   "narration": "In 1890, Earl owns the factory. Rule 3: the wax cycle is for lords only; peasants get the vinegar rinse.",
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_boardroom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YEAR 1890",
+      "hi": "TYCOON",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "stand",
+       "mood": "smug",
+       "x": 0.42
+      },
+      "bg": "toon_boardroom",
+      "cam": "orbit"
+     },
+     {
+      "on": "Rule",
+      "head": "RULE 3",
+      "hi": "LORDS ONLY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "angry",
+       "x": 0.42
+      },
+      "bg": "toon_boardroom",
+      "cam": "whip"
+     },
+     {
+      "on": "peasants",
+      "head": "PEASANTS GET",
+      "hi": "VINEGAR",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "angry",
+       "x": 0.42
+      },
+      "bg": "toon_boardroom",
+      "cam": "track",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s5",
+   "narration": "Year 2026. Earl is the President. Rule 4: pay your car wash taxes to the giant yellow sponge or face exile.",
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_oval_ask",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YEAR 2026",
+      "hi": "PRESIDENT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "wave",
+       "mood": "happy",
+       "x": 0.42
+      },
+      "bg": "toon_oval_ask",
+      "cam": "track"
+     },
+     {
+      "on": "Rule",
+      "head": "RULE 4",
+      "hi": "SPONGE TAX",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.42
+      },
+      "bg": "toon_oval_ask",
+      "cam": "push",
+      "insert": "ask"
+     },
+     {
+      "on": "the",
+      "head": "OR FACE",
+      "hi": "EXILE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_oval_ask",
+      "cam": "whip",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s6",
+   "narration": "Finally, year 3000. Rule 5... don't blink during the air dry, or you'll accidentally create a new solar sy...",
+   "pace": "fast",
+   "pause_before": 0.7,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_carwash",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YEAR 3000",
+      "hi": "GOD",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_carwash",
+      "cam": "orbit"
+     },
+     {
+      "on": "blink",
+      "head": "RULE 5",
+      "hi": "DON'T BLINK",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_carwash",
+      "cam": "whip",
+      "shake": true
+     },
+     {
+      "on": "accidentally",
+      "head": "NEW",
+      "hi": "SOLAR SY...",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "dead",
+       "mood": "dead",
+       "x": 0.42
+      },
+      "bg": "toon_carwash",
+      "cam": "spin",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "reveal": true,
+   "framing": true
+  }
+ ],
+ "variety_exception": "Luis 13-12-2026: ORYNAX hace solo humor con Rocco, 3 vídeos al día",
+ "written_by": "gemini/gemini-3-flash-preview",
+ "prueba": true
+}
