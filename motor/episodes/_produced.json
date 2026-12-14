@@ -100,7 +100,7 @@
       "case": "I Paid $19 for Stadium Nachos (POV spiral: lost since Sunday, horn moves stomach, nacho stand adopts Rocco and sells him); sets: nachostand, nachomaze, nachomenu, stadium",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "note": "Producción 23:00 (Claude). Buffer IG 6b205397348828615c89aae5, TT 6b2053988e6f34e58132225e, YT 6b2053980dd3df40c0c3d348",
       "scheduled_at": "2026-12-14T22:58+0100",
       "render_run": 49381665464,
@@ -117,7 +117,12 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-14T21:58:41.000Z",
-        "publish_run": 49386865970
+        "publish_run": 49386865970,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dg8eVPIh6z8/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7719282576006925607",
+          "youtube": "https://www.youtube.com/shorts/GbbTdFC9jCg"
+        }
       }
     }
   ]
