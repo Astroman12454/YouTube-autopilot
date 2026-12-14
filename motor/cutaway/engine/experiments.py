@@ -139,6 +139,9 @@ def check(ep: dict) -> list[str]:
         errs.append("exp.pace build: empieza sin pace fast y la segunda mitad con pace fast")
     if pa == "beat_pause" and not any(s.get("reveal") for s in sc[-2:]):
         errs.append("exp.pace beat_pause: reveal: true en una de las 2 últimas escenas (pausa antes del remate)")
+    up = x.get("upgrade")
+    if up and up != "none" and up not in (ep.get("upgrades") or []):
+        errs.append(f"exp.upgrade {up}: el episodio la activa en \"upgrades\"")
     if ep.get("music") != x["music"]:
         errs.append(f"exp.music {x['music']}: music del episodio = {x['music']}")
     return errs

@@ -914,6 +914,9 @@ def validate(ep: dict) -> list[str]:
     _channel_humor_rules(ep, errs)
     _humor_rules(ep, errs)
     errs.extend(_exp.check(ep))
+    ups = ep.get("upgrades", [])
+    if not isinstance(ups, list) or any(u not in SPEC.get("upgrades", []) for u in ups):
+        errs.append(f"upgrades: mejoras desconocidas {ups} (válidas: {SPEC.get('upgrades', [])})")
     for i, sc in enumerate(ep["scenes"]):   # voz que actúa (acting.py)
         if "pause_before" in sc and not (isinstance(sc["pause_before"], (int, float)) and 0 <= sc["pause_before"] <= 0.8):
             errs.append(f"scenes[{i}].pause_before: segundos entre 0 y 0,8")

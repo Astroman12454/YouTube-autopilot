@@ -73,3 +73,13 @@ def test_investigation_names_match_renderer():
     for i in SPEC["inv_icons"]:
         assert f"{i}:" in scene, i
     assert (ROOT / "cutaway" / "render" / "public" / "fonts" / "anton-regular.ttf").exists()
+
+
+def test_upgrades_match_renderer_and_experiment_bank():
+    """Taller de mejora (14-12-2026): cada mejora en prueba existe en el render (upgrades.ts), en spec.json y como opción del banco."""
+    import re
+    ts = (ROOT / "cutaway" / "render" / "src" / "upgrades.ts").read_text()
+    names = set(re.findall(r'"([a-z0-9_]+)"', re.search(r"UPGRADES: string\[\] = \[(.*?)\]", ts, re.S).group(1)))
+    assert names == set(SPEC["upgrades"])
+    bank = json.loads((ROOT / "cutaway" / "experiments.json").read_text())["dims"]["upgrade"]["options"]
+    assert set(bank) - {"none"} == set(SPEC["upgrades"])

@@ -1,5 +1,5 @@
 {
- "note": "Banco de variables del humor (Luis, 14-12-2026: «probar 1000 cosas distintas para ver qué se hace viral»). Cada vídeo de humor lleva \"exp\": {pieza: opción}. `python -m cutaway.engine.experiments plan` propone la combinación del siguiente vídeo (explotar lo que gana o explorar lo poco probado) y `report` cruza cada opción con las cifras. Las opciones con \"ready\": false necesitan algo nuevo en el motor: se construyen antes de usarlas. Añadir opciones nuevas aquí cuando se te ocurran (con su \"how\"). Una pieza nueva lleva \"since\" (fecha): los episodios anteriores no la necesitan. \"boost\": true = Luis quiere probarla pronto (el plan la elige antes entre las igual de probadas).",
+ "note": "Banco de variables del humor (Luis, 14-12-2026: «probar 1000 cosas distintas para ver qué se hace viral»). Cada vídeo de humor lleva \"exp\": {pieza: opción}. `python -m cutaway.engine.experiments plan` propone la combinación del siguiente vídeo (explotar lo que gana o explorar lo poco probado) y `report` cruza cada opción con las cifras. Las opciones con \"ready\": false necesitan algo nuevo en el motor: se construyen antes de usarlas. Añadir opciones nuevas aquí cuando se te ocurran (con su \"how\"). Una pieza nueva lleva \"since\" (fecha): los episodios anteriores no la necesitan. \"boost\": true = Luis quiere probarla pronto (el plan la elige antes entre las igual de probadas). La pieza \"upgrade\" la llena el taller de mejora nocturno: cada mejora del motor entra como opción (y el episodio la activa en \"upgrades\").",
  "dims": {
   "opening": {
    "label": "Entrada (primeros 2 s)",
@@ -262,6 +262,15 @@
     }
    },
    "since": "2026-12-14"
+  },
+  "upgrade": {
+   "label": "Mejora del motor en prueba",
+   "since": "2026-12-14",
+   "options": {
+    "none": {
+     "how": "Sin mejora en prueba."
+    }
+   }
   }
  }
 }

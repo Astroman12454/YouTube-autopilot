@@ -1,4 +1,5 @@
 import { setNarrator } from "./Toon3D";
+import { setUpgrades } from "./upgrades";
 import React from "react";
 import { CameraMotionBlur } from "@remotion/motion-blur";
 import { SpeechCtx, mouthAt } from "./Speech";
@@ -229,6 +230,7 @@ const Grain: React.FC = () => {
 
 export const Episode: React.FC<EpisodeProps> = (p) => {
   setNarrator((p as { narrator?: string }).narrator);   // personaje de humor del canal (motor común, 13-12-2026)
+  setUpgrades((p as { upgrades?: string[] }).upgrades);   // mejoras en prueba del taller nocturno (14-12-2026)
   const titleFrames = Math.round((p.title?.seconds ?? 2.4) * p.fps);
   const frame = useCurrentFrame();
   const words = React.useMemo(() => p.scenes.flatMap((s) => s.words ?? []), [p.scenes]);

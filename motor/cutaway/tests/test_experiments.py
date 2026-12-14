@@ -28,7 +28,7 @@ def _ep(lines: list[str], exp: dict, **kw) -> dict:
 
 
 EXP = {"opening": "mid_action", "format": "story", "ending": "twist", "fact": "none", "length": "short", "pov": "third",
-       "joke": "escalation", "pace": "fast", "music": "pursuit", "topic": "tech", "title": "i_statement", "cast": "solo"}
+       "joke": "escalation", "pace": "fast", "music": "pursuit", "topic": "tech", "title": "i_statement", "cast": "solo", "upgrade": "none"}
 SHORT = ["Earl is stuck inside the car wash.", "The brushes think his hat is a hood.", "Triple foam hits him in the face.",
          "Hot wax turns his mullet into chrome.", "His truck drives out without him, sparkling clean.", "Earl waves goodbye from the dryer."]
 
@@ -39,7 +39,7 @@ def _exp_errs(e):
 
 def test_bank_is_complete():
     for d, spec in X.bank().items():
-        assert spec["label"] and len(spec["options"]) >= 3, d
+        assert spec["label"] and (len(spec["options"]) >= 3 or d == "upgrade"), d   # upgrade la llena el taller nocturno
         for o, v in spec["options"].items():
             assert v.get("how"), f"{d}.{o}"
     assert all("words" in v for v in X.bank()["length"]["options"].values())
