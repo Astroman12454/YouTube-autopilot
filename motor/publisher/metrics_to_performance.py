@@ -119,11 +119,12 @@ def merge(perf: dict, metrics: dict, pub_dir: Path, now: str) -> int:
             if net == "youtube" and ytid.get(eid) in yt:   # manda la API (más fresca); de Buffer solo el engagement
                 s = {k: x for k, x in s.items() if k not in yt[ytid[eid]]}
             if s:
+                s["data_at"] = str(d.get("updated") or now)[:16]   # hora real del dato: Buffer refresca una vez al día
                 _put(v, net, s, now, "buffer")
                 n += 1
         if ytid.get(eid) in yt:
             v.setdefault("links", {}).setdefault("youtube", f"https://youtube.com/shorts/{ytid[eid]}")
-            _put(v, "youtube", yt[ytid[eid]], now, "youtube_api")
+            _put(v, "youtube", {**yt[ytid[eid]], "data_at": now}, now, "youtube_api")
             n += 1
     return n
 

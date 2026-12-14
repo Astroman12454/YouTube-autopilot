@@ -22,6 +22,9 @@
     "list_promise": {
      "how": "Primera frase anuncia una lista («3 ways your car wash hates you.») y el vídeo la cumple."
     },
+    "object_closeup": {
+     "how": "Fotograma 0 = el objeto cotidiano del chiste a pantalla llena (pantalla, cartel o aparato que se lee sin sonido, \"insert\" en el primer beat) y el titular; Earl entra en el segundo beat, antes de 1,5 s. Sale del CAPTCHA del 12-12 (2,6 veces la mediana)."
+    },
     "silent_title": {
      "how": "0,6–0,8 s de silencio con el titular gigante antes de la primera palabra (scenes[0].pause_before ≥ 0.5)."
     }
@@ -154,6 +157,9 @@
     },
     "deadpan": {
      "how": "Todo contado muy serio, como un documental, con lo absurdo dicho sin reírse."
+    },
+    "two_sides": {
+     "how": "Dos fuerzas opuestas se disputan a Earl (la app contra su madre, la HOA contra el FBI): cada frase la gana un bando, hasta un final en que ninguno. Visto en los virales del 13-12 (un bando ataca y el otro salva), sin copiar sus personajes."
     },
     "petty_war": {
      "how": "Guerra mezquina que escala entre Earl y alguien (vecino, empleado, máquina)."

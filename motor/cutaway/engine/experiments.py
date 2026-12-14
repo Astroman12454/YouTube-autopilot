@@ -245,7 +245,7 @@ def _perf() -> dict[str, dict]:
 def _age_h(entry: dict, st: dict) -> float | None:
     try:
         pub = dt.datetime.fromisoformat(str(entry.get("published_at"))[:16])
-        mea = dt.datetime.fromisoformat(str(st.get("measured_at"))[:16])
+        mea = dt.datetime.fromisoformat(str(st.get("data_at") or st.get("measured_at"))[:16])
     except ValueError:
         return None
     return (mea - pub).total_seconds() / 3600
