@@ -55,6 +55,13 @@
       "prueba": true,
       "status": "not_published",
       "note": "Prueba no publicada: el render falló"
+    },
+    {
+      "id": "2026-12-14-car-wash-god-r2-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: el render falló"
     }
   ]
 }
