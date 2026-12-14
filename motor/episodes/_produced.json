@@ -1,26 +1,33 @@
 {
-  "episodes": [
-    {
-      "id": "2026-12-13-raccoon-face-id-bin-01-en",
-      "case": "Rocco fools Gary's Face ID smart trash can with a paper-plate face; the bin calls the cops on the real Gary; sets: Gary's curb at night (smart bin scan/denied/welcome/cops), Rocco's attic hideout (plate workshop)",
-      "pillar": "comedy",
-      "style": "infographic",
-      "status": "published",
-      "note": "Vídeo de prueba aprobado por Luis (13-12-2026 21:20); Buffer IG 6b1efe7b4e5641fbcce368ae, TT 6b1efe7bbee0e9daae0097ad, YT 6b1efe7cbee0e9daae0097af",
-      "scheduled_at": "2026-12-13T22:58+01:00",
-      "published_at": "2026-12-13T22:58+01:00",
-      "links": {
-        "youtube": "https://www.youtube.com/shorts/4lm6LbYQ3QY",
-        "instagram": "https://www.instagram.com/reel/Dg55gx3zW3a/",
-        "tiktok": "https://tiktok.com/@orynaxx/video/7718911437577407777"
-      }
-    },
-    {
-      "id": "2026-12-14-donut-war-01-en",
-      "lane": "test",
-      "prueba": true,
-      "status": "not_published",
-      "note": "Prueba no publicada: revisión visual: Frame 1 shows the character standing in the middle of the room, which contradicts the script and on-screen text stating he is hiding under a table. · Frames 4 and 5 show graphical glitches where the blue text highlight boxes for 'STEALING', 'THE', and 'MUG' are misaligned or overlapping incorrectly. · Frames 7 and 8 show a CAPTCHA screen with the word 'WRONG', which does not visua"
-    }
-  ]
+ "episodes": [
+  {
+   "id": "2026-12-13-raccoon-face-id-bin-01-en",
+   "case": "Rocco fools Gary's Face ID smart trash can with a paper-plate face; the bin calls the cops on the real Gary; sets: Gary's curb at night (smart bin scan/denied/welcome/cops), Rocco's attic hideout (plate workshop)",
+   "pillar": "comedy",
+   "style": "infographic",
+   "status": "published",
+   "note": "Vídeo de prueba aprobado por Luis (13-12-2026 21:20); Buffer IG 6b1efe7b4e5641fbcce368ae, TT 6b1efe7bbee0e9daae0097ad, YT 6b1efe7cbee0e9daae0097af",
+   "scheduled_at": "2026-12-13T22:58+01:00",
+   "published_at": "2026-12-13T22:58+01:00",
+   "links": {
+    "youtube": "https://www.youtube.com/shorts/4lm6LbYQ3QY",
+    "instagram": "https://www.instagram.com/reel/Dg55gx3zW3a/",
+    "tiktok": "https://tiktok.com/@orynaxx/video/7718911437577407777"
+   }
+  },
+  {
+   "id": "2026-12-14-donut-war-01-en",
+   "lane": "test",
+   "prueba": true,
+   "status": "not_published",
+   "note": "Prueba no publicada: revisión visual: Frame 1 shows the character standing in the middle of the room, which contradicts the script and on-screen text stating he is hiding under a table. · Frames 4 and 5 show graphical glitches where the blue text highlight boxes for 'STEALING', 'THE', and 'MUG' are misaligned or overlapping incorrectly. · Frames 7 and 8 show a CAPTCHA screen with the word 'WRONG', which does not visua"
+  },
+  {
+   "id": "2026-12-14-steal-a-ufo-01-en",
+   "case": "What If You Steal a UFO? (fake tutorial, IRS taxes the stolen UFO, owner lands); sets: saucerlot (parked UFO, filming, mothership), stash (tax form, IRS raid)",
+   "pillar": "comedy",
+   "style": "infographic",
+   "status": "queued"
+  }
+ ]
 }

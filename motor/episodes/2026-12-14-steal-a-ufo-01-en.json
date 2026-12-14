@@ -1,0 +1,269 @@
+{
+ "episode_id": "2026-12-14-steal-a-ufo-01-en",
+ "title": "What If You Steal a UFO?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "Tutorial falso en 3 pasos con titular en silencio, el IRS reaccionando a lo bestia, dato real dentro del chiste y final en suspenso",
+ "characters": [],
+ "sources": [
+  {
+   "id": "irs525",
+   "title": "IRS Publication 525 (2025), Taxable and Nontaxable Income — Stolen property",
+   "url": "https://www.irs.gov/publications/p525"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "If you steal property, you must report its FMV in your income in the year you steal it,",
+   "source_ids": [
+    "irs525"
+   ]
+  }
+ ],
+ "exp": {
+  "opening": "silent_title",
+  "format": "fake_tutorial",
+  "ending": "cliffhanger",
+  "fact": "woven",
+  "length": "short",
+  "pov": "second",
+  "joke": "institution_overreacts",
+  "pace": "fast",
+  "music": "pursuit",
+  "topic": "sci_fi",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "none"
+ },
+ "metadata": {
+  "youtube_title": "What If You Steal a UFO?",
+  "hashtags": [
+   "#Comedy",
+   "#Animation"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You find a parked UFO. Step one: steal it.",
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_saucerlot",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "HOW TO STEAL",
+      "hi": "A UFO",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.42
+      },
+      "bg": "toon_saucerlot",
+      "cam": "crane"
+     },
+     {
+      "head": "STEP 1:",
+      "hi": "STEAL IT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.42
+      },
+      "bg": "toon_saucerlot",
+      "cam": "dutch",
+      "on": "step",
+      "shake": true,
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "pause_before": 0.6,
+   "framing": true
+  },
+  {
+   "id": "s2",
+   "narration": "Your whole street films it. Nobody helps.",
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_saucerlot_film",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOUR STREET",
+      "hi": "IS FILMING",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "wave",
+       "mood": "happy",
+       "x": 0.42
+      },
+      "bg": "toon_saucerlot_film",
+      "cam": "whip"
+     },
+     {
+      "head": "NOBODY",
+      "hi": "HELPS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_saucerlot_film",
+      "cam": "track",
+      "on": "nobody"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s3",
+   "narration": "Step two: file your taxes. The IRS says stolen stuff counts as income.",
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_stash_tax",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "STEP 2:",
+      "hi": "FILE TAXES",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "happy",
+       "x": 0.42
+      },
+      "bg": "toon_stash_tax",
+      "cam": "crane"
+     },
+     {
+      "head": "STOLEN STUFF",
+      "hi": "IS INCOME",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_stash_tax",
+      "cam": "push",
+      "on": "irs",
+      "insert": "tip",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "Step three: forty agents raid your storage unit. You owe eight billion.",
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_stash_raid",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "STEP 3:",
+      "hi": "40 AGENTS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_stash_raid",
+      "cam": "whip",
+      "shake": true,
+      "hi_tone": "red"
+     },
+     {
+      "head": "YOU OWE",
+      "hi": "EIGHT BILLION",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.42
+      },
+      "bg": "toon_stash_raid",
+      "cam": "crash",
+      "on": "owe",
+      "insert": "tip",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s5",
+   "narration": "Then the real owner lands. Part two?",
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_saucerlot_owner",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE OWNER",
+      "hi": "LANDS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_saucerlot_owner",
+      "cam": "crane",
+      "shake": true
+     },
+     {
+      "head": "PART",
+      "hi": "TWO?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "scared",
+       "x": 0.42
+      },
+      "bg": "toon_saucerlot_owner",
+      "cam": "track",
+      "on": "part",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "reveal": true,
+   "framing": true
+  }
+ ],
+ "variety_exception": "Luis 13-12-2026: ORYNAX hace solo humor con Rocco, 3 vídeos al día"
+}

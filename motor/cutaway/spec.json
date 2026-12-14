@@ -511,7 +511,13 @@
     "toon_curb_welcome",
     "toon_curb_cops",
     "toon_attic",
-    "toon_attic_plate"
+    "toon_attic_plate",
+    "toon_saucerlot",
+    "toon_saucerlot_film",
+    "toon_saucerlot_owner",
+    "toon_stash",
+    "toon_stash_tax",
+    "toon_stash_raid"
   ],
   "info_tones": [
     "white",
