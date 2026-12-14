@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-14-steal-a-ufo-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2006945e72c9ea58fbca65",
+      "cover_s": 1.42
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b200694fdbcb87ed41e9a61",
+      "cover_s": 1.42
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2006955e72c9ea58fbca67",
+      "cover_s": 1.42
+    }
+  },
+  "due_at": "2026-12-14T16:58:05.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797260945/mayday/episodes/2026-12-14-steal-a-ufo-01-en/734a9ec07956f0072923.mp4"
+}
