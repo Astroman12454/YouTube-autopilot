@@ -86,13 +86,15 @@ def merge(perf: dict, metrics: dict, pub_dir: Path, now: str) -> int:
               if (p.get("posts") or {}).get("youtube", {}).get("via") == "direct" and p["posts"]["youtube"].get("post_id")}
     # los que salen por Buffer también se miden con la API: Buffer refresca una vez al día y deja en 0 los recién publicados (14-12-2026)
     ytid = dict(direct)
-    for eid, nets_ in metrics.items():
-        m = re.search(r"(?:shorts/|v=|youtu\.be/)([\w-]{11})", str(((nets_ or {}).get("youtube") or {}).get("link") or ""))
+    links = [(eid, ((n_ or {}).get("youtube") or {}).get("link")) for eid, n_ in metrics.items()]
+    links += [(eid, (v_.get("links") or {}).get("youtube")) for eid, v_ in vids.items()]   # el enlace ya guardado vale si Buffer falla
+    for eid, link in links:
+        m = re.search(r"(?:shorts/|v=|youtu\.be/)([\w-]{11})", str(link or ""))
         if m:
             ytid.setdefault(eid, m.group(1))
     yt = youtube_stats(sorted(set(ytid.values())))
     n = 0
-    for eid in sorted(set(metrics) | set(direct)):
+    for eid in sorted(set(metrics) | set(direct) | {e for e in ytid if ytid[e] in yt}):
         pub = pubs.get(eid, {})
         dur = None
         mf = pub_dir / eid / "manifest.json"

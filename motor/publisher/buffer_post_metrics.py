@@ -25,7 +25,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(sys.argv[1], "*", "published.json"))):
         ep = os.path.basename(os.path.dirname(f))
         for net, p in json.load(open(f)).get("posts", {}).items():
-            if not p.get("post_id"):
+            if not p.get("post_id") or p.get("via") == "direct":   # directo por la API de YouTube: su id no es de Buffer (y gasta cupo)
                 continue
             try:
                 post = graphql(Q.format(id=p["post_id"].replace('"', "")), key).get("post") or {}
