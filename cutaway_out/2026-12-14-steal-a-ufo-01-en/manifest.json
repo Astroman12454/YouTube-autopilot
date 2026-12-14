@@ -1,0 +1,84 @@
+{
+  "episode_id": "2026-12-14-steal-a-ufo-01-en",
+  "title": "What If You Steal a UFO?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 16.33,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.9
+    },
+    {
+      "id": "s2",
+      "start_s": 2.9,
+      "seconds": 2.57
+    },
+    {
+      "id": "s3",
+      "start_s": 5.47,
+      "seconds": 4.2
+    },
+    {
+      "id": "s4",
+      "start_s": 9.67,
+      "seconds": 4.23
+    },
+    {
+      "id": "s5",
+      "start_s": 13.9,
+      "seconds": 2.43
+    }
+  ],
+  "sources": [
+    {
+      "id": "irs525",
+      "title": "IRS Publication 525 (2025), Taxable and Nontaxable Income — Stolen property",
+      "url": "https://www.irs.gov/publications/p525"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "If you steal property, you must report its FMV in your income in the year you steal it,",
+      "source_ids": [
+        "irs525"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "What If You Steal a UFO?",
+    "hashtags": [
+      "#Comedy",
+      "#Animation"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.42,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 75.5,
+      "local_moving_pct": 74.6,
+      "dead_pct": 24.5,
+      "longest_dead_s": 0.1,
+      "moving_area_pct": 16.0,
+      "composition_change_s": 3.26,
+      "hard_cuts": 3
+    },
+    "duration_s": 16.33,
+    "lufs": -14.0,
+    "size_mb": 5.7
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 75.0,
+    "median_offset_ms": 57
+  }
+}

@@ -1,0 +1,13 @@
+{"ts": "2026-12-14T14:55:01", "event": "episode_valid", "episode": "2026-12-14-steal-a-ufo-01-en", "scenes": 5, "words": 48}
+{"ts": "2026-12-14T14:55:01", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-14T14:55:08", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-14T14:55:08", "event": "voice_pauses", "before_s": 16.0, "after_s": 14.91, "removed_s": 1.09, "longest_gap_s": 0.13}
+{"ts": "2026-12-14T14:55:08", "event": "voice_paced", "raw_s": 16.0, "tight_s": 14.91, "tempo": 1.0, "wps": 3.22}
+{"ts": "2026-12-14T14:55:17", "event": "subtitles_forced", "match": 1.0, "words": 48}
+{"ts": "2026-12-14T14:55:17", "event": "voice_acted", "duration_s": 15.19}
+{"ts": "2026-12-14T14:55:17", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-14T14:55:17", "event": "timeline", "method": "forced", "duration_s": 16.33, "cuts": [2.9, 5.47, 9.67, 13.9]}
+{"ts": "2026-12-14T14:55:18", "event": "sfx_done"}
+{"ts": "2026-12-14T14:55:18", "event": "payoff", "at": [13.9]}
+{"ts": "2026-12-14T15:06:57", "event": "render_done", "seconds": 699.5}
+{"ts": "2026-12-14T15:07:42", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 75.5, "local_moving_pct": 74.6, "dead_pct": 24.5, "longest_dead_s": 0.1, "moving_area_pct": 16.0, "composition_change_s": 3.26, "hard_cuts": 3}, "duration_s": 16.33, "lufs": -14.0, "size_mb": 5.7}
