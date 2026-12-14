@@ -18,7 +18,8 @@ def _ep(cast="secondary"):
     return {"episode_id": "2026-12-15-test", "format": "humor", "exp": {"cast": cast}, "scenes": sc}
 
 
-def test_secondary_ok():
+def test_secondary_ok(monkeypatch):
+    monkeypatch.setattr(experiments, "has_secondary", lambda: True)   # ORYNAX aún no tiene secundario: el motor se prueba igual
     assert experiments._cast_errors(_ep(), "secondary") == []
 
 
