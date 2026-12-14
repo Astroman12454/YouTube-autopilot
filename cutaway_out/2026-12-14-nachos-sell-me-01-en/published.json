@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-14-nachos-sell-me-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b205397348828615c89aae5",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2053988e6f34e58132225e",
+      "cover_s": 2.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2053980dd3df40c0c3d348",
+      "cover_s": 2.5
+    }
+  },
+  "due_at": "2026-12-14T21:58:41.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797280661/mayday/episodes/2026-12-14-nachos-sell-me-01-en/96cac637cbbfdaadfbf7.mp4"
+}
