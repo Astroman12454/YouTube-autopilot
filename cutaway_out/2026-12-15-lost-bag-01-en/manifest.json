@@ -1,0 +1,91 @@
+{
+  "episode_id": "2026-12-15-lost-bag-01-en",
+  "title": "Did an Airline Just Sell Your Suitcase?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.987,
+  "duration_s": 20.63,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.1
+    },
+    {
+      "id": "s2",
+      "start_s": 4.1,
+      "seconds": 3.8
+    },
+    {
+      "id": "s3",
+      "start_s": 7.9,
+      "seconds": 4.3
+    },
+    {
+      "id": "s4",
+      "start_s": 12.2,
+      "seconds": 3.37
+    },
+    {
+      "id": "s5",
+      "start_s": 15.57,
+      "seconds": 5.07
+    }
+  ],
+  "sources": [
+    {
+      "id": "npr",
+      "title": "NPR: Lost luggage, what do the airlines do with it? (24-11-2023)",
+      "url": "https://www.npr.org/2023/11/24/1214841411/luggage-lost-airlines-resale-unclaimed-baggage-alabama"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "the airline spends up to three months trying to get it back to its owner.",
+      "source_ids": [
+        "npr"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "airlines sell it to a store in Alabama, where its contents are sold to the public.",
+      "source_ids": [
+        "npr"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "Did an Airline Just Sell Your Suitcase?",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.65,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 73.1,
+      "local_moving_pct": 73.1,
+      "dead_pct": 26.9,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 13.6,
+      "composition_change_s": 1.58,
+      "hard_cuts": 1
+    },
+    "duration_s": 20.63,
+    "lufs": -14.4,
+    "size_mb": 6.5
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 50.0,
+    "median_offset_ms": 83
+  }
+}
