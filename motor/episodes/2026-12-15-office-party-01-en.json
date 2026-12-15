@@ -1,0 +1,350 @@
+{
+ "episode_id": "2026-12-15-office-party-01-en",
+ "title": "4 Ways Earl Crashed The Office Party",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "club",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "lane": "test",
+ "test_slot": "2026-12-15T13:00:00+01:00",
+ "experiment": "A top list countdown of office party mistakes featuring club music, escalating corporate chaos, and an uninvited raccoon who becomes CEO.",
+ "characters": [],
+ "sources": [],
+ "claims": [],
+ "exp": {
+  "opening": "list_promise",
+  "format": "top_list",
+  "ending": "twist",
+  "fact": "none",
+  "length": "long",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "build",
+  "music": "club",
+  "topic": "everyday_us",
+  "title": "number",
+  "cast": "solo",
+  "upgrade": "none"
+ },
+ "metadata": {
+  "youtube_title": "4 Ways Earl Crashed The Office Party",
+  "hashtags": [
+   "#Comedy",
+   "#Animation"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Here are 4 ways Earl survived an office party he crashed.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_office",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "4 WAYS EARL",
+      "hi": "SURVIVED THE PARTY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.42
+      },
+      "bg": "toon_office",
+      "cam": "dutch"
+     },
+     {
+      "head": "UNINVITED",
+      "hi": "GUEST",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.42
+      },
+      "bg": "toon_office",
+      "cam": "crane",
+      "on": "crashed"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s2",
+   "narration": "Number 4: Wear a stolen lanyard and whisper crazy quarter to strangers. Earl did this and accidentally approved a three million dollar budget.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_boardroom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NUMBER 4:",
+      "hi": "STOLEN LANYARD",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "smug",
+       "x": 0.42
+      },
+      "bg": "toon_boardroom",
+      "cam": "orbit"
+     },
+     {
+      "head": "WHISPER",
+      "hi": "CRAZY QUARTER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.42
+      },
+      "bg": "toon_boardroom",
+      "cam": "track",
+      "on": "whisper"
+     },
+     {
+      "head": "ACCIDENTAL",
+      "hi": "PROMOTION",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_boardroom",
+      "cam": "dutch",
+      "on": "did"
+     },
+     {
+      "head": "APPROVED",
+      "hi": "$3 MILLION BUDGET",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.42
+      },
+      "bg": "toon_boardroom",
+      "cam": "whip",
+      "on": "approved",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s3",
+   "narration": "Number 3: Play Secret Santa without buying a gift. Earl wrapped Linda's own desk stapler, and she cried tears of pure joy.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cubicle",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NUMBER 3:",
+      "hi": "SECRET SANTA",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "wave",
+       "mood": "happy",
+       "x": 0.42
+      },
+      "bg": "toon_cubicle",
+      "cam": "crane"
+     },
+     {
+      "head": "RE-GIFTED HER",
+      "hi": "OWN STAPLER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.42
+      },
+      "bg": "toon_cubicle",
+      "cam": "dutch",
+      "on": "wrapped"
+     },
+     {
+      "head": "SHE CRIED",
+      "hi": "TEARS OF JOY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.42
+      },
+      "bg": "toon_cubicle",
+      "cam": "vertigo",
+      "on": "cried"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s4",
+   "narration": "Number 2: Stay away from the photocopier. Earl sat on the glass, and now four hundred pictures of his face cover the HR wall.",
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_office",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NUMBER 2:",
+      "hi": "AVOID COPIER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.42
+      },
+      "bg": "toon_office",
+      "cam": "spin"
+     },
+     {
+      "head": "SAT ON THE",
+      "hi": "GLASS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_office",
+      "cam": "dutch",
+      "on": "sat"
+     },
+     {
+      "head": "400 COPIES OF",
+      "hi": "HIS FACE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_office",
+      "cam": "whip",
+      "on": "four",
+      "shake": true,
+      "hi_tone": "red"
+     },
+     {
+      "head": "ON THE",
+      "hi": "HR WALL",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.42
+      },
+      "bg": "toon_office",
+      "cam": "track",
+      "on": "cover"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s5",
+   "narration": "Number 1: Never take the microphone during speeches. Earl gave a speech, fired the whole board of directors, and got appointed CEO.",
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_boardroom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NUMBER 1:",
+      "hi": "NO MICROPHONES",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "angry",
+       "x": 0.42
+      },
+      "bg": "toon_boardroom",
+      "cam": "dutch"
+     },
+     {
+      "head": "SPEECH TIME",
+      "hi": "EARL SPEAKS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "smug",
+       "x": 0.42
+      },
+      "bg": "toon_boardroom",
+      "cam": "track",
+      "on": "gave"
+     },
+     {
+      "head": "FIRED THE",
+      "hi": "BOARD",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_boardroom",
+      "cam": "whip",
+      "on": "fired",
+      "shake": true,
+      "hi_tone": "red"
+     },
+     {
+      "head": "EARL IS NOW",
+      "hi": "THE CEO",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.42
+      },
+      "bg": "toon_boardroom",
+      "cam": "crane",
+      "on": "ceo",
+      "reveal": true
+     }
+    ]
+   },
+   "reveal": true,
+   "framing": true
+  }
+ ],
+ "written_by": "gemini/gemini-3.5-flash",
+ "prueba": true,
+ "idea": {
+  "key": "orynax/2026-12-15.json#0",
+  "title": "How to Survive the Office Christmas Party (as a Raccoon)"
+ }
+}
