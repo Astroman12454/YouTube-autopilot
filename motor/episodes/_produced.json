@@ -161,8 +161,27 @@
       "case": "POV: Mom and a dating app fight over Rocco's love life, age 16 to 80 (life story, wedding to a trash lid first); sets: lidwedding, promgym, swipehq, momchurch, ribsdate, porchhome",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "queued",
-      "note": "Producción 18:00 (Claude, automática)"
+      "status": "scheduled",
+      "note": "Producción automática (GitHub) 18:00. QA superado (37.03 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
+      "render_run": 49575673522,
+      "render": {
+        "qa": "passed",
+        "duration_s": 37.03,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 83.3
+      },
+      "scheduled_at": "2026-12-15T18:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-15T16:58:32.000Z",
+        "publish_run": 49575673522
+      }
     },
     {
       "id": "2026-12-15-alien-coach-r2-01-en",
