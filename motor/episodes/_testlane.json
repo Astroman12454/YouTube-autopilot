@@ -12,6 +12,12 @@
     "episode": "2026-12-14-car-wash-god-r2-01-en",
     "why": "el render falló"
    }
+  ],
+  "2026-12-15T13:00:00+01:00": [
+   {
+    "episode": "2026-12-15-office-party-01-en",
+    "why": "revisión visual: Frame 0:23 has two headline/caption text overlays drawn on top of each other ('$3 MILLION BUDGET' in red overlapping blue text), making it unreadable. · (revisado por gemini/gemini-3.5-flash)"
+   }
   ]
  },
  "pubfails": {}

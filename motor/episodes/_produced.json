@@ -124,6 +124,13 @@
           "youtube": "https://www.youtube.com/shorts/GbbTdFC9jCg"
         }
       }
+    },
+    {
+      "id": "2026-12-15-office-party-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: revisión visual: Frame 0:23 has two headline/caption text overlays drawn on top of each other ('$3 MILLION BUDGET' in red overlapping blue text), making it unreadable. · (revisado por gemini/gemini-3.5-flash)"
     }
   ]
 }
