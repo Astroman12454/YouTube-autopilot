@@ -112,8 +112,9 @@ jobs:
           done
           [ -n "$EP" ] && echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT" || true
       - name: Ronda de guion fallida → otra ronda ya (sin esperar al cron, que llega con horas de retraso)
-        # 15-12-2026: Gemini dio 503 (saturado) en la ronda 1 de la prueba de las 17:00 y la ronda 2 dependía del cron
-        if: steps.d.outputs.slot != '' && steps.w.outputs.episode == '' && steps.w.outputs.giveup != 'true'
+        # 15-12-2026: Gemini dio 503 (saturado) en la ronda 1 de la prueba de las 17:00 y la ronda 2 dependía del cron.
+        # Solo si alguna IA estaba saturada (busy): con cuota agotada (429) relanzar a los 90 s quemaba las 4 rondas en 6 min.
+        if: steps.d.outputs.slot != '' && steps.w.outputs.episode == '' && steps.w.outputs.giveup != 'true' && steps.w.outputs.busy == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
