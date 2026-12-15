@@ -1,0 +1,11 @@
+{"ts": "2026-12-15T17:58:15", "event": "episode_valid", "episode": "2026-12-15-door-job-01-en", "scenes": 5, "words": 47}
+{"ts": "2026-12-15T17:58:15", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-15T17:58:23", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-15T17:58:23", "event": "voice_pauses", "before_s": 15.48, "after_s": 14.22, "removed_s": 1.26, "longest_gap_s": 0.14}
+{"ts": "2026-12-15T17:58:23", "event": "voice_paced", "raw_s": 15.48, "tight_s": 14.22, "tempo": 1.0, "wps": 3.31}
+{"ts": "2026-12-15T17:58:31", "event": "subtitles_forced", "match": 0.979, "words": 47}
+{"ts": "2026-12-15T17:58:31", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-15T17:58:31", "event": "timeline", "method": "forced", "duration_s": 15.0, "cuts": [2.47, 5.87, 9.6, 11.83]}
+{"ts": "2026-12-15T17:58:31", "event": "sfx_done", "cam_sfx": false}
+{"ts": "2026-12-15T18:05:57", "event": "render_done", "seconds": 445.7}
+{"ts": "2026-12-15T18:06:32", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 74.4, "local_moving_pct": 74.4, "dead_pct": 25.6, "longest_dead_s": 0.03, "moving_area_pct": 18.4, "composition_change_s": 1.5, "hard_cuts": 2}, "duration_s": 15.0, "lufs": -14.0, "size_mb": 5.8}

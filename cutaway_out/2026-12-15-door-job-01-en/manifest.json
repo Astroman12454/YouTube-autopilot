@@ -1,0 +1,84 @@
+{
+  "episode_id": "2026-12-15-door-job-01-en",
+  "title": "I Held One Door Open and Now I Work at a Hotel",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.979,
+  "duration_s": 15.0,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.47
+    },
+    {
+      "id": "s2",
+      "start_s": 2.47,
+      "seconds": 3.4
+    },
+    {
+      "id": "s3",
+      "start_s": 5.87,
+      "seconds": 3.73
+    },
+    {
+      "id": "s4",
+      "start_s": 9.6,
+      "seconds": 2.23
+    },
+    {
+      "id": "s5",
+      "start_s": 11.83,
+      "seconds": 3.17
+    }
+  ],
+  "sources": [
+    {
+      "id": "vankannel",
+      "title": "Theophilus Van Kannel (Wikipedia) / Philadelphia Inquirer: Van Kannel patents the revolving door",
+      "url": "https://inquirer.com/philly/blogs/TODAY-IN-PHILADELPHIA-HISTORY/Theophilius-Van-Kannel-patents-the-revolving-door.html"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Van Kannel patented his invention (patent no. 387,571) on August 7, 1888.",
+      "source_ids": [
+        "vankannel"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "I Held One Door Open and Now I Work at a Hotel",
+    "hashtags": [
+      "#Comedy",
+      "#Animation"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.28,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 74.4,
+      "local_moving_pct": 74.4,
+      "dead_pct": 25.6,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 18.4,
+      "composition_change_s": 1.5,
+      "hard_cuts": 2
+    },
+    "duration_s": 15.0,
+    "lufs": -14.0,
+    "size_mb": 5.8
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 62
+  }
+}
