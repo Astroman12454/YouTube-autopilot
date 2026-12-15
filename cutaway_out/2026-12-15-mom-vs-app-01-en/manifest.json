@@ -1,0 +1,80 @@
+{
+  "episode_id": "2026-12-15-mom-vs-app-01-en",
+  "title": "POV: Mom and an App Fight Over Rocco's Love Life",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 37.03,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.8
+    },
+    {
+      "id": "s2",
+      "start_s": 3.8,
+      "seconds": 4.67
+    },
+    {
+      "id": "s3",
+      "start_s": 8.47,
+      "seconds": 6.03
+    },
+    {
+      "id": "s4",
+      "start_s": 14.5,
+      "seconds": 5.67
+    },
+    {
+      "id": "s5",
+      "start_s": 20.17,
+      "seconds": 5.7
+    },
+    {
+      "id": "s6",
+      "start_s": 25.87,
+      "seconds": 5.47
+    },
+    {
+      "id": "s7",
+      "start_s": 31.33,
+      "seconds": 5.7
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "POV: Mom and an App Fight Over Rocco's Love Life",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 69.6,
+      "local_moving_pct": 69.6,
+      "dead_pct": 30.4,
+      "longest_dead_s": 0.17,
+      "moving_area_pct": 11.9,
+      "composition_change_s": 2.64,
+      "hard_cuts": 5
+    },
+    "duration_s": 37.03,
+    "lufs": -14.0,
+    "size_mb": 12.1
+  },
+  "audio_sync": {
+    "cuts": 6,
+    "on_beat_pct": 83.3,
+    "median_offset_ms": 38
+  }
+}
