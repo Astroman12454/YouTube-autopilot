@@ -1,0 +1,284 @@
+{
+ "episode_id": "2026-12-15-door-job-01-en",
+ "title": "I Held One Door Open and Now I Work at a Hotel",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "Alt-life time jumps as a petty war, bold-claim opening, hard cut mid-payoff, mystery music, 1888 fact woven in.",
+ "characters": [],
+ "sources": [
+  {
+   "id": "vankannel",
+   "title": "Theophilus Van Kannel (Wikipedia) / Philadelphia Inquirer: Van Kannel patents the revolving door",
+   "url": "https://inquirer.com/philly/blogs/TODAY-IN-PHILADELPHIA-HISTORY/Theophilius-Van-Kannel-patents-the-revolving-door.html"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Van Kannel patented his invention (patent no. 387,571) on August 7, 1888.",
+   "source_ids": [
+    "vankannel"
+   ]
+  }
+ ],
+ "exp": {
+  "opening": "bold_claim",
+  "format": "story",
+  "ending": "hard_cut",
+  "fact": "woven",
+  "length": "short",
+  "pov": "second",
+  "joke": "petty_war",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "alt_life",
+  "title": "i_statement",
+  "cast": "crowd",
+  "upgrade": "cartoon_face",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke"
+ },
+ "metadata": {
+  "youtube_title": "I Held One Door Open and Now I Work at a Hotel",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Hold one door open, and you work here now.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hoteldoor",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "HOLD ONE DOOR",
+      "hi": "YOU WORK HERE NOW",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_hoteldoor",
+      "cam": "whip"
+     },
+     {
+      "head": "DAY 1:",
+      "hi": "DOORMAN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_hoteldoor",
+      "cam": "orbit",
+      "on": "work"
+     }
+    ]
+   },
+   "pace": "fast",
+   "framing": true
+  },
+  {
+   "id": "s2",
+   "narration": "Gerald walked through and never said thanks. That means war.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hoteldoor",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "GERALD:",
+      "hi": "NO THANKS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_hoteldoor",
+      "cam": "dutch",
+      "on": "Gerald",
+      "hi_tone": "red"
+     },
+     {
+      "head": "THAT MEANS",
+      "hi": "WAR",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_hoteldoor",
+      "cam": "track",
+      "on": "war",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "pace": "fast",
+   "framing": true
+  },
+  {
+   "id": "s3",
+   "narration": "He switched to the revolving door, patented in 1888. I locked it.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hotelrevolve",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NEXT DAY:",
+      "hi": "REVOLVING DOOR",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_hotelrevolve",
+      "cam": "crane"
+     },
+     {
+      "head": "PATENTED",
+      "hi": "1888",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_hotelrevolve",
+      "cam": "orbit",
+      "on": "1888"
+     },
+     {
+      "head": "I LOCKED",
+      "hi": "IT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_hotelrevolve",
+      "cam": "spin",
+      "on": "locked",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "pace": "fast",
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "By Tuesday, I had a hat and a union.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hotelunion",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "TUESDAY:",
+      "hi": "A HAT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_hotelunion",
+      "cam": "track",
+      "on": "hat"
+     },
+     {
+      "head": "AND A",
+      "hi": "UNION",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_hotelunion",
+      "cam": "vertigo",
+      "on": "union"
+     }
+    ]
+   },
+   "pace": "fast",
+   "framing": true
+  },
+  {
+   "id": "s5",
+   "narration": "Thirty years later, Gerald finally says, thank",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hotelparty",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YEAR 30:",
+      "hi": "RETIREMENT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "wave",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_hotelparty",
+      "cam": "crane"
+     },
+     {
+      "head": "GERALD:",
+      "hi": "THANK—",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_hotelparty",
+      "cam": "whip",
+      "on": "thank",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "pace": "fast",
+   "framing": true
+  }
+ ],
+ "upgrades": [
+  "cartoon_face"
+ ],
+ "variety_exception": "Luis 13-12-2026: ORYNAX hace solo humor con Rocco, 3 vídeos al día"
+}

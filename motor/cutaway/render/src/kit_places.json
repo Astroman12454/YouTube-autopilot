@@ -10521,6 +10521,326 @@
      -6.5
     ]
    ]
+  },
+  {
+   "name": "hoteldoor",
+   "desc": "hotel entrance at noon: red carpet, canopy, glass doors, luggage cart, taxi",
+   "indoor": false,
+   "ground": "#9a9ea6",
+   "sky": [
+    "#7ab8f0",
+    "#e8f4ff"
+   ],
+   "sign": [
+    "GRAND HOTEL",
+    "#6a1e2a",
+    "#f2d27a"
+   ],
+   "signX": 0,
+   "props": [
+    [
+     "storefront",
+     0,
+     -12.5,
+     0,
+     {
+      "w": 10,
+      "h": 5,
+      "c": "#d8c8a0"
+     }
+    ],
+    [
+     "door",
+     -0.7,
+     -9.3,
+     0,
+     {
+      "c": "#6a8ab0"
+     }
+    ],
+    [
+     "door",
+     0.7,
+     -9.3,
+     0,
+     {
+      "c": "#6a8ab0"
+     }
+    ],
+    [
+     "luggage_cart",
+     3.8,
+     -6.2
+    ],
+    [
+     "plant",
+     -4.2,
+     -6.4
+    ],
+    [
+     "plant",
+     4.8,
+     -9.2
+    ],
+    [
+     "lamp",
+     6.4,
+     -4.6
+    ],
+    [
+     "car",
+     -5.6,
+     -3.6,
+     1.5708,
+     {
+      "c": "#f2c22a"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "hotelrevolve",
+   "desc": "hotel lobby seen from the revolving door: glass drum, marble floor, plants, sofa",
+   "indoor": true,
+   "deep": true,
+   "wall": "#efe4cc",
+   "side": "#e0d2b4",
+   "ceil": "#f8f2e4",
+   "floor": "#d8d0c0",
+   "floorTex": [
+    "check",
+    "#f2ece0",
+    "#b8b0a0"
+   ],
+   "sign": [
+    "REVOLVING DOOR",
+    "#1e3a6a",
+    "#ffffff"
+   ],
+   "props": [
+    [
+     "revolving_door",
+     0,
+     -10.6,
+     0,
+     {}
+    ],
+    [
+     "plant",
+     -5.4,
+     -10.8
+    ],
+    [
+     "plant",
+     5.4,
+     -10.8
+    ],
+    [
+     "sofa",
+     -4.8,
+     -4.4,
+     1.5708,
+     {
+      "c": "#2a4a7a"
+     }
+    ],
+    [
+     "velvet_rope",
+     3.6,
+     -6.6,
+     0,
+     {
+      "w": 3
+     }
+    ],
+    [
+     "luggage_cart",
+     5.0,
+     -3.4
+    ]
+   ]
+  },
+  {
+   "name": "hotelunion",
+   "desc": "doormen union hall: podium, folding chairs of tiny hats, strike banners, coffee urn",
+   "indoor": true,
+   "deep": true,
+   "wall": "#4a5a6a",
+   "side": "#3e4c5a",
+   "ceil": "#2e3640",
+   "floor": "#7a7468",
+   "sign": [
+    "DOORMEN LOCAL 1888",
+    "#f2c22a",
+    "#2a2e36"
+   ],
+   "props": [
+    [
+     "podium",
+     0,
+     -10.6,
+     0,
+     {
+      "text": "STRIKE",
+      "bg": "#8a1e2a"
+     }
+    ],
+    [
+     "menu_board",
+     -3.8,
+     -11.8,
+     0,
+     {
+      "text": [
+       "NO DOOR",
+       "NO PEACE",
+       "TIPS: $0"
+      ]
+     }
+    ],
+    [
+     "menu_board",
+     3.8,
+     -11.8,
+     0,
+     {
+      "text": [
+       "HATS UP",
+       "HANDS OFF",
+       "THE DOOR"
+      ]
+     }
+    ],
+    [
+     "bench",
+     -3.2,
+     -5.4,
+     0,
+     {
+      "w": 2.4
+     }
+    ],
+    [
+     "bench",
+     3.2,
+     -5.4,
+     0,
+     {
+      "w": 2.4
+     }
+    ],
+    [
+     "vending",
+     -5.6,
+     -8.4,
+     1.5708,
+     {
+      "c": "#2a6ad6"
+     }
+    ],
+    [
+     "fans",
+     0,
+     -7.6,
+     0,
+     {
+      "w": 6,
+      "r": 2,
+      "anim": "cheer",
+      "fill": 1,
+      "colors": [
+       "#1e5a8a",
+       "#8a1e2a",
+       "#f2c22a"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "name": "hotelparty",
+   "desc": "retirement party at the hotel door: red carpet, balloons crowd, banner, thirty years later",
+   "indoor": false,
+   "ground": "#a8aab2",
+   "sky": [
+    "#ff9a5a",
+    "#ffe2a8"
+   ],
+   "sign": [
+    "THANK YOU DOORMAN",
+    "#6a1e2a",
+    "#f2d27a"
+   ],
+   "signX": 0,
+   "props": [
+    [
+     "storefront",
+     0,
+     -12.5,
+     0,
+     {
+      "w": 10,
+      "h": 5,
+      "c": "#d8c8a0"
+     }
+    ],
+    [
+     "door",
+     0,
+     -9.3,
+     0,
+     {
+      "c": "#6a8ab0"
+     }
+    ],
+    [
+     "podium",
+     2.6,
+     -6.2,
+     0,
+     {
+      "text": "GERALD",
+      "bg": "#1e3a6a"
+     }
+    ],
+    [
+     "fans",
+     0,
+     -4.2,
+     3.1416,
+     {
+      "w": 8,
+      "r": 2,
+      "anim": "cheer",
+      "fill": 1,
+      "colors": [
+       "#8a1e2a",
+       "#f2c22a",
+       "#1e5a8a"
+      ]
+     }
+    ],
+    [
+     "plant",
+     -5.2,
+     -8.0
+    ],
+    [
+     "lamp",
+     5.6,
+     -6.2
+    ],
+    [
+     "tree",
+     -9.4,
+     -8
+    ],
+    [
+     "tree",
+     9.6,
+     -9
+    ]
+   ]
   }
  ]
 }

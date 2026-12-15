@@ -170,6 +170,9 @@ export const PROPS: Record<string, PropFn> = {
       if (i < n - 1) k.box(w / (n - 1) - 0.08, 0.05, 0.05, 0xb0202a, px + w / (n - 1) / 2, 0.78, 0, 0.02, g); } },
   door(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "door"); k.box(1.2, 2.25, 0.12, 0x2a2e36, 0, 1.125, 0, 0.02, g); k.box(1.0, 2.1, 0.05, C(o, "c", 0x5a5e6a), 0, 1.05, 0.08, 0.02, g); k.box(0.06, 0.25, 0.06, 0xd8dce4, 0.38, 1.05, 0.14, 0.01, g);
     if (o.text) { const l = A.label(k, [o.text], 0.9, 0.32, o.bg ?? "#d6262e", o.fg ?? "#ffffff", 0, 0, 0, 0, true); l.removeFromParent(); l.position.set(0, 1.75, 0.12); g.add(l); } },
+  revolving_door(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "door"); const gl = C(o, "c", 0xbfe6f2); k.cyl(1.2, 1.2, 0.12, 0x3a3e46, 0, 0.06, 0, g, 28); k.cyl(1.25, 1.25, 0.2, 0x3a3e46, 0, 2.3, 0, g, 28); k.cyl(0.07, 0.07, 2.3, 0xb8bcc4, 0, 1.15, 0, g, 10);
+    k.box(2.0, 2.1, 0.05, gl, 0, 1.12, 0, 0.01, g); k.box(0.05, 2.1, 2.0, gl, 0, 1.12, 0, 0.01, g);
+    [-1, 1].forEach((s) => { k.box(0.1, 2.2, 0.1, 0xb8bcc4, s * 1.2, 1.15, 0, 0.01, g); k.box(0.1, 2.2, 0.1, 0xb8bcc4, 0, 1.15, s * 1.2, 0.01, g); k.box(0.04, 2.1, 1.0, gl, s * 1.22, 1.12, 0.62, 0.01, g); k.box(0.04, 2.1, 1.0, gl, s * 1.22, 1.12, -0.62, 0.01, g); }); },
   road_case(A, k, x, z, ry, o) { const n = o.n ?? 2, g = G(k, x, z, ry, "box"); for (let i = 0; i < n; i++) { k.box(1.2, 0.8, 0.7, 0x1d1d22, 0, 0.4 + i * 0.82, 0, 0.03, g); [-0.55, 0.55].forEach((s) => k.box(0.06, 0.82, 0.72, 0xb8bcc4, s, 0.4 + i * 0.82, 0, 0.01, g)); }
     if (o.text) { const l = A.label(k, [o.text], 1.0, 0.25, "#ffffff", "#1d1d22", 0, 0, 0); l.removeFromParent(); l.position.set(0, 0.4, 0.36); g.add(l); } },
   rack(A, k, x, z, ry, o) { const w = o.w ?? 6, h = o.h ?? 5, lv = o.levels ?? 3, g = G(k, x, z, ry, "shelf"); const cs = [0xc89a62, 0xb07a48, 0xe8d8b8, 0x8a6a3a];
