@@ -11,13 +11,13 @@
    },
    "stats": {
     "tiktok": {
-     "views": 186,
-     "likes": 2,
+     "views": 581,
+     "likes": 3,
      "comments": 0,
      "shares": 0,
-     "avg_view_s": 4.18,
-     "avg_view_pct": 14.0,
-     "measured_at": "2026-12-14T07:05",
+     "avg_view_s": 4.92,
+     "avg_view_pct": 16.5,
+     "measured_at": "2026-12-15T02:24",
      "source": "buffer",
      "history": [
       {
@@ -45,16 +45,26 @@
        "shares": 0,
        "avg_view_s": 4.18,
        "avg_view_pct": 14.0
+      },
+      {
+       "at": "2026-12-15T02:24",
+       "views": 581,
+       "likes": 3,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 4.92,
+       "avg_view_pct": 16.5
       }
      ],
      "reach": 0,
-     "engagement_rate": 1.08
+     "engagement_rate": 0.52,
+     "data_at": "2026-12-14T14:41"
     },
     "youtube": {
-     "views": 0,
-     "likes": 0,
-     "comments": 0,
-     "measured_at": "2026-12-14T07:05",
+     "views": 1120,
+     "likes": 15,
+     "comments": 1,
+     "measured_at": "2026-12-15T02:24",
      "source": "buffer",
      "history": [
       {
@@ -74,12 +84,201 @@
        "views": 0,
        "likes": 0,
        "comments": 0
+      },
+      {
+       "at": "2026-12-15T02:24",
+       "views": 1120,
+       "likes": 15,
+       "comments": 1
       }
      ],
-     "engagement_rate": 0.0
+     "engagement_rate": 1.43,
+     "data_at": "2026-12-14T21:45"
+    },
+    "instagram": {
+     "views": 141,
+     "likes": 2,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "reach": 119,
+     "engagement_rate": 1.68,
+     "avg_view_s": 8.57,
+     "avg_view_pct": 28.7,
+     "data_at": "2026-12-14T14:17",
+     "measured_at": "2026-12-15T02:24",
+     "source": "buffer",
+     "history": [
+      {
+       "at": "2026-12-15T02:24",
+       "views": 141,
+       "likes": 2,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "avg_view_s": 8.57,
+       "avg_view_pct": 28.7
+      }
+     ]
     }
    },
    "autopsy": "PROVISIONAL (primer vídeo de Rocco, sin mediana propia). TikTok 186 visitas y 14 % visto (4,2 s); YouTube e Instagram aún sin dato. Lo que se ve: el fotograma 0 salía sin Rocco ni titular (corregido hoy); el cubo, que es el chiste, se ve diminuto en un borde en el primer segundo; de 16 a 28 s es el mismo plano de la acera."
+  },
+  {
+   "id": "2026-12-14-nachos-sell-me-01-en",
+   "published_at": "2026-12-14T21:58",
+   "links": {
+    "instagram": "https://www.instagram.com/reel/Dg8eVPIh6z8/",
+    "tiktok": "https://tiktok.com/@orynaxx/video/7719282576006925607",
+    "youtube": "https://www.youtube.com/shorts/GbbTdFC9jCg"
+   },
+   "stats": {
+    "tiktok": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "reach": 0,
+     "engagement_rate": 0.0,
+     "avg_view_s": 0.0,
+     "avg_view_pct": 0.0,
+     "data_at": "2026-12-14T20:37",
+     "measured_at": "2026-12-15T02:24",
+     "source": "buffer",
+     "history": [
+      {
+       "at": "2026-12-15T02:24",
+       "views": 0,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 0.0,
+       "avg_view_pct": 0.0
+      }
+     ]
+    },
+    "youtube": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "engagement_rate": 0.0,
+     "data_at": "2026-12-14T22:00",
+     "measured_at": "2026-12-15T02:24",
+     "source": "buffer",
+     "history": [
+      {
+       "at": "2026-12-15T02:24",
+       "views": 0,
+       "likes": 0,
+       "comments": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-12-14-snow-robot-war-01-en",
+   "published_at": "2026-12-14T19:28",
+   "links": {
+    "instagram": "https://www.instagram.com/reel/Dg8NMvYBHY8/",
+    "tiktok": "https://tiktok.com/@orynaxx/video/7719244003543207201",
+    "youtube": "https://www.youtube.com/shorts/wW3rNJkVeyU"
+   },
+   "stats": {
+    "tiktok": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "reach": 0,
+     "engagement_rate": 0.0,
+     "avg_view_s": 0.0,
+     "avg_view_pct": 0.0,
+     "data_at": "2026-12-14T18:19",
+     "measured_at": "2026-12-15T02:24",
+     "source": "buffer",
+     "history": [
+      {
+       "at": "2026-12-15T02:24",
+       "views": 0,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 0.0,
+       "avg_view_pct": 0.0
+      }
+     ]
+    },
+    "youtube": {
+     "views": 474,
+     "likes": 4,
+     "comments": 0,
+     "engagement_rate": 0.84,
+     "data_at": "2026-12-14T21:45",
+     "measured_at": "2026-12-15T02:24",
+     "source": "buffer",
+     "history": [
+      {
+       "at": "2026-12-15T02:24",
+       "views": 474,
+       "likes": 4,
+       "comments": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "2026-12-14-steal-a-ufo-01-en",
+   "published_at": "2026-12-14T16:58",
+   "links": {
+    "instagram": "https://www.instagram.com/reel/Dg7795xvdqG/",
+    "tiktok": "https://tiktok.com/@orynaxx/video/7719205135854980385",
+    "youtube": "https://www.youtube.com/shorts/4-JQuriqNno"
+   },
+   "stats": {
+    "tiktok": {
+     "views": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "reach": 0,
+     "engagement_rate": 0.0,
+     "avg_view_s": 0.0,
+     "avg_view_pct": 0.0,
+     "data_at": "2026-12-14T15:09",
+     "measured_at": "2026-12-15T02:24",
+     "source": "buffer",
+     "history": [
+      {
+       "at": "2026-12-15T02:24",
+       "views": 0,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "avg_view_s": 0.0,
+       "avg_view_pct": 0.0
+      }
+     ]
+    },
+    "youtube": {
+     "views": 405,
+     "likes": 5,
+     "comments": 0,
+     "engagement_rate": 1.23,
+     "data_at": "2026-12-14T21:45",
+     "measured_at": "2026-12-15T02:24",
+     "source": "buffer",
+     "history": [
+      {
+       "at": "2026-12-15T02:24",
+       "views": 405,
+       "likes": 5,
+       "comments": 0
+      }
+     ]
+    }
+   }
   }
  ]
 }
