@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-15-lost-bag-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b21aadf86bbc70fbb3df5d5",
+      "cover_s": 1.65
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b21aae01392dd0f2a7e2473",
+      "cover_s": 1.65
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b21aae08d48d31854045433",
+      "cover_s": 1.65
+    }
+  },
+  "due_at": "2026-12-15T21:59:21.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797368541/mayday/episodes/2026-12-15-lost-bag-01-en/e3c1944f712bde297eef.mp4"
+}
