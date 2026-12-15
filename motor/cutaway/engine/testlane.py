@@ -434,6 +434,21 @@ def autofix(ep: dict, rel: dict) -> None:
     faces = [b for b in beats if b.get("cam") == "face"]
     for b in (faces if xp.get("camera") == "normal" else faces[max(1, len(beats) // 3):]):
         b["cam"] = "orbit"
+    # 15-12-2026 (Rocco 17:00): la IA metió caricaturas sin el visto bueno del canal y se pasó de la banda de palabras.
+    from .validate import _caricatures_ok
+    if not _caricatures_ok():   # sin aprobación del canal, fuera los extras (solo decoran: no tocan el guion)
+        for b in beats:
+            b.pop("extras", None)
+    if xp.get("length"):   # la duración se apunta por lo que de verdad tiene el guion (se mide lo publicado, no lo planeado)
+        from . import experiments
+        n = len(" ".join(str(sc.get("narration", "")) for sc in scs).split())
+        opts = (experiments.bank().get("length") or {}).get("options") or {}
+        lo, hi = (opts.get(xp["length"]) or {}).get("words") or (0, 10**6)
+        if not lo <= n <= hi:
+            fit = [k for k, o in opts.items() if o.get("words") and o["words"][0] <= n <= o["words"][1]
+                   and o.get("ready", True) and not o.get("retired")]
+            if fit:
+                xp["length"] = fit[0]
     x = str(ep.get("experiment") or "").strip()
     if len(x) > 140:
         ep["experiment"] = x[:137].rstrip() + "…"
