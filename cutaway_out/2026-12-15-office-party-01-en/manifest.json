@@ -1,0 +1,70 @@
+{
+  "episode_id": "2026-12-15-office-party-01-en",
+  "title": "4 Ways Earl Crashed The Office Party",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.951,
+  "duration_s": 31.93,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.4
+    },
+    {
+      "id": "s2",
+      "start_s": 3.4,
+      "seconds": 7.4
+    },
+    {
+      "id": "s3",
+      "start_s": 10.8,
+      "seconds": 7.0
+    },
+    {
+      "id": "s4",
+      "start_s": 17.8,
+      "seconds": 6.83
+    },
+    {
+      "id": "s5",
+      "start_s": 24.63,
+      "seconds": 7.3
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "4 Ways Earl Crashed The Office Party",
+    "hashtags": [
+      "#Comedy",
+      "#Animation"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 77.6,
+      "local_moving_pct": 77.5,
+      "dead_pct": 22.4,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 17.4,
+      "composition_change_s": 4.56,
+      "hard_cuts": 4
+    },
+    "duration_s": 31.93,
+    "lufs": -14.0,
+    "size_mb": 10.6
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 38
+  }
+}
