@@ -9703,8 +9703,824 @@
     ]
    ]
   },
-    {"name": "nachostand", "desc": "stadium nacho stand: counter, price menu boards, cheese vats, line of fans", "indoor": true, "deep": true, "wall": "#8a2a22", "side": "#6e201a", "ceil": "#2a2a30", "floor": "#8a8e96", "light": ["#fff4e0", "#f0e4d8", "#6a5e5a", 1.8], "sign": ["NACHO KING", "#ffd23a", "#8a2a22"], "props": [["counter", 0, -10.5, 0, {"w": 6, "c": "#ffd23a", "top": "#f2f2ee", "register": true}], ["nachos", -1.6, -10.4], ["nachos", 1.2, -10.4], ["menu_board", -3.6, -11.9, 0, {"text": ["NACHOS $19", "CHEESE $6", "NAPKIN $2"]}], ["menu_board", 3.6, -11.9, 0, {"text": ["WATER $9", "ICE $4", "SMILE $3"]}], ["fans", 5.4, -5.5, -1.5708, {"w": 5, "r": 1, "anim": "idle", "fill": 1}], ["vending", -5.4, -8, 1.5708, {"c": "#ffd23a"}], ["trash_can", -5.4, -3.4, 0, {"c": "#3a3e46"}]]},
-    {"name": "nachomaze", "desc": "endless stadium concourse: identical doors all marked section 112", "indoor": true, "deep": true, "wall": "#7a8290", "side": "#6a7280", "ceil": "#4a4e58", "floor": "#5a5e66", "light": ["#f4f8ff", "#c8d0dc", "#5a5e66", 1.6], "sign": ["SECTION 112 →", "#2a6ad6", "#ffffff"], "props": [["door", -4, -11.9, 0, {"text": "SEC 112"}], ["door", 0, -11.9, 0, {"text": "SEC 112"}], ["door", 4, -11.9, 0, {"text": "SEC 112"}], ["door", -5.9, -8, 1.5708, {"text": "SEC 112"}], ["door", 5.9, -8, -1.5708, {"text": "SEC 112"}], ["door", -5.9, -4, 1.5708, {"text": "SEC 112"}], ["door", 5.9, -4, -1.5708, {"text": "SEC 112"}], ["trash_can", -2, -11.2, 0, {"c": "#3a3e46"}]]},
-    {"name": "nachomenu", "desc": "nacho stand with a new menu item: the raccoon nachos; customer waiting", "indoor": true, "deep": true, "wall": "#1d2a4a", "side": "#18223c", "ceil": "#14161c", "floor": "#c8a878", "light": ["#fff4e0", "#e8eef6", "#5a5a6a", 1.9], "sign": ["NEW ON THE MENU", "#d6262e", "#ffffff"], "props": [["counter", 0, -10.5, 0, {"w": 5, "c": "#d6262e", "top": "#ffd23a", "register": true}], ["nachos", -1.2, -10.4], ["nachos", 0.3, -10.4], ["menu_board", 0, -11.9, 0, {"text": ["RACCOON", "NACHOS", "$19"]}], ["menu_board", -3.8, -11.9, 0, {"text": ["EXTRA", "CHEESE $6"]}], ["figure", 1.7, -7.5, -0.3, {"c": "#2a6ad6"}], ["fans", -5.4, -5.5, 1.5708, {"w": 5, "r": 1, "anim": "phones", "fill": 1}]]}
-  ]
+  {
+   "name": "nachostand",
+   "desc": "stadium nacho stand: counter, price menu boards, cheese vats, line of fans",
+   "indoor": true,
+   "deep": true,
+   "wall": "#8a2a22",
+   "side": "#6e201a",
+   "ceil": "#2a2a30",
+   "floor": "#8a8e96",
+   "light": [
+    "#fff4e0",
+    "#f0e4d8",
+    "#6a5e5a",
+    1.8
+   ],
+   "sign": [
+    "NACHO KING",
+    "#ffd23a",
+    "#8a2a22"
+   ],
+   "props": [
+    [
+     "counter",
+     0,
+     -10.5,
+     0,
+     {
+      "w": 6,
+      "c": "#ffd23a",
+      "top": "#f2f2ee",
+      "register": true
+     }
+    ],
+    [
+     "nachos",
+     -1.6,
+     -10.4
+    ],
+    [
+     "nachos",
+     1.2,
+     -10.4
+    ],
+    [
+     "menu_board",
+     -3.6,
+     -11.9,
+     0,
+     {
+      "text": [
+       "NACHOS $19",
+       "CHEESE $6",
+       "NAPKIN $2"
+      ]
+     }
+    ],
+    [
+     "menu_board",
+     3.6,
+     -11.9,
+     0,
+     {
+      "text": [
+       "WATER $9",
+       "ICE $4",
+       "SMILE $3"
+      ]
+     }
+    ],
+    [
+     "fans",
+     5.4,
+     -5.5,
+     -1.5708,
+     {
+      "w": 5,
+      "r": 1,
+      "anim": "idle",
+      "fill": 1
+     }
+    ],
+    [
+     "vending",
+     -5.4,
+     -8,
+     1.5708,
+     {
+      "c": "#ffd23a"
+     }
+    ],
+    [
+     "trash_can",
+     -5.4,
+     -3.4,
+     0,
+     {
+      "c": "#3a3e46"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "nachomaze",
+   "desc": "endless stadium concourse: identical doors all marked section 112",
+   "indoor": true,
+   "deep": true,
+   "wall": "#7a8290",
+   "side": "#6a7280",
+   "ceil": "#4a4e58",
+   "floor": "#5a5e66",
+   "light": [
+    "#f4f8ff",
+    "#c8d0dc",
+    "#5a5e66",
+    1.6
+   ],
+   "sign": [
+    "SECTION 112 →",
+    "#2a6ad6",
+    "#ffffff"
+   ],
+   "props": [
+    [
+     "door",
+     -4,
+     -11.9,
+     0,
+     {
+      "text": "SEC 112"
+     }
+    ],
+    [
+     "door",
+     0,
+     -11.9,
+     0,
+     {
+      "text": "SEC 112"
+     }
+    ],
+    [
+     "door",
+     4,
+     -11.9,
+     0,
+     {
+      "text": "SEC 112"
+     }
+    ],
+    [
+     "door",
+     -5.9,
+     -8,
+     1.5708,
+     {
+      "text": "SEC 112"
+     }
+    ],
+    [
+     "door",
+     5.9,
+     -8,
+     -1.5708,
+     {
+      "text": "SEC 112"
+     }
+    ],
+    [
+     "door",
+     -5.9,
+     -4,
+     1.5708,
+     {
+      "text": "SEC 112"
+     }
+    ],
+    [
+     "door",
+     5.9,
+     -4,
+     -1.5708,
+     {
+      "text": "SEC 112"
+     }
+    ],
+    [
+     "trash_can",
+     -2,
+     -11.2,
+     0,
+     {
+      "c": "#3a3e46"
+     }
+    ]
+   ]
+  },
+  {
+   "name": "nachomenu",
+   "desc": "nacho stand with a new menu item: the raccoon nachos; customer waiting",
+   "indoor": true,
+   "deep": true,
+   "wall": "#1d2a4a",
+   "side": "#18223c",
+   "ceil": "#14161c",
+   "floor": "#c8a878",
+   "light": [
+    "#fff4e0",
+    "#e8eef6",
+    "#5a5a6a",
+    1.9
+   ],
+   "sign": [
+    "NEW ON THE MENU",
+    "#d6262e",
+    "#ffffff"
+   ],
+   "props": [
+    [
+     "counter",
+     0,
+     -10.5,
+     0,
+     {
+      "w": 5,
+      "c": "#d6262e",
+      "top": "#ffd23a",
+      "register": true
+     }
+    ],
+    [
+     "nachos",
+     -1.2,
+     -10.4
+    ],
+    [
+     "nachos",
+     0.3,
+     -10.4
+    ],
+    [
+     "menu_board",
+     0,
+     -11.9,
+     0,
+     {
+      "text": [
+       "RACCOON",
+       "NACHOS",
+       "$19"
+      ]
+     }
+    ],
+    [
+     "menu_board",
+     -3.8,
+     -11.9,
+     0,
+     {
+      "text": [
+       "EXTRA",
+       "CHEESE $6"
+      ]
+     }
+    ],
+    [
+     "figure",
+     1.7,
+     -7.5,
+     -0.3,
+     {
+      "c": "#2a6ad6"
+     }
+    ],
+    [
+     "fans",
+     -5.4,
+     -5.5,
+     1.5708,
+     {
+      "w": 5,
+      "r": 1,
+      "anim": "phones",
+      "fill": 1
+     }
+    ]
+   ]
+  },
+  {
+   "name": "lidwedding",
+   "desc": "junkyard wedding: trash-can pews, dumpster altar, heart arch, balloons",
+   "indoor": true,
+   "deep": true,
+   "wall": "#f4eadc",
+   "side": "#e8dccb",
+   "floor": "#9a9a92",
+   "floorTex": [
+    "planks",
+    "#9a9a92",
+    "#8a8a82"
+   ],
+   "sign": [
+    "JUST MARRIED",
+    "#ff4a7a",
+    "#ffffff"
+   ],
+   "props": [
+    [
+     "dumpster",
+     0,
+     -11.0,
+     0,
+     {
+      "c": "#d8d8d0"
+     }
+    ],
+    [
+     "heart",
+     0,
+     -9,
+     0,
+     {
+      "y": 3.4
+     }
+    ],
+    [
+     "trash_can",
+     -3.2,
+     -7.5,
+     0,
+     {
+      "c": "#d8d8d0"
+     }
+    ],
+    [
+     "trash_can",
+     -2.2,
+     -7.5,
+     0,
+     {
+      "c": "#ff9ac8"
+     }
+    ],
+    [
+     "trash_can",
+     2.2,
+     -7.5,
+     0,
+     {
+      "c": "#ff9ac8"
+     }
+    ],
+    [
+     "trash_can",
+     3.2,
+     -7.5,
+     0,
+     {
+      "c": "#d8d8d0"
+     }
+    ],
+    [
+     "fans",
+     0,
+     -5.2,
+     0,
+     {
+      "w": 8,
+      "r": 2,
+      "anim": "cheer"
+     }
+    ],
+    [
+     "piano",
+     -5.4,
+     -10.4,
+     0.5
+    ]
+   ],
+   "signY": 2.3
+  },
+  {
+   "name": "promgym",
+   "desc": "high-school prom in the gym: balloons arch, hoops, disco ball, bleachers, punch table",
+   "indoor": true,
+   "deep": true,
+   "wall": "#2a2a5a",
+   "side": "#34346a",
+   "ceil": "#14142c",
+   "floor": "#c8a068",
+   "floorTex": [
+    "planks",
+    "#c8a068",
+    "#b89058"
+   ],
+   "light": [
+    "#d8a8ff",
+    "#5a4a8a",
+    "#2a2040",
+    1.7
+   ],
+   "sign": [
+    "PROM NIGHT",
+    "#ffd23a",
+    "#2a2a5a"
+   ],
+   "props": [
+    [
+     "hoop",
+     -6.6,
+     -11.4
+    ],
+    [
+     "hoop",
+     6.6,
+     -11.4
+    ],
+    [
+     "bleachers",
+     0,
+     -9.5,
+     0,
+     {
+      "w": 9,
+      "r": 3
+     }
+    ],
+    [
+     "disco_ball",
+     0,
+     -6.5,
+     0,
+     {
+      "y": 3.9,
+      "ceil": 5
+     }
+    ],
+    [
+     "dining",
+     -5.2,
+     -4.8,
+     0,
+     {
+      "w": 1.4,
+      "c": "#ffffff"
+     }
+    ],
+    [
+     "fans",
+     0,
+     -6.2,
+     0,
+     {
+      "w": 8,
+      "r": 2,
+      "anim": "idle"
+     }
+    ],
+    [
+     "speaker_stack",
+     -5.5,
+     -9,
+     0.4,
+     {
+      "n": 3
+     }
+    ]
+   ]
+  },
+  {
+   "name": "swipehq",
+   "desc": "dating-app headquarters: wall of giant swipe screens, server racks, beanbags, neon logo",
+   "indoor": true,
+   "deep": true,
+   "wall": "#1d1a2e",
+   "side": "#2a2540",
+   "ceil": "#0e0c18",
+   "floor": "#2a2a34",
+   "light": [
+    "#ff9ad8",
+    "#5a4a8a",
+    "#2a2040",
+    1.7
+   ],
+   "sign": [
+    "SWIPR",
+    "#ff3a8a",
+    "#ffffff"
+   ],
+   "props": [
+    [
+     "big_screen",
+     0,
+     -11.7,
+     0,
+     {
+      "w": 6,
+      "h": 2.6,
+      "y": 3.0
+     }
+    ],
+    [
+     "server_rack",
+     -5,
+     -9,
+     0.4,
+     {
+      "n": 2
+     }
+    ],
+    [
+     "server_rack",
+     5,
+     -9,
+     -0.4,
+     {
+      "n": 2
+     }
+    ],
+    [
+     "desk_pc",
+     -2.8,
+     -8
+    ],
+    [
+     "desk_pc",
+     2.8,
+     -8
+    ],
+    [
+     "neon",
+     -4.6,
+     -11.8,
+     0,
+     {
+      "text": "MATCH",
+      "w": 1.8,
+      "h": 0.6,
+      "y": 3.2,
+      "fg": "#ff3a8a",
+      "focus": false
+     }
+    ],
+    [
+     "neon",
+     4.6,
+     -11.8,
+     0,
+     {
+      "text": "99%",
+      "w": 1.4,
+      "h": 0.6,
+      "y": 3.2,
+      "fg": "#3ad0ff",
+      "focus": false
+     }
+    ],
+    [
+     "vending",
+     5.4,
+     -3,
+     -1.5708
+    ]
+   ]
+  },
+  {
+   "name": "momchurch",
+   "desc": "church hall booked by Mom: pews, altar, giant cake, buffet, banner",
+   "indoor": true,
+   "deep": true,
+   "wall": "#fff0dc",
+   "side": "#f2e0c4",
+   "ceil": "#d8c8a8",
+   "floor": "#c89a6a",
+   "floorTex": [
+    "planks",
+    "#c89a6a",
+    "#b88a5a"
+   ],
+   "ceilH": 6.0,
+   "props": [
+    [
+     "stage",
+     0,
+     -10.8,
+     0,
+     {
+      "w": 6,
+      "d": 2.2,
+      "h": 0.4,
+      "curtain": false,
+      "c": "#8a5a34"
+     }
+    ],
+    [
+     "podium",
+     0,
+     -9.2,
+     0,
+     {
+      "text": "DAVE"
+     }
+    ],
+    [
+     "display_case",
+     -4.4,
+     -9.2,
+     0,
+     {
+      "w": 2
+     }
+    ],
+    [
+     "pew",
+     -2.8,
+     -6.4
+    ],
+    [
+     "pew",
+     2.8,
+     -6.4
+    ],
+    [
+     "pew",
+     -2.8,
+     -4.6
+    ],
+    [
+     "pew",
+     2.8,
+     -4.6
+    ],
+    [
+     "dining",
+     5.2,
+     -9,
+     0,
+     {
+      "w": 2.4,
+      "c": "#ffffff"
+     }
+    ],
+    [
+     "plant",
+     -5.6,
+     -3
+    ]
+   ]
+  },
+  {
+   "name": "ribsdate",
+   "desc": "candlelit rib shack date: dining tables, neon sign, string hearts, jukebox",
+   "indoor": true,
+   "deep": true,
+   "wall": "#4a1a1a",
+   "side": "#5a2420",
+   "ceil": "#240c0c",
+   "floor": "#3a2418",
+   "floorTex": [
+    "planks",
+    "#3a2418",
+    "#2e1c12"
+   ],
+   "light": [
+    "#ffb070",
+    "#8a4a3a",
+    "#3a2018",
+    1.6
+   ],
+   "sign": [
+    "RIBS & ROMANCE",
+    "#ff4a4a",
+    "#fff0d0"
+   ],
+   "props": [
+    [
+     "dining",
+     -3.2,
+     -7,
+     0,
+     {
+      "w": 1.4,
+      "c": "#ffffff"
+     }
+    ],
+    [
+     "dining",
+     3.2,
+     -7,
+     0,
+     {
+      "w": 1.4,
+      "c": "#ffffff"
+     }
+    ],
+    [
+     "dining",
+     0,
+     -9.5,
+     0,
+     {
+      "w": 1.6,
+      "c": "#e8d0b0"
+     }
+    ],
+    [
+     "booth",
+     -5,
+     -4.5,
+     1.5708
+    ],
+    [
+     "booth",
+     5,
+     -4.5,
+     -1.5708
+    ],
+    [
+     "counter",
+     0,
+     -11.4,
+     0,
+     {
+      "w": 6,
+      "c": "#6a3a24",
+      "top": "#d8c0a0"
+     }
+    ],
+    [
+     "heart",
+     -2,
+     -9,
+     0,
+     {
+      "y": 3.0
+     }
+    ],
+    [
+     "heart",
+     2.4,
+     -8.5,
+     0,
+     {
+      "y": 3.4
+     }
+    ]
+   ]
+  },
+  {
+   "name": "porchhome",
+   "desc": "retirement porch at sunset: rocking chairs, lawn, picket fence, mailbox",
+   "indoor": false,
+   "ground": "#8ac860",
+   "sky": [
+    "#ff9a5a",
+    "#ffe2a8"
+   ],
+   "sign": [
+    "SUNSET VILLAGE",
+    "#3a6a4a",
+    "#ffffff"
+   ],
+   "signX": -4.2,
+   "props": [
+    [
+     "house",
+     0,
+     -12.2,
+     0,
+     {}
+    ],
+    [
+     "fence",
+     0,
+     -5.4,
+     0,
+     {
+      "w": 14
+     }
+    ],
+    [
+     "mailbox",
+     5.0,
+     -4.6
+    ],
+    [
+     "bench",
+     -2.2,
+     -7.4,
+     0,
+     {
+      "w": 1.8
+     }
+    ],
+    [
+     "bench",
+     2.2,
+     -7.4,
+     0,
+     {
+      "w": 1.8
+     }
+    ],
+    [
+     "tree",
+     -6,
+     -9
+    ],
+    [
+     "tree",
+     6.4,
+     -10
+    ],
+    [
+     "flag",
+     5.4,
+     -6.5
+    ]
+   ]
+  }
+ ]
 }

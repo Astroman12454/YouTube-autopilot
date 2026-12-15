@@ -1,0 +1,406 @@
+{
+ "episode_id": "2026-12-15-mom-vs-app-01-en",
+ "title": "POV: Mom and an App Fight Over Rocco's Love Life",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "club",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "Whole life as Mom vs dating app tug-of-war; wedding climax first, club music, callback end.",
+ "characters": [],
+ "sources": [],
+ "claims": [],
+ "exp": {
+  "opening": "climax_first",
+  "format": "life_story",
+  "ending": "callback",
+  "fact": "none",
+  "length": "long",
+  "pov": "third",
+  "joke": "two_sides",
+  "pace": "beat_pause",
+  "music": "club",
+  "topic": "romance",
+  "title": "pov",
+  "cast": "solo",
+  "upgrade": "rim_light",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke"
+ },
+ "metadata": {
+  "youtube_title": "POV: Mom and an App Fight Over Rocco's Love Life",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "At fifty, Rocco is marrying a trash lid, and everyone objects.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lidwedding",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 50:",
+      "hi": "THE WEDDING",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_lidwedding",
+      "cam": "whip",
+      "hi_tone": "red"
+     },
+     {
+      "on": "objects",
+      "head": "EVERYONE",
+      "hi": "OBJECTS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_lidwedding",
+      "cam": "orbit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Rewind. At sixteen, Mom picks his prom date, Brenda, who arrives with her own mother.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_promgym",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 16:",
+      "hi": "MOM'S PICK",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_promgym",
+      "cam": "track"
+     },
+     {
+      "on": "Brenda",
+      "head": "PROM DATE",
+      "hi": "PLUS HER MOM",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_promgym",
+      "cam": "dutch",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "At twenty-two, the app picks his match, a possum who is ninety-nine percent compatible and one hundred percent possum.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_swipehq",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 22:",
+      "hi": "THE APP'S PICK",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_swipehq",
+      "cam": "orbit"
+     },
+     {
+      "on": "match",
+      "head": "ONE APP",
+      "hi": "ONE MATCH",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_swipehq",
+      "cam": "track"
+     },
+     {
+      "on": "possum",
+      "head": "99% MATCH",
+      "hi": "100% POSSUM",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_swipehq",
+      "cam": "spin",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s4",
+   "narration": "At thirty, Mom books the church, the caterer, and a priest named Dave, before Rocco has even met anyone.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_momchurch",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 30:",
+      "hi": "MOM BOOKS EVERYTHING",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "angry",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_momchurch",
+      "cam": "crane"
+     },
+     {
+      "on": "caterer",
+      "head": "CHURCH",
+      "hi": "AND CATERER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_momchurch",
+      "cam": "vertigo"
+     },
+     {
+      "on": "priest",
+      "head": "DAVE",
+      "hi": "IS HERE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_momchurch",
+      "cam": "vertigo",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "At thirty-five, the app finds his soulmate: a trash lid. Ninety-nine percent match, and she never interrupts.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ribsdate",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 35:",
+      "hi": "SOULMATE FOUND",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_ribsdate",
+      "cam": "track"
+     },
+     {
+      "on": "Ninety-nine",
+      "head": "99% MATCH",
+      "hi": "NO PERSONALITY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "smug",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_ribsdate",
+      "cam": "orbit"
+     },
+     {
+      "on": "never",
+      "head": "NEVER",
+      "hi": "INTERRUPTS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "smug",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_ribsdate",
+      "cam": "whip",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s6",
+   "narration": "At fifty, Mom and the app fight over the seating chart so long that the lid runs off with the DJ.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lidwedding",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 50:",
+      "hi": "SEATING WAR",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_lidwedding",
+      "cam": "dutch"
+     },
+     {
+      "on": "fight",
+      "head": "MOM VS APP",
+      "hi": "ABOUT SEATS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "angry",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_lidwedding",
+      "cam": "track"
+     },
+     {
+      "on": "lid",
+      "head": "THE LID",
+      "hi": "RUNS OFF",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_lidwedding",
+      "cam": "spin",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s7",
+   "narration": "At eighty, Rocco finally says I do to himself, and Mom and the app both object.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_porchhome",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 80:",
+      "hi": "FINALLY SINGLE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_porchhome",
+      "cam": "crane"
+     },
+     {
+      "on": "finally",
+      "head": "SAYS I DO",
+      "hi": "TO HIMSELF",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_porchhome",
+      "cam": "track"
+     },
+     {
+      "on": "Mom",
+      "head": "I DO",
+      "hi": "MOM + APP OBJECT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_porchhome",
+      "cam": "orbit",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "pace": "fast",
+   "reveal": true
+  }
+ ],
+ "upgrades": [
+  "rim_light"
+ ],
+ "variety_exception": "Luis 13-12-2026: ORYNAX hace solo humor con Rocco, 3 vídeos al día"
+}
