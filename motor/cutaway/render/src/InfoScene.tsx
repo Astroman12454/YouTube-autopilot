@@ -226,7 +226,12 @@ const Headline: React.FC<{ b: InfoBeat; tag?: string; bt: number; out: number; l
   const rows = pre.length + head.length + hi.length;
   const cap = rows >= 3 ? 290 / rows : Infinity;
   let i = 0;
+  // velo oscuro detrás del titular (15-12-2026: la revisión rechazó 2 pruebas de Rocco por titulares encima de rótulos del escenario 3D,
+  // «DEPARTMENT OF MOTOR VEHICLES», «BURGER BARN»): el titular se lee siempre, sin tapar al personaje (acaba antes de su cabeza)
+  const veil = !light && rows ? <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 380 + rows * 120,
+    background: "linear-gradient(180deg, rgba(10,12,18,.0) 0%, rgba(10,12,18,.55) 22%, rgba(10,12,18,.5) 62%, rgba(10,12,18,0) 100%)" }} /> : null;
   return <div style={{ position: "absolute", inset: 0, opacity: out }}>
+    {veil}
     {tag ? <div style={{ position: "absolute", top: 268, width: "100%", display: "flex", justifyContent: "center" }}>
       <div style={{ ...FONT, fontWeight: 800, fontSize: 30, color: "#111", background: "#ffcf3a", borderRadius: 40, padding: "8px 30px", letterSpacing: 2,
         transform: `scale(${0.85 + 0.15 * pill})`, boxShadow: "0 4px 16px rgba(0,0,0,.35)" }}>{tag.toUpperCase()}</div>

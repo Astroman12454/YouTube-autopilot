@@ -208,3 +208,10 @@ def test_autofix_applies_plan_fields_without_touching_the_script():
     assert ep["music"] == "club" and ep["captions_style"] == "word" and ep["frame"] == "rec"
     assert sum(b.get("cam") == "face" for s in ep["scenes"] for b in s["visual"]["beats"]) == 4   # 12 beats → máx. 4
     assert all(s["narration"] == "x" for s in ep["scenes"])
+
+
+def test_autofix_drops_repeated_second_headline_line():
+    ep = {"exp": {}, "scenes": [{"visual": {"beats": [{"head": "WHAT IF", "hi": "WHAT IF"}, {"head": "UNPAID CHEESE", "hi": "CHEESE"}, {"head": "AGE 25", "hi": "PATIO LIFE"}]}}]}
+    T.autofix(ep, {})
+    bs = ep["scenes"][0]["visual"]["beats"]
+    assert "hi" not in bs[0] and "hi" not in bs[1] and bs[2]["hi"] == "PATIO LIFE"

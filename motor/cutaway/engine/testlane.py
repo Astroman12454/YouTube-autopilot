@@ -427,6 +427,10 @@ def autofix(ep: dict, rel: dict) -> None:
     if xp.get("frame") == "rec": ep["frame"] = "rec"
     elif xp.get("frame") == "none": ep.pop("frame", None)
     beats = [b for sc in scs for b in (sc.get("visual") or {}).get("beats") or []]
+    for b in beats:   # titular repetido («WHAT IF / WHAT IF», «UNPAID CHEESE / CHEESE», prueba de las 13:00 del 15-12): fuera la 2.ª línea
+        h, hi = set(re.findall(r"[a-z0-9']+", str(b.get("head", "")).lower())), re.findall(r"[a-z0-9']+", str(b.get("hi", "")).lower())
+        if hi and set(hi) <= h:
+            b.pop("hi", None); b.pop("hi_tone", None)
     faces = [b for b in beats if b.get("cam") == "face"]
     for b in (faces if xp.get("camera") == "normal" else faces[max(1, len(beats) // 3):]):
         b["cam"] = "orbit"

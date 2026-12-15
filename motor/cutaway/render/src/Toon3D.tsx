@@ -1880,7 +1880,7 @@ function servingScreen(k: Kit, w: number, h: number, now: string, heaven: boolea
     c.fillStyle = heaven ? "#fff8e6" : "#0a0a12"; c.fillRect(0, 0, 512, H2);
     c.fillStyle = heaven ? "#c89a1a" : "#ff3a3a"; c.font = "900 58px Montserrat, Arial"; c.fillText("NOW SERVING", 256, H2 * 0.2);
     c.fillStyle = heaven ? "#8a6a10" : (blink ? "#3aff7a" : "#1a8a3a"); c.font = "900 150px Montserrat, Arial"; c.fillText(now, 256, H2 * 0.55);
-    c.fillStyle = heaven ? "#5a4a2a" : "#ffd23a"; c.font = "800 44px Montserrat, Arial"; c.fillText("EARL: A-847", 256, H2 * 0.86);
+    c.fillStyle = heaven ? "#5a4a2a" : "#ffd23a"; c.font = "800 44px Montserrat, Arial"; c.fillText("YOU: A-847", 256, H2 * 0.86);
     tex.needsUpdate = true;
   });
   return m;
