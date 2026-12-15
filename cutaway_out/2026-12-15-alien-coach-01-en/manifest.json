@@ -1,0 +1,75 @@
+{
+  "episode_id": "2026-12-15-alien-coach-01-en",
+  "title": "I Paid $0 For An Alien Coach",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 34.5,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.6
+    },
+    {
+      "id": "s2",
+      "start_s": 2.6,
+      "seconds": 5.2
+    },
+    {
+      "id": "s3",
+      "start_s": 7.8,
+      "seconds": 5.33
+    },
+    {
+      "id": "s4",
+      "start_s": 13.13,
+      "seconds": 5.0
+    },
+    {
+      "id": "s5",
+      "start_s": 18.13,
+      "seconds": 4.2
+    },
+    {
+      "id": "s6",
+      "start_s": 22.33,
+      "seconds": 12.17
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "I Paid $0 For An Alien Coach",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 2.45,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 74.5,
+      "local_moving_pct": 74.5,
+      "dead_pct": 25.5,
+      "longest_dead_s": 0.17,
+      "moving_area_pct": 12.9,
+      "composition_change_s": 1.5,
+      "hard_cuts": 6
+    },
+    "duration_s": 34.5,
+    "lufs": -14.1,
+    "size_mb": 10.8
+  },
+  "audio_sync": {
+    "cuts": 5,
+    "on_beat_pct": 60.0,
+    "median_offset_ms": 37
+  }
+}
