@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-15-mom-vs-app-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b21636f18fe4cbf2e946f46",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2163702ec9e7d1a4058ea2",
+      "cover_s": 2.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2163712ec9e7d1a4058f6f",
+      "cover_s": 2.5
+    }
+  },
+  "due_at": "2026-12-15T16:58:32.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797350253/mayday/episodes/2026-12-15-mom-vs-app-01-en/93f920578aea8d70b328.mp4"
+}
