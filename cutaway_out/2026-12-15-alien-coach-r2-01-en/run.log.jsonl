@@ -1,0 +1,13 @@
+{"ts": "2026-12-15T14:53:27", "event": "episode_valid", "episode": "2026-12-15-alien-coach-r2-01-en", "scenes": 6, "words": 117}
+{"ts": "2026-12-15T14:53:27", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-15T14:53:38", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-15T14:53:38", "event": "voice_pauses", "before_s": 33.2, "after_s": 30.74, "removed_s": 2.46, "longest_gap_s": 0.17}
+{"ts": "2026-12-15T14:53:38", "event": "voice_paced", "raw_s": 33.2, "tight_s": 30.74, "tempo": 1.0, "wps": 3.81}
+{"ts": "2026-12-15T14:53:52", "event": "subtitles_forced", "match": 1.0, "words": 117}
+{"ts": "2026-12-15T14:53:52", "event": "voice_acted", "duration_s": 30.92}
+{"ts": "2026-12-15T14:53:52", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-15T14:53:52", "event": "timeline", "method": "forced", "duration_s": 31.9, "cuts": [2.4, 6.8, 11.2, 16.13, 19.77]}
+{"ts": "2026-12-15T14:53:52", "event": "sfx_done", "cam_sfx": true}
+{"ts": "2026-12-15T14:53:52", "event": "payoff", "at": [16.13]}
+{"ts": "2026-12-15T15:12:16", "event": "render_done", "seconds": 1103.6}
+{"ts": "2026-12-15T15:13:29", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 80.1, "local_moving_pct": 80.1, "dead_pct": 19.9, "longest_dead_s": 0.27, "moving_area_pct": 14.6, "composition_change_s": 1.45, "hard_cuts": 5}, "duration_s": 31.9, "lufs": -14.2, "size_mb": 10.6}
