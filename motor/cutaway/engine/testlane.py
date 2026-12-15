@@ -390,6 +390,19 @@ def _parse(txt: str) -> dict:
     return json.loads(m.group(0))
 
 
+
+def _short_ai_errors(txt: str) -> str:
+    """«gemini: HTTP 429: {…json…} || groq: …» → «gemini: HTTP 429 · groq: …» (15-12-2026: el JSON tapaba al resto de IAs)."""
+    txt = re.sub(r"\{.*?(?=\s\||$)", "", txt, flags=re.S)
+    return re.sub(r"\s+", " ", txt.replace(" || ", " · ")).strip()
+
+
+def _ai_busy(txt: str) -> bool:
+    """¿Merece otra ronda enseguida? Sí si alguna IA estaba saturada o cortó (503/500/timeout); no si todo es cuota (429):
+    reintentar a los 90 s solo quema rondas (Earl 18:00 del 15-12-2026 perdió las 4 en 6 min por cuota)."""
+    t = txt.lower()
+    return bool(re.search(r"http 50\d|overload|high demand|timed? ?out|unavailable|connection", t))
+
 def autofix(ep: dict, rel: dict) -> None:
     """Arreglos mecánicos que no tocan el guion: el conjunto de hashtags que toca y la frase del experimento."""
     from . import release_rules
@@ -714,7 +727,9 @@ def main(argv: list[str] | None = None) -> int:
             n = st.setdefault("rounds", {}).get(slot.isoformat(), 0) + 1
             st["rounds"][slot.isoformat()] = n
             _save_state(st)
-            put(episode="", failed="true", giveup=str(n >= MAX_ROUNDS).lower(), msg=f"ronda {n}/{MAX_ROUNDS}: {str(e.code)[:300]}")
+            why = _short_ai_errors(str(e.code))
+            put(episode="", failed="true", giveup=str(n >= MAX_ROUNDS).lower(), msg=f"ronda {n}/{MAX_ROUNDS}: {why[:400]}",
+                busy=str(_ai_busy(str(e.code))).lower())
             return 0
         put(episode=p.relative_to(ROOT).as_posix(), failed="false", giveup="false", msg="")
     elif a.cmd == "review":

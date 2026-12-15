@@ -30,3 +30,12 @@ def test_extras_dropped_without_approval(monkeypatch):
     ep = _ep(40)
     testlane.autofix(ep, {})
     assert ep["scenes"][0]["visual"]["beats"][0]["extras"] == ["tourist"]
+
+
+def test_ai_errors_short_and_busy():
+    t = ("Todas fallaron — gemini: a: HTTP 429: {  \"error\": { \"code\": 429 } } | b: HTTP 503: { x } "
+         "|| groq: HTTP 401: {y}")
+    s = testlane._short_ai_errors(t)
+    assert "{" not in s and "groq: HTTP 401" in s and "b: HTTP 503" in s
+    assert testlane._ai_busy(t)
+    assert not testlane._ai_busy("gemini: a: HTTP 429: {x} || groq: HTTP 429: {y}")
