@@ -44,4 +44,10 @@ jobs:
           git diff --cached --quiet && { echo "El motor ya estaba al día"; exit 0; }
           git config user.name "motor-bot"; git config user.email "actions@users.noreply.github.com"
           git commit -qm "Motor: actualizado a $(cat motor/MOTOR_VERSION)"
-          git push -q origin HEAD:main
+          # las pruebas y las cifras escriben en main a la vez (15-12-2026: dos sincronizaciones perdidas por un push cruzado)
+          for i in 1 2 3 4 5; do
+            git push -q origin HEAD:main && exit 0
+            git pull -q --rebase origin main || { echo "::error::conflicto al integrar el motor"; exit 1; }
+            sleep $((i * 5))
+          done
+          echo "::error::no se pudo integrar el motor en main"; exit 1
