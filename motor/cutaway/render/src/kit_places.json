@@ -10841,6 +10841,11 @@
      -9
     ]
    ]
-  }
- ]
+  },
+  {"name": "bagbelt", "desc": "airport baggage claim: moving belt with suitcases, luggage cart", "indoor": true, "wall": "#cfe4f4", "side": "#bcd4ea", "floor": "#9aa4b0", "floorTex": ["check", "#aab4c0", "#98a2ae"], "props": [["bag_belt", 0, -2.4, 0, {"w": 4.8}], ["luggage_cart", 3.9, -1.2, -0.5], ["case_stack", -4.0, -1.6, 0.4], ["bench", -4.6, 0.8, 1.5708, {"c": "#2a6ad6"}]]},
+  {"name": "bagstore", "desc": "Alabama lost luggage store: walls of suitcases, shoppers, price tags", "indoor": true, "wall": "#f4e4c0", "side": "#e8d4a8", "floor": "#b88a5a", "floorTex": ["planks", "#b88a5a", "#a87a4a"], "props": [["case_shelf", -1.6, -2.8, 0, {"w": 2.4}], ["case_shelf", 1.6, -2.8, 0, {"w": 2.4, "seed": 3}], ["tag_sign", -2.6, -1.4, 0.3, {"text": "$12"}], ["open_case", 2.6, -1.2, -0.4, {"c": "#2a6ad6"}], ["fans", -4.7, 0.2, 1.5708, {"w": 3.6, "r": 1, "anim": "phones", "fill": 1}], ["shopping_cart", 4.2, 0.2, -0.6]]},
+  {"name": "bagcheckout", "desc": "lost luggage store checkout: register, dentist customer, open suitcase", "indoor": true, "wall": "#c8e8e0", "side": "#b4dcd2", "floor": "#8a8e96", "floorTex": ["check", "#969aa2", "#84888f"], "props": [["counter", -1.6, -2.3, 0, {"w": 2.2, "c": "#d6262e", "register": true}], ["figure", 1.7, -2.1, -0.2, {"c": "#f4f4f2", "pants": "#3ab8c8"}], ["open_case", 2.7, -1.0, -0.45, {"c": "#2a6ad6"}], ["case_shelf", -4.8, 0.0, 1.5708, {"w": 2.4, "seed": 5}], ["case_stack", 4.4, 0.9, -0.9, {"seed": 4}]]},
+  {"name": "toothoffice", "desc": "dentist office taken over: chair, open suitcase, lamp", "indoor": true, "wall": "#e8f6f8", "side": "#d4eef2", "floor": "#c8e0e4", "floorTex": ["check", "#d8ecee", "#bcd8dc"], "windows": true, "props": [["dentist_chair", 1.7, -1.9], ["open_case", -1.8, -2.0, 0.3], ["plant", -4.4, -2.6, 0, {"s": 0.8}], ["bench", 4.6, 0.6, -1.5708, {"c": "#3ab8c8"}], ["figure", -0.65, -2.8, 0, {"c": "#e8508a"}], ["figure", 0.1, -2.8, 0, {"c": "#ffb02a", "dress": true}], ["figure", 0.8, -2.8, 0, {"c": "#3a9a4a"}]]},
+  {"name": "bagaisle", "desc": "lost luggage store sales aisle: giant price tag, suitcase piles, shoppers", "indoor": true, "wall": "#f8d8c8", "side": "#f0c4b0", "floor": "#b88a5a", "floorTex": ["planks", "#b88a5a", "#a87a4a"], "props": [["case_shelf", 0, -2.85, 0, {"w": 3.0, "levels": 2, "seed": 6}], ["tag_sign", -2.0, -1.3, 0.3, {"text": "$12"}], ["tag_sign", 2.0, -1.3, -0.3, {"text": "SALE"}], ["open_case", -3.6, -1.6, 0.6, {"c": "#8a4ac8"}], ["fans", 4.7, 0.2, -1.5708, {"w": 3.6, "r": 1, "anim": "cheer", "fill": 1}], ["case_stack", -4.4, 0.8, 0.8, {"seed": 1}]]}
+]
 }

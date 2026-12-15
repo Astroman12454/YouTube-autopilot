@@ -1,0 +1,315 @@
+{
+ "episode_id": "2026-12-15-lost-bag-01-en",
+ "title": "Did an Airline Just Sell Your Suitcase?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "Deadpan travel escalation: opens mid-action on a real lost-luggage fact, builds speed, ends with a twist where the viewer is for sale.",
+ "characters": [],
+ "sources": [
+  {
+   "id": "npr",
+   "title": "NPR: Lost luggage, what do the airlines do with it? (24-11-2023)",
+   "url": "https://www.npr.org/2023/11/24/1214841411/luggage-lost-airlines-resale-unclaimed-baggage-alabama"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "the airline spends up to three months trying to get it back to its owner.",
+   "source_ids": [
+    "npr"
+   ]
+  },
+  {
+   "id": "c2",
+   "text": "airlines sell it to a store in Alabama, where its contents are sold to the public.",
+   "source_ids": [
+    "npr"
+   ]
+  }
+ ],
+ "exp": {
+  "opening": "mid_action",
+  "format": "what_if_escalation",
+  "ending": "twist",
+  "fact": "start",
+  "length": "medium",
+  "pov": "second",
+  "joke": "deadpan",
+  "pace": "build",
+  "music": "dread",
+  "topic": "travel",
+  "title": "question",
+  "cast": "crowd",
+  "upgrade": "cam_sfx",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke"
+ },
+ "metadata": {
+  "youtube_title": "Did an Airline Just Sell Your Suitcase?",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Your suitcase just left without you. Airlines look for the owner for up to three months.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bagbelt",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOUR SUITCASE",
+      "hi": "LEFT WITHOUT YOU",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_bagbelt",
+      "cam": "track"
+     },
+     {
+      "head": "THEY LOOK FOR",
+      "hi": "3 MONTHS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_bagbelt",
+      "cam": "crane",
+      "on": "Airlines"
+     }
+    ]
+   },
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "id": "s2",
+   "narration": "Then they sell it to a store in Alabama. I come with it. So do your socks.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bagstore",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THEN THEY",
+      "hi": "SELL IT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_bagstore",
+      "cam": "orbit"
+     },
+     {
+      "head": "A STORE IN",
+      "hi": "ALABAMA",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_bagstore",
+      "cam": "dutch",
+      "on": "store"
+     },
+     {
+      "head": "I COME",
+      "hi": "WITH IT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "wave",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_bagstore",
+      "cam": "whip",
+      "on": "I"
+     }
+    ]
+   },
+   "claim_ids": [
+    "c2"
+   ]
+  },
+  {
+   "id": "s3",
+   "narration": "A dentist buys me for twelve dollars. He calls it a bargain. Nobody else does.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bagcheckout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "A DENTIST",
+      "hi": "BUYS ME",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "wave",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_bagcheckout",
+      "cam": "track"
+     },
+     {
+      "head": "PRICE:",
+      "hi": "$12",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_bagcheckout",
+      "cam": "vertigo",
+      "on": "twelve"
+     },
+     {
+      "head": "NOBODY ELSE",
+      "hi": "AGREES",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_bagcheckout",
+      "cam": "orbit",
+      "on": "Nobody"
+     }
+    ]
+   },
+   "pace": "fast",
+   "framing": true
+  },
+  {
+   "id": "s4",
+   "narration": "By Tuesday, I have his chair. By Friday, I have his patients.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_toothoffice",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "TUESDAY:",
+      "hi": "HIS CHAIR",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_toothoffice",
+      "cam": "whip"
+     },
+     {
+      "head": "FRIDAY:",
+      "hi": "HIS PATIENTS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_toothoffice",
+      "cam": "crane",
+      "on": "Friday"
+     }
+    ]
+   },
+   "pace": "fast",
+   "framing": true
+  },
+  {
+   "id": "s5",
+   "narration": "You fly to Alabama to get your bag back. Big mistake. Now you have a price tag.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bagaisle",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU FLY TO",
+      "hi": "ALABAMA",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "wave",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_bagaisle",
+      "cam": "track"
+     },
+     {
+      "head": "BIG",
+      "hi": "MISTAKE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_bagaisle",
+      "cam": "dutch",
+      "on": "Big",
+      "hi_tone": "red"
+     },
+     {
+      "head": "NOW YOU ARE",
+      "hi": "ON SALE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_bagaisle",
+      "cam": "spin",
+      "on": "Now",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "pace": "fast",
+   "framing": true
+  }
+ ],
+ "upgrades": [
+  "cam_sfx"
+ ],
+ "variety_exception": "Luis 13-12-2026: ORYNAX hace solo humor con Rocco, 3 vídeos al día"
+}

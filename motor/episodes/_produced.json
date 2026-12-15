@@ -1,247 +1,255 @@
 {
- "episodes": [
-  {
-   "id": "2026-12-13-raccoon-face-id-bin-01-en",
-   "case": "Rocco fools Gary's Face ID smart trash can with a paper-plate face; the bin calls the cops on the real Gary; sets: Gary's curb at night (smart bin scan/denied/welcome/cops), Rocco's attic hideout (plate workshop)",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "note": "Vídeo de prueba aprobado por Luis (13-12-2026 21:20); Buffer IG 6b1efe7b4e5641fbcce368ae, TT 6b1efe7bbee0e9daae0097ad, YT 6b1efe7cbee0e9daae0097af",
-   "scheduled_at": "2026-12-13T22:58+01:00",
-   "published_at": "2026-12-13T22:58+01:00",
-   "links": {
-    "youtube": "https://www.youtube.com/shorts/4lm6LbYQ3QY",
-    "instagram": "https://www.instagram.com/reel/Dg55gx3zW3a/",
-    "tiktok": "https://tiktok.com/@orynaxx/video/7718911437577407777"
-   }
-  },
-  {
-   "id": "2026-12-14-donut-war-01-en",
-   "lane": "test",
-   "prueba": true,
-   "status": "not_published",
-   "note": "Prueba no publicada: revisión visual: Frame 1 shows the character standing in the middle of the room, which contradicts the script and on-screen text stating he is hiding under a table. · Frames 4 and 5 show graphical glitches where the blue text highlight boxes for 'STEALING', 'THE', and 'MUG' are misaligned or overlapping incorrectly. · Frames 7 and 8 show a CAPTCHA screen with the word 'WRONG', which does not visua"
-  },
-  {
-   "id": "2026-12-14-steal-a-ufo-01-en",
-   "case": "What If You Steal a UFO? (fake tutorial, IRS taxes the stolen UFO, owner lands); sets: saucerlot (parked UFO, filming, mothership), stash (tax form, IRS raid)",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "render_run": 49314099045,
-   "render": {
-    "qa": "passed",
-    "duration_s": 16.33,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 75.0
-   },
-   "scheduled_at": "2026-12-14T18:00+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok",
-     "youtube"
-    ],
-    "youtube_via": "buffer",
-    "due_at": "2026-12-14T16:58:05.000Z",
-    "publish_run": 49314099045,
-    "status_check": {
-     "instagram": "sent",
-     "tiktok": "sent",
-     "youtube": "sent"
+  "episodes": [
+    {
+      "id": "2026-12-13-raccoon-face-id-bin-01-en",
+      "case": "Rocco fools Gary's Face ID smart trash can with a paper-plate face; the bin calls the cops on the real Gary; sets: Gary's curb at night (smart bin scan/denied/welcome/cops), Rocco's attic hideout (plate workshop)",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "note": "Vídeo de prueba aprobado por Luis (13-12-2026 21:20); Buffer IG 6b1efe7b4e5641fbcce368ae, TT 6b1efe7bbee0e9daae0097ad, YT 6b1efe7cbee0e9daae0097af",
+      "scheduled_at": "2026-12-13T22:58+01:00",
+      "published_at": "2026-12-13T22:58+01:00",
+      "links": {
+        "youtube": "https://www.youtube.com/shorts/4lm6LbYQ3QY",
+        "instagram": "https://www.instagram.com/reel/Dg55gx3zW3a/",
+        "tiktok": "https://tiktok.com/@orynaxx/video/7718911437577407777"
+      }
     },
-    "links": {
-     "instagram": "https://www.instagram.com/reel/Dg7795xvdqG/",
-     "tiktok": "https://tiktok.com/@orynaxx/video/7719205135854980385",
-     "youtube": "https://www.youtube.com/shorts/4-JQuriqNno"
+    {
+      "id": "2026-12-14-donut-war-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: revisión visual: Frame 1 shows the character standing in the middle of the room, which contradicts the script and on-screen text stating he is hiding under a table. · Frames 4 and 5 show graphical glitches where the blue text highlight boxes for 'STEALING', 'THE', and 'MUG' are misaligned or overlapping incorrectly. · Frames 7 and 8 show a CAPTCHA screen with the word 'WRONG', which does not visua"
+    },
+    {
+      "id": "2026-12-14-steal-a-ufo-01-en",
+      "case": "What If You Steal a UFO? (fake tutorial, IRS taxes the stolen UFO, owner lands); sets: saucerlot (parked UFO, filming, mothership), stash (tax form, IRS raid)",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "render_run": 49314099045,
+      "render": {
+        "qa": "passed",
+        "duration_s": 16.33,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 75.0
+      },
+      "scheduled_at": "2026-12-14T18:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-14T16:58:05.000Z",
+        "publish_run": 49314099045,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dg7795xvdqG/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7719205135854980385",
+          "youtube": "https://www.youtube.com/shorts/4-JQuriqNno"
+        }
+      },
+      "note": "Producción automática (GitHub) 18:00. QA superado (16.33 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2026-12-14-car-wash-god-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: el render falló"
+    },
+    {
+      "id": "2026-12-14-car-wash-god-r2-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: el render falló"
+    },
+    {
+      "id": "2026-12-14-snow-robot-war-01-en",
+      "case": "Rocco's snow war diary with neighbor Todd: literal snow robot (gift-wrapped snow, frozen pork shoulder, steamroller); sets: snow_duel, snow_dump, snow_gift, snow_ham, snow_roller, snow_rematch",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "note": "Producción 20:30 (Claude). Buffer IG 6b20334aeade056de171c28f, TT 6b20334a0e7abff5fdd82bad, YT 6b20334b092222675d453251",
+      "render_run": 49355010596,
+      "render": {
+        "qa": "passed",
+        "duration_s": 23.07,
+        "voice": "gemini-3.8-flash-tts"
+      },
+      "scheduled_at": "2026-12-14T20:29+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-14T19:28:50.000Z",
+        "publish_run": 49358634455
+      },
+      "published_at": "2026-12-14T20:30+0100",
+      "links": {
+        "youtube": "https://www.youtube.com/shorts/wW3rNJkVeyU",
+        "instagram": "https://www.instagram.com/reel/Dg8NMvYBHY8/",
+        "tiktok": "https://tiktok.com/@orynaxx/video/7719244003543207201"
+      }
+    },
+    {
+      "id": "2026-12-14-nachos-sell-me-01-en",
+      "case": "I Paid $19 for Stadium Nachos (POV spiral: lost since Sunday, horn moves stomach, nacho stand adopts Rocco and sells him); sets: nachostand, nachomaze, nachomenu, stadium",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "note": "Producción 23:00 (Claude). Buffer IG 6b205397348828615c89aae5, TT 6b2053988e6f34e58132225e, YT 6b2053980dd3df40c0c3d348",
+      "scheduled_at": "2026-12-14T22:58+0100",
+      "render_run": 49381665464,
+      "render": {
+        "qa": "passed",
+        "duration_s": 24.17
+      },
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-14T21:58:41.000Z",
+        "publish_run": 49386865970,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dg8eVPIh6z8/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7719282576006925607",
+          "youtube": "https://www.youtube.com/shorts/GbbTdFC9jCg"
+        }
+      }
+    },
+    {
+      "id": "2026-12-15-office-party-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: revisión visual: Frame 0:23 has two headline/caption text overlays drawn on top of each other ('$3 MILLION BUDGET' in red overlapping blue text), making it unreadable. · (revisado por gemini/gemini-3.5-flash)"
+    },
+    {
+      "id": "2026-12-15-office-party-r2-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: revisión visual: In frames 3, 7, 9, and 11, the text overlays/headlines are drawn on top of each other, making them difficult to read. · There is a contradiction between the script and the visuals in frames 11 and 12: the script and headline specify 'Taco Bell', but the building in the 3D scene is labeled 'BURGER BARN'. · (revisado por gemini/gemini-3-flash-preview)"
+    },
+    {
+      "id": "2026-12-15-alien-coach-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: revisión visual: Main character missing in frame 12. · (revisado por gemini/gemini-3.5-flash)"
+    },
+    {
+      "id": "2026-12-15-mom-vs-app-01-en",
+      "case": "POV: Mom and a dating app fight over Rocco's love life, age 16 to 80 (life story, wedding to a trash lid first); sets: lidwedding, promgym, swipehq, momchurch, ribsdate, porchhome",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "note": "Producción automática (GitHub) 18:00. QA superado (37.03 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
+      "render_run": 49575673522,
+      "render": {
+        "qa": "passed",
+        "duration_s": 37.03,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 83.3
+      },
+      "scheduled_at": "2026-12-15T18:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-15T16:58:32.000Z",
+        "publish_run": 49575673522
+      }
+    },
+    {
+      "id": "2026-12-15-alien-coach-r2-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 49567114633,
+      "render": {
+        "qa": "passed",
+        "duration_s": 31.9,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 80.0
+      },
+      "scheduled_at": null,
+      "published": {
+        "mode": "now",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": null,
+        "publish_run": 49567114633
+      },
+      "note": "Producción automática (GitHub) 15:00. QA superado (31.9 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-15-door-job-01-en",
+      "case": "I Held One Door Open and Now I Work at a Hotel (alt-life petty war with Gerald, revolving door 1888); sets: hoteldoor, hotelrevolve, hotelunion, hotelparty",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "note": "Producción automática (GitHub) 20:30. QA superado (15.0 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
+      "render_run": 49607702708,
+      "render": {
+        "qa": "passed",
+        "duration_s": 15.0,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 100.0
+      },
+      "scheduled_at": "2026-12-15T20:30+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-15T19:30:16.000Z",
+        "publish_run": 49607702708
+      },
+      "published_at": "2026-12-15T20:30+0100",
+      "links": {
+        "youtube": "https://www.youtube.com/shorts/JjsPol_2U18",
+        "instagram": "https://www.instagram.com/reel/Dg-yob1R3Su/",
+        "tiktok": "https://tiktok.com/@orynaxx/video/7719616114434624801"
+      }
+    },
+    {
+      "id": "2026-12-15-lost-bag-01-en",
+      "case": "Rocco escalation: your unclaimed suitcase gets sold in Alabama with Rocco inside; dentist buys him; you end up with a price tag; sets: bagbelt, bagstore, bagcheckout, toothoffice, bagaisle",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "queued",
+      "note": "Producción 23:00 (Claude)"
     }
-   },
-   "note": "Producción automática (GitHub) 18:00. QA superado (16.33 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
-  },
-  {
-   "id": "2026-12-14-car-wash-god-01-en",
-   "lane": "test",
-   "prueba": true,
-   "status": "not_published",
-   "note": "Prueba no publicada: el render falló"
-  },
-  {
-   "id": "2026-12-14-car-wash-god-r2-01-en",
-   "lane": "test",
-   "prueba": true,
-   "status": "not_published",
-   "note": "Prueba no publicada: el render falló"
-  },
-  {
-   "id": "2026-12-14-snow-robot-war-01-en",
-   "case": "Rocco's snow war diary with neighbor Todd: literal snow robot (gift-wrapped snow, frozen pork shoulder, steamroller); sets: snow_duel, snow_dump, snow_gift, snow_ham, snow_roller, snow_rematch",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "note": "Producción 20:30 (Claude). Buffer IG 6b20334aeade056de171c28f, TT 6b20334a0e7abff5fdd82bad, YT 6b20334b092222675d453251",
-   "render_run": 49355010596,
-   "render": {
-    "qa": "passed",
-    "duration_s": 23.07,
-    "voice": "gemini-3.8-flash-tts"
-   },
-   "scheduled_at": "2026-12-14T20:29+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok",
-     "youtube"
-    ],
-    "youtube_via": "buffer",
-    "due_at": "2026-12-14T19:28:50.000Z",
-    "publish_run": 49358634455
-   },
-   "published_at": "2026-12-14T20:30+0100",
-   "links": {
-    "youtube": "https://www.youtube.com/shorts/wW3rNJkVeyU",
-    "instagram": "https://www.instagram.com/reel/Dg8NMvYBHY8/",
-    "tiktok": "https://tiktok.com/@orynaxx/video/7719244003543207201"
-   }
-  },
-  {
-   "id": "2026-12-14-nachos-sell-me-01-en",
-   "case": "I Paid $19 for Stadium Nachos (POV spiral: lost since Sunday, horn moves stomach, nacho stand adopts Rocco and sells him); sets: nachostand, nachomaze, nachomenu, stadium",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "note": "Producción 23:00 (Claude). Buffer IG 6b205397348828615c89aae5, TT 6b2053988e6f34e58132225e, YT 6b2053980dd3df40c0c3d348",
-   "scheduled_at": "2026-12-14T22:58+0100",
-   "render_run": 49381665464,
-   "render": {
-    "qa": "passed",
-    "duration_s": 24.17
-   },
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok",
-     "youtube"
-    ],
-    "youtube_via": "buffer",
-    "due_at": "2026-12-14T21:58:41.000Z",
-    "publish_run": 49386865970,
-    "links": {
-     "instagram": "https://www.instagram.com/reel/Dg8eVPIh6z8/",
-     "tiktok": "https://tiktok.com/@orynaxx/video/7719282576006925607",
-     "youtube": "https://www.youtube.com/shorts/GbbTdFC9jCg"
-    }
-   }
-  },
-  {
-   "id": "2026-12-15-office-party-01-en",
-   "lane": "test",
-   "prueba": true,
-   "status": "not_published",
-   "note": "Prueba no publicada: revisión visual: Frame 0:23 has two headline/caption text overlays drawn on top of each other ('$3 MILLION BUDGET' in red overlapping blue text), making it unreadable. · (revisado por gemini/gemini-3.5-flash)"
-  },
-  {
-   "id": "2026-12-15-office-party-r2-01-en",
-   "lane": "test",
-   "prueba": true,
-   "status": "not_published",
-   "note": "Prueba no publicada: revisión visual: In frames 3, 7, 9, and 11, the text overlays/headlines are drawn on top of each other, making them difficult to read. · There is a contradiction between the script and the visuals in frames 11 and 12: the script and headline specify 'Taco Bell', but the building in the 3D scene is labeled 'BURGER BARN'. · (revisado por gemini/gemini-3-flash-preview)"
-  },
-  {
-   "id": "2026-12-15-alien-coach-01-en",
-   "lane": "test",
-   "prueba": true,
-   "status": "not_published",
-   "note": "Prueba no publicada: revisión visual: Main character missing in frame 12. · (revisado por gemini/gemini-3.5-flash)"
-  },
-  {
-   "id": "2026-12-15-mom-vs-app-01-en",
-   "case": "POV: Mom and a dating app fight over Rocco's love life, age 16 to 80 (life story, wedding to a trash lid first); sets: lidwedding, promgym, swipehq, momchurch, ribsdate, porchhome",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "scheduled",
-   "note": "Producción automática (GitHub) 18:00. QA superado (37.03 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
-   "render_run": 49575673522,
-   "render": {
-    "qa": "passed",
-    "duration_s": 37.03,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 83.3
-   },
-   "scheduled_at": "2026-12-15T18:00+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok",
-     "youtube"
-    ],
-    "youtube_via": "buffer",
-    "due_at": "2026-12-15T16:58:32.000Z",
-    "publish_run": 49575673522
-   }
-  },
-  {
-   "id": "2026-12-15-alien-coach-r2-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "scheduled",
-   "render_run": 49567114633,
-   "render": {
-    "qa": "passed",
-    "duration_s": 31.9,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 80.0
-   },
-   "scheduled_at": null,
-   "published": {
-    "mode": "now",
-    "networks": [
-     "instagram",
-     "tiktok"
-    ],
-    "youtube_via": null,
-    "due_at": null,
-    "publish_run": 49567114633
-   },
-   "note": "Producción automática (GitHub) 15:00. QA superado (31.9 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
-   "lane": "test",
-   "prueba": true
-  },
-  {
-   "id": "2026-12-15-door-job-01-en",
-   "case": "I Held One Door Open and Now I Work at a Hotel (alt-life petty war with Gerald, revolving door 1888); sets: hoteldoor, hotelrevolve, hotelunion, hotelparty",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "note": "Producción automática (GitHub) 20:30. QA superado (15.0 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
-   "render_run": 49607702708,
-   "render": {
-    "qa": "passed",
-    "duration_s": 15.0,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 100.0
-   },
-   "scheduled_at": "2026-12-15T20:30+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok",
-     "youtube"
-    ],
-    "youtube_via": "buffer",
-    "due_at": "2026-12-15T19:30:16.000Z",
-    "publish_run": 49607702708
-   },
-   "published_at": "2026-12-15T20:30+0100",
-   "links": {
-    "youtube": "https://www.youtube.com/shorts/JjsPol_2U18",
-    "instagram": "https://www.instagram.com/reel/Dg-yob1R3Su/",
-    "tiktok": "https://tiktok.com/@orynaxx/video/7719616114434624801"
-   }
-  }
- ]
+  ]
 }
