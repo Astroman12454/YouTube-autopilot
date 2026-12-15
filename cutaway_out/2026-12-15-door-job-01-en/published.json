@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-15-door-job-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b21824f8d03dfd0b21da681",
+      "cover_s": 1.28
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b21824f701e6e971eb95df7",
+      "cover_s": 1.28
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b218250f3e0f254b8f7f472",
+      "cover_s": 1.28
+    }
+  },
+  "due_at": "2026-12-15T19:30:16.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797358156/mayday/episodes/2026-12-15-door-job-01-en/0b9cef4888935ca44aa9.mp4"
+}
