@@ -148,6 +148,13 @@
       "prueba": true,
       "status": "not_published",
       "note": "Prueba no publicada: revisión visual: In frames 3, 7, 9, and 11, the text overlays/headlines are drawn on top of each other, making them difficult to read. · There is a contradiction between the script and the visuals in frames 11 and 12: the script and headline specify 'Taco Bell', but the building in the 3D scene is labeled 'BURGER BARN'. · (revisado por gemini/gemini-3-flash-preview)"
+    },
+    {
+      "id": "2026-12-15-alien-coach-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: revisión visual: Main character missing in frame 12. · (revisado por gemini/gemini-3.5-flash)"
     }
   ]
 }
