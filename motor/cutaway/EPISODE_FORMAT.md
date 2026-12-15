@@ -365,6 +365,17 @@ El validador comprueba que el guion y la ficha cumplan cada opción (p. ej. `fac
 `hook`, `protagonist`/`promise` y `yt_hook` pasan a ser opcionales en el humor. `question` en la ficha solo es obligatoria con `ending: question`
 (si no, puede ir solo en el texto de las redes).
 
+**Portada y mejoras del motor.** Desde el 15-12-2026 abre en un escenario `toon_*` con titular y el personaje del canal
+en plena acción. Usa una mascota 3D con pose `panic`, `run`, `point`, `cheer`, `shrug`, `facepalm`, `wave`, `recoil` o `plead`.
+Reserva `insert` para después. La primera imagen va sin `title_card` y se revisa en la hoja. En espiral o POV escribe cuatro
+consecuencias distintas tras la entrada. Cambiar solo la fecha o la cifra no cuenta. No cierres con una disyuntiva.
+La cámara subdivide las composiciones largas junto a la voz, sin duplicar la acción o el titular.
+
+Activa una sola mejora por vídeo. Si `exp.upgrade` es `none`, deja `"upgrades": []`. Con `cartoon_face` usa
+`"upgrades": ["cartoon_face"]` y elige una emoción legible. `hook_30` solo en pruebas. `smooth_30` solo en
+`preview --upgrade smooth_30`. Para comparar en local se puede repetir `--upgrade` sin guardar cambios en el episodio.
+Consulta [la guía del motor](../docs/guia-para-claudio.md) antes de proponer una mejora permanente.
+
 **Espiral de giros, caricaturas y gags gráficos (Luis, 14-12-2026; referencia @elrizoloco «¿Y si te pierdes en Fabrik?», 22 s):**
 situación cotidiana → 4–5 giros cada vez más absurdos, con saltos de tiempo, gente exagerada y un dato físico imposible → remate con un
 sitio real cercano. Piezas para contarlo (todas en beats de escenarios `toon_*`):
@@ -379,6 +390,16 @@ sitio real cercano. Piezas para contarlo (todas en beats de escenarios `toon_*`)
   va de sitio (belly, chest, heart, shoulder, head, hand, knee, foot, ear; `speaker: false` sin altavoz).
 - `"graphic": {"type": "sfx_words", "words": ["UNTZ", "UNTZ", "UNTZ"]}`: onomatopeyas de colores que se amontonan (cánticos, ruido).
 - Música: `club` (discoteca, festival, Vegas) o `stadium` (deporte, estadio, 4 de julio), además de las de siempre.
+
+**POV paranoia, primeros planos, marco REC, rótulos de videojuego y subtítulos de una palabra (Luis, 15-12-2026: «esto es para los
+vídeos de prueba; todas estas cosas hay que ir probándolas»; referencia de 300.000 likes «vas a la tienda a por agua»).** Solo salen en
+las pruebas (opciones `test_only` del banco):
+- `"cam": "face"`: primer plano de la cara de Earl con gran angular (beats de reacción; 2+ beats y como mucho 1 de cada 3).
+- `"frame": "rec"` en el episodio: punto REC, esquinas y contador todo el vídeo.
+- `"graphic": {"type": "mission", "text": "MISSION: WATER"}` (se escribe letra a letra) · `{"type": "scan", "text": "SUSPECT", "x": 0.3,
+  "y": 0.5, "w": 300, "h": 500, "color": "red"}` (recuadro sobre alguien; verde = «SCANNING…») · `{"type": "boss", "name": "FINAL BOSS",
+  "sub": "CASHIER", "hp": 1, "drain": 0.6}` (cartel con barra de vida que baja).
+- `"captions_style": "word"`: una palabra cada vez, grande.
 
 ### Personaje secundario (pieza «cast: secondary», 14-12-2026)
 - Cada canal declara el suyo en `channel.json → humor.secondary` (`character`, `voice`, `style`). What If Earl: **Gary**, el vecino perfecto

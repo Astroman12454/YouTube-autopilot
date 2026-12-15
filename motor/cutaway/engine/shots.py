@@ -60,12 +60,46 @@ def longest(shots: list[dict], dur: float) -> float:
     return max(b - a for a, b in zip(ats, ats[1:])) if shots else dur
 
 
+def toon_plan(visual: dict, words: list[dict], start: int, frames: int, fps: int, pov: bool) -> list[dict]:
+    """Subdivide un beat largo sin reiniciar rótulos ni repetir su efecto, cámara o gesto.
+
+    Elegir la palabra más próxima al reparto uniforme dentro del margen disponible.
+    Si hay una pausa larga sin palabras, usar el fotograma previsto.
+    """
+    import math
+    limit = round((1.65 if pov else RULE_MAX_S) * fps)
+    target = (1.3 if pov else MAX_SHOT_S) * fps
+    minimum = round(MIN_SHOT_S * fps)
+    marks = [w["s"] - start for w in words]
+    beats = visual["beats"]
+    ats = [round(b["at"] * fps) for b in beats] + [frames]
+    result = []
+    bg = visual["bg"]
+    for k, beat in enumerate(beats):
+        bg = beat.get("bg", bg)
+        left, right = ats[k:k + 2]
+        if right <= left or right > frames:
+            raise ValueError(f"beat {k} fuera de escena: mueve su palabra de entrada")
+        count = max(math.ceil((right - left) / limit), round((right - left) / target))
+        for n in range(count):
+            if n:
+                remaining = count - n
+                ideal = left + (right - left) / (remaining + 1)
+                lo = max(left + minimum, right - remaining * limit)
+                hi = min(left + limit, right - remaining * minimum)
+                nearby = [f for f in marks if lo <= f <= hi and abs(f - ideal) <= fps * 0.25]
+                left = min(nearby, key=lambda x: abs(x - ideal), default=max(lo, min(hi, round(ideal))))
+            result.append({"at": left / fps, "k": len(result), "beat": k, "extra": n > 0,
+                           "loc": {"base": bg}, "view": "general" if n else beat.get("cam", "general")})
+    return result
+
+
 def check_props(props: dict, fps: int = 30) -> list[str]:
     """Errores de ritmo en props ya construidos (vista previa y antes de renderizar)."""
     errs = []
     for s in props.get("scenes", []):
         v = s.get("visual") or {}
-        if v.get("kind") != "inv":
+        if v.get("kind") != "inv" and not (v.get("kind") == "info" and str(v.get("bg")).startswith("toon_")):
             continue
         dur = s["frames"] / fps
         shots = v.get("shots") or []

@@ -28,7 +28,7 @@ def _ep(lines: list[str], exp: dict, **kw) -> dict:
 
 
 EXP = {"opening": "mid_action", "format": "story", "ending": "twist", "fact": "none", "length": "short", "pov": "third",
-       "joke": "escalation", "pace": "fast", "music": "pursuit", "topic": "tech", "title": "i_statement", "cast": "solo", "upgrade": "none"}
+       "joke": "escalation", "pace": "fast", "music": "pursuit", "topic": "tech", "title": "i_statement", "cast": "solo", "upgrade": "none", "camera": "normal", "frame": "none", "hud": "none", "captions": "karaoke"}
 SHORT = ["Earl is stuck inside the car wash.", "The brushes think his hat is a hood.", "Triple foam hits him in the face.",
          "Hot wax turns his mullet into chrome.", "His truck drives out without him, sparkling clean.", "Earl waves goodbye from the dryer."]
 
@@ -39,7 +39,7 @@ def _exp_errs(e):
 
 def test_bank_is_complete():
     for d, spec in X.bank().items():
-        assert spec["label"] and (len(spec["options"]) >= 3 or d == "upgrade"), d   # upgrade la llena el taller nocturno
+        assert spec["label"] and (len(spec["options"]) >= 3 or d == "upgrade" or spec.get("binary")), d   # upgrade la llena el taller nocturno
         for o, v in spec["options"].items():
             assert v.get("how"), f"{d}.{o}"
     assert all("words" in v for v in X.bank()["length"]["options"].values())
@@ -114,14 +114,14 @@ def test_plan_tries_boosted_options_first(monkeypatch):
 
 
 def test_channel_focus_fixes_the_option(monkeypatch):
-    monkeypatch.setattr(X, "focus", lambda: {"topic": "us_satire"})
+    monkeypatch.setattr(X, "focus", lambda lane="main": {"topic": "us_satire"})
     for mode in ("explore", "exploit"):
         for seed in ("a", "b", "c"):
             assert X.plan(mode, seed=seed)["exp"]["topic"] == "us_satire"
 
 
 def test_focus_ignores_unknown_options(monkeypatch):
-    monkeypatch.setattr(X, "focus", lambda: {"topic": "does_not_exist"})
+    monkeypatch.setattr(X, "focus", lambda lane="main": {"topic": "does_not_exist"})
     assert X.plan("explore", seed="z")["exp"]["topic"] in X.bank()["topic"]["options"]
 
 
@@ -146,3 +146,27 @@ def test_extras_need_luis_approval_and_known_types(monkeypatch):
     assert "visto bueno de Luis" in errs and "'nobody' no existe" in errs
     monkeypatch.setattr(V, "_caricatures_ok", lambda: True); b["extras"] = ["tourist", "fan:2e8b3a"]
     assert "extras" not in " ".join(V.validate(ep))
+
+
+def test_test_only_options_stay_out_of_main_videos():
+    B = X.bank()
+    only = {(d, o) for d, s in B.items() for o, v in s["options"].items() if v.get("test_only")}
+    assert ("camera", "closeup") in only and ("format", "pov_paranoia") in only
+    for seed in "abcdefghij":
+        p = X.plan("explore", seed=seed)["exp"]
+        assert not any((d, o) in only for d, o in p.items())
+
+
+def test_test_lane_uses_its_own_focus(monkeypatch):
+    monkeypatch.setattr(X, "focus", lambda lane="main": {"topic": "us_satire"} if lane == "test" else {"topic": "us_satire", "format": "spiral"})
+    fmts = {X.plan("explore", seed=s, lane="test")["exp"]["format"] for s in "abcdefghijklmnop"}
+    assert fmts != {"spiral"}
+
+
+def test_look_checks():
+    ep = {"format": "humor", "frame": "rec", "captions_style": "word", "scenes": [{"visual": {"beats": [{"cam": "face"}, {}, {}, {"cam": "face"}, {}, {},
+          {"graphic": {"type": "boss"}}, {"graphic": [{"type": "mascot"}, {"type": "scan"}]}]}}]}
+    x = {"camera": "closeup", "frame": "rec", "hud": "game", "captions": "word"}
+    assert X._look_errors(ep, x) == []
+    x2 = {"camera": "normal", "frame": "none", "hud": "none", "captions": "karaoke"}
+    assert len(X._look_errors(ep, x2)) == 4

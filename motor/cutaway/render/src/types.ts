@@ -154,6 +154,7 @@ export type InfoBg = "navy" | "slate" | "night" | "dark" | "ice" | "dusk" | "fog
 /** Gráfico del estilo infografía (InfoScene.tsx). Campos según `type`; ver EPISODE_FORMAT.md. */
 export interface InfoGraphic { type: "vehicle" | "map" | "icons" | "counter" | "versus" | "timeline" | "section" | "chapter" | "radar" | "bars" | "clock" | "calendar" | "cards" | "chart" | "descent" | "scale_stack" | "thermo" | "burst" | "flow" | "lens" | "cockpit" | "globe" | "photo" | "mascot" | "shark" | "cross" | "gull" | "fire_river" | "rocket"; [k: string]: unknown }
 export interface InfoBeat {
+  extras?: string[];
   on?: string;                             // palabra(s) de la narración que disparan el beat (la resuelve timeline.py)
   at?: number;                             // segundos desde el inicio de la escena (los rellena timeline.py)
   tag?: string; pre?: string; head?: string; hi?: string; tone?: InfoTone; hi_tone?: InfoTone;
@@ -162,7 +163,7 @@ export interface InfoBeat {
   bg?: InfoBg; ground?: boolean; flash?: boolean; shake?: boolean;
   pop?: "?" | "!" | "?!";                  // signo que salta sobre la escena
 }
-export interface InfoVisual { kind: "info"; bg?: InfoBg; ground?: boolean; tag?: string; beats: InfoBeat[]; transition?: string }
+export interface InfoVisual { shots?: { at: number; k: number; beat: number; extra: boolean }[]; reveal?: boolean; kind: "info"; bg?: InfoBg; ground?: boolean; tag?: string; beats: InfoBeat[]; transition?: string }
 
 /** Estilo «investigación» (InvScene.tsx + Inv3D.tsx, 1-12-2026). Ver EPISODE_FORMAT.md («Tercer estilo»). */
 export type InvScreen =
@@ -197,6 +198,8 @@ export interface Character { id: string; label?: string; color: string; style?: 
   pants?: string }                                   // tamaño: niño 0,68 · adolescente 0,82 · adulto 1
 
 export interface EpisodeProps extends Record<string, unknown> {
+  upgrades?: string[];
+  voiceLevel?: number[];
   fps: number; width: number; height: number; total_frames: number;
   title?: { text: string; part?: number; seconds?: number };
   captions: boolean;

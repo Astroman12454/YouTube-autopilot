@@ -1,0 +1,352 @@
+{
+ "episode_id": "2026-12-14-brain-chip-01-en",
+ "title": "I Paid $99 to Download a New Brain",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "Testing life-story temporal progression in sci-fi comedy with a 'Memory Usage' novelty overlay tracking narrative escalation.",
+ "lane": "test",
+ "test_slot": "2026-12-14T13:00:00+01:00",
+ "exp": {
+  "opening": "climax_first",
+  "format": "life_story",
+  "ending": "question",
+  "fact": "start",
+  "length": "medium",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "mystery",
+  "topic": "sci_fi",
+  "title": "number",
+  "cast": "solo",
+  "upgrade": "none"
+ },
+ "protagonist": {
+  "name": "Earl",
+  "goal": "upgrade his memory"
+ },
+ "promise": {
+  "line": "Earl buys a ninety-nine dollar knock-off brain chip.",
+  "payoff": "s7"
+ },
+ "variety_exception": "Luis 12-12-2026: «solo se renderizan vídeos de HUMOR con Earl»",
+ "characters": [],
+ "sources": [
+  {
+   "id": "nlink",
+   "title": "Neuralink - First Human Patient Progress Update (Jan 2024)",
+   "url": "https://neuralink.com/blog/first-human-patient-progress-update/"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Neuralink performed its first human brain implant in January 2024.",
+   "source_ids": [
+    "nlink"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Earl at eighty is a glitching hard drive. Rewind.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_living_toast",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 80:",
+      "hi": "GLITCHING EARL",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_living_toast",
+      "cam": "whip",
+      "hi_tone": "red"
+     },
+     {
+      "on": "rewind",
+      "head": "REWIND",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_living",
+      "cam": "spin"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Real fact: Neuralink's first brain implant was in twenty-twenty-four. Earl buys a ninety-nine dollar knock-off.",
+   "claim_ids": [
+    "c1"
+   ],
+   "visual": {
+    "kind": "info",
+    "bg": "toon_garage_robot",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YEAR 2024",
+      "hi": "REAL FACT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_garage_robot",
+      "cam": "orbit"
+     },
+     {
+      "on": "earl",
+      "head": "EARL BUYS",
+      "hi": "A $99 CHIP",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_garage_robot",
+      "cam": "crash",
+      "insert": "tip",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Age thirty: he finally remembers where he left his keys.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_kitchen",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 30:",
+      "hi": "MEMORY: 10%",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_kitchen",
+      "cam": "track"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Age forty: he remembers every middle school rejection in four-K.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_suburb",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 40:",
+      "hi": "MEMORY: 40%",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_suburb",
+      "cam": "dutch",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Age fifty: he downloads the internet. His brain is mostly cat memes.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_living_captcha",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 50:",
+      "hi": "MEMORY: 90%",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "look",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_living_captcha",
+      "cam": "crane"
+     },
+     {
+      "on": "his",
+      "head": "BRAIN IS",
+      "hi": "CAT MEMES",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_living_captcha",
+      "cam": "vertigo",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Age sixty: he mines Bitcoin. His ears start to smoke.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_garage",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 60:",
+      "hi": "MEMORY: 100%",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_garage",
+      "cam": "whip"
+     },
+     {
+      "on": "his",
+      "head": "BRAIN OVERHEAT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_garage",
+      "cam": "push",
+      "insert": "tip",
+      "shake": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Age eighty: his subscription expires. He watches ads to remember his name.",
+   "framing": true,
+   "reveal": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_living_toast",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AGE 80:",
+      "hi": "SUBSCRIPTION EXPIRED",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_living_toast",
+      "cam": "orbit",
+      "hi_tone": "red"
+     },
+     {
+      "on": "he",
+      "head": "WATCH ADS",
+      "hi": "FOR YOUR NAME",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_living_toast",
+      "cam": "crash",
+      "insert": "tip",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Would you put a Wi-Fi chip in your brain?",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_living",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "WI-FI CHIP",
+      "hi": "IN YOUR BRAIN?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_living",
+      "cam": "spin"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "I Paid $99 to Download a New Brain",
+  "hashtags": [
+   "#DisasterStory",
+   "#Documentary"
+  ]
+ },
+ "written_by": "gemini/gemini-3-flash-preview"
+}

@@ -17,20 +17,28 @@ import statistics
 import sys
 from pathlib import Path
 
+from . import learn
+from .learn import age_hours as _age_h  # compatibilidad con el colector de cifras
+
 ROOT = Path(__file__).resolve().parents[2]
 BANK_FILE = ROOT / "cutaway" / "experiments.json"
 EP_DIR = ROOT / "episodes"
 EXP_FROM = "2026-12-14"                                   # humor desde aquí: "exp" obligatorio
 EXP_EXEMPT = {"2026-12-14-car-wash-washed-earl-01-en"}    # producido antes de que existiera el banco
 EXPLORE_EVERY = 3                                         # 1 de cada 3 vídeos explora
-MIN_AGE_H = 24                                            # cifras con al menos 24 h de vida
+MIN_AGE_H = 24
+MIN_SAMPLE = 3
+TARGET = {"main": "youtube.views", "test": "tiktok.avg_view_pct"}
 
 
-def focus() -> dict:
+def focus(lane: str = "main") -> dict:
     """Opciones fijadas por el canal (channel.json → humor.focus_exp, p. ej. {"topic": "us_satire"}): el plan las usa SIEMPRE
     mientras estén ahí (Luis, 14-12-2026: «que los siguientes vídeos sean de este estilo»). Se quitan del channel.json para volver a explorar."""
     try:
-        f = (json.loads((ROOT / "channel.json").read_text(encoding="utf-8")).get("humor") or {}).get("focus_exp") or {}
+        h = json.loads((ROOT / "channel.json").read_text(encoding="utf-8")).get("humor") or {}
+        # las PRUEBAS (Luis, 15-12-2026: «esto es para los vídeos de prueba; todas estas cosas hay que ir probándolas») tienen su propio
+        # foco (humor.test_focus_exp, por defecto solo el tema) para que exploren formatos, cámaras, marcos y subtítulos
+        f = (h.get("test_focus_exp") if lane == "test" and "test_focus_exp" in h else h.get("focus_exp")) or {}
     except (OSError, ValueError):
         return {}
     return f if isinstance(f, dict) else {}
@@ -116,6 +124,30 @@ def word_range(ep: dict) -> tuple[int, int] | None:
     return tuple(o["words"]) if "words" in o else None
 
 
+def _look_errors(ep: dict, x: dict) -> list[str]:
+    """Cámara, marco, rótulos y subtítulos (piezas del 15-12-2026)."""
+    errs: list[str] = []
+    beats = [b for s in ep.get("scenes") or [] for b in (s.get("visual") or {}).get("beats") or []]
+    if "camera" in x:
+        faces = [i for i, b in enumerate(beats) if b.get("cam") == "face"]
+        nf = len(faces)
+        if x["camera"] == "closeup" and (nf < 2 or nf * 3 > len(beats) or any(b - a < 3 for a, b in zip(faces, faces[1:]))):
+            errs.append(f"exp.camera closeup: cam «face» en 2 o más beats y como mucho 1 de cada 3 (hay {nf} de {len(beats)})")
+        if x["camera"] == "normal" and nf:
+            errs.append("exp.camera normal: sin cam «face» (eso es camera closeup)")
+    if "frame" in x and (ep.get("frame") == "rec") != (x["frame"] == "rec"):
+        errs.append("exp.frame rec: \"frame\": \"rec\"" if x["frame"] == "rec" else "exp.frame none: sin \"frame\"")
+    if "hud" in x:
+        gs = [g for b in beats for g in (b.get("graphic") if isinstance(b.get("graphic"), list) else [b.get("graphic")]) if isinstance(g, dict) and g.get("type") in ("mission", "scan", "boss")]
+        if x["hud"] == "game" and len(gs) < 2:
+            errs.append("exp.hud game: graphic mission/scan/boss en 2 o más beats")
+        if x["hud"] == "none" and gs:
+            errs.append("exp.hud none: sin graphic mission/scan/boss")
+    if "captions" in x and ep.get("captions_style") != x["captions"]:
+        errs.append(f"exp.captions {x['captions']}: captions_style «{x['captions']}»")
+    return errs
+
+
 def check(ep: dict) -> list[str]:
     """Que la combinación exista y que el guion haga de verdad lo que dice cada opción."""
     errs: list[str] = []
@@ -132,6 +164,8 @@ def check(ep: dict) -> list[str]:
             continue   # pieza añadida después de este episodio
         if o not in spec["options"]:
             errs.append(f"exp.{d}: «{o}» no existe ({', '.join(spec['options'])})")
+        elif spec["options"][o].get("test_only") and ep.get("lane") != "test":
+            errs.append(f"exp.{d} {o}: solo en el carril de pruebas (lane: test)")
         elif spec["options"][o].get("ready") is False:
             errs.append(f"exp.{d}: «{o}» aún no está construido en el motor (ready: false)")
     for d in x:
@@ -149,6 +183,7 @@ def check(ep: dict) -> list[str]:
     f_low = first.lower()
     nar_all = " ".join(s.get("narration", "") for s in sc)
     n = len(_words(nar_all))
+    errs += _look_errors(ep, x)
     # entrada
     op = x["opening"]
     if op == "climax_first" and (ep.get("hook") or {}).get("type") != "ending_first":
@@ -252,75 +287,91 @@ def _perf() -> dict[str, dict]:
     return {x["id"]: x for x in v}
 
 
-def _age_h(entry: dict, st: dict) -> float | None:
-    try:
-        pub = dt.datetime.fromisoformat(str(entry.get("published_at"))[:16])
-        mea = dt.datetime.fromisoformat(str(st.get("data_at") or st.get("measured_at"))[:16])
-    except ValueError:
-        return None
-    return (mea - pub).total_seconds() / 3600
-
-
-def scores(eps: list[dict] | None = None) -> dict[str, float]:
-    """Puntuación por vídeo = media en las redes de (visitas / mediana de visitas de esa red), con % visto si lo hay.
-    1,0 = vídeo mediano del canal; 2,0 = el doble. Solo cifras con ≥24 h de vida."""
-    eps = eps if eps is not None else _episodes()
+def _sample(eps: list[dict] | None, lane: str) -> tuple[list[dict], dict[str, dict]]:
+    """Los borradores y reintentos sin publicar no consumen turnos del experimento."""
     perf = _perf()
-    by_net: dict[str, dict[str, float]] = {}
-    ret: dict[str, dict[str, float]] = {}
-    for e in eps:
-        p = perf.get(e["episode_id"])
-        if not p:
+    try:
+        log = json.loads((EP_DIR / "_produced.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        log = {}
+    sent = {r["id"]: r for r in log.get("episodes", []) if r.get("status") in ("scheduled", "published")}
+    selected, values = [], {}
+    for ep in _episodes() if eps is None else eps:
+        eid = ep["episode_id"]
+        row = perf.get(eid, {})
+        if not (row or eid in sent) or learn.lane_for(ep, row, sent.get(eid, {})) != lane:
             continue
-        for net, st in (p.get("stats") or {}).items():
-            age = _age_h(p, st)
-            if age is not None and age < MIN_AGE_H:
+        selected.append(ep)
+        values[eid] = {}
+        for net, field, _, _ in learn.METRICS:
+            if lane == "test" and net == "youtube":
                 continue
-            if st.get("views") is not None:
-                by_net.setdefault(net, {})[e["episode_id"]] = float(st["views"])
-            if st.get("avg_view_pct") is not None:
-                ret.setdefault(net, {})[e["episode_id"]] = float(st["avg_view_pct"])
-    out: dict[str, list[float]] = {}
-    for table in (by_net, ret):
-        for net, vals in table.items():
-            med = statistics.median(vals.values()) if vals else 0
-            if med <= 0:
-                continue
-            for eid, v in vals.items():
-                out.setdefault(eid, []).append(v / med)
-    return {k: sum(v) / len(v) for k, v in out.items()}
+            v = learn.value(row, net, field, MIN_AGE_H / 24, strict=True)
+            if v is not None:
+                values[eid][f"{net}.{field}"] = v
+    return selected, values
 
 
-def option_stats(eps: list[dict] | None = None) -> dict[str, dict[str, dict]]:
-    eps = eps if eps is not None else _episodes()
-    sc = scores(eps)
-    B = bank()
-    st = {d: {o: {"n": 0, "scored": [], "ids": []} for o in spec["options"]} for d, spec in B.items()}
+def _relative(values: dict[str, dict], target: str) -> dict[str, float]:
+    """La misma red y la misma unidad en el numerador y en la mediana."""
+    data = {eid: row[target] for eid, row in values.items() if target in row}
+    med = statistics.median(data.values()) if data else 0
+    return {eid: v / med for eid, v in data.items()} if med else {}
+
+
+def scores(eps: list[dict] | None = None, lane: str = "main") -> dict[str, float]:
+    return _relative(_sample(eps, lane)[1], TARGET[lane])
+
+
+def _stats(eps: list[dict], values: dict[str, dict], lane: str) -> dict:
+    sc = _relative(values, TARGET[lane])
+    st = {d: {o: {"n": 0, "scored": [], "ids": [], "metrics": {}} for o in spec["options"]} for d, spec in bank().items()}
     for e in eps:
+        eid = e["episode_id"]
         for d, o in e["exp"].items():
-            if d in st and o in st[d]:
-                st[d][o]["n"] += 1
-                st[d][o]["ids"].append(e["episode_id"])
-                if e["episode_id"] in sc:
-                    st[d][o]["scored"].append(sc[e["episode_id"]])
-    for d in st:
-        for o in st[d]:
-            s = st[d][o]["scored"]
-            st[d][o]["score"] = round(statistics.mean(s), 2) if s else None
+            if d not in st or o not in st[d]:
+                continue
+            item = st[d][o]
+            item["n"] += 1
+            item["ids"].append(eid)
+            if eid in sc:
+                item["scored"].append(sc[eid])
+            for key, v in values[eid].items():
+                item["metrics"].setdefault(key, []).append(v)
+    for options in st.values():
+        for item in options.values():
+            item["score"] = statistics.median(item["scored"]) if item["scored"] else None
     return st
 
 
-def plan(mode: str | None = None, seed: str | None = None) -> dict:
-    eps = _episodes()
+def option_stats(eps: list[dict] | None = None, lane: str = "main") -> dict:
+    return _stats(*_sample(eps, lane), lane)
+
+
+def _eligible(st: dict, lane: str) -> tuple[dict, dict]:
+    """La retirada por rendimiento es reversible y nunca sobreescribe el foco."""
+    fixed = focus(lane)
+    ready, paused = {}, {}
+    secondary = has_secondary()
+    for d, spec in bank().items():
+        opts = [o for o, v in spec["options"].items()
+                if v.get("ready") is not False and not v.get("retired") and (lane == "test" or not v.get("test_only"))
+                and (secondary or (d, o) != ("cast", "secondary"))]
+        mature = {o: st[d][o]["score"] for o in opts if len(st[d][o]["scored"]) >= MIN_SAMPLE}
+        paused[d] = {o for o, score in mature.items() if score < 0.5 and max(mature.values()) >= 1
+                     and fixed.get(d) != o and (d, o) != ("upgrade", "none")}
+        ready[d] = [o for o in opts if o not in paused[d]]
+    return ready, paused
+
+
+def plan(mode: str | None = None, seed: str | None = None, lane: str = "main") -> dict:
+    eps, values = _sample(None, lane)
     B = bank()
-    st = option_stats(eps)
+    st = _stats(eps, values, lane)
+    ready, _ = _eligible(st, lane)
+    fixed = focus(lane)
     rnd = random.Random(seed or dt.datetime.now().strftime("%Y-%m-%d-%H"))
-    if mode is None:
-        mode = "explore" if len(eps) % EXPLORE_EVERY == EXPLORE_EVERY - 1 or not any(st[d][o]["score"] is not None for d in st for o in st[d]) else "exploit"
     last = eps[-1]["exp"] if eps else {}
-    ready = {d: [o for o, v in spec["options"].items() if v.get("ready") is not False and not v.get("retired")] for d, spec in B.items()}   # retired: descartada por el análisis diario
-    if "cast" in ready and not has_secondary():   # canal sin personaje secundario (aún): esa opción no se le pide
-        ready["cast"] = [o for o in ready["cast"] if o != "secondary"] or ready["cast"]
 
     def least(d: str, avoid: str | None = None) -> str:
         cands = [o for o in ready[d] if o != avoid] or ready[d]
@@ -329,35 +380,52 @@ def plan(mode: str | None = None, seed: str | None = None) -> dict:
         boost = [o for o in low if B[d]["options"][o].get("boost")]   # lo que Luis pide probar primero
         return rnd.choice(boost or low)
 
-    def best(d: str) -> str | None:
-        sc = [(st[d][o]["score"], o) for o in ready[d] if st[d][o]["score"] is not None and len(st[d][o]["scored"]) >= 2]
-        return max(sc)[1] if sc else None
+    winners = {}
+    for d, opts in ready.items():
+        ranked = [(st[d][o]["score"], o) for o in opts if len(st[d][o]["scored"]) >= MIN_SAMPLE]
+        if ranked and max(ranked)[0] > 1:
+            winners[d] = max(ranked)[1]
 
+    if mode is None:
+        mode = "explore" if not winners or len(eps) % EXPLORE_EVERY == EXPLORE_EVERY - 1 else "exploit"
     pick, why = {}, {}
-    if mode == "exploit":
-        for d in B:
-            b = best(d)
-            pick[d], why[d] = (b, "la que mejor va") if b else (least(d, last.get(d)), "aún sin datos: la menos probada")
-        d = rnd.choice(list(B))
-        pick[d], why[d] = least(d, pick[d]), "la única pieza que cambia (probar contra la que gana)"
-    else:
-        for d in B:
+    for d in B:
+        if fixed.get(d) in ready[d]:
+            pick[d], why[d] = fixed[d], "fijada por el canal"
+        elif mode == "exploit" and d in winners:
+            pick[d], why[d] = winners[d], f"mejor mediana de {TARGET[lane]}"
+        elif mode == "exploit" and last.get(d) in ready[d]:
+            pick[d], why[d] = last[d], "se mantiene para comparar"
+        else:
             pick[d], why[d] = least(d, last.get(d)), "la menos probada"
-    for d, o in focus().items():   # formato fijado por el canal: manda sobre explorar/explotar
-        if d in ready and o in ready[d]:
-            pick[d], why[d] = o, "fijada por el canal (humor.focus_exp)"
+    if mode == "exploit":
+        free = [d for d in B if len(ready[d]) > 1 and fixed.get(d) not in ready[d]]
+        if free:
+            d = rnd.choice([d for d in free if d not in winners] or free)
+            pick[d], why[d] = least(d, pick[d]), "una variación frente a las opciones elegidas"
     return {"mode": mode, "exp": pick, "why": why, "how": {d: B[d]["options"][o]["how"] for d, o in pick.items()}}
 
 
 def report() -> str:
-    st = option_stats()
-    B = bank()
     lines = []
-    for d, spec in B.items():
-        lines.append(f"\n{spec['label']} ({d})")
-        for o, v in sorted(st[d].items(), key=lambda kv: -(kv[1]["score"] or -1)):
-            s = "—" if v["score"] is None else f"{v['score']:.2f}"
-            lines.append(f"  {o:24s} vídeos {v['n']:2d}  con cifras {len(v['scored']):2d}  puntuación {s}")
+    for lane, label in learn.LANES.items():
+        st = option_stats(lane=lane)
+        _, paused = _eligible(st, lane)
+        lines.append(f"\n{label} · medianas a partir de {MIN_AGE_H} h · índice 1 = mediana de {TARGET[lane]}")
+        for d, spec in bank().items():
+            lines.append(f"\n{spec['label']} ({d})")
+            for o, item in st[d].items():
+                if lane == "main" and spec["options"][o].get("test_only"):
+                    continue
+                score = item["score"]
+                index = "—" if score is None else f"{score:.2f}"
+                note = " · en pausa por rendimiento" if o in paused[d] else ""
+                fields = []
+                for net, field, name, unit in learn.METRICS:
+                    vals = item["metrics"].get(f"{net}.{field}")
+                    if vals:
+                        fields.append(f"{name} {statistics.median(vals):g}{unit} (n={len(vals)})")
+                lines.append(f"  {o:24s} vídeos {item['n']:2d}  índice {index}{note}  " + " · ".join(fields))
     return "\n".join(lines)
 
 

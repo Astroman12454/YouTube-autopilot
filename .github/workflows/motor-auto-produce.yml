@@ -133,6 +133,7 @@ jobs:
             git diff --cached --quiet && break
             git commit -qm "programado: $ID (${{ inputs.slot }}, producción automática)"
             git push -q origin HEAD:main && break
+            if [ "$i" = 5 ]; then echo "::error::No se guardó el estado de $ID. Comprueba el registro antes de reintentar"; exit 1; fi
             git reset -q --hard HEAD~1; sleep $((i * 7))
           done
           TITLE=$(python -c "import json;print(json.load(open('/tmp/manifest.json')).get('title','$ID'))")

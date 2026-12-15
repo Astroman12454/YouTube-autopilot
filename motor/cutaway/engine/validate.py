@@ -334,7 +334,7 @@ def _published_ids(root: Path) -> set[str]:
         return set()
 
 
-CAM_MOVES = ("orbit", "vertigo", "crane", "dutch", "whip", "crash", "push", "spin", "track")   # = Toon3D.CAM_MOVES (test)
+CAM_MOVES = ("orbit", "vertigo", "crane", "dutch", "whip", "crash", "push", "spin", "track", "face")   # = Toon3D.CAM_MOVES (test)
 
 
 def _cam_rules(ep: dict, errs: list[str]) -> None:
@@ -349,6 +349,8 @@ def _cam_rules(ep: dict, errs: list[str]) -> None:
                     errs.append(f"{sc.get('id')} beat {i}: cam '{b['cam']}' no existe ({', '.join(CAM_MOVES)})")
                 elif not (isinstance(bg, str) and bg.startswith("toon_")):
                     errs.append(f"{sc.get('id')} beat {i}: cam solo funciona sobre escenarios toon_*")
+                elif b["cam"] == "face" and (ep.get("lane") != "test" or (ep.get("exp") or {}).get("camera") != "closeup" or b.get("insert")):
+                    errs.append(f"{sc.get('id')} beat {i}: face solo en pruebas con exp.camera closeup y sin insert")
                 elif b["cam"] in ("crash", "push") and not b.get("insert"):   # acercarse a Earl lo haría más grande que 1/3
                     errs.append(f"{sc.get('id')} beat {i}: cam '{b['cam']}' acerca la cámara a un objeto: necesita insert")
 
@@ -905,16 +907,45 @@ def _toon_rules(ep: dict, errs: list[str]) -> None:
         errs.append(f"scenes[{i}]: objeto 2D «{t}» en un vídeo con escenarios 3D (tiene que estar en el escenario 3D)")
 
 
+def _opening_errors(ep: dict) -> list[str]:
+    """La cámara de detalle oculta al protagonista incluso si hay mascota en el JSON."""
+    if str(ep.get("episode_id", ""))[:10] < "2026-12-15" and "hook_freeze" not in (ep.get("upgrades") or []):
+        return []  # conservar la validación de los episodios históricos
+    v = (ep.get("scenes") or [{}])[0].get("visual") or {}
+    b = (v.get("beats") or [{}])[0]
+    errs = []
+    if v.get("kind") != "info" or not str(b.get("bg", v.get("bg"))).startswith("toon_"):
+        errs.append("arranque: la primera imagen debe ser una escena toon_*")
+    if b.get("insert") or ep.get("title_card"):
+        errs.append("arranque: muestra al protagonista antes del detalle, sin insert ni title_card")
+    if not any(str(b.get(f) or "").strip() for f in ("head", "hi")):
+        errs.append("arranque: falta un titular legible desde el fotograma 0 (head o hi)")
+    g = b.get("graphic")
+    hero = next((x for x in (g if isinstance(g, list) else [g]) if isinstance(x, dict)
+                 and x.get("type") == "mascot" and x.get("who") != "secondary"
+                 and (x.get("look") == "3d" or (x.get("who") in NARRATORS and x.get("look") != "2d"))), None)
+    if not hero:
+        errs.append("arranque: falta el protagonista (mascot con look 3d)")
+    elif hero.get("pose") not in {"panic", "run", "point", "cheer", "shrug", "facepalm", "wave", "recoil", "plead"}:
+        errs.append("arranque: empieza en plena acción (panic, run, point, cheer, shrug, facepalm, wave, recoil o plead)")
+    return errs
+
+
 def _humor_rules(ep: dict, errs: list[str]) -> None:
     """Humor de Earl (Luis, 11-12-2026, referencia @elrizoloco): de tú al espectador, corto, cortes secos, subtítulos karaoke."""
     if ep.get("format") != "humor":
         return
+    from .story import story_errors
+    errs.extend(story_errors(ep))
+    errs.extend(_opening_errors(ep))
     if _exp.active(ep):   # primera frase y duración: las decide exp (experiments.check)
         for i, sc in enumerate(ep["scenes"][1:], 1):
             if sc.get("visual", {}).get("transition", "cut") != "cut":
                 errs.append(f"scenes[{i}]: humor con cortes secos entre escenas (transition: cut)")
-        if ep.get("captions_style") != "karaoke":
-            errs.append("humor: captions_style karaoke (subtítulos de 2–3 palabras con la que suena en amarillo)")
+        if ep.get("captions_style") != (ep["exp"].get("captions") or "karaoke"):
+            errs.append(f"humor: captions_style {ep['exp'].get('captions') or 'karaoke'} (lo marca exp.captions)")
+        if ep.get("frame") not in (None, "rec"):
+            errs.append("frame: solo \"rec\" (marco de grabadora)")
         return
     first = re.split(r"(?<=[.!?])\s+", ep["scenes"][0]["narration"].strip())[0].lower()
     if not re.search(r"\byou('re|'ve|'d|'ll)?\b|\byour\b", first):
@@ -955,6 +986,14 @@ def validate(ep: dict) -> list[str]:
     ups = ep.get("upgrades", [])
     if not isinstance(ups, list) or any(u not in SPEC.get("upgrades", []) for u in ups):
         errs.append(f"upgrades: mejoras desconocidas {ups} (válidas: {SPEC.get('upgrades', [])})")
+    elif "hook_30" in ups and ep.get("lane") != "test":
+        errs.append("hook_30 solo se puede usar en pruebas")
+    elif "smooth_30" in ups:
+        errs.append("smooth_30 solo se puede medir en local con preview --upgrade smooth_30, pendiente de verificar el tiempo en Actions")
+    elif ep.get("format") == "humor" and isinstance(ep.get("exp"), dict) and ep["exp"].get("upgrade"):
+        up = ep["exp"]["upgrade"]
+        if ups != ([] if up == "none" else [up]):
+            errs.append("exp.upgrade debe coincidir con la única mejora en upgrades para poder comparar resultados")
     for i, sc in enumerate(ep["scenes"]):   # voz que actúa (acting.py)
         if "pause_before" in sc and not (isinstance(sc["pause_before"], (int, float)) and 0 <= sc["pause_before"] <= 0.8):
             errs.append(f"scenes[{i}].pause_before: segundos entre 0 y 0,8")

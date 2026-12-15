@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import copy
 
-from .validate import beat_word_indices, words
+from .validate import NARRATORS, beat_word_indices, words
 
 LEAD_S = 0.25        # silencio antes de la primera palabra
 TAIL_S = 0.9         # respiro tras la última palabra
@@ -16,14 +16,18 @@ def scene_word_counts(ep: dict) -> list[int]:
 
 def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dict:
     """timed: (inicio, fin, palabra) en segundos del audio, una entrada por palabra del guion (en orden)."""
+    lead = LEAD_S
+    if ep.get("format") == "humor":
+        # El margen debe ser idéntico en la mezcla, la animación facial y los subtítulos.
+        lead = max(0.067, float(ep["scenes"][0].get("pause_before") or 0))
     counts = scene_word_counts(ep)
     if sum(counts) != len(timed):
         raise ValueError(f"palabras del guion ({sum(counts)}) y tiempos ({len(timed)}) no coinciden")
     starts, idx = [], 0
     for c in counts:
-        starts.append(timed[idx][0] + LEAD_S)
+        starts.append(timed[idx][0] + lead)
         idx += c
-    end_audio = timed[-1][1] + LEAD_S + TAIL_S
+    end_audio = timed[-1][1] + lead + TAIL_S
     bounds = [0.0] + starts[1:] + [end_audio]
     # escenas demasiado cortas: se empuja el corte (la voz sigue sincronizada con sus palabras)
     for i in range(1, len(bounds) - 1):
@@ -34,10 +38,16 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
     for i, (s, c) in enumerate(zip(ep["scenes"], counts)):
         ws = []
         for (a, b, _w), raw in zip(timed[idx:idx + c], words(s["narration"])):
-            ws.append({"w": raw, "s": round((a + LEAD_S) * fps), "e": max(round((b + LEAD_S) * fps), round((a + LEAD_S) * fps) + 2)})
+            ws.append({"w": raw, "s": round((a + lead) * fps), "e": max(round((b + lead) * fps), round((a + lead) * fps) + 2)})
         idx += c
         vis = resolve_beats(s, ws, frames[i], fps)
         nf = max(1, frames[i + 1] - frames[i])
+        if ep.get("format") == "humor" and s.get("reveal") and i > 0:
+            vis["reveal"] = True
+        if vis.get("kind") == "info" and str(vis.get("bg")).startswith("toon_"):
+            from .shots import toon_plan
+            pov = (ep.get("exp") or {}).get("format") == "pov_paranoia"
+            vis["shots"] = toon_plan(vis, ws, frames[i], nf, fps, pov)
         if vis.get("kind") == "inv":   # director de planos del 3D: corte en cada beat y como mucho cada 2 s (ver shots.py)
             from . import shots as _shots
             if vis.get("plan"):   # plano a plano escrito a mano (norma de Luis, 2-12-2026): cada plano con su sitio según la frase
@@ -46,7 +56,7 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
                 vis = {**vis, "shots": _shots.plan([b.get("at", 0.0) for b in vis.get("beats") or []], nf / fps, i)}
         scenes.append({"id": s["id"], "start": frames[i], "frames": nf, "visual": vis, "words": ws, **({"speaker": "secondary"} if s.get("speaker") == "secondary" else {})})
     dress(ep, scenes)
-    return {"scenes": scenes, "total_frames": frames[-1], "duration_s": frames[-1] / fps, "cuts_s": [f / fps for f in frames[1:-1]]}
+    return {"lead_s": lead, "scenes": scenes, "total_frames": frames[-1], "duration_s": frames[-1] / fps, "cuts_s": [f / fps for f in frames[1:-1]]}
 
 
 def proportional(text_words: list[str], duration: float) -> list[tuple[float, float, str]]:
@@ -70,6 +80,11 @@ def resolve_beats(scene: dict, ws: list[dict], start: int, fps: int) -> dict:
     idx = beat_word_indices(scene["narration"], v["beats"])
     last = 0.0
     for k, (b, j) in enumerate(zip(v["beats"], idx)):
+        graphics = b.get("graphic")
+        if str(b.get("bg", v.get("bg"))).startswith("toon_"):
+            for g in graphics if isinstance(graphics, list) else [graphics]:
+                if isinstance(g, dict) and g.get("type") == "mascot" and g.get("who") in NARRATORS:
+                    g.setdefault("look", "3d")
         if k == 0:
             b["at"] = 0.0
             continue

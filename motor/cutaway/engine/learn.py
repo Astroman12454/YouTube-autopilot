@@ -1,20 +1,14 @@
-"""Aprender de nuestros propios vídeos (26-11-2026; corregido el 5-12-2026).
+"""Medianas por carril, red y unidad a los tres días de vida del vídeo.
 
-episodes/_performance.json guarda, por vídeo publicado, las cifras de cada red (Buffer, vidIQ/YouTube Studio, TikTok…).
-Este script las cruza con lo que el motor sabe de cada episodio (estilo, gancho, pilar, duración, bucle, subtítulos) y dice qué
-funciona mejor en Mayday Atlas. Uso: python -m cutaway.engine.learn  (--json para la salida en bruto).
-
-Corrección 5-12-2026: la versión anterior mezclaba unidades. Si un vídeo no tenía retención, usaba la SUMA de visitas como
-«puntuación» y la promediaba con porcentajes de retención de otros vídeos (Apollo 13 = 442, BA 5390 = 744…). Eso inflaba los grupos
-`investigation` y `stakes`. Ahora cada red se mide por separado y en sus propias unidades, con medianas:
-  - TikTok: segundos vistos de media (avg_view_s) y % visto; Instagram: % visto; YouTube: visitas (Buffer no da retención de YT).
-  - Solo cuentan vídeos con ≥ MIN_AGE_DAYS días de vida al medir (la cifra de un vídeo de 5 h no se compara con una de 5 días).
-Con menos de 3 vídeos por grupo solo orienta. Muestras pequeñas: tendencias, no pruebas.
+python -m cutaway.engine.learn [--json] muestra la producción y las pruebas por
+separado. La fecha real de Buffer prevalece sobre la de consulta. Los registros
+históricos sin fechas se mantienen solo en este resumen descriptivo.
 """
 from __future__ import annotations
 
 import datetime as dt
 import json
+import math
 import statistics as st
 import sys
 from pathlib import Path
@@ -24,7 +18,9 @@ EP_DIR = ROOT / "episodes"
 FEATURES = ("style", "hook", "pillar", "duration_bucket", "loop", "captions_style", "hook_header", "experiment")
 MIN_AGE_DAYS = 3
 # (red, campo, etiqueta, unidad)
+LANES = {"main": "Producción", "test": "Pruebas de TikTok e Instagram"}
 METRICS = (
+    ("tiktok", "views", "TikTok visitas", ""),
     ("tiktok", "avg_view_s", "TikTok s vistos", "s"),
     ("tiktok", "avg_view_pct", "TikTok % visto", "%"),
     ("instagram", "avg_view_pct", "Instagram % visto", "%"),
@@ -41,37 +37,47 @@ def _features(ep_id: str) -> dict:
     ep = json.loads(f.read_text())
     words = sum(len(s.get("narration", "").split()) for s in ep.get("scenes", []))
     secs = words / 3.0
-    return {"style": ep.get("style", "cutaway"), "hook": (ep.get("hook") or {}).get("type", "none"), "pillar": ep.get("pillar", "?"),
+    return {"lane": lane_for(ep), "style": ep.get("style", "cutaway"), "hook": (ep.get("hook") or {}).get("type", "none"), "pillar": ep.get("pillar", "?"),
             "duration_bucket": "<45s" if secs < 45 else "45-60s" if secs <= 60 else "60-90s" if secs <= 90 else ">90s",
             "loop": bool(ep.get("loop")), "captions_style": ep.get("captions_style", "chunk"),
             "hook_header": bool((ep.get("hook") or {}).get("header")), "experiment": ep.get("experiment", "—")}
 
 
-def _published(entry: dict) -> dt.date | None:
-    raw = entry.get("published_at") or entry.get("id", "")[:10]
+def lane_for(*records: dict) -> str:
+    """Basta la marca del episodio o la del registro de rendimiento."""
+    return "test" if any(r.get("prueba") or r.get("lane") == "test" for r in records) else "main"
+
+
+def _utc(raw) -> dt.datetime:
+    # El colector guarda UTC sin sufijo. Una zona explícita sí se convierte.
+    t = dt.datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+    return t.astimezone(dt.timezone.utc) if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+
+
+def age_hours(entry: dict, net: dict) -> float | None:
     try:
-        return dt.date.fromisoformat(raw[:10])
+        measured = _utc(net.get("data_at") or net.get("measured_at"))
+        published = _utc(entry.get("published_at"))
     except ValueError:
         return None
+    return (measured - published).total_seconds() / 3600
 
 
-def _age_days(entry: dict, net: dict) -> int | None:
-    pub = _published(entry)
-    try:
-        measured = dt.date.fromisoformat(str(net.get("measured_at", ""))[:10])
-    except ValueError:
-        return None
-    return (measured - pub).days if pub else None
-
-
-def value(entry: dict, network: str, field: str, min_age: int = MIN_AGE_DAYS) -> float | None:
-    """Cifra de una red y un campo, solo si el vídeo tenía edad suficiente al medirse. Nunca mezcla redes ni unidades."""
+def value(entry: dict, network: str, field: str, min_age: int = MIN_AGE_DAYS, *, strict: bool = False) -> float | None:
+    """En modo estricto solo se admiten mediciones con edad conocida."""
     net = (entry.get("stats") or {}).get(network) or {}
     v = net.get(field)
-    if not isinstance(v, (int, float)):
+    if type(v) not in (int, float) or not math.isfinite(v) or v < 0:
         return None
-    age = _age_days(entry, net)
-    if age is not None and age < min_age:
+    if field.startswith("avg_view_") and net.get("views") == 0:
+        return None  # sin reproducciones no hay retención
+    if not strict and not entry.get("published_at"):
+        entry = {**entry, "published_at": entry.get("id", "")[:10]}
+    age = age_hours(entry, net)
+    if age is None:
+        if strict or net.get("data_at") or net.get("measured_at"):
+            return None
+    elif age < 24 * min_age:
         return None
     return float(v)
 
@@ -82,20 +88,21 @@ def score(entry: dict) -> float | None:
     return value(entry, "instagram", "avg_view_pct")
 
 
-def report(perf: dict, min_age: int = MIN_AGE_DAYS) -> dict:
+def report(perf: dict, min_age: int = MIN_AGE_DAYS, lane: str = "main") -> dict:
     rows = []
     for e in perf.get("videos", []):
         feats = _features(e["id"])
-        if not feats:
+        if not feats or lane_for(e, feats) != lane:
             continue
-        vals = {f"{n}.{k}": value(e, n, k, min_age) for n, k, _, _ in METRICS}
+        vals = {f"{n}.{k}": value(e, n, k, min_age) for n, k, _, _ in METRICS
+                if lane != "test" or n != "youtube"}
         if all(v is None for v in vals.values()):
             continue
         rows.append({"id": e["id"], **feats, **vals})
-    out = {"videos": len(rows), "min_age_days": min_age, "metrics": [], "by": {}}
+    out = {"lane": lane, "videos": len(rows), "min_age_days": min_age, "metrics": [], "by": {}}
     for n, k, label, unit in METRICS:
         key = f"{n}.{k}"
-        if not any(r[key] is not None for r in rows):
+        if not any(r.get(key) is not None for r in rows):
             continue
         out["metrics"].append({"key": key, "label": label, "unit": unit})
         for f in FEATURES:
@@ -112,19 +119,21 @@ def main(argv=None) -> int:
     args = argv if argv is not None else sys.argv[1:]
     path = EP_DIR / "_performance.json"
     perf = json.loads(path.read_text()) if path.exists() else {"videos": []}
-    rep = report(perf)
+    reports = {lane: report(perf, lane=lane) for lane in LANES}
     if "--json" in args:
-        print(json.dumps(rep, indent=1, ensure_ascii=False))
+        print(json.dumps(reports, indent=1, ensure_ascii=False))
         return 0
-    print(f"{rep['videos']} vídeos con datos · solo cifras medidas con ≥{rep['min_age_days']} días de vida · medianas por red")
-    for f, per_metric in rep["by"].items():
-        print(f"\n{f}:")
-        for m in rep["metrics"]:
-            gs = per_metric.get(m["key"], [])
-            if not gs:
-                continue
-            cells = "  ".join(f"{g['value']} {g['median']}{m['unit']} (n={g['n']}{'*' if g['n'] < 3 else ''})" for g in gs)
-            print(f"  {m['label']:>18}: {cells}")
+    for lane, rep in reports.items():
+        print(f"\n{LANES[lane]}")
+        print(f"{rep['videos']} vídeos con datos · solo cifras medidas con ≥{rep['min_age_days']} días de vida · medianas por red")
+        for f, per_metric in rep["by"].items():
+            print(f"\n{f}:")
+            for m in rep["metrics"]:
+                gs = per_metric.get(m["key"], [])
+                if not gs:
+                    continue
+                cells = "  ".join(f"{g['value']} {g['median']}{m['unit']} (n={g['n']}{'*' if g['n'] < 3 else ''})" for g in gs)
+                print(f"  {m['label']:>18}: {cells}")
     print("\n* n<3: solo orienta. Las redes no se mezclan; compara grupos dentro de la misma fila.")
     return 0
 

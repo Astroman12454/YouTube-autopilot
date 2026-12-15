@@ -67,11 +67,13 @@ def compress(src: Path, dest: Path) -> dict:
     pieces, last, removed, longest = [], 0, 0, 0.0
     for a, b in gaps(y, sr):
         g = (b - a) / sr; keep = target(g)
-        cut = int((g - keep) * sr)
+        cut = round((g - keep) * sr)
         if cut <= 2 * xf:
             longest = max(longest, g); continue
-        h = (b - a - cut) // 2                      # se conserva la mitad del hueco que queda a cada lado
-        left_end, right_start = a + h, b - (b - a - cut - h)
+        # La unión también ocupa tiempo. Reservar sus muestras dentro del hueco final
+        # evita sumar 15 ms tras cada pausa y conserva los dos bordes de la voz.
+        sides = b - a - cut - xf
+        left_end, right_start = a + sides // 2, b - (sides - sides // 2)
         head, tail = y[last:left_end + xf], y[right_start - xf:right_start]
         t = np.linspace(0, np.pi / 2, xf, dtype=np.float32)
         seam = head[-xf:] * np.cos(t) + tail * np.sin(t)   # potencia constante

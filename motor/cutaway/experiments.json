@@ -23,6 +23,7 @@
      "how": "Primera frase anuncia una lista («3 ways your car wash hates you.») y el vídeo la cumple."
     },
     "object_closeup": {
+     "retired": true,
      "how": "Fotograma 0 = el objeto cotidiano del chiste a pantalla llena (pantalla, cartel o aparato que se lee sin sonido, \"insert\" en el primer beat) y el titular; Earl entra en el segundo beat, antes de 1,5 s. Sale del CAPTCHA del 12-12 (2,6 veces la mediana)."
     },
     "silent_title": {
@@ -61,6 +62,11 @@
     "spiral": {
      "how": "Espiral de giros (referencia @elrizoloco «¿Y si te pierdes en Fabrik?», 14-12-2026; la quiere Luis como estilo por defecto). Frase 1 = situación cotidiana de EE. UU. en pregunta («What if you got lost at Coachella?»). Luego 4–5 giros, cada uno MÁS absurdo y en una frase, con salto de tiempo («You go in Friday. You find the exit on Tuesday.»), un grupo de caricaturas que te adopta (beat `extras`, p. ej. 2 tourist o 2 texan: muy grandes, exagerados; solo cuando channel.json → humor.caricatures_approved; si no, cuéntalo con Earl y el gag gráfico), una consecuencia física imposible contada como dato (gráfico xray: «the bass moved your liver to your shoulder»), y un remate final con un sitio real cercano y lo que te ha cambiado («You walk out in Indio and can only say 'untz untz'»). El cierre y la duración los marcan las piezas ending y length (en la referencia: pregunta abierta «How long would YOU last?» y ~22 s). Cada giro con su gag visual: maze (perdido, el día cambia arriba), xray, sfx_words, mascot, o caricaturas.",
      "boost": true
+    },
+    "pov_paranoia": {
+     "how": "POV paranoia (referencia de 300.000 likes, 15-12-2026: «vas a la tienda colocado a por agua»): una misión MÍNIMA y cotidiana de EE. UU. (comprar agua en la gasolinera, pagar en el súper, el drive-thru, el control del aeropuerto, devolver algo en el DMV) contada de tú y desde dentro de la cabeza, como si fuera una operación de espías: todo el mundo te vigila (la abuela del pan, el de seguridad «encubierto»), dudas absurdas (dos botellas iguales, devuelves una), ensayas la frase para el que cobra (el «jefe final») y el final es un fallo físico tonto (sales corriendo y te comes la puerta). Una situación, muchos giros pequeños, sin cambiar de sitio más de 2–3 veces.",
+     "boost": true,
+     "test_only": true
     }
    }
   },
@@ -288,8 +294,106 @@
    "label": "Mejora del motor en prueba",
    "since": "2026-12-14",
    "options": {
+    "cam_sfx": {
+     "how": "Activa cam_sfx en upgrades. Usa whip después del arranque o crash con insert y reserva la palabra clave del último titular para el remate.",
+     "boost": true
+    },
+    "hook_freeze": {
+     "how": "En upgrades, hook_freeze mantiene el gesto durante 0,4 s y lo señala en rojo. Titular corto, protagonista solo, de frente, sin insert.",
+     "boost": true
+    },
+    "impact_frame": {
+     "how": "En upgrades, impact_frame acentúa la revelación o el último beat con líneas radiales, una vibración y un destello de tres fotogramas.",
+     "boost": true
+    },
+    "squash_stretch": {
+     "how": "Activa squash_stretch en upgrades para comprimir el torso y recuperar la altura al reaccionar con panic, cheer, recoil, shock o scared.",
+     "boost": true
+    },
+    "cartoon_face": {
+     "how": "Activa cartoon_face en upgrades. Con shock o scared saltan los ojos y cae una gota, angry marca la vena y happy o smug colorean las mejillas.",
+     "boost": true
+    },
+    "hook_30": {
+     "test_only": true,
+     "how": "Activa hook_30 en upgrades para calcular el mundo y la cámara a 30 imágenes por segundo solo en el primer segundo. Abre en plena acción.",
+     "boost": true
+    },
+    "smooth_30": {
+     "ready": false,
+     "how": "Solo para medir en local. En upgrades, smooth_30 calcula mundo, cámara, personaje y boca cada fotograma a 30 FPS. No planificar hasta verificar el coste en Actions.",
+     "boost": true
+    },
+    "rim_light": {
+     "how": "Activa rim_light en upgrades para separar las siluetas del fondo con un filo de luz suave en el material de plastilina.",
+     "boost": true
+    },
+    "pop_words": {
+     "how": "Activa pop_words en upgrades para destacar la última palabra hablada de cada escena en una pegatina en lugar de superponerla al karaoke.",
+     "boost": true
+    },
     "none": {
      "how": "Sin mejora en prueba."
+    }
+   }
+  },
+  "camera": {
+   "label": "Cámara",
+   "binary": true,
+   "since": "2026-12-16",
+   "options": {
+    "normal": {
+     "how": "Planos de siempre: Earl a 1/3 del alto."
+    },
+    "closeup": {
+     "how": "Primeros planos de la cara de Earl (cam: face) en 2 o más beats de reacción, como mucho 1 de cada 3 beats: la cara llena la pantalla con gran angular (referencia de 300.000 likes).",
+     "boost": true,
+     "test_only": true
+    }
+   }
+  },
+  "frame": {
+   "label": "Marco",
+   "binary": true,
+   "since": "2026-12-16",
+   "options": {
+    "none": {
+     "how": "Sin marco."
+    },
+    "rec": {
+     "how": "Marco de grabadora en todo el vídeo (\"frame\": \"rec\"): punto rojo REC, esquinas y contador, como cámara de seguridad o de móvil.",
+     "boost": true,
+     "test_only": true
+    }
+   }
+  },
+  "hud": {
+   "label": "Rótulos de videojuego",
+   "binary": true,
+   "since": "2026-12-16",
+   "options": {
+    "none": {
+     "how": "Sin rótulos de videojuego."
+    },
+    "game": {
+     "how": "Rótulos de videojuego/espía en 2 o más beats: graphic mission («MISSION: WATER»), scan («SCANNING…» con recuadro sobre alguien) o boss («FINAL BOSS: CASHIER» con barra de vida).",
+     "boost": true,
+     "test_only": true
+    }
+   }
+  },
+  "captions": {
+   "label": "Subtítulos",
+   "binary": true,
+   "since": "2026-12-16",
+   "options": {
+    "karaoke": {
+     "how": "Subtítulos de 2–3 palabras con la que suena en amarillo."
+    },
+    "word": {
+     "how": "Subtítulos de UNA palabra cada vez, grandes en el centro (captions_style: word), como la referencia de 300.000 likes.",
+     "boost": true,
+     "test_only": true
     }
    }
   }

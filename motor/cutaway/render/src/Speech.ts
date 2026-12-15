@@ -10,9 +10,18 @@ export const SpeakerCtx = createContext<string>("main");
 
 const syllables = (w: string) => Math.max(1, (w.toLowerCase().replace(/[^a-z]/g, "").replace(/e$/, "").match(/[aeiouy]+/g) ?? []).length);
 
-export function mouthAt(words: Word[], frame: number): number {
+export function mouthAt(words: Word[], frame: number, level?: number): number {
   const w = words.find((x) => frame >= x.s && frame <= x.e);
+  // La vista previa sin audio conserva la estimación por sílabas.
   if (!w) return 0;
+  if (level !== undefined) {
+    if (level < 0.06) return 0;
+    const token = w.w.toLowerCase().replace(/[^a-z]/g, "");
+    // Cierre bilabial al atacar /p/, /b/, /m/ y al soltar una consonante final.
+    if ((frame === w.s && /^[pbm]/.test(token)) || (frame >= w.e - 1 && /[pbm]$/.test(token))) return 0;
+    const aperture = /[ao]/.test(token) ? 1 : 0.82;
+    return Math.min(1, level * aperture);
+  }
   const len = Math.max(2, w.e - w.s), n = syllables(w.w), u = (frame - w.s) / len;
   const k = Math.abs(Math.sin(Math.PI * u * n));
   return Math.min(1, 0.25 + 0.75 * k) * Math.min(1, (w.e - frame + 1) / 2);   // se cierra en el último fotograma de la palabra

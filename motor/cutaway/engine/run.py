@@ -82,6 +82,26 @@ def speaker_runs(ep: dict) -> list[tuple[str, list[dict]]]:
     return runs
 
 
+def delivery(ep: dict) -> str:
+    """Una indicación por toma, respetando la voz configurada y el estilo del secundario."""
+    if ep.get("voice", {}).get("style"):
+        return ep["voice"]["style"]
+    if ep.get("format") != "humor":
+        return STYLE
+    fmt = (ep.get("exp") or {}).get("format")
+    if fmt == "spiral":
+        return ("Tell a friend what just happened in conversational American English. Start mid-crisis, "
+                "no announcer voice. Keep a quick connected rhythm through commas. Each consequence "
+                "surprises you a little more. Stress one unexpected word per line, then land the "
+                "last place name completely straight. No long pauses or added words.")
+    if fmt == "pov_paranoia":
+        return ("American English, close and confidential, as if a friend might overhear you. "
+                "Start urgent and speak clearly at normal volume. Treat ordinary things like clues. "
+                "Flow through commas, take tiny breaths, speed up as suspicions build. "
+                "Deliver the last mistake with quiet embarrassment. No whispers or added words.")
+    return HUMOR_STYLE
+
+
 def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, str]:
     from video_engine import voice
 
@@ -122,7 +142,7 @@ def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, s
 
     cfg = copy.deepcopy(load_config())
     humor = ep.get("format") == "humor"
-    cfg["voice"]["style_default"] = cfg["voice"]["style_by_language"]["en"] = ep.get("voice", {}).get("style") or (HUMOR_STYLE if humor else STYLE)
+    cfg["voice"]["style_default"] = cfg["voice"]["style_by_language"]["en"] = delivery(ep)
     sb = {"language": "en-US", "narration": {"full_text": narration_text(ep), "voice": {"voice_name": ep.get("voice", {}).get("name") or channel().get("humor", {}).get("voice") or HUMOR_VOICE} if humor else ({"voice_name": ep["voice"]["name"]} if ep.get("voice", {}).get("name") else {})}}
     engine = {"auto": None, "gemini": None, "kokoro": "kokoro", "silence": "silence"}[mode]
     return voice.synthesize(sb, cfg, dest, allow_fallback=mode != "gemini", log=log, engine=engine)
@@ -275,8 +295,8 @@ VOICE_LUFS, MUSIC_LUFS, SFX_LUFS = -16, -36, -28
 MAX_VIDEO_RATE = "8M"
 
 
-def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: float, sfx_wav: Path | None = None) -> None:
-    lead = int(timeline.LEAD_S * 1000)
+def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: float, sfx_wav: Path | None = None, *, lead_s: float = timeline.LEAD_S) -> None:
+    lead = round(lead_s * 1000)
     voice = (f"[1:a]adelay={lead}|{lead},aformat=channel_layouts=stereo,"
              f"acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=2,loudnorm=I={VOICE_LUFS}:TP=-2:LRA=6,aresample=48000,apad=whole_dur={duration + 0.5:.3f}[v]")
     # 10-12-2026 (Indianapolis): en ffmpeg 6.1 (Ubuntu 24.04) loudnorm saca 192 kHz y sidechaincompress con dos ritmos de muestreo
@@ -330,9 +350,12 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     ch = channel()
     props = {"fps": FPS, "width": 1080, "height": 1920, "total_frames": tl["total_frames"],
              "title": {"text": ep["title"], "part": ep.get("part") if (ep.get("parts") or 1) > 1 else None, "seconds": ep.get("title_seconds", 2.4)} if ep.get("title_card", ep.get("style") not in ("infographic", "investigation")) else None,
-             "captions": ep.get("captions", True), "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"), "loop": bool(ep.get("loop")),
+             "captions": ep.get("captions", True), "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"), "loop": bool(ep.get("loop")), "frame": ep.get("frame"),
              "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True),
              "scenes": tl["scenes"], "watermark": ep.get("watermark"), "header": ep.get("header"), "hookHeader": hook_header(ep), "countdown": ep.get("format") == "humor", "narrator": narrator(), "secondary": secondary().get("character"), "upgrades": ep.get("upgrades", [])}
+    if ep.get("format") == "humor" and engine != "silence":
+        from .lips import envelope
+        props["voiceLevel"] = envelope(voice_wav, FPS, tl["total_frames"], tl["lead_s"])
     from .shots import check_props   # norma de ritmo (Luis, 2-12-2026): nunca renderizar un 3D con planos de más de 2,2 s
     from .locations import check_props as check_locs   # norma de Luis (2-12-2026): el fondo también cambia, ≥8 escenarios por vídeo
     rhythm = check_props(props, FPS) + check_locs(props)
@@ -347,8 +370,9 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     sfx_wav = None
     if ep.get("sfx", True):
         from cutaway.engine import sfx
-        sfx_wav = sfx.write(tl["scenes"], FPS, tl["duration_s"] + 0.5, out / "sfx.wav")
-        log.log("sfx_done")
+        cam_sfx = ep.get("format") == "humor" and "cam_sfx" in (ep.get("upgrades") or [])
+        sfx_wav = sfx.write(tl["scenes"], FPS, tl["duration_s"] + 0.5, out / "sfx.wav", cam_sfx=cam_sfx)
+        log.log("sfx_done", cam_sfx=cam_sfx)
     from cutaway.engine import payoff
     reveals = payoff.apply(ep, tl, FPS, music_wav, sfx_wav)   # silencio antes de la revelación y golpe en ella
     if reveals:
@@ -368,7 +392,7 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
             inked.replace(silent)
             log.log("ink_done", seconds=round(time.time() - t_ink, 1))
         final = out / "final.mp4"
-        mix(silent, voice_wav, music_wav, final, tl["duration_s"] if not frames else qa.duration(silent), sfx_wav)
+        mix(silent, voice_wav, music_wav, final, tl["duration_s"] if not frames else qa.duration(silent), sfx_wav, lead_s=tl["lead_s"])
         silent.unlink(missing_ok=True)
         report = qa.check(final, tl["duration_s"] if not frames else None, engine, method, "humor" if ep.get("format") == "humor" else ep.get("style", "cutaway"))
         qa.contact_sheet(final, out / "contact.jpg")

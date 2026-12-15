@@ -12,7 +12,7 @@ from pathlib import Path
 
 from . import timeline
 from .run import RENDER, ROOT, narration_text, narrator, secondary
-from .validate import hook_header, load_and_validate, words
+from .validate import SPEC, hook_header, load_and_validate, words
 
 
 def main(argv=None) -> int:
@@ -20,8 +20,14 @@ def main(argv=None) -> int:
     ap.add_argument("episode")
     ap.add_argument("--out", default=None)
     ap.add_argument("--motion", action="store_true", help="además, render de baja resolución y control de movimiento")
+    ap.add_argument("--upgrade", choices=SPEC["upgrades"], action="append",
+                    help="solo vista local de humor, sustituye las mejoras sin modificar el episodio. Se puede repetir")
     a = ap.parse_args(argv)
     ep = load_and_validate(Path(a.episode))
+    if a.upgrade:
+        if ep.get("format") != "humor":
+            ap.error("--upgrade solo está disponible en humor")
+        ep["upgrades"] = a.upgrade
     out = (Path(a.out) if a.out else ROOT / "out" / "preview" / Path(a.episode).stem).resolve()
     out.mkdir(parents=True, exist_ok=True)
     ws = words(narration_text(ep))
@@ -29,7 +35,7 @@ def main(argv=None) -> int:
     photos.fetch(ep)   # en local normalmente no hay red: marco de muestra
     ep.setdefault("_id", Path(a.episode).stem)
     tl = timeline.build(ep, timeline.proportional(ws, len(ws) / 3.0), 30)
-    props = {"fps": 30, "width": 1080, "height": 1920, "total_frames": tl["total_frames"], "captions": ep.get("captions", True), "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"), "loop": bool(ep.get("loop")),
+    props = {"fps": 30, "width": 1080, "height": 1920, "total_frames": tl["total_frames"], "captions": ep.get("captions", True), "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"), "loop": bool(ep.get("loop")), "frame": ep.get("frame"),
              "title": {"text": ep["title"], "part": ep.get("part") if (ep.get("parts") or 1) > 1 else None} if ep.get("title_card", ep.get("style") not in ("infographic", "investigation")) else None, "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True), "scenes": tl["scenes"], "header": ep.get("header"), "hookHeader": hook_header(ep), "countdown": ep.get("format") == "humor", "narrator": narrator(), "secondary": secondary().get("character"), "upgrades": ep.get("upgrades", [])}
     (out / "props.json").write_text(json.dumps(props), encoding="utf-8")
     from . import review   # hoja anotada (un fotograma por titular con la frase que suena) + comprobaciones automáticas

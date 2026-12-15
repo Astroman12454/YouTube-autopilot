@@ -465,7 +465,32 @@ const SfxWordsG: React.FC<GP> = ({ g, bt }) => {
     return <g key={i} transform={`translate(${x},${y}) rotate(${r}) scale(${s})`}><text textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={64} fill={SFX_COL[i % SFX_COL.length]} stroke="#1d1d22" strokeWidth={10} paintOrder="stroke">{String(w).toUpperCase()}</text></g>; })}</g>;
 };
 
-export const COMEDY_GRAPHICS: Record<string, React.FC<GP>> = { mascot: MascotG, shark: SharkG, cross: CrossG, gull: GullG, fire_river: FireRiverG, rocket: RocketG, maze: MazeG, xray: XrayG, sfx_words: SfxWordsG };
+
+/* Rótulos de videojuego/espía (pieza hud «game», 15-12-2026; referencia de 300.000 likes): misión, escaneo y jefe final. */
+const MissionG: React.FC<GP> = ({ g, bt }) => {
+  const k = EASE.out(clamp(bt / 0.25)), txt = String(g.text ?? "MISSION: WATER").toUpperCase(), n = Math.min(txt.length, Math.floor(bt * 30));
+  return <g transform={`translate(${70 - 400 * (1 - k)},620)`}><rect width={Math.max(260, txt.length * 30 + 60)} height={74} rx={6} fill="#0b1220" stroke="#3aff9a" strokeWidth={4} />
+    <text x={28} y={50} fontFamily="monospace" fontWeight={700} fontSize={40} fill="#3aff9a">{txt.slice(0, n)}{Math.floor(bt * 4) % 2 ? "_" : ""}</text></g>;
+};
+const ScanG: React.FC<GP> = ({ g, bt, t }) => {
+  const x = Number(g.x ?? 0.5) * SW, y = Number(g.y ?? 0.55) * 1920, w = Number(g.w ?? 420), h = Number(g.h ?? 620), col = g.color === "red" ? "#ff3a3a" : "#3aff9a";
+  const k = EASE.out(clamp(bt / 0.3)), sw = w * (1.4 - 0.4 * k), sh = h * (1.4 - 0.4 * k), L = 70, line = y - sh / 2 + ((t * 500) % sh);
+  const c = (cx: number, cy: number, sx: number, sy: number) => <path d={`M ${cx} ${cy + sy * L} V ${cy} H ${cx + sx * L}`} stroke={col} strokeWidth={8} fill="none" />;
+  return <g opacity={k}>{c(x - sw / 2, y - sh / 2, 1, 1)}{c(x + sw / 2, y - sh / 2, -1, 1)}{c(x - sw / 2, y + sh / 2, 1, -1)}{c(x + sw / 2, y + sh / 2, -1, -1)}
+    {g.color === "red" ? null : <rect x={x - sw / 2} y={line} width={sw} height={4} fill={col} opacity={0.7} />}
+    <rect x={x - sw / 2} y={y - sh / 2 - 66} width={String(g.text ?? "SCANNING...").length * 26 + 40} height={54} fill="#0b1220" stroke={col} strokeWidth={3} />
+    <text x={x - sw / 2 + 20} y={y - sh / 2 - 27} fontFamily="monospace" fontWeight={700} fontSize={36} fill={col}>{String(g.text ?? "SCANNING...").toUpperCase()}</text></g>;
+};
+const BossG: React.FC<GP> = ({ g, bt }) => {
+  const k = EASE.out(clamp(bt / 0.3)), hp = Math.max(0, Number(g.hp ?? 1) - Number(g.drain ?? 0) * clamp(bt / 1.2));
+  return <g transform={`translate(${SW / 2},${700 - 200 * (1 - k)})`}>
+    <rect x={-330} y={-70} width={660} height={170} rx={14} fill="#1d1010" stroke="#ffd23a" strokeWidth={6} />
+    <text y={8} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={66} fill="#ffd23a" stroke="#1d1010" strokeWidth={6} paintOrder="stroke">{String(g.name ?? "FINAL BOSS").toUpperCase()}</text>
+    <text x={-290} y={50} fontFamily="Montserrat" fontWeight={800} fontSize={30} fill="#fff">{String(g.sub ?? "CASHIER").toUpperCase()}</text>
+    <rect x={-290} y={64} width={580} height={22} fill="#3a1a1a" /><rect x={-290} y={64} width={580 * hp} height={22} fill="#e02a2a" /></g>;
+};
+
+export const COMEDY_GRAPHICS: Record<string, React.FC<GP>> = { mascot: MascotG, shark: SharkG, cross: CrossG, gull: GullG, fire_river: FireRiverG, rocket: RocketG, maze: MazeG, xray: XrayG, sfx_words: SfxWordsG, mission: MissionG, scan: ScanG, boss: BossG };
 
 /** Fondos de humor: colores planos vivos con rayos de sol giratorios (*_burst), mar con olas y playa. */
 export const ComedyLayer: React.FC<{ bg: string; t: number }> = ({ bg, t }) => {

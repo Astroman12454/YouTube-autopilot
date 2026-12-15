@@ -1,5 +1,6 @@
+import { karaoke } from "./Karaoke";
 import { setNarrator, setSecondary } from "./Toon3D";
-import { setUpgrades } from "./upgrades";
+import { has, setUpgrades } from "./upgrades";
 import React from "react";
 import { CameraMotionBlur } from "@remotion/motion-blur";
 import { SpeechCtx, SpeakerCtx, mouthAt } from "./Speech";
@@ -48,19 +49,32 @@ function chunks(words: CaptionWord[]): CaptionWord[][] {
 
 const Captions: React.FC<{ scenes: SceneProps[]; mode?: string; pos?: string }> = ({ scenes, mode, pos }) => {
   const frame = useCurrentFrame();
-  const vis = mode === "karaoke" ? scenes : scenes.filter((s) => s.visual.kind !== "info");   // en infografía el titular ya cuenta la historia (salvo humor)
+  const vis = mode === "karaoke" || mode === "word" ? scenes : scenes.filter((s) => s.visual.kind !== "info");   // en infografía el titular ya cuenta la historia (salvo humor)
+  if (has("pop_words") && (mode === "karaoke" || mode === "word")) {
+    const scene = vis.find(s => frame >= s.start && frame < s.start + s.frames);
+    const word = scene?.words[scene.words.length - 1];
+    if (word && frame >= word.s && frame < word.e && !word.w.startsWith("^")) {
+      const text = word.w.replace(/[.,;:!?"]+$/g, "").toUpperCase();
+      const elapsed = frame - word.s;
+      const pop = 1 + 0.12 * Math.sin(Math.min(1, elapsed / 7) * Math.PI);
+      return <div style={{ position: "absolute", top: 1550, width: 1080, textAlign: "center",
+        transform: `scale(${pop}) rotate(-3deg)` }}>
+        <span style={{ display: "inline-block", background: "#ffd536", color: "#161022",
+          border: "9px solid #161022", borderRadius: 28, padding: "4px 26px",
+          boxShadow: "0 9px 0 #fff", fontFamily: "Montserrat", fontWeight: 900,
+          fontSize: Math.min(115, 810 / Math.max(1, text.length)) }}>{text}</span>
+      </div>;
+    }
+  }
   if (mode === "karaoke") {   // humor (referencia @elrizoloco, 11-12-2026): 2–3 palabras bajo el personaje, la que suena en amarillo
     const ws = vis.flatMap((s) => s.words);
     const i = ws.findIndex((x, j) => frame >= x.s && frame < (ws[j + 1]?.s ?? x.e + 6) && frame <= x.e + 10);
     if (i < 0) return null;
-    // grupos de hasta 3 palabras que nunca cruzan el final de una frase o una coma
-    let a = 0; for (let j = 0, n = 0; j <= i; j++) { if (n === 3 || (j > 0 && /[.!?,:]$/.test(ws[j - 1].w))) { a = j; n = 0; } n++; }
-    let e = a; while (e < ws.length && e - a < 3 && (e === a || !/[.!?,:]$/.test(ws[e - 1].w))) e++;
-    const grp = ws.slice(a, e);
+    const {start: a, labels, fontSize} = karaoke(ws, i);
     const k = EASE.out(clamp((frame - ws[a].s) / 3));
     return <div style={{ position: "absolute", left: 40, right: 40, top: 1600, textAlign: "center", transform: `scale(${0.85 + 0.15 * k})` }}>
-      {grp.map((w, j) => <span key={j} style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize: 74, margin: "0 12px", color: a + j === i ? "#FFE14D" : "#fff",
-        WebkitTextStroke: "12px #000", paintOrder: "stroke fill", textShadow: "0 5px 0 rgba(0,0,0,.5)" }}>{w.w.replace(/^\^/, "").replace(/[.,;:!?"]+$/g, "").toUpperCase().replace(/^(\w)\w*$/, (m) => (w.w.startsWith("^") ? m[0] + "#$%!" : m))}</span>)}
+      {labels.map((label, j) => <span key={j} style={{ fontFamily: "Montserrat", fontWeight: 900, fontSize, whiteSpace: "nowrap", fontKerning: "none", margin: "0 12px", color: a + j === i ? "#FFE14D" : "#fff",
+        WebkitTextStroke: "12px #000", paintOrder: "stroke fill", textShadow: "0 5px 0 rgba(0,0,0,.5)" }}>{label}</span>)}
     </div>;
   }
   if (mode === "word") {   // una sola palabra cada vez, grande y amarilla (medido en explicativos virales: obliga a seguir mirando)
@@ -68,9 +82,9 @@ const Captions: React.FC<{ scenes: SceneProps[]; mode?: string; pos?: string }> 
     const w = ws.find((x, i) => frame >= x.s && frame < (ws[i + 1]?.s ?? x.e + 6) && frame <= x.e + 10);
     if (!w) return null;
     const k = EASE.out(clamp((frame - w.s) / 3));
-    const txt = w.w.replace(/[.,;:!?"]+$/g, "").toUpperCase();
-    return <div style={{ position: "absolute", left: 40, right: 40, top: pos === "top" ? 250 : 1300, textAlign: "center", transform: `scale(${0.8 + 0.2 * k}) rotate(${-2 + 2 * k}deg)` }}>
-      <span style={{ fontFamily: "Montserrat", fontWeight: 900, fontStyle: "italic", fontSize: Math.min(pos === "top" ? 96 : 120, 1500 / Math.max(4, txt.length)), color: pos === "top" ? "#fff" : "#FFE14D",
+    const txt = w.w.startsWith("^") ? "#$%!" : w.w.replace(/[.,;:!?"]+$/g, "").toUpperCase();
+    return <div style={{ position: "absolute", left: 40, right: 40, top: pos === "top" ? 250 : vis.some(s => s.visual.kind === "info") ? 1560 : 1300, textAlign: "center", transform: `scale(${0.8 + 0.2 * k}) rotate(${-2 + 2 * k}deg)` }}>
+      <span style={{ fontFamily: "Montserrat", fontWeight: 900, fontStyle: "italic", fontSize: Math.min(pos === "top" ? 96 : 120, 950 / Math.max(4, txt.length)), color: pos === "top" ? "#fff" : "#FFE14D",
         WebkitTextStroke: "14px #000", paintOrder: "stroke fill", textShadow: "0 6px 0 rgba(0,0,0,.55)" }}>{txt}</span></div>;
   }
   const all = vis.flatMap((s) => chunks(s.words));
@@ -228,20 +242,39 @@ const Grain: React.FC = () => {
   return <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.42) 100%)", opacity: 0.9 + 0.1 * noise2D("g", f / 3, 0) }} />;
 };
 
+/** Marco de grabadora (pieza frame «rec», 15-12-2026, referencia de 300.000 likes): punto rojo REC que parpadea, esquinas y contador. */
+const RecFrame: React.FC<{ fps: number }> = ({ fps }) => {
+  const f = useCurrentFrame(); const s = Math.floor(f / fps); const tc = `00:${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  const c = (x: number, y: number, sx: number, sy: number) => <path d={`M ${x} ${y + sy * 70} V ${y} H ${x + sx * 70}`} stroke="#fff" strokeWidth={7} fill="none" opacity={0.85} />;
+  return <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+    {c(50, 220, 1, 1)}{c(1030, 220, -1, 1)}{c(50, 1830, 1, -1)}{c(1030, 1830, -1, -1)}
+    <circle cx={92} cy={268} r={14} fill="#ff2a2a" opacity={Math.floor(f / (fps / 2)) % 2 ? 0.25 : 1} />
+    <text x={118} y={281} fontFamily="Montserrat" fontWeight={900} fontSize={36} fill="#fff" opacity={0.9}>REC</text>
+    <text x={1000} y={281} textAnchor="end" fontFamily="monospace" fontWeight={700} fontSize={32} fill="#fff" opacity={0.85}>{tc}</text>
+  </svg>;
+};
+
+// No mantener vivo un segundo mundo WebGL invisible detrás de un corte seco.
+function overlap(next?: SceneProps) {
+  if (!next) return 0;
+  const tr = (next.visual as { transition?: string }).transition;
+  return tr === "cut" ? 0 : tr === "morph" ? MORPH : FADE;
+}
+
 export const Episode: React.FC<EpisodeProps> = (p) => {
   setNarrator((p as { narrator?: string }).narrator);
   setSecondary((p as { secondary?: string }).secondary);   // personaje secundario del canal (cast: secondary, 14-12-2026)   // personaje de humor del canal (motor común, 13-12-2026)
-  setUpgrades((p as { upgrades?: string[] }).upgrades);   // mejoras en prueba del taller nocturno (14-12-2026)
   const titleFrames = Math.round((p.title?.seconds ?? 2.4) * p.fps);
   const frame = useCurrentFrame();
+  setUpgrades(p.upgrades, frame, p.fps);
   const words = React.useMemo(() => p.scenes.flatMap((s) => s.words ?? []), [p.scenes]);
   return (
-    <SpeechCtx.Provider value={mouthAt(words, frame)}>
+    <SpeechCtx.Provider value={mouthAt(words, frame, p.voiceLevel?.[frame])}>
     <SpeakerCtx.Provider value={((p.scenes.find((s) => frame >= s.start && frame < s.start + s.frames) as { speaker?: string } | undefined)?.speaker) ?? "main"}>
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <TexDefs />
       {p.scenes.map((s, i) => (
-        <Sequence key={s.id} from={s.start} durationInFrames={s.frames + (i < p.scenes.length - 1 ? ((p.scenes[i + 1].visual as { transition?: string }).transition === "morph" ? MORPH : FADE) : 0)} layout="none">
+        <Sequence key={s.id} from={s.start} durationInFrames={s.frames + overlap(p.scenes[i + 1])} layout="none">
           <Scene s={s} p={p} first={i === 0} />
         </Sequence>
       ))}
@@ -250,6 +283,7 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
       <Grain />
       {p.title ? <Sequence from={0} durationInFrames={titleFrames}><Title text={p.title.text} part={p.title.part} frames={titleFrames} /></Sequence> : null}
       {(p as { countdown?: boolean }).countdown ? <Countdown total={p.total_frames} fps={p.fps} /> : null}
+      {(p as { frame?: string }).frame === "rec" ? <RecFrame fps={p.fps} /> : null}
       {p.captions ? <Captions scenes={p.scenes} mode={p.captionsStyle} pos={p.captionsPosition} /> : null}
       {p.header ? <Header text={p.header.text} label={p.header.label} /> : p.hookHeader ? <HookHeader text={p.hookHeader.text} hi={p.hookHeader.hi} /> : null}
       {p.watermark ? <div style={{ position: "absolute", top: 120, width: "100%", textAlign: "center", fontFamily: "Montserrat", fontWeight: 900, fontSize: 30, letterSpacing: 6, color: "rgba(255,255,255,.55)" }}>{p.watermark}</div> : null}

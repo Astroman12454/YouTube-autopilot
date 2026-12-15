@@ -70,6 +70,12 @@ def hit_sfx(sfx_wav: Path, times: list[float], gain: float = 0.9) -> None:
             continue
         n = min(len(h), len(x) - a)
         x[a:a + n] += (h[:n] * gain)[:, None]
+    # La suma puede desbordar incluso antes del máster. Conservar la forma de onda
+    # y el equilibrio estéreo con una sola ganancia (1 dB de margen al pasar a PCM).
+    peak = float(np.max(np.abs(x), initial=0))
+    ceiling = 10 ** (-1 / 20)
+    if peak > ceiling:
+        x *= ceiling / peak
     _write(sfx_wav, x, sr)
 
 

@@ -173,7 +173,7 @@ def _taken(title: str, words: list[set[str]]) -> bool:
 
 def _focus() -> dict:
     from . import experiments
-    return experiments.focus()
+    return experiments.focus("test")
 
 
 def pick_idea(ch: dict | None = None) -> dict | None:
@@ -202,13 +202,16 @@ def pick_idea(ch: dict | None = None) -> dict | None:
                 return out
         return None
 
-    for sub in ((ch.get("humor") or {}).get("ideas_dirs") or IDEA_DIRS):
+    dirs = (ch.get("humor") or {}).get("ideas_dirs") or IDEA_DIRS
+    for sub in dirs:
         base = nd / "guiones" / "propuestos" / sub
         # Ideas del formato fijado por Luis (foco-<opción>.json, p. ej. foco-us_satire.json) van antes que todo lo demás
         foc = [base / f"foco-{o}.json" for o in _focus().values()]
         got = premises(base, sub, [f for f in foc if f.exists()])
         if got:
             return got
+    for sub in dirs:
+        base = nd / "guiones" / "propuestos" / sub
         for f in sorted((base / "borradores").glob("*/*.json"), key=lambda x: (x.parent.name, x.name), reverse=True):
             try:
                 b = json.loads(f.read_text(encoding="utf-8"))
@@ -273,9 +276,8 @@ def _kit_places() -> dict[str, str]:
 def _sets_text() -> str:
     kit = _kit_places()
     other = [b for b in _toon_backgrounds() if b not in kit]
-    return ("GENERIC SETS (use these first; each one is a complete 3D place):\n" + "\n".join(f"- {k}: {v}" for k, v in kit.items())
-            + "\nSTORY-SPECIFIC SETS (built for other videos; they contain their own screens, signs and gags, e.g. a tip screen, a CAPTCHA, "
-            "bananas price sign — use one ONLY if its place really fits your sentence): " + ", ".join(other))
+    return ("ESCENARIOS GENÉRICOS (sitios 3D completos)\n" + "\n".join(f"- {k}: {v}" for k, v in kit.items())
+            + "\nESCENARIOS DE OTROS VÍDEOS (solo si encajan sus carteles y su gag específico) " + ", ".join(other))
 
 
 def _humor_doc() -> str:
@@ -284,72 +286,100 @@ def _humor_doc() -> str:
     keep, out = False, []
     for line in txt.splitlines():
         if line.startswith("### "):
-            keep = any(k in line for k in ("Estilo del humor", "Experimentos del humor", "Personaje secundario", "Cámara dinámica en el humor 3D", "Humor con"))
+            keep = any(k in line for k in ("Experimentos del humor", "Personaje secundario", "Cámara dinámica en el humor 3D"))
         if keep:
             out.append(line)
     return "\n".join(out)[:20000]
 
 
-def build_prompt(slot: datetime, plan: dict, errors: list[str] | None = None, prev: str | None = None, idea: dict | None = None) -> str:
-    from . import experiments
+def _comedy_guide(exp: dict) -> str:
+    """Ejemplos de mecanismo originales. Las piezas concretas las manda el plan."""
+    guide = """Antes de escribir, piensa en la acción absurda que se entiende mirando solo el primer fotograma.
+Elige un detalle reconocible de EE. UU. (tienda, ciudad, precio o costumbre). Deja que cause el primer problema.
+Cada intento de arreglarlo causa otro peor. Si puedes permutar dos giros, conecta sus consecuencias.
+Termina cada frase en la palabra que cambia el sentido. Evita preámbulos, moralejas y pedir seguidores.
+Haz el ridículo tú. Trata por igual a los dos bandos. Nada de política, religión, razas, esclavitud ni víctimas reales.
+Marcas solo por nombre, logos de parodia, jamás cara ni voz de famosos. No añadas personajes sin aprobar."""
+    if exp.get("format") == "spiral":
+        guide += """
+ESPIRAL de unos 22 s si la duración lo admite. Tras el arranque, 4–5 consecuencias distintas, una por frase.
+Salta en el tiempo, deja que un grupo te adopte, exagera una consecuencia física imposible y remata en un lugar
+real cercano recuperando el objeto inicial. Cambiar solo el día o la cifra no cuenta. Ejemplo de progresión,
+sin copiarlo literalmente. "Your Costco sample has a waiting list. By Sunday the line adopts you.
+They elect you mayor. Your stomach starts collecting rent. Your zip code is now aisle six.
+You make it home to Tacoma. Your front door wants a membership." """
+    elif exp.get("format") == "pov_paranoia":
+        guide += """
+POV PARANOIA. Una misión ridícula y mínima, 2–3 espacios como máximo. Al menos cuatro cambios de situación
+tras el arranque. Un testigo parece espía, dudas de un objeto, ensayas una frase, te enfrentas a quien cobra y
+fallas físicamente. Ejemplo de ritmo. "One bottle. Act normal. Grandma blinks. That's a signal.
+You rehearse: just water. The cashier says hi. You say: you too. You apologize to the door."
+Corta en cada sospecha, cada 4–5 palabras (~1,3 s). Respeta las opciones de cámara, marco, HUD y subtítulos."""
+    return guide
+
+
+def build_prompt(slot: datetime, plan: dict, errors: list[str] | None = None, prev: str | None = None,
+                 idea: dict | None = None, *, fixing: bool = False) -> str:
+    from . import experiments, release_rules, validate
     ch = channel()
     hum = ch.get("humor") or {}
-    B = experiments.bank()
-    how = {d: B[d]["options"][o].get("how", "") for d, o in plan["exp"].items() if d in B and o in B[d]["options"]}
-    examples = _recent(2, "main")
+    narrator = hum.get("narrator", "").title()
+    bank = experiments.bank()
+    exp = plan["exp"]
+    how = {d: bank[d]["options"][o].get("how", "") for d, o in exp.items() if d in bank and o in bank[d]["options"]}
+    # Nombres en ejemplos antiguos del banco. No cambiar identificadores del JSON.
+    instructions = json.dumps(how, ensure_ascii=False) + "\n" + _humor_doc()
+    for name in validate.NARRATORS:
+        instructions = instructions.replace(name.title(), narrator)
     recent = _recent(25)
+    example = next((e for e in recent if e.get("lane", "main") == "main"), {})
+    release = EP_DIR / "releases" / (example.get("episode_id", "") + ".json")
     eid = f"{slot.date().isoformat()}-<slug>-01-en"
-    from . import release_rules
     prev_set = release_rules.previous_set(eid.replace("<slug>", "zzz"), "test")
     hs = "B" if prev_set == "A" else "A"
-    tags = release_rules.hashtag_sets().get(hs, [])
-    idea_txt = ("IDEA TO USE (from the channel's writers' room; keep its core joke, rewrite freely to fit the experiment and the EXISTING sets; "
-                "ignore any set it mentions that is not in the list above): " + json.dumps(idea, ensure_ascii=False)) if idea else "Choose the idea yourself (new, not in the recent list)."
-    base = f"""You write ONE test episode (JSON) for the comedy YouTube Shorts / TikTok / Instagram channel «{ch.get('brand')}».
-Narrator/main character: {hum.get('narrator')} (in the JSON his slot is always who "earl"; the renderer swaps in the channel's character).
-This is a TEST video, only for TikTok and Instagram: its purpose is to TRY SOMETHING NEW (a new idea, format, structure, rhythm,
-kind of joke or visual style inside what the engine can do). The channel feels repetitive: be bold and different from the recent videos below.
+    tags = " ".join(release_rules.hashtag_sets().get(hs, []))
+    idea_txt = "Elige una idea inédita que encaje con el plan."
+    if fixing:
+        idea_txt = "Conserva la idea y el guion rechazado que figuran al final, salvo los fallos indicados."
+    elif idea:
+        idea_txt = ("Usa esta idea de la nave. Conserva la premisa, traduce cold_open en un gesto visible y prueba primero "
+                    "sus sets si aparecen en la lista. Adapta los beats al plan. " + json.dumps(idea, ensure_ascii=False))
+    base = f"""Escribe un Short cómico de prueba para TikTok e Instagram de «{ch.get('brand')}» en inglés de EE. UU.
+El único protagonista es {narrator}. Usa el slot de protagonista del ejemplo con look "3d".
+{"Puedes usar extras aprobados." if hum.get("caricatures_approved") else "No uses extras."}
 
-EXPERIMENT YOU MUST APPLY (the validator checks it): {json.dumps(plan['exp'])}
-How each option is done: {json.dumps(how, ensure_ascii=False)}
-On top of that, add ONE novelty of your own (describe it in the field "experiment").
+PLAN OBLIGATORIO {json.dumps(exp)}
+{instructions}
 
-HARD RULES: only the 3D sets that already exist (bg "toon_*"). Every beat's bg must SHOW the place its sentence talks about (a story in a
-school uses toon_classroom / toon_hallway / toon_cafeteria, not a supermarket); never a set whose own signs or screens contradict the sentence.
-"insert" (crash/push camera) zooms into the set's own sign or screen: use it only when that sign/screen fits the sentence.
-{_sets_text()}
-Punchline in every sentence, fast cuts, dynamic camera, English for a US audience. Never jokes about slavery, real victims or real tragedies.
-Keep {hum.get('narrator')} as the channel's character. The episode_id is "{eid}" (choose a short slug). Add "lane": "test" and "test_slot": "{slot.isoformat()}".
-
-ENGINE DOCS (humor sections):
-{_humor_doc()}
-
-TWO RECENT VALID EPISODES (copy the structure exactly, not the ideas):
-{json.dumps(examples, ensure_ascii=False)[:30000]}
-
-RELEASE FILE EXAMPLE (instagram/tiktok/youtube texts):
-{(EP_DIR / 'releases' / (examples[0]['episode_id'] + '.json')).read_text(encoding='utf-8') if examples and (EP_DIR / 'releases' / (examples[0]['episode_id'] + '.json')).exists() else '{}'}
-
-HASHTAGS: the release must use "hashtag_set": "{hs}" and these hashtags: {tags}
-
-CHECKLIST (the validator rejects these most often):
-- On-screen headline (beats): change the headline at least every 11 spoken words (add beats).
-- "experiment": one sentence, 8–140 characters, saying what this video tests.
-- Respect the exact word range of the "length" option, and every option of the experiment literally (music, title style, ending…).
-- Comedy scenes that state no real fact: "framing": true (no claim_ids).
-- In 3D sets, never 2D objects: every object must be in the 3D set. No sitting pose without a 3D seat.
-- Release: yt_hook {{event, people}} and BOTH words must appear in the YouTube title.
-
-RECENT VIDEOS (do NOT repeat these ideas): {json.dumps([e.get('case') or e.get('title') for e in recent], ensure_ascii=False)}
-
+GUION
+{_comedy_guide(exp)}
+En caso de conflicto con documentación o ejemplos mandan opening, pov, length y ending del plan.
+Solo pregunta en la primera frase si opening=absurd_question. Nunca cierres con una pregunta de dos opciones.
+Incluye el remate antes de la pregunta abierta o el cliffhanger, si el plan los pide.
 {idea_txt}
+Evita repetir ideas recientes al crear una nueva. {json.dumps([e.get("case") or e.get("title") for e in recent], ensure_ascii=False)}
 
-Answer with ONLY a JSON object: {{"episode": {{...}}, "release": {{...}}}}"""
-    base = base.replace("{hs}", hs).replace("{tags}", " ".join(tags))
+IMAGEN
+Desde el fotograma 0, protagonista en plena acción absurda y titular head de 2–4 palabras legible sin sonido.
+Primer beat sin insert ni whip. graphic de tipo mascot con pose activa (run, point, cheer) y mood expresivo
+(shock, scared, angry). Arranque hablado de 4–8 palabras. Cada escena con transition "cut".
+Cada beat cambia la composición al pronunciar una palabra clave ("on" literal y en orden desde el segundo beat).
+Unas 6 palabras por beat como máximo. Usa solo escenarios 3D toon_* que muestren lo dicho. Prohibido mezclar objetos
+2D o sentarse sin asiento 3D. Reserva insert, crash y push para un cartel o pantalla del escenario que encaje.
+{_sets_text()}
+
+MUESTRA DE ESTRUCTURA DEL CANAL (ignora su historia, plan y pausas)
+{json.dumps(example, ensure_ascii=False)}
+{release.read_text(encoding="utf-8") if release.is_file() else "{}"}
+
+ENTREGA
+Escribe episode_id "{eid}" (sustituye <slug>), lane "test", test_slot "{slot.isoformat()}", format "humor".
+experiment de 8–140 caracteres con la novedad que pruebas. Sin datos reales, framing true, sin claim_ids.
+Ficha con hashtag_set "{hs}", etiquetas {tags} en las tres redes. Si incluyes yt_hook, event y people figuran en el título.
+Responde solo con el JSON completo {{"episode": {{...}}, "release": {{...}}}}."""
     if errors:
-        base += ("\n\nYOUR PREVIOUS ANSWER FAILED THE VALIDATOR. Change ONLY what these errors mention and keep everything else exactly as it was "
-                 "(do not rewrite the jokes or the structure). Answer again with the full JSON:\n- " + "\n- ".join(errors[:40]))
-        base += f"\n\nPrevious answer:\n{(prev or '')[:40000]}"
+        base += ("\n\nCorrige únicamente los errores indicados y devuelve el JSON completo.\n- " + "\n- ".join(errors[:40]))
+        base += f"\n\nRespuesta anterior\n{(prev or '')[:40000]}"
     return base
 
 
@@ -363,6 +393,10 @@ def _parse(txt: str) -> dict:
 def autofix(ep: dict, rel: dict) -> None:
     """Arreglos mecánicos que no tocan el guion: el conjunto de hashtags que toca y la frase del experimento."""
     from . import release_rules
+    # El plan fija una única mejora, incluso cuando el modelo copia un ejemplo de otro experimento.
+    upgrade = (ep.get("exp") or {}).get("upgrade")
+    if upgrade:
+        ep["upgrades"] = [] if upgrade == "none" else [upgrade]
     sets = release_rules.hashtag_sets()
     prev = release_rules.previous_set(ep.get("episode_id", "x"), "test")
     hs = "B" if prev == "A" else "A"
@@ -379,6 +413,23 @@ def autofix(ep: dict, rel: dict) -> None:
         for b in (sc.get("visual") or {}).get("beats") or []:
             if b.get("cam") in ("crash", "push") and not b.get("insert"):
                 b["cam"] = "orbit"
+    # Campos que dicta el plan y no tocan el guion (15-12-2026: la ronda de las 13:00 falló 7 veces por «exp.pace build»):
+    # ritmo por escena, música, subtítulos, marco y como mucho 1 de cada 3 primeros planos.
+    xp = ep.get("exp") or {}; scs = ep.get("scenes") or []
+    if xp.get("pace") == "fast":
+        for sc in scs: sc["pace"] = "fast"
+    elif xp.get("pace") == "build" and len(scs) >= 2:
+        for i, sc in enumerate(scs):
+            if i < len(scs) // 2: sc.pop("pace", None)
+            else: sc["pace"] = "fast"
+    if xp.get("music"): ep["music"] = xp["music"]
+    if xp.get("captions"): ep["captions_style"] = xp["captions"]
+    if xp.get("frame") == "rec": ep["frame"] = "rec"
+    elif xp.get("frame") == "none": ep.pop("frame", None)
+    beats = [b for sc in scs for b in (sc.get("visual") or {}).get("beats") or []]
+    faces = [b for b in beats if b.get("cam") == "face"]
+    for b in (faces if xp.get("camera") == "normal" else faces[max(1, len(beats) // 3):]):
+        b["cam"] = "orbit"
     x = str(ep.get("experiment") or "").strip()
     if len(x) > 140:
         ep["experiment"] = x[:137].rstrip() + "…"
@@ -438,7 +489,7 @@ def _last_fail(slot: datetime) -> dict | None:
 
 
 def fix_prompt(slot: datetime, plan: dict, fx: dict, errors: list[str] | None = None, prev: str | None = None) -> str:
-    base = build_prompt(slot, plan, None, None, None)
+    base = build_prompt(slot, plan, fixing=True)
     base += ("\n\nTHIS SLOT ALREADY HAS AN EPISODE THAT WAS RENDERED BUT REJECTED by the quality check. Do NOT write a new idea: fix THIS "
              "episode so the problems below cannot happen again, and keep everything that was fine (idea, jokes, structure). Typical fixes: "
              "fewer/shorter on-screen words so texts never overlap (one headline at a time), headlines that stay inside the frame, every "
@@ -453,7 +504,7 @@ def fix_prompt(slot: datetime, plan: dict, fx: dict, errors: list[str] | None = 
 
 def write(slot: datetime) -> Path:
     from . import experiments
-    plan = experiments.plan("explore", seed=slot.isoformat())
+    plan = experiments.plan(seed=slot.isoformat(), lane="test")
     B = experiments.bank()
     if "fact" in plan["exp"] and "none" in B.get("fact", {}).get("options", {}):
         plan["exp"]["fact"] = "none"   # sin Claude nadie comprueba la fuente: las pruebas no afirman datos reales
@@ -475,6 +526,8 @@ def write(slot: datetime) -> Path:
         try:
             out = _parse(txt)
             ep, rel = out["episode"], out["release"]
+            if not isinstance(ep, dict) or not isinstance(rel, dict) or not isinstance(ep.get("scenes"), list):
+                raise ValueError("se esperan episode, release y una lista de escenas")
             ep["lane"], ep["test_slot"], ep["exp"] = "test", slot.isoformat(), {**(ep.get("exp") or {}), **plan["exp"]}   # manda el plan
             ep["written_by"] = model
             ep["prueba"] = True   # Luis: se comparan aparte de los vídeos de verdad
@@ -484,7 +537,7 @@ def write(slot: datetime) -> Path:
                 ep["fixes"] = fx["episode"]   # arreglo automático de este episodio rechazado
             autofix(ep, rel)
             errors = check(ep, rel)
-        except (ValueError, KeyError, TypeError) as e:
+        except (ValueError, KeyError, TypeError, AttributeError, IndexError) as e:
             errors = [f"JSON no válido: {e}"]
         log.append(f"intento {i + 1} ({model}): {len(errors)} errores")
         print(log[-1], *errors[:8], sep="\n  ")
@@ -521,7 +574,10 @@ def review(ep_id: str, contact: Path) -> tuple[bool, list[str]]:
     script = [(s.get("id"), s.get("narration")) for s in ep.get("scenes") or []]
     txt, model, _ = free_ai.preguntar(REVIEW.format(script=json.dumps(script, ensure_ascii=False)), imagenes=[contact.read_bytes()], timeout=200)
     r = _parse(txt)
-    return bool(r.get("ok")), [str(x) for x in r.get("problems") or []] + [f"(revisado por {model})"]
+    problems = r.get("problems")
+    if type(r.get("ok")) is not bool or not isinstance(problems, list) or not all(isinstance(x, str) for x in problems):
+        raise ValueError("respuesta visual incompleta o sin veredicto booleano")
+    return r["ok"] and not problems, problems + [f"(revisado por {model})"]
 
 
 # ------------------------------------------------------------------ Buffer: sitio libre (plan gratis)
@@ -538,14 +594,20 @@ def _buffer(query: str, key: str) -> dict:
 def buffer_scheduled(key: str) -> int:
     """Publicaciones programadas ahora mismo en el Buffer del canal (todas sus organizaciones). Solo lectura."""
     n = 0
-    for org in (_buffer("query { account { organizations { id } } }", key).get("account") or {}).get("organizations") or []:
+    orgs = (_buffer("query { account { organizations { id } } }", key).get("account") or {}).get("organizations")
+    if not isinstance(orgs, list) or not orgs:
+        raise ValueError("Buffer no devolvió las organizaciones")
+    for org in orgs:
         q = ('query { posts(input: { organizationId: %s, filter: { status: [scheduled] } }%s) '
              '{ edges { node { id } } } }')
         try:
             data = _buffer(q % (json.dumps(str(org["id"])), ", first: 100"), key)
         except RuntimeError:   # por si la API no acepta «first»: la página por defecto basta para saber si hay sitio
             data = _buffer(q % (json.dumps(str(org["id"])), ""), key)
-        n += len(((data.get("posts") or {}).get("edges")) or [])
+        edges = (data.get("posts") or {}).get("edges")
+        if not isinstance(edges, list):
+            raise ValueError("Buffer no devolvió las publicaciones programadas")
+        n += len(edges)
     return n
 
 

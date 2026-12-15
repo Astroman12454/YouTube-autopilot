@@ -7839,15 +7839,15 @@
    "name": "clubhall",
    "desc": "nightclub back hallway: neon arrows, doors to VIP and restrooms, velvet rope, line of people waiting",
    "indoor": true,
-   "wall": "#3a2a50",
-   "side": "#30244a",
-   "ceil": "#0a080e",
-   "floor": "#3a3444",
+   "wall": "#634782",
+   "side": "#50416e",
+   "ceil": "#3e3155",
+   "floor": "#695f86",
    "light": [
-    "#ffb0e0",
-    "#7a5aa0",
-    "#2a2040",
-    2.0
+    "#ffe2fa",
+    "#c6bdff",
+    "#645285",
+    2.4
    ],
    "props": [
     [
@@ -8092,7 +8092,7 @@
     [
      "castle",
      0,
-     -34
+     -64
     ],
     [
      "coaster",
@@ -8885,7 +8885,11 @@
      {
       "w": 6,
       "h": 2.6,
-      "y": 2.8
+      "y": 2.8,
+      "text": "UPGRADE?",
+      "c": "#182467",
+      "bg": "#182467",
+      "fg": "#85f8ff"
      }
     ]
    ]
@@ -9107,14 +9111,14 @@
     ],
     [
      "neon",
-     0,
+     -7,
      -70,
      0,
      {
       "text": "HOLLYWOOD",
-      "w": 36,
-      "h": 5,
-      "y": 14,
+      "w": 23,
+      "h": 4,
+      "y": 8.2,
       "bg": "#8a7a5a",
       "fg": "#ffffff",
       "focus": false
@@ -9520,15 +9524,15 @@
    "name": "streamer",
    "desc": "gamer streamer bedroom: RGB lights, gaming desk with screens, ring light, LIVE neon sign",
    "indoor": true,
-   "wall": "#2a2050",
-   "side": "#322658",
-   "ceil": "#14101c",
-   "floor": "#3a3450",
+   "wall": "#514689",
+   "side": "#50416e",
+   "ceil": "#3e3155",
+   "floor": "#695f86",
    "light": [
-    "#e0c8ff",
-    "#6a5a9a",
-    "#2a2040",
-    2.0
+    "#ffe2fa",
+    "#c6bdff",
+    "#645285",
+    2.4
    ],
    "props": [
     [
@@ -9552,7 +9556,7 @@
       "text": "LIVE",
       "w": 1.4,
       "h": 0.55,
-      "y": 3.2,
+      "y": 2.38,
       "fg": "#ff3a4a"
      }
     ],

@@ -22,7 +22,9 @@ const person3d = (gr: Record<string, unknown>[], bt: number) => {
 const person3d2 = (gr: Record<string, unknown>[], bt: number) => person3d(gr.filter((x) => x.who === "secondary").map((x) => ({ ...x, who: "earl", look: "3d" })), bt);
 const personSize = (gr: Record<string, unknown>[]) => (gr.find((g) => g.type === "mascot")?.size as number | undefined) ?? EARL_SIZE;
 import { COMEDY_SETS } from "./ComedySets";
-import { Toon3D } from "./Toon3D";
+import { Impact } from "./Impact";
+import { has } from "./upgrades";
+import { personOnSet, Toon3D } from "./Toon3D";
 
 /* ============================================================================================
  * Estilo «infografía» (Mayday Atlas, 25-11-2026): gráficos planos + titular cinético que
@@ -212,7 +214,7 @@ const Line: React.FC<{ s: string; size: number; color: string; q: number; i: num
   return <div style={{ ...FONT, fontSize: fs, lineHeight: 1.04, color, textShadow: light ? "0 3px 0 rgba(0,0,0,.08)" : SHADOW, opacity: k, transform: `translateY(${(1 - k) * 46}px) scale(${0.9 + 0.1 * k})` }}>{s}</div>;
 };
 
-const Headline: React.FC<{ b: InfoBeat; tag?: string; bt: number; out: number; light?: boolean }> = ({ b, tag, bt, out, light }) => {
+const Headline: React.FC<{ b: InfoBeat; tag?: string; bt: number; out: number; light?: boolean; cover?: boolean }> = ({ b, tag, bt, out, light, cover }) => {
   const W0 = light ? "#1b1f25" : "#fff"; const Y0 = light ? "#d99a00" : TONES.yellow;
   const tn = (t: string | undefined, d: "w" | "y") => (t === "white" && light ? W0 : t === "yellow" && light ? Y0 : t ? tone(t) : d === "w" ? W0 : Y0);
   const q = clamp(bt / 0.5);
@@ -221,16 +223,18 @@ const Headline: React.FC<{ b: InfoBeat; tag?: string; bt: number; out: number; l
   const hi = b.hi ? wrap(b.hi.toUpperCase(), 14) : [];
   const sub = b.sub ? wrap(b.sub.toUpperCase(), 20) : [];
   const pill = EASE.out(clamp(bt / 0.3));
+  const rows = pre.length + head.length + hi.length;
+  const cap = rows >= 3 ? 290 / rows : Infinity;
   let i = 0;
   return <div style={{ position: "absolute", inset: 0, opacity: out }}>
     {tag ? <div style={{ position: "absolute", top: 268, width: "100%", display: "flex", justifyContent: "center" }}>
       <div style={{ ...FONT, fontWeight: 800, fontSize: 30, color: "#111", background: "#ffcf3a", borderRadius: 40, padding: "8px 30px", letterSpacing: 2,
         transform: `scale(${0.85 + 0.15 * pill})`, boxShadow: "0 4px 16px rgba(0,0,0,.35)" }}>{tag.toUpperCase()}</div>
     </div> : null}
-    <div style={{ position: "absolute", top: 350, left: 40, right: 40, textAlign: "center", transform: `translateY(${4 * Math.sin(bt * 1.6)}px) scale(${1 + 0.012 * Math.sin(bt * 2.1)})` }}>
+    <div style={{ position: "absolute", top: cover && !tag ? 303 : 350, left: 40, right: 40, textAlign: "center", transform: `translateY(${4 * Math.sin(bt * 1.6)}px) scale(${1 + 0.012 * Math.sin(bt * 2.1)})` }}>
       {pre.map((s) => <Line key={`p${s}`} s={s} size={58} color={W0} q={q} i={i++} light={light} />)}
-      {head.map((s) => <Line key={`h${s}`} s={s} size={pre.length ? 104 : 118} color={tn(b.tone, "w")} q={q} i={i++} light={light} />)}
-      {hi.map((s) => <Line key={`x${s}`} s={s} size={112} color={tn(b.hi_tone, "y")} q={q} i={i++} light={light} />)}
+      {head.map((s) => <Line key={`h${s}`} s={s} size={Math.min(cap, pre.length ? 104 : cover ? 139 : 118)} color={tn(b.tone, "w")} q={q} i={i++} light={light} />)}
+      {hi.map((s) => <Line key={`x${s}`} s={s} size={Math.min(cap, cover ? 132 : 112)} color={tn(b.hi_tone, "y")} q={q} i={i++} light={light} />)}
     </div>
     {sub.length || b.note ? <div style={{ position: "absolute", top: 1418, left: 60, right: 60, textAlign: "center" }}>
       {sub.map((s, j) => <Line key={`s${s}`} s={s} size={56} color={W0} q={clamp((bt - 0.25) / 0.5)} i={j} light={light} />)}
@@ -877,7 +881,7 @@ const GRAPHICS: Record<string, React.FC<GP>> = {
   ...COMEDY_GRAPHICS,
 };
 export const INFO_GRAPHICS = Object.keys(GRAPHICS);
-// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section": case "chapter": case "radar": case "bars": case "clock": case "calendar": case "cards": case "chart": case "descent": case "scale_stack": case "thermo": case "burst": case "flow": case "lens": case "cockpit": case "globe": case "photo": case "mascot": case "shark": case "cross": case "gull": case "fire_river": case "rocket": case "maze": case "xray": case "sfx_words":
+// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section": case "chapter": case "radar": case "bars": case "clock": case "calendar": case "cards": case "chart": case "descent": case "scale_stack": case "thermo": case "burst": case "flow": case "lens": case "cockpit": case "globe": case "photo": case "mascot": case "shark": case "cross": case "gull": case "fire_river": case "rocket": case "maze": case "xray": case "sfx_words": case "mission": case "scan": case "boss":
 
 const asList = (g: InfoGraphic | InfoGraphic[] | null | undefined): G[] => (g ? (Array.isArray(g) ? g : [g]) : []) as G[];
 
@@ -901,15 +905,18 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     });
   }, [beats, v.tag, v.bg, v.ground, dur]);
   let k = 0; for (let i = 0; i < st.length; i++) if (t >= st[i].at) k = i;
+  const shot = v.shots?.length ? v.shots.reduce((active, candidate) => t >= candidate.at ? candidate : active) : undefined;
+  if (shot) k = shot.beat;
   const cur = st[k], prv = k > 0 ? st[k - 1] : null;
-  const bt = t - cur.at, rt = t - cur.runStart;
+  const bt = Math.max(0, t - cur.at), rt = t - cur.runStart;
   const nextAt = k + 1 < st.length ? st[k + 1].at : dur;
   const xfade = clamp(bt / 0.4);
   const open0 = !!opener && k === 0;
-  const beatCam = (cur.b as { cam?: string }).cam;   // movimiento de cámara del beat (Toon3D.CAM_MOVES); con él, corte seco en vez de fundido
+  const beatCam = shot?.extra ? undefined : (cur.b as { cam?: string }).cam;   // movimiento de cámara del beat (Toon3D.CAM_MOVES); con él, corte seco en vez de fundido
   const camMove = open0 && beatCam === "whip" ? undefined : beatCam;
   const punch = 1 + 0.025 * Math.exp(-bt * 5) * (k > 0 ? 1 : 0);
-  const shake = cur.b.shake && bt < 0.6 ? 12 * (1 - bt / 0.6) * Math.sin(bt * 70) : 0;
+  const impact = has("impact_frame") && !open0 && cur.bg.startsWith("toon_") && k === (v.reveal ? 0 : st.length - 1);
+  const shake = impact && bt < 0.1 ? [9, -6, 3][Math.floor(bt * 30)] : cur.b.shake && bt < 0.6 ? 12 * (1 - bt / 0.6) * Math.sin(bt * 70) : 0;
   const push = 1 + 0.07 * EASE.inOut(clamp(t / Math.max(1, dur)));
   const sway = `translate(${14 * Math.sin(t * 0.45 + uid.length)},${10 * Math.sin(t * 0.6)})`;   // deriva lenta: el plano nunca queda quieto
   const draw = (s: typeof cur, op: number, key: string) => <GroundCtx.Provider value={s.bg.startsWith("toon_") ? { name: s.bg, t, shot: s === cur ? k : k - 1 } : null}>{s.gr.map((g, i) => {
@@ -919,6 +926,15 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   })}</GroundCtx.Provider>;
   // En escenario 3D la cámara la lleva el 3D: el personaje no se desliza ni crece por su cuenta (se quedaría flotando sobre el suelo).
   const in3d = cur.bg.startsWith("toon_");
+  // Congelar solo el mundo. La voz, el karaoke y el reloj nunca se detienen.
+  const freeze = open0 && in3d && has("hook_freeze");
+  const cover = freeze && t < 0.4;
+  const recover = clamp((t - 0.4) / Math.max(0.01, Math.min(1, nextAt) - 0.4));
+  const worldT = freeze ? 2 / 15 + Math.max(0, t - 0.4) + (0.4 - 2 / 15) * recover : t;
+  const hero = person3d(cur.gr, worldT - cur.gAt);
+  const anchor = cover && hero && camMove !== "face"
+    ? personOnSet(cur.bg, worldT, cur.b.extras?.length ? 0.5 : hero.fx, personSize(cur.gr)) : null;
+  const side = anchor && anchor.x > SW / 2 ? -1 : 1;
   return <div style={{ position: "absolute", inset: 0, transform: `translate(${shake}px,${shake * 0.4}px)` }}>
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       {prv && prv.bg !== cur.bg && xfade < 1 ? <Background bg={prv.bg} ground={prv.ground} t={t} uid={`${uid}-b0`} /> : null}
@@ -926,16 +942,23 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     </svg>
     {/* escenarios 3D de dibujos: lienzo transparente entre el cielo (SVG de detrás) y los personajes (SVG de delante) */}
     {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") && !camMove ? <Toon3D name={prv.bg} t={t} shot={k - 1} size={personSize(prv.gr)} person={person3d(prv.gr, t - prv.gAt)} person2={person3d2(prv.gr, t - prv.gAt)} /> : null}
-    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={t} shot={k} insert={(cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={bt} bd={nextAt - cur.at} size={personSize(cur.gr)} person={person3d(cur.gr, t - cur.gAt)} person2={person3d2(cur.gr, t - cur.gAt)} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
+    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={worldT} shot={shot?.k ?? k} insert={shot?.extra ? undefined : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={person3d2(cur.gr, worldT - cur.gAt)} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={in3d ? undefined : `${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
         {prv && cur.changed && xfade < 1 ? <g transform={in3d ? undefined : `translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}
         <g transform={cur.changed && xfade < 1 && !in3d ? `translate(${SW / 2},1000) scale(${0.86 + 0.14 * EASE.out(xfade)}) translate(${-SW / 2},-1000)` : undefined}>{draw(cur, cur.changed ? xfade : 1, "c")}</g>
       </g>
     </svg>
-    {prv && bt < 0.16 ? <Headline b={prv.b} tag={prv.tag} bt={9} out={1 - bt / 0.16} light={LIGHT.has(prv.bg)} /> : null}
-    <Headline b={cur.b} tag={cur.tag} bt={open0 ? bt + 1 : Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />
+    {impact ? <Impact seconds={bt} /> : null}
+    {anchor ? <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
+      <g transform={`translate(${anchor.x + side * (0.32 * anchor.h + 12 * Math.sin(t * 18))},${anchor.y - anchor.h * 0.73}) scale(${side},1)`}>
+        <path d="M 0 0 L 50 -100 L 67 -68 Q 155 -132 225 -74 Q 147 -86 95 -29 L 121 -2 Z"
+          fill="#ff312d" stroke="#fff" strokeWidth={11} strokeLinejoin="round" />
+      </g>
+    </svg> : null}
+    {prv && !in3d && bt < 0.16 ? <Headline b={prv.b} tag={prv.tag} bt={9} out={1 - bt / 0.16} light={LIGHT.has(prv.bg)} /> : null}
+    <Headline cover={cover} b={cur.b} tag={cur.tag} bt={open0 ? bt + 1 : in3d ? bt + 0.16 : Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />
     {cur.b.pop ? <Pop s={cur.b.pop} bt={bt} /> : null}
-    {cur.b.flash && !open0 && bt < 0.25 ? <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: 0.55 * (1 - bt / 0.25) }} /> : null}
+    {cur.b.flash && !open0 && !impact && bt < 0.25 ? <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: 0.55 * (1 - bt / 0.25) }} /> : null}
   </div>;
 };

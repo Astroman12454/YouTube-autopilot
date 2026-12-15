@@ -414,8 +414,47 @@ def bed(name: str, n: int, seed: int) -> np.ndarray:
     return np.zeros(n)
 
 
+def _toon_accents(buf: np.ndarray, scene: dict, si: int, fps: int) -> None:
+    """Un acento por movimiento real y un toque en la palabra destacada del remate."""
+    from .validate import _norm
+
+    start = scene["start"] / fps
+    end = start + scene["frames"] / fps
+    beats = scene["visual"]["beats"]
+    last_sound = -1.0
+    for k, b in enumerate(beats):
+        at = start + b.get("at", 0.0)
+        if at >= end:
+            break
+        seed = si * 101 + k
+        # Duraciones de applyMove en Toon3D. InfoScene anula el primer latigazo del vídeo.
+        if b.get("cam") == "whip" and (si or k):
+            last_sound = at
+            _place(buf, whoosh(seed, 0.25), at, 0.38, pan=0.15)
+        elif b.get("cam") == "crash" and b.get("insert"):
+            last_sound = max(at, min(at + 0.22, end - 1 / fps))
+            _place(buf, hit(seed), last_sound, 0.48)
+        elif b.get("tone") == "red" or b.get("shake") or b.get("flash"):
+            last_sound = at
+            _place(buf, hit(seed), at, 0.40)
+
+    # El titular puede resumir el chiste. Solo sonar si el narrador pronuncia la palabra
+    # final de «hi», en el último plano, separada del ataque de cámara o del golpe.
+    last = beats[-1]
+    hi = str(last.get("hi") or "").split()
+    key = _norm(hi[-1]) if hi else ""
+    if len(key) < 3 and not key.isdigit():
+        return
+    after = max(start + last.get("at", 0.0), last_sound + 0.35)
+    for word in reversed(scene.get("words", [])):
+        t = word["s"] / fps
+        if after <= t < end and _norm(word["w"]) == key:
+            _place(buf, pin_drop(si), t, 0.24)
+            break
+
+
 # ----------------------------------------------------------------- pista completa
-def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0) -> np.ndarray:
+def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0, *, cam_sfx: bool = False) -> np.ndarray:
     total = int((duration + 1.0) * SR)
     buf = np.zeros((total, 2))
     fade = 0.35
@@ -423,6 +462,8 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0) -> n
         start = s["start"] / fps
         dur = s["frames"] / fps
         v = s.get("visual", {})
+        toon = cam_sfx and v.get("kind") == "info" and bool(v.get("beats")) and (
+            (v.get("bg") or "").startswith("toon_") or (v["beats"][0].get("bg") or "").startswith("toon_"))
         L = scene_layers(v)
         a0 = max(0.0, start - fade / 2)
         n = int((dur + fade) * SR)
@@ -472,11 +513,13 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0) -> n
                 if b.get("screen"):
                     _place(buf, hit(si * 41 + k), start + at + (0.75 if b["screen"].get("stamp") else 0.2), 0.4)
         if v.get("kind") == "info":   # cada cambio de titular: barrido suave; golpes en tonos de alarma y en impactos
+            if toon:
+                _toon_accents(buf, s, si, fps)
             for k, b in enumerate(v.get("beats") or []):
                 at = float(b.get("at", 0.0))
-                if k > 0:
+                if not toon and k > 0:
                     _place(buf, whoosh(si * 13 + k, 0.35), start + max(0.0, at - 0.06), 0.2, pan=0.15 * (k % 3 - 1))
-                if b.get("tone") == "red" or b.get("shake") or b.get("flash"):
+                if not toon and (b.get("tone") == "red" or b.get("shake") or b.get("flash")):
                     _place(buf, hit(si * 17 + k), start + at, 0.45)
                 for g in (b.get("graphic") if isinstance(b.get("graphic"), list) else [b.get("graphic")] if b.get("graphic") else []):
                     if g.get("type") == "vehicle" and g.get("motion") in ("land", "crash"):
@@ -497,7 +540,8 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0) -> n
                 _place(buf, whoosh(si, 1.2), start, 0.25)
         from cutaway.engine import sfx2
         sfx2.scene_extras(buf, v, si, start, dur)
-        sfx2.camera_moves(buf, v, si, start, dur)
+        if not toon:  # con cam_sfx manda el momento del corte, sin barridos periódicos encima
+            sfx2.camera_moves(buf, v, si, start, dur)
         if si > 0:
             sfx2.transition_sound(buf, v, si, start)
     peak = np.abs(buf).max()
@@ -506,8 +550,8 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0) -> n
     return buf[: int(duration * SR)]
 
 
-def write(scenes: list[dict], fps: int, duration: float, dest: Path) -> Path:
-    x = build(scenes, fps, duration)
+def write(scenes: list[dict], fps: int, duration: float, dest: Path, *, cam_sfx: bool = False) -> Path:
+    x = build(scenes, fps, duration, cam_sfx=cam_sfx)
     pcm = (np.clip(x, -1, 1) * 32767).astype("<i2")
     with wave.open(str(dest), "wb") as w:
         w.setnchannels(2)

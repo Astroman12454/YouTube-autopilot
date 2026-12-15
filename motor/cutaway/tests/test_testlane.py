@@ -197,3 +197,14 @@ def test_pick_idea_skips_ideas_waiting_for_new_sets(monkeypatch, tmp_path):
     monkeypatch.setattr(T, "_focus", lambda: {"topic": "us_satire"})
     i = T.pick_idea({"humor": {}})
     assert "DMV" in i["title"] and i["sets"] == ["toon_dmv"]
+
+
+def test_autofix_applies_plan_fields_without_touching_the_script():
+    sc = lambda: {"narration": "x", "visual": {"beats": [{"cam": "face"}, {}, {}]}}
+    ep = {"episode_id": "2026-12-16-a-01-en", "exp": {"pace": "build", "music": "club", "captions": "word", "frame": "rec", "camera": "closeup"},
+          "scenes": [sc() for _ in range(4)], "music": "dread", "captions_style": "karaoke"}
+    T.autofix(ep, {})
+    assert [s.get("pace") for s in ep["scenes"]] == [None, None, "fast", "fast"]
+    assert ep["music"] == "club" and ep["captions_style"] == "word" and ep["frame"] == "rec"
+    assert sum(b.get("cam") == "face" for s in ep["scenes"] for b in s["visual"]["beats"]) == 4   # 12 beats → máx. 4
+    assert all(s["narration"] == "x" for s in ep["scenes"])
