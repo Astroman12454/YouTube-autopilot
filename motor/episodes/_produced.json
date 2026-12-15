@@ -248,7 +248,7 @@
       "case": "Rocco escalation: your unclaimed suitcase gets sold in Alabama with Rocco inside; dentist buys him; you end up with a price tag; sets: bagbelt, bagstore, bagcheckout, toothoffice, bagaisle",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "note": "Producción 23:00 (Claude). Buffer IG 6b21aadf86bbc70fbb3df5d5, TT 6b21aae01392dd0f2a7e2473, YT 6b21aae08d48d31854045433",
       "render_run": 49640402866,
       "render": {
@@ -266,7 +266,18 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-15T21:59:21.000Z",
-        "publish_run": 49646303290
+        "publish_run": 49646303290,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        }
+      },
+      "published_at": "2026-12-15T23:00+0100",
+      "links": {
+        "instagram": "https://www.instagram.com/reel/Dg_DYKQMTgI/",
+        "tiktok": "https://tiktok.com/@orynaxx/video/7719654126677806375",
+        "youtube": "https://www.youtube.com/shorts/3HKn4C00BMs"
       }
     }
   ]
