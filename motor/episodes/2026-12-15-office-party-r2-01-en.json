@@ -1,0 +1,386 @@
+{
+ "episode_id": "2026-12-15-office-party-r2-01-en",
+ "title": "3 Ways the DMV Destroys Rocco",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "club",
+ "format": "humor",
+ "captions_style": "word",
+ "loop": false,
+ "lane": "test",
+ "test_slot": "2026-12-15T13:00:00+01:00",
+ "experiment": "Top list countdown with club music, REC frame overlay, game HUD elements, and frequent beats.",
+ "characters": [],
+ "sources": [],
+ "claims": [],
+ "exp": {
+  "opening": "list_promise",
+  "format": "top_list",
+  "ending": "twist",
+  "fact": "none",
+  "length": "long",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "build",
+  "music": "club",
+  "topic": "everyday_us",
+  "title": "number",
+  "cast": "solo",
+  "upgrade": "none",
+  "camera": "closeup",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "word"
+ },
+ "metadata": {
+  "youtube_title": "3 Ways the DMV Destroys Rocco",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Here are 3 ways the DMV completely destroys Rocco today.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dmv",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "3 WAYS DMV",
+      "hi": "DESTROYS ROCCO",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.42
+      },
+      "bg": "toon_dmv",
+      "cam": "dutch"
+     },
+     {
+      "head": "MISSION:",
+      "hi": "SURVIVE DMV",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "rocco",
+        "pose": "panic",
+        "mood": "shock",
+        "x": 0.42
+       },
+       {
+        "type": "mission",
+        "text": "MISSION: SURVIVE DMV"
+       }
+      ],
+      "bg": "toon_dmv",
+      "cam": "track",
+      "on": "destroys"
+     }
+    ]
+   },
+   "framing": true,
+   "frame": "rec"
+  },
+  {
+   "id": "s2",
+   "narration": "Number 3: The infinite line. Rocco enters the building during hot summer, then reaches the counter when winter snow starts falling outside.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dmv_wait",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NUMBER 3:",
+      "hi": "INFINITE LINE",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "shrug",
+       "mood": "scared",
+       "x": 0.42
+      },
+      "bg": "toon_dmv_wait",
+      "cam": "face"
+     },
+     {
+      "head": "SUMMER TIME",
+      "hi": "ROCKS IN",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.42
+      },
+      "bg": "toon_dmv_wait",
+      "cam": "crane",
+      "on": "summer"
+     },
+     {
+      "head": "REACHES COUNTER",
+      "hi": "IN WINTER",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_dmv_wait",
+      "cam": "orbit",
+      "on": "reaches"
+     },
+     {
+      "head": "SNOW FALLS",
+      "hi": "OUTSIDE",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "facepalm",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_dmv_wait",
+      "cam": "whip",
+      "on": "snow"
+     }
+    ]
+   },
+   "framing": true,
+   "frame": "rec"
+  },
+  {
+   "id": "s3",
+   "narration": "Number 2: The paperwork nightmare. After waiting four painful months, the clerk rejects his official form because he wrote raccoon instead of trash panda.",
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dmv",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NUMBER 2:",
+      "hi": "PAPERWORK TRAP",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.42
+      },
+      "bg": "toon_dmv",
+      "cam": "whip"
+     },
+     {
+      "head": "FOUR MONTHS",
+      "hi": "OF WAITING",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "shrug",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_dmv",
+      "cam": "track",
+      "on": "months"
+     },
+     {
+      "head": "FORM REJECTED",
+      "hi": "WRONG FORM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "rocco",
+        "pose": "recoil",
+        "mood": "shock",
+        "x": 0.42
+       },
+       {
+        "type": "scan",
+        "text": "SPECIES: RACCOON",
+        "x": 0.42,
+        "y": 0.5,
+        "w": 300,
+        "h": 400,
+        "color": "red"
+       }
+      ],
+      "bg": "toon_dmv",
+      "cam": "dutch",
+      "on": "rejects"
+     },
+     {
+      "head": "RACCOON OR",
+      "hi": "TRASH PANDA?",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_dmv",
+      "cam": "crane",
+      "on": "raccoon"
+     }
+    ]
+   },
+   "framing": true,
+   "frame": "rec"
+  },
+  {
+   "id": "s4",
+   "narration": "Number 1: The final boss encounter. The manager demands a huge sacrifice of one shiny gold coin plus his precious slice of dumpster pizza.",
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dmv_wait",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NUMBER 1:",
+      "hi": "FINAL BOSS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "rocco",
+        "pose": "plead",
+        "mood": "scared",
+        "x": 0.42
+       },
+       {
+        "type": "boss",
+        "name": "THE CLERK",
+        "sub": "FINAL BOSS",
+        "hp": 1,
+        "drain": 0.8
+       }
+      ],
+      "bg": "toon_dmv_wait",
+      "cam": "face"
+     },
+     {
+      "head": "MANAGER DEMANDS",
+      "hi": "SACRIFICE",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_dmv_wait",
+      "cam": "track",
+      "on": "demands"
+     },
+     {
+      "head": "ONE SHINY",
+      "hi": "GOLD COIN",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.42
+      },
+      "bg": "toon_dmv_wait",
+      "cam": "orbit",
+      "on": "coin"
+     },
+     {
+      "head": "HIS FAVORITE",
+      "hi": "DUMPSTER PIZZA",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_dmv_wait",
+      "cam": "crash",
+      "insert": "tip",
+      "on": "pizza",
+      "shake": true
+     }
+    ]
+   },
+   "framing": true,
+   "frame": "rec"
+  },
+  {
+   "id": "s5",
+   "narration": "Plot twist: Rocco realizes he has been waiting inside a broken Taco Bell drive-thru line the entire afternoon.",
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_drivethru",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "PLOT TWIST:",
+      "hi": "ROCCO REALIZES",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "shrug",
+       "mood": "happy",
+       "x": 0.42
+      },
+      "bg": "toon_drivethru",
+      "cam": "spin"
+     },
+     {
+      "head": "WAITING IN",
+      "hi": "TACO BELL",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.42
+      },
+      "bg": "toon_drivethru",
+      "cam": "track",
+      "on": "broken"
+     },
+     {
+      "head": "DRIVE-THRU",
+      "hi": "ALL DAY",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.42
+      },
+      "bg": "toon_drivethru",
+      "cam": "crane",
+      "on": "afternoon",
+      "reveal": true
+     }
+    ]
+   },
+   "reveal": true,
+   "framing": true,
+   "frame": "rec"
+  }
+ ],
+ "written_by": "gemini/gemini-3.5-flash",
+ "prueba": true,
+ "idea": {
+  "key": "orynax/2026-12-15.json#0",
+  "title": "How to Survive the Office Christmas Party (as a Raccoon)"
+ },
+ "fixes": "2026-12-15-office-party-01-en",
+ "upgrades": [],
+ "frame": "rec"
+}
