@@ -27,7 +27,7 @@
       "case": "What If You Steal a UFO? (fake tutorial, IRS taxes the stolen UFO, owner lands); sets: saucerlot (parked UFO, filming, mothership), stash (tax form, IRS raid)",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 49314099045,
       "render": {
         "qa": "passed",
@@ -45,7 +45,17 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-14T16:58:05.000Z",
-        "publish_run": 49314099045
+        "publish_run": 49314099045,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dg7795xvdqG/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7719205135854980385",
+          "youtube": "https://www.youtube.com/shorts/4-JQuriqNno"
+        }
       },
       "note": "Producción automática (GitHub) 18:00. QA superado (16.33 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     },
