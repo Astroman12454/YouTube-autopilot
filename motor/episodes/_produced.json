@@ -161,7 +161,7 @@
       "case": "POV: Mom and a dating app fight over Rocco's love life, age 16 to 80 (life story, wedding to a trash lid first); sets: lidwedding, promgym, swipehq, momchurch, ribsdate, porchhome",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "note": "Producción automática (GitHub) 18:00. QA superado (37.03 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
       "render_run": 49575673522,
       "render": {
@@ -180,7 +180,17 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-15T16:58:32.000Z",
-        "publish_run": 49575673522
+        "publish_run": 49575673522,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dg-gy6XO-Zu/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7719576371848121639",
+          "youtube": "https://www.youtube.com/shorts/ceVKBRlgoys"
+        }
       }
     },
     {
