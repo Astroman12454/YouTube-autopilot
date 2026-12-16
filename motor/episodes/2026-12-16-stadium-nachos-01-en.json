@@ -1,0 +1,390 @@
+{
+ "episode_id": "2026-12-16-stadium-nachos-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-16T17:00:00+01:00",
+ "title": "POV: How To Survive Stadium Nachos In 3 Steps",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "pursuit",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "Testing climax_first opening with fake_tutorial format and question ending in deadpan satire.",
+ "characters": [],
+ "sources": [],
+ "claims": [],
+ "exp": {
+  "opening": "climax_first",
+  "format": "fake_tutorial",
+  "ending": "question",
+  "fact": "none",
+  "length": "long",
+  "pov": "first",
+  "joke": "deadpan",
+  "pace": "fast",
+  "music": "pursuit",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "cartoon_face",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke"
+ },
+ "metadata": {
+  "youtube_title": "POV: How To Survive Stadium Nachos In 3 Steps",
+  "hashtags": [
+   "#Comedy",
+   "#Animation",
+   "#ORYNAX"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "I am covered in cheese while a mascot tackles me. Rewind.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nachostand",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "COVERED IN",
+      "hi": "CHEESE",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_nachostand",
+      "cam": "whip",
+      "hi_tone": "red"
+     },
+     {
+      "on": "mascot",
+      "head": "MASCOT",
+      "hi": "TACKLE",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_nachostand",
+      "cam": "track"
+     },
+     {
+      "on": "Rewind",
+      "head": "REWIND",
+      "hi": "THE TAPE",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_nachostand",
+      "cam": "spin"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s2",
+   "narration": "Step one: enter the stadium concourse at noon and bypass the five-hundred-person line by wearing a fake referee shirt.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_concourse",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "STEP 1:",
+      "hi": "CONCOURSE",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_concourse",
+      "cam": "track"
+     },
+     {
+      "on": "bypass",
+      "head": "BYPASS",
+      "hi": "THE LINE",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "run",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_concourse",
+      "cam": "orbit"
+     },
+     {
+      "on": "wearing",
+      "head": "FAKE",
+      "hi": "REFEREE",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "smug",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_concourse",
+      "cam": "dutch",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s3",
+   "narration": "Step two: order the family size nachos, which requires signing a legal waiver and bringing two adult co-signers.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nachostand",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "STEP 2:",
+      "hi": "FAMILY SIZE",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "think",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_nachostand",
+      "cam": "crane"
+     },
+     {
+      "on": "requires",
+      "head": "LEGAL",
+      "hi": "WAIVER",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "facepalm",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_nachostand",
+      "cam": "dutch"
+     },
+     {
+      "on": "bringing",
+      "head": "TWO",
+      "hi": "CO-SIGNERS",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_nachostand",
+      "cam": "vertigo",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s4",
+   "narration": "Step three: realize the cheese costs nineteen dollars an ounce and attempt to pay with a local library card.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_nachomenu",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "STEP 3:",
+      "hi": "$19 AN OUNCE",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "recoil",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_nachomenu",
+      "cam": "vertigo"
+     },
+     {
+      "on": "ounce",
+      "head": "EXPENSIVE",
+      "hi": "CHEESE",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "scared",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_nachomenu",
+      "cam": "orbit"
+     },
+     {
+      "on": "library",
+      "head": "LIBRARY CARD",
+      "hi": "DENIED",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "shrug",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_nachomenu",
+      "cam": "whip",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s5",
+   "narration": "The cashier hits the panic button, triggering three mascot bodyguards, a drone strike, and a lifetime ban from sports.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_stadium",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "PANIC BUTTON",
+      "hi": "TRIGGERED",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "panic",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_stadium",
+      "cam": "track"
+     },
+     {
+      "on": "three",
+      "head": "MASCOT",
+      "hi": "BODYGUARDS",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "scared",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_stadium",
+      "cam": "whip"
+     },
+     {
+      "on": "lifetime",
+      "head": "LIFETIME BAN",
+      "hi": "FROM SPORTS",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "plead",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_stadium",
+      "cam": "spin",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s6",
+   "narration": "Now I eat melted cheese in the parking lot alone. Which step did I ruin first?",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tailgate",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "PARKING LOT",
+      "hi": "CHEESE DINNER",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "shrug",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_tailgate",
+      "cam": "crane"
+     },
+     {
+      "on": "parking",
+      "head": "ALONE",
+      "hi": "IN CAR",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "think",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_tailgate",
+      "cam": "dutch"
+     },
+     {
+      "on": "Which",
+      "head": "WHICH STEP",
+      "hi": "FAILED FIRST?",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "plead",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_tailgate",
+      "cam": "orbit",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "pace": "fast"
+  }
+ ],
+ "upgrades": [
+  "cartoon_face"
+ ],
+ "variety_exception": "Luis 13-12-2026: ORYNAX hace solo humor con Rocco, 3 vídeos al día",
+ "written_by": "gemini/gemini-3.5-flash",
+ "prueba": true,
+ "idea": {
+  "key": "orynax/2026-12-15.json#3",
+  "title": "Top 3 Jobs I Lost Before Lunch"
+ }
+}
