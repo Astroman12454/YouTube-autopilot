@@ -152,6 +152,21 @@ const suitcase = (k: O, parent: O, w: number, h: number, d: number, c: number) =
   k.box(w * 0.34, 0.035, 0.05, 0x1d1d22, 0, h + 0.045, 0, 0.008, g); [-1, 1].forEach((s) => { k.box(0.03, 0.05, 0.04, 0x1d1d22, s * w * 0.14, h + 0.02, 0, 0.004, g); k.box(0.05, h + 0.005, d + 0.01, 0x1d1d22, s * w * 0.28, h / 2, 0, 0.004, g); }); return g; };
 
 export const PROPS: Record<string, PropFn> = {
+  // ---- nevera lista que manda (Rocco, 16-12-2026): nevera con pantalla (y cadena), estantes llenos y mesa de quesos de vecinos
+  smart_fridge(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "appliance"), c = C(o, "c", 0xc8ccd4); k.box(1.2, 2.1, 0.75, c, 0, 1.05, 0, 0.08, g); k.box(0.02, 2.0, 0.02, 0x6a6e76, 0, 1.05, 0.385, 0.004, g);
+    [-0.1, 0.1].forEach((s) => k.box(0.05, 0.7, 0.06, 0x6a6e76, s, 1.0, 0.41, 0.015, g)); glow(A, k.box(0.46, 0.6, 0.02, 0x3ad0ff, 0.32, 1.48, 0.39, 0.01, g), 0x3ad0ff, 0.7);
+    const eye = k.group(0.32, 1.5, 0.41, g); [-0.09, 0.09].forEach((s) => k.ball(0.05, 0x14101c, s, 0.06, 0, eye)); k.box(0.22, 0.035, 0.02, 0x14101c, 0, -0.12, 0, 0.008, eye);
+    if (o.chain) { [0.95, 1.2].forEach((y, i) => { const b = k.box(1.28, 0.07, 0.04, 0x8a8e96, 0, y, 0.45, 0.02, g); b.rotation.z = i ? 0.12 : -0.12; }); k.box(0.22, 0.24, 0.1, 0xf2c84a, 0, 1.07, 0.5, 0.03, g); } },
+  food_shelf(A, k, x, z, ry, o) { const w = o.w ?? 2.6, g = G(k, x, z, ry, "shelf"), seed = o.seed ?? 0; [-1, 1].forEach((s) => k.box(0.07, 2.3, 0.55, 0xdfe8ee, s * w / 2, 1.15, 0, 0.01, g));
+    for (let l = 0; l < 3; l++) { const y = 0.25 + l * 0.75; k.box(w, 0.05, 0.58, 0xbfe6f2, 0, y, 0, 0.01, g); const n = Math.floor(w / 0.42);
+      for (let i = 0; i < n; i++) { const px = -w / 2 + 0.28 + i * ((w - 0.35) / n), t = (l * 3 + i + seed) % 4;
+        if (t === 0) { k.box(0.22, 0.4, 0.22, 0xf8f8f8, px, y + 0.23, 0, 0.02, g); k.box(0.225, 0.12, 0.225, 0x2a6ad6, px, y + 0.22, 0, 0.01, g); }
+        else if (t === 1) { k.cyl(0.12, 0.12, 0.3, 0xd6262e, px, y + 0.18, 0, g, 14); k.cyl(0.06, 0.06, 0.06, 0xf2f2ee, px, y + 0.36, 0, g, 10); }
+        else if (t === 2) { const q = k.box(0.3, 0.2, 0.26, 0xf2c84a, px, y + 0.13, 0, 0.03, g); q.rotation.y = 0.4; }
+        else { [-0.08, 0.08].forEach((e) => k.ball(0.09, 0x4caf50, px + e, y + 0.12, 0, g)); } } } void A; },
+  cheese_table(A, k, x, z, ry, o) { const w = o.w ?? 2.2, g = G(k, x, z, ry, "table"); k.box(w, 0.06, 0.8, 0xd6262e, 0, 0.78, 0, 0.02, g); legs4(k, g, w - 0.1, 0.7, 0.76, 0x8a5a34, 0.06);
+    const n = Math.floor(w / 0.42); for (let i = 0; i < n; i++) { const px = -w / 2 + 0.25 + i * ((w - 0.45) / Math.max(1, n - 1)); for (let j = 0; j < 1 + (i % 3 === 1 ? 1 : 0); j++) { k.cyl(0.17, 0.17, 0.13, 0xf2c84a, px, 0.875 + j * 0.135, 0, g, 16); k.ball(0.028, 0xd8a020, px + 0.06, 0.945 + j * 0.135, 0.08, g); } }
+    k.box(0.5, 0.3, 0.04, 0xf2f2ee, 0, 0.55, 0.42, 0.01, g); A.label(k, [o.text ?? "$1"], 0.44, 0.24, "#f2f2ee", "#1d1d22", x + Math.sin(ry) * 0.45, 0.55, z + Math.cos(ry) * 0.45, ry); },
   // ---- maleta perdida (Rocco, 15-12-2026): cinta con maletas que pasan, estanterías de maletas, maleta abierta y etiqueta de precio
   bag_belt(A, k, x, z, ry, o) { const w = o.w ?? 4.6, g = G(k, x, z, ry, "counter"); k.box(w, 0.6, 0.9, 0x8a8e96, 0, 0.3, 0, 0.04, g); k.box(w, 0.04, 0.8, 0x2a2c34, 0, 0.62, 0, 0.005, g);
     const n = 5, step = (w - 0.7) / n; for (let i = 0; i < n; i++) { const c = suitcase(k, g, 0.5, 0.36, 0.34, CASES[i % CASES.length]); const set = (t: number) => c.position.set(-(w - 0.7) / 2 + ((i * step + t * 0.45) % (w - 0.7)), 0.64, 0); set(0); k.ups.push(set); } void A; },

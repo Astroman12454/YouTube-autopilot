@@ -1,0 +1,278 @@
+{
+ "episode_id": "2026-12-16-fridge-ad-01-en",
+ "title": "3 Ways My Smart Fridge Runs Your Life",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "Fake infomercial with a three-item list, rising consequences, a real fridge-ads fact and a last-line twist: the smart part is Rocco inside.",
+ "characters": [],
+ "sources": [
+  {
+   "id": "aa",
+   "title": "Android Authority: Samsung confirms smart refrigerator ads are coming (18-09-2025)",
+   "url": "https://www.androidauthority.com/samsung-confirms-smart-refrigerator-ads-are-coming-3598848"
+  }
+ ],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Advertising will appear on certain Family Hub refrigerator Cover Screens.",
+   "source_ids": [
+    "aa"
+   ]
+  }
+ ],
+ "exp": {
+  "opening": "list_promise",
+  "format": "fake_ad",
+  "ending": "twist",
+  "fact": "end",
+  "length": "short",
+  "pov": "first",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "stadium",
+  "topic": "tech",
+  "title": "number",
+  "cast": "crowd",
+  "upgrade": "squash_stretch",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke"
+ },
+ "metadata": {
+  "youtube_title": "3 Ways My Smart Fridge Runs Your Life",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "My smart fridge fixes your life three ways. Meet the Chill Cop.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fridgead",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "MY FRIDGE FIXES",
+      "hi": "YOUR LIFE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_fridgead",
+      "cam": "orbit"
+     },
+     {
+      "head": "MEET THE",
+      "hi": "CHILL COP",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_fridgead",
+      "cam": "whip",
+      "on": "Meet"
+     }
+    ]
+   },
+   "pace": "fast",
+   "framing": true
+  },
+  {
+   "id": "s2",
+   "narration": "One: it locks at midnight.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fridgenight",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "1. IT LOCKS",
+      "hi": "AT MIDNIGHT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_fridgenight",
+      "cam": "dutch"
+     }
+    ]
+   },
+   "pace": "fast",
+   "framing": true
+  },
+  {
+   "id": "s3",
+   "narration": "Two: it reads your mom your snack history.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fridgemom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "2. IT TELLS",
+      "hi": "YOUR MOM",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_fridgemom",
+      "cam": "track"
+     },
+     {
+      "head": "EVERY",
+      "hi": "SNACK",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_fridgemom",
+      "cam": "vertigo",
+      "on": "snack",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "pace": "fast",
+   "framing": true
+  },
+  {
+   "id": "s4",
+   "narration": "Three: it sells your cheese to the neighbors.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fridgesale",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "3. IT SELLS",
+      "hi": "YOUR CHEESE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shock",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_fridgesale",
+      "cam": "crane"
+     },
+     {
+      "head": "TO THE",
+      "hi": "NEIGHBORS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_fridgesale",
+      "cam": "spin",
+      "on": "neighbors"
+     }
+    ]
+   },
+   "pace": "fast",
+   "framing": true
+  },
+  {
+   "id": "s5",
+   "narration": "Real fact: some Samsung fridges show ads.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fridgead",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "REAL FACT",
+      "hi": "FRIDGE ADS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_fridgead",
+      "cam": "track"
+     }
+    ]
+   },
+   "pace": "fast",
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "It's just me in there, yelling coupons. Raccoon not removable.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fridgeinside",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "IT'S JUST ME",
+      "hi": "IN THERE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "wave",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_fridgeinside",
+      "cam": "whip"
+     },
+     {
+      "head": "RACCOON",
+      "hi": "NOT REMOVABLE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_fridgeinside",
+      "cam": "orbit",
+      "on": "Raccoon",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "pace": "fast",
+   "framing": true
+  }
+ ],
+ "upgrades": [
+  "squash_stretch"
+ ],
+ "variety_exception": "Luis 13-12-2026: ORYNAX hace solo humor con Rocco, 3 vídeos al día"
+}

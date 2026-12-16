@@ -350,6 +350,14 @@
       "note": "Producción automática (GitHub) 15:00. QA superado (16.7 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-16-fridge-ad-01-en",
+      "case": "Rocco fake ad: smart fridge improves your life three ways (locks, tells mom, sells your cheese); twist: Rocco is inside; sets: fridgead, fridgenight, fridgemom, fridgesale, fridgeinside",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "queued",
+      "note": "Producción 18:00 (Claude)"
     }
   ]
 }
