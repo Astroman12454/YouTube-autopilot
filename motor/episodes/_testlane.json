@@ -29,6 +29,12 @@
     "episode": "2026-12-15-alien-coach-01-en",
     "why": "revisión visual: Main character missing in frame 12. · (revisado por gemini/gemini-3.5-flash)"
    }
+  ],
+  "2026-12-16T15:00:00+01:00": [
+   {
+    "episode": "2026-12-16-lawn-paranoia-01-en",
+    "why": "QA NO superado: duración 14.5s fuera de 15–180 s"
+   }
   ]
  },
  "pubfails": {}

@@ -316,6 +316,13 @@
       "note": "Producción automática (GitHub) 13:00. QA superado (19.0 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-16-lawn-paranoia-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: QA NO superado: duración 14.5s fuera de 15–180 s"
     }
   ]
 }
