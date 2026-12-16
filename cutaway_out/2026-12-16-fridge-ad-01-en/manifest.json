@@ -1,0 +1,89 @@
+{
+  "episode_id": "2026-12-16-fridge-ad-01-en",
+  "title": "3 Ways My Smart Fridge Runs Your Life",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 16.8,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.2
+    },
+    {
+      "id": "s2",
+      "start_s": 4.2,
+      "seconds": 1.4
+    },
+    {
+      "id": "s3",
+      "start_s": 5.6,
+      "seconds": 2.4
+    },
+    {
+      "id": "s4",
+      "start_s": 8.0,
+      "seconds": 2.27
+    },
+    {
+      "id": "s5",
+      "start_s": 10.27,
+      "seconds": 2.8
+    },
+    {
+      "id": "s6",
+      "start_s": 13.07,
+      "seconds": 3.73
+    }
+  ],
+  "sources": [
+    {
+      "id": "aa",
+      "title": "Android Authority: Samsung confirms smart refrigerator ads are coming (18-09-2025)",
+      "url": "https://www.androidauthority.com/samsung-confirms-smart-refrigerator-ads-are-coming-3598848"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Advertising will appear on certain Family Hub refrigerator Cover Screens.",
+      "source_ids": [
+        "aa"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "3 Ways My Smart Fridge Runs Your Life",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 63.4,
+      "local_moving_pct": 63.4,
+      "dead_pct": 36.6,
+      "longest_dead_s": 0.6,
+      "moving_area_pct": 12.2,
+      "composition_change_s": 1.52,
+      "hard_cuts": 3
+    },
+    "duration_s": 16.8,
+    "lufs": -14.2,
+    "size_mb": 5.3
+  },
+  "audio_sync": {
+    "cuts": 5,
+    "on_beat_pct": 60.0,
+    "median_offset_ms": 52
+  }
+}

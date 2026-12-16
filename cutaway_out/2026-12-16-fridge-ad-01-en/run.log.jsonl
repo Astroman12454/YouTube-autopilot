@@ -1,0 +1,11 @@
+{"ts": "2026-12-16T15:25:01", "event": "episode_valid", "episode": "2026-12-16-fridge-ad-01-en", "scenes": 6, "words": 50}
+{"ts": "2026-12-16T15:25:01", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-16T15:25:08", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-16T15:25:08", "event": "voice_pauses", "before_s": 16.79, "after_s": 15.92, "removed_s": 0.87, "longest_gap_s": 0.11}
+{"ts": "2026-12-16T15:25:08", "event": "voice_paced", "raw_s": 16.79, "tight_s": 15.92, "tempo": 1.0, "wps": 3.14}
+{"ts": "2026-12-16T15:25:14", "event": "subtitles_forced", "match": 1.0, "words": 50}
+{"ts": "2026-12-16T15:25:14", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-16T15:25:14", "event": "timeline", "method": "forced", "duration_s": 16.8, "cuts": [4.2, 5.6, 8.0, 10.27, 13.07]}
+{"ts": "2026-12-16T15:25:14", "event": "sfx_done", "cam_sfx": false}
+{"ts": "2026-12-16T15:32:31", "event": "render_done", "seconds": 437.2}
+{"ts": "2026-12-16T15:33:03", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 63.4, "local_moving_pct": 63.4, "dead_pct": 36.6, "longest_dead_s": 0.6, "moving_area_pct": 12.2, "composition_change_s": 1.52, "hard_cuts": 3}, "duration_s": 16.8, "lufs": -14.2, "size_mb": 5.3}
