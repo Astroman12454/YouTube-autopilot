@@ -1,0 +1,75 @@
+{
+  "episode_id": "2026-12-16-gingerbread-date-01-en",
+  "title": "What If You Eat A Gingerbread Window On A Date?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 19.0,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.47
+    },
+    {
+      "id": "s2",
+      "start_s": 2.47,
+      "seconds": 2.63
+    },
+    {
+      "id": "s3",
+      "start_s": 5.1,
+      "seconds": 3.7
+    },
+    {
+      "id": "s4",
+      "start_s": 8.8,
+      "seconds": 3.47
+    },
+    {
+      "id": "s5",
+      "start_s": 12.27,
+      "seconds": 3.1
+    },
+    {
+      "id": "s6",
+      "start_s": 15.37,
+      "seconds": 3.63
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "What If You Eat A Gingerbread Window On A Date?",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.72,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 83.5,
+      "local_moving_pct": 83.5,
+      "dead_pct": 16.5,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 16.3,
+      "composition_change_s": 1.72,
+      "hard_cuts": 3
+    },
+    "duration_s": 19.0,
+    "lufs": -14.1,
+    "size_mb": 6.4
+  },
+  "audio_sync": {
+    "cuts": 5,
+    "on_beat_pct": 80.0,
+    "median_offset_ms": 52
+  }
+}
