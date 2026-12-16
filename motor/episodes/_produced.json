@@ -358,6 +358,33 @@
       "style": "infographic",
       "status": "queued",
       "note": "Producción 18:00 (Claude)"
+    },
+    {
+      "id": "2026-12-16-stadium-nachos-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 49824416286,
+      "render": {
+        "qa": "passed",
+        "duration_s": 29.97,
+        "voice": "gemini-3.8-flash-lite-tts",
+        "audio_sync_on_beat_pct": 80.0
+      },
+      "scheduled_at": "2026-12-16T17:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-16T15:59:09.000Z",
+        "publish_run": 49824416286
+      },
+      "note": "Producción automática (GitHub) 17:00. QA superado (29.97 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ]
 }
