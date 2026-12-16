@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-16-lawn-paranoia-r2-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b22921d8408ded525b646bc",
+      "cover_s": 1.85
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b22921d8408ded525b64720",
+      "cover_s": 1.85
+    }
+  },
+  "due_at": "2026-12-16T13:58:58.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797427739/mayday/episodes/2026-12-16-lawn-paranoia-r2-01-en/36fe3990e23c133a6fd5.mp4"
+}
