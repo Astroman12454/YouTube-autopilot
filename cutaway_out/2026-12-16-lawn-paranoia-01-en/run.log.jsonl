@@ -1,0 +1,11 @@
+{"ts": "2026-12-16T12:59:56", "event": "episode_valid", "episode": "2026-12-16-lawn-paranoia-01-en", "scenes": 5, "words": 41}
+{"ts": "2026-12-16T12:59:56", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-16T13:00:04", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-16T13:00:04", "event": "voice_pauses", "before_s": 17.61, "after_s": 15.06, "removed_s": 2.55, "longest_gap_s": 0.22}
+{"ts": "2026-12-16T13:00:04", "event": "voice_paced", "raw_s": 17.61, "tight_s": 15.06, "tempo": 1.1, "wps": 2.99}
+{"ts": "2026-12-16T13:00:12", "event": "subtitles_forced", "match": 0.976, "words": 41}
+{"ts": "2026-12-16T13:00:12", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-16T13:00:12", "event": "timeline", "method": "forced", "duration_s": 14.5, "cuts": [3.5, 6.13, 8.27, 11.33]}
+{"ts": "2026-12-16T13:00:12", "event": "sfx_done", "cam_sfx": false}
+{"ts": "2026-12-16T13:08:16", "event": "render_done", "seconds": 483.9}
+{"ts": "2026-12-16T13:08:52", "event": "qa", "passed": false, "problems": ["duración 14.5s fuera de 15–180 s"], "warnings": [], "motion": {"any_moving_pct": 73.0, "local_moving_pct": 73.0, "dead_pct": 27.0, "longest_dead_s": 0.07, "moving_area_pct": 17.0, "composition_change_s": 2.41, "hard_cuts": 2}, "duration_s": 14.5, "lufs": -14.4, "size_mb": 6.8}
