@@ -1,0 +1,300 @@
+{
+ "episode_id": "2026-12-16-gingerbread-date-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-16T13:00:00+01:00",
+ "title": "What If You Eat A Gingerbread Window On A Date?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "club",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "Mid-action spiral of gingerbread date chaos where Mom and the dating app fight over Rocco's window debt.",
+ "characters": [],
+ "sources": [],
+ "claims": [],
+ "exp": {
+  "opening": "mid_action",
+  "format": "spiral",
+  "ending": "callback",
+  "fact": "none",
+  "length": "medium",
+  "pov": "second",
+  "joke": "two_sides",
+  "pace": "fast",
+  "music": "club",
+  "topic": "romance",
+  "title": "what_if",
+  "cast": "crowd",
+  "upgrade": "rim_light",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke"
+ },
+ "metadata": {
+  "youtube_title": "What If You Eat A Gingerbread Window On A Date?",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You eat one gingerbread window on your first date.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bakery",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FIRST DATE",
+      "hi": "GBREAD WINDOW",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_bakery",
+      "cam": "whip"
+     },
+     {
+      "on": "first",
+      "head": "EATING THE",
+      "hi": "WINDOW",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_bakery",
+      "cam": "orbit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "The dating app sues you immediately for property damage.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_swipehq",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "DATING APP",
+      "hi": "SUES YOU",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_swipehq",
+      "cam": "track"
+     },
+     {
+      "on": "property",
+      "head": "PROPERTY",
+      "hi": "DAMAGE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_swipehq",
+      "cam": "dutch",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Mom counter-sues the app and moves you into the frosting chimney.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dining",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "MOM COUNTER-SUES",
+      "hi": "THE APP",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "angry",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_dining",
+      "cam": "crane"
+     },
+     {
+      "on": "frosting",
+      "head": "FROSTING",
+      "hi": "CHIMNEY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_dining",
+      "cam": "spin",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "By Sunday, a crowd of gingerbread tourists elects you mayor.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bakery",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "BY SUNDAY:",
+      "hi": "ELECTED MAYOR",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_bakery",
+      "cam": "track"
+     },
+     {
+      "on": "tourists",
+      "head": "TOURISTS",
+      "hi": "ELECT MAYOR",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_bakery",
+      "cam": "orbit",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "By Tuesday, the bass moves your liver to your shoulder.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_club",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "BY TUESDAY:",
+      "hi": "ORGAN SHIFT",
+      "graphic": {
+       "type": "xray",
+       "organ": "LIVER",
+       "from": "belly",
+       "to": "shoulder"
+      },
+      "bg": "toon_club",
+      "cam": "vertigo"
+     },
+     {
+      "on": "shoulder",
+      "head": "LIVER ON",
+      "hi": "SHOULDER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_club",
+      "cam": "dutch",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "You walk out in Denver and the window demands rent.",
+   "framing": true,
+   "pace": "fast",
+   "reveal": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_downtown",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "DENVER:",
+      "hi": "WALKING OUT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_downtown",
+      "cam": "track"
+     },
+     {
+      "on": "window",
+      "head": "THE WINDOW",
+      "hi": "DEMANDS RENT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_downtown",
+      "cam": "orbit",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  }
+ ],
+ "upgrades": [
+  "rim_light"
+ ],
+ "written_by": "gemini/gemini-3.5-flash",
+ "prueba": true,
+ "idea": {
+  "key": "orynax/2026-12-16.json#0",
+  "title": "Eat One Gingerbread Window and You Owe Rent"
+ }
+}
