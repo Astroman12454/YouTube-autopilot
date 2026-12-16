@@ -356,8 +356,27 @@
       "case": "Rocco fake ad: smart fridge improves your life three ways (locks, tells mom, sells your cheese); twist: Rocco is inside; sets: fridgead, fridgenight, fridgemom, fridgesale, fridgeinside",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "queued",
-      "note": "Producción 18:00 (Claude)"
+      "status": "scheduled",
+      "note": "Producción automática (GitHub) 18:00. QA superado (16.8 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
+      "render_run": 49828767860,
+      "render": {
+        "qa": "passed",
+        "duration_s": 16.8,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 60.0
+      },
+      "scheduled_at": "2026-12-16T18:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-16T16:59:00.000Z",
+        "publish_run": 49828767860
+      }
     },
     {
       "id": "2026-12-16-stadium-nachos-01-en",
