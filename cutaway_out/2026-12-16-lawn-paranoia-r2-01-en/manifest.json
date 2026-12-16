@@ -1,0 +1,70 @@
+{
+  "episode_id": "2026-12-16-lawn-paranoia-r2-01-en",
+  "title": "Would You Fight The HOA Over One Inch Of Grass?",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 16.7,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.9
+    },
+    {
+      "id": "s2",
+      "start_s": 3.9,
+      "seconds": 2.5
+    },
+    {
+      "id": "s3",
+      "start_s": 6.4,
+      "seconds": 2.93
+    },
+    {
+      "id": "s4",
+      "start_s": 9.33,
+      "seconds": 3.83
+    },
+    {
+      "id": "s5",
+      "start_s": 13.17,
+      "seconds": 3.53
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "Would You Fight The HOA Over One Inch Of Grass?",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.85,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 71.8,
+      "local_moving_pct": 71.8,
+      "dead_pct": 28.2,
+      "longest_dead_s": 0.07,
+      "moving_area_pct": 14.7,
+      "composition_change_s": 3.33,
+      "hard_cuts": 2
+    },
+    "duration_s": 16.7,
+    "lufs": -14.1,
+    "size_mb": 7.5
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 75.0,
+    "median_offset_ms": 73
+  }
+}
