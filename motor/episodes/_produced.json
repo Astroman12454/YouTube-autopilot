@@ -408,7 +408,7 @@
       "id": "2026-12-16-stadium-nachos-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 49824416286,
       "render": {
         "qa": "passed",
@@ -425,7 +425,15 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-16T15:59:09.000Z",
-        "publish_run": 49824416286
+        "publish_run": 49824416286,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhA-x8qvUWk/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7719932141987040545"
+        }
       },
       "note": "Producción automática (GitHub) 17:00. QA superado (29.97 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
