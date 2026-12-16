@@ -336,7 +336,7 @@
       "id": "2026-12-16-lawn-paranoia-r2-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 49804234030,
       "render": {
         "qa": "passed",
@@ -353,7 +353,15 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-16T13:58:58.000Z",
-        "publish_run": 49804234030
+        "publish_run": 49804234030,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhAxBUUgu8v/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7719901142557134119"
+        }
       },
       "note": "Producción automática (GitHub) 15:00. QA superado (16.7 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
