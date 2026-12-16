@@ -1,0 +1,12 @@
+{"ts": "2026-12-16T17:59:06", "event": "episode_valid", "episode": "2026-12-16-thermostat-dad-01-en", "scenes": 7, "words": 97}
+{"ts": "2026-12-16T17:59:06", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-16T17:59:17", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-16T17:59:17", "event": "voice_pauses", "before_s": 33.48, "after_s": 31.02, "removed_s": 2.46, "longest_gap_s": 0.13}
+{"ts": "2026-12-16T17:59:17", "event": "voice_paced", "raw_s": 33.48, "tight_s": 31.02, "tempo": 1.0, "wps": 3.13}
+{"ts": "2026-12-16T17:59:28", "event": "subtitles_forced", "match": 1.0, "words": 97}
+{"ts": "2026-12-16T17:59:28", "event": "voice_acted", "duration_s": 31.02}
+{"ts": "2026-12-16T17:59:28", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-16T17:59:28", "event": "timeline", "method": "forced", "duration_s": 32.53, "cuts": [4.43, 9.33, 13.83, 19.2, 24.6, 29.3]}
+{"ts": "2026-12-16T17:59:28", "event": "sfx_done", "cam_sfx": false}
+{"ts": "2026-12-16T18:14:04", "event": "render_done", "seconds": 876.0}
+{"ts": "2026-12-16T18:15:02", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 75.5, "local_moving_pct": 75.5, "dead_pct": 24.5, "longest_dead_s": 0.1, "moving_area_pct": 12.4, "composition_change_s": 2.03, "hard_cuts": 4}, "duration_s": 32.53, "lufs": -14.4, "size_mb": 9.7}
