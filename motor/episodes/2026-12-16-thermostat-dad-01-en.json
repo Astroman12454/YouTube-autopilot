@@ -1,0 +1,383 @@
+{
+ "episode_id": "2026-12-16-thermostat-dad-01-en",
+ "title": "POV: Her Dad Has Rules About The Thermostat",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "club",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "Deadpan house rules in third person: silent title, meet-the-parents, builds to a cliffhanger.",
+ "characters": [],
+ "sources": [],
+ "claims": [],
+ "exp": {
+  "opening": "silent_title",
+  "format": "rules",
+  "ending": "cliffhanger",
+  "fact": "none",
+  "length": "long",
+  "pov": "third",
+  "joke": "deadpan",
+  "pace": "build",
+  "music": "club",
+  "topic": "relationships",
+  "title": "pov",
+  "cast": "solo",
+  "upgrade": "pop_words",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke"
+ },
+ "metadata": {
+  "youtube_title": "POV: Her Dad Has Rules About The Thermostat",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "upgrades": [
+  "pop_words"
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Rocco is meeting her parents for Christmas. The house has rules.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_inlawporch",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "MEETING HER",
+      "hi": "PARENTS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "wave",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_inlawporch",
+      "cam": "orbit"
+     },
+     {
+      "head": "THE HOUSE",
+      "hi": "HAS RULES",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_inlawporch",
+      "cam": "crane",
+      "on": "house"
+     }
+    ]
+   },
+   "framing": true,
+   "pause_before": 0.6
+  },
+  {
+   "id": "s2",
+   "narration": "Rule one: never touch the thermostat. It has said sixty-two since nineteen ninety-four.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_inlawden",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "RULE ONE",
+      "hi": "HANDS OFF",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_inlawden",
+      "cam": "dutch"
+     },
+     {
+      "head": "SIXTY-TWO",
+      "hi": "SINCE 1994",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_inlawden",
+      "cam": "track",
+      "on": "It"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s3",
+   "narration": "Rule two: the good towels are for looking. Rocco looked too long. He is on a list now.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_inlawbath",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "RULE TWO",
+      "hi": "LOOK ONLY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_inlawbath",
+      "cam": "whip"
+     },
+     {
+      "head": "HE LOOKED",
+      "hi": "TOO LONG",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_inlawbath",
+      "cam": "vertigo",
+      "on": "Rocco"
+     },
+     {
+      "head": "NOW HE IS",
+      "hi": "ON A LIST",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_inlawbath",
+      "cam": "orbit",
+      "on": "He"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s4",
+   "narration": "Rule three: compliment the ham. Rocco complimented it for nine minutes. The ham asked for space.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_inlawdining",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "RULE THREE",
+      "hi": "PRAISE IT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_inlawdining",
+      "cam": "track"
+     },
+     {
+      "head": "NINE MINUTES",
+      "hi": "OF PRAISE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_inlawdining",
+      "cam": "orbit",
+      "on": "Rocco"
+     },
+     {
+      "head": "THE HAM WANTS",
+      "hi": "SPACE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_inlawdining",
+      "cam": "dutch",
+      "on": "The"
+     }
+    ]
+   },
+   "framing": true,
+   "pace": "fast"
+  },
+  {
+   "id": "s5",
+   "narration": "Rule four: boyfriends sleep downstairs with the treadmill. Nobody has ever turned it on. It still judges him.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_inlawcellar",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "RULE FOUR",
+      "hi": "DOWNSTAIRS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_inlawcellar",
+      "cam": "crane"
+     },
+     {
+      "head": "NEVER BEEN",
+      "hi": "TURNED ON",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_inlawcellar",
+      "cam": "track",
+      "on": "Nobody"
+     },
+     {
+      "head": "STILL",
+      "hi": "JUDGING",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_inlawcellar",
+      "cam": "orbit",
+      "on": "It"
+     }
+    ]
+   },
+   "framing": true,
+   "pace": "fast"
+  },
+  {
+   "id": "s6",
+   "narration": "Rule five: at night, nobody is cold. Rocco is cold. Rocco also has thumbs.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_inlawnight",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "RULE FIVE",
+      "hi": "NOBODY'S COLD",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_inlawnight",
+      "cam": "track"
+     },
+     {
+      "head": "ROCCO IS",
+      "hi": "COLD",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_inlawnight",
+      "cam": "dutch",
+      "on": "Rocco"
+     },
+     {
+      "head": "ROCCO HAS",
+      "hi": "THUMBS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_inlawnight",
+      "cam": "orbit",
+      "on": "also"
+     }
+    ]
+   },
+   "framing": true,
+   "pace": "fast"
+  },
+  {
+   "id": "s7",
+   "narration": "Click. Sixty-three. Upstairs, a light turns on.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_inlawnight",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "CLICK.",
+      "hi": "SIXTY-THREE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_inlawnight",
+      "cam": "push",
+      "insert": "tip"
+     },
+     {
+      "head": "UPSTAIRS,",
+      "hi": "A LIGHT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_inlawstairs",
+      "cam": "crane",
+      "on": "Upstairs"
+     }
+    ]
+   },
+   "framing": true,
+   "pace": "fast"
+  }
+ ],
+ "variety_exception": "Luis 13-12-2026: ORYNAX hace solo humor con Rocco, 3 vídeos al día"
+}
