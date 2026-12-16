@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-16-gingerbread-date-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2270e40dc1537ecfb3bc8c",
+      "cover_s": 1.72
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2270e5ee1fde97ca16832f",
+      "cover_s": 1.72
+    }
+  },
+  "due_at": "2026-12-16T11:58:14.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797419234/mayday/episodes/2026-12-16-gingerbread-date-01-en/459a0ce7b3f34ddd0692.mp4"
+}
