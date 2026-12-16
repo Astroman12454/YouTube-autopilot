@@ -1,0 +1,274 @@
+{
+ "episode_id": "2026-12-16-lawn-paranoia-r2-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-16T15:00:00+01:00",
+ "title": "Would You Fight The HOA Over One Inch Of Grass?",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "tension_v2",
+ "format": "humor",
+ "captions_style": "word",
+ "frame": "rec",
+ "loop": false,
+ "hook": {
+  "type": "ending_first"
+ },
+ "experiment": "POV paranoia lawn war: Rocco vs HOA with tank overreaction, rec frame, and word captions (Fixed duration).",
+ "characters": [],
+ "sources": [],
+ "claims": [],
+ "exp": {
+  "opening": "pov",
+  "format": "pov_paranoia",
+  "ending": "twist",
+  "fact": "none",
+  "length": "short",
+  "pov": "third",
+  "joke": "institution_overreacts",
+  "pace": "build",
+  "music": "tension_v2",
+  "topic": "rivalry",
+  "title": "question",
+  "cast": "solo",
+  "upgrade": "hook_freeze",
+  "camera": "closeup",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "word"
+ },
+ "metadata": {
+  "youtube_title": "Would You Fight The HOA Over One Inch Of Grass?",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "POV: Rocco trims one single inch of the neighbor’s grass.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_suburb",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "MISSION:",
+      "hi": "GRASS WAR",
+      "graphic": [
+       {
+        "type": "mission",
+        "text": "MISSION: LAWN"
+       },
+       {
+        "type": "mascot",
+        "who": "rocco",
+        "pose": "point",
+        "mood": "smug",
+        "x": 0.5
+       }
+      ],
+      "bg": "toon_suburb",
+      "cam": "track"
+     },
+     {
+      "on": "single",
+      "head": "TARGET",
+      "hi": "ACQUIRED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "rocco",
+        "pose": "run",
+        "mood": "shock",
+        "x": 0.5
+       }
+      ],
+      "bg": "toon_suburb",
+      "cam": "whip",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "The garden gnome blinks. That is a secret signal.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_suburb",
+    "transition": "cut",
+    "beats": [
+     {
+      "on": "gnome",
+      "head": "SPY GNOME",
+      "hi": "EYES ON YOU",
+      "graphic": [
+       {
+        "type": "scan",
+        "text": "SUSPECT",
+        "x": 0.4,
+        "y": 0.4,
+        "w": 200,
+        "h": 200,
+        "color": "red"
+       },
+       {
+        "type": "mascot",
+        "who": "rocco",
+        "pose": "recoil",
+        "mood": "scared",
+        "x": 0.5
+       }
+      ],
+      "bg": "toon_suburb",
+      "cam": "face"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Rocco rehearses his excuse: I have a permit, sir!",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hoa",
+    "transition": "cut",
+    "beats": [
+     {
+      "on": "rehearses",
+      "head": "PRACTICE",
+      "hi": "THE LIE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "rocco",
+        "pose": "plead",
+        "mood": "shock",
+        "x": 0.5
+       }
+      ],
+      "bg": "toon_hoa",
+      "cam": "orbit"
+     },
+     {
+      "on": "permit",
+      "head": "ACT",
+      "hi": "NORMAL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "rocco",
+        "pose": "facepalm",
+        "mood": "scared",
+        "x": 0.5
+       }
+      ],
+      "bg": "toon_hoa",
+      "cam": "track",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s4",
+   "narration": "The HOA immediately deploys an entire tank division and helicopters.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_war_yard",
+    "transition": "cut",
+    "beats": [
+     {
+      "on": "HOA",
+      "head": "FINAL BOSS:",
+      "hi": "HOA TANK",
+      "graphic": [
+       {
+        "type": "boss",
+        "name": "FINAL BOSS",
+        "sub": "THE PRESIDENT",
+        "hp": 1,
+        "drain": 0.8
+       },
+       {
+        "type": "mascot",
+        "who": "rocco",
+        "pose": "panic",
+        "mood": "shock",
+        "x": 0.5
+       }
+      ],
+      "bg": "toon_war_yard",
+      "cam": "face"
+     }
+    ]
+   },
+   "pace": "fast"
+  },
+  {
+   "id": "s5",
+   "narration": "Rocco runs but trips over a sprinkler and eats the fence.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_suburb",
+    "transition": "cut",
+    "beats": [
+     {
+      "on": "runs",
+      "head": "TACTICAL",
+      "hi": "HIDE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "rocco",
+        "pose": "run",
+        "mood": "scared",
+        "x": 0.5
+       }
+      ],
+      "bg": "toon_suburb",
+      "cam": "spin"
+     },
+     {
+      "on": "trips",
+      "head": "FAILED",
+      "hi": "STEALTH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "rocco",
+        "pose": "recoil",
+        "mood": "shock",
+        "x": 0.5
+       }
+      ],
+      "bg": "toon_suburb",
+      "cam": "dutch",
+      "hi_tone": "red"
+     }
+    ]
+   },
+   "pace": "fast"
+  }
+ ],
+ "upgrades": [
+  "hook_freeze"
+ ],
+ "variety_exception": "Luis 15-12-2026: POV paranoia format with Rocco as solo 3D lead.",
+ "written_by": "gemini/gemini-3-flash-preview",
+ "prueba": true,
+ "idea": {
+  "key": "orynax/2026-12-15.json#2",
+  "title": "POV: You're the Museum Night Guard and I'm in Exhibit 4"
+ },
+ "fixes": "2026-12-16-lawn-paranoia-01-en"
+}
