@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-16-fridge-ad-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b22afa7504cf09fac86c676",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b22afa860070559a15b84af",
+      "cover_s": 2.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b22afa981c285a9a1b36f52",
+      "cover_s": 2.5
+    }
+  },
+  "due_at": "2026-12-16T16:59:00.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797435300/mayday/episodes/2026-12-16-fridge-ad-01-en/384809a87a65f8ce8155.mp4"
+}
