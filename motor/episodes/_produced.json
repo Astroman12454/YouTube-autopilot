@@ -289,6 +289,33 @@
         "tiktok": "https://tiktok.com/@orynaxx/video/7719654126677806375",
         "youtube": "https://www.youtube.com/shorts/3HKn4C00BMs"
       }
+    },
+    {
+      "id": "2026-12-16-gingerbread-date-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 49778991968,
+      "render": {
+        "qa": "passed",
+        "duration_s": 19.0,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 80.0
+      },
+      "scheduled_at": "2026-12-16T13:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-16T11:58:14.000Z",
+        "publish_run": 49778991968
+      },
+      "note": "Producción automática (GitHub) 13:00. QA superado (19.0 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ]
 }
