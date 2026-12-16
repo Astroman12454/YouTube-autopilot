@@ -372,7 +372,7 @@
       "case": "Rocco fake ad: smart fridge improves your life three ways (locks, tells mom, sells your cheese); twist: Rocco is inside; sets: fridgead, fridgenight, fridgemom, fridgesale, fridgeinside",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "note": "Producción automática (GitHub) 18:00. QA superado (16.8 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
       "render_run": 49828767860,
       "render": {
@@ -391,7 +391,17 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-16T16:59:00.000Z",
-        "publish_run": 49828767860
+        "publish_run": 49828767860,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhBFoLBgxt9/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7719947542955314471",
+          "youtube": "https://www.youtube.com/shorts/e27P2sBDYSY"
+        }
       }
     },
     {
