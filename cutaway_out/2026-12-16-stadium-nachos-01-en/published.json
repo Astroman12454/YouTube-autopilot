@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-16-stadium-nachos-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b22ac68504cf09fac85d292",
+      "cover_s": 1.58
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b22ac6860070559a15a999d",
+      "cover_s": 1.58
+    }
+  },
+  "due_at": "2026-12-16T15:59:09.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797434470/mayday/episodes/2026-12-16-stadium-nachos-01-en/9aba29e8be58a0be2efd.mp4"
+}
