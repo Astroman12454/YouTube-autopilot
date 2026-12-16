@@ -1,0 +1,76 @@
+{
+  "episode_id": "2026-12-16-stadium-nachos-01-en",
+  "title": "POV: How To Survive Stadium Nachos In 3 Steps",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-lite-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 29.97,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.9
+    },
+    {
+      "id": "s2",
+      "start_s": 3.9,
+      "seconds": 5.37
+    },
+    {
+      "id": "s3",
+      "start_s": 9.27,
+      "seconds": 5.43
+    },
+    {
+      "id": "s4",
+      "start_s": 14.7,
+      "seconds": 5.17
+    },
+    {
+      "id": "s5",
+      "start_s": 19.87,
+      "seconds": 5.97
+    },
+    {
+      "id": "s6",
+      "start_s": 25.83,
+      "seconds": 4.13
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "POV: How To Survive Stadium Nachos In 3 Steps",
+    "hashtags": [
+      "#Comedy",
+      "#Animation",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.58,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 72.4,
+      "local_moving_pct": 72.4,
+      "dead_pct": 27.6,
+      "longest_dead_s": 0.23,
+      "moving_area_pct": 14.4,
+      "composition_change_s": 2.3,
+      "hard_cuts": 3
+    },
+    "duration_s": 29.97,
+    "lufs": -14.3,
+    "size_mb": 11.1
+  },
+  "audio_sync": {
+    "cuts": 5,
+    "on_beat_pct": 80.0,
+    "median_offset_ms": 25
+  }
+}

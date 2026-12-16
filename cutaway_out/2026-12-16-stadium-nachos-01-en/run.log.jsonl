@@ -1,0 +1,16 @@
+{"ts": "2026-12-16T14:58:04", "event": "episode_valid", "episode": "2026-12-16-stadium-nachos-01-en", "scenes": 6, "words": 102}
+{"ts": "2026-12-16T14:58:04", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-16T14:58:06", "event": "voice_interactions_failed", "model": "gemini-3.8-flash-tts", "error": "Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 17h1m53s or upgrade your tier at https://aistudio.google.com/rate-limit.', 'code': 'too_many_requests'}}"}
+{"ts": "2026-12-16T14:58:06", "event": "voice_rate_limited", "model": "gemini-3.8-flash-tts", "wait_s": 15, "error": "interactions: Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 17h1m53s or upgrade your tier at ht"}
+{"ts": "2026-12-16T14:58:21", "event": "voice_interactions_failed", "model": "gemini-3.8-flash-tts", "error": "Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 17h1m38s or upgrade your tier at https://aistudio.google.com/rate-limit.', 'code': 'too_many_requests'}}"}
+{"ts": "2026-12-16T14:58:21", "event": "voice_model_exhausted", "model": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-16T14:58:21", "event": "voice_error", "model": "gemini-3.8-flash-tts", "error": "interactions: Error code: 429 - {'error': {'message': 'Rate limit exceeded for model gemini-3.8-flash-tts (limit: 10 requests per day on Free Tier). Please retry in 17h1m38s or upgrade your tier at https://aistudio | generateContent: HTTP Error 429: Too Many Requests"}
+{"ts": "2026-12-16T14:58:26", "event": "voice_done", "engine": "gemini-3.8-flash-lite-tts"}
+{"ts": "2026-12-16T14:58:26", "event": "voice_pauses", "before_s": 31.34, "after_s": 29.11, "removed_s": 2.23, "longest_gap_s": 0.18}
+{"ts": "2026-12-16T14:58:27", "event": "voice_paced", "raw_s": 31.34, "tight_s": 29.11, "tempo": 1.0, "wps": 3.5}
+{"ts": "2026-12-16T14:58:39", "event": "subtitles_forced", "match": 1.0, "words": 102}
+{"ts": "2026-12-16T14:58:39", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-16T14:58:39", "event": "timeline", "method": "forced", "duration_s": 29.97, "cuts": [3.9, 9.27, 14.7, 19.87, 25.83]}
+{"ts": "2026-12-16T14:58:40", "event": "sfx_done", "cam_sfx": false}
+{"ts": "2026-12-16T15:17:34", "event": "render_done", "seconds": 1134.3}
+{"ts": "2026-12-16T15:18:38", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 72.4, "local_moving_pct": 72.4, "dead_pct": 27.6, "longest_dead_s": 0.23, "moving_area_pct": 14.4, "composition_change_s": 2.3, "hard_cuts": 3}, "duration_s": 29.97, "lufs": -14.3, "size_mb": 11.1}
