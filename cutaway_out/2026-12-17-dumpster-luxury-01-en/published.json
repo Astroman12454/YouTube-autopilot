@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-17-dumpster-luxury-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b23fddf43faec031b79258b",
+      "cover_s": 1.18
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b23fde93cc45767922aefac",
+      "cover_s": 1.18
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797520861/mayday/episodes/2026-12-17-dumpster-luxury-01-en/8dd727a26a4b357f0148.mp4"
+}
