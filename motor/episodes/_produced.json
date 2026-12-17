@@ -446,6 +446,33 @@
       "style": "infographic",
       "status": "queued",
       "note": "Producción 20:30 (Claude)."
+    },
+    {
+      "id": "2026-12-17-dumpster-luxury-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 50082605428,
+      "render": {
+        "qa": "passed",
+        "duration_s": 20.17,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 80.0
+      },
+      "scheduled_at": null,
+      "published": {
+        "mode": "now",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": null,
+        "publish_run": 50082605428
+      },
+      "note": "Producción automática (GitHub) 15:00. QA superado (20.17 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ]
 }
