@@ -1,0 +1,306 @@
+{
+ "episode_id": "2026-12-17-dumpster-luxury-01-en",
+ "title": "I Rented My Dumpster For $3,200 A Month",
+ "lane": "test",
+ "test_slot": "2026-12-17T15:00:00+01:00",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "captions_style": "word",
+ "loop": true,
+ "frame": "rec",
+ "upgrades": [
+  "squash_stretch"
+ ],
+ "experiment": "Testing REC frame, word captions, game HUD graphics, face camera closeups, beat_pause reveal, and squash-stretch upgrades.",
+ "characters": [],
+ "sources": [],
+ "claims": [],
+ "exp": {
+  "opening": "list_promise",
+  "format": "story",
+  "ending": "loop",
+  "fact": "none",
+  "length": "medium",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "dread",
+  "topic": "alt_life",
+  "title": "i_statement",
+  "cast": "solo",
+  "upgrade": "squash_stretch",
+  "camera": "closeup",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "word"
+ },
+ "metadata": {
+  "youtube_title": "I Rented My Dumpster For $3,200 A Month",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Four ways Rocco turned a dumpster into luxury real estate.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_alley",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "LUXURY",
+      "hi": "DUMPSTER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "wave",
+        "mood": "happy",
+        "x": 0.5
+       },
+       {
+        "type": "mission",
+        "text": "MISSION: SELL TRASH"
+       }
+      ],
+      "bg": "toon_alley",
+      "cam": "orbit"
+     },
+     {
+      "head": "OPEN",
+      "hi": "CONCEPT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_alley",
+      "cam": "face",
+      "on": "dumpster"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s2",
+   "narration": "First, he listed it as an open concept studio with heated banana floors.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_alley",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "OPEN",
+      "hi": "STUDIO",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_alley",
+      "cam": "dutch"
+     },
+     {
+      "head": "HEATED",
+      "hi": "BANANAS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_alley",
+      "cam": "track",
+      "on": "heated"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s3",
+   "narration": "Second, forty tech bros crashed the open house.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_junkyard",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "TECH BROS",
+      "hi": "ARRIVED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "mood": "shock",
+        "x": 0.5
+       },
+       {
+        "type": "scan",
+        "text": "TECH BRO",
+        "x": 0.5,
+        "y": 0.4,
+        "w": 250,
+        "h": 400,
+        "color": "green"
+       }
+      ],
+      "bg": "toon_junkyard",
+      "cam": "whip"
+     },
+     {
+      "head": "OPEN HOUSE",
+      "hi": "CHAOS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_junkyard",
+      "cam": "face",
+      "on": "crashed"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s4",
+   "narration": "Third, a billionaire offered cash, a kidney, and a podcast.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rooftop",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "CASH AND",
+      "hi": "KIDNEY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_rooftop",
+      "cam": "crane"
+     },
+     {
+      "head": "PLUS A",
+      "hi": "PODCAST",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "mood": "smug",
+        "x": 0.5
+       },
+       {
+        "type": "boss",
+        "name": "FINAL BOSS",
+        "sub": "BIDDER",
+        "hp": 1,
+        "drain": 0.8
+       }
+      ],
+      "bg": "toon_rooftop",
+      "cam": "dutch",
+      "on": "offered"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s5",
+   "narration": "Fourth, Rocco got outbid on his own trash can and got evicted.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_alley",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "OUTBID ON",
+      "hi": "HIS OWN TRASH",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_alley",
+      "cam": "vertigo"
+     },
+     {
+      "head": "EVICTED!",
+      "hi": "NOW IN RECYCLING",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_alley",
+      "cam": "track",
+      "on": "trash"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s6",
+   "narration": "So now he is studying...",
+   "reveal": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_alley",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "STUDYING THE",
+      "hi": "MARKET FOR",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_alley",
+      "cam": "orbit",
+      "on": "studying"
+     }
+    ]
+   },
+   "framing": true,
+   "pause_before": 0.5
+  }
+ ],
+ "variety_exception": "ORYNAX test humor standard setup",
+ "written_by": "gemini/gemini-3.5-flash",
+ "prueba": true,
+ "idea": {
+  "key": "orynax/2026-12-15.json#4",
+  "title": "For Rent: My Luxury Dumpster, $3,200 a Month"
+ }
+}
