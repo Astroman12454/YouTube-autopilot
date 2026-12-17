@@ -8,6 +8,13 @@ on:
 permissions:
   contents: read
 
+# On rapid development pushes, obsolete expensive visual renders must not
+# keep consuming GitHub-hosted runner minutes after newer code arrives.
+# Separate pull requests and branch refs keep independent latest runs.
+concurrency:
+  group: premium2d-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   compile-and-test:
     runs-on: ubuntu-latest
