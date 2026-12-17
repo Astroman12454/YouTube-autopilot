@@ -1,0 +1,13 @@
+{"ts": "2026-12-17T15:11:39", "event": "episode_valid", "episode": "2026-12-17-dumpster-luxury-01-en", "scenes": 6, "words": 58}
+{"ts": "2026-12-17T15:11:39", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-17T15:11:47", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-17T15:11:47", "event": "voice_pauses", "before_s": 20.05, "after_s": 18.77, "removed_s": 1.27, "longest_gap_s": 0.15}
+{"ts": "2026-12-17T15:11:47", "event": "voice_paced", "raw_s": 20.05, "tight_s": 18.77, "tempo": 1.003, "wps": 3.09}
+{"ts": "2026-12-17T15:11:54", "event": "subtitles_forced", "match": 1.0, "words": 58}
+{"ts": "2026-12-17T15:11:54", "event": "voice_acted", "duration_s": 19.21}
+{"ts": "2026-12-17T15:11:54", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-17T15:11:54", "event": "timeline", "method": "forced", "duration_s": 20.17, "cuts": [3.2, 7.4, 9.67, 13.07, 17.77]}
+{"ts": "2026-12-17T15:11:55", "event": "sfx_done", "cam_sfx": false}
+{"ts": "2026-12-17T15:11:55", "event": "payoff", "at": [17.77]}
+{"ts": "2026-12-17T15:18:14", "event": "render_done", "seconds": 379.3}
+{"ts": "2026-12-17T15:18:50", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 73.8, "local_moving_pct": 73.8, "dead_pct": 26.2, "longest_dead_s": 0.3, "moving_area_pct": 13.5, "composition_change_s": 1.83, "hard_cuts": 0}, "duration_s": 20.17, "lufs": -14.2, "size_mb": 5.7}

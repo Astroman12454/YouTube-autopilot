@@ -1,0 +1,75 @@
+{
+  "episode_id": "2026-12-17-dumpster-luxury-01-en",
+  "title": "I Rented My Dumpster For $3,200 A Month",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 20.17,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.2
+    },
+    {
+      "id": "s2",
+      "start_s": 3.2,
+      "seconds": 4.2
+    },
+    {
+      "id": "s3",
+      "start_s": 7.4,
+      "seconds": 2.27
+    },
+    {
+      "id": "s4",
+      "start_s": 9.67,
+      "seconds": 3.4
+    },
+    {
+      "id": "s5",
+      "start_s": 13.07,
+      "seconds": 4.7
+    },
+    {
+      "id": "s6",
+      "start_s": 17.77,
+      "seconds": 2.4
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "I Rented My Dumpster For $3,200 A Month",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.18,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 73.8,
+      "local_moving_pct": 73.8,
+      "dead_pct": 26.2,
+      "longest_dead_s": 0.3,
+      "moving_area_pct": 13.5,
+      "composition_change_s": 1.83,
+      "hard_cuts": 0
+    },
+    "duration_s": 20.17,
+    "lufs": -14.2,
+    "size_mb": 5.7
+  },
+  "audio_sync": {
+    "cuts": 5,
+    "on_beat_pct": 80.0,
+    "median_offset_ms": 30
+  }
+}
