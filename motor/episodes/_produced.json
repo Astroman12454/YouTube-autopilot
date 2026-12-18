@@ -507,6 +507,13 @@
       "note": "Producción automática (GitHub) 13:00. QA superado (21.23 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-18-failed-lives-rocco-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: revisión visual: The red barn building is floating in the air at an angle in frames 6 and 7. · (revisado por gemini/gemini-3.5-flash)"
     }
   ]
 }

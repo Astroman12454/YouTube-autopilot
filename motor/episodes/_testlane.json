@@ -41,6 +41,12 @@
     "episode": "2026-12-18-accidental-emperor-01-en",
     "why": "revisión visual: In frame 11 (penultimate frame), two overlay headlines ('GALACTIC OVERLORD' in white and yellow) are drawn directly on top of each other, making the text overlapping and hard to read. · (revisado por gemini/gemini-3.5-flash)"
    }
+  ],
+  "2026-12-18T15:00:00+01:00": [
+   {
+    "episode": "2026-12-18-failed-lives-rocco-01-en",
+    "why": "revisión visual: The red barn building is floating in the air at an angle in frames 6 and 7. · (revisado por gemini/gemini-3.5-flash)"
+   }
   ]
  },
  "pubfails": {}
