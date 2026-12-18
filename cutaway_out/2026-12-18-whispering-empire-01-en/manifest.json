@@ -1,0 +1,71 @@
+{
+  "episode_id": "2026-12-18-whispering-empire-01-en",
+  "title": "I Became The Supreme Whispering Overlord",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.928,
+  "duration_s": 22.37,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.2
+    },
+    {
+      "id": "s2",
+      "start_s": 3.2,
+      "seconds": 5.53
+    },
+    {
+      "id": "s3",
+      "start_s": 8.73,
+      "seconds": 4.73
+    },
+    {
+      "id": "s4",
+      "start_s": 13.47,
+      "seconds": 4.8
+    },
+    {
+      "id": "s5",
+      "start_s": 18.27,
+      "seconds": 4.1
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "I Became The Supreme Whispering Overlord",
+    "hashtags": [
+      "#Comedy",
+      "#Animation",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.65,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 76.1,
+      "local_moving_pct": 76.1,
+      "dead_pct": 23.9,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 17.3,
+      "composition_change_s": 2.48,
+      "hard_cuts": 8
+    },
+    "duration_s": 22.37,
+    "lufs": -14.1,
+    "size_mb": 8.6
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 75.0,
+    "median_offset_ms": 74
+  }
+}

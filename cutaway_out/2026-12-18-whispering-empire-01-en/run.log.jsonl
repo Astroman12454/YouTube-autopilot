@@ -1,0 +1,13 @@
+{"ts": "2026-12-18T15:03:31", "event": "episode_valid", "episode": "2026-12-18-whispering-empire-01-en", "scenes": 5, "words": 69}
+{"ts": "2026-12-18T15:03:31", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-18T15:03:40", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-18T15:03:40", "event": "voice_pauses", "before_s": 21.79, "after_s": 21.23, "removed_s": 0.56, "longest_gap_s": 0.13}
+{"ts": "2026-12-18T15:03:40", "event": "voice_paced", "raw_s": 21.79, "tight_s": 21.23, "tempo": 1.0, "wps": 3.25}
+{"ts": "2026-12-18T15:03:49", "event": "subtitles_forced", "match": 0.928, "words": 69}
+{"ts": "2026-12-18T15:03:49", "event": "voice_acted", "duration_s": 21.41}
+{"ts": "2026-12-18T15:03:49", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-18T15:03:49", "event": "timeline", "method": "forced", "duration_s": 22.37, "cuts": [3.2, 8.73, 13.47, 18.27]}
+{"ts": "2026-12-18T15:03:49", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-18T15:03:49", "event": "payoff", "at": [13.47]}
+{"ts": "2026-12-18T15:17:45", "event": "render_done", "seconds": 836.2}
+{"ts": "2026-12-18T15:18:35", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 76.1, "local_moving_pct": 76.1, "dead_pct": 23.9, "longest_dead_s": 0.03, "moving_area_pct": 17.3, "composition_change_s": 2.48, "hard_cuts": 8}, "duration_s": 22.37, "lufs": -14.1, "size_mb": 8.6}
