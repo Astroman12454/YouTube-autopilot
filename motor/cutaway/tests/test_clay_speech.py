@@ -53,4 +53,4 @@ for(const kind of ["muzzle","beard"]){
 """], cwd=RENDER,check=True)
     src = (RENDER/"src/Toon3D.tsx").read_text()
     assert 'if (has("clay_depth")) shapeLips(face.geometry)' in src
-    assert src.count('if (has("clay_depth")) drawLips(c,') == 2
+    assert src.count('if (has("clay_depth")) drawLips(c,') + src.count('if (has("clay_depth")) { drawLips(c,') == 2   # Rocco lo abre en bloque (bigote del padre, 18-12-2026)

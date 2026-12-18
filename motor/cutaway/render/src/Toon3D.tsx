@@ -2767,10 +2767,19 @@ function buildEarl3D(k: Kit) {
 // ------------------------------------------------------------------ Rocco, el mapache de ORYNAX (Luis, 13-12-2026: personaje propio, «muy distinto de Earl»)
 // Mapache de pie, con sudadera turquesa con capucha y bolsillo, pañuelo naranja, cola anillada, orejas redondas y antifaz. Mismas piezas,
 // luz, contorno y sombra que los escenarios, mismas poses que Earl (RIG) y boca que habla con la voz. Mide lo mismo que una persona (1,8 m).
-function buildRocco3D(k: Kit) {
+/** Variantes de la familia de Rocco (Luis, 18-12-2026: «dale mapache»): mismo mapache, otra ropa, otro pelaje y detalles. */
+type RaccoonVar = { fur?: number; hood?: number; scarf?: number | null; h?: number; glasses?: boolean; stache?: boolean; lashes?: boolean; bow?: number; cap?: number; pearls?: boolean };
+export const RACCOON_FAMILY: Record<string, RaccoonVar> = {
+  dad: { fur: 0x7a7f88, hood: 0x7a5a3a, scarf: null, glasses: true, stache: true },
+  mom: { fur: 0xa2a6ae, hood: 0xd86a8a, scarf: null, glasses: true, lashes: true, bow: 0xff6ab4, pearls: true, h: 0.95 },
+  brother: { hood: 0xd23a3a, scarf: null, cap: 0x2a5ad0, h: 0.98 },
+  sister: { fur: 0x9a9ea6, hood: 0xb06ad8, scarf: 0xffd23a, lashes: true, bow: 0xff6ab4, h: 0.92 },
+  girlfriend: { fur: 0x969aa3, hood: 0xf4f4f2, scarf: 0xe03a4a, lashes: true, bow: 0xe03a4a, h: 0.95 },
+};
+function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
   const root = k.group(0, 0, 0); root.userData.air = true;
   const body = k.group(0, 0, 0, root);
-  const FUR = 0x8e939c, DARK = 0x3a3d44, LIGHT = 0xe6e3da, HOOD = 0x22a39a, SCARF = 0xff8a1a;
+  const FUR = v.fur ?? 0x8e939c, DARK = 0x3a3d44, LIGHT = 0xe6e3da, HOOD = v.hood ?? 0x22a39a, SCARF = v.scarf === undefined ? 0xff8a1a : v.scarf;
   const leg = (x: number) => { const hip = k.group(x, 0.62, 0, body); const th = k.cyl(0.1, 0.095, 0.3, FUR, 0, -0.15, 0, hip); th.castShadow = true;
     const knee = k.group(0, -0.3, 0, hip); k.cyl(0.095, 0.08, 0.26, FUR, 0, -0.13, 0, knee); k.box(0.17, 0.08, 0.26, DARK, 0, -0.27, 0.06, 0.04, knee); return { hip, knee }; };
   const L = leg(-0.12), R = leg(0.12);
@@ -2778,9 +2787,10 @@ function buildRocco3D(k: Kit) {
   const hoodie = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.3, 6, 16), T(HOOD)); hoodie.position.y = 0.33; hoodie.scale.set(1.08, 1, 0.85); hoodie.castShadow = true;
   hoodie.add(new THREE.Mesh(hoodie.geometry, OUT(0.035))); torso.add(hoodie);
   const kit = teamKit(k, torso, 0.27, 0.33, 1.1, 1.02);   // tapa el bolsillo canguro   // equipación de parodia (S4)
-  k.box(0.3, 0.14, 0.05, 0x1c8a82, 0, 0.2, 0.22, 0.04, torso);                     // bolsillo canguro
+  k.box(0.3, 0.14, 0.05, v.hood !== undefined ? HOOD : 0x1c8a82, 0, 0.2, 0.22, 0.04, torso);                     // bolsillo canguro
   [-0.05, 0.05].forEach((x) => k.cyl(0.008, 0.008, 0.16, 0xffffff, x, 0.5, 0.22, torso, 6));   // cordones de la capucha
-  k.mesh(new THREE.TorusGeometry(0.2, 0.06, 10, 22), SCARF, 0, 0.64, 0.02, 0.02, torso).rotation.x = Math.PI / 2;   // pañuelo
+  if (SCARF !== null) k.mesh(new THREE.TorusGeometry(0.2, 0.06, 10, 22), SCARF, 0, 0.64, 0.02, 0.02, torso).rotation.x = Math.PI / 2;   // pañuelo
+  if (v.pearls) for (let i = 0; i < 9; i++) { const a = Math.PI * (0.15 + 0.7 * (i / 8)); k.ball(0.022, 0xf6f2e8, Math.cos(a) * 0.15, 0.64 - Math.sin(a) * 0.07, 0.16, torso); }   // collar de perlas
   const hood = k.mesh(new THREE.SphereGeometry(0.22, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), HOOD, 0, 0.6, -0.16, 0.02, torso); hood.rotation.x = -1.2;   // capucha caída
   // cola anillada (gris oscuro y claro), curvada hacia arriba por detrás
   const tail = k.group(0, 0.12, -0.2, torso);
@@ -2810,6 +2820,9 @@ function buildRocco3D(k: Kit) {
     k.mesh(new THREE.SphereGeometry(0.06, 12, 8), DARK, 0, -0.005, 0.03, 0.01, ear).scale.set(1, 1.1, 0.4); ear.rotation.z = -s * 0.35;
   });
   const nose = k.ball(0.055, 0x1d1d22, 0, 0.24, 0.31, head); nose.scale.set(1.2, 0.85, 1);
+  if (v.bow !== undefined) [-1, 1].forEach((s) => { const c = k.mesh(new THREE.ConeGeometry(0.06, 0.1, 10), v.bow!, -0.2 + s * 0.055, 0.6, 0.04, 0.015, head); c.rotation.z = s * Math.PI / 2; });   // lazo junto a la oreja
+  if (v.cap !== undefined) { const cp = k.mesh(new THREE.SphereGeometry(0.3, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.42), v.cap, 0, 0.36, 0, 0.03, head); cp.scale.set(1.1, 0.9, 1.05);
+    k.box(0.28, 0.025, 0.2, v.cap, 0, 0.44, -0.33, 0.01, head); }   // gorra hacia atrás
   const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
   const eyes = { x: 88, y: 108, rx: 24, ry: 26, iris: "#8a5025", brow: "#ece9e0", thickness: 18 };
   const face = new THREE.Mesh(faceSurface(eyes, 0.312, Math.PI * 0.2, Math.PI * 0.6, Math.PI * 0.24, Math.PI * 0.56), new THREE.MeshBasicMaterial({ map: ft, transparent: true }));
@@ -2821,7 +2834,11 @@ function buildRocco3D(k: Kit) {
     if (!has("clay_depth")) [[86, 56], [170, 56]].forEach(([x, y]) => { c.beginPath(); c.ellipse(x, y, 30, 14, 0, 0, Math.PI * 2); c.fill(); });   // cejas claras
     c.fillStyle = "#2b2d33"; c.beginPath(); c.moveTo(18, 92); c.quadraticCurveTo(128, 60, 238, 92); c.quadraticCurveTo(246, 140, 196, 146); c.quadraticCurveTo(128, 120, 60, 146); c.quadraticCurveTo(10, 140, 18, 92); c.fill();   // antifaz
     const blink = Math.sin(t * 2.3 + 1) > 0.985;
-    if (has("clay_depth")) drawEyes(c, eyes, p, t, open);
+    if (has("clay_depth")) { drawEyes(c, eyes, p, t, open);
+      [[88, 108], [168, 108]].forEach(([x, y], i) => {
+        if (v.lashes) { c.strokeStyle = "#111"; c.lineWidth = 4; [-1, 0, 1].forEach((j) => { c.beginPath(); c.moveTo(x + j * 9 + (i ? 4 : -4), y - 24); c.lineTo(x + j * 12 + (i ? 9 : -9), y - 36); c.stroke(); }); }
+        if (v.glasses) { c.strokeStyle = "#d8c07a"; c.lineWidth = 6; c.beginPath(); c.arc(x, y, 34, 0, Math.PI * 2); c.stroke(); }
+      }); }
     else [[88, 108], [168, 108]].forEach(([x, y], i) => {
       c.save();
       if (has("cartoon_face") && !blink && (mood === "shock" || mood === "scared")) {
@@ -2836,7 +2853,8 @@ function buildRocco3D(k: Kit) {
       c.restore();
     });
     if (has("cartoon_face")) expression(c, mood, t);
-    if (has("clay_depth")) drawLips(c, "muzzle", open, mood);
+    if (has("clay_depth")) { drawLips(c, "muzzle", open, mood);
+      if (v.stache) { c.fillStyle = "#c8c8cc"; c.strokeStyle = "#111"; c.lineWidth = 4; c.beginPath(); c.ellipse(108, 182, 26, 10, 0.2, 0, Math.PI * 2); c.ellipse(148, 182, 26, 10, -0.2, 0, Math.PI * 2); c.fill(); c.stroke(); } }
     else {
       c.strokeStyle = "#111"; c.lineWidth = 6; c.fillStyle = "#4a1a1a";
       if (open > 0.06) { c.beginPath(); c.ellipse(128, 206, 26 - 4 * open, 6 + 22 * open, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = "#fff"; c.fillRect(118, 200 - 22 * open * 0.5, 9, 10); c.fillRect(129, 200 - 22 * open * 0.5, 9, 10); }   // dos paletas
@@ -2882,7 +2900,7 @@ function buildRocco3D(k: Kit) {
   };
   root.updateMatrixWorld(true);
   const hgt = new THREE.Box3().setFromObject(root).max.y;
-  root.scale.setScalar(PERSON_M / hgt);
+  root.scale.setScalar((PERSON_M * (v.h ?? 1)) / hgt);
   root.visible = false;
   return { root, pose };
 }
@@ -3175,7 +3193,9 @@ function buildPet3D(k: Kit, who: string) {
   return { root, pose };
 }
 export const FAMILY_WHO = ["dad", "mom", "brother", "sister", "girlfriend", "dog", "cat"] as const;
-const buildCast2 = (k: Kit, who: string) => who in PETS ? buildPet3D(k, who) : who in FAMILY ? buildFamily3D(k, who) : null;
+const buildCast2 = (k: Kit, who: string) => who in PETS ? buildPet3D(k, who)
+  : NARRATOR === "rocco" && who in RACCOON_FAMILY ? buildRocco3D(k, RACCOON_FAMILY[who])   // en ORYNAX la familia es de mapaches
+  : who in FAMILY ? buildFamily3D(k, who) : null;
 
 
 // ------------------------------------------------------------------ caricaturas (Luis, 14-12-2026: referencia @elrizoloco, «salen 2 alemanes y

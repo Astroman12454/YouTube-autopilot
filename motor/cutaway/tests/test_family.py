@@ -53,3 +53,10 @@ def test_voice_runs_use_family_voice(monkeypatch):
     ep = {"scenes": [{"narration": "a"}, {"narration": "b", "speaker": "mom"}, {"narration": "c"}]}
     assert [w for w, _ in run.speaker_runs(ep)] == ["main", "mom", "main"]
     assert run.other_voice("mom")["voice"] == "Sulafat"
+
+
+def test_rocco_family_is_raccoons():
+    toon = (SRC / "Toon3D.tsx").read_text()
+    assert 'NARRATOR === "rocco" && who in RACCOON_FAMILY ? buildRocco3D(k, RACCOON_FAMILY[who])' in toon
+    for w in ("dad", "mom", "brother", "sister", "girlfriend"):
+        assert f"  {w}: {{" in toon.split("RACCOON_FAMILY")[1].split("};")[0]
