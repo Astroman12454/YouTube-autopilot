@@ -485,7 +485,7 @@
       "id": "2026-12-18-accidental-emperor-r2-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 50283783247,
       "render": {
         "qa": "passed",
@@ -502,7 +502,15 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-18T11:59:16.000Z",
-        "publish_run": 50283783247
+        "publish_run": 50283783247,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhFs-s5tFBN/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7720612492019289383"
+        }
       },
       "note": "Producción automática (GitHub) 13:00. QA superado (21.23 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
