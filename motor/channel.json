@@ -73,9 +73,9 @@
     ],
     "buffer_limit": 10,
     "test_note": "Encargo de Luis (14-12-2026): pruebas solo IG + TikTok a estas horas (Madrid), igual que Earl.",
-    "family_approved": false,
+    "family_approved": true,
     "family": {
-      "note": "Familia de Rocco, de mapaches (Luis, 18-12-2026: «dale mapache»). Aspecto pendiente de que Luis lo vea y lo apruebe (family_approved). Las mascotas (perro y gato) no hablan.",
+      "note": "Familia de Rocco, de mapaches (Luis, 18-12-2026: «dale mapache»). Aspecto y voces aprobados por Luis el 18-12-2026. Las mascotas (perro y gato) no hablan.",
       "dad": {
         "name": "Big Rocco",
         "voice": "Algenib",
