@@ -97,7 +97,8 @@
             },
             "bg": "toon_zazagate",
             "cam": "orbit",
-            "time_of_day": "sunset"
+            "time_of_day": "sunset",
+            "on": "gate"
           },
           {
             "head": "GATE",
@@ -155,7 +156,8 @@
             },
             "bg": "toon_zazagate",
             "cam": "crane",
-            "time_of_day": "sunset"
+            "time_of_day": "sunset",
+            "on": "snacks"
           },
           {
             "head": "SNACKS",
@@ -170,7 +172,7 @@
             },
             "bg": "toon_zazagate",
             "cam": "whip",
-            "on": "snacks",
+            "on": "stay",
             "time_of_day": "sunset",
             "drop": "boxes"
           }
