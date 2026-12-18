@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-18-failed-lives-rocco-r3-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b253b39357e9bab2bc8010b",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b253b443a6a73f3108d4a14",
+      "cover_s": 2.5
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797602103/mayday/episodes/2026-12-18-failed-lives-rocco-r3-01-en/d3089e0e7062a2d0844a.mp4"
+}
