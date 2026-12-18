@@ -48,7 +48,7 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
             from .shots import toon_plan
             pov = (ep.get("exp") or {}).get("format") == "pov_paranoia"
             vis["shots"] = toon_plan(vis, ws, frames[i], nf, fps, pov)
-            if ep.get("format") == "humor" and "clay_depth" in (ep.get("upgrades") or []):
+            if ep.get("format") == "humor":   # sincronía de cifras con la voz: norma con clay_depth (18-12-2026)
                 from .reading import sync_amounts
                 sync_amounts(vis, ws, frames[i], nf, fps)
         if vis.get("kind") == "inv":   # director de planos del 3D: corte en cada beat y como mucho cada 2 s (ver shots.py)

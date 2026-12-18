@@ -73,6 +73,9 @@ def test_senal_real_conserva_guion_camara_y_contexto(tmp_path):
     signals = [(s["start"], b["head"], b["hi"], b.pop("hiFrame"))
                for s in tl["scenes"] for b in s["visual"]["beats"] if "hiFrame" in b]
     assert signals == [(308, "YOUR BLOOD", "40% MARINARA", 18)]
+    for s in base["scenes"]:   # 18-12-2026: con el acabado como norma, la sincronía de cifras va siempre en el humor
+        for b in s["visual"].get("beats", []):
+            b.pop("hiFrame", None)
     assert tl == base
 
 

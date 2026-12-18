@@ -11,12 +11,17 @@ from cutaway.tests.refdata import ref
 RENDER = Path(__file__).parents[1] / "render"
 
 
-def test_preview_only_studio():
+def test_clay_is_the_norm_for_humor():
+    """Luis, 18-12-2026: el acabado de Codex es norma en todo el humor 3D (ya no se escribe en el episodio)."""
+    from cutaway.engine.validate import hook_upgrades
     ep = json.loads(ref("2026-12-14-brain-chip-01-en.json").read_text())
     for lane in ["main", "test"]:
         ep.update(lane=lane, upgrades=["clay_depth"])
-        assert any("clay_depth solo" in msg for msg in validate.validate(ep))
-        assert not experiments.bank()["upgrade"]["options"]["clay_depth"]["ready"]
+        assert any("clay_depth ya va siempre" in msg for msg in validate.validate(ep))
+        ep["upgrades"] = []
+        assert "clay_depth" in hook_upgrades(ep)
+    assert experiments.bank()["upgrade"]["options"]["clay_depth"]["retired"]
+    assert "clay_depth" not in hook_upgrades({"format": "case", "upgrades": []})
     code = (RENDER / "src/Toon3D.tsx").read_text()
     assert "return { studio, rtC, rtN" in code
     assert "if (p.studio)" in code and "setStudio(p.studio" in code

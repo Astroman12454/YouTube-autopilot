@@ -2983,7 +2983,8 @@ function buildFamily3D(k: Kit, who: string) {
     k.box(0.22, 0.12, 0.02, sp.top2 ?? sp.top, 0, 0.18, 0.145 * sp.belly, 0.01, torso); }   // capucha y bolsillo canguro
   if (sp.suspenders) [-1, 1].forEach((s) => k.box(0.035, 0.56, 0.02, sp.suspenders!, 0.09 * s, 0.32, 0.15 * sp.belly, 0.005, torso));
   if (sp.pearls) for (let i = 0; i < 9; i++) { const a = Math.PI * (0.15 + 0.7 * (i / 8)); k.ball(0.018, 0xf6f2e8, Math.cos(a) * 0.12, 0.62 - Math.sin(a) * 0.06, 0.12, torso); }
-  const arm = (x: number) => { const sh = k.group(x * sp.belly, 0.6, 0, torso); k.cyl(0.065, 0.06, 0.14, sp.top, 0, -0.06, 0, sh); k.cyl(0.05, 0.047, 0.2, sp.hoodie ? sp.top : SK, 0, -0.18, 0, sh);
+  const arm = (x: number) => { if (has("clay_depth")) return clayArm(k, torso, x * sp.belly, 0.6, .29, sp.top, sp.hoodie ? sp.top : SK, SK);   // acabado de Codex (norma)
+    const sh = k.group(x * sp.belly, 0.6, 0, torso); k.cyl(0.065, 0.06, 0.14, sp.top, 0, -0.06, 0, sh); k.cyl(0.05, 0.047, 0.2, sp.hoodie ? sp.top : SK, 0, -0.18, 0, sh);
     const el = k.group(0, -0.29, 0, sh); k.cyl(0.047, 0.043, 0.27, sp.hoodie ? sp.top : SK, 0, -0.135, 0, el); const hand = k.ball(0.062, SK, 0, -0.29, 0, el); return { sh, el, hand }; };
   const LA = arm(-0.27), RA = arm(0.27);
   // cabeza grande de dibujo (como Earl y Gary)
@@ -3003,12 +3004,23 @@ function buildFamily3D(k: Kit, who: string) {
       [-1, 1].forEach((s) => { const side = k.mesh(new THREE.CapsuleGeometry(0.07, 0.36, 4, 10), HC, 0.25 * s, 0.12, 0.04, 0.03, head); side.rotation.z = 0.08 * s; }); }
   }
   const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
-  const face = new THREE.Mesh(new THREE.SphereGeometry(0.29, 24, 16, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.22, Math.PI * 0.55), new THREE.MeshBasicMaterial({ map: ft, transparent: true }));
+  const eyes = { x: 94, y: 106, rx: 19, ry: 21, iris: sp.lashes ? "#5a7a4a" : "#475465", brow: "#" + sp.hairC.toString(16).padStart(6, "0"), thickness: 9 };
+  const face = new THREE.Mesh(has("clay_depth") ? faceSurface(eyes, 0.3, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.22, Math.PI * 0.55)
+    : new THREE.SphereGeometry(0.29, 24, 16, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.22, Math.PI * 0.55), new THREE.MeshBasicMaterial({ map: ft, transparent: true }));
+  if (has("clay_depth")) shapeLips(face.geometry);
   face.position.set(0, 0.3, 0); face.scale.set(1.0, 1.05, 0.96); head.add(face);
-  const drawFace = (mood: string, open: number, t: number) => {
+  const drawFace = (p: Person3D, open: number, t: number) => {
+    const mood = p.mood;
     const c = fx; c.clearRect(0, 0, 256, 256); c.lineWidth = 6; c.strokeStyle = "#1d1d22";
     const blink = Math.sin(t * 1.9 + who.length) > 0.985;
+    const clay = has("clay_depth");
+    if (clay) drawEyes(c, eyes, p, t, open);   // ojos con relieve que miran hacia el gesto (Codex)
     [[94, 106], [162, 106]].forEach(([x, y], i) => {
+      if (clay) {   // encima de los ojos de Codex: pestañas y gafas de cada uno
+        if (sp.lashes) { c.lineWidth = 4; [-1, 0, 1].forEach((j) => { c.beginPath(); c.moveTo(x + j * 9 + (i ? 4 : -4), y - 19); c.lineTo(x + j * 12 + (i ? 9 : -9), y - 30); c.stroke(); }); c.lineWidth = 6; }
+        if (sp.glasses) { c.lineWidth = 5; c.beginPath(); c.roundRect(x - 30, y - 26, 60, 52, 12); c.stroke(); c.lineWidth = 6; }
+        return;
+      }
       c.fillStyle = "#fff"; c.beginPath(); c.ellipse(x, y, mood === "shock" ? 22 : 17, blink ? 3 : mood === "shock" ? 24 : mood === "smug" ? 11 : 19, 0, 0, Math.PI * 2); c.fill(); c.stroke();
       if (!blink) { c.fillStyle = "#1d1d22"; c.beginPath(); c.arc(x + 2, y + 2, 8, 0, Math.PI * 2); c.fill(); c.fillStyle = "#fff"; c.beginPath(); c.arc(x + 5, y - 2, 3, 0, Math.PI * 2); c.fill(); }
       if (sp.lashes && !blink) { c.lineWidth = 4; [-1, 0, 1].forEach((j) => { c.beginPath(); c.moveTo(x + j * 9 + (i ? 4 : -4), y - 17); c.lineTo(x + j * 12 + (i ? 9 : -9), y - 28); c.stroke(); }); c.lineWidth = 6; }
@@ -3018,7 +3030,10 @@ function buildFamily3D(k: Kit, who: string) {
     });
     if (sp.glasses) { c.lineWidth = 5; c.beginPath(); c.moveTo(124, 104); c.lineTo(132, 104); c.stroke(); c.lineWidth = 6; }
     if (has("cartoon_face")) expression(c, mood, t);
-    if (sp.stache) { c.fillStyle = "#" + sp.stache.toString(16).padStart(6, "0"); c.beginPath(); c.ellipse(108, 162, 28, 13, 0.15, 0, Math.PI * 2); c.ellipse(148, 162, 28, 13, -0.15, 0, Math.PI * 2); c.fill(); c.stroke(); }
+    if (sp.stache && !clay) { c.fillStyle = "#" + sp.stache.toString(16).padStart(6, "0"); c.beginPath(); c.ellipse(108, 162, 28, 13, 0.15, 0, Math.PI * 2); c.ellipse(148, 162, 28, 13, -0.15, 0, Math.PI * 2); c.fill(); c.stroke(); }
+    if (clay) { drawLips(c, "beard", open, mood);
+      if (sp.stache) { c.fillStyle = "#" + sp.stache.toString(16).padStart(6, "0"); c.beginPath(); c.ellipse(108, 166, 28, 12, 0.15, 0, Math.PI * 2); c.ellipse(148, 166, 28, 12, -0.15, 0, Math.PI * 2); c.fill(); c.stroke(); }
+      ft.needsUpdate = true; return; }
     c.fillStyle = "#5a1a1a";
     const lip = sp.lips;
     if (open > 0.06) { c.beginPath(); c.ellipse(128, 192, 22 - 4 * open, 5 + 22 * open, 0, 0, Math.PI * 2); c.fill(); if (lip) { c.strokeStyle = lip; c.lineWidth = 7; } c.stroke(); c.strokeStyle = "#1d1d22"; c.lineWidth = 6; c.fillStyle = "#fff"; c.fillRect(114, 188 - 20 * open, 28, 7); }
@@ -3038,16 +3053,18 @@ function buildFamily3D(k: Kit, who: string) {
       const cyc = run ? t * 11 + 0.9 : t * 6.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1;
       L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.3 : 0.6); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.3 : 0.6);
-      LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0); LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
+      LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0);
+      if (has("clay_depth")) strideArms(LA, RA, run); else LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
       body.position.y = (run ? 0.06 : 0.025) * Math.abs(Math.sin(cyc)); torso.rotation.x = run ? 0.25 : 0.02;
     } else {
       L.hip.rotation.set(0, 0, -0.02); R.hip.rotation.set(0, 0, 0.02); L.knee.rotation.x = R.knee.rotation.x = 0; torso.rotation.x = 0;
       body.position.y = 0;
-      LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk);
+      if (has("clay_depth")) { poseArm(LA, -1, r[0], r[1], kk); poseArm(RA, 1, r[2], r[3], kk); }
+      else { LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk); }
     }
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.02 * Math.sin(t * 2.4); head.position.y = 0.62 + 0.006 * Math.sin(t * 2.0);
     torso.scale.set(1, 1 + 0.012 * Math.sin(t * 2.0), 1);
-    drawFace(p.mood, open, t);
+    drawFace(p, open, t);
   };
   root.updateMatrixWorld(true);
   root.scale.setScalar(sp.h / new THREE.Box3().setFromObject(root).max.y);   // altura real de cada uno

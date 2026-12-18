@@ -13,5 +13,5 @@ export const has = (name: string) => ACTIVE.has(name);
 /** Arreglos de montaje que Codex dejó dentro de clay_depth y que no cambian el aspecto aprobado (Luis, 18-12-2026: «sigue
  *  mejorando el motor a partir de lo de Codex, que GitHub lo pueda usar»): corte en el fotograma exacto de la voz, corte seco
  *  al cambiar de escenario 3D, barrido que mantiene al reparto en plano y titular protegido de los letreros. Siempre activos;
- *  los materiales, la luz, los ojos, los labios y los titulares en relieve siguen en clay_depth hasta que Luis los apruebe. */
+ *  el resto del acabado (clay_depth) es norma del humor desde el 18-12-2026: lo activa el motor en las props (validate.clay_on). */
 export const cutFix = () => true;

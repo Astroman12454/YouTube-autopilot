@@ -11,8 +11,8 @@ def test_arm_reach_and_stride():
     if not (RENDER / "node_modules/esbuild").exists():
         pytest.skip("sin dependencias del render")
     source = (RENDER / "src/Toon3D.tsx").read_text()
-    assert source.count('if (has("clay_depth")) return clayArm(') == 2
-    assert source.count('if (has("clay_depth")) strideArms(') == 2
+    assert source.count('if (has("clay_depth")) return clayArm(') == 3   # Earl, Rocco y la familia (18-12-2026)
+    assert source.count('if (has("clay_depth")) strideArms(') == 3
     subprocess.run(["node", "-e", """
 const assert = require("node:assert/strict"), T = require("three");
 const {outputFiles} = require("esbuild").buildSync({entryPoints:["src/ClayArms.ts"],

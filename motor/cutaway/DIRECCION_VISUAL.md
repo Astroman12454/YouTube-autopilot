@@ -1,6 +1,6 @@
 # Dirección visual para Claude · humor en 3D
 
-El acabado `clay_depth` es un prototipo local. Está apagado en el plan y en el validador de producción. No lo escribas en un episodio, ni siquiera de pruebas. Esta guía describe cómo revisarlo sin crear una producción, sin voz nueva y sin tocar los datos del canal.
+El acabado `clay_depth` es NORMA en todo el humor 3D desde el 18-12-2026 (Luis): el motor lo activa solo en YouTube y en pruebas, en los dos canales. No lo escribas en el episodio. Todo escenario, pieza o personaje nuevo se diseña y se comprueba con él (`check_sets.mjs` ya lo usa por defecto).
 
 ## Procedimiento para dirigir el próximo episodio
 

@@ -397,10 +397,19 @@ def action_open(ep: dict) -> bool:
     return ep.get("format") == "humor" and (ep.get("exp") or {}).get("opening") == "action_open"
 
 
+def clay_on(ep: dict) -> bool:
+    """Acabado de Codex (clay_depth: luz, materiales, suelos, nubes, ojos, labios, titulares en relieve, estanterías, sincronía de cifras)
+    como NORMA en todo el humor 3D (Luis, 18-12-2026: «integrarlas en todos los escenarios que ya tenemos y aplicarlas como norma para
+    los que se vayan haciendo»). Medido en GitHub: el vídeo más largo pasa de ~499 s a ~437 s de render (cabe en 10 min)."""
+    return ep.get("format") == "humor"
+
+
 def hook_upgrades(ep: dict) -> list:
-    """Mejoras del episodio + hook_30 (primer segundo a 30 imágenes) para action_open, solo en pruebas: Codex lo dejó
-    fuera de producción hasta medir su coste en Actions."""
+    """Mejoras del episodio + clay_depth (norma del humor desde el 18-12-2026) + hook_30 (primer segundo a 30 imágenes) para
+    action_open, solo en pruebas: Codex lo dejó fuera de producción hasta medir su coste en Actions."""
     ups = list(ep.get("upgrades") or [])
+    if clay_on(ep) and "clay_depth" not in ups:
+        ups.append("clay_depth")
     if action_open(ep) and ep.get("lane") == "test" and "hook_30" not in ups:
         ups.append("hook_30")
     return ups
@@ -1061,7 +1070,7 @@ def validate(ep: dict) -> list[str]:
     if not isinstance(ups, list) or any(u not in SPEC.get("upgrades", []) for u in ups):
         errs.append(f"upgrades: mejoras desconocidas {ups} (válidas: {SPEC.get('upgrades', [])})")
     elif "clay_depth" in ups:
-        errs.append("clay_depth solo se puede comparar con preview --upgrade clay_depth hasta aprobar el acabado y medirlo")
+        errs.append("clay_depth ya va siempre en el humor (norma del 18-12-2026): no lo escribas en upgrades")
     elif "hook_30" in ups and ep.get("lane") != "test":
         errs.append("hook_30 solo se puede usar en pruebas")
     elif "smooth_30" in ups:

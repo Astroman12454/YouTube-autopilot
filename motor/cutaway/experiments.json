@@ -332,7 +332,9 @@
     "clay_depth": {
      "ready": false,
      "boost": true,
-     "how": "Solo vista local hasta aprobación. Acabados del kit y luz calculada a partir de la profundidad real del escenario. Revisa primero una portada con preview --upgrade clay_depth."
+     "how": "Solo vista local hasta aprobación. Acabados del kit y luz calculada a partir de la profundidad real del escenario. Revisa primero una portada con preview --upgrade clay_depth.",
+     "retired": true,
+     "note": "Norma desde el 18-12-2026 (Luis): va siempre en todo el humor 3D; ya no es experimento."
     },
     "rim_light": {
      "how": "Activa rim_light en upgrades para separar las siluetas del fondo con un filo de luz suave en el material de plastilina.",
