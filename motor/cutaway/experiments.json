@@ -28,6 +28,11 @@
     },
     "silent_title": {
      "how": "0,6–0,8 s de silencio con el titular gigante antes de la primera palabra (scenes[0].pause_before ≥ 0.5)."
+    },
+    "action_open": {
+     "boost": true,
+     "since": "2026-12-18",
+     "how": "Fotograma 0 = Earl/Rocco YA en plena acción con el objeto del chiste (Luis, 18-12-2026: el primer segundo de TikTok). Primer beat: pose de acción (panic, recoil, cheer, point, run, facepalm, shrug, plead) con prop o insert, sin cam (nada de barrido ni primer plano), titular de 4 palabras como mucho. El motor lo pone con el gesto entero desde el fotograma 0, líneas de impacto 0,1 s y, en pruebas, el primer segundo a 30 imágenes."
     }
    }
   },

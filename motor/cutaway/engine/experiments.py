@@ -148,6 +148,26 @@ def _look_errors(ep: dict, x: dict) -> list[str]:
     return errs
 
 
+ACTION_POSES = {"panic", "recoil", "cheer", "point", "run", "facepalm", "shrug", "plead"}
+
+
+def _action_open_errors(sc: list) -> list[str]:
+    """exp.opening action_open (18-12-2026): el fotograma 0 ya cuenta el chiste sin sonido."""
+    b0 = (((sc[0] if sc else {}).get("visual") or {}).get("beats") or [{}])[0]
+    gs = b0.get("graphic") if isinstance(b0.get("graphic"), list) else [b0.get("graphic")]
+    hero = next((g for g in gs if isinstance(g, dict) and g.get("type") == "mascot" and g.get("who") != "secondary"), None)
+    errs = []
+    if not hero or hero.get("pose") not in ACTION_POSES:
+        errs.append("exp.opening action_open: el primer beat lleva al protagonista (mascot) en pose de acción: " + ", ".join(sorted(ACTION_POSES)))
+    elif not (hero.get("prop") or b0.get("insert")):
+        errs.append("exp.opening action_open: el objeto del chiste a la vista en el fotograma 0 (prop del protagonista o insert)")
+    if b0.get("cam"):
+        errs.append("exp.opening action_open: sin cam en el primer beat (el barrido o el primer plano esconden la acción)")
+    if len(_words(f"{b0.get('head', '')} {b0.get('hi', '')}")) > 4:
+        errs.append("exp.opening action_open: titular del primer beat de 4 palabras como mucho (se lee en 1 s)")
+    return errs
+
+
 def check(ep: dict) -> list[str]:
     """Que la combinación exista y que el guion haga de verdad lo que dice cada opción."""
     errs: list[str] = []
@@ -196,6 +216,8 @@ def check(ep: dict) -> list[str]:
         errs.append(f"exp.opening {op}: la primera frase no es una pregunta (eso es absurd_question)")
     if op == "silent_title" and not (sc[0].get("pause_before") or 0) >= 0.5:
         errs.append("exp.opening silent_title: scenes[0].pause_before ≥ 0.5 (titular sin voz antes de hablar)")
+    if op == "action_open":
+        errs += _action_open_errors(sc)
     if op == "list_promise" and not re.search(r"\b(\d+|three|five|two|four)\b", f_low):
         errs.append("exp.opening list_promise: la primera frase anuncia cuántas cosas («3 ways…»)")
     # final

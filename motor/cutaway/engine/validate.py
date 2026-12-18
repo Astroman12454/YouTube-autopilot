@@ -392,6 +392,20 @@ HOOK_HEADER_FROM = "2026-12-06"
 HOOK_HEADER_MAX = 24
 
 
+def action_open(ep: dict) -> bool:
+    """Entrada «action_open» (18-12-2026): el render pone el gesto entero y líneas de impacto en el fotograma 0."""
+    return ep.get("format") == "humor" and (ep.get("exp") or {}).get("opening") == "action_open"
+
+
+def hook_upgrades(ep: dict) -> list:
+    """Mejoras del episodio + hook_30 (primer segundo a 30 imágenes) para action_open, solo en pruebas: Codex lo dejó
+    fuera de producción hasta medir su coste en Actions."""
+    ups = list(ep.get("upgrades") or [])
+    if action_open(ep) and ep.get("lane") == "test" and "hook_30" not in ups:
+        ups.append("hook_30")
+    return ups
+
+
 def hook_header(ep: dict) -> dict | None:
     """Gancho fijo arriba (5-12-2026): {text, hi?} si el episodio lo lleva y su primera escena no trae ya titular propio
     (inv/info tienen titular por beat)."""

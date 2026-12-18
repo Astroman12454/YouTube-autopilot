@@ -897,7 +897,7 @@ const asList = (g: InfoGraphic | InfoGraphic[] | null | undefined): G[] => (g ? 
 // --------------------------------------------------------------------------------- escena
 /** opener = primera escena del vídeo (14-12-2026): el fotograma 0 es la portada en TikTok/Reels y decide si la gente sigue. En su
  *  primer beat no hay latigazo de cámara (en el fotograma 0 miraba a un lado y Earl no salía), ni destello, y el titular ya está entero. */
-export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: string; opener?: boolean; fps?: number; upperCaption?: boolean }> = ({ v, t, dur, uid, opener, fps = 30, upperCaption = false }) => {
+export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: string; opener?: boolean; action?: boolean; fps?: number; upperCaption?: boolean }> = ({ v, t, dur, uid, opener, action = false, fps = 30, upperCaption = false }) => {
   const beats = v.beats;
   const timed = cutFix() && v.bg?.startsWith("toon_");
   // estado heredado por beat: etiqueta, fondo, suelo y gráfico persisten hasta que otro beat los cambia
@@ -927,7 +927,10 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const camMove = open0 && beatCam === "whip" ? undefined : beatCam;
   const punch = 1 + 0.025 * Math.exp(-bt * 5) * (k > 0 ? 1 : 0);
   const impact = has("impact_frame") && !open0 && cur.bg.startsWith("toon_") && k === (v.reveal ? 0 : st.length - 1);
-  const shake = impact && bt < 0.1 ? [9, -6, 3][Math.floor(bt * 30)] : cur.b.shake && bt < 0.6 ? 12 * (1 - bt / 0.6) * Math.sin(bt * 70) : 0;
+  // Entrada action_open (18-12-2026, el primer segundo de TikTok): en el fotograma 0 el protagonista ya está en plena acción
+  // (gesto entero, sin arranque desde quieto), líneas de impacto 0,1 s y una sacudida corta. La voz y el titular no cambian.
+  const actionOpen = open0 && action && cur.bg.startsWith("toon_") && camMove === undefined;
+  const shake = actionOpen && bt < 0.3 ? 10 * (1 - bt / 0.3) * Math.sin(bt * 60 + 1.2) : impact && bt < 0.1 ? [9, -6, 3][Math.floor(bt * 30)] : cur.b.shake && bt < 0.6 ? 12 * (1 - bt / 0.6) * Math.sin(bt * 70) : 0;
   const push = 1 + 0.07 * EASE.inOut(clamp(t / Math.max(1, dur)));
   const sway = `translate(${14 * Math.sin(t * 0.45 + uid.length)},${10 * Math.sin(t * 0.6)})`;   // deriva lenta: el plano nunca queda quieto
   const draw = (s: typeof cur, op: number, key: string) => <GroundCtx.Provider value={s.bg.startsWith("toon_") ? { name: s.bg, t, shot: s === cur ? k : k - 1 } : null}>{s.gr.map((g, i) => {
@@ -942,7 +945,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const cover = freeze && t < 0.4;
   const recover = clamp((t - 0.4) / Math.max(0.01, Math.min(1, nextAt) - 0.4));
   const worldT = freeze ? 2 / 15 + Math.max(0, t - 0.4) + (0.4 - 2 / 15) * recover : t;
-  const hero = person3d(cur.gr, worldT - cur.gAt);
+  const hero = person3d(cur.gr, worldT - cur.gAt + (actionOpen ? 0.4 : 0));   // action_open: el gesto ya está completo en el fotograma 0
   const anchor = cover && hero && camMove !== "face"
     ? personOnSet(cur.bg, worldT, cur.b.extras?.length ? 0.5 : hero.fx, personSize(cur.gr)) : null;
   const side = anchor && anchor.x > SW / 2 ? -1 : 1;
@@ -960,7 +963,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
         <g transform={cur.changed && xfade < 1 && !in3d ? `translate(${SW / 2},1000) scale(${0.86 + 0.14 * EASE.out(xfade)}) translate(${-SW / 2},-1000)` : undefined}>{draw(cur, cur.changed ? xfade : 1, "c")}</g>
       </g>
     </svg>
-    {impact ? <Impact seconds={bt} /> : null}
+    {impact ? <Impact seconds={bt} /> : actionOpen ? <Impact seconds={bt} /> : null}
     {anchor ? <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={`translate(${anchor.x + side * (0.32 * anchor.h + 12 * Math.sin(t * 18))},${anchor.y - anchor.h * 0.73}) scale(${side},1)`}>
         <path d="M 0 0 L 50 -100 L 67 -68 Q 155 -132 225 -74 Q 147 -86 95 -29 L 121 -2 Z"
