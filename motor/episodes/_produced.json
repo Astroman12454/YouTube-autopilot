@@ -640,8 +640,31 @@
       "id": "2026-12-18-office-party-copier-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "queued",
-      "note": "Producción 23:00 (Claude)."
+      "status": "scheduled",
+      "note": "Producción 23:00 (Claude). QA superado (17.1 s, -14.0 LUFS); Buffer IG 6b25986fbbeddcdd5048f97f, TT 6b25986f54df89886e5f789e, YT 6b259870a59049041a5d2fb1",
+      "render_run": 50377659801,
+      "render": {
+        "qa": "passed",
+        "duration_s": 17.1,
+        "lufs": -14.0
+      },
+      "scheduled_at": "2026-12-18T23:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-18T22:00:42.000Z",
+        "publish_run": 50382159076,
+        "post_ids": {
+          "instagram": "6b25986fbbeddcdd5048f97f",
+          "tiktok": "6b25986f54df89886e5f789e",
+          "youtube": "6b259870a59049041a5d2fb1"
+        }
+      }
     }
   ]
 }
