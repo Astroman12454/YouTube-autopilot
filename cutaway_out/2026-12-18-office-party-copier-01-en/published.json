@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-18-office-party-copier-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b25986fbbeddcdd5048f97f",
+      "cover_s": 1.25
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b25986f54df89886e5f789e",
+      "cover_s": 1.25
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b259870a59049041a5d2fb1",
+      "cover_s": 1.25
+    }
+  },
+  "due_at": "2026-12-18T22:00:42.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797625963/mayday/episodes/2026-12-18-office-party-copier-01-en/1927592c3ba4585d4442.mp4"
+}
