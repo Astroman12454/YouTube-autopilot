@@ -85,7 +85,9 @@
      "how": "Giro final inesperado en la última frase; sin pregunta."
     },
     "loop": {
-     "how": "La última frase enlaza con la primera para que el vídeo se repita sin corte (loop: true)."
+     "how": "Final en bucle (loop: true): la última frase se queda a medias y la primera del vídeo la termina al repetirse («…and that's exactly why» → «My self-checkout called SWAT on me.»). Sin punto final en la última frase. El motor funde el último plano con el primero y la música del final con la del principio, y quita el ba-dum-tss. Las vueltas repetidas cuentan como visitas y retención.",
+     "boost": true,
+     "since": "2026-12-18"
     },
     "hard_cut": {
      "how": "Corte seco en pleno caos, a mitad de remate; sin pregunta ni cierre."

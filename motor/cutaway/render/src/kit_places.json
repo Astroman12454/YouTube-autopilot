@@ -6882,7 +6882,7 @@
      {
       "w": 26,
       "r": 1,
-      "anim": "cheer",
+      "anim": "cheer", "gear": true,
       "fill": 0.75
      }
     ],
@@ -6896,7 +6896,7 @@
       "decks": 3,
       "rows": 5,
       "ribbon": "DEFENSE!  DEFENSE!  DEFENSE!",
-      "anim": "cheer"
+      "anim": "cheer", "gear": true
      }
     ],
     [
@@ -6982,7 +6982,7 @@
       "rise": 0.55,
       "lift": 2,
       "ribbon": "LET'S GO!  LET'S GO!  LET'S GO!",
-      "anim": "wave",
+      "anim": "wave", "gear": true,
       "mix": true
      }
     ],
@@ -7414,6 +7414,7 @@
    ],
    "horizon": "#f0c890",
    "props": [
+    ["stage_fx", 0, -12.8, 0, {"w": 13}],
     [
      "stage",
      0,
@@ -7631,6 +7632,7 @@
     1.6
    ],
    "props": [
+    ["stage_fx", 0, -17.6, 0, {"w": 17}],
     [
      "stage",
      0,
@@ -8063,7 +8065,7 @@
      {
       "w": 5,
       "r": 1,
-      "anim": "idle",
+      "anim": "idle", "gear": true,
       "fill": 1
      }
     ],
@@ -8494,7 +8496,7 @@
       "rows": 6,
       "rd": 0.9,
       "rise": 0.55,
-      "anim": "wave",
+      "anim": "wave", "gear": true,
       "mix": true,
       "ribbon": "SPEEDWAY 500"
      }
@@ -8550,7 +8552,7 @@
      {
       "w": 22,
       "r": 1,
-      "anim": "boo",
+      "anim": "boo", "gear": true,
       "fill": 0.85
      }
     ],
@@ -8563,7 +8565,7 @@
       "w": 28,
       "decks": 3,
       "rows": 5,
-      "anim": "cheer",
+      "anim": "cheer", "gear": true,
       "ribbon": "SATURDAY SLAM",
       "mix": true
      }
@@ -8652,7 +8654,7 @@
      {
       "w": 5,
       "r": 2,
-      "anim": "cheer",
+      "anim": "cheer", "gear": true,
       "colors": [
        "#2a6ad6",
        "#f4f4f2"

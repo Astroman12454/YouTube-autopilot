@@ -80,6 +80,24 @@ def other_voice(who: str) -> dict:
     return secondary() if who == "secondary" else (family().get(who) or {})
 
 
+def loop_music(wav: Path, duration: float, xf: float = 0.8) -> None:
+    """Funde los últimos `xf` s de la música (hasta el final del vídeo) con sus primeros `xf` s: al repetirse el vídeo, el último
+    compás ya suena como el primero y no hay salto ni silencio (final en bucle, 18-12-2026)."""
+    import wave as _wave
+    import numpy as _np
+    with _wave.open(str(wav), "rb") as w:
+        sr, ch, raw = w.getframerate(), w.getnchannels(), w.readframes(w.getnframes())
+    x = _np.frombuffer(raw, dtype=_np.int16).reshape(-1, ch).astype(_np.float32)
+    end, n = min(len(x), int(duration * sr)), int(xf * sr)
+    if end < 2 * n:
+        return
+    fade = _np.linspace(0, 1, n)[:, None]
+    x[end - n:end] = x[end - n:end] * (1 - fade) + x[:n] * fade
+    with _wave.open(str(wav), "wb") as w:
+        w.setnchannels(ch); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes(_np.clip(x, -32768, 32767).astype(_np.int16).tobytes())
+
+
 def speaker_runs(ep: dict) -> list[tuple[str, list[dict]]]:
     """Tramos seguidos de escenas con la misma voz: [("main"|"secondary"|familia, escenas), …] (cast: secondary, 14-12-2026;
     familia, 18-12-2026)."""
@@ -381,12 +399,14 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     from video_engine import music
 
     music_wav = music.write_track(tl["duration_s"] + 0.5, out / "music.wav", ep.get("music", "pursuit" if ep.get("style") == "infographic" else "dread"), sorted(set(tl["cuts_s"] + info_beat_times(tl))))   # infografía: música con pulso y acentos en cada titular
+    if ep.get("loop"):   # final en bucle (18-12-2026): el final de la música se funde con su principio
+        loop_music(music_wav, tl["duration_s"])
     sfx_wav = None
     if ep.get("sfx", True):
         from cutaway.engine import sfx
         cam_sfx = ep.get("format") == "humor" and "cam_sfx" in (ep.get("upgrades") or [])
         punch = ep.get("format") == "humor" and "punch_sfx" in (ep.get("upgrades") or [])
-        sfx_wav = sfx.write(tl["scenes"], FPS, tl["duration_s"] + 0.5, out / "sfx.wav", cam_sfx=cam_sfx, punch=punch)
+        sfx_wav = sfx.write(tl["scenes"], FPS, tl["duration_s"] + 0.5, out / "sfx.wav", cam_sfx=cam_sfx, punch=punch, loop=bool(ep.get("loop")))
         log.log("sfx_done", cam_sfx=cam_sfx, punch_sfx=punch)
     from cutaway.engine import payoff
     reveals = payoff.apply(ep, tl, FPS, music_wav, sfx_wav)   # silencio antes de la revelación y golpe en ella

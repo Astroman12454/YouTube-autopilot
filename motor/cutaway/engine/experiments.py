@@ -171,6 +171,20 @@ def _action_open_errors(sc: list) -> list[str]:
     return errs
 
 
+LOOP_LINKS = {"why", "how", "because", "when", "until", "so", "and", "that", "is", "was", "where", "then", "like", "of", "to", "the"}
+
+
+def _loop_tail_ok(last: str) -> bool:
+    """Final en bucle (18-12-2026): la última frase no se cierra; la primera del vídeo la completa al repetirse."""
+    t = last.strip()
+    if t.endswith(("—", "-", "…", "...")):
+        return True
+    if t.endswith((".", "!", "?")):
+        return False
+    w = re.findall(r"[a-z']+", t.lower())
+    return bool(w) and w[-1] in LOOP_LINKS
+
+
 def check(ep: dict) -> list[str]:
     """Que la combinación exista y que el guion haga de verdad lo que dice cada opción."""
     errs: list[str] = []
@@ -231,6 +245,9 @@ def check(ep: dict) -> list[str]:
         errs.append(f"exp.ending {en}: no acabes con pregunta (eso es ending question)")
     if en == "loop" and not ep.get("loop"):
         errs.append("exp.ending loop: loop: true (la última frase enlaza con la primera)")
+    if en == "loop" and str(ep.get("episode_id", "9999"))[:10] >= "2026-12-18" and not _loop_tail_ok(last):   # vídeos anteriores: regla vieja
+        errs.append("exp.ending loop: la última frase se queda a medias para que la primera la termine "
+                    "(acaba en «…which is why», «…and that's how», «because» o «—», sin punto final)")
     # dato real
     fa = x["fact"]
     used = {c for s in sc for c in (s.get("claim_ids") or [])}

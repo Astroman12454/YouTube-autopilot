@@ -133,7 +133,7 @@ type Fan = { x: number; y: number; z: number; ry: number; ph: number; sit: boole
 const SKINS = [0xf2c8a0, 0xe0a878, 0xc68a5a, 0x8a5a3a, 0x5a3a24, 0xf6d6b8];
 const HAIRS = [0x2a1a10, 0x5a3a1a, 0xc8a060, 0x1d1d22, 0x8a4a2a, 0xd8d8d8];
 const rnd1 = (i: number) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
-function crowdMesh(A: O, k: O, parent: O, fans: Fan[], anim: string, phones: boolean) {
+function crowdMesh(A: O, k: O, parent: O, fans: Fan[], anim: string, phones: boolean, gear = false) {
   const { THREE } = A; const n = fans.length; if (!n) return;
   const mk = (geo: O, col: (f: Fan) => number, cnt = n, emis = 0) => { const m = new THREE.InstancedMesh(geo, A.T(0xffffff, emis), cnt); m.castShadow = false; m.receiveShadow = false; m.frustumCulled = false;
     const cc = new THREE.Color(); for (let i = 0; i < cnt; i++) m.setColorAt(i, cc.setHex(col(fans[i % n]))); parent.add(m); return m; };
@@ -141,6 +141,16 @@ function crowdMesh(A: O, k: O, parent: O, fans: Fan[], anim: string, phones: boo
   const torso = mk(new THREE.BoxGeometry(0.42, 0.55, 0.26), (f) => f.c), legs = mk(new THREE.BoxGeometry(0.36, 0.8, 0.22), (f) => f.legs),
     head = mk(new THREE.SphereGeometry(0.17, 12, 9), (f) => f.skin), hair = mk(new THREE.SphereGeometry(0.175, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), (f) => f.hair),
     armL = mk(arm, (f) => f.c), armR = mk(arm, (f) => f.c), phone = phones ? mk(new THREE.BoxGeometry(0.09, 0.16, 0.02), () => 0xdff4ff, n, 0.9) : null;
+  // gear (backlog S8 fan_props, 18-12-2026): uno de cada 4 con mano de espuma gigante del color de su equipo, uno de cada 5 con vaso y
+  // uno de cada 7 con cubo de palomitas, en la mano derecha (sigue al brazo: suben al animar)
+  const kind = (i: number) => !gear ? 0 : i % 4 === 1 ? 1 : i % 5 === 2 ? 2 : i % 7 === 3 ? 3 : 0;
+  const foamG = new THREE.BoxGeometry(0.24, 0.26, 0.07); foamG.translate(0, 0.13, 0);
+  const fingG = new THREE.BoxGeometry(0.07, 0.24, 0.07); fingG.translate(0.04, 0.38, 0);
+  const foam = gear ? mk(foamG, (f) => f.c) : null, finger = gear ? mk(fingG, (f) => f.c) : null;
+  const cupG = new THREE.CylinderGeometry(0.055, 0.045, 0.15, 10); cupG.translate(0, 0.08, 0);
+  const cup = gear ? mk(cupG, () => 0xd6262e) : null;
+  const popG = new THREE.CylinderGeometry(0.1, 0.075, 0.2, 10); popG.translate(0, 0.1, 0);
+  const pop = gear ? mk(popG, () => 0xf2f2ee) : null, popTop = gear ? mk(new THREE.SphereGeometry(0.1, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), () => 0xffe08a) : null;
   const M = new THREE.Matrix4(), P = new THREE.Matrix4(), Q = new THREE.Matrix4(), E = new THREE.Euler(), V = new THREE.Vector3(), S = new THREE.Vector3(1, 1, 1), R = new THREE.Quaternion();
   const put = (m: O, i: number, x: number, y: number, z: number, rx = 0, rz = 0) => { Q.compose(V.set(x, y, z), R.setFromEuler(E.set(rx, 0, rz)), S); M.multiplyMatrices(P, Q); m.setMatrixAt(i, M); };
   const pose = (t: number) => {
@@ -160,8 +170,12 @@ function crowdMesh(A: O, k: O, parent: O, fans: Fan[], anim: string, phones: boo
       const sy = base + 0.5;
       if (anim === "phones") { put(armL, i, -0.27, sy, 0, 0, -0.1); put(armR, i, 0.27, sy, 0, 0, Math.PI - 0.25); if (phone) put(phone, i, 0.27 + 0.55 * Math.sin(Math.PI - 0.25), sy + 0.62, 0.03); }
       else { put(armL, i, -0.27, sy, 0, fx, -a); put(armR, i, 0.27, sy, 0, fx, a); if (phone) put(phone, i, 0, -50, 0); }
+      if (gear) { const kd = kind(i), ra = anim === "phones" ? Math.PI - 0.25 : a, hx = 0.27 + 0.55 * Math.sin(ra), hy = sy - 0.55 * Math.cos(ra);
+        const up = Math.cos(ra) < 0;   // con el brazo en alto el objeto mira hacia arriba
+        put(foam!, i, kd === 1 ? hx : 0, kd === 1 ? hy : -50, 0.02, 0, up ? ra - Math.PI : 0); put(finger!, i, kd === 1 ? hx : 0, kd === 1 ? hy : -50, 0.02, 0, up ? ra - Math.PI : 0);
+        put(cup!, i, kd === 2 ? hx : 0, kd === 2 ? hy : -50, 0.04); put(pop!, i, kd === 3 ? hx : 0, kd === 3 ? hy : -50, 0.05); put(popTop!, i, kd === 3 ? hx : 0, kd === 3 ? hy + 0.2 : -50, 0.05); }
     }
-    for (const m of [torso, legs, head, hair, armL, armR, phone]) if (m) { m.instanceMatrix.needsUpdate = true; m.computeBoundingBox(); m.computeBoundingSphere(); }
+    for (const m of [torso, legs, head, hair, armL, armR, phone, foam, finger, cup, pop, popTop]) if (m) { m.instanceMatrix.needsUpdate = true; m.computeBoundingBox(); m.computeBoundingSphere(); }
   };
   pose(0); k.ups.push(pose);
 }
@@ -341,11 +355,31 @@ export const PROPS: Record<string, PropFn> = {
   squat_rack(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "gym"); [[-0.6, -0.5], [0.6, -0.5], [-0.6, 0.5], [0.6, 0.5]].forEach(([a, b]) => k.box(0.08, 2.3, 0.08, 0x1d1d22, a, 1.15, b, 0.01, g)); k.box(1.4, 0.08, 1.1, 0x1d1d22, 0, 2.3, 0, 0.01, g);
     k.cyl(0.025, 0.025, 2.1, 0xb8bcc4, 0, 1.4, 0.45, g, 8).rotation.z = Math.PI / 2; [-0.85, 0.85].forEach((s) => k.cyl(0.25, 0.25, 0.08, 0x1d1d22, s, 1.4, 0.45, g, 16).rotation.z = Math.PI / 2); void o; },
 
+  // efectos de escenario (backlog S7 stage_fx, 18-12-2026): humo bajo que se mueve, chorros de fuego que se encienden a ritmo y cañones de
+  // confeti que disparan cada 4 s. w = ancho del escenario; todo «air» (no cuenta como sólido) y nada a la altura del personaje delante.
+  stage_fx(A, k, x, z, ry, o) { const { THREE } = A; const w = o.w ?? 10, g = G(k, x, z, ry, "fx"); g.userData.air = true;
+    const smoke = Array.from({ length: 9 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.9, 12, 8), new THREE.MeshBasicMaterial({ color: 0xd8dcf0, transparent: true, opacity: 0.22, depthWrite: false }));
+      m.scale.set(1.6, 0.45, 1.0); g.add(m); return m; });
+    const jets = [-1, 1].map((sd) => { const base = k.box(0.5, 0.3, 0.5, 0x1d1d22, sd * (w / 2 - 0.4), 0.15, -0.4, 0.02, g);
+      const fl = new THREE.Mesh(new THREE.ConeGeometry(0.28, 2.2, 10), new THREE.MeshBasicMaterial({ color: 0xffa21a, transparent: true, opacity: 0.85, depthWrite: false }));
+      fl.position.set(sd * (w / 2 - 0.4), 1.4, -0.4); g.add(fl); void base; return fl; });
+    const N = 90, conf = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.26, 0.15), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), N); conf.frustumCulled = false; g.add(conf);
+    const cc = new THREE.Color(), cols = [0xff3ad0, 0x3ad0ff, 0xffd23a, 0x7cff6b, 0xffffff];
+    for (let i = 0; i < N; i++) conf.setColorAt(i, cc.setHex(cols[i % cols.length]));
+    const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), V = new THREE.Vector3(), S = new THREE.Vector3(1, 1, 1);
+    k.ups.push((t: number) => {
+      smoke.forEach((m, i) => { m.position.set(-w / 2 + (i + 0.5) * (w / 9) + 0.4 * Math.sin(t * 0.4 + i), 0.35, -0.2 + 0.3 * Math.sin(t * 0.3 + i * 2)); (m.material as O).opacity = 0.16 + 0.08 * Math.sin(t * 0.7 + i); });
+      jets.forEach((f, i) => { const on = Math.sin(t * 3.1 + i * 1.7) > 0.55; f.visible = on; f.scale.set(1, 0.8 + 0.3 * Math.abs(Math.sin(t * 20 + i)), 1); });
+      const u = (t % 4) / 4;   // una ráfaga cada 4 s
+      for (let i = 0; i < N; i++) { const r1 = rnd1(i + 3), r2 = rnd1(i + 7), sd = i % 2 ? 1 : -1;
+        const vx = -sd * (1.5 + 2.5 * r1), vy = 6 + 3 * r2, tt = u * 4, px = sd * (w / 2 - 0.4) + vx * tt * 0.6, py = Math.max(0.05, 0.4 + vy * tt - 4.9 * tt * tt * 0.6);
+        Q.setFromEuler(E.set(t * 7 + i, t * 5 + i, 0)); M.compose(V.set(px, u < 0.95 ? py : -50, -0.3 + (r2 - 0.5) * 2), Q, S); conf.setMatrixAt(i, M); }
+      conf.instanceMatrix.needsUpdate = true; }); void o; },
   // público de pie: w (ancho, m) × r filas; fill 0–1; anim; colors; signs: textos de pancartas que sujetan algunos; phones
   fans(A, k, x, z, ry, o) { const w = o.w ?? 8, r = o.r ?? 3, gap = o.gap ?? 0.62, cs = fanColors(o), g = G(k, x, z, ry, "crowd"); const fans: Fan[] = []; let i = 0;
     for (let j = 0; j < r; j++) for (let px = -w / 2 + 0.3 + (j % 2) * gap / 2; px <= w / 2 - 0.3; px += gap, i++) if (rnd1(i + 11) < (o.fill ?? 0.9)) fans.push(mkFan(i, px + (rnd1(i + 2) - 0.5) * 0.12, 0, -j * 0.7, (rnd1(i + 4) - 0.5) * 0.3, false, cs));
     k.box(w, 0.02, r * 0.7, 0x55555a, 0, 0.01, -(r - 1) * 0.35, 0.002, g);   // suelo pisado (ancla el grupo al suelo)
-    crowdMesh(A, k, g, fans, o.anim ?? "cheer", !!o.phones || o.anim === "phones");
+    crowdMesh(A, k, g, fans, o.anim ?? "cheer", !!o.phones || o.anim === "phones", !!o.gear);
     (o.signs as string[] | undefined ?? []).forEach((t, si) => { const f = fans[Math.floor((si + 0.5) * fans.length / ((o.signs as string[]).length))]; if (!f) return; const sg = k.group(f.x, 0, f.z + 0.12, g);
       k.box(0.05, 2.3, 0.05, 0x8a6a4a, 0, 1.15, 0, 0.005, sg); const b = A.label(k, [t], 1.2, 0.6, "#ffffff", "#1d1d22", 0, 0, 0); b.removeFromParent(); b.position.set(0, 2.5, 0.04); sg.add(b); k.box(1.24, 0.64, 0.03, 0xffffff, 0, 2.5, 0.0, 0.005, sg);
       k.ups.push((t2: number) => { sg.position.y = 0.08 * Math.max(0, Math.sin(t2 * 5 + si)); }); }); },
@@ -361,7 +395,7 @@ export const PROPS: Record<string, PropFn> = {
           fans.push(mkFan(n, px, top, zc - 0.1, 0, true, cs, o.mix ? undefined : cs[sec % cs.length])); } }
     }
     k.box(w, 1.0, 0.12, 0x1d1d22, 0, 0.5, rd / 2 + 0.06, 0.01, g);   // muro de la primera fila
-    crowdMesh(A, k, g, fans, o.anim ?? "cheer", !!o.phones); },
+    crowdMesh(A, k, g, fans, o.anim ?? "cheer", !!o.phones, !!o.gear); },
   // pantalla gigante: hang (colgada del techo, 4 caras) o de pie sobre postes; text: líneas; kiss: marco de corazones (kiss cam)
   jumbotron(A, k, x, z, ry, o) { const w = o.w ?? 5, h = o.h ?? 3; const txt = (o.text as string[] | undefined) ?? ["MAKE SOME NOISE!"];
     if (o.hang) { const y = o.y ?? 9.5; const g = k.group(x, y, z); g.userData.air = true; g.rotation.y = ry;

@@ -22,7 +22,19 @@ const person3d = (gr: Record<string, unknown>[], bt: number) => {
 };
 // personaje secundario (cast: secondary, 14-12-2026): gráfico mascota con who "secondary", siempre en 3D
 export const CAST2 = ["secondary", "dad", "mom", "brother", "sister", "girlfriend", "dog", "cat"];   // familia y mascotas: 18-12-2026
-const person3d2 = (gr: Record<string, unknown>[], bt: number) => person3d(gr.filter((x) => CAST2.includes(String(x.who))).map((x) => ({ ...x, who: "earl", look: "3d" })), bt);
+// Reacciones de fondo (18-12-2026): si el guion no da pose al acompañante (familia, Gary, mascotas), reacciona solo al gesto del
+// protagonista, un cuarto de segundo después (el tiempo de la reacción en los dibujos): se asusta con él, se tapa la cara, celebra…
+const REACT: Record<string, [string, string]> = {
+  panic: ["recoil", "shock"], recoil: ["facepalm", "smug"], cheer: ["cheer", "happy"], point: ["look", "smug"], facepalm: ["shrug", "smug"],
+  shrug: ["facepalm", "angry"], plead: ["cross_arms", "smug"], run: ["panic", "shock"], think: ["look", "smug"], wave: ["wave", "happy"],
+};
+const person3d2 = (gr: Record<string, unknown>[], bt: number) => {
+  const hero = gr.find((x) => x.type === "mascot" && !CAST2.includes(String(x.who)));
+  const r = REACT[String(hero?.pose ?? "")];
+  return person3d(gr.filter((x) => CAST2.includes(String(x.who))).map((x) => ({ ...x, who: "earl", look: "3d",
+    ...(x.pose === undefined && r ? { pose: r[0], mood: x.mood ?? r[1] } : {}) })), x0(gr, bt));
+};
+const x0 = (gr: Record<string, unknown>[], bt: number) => gr.some((x) => CAST2.includes(String(x.who)) && x.pose === undefined) ? bt - 0.25 : bt;
 const who2Of = (gr: Record<string, unknown>[]) => { const g = gr.find((x) => x.type === "mascot" && CAST2.includes(String(x.who))); return g ? String(g.who) : undefined; };
 const personSize = (gr: Record<string, unknown>[]) => (gr.find((g) => g.type === "mascot")?.size as number | undefined) ?? EARL_SIZE;
 import { COMEDY_SETS } from "./ComedySets";
@@ -964,7 +976,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     </svg>
     {/* escenarios 3D de dibujos: lienzo transparente entre el cielo (SVG de detrás) y los personajes (SVG de delante) */}
     {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") && !camMove ? <Toon3D name={prv.bg} t={t} shot={k - 1} size={personSize(prv.gr)} person={person3d(prv.gr, t - prv.gAt)} person2={person3d2(prv.gr, t - prv.gAt)} who2={who2Of(prv.gr)} /> : null}
-    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={worldT} shot={shot?.k ?? k} insert={shot?.extra ? undefined : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={person3d2(cur.gr, worldT - cur.gAt)} who2={who2Of(cur.gr)} burst={burst ? { kind: burst, bt, seed: k * 13 + uid.length } : undefined} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
+    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={worldT} shot={shot?.k ?? k} insert={shot?.extra ? undefined : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={person3d2(cur.gr, worldT - cur.gAt)} who2={who2Of(cur.gr)} drop={(cur.b as { drop?: string }).drop ? { kind: (cur.b as { drop?: string }).drop!, bt, seed: k * 7 + uid.length } : undefined} burst={burst ? { kind: burst, bt, seed: k * 13 + uid.length } : undefined} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={in3d ? undefined : `${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
         {prv && cur.changed && xfade < 1 ? <g transform={in3d ? undefined : `translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}

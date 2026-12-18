@@ -60,3 +60,9 @@ def test_rocco_family_is_raccoons():
     assert 'NARRATOR === "rocco" && who in RACCOON_FAMILY ? buildRocco3D(k, RACCOON_FAMILY[who])' in toon
     for w in ("dad", "mom", "brother", "sister", "girlfriend"):
         assert f"  {w}: {{" in toon.split("RACCOON_FAMILY")[1].split("};")[0]
+
+
+def test_companion_reacts_when_pose_is_left_out():
+    info = (SRC / "InfoScene.tsx").read_text()
+    assert "const REACT: Record<string, [string, string]>" in info and 'panic: ["recoil", "shock"]' in info
+    assert "x.pose === undefined && r ? { pose: r[0]" in info and "bt - 0.25" in info

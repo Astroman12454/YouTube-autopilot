@@ -17,7 +17,7 @@ import { sweep, SWEEP } from "./CutMotion";
 import { frameCast } from "./Framing";
 import { has, cutFix } from "./upgrades";
 import { installKitSets } from "./KitSets";
-import { initPhysics, usePhysics } from "./rapier3d";
+import { initPhysics, physicsDrop, usePhysics } from "./rapier3d";
 export { initPhysics };
 import * as THREE from "three";
 import { SpeechCtx, SpeakerCtx } from "./Speech";
@@ -3437,11 +3437,36 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
 /** Desenfoque de barrido del latigazo (y del zoom de choque) en píxeles: solo los primeros instantes del beat. */
 export const moveBlur = (move: string | undefined, u: number) => (move === "whip" ? (cutFix() ? sweep(u).blur : 5 * Math.max(0, 1 - u / 0.22)) : move === "crash" ? 6 * Math.max(0, 1 - u / 0.2) : 0);
 
+
+/** Caídas con física de verdad (18-12-2026, punto 4: «objetos que caen y rebotan»): campo `drop` del beat. Una lluvia de objetos del
+ *  chiste cae desde 3–5 m a los lados y por detrás del protagonista (nunca delante ni encima de él), rebota en el suelo y se queda.
+ *  La simulación (Rapier) se calcula entera al construir: mismo resultado en cada trozo del render y en Actions. */
+export const DROPS = ["boxes", "cans", "balls", "presents", "money", "pizza"] as const;
+function buildDrop(k: Kit, kind: string, X: number, Z: number, seed: number) {
+  const g = k.group(0, 0, 0); g.userData.air = true;
+  const r = (i: number) => { const v = Math.sin((seed + 1) * 91.7 + i * 12.9898) * 43758.5453; return v - Math.floor(v); };
+  const objs: THREE.Object3D[] = [];
+  const n = kind === "money" ? 14 : 10;
+  for (let i = 0; i < n; i++) {
+    const side = i % 2 ? 1 : -1, x = X + side * (0.75 + 1.4 * r(i)), z = Z - 0.25 - 0.9 * r(i + 30), y = 2.6 + 2.4 * r(i + 60);
+    let m: THREE.Object3D;
+    if (kind === "cans") m = k.cyl(0.07, 0.07, 0.2, [0xd6262e, 0x2a6ad6, 0xf2c84a][i % 3], x, y, z, g, 12);
+    else if (kind === "balls") m = k.ball(0.14, [0xff7a1a, 0x3ad06a, 0xff3ad0, 0x3ad0ff][i % 4], x, y, z, g);
+    else if (kind === "presents") { m = k.box(0.38, 0.3, 0.38, [0xd6262e, 0x2e8b3a, 0x2a6ad6][i % 3], x, y, z, 0.03, g); k.box(0.4, 0.06, 0.08, 0xffd23a, 0, 0, 0, 0.01, m); k.box(0.08, 0.32, 0.4, 0xffd23a, 0, 0, 0, 0.01, m); }
+    else if (kind === "money") m = k.box(0.3, 0.02, 0.14, 0x5aa04a, x, y, z, 0.005, g);
+    else if (kind === "pizza") m = k.box(0.5, 0.06, 0.5, 0xd8b08a, x, y, z, 0.02, g);
+    else m = k.box(0.42, 0.34, 0.42, 0xc8955a, x, y, z, 0.03, g);   // cajas de cartón
+    m.rotation.set(r(i + 5) * 3, r(i + 7) * 3, r(i + 9) * 3);
+    objs.push(m);
+  }
+  const step = physicsDrop(objs, { seconds: 3, start: 0, restitution: kind === "balls" ? 0.7 : 0.35, friction: 0.6, spin: 5, seed });
+  return { g, step };
+}
 export const ON_TWOS = true;
-type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; burst?: { kind: Burst; bt: number; seed: number }; who2?: string };
+type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number } };
 // Rapier (física 3D, rapier3d.ts) se carga antes de construir ningún escenario: así un escenario puede usar physicsDrop().
 export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner {...p} /> : null);
-const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2 }) => {
+const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
   const fastSweep = cutFix() && move === "whip" && bt < SWEEP;
@@ -3464,6 +3489,11 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   const exKey = (extras ?? []).slice(0, 2).join(",");
   const ex = useMemo(() => exKey ? exKey.split(",").map((ty) => { const [tp, tc] = ty.split(":"); const k = new Kit(); k.s = b.s; const actor = buildCaricature(k, tp, tc ? parseInt(tc, 16) : undefined); if (actor) rimLight(actor.root); return actor; }) : [], [b, exKey]);
   const fx = useMemo(() => buildParticles(), [b]);   // impact_particles (18-12-2026)
+  const dropKey = drop ? `${drop.kind}|${drop.seed}` : "";
+  const dropSet = useMemo(() => { if (!drop || insert || !(DROPS as readonly string[]).includes(drop.kind)) return null;
+    const w = personWorld(b.name, person?.fx ?? 0.5, person?.size ?? size, 0, shot); const k = new Kit(); k.s = b.s;
+    return buildDrop(k, drop.kind, w.X, w.Z, drop.seed); }, [b, dropKey]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useLayoutEffect(() => { if (!dropSet) return; b.s.add(dropSet.g); return () => { dropSet.g.removeFromParent(); }; }, [b, dropSet]);
   useLayoutEffect(() => { b.s.add(fx.root); return () => { fx.root.removeFromParent(); }; }, [b, fx]);
   // Si cambia el reparto sin cambiar el fondo, retirar las mallas previas.
   useLayoutEffect(() => {
@@ -3475,7 +3505,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   useLayoutEffect(() => {
     if (!ref.current) return;
     const btq = move ? (onTwos ? Math.floor(bt * 15 + 1e-4) / 15 : bt) : 0;
-    const key = `${name}|${person?.prop}|${person2?.prop}|${t}|${shot}|${insert}|${move}|${btq}|${person ? `${person.fx}|${person.pose}|${person.mood}` : ""}|${person2 ? `${person2.fx}|${person2.pose}|${person2.mood}` : ""}|${speaker}|${size}|${exKey}|${who2 ?? ""}|${burst ? `${burst.kind}|${Math.round(burst.bt * 30)}` : ""}`;
+    const key = `${name}|${person?.prop}|${person2?.prop}|${t}|${shot}|${insert}|${move}|${btq}|${person ? `${person.fx}|${person.pose}|${person.mood}` : ""}|${person2 ? `${person2.fx}|${person2.pose}|${person2.mood}` : ""}|${speaker}|${size}|${exKey}|${who2 ?? ""}|${drop ? `${drop.kind}|${Math.round(drop.bt * 30)}` : ""}|${burst ? `${burst.kind}|${Math.round(burst.bt * 30)}` : ""}`;
     if (rRef.current && key === last.current) return;
     last.current = key;
     if (!rRef.current) {
@@ -3514,6 +3544,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       const look = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion).multiplyScalar(c.position.distanceTo(pivot ?? new THREE.Vector3(0, 1, 0))).add(c.position);
       applyMove(c, move, btq, bd, pivot ?? look.clone(), look, false, room);
     }
+    if (dropSet) { dropSet.g.visible = !!drop; if (drop) dropSet.step(drop.bt); }
     const cast = [w1, w2].flatMap(w => w ? [w] : []);
     for (const actor of ex) if (actor.root.visible) {
       const {x, z} = actor.root.position;

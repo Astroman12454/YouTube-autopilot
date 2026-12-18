@@ -93,7 +93,7 @@ def _hero(b: dict) -> dict:
     return {}
 
 
-def place(buf: np.ndarray, scenes: list[dict], fps: int) -> list[tuple[float, str]]:
+def place(buf: np.ndarray, scenes: list[dict], fps: int, loop: bool = False) -> list[tuple[float, str]]:
     """Coloca los efectos y devuelve [(segundo, nombre)] para el registro y las pruebas."""
     from .validate import _norm
 
@@ -113,7 +113,7 @@ def place(buf: np.ndarray, scenes: list[dict], fps: int) -> list[tuple[float, st
             if t is None:
                 continue
             hero = _hero(b)
-            fx = rimshot if final and k == len(beats) - 1 else KIND.get(hero.get("pose")) or KIND.get(hero.get("mood"))
+            fx = rimshot if final and k == len(beats) - 1 and not loop else KIND.get(hero.get("pose")) or KIND.get(hero.get("mood"))
             if fx is None or t - last < 2.0 or b.get("cam") in ("whip", "crash") and t - at < 0.4:
                 continue
             _place(buf, fx(si * 37 + k), t, 0.3 if fx is not rimshot else 0.32)

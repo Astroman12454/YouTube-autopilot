@@ -906,6 +906,23 @@ def _channel_humor_rules(ep: dict, errs: list[str], ch: dict | None = None) -> N
         errs.append(f"channel.json: humor.secondary necesita character construido ({sorted(SECONDARIES)}) y voice")
 
 
+DROPS = {"boxes", "cans", "balls", "presents", "money", "pizza"}   # = Toon3D.tsx DROPS (caídas con física, 18-12-2026)
+
+
+def _drop_rules(ep: dict, errs: list[str]) -> None:
+    """Campo `drop` del beat: lluvia de objetos con física a los lados del protagonista; solo en 3D y sin plano de detalle."""
+    for s in ep.get("scenes") or []:
+        for b in ((s.get("visual") or {}).get("beats") or []):
+            d = b.get("drop")
+            if d is None:
+                continue
+            bg = str(b.get("bg") or (s.get("visual") or {}).get("bg") or "")
+            if d not in DROPS:
+                errs.append(f"escena {s.get('id')}: drop «{d}» no existe (hay: {sorted(DROPS)})")
+            elif not bg.startswith("toon_") or b.get("insert"):
+                errs.append(f"escena {s.get('id')}: drop solo en escenarios 3D (toon_) y sin insert")
+
+
 def _outfit_rules(ep: dict, errs: list[str]) -> None:
     """Equipación de parodia (S4, 18-12-2026): {"kind": "jersey", "c1": "#rrggbb", "c2": "#rrggbb", "num": "33", "scarf": bool} en el
     gráfico mascota de Earl/Rocco. Solo colores y número: nada de nombres ni escudos oficiales (van en pancartas de parodia)."""
@@ -1085,6 +1102,7 @@ def validate(ep: dict) -> list[str]:
     _channel_humor_rules(ep, errs)
     _family_rules(ep, errs)
     _outfit_rules(ep, errs)
+    _drop_rules(ep, errs)
     _humor_rules(ep, errs)
     errs.extend(_exp.check(ep))
     ups = ep.get("upgrades", [])
