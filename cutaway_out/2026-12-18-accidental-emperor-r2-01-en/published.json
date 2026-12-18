@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-18-accidental-emperor-r2-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b25194b897aab219c555f38",
+      "cover_s": 1.05
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b25194d860507697de1abfb",
+      "cover_s": 1.05
+    }
+  },
+  "due_at": "2026-12-18T11:59:16.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797593417/mayday/episodes/2026-12-18-accidental-emperor-r2-01-en/b26e02ca13b546a48cdf.mp4"
+}
