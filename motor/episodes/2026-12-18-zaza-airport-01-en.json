@@ -86,17 +86,31 @@
             "hi_tone": "red"
           },
           {
-            "head": "YOUR GATE:",
-            "hi": "B12",
+            "head": "YOUR GATE",
+            "hi": "IS...",
             "graphic": {
               "type": "mascot",
               "who": "earl",
-              "pose": "point",
+              "pose": "look",
               "mood": "confused",
               "x": 0.5
             },
             "bg": "toon_zazagate",
             "cam": "orbit",
+            "time_of_day": "sunset"
+          },
+          {
+            "head": "GATE",
+            "hi": "B12",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "shock",
+              "x": 0.5
+            },
+            "bg": "toon_zazagate",
+            "cam": "whip",
             "on": "B12",
             "time_of_day": "sunset"
           }
@@ -130,7 +144,22 @@
           },
           {
             "head": "YOUR SNACKS:",
-            "hi": "STAY",
+            "hi": "...",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "look",
+              "mood": "love",
+              "x": 0.5,
+              "prop": "popcorn"
+            },
+            "bg": "toon_zazagate",
+            "cam": "crane",
+            "time_of_day": "sunset"
+          },
+          {
+            "head": "SNACKS",
+            "hi": "SAY STAY",
             "graphic": {
               "type": "mascot",
               "who": "earl",
@@ -301,8 +330,22 @@
             "hi_tone": "red"
           },
           {
-            "head": "MAYOR OF",
-            "hi": "A PRETZEL",
+            "head": "ELECTED",
+            "hi": "MAYOR",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "smug",
+              "x": 0.5
+            },
+            "bg": "toon_zazacabin",
+            "cam": "orbit",
+            "on": "elected"
+          },
+          {
+            "head": "OF A",
+            "hi": "PRETZEL",
             "graphic": {
               "type": "mascot",
               "who": "earl",
@@ -313,7 +356,7 @@
             },
             "bg": "toon_zazacabin",
             "cam": "track",
-            "on": "mayor"
+            "on": "pretzel"
           }
         ]
       }
