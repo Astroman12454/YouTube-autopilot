@@ -35,6 +35,12 @@
     "episode": "2026-12-16-lawn-paranoia-01-en",
     "why": "QA NO superado: duración 14.5s fuera de 15–180 s"
    }
+  ],
+  "2026-12-18T13:00:00+01:00": [
+   {
+    "episode": "2026-12-18-accidental-emperor-01-en",
+    "why": "revisión visual: In frame 11 (penultimate frame), two overlay headlines ('GALACTIC OVERLORD' in white and yellow) are drawn directly on top of each other, making the text overlapping and hard to read. · (revisado por gemini/gemini-3.5-flash)"
+   }
   ]
  },
  "pubfails": {}
