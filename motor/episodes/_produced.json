@@ -613,9 +613,23 @@
       "id": "2026-12-18-zaza-airport-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "queued",
+      "status": "scheduled",
       "title": "POV: You Got Cooked On Zaza At The Airport",
-      "slot": "20:30"
+      "slot": "20:30",
+      "render_run": 50349607741,
+      "render": {
+        "qa": "passed",
+        "duration_s": 16.83
+      },
+      "scheduled_at": "2026-12-18T20:30+0100",
+      "published": {
+        "mode": "later",
+        "buffer_ids": {
+          "instagram": "6b2572ed44cf8408dad6ef19",
+          "tiktok": "6b2572ee582f23ac1bf8d9cd",
+          "youtube": "6b2572eee7c97fdf6b25bef2"
+        }
+      }
     }
   ]
 }
