@@ -906,6 +906,26 @@ def _channel_humor_rules(ep: dict, errs: list[str], ch: dict | None = None) -> N
         errs.append(f"channel.json: humor.secondary necesita character construido ({sorted(SECONDARIES)}) y voice")
 
 
+def _outfit_rules(ep: dict, errs: list[str]) -> None:
+    """Equipación de parodia (S4, 18-12-2026): {"kind": "jersey", "c1": "#rrggbb", "c2": "#rrggbb", "num": "33", "scarf": bool} en el
+    gráfico mascota de Earl/Rocco. Solo colores y número: nada de nombres ni escudos oficiales (van en pancartas de parodia)."""
+    import re as _re
+    for s in ep.get("scenes") or []:
+        for b in ((s.get("visual") or {}).get("beats") or []):
+            g = b.get("graphic")
+            for m in g if isinstance(g, list) else [g] if g else []:
+                o = m.get("outfit") if isinstance(m, dict) else None
+                if o is None:
+                    continue
+                bad = (not isinstance(o, dict) or o.get("kind") != "jersey"
+                       or any(not _re.fullmatch(r"#[0-9a-fA-F]{6}", str(o.get(c, "#000000"))) for c in ("c1", "c2"))
+                       or not _re.fullmatch(r"\d{1,2}", str(o.get("num", "1"))) or set(o) - {"kind", "c1", "c2", "num", "scarf"})
+                if bad:
+                    errs.append(f"escena {s.get('id')}: outfit {o} no válido (kind jersey, c1/c2 en #rrggbb, num de 1–2 cifras, scarf)")
+                elif m.get("who") not in (None, "earl"):
+                    errs.append(f"escena {s.get('id')}: la equipación solo la lleva el personaje del canal")
+
+
 def _family_rules(ep: dict, errs: list[str], ch: dict | None = None) -> None:
     """Familia y mascotas (Luis, 18-12-2026: «su padre, su madre, hermano y hermana, novia, un perrete y un gato … cuando sea
     necesario»). Salen en el hueco del secundario (uno por beat, solo en 3D) y solo con el aspecto aprobado por Luis
@@ -1064,6 +1084,7 @@ def validate(ep: dict) -> list[str]:
     _toon_rules(ep, errs)
     _channel_humor_rules(ep, errs)
     _family_rules(ep, errs)
+    _outfit_rules(ep, errs)
     _humor_rules(ep, errs)
     errs.extend(_exp.check(ep))
     ups = ep.get("upgrades", [])

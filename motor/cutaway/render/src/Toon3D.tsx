@@ -2583,7 +2583,8 @@ export const TOON_SETS = Object.keys(SETS);
 // El mismo diseño (gorra USA, mullet, barba, camisa de cuadros sin mangas, vaqueros, botas) hecho con las piezas y el sombreado de los
 // escenarios: así le da la misma luz, el mismo contorno y proyecta sombra de verdad. Mide 1,8 m. Cara en una textura que se redibuja
 // (ojos, cejas y boca que habla con la voz).
-export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; size?: number; face?: number };
+export type Outfit = { kind?: "jersey"; c1?: string; c2?: string; num?: string; scarf?: boolean };
+export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; size?: number; face?: number; outfit?: Outfit };
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
   recoil: [71, 48, 85, 40, -17, 0], plead: [33, 86, 33, 86, 12, 0], look: [8, 10, 31, 75, -16, 0],
   stand: [8, 10, 8, 10, 0, 0], talk: [20, 60, -10, 5, 0, 0], point: [10, 15, 160, 10, -6, 0], think: [25, 120, 10, 20, -10, 0], shrug: [60, 110, 60, 110, 8, 0],
@@ -2600,6 +2601,41 @@ function plaid() {
   for (let i = 0; i < 4; i++) { c.fillRect(i * 32 + 10, 0, 8, 128); c.fillRect(0, i * 32 + 10, 128, 8); }
   const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 2); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
+
+/** Equipación de PARODIA (backlog S4 `parody_kit`, 18-12-2026; sátira de EE. UU.: «fan de los Celtics», NFL, NASCAR…). Camiseta de tirantes
+ *  con los dos colores del equipo y un número, bufanda a rayas y, si se pide, mano de espuma. Nunca escudo ni nombre oficial: solo colores
+ *  reconocibles y un número (los logos de parodia van en pancartas). Se pone encima de la ropa de Earl o de Rocco y se quita sola. */
+function teamKit(k: Kit, torso: THREE.Group, r: number, y: number, sx: number, sz: number) {
+  const g = new THREE.Group(); torso.add(g); g.visible = false;
+  const body = new THREE.MeshToonMaterial({ color: 0x2e8b3a, gradientMap: grad() }), trim = new THREE.MeshToonMaterial({ color: 0xffffff, gradientMap: grad() });
+  const jersey = new THREE.Mesh(new THREE.CapsuleGeometry(r * 1.04, 0.3, 6, 18), body);
+  jersey.position.y = y; jersey.scale.set(sx, 1, sz); jersey.castShadow = true; jersey.add(new THREE.Mesh(jersey.geometry, OUT(0.035))); g.add(jersey);
+  const ring = (yy: number, rr: number, w: number) => { const m = new THREE.Mesh(new THREE.TorusGeometry(rr, w, 8, 28), trim); m.rotation.x = Math.PI / 2; m.scale.set(sx, sz, 1); m.position.y = yy; g.add(m); return m; };
+  ring(y - 0.27, r * 1.02, 0.018); ring(y + 0.2, r * 1.0, 0.02);   // ribete de abajo y raya del pecho
+  // número: calcomanía en un trozo de cilindro delante (su u va de izquierda a derecha vista de frente, sin espejos) y otra detrás
+  const cv = document.createElement("canvas"); cv.width = 256; cv.height = 256; const cx = cv.getContext("2d")!;
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const dmat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false });
+  [0, Math.PI].forEach((rot) => { const d = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.06, r * 1.06, 0.26, 16, 1, true, -0.6, 1.2), dmat);
+    d.position.y = y + 0.02; d.scale.set(sx, 1, sz); d.rotation.y = rot; g.add(d); });
+  const scarfA = new THREE.MeshToonMaterial({ color: 0x2e8b3a, gradientMap: grad() });
+  const scarf = new THREE.Mesh(new THREE.TorusGeometry(r * 0.78, 0.055, 10, 24), scarfA); scarf.rotation.x = Math.PI / 2; scarf.position.set(0, y + 0.31, 0.02); g.add(scarf);
+  const tail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.3, 0.03), trim); tail.position.set(0.19, y + 0.16, r * sz + 0.02); tail.rotation.z = 0.18;   // al lado: nunca encima del número g.add(tail);
+  let key = "";
+  const set = (o?: Outfit) => {
+    g.visible = o?.kind === "jersey";
+    if (!g.visible || !o) return;
+    scarf.visible = tail.visible = o.scarf !== false;
+    const k2 = `${o.c1}|${o.c2}|${o.num}`; if (k2 === key) return; key = k2;
+    const c1 = o.c1 ?? "#2e8b3a", c2 = o.c2 ?? "#ffffff";
+    body.color.set(c1); scarfA.color.set(c1); trim.color.set(c2);
+    cx.clearRect(0, 0, 256, 256); cx.font = "bold 190px sans-serif"; cx.textAlign = "center"; cx.textBaseline = "middle";
+    cx.lineWidth = 14; cx.strokeStyle = c2 === "#1d1d22" ? "#ffffff" : "#1d1d22"; cx.fillStyle = c2;
+    const n = (o.num ?? "1").slice(0, 2); cx.strokeText(n, 128, 140); cx.fillText(n, 128, 140);
+    tex.needsUpdate = true;
+  };
+  return set;
+}
 function buildEarl3D(k: Kit) {
   const root = k.group(0, 0, 0); root.userData.air = true;   // se coloca en el suelo en cada fotograma
   const body = k.group(0, 0, 0, root);
@@ -2610,6 +2646,7 @@ function buildEarl3D(k: Kit) {
   const L = leg(-0.11), R = leg(0.11);
   const torso = k.group(0, 0.7, 0, body);
   const shirt = new THREE.Mesh(new THREE.CapsuleGeometry(0.26, 0.32, 6, 16), P); shirt.position.y = 0.33; shirt.scale.set(1.05, 1, 0.8); shirt.castShadow = true; shirt.add(new THREE.Mesh(shirt.geometry, OUT(0.035))); torso.add(shirt);
+  const kit = teamKit(k, torso, 0.26, 0.33, 1.08, 0.98);   // equipación de parodia (S4)
   k.mesh(new THREE.SphereGeometry(0.2, 20, 14), 0xffffff, 0, 0.2, 0.1, 0.03, torso).scale.set(1.05, 1, 0.7);   // barriga con camiseta blanca
   k.box(0.26, 0.42, 0.06, 0xffffff, 0, 0.42, 0.2, 0.03, torso);
   k.box(0.56, 0.07, 0.44, 0x5a3a1a, 0, 0.04, 0.02, 0.02, torso); k.box(0.1, 0.08, 0.05, 0xd8b23a, 0, 0.04, 0.24, 0.01, torso);
@@ -2717,6 +2754,7 @@ function buildEarl3D(k: Kit) {
     beard.position.y = 0.3 - 0.03 * open;
     const useL = (run || walk) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     crown.visible = p.prop === "crown"; halo.visible = p.prop === "halo"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Pp.banana.visible = p.prop === "banana"; Pp.ruler.visible = p.prop === "ruler"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = Po.banana.visible = Po.ruler.visible = false;
+    kit(p.outfit);
     drawFace(p, open, t);
   };
   root.updateMatrixWorld(true);
@@ -2739,6 +2777,7 @@ function buildRocco3D(k: Kit) {
   const torso = k.group(0, 0.62, 0, body);
   const hoodie = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.3, 6, 16), T(HOOD)); hoodie.position.y = 0.33; hoodie.scale.set(1.08, 1, 0.85); hoodie.castShadow = true;
   hoodie.add(new THREE.Mesh(hoodie.geometry, OUT(0.035))); torso.add(hoodie);
+  const kit = teamKit(k, torso, 0.27, 0.33, 1.1, 1.02);   // tapa el bolsillo canguro   // equipación de parodia (S4)
   k.box(0.3, 0.14, 0.05, 0x1c8a82, 0, 0.2, 0.22, 0.04, torso);                     // bolsillo canguro
   [-0.05, 0.05].forEach((x) => k.cyl(0.008, 0.008, 0.16, 0xffffff, x, 0.5, 0.22, torso, 6));   // cordones de la capucha
   k.mesh(new THREE.TorusGeometry(0.2, 0.06, 10, 22), SCARF, 0, 0.64, 0.02, 0.02, torso).rotation.x = Math.PI / 2;   // pañuelo
@@ -2838,6 +2877,7 @@ function buildRocco3D(k: Kit) {
     nose.position.y = 0.24 + 0.01 * open;
     const useL = (run || walk) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = p.prop === n; Po[n].visible = false; });
+    kit(p.outfit);
     drawFace(p, open, t);
   };
   root.updateMatrixWorld(true);
