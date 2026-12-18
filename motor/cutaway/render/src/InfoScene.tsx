@@ -26,7 +26,7 @@ const personSize = (gr: Record<string, unknown>[]) => (gr.find((g) => g.type ===
 import { COMEDY_SETS } from "./ComedySets";
 import { Impact } from "./Impact";
 import { headlineBand, hasPlaque, protectTitle } from "./HeadlineBand";
-import { has } from "./upgrades";
+import { has, cutFix } from "./upgrades";
 import { personOnSet, Toon3D } from "./Toon3D";
 
 /* ============================================================================================
@@ -899,7 +899,7 @@ const asList = (g: InfoGraphic | InfoGraphic[] | null | undefined): G[] => (g ? 
  *  primer beat no hay latigazo de cámara (en el fotograma 0 miraba a un lado y Earl no salía), ni destello, y el titular ya está entero. */
 export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: string; opener?: boolean; fps?: number; upperCaption?: boolean }> = ({ v, t, dur, uid, opener, fps = 30, upperCaption = false }) => {
   const beats = v.beats;
-  const timed = has("clay_depth") && v.bg?.startsWith("toon_");
+  const timed = cutFix() && v.bg?.startsWith("toon_");
   // estado heredado por beat: etiqueta, fondo, suelo y gráfico persisten hasta que otro beat los cambia
   const st = useMemo(() => {
     let tag = v.tag, bg = v.bg ?? "navy", ground = !!v.ground, gr: G[] = [], runStart = 0, gAt = 0, gPrev: G[] = [];
@@ -921,7 +921,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const cur = st[k], prv = k > 0 ? st[k - 1] : null;
   const bt = Math.max(0, t - cur.at), rt = t - cur.runStart;
   const nextAt = k + 1 < st.length ? st[k + 1].at : dur;
-  const xfade = worldMix(cur.bg, v.transition, has("clay_depth"), bt);
+  const xfade = worldMix(cur.bg, v.transition, cutFix(), bt);
   const open0 = !!opener && k === 0;
   const beatCam = shot?.extra ? undefined : (cur.b as { cam?: string }).cam;   // movimiento de cámara del beat (Toon3D.CAM_MOVES); con él, corte seco en vez de fundido
   const camMove = open0 && beatCam === "whip" ? undefined : beatCam;
@@ -972,7 +972,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
       <ClayTitles b={cur.b} tag={cur.tag} uid={uid} protect={protectTitle(cur.bg, true, camMove, (cur.b as { insert?: string }).insert)}
         compact={hasPlaque(cur.bg) || camMove === "face" || !!(cur.b as { insert?: string }).insert} upperCaption={upperCaption}
         frame={Math.round(t * fps)} fps={fps} opener={open0} elapsed={bt} /> :
-      <Headline protect={protectTitle(cur.bg, has("clay_depth"), camMove, (cur.b as { insert?: string }).insert)} cover={cover} b={cur.b} tag={cur.tag} bt={open0 ? bt + 1 : in3d ? bt + 0.16 : Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />}
+      <Headline protect={protectTitle(cur.bg, cutFix(), camMove, (cur.b as { insert?: string }).insert)} cover={cover} b={cur.b} tag={cur.tag} bt={open0 ? bt + 1 : in3d ? bt + 0.16 : Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />}
     {cur.b.pop ? <Pop s={cur.b.pop} bt={bt} /> : null}
     {cur.b.flash && !open0 && !impact && bt < 0.25 ? <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: 0.55 * (1 - bt / 0.25) }} /> : null}
   </div>;

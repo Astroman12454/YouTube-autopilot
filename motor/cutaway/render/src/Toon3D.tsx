@@ -14,7 +14,7 @@ import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
 import { coverage } from "./RayCoverage";
 import { sweep, SWEEP } from "./CutMotion";
 import { frameCast } from "./Framing";
-import { has } from "./upgrades";
+import { has, cutFix } from "./upgrades";
 import { installKitSets } from "./KitSets";
 import { initPhysics, usePhysics } from "./rapier3d";
 export { initPhysics };
@@ -3159,7 +3159,7 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
     const rot = (v: THREE.Vector3) => { const x = v.x - pivot.x, z = v.z - pivot.z; v.x = pivot.x + x * Math.cos(a) - z * Math.sin(a); v.z = pivot.z + x * Math.sin(a) + z * Math.cos(a); };
     rot(c.position); rot(look);
   };
-  if (move === "whip" && has("clay_depth")) yawAround(sweep(u).angle);
+  if (move === "whip" && cutFix()) yawAround(sweep(u).angle);
   else if (move === "orbit") yawAround(0.55 * (easeIO(u / q) - 0.5) * 2);
   else if (move === "spin") yawAround(-0.9 * easeOut(u / q) + 0.45);
   else if (move === "face" && !insert) {   // primer plano de la cara de Earl con gran angular (pieza camera closeup, 15-12-2026): la cara llena la pantalla
@@ -3178,14 +3178,14 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
     const dist = c.position.distanceTo(look); c.position.copy(look).addScaledVector(dir.normalize(), -dist * k);   // la distancia ANTES de mover (si no, 0 → negro)
   } else if (move === "push" && insert) { const k = 1 - 0.15 * easeIO(u / q), dist = c.position.distanceTo(look); c.position.copy(look).addScaledVector(dir.normalize(), -dist * k); }
   confine(c.position, room); c.lookAt(look);
-  if (move === "whip" && !has("clay_depth")) {   // latigazo al entrar: barrido rápido de 0,25 s que frena justo en el encuadre
+  if (move === "whip" && !cutFix()) {   // latigazo al entrar: barrido rápido de 0,25 s que frena justo en el encuadre
     const e = Math.min(1, u / 0.25); c.rotateY(0.55 * Math.pow(1 - e, 2));   // 0,55 rad: con 1,1 se veía solo una pared lisa (el QA lo leyó como fotogramas rotos)
   }
   if (move === "dutch") c.rotateZ(0.22 * Math.sin(Math.min(1, u / q) * Math.PI) * (u < q / 2 ? 1 : 1));
   c.updateProjectionMatrix(); c.updateMatrixWorld();
 }
 /** Desenfoque de barrido del latigazo (y del zoom de choque) en píxeles: solo los primeros instantes del beat. */
-export const moveBlur = (move: string | undefined, u: number) => (move === "whip" ? (has("clay_depth") ? sweep(u).blur : 5 * Math.max(0, 1 - u / 0.22)) : move === "crash" ? 6 * Math.max(0, 1 - u / 0.2) : 0);
+export const moveBlur = (move: string | undefined, u: number) => (move === "whip" ? (cutFix() ? sweep(u).blur : 5 * Math.max(0, 1 - u / 0.22)) : move === "crash" ? 6 * Math.max(0, 1 - u / 0.2) : 0);
 
 export const ON_TWOS = true;
 type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[] };
@@ -3194,7 +3194,7 @@ export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner
 const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
-  const fastSweep = has("clay_depth") && move === "whip" && bt < SWEEP;
+  const fastSweep = cutFix() && move === "whip" && bt < SWEEP;
   const onTwos = ON_TWOS && !has("smooth_30") && !fastSweep;
   const t = onTwos ? Math.floor(tRaw * 15 + 1e-4) / 15 : tRaw;
   const speech = useContext(SpeechCtx), speaker = useContext(SpeakerCtx);
@@ -3263,7 +3263,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       const {x, z} = actor.root.position;
       cast.push({X: x, Z: z});
     }
-    if (!insert && move !== "face" && (has("clay_depth") || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M);
+    if (!insert && move !== "face" && (cutFix() || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M);
     if (CAVITY) {
       const p = pRef.current ??= makePost(W * Q, H * Q);
       if (p.studio) {
@@ -3326,7 +3326,7 @@ export function checkAllSets(): { name: string; error: string }[] {
       }
       // Mantener el margen para los brazos y el tercio incluso al inicio del barrido.
       const checks: [string, number][] = [["track", 0], ["track", 1], ["track", 2]];
-      if (has("clay_depth")) checks.push(["whip", 0], ["whip", .10], ["whip", SWEEP]);
+      if (cutFix()) checks.push(["whip", 0], ["whip", .10], ["whip", SWEEP]);
       for (const fx of [0.25, 0.75]) for (let shot = 0; shot < SHOTS.length; shot++) for (const [motion, t] of checks) {
         const w = personWorld(name, fx, 0.33, t, shot);
         poseCamera(PCAM, camDef(name), t, fitPerson(name, 0.33).dy, shot);

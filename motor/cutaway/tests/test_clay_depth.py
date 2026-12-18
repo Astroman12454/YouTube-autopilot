@@ -127,4 +127,14 @@ for(const rows of [1,2,3,4]) for(const tag of [false,true]) for(const cover of [
 }
 """], cwd=RENDER,check=True)
     src = (RENDER / "src/InfoScene.tsx").read_text()
-    assert 'protectTitle(cur.bg, has("clay_depth")' in src and "...band" in src
+    assert 'protectTitle(cur.bg, cutFix()' in src and "...band" in src
+
+
+def test_cut_fixes_always_on_without_clay_look():
+    """18-12-2026: los arreglos de corte de Codex (barrido con el reparto en plano, corte en la palabra, titular protegido)
+    van siempre; el aspecto (materiales, luz, ojos, labios, titulares en relieve) sigue detrás de clay_depth."""
+    up = (RENDER / "src/upgrades.ts").read_text()
+    assert "export const cutFix = () => true" in up
+    toon = (RENDER / "src/Toon3D.tsx").read_text()
+    assert 'move === "whip" && cutFix()' in toon and "frameCast(c, cast, PERSON_M)" in toon
+    assert 'has("clay_depth") && move === "whip"' not in toon

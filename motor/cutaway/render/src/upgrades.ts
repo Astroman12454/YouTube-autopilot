@@ -10,3 +10,8 @@ export const setUpgrades = (u: string[] | null | undefined, frame = 0, fps = 30)
   if (ACTIVE.has("hook_30") && frame >= 0 && frame < fps) ACTIVE.add("smooth_30");
 };
 export const has = (name: string) => ACTIVE.has(name);
+/** Arreglos de montaje que Codex dejó dentro de clay_depth y que no cambian el aspecto aprobado (Luis, 18-12-2026: «sigue
+ *  mejorando el motor a partir de lo de Codex, que GitHub lo pueda usar»): corte en el fotograma exacto de la voz, corte seco
+ *  al cambiar de escenario 3D, barrido que mantiene al reparto en plano y titular protegido de los letreros. Siempre activos;
+ *  los materiales, la luz, los ojos, los labios y los titulares en relieve siguen en clay_depth hasta que Luis los apruebe. */
+export const cutFix = () => true;
