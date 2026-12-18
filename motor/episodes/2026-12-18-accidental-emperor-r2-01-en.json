@@ -1,0 +1,280 @@
+{
+ "episode_id": "2026-12-18-accidental-emperor-r2-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-18T13:00:00+01:00",
+ "title": "I Accidentally Ruled An Empire",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "captions_style": "word",
+ "frame": "rec",
+ "loop": true,
+ "experiment": "Rocco time-jumps with escalation humor, face closeups, and a reveal beat pause.",
+ "characters": [],
+ "sources": [],
+ "claims": [],
+ "exp": {
+  "opening": "list_promise",
+  "format": "story",
+  "ending": "loop",
+  "fact": "none",
+  "length": "medium",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "dread",
+  "topic": "alt_life",
+  "title": "i_statement",
+  "cast": "solo",
+  "upgrade": "impact_frame",
+  "camera": "closeup",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "word"
+ },
+ "metadata": {
+  "youtube_title": "I Accidentally Ruled An Empire",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "upgrades": [
+  "impact_frame"
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "3 ways Rocco accidentally ruled an empire.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_museum",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "3 WAYS ROCCO RULES",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_museum",
+      "cam": "face"
+     },
+     {
+      "head": "ACCIDENTAL EMPIRE",
+      "graphic": {
+       "type": "mission",
+       "text": "MISSION: RULE"
+      },
+      "bg": "toon_museum",
+      "cam": "orbit",
+      "on": "accidentally"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s2",
+   "narration": "In fourteen forty-two, Rocco sat on a throne just to tie his shoe.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_museum",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YEAR 1442 FANCY CHAIR",
+      "graphic": {
+       "type": "scan",
+       "text": "GOLDEN CHAIR",
+       "x": 0.5,
+       "y": 0.5,
+       "w": 300,
+       "h": 400,
+       "color": "red"
+      },
+      "bg": "toon_museum",
+      "cam": "dutch"
+     },
+     {
+      "head": "TIE HIS SHOE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_museum",
+      "cam": "track",
+      "on": "tie"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s3",
+   "narration": "The locals instantly crowned him king. By fourteen forty-five, he declared war.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_townsquare",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "CROWNED KING",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_townsquare",
+      "cam": "face"
+     },
+     {
+      "head": "DECLARED WAR",
+      "graphic": {
+       "type": "boss",
+       "name": "FRANCE",
+       "sub": "FINAL BOSS",
+       "hp": 1,
+       "drain": 0.2
+      },
+      "bg": "toon_townsquare",
+      "cam": "whip",
+      "on": "declared"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s4",
+   "narration": "He only wanted soup. By fourteen fifty, Rocco conquered Europe looking for a bathroom.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_diner",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ONLY WANTED SOUP",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_diner",
+      "cam": "track"
+     },
+     {
+      "head": "CONQUERED EUROPE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_townsquare",
+      "cam": "orbit",
+      "on": "fourteen"
+     },
+     {
+      "head": "SEARCHING BATHROOM",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "panic",
+       "x": 0.5
+      },
+      "bg": "toon_townsquare",
+      "cam": "vertigo",
+      "on": "looking"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s5",
+   "narration": "He tried to resign, but they promoted him to supreme galactic overlord.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_timesquare",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "TRIED TO RESIGN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_timesquare",
+      "cam": "dutch"
+     },
+     {
+      "head": "GALACTIC OVERLORD",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_timesquare",
+      "cam": "face",
+      "on": "promoted"
+     }
+    ]
+   },
+   "framing": true,
+   "reveal": true,
+   "pause_before": 0.6
+  },
+  {
+   "id": "s6",
+   "narration": "and that's why",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_museum",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THAT IS WHY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_museum",
+      "cam": "spin"
+     }
+    ]
+   },
+   "framing": true
+  }
+ ],
+ "written_by": "gemini/gemini-3.5-flash",
+ "prueba": true,
+ "idea": {
+  "key": "orynax/2026-12-15.json#5",
+  "title": "If 1,000 People Laughed When You Fell"
+ },
+ "fixes": "2026-12-18-accidental-emperor-01-en"
+}
