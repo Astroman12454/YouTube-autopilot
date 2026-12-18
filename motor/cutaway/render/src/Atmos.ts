@@ -34,10 +34,11 @@ type Saved = {
   grounds: { m: THREE.MeshToonMaterial | THREE.MeshStandardMaterial; c: THREE.Color }[];
   fog: THREE.Color | null;
   glass: { m: THREE.MeshBasicMaterial; c: THREE.Color; o: number }[];
+  lit: { m: THREE.MeshStandardMaterial; e: THREE.Color; k: number }[];
 };
 function save(s: THREE.Scene): Saved {
   if (s.userData.atmos) return s.userData.atmos as Saved;
-  const sv: Saved = { lights: [], domes: [], clouds: [], grounds: [], glass: [], fog: s.fog ? (s.fog as THREE.Fog).color.clone() : null };
+  const sv: Saved = { lights: [], domes: [], clouds: [], grounds: [], glass: [], lit: [], fog: s.fog ? (s.fog as THREE.Fog).color.clone() : null };
   s.children.forEach((o) => {
     if (o instanceof THREE.HemisphereLight) sv.lights.push({ l: o, i: o.intensity, c: o.color.clone(), g: o.groundColor.clone() });
     else if (o instanceof THREE.DirectionalLight || o instanceof THREE.AmbientLight) sv.lights.push({ l: o, i: o.intensity, c: o.color.clone(), p: o.position.clone() });
@@ -46,6 +47,8 @@ function save(s: THREE.Scene): Saved {
     if (o.userData.ground !== undefined) { const m = (o as THREE.Mesh).material as THREE.MeshToonMaterial; if (m?.color) sv.grounds.push({ m, c: m.color.clone() }); }
   });
   s.traverse((o) => { if (o.userData.glass) { const m = (o as THREE.Mesh).material as THREE.MeshBasicMaterial; if (m?.color && !sv.glass.some((g) => g.m === m)) sv.glass.push({ m, c: m.color.clone(), o: m.opacity }); } });
+  s.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
+    if (m && !Array.isArray(m) && m.userData?.nightLit && m.emissive && !sv.lit.some((x) => x.m === m)) sv.lit.push({ m, e: m.emissive.clone(), k: m.emissiveIntensity }); });
   s.userData.atmos = sv; return sv;
 }
 
@@ -84,6 +87,7 @@ export function buildAtmos() {
     sv.clouds.forEach((o) => (o.visible = true));
     sv.grounds.forEach(({ m, c }) => m.color.copy(c));
     sv.glass.forEach(({ m, c, o }) => { m.color.copy(c); m.opacity = o; });
+    sv.lit.forEach(({ m, e, k }) => { m.emissive.copy(e); m.emissiveIntensity = k; });
     if (s.fog && sv.fog) (s.fog as THREE.Fog).color.copy(sv.fog);
     if (!stars.parent) s.add(stars);
     if (!dome.parent) s.add(dome);
@@ -107,7 +111,7 @@ export function buildAtmos() {
       if (!w || w === "wind") { sky = "sunset"; fog = 0xf2b38c; } }
     if (tod === "night") { tint(indoor ? 0xffe2b8 : 0x5a6aa0, 0x1c2030, indoor ? 0xffd9a0 : 0xa8bcff, indoor ? 0.5 : 0.42, indoor ? 0.7 : 0.5);
       sky = "night"; fog = 0x18213a;
-      if (!indoor) sv.glass.forEach(({ m }) => { m.color.setHex(0xffcf6e); m.opacity = 0.85; });   // ventanas encendidas
+      if (!indoor) { sv.glass.forEach(({ m }) => { m.color.setHex(0xffcf6e); m.opacity = 0.85; }); sv.lit.forEach(({ m }) => { m.emissive.setHex(0xffc25a); m.emissiveIntensity = 1.1; }); }   // ventanas encendidas
       stars.visible = !indoor && w !== "storm" && w !== "rain"; }
     if (w === "storm") { const f = flash(t); if (f > 0) scale(1 + 1.6 * f); }
     if (sky) { domeM.map = skies()[sky]; domeM.needsUpdate = true; dome.visible = true; sv.clouds.forEach((o) => (o.visible = sky === "sunset")); }

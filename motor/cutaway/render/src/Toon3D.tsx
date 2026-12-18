@@ -44,6 +44,9 @@ const mats = new Map<string, THREE.Material>();
 const T = (c: number, emissive = 0) => { const k = `${c}-${emissive}`; if (!mats.has(k)) mats.set(k, LOOK === "clay"
   ? new THREE.MeshStandardMaterial({ color: mute(c), roughness: 0.62, metalness: 0, emissive: emissive ? c : 0x000000, emissiveIntensity: emissive })
   : new THREE.MeshToonMaterial({ color: c, gradientMap: grad(), emissive: emissive ? c : 0x000000, emissiveIntensity: emissive })); return mats.get(k)!; };
+/** Cristal de las ventanas de las casas: material propio (no el compartido del color) para que de noche se encienda solo él (Atmos.ts). */
+let WINM: THREE.Material | null = null;
+const WIN = () => { if (!WINM) { WINM = (T(0x9fd8ff) as THREE.Material).clone(); WINM.userData.nightLit = true; } return WINM; };
 const OUTS = new Map<number, THREE.Material>(), OUTSET = new Set<THREE.Material>();
 const OUT = (w: number) => {
   if (!OUTS.has(w)) {
@@ -147,11 +150,11 @@ class Kit {
     this.mesh(rg, roof, 0, 1.78, 0, 0.03, g);
     const gab = new THREE.Shape(); gab.moveTo(-1.3, 0); gab.lineTo(0, 1.02); gab.lineTo(1.3, 0); gab.lineTo(-1.3, 0);
     this.mesh(new THREE.ShapeGeometry(gab), wall, 0, 1.8, 1.11, 0, g);                      // hastial
-    this.box(0.3, 0.3, 0.05, 0x9fd8ff, 0, 2.2, 1.12, 0.12, g);                               // ventanuco del desván
+    this.box(0.3, 0.3, 0.05, 0x9fd8ff, 0, 2.2, 1.12, 0.12, g).material = WIN();                               // ventanuco del desván
     this.box(0.56, 0.98, 0.08, 0x8a4a2a, 0.0, 0.6, 1.12, 0.04, g); this.ball(0.035, 0xf2c84a, 0.17, 0.58, 1.17, g);
     this.box(0.7, 0.06, 0.12, 0xffffff, 0, 1.12, 1.14, 0.02, g);                              // dintel
     [-0.82, 0.82].forEach((wx) => {
-      this.box(0.62, 0.56, 0.06, 0xffffff, wx, 1.12, 1.12, 0.03, g); this.box(0.5, 0.44, 0.07, 0x9fd8ff, wx, 1.12, 1.13, 0.03, g);
+      this.box(0.62, 0.56, 0.06, 0xffffff, wx, 1.12, 1.12, 0.03, g); this.box(0.5, 0.44, 0.07, 0x9fd8ff, wx, 1.12, 1.13, 0.03, g).material = WIN();
       this.box(0.03, 0.44, 0.08, 0xffffff, wx, 1.12, 1.14, 0.01, g); this.box(0.5, 0.03, 0.08, 0xffffff, wx, 1.12, 1.14, 0.01, g);
       [-0.36, 0.36].forEach((sx) => this.box(0.12, 0.56, 0.05, shade(roof, 0.9), wx + sx, 1.12, 1.13, 0.02, g));   // contraventanas
       this.box(0.66, 0.2, 0.18, 0x8a5a32, wx, 0.76, 1.2, 0.03, g); [-0.2, 0, 0.2].forEach((fx, j) => this.ball(0.07, [0xff6a8a, 0xffd23a, 0xff8ad6][j], wx + fx, 0.9, 1.22, g));
