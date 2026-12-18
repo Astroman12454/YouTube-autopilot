@@ -1,0 +1,13 @@
+{"ts": "2026-12-18T13:43:30", "event": "episode_valid", "episode": "2026-12-18-failed-lives-rocco-r3-01-en", "scenes": 5, "words": 70}
+{"ts": "2026-12-18T13:43:30", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-18T13:43:38", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-18T13:43:38", "event": "voice_pauses", "before_s": 20.73, "after_s": 19.36, "removed_s": 1.37, "longest_gap_s": 0.17}
+{"ts": "2026-12-18T13:43:38", "event": "voice_paced", "raw_s": 20.73, "tight_s": 19.36, "tempo": 1.0, "wps": 3.62}
+{"ts": "2026-12-18T13:43:47", "event": "subtitles_forced", "match": 1.0, "words": 70}
+{"ts": "2026-12-18T13:43:47", "event": "voice_acted", "duration_s": 19.86}
+{"ts": "2026-12-18T13:43:47", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-18T13:43:47", "event": "timeline", "method": "forced", "duration_s": 20.83, "cuts": [2.77, 8.27, 13.03, 19.2]}
+{"ts": "2026-12-18T13:43:47", "event": "sfx_done", "cam_sfx": false, "punch_sfx": true}
+{"ts": "2026-12-18T13:43:47", "event": "payoff", "at": [19.2]}
+{"ts": "2026-12-18T13:51:30", "event": "render_done", "seconds": 463.1}
+{"ts": "2026-12-18T13:52:15", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 67.3, "local_moving_pct": 67.3, "dead_pct": 32.7, "longest_dead_s": 0.17, "moving_area_pct": 10.5, "composition_change_s": 2.08, "hard_cuts": 8}, "duration_s": 20.83, "lufs": -14.2, "size_mb": 6.0}
