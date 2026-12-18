@@ -72,6 +72,41 @@
       "orynax"
     ],
     "buffer_limit": 10,
-    "test_note": "Encargo de Luis (14-12-2026): pruebas solo IG + TikTok a estas horas (Madrid), igual que Earl."
+    "test_note": "Encargo de Luis (14-12-2026): pruebas solo IG + TikTok a estas horas (Madrid), igual que Earl.",
+    "family_approved": false,
+    "family": {
+      "note": "Familia de Rocco, de mapaches (Luis, 18-12-2026: «dale mapache»). Aspecto pendiente de que Luis lo vea y lo apruebe (family_approved). Las mascotas (perro y gato) no hablan.",
+      "dad": {
+        "name": "Big Rocco",
+        "voice": "Algenib",
+        "style": "Gruff old raccoon dad, gravelly and deadpan, proud of dumpster finds, short unimpressed sentences."
+      },
+      "mom": {
+        "name": "Rhonda",
+        "voice": "Sulafat",
+        "style": "Warm, fussy raccoon mom, sweet but passive-aggressive, always worried, fast and bright American delivery."
+      },
+      "brother": {
+        "name": "Ricky",
+        "voice": "Fenrir",
+        "style": "Hyped little raccoon brother, chaotic energy, loud and excited like a streamer."
+      },
+      "sister": {
+        "name": "Rosie",
+        "voice": "Leda",
+        "style": "Sarcastic raccoon teen sister, dry and quick, eye-roll delivery."
+      },
+      "girlfriend": {
+        "name": "Roxy",
+        "voice": "Aoede",
+        "style": "Confident raccoon girlfriend, playful and sharp, teasing Rocco with a smile."
+      },
+      "dog": {
+        "name": "Biscuit"
+      },
+      "cat": {
+        "name": "Mr. Whiskers"
+      }
+    }
   }
 }
