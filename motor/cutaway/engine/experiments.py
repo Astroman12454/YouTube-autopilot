@@ -62,9 +62,12 @@ def _cast_errors(ep: dict, cast: str) -> list[str]:
     errs: list[str] = []
     sc = ep.get("scenes") or []
     spk = [s for s in sc if s.get("speaker") == "secondary"]
-    bad = [s.get("id") for s in sc if s.get("speaker") not in (None, "main", "secondary")]
+    from .validate import FAMILY_PEOPLE
+    bad = [s.get("id") for s in sc if s.get("speaker") not in (None, "main", "secondary", *FAMILY_PEOPLE)]
     if bad:
-        errs.append(f"speaker: solo «main» o «secondary» (escenas {bad})")
+        errs.append(f"speaker: «main», «secondary» o alguien de la familia {sorted(FAMILY_PEOPLE)} (escenas {bad})")
+    if cast == "solo" and any(s.get("speaker") in FAMILY_PEOPLE for s in sc):
+        errs.append("exp.cast solo: la familia puede salir pero no hablar (solo habla el personaje del canal)")
     beats = [(s, b) for s in sc for b in ((s.get("visual") or {}).get("beats") or [])]
     def mascots(b: dict) -> list[dict]:
         g = b.get("graphic")

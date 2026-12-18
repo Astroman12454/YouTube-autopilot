@@ -872,6 +872,9 @@ def _common(v: dict, where: str, errs: list[str]) -> None:
 FLAT_OBJECTS = {"fire_river", "rocket", "shark", "gull"}
 
 
+FAMILY_PEOPLE = {"dad", "mom", "brother", "sister", "girlfriend"}   # familia de Toon3D.tsx (FAMILY; 18-12-2026)
+FAMILY_PETS = {"dog", "cat"}   # mascotas de Toon3D.tsx (PETS): salen pero no hablan
+FAMILY_WHO = FAMILY_PEOPLE | FAMILY_PETS
 SECONDARIES = {"gary"}   # personajes secundarios construidos en Toon3D.tsx (cast: secondary, 14-12-2026; channel.json → humor.secondary.character)
 NARRATORS = {"earl", "rocco"}   # personajes de humor construidos en Toon3D.tsx (motor común; cada canal elige el suyo en channel.json → humor.narrator)
 
@@ -892,6 +895,43 @@ def _channel_humor_rules(ep: dict, errs: list[str], ch: dict | None = None) -> N
     sec = ((ch.get("humor") or {}).get("secondary") or {})
     if sec and (sec.get("character") not in SECONDARIES or not sec.get("voice")):
         errs.append(f"channel.json: humor.secondary necesita character construido ({sorted(SECONDARIES)}) y voice")
+
+
+def _family_rules(ep: dict, errs: list[str], ch: dict | None = None) -> None:
+    """Familia y mascotas (Luis, 18-12-2026: «su padre, su madre, hermano y hermana, novia, un perrete y un gato … cuando sea
+    necesario»). Salen en el hueco del secundario (uno por beat, solo en 3D) y solo con el aspecto aprobado por Luis
+    (channel.json → humor.family_approved); hablan con speaker = su nombre y la voz de humor.family; las mascotas no hablan."""
+    if ep.get("format") != "humor":
+        return
+    beats = [(s, b) for s in ep.get("scenes") or [] for b in ((s.get("visual") or {}).get("beats") or [])]
+    def masc(b: dict) -> list[dict]:
+        g = b.get("graphic")
+        return [x for x in (g if isinstance(g, list) else [g] if g else []) if isinstance(x, dict) and x.get("type") == "mascot"]
+    used = {m.get("who") for _, b in beats for m in masc(b)} & FAMILY_WHO
+    spk = {s.get("speaker") for s in ep.get("scenes") or []} & (FAMILY_WHO | {"dog", "cat"})
+    if not used and not spk:
+        return
+    if ch is None:
+        try:
+            ch = json.loads((Path(__file__).resolve().parents[2] / "channel.json").read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            ch = {}
+    h = ch.get("humor") or {}
+    if not h.get("family_approved"):
+        errs.append(f"familia {sorted(used | spk)}: falta que Luis apruebe su aspecto (channel.json → humor.family_approved)")
+    for w in sorted(spk & FAMILY_PETS):
+        errs.append(f"speaker {w}: las mascotas no hablan (salen y reaccionan)")
+    for w in sorted(spk & FAMILY_PEOPLE):
+        if not ((h.get("family") or {}).get(w) or {}).get("voice"):
+            errs.append(f"speaker {w}: sin voz en channel.json → humor.family.{w}.voice")
+        if not any(m.get("who") == w for s in ep["scenes"] if s.get("speaker") == w for b in ((s.get("visual") or {}).get("beats") or []) for m in masc(b)):
+            errs.append(f"speaker {w}: la escena que dice tiene que enseñarlo (mascota who «{w}»)")
+    for s, b in beats:
+        two = [m.get("who") for m in masc(b) if m.get("who") in FAMILY_WHO | {"secondary"}]
+        if len(two) > 1:
+            errs.append(f"escena {s.get('id')}: solo cabe un acompañante por beat ({two})")
+        if two and not str(b.get("bg") or (s.get("visual") or {}).get("bg") or "").startswith("toon_"):
+            errs.append(f"escena {s.get('id')}: la familia y las mascotas solo existen en 3D (fondo toon_)")
 
 
 def _toon_rules(ep: dict, errs: list[str]) -> None:
@@ -955,7 +995,7 @@ def _opening_errors(ep: dict) -> list[str]:
         errs.append("arranque: falta un titular legible desde el fotograma 0 (head o hi)")
     g = b.get("graphic")
     hero = next((x for x in (g if isinstance(g, list) else [g]) if isinstance(x, dict)
-                 and x.get("type") == "mascot" and x.get("who") != "secondary"
+                 and x.get("type") == "mascot" and x.get("who") not in FAMILY_WHO | {"secondary"}
                  and (x.get("look") == "3d" or (x.get("who") in NARRATORS and x.get("look") != "2d"))), None)
     if not hero:
         errs.append("arranque: falta el protagonista (mascot con look 3d)")
@@ -1014,6 +1054,7 @@ def validate(ep: dict) -> list[str]:
     _cam_rules(ep, errs)
     _toon_rules(ep, errs)
     _channel_humor_rules(ep, errs)
+    _family_rules(ep, errs)
     _humor_rules(ep, errs)
     errs.extend(_exp.check(ep))
     ups = ep.get("upgrades", [])

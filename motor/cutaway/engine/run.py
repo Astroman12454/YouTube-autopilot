@@ -70,11 +70,23 @@ def narration_text(ep: dict) -> str:
     return bleep.clean(" ".join(s["narration"].strip() for s in ep["scenes"]))
 
 
+def family() -> dict:
+    """Familia y mascotas del canal (channel.json → humor.family: {who: {name, voice, style}}; 18-12-2026)."""
+    return (channel().get("humor") or {}).get("family") or {}
+
+
+def other_voice(who: str) -> dict:
+    """Voz de quien no es el narrador: el secundario o alguien de la familia."""
+    return secondary() if who == "secondary" else (family().get(who) or {})
+
+
 def speaker_runs(ep: dict) -> list[tuple[str, list[dict]]]:
-    """Tramos seguidos de escenas con la misma voz: [("main"|"secondary", escenas), …] (cast: secondary, 14-12-2026)."""
+    """Tramos seguidos de escenas con la misma voz: [("main"|"secondary"|familia, escenas), …] (cast: secondary, 14-12-2026;
+    familia, 18-12-2026)."""
     runs: list[tuple[str, list[dict]]] = []
     for s in ep["scenes"]:
-        who = "secondary" if s.get("speaker") == "secondary" else "main"
+        sp = s.get("speaker")
+        who = sp if sp and sp != "main" else "main"
         if runs and runs[-1][0] == who:
             runs[-1][1].append(s)
         else:
@@ -106,17 +118,19 @@ def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, s
     from video_engine import voice
 
     runs = speaker_runs(ep)
-    if ep.get("format") == "humor" and any(w == "secondary" for w, _ in runs) and mode != "silence":
-        # diálogo: cada tramo con su voz (el secundario con la suya y su estilo) y se pegan con una pausa corta de cambio de turno
+    if ep.get("format") == "humor" and any(w != "main" for w, _ in runs) and mode != "silence":
+        # diálogo: cada tramo con su voz (el secundario o la familia con la suya y su estilo) y se pegan con una pausa corta de cambio de turno
+        for w in {w for w, _ in runs if w != "main"}:
+            if not other_voice(w).get("voice"):
+                raise RuntimeError(f"speaker {w}: este canal no le tiene voz (channel.json → humor.secondary / humor.family.{w})")
         sec = secondary()
-        if not sec.get("voice"):
-            raise RuntimeError("cast secondary: este canal no tiene personaje secundario (channel.json → humor.secondary)")
         def turns() -> tuple[list[Path], list[str]]:
             ps, es = [], []
             for i, (who, scs) in enumerate(runs):
                 sub = {**ep, "scenes": [{**s, "speaker": None} for s in scs]}   # un tramo = una sola voz
-                if who == "secondary":
-                    sub["voice"] = {**(ep.get("voice") or {}), "name": sec["voice"], "style": sec.get("style") or HUMOR_STYLE}
+                if who != "main":
+                    ov = other_voice(who)
+                    sub["voice"] = {**(ep.get("voice") or {}), "name": ov["voice"], "style": ov.get("style") or HUMOR_STYLE}
                 p, eng = synthesize(sub, dest.with_name(f"{dest.stem}_t{i:02d}.wav"), mode, log)
                 ps.append(p); es.append(eng)
             return ps, es
@@ -137,7 +151,7 @@ def synthesize(ep: dict, dest: Path, mode: str, log: RunLogger) -> tuple[Path, s
         chain = "".join(f"[{i}:a]aresample=24000,aformat=channel_layouts=mono,apad=pad_dur={gap if i < len(parts) - 1 else 0}[a{i}];" for i in range(len(parts)))
         chain += "".join(f"[a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=0:a=1[out]"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", chain, "-map", "[out]", str(dest)], check=True)
-        log.log("voice_dialogue", turns=len(parts), secondary_voice=sec["voice"])
+        log.log("voice_dialogue", turns=len(parts), voices={w: other_voice(w).get("voice") for w, _ in runs if w != "main"}, secondary_voice=sec.get("voice"))
         return dest, engines.pop()
 
     cfg = copy.deepcopy(load_config())
