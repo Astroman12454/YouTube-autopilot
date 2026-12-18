@@ -1,0 +1,11 @@
+{"ts": "2026-12-18T20:06:32", "event": "episode_valid", "episode": "2026-12-18-office-party-copier-01-en", "scenes": 5, "words": 46}
+{"ts": "2026-12-18T20:06:32", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-18T20:06:40", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-18T20:06:40", "event": "voice_pauses", "before_s": 19.07, "after_s": 17.81, "removed_s": 1.26, "longest_gap_s": 0.19}
+{"ts": "2026-12-18T20:06:40", "event": "voice_paced", "raw_s": 19.07, "tight_s": 17.81, "tempo": 1.1, "wps": 2.84}
+{"ts": "2026-12-18T20:06:46", "event": "subtitles_forced", "match": 0.978, "words": 46}
+{"ts": "2026-12-18T20:06:46", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-18T20:06:46", "event": "timeline", "method": "forced", "duration_s": 17.1, "cuts": [2.7, 6.5, 10.33, 13.47]}
+{"ts": "2026-12-18T20:06:47", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-18T20:22:05", "event": "render_done", "seconds": 918.2}
+{"ts": "2026-12-18T20:23:28", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 100.0, "local_moving_pct": 100.0, "dead_pct": 0.0, "longest_dead_s": 0.0, "moving_area_pct": 38.1, "composition_change_s": 1.9, "hard_cuts": 2}, "duration_s": 17.1, "lufs": -14.0, "size_mb": 15.5}

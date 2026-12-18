@@ -1,0 +1,84 @@
+{
+  "episode_id": "2026-12-18-office-party-copier-01-en",
+  "title": "POV: You Got Hammered At The Office Holiday Party",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.978,
+  "duration_s": 17.1,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.7
+    },
+    {
+      "id": "s2",
+      "start_s": 2.7,
+      "seconds": 3.8
+    },
+    {
+      "id": "s3",
+      "start_s": 6.5,
+      "seconds": 3.83
+    },
+    {
+      "id": "s4",
+      "start_s": 10.33,
+      "seconds": 3.13
+    },
+    {
+      "id": "s5",
+      "start_s": 13.47,
+      "seconds": 3.63
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf",
+      "title": "The Henry Ford: Light and Static: The Origins of the Xerox Copy",
+      "url": "https://www.thehenryford.org/collections/explore/articles/xerox"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "produced the first xerographic copy on October 22, 1938",
+      "source_ids": [
+        "hf"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "POV: You Got Hammered At The Office Holiday Party",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.25,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 100.0,
+      "local_moving_pct": 100.0,
+      "dead_pct": 0.0,
+      "longest_dead_s": 0.0,
+      "moving_area_pct": 38.1,
+      "composition_change_s": 1.9,
+      "hard_cuts": 2
+    },
+    "duration_s": 17.1,
+    "lufs": -14.0,
+    "size_mb": 15.5
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 75.0,
+    "median_offset_ms": 76
+  }
+}
