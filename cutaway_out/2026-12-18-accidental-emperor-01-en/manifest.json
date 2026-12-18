@@ -1,0 +1,75 @@
+{
+  "episode_id": "2026-12-18-accidental-emperor-01-en",
+  "title": "I Accidentally Ruled An Empire",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.951,
+  "duration_s": 21.5,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.8
+    },
+    {
+      "id": "s2",
+      "start_s": 2.8,
+      "seconds": 3.2
+    },
+    {
+      "id": "s3",
+      "start_s": 6.0,
+      "seconds": 4.43
+    },
+    {
+      "id": "s4",
+      "start_s": 10.43,
+      "seconds": 5.3
+    },
+    {
+      "id": "s5",
+      "start_s": 15.73,
+      "seconds": 4.03
+    },
+    {
+      "id": "s6",
+      "start_s": 19.77,
+      "seconds": 1.73
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "I Accidentally Ruled An Empire",
+    "hashtags": [
+      "#Comedy",
+      "#Animation"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 0.98,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 74.4,
+      "local_moving_pct": 74.4,
+      "dead_pct": 25.6,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 19.1,
+      "composition_change_s": 1.26,
+      "hard_cuts": 8
+    },
+    "duration_s": 21.5,
+    "lufs": -14.1,
+    "size_mb": 7.8
+  },
+  "audio_sync": {
+    "cuts": 5,
+    "on_beat_pct": 80.0,
+    "median_offset_ms": 67
+  }
+}

@@ -1,0 +1,13 @@
+{"ts": "2026-12-18T11:00:15", "event": "episode_valid", "episode": "2026-12-18-accidental-emperor-01-en", "scenes": 6, "words": 61}
+{"ts": "2026-12-18T11:00:15", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-18T11:00:23", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-18T11:00:23", "event": "voice_pauses", "before_s": 20.63, "after_s": 19.96, "removed_s": 0.67, "longest_gap_s": 0.15}
+{"ts": "2026-12-18T11:00:23", "event": "voice_paced", "raw_s": 20.63, "tight_s": 19.96, "tempo": 1.014, "wps": 3.06}
+{"ts": "2026-12-18T11:00:32", "event": "subtitles_forced", "match": 0.951, "words": 61}
+{"ts": "2026-12-18T11:00:32", "event": "voice_acted", "duration_s": 20.54}
+{"ts": "2026-12-18T11:00:32", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-18T11:00:32", "event": "timeline", "method": "forced", "duration_s": 21.5, "cuts": [2.8, 6.0, 10.43, 15.73, 19.77]}
+{"ts": "2026-12-18T11:00:33", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-18T11:00:33", "event": "payoff", "at": [15.73]}
+{"ts": "2026-12-18T11:12:25", "event": "render_done", "seconds": 712.1}
+{"ts": "2026-12-18T11:13:20", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 74.4, "local_moving_pct": 74.4, "dead_pct": 25.6, "longest_dead_s": 0.03, "moving_area_pct": 19.1, "composition_change_s": 1.26, "hard_cuts": 8}, "duration_s": 21.5, "lufs": -14.1, "size_mb": 7.8}
