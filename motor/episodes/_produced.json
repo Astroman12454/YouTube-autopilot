@@ -559,8 +559,28 @@
     },
     {
       "id": "2026-12-18-hammered-wedding-01-en",
-      "status": "queued",
-      "title": "POV: You Got Hammered At A Wedding"
+      "status": "scheduled",
+      "title": "POV: You Got Hammered At A Wedding",
+      "render_run": 50323826831,
+      "render": {
+        "qa": "passed",
+        "duration_s": 16.07,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 100.0
+      },
+      "scheduled_at": "2026-12-18T18:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-18T16:59:28.000Z",
+        "publish_run": 50323826831
+      },
+      "note": "Producción automática (GitHub) 18:00. QA superado (16.07 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     },
     {
       "id": "2026-12-18-whispering-empire-01-en",
