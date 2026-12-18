@@ -1,0 +1,84 @@
+{
+  "episode_id": "2026-12-18-hammered-wedding-01-en",
+  "title": "POV: You Got Hammered At A Wedding",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 16.07,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.17
+    },
+    {
+      "id": "s2",
+      "start_s": 2.17,
+      "seconds": 3.1
+    },
+    {
+      "id": "s3",
+      "start_s": 5.27,
+      "seconds": 3.7
+    },
+    {
+      "id": "s4",
+      "start_s": 8.97,
+      "seconds": 3.7
+    },
+    {
+      "id": "s5",
+      "start_s": 12.67,
+      "seconds": 3.4
+    }
+  ],
+  "sources": [
+    {
+      "id": "mf",
+      "title": "Mental Floss: Bizarre Origins of 8 Wedding Traditions",
+      "url": "https://www.mentalfloss.com/culture/weddings/bizarre-origins-8-wedding-traditions"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "it was decided that for modesty’s sake the bride could toss her bouquet as a diversion as she made her getaway",
+      "source_ids": [
+        "mf"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "POV: You Got Hammered At A Wedding",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.28,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 94.4,
+      "local_moving_pct": 94.2,
+      "dead_pct": 5.6,
+      "longest_dead_s": 0.23,
+      "moving_area_pct": 25.1,
+      "composition_change_s": 2.67,
+      "hard_cuts": 3
+    },
+    "duration_s": 16.07,
+    "lufs": -14.0,
+    "size_mb": 11.5
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 54
+  }
+}

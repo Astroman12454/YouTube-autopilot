@@ -1,0 +1,11 @@
+{"ts": "2026-12-18T15:22:08", "event": "episode_valid", "episode": "2026-12-18-hammered-wedding-01-en", "scenes": 5, "words": 47}
+{"ts": "2026-12-18T15:22:08", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-18T15:22:16", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-18T15:22:16", "event": "voice_pauses", "before_s": 17.68, "after_s": 16.2, "removed_s": 1.49, "longest_gap_s": 0.16}
+{"ts": "2026-12-18T15:22:16", "event": "voice_paced", "raw_s": 17.68, "tight_s": 16.2, "tempo": 1.068, "wps": 3.1}
+{"ts": "2026-12-18T15:22:23", "event": "subtitles_forced", "match": 1.0, "words": 47}
+{"ts": "2026-12-18T15:22:23", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-18T15:22:23", "event": "timeline", "method": "forced", "duration_s": 16.07, "cuts": [2.17, 5.27, 8.97, 12.67]}
+{"ts": "2026-12-18T15:22:23", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-18T15:32:15", "event": "render_done", "seconds": 591.5}
+{"ts": "2026-12-18T15:33:14", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 94.4, "local_moving_pct": 94.2, "dead_pct": 5.6, "longest_dead_s": 0.23, "moving_area_pct": 25.1, "composition_change_s": 2.67, "hard_cuts": 3}, "duration_s": 16.07, "lufs": -14.0, "size_mb": 11.5}
