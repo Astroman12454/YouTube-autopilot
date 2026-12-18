@@ -10,7 +10,7 @@ export type Burst = "confetti" | "dust" | "sparks";
 export const BURST_S = 0.7;
 
 export const burstFor = (pose: string | undefined, shake: boolean): Burst | null =>
-  pose === "cheer" ? "confetti" : pose === "point" ? "sparks" : pose === "panic" || pose === "recoil" || pose === "facepalm" || shake ? "dust" : null;
+  pose === "cheer" || pose === "dance" ? "confetti" : pose === "point" ? "sparks" : pose === "panic" || pose === "fall" || pose === "recoil" || pose === "facepalm" || shake ? "dust" : null;
 
 const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const COLORS = [0xffd23a, 0xff4d6d, 0x3ad1ff, 0x7cff6b, 0xffffff, 0xff9a1a];

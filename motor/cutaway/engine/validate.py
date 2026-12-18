@@ -1087,8 +1087,8 @@ def _opening_errors(ep: dict) -> list[str]:
                  and (x.get("look") == "3d" or (x.get("who") in NARRATORS and x.get("look") != "2d"))), None)
     if not hero:
         errs.append("arranque: falta el protagonista (mascot con look 3d)")
-    elif hero.get("pose") not in {"panic", "run", "point", "cheer", "shrug", "facepalm", "wave", "recoil", "plead"}:
-        errs.append("arranque: empieza en plena acción (panic, run, point, cheer, shrug, facepalm, wave, recoil o plead)")
+    elif hero.get("pose") not in {"panic", "run", "point", "cheer", "shrug", "facepalm", "wave", "recoil", "plead", "jump", "fall"}:
+        errs.append("arranque: empieza en plena acción (panic, run, point, cheer, shrug, facepalm, wave, recoil, plead, jump o fall)")
     return errs
 
 

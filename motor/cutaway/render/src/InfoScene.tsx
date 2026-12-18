@@ -25,6 +25,7 @@ export const CAST2 = ["secondary", "dad", "mom", "brother", "sister", "girlfrien
 // Reacciones de fondo (18-12-2026): si el guion no da pose al acompañante (familia, Gary, mascotas), reacciona solo al gesto del
 // protagonista, un cuarto de segundo después (el tiempo de la reacción en los dibujos): se asusta con él, se tapa la cara, celebra…
 const REACT: Record<string, [string, string]> = {
+  fall: ["recoil", "shock"], jump: ["cheer", "happy"], dance: ["dance", "happy"],
   panic: ["recoil", "shock"], recoil: ["facepalm", "smug"], cheer: ["cheer", "happy"], point: ["look", "smug"], facepalm: ["shrug", "smug"],
   shrug: ["facepalm", "angry"], plead: ["cross_arms", "smug"], run: ["panic", "shock"], think: ["look", "smug"], wave: ["wave", "happy"],
 };

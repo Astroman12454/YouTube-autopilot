@@ -82,7 +82,7 @@ def rimshot(seed: int) -> np.ndarray:
 
 
 KIND = {"panic": honk, "scared": honk, "recoil": scratch, "shock": scratch, "facepalm": slide_down, "sad": slide_down,
-        "cheer": ding, "happy": ding, "point": boing, "smug": boing}
+        "fall": slide_down, "jump": boing, "dance": ding, "cheer": ding, "happy": ding, "point": boing, "smug": boing}
 
 
 def _hero(b: dict) -> dict:

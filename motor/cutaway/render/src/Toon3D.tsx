@@ -2592,8 +2592,35 @@ export type Person3D = { fx: number; pose: string; mood: string; prop?: string; 
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
   recoil: [71, 48, 85, 40, -17, 0], plead: [33, 86, 33, 86, 12, 0], look: [8, 10, 31, 75, -16, 0],
   stand: [8, 10, 8, 10, 0, 0], talk: [20, 60, -10, 5, 0, 0], point: [10, 15, 160, 10, -6, 0], think: [25, 120, 10, 20, -10, 0], shrug: [60, 110, 60, 110, 8, 0],
+  jump: [165, 10, 165, 10, -8, 0], fall: [125, 40, 125, 40, 12, 0], dance: [135, 95, 40, 70, -10, 0],
   panic: [150, 30, 150, 30, 0, 6], cheer: [165, 10, 165, 10, -8, 0], facepalm: [10, 15, 120, 130, 14, 0], cross_arms: [60, 120, 60, 120, 0, 0], wave: [8, 10, 150, -40, 0, 0],
 };
+/** Poses de cuerpo entero de dibujos animados (18-12-2026): `jump` (salto con impulso, en bucle de 1 s), `fall` (resbalón: cae de lado
+ *  y patalea en el suelo) y `dance` (baile de celebración). Las usan todos los humanos 3D (Earl, Rocco, Gary, la familia); los brazos
+ *  salen de RIG y aquí se mueven el cuerpo y las piernas. Con cualquier otra pose deja el cuerpo derecho. */
+export const BIG_POSES = ["jump", "fall", "dance"] as const;
+type Leg = { hip: THREE.Object3D; knee: THREE.Object3D };
+function bigPose(pose: string, bt: number, t: number, body: THREE.Object3D, torso: THREE.Object3D, L: Leg, R: Leg, X = 0) {
+  body.rotation.x = 0; body.rotation.z = 0; torso.rotation.y = 0;
+  if (pose === "jump") {
+    const u = (bt % 1.0) / 1.0;
+    if (u < 0.18) { const c = Math.sin((u / 0.18) * Math.PI); body.position.y = -0.07 * c; L.hip.rotation.x = R.hip.rotation.x = -0.45 * c; L.knee.rotation.x = R.knee.rotation.x = 0.9 * c; }
+    else if (u < 0.78) { const a = (u - 0.18) / 0.6, tuck = Math.sin(a * Math.PI); body.position.y = 0.5 * tuck; L.hip.rotation.x = -0.7 * tuck; R.hip.rotation.x = -0.5 * tuck; L.knee.rotation.x = 1.2 * tuck; R.knee.rotation.x = 1.0 * tuck; }
+    else { const c = Math.sin(((u - 0.78) / 0.22) * Math.PI); body.position.y = -0.05 * c; L.hip.rotation.x = R.hip.rotation.x = -0.35 * c; L.knee.rotation.x = R.knee.rotation.x = 0.7 * c; }
+  } else if (pose === "fall") {
+    const e = Math.min(1, bt / 0.32), land = e * e;   // cae en 0,32 s (acelera como de verdad) y se queda pataleando
+    const bounce = bt > 0.32 && bt < 0.6 ? 0.06 * Math.sin(((bt - 0.32) / 0.28) * Math.PI) : 0;
+    // de espaldas (lejos de la cámara, sin salirse del plano ni caer encima de nadie), con las piernas al aire
+    body.rotation.x = -1.32 * land; body.rotation.z = (X > 0.05 ? -1 : 1) * 0.22 * land; body.position.y = 0.15 * land + bounce;
+    const kick = bt > 0.4 ? Math.sin(t * 16) : 0;
+    L.hip.rotation.x = -1.0 * land + 0.3 * kick; R.hip.rotation.x = -1.35 * land - 0.3 * kick;
+    L.knee.rotation.x = 0.6 * land; R.knee.rotation.x = 0.25 * land;
+  } else if (pose === "dance") {
+    const b = Math.abs(Math.sin(t * 7.5));
+    body.position.y = 0.05 * b; body.rotation.z = 0.12 * Math.sin(t * 3.75); torso.rotation.y = 0.35 * Math.sin(t * 3.75);
+    L.hip.rotation.x = 0.35 * Math.sin(t * 7.5); R.hip.rotation.x = -0.35 * Math.sin(t * 7.5); L.knee.rotation.x = R.knee.rotation.x = 0.35 * b;
+  }
+}
 // En un corte ya vemos la intención del gesto. Frenada suave sin depender del fotograma anterior.
 function gesture(bt: number, t: number) {
   const u = Math.min(1, Math.max(0, bt / 0.32));
@@ -2760,6 +2787,7 @@ function buildEarl3D(k: Kit) {
     crown.visible = p.prop === "crown"; halo.visible = p.prop === "halo"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Pp.banana.visible = p.prop === "banana"; Pp.ruler.visible = p.prop === "ruler"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = Po.banana.visible = Po.ruler.visible = false;
     kit(p.outfit);
     drawFace(p, open, t);
+    if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
   };
   root.updateMatrixWorld(true);
   const hgt = new THREE.Box3().setFromObject(root).max.y;
@@ -2901,6 +2929,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = p.prop === n; Po[n].visible = false; });
     kit(p.outfit);
     drawFace(p, open, t);
+    if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
   };
   root.updateMatrixWorld(true);
   const hgt = new THREE.Box3().setFromObject(root).max.y;
@@ -3002,6 +3031,7 @@ function buildGary3D(k: Kit) {
     const useL = standClip ? true : (run || walk) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = prop === n; Po[n].visible = false; });
     drawFace(p.mood, open, t);
+    if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
   };
   root.updateMatrixWorld(true);
   const hgt = new THREE.Box3().setFromObject(root).max.y;
@@ -3127,6 +3157,7 @@ function buildFamily3D(k: Kit, who: string) {
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.02 * Math.sin(t * 2.4); head.position.y = 0.62 + 0.006 * Math.sin(t * 2.0);
     torso.scale.set(1, 1 + 0.012 * Math.sin(t * 2.0), 1);
     drawFace(p, open, t);
+    if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
   };
   root.updateMatrixWorld(true);
   root.scale.setScalar(sp.h / new THREE.Box3().setFromObject(root).max.y);   // altura real de cada uno
