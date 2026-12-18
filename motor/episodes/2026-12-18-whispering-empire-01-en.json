@@ -1,0 +1,309 @@
+{
+ "episode_id": "2026-12-18-whispering-empire-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-18T17:00:00+01:00",
+ "title": "I Became The Supreme Whispering Overlord",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "captions_style": "word",
+ "loop": true,
+ "frame": "rec",
+ "experiment": "Rocco escalates a library theft into a medieval empire using beat_pause and impact_particles.",
+ "characters": [],
+ "sources": [],
+ "claims": [],
+ "exp": {
+  "opening": "list_promise",
+  "format": "story",
+  "ending": "loop",
+  "fact": "none",
+  "length": "medium",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "dread",
+  "topic": "alt_life",
+  "title": "i_statement",
+  "cast": "solo",
+  "upgrade": "impact_particles",
+  "camera": "closeup",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "word"
+ },
+ "metadata": {
+  "youtube_title": "I Became The Supreme Whispering Overlord",
+  "hashtags": [
+   "#Comedy",
+   "#Animation",
+   "#ORYNAX"
+  ]
+ },
+ "upgrades": [
+  "impact_particles"
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "3 ways Rocco accidentally conquered the medieval world.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_library",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "3 ERAS",
+      "hi": "CONQUERED",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "wave",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_library",
+      "cam": "orbit"
+     },
+     {
+      "head": "THE MEDIEVAL",
+      "hi": "WORLD",
+      "graphic": {
+       "type": "scan",
+       "text": "TARGET",
+       "x": 0.4,
+       "y": 0.3,
+       "w": 300,
+       "h": 500,
+       "color": "red"
+      },
+      "bg": "toon_library",
+      "cam": "face",
+      "on": "conquered"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s2",
+   "narration": "In 1442, Rocco stole a library stapler. The monks thought it was a relic. They crowned him king.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_church",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YEAR 1442",
+      "hi": "STOLE IT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_church",
+      "cam": "track"
+     },
+     {
+      "head": "HOLY",
+      "hi": "RELIC",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_church",
+      "cam": "dutch",
+      "on": "monks"
+     },
+     {
+      "head": "CROWNED",
+      "hi": "HIM KING",
+      "graphic": {
+       "type": "mission",
+       "text": "MISSION: SHHH"
+      },
+      "bg": "toon_church",
+      "cam": "crane",
+      "on": "crowned"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s3",
+   "narration": "By 1492, the royal army tried to arrest him, but they had to whisper their battle cries.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_courtroom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YEAR 1492",
+      "hi": "ROYAL ARMY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_courtroom",
+      "cam": "dutch"
+     },
+     {
+      "head": "TRIED TO",
+      "hi": "ARREST HIM",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_courtroom",
+      "cam": "track",
+      "on": "arrest"
+     },
+     {
+      "head": "WHISPER",
+      "hi": "QUIETLY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_courtroom",
+      "cam": "face",
+      "on": "whisper"
+     },
+     {
+      "head": "BATTLE",
+      "hi": "CRIES",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_courtroom",
+      "cam": "orbit",
+      "on": "cries"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s4",
+   "narration": "In 1520, the Pope declared him the Supreme Whispering Overlord of Earth.",
+   "reveal": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_museum",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YEAR 1520",
+      "hi": "POPE'S DECREE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_museum",
+      "cam": "whip"
+     },
+     {
+      "head": "SUPREME",
+      "hi": "OVERLORD",
+      "graphic": {
+       "type": "boss",
+       "name": "FINAL BOSS",
+       "sub": "THE POPE",
+       "hp": 1,
+       "drain": 0.9
+      },
+      "bg": "toon_museum",
+      "cam": "vertigo",
+      "on": "Overlord",
+      "reveal": true
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s5",
+   "narration": "Now he rules an empire of silence, and it all happened because of these—",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_library",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SILENT",
+      "hi": "EMPIRE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_library",
+      "cam": "spin"
+     },
+     {
+      "head": "IT ALL",
+      "hi": "STARTED",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_library",
+      "cam": "track",
+      "on": "happened"
+     },
+     {
+      "head": "BECAUSE OF",
+      "hi": "THESE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_library",
+      "cam": "face",
+      "on": "these"
+     }
+    ]
+   },
+   "framing": true
+  }
+ ],
+ "written_by": "gemini/gemini-3.5-flash",
+ "prueba": true,
+ "idea": {
+  "key": "orynax/2026-12-15.json#8",
+  "title": "Library Voice: The Quietest Heist Ever"
+ }
+}
