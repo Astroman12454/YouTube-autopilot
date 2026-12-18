@@ -1,0 +1,70 @@
+{
+  "episode_id": "2026-12-18-failed-lives-rocco-01-en",
+  "title": "I Lived Three Lives and Failed Every One",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.984,
+  "duration_s": 21.03,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.83
+    },
+    {
+      "id": "s2",
+      "start_s": 2.83,
+      "seconds": 5.6
+    },
+    {
+      "id": "s3",
+      "start_s": 8.43,
+      "seconds": 5.53
+    },
+    {
+      "id": "s4",
+      "start_s": 13.97,
+      "seconds": 5.57
+    },
+    {
+      "id": "s5",
+      "start_s": 19.53,
+      "seconds": 1.5
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "I Lived Three Lives and Failed Every One",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 70.6,
+      "local_moving_pct": 70.6,
+      "dead_pct": 29.4,
+      "longest_dead_s": 0.37,
+      "moving_area_pct": 11.5,
+      "composition_change_s": 1.75,
+      "hard_cuts": 7
+    },
+    "duration_s": 21.03,
+    "lufs": -14.1,
+    "size_mb": 6.4
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 62
+  }
+}
