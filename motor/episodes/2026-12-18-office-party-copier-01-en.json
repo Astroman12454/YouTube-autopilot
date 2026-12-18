@@ -1,0 +1,364 @@
+{
+  "episode_id": "2026-12-18-office-party-copier-01-en",
+  "title": "POV: You Got Hammered At The Office Holiday Party",
+  "style": "infographic",
+  "part": 1,
+  "parts": 1,
+  "pillar": "comedy",
+  "music": "stadium",
+  "format": "humor",
+  "upgrades": [
+    "impact_frame"
+  ],
+  "captions_style": "karaoke",
+  "loop": false,
+  "experiment": "Espiral sin sentido dignidad contra ponche, dato 1938 colado; único cambio: impact_frame",
+  "exp": {
+    "opening": "action_open",
+    "format": "spiral",
+    "ending": "twist",
+    "fact": "woven",
+    "length": "short",
+    "pov": "second",
+    "joke": "two_sides",
+    "pace": "fast",
+    "music": "stadium",
+    "topic": "us_satire",
+    "title": "pov",
+    "cast": "solo",
+    "upgrade": "impact_frame",
+    "camera": "normal",
+    "frame": "none",
+    "hud": "none",
+    "captions": "karaoke",
+    "mix": "loud",
+    "places": "few"
+  },
+  "variety_exception": "Luis 18-12-2026: dirección del día, vídeos de locura sobre ir «hasta arriba de zaza», construcción del modelo zaza-cooked",
+  "characters": [],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "produced the first xerographic copy on October 22, 1938",
+      "source_ids": [
+        "hf"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "hf",
+      "title": "The Henry Ford: Light and Static: The Origins of the Xerox Copy",
+      "url": "https://www.thehenryford.org/collections/explore/articles/xerox"
+    }
+  ],
+  "metadata": {
+    "youtube_title": "POV: You Got Hammered At The Office Holiday Party",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "You got hammered at the office holiday party.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_xmasoffice",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "HAMMERED",
+            "hi": "AT WORK",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "happy",
+              "x": 0.5,
+              "prop": "megaphone"
+            },
+            "bg": "toon_xmasoffice",
+            "time_of_day": "night",
+            "hi_tone": "red"
+          },
+          {
+            "head": "THE OFFICE",
+            "hi": "PARTY",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "dance",
+              "mood": "love",
+              "x": 0.5
+            },
+            "bg": "toon_xmasoffice",
+            "cam": "orbit",
+            "on": "office",
+            "time_of_day": "night"
+          },
+          {
+            "head": "HOLIDAY",
+            "hi": "PARTY",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "smug",
+              "x": 0.5
+            },
+            "bg": "toon_xmasoffice",
+            "cam": "whip",
+            "on": "party",
+            "time_of_day": "night"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "narration": "Your dignity says go home. The punch bowl says karaoke.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_xmasoffice",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "YOUR DIGNITY:",
+            "hi": "GO HOME",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "plead",
+              "mood": "sad",
+              "x": 0.5
+            },
+            "bg": "toon_xmasoffice",
+            "cam": "track",
+            "hi_tone": "red"
+          },
+          {
+            "head": "THE PUNCH BOWL:",
+            "hi": "KARAOKE",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "evil",
+              "x": 0.5
+            },
+            "bg": "toon_xmasoffice",
+            "cam": "crane",
+            "on": "punch"
+          },
+          {
+            "head": "KARAOKE",
+            "hi": "TIME",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "happy",
+              "x": 0.5,
+              "prop": "megaphone"
+            },
+            "bg": "toon_xmasoffice",
+            "cam": "whip",
+            "on": "karaoke",
+            "drop": "cans"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "narration": "Punch wins. You photocopy your face. The copier promotes you.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_copyhq",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "PUNCH",
+            "hi": "WINS",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "run",
+              "mood": "happy",
+              "x": 0.5,
+              "path": [
+                [
+                  0.2,
+                  -1.0
+                ],
+                [
+                  0.8,
+                  -5.0
+                ]
+              ]
+            },
+            "bg": "toon_copyhq",
+            "cam": "track",
+            "hi_tone": "red"
+          },
+          {
+            "head": "YOU PHOTOCOPY",
+            "hi": "YOUR FACE",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "dance",
+              "mood": "love",
+              "x": 0.5
+            },
+            "bg": "toon_copyhq",
+            "cam": "orbit",
+            "on": "photocopy"
+          },
+          {
+            "head": "THE COPIER",
+            "hi": "PROMOTES YOU",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "jump",
+              "mood": "shock",
+              "x": 0.5,
+              "prop": "trophy"
+            },
+            "bg": "toon_copyhq",
+            "cam": "whip",
+            "on": "promotes",
+            "drop": "money"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "narration": "Copiers began in 1938. Now one outranks you.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_copyhq",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "COPIERS BEGAN",
+            "hi": "IN 1938",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "look",
+              "mood": "bored",
+              "x": 0.5
+            },
+            "bg": "toon_copyhq",
+            "cam": "orbit",
+            "hi_tone": "red"
+          },
+          {
+            "head": "NOW ONE",
+            "hi": "OUTRANKS YOU",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "panic",
+              "mood": "scared",
+              "x": 0.5
+            },
+            "bg": "toon_copyhq",
+            "cam": "crane",
+            "on": "outranks"
+          },
+          {
+            "head": "YOU REPORT",
+            "hi": "TO A COPIER",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "shrug",
+              "mood": "confused",
+              "x": 0.5,
+              "prop": "coffee"
+            },
+            "bg": "toon_copyhq",
+            "cam": "whip",
+            "on": "you"
+          }
+        ]
+      },
+      "claim_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "You wake up Tuesday in Boise, married to a stapler.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_copyhq",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "YOU WAKE UP",
+            "hi": "TUESDAY",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "fall",
+              "mood": "confused",
+              "x": 0.5
+            },
+            "bg": "toon_copyhq",
+            "cam": "dutch",
+            "on": "Tuesday",
+            "time_of_day": "sunset",
+            "hi_tone": "red"
+          },
+          {
+            "head": "IN BOISE",
+            "hi": "MARRIED",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "shock",
+              "mood": "shock",
+              "x": 0.5
+            },
+            "bg": "toon_copyhq",
+            "cam": "crane",
+            "on": "Boise",
+            "time_of_day": "sunset"
+          },
+          {
+            "head": "TO A",
+            "hi": "STAPLER",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "love",
+              "x": 0.5
+            },
+            "bg": "toon_copyhq",
+            "cam": "orbit",
+            "on": "stapler",
+            "time_of_day": "sunset"
+          }
+        ]
+      }
+    }
+  ]
+}

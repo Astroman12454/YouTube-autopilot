@@ -872,4 +872,32 @@ export const PROPS: Record<string, PropFn> = {
     [-1, 1].forEach((sd) => { k.box(0.16, 0.05, 0.02, 0xffd23a, sd * 0.2, 0.85, 0.25, 0.004, b).rotation.z = sd * 0.4; k.cyl(0.04, 0.04, 0.3, 0x5a5a62, sd * 0.12, 0.15, 0, b, 8); k.box(0.14, 0.05, 0.2, 0x1d1d22, sd * 0.12, 0.02, 0.05, 0.01, b); });
     const arms = [-1, 1].map((sd) => { const a = k.group(sd * 0.34, 0.8, 0, b); k.cyl(0.03, 0.03, 0.36, shell, 0, -0.18, 0, a, 8); k.ball(0.05, 0xffffff, 0, -0.38, 0, a); a.rotation.z = sd * 0.6; return a; });
     const ph = x * 1.1 + z; k.ups.push((t: number) => { b.rotation.z = 0.05 * Math.sin(t * 2.6 + ph); arms.forEach((a, i) => (a.rotation.z = (i ? 1 : -1) * (0.6 + 0.35 * Math.sin(t * 4 + ph + i)))); }); },
+  // ---- «hammered at the office holiday party» (Rocco, 18-12-2026): fotocopiadora jefa con cara, corbata y corona; cuenco de ponche con cara; grapadora novia con velo
+  copier_boss(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); const s = o.s ?? 1, b = k.group(0, 0, 0, g); b.scale.setScalar(s);
+    const c = C(o, "c", 0xc8ccd4);
+    k.box(1.0, 0.95, 0.72, c, 0, 0.5, 0, 0.04, b); k.box(1.04, 0.1, 0.76, 0x8a909c, 0, 1.02, 0, 0.03, b); k.box(0.86, 0.04, 0.6, 0x7ad0ff, 0, 1.09, 0, 0.005, b);
+    k.box(0.5, 0.14, 0.02, 0x1d2a3a, 0.18, 0.92, 0.37, 0.005, b); glow(A, k.box(0.44, 0.09, 0.02, 0x5aff9a, 0.18, 0.92, 0.385, 0.005, b), 0x5aff9a, 0.6);
+    [-1, 1].forEach((sd) => { k.ball(0.1, 0xffffff, sd * 0.2, 0.62, 0.36, b); k.ball(0.05, 0x1d1d22, sd * 0.2 + 0.01, 0.61, 0.44, b); const br = k.box(0.18, 0.035, 0.02, 0x1d1d22, sd * 0.2, 0.78, 0.37, 0.005, b); br.rotation.z = -sd * 0.35; });
+    k.box(0.26, 0.04, 0.02, 0x7a1a2a, 0, 0.38, 0.375, 0.005, b);
+    k.box(0.12, 0.5, 0.02, 0xd6262e, 0, 0.1, 0.375, 0.005, b); k.box(0.16, 0.1, 0.02, 0xd6262e, 0, 0.32, 0.375, 0.005, b);
+    k.cyl(0.3, 0.22, 0.2, 0xffd23a, 0, 1.2, 0, b, 5); [-0.24, 0, 0.24].forEach((dx) => k.ball(0.05, 0xffd23a, dx, 1.34, 0, b));
+    const arms = [-1, 1].map((sd) => { const a = k.group(sd * 0.52, 0.9, 0, b); k.cyl(0.04, 0.04, 0.5, 0x8a909c, 0, -0.25, 0, a, 8); k.ball(0.07, 0xffffff, 0, -0.52, 0, a); return a; });
+    const paper = k.box(0.5, 0.01, 0.35, 0xffffff, 0, 1.12, 0.1, 0.002, b);
+    const ph = x * 1.3 + z; k.ups.push((t: number) => { b.rotation.z = 0.03 * Math.sin(t * 2.2 + ph); arms[0].rotation.z = -0.3 - 0.2 * Math.sin(t * 4 + ph); arms[1].rotation.z = 0.3 + 0.2 * Math.sin(t * 4 + ph + 1); paper.position.y = 1.12 + 0.05 * Math.abs(Math.sin(t * 3 + ph)); }); },
+  punch_bowl(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); const s = o.s ?? 1, b = k.group(0, 0, 0, g); b.scale.setScalar(s);
+    k.box(1.4, 0.8, 0.8, 0xf2f2f2, 0, 0.4, 0, 0.03, b); k.box(1.44, 0.04, 0.84, 0xd6262e, 0, 0.82, 0, 0.01, b);
+    const bowl = k.ball(0.55, 0xc8e8ff, 0, 1.12, 0, b); bowl.scale.set(1, 0.7, 1); const pu = k.ball(0.5, 0xe0245a, 0, 1.2, 0, b); pu.scale.set(1, 0.5, 1);
+    [-1, 1].forEach((sd) => { k.ball(0.09, 0xffffff, sd * 0.16, 1.05, 0.5, b); k.ball(0.045, 0x1d1d22, sd * 0.16 + 0.01, 1.04, 0.57, b); const br = k.box(0.16, 0.03, 0.02, 0x1d1d22, sd * 0.16, 1.2, 0.52, 0.005, b); br.rotation.z = -sd * 0.3; });
+    k.box(0.2, 0.04, 0.02, 0x7a1a2a, 0, 0.88, 0.5, 0.005, b);
+    [-0.5, -0.3, 0.3, 0.5].forEach((dx, i) => { k.cyl(0.05, 0.04, 0.1, 0xffffff, dx, 0.89, 0.25 + (i % 2) * 0.1, b, 10); });
+    const ladle = k.group(0.3, 1.2, 0.1, b); k.cyl(0.015, 0.015, 0.6, 0x9a9aa2, 0.2, 0.2, 0, ladle, 6).rotation.z = -0.7; k.ball(0.07, 0xc8c8d0, 0.42, 0.42, 0, ladle);
+    const ph = x + z * 0.7; k.ups.push((t: number) => { pu.position.y = 1.2 + 0.03 * Math.sin(t * 5 + ph); ladle.rotation.z = 0.2 * Math.sin(t * 3 + ph); }); },
+  stapler_pal(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); const s = o.s ?? 1, b = k.group(0, 0, 0, g); b.scale.setScalar(s);
+    const c = C(o, "c", 0xd6262e);
+    k.box(1.1, 0.28, 0.34, c, 0, 0.14, 0, 0.04, b); const top = k.group(0.5, 0.3, 0, b); k.box(1.1, 0.16, 0.32, A.shade(c, 0.85), -0.5, 0.08, 0, 0.05, top); k.box(1.0, 0.04, 0.3, 0x2a2a30, -0.5, 0.2, 0, 0.01, top);
+    [-1, 1].forEach((sd) => { k.ball(0.07, 0xffffff, -0.5 + sd * 0.2, 0.16, 0.17, top); k.ball(0.035, 0x1d1d22, -0.5 + sd * 0.2 + 0.01, 0.15, 0.23, top); });
+    k.box(0.18, 0.03, 0.02, 0x1d1d22, -0.5, 0.05, 0.17, 0.005, top);
+    const veil = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.5, 0.7, 16, 1, true), new A.THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, side: A.THREE.DoubleSide, depthWrite: false })); veil.position.set(-0.1, 0.55, 0); b.add(veil);
+    k.ball(0.06, 0xff7ab4, 0.4, 0.4, 0.2, b);
+    const ph = x * 0.9 + z; k.ups.push((t: number) => { top.rotation.z = 0.12 * Math.max(0, Math.sin(t * 4 + ph)); b.rotation.z = 0.04 * Math.sin(t * 2 + ph); }); },
 };
