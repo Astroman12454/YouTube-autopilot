@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-18-zaza-airport-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2572ed44cf8408dad6ef19",
+      "cover_s": 1.35
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2572ee582f23ac1bf8d9cd",
+      "cover_s": 1.35
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2572eee7c97fdf6b25bef2",
+      "cover_s": 1.35
+    }
+  },
+  "due_at": "2026-12-18T19:29:42.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797616363/mayday/episodes/2026-12-18-zaza-airport-01-en/9c923cf1a421a110c70e.mp4"
+}
