@@ -22,3 +22,11 @@ def test_big_poses_wired_everywhere():
 def test_big_poses_sound_and_open():
     assert {"jump", "fall", "dance"} <= set(stings.KIND)
     assert {"jump", "fall"} <= experiments.ACTION_POSES
+
+
+def test_common_props_in_every_hand():
+    ts = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    props = set(re.findall(r'"(\w+)"', re.search(r"COMMON_PROPS = \[([^\]]*)\]", ts).group(1)))
+    assert {"burger", "megaphone", "trophy", "foam_finger"} <= props
+    assert ts.count("...commonProps(k, A.el") == 3                    # Earl, Rocco y Gary
+    assert "for (const n of COMMON_PROPS) { Pp[n].visible = p.prop === n" in ts

@@ -2622,6 +2622,37 @@ function bigPose(pose: string, bt: number, t: number, body: THREE.Object3D, tors
   }
 }
 // En un corte ya vemos la intención del gesto. Frenada suave sin depender del fotograma anterior.
+/** Objetos de mano comunes (18-12-2026) para Earl, Rocco y Gary: `prop` del gráfico mascota. Comida y cosas de la sátira de EE. UU.,
+ *  a escala real (la mano mide ~15 cm) y hechos de piezas, como el resto. Cada personaje conserva además los suyos. */
+export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger"] as const;
+function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
+  const g = (z = 0.08) => k.group(0, y, z, el);
+  const burger = g(); [[0.085, 0.035, 0xd89a4a, 0.05], [0.09, 0.012, 0x6ac04a, 0.025], [0.09, 0.03, 0x6a3a1a, 0.0], [0.09, 0.008, 0xf2c84a, -0.02], [0.085, 0.03, 0xd89a4a, -0.04]]
+    .forEach(([r, h, c, yy]) => k.cyl(r, r, h, c, 0, yy, 0, burger, 18)); k.ball(0.085, 0xd89a4a, 0, 0.065, 0, burger).scale.set(1, 0.45, 1);
+  burger.position.y -= 0.06;   // de lado: se ven las capas
+  const hotdog = g(); const bun = k.cyl(0.035, 0.035, 0.2, 0xe0a860, 0, 0, 0, hotdog, 12); bun.scale.set(1.25, 1, 0.8);
+  k.cyl(0.022, 0.022, 0.23, 0xb8442a, 0, 0, 0.022, hotdog, 10); k.box(0.012, 0.18, 0.008, 0xf2c82a, 0, 0, 0.045, 0.004, hotdog);
+  const coffee = g(0.09); k.cyl(0.045, 0.036, 0.15, 0xffffff, 0, 0, 0, coffee, 16); k.cyl(0.047, 0.047, 0.05, 0x2e7a4a, 0, 0.005, 0, coffee, 16); k.cyl(0.048, 0.048, 0.015, 0xf2f2f2, 0, 0.08, 0, coffee, 16);
+  const taco = g(); const sh = k.mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.05, 16, 1, false, 0, Math.PI), 0xf2c060, 0, 0, 0, 0.01, taco); sh.rotation.z = Math.PI / 2;
+  k.box(0.04, 0.12, 0.03, 0x6ac04a, 0, 0.02, 0.0, 0.01, taco); k.box(0.03, 0.1, 0.02, 0xc8282e, 0.01, 0.03, 0.01, 0.01, taco);
+  const bag = g(0.1); k.box(0.26, 0.3, 0.12, 0xd8b07a, 0, -0.18, 0, 0.01, bag); k.mesh(new THREE.TorusGeometry(0.06, 0.008, 6, 14, Math.PI), 0x6a4a2a, 0, -0.03, 0, 0.005, bag);
+  const megaphone = g(0.06); const cone = k.mesh(new THREE.CylinderGeometry(0.035, 0.11, 0.32, 18, 1, true), 0xf2f2f2, 0, -0.2, 0, 0.01, megaphone); cone.material = T(0xf2f2f2);
+  k.cyl(0.115, 0.115, 0.03, 0xd6262e, 0, -0.36, 0, megaphone, 18); k.box(0.04, 0.12, 0.04, 0x2a2e36, 0, 0.0, 0.05, 0.01, megaphone);   // apunta como el brazo
+  const trophy = g(0.09); trophy.rotation.z = Math.PI;   // copa hacia la punta del brazo: arriba con el brazo en alto k.box(0.12, 0.04, 0.12, 0x6a4a2a, 0, -0.1, 0, 0.01, trophy); k.cyl(0.02, 0.03, 0.08, 0xf2c84a, 0, -0.04, 0, trophy, 12);
+  const cup = k.mesh(new THREE.CylinderGeometry(0.09, 0.04, 0.14, 18, 1, true), 0xf2c84a, 0, 0.07, 0, 0.01, trophy); cup.material = T(0xf2c84a, 0.25);
+  [-1, 1].forEach((sd) => { const hd = k.mesh(new THREE.TorusGeometry(0.035, 0.009, 6, 12, Math.PI), 0xf2c84a, sd * 0.09, 0.08, 0, 0.005, trophy); hd.rotation.z = sd > 0 ? -Math.PI / 2 : Math.PI / 2; });
+  const cash = g(0.08); for (let q = 0; q < 5; q++) { const b = k.box(0.16, 0.075, 0.004, 0x5aa04a, 0, 0.04, 0.002 * q, 0.002, cash); b.rotation.z = -0.5 + q * 0.25; b.position.x = 0.03 * Math.sin(-0.5 + q * 0.25); }
+  const popcorn = g(0.1); const tub = k.mesh(new THREE.CylinderGeometry(0.09, 0.065, 0.2, 16, 1, true), 0xffffff, 0, 0, 0, 0.01, popcorn);
+  for (let q = 0; q < 8; q++) k.box(0.02, 0.2, 0.004, 0xd6262e, 0.085 * Math.sin((q / 8) * 6.28) * 0.9, 0, 0.085 * Math.cos((q / 8) * 6.28) * 0.9, 0.001, popcorn).rotation.y = (q / 8) * 6.28;
+  for (let q = 0; q < 14; q++) k.ball(0.022, 0xfff2c0, 0.06 * Math.sin(q * 2.4), 0.11 + 0.02 * (q % 3), 0.06 * Math.cos(q * 2.4), popcorn); void tub;
+  const foam_finger = g(0.08); foam_finger.rotation.z = Math.PI;   // el dedo sigue al brazo
+  k.box(0.22, 0.24, 0.08, 0x2a6ad6, 0, -0.04, 0, 0.035, foam_finger); k.box(0.075, 0.3, 0.07, 0x2a6ad6, 0.045, 0.22, 0, 0.03, foam_finger);
+  k.box(0.07, 0.08, 0.06, 0x2a6ad6, -0.12, 0.02, 0, 0.025, foam_finger);
+  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger };
+  Object.values(out).forEach((o) => { o.visible = false; o.scale.multiplyScalar(1.7); });   // tamaño de dibujo animado (a escala real no se leían en el móvil)
+  return out;
+}
+
 function gesture(bt: number, t: number) {
   const u = Math.min(1, Math.max(0, bt / 0.32));
   return 1 - (t < 0.32 ? 0.3 : 1) * (1 - u) ** 2 * (1 + 2 * u);
@@ -2699,7 +2730,7 @@ function buildEarl3D(k: Kit) {
     const banana = k.group(0, -0.36, 0.07, A.el); const bb = k.mesh(new THREE.TorusGeometry(0.1, 0.026, 8, 12, 2.0), 0xffd23a, 0, 0.05, 0, 0.01, banana); bb.rotation.set(0, Math.PI / 2, 2.2); banana.scale.setScalar(1.7);
     const ruler = k.group(0, -0.36, 0.07, A.el); k.box(0.035, 0.32, 0.008, 0xf2d24a, 0, -0.1, 0, 0.003, ruler);   // regla de 30 cm (vídeo de la HOA)
     for (let q = 0; q < 6; q++) k.box(0.014, 0.003, 0.01, 0x1d1d22, 0.008, -0.24 + q * 0.05, 0.002, 0.001, ruler);
-    return { beer, flag, phone, pbank, banana, ruler };
+    return { beer, flag, phone, pbank, banana, ruler, ...commonProps(k, A.el) };
   };
   const PL = mkProps(LA), PR = mkProps(RA);
   // cabeza
@@ -2784,7 +2815,7 @@ function buildEarl3D(k: Kit) {
     torso.scale.set(1 + squeeze * 0.4, 1 + 0.012 * Math.sin(t * 2.2) - squeeze, 1 + squeeze * 0.4);
     beard.position.y = 0.3 - 0.03 * open;
     const useL = (run || walk) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
-    crown.visible = p.prop === "crown"; halo.visible = p.prop === "halo"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Pp.banana.visible = p.prop === "banana"; Pp.ruler.visible = p.prop === "ruler"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = Po.banana.visible = Po.ruler.visible = false;
+    crown.visible = p.prop === "crown"; halo.visible = p.prop === "halo"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Pp.banana.visible = p.prop === "banana"; Pp.ruler.visible = p.prop === "ruler"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = Po.banana.visible = Po.ruler.visible = false; for (const n of COMMON_PROPS) { Pp[n].visible = p.prop === n; Po[n].visible = false; }
     kit(p.outfit);
     drawFace(p, open, t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
@@ -2840,7 +2871,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     [[0.02, 0.03], [-0.03, -0.02], [0.03, -0.05]].forEach(([x, y]) => k.cyl(0.022, 0.022, 0.012, 0xc8282e, x, 0.012, y, pizza, 10));
     const plate = k.group(0, -0.36, 0.1, A.el); k.cyl(0.15, 0.13, 0.012, 0xffffff, 0, 0, 0, plate, 22).rotation.x = Math.PI / 2;   // plato con cara humana (vídeo del cubo)
     const pf = label(k, ["◉  ◉", "▲", "‿‿‿"], 0.2, 0.2, "#ffffff", "#1d1d22", 0, 0, 0); pf.removeFromParent(); pf.position.z = 0.008; plate.add(pf);
-    return { phone, banana, soda, pizza, plate };
+    return { phone, banana, soda, pizza, plate, ...commonProps(k, A.el, -0.34) };
   };
   const PL = mkProps(LA), PR = mkProps(RA);
   // cabeza
@@ -2967,7 +2998,7 @@ function buildGary3D(k: Kit) {
     const scr = label(k, ["REC"], 0.064, 0.13, "#d6262e", "#ffffff", 0, 0, 0); scr.removeFromParent(); scr.position.set(0, 0, 0.006); scr.rotation.z = Math.PI; phone.add(scr);
     const tape = k.group(0, -0.36, 0.07, A.el); k.cyl(0.07, 0.07, 0.05, 0xf2c84a, 0, 0, 0, tape, 16).rotation.x = Math.PI / 2; k.box(0.025, 0.3, 0.004, 0xf2e04a, 0.06, -0.16, 0, 0.002, tape);
     const whistle = k.group(0, -0.36, 0.07, A.el); k.box(0.09, 0.04, 0.04, 0xc8c8cc, 0, 0, 0, 0.015, whistle);
-    return { clipboard, phone, tape, whistle };
+    return { clipboard, phone, tape, whistle, ...commonProps(k, A.el) };
   };
   const PL = mkProps(LA), PR = mkProps(RA);
   // cabeza: alargada, raya al lado bien peinada
