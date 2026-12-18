@@ -1,0 +1,253 @@
+{
+ "episode_id": "2026-12-18-failed-lives-rocco-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-18T15:00:00+01:00",
+ "title": "I Lived Three Lives and Failed Every One",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "captions_style": "word",
+ "frame": "rec",
+ "loop": true,
+ "upgrades": [
+  "punch_sfx"
+ ],
+ "experiment": "List promise story with loop ending, REC frame, face cams, game HUD, and dread music.",
+ "characters": [],
+ "sources": [],
+ "claims": [],
+ "exp": {
+  "opening": "list_promise",
+  "format": "story",
+  "ending": "loop",
+  "fact": "none",
+  "length": "medium",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "dread",
+  "topic": "alt_life",
+  "title": "i_statement",
+  "cast": "solo",
+  "upgrade": "punch_sfx",
+  "camera": "closeup",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "word"
+ },
+ "metadata": {
+  "youtube_title": "I Lived Three Lives and Failed Every One",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "3 lives that prove history hates Rocco.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_museum",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "3 LIVES",
+      "hi": "HISTORY HATES",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_museum",
+      "cam": "orbit"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s2",
+   "narration": "In fourteen ninety-two, he was an explorer. He accidentally discovered a very angry duck instead of America.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_harbor",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "1492: ROYAL",
+      "hi": "EXPLORER",
+      "graphic": {
+       "type": "mission",
+       "text": "MISSION: LAND"
+      },
+      "bg": "toon_harbor",
+      "cam": "face"
+     },
+     {
+      "head": "FOUND AN",
+      "hi": "ANGRY DUCK",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_harbor",
+      "cam": "track",
+      "on": "accidentally"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s3",
+   "narration": "By eighteen fifty, Rocco became a legendary cowboy. His horse quit to start a podcast about hay.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_farm",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "1850: HERO",
+      "hi": "COWBOY",
+      "graphic": {
+       "type": "scan",
+       "text": "HORSE",
+       "x": 0.7,
+       "y": 0.5,
+       "w": 200,
+       "h": 300,
+       "color": "green"
+      },
+      "bg": "toon_farm",
+      "cam": "dutch"
+     },
+     {
+      "head": "HORSE STARTED",
+      "hi": "A PODCAST",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_farm",
+      "cam": "track",
+      "on": "quit"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s4",
+   "narration": "In thirty hundred, he ruled the galaxy. He lost the moon in poker to a space vacuum.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gas",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YEAR 3000:",
+      "hi": "GALAXY BOSS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "smug",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_gas",
+      "cam": "face"
+     },
+     {
+      "head": "RULED THE",
+      "hi": "GALAXY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_gas",
+      "cam": "track",
+      "on": "ruled"
+     },
+     {
+      "head": "LOST THE MOON",
+      "hi": "IN POKER",
+      "graphic": {
+       "type": "boss",
+       "name": "SPACE VACUUM",
+       "sub": "CLEANER",
+       "hp": 1,
+       "drain": 0.9
+      },
+      "bg": "toon_gas",
+      "cam": "whip",
+      "on": "lost"
+     },
+     {
+      "head": "VS THE",
+      "hi": "VACUUM",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_gas",
+      "cam": "orbit",
+      "on": "to"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s5",
+   "narration": "And that is why",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_museum",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AND THAT",
+      "hi": "IS WHY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_museum",
+      "cam": "push",
+      "insert": "tip"
+     }
+    ]
+   },
+   "framing": true,
+   "reveal": true,
+   "pause_before": 0.4
+  }
+ ],
+ "written_by": "gemini/gemini-3.5-flash",
+ "prueba": true,
+ "idea": {
+  "key": "orynax/2026-12-15.json#7",
+  "title": "Dear Diary: Day 1 as a Mall Santa"
+ }
+}
