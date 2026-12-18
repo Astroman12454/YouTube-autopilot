@@ -923,6 +923,48 @@ def _drop_rules(ep: dict, errs: list[str]) -> None:
                 errs.append(f"escena {s.get('id')}: drop solo en escenarios 3D (toon_) y sin insert")
 
 
+WEATHERS = {"rain", "snow", "storm", "wind"}   # = Atmos.ts WEATHERS (clima del humor 3D, 18-12-2026)
+TIMES_OF_DAY = {"sunset", "night"}             # = Atmos.ts TIMES
+
+
+def indoor_sets() -> set[str]:
+    """Interiores 3D: los hechos a mano (INDOOR de Toon3D.tsx) y los del kit (`indoor: true` en kit_places.json)."""
+    src = Path(__file__).resolve().parents[1] / "render" / "src"
+    m = re.search(r"const INDOOR = new Set\(\[([^\]]*)\]", (src / "Toon3D.tsx").read_text(encoding="utf-8"))
+    names = set(re.findall(r'"(toon_[a-z0-9]+)"', m.group(1))) if m else set()
+    kit = json.loads((src / "kit_places.json").read_text(encoding="utf-8"))
+    places = kit.get("places", kit) if isinstance(kit, dict) else kit
+    names |= {f"toon_{p['name']}" for p in places if isinstance(p, dict) and p.get("indoor")}
+    return names
+
+
+def _toon_base(bg: str) -> str:
+    parts = bg.split("_")
+    return "_".join(parts[:2])
+
+
+def _atmos_rules(ep: dict, errs: list[str]) -> None:
+    """Campos `weather` (rain|snow|storm|wind, solo exteriores 3D) y `time_of_day` (sunset|night, 3D) del beat."""
+    indoor = None
+    for s in ep.get("scenes") or []:
+        for b in ((s.get("visual") or {}).get("beats") or []):
+            w, t = b.get("weather"), b.get("time_of_day")
+            if w is None and t is None:
+                continue
+            bg = str(b.get("bg") or (s.get("visual") or {}).get("bg") or "")
+            if not bg.startswith("toon_"):
+                errs.append(f"escena {s.get('id')}: weather/time_of_day solo en escenarios 3D (toon_)")
+                continue
+            if t is not None and t not in TIMES_OF_DAY:
+                errs.append(f"escena {s.get('id')}: time_of_day «{t}» no existe (hay: {sorted(TIMES_OF_DAY)})")
+            if w is not None:
+                indoor = indoor if indoor is not None else indoor_sets()
+                if w not in WEATHERS:
+                    errs.append(f"escena {s.get('id')}: weather «{w}» no existe (hay: {sorted(WEATHERS)})")
+                elif _toon_base(bg) in indoor:
+                    errs.append(f"escena {s.get('id')}: weather «{w}» en un interior ({bg}): la lluvia o la nieve solo van en exteriores")
+
+
 def _outfit_rules(ep: dict, errs: list[str]) -> None:
     """Equipación de parodia (S4, 18-12-2026): {"kind": "jersey", "c1": "#rrggbb", "c2": "#rrggbb", "num": "33", "scarf": bool} en el
     gráfico mascota de Earl/Rocco. Solo colores y número: nada de nombres ni escudos oficiales (van en pancartas de parodia)."""
@@ -1103,6 +1145,7 @@ def validate(ep: dict) -> list[str]:
     _family_rules(ep, errs)
     _outfit_rules(ep, errs)
     _drop_rules(ep, errs)
+    _atmos_rules(ep, errs)
     _humor_rules(ep, errs)
     errs.extend(_exp.check(ep))
     ups = ep.get("upgrades", [])

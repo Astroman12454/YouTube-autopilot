@@ -1,0 +1,146 @@
+import * as THREE from "three";
+
+/** Clima y hora del día en el humor 3D (18-12-2026, «sigamos mejorando el motor»). Campos del beat:
+ *  - `weather`: rain | snow | storm | wind  → lluvia, nieve (el suelo se cubre), tormenta con relámpagos, hojas volando. Solo exteriores.
+ *  - `time_of_day`: sunset | night          → luz, cielo y niebla de atardecer o de noche (con estrellas). También en interiores
+ *    (se ve por las ventanas y la sala queda a luz de lámpara).
+ *  Todo determinista (mismo t → misma imagen en cada trozo del render paralelo) y sin geometría nueva por fotograma.
+ *  El escenario se comparte entre beats: cada fotograma se parte del estado original guardado y se aplica lo de ese beat. */
+export const WEATHERS = ["rain", "snow", "storm", "wind"] as const;
+export const TIMES = ["sunset", "night"] as const;
+export type Weather = (typeof WEATHERS)[number];
+export type TimeOfDay = (typeof TIMES)[number];
+
+const rnd = (n: number) => { const x = Math.sin(n * 91.3458 + 17.17) * 47453.5453; return x - Math.floor(x); };
+const N_RAIN = 1600, N_SNOW = 1100, N_LEAF = 90;
+const BOX = { w: 20, h: 11, d: 18 };   // volumen de lluvia que acompaña a la cámara (m)
+
+function gradient(top: string, bot: string) {
+  const cv = document.createElement("canvas"); cv.width = 4; cv.height = 64; const c = cv.getContext("2d")!;
+  const A = new THREE.Color(top), B = new THREE.Color(bot);
+  for (let y = 0; y < 64; y++) { c.fillStyle = `#${A.clone().lerp(B, THREE.MathUtils.smoothstep(y, 18, 36)).getHexString()}`; c.fillRect(0, y, 4, 1); }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+let SKIES: Record<string, THREE.Texture> | null = null;
+const skies = () => (SKIES ??= {
+  sunset: gradient("#4b3f8f", "#ffae6b"), night: gradient("#070d24", "#22325e"),
+  rain: gradient("#6f7c8c", "#b9c3cd"), storm: gradient("#3a414b", "#6d7681"), snow: gradient("#a9b7c6", "#eef2f6"),
+});
+
+type Saved = {
+  lights: { l: THREE.Light; i: number; c: THREE.Color; g?: THREE.Color; p?: THREE.Vector3 }[];
+  domes: { m: THREE.Object3D }[];
+  clouds: THREE.Object3D[];
+  grounds: { m: THREE.MeshToonMaterial | THREE.MeshStandardMaterial; c: THREE.Color }[];
+  fog: THREE.Color | null;
+  glass: { m: THREE.MeshBasicMaterial; c: THREE.Color; o: number }[];
+};
+function save(s: THREE.Scene): Saved {
+  if (s.userData.atmos) return s.userData.atmos as Saved;
+  const sv: Saved = { lights: [], domes: [], clouds: [], grounds: [], glass: [], fog: s.fog ? (s.fog as THREE.Fog).color.clone() : null };
+  s.children.forEach((o) => {
+    if (o instanceof THREE.HemisphereLight) sv.lights.push({ l: o, i: o.intensity, c: o.color.clone(), g: o.groundColor.clone() });
+    else if (o instanceof THREE.DirectionalLight || o instanceof THREE.AmbientLight) sv.lights.push({ l: o, i: o.intensity, c: o.color.clone(), p: o.position.clone() });
+    if (o.userData.dome) sv.domes.push({ m: o });
+    if (o.userData.clouds) sv.clouds.push(o);
+    if (o.userData.ground !== undefined) { const m = (o as THREE.Mesh).material as THREE.MeshToonMaterial; if (m?.color) sv.grounds.push({ m, c: m.color.clone() }); }
+  });
+  s.traverse((o) => { if (o.userData.glass) { const m = (o as THREE.Mesh).material as THREE.MeshBasicMaterial; if (m?.color && !sv.glass.some((g) => g.m === m)) sv.glass.push({ m, c: m.color.clone(), o: m.opacity }); } });
+  s.userData.atmos = sv; return sv;
+}
+
+export function buildAtmos() {
+  const root = new THREE.Group(); root.userData.air = true; root.userData.atmos = true; root.visible = false;
+  const mk = (c: number, op: number) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: op, depthWrite: false, side: THREE.DoubleSide });
+  const rainM = mk(0xd6e4ff, 0.38), snowM = mk(0xffffff, 0.92), leafM = new THREE.MeshBasicMaterial({ vertexColors: false, color: 0xffffff, transparent: true, opacity: 0.95, side: THREE.DoubleSide, depthWrite: false });
+  const rain = new THREE.InstancedMesh(new THREE.BoxGeometry(0.014, 0.55, 0.014), rainM, N_RAIN);
+  const snow = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 6, 4), snowM, N_SNOW);
+  const leafShape = new THREE.Shape(); leafShape.moveTo(0, -0.06); leafShape.quadraticCurveTo(0.05, 0, 0, 0.06); leafShape.quadraticCurveTo(-0.05, 0, 0, -0.06);
+  const leaves = new THREE.InstancedMesh(new THREE.ShapeGeometry(leafShape), leafM, N_LEAF);
+  const LEAF_C = [0xd8762a, 0xe6a33a, 0xb5482a, 0x8fb84a, 0xf0c64a].map((c) => new THREE.Color(c));
+  for (let i = 0; i < N_LEAF; i++) leaves.setColorAt(i, LEAF_C[i % LEAF_C.length]);
+  [rain, snow, leaves].forEach((m) => { m.frustumCulled = false; m.renderOrder = 4; root.add(m); });
+  // estrellas: puntos en la cúpula (solo de noche, encima del horizonte)
+  const sp = new Float32Array(420 * 3);
+  for (let i = 0; i < 420; i++) { const a = rnd(i) * Math.PI * 2, e = 0.12 + 0.85 * rnd(i + 500), r = 250;
+    sp.set([Math.cos(a) * Math.cos(e) * r, Math.sin(e) * r, Math.sin(a) * Math.cos(e) * r], i * 3); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute("position", new THREE.BufferAttribute(sp, 3));
+  const starM = new THREE.PointsMaterial({ color: 0xffffff, size: 2.2, sizeAttenuation: false, fog: false, transparent: true, opacity: 0.85 });
+  // cúpula propia (dentro de la del escenario, r 265 > colinas del horizonte ~200): tapa también el cielo SVG de los escenarios viejos
+  const domeM = new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false, toneMapped: false });
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(265, 24, 12), domeM); dome.userData.air = true; dome.userData.decor = true; dome.visible = false;
+  const stars = new THREE.Points(sg, starM); stars.frustumCulled = false; stars.userData.air = true; stars.visible = false;
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(1, 1, 1), P = new THREE.Vector3(), E = new THREE.Euler();
+  /** Materiales que no deben entrar en la pasada de normales (cavity): se esconden como los contornos. */
+  const mats: THREE.Material[] = [rainM, snowM, leafM, starM, domeM];
+
+  /** Relámpago de la tormenta: destellos de 0,12 s cada ~2,6 s (deterministas). */
+  const flash = (t: number) => { const k = Math.floor(t / 2.6), at = k * 2.6 + 0.6 + 1.2 * rnd(k + 77), d = t - at; return d >= 0 && d < 0.12 ? 1 - d / 0.12 : d >= 0.2 && d < 0.27 ? 0.6 : 0; };
+
+  const update = (s: THREE.Scene, weather: string | undefined, tod: string | undefined, indoor: boolean, cam: THREE.Camera, t: number) => {
+    const sv = save(s);
+    // 1) volver al estado original del escenario
+    sv.lights.forEach(({ l, i, c, g, p }) => { l.intensity = i; l.color.copy(c); if (g) (l as THREE.HemisphereLight).groundColor.copy(g); if (p) l.position.copy(p); });
+    sv.clouds.forEach((o) => (o.visible = true));
+    sv.grounds.forEach(({ m, c }) => m.color.copy(c));
+    sv.glass.forEach(({ m, c, o }) => { m.color.copy(c); m.opacity = o; });
+    if (s.fog && sv.fog) (s.fog as THREE.Fog).color.copy(sv.fog);
+    if (!stars.parent) s.add(stars);
+    if (!dome.parent) s.add(dome);
+    dome.visible = false; sv.domes.forEach(({ m }) => (m.visible = true));
+    if (!root.parent) s.add(root);
+    stars.visible = false; root.visible = false;
+    const w = indoor ? undefined : weather;
+    if (!w && !tod) return null;
+    // 2) luz y cielo
+    const scale = (k: number) => sv.lights.forEach(({ l }) => (l.intensity *= k));
+    const tint = (sky: number, gnd: number, sun: number, sunK: number, hemiK: number) => sv.lights.forEach(({ l }) => {
+      if (l instanceof THREE.HemisphereLight) { l.color.setHex(sky); l.groundColor.setHex(gnd); l.intensity *= hemiK; }
+      else if (l instanceof THREE.DirectionalLight) { l.color.setHex(sun); l.intensity *= sunK; }
+      else if (l instanceof THREE.AmbientLight) l.intensity *= hemiK;
+    });
+    let sky: string | undefined, fog: number | undefined;
+    if (w === "rain") { tint(0xaab6c4, 0x4a5246, 0xdfe6ee, 0.55, 0.85); sky = "rain"; fog = 0xaeb8c3; }
+    if (w === "storm") { tint(0x8a94a2, 0x3a4038, 0xc8d0dc, 0.35, 0.7); sky = "storm"; fog = 0x6d7681; }
+    if (w === "snow") { tint(0xdfe8f4, 0xe8eef6, 0xf4f6fa, 0.7, 1.0); sky = "snow"; fog = 0xdfe6ee; sv.grounds.forEach(({ m }) => m.color.setHex(0xeef3f8)); }
+    if (tod === "sunset") { tint(0xffc49a, 0x5a4a5a, 0xffa25a, 0.95, 0.85); sv.lights.forEach(({ l, p }) => { if (l instanceof THREE.DirectionalLight && p) l.position.set(p.x * 1.6, p.y * 0.4, p.z * 1.6); });
+      if (!w || w === "wind") { sky = "sunset"; fog = 0xf2b38c; } }
+    if (tod === "night") { tint(indoor ? 0xffe2b8 : 0x5a6aa0, 0x1c2030, indoor ? 0xffd9a0 : 0xa8bcff, indoor ? 0.5 : 0.42, indoor ? 0.7 : 0.5);
+      sky = "night"; fog = 0x18213a;
+      if (!indoor) sv.glass.forEach(({ m }) => { m.color.setHex(0xffcf6e); m.opacity = 0.85; });   // ventanas encendidas
+      stars.visible = !indoor && w !== "storm" && w !== "rain"; }
+    if (w === "storm") { const f = flash(t); if (f > 0) scale(1 + 1.6 * f); }
+    if (sky) { domeM.map = skies()[sky]; domeM.needsUpdate = true; dome.visible = true; sv.clouds.forEach((o) => (o.visible = sky === "sunset")); }
+    if (fog !== undefined && s.fog) (s.fog as THREE.Fog).color.setHex(fog);
+    // 3) lo que cae o vuela, en un volumen que sigue a la cámara (por delante de ella)
+    rain.visible = snow.visible = leaves.visible = false;
+    if (w) {
+      root.visible = true;
+      const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion).setY(0).normalize();
+      const cx = cam.position.x + fwd.x * (BOX.d / 2 + 3), cz = cam.position.z + fwd.z * (BOX.d / 2 + 3);   // nada a menos de 3 m de la cámara (las gotas cercanas se veían como palos)
+      const lane = (i: number, sp: number, h = BOX.h) => ({ x: cx + (rnd(i) - 0.5) * BOX.w, z: cz + (rnd(i + 3000) - 0.5) * BOX.d, y: ((rnd(i + 6000) * h - t * sp) % h + h) % h });
+      if (w === "rain" || w === "storm") {
+        const tilt = w === "storm" ? 0.28 : 0.1, n = w === "storm" ? N_RAIN : Math.round(N_RAIN * 0.7); rain.visible = true; rain.count = n;
+        rainM.opacity = w === "storm" ? 0.45 : 0.36;
+        Q.setFromEuler(E.set(0, 0, tilt));
+        for (let i = 0; i < n; i++) { const L = lane(i, 11); P.set(L.x + L.y * tilt, L.y + 0.2, L.z); M.compose(P, Q, S); rain.setMatrixAt(i, M); }
+        rain.instanceMatrix.needsUpdate = true;
+      } else if (w === "snow") {
+        snow.visible = true;
+        for (let i = 0; i < N_SNOW; i++) { const L = lane(i, 0.9); P.set(L.x + 0.35 * Math.sin(t * 0.9 + i), L.y + 0.05, L.z + 0.25 * Math.cos(t * 0.7 + i * 1.3)); M.compose(P, Q.identity(), S); snow.setMatrixAt(i, M); }
+        snow.instanceMatrix.needsUpdate = true;
+      } else if (w === "wind") {
+        leaves.visible = true;
+        for (let i = 0; i < N_LEAF; i++) {   // cruzan de izquierda a derecha dando vueltas, a 0,3–4 m de altura
+          const sx = 5 + 4 * rnd(i + 11), x = cx - BOX.w / 2 + (((rnd(i) * BOX.w + t * sx) % BOX.w) + BOX.w) % BOX.w;
+          const y = 0.3 + 3.7 * rnd(i + 21) + 0.4 * Math.sin(t * 2.3 + i), z = cz + (rnd(i + 31) - 0.5) * BOX.d;
+          Q.setFromEuler(E.set(t * (3 + 4 * rnd(i + 41)) + i, t * 2.1 + i, t * 1.7));
+          P.set(x, y, z); S.setScalar(1.4); M.compose(P, Q, S); leaves.setMatrixAt(i, M);
+        }
+        S.setScalar(1); leaves.instanceMatrix.needsUpdate = true;
+      }
+    }
+    return fog ?? null;   // color de la bruma para el acabado clay (setStudio)
+  };
+  return { root, stars, dome, mats, update, flash };
+}
