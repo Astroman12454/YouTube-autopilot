@@ -94,6 +94,23 @@ def thunder(seed, close=True):
     return crack * 0.8 + roll * 1.2
 
 
+def crickets(n, seed):
+    """Grillos de noche: trenes de 3 chirridos (4–5 kHz) de varios grillos, a su ritmo."""
+    r = _rng(seed)
+    out = np.zeros(n)
+    for c in range(3):
+        f, per, t = r.uniform(4200, 5200), r.uniform(0.42, 0.6), r.uniform(0, 0.5)
+        pulse = int(0.018 * SR)
+        tt = np.arange(pulse) / SR
+        chirp = np.sin(2 * np.pi * f * tt) * np.hanning(pulse)
+        while t * SR < n - 4 * pulse:
+            for j in range(3):
+                i = int((t + j * 0.035) * SR)
+                out[i:i + pulse] += chirp * (0.6 + 0.4 * r.random())
+            t += per * r.uniform(0.9, 1.1)
+    return out * 0.5
+
+
 def sea(n, seed):
     wash = _band(n, 80, 2200, seed, tilt=-0.5)
     swell = 0.35 + 0.65 * (0.5 + 0.5 * np.sin(2 * np.pi * np.arange(n) / SR / 6.5 + _rng(seed).uniform(0, 6)))
@@ -453,6 +470,63 @@ def _toon_accents(buf: np.ndarray, scene: dict, si: int, fps: int) -> None:
             break
 
 
+def _js_rnd(n: float) -> float:
+    """= rnd() de Atmos.ts (relámpagos deterministas)."""
+    x = math.sin(n * 91.3458 + 17.17) * 47453.5453
+    return x - math.floor(x)
+
+
+def storm_flashes(t0: float, t1: float) -> list[float]:
+    """Destellos de la tormenta 3D entre t0 y t1 (segundos de escena), igual que flash() en Atmos.ts."""
+    out = []
+    for k in range(max(0, int(t0 // 2.6) - 1), int(t1 // 2.6) + 1):
+        at = k * 2.6 + 0.6 + 1.2 * _js_rnd(k + 77)
+        if t0 <= at < t1:
+            out.append(at)
+    return out
+
+
+def _toon_weather(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[float, str]]:
+    """Clima del humor 3D (18-12-2026): lluvia, tormenta con truenos en cada relámpago, viento, nieve y grillos de noche, en el tramo
+    de cada beat que lleva `weather` o `time_of_day: night`. Devuelve [(segundo, sonido)] para las pruebas."""
+    start = scene["start"] / fps
+    end = start + scene["frames"] / fps
+    beats = (scene.get("visual") or {}).get("beats") or []
+    done = []
+    for k, b in enumerate(beats):
+        w, tod = b.get("weather"), b.get("time_of_day")
+        if not w and tod != "night":
+            continue
+        a = float(b.get("at", 0.0))
+        z = float(beats[k + 1].get("at", 0.0)) if k + 1 < len(beats) else scene["frames"] / fps
+        n = int((z - a) * SR)
+        if n <= int(0.1 * SR):
+            continue
+        env = np.ones(n)
+        nf = min(int(0.12 * SR), n // 3)
+        env[:nf] = np.linspace(0, 1, nf)
+        env[-nf:] = np.linspace(1, 0, nf)
+        seed = 7000 + si * 31 + k
+        layers = []
+        if w == "rain":
+            layers = [("rain", rain(n, seed), 0.16)]
+        elif w == "storm":
+            layers = [("rain", rain(n, seed), 0.22), ("wind", wind(n, seed + 1, strong=True), 0.12)]
+            for j, t in enumerate(storm_flashes(a, z)):
+                _place(buf, thunder(seed + j, close=True), start + t + 0.05, 0.42, pan=0.3 * math.sin(j + si))
+                done.append((round(start + t, 2), "thunder"))
+        elif w == "wind":
+            layers = [("wind", wind(n, seed, strong=True), 0.18)]
+        elif w == "snow":
+            layers = [("wind", wind(n, seed), 0.07)]
+        if tod == "night" and w not in ("rain", "storm"):
+            layers.append(("crickets", crickets(n, seed + 5), 0.06))
+        for name, x, g in layers:
+            _place(buf, x * env, start + a, g)
+            done.append((round(start + a, 2), name))
+    return done
+
+
 # ----------------------------------------------------------------- pista completa
 def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0, *, cam_sfx: bool = False, punch: bool = False, loop: bool = False) -> np.ndarray:
     total = int((duration + 1.0) * SR)
@@ -512,6 +586,8 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0, *, c
                     _place(buf, hit(si * 17 + k), start + at, 0.35)
                 if b.get("screen"):
                     _place(buf, hit(si * 41 + k), start + at + (0.75 if b["screen"].get("stamp") else 0.2), 0.4)
+        if v.get("kind") == "info" and v.get("beats"):
+            _toon_weather(buf, s, si, fps)
         if v.get("kind") == "info":   # cada cambio de titular: barrido suave; golpes en tonos de alarma y en impactos
             if toon:
                 _toon_accents(buf, s, si, fps)

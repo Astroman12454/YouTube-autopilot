@@ -34,3 +34,24 @@ def test_atmos_lists_match_render():
 def test_indoor_sets_cover_hand_and_kit():
     ins = validate.indoor_sets()
     assert {"toon_living", "toon_kitchen", "toon_concert"} <= ins and "toon_suburb" not in ins
+
+
+def test_weather_sounds_follow_beats():
+    import numpy as np
+    from cutaway.engine import sfx
+    sc = {"start": 0, "frames": 300, "words": [], "visual": {"kind": "info", "beats": [
+        {"at": 0.0, "bg": "toon_suburb"},
+        {"at": 2.0, "bg": "toon_suburb", "weather": "storm"},
+        {"at": 8.0, "bg": "toon_suburb", "time_of_day": "night"}]}}
+    buf = np.zeros((int(11 * sfx.SR), 2))
+    done = sfx._toon_weather(buf, sc, 0, 30)
+    names = [n for _, n in done]
+    assert "rain" in names and "crickets" in names and "thunder" in names
+    assert all(2.0 <= t < 8.0 for t, n in done if n == "thunder")
+    assert np.abs(buf[: int(1.9 * sfx.SR)]).max() == 0          # el primer beat (sin clima) queda en silencio
+    assert np.abs(buf[int(3 * sfx.SR):int(7 * sfx.SR)]).max() > 0
+
+
+def test_storm_flash_formula_matches_render():
+    ts = (SRC / "Atmos.ts").read_text(encoding="utf-8")
+    assert "Math.sin(n * 91.3458 + 17.17) * 47453.5453" in ts and "k * 2.6 + 0.6 + 1.2 * rnd(k + 77)" in ts
