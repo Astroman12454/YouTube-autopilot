@@ -480,6 +480,33 @@
       "prueba": true,
       "status": "not_published",
       "note": "Prueba no publicada: revisión visual: In frame 11 (penultimate frame), two overlay headlines ('GALACTIC OVERLORD' in white and yellow) are drawn directly on top of each other, making the text overlapping and hard to read. · (revisado por gemini/gemini-3.5-flash)"
+    },
+    {
+      "id": "2026-12-18-accidental-emperor-r2-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 50283783247,
+      "render": {
+        "qa": "passed",
+        "duration_s": 21.23,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 80.0
+      },
+      "scheduled_at": "2026-12-18T13:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-18T11:59:16.000Z",
+        "publish_run": 50283783247
+      },
+      "note": "Producción automática (GitHub) 13:00. QA superado (21.23 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ]
 }
