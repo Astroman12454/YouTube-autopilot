@@ -559,7 +559,7 @@
     },
     {
       "id": "2026-12-18-hammered-wedding-01-en",
-      "status": "scheduled",
+      "status": "published",
       "title": "POV: You Got Hammered At A Wedding",
       "render_run": 50323826831,
       "render": {
@@ -578,7 +578,17 @@
         ],
         "youtube_via": "buffer",
         "due_at": "2026-12-18T16:59:28.000Z",
-        "publish_run": 50323826831
+        "publish_run": 50323826831,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhGPRHTSOdV/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7720689809903111463",
+          "youtube": "https://www.youtube.com/shorts/0qu8zBtBJAc"
+        }
       },
       "note": "Producción automática (GitHub) 18:00. QA superado (16.07 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
     },
