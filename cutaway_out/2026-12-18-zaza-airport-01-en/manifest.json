@@ -1,0 +1,84 @@
+{
+  "episode_id": "2026-12-18-zaza-airport-01-en",
+  "title": "POV: You Got Cooked On Zaza At The Airport",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.98,
+  "duration_s": 16.83,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.5
+    },
+    {
+      "id": "s2",
+      "start_s": 2.5,
+      "seconds": 2.83
+    },
+    {
+      "id": "s3",
+      "start_s": 5.33,
+      "seconds": 3.43
+    },
+    {
+      "id": "s4",
+      "start_s": 8.77,
+      "seconds": 4.53
+    },
+    {
+      "id": "s5",
+      "start_s": 13.3,
+      "seconds": 3.53
+    }
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Airline meal",
+      "url": "https://en.wikipedia.org/wiki/Airline_meal"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "The first airline meals were served by Handley Page Transport, an airline company founded in 1919. Passengers could choose from a selection of sandwiches and fruit.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "POV: You Got Cooked On Zaza At The Airport",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.35,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 97.4,
+      "local_moving_pct": 97.0,
+      "dead_pct": 2.6,
+      "longest_dead_s": 0.13,
+      "moving_area_pct": 30.8,
+      "composition_change_s": 3.36,
+      "hard_cuts": 4
+    },
+    "duration_s": 16.83,
+    "lufs": -14.4,
+    "size_mb": 11.9
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 75.0,
+    "median_offset_ms": 76
+  }
+}
