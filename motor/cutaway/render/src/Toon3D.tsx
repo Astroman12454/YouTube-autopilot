@@ -7,6 +7,7 @@ import { clayArm, poseArm, strideArms } from "./ClayArms";
 import { expression, squash } from "./Acting";
 import { drawLips, shapeLips } from "./ClaySpeech";
 import { drawEyes, faceSurface } from "./ClayEyes";
+import { buildParticles, type Burst } from "./Particles";
 import { cloudRing } from "./ClaySky";
 import { brickFinish, pastryParts, sunsetPrint } from "./ClayDecor";
 import { roomKey, lightGrid, panelCeiling } from "./ClayInterior";
@@ -3188,10 +3189,10 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
 export const moveBlur = (move: string | undefined, u: number) => (move === "whip" ? (cutFix() ? sweep(u).blur : 5 * Math.max(0, 1 - u / 0.22)) : move === "crash" ? 6 * Math.max(0, 1 - u / 0.2) : 0);
 
 export const ON_TWOS = true;
-type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[] };
+type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; burst?: { kind: Burst; bt: number; seed: number } };
 // Rapier (física 3D, rapier3d.ts) se carga antes de construir ningún escenario: así un escenario puede usar physicsDrop().
 export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner {...p} /> : null);
-const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras }) => {
+const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
   const fastSweep = cutFix() && move === "whip" && bt < SWEEP;
@@ -3209,6 +3210,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   // caricaturas a los lados de Earl (beat.extras, máx. 2; no con el secundario en plano)
   const exKey = (extras ?? []).slice(0, 2).join(",");
   const ex = useMemo(() => exKey ? exKey.split(",").map((ty) => { const [tp, tc] = ty.split(":"); const k = new Kit(); k.s = b.s; const actor = buildCaricature(k, tp, tc ? parseInt(tc, 16) : undefined); if (actor) rimLight(actor.root); return actor; }) : [], [b, exKey]);
+  const fx = useMemo(() => buildParticles(), [b]);   // impact_particles (18-12-2026)
+  useLayoutEffect(() => { b.s.add(fx.root); return () => { fx.root.removeFromParent(); }; }, [b, fx]);
   // Si cambia el reparto sin cambiar el fondo, retirar las mallas previas.
   useLayoutEffect(() => {
     ex.forEach(({root}) => b.s.add(root));
@@ -3219,7 +3222,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   useLayoutEffect(() => {
     if (!ref.current) return;
     const btq = move ? (onTwos ? Math.floor(bt * 15 + 1e-4) / 15 : bt) : 0;
-    const key = `${name}|${person?.prop}|${person2?.prop}|${t}|${shot}|${insert}|${move}|${btq}|${person ? `${person.fx}|${person.pose}|${person.mood}` : ""}|${person2 ? `${person2.fx}|${person2.pose}|${person2.mood}` : ""}|${speaker}|${size}|${exKey}`;
+    const key = `${name}|${person?.prop}|${person2?.prop}|${t}|${shot}|${insert}|${move}|${btq}|${person ? `${person.fx}|${person.pose}|${person.mood}` : ""}|${person2 ? `${person2.fx}|${person2.pose}|${person2.mood}` : ""}|${speaker}|${size}|${exKey}|${burst ? `${burst.kind}|${Math.round(burst.bt * 30)}` : ""}`;
     if (rRef.current && key === last.current) return;
     last.current = key;
     if (!rRef.current) {
@@ -3264,6 +3267,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       cast.push({X: x, Z: z});
     }
     if (!insert && move !== "face" && (cutFix() || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M);
+    fx.update(burst && w1 && !insert ? burst.kind : null, burst?.bt ?? 0, w1?.X ?? 0, w1?.Z ?? 0, c, burst?.seed ?? 0, PERSON_M);
     if (CAVITY) {
       const p = pRef.current ??= makePost(W * Q, H * Q);
       if (p.studio) {

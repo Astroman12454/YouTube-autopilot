@@ -344,6 +344,11 @@
     },
     "none": {
      "how": "Sin mejora en prueba."
+    },
+    "impact_particles": {
+     "boost": true,
+     "since": "2026-12-18",
+     "how": "Activa impact_particles en upgrades: confeti al celebrar (cheer), polvo y estrellitas al asustarse o recibir un golpe (panic, recoil, facepalm o shake) y chispas al señalar (point), 0,7 s cuando el protagonista cambia de gesto. Nunca en la portada ni en primeros planos o inserts."
     }
    }
   },
