@@ -395,6 +395,11 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
         mix(silent, voice_wav, music_wav, final, tl["duration_s"] if not frames else qa.duration(silent), sfx_wav, lead_s=tl["lead_s"])
         silent.unlink(missing_ok=True)
         report = qa.check(final, tl["duration_s"] if not frames else None, engine, method, "humor" if ep.get("format") == "humor" else ep.get("style", "cutaway"))
+        if ep.get("format") == "humor" and not frames:   # 18-12-2026: media pantalla de pared lisa (avión de los reposabrazos) bloquea
+            from cutaway.engine import review
+            if empty := review.empty_frames(final, tl):
+                report["problems"] = [*report.get("problems", []), *empty]
+                report["passed"] = False
         qa.contact_sheet(final, out / "contact.jpg")
         cover_at = cover_time(tl)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{cover_at:.2f}", "-i", str(final), "-frames:v", "1", "-q:v", "2", str(out / "cover.jpg")], check=False)

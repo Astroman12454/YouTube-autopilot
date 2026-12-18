@@ -129,6 +129,53 @@ def dark_3d(img: Image.Image) -> bool:
     return float(g.mean()) < 46 and float((g > 70).mean()) < 0.1
 
 
+def empty_area(img: Image.Image, blk: int = 40, thr: float = 3.0) -> float:
+    """Mayor zona lisa y continua (pared o suelo sin nada) entre el titular y los subtítulos, en fracción de esa franja.
+    18-12-2026, análisis del 14-12: en el avión de los reposabrazos media pantalla era una pared gris lisa (0,70; un plano
+    normal con suelo grande no pasa de 0,43). Bloques de 40 px casi sin variación unidos por los lados."""
+    g = np.asarray(img.convert("L"), dtype=np.float32)[380:1500]
+    h, w = g.shape[0] - g.shape[0] % blk, g.shape[1] - g.shape[1] % blk
+    flat = g[:h, :w].reshape(h // blk, blk, w // blk, blk).std(axis=(1, 3)) < thr
+    seen = np.zeros_like(flat)
+    best = 0
+    for i0, j0 in zip(*np.nonzero(flat)):
+        if seen[i0, j0]:
+            continue
+        stack, n = [(i0, j0)], 0
+        seen[i0, j0] = True
+        while stack:
+            i, j = stack.pop(); n += 1
+            for a, b in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
+                if 0 <= a < flat.shape[0] and 0 <= b < flat.shape[1] and flat[a, b] and not seen[a, b]:
+                    seen[a, b] = True; stack.append((a, b))
+        best = max(best, n)
+    return best / flat.size
+
+
+EMPTY_BLOCK, EMPTY_WARN = 0.5, 0.4
+
+
+def _toon(v: dict) -> bool:
+    return any(str(x).startswith("toon_") for x in [v.get("bg")] + [bb.get("bg") for bb in v.get("beats") or []])
+
+
+def empty_frames(video: Path, tl: dict, fps: int = 30) -> list[str]:
+    """Control del vídeo YA renderizado (lo hace GitHub en cada render, también en las pruebas): un fotograma por titular de los
+    escenarios 3D; bloquea si media pantalla es pared o suelo liso (EMPTY_BLOCK)."""
+    import tempfile
+    out = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for f, sid, _ in frames_for(tl, fps)[:30]:
+            sc = next((x for x in tl["scenes"] if x["id"] == sid), None)
+            if not sc or not _toon(sc["visual"]):
+                continue
+            jpg = Path(tmp) / f"{f}.jpg"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{f / fps:.3f}", "-i", str(video), "-frames:v", "1", str(jpg)], check=False)
+            if jpg.exists() and (e := empty_area(Image.open(jpg))) >= EMPTY_BLOCK:
+                out.append(f"plano vacío en {sid} ({f / fps:.1f} s): {e:.0%} de la pantalla es pared o suelo liso")
+    return out
+
+
 def run(ep: dict, tl: dict, props_path: Path, out: Path, render_dir: Path) -> dict:
     picks = frames_for(tl)
     for f in out.glob("f*.jpg"):
@@ -168,6 +215,12 @@ def run(ep: dict, tl: dict, props_path: Path, out: Path, render_dir: Path) -> di
         v = sc["visual"]
         if any(str(x).startswith("toon_") for x in [v.get("bg")] + [bb.get("bg") for bb in v.get("beats") or []]) and dark_3d(im):
             errors.append(f"{sid} (fotograma {f}): escenario 3D en negro (¿cámara dentro o detrás de un objeto?)")
+        if any(str(x).startswith("toon_") for x in [v.get("bg")] + [bb.get("bg") for bb in v.get("beats") or []]):
+            e = empty_area(im)
+            if e >= EMPTY_BLOCK:
+                errors.append(f"{sid} (fotograma {f}): {e:.0%} de la pantalla es una pared o suelo liso sin nada; reencuadra (otro plano, insert o el personaje más cerca)")
+            elif e >= EMPTY_WARN:
+                warnings.append(f"{sid} (fotograma {f}): {e:.0%} de la pantalla lisa; mira si el plano queda vacío")
         tile = Image.new("RGB", (W, H + 70), "#111")
         tile.paste(im.resize((W, H)), (0, 0))
         d = ImageDraw.Draw(tile)
