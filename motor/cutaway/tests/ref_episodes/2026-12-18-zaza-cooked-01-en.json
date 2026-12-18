@@ -1,0 +1,285 @@
+{
+  "episode_id": "2026-12-18-zaza-cooked-01-en",
+  "title": "POV: You Got Cooked On Zaza",
+  "style": "infographic",
+  "part": 1,
+  "parts": 1,
+  "pillar": "comedy",
+  "music": "stadium",
+  "format": "humor",
+  "upgrades": [
+    "rim_light"
+  ],
+  "captions_style": "karaoke",
+  "loop": false,
+  "experiment": "Espiral sin sentido estómago contra cerebro, dato de Doritos colado y giro; único cambio: rim_light",
+  "exp": {
+    "opening": "absurd_question",
+    "format": "spiral",
+    "ending": "twist",
+    "fact": "woven",
+    "length": "short",
+    "pov": "second",
+    "joke": "two_sides",
+    "pace": "fast",
+    "music": "stadium",
+    "topic": "us_satire",
+    "title": "pov",
+    "cast": "solo",
+    "upgrade": "rim_light",
+    "camera": "normal",
+    "frame": "none",
+    "hud": "none",
+    "captions": "karaoke"
+  },
+  "variety_exception": "Luis 18-12-2026: vídeo de locura sobre ir «hasta arriba de zaza», sin nombrar nunca la planta",
+  "characters": [],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Doritos originated at Casa de Fritos, a Frito-Lay restaurant at Disneyland, in the early 1960s.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Doritos",
+      "url": "https://en.wikipedia.org/wiki/Doritos"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "What if you got absolutely cooked on zaza?",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_zazaden",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "WHAT IF YOU'RE",
+            "hi": "COOKED",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "shrug",
+              "mood": "bored",
+              "x": 0.5
+            },
+            "time_of_day": "night",
+            "bg": "toon_zazaden",
+            "hi_tone": "red"
+          },
+          {
+            "head": "ON",
+            "hi": "ZAZA",
+            "cam": "orbit",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "dance",
+              "mood": "love",
+              "x": 0.5
+            },
+            "on": "zaza",
+            "time_of_day": "night",
+            "bg": "toon_zazaden"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "narration": "Your stomach wants nachos. Your brain says they're cops.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_nachocops",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "YOUR STOMACH",
+            "hi": "WANTS NACHOS",
+            "cam": "track",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "love",
+              "x": 0.5
+            },
+            "time_of_day": "night",
+            "bg": "toon_nachocops",
+            "hi_tone": "red"
+          },
+          {
+            "head": "YOUR BRAIN:",
+            "hi": "THEY'RE COPS",
+            "cam": "whip",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "panic",
+              "mood": "scared",
+              "x": 0.5
+            },
+            "on": "brain",
+            "time_of_day": "night",
+            "bg": "toon_nachocops"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "narration": "Stomach wins. Taco Bell is two blocks away. You arrive Thursday.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_tacowalk",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "STOMACH",
+            "hi": "WINS",
+            "cam": "track",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "run",
+              "mood": "happy",
+              "x": 0.5
+            },
+            "time_of_day": "night",
+            "bg": "toon_tacowalk",
+            "hi_tone": "red"
+          },
+          {
+            "head": "YOU ARRIVE",
+            "hi": "THURSDAY",
+            "cam": "dutch",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "fall",
+              "mood": "confused",
+              "x": 0.5
+            },
+            "on": "Thursday",
+            "time_of_day": "night",
+            "bg": "toon_tacowalk"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "narration": "Your brain hides you at Disneyland. Doritos were born there. Stomach wins again.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_chipland",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "BRAIN HIDES YOU",
+            "hi": "AT DISNEYLAND",
+            "cam": "orbit",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "look",
+              "mood": "scared",
+              "x": 0.5
+            },
+            "bg": "toon_chipland",
+            "hi_tone": "red"
+          },
+          {
+            "head": "DORITOS WERE",
+            "hi": "BORN HERE",
+            "cam": "crane",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "shock",
+              "x": 0.5
+            },
+            "on": "Doritos",
+            "bg": "toon_chipland"
+          },
+          {
+            "head": "STOMACH",
+            "hi": "WINS AGAIN",
+            "cam": "whip",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "happy",
+              "x": 0.5,
+              "prop": "taco"
+            },
+            "on": "Stomach",
+            "bg": "toon_chipland"
+          }
+        ]
+      },
+      "claim_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "You wake up in Canada, married to a nacho.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_nachowed",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "YOU WAKE UP",
+            "hi": "IN CANADA",
+            "cam": "crane",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "shrug",
+              "mood": "confused",
+              "x": 0.5
+            },
+            "weather": "snow",
+            "bg": "toon_nachowed",
+            "hi_tone": "red"
+          },
+          {
+            "head": "MARRIED TO",
+            "hi": "A NACHO",
+            "cam": "track",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "love",
+              "x": 0.5
+            },
+            "on": "married",
+            "weather": "snow",
+            "bg": "toon_nachowed"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -6,7 +6,8 @@ from pathlib import Path
 from cutaway.engine import experiments, run
 
 ROOT = Path(__file__).resolve().parents[2]
-EP = json.loads((ROOT / "episodes" / "2026-12-18-zaza-cooked-01-en.json").read_text())
+from cutaway.tests.refdata import ref
+EP = json.loads(ref("2026-12-18-zaza-cooked-01-en.json").read_text())
 
 
 def _with(**exp):
