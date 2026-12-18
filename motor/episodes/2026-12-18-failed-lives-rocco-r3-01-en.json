@@ -1,0 +1,282 @@
+{
+ "episode_id": "2026-12-18-failed-lives-rocco-r3-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-18T15:00:00+01:00",
+ "title": "I Lived Three Lives and Failed Every One",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "captions_style": "word",
+ "frame": "rec",
+ "loop": true,
+ "upgrades": [
+  "punch_sfx"
+ ],
+ "experiment": "List promise story with escalation, loop ending, face cams, game HUD, and dread music.",
+ "characters": [],
+ "sources": [],
+ "claims": [],
+ "exp": {
+  "opening": "list_promise",
+  "format": "story",
+  "ending": "loop",
+  "fact": "none",
+  "length": "medium",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "dread",
+  "topic": "alt_life",
+  "title": "i_statement",
+  "cast": "solo",
+  "upgrade": "punch_sfx",
+  "camera": "closeup",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "word"
+ },
+ "metadata": {
+  "youtube_title": "I Lived Three Lives and Failed Every One",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Three past lives that prove the universe hates Rocco.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_museum",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "3 PAST LIVES",
+      "hi": "UNIVERSE HATES",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_museum",
+      "cam": "orbit"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s2",
+   "narration": "In fourteen ninety-two, Rocco was a royal explorer. He sailed for months only to discover a very judgmental seagull.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_harbor",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "1492: ROYAL",
+      "hi": "EXPLORER",
+      "graphic": {
+       "type": "mission",
+       "text": "MISSION: LAND"
+      },
+      "bg": "toon_harbor",
+      "cam": "face"
+     },
+     {
+      "head": "SAILED FOR",
+      "hi": "MONTHS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_harbor",
+      "cam": "dutch",
+      "on": "sailed"
+     },
+     {
+      "head": "FOUND A",
+      "hi": "SEAGULL",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "neutral",
+       "x": 0.5
+      },
+      "bg": "toon_harbor",
+      "cam": "track",
+      "on": "discover"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s3",
+   "narration": "By eighteen fifty, he became a legendary cowboy. His own horse filed a restraining order and took his boots.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_desert",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "1850: HERO",
+      "hi": "COWBOY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_desert",
+      "cam": "orbit"
+     },
+     {
+      "head": "HORSE FILED",
+      "hi": "AN ORDER",
+      "graphic": {
+       "type": "scan",
+       "text": "SUSPECT: HORSE",
+       "x": 0.5,
+       "y": 0.5,
+       "w": 300,
+       "h": 450,
+       "color": "red"
+      },
+      "bg": "toon_desert",
+      "cam": "face",
+      "on": "filed"
+     },
+     {
+      "head": "HORSE TOOK",
+      "hi": "HIS BOOTS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_desert",
+      "cam": "track",
+      "on": "took"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s4",
+   "narration": "In the year three thousand, Rocco ruled the entire galaxy. He accidentally traded the sun for a lukewarm burrito.",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_saucerlot",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YEAR 3000:",
+      "hi": "GALAXY BOSS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_saucerlot",
+      "cam": "orbit"
+     },
+     {
+      "head": "RULED THE",
+      "hi": "GALAXY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "smug",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_saucerlot",
+      "cam": "track",
+      "on": "ruled"
+     },
+     {
+      "head": "TRADED THE",
+      "hi": "WHOLE SUN",
+      "graphic": {
+       "type": "boss",
+       "name": "FINAL BOSS",
+       "sub": "BURRITO",
+       "hp": 1,
+       "drain": 0.8
+      },
+      "bg": "toon_saucerlot",
+      "cam": "face",
+      "on": "traded"
+     },
+     {
+      "head": "FOR A",
+      "hi": "BURRITO",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_saucerlot",
+      "cam": "dutch",
+      "on": "lukewarm"
+     }
+    ]
+   },
+   "framing": true
+  },
+  {
+   "id": "s5",
+   "narration": "And that is why",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_museum",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "AND THAT",
+      "hi": "IS WHY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_museum",
+      "cam": "push",
+      "insert": "tip"
+     }
+    ]
+   },
+   "framing": true,
+   "reveal": true,
+   "pause_before": 0.5
+  }
+ ],
+ "written_by": "gemini/gemini-3.5-flash",
+ "prueba": true,
+ "idea": {
+  "key": "orynax/2026-12-15.json#7",
+  "title": "Dear Diary: Day 1 as a Mall Santa"
+ },
+ "fixes": "2026-12-18-failed-lives-rocco-r2-01-en"
+}
