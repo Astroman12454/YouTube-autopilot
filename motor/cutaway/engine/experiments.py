@@ -411,28 +411,63 @@ def plan(mode: str | None = None, seed: str | None = None, lane: str = "main") -
         if ranked and max(ranked)[0] > 1:
             winners[d] = max(ranked)[1]
 
-    if mode is None:
-        mode = "explore" if not winners or len(eps) % EXPLORE_EVERY == EXPLORE_EVERY - 1 else "exploit"
+    # Un solo cambio por vídeo (Luis, 18-12-2026, punto 5 de la lista: «que el motor aprenda solo»). Antes cada vídeo cambiaba
+    # muchas piezas a la vez y no se sabía cuál había funcionado. Ahora: todo igual que el vídeo anterior del mismo carril (o la
+    # ganadora, si ya hay una con datos), y UNA pieza distinta. report() compara cada vídeo con el anterior pieza a pieza.
+    # `mode` se conserva por compatibilidad: «exploit» prefiere las ganadoras como base; «explore», el vídeo anterior.
+    mode = mode or ("exploit" if winners else "explore")
     pick, why = {}, {}
     for d in B:
         if fixed.get(d) in ready[d]:
             pick[d], why[d] = fixed[d], "fijada por el canal"
         elif mode == "exploit" and d in winners:
             pick[d], why[d] = winners[d], f"mejor mediana de {TARGET[lane]}"
-        elif mode == "exploit" and last.get(d) in ready[d]:
-            pick[d], why[d] = last[d], "se mantiene para comparar"
+        elif last.get(d) in ready[d]:
+            pick[d], why[d] = last[d], "igual que el vídeo anterior (control)"
         else:
-            pick[d], why[d] = least(d, last.get(d)), "la menos probada"
-    if mode == "exploit":
-        free = [d for d in B if len(ready[d]) > 1 and fixed.get(d) not in ready[d]]
-        if free:
-            d = rnd.choice([d for d in free if d not in winners] or free)
-            pick[d], why[d] = least(d, pick[d]), "una variación frente a las opciones elegidas"
-    return {"mode": mode, "exp": pick, "why": why, "how": {d: B[d]["options"][o]["how"] for d, o in pick.items()}}
+            pick[d], why[d] = least(d), "sin vídeo anterior con esta pieza: la menos probada"
+    free = [d for d in B if len(ready[d]) > 1 and fixed.get(d) not in ready[d]]
+    if free:
+        def need(d: str) -> int:   # 2: hay algo que Luis pidió probar y aún no se ha probado; 1: algo con pocos datos; 0: todo probado
+            cands = [o for o in ready[d] if o != pick[d]]
+            if any(B[d]["options"][o].get("boost") and st[d][o]["n"] == 0 for o in cands):
+                return 2
+            return 1 if any(len(st[d][o]["scored"]) < MIN_SAMPLE for o in cands) else 0
+        top = max(need(d) for d in free)
+        d = rnd.choice([d for d in free if need(d) == top])
+        pick[d], why[d] = least(d, pick[d]), "EL ÚNICO CAMBIO de este vídeo"
+        changed = d
+    else:
+        changed = None
+    return {"mode": mode, "exp": pick, "why": why, "changed": changed,
+            "how": {d: B[d]["options"][o]["how"] for d, o in pick.items()}}
+
+
+def one_change_pairs(lane: str = "main") -> dict:
+    """Pares de vídeos seguidos del mismo carril que solo se diferencian en UNA pieza: {pieza: {opción: [índice nuevo / índice anterior]}}.
+    Es la comparación limpia del punto 5 (18-12-2026): todo lo demás igual, así que la diferencia es de esa pieza."""
+    eps, values = _sample(None, lane)
+    sc = _relative(values, TARGET[lane])
+    out: dict = {}
+    for prev, cur in zip(eps, eps[1:]):
+        a, b = prev.get("exp") or {}, cur.get("exp") or {}
+        diff = [d for d in set(a) | set(b) if a.get(d) != b.get(d)]
+        if len(diff) != 1 or prev["episode_id"] not in sc or cur["episode_id"] not in sc:
+            continue
+        d = diff[0]
+        out.setdefault(d, {}).setdefault(b.get(d), []).append(sc[cur["episode_id"]] / sc[prev["episode_id"]])
+    return out
 
 
 def report() -> str:
     lines = []
+    for lane, label in learn.LANES.items():
+        pairs = one_change_pairs(lane)
+        if pairs:
+            lines.append(f"\n{label} · UN SOLO CAMBIO (vídeo frente al anterior, todo lo demás igual): ×1 = igual, >1 = mejor")
+            for d, opts in sorted(pairs.items()):
+                for o, r in sorted(opts.items(), key=lambda kv: -statistics.median(kv[1])):
+                    lines.append(f"  {d} → {o}: ×{statistics.median(r):.2f} (n={len(r)})")
     for lane, label in learn.LANES.items():
         st = option_stats(lane=lane)
         _, paused = _eligible(st, lane)
@@ -460,7 +495,7 @@ def main(argv: list[str] | None = None) -> int:
     if cmd == "plan":
         mode = a[1] if len(a) > 1 and a[1] in ("explore", "exploit") else None
         p = plan(mode)
-        print(f"Modo: {p['mode']}  (2 de cada {EXPLORE_EVERY} explotan, 1 explora)")
+        print(f"Modo: {p['mode']}  · un solo cambio por vídeo: {p.get('changed') or 'ninguno'} (lo demás igual que el anterior)")
         print('"exp": ' + json.dumps(p["exp"], ensure_ascii=False))
         for d, o in p["exp"].items():
             print(f"  {d:8s} {o:24s} {p['why'][d]} · {p['how'][d]}")

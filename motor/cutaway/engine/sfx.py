@@ -454,7 +454,7 @@ def _toon_accents(buf: np.ndarray, scene: dict, si: int, fps: int) -> None:
 
 
 # ----------------------------------------------------------------- pista completa
-def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0, *, cam_sfx: bool = False) -> np.ndarray:
+def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0, *, cam_sfx: bool = False, punch: bool = False) -> np.ndarray:
     total = int((duration + 1.0) * SR)
     buf = np.zeros((total, 2))
     fade = 0.35
@@ -544,14 +544,17 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0, *, c
             sfx2.camera_moves(buf, v, si, start, dur)
         if si > 0:
             sfx2.transition_sound(buf, v, si, start)
+    if punch:   # punch_sfx (18-12-2026): efecto de dibujos en la palabra del remate
+        from cutaway.engine import stings
+        stings.place(buf, scenes, fps)
     peak = np.abs(buf).max()
     if peak > 0:
         buf *= 0.5 / peak if peak > 0.5 else 1.0
     return buf[: int(duration * SR)]
 
 
-def write(scenes: list[dict], fps: int, duration: float, dest: Path, *, cam_sfx: bool = False) -> Path:
-    x = build(scenes, fps, duration, cam_sfx=cam_sfx)
+def write(scenes: list[dict], fps: int, duration: float, dest: Path, *, cam_sfx: bool = False, punch: bool = False) -> Path:
+    x = build(scenes, fps, duration, cam_sfx=cam_sfx, punch=punch)
     pcm = (np.clip(x, -1, 1) * 32767).astype("<i2")
     with wave.open(str(dest), "wb") as w:
         w.setnchannels(2)

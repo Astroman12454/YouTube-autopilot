@@ -170,3 +170,23 @@ def test_look_checks():
     assert X._look_errors(ep, x) == []
     x2 = {"camera": "normal", "frame": "none", "hud": "none", "captions": "karaoke"}
     assert len(X._look_errors(ep, x2)) == 4
+
+
+def test_plan_changes_only_one_piece(monkeypatch):
+    """Punto 5 (18-12-2026): un solo cambio por vídeo frente al anterior del mismo carril."""
+    monkeypatch.setattr(X, "focus", lambda lane="main": {})
+    for seed in "abcdef":
+        p = X.plan(seed=seed)
+        last = X._sample(None, "main")[0][-1]["exp"] if X._sample(None, "main")[0] else {}
+        if last and p["mode"] == "explore":
+            diff = [d for d in p["exp"] if last.get(d) in X._eligible(X.option_stats(), "main")[0][d] and p["exp"][d] != last.get(d)]
+            assert diff == [p["changed"]]
+        assert p["why"][p["changed"]] == "EL ÚNICO CAMBIO de este vídeo"
+
+
+def test_one_change_pairs_measure_against_previous(monkeypatch):
+    eps = [{"episode_id": "a", "exp": {"opening": "pov", "music": "x"}}, {"episode_id": "b", "exp": {"opening": "action_open", "music": "x"}},
+           {"episode_id": "c", "exp": {"opening": "pov", "music": "y"}}]
+    monkeypatch.setattr(X, "_sample", lambda e, lane: (eps, {"a": {"youtube.views": 100}, "b": {"youtube.views": 200}, "c": {"youtube.views": 100}}))
+    pairs = X.one_change_pairs("main")
+    assert pairs == {"opening": {"action_open": [2.0]}}   # c cambia dos piezas: no cuenta
