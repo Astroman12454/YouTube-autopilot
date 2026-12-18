@@ -106,7 +106,9 @@ def crickets(n, seed):
         while t * SR < n - 4 * pulse:
             for j in range(3):
                 i = int((t + j * 0.035) * SR)
-                out[i:i + pulse] += chirp * (0.6 + 0.4 * r.random())
+                m = min(pulse, n - i)
+                if m > 0:
+                    out[i:i + m] += chirp[:m] * (0.6 + 0.4 * r.random())
             t += per * r.uniform(0.9, 1.1)
     return out * 0.5
 

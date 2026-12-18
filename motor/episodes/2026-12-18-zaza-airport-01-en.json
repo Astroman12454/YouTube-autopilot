@@ -1,0 +1,322 @@
+{
+  "episode_id": "2026-12-18-zaza-airport-01-en",
+  "title": "POV: You Got Cooked On Zaza At The Airport",
+  "style": "infographic",
+  "part": 1,
+  "parts": 1,
+  "pillar": "comedy",
+  "music": "stadium",
+  "format": "humor",
+  "upgrades": [
+    "hook_freeze"
+  ],
+  "captions_style": "karaoke",
+  "loop": false,
+  "experiment": "Espiral sin sentido pase contra snacks, dato 1919 colado; único cambio: hook_freeze (action_open, mix loud, 2 sitios)",
+  "exp": {
+    "opening": "action_open",
+    "format": "spiral",
+    "ending": "twist",
+    "fact": "woven",
+    "length": "short",
+    "pov": "second",
+    "joke": "two_sides",
+    "pace": "fast",
+    "music": "stadium",
+    "topic": "us_satire",
+    "title": "pov",
+    "cast": "solo",
+    "upgrade": "hook_freeze",
+    "camera": "normal",
+    "frame": "none",
+    "hud": "none",
+    "captions": "karaoke",
+    "mix": "loud",
+    "places": "few"
+  },
+  "variety_exception": "Luis 18-12-2026: dirección del día, vídeos de locura sobre ir «hasta arriba de zaza», construcción del modelo zaza-cooked",
+  "characters": [],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "The first airline meals were served by Handley Page Transport, an airline company founded in 1919. Passengers could choose from a selection of sandwiches and fruit.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Airline meal",
+      "url": "https://en.wikipedia.org/wiki/Airline_meal"
+    }
+  ],
+  "metadata": {
+    "youtube_title": "POV: You Got Cooked On Zaza At The Airport",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "You're cooked on zaza. Your gate is B12.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_zazagate",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "COOKED ON",
+            "hi": "ZAZA",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "panic",
+              "mood": "shock",
+              "x": 0.5,
+              "prop": "bag"
+            },
+            "bg": "toon_zazagate",
+            "time_of_day": "sunset",
+            "hi_tone": "red"
+          },
+          {
+            "head": "YOUR GATE:",
+            "hi": "B12",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "confused",
+              "x": 0.5
+            },
+            "bg": "toon_zazagate",
+            "cam": "orbit",
+            "on": "B12",
+            "time_of_day": "sunset"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "narration": "Your boarding pass says Denver. Your snacks say stay.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_zazagate",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "YOUR PASS",
+            "hi": "SAYS DENVER",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "smug",
+              "x": 0.5
+            },
+            "bg": "toon_zazagate",
+            "cam": "track",
+            "time_of_day": "sunset",
+            "hi_tone": "red"
+          },
+          {
+            "head": "YOUR SNACKS:",
+            "hi": "STAY",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "love",
+              "x": 0.5,
+              "prop": "popcorn"
+            },
+            "bg": "toon_zazagate",
+            "cam": "whip",
+            "on": "snacks",
+            "time_of_day": "sunset",
+            "drop": "boxes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "narration": "Snacks win. A pretzel adopts you. You board Thursday.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_zazagate",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "SNACKS",
+            "hi": "WIN",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "run",
+              "mood": "happy",
+              "x": 0.5,
+              "path": [
+                [
+                  0.2,
+                  -1.0
+                ],
+                [
+                  0.8,
+                  -5.0
+                ]
+              ]
+            },
+            "bg": "toon_zazagate",
+            "cam": "track",
+            "time_of_day": "night",
+            "hi_tone": "red"
+          },
+          {
+            "head": "A PRETZEL",
+            "hi": "ADOPTS YOU",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "dance",
+              "mood": "love",
+              "x": 0.5,
+              "prop": "hotdog"
+            },
+            "bg": "toon_zazagate",
+            "cam": "crane",
+            "on": "pretzel",
+            "time_of_day": "night"
+          },
+          {
+            "head": "YOU BOARD",
+            "hi": "THURSDAY",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "fall",
+              "mood": "confused",
+              "x": 0.5
+            },
+            "bg": "toon_zazagate",
+            "cam": "dutch",
+            "on": "Thursday",
+            "time_of_day": "night"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "narration": "Airline meals began in 1919: sandwiches and fruit. Now a peanut flies the plane.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_zazacabin",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "MEALS BEGAN",
+            "hi": "IN 1919",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "look",
+              "mood": "bored",
+              "x": 0.5
+            },
+            "bg": "toon_zazacabin",
+            "cam": "orbit",
+            "hi_tone": "red"
+          },
+          {
+            "head": "SANDWICHES",
+            "hi": "AND FRUIT",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "shrug",
+              "mood": "confused",
+              "x": 0.5,
+              "prop": "burger"
+            },
+            "bg": "toon_zazacabin",
+            "cam": "crane",
+            "on": "sandwiches"
+          },
+          {
+            "head": "A PEANUT",
+            "hi": "FLIES THE PLANE",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "panic",
+              "mood": "scared",
+              "x": 0.5
+            },
+            "bg": "toon_zazacabin",
+            "cam": "whip",
+            "on": "peanut"
+          }
+        ]
+      },
+      "claim_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "You land in Ohio, elected mayor of a pretzel.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_zazacabin",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "YOU LAND",
+            "hi": "IN OHIO",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "jump",
+              "mood": "shock",
+              "x": 0.5
+            },
+            "bg": "toon_zazacabin",
+            "cam": "crane",
+            "hi_tone": "red"
+          },
+          {
+            "head": "MAYOR OF",
+            "hi": "A PRETZEL",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "love",
+              "x": 0.5,
+              "prop": "trophy"
+            },
+            "bg": "toon_zazacabin",
+            "cam": "track",
+            "on": "mayor"
+          }
+        ]
+      }
+    }
+  ]
+}

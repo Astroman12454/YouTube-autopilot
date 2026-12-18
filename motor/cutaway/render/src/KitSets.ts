@@ -803,6 +803,23 @@ export const PROPS: Record<string, PropFn> = {
       glow(A, k.box(0.06, 0.06, 0.02, 0xffd23a, 0, 1.71, 0.16, 0.005, body), 0xffd23a, 0.6); glow(A, k.box(0.07, 0.08, 0.02, 0xffd23a, -0.2, 1.05, 0.1, 0.005, body), 0xffd23a, 0.5);
     }
     const ph = x * 1.7 + z; k.ups.push((t: number) => { body.rotation.z = 0.05 * Math.sin(t * 3 + ph); arms.forEach((a, i) => (a.rotation.z = (i ? 1 : -1) * (0.5 + 0.25 * Math.sin(t * 5 + ph + i)))); }); },
+  // ---- «one more beer» (Earl, 18-12-2026): lata o botella con cara, brazos, casco y botas que marcha y saluda (ejército de cervezas; sin marcas ni letras)
+  beer_soldier(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); const s = o.s ?? 1, body = k.group(0, 0, 0, g); body.scale.setScalar(s);
+    const c = C(o, "c", 0xd8a21a), c2 = C(o, "c2", 0xf4f0e0), bottle = !!o.bottle, gen = !!o.general;
+    if (bottle) { k.cyl(0.25, 0.25, 0.75, c, 0, 1.2, 0, body, 20); k.cyl(0.1, 0.25, 0.3, c, 0, 1.72, 0, body, 20); k.cyl(0.095, 0.1, 0.26, c, 0, 1.99, 0, body, 14); k.cyl(0.11, 0.11, 0.05, 0xc8c8d0, 0, 2.15, 0, body, 14); k.cyl(0.255, 0.255, 0.22, c2, 0, 1.2, 0, body, 20); }
+    else { k.cyl(0.3, 0.3, 0.95, c, 0, 1.15, 0, body, 22); k.cyl(0.3, 0.26, 0.05, 0xc8c8d0, 0, 1.65, 0, body, 22); k.cyl(0.26, 0.3, 0.05, 0xc8c8d0, 0, 0.65, 0, body, 22); k.cyl(0.305, 0.305, 0.24, c2, 0, 1.15, 0, body, 22); k.box(0.1, 0.02, 0.07, 0xd0d0d8, 0.08, 1.69, 0, 0.005, body); }
+    const fy = bottle ? 1.5 : 1.4, fr = bottle ? 0.25 : 0.3, fz = fr - 0.02;
+    [-1, 1].forEach((sd) => { k.ball(0.09, 0xffffff, sd * 0.12, fy, fz, body); k.ball(0.045, 0x1d1d22, sd * 0.12 + 0.01, fy - 0.01, fz + 0.07, body); const b = k.box(0.15, 0.03, 0.02, 0x1d1d22, sd * 0.13, fy + 0.13, fz + 0.04, 0.005, body); b.rotation.z = sd * 0.32; });
+    k.box(0.17, 0.03, 0.02, 0x7a2a1a, 0, fy - 0.15, fz + 0.04, 0.005, body);
+    const hc = gen ? 0xf2c21a : 0x5a6a2a, hy = bottle ? 2.2 : 1.74;   // casco (general: dorado con penacho)
+    const helm = k.ball(0.27, hc, 0, hy, 0, body); helm.scale.set(1, 0.7, 1); k.cyl(0.3, 0.3, 0.04, A.shade(hc, 0.8), 0, hy - 0.06, 0, body, 22);
+    if (gen) { k.ball(0.07, 0xd6262e, 0, hy + 0.22, 0, body); [-1, 1].forEach((sd) => k.box(0.2, 0.06, 0.1, 0xf2c21a, sd * 0.3, bottle ? 1.75 : 1.6, 0, 0.02, body)); } else glow(A, k.box(0.07, 0.07, 0.02, 0xffd23a, 0, hy - 0.02, 0.27, 0.005, body), 0xffd23a, 0.5);
+    const legs = [-1, 1].map((sd) => { const l = k.group(sd * 0.14, 0.66, 0, body); k.cyl(0.04, 0.04, 0.58, c2, 0, -0.29, 0, l, 8); k.box(0.14, 0.08, 0.24, 0x1d1d22, 0, -0.62, 0.05, 0.02, l); return l; });
+    const sh = bottle ? 1.35 : 1.3;
+    const arms = [-1, 1].map((sd) => { const a = k.group(sd * (bottle ? 0.27 : 0.32), sh, 0, body); k.cyl(0.035, 0.035, 0.45, c2, 0, -0.22, 0, a, 8); k.ball(0.06, 0xffffff, 0, -0.46, 0, a); return a; });
+    const ph = x * 1.9 + z * 0.7; k.ups.push((t: number) => { const w = t * 6 + ph, sw = o.still ? 0 : 1;
+      body.rotation.z = 0.04 * Math.sin(w) * sw; legs.forEach((l, i) => (l.rotation.x = Math.sin(w + i * Math.PI) * 0.5 * sw));
+      arms[0].rotation.z = -0.25 - 0.1 * Math.sin(w); arms[1].rotation.z = 2.4 + 0.15 * Math.sin(w * 0.5 + ph); }); },
   // lámpara de lava de pie (1,4 m): pie metálico, cristal violeta y burbujas que suben y bajan
   lava_lamp(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "lamp"); const c = C(o, "c", 0xb03ad0);
     k.cyl(0.18, 0.24, 0.5, 0x8a8e96, 0, 0.25, 0, g, 16); const gl = k.cyl(0.14, 0.2, 0.75, c, 0, 0.88, 0, g, 18); gl.material = A.T(c, 0.55); k.cyl(0.08, 0.14, 0.14, 0x8a8e96, 0, 1.32, 0, g, 16);
@@ -846,4 +863,13 @@ export const PROPS: Record<string, PropFn> = {
     [-0.14, 0.14].forEach((e) => { k.ball(0.09, 0xffffff, e, 0.4, 0.4, b); k.ball(0.045, 0x1d1d22, e, 0.4, 0.47, b); }); k.box(0.2, 0.035, 0.02, 0x8a2a3a, 0, 0.22, 0.42, 0.005, b);
     if (bride) { const v = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.6, 1.3, 18, 1, true), new A.THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, side: A.THREE.DoubleSide, depthWrite: false })); v.position.set(0, 0.3, -0.05); b.add(v); k.ball(0.09, 0xff7ab4, 0.65, -0.3, 0.2, b); }
     const ph = x + z; k.ups.push((t: number) => { b.rotation.z = 0.06 * Math.sin(t * 1.6 + ph); }); void ry; },
+  // ---- «cooked on zaza at the airport» (Rocco, 18-12-2026): cacahuete piloto con cara, gorra y alas; saca pecho y saluda
+  peanut_pilot(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); const s = o.s ?? 1, b = k.group(0, 0, 0, g); b.scale.setScalar(s);
+    const shell = 0xd8a868; const lo = k.ball(0.34, shell, 0, 0.6, 0, b); lo.scale.set(1, 1.15, 0.85); const hi = k.ball(0.28, shell, 0, 1.2, 0, b); hi.scale.set(1, 1.1, 0.85);
+    [[-0.12, 0.5], [0.15, 0.7], [-0.08, 0.95], [0.1, 1.35]].forEach(([dx, dy]) => k.ball(0.03, 0xb88848, dx, dy, 0.27, b));
+    [-0.1, 0.1].forEach((e) => { k.ball(0.075, 0xffffff, e, 1.25, 0.21, b); k.ball(0.035, 0x1d1d22, e + 0.01, 1.25, 0.27, b); }); k.box(0.14, 0.025, 0.02, 0x7a3a1a, 0, 1.1, 0.24, 0.005, b);
+    k.cyl(0.26, 0.3, 0.12, 0x1f3a7a, 0, 1.47, 0, b, 16); k.box(0.34, 0.03, 0.2, 0x1d1d22, 0, 1.42, 0.2, 0.005, b); k.ball(0.04, 0xffd23a, 0, 1.5, 0.27, b);
+    [-1, 1].forEach((sd) => { k.box(0.16, 0.05, 0.02, 0xffd23a, sd * 0.2, 0.85, 0.25, 0.004, b).rotation.z = sd * 0.4; k.cyl(0.04, 0.04, 0.3, 0x5a5a62, sd * 0.12, 0.15, 0, b, 8); k.box(0.14, 0.05, 0.2, 0x1d1d22, sd * 0.12, 0.02, 0.05, 0.01, b); });
+    const arms = [-1, 1].map((sd) => { const a = k.group(sd * 0.34, 0.8, 0, b); k.cyl(0.03, 0.03, 0.36, shell, 0, -0.18, 0, a, 8); k.ball(0.05, 0xffffff, 0, -0.38, 0, a); a.rotation.z = sd * 0.6; return a; });
+    const ph = x * 1.1 + z; k.ups.push((t: number) => { b.rotation.z = 0.05 * Math.sin(t * 2.6 + ph); arms.forEach((a, i) => (a.rotation.z = (i ? 1 : -1) * (0.6 + 0.35 * Math.sin(t * 4 + ph + i)))); }); },
 };
