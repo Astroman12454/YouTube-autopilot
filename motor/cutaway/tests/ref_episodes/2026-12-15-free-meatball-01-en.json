@@ -1,0 +1,327 @@
+{
+ "episode_id": "2026-12-15-free-meatball-01-en",
+ "title": "I Ate 400 Free Meatballs at Costco",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "mystery",
+ "format": "humor",
+ "upgrades": [
+  "squash_stretch"
+ ],
+ "captions_style": "karaoke",
+ "loop": false,
+ "experiment": "Entrada POV + espiral corta y r\u00e1pida con callback a la alb\u00f3ndiga, Gary de polic\u00eda de socios, m\u00fasica mystery, cifra en el t\u00edtulo",
+ "exp": {
+  "opening": "pov",
+  "format": "spiral",
+  "ending": "callback",
+  "fact": "none",
+  "length": "short",
+  "pov": "second",
+  "joke": "escalation",
+  "pace": "fast",
+  "music": "mystery",
+  "topic": "us_satire",
+  "title": "number",
+  "cast": "secondary",
+  "upgrade": "squash_stretch",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke"
+ },
+ "variety_exception": "Luis 12-12-2026: \u00absolo se renderizan v\u00eddeos de HUMOR con Earl\u00bb \u00b7 m\u00e1quina en autom\u00e1tico, 3 v\u00eddeos de humor al d\u00eda",
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "POV: you just took one free meatball.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_meatstand",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "POV:",
+      "hi": "FREE MEATBALL",
+      "bg": "toon_meatstand",
+      "cam": "whip",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "hi_tone": "red"
+     },
+     {
+      "head": "JUST ONE",
+      "hi": "RIGHT?",
+      "bg": "toon_meatstand",
+      "cam": "track",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "on": "meatball"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "By Tuesday, you live behind the toilet paper.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tpfort",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "TUESDAY",
+      "hi": "YOU LIVE HERE",
+      "bg": "toon_tpfort",
+      "cam": "crane",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "wave",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "hi_tone": "red"
+     },
+     {
+      "head": "ADDRESS:",
+      "hi": "PAPER AISLE",
+      "bg": "toon_tpfort",
+      "cam": "orbit",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "on": "toilet"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "By Friday, the sample ladies crown you king.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_meatthrone",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FRIDAY",
+      "hi": "SAMPLE LADIES",
+      "bg": "toon_meatthrone",
+      "cam": "dutch",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.5
+      }
+     },
+     {
+      "head": "ALL HAIL",
+      "hi": "MEATBALL KING",
+      "bg": "toon_meatthrone",
+      "cam": "whip",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "mood": "smug",
+        "x": 0.5
+       },
+       {
+        "type": "sfx_words",
+        "words": [
+         "KING",
+         "KING",
+         "KING"
+        ]
+       }
+      ],
+      "on": "crown",
+      "hi_tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Sir. That's meatball four hundred. I counted.",
+   "framing": true,
+   "pace": "fast",
+   "speaker": "secondary",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_memberdesk",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "GARY.",
+      "hi": "MEMBER POLICE",
+      "bg": "toon_memberdesk",
+      "cam": "track",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "mood": "shock",
+        "x": 0.28
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "point",
+        "mood": "angry",
+        "x": 0.73,
+        "prop": "clipboard"
+       }
+      ],
+      "hi_tone": "red"
+     },
+     {
+      "head": "MEATBALL",
+      "hi": "#400",
+      "bg": "toon_memberdesk",
+      "cam": "dutch",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "scared",
+        "x": 0.28
+       },
+       {
+        "type": "mascot",
+        "who": "secondary",
+        "pose": "facepalm",
+        "mood": "angry",
+        "x": 0.73,
+        "prop": "clipboard"
+       }
+      ],
+      "on": "four"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Your blood is forty percent marinara.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_saucelab",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOUR BLOOD",
+      "hi": "40% MARINARA",
+      "bg": "toon_saucelab",
+      "cam": "whip",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "mood": "shock",
+        "x": 0.3
+       },
+       {
+        "type": "xray",
+        "organ": "HEART",
+        "from": "chest",
+        "to": "belly",
+        "speaker": false
+       }
+      ],
+      "hi_tone": "red"
+     },
+     {
+      "head": "DOCTORS",
+      "hi": "ARE WORRIED",
+      "bg": "toon_saucelab",
+      "cam": "track",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.68
+      },
+      "on": "marinara"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "You escape with a canoe, and one meatball.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_storeexit",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "YOU ESCAPE",
+      "hi": "WITH A CANOE",
+      "bg": "toon_storeexit",
+      "cam": "crane",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "hi_tone": "red"
+     },
+     {
+      "head": "AND...",
+      "hi": "ONE MEATBALL",
+      "bg": "toon_storeexit",
+      "cam": "track",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "on": "meatball"
+     }
+    ]
+   }
+  }
+ ]
+}

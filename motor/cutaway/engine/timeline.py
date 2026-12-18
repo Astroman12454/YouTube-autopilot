@@ -48,6 +48,9 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
             from .shots import toon_plan
             pov = (ep.get("exp") or {}).get("format") == "pov_paranoia"
             vis["shots"] = toon_plan(vis, ws, frames[i], nf, fps, pov)
+            if ep.get("format") == "humor" and "clay_depth" in (ep.get("upgrades") or []):
+                from .reading import sync_amounts
+                sync_amounts(vis, ws, frames[i], nf, fps)
         if vis.get("kind") == "inv":   # director de planos del 3D: corte en cada beat y como mucho cada 2 s (ver shots.py)
             from . import shots as _shots
             if vis.get("plan"):   # plano a plano escrito a mano (norma de Luis, 2-12-2026): cada plano con su sitio según la frase
@@ -80,6 +83,7 @@ def resolve_beats(scene: dict, ws: list[dict], start: int, fps: int) -> dict:
     idx = beat_word_indices(scene["narration"], v["beats"])
     last = 0.0
     for k, (b, j) in enumerate(zip(v["beats"], idx)):
+        b.pop("hiFrame", None)  # Dato calculado a partir de esta voz, nunca heredado del guion.
         graphics = b.get("graphic")
         if str(b.get("bg", v.get("bg"))).startswith("toon_"):
             for g in graphics if isinstance(graphics, list) else [graphics]:

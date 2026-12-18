@@ -7,13 +7,19 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import { pathToFileURL, fileURLToPath } from "node:url";
 
+// Sin argumentos sigue probando el aspecto de producción.
+const args = process.argv.slice(2);
+if (args.length && (args.length !== 2 || args[0] !== "--upgrade" || args[1] !== "clay_depth")) {
+  throw new Error("Uso: node tools/check_sets.mjs [--upgrade clay_depth]");
+}
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ctx = new Proxy({}, { get: (_, k) => (k === "measureText" ? () => ({ width: 10 }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctx, style: {} }) };
 const out = path.join(mkdtempSync(path.join(os.tmpdir(), "sets-")), "sets.mjs");
-await build({ entryPoints: [path.join(here, "../src/Toon3D.tsx")], bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", jsx: "automatic" });
-const { checkAllSets, initPhysics } = await import(pathToFileURL(out).href);
+await build({ stdin: { contents: 'export {checkAllSets, initPhysics} from "./Toon3D"; export {setUpgrades} from "./upgrades";', resolveDir: path.join(here, "../src") }, bundle: true, platform: "node", format: "esm", outfile: out, logLevel: "error", jsx: "automatic" });
+const { checkAllSets, initPhysics, setUpgrades } = await import(pathToFileURL(out).href);
 await initPhysics();   // Rapier (rapier3d.ts): los escenarios con escombros lo necesitan
+setUpgrades(args.slice(1));
 const res = checkAllSets();
 const bad = res.filter((r) => r.error);
 for (const r of res) console.log(`${r.error ? "FALLA" : "ok   "} ${r.name}${r.error ? " — " + r.error : ""}`);

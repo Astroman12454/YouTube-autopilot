@@ -3,7 +3,16 @@
 // ComedySets (detrás) y Earl es SVG 2D (delante): este lienzo es transparente y va entre los dos.
 // Todo depende de `t` (determinista). Earl pisa en pantalla y ≈ 1500 px: la cámara está ajustada para que ahí caiga el césped (z ≈ 2).
 import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
+import { clayArm, poseArm, strideArms } from "./ClayArms";
 import { expression, squash } from "./Acting";
+import { drawLips, shapeLips } from "./ClaySpeech";
+import { drawEyes, faceSurface } from "./ClayEyes";
+import { cloudRing } from "./ClaySky";
+import { brickFinish, pastryParts, sunsetPrint } from "./ClayDecor";
+import { roomKey, lightGrid, panelCeiling } from "./ClayInterior";
+import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
+import { coverage } from "./RayCoverage";
+import { sweep, SWEEP } from "./CutMotion";
 import { frameCast } from "./Framing";
 import { has } from "./upgrades";
 import { installKitSets } from "./KitSets";
@@ -384,10 +393,12 @@ const ROOMS: Record<string, RoomDef> = {
   toon_stash: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0x8a98a8, ceilC: 0x6a7484 },
   toon_attic: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 3.4, side: 0xb08a5a, ceilC: 0x8a6a44 },
 };
-function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff") {
+function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff", outdoor = false) {
+  const clay = outdoor && has("clay_depth");
+  if (clay) { const clouds = cloudRing(top, bot); if (clouds) k.s.add(clouds); }
   const cv = document.createElement("canvas"); cv.width = 4; cv.height = 64; const c = cv.getContext("2d")!;
   const A = new THREE.Color(top), B = new THREE.Color(bot);
-  for (let y = 0; y < 64; y++) { c.fillStyle = `#${A.clone().lerp(B, Math.min(1, y / 35)).getHexString()}`; c.fillRect(0, y, 4, 1); }
+  for (let y = 0; y < 64; y++) { c.fillStyle = `#${A.clone().lerp(B, clay ? THREE.MathUtils.smoothstep(y, 22, 33) : Math.min(1, y / 35)).getHexString()}`; c.fillRect(0, y, 4, 1); }
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
   const m = new THREE.Mesh(new THREE.SphereGeometry(280, 24, 12), new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false, toneMapped: false }));
   m.userData.decor = true; m.userData.dome = true; k.s.add(m);
@@ -420,7 +431,14 @@ function completeRoom(k: Kit, r: RoomDef) {
   [-r.hx, r.hx].forEach((x) => k.box(0.3, r.ceil + 0.4, dep, r.side, x, (r.ceil + 0.4) / 2, (r.z0 + r.z1) / 2, 0.02));
   k.box(2 * r.hx + 0.3, r.ceil + 0.4, 0.3, r.side, 0, (r.ceil + 0.4) / 2, r.z1, 0.02);                      // pared de delante (detrás de la cámara)
   const cl = k.box(2 * r.hx + 0.3, 0.2, dep + 0.3, r.ceilC ?? 0xf4f2ec, 0, r.ceil + 0.1, (r.z0 + r.z1) / 2, 0.01); cl.userData.air = true;   // techo
-  for (let z = r.z0 + 2; z < r.z1 - 1; z += 3.5) [-r.hx / 2, r.hx / 2].forEach((x) => { const l = k.box(1.2, 0.05, 0.5, 0xfff8e0, x, r.ceil - 0.03, z, 0.01); l.material = T(0xfff8e0, 0.9); l.userData.air = true; });
+  const studio = has("clay_depth") && !r.plane;
+  if (studio) roomKey(k.s, cl, r);
+  const diffuser = studio ? panelCeiling(cl, r, r.ceilC ?? 0xf4f2ec) : T(0xfff8e0, 0.9);
+  for (const {x,y,z} of lightGrid(r)) {
+    const l = k.box(1.2, 0.05, 0.5, 0xfff8e0, x, studio ? y : r.ceil - 0.03, z, 0.01);
+    l.material = diffuser; l.userData.air = true;
+    if (studio) l.castShadow = l.receiveShadow = false;
+  }
   k.box(2 * r.hx, 0.12, 0.04, 0xe8e2d6, 0, 0.06, r.z1 - 0.17, 0.005);   // rodapié de la pared de delante
   // paredes con detalle (nunca un panel liso: con los giros de cámara se ven enteras)
   const trim = shade(r.side, 0.72), neon = toonBaseOf(k) === "toon_bowling" || toonBaseOf(k) === "toon_carwash";
@@ -946,20 +964,38 @@ function living(): Built {
   flat(k, 0xffffff, 40, 30, 0, 0, -6).material = tiles("planks", "#9a744a", "#7a5634", 14);
   const wp = k.box(14, 10, 0.3, 0xd8c49a, 0, 5, -3.2, 0.05);
   for (let x = -6.6; x < 7; x += 0.6) k.box(0.18, 8.6, 0.02, 0xcbb689, x, 5.5, -3.04, 0.01);                 // papel pintado a rayas
-  k.box(14, 0.1, 0.36, 0x8a6a3a, 0, 1.2, -3.02, 0.02); void wp;
+  const rail = k.box(14, 0.1, 0.36, 0x8a6a3a, 0, 1.2, -3.02, 0.02); void wp;
   // estantería con trofeos de pesca, reloj de cuco, mesita con lámpara y planta
-  const sh = k.group(-0.3, 0, -2.85); k.box(1.2, 2.0, 0.36, 0x7a5634, 0, 1.0, 0, 0.04, sh); [0.5, 1.1, 1.7].forEach((y) => k.box(1.1, 0.05, 0.34, 0x5a3a1a, 0, y, 0.02, 0.01, sh));
-  [[-0.35, 0.53, 0xf2c84a], [0.05, 0.53, 0xd6262e], [0.3, 1.13, 0x2a6ad6], [-0.3, 1.13, 0x3f9a44], [0.2, 1.73, 0xf2c84a]].forEach(([x, y, c]) => k.box(0.18, 0.3, 0.2, c, x, y + 0.15, 0.04, 0.04, sh));
+  // La trasera deja 2 cm hasta el rodapié y el lateral 7,5 cm hasta el brazo del sofá.
+  const sh = has("clay_depth") ? k.group(0, 0, -2.63) : k.group(-0.3, 0, -2.85);
+  if (has("clay_depth")) {
+    // Fondo y costados separados para que los libros se vean desde el sofá.
+    k.box(1.2, 2, 0.05, 0x553826, 0, 1, -0.155, 0.02, sh);
+    for (const side of [-1, 1]) k.box(0.06, 2, 0.31, 0x875731, side * 0.57, 1, 0.025, 0.02, sh);
+    k.box(1.08, 0.06, 0.31, 0x79502c, 0, 0.03, 0.025, 0.02, sh);
+    for (let i = 0; i < 6; i++) {
+      const h = 0.27 + 0.035 * (i % 4);
+      k.box(0.114, h, 0.21, [0x367787, 0xd2523a, 0xedb449][i%3], -0.45 + i * 0.126, 0.06 + h/2, 0.04, 0.009, sh);
+    }
+  } else k.box(1.2, 2.0, 0.36, 0x7a5634, 0, 1.0, 0, 0.04, sh);
+  [0.5, 1.1, 1.7].forEach((y) => k.box(has("clay_depth") ? 1.08 : 1.1, 0.05, has("clay_depth") ? 0.30 : 0.34, 0x5a3a1a, 0, y, 0.02, 0.01, sh));
+  [[-0.35, 0.53, 0xf2c84a], [0.05, 0.53, 0xd6262e], [0.3, 1.13, 0x2a6ad6], [-0.3, 1.13, 0x3f9a44], [0.2, 1.73, 0xf2c84a]].forEach(([x, y, c]) => k.box(0.18, 0.3, 0.2, c, x, y + (has("clay_depth") ? 0.145 : 0.15), 0.04, 0.04, sh));
   const st = k.group(3.9, 0, -2.6); k.box(0.7, 0.6, 0.5, 0x7a5634, 0, 0.3, 0, 0.04, st); k.cyl(0.12, 0.16, 0.08, 0x1d1d22, 0, 0.64, 0, st); k.cyl(0.02, 0.02, 0.4, 0x1d1d22, 0, 0.86, 0, st); k.cyl(0.14, 0.24, 0.26, 0xf2e2a8, 0, 1.12, 0, st);
-  const pl = k.group(-4.7, 0, -2.5); k.cyl(0.26, 0.2, 0.46, 0x8a5a32, 0, 0.23, 0, pl); [[0, 0.95], [0.2, 1.25], [-0.2, 1.2]].forEach(([x, y]) => k.ball(0.3, 0x3f9a44, x, y, 0, pl)); k.box(14, 0.4, 0.34, 0xa8884a, 0, 0.2, -3.0, 0.05);
+  const pl = k.group(-4.7, 0, -2.5); k.cyl(0.26, 0.2, 0.46, 0x8a5a32, 0, 0.23, 0, pl); [[0, 0.95], [0.2, 1.25], [-0.2, 1.2]].forEach(([x, y]) => k.ball(0.3, 0x3f9a44, x, y, 0, pl));
+  const skirting = k.box(14, 0.4, 0.34, 0xa8884a, 0, 0.2, -3.0, 0.05);
   [-5.5, 5.5].forEach((x) => k.box(0.3, 10, 8, 0xcbb689, x, 5, 0.8, 0.05));
-  k.box(2.4, 1.8, 0.2, 0x7a5a3a, -2.6, 2.7, -3.0, 0.06); label(k, [""], 2.1, 1.5, "#ff9a5a", "#000", -2.6, 2.7, -2.88);
+  k.box(2.4, 1.8, 0.2, 0x7a5a3a, -2.6, 2.7, -3.0, 0.06); const art = label(k, [""], 2.1, 1.5, "#ff9a5a", "#000", -2.6, 2.7, -2.88);
+  if (has("clay_depth")) art.material = sunsetPrint();
   k.ball(0.35, 0xffe46b, -2.4, 2.8, -2.84).scale.z = 0.1;
   k.box(0.9, 0.7, 0.06, 0x7a5a3a, 1.2, 3.0, -3.02, 0.03); label(k, ["🦅"], 0.75, 0.55, "#8fd3ff", "#5a3a1a", 1.2, 3.0, -2.98);
   flat(k, 0xffffff, 4, 2.2, -0.8, 0.01, -0.6).material = tiles("rug", "#a83a2a", "#f2c84a", 1);
   // sofá
   const so = k.group(-2.4, 0, -2.0); k.box(3, 0.6, 1.1, 0x6a8a4a, 0, 0.3, 0, 0.18, so); k.box(3, 0.9, 0.35, 0x5a7a3a, 0, 1.0, -0.4, 0.15, so);
   [-1.55, 1.55].forEach((x) => k.box(0.35, 0.8, 1.1, 0x5a7a3a, x, 0.4, 0, 0.15, so));
+  if (has("clay_depth")) {
+    k.solid(rail, "moldura"); k.solid(skirting, "rodapié");
+    k.solid(sh, "estantería"); k.solid(so, "sofá");
+  }
   // tele con imagen que parpadea
   const tv = k.group(2.3, 0, -2.2); k.box(1.6, 0.6, 0.6, 0x3a3e46, 0, 0.3, 0, 0.05, tv); k.box(1.6, 1.2, 0.7, 0x5a5e66, 0, 1.2, 0, 0.1, tv);
   const tc = document.createElement("canvas"); tc.width = 256; tc.height = 180; const tg = tc.getContext("2d")!; const tt = new THREE.CanvasTexture(tc);
@@ -1158,6 +1194,7 @@ function coffee(): Built {
   const cvb = document.createElement("canvas"); cvb.width = cvb.height = 128; const cb = cvb.getContext("2d")!;
   cb.fillStyle = "#e8dccb"; cb.fillRect(0, 0, 128, 128); cb.fillStyle = "#b25a3a";
   for (let r = 0; r < 8; r++) for (let q = 0; q < 4; q++) cb.fillRect(q * 32 + (r % 2 ? 16 : 0) - 16 + 2, r * 16 + 2, 28, 12);
+  if (has("clay_depth")) brickFinish(cb);
   const bt = new THREE.CanvasTexture(cvb); bt.wrapS = bt.wrapT = THREE.RepeatWrapping; bt.repeat.set(7, 5); bt.colorSpace = THREE.SRGBColorSpace;
   const wall = k.box(14, 10, 0.3, 0xffffff, 0, 5, -3.2, 0.05); wall.material = new THREE.MeshToonMaterial({ map: bt, gradientMap: grad() });
   // pizarra con precios y cartel de propinas
@@ -1171,15 +1208,42 @@ function coffee(): Built {
   // cafetera, tazas, vitrina y bote de propinas sobre el mostrador
   const em = k.group(-2.2, 1.08, -1.75); k.box(0.9, 0.7, 0.5, 0xc8ccd2, 0, 0.35, 0, 0.06, em); k.box(0.7, 0.12, 0.3, 0x3a3e46, 0, 0.62, 0.12, 0.03, em);
   [-0.2, 0.2].forEach((x) => k.cyl(0.07, 0.06, 0.12, 0xffffff, x, 0.06, 0.18, em, 12));
-  const pc = k.group(-0.6, 1.08, -1.6); k.box(1.3, 0.5, 0.6, 0x9fd8ff, 0, 0.25, 0, 0.04, pc);
-  [[-0.4, 0xd88a4a], [0, 0xf6b8c8], [0.4, 0x8a5a32]].forEach(([x, c]) => { const dn = k.mesh(new THREE.TorusGeometry(0.1, 0.05, 8, 16), c, x, 0.12, 0, 0.015, pc); dn.rotation.x = Math.PI / 2; });
+  const pc = k.group(has("clay_depth") ? -1.05 : -0.6, 1.08, -1.6);
+  if (has("clay_depth")) {
+    // Una bandeja sobre un expositor con pie. La antigua caja opaca ocultaba el producto.
+    k.box(1.05, 0.20, 0.48, 0x185d62, 0, 0.10, 0, 0.03, pc);
+    k.box(1.3, 0.05, 0.6, 0xffd49a, 0, 0.225, 0, 0.02, pc);
+    const pastry = pastryParts();
+    [0xf99936, 0xff779b, 0x772e1f].forEach((color, i) => {
+      const x = (i - 1) * 0.38;
+      k.mesh(pastry.dough, 0xcb7737, x, 0.25 + pastry.center, 0, 0.008, pc);
+      k.mesh(pastry.icing, color, x, 0.25 + pastry.center, 0, 0.008, pc);
+    });
+  } else {
+    k.box(1.3, 0.5, 0.6, 0x9fd8ff, 0, 0.25, 0, 0.04, pc);
+    [[-0.4, 0xd88a4a], [0, 0xf6b8c8], [0.4, 0x8a5a32]].forEach(([x, c]) => { const dn = k.mesh(new THREE.TorusGeometry(0.1, 0.05, 8, 16), c, x, 0.12, 0, 0.015, pc); dn.rotation.x = Math.PI / 2; });
+  }
   const jar = k.group(2.4, 1.08, -1.5); k.cyl(0.13, 0.13, 0.3, 0xcfefff, 0, 0.15, 0, jar, 14); label(k, ["TIPS"], 0.22, 0.1, "#ffffff", "#2f7a3a", 2.4, 1.24, -1.36);
   // pantalla de cobro en el mostrador, girada hacia el cliente
   const pos = k.group(1.1, 1.08, -1.45); k.cyl(0.04, 0.06, 0.3, 0x3a3e46, 0, 0.15, 0, pos, 10);
   const ph = k.group(0, 0.5, 0, pos); k.box(0.9, 0.66, 0.05, 0x1d1d22, 0, 0, 0, 0.04, ph); const sc = tipScreen(k, 0.82, 0.58); sc.position.z = 0.03; ph.add(sc); k.focus = sc;
   k.ups.push((t) => { const p = Math.min(1, Math.max(0, (t - 0.4) / 0.5)); ph.rotation.y = Math.PI * (1 - p) + 0.06 * Math.sin(t * 3); ph.rotation.x = -0.25; });   // se da la vuelta hacia Earl
   // lámparas colgantes (cuelgan del techo: air) y planta
+  if (has("clay_depth")) {
+    for (const x of [-1.62, 1.62]) {
+      const lamp = k.group(x, 2.52, -2.28); lamp.userData.air = true;
+      const length = ROOMS.toon_coffee.ceil - lamp.position.y;
+      k.cyl(0.013, 0.013, length, 0x402c30, 0, length / 2, 0, lamp, 8);
+      k.cyl(0.068, 0.105, 0.12, 0xc98b44, 0, -0.06, 0, lamp);
+      k.mesh(new THREE.CylinderGeometry(0.105, 0.33, 0.21, 24, 1, true), 0x146f70, 0, -0.225, 0, 0.018, lamp);
+      k.cyl(0.33, 0.33, 0.032, 0xfdbd5c, 0, -0.346, 0, lamp, 24);
+      const bulb = k.mesh(new THREE.SphereGeometry(0.119, 18, 8, 0, Math.PI*2, Math.PI/2, Math.PI/2),
+        0xffe59c, 0, -0.362, 0, 0, lamp, 1.15);
+      bulb.castShadow = false;
+    }
+  } else {
   [-2.4, 0, 2.4].forEach((x) => { const l = k.group(x, 4.2, -1.8); l.userData.air = true; k.cyl(0.01, 0.01, 1.4, 0x1d1d22, 0, 0.7, 0, l, 4); k.mesh(new THREE.ConeGeometry(0.3, 0.3, 16, 1, true), 0x2f7a3a, 0, -0.05, 0, 0.02, l); k.ball(0.09, 0xfff2b0, 0, -0.16, 0, l).material = T(0xfff2b0, 0.9); });
+  }
   const pl = k.group(-4.5, 0, -2.4); k.cyl(0.28, 0.2, 0.5, 0xc8643a, 0, 0.25, 0, pl); [[0, 0.95], [0.2, 1.25], [-0.2, 1.2]].forEach(([x, y]) => k.ball(0.32, 0x3f9a44, x, y, 0, pl));
   return camera(k, "toon_coffee");
 }
@@ -2548,7 +2612,9 @@ function buildEarl3D(k: Kit) {
   k.mesh(new THREE.SphereGeometry(0.2, 20, 14), 0xffffff, 0, 0.2, 0.1, 0.03, torso).scale.set(1.05, 1, 0.7);   // barriga con camiseta blanca
   k.box(0.26, 0.42, 0.06, 0xffffff, 0, 0.42, 0.2, 0.03, torso);
   k.box(0.56, 0.07, 0.44, 0x5a3a1a, 0, 0.04, 0.02, 0.02, torso); k.box(0.1, 0.08, 0.05, 0xd8b23a, 0, 0.04, 0.24, 0.01, torso);
-  const arm = (x: number) => { const sh = k.group(x, 0.6, 0, torso); k.cyl(0.06, 0.055, 0.3, SK, 0, -0.15, 0, sh);
+  const arm = (x: number) => {
+    if (has("clay_depth")) return clayArm(k, torso, x, 0.6, .30, 0xc8282e, SK, SK);
+    const sh = k.group(x, 0.6, 0, torso); k.cyl(0.06, 0.055, 0.3, SK, 0, -0.15, 0, sh);
     const el = k.group(0, -0.3, 0, sh); k.cyl(0.055, 0.05, 0.28, SK, 0, -0.14, 0, el); const hand = k.ball(0.075, SK, 0, -0.31, 0, el); return { sh, el, hand }; };
   const LA = arm(-0.33), RA = arm(0.33);
   // objetos en la mano del brazo más levantado (para que se vean)
@@ -2589,12 +2655,16 @@ function buildEarl3D(k: Kit) {
   k.ups.push((t) => { halo.position.y = 0.78 + 0.03 * Math.sin(t * 3); });
   // cara: textura en un plano curvo delante de la calavera
   const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
-  const face = new THREE.Mesh(new THREE.SphereGeometry(0.318, 24, 16, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.26, Math.PI * 0.5), new THREE.MeshBasicMaterial({ map: ft, transparent: true }));
-  face.position.set(0, 0.3, 0); face.rotation.y = -Math.PI / 2 + Math.PI / 2; head.add(face);
-  const drawFace = (mood: string, open: number, t: number) => {
+  const eyes = { x: 92, y: 100, rx: 25, ry: 28, iris: "#475465", brow: "#7a4a22", thickness: 11 };
+  const face = new THREE.Mesh(faceSurface(eyes, 0.318, Math.PI * 0.24, Math.PI * 0.52, Math.PI * 0.26, Math.PI * 0.5), new THREE.MeshBasicMaterial({ map: ft, transparent: true }));
+  if (has("clay_depth")) shapeLips(face.geometry);
+  face.position.set(0, 0.3, 0); head.add(face);
+  const drawFace = (p: Person3D, open: number, t: number) => {
+    const { mood } = p;
     const c = fx; c.clearRect(0, 0, 256, 256); c.lineWidth = 7; c.strokeStyle = "#1d1d22";
     const blink = Math.sin(t * 2.1) > 0.985;
-    [[92, 100], [164, 100]].forEach(([x, y], i) => {
+    if (has("clay_depth")) drawEyes(c, eyes, p, t, open);
+    else [[92, 100], [164, 100]].forEach(([x, y], i) => {
       c.save();
       if (has("cartoon_face") && !blink && (mood === "shock" || mood === "scared")) {
         const pop = 1 + 0.14 * Math.max(0, Math.sin(t * 13));
@@ -2607,10 +2677,13 @@ function buildEarl3D(k: Kit) {
       c.restore();
     });
     if (has("cartoon_face")) expression(c, mood, t);
-    c.fillStyle = "#5a1a1a";
-    if (open > 0.06) { c.beginPath(); c.ellipse(128, 186, 34 - 6 * open, 7 + 30 * open, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = "#e0606a"; c.beginPath(); c.ellipse(128, 196 + 14 * open, 16, 5 + 6 * open, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = "#fff"; c.fillRect(108, 180 - 26 * open, 40, 9); c.fillStyle = "#5a1a1a"; c.fillRect(124, 180 - 26 * open, 10, 9); }
-    else if (mood === "happy" || mood === "smug") { c.fillStyle = "#fff"; c.beginPath(); c.moveTo(92, 178); c.quadraticCurveTo(128, 222, 164, 178); c.closePath(); c.fill(); c.stroke(); c.fillStyle = "#1d1d22"; c.fillRect(122, 178, 12, 16); }
-    else { c.beginPath(); c.ellipse(128, 192, 16, mood === "shock" ? 20 : 11, 0, 0, Math.PI * 2); c.fill(); c.stroke(); }
+    if (has("clay_depth")) drawLips(c, "beard", open, mood);
+    else {
+      c.fillStyle = "#5a1a1a";
+      if (open > 0.06) { c.beginPath(); c.ellipse(128, 186, 34 - 6 * open, 7 + 30 * open, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = "#e0606a"; c.beginPath(); c.ellipse(128, 196 + 14 * open, 16, 5 + 6 * open, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = "#fff"; c.fillRect(108, 180 - 26 * open, 40, 9); c.fillStyle = "#5a1a1a"; c.fillRect(124, 180 - 26 * open, 10, 9); }
+      else if (mood === "happy" || mood === "smug") { c.fillStyle = "#fff"; c.beginPath(); c.moveTo(92, 178); c.quadraticCurveTo(128, 222, 164, 178); c.closePath(); c.fill(); c.stroke(); c.fillStyle = "#1d1d22"; c.fillRect(122, 178, 12, 16); }
+      else { c.beginPath(); c.ellipse(128, 192, 16, mood === "shock" ? 20 : 11, 0, 0, Math.PI * 2); c.fill(); c.stroke(); }
+    }
     ft.needsUpdate = true;
   };
   const deg = (a: number) => (a * Math.PI) / 180;
@@ -2624,11 +2697,18 @@ function buildEarl3D(k: Kit) {
       const cyc = run ? t * 11 + 0.9 : t * 6.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1; L.knee.rotation.x = -Math.max(0, -s1) * (run ? 1.2 : 0.5) * -1 * -1; R.knee.rotation.x = -Math.max(0, s1) * (run ? 1.2 : 0.5) * -1 * -1;
       L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.3 : 0.6); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.3 : 0.6);
-      LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0); LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
+      LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0);
+      if (has("clay_depth")) strideArms(LA, RA, run);
+      else LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
       body.position.y = (run ? 0.06 : 0.025) * Math.abs(Math.sin(cyc)); torso.rotation.x = run ? 0.25 : 0.05;
     } else {
       L.hip.rotation.set(0, 0, -0.04); R.hip.rotation.set(0, 0, 0.04); L.knee.rotation.x = R.knee.rotation.x = 0; body.position.y = 0; torso.rotation.x = 0;
-      LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk);
+      if (has("clay_depth")) {
+        poseArm(LA, -1, r[0], r[1], kk);
+        poseArm(RA, 1, r[2], r[3], kk);
+      } else {
+        LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk);
+      }
     }
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.03 * Math.sin(t * 3); head.position.y = 0.62 + 0.008 * Math.sin(t * 2.2);
     const squeeze = has("squash_stretch") ? squash(p.bt, p.pose, p.mood) : 0;
@@ -2636,7 +2716,7 @@ function buildEarl3D(k: Kit) {
     beard.position.y = 0.3 - 0.03 * open;
     const useL = (run || walk) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     crown.visible = p.prop === "crown"; halo.visible = p.prop === "halo"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Pp.banana.visible = p.prop === "banana"; Pp.ruler.visible = p.prop === "ruler"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = Po.banana.visible = Po.ruler.visible = false;
-    drawFace(p.mood, open, t);
+    drawFace(p, open, t);
   };
   root.updateMatrixWorld(true);
   const hgt = new THREE.Box3().setFromObject(root).max.y;
@@ -2665,7 +2745,9 @@ function buildRocco3D(k: Kit) {
   // cola anillada (gris oscuro y claro), curvada hacia arriba por detrás
   const tail = k.group(0, 0.12, -0.2, torso);
   for (let i = 0; i < 7; i++) { const a = -0.3 - i * 0.2; k.mesh(new THREE.SphereGeometry(0.1 - i * 0.004, 14, 10), i % 2 ? DARK : LIGHT, 0, -0.05 + i * 0.07 + Math.max(0, i - 3) * 0.03, -0.08 - i * 0.07 * Math.cos(a), 0.02, tail).scale.set(1, 1.25, 1); }
-  const arm = (x: number) => { const sh = k.group(x, 0.55, 0, torso); k.cyl(0.07, 0.062, 0.28, HOOD, 0, -0.14, 0, sh);
+  const arm = (x: number) => {
+    if (has("clay_depth")) return clayArm(k, torso, x, 0.55, .28, HOOD, FUR, DARK);
+    const sh = k.group(x, 0.55, 0, torso); k.cyl(0.07, 0.062, 0.28, HOOD, 0, -0.14, 0, sh);
     const el = k.group(0, -0.28, 0, sh); k.cyl(0.058, 0.05, 0.26, FUR, 0, -0.13, 0, el); const hand = k.ball(0.07, DARK, 0, -0.29, 0, el); return { sh, el, hand }; };
   const LA = arm(-0.34), RA = arm(0.34);
   const mkProps = (A: { el: THREE.Group }) => {
@@ -2689,15 +2771,18 @@ function buildRocco3D(k: Kit) {
   });
   const nose = k.ball(0.055, 0x1d1d22, 0, 0.24, 0.31, head); nose.scale.set(1.2, 0.85, 1);
   const fc = document.createElement("canvas"); fc.width = 256; fc.height = 256; const fx = fc.getContext("2d")!; const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
-  const face = new THREE.Mesh(new THREE.SphereGeometry(0.312, 24, 16, Math.PI * 0.2, Math.PI * 0.6, Math.PI * 0.24, Math.PI * 0.56), new THREE.MeshBasicMaterial({ map: ft, transparent: true }));
+  const eyes = { x: 88, y: 108, rx: 24, ry: 26, iris: "#8a5025", brow: "#ece9e0", thickness: 18 };
+  const face = new THREE.Mesh(faceSurface(eyes, 0.312, Math.PI * 0.2, Math.PI * 0.6, Math.PI * 0.24, Math.PI * 0.56), new THREE.MeshBasicMaterial({ map: ft, transparent: true }));
   face.position.set(0, 0.3, 0); face.scale.set(1.08, 0.98, 1); head.add(face);
-  const drawFace = (mood: string, open: number, t: number) => {
+  const drawFace = (p: Person3D, open: number, t: number) => {
+    const { mood } = p;
     const c = fx; c.clearRect(0, 0, 256, 256);
     c.fillStyle = "#ece9e0"; c.beginPath(); c.ellipse(128, 188, 62, 48, 0, 0, Math.PI * 2); c.fill();            // hocico claro
-    c.fillStyle = "#ece9e0"; [[86, 56], [170, 56]].forEach(([x, y]) => { c.beginPath(); c.ellipse(x, y, 30, 14, 0, 0, Math.PI * 2); c.fill(); });   // cejas claras
+    if (!has("clay_depth")) [[86, 56], [170, 56]].forEach(([x, y]) => { c.beginPath(); c.ellipse(x, y, 30, 14, 0, 0, Math.PI * 2); c.fill(); });   // cejas claras
     c.fillStyle = "#2b2d33"; c.beginPath(); c.moveTo(18, 92); c.quadraticCurveTo(128, 60, 238, 92); c.quadraticCurveTo(246, 140, 196, 146); c.quadraticCurveTo(128, 120, 60, 146); c.quadraticCurveTo(10, 140, 18, 92); c.fill();   // antifaz
     const blink = Math.sin(t * 2.3 + 1) > 0.985;
-    [[88, 108], [168, 108]].forEach(([x, y], i) => {
+    if (has("clay_depth")) drawEyes(c, eyes, p, t, open);
+    else [[88, 108], [168, 108]].forEach(([x, y], i) => {
       c.save();
       if (has("cartoon_face") && !blink && (mood === "shock" || mood === "scared")) {
         const pop = 1 + 0.14 * Math.max(0, Math.sin(t * 13));
@@ -2711,11 +2796,14 @@ function buildRocco3D(k: Kit) {
       c.restore();
     });
     if (has("cartoon_face")) expression(c, mood, t);
-    c.strokeStyle = "#111"; c.lineWidth = 6; c.fillStyle = "#4a1a1a";
-    if (open > 0.06) { c.beginPath(); c.ellipse(128, 206, 26 - 4 * open, 6 + 22 * open, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = "#fff"; c.fillRect(118, 200 - 22 * open * 0.5, 9, 10); c.fillRect(129, 200 - 22 * open * 0.5, 9, 10); }   // dos paletas
-    else if (mood === "happy" || mood === "smug") { c.beginPath(); c.moveTo(98, 200); c.quadraticCurveTo(128, 232, 158, 200); c.stroke(); c.fillStyle = "#fff"; c.fillRect(119, 206, 8, 10); c.fillRect(129, 206, 8, 10); }
-    else { c.beginPath(); c.ellipse(128, 210, 12, mood === "shock" ? 16 : 8, 0, 0, Math.PI * 2); c.fill(); c.stroke(); }
-    c.beginPath(); c.moveTo(128, 168); c.lineTo(128, 192); c.stroke();
+    if (has("clay_depth")) drawLips(c, "muzzle", open, mood);
+    else {
+      c.strokeStyle = "#111"; c.lineWidth = 6; c.fillStyle = "#4a1a1a";
+      if (open > 0.06) { c.beginPath(); c.ellipse(128, 206, 26 - 4 * open, 6 + 22 * open, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = "#fff"; c.fillRect(118, 200 - 22 * open * 0.5, 9, 10); c.fillRect(129, 200 - 22 * open * 0.5, 9, 10); }   // dos paletas
+      else if (mood === "happy" || mood === "smug") { c.beginPath(); c.moveTo(98, 200); c.quadraticCurveTo(128, 232, 158, 200); c.stroke(); c.fillStyle = "#fff"; c.fillRect(119, 206, 8, 10); c.fillRect(129, 206, 8, 10); }
+      else { c.beginPath(); c.ellipse(128, 210, 12, mood === "shock" ? 16 : 8, 0, 0, Math.PI * 2); c.fill(); c.stroke(); }
+      c.beginPath(); c.moveTo(128, 168); c.lineTo(128, 192); c.stroke();
+    }
     ft.needsUpdate = true;
   };
   const deg = (a: number) => (a * Math.PI) / 180;
@@ -2729,11 +2817,18 @@ function buildRocco3D(k: Kit) {
       const cyc = run ? t * 11 + 0.9 : t * 6.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1;
       L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.3 : 0.6); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.3 : 0.6);   // rodillas siempre hacia delante
-      LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0); LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
+      LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0);
+      if (has("clay_depth")) strideArms(LA, RA, run);
+      else LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
       body.position.y = (run ? 0.06 : 0.025) * Math.abs(Math.sin(cyc)); torso.rotation.x = run ? 0.25 : 0.05;
     } else {
       L.hip.rotation.set(0, 0, -0.04); R.hip.rotation.set(0, 0, 0.04); L.knee.rotation.x = R.knee.rotation.x = 0; body.position.y = 0; torso.rotation.x = 0;
-      LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk);
+      if (has("clay_depth")) {
+        poseArm(LA, -1, r[0], r[1], kk);
+        poseArm(RA, 1, r[2], r[3], kk);
+      } else {
+        LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk);
+      }
     }
     tail.rotation.set(0.15 * Math.sin(t * 2.4), 0.35 * Math.sin(t * (run ? 9 : 3.1)), 0);   // la cola no para
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.03 * Math.sin(t * 3); head.position.y = 0.66 + 0.008 * Math.sin(t * 2.2);
@@ -2742,7 +2837,7 @@ function buildRocco3D(k: Kit) {
     nose.position.y = 0.24 + 0.01 * open;
     const useL = (run || walk) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = p.prop === n; Po[n].visible = false; });
-    drawFace(p.mood, open, t);
+    drawFace(p, open, t);
   };
   root.updateMatrixWorld(true);
   const hgt = new THREE.Box3().setFromObject(root).max.y;
@@ -2950,7 +3045,7 @@ export const setNarrator = (n?: string | null) => { if (n) NARRATOR = n; };
 // Luz de borde solo sobre la plastilina del reparto. Conserva los materiales
 // compartidos del escenario y no necesita otra pasada ni otro mapa de sombras.
 function rimLight(root: THREE.Object3D) {
-  if (!has("rim_light")) return;
+  if (!has("rim_light") && !has("clay_depth")) return;
   const copies = new Map<THREE.MeshStandardMaterial, THREE.MeshStandardMaterial>();
   root.traverse((obj) => {
     if (!(obj instanceof THREE.Mesh) || !(obj.material instanceof THREE.MeshStandardMaterial)) return;
@@ -2984,14 +3079,17 @@ const buildSecondary = (k: Kit) => { const f = SECONDARIES[SECONDARY as keyof ty
 // ------------------------------------------------------------------ «cavity» (como el Workbench de Blender del taller de ChatGPT, 11-12-2026)
 // Pasada de normales + sombreador de curvatura: aclara los cantos convexos y oscurece los huecos, así cada forma se lee con volumen.
 export const CAVITY = LOOK === "clay";   // el acabado nuevo lleva cavity; el actual sigue igual hasta que Luis elija
-type Post = { rtC: THREE.WebGLRenderTarget; rtN: THREE.WebGLRenderTarget; quad: THREE.Mesh; scene: THREE.Scene; cam: THREE.OrthographicCamera; nmat: THREE.MeshNormalMaterial };
+type Post = { studio?: ReturnType<typeof studioUniforms>; rtC: THREE.WebGLRenderTarget; rtN: THREE.WebGLRenderTarget; quad: THREE.Mesh; scene: THREE.Scene; cam: THREE.OrthographicCamera; nmat: THREE.MeshNormalMaterial };
 function makePost(w: number, h: number): Post {
   const opts = { type: THREE.HalfFloatType, samples: 0 } as const;
   const rtC = new THREE.WebGLRenderTarget(w, h, opts), rtN = new THREE.WebGLRenderTarget(w / 2, h / 2, { type: THREE.HalfFloatType, samples: 0 });   // normales a media resolución: la curvatura no necesita más
+  const studio = has("clay_depth") ? studioUniforms(new THREE.DepthTexture(w, h, THREE.UnsignedIntType)) : undefined;
+  if (studio) rtC.depthTexture = studio.depthMap.value;
   const mat = new THREE.ShaderMaterial({
-    uniforms: { tC: { value: rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) }, pn: { value: new THREE.Vector2(2 / w, 2 / h) } },
+    uniforms: { ...studio, tC: { value: rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) }, pn: { value: new THREE.Vector2(2 / w, 2 / h) } },
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
     fragmentShader: `uniform sampler2D tC; uniform sampler2D tN; uniform vec2 px; uniform vec2 pn; varying vec2 vUv;
+      ${studio ? studioShader : ""}
       vec4 N(vec2 o){ return texture2D(tN, vUv + o * pn); }
       vec4 C(vec2 o){ return texture2D(tC, vUv + o * px); }
       float L(vec4 c){ return dot(c.rgb, vec3(0.299, 0.587, 0.114)) + 0.35 * c.a; }
@@ -3014,13 +3112,13 @@ function makePost(w: number, h: number): Post {
         float cv = ((r.x - l.x) + (u.y - d.y)) * ok;               // >0 canto convexo, <0 hueco
         cv = clamp(cv * 2.2, -0.7, 0.7);
         float m = cv > 0.0 ? 1.0 + cv * 0.42 : 1.0 + cv * 0.75;
-        gl_FragColor = vec4(c.rgb * m, c.a);
+        gl_FragColor = vec4(${studio ? "studio(c.rgb * m)" : "c.rgb * m"}, c.a);
         #include <colorspace_fragment>
       }`,
     depthTest: false, depthWrite: false, transparent: true,
   });
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); const scene = new THREE.Scene(); scene.add(quad);
-  return { rtC, rtN, quad, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), nmat: new THREE.MeshNormalMaterial() };
+  return { studio, rtC, rtN, quad, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), nmat: new THREE.MeshNormalMaterial() };
 }
 function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.Camera) {
   r.setClearColor(0x000000, 0);
@@ -3061,7 +3159,8 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
     const rot = (v: THREE.Vector3) => { const x = v.x - pivot.x, z = v.z - pivot.z; v.x = pivot.x + x * Math.cos(a) - z * Math.sin(a); v.z = pivot.z + x * Math.sin(a) + z * Math.cos(a); };
     rot(c.position); rot(look);
   };
-  if (move === "orbit") yawAround(0.55 * (easeIO(u / q) - 0.5) * 2);
+  if (move === "whip" && has("clay_depth")) yawAround(sweep(u).angle);
+  else if (move === "orbit") yawAround(0.55 * (easeIO(u / q) - 0.5) * 2);
   else if (move === "spin") yawAround(-0.9 * easeOut(u / q) + 0.45);
   else if (move === "face" && !insert) {   // primer plano de la cara de Earl con gran angular (pieza camera closeup, 15-12-2026): la cara llena la pantalla
     const head = new THREE.Vector3(pivot.x, pivot.y + 0.3, pivot.z), back = c.position.clone().sub(head).setY(0).normalize();   // altura de los ojos de Earl
@@ -3079,14 +3178,14 @@ function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: numbe
     const dist = c.position.distanceTo(look); c.position.copy(look).addScaledVector(dir.normalize(), -dist * k);   // la distancia ANTES de mover (si no, 0 → negro)
   } else if (move === "push" && insert) { const k = 1 - 0.15 * easeIO(u / q), dist = c.position.distanceTo(look); c.position.copy(look).addScaledVector(dir.normalize(), -dist * k); }
   confine(c.position, room); c.lookAt(look);
-  if (move === "whip") {   // latigazo al entrar: barrido rápido de 0,25 s que frena justo en el encuadre
+  if (move === "whip" && !has("clay_depth")) {   // latigazo al entrar: barrido rápido de 0,25 s que frena justo en el encuadre
     const e = Math.min(1, u / 0.25); c.rotateY(0.55 * Math.pow(1 - e, 2));   // 0,55 rad: con 1,1 se veía solo una pared lisa (el QA lo leyó como fotogramas rotos)
   }
   if (move === "dutch") c.rotateZ(0.22 * Math.sin(Math.min(1, u / q) * Math.PI) * (u < q / 2 ? 1 : 1));
   c.updateProjectionMatrix(); c.updateMatrixWorld();
 }
 /** Desenfoque de barrido del latigazo (y del zoom de choque) en píxeles: solo los primeros instantes del beat. */
-export const moveBlur = (move: string | undefined, u: number) => (move === "whip" ? 5 * Math.max(0, 1 - u / 0.22) : move === "crash" ? 6 * Math.max(0, 1 - u / 0.2) : 0);
+export const moveBlur = (move: string | undefined, u: number) => (move === "whip" ? (has("clay_depth") ? sweep(u).blur : 5 * Math.max(0, 1 - u / 0.22)) : move === "crash" ? 6 * Math.max(0, 1 - u / 0.2) : 0);
 
 export const ON_TWOS = true;
 type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[] };
@@ -3095,7 +3194,8 @@ export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner
 const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
-  const onTwos = ON_TWOS && !has("smooth_30");
+  const fastSweep = has("clay_depth") && move === "whip" && bt < SWEEP;
+  const onTwos = ON_TWOS && !has("smooth_30") && !fastSweep;
   const t = onTwos ? Math.floor(tRaw * 15 + 1e-4) / 15 : tRaw;
   const speech = useContext(SpeechCtx), speaker = useContext(SpeakerCtx);
   const mouth = speaker === "secondary" ? 0 : speech, mouth2 = speaker === "secondary" ? speech : 0;   // solo habla quien tiene la frase
@@ -3119,7 +3219,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   useLayoutEffect(() => {
     if (!ref.current) return;
     const btq = move ? (onTwos ? Math.floor(bt * 15 + 1e-4) / 15 : bt) : 0;
-    const key = `${t}|${shot}|${insert}|${move}|${btq}|${person ? `${person.fx}|${person.pose}|${person.mood}` : ""}|${person2 ? `${person2.fx}|${person2.pose}|${person2.mood}` : ""}|${speaker}|${size}|${exKey}`;
+    const key = `${name}|${person?.prop}|${person2?.prop}|${t}|${shot}|${insert}|${move}|${btq}|${person ? `${person.fx}|${person.pose}|${person.mood}` : ""}|${person2 ? `${person2.fx}|${person2.pose}|${person2.mood}` : ""}|${speaker}|${size}|${exKey}`;
     if (rRef.current && key === last.current) return;
     last.current = key;
     if (!rRef.current) {
@@ -3158,15 +3258,20 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       const look = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion).multiplyScalar(c.position.distanceTo(pivot ?? new THREE.Vector3(0, 1, 0))).add(c.position);
       applyMove(c, move, btq, bd, pivot ?? look.clone(), look, false, room);
     }
-    if (!insert && move !== "face" && (move !== "whip" || btq >= 0.25)) {
-      const cast = [w1, w2].flatMap(w => w ? [w] : []);
-      for (const actor of ex) if (actor.root.visible) {
-        const {x, z} = actor.root.position;
-        cast.push({X: x, Z: z});
-      }
-      frameCast(c, cast, PERSON_M);
+    const cast = [w1, w2].flatMap(w => w ? [w] : []);
+    for (const actor of ex) if (actor.root.visible) {
+      const {x, z} = actor.root.position;
+      cast.push({X: x, Z: z});
     }
-    if (CAVITY) { if (!pRef.current) pRef.current = makePost(W * Q, H * Q); renderCavity(rRef.current, pRef.current, b.s, c); } else rRef.current.render(b.s, c);
+    if (!insert && move !== "face" && (has("clay_depth") || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M);
+    if (CAVITY) {
+      const p = pRef.current ??= makePost(W * Q, H * Q);
+      if (p.studio) {
+        const base = toonBase(b.name);
+        setStudio(p.studio, c, base, room, HORIZON[base] ?? 0xe2f3ff, insert && b.focus ? [] : cast);
+      }
+      renderCavity(rRef.current, p, b.s, c);
+    } else rRef.current.render(b.s, c);
   });
   const blur = moveBlur(move, bt);
   return <canvas ref={ref} width={W * Q} height={H * Q} style={{ position: "absolute", inset: 0, width: W, height: H, opacity, filter: blur > 0.3 ? `blur(${blur.toFixed(1)}px)` : undefined }} />;
@@ -3182,6 +3287,7 @@ function voidCheck(name: string, b: Built) {
   const f = fitPerson(name, 0.33), rc = new THREE.Raycaster(), targets: THREE.Object3D[] = [];
   b.s.traverse((o) => { if ((o as THREE.Mesh).isMesh && !(o as THREE.InstancedMesh).isInstancedMesh && !o.userData.glass && !o.userData.merged) targets.push(o); });   // piezas sueltas (rápido: cada una con su esfera); sin las matas de hierba   // sin las matas de hierba (miles de instancias): el suelo ya está debajo
   b.s.updateMatrixWorld(true);
+  const covered = coverage(targets);
   const moves: [string | null, number][] = [[null, 0], ["orbit", 0], ["orbit", 2], ["spin", 2], ["crane", 2], ["vertigo", 2], ["track", 0], ["whip", 0]];
   const c = PCAM;
   for (let shot = 0; shot < SHOTS.length; shot++) for (const [mv, u] of moves) for (const ins of b.focus ? [false, true] : [false]) {
@@ -3197,7 +3303,7 @@ function voidCheck(name: string, b: Built) {
       for (const nx of [-0.97, -0.35, 0.35, 0.97]) for (const ny of [-0.97, -0.45, 0.1, 0.55, 0.97]) {
         rc.setFromCamera(new THREE.Vector2(nx, ny), c); rc.far = indoor ? 320 : 800; rc.layers.enableAll();
         if (!indoor && rc.ray.direction.y > -0.03) continue;
-        if (!rc.intersectObjects(targets, false).length)
+        if (!covered(rc))
           throw new Error(`${name}: escenario incompleto — por el ${nx < -0.3 ? "lado izquierdo" : nx > 0.3 ? "lado derecho" : "centro"} ${ny > 0.3 ? "de arriba" : ny < -0.3 ? "de abajo" : ""} del encuadre se ve el vacío (plano ${shot}, ${ins ? "detalle " : ""}${im ?? "sin movimiento"}, cámara ${c.position.toArray().map((v) => v.toFixed(1)).join(", ")})`);
       }
     }
@@ -3218,17 +3324,19 @@ export function checkAllSets(): { name: string; error: string }[] {
         const feet = toScreen(new THREE.Vector3(w.X, 0, w.Z)), head = toScreen(new THREE.Vector3(w.X, PERSON_M, w.Z)), half = 0.25 * (feet.y - head.y);
         if (feet.x - half < -5 || feet.x + half > W + 5) throw new Error(`${name}: el personaje se sale del encuadre (fx ${fx.toFixed(1)}, plano ${shot}, t ${t} s, x en pantalla ${feet.x.toFixed(0)})`);
       }
-      // Tras el travelling, la lente debe dejar margen para brazos y no superar el tercio.
-      for (const fx of [0.25, 0.75]) for (let shot = 0; shot < SHOTS.length; shot++) for (const t of [0, 1, 2]) {
+      // Mantener el margen para los brazos y el tercio incluso al inicio del barrido.
+      const checks: [string, number][] = [["track", 0], ["track", 1], ["track", 2]];
+      if (has("clay_depth")) checks.push(["whip", 0], ["whip", .10], ["whip", SWEEP]);
+      for (const fx of [0.25, 0.75]) for (let shot = 0; shot < SHOTS.length; shot++) for (const [motion, t] of checks) {
         const w = personWorld(name, fx, 0.33, t, shot);
         poseCamera(PCAM, camDef(name), t, fitPerson(name, 0.33).dy, shot);
         const pivot = new THREE.Vector3(w.X, 1, w.Z);
         const look = PCAM.getWorldDirection(new THREE.Vector3()).multiplyScalar(PCAM.position.distanceTo(pivot)).add(PCAM.position);
-        applyMove(PCAM, "track", t, 2, pivot, look, false, ROOMS[toonBase(name)]);
+        applyMove(PCAM, motion, t, 2, pivot, look, false, ROOMS[toonBase(name)]);
         frameCast(PCAM, [w], PERSON_M);
         const feet = toScreen(new THREE.Vector3(w.X, 0, w.Z)), head = toScreen(new THREE.Vector3(w.X, PERSON_M, w.Z));
         if (feet.y - head.y > H / 3 + 0.01 || Math.abs(head.x - W / 2) > 0.266 * W)
-          throw new Error(`${name}: el travelling recorta o agranda al personaje (plano ${shot})`);
+          throw new Error(`${name}: ${motion} recorta o agranda al personaje (plano ${shot})`);
       }
       // pareja (cast: secondary): Earl a la izquierda y el secundario a la derecha, separados, los dos enteros en pantalla y fuera de la calzada
       if (!NO_PAIR.has(toonBase(name))) for (let shot = 0; shot < SHOTS.length; shot++) for (let t = 0; t <= 20; t += 5) {

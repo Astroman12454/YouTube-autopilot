@@ -324,6 +324,11 @@
      "how": "Solo para medir en local. En upgrades, smooth_30 calcula mundo, cámara, personaje y boca cada fotograma a 30 FPS. No planificar hasta verificar el coste en Actions.",
      "boost": true
     },
+    "clay_depth": {
+     "ready": false,
+     "boost": true,
+     "how": "Solo vista local hasta aprobación. Acabados del kit y luz calculada a partir de la profundidad real del escenario. Revisa primero una portada con preview --upgrade clay_depth."
+    },
     "rim_light": {
      "how": "Activa rim_light en upgrades para separar las siluetas del fondo con un filo de luz suave en el material de plastilina.",
      "boost": true

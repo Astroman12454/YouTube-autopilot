@@ -3,7 +3,7 @@ import type { CaptionWord } from "./types";
 // Avances de Montserrat Black local (milésimas de em). El mismo grupo aun
 // si el primer fotograma se calcula antes de terminar de cargar la fuente.
 const capitals = [806,773,737,826,673,644,769,804,350,574,765,617,954,804,848,743,848,745,657,654,784,786,1206,762,710,687];
-function width(text: string) {
+export function width(text: string) {
   let total = 0;
   for (const ch of text) total += capitals[ch.charCodeAt(0) - 65] ?? (/\d/.test(ch) ? 712 : 1250);
   return total / 1000;

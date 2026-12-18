@@ -1,4 +1,5 @@
 import { karaoke } from "./Karaoke";
+import { ClayCaptions, captionAt } from "./ClayCaptions";
 import { setNarrator, setSecondary } from "./Toon3D";
 import { has, setUpgrades } from "./upgrades";
 import React from "react";
@@ -49,6 +50,7 @@ function chunks(words: CaptionWord[]): CaptionWord[][] {
 
 const Captions: React.FC<{ scenes: SceneProps[]; mode?: string; pos?: string }> = ({ scenes, mode, pos }) => {
   const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
   const vis = mode === "karaoke" || mode === "word" ? scenes : scenes.filter((s) => s.visual.kind !== "info");   // en infografía el titular ya cuenta la historia (salvo humor)
   if (has("pop_words") && (mode === "karaoke" || mode === "word")) {
     const scene = vis.find(s => frame >= s.start && frame < s.start + s.frames);
@@ -65,6 +67,10 @@ const Captions: React.FC<{ scenes: SceneProps[]; mode?: string; pos?: string }> 
           fontSize: Math.min(115, 810 / Math.max(1, text.length)) }}>{text}</span>
       </div>;
     }
+  }
+  if (has("clay_depth") && (mode === "karaoke" || mode === "word")) {
+    const cue = captionAt(vis, frame, fps, mode);
+    if (cue !== undefined) return cue ? <ClayCaptions cue={cue} top={mode === "word" && pos === "top"} /> : null;
   }
   if (mode === "karaoke") {   // humor (referencia @elrizoloco, 11-12-2026): 2–3 palabras bajo el personaje, la que suena en amarillo
     const ws = vis.flatMap((s) => s.words);
@@ -149,7 +155,7 @@ const SceneBody: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = 
     <AbsoluteFill style={{ opacity, transform, filter: blur, clipPath: clip }}>
       {tr === "flash" && frame < 8 ? <AbsoluteFill style={{ background: "#fff", opacity: 1 - frame / 8, zIndex: 5 }} /> : null}
       {v.kind === "world" ? <World v={v} t={t} dur={dur} uid={s.id} chars={p.characters} /> : null}
-      {v.kind === "info" ? <InfoScene v={v} t={t} dur={dur} uid={s.id} opener={first} /> : null}
+      {v.kind === "info" ? <InfoScene v={v} t={t} dur={dur} uid={s.id} opener={first} fps={fps} upperCaption={!!p.captions && p.captionsStyle === "word" && p.captionsPosition === "top"} /> : null}
       {v.kind === "inv" ? <InvScene v={v} t={t} dur={dur} uid={s.id} opener={first} /> : null}
       {v.kind === "map" || v.kind === "card" ? <AbsoluteFill style={{ transform: drift(t, dur, s.id) }}>
         {v.kind === "map" ? <MapScene v={v} t={t} dur={dur} /> : null}

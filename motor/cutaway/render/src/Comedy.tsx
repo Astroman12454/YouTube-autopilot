@@ -1,4 +1,6 @@
 import React, { useContext } from "react";
+import { Boss, Chant, Diagnosis, Mission, Route } from "./ClayLabels";
+import { has } from "./upgrades";
 import { SpeechCtx } from "./Speech";
 import { personOnSet, sunOf } from "./Toon3D";
 
@@ -420,12 +422,17 @@ function mazeWalls(seed: number, n: number) {   // laberinto perfecto por búsqu
     seen[ny][nx] = true; st.push([nx, ny]); }
   mazeCache.set(key, cells); return cells;
 }
+function useClayLabels() {
+  const ground = useContext(GroundCtx);
+  return !!ground && has("clay_depth");
+}
 const MazeG: React.FC<GP> = ({ g, bt, t }) => {
   const n = 10, S = 600, x0 = (SW - S) / 2, y0 = 860, cs = S / n; const cells = mazeWalls(Number(g.seed ?? 7), n);
   const at = Number(g.at ?? 0); const cx = Math.floor(rnd(at * 3 + 1) * n), cy = Math.floor(rnd(at * 5 + 2) * n);
   const k = EASE.out(clamp(bt / 0.35)), flip = EASE.out(clamp((bt - 0.1) / 0.3));
   const path: string[] = [];
   cells.forEach((row, y) => row.forEach((w, x) => { if (w & 1 && x < n - 1) path.push(`M ${x0 + (x + 1) * cs} ${y0 + y * cs} v ${cs}`); if (w & 2 && y < n - 1) path.push(`M ${x0 + x * cs} ${y0 + (y + 1) * cs} h ${cs}`); }));
+  if (useClayLabels()) return <Route g={g} bt={bt} t={t} path={path.join(" ")} cx={cx} cy={cy}/>;
   return <g opacity={k}>
     <rect x={x0 - 40} y={y0 - 230} width={S + 80} height={S + 270} rx={28} fill="#120a24" opacity={0.94} />
     <rect x={SW / 2 - 170} y={y0 - 205} width={340} height={44} rx={8} fill="#d6262e" /><text x={SW / 2} y={y0 - 172} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={30} fill="#fff">{String(g.label ?? "LOST SINCE").toUpperCase()}</text>
@@ -441,6 +448,7 @@ const MazeG: React.FC<GP> = ({ g, bt, t }) => {
 };
 const SPOTS: Record<string, [number, number]> = { belly: [0, 120], chest: [0, 0], heart: [-30, -10], shoulder: [-120, -70], head: [0, -230], hand: [-200, 160], foot: [-55, 460], knee: [-55, 320], ear: [62, -230] };
 const XrayG: React.FC<GP> = ({ g, bt, t }) => {
+  if (useClayLabels()) return <Diagnosis g={g} bt={bt} t={t}/>;
   const k = EASE.out(clamp(bt / 0.3)), mv = EASE.inOut(clamp((bt - 0.5) / 1.0)); const cx = SW / 2 + 60, cy = 1020, glow = { filter: "drop-shadow(0 0 10px #6ad8ff)" };
   const a = SPOTS[String(g.from ?? "belly")] ?? SPOTS.belly, b = SPOTS[String(g.to ?? "shoulder")] ?? SPOTS.shoulder; const ox = a[0] + (b[0] - a[0]) * mv, oy = a[1] + (b[1] - a[1]) * mv;
   const shake = g.speaker === false ? 0 : 5 * Math.sin(t * 40);
@@ -458,7 +466,8 @@ const XrayG: React.FC<GP> = ({ g, bt, t }) => {
   </g>;
 };
 const SFX_COL = ["#ff3a8a", "#3ad0ff", "#ffd23a", "#3aff7a", "#ff7a3a"];
-const SfxWordsG: React.FC<GP> = ({ g, bt }) => {
+const SfxWordsG: React.FC<GP> = ({ g, bt, t }) => {
+  if (useClayLabels()) return <Chant g={g} bt={bt} t={t}/>;
   const words = ((g.words as string[] | undefined) ?? ["BOOM"]).slice(0, 8); const every = Number(g.every ?? 0.35);
   return <g>{words.map((w, i) => { const k = clamp((bt - i * every) / 0.18); if (k <= 0) return null; const s = 0.6 + 0.4 * EASE.out(k) + 0.25 * Math.max(0, 1 - (bt - i * every) / 0.3);
     const x = 200 + rnd(i * 7 + 3) * 680, y = 640 + (i % 4) * 110 + rnd(i * 3) * 40, r = (rnd(i * 11) - 0.5) * 24;
@@ -467,7 +476,8 @@ const SfxWordsG: React.FC<GP> = ({ g, bt }) => {
 
 
 /* Rótulos de videojuego/espía (pieza hud «game», 15-12-2026; referencia de 300.000 likes): misión, escaneo y jefe final. */
-const MissionG: React.FC<GP> = ({ g, bt }) => {
+const MissionG: React.FC<GP> = ({ g, bt, t }) => {
+  if (useClayLabels()) return <Mission g={g} bt={bt} t={t}/>;
   const k = EASE.out(clamp(bt / 0.25)), txt = String(g.text ?? "MISSION: WATER").toUpperCase(), n = Math.min(txt.length, Math.floor(bt * 30));
   return <g transform={`translate(${70 - 400 * (1 - k)},620)`}><rect width={Math.max(260, txt.length * 30 + 60)} height={74} rx={6} fill="#0b1220" stroke="#3aff9a" strokeWidth={4} />
     <text x={28} y={50} fontFamily="monospace" fontWeight={700} fontSize={40} fill="#3aff9a">{txt.slice(0, n)}{Math.floor(bt * 4) % 2 ? "_" : ""}</text></g>;
@@ -481,7 +491,8 @@ const ScanG: React.FC<GP> = ({ g, bt, t }) => {
     <rect x={x - sw / 2} y={y - sh / 2 - 66} width={String(g.text ?? "SCANNING...").length * 26 + 40} height={54} fill="#0b1220" stroke={col} strokeWidth={3} />
     <text x={x - sw / 2 + 20} y={y - sh / 2 - 27} fontFamily="monospace" fontWeight={700} fontSize={36} fill={col}>{String(g.text ?? "SCANNING...").toUpperCase()}</text></g>;
 };
-const BossG: React.FC<GP> = ({ g, bt }) => {
+const BossG: React.FC<GP> = ({ g, bt, t }) => {
+  if (useClayLabels()) return <Boss g={g} bt={bt} t={t}/>;
   const k = EASE.out(clamp(bt / 0.3)), hp = Math.max(0, Number(g.hp ?? 1) - Number(g.drain ?? 0) * clamp(bt / 1.2));
   return <g transform={`translate(${SW / 2},${700 - 200 * (1 - k)})`}>
     <rect x={-330} y={-70} width={660} height={170} rx={14} fill="#1d1010" stroke="#ffd23a" strokeWidth={6} />

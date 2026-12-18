@@ -1,0 +1,100 @@
+import * as THREE from "three";
+
+/** Iluminación de acabado en metros del decorado. La cámara puede moverse sin que
+ * las sombras o la luz de las lámparas se deslicen sobre las paredes. */
+type Room = { z0: number; z1: number; hx: number; ceil: number };
+type Mark = { X: number; Z: number };
+type Light = [number, number, number, number, number]; // x, y, z, radio y color
+const lights: Record<string, Light[]> = {
+  toon_coffee: [[-1.6, 2.45, -2.6, 1.8, 0xffb54d], [1.6, 2.45, -2.6, 1.8, 0xffb54d]],
+  toon_living: [[-2.5, 2.4, -2.5, 2.6, 0xffad48], [2.4, 1.4, -1.7, 1.6, 0x53bcff]],
+  toon_clubhall: [[0, 2.25, -2.85, 2.35, 0xff308f], [-2.3, 0.6, -2.5, 3.4, 0x28caff]],
+  toon_streamer: [[0, 2.4, -2.8, 1.9, 0xff315f], [-2.2, 1.2, -2.1, 2.4, 0x21cdff]],
+  toon_karaoke: [[-2, 2.1, -2.8, 3, 0xba45ff], [2, 2.2, -2.8, 3, 0x28ddff]],
+  toon_techstore: [[0, 2.8, -11.8, 5, 0x3e9bff], [3, 3.6, -5, 3, 0x8cddff]],
+};
+
+export function studioUniforms(texture: THREE.DepthTexture) {
+  return {
+    depthMap: {value: texture}, toWorld: {value: new THREE.Matrix4()},
+    eye: {value: new THREE.Vector3()}, roomLimits: {value: new THREE.Vector4()}, haze: {value: new THREE.Color()},
+    marks: {value: Array.from({length: 3}, () => new THREE.Vector2())},
+    bulbs: {value: [new THREE.Vector4(), new THREE.Vector4()]},
+    colors: {value: [new THREE.Color(), new THREE.Color()]},
+  };
+}
+
+export function setStudio(u: ReturnType<typeof studioUniforms>, c: THREE.PerspectiveCamera,
+                          name: string, room: Room | undefined, horizon: number, cast: Mark[]) {
+  u.eye.value.copy(c.position);
+  u.toWorld.value.multiplyMatrices(c.matrixWorld, c.projectionMatrixInverse);
+  if (room) u.roomLimits.value.set(room.z0 + 0.15, room.z1 - 0.15, room.hx - 0.15, room.ceil);
+  else u.roomLimits.value.set(0, 0, 0, 0);
+  u.haze.value.setHex(horizon);
+  u.marks.value.forEach((v, i) => v.set(cast[i]?.X ?? 1000, cast[i]?.Z ?? 1000));
+  for (let i = 0; i < 2; i++) {
+    const light = lights[name]?.[i];
+    const [x,y,z,r,col] = light ?? [0,0,0,1,0];
+    u.bulbs.value[i].set(x, y, z, 1 / (r * r));
+    u.colors.value[i].setHex(col);
+  }
+}
+
+// Se integra en el sombreador final de FXAA. Una sola consulta de profundidad.
+// Todo el cálculo se hace en luz lineal, antes de convertir la imagen a sRGB.
+export const studioShader = `
+uniform sampler2D depthMap;
+uniform mat4 toWorld;
+uniform vec4 roomLimits;
+uniform vec3 haze;
+uniform vec3 eye;
+uniform vec2 marks[3];
+uniform vec4 bulbs[2];
+uniform vec3 colors[2];
+
+float contact(vec2 p) {
+  vec2 sole = vec2(abs(p.x) - 0.145, p.y);
+  float nearFoot = max(0., 1. - dot(sole * vec2(23., 13.), sole));
+  vec2 q = p + vec2(0.13, 0.08);
+  float body = max(0., 1. - dot(q * vec2(1.42, 3.75), q));
+  return 0.48 * nearFoot * nearFoot + 0.38 * body * body;
+}
+vec3 spill(vec3 p, vec4 bulb, vec3 tint) {
+  vec3 v = p - bulb.xyz;
+  float falloff = max(0., 1. - dot(v, v) * bulb.w);
+  return tint * falloff * falloff;
+}
+vec3 studio(vec3 rgb) {
+  float depth = texture2D(depthMap, vUv).x;
+  if (depth >= 1.) return rgb;
+  vec4 point = toWorld * vec4(vec3(vUv, depth) * 2. - 1., 1.);
+  vec3 p = point.xyz / point.w;
+  vec3 lit = rgb;
+  if (roomLimits.w > 0.) {
+    // Caída junto a rodapiés y techo. Fuera de una ventana no hay rincón.
+    float edge = min(roomLimits.z - abs(p.x), min(p.z - roomLimits.x, roomLimits.y - p.z));
+    float height = min(p.y, roomLimits.w - p.y);
+    float corner = 1. - smoothstep(0., 0.78, max(edge, height));
+    float back = 1. - smoothstep(0.1, 2.3, edge);
+    vec3 bounced = spill(p, bulbs[0], colors[0]) + spill(p, bulbs[1], colors[1]);
+    float key = 1. - smoothstep(0.1, 3.6, length(p.xz - vec2(0., 0.65)));
+    float room = smoothstep(-0.2, 0., edge) * smoothstep(-0.2, 0., height);
+    vec3 light = mix(vec3(0.88, 0.9, 1.03), vec3(1.25, 1.16, 1.08), key);
+    lit *= mix(vec3(1.), light * (1. - 0.32 * corner - 0.16 * back), room);
+    // Las letras luminosas y el fondo negro de un cartel conservan su contraste.
+    float albedo = dot(rgb, vec3(0.22, 0.7, 0.08));
+    float receive = smoothstep(0.004, 0.046, albedo) * (1. - smoothstep(0.42, 0.92, albedo));
+    lit += bounced * (0.18 + 0.55 * rgb) * (receive * room);
+  } else {
+    // Perspectiva aérea gradual. El color procede del horizonte del lugar.
+    float farSet = smoothstep(9., 46., length(p - eye));
+    lit = mix(rgb * vec3(1.075, 1.035, 1.), haze, 0.19 * farSet);
+  }
+  if (abs(p.y) < 0.06) {
+    float a = max(contact(p.xz - marks[0]), max(contact(p.xz - marks[1]), contact(p.xz - marks[2])));
+    lit *= 1. - a * (1. - smoothstep(0.018, 0.06, abs(p.y)));
+  }
+  // Hombro suave para conservar color en las altas luces y los letreros.
+  vec3 over = max(vec3(0.), lit - 0.85);
+  return lit - over + over / (1. + 5. * over);
+}`;

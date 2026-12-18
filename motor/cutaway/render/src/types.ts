@@ -154,6 +154,7 @@ export type InfoBg = "navy" | "slate" | "night" | "dark" | "ice" | "dusk" | "fog
 /** Gráfico del estilo infografía (InfoScene.tsx). Campos según `type`; ver EPISODE_FORMAT.md. */
 export interface InfoGraphic { type: "vehicle" | "map" | "icons" | "counter" | "versus" | "timeline" | "section" | "chapter" | "radar" | "bars" | "clock" | "calendar" | "cards" | "chart" | "descent" | "scale_stack" | "thermo" | "burst" | "flow" | "lens" | "cockpit" | "globe" | "photo" | "mascot" | "shark" | "cross" | "gull" | "fire_river" | "rocket"; [k: string]: unknown }
 export interface InfoBeat {
+  hiFrame?: number; // fotograma local de la cifra, calculado por timeline
   extras?: string[];
   on?: string;                             // palabra(s) de la narración que disparan el beat (la resuelve timeline.py)
   at?: number;                             // segundos desde el inicio de la escena (los rellena timeline.py)

@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from .validate import beat_word_indices, words
+from .validate import beat_word_indices, opening_staging, words
 
 UNITS = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
          "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19}
@@ -140,6 +140,8 @@ def run(ep: dict, tl: dict, props_path: Path, out: Path, render_dir: Path) -> di
     from .locations import check_props as check_locs   # ≥8 escenarios distintos por vídeo (bloquea)
     errors += check_locs({"scenes": tl["scenes"]})
     warnings = check_numbers(ep)
+    if mismatch := opening_staging(ep):
+        warnings.append(mismatch)  # conservar la revisión de guiones anteriores al control
     prev_head = None
     for s in ep["scenes"]:
         for k, b in enumerate((s.get("visual") or {}).get("beats") or []):

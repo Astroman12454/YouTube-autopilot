@@ -1,0 +1,82 @@
+import * as THREE from "three";
+
+type Room = { z0: number; z1: number; hx: number; ceil: number; plane?: boolean };
+
+/** La iluminación principal representa una caja de luz del estudio dentro de la
+ * habitación. El techo sigue siendo visible desde cualquier ángulo, pero no
+ * puede eclipsar esa luz y borrar las sombras de las personas y los muebles. */
+export function roomKey(scene: THREE.Scene, ceiling: THREE.Mesh, room: Room) {
+  ceiling.castShadow = false;
+  const key = scene.children.find(o => o instanceof THREE.DirectionalLight && o.castShadow);
+  if (!(key instanceof THREE.DirectionalLight)) return;
+  // Ajusta la precisión del mapa existente al volumen de la sala. Conserva el
+  // mapa completo en pabellones grandes y la dirección de cada decorado.
+  const extent = Math.min(22, Math.ceil(Math.hypot(room.hx, Math.max(-room.z0, room.z1), room.ceil)));
+  const cam = key.shadow.camera;
+  cam.left = cam.bottom = -extent;
+  cam.right = cam.top = extent;
+  cam.updateProjectionMatrix();
+  key.shadow.normalBias = 0.012;
+  key.shadow.bias = -0.00022;
+  key.intensity *= 0.83;
+  for (const light of scene.children) {
+    if (light instanceof THREE.HemisphereLight) light.intensity *= 0.79;
+    if (light instanceof THREE.AmbientLight) light.intensity *= 0.72;
+  }
+}
+
+/** La misma lista gobierna las luminarias físicas y la luz que rebota
+ * alrededor de cada una. La cara superior queda en contacto con el techo. */
+export function lightGrid(r: Room) {
+  const lamps = [];
+  for (let z = r.z0 + 2; z < r.z1 - 1; z += 3.5) {
+    for (const x of [-r.hx / 2, r.hx / 2]) lamps.push({ x, z, y: r.ceil - 0.025 });
+  }
+  return lamps;
+}
+
+/** Revestimiento continuo en metros, sin capas que parpadeen en perspectiva.
+ * Se pinta una vez al construir la sala. El difusor y el rebote comparten
+ * material y por tanto no añaden focos ni otra pasada de sombras. */
+export function panelCeiling(surface: THREE.Mesh, r: Room, color: number) {
+  const cv = document.createElement("canvas");
+  const w = r.hx * 2 + 0.3, h = r.z1 - r.z0 + 0.3, mid = (r.z0 + r.z1) / 2;
+  cv.width = 768; cv.height = Math.min(1536, Math.round(768 * h / w));
+  const c = cv.getContext("2d")!;
+  c.setTransform(cv.width / w, 0, 0, -cv.height / h, cv.width / 2, cv.height / 2);
+  c.fillStyle = "#" + new THREE.Color(color).getHexString();
+  c.fillRect(-w / 2, -h / 2, w, h);
+  const wood = (color >> 16) > (color & 255) * 1.15;
+  const dx = wood ? 0.24 : 1.2;
+  for (let x = -Math.ceil(w / dx / 2) * dx; x < w / 2; x += dx) {
+    c.fillStyle = "rgba(18,19,34,.34)";
+    c.fillRect(x, -h / 2, 0.025, h);
+    c.fillStyle = "rgba(255,244,227,.18)";
+    c.fillRect(x + 0.025, -h / 2, 0.014, h);
+  }
+  for (let z = r.z0 + 0.25; z < r.z1; z += wood ? 3.5 : 1.75) {
+    c.fillStyle = "rgba(18,19,34,.32)";
+    c.fillRect(-w / 2, z - mid, w, wood ? 0.1 : 0.026);
+  }
+  for (const {x,z} of lightGrid(r)) {
+    c.save();
+    c.translate(x, z - mid);
+    c.scale(1.7, 1);
+    // El control físico de Node usa un lienzo simulado sin gradientes.
+    const glow = c.createRadialGradient(0,0,0.12,0,0,1.05);
+    if (glow) {
+      glow.addColorStop(0, "rgba(255,245,209,.96)");
+      glow.addColorStop(0.39, "rgba(255,237,192,.35)");
+      glow.addColorStop(1, "rgba(255,230,186,0)");
+      c.fillStyle = glow;
+      c.fillRect(-1.05, -1.05, 2.1, 2.1);
+    }
+    c.restore();
+  }
+  const pos = surface.geometry.getAttribute("position"), uv = surface.geometry.getAttribute("uv");
+  for (let i = 0; i < pos.count; i++) uv.setXY(i, 0.5 + pos.getX(i) / w, 0.5 + pos.getZ(i) / h);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  surface.material = new THREE.MeshStandardMaterial({map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.18, roughness: 0.92});
+  return new THREE.MeshBasicMaterial({color: 0xfff9df});
+}

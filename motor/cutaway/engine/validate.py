@@ -907,6 +907,23 @@ def _toon_rules(ep: dict, errs: list[str]) -> None:
         errs.append(f"scenes[{i}]: objeto 2D «{t}» en un vídeo con escenarios 3D (tiene que estar en el escenario 3D)")
 
 
+def opening_staging(ep: dict) -> str | None:
+    """El modelo actúa de pie. No deducir poses de metáforas ni de acciones pasadas."""
+    first = (ep.get("scenes") or [{}])[0]
+    visual = first.get("visual") or {}
+    beat = (visual.get("beats") or [{}])[0]
+    if ep.get("format") != "humor" or not str(beat.get("bg", visual.get("bg"))).startswith("toon_"):
+        return None
+    line = str(first.get("narration") or "").lower().replace("’", "'")
+    if re.match(r"^\W*(?:pov\W+)?(?:i'm|i am|you're|you are)\s+(?:(?:currently|now|still)\s+)?"
+                r"(?:hiding|crouching|crawling|lying)\s+(?:under|beneath|underneath)\s+"
+                r"(?:(?:our|your|the|a|my)\s+)?(?:(?:diner|dining|kitchen|office|coffee)\s+)?"
+                r"(?:table|desk|counter|bed|sofa|couch)\b", line):
+        return ("arranque: la voz sitúa al protagonista bajo un mueble pero las poses disponibles son de pie. "
+                "Abre con una reacción visible y adapta la frase sin cambiar el remate.")
+    return None
+
+
 def _opening_errors(ep: dict) -> list[str]:
     """La cámara de detalle oculta al protagonista incluso si hay mascota en el JSON."""
     if str(ep.get("episode_id", ""))[:10] < "2026-12-15" and "hook_freeze" not in (ep.get("upgrades") or []):
@@ -914,6 +931,8 @@ def _opening_errors(ep: dict) -> list[str]:
     v = (ep.get("scenes") or [{}])[0].get("visual") or {}
     b = (v.get("beats") or [{}])[0]
     errs = []
+    if mismatch := opening_staging(ep):
+        errs.append(mismatch)
     if v.get("kind") != "info" or not str(b.get("bg", v.get("bg"))).startswith("toon_"):
         errs.append("arranque: la primera imagen debe ser una escena toon_*")
     if b.get("insert") or ep.get("title_card"):
@@ -986,6 +1005,8 @@ def validate(ep: dict) -> list[str]:
     ups = ep.get("upgrades", [])
     if not isinstance(ups, list) or any(u not in SPEC.get("upgrades", []) for u in ups):
         errs.append(f"upgrades: mejoras desconocidas {ups} (válidas: {SPEC.get('upgrades', [])})")
+    elif "clay_depth" in ups:
+        errs.append("clay_depth solo se puede comparar con preview --upgrade clay_depth hasta aprobar el acabado y medirlo")
     elif "hook_30" in ups and ep.get("lane") != "test":
         errs.append("hook_30 solo se puede usar en pruebas")
     elif "smooth_30" in ups:

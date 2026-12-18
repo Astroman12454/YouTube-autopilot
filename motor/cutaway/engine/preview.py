@@ -20,15 +20,24 @@ def main(argv=None) -> int:
     ap.add_argument("episode")
     ap.add_argument("--out", default=None)
     ap.add_argument("--motion", action="store_true", help="además, render de baja resolución y control de movimiento")
-    ap.add_argument("--upgrade", choices=SPEC["upgrades"], action="append",
+    style = ap.add_mutually_exclusive_group()
+    style.add_argument("--direccion", action="store_true",
+                       help="revisa la lectura por plano y compara el acabado 3D de la apertura y los lugares con la base")
+    style.add_argument("--upgrade", choices=SPEC["upgrades"], action="append",
                     help="solo vista local de humor, sustituye las mejoras sin modificar el episodio. Se puede repetir")
     a = ap.parse_args(argv)
     ep = load_and_validate(Path(a.episode))
+    if a.direccion:
+        if ep.get("format") != "humor":
+            ap.error("--direccion solo está disponible en humor 3D")
+        ep["upgrades"] = list(dict.fromkeys([*(ep.get("upgrades") or []), "clay_depth"]))
     if a.upgrade:
         if ep.get("format") != "humor":
             ap.error("--upgrade solo está disponible en humor")
         ep["upgrades"] = a.upgrade
     out = (Path(a.out) if a.out else ROOT / "out" / "preview" / Path(a.episode).stem).resolve()
+    if a.direccion:
+        out = out / "direccion"
     out.mkdir(parents=True, exist_ok=True)
     ws = words(narration_text(ep))
     from . import photos
@@ -48,6 +57,14 @@ def main(argv=None) -> int:
     print(f"Revisión: {rep['frames']} fotogramas · {len(rep['errors'])} errores · {len(rep['warnings'])} avisos (revisa sheet.jpg: imagen y frase deben cuadrar)")
     if rep["errors"]:
         return 1
+    if a.direccion:
+        from . import lookbook, reading
+        reviewed = [f for f, _, _ in review.frames_for(tl)]
+        try:
+            print(lookbook.direction(props, reviewed, out))
+            print(reading.report(props, out))
+        except ValueError as exc:
+            ap.error(str(exc))
     if a.motion:   # vídeo de 270x480 (rápido) y control de movimiento con los umbrales de los Shorts virales
         cmd = ["npx", "remotion", "render", "src/index.ts", "Episode", str(out / "proxy.mp4"), f"--props={out / 'props.json'}", "--scale=0.25", "--log=error"]
         import os

@@ -2473,6 +2473,7 @@
   },
   {
    "name": "podcast",
+   "finish": "acoustic",
    "desc": "podcast / radio studio: desk with mics, foam walls, ON AIR sign",
    "indoor": true,
    "wall": "#3a3a44",
@@ -2749,6 +2750,7 @@
   },
   {
    "name": "karaoke",
+   "finish": "deco",
    "desc": "small-town karaoke bar with a stage and microphone",
    "indoor": true,
    "wall": "#2a1a4a",
@@ -7837,6 +7839,7 @@
   },
   {
    "name": "clubhall",
+   "finish": "deco",
    "desc": "nightclub back hallway: neon arrows, doors to VIP and restrooms, velvet rope, line of people waiting",
    "indoor": true,
    "wall": "#634782",
@@ -8836,6 +8839,7 @@
   },
   {
    "name": "techstore",
+   "finish": "oak",
    "desc": "minimalist tech store: long light-wood tables with glowing phones, big screen, white walls",
    "indoor": true,
    "deep": true,
@@ -9522,6 +9526,7 @@
   },
   {
    "name": "streamer",
+   "finish": "acoustic",
    "desc": "gamer streamer bedroom: RGB lights, gaming desk with screens, ring light, LIVE neon sign",
    "indoor": true,
    "wall": "#514689",

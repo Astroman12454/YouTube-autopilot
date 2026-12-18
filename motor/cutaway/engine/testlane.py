@@ -295,6 +295,9 @@ def _humor_doc() -> str:
 def _comedy_guide(exp: dict) -> str:
     """Ejemplos de mecanismo originales. Las piezas concretas las manda el plan."""
     guide = """Antes de escribir, piensa en la acción absurda que se entiende mirando solo el primer fotograma.
+El personaje actúa de pie. Comprueba en cada frase que la pose, el decorado y el objeto permiten representar
+literalmente la acción. Si pide esconderse bajo una mesa y no hay esa pose, cambia la frase para mostrar una reacción
+visible ante el objeto que causa el problema. No inventes muebles, poses, carteles ni movimientos del motor.
 Elige un detalle reconocible de EE. UU. (tienda, ciudad, precio o costumbre). Deja que cause el primer problema.
 Cada intento de arreglarlo causa otro peor. Si puedes permutar dos giros, conecta sus consecuencias.
 Termina cada frase en la palabra que cambia el sentido. Evita preámbulos, moralejas y pedir seguidores.

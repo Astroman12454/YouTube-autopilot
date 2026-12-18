@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { has } from "./upgrades";
 
 type Mark = { X: number; Z: number };
 
@@ -12,7 +13,9 @@ export function frameCast(c: THREE.PerspectiveCamera, actors: Mark[], heightM: n
     height = Math.max(height, Math.abs(points[i + 1].y - points[i].y) / 2);
   }
   const left = Math.min(...points.map(p => p.x)), right = Math.max(...points.map(p => p.x));
-  const pad = actors.length > 1 ? 0.6 : 0.53;
+  // Cuando abre los brazos, la mano llega más lejos que la cabeza.
+  // Los bordes quedan como mínimo a 324 px del eje de una figura aislada.
+  const pad = has("clay_depth") ? (actors.length > 1 ? .47 : .40) : (actors.length > 1 ? .6 : .53);
   const widen = Math.max(1, height * 3, (right - left) / (2 * pad));
   if (widen > 1) {
     c.fov = Math.atan(Math.tan(c.fov * Math.PI / 360) * widen) * 360 / Math.PI;
