@@ -43,3 +43,9 @@ def test_direct_metadata_is_a_short_and_scheduling_uses_publish_at():
     assert m["status"]["privacyStatus"] == "public" and "#Shorts" in m["snippet"]["description"] and m["snippet"]["categoryId"] == "23"
     m = yu.metadata(REL["youtube"], publish_at="2026-12-12T20:47:00.000Z")
     assert m["status"] == {"privacyStatus": "private", "publishAt": "2026-12-12T20:47:00.000Z", "selfDeclaredMadeForKids": False}
+
+
+def test_later_is_not_capped_at_two_hours():
+    """18-12-2026: el vídeo de la zaza, lanzado a las 13:50 para salir a las 20:15, quedó en Buffer a las 15:50 (tope de 120 min)."""
+    from publisher.mayday_publish import later_minutes
+    assert later_minutes(385) == 385 and later_minutes(3) == 10

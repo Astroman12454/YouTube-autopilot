@@ -34,6 +34,7 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
         bounds[i] = max(bounds[i], bounds[i - 1] + MIN_SCENE_S)
     bounds[-1] = max(bounds[-1], bounds[-2] + MIN_SCENE_S)
     frames = [round(b * fps) for b in bounds]
+    extra_whips = whip_budget(ep)
     scenes, idx = [], 0
     for i, (s, c) in enumerate(zip(ep["scenes"], counts)):
         ws = []
@@ -41,6 +42,10 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
             ws.append({"w": raw, "s": round((a + lead) * fps), "e": max(round((b + lead) * fps), round((a + lead) * fps) + 2)})
         idx += c
         vis = resolve_beats(s, ws, frames[i], fps)
+        if ep.get("format") == "humor":
+            for k, b in enumerate(vis.get("beats") or []):
+                if (i, k) in extra_whips:
+                    b["cam"], b["cam_was"] = "track", "whip"
         nf = max(1, frames[i + 1] - frames[i])
         if ep.get("format") == "humor" and s.get("reveal") and i > 0:
             vis["reveal"] = True
@@ -60,6 +65,24 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
         scenes.append({"id": s["id"], "start": frames[i], "frames": nf, "visual": vis, "words": ws, **({"speaker": s["speaker"]} if s.get("speaker") not in (None, "main") else {})})
     dress(ep, scenes)
     return {"lead_s": lead, "scenes": scenes, "total_frames": frames[-1], "duration_s": frames[-1] / fps, "cuts_s": [f / fps for f in frames[1:-1]]}
+
+
+WHIP_MAX = 1   # latigazos por vídeo (estudio de 20 Shorts de dibujos virales, 18-12-2026: 0,45 por minuto; el resto, movimientos suaves)
+
+
+def whip_budget(ep: dict) -> set[tuple[int, int]]:
+    """(escena, beat) de los latigazos que sobran: se cuentan en orden y se deja el primero que no esté en el fotograma 0 del vídeo
+    (ese ya lo anula el render). Los demás pasan a travelling suave (`track`)."""
+    out, kept = set(), 0
+    for i, s in enumerate(ep.get("scenes") or []):
+        for k, b in enumerate(((s.get("visual") or {}).get("beats")) or []):
+            if b.get("cam") != "whip" or (i == 0 and k == 0):
+                continue
+            if kept < WHIP_MAX:
+                kept += 1
+            else:
+                out.add((i, k))
+    return out
 
 
 def proportional(text_words: list[str], duration: float) -> list[tuple[float, float, str]]:

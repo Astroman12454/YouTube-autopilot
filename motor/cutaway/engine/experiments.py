@@ -285,6 +285,18 @@ def check(ep: dict) -> list[str]:
         errs.append(f"exp.upgrade {up}: el episodio la activa en \"upgrades\"")
     if ep.get("music") != x["music"]:
         errs.append(f"exp.music {x['music']}: music del episodio = {x['music']}")
+    # formatos y sitios (18-12-2026, investigación de repos externos)
+    fm = x.get("format")
+    if fm == "in_this_town" and not re.match(r"in this (town|city|school|world|house|family|office|state)\b", f_low):
+        errs.append("exp.format in_this_town: la primera frase es la regla absurda: «In this town, …»")
+    if fm == "invention_ladder" and (not f_low.startswith("if you") or "congratulations" not in nar_all.lower()):
+        errs.append("exp.format invention_ladder: empieza por «If you …» y acaba con «Congratulations, you have built …»")
+    if x.get("places") == "few":
+        bases = {"_".join(str(b.get("bg") or (s.get("visual") or {}).get("bg") or "").split("_")[:2])
+                 for s in sc for b in (s.get("visual") or {}).get("beats") or []} - {""}
+        toon = {b for b in bases if b.startswith("toon_")}
+        if len(toon) > 2:
+            errs.append(f"exp.places few: como mucho 2 escenarios en todo el vídeo (hay {len(toon)}: {', '.join(sorted(toon))})")
     return errs
 
 

@@ -320,6 +320,15 @@ def render(props: Path, out: Path, log: RunLogger, frames: str | None = None) ->
 
 # Niveles medidos en los Shorts de referencia: música ~20 dB bajo la voz, efectos con picos ~12 dB bajo la voz, master −14 LUFS.
 VOICE_LUFS, MUSIC_LUFS, SFX_LUFS = -16, -36, -28
+MUSIC_LOUD_LUFS = -27   # exp.mix loud: música ~11 dB bajo la voz, como los virales medidos (8–12 dB; antes ~20 dB)
+
+
+def music_level(ep: dict) -> float:
+    return MUSIC_LOUD_LUFS if (ep.get("exp") or {}).get("mix") == "loud" else MUSIC_LUFS
+
+
+# Etiquetas de color estándar de vídeo HD (shorts-kit, 18-12-2026): sin ellas algunas apps leen el color como otro espacio y se ve lavado.
+BT709 = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
 
 
 # Tope de bitrate (3-12-2026): el acabado «ink» con CRF 22 dio 108 MB en 56 s (Koepcke) y GitHub rechaza archivos de >100 MB en `renders`.
@@ -327,13 +336,13 @@ VOICE_LUFS, MUSIC_LUFS, SFX_LUFS = -16, -36, -28
 MAX_VIDEO_RATE = "8M"
 
 
-def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: float, sfx_wav: Path | None = None, *, lead_s: float = timeline.LEAD_S) -> None:
+def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: float, sfx_wav: Path | None = None, *, lead_s: float = timeline.LEAD_S, music_lufs: float = MUSIC_LUFS) -> None:
     lead = round(lead_s * 1000)
     voice = (f"[1:a]adelay={lead}|{lead},aformat=channel_layouts=stereo,"
              f"acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=2,loudnorm=I={VOICE_LUFS}:TP=-2:LRA=6,aresample=48000,apad=whole_dur={duration + 0.5:.3f}[v]")
     # 10-12-2026 (Indianapolis): en ffmpeg 6.1 (Ubuntu 24.04) loudnorm saca 192 kHz y sidechaincompress con dos ritmos de muestreo
     # distintos se queda colgado (30 min hasta el timeout); ffmpeg 8 no. aresample=48000 tras cada loudnorm + apad con duración fija.
-    music = f"[2:a]aformat=channel_layouts=stereo,loudnorm=I={MUSIC_LUFS}:TP=-9:LRA=11,aresample=48000[m0]"
+    music = f"[2:a]aformat=channel_layouts=stereo,loudnorm=I={music_lufs}:TP=-9:LRA=11,aresample=48000[m0]"
     if sfx_wav is not None:
         graph = (f"{voice};{music};[3:a]aformat=channel_layouts=stereo,loudnorm=I={SFX_LUFS}:TP=-6:LRA=18,aresample=48000[s];[v]asplit[v1][v2];"
                  f"[m0][v2]sidechaincompress=threshold=0.05:ratio=3:attack=20:release=400[md];"
@@ -346,7 +355,8 @@ def mix(video: Path, voice_wav: Path, music_wav: Path, dest: Path, duration: flo
         inputs = ["-i", str(video), "-i", str(voice_wav), "-i", str(music_wav)]
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs,
                     "-filter_complex", graph, "-map", "0:v", "-map", "[a]", "-t", f"{duration:.3f}",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-maxrate", MAX_VIDEO_RATE, "-bufsize", "16M", "-pix_fmt", "yuv420p",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-maxrate", MAX_VIDEO_RATE, "-bufsize", "16M", "-pix_fmt", "yuv420p",
+                    *BT709,
                     "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(dest)], check=True, timeout=1800)
 
 
@@ -382,7 +392,7 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
     ch = channel()
     props = {"fps": FPS, "width": 1080, "height": 1920, "total_frames": tl["total_frames"],
              "title": {"text": ep["title"], "part": ep.get("part") if (ep.get("parts") or 1) > 1 else None, "seconds": ep.get("title_seconds", 2.4)} if ep.get("title_card", ep.get("style") not in ("infographic", "investigation")) else None,
-             "captions": ep.get("captions", True), "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"), "loop": bool(ep.get("loop")), "frame": ep.get("frame"),
+             "captions": ep.get("captions", True) and ep.get("captions_style") != "none", "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"), "loop": bool(ep.get("loop")), "frame": ep.get("frame"),
              "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True),
              "scenes": tl["scenes"], "watermark": ep.get("watermark"), "header": ep.get("header"), "hookHeader": hook_header(ep), "countdown": ep.get("format") == "humor", "narrator": narrator(), "secondary": secondary().get("character"), "upgrades": hook_upgrades(ep), "hookAction": action_open(ep)}
     if ep.get("format") == "humor" and engine != "silence":
@@ -427,7 +437,8 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
             inked.replace(silent)
             log.log("ink_done", seconds=round(time.time() - t_ink, 1))
         final = out / "final.mp4"
-        mix(silent, voice_wav, music_wav, final, tl["duration_s"] if not frames else qa.duration(silent), sfx_wav, lead_s=tl["lead_s"])
+        mix(silent, voice_wav, music_wav, final, tl["duration_s"] if not frames else qa.duration(silent), sfx_wav, lead_s=tl["lead_s"],
+            music_lufs=music_level(ep))
         silent.unlink(missing_ok=True)
         report = qa.check(final, tl["duration_s"] if not frames else None, engine, method, "humor" if ep.get("format") == "humor" else ep.get("style", "cutaway"))
         if ep.get("format") == "humor" and not frames:   # 18-12-2026: media pantalla de pared lisa (avión de los reposabrazos) bloquea

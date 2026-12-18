@@ -45,7 +45,7 @@ def test_mix_resamples_after_loudnorm():
     import inspect
     from cutaway.engine import run
     src = inspect.getsource(run.mix)
-    for lufs in ("VOICE_LUFS", "MUSIC_LUFS", "SFX_LUFS"):
+    for lufs in ("VOICE_LUFS", "music_lufs", "SFX_LUFS"):
         seg = src[src.index("{" + lufs + "}"):]
         assert seg.index("aresample=48000") < seg.index("]"), lufs
     assert "apad=whole_dur" in src

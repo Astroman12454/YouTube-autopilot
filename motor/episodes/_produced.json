@@ -556,6 +556,11 @@
       "note": "Producción automática (GitHub) 15:00. QA superado (20.83 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-18-hammered-wedding-01-en",
+      "status": "queued",
+      "title": "POV: You Got Hammered At A Wedding"
     }
   ]
 }

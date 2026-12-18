@@ -72,6 +72,14 @@
      "how": "POV paranoia (referencia de 300.000 likes, 15-12-2026: «vas a la tienda colocado a por agua»): una misión MÍNIMA y cotidiana de EE. UU. (comprar agua en la gasolinera, pagar en el súper, el drive-thru, el control del aeropuerto, devolver algo en el DMV) contada de tú y desde dentro de la cabeza, como si fuera una operación de espías: todo el mundo te vigila (la abuela del pan, el de seguridad «encubierto»), dudas absurdas (dos botellas iguales, devuelves una), ensayas la frase para el que cobra (el «jefe final») y el final es un fallo físico tonto (sales corriendo y te comes la puerta). Una situación, muchos giros pequeños, sin cambiar de sitio más de 2–3 veces.",
      "boost": true,
      "test_only": true
+    },
+    "in_this_town": {
+     "how": "«In this town…» (virales de nov-2026, laSenu/roblox-in-this-town): la primera frase es una regla absurda dicha como si fuera normal («In this town, …»), a menudo «…except me». Un ejemplo con número, lo que pasa en el pueblo por esa regla, el sitio de Earl en ella, 2–3 detalles plantados al principio que vuelven al final y un final que le da la vuelta al principio.",
+     "since": "2026-12-18"
+    },
+    "invention_ladder": {
+     "how": "«How you invented X» (escalera de inventos, claude-shorts-skills): primera frase «If you [acto primitivo] to [objetivo], you have a [nombre primitivo].» De tú, sin nombres ni fechas. Luego 3–5 peldaños «But [algo lo rompe]. So you [verbo + material + sitio]. This is a [nombre].», alternando But/So, un solo enemigo que cada vez ataca mejor, y remate «Congratulations, you have built a [objeto].» (encaja con el título y hace bucle).",
+     "since": "2026-12-18"
     }
    }
   },
@@ -418,6 +426,38 @@
      "how": "Subtítulos de UNA palabra cada vez, grandes en el centro (captions_style: word), como la referencia de 300.000 likes.",
      "boost": true,
      "test_only": true
+    },
+    "none": {
+     "how": "Sin subtítulos: solo los titulares, que ya van sincronizados con la voz (captions_style: none). En los virales de shorts-kit el texto en pantalla nunca repite lo que dice el subtítulo; aquí el titular y el karaoke dicen lo mismo.",
+     "since": "2026-12-18"
+    }
+   }
+  },
+  "mix": {
+   "label": "Volumen de la música",
+   "binary": true,
+   "since": "2026-12-19",
+   "options": {
+    "quiet": {
+     "how": "Música ~20 dB bajo la voz (como hasta ahora)."
+    },
+    "loud": {
+     "how": "Música ~11 dB bajo la voz, como los virales medidos (8–12 dB): el motor la sube solo (run.music_level).",
+     "boost": true
+    }
+   }
+  },
+  "places": {
+   "label": "Sitios por vídeo",
+   "binary": true,
+   "since": "2026-12-19",
+   "options": {
+    "many": {
+     "how": "Un sitio nuevo en casi cada escena (como hasta ahora)."
+    },
+    "few": {
+     "how": "Como mucho 2 escenarios 3D en todo el vídeo, vistos desde otros ángulos con la cámara (en los virales medidos el 49–83 % de los cortes se quedan en el mismo sitio; en los flojos, sitio nuevo casi en cada corte). Los sitios siguen siendo nuevos y hechos para la historia (regla de Luis), con gente haciendo lo que se hace allí.",
+     "boost": true
     }
    }
   }

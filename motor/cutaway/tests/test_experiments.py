@@ -28,7 +28,7 @@ def _ep(lines: list[str], exp: dict, **kw) -> dict:
 
 
 EXP = {"opening": "mid_action", "format": "story", "ending": "twist", "fact": "none", "length": "short", "pov": "third",
-       "joke": "escalation", "pace": "fast", "music": "pursuit", "topic": "tech", "title": "i_statement", "cast": "solo", "upgrade": "none", "camera": "normal", "frame": "none", "hud": "none", "captions": "karaoke"}
+       "joke": "escalation", "pace": "fast", "music": "pursuit", "topic": "tech", "title": "i_statement", "cast": "solo", "upgrade": "none", "camera": "normal", "frame": "none", "hud": "none", "captions": "karaoke", "mix": "quiet", "places": "many"}
 SHORT = ["Earl is stuck inside the car wash.", "The brushes think his hat is a hood.", "Triple foam hits him in the face.",
          "Hot wax turns his mullet into chrome.", "His truck drives out without him, sparkling clean.", "Earl waves goodbye from the dryer."]
 

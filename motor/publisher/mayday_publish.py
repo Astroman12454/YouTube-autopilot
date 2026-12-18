@@ -102,6 +102,12 @@ def publish_one(p, a, rel, video_url, ids, key, due_at, cover_s=None):
         return {"ok": False, "error": str(err)}
 
 
+def later_minutes(m: int) -> int:
+    """Minutos hasta la salida programada. Antes se recortaba a 120 (norma vieja de la parte 2) y un vídeo lanzado más de 2 h
+    antes de su hueco salía ANTES de tiempo (zaza, 18-12-2026: hueco 20:15, Buffer a las 15:50). Ahora: 10 min … 2 días."""
+    return max(10, min(int(m), 2 * 24 * 60))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode-id", required=True)
@@ -122,9 +128,9 @@ def main():
         raise SystemExit("el render no pasó el QA: no se publica")
     rel = load_release(a.release)
     due_at = None
-    if a.mode == "later":   # programado: la parte 2 de un vídeo sale como mucho 2 h después de la parte 1
+    if a.mode == "later":
         from datetime import datetime, timedelta, timezone
-        due_at = (datetime.now(timezone.utc) + timedelta(minutes=max(10, min(a.delay_minutes, 120)))).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        due_at = (datetime.now(timezone.utc) + timedelta(minutes=later_minutes(a.delay_minutes))).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     out = {"episode_id": a.episode_id, "mode": a.mode, "posts": {}, "due_at": due_at}
     up = cloudinary_upload.upload(a.video, a.episode_id, os.getenv("CLOUDINARY_CLOUD_NAME", ""), os.getenv("CLOUDINARY_API_KEY", ""),
                                   os.getenv("CLOUDINARY_API_SECRET", ""), execute=True, prefix="mayday")

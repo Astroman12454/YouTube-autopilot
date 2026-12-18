@@ -24,8 +24,14 @@ for (const fps of [15,30]) {
   for (let frame=0; frame<=fps; frame++)
     assert.equal(gaze({...cue,bt:frame/fps},frame/fps).aperture,1);
 }
-assert.equal(gaze(cue,1.48).aperture,1); // corte durante un parpadeo
-assert.equal(gaze({...cue,bt:1.48},1.48).aperture,0);
+// parpadeo frecuente (cada 0,5–2,3 s) y con forma: medio, cerrado, cerrado, medio
+const {blinkAt} = new Function("module","require",outputFiles[0].text + "; return module.exports;")({},require);
+let blinks=0, prev=0;
+for (let f=0; f<600; f++){ const b=blinkAt(f/30,0.5); if (b>0 && prev===0) blinks++; prev=b; }
+assert.ok(blinks>=8 && blinks<=40, "parpadeos en 20 s: "+blinks);
+let shut=false; for (let f=30; f<120; f++) if (gaze({...cue,bt:f/30},f/30).aperture===0) shut=true;
+assert.ok(shut, "algún parpadeo cerrado después del primer segundo");
+assert.equal(gaze(cue,1.48).aperture,1); // en el primer instante de un plano nunca
 assert.ok(gaze({...cue,bt:0.12},0.12).x > 7);
 assert.equal(gaze({...cue,bt:0.7},0.7).x,0);
 assert.ok(gaze({...cue,pose:"think",bt:0.12},0.12).y < 0);
@@ -58,7 +64,8 @@ for(const [x,y,rx,ry,r] of [[92,100,25,28,0.318],[88,108,24,26,0.312]]) {
   }
   const first = draw(0);
   assert.equal(first.filter(o=>o[0]==="clip").length,2);
-  assert.equal(draw(1.48).filter(o=>o[0]==="clip").length,0);
+  let tc=1.0; while (gaze({...cue,bt:tc},tc).aperture!==0) tc+=1/30;
+  assert.equal(draw(tc).filter(o=>o[0]==="clip").length,0);
   assert.deepEqual(draw(0),first);
 }
 """], cwd=RENDER,check=True)

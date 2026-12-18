@@ -1,0 +1,315 @@
+{
+  "episode_id": "2026-12-18-hammered-wedding-01-en",
+  "title": "POV: You Got Hammered At A Wedding",
+  "style": "infographic",
+  "part": 1,
+  "parts": 1,
+  "pillar": "comedy",
+  "music": "stadium",
+  "format": "humor",
+  "upgrades": [
+    "rim_light"
+  ],
+  "captions_style": "karaoke",
+  "loop": false,
+  "experiment": "Espiral sin sentido ego contra cartera, dato de la tirada de ramo colado y giro; único cambio del plan: entrada action_open",
+  "exp": {
+    "opening": "action_open",
+    "format": "spiral",
+    "ending": "twist",
+    "fact": "woven",
+    "length": "short",
+    "pov": "second",
+    "joke": "two_sides",
+    "pace": "fast",
+    "music": "stadium",
+    "topic": "us_satire",
+    "title": "pov",
+    "cast": "solo",
+    "upgrade": "rim_light",
+    "camera": "normal",
+    "frame": "none",
+    "hud": "none",
+    "captions": "karaoke"
+  },
+  "variety_exception": "Luis 18-12-2026: dirección del día, vídeos de locura sobre ir «hasta arriba» (alcohol), construcción del modelo zaza-cooked",
+  "characters": [],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "it was decided that for modesty’s sake the bride could toss her bouquet as a diversion as she made her getaway",
+      "source_ids": [
+        "mf"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mf",
+      "title": "Mental Floss: Bizarre Origins of 8 Wedding Traditions",
+      "url": "https://www.mentalfloss.com/culture/weddings/bizarre-origins-8-wedding-traditions"
+    }
+  ],
+  "metadata": {
+    "youtube_title": "POV: You Got Hammered At A Wedding",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "You got hammered at your cousin's wedding.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_hammerhall",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "HAMMERED",
+            "hi": "AT WEDDING",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "happy",
+              "x": 0.5,
+              "prop": "trophy"
+            },
+            "bg": "toon_hammerhall",
+            "time_of_day": "sunset",
+            "hi_tone": "red"
+          },
+          {
+            "head": "YOUR COUSIN'S",
+            "hi": "WEDDING",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "dance",
+              "mood": "love",
+              "x": 0.5
+            },
+            "bg": "toon_hammerhall",
+            "cam": "orbit",
+            "on": "wedding",
+            "time_of_day": "sunset"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "narration": "Your ego grabs the mic. Your wallet says cash bar.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_micstage",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "YOUR EGO",
+            "hi": "GRABS THE MIC",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "smug",
+              "x": 0.5
+            },
+            "bg": "toon_micstage",
+            "cam": "track",
+            "hi_tone": "red"
+          },
+          {
+            "head": "YOUR WALLET:",
+            "hi": "CASH BAR",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "panic",
+              "mood": "scared",
+              "x": 0.5
+            },
+            "bg": "toon_micstage",
+            "cam": "whip",
+            "on": "wallet",
+            "drop": "money"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "narration": "Ego wins. You toast a chandelier. You arrive Wednesday.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_chandeliergala",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "EGO",
+            "hi": "WINS",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "run",
+              "mood": "evil",
+              "x": 0.5,
+              "path": [
+                [
+                  0.2,
+                  -1.0
+                ],
+                [
+                  0.8,
+                  -5.0
+                ]
+              ]
+            },
+            "bg": "toon_chandeliergala",
+            "cam": "track",
+            "time_of_day": "night",
+            "hi_tone": "red"
+          },
+          {
+            "head": "YOU TOAST",
+            "hi": "A CHANDELIER",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "happy",
+              "x": 0.5,
+              "prop": "coffee"
+            },
+            "bg": "toon_chandeliergala",
+            "cam": "crane",
+            "on": "chandelier",
+            "time_of_day": "night"
+          },
+          {
+            "head": "YOU ARRIVE",
+            "hi": "WEDNESDAY",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "fall",
+              "mood": "confused",
+              "x": 0.5
+            },
+            "bg": "toon_chandeliergala",
+            "cam": "dutch",
+            "on": "Wednesday",
+            "time_of_day": "night"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "narration": "The bouquet toss began as a diversion. Ego catches it. Wallet faints.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_bouquetyard",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "BOUQUET TOSS",
+            "hi": "WAS A DIVERSION",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "look",
+              "mood": "shock",
+              "x": 0.5
+            },
+            "bg": "toon_bouquetyard",
+            "cam": "orbit",
+            "hi_tone": "red"
+          },
+          {
+            "head": "EGO",
+            "hi": "CATCHES IT",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "jump",
+              "mood": "happy",
+              "x": 0.5
+            },
+            "bg": "toon_bouquetyard",
+            "cam": "whip",
+            "on": "Ego"
+          },
+          {
+            "head": "WALLET",
+            "hi": "FAINTS",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "fall",
+              "mood": "cry",
+              "x": 0.5
+            },
+            "bg": "toon_bouquetyard",
+            "cam": "crane",
+            "on": "faints"
+          }
+        ]
+      },
+      "claim_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "You wake up in Hawaii, married to the chandelier.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_hawaiiwed",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "YOU WAKE UP",
+            "hi": "IN HAWAII",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "shrug",
+              "mood": "confused",
+              "x": 0.5
+            },
+            "bg": "toon_hawaiiwed",
+            "cam": "crane",
+            "hi_tone": "red"
+          },
+          {
+            "head": "MARRIED TO",
+            "hi": "THE CHANDELIER",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "love",
+              "x": 0.5
+            },
+            "bg": "toon_hawaiiwed",
+            "cam": "track",
+            "on": "married"
+          }
+        ]
+      }
+    }
+  ]
+}

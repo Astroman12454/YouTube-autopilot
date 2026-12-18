@@ -423,7 +423,14 @@ export const PROPS: Record<string, PropFn> = {
     if (o.focus) { k.focus = k.group(0, o.focusY ?? 1.25, 0, g); k.focus.userData.dist = 3.6; }   // plano de detalle (insert): busto
     if (o.phone) { if (!clay) k.box(0.1, 0.3, 0.1, shirt, -0.2, 1.3, 0.16, 0.04, g).rotation.x = -1.1; k.box(0.17, 0.29, 0.03, 0x1d1d22, -0.17, 1.42, 0.31, 0.008, g); k.ball(0.022, 0xff3b30, -0.12, 1.53, 0.33, g); }
     if (o.ketchup) { k.cyl(0.1, 0.11, 0.42, 0xd6262e, 0.42, 1.5, 0.14, g, 12); k.cyl(0.035, 0.065, 0.14, 0xf4f4f2, 0.42, 1.78, 0.14, g, 10); if (!clay) k.box(0.1, 0.45, 0.1, 0xe8b48a, 0.38, 1.22, 0.1, 0.04, g); }
-    if (o.veil) { const v = k.box(0.42, 0.5, 0.06, 0xffffff, 0, 1.55, -0.2, 0.03, g); void v; k.box(0.3, 0.05, 0.2, 0xffffff, 0, 1.8, -0.02, 0.02, g); } },
+    if (o.veil) { const v = k.box(0.42, 0.5, 0.06, 0xffffff, 0, 1.55, -0.2, 0.03, g); void v; k.box(0.3, 0.05, 0.2, 0xffffff, 0, 1.8, -0.02, 0.02, g); }
+    // Nadie quieto del todo (virales medidos, 18-12-2026): respira, se balancea y gira el cuerpo hacia otro lado cada ~2,5 s.
+    // `still: true` lo deja fijo (maniquíes, estatuas). Determinista: cada figura con su fase según su sitio.
+    if (!o.still && k.ups) { const ph = Math.abs(x * 3.7 + z * 1.3) % 6.28;
+      k.ups.push((t: number) => { const k2 = Math.floor((t + ph) / 2.5), u = ((t + ph) % 2.5) / 2.5, e = u < 0.25 ? (u / 0.25) ** 2 * (3 - 2 * u / 0.25) : 1;
+        const turn = (a: number) => 0.22 * Math.sin(a * 12.9898 + ph * 7.1);   // a dónde mira en cada tramo
+        g.rotation.y = ry + turn(k2 - 1) + (turn(k2) - turn(k2 - 1)) * e + 0.03 * Math.sin(t * 1.3 + ph);
+        g.scale.set(1, 1 + 0.01 * Math.sin(t * 2.2 + ph), 1); }); } },
   tank(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); const c = C(o, "c", 0x6a7a3a), d = A.shade(c, 0.75);
     [-1, 1].forEach((s) => { k.box(3.6, 0.7, 0.5, 0x2a2a26, 0, 0.35, s * 0.85, 0.3, g); for (let i = -2; i <= 2; i++) k.cyl(0.24, 0.24, 0.52, 0x55554a, i * 0.68, 0.35, s * 0.85, g, 14).rotation.x = Math.PI / 2; });
     k.box(3.8, 0.55, 1.75, c, 0, 0.92, 0, 0.14, g); k.box(1.9, 0.6, 1.4, c, -0.2, 1.47, 0, 0.2, g); const gun = k.cyl(0.11, 0.11, 2.2, d, 1.7, 1.52, 0, g, 12); gun.rotation.z = Math.PI / 2; k.cyl(0.15, 0.15, 0.25, d, 2.75, 1.52, 0, g, 12).rotation.z = Math.PI / 2;
@@ -774,4 +781,69 @@ export const PROPS: Record<string, PropFn> = {
     [-1, 1].forEach((s) => k.box(0.07, 1.1, 0.07, 0x2a2a30, -0.6, 1.7, s * 0.5, 0.01, g)); k.box(1.1, 0.1, 1.2, c, -0.45, 2.28, 0, 0.04, g); glow(A, k.ball(0.09, 0xff8a1a, -0.45, 2.42, 0, g), 0xff8a1a); },
   snow_flat(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pile"); const d = k.cyl(0.75, 0.8, 0.08, 0xfafdff, 0, 0.04, 0, g, 24); d.scale.z = 0.8; const n = k.cyl(0.02, 0.07, 0.34, 0xff7a1a, 0.25, 0.13, 0.2, g, 8); n.rotation.z = Math.PI / 2;
     [-0.18, 0.08].forEach((a) => k.ball(0.06, 0x1d1d22, a, 0.11, -0.06, g)); k.cyl(0.24, 0.24, 0.05, 0x1d1d22, -0.62, 0.1, -0.2, g, 16); k.cyl(0.15, 0.15, 0.2, 0x1d1d22, -0.62, 0.22, -0.2, g, 16); void o; },
+  // ---- «hasta arriba de zaza» (Earl, 18-12-2026): nachos policía, lámpara de lava, humo de colores, luces de sirena, alce, arco de boda
+  // Nacho del tamaño de una persona con piernas, brazos, ojos y gorra de policía (o velo y ramo: `bride`). Se balancea un poco.
+  nacho_cop(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); const s = o.s ?? 1, body = k.group(0, 0, 0, g); body.scale.setScalar(s);
+    const tri = new A.THREE.Shape(); tri.moveTo(0, 0.72); tri.quadraticCurveTo(0.06, 0.74, 0.58, -0.52); tri.quadraticCurveTo(0, -0.6, -0.58, -0.52); tri.quadraticCurveTo(-0.06, 0.74, 0, 0.72);
+    const chipM = (A.T(0xf2a83a) as { clone: () => O }).clone(); chipM.side = A.THREE.DoubleSide;
+    const chip = new A.THREE.Mesh(new A.THREE.ExtrudeGeometry(tri, { depth: 0.08, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.02, bevelSegments: 2 }), chipM);
+    chip.position.set(0, 1.05, -0.05); chip.castShadow = true; body.add(chip);   // triángulo de nacho de cara a la cámara
+    [[-0.22, 1.18], [0.18, 0.92], [0.05, 1.32], [-0.1, 0.8]].forEach(([dx, dy], i) => k.ball(0.05 + 0.02 * (i % 2), 0xc8341a, dx, dy, 0.065, body));   // especias
+    [[-0.2, 1.3, 0.07], [0.18, 1.22, 0.06], [0.02, 1.4, 0.055]].forEach(([dx, dy, r]) => { const d = k.ball(r, 0xffcf3a, dx, dy, 0.07, body); d.scale.set(1, 1.7, 0.45); });   // queso que gotea
+    [-0.14, 0.14].forEach((e) => { k.ball(0.085, 0xffffff, e, 1.12, 0.09, body); k.ball(0.04, 0x1d1d22, e + 0.01, 1.11, 0.16, body); });
+    const brow = o.bride ? 0 : 1; if (brow) [-1, 1].forEach((sd) => { const b = k.box(0.14, 0.025, 0.02, 0x1d1d22, sd * 0.14, 1.24, 0.12, 0.005, body); b.rotation.z = sd * 0.3; });
+    k.box(0.16, 0.025, 0.02, 0x8a2a1a, 0, 0.94, 0.1, 0.005, body);
+    [-0.13, 0.13].forEach((sd) => { k.cyl(0.035, 0.035, 0.55, 0xf2a83a, sd, 0.28, 0, body, 8); k.box(0.12, 0.06, 0.18, 0x1d1d22, sd, 0.03, 0.04, 0.02, body); });
+    const arms = [-1, 1].map((sd) => { const a = k.group(sd * 0.36, 1.0, 0, body); k.cyl(0.03, 0.03, 0.42, 0xf2a83a, 0, -0.2, 0, a, 8); k.ball(0.05, 0xffffff, 0, -0.42, 0, a); a.rotation.z = sd * 0.5; return a; });
+    if (o.bride) {   // velo, tiara y ramo
+      const v = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.42, 0.9, 18, 1, true), new A.THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, side: A.THREE.DoubleSide, depthWrite: false })); v.position.set(0, 1.35, -0.08); body.add(v);
+      k.cyl(0.14, 0.14, 0.04, 0xf2f2f2, 0, 1.72, 0, body, 16); k.ball(0.11, 0xff7ab4, 0.38, 0.6, 0.1, body); k.ball(0.07, 0xffffff, 0.3, 0.66, 0.12, body);
+    } else {   // gorra de policía con placa
+      k.cyl(0.17, 0.15, 0.1, 0x1d2a5a, 0, 1.7, 0, body, 18); k.cyl(0.2, 0.2, 0.04, 0x1d2a5a, 0, 1.76, 0, body, 18); k.box(0.22, 0.02, 0.12, 0x1d1d22, 0, 1.66, 0.14, 0.005, body);
+      glow(A, k.box(0.06, 0.06, 0.02, 0xffd23a, 0, 1.71, 0.16, 0.005, body), 0xffd23a, 0.6); glow(A, k.box(0.07, 0.08, 0.02, 0xffd23a, -0.2, 1.05, 0.1, 0.005, body), 0xffd23a, 0.5);
+    }
+    const ph = x * 1.7 + z; k.ups.push((t: number) => { body.rotation.z = 0.05 * Math.sin(t * 3 + ph); arms.forEach((a, i) => (a.rotation.z = (i ? 1 : -1) * (0.5 + 0.25 * Math.sin(t * 5 + ph + i)))); }); },
+  // lámpara de lava de pie (1,4 m): pie metálico, cristal violeta y burbujas que suben y bajan
+  lava_lamp(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "lamp"); const c = C(o, "c", 0xb03ad0);
+    k.cyl(0.18, 0.24, 0.5, 0x8a8e96, 0, 0.25, 0, g, 16); const gl = k.cyl(0.14, 0.2, 0.75, c, 0, 0.88, 0, g, 18); gl.material = A.T(c, 0.55); k.cyl(0.08, 0.14, 0.14, 0x8a8e96, 0, 1.32, 0, g, 16);
+    const blobs = [0, 1, 2].map((i) => glow(A, k.ball(0.07 - 0.01 * i, 0xffb02a, 0, 0.7, 0, g), 0xffb02a, 0.8));
+    k.ups.push((t: number) => blobs.forEach((b, i) => { b.position.y = 0.66 + 0.22 * (1 + Math.sin(t * 0.8 + i * 2.1)); b.scale.set(1, 1.2 + 0.3 * Math.sin(t * 1.3 + i), 1); })); },
+  // humo de colores (violeta y verde) que flota y gira despacio, siempre por detrás del personaje
+  haze(A, k, x, z, ry, o) { const g = k.group(x, 0, z); g.userData.air = true; const n = o.n ?? 16, w = o.w ?? 7;
+    const puffs = Array.from({ length: n }, (_, i) => { const m = new A.THREE.Mesh(new A.THREE.SphereGeometry(0.35 + 0.35 * ((i * 37) % 5) / 5, 16, 12), new A.THREE.MeshBasicMaterial({ color: [0xb07ae0, 0x7ad08a, 0xd0a0ff][i % 3], transparent: true, opacity: 0.13, depthWrite: false }));
+      m.position.set(-w / 2 + (i + 0.5) * w / n, 2.2 + (i % 3) * 0.5, -((i * 53) % 7) / 7 * 2); g.add(m); return m; });
+    k.ups.push((t: number) => puffs.forEach((m, i) => { m.position.x += 0; m.position.y = 2.2 + (i % 3) * 0.5 + 0.25 * Math.sin(t * 0.5 + i); m.scale.setScalar(1 + 0.15 * Math.sin(t * 0.7 + i * 1.3)); })); void ry; },
+  // luces de sirena que entran por la ventana: dos focos rojo y azul que se alternan (colgados en la pared, de adorno)
+  cop_lights(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 2.4, z); g.userData.air = true; g.rotation.y = ry;
+    const r = glow(A, k.ball(0.2, 0xff2a2a, -0.4, 0, 0, g), 0xff2a2a, 1), b = glow(A, k.ball(0.2, 0x2a6aff, 0.4, 0, 0, g), 0x2a6aff, 1);
+    const off = A.T(0x3a3e46); const rOn = r.material, bOn = b.material;
+    k.ups.push((t: number) => { const a = Math.floor(t * 5) % 2 === 0; r.material = a ? rOn : off; b.material = a ? off : bOn; }); },
+  police_car(A, k, x, z, ry) { A.policeCar(k, x, z, ry, Math.round(Math.abs(x))); },
+  // alce de dibujo (2,1 m a la cruz con la cornamenta)
+  moose(A, k, x, z, ry) { const g = G(k, x, z, ry, "animal"); const c = 0x6a4a2e, d = 0x4a3220;
+    const body = k.ball(0.75, c, 0, 1.45, 0, g); body.scale.set(1.6, 0.8, 0.85); [[-0.75, 0.3], [-0.75, -0.3], [0.75, 0.3], [0.75, -0.3]].forEach(([lx, lz]) => k.cyl(0.08, 0.07, 1.05, d, lx, 0.52, lz, g, 8));
+    const head = k.group(1.25, 1.75, 0, g); const hb = k.ball(0.32, c, 0, 0, 0, head); hb.scale.set(1.5, 0.9, 0.8); k.ball(0.2, d, 0.4, -0.08, 0, head);
+    [-1, 1].forEach((sd) => { k.ball(0.06, 0x1d1d22, 0.18, 0.12, sd * 0.22, head); const a = k.box(0.6, 0.06, 0.4, 0xd8c8a0, -0.1, 0.42, sd * 0.42, 0.05, head); a.rotation.x = sd * 0.5; });
+    k.ups.push((t: number) => { head.rotation.z = 0.08 * Math.sin(t * 1.4); }); },
+  // arco de boda blanco con flores (para pasar por debajo)
+  wedding_arch(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "arch"); const w = o.w ?? 2.6;
+    [-1, 1].forEach((sd) => k.cyl(0.07, 0.07, 1.8, 0xf4f4f2, sd * w / 2, 0.9, 0, g, 10));
+    const top = new A.THREE.Mesh(new A.THREE.TorusGeometry(w / 2, 0.07, 8, 24, Math.PI), A.T(0xf4f4f2)); top.position.y = 1.8; top.castShadow = true; g.add(top);
+    for (let i = 0; i <= 10; i++) { const a = (i / 10) * Math.PI; k.ball(0.11, [0xff7ab4, 0xffffff, 0xff3a6a][i % 3], Math.cos(a) * w / 2, 1.8 + Math.sin(a) * w / 2, 0.05, g); } },
+  // ---- «hammered at a wedding» (Rocco, 18-12-2026): tarta de bodas con cara y lámpara de araña con cara (novia con velo si `bride`, en un pie)
+  face_cake(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); const s = o.s ?? 1, b = k.group(0, 0, 0, g); b.scale.setScalar(s);
+    k.cyl(0.55, 0.55, 0.9, 0x8a5a3a, 0, 0.45, 0, b, 8); [[0.62, 0.34, 0.3, 0xfff4f8], [0.46, 0.3, 0.64, 0xffd0e4], [0.3, 0.26, 0.94, 0xfff4f8]].forEach(([r, h, y, c]) => k.cyl(r as number, r as number, h as number, c as number, 0, 0.9 + (y as number) - 0.2, 0, b, 24));
+    [[-0.55, 1.12], [0.5, 1.2], [0, 1.0]].forEach(([dx, dy]) => k.ball(0.07, 0xd6262e, dx, dy, 0.38, b));
+    [-0.1, 0.1].forEach((e) => { k.ball(0.075, 0xffffff, e, 1.86, 0.27, b); k.ball(0.035, 0x1d1d22, e, 1.86, 0.33, b); }); k.box(0.14, 0.03, 0.02, 0x8a2a3a, 0, 1.72, 0.29, 0.005, b);
+    k.ball(0.07, 0xff7ab4, 0, 2.18, 0, b); k.cyl(0.015, 0.015, 0.12, 0xfaf4e4, 0, 2.12, 0, b, 8);
+    const arms = [-1, 1].map((sd) => { const a = k.group(sd * 0.3, 1.5, 0.1, b); k.cyl(0.03, 0.03, 0.42, 0xfff4f8, sd * 0.1, -0.2, 0, a, 8); k.ball(0.06, 0xffffff, sd * 0.2, -0.4, 0, a); a.rotation.z = sd * 0.9; return a; });
+    const ph = x * 1.3 + z; k.ups.push((t: number) => { b.rotation.z = 0.05 * Math.sin(t * 3 + ph); arms.forEach((a, i) => (a.rotation.z = (i ? 1 : -1) * (0.9 + 0.3 * Math.sin(t * 5 + ph + i)))); }); },
+  chandelier(A, k, x, z, ry, o) { const bride = !!o.bride; const g = bride ? G(k, x, z, ry, "mascot") : k.group(x, 0, z); if (!bride) { g.userData.air = true; g.rotation.y = ry; }
+    const y0 = bride ? 1.1 : (o.y ?? 3.0), b = k.group(0, y0, 0, g); b.scale.setScalar(o.s ?? 1);
+    if (bride) k.cyl(0.04, 0.09, y0 - 0.3, 0x8a8e96, 0, -(y0 - 0.3) / 2 - 0.3, 0, b, 10); else k.cyl(0.015, 0.015, 1.2, 0x3a3e46, 0, 0.85, 0, b, 6);
+    k.cyl(0.1, 0.1, 0.3, 0xd8b04a, 0, 0, 0, b, 12); k.ball(0.45, 0xffe8a0, 0, 0.35, 0, b).scale.set(1, 0.7, 1);
+    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; const cx = Math.cos(a) * 0.55, cz = Math.sin(a) * 0.55; k.cyl(0.012, 0.012, 0.5, 0xd8b04a, cx / 2, 0.15, cz / 2, b, 6).rotation.z = 0; k.cyl(0.04, 0.04, 0.16, 0xfafafa, cx, 0.6, cz, b, 8); glow(A, k.ball(0.05, 0xffd23a, cx, 0.74, cz, b), 0xffd23a, 0.9); k.ball(0.05, 0xcdf0ff, cx, 0.0, cz, b); }
+    [-0.14, 0.14].forEach((e) => { k.ball(0.09, 0xffffff, e, 0.4, 0.4, b); k.ball(0.045, 0x1d1d22, e, 0.4, 0.47, b); }); k.box(0.2, 0.035, 0.02, 0x8a2a3a, 0, 0.22, 0.42, 0.005, b);
+    if (bride) { const v = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.6, 1.3, 18, 1, true), new A.THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, side: A.THREE.DoubleSide, depthWrite: false })); v.position.set(0, 0.3, -0.05); b.add(v); k.ball(0.09, 0xff7ab4, 0.65, -0.3, 0.2, b); }
+    const ph = x + z; k.ups.push((t: number) => { b.rotation.z = 0.06 * Math.sin(t * 1.6 + ph); }); void ry; },
 };

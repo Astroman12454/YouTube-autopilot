@@ -48,6 +48,18 @@ function heart(c: CanvasRenderingContext2D, x: number, y: number, r: number, col
   c.bezierCurveTo(x + r * 0.7, y - r * 1.3, x + r * 1.6, y - r * 0.2, x, y + r * 0.9); c.fill();
 }
 
+const hash = (n: number) => { const x = Math.sin(n * 78.233 + 12.9898) * 43758.5453; return x - Math.floor(x); };
+/** Cierre del párpado (0 abierto … 1 cerrado) en el segundo t. Intervalos deterministas de 0,5–2,3 s, distintos por personaje (seed). */
+export function blinkAt(t: number, seed = 0) {
+  let s = 0.3 + 0.9 * hash(seed * 7.1);
+  for (let k = 0; s <= t && k < 2000; k++) {
+    const f = Math.floor((t - s) * 30);   // fotograma dentro del parpadeo (a 30 por segundo)
+    if (f >= 0 && f < 4) return f === 0 || f === 3 ? 0.5 : 1;
+    s += 0.5 + 1.8 * hash(k + seed * 13.7);
+  }
+  return 0;
+}
+
 /** Los ojos se anticipan al brazo y vuelven al público. Sin estado entre fotogramas. */
 export function gaze({ pose, mood, bt, fx }: Cue, t: number) {
   const fear = mood === "scared" || mood === "shock";
@@ -56,8 +68,9 @@ export function gaze({ pose, mood, bt, fx }: Cue, t: number) {
   const target = point ? 9 : think ? -7 : pose === "look" || mood === "scared" ? (fx <= 0.5 ? 8 : -8) : 0;
   const glance = ease((bt + 0.04) / 0.12) * (1 - ease((bt - 0.51) / 0.11));
   // Cierre rápido y reapertura más suave. Proteger tanto la portada como la reacción al corte.
-  const phase = t % 3.6;
-  const blink = ease((phase - 1.4) / 0.07) * (1 - ease((phase - 1.5) / 0.12)) * ease((bt - 0.38) / 0.10);
+  // Parpadeo como en los Shorts de dibujos virales (estudio de 20 vídeos, claude-shorts-skills, 18-12-2026): cada 0,5–2,3 s,
+  // 4 fotogramas (medio, cerrado, cerrado, medio). Nunca en el primer segundo del plano (portada y reacción al corte).
+  const blink = blinkAt(t, fx) * ease((bt - 1.0) / 0.06);
   const reaction = 1 - ease(bt / 0.34);
   return {
     x: target * glance + (mood === "confused" ? 5 : 0), y: 1 - (think ? 7 : point ? 5 : 0) * glance + (LOOK_Y[mood] ?? 0),
