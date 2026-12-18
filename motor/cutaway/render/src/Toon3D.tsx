@@ -4,7 +4,7 @@
 // Todo depende de `t` (determinista). Earl pisa en pantalla y ≈ 1500 px: la cámara está ajustada para que ahí caiga el césped (z ≈ 2).
 import React, { useContext, useLayoutEffect, useMemo, useRef } from "react";
 import { clayArm, poseArm, strideArms } from "./ClayArms";
-import { expression, squash } from "./Acting";
+import { expression, squash, moodBody } from "./Acting";
 import { drawLips, shapeLips } from "./ClaySpeech";
 import { drawEyes, faceSurface } from "./ClayEyes";
 import { buildParticles, type Burst } from "./Particles";
@@ -2776,7 +2776,7 @@ function buildEarl3D(k: Kit) {
       c.strokeStyle = "#7a4a22"; c.lineWidth = 11; c.beginPath(); c.moveTo(x - 22, y - 34 - (a * sg) / 2); c.lineTo(x + 22, y - 34 + (a * sg) / 2); c.stroke(); c.strokeStyle = "#1d1d22"; c.lineWidth = 7;
       c.restore();
     });
-    if (has("cartoon_face")) expression(c, mood, t);
+    expression(c, mood, t);   // marcas de la actitud (vena, sudor, lágrimas, rubor…): siempre
     if (has("clay_depth")) drawLips(c, "beard", open, mood);
     else {
       c.fillStyle = "#5a1a1a";
@@ -2819,6 +2819,7 @@ function buildEarl3D(k: Kit) {
     kit(p.outfit);
     drawFace(p, open, t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
+    moodBody(p.mood, t, head, torso);   // lenguaje corporal de la actitud
   };
   root.updateMatrixWorld(true);
   const hgt = new THREE.Box3().setFromObject(root).max.y;
@@ -2915,7 +2916,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
       c.strokeStyle = "#ece9e0"; c.lineWidth = 9; c.beginPath(); c.moveTo(x - 22, y - 38 - (a * sg) / 2); c.lineTo(x + 22, y - 38 + (a * sg) / 2); c.stroke();
       c.restore();
     });
-    if (has("cartoon_face")) expression(c, mood, t);
+    expression(c, mood, t);   // marcas de la actitud (vena, sudor, lágrimas, rubor…): siempre
     if (has("clay_depth")) { drawLips(c, "muzzle", open, mood);
       if (v.stache) { c.fillStyle = "#c8c8cc"; c.strokeStyle = "#111"; c.lineWidth = 4; c.beginPath(); c.ellipse(108, 182, 26, 10, 0.2, 0, Math.PI * 2); c.ellipse(148, 182, 26, 10, -0.2, 0, Math.PI * 2); c.fill(); c.stroke(); } }
     else {
@@ -2961,6 +2962,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     kit(p.outfit);
     drawFace(p, open, t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
+    moodBody(p.mood, t, head, torso);   // lenguaje corporal de la actitud
   };
   root.updateMatrixWorld(true);
   const hgt = new THREE.Box3().setFromObject(root).max.y;
@@ -3028,7 +3030,7 @@ function buildGary3D(k: Kit) {
       c.strokeStyle = "#8a7a4a"; c.lineWidth = 7; c.beginPath(); c.moveTo(x - 20, y - 40 - (a * sg) / 2); c.lineTo(x + 20, y - 40 + (a * sg) / 2); c.stroke(); c.strokeStyle = "#1d1d22"; c.lineWidth = 6;
       c.restore();
     });
-    if (has("cartoon_face")) expression(c, mood, t);
+    expression(c, mood, t);   // marcas de la actitud (vena, sudor, lágrimas, rubor…): siempre
     c.lineWidth = 5; c.beginPath(); c.moveTo(124, 104); c.lineTo(132, 104); c.stroke(); c.lineWidth = 6;   // puente de las gafas
     c.fillStyle = "#5a1a1a";
     if (open > 0.06) { c.beginPath(); c.ellipse(128, 190, 24 - 4 * open, 5 + 22 * open, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.fillStyle = "#fff"; c.fillRect(112, 186 - 20 * open, 32, 7); }
@@ -3063,6 +3065,7 @@ function buildGary3D(k: Kit) {
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = prop === n; Po[n].visible = false; });
     drawFace(p.mood, open, t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
+    moodBody(p.mood, t, head, torso);   // lenguaje corporal de la actitud
   };
   root.updateMatrixWorld(true);
   const hgt = new THREE.Box3().setFromObject(root).max.y;
@@ -3152,7 +3155,7 @@ function buildFamily3D(k: Kit, who: string) {
       c.strokeStyle = "#" + HC.toString(16).padStart(6, "0"); c.lineWidth = 8; c.beginPath(); c.moveTo(x - 20, y - 38 - (a * sg) / 2); c.lineTo(x + 20, y - 38 + (a * sg) / 2); c.stroke(); c.strokeStyle = "#1d1d22"; c.lineWidth = 6;
     });
     if (sp.glasses) { c.lineWidth = 5; c.beginPath(); c.moveTo(124, 104); c.lineTo(132, 104); c.stroke(); c.lineWidth = 6; }
-    if (has("cartoon_face")) expression(c, mood, t);
+    expression(c, mood, t);   // marcas de la actitud (vena, sudor, lágrimas, rubor…): siempre
     if (sp.stache && !clay) { c.fillStyle = "#" + sp.stache.toString(16).padStart(6, "0"); c.beginPath(); c.ellipse(108, 162, 28, 13, 0.15, 0, Math.PI * 2); c.ellipse(148, 162, 28, 13, -0.15, 0, Math.PI * 2); c.fill(); c.stroke(); }
     if (clay) { drawLips(c, "beard", open, mood);
       if (sp.stache) { c.fillStyle = "#" + sp.stache.toString(16).padStart(6, "0"); c.beginPath(); c.ellipse(108, 166, 28, 12, 0.15, 0, Math.PI * 2); c.ellipse(148, 166, 28, 12, -0.15, 0, Math.PI * 2); c.fill(); c.stroke(); }
@@ -3189,6 +3192,7 @@ function buildFamily3D(k: Kit, who: string) {
     torso.scale.set(1, 1 + 0.012 * Math.sin(t * 2.0), 1);
     drawFace(p, open, t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
+    moodBody(p.mood, t, head, torso);   // lenguaje corporal de la actitud
   };
   root.updateMatrixWorld(true);
   root.scale.setScalar(sp.h / new THREE.Box3().setFromObject(root).max.y);   // altura real de cada uno

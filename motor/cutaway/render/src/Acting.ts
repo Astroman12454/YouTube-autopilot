@@ -23,11 +23,41 @@ export function expression(c: CanvasRenderingContext2D, mood: string, t: number)
     c.fillStyle = "#5cdfff"; c.strokeStyle = "#17589d"; c.lineWidth = 3;
     c.beginPath(); c.moveTo(0, -17); c.bezierCurveTo(29, 21, -25, 21, 0, -17); c.fill(); c.stroke();
     c.fillStyle = "white"; c.beginPath(); c.arc(3, 1, 3, 0, Math.PI * 2); c.fill();
-  } else if (mood === "happy" || mood === "smug") {
-    c.fillStyle = "rgba(255,87,98,0.8)";
+  } else if (mood === "happy" || mood === "smug" || mood === "love") {
+    c.fillStyle = mood === "love" ? "rgba(255,70,110,0.85)" : "rgba(255,87,98,0.8)";
     for (const x of [65, 191]) {
       c.beginPath(); c.ellipse(x, 151, 20, 10, 0, 0, Math.PI * 2); c.fill();
     }
+  } else if (mood === "cry" || mood === "sad") {   // lágrimas: dos chorros al llorar, una gota que cae si está triste
+    c.fillStyle = "#5cdfff"; c.strokeStyle = "#17589d"; c.lineWidth = 3;
+    for (const x of mood === "cry" ? [70, 186] : [186]) {
+      if (mood === "cry") { c.globalAlpha = 0.85; c.fillRect(x - 6, 120, 12, 90 + 8 * Math.sin(t * 9 + x)); c.globalAlpha = 1; }
+      const y = 125 + 70 * ((t * (mood === "cry" ? 2.4 : 0.9) + x * 0.01) % 1);
+      c.beginPath(); c.moveTo(x, y - 12); c.bezierCurveTo(x + 18, y + 14, x - 18, y + 14, x, y - 12); c.fill(); c.stroke();
+    }
+  } else if (mood === "confused") {   // interrogación en la frente
+    c.fillStyle = "#1d1d22"; c.font = "bold 46px sans-serif"; c.textAlign = "center";
+    c.fillText("?", 222, 112 + 3 * Math.sin(t * 4));   // junto al ojo (la frente la tapa la gorra)
+  } else if (mood === "disgust") {   // sombra verdosa bajo los ojos
+    c.strokeStyle = "rgba(90,170,60,0.75)"; c.lineWidth = 4;
+    for (const x of [66, 190]) for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(x - 16, 140 + i * 7); c.lineTo(x + 16, 140 + i * 7); c.stroke(); }
+  } else if (mood === "evil") {   // frente en sombra
+    const g = c.createLinearGradient(0, 20, 0, 90); g.addColorStop(0, "rgba(40,10,60,0.55)"); g.addColorStop(1, "rgba(40,10,60,0)");
+    c.fillStyle = g; c.fillRect(20, 20, 216, 70);
   }
   c.restore();
+}
+
+/** Actitudes (`mood` del gráfico mascota). neutral = sin escribir nada. */
+export const MOODS = ["neutral", "happy", "angry", "sad", "shock", "scared", "smug", "love", "evil", "cry", "disgust", "confused", "bored"] as const;
+
+/** Lenguaje corporal de la actitud: cabeza gacha si está triste, temblor de rabia, balanceo de enamorado, cabeza ladeada si duda. */
+export function moodBody(mood: string, t: number, head: { rotation: { x: number; z: number; y: number } }, torso: { rotation: { x: number } }) {
+  head.rotation.x = 0; head.rotation.y = 0;
+  if (mood === "sad" || mood === "cry" || mood === "bored") { head.rotation.x = mood === "bored" ? 0.06 : 0.1; torso.rotation.x += 0.08; }   // poco: con la cámara cerca la cara tiene que seguir viéndose
+  else if (mood === "angry") { head.rotation.x = -0.06; head.rotation.y = 0.03 * Math.sin(t * 38); torso.rotation.x += 0.06; }
+  else if (mood === "love") head.rotation.z += 0.1 * Math.sin(t * 2.5);
+  else if (mood === "confused") head.rotation.z += 0.16;
+  else if (mood === "evil") head.rotation.x = 0.1;
+  else if (mood === "happy") head.rotation.x = -0.05;
 }

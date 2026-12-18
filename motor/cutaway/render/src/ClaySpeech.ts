@@ -33,18 +33,13 @@ export function lipShape(profile: Mouth, amount: number) {
  * central o las dos paletas y quedan recortados dentro de los labios. */
 export function drawLips(c: CanvasRenderingContext2D, profile: Mouth, amount: number, mood: string) {
   const {y, width, height} = lipShape(profile, amount);
-  const smile = mood === "smug" || mood === "happy";
   c.save();
   c.translate(128, y);
   c.lineCap = "round"; c.strokeStyle = "#200f19"; c.lineWidth = 6;
   if (profile === "muzzle") {
     c.beginPath(); c.moveTo(0, 168 - y); c.lineTo(0, -height); c.stroke();
   }
-  if (!height) {
-    c.beginPath();
-    c.moveTo(-width * .84, smile ? -7 : 3);
-    c.quadraticCurveTo(0, smile ? 21 : -10, width * .84, smile ? -7 : 3);
-    c.stroke();
+  if (!height) { closedMouth(c, mood, width, profile);
   } else {
     c.fillStyle = "#431020";
     c.beginPath(); c.ellipse(0, 0, width, height, 0, 0, 2 * Math.PI);
@@ -57,6 +52,49 @@ export function drawLips(c: CanvasRenderingContext2D, profile: Mouth, amount: nu
     const tooth = profile === "beard" ? 22 : 10, gap = profile === "beard" ? 4 : 1;
     const length = Math.min(profile === "beard" ? 13 : 16, height * .83);
     for (const x of [-tooth-gap, gap]) c.fillRect(x, -height, tooth, length);
+    c.restore(); c.save(); c.translate(128, y);
+    // la actitud también se ve al hablar: comisuras arriba (contento, malvado, chulo), abajo (triste) o dientes apretados (enfadado)
+    c.lineCap = "round"; c.strokeStyle = "#200f19"; c.lineWidth = 5;
+    const up = mood === "happy" || mood === "evil" || mood === "love" || mood === "smug", down = mood === "sad" || mood === "cry" || mood === "disgust";
+    if (up || down) for (const s of mood === "smug" ? [1] : [-1, 1]) {
+      c.beginPath(); c.moveTo(s * (width - 2), 0); c.quadraticCurveTo(s * (width + 7), up ? -4 : 4, s * (width + 9), up ? -14 : 14); c.stroke();
+    }
+    if (mood === "angry") { c.lineWidth = 3; c.beginPath(); c.moveTo(-width * 0.8, -height * 0.15); c.lineTo(width * 0.8, -height * 0.15); c.stroke(); }
   }
   c.restore();
+}
+
+/** Boca cerrada según la actitud (18-12-2026): sonrisa enorme con hoyuelos, labios apretados de rabia, puchero, «O» de susto,
+ *  sonrisa ladeada, sonrisa malvada, línea ondulada de miedo o de asco, línea aburrida. Mismo trazo y colores que la boca que habla. */
+export function closedMouth(c: CanvasRenderingContext2D, mood: string, width: number, profile: Mouth) {
+  const w = width * 0.84, ink = "#200f19";
+  c.strokeStyle = ink; c.lineWidth = 6;
+  // Sin dientes ni lengua con la boca cerrada (norma de la voz: entre sílabas la boca se cierra y no puede parpadear una sonrisa con dientes)
+  if (mood === "happy" || mood === "evil") {   // sonrisa grande (malvada: más ancha, con las puntas afiladas hacia arriba)
+    const W = w * (mood === "evil" ? 1.4 : 1.2), D = mood === "evil" ? 16 : 24;
+    c.lineWidth = 7; c.beginPath(); c.moveTo(-W, -8); c.quadraticCurveTo(0, D, W, -8 - (mood === "evil" ? 6 : 0)); c.stroke();
+    c.lineWidth = 5; for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(sd * (W - 3), -14); c.lineTo(sd * (W + 4), -3); c.stroke(); }   // hoyuelos
+    c.lineWidth = 6;
+  } else if (mood === "love") {
+    c.beginPath(); c.moveTo(-w, -5); c.quadraticCurveTo(0, 18, w, -5); c.stroke();
+  } else if (mood === "smug") {   // sonrisa ladeada
+    c.beginPath(); c.moveTo(-w * 0.8, 3); c.quadraticCurveTo(w * 0.2, 8, w * 1.05, -9); c.stroke();
+  } else if (mood === "angry") {   // labios apretados: recta gruesa con las comisuras hacia abajo
+    const W = w * 0.95; c.lineWidth = 8; c.beginPath(); c.moveTo(-W, 8); c.lineTo(-W * 0.7, 0); c.lineTo(W * 0.7, 0); c.lineTo(W, 8); c.stroke(); c.lineWidth = 6;
+  } else if (mood === "sad" || mood === "cry") {   // puchero
+    c.beginPath(); c.moveTo(-w, 8); c.quadraticCurveTo(0, -16, w, 8); c.stroke();
+    if (mood === "cry") { c.lineWidth = 4; c.beginPath(); c.moveTo(-w * 0.3, -6); c.quadraticCurveTo(0, -10, w * 0.3, -6); c.stroke(); c.lineWidth = 6; }
+  } else if (mood === "shock") {   // «O»
+    c.fillStyle = "#431020"; c.beginPath(); c.ellipse(0, 4, w * 0.45, 16, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+  } else if (mood === "scared" || mood === "disgust" || mood === "confused") {   // línea ondulada (asco: torcida hacia un lado)
+    const k = mood === "confused" ? 0.55 : 1, off = mood === "disgust" ? 6 : mood === "confused" ? 8 : 0;
+    c.beginPath(); c.moveTo(-w * k + off, 2);
+    for (let i = 1; i <= 4; i++) c.quadraticCurveTo(-w * k + off + (i - 0.5) * (w * k / 2), i % 2 ? -7 : 9, -w * k + off + i * (w * k / 2), 2);
+    c.stroke();
+  } else if (mood === "bored") {
+    c.beginPath(); c.moveTo(-w * 0.7, 3); c.lineTo(w * 0.7, 0); c.stroke();
+  } else {   // neutra: casi recta, un poco hacia abajo
+    c.beginPath(); c.moveTo(-w, 3); c.quadraticCurveTo(0, -6, w, 3); c.stroke();
+  }
+  void profile;
 }
