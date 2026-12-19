@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-19-banned-gyms-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b268197f5ecdd771cc54967",
+      "cover_s": 1.25
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b268198f5ecdd771cc54995",
+      "cover_s": 1.25
+    }
+  },
+  "due_at": "2026-12-19T13:58:33.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797685653/mayday/episodes/2026-12-19-banned-gyms-01-en/4dfd2b13da94699d7734.mp4"
+}
