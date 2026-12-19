@@ -48,7 +48,9 @@ jobs:
           from buffer_post_status import status
           pub = json.load(open(sys.argv[1])); key = os.environ["BUFFER_API_KEY"].strip(); out = {}
           for net, p in (pub.get("posts") or {}).items():
-              out[net] = (status(p["post_id"], key) or {}) if p.get("post_id") else {"via": p.get("via"), "externalLink": p.get("url")}
+              # subida directa a YouTube (19-12-2026): post_id es el id del vídeo, no de Buffer; antes se preguntaba a Buffer → «fallo»
+              direct = p.get("via") == "direct"
+              out[net] = (status(p["post_id"], key) or {}) if p.get("post_id") and not direct else {"via": p.get("via") or "direct", "externalLink": p.get("url") or (f"https://youtube.com/shorts/{p['post_id']}" if direct and p.get("post_id") else None)}
           json.dump(out, open(sys.argv[2], "w"))
           print(json.dumps(out)[:600])
           PY
