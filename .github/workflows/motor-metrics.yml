@@ -43,10 +43,23 @@ jobs:
           python3 publisher/buffer_post_metrics.py /tmp/pub | tail -n 40
           python3 publisher/metrics_to_performance.py metrics.json /tmp/pub episodes/_performance.json
           python3 -m cutaway.engine.experiments report || true
+      - name: Análisis diario sin IA (solo por la mañana)
+        working-directory: motor
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          # 19-12-2026: GitHub escribe motor/analisis/AAAA-MM-DD.md y avisa (la tarea con Claude dejó de correr por el límite de uso)
+          if [ "$(date -u +%H)" -lt 12 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python3 -m cutaway.engine.daily_report --print-summary | tee /tmp/report.txt || true
+            SUM=$(grep '^RESUMEN:' /tmp/report.txt | sed 's/^RESUMEN: //' | head -c 900)
+            [ -n "$SUM" ] && python3 publisher/auto_produce.py notify "ORYNAX · análisis $(date -u +%d-%m)" "$SUM" || true
+          fi
       - name: Guardar en main
         run: |
           git config user.name "metrics-bot"; git config user.email "metrics-bot@users.noreply.github.com"
-          git add motor/episodes/_performance.json
+          git add motor/episodes/_performance.json motor/analisis/ 2>/dev/null || git add motor/episodes/_performance.json
           git diff --cached --quiet && { echo "sin cambios"; exit 0; }
           git commit -qm "Cifras diarias: motor/episodes/_performance.json"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
