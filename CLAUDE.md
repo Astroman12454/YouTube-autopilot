@@ -24,7 +24,7 @@ Vale para las producciones que quedan del 19-12 (ORYNAX 23:00, Earl 00:00) y TOD
 se come (seta brillante, perrito de gasolinera, muestra gratis sin etiqueta, burrito de 11 minutos, chicle brillante, galleta de la suerte)
 → `stage: powerup` → traje `hero` + gráfico `arcade` → espiral de 4–5 giros sin sentido → jefe final con `stage: boss_fight` y `arcade mode boss`
 → final que no tiene nada que ver. Mismas prohibiciones de Mario/Nintendo y de juegos reales. Cada vídeo, además de los 3 sitios del videojuego
-(`toon_mushroomwoods`, `toon_pixelworld`, `toon_bosslair`; reutilizarlos se justifica en `"set_reuse"` como «serie videojuego»), lleva el sitio
+(`toon_mushroomwoods`, `toon_pixelworld`, `toon_bosslair`; reutilizarlos se justifica en `"set_reuse": {"mushroomwoods": "serie del héroe de videojuego inventado", …}` — clave SIN `toon_` y motivo de 20+ letras, si no el validador lo rechaza), lleva el sitio
 real de SU historia (gasolinera, almacén, cocina, centro comercial, restaurante… del kit). Varía el jefe (casero, encargado, HOA, guarda del
 centro comercial, la cuenta…), los giros y el final; nunca dos iguales.
 
