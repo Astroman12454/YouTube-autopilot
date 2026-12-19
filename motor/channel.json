@@ -133,13 +133,14 @@
         "style": "Sweet Southern grandma raccoon with savage one-liners, slow warm drawl."
       }
     },
-    "cast_note": "Reparto nuevo (19-12-2026): policía, jefe, doctora, cajera y abuela (mapaches). NO se usan hasta que Luis apruebe aspecto y voces (humor.cast_approved).",
+    "cast_note": "Reparto nuevo (19-12-2026): policía, jefe, doctora, cajera y abuela (mapaches). NO se usan hasta que Luis apruebe aspecto y voces (humor.cast_approved). Aprobados por Luis el 19-12-2026 (15:50).",
     "focus_exp": {
       "length": "free"
     },
     "test_focus_exp": {
       "topic": "us_satire",
       "length": "free"
-    }
+    },
+    "cast_approved": true
   }
 }
