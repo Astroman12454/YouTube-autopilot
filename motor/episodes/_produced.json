@@ -728,7 +728,7 @@
       "id": "2026-12-19-banned-gyms-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "publish_failed",
       "render_run": 50489379165,
       "render": {
         "qa": "passed",
@@ -745,7 +745,17 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-19T13:58:33.000Z",
-        "publish_run": 50489379165
+        "publish_run": 50489379165,
+        "status_check": {
+          "instagram": "error",
+          "tiktok": "sent"
+        },
+        "links": {
+          "tiktok": "https://tiktok.com/@orynaxx/video/7721014311400836391"
+        },
+        "failed": {
+          "instagram": "Uh-oh. It looks like this post is stuck processing. Retrying the post should work. If you still run into troubles, get in touch!"
+        }
       },
       "note": "Producción automática (GitHub) 15:00. QA superado (19.27 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
