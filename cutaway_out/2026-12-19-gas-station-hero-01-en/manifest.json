@@ -1,0 +1,70 @@
+{
+  "episode_id": "2026-12-19-gas-station-hero-01-en",
+  "title": "POV: You Ate The 3 AM Gas Station Hot Dog",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.974,
+  "duration_s": 23.97,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 4.9
+    },
+    {
+      "id": "s2",
+      "start_s": 4.9,
+      "seconds": 4.1
+    },
+    {
+      "id": "s3",
+      "start_s": 9.0,
+      "seconds": 4.93
+    },
+    {
+      "id": "s4",
+      "start_s": 13.93,
+      "seconds": 3.57
+    },
+    {
+      "id": "s5",
+      "start_s": 17.5,
+      "seconds": 6.47
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "POV: You Ate The 3 AM Gas Station Hot Dog",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 5.4,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 76.5,
+      "local_moving_pct": 76.3,
+      "dead_pct": 23.5,
+      "longest_dead_s": 0.1,
+      "moving_area_pct": 15.2,
+      "composition_change_s": 1.04,
+      "hard_cuts": 3
+    },
+    "duration_s": 23.97,
+    "lufs": -14.1,
+    "size_mb": 15.6
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 50.0,
+    "median_offset_ms": 82
+  }
+}

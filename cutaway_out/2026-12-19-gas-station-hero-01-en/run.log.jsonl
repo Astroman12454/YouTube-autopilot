@@ -1,0 +1,11 @@
+{"ts": "2026-12-19T19:51:42", "event": "episode_valid", "episode": "2026-12-19-gas-station-hero-01-en", "scenes": 5, "words": 77}
+{"ts": "2026-12-19T19:51:42", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-19T19:51:53", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-19T19:51:53", "event": "voice_pauses", "before_s": 25.13, "after_s": 23.13, "removed_s": 2.0, "longest_gap_s": 0.2}
+{"ts": "2026-12-19T19:51:53", "event": "voice_paced", "raw_s": 25.13, "tight_s": 23.13, "tempo": 1.0, "wps": 3.33}
+{"ts": "2026-12-19T19:52:02", "event": "subtitles_forced", "match": 0.974, "words": 77}
+{"ts": "2026-12-19T19:52:02", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-19T19:52:02", "event": "timeline", "method": "forced", "duration_s": 23.97, "cuts": [4.9, 9.0, 13.93, 17.5]}
+{"ts": "2026-12-19T19:52:02", "event": "sfx_done", "cam_sfx": false, "punch_sfx": true}
+{"ts": "2026-12-19T20:07:56", "event": "render_done", "seconds": 953.8}
+{"ts": "2026-12-19T20:09:19", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 76.5, "local_moving_pct": 76.3, "dead_pct": 23.5, "longest_dead_s": 0.1, "moving_area_pct": 15.2, "composition_change_s": 1.04, "hard_cuts": 3}, "duration_s": 23.97, "lufs": -14.1, "size_mb": 15.6}
