@@ -780,6 +780,13 @@
           "tiktok": "6b26a1dbf5ecdd771cd11b5a"
         }
       }
+    },
+    {
+      "id": "2026-12-19-checkout-swat-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: revisión visual: In scene 4, 'The manager approached Rocco like a final boss', the manager character is not visible in the corresponding frames (6 and 7), even though the setting is shown in third-person. · (revisado por gemini/gemini-3-flash-preview)"
     }
   ]
 }

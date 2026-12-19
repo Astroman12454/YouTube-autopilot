@@ -53,6 +53,12 @@
     "episode": "2026-12-18-failed-lives-rocco-r2-01-en",
     "why": "revisión visual: Frames 9–11 show a modern gas station on Earth, which contradicts the script line about ruling the galaxy in the year 3000. · The main character Rocco is missing from Frame 6. · (revisado por gemini/gemini-3.5-flash)"
    }
+  ],
+  "2026-12-19T17:00:00+01:00": [
+   {
+    "episode": "2026-12-19-checkout-swat-01-en",
+    "why": "revisión visual: In scene 4, 'The manager approached Rocco like a final boss', the manager character is not visible in the corresponding frames (6 and 7), even though the setting is shown in third-person. · (revisado por gemini/gemini-3-flash-preview)"
+   }
   ]
  },
  "pubfails": {}
