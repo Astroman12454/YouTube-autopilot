@@ -1,0 +1,305 @@
+{
+ "episode_id": "2026-12-19-banned-gyms-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-19T15:00:00+01:00",
+ "title": "I Got Banned From Every Gym In Town",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "frame": "rec",
+ "upgrades": [
+  "hook_30"
+ ],
+ "captions_style": "word",
+ "loop": true,
+ "experiment": "POV paranoia test with closeups, rec frame, game HUD and word captions",
+ "exp": {
+  "opening": "list_promise",
+  "format": "story",
+  "ending": "loop",
+  "fact": "none",
+  "length": "medium",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "dread",
+  "topic": "alt_life",
+  "title": "i_statement",
+  "cast": "solo",
+  "upgrade": "hook_30",
+  "camera": "closeup",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "word",
+  "mix": "loud",
+  "places": "few"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "metadata": {
+  "youtube_title": "I Got Banned From Every Gym In Town",
+  "hashtags": [
+   "#Comedy",
+   "#Animation",
+   "#ORYNAX"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "3 gyms banned Rocco before he touched a weight.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gym",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "3 GYMS",
+      "hi": "BANNED ROCCO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "shock",
+        "x": 0.5
+       },
+       {
+        "type": "mission",
+        "text": "MISSION: SURVIVE"
+       }
+      ],
+      "bg": "toon_gym",
+      "hi_tone": "red"
+     },
+     {
+      "head": "BEFORE HE",
+      "hi": "TOUCHED WEIGHT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_gym",
+      "cam": "face",
+      "on": "before"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Gym number three: he asked for snacks, then found them inside the desk.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fitness",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NUMBER THREE",
+      "hi": "ASKED FOR SNACKS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "confused",
+       "x": 0.5
+      },
+      "bg": "toon_fitness",
+      "cam": "track",
+      "hi_tone": "red"
+     },
+     {
+      "head": "THEN FOUND THEM",
+      "hi": "INSIDE THE DESK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "smug",
+        "mood": "happy",
+        "x": 0.5
+       },
+       {
+        "type": "scan",
+        "text": "STOLEN SNACK",
+        "x": 0.3,
+        "y": 0.4,
+        "w": 300,
+        "h": 400,
+        "color": "red"
+       }
+      ],
+      "bg": "toon_fitness",
+      "cam": "orbit",
+      "on": "then"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Gym number two: yoga. They said release stress, so Rocco released a raccoon.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gym",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NUMBER TWO",
+      "hi": "YOGA CLASS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "bored",
+       "x": 0.5
+      },
+      "bg": "toon_gym",
+      "cam": "crane",
+      "hi_tone": "red"
+     },
+     {
+      "head": "THEY SAID",
+      "hi": "RELEASE STRESS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "shock",
+        "x": 0.5
+       },
+       {
+        "type": "boss",
+        "name": "YOGA TEACHER",
+        "sub": "FINAL BOSS",
+        "hp": 1,
+        "drain": 0.9
+       }
+      ],
+      "bg": "toon_gym",
+      "cam": "face",
+      "on": "They"
+     },
+     {
+      "head": "ROCCO RELEASED",
+      "hi": "A RACCOON",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_gym",
+      "cam": "whip",
+      "on": "so"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Number one: the sauna. Apparently it is not for slow cooking ribs.",
+   "framing": true,
+   "pace": "slow",
+   "reveal": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fitness",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NUMBER ONE",
+      "hi": "THE SAUNA",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_fitness",
+      "cam": "whip",
+      "hi_tone": "red"
+     },
+     {
+      "head": "NOT FOR SLOW",
+      "hi": "COOKING RIBS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5,
+       "prop": "burger"
+      },
+      "bg": "toon_fitness",
+      "cam": "dutch",
+      "on": "Apparently"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "They put his photo at the front desk, and that's exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gym",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "HIS PHOTO",
+      "hi": "AT FRONT DESK",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "wave",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_gym",
+      "cam": "track",
+      "hi_tone": "red"
+     },
+     {
+      "head": "AND THAT'S",
+      "hi": "EXACTLY WHY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_gym",
+      "cam": "orbit",
+      "on": "and"
+     }
+    ]
+   }
+  }
+ ],
+ "written_by": "gemini/gemini-3-flash-preview",
+ "prueba": true,
+ "idea": {
+  "key": "orynax/2026-12-15.json#10",
+  "title": "3 Gyms That Banned Me Before I Touched a Weight"
+ }
+}
