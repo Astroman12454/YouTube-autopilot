@@ -405,6 +405,9 @@ HUMOR_SOUNDS = {
     "glitch": lambda b, si, st, d: S._place(b, _glitch_noise(si + 511), st, 0.22),
     "iris": lambda b, si, st, d: S._place(b, _boing(si + 513), st + 0.05, 0.3),
     "smash": lambda b, si, st, d: S._place(b, S.hit(si + 515), st, 0.5),
+    "blink": lambda b, si, st, d: S._place(b, S.whoosh(si + 517, 0.5) * 0.6, st + 0.05, 0.2),
+    "whipv": lambda b, si, st, d: S._place(b, S.whoosh(si + 519, 0.38), st - 0.04, 0.38),
+    "star": lambda b, si, st, d: (S._place(b, S.whoosh(si + 521, 0.4), st, 0.25), S._place(b, S.sparkle(si + 523), st + 0.2, 0.25)),
 }
 
 
@@ -414,8 +417,9 @@ def transition_sound(buf: np.ndarray, v: dict, si: int, start: float) -> None:
         return
     if tr == "flash":
         S._place(buf, S.hit(si + 3), start, 0.5)
-    elif tr in HUMOR_SOUNDS:   # transiciones del humor (19-12-2026): el sonido empieza con la imagen
-        HUMOR_SOUNDS[tr](buf, si, start, v.get("tr_dir", 1))
+    elif tr in HUMOR_SOUNDS:   # transiciones del humor (19-12-2026): el sonido empieza con la imagen (centrada en el corte)
+        from cutaway.engine.transitions import pre
+        HUMOR_SOUNDS[tr](buf, si, start - pre(tr) / 30, v.get("tr_dir", 1))
     elif tr in ("whip", "slide"):
         S._place(buf, S.whoosh(si + 77, 0.45), start - 0.2, 0.35, 0.5 if si % 2 else -0.5)
     elif tr == "zoom":

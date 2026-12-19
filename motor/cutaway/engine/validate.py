@@ -1003,7 +1003,7 @@ def _door_rules(ep: dict, errs: list[str]) -> None:
 STAGES_FILE = Path(__file__).resolve().parent.parent / "render" / "src" / "stages.json"
 STAGES = json.loads(STAGES_FILE.read_text(encoding="utf-8"))["stages"]
 STAGE_FROM = "2026-12-19"
-HUMOR_TR = ("cut", "auto", "whippan", "punch", "spin", "swipe", "glitch", "iris", "smash")   # transiciones del humor (19-12-2026)
+HUMOR_TR = ("cut", "auto", "whippan", "punch", "spin", "swipe", "glitch", "iris", "smash", "blink", "whipv", "star")   # transiciones del humor (19-12-2026)
 _KIT_INDOOR: dict[str, bool] | None = None
 
 

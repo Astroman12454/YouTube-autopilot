@@ -24,8 +24,8 @@ def test_follows_the_action():
     assert trs[0] == "cut"                                 # la primera escena no tiene de dónde venir
     assert trs[1] == "whippan" and scenes[1]["visual"]["tr_dir"] == 1   # corría hacia la derecha
     assert trs[3] == "punch"                               # venía de caerse
-    assert trs[4] == "spin" or trs[4] == "swipe"           # salto de tiempo / de dentro a fuera
-    assert trs[-1] == "iris"                               # el remate final
+    assert trs[4] in ("blink", "spin", "swipe")           # despertarse / salto de tiempo / de dentro a fuera
+    assert trs[-1] in ("iris", "smash", "punch", "star")         # el remate final entra fuerte
     assert all(a != b for a, b in zip(trs[1:], trs[2:]))   # nunca la misma dos veces seguidas
 
 
@@ -41,10 +41,17 @@ def test_hard_cut_and_old_episodes():
 
 def test_render_and_sound_wired():
     ep = (SRC / "Episode.tsx").read_text(encoding="utf-8")
-    assert "<TrWrap" in ep and "<TrFx" in ep and "HTR[tr ?? \"\"] ?? FADE" in ep
+    assert "<TrWrap" in ep and "<TrFx" in ep and "trPost(tr!)" in ep and "<Freeze frame={0}>" in ep   # centradas en el corte
     tr = (SRC / "Transitions.tsx").read_text(encoding="utf-8")
     for k in T.HUMOR:
         assert f'case "{k}"' in tr and f"{k}: {T.FRAMES[k]}" in tr
     from cutaway.engine import sfx2
     assert set(sfx2.HUMOR_SOUNDS) == set(T.HUMOR)
     assert set(T.HUMOR) <= set(validate.HUMOR_TR) and set(T.HUMOR) <= set(validate.SPEC["transitions"])
+
+
+def test_new_kinds_follow_the_story():
+    sc = [_sc(0), _sc(1), _sc(2), _sc(3, graphic={"type": "mascot", "pose": "cheer"})]
+    T.choose(_ep(["a.", "You pass out.", "You fly to the roof.", "You win."]), sc)
+    assert [s["visual"]["transition"] for s in sc[1:]] == ["blink", "whipv", "star"]
+    assert sc[2]["visual"]["tr_dir"] == -1 and T.pre("blink") == 7

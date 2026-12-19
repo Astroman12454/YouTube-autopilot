@@ -8,7 +8,10 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { EASE, clamp } from "./util";
 
-export const HTR: Record<string, number> = { whippan: 9, punch: 10, spin: 11, swipe: 12, glitch: 9, iris: 16, smash: 8 };
+export const HTR: Record<string, number> = { whippan: 10, punch: 10, spin: 12, swipe: 12, glitch: 9, iris: 16, smash: 8, blink: 14, whipv: 10, star: 14 };
+/** Centradas en el corte (19-12-2026): la mitad antes del cambio de escena y la mitad después, para que el movimiento «empuje» el corte. */
+export const trPre = (k: string) => (k === "smash" ? 0 : Math.floor((HTR[k] ?? 0) / 2));   // el impacto cae justo en el corte
+export const trPost = (k: string) => (HTR[k] ?? 0) - trPre(k);
 const W = 1080, H = 1920, Y0 = "58%";   // el protagonista está a ~58 % del alto
 const IRIS_BG = "#FFC93C";
 const SWIPE = ["#111111", "#FF3B30", "#FFC93C"];
@@ -46,6 +49,16 @@ export function trStyle(kind: string, side: "in" | "out", p: number, d: number, 
     case "iris":
       if (side === "out") return p < 0.5 ? { clipPath: `circle(${(125 * (1 - 2 * p)).toFixed(1)}% at 50% ${Y0})` } : { opacity: 0 };
       return p < 0.5 ? {} : { clipPath: `circle(${(125 * (2 * p - 1) * (2 * p - 1)).toFixed(1)}% at 50% ${Y0})` };
+    case "whipv":
+      return side === "out" ? { transform: `translateY(${px(-d * e * 2000)})`, filter: `blur(${px(e * 30)})` }
+        : { transform: `translateY(${px(d * (1 - e) * 2000)})`, filter: `blur(${px((1 - e) * 30)})` };
+    case "blink":   // se cierran los párpados (capa TrFx) y se abren en la nueva, que entra algo desenfocada
+      if (side === "out") return p < 0.5 ? { filter: `blur(${px(p * 10)})` } : { opacity: 0 };
+      return p < 0.5 ? { opacity: 0 } : { filter: `blur(${px((1 - p) * 16)})`, transform: `scale(${(1.06 - 0.06 * p).toFixed(3)})` };
+    case "star": {
+      if (side === "out") return { transform: `scale(${(1 + e * 0.15).toFixed(3)})` };
+      return { clipPath: starPoly(Math.pow(eo, 1.4) * 1700, frame * 0.04) };
+    }
     case "smash": {
       if (side === "out") return { opacity: 0 };
       const k = (frame % 2 ? 1 : -1) * 26 * (1 - p);
@@ -55,10 +68,17 @@ export function trStyle(kind: string, side: "in" | "out", p: number, d: number, 
   return {};
 }
 
+/** Estrella de 5 puntas centrada en el protagonista (radio exterior r px). */
+export function starPoly(r: number, rot = 0): string {
+  const cx = W / 2, cy = H * 0.58, pts: string[] = [];
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + rot + (i * Math.PI) / 5, rr = i % 2 ? r * 0.48 : r; pts.push(`${(cx + Math.cos(a) * rr).toFixed(1)}px ${(cy + Math.sin(a) * rr).toFixed(1)}px`); }
+  return `polygon(${pts.join(", ")})`;
+}
+
 /** La escena con su transición de entrada (y la de salida hacia la siguiente). */
-export const TrWrap: React.FC<{ inKind?: string; inDir?: number; outKind?: string; outDir?: number; frames: number; children: React.ReactNode }> =
-  ({ inKind, inDir = 1, outKind, outDir = 1, frames, children }) => {
-    const f = useCurrentFrame();
+export const TrWrap: React.FC<{ inKind?: string; inDir?: number; inOffset?: number; outKind?: string; outDir?: number; frames: number; children: React.ReactNode }> =
+  ({ inKind, inDir = 1, inOffset = 0, outKind, outDir = 1, frames, children }) => {
+    const f0 = useCurrentFrame(), f = f0 + inOffset;   // inOffset: fotogramas de la transición que ya pasaron antes de esta secuencia
     const inN = inKind ? HTR[inKind] : 0, outN = outKind ? HTR[outKind] : 0;
     if (inN && f < inN) {
       const p = f / inN, st = trStyle(inKind!, "in", p, inDir, f);
@@ -75,7 +95,8 @@ export const TrWrap: React.FC<{ inKind?: string; inDir?: number; outKind?: strin
       }
       return <AbsoluteFill style={st}>{children}</AbsoluteFill>;
     }
-    if (outN && f >= frames) return <AbsoluteFill style={trStyle(outKind!, "out", (f - frames) / outN, outDir, f)}>{children}</AbsoluteFill>;
+    const o0 = frames - trPre(outKind ?? "");
+    if (outN && f0 >= o0) return <AbsoluteFill style={trStyle(outKind!, "out", (f0 - o0) / outN, outDir, f0)}>{children}</AbsoluteFill>;
     return <>{children}</>;
   };
 
@@ -110,6 +131,26 @@ export const TrFx: React.FC<{ kind: string; dir?: number }> = ({ kind, dir = 1 }
           return <line key={i} x1={cx + Math.cos(a) * r0} y1={cy + Math.sin(a) * r0} x2={cx + Math.cos(a) * r1} y2={cy + Math.sin(a) * r1} stroke={i % 2 ? "#fff" : "#FFC93C"} strokeWidth={10} strokeLinecap="round" />; })}
       </svg>
     </AbsoluteFill>;
+  }
+  if (kind === "whipv") {   // líneas de velocidad verticales
+    return <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: 0.85 * bell, pointerEvents: "none" }}>
+      {Array.from({ length: 22 }, (_, i) => { const x = ((i * 197 + 61) % 1040) + 20, len = 380 + ((i * 131) % 520), y = ((i * 389 + f * dir * 420) % (H + len)) - len;
+        return <rect key={i} x={x} y={dir > 0 ? y : H - y - len} width={4 + (i % 3) * 3} height={len} rx={3} fill={i % 4 ? "#ffffff" : "#FFC93C"} opacity={0.35 + (i % 3) * 0.2} />; })}
+    </svg>;
+  }
+  if (kind === "blink") {   // párpados que se cierran y se abren (despertarse, desmayarse, quedarse dormido)
+    const c = clamp(1 - Math.abs(p - 0.5) / 0.5), hh = (H / 2 + 60) * Math.pow(c, 0.6);
+    const lid = (top: boolean) => { const y = top ? hh : H - hh, k = top ? 1 : -1;
+      return <path d={top ? `M 0 0 H ${W} V ${y - 90 * c} Q ${W / 2} ${y + 90 * c * k} 0 ${y - 90 * c} Z` : `M 0 ${H} H ${W} V ${y + 90 * c} Q ${W / 2} ${y - 90 * c} 0 ${y + 90 * c} Z`} fill="#0b0b10" />; };
+    return <svg width={W} height={H} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>{lid(true)}{lid(false)}</svg>;
+  }
+  if (kind === "star") {   // contorno de la estrella que crece con chispas
+    const r = Math.pow(EASE.out(p), 1.4) * 1700;
+    const pts = starPoly(r, f * 0.04).replace("polygon(", "").replace(")", "").split(", ").map((q) => q.replace(/px/g, "")).join(" ");
+    return <svg width={W} height={H} style={{ position: "absolute", inset: 0, pointerEvents: "none", opacity: clamp((1 - p) * 3) }}>
+      <polygon points={pts} fill="none" stroke="#FFC93C" strokeWidth={26} strokeLinejoin="round" />
+      <polygon points={pts} fill="none" stroke="#111" strokeWidth={8} strokeLinejoin="round" />
+    </svg>;
   }
   if (kind === "spin") {   // remolino suave de líneas
     return <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: 0.6 * bell, pointerEvents: "none" }}>
