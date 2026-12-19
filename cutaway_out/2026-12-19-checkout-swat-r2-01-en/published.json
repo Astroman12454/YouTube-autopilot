@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-19-checkout-swat-r2-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b26b0fbba690c34a1e49928",
+      "cover_s": 0.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b26b105ba690c34a1e49a11",
+      "cover_s": 0.5
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797697785/mayday/episodes/2026-12-19-checkout-swat-r2-01-en/515c4a3468eb0e44bc75.mp4"
+}
