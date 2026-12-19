@@ -1,0 +1,13 @@
+{"ts": "2026-12-19T16:07:56", "event": "episode_valid", "episode": "2026-12-19-checkout-swat-r2-01-en", "scenes": 7, "words": 46}
+{"ts": "2026-12-19T16:07:56", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-19T16:08:03", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-19T16:08:03", "event": "voice_pauses", "before_s": 17.76, "after_s": 16.82, "removed_s": 0.94, "longest_gap_s": 0.14}
+{"ts": "2026-12-19T16:08:03", "event": "voice_paced", "raw_s": 17.76, "tight_s": 16.82, "tempo": 1.1, "wps": 3.01}
+{"ts": "2026-12-19T16:08:10", "event": "subtitles_forced", "match": 1.0, "words": 46}
+{"ts": "2026-12-19T16:08:10", "event": "voice_acted", "duration_s": 15.57}
+{"ts": "2026-12-19T16:08:10", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-19T16:08:10", "event": "timeline", "method": "forced", "duration_s": 16.53, "cuts": [2.5, 4.73, 7.57, 9.5, 12.1, 14.7]}
+{"ts": "2026-12-19T16:08:11", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-19T16:08:11", "event": "payoff", "at": [12.1]}
+{"ts": "2026-12-19T16:26:17", "event": "render_done", "seconds": 1086.4}
+{"ts": "2026-12-19T16:27:38", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 94.1, "local_moving_pct": 93.5, "dead_pct": 5.9, "longest_dead_s": 0.1, "moving_area_pct": 18.6, "composition_change_s": 1.5, "hard_cuts": 1}, "duration_s": 16.53, "lufs": -14.2, "size_mb": 11.7}

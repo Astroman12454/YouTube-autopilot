@@ -1,0 +1,80 @@
+{
+  "episode_id": "2026-12-19-checkout-swat-r2-01-en",
+  "title": "My Self-Checkout Called SWAT On Me",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 16.53,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.5
+    },
+    {
+      "id": "s2",
+      "start_s": 2.5,
+      "seconds": 2.23
+    },
+    {
+      "id": "s3",
+      "start_s": 4.73,
+      "seconds": 2.83
+    },
+    {
+      "id": "s4",
+      "start_s": 7.57,
+      "seconds": 1.93
+    },
+    {
+      "id": "s5",
+      "start_s": 9.5,
+      "seconds": 2.6
+    },
+    {
+      "id": "s6",
+      "start_s": 12.1,
+      "seconds": 2.6
+    },
+    {
+      "id": "s7",
+      "start_s": 14.7,
+      "seconds": 1.83
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "My Self-Checkout Called SWAT On Me",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 0.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 94.1,
+      "local_moving_pct": 93.5,
+      "dead_pct": 5.9,
+      "longest_dead_s": 0.1,
+      "moving_area_pct": 18.6,
+      "composition_change_s": 1.5,
+      "hard_cuts": 1
+    },
+    "duration_s": 16.53,
+    "lufs": -14.2,
+    "size_mb": 11.7
+  },
+  "audio_sync": {
+    "cuts": 6,
+    "on_beat_pct": 83.3,
+    "median_offset_ms": 37
+  }
+}
