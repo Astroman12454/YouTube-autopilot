@@ -5,7 +5,7 @@ type Eyes = {
   x: number; y: number; rx: number; ry: number;
   iris: string; brow: string; thickness: number;
 };
-type Cue = { pose: string; mood: string; bt: number; fx: number };
+type Cue = { pose: string; mood: string; bt: number; fx: number; glance?: string };
 
 /** Levanta dos casquetes en la misma superficie UV que ya sigue la cabeza.
  * Solo al construirla. La nariz, la boca y los límites de la cara quedan intactos. */
@@ -72,6 +72,14 @@ export function gaze({ pose, mood, bt, fx }: Cue, t: number) {
   // 4 fotogramas (medio, cerrado, cerrado, medio). Nunca en el primer segundo del plano (portada y reacción al corte).
   const blink = blinkAt(t, fx) * ease((bt - 1.0) / 0.06);
   const reaction = 1 - ease(bt / 0.34);
+  // Mirada viva (19-12-2026): el motor le dice a dónde mirar (al otro personaje, a lo que cae, a cámara en el remate)
+  const g = (arguments[0] as Cue).glance;
+  if (g && !point && !think) {
+    const gx = g === "left" ? -9 : g === "right" ? 9 : 0, gy = g === "up" ? -8 : g === "down" ? 6 : 0;
+    const k = ease((bt - 0.12) / 0.14);
+    return { x: gx * k + (mood === "confused" ? 5 : 0), y: 1 + gy * k + (LOOK_Y[mood] ?? 0), aperture: (1 - blink) * (APERTURE[mood] ?? 1) * (g === "up" ? 1.12 : 1),
+      iris: fear ? 11.6 - 2.2 * reaction : 14, lift: fear ? 5 + 4 * reaction : 3 * reaction };
+  }
   return {
     x: target * glance + (mood === "confused" ? 5 : 0), y: 1 - (think ? 7 : point ? 5 : 0) * glance + (LOOK_Y[mood] ?? 0),
     aperture: (1 - blink) * (APERTURE[mood] ?? 1),

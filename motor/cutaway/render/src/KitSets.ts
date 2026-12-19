@@ -237,6 +237,50 @@ const suitcase = (k: O, parent: O, w: number, h: number, d: number, c: number) =
   k.box(w * 0.34, 0.035, 0.05, 0x1d1d22, 0, h + 0.045, 0, 0.008, g); [-1, 1].forEach((s) => { k.box(0.03, 0.05, 0.04, 0x1d1d22, s * w * 0.14, h + 0.02, 0, 0.004, g); k.box(0.05, h + 0.005, d + 0.01, 0x1d1d22, s * w * 0.28, h / 2, 0, 0.004, g); }); return g; };
 
 export const PROPS: Record<string, PropFn> = {
+  // ---- videojuego retro INVENTADO (Luis, 19-12-2026: Earl se come unas setas y acaba dentro de un videojuego). Todo original: setas de
+  // fantasía turquesa/violeta con rayas (nunca la roja de puntos blancos), cristales en vez de monedas, plataformas de hierba flotantes,
+  // muelles, árboles de cubos, portal de salida y un robot-tostadora de enemigo. Nada de tuberías verdes, bloques «?», castillos ni banderas.
+  glow_mushroom(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "plant"); const s = o.s ?? 1, c = C(o, "c", [0x3ad6c8, 0xa86ad8, 0x6ad86a][Math.abs(Math.round(x * 3 + z)) % 3]);
+    [[0, 0, 1], [0.32, 0.18, 0.62], [-0.28, 0.12, 0.5]].forEach(([dx, dz, f], i) => { const h = 0.5 * s * f; k.cyl(0.07 * s * f, 0.1 * s * f, h, 0xf4ecd8, dx * s, h / 2, dz * s, g, 10);
+      const cap = new A.THREE.Mesh(new A.THREE.SphereGeometry(0.28 * s * f, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), A.T(c, 0.55)); cap.position.set(dx * s, h, dz * s); cap.scale.y = 0.75; cap.castShadow = true; g.add(cap);
+      const band = new A.THREE.Mesh(new A.THREE.TorusGeometry(0.2 * s * f, 0.025 * s * f, 6, 20), A.T(0xffffff, 0.6)); band.rotation.x = Math.PI / 2; band.position.set(dx * s, h + 0.08 * s * f, dz * s); g.add(band); void i; });
+    k.ups.push((t: number) => { g.children.forEach((m: O, j: number) => { if (m.material?.emissive) m.material.emissiveIntensity = 0.5 + 0.35 * Math.sin(t * 2.4 + j + x); }); }); },
+  giant_mushroom(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); const s = o.s ?? 1, c = C(o, "c", 0xa86ad8);
+    k.cyl(0.38 * s, 0.5 * s, 1.6 * s, 0xf4ecd8, 0, 0.8 * s, 0, g, 20);
+    const cap = new A.THREE.Mesh(new A.THREE.SphereGeometry(1.15 * s, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), A.T(c, 0.35)); cap.position.y = 1.55 * s; cap.scale.y = 0.62; cap.castShadow = true; g.add(cap);
+    for (let i = 0; i < 3; i++) { const b = new A.THREE.Mesh(new A.THREE.TorusGeometry(1.0 * s - i * 0.28 * s, 0.05 * s, 6, 30), A.T(0x3ad6c8, 0.6)); b.rotation.x = Math.PI / 2; b.position.y = 1.62 * s + i * 0.17 * s; g.add(b); }
+    // cara en el tallo (como los objetos con cara del canal): ojos grandes y sonrisa
+    [-0.15, 0.15].forEach((ex) => { k.ball(0.11 * s, 0xffffff, ex * s, 1.05 * s, 0.42 * s, g); k.ball(0.055 * s, 0x1d1d22, ex * s, 1.05 * s, 0.51 * s, g); });
+    const m = new A.THREE.Mesh(new A.THREE.TorusGeometry(0.12 * s, 0.025 * s, 6, 16, Math.PI), A.T(0x5a1a2a)); m.position.set(0, 0.86 * s, 0.47 * s); m.rotation.z = Math.PI; g.add(m);
+    k.ups.push((t: number) => { cap.rotation.y = 0.1 * Math.sin(t * 0.8 + x); g.scale.y = 1 + 0.02 * Math.sin(t * 1.6 + z); }); },
+  float_platform(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 2.2, z); g.userData.air = true; g.rotation.y = ry; const w = o.w ?? 2.2;
+    k.box(w, 0.42, 1.1, 0x9a6a3a, 0, 0, 0, 0.06, g); k.box(w + 0.06, 0.16, 1.16, 0x5ac84a, 0, 0.26, 0, 0.05, g);
+    for (let i = 0; i < 4; i++) k.box(0.12, 0.14 + 0.08 * (i % 2), 0.05, 0x3a9a3a, -w / 2 + 0.3 + i * (w - 0.6) / 3, -0.24, 0.56, 0.02, g);
+    k.ups.push((t: number) => { g.position.y = (o.y ?? 2.2) + 0.06 * Math.sin(t * 1.3 + x); }); },
+  gem(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 1.4, z); g.userData.air = true; const c = C(o, "c", [0xff3a8a, 0x3ad6ff, 0xffd23a][Math.abs(Math.round(x * 2 + z)) % 3]);
+    const m = new A.THREE.Mesh(new A.THREE.OctahedronGeometry(0.22, 0), A.T(c, 0.6)); m.scale.y = 1.4; m.castShadow = true; g.add(m); void ry;
+    k.ups.push((t: number) => { m.rotation.y = t * 2.2 + x; g.position.y = (o.y ?? 1.4) + 0.1 * Math.sin(t * 2.6 + z); }); },
+  spring_pad(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); k.cyl(0.4, 0.45, 0.12, 0x2a2a30, 0, 0.06, 0, g, 18);
+    for (let i = 0; i < 4; i++) { const r = new A.THREE.Mesh(new A.THREE.TorusGeometry(0.26, 0.03, 6, 18), A.T(0xc8ccd4, 0.2)); r.rotation.x = Math.PI / 2; r.position.y = 0.18 + i * 0.09; g.add(r); }
+    k.cyl(0.42, 0.42, 0.08, C(o, "c", 0xff3a3a), 0, 0.55, 0, g, 18); void o; },
+  block_tree(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "tree"); const s = o.s ?? 1.15; k.box(0.32 * s, 1.4 * s, 0.32 * s, 0x8a5a34, 0, 0.7 * s, 0, 0.02, g);
+    [[0, 1.9, 0, 1.4], [0, 2.75, 0, 0.95], [0.45, 2.2, 0.2, 0.7]].forEach(([dx, y, dz, b]) => k.box(b * s, b * s, b * s, C(o, "c", 0x3aaa4a), dx * s, y * s, dz * s, 0.04, g)); },
+  exit_portal(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "arch"); [-1.05, 1.05].forEach((px) => k.box(0.22, 0.4, 0.4, 0x5a5a66, px, 0.2, 0, 0.03, g));
+    const ring = new A.THREE.Mesh(new A.THREE.TorusGeometry(1.0, 0.13, 12, 36), A.T(0x3ad6ff, 0.8)); ring.position.y = 1.45; g.add(ring);
+    const disc = new A.THREE.Mesh(new A.THREE.CircleGeometry(0.9, 32), new A.THREE.MeshBasicMaterial({ color: 0xa86aff, transparent: true, opacity: 0.55 })); disc.position.y = 1.45; g.add(disc);
+    A.label(k, ["EXIT"], 0.9, 0.3, "#1d1d22", "#3ad6ff", x, 2.75, z + 0.05, ry); void o;
+    k.ups.push((t: number) => { disc.rotation.z = t * 2; ring.scale.setScalar(1 + 0.04 * Math.sin(t * 5)); }); },
+  toaster_bot(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); const s = o.s ?? 1, body = k.group(0, 0, 0, g); body.scale.setScalar(s);
+    k.box(0.7, 0.55, 0.45, 0xc8ccd4, 0, 0.6, 0, 0.08, body); [-0.14, 0.14].forEach((sx) => k.box(0.12, 0.04, 0.32, 0x1d1d22, sx, 0.88, 0, 0.01, body));
+    [-0.15, 0.15].forEach((ex) => { k.ball(0.08, 0xffffff, ex, 0.65, 0.23, body); k.ball(0.04, 0xd6262e, ex, 0.65, 0.3, body); });
+    k.box(0.26, 0.04, 0.02, 0x1d1d22, 0, 0.5, 0.235, 0.01, body);
+    const legs = [-0.2, 0.2].map((lx) => { const l = k.group(lx, 0.33, 0, body); k.box(0.07, 0.33, 0.07, 0x5a5a66, 0, -0.165, 0, 0.01, l); k.box(0.16, 0.06, 0.2, 0x2a2a30, 0, -0.33, 0.04, 0.01, l); return l; });
+    k.ups.push((t: number) => { legs[0].rotation.x = 0.5 * Math.sin(t * 6 + x); legs[1].rotation.x = -0.5 * Math.sin(t * 6 + x); body.position.y = 0.03 * Math.abs(Math.sin(t * 6 + x)); }); },
+  hp_sign(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); [-1.6, 1.6].forEach((px) => k.box(0.14, 3.4, 0.14, 0x2a2a30, px, 1.7, 0, 0.02, g));
+    k.box(3.5, 0.75, 0.12, 0x1d1d22, 0, 3.1, 0, 0.03, g); A.label(k, [o.text ?? "FINAL BOSS"], 1.6, 0.3, "#1d1d22", "#ffd23a", x - 0.85, 3.25, z + 0.07, ry);
+    for (let i = 0; i < 8; i++) glow(A, k.box(0.17, 0.22, 0.04, i < 6 ? 0x3ae84a : 0xd6262e, 0.15 + i * 0.2, 3.0, 0.07, 0.01, g), i < 6 ? 0x3ae84a : 0xd6262e, 0.7); },
+  pixel_hill(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "rock"); const s = o.s ?? 1, c = C(o, "c", 0x4ab84a);
+    [[3.2, 0.8, 0], [2.2, 1.6, 0], [1.2, 2.4, 0]].forEach(([w, h]) => k.box(w * s, h * s, 2 * s, c, 0, h * s / 2, 0, 0.04, g)); },
   // ---- guerra del amigo invisible (Earl, 16-12-2026): árbol, vela, sacos terreros y catapulta de pastel de frutas
   xmas_tree(A, k, x, z, ry, o) { const s = o.s ?? 1, g = G(k, x, z, ry, "prop"); k.cyl(0.16 * s, 0.18 * s, 0.5 * s, 0x6a4a2a, 0, 0.25 * s, 0, g, 10);
     [[1.15, 1.2, 1.0], [0.9, 1.1, 1.7], [0.62, 0.95, 2.38]].forEach(([r, h, y]) => { const c = new A.THREE.Mesh(new A.THREE.ConeGeometry(r * s, h * s, 18), A.T(0x1f7a3a)); c.position.y = y * s; c.castShadow = true; g.add(c); });

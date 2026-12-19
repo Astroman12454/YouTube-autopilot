@@ -57,6 +57,7 @@ const COSTUMES: Record<string, { o: O; acc?: string[] }> = {
   athlete: { o: { c: "#1d3a8a", pants: "#1d3a8a", style: "short", fixedSize: false }, acc: ["number"] },
   referee: { o: { c: "#f4f4f2", pants: "#111114", cap: true, capC: "#111114" }, acc: ["stripes"] },
   trainer: { o: { c: "#d6262e", pants: "#2a2a35", style: "bald" }, acc: ["whistle"] },
+  landlord: { o: { c: "#8a6a3a", pants: "#4a4a52", glasses: true, style: "bald", beard: true }, acc: ["tie"] },   // el «jefe final» del vídeo de las setas: casero con chaqueta de punto
   attendant: { o: { dress: true, c: "#1d2a5a", style: "bun" }, acc: ["scarf"] },
   soldier: { o: { c: "#4a5a32", pants: "#4a5a32", cap: true, capC: "#3a4a28", fixedSize: true, beard: false, glasses: false }, acc: ["badge"] },
 };

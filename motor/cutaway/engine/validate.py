@@ -1007,7 +1007,7 @@ STAGE_FROM = "2026-12-19"
 POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
             "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write",
-            "pull", "eat")
+            "pull", "eat", "thumbs_up", "throw")
 HUMOR_TR = ("cut", "auto", "whippan", "punch", "spin", "swipe", "glitch", "iris", "smash", "blink", "whipv", "star")   # transiciones del humor (19-12-2026)
 _KIT_INDOOR: dict[str, bool] | None = None
 
@@ -1029,6 +1029,82 @@ def _kit_props() -> set[str]:
         src = (STAGES_FILE.parent / "KitSets.ts").read_text(encoding="utf-8")
         _KIT_PROPS = set(re.findall(r"^  ([a-z_0-9]+)\(A, k", src, re.M))
     return _KIT_PROPS
+
+
+LOOK_GRADES = ("base", "party", "boss", "power", "sad", "night", "sunset", "warm", "cool", "none", "sepia", "dream", "oldfilm")   # = Toon3D.GRADES
+GLANCES = ("left", "right", "up", "down", "cam")
+TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny")
+FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones")   # fireworks/boom/zap + Cartoon.STREAMS
+LINES = ("speed", "focus")   # = Cartoon.TAKES
+RIDES = ("cart", "scooter", "bumper", "golf")   # = Cartoon.RIDES
+SMASHES = ("vase", "tv", "cake", "plate")   # = Cartoon.SMASHES
+
+
+def _look_rules(ep: dict, errs: list[str]) -> None:
+    """Acabado de dibujos (19-12-2026): `freeze` («ese soy yo», texto ≤ 40), `grade` (color del momento), y en la mascota `pov`
+    (plano en primera persona), `sides` (dos bandos sobre los hombros) y `glance` (a dónde mira). Solo en escenarios 3D."""
+    for s in ep.get("scenes") or []:
+        v = s.get("visual") or {}
+        for i, b in enumerate(v.get("beats") or []):
+            where = f"escena {s.get('id')} beat {i}"
+            in3d = str(b.get("bg") or v.get("bg") or "").startswith("toon_")
+            fz = b.get("freeze")
+            if fz is not None and (not isinstance(fz, str) or not 2 <= len(fz) <= 40 or not in3d):
+                errs.append(f"{where}: freeze es el rótulo del «ese soy yo» (2–40 letras) y solo en escenarios 3D")
+            if b.get("smash") is not None and (b["smash"] not in SMASHES or not in3d):
+                errs.append(f"{where}: smash «{b['smash']}» no existe o no es 3D (hay: {', '.join(SMASHES)})")
+            if b.get("tv") is not None and (not isinstance(b["tv"], str) or not 1 <= len(b["tv"]) <= 22 or not in3d):
+                errs.append(f"{where}: tv es el texto de la tele (1–22 letras), solo 3D")
+            if b.get("slowmo") and (not in3d or fz):
+                errs.append(f"{where}: slowmo solo en 3D y no junto a freeze")
+            if b.get("panels") is not None and (b["panels"] not in (2, 3) or not in3d or b.get("insert")):
+                errs.append(f"{where}: panels = 2 o 3 viñetas, solo 3D y sin insert")
+            tx = b.get("texts")
+            if tx is not None and (not isinstance(tx, list) or not 1 <= len(tx) <= 3 or any(not isinstance(x, dict) or not x.get("from") or not x.get("msg") or len(str(x["msg"])) > 34 for x in tx)):
+                errs.append(f"{where}: texts = 1–3 notificaciones {{\"from\": \"MOM\", \"msg\": \"≤ 34 letras\"}}")
+            if b.get("fx") is not None and (b["fx"] not in FX or not in3d):
+                errs.append(f"{where}: fx «{b['fx']}» no existe (hay: {', '.join(FX)}), solo 3D")
+            for fl in ("crack_screen", "tbc", "dream"):
+                if b.get(fl) is not None and (not isinstance(b[fl], bool) or not in3d):
+                    errs.append(f"{where}: {fl} es true/false, solo 3D")
+            if b.get("tbc") and (fz or b.get("slowmo")):
+                errs.append(f"{where}: tbc no va junto a freeze ni slowmo (ya congela la imagen)")
+            if b.get("news") is not None and (not isinstance(b["news"], str) or not 3 <= len(b["news"]) <= 40 or not in3d):
+                errs.append(f"{where}: news es el titular del periódico que entra girando (3–40 letras), solo 3D")
+            if b.get("achievement") is not None and (not isinstance(b["achievement"], str) or not 3 <= len(b["achievement"]) <= 30 or not in3d):
+                errs.append(f"{where}: achievement es el logro desbloqueado (3–30 letras), solo 3D")
+            rc = b.get("receipt")
+            if rc is not None and (not in3d or not isinstance(rc, list) or not 1 <= len(rc) <= 5 or any(not isinstance(x, list) or len(x) != 2 for x in rc)):
+                errs.append(f"{where}: receipt = 1–5 líneas [[\"PRETZEL\", \"$9\"], [\"TOTAL\", \"$84\"]], solo 3D")
+            tv_ = b.get("travel")
+            if tv_ is not None and (not in3d or not isinstance(tv_, list) or not 2 <= len(tv_) <= 4 or any(not isinstance(x, str) or len(x) > 12 for x in tv_)):
+                errs.append(f"{where}: travel = 2–4 paradas de ≤ 12 letras [\"VEGAS\", \"OHIO\"], solo 3D")
+            if b.get("lines") is not None and (b["lines"] not in LINES or not in3d):
+                errs.append(f"{where}: lines «{b['lines']}» no existe (hay: speed, focus), solo 3D")
+            if b.get("spotlight") is not None and (not isinstance(b["spotlight"], bool) or not in3d):
+                errs.append(f"{where}: spotlight es true/false, solo 3D")
+            if b.get("grade") is not None and b["grade"] not in LOOK_GRADES:
+                errs.append(f"{where}: grade «{b['grade']}» no existe (hay: {', '.join(LOOK_GRADES)})")
+            gs = b.get("graphic") if isinstance(b.get("graphic"), list) else [b.get("graphic")]
+            for g in gs:
+                if not isinstance(g, dict) or g.get("type") != "mascot":
+                    continue
+                if g.get("take") is not None and g["take"] not in TAKES:
+                    errs.append(f"{where}: take «{g['take']}» no existe (hay: {', '.join(TAKES)})")
+                if g.get("ride") is not None and (g["ride"] not in RIDES or not in3d):
+                    errs.append(f"{where}: ride «{g['ride']}» no existe o no es 3D (hay: {', '.join(RIDES)})")
+                if g.get("think") is not None and (not isinstance(g["think"], str) or not 1 <= len(g["think"]) <= 24):
+                    errs.append(f"{where}: think es el texto del bocadillo de pensamiento (1–24 letras)")
+                if g.get("sign") is not None and (not isinstance(g["sign"], str) or not 1 <= len(g["sign"]) <= 18):
+                    errs.append(f"{where}: sign es el texto del cartel en la mano (1–18 letras)")
+                if g.get("glance") is not None and g["glance"] not in GLANCES:
+                    errs.append(f"{where}: glance «{g['glance']}» no existe (hay: {', '.join(GLANCES)})")
+                sd = g.get("sides")
+                if sd is not None and (not isinstance(sd, dict) or not sd.get("left") or not sd.get("right") or sd.get("talk") not in (None, "left", "right")
+                                       or len(str(sd["left"])) > 14 or len(str(sd["right"])) > 14 or not in3d):
+                    errs.append(f"{where}: sides = {{\"left\": \"EGO\", \"right\": \"WALLET\", \"talk\": \"left|right\"}} (≤ 14 letras cada uno, solo 3D)")
+                if g.get("pov") and (not in3d or b.get("insert") or b.get("stage")):
+                    errs.append(f"{where}: pov solo en escenarios 3D, sin insert ni stage")
 
 
 def _stage_rules(ep: dict, errs: list[str]) -> None:
@@ -1056,6 +1132,8 @@ def _stage_rules(ep: dict, errs: list[str]) -> None:
             if not bg.startswith("toon_") or b.get("insert"):
                 errs.append(f"{where}: stage solo en escenarios 3D (toon_) y sin insert")
             g = b.get("graphic") or {}
+            if isinstance(g, list):   # varios gráficos en el beat (mascota + marcador): manda el de la mascota
+                g = next((x for x in g if isinstance(x, dict) and x.get("type") == "mascot"), {})
             if g.get("pose") in ("walk", "run") or g.get("path"):
                 errs.append(f"{where}: con stage el protagonista está en la acción (sin walk/run/path en ese beat; que ande en el beat anterior)")
             sp = b.get("stage_partner")
@@ -1149,6 +1227,12 @@ def _outfit_rules(ep: dict, errs: list[str]) -> None:
             for m in g if isinstance(g, list) else [g] if g else []:
                 o = m.get("outfit") if isinstance(m, dict) else None
                 if o is None:
+                    continue
+                if isinstance(o, dict) and o.get("kind") == "hero":   # héroe de videojuego inventado (19-12-2026): capa y cinta
+                    if set(o) - {"kind", "c1", "c2"} or any(not _re.fullmatch(r"#[0-9a-fA-F]{6}", str(o.get(c, "#000000"))) for c in ("c1", "c2")):
+                        errs.append(f"escena {s.get('id')}: outfit hero: solo kind, c1 (capa) y c2 (cinta) en #rrggbb")
+                    elif m.get("who") not in (None, "earl"):
+                        errs.append(f"escena {s.get('id')}: el traje de héroe solo lo lleva el personaje del canal")
                     continue
                 bad = (not isinstance(o, dict) or o.get("kind") != "jersey"
                        or any(not _re.fullmatch(r"#[0-9a-fA-F]{6}", str(o.get(c, "#000000"))) for c in ("c1", "c2"))
@@ -1324,6 +1408,7 @@ def validate(ep: dict) -> list[str]:
     _lights_rules(ep, errs)
     _door_rules(ep, errs)
     _stage_rules(ep, errs)
+    _look_rules(ep, errs)
     errs.extend(narrated_actions(ep))
     _path_rules(ep, errs)
     _humor_rules(ep, errs)

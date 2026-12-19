@@ -31,8 +31,14 @@ export function lipShape(profile: Mouth, amount: number) {
 /** Apertura de la voz limpia. Las consonantes cerradas y el personaje que
  * escucha no enseñan lengua ni dientes. Los dientes conservan el hueco
  * central o las dos paletas y quedan recortados dentro de los labios. */
+/** Forma de la boca según el sonido (19-12-2026): O redonda (o, u, w), E estirada (e, i, y), M cerrada (m, b, p), A abierta. La pone el
+ *  render en cada fotograma con la palabra que suena (Speech.visemeAt); solo cambia la boca de quien está hablando. */
+let VISEME = "A";
+export const setViseme = (v: string) => { VISEME = v; };
+export const VISEME_SHAPE: Record<string, [number, number]> = { A: [1, 1], O: [0.62, 1.12], E: [1.22, 0.55], M: [1, 0] };
 export function drawLips(c: CanvasRenderingContext2D, profile: Mouth, amount: number, mood: string) {
-  const {y, width, height} = lipShape(profile, amount);
+  const base = lipShape(profile, amount), [vw, vh] = base.height ? VISEME_SHAPE[VISEME] ?? [1, 1] : [1, 1];
+  const y = base.y, width = base.width * vw, height = !base.height || vh === 0 ? 0 : Math.max(4, base.height * vh);
   c.save();
   c.translate(128, y);
   c.lineCap = "round"; c.strokeStyle = "#200f19"; c.lineWidth = 6;

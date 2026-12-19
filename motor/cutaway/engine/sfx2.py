@@ -262,6 +262,43 @@ def render_sound(name: str, dur: float, seed: int) -> np.ndarray:
     return ONESHOTS[name](seed)
 
 
+_prev_kit: dict[int, str] = {}
+
+
+def boing(seed: int = 0) -> np.ndarray:
+    """Muelle de dibujos (vuelve a su forma tras aplastarse): seno con vibrato que baja, 0,45 s."""
+    n = int(SR * 0.45); tt = np.arange(n) / SR
+    f = 220 + 140 * np.exp(-tt * 6) * np.cos(tt * 70) + 60 * np.exp(-tt * 3)
+    x = np.sin(2 * math.pi * np.cumsum(f) / SR) * np.exp(-tt * 5) * np.minimum(1, tt / 0.005)
+    return (x * 0.5).astype(np.float32)
+
+
+def record_scratch(seed: int = 0) -> np.ndarray:
+    """Disco rayado del meme «ese soy yo» (19-12-2026): ruido filtrado con un barrido de tono adelante-atrás, 0,32 s."""
+    rng = np.random.default_rng(seed); n = int(SR * 0.32); tt = np.arange(n) / SR
+    f = 380 + 1500 * np.abs(np.sin(tt / 0.32 * math.pi * 1.5))
+    ph = 2 * math.pi * np.cumsum(f) / SR
+    x = np.sin(ph) * 0.5 + rng.standard_normal(n) * 0.35
+    x = np.convolve(x, np.ones(6) / 6, mode="same")
+    env = np.minimum(1, tt / 0.01) * np.exp(-tt * 5)
+    return (x * env * 0.6).astype(np.float32)
+
+
+def chiptune(mode: str, seed: int = 0) -> np.ndarray:
+    """Sonido de marcador retro inventado (19-12-2026): arpegio de onda cuadrada que sube (level_up, extra_life, player1, combo),
+    baja (game_over) o un «tin» de puntos (hud). Notas propias, ninguna melodía de juegos reales."""
+    seqs = {"level_up": [60, 64, 67, 72, 76, 79, 84], "extra_life": [72, 76, 79, 84, 88], "player1": [55, 60, 64, 67, 72],
+            "combo": [67, 71, 74, 79], "boss": [48, 49, 48, 49, 43], "game_over": [67, 63, 60, 55, 51, 48], "hud": [84, 91]}
+    notes = seqs.get(mode, seqs["hud"]); step = 0.11 if mode != "game_over" else 0.19
+    out = np.zeros(int(SR * (step * len(notes) + 0.25)), dtype=np.float32)
+    for i, n in enumerate(notes):
+        f = 440.0 * 2 ** ((n - 69) / 12); L = int(SR * (step * (2.2 if i == len(notes) - 1 else 1.0)))
+        tt = np.arange(L) / SR; w = np.sign(np.sin(2 * math.pi * f * tt)) * 0.5 + 0.25 * np.sign(np.sin(2 * math.pi * f * 2 * tt + seed))
+        env = np.minimum(1.0, tt / 0.004) * np.exp(-tt * (6 if i == len(notes) - 1 else 14))
+        a0 = int(SR * step * i); seg = (w * env * 0.35).astype(np.float32); out[a0:a0 + len(seg)] += seg[: len(out) - a0]
+    return out
+
+
 def _fade(x: np.ndarray, sec=0.25) -> np.ndarray:
     m = min(len(x) // 2, _n(sec))
     if m > 1:
@@ -304,12 +341,81 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
         for k, b in enumerate(v.get("beats") or []):
             at = float(b.get("at", 0.0))
             gs = b.get("graphic") if isinstance(b.get("graphic"), list) else ([b["graphic"]] if b.get("graphic") else [])
+            if b.get("freeze"):   # «ese soy yo»: disco rayado justo cuando se congela la imagen
+                place(record_scratch(si * 31 + k), at + 0.38, 0.4)
+            sd0 = si * 41 + k * 3
+            if b.get("smash"):   # se rompe en pedazos (Cartoon.SMASH_AT = 0,25 s)
+                place(S.crack(sd0), at + 0.25, 0.55); place(_fade(S.rubble(sd0, 0.9)), at + 0.3, 0.35)
+            if b.get("fx") == "boom":   # = Cartoon.BOOM_AT
+                place(S.boom(sd0) , at + 0.15, 0.7); place(_fade(S.rubble(sd0, 1.2)), at + 0.3, 0.3)
+            if b.get("fx") == "zap":
+                place(_fade(S.hiss(int(S.SR * 1.4), sd0, dark=False)), at, 0.3)
+                for j in range(4):
+                    place(S.crack(sd0 + j) * 0.5, at + 0.1 + j * 0.3, 0.3)
+            if b.get("news"):   # periódico que gira y se para de golpe
+                place(_fade(S.whoosh(sd0 + 50, 0.55)), at, 0.4); place(S.hit(sd0 + 50) * 0.6, at + 0.55, 0.45)
+            if b.get("achievement"):
+                place(chiptune("extra_life", sd0 + 51), at + 0.1, 0.3)
+            for j in range(min(5, len(b.get("receipt") or []))):   # impresora del ticket
+                place(S.click(sd0 + 52 + j), at + 0.3 * j, 0.3)
+            if b.get("travel"):
+                place(_fade(S.whoosh(sd0 + 58, 1.2)), at + 0.2, 0.3)
+            if b.get("crack_screen"):   # cristal que se raja
+                place(S.crack(sd0 + 21), at + 0.1, 0.6); place(S.ping(sd0 + 21) * 0.5, at + 0.12, 0.25)
+            if b.get("tbc"):
+                place(record_scratch(sd0 + 22), at + 0.3, 0.4)
+            if b.get("dream"):
+                place(S.sparkle(sd0 + 23), at + 0.05, 0.3)
+            if b.get("fx") == "clones":
+                for j in range(6):
+                    place(_fade(S.whoosh(sd0 + 30 + j, 0.25)), at + 0.12 * j, 0.18)
+            if b.get("spotlight"):
+                place(S.click(sd0), at, 0.45); place(_fade(S.rubble(sd0 + 3, 0.6)) * 0.3, at, 0.15)
+            if b.get("fx") == "fireworks":   # = Cartoon.FIREWORK_TIMES
+                for j, ft in enumerate((0.1, 0.55, 0.9, 1.35, 1.8)):
+                    place(S.boom(sd0 + j) * 0.5, at + ft + 0.05, 0.28); place(S.sparkle(sd0 + 11 + j), at + ft + 0.15, 0.2)
+            if b.get("slowmo"):
+                place(_fade(S.whoosh(sd0, 1.2)), at + 0.12, 0.35)
+            for j, it in enumerate((b.get("texts") or [])[:3]):   # notificaciones del móvil
+                place(S.ping(sd0 + j), at + 0.15 + j * 0.45, 0.35)
+            for g in gs:
+                if not isinstance(g, dict) or g.get("type") != "mascot":
+                    continue
+                kit = (g.get("outfit") or {}).get("kind", "") if isinstance(g.get("outfit"), dict) else ""
+                if k and kit != _prev_kit.get(si, ""):   # ¡puf! al cambiar de traje
+                    place(_fade(S.whoosh(sd0 + 7, 0.35)), at, 0.35); place(S.sparkle(sd0 + 7), at + 0.12, 0.3)
+                _prev_kit[si] = kit
+                if g.get("pose") == "throw":   # = Cartoon.THROW_AT
+                    place(_fade(S.whoosh(sd0 + 5, 0.5)), at + 0.33, 0.4)
+                tk = g.get("take")
+                if tk == "frozen":
+                    place(S.crack(sd0 + 40), at, 0.5); place(_fade(S.hiss(int(S.SR * 0.6), sd0 + 40)), at, 0.2)
+                elif tk in ("angel",):
+                    place(S.sparkle(sd0 + 41), at, 0.35)
+                elif tk == "devil":
+                    place(S.boom(sd0 + 42) * 0.3, at, 0.3)
+                if tk == "soul":
+                    place(_fade(S.whoosh(sd0 + 9, 1.0)), at + 0.2, 0.3)
+                elif tk == "bighead":
+                    place(boing(sd0 + 2), at, 0.4)
+                if tk == "eyes_pop":
+                    place(S.hit(sd0) * 0.4, at + 0.02, 0.4); place(S.ping(sd0), at + 0.05, 0.25)
+                elif tk == "jaw_drop":
+                    place(_fade(S.whoosh(sd0, 0.4)), at, 0.4); place(S.hit(sd0) * 0.6, at + 0.35, 0.45)
+                elif tk == "steam":
+                    place(_fade(S.hiss(int(S.SR * 1.2), sd0)), at + 0.05, 0.25)
+                elif tk == "flat":
+                    place(S.hit(sd0), at + 0.03, 0.6); place(boing(sd0), at + 0.8, 0.45)
+                elif tk in ("heart_eyes", "money_eyes"):
+                    place(S.sparkle(sd0), at + 0.05, 0.3)
             if b.get("bg") == "storm" or (k == 0 and v.get("bg") == "storm"):
                 place(_fade(render_sound("rain", min(dur - at, 6.0), si * 7 + k)), at, 0.35); place(render_sound("thunder", 2.5, si * 9 + k), at + 0.4, 0.5)
             for j, g in enumerate(gs):
                 t = g.get("type"); sd = si * 101 + k * 7 + j
                 snd = lambda typ, a0, d, gain: place(_fade(render_sound(typ, max(0.3, d), sd)), at + a0, gain)
-                if t == "clock":
+                if t == "arcade":
+                    place(chiptune(str(g.get("mode", "hud")), sd), at + 0.05, 0.32)
+                elif t == "clock":
                     snd("clock_tick", 0.2, float(g.get("seconds", 2.4)), 0.45)
                 elif t == "thermo":
                     snd("hiss", 0.2, float(g.get("seconds", 1.8)), 0.3)

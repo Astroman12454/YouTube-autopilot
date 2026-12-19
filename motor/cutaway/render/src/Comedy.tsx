@@ -501,7 +501,35 @@ const BossG: React.FC<GP> = ({ g, bt, t }) => {
     <rect x={-290} y={64} width={580} height={22} fill="#3a1a1a" /><rect x={-290} y={64} width={580 * hp} height={22} fill="#e02a2a" /></g>;
 };
 
-export const COMEDY_GRAPHICS: Record<string, React.FC<GP>> = { mascot: MascotG, shark: SharkG, cross: CrossG, gull: GullG, fire_river: FireRiverG, rocket: RocketG, maze: MazeG, xray: XrayG, sfx_words: SfxWordsG, mission: MissionG, scan: ScanG, boss: BossG };
+/** Marcador de videojuego retro INVENTADO (19-12-2026, vídeo de las setas): «PLAYER 1», vidas en corazones, puntos que suben y un cartel
+ *  grande que entra de golpe: mode player1 | level_up | extra_life | game_over | combo | boss (con name, hp, drain: barra de vida por bloques) | hud. Letra de bloques, sin logos ni
+ *  nada de juegos reales. Campos: mode, lives (0–9), score, text (cartel propio), add (puntos que suma en el beat). */
+const ArcadeG: React.FC<GP> = ({ g, bt, t }) => {
+  const mode = String(g.mode ?? "hud"), lives = Math.max(0, Math.min(9, Number(g.lives ?? 3))), k = EASE.out(clamp(bt / 0.25));
+  const score = Math.round(Number(g.score ?? 0) + Number(g.add ?? 0) * clamp(bt / 0.9));
+  const big: Record<string, [string, string]> = { player1: ["PLAYER 1", "#ffd23a"], level_up: ["LEVEL UP!", "#5aff7a"], extra_life: ["+1 LIFE", "#ff5a8a"],
+    game_over: ["GAME OVER", "#ff3a3a"], boss: ["FINAL BOSS", "#ffd23a"], combo: ["COMBO x" + (g.combo ?? 9), "#3ad6ff"] };
+  const [txt, col] = g.text ? [String(g.text).toUpperCase(), String(g.color ?? "#ffd23a")] : big[mode] ?? ["", "#fff"];
+  const px = { fontFamily: "monospace", fontWeight: 900 as const, paintOrder: "stroke" as const, stroke: "#10101a" };
+  const heart = (x: number, on: boolean) => <path key={x} transform={`translate(${x},0) scale(1.6)`} d="M0 3 L3 0 L6 0 L9 3 L12 0 L15 0 L18 3 L18 7 L9 16 L0 7 Z" fill={on ? "#ff3a5a" : "#3a3a48"} stroke="#10101a" strokeWidth={2} />;
+  const pop = 1 + 0.35 * Math.max(0, 1 - bt / 0.18) - 0.05 * Math.sin(bt * 18) * Math.max(0, 1 - bt / 0.6);
+  return <g>
+    <g transform={`translate(0,${-120 * (1 - k)})`}>
+      <rect x={30} y={200} width={SW - 60} height={86} rx={6} fill="#10101a" opacity={0.82} stroke="#ffffff" strokeWidth={4} />
+      <text x={56} y={258} {...px} fontSize={38} fill="#ffd23a" strokeWidth={0}>1UP</text>
+      <g transform="translate(150,226)">{[...Array(Math.max(lives, 3))].map((_, i) => heart(i * 36, i < lives))}</g>
+      <text x={SW - 56} y={258} textAnchor="end" {...px} fontSize={38} fill="#fff" strokeWidth={0}>{String(score).padStart(6, "0")}</text></g>
+    {txt && <g transform={`translate(${SW / 2},820) scale(${pop * k})`}>
+      <text y={0} textAnchor="middle" {...px} fontSize={118} fill={col} strokeWidth={18}
+        opacity={mode === "game_over" ? 1 : 0.75 + 0.25 * Math.round((Math.sin(t * 16) + 1) / 2)}>{txt}</text></g>}
+    {mode === "boss" && (() => { const hp = Math.max(0, Number(g.hp ?? 1) - Number(g.drain ?? 0) * clamp(bt / 1.2));
+      return <g transform={`translate(${SW / 2},${1500 + 160 * (1 - k)})`}>
+        <text y={-30} textAnchor="middle" {...px} fontSize={44} fill="#fff" strokeWidth={10}>{String(g.name ?? "BOSS").toUpperCase()}</text>
+        <rect x={-380} y={-6} width={760} height={46} fill="#10101a" stroke="#fff" strokeWidth={5} />
+        {[...Array(20)].map((_, i) => i < Math.ceil(hp * 20) && <rect key={i} x={-372 + i * 37.4} y={2} width={33} height={30} fill={hp > 0.4 ? "#ff3a3a" : "#ffd23a"} />)}</g>; })()}</g>;
+};
+
+export const COMEDY_GRAPHICS: Record<string, React.FC<GP>> = { mascot: MascotG, shark: SharkG, cross: CrossG, gull: GullG, fire_river: FireRiverG, rocket: RocketG, maze: MazeG, xray: XrayG, sfx_words: SfxWordsG, mission: MissionG, scan: ScanG, boss: BossG, arcade: ArcadeG };
 
 /** Fondos de humor: colores planos vivos con rayos de sol giratorios (*_burst), mar con olas y playa. */
 export const ComedyLayer: React.FC<{ bg: string; t: number }> = ({ bg, t }) => {

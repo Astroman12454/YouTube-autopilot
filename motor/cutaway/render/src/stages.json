@@ -2272,6 +2272,197 @@
           }
         }
       ]
+    },
+    "powerup": {
+      "desc": "subidón de videojuego inventado: se come una seta brillante, brilla, se transforma (capa, músculos) y el bosque reacciona; la seta de cerca",
+      "triggers": [
+        "\\bpower.?up\\b",
+        "\\blevel(s|ed)? up\\b",
+        "\\bate (a|the|some) (glowing |weird |random )?mushroom",
+        "\\beat(s|ing)? (a|the|some) (glowing |weird |random )?mushroom",
+        "\\bextra life\\b",
+        "\\bplayer (one|1)\\b"
+      ],
+      "alt": [
+        {
+          "bg_re": "mushroomwoods|pixelworld"
+        }
+      ],
+      "pieces": [
+        [
+          "giant_mushroom",
+          -1.6,
+          -2.2,
+          0.3,
+          {
+            "s": 0.8
+          }
+        ],
+        [
+          "glow_mushroom",
+          1.1,
+          -1.2,
+          0,
+          {}
+        ],
+        [
+          "glow_mushroom",
+          -0.9,
+          -0.9,
+          0,
+          {
+            "s": 0.7
+          }
+        ]
+      ],
+      "roles": {
+        "squirrel_guy": {
+          "at": [
+            1.7,
+            -1.8,
+            -0.5
+          ],
+          "costume": "guest",
+          "hold": "cup"
+        },
+        "hiker": {
+          "at": [
+            -2.2,
+            -2.4,
+            0.5
+          ],
+          "costume": "guest_dress"
+        }
+      },
+      "steps": [
+        {
+          "n": "eat",
+          "shot": "detail",
+          "focus": "piece:1",
+          "hero": {
+            "pose": "eat",
+            "mood": "confused",
+            "prop": "mushroom"
+          },
+          "roles": {
+            "squirrel_guy": "gasp",
+            "hiker": "point"
+          }
+        },
+        {
+          "n": "glow",
+          "shot": "wide",
+          "hero": {
+            "pose": "shiver",
+            "mood": "shock"
+          },
+          "roles": {
+            "squirrel_guy": "gasp",
+            "hiker": "facepalm"
+          },
+          "burst": "sparks"
+        },
+        {
+          "n": "transform",
+          "shot": "two",
+          "hero": {
+            "pose": "flex",
+            "mood": "smug"
+          },
+          "roles": {
+            "squirrel_guy": "cheer",
+            "hiker": "clap"
+          },
+          "burst": "confetti"
+        }
+      ]
+    },
+    "boss_fight": {
+      "desc": "jefe final de videojuego inventado: el casero con el contrato en la mano, cartel FINAL BOSS con barra de vida, esbirros tostadora; cara a cara, golpe al aire, victoria",
+      "triggers": [
+        "\\bfinal boss\\b",
+        "\\bboss fight\\b",
+        "\\bboss battle\\b",
+        "\\bboss level\\b"
+      ],
+      "alt": [
+        {
+          "bg_re": "bosslair"
+        }
+      ],
+      "pieces": [
+        [
+          "hp_sign",
+          0.2,
+          -3.0,
+          0,
+          {
+            "text": "FINAL BOSS"
+          }
+        ],
+        [
+          "toaster_bot",
+          -1.9,
+          -1.6,
+          0.5,
+          {}
+        ],
+        [
+          "toaster_bot",
+          2.1,
+          -2.0,
+          -0.5,
+          {}
+        ]
+      ],
+      "roles": {
+        "boss": {
+          "at": [
+            1.2,
+            -1.0,
+            -0.8
+          ],
+          "costume": "landlord",
+          "hold": "clipboard"
+        }
+      },
+      "steps": [
+        {
+          "n": "face_off",
+          "shot": "two",
+          "hero": {
+            "pose": "flex",
+            "mood": "angry"
+          },
+          "roles": {
+            "boss": "point"
+          }
+        },
+        {
+          "n": "hit",
+          "shot": "wide",
+          "hero": {
+            "pose": "punch",
+            "mood": "evil"
+          },
+          "roles": {
+            "boss": "gasp"
+          },
+          "burst": "sparks"
+        },
+        {
+          "n": "win",
+          "shot": "wide",
+          "hero": {
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          "roles": {
+            "boss": "facepalm"
+          },
+          "burst": "confetti"
+        }
+      ]
     }
   }
 }

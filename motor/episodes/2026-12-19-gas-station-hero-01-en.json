@@ -1,0 +1,402 @@
+{
+  "episode_id": "2026-12-19-gas-station-hero-01-en",
+  "title": "POV: You Ate The 3 AM Gas Station Hot Dog",
+  "style": "infographic",
+  "part": 1,
+  "parts": 1,
+  "pillar": "comedy",
+  "music": "stadium",
+  "format": "humor",
+  "upgrades": [
+    "punch_sfx"
+  ],
+  "captions_style": "karaoke",
+  "loop": true,
+  "experiment": "Perrito de gasolinera → héroe de videojuego inventado → jefe encargado; bucle; único cambio: upgrade punch_sfx",
+  "exp": {
+    "opening": "action_open",
+    "format": "spiral",
+    "ending": "loop",
+    "fact": "none",
+    "length": "free",
+    "pov": "first",
+    "joke": "two_sides",
+    "pace": "fast",
+    "music": "stadium",
+    "topic": "us_satire",
+    "title": "pov",
+    "cast": "solo",
+    "upgrade": "punch_sfx",
+    "camera": "normal",
+    "frame": "none",
+    "hud": "none",
+    "captions": "karaoke",
+    "mix": "loud",
+    "places": "many"
+  },
+  "variety_exception": "Luis 19-12-2026: serie héroe de videojuego inventado; sitios del juego reutilizados",
+  "set_reuse": {
+    "pixelworld": "serie del héroe de videojuego inventado",
+    "bosslair": "serie del héroe de videojuego inventado"
+  },
+  "characters": [],
+  "claims": [],
+  "sources": [],
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "I ate the hot dog that's been spinning since 2019. It was three AM.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_gasstation",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "3 AM",
+            "hi": "HOT DOG",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "recoil",
+              "mood": "disgust",
+              "x": 0.5,
+              "prop": "hotdog"
+            },
+            "bg": "toon_gasstation"
+          },
+          {
+            "head": "SPINNING SINCE",
+            "hi": "2019",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "shiver",
+              "mood": "scared",
+              "x": 0.5,
+              "prop": "hotdog"
+            },
+            "bg": "toon_gasstation",
+            "cam": "whip",
+            "on": "spinning"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "narration": "I glow, I grow a cape, and the screen says player one.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_gasstation",
+        "transition": "smash",
+        "beats": [
+          {
+            "head": "I GLOW",
+            "hi": "LIKE A SIGN",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "shiver",
+              "mood": "shock",
+              "x": 0.5
+            },
+            "bg": "toon_gasstation",
+            "stage": "powerup:glow"
+          },
+          {
+            "head": "I GROW",
+            "hi": "A CAPE",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "flex",
+              "mood": "happy",
+              "x": 0.5,
+              "outfit": {
+                "kind": "hero",
+                "c1": "#8a2ad6",
+                "c2": "#ffd23a"
+              }
+            },
+            "bg": "toon_gasstation",
+            "stage": "powerup:transform",
+            "cam": "orbit",
+            "on": "cape"
+          },
+          {
+            "head": "PLAYER",
+            "hi": "ONE",
+            "graphic": [
+              {
+                "type": "mascot",
+                "who": "earl",
+                "pose": "jump",
+                "mood": "happy",
+                "x": 0.5,
+                "outfit": {
+                  "kind": "hero",
+                  "c1": "#8a2ad6",
+                  "c2": "#ffd23a"
+                }
+              },
+              {
+                "type": "arcade",
+                "mode": "player1",
+                "lives": 3,
+                "score": 0
+              }
+            ],
+            "bg": "toon_pixelworld",
+            "hi_tone": "red",
+            "on": "screen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "narration": "I jump so high I land in Nebraska. A toaster robot asks for my loyalty card.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_pixelworld",
+        "transition": "whipv",
+        "beats": [
+          {
+            "head": "I LAND IN",
+            "hi": "NEBRASKA",
+            "graphic": [
+              {
+                "type": "mascot",
+                "who": "earl",
+                "pose": "jump",
+                "mood": "happy",
+                "x": 0.5,
+                "outfit": {
+                  "kind": "hero",
+                  "c1": "#8a2ad6",
+                  "c2": "#ffd23a"
+                }
+              },
+              {
+                "type": "arcade",
+                "mode": "level_up",
+                "lives": 3,
+                "score": 1200,
+                "add": 800
+              }
+            ],
+            "bg": "toon_pixelworld",
+            "cam": "track"
+          },
+          {
+            "head": "TOASTER ROBOT",
+            "hi": "WANTS A LOYALTY CARD",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "sneak",
+              "mood": "scared",
+              "x": 0.5,
+              "outfit": {
+                "kind": "hero",
+                "c1": "#8a2ad6",
+                "c2": "#ffd23a"
+              }
+            },
+            "bg": "toon_pixelworld",
+            "cam": "dutch",
+            "on": "toaster"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "narration": "I earn a bonus heart and trade it for a lifetime supply of beef jerky.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_gasstation",
+        "transition": "glitch",
+        "beats": [
+          {
+            "head": "BONUS HEART",
+            "hi": "+1",
+            "graphic": [
+              {
+                "type": "mascot",
+                "who": "earl",
+                "pose": "cheer",
+                "mood": "happy",
+                "x": 0.5,
+                "outfit": {
+                  "kind": "hero",
+                  "c1": "#8a2ad6",
+                  "c2": "#ffd23a"
+                }
+              },
+              {
+                "type": "arcade",
+                "mode": "extra_life",
+                "lives": 4,
+                "score": 2000
+              }
+            ],
+            "bg": "toon_gasstation"
+          },
+          {
+            "head": "A HEART",
+            "hi": "IS CURRENCY",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "happy",
+              "x": 0.5,
+              "outfit": {
+                "kind": "hero",
+                "c1": "#8a2ad6",
+                "c2": "#ffd23a"
+              }
+            },
+            "bg": "toon_gasstation",
+            "on": "trade"
+          },
+          {
+            "head": "BEEF JERKY",
+            "hi": "FOR LIFE",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "give",
+              "mood": "smug",
+              "x": 0.5,
+              "outfit": {
+                "kind": "hero",
+                "c1": "#8a2ad6",
+                "c2": "#ffd23a"
+              },
+              "prop": "cash"
+            },
+            "bg": "toon_gasstation",
+            "cam": "crane",
+            "on": "jerky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "narration": "The final boss is the night manager. His health bar is a coupon. I win, and that is exactly why",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_bosslair",
+        "transition": "iris",
+        "beats": [
+          {
+            "head": "FINAL BOSS",
+            "hi": "NIGHT MANAGER",
+            "graphic": [
+              {
+                "type": "mascot",
+                "who": "earl",
+                "pose": "flex",
+                "mood": "angry",
+                "x": 0.5,
+                "outfit": {
+                  "kind": "hero",
+                  "c1": "#8a2ad6",
+                  "c2": "#ffd23a"
+                }
+              },
+              {
+                "type": "arcade",
+                "mode": "boss",
+                "name": "NIGHT MANAGER",
+                "hp": 10,
+                "drain": 0
+              }
+            ],
+            "bg": "toon_bosslair",
+            "stage": "boss_fight:face_off",
+            "hi_tone": "red"
+          },
+          {
+            "head": "HIS HEALTH BAR",
+            "hi": "IS A COUPON",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "punch",
+              "mood": "evil",
+              "x": 0.5,
+              "outfit": {
+                "kind": "hero",
+                "c1": "#8a2ad6",
+                "c2": "#ffd23a"
+              }
+            },
+            "bg": "toon_bosslair",
+            "stage": "boss_fight:hit",
+            "on": "health"
+          },
+          {
+            "head": "I SWING",
+            "hi": "THE COUPON",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "punch",
+              "mood": "evil",
+              "x": 0.5,
+              "outfit": {
+                "kind": "hero",
+                "c1": "#8a2ad6",
+                "c2": "#ffd23a"
+              }
+            },
+            "bg": "toon_bosslair",
+            "stage": "boss_fight:hit",
+            "cam": "whip",
+            "on": "win"
+          },
+          {
+            "head": "AND THAT IS",
+            "hi": "EXACTLY WHY",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "confused",
+              "x": 0.5,
+              "outfit": {
+                "kind": "hero",
+                "c1": "#8a2ad6",
+                "c2": "#ffd23a"
+              }
+            },
+            "bg": "toon_bosslair",
+            "stage": "boss_fight:win",
+            "on": "exactly"
+          }
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "youtube_title": "POV: You Ate The 3 AM Gas Station Hot Dog",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  }
+}

@@ -1,67 +1,68 @@
 {
- "serie": "videogame-transformation",
- "note": "Luis 19-12-2026: «haz más vídeos de este estilo» (el de las setas → héroe de videojuego inventado)",
- "ideas": [
-  {
-   "title": "POV: You eat a glowing mushroom on a hike",
-   "premise": "Rocco eats a weird glowing mushroom on a mountain trail, becomes PLAYER 1 of an invented retro game, jumps so high he lands in another state, fights his landlord as the final boss and spends his extra life at Costco.",
-   "cold_open": "Rule one of hiking: don't eat the glowing thing.",
-   "sets": [
-    "toon_mushroomwoods",
-    "toon_pixelworld",
-    "toon_bosslair"
-   ],
-   "engine_hints": "Retro videogame transformation series (invented game, NEVER Mario/Nintendo or any real game: no plumber, no red cap with letter, no overalls, no green pipes, no dotted power-up mushrooms, no coins, no ? blocks, no princess, no castle, no real game names). Use sets toon_mushroomwoods / toon_pixelworld / toon_bosslair when they fit, stage powerup when he eats the thing (eat→glow→transform), stage boss_fight for the final boss, mascot outfit {\"kind\":\"hero\",\"c1\":\"#8a2ad6\",\"c2\":\"#ffd23a\"} after the transformation, graphic {\"type\":\"arcade\",\"mode\":\"player1|level_up|extra_life|combo|boss|game_over\",\"lives\":3,\"score\":1200,\"add\":800} next to the mascot (graphic as a list), poses jump/spin/flex/punch/hang/sneak/hide/scream, glitch transitions. Nonsense spiral of 4-5 twists, each crazier, ending that has nothing to do with the start. No drugs, no doses, nobody gets hurt."
-  },
-  {
-   "title": "POV: You eat a gas station hot dog at 3 AM",
-   "premise": "Rocco eats a hot dog that has been spinning since 2019, levels up, gains a combo counter for every bad decision and becomes final boss of the gas station.",
-   "cold_open": "That hot dog has been rotating since the Obama administration.",
-   "sets": [
-    "toon_pixelworld",
-    "toon_bosslair"
-   ],
-   "engine_hints": "Retro videogame transformation series (invented game, NEVER Mario/Nintendo or any real game: no plumber, no red cap with letter, no overalls, no green pipes, no dotted power-up mushrooms, no coins, no ? blocks, no princess, no castle, no real game names). Use sets toon_mushroomwoods / toon_pixelworld / toon_bosslair when they fit, stage powerup when he eats the thing (eat→glow→transform), stage boss_fight for the final boss, mascot outfit {\"kind\":\"hero\",\"c1\":\"#8a2ad6\",\"c2\":\"#ffd23a\"} after the transformation, graphic {\"type\":\"arcade\",\"mode\":\"player1|level_up|extra_life|combo|boss|game_over\",\"lives\":3,\"score\":1200,\"add\":800} next to the mascot (graphic as a list), poses jump/spin/flex/punch/hang/sneak/hide/scream, glitch transitions. Nonsense spiral of 4-5 twists, each crazier, ending that has nothing to do with the start. No drugs, no doses, nobody gets hurt."
-  },
-  {
-   "title": "POV: You eat a mystery sample at a warehouse store",
-   "premise": "Rocco eats the free sample nobody else touched, turns into a retro game hero, speedruns the bulk aisle, the manager appears as the final boss with a health bar.",
-   "cold_open": "Free sample. No label. No problem.",
-   "sets": [
-    "toon_pixelworld",
-    "toon_bosslair"
-   ],
-   "engine_hints": "Retro videogame transformation series (invented game, NEVER Mario/Nintendo or any real game: no plumber, no red cap with letter, no overalls, no green pipes, no dotted power-up mushrooms, no coins, no ? blocks, no princess, no castle, no real game names). Use sets toon_mushroomwoods / toon_pixelworld / toon_bosslair when they fit, stage powerup when he eats the thing (eat→glow→transform), stage boss_fight for the final boss, mascot outfit {\"kind\":\"hero\",\"c1\":\"#8a2ad6\",\"c2\":\"#ffd23a\"} after the transformation, graphic {\"type\":\"arcade\",\"mode\":\"player1|level_up|extra_life|combo|boss|game_over\",\"lives\":3,\"score\":1200,\"add\":800} next to the mascot (graphic as a list), poses jump/spin/flex/punch/hang/sneak/hide/scream, glitch transitions. Nonsense spiral of 4-5 twists, each crazier, ending that has nothing to do with the start. No drugs, no doses, nobody gets hurt."
-  },
-  {
-   "title": "POV: You microwave a burrito for 11 minutes",
-   "premise": "Rocco overcooks a burrito, eats it anyway, becomes PLAYER 1, the smoke alarm is the first enemy, the HOA president is the final boss, game over turns into a new life as a lawn gnome.",
-   "cold_open": "The package said 90 seconds. You said: more.",
-   "sets": [
-    "toon_pixelworld",
-    "toon_bosslair"
-   ],
-   "engine_hints": "Retro videogame transformation series (invented game, NEVER Mario/Nintendo or any real game: no plumber, no red cap with letter, no overalls, no green pipes, no dotted power-up mushrooms, no coins, no ? blocks, no princess, no castle, no real game names). Use sets toon_mushroomwoods / toon_pixelworld / toon_bosslair when they fit, stage powerup when he eats the thing (eat→glow→transform), stage boss_fight for the final boss, mascot outfit {\"kind\":\"hero\",\"c1\":\"#8a2ad6\",\"c2\":\"#ffd23a\"} after the transformation, graphic {\"type\":\"arcade\",\"mode\":\"player1|level_up|extra_life|combo|boss|game_over\",\"lives\":3,\"score\":1200,\"add\":800} next to the mascot (graphic as a list), poses jump/spin/flex/punch/hang/sneak/hide/scream, glitch transitions. Nonsense spiral of 4-5 twists, each crazier, ending that has nothing to do with the start. No drugs, no doses, nobody gets hurt."
-  },
-  {
-   "title": "POV: You eat a glowing gumball from a mall machine",
-   "premise": "Rocco buys a glowing gumball for a quarter, gets +1 life, becomes a pixel hero who wall-jumps through the food court, the mall cop is the final boss, he wins and is crowned king of the parking lot.",
-   "cold_open": "Twenty-five cents. Infinite consequences.",
-   "sets": [
-    "toon_pixelworld",
-    "toon_bosslair"
-   ],
-   "engine_hints": "Retro videogame transformation series (invented game, NEVER Mario/Nintendo or any real game: no plumber, no red cap with letter, no overalls, no green pipes, no dotted power-up mushrooms, no coins, no ? blocks, no princess, no castle, no real game names). Use sets toon_mushroomwoods / toon_pixelworld / toon_bosslair when they fit, stage powerup when he eats the thing (eat→glow→transform), stage boss_fight for the final boss, mascot outfit {\"kind\":\"hero\",\"c1\":\"#8a2ad6\",\"c2\":\"#ffd23a\"} after the transformation, graphic {\"type\":\"arcade\",\"mode\":\"player1|level_up|extra_life|combo|boss|game_over\",\"lives\":3,\"score\":1200,\"add\":800} next to the mascot (graphic as a list), poses jump/spin/flex/punch/hang/sneak/hide/scream, glitch transitions. Nonsense spiral of 4-5 twists, each crazier, ending that has nothing to do with the start. No drugs, no doses, nobody gets hurt."
-  },
-  {
-   "title": "POV: Your fortune cookie says LEVEL UP",
-   "premise": "Rocco cracks a fortune cookie that says LEVEL UP, he becomes an arcade hero, the waiter is a mini-boss, the bill is the final boss, he pays with his last extra life.",
-   "cold_open": "Most fortune cookies lie. This one did not.",
-   "sets": [
-    "toon_pixelworld",
-    "toon_bosslair"
-   ],
-   "engine_hints": "Retro videogame transformation series (invented game, NEVER Mario/Nintendo or any real game: no plumber, no red cap with letter, no overalls, no green pipes, no dotted power-up mushrooms, no coins, no ? blocks, no princess, no castle, no real game names). Use sets toon_mushroomwoods / toon_pixelworld / toon_bosslair when they fit, stage powerup when he eats the thing (eat→glow→transform), stage boss_fight for the final boss, mascot outfit {\"kind\":\"hero\",\"c1\":\"#8a2ad6\",\"c2\":\"#ffd23a\"} after the transformation, graphic {\"type\":\"arcade\",\"mode\":\"player1|level_up|extra_life|combo|boss|game_over\",\"lives\":3,\"score\":1200,\"add\":800} next to the mascot (graphic as a list), poses jump/spin/flex/punch/hang/sneak/hide/scream, glitch transitions. Nonsense spiral of 4-5 twists, each crazier, ending that has nothing to do with the start. No drugs, no doses, nobody gets hurt."
-  }
- ]
+  "serie": "videogame-transformation",
+  "note": "Luis 19-12-2026: «haz más vídeos de este estilo» (el de las setas → héroe de videojuego inventado)",
+  "ideas": [
+    {
+      "title": "POV: You eat a glowing mushroom on a hike",
+      "premise": "Rocco eats a weird glowing mushroom on a mountain trail, becomes PLAYER 1 of an invented retro game, jumps so high he lands in another state, fights his landlord as the final boss and spends his extra life at Costco.",
+      "cold_open": "Rule one of hiking: don't eat the glowing thing.",
+      "sets": [
+        "toon_mushroomwoods",
+        "toon_pixelworld",
+        "toon_bosslair"
+      ],
+      "engine_hints": "Retro videogame transformation series (invented game, NEVER Mario/Nintendo or any real game: no plumber, no red cap with letter, no overalls, no green pipes, no dotted power-up mushrooms, no coins, no ? blocks, no princess, no castle, no real game names). Use sets toon_mushroomwoods / toon_pixelworld / toon_bosslair when they fit, stage powerup when he eats the thing (eat→glow→transform), stage boss_fight for the final boss, mascot outfit {\"kind\":\"hero\",\"c1\":\"#8a2ad6\",\"c2\":\"#ffd23a\"} after the transformation, graphic {\"type\":\"arcade\",\"mode\":\"player1|level_up|extra_life|combo|boss|game_over\",\"lives\":3,\"score\":1200,\"add\":800} next to the mascot (graphic as a list), poses jump/spin/flex/punch/hang/sneak/hide/scream, glitch transitions. Nonsense spiral of 4-5 twists, each crazier, ending that has nothing to do with the start. No drugs, no doses, nobody gets hurt."
+    },
+    {
+      "title": "POV: You eat a gas station hot dog at 3 AM",
+      "premise": "Rocco eats a hot dog that has been spinning since 2019, levels up, gains a combo counter for every bad decision and becomes final boss of the gas station.",
+      "cold_open": "That hot dog has been rotating since the Obama administration.",
+      "sets": [
+        "toon_pixelworld",
+        "toon_bosslair"
+      ],
+      "engine_hints": "Retro videogame transformation series (invented game, NEVER Mario/Nintendo or any real game: no plumber, no red cap with letter, no overalls, no green pipes, no dotted power-up mushrooms, no coins, no ? blocks, no princess, no castle, no real game names). Use sets toon_mushroomwoods / toon_pixelworld / toon_bosslair when they fit, stage powerup when he eats the thing (eat→glow→transform), stage boss_fight for the final boss, mascot outfit {\"kind\":\"hero\",\"c1\":\"#8a2ad6\",\"c2\":\"#ffd23a\"} after the transformation, graphic {\"type\":\"arcade\",\"mode\":\"player1|level_up|extra_life|combo|boss|game_over\",\"lives\":3,\"score\":1200,\"add\":800} next to the mascot (graphic as a list), poses jump/spin/flex/punch/hang/sneak/hide/scream, glitch transitions. Nonsense spiral of 4-5 twists, each crazier, ending that has nothing to do with the start. No drugs, no doses, nobody gets hurt.",
+      "usado_por": "2026-12-19-gas-station-hero-01-en"
+    },
+    {
+      "title": "POV: You eat a mystery sample at a warehouse store",
+      "premise": "Rocco eats the free sample nobody else touched, turns into a retro game hero, speedruns the bulk aisle, the manager appears as the final boss with a health bar.",
+      "cold_open": "Free sample. No label. No problem.",
+      "sets": [
+        "toon_pixelworld",
+        "toon_bosslair"
+      ],
+      "engine_hints": "Retro videogame transformation series (invented game, NEVER Mario/Nintendo or any real game: no plumber, no red cap with letter, no overalls, no green pipes, no dotted power-up mushrooms, no coins, no ? blocks, no princess, no castle, no real game names). Use sets toon_mushroomwoods / toon_pixelworld / toon_bosslair when they fit, stage powerup when he eats the thing (eat→glow→transform), stage boss_fight for the final boss, mascot outfit {\"kind\":\"hero\",\"c1\":\"#8a2ad6\",\"c2\":\"#ffd23a\"} after the transformation, graphic {\"type\":\"arcade\",\"mode\":\"player1|level_up|extra_life|combo|boss|game_over\",\"lives\":3,\"score\":1200,\"add\":800} next to the mascot (graphic as a list), poses jump/spin/flex/punch/hang/sneak/hide/scream, glitch transitions. Nonsense spiral of 4-5 twists, each crazier, ending that has nothing to do with the start. No drugs, no doses, nobody gets hurt."
+    },
+    {
+      "title": "POV: You microwave a burrito for 11 minutes",
+      "premise": "Rocco overcooks a burrito, eats it anyway, becomes PLAYER 1, the smoke alarm is the first enemy, the HOA president is the final boss, game over turns into a new life as a lawn gnome.",
+      "cold_open": "The package said 90 seconds. You said: more.",
+      "sets": [
+        "toon_pixelworld",
+        "toon_bosslair"
+      ],
+      "engine_hints": "Retro videogame transformation series (invented game, NEVER Mario/Nintendo or any real game: no plumber, no red cap with letter, no overalls, no green pipes, no dotted power-up mushrooms, no coins, no ? blocks, no princess, no castle, no real game names). Use sets toon_mushroomwoods / toon_pixelworld / toon_bosslair when they fit, stage powerup when he eats the thing (eat→glow→transform), stage boss_fight for the final boss, mascot outfit {\"kind\":\"hero\",\"c1\":\"#8a2ad6\",\"c2\":\"#ffd23a\"} after the transformation, graphic {\"type\":\"arcade\",\"mode\":\"player1|level_up|extra_life|combo|boss|game_over\",\"lives\":3,\"score\":1200,\"add\":800} next to the mascot (graphic as a list), poses jump/spin/flex/punch/hang/sneak/hide/scream, glitch transitions. Nonsense spiral of 4-5 twists, each crazier, ending that has nothing to do with the start. No drugs, no doses, nobody gets hurt."
+    },
+    {
+      "title": "POV: You eat a glowing gumball from a mall machine",
+      "premise": "Rocco buys a glowing gumball for a quarter, gets +1 life, becomes a pixel hero who wall-jumps through the food court, the mall cop is the final boss, he wins and is crowned king of the parking lot.",
+      "cold_open": "Twenty-five cents. Infinite consequences.",
+      "sets": [
+        "toon_pixelworld",
+        "toon_bosslair"
+      ],
+      "engine_hints": "Retro videogame transformation series (invented game, NEVER Mario/Nintendo or any real game: no plumber, no red cap with letter, no overalls, no green pipes, no dotted power-up mushrooms, no coins, no ? blocks, no princess, no castle, no real game names). Use sets toon_mushroomwoods / toon_pixelworld / toon_bosslair when they fit, stage powerup when he eats the thing (eat→glow→transform), stage boss_fight for the final boss, mascot outfit {\"kind\":\"hero\",\"c1\":\"#8a2ad6\",\"c2\":\"#ffd23a\"} after the transformation, graphic {\"type\":\"arcade\",\"mode\":\"player1|level_up|extra_life|combo|boss|game_over\",\"lives\":3,\"score\":1200,\"add\":800} next to the mascot (graphic as a list), poses jump/spin/flex/punch/hang/sneak/hide/scream, glitch transitions. Nonsense spiral of 4-5 twists, each crazier, ending that has nothing to do with the start. No drugs, no doses, nobody gets hurt."
+    },
+    {
+      "title": "POV: Your fortune cookie says LEVEL UP",
+      "premise": "Rocco cracks a fortune cookie that says LEVEL UP, he becomes an arcade hero, the waiter is a mini-boss, the bill is the final boss, he pays with his last extra life.",
+      "cold_open": "Most fortune cookies lie. This one did not.",
+      "sets": [
+        "toon_pixelworld",
+        "toon_bosslair"
+      ],
+      "engine_hints": "Retro videogame transformation series (invented game, NEVER Mario/Nintendo or any real game: no plumber, no red cap with letter, no overalls, no green pipes, no dotted power-up mushrooms, no coins, no ? blocks, no princess, no castle, no real game names). Use sets toon_mushroomwoods / toon_pixelworld / toon_bosslair when they fit, stage powerup when he eats the thing (eat→glow→transform), stage boss_fight for the final boss, mascot outfit {\"kind\":\"hero\",\"c1\":\"#8a2ad6\",\"c2\":\"#ffd23a\"} after the transformation, graphic {\"type\":\"arcade\",\"mode\":\"player1|level_up|extra_life|combo|boss|game_over\",\"lives\":3,\"score\":1200,\"add\":800} next to the mascot (graphic as a list), poses jump/spin/flex/punch/hang/sneak/hide/scream, glitch transitions. Nonsense spiral of 4-5 twists, each crazier, ending that has nothing to do with the start. No drugs, no doses, nobody gets hurt."
+    }
+  ]
 }

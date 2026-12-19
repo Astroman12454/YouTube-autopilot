@@ -66,6 +66,8 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
                 vis = {**vis, "shots": _shots.plan([b.get("at", 0.0) for b in vis.get("beats") or []], nf / fps, i)}
         scenes.append({"id": s["id"], "start": frames[i], "frames": nf, "visual": vis, "words": ws, **({"speaker": s["speaker"]} if s.get("speaker") not in (None, "main") else {})})
     dress(ep, scenes)
+    from . import gags
+    gags.apply(ep, scenes, fps)   # gags de dibujos que pide la propia frase (19-12-2026)
     from .transitions import choose
     choose(ep, scenes)   # transiciones del humor (19-12-2026)
     if ep.get("format") == "humor":

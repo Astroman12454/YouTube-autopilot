@@ -15,12 +15,144 @@ import { LEN2 } from "./Vehicles2";
 import { COMEDY_GRAPHICS, ComedyLayer, GroundCtx, EARL_SIZE } from "./Comedy";
 // tamaño del personaje del plano (o el elegido para Earl): la cámara 3D se ajusta a él
 // Earl en 3D (prototipo 11-12-2026): el gráfico mascota con look "3d" lo dibuja el escenario 3D, no el SVG
+/** Periódico que entra girando y se para de golpe con el titular (`"news": "EARL BANNED FROM COSTCO"`), como en las pelis antiguas. */
+const Newspaper: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
+  const k = EASE.out(clamp(bt / 0.55)), rot = (1 - k) * 720 - 4, sc = 0.08 + 0.92 * k;
+  const words = text.toUpperCase().slice(0, 40).split(" "); const lines: string[] = []; let l = "";
+  for (const w of words) { if ((l + " " + w).trim().length > 14) { lines.push(l.trim()); l = w; } else l += " " + w; } lines.push(l.trim());
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},900) rotate(${rot}) scale(${sc})`}>
+    <rect x={-400} y={-300} width={800} height={600} fill="#f4efe2" stroke="#2a2a2a" strokeWidth={6} />
+    <text y={-225} textAnchor="middle" fontFamily="Georgia, serif" fontWeight={900} fontSize={64} fill="#1d1d22">THE DAILY GAZETTE</text>
+    <line x1={-370} x2={370} y1={-195} y2={-195} stroke="#1d1d22" strokeWidth={5} />
+    {lines.slice(0, 3).map((ln, i) => <text key={i} y={-110 + i * 92} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={82} fill="#111">{ln}</text>)}
+    {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={-370} y={170 + i * 22} width={i % 2 ? 720 : 610} height={10} fill="#9a958a" />)}
+  </g></svg>;
+};
+/** Logro desbloqueado (`"achievement": "ATE THE MYSTERY SAMPLE"`): aviso que sube por abajo con trofeo y su sonido. */
+const Achievement: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
+  const k = EASE.out(clamp((bt - 0.1) / 0.25)) * (1 - EASE.inOut(clamp((bt - 2.4) / 0.3)));
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},${1580 - 200 * k})`} opacity={k}>
+    <rect x={-440} y={-75} width={880} height={150} rx={75} fill="#1d1d22" opacity={0.92} stroke="#3ad06a" strokeWidth={5} />
+    <circle cx={-365} cy={0} r={54} fill="#3ad06a" /><text x={-365} y={22} textAnchor="middle" fontSize={62}>🏆</text>
+    <text x={-290} y={-14} fontFamily="Montserrat" fontWeight={700} fontSize={30} fill="#9ae8b0">ACHIEVEMENT UNLOCKED</text>
+    <text x={-290} y={34} fontFamily="Montserrat" fontWeight={900} fontSize={38} fill="#fff">{text.toUpperCase().slice(0, 30)}</text>
+  </g></svg>;
+};
+/** Ticket de compra que sale de la impresora línea a línea (`"receipt": [["PRETZEL", "$9"], ["TOTAL", "$84"]]`). */
+const Receipt: React.FC<{ items: [string, string][]; bt: number }> = ({ items, bt }) => {
+  const its = items.slice(0, 5), shown = Math.min(its.length, Math.floor(bt / 0.3) + 1), h = 140 + shown * 70;
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW - 330},640) rotate(3)`}>
+    <rect x={-220} y={0} width={440} height={h} fill="#fbfbf6" stroke="#cfcfc4" strokeWidth={3} />
+    <path d={`M -220 ${h} ${[...Array(11)].map((_, i) => `L ${-220 + (i + 0.5) * 40} ${h + 16} L ${-220 + (i + 1) * 40} ${h}`).join(" ")}`} fill="#fbfbf6" stroke="#cfcfc4" strokeWidth={3} />
+    <text y={62} textAnchor="middle" fontFamily="monospace" fontWeight={900} fontSize={38} fill="#1d1d22">*** RECEIPT ***</text>
+    {its.slice(0, shown).map(([a, b], i) => { const tot = /total/i.test(a); return <g key={i}>
+      <text x={-190} y={138 + i * 70} fontFamily="monospace" fontWeight={tot ? 900 : 700} fontSize={tot ? 40 : 34} fill={tot ? "#d6262e" : "#1d1d22"}>{String(a).toUpperCase().slice(0, 12)}</text>
+      <text x={190} y={138 + i * 70} textAnchor="end" fontFamily="monospace" fontWeight={900} fontSize={tot ? 40 : 34} fill={tot ? "#d6262e" : "#1d1d22"}>{String(b).slice(0, 9)}</text></g>; })}
+  </g></svg>;
+};
+/** Mapa de viaje (`"travel": ["VEGAS", "OHIO"]`): papel de mapa inventado, línea roja de puntos que avanza y un avioncito, como en las pelis de aventuras. */
+const TravelMap: React.FC<{ stops: string[]; bt: number }> = ({ stops, bt }) => {
+  const st = stops.slice(0, 4), pts = st.map((_, i) => [180 + (i * 720) / Math.max(1, st.length - 1), 1050 + (i % 2 ? -170 : 120) - i * 30]);
+  const k = clamp((bt - 0.2) / 1.2), seg = k * (st.length - 1), j = Math.min(st.length - 2, Math.floor(seg)), u = seg - j;
+  const plane = st.length > 1 ? [pts[j][0] + (pts[j + 1][0] - pts[j][0]) * u, pts[j][1] + (pts[j + 1][1] - pts[j][1]) * u] : pts[0];
+  const len = (a: number[], b: number[]) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g opacity={EASE.out(clamp(bt / 0.2))}>
+    <rect x={60} y={720} width={960} height={620} rx={18} fill="#efe1b8" stroke="#8a6a3a" strokeWidth={8} opacity={0.95} />
+    <path d="M 140 820 Q 300 760 460 830 T 820 800 Q 960 860 940 1000 Q 900 1150 980 1260 L 140 1260 Q 100 1100 160 1000 Z" fill="#cfe0a0" stroke="#8a9a5a" strokeWidth={4} opacity={0.8} />
+    {pts.slice(0, -1).map((p, i) => { const q = pts[i + 1], L = len(p, q), d = clamp(seg - i) * L;
+      return <line key={i} x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke="#d6262e" strokeWidth={10} strokeDasharray={`${d} ${L}`} strokeLinecap="round" />; })}
+    {pts.map((p, i) => <g key={`p${i}`}><circle cx={p[0]} cy={p[1]} r={16} fill="#d6262e" stroke="#fff" strokeWidth={5} />
+      <text x={p[0]} y={p[1] - 32} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={40} fill="#3a2a14">{String(st[i]).toUpperCase().slice(0, 12)}</text></g>)}
+    <text x={plane[0]} y={plane[1] + 18} textAnchor="middle" fontSize={56}>✈️</text>
+  </g></svg>;
+};
+/** Pantalla rota (19-12-2026, `"crack_screen": true`): el cristal de la cámara se raja desde un punto, con astillas blancas. */
+const ScreenCrack: React.FC<{ bt: number }> = ({ bt }) => {
+  const cx = SW * 0.63, cy = 760, k = Math.min(1, bt / 0.08), r = (i: number, j: number) => { const v = Math.sin(i * 91.7 + j * 47.3) * 43758.5453; return v - Math.floor(v); };
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
+    {[...Array(14)].map((_, i) => { let x = cx, y = cy, a = (i / 14) * Math.PI * 2 + r(i, 0) * 0.4; const pts = [`${x},${y}`];
+      for (let j = 0; j < 6; j++) { a += (r(i, j + 1) - 0.5) * 0.7; const L = (70 + 140 * r(i, j + 9)) * k; x += Math.cos(a) * L; y += Math.sin(a) * L; pts.push(`${x},${y}`); }
+      return <g key={i}><polyline points={pts.join(" ")} fill="none" stroke="#111" strokeWidth={6} opacity={0.55} /><polyline points={pts.join(" ")} fill="none" stroke="#fff" strokeWidth={3} /></g>; })}
+    {[1, 2, 3].map((q) => <circle key={q} cx={cx} cy={cy} r={q * 38 * k} fill="none" stroke="#fff" strokeWidth={2.5} opacity={0.8} />)}
+    <circle cx={cx} cy={cy} r={16} fill="#fff" opacity={0.9} />
+  </svg>;
+};
+/** «TO BE CONTINUED» con flecha que entra desde la izquierda (el mundo ya está congelado en sepia). */
+const ToBeContinued: React.FC<{ bt: number }> = ({ bt }) => {
+  const k = EASE.out(clamp(bt / 0.3));
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
+    <g transform={`translate(${-560 + 620 * k},1420)`}>
+      <path d="M 0 -62 L 470 -62 L 470 -96 L 560 0 L 470 96 L 470 62 L 0 62 Z" fill="#f2e6c8" stroke="#3a2a14" strokeWidth={10} strokeLinejoin="round" />
+      <text x={240} y={-4} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={46} fill="#3a2a14">TO BE</text>
+      <text x={240} y={42} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={46} fill="#3a2a14">CONTINUED</text>
+    </g></svg>;
+};
+/** Sueño (`"dream": true`): borde de nubes blancas que respira alrededor de la imagen. */
+const DreamFrame: React.FC<{ t: number }> = ({ t }) => <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
+  <defs><radialGradient id="dreamv" cx="50%" cy="50%" r="70%"><stop offset="60%" stopColor="#fff" stopOpacity={0} /><stop offset="100%" stopColor="#fff" stopOpacity={0.75} /></radialGradient></defs>
+  <rect width={SW} height={SH} fill="url(#dreamv)" />
+  {[...Array(30)].map((_, i) => { const u = i / 30, per = 2 * (SW + SH), d = u * per, [x, y] = d < SW ? [d, 0] : d < SW + SH ? [SW, d - SW] : d < 2 * SW + SH ? [SW - (d - SW - SH), SH] : [0, SH - (d - 2 * SW - SH)];
+    return <circle key={i} cx={x} cy={y} r={120 + 30 * Math.sin(t * 1.6 + i * 1.3)} fill="#ffffff" opacity={0.92} />; })}
+</svg>;
+/** Película antigua (`grade: "oldfilm"`): grano, rayas verticales que saltan, viñeta y parpadeo. */
+const OldFilm: React.FC<{ t: number }> = ({ t }) => { const f = Math.floor(t * 15), r = (i: number) => { const v = Math.sin(i * 12.9898 + f * 78.233) * 43758.5453; return v - Math.floor(v); };
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
+    <defs><radialGradient id="ofv" cx="50%" cy="50%" r="72%"><stop offset="55%" stopColor="#000" stopOpacity={0} /><stop offset="100%" stopColor="#1a1005" stopOpacity={0.75} /></radialGradient></defs>
+    <rect width={SW} height={SH} fill="url(#ofv)" /><rect width={SW} height={SH} fill="#fff" opacity={0.04 * r(99)} />
+    {[0, 1, 2].map((i) => r(i) < 0.6 ? <rect key={i} x={r(i + 10) * SW} y={0} width={2 + 3 * r(i + 20)} height={SH} fill={i % 2 ? "#fff" : "#2a1a0a"} opacity={0.35} /> : null)}
+    {[...Array(40)].map((_, i) => <circle key={`g${i}`} cx={r(i + 40) * SW} cy={r(i + 90) * SH} r={1.5 + 2.5 * r(i + 140)} fill={i % 2 ? "#fff" : "#000"} opacity={0.35} />)}
+  </svg>; };
+/** Líneas de manga (19-12-2026): `"lines": "speed"` (rayas de velocidad horizontales por los bordes) o `"focus"` (rayas que convergen
+ *  hacia el centro, momento dramático). Cambian 15 veces por segundo, como dibujadas a mano. */
+const MangaLines: React.FC<{ kind: string; t: number }> = ({ kind, t }) => {
+  const f = Math.floor(t * 15), r = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7 + f * 17.3) * 43758.5453; return v - Math.floor(v); };
+  if (kind === "speed") return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>{[...Array(26)].map((_, i) => {
+    const y = 120 + r(i, 1) * (SH - 240), left = i % 2 === 0, len = 180 + r(i, 2) * 320, w = 3 + r(i, 3) * 7;
+    if (y > 620 && y < 1500 && r(i, 4) < 0.7) return null;
+    return <rect key={i} x={left ? -20 : SW - len + 20} y={y} width={len} height={w} rx={w / 2} fill="#ffffff" opacity={0.75} />; })}</svg>;
+  const cx = SW / 2, cy = 960;
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>{[...Array(64)].map((_, i) => {
+    const a = (i / 64) * Math.PI * 2 + r(i, 1) * 0.05, R0 = 470 + r(i, 2) * 240, R1 = 1400, w = 12 + r(i, 3) * 24;
+    const p = (R: number) => `${cx + Math.cos(a) * R},${cy + Math.sin(a) * R * 1.25}`;
+    return <polygon key={i} points={`${p(R1)} ${cx + Math.cos(a + w / 1400) * R1},${cy + Math.sin(a + w / 1400) * R1 * 1.25} ${p(R0)}`} fill="#111" opacity={0.85} />; })}</svg>;
+};
+/** Notificaciones del móvil (19-12-2026): `"texts": [{"from": "MOM", "msg": "WHERE ARE YOU"}]` en el beat, una cada 0,45 s, con su «ding». */
+const Notifs: React.FC<{ items: { from: string; msg: string }[]; bt: number }> = ({ items, bt }) => <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
+  {items.slice(0, 3).map((it, i) => { const u = bt - 0.15 - i * 0.45; if (u < 0) return null; const k = EASE.out(clamp(u / 0.18)), y = 700 + i * 150;
+    return <g key={i} transform={`translate(${SW / 2 + 40 * (1 - k)},${y}) scale(${0.85 + 0.15 * k})`} opacity={k}>
+      <rect x={-470} y={-62} width={940} height={124} rx={30} fill="#ffffff" opacity={0.96} stroke="#d8d8e0" strokeWidth={3} />
+      <rect x={-445} y={-38} width={76} height={76} rx={18} fill={["#3ad06a", "#2a8ad6", "#ff5a3a"][i % 3]} />
+      <text x={-407} y={14} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={42} fill="#fff">{String(it.from || "?").slice(0, 1).toUpperCase()}</text>
+      <text x={-345} y={-12} fontFamily="Montserrat" fontWeight={900} fontSize={30} fill="#111">{String(it.from).toUpperCase().slice(0, 24)}</text>
+      <text x={-345} y={30} fontFamily="Montserrat" fontWeight={600} fontSize={32} fill="#333">{String(it.msg).slice(0, 34)}</text>
+    </g>; })}
+</svg>;
+/** Rótulo del «ese soy yo»: velo cálido de foto congelada, cartel blanco que entra de golpe y flecha roja a la cabeza. */
+const FreezeTag: React.FC<{ text: string; at: { x: number; y: number; h: number }; bt: number }> = ({ text, at, bt }) => {
+  const k = Math.min(1, bt / 0.12), side = at.x > SW / 2 ? -1 : 1, hx = at.x, hy = at.y - at.h * 0.85;
+  const words0 = String(text).toUpperCase().slice(0, 40), fs = Math.min(56, 820 / Math.max(8, words0.length)), bw = Math.min(520, words0.length * fs * 0.62 + 70);
+  const bx = Math.max(bw / 2 + 30, Math.min(SW - bw / 2 - 30, hx + side * 240)), by = Math.max(720, hy - 170);
+  return <>
+    <div style={{ position: "absolute", inset: 0, background: "rgba(255,214,150,0.16)", mixBlendMode: "multiply" }} />
+    <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
+      <g transform={`translate(${bx},${by}) scale(${0.6 + 0.4 * k}) rotate(${-3 * side})`} opacity={k}>
+        <rect x={-bw / 2} y={-52} width={bw} height={104} rx={10} fill="#fff" stroke="#111" strokeWidth={8} />
+        <text y={20} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={fs} fill="#111">{words0}</text>
+      </g>
+      <path d={`M ${bx - side * bw * 0.3} ${by + 56} Q ${bx - side * bw * 0.45} ${(by + hy) / 2 + 40} ${hx + side * 70} ${hy}`} fill="none" stroke="#ff312d" strokeWidth={14} strokeLinecap="round"
+        strokeDasharray={900} strokeDashoffset={900 * (1 - Math.min(1, bt / 0.25))} />
+      {bt > 0.22 ? <path d={`M ${hx + side * 70} ${hy} l ${side * 4} ${-46} M ${hx + side * 70} ${hy} l ${side * 44} ${-10}`} stroke="#ff312d" strokeWidth={14} strokeLinecap="round" /> : null}
+    </svg>
+  </>;
+};
 const person3d = (gr: Record<string, unknown>[], bt: number) => {
   const g = gr.find((x) => x.type === "mascot" && !CAST2.includes(String(x.who)) && (x.look === "3d" || (x.who === "earl" && x.look !== "2d"))); if (!g) return null;   // Earl en 3D por defecto en escenarios 3D (Luis, 11-12-2026)
   const mv = g.move as [number, number] | undefined, md = (g.move_s as number) ?? 1.6, k = Math.min(1, Math.max(0, bt / md));
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2) : ((g.x as number) ?? 0.5);
-  return { fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? ({ drink: "water", eat: "burger", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
-    path: g.path as [number, number][] | undefined, dur: g.move_s as number | undefined, fixed: !!mv };
+  return { fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? ({ drink: "water", eat: "burger", throw: "ball", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
+    path: g.path as [number, number][] | undefined, dur: g.move_s as number | undefined, fixed: !!mv,
+    take: g.take as string | undefined, think: g.think as string | undefined, ride: g.ride as string | undefined, sign: g.sign as string | undefined,
+    pov: !!g.pov, sides: g.sides as { left: string; right: string; talk?: string } | undefined, glance: g.glance as string | undefined };
 };
 // personaje secundario (cast: secondary, 14-12-2026): gráfico mascota con who "secondary", siempre en 3D
 export const CAST2 = ["secondary", "dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma"];   // + reparto nuevo 19-12-2026   // familia y mascotas: 18-12-2026
@@ -908,7 +1040,7 @@ const GRAPHICS: Record<string, React.FC<GP>> = {
   ...COMEDY_GRAPHICS,
 };
 export const INFO_GRAPHICS = Object.keys(GRAPHICS);
-// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section": case "chapter": case "radar": case "bars": case "clock": case "calendar": case "cards": case "chart": case "descent": case "scale_stack": case "thermo": case "burst": case "flow": case "lens": case "cockpit": case "globe": case "photo": case "mascot": case "shark": case "cross": case "gull": case "fire_river": case "rocket": case "maze": case "xray": case "sfx_words": case "mission": case "scan": case "boss":
+// para el test de sincronía con spec.json: case "vehicle": case "map": case "icons": case "counter": case "versus": case "timeline": case "section": case "chapter": case "radar": case "bars": case "clock": case "calendar": case "cards": case "chart": case "descent": case "scale_stack": case "thermo": case "burst": case "flow": case "lens": case "cockpit": case "globe": case "photo": case "mascot": case "shark": case "cross": case "gull": case "fire_river": case "rocket": case "maze": case "xray": case "sfx_words": case "mission": case "scan": case "boss": case "arcade":
 
 const asList = (g: InfoGraphic | InfoGraphic[] | null | undefined): G[] => (g ? (Array.isArray(g) ? g : [g]) : []) as G[];
 
@@ -943,7 +1075,8 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const xfade = worldMix(cur.bg, v.transition, cutFix(), bt);
   const open0 = !!opener && k === 0;
   const beatCam = shot?.extra ? undefined : (cur.b as { cam?: string }).cam;   // movimiento de cámara del beat (Toon3D.CAM_MOVES); con él, corte seco en vez de fundido
-  const camMove = open0 && beatCam === "whip" ? undefined : beatCam;
+  const slowmo = !!(cur.b as { slowmo?: boolean }).slowmo && cur.bg.startsWith("toon_");   // cámara lenta (19-12-2026): la acción a 1/4 y la cámara gira
+  const camMove = open0 && beatCam === "whip" ? undefined : beatCam ?? (slowmo ? "orbit" : undefined);
   const punch = 1 + 0.025 * Math.exp(-bt * 5) * (k > 0 ? 1 : 0);
   const impact = has("impact_frame") && !open0 && cur.bg.startsWith("toon_") && k === (v.reveal ? 0 : st.length - 1);
   // Entrada action_open (18-12-2026, el primer segundo de TikTok): en el fotograma 0 el protagonista ya está en plena acción
@@ -963,10 +1096,16 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const freeze = open0 && in3d && has("hook_freeze");
   const cover = freeze && t < 0.4;
   const recover = clamp((t - 0.4) / Math.max(0.01, Math.min(1, nextAt) - 0.4));
-  const worldT = freeze ? 2 / 15 + Math.max(0, t - 0.4) + (0.4 - 2 / 15) * recover : t;
+  // «Ese soy yo» (19-12-2026): `"freeze": "YEP. THAT'S ME."` en un beat 3D congela el mundo a los 0,45 s (la voz sigue), con rótulo y flecha
+  const fz = in3d ? (cur.b as { freeze?: string }).freeze : undefined;
+  const worldT0 = freeze ? 2 / 15 + Math.max(0, t - 0.4) + (0.4 - 2 / 15) * recover : t;
+  const tbc = in3d && !!(cur.b as { tbc?: boolean }).tbc;   // «TO BE CONTINUED» (19-12-2026): se congela a los 0,35 s en sepia con la flecha
+  const worldT = tbc ? Math.min(worldT0, cur.at + 0.35) : fz ? Math.min(worldT0, cur.at + 0.45) : slowmo ? cur.at + Math.min(bt, 0.15) + Math.max(0, bt - 0.15) * 0.25 : worldT0;
   const hero0 = person3d(cur.gr, worldT - cur.gAt + (actionOpen ? 0.4 : 0));   // action_open: el gesto ya está completo en el fotograma 0
   // movimiento de dibujos (19-12-2026): la pose nueva sale desde la del beat anterior (o desde estar de pie), con muelle
-  const hero = hero0 ? { ...hero0, from: (prv ? person3d(prv.gr, 0)?.pose : undefined) ?? "stand" } : hero0;
+  const prevKit = prv ? person3d(prv.gr, 0)?.outfit?.kind : undefined;
+  const hero = hero0 ? { ...hero0, from: (prv ? person3d(prv.gr, 0)?.pose : undefined) ?? "stand",
+    poof: prv && (hero0.outfit?.kind ?? "") !== (prevKit ?? "") ? bt : undefined } : hero0;   // ¡puf! al cambiar de traje
   const anchor = cover && hero && camMove !== "face"
     ? personOnSet(cur.bg, worldT, cur.b.extras?.length ? 0.5 : hero.fx, personSize(cur.gr)) : null;
   const side = anchor && anchor.x > SW / 2 ? -1 : 1;
@@ -982,7 +1121,7 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     </svg>
     {/* escenarios 3D de dibujos: lienzo transparente entre el cielo (SVG de detrás) y los personajes (SVG de delante) */}
     {prv && prv.bg !== cur.bg && xfade < 1 && prv.bg.startsWith("toon_") && !camMove ? <Toon3D name={prv.bg} t={t} shot={k - 1} size={personSize(prv.gr)} person={person3d(prv.gr, t - prv.gAt)} person2={person3d2(prv.gr, t - prv.gAt)} who2={who2Of(prv.gr)} /> : null}
-    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={worldT} shot={shot?.k ?? k} insert={shot?.extra ? undefined : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={((q) => q ? { ...q, from: (prv ? person3d2(prv.gr, 0)?.pose : undefined) ?? "stand" } : q)(person3d2(cur.gr, worldT - cur.gAt))} who2={who2Of(cur.gr)} weather={(cur.b as { weather?: string }).weather} tod={(cur.b as { time_of_day?: string }).time_of_day} lights={(cur.b as { lights?: string }).lights} door={(cur.b as { door?: string }).door} egg={(v as { egg?: { kind: string; seed: number } }).egg} stage={(cur.b as { stage?: string }).stage ? { spec: (cur.b as { stage?: string }).stage!, bt: Math.max(0, worldT - cur.at), bd: nextAt - cur.at, partner: (cur.b as { stage_partner?: string }).stage_partner } : undefined} drop={(cur.b as { drop?: string }).drop ? { kind: (cur.b as { drop?: string }).drop!, bt, seed: k * 7 + uid.length } : undefined} burst={burst ? { kind: burst, bt, seed: k * 13 + uid.length } : undefined} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
+    {cur.bg.startsWith("toon_") ? <Toon3D name={cur.bg} t={worldT} shot={shot?.k ?? k} insert={shot?.extra ? undefined : (cur.b as { insert?: string }).insert} extras={(cur.b as { extras?: string[] }).extras} move={camMove} bt={slowmo ? bt : Math.max(0, worldT - cur.at)} bd={nextAt - cur.at} size={personSize(cur.gr)} person={hero} person2={((q) => q ? { ...q, from: (prv ? person3d2(prv.gr, 0)?.pose : undefined) ?? "stand" } : q)(person3d2(cur.gr, worldT - cur.gAt))} who2={who2Of(cur.gr)} weather={(cur.b as { weather?: string }).weather} tod={(cur.b as { time_of_day?: string }).time_of_day} lights={(cur.b as { lights?: string }).lights} door={(cur.b as { door?: string }).door} egg={(v as { egg?: { kind: string; seed: number } }).egg} grade={tbc && bt >= 0.35 ? "sepia" : (cur.b as { grade?: string }).grade} smash={(cur.b as { smash?: string }).smash} fx={(cur.b as { fx?: string }).fx} spotlight={!!(cur.b as { spotlight?: boolean }).spotlight} tv={(cur.b as { tv?: string }).tv} stage={(cur.b as { stage?: string }).stage ? { spec: (cur.b as { stage?: string }).stage!, bt: Math.max(0, worldT - cur.at), bd: nextAt - cur.at, partner: (cur.b as { stage_partner?: string }).stage_partner } : undefined} drop={(cur.b as { drop?: string }).drop ? { kind: (cur.b as { drop?: string }).drop!, bt, seed: k * 7 + uid.length } : undefined} burst={burst ? { kind: burst, bt, seed: k * 13 + uid.length } : undefined} opacity={prv && prv.bg !== cur.bg && !camMove ? xfade : 1} /> : null}
     <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}>
       <g transform={in3d ? undefined : `${sway} translate(${SW / 2},${SH / 2}) scale(${push * punch}) translate(${-SW / 2},${-SH / 2})`}>
         {prv && cur.changed && xfade < 1 ? <g transform={in3d ? undefined : `translate(${SW / 2},1000) scale(${1 + 0.12 * xfade}) translate(${-SW / 2},-1000)`}>{draw(prv, 1 - xfade, "o")}</g> : null}
@@ -1003,6 +1142,26 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
         frame={Math.round(t * fps)} fps={fps} opener={open0} elapsed={bt} /> :
       <Headline protect={protectTitle(cur.bg, cutFix(), camMove, (cur.b as { insert?: string }).insert)} cover={cover} b={cur.b} tag={cur.tag} bt={open0 ? bt + 1 : in3d ? bt + 0.16 : Math.max(0, bt - 0.12)} out={clamp((nextAt - t) / 0.12 + 0.0001)} light={LIGHT.has(cur.bg)} />}
     {cur.b.pop ? <Pop s={cur.b.pop} bt={bt} /> : null}
+    {in3d && (cur.b as { lines?: string }).lines ? <MangaLines kind={(cur.b as { lines?: string }).lines!} t={t} /> : null}
+    {in3d && (cur.b as { dream?: boolean }).dream ? <DreamFrame t={t} /> : null}
+    {in3d && (cur.b as { grade?: string }).grade === "oldfilm" ? <OldFilm t={t} /> : null}
+    {in3d && (cur.b as { crack_screen?: boolean }).crack_screen && bt >= 0.1 ? <ScreenCrack bt={bt - 0.1} /> : null}
+    {tbc && bt >= 0.35 ? <ToBeContinued bt={bt - 0.35} /> : null}
+    {in3d && (cur.b as { news?: string }).news ? <Newspaper text={(cur.b as { news?: string }).news!} bt={bt} /> : null}
+    {in3d && (cur.b as { achievement?: string }).achievement ? <Achievement text={(cur.b as { achievement?: string }).achievement!} bt={bt} /> : null}
+    {in3d && (cur.b as { receipt?: [string, string][] }).receipt ? <Receipt items={(cur.b as { receipt?: [string, string][] }).receipt!} bt={bt} /> : null}
+    {in3d && (cur.b as { travel?: string[] }).travel ? <TravelMap stops={(cur.b as { travel?: string[] }).travel!} bt={bt} /> : null}
+    {in3d && hero && (cur.b as { panels?: number }).panels ? [1, 2].slice(0, Math.min(2, ((cur.b as { panels?: number }).panels ?? 1) - 1)).map((j) => {   // viñetas de cómic (19-12-2026)
+      const bx = j === 1 ? { x: 36, r: -2.5 } : { x: 556, r: 2.5 }, w = 488, h = 520, kk = EASE.out(clamp((bt - 0.12 * j) / 0.22)), sc = 0.6;
+      return <div key={`pnl${j}`} style={{ position: "absolute", left: bx.x, top: 1000, width: w, height: h, overflow: "hidden", border: "10px solid #fff", outline: "6px solid #111",
+        transform: `rotate(${bx.r}deg) scale(${kk})`, background: "#202028", boxShadow: "0 18px 40px rgba(0,0,0,.5)" }}>
+        <div style={{ position: "absolute", left: w / 2 - 540 * sc, top: h / 2 - 900 * sc, width: 1080, height: 1920, transform: `scale(${sc})`, transformOrigin: "0 0" }}>
+          <Toon3D name={cur.bg} t={worldT} shot={k} size={personSize(cur.gr)} person={hero} person2={person3d2(cur.gr, worldT - cur.gAt)} who2={who2Of(cur.gr)}
+            move={j === 1 ? "face" : "dutch"} bt={bt} bd={nextAt - cur.at} weather={(cur.b as { weather?: string }).weather} tod={(cur.b as { time_of_day?: string }).time_of_day} lights={(cur.b as { lights?: string }).lights} />
+        </div></div>;
+    }) : null}
+    {in3d && (cur.b as { texts?: { from: string; msg: string }[] }).texts ? <Notifs items={(cur.b as { texts?: { from: string; msg: string }[] }).texts!} bt={bt} /> : null}
+    {fz && hero && bt >= 0.45 ? <FreezeTag text={fz} at={personOnSet(cur.bg, worldT, hero.fx, personSize(cur.gr))} bt={bt - 0.45} /> : null}
     {cur.b.flash && !open0 && !impact && bt < 0.25 ? <div style={{ position: "absolute", inset: 0, background: "#fff", opacity: 0.55 * (1 - bt / 0.25) }} /> : null}
   </div>;
 };

@@ -18,6 +18,8 @@ def _sin_tendencias_reales(monkeypatch):
     """Las premisas de tendencias del repo (las deja un bot cada día) no deben colarse en estas pruebas."""
     from cutaway.engine import trends
     monkeypatch.setattr(trends, "recent", lambda *a, **k: [])
+    from cutaway.engine import testlane as _T
+    monkeypatch.setattr(_T, "SERIE_DIR", Path("/nonexistent-serie"))
 
 
 def _now(h, m=0, d=15):
@@ -225,3 +227,14 @@ def test_autofix_drops_repeated_second_headline_line():
     T.autofix(ep, {})
     bs = ep["scenes"][0]["visual"]["beats"]
     assert "hi" not in bs[0] and "hi" not in bs[1] and bs[2]["hi"] == "PATIO LIFE"
+
+
+def test_pick_idea_serie_first(monkeypatch, tmp_path):
+    """Serie que pide Luis (ideas/serie) va antes que tendencias y nave."""
+    from cutaway.engine import testlane as T
+    d = tmp_path / "serie"; d.mkdir()
+    (d / "a.json").write_text(json.dumps({"ideas": [{"title": "POV: glowing gumball", "premise": "x"}]}), encoding="utf-8")
+    monkeypatch.setattr(T, "SERIE_DIR", d)
+    monkeypatch.setattr(T, "nave_dir", lambda: tmp_path)
+    monkeypatch.setattr(T, "_used", lambda: (set(), set()))
+    assert T.pick_idea({"humor": {}})["key"] == "serie/a.json#0"

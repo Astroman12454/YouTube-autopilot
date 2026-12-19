@@ -36,6 +36,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
+SERIE_DIR: Path | None = None   # ideas/serie del canal (las pruebas lo cambian)
 EP_DIR = ROOT / "episodes"
 STATE = EP_DIR / "_testlane.json"
 MADRID = ZoneInfo("Europe/Madrid")
@@ -202,6 +203,12 @@ def pick_idea(ch: dict | None = None) -> dict | None:
                 return out
         return None
 
+    # Serie que pide Luis (19-12-2026: «haz más vídeos de este estilo»): ideas/serie/*.json del canal van antes que todo
+    serie = SERIE_DIR or ROOT / "ideas" / "serie"
+    if serie.is_dir():
+        got = premises(serie, "serie", sorted(serie.glob("*.json"), reverse=True))
+        if got:
+            return got
     # Temas del día de EE. UU. (19-12-2026, mejora 8): las premisas de hoy y de ayer van antes que todo lo demás
     from .trends import recent
     for f in recent(ROOT):
@@ -375,7 +382,17 @@ Primer beat sin insert ni whip. graphic de tipo mascot con pose activa (run, poi
 Cada beat cambia la composición al pronunciar una palabra clave ("on" literal y en orden desde el segundo beat).
 Poses del personaje (pose del gráfico mascota): {", ".join(POSES_3D)}; elige la que haga literalmente lo que dice la frase (llama → phone,
 paga → give, firma → write, se desmaya/duerme → lie, se esconde → hide, abraza → hug, besa → kiss, grita → scream, tiene frío → shiver,
-roba → grab, tira de algo → pull, come → eat, saluda militar → salute, presume → flex, aplaude → clap, de puntillas → sneak).
+roba → grab, tira de algo → pull, come → eat, saluda militar → salute, presume → flex, aplaude → clap, de puntillas → sneak, aprueba → thumbs_up).
+Recursos de dibujos (úsalos cuando encajen, como mucho 1–2 de cada por vídeo): en un beat `"freeze": "YEP. THAT'S ME."` (imagen congelada con
+rótulo y flecha, para el giro); en la mascota `"pov": true` (plano en primera persona: «you grab…», «you eat…»), `"sides": {{"left": "EGO",
+"right": "WALLET", "talk": "left"}}` (dos bandos discutiendo sobre sus hombros), `"glance": "left|right|up|down|cam"`; y `"grade": "party|boss|power|sad|night|sunset|warm|cool"`
+en el beat para cambiar el color del momento. Más: mascota `"take": "eyes_pop|jaw_drop|steam|heart_eyes|money_eyes|flat"` (reacción
+extrema), `"ride": "cart|scooter|bumper|golf"`, `"sign": "TEXT"`; beat `"slowmo": true`, `"smash": "vase|tv|cake|plate"`, `"tv": "TEXT"`,
+`"panels": 2` o 3 (viñetas de cómic), `"texts": [{{"from": "MOM", "msg": "WHERE ARE YOU"}}]` (notificaciones del móvil) y `"fx": "fireworks"`;
+pose `throw` para lanzar el `prop` (lanza → throw). Además `"fx": "boom|zap|hearts|notes|zzz|cash"`, `"spotlight": true`,
+`"lines": "speed|focus"` en el beat; en la mascota `"think": "TEXT"` y `take` `soul`/`bighead`/`frozen`/`burnt`/`float`/`angel`/`devil`. Y en el beat `"fx": "clones"`,
+`"crack_screen": true`, `"tbc": true` (final congelado TO BE CONTINUED), `"dream": true` y `"grade": "oldfilm"` (flashback).
+También `"news": "HEADLINE"`, `"achievement": "TEXT"`, `"receipt": [["ITEM", "$9"], ["TOTAL", "$84"]]`, `"travel": ["VEGAS", "OHIO"]` y take `tiny`.
 Unas 6 palabras por beat como máximo. Usa solo escenarios 3D toon_* que muestren lo dicho. Prohibido mezclar objetos
 2D o sentarse sin asiento 3D. Reserva insert, crash y push para un cartel o pantalla del escenario que encaje.
 ESCENARIO = LO QUE SE DICE (la revisión visual rechaza si no cuadra): antes de elegir cada bg lee su descripción y comprueba que

@@ -4,7 +4,8 @@ import { setNarrator, setSecondary } from "./Toon3D";
 import { has, setUpgrades } from "./upgrades";
 import React from "react";
 import { CameraMotionBlur } from "@remotion/motion-blur";
-import { SpeechCtx, SpeakerCtx, mouthAt, NoTitlesCtx } from "./Speech";
+import { SpeechCtx, SpeakerCtx, mouthAt, visemeAt, NoTitlesCtx } from "./Speech";
+import { setViseme } from "./ClaySpeech";
 import { AbsoluteFill, Freeze, Sequence, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { noise2D } from "@remotion/noise";
 import { Card } from "./Card";
@@ -301,6 +302,7 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
   const frame = useCurrentFrame();
   setUpgrades(p.upgrades, frame, p.fps);
   const words = React.useMemo(() => p.scenes.flatMap((s) => s.words ?? []), [p.scenes]);
+  setViseme(visemeAt(words, frame));   // forma de la boca del sonido que suena (19-12-2026)
   return (
     <SpeechCtx.Provider value={mouthAt(words, frame, p.voiceLevel?.[frame])}>
     <SpeakerCtx.Provider value={((p.scenes.find((s) => frame >= s.start && frame < s.start + s.frames) as { speaker?: string } | undefined)?.speaker) ?? "main"}>

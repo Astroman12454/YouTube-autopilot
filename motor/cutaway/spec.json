@@ -395,9 +395,13 @@
     "sfx_words",
     "mission",
     "scan",
-    "boss"
+    "boss",
+    "arcade"
   ],
   "info_backgrounds": [
+    "toon_mushroomwoods",
+    "toon_pixelworld",
+    "toon_bosslair",
     "navy",
     "slate",
     "night",

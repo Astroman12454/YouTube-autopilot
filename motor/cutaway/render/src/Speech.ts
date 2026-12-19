@@ -29,3 +29,13 @@ export function mouthAt(words: Word[], frame: number, level?: number): number {
 
 /** true dentro del fundido del final en bucle: la escena del principio entra SIN titulares (19-12-2026: si no, se veían dos titulares encimados). */
 export const NoTitlesCtx = createContext(false);
+
+
+/** Forma de la boca del sonido que suena (19-12-2026): la letra de la palabra según lo que lleva dicho. */
+export function visemeAt(words: Word[], frame: number): string {
+  const w = words.find((x) => frame >= x.s && frame <= x.e); if (!w) return "M";
+  const token = w.w.toLowerCase().replace(/[^a-z]/g, ""); if (!token) return "A";
+  const u = Math.min(0.999, Math.max(0, (frame - w.s) / Math.max(1, w.e - w.s)));
+  const ch = token[Math.floor(u * token.length)];
+  return /[mbp]/.test(ch) ? "M" : /[ouwq]/.test(ch) ? "O" : /[eiy]/.test(ch) ? "E" : "A";
+}
