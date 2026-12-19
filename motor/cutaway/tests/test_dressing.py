@@ -40,5 +40,8 @@ def test_hundred_new_places_registered():
     for n in ("dmvline", "gameshow", "carwashlot", "spacecenter", "rodeoarena"):
         assert n in names and f"toon_{n}" in spec
     assert all(f"toon_{n}" in spec for n in names)
+    if not (SRC.parents[2] / "mejoras" / "historias-100.md").exists():
+        import pytest
+        pytest.skip("mejoras/ solo existe en Mayday Atlas")
     doc = (SRC.parents[2] / "mejoras" / "historias-100.md").read_text(encoding="utf-8")
     assert doc.count("| `toon_") == 100
