@@ -1,0 +1,276 @@
+{
+ "episode_id": "2026-12-19-checkout-swat-01-en",
+ "title": "My Self-Checkout Called SWAT On Me",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "lane": "test",
+ "test_slot": "2026-12-19T17:00:00+01:00",
+ "upgrades": [
+  "pop_words"
+ ],
+ "captions_style": "word",
+ "frame": "rec",
+ "loop": true,
+ "experiment": "3D Rocco escalation satire with self-checkout SWAT, game HUD elements and face-cam closeups.",
+ "exp": {
+  "opening": "action_open",
+  "format": "story",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "dread",
+  "topic": "us_satire",
+  "title": "i_statement",
+  "cast": "solo",
+  "upgrade": "pop_words",
+  "camera": "closeup",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "word",
+  "mix": "loud",
+  "places": "few"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "metadata": {
+  "youtube_title": "My Self-Checkout Called SWAT On Me",
+  "hashtags": [
+   "#Comedy",
+   "#Animation",
+   "#ORYNAX"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Rocco's self-checkout called SWAT on him.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SWAT CALLED!",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5,
+       "prop": "scanner"
+      },
+      "bg": "toon_checkout",
+      "stage": "checkout:scan"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Rocco forgot to scan a single organic grape.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "UNSCANNED FRUIT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "rocco",
+        "pose": "recoil",
+        "mood": "shock",
+        "x": 0.5
+       },
+       {
+        "type": "mission",
+        "text": "MISSION: SCAN"
+       }
+      ],
+      "bg": "toon_checkout",
+      "cam": "face",
+      "on": "grape"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "The terminal screen triggered a total store lockdown.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "LOCKDOWN!",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "rocco",
+        "pose": "facepalm",
+        "mood": "angry",
+        "x": 0.5
+       },
+       {
+        "type": "scan",
+        "text": "SUSPECT",
+        "x": 0.5,
+        "y": 0.5,
+        "w": 300,
+        "h": 500,
+        "color": "red"
+       }
+      ],
+      "bg": "toon_checkout",
+      "cam": "orbit",
+      "on": "lockdown"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The manager approached Rocco like a final boss.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FINAL BOSS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "rocco",
+        "pose": "plead",
+        "mood": "scared",
+        "x": 0.3
+       },
+       {
+        "type": "boss",
+        "name": "FINAL BOSS",
+        "sub": "MANAGER",
+        "hp": 1.0,
+        "drain": 0.4
+       }
+      ],
+      "bg": "toon_checkout",
+      "cam": "track",
+      "on": "boss"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "The cashier summoned federal anti-grape forces.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FEDERAL AGENTS",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_checkout",
+      "stage": "checkout:receipt",
+      "cam": "dutch",
+      "on": "forces"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "The judge sentenced Rocco to twenty years",
+   "framing": true,
+   "pace": "fast",
+   "reveal": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_courtroom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "GUILTY!",
+      "graphic": {
+       "type": "mascot",
+       "who": "rocco",
+       "pose": "shrug",
+       "mood": "sad",
+       "x": 0.5
+      },
+      "bg": "toon_courtroom",
+      "stage": "trial:verdict",
+      "cam": "face",
+      "on": "years"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "and that's exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_courtroom",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "THE LOOP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "rocco",
+        "pose": "point",
+        "mood": "smug",
+        "x": 0.5
+       },
+       {
+        "type": "scan",
+        "text": "LOOP",
+        "x": 0.5,
+        "y": 0.5,
+        "w": 200,
+        "h": 200,
+        "color": "green"
+       }
+      ],
+      "bg": "toon_courtroom",
+      "cam": "whip"
+     }
+    ]
+   }
+  }
+ ],
+ "written_by": "gemini/gemini-3.5-flash",
+ "prueba": true
+}
