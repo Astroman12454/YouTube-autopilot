@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-19-checkout-king-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2666134d1fecd24aa64060",
+      "cover_s": 2.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b266613d0c4ec9f2a56b47a",
+      "cover_s": 2.5
+    }
+  },
+  "due_at": "2026-12-19T11:58:08.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797678609/mayday/episodes/2026-12-19-checkout-king-01-en/10d7256845a23195bdb0.mp4"
+}
