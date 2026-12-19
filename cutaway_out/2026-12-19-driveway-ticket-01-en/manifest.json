@@ -1,0 +1,84 @@
+{
+  "episode_id": "2026-12-19-driveway-ticket-01-en",
+  "title": "POV: I Got A Ticket In My Own Driveway",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.986,
+  "duration_s": 25.77,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.87
+    },
+    {
+      "id": "s2",
+      "start_s": 2.87,
+      "seconds": 6.9
+    },
+    {
+      "id": "s3",
+      "start_s": 9.77,
+      "seconds": 3.7
+    },
+    {
+      "id": "s4",
+      "start_s": 13.47,
+      "seconds": 5.47
+    },
+    {
+      "id": "s5",
+      "start_s": 18.93,
+      "seconds": 6.83
+    }
+  ],
+  "sources": [
+    {
+      "id": "history",
+      "title": "HISTORY: World's first parking meter installed",
+      "url": "https://www.history.com/this-day-in-history/worlds-first-parking-meter-installed"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "The world's first parking meter, Park-O-Meter No. 1, was installed in Oklahoma City, Oklahoma on July 16, 1935; it was the brainchild of Carl C. Magee.",
+      "source_ids": [
+        "history"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "POV: I Got A Ticket In My Own Driveway",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 0.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 72.2,
+      "local_moving_pct": 71.4,
+      "dead_pct": 27.8,
+      "longest_dead_s": 0.17,
+      "moving_area_pct": 14.0,
+      "composition_change_s": 2.14,
+      "hard_cuts": 0
+    },
+    "duration_s": 25.77,
+    "lufs": -14.1,
+    "size_mb": 15.4
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 75.0,
+    "median_offset_ms": 73
+  }
+}

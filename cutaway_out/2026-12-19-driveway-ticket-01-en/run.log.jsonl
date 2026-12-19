@@ -1,0 +1,12 @@
+{"ts": "2026-12-19T17:56:24", "event": "episode_valid", "episode": "2026-12-19-driveway-ticket-01-en", "scenes": 5, "words": 72}
+{"ts": "2026-12-19T17:56:24", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-19T17:56:38", "event": "voice_dialogue", "turns": 3, "voices": {"cop": "Alnilam"}, "secondary_voice": null}
+{"ts": "2026-12-19T17:56:38", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-19T17:56:38", "event": "voice_pauses", "before_s": 29.28, "after_s": 27.41, "removed_s": 1.88, "longest_gap_s": 0.16}
+{"ts": "2026-12-19T17:56:38", "event": "voice_paced", "raw_s": 29.28, "tight_s": 27.41, "tempo": 1.1, "wps": 2.89}
+{"ts": "2026-12-19T17:56:46", "event": "subtitles_forced", "match": 0.986, "words": 72}
+{"ts": "2026-12-19T17:56:46", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-19T17:56:46", "event": "timeline", "method": "forced", "duration_s": 25.77, "cuts": [2.87, 9.77, 13.47, 18.93]}
+{"ts": "2026-12-19T17:56:47", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-19T18:08:50", "event": "render_done", "seconds": 723.6}
+{"ts": "2026-12-19T18:10:15", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 72.2, "local_moving_pct": 71.4, "dead_pct": 27.8, "longest_dead_s": 0.17, "moving_area_pct": 14.0, "composition_change_s": 2.14, "hard_cuts": 0}, "duration_s": 25.77, "lufs": -14.1, "size_mb": 15.4}
