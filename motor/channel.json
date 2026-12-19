@@ -106,7 +106,33 @@
       },
       "cat": {
         "name": "Mr. Whiskers"
+      },
+      "cop": {
+        "name": "Officer Bandit",
+        "voice": "Alnilam",
+        "style": "Small-town cop raccoon, slow and overly official, says everything like a police report."
+      },
+      "boss": {
+        "name": "Mr. Whiskerton",
+        "voice": "Charon",
+        "style": "Corporate boss raccoon, smooth and condescending, buzzwords, never says anything directly."
+      },
+      "doctor": {
+        "name": "Dr. Ringtail",
+        "voice": "Kore",
+        "style": "Tired ER doctor raccoon, dry and blunt, delivers absurd news like routine."
+      },
+      "cashier": {
+        "name": "Tasha",
+        "voice": "Despina",
+        "style": "Unbothered cashier raccoon at the end of a double shift, deadpan and quick."
+      },
+      "grandma": {
+        "name": "Granny Paws",
+        "voice": "Gacrux",
+        "style": "Sweet Southern grandma raccoon with savage one-liners, slow warm drawl."
       }
-    }
+    },
+    "cast_note": "Reparto nuevo (19-12-2026): policía, jefe, doctora, cajera y abuela (mapaches). NO se usan hasta que Luis apruebe aspecto y voces (humor.cast_approved)."
   }
 }
