@@ -38,6 +38,55 @@ const Achievement: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
     <text x={-290} y={34} fontFamily="Montserrat" fontWeight={900} fontSize={38} fill="#fff">{text.toUpperCase().slice(0, 30)}</text>
   </g></svg>;
 };
+/** Sello de goma que cae de golpe (`"stamp": "DENIED"`): rojo (verde si es APPROVED/PASSED/OK), tinta irregular, rebote. */
+const Stamp: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
+  const u = clamp((bt - 0.15) / 0.16), sc = u < 1 ? 2.6 - 1.6 * EASE.inOut(u) : 1 + 0.08 * Math.exp(-(bt - 0.31) * 9) * Math.cos((bt - 0.31) * 40);
+  const ok = /approv|pass|ok|accept|hired|winner|legal/i.test(text), col = ok ? "#1f9a46" : "#d6262e", tx = text.toUpperCase().slice(0, 14);
+  const w = Math.max(360, tx.length * 62 + 90);
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},1370) rotate(-12) scale(${sc})`} opacity={bt < 0.15 ? 0 : Math.min(1, u * 3) * 0.9}>
+    <rect x={-w / 2} y={-95} width={w} height={190} rx={22} fill="none" stroke={col} strokeWidth={16} strokeDasharray="70 6 40 5 90 7" />
+    <rect x={-w / 2 + 20} y={-75} width={w - 40} height={150} rx={12} fill="none" stroke={col} strokeWidth={5} />
+    <text y={42} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={118} letterSpacing={6} fill={col}>{tx}</text>
+    {[...Array(9)].map((_, i) => <circle key={i} cx={(((i * 97) % 100) / 100 - 0.5) * w} cy={((i * 53) % 160) - 80} r={4 + (i % 3) * 3} fill="#fff" opacity={0.55} />)}
+  </g></svg>;
+};
+/** Reseña de estrellas (`"rating": {"stars": 1, "text": "WORST NAP EVER"}`): tarjeta que entra por la derecha, estrellas que se llenan una a una. */
+const Rating: React.FC<{ stars: number; text?: string; bt: number }> = ({ stars, text, bt }) => {
+  const k = EASE.out(clamp((bt - 0.05) / 0.25)) * (1 - EASE.inOut(clamp((bt - 2.6) / 0.3)));
+  const star = (cx: number, on: boolean, j: number) => { const pop = 1 + 0.35 * Math.exp(-Math.max(0, bt - 0.35 - j * 0.18) * 10) * (bt >= 0.35 + j * 0.18 ? 1 : 0);
+    const pts = [...Array(10)].map((_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 19 : 44; return `${Math.cos(a) * r},${Math.sin(a) * r}`; }).join(" ");
+    return <polygon key={j} points={pts} transform={`translate(${cx},-20) scale(${on && bt >= 0.35 + j * 0.18 ? pop : 1})`} fill={on && bt >= 0.35 + j * 0.18 ? "#ffc21a" : "#d9d4c8"} stroke="#1d1d22" strokeWidth={4} />; };
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2 + 700 * (1 - k)},1360) rotate(-3) scale(0.92)`}>
+    <rect x={-290} y={-90} width={580} height={text ? 210 : 150} rx={26} fill="#fff" stroke="#1d1d22" strokeWidth={6} />
+    {[0, 1, 2, 3, 4].map((j) => star(-200 + j * 100, j < stars, j))}
+    {text ? <text y={78} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={40} fill="#1d1d22">“{text.toUpperCase().slice(0, 22)}”</text> : null}
+  </g></svg>;
+};
+/** Chat de directo (`"chat": ["W EARL", "ratio", "bro is cooked"]`): panel con LIVE y mensajes que suben cada 0,35 s con nombres inventados. */
+const LiveChat: React.FC<{ msgs: string[]; bt: number }> = ({ msgs, bt }) => {
+  const NAMES = ["xXgamerXx", "taco_luvr", "mom_of_3", "chad99", "bigdawg", "kevin", "user8812", "nana_rose"], COLS = ["#ff5b5b", "#4fb3ff", "#ffc21a", "#5be07a", "#c77dff", "#ff8a3d"];
+  const ms = msgs.slice(0, 6), n = Math.min(ms.length, Math.floor(Math.max(0, bt - 0.15) / 0.35) + (bt >= 0.15 ? 1 : 0)), k = EASE.out(clamp(bt / 0.2));
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${16 - 300 * (1 - k)},1010) scale(0.68)`}>
+    <rect x={0} y={0} width={470} height={470} rx={20} fill="#111" opacity={0.78} />
+    <rect x={22} y={20} width={96} height={42} rx={8} fill="#e8202c" /><text x={70} y={52} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={28} fill="#fff">LIVE</text>
+    <text x={136} y={52} fontFamily="Montserrat" fontWeight={700} fontSize={26} fill="#bbb">👁 {(12400 + Math.floor(bt * 3100)).toLocaleString("en-US")}</text>
+    {ms.slice(Math.max(0, n - 5), n).map((m, i, arr) => { const j = ms.indexOf(m), y = 450 - (arr.length - 1 - i) * 74, fresh = clamp((bt - 0.15 - j * 0.35) / 0.15);
+      return <g key={j} opacity={fresh} transform={`translate(0,${(1 - fresh) * 30})`}>
+        <text x={24} y={y - 26} fontFamily="Montserrat" fontWeight={900} fontSize={26} fill={COLS[j % COLS.length]}>{NAMES[(j * 3 + msgs.length) % NAMES.length]}</text>
+        <text x={24} y={y + 6} fontFamily="Montserrat" fontWeight={700} fontSize={32} fill="#fff">{String(m).slice(0, 22)}</text></g>; })}
+  </g></svg>;
+};
+/** Barra de carga (`"loading": "BRAIN"`): «LOADING BRAIN…» sube a 99 %, se atasca, parpadea y sale «ERROR». */
+const Loading: React.FC<{ what: string; bt: number }> = ({ what, bt }) => {
+  const pct = Math.min(99, Math.floor(99 * EASE.out(clamp((bt - 0.1) / 1.1)))), err = bt > 1.7, blink = err && Math.floor(bt * 8) % 2 === 0;
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},1440)`} opacity={EASE.out(clamp(bt / 0.15))}>
+    <rect x={-430} y={-110} width={860} height={200} rx={20} fill="#1d1d22" opacity={0.9} stroke={err ? "#e8202c" : "#fff"} strokeWidth={5} />
+    <text x={-390} y={-48} fontFamily="monospace" fontWeight={900} fontSize={40} fill={err ? "#ff5b5b" : "#fff"}>{err ? `ERROR: ${what.toUpperCase().slice(0, 18)} NOT FOUND` : `LOADING ${what.toUpperCase().slice(0, 18)}...`}</text>
+    <rect x={-390} y={-10} width={780} height={60} rx={8} fill="#333" />
+    <rect x={-384} y={-4} width={768 * pct / 100} height={48} rx={6} fill={err ? (blink ? "#e8202c" : "#7a1016") : "#3ad06a"} />
+    <text x={0} y={36} textAnchor="middle" fontFamily="monospace" fontWeight={900} fontSize={38} fill="#fff">{pct}%</text>
+  </g></svg>;
+};
 /** Ticket de compra que sale de la impresora línea a línea (`"receipt": [["PRETZEL", "$9"], ["TOTAL", "$84"]]`). */
 const Receipt: React.FC<{ items: [string, string][]; bt: number }> = ({ items, bt }) => {
   const its = items.slice(0, 5), shown = Math.min(its.length, Math.floor(bt / 0.3) + 1), h = 140 + shown * 70;
@@ -1154,6 +1203,10 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     {in3d && (cur.b as { news?: string }).news ? <Newspaper text={(cur.b as { news?: string }).news!} bt={bt} /> : null}
     {in3d && (cur.b as { achievement?: string }).achievement ? <Achievement text={(cur.b as { achievement?: string }).achievement!} bt={bt} /> : null}
     {in3d && (cur.b as { receipt?: [string, string][] }).receipt ? <Receipt items={(cur.b as { receipt?: [string, string][] }).receipt!} bt={bt} /> : null}
+    {in3d && (cur.b as { stamp?: string }).stamp && bt >= 0.15 ? <Stamp text={(cur.b as { stamp?: string }).stamp!} bt={bt} /> : null}
+    {in3d && (cur.b as { rating?: { stars: number; text?: string } }).rating ? <Rating stars={(cur.b as { rating?: { stars: number } }).rating!.stars} text={(cur.b as { rating?: { text?: string } }).rating!.text} bt={bt} /> : null}
+    {in3d && (cur.b as { chat?: string[] }).chat ? <LiveChat msgs={(cur.b as { chat?: string[] }).chat!} bt={bt} /> : null}
+    {in3d && (cur.b as { loading?: string }).loading ? <Loading what={(cur.b as { loading?: string }).loading!} bt={bt} /> : null}
     {in3d && (cur.b as { travel?: string[] }).travel ? <TravelMap stops={(cur.b as { travel?: string[] }).travel!} bt={bt} /> : null}
     {in3d && hero && (cur.b as { panels?: number }).panels ? [1, 2].slice(0, Math.min(2, ((cur.b as { panels?: number }).panels ?? 1) - 1)).map((j) => {   // viñetas de cómic (19-12-2026)
       const bx = j === 1 ? { x: 36, r: -2.5 } : { x: 556, r: 2.5 }, w = 488, h = 520, kk = EASE.out(clamp((bt - 0.12 * j) / 0.22)), sc = 0.6;

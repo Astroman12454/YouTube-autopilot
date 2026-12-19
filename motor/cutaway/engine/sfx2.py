@@ -358,6 +358,19 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
                 place(chiptune("extra_life", sd0 + 51), at + 0.1, 0.3)
             for j in range(min(5, len(b.get("receipt") or []))):   # impresora del ticket
                 place(S.click(sd0 + 52 + j), at + 0.3 * j, 0.3)
+            if b.get("stamp"):   # sello que cae: silbido corto y golpe seco
+                place(_fade(S.whoosh(sd0 + 60, 0.15)), at + 0.02, 0.3); place(S.hit(sd0 + 60), at + 0.31, 0.6)
+            if b.get("rating"):
+                for j in range(int((b["rating"] or {}).get("stars") or 0)):
+                    place(S.ping(sd0 + 61 + j) * 0.4, at + 0.35 + 0.18 * j, 0.3)
+                if not (b["rating"] or {}).get("stars"):
+                    place(chiptune("game_over", sd0 + 61), at + 0.4, 0.3)
+            for j in range(min(6, len(b.get("chat") or []))):   # «pop» de cada mensaje
+                place(S.click(sd0 + 66 + j) * 0.7, at + 0.15 + 0.35 * j, 0.3)
+            if b.get("loading"):
+                for j in range(6):
+                    place(S.click(sd0 + 72 + j) * 0.5, at + 0.1 + 0.18 * j, 0.25)
+                place(chiptune("game_over", sd0 + 72), at + 1.7, 0.3)
             if b.get("travel"):
                 place(_fade(S.whoosh(sd0 + 58, 1.2)), at + 0.2, 0.3)
             if b.get("crack_screen"):   # cristal que se raja

@@ -1074,6 +1074,17 @@ def _look_rules(ep: dict, errs: list[str]) -> None:
                 errs.append(f"{where}: news es el titular del periódico que entra girando (3–40 letras), solo 3D")
             if b.get("achievement") is not None and (not isinstance(b["achievement"], str) or not 3 <= len(b["achievement"]) <= 30 or not in3d):
                 errs.append(f"{where}: achievement es el logro desbloqueado (3–30 letras), solo 3D")
+            if b.get("stamp") is not None and (not isinstance(b["stamp"], str) or not 2 <= len(b["stamp"]) <= 14 or not in3d):
+                errs.append(f"{where}: stamp es el sello que cae de golpe (2–14 letras: DENIED, APPROVED…), solo 3D")
+            rt = b.get("rating")
+            if rt is not None and (not in3d or not isinstance(rt, dict) or not isinstance(rt.get("stars"), int) or not 0 <= rt["stars"] <= 5
+                                   or (rt.get("text") is not None and (not isinstance(rt["text"], str) or len(rt["text"]) > 22))):
+                errs.append(f"{where}: rating = {{\"stars\": 0–5, \"text\": \"WORST NAP EVER\"}} (texto ≤ 22, opcional), solo 3D")
+            ch = b.get("chat")
+            if ch is not None and (not in3d or not isinstance(ch, list) or not 1 <= len(ch) <= 6 or any(not isinstance(m, str) or not 1 <= len(m) <= 22 for m in ch)):
+                errs.append(f"{where}: chat = 1–6 mensajes del directo (≤ 22 letras cada uno), solo 3D")
+            if b.get("loading") is not None and (not isinstance(b["loading"], str) or not 2 <= len(b["loading"]) <= 18 or not in3d):
+                errs.append(f"{where}: loading es lo que «carga» hasta dar ERROR (2–18 letras: BRAIN, PATIENCE…), solo 3D")
             rc = b.get("receipt")
             if rc is not None and (not in3d or not isinstance(rc, list) or not 1 <= len(rc) <= 5 or any(not isinstance(x, list) or len(x) != 2 for x in rc)):
                 errs.append(f"{where}: receipt = 1–5 líneas [[\"PRETZEL\", \"$9\"], [\"TOTAL\", \"$84\"]], solo 3D")

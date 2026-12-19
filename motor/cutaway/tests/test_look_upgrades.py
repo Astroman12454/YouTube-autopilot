@@ -198,3 +198,14 @@ def test_hats():
     assert "hatPass(e3.root" in (SRC / "Toon3D.tsx").read_text() and "function headBox" in cart
     e = lambda ep: (lambda errs: (V._look_rules(ep, errs), errs)[1])([])
     assert e(_ep({}, {"hat": "cowboy"})) == [] and e(_ep({}, {"hat": "sombrero"}))
+
+
+def test_tenth_batch_overlays():
+    info = (SRC / "InfoScene.tsx").read_text()
+    for k in ("Stamp", "Rating", "LiveChat", "Loading"):
+        assert f"const {k}: React.FC" in info, k
+    e = lambda ep: (lambda errs: (V._look_rules(ep, errs), errs)[1])([])
+    assert e(_ep({"stamp": "DENIED"})) == [] and e(_ep({"stamp": "x" * 20}))
+    assert e(_ep({"rating": {"stars": 1, "text": "WORST NAP EVER"}})) == [] and e(_ep({"rating": {"stars": 7}}))
+    assert e(_ep({"chat": ["W EARL", "ratio"]})) == [] and e(_ep({"chat": []}))
+    assert e(_ep({"loading": "BRAIN"})) == [] and e(_ep({"loading": 3}))
