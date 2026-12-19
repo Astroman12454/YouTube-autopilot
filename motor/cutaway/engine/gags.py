@@ -25,6 +25,11 @@ RULES: list[tuple[str, str, object]] = [
     (r"\bsquash(ed|es)?\b|\bflattened\b|\bsteamroll\w*", "take", "flat"),
     (r"\bfurious\b|\blivid\b|\bsteaming\b", "take", "steam"),
     (r"\bspeechless\b|\bjaw drops?\b", "take", "jaw_drop"),
+    (r"\bfireworks?\b|\bnew year'?s eve\b", "fx", "fireworks"),
+    (r"\bmakes? it rain\b|\bdrowning in (cash|money)\b|\bthrows? money\b", "fx", "cash"),
+    (r"\blottery\b", "take", "money_eyes"),
+    (r"\bshrinks?\b|\bshrunk\b|\bthe size of a\b", "take", "tiny"),
+    (r"\bbursts? into flames\b|\bon fire\b|\bburnt to a crisp\b", "take", "burnt"),
     (r"\bdream(s|ing|ed|t)?\b", "dream", True),
     (r"\bflashback\b|\bback in 19[0-6]\d\b|\bin 18\d\d\b|\bin 19[0-4]\d\b", "grade", "oldfilm"),
 ]

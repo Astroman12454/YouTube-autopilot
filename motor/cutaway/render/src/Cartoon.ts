@@ -522,3 +522,31 @@ export function buildCostumes(scene: THREE.Scene, root: THREE.Object3D) {
       devil.visible = on("devil") && !!hp; if (devil.visible && hp) { devil.position.set(hp.x, hp.y - 0.05, hp.z); horns.forEach((h, i) => { h.position.set((i ? 1 : -1) * 0.2, 0.08 * popScale(bt), 0.04); h.scale.setScalar(Math.max(0.01, popScale(bt))); }); tail.position.set(0, -0.95, -0.32); tail.rotation.set(0, 0, Math.PI * 0.6 + 0.25 * Math.sin(t * 3)); tip.position.set(-0.22, -0.72 + 0.05 * Math.sin(t * 3), -0.32); }
     } };
 }
+
+// ======================= Séptima tanda (Luis, 19-12-2026 20:21: «sigue mejorando todo lo que puedas») =======================
+/** Pájaros que cruzan el cielo en V aleteando (exteriores de día; solos). */
+export function buildBirds(scene: THREE.Scene) {
+  const g = new THREE.Group(); g.visible = false; g.userData.air = true; scene.add(g);
+  const m = toon(0x2a2a30);
+  const birds = [...Array(5)].map(() => { const b = new THREE.Group(); [-1, 1].forEach((sd) => { const w = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.04, 0.16), m); w.position.x = sd * 0.27; const p = new THREE.Group(); p.add(w); p.userData.sd = sd; b.add(p); }); g.add(b); return b; });
+  return { update(on: boolean, c: THREE.Camera, t: number) {
+    g.visible = on; if (!on) return;
+    const f = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion); f.y = 0; f.normalize(); const r = new THREE.Vector3(-f.z, 0, f.x);
+    const u = ((t * 0.09) % 1.4) - 0.2, base = c.position.clone().addScaledVector(f, 34).addScaledVector(r, -30 + 60 * u); base.y = 13 + 1.5 * Math.sin(t * 0.3);
+    birds.forEach((b, i) => { const row = Math.ceil(i / 2), sd = i % 2 ? 1 : -1; b.position.copy(base).addScaledVector(r, -row * 1.6).addScaledVector(f, sd * row * 1.3); b.position.y += 0.2 * Math.sin(t * 2 + i);
+      b.rotation.y = Math.atan2(r.x, r.z); b.children.forEach((p) => { p.rotation.z = (p.userData.sd as number) * 0.6 * Math.sin(t * 9 + i); }); });
+  } };
+}
+
+/** Polvo de los pasos: una nubecita en cada pisada al andar o correr, que se queda atrás y se deshace. */
+export function buildStepDust(scene: THREE.Scene) {
+  const m = toon(0xd8d0c0); const puffs = [...Array(4)].map(() => { const b = ball(0.07, m); b.visible = false; b.userData.air = true; scene.add(b); return b; });
+  return { update(on: boolean, X: number, Z: number, heading: number, run: boolean, t: number) {
+    const p = run ? 0.16 : 0.3, v = run ? 3.4 : 1.3;
+    puffs.forEach((b, i) => { b.visible = on; if (!on) return; const tk = Math.floor(t / p) * p - i * p, age = t - tk, life = 0.5;
+      if (age > life) { b.visible = false; return; }
+      const side = Math.round(tk / p) % 2 ? 0.1 : -0.1;
+      b.position.set(X - Math.sin(heading) * v * age + Math.cos(heading) * side, 0.06 + 0.12 * age, Z - Math.cos(heading) * v * age - Math.sin(heading) * side);
+      b.scale.setScalar((0.6 + 2.2 * age / life) * (1 - age / life)); });
+  } };
+}

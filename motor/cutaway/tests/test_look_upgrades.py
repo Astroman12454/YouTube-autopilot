@@ -161,3 +161,25 @@ def test_auto_gags():
     assert gags.apply({"format": "humor", "auto_gags": False}, [sc("it explodes")]) == 0
     many = [sc("it explodes") for _ in range(6)]
     assert gags.apply(ep, many) == gags.MAX_PER_VIDEO
+
+
+def test_beat_objects_are_removed():
+    """Lo que monta un beat (vehículo, tarta, explosión, clones…) se quita al pasar al beat siguiente de la misma escena (19-12-2026)."""
+    toon = (SRC / "Toon3D.tsx").read_text()
+    for n in ("fireworks", "boom", "zap", "stream", "clones", "smashObj", "ride"):
+        assert f"const {n} = useMemo(() => owned(b.s," in toon, n
+    assert "[fireworks, boom, zap, stream, clones, smashObj, ride].forEach((o) => drop_(o))" in toon
+
+
+def test_gags_drive_cover():
+    from cutaway.engine.timeline import _punch
+    plain = {"graphic": {"type": "mascot", "pose": "stand"}}
+    assert _punch({"fx": "boom", **plain}) > _punch(plain)
+    assert _punch({"graphic": {"type": "mascot", "pose": "stand", "take": "eyes_pop"}}) > _punch(plain)
+
+
+def test_seventh_batch():
+    cart = (SRC / "Cartoon.ts").read_text()
+    assert "export function buildBirds" in cart and "export function buildStepDust" in cart
+    toon = (SRC / "Toon3D.tsx").read_text()
+    assert "birds.update(" in toon and "stepDust.update(" in toon and "flareLight()" in toon

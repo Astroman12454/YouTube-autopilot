@@ -95,7 +95,19 @@ def _punch(b: dict) -> int:
     hs = [x for x in (g if isinstance(g, list) else [g] if isinstance(g, dict) else []) if isinstance(x, dict) and x.get("type") == "mascot"]
     h = hs[0] if hs else {}
     return (4 if b.get("drop") else 0) + (4 if b.get("stage") else 0) + (3 if h.get("pose") in ("fall", "jump", "dance") else 0) \
-        + (2 if h.get("mood") in ("shock", "scared", "angry", "evil", "love") else 0) + (1 if b.get("lights") == "party" or b.get("weather") else 0)
+        + (2 if h.get("mood") in ("shock", "scared", "angry", "evil", "love") else 0) + (1 if b.get("lights") == "party" or b.get("weather") else 0) \
+        + _gag_punch(b, h)
+
+
+# Los gags de dibujos (19-12-2026) también cuentan para la portada y el avance: son lo más llamativo del vídeo
+GAG_TAKE = {"eyes_pop": 5, "jaw_drop": 5, "heart_eyes": 4, "money_eyes": 4, "bighead": 5, "frozen": 5, "soul": 5, "float": 4, "flat": 4,
+            "steam": 3, "angel": 3, "devil": 3, "burnt": 3, "tiny": 3}
+GAG_FX = {"boom": 6, "clones": 6, "zap": 5, "fireworks": 3, "cash": 2, "hearts": 2}
+
+
+def _gag_punch(b: dict, h: dict) -> int:
+    return GAG_TAKE.get(str(h.get("take")), 0) + GAG_FX.get(str(b.get("fx")), 0) + (4 if b.get("smash") else 0) + (3 if h.get("ride") else 0) \
+        + (2 if b.get("slowmo") else 0) + (2 if b.get("panels") else 0) + (2 if b.get("spotlight") else 0) + (2 if h.get("pov") else 0)
 
 
 def teaser(scenes: list[dict], fps: int) -> dict:
