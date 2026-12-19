@@ -787,6 +787,33 @@
       "prueba": true,
       "status": "not_published",
       "note": "Prueba no publicada: revisión visual: In scene 4, 'The manager approached Rocco like a final boss', the manager character is not visible in the corresponding frames (6 and 7), even though the setting is shown in third-person. · (revisado por gemini/gemini-3-flash-preview)"
+    },
+    {
+      "id": "2026-12-19-checkout-swat-r2-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 50507640139,
+      "render": {
+        "qa": "passed",
+        "duration_s": 16.53,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 83.3
+      },
+      "scheduled_at": null,
+      "published": {
+        "mode": "now",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": null,
+        "publish_run": 50507640139
+      },
+      "note": "Producción automática (GitHub) 17:00. QA superado (16.53 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ]
 }
