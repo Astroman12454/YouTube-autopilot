@@ -688,6 +688,33 @@
           "youtube": "https://www.youtube.com/shorts/rxcKcm4_Z9o"
         }
       }
+    },
+    {
+      "id": "2026-12-19-checkout-king-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 50478199202,
+      "render": {
+        "qa": "passed",
+        "duration_s": 17.97,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 100.0
+      },
+      "scheduled_at": "2026-12-19T13:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-19T11:58:08.000Z",
+        "publish_run": 50478199202
+      },
+      "note": "Producción automática (GitHub) 13:00. QA superado (17.97 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ]
 }
