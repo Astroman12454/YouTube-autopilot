@@ -19,7 +19,7 @@ const person3d = (gr: Record<string, unknown>[], bt: number) => {
   const g = gr.find((x) => x.type === "mascot" && !CAST2.includes(String(x.who)) && (x.look === "3d" || (x.who === "earl" && x.look !== "2d"))); if (!g) return null;   // Earl en 3D por defecto en escenarios 3D (Luis, 11-12-2026)
   const mv = g.move as [number, number] | undefined, md = (g.move_s as number) ?? 1.6, k = Math.min(1, Math.max(0, bt / md));
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2) : ((g.x as number) ?? 0.5);
-  return { fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? (g.pose === "drink" ? "water" : undefined), bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
+  return { fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? ({ drink: "water", eat: "burger", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
     path: g.path as [number, number][] | undefined, dur: g.move_s as number | undefined, fixed: !!mv };
 };
 // personaje secundario (cast: secondary, 14-12-2026): gráfico mascota con who "secondary", siempre en 3D

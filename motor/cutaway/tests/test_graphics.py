@@ -99,3 +99,15 @@ def test_cartoon_motion_layer():
     assert "export function spring(bt: number)" in code and "if (done) hero = { ...hero, bt: person.bt - trav.tArrive, from:" in code
     info = open("cutaway/render/src/InfoScene.tsx").read()
     assert 'from: (prv ? person3d(prv.gr, 0)?.pose : undefined) ?? "stand"' in info
+
+
+def test_new_poses_match_engine_and_render():
+    """19-12-2026: 22 movimientos nuevos (los que pedían los guiones del canal y en 3D salían «de pie»)."""
+    import re
+    from cutaway.engine import validate
+    code = open("cutaway/render/src/Toon3D.tsx").read()
+    ts = re.search(r"export const POSES_3D = \[(.*?)\] as const;", code, re.S).group(1)
+    assert tuple(re.findall(r'"(\w+)"', ts)) == validate.POSES_3D
+    for p in ("flex", "scream", "salute", "hang", "hide", "bow", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write", "pull", "eat"):
+        assert f"{p}:" in code or f'case "{p}"' in code, p
+    assert 'dead: "lie"' in code and 'struggle: "pull"' in code

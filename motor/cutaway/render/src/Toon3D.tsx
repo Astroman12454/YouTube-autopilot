@@ -2638,18 +2638,52 @@ const RIG: Record<string, [number, number, number, number, number, number]> = { 
   jump: [165, 10, 165, 10, -8, 0], fall: [125, 40, 125, 40, 12, 0], dance: [135, 95, 40, 70, -10, 0],
   panic: [150, 30, 150, 30, 0, 6], cheer: [165, 10, 165, 10, -8, 0], facepalm: [10, 15, 120, 130, 14, 0], cross_arms: [60, 120, 60, 120, 0, 0], wave: [8, 10, 150, -40, 0, 0],
   kneel: [10, 20, 75, 25, 10, 0],   // de rodilla (pedida): el brazo derecho adelante con el anillo
+  // movimientos nuevos (19-12-2026, Luis: «mira el canal, haz la lista de los que faltan y añádelos»)
+  flex: [95, 120, 95, 120, -4, 0], scream: [125, 20, 125, 20, -20, 0], salute: [8, 10, 72, 165, -4, 0], stretch: [170, 5, 170, 5, -12, 0],
+  hang: [172, 0, 172, 0, -6, 0], hide: [150, 110, 150, 110, 12, 0], bow: [20, 30, 30, 80, 14, 0], kiss: [15, 40, 15, 40, -6, 0],
+  sneak: [70, 100, 70, 100, 6, 0], spin: [100, 10, 100, 10, 0, 0], lie: [30, 10, 30, 10, 0, 0], shiver: [12, 10, 12, 10, 6, 0],
+  punch: [8, 10, 8, 10, -4, 0], hug: [8, 10, 8, 10, -4, 0], phone: [8, 10, 8, 10, 10, 0], cover: [8, 10, 8, 10, 12, 0], clap: [8, 10, 8, 10, -4, 0],
+  give: [8, 10, 8, 10, -2, 0], grab: [8, 10, 8, 10, -4, 0], write: [8, 10, 8, 10, 10, 0], pull: [8, 10, 8, 10, -6, 0], eat: [8, 10, 8, 10, 0, 0],
 };
 /** Poses de cuerpo entero de dibujos animados (18-12-2026): `jump` (salto con impulso, en bucle de 1 s), `fall` (resbalón: cae de lado
  *  y patalea en el suelo) y `dance` (baile de celebración). Las usan todos los humanos 3D (Earl, Rocco, Gary, la familia); los brazos
  *  salen de RIG y aquí se mueven el cuerpo y las piernas. Con cualquier otra pose deja el cuerpo derecho. */
-export const BIG_POSES = ["jump", "fall", "dance", "sit", "stand_up", "drink", "open_door", "kneel"] as const;
+export const BIG_POSES = ["jump", "fall", "dance", "sit", "stand_up", "drink", "open_door", "kneel",
+  "lie", "hang", "hide", "sneak", "spin", "bow", "kiss", "pull", "shiver", "scream", "stretch", "flex", "punch"] as const;
+/** Nombres que ya usan los guiones del canal (2D) y que en 3D eran «de pie»: ahora tienen su movimiento. */
+export const POSE_ALIAS: Record<string, string> = { dead: "lie", faint: "lie", sleep: "lie", struggle: "pull", shock: "recoil", call: "phone",
+  pay: "give", sign: "write", yawn: "stretch", duck: "hide", tiptoe: "sneak", twirl: "spin", hold: "give", steal: "grab", cold: "shiver" };
+export const POSES_3D = ["stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
+  "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch", "hang", "hide",
+  "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write", "pull", "eat"] as const;
 /** Acciones de la vida diaria (19-12-2026, Luis: «que puedan estar sentados, que se levanten, abrir una puerta, beber agua…»).
  *  `sit` (sentado en una silla que aparece debajo: nunca flota), `stand_up` (se levanta de la silla en 0,7 s), `drink` (se lleva la
  *  botella o el vaso a la boca, echa la cabeza atrás y baja; en bucle de 2,2 s) y `open_door` (alarga el brazo y empuja la puerta del
  *  beat `door`). Brazos y cabeza salen de aquí; piernas y cuerpo, de bigPose. */
 type ArmPair = { sh: THREE.Object3D; el: THREE.Object3D };
 /** Lo que el plano frontal de RIG no puede: llevar la mano hacia delante (a la boca, al pomo, a las rodillas). */
-export function actArms(p: { pose: string; bt: number }, LA: ArmPair, RA: ArmPair) {
+export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPair) {
+  const p = POSE_ALIAS[p0.pose] ? { ...p0, pose: POSE_ALIAS[p0.pose] } : p0;
+  const e = spring(Math.max(0, p.bt) + 0.06), bt = Math.max(0, p.bt), both = (f: (A: ArmPair, s: number) => void) => { f(LA, -1); f(RA, 1); };
+  switch (p.pose) {   // movimientos con los brazos hacia delante (19-12-2026)
+    case "punch": { const c = (bt * 3.2) % 1, jab = c < 0.25 ? c / 0.25 : 1 - (c - 0.25) / 0.75;
+      RA.sh.rotation.set(-1.5 * e, 0, 0.05); RA.el.rotation.set(-(1 - jab) * 1.7 * e, 0, 0); LA.sh.rotation.set(-0.95 * e, 0, -0.18); LA.el.rotation.set(-1.9 * e, 0, 0); return; }
+    case "hug": both((A, s) => { A.sh.rotation.set(-1.2 * e, 0, s * 0.42 * e); A.el.rotation.set(-0.55 * e, 0, -s * 0.6 * e); }); return;
+    case "eat": { const u = (bt % 1.6) / 1.6, up = u < 0.25 ? u / 0.25 : u < 0.55 ? 1 : u < 0.75 ? 1 - (u - 0.55) / 0.2 : 0;
+      RA.sh.rotation.set(-1.0 * up - 0.2, 0, 0.2); RA.el.rotation.set(-1.9 * up - 0.2, 0, -0.2 * up); return; }
+    case "give": RA.sh.rotation.set(-1.45 * e, 0, 0.1); RA.el.rotation.set(-0.15 * e, 0, 0); return;
+    case "grab": { const c = (bt * 1.4) % 1, r = c < 0.3 ? c / 0.3 : 1 - (c - 0.3) / 0.7;
+      RA.sh.rotation.set(-1.55 * r * e - 0.1, 0, 0.12); RA.el.rotation.set(-(1 - r) * 1.3, 0, 0); return; }
+    case "write": RA.sh.rotation.set(-0.95 * e, 0, 0.12); RA.el.rotation.set(-1.15 * e + 0.09 * Math.sin(bt * 18), 0, 0.06 * Math.sin(bt * 11));
+      LA.sh.rotation.set(-0.8 * e, 0, -0.1); LA.el.rotation.set(-1.3 * e, 0, 0); return;
+    // como «beber» (probado): la mano a la cara por delante
+    case "phone": RA.sh.rotation.set(-1.0 * e - 0.1, 0, 0.42 * e); RA.el.rotation.set(-2.05 * e, 0, -0.35 * e); return;
+    case "cover": both((A, s) => { A.sh.rotation.set(-1.05 * e - 0.1, 0, s * 0.22 * e); A.el.rotation.set(-1.95 * e, 0, -s * 0.32 * e); }); return;
+    case "clap": { const k = Math.abs(Math.sin(bt * 11)); both((A, s) => { A.sh.rotation.set(-1.0 * e, 0, s * (0.12 + 0.18 * k) * e); A.el.rotation.set(-1.0 * e, 0, -s * (0.55 - 0.25 * k) * e); }); return; }
+    case "shiver": both((A, s) => { A.sh.rotation.set(-0.75 * e, 0, s * 0.1); A.el.rotation.set(-1.7 * e, 0, -s * 0.75 * e); }); return;
+    case "pull": both((A, s) => { A.sh.rotation.set(-1.25 * e, 0, s * 0.1); A.el.rotation.set(-0.25 * e, 0, 0); }); return;
+    case "lie": both((A, s) => { A.sh.rotation.set(0.2, 0, s * 0.5); A.el.rotation.set(0, 0, 0); }); return;
+  }
   if (p.pose === "drink") {
     const u = (Math.max(0, p.bt) % 2.2) / 2.2, up = u < 0.22 ? u / 0.22 : u < 0.68 ? 1 : u < 0.9 ? 1 - (u - 0.68) / 0.22 : 0, e = up * up * (3 - 2 * up);
     RA.sh.rotation.set(-1.05 * e - 0.15, 0, 0.18 + 0.1 * e); RA.el.rotation.set(-1.85 * e - 0.2, 0, -0.25 * e);
@@ -2701,8 +2735,9 @@ export function settle(p: { pose: string; bt: number; fx?: number; from?: string
     body.position.y -= 0.03 * a;
   }
 }
-function rigBase(p: { pose: string; bt: number }, t: number): [number, number, number, number, number, number] {
+function rigBase(p0: { pose: string; bt: number }, t: number): [number, number, number, number, number, number] {
   void t;
+  const p = POSE_ALIAS[p0.pose] ? { ...p0, pose: POSE_ALIAS[p0.pose] } : p0;
   if (p.pose === "sit") return [18, 62, 18, 62, 0, 0];
   if (p.pose === "stand_up") { const e = Math.min(1, Math.max(0, p.bt / 0.7)); return [18 - 10 * e, 62 - 52 * e, 18 - 10 * e, 62 - 52 * e, 0, 0]; }
   if (p.pose === "drink") {
@@ -2714,8 +2749,31 @@ function rigBase(p: { pose: string; bt: number }, t: number): [number, number, n
 }
 type Leg = { hip: THREE.Object3D; knee: THREE.Object3D };
 export const SIT_DROP = 0.3;   // cuánto baja la cadera al sentarse (medidas de los personajes antes de escalarlos a 1,8 m)
-function bigPose(pose: string, bt: number, t: number, body: THREE.Object3D, torso: THREE.Object3D, L: Leg, R: Leg, X = 0) {
+function bigPose(pose0: string, bt: number, t: number, body: THREE.Object3D, torso: THREE.Object3D, L: Leg, R: Leg, X = 0) {
   body.rotation.x = 0; body.rotation.z = 0; torso.rotation.y = 0;
+  const pose = POSE_ALIAS[pose0] ?? pose0, e = spring(Math.max(0, bt) + 0.06), ez = Math.min(1, Math.max(0, bt / 0.35));
+  switch (pose) {   // cuerpo y piernas de los movimientos nuevos (19-12-2026)
+    case "lie": {   // tumbado boca arriba (desmayarse, dormir, «muerto»): cae hacia atrás y respira
+      const k = ez * ez * (3 - 2 * ez); body.rotation.x = -1.5 * k; body.position.y = 0.17 * k + 0.004 * Math.sin(t * 2); L.hip.rotation.x = R.hip.rotation.x = -0.05 * k; return; }
+    case "hang": body.position.y = 0.22 * e + 0.02 * Math.sin(t * 1.9); body.rotation.z = 0.07 * Math.sin(t * 1.9);
+      L.hip.rotation.x = 0.18 * Math.sin(t * 1.9 + 0.5); R.hip.rotation.x = 0.18 * Math.sin(t * 1.9 + 1.5); L.knee.rotation.x = R.knee.rotation.x = 0.25; return;
+    case "hide": body.position.y = -0.4 * e; L.hip.rotation.x = R.hip.rotation.x = -1.25 * e; L.knee.rotation.x = R.knee.rotation.x = 2.0 * e;
+      torso.rotation.x = 0.35 * e; body.position.x = 0.006 * Math.sin(t * 50); return;
+    case "sneak": { const c = Math.sin(t * 3.2); body.position.y = -0.07 + 0.02 * Math.abs(c); torso.rotation.x = 0.22;
+      L.hip.rotation.x = -0.35 - 0.45 * Math.max(0, c); R.hip.rotation.x = -0.35 - 0.45 * Math.max(0, -c); L.knee.rotation.x = 0.55 + 0.6 * Math.max(0, c); R.knee.rotation.x = 0.55 + 0.6 * Math.max(0, -c); return; }
+    case "spin": body.rotation.y += Math.max(0, bt) * 9; body.position.y = 0.03 * Math.abs(Math.sin(t * 9)); return;
+    case "bow": torso.rotation.x = 0.75 * e; return;
+    case "kiss": torso.rotation.x = 0.28 * e; body.position.y = 0.04 * e; return;
+    case "pull": body.rotation.y += -0.75 * e; body.rotation.x = -0.28 * e; body.position.x = 0.012 * Math.sin(t * 30); L.hip.rotation.x = -0.55 * e; L.knee.rotation.x = 0.3 * e; R.hip.rotation.x = 0.35 * e; return;
+    case "shiver": body.rotation.y += -0.35 * e; body.position.x = 0.009 * Math.sin(t * 55); torso.rotation.x = 0.1; L.knee.rotation.x = R.knee.rotation.x = 0.12; return;
+    case "scream": torso.rotation.x = -0.16 * e; body.position.y = bt < 0.25 ? 0.08 * Math.sin((bt / 0.25) * Math.PI) : 0; body.position.x = 0.005 * Math.sin(t * 40); return;
+    case "stretch": torso.rotation.x = -0.14 * e; body.position.y = 0.03 * e; return;
+    case "flex": body.position.y = 0.02 * Math.abs(Math.sin(t * 4)); torso.rotation.y = 0.12 * Math.sin(t * 2); return;
+    case "punch": { const c = (Math.max(0, bt) * 3.2) % 1, jab = c < 0.25 ? c / 0.25 : 1 - (c - 0.25) / 0.75; body.rotation.y += -0.8 * e; torso.rotation.y = -0.35 * jab; L.hip.rotation.x = -0.25; R.hip.rotation.x = 0.2; return; }
+    // brazos hacia delante: de frente no se leen (apuntan a la cámara) → el cuerpo se gira 3/4 y el gesto se ve de perfil
+    case "hug": case "give": case "grab": case "write": case "eat": body.rotation.y += -0.75 * e; return;
+    case "phone": case "clap": case "cover": body.rotation.y += -0.4 * e; return;
+  }
   if (pose === "jump") {
     const u = (bt % 1.0) / 1.0;
     if (u < 0.18) { const c = Math.sin((u / 0.18) * Math.PI); body.position.y = -0.07 * c; L.hip.rotation.x = R.hip.rotation.x = -0.45 * c; L.knee.rotation.x = R.knee.rotation.x = 0.9 * c; }
@@ -2747,7 +2805,7 @@ function bigPose(pose: string, bt: number, t: number, body: THREE.Object3D, tors
 // En un corte ya vemos la intención del gesto. Frenada suave sin depender del fotograma anterior.
 /** Objetos de mano comunes (18-12-2026) para Earl, Rocco y Gary: `prop` del gráfico mascota. Comida y cosas de la sátira de EE. UU.,
  *  a escala real (la mano mide ~15 cm) y hechos de piezas, como el resto. Cada personaje conserva además los suyos. */
-export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football"] as const;
+export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone"] as const;
 function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const g = (z = 0.08) => k.group(0, y, z, el);
   const burger = g(); [[0.085, 0.035, 0xd89a4a, 0.05], [0.09, 0.012, 0x6ac04a, 0.025], [0.09, 0.03, 0x6a3a1a, 0.0], [0.09, 0.008, 0xf2c84a, -0.02], [0.085, 0.03, 0xd89a4a, -0.04]]
@@ -2781,7 +2839,8 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const mic = g(0.08); mic.rotation.z = Math.PI; k.cyl(0.018, 0.014, 0.14, 0x1d1d22, 0, 0, 0, mic, 10); k.ball(0.036, 0x3a3a40, 0, 0.09, 0, mic);
   const ball = g(0.11); k.ball(0.12, 0xe8761a, 0, 0, 0, ball); [0, Math.PI / 2].forEach((r) => { const l = k.mesh(new THREE.TorusGeometry(0.121, 0.006, 6, 24), 0x1d1d22, 0, 0, 0, 0.002, ball); l.rotation.y = r; });
   const football = g(0.1); const fb = k.ball(0.1, 0x7a3e1a, 0, 0, 0, football); fb.scale.set(0.62, 1, 0.62); k.box(0.012, 0.09, 0.012, 0xffffff, 0, 0, 0.062, 0.002, football);
-  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football };
+  const smartphone = g(0.09); k.box(0.075, 0.15, 0.012, 0x1d1d22, 0, 0, 0.0, 0.01, smartphone); k.box(0.064, 0.13, 0.004, 0x5ac8fa, 0, 0, 0.008, 0.002, smartphone);
+  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone };
   Object.values(out).forEach((o) => { o.visible = false; o.scale.multiplyScalar(1.7); });   // tamaño de dibujo animado (a escala real no se leían en el móvil)
   return out;
 }

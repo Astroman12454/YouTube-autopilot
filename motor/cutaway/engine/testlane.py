@@ -373,6 +373,9 @@ Desde el fotograma 0, protagonista en plena acción absurda y titular head de 2�
 Primer beat sin insert ni whip. graphic de tipo mascot con pose activa (run, point, cheer) y mood expresivo
 (shock, scared, angry). Arranque hablado de 4–8 palabras. Cada escena con transition "auto" (el motor elige la transición según el movimiento: barrido, zoom, giro, franjas, glitch, iris, impacto).
 Cada beat cambia la composición al pronunciar una palabra clave ("on" literal y en orden desde el segundo beat).
+Poses del personaje (pose del gráfico mascota): {", ".join(POSES_3D)}; elige la que haga literalmente lo que dice la frase (llama → phone,
+paga → give, firma → write, se desmaya/duerme → lie, se esconde → hide, abraza → hug, besa → kiss, grita → scream, tiene frío → shiver,
+roba → grab, tira de algo → pull, come → eat, saluda militar → salute, presume → flex, aplaude → clap, de puntillas → sneak).
 Unas 6 palabras por beat como máximo. Usa solo escenarios 3D toon_* que muestren lo dicho. Prohibido mezclar objetos
 2D o sentarse sin asiento 3D. Reserva insert, crash y push para un cartel o pantalla del escenario que encaje.
 ESCENARIO = LO QUE SE DICE (la revisión visual rechaza si no cuadra): antes de elegir cada bg lee su descripción y comprueba que
@@ -480,6 +483,9 @@ def autofix(ep: dict, rel: dict) -> None:
     x = str(ep.get("experiment") or "").strip()
     if len(x) > 140:
         ep["experiment"] = x[:137].rstrip() + "…"
+
+
+from .validate import POSES_3D  # noqa: E402
 
 
 def _stages_text() -> str:

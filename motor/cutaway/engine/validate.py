@@ -1003,6 +1003,11 @@ def _door_rules(ep: dict, errs: list[str]) -> None:
 STAGES_FILE = Path(__file__).resolve().parent.parent / "render" / "src" / "stages.json"
 STAGES = json.loads(STAGES_FILE.read_text(encoding="utf-8"))["stages"]
 STAGE_FROM = "2026-12-19"
+# poses del protagonista en 3D (= Toon3D.tsx POSES_3D; 19-12-2026: 22 movimientos nuevos sacados de lo que piden los guiones del canal)
+POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
+            "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch",
+            "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write",
+            "pull", "eat")
 HUMOR_TR = ("cut", "auto", "whippan", "punch", "spin", "swipe", "glitch", "iris", "smash", "blink", "whipv", "star")   # transiciones del humor (19-12-2026)
 _KIT_INDOOR: dict[str, bool] | None = None
 
