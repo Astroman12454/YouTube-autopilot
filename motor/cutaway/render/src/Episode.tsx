@@ -15,6 +15,7 @@ import { World } from "./World";
 import { TexDefs } from "./Textures";
 import { CaptionWord, EpisodeProps, Hud, SceneProps } from "./types";
 import { EASE, clamp } from "./util";
+import { HTR, TrFx, TrWrap } from "./Transitions";
 
 // ------------------------------------------------------------------ fuentes locales (OFL), sin red
 const FONTS: [string, string, string][] = [["700", "normal", "montserrat-latin-700-normal"], ["800", "italic", "montserrat-latin-800-italic"],
@@ -145,7 +146,7 @@ const SceneBody: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = 
   const v = s.visual;
   const tr = first ? "cut" : ((v as { transition?: string }).transition ?? "fade");
   const q = EASE.out(clamp(frame / 9));
-  const opacity = tr === "cut" || tr === "flash" ? 1 : tr === "morph" ? clamp(frame / 6) : clamp(frame / (tr === "fade" ? FADE : 7));
+  const opacity = tr === "cut" || tr === "flash" || HTR[tr] ? 1 : tr === "morph" ? clamp(frame / 6) : clamp(frame / (tr === "fade" ? FADE : 7));
   const mq = tr === "morph" ? EASE.inOut(clamp(frame / MORPH)) : 1;   // fundido corto también en barridos: cuenta como movimiento, no como corte
   const transform = tr === "whip" ? `translateX(${(1 - q) * 1080}px)` : tr === "slide" ? `translateY(${(1 - q) * 1920}px)` : tr === "zoom" ? `scale(${1 + (1 - q) * 0.35})`
     : tr === "morph" && mq < 1 ? `scale(${0.9 + 0.1 * mq})` : undefined;
@@ -169,12 +170,17 @@ const SceneBody: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = 
 /** Barridos, deslizamientos y zooms de entrada con desenfoque de cámara real (@remotion/motion-blur): solo sus primeros
  *  fotogramas, porque cada muestra vuelve a dibujar la escena. `motion_blur: false` en el episodio lo desactiva. */
 const MB_FRAMES = 9;
-const Scene: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = ({ s, p, first }) => {
+const Scene: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean; next?: SceneProps }> = ({ s, p, first, next }) => {
   const frame = useCurrentFrame();
   const tr = first ? "cut" : ((s.visual as { transition?: string }).transition ?? "fade");
   const body = <SceneBody s={s} p={p} first={first} />;
   if (p.motionBlur !== false && frame < MB_FRAMES && (tr === "whip" || tr === "slide" || tr === "zoom")) {
     return <CameraMotionBlur shutterAngle={180} samples={6}>{body}</CameraMotionBlur>;
+  }
+  // transiciones del humor (19-12-2026): entra con la suya y sale con la de la siguiente escena
+  const nv = next?.visual as { transition?: string; tr_dir?: number } | undefined, sv = s.visual as { tr_dir?: number };
+  if (HTR[tr] || (nv?.transition && HTR[nv.transition])) {
+    return <TrWrap inKind={HTR[tr] ? tr : undefined} inDir={sv.tr_dir ?? 1} outKind={nv?.transition && HTR[nv.transition] ? nv.transition : undefined} outDir={nv?.tr_dir ?? 1} frames={s.frames}>{body}</TrWrap>;
   }
   return body;
 };
@@ -264,7 +270,7 @@ const RecFrame: React.FC<{ fps: number }> = ({ fps }) => {
 function overlap(next?: SceneProps) {
   if (!next) return 0;
   const tr = (next.visual as { transition?: string }).transition;
-  return tr === "cut" ? 0 : tr === "morph" ? MORPH : FADE;
+  return tr === "cut" ? 0 : tr === "morph" ? MORPH : HTR[tr ?? ""] ?? FADE;
 }
 
 export const Episode: React.FC<EpisodeProps> = (p) => {
@@ -281,9 +287,11 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
       <TexDefs />
       {p.scenes.map((s, i) => (
         <Sequence key={s.id} from={s.start} durationInFrames={s.frames + overlap(p.scenes[i + 1])} layout="none">
-          <Scene s={s} p={p} first={i === 0} />
+          <Scene s={s} p={p} first={i === 0} next={p.scenes[i + 1]} />
         </Sequence>
       ))}
+      {p.scenes.map((s, i) => { const tv = s.visual as { transition?: string; tr_dir?: number }; return i > 0 && tv.transition && HTR[tv.transition] ? (
+        <Sequence key={`tr-${s.id}`} from={s.start} durationInFrames={HTR[tv.transition]} layout="none"><TrFx kind={tv.transition} dir={tv.tr_dir ?? 1} /></Sequence>) : null; })}
       {p.loop && p.scenes.length > 1 ? (   // final en bucle: los últimos fotogramas se funden con el principio, así al repetirse no hay salto
         <Sequence from={Math.max(0, p.total_frames - LOOP)} durationInFrames={LOOP} layout="none"><LoopIn s={p.scenes[0]} p={p} /></Sequence>) : null}
       <Grain />

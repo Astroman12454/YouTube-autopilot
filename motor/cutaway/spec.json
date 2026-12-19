@@ -354,15 +354,7 @@
     "wind",
     "zzfx"
   ],
-  "transitions": [
-    "fade",
-    "cut",
-    "whip",
-    "zoom",
-    "flash",
-    "slide",
-    "morph"
-  ],
+  "transitions": ["fade", "cut", "whip", "zoom", "flash", "slide", "morph", "auto", "whippan", "punch", "spin", "swipe", "glitch", "iris", "smash"],
   "episode_styles": [
     "cutaway",
     "infographic",

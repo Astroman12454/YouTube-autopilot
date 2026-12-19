@@ -64,6 +64,8 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
                 vis = {**vis, "shots": _shots.plan([b.get("at", 0.0) for b in vis.get("beats") or []], nf / fps, i)}
         scenes.append({"id": s["id"], "start": frames[i], "frames": nf, "visual": vis, "words": ws, **({"speaker": s["speaker"]} if s.get("speaker") not in (None, "main") else {})})
     dress(ep, scenes)
+    from .transitions import choose
+    choose(ep, scenes)   # transiciones del humor (19-12-2026)
     return {"lead_s": lead, "scenes": scenes, "total_frames": frames[-1], "duration_s": frames[-1] / fps, "cuts_s": [f / fps for f in frames[1:-1]]}
 
 

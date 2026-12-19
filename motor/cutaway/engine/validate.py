@@ -1002,7 +1002,19 @@ def _door_rules(ep: dict, errs: list[str]) -> None:
 
 STAGES_FILE = Path(__file__).resolve().parent.parent / "render" / "src" / "stages.json"
 STAGES = json.loads(STAGES_FILE.read_text(encoding="utf-8"))["stages"]
-STAGE_FROM = "2026-12-19"   # desde aquí, lo que se narra se ve (Luis, 19-12-2026)
+STAGE_FROM = "2026-12-19"
+HUMOR_TR = ("cut", "auto", "whippan", "punch", "spin", "swipe", "glitch", "iris", "smash")   # transiciones del humor (19-12-2026)
+_KIT_INDOOR: dict[str, bool] | None = None
+
+
+def kit_indoor(bg: str) -> bool | None:
+    """¿Es interior el sitio del kit? (None si no es del kit)."""
+    global _KIT_INDOOR
+    if _KIT_INDOOR is None:
+        _KIT_INDOOR = {f"toon_{p['name']}": bool(p.get("indoor")) for p in json.loads((STAGES_FILE.parent / "kit_places.json").read_text(encoding="utf-8"))["places"]}
+    if bg in _KIT_INDOOR:
+        return _KIT_INDOOR[bg]
+    return _KIT_INDOOR.get("_".join(bg.split("_")[:2]))   # desde aquí, lo que se narra se ve (Luis, 19-12-2026)
 _KIT_PROPS: set[str] | None = None
 
 
@@ -1259,8 +1271,8 @@ def _humor_rules(ep: dict, errs: list[str]) -> None:
     errs.extend(_opening_errors(ep))
     if _exp.active(ep):   # primera frase y duración: las decide exp (experiments.check)
         for i, sc in enumerate(ep["scenes"][1:], 1):
-            if sc.get("visual", {}).get("transition", "cut") != "cut":
-                errs.append(f"scenes[{i}]: humor con cortes secos entre escenas (transition: cut)")
+            if sc.get("visual", {}).get("transition", "auto") not in HUMOR_TR:
+                errs.append(f"scenes[{i}]: humor: transition auto (la elige el motor) o una de {', '.join(HUMOR_TR[2:])}")
         if ep.get("captions_style") != (ep["exp"].get("captions") or "karaoke"):
             errs.append(f"humor: captions_style {ep['exp'].get('captions') or 'karaoke'} (lo marca exp.captions)")
         if ep.get("frame") not in (None, "rec"):
@@ -1273,8 +1285,8 @@ def _humor_rules(ep: dict, errs: list[str]) -> None:
     if not HUMOR_WORDS[0] <= n <= HUMOR_WORDS[1]:   # 19-12-2026 (Luis): sin límite fijo; lo que pida la historia hasta el tope de un Short
         errs.append(f"humor: {n} palabras; entre {HUMOR_WORDS[0]} y {HUMOR_WORDS[1]} (tope de YouTube Shorts ≈ 170 s)")
     for i, sc in enumerate(ep["scenes"][1:], 1):
-        if sc.get("visual", {}).get("transition", "cut") != "cut":
-            errs.append(f"scenes[{i}]: humor con cortes secos entre escenas (transition: cut)")
+        if sc.get("visual", {}).get("transition", "auto") not in HUMOR_TR:
+            errs.append(f"scenes[{i}]: humor: transition auto (la elige el motor) o una de {', '.join(HUMOR_TR[2:])}")
     if ep.get("captions_style") != "karaoke":
         errs.append("humor: captions_style karaoke (subtítulos de 2–3 palabras con la que suena en amarillo)")
 

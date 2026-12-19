@@ -383,12 +383,39 @@ def camera_moves(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
             S._place(buf, S.whoosh(si * 17 + k, 0.5), start + k * seg - 0.18, 0.11, 0.35 if k % 4 == 0 else -0.35)
 
 
+def _glitch_noise(seed: int) -> np.ndarray:
+    n = int(S.SR * 0.32); r = np.random.default_rng(seed); x = np.zeros(n)
+    for k in range(6):   # ráfagas digitales cortas a distintas alturas
+        a = int(r.uniform(0, n - 1500)); m = int(r.uniform(500, 1500)); t = np.arange(m) / S.SR
+        x[a:a + m] += np.sign(np.sin(2 * np.pi * r.uniform(300, 2400) * t)) * 0.5 * np.exp(-t * 20)
+    return x + S._band(n, 2000, 9000, seed) * 0.25 * np.exp(-np.arange(n) / S.SR * 9)
+
+
+def _boing(seed: int) -> np.ndarray:
+    n = int(S.SR * 0.5); t = np.arange(n) / S.SR
+    f = 180 + 260 * np.exp(-t * 6) * (1 + 0.3 * np.sin(2 * np.pi * 14 * t))
+    return np.sin(2 * np.pi * np.cumsum(f) / S.SR) * np.exp(-t * 4) * 0.7
+
+
+HUMOR_SOUNDS = {
+    "whippan": lambda b, si, st, d: S._place(b, S.whoosh(si + 501, 0.38), st - 0.08, 0.38, 0.55 * d),
+    "punch": lambda b, si, st, d: (S._place(b, S.whoosh(si + 503, 0.32), st - 0.12, 0.3), S._place(b, S.hit(si + 505), st + 0.12, 0.3)),
+    "spin": lambda b, si, st, d: S._place(b, S.whoosh(si + 507, 0.6), st - 0.12, 0.32, -0.4 * d),
+    "swipe": lambda b, si, st, d: S._place(b, S.whoosh(si + 509, 0.45), st - 0.05, 0.34, 0.6 * d),
+    "glitch": lambda b, si, st, d: S._place(b, _glitch_noise(si + 511), st, 0.22),
+    "iris": lambda b, si, st, d: S._place(b, _boing(si + 513), st + 0.05, 0.3),
+    "smash": lambda b, si, st, d: S._place(b, S.hit(si + 515), st, 0.5),
+}
+
+
 def transition_sound(buf: np.ndarray, v: dict, si: int, start: float) -> None:
     tr = v.get("transition", "fade")
     if tr == "cut":
         return
     if tr == "flash":
         S._place(buf, S.hit(si + 3), start, 0.5)
+    elif tr in HUMOR_SOUNDS:   # transiciones del humor (19-12-2026): el sonido empieza con la imagen
+        HUMOR_SOUNDS[tr](buf, si, start, v.get("tr_dir", 1))
     elif tr in ("whip", "slide"):
         S._place(buf, S.whoosh(si + 77, 0.45), start - 0.2, 0.35, 0.5 if si % 2 else -0.5)
     elif tr == "zoom":
