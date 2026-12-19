@@ -1,0 +1,295 @@
+{
+  "episode_id": "2026-12-19-driveway-ticket-01-en",
+  "title": "POV: I Got A Ticket In My Own Driveway",
+  "style": "infographic",
+  "part": 1,
+  "parts": 1,
+  "pillar": "comedy",
+  "music": "stadium",
+  "format": "humor",
+  "captions_style": "karaoke",
+  "loop": true,
+  "experiment": "Multa en mi propio camino: HOA contra policía, dato 1935; único cambio: personaje fijo Officer Bandit",
+  "exp": {
+    "opening": "action_open",
+    "format": "spiral",
+    "ending": "loop",
+    "fact": "woven",
+    "length": "free",
+    "pov": "first",
+    "joke": "two_sides",
+    "pace": "fast",
+    "music": "stadium",
+    "topic": "us_satire",
+    "title": "pov",
+    "cast": "recurring",
+    "upgrade": "none",
+    "camera": "normal",
+    "frame": "none",
+    "hud": "none",
+    "captions": "karaoke",
+    "mix": "loud",
+    "places": "few"
+  },
+  "characters": [],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "The world's first parking meter, Park-O-Meter No. 1, was installed in Oklahoma City, Oklahoma on July 16, 1935; it was the brainchild of Carl C. Magee.",
+      "source_ids": [
+        "history"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "history",
+      "title": "HISTORY: World's first parking meter installed",
+      "url": "https://www.history.com/this-day-in-history/worlds-first-parking-meter-installed"
+    }
+  ],
+  "metadata": {
+    "youtube_title": "POV: I Got A Ticket In My Own Driveway",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "I parked in my own driveway and got a ticket.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_frontyard",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "MY DRIVEWAY:",
+            "hi": "TICKET",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "panic",
+              "x": 0.5,
+              "mood": "shock",
+              "prop": "coffee"
+            },
+            "bg": "toon_frontyard",
+            "hi_tone": "red"
+          },
+          {
+            "head": "PARKED",
+            "hi": "AT HOME",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "x": 0.5,
+              "mood": "angry"
+            },
+            "bg": "toon_frontyard",
+            "cam": "orbit",
+            "on": "driveway"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "narration": "The HOA says the driveway is theirs. The cop says the ticket is mine. The driveway says nothing. It's asphalt.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_frontyard",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "THE HOA:",
+            "hi": "IT'S OURS",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "recoil",
+              "x": 0.5,
+              "mood": "scared"
+            },
+            "bg": "toon_frontyard",
+            "cam": "whip",
+            "on": "HOA",
+            "hi_tone": "red"
+          },
+          {
+            "head": "THE COP:",
+            "hi": "IT'S YOURS",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "plead",
+              "x": 0.5,
+              "mood": "confused"
+            },
+            "bg": "toon_frontyard",
+            "cam": "track",
+            "on": "cop"
+          },
+          {
+            "head": "THE DRIVEWAY:",
+            "hi": "ASPHALT",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "shrug",
+              "x": 0.5,
+              "mood": "bored"
+            },
+            "bg": "toon_frontyard",
+            "cam": "crane",
+            "on": "asphalt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "narration": "License, registration, and vibes.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_frontyard",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "LICENSE,",
+            "hi": "REGISTRATION, VIBES",
+            "graphic": [
+              {
+                "type": "mascot",
+                "who": "earl",
+                "pose": "recoil",
+                "x": 0.3,
+                "mood": "scared"
+              },
+              {
+                "type": "mascot",
+                "who": "cop",
+                "pose": "point",
+                "x": 0.72,
+                "mood": "smug",
+                "prop": "whistle"
+              }
+            ],
+            "bg": "toon_frontyard",
+            "hi_tone": "red"
+          }
+        ]
+      },
+      "speaker": "cop"
+    },
+    {
+      "id": "s4",
+      "narration": "Parking meters started in Oklahoma City in 1935. I'm still in line to pay the first one.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_dmvline",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "PARKING METERS:",
+            "hi": "1935",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "look",
+              "x": 0.5,
+              "mood": "bored"
+            },
+            "bg": "toon_dmvline",
+            "cam": "crane",
+            "hi_tone": "red"
+          },
+          {
+            "head": "STILL IN LINE",
+            "hi": "FOR THE FIRST",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "plead",
+              "x": 0.5,
+              "mood": "cry"
+            },
+            "bg": "toon_dmvline",
+            "cam": "track",
+            "on": "line"
+          }
+        ]
+      },
+      "claim_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "Now the clerk is my wife, the line is my kingdom, and Officer Bandit finally tells me why, and it's because",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_dmvline",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "THE CLERK IS",
+            "hi": "MY WIFE",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "dance",
+              "x": 0.5,
+              "mood": "love"
+            },
+            "bg": "toon_dmvline",
+            "cam": "orbit",
+            "on": "clerk",
+            "hi_tone": "red"
+          },
+          {
+            "head": "THE LINE IS",
+            "hi": "MY KINGDOM",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "smug",
+              "x": 0.5
+            },
+            "bg": "toon_dmvline",
+            "cam": "crane",
+            "on": "kingdom"
+          },
+          {
+            "head": "BANDIT FINALLY",
+            "hi": "ADMITS WHY…",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "shrug",
+              "x": 0.5,
+              "mood": "confused"
+            },
+            "bg": "toon_dmvline",
+            "cam": "whip",
+            "on": "Bandit"
+          }
+        ]
+      }
+    }
+  ],
+  "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

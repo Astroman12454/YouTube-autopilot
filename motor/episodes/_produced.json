@@ -816,6 +816,16 @@
       "note": "Producción automática (GitHub) 17:00. QA superado (16.53 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-19-driveway-ticket-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "queued",
+      "title": "POV: I Got A Ticket In My Own Driveway",
+      "slot": "20:30",
+      "scheduled_at": "2026-12-19T20:30+0100",
+      "note": "Producción 20:30 (Claude). Experimento: cast recurring (Officer Bandit)."
     }
   ]
 }
