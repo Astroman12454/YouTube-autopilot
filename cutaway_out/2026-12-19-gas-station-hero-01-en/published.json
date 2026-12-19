@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-19-gas-station-hero-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b26e6b08853afb10be5050c",
+      "cover_s": 5.4
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b26e6b1c7a6e541bde91866",
+      "cover_s": 5.4
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b26e6b1425e7504c4595543",
+      "cover_s": 5.4
+    }
+  },
+  "due_at": "2026-12-19T21:58:52.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797711534/mayday/episodes/2026-12-19-gas-station-hero-01-en/8e4cb5bdb155c779aca8.mp4"
+}
