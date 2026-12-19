@@ -758,7 +758,7 @@
       "status": "scheduled",
       "title": "POV: I Pressed Every Elevator Button",
       "slot": "18:00",
-      "note": "Producción 18:00 (Claude). QA superado. IG y TikTok programados en Buffer; YouTube NO: ya hay un Short de YouTube por Buffer en menos de 24 h y la subida directa no tiene secretos YT_OAUTH_*. El flujo no pudo apuntar el estado; lo apunté a mano.",
+      "note": "Producción 18:00 (Claude). QA superado. IG, TikTok y YouTube programados en Buffer (YouTube reintentado con youtube_via=buffer: la cuenta premium lo admite).",
       "scheduled_at": "2026-12-19T18:00+0100",
       "render_run": 50502512032,
       "render": {
@@ -770,14 +770,16 @@
         "mode": "later",
         "networks": [
           "instagram",
-          "tiktok"
+          "tiktok",
+          "youtube"
         ],
-        "youtube_via": null,
+        "youtube_via": "buffer",
         "due_at": "2026-12-19T16:58:11.000Z",
         "publish_run": 50502512032,
         "post_ids": {
           "instagram": "6b26a1dabd21f8f7dd284a92",
-          "tiktok": "6b26a1dbf5ecdd771cd11b5a"
+          "tiktok": "6b26a1dbf5ecdd771cd11b5a",
+          "youtube": "6b26b318cdca2b4c2a2469f1"
         }
       }
     },
