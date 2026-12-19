@@ -248,3 +248,12 @@ def test_finish_glow_vignette_and_no_dupe_banner():
     com = (SRC / "Comedy.tsx").read_text()
     assert "export function arcadeDupe" in com and "arcadeDupe(txt0" in com
     assert "_head:" in (SRC / "InfoScene.tsx").read_text()
+
+
+def test_living_gestures():
+    toon = (SRC / "Toon3D.tsx").read_text()
+    for pose in ("panic", "wave", "cheer", "shrug"):
+        assert f'if (p.pose === "{pose}")' in toon, pose          # brazos con movimiento (antes, foto fija)
+    for pose in ("panic", "cheer", "shrug"):
+        assert f'case "{pose}": {{' in toon, pose                  # y cuerpo
+    assert "pal = talky" in toon                                   # hablar: palmas abiertas al remarcar

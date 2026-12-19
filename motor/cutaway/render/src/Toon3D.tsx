@@ -2720,8 +2720,9 @@ export function alive(r: [number, number, number, number, number, number], p: { 
   if (BIG_POSES.includes(p.pose as never) || p.pose === "run" || p.pose === "walk") return r;
   const ph = (p.fx ?? 0.5) * 7, talky = ["talk", "point", "shrug", "plead", "stand", "think", "wave", "cross_arms"].includes(p.pose);
   const beat = talky ? Math.min(1, open * 1.8) : 0;
-  return [r[0] + 2.5 * Math.sin(t * 1.3 + ph), r[1] + 4 * Math.sin(t * 1.7 + ph) + 6 * beat * 0.5, r[2] + 2.5 * Math.sin(t * 1.1 + ph + 1) + 9 * beat,
-    r[3] + 4 * Math.sin(t * 1.9 + ph + 2) + 14 * beat, r[4] + 3 * beat * Math.sin(t * 9), r[5]] as [number, number, number, number, number, number];
+  const cyc = ((t + ph) % 2.3) / 2.3, pal = talky && p.pose !== "cross_arms" ? Math.max(0, Math.sin(Math.min(1, cyc / 0.35) * Math.PI)) * Math.min(1, open * 3 + 0.3) : 0;   // palmas abiertas al remarcar
+  return [r[0] + 2.5 * Math.sin(t * 1.3 + ph) + 26 * pal, r[1] + 4 * Math.sin(t * 1.7 + ph) + 8 * beat + 34 * pal, r[2] + 2.5 * Math.sin(t * 1.1 + ph + 1) + 22 * beat + 30 * pal,
+    r[3] + 4 * Math.sin(t * 1.9 + ph + 2) + 30 * beat + 40 * pal, r[4] + 4 * beat * Math.sin(t * 9) + 5 * pal, r[5]] as [number, number, number, number, number, number];
 }
 /** Cuerpo vivo: balanceo del peso de un pie a otro, cabeza que asiente al hablar y, al llegar andando, las piernas se asientan en vez de
  *  quedarse rectas de golpe. */
@@ -2756,6 +2757,14 @@ function jumpArms(bt: number): [number, number, number, number, number, number] 
 function rigBase(p0: { pose: string; bt: number }, t: number): [number, number, number, number, number, number] {
   const p = POSE_ALIAS[p0.pose] ? { ...p0, pose: POSE_ALIAS[p0.pose] } : p0;
   if (p.pose === "dance") return danceArms(t);
+  if (p0.bt < 8) {   // gestos que antes eran una foto fija (19-12-2026, Luis: «sigue mejorando cómo se mueven»); bt 9 = pose de la que viene
+    const w = Math.min(1, Math.max(0, p.bt) / 0.3);   // entra suave desde la pose anterior
+    if (p.pose === "panic") { const f = t * 13; return [140 + 28 * Math.sin(f), 30 + 30 * Math.sin(f + 1.1), 140 + 28 * Math.sin(f + Math.PI), 30 + 30 * Math.sin(f + 2.3), 9 * Math.sin(t * 8), 6]; }   // brazos agitándose sin control
+    if (p.pose === "wave") return [8, 10, 140, -42 + 40 * Math.sin(t * 9) * w, 4 * Math.sin(t * 4.5), 0];   // la mano va y viene de verdad
+    if (p.pose === "cheer") { const s2 = Math.abs(Math.sin(t * 6.2)); return [142 + 24 * s2, 8 + 34 * (1 - s2), 142 + 24 * s2, 8 + 34 * (1 - s2), -8 - 4 * s2, 0]; }   // puños que bombean
+    if (p.pose === "shrug") { const u = (Math.max(0, p.bt) % 1.7) / 1.7, e = u < 0.18 ? u / 0.18 : u < 0.62 ? 1 : u < 0.8 ? 1 - (u - 0.62) / 0.18 : 0, ee = e * e * (3 - 2 * e);
+      return [42 + 26 * ee, 100 + 18 * ee, 42 + 26 * ee, 100 + 18 * ee, 4 + 10 * ee, 0]; }   // sube hombros y palmas, cabeza ladeada, y vuelve
+  }
   if (p.pose === "jump" && p0.bt < 8) return jumpArms(p.bt);
   if (p.pose === "sit") return [18, 62, 18, 62, 0, 0];
   if (p.pose === "stand_up") { const e = Math.min(1, Math.max(0, p.bt / 0.7)); return [18 - 10 * e, 62 - 52 * e, 18 - 10 * e, 62 - 52 * e, 0, 0]; }
@@ -2791,6 +2800,10 @@ function bigPose(pose0: string, bt: number, t: number, body: THREE.Object3D, tor
     case "punch": { const c = (Math.max(0, bt) * 3.2) % 1, jab = c < 0.25 ? c / 0.25 : 1 - (c - 0.25) / 0.75; body.rotation.y += -0.8 * e; torso.rotation.y = -0.35 * jab; L.hip.rotation.x = -0.25; R.hip.rotation.x = 0.2; return; }
     // brazos hacia delante: de frente no se leen (apuntan a la cámara) → el cuerpo se gira 3/4 y el gesto se ve de perfil
     case "hug": case "give": case "grab": case "write": case "eat": body.rotation.y += -0.75 * e; return;
+    case "panic": { const f = t * 13; body.position.y = 0.035 * Math.abs(Math.sin(f)); body.position.x = 0.012 * Math.sin(t * 37); body.rotation.z = 0.05 * Math.sin(t * 6.5);
+      L.hip.rotation.x = -0.45 * Math.max(0, Math.sin(f)); R.hip.rotation.x = -0.45 * Math.max(0, -Math.sin(f)); L.knee.rotation.x = 0.8 * Math.max(0, Math.sin(f)); R.knee.rotation.x = 0.8 * Math.max(0, -Math.sin(f)); return; }   // patalea en el sitio
+    case "cheer": { const s2 = Math.abs(Math.sin(t * 6.2)); body.position.y = 0.045 * s2; L.knee.rotation.x = R.knee.rotation.x = 0.18 * (1 - s2); L.hip.rotation.x = R.hip.rotation.x = -0.09 * (1 - s2); torso.rotation.x = -0.05 * s2; return; }
+    case "shrug": { const u = (Math.max(0, bt) % 1.7) / 1.7, e2 = u < 0.18 ? u / 0.18 : u < 0.62 ? 1 : u < 0.8 ? 1 - (u - 0.62) / 0.18 : 0; body.position.y = 0.025 * e2; torso.rotation.x = -0.04 * e2; return; }
     case "phone": case "clap": case "cover": body.rotation.y += -0.4 * e; return;
   }
   if (pose === "jump") {
