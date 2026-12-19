@@ -978,6 +978,23 @@ def _path_rules(ep: dict, errs: list[str]) -> None:
                     errs.append(f"escena {s.get('id')}: path o move, no los dos")
 
 
+LIGHTS = ("party",)
+
+
+def _lights_rules(ep: dict, errs: list[str]) -> None:
+    """Campo `lights` del beat (19-12-2026): `party` = focos de colores, bola de espejos y sala en penumbra; solo 3D y sin insert."""
+    for s in ep.get("scenes") or []:
+        for b in ((s.get("visual") or {}).get("beats") or []):
+            v = b.get("lights")
+            if v is None:
+                continue
+            bg = str(b.get("bg") or (s.get("visual") or {}).get("bg") or "")
+            if v not in LIGHTS:
+                errs.append(f"escena {s.get('id')}: lights «{v}» no existe (hay: {list(LIGHTS)})")
+            elif not bg.startswith("toon_") or b.get("insert"):
+                errs.append(f"escena {s.get('id')}: lights solo en escenarios 3D (toon_) y sin insert")
+
+
 def _atmos_rules(ep: dict, errs: list[str]) -> None:
     """Campos `weather` (rain|snow|storm|wind, solo exteriores 3D) y `time_of_day` (sunset|night, 3D) del beat."""
     indoor = None
@@ -1181,6 +1198,7 @@ def validate(ep: dict) -> list[str]:
     _outfit_rules(ep, errs)
     _drop_rules(ep, errs)
     _atmos_rules(ep, errs)
+    _lights_rules(ep, errs)
     _path_rules(ep, errs)
     _humor_rules(ep, errs)
     errs.extend(_exp.check(ep))

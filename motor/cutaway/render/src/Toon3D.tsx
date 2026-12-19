@@ -10,6 +10,7 @@ import { drawEyes, faceSurface } from "./ClayEyes";
 import { buildParticles, type Burst } from "./Particles";
 import { cloudRing } from "./ClaySky";
 import { buildAtmos } from "./Atmos";
+import { buildParty } from "./Party";
 import { brickFinish, pastryParts, sunsetPrint } from "./ClayDecor";
 import { roomKey, lightGrid, panelCeiling } from "./ClayInterior";
 import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
@@ -3562,10 +3563,10 @@ function buildDrop(k: Kit, kind: string, X: number, Z: number, seed: number) {
   return { g, step };
 }
 export const ON_TWOS = true;
-type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number } };
+type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number } };
 // Rapier (física 3D, rapier3d.ts) se carga antes de construir ningún escenario: así un escenario puede usar physicsDrop().
 export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner {...p} /> : null);
-const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod }) => {
+const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
   const fastSweep = cutFix() && move === "whip" && bt < SWEEP;
@@ -3590,6 +3591,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   const fx = useMemo(() => buildParticles(), [b]);   // impact_particles (18-12-2026)
   const atm = useMemo(() => { const a = buildAtmos(); a.mats.forEach((m) => OUTSET.add(m)); return a; }, [b]);   // clima y hora del día
   useLayoutEffect(() => () => { atm.root.removeFromParent(); atm.stars.removeFromParent(); atm.dome.removeFromParent(); }, [b, atm]);
+  const party = useMemo(() => buildParty(), [b]);   // luces de fiesta
+  useLayoutEffect(() => () => { party.root.removeFromParent(); }, [b, party]);
   const dropKey = drop ? `${drop.kind}|${drop.seed}` : "";
   const dropSet = useMemo(() => { if (!drop || insert || !(DROPS as readonly string[]).includes(drop.kind)) return null;
     const w = personWorld(b.name, person?.fx ?? 0.5, person?.size ?? size, 0, shot); const k = new Kit(); k.s = b.s;
@@ -3606,7 +3609,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   useLayoutEffect(() => {
     if (!ref.current) return;
     const btq = move ? (onTwos ? Math.floor(bt * 15 + 1e-4) / 15 : bt) : 0;
-    const key = `${name}|${person?.prop}|${person2?.prop}|${t}|${shot}|${insert}|${move}|${btq}|${person ? `${person.fx}|${person.pose}|${person.mood}` : ""}|${person2 ? `${person2.fx}|${person2.pose}|${person2.mood}` : ""}|${speaker}|${size}|${exKey}|${weather}|${tod}|${who2 ?? ""}|${drop ? `${drop.kind}|${Math.round(drop.bt * 30)}` : ""}|${burst ? `${burst.kind}|${Math.round(burst.bt * 30)}` : ""}`;
+    const key = `${name}|${person?.prop}|${person2?.prop}|${t}|${shot}|${insert}|${move}|${btq}|${person ? `${person.fx}|${person.pose}|${person.mood}` : ""}|${person2 ? `${person2.fx}|${person2.pose}|${person2.mood}` : ""}|${speaker}|${size}|${exKey}|${weather}|${tod}|${lights}|${who2 ?? ""}|${drop ? `${drop.kind}|${Math.round(drop.bt * 30)}` : ""}|${burst ? `${burst.kind}|${Math.round(burst.bt * 30)}` : ""}`;
     if (rRef.current && key === last.current) return;
     last.current = key;
     if (!rRef.current) {
@@ -3681,6 +3684,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     }
     if (!insert && move !== "face" && (cutFix() || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M);
     const haze = atm.update(b.s, weather, tod, !!room, c, t);
+    party.update(b.s, lights === "party" && !insert, t, w1?.X ?? 0, w1?.Z ?? 0, room ? room.ceil : 7, room ? room.hx : 6, c, !!room);
     fx.update(burst && w1 && !insert ? burst.kind : null, burst?.bt ?? 0, w1?.X ?? 0, w1?.Z ?? 0, c, burst?.seed ?? 0, PERSON_M);
     if (CAVITY) {
       const p = pRef.current ??= makePost(W * Q, H * Q);
