@@ -183,9 +183,9 @@ export function buildPoof(scene: THREE.Scene) {
 }
 
 /** Velocidad de dibujos al correr: tres copias suyas detrás (cada vez más transparentes), nube de polvo al arrancar y un remolino en las piernas. */
-export function buildSpeed(scene: THREE.Scene, root: THREE.Object3D, n = 3) {
+export function buildSpeed(scene: THREE.Scene, root: THREE.Object3D, n = 2) {
   const ghosts = [...Array(n)].map((_, i) => {
-    const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.32 - i * 0.09, depthWrite: false });
+    const mat = new THREE.MeshBasicMaterial({ color: 0xdcecff, transparent: true, opacity: 0.14 - i * 0.06, depthWrite: false });
     let cl: THREE.Object3D; try { cl = root.clone(true); } catch { return null; }
     const pairs: [THREE.Object3D, THREE.Object3D][] = [];
     const a: THREE.Object3D[] = [], b: THREE.Object3D[] = []; root.traverse((o) => a.push(o)); cl.traverse((o) => b.push(o));
@@ -195,14 +195,14 @@ export function buildSpeed(scene: THREE.Scene, root: THREE.Object3D, n = 3) {
   }).filter((x): x is NonNullable<typeof x> => !!x);
   const dustM = toon(0xd8c8a8), dust = new THREE.Group(); dust.visible = false; dust.userData.air = true; scene.add(dust);
   const puffs = [...Array(9)].map((_, i) => { const b = ball(0.14, dustM); dust.add(b); return b; });
-  const swirlM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide });
+  const swirlM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide });
   const swirl = new THREE.Group(); swirl.visible = false; swirl.userData.air = true; scene.add(swirl);
   [0, 1, 2].forEach((i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.025, 6, 24, 2.2), swirlM); m.rotation.z = i * 2.1; swirl.add(m); });
   return { update(on: boolean, X: number, Z: number, heading: number, bt: number, t: number) {
     const dir = new THREE.Vector3(Math.sin(heading), 0, Math.cos(heading));
     ghosts.forEach((gh, i) => { gh.cl.visible = on; if (!on) return;
       gh.pairs.forEach(([o, c]) => { c.position.copy(o.position); c.quaternion.copy(o.quaternion); c.scale.copy(o.scale); if (c !== gh.cl && (c as THREE.Mesh).material === gh.mat) c.visible = o.visible; });
-      gh.cl.position.set(X - dir.x * 0.34 * (i + 1), root.position.y, Z - dir.z * 0.34 * (i + 1)); });
+      gh.cl.position.set(X - dir.x * 0.5 * (i + 1), root.position.y, Z - dir.z * 0.5 * (i + 1)); });
     swirl.visible = on; if (on) { swirl.position.set(X, 0.38, Z); swirl.rotation.set(0, heading + Math.PI / 2, 0); swirl.children.forEach((m, i) => { m.rotation.z = -t * 22 + i * 2.1; }); }
     dust.visible = on && bt < 0.7; if (!dust.visible) return;
     dust.position.set(X - dir.x * 0.3, 0, Z - dir.z * 0.3); const k = bt / 0.7;

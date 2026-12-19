@@ -231,3 +231,12 @@ def test_twelfth_batch_overlays():
     assert e(_ep({"typing": "MOM"})) == [] and e(_ep({"gps": "RECALCULATING"})) == []
     assert e(_ep({"calendar": ["MON", "TUE", "WED"]})) == [] and e(_ep({"calendar": ["MON"]}))
     assert e(_ep({"call": "MOM", "gps": "LOST", "stamp": "DENIED"}))   # 3 rótulos en un beat: no
+
+
+def test_better_motion():
+    toon = (SRC / "Toon3D.tsx").read_text()
+    assert "function danceArms" in toon and "function jumpArms" in toon and "export function cheat3q" in toon
+    assert toon.count("cheat3q(p.heading") >= 4   # Earl, Gary, familia/reparto: 3/4 de frente al andar
+    assert 'p.pose === "dance" || p.pose === "jump") ? false : r[0] > r[2]' in toon   # el objeto no cambia de mano al bailar
+    assert "strideArms(LA, RA, run, s1)" in toon and "s1 = 0" in (SRC / "ClayArms.ts").read_text()
+    assert "n = 2) {" in (SRC / "Cartoon.ts").read_text()   # estela discreta

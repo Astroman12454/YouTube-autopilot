@@ -58,8 +58,9 @@ export function poseArm(arm: Arm, side: number, upper: number, bend: number, pro
 }
 
 /** Al pasar del gesto a la carrera se limpia también el giro lateral. */
-export function strideArms(left: Arm, right: Arm, run: boolean) {
-  const bend = run ? -1.4 : -.3;
-  left.el.rotation.set(bend, 0, 0);
-  right.el.rotation.set(bend, 0, 0);
+export function strideArms(left: Arm, right: Arm, run: boolean, s1 = 0) {
+  // el codo se dobla más cuando el brazo va hacia delante y se estira al ir atrás (como al andar de verdad), en la carrera bombea
+  const bend = run ? -1.4 : -.3, sw = run ? .45 : .35;
+  left.el.rotation.set(bend - sw * Math.max(0, s1), 0, 0);
+  right.el.rotation.set(bend - sw * Math.max(0, -s1), 0, 0);
 }

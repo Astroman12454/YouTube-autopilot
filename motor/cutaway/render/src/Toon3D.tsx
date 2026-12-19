@@ -2736,9 +2736,27 @@ export function settle(p: { pose: string; bt: number; fx?: number; from?: string
     body.position.y -= 0.03 * a;
   }
 }
+/** Al andar o correr, el cuerpo se gira 3/4 hacia la cámara (como en los dibujos: se le ve la cara aunque cruce de lado). De espaldas no se toca. */
+export function cheat3q(h: number) { const a = Math.atan2(Math.sin(h), Math.cos(h)); return Math.abs(a) < 1.75 ? a * 0.68 : a; }
+/** Brazos del baile (19-12-2026): tres coreografías que se turnan cada 2 s (brazos alternos, «disco» y manos arriba), fundidas 0,3 s. */
+function danceArms(t: number): [number, number, number, number, number, number] {
+  const b = t * 7.5, rou = (k: number): number[] => k === 0 ? [95 + 55 * Math.sin(b), 70, 95 - 55 * Math.sin(b), 70, 9 * Math.sin(b)]
+    : k === 1 ? [100 + 62 * Math.sin(b * 0.5), 12, 100 - 62 * Math.sin(b * 0.5), 12, -10 * Math.sin(b * 0.5)]
+    : [150, 45 + 35 * Math.sin(b), 150, 45 - 35 * Math.sin(b), 7 * Math.sin(b)];
+  const seg = Math.floor(t / 2), u = t / 2 - seg, A = rou(seg % 3), B = rou((seg + 1) % 3), w = u > 0.85 ? (u - 0.85) / 0.15 : 0, ws = w * w * (3 - 2 * w);
+  const r = A.map((v, i) => v + (B[i] - v) * ws); return [r[0], r[1], r[2], r[3], r[4], 0];
+}
+/** Brazos del salto: atrás al coger impulso, arriba en el aire y abiertos al caer (mismo ciclo de 1 s que las piernas). */
+function jumpArms(bt: number): [number, number, number, number, number, number] {
+  const u = (Math.max(0, bt) % 1.0);
+  if (u < 0.18) { const c = Math.sin((u / 0.18) * Math.PI * 0.5); return [20 - 12 * c, 10, 20 - 12 * c, 10, 8 * c, 0]; }
+  if (u < 0.78) { const a = (u - 0.18) / 0.6, up = Math.min(1, a / 0.25); return [8 + 160 * up, 10, 8 + 160 * up, 10, -12 * up, 0]; }
+  const c = (u - 0.78) / 0.22; return [168 - 80 * c, 10 + 30 * c, 168 - 80 * c, 10 + 30 * c, -12 + 16 * c, 0];
+}
 function rigBase(p0: { pose: string; bt: number }, t: number): [number, number, number, number, number, number] {
-  void t;
   const p = POSE_ALIAS[p0.pose] ? { ...p0, pose: POSE_ALIAS[p0.pose] } : p0;
+  if (p.pose === "dance") return danceArms(t);
+  if (p.pose === "jump" && p0.bt < 8) return jumpArms(p.bt);
   if (p.pose === "sit") return [18, 62, 18, 62, 0, 0];
   if (p.pose === "stand_up") { const e = Math.min(1, Math.max(0, p.bt / 0.7)); return [18 - 10 * e, 62 - 52 * e, 18 - 10 * e, 62 - 52 * e, 0, 0]; }
   if (p.pose === "drink") {
@@ -2777,8 +2795,8 @@ function bigPose(pose0: string, bt: number, t: number, body: THREE.Object3D, tor
   }
   if (pose === "jump") {
     const u = (bt % 1.0) / 1.0;
-    if (u < 0.18) { const c = Math.sin((u / 0.18) * Math.PI); body.position.y = -0.07 * c; L.hip.rotation.x = R.hip.rotation.x = -0.45 * c; L.knee.rotation.x = R.knee.rotation.x = 0.9 * c; }
-    else if (u < 0.78) { const a = (u - 0.18) / 0.6, tuck = Math.sin(a * Math.PI); body.position.y = 0.5 * tuck; L.hip.rotation.x = -0.7 * tuck; R.hip.rotation.x = -0.5 * tuck; L.knee.rotation.x = 1.2 * tuck; R.knee.rotation.x = 1.0 * tuck; }
+    if (u < 0.18) { const c = Math.sin((u / 0.18) * Math.PI); body.position.y = -0.12 * c; torso.rotation.x = 0.25 * c; L.hip.rotation.x = R.hip.rotation.x = -0.45 * c; L.knee.rotation.x = R.knee.rotation.x = 0.9 * c; }
+    else if (u < 0.78) { const a = (u - 0.18) / 0.6, h = 4 * a * (1 - a), tuck = Math.sin(a * Math.PI); body.position.y = 0.85 * h; L.hip.rotation.x = -0.95 * tuck; R.hip.rotation.x = -0.7 * tuck; L.knee.rotation.x = 1.55 * tuck; R.knee.rotation.x = 1.3 * tuck; torso.rotation.x = -0.12 * tuck; }   // parábola de verdad (sube rápido, flota arriba, cae rápido)
     else { const c = Math.sin(((u - 0.78) / 0.22) * Math.PI); body.position.y = -0.05 * c; L.hip.rotation.x = R.hip.rotation.x = -0.35 * c; L.knee.rotation.x = R.knee.rotation.x = 0.7 * c; }
   } else if (pose === "fall") {
     const e = Math.min(1, bt / 0.32), land = e * e;   // cae en 0,32 s (acelera como de verdad) y se queda pataleando
@@ -2798,9 +2816,10 @@ function bigPose(pose0: string, bt: number, t: number, body: THREE.Object3D, tor
     L.hip.rotation.x = -1.45; L.knee.rotation.x = 1.5; R.hip.rotation.x = 0.05; R.knee.rotation.x = 1.55;
     body.position.y = -SIT_DROP * 1.15; torso.rotation.x = -0.05;
   } else if (pose === "dance") {
-    const b = Math.abs(Math.sin(t * 7.5));
-    body.position.y = 0.05 * b; body.rotation.z = 0.12 * Math.sin(t * 3.75); torso.rotation.y = 0.35 * Math.sin(t * 3.75);
-    L.hip.rotation.x = 0.35 * Math.sin(t * 7.5); R.hip.rotation.x = -0.35 * Math.sin(t * 7.5); L.knee.rotation.x = R.knee.rotation.x = 0.35 * b;
+    const b = Math.abs(Math.sin(t * 7.5)), dip = 1 - b;   // bote en cada golpe de música: baja doblando rodillas y sube
+    body.position.y = 0.09 * b - 0.05 * dip; body.rotation.z = 0.16 * Math.sin(t * 3.75); torso.rotation.y = 0.42 * Math.sin(t * 3.75); torso.rotation.x = 0.06 * dip;
+    body.position.x = 0.06 * Math.sin(t * 3.75);   // paso a un lado y al otro
+    L.hip.rotation.x = 0.4 * Math.sin(t * 7.5) - 0.2 * dip; R.hip.rotation.x = -0.4 * Math.sin(t * 7.5) - 0.2 * dip; L.knee.rotation.x = 0.25 + 0.45 * dip; R.knee.rotation.x = 0.25 + 0.45 * dip;
   }
 }
 // En un corte ya vemos la intención del gesto. Frenada suave sin depender del fotograma anterior.
@@ -3001,17 +3020,17 @@ function buildEarl3D(k: Kit) {
   const pose = (p: Person3D, t: number, open: number, X: number, Z: number) => {
     const run = p.pose === "run", walk = p.pose === "walk";
     root.position.set(X, 0, Z);
-    body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? (p.heading ?? Math.PI / 2.4) : (p.turn ?? 0) + 0.15 * Math.sin(t * 0.7);   // de lado al andar (hacia la derecha); de frente, girando un poco
+    body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? cheat3q(p.heading ?? Math.PI / 2.4) : (p.turn ?? 0) + 0.15 * Math.sin(t * 0.7);   // de lado al andar (hacia la derecha); de frente, girando un poco
     const r = alive(rigFor(p, t), p, t, open);
     const kk = gesture(p.bt, t, p.from);
     if (run || walk) {
       const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1; L.knee.rotation.x = -Math.max(0, -s1) * (run ? 1.2 : 0.5) * -1 * -1; R.knee.rotation.x = -Math.max(0, s1) * (run ? 1.2 : 0.5) * -1 * -1;
-      L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.3 : 0.6); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.3 : 0.6);
-      LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0);
-      if (has("clay_depth")) strideArms(LA, RA, run);
+      L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.5 : 0.85); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.5 : 0.85);
+      const aa = run ? 1.0 : 0.6; LA.sh.rotation.set(-aa * s1, 0, 0); RA.sh.rotation.set(aa * s1, 0, 0);
+      if (has("clay_depth")) strideArms(LA, RA, run, s1);
       else LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
-      body.position.y = 0.025 * (1 - Math.abs(s1)) - 0.6 * (1 - Math.cos(a * s1)); torso.rotation.x = (run ? 0.22 : 0.05) + 0.09 * Math.abs(Math.sin(cyc)); torso.rotation.y = (run ? 0.16 : 0.1) * s1;   /* hombros que giran contra las piernas (19-12-2026) */   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
+      body.position.y = (run ? 0.09 : 0.035) * (1 - Math.abs(s1)) - 0.6 * (1 - Math.cos(a * s1)); body.rotation.z = (run ? 0.025 : 0.05) * Math.sin(cyc);   /* vaivén de cadera y vuelo en la carrera (19-12-2026) */ torso.rotation.x = (run ? 0.3 : 0.05) + 0.09 * Math.abs(Math.sin(cyc)); torso.rotation.y = (run ? 0.16 : 0.1) * s1;   /* hombros que giran contra las piernas (19-12-2026) */   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
     } else {
       L.hip.rotation.set(0, 0, -0.04); R.hip.rotation.set(0, 0, 0.04); L.knee.rotation.x = R.knee.rotation.x = 0; body.position.y = 0; torso.rotation.x = 0;
       if (has("clay_depth")) {
@@ -3026,7 +3045,7 @@ function buildEarl3D(k: Kit) {
     const squeeze = has("squash_stretch") ? squash(p.bt, p.pose, p.mood) : 0;
     torso.scale.set(1 + squeeze * 0.4, 1 + 0.012 * Math.sin(t * 2.2) - squeeze, 1 + squeeze * 0.4);
     beard.position.y = 0.3 - 0.03 * open;
-    const useL = (run || walk) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
+    const useL = (run || walk || p.pose === "dance" || p.pose === "jump") ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     crown.visible = p.prop === "crown"; halo.visible = p.prop === "halo"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Pp.banana.visible = p.prop === "banana"; Pp.ruler.visible = p.prop === "ruler"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = Po.banana.visible = Po.ruler.visible = false; for (const n of COMMON_PROPS) { Pp[n].visible = p.prop === n; Po[n].visible = false; }
     kit(p.outfit, t);
     drawFace(p, open, t);
@@ -3151,17 +3170,17 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
   const pose = (p: Person3D, t: number, open: number, X: number, Z: number) => {
     const run = p.pose === "run", walk = p.pose === "walk";
     root.position.set(X, 0, Z);
-    body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? (p.heading ?? Math.PI / 2.4) : (p.turn ?? 0) + 0.15 * Math.sin(t * 0.7);
+    body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? cheat3q(p.heading ?? Math.PI / 2.4) : (p.turn ?? 0) + 0.15 * Math.sin(t * 0.7);
     const r = alive(rigFor(p, t), p, t, open);
     const kk = gesture(p.bt, t, p.from);
     if (run || walk) {
       const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1;
-      L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.3 : 0.6); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.3 : 0.6);   // rodillas siempre hacia delante
-      LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0);
-      if (has("clay_depth")) strideArms(LA, RA, run);
+      L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.5 : 0.85); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.5 : 0.85);   // rodillas siempre hacia delante
+      const aa = run ? 1.0 : 0.6; LA.sh.rotation.set(-aa * s1, 0, 0); RA.sh.rotation.set(aa * s1, 0, 0);
+      if (has("clay_depth")) strideArms(LA, RA, run, s1);
       else LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
-      body.position.y = 0.025 * (1 - Math.abs(s1)) - 0.6 * (1 - Math.cos(a * s1)); torso.rotation.x = (run ? 0.22 : 0.05) + 0.09 * Math.abs(Math.sin(cyc)); torso.rotation.y = (run ? 0.16 : 0.1) * s1;   /* hombros que giran contra las piernas (19-12-2026) */   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
+      body.position.y = (run ? 0.09 : 0.035) * (1 - Math.abs(s1)) - 0.6 * (1 - Math.cos(a * s1)); body.rotation.z = (run ? 0.025 : 0.05) * Math.sin(cyc);   /* vaivén de cadera y vuelo en la carrera (19-12-2026) */ torso.rotation.x = (run ? 0.3 : 0.05) + 0.09 * Math.abs(Math.sin(cyc)); torso.rotation.y = (run ? 0.16 : 0.1) * s1;   /* hombros que giran contra las piernas (19-12-2026) */   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
     } else {
       L.hip.rotation.set(0, 0, -0.04); R.hip.rotation.set(0, 0, 0.04); L.knee.rotation.x = R.knee.rotation.x = 0; body.position.y = 0; torso.rotation.x = 0;
       if (has("clay_depth")) {
@@ -3177,7 +3196,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     const squeeze = has("squash_stretch") ? squash(p.bt, p.pose, p.mood) : 0;
     torso.scale.set(1 + squeeze * 0.4, 1 + 0.012 * Math.sin(t * 2.2) - squeeze, 1 + squeeze * 0.4);
     nose.position.y = 0.24 + 0.01 * open;
-    const useL = (run || walk) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
+    const useL = (run || walk || p.pose === "dance" || p.pose === "jump") ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = p.prop === n; Po[n].visible = false; });
     kit(p.outfit, t);
     drawFace(p, open, t);
@@ -3264,15 +3283,15 @@ function buildGary3D(k: Kit) {
   const pose = (p: Person3D, t: number, open: number, X: number, Z: number) => {
     const run = p.pose === "run", walk = p.pose === "walk";
     root.position.set(X, 0, Z);
-    body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? (p.heading ?? -Math.PI / 2.4) : (p.turn ?? -0.12) - 0.1 * Math.sin(t * 0.6);   // mira un poco hacia Earl (que está a su izquierda)
+    body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? cheat3q(p.heading ?? -Math.PI / 2.4) : (p.turn ?? -0.12) - 0.1 * Math.sin(t * 0.6);   // mira un poco hacia Earl (que está a su izquierda)
     const r = alive(rigFor(p, t), p, t, open);
     const kk = gesture(p.bt, t, p.from);
     if (run || walk) {
       const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1;
-      L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.3 : 0.6); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.3 : 0.6);
-      LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0); LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
-      body.position.y = 0.025 * (1 - Math.abs(s1)) - 0.6 * (1 - Math.cos(a * s1)); torso.rotation.x = (run ? 0.22 : 0.02) + 0.09 * Math.abs(Math.sin(cyc));   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
+      L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.5 : 0.85); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.5 : 0.85);
+      const aa = run ? 1.0 : 0.6; LA.sh.rotation.set(-aa * s1, 0, 0); RA.sh.rotation.set(aa * s1, 0, 0); LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
+      body.position.y = (run ? 0.09 : 0.035) * (1 - Math.abs(s1)) - 0.6 * (1 - Math.cos(a * s1)); body.rotation.z = (run ? 0.025 : 0.05) * Math.sin(cyc);   /* vaivén de cadera y vuelo en la carrera (19-12-2026) */ torso.rotation.x = (run ? 0.3 : 0.02) + 0.09 * Math.abs(Math.sin(cyc));   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
     } else {
       L.hip.rotation.set(0, 0, -0.02); R.hip.rotation.set(0, 0, 0.02); L.knee.rotation.x = R.knee.rotation.x = 0; body.position.y = 0; torso.rotation.x = 0;
       LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk);
@@ -3283,7 +3302,7 @@ function buildGary3D(k: Kit) {
     torso.scale.set(1, 1 + 0.01 * Math.sin(t * 2.0), 1);
     const prop = p.prop ?? "clipboard";
     const standClip = !(run || walk) && r[0] < 25 && r[2] < 25 && prop === "clipboard";
-    const useL = standClip ? true : (run || walk) ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
+    const useL = standClip ? true : (run || walk || p.pose === "dance" || p.pose === "jump") ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = prop === n; Po[n].visible = false; });
     drawFace(p.mood, open, t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
@@ -3424,15 +3443,15 @@ function buildFamily3D(k: Kit, who: string) {
   const pose = (p: Person3D, t: number, open: number, X: number, Z: number) => {
     const run = p.pose === "run", walk = p.pose === "walk";
     root.position.set(X, 0, Z);
-    body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? (p.heading ?? -Math.PI / 2.4) : (p.turn ?? -0.12) - 0.1 * Math.sin(t * 0.6 + who.length);   // mira un poco hacia Earl
+    body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? cheat3q(p.heading ?? -Math.PI / 2.4) : (p.turn ?? -0.12) - 0.1 * Math.sin(t * 0.6 + who.length);   // mira un poco hacia Earl
     const r = alive(rigFor(p, t), p, t, open), kk = gesture(p.bt, t, p.from);
     if (run || walk) {
       const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1;
-      L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.3 : 0.6); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.3 : 0.6);
-      LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0);
-      if (has("clay_depth")) strideArms(LA, RA, run); else LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
-      body.position.y = 0.025 * (1 - Math.abs(s1)) - 0.6 * (1 - Math.cos(a * s1)); torso.rotation.x = (run ? 0.22 : 0.02) + 0.09 * Math.abs(Math.sin(cyc));   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
+      L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.5 : 0.85); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.5 : 0.85);
+      const aa = run ? 1.0 : 0.6; LA.sh.rotation.set(-aa * s1, 0, 0); RA.sh.rotation.set(aa * s1, 0, 0);
+      if (has("clay_depth")) strideArms(LA, RA, run, s1); else LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
+      body.position.y = (run ? 0.09 : 0.035) * (1 - Math.abs(s1)) - 0.6 * (1 - Math.cos(a * s1)); body.rotation.z = (run ? 0.025 : 0.05) * Math.sin(cyc);   /* vaivén de cadera y vuelo en la carrera (19-12-2026) */ torso.rotation.x = (run ? 0.3 : 0.02) + 0.09 * Math.abs(Math.sin(cyc));   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
     } else {
       L.hip.rotation.set(0, 0, -0.02); R.hip.rotation.set(0, 0, 0.02); L.knee.rotation.x = R.knee.rotation.x = 0; torso.rotation.x = 0;
       body.position.y = 0;
@@ -4165,7 +4184,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       { const from = new THREE.Vector3(w1.X + 0.3, 1.75, w1.Z), to = w2 && person2 ? new THREE.Vector3(w2.X, 1.3, w2.Z) : new THREE.Vector3(w1.X + (hero.fx > 0.5 ? -3 : 3), 0.2, w1.Z - 2.5);
         const ap = hero.pose === "throw" && !insert ? throwArc(from, to, hero.bt) : null; thrown.g.visible = !!ap;
         if (ap) { thrown.g.position.copy(ap); thrown.g.rotation.set(hero.bt * 14, hero.bt * 9, 0); Object.entries(thrown.props).forEach(([kk, o]) => { o.visible = kk === (hero!.prop ?? "ball"); }); } }
-      const ju = hero.pose === "jump" ? (hero.bt % 1) : -1, air = ju > 0.18 && ju < 0.78 ? Math.sin(((ju - 0.18) / 0.6) * Math.PI) * 0.5 : 0;
+      const ju = hero.pose === "jump" ? (hero.bt % 1) : -1, air = ju > 0.18 && ju < 0.78 ? (() => { const a = (ju - 0.18) / 0.6; return 4 * a * (1 - a) * 0.85; })() : 0;
       cartoonPass(e3.root, hero, t, rigFor, air);   // manos con forma, estirones e inercia (Cartoon.ts)
       if (signObj) {   // cartel en la mano más alta
         let hy = -1; const hp = new THREE.Vector3(w1.X + 0.35, 1.6, w1.Z);
