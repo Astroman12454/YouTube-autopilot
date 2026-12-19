@@ -17,7 +17,7 @@ def test_native_motion_uses_the_same_clock_for_camera_and_world():
 
 def test_faces_patterns_and_gesture_are_on_the_3d_models():
     code = (SRC / "Toon3D.tsx").read_text()
-    assert code.count("gesture(p.bt, t)") == 4   # Earl, Rocco, Gary y la familia (18-12-2026)
+    assert code.count("gesture(p.bt, t, p.from)") == 4   # Earl, Rocco, Gary y la familia (18-12-2026; con muelle desde la pose anterior 19-12-2026)
     assert code.count("expression(c, mood, t)") == 4
     assert "CanvasTexture(cv)" in code.split("function buildCaricature")[1].split("const shY")[0]
     assert "body.position.y = p.pose ===" not in code
@@ -90,3 +90,12 @@ for (const frame of [0,29,30,31,90,8]) {
   assert.equal(has("smooth_30"),false);
 }
 """], cwd=SRC.parent, check=True)
+
+
+def test_cartoon_motion_layer():
+    """19-12-2026 (Luis): movimientos de dibujos que se vean bien: muelle desde la pose anterior, vida en las poses y cuerpo que se asienta."""
+    code = (SRC / "Toon3D.tsx").read_text(encoding="utf-8") if "SRC" in globals() else open("cutaway/render/src/Toon3D.tsx").read()
+    assert code.count("alive(rigFor(p, t), p, t, open)") == 4 and code.count("settle(p, t, open, body, head, L, R)") == 4
+    assert "export function spring(bt: number)" in code and "if (done) hero = { ...hero, bt: person.bt - trav.tArrive, from:" in code
+    info = open("cutaway/render/src/InfoScene.tsx").read()
+    assert 'from: (prv ? person3d(prv.gr, 0)?.pose : undefined) ?? "stand"' in info

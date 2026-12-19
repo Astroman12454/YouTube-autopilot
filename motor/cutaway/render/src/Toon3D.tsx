@@ -2630,7 +2630,8 @@ export const TOON_SETS = Object.keys(SETS);
 // (ojos, cejas y boca que habla con la voz).
 export type Outfit = { kind?: "jersey"; c1?: string; c2?: string; num?: string; scarf?: boolean };
 export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; size?: number; face?: number; outfit?: Outfit;
-  path?: [number, number][]; dur?: number; heading?: number; dist?: number; fixed?: boolean; turn?: number };
+  path?: [number, number][]; dur?: number; heading?: number; dist?: number; fixed?: boolean; turn?: number;
+  from?: string };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
   recoil: [71, 48, 85, 40, -17, 0], plead: [33, 86, 33, 86, 12, 0], look: [8, 10, 31, 75, -16, 0],
   stand: [8, 10, 8, 10, 0, 0], talk: [20, 60, -10, 5, 0, 0], point: [10, 15, 160, 10, -6, 0], think: [25, 120, 10, 20, -10, 0], shrug: [60, 110, 60, 110, 8, 0],
@@ -2660,7 +2661,47 @@ export function actArms(p: { pose: string; bt: number }, LA: ArmPair, RA: ArmPai
     for (const [A, s] of [[LA, -1], [RA, 1]] as const) { A.sh.rotation.set(-0.55 * e, 0, s * 0.12); A.el.rotation.set(-0.7 * e, 0, 0); }
   }
 }
-export function rigFor(p: { pose: string; bt: number }, t: number): [number, number, number, number, number, number] {
+/** Movimiento de dibujos animados (Luis, 19-12-2026: «que parezcan de dibujos y se vean bien; que el movimiento no te eche para atrás»).
+ *  Doce principios aplicados a los gestos: el cambio de pose sale DESDE la pose anterior (nada de bajar los brazos y volver a subirlos),
+ *  con anticipación corta (2 fotogramas hacia el lado contrario), arco rápido y un pequeño rebote al llegar (muelle, ~8 %) que se asienta
+ *  en 0,35 s. Ver `spring`, `alive` y `settle`. */
+export function spring(bt: number): number {
+  const d = 0.3;   // llega en 0,3 s
+  if (bt <= 0) return 0;
+  if (bt < 0.06) return -0.06 * Math.sin((bt / 0.06) * Math.PI);   // anticipación
+  const u = (bt - 0.06) / d;
+  if (u >= 1.6) return 1;
+  return 1 - Math.exp(-u * 4.2) * Math.cos(u * 5.2);   // muelle subamortiguado: pasa un poco y vuelve
+}
+export function rigFor(p: { pose: string; bt: number; from?: string }, t: number): [number, number, number, number, number, number] {
+  const to = rigBase(p, t);
+  if (p.from === undefined || p.from === p.pose) return to;
+  const fr = rigBase({ pose: p.from, bt: 9 }, t), e = spring(p.bt);
+  return to.map((v, i) => fr[i] + (v - fr[i]) * e) as [number, number, number, number, number, number];
+}
+/** Vida en las poses quietas: los brazos nunca están congelados (deriva lenta de 2–4°), y al hablar el brazo del gesto marca el ritmo
+ *  de la voz (sube con cada sílaba fuerte, como los presentadores de dibujos). */
+export function alive(r: [number, number, number, number, number, number], p: { pose: string; bt: number; fx?: number }, t: number, open: number) {
+  if (BIG_POSES.includes(p.pose as never) || p.pose === "run" || p.pose === "walk") return r;
+  const ph = (p.fx ?? 0.5) * 7, talky = ["talk", "point", "shrug", "plead", "stand", "think", "wave", "cross_arms"].includes(p.pose);
+  const beat = talky ? Math.min(1, open * 1.8) : 0;
+  return [r[0] + 2.5 * Math.sin(t * 1.3 + ph), r[1] + 4 * Math.sin(t * 1.7 + ph) + 6 * beat * 0.5, r[2] + 2.5 * Math.sin(t * 1.1 + ph + 1) + 9 * beat,
+    r[3] + 4 * Math.sin(t * 1.9 + ph + 2) + 14 * beat, r[4] + 3 * beat * Math.sin(t * 9), r[5]] as [number, number, number, number, number, number];
+}
+/** Cuerpo vivo: balanceo del peso de un pie a otro, cabeza que asiente al hablar y, al llegar andando, las piernas se asientan en vez de
+ *  quedarse rectas de golpe. */
+export function settle(p: { pose: string; bt: number; fx?: number; from?: string }, t: number, open: number, body: THREE.Object3D, head: THREE.Object3D, L?: Leg, R?: Leg) {
+  if (BIG_POSES.includes(p.pose as never) || p.pose === "run" || p.pose === "walk") return;
+  const ph = (p.fx ?? 0.5) * 5;
+  body.rotation.z += 0.018 * Math.sin(t * 0.9 + ph);
+  head.rotation.x += 0.07 * Math.min(1, open * 1.6) * (0.6 + 0.4 * Math.sin(t * 7.3));
+  if (L && R && (p.from === "walk" || p.from === "run") && p.bt < 0.35) {
+    const a = (1 - p.bt / 0.35) ** 2 * (p.from === "run" ? 0.5 : 0.3), s1 = Math.sin(p.bt * 14);
+    L.hip.rotation.x += a * s1; R.hip.rotation.x -= a * s1; L.knee.rotation.x += Math.max(0, -s1) * a; R.knee.rotation.x += Math.max(0, s1) * a;
+    body.position.y -= 0.03 * a;
+  }
+}
+function rigBase(p: { pose: string; bt: number }, t: number): [number, number, number, number, number, number] {
   void t;
   if (p.pose === "sit") return [18, 62, 18, 62, 0, 0];
   if (p.pose === "stand_up") { const e = Math.min(1, Math.max(0, p.bt / 0.7)); return [18 - 10 * e, 62 - 52 * e, 18 - 10 * e, 62 - 52 * e, 0, 0]; }
@@ -2745,7 +2786,8 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   return out;
 }
 
-function gesture(bt: number, t: number) {
+function gesture(bt: number, t: number, from?: string) {
+  if (from !== undefined) return 1;   // con pose anterior: el paso de una a otra lo hace rigFor (muelle), sin bajar los brazos
   const u = Math.min(1, Math.max(0, bt / 0.32));
   return 1 - (t < 0.32 ? 0.3 : 1) * (1 - u) ** 2 * (1 + 2 * u);
 }
@@ -2883,8 +2925,8 @@ function buildEarl3D(k: Kit) {
     const run = p.pose === "run", walk = p.pose === "walk";
     root.position.set(X, 0, Z);
     body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? (p.heading ?? Math.PI / 2.4) : (p.turn ?? 0) + 0.15 * Math.sin(t * 0.7);   // de lado al andar (hacia la derecha); de frente, girando un poco
-    const r = rigFor(p, t);
-    const kk = gesture(p.bt, t);
+    const r = alive(rigFor(p, t), p, t, open);
+    const kk = gesture(p.bt, t, p.from);
     if (run || walk) {
       const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1; L.knee.rotation.x = -Math.max(0, -s1) * (run ? 1.2 : 0.5) * -1 * -1; R.knee.rotation.x = -Math.max(0, s1) * (run ? 1.2 : 0.5) * -1 * -1;
@@ -2892,7 +2934,7 @@ function buildEarl3D(k: Kit) {
       LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0);
       if (has("clay_depth")) strideArms(LA, RA, run);
       else LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
-      body.position.y = 0.025 * (1 - Math.abs(s1)) - 0.6 * (1 - Math.cos(a * s1)); torso.rotation.x = (run ? 0.22 : 0.05) + 0.09 * Math.abs(Math.sin(cyc));   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
+      body.position.y = 0.025 * (1 - Math.abs(s1)) - 0.6 * (1 - Math.cos(a * s1)); torso.rotation.x = (run ? 0.22 : 0.05) + 0.09 * Math.abs(Math.sin(cyc)); torso.rotation.y = (run ? 0.16 : 0.1) * s1;   /* hombros que giran contra las piernas (19-12-2026) */   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
     } else {
       L.hip.rotation.set(0, 0, -0.04); R.hip.rotation.set(0, 0, 0.04); L.knee.rotation.x = R.knee.rotation.x = 0; body.position.y = 0; torso.rotation.x = 0;
       if (has("clay_depth")) {
@@ -2913,6 +2955,7 @@ function buildEarl3D(k: Kit) {
     drawFace(p, open, t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(p.mood, t, head, torso);   // lenguaje corporal de la actitud
+    settle(p, t, open, body, head, L, R);   // peso, cabeza al hablar y piernas que se asientan (19-12-2026)
   };
   root.updateMatrixWorld(true);
   const hgt = new THREE.Box3().setFromObject(root).max.y;
@@ -3032,8 +3075,8 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     const run = p.pose === "run", walk = p.pose === "walk";
     root.position.set(X, 0, Z);
     body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? (p.heading ?? Math.PI / 2.4) : (p.turn ?? 0) + 0.15 * Math.sin(t * 0.7);
-    const r = rigFor(p, t);
-    const kk = gesture(p.bt, t);
+    const r = alive(rigFor(p, t), p, t, open);
+    const kk = gesture(p.bt, t, p.from);
     if (run || walk) {
       const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1;
@@ -3041,7 +3084,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
       LA.sh.rotation.set(-a * s1, 0, 0); RA.sh.rotation.set(a * s1, 0, 0);
       if (has("clay_depth")) strideArms(LA, RA, run);
       else LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
-      body.position.y = 0.025 * (1 - Math.abs(s1)) - 0.6 * (1 - Math.cos(a * s1)); torso.rotation.x = (run ? 0.22 : 0.05) + 0.09 * Math.abs(Math.sin(cyc));   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
+      body.position.y = 0.025 * (1 - Math.abs(s1)) - 0.6 * (1 - Math.cos(a * s1)); torso.rotation.x = (run ? 0.22 : 0.05) + 0.09 * Math.abs(Math.sin(cyc)); torso.rotation.y = (run ? 0.16 : 0.1) * s1;   /* hombros que giran contra las piernas (19-12-2026) */   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
     } else {
       L.hip.rotation.set(0, 0, -0.04); R.hip.rotation.set(0, 0, 0.04); L.knee.rotation.x = R.knee.rotation.x = 0; body.position.y = 0; torso.rotation.x = 0;
       if (has("clay_depth")) {
@@ -3063,6 +3106,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     drawFace(p, open, t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(p.mood, t, head, torso);   // lenguaje corporal de la actitud
+    settle(p, t, open, body, head, L, R);   // peso, cabeza al hablar y piernas que se asientan (19-12-2026)
   };
   root.updateMatrixWorld(true);
   const hgt = new THREE.Box3().setFromObject(root).max.y;
@@ -3144,8 +3188,8 @@ function buildGary3D(k: Kit) {
     const run = p.pose === "run", walk = p.pose === "walk";
     root.position.set(X, 0, Z);
     body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? (p.heading ?? -Math.PI / 2.4) : (p.turn ?? -0.12) - 0.1 * Math.sin(t * 0.6);   // mira un poco hacia Earl (que está a su izquierda)
-    const r = rigFor(p, t);
-    const kk = gesture(p.bt, t);
+    const r = alive(rigFor(p, t), p, t, open);
+    const kk = gesture(p.bt, t, p.from);
     if (run || walk) {
       const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1;
@@ -3167,6 +3211,7 @@ function buildGary3D(k: Kit) {
     drawFace(p.mood, open, t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(p.mood, t, head, torso);   // lenguaje corporal de la actitud
+    settle(p, t, open, body, head, L, R);   // peso, cabeza al hablar y piernas que se asientan (19-12-2026)
   };
   root.updateMatrixWorld(true);
   const hgt = new THREE.Box3().setFromObject(root).max.y;
@@ -3303,7 +3348,7 @@ function buildFamily3D(k: Kit, who: string) {
     const run = p.pose === "run", walk = p.pose === "walk";
     root.position.set(X, 0, Z);
     body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? (p.heading ?? -Math.PI / 2.4) : (p.turn ?? -0.12) - 0.1 * Math.sin(t * 0.6 + who.length);   // mira un poco hacia Earl
-    const r = rigFor(p, t), kk = gesture(p.bt, t);
+    const r = alive(rigFor(p, t), p, t, open), kk = gesture(p.bt, t, p.from);
     if (run || walk) {
       const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
       L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1;
@@ -3323,6 +3368,7 @@ function buildFamily3D(k: Kit, who: string) {
     drawFace(p, open, t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(p.mood, t, head, torso);   // lenguaje corporal de la actitud
+    settle(p, t, open, body, head, L, R);   // peso, cabeza al hablar y piernas que se asientan (19-12-2026)
   };
   root.updateMatrixWorld(true);
   root.scale.setScalar(sp.h / new THREE.Box3().setFromObject(root).max.y);   // altura real de cada uno
@@ -3795,7 +3841,10 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
         if (roomT) w1 = { X: Math.min(roomT.hx - 0.6, Math.max(-roomT.hx + 0.6, w1.X)), Z: Math.min(roomT.z1 - 1.2, Math.max(roomT.z0 + 0.7, w1.Z)) };
         trav.X = w1.X; trav.Z = w1.Z;
         hero = done ? { ...person, pose: "fall", bt: tf, heading: trav.heading } : { ...person, pose: "run", heading: trav.heading, dist: trav.dist };
-      } else hero = { ...person, heading: trav.heading, dist: trav.dist, pose: trav.arrived && !person.path ? person.pose : done ? "stand" : person.pose === "run" ? "run" : "walk" };
+      } else {
+        hero = { ...person, heading: trav.heading, dist: trav.dist, pose: trav.arrived && !person.path ? person.pose : done ? "stand" : person.pose === "run" ? "run" : "walk" };
+        if (done) hero = { ...hero, bt: person.bt - trav.tArrive, from: person.pose === "run" ? "run" : "walk" };   // al llegar se asienta (settle)
+      }
     }
     // el acompañante también puede andar (path en su gráfico): hacia Earl/Rocco, irse al fondo…
     const roomT2 = roomT;

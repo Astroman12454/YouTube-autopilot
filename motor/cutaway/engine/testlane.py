@@ -620,8 +620,10 @@ Answer ONLY JSON {{"ok": true|false, "problems": ["..."]}}. ok=false ONLY for th
 - the main character missing from a frame where the script needs him;
 - two OVERLAY captions/headlines drawn on top of EACH OTHER so they cannot be read, or an overlay caption cut off by the frame edge;
 - a place that clearly contradicts its sentence (e.g. a beach when the sentence is in an office).
-- an ACTION the sentence narrates that is clearly not shown (e.g. "you get married" with no priest/partner/altar, "cops arrest you" with no police,
-  "the judge" with no judge): name the action and the scene.
+- the MAIN EVENT of a scene clearly missing: a ceremony or encounter that needs people or a place that are not there at all (e.g. "you get
+  married" with no priest/partner/altar, "cops arrest you" with no police, "the judge" with no judge). Only the main event, not every verb;
+  never for slang or figurative wording ("ate the door" = crashed into it); never when the character and the main object or place of the
+  sentence are on screen (a cartoon shorthand of the action is fine).
 NOT problems (never fail for these): the big headline at the top sitting over signs, screens or objects of the 3D set (that is the normal
 style); headlines and captions are short summaries, so they do not repeat every word of the script; a caption mid-animation (fading or
 sliding in); stylized cartoon arms, hands and legs; minor style taste. (Earlier checks of 14-12-2026 failed good videos for these.)"""

@@ -21,6 +21,7 @@ from pathlib import Path
 NETS = ("youtube", "instagram", "tiktok")
 NAME = {"youtube": "YouTube", "instagram": "Instagram", "tiktok": "TikTok"}
 MIN_AGE_H = 20          # cifras de vídeos más jóvenes no valen (Buffer refresca una vez al día)
+MIN_N = 3             # vídeos medidos que hacen falta en cada ventana para comparar
 DROP, RISE = 0.6, 1.5   # alerta si la mediana reciente cae por debajo del 60 % o sube por encima del 150 % de la anterior
 REASONS = [("titulares encimados", r"on top of each other|overlap"), ("texto cortado", r"cut off"),
            ("imagen no cuadra con el guion", r"contradict|does not match|doesn't match"), ("objeto flotando", r"float"),
@@ -99,8 +100,13 @@ def build(root: Path, today: datetime) -> tuple[str, str]:
     before = [v for t, v in aged if timedelta(days=3) < today - t <= timedelta(days=10)]
     alerts, lines = [], []
     for net in NETS:
-        a, b = _med(_stat(v, net, "views") for v in recent), _med(_stat(v, net, "views") for v in before)
-        pa, pb = _med(_stat(v, net, "avg_view_pct") for v in recent), _med(_stat(v, net, "avg_view_pct") for v in before)
+        ra, rb = [_stat(v, net, "views") for v in recent], [_stat(v, net, "views") for v in before]
+        # 19-12-2026: con 1–2 vídeos medidos no hay alerta (un re-subido de hoy daba «YouTube 88 frente a 1.057»)
+        a = _med(ra) if sum(x is not None for x in ra) >= MIN_N else None
+        b = _med(rb) if sum(x is not None for x in rb) >= MIN_N else None
+        qa, qb = [_stat(v, net, "avg_view_pct") for v in recent], [_stat(v, net, "avg_view_pct") for v in before]
+        pa = _med(qa) if sum(x is not None for x in qa) >= MIN_N else None
+        pb = _med(qb) if sum(x is not None for x in qb) >= MIN_N else None
         lines.append(f"| {NAME[net]} | {_fmt(a)} | {_fmt(b)} | {_fmt(pa, True)} | {_fmt(pb, True)} |")
         if a is not None and b:
             r = a / b
