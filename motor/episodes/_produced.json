@@ -883,7 +883,7 @@
       "id": "2026-12-19-gas-station-hero-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "title": "POV: You Ate The 3 AM Gas Station Hot Dog",
       "slot": "23:00",
       "note": "Producción 23:00 (Claude). QA superado. IG, TikTok y YouTube programados en Buffer.",
@@ -894,7 +894,19 @@
         "youtube": "6b26e6b1425e7504c4595543"
       },
       "render_run": 50531743104,
-      "hashtag_set": "A"
+      "hashtag_set": "A",
+      "published": {
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhJWYbEhKew/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7721138077447523623",
+          "youtube": "https://www.youtube.com/shorts/UpXnVBRp_Hw"
+        }
+      }
     }
   ]
 }
