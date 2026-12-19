@@ -1739,6 +1739,539 @@
           }
         }
       ]
+    },
+    "dunk": {
+      "desc": "mate de baloncesto: canasta, defensor que salta tarde, público que grita; la canasta de cerca",
+      "triggers": [
+        "\\bdunk(s|ed|ing)?\\b",
+        "\\bslam dunk\\b",
+        "\\bbuzzer.?beater\\b",
+        "\\bthree.?pointer\\b",
+        "\\bnba\\b",
+        "\\bshoot(s)? hoops\\b",
+        "\\bbasketball\\b"
+      ],
+      "alt": [
+        {
+          "bg_re": "basketball|arena|court"
+        }
+      ],
+      "pieces": [
+        [
+          "hoop",
+          0.55,
+          -1.7,
+          0,
+          {}
+        ]
+      ],
+      "roles": {
+        "defender": {
+          "at": [
+            1.25,
+            -0.7,
+            -0.7
+          ],
+          "costume": "athlete"
+        },
+        "fan1": {
+          "at": [
+            -1.4,
+            -1.5,
+            0.4
+          ],
+          "costume": "guest",
+          "hold": "cup"
+        },
+        "fan2": {
+          "at": [
+            2.0,
+            -1.9,
+            -0.4
+          ],
+          "costume": "guest_dress"
+        }
+      },
+      "steps": [
+        {
+          "n": "drive",
+          "shot": "wide",
+          "hero": {
+            "pose": "run",
+            "mood": "smug",
+            "prop": "ball"
+          },
+          "roles": {
+            "defender": "block",
+            "fan1": "cheer",
+            "fan2": "clap"
+          }
+        },
+        {
+          "n": "dunk",
+          "shot": "detail",
+          "focus": "piece:0",
+          "hero": {
+            "pose": "jump",
+            "mood": "evil",
+            "prop": "ball"
+          },
+          "roles": {
+            "defender": "block",
+            "fan1": "cheer",
+            "fan2": "cheer"
+          }
+        },
+        {
+          "n": "crowd",
+          "shot": "wide",
+          "hero": {
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          "roles": {
+            "defender": "facepalm",
+            "fan1": "cheer",
+            "fan2": "cheer"
+          },
+          "burst": "confetti"
+        }
+      ]
+    },
+    "touchdown": {
+      "desc": "touchdown: postes del campo, árbitro a rayas que levanta los brazos, rival en el suelo de la vergüenza",
+      "triggers": [
+        "\\btouchdown\\b",
+        "\\bfield goal\\b",
+        "\\bsuper bowl\\b",
+        "\\bquarterback\\b",
+        "\\bnfl\\b",
+        "\\bend zone\\b",
+        "\\bfootball game\\b"
+      ],
+      "alt": [
+        {
+          "bg_re": "stadium|football|tailgate"
+        }
+      ],
+      "pieces": [
+        [
+          "goalposts",
+          0.4,
+          -3.3,
+          0,
+          {}
+        ]
+      ],
+      "roles": {
+        "ref": {
+          "at": [
+            -1.15,
+            -1.2,
+            0.5
+          ],
+          "costume": "referee",
+          "hold": "whistle"
+        },
+        "rival": {
+          "at": [
+            1.3,
+            -0.9,
+            -0.6
+          ],
+          "costume": "athlete"
+        }
+      },
+      "steps": [
+        {
+          "n": "catch",
+          "shot": "wide",
+          "hero": {
+            "pose": "jump",
+            "mood": "shock",
+            "prop": "football"
+          },
+          "roles": {
+            "ref": "point",
+            "rival": "block"
+          }
+        },
+        {
+          "n": "signal",
+          "shot": "detail",
+          "focus": "ref",
+          "hero": {
+            "pose": "cheer",
+            "mood": "happy",
+            "prop": "football"
+          },
+          "roles": {
+            "ref": "raise",
+            "rival": "facepalm"
+          }
+        },
+        {
+          "n": "dance",
+          "shot": "two",
+          "hero": {
+            "pose": "dance",
+            "mood": "smug",
+            "prop": "football"
+          },
+          "roles": {
+            "ref": "clap",
+            "rival": "facepalm"
+          },
+          "burst": "confetti"
+        }
+      ]
+    },
+    "workout": {
+      "desc": "gimnasio: entrenador con silbato gritando, culturista levantando pesas, máquinas; el entrenador de cerca",
+      "triggers": [
+        "\\bgym\\b",
+        "\\bwork(s|ed)? out\\b",
+        "\\bworkout\\b",
+        "\\bpersonal trainer\\b",
+        "\\bbench press\\b",
+        "\\bleg day\\b",
+        "\\bprotein shake\\b"
+      ],
+      "alt": [
+        {
+          "bg_re": "gym|fitness"
+        }
+      ],
+      "pieces": [
+        [
+          "squat_rack",
+          -1.5,
+          -1.8,
+          0,
+          {}
+        ],
+        [
+          "dumbbells",
+          1.6,
+          -1.6,
+          -0.2,
+          {}
+        ]
+      ],
+      "roles": {
+        "trainer": {
+          "at": [
+            0.95,
+            -0.5,
+            -0.8
+          ],
+          "costume": "trainer",
+          "hold": "whistle"
+        },
+        "bro": {
+          "at": [
+            -1.4,
+            -0.8,
+            0.5
+          ],
+          "costume": "athlete",
+          "hold": "dumbbell"
+        }
+      },
+      "steps": [
+        {
+          "n": "lift",
+          "shot": "wide",
+          "hero": {
+            "pose": "cheer",
+            "mood": "angry"
+          },
+          "roles": {
+            "trainer": "point",
+            "bro": "lift"
+          }
+        },
+        {
+          "n": "yell",
+          "shot": "detail",
+          "focus": "trainer",
+          "hero": {
+            "pose": "panic",
+            "mood": "scared"
+          },
+          "roles": {
+            "trainer": "raise",
+            "bro": "lift"
+          }
+        },
+        {
+          "n": "fail",
+          "shot": "wide",
+          "hero": {
+            "pose": "fall",
+            "mood": "cry"
+          },
+          "roles": {
+            "trainer": "facepalm",
+            "bro": "lift"
+          }
+        }
+      ]
+    },
+    "eating_contest": {
+      "desc": "concurso de comer: mesa larga con platos, rival comiendo sin parar, presentador con micrófono; el trofeo al final",
+      "triggers": [
+        "\\beating contest\\b",
+        "\\bhot ?dog contest\\b",
+        "\\beat(s)? \\d+ (hot ?dogs|burgers|wings|pies|tacos)\\b",
+        "\\bcompetitive eat"
+      ],
+      "pieces": [
+        [
+          "contest_table",
+          0.0,
+          -1.1,
+          0,
+          {
+            "w": 3.2
+          }
+        ]
+      ],
+      "roles": {
+        "rival": {
+          "at": [
+            -1.0,
+            -1.6,
+            0.2
+          ],
+          "costume": "guest",
+          "hold": "burger"
+        },
+        "host": {
+          "at": [
+            1.6,
+            -1.3,
+            -0.5
+          ],
+          "costume": "tux",
+          "hold": "mic"
+        }
+      },
+      "steps": [
+        {
+          "n": "eat",
+          "shot": "wide",
+          "hero": {
+            "pose": "drink",
+            "mood": "evil",
+            "prop": "hotdog"
+          },
+          "roles": {
+            "rival": "eat",
+            "host": "mic"
+          }
+        },
+        {
+          "n": "stuffed",
+          "shot": "two",
+          "hero": {
+            "pose": "facepalm",
+            "mood": "disgust",
+            "prop": "hotdog"
+          },
+          "roles": {
+            "rival": "eat",
+            "host": "gasp"
+          }
+        },
+        {
+          "n": "win",
+          "shot": "wide",
+          "hero": {
+            "pose": "cheer",
+            "mood": "happy",
+            "prop": "trophy"
+          },
+          "roles": {
+            "rival": "facepalm",
+            "host": "clap"
+          },
+          "burst": "confetti"
+        }
+      ]
+    },
+    "flight": {
+      "desc": "en el avión: azafata con su bandeja y la demostración, pasajeros sentados; turbulencias",
+      "triggers": [
+        "\\bflight attendant\\b",
+        "\\bon the plane\\b",
+        "\\bturbulence\\b",
+        "\\bboarding\\b",
+        "\\bmid.?flight\\b",
+        "\\bseat belt\\b",
+        "\\bthe pilot (says|announces)\\b"
+      ],
+      "alt": [
+        {
+          "bg_re": "plane|airplane|cabin|airport"
+        }
+      ],
+      "pieces": [],
+      "roles": {
+        "attendant": {
+          "at": [
+            0.95,
+            -0.55,
+            -0.8
+          ],
+          "costume": "attendant",
+          "hold": "tray"
+        },
+        "p1": {
+          "at": [
+            -1.25,
+            -1.3,
+            0
+          ],
+          "costume": "guest",
+          "sit": true
+        },
+        "p2": {
+          "at": [
+            1.75,
+            -1.6,
+            0
+          ],
+          "costume": "guest_dress",
+          "sit": true
+        }
+      },
+      "steps": [
+        {
+          "n": "board",
+          "shot": "wide",
+          "hero": {
+            "pose": "wave",
+            "mood": "happy"
+          },
+          "roles": {
+            "attendant": "talk",
+            "p1": "read",
+            "p2": "talk"
+          }
+        },
+        {
+          "n": "safety",
+          "shot": "detail",
+          "focus": "attendant",
+          "hero": {
+            "pose": "think",
+            "mood": "confused"
+          },
+          "roles": {
+            "attendant": "raise",
+            "p1": "read",
+            "p2": "gasp"
+          }
+        },
+        {
+          "n": "turbulence",
+          "shot": "wide",
+          "hero": {
+            "pose": "panic",
+            "mood": "scared"
+          },
+          "roles": {
+            "attendant": "cry",
+            "p1": "gasp",
+            "p2": "cry"
+          }
+        }
+      ]
+    },
+    "black_friday": {
+      "desc": "Black Friday: carro de la compra, estanterías, compradoras que se pelean por la última caja con un tirón",
+      "triggers": [
+        "\\bblack friday\\b",
+        "\\bdoorbuster\\b",
+        "\\bshopping spree\\b",
+        "\\blast one on the shelf\\b",
+        "\\bfight over (the )?(last|a)\\b"
+      ],
+      "alt": [
+        {
+          "bg_re": "blackfriday|doorbuster|costco|warehouse"
+        }
+      ],
+      "pieces": [
+        [
+          "shopping_cart",
+          0.85,
+          -0.35,
+          -0.4,
+          {}
+        ]
+      ],
+      "roles": {
+        "rival1": {
+          "at": [
+            -1.05,
+            -0.8,
+            0.6
+          ],
+          "costume": "guest_dress",
+          "hold": "box"
+        },
+        "rival2": {
+          "at": [
+            1.6,
+            -1.5,
+            -0.4
+          ],
+          "costume": "guest",
+          "hold": "box"
+        }
+      },
+      "steps": [
+        {
+          "n": "spot",
+          "shot": "wide",
+          "hero": {
+            "pose": "point",
+            "mood": "shock"
+          },
+          "roles": {
+            "rival1": "raise",
+            "rival2": "point"
+          }
+        },
+        {
+          "n": "grab",
+          "shot": "detail",
+          "focus": "rival1",
+          "hero": {
+            "pose": "run",
+            "mood": "angry"
+          },
+          "roles": {
+            "rival1": "raise",
+            "rival2": "gasp"
+          }
+        },
+        {
+          "n": "win",
+          "shot": "two",
+          "hero": {
+            "pose": "cheer",
+            "mood": "evil",
+            "prop": "bag"
+          },
+          "roles": {
+            "rival1": "facepalm",
+            "rival2": "cry"
+          }
+        }
+      ]
     }
   }
 }

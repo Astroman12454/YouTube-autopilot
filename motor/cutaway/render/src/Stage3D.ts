@@ -54,6 +54,10 @@ const COSTUMES: Record<string, { o: O; acc?: string[] }> = {
   crew: { o: { c: "#3a3a40", pants: "#2a2a35", cap: true, capC: "#1d1d22" } },
   rocker: { o: { c: "#1d1d22", pants: "#2a3a5a", style: "spiky" } },
   rocker_dress: { o: { dress: true, c: "#8a2ad6", style: "puff" } },
+  athlete: { o: { c: "#1d3a8a", pants: "#1d3a8a", style: "short", fixedSize: false }, acc: ["number"] },
+  referee: { o: { c: "#f4f4f2", pants: "#111114", cap: true, capC: "#111114" }, acc: ["stripes"] },
+  trainer: { o: { c: "#d6262e", pants: "#2a2a35", style: "bald" }, acc: ["whistle"] },
+  attendant: { o: { dress: true, c: "#1d2a5a", style: "bun" }, acc: ["scarf"] },
   soldier: { o: { c: "#4a5a32", pants: "#4a5a32", cap: true, capC: "#3a4a28", fixedSize: true, beard: false, glasses: false }, acc: ["badge"] },
 };
 export const STAGE_COSTUMES = Object.keys(COSTUMES);
@@ -72,6 +76,10 @@ function accessory(k: KitLike, g: THREE.Object3D, a: string) {
   else if (a === "shirtfront") k.box(0.12, 0.3, 0.015, 0xffffff, 0, 1.2, f + 0.015, 0.005, g);
   else if (a === "steth") { [-0.08, 0.08].forEach((x) => k.box(0.02, 0.26, 0.02, 0x3a3a40, x, 1.2, f + 0.03, 0.005, g)); k.cyl(0.035, 0.035, 0.015, 0xc8ccd4, 0.08, 1.06, f + 0.04, g, 14).rotation.x = Math.PI / 2; }
   else if (a === "mortarboard") { k.cyl(0.2, 0.2, 0.1, 0x111114, 0, 1.76, 0, g, 16); k.box(0.46, 0.03, 0.46, 0x111114, 0, 1.82, 0, 0.005, g); k.box(0.02, 0.18, 0.02, 0xf2c84a, 0.2, 1.74, 0.12, 0.005, g); }
+  else if (a === "number") { k.box(0.16, 0.2, 0.015, 0xffffff, 0, 1.18, f + 0.015, 0.004, g); k.box(0.05, 0.14, 0.012, 0x1d3a8a, 0, 1.18, f + 0.025, 0.003, g); }
+  else if (a === "stripes") for (let i = -2; i <= 2; i++) k.box(0.045, 0.42, 0.012, 0x111114, i * 0.085, 1.13, f + 0.01, 0.003, g);
+  else if (a === "whistle") { k.box(0.01, 0.2, 0.01, 0x2a6ad6, 0, 1.25, f + 0.02, 0.002, g); k.box(0.05, 0.03, 0.03, 0xc8ccd4, 0, 1.14, f + 0.03, 0.006, g); }
+  else if (a === "scarf") { k.box(0.14, 0.06, 0.03, 0xd6262e, 0, 1.34, f + 0.02, 0.01, g); k.box(0.05, 0.12, 0.02, 0xd6262e, 0.04, 1.27, f + 0.025, 0.01, g); }
   else if (a === "book") k.box(0.2, 0.26, 0.05, 0x5a1a1a, -0.13, 1.08, f + 0.04, 0.01, g);
 }
 
@@ -96,6 +104,10 @@ function holdItem(k: KitLike, hand: THREE.Object3D, kind: string, T: Ctx["T"]) {
   else if (kind === "trophy") { k.box(0.1, 0.04, 0.1, 0x6a4a2a, 0, -0.04, 0, 0.01, h); k.cyl(0.018, 0.025, 0.07, 0xf2c84a, 0, 0.02, 0, h, 10); const c = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.035, 0.12, 16, 1, true), T(0xf2c84a, 0.25)); c.position.y = 0.11; h.add(c); }
   else if (kind === "guitar") { const b = k.ball(0.15, 0xc84a2a, 0, -0.05, 0.05, h); b.scale.set(1, 1.25, 0.4); k.box(0.04, 0.42, 0.03, 0x3a2a1a, 0, 0.25, 0.05, 0.01, h); h.rotation.z = 1.1; }
   else if (kind === "cup") { k.cyl(0.045, 0.036, 0.13, 0xd6262e, 0, 0, 0, h, 14); }
+  else if (kind === "whistle") { k.box(0.06, 0.035, 0.035, 0xc8ccd4, 0, 0, 0.02, 0.008, h); }
+  else if (kind === "dumbbell") { const bar = k.cyl(0.015, 0.015, 0.3, 0xb8bcc4, 0, 0, 0, h, 8); bar.rotation.z = Math.PI / 2; [-0.13, 0.13].forEach((x) => { const w = k.cyl(0.06, 0.06, 0.05, 0x1d1d22, x, 0, 0, h, 14); w.rotation.z = Math.PI / 2; }); }
+  else if (kind === "burger") { [[0.07, 0.03, 0xd89a4a, 0.04], [0.075, 0.025, 0x6a3a1a, 0.01], [0.075, 0.01, 0x6ac04a, -0.005], [0.07, 0.025, 0xd89a4a, -0.025]].forEach(([r, hh, c, y]) => k.cyl(r, r, hh, c, 0, y, 0, h, 16)); }
+  else if (kind === "box") { k.box(0.32, 0.22, 0.12, 0xf2c84a, 0, 0, 0.04, 0.02, h); k.box(0.2, 0.12, 0.005, 0x2a6ad6, 0, 0.01, 0.105, 0.003, h); }
   return h;
 }
 
@@ -210,6 +222,9 @@ export function animateStage(st: StageObj, step: StageStep, t: number, sbt: numb
       case "dance": g.position.y += 0.06 * Math.abs(Math.sin(t * 7.5 + ph)); g.rotation.y += 0.35 * Math.sin(t * 3.75 + ph); arm(-2.2 - 0.5 * Math.sin(t * 7.5 + ph), 0.3);
         r.legs.forEach((l, j) => { l.rotation.x = (j ? -1 : 1) * 0.3 * Math.sin(t * 7.5 + ph); }); break;
       case "salute": arm(-2.45, -0.95); break;
+      case "block": arm(-2.9, 0.2); g.position.y += 0.18 * Math.abs(Math.sin(t * 4 + ph)); break;   // salta con el brazo arriba
+      case "lift": arm(-1.2 - 1.2 * (0.5 + 0.5 * Math.sin(t * 4 + ph)), 0.05); break;               // sube y baja la pesa
+      case "eat": { const u = ((t * 1.7 + ph) % 1), up = u < 0.4 ? u / 0.4 : 1 - (u - 0.4) / 0.6; if (G) { G.rotation.x = -0.5 - 1.6 * ease(up); G.rotation.z = -0.35 * up; } g.rotation.x = 0.08; break; }
       case "march": { const s = Math.sin(t * 7); g.position.y += 0.04 * Math.abs(s); r.legs.forEach((l, j) => { l.rotation.x = (j ? -1 : 1) * 0.45 * s; }); arm(-0.4 * s); break; }
       case "strum": arm(-0.85 - 0.2 * Math.sin(t * 14 + ph), -0.55); g.position.y += 0.03 * Math.abs(Math.sin(t * 4)); break;
       default: arm(-0.55, 0.05);
