@@ -821,11 +821,33 @@
       "id": "2026-12-19-driveway-ticket-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "queued",
+      "status": "scheduled",
       "title": "POV: I Got A Ticket In My Own Driveway",
       "slot": "20:30",
       "scheduled_at": "2026-12-19T20:30+0100",
-      "note": "Producción 20:30 (Claude). Experimento: cast recurring (Officer Bandit)."
+      "note": "Producción 20:30 (Claude). QA superado. IG, TikTok y YouTube programados en Buffer. Experimento: cast recurring (Officer Bandit).",
+      "render_run": 50519850143,
+      "render": {
+        "qa": "passed",
+        "duration_s": 25.77,
+        "lufs": -14.1
+      },
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-19T19:28:53.000Z",
+        "publish_run": 50522450443,
+        "post_ids": {
+          "instagram": "6b26ca54cdca2b4c2a2dab4c",
+          "tiktok": "6b26ca54425e7504c44f34f5",
+          "youtube": "6b26ca55ba690c34a1eeefa9"
+        }
+      }
     }
   ]
 }
