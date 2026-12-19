@@ -1,0 +1,84 @@
+{
+  "episode_id": "2026-12-19-button-king-01-en",
+  "title": "POV: I Pressed Every Elevator Button",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.984,
+  "duration_s": 21.17,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.03
+    },
+    {
+      "id": "s2",
+      "start_s": 2.03,
+      "seconds": 4.83
+    },
+    {
+      "id": "s3",
+      "start_s": 6.87,
+      "seconds": 3.8
+    },
+    {
+      "id": "s4",
+      "start_s": 10.67,
+      "seconds": 5.07
+    },
+    {
+      "id": "s5",
+      "start_s": 15.73,
+      "seconds": 5.43
+    }
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Elisha Otis",
+      "url": "https://en.wikipedia.org/wiki/Elisha_Otis"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "After giving a public demonstration of his new invention at the New York Crystal Palace in 1854, demand for the safety elevator began to rise.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "POV: I Pressed Every Elevator Button",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 0.88,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 78.5,
+      "local_moving_pct": 78.5,
+      "dead_pct": 21.5,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 24.6,
+      "composition_change_s": 1.92,
+      "hard_cuts": 1
+    },
+    "duration_s": 21.17,
+    "lufs": -14.2,
+    "size_mb": 14.7
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 25.0,
+    "median_offset_ms": 110
+  }
+}
