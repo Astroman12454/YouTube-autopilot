@@ -165,10 +165,14 @@ const REACT: Record<string, [string, string]> = {
 };
 const person3d2 = (gr: Record<string, unknown>[], bt: number) => {
   const hero = gr.find((x) => x.type === "mascot" && !CAST2.includes(String(x.who)));
-  const r = REACT[String(hero?.pose ?? "")];
+  // con una reacción extrema del protagonista (take) el acompañante reacciona a eso antes que a la pose (19-12-2026)
+  const tk = hero?.take ? String(hero.take) : "";
+  const r = tk ? (REACT_TAKE[tk] ?? ["recoil", "shock"]) : REACT[String(hero?.pose ?? "")];
   return person3d(gr.filter((x) => CAST2.includes(String(x.who))).map((x) => ({ ...x, who: "earl", look: "3d",
     ...(x.pose === undefined && r ? { pose: r[0], mood: x.mood ?? r[1] } : {}) })), x0(gr, bt));
 };
+const REACT_TAKE: Record<string, [string, string]> = { heart_eyes: ["facepalm", "disgust"], money_eyes: ["shrug", "smug"], steam: ["recoil", "scared"],
+  angel: ["cheer", "happy"], devil: ["recoil", "scared"], tiny: ["point", "smug"], float: ["wave", "shock"] };
 const x0 = (gr: Record<string, unknown>[], bt: number) => gr.some((x) => CAST2.includes(String(x.who)) && x.pose === undefined) ? bt - 0.25 : bt;
 const who2Of = (gr: Record<string, unknown>[]) => { const g = gr.find((x) => x.type === "mascot" && CAST2.includes(String(x.who))); return g ? String(g.who) : undefined; };
 const personSize = (gr: Record<string, unknown>[]) => (gr.find((g) => g.type === "mascot")?.size as number | undefined) ?? EARL_SIZE;

@@ -183,3 +183,9 @@ def test_seventh_batch():
     assert "export function buildBirds" in cart and "export function buildStepDust" in cart
     toon = (SRC / "Toon3D.tsx").read_text()
     assert "birds.update(" in toon and "stepDust.update(" in toon and "flareLight()" in toon
+
+
+def test_eighth_batch_reactions():
+    toon = (SRC / "Toon3D.tsx").read_text()
+    assert "REACT_ZOOM" in toon and "gagBig" in toon and "evBt:" in toon
+    assert "REACT_TAKE" in (SRC / "InfoScene.tsx").read_text()
