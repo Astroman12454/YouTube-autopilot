@@ -1131,6 +1131,8 @@ def _look_rules(ep: dict, errs: list[str]) -> None:
                     errs.append(f"{where}: hat «{g['hat']}» no existe (hay: {', '.join(HATS)})")
                 if g.get("think") is not None and (not isinstance(g["think"], str) or not 1 <= len(g["think"]) <= 24):
                     errs.append(f"{where}: think es el texto del bocadillo de pensamiento (1–24 letras)")
+                if g.get("sign") and g.get("pose") in ("facepalm", "think", "plead", "cover", "phone", "drink", "eat", "hug", "clap", "call", "pay"):
+                    errs.append(f"{where}: sign (cartel en la mano) no va con pose {g.get('pose')}: las manos van a la cara o delante y el cartel le tapa")
                 if g.get("sign") is not None and (not isinstance(g["sign"], str) or not 1 <= len(g["sign"]) <= 18):
                     errs.append(f"{where}: sign es el texto del cartel en la mano (1–18 letras)")
                 if g.get("glance") is not None and g["glance"] not in GLANCES:

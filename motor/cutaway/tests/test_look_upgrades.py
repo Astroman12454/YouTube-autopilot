@@ -257,3 +257,19 @@ def test_living_gestures():
     for pose in ("panic", "cheer", "shrug"):
         assert f'case "{pose}": {{' in toon, pose                  # y cuerpo
     assert "pal = talky" in toon                                   # hablar: palmas abiertas al remarcar
+
+
+def test_face_gestures_and_sign_guard():
+    toon = (SRC / "Toon3D.tsx").read_text()
+    for pose in ("facepalm", "think", "plead"):
+        assert toon.count(f'case "{pose}":') >= 2, pose   # brazos (actArms) y cuerpo (bigPose)
+    assert 'case "recoil":' in toon
+    e = lambda ep: (lambda errs: (V._look_rules(ep, errs), errs)[1])([])
+    assert e(_ep({}, {"sign": "PLEASE", "pose": "plead"}))
+    assert e(_ep({}, {"sign": "PLEASE", "pose": "cheer"})) == []
+
+
+def test_partner_never_turns_its_back():
+    toon = (SRC / "Toon3D.tsx").read_text()
+    assert "export function faceTurn" in toon and toon.count("faceTurn(") >= 4
+    assert "0.6 * Math.atan2(w1.X - w2.X" not in toon and "0.5 * Math.atan2(w2.X - w1.X" not in toon

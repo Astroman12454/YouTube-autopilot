@@ -32,7 +32,7 @@ def test_momentum_fall_and_facing_each_other():
     ts = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     assert "inercia: corre, resbala al llegar" in ts and "tArrive" in ts
     assert ts.count("(p.turn ??") == 4                                                  # se giran hacia el otro
-    assert "turn: 0.6 * Math.atan2(w1.X - w2.X" in ts and "turn: 0.5 * Math.atan2(w2.X - w1.X" in ts
+    assert "turn: faceTurn(w1.X - w2.X" in ts and "turn: faceTurn(w2.X - w1.X" in ts   # se miran, como mucho 3/4 (19-12-2026)
 
 
 def test_companion_walks_figures_breathe_and_fall_kick():

@@ -2684,6 +2684,12 @@ export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPa
     case "shiver": both((A, s) => { A.sh.rotation.set(-0.75 * e, 0, s * 0.1); A.el.rotation.set(-1.7 * e, 0, -s * 0.75 * e); }); return;
     case "pull": both((A, s) => { A.sh.rotation.set(-1.25 * e, 0, s * 0.1); A.el.rotation.set(-0.25 * e, 0, 0); }); return;
     case "lie": both((A, s) => { A.sh.rotation.set(0.2, 0, s * 0.5); A.el.rotation.set(0, 0, 0); }); return;
+    // gestos que antes no se entendían (19-12-2026): la mano llega de verdad a la cara / a la barbilla, como al beber
+    case "facepalm": RA.sh.rotation.set(-1.12 * e - 0.12, 0, 0.3 * e); RA.el.rotation.set(-2.12 * e, 0, -0.32 * e);
+      LA.sh.rotation.set(-0.1 * e, 0, -0.2); LA.el.rotation.set(-0.35 * e, 0, 0); return;   // la palma en la frente; el otro brazo cuelga
+    case "think": RA.sh.rotation.set(-0.88 * e - 0.1, 0, 0.3 * e); RA.el.rotation.set(-2.2 * e + 0.06 * Math.sin(bt * 5), 0, -0.4 * e);   // la mano en la barbilla, dando golpecitos
+      LA.sh.rotation.set(-0.5 * e, 0, -0.22 * e); LA.el.rotation.set(-1.55 * e, 0, 0.55 * e); return;   // el otro brazo cruzado debajo
+    case "plead": both((A, s) => { A.sh.rotation.set(-1.2 * e, 0, s * 0.12); A.el.rotation.set(-0.95 * e + 0.12 * Math.sin(bt * 13), 0, -s * 0.42 * e); }); return;   // manos juntas delante, temblando «please»
   }
   if (p.pose === "drink") {
     const u = (Math.max(0, p.bt) % 2.2) / 2.2, up = u < 0.22 ? u / 0.22 : u < 0.68 ? 1 : u < 0.9 ? 1 - (u - 0.68) / 0.22 : 0, e = up * up * (3 - 2 * up);
@@ -2738,6 +2744,9 @@ export function settle(p: { pose: string; bt: number; fx?: number; from?: string
   }
 }
 /** Al andar o correr, el cuerpo se gira 3/4 hacia la cámara (como en los dibujos: se le ve la cara aunque cruce de lado). De espaldas no se toca. */
+/** Giro para mirar al otro personaje sin dar la espalda a la cámara (19-12-2026): si el otro estaba un poco más atrás o más delante,
+ *  el atan2 daba hasta ±1,5 rad y el acompañante (Gary, la familia, el reparto) salía de espaldas. Como mucho 3/4 (±0,65 rad). */
+export function faceTurn(dx: number, dz: number) { const a = Math.atan2(dx, Math.max(0.6, Math.abs(dz))); return Math.max(-0.65, Math.min(0.65, 0.75 * a)); }
 export function cheat3q(h: number) { const a = Math.atan2(Math.sin(h), Math.cos(h)); return Math.abs(a) < 1.75 ? a * 0.68 : a; }
 /** Brazos del baile (19-12-2026): tres coreografías que se turnan cada 2 s (brazos alternos, «disco» y manos arriba), fundidas 0,3 s. */
 function danceArms(t: number): [number, number, number, number, number, number] {
@@ -2805,6 +2814,10 @@ function bigPose(pose0: string, bt: number, t: number, body: THREE.Object3D, tor
     case "cheer": { const s2 = Math.abs(Math.sin(t * 6.2)); body.position.y = 0.045 * s2; L.knee.rotation.x = R.knee.rotation.x = 0.18 * (1 - s2); L.hip.rotation.x = R.hip.rotation.x = -0.09 * (1 - s2); torso.rotation.x = -0.05 * s2; return; }
     case "shrug": { const u = (Math.max(0, bt) % 1.7) / 1.7, e2 = u < 0.18 ? u / 0.18 : u < 0.62 ? 1 : u < 0.8 ? 1 - (u - 0.62) / 0.18 : 0; body.position.y = 0.025 * e2; torso.rotation.x = -0.04 * e2; return; }
     case "phone": case "clap": case "cover": body.rotation.y += -0.4 * e; return;
+    case "facepalm": body.rotation.y += -0.3 * e; torso.rotation.x = 0.14 * e; torso.rotation.y = 0.06 * Math.sin(t * 2.4) * e; return;   // se dobla un poco y niega
+    case "think": body.rotation.y += -0.35 * e; torso.rotation.x = -0.04 * e; body.position.y = 0.006 * Math.sin(t * 1.6); return;
+    case "plead": body.rotation.y += -0.3 * e; torso.rotation.x = 0.12 * e; body.position.y = -0.03 * e + 0.01 * Math.sin(bt * 13); L.knee.rotation.x = R.knee.rotation.x = 0.2 * e; return;   // encorvado, rodillas flojas
+    case "recoil": { const k = Math.min(1, Math.max(0, bt) / 0.18); torso.rotation.x = -0.2 * k; body.position.y = 0.02 * Math.sin(Math.min(1, bt / 0.25) * Math.PI); L.hip.rotation.x = 0.25 * k; L.knee.rotation.x = 0.15 * k; return; }   // da un respingo hacia atrás
   }
   if (pose === "jump") {
     const u = (bt % 1.0) / 1.0;
@@ -4140,7 +4153,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     let mate = person2;
     if (person2 && trav2) { w2 = { X: trav2.X, Z: trav2.Z }; mate = { ...person2, heading: trav2.heading, dist: trav2.dist, pose: trav2.arrived ? "stand" : person2.pose === "run" ? "run" : "walk" }; }
     // Relacionarse (18-12-2026): con dos en plano se miran (3/4, la cara sigue de cara al público); el que anda va hacia el otro
-    if (hero && w1 && w2 && !(hero.pose === "walk" || hero.pose === "run")) hero = { ...hero, turn: 0.5 * Math.atan2(w2.X - w1.X, w2.Z - w1.Z) };
+    if (hero && w1 && w2 && !(hero.pose === "walk" || hero.pose === "run")) hero = { ...hero, turn: faceTurn(w2.X - w1.X, w2.Z - w1.Z) };
     // puerta: las automáticas se abren al acercarse; la de madera la abre él con la mano al llegar (o con pose open_door)
     if (doorObj) {
       doorObj.g.visible = !!doorAt;
@@ -4161,7 +4174,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     if (sitting && w1) { seat.position.set(w1.X, 0, w1.Z - 0.1); seat.rotation.y = hero?.turn ?? 0; }
     if (stS && hero && w1) {   // el protagonista hace lo que pide el paso (pose, cara y objeto) y mira a su pareja
       const sh = stS.step.hero ?? {}; const ps = stSlots?.partner;
-      hero = { ...hero, pose: sh.pose ?? hero.pose, mood: sh.mood ?? hero.mood, prop: sh.prop ?? hero.prop, bt: stS.sbt, turn: ps ? 0.5 * Math.atan2(ps.X - w1.X, ps.Z - w1.Z) : hero.turn };
+      hero = { ...hero, pose: sh.pose ?? hero.pose, mood: sh.mood ?? hero.mood, prop: sh.prop ?? hero.prop, bt: stS.sbt, turn: ps ? faceTurn(ps.X - w1.X, ps.Z - w1.Z) : hero.turn };
       if (mate && w2) mate = { ...mate, pose: stS.step.roles?.partner === "cheer" ? "cheer" : mate.pose };
       animateStage(stObj!, stS.step, t, stS.sbt, w1);
       if (stS.i === 0) stObj!.pieces.forEach((q) => { const s0 = (q.g.userData.s0 ??= q.g.scale.x) as number; q.g.scale.setScalar(s0 * Math.max(0.001, popScale(stage!.bt))); });   // las piezas aparecen con rebote
@@ -4237,7 +4250,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     if (e2) e2.root.visible = !!person2;
     if (e2 && person2 && w2) {   // el secundario: mismo suelo, misma escala; la cámara mira al punto medio entre los dos
       const m2 = mate ?? person2;
-      const p2 = w1 && !(m2.pose === "walk" || m2.pose === "run") ? { ...m2, turn: 0.6 * Math.atan2(w1.X - w2.X, w1.Z - w2.Z), glance: m2.glance ?? (w1.X > w2.X ? "right" : "left") } : m2;
+      const p2 = w1 && !(m2.pose === "walk" || m2.pose === "run") ? { ...m2, turn: faceTurn(w1.X - w2.X, w1.Z - w2.Z), glance: m2.glance ?? (w1.X > w2.X ? "right" : "left") } : m2;
       e2.pose(p2, t, mouth2, w2.X, w2.Z); cartoonPass(e2.root, p2, t, rigFor); takePass(e2.root, p2.take, p2.bt, t);
       pivot = pivot ? pivot.add(new THREE.Vector3(w2.X, 1.0, w2.Z)).multiplyScalar(0.5) : new THREE.Vector3(w2.X, 1.0, w2.Z);
     }
