@@ -15,11 +15,13 @@
       "cover_s": 0.88
     },
     "youtube": {
-      "ok": false,
-      "error": "subida directa no configurada (faltan los secretos YT_OAUTH_*)"
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b26b2097e60991f2d61cc27",
+      "cover_s": 0.88
     }
   },
-  "due_at": "2026-12-19T17:00:53.000Z",
+  "due_at": "2026-12-19T16:52:15.000Z",
   "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797693912/mayday/episodes/2026-12-19-button-king-01-en/354c55d8e60f7c12ded5.mp4",
   "history": [
     {
@@ -41,6 +43,30 @@
         "youtube": {
           "ok": false,
           "error": "subida directa no configurada (faltan los secretos YT_OAUTH_*)"
+        }
+      }
+    },
+    {
+      "mode": "later",
+      "due_at": "2026-12-19T17:00:53.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b26a1dabd21f8f7dd284a92",
+          "cover_s": 0.88
+        },
+        "tiktok": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b26a1dbf5ecdd771cd11b5a",
+          "cover_s": 0.88
+        },
+        "youtube": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b26b2097e60991f2d61cc27",
+          "cover_s": 0.88
         }
       }
     }
