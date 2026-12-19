@@ -883,10 +883,18 @@
       "id": "2026-12-19-gas-station-hero-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "queued",
+      "status": "scheduled",
       "title": "POV: You Ate The 3 AM Gas Station Hot Dog",
       "slot": "23:00",
-      "note": "Producción 23:00 (Claude). Serie héroe de videojuego: perrito de gasolinera."
+      "note": "Producción 23:00 (Claude). QA superado. IG, TikTok y YouTube programados en Buffer.",
+      "scheduled_at": "2026-12-19T23:00+0100",
+      "buffer_ids": {
+        "instagram": "6b26e6b08853afb10be5050c",
+        "tiktok": "6b26e6b1c7a6e541bde91866",
+        "youtube": "6b26e6b1425e7504c4595543"
+      },
+      "render_run": 50531743104,
+      "hashtag_set": "A"
     }
   ]
 }
