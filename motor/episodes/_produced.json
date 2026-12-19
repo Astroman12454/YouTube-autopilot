@@ -755,10 +755,31 @@
       "id": "2026-12-19-button-king-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "queued",
+      "status": "scheduled",
       "title": "POV: I Pressed Every Elevator Button",
       "slot": "18:00",
-      "note": "Producción 18:00 (Claude)"
+      "note": "Producción 18:00 (Claude). QA superado. IG y TikTok programados en Buffer; YouTube NO: ya hay un Short de YouTube por Buffer en menos de 24 h y la subida directa no tiene secretos YT_OAUTH_*. El flujo no pudo apuntar el estado; lo apunté a mano.",
+      "scheduled_at": "2026-12-19T18:00+0100",
+      "render_run": 50502512032,
+      "render": {
+        "qa": "passed",
+        "duration_s": 21.17,
+        "lufs": -14.2
+      },
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-19T16:58:11.000Z",
+        "publish_run": 50502512032,
+        "post_ids": {
+          "instagram": "6b26a1dabd21f8f7dd284a92",
+          "tiktok": "6b26a1dbf5ecdd771cd11b5a"
+        }
+      }
     }
   ]
 }
