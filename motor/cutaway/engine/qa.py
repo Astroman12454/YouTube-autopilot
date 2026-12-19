@@ -57,6 +57,9 @@ def broken_frames(path: Path) -> list[int]:
     return [i for i in range(n) if is_tiled(a[i * w * h:(i + 1) * w * h].reshape(h, w))]
 
 
+MIN_S_HUMOR = 11
+
+
 def check(path: Path, expected_s: float | None, voice_engine: str, alignment: str, style: str = "cutaway") -> dict:
     info = _probe(path)
     v = next((s for s in info["streams"] if s["codec_type"] == "video"), None)
@@ -69,8 +72,9 @@ def check(path: Path, expected_s: float | None, voice_engine: str, alignment: st
         problems.append("sin pista de audio")
     if expected_s and abs(dur - expected_s) > 0.35:
         problems.append(f"duración {dur:.2f}s distinta de la prevista {expected_s:.2f}s")
-    if expected_s and not 15 <= dur <= 180:
-        problems.append(f"duración {dur:.1f}s fuera de 15–180 s")
+    lo = MIN_S_HUMOR if style == "humor" else 15   # humor: guiones de 40–50 palabras ≈ 13–17 s (Luis, 18-12-2026); 15 s tiraba vídeos buenos
+    if expected_s and not lo <= dur <= 180:
+        problems.append(f"duración {dur:.1f}s fuera de {lo}–180 s")
     lufs = _loudness(path) if a else None
     if lufs is not None and not -17.5 <= lufs <= -11:
         problems.append(f"volumen integrado {lufs} LUFS fuera de −17,5…−11")

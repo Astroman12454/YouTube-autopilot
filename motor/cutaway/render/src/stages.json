@@ -1,0 +1,1744 @@
+{
+  "_doc": "Acciones narradas en 3D (Luis, 19-12-2026: «si se casa, debería aparecer un cura, las dos personas y la acción de casarse; al detalle, con cambios de plano y de cámara»). Campo del beat `stage`: «boda» o «boda:paso». Coordenadas en metros RELATIVAS al protagonista (x a su derecha, z negativo = hacia el fondo; nada por delante de él). pieces = piezas del kit (KitSets PROPS) o propias de Stage3D; roles = personas con vestuario y objeto en la mano; partner = el hueco de la pareja (lo ocupa el acompañante si lo hay, o `stage_partner`). steps = pasos de la acción: plano (wide = todos, two = protagonista y pareja, detail = objeto de cerca), pose/cara/objeto del protagonista, gesto de cada papel, confeti y corazón. triggers = expresiones de la narración (inglés) que obligan a mostrar la acción (validate); alt = otras formas válidas de mostrarla. Si el escenario ya lo enseña todo (hecho a mano para esa historia), el beat puede llevar `\"shows\": \"<acción>\"` para declararlo.",
+  "stages": {
+    "wedding": {
+      "desc": "boda: cura con su libro bajo el arco de flores, la novia (o la pareja) al lado, invitados; anillos de cerca y beso con confeti",
+      "triggers": [
+        "\\bmarr(y|ies|ied|ying)\\b",
+        "\\bwedding\\b",
+        "\\bat the altar\\b",
+        "\\bsay(s)? i do\\b",
+        "\\bwedding vows\\b",
+        "\\bbride\\b",
+        "\\bgroom\\b"
+      ],
+      "pieces": [
+        [
+          "wedding_arch",
+          0.5,
+          -1.9,
+          0,
+          {}
+        ],
+        [
+          "flowers",
+          -0.9,
+          -1.75,
+          0,
+          {}
+        ],
+        [
+          "flowers",
+          1.9,
+          -1.75,
+          0,
+          {}
+        ]
+      ],
+      "roles": {
+        "priest": {
+          "at": [
+            0.5,
+            -1.25,
+            0
+          ],
+          "costume": "priest",
+          "hold": "ringbox",
+          "chest": "book"
+        },
+        "partner": {
+          "at": [
+            1.05,
+            -0.15,
+            -1.15
+          ],
+          "costume": "bride",
+          "hold": "bouquet"
+        },
+        "guest1": {
+          "at": [
+            -1.25,
+            -1.35,
+            0.5
+          ],
+          "costume": "guest"
+        },
+        "guest2": {
+          "at": [
+            2.15,
+            -1.45,
+            -0.5
+          ],
+          "costume": "guest_dress"
+        }
+      },
+      "steps": [
+        {
+          "n": "vows",
+          "shot": "wide",
+          "hero": {
+            "pose": "talk",
+            "mood": "happy"
+          },
+          "roles": {
+            "priest": "talk",
+            "partner": "hold",
+            "guest1": "clap",
+            "guest2": "cry"
+          }
+        },
+        {
+          "n": "rings",
+          "shot": "detail",
+          "focus": "priest",
+          "hero": {
+            "pose": "point",
+            "mood": "love"
+          },
+          "roles": {
+            "priest": "raise",
+            "partner": "hold"
+          }
+        },
+        {
+          "n": "kiss",
+          "shot": "two",
+          "hero": {
+            "pose": "cheer",
+            "mood": "love"
+          },
+          "roles": {
+            "priest": "talk",
+            "partner": "kiss",
+            "guest1": "cheer",
+            "guest2": "cheer"
+          },
+          "burst": "confetti",
+          "heart": true
+        }
+      ]
+    },
+    "proposal": {
+      "desc": "pedida: el protagonista de rodillas con el anillo, la pareja se lleva las manos a la cara y dice que sí",
+      "triggers": [
+        "\\bpropos(e|es|ed|ing)\\b",
+        "\\bproposal\\b",
+        "\\bone knee\\b",
+        "\\bengagement ring\\b",
+        "\\bwill you marry\\b"
+      ],
+      "pieces": [
+        [
+          "candle_table",
+          -1.15,
+          -1.0,
+          0,
+          {}
+        ],
+        [
+          "flowers",
+          1.9,
+          -1.4,
+          0,
+          {}
+        ]
+      ],
+      "roles": {
+        "partner": {
+          "at": [
+            0.95,
+            -0.2,
+            -1.2
+          ],
+          "costume": "date"
+        },
+        "waiter": {
+          "at": [
+            -1.35,
+            -1.75,
+            0.5
+          ],
+          "costume": "waiter",
+          "hold": "tray"
+        }
+      },
+      "steps": [
+        {
+          "n": "kneel",
+          "shot": "wide",
+          "hero": {
+            "pose": "kneel",
+            "mood": "love",
+            "prop": "ring"
+          },
+          "roles": {
+            "partner": "gasp",
+            "waiter": "hold"
+          }
+        },
+        {
+          "n": "ring",
+          "shot": "two",
+          "hero": {
+            "pose": "kneel",
+            "mood": "smug",
+            "prop": "ring"
+          },
+          "roles": {
+            "partner": "gasp"
+          }
+        },
+        {
+          "n": "yes",
+          "shot": "two",
+          "hero": {
+            "pose": "cheer",
+            "mood": "love"
+          },
+          "roles": {
+            "partner": "cheer",
+            "waiter": "clap"
+          },
+          "burst": "confetti",
+          "heart": true
+        }
+      ]
+    },
+    "arrest": {
+      "desc": "detención: dos policías, uno con las esposas que se ven de cerca, coche patrulla en la calle",
+      "triggers": [
+        "\\barrest(s|ed|ing)?\\b",
+        "\\bhandcuff",
+        "\\bcuffs\\b",
+        "\\bunder arrest\\b",
+        "\\bcops? (show up|arrive|grab|take|tackle|pull)",
+        "\\bpolice (show up|arrive|grab|take)",
+        "\\bget(s)? booked\\b",
+        "\\bmugshot\\b"
+      ],
+      "pieces": [
+        [
+          "police_car",
+          2.9,
+          -3.6,
+          0.2,
+          {
+            "out": true
+          }
+        ]
+      ],
+      "roles": {
+        "cop1": {
+          "at": [
+            -0.8,
+            -0.5,
+            0.8
+          ],
+          "costume": "cop",
+          "hold": "cuffs"
+        },
+        "cop2": {
+          "at": [
+            0.9,
+            -0.65,
+            -0.8
+          ],
+          "costume": "cop",
+          "hold": "notepad"
+        }
+      },
+      "steps": [
+        {
+          "n": "caught",
+          "shot": "wide",
+          "hero": {
+            "pose": "panic",
+            "mood": "shock"
+          },
+          "roles": {
+            "cop1": "point",
+            "cop2": "talk"
+          }
+        },
+        {
+          "n": "cuffs",
+          "shot": "detail",
+          "focus": "cop1",
+          "hero": {
+            "pose": "plead",
+            "mood": "scared"
+          },
+          "roles": {
+            "cop1": "raise",
+            "cop2": "write"
+          }
+        },
+        {
+          "n": "taken",
+          "shot": "wide",
+          "hero": {
+            "pose": "plead",
+            "mood": "cry"
+          },
+          "roles": {
+            "cop1": "talk",
+            "cop2": "point"
+          }
+        }
+      ]
+    },
+    "trial": {
+      "desc": "juicio: juez con toga y mazo detrás del estrado, abogado al lado; el mazo golpea de cerca",
+      "triggers": [
+        "\\bcourtroom\\b",
+        "\\b(in|to) court\\b",
+        "\\btrial\\b",
+        "\\bjury\\b",
+        "\\bsentenc(e|ed|es)\\b",
+        "\\bthe judge\\b",
+        "\\bsu(e|es|ed) you\\b",
+        "\\blawsuit\\b"
+      ],
+      "pieces": [
+        [
+          "judge_bench",
+          0.35,
+          -2.15,
+          0,
+          {
+            "w": 2.6
+          }
+        ],
+        [
+          "riser",
+          0.35,
+          -2.7,
+          0,
+          {}
+        ],
+        [
+          "flag",
+          -1.6,
+          -2.6,
+          0,
+          {
+            "h": 2.6
+          }
+        ]
+      ],
+      "roles": {
+        "judge": {
+          "at": [
+            0.35,
+            -2.7,
+            0
+          ],
+          "costume": "judge",
+          "hold": "gavel",
+          "y": 0.5
+        },
+        "lawyer": {
+          "at": [
+            -1.1,
+            -0.55,
+            0.6
+          ],
+          "costume": "suit",
+          "hold": "folder"
+        }
+      },
+      "steps": [
+        {
+          "n": "accused",
+          "shot": "wide",
+          "hero": {
+            "pose": "plead",
+            "mood": "scared"
+          },
+          "roles": {
+            "judge": "talk",
+            "lawyer": "point"
+          }
+        },
+        {
+          "n": "gavel",
+          "shot": "detail",
+          "focus": "judge",
+          "hero": {
+            "pose": "recoil",
+            "mood": "shock"
+          },
+          "roles": {
+            "judge": "bang",
+            "lawyer": "facepalm"
+          }
+        },
+        {
+          "n": "verdict",
+          "shot": "wide",
+          "hero": {
+            "pose": "facepalm",
+            "mood": "sad"
+          },
+          "roles": {
+            "judge": "point",
+            "lawyer": "facepalm"
+          }
+        }
+      ],
+      "alt": [
+        {
+          "bg_re": "court|jury"
+        }
+      ]
+    },
+    "funeral": {
+      "desc": "funeral: ataúd con flores, cura leyendo, gente de negro llorando",
+      "triggers": [
+        "\\bfuneral\\b",
+        "\\bcoffin\\b",
+        "\\bcasket\\b",
+        "\\beulogy\\b",
+        "\\bburied\\b",
+        "\\bburial\\b"
+      ],
+      "pieces": [
+        [
+          "coffin",
+          0.95,
+          -1.25,
+          0,
+          {}
+        ],
+        [
+          "flowers",
+          -0.35,
+          -1.3,
+          0,
+          {}
+        ],
+        [
+          "flowers",
+          2.0,
+          -1.3,
+          0,
+          {}
+        ]
+      ],
+      "roles": {
+        "priest": {
+          "at": [
+            0.95,
+            -2.25,
+            0
+          ],
+          "costume": "priest",
+          "hold": "book"
+        },
+        "mourner1": {
+          "at": [
+            -1.3,
+            -0.85,
+            0.6
+          ],
+          "costume": "mourner"
+        },
+        "mourner2": {
+          "at": [
+            2.3,
+            -0.75,
+            -0.6
+          ],
+          "costume": "mourner_dress"
+        }
+      },
+      "steps": [
+        {
+          "n": "mourn",
+          "shot": "wide",
+          "hero": {
+            "pose": "stand",
+            "mood": "sad"
+          },
+          "roles": {
+            "priest": "read",
+            "mourner1": "cry",
+            "mourner2": "cry"
+          }
+        },
+        {
+          "n": "coffin",
+          "shot": "detail",
+          "focus": "piece:0",
+          "hero": {
+            "pose": "facepalm",
+            "mood": "cry"
+          },
+          "roles": {
+            "priest": "read",
+            "mourner1": "cry",
+            "mourner2": "cry"
+          }
+        },
+        {
+          "n": "eulogy",
+          "shot": "two",
+          "hero": {
+            "pose": "talk",
+            "mood": "cry"
+          },
+          "roles": {
+            "priest": "read",
+            "mourner1": "cry",
+            "mourner2": "cry"
+          }
+        }
+      ]
+    },
+    "birth": {
+      "desc": "nacimiento: cama de hospital, doctora que levanta al bebé, enfermera; el bebé de cerca",
+      "triggers": [
+        "\\bgive(s)? birth\\b",
+        "\\bgave birth\\b",
+        "\\bbaby is born\\b",
+        "\\bdeliver(s|ed)? (a|the|your) baby\\b",
+        "\\bit's a (boy|girl)\\b",
+        "\\bnewborn\\b"
+      ],
+      "pieces": [
+        [
+          "hosp_bed",
+          -1.0,
+          -1.9,
+          1.5708,
+          {}
+        ],
+        [
+          "monitor",
+          -2.0,
+          -2.3,
+          0,
+          {}
+        ]
+      ],
+      "roles": {
+        "doctor": {
+          "at": [
+            0.9,
+            -0.55,
+            -0.6
+          ],
+          "costume": "doctor",
+          "hold": "baby"
+        },
+        "nurse": {
+          "at": [
+            -1.25,
+            -0.8,
+            0.6
+          ],
+          "costume": "nurse",
+          "hold": "clipboard"
+        }
+      },
+      "steps": [
+        {
+          "n": "born",
+          "shot": "wide",
+          "hero": {
+            "pose": "panic",
+            "mood": "shock"
+          },
+          "roles": {
+            "doctor": "raise",
+            "nurse": "clap"
+          }
+        },
+        {
+          "n": "baby",
+          "shot": "detail",
+          "focus": "doctor",
+          "hero": {
+            "pose": "point",
+            "mood": "love"
+          },
+          "roles": {
+            "doctor": "raise",
+            "nurse": "clap"
+          }
+        },
+        {
+          "n": "proud",
+          "shot": "two",
+          "hero": {
+            "pose": "cheer",
+            "mood": "cry"
+          },
+          "roles": {
+            "doctor": "raise",
+            "nurse": "cheer"
+          },
+          "burst": "confetti"
+        }
+      ]
+    },
+    "graduation": {
+      "desc": "graduación: rectora con toga y birrete entrega el diploma en el atril, compañeros lanzan los birretes",
+      "triggers": [
+        "\\bgraduat(e|es|ed|ing|ion)\\b",
+        "\\bdiploma\\b",
+        "\\bcommencement\\b"
+      ],
+      "pieces": [
+        [
+          "podium",
+          0.55,
+          -1.45,
+          0,
+          {
+            "text": "CLASS OF '26"
+          }
+        ],
+        [
+          "flag",
+          -1.7,
+          -2.5,
+          0,
+          {
+            "h": 2.8
+          }
+        ]
+      ],
+      "roles": {
+        "dean": {
+          "at": [
+            1.1,
+            -1.95,
+            -0.3
+          ],
+          "costume": "dean",
+          "hold": "diploma"
+        },
+        "grad1": {
+          "at": [
+            -1.2,
+            -1.0,
+            0.5
+          ],
+          "costume": "grad"
+        },
+        "grad2": {
+          "at": [
+            2.0,
+            -0.9,
+            -0.5
+          ],
+          "costume": "grad"
+        }
+      },
+      "steps": [
+        {
+          "n": "name",
+          "shot": "wide",
+          "hero": {
+            "pose": "wave",
+            "mood": "smug"
+          },
+          "roles": {
+            "dean": "talk",
+            "grad1": "clap",
+            "grad2": "clap"
+          }
+        },
+        {
+          "n": "diploma",
+          "shot": "detail",
+          "focus": "dean",
+          "hero": {
+            "pose": "point",
+            "mood": "happy"
+          },
+          "roles": {
+            "dean": "raise",
+            "grad1": "clap",
+            "grad2": "clap"
+          }
+        },
+        {
+          "n": "caps",
+          "shot": "wide",
+          "hero": {
+            "pose": "cheer",
+            "mood": "happy",
+            "prop": "diploma"
+          },
+          "roles": {
+            "dean": "clap",
+            "grad1": "cheer",
+            "grad2": "cheer"
+          },
+          "burst": "confetti"
+        }
+      ]
+    },
+    "fired": {
+      "desc": "despido: jefe de traje detrás de su mesa señalando la puerta, el protagonista con su caja",
+      "triggers": [
+        "\\byou're fired\\b",
+        "\\bget(s)? fired\\b",
+        "\\bgot fired\\b",
+        "\\bfire(s|d)? you\\b",
+        "\\blaid off\\b",
+        "\\blose your job\\b"
+      ],
+      "pieces": [
+        [
+          "desk_pc",
+          0.45,
+          -1.35,
+          0,
+          {}
+        ],
+        [
+          "plant",
+          -1.5,
+          -1.9,
+          0,
+          {}
+        ]
+      ],
+      "roles": {
+        "boss": {
+          "at": [
+            0.45,
+            -2.0,
+            0
+          ],
+          "costume": "boss",
+          "hold": "pinkslip"
+        }
+      },
+      "steps": [
+        {
+          "n": "news",
+          "shot": "wide",
+          "hero": {
+            "pose": "talk",
+            "mood": "confused"
+          },
+          "roles": {
+            "boss": "talk"
+          }
+        },
+        {
+          "n": "slip",
+          "shot": "detail",
+          "focus": "boss",
+          "hero": {
+            "pose": "recoil",
+            "mood": "shock"
+          },
+          "roles": {
+            "boss": "raise"
+          }
+        },
+        {
+          "n": "out",
+          "shot": "wide",
+          "hero": {
+            "pose": "stand",
+            "mood": "cry",
+            "prop": "bag"
+          },
+          "roles": {
+            "boss": "point"
+          }
+        }
+      ]
+    },
+    "hired": {
+      "desc": "entrevista de trabajo: entrevistadora sentada tras la mesa con su carpeta; le dan el puesto y le chocan la mano",
+      "triggers": [
+        "\\bjob interview\\b",
+        "\\bget(s)? hired\\b",
+        "\\bgot hired\\b",
+        "\\bhire(s|d)? you\\b",
+        "\\bget(s)? the job\\b",
+        "\\bnew job\\b"
+      ],
+      "pieces": [
+        [
+          "desk_pc",
+          0.45,
+          -1.35,
+          0,
+          {}
+        ],
+        [
+          "plant",
+          1.9,
+          -1.9,
+          0,
+          {}
+        ]
+      ],
+      "roles": {
+        "boss": {
+          "at": [
+            0.45,
+            -2.0,
+            0
+          ],
+          "costume": "suit_dress",
+          "hold": "folder"
+        }
+      },
+      "steps": [
+        {
+          "n": "interview",
+          "shot": "wide",
+          "hero": {
+            "pose": "talk",
+            "mood": "smug"
+          },
+          "roles": {
+            "boss": "read"
+          }
+        },
+        {
+          "n": "cv",
+          "shot": "detail",
+          "focus": "boss",
+          "hero": {
+            "pose": "think",
+            "mood": "confused"
+          },
+          "roles": {
+            "boss": "raise"
+          }
+        },
+        {
+          "n": "hired",
+          "shot": "two",
+          "hero": {
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          "roles": {
+            "boss": "clap"
+          },
+          "burst": "confetti"
+        }
+      ]
+    },
+    "checkout": {
+      "desc": "caja: cajera tras el mostrador con su caja registradora; el tique kilométrico de cerca; paga",
+      "triggers": [
+        "\\bcheckout\\b",
+        "\\bcashier\\b",
+        "\\bat the register\\b",
+        "\\breceipt\\b",
+        "\\bring(s)? (it|you) up\\b",
+        "\\bswipe(s)? (your|his|the) card\\b",
+        "\\bthe total (is|comes)\\b"
+      ],
+      "pieces": [
+        [
+          "counter",
+          0.95,
+          -1.25,
+          0,
+          {
+            "w": 1.8
+          }
+        ],
+        [
+          "register",
+          1.2,
+          -1.3,
+          0,
+          {}
+        ]
+      ],
+      "roles": {
+        "cashier": {
+          "at": [
+            0.95,
+            -1.95,
+            0
+          ],
+          "costume": "cashier",
+          "hold": "receipt"
+        }
+      },
+      "steps": [
+        {
+          "n": "scan",
+          "shot": "wide",
+          "hero": {
+            "pose": "talk",
+            "mood": "happy"
+          },
+          "roles": {
+            "cashier": "talk"
+          }
+        },
+        {
+          "n": "receipt",
+          "shot": "detail",
+          "focus": "cashier",
+          "hero": {
+            "pose": "recoil",
+            "mood": "shock"
+          },
+          "roles": {
+            "cashier": "raise"
+          }
+        },
+        {
+          "n": "pay",
+          "shot": "two",
+          "hero": {
+            "pose": "plead",
+            "mood": "cry",
+            "prop": "cash"
+          },
+          "roles": {
+            "cashier": "point"
+          }
+        }
+      ]
+    },
+    "date": {
+      "desc": "cita: mesa con vela, la cita sentada enfrente, camarero con bandeja",
+      "triggers": [
+        "\\bfirst date\\b",
+        "\\bon a date\\b",
+        "\\bdate night\\b",
+        "\\bdinner date\\b",
+        "\\bblind date\\b",
+        "\\byour date\\b"
+      ],
+      "pieces": [
+        [
+          "candle_table",
+          0.55,
+          -0.85,
+          0,
+          {}
+        ]
+      ],
+      "roles": {
+        "partner": {
+          "at": [
+            1.15,
+            -1.3,
+            -0.8
+          ],
+          "costume": "date",
+          "sit": true
+        },
+        "waiter": {
+          "at": [
+            -1.2,
+            -1.55,
+            0.5
+          ],
+          "costume": "waiter",
+          "hold": "tray"
+        }
+      },
+      "steps": [
+        {
+          "n": "talk",
+          "shot": "wide",
+          "hero": {
+            "pose": "talk",
+            "mood": "smug"
+          },
+          "roles": {
+            "partner": "talk",
+            "waiter": "hold"
+          }
+        },
+        {
+          "n": "food",
+          "shot": "detail",
+          "focus": "waiter",
+          "hero": {
+            "pose": "point",
+            "mood": "happy"
+          },
+          "roles": {
+            "partner": "gasp",
+            "waiter": "raise"
+          }
+        },
+        {
+          "n": "awkward",
+          "shot": "two",
+          "hero": {
+            "pose": "shrug",
+            "mood": "confused"
+          },
+          "roles": {
+            "partner": "facepalm",
+            "waiter": "hold"
+          }
+        }
+      ]
+    },
+    "award": {
+      "desc": "premio: presentador de esmoquin le da el trofeo en el atril, confeti; el trofeo de cerca",
+      "triggers": [
+        "\\bwin(s)? (an|the|a) (award|oscar|grammy|emmy|trophy|prize|medal)\\b",
+        "\\bwon (an|the|a) (award|oscar|grammy|emmy|trophy|prize|medal)\\b",
+        "\\baward(ed)?\\b",
+        "\\bacceptance speech\\b"
+      ],
+      "alt": [
+        {
+          "prop": "trophy"
+        }
+      ],
+      "pieces": [
+        [
+          "podium",
+          -0.95,
+          -0.9,
+          0,
+          {
+            "text": "AWARDS"
+          }
+        ],
+        [
+          "studio_light",
+          2.0,
+          -2.1,
+          -0.4,
+          {}
+        ]
+      ],
+      "roles": {
+        "host": {
+          "at": [
+            0.9,
+            -0.55,
+            -0.9
+          ],
+          "costume": "tux",
+          "hold": "trophy"
+        }
+      },
+      "steps": [
+        {
+          "n": "announce",
+          "shot": "wide",
+          "hero": {
+            "pose": "talk",
+            "mood": "shock"
+          },
+          "roles": {
+            "host": "talk"
+          }
+        },
+        {
+          "n": "trophy",
+          "shot": "detail",
+          "focus": "host",
+          "hero": {
+            "pose": "point",
+            "mood": "love"
+          },
+          "roles": {
+            "host": "raise"
+          }
+        },
+        {
+          "n": "win",
+          "shot": "two",
+          "hero": {
+            "pose": "cheer",
+            "mood": "happy",
+            "prop": "trophy"
+          },
+          "roles": {
+            "host": "clap"
+          },
+          "burst": "confetti"
+        }
+      ]
+    },
+    "news": {
+      "desc": "en las noticias: reportera con micrófono delante de él, cámara de televisión y foco",
+      "triggers": [
+        "\\bon the news\\b",
+        "\\bnews (crew|anchor|reporter|van)\\b",
+        "\\breporters?\\b",
+        "\\blive on tv\\b",
+        "\\bbreaking news\\b",
+        "\\binterviewed\\b"
+      ],
+      "pieces": [
+        [
+          "tv_camera",
+          -1.45,
+          -0.55,
+          0.9,
+          {}
+        ],
+        [
+          "studio_light",
+          1.9,
+          -1.8,
+          -0.5,
+          {}
+        ]
+      ],
+      "roles": {
+        "reporter": {
+          "at": [
+            0.85,
+            -0.3,
+            -1.0
+          ],
+          "costume": "reporter",
+          "hold": "mic"
+        },
+        "crew": {
+          "at": [
+            -1.9,
+            -1.05,
+            0.8
+          ],
+          "costume": "crew"
+        }
+      },
+      "steps": [
+        {
+          "n": "live",
+          "shot": "wide",
+          "hero": {
+            "pose": "talk",
+            "mood": "smug"
+          },
+          "roles": {
+            "reporter": "mic",
+            "crew": "hold"
+          }
+        },
+        {
+          "n": "mic",
+          "shot": "detail",
+          "focus": "reporter",
+          "hero": {
+            "pose": "talk",
+            "mood": "happy"
+          },
+          "roles": {
+            "reporter": "mic"
+          }
+        },
+        {
+          "n": "viral",
+          "shot": "two",
+          "hero": {
+            "pose": "point",
+            "mood": "smug"
+          },
+          "roles": {
+            "reporter": "gasp",
+            "crew": "point"
+          }
+        }
+      ]
+    },
+    "speech": {
+      "desc": "discurso o mitin: atril con micrófonos a su lado, banderas detrás y seguidores que aplauden",
+      "triggers": [
+        "\\bgive(s)? a speech\\b",
+        "\\bpress conference\\b",
+        "\\bget(s)? elected\\b",
+        "\\bwin(s)? the election\\b",
+        "\\bsworn in\\b",
+        "\\bcampaign rally\\b",
+        "\\brun(s)? for (mayor|president|office|governor)\\b"
+      ],
+      "pieces": [
+        [
+          "podium",
+          -0.7,
+          -0.15,
+          0.2,
+          {
+            "text": "VOTE"
+          }
+        ],
+        [
+          "flag",
+          -1.5,
+          -2.2,
+          0,
+          {
+            "h": 3
+          }
+        ],
+        [
+          "flag",
+          1.7,
+          -2.2,
+          0,
+          {
+            "h": 3
+          }
+        ]
+      ],
+      "roles": {
+        "fan1": {
+          "at": [
+            1.2,
+            -1.2,
+            -0.4
+          ],
+          "costume": "guest"
+        },
+        "fan2": {
+          "at": [
+            -1.7,
+            -1.4,
+            0.4
+          ],
+          "costume": "guest_dress"
+        },
+        "aide": {
+          "at": [
+            0.35,
+            -2.0,
+            0
+          ],
+          "costume": "suit",
+          "hold": "notepad"
+        }
+      },
+      "steps": [
+        {
+          "n": "speak",
+          "shot": "wide",
+          "hero": {
+            "pose": "point",
+            "mood": "smug"
+          },
+          "roles": {
+            "fan1": "clap",
+            "fan2": "clap",
+            "aide": "write"
+          }
+        },
+        {
+          "n": "crowd",
+          "shot": "wide",
+          "hero": {
+            "pose": "cheer",
+            "mood": "happy"
+          },
+          "roles": {
+            "fan1": "cheer",
+            "fan2": "cheer",
+            "aide": "clap"
+          },
+          "burst": "confetti"
+        }
+      ],
+      "alt": [
+        {
+          "bg_re": "rally|debate|press"
+        }
+      ]
+    },
+    "concert": {
+      "desc": "concierto: él canta en el pie de micro, banda detrás (guitarrista), altavoces y luces de fiesta",
+      "triggers": [
+        "\\bconcert\\b",
+        "\\bon stage\\b",
+        "\\bsing(s)? (in front of|to) (the )?(crowd|fans|everyone)\\b",
+        "\\bperform(s)? live\\b",
+        "\\bheadlin(e|es|ing)\\b",
+        "\\bkaraoke\\b"
+      ],
+      "pieces": [
+        [
+          "mic_stand",
+          0.42,
+          0.0,
+          0,
+          {}
+        ],
+        [
+          "speaker_stack",
+          -2.0,
+          -1.8,
+          0.3,
+          {
+            "n": 2
+          }
+        ],
+        [
+          "speaker_stack",
+          2.4,
+          -1.8,
+          -0.3,
+          {
+            "n": 2
+          }
+        ]
+      ],
+      "roles": {
+        "band1": {
+          "at": [
+            -1.1,
+            -1.4,
+            0.4
+          ],
+          "costume": "rocker",
+          "hold": "guitar"
+        },
+        "band2": {
+          "at": [
+            1.4,
+            -1.6,
+            -0.4
+          ],
+          "costume": "rocker_dress",
+          "hold": "guitar"
+        }
+      },
+      "steps": [
+        {
+          "n": "sing",
+          "shot": "wide",
+          "hero": {
+            "pose": "dance",
+            "mood": "happy",
+            "prop": "mic"
+          },
+          "roles": {
+            "band1": "strum",
+            "band2": "strum"
+          },
+          "lights": "party"
+        },
+        {
+          "n": "solo",
+          "shot": "detail",
+          "focus": "band1",
+          "hero": {
+            "pose": "cheer",
+            "mood": "smug",
+            "prop": "mic"
+          },
+          "roles": {
+            "band1": "strum",
+            "band2": "strum"
+          },
+          "lights": "party"
+        },
+        {
+          "n": "crowd",
+          "shot": "wide",
+          "hero": {
+            "pose": "cheer",
+            "mood": "happy",
+            "prop": "mic"
+          },
+          "roles": {
+            "band1": "cheer",
+            "band2": "strum"
+          },
+          "burst": "confetti",
+          "lights": "party"
+        }
+      ],
+      "alt": [
+        {
+          "bg_re": "concert|stage|festival"
+        }
+      ]
+    },
+    "party": {
+      "desc": "fiesta: gente bailando alrededor, cabina de DJ y luces de colores",
+      "triggers": [
+        "\\bparty\\b",
+        "\\braves?\\b",
+        "\\bdance floor\\b",
+        "\\bnightclub\\b",
+        "\\bhouse party\\b"
+      ],
+      "alt": [
+        {
+          "lights": "party"
+        },
+        {
+          "pose": "dance"
+        },
+        {
+          "bg_re": "club|rave|disco"
+        }
+      ],
+      "pieces": [
+        [
+          "dj_booth",
+          0.4,
+          -2.7,
+          0,
+          {}
+        ]
+      ],
+      "roles": {
+        "d1": {
+          "at": [
+            -1.15,
+            -0.8,
+            0.4
+          ],
+          "costume": "guest_dress"
+        },
+        "d2": {
+          "at": [
+            1.25,
+            -1.0,
+            -0.4
+          ],
+          "costume": "guest"
+        },
+        "d3": {
+          "at": [
+            -0.55,
+            -1.9,
+            0.2
+          ],
+          "costume": "guest"
+        },
+        "d4": {
+          "at": [
+            1.9,
+            -2.1,
+            -0.3
+          ],
+          "costume": "guest_dress"
+        }
+      },
+      "steps": [
+        {
+          "n": "dance",
+          "shot": "wide",
+          "hero": {
+            "pose": "dance",
+            "mood": "happy"
+          },
+          "roles": {
+            "d1": "dance",
+            "d2": "dance",
+            "d3": "dance",
+            "d4": "cheer"
+          },
+          "lights": "party"
+        },
+        {
+          "n": "peak",
+          "shot": "two",
+          "hero": {
+            "pose": "jump",
+            "mood": "happy"
+          },
+          "roles": {
+            "d1": "cheer",
+            "d2": "dance",
+            "d3": "cheer",
+            "d4": "dance"
+          },
+          "burst": "confetti",
+          "lights": "party"
+        }
+      ]
+    },
+    "doctor": {
+      "desc": "médico: doctora con bata y fonendo le da el diagnóstico con su carpeta; radiografía en la pared",
+      "triggers": [
+        "\\bthe doctor\\b",
+        "\\bdoctor (says|tells|looks)\\b",
+        "\\bdiagnos(e|es|ed|is)\\b",
+        "\\bsurgery\\b",
+        "\\bthe er\\b",
+        "\\bemergency room\\b",
+        "\\bx-ray\\b"
+      ],
+      "pieces": [
+        [
+          "xray",
+          0.4,
+          -2.0,
+          0,
+          {}
+        ],
+        [
+          "hosp_bed",
+          -1.6,
+          -1.6,
+          1.5708,
+          {}
+        ]
+      ],
+      "roles": {
+        "doctor": {
+          "at": [
+            0.9,
+            -0.55,
+            -0.7
+          ],
+          "costume": "doctor",
+          "hold": "clipboard"
+        }
+      },
+      "steps": [
+        {
+          "n": "exam",
+          "shot": "wide",
+          "hero": {
+            "pose": "talk",
+            "mood": "confused"
+          },
+          "roles": {
+            "doctor": "read"
+          }
+        },
+        {
+          "n": "chart",
+          "shot": "detail",
+          "focus": "doctor",
+          "hero": {
+            "pose": "recoil",
+            "mood": "scared"
+          },
+          "roles": {
+            "doctor": "raise"
+          }
+        },
+        {
+          "n": "news",
+          "shot": "two",
+          "hero": {
+            "pose": "facepalm",
+            "mood": "shock"
+          },
+          "roles": {
+            "doctor": "talk"
+          }
+        }
+      ]
+    },
+    "bbq": {
+      "desc": "barbacoa: parrilla humeando al lado, vecinos con vasos, él con la comida",
+      "triggers": [
+        "\\bbarbecue\\b",
+        "\\bbbq\\b",
+        "\\bon the grill\\b",
+        "\\bgrill(s|ing)? (the|some|a|burgers|hot ?dogs|steaks?)\\b",
+        "\\bcookout\\b"
+      ],
+      "pieces": [
+        [
+          "grill",
+          0.95,
+          -0.85,
+          -0.3,
+          {}
+        ],
+        [
+          "cooler",
+          -1.0,
+          -0.6,
+          0,
+          {}
+        ]
+      ],
+      "roles": {
+        "n1": {
+          "at": [
+            -1.25,
+            -1.6,
+            0.4
+          ],
+          "costume": "guest",
+          "hold": "cup"
+        },
+        "n2": {
+          "at": [
+            1.9,
+            -1.9,
+            -0.4
+          ],
+          "costume": "guest_dress",
+          "hold": "cup"
+        }
+      },
+      "steps": [
+        {
+          "n": "grill",
+          "shot": "wide",
+          "hero": {
+            "pose": "point",
+            "mood": "smug",
+            "prop": "hotdog"
+          },
+          "roles": {
+            "n1": "drink",
+            "n2": "talk"
+          }
+        },
+        {
+          "n": "food",
+          "shot": "detail",
+          "focus": "piece:0",
+          "hero": {
+            "pose": "point",
+            "mood": "happy",
+            "prop": "hotdog"
+          },
+          "roles": {
+            "n1": "drink",
+            "n2": "drink"
+          }
+        },
+        {
+          "n": "cheer",
+          "shot": "wide",
+          "hero": {
+            "pose": "cheer",
+            "mood": "happy",
+            "prop": "burger"
+          },
+          "roles": {
+            "n1": "cheer",
+            "n2": "cheer"
+          }
+        }
+      ],
+      "alt": [
+        {
+          "bg_re": "bbq|grill|tailgate|cookout"
+        }
+      ]
+    },
+    "army": {
+      "desc": "ejército a sus órdenes: soldados en dos filas que le saludan y marchan; él les da órdenes",
+      "triggers": [
+        "\\barmy\\b",
+        "\\bsoldiers\\b",
+        "\\btroops\\b",
+        "\\bbattalion\\b",
+        "\\bcoup\\b",
+        "\\bmilitia\\b"
+      ],
+      "alt": [
+        {
+          "bg_re": "army|barracks|base|beer"
+        }
+      ],
+      "pieces": [
+        [
+          "flag",
+          0.0,
+          -3.2,
+          0,
+          {
+            "h": 3.2
+          }
+        ]
+      ],
+      "roles": {
+        "s1": {
+          "at": [
+            -1.3,
+            -1.2,
+            0
+          ],
+          "costume": "soldier"
+        },
+        "s2": {
+          "at": [
+            -0.45,
+            -1.3,
+            0
+          ],
+          "costume": "soldier"
+        },
+        "s3": {
+          "at": [
+            0.45,
+            -1.3,
+            0
+          ],
+          "costume": "soldier"
+        },
+        "s4": {
+          "at": [
+            1.3,
+            -1.2,
+            0
+          ],
+          "costume": "soldier"
+        },
+        "s5": {
+          "at": [
+            -0.85,
+            -2.3,
+            0
+          ],
+          "costume": "soldier"
+        },
+        "s6": {
+          "at": [
+            0.85,
+            -2.3,
+            0
+          ],
+          "costume": "soldier"
+        }
+      },
+      "steps": [
+        {
+          "n": "command",
+          "shot": "wide",
+          "hero": {
+            "pose": "point",
+            "mood": "evil"
+          },
+          "roles": {
+            "s1": "salute",
+            "s2": "salute",
+            "s3": "salute",
+            "s4": "salute",
+            "s5": "salute",
+            "s6": "salute"
+          }
+        },
+        {
+          "n": "march",
+          "shot": "wide",
+          "hero": {
+            "pose": "cheer",
+            "mood": "smug"
+          },
+          "roles": {
+            "s1": "march",
+            "s2": "march",
+            "s3": "march",
+            "s4": "march",
+            "s5": "march",
+            "s6": "march"
+          }
+        }
+      ]
+    }
+  }
+}

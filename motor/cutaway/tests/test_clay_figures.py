@@ -43,20 +43,24 @@ const variants = KIT_PLACES.flatMap(p=>p.props.filter(([kind])=>kind==="figure")
 assert(variants.some(p=>p[4]?.phone) && variants.some(p=>p[4]?.ketchup));
 for (const [,,,rotation=0,o={}] of variants) {
   const g = build(o,rotation), bounds = box(g);
-  assert(Math.abs(bounds.min.y)<1e-6 && bounds.max.y>=1.78 && bounds.max.y<=1.9);
-  const find = name=>g.children.filter(m=>m.name===name);
+  // 19-12-2026: cada figurante con su altura (1,45–1,94 m con pelo o gorra) y sus piernas y brazo en grupos con eje
+  assert(Math.abs(bounds.min.y)<1e-3 && bounds.max.y>=1.45 && bounds.max.y<=1.95, String(bounds.max.y));
+  const all = []; g.traverse(m=>all.push(m));
+  const find = name=>all.filter(m=>m.name===name);
   for (const pair of ["ojo","pupila","brazo","antebrazo","mano","suela"]) assert.equal(find(pair).length,2,pair);
-  for (const shoe of find("suela")) assert(Math.abs(box(shoe).min.y)<1e-6);
+  for (const shoe of find("suela")) assert(Math.abs(box(shoe).min.y)<1e-3);
   assert.equal(find("falda").length,Number(!!o.dress));
-  assert.equal(find("pelo").length,Number(!!o.hair && !o.cap));
+  const hairy = ["pelo","afro","pincho"].some(n=>find(n).length);
+  if (o.cap) assert(!hairy);
   // Ninguna caja de los brazos antiguos se conserva. La mano toca la base del objeto.
-  const accessories = g.children.filter(m=>m.isMesh && !m.name);
+  const accessories = all.filter(m=>m.isMesh && !m.name && m.parent===g);
   assert(!accessories.some(m=>m.geometry.parameters?.height>=.3 && m.geometry.type==="BoxGeometry" && m.geometry.parameters.width===.1));
   if (o.phone || o.ketchup) {
     const prop = accessories.find(m=>m.geometry.type===(o.phone?"BoxGeometry":"CylinderGeometry") && m.position.y<1.6);
     const hand = find("mano")[Number(!o.phone)];
-    assert(Math.abs(box(hand).max.y-box(prop).min.y)<1e-6);
-    assert(Math.abs(hand.position.x-prop.position.x)<1e-6 && Math.abs(hand.position.z-prop.position.z)<1e-6);
+    const hp = new T.Vector3(); hand.getWorldPosition(hp); const pp = new T.Vector3(); prop.getWorldPosition(pp);
+    assert(Math.abs(box(hand).max.y-box(prop).min.y)<1e-3);
+    assert(Math.abs(hp.x-pp.x)<1e-3 && Math.abs(hp.z-pp.z)<1e-3);
   }
 }
 """], cwd=RENDER, check=True)

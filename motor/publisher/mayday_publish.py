@@ -77,11 +77,45 @@ def cover_url(video_url: str, cover_s) -> str | None:
     return base.replace("/video/upload/", f"/video/upload/so_{float(cover_s):.2f}/", 1) + ".jpg" if ext.lower() == "mp4" else None
 
 
+BUFFER_YT_PER_DAY = 1   # 19-12-2026: Buffer ya solo deja 1 Short de YouTube al día por canal («daily posting limit…»)
+
+
+def buffer_youtube_busy(due_at, episode_id="", produced=None) -> bool:
+    """¿Hay ya BUFFER_YT_PER_DAY Shorts de YouTube por Buffer a menos de 24 h de esta salida? Entonces se sube directo.
+    Buffer acepta el post al crearlo y falla a la hora de salir (zaza date, 19-12-2026: YouTube perdido)."""
+    from datetime import datetime, timedelta
+    produced = produced or Path(__file__).resolve().parents[1] / "episodes" / "_produced.json"
+    try:
+        eps = json.loads(Path(produced).read_text(encoding="utf-8")).get("episodes", [])
+    except (OSError, ValueError, AttributeError):
+        return False
+
+    def t(x):
+        try:
+            return datetime.fromisoformat(str(x).replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    me = t(due_at)
+    if not me:
+        return False
+    n = 0
+    for e in eps:
+        pub = e.get("published") if isinstance(e.get("published"), dict) else {}
+        if e.get("id") == episode_id or pub.get("youtube_via") != "buffer" or "youtube" not in (pub.get("networks") or []):
+            continue
+        if (pub.get("status_check") or {}).get("youtube") == "error" or e.get("prueba"):
+            continue
+        other = t(pub.get("due_at") or e.get("scheduled_at"))
+        if other and abs(other - me) < timedelta(hours=24):
+            n += 1
+    return n >= BUFFER_YT_PER_DAY
+
+
 def publish_one(p, a, rel, video_url, ids, key, due_at, cover_s=None):
     """Una red. YouTube: Buffer primero y, si falla (límite diario, error), subida directa (--youtube-via auto).
     Portada (14-12-2026): el fotograma con el título en grande. Si Buffer la rechazara, se publica igual SIN portada:
     la portada nunca puede impedir que el vídeo salga."""
-    if p == "youtube" and a.youtube_via == "direct":
+    if p == "youtube" and (a.youtube_via == "direct" or (a.youtube_via == "auto" and due_at and buffer_youtube_busy(due_at, a.episode_id))):
         return direct_youtube(a, rel, due_at)
     kw = dict(save_to_draft=a.mode == "draft", share_now=a.mode == "now", due_at=due_at, category=str(rel["youtube"].get("category", "27")))
     thumb = dict(thumb_ms=None if cover_s is None else round(float(cover_s) * 1000), thumb_url=cover_url(video_url, cover_s))

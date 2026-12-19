@@ -348,7 +348,7 @@ se ignoran: los pone la cámara 3D (solo cuenta `x` o `move`).
 `"format": "humor"` activa el perfil (y el validador `_humor_rules` lo exige):
 - **Guion de tú al espectador**: la primera frase empieza la situación con «you» («If you're born in Ohio…»); cada frase es un paso o un dato
   con su **remate** (chiste de autocrítica o de EE. UU.); el final remata con un callback y la pregunta de comentarios («So, would you…?»).
-  **55–100 palabras** (20–32 s; la referencia dura 22,6 s con ~65 palabras). Tacos tapados con `^palabra`.
+  **Duración libre** (Luis, 19-12-2026: lo que necesite la historia para entenderse y rematar bien, sin relleno; 25–500 palabras, tope ≈ 170 s de un Short; la referencia dura 22,6 s con ~65 palabras). Tacos tapados con `^palabra`.
 - **Voz**: masculina muy animada (`Puck`), rápida y casi sin pausas (medido en la referencia: 96 % del tiempo hablando, una sola pausa
   de 0,28 s); `run.HUMOR_STYLE`, 3,4 palabras/s y pausas recortadas a 0,12 s.
 - **Transiciones**: cortes secos entre escenas (`transition: cut`) cada 3–4 s, con un titular nuevo arriba en cada paso.
@@ -659,6 +659,14 @@ Norma de Luis: «en los vídeos de avión siempre es la misma mesa, la misma pan
 - Opcional por escena: `"inserts": ["inflight", "cabin"]` fija qué escenarios se intercalan; `"inserts": []` no intercala ninguno.
 - Episodio: `"world": "air"|"sea"|"land"|"city"` fuerza el formato si no se deduce bien de los escenarios.
 
+
+### Lo que se narra se ve: `stage` (19-12-2026)
+Si la frase cuenta una acción (casarse, que te detengan, un juicio, un funeral, un parto, una graduación, un despido, pagar en caja, una
+cita, un premio, salir en las noticias, un mitin, un concierto, una fiesta, el médico, una barbacoa, un ejército), el beat de esa frase
+lleva `"stage": "wedding"` (catálogo y pasos en `render/src/stages.json`). Un beat por paso (`"wedding:vows"`, `"wedding:rings"`,
+`"wedding:kiss"`) = un cambio de plano: general, el objeto de cerca, la pareja. El protagonista no anda en ese beat. `"stage_partner"`:
+pieza del kit como pareja. `"shows": "<acción>"` solo si el escenario hecho a mano ya la enseña entera. El validador rechaza la escena
+que narra una acción del catálogo sin montarla.
 
 ### Cámara dinámica en el humor 3D (12-12-2026)
 Cada beat sobre un `toon_*` puede llevar `"cam"`: `whip`, `orbit`, `spin`, `track`, `crane`, `dutch`, `vertigo`; con `"insert"` también `crash` (zoom de choque) y `push`. Variar el movimiento en cada beat; el validador rechaza nombres desconocidos y acercamientos sin `insert` (Earl nunca pasa de 1/3).

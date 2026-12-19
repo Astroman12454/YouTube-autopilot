@@ -22,7 +22,7 @@ def test_rules():
 
 def test_wired_into_render():
     ts = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
-    assert 'party.update(b.s, lights === "party" && !insert' in ts and "${lights}" in ts
+    assert 'party.update(b.s, (lights === "party" || stS?.step.lights === "party") && !insert' in ts and "${lights}" in ts
     assert "lights={(cur.b as { lights?: string }).lights}" in (SRC / "InfoScene.tsx").read_text(encoding="utf-8")
     p = (SRC / "Party.ts").read_text(encoding="utf-8")
     assert "AdditiveBlending" in p and "detrás del protagonista" in p   # los focos no tapan la cara

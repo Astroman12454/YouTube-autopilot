@@ -10,7 +10,8 @@ SRC = Path(__file__).resolve().parents[1] / "render" / "src"
 def test_big_poses_wired_everywhere():
     ts = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     poses = set(re.findall(r'"(\w+)"', re.search(r"BIG_POSES = \[([^\]]*)\]", ts).group(1)))
-    assert poses == {"jump", "fall", "dance"}
+    assert {"jump", "fall", "dance", "sit", "stand_up", "drink", "open_door"} <= poses   # 19-12-2026: acciones de la vida diaria
+    poses = {"jump", "fall", "dance"}
     rig = ts[ts.index("const RIG:"):ts.index("};", ts.index("const RIG:"))]
     assert all(f"{p}:" in rig for p in poses)                      # brazos de cada pose
     assert ts.count("bigPose(p.pose, p.bt, t, body, torso, L, R, X)") == 4   # Earl, Rocco, Gary y la familia

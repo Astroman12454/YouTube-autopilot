@@ -119,6 +119,7 @@ def due_unconfirmed(now: datetime | None = None) -> list[str]:
     for e in _load()["episodes"]:
         pub = e.get("published")
         due = pub.get("due_at") if isinstance(pub, dict) else None   # entradas antiguas: "published" era texto
+        due = due or e.get("scheduled_at")   # 19-12-2026: entradas escritas a mano sin due_at no se confirmaban nunca
         if e.get("status") != "scheduled" or not due:
             continue
         t = datetime.fromisoformat(due.replace("Z", "+00:00"))

@@ -750,6 +750,15 @@
       "note": "Producción automática (GitHub) 15:00. QA superado (19.27 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-19-button-king-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "queued",
+      "title": "POV: I Pressed Every Elevator Button",
+      "slot": "18:00",
+      "note": "Producción 18:00 (Claude)"
     }
   ]
 }

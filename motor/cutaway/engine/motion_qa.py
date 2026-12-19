@@ -46,6 +46,24 @@ def _frames(path: str, w: int, h: int, fmt: str, ch: int):
     p.wait()
 
 
+def _struct_cuts(path: str, thr: float = 18.0, ratio: float = 5.0) -> list[int]:
+    """Fotogramas donde cambia de golpe la composición (bordes y masas), aunque los colores sigan iguales."""
+    import cv2
+    B = np.array([cv2.resize(cv2.GaussianBlur(f, (5, 5), 0), (9, 16), interpolation=cv2.INTER_AREA).astype(np.float32)
+                  for f in _frames(path, 36, 64, "gray", 1)])
+    if len(B) < 2:
+        return []
+    d = np.abs(B[1:] - B[:-1]).mean((1, 2))
+    out, i = [], 0
+    while i < len(d):
+        med = float(np.median(d[max(0, i - 15):i + 16]))
+        if d[i] > thr and d[i] > ratio * max(med, 0.5):
+            out.append(i); i += 8
+        else:
+            i += 1
+    return out
+
+
 def measure(path: str) -> dict:
     import cv2
     W, H = 180, 320
@@ -82,15 +100,21 @@ def measure(path: str) -> dict:
     # cambios de composición (cortes + fundidos + barridos) por histograma de color
     V = np.array([f for f in _frames(path, 36, 64, "rgb24", 3)], np.float32)
     Hh = np.array([np.concatenate([np.histogram(f[..., c], 16, (0, 256))[0] for c in range(3)]) / f[..., 0].size for f in V])
-    d1 = np.abs(Hh[1:] - Hh[:-1]).sum(1); d8 = np.abs(Hh[8:] - Hh[:-8]).sum(1); ev = []; i = 0
+    d1 = np.abs(Hh[1:] - Hh[:-1]).sum(1); d8 = np.abs(Hh[8:] - Hh[:-8]).sum(1); ev = []; at = []; i = 0
     while i < len(d8):
         if d8[i] > 0.9:
             j = i
             while j < len(d8) and d8[j] > 0.9:
                 j += 1
-            seg = d1[i:j + 8]; ev.append("cut" if seg.max() / max(seg.sum(), 1e-6) > 0.5 else "soft"); i = j + 8
+            seg = d1[i:j + 8]; ev.append("cut" if seg.max() / max(seg.sum(), 1e-6) > 0.5 else "soft"); at.append(i); i = j + 8
         else:
             i += 1
+    # + cortes dentro del MISMO escenario (otro ángulo, otra pared): el histograma de color apenas cambia, la ESTRUCTURA sí
+    # (19-12-2026: con `places: few` el QA veía 3 cambios en vez de 9 y tiraba vídeos buenos). Pico de diferencia entre
+    # fotogramas seguidos en miniatura 9×16 (>18 y >5× la mediana de su entorno): un corte; un movimiento suave de cámara no.
+    for k in _struct_cuts(path):
+        if all(abs(k - a) > 8 for a in at):
+            ev.append("angle"); at.append(k)
     dur = N / FPS
     return {"any_moving_pct": round(100 * float(np.mean((cam > 0.08) | (loc > 0.01))), 1),
             "local_moving_pct": round(100 * float(np.mean(loc > 0.01)), 1),

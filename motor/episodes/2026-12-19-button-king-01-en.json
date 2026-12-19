@@ -1,0 +1,328 @@
+{
+  "episode_id": "2026-12-19-button-king-01-en",
+  "title": "POV: I Pressed Every Elevator Button",
+  "style": "infographic",
+  "part": 1,
+  "parts": 1,
+  "pillar": "comedy",
+  "music": "stadium",
+  "format": "humor",
+  "upgrades": [
+    "pop_words"
+  ],
+  "captions_style": "karaoke",
+  "loop": false,
+  "experiment": "Espiral de ascensor atascado: pasajeros contra botones, dato de Otis 1854 colado; único cambio: pop_words",
+  "exp": {
+    "opening": "action_open",
+    "format": "spiral",
+    "ending": "twist",
+    "fact": "woven",
+    "length": "medium",
+    "pov": "first",
+    "joke": "two_sides",
+    "pace": "fast",
+    "music": "stadium",
+    "topic": "us_satire",
+    "title": "pov",
+    "cast": "solo",
+    "upgrade": "pop_words",
+    "camera": "normal",
+    "frame": "none",
+    "hud": "none",
+    "captions": "karaoke",
+    "mix": "loud",
+    "places": "few"
+  },
+  "characters": [],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "After giving a public demonstration of his new invention at the New York Crystal Palace in 1854, demand for the safety elevator began to rise.",
+      "source_ids": [
+        "wiki"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "wiki",
+      "title": "Wikipedia: Elisha Otis",
+      "url": "https://en.wikipedia.org/wiki/Elisha_Otis"
+    }
+  ],
+  "metadata": {
+    "youtube_title": "POV: I Pressed Every Elevator Button",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "narration": "I pressed all forty elevator buttons.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_buttonlift",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "I PRESSED",
+            "hi": "ALL 40",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "evil",
+              "x": 0.5,
+              "prop": "megaphone"
+            },
+            "bg": "toon_buttonlift",
+            "hi_tone": "red"
+          },
+          {
+            "head": "ELEVATOR",
+            "hi": "BUTTONS",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "happy",
+              "x": 0.5
+            },
+            "bg": "toon_buttonlift",
+            "cam": "orbit",
+            "on": "elevator"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "narration": "Floor three: the passengers beg me to stop. The buttons beg me to continue. Buttons win.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_buttonlift",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "PASSENGERS:",
+            "hi": "STOP",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "plead",
+              "mood": "scared",
+              "x": 0.5
+            },
+            "bg": "toon_buttonlift",
+            "cam": "track",
+            "hi_tone": "red"
+          },
+          {
+            "head": "THE BUTTONS:",
+            "hi": "CONTINUE",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "evil",
+              "x": 0.5
+            },
+            "bg": "toon_buttonlift",
+            "cam": "whip",
+            "on": "buttons"
+          },
+          {
+            "head": "BUTTONS",
+            "hi": "WIN",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "jump",
+              "mood": "happy",
+              "x": 0.5
+            },
+            "bg": "toon_buttonlift",
+            "cam": "crane",
+            "on": "Buttons"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "narration": "Floor nine: we have laws. Doug breaks one. His tie becomes our flag.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_buttonlift",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "FLOOR NINE:",
+            "hi": "WE HAVE LAWS",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "point",
+              "mood": "smug",
+              "x": 0.5
+            },
+            "bg": "toon_buttonlift",
+            "cam": "dutch",
+            "hi_tone": "red"
+          },
+          {
+            "head": "DOUG BREAKS",
+            "hi": "ONE",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "recoil",
+              "mood": "shock",
+              "x": 0.5
+            },
+            "bg": "toon_buttonlift",
+            "cam": "whip",
+            "on": "Doug"
+          },
+          {
+            "head": "HIS TIE IS",
+            "hi": "OUR FLAG",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "cheer",
+              "mood": "love",
+              "x": 0.5
+            },
+            "bg": "toon_buttonlift",
+            "cam": "orbit",
+            "on": "tie",
+            "drop": "boxes"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "narration": "Otis proved elevators were safe in 1854. I proved they never stop.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_buttonlift",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "OTIS: SAFE",
+            "hi": "IN 1854",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "look",
+              "mood": "bored",
+              "x": 0.5
+            },
+            "bg": "toon_buttonlift",
+            "cam": "crane",
+            "hi_tone": "red"
+          },
+          {
+            "head": "ROCCO: THEY",
+            "hi": "NEVER STOP",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "panic",
+              "mood": "scared",
+              "x": 0.5
+            },
+            "bg": "toon_buttonlift",
+            "cam": "track",
+            "on": "I"
+          }
+        ]
+      },
+      "claim_ids": [
+        "c1"
+      ]
+    },
+    {
+      "id": "s5",
+      "narration": "Floor forty: the doors open. Nobody leaves. I'm mayor now, and the plant is my wife.",
+      "framing": true,
+      "pace": "fast",
+      "visual": {
+        "kind": "info",
+        "bg": "toon_towerroof",
+        "transition": "cut",
+        "beats": [
+          {
+            "head": "FLOOR 40",
+            "hi": "DOORS OPEN",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "run",
+              "mood": "happy",
+              "x": 0.5,
+              "path": [
+                [
+                  0.2,
+                  -1.0
+                ],
+                [
+                  0.8,
+                  -5.0
+                ]
+              ]
+            },
+            "bg": "toon_towerroof",
+            "cam": "track",
+            "time_of_day": "sunset",
+            "hi_tone": "red"
+          },
+          {
+            "head": "NOBODY",
+            "hi": "LEAVES",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "shock",
+              "mood": "shock",
+              "x": 0.5
+            },
+            "bg": "toon_towerroof",
+            "cam": "whip",
+            "on": "Nobody",
+            "time_of_day": "sunset"
+          },
+          {
+            "head": "MAYOR NOW,",
+            "hi": "PLANT'S MY WIFE",
+            "graphic": {
+              "type": "mascot",
+              "who": "earl",
+              "pose": "dance",
+              "mood": "love",
+              "x": 0.5
+            },
+            "bg": "toon_towerroof",
+            "cam": "orbit",
+            "on": "plant",
+            "time_of_day": "sunset"
+          }
+        ]
+      }
+    }
+  ],
+  "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

@@ -566,6 +566,86 @@ def _hits(buf, out, names_at, seed, start):
             out.append((round(start + at, 2), nm))
 
 
+# ------------------------------------------------- acciones narradas (Stage3D, 19-12-2026)
+def applause(dur: float, seed: int) -> np.ndarray:
+    """Aplauso: muchas palmadas cortas al azar sobre un fondo de manos, con ataque y caída suaves."""
+    n = int(SR * dur); r = _rng(seed); x = _band(n, 900, 7000, seed) * 0.25
+    for _ in range(int(dur * 38)):
+        a = int(r.uniform(0, max(1, n - 900))); m = min(900, n - a); tt = np.arange(m) / SR
+        x[a:a + m] += _band(m, 1200, 6500, seed + a)[:m] * np.exp(-tt * 70) * r.uniform(0.4, 1.0)
+    e = np.minimum(1, np.minimum(np.arange(n) / (0.15 * SR), (n - np.arange(n)) / (0.4 * SR)))
+    return x * e * 0.6
+
+
+def knock(seed: int) -> np.ndarray:
+    """Golpe de mazo de juez: madera seca."""
+    n = int(SR * 0.35); t = np.arange(n) / SR
+    return np.sin(2 * np.pi * (420 * t - 300 * t ** 2)) * np.exp(-t * 30) + _band(n, 600, 4000, seed) * np.exp(-t * 60) * 0.6
+
+
+def sparkle(seed: int) -> np.ndarray:
+    """Destello del anillo o del trofeo: tres notas agudas."""
+    n = int(SR * 0.9); t = np.arange(n) / SR; x = np.zeros(n)
+    for j, f in enumerate((1760, 2349, 2960)):
+        a = int(j * 0.07 * SR); tt = t[: n - a]; x[a:] += np.sin(2 * np.pi * f * tt) * np.exp(-tt * 6) * 0.4
+    return x
+
+
+def click(seed: int) -> np.ndarray:
+    """Clic metálico (esposas)."""
+    n = int(SR * 0.25); t = np.arange(n) / SR
+    return _band(n, 2500, 9000, seed) * np.exp(-t * 90) + np.sin(2 * np.pi * 3100 * t) * np.exp(-t * 40) * 0.3
+
+
+STAGE_SFX = {"bang": "knock", "clap": "applause", "cheer": "applause"}
+
+
+def stage_steps(spec: str, dur: float) -> list[tuple[float, dict]]:
+    """Los mismos pasos y tiempos que stageStep (Stage3D.ts): [(segundo dentro del beat, paso)]."""
+    from .validate import STAGES
+    kind, _, want = spec.partition(":")
+    d = STAGES.get(kind)
+    if not d:
+        return []
+    if want:
+        return [(0.0, next((x for x in d["steps"] if x["n"] == want), d["steps"][0]))]
+    steps = d["steps"]; n = max(1, min(len(steps), int(max(dur, 0.9) // 0.9)))
+    pick = list(range(len(steps))) if n >= len(steps) else [len(steps) - 1] if n == 1 else [round(j * (len(steps) - 1) / (n - 1)) for j in range(n)]
+    seg = max(dur, 0.9) / n
+    return [(j * seg, steps[i]) for j, i in enumerate(pick)]
+
+
+def _toon_stage(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[float, str]]:
+    """Sonido de cada paso de la acción narrada: aplauso cuando la gente aplaude o celebra, golpes del mazo, destello del objeto de
+    cerca (anillos, trofeo, diploma), clic de las esposas, pop del confeti."""
+    start = scene["start"] / fps
+    beats = (scene.get("visual") or {}).get("beats") or []
+    out = []
+    for k, b in enumerate(beats):
+        if not b.get("stage"):
+            continue
+        a = float(b.get("at", 0.0))
+        z = float(beats[k + 1].get("at", 0.0)) if k + 1 < len(beats) else scene["frames"] / fps
+        steps = stage_steps(str(b["stage"]), z - a)
+        for j, (t0, st) in enumerate(steps):
+            t1 = steps[j + 1][0] if j + 1 < len(steps) else z - a
+            at, seed = start + a + t0, 9100 + si * 37 + k * 5 + j
+            acts = set((st.get("roles") or {}).values())
+            if acts & {"clap", "cheer"} or st.get("burst"):
+                _place(buf, applause(max(0.6, t1 - t0), seed), at + 0.05, 0.16); out.append((round(at, 2), "applause"))
+            if "bang" in acts:
+                for q in range(int(max(1, (t1 - t0) * 2.4))):
+                    _place(buf, knock(seed + q), at + 0.29 + q / 2.4, 0.5); out.append((round(at + 0.29 + q / 2.4, 2), "knock"))
+            if st.get("shot") == "detail":
+                if "cuffs" in str(st.get("focus")) or "cop" in str(st.get("focus")):
+                    _place(buf, click(seed), at + 0.25, 0.4); out.append((round(at + 0.25, 2), "click"))
+                else:
+                    _place(buf, sparkle(seed), at + 0.15, 0.22); out.append((round(at + 0.15, 2), "sparkle"))
+            if st.get("burst"):
+                _place(buf, hit(seed) * 0.5, at, 0.18); out.append((round(at, 2), "pop"))
+    return out
+
+
 def _toon_foley(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[float, str]]:
     """Pasos grabados al andar/correr (suelo según interior o exterior), resbalón y golpe al caer y caídas de objetos.
     Devuelve [(segundo, sonido)] para las pruebas. Sin grabaciones no añade nada (el vídeo queda como antes)."""
@@ -686,6 +766,7 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0, *, c
         if v.get("kind") == "info" and v.get("beats"):
             _toon_weather(buf, s, si, fps)
             _toon_foley(buf, s, si, fps)
+            _toon_stage(buf, s, si, fps)
         if v.get("kind") == "info":   # cada cambio de titular: barrido suave; golpes en tonos de alarma y en impactos
             if toon:
                 _toon_accents(buf, s, si, fps)

@@ -4,7 +4,7 @@ import { setNarrator, setSecondary } from "./Toon3D";
 import { has, setUpgrades } from "./upgrades";
 import React from "react";
 import { CameraMotionBlur } from "@remotion/motion-blur";
-import { SpeechCtx, SpeakerCtx, mouthAt } from "./Speech";
+import { SpeechCtx, SpeakerCtx, mouthAt, NoTitlesCtx } from "./Speech";
 import { AbsoluteFill, Sequence, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { noise2D } from "@remotion/noise";
 import { Card } from "./Card";
@@ -182,7 +182,7 @@ const Scene: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = ({ s
 const LOOP = 14;
 const LoopIn: React.FC<{ s: SceneProps; p: EpisodeProps }> = ({ s, p }) => {
   const f = useCurrentFrame();
-  return <AbsoluteFill style={{ opacity: EASE.inOut(clamp(f / (LOOP - 2))) }}><SceneBody s={s} p={p} first /></AbsoluteFill>;
+  return <AbsoluteFill style={{ opacity: EASE.inOut(clamp(f / (LOOP - 2))) }}><NoTitlesCtx.Provider value={true}><SceneBody s={s} p={p} first /></NoTitlesCtx.Provider></AbsoluteFill>;
 };
 
 const Title: React.FC<{ text: string; part?: number; frames: number }> = ({ text, part, frames }) => {

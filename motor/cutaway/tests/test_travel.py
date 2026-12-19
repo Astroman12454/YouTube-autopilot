@@ -41,3 +41,11 @@ def test_companion_walks_figures_breathe_and_fall_kick():
     assert "Golpe de cámara al caer" in ts
     kit = (SRC / "KitSets.ts").read_text(encoding="utf-8")
     assert "Nadie quieto del todo" in kit and "o.still" in kit            # la gente de los escenarios respira y mira a otro lado
+
+
+def test_world_reacts_to_hero():
+    """19-12-2026: la gente del sitio (figure y fans) se gira a mirar al protagonista cuando hace algo gordo."""
+    kit = (SRC / "KitSets.ts").read_text(encoding="utf-8")
+    assert "export const CROWD" in kit and kit.count(".crowd = true") >= 2
+    ts = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    assert "CROWD.on = big" in ts and "(u as CrowdUp).crowd" in ts

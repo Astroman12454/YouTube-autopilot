@@ -9,7 +9,9 @@ import { pathToFileURL, fileURLToPath } from "node:url";
 
 // Sin argumentos prueba el aspecto de producción: con el acabado de Codex (clay_depth), norma del humor desde el 18-12-2026.
 // --base prueba el aspecto anterior (episodios antiguos que no son de humor).
-const args = process.argv.slice(2);
+// --only toon_a,toon_b: solo esos escenarios (para iterar rápido con sitios nuevos)
+const all = process.argv.slice(2), oi = all.indexOf("--only"), only = oi >= 0 ? all[oi + 1].split(",") : undefined;
+const args = oi >= 0 ? all.filter((_, i) => i !== oi && i !== oi + 1) : all;
 if (args.length && !(args.length === 1 && args[0] === "--base") && !(args.length === 2 && args[0] === "--upgrade" && args[1] === "clay_depth")) {
   throw new Error("Uso: node tools/check_sets.mjs [--base | --upgrade clay_depth]");
 }
@@ -21,7 +23,7 @@ await build({ stdin: { contents: 'export {checkAllSets, initPhysics} from "./Too
 const { checkAllSets, initPhysics, setUpgrades } = await import(pathToFileURL(out).href);
 await initPhysics();   // Rapier (rapier3d.ts): los escenarios con escombros lo necesitan
 setUpgrades(args[0] === "--base" ? [] : ["clay_depth"]);
-const res = checkAllSets();
+const res = checkAllSets(only);
 const bad = res.filter((r) => r.error);
 for (const r of res) console.log(`${r.error ? "FALLA" : "ok   "} ${r.name}${r.error ? " — " + r.error : ""}`);
 process.exit(bad.length ? 1 : 0);

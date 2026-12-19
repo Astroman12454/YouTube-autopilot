@@ -49,3 +49,16 @@ def test_later_is_not_capped_at_two_hours():
     """18-12-2026: el vídeo de la zaza, lanzado a las 13:50 para salir a las 20:15, quedó en Buffer a las 15:50 (tope de 120 min)."""
     from publisher.mayday_publish import later_minutes
     assert later_minutes(385) == 385 and later_minutes(3) == 10
+
+
+def test_buffer_youtube_one_per_day(tmp_path):
+    """19-12-2026: Buffer solo deja 1 Short de YouTube al día; el segundo va directo aunque Buffer lo acepte al crearlo."""
+    import json, sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "publisher"))
+    import mayday_publish as mp
+    f = tmp_path / "_produced.json"
+    f.write_text(json.dumps({"episodes": [{"id": "a", "published": {"youtube_via": "buffer", "networks": ["youtube"], "due_at": "2026-12-18T18:00:00Z"}}]}))
+    assert mp.buffer_youtube_busy("2026-12-18T23:00:00Z", "b", f)
+    assert not mp.buffer_youtube_busy("2026-12-19T19:00:00Z", "b", f)
+    assert not mp.buffer_youtube_busy("2026-12-18T23:00:00Z", "a", f)

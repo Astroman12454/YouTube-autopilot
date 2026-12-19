@@ -417,6 +417,7 @@ def hook_upgrades(ep: dict) -> list:
     return ups
 
 
+HUMOR_WORDS = (25, 500)   # duración libre (Luis, 19-12-2026): ≈ 8 s mínimo, ≈ 170 s máximo (Shorts ≤ 3 min)
 SMOOTH_MAX_WORDS = 55   # ≈ 20 s de voz rápida: el 3D a 30 imágenes cuesta ~2× y así el render sigue por debajo de 10 min
 
 
@@ -896,7 +897,8 @@ def _common(v: dict, where: str, errs: list[str]) -> None:
 FLAT_OBJECTS = {"fire_river", "rocket", "shark", "gull"}
 
 
-FAMILY_PEOPLE = {"dad", "mom", "brother", "sister", "girlfriend"}   # familia de Toon3D.tsx (FAMILY; 18-12-2026)
+CAST_NEW = {"cop", "boss", "doctor", "cashier", "grandma"}   # reparto nuevo (19-12-2026): necesita humor.cast_approved
+FAMILY_PEOPLE = {"dad", "mom", "brother", "sister", "girlfriend"} | CAST_NEW   # familia de Toon3D.tsx (FAMILY; 18-12-2026)
 FAMILY_PETS = {"dog", "cat"}   # mascotas de Toon3D.tsx (PETS): salen pero no hablan
 FAMILY_WHO = FAMILY_PEOPLE | FAMILY_PETS
 SECONDARIES = {"gary"}   # personajes secundarios construidos en Toon3D.tsx (cast: secondary, 14-12-2026; channel.json → humor.secondary.character)
@@ -981,6 +983,109 @@ def _path_rules(ep: dict, errs: list[str]) -> None:
 LIGHTS = ("party",)
 
 
+DOORS = ("slide", "swing")
+
+
+def _door_rules(ep: dict, errs: list[str]) -> None:
+    """Campo `door` del beat (19-12-2026): `slide` (automáticas de cristal, se abren al acercarse) o `swing` (la abre él)."""
+    for s in ep.get("scenes") or []:
+        for b in ((s.get("visual") or {}).get("beats") or []):
+            v = b.get("door")
+            if v is None:
+                continue
+            bg = str(b.get("bg") or (s.get("visual") or {}).get("bg") or "")
+            if v not in DOORS:
+                errs.append(f"escena {s.get('id')}: door «{v}» no existe (hay: {list(DOORS)})")
+            elif not bg.startswith("toon_") or b.get("insert"):
+                errs.append(f"escena {s.get('id')}: door solo en escenarios 3D (toon_) y sin insert")
+
+
+STAGES_FILE = Path(__file__).resolve().parent.parent / "render" / "src" / "stages.json"
+STAGES = json.loads(STAGES_FILE.read_text(encoding="utf-8"))["stages"]
+STAGE_FROM = "2026-12-19"   # desde aquí, lo que se narra se ve (Luis, 19-12-2026)
+_KIT_PROPS: set[str] | None = None
+
+
+def _kit_props() -> set[str]:
+    global _KIT_PROPS
+    if _KIT_PROPS is None:
+        src = (STAGES_FILE.parent / "KitSets.ts").read_text(encoding="utf-8")
+        _KIT_PROPS = set(re.findall(r"^  ([a-z_0-9]+)\(A, k", src, re.M))
+    return _KIT_PROPS
+
+
+def _stage_rules(ep: dict, errs: list[str]) -> None:
+    """Campo `stage` del beat (19-12-2026, Luis: «si se casa debería aparecer un cura, las dos personas y la acción de casarse»):
+    «boda» o «boda:paso» de stages.json; solo 3D (toon_), sin insert, con el protagonista quieto (la acción se monta a su alrededor).
+    `stage_partner`: una pieza del kit hace de pareja (casarse con un nacho). `shows`: el escenario hecho a mano ya enseña esa acción."""
+    for s in ep.get("scenes") or []:
+        for b in ((s.get("visual") or {}).get("beats") or []):
+            where = f"escena {s.get('id')}"
+            for key in ("stage", "shows"):
+                v = b.get(key)
+                if v is None:
+                    continue
+                kind, _, step = str(v).partition(":")
+                if kind not in STAGES:
+                    errs.append(f"{where}: {key} «{kind}» no existe (hay: {', '.join(STAGES)})")
+                    continue
+                if key == "stage" and step and step not in [x["n"] for x in STAGES[kind]["steps"]]:
+                    errs.append(f"{where}: stage {kind} no tiene el paso «{step}» (hay: {', '.join(x['n'] for x in STAGES[kind]['steps'])})")
+            if b.get("stage") is None:
+                if b.get("stage_partner") is not None:
+                    errs.append(f"{where}: stage_partner va con stage")
+                continue
+            bg = str(b.get("bg") or (s.get("visual") or {}).get("bg") or "")
+            if not bg.startswith("toon_") or b.get("insert"):
+                errs.append(f"{where}: stage solo en escenarios 3D (toon_) y sin insert")
+            g = b.get("graphic") or {}
+            if g.get("pose") in ("walk", "run") or g.get("path"):
+                errs.append(f"{where}: con stage el protagonista está en la acción (sin walk/run/path en ese beat; que ande en el beat anterior)")
+            sp = b.get("stage_partner")
+            if sp is not None and (sp not in _kit_props() or "partner" not in STAGES[str(b["stage"]).split(":")[0]]["roles"]):
+                errs.append(f"{where}: stage_partner «{sp}» tiene que ser una pieza del kit (p. ej. nacho_cop, beer_soldier) y la acción tener pareja")
+
+
+def _already_out(eid: str) -> bool:
+    """Los vídeos ya programados o publicados no se tocan (la norma vale para los que se hagan a partir de ahora)."""
+    try:
+        log = json.loads((Path.cwd() / "episodes" / "_produced.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return any(r.get("id") == eid and r.get("status") in ("scheduled", "published") for r in log.get("episodes", []))
+
+
+def _stage_alt(alt: dict, b: dict, s: dict) -> bool:
+    g = b.get("graphic") or {}
+    bg = str(b.get("bg") or (s.get("visual") or {}).get("bg") or "")
+    return all((bg and re.search(v, bg)) if k == "bg_re" else (g.get(k) == v if k in ("pose", "prop") else b.get(k) == v) for k, v in alt.items())
+
+
+def narrated_actions(ep: dict) -> list[str]:
+    """Lo que se narra se ve (Luis, 19-12-2026: «esas cosas tienen que aparecer al detalle, en cambios de plano, cambios de cámara»):
+    si una frase de una escena 3D cuenta una acción del catálogo (boda, detención, juicio, despido…), algún beat de esa escena la
+    monta con `stage` (o la enseña el escenario: `shows`, o una de sus formas `alt`)."""
+    if str(ep.get("episode_id", ""))[:10] < STAGE_FROM or ep.get("format") != "humor" or _already_out(str(ep.get("episode_id"))):
+        return []
+    out = []
+    for s in ep.get("scenes") or []:
+        beats = (s.get("visual") or {}).get("beats") or []
+        bgs = [str(b.get("bg") or (s.get("visual") or {}).get("bg") or "") for b in beats] or [str((s.get("visual") or {}).get("bg") or "")]
+        if not any(x.startswith("toon_") for x in bgs):
+            continue
+        text = str(s.get("narration", "")).lower().replace("’", "'")
+        for kind, d in STAGES.items():
+            m = next((m for t in d["triggers"] if (m := re.search(t, text))), None)
+            if not m:
+                continue
+            done = any(str(b.get("stage", "")).split(":")[0] == kind or str(b.get("shows", "")).split(":")[0] == kind for b in beats)
+            done = done or any(_stage_alt(a, b, s) for a in d.get("alt", []) for b in beats)
+            if not done:
+                out.append(f"escena {s.get('id')}: la narración dice «{m.group(0)}» y no se ve: pon \"stage\": \"{kind}\" en el beat de esa frase "
+                           f"({d['desc']}; pasos {', '.join(x['n'] for x in d['steps'])}: un beat por paso para cambiar de plano)")
+    return out
+
+
 def _lights_rules(ep: dict, errs: list[str]) -> None:
     """Campo `lights` del beat (19-12-2026): `party` = focos de colores, bola de espejos y sala en penumbra; solo 3D y sin insert."""
     for s in ep.get("scenes") or []:
@@ -1057,8 +1162,10 @@ def _family_rules(ep: dict, errs: list[str], ch: dict | None = None) -> None:
         except FileNotFoundError:
             ch = {}
     h = ch.get("humor") or {}
-    if not h.get("family_approved"):
-        errs.append(f"familia {sorted(used | spk)}: falta que Luis apruebe su aspecto (channel.json → humor.family_approved)")
+    if (used | spk) - CAST_NEW and not h.get("family_approved"):
+        errs.append(f"familia {sorted((used | spk) - CAST_NEW)}: falta que Luis apruebe su aspecto (channel.json → humor.family_approved)")
+    if (used | spk) & CAST_NEW and not h.get("cast_approved"):
+        errs.append(f"reparto nuevo {sorted((used | spk) & CAST_NEW)}: falta que Luis apruebe su aspecto y voz (channel.json → humor.cast_approved)")
     for w in sorted(spk & FAMILY_PETS):
         errs.append(f"speaker {w}: las mascotas no hablan (salen y reaccionan)")
     for w in sorted(spk & FAMILY_PEOPLE):
@@ -1089,8 +1196,7 @@ def _toon_rules(ep: dict, errs: list[str]) -> None:
             for g in gs if isinstance(gs, list) else [gs]:
                 if isinstance(g, dict) and g.get("type") in FLAT_OBJECTS:
                     flat.append((i, g["type"]))
-                if isinstance(g, dict) and g.get("type") == "mascot" and g.get("pose") == "sit" and str(b.get("bg", v.get("bg", ""))).startswith("toon_"):
-                    flat.append((i, "sentado sin asiento 3D (flotaría): de pie"))
+                # 19-12-2026: `sit` ya lleva su silla debajo en 3D (Actions3D.buildSeat): no flota
     if not any(str(b).startswith("toon_") for _, b in bgs):
         return
     for i, b in bgs:
@@ -1164,8 +1270,8 @@ def _humor_rules(ep: dict, errs: list[str]) -> None:
     if not re.search(r"\byou('re|'ve|'d|'ll)?\b|\byour\b", first):
         errs.append("humor: la primera frase le habla al espectador de tú («you…», «if you…»)")
     n = sum(len(s["narration"].split()) for s in ep["scenes"])
-    if not 55 <= n <= 100:
-        errs.append(f"humor: {n} palabras; entre 55 y 100 (20–32 s como el Short de referencia)")
+    if not HUMOR_WORDS[0] <= n <= HUMOR_WORDS[1]:   # 19-12-2026 (Luis): sin límite fijo; lo que pida la historia hasta el tope de un Short
+        errs.append(f"humor: {n} palabras; entre {HUMOR_WORDS[0]} y {HUMOR_WORDS[1]} (tope de YouTube Shorts ≈ 170 s)")
     for i, sc in enumerate(ep["scenes"][1:], 1):
         if sc.get("visual", {}).get("transition", "cut") != "cut":
             errs.append(f"scenes[{i}]: humor con cortes secos entre escenas (transition: cut)")
@@ -1199,6 +1305,9 @@ def validate(ep: dict) -> list[str]:
     _drop_rules(ep, errs)
     _atmos_rules(ep, errs)
     _lights_rules(ep, errs)
+    _door_rules(ep, errs)
+    _stage_rules(ep, errs)
+    errs.extend(narrated_actions(ep))
     _path_rules(ep, errs)
     _humor_rules(ep, errs)
     errs.extend(_exp.check(ep))

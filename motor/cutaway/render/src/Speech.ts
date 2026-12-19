@@ -26,3 +26,6 @@ export function mouthAt(words: Word[], frame: number, level?: number): number {
   const k = Math.abs(Math.sin(Math.PI * u * n));
   return Math.min(1, 0.25 + 0.75 * k) * Math.min(1, (w.e - frame + 1) / 2);   // se cierra en el último fotograma de la palabra
 }
+
+/** true dentro del fundido del final en bucle: la escena del principio entra SIN titulares (19-12-2026: si no, se veían dos titulares encimados). */
+export const NoTitlesCtx = createContext(false);

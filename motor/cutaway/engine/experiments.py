@@ -120,6 +120,15 @@ def active(ep: dict) -> bool:
     return ep.get("format") == "humor" and isinstance(ep.get("exp"), dict)
 
 
+def real_length(ep: dict) -> str:
+    """Banda de duración que tiene de verdad el guion (para medir los vídeos con `length: free`)."""
+    n = sum(len(str(s.get("narration", "")).split()) for s in ep.get("scenes") or [])
+    for k, o in bank()["length"]["options"].items():
+        if k != "free" and o.get("words") and o["words"][0] <= n <= o["words"][1]:
+            return k
+    return "short" if n < 55 else "xlong"
+
+
 def word_range(ep: dict) -> tuple[int, int] | None:
     if not active(ep):
         return None
@@ -383,6 +392,8 @@ def _stats(eps: list[dict], values: dict[str, dict], lane: str) -> dict:
     for e in eps:
         eid = e["episode_id"]
         for d, o in e["exp"].items():
+            if d == "length" and o == "free":   # duración libre: se mide por la banda que salió de verdad
+                o = real_length(e)
             if d not in st or o not in st[d]:
                 continue
             item = st[d][o]
@@ -409,7 +420,7 @@ def _eligible(st: dict, lane: str) -> tuple[dict, dict]:
     secondary = has_secondary()
     for d, spec in bank().items():
         opts = [o for o, v in spec["options"].items()
-                if v.get("ready") is not False and not v.get("retired") and (lane == "test" or not v.get("test_only"))
+                if v.get("ready") is not False and not v.get("retired") and not v.get("measure_only") and (lane == "test" or not v.get("test_only"))
                 and (secondary or (d, o) != ("cast", "secondary"))]
         mature = {o: st[d][o]["score"] for o in opts if len(st[d][o]["scored"]) >= MIN_SAMPLE}
         paused[d] = {o for o, score in mature.items() if score < 0.5 and max(mature.values()) >= 1

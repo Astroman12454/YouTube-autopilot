@@ -148,6 +148,21 @@
       95,
       130
      ]
+    },
+    "xlong": {
+     "how": "135–500 palabras (≈45 s–2 min 50 s): solo se apunta al medir (lo pone el motor según lo que salió).",
+     "words": [
+      135,
+      500
+     ],
+     "measure_only": true
+    },
+    "free": {
+     "how": "Sin límite fijo (Luis, 19-12-2026): la historia dura lo que necesite para entenderse y rematar bien, sin relleno ni frases de más. Tope técnico ~170 s (YouTube Shorts ≤ 3 min) ≈ 500 palabras. Al medir, el motor apunta la banda real (short/medium/long/xlong).",
+     "words": [
+      25,
+      500
+     ]
     }
    }
   },

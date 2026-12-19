@@ -14,9 +14,14 @@ import { shopSign, signLayout, signWidth } from "./ClaySigns";
 import { packaging } from "./ClayPackaging";
 import { finishRoom, roomFinish, type RoomFinish } from "./KitSurfaces";
 import { clayFigure } from "./ClayFigures";
+import { dress } from "./Dressing";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
+/** Hacia dónde mira la gente del escenario (lo rellena Toon3D en cada fotograma, antes de llamar a las ups marcadas `crowd`). */
+export const CROWD = { on: false, x: 0, z: 0, since: 0, strong: false };
+export type CrowdUp = ((t: number) => void) & { crowd?: boolean };
+
 export type KitPlace = {
   name: string; desc: string; indoor: boolean; deep?: boolean; size?: "arena";
   finish?: RoomFinish | "plain";
@@ -28,7 +33,13 @@ export const KIT_PLACES: KitPlace[] = (placesData as unknown as { places: KitPla
 const hex = (s: string | undefined, d: number) => (s ? parseInt(s.replace("#", ""), 16) : d);
 
 /** Instala los sitios del kit en los registros de Toon3D (SETS, CAMS, ROOMS, INDOOR, SUN, HORIZON). */
+let KA: O | null = null;
+/** Una pieza del kit fuera de un sitio (acciones narradas, Stage3D). */
+export function kitPiece(kind: string, k: O, x: number, z: number, ry: number, o: O) {
+  const f = PROPS[kind]; if (!f || !KA) throw new Error(`kitPiece: «${kind}» no existe en el kit`); f(KA, k, x, z, ry, o);
+}
 export function installKitSets(A: O) {
+  KA = A;
   const { THREE } = A;
   for (const p of KIT_PLACES) {
     const name = `toon_${p.name}`;
@@ -53,12 +64,36 @@ export function installKitSets(A: O) {
   void THREE;
 }
 
+/** Luz de las salas oscuras (19-12-2026, Luis: «mejora la luz de los escenarios»; la sala de servidores, el bar o el casino salían
+ *  casi negros en el móvil). Cuanto más oscuras son la pared y el suelo, más relleno: luz ambiente cálida y lámparas colgadas del techo
+ *  sobre la pared del fondo que la iluminan (con su bombilla que brilla). El color y el ambiente del sitio se mantienen; solo se ve.
+ *  `"mood": "dark"` en el sitio lo deja como está (para un sótano de miedo a propósito). */
+function lightDarkRoom(A: O, k: O, p: KitPlace, z0: number, hx: number) {
+  const { THREE } = A;
+  if ((p as O).mood === "dark") return 0;
+  const lum = (h: number) => { const c = new THREE.Color(h); return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b; };
+  const L = 0.6 * lum(hex(p.wall, 0xe8e0cc)) + 0.4 * lum(hex(p.floor, 0xd8c8a8));
+  const dark = Math.min(1, Math.max(0, (0.42 - L) / 0.32));
+  if (dark <= 0) return 0;
+  k.s.add(new THREE.AmbientLight(0xfff0dc, 0.8 * dark));
+  const ceil = p.ceilH ?? (p.size === "arena" ? 17 : p.deep ? 4.6 : 4.0), y = Math.min(ceil - 0.35, 3.6);
+  for (const x of [-hx * 0.55, 0, hx * 0.55]) {
+    const pl = new THREE.PointLight(0xffd9a0, 9 * dark, 10, 1.4); pl.position.set(x, y - 0.3, z0 + 1.6); k.s.add(pl);
+    const g = k.group(x, y, z0 + 1.6); g.userData.air = true; g.name = "lámpara";
+    k.cyl(0.012, 0.012, Math.max(0.05, ceil - y), 0x2a2a30, 0, (ceil - y) / 2, 0, g, 6);
+    k.cyl(0.05, 0.26, 0.2, 0x2a2a30, 0, -0.05, 0, g, 16);
+    const bulb = k.ball(0.07, 0xfff2c8, 0, -0.16, 0, g); bulb.material = A.T(0xfff2c8, 1.0);
+  }
+  return dark;
+}
+
 function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
   const { Kit, THREE } = A;
   const k = new Kit(), deep = !!p.deep;
   const L = p.light;
   if (p.indoor) {
     k.light(hex(L?.[0], 0xfff4e0), hex(L?.[1], 0xe8eef6), hex(L?.[2], 0x8a8478), 4, 9, 6, L?.[3] ?? 1.8);
+    lightDarkRoom(A, k, p, z0, hx);
     const floorSize = [40, 30 + (-z0 - 3.2)] as const;
     const fl = A.flat(k, hex(p.floor, 0xd8c8a8), ...floorSize, 0, 0, -6 + (z0 + 3.2) / 2);
     if (p.floorTex) fl.material = A.tiles(p.floorTex[0], p.floorTex[1], p.floorTex[2], 16);
@@ -105,6 +140,9 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     if (!f) throw new Error(`${name}: objeto «${kind}» no existe en el kit (KitSets.ts → PROPS)`);
     f(A, k, x, z, ry ?? 0, o ?? {});
   }
+  // relleno automático si la franja que se ve detrás del protagonista está pobre (19-12-2026)
+  const cam = A.CAMS[name] as { stand: number };
+  dress(A, k, PROPS, p as unknown as { name: string; desc: string; dress?: boolean; props: unknown[] }, { indoor: !!p.indoor, hx, z0, stand: cam?.stand ?? 0.8 });
   return A.camera(k, name);
 }
 
@@ -153,9 +191,12 @@ function crowdMesh(A: O, k: O, parent: O, fans: Fan[], anim: string, phones: boo
   const pop = gear ? mk(popG, () => 0xf2f2ee) : null, popTop = gear ? mk(new THREE.SphereGeometry(0.1, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), () => 0xffe08a) : null;
   const M = new THREE.Matrix4(), P = new THREE.Matrix4(), Q = new THREE.Matrix4(), E = new THREE.Euler(), V = new THREE.Vector3(), S = new THREE.Vector3(1, 1, 1), R = new THREE.Quaternion();
   const put = (m: O, i: number, x: number, y: number, z: number, rx = 0, rz = 0) => { Q.compose(V.set(x, y, z), R.setFromEuler(E.set(rx, 0, rz)), S); M.multiplyMatrices(P, Q); m.setMatrixAt(i, M); };
+  const HL = new THREE.Vector3();
   const pose = (t: number) => {
+    // el público reacciona al protagonista (19-12-2026): se gira a mirarle y, si es gordo (caída, susto, lluvia de objetos), manos a la cabeza
+    const look = CROWD.on; if (look) { HL.set(CROWD.x, 0, CROWD.z); parent.updateWorldMatrix(true, false); parent.worldToLocal(HL); }
     for (let i = 0; i < n; i++) {
-      const f = fans[i], ph = f.ph; let lift = 0, a = 0.12, fx = 0, sh = 0;
+      const f = fans[i], ph = f.ph; let lift = 0, a = 0.12, fx = 0, sh = 0, ry = f.ry, lean = 0;
       if (anim === "cheer") { lift = 0.13 * Math.max(0, Math.sin(t * 6.5 + ph)); a = 2.5 + 0.35 * Math.sin(t * 9 + ph); }
       else if (anim === "wave") { const v = Math.pow(Math.max(0, Math.sin(t * 2.4 - f.x * 0.32)), 4); lift = v * (f.sit ? 0.42 : 0.25); a = 0.15 + v * 2.6; }
       else if (anim === "boo") { fx = -1.25 - 0.15 * Math.sin(t * 5 + ph); sh = 0.08 * Math.sin(t * 7 + ph); }
@@ -163,7 +204,14 @@ function crowdMesh(A: O, k: O, parent: O, fans: Fan[], anim: string, phones: boo
       else if (anim === "phones") { lift = 0.02 * Math.sin(t * 2 + ph); }
       else { lift = 0.02 * Math.sin(t * 1.6 + ph); sh = 0.04 * Math.sin(t * 1.1 + ph); }
       if (f.sit && anim !== "wave") lift *= 0.4;
-      P.compose(V.set(f.x, f.y + lift, f.z), R.setFromEuler(E.set(0, f.ry, sh)), S);
+      if (look) {
+        const dx = HL.x - f.x, dz = HL.z - f.z, d = Math.hypot(dx, dz);
+        const lag = 0.15 + (ph % 1) * 0.3 + Math.min(d, 20) * 0.02, e0 = Math.min(1, Math.max(0, (t - CROWD.since - lag) / 0.3)), e = e0 * e0 * (3 - 2 * e0);
+        let w = Math.atan2(dx, dz) - f.ry; w = Math.atan2(Math.sin(w), Math.cos(w)); w = Math.max(-1.1, Math.min(1.1, w));   // como mucho de lado
+        ry = f.ry + w * e;
+        if (CROWD.strong) { a = a + (2.75 + 0.08 * Math.sin(t * 7 + ph) - a) * e; fx = fx * (1 - e); lift *= 1 - e; lean = -0.14 * e; }
+      }
+      P.compose(V.set(f.x, f.y + lift, f.z), R.setFromEuler(E.set(lean, ry, sh)), S);
       const base = f.sit ? 0.12 : 0.8;   // sentado: sin piernas (las tapa la fila de delante)
       if (f.sit) put(legs, i, 0, -50, 0); else put(legs, i, 0, 0.4, 0);
       put(torso, i, 0, base + 0.275, 0); put(head, i, 0, base + 0.73, 0); put(hair, i, 0, base + 0.75, -0.01);
@@ -177,7 +225,7 @@ function crowdMesh(A: O, k: O, parent: O, fans: Fan[], anim: string, phones: boo
     }
     for (const m of [torso, legs, head, hair, armL, armR, phone, foam, finger, cup, pop, popTop]) if (m) { m.instanceMatrix.needsUpdate = true; m.computeBoundingBox(); m.computeBoundingSphere(); }
   };
-  pose(0); k.ups.push(pose);
+  (pose as CrowdUp).crowd = true; pose(0); k.ups.push(pose);
 }
 const fanColors = (o: O) => ((o.colors as string[] | undefined) ?? ["#2e8b3a", "#f4f4f2", "#5a2a8a", "#f2c84a"]).map((c) => hex(c, 0xd6262e));
 const mkFan = (i: number, x: number, y: number, z: number, ry: number, sit: boolean, cs: number[], c?: number): Fan =>
@@ -408,15 +456,46 @@ export const PROPS: Record<string, PropFn> = {
     k.focus = A.label(k, txt, w, h, o.bg ?? "#0a1a3a", o.fg ?? "#ffd23a", x + Math.sin(ry) * 0.22, py + h / 2, z + Math.cos(ry) * 0.22, ry, true); },
 
   // ---- vídeo «proposal war» (14-12-2026): gente, tanque, maizal y cosas que vuelan (userData.air)
-  figure(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "person"); const shirt = C(o, "c", 0xe8508a), skin = 0xe8b48a, pants = C(o, "pants", 0x2a3a5a);
+  figure(A, k, x, z, ry, o) { const g = G(k, x, z, ry, o.sit && !o.dress ? "seated" : "person");   // sentado: otra norma de altura
+    // Variedad (19-12-2026, Luis: «mejora los personajes de fondo»): sin datos en el sitio, cada figurante sale distinto pero siempre igual
+    // (semilla = su posición): tono de piel, pelo y peinado, altura y complexión, gafas, barba, colores de ropa.
+    const sd = Math.abs(Math.round(x * 13.7 + z * 7.9 + (ry ?? 0) * 3.1)) + 1, rr = (j: number) => rnd1(sd * 7 + j);
+    const SHIRTS = [0xe8508a, 0x3a7ad6, 0x2e9b5a, 0xf2a32a, 0x8a4ad6, 0xd6262e, 0xf4f4f2, 0x2a2a35, 0x4ab8c8, 0xc87a3a];
+    const shirt = C(o, "c", SHIRTS[Math.floor(rr(1) * SHIRTS.length)]), pants = C(o, "pants", [0x2a3a5a, 0x3a3a40, 0x6a5a4a, 0x1d1d22, 0x5a6a8a][Math.floor(rr(2) * 5)]);
+    const skin = o.skin ? hex(String(o.skin), 0xe8b48a) : SKINS[Math.floor(rr(3) * SKINS.length)];
+    const hairC = o.hairC ? C(o, "hairC", 0x6a3a1a) : HAIRS[Math.floor(rr(4) * HAIRS.length)];
+    const look = { ...o, hair: o.hair ?? !o.cap, style: o.style ?? (o.dress ? ["long", "bun", "puff", "long"] : ["short", "short", "puff", "spiky", "bald", "bun"])[Math.floor(rr(5) * (o.dress ? 4 : 6))],
+      glasses: o.glasses ?? rr(6) < 0.25, beard: o.beard ?? (!o.dress && rr(7) < 0.3) };
+    const sizeVar = !o.fixedSize; const hv = 0.93 + rr(8) * 0.1, wv = 0.95 + rr(9) * 0.04;
     const clay = has("clay_depth");
-    if (clay) clayFigure(g, o, A.T, shirt, pants, skin, C(o, "hairC", 0x6a3a1a));
+    let gesto: { rotation: { x: number; z: number } } | null = null;
+    const fitSize = () => { if (!sizeVar || (o.sit && !o.dress)) return; g.scale.set(1, 1, 1); g.updateMatrixWorld(true); const h0 = new A.THREE.Box3().setFromObject(g).getSize(new A.THREE.Vector3()).y || 1.8;
+      const h = Math.min(hv, 1.94 / h0, 1.06), w = wv; g.scale.set(w, Math.max(h, 1.45 / h0), w); };   // escala real: 1,45–1,94 m con pelo o gorra
+    if (clay) gesto = clayFigure(g, look, A.T, shirt, pants, skin, hairC);
     else {
       if (o.dress) { [-0.1, 0.1].forEach((s) => k.box(0.09, 0.45, 0.09, skin, s, 0.225, 0, 0.03, g)); const d = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.36, 0.95, 16), A.T(shirt)); d.position.y = 0.87; d.castShadow = true; g.add(d); }
       else [-0.12, 0.12].forEach((s) => k.box(0.18, 0.85, 0.2, pants, s, 0.425, 0, 0.05, g));
       k.box(0.44, 0.55, 0.26, shirt, 0, 1.12, 0, 0.1, g); [-1, 1].forEach((s) => k.box(0.1, 0.55, 0.1, o.dress ? skin : shirt, s * 0.29, 1.08, 0, 0.04, g).rotation.z = s * 0.14);
       k.ball(0.2, skin, 0, 1.58, 0, g); [-0.07, 0.07].forEach((e) => k.ball(0.025, 0x1d1d22, e, 1.61, 0.19, g)); k.box(0.1, 0.02, 0.02, 0x8a2a2a, 0, 1.5, 0.19, 0.005, g);
       if (o.hair) { const h = C(o, "hairC", 0x6a3a1a); k.ball(0.21, h, 0, 1.66, -0.05, g); if (o.dress) k.box(0.36, 0.42, 0.14, h, 0, 1.45, -0.14, 0.07, g); }
+    }
+    // Actividades (19-12-2026, Luis: «mejora mucho los personajes de fondo»): sentado en su silla, bebiendo, comiendo o leyendo
+    const sits = !!o.sit && !o.dress && clay;
+    if (sits) {
+      const lo = 0.36;   // la cadera baja hasta el asiento
+      for (const n of ["piernaL", "piernaR"]) { const h = g.getObjectByName(n); if (h) h.rotation.x = -1.5; }
+      for (const n of ["rodillaL", "rodillaR"]) { const kn = g.getObjectByName(n); if (kn) kn.rotation.x = 1.5; }
+      g.children.forEach((c: O) => { c.position.y -= lo; });
+      const chC = C(o, "chairC", [0x8a5a34, 0x2a2a35, 0xd6262e, 0x3a6ad6][Math.floor(rr(11) * 4)]);
+      k.box(0.48, 0.06, 0.46, chC, 0, 0.45, -0.06, 0.02, g); [[-0.2, -0.25], [0.2, -0.25], [-0.2, 0.13], [0.2, 0.13]].forEach(([a, b]) => k.box(0.05, 0.43, 0.05, 0x3a3a40, a, 0.215, b, 0.01, g));
+      k.box(0.48, 0.55, 0.05, chC, 0, 0.75, -0.28, 0.02, g);
+    }
+    const act = (o.act as string | undefined) ?? undefined;
+    if (act && gesto) {   // la mano del brazo que gesticula lleva el objeto
+      const h = k.group(0.08, -0.5, 0.12, gesto as unknown as O);
+      if (act === "drink") { k.cyl(0.045, 0.036, 0.13, 0xd6262e, 0, 0, 0, h, 14); k.cyl(0.046, 0.046, 0.012, 0xf4f4f2, 0, 0.06, 0, h, 14); }
+      else if (act === "eat") { k.cyl(0.07, 0.07, 0.03, 0xd89a4a, 0, 0, 0, h, 14); k.cyl(0.072, 0.072, 0.02, 0x6a3a1a, 0, -0.025, 0, h, 14); }
+      else if (act === "read") { const bk = k.box(0.22, 0.28, 0.03, [0x2a6ad6, 0xd6262e, 0xf2c84a][Math.floor(rr(12) * 3)], 0, 0.05, 0.05, 0.01, h); bk.rotation.x = -0.5; }
     }
     if (o.cap) { const c = C(o, "capC", 0x2a4a2a); k.cyl(0.21, 0.21, 0.12, c, 0, 1.76, 0, g, 16); k.box(0.3, 0.03, 0.18, 0x1d1d22, 0, 1.71, 0.18, 0.01, g); k.ball(0.035, 0xf2c84a, 0, 1.77, 0.21, g); }
     if (o.medals) for (let i = 0; i < 6; i++) k.ball(0.028, [0xf2c84a, 0xd6262e, 0x2a6ad6][i % 3], -0.14 + (i % 3) * 0.07, 1.25 - Math.floor(i / 3) * 0.08, 0.14, g);
@@ -426,11 +505,29 @@ export const PROPS: Record<string, PropFn> = {
     if (o.veil) { const v = k.box(0.42, 0.5, 0.06, 0xffffff, 0, 1.55, -0.2, 0.03, g); void v; k.box(0.3, 0.05, 0.2, 0xffffff, 0, 1.8, -0.02, 0.02, g); }
     // Nadie quieto del todo (virales medidos, 18-12-2026): respira, se balancea y gira el cuerpo hacia otro lado cada ~2,5 s.
     // `still: true` lo deja fijo (maniquíes, estatuas). Determinista: cada figura con su fase según su sitio.
-    if (!o.still && k.ups) { const ph = Math.abs(x * 3.7 + z * 1.3) % 6.28;
-      k.ups.push((t: number) => { const k2 = Math.floor((t + ph) / 2.5), u = ((t + ph) % 2.5) / 2.5, e = u < 0.25 ? (u / 0.25) ** 2 * (3 - 2 * u / 0.25) : 1;
+    fitSize();
+    if (!o.still && k.ups) { const ph = Math.abs(x * 3.7 + z * 1.3) % 6.28, sy0 = g.scale.y, talker = !o.phone && !act && rr(10) < 0.55;
+      const idle = (t: number) => { const k2 = Math.floor((t + ph) / 2.5), u = ((t + ph) % 2.5) / 2.5, e = u < 0.25 ? (u / 0.25) ** 2 * (3 - 2 * u / 0.25) : 1;
         const turn = (a: number) => 0.22 * Math.sin(a * 12.9898 + ph * 7.1);   // a dónde mira en cada tramo
         g.rotation.y = ry + turn(k2 - 1) + (turn(k2) - turn(k2 - 1)) * e + 0.03 * Math.sin(t * 1.3 + ph);
-        g.scale.set(1, 1 + 0.01 * Math.sin(t * 2.2 + ph), 1); }); } },
+        g.rotation.x = 0; g.scale.y = sy0 * (1 + 0.01 * Math.sin(t * 2.2 + ph));
+        if (gesto) {   // uno de cada dos habla con las manos: sube el antebrazo y gesticula a ratos
+          const talk = Math.max(0, Math.sin(t * 0.9 + ph * 3)), on = talker ? talk * talk : 0;
+          gesto.rotation.x = -on * (0.9 + 0.25 * Math.sin(t * 5.3 + ph)); gesto.rotation.z = on * (0.25 + 0.12 * Math.sin(t * 3.7 + ph));
+          if (act === "drink" || act === "eat") {   // se lo lleva a la boca cada pocos segundos
+            const u = ((t + ph) % 3.4) / 3.4, up = u < 0.15 ? u / 0.15 : u < 0.45 ? 1 : u < 0.6 ? 1 - (u - 0.45) / 0.15 : 0, e = up * up * (3 - 2 * up);
+            gesto.rotation.x = -0.35 - 1.75 * e; gesto.rotation.z = -0.3 * e;
+          } else if (act === "read") { gesto.rotation.x = -1.0 - 0.05 * Math.sin(t * 0.7 + ph); gesto.rotation.z = -0.25; }
+        } };
+      // El sitio reacciona (19-12-2026): cuando el protagonista hace algo gordo (caerse, bailar, saltar, gritar, lluvia de objetos)
+      // la gente cercana se gira a mirarle con un retraso distinto cada uno y se echa un poco hacia atrás. Lo activa Toon3D (CROWD).
+      const look = (t: number) => { idle(t);
+        const F = CROWD; if (!F.on) return;
+        const dx = F.x - g.position.x, dz = F.z - g.position.z, d = Math.hypot(dx, dz); if (d > 13 || d < 0.6) return;
+        const lag = 0.18 + (ph % 1) * 0.35 + d * 0.03, e0 = Math.min(1, Math.max(0, (t - F.since - lag) / 0.3)), e = e0 * e0 * (3 - 2 * e0);
+        let want = Math.atan2(dx, dz) - g.rotation.y; want = Math.atan2(Math.sin(want), Math.cos(want));
+        g.rotation.y += want * e; g.rotation.x = -0.1 * e * (F.strong ? 1 : 0.5); };
+      (look as CrowdUp).crowd = true; k.ups.push(look); } },
   tank(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "vehicle"); const c = C(o, "c", 0x6a7a3a), d = A.shade(c, 0.75);
     [-1, 1].forEach((s) => { k.box(3.6, 0.7, 0.5, 0x2a2a26, 0, 0.35, s * 0.85, 0.3, g); for (let i = -2; i <= 2; i++) k.cyl(0.24, 0.24, 0.52, 0x55554a, i * 0.68, 0.35, s * 0.85, g, 14).rotation.x = Math.PI / 2; });
     k.box(3.8, 0.55, 1.75, c, 0, 0.92, 0, 0.14, g); k.box(1.9, 0.6, 1.4, c, -0.2, 1.47, 0, 0.2, g); const gun = k.cyl(0.11, 0.11, 2.2, d, 1.7, 1.52, 0, g, 12); gun.rotation.z = Math.PI / 2; k.cyl(0.15, 0.15, 0.25, d, 2.75, 1.52, 0, g, 12).rotation.z = Math.PI / 2;

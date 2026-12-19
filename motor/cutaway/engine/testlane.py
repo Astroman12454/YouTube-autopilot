@@ -369,7 +369,13 @@ Primer beat sin insert ni whip. graphic de tipo mascot con pose activa (run, poi
 Cada beat cambia la composición al pronunciar una palabra clave ("on" literal y en orden desde el segundo beat).
 Unas 6 palabras por beat como máximo. Usa solo escenarios 3D toon_* que muestren lo dicho. Prohibido mezclar objetos
 2D o sentarse sin asiento 3D. Reserva insert, crash y push para un cartel o pantalla del escenario que encaje.
+ESCENARIO = LO QUE SE DICE (la revisión visual rechaza si no cuadra): antes de elegir cada bg lee su descripción y comprueba que
+muestra el sitio y las cosas de la frase (el espacio, un caballo, un barco…). Si ningún escenario lo muestra, cambia la frase por algo
+que sí se vea; nunca pongas un sitio cualquiera (una gasolinera para «year 3000», una granja sin caballo para «his horse»).
+Un recuadro de escaneo (hud) solo apunta a algo que esté en el escenario. Sin cam "dutch" en exteriores con edificios
+(inclinados parecen flotar).
 {_sets_text()}
+{_stages_text()}
 
 MUESTRA DE ESTRUCTURA DEL CANAL (ignora su historia, plan y pausas)
 {json.dumps(example, ensure_ascii=False)}
@@ -468,6 +474,16 @@ def autofix(ep: dict, rel: dict) -> None:
     x = str(ep.get("experiment") or "").strip()
     if len(x) > 140:
         ep["experiment"] = x[:137].rstrip() + "…"
+
+
+def _stages_text() -> str:
+    """Acciones narradas (19-12-2026): lo que la frase cuenta se monta en 3D con su gente y sus planos."""
+    from .validate import STAGES
+    rows = "\n".join(f"- {k}: {d['desc']} (pasos: {', '.join(x['n'] for x in d['steps'])})" for k, d in STAGES.items())
+    return ("LO QUE SE NARRA SE VE: si una frase cuenta una de estas acciones, el beat de esa frase lleva \"stage\": \"<acción>\" "
+            "(o \"<acción>:<paso>\"; un beat por paso = cambio de plano: general, de cerca al objeto, a la pareja). El motor pone la gente, "
+            "su ropa, sus objetos y los gestos; el protagonista quieto en ese beat (sin walk/run/path). Con \"stage_partner\": \"nacho_cop\" "
+            "una pieza del kit hace de pareja (casarse con un nacho). El validador rechaza la frase si la acción no se ve.\n" + rows)
 
 
 def check(ep: dict, rel: dict) -> list[str]:
@@ -598,6 +614,8 @@ Answer ONLY JSON {{"ok": true|false, "problems": ["..."]}}. ok=false ONLY for th
 - the main character missing from a frame where the script needs him;
 - two OVERLAY captions/headlines drawn on top of EACH OTHER so they cannot be read, or an overlay caption cut off by the frame edge;
 - a place that clearly contradicts its sentence (e.g. a beach when the sentence is in an office).
+- an ACTION the sentence narrates that is clearly not shown (e.g. "you get married" with no priest/partner/altar, "cops arrest you" with no police,
+  "the judge" with no judge): name the action and the scene.
 NOT problems (never fail for these): the big headline at the top sitting over signs, screens or objects of the 3D set (that is the normal
 style); headlines and captions are short summaries, so they do not repeat every word of the script; a caption mid-animation (fading or
 sliding in); stylized cartoon arms, hands and legs; minor style taste. (Earlier checks of 14-12-2026 failed good videos for these.)"""

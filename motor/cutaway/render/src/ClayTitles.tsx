@@ -62,8 +62,14 @@ export function ClayTitles({b,tag,uid,protect,compact,upperCaption,frame,fps,ope
   return <>
     <div style={{position:"absolute",left:0,right:0,top:140,height:560,
       background:"linear-gradient(transparent,rgba(9,12,27,.25) 39%,rgba(9,12,27,.20) 69%,transparent)",...band}} />
+    {/* Placa oscura difuminada detrás del titular (19-12-2026): los carteles del escenario (vallas de Times Square, pantallas,
+        letreros) quedan apagados y no se leen a través del titular; la revisión veía «dos titulares encimados». */}
     <svg width={1080} height={1920} style={{position:"absolute",inset:0}}>
       <g transform={compact ? undefined : "rotate(-1.6 540 450)"}>
+        {(()=>{ const t0 = lines[0], t1 = lines[lines.length-1], wMax = Math.max(...lines.map(l=>l.w));
+          const top = t0.cy - t0.size*.62, h = t1.cy + t1.size*.6 - top, fid = prefix + "-plate";
+          return <><defs><filter id={fid} x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation={30} /></filter></defs>
+            <rect x={540-wMax/2-90} y={top-10} width={wMax+180} height={h+20} rx={h*.3} fill="#090c1b" opacity={.7} filter={`url(#${fid})`} /></>; })()}
         {lines.map(({text,part,badge,tone,size,cy,w},i)=>{
           const cue = part === "hi" && b.head && !opener ? b.hiFrame : undefined;
           if (cue !== undefined && frame < cue) return null;

@@ -16,6 +16,6 @@ def test_only_with_upgrade_and_never_on_cover():
     info = (ROOT / "render/src/InfoScene.tsx").read_text()
     assert 'has("impact_particles") && in3d && hero && !open0' in info
     toon = (ROOT / "render/src/Toon3D.tsx").read_text()
-    assert "fx.update(burst && w1 && !insert" in toon     # nunca en los planos de detalle
+    assert "fx.update(sb && w1 && !insert" in toon and "!stF ?" in toon     # nunca en los planos de detalle (ni en los de la acción)
     p = (ROOT / "render/src/Particles.ts").read_text()
     assert "nunca delante de la cara" in p and "BURST_S = 0.7" in p
