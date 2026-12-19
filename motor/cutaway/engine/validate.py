@@ -1035,7 +1035,8 @@ LOOK_GRADES = ("base", "party", "boss", "power", "sad", "night", "sunset", "warm
 GLANCES = ("left", "right", "up", "down", "cam")
 TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny")
 FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones")   # fireworks/boom/zap + Cartoon.STREAMS
-LINES = ("speed", "focus")   # = Cartoon.TAKES
+LINES = ("speed", "focus")
+HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses")   # = Cartoon.HATS   # = Cartoon.TAKES
 RIDES = ("cart", "scooter", "bumper", "golf")   # = Cartoon.RIDES
 SMASHES = ("vase", "tv", "cake", "plate")   # = Cartoon.SMASHES
 
@@ -1093,6 +1094,8 @@ def _look_rules(ep: dict, errs: list[str]) -> None:
                     errs.append(f"{where}: take «{g['take']}» no existe (hay: {', '.join(TAKES)})")
                 if g.get("ride") is not None and (g["ride"] not in RIDES or not in3d):
                     errs.append(f"{where}: ride «{g['ride']}» no existe o no es 3D (hay: {', '.join(RIDES)})")
+                if g.get("hat") is not None and g["hat"] not in HATS:
+                    errs.append(f"{where}: hat «{g['hat']}» no existe (hay: {', '.join(HATS)})")
                 if g.get("think") is not None and (not isinstance(g["think"], str) or not 1 <= len(g["think"]) <= 24):
                     errs.append(f"{where}: think es el texto del bocadillo de pensamiento (1–24 letras)")
                 if g.get("sign") is not None and (not isinstance(g["sign"], str) or not 1 <= len(g["sign"]) <= 18):

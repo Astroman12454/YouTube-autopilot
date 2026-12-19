@@ -121,11 +121,17 @@ function iconTex(kind: "heart" | "money") {
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 type TakeRig = { g: THREE.Group; pop: THREE.Group[]; jaw: THREE.Group; steam: THREE.Mesh[]; icons: THREE.Mesh[][]; R: number; c: THREE.Vector3 };
+/** Caja de la cabeza con lo que SE VE (sin los añadidos ocultos: ojos que saltan, mandíbula, sombreros…), o el centro sale desplazado. */
+function headBox(head: THREE.Object3D): THREE.Box3 {
+  head.updateWorldMatrix(true, true);   // con los padres al día
+  const box = new THREE.Box3(), vis = (o: THREE.Object3D) => { for (let q: THREE.Object3D | null = o; q && q !== head; q = q.parent) if (!q.visible || q.userData.addon) return false; return true; };
+  head.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && vis(m)) box.expandByObject(m); });
+  return box.isEmpty() ? new THREE.Box3().setFromObject(head) : box;
+}
 function takeRig(head: THREE.Object3D): TakeRig {
-  head.updateWorldMatrix(true, true);   // con los padres al día: si no, el centro sale desplazado
-  const box = new THREE.Box3().setFromObject(head), wc = box.getCenter(new THREE.Vector3()), ws = head.getWorldScale(new THREE.Vector3()).x;
+  const box = headBox(head), wc = box.getCenter(new THREE.Vector3()), ws = head.getWorldScale(new THREE.Vector3()).x;
   const c = head.worldToLocal(wc.clone()), R = (box.max.y - box.min.y) / 2 / ws;
-  const g = new THREE.Group(); head.add(g); g.visible = false;
+  const g = new THREE.Group(); g.userData.addon = true; head.add(g); g.visible = false;
   const white = toon(0xffffff), black = toon(0x1d1d22), dark = toon(0x431020), pink = toon(0xf36c77), steamM = toon(0xf4f4f8);
   const pop = [-1, 1].map((sd) => { const e = new THREE.Group(); e.position.set(c.x + sd * 0.33 * R, c.y + 0.12 * R, c.z + 0.8 * R); const w = ball(0.17 * R, white); e.add(w);
     const pu = ball(0.08 * R, black); pu.position.z = 0.13 * R; e.add(pu); g.add(e); return e; });
@@ -549,4 +555,39 @@ export function buildStepDust(scene: THREE.Scene) {
       b.position.set(X - Math.sin(heading) * v * age + Math.cos(heading) * side, 0.06 + 0.12 * age, Z - Math.cos(heading) * v * age - Math.sin(heading) * side);
       b.scale.setScalar((0.6 + 2.2 * age / life) * (1 - age / life)); });
   } };
+}
+
+/** Sombreros y gafas (campo `hat` de la mascota, 19-12-2026): cowboy, chef, party, helmet (casco de astronauta), grad (birrete),
+ *  sunglasses. Van pegados a la cabeza (siguen cada gesto); salvo las gafas, sustituyen a la gorra mientras duran. */
+export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses"] as const;
+export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: number) {
+  const head = memo(root, "head", () => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h as THREE.Object3D | null; });
+  if (!head) return;
+  const cap = memo(root, "cap", () => { let c: THREE.Object3D | null = null; head.traverse((o) => { if (!c && o.userData.jig === "hat") c = o; }); return c as THREE.Object3D | null; });
+  const rig = MEMO.get(root)?.hats as Record<string, THREE.Object3D> | undefined;
+  if (!hat && !rig) { if (cap) cap.visible = true; return; }
+  if (cap && !rig) cap.visible = true;   // la caja se mide CON la gorra puesta: los sombreros salen a su tamaño
+  const hats = memo(root, "hats", () => {
+    const box = headBox(head), ws = head.getWorldScale(new THREE.Vector3()).x, c = head.worldToLocal(box.getCenter(new THREE.Vector3())), R = (box.max.y - box.min.y) / 2 / ws;
+    const top = c.y + 0.55 * R, mk = (): THREE.Group => { const g = new THREE.Group(); g.userData.addon = true; g.position.set(c.x, top, c.z); g.visible = false; head.add(g); return g; };
+    const out: Record<string, THREE.Object3D> = {};
+    { const g = mk(); const brown = toon(0x8a5a2a); const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.62 * R, 0.62 * R, 0.04 * R, 28), brown); brim.scale.z = 0.8; g.add(brim);
+      const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.3 * R, 0.36 * R, 0.42 * R, 20), brown); crown.position.y = 0.21 * R; g.add(crown);
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.365 * R, 0.365 * R, 0.07 * R, 20), toon(0x3a2a14)); band.position.y = 0.05 * R; g.add(band); out.cowboy = g; }
+    { const g = mk(); const w = toon(0xffffff); const band = new THREE.Mesh(new THREE.CylinderGeometry(0.38 * R, 0.38 * R, 0.25 * R, 20), w); band.position.y = 0.1 * R; g.add(band);
+      [[0, 0.42, 0], [-0.22, 0.36, 0.05], [0.22, 0.36, 0.05], [0, 0.36, -0.2]].forEach(([x, y, z]) => { const p = ball(0.26 * R, w); p.position.set(x * R, y * R, z * R); g.add(p); }); out.chef = g; }
+    { const g = mk(); const cone = new THREE.Mesh(new THREE.ConeGeometry(0.34 * R, 0.95 * R, 20), toon(0xff3a8a)); cone.position.y = 0.47 * R; cone.rotation.z = 0.15; g.add(cone);
+      const pom = ball(0.08 * R, toon(0xffd23a)); pom.position.set(-0.07 * R, 0.96 * R, 0); pom.scale.setScalar(1.5); g.add(pom); out.party = g; }
+    { const g = mk(); g.position.y = c.y; const glass = new THREE.Mesh(new THREE.SphereGeometry(1.12 * R, 24, 18), new THREE.MeshToonMaterial({ color: 0xbfe6ff, transparent: true, opacity: 0.32, depthWrite: false })); g.add(glass);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.75 * R, 0.08 * R, 10, 28), toon(0xe8e8ee)); ring.rotation.x = Math.PI / 2; ring.position.y = -0.85 * R; g.add(ring); out.helmet = g; }
+    { const g = mk(); const blk = toon(0x1d1d22); const cap0 = new THREE.Mesh(new THREE.CylinderGeometry(0.34 * R, 0.36 * R, 0.16 * R, 20), blk); g.add(cap0);
+      const board = new THREE.Mesh(new THREE.BoxGeometry(0.85 * R, 0.04 * R, 0.85 * R), blk); board.position.y = 0.1 * R; board.rotation.y = Math.PI / 4; g.add(board);
+      const tas = ball(0.05 * R, toon(0xffd23a)); tas.position.set(0.3 * R, 0.08 * R, 0.3 * R); g.add(tas); out.grad = g; }
+    { const g = mk(); g.position.set(c.x, c.y + 0.12 * R, c.z + 0.98 * R); const blk = toon(0x111114);
+      [-1, 1].forEach((sd) => { const l = new THREE.Mesh(new THREE.BoxGeometry(0.34 * R, 0.2 * R, 0.04 * R), blk); l.position.x = sd * 0.2 * R; g.add(l); });
+      const br = new THREE.Mesh(new THREE.BoxGeometry(0.1 * R, 0.04 * R, 0.03 * R), blk); g.add(br); out.sunglasses = g; }
+    return out;
+  });
+  if (cap) cap.visible = !hat || hat === "sunglasses";
+  Object.entries(hats).forEach(([k, g]) => { g.visible = k === hat; if (g.visible) g.scale.setScalar(Math.max(0.01, popScale(bt + 0.3))); });
 }

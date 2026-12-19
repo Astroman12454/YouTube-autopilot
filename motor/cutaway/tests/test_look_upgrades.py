@@ -189,3 +189,12 @@ def test_eighth_batch_reactions():
     toon = (SRC / "Toon3D.tsx").read_text()
     assert "REACT_ZOOM" in toon and "gagBig" in toon and "evBt:" in toon
     assert "REACT_TAKE" in (SRC / "InfoScene.tsx").read_text()
+
+
+def test_hats():
+    cart = (SRC / "Cartoon.ts").read_text()
+    import re
+    assert tuple(re.findall(r'"(\w+)"', cart.split("export const HATS = [")[1].split("]")[0])) == V.HATS
+    assert "hatPass(e3.root" in (SRC / "Toon3D.tsx").read_text() and "function headBox" in cart
+    e = lambda ep: (lambda errs: (V._look_rules(ep, errs), errs)[1])([])
+    assert e(_ep({}, {"hat": "cowboy"})) == [] and e(_ep({}, {"hat": "sombrero"}))
