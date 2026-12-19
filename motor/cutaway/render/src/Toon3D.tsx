@@ -3699,8 +3699,13 @@ function makePost(w: number, h: number): Post {
         float lb = L(B); return (lb < lo || lb > hi) ? A : B;
       }
       ${studio ? LOOK_GLSL_DEPTH : "vec4 dof(vec4 c){ return c; } vec3 rayLight(){ return vec3(0.); }"}
+      // resplandor de lo que brilla (setas, gemas, neones, focos): 12 muestras en espiral de lo que pasa del umbral (19-12-2026)
+      vec3 glow(){ vec3 acc = vec3(0.); for (int i = 0; i < 12; i++) { float a = float(i) * 2.39996, r = (float(i) + 0.5) / 12.;
+        vec3 s = C(vec2(cos(a), sin(a)) * (5. + 26. * r)).rgb; float l = dot(s, vec3(0.2126, 0.7152, 0.0722));
+        float mx = max(s.r, max(s.g, s.b)), sat = (mx - min(s.r, min(s.g, s.b))) / max(mx, 1e-3);
+        acc += s * smoothstep(0.95, 1.5, l) * mix(0.25, 1.0, smoothstep(0.3, 0.65, sat)) * (1. - 0.6 * r); } return acc * (0.5 / 12.); }
       void main(){
-        vec4 c = dof(fxaa()); float k = 1.0;
+        vec4 c = dof(fxaa()); float k = 1.0; c.rgb += glow();
         vec4 r = N(vec2(k,0.)), l = N(vec2(-k,0.)), u = N(vec2(0.,k)), d = N(vec2(0.,-k));
         float ok = step(0.5, min(min(r.a, l.a), min(u.a, d.a)));
         float cv = ((r.x - l.x) + (u.y - d.y)) * ok;               // >0 canto convexo, <0 hueco
@@ -3776,6 +3781,8 @@ const LOOK_GLSL_HEAD = `uniform float dofFocus; uniform float dofAmt; uniform ve
     float l = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
     rgb = max(vec3(0.), mix(vec3(l), rgb, grade.x));
     rgb += vec3(0.04, 0.01, -0.03) * grade.y;
+    { float l2 = dot(rgb, vec3(0.2126, 0.7152, 0.0722)); rgb += vec3(-0.006, 0.0, 0.018) * (1. - smoothstep(0.0, 0.45, l2)); }   // sombras un pelo frías (tono de cine, 19-12-2026)
+    rgb *= mix(0.8, 1.0, smoothstep(0.98, 0.42, length((vUv - vec2(0.5, 0.52)) * vec2(1.0, 1.3))));   // viñeta suave: las esquinas bajan y la vista va al personaje
     if (impact > 0.5) {
       vec2 d = vUv - impC; float a = atan(d.y, d.x * 0.5625), r = length(d * vec2(1., 1.78));
       float v = step(0.22, dot(rgb, vec3(0.2126, 0.7152, 0.0722)));

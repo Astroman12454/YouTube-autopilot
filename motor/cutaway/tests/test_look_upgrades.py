@@ -240,3 +240,11 @@ def test_better_motion():
     assert 'p.pose === "dance" || p.pose === "jump") ? false : r[0] > r[2]' in toon   # el objeto no cambia de mano al bailar
     assert "strideArms(LA, RA, run, s1)" in toon and "s1 = 0" in (SRC / "ClayArms.ts").read_text()
     assert "n = 2) {" in (SRC / "Cartoon.ts").read_text()   # estela discreta
+
+
+def test_finish_glow_vignette_and_no_dupe_banner():
+    toon = (SRC / "Toon3D.tsx").read_text()
+    assert "vec3 glow()" in toon and "c.rgb += glow();" in toon and "viñeta suave" in toon
+    com = (SRC / "Comedy.tsx").read_text()
+    assert "export function arcadeDupe" in com and "arcadeDupe(txt0" in com
+    assert "_head:" in (SRC / "InfoScene.tsx").read_text()

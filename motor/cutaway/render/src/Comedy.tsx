@@ -504,12 +504,19 @@ const BossG: React.FC<GP> = ({ g, bt, t }) => {
 /** Marcador de videojuego retro INVENTADO (19-12-2026, vídeo de las setas): «PLAYER 1», vidas en corazones, puntos que suben y un cartel
  *  grande que entra de golpe: mode player1 | level_up | extra_life | game_over | combo | boss (con name, hp, drain: barra de vida por bloques) | hud. Letra de bloques, sin logos ni
  *  nada de juegos reales. Campos: mode, lives (0–9), score, text (cartel propio), add (puntos que suma en el beat). */
+/** ¿El cartel grande del marcador repite el titular? («FINAL BOSS» bajo «FINAL BOSS YOUR LANDLORD», «PLAYER 1» bajo «PLAYER ONE»,
+ *  «+1 LIFE» bajo «BONUS HEART +1»). Dos textos iguales uno encima del otro ensucian el plano y no aportan nada. */
+export function arcadeDupe(banner: string, head: string): boolean {
+  const norm = (x: string) => x.toUpperCase().replace(/\bONE\b/g, "1").replace(/HEARTS?|LIVES/g, "LIFE").replace(/[^A-Z0-9+ ]/g, " ").split(/\s+/).filter((w) => w.length >= 3 || /\d/.test(w));
+  const h = new Set(norm(head)); return !!banner && norm(banner).some((w) => h.has(w));
+}
 const ArcadeG: React.FC<GP> = ({ g, bt, t }) => {
   const mode = String(g.mode ?? "hud"), lives = Math.max(0, Math.min(9, Number(g.lives ?? 3))), k = EASE.out(clamp(bt / 0.25));
   const score = Math.round(Number(g.score ?? 0) + Number(g.add ?? 0) * clamp(bt / 0.9));
   const big: Record<string, [string, string]> = { player1: ["PLAYER 1", "#ffd23a"], level_up: ["LEVEL UP!", "#5aff7a"], extra_life: ["+1 LIFE", "#ff5a8a"],
     game_over: ["GAME OVER", "#ff3a3a"], boss: ["FINAL BOSS", "#ffd23a"], combo: ["COMBO x" + (g.combo ?? 9), "#3ad6ff"] };
-  const [txt, col] = g.text ? [String(g.text).toUpperCase(), String(g.color ?? "#ffd23a")] : big[mode] ?? ["", "#fff"];
+  const [txt0, col] = g.text ? [String(g.text).toUpperCase(), String(g.color ?? "#ffd23a")] : big[mode] ?? ["", "#fff"];
+  const txt = arcadeDupe(txt0, String(g._head ?? "")) ? "" : txt0;   // si el titular ya lo dice, el cartel grande no lo repite (19-12-2026)
   const px = { fontFamily: "monospace", fontWeight: 900 as const, paintOrder: "stroke" as const, stroke: "#10101a" };
   const heart = (x: number, on: boolean) => <path key={x} transform={`translate(${x},0) scale(1.6)`} d="M0 3 L3 0 L6 0 L9 3 L12 0 L15 0 L18 3 L18 7 L9 16 L0 7 Z" fill={on ? "#ff3a5a" : "#3a3a48"} stroke="#10101a" strokeWidth={2} />;
   const pop = 1 + 0.35 * Math.max(0, 1 - bt / 0.18) - 0.05 * Math.sin(bt * 18) * Math.max(0, 1 - bt / 0.6);

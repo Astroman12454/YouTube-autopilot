@@ -1235,7 +1235,8 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
   const draw = (s: typeof cur, op: number, key: string) => <GroundCtx.Provider value={s.bg.startsWith("toon_") ? { name: s.bg, t, shot: s === cur ? k : k - 1 } : null}>{s.gr.map((g, i) => {
     const C = GRAPHICS[g.type]; if (!C) return null;
     const prevG = i < s.prev.length ? s.prev[i] : null;
-    return <g key={`${key}${i}`} opacity={op}><C g={g} prev={prevG} bt={t - s.gAt} rt={t - s.runStart} dur={(k + 1 < st.length ? st[k + 1].at : dur) - s.at} t={t} uid={`${uid}-${key}${i}`} /></g>;
+    const gg = (g.type as string) === "arcade" ? { ...g, _head: `${(s.b as { head?: string }).head ?? ""} ${(s.b as { hi?: string }).hi ?? ""}` } : g;   // el marcador sabe qué dice el titular
+    return <g key={`${key}${i}`} opacity={op}><C g={gg} prev={prevG} bt={t - s.gAt} rt={t - s.runStart} dur={(k + 1 < st.length ? st[k + 1].at : dur) - s.at} t={t} uid={`${uid}-${key}${i}`} /></g>;
   })}</GroundCtx.Provider>;
   // En escenario 3D la cámara la lleva el 3D: el personaje no se desliza ni crece por su cuenta (se quedaría flotando sobre el suelo).
   const in3d = cur.bg.startsWith("toon_");
