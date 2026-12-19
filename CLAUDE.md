@@ -17,6 +17,17 @@ Responde a Luis en español. Proyecto: Shorts verticales de HUMOR en 3D con Rocc
   y, cuando lo apruebe, 3 vídeos al día con producciones programadas y aprobación por defecto. Normas del humor: las del motor
   (CLAUDE.md de disaster-autopilot), con Rocco (voz Puck) en lugar de Earl.
 
+## ⭐⭐ SERIE «SE COME ALGO RARO → HÉROE DE VIDEOJUEGO INVENTADO» (Luis, 19-12-2026 18:43: «haz más vídeos de este estilo»)
+Vale para las producciones que quedan del 19-12 (ORYNAX 23:00, Earl 00:00) y TODAS las del 20-12, en los dos canales, salvo que Luis diga otra cosa
+(manda sobre la dirección del 18-12 de zaza/alcohol). Idea: la primera sin `usado_por` de `ideas/serie/*.json` del canal (márcala con
+`"usado_por": "<episode_id>"` al usarla; las pruebas automáticas también tiran de ahí). Misma construcción que el de las setas: algo raro que
+se come (seta brillante, perrito de gasolinera, muestra gratis sin etiqueta, burrito de 11 minutos, chicle brillante, galleta de la suerte)
+→ `stage: powerup` → traje `hero` + gráfico `arcade` → espiral de 4–5 giros sin sentido → jefe final con `stage: boss_fight` y `arcade mode boss`
+→ final que no tiene nada que ver. Mismas prohibiciones de Mario/Nintendo y de juegos reales. Cada vídeo, además de los 3 sitios del videojuego
+(`toon_mushroomwoods`, `toon_pixelworld`, `toon_bosslair`; reutilizarlos se justifica en `"set_reuse"` como «serie videojuego»), lleva el sitio
+real de SU historia (gasolinera, almacén, cocina, centro comercial, restaurante… del kit). Varía el jefe (casero, encargado, HOA, guarda del
+centro comercial, la cuenta…), los giros y el final; nunca dos iguales.
+
 ## Mapa
 - `video_engine/` motor: `generator.py` (orquestador), `animation_director.py` (escenas vivas), `sound_design.py`,
   `motion_qa.py`, `visual_gate.py`, `retention.py` (guion/historias), `qa_score.py` (QA por niveles), `learning/` (estadísticas), `config.yaml`. Render Remotion en `video_engine/render3d/src/` (`Scene2D.tsx`,
