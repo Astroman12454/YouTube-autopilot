@@ -821,7 +821,7 @@
       "id": "2026-12-19-driveway-ticket-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "title": "POV: I Got A Ticket In My Own Driveway",
       "slot": "20:30",
       "scheduled_at": "2026-12-19T20:30+0100",
@@ -846,6 +846,16 @@
           "instagram": "6b26ca54cdca2b4c2a2dab4c",
           "tiktok": "6b26ca54425e7504c44f34f5",
           "youtube": "6b26ca55ba690c34a1eeefa9"
+        },
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhJFOLKhW1c/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7721099459039399201",
+          "youtube": "https://www.youtube.com/shorts/z4GyN6dvoVY"
         }
       }
     },
