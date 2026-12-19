@@ -56,6 +56,27 @@ def has_secondary() -> bool:
 NO_PAIR = {"toon_highway"}   # = Toon3D.tsx NO_PAIR: la acera no deja sitio a los dos personajes en todos los planos
 
 
+def catchphrases() -> dict[str, str]:
+    try:
+        return json.loads((ROOT / "channel.json").read_text(encoding="utf-8")).get("humor", {}).get("catchphrases") or {}
+    except (OSError, ValueError, NameError):
+        return {}
+
+
+def _recurring_errors(ep: dict) -> list[str]:
+    """Personaje fijo (cast: recurring): sale con su gráfico y dice su coletilla tal cual en una escena suya."""
+    cps = catchphrases()
+    norm = lambda t: re.sub(r"[^a-z ]", "", t.lower().replace("’", "'").replace("'", ""))
+    for s in ep.get("scenes") or []:
+        for who, phrase in cps.items():
+            spk = s.get("speaker")
+            if norm(phrase) in norm(s.get("narration", "")) and spk == who:
+                shown = any(isinstance(m, dict) and m.get("who") == who for b in ((s.get("visual") or {}).get("beats") or [])
+                            for m in (b.get("graphic") if isinstance(b.get("graphic"), list) else [b.get("graphic")]))
+                return [] if shown else [f"exp.cast recurring: {who} dice su coletilla en {s.get('id')} pero no sale en sus beats (gráfico who \"{who}\")"]
+    return [f"exp.cast recurring: un personaje fijo dice su coletilla tal cual en una escena con speaker = él: {json.dumps(cps, ensure_ascii=False)}"]
+
+
 def _cast_errors(ep: dict, cast: str) -> list[str]:
     """Reparto: con «secondary» el secundario sale (gráfico mascota who "secondary", solo en escenarios 3D toon_) y habla con su voz
     (escenas speaker "secondary"); con «solo»/«crowd» no aparece ni habla."""
@@ -219,7 +240,9 @@ def check(ep: dict) -> list[str]:
             errs.append(f"exp.{d}: pieza desconocida ({', '.join(B)})")
     if errs:
         return errs
-    if "cast" in x:
+    if "cast" in x and x["cast"] == "recurring":
+        errs += _recurring_errors(ep)
+    elif "cast" in x:
         errs += _cast_errors(ep, x["cast"])
     sc = ep.get("scenes") or []
     if not sc:
@@ -250,7 +273,14 @@ def check(ep: dict) -> list[str]:
     en = x["ending"]
     if en == "question" and not last.endswith("?"):
         errs.append("exp.ending question: la última frase es la pregunta para comentarios")
-    if en != "question" and last.endswith("?") and en != "cliffhanger":
+    if en == "spot_it":
+        eg = ep.get("easter_egg")
+        from .validate import _kit_props
+        if not eg or eg not in _kit_props():
+            errs.append("exp.ending spot_it: \"easter_egg\": una pieza del kit (duck, nacho_cop, beer_soldier, snowman…) que el motor esconde en cada escena 3D")
+        if not re.search(r"\b(spot|see|saw|find|found|notice|count)\b", last.lower()):
+            errs.append("exp.ending spot_it: la última frase pregunta si lo han visto («Did you spot the duck?»)")
+    if en != "question" and last.endswith("?") and en not in ("cliffhanger", "spot_it"):
         errs.append(f"exp.ending {en}: no acabes con pregunta (eso es ending question)")
     if en == "loop" and not ep.get("loop"):
         errs.append("exp.ending loop: loop: true (la última frase enlaza con la primera)")
@@ -462,6 +492,8 @@ def plan(mode: str | None = None, seed: str | None = None, lane: str = "main") -
             pick[d], why[d] = fixed[d], "fijada por el canal"
         elif mode == "exploit" and d in winners:
             pick[d], why[d] = winners[d], f"mejor mediana de {TARGET[lane]}"
+        elif lane == "main" and d == "opening" and (tw := test_winner("opening")) in ready[d]:
+            pick[d], why[d] = tw, "gancho ganador de las pruebas (TikTok, % visto)"
         elif last.get(d) in ready[d]:
             pick[d], why[d] = last[d], "igual que el vídeo anterior (control)"
         else:
@@ -475,12 +507,26 @@ def plan(mode: str | None = None, seed: str | None = None, lane: str = "main") -
             return 1 if any(len(st[d][o]["scored"]) < MIN_SAMPLE for o in cands) else 0
         top = max(need(d) for d in free)
         d = rnd.choice([d for d in free if need(d) == top])
+        # Pruebas de gancho (19-12-2026, mejora 2 de 10): en el carril de pruebas el cambio va primero al gancho (opening) mientras
+        # quede alguno con menos de MIN_SAMPLE vídeos medidos; se mide por el % visto de TikTok (el primer segundo es el problema).
+        if lane == "test" and "opening" in free and any(len(st["opening"][o]["scored"]) < MIN_SAMPLE for o in ready["opening"] if o != pick["opening"]):
+            d = "opening"
         pick[d], why[d] = least(d, pick[d]), "EL ÚNICO CAMBIO de este vídeo"
         changed = d
     else:
         changed = None
     return {"mode": mode, "exp": pick, "why": why, "changed": changed,
             "how": {d: B[d]["options"][o]["how"] for d, o in pick.items()}}
+
+
+def test_winner(d: str, margin: float = 1.2) -> str | None:
+    """La opción que gana claramente en el carril de pruebas (≥ MIN_SAMPLE vídeos medidos y mediana ≥ margin): pasa a YouTube."""
+    try:
+        st = option_stats(lane="test")
+    except Exception:   # noqa: BLE001 — sin datos de pruebas
+        return None
+    ranked = [(v["score"], o) for o, v in st.get(d, {}).items() if v["score"] is not None and len(v["scored"]) >= MIN_SAMPLE]
+    return max(ranked)[1] if ranked and max(ranked)[0] >= margin else None
 
 
 def one_change_pairs(lane: str = "main") -> dict:

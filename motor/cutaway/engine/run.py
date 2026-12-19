@@ -394,7 +394,7 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
              "title": {"text": ep["title"], "part": ep.get("part") if (ep.get("parts") or 1) > 1 else None, "seconds": ep.get("title_seconds", 2.4)} if ep.get("title_card", ep.get("style") not in ("infographic", "investigation")) else None,
              "captions": ep.get("captions", True) and ep.get("captions_style") != "none", "captionsStyle": ep.get("captions_style", "chunk"), "captionsPosition": ep.get("captions_position", "bottom"), "loop": bool(ep.get("loop")), "frame": ep.get("frame"),
              "characters": {c["id"]: c for c in ep["characters"]}, "motionBlur": ep.get("motion_blur", True),
-             "scenes": tl["scenes"], "watermark": ep.get("watermark"), "header": ep.get("header"), "hookHeader": hook_header(ep), "countdown": ep.get("format") == "humor", "narrator": narrator(), "secondary": secondary().get("character"), "upgrades": hook_upgrades(ep), "hookAction": action_open(ep)}
+             "scenes": tl["scenes"], "watermark": ep.get("watermark"), "header": ep.get("header"), "hookHeader": hook_header(ep), "countdown": ep.get("format") == "humor", "narrator": narrator(), "secondary": secondary().get("character"), "upgrades": hook_upgrades(ep), "hookAction": action_open(ep), "teaser": tl.get("teaser")}
     if ep.get("format") == "humor" and engine != "silence":
         from .lips import envelope
         props["voiceLevel"] = envelope(voice_wav, FPS, tl["total_frames"], tl["lead_s"])
@@ -448,6 +448,9 @@ def produce(ep_path: Path, out: Path, voice_mode: str = "auto", do_render: bool 
                 report["passed"] = False
         qa.contact_sheet(final, out / "contact.jpg")
         cover_at = cover_time(tl)
+        if ep.get("format") == "humor":   # portada con la cara más exagerada y más acción (19-12-2026, mejora 9)
+            from cutaway.engine.packaging import cover_time as best_cover
+            cover_at = best_cover(tl) or cover_at
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{cover_at:.2f}", "-i", str(final), "-frames:v", "1", "-q:v", "2", str(out / "cover.jpg")], check=False)
         manifest["cover_s"] = cover_at
         manifest["qa"] = report

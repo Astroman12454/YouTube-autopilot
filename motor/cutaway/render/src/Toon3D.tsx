@@ -3661,10 +3661,10 @@ function buildDrop(k: Kit, kind: string, X: number, Z: number, seed: number) {
   return { g, step };
 }
 export const ON_TWOS = true;
-type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string } };
+type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number } };
 // Rapier (física 3D, rapier3d.ts) se carga antes de construir ningún escenario: así un escenario puede usar physicsDrop().
 export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner {...p} /> : null);
-const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage }) => {
+const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
   const fastSweep = cutFix() && move === "whip" && bt < SWEEP;
@@ -3709,6 +3709,25 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     return () => { ex.forEach(({root}) => root.removeFromParent()); };
   }, [b, ex]);
   const solids = useMemo(() => { b.s.updateMatrixWorld(true); return b.s.children.filter((o) => o.userData.kind && !o.userData.air).map((o) => new THREE.Box3().setFromObject(o)); }, [b]);
+  // detalle escondido (ending spot_it, 19-12-2026): el mismo objeto absurdo en un rincón libre de cada escena, apoyado en el suelo
+  const eggObj = useMemo(() => {
+    if (!egg) return null;
+    const room = INDOOR.has(toonBase(b.name)) ? ROOMS[toonBase(b.name)] ?? ROOMS.toon_living : undefined;
+    const g = new THREE.Group(); const k = new Kit(); k.s = g as unknown as THREE.Scene;
+    try { kitPiece(egg.kind, k, 0, 0, 0, { s: 0.55 }); } catch { return null; }
+    g.scale.setScalar(egg.kind === "duck" ? 1 : 0.55); g.updateMatrixWorld(true);
+    const sz = new THREE.Box3().setFromObject(g).getSize(new THREE.Vector3());
+    const xs = [2.1, -2.1, 1.6, -1.6, 2.6, -2.6, 1.2, -1.2], zs = [-1.4, -2.2, -0.9, -2.8];
+    const cand = xs.flatMap((x) => zs.map((z) => [x, z] as const));
+    for (let j = 0; j < cand.length; j++) {
+      const [x, z0] = cand[(j + egg.seed) % cand.length], z = room ? Math.max(room.z0 + 0.5, z0) : z0;
+      if (room && Math.abs(x) > room.hx - 0.4) continue;
+      const box = new THREE.Box3(new THREE.Vector3(x - sz.x / 2 - 0.1, 0.02, z - sz.z / 2 - 0.1), new THREE.Vector3(x + sz.x / 2 + 0.1, sz.y + 0.1, z + sz.z / 2 + 0.1));
+      if (!solids.some((q) => q.intersectsBox(box))) { g.position.set(x, 0, z); g.rotation.y = (egg.seed % 5 - 2) * 0.35; return g; }
+    }
+    return null;
+  }, [b, egg?.kind, egg?.seed, solids]);   // eslint-disable-line react-hooks/exhaustive-deps
+  useLayoutEffect(() => { if (!eggObj) return; b.s.add(eggObj); return () => { eggObj.removeFromParent(); }; }, [b, eggObj]);
   // obstáculos en planta para los recorridos (lo colgado y lo enorme no cuenta)
   const obst = useMemo(() => solids.filter((q) => q.min.y < 1.0 && q.max.x - q.min.x < 14 && q.max.z - q.min.z < 14).map((q) => ({ x0: q.min.x, x1: q.max.x, z0: q.min.z, z1: q.max.z })), [solids]);
   const seat = useMemo(() => buildSeat(T), [b]);

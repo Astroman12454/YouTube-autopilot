@@ -33,6 +33,10 @@
      "boost": true,
      "since": "2026-12-18",
      "how": "Fotograma 0 = Earl/Rocco YA en plena acción con el objeto del chiste (Luis, 18-12-2026: el primer segundo de TikTok). Primer beat: pose de acción (panic, recoil, cheer, point, run, facepalm, shrug, plead) con prop o insert, sin cam (nada de barrido ni primer plano), titular de 4 palabras como mucho. El motor lo pone con el gesto entero desde el fotograma 0, líneas de impacto 0,1 s y, en pruebas, el primer segundo a 30 imágenes."
+    },
+    "teaser": {
+     "how": "Avance del clímax (19-12-2026): el motor abre con 0,8 s del plano más loco del vídeo, congelado, con «⏪ REWIND» y golpe de sonido, y la historia empieza después. No hay que escribir nada distinto: la primera frase empieza normal (no es pregunta).",
+     "boost": true
     }
    }
   },
@@ -105,6 +109,10 @@
     },
     "cliffhanger": {
      "how": "Termina con «Part 2?» o con algo a punto de pasar."
+    },
+    "spot_it": {
+     "how": "Detalle escondido para comentar (19-12-2026): \"easter_egg\": \"<pieza del kit pequeña y absurda: duck, nacho_cop, beer_soldier, snowman…>\" en el episodio; el motor la esconde en un rincón distinto de cada escena 3D. La última frase pregunta si la han visto («Did you spot the duck?», «Count the ducks.»). Los comentarios con la respuesta suben el vídeo.",
+     "boost": true
     }
    }
   },
@@ -316,6 +324,10 @@
     },
     "secondary": {
      "how": "Personaje secundario fijo con voz propia (channel.json → humor.secondary; Earl: Gary, el vecino perfecto que le denuncia, voz Iapetus) que le lleva la contraria; diálogo entre los dos. Las escenas que dice él llevan \"speaker\": \"secondary\" y en sus beats sale con el gráfico {\"type\": \"mascot\", \"who\": \"secondary\", \"x\": 0.7, \"pose\", \"mood\", \"prop\": clipboard|phone|tape|whistle|none}; Earl en la otra x (≥ 0,3 de distancia). Solo en escenarios 3D (toon_). Canal sin secundario: no se planifica."
+    },
+    "recurring": {
+     "how": "Personaje fijo con su coletilla (19-12-2026): sale uno de channel.json → humor.catchphrases (Gary, Grandma June, Officer Doug, Mr. Hargrove, Tasha, papá, mamá) con su gráfico mascota (who) y dice SU coletilla tal cual en una escena con \"speaker\": <él> (Gary: \"secondary\"). Que se reconozca de un vídeo a otro.",
+     "boost": true
     }
    },
    "since": "2026-12-14"

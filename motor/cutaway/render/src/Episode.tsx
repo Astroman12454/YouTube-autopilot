@@ -152,8 +152,11 @@ const SceneBody: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean }> = 
     : tr === "morph" && mq < 1 ? `scale(${0.9 + 0.1 * mq})` : undefined;
   const clip = tr === "morph" && mq < 1 ? `circle(${mq * 120}% at 50% 52%)` : undefined;
   const blur = tr === "whip" && frame < 9 ? `blur(${(1 - q) * 14}px)` : undefined;
+  // sobresalto cada 2–3 s (19-12-2026): golpe de zoom corto en los tramos largos sin cambio (timeline.nudges)
+  const nd = ((v as { nudges?: number[] }).nudges ?? []).reduce((m, n) => { const u = t - n; return u < 0 || u > 0.45 ? m : Math.max(m, u < 0.07 ? u / 0.07 : Math.exp(-(u - 0.07) * 9)); }, 0);
+  const tf = nd > 0.001 ? `${transform ?? ""} scale(${(1 + 0.07 * nd).toFixed(4)}) rotate(${(0.6 * nd * (Math.round(t * 10) % 2 ? 1 : -1)).toFixed(3)}deg)` : transform;
   return (
-    <AbsoluteFill style={{ opacity, transform, filter: blur, clipPath: clip }}>
+    <AbsoluteFill style={{ opacity, transform: tf, filter: blur, clipPath: clip }}>
       {tr === "flash" && frame < 8 ? <AbsoluteFill style={{ background: "#fff", opacity: 1 - frame / 8, zIndex: 5 }} /> : null}
       {v.kind === "world" ? <World v={v} t={t} dur={dur} uid={s.id} chars={p.characters} /> : null}
       {v.kind === "info" ? <InfoScene v={v} t={t} dur={dur} uid={s.id} opener={first} action={first && !!(p as { hookAction?: boolean }).hookAction} fps={fps} upperCaption={!!p.captions && p.captionsStyle === "word" && p.captionsPosition === "top"} /> : null}
@@ -185,6 +188,22 @@ const Scene: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean; next?: S
     return <TrWrap inKind={HTR[tr] ? tr : undefined} inDir={sv.tr_dir ?? 1} inOffset={HTR[tr] ? trPre(tr) : 0} outKind={nv?.transition && HTR[nv.transition] ? nv.transition : undefined} outDir={nv?.tr_dir ?? 1} frames={s.frames}>{body}</TrWrap>;
   }
   return body;
+};
+
+/** Avance del clímax (opening teaser, 19-12-2026): los primeros 0,8 s enseñan, congelado, el plano más loco del vídeo con «⏪ REWIND»;
+ *  al final se rebobina (giro hacia atrás con rayas de vídeo) y empieza la historia. */
+type Teaser = { scene: number; frame: number; frames: number; hi?: string };
+const TeaserOpen: React.FC<{ tz: Teaser; s: SceneProps; p: EpisodeProps }> = ({ tz, s, p }) => {
+  const f = useCurrentFrame(), N = tz.frames, out = clamp((f - (N - 7)) / 7);
+  const shake = f < 6 ? ((f % 2 ? 1 : -1) * 18 * (1 - f / 6)) : 0;
+  return <AbsoluteFill style={{ background: "#000" }}>
+    <AbsoluteFill style={{ transform: `translate(${shake}px, 0) scale(${(1.08 - 0.04 * clamp(f / N) + 0.35 * out * out).toFixed(3)}) rotate(${(-out * out * 160).toFixed(1)}deg)`, filter: out > 0 ? `blur(${(out * 16).toFixed(1)}px) saturate(1.3)` : "saturate(1.2) contrast(1.08)" }}>
+      <Freeze frame={Math.max(0, tz.frame - s.start)}><SceneBody s={s} p={p} first={false} /></Freeze>
+    </AbsoluteFill>
+    <AbsoluteFill style={{ background: "repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 2px, transparent 2px 6px)", pointerEvents: "none" }} />
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1240, textAlign: "center", fontFamily: "Montserrat", fontWeight: 900, fontSize: 92, color: "#fff",
+      WebkitTextStroke: "12px #000", paintOrder: "stroke fill", transform: `scale(${(1 + 0.25 * (1 - EASE.out(clamp(f / 5)))).toFixed(3)})`, opacity: 1 - out }}>⏪ REWIND</div>
+  </AbsoluteFill>;
 };
 
 const LOOP = 14;
@@ -297,6 +316,8 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
           {trPre(tv.transition) > 0 ? <Sequence from={s.start - trPre(tv.transition)} durationInFrames={trPre(tv.transition)} layout="none"><Scene s={s} p={p} first={false} preroll /></Sequence> : null}
           <Sequence from={s.start - trPre(tv.transition)} durationInFrames={HTR[tv.transition]} layout="none"><TrFx kind={tv.transition} dir={tv.tr_dir ?? 1} /></Sequence>
         </React.Fragment>) : null; })}
+      {(p as { teaser?: Teaser }).teaser ? <Sequence from={0} durationInFrames={(p as { teaser?: Teaser }).teaser!.frames} layout="none">
+        <TeaserOpen tz={(p as { teaser?: Teaser }).teaser!} s={p.scenes[(p as { teaser?: Teaser }).teaser!.scene]} p={p} /></Sequence> : null}
       {p.loop && p.scenes.length > 1 ? (   // final en bucle: los últimos fotogramas se funden con el principio, así al repetirse no hay salto
         <Sequence from={Math.max(0, p.total_frames - LOOP)} durationInFrames={LOOP} layout="none"><LoopIn s={p.scenes[0]} p={p} /></Sequence>) : null}
       <Grain />

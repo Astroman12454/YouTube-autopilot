@@ -91,6 +91,10 @@ def check(rid: str, rel: dict, ep: dict | None = None) -> list[str]:
                 errs.append(f"título de YouTube: falta yt_hook.{k} «{hook[k]}»")
     if len(title) > 70:
         errs.append(f"título de YouTube: {len(title)} caracteres; máximo 70")
+    if exp and rid[:10] >= "2026-12-20":   # título puntuado (19-12-2026, mejora 9): lo que se lee en 1 s en el feed
+        from .packaging import TITLE_MIN, score_title, title_tips
+        if (sc := score_title(bare)) < TITLE_MIN:
+            errs.append(f"título de YouTube: {sc}/100 (mínimo {TITLE_MIN}): " + "; ".join(title_tips(bare)))
     low = bare.lower()
     for w in TINY_WORDS:
         if w in low:

@@ -20,6 +20,8 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
     if ep.get("format") == "humor":
         # El margen debe ser idéntico en la mezcla, la animación facial y los subtítulos.
         lead = max(0.067, float(ep["scenes"][0].get("pause_before") or 0))
+        if teaser_on(ep):   # avance del clímax antes de la primera palabra (19-12-2026)
+            lead = max(lead, TEASER_S + 0.1)
     counts = scene_word_counts(ep)
     if sum(counts) != len(timed):
         raise ValueError(f"palabras del guion ({sum(counts)}) y tiempos ({len(timed)}) no coinciden")
@@ -66,7 +68,73 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
     dress(ep, scenes)
     from .transitions import choose
     choose(ep, scenes)   # transiciones del humor (19-12-2026)
-    return {"lead_s": lead, "scenes": scenes, "total_frames": frames[-1], "duration_s": frames[-1] / fps, "cuts_s": [f / fps for f in frames[1:-1]]}
+    if ep.get("format") == "humor":
+        nudges(scenes, fps)   # sobresalto cada 2–3 s (19-12-2026)
+        egg(ep, scenes)       # detalle escondido para comentar (19-12-2026)
+    out = {"lead_s": lead, "scenes": scenes, "total_frames": frames[-1], "duration_s": frames[-1] / fps, "cuts_s": [f / fps for f in frames[1:-1]]}
+    if ep.get("format") == "humor" and teaser_on(ep):
+        out["teaser"] = teaser(scenes, fps)
+        scenes[0]["visual"]["teaser_s"] = TEASER_S   # para el sonido (golpe + rebobinado)
+    return out
+
+
+# ------------------------------------------------- viralidad (Luis, 19-12-2026: «haz las 10»)
+TEASER_S = 0.8
+NUDGE_GAP_S = 2.6    # tramo máximo sin nada nuevo en pantalla
+
+
+def teaser_on(ep: dict) -> bool:
+    """Avance del clímax en el fotograma 0 (pieza opening: teaser): 0,8 s del momento más loco, congelado, con «REWIND»."""
+    return (ep.get("exp") or {}).get("opening") == "teaser" and len(ep.get("scenes") or []) > 1
+
+
+def _punch(b: dict) -> int:
+    g = b.get("graphic")
+    hs = [x for x in (g if isinstance(g, list) else [g] if isinstance(g, dict) else []) if isinstance(x, dict) and x.get("type") == "mascot"]
+    h = hs[0] if hs else {}
+    return (4 if b.get("drop") else 0) + (4 if b.get("stage") else 0) + (3 if h.get("pose") in ("fall", "jump", "dance") else 0) \
+        + (2 if h.get("mood") in ("shock", "scared", "angry", "evil", "love") else 0) + (1 if b.get("lights") == "party" or b.get("weather") else 0)
+
+
+def teaser(scenes: list[dict], fps: int) -> dict:
+    """El plano más fuerte después de la primera escena: escena, fotograma global (0,45 s dentro del beat) y su titular."""
+    best = (-1, 0, 0, {})
+    for i, s in enumerate(scenes[1:], 1):
+        for b in (s["visual"].get("beats") or []):
+            sc = _punch(b) + (1 if i == len(scenes) - 1 else 0)
+            if sc > best[0]:
+                best = (sc, i, s["start"] + round((float(b.get("at", 0)) + 0.45) * fps), b)
+    _, i, f, b = best
+    if not i:
+        i = len(scenes) - 1; f = scenes[i]["start"] + scenes[i]["frames"] // 2
+    f = min(f, scenes[i]["start"] + scenes[i]["frames"] - 2)
+    return {"scene": i, "frame": f, "frames": round(TEASER_S * fps), "hi": b.get("hi") or b.get("head") or ""}
+
+
+def nudges(scenes: list[dict], fps: int) -> None:
+    """Sobresalto cada 2–3 s: en un beat que dura más de NUDGE_GAP_S sin cambio, el render mete un golpe de zoom (y su sonido)
+    a mitad de camino. `nudges` = segundos dentro de la escena."""
+    for s in scenes:
+        v = s["visual"]; beats = v.get("beats") or []
+        if v.get("kind") != "info" or not beats:
+            continue
+        ats = [float(b.get("at", 0)) for b in beats] + [s["frames"] / fps]
+        out = []
+        for a, z in zip(ats, ats[1:]):
+            n = int((z - a) // NUDGE_GAP_S)
+            out += [round(a + (z - a) * (k + 1) / (n + 1), 2) for k in range(n)]
+        if out:
+            v["nudges"] = out
+
+
+def egg(ep: dict, scenes: list[dict]) -> None:
+    """Detalle escondido (pieza ending: spot_it): el mismo objeto absurdo en un rincón de cada escena 3D."""
+    e = ep.get("easter_egg")
+    if not e:
+        return
+    for i, s in enumerate(scenes):
+        if str(s["visual"].get("bg", "")).startswith("toon_"):
+            s["visual"]["egg"] = {"kind": e, "seed": i * 7 + len(str(ep.get("episode_id")))}
 
 
 WHIP_MAX = 1   # latigazos por vídeo (estudio de 20 Shorts de dibujos virales, 18-12-2026: 0,45 por minuto; el resto, movimientos suaves)

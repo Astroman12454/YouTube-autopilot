@@ -202,6 +202,12 @@ def pick_idea(ch: dict | None = None) -> dict | None:
                 return out
         return None
 
+    # Temas del día de EE. UU. (19-12-2026, mejora 8): las premisas de hoy y de ayer van antes que todo lo demás
+    from .trends import recent
+    for f in recent(ROOT):
+        got = premises(f.parent, "tendencias", [f])
+        if got:
+            return got
     dirs = (ch.get("humor") or {}).get("ideas_dirs") or IDEA_DIRS
     for sub in dirs:
         base = nd / "guiones" / "propuestos" / sub

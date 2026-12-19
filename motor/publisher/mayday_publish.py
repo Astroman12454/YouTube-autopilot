@@ -111,6 +111,17 @@ def buffer_youtube_busy(due_at, episode_id="", produced=None) -> bool:
     return n >= BUFFER_YT_PER_DAY
 
 
+def net_due(net: str, due_at):
+    """Hora de cada red (19-12-2026, mejora 10): la del hueco + humor.network_offsets de channel.json (YouTube nunca se mueve)."""
+    try:
+        sys.path.insert(0, str(Path.cwd()))
+        from cutaway.engine.best_hours import offset_due
+        return offset_due(net, due_at, json.loads((Path.cwd() / "channel.json").read_text(encoding="utf-8")))
+    except Exception as err:   # noqa: BLE001 — si algo falla, la hora del hueco
+        print("network_offsets:", err)
+        return due_at
+
+
 def publish_one(p, a, rel, video_url, ids, key, due_at, cover_s=None):
     """Una red. YouTube: Buffer primero y, si falla (límite diario, error), subida directa (--youtube-via auto).
     Portada (14-12-2026): el fotograma con el título en grande. Si Buffer la rechazara, se publica igual SIN portada:
@@ -176,7 +187,7 @@ def main():
     if bad or not nets:
         ap.error(f"--networks no válido: {a.networks}")
     for p in nets:
-        out["posts"][p] = publish_one(p, a, rel, up["secure_url"], ids, key, due_at, cover_s=man.get("cover_s"))
+        out["posts"][p] = publish_one(p, a, rel, up["secure_url"], ids, key, net_due(p, due_at), cover_s=man.get("cover_s"))
         r = out["posts"][p]
         print(p, ("OK" + (f" (directo: {r.get('url')})" if r.get("via") == "direct" else "") + (f" — AVISO: {r['warning']}" if r.get("warning") else ""))
               if r["ok"] else "ERROR: " + r["error"])

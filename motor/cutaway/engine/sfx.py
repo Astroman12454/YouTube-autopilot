@@ -566,6 +566,25 @@ def _hits(buf, out, names_at, seed, start):
             out.append((round(start + at, 2), nm))
 
 
+# ------------------------------------------------- viralidad (19-12-2026)
+def rewind(seed: int) -> np.ndarray:
+    """Rebobinado de cinta: barrido que sube de tono deprisa."""
+    n = int(SR * 0.45); t = np.arange(n) / SR
+    f = 300 + 2600 * (t / t[-1]) ** 2
+    return (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.35 + _band(n, 1500, 8000, seed) * 0.4) * np.sin(np.linspace(0, np.pi, n))
+
+
+def _toon_viral(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[float, str]]:
+    """Golpe de zoom de los tramos largos (nudges) y el avance del clímax (golpe al empezar y rebobinado)."""
+    start = scene["start"] / fps; v = scene.get("visual") or {}; out = []
+    for k, n in enumerate(v.get("nudges") or []):
+        _place(buf, whoosh(si * 29 + k, 0.22), start + n - 0.1, 0.16, pan=0.3 * (1 if k % 2 else -1)); out.append((round(start + n, 2), "nudge"))
+    if v.get("teaser_s"):
+        _place(buf, hit(si + 901), 0.0, 0.45); out.append((0.0, "teaser_hit"))
+        _place(buf, rewind(si + 903), max(0.0, float(v["teaser_s"]) - 0.4), 0.3); out.append((round(float(v["teaser_s"]) - 0.4, 2), "rewind"))
+    return out
+
+
 # ------------------------------------------------- acciones narradas (Stage3D, 19-12-2026)
 def applause(dur: float, seed: int) -> np.ndarray:
     """Aplauso: muchas palmadas cortas al azar sobre un fondo de manos, con ataque y caída suaves."""
@@ -767,6 +786,7 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0, *, c
             _toon_weather(buf, s, si, fps)
             _toon_foley(buf, s, si, fps)
             _toon_stage(buf, s, si, fps)
+            _toon_viral(buf, s, si, fps)
         if v.get("kind") == "info":   # cada cambio de titular: barrido suave; golpes en tonos de alarma y en impactos
             if toon:
                 _toon_accents(buf, s, si, fps)

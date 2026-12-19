@@ -177,6 +177,22 @@ def main(argv=None) -> int:
     root = Path(a.root).resolve()
     today = datetime.fromisoformat(a.date).replace(hour=8, tzinfo=timezone.utc) if a.date else datetime.now(timezone.utc)
     md, summary = build(root, today)
+    try:   # retención segundo a segundo (19-12-2026, mejora 4): dónde se fue la gente en los vídeos medidos hoy
+        perf = json.loads((root / "episodes" / "_performance.json").read_text(encoding="utf-8"))
+        rl = [f"- {v['id']}: se van sobre todo en el s{d['t']} (−{round(d['loss'] * 100)} %), escena {d.get('scene')}: «{d.get('line')}»"
+              for v in perf.get("videos", []) if (v.get("retention") or {}).get("at") == f"{today:%Y-%m-%d}" for d in v["retention"]["drops"][:1]]
+        md += "\n## Dónde se va la gente (YouTube)\n" + ("\n".join(rl) if rl else "- sin curvas nuevas (o falta el permiso de analíticas)") + "\n"
+    except Exception as err:   # noqa: BLE001
+        md += f"\n(retención: {err})\n"
+    try:   # horas por red (19-12-2026, mejora 10)
+        from . import best_hours
+        best_hours.ROOT = root
+        hl = best_hours.apply(root / "channel.json")
+        md += "\n## Horas por red\n" + "\n".join(f"- {x}" for x in hl) + "\n"
+        if any("se publica" in x for x in hl):
+            summary += " · " + "; ".join(x for x in hl if "se publica" in x)
+    except Exception as err:   # noqa: BLE001 — el informe sale igual
+        md += f"\n(horas por red: {err})\n"
     out = root / "analisis" / f"{today:%Y-%m-%d}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(md, encoding="utf-8")
