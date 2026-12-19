@@ -220,3 +220,14 @@ def test_eleventh_batch_overlays():
     assert e(_ep({"chart": "crash"})) == [] and e(_ep({"chart": "sideways"}))
     assert e(_ep({"vs": ["EGO", "WALLET"]})) == [] and e(_ep({"vs": ["EGO"]}))
     assert e(_ep({"timecard": "THURSDAY 3:12 AM"})) == [] and e(_ep({"timecard": "x" * 30}))
+
+
+def test_twelfth_batch_overlays():
+    info = (SRC / "InfoScene.tsx").read_text()
+    for k in ("IncomingCall", "Typing", "GpsCard", "Calendar"):
+        assert f"const {k}: React.FC" in info, k
+    e = lambda ep: (lambda errs: (V._look_rules(ep, errs), errs)[1])([])
+    assert e(_ep({"call": "MOM"})) == [] and e(_ep({"call": "M"}))
+    assert e(_ep({"typing": "MOM"})) == [] and e(_ep({"gps": "RECALCULATING"})) == []
+    assert e(_ep({"calendar": ["MON", "TUE", "WED"]})) == [] and e(_ep({"calendar": ["MON"]}))
+    assert e(_ep({"call": "MOM", "gps": "LOST", "stamp": "DENIED"}))   # 3 rótulos en un beat: no

@@ -358,6 +358,18 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
                 place(chiptune("extra_life", sd0 + 51), at + 0.1, 0.3)
             for j in range(min(5, len(b.get("receipt") or []))):   # impresora del ticket
                 place(S.click(sd0 + 52 + j), at + 0.3 * j, 0.3)
+            if b.get("call"):   # timbre que suena dos veces y se corta al colgar
+                for j in range(2):
+                    for q in range(3):
+                        place(S.ping(sd0 + 90 + q) * 0.55, at + 0.15 + j * 0.7 + q * 0.09, 0.3)
+                place(S.click(sd0 + 93), at + 1.6, 0.3)
+            if b.get("typing"):
+                for j in range(int(min(2.4, 6) / 0.4)):
+                    place(S.click(sd0 + 94 + j) * 0.25, at + 0.2 + 0.4 * j, 0.25)
+            if b.get("gps"):
+                place(S.ping(sd0 + 100) * 0.5, at + 0.1, 0.3); place(S.ping(sd0 + 101) * 0.5, at + 0.25, 0.3)
+            for j in range(max(0, min(5, len(b.get("calendar") or [])) - 1)):   # hoja arrancada
+                place(_fade(S.whoosh(sd0 + 102 + j, 0.3)), at + 0.3 + 0.35 * j, 0.25)
             if b.get("poll"):
                 place(S.click(sd0 + 80) * 0.7, at + 0.05, 0.3); place(S.ping(sd0 + 80) * 0.5, at + 1.4, 0.3)
             if b.get("chart"):

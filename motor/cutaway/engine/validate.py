@@ -1085,6 +1085,16 @@ def _look_rules(ep: dict, errs: list[str]) -> None:
                 errs.append(f"{where}: chat = 1–6 mensajes del directo (≤ 22 letras cada uno), solo 3D")
             if b.get("loading") is not None and (not isinstance(b["loading"], str) or not 2 <= len(b["loading"]) <= 18 or not in3d):
                 errs.append(f"{where}: loading es lo que «carga» hasta dar ERROR (2–18 letras: BRAIN, PATIENCE…), solo 3D")
+            for fl, lo, hi, what in (("call", 2, 10, "quien llama (MOM, BOSS…)"), ("typing", 2, 10, "quien escribe sin parar (MOM…)"),
+                                     ("gps", 3, 16, "el aviso del GPS (RECALCULATING…)")):
+                if b.get(fl) is not None and (not isinstance(b[fl], str) or not lo <= len(b[fl]) <= hi or not in3d):
+                    errs.append(f"{where}: {fl} es {what}, {lo}–{hi} letras, solo 3D")
+            cal = b.get("calendar")
+            if cal is not None and (not in3d or not isinstance(cal, list) or not 2 <= len(cal) <= 5 or any(not isinstance(x, str) or not 1 <= len(x) <= 9 for x in cal)):
+                errs.append(f"{where}: calendar = 2–5 hojas [\"MON\", \"TUE\", \"WED\"] (≤ 9 letras), solo 3D")
+            if sum(1 for fl in ("call", "typing", "gps", "calendar", "poll", "chart", "vs", "timecard", "stamp", "rating", "chat", "loading",
+                                  "news", "achievement", "receipt", "travel") if b.get(fl)) > 2:
+                errs.append(f"{where}: como mucho 2 rótulos en un mismo beat (se tapan entre ellos y no se leen)")
             pl = b.get("poll")
             if pl is not None and (not in3d or not isinstance(pl, dict) or not isinstance(pl.get("q"), str) or not 3 <= len(pl["q"]) <= 22
                                    or not isinstance(pl.get("a"), list) or len(pl["a"]) != 2 or any(not isinstance(x, str) or not 1 <= len(x) <= 12 for x in pl["a"])

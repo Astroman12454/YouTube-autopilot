@@ -135,6 +135,52 @@ const TimeCard: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
     <text x={-240} y={26} fontFamily="Montserrat" fontWeight={900} fontSize={72} fill="#fff">{text.toUpperCase().slice(0, 18)}</text>
   </g></svg>;
 };
+/** Llamada entrante (`"call": "MOM"`): pantalla de móvil que vibra con colgar y descolgar; a los 1,6 s la cuelga él (botón rojo pulsado). */
+const IncomingCall: React.FC<{ who: string; bt: number }> = ({ who, bt }) => {
+  const k = EASE.out(clamp(bt / 0.2)), buzz = bt < 1.6 ? Math.sin(bt * 90) * 7 * (Math.floor(bt * 3) % 2) : 0, dec = bt >= 1.6;
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW - 250 + buzz},${1200 + 500 * (1 - k)}) rotate(${4 + buzz * 0.3})`}>
+    <rect x={-190} y={-330} width={380} height={660} rx={54} fill="#111" stroke="#2a2a2e" strokeWidth={10} />
+    <rect x={-170} y={-305} width={340} height={610} rx={40} fill={dec ? "#3a0d10" : "#1c2a44"} />
+    <text y={-200} textAnchor="middle" fontFamily="Montserrat" fontWeight={700} fontSize={30} fill="#aab">{dec ? "CALL DECLINED" : "INCOMING CALL"}</text>
+    <circle cy={-80} r={70} fill="#5a6a8a" /><text y={-58} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={62} fill="#fff">{who.slice(0, 1).toUpperCase()}</text>
+    <text y={50} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={52} fill="#fff">{who.toUpperCase().slice(0, 10)}</text>
+    <circle cx={-90} cy={200} r={dec ? 52 * (1 - 0.15 * Math.exp(-(bt - 1.6) * 10)) : 52} fill="#e8202c" /><rect x={-118} y={192} width={56} height={16} rx={8} fill="#fff" />
+    <circle cx={90} cy={200} r={52} fill="#2bd46a" opacity={dec ? 0.3 : 1} /><rect x={62} y={192} width={56} height={16} rx={8} fill="#fff" transform="rotate(-35 90 200)" />
+  </g></svg>;
+};
+/** «MOM is typing…» (`"typing": "MOM"`): bocadillo con los tres puntos que no termina nunca; el contador de minutos sube. */
+const Typing: React.FC<{ who: string; bt: number }> = ({ who, bt }) => {
+  const k = EASE.out(clamp(bt / 0.2)), mins = Math.floor(bt * 9);
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(60,${1330 + 200 * (1 - k)}) scale(1.35)`} opacity={k}>
+    <text x={10} y={150} fontFamily="Montserrat" fontWeight={700} fontSize={32} fill="#fff" stroke="#000" strokeWidth={6} paintOrder="stroke">{who.toUpperCase().slice(0, 10)} IS TYPING... ({mins} MIN)</text>
+    <rect x={0} y={0} width={230} height={110} rx={55} fill="#e9e9ee" stroke="#1d1d22" strokeWidth={4} />
+    {[0, 1, 2].map((i) => <circle key={i} cx={65 + i * 50} cy={55 - 12 * Math.max(0, Math.sin(bt * 9 - i * 0.9))} r={17} fill="#8a8a94" />)}
+  </g></svg>;
+};
+/** GPS que se pierde (`"gps": "RECALCULATING"`): pantalla de navegador con flecha que da vueltas y el aviso parpadeando. */
+const GpsCard: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
+  const k = EASE.out(clamp(bt / 0.2)), turn = bt * 520 + Math.sin(bt * 7) * 40, blink = Math.floor(bt * 3) % 2 === 0;
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},1370) scale(${0.7 + 0.3 * k})`} opacity={k}>
+    <rect x={-360} y={-150} width={720} height={300} rx={30} fill="#1d1d22" stroke="#555" strokeWidth={8} />
+    <rect x={-336} y={-126} width={672} height={252} rx={18} fill="#9bd4a0" />
+    {[-1, 0, 1].map((i) => <path key={i} d={`M ${-336} ${i * 70} Q 0 ${i * 70 + 60 * Math.sin(i + 1)} 336 ${i * 70 - 20}`} stroke="#fff" strokeWidth={22} fill="none" opacity={0.9} />)}
+    <polygon points="0,-46 32,36 0,18 -32,36" fill="#1f6bff" stroke="#fff" strokeWidth={6} transform={`translate(-180,0) rotate(${turn})`} />
+    <rect x={-80} y={-112} width={400} height={70} rx={14} fill={blink ? "#ffd21a" : "#fff"} />
+    <text x={120} y={-64} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={34} fill="#1d1d22">{text.toUpperCase().slice(0, 16)}...</text>
+  </g></svg>;
+};
+/** Calendario que pierde hojas (`"calendar": ["MON", "TUE", "WED"]`): cada 0,35 s se arranca una hoja que sale volando. */
+const Calendar: React.FC<{ days: string[]; bt: number }> = ({ days, bt }) => {
+  const ds = days.slice(0, 5), k = EASE.out(clamp(bt / 0.2)), cur = Math.min(ds.length - 1, Math.floor(Math.max(0, bt - 0.3) / 0.35)), page = (d: string) => <>
+    <rect x={-170} y={-150} width={340} height={300} rx={14} fill="#fff" stroke="#1d1d22" strokeWidth={6} />
+    <rect x={-170} y={-150} width={340} height={80} rx={14} fill="#d6262e" /><rect x={-170} y={-90} width={340} height={20} fill="#d6262e" />
+    <text y={60} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={d.length > 5 ? 64 : 96} fill="#1d1d22">{d.toUpperCase().slice(0, 9)}</text></>;
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW - 240},${900 - 400 * (1 - k)}) rotate(5)`}>
+    {page(ds[cur])}
+    {ds.slice(0, cur).map((d, i) => { const u = clamp((bt - 0.3 - i * 0.35) / 0.5); return u < 1 ? <g key={i} opacity={1 - u} transform={`translate(${-260 * u},${-160 * u + 420 * u * u}) rotate(${-70 * u})`}>{page(d)}</g> : null; })}
+    {[-100, -35, 35, 100].map((x) => <circle key={x} cx={x} cy={-150} r={10} fill="#555" />)}
+  </g></svg>;
+};
 /** Ticket de compra que sale de la impresora línea a línea (`"receipt": [["PRETZEL", "$9"], ["TOTAL", "$84"]]`). */
 const Receipt: React.FC<{ items: [string, string][]; bt: number }> = ({ items, bt }) => {
   const its = items.slice(0, 5), shown = Math.min(its.length, Math.floor(bt / 0.3) + 1), h = 140 + shown * 70;
@@ -1251,6 +1297,10 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     {in3d && (cur.b as { news?: string }).news ? <Newspaper text={(cur.b as { news?: string }).news!} bt={bt} /> : null}
     {in3d && (cur.b as { achievement?: string }).achievement ? <Achievement text={(cur.b as { achievement?: string }).achievement!} bt={bt} /> : null}
     {in3d && (cur.b as { receipt?: [string, string][] }).receipt ? <Receipt items={(cur.b as { receipt?: [string, string][] }).receipt!} bt={bt} /> : null}
+    {in3d && (cur.b as { call?: string }).call ? <IncomingCall who={(cur.b as { call?: string }).call!} bt={bt} /> : null}
+    {in3d && (cur.b as { typing?: string }).typing ? <Typing who={(cur.b as { typing?: string }).typing!} bt={bt} /> : null}
+    {in3d && (cur.b as { gps?: string }).gps ? <GpsCard text={(cur.b as { gps?: string }).gps!} bt={bt} /> : null}
+    {in3d && (cur.b as { calendar?: string[] }).calendar ? <Calendar days={(cur.b as { calendar?: string[] }).calendar!} bt={bt} /> : null}
     {in3d && (cur.b as { poll?: { q: string; a: string[]; win?: number } }).poll ? (() => { const pl = (cur.b as { poll: { q: string; a: string[]; win?: number } }).poll; return <Poll q={pl.q} a={pl.a} win={pl.win ?? 0} bt={bt} />; })() : null}
     {in3d && (cur.b as { chart?: string }).chart ? <StockChart kind={(cur.b as { chart?: string }).chart!} bt={bt} /> : null}
     {in3d && (cur.b as { vs?: string[] }).vs ? <VersusCard a={(cur.b as { vs: string[] }).vs[0]} b={(cur.b as { vs: string[] }).vs[1]} bt={bt} /> : null}
