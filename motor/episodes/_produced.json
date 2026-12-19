@@ -693,7 +693,7 @@
       "id": "2026-12-19-checkout-king-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 50478199202,
       "render": {
         "qa": "passed",
@@ -710,7 +710,15 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-19T11:58:08.000Z",
-        "publish_run": 50478199202
+        "publish_run": 50478199202,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhIRlmozcVp/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7720983260108475687"
+        }
       },
       "note": "Producción automática (GitHub) 13:00. QA superado (17.97 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
