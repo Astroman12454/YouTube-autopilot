@@ -1,0 +1,13 @@
+{"ts": "2026-12-19T12:57:21", "event": "episode_valid", "episode": "2026-12-19-banned-gyms-01-en", "scenes": 5, "words": 59}
+{"ts": "2026-12-19T12:57:21", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-19T12:57:29", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-19T12:57:29", "event": "voice_pauses", "before_s": 18.96, "after_s": 18.07, "removed_s": 0.89, "longest_gap_s": 0.12}
+{"ts": "2026-12-19T12:57:29", "event": "voice_paced", "raw_s": 18.96, "tight_s": 18.07, "tempo": 1.0, "wps": 3.26}
+{"ts": "2026-12-19T12:57:35", "event": "subtitles_forced", "match": 0.983, "words": 59}
+{"ts": "2026-12-19T12:57:35", "event": "voice_acted", "duration_s": 18.3}
+{"ts": "2026-12-19T12:57:35", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-19T12:57:35", "event": "timeline", "method": "forced", "duration_s": 19.27, "cuts": [2.73, 6.9, 11.93, 15.6]}
+{"ts": "2026-12-19T12:57:36", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-19T12:57:36", "event": "payoff", "at": [11.93]}
+{"ts": "2026-12-19T13:04:50", "event": "render_done", "seconds": 434.3}
+{"ts": "2026-12-19T13:05:45", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 71.1, "local_moving_pct": 71.1, "dead_pct": 28.9, "longest_dead_s": 0.23, "moving_area_pct": 14.3, "composition_change_s": 2.4, "hard_cuts": 6}, "duration_s": 19.27, "lufs": -14.3, "size_mb": 8.8}

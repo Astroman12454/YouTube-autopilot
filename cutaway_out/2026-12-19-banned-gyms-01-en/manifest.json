@@ -1,0 +1,71 @@
+{
+  "episode_id": "2026-12-19-banned-gyms-01-en",
+  "title": "I Got Banned From Every Gym In Town",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.983,
+  "duration_s": 19.27,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.73
+    },
+    {
+      "id": "s2",
+      "start_s": 2.73,
+      "seconds": 4.17
+    },
+    {
+      "id": "s3",
+      "start_s": 6.9,
+      "seconds": 5.03
+    },
+    {
+      "id": "s4",
+      "start_s": 11.93,
+      "seconds": 3.67
+    },
+    {
+      "id": "s5",
+      "start_s": 15.6,
+      "seconds": 3.67
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "I Got Banned From Every Gym In Town",
+    "hashtags": [
+      "#Comedy",
+      "#Animation",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.25,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 71.1,
+      "local_moving_pct": 71.1,
+      "dead_pct": 28.9,
+      "longest_dead_s": 0.23,
+      "moving_area_pct": 14.3,
+      "composition_change_s": 2.4,
+      "hard_cuts": 6
+    },
+    "duration_s": 19.27,
+    "lufs": -14.3,
+    "size_mb": 8.8
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 50.0,
+    "median_offset_ms": 86
+  }
+}
