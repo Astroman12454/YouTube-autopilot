@@ -511,23 +511,118 @@ def _toon_weather(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple
         seed = 7000 + si * 31 + k
         layers = []
         if w == "rain":
-            layers = [("rain", rain(n, seed), 0.16)]
+            layers = [("rain", _rec("rain", rain(n, seed), seed), 0.16)]
         elif w == "storm":
-            layers = [("rain", rain(n, seed), 0.22), ("wind", wind(n, seed + 1, strong=True), 0.12)]
+            layers = [("rain", _rec("rain", rain(n, seed), seed), 0.22), ("wind", _rec("wind_strong", wind(n, seed + 1, strong=True), seed + 1), 0.12)]
             for j, t in enumerate(storm_flashes(a, z)):
-                _place(buf, thunder(seed + j, close=True), start + t + 0.05, 0.42, pan=0.3 * math.sin(j + si))
+                _place(buf, _rec_hit("thunder", thunder(seed + j, close=True), seed + j), start + t + 0.05, 0.42, pan=0.3 * math.sin(j + si))
                 done.append((round(start + t, 2), "thunder"))
         elif w == "wind":
-            layers = [("wind", wind(n, seed, strong=True), 0.18)]
+            layers = [("wind", _rec("wind_strong", wind(n, seed, strong=True), seed), 0.18)]
         elif w == "snow":
-            layers = [("wind", wind(n, seed), 0.07)]
+            layers = [("wind", _rec("wind", wind(n, seed), seed), 0.07)]
         if tod == "night" and w not in ("rain", "storm"):
-            layers.append(("crickets", crickets(n, seed + 5), 0.06))
+            layers.append(("crickets", _rec("crickets", crickets(n, seed + 5), seed + 5), 0.06))
         for name, x, g in layers:
             _place(buf, x * env, start + a, g)
             done.append((round(start + a, 2), name))
     return done
 
+
+
+# ------------------------------------------------- efectos grabados (Lumina SFX, 19-12-2026)
+def _rec(name: str, synth: np.ndarray, seed: int) -> np.ndarray:
+    """Fondo grabado `name` al nivel de la síntesis; sin grabación, la síntesis."""
+    from . import sfx_lib
+    return sfx_lib.bed(name, len(synth), seed, synth)
+
+
+def _rec_hit(name: str, synth: np.ndarray, seed: int) -> np.ndarray:
+    """Golpe grabado con el mismo pico que la síntesis; sin grabación, la síntesis."""
+    from . import sfx_lib
+    peak = float(np.max(np.abs(synth))) if len(synth) else 0.9
+    x = sfx_lib.hit(name, seed, peak or 0.9)
+    return synth if x is None else x
+
+
+STEP_HZ = {"walk": 2.1, "run": 3.8}   # pasos por segundo = cadencia de travelWorld en Toon3D (1,3 y 3,4 m/s)
+DROP_SFX = {"boxes": "box", "presents": "box", "pizza": "box", "balls": "ball", "cans": "ball"}
+
+
+def _hero(b: dict) -> dict:
+    g = b.get("graphic")
+    for x in (g if isinstance(g, list) else [g] if isinstance(g, dict) else []):
+        if isinstance(x, dict) and x.get("type") == "mascot":
+            return x
+    return {}
+
+
+def _hits(buf, out, names_at, seed, start):
+    from . import sfx_lib
+    for nm, at, g in names_at:
+        x = sfx_lib.hit(nm, seed, 0.9)
+        if x is not None:
+            _place(buf, x, start + at, g)
+            out.append((round(start + at, 2), nm))
+
+
+def _toon_foley(buf: np.ndarray, scene: dict, si: int, fps: int) -> list[tuple[float, str]]:
+    """Pasos grabados al andar/correr (suelo según interior o exterior), resbalón y golpe al caer y caídas de objetos.
+    Devuelve [(segundo, sonido)] para las pruebas. Sin grabaciones no añade nada (el vídeo queda como antes)."""
+    from . import sfx_lib
+    from .validate import _toon_base, indoor_sets
+    start = scene["start"] / fps
+    total = scene["frames"] / fps
+    beats = (scene.get("visual") or {}).get("beats") or []
+    done: list[tuple[float, str]] = []
+    indoor = None
+    for k, b in enumerate(beats):
+        a = float(b.get("at", 0.0))
+        z = float(beats[k + 1].get("at", 0.0)) if k + 1 < len(beats) else total
+        if b.get("insert") or z - a < 0.2:
+            continue
+        bg = str(b.get("bg") or (scene.get("visual") or {}).get("bg") or "")
+        if not bg.startswith("toon_"):
+            continue
+        indoor = indoor if indoor is not None else indoor_sets()
+        inside = _toon_base(bg) in indoor
+        seed = 9100 + si * 37 + k
+        h = _hero(b)
+        pose = h.get("pose")
+        thud = "fall" if inside else "fall_soft"
+        if pose in STEP_HZ or (pose == "fall" and h.get("path")):
+            surf = ("step_tile" if seed % 2 else "step_wood") if inside else ("step_grass" if seed % 2 else "step_gravel")
+            hz = STEP_HZ.get(pose, STEP_HZ["run"])
+            if pose == "fall":
+                stop = a + min(z - a - 0.4, float(h.get("move_s") or 1.2))
+            else:
+                stop = z - 0.05
+                if h.get("path") and h.get("move_s"):
+                    stop = min(stop, a + float(h["move_s"]))
+            t, j = a + 0.08, 0
+            while t < stop:
+                x = sfx_lib.hit(surf, seed + j, 0.9)
+                if x is None:
+                    break
+                _place(buf, x, start + t, 0.10 if pose == "walk" else 0.13, pan=0.12 * (1 if j % 2 else -1))
+                done.append((round(start + t, 2), surf))
+                t += 1 / hz
+                j += 1
+            if pose == "fall":
+                _hits(buf, done, [("skid", stop, 0.22), (thud, min(stop + 0.32, z - 0.05), 0.34)], seed, start)
+        elif pose == "fall":
+            _hits(buf, done, [(nm, at, g) for nm, at, g in (("skid", a + 0.02, 0.2), (thud, a + 0.32, 0.34)) if at < z], seed, start)
+        drop = DROP_SFX.get(str(b.get("drop") or ""))
+        if drop:
+            for j in range(4):
+                at = a + 0.35 + j * 0.22
+                if at >= z:
+                    break
+                x = sfx_lib.hit(drop, seed + j, 0.9)
+                if x is not None:
+                    _place(buf, x, start + at, 0.16 - 0.025 * j, pan=0.35 * (1 if j % 2 else -1))
+                    done.append((round(start + at, 2), drop))
+    return done
 
 # ----------------------------------------------------------------- pista completa
 def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0, *, cam_sfx: bool = False, punch: bool = False, loop: bool = False) -> np.ndarray:
@@ -590,6 +685,7 @@ def build(scenes: list[dict], fps: int, duration: float, lead: float = 0.0, *, c
                     _place(buf, hit(si * 41 + k), start + at + (0.75 if b["screen"].get("stamp") else 0.2), 0.4)
         if v.get("kind") == "info" and v.get("beats"):
             _toon_weather(buf, s, si, fps)
+            _toon_foley(buf, s, si, fps)
         if v.get("kind") == "info":   # cada cambio de titular: barrido suave; golpes en tonos de alarma y en impactos
             if toon:
                 _toon_accents(buf, s, si, fps)

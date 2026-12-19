@@ -900,4 +900,21 @@ export const PROPS: Record<string, PropFn> = {
     const veil = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.5, 0.7, 16, 1, true), new A.THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, side: A.THREE.DoubleSide, depthWrite: false })); veil.position.set(-0.1, 0.55, 0); b.add(veil);
     k.ball(0.06, 0xff7ab4, 0.4, 0.4, 0.2, b);
     const ph = x * 0.9 + z; k.ups.push((t: number) => { top.rotation.z = 0.12 * Math.max(0, Math.sin(t * 4 + ph)); b.rotation.z = 0.04 * Math.sin(t * 2 + ph); }); },
+  // ---- «cooked on zaza on a first date» (Earl, 19-12-2026 00:00): galleta de la fortuna con cara, piernas y papelito; vela con fantasma
+  cookie_pal(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); const s = o.s ?? 1, b = k.group(0, 0, 0, g); b.scale.setScalar(s);
+    const dough = 0xe8b050; const half = k.ball(0.42, dough, 0, 0.78, 0, b); half.scale.set(1.15, 0.8, 0.7); const fold = k.ball(0.3, 0xc8903a, 0, 0.82, 0.12, b); fold.scale.set(0.7, 0.9, 0.5);
+    k.box(0.5, 0.05, 0.02, 0xa8702a, 0, 0.8, 0.3, 0.005, b);
+    [-0.13, 0.13].forEach((e) => { k.ball(0.075, 0xffffff, e, 0.92, 0.28, b); k.ball(0.036, 0x1d1d22, e + 0.01, 0.92, 0.34, b); });
+    k.box(0.16, 0.03, 0.02, 0x7a3a1a, 0, 0.7, 0.34, 0.005, b); k.box(0.5, 0.2, 0.01, 0xffffff, 0, 0.5, 0.22, 0.002, b);
+    [-1, 1].forEach((sd) => { k.cyl(0.04, 0.04, 0.3, 0xc8903a, sd * 0.16, 0.2, 0, b, 8); k.box(0.14, 0.05, 0.2, 0x1d1d22, sd * 0.16, 0.03, 0.05, 0.01, b); });
+    if (o.bride) { const v = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.55, 1.1, 18, 1, true), new A.THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, side: A.THREE.DoubleSide, depthWrite: false })); v.position.set(0, 0.95, -0.05); b.add(v); k.ball(0.08, 0xff7ab4, 0.55, 0.4, 0.2, b); }
+    const arms = [-1, 1].map((sd) => { const a = k.group(sd * 0.5, 0.66, 0, b); k.cyl(0.03, 0.03, 0.3, dough, 0, -0.15, 0, a, 8); k.ball(0.05, 0xffffff, 0, -0.32, 0, a); a.rotation.z = sd * 0.5; return a; });
+    const ph = x * 0.9 + z; k.ups.push((t: number) => { b.rotation.z = 0.06 * Math.sin(t * 2.2 + ph); arms.forEach((a, i) => (a.rotation.z = (i ? 1 : -1) * (0.5 + 0.3 * Math.sin(t * 3.4 + ph + i)))); }); },
+  ghost_candle(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "mascot"); const s = o.s ?? 1, b = k.group(0, 0, 0, g); b.scale.setScalar(s);
+    k.cyl(0.16, 0.18, 0.7, 0xf6ecd0, 0, 0.35, 0, b, 20); k.cyl(0.26, 0.28, 0.05, 0xd8a838, 0, 0.03, 0, b, 20);
+    const f = glow(A, k.ball(0.07, 0xffc41a, 0, 0.82, 0, b), 0xffc41a, 1.0); f.scale.set(0.8, 1.7, 0.8);
+    const gh = k.group(0, 1.35, 0, b); const hd = k.ball(0.3, 0xffffff, 0, 0.1, 0, gh); hd.scale.set(1, 1.1, 0.9);
+    const sheet = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.34, 0.6, 20, 1, true), new A.THREE.MeshBasicMaterial({ color: 0xf4f8ff, transparent: true, opacity: 0.8, side: A.THREE.DoubleSide, depthWrite: false })); sheet.position.set(0, -0.2, 0); gh.add(sheet);
+    [-0.1, 0.1].forEach((e) => { k.ball(0.06, 0x1d1d22, e, 0.14, 0.24, gh); }); const mo = k.ball(0.06, 0x1d1d22, 0, -0.04, 0.26, gh); mo.scale.set(0.8, 1.3, 0.4);
+    const ph = x + z; k.ups.push((t: number) => { f.scale.set(0.8 + 0.08 * Math.sin(t * 11), 1.7 + 0.25 * Math.sin(t * 8), 0.8); gh.position.y = 1.35 + 0.08 * Math.sin(t * 2.4 + ph); gh.rotation.z = 0.12 * Math.sin(t * 1.8 + ph); }); },
 };
