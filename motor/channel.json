@@ -135,12 +135,22 @@
     },
     "cast_note": "Reparto nuevo (19-12-2026): policía, jefe, doctora, cajera y abuela (mapaches). NO se usan hasta que Luis apruebe aspecto y voces (humor.cast_approved). Aprobados por Luis el 19-12-2026 (15:50).",
     "focus_exp": {
-      "length": "free"
+      "length": "free",
+      "ending": "loop"
     },
     "test_focus_exp": {
       "topic": "us_satire",
       "length": "free"
     },
-    "cast_approved": true
+    "cast_approved": true,
+    "catchphrases": {
+      "grandma": "Back in my day, we had nothing, and we liked it.",
+      "cop": "License, registration, and vibes.",
+      "boss": "Let's circle back on that.",
+      "cashier": "Paper or plastic, sweetie?",
+      "dad": "Do you think money grows on trees?",
+      "mom": "I'm not mad. I'm disappointed."
+    },
+    "catchphrases_note": "Coletillas de los personajes fijos (19-12-2026, propuesta de Claude; Luis puede cambiarlas). Pieza cast: recurring."
   }
 }

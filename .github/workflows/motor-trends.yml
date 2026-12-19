@@ -1,0 +1,37 @@
+# Temas del día (Luis, 19-12-2026, mejora 8 de 10): tendencias de EE. UU. → premisas de sátira para las pruebas automáticas. Sin Claude.
+name: Tendencias del día (ORYNAX)
+on:
+  schedule:
+    - cron: "23 9 * * *"   # 10:23 Madrid, antes de las primeras pruebas
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: motor-trends
+  cancel-in-progress: false
+jobs:
+  trends:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Leer tendencias y escribir premisas
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_PRUEBAS }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+        working-directory: motor
+        run: python -m cutaway.engine.trends
+      - name: Guardar
+        run: |
+          git config user.name "trends-bot"; git config user.email "trends-bot@users.noreply.github.com"
+          git add motor/ideas/tendencias/ 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -qm "Tendencias del día: premisas de sátira"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done

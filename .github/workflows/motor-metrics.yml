@@ -43,6 +43,7 @@ jobs:
           python3 publisher/buffer_post_metrics.py /tmp/pub | tail -n 40
           python3 publisher/metrics_to_performance.py metrics.json /tmp/pub episodes/_performance.json
           python3 -m cutaway.engine.experiments report || true
+          python3 -m cutaway.engine.retention || true   # retención segundo a segundo (necesita yt-analytics.readonly)
       - name: Análisis diario sin IA (solo por la mañana)
         working-directory: motor
         env:
@@ -59,7 +60,7 @@ jobs:
       - name: Guardar en main
         run: |
           git config user.name "metrics-bot"; git config user.email "metrics-bot@users.noreply.github.com"
-          git add motor/episodes/_performance.json motor/analisis/ 2>/dev/null || git add motor/episodes/_performance.json
+          git add motor/episodes/_performance.json motor/analisis/ motor/channel.json 2>/dev/null || git add motor/episodes/_performance.json
           git diff --cached --quiet && { echo "sin cambios"; exit 0; }
           git commit -qm "Cifras diarias: motor/episodes/_performance.json"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
