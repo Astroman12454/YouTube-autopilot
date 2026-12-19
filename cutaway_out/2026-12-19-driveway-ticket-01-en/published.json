@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-19-driveway-ticket-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b26ca54cdca2b4c2a2dab4c",
+      "cover_s": 0.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b26ca54425e7504c44f34f5",
+      "cover_s": 0.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b26ca55ba690c34a1eeefa9",
+      "cover_s": 0.5
+    }
+  },
+  "due_at": "2026-12-19T19:28:53.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797704274/mayday/episodes/2026-12-19-driveway-ticket-01-en/205c0f836452965a64c0.mp4"
+}
