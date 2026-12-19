@@ -1085,6 +1085,18 @@ def _look_rules(ep: dict, errs: list[str]) -> None:
                 errs.append(f"{where}: chat = 1–6 mensajes del directo (≤ 22 letras cada uno), solo 3D")
             if b.get("loading") is not None and (not isinstance(b["loading"], str) or not 2 <= len(b["loading"]) <= 18 or not in3d):
                 errs.append(f"{where}: loading es lo que «carga» hasta dar ERROR (2–18 letras: BRAIN, PATIENCE…), solo 3D")
+            pl = b.get("poll")
+            if pl is not None and (not in3d or not isinstance(pl, dict) or not isinstance(pl.get("q"), str) or not 3 <= len(pl["q"]) <= 22
+                                   or not isinstance(pl.get("a"), list) or len(pl["a"]) != 2 or any(not isinstance(x, str) or not 1 <= len(x) <= 12 for x in pl["a"])
+                                   or pl.get("win", 0) not in (0, 1)):
+                errs.append(f"{where}: poll = {{\"q\": \"SHOULD EARL?\" (≤ 22), \"a\": [\"YES\", \"NO\"] (2, ≤ 12), \"win\": 0|1}}, solo 3D")
+            if b.get("chart") is not None and (b["chart"] not in ("up", "down", "crash") or not in3d):
+                errs.append(f"{where}: chart es la gráfica de bolsa: up|down|crash, solo 3D")
+            vs = b.get("vs")
+            if vs is not None and (not in3d or not isinstance(vs, list) or len(vs) != 2 or any(not isinstance(x, str) or not 1 <= len(x) <= 9 for x in vs)):
+                errs.append(f"{where}: vs = [\"EGO\", \"WALLET\"] (2 bandos, ≤ 9 letras), solo 3D")
+            if b.get("timecard") is not None and (not isinstance(b["timecard"], str) or not 3 <= len(b["timecard"]) <= 18 or not in3d):
+                errs.append(f"{where}: timecard es el rótulo de salto de tiempo (3–18 letras: THURSDAY 3:12 AM), solo 3D")
             rc = b.get("receipt")
             if rc is not None and (not in3d or not isinstance(rc, list) or not 1 <= len(rc) <= 5 or any(not isinstance(x, list) or len(x) != 2 for x in rc)):
                 errs.append(f"{where}: receipt = 1–5 líneas [[\"PRETZEL\", \"$9\"], [\"TOTAL\", \"$84\"]], solo 3D")

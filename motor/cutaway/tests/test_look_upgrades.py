@@ -209,3 +209,14 @@ def test_tenth_batch_overlays():
     assert e(_ep({"rating": {"stars": 1, "text": "WORST NAP EVER"}})) == [] and e(_ep({"rating": {"stars": 7}}))
     assert e(_ep({"chat": ["W EARL", "ratio"]})) == [] and e(_ep({"chat": []}))
     assert e(_ep({"loading": "BRAIN"})) == [] and e(_ep({"loading": 3}))
+
+
+def test_eleventh_batch_overlays():
+    info = (SRC / "InfoScene.tsx").read_text()
+    for k in ("Poll", "StockChart", "VersusCard", "TimeCard"):
+        assert f"const {k}: React.FC" in info, k
+    e = lambda ep: (lambda errs: (V._look_rules(ep, errs), errs)[1])([])
+    assert e(_ep({"poll": {"q": "SHOULD EARL?", "a": ["YES", "NO"], "win": 1}})) == [] and e(_ep({"poll": {"q": "X?", "a": ["A"]}}))
+    assert e(_ep({"chart": "crash"})) == [] and e(_ep({"chart": "sideways"}))
+    assert e(_ep({"vs": ["EGO", "WALLET"]})) == [] and e(_ep({"vs": ["EGO"]}))
+    assert e(_ep({"timecard": "THURSDAY 3:12 AM"})) == [] and e(_ep({"timecard": "x" * 30}))

@@ -87,6 +87,54 @@ const Loading: React.FC<{ what: string; bt: number }> = ({ what, bt }) => {
     <text x={0} y={36} textAnchor="middle" fontFamily="monospace" fontWeight={900} fontSize={38} fill="#fff">{pct}%</text>
   </g></svg>;
 };
+/** Encuesta tipo sticker (`"poll": {"q": "SHOULD EARL?", "a": ["YES", "NO"], "win": 0}`): barras que se llenan y gana una. */
+const Poll: React.FC<{ q: string; a: string[]; win: number; bt: number }> = ({ q, a, win, bt }) => {
+  const k = EASE.out(clamp(bt / 0.22)), f = EASE.out(clamp((bt - 0.5) / 0.9)), ans = a.slice(0, 2), pct = (i: number) => Math.round((i === win ? 87 : 13) * f);
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},1370) scale(${(0.6 + 0.4 * k) * 0.92}) rotate(-2)`} opacity={k}>
+    <rect x={-360} y={-150} width={720} height={300} rx={34} fill="#fff" stroke="#1d1d22" strokeWidth={6} />
+    <text y={-82} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={46} fill="#1d1d22">{q.toUpperCase().slice(0, 22)}</text>
+    {ans.map((t, i) => <g key={i} transform={`translate(0,${-20 + i * 92})`}>
+      <rect x={-320} y={0} width={640} height={74} rx={37} fill="#eee" />
+      <rect x={-320} y={0} width={Math.max(74, 640 * pct(i) / 100)} height={74} rx={37} fill={i === win ? "#7b3cff" : "#c9c3d6"} />
+      <text x={-290} y={50} fontFamily="Montserrat" fontWeight={900} fontSize={38} fill={i === win && pct(i) > 25 ? "#fff" : "#1d1d22"}>{String(t).toUpperCase().slice(0, 12)}</text>
+      <text x={290} y={50} textAnchor="end" fontFamily="Montserrat" fontWeight={900} fontSize={38} fill="#1d1d22">{pct(i)}%</text></g>)}
+  </g></svg>;
+};
+/** Gráfica de bolsa (`"chart": "up|down|crash"`): línea que avanza en zigzag con flecha; en crash cae a pique y se pone roja. */
+const StockChart: React.FC<{ kind: string; bt: number }> = ({ kind, bt }) => {
+  const up = kind === "up", n = 12, k = clamp((bt - 0.1) / 1.1), pts: [number, number][] = [];
+  for (let i = 0; i <= n; i++) { const u = i / n, base = up ? u : kind === "crash" ? (u < 0.75 ? u * 0.8 : 0.6 - (u - 0.75) * 3.2) : 1 - u;
+    pts.push([-320 + 640 * u, 120 - 230 * base + (i % 2 ? -22 : 22) * (i < n ? 1 : 0)]); }
+  const m = Math.max(1, Math.round(k * n)), vis = pts.slice(0, m + 1), last = vis[vis.length - 1], prev = vis[vis.length - 2] ?? last;
+  const col = up ? "#2bd46a" : "#ff3b3b", ang = Math.atan2(last[1] - prev[1], last[0] - prev[0]) * 180 / Math.PI;
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},1390) scale(0.8)`} opacity={EASE.out(clamp(bt / 0.15))}>
+    <rect x={-380} y={-190} width={760} height={380} rx={22} fill="#0d1420" opacity={0.92} />
+    {[0, 1, 2, 3].map((i) => <line key={i} x1={-340} x2={340} y1={-130 + i * 80} y2={-130 + i * 80} stroke="#24324a" strokeWidth={3} />)}
+    <polyline points={vis.map((p) => p.join(",")).join(" ")} fill="none" stroke={col} strokeWidth={12} strokeLinejoin="round" />
+    <polygon points="0,-26 46,0 0,26" fill={col} transform={`translate(${last[0]},${last[1]}) rotate(${ang})`} />
+    <text x={-350} y={-150} fontFamily="monospace" fontWeight={900} fontSize={34} fill={col}>{up ? "▲ +4,200%" : kind === "crash" ? "▼ -99.9%" : "▼ -62%"}</text>
+  </g></svg>;
+};
+/** Cartel VS de juego de lucha inventado (`"vs": ["EGO", "WALLET"]`): dos franjas que entran por los lados y el «VS» de golpe. */
+const VersusCard: React.FC<{ a: string; b: string; bt: number }> = ({ a, b, bt }) => {
+  const k = EASE.out(clamp(bt / 0.2)), v = clamp((bt - 0.22) / 0.12), sc = v < 1 ? 3 - 2 * v : 1 + 0.1 * Math.exp(-(bt - 0.34) * 8) * Math.cos((bt - 0.34) * 30);
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform="translate(0,1230)">
+    <g transform={`translate(${-SW * (1 - k)},0) skewY(-6)`}><rect x={0} y={-80} width={SW * 0.56} height={140} fill="#1f6bff" /><text x={60} y={22} fontFamily="Montserrat" fontWeight={900} fontSize={76} fill="#fff">{a.toUpperCase().slice(0, 9)}</text></g>
+    <g transform={`translate(${SW * (1 - k)},120) skewY(-6)`}><rect x={SW * 0.44} y={-80} width={SW * 0.56} height={140} fill="#ff2a3d" /><text x={SW - 60} y={22} textAnchor="end" fontFamily="Montserrat" fontWeight={900} fontSize={76} fill="#fff">{b.toUpperCase().slice(0, 9)}</text></g>
+    {bt >= 0.22 ? <text x={SW / 2} y={110} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontStyle="italic" fontSize={170} fill="#ffd21a" stroke="#1d1d22" strokeWidth={10} paintOrder="stroke" transform={`translate(${SW / 2},60) scale(${sc}) translate(${-SW / 2},-60)`}>VS</text> : null}
+  </g></svg>;
+};
+/** Rótulo de salto de tiempo (`"timecard": "THURSDAY 3:12 AM"`): tarjeta con reloj cuyas agujas giran a toda velocidad. */
+const TimeCard: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
+  const k = EASE.out(clamp(bt / 0.2)) * (1 - EASE.inOut(clamp((bt - 2.3) / 0.3))), spin = Math.min(bt, 0.9) * 2400;
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},790) scale(${0.7 + 0.3 * k})`} opacity={k}>
+    <rect x={-430} y={-95} width={860} height={190} rx={24} fill="#1d1d22" opacity={0.92} stroke="#ffd21a" strokeWidth={6} />
+    <circle cx={-335} cy={0} r={66} fill="#fff" stroke="#ffd21a" strokeWidth={6} />
+    <line x1={-335} y1={0} x2={-335} y2={-50} stroke="#1d1d22" strokeWidth={8} strokeLinecap="round" transform={`rotate(${spin} -335 0)`} />
+    <line x1={-335} y1={0} x2={-335} y2={-32} stroke="#d6262e" strokeWidth={10} strokeLinecap="round" transform={`rotate(${spin / 12} -335 0)`} />
+    <text x={-240} y={26} fontFamily="Montserrat" fontWeight={900} fontSize={72} fill="#fff">{text.toUpperCase().slice(0, 18)}</text>
+  </g></svg>;
+};
 /** Ticket de compra que sale de la impresora línea a línea (`"receipt": [["PRETZEL", "$9"], ["TOTAL", "$84"]]`). */
 const Receipt: React.FC<{ items: [string, string][]; bt: number }> = ({ items, bt }) => {
   const its = items.slice(0, 5), shown = Math.min(its.length, Math.floor(bt / 0.3) + 1), h = 140 + shown * 70;
@@ -1203,6 +1251,10 @@ export const InfoScene: React.FC<{ v: InfoVisual; t: number; dur: number; uid: s
     {in3d && (cur.b as { news?: string }).news ? <Newspaper text={(cur.b as { news?: string }).news!} bt={bt} /> : null}
     {in3d && (cur.b as { achievement?: string }).achievement ? <Achievement text={(cur.b as { achievement?: string }).achievement!} bt={bt} /> : null}
     {in3d && (cur.b as { receipt?: [string, string][] }).receipt ? <Receipt items={(cur.b as { receipt?: [string, string][] }).receipt!} bt={bt} /> : null}
+    {in3d && (cur.b as { poll?: { q: string; a: string[]; win?: number } }).poll ? (() => { const pl = (cur.b as { poll: { q: string; a: string[]; win?: number } }).poll; return <Poll q={pl.q} a={pl.a} win={pl.win ?? 0} bt={bt} />; })() : null}
+    {in3d && (cur.b as { chart?: string }).chart ? <StockChart kind={(cur.b as { chart?: string }).chart!} bt={bt} /> : null}
+    {in3d && (cur.b as { vs?: string[] }).vs ? <VersusCard a={(cur.b as { vs: string[] }).vs[0]} b={(cur.b as { vs: string[] }).vs[1]} bt={bt} /> : null}
+    {in3d && (cur.b as { timecard?: string }).timecard ? <TimeCard text={(cur.b as { timecard?: string }).timecard!} bt={bt} /> : null}
     {in3d && (cur.b as { stamp?: string }).stamp && bt >= 0.15 ? <Stamp text={(cur.b as { stamp?: string }).stamp!} bt={bt} /> : null}
     {in3d && (cur.b as { rating?: { stars: number; text?: string } }).rating ? <Rating stars={(cur.b as { rating?: { stars: number } }).rating!.stars} text={(cur.b as { rating?: { text?: string } }).rating!.text} bt={bt} /> : null}
     {in3d && (cur.b as { chat?: string[] }).chat ? <LiveChat msgs={(cur.b as { chat?: string[] }).chat!} bt={bt} /> : null}

@@ -358,6 +358,17 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
                 place(chiptune("extra_life", sd0 + 51), at + 0.1, 0.3)
             for j in range(min(5, len(b.get("receipt") or []))):   # impresora del ticket
                 place(S.click(sd0 + 52 + j), at + 0.3 * j, 0.3)
+            if b.get("poll"):
+                place(S.click(sd0 + 80) * 0.7, at + 0.05, 0.3); place(S.ping(sd0 + 80) * 0.5, at + 1.4, 0.3)
+            if b.get("chart"):
+                place(_fade(S.whoosh(sd0 + 81, 1.0)), at + 0.1, 0.3)
+                place(chiptune("level_up" if b["chart"] == "up" else "game_over", sd0 + 81), at + 1.1, 0.3)
+            if b.get("vs"):   # dos franjas que entran y el VS de golpe
+                place(_fade(S.whoosh(sd0 + 82, 0.25)), at, 0.4); place(S.hit(sd0 + 82), at + 0.34, 0.7)
+            if b.get("timecard"):   # agujas que giran: tic-tac rápido
+                for j in range(8):
+                    place(S.click(sd0 + 84 + j) * 0.45, at + 0.1 * j, 0.25)
+                place(S.ping(sd0 + 84) * 0.5, at + 0.9, 0.3)
             if b.get("stamp"):   # sello que cae: silbido corto y golpe seco
                 place(_fade(S.whoosh(sd0 + 60, 0.15)), at + 0.02, 0.3); place(S.hit(sd0 + 60), at + 0.31, 0.6)
             if b.get("rating"):
