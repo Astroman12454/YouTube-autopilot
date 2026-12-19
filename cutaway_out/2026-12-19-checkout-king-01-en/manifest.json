@@ -1,0 +1,60 @@
+{
+  "episode_id": "2026-12-19-checkout-king-01-en",
+  "title": "I Accidentally Became The Grocery King",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.983,
+  "duration_s": 17.97,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 6.5
+    },
+    {
+      "id": "s2",
+      "start_s": 6.5,
+      "seconds": 5.53
+    },
+    {
+      "id": "s3",
+      "start_s": 12.03,
+      "seconds": 5.93
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "I Accidentally Became The Grocery King",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 2.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 76.8,
+      "local_moving_pct": 76.8,
+      "dead_pct": 23.2,
+      "longest_dead_s": 0.07,
+      "moving_area_pct": 15.7,
+      "composition_change_s": 3.59,
+      "hard_cuts": 3
+    },
+    "duration_s": 17.97,
+    "lufs": -14.3,
+    "size_mb": 11.4
+  },
+  "audio_sync": {
+    "cuts": 2,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 52
+  }
+}
