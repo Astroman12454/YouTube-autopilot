@@ -126,7 +126,9 @@ def publish_one(p, a, rel, video_url, ids, key, due_at, cover_s=None):
     """Una red. YouTube: Buffer primero y, si falla (límite diario, error), subida directa (--youtube-via auto).
     Portada (14-12-2026): el fotograma con el título en grande. Si Buffer la rechazara, se publica igual SIN portada:
     la portada nunca puede impedir que el vídeo salga."""
-    if p == "youtube" and (a.youtube_via == "direct" or (a.youtube_via == "auto" and due_at and buffer_youtube_busy(due_at, a.episode_id))):
+    # 19-12-2026 (ORYNAX 18:00 perdió YouTube): sin secretos de subida directa, «ocupado» no manda a directo: se intenta con Buffer
+    if p == "youtube" and (a.youtube_via == "direct" or (a.youtube_via == "auto" and due_at and youtube_upload.configured()
+                                                         and buffer_youtube_busy(due_at, a.episode_id))):
         return direct_youtube(a, rel, due_at)
     kw = dict(save_to_draft=a.mode == "draft", share_now=a.mode == "now", due_at=due_at, category=str(rel["youtube"].get("category", "27")))
     thumb = dict(thumb_ms=None if cover_s is None else round(float(cover_s) * 1000), thumb_url=cover_url(video_url, cover_s))

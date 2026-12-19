@@ -10,6 +10,16 @@ CH = {"humor": {"slots": ["19:00", "21:30", "00:00"]}}
 MAD = T.MADRID
 
 
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def _sin_tendencias_reales(monkeypatch):
+    """Las premisas de tendencias del repo (las deja un bot cada día) no deben colarse en estas pruebas."""
+    from cutaway.engine import trends
+    monkeypatch.setattr(trends, "recent", lambda *a, **k: [])
+
+
 def _now(h, m=0, d=15):
     return datetime(2026, 12, d, h, m, tzinfo=MAD)
 

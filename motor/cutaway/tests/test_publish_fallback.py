@@ -62,3 +62,14 @@ def test_buffer_youtube_one_per_day(tmp_path):
     assert mp.buffer_youtube_busy("2026-12-18T23:00:00Z", "b", f)
     assert not mp.buffer_youtube_busy("2026-12-19T19:00:00Z", "b", f)
     assert not mp.buffer_youtube_busy("2026-12-18T23:00:00Z", "a", f)
+
+
+def test_busy_without_direct_secrets_still_tries_buffer(monkeypatch):
+    """19-12-2026: ORYNAX (sin secretos YT_OAUTH) perdió YouTube porque «ocupado» mandaba a la subida directa."""
+    monkeypatch.setattr(mp, "video_post_query", lambda *a, **k: "q")
+    monkeypatch.setattr(mp, "graphql", lambda q, key: "post-1")
+    monkeypatch.setattr(mp, "buffer_youtube_busy", lambda *a, **k: True)
+    monkeypatch.setattr(yu, "configured", lambda: False)
+    a = _args(mode="later"); a.episode_id = "x"
+    r = mp.publish_one("youtube", a, REL, "https://cdn/x.mp4", {"youtube": "id"}, "k", "2026-12-19T17:00:00Z")
+    assert r["ok"] and r["via"] == "buffer" and r["post_id"] == "post-1"
