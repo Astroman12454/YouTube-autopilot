@@ -1,0 +1,252 @@
+{
+ "episode_id": "2026-12-19-checkout-king-01-en",
+ "title": "I Accidentally Became The Grocery King",
+ "style": "cutaway",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "lane": "test",
+ "test_slot": "2026-12-19T13:00:00+01:00",
+ "music": "dread",
+ "format": "humor",
+ "upgrades": [
+  "pop_words"
+ ],
+ "captions_style": "word",
+ "frame": "rec",
+ "loop": true,
+ "experiment": "List promise, escalation joke, face cam reaction, game HUD graphics, loop ending.",
+ "exp": {
+  "opening": "list_promise",
+  "format": "story",
+  "ending": "loop",
+  "fact": "none",
+  "length": "medium",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "dread",
+  "topic": "alt_life",
+  "title": "i_statement",
+  "cast": "solo",
+  "upgrade": "pop_words",
+  "camera": "closeup",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "word",
+  "mix": "loud",
+  "places": "few"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "metadata": {
+  "youtube_title": "I Accidentally Became The Grocery King",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "3 ways your self-checkout hates Rocco. First, he scans a lemon. The machine scans his soul and demands tax for third grade.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "3 WAYS IT",
+      "hi": "HATES YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "mood": "confused",
+        "x": 0.5
+       },
+       {
+        "type": "mission",
+        "text": "MISSION: BUY LEMON"
+       }
+      ],
+      "bg": "toon_checkout",
+      "hi_tone": "red"
+     },
+     {
+      "head": "FIRST:",
+      "hi": "SCAN LEMON",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_checkout",
+      "cam": "orbit",
+      "on": "lemon"
+     },
+     {
+      "head": "SCANNING",
+      "hi": "SOUL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "mood": "shock",
+        "x": 0.5
+       },
+       {
+        "type": "scan",
+        "text": "SOUL DETECTED",
+        "x": 0.5,
+        "y": 0.3,
+        "w": 300,
+        "h": 500,
+        "color": "red"
+       }
+      ],
+      "bg": "toon_checkout",
+      "cam": "face",
+      "on": "soul"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Second, Rocco scans five onions. The screen calls SWAT, and six tactical officers drop right onto his cart.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_checkout",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ITEM:",
+      "hi": "5 ONIONS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_checkout",
+      "cam": "track",
+      "hi_tone": "red",
+      "on": "onions"
+     },
+     {
+      "head": "FINAL BOSS",
+      "hi": "REGISTER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "mood": "scared",
+        "x": 0.5
+       },
+       {
+        "type": "boss",
+        "name": "REGISTER",
+        "sub": "FINAL BOSS",
+        "hp": 1,
+        "drain": 0.8
+       }
+      ],
+      "bg": "toon_checkout",
+      "cam": "whip",
+      "on": "SWAT"
+     },
+     {
+      "head": "SWAT",
+      "hi": "DEPLOYED",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "mood": "panic",
+       "x": 0.5
+      },
+      "bg": "toon_checkout",
+      "cam": "spin",
+      "on": "cart"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Finally, SWAT arrests the lemon and crowns Rocco king of aisle four. He lives in cereal now, and that's why",
+   "framing": true,
+   "pace": "slow",
+   "reveal": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_grocery",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "LEMON",
+      "hi": "ARRESTED",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_grocery",
+      "cam": "face",
+      "hi_tone": "red",
+      "on": "lemon"
+     },
+     {
+      "head": "AISLE 4",
+      "hi": "KING",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.5,
+       "prop": "trophy"
+      },
+      "bg": "toon_grocery",
+      "cam": "crane",
+      "on": "four"
+     },
+     {
+      "head": "CEREAL",
+      "hi": "FOREVER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "happy",
+       "mood": "love",
+       "x": 0.5
+      },
+      "bg": "toon_grocery",
+      "cam": "dutch",
+      "on": "why"
+     }
+    ]
+   }
+  }
+ ],
+ "written_by": "gemini/gemini-3.5-flash",
+ "prueba": true,
+ "idea": {
+  "key": "orynax/2026-12-15.json#9",
+  "title": "Assemble This Chair in 4 Easy Years"
+ }
+}
