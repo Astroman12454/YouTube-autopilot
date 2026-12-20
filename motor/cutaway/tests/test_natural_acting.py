@@ -51,3 +51,27 @@ def test_old_metronome_loops_are_gone():
     assert "talkGesture(p.bt, seed," in TOON and "headNod(p.bt, seed," in TOON
     assert "const sd = seedOf(p0.fx, t0 - p0.bt), t = warp(t0, sd), k = swell(t0, sd);" in TOON   # bucles con ritmo y fuerza que cambian
     assert "danceArms(t, sd)" in TOON
+    assert "0.15 * Math.sin(t * 0.7)" not in TOON                     # el cuerpo ya no gira como un péndulo
+    kit = (SRC / "KitSets.ts").read_text(encoding="utf-8")
+    assert "const t = t0 + 1.4 * noise(t0 * 0.17, ph * 31)" in kit and "Math.sin(t * 0.9 + ph * 3)" not in kit   # figurantes sin metrónomo
+
+
+def test_face_follows_meaningful_gesture_without_moving_the_crowd():
+    r = _run_ts("""
+const c: [number, string][] = [[1.0, "big"], [2.5, "ask"]];
+console.log(JSON.stringify({ a: cueMood(1.05, c, "smug"), b: cueMood(2.6, c, "smug"), before: cueMood(0.2, [[0.3, "big"]], "smug"),
+  far: cueMood(1.9, c, "smug"), keep: cueMood(1.05, c, "cry"), none: cueMood(1.05, undefined, "happy") }));
+""")
+    assert r == {"a": "shock", "b": "confused", "before": "smug", "far": "smug", "keep": "cry", "none": "happy"}
+    assert "drawEyes(c, eyes, faceOf(p), t, open)" in TOON and "moodBody(faceOf(p).mood, t, head, torso);" in TOON
+    assert "ema.update(insert ? undefined : String(hero.mood)" in TOON   # el símbolo y el público siguen con el mood del beat
+
+
+def test_listener_nods_on_the_speakers_beats():
+    r = _run_ts("""
+const L: [number, string][] = [[1.0, "count"]];
+console.log(JSON.stringify({ before: listenNod(0.9, L), during: listenNod(1.35, L), after: listenNod(2.0, L), none: listenNod(1.35, undefined) }));
+""")
+    assert r["before"] == 0 and r["during"] > 0.05 and r["after"] == 0 and r["none"] == 0
+    info = (SRC / "InfoScene.tsx").read_text(encoding="utf-8")
+    assert "listen: hero?.cues" in info and "if (open < 0.05) head.rotation.x += listenNod(p.bt, p.listen);" in TOON

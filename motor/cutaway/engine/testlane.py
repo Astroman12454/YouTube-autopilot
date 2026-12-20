@@ -334,8 +334,52 @@ Corta en cada sospecha, cada 4–5 palabras (~1,3 s). Respeta las opciones de c�
     return guide
 
 
+def pick_viral(slot: datetime) -> tuple[str, dict] | None:
+    """Recrear virales en las pruebas (Luis, 20-12-2026: «vamos a intentar recrear vídeos virales para que aprendas a hacerlos»):
+    una de cada dos pruebas copia la construcción de una ficha de ideas/virales/ que ningún episodio haya usado aún (primero las
+    de la semana). Devuelve (ruta relativa de la ficha .md, datos) o None."""
+    try:   # la 1.ª y la 3.ª prueba del día recrean, la 2.ª no (Earl 14:00 y 18:00)
+        idx = [x.strftime("%H:%M") for x in slots(slot.date())].index(slot.strftime("%H:%M"))
+    except (ValueError, Exception):   # noqa: BLE001
+        idx = slot.hour
+    if idx % 2:
+        return None
+    root = Path(__file__).resolve().parents[2]
+    vdir = root / "ideas" / "virales"
+    if not vdir.is_dir():
+        return None
+    used = set()
+    for f in EP_DIR.glob("*.json"):
+        try:
+            r = json.loads(f.read_text(encoding="utf-8")).get("viral_ref")
+        except (OSError, ValueError, AttributeError):
+            continue
+        if r:
+            used.add(Path(str(r)).stem)
+    cands = sorted(vdir.glob("*.json"), key=lambda p: ("semana" not in p.name, p.name), reverse=False)
+    for j in cands:
+        if j.stem in used or not (vdir / f"{j.stem}.md").exists():
+            continue
+        try:
+            d = json.loads(j.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if d.get("shots"):
+            return f"ideas/virales/{j.stem}.md", d
+    return None
+
+
+def _viral_txt(ref: str, d: dict) -> str:
+    keep = {k: d.get(k) for k in ("title", "duration_s", "hook", "structure", "pacing", "recipe")}
+    keep["shots"] = [{k: s.get(k) for k in ("t0", "t1", "shot", "camera", "action", "words")} for s in (d.get("shots") or [])[:40]]
+    return (f"RECREA LA CONSTRUCCIÓN DE ESTE VÍDEO VIRAL (ficha {ref}): misma duración (±10 %), mismo número de planos con sus tiempos "
+            "(un beat por plano), mismo tipo de plano y cámara, mismo gancho en los 3 primeros segundos, misma escalada, giro y final, mismas "
+            "palabras por segundo. NO copies su historia, frases, chistes, personajes ni nombres: historia NUESTRA de sátira de EE. UU. "
+            f"Pon \"viral_ref\": \"{ref}\" en el episodio y en experiment «recreación de …».\n" + json.dumps(keep, ensure_ascii=False))
+
+
 def build_prompt(slot: datetime, plan: dict, errors: list[str] | None = None, prev: str | None = None,
-                 idea: dict | None = None, *, fixing: bool = False) -> str:
+                 idea: dict | None = None, *, fixing: bool = False, viral: tuple[str, dict] | None = None) -> str:
     from . import experiments, release_rules, validate
     ch = channel()
     hum = ch.get("humor") or {}
@@ -360,6 +404,8 @@ def build_prompt(slot: datetime, plan: dict, errors: list[str] | None = None, pr
     elif idea:
         idea_txt = ("Usa esta idea de la nave. Conserva la premisa, traduce cold_open en un gesto visible y prueba primero "
                     "sus sets si aparecen en la lista. Adapta los beats al plan. " + json.dumps(idea, ensure_ascii=False))
+    if viral and not fixing:
+        idea_txt += "\n" + _viral_txt(*viral)
     base = f"""Escribe un Short cómico de prueba para TikTok e Instagram de «{ch.get('brand')}» en inglés de EE. UU.
 El único protagonista es {narrator}. Usa el slot de protagonista del ejemplo con look "3d".
 {"Puedes usar extras aprobados." if hum.get("caricatures_approved") else "No uses extras."}
@@ -596,10 +642,13 @@ def write(slot: datetime) -> Path:
     else:
         idea = pick_idea()
         print("idea:", (idea or {}).get("key") or "la elige la IA", (idea or {}).get("title") or "")
+    viral = None if fx else pick_viral(slot)
+    if viral:
+        print("recrea el viral:", viral[0])
     errors, prev, log = None, None, []
     for i in range(MAX_TRIES):
         try:
-            txt, model, _ = ask(fix_prompt(slot, plan, fx, errors, prev) if fx else build_prompt(slot, plan, errors, prev, idea), timeout=400)
+            txt, model, _ = ask(fix_prompt(slot, plan, fx, errors, prev) if fx else build_prompt(slot, plan, errors, prev, idea, viral=viral), timeout=400)
         except RuntimeError as e:   # todas las IAs sin cuota: se reintenta en el siguiente cron
             raise SystemExit(f"IAs gratuitas sin respuesta: {e}")
         prev = txt
@@ -613,6 +662,8 @@ def write(slot: datetime) -> Path:
             ep["prueba"] = True   # Luis: se comparan aparte de los vídeos de verdad
             if idea:
                 ep["idea"] = {"key": idea["key"], "title": idea["title"]}
+            if viral:
+                ep["viral_ref"] = viral[0]   # manda la ficha elegida (y el validador mide palabras y planos frente a ella)
             if fx:
                 ep["fixes"] = fx["episode"]   # arreglo automático de este episodio rechazado
             autofix(ep, rel)

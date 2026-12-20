@@ -19,7 +19,26 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "ideas" / "virales"
 QUERIES = ["what if animation shorts", "funny 3d animation story", "pov animation funny", "animated story shorts funny",
            "cartoon story shorts america", "storytime animation shorts"]
-MAX_S = 180
+MAX_S = 75   # 20-12-2026: los de 90–120 s no salían analizados (ficha demasiado larga) y nuestros vídeos duran 30–60 s
+# Personajes y series protegidos: su estructura se podría copiar, pero un Short de fan arrastra su dibujo y su gancho (20-12-2026: «TADC»)
+IP_WORDS = ("tadc", "digital circus", "mario", "sonic", "pokemon", "pokémon", "minecraft", "fnaf", "skibidi", "spongebob", "disney",
+            "marvel", "pixar", "naruto", "anime", "bluey", "peppa", "sprunki", "poppy playtime")
+
+
+def english(sn: dict) -> bool:
+    """Para público de EE. UU.: audio o idioma en inglés; si el vídeo no lo dice, el título casi todo en letras latinas sin acentos
+    raros y con palabras inglesas comunes (20-12-2026: salían vídeos en hindi e indonesio)."""
+    lang = (sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or "").lower()
+    # 20-12-2026: un Short en hindi venía marcado «en»: palabras típicas de hindi/urdu e indonesio lo descartan igual
+    foreign = {"ki", "ka", "ke", "ne", "hai", "bhai", "aur", "nahi", "kya", "yang", "dan", "nya", "kok", "udah", "juga", "begitu", "kalo", "sih"}
+    if foreign & set(re.sub(r"[^\w\s']", " ", sn.get("title", "").lower()).split()):
+        return False
+    if lang:
+        return lang.startswith("en")
+    t = re.sub(r"#\w+|[^\w\s']", " ", sn.get("title", "")).lower()
+    words = t.split()
+    common = {"the", "you", "a", "if", "what", "when", "my", "your", "i", "to", "of", "in", "is", "and", "pov", "how", "this", "for", "with", "his", "her"}
+    return bool(words) and all(w.isascii() for w in words) and sum(w in common for w in words) >= 1
 
 
 def _iso_s(d: str) -> int:
@@ -64,7 +83,8 @@ def rank(items: list[dict], now: dt.datetime, min_views: int, known: set[str]) -
         views = int((it.get("statistics") or {}).get("viewCount", 0))
         pub = dt.datetime.fromisoformat(it["snippet"]["publishedAt"].replace("Z", "+00:00"))
         days = max(1.0, (now - pub).total_seconds() / 86400)
-        if secs > MAX_S or views < min_views:
+        title = it["snippet"]["title"].lower()
+        if secs > MAX_S or views < min_views or not english(it["snippet"]) or any(w in title for w in IP_WORDS):
             continue
         out.append({"id": vid, "title": it["snippet"]["title"], "channel": it["snippet"].get("channelTitle", ""), "views": views,
                     "per_day": round(views / days), "seconds": secs, "url": f"https://www.youtube.com/shorts/{vid}"})
@@ -88,7 +108,7 @@ def find(n: int, days: int, min_views: int) -> list[dict]:
     ids: list[str] = []
     for q in QUERIES:   # search.list cuesta 100 unidades de las 10.000 diarias: 6 búsquedas a la semana
         r = _api("search", {"part": "id", "type": "video", "videoDuration": "short", "order": "viewCount", "q": q,
-                            "publishedAfter": after, "maxResults": 15, "regionCode": "US", "relevanceLanguage": "en"}, tok)
+                            "publishedAfter": after, "maxResults": 25, "regionCode": "US", "relevanceLanguage": "en"}, tok)
         ids += [x["id"]["videoId"] for x in r.get("items", []) if x.get("id", {}).get("videoId")]
     ids = list(dict.fromkeys(ids))
     items = []
@@ -116,7 +136,7 @@ def main(argv: list[str] | None = None) -> int:
             try:
                 ficha = viral.analizar(x["url"], f"semana-{i}", today).name
             except Exception as ex:   # noqa: BLE001 — uno que falle no para los demás
-                ficha = f"(no se pudo analizar: {type(ex).__name__})"
+                ficha = f"(no se pudo analizar: {str(ex)[:120]})"
         lines.append(f"| [{x['title'][:60]}]({x['url']}) | {x['channel'][:30]} | {x['views']:,} | {x['per_day']:,} | {x['seconds']} s | {ficha} |")
         print(x["url"], x["views"], x["per_day"], ficha)
     if not a.dry:

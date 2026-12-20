@@ -17,6 +17,7 @@ import { clayFigure } from "./ClayFigures";
 import { dress } from "./Dressing";
 import { finishPlainRoom } from "./Ground";
 import { paintPlate } from "./Art";
+import { noise } from "./Natural";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type O = Record<string, any>;
@@ -563,12 +564,13 @@ export const PROPS: Record<string, PropFn> = {
     // `still: true` lo deja fijo (maniquíes, estatuas). Determinista: cada figura con su fase según su sitio.
     fitSize();
     if (!o.still && k.ups) { const ph = Math.abs(x * 3.7 + z * 1.3) % 6.28, sy0 = g.scale.y, talker = !o.phone && !act && rr(10) < 0.55;
-      const idle = (t: number) => { const k2 = Math.floor((t + ph) / 2.5), u = ((t + ph) % 2.5) / 2.5, e = u < 0.25 ? (u / 0.25) ** 2 * (3 - 2 * u / 0.25) : 1;
+      // 20-12-2026 (Luis: «naturalidad»): cada figurante cambia de mirada a su ritmo (tramos de ~1,5–3,5 s, no 2,5 s exactos)
+      const idle = (t0: number) => { const t = t0 + 1.4 * noise(t0 * 0.17, ph * 31), k2 = Math.floor((t + ph) / 2.5), u = ((t + ph) % 2.5) / 2.5, e = u < 0.25 ? (u / 0.25) ** 2 * (3 - 2 * u / 0.25) : 1;
         const turn = (a: number) => 0.22 * Math.sin(a * 12.9898 + ph * 7.1);   // a dónde mira en cada tramo
         g.rotation.y = ry + turn(k2 - 1) + (turn(k2) - turn(k2 - 1)) * e + 0.03 * Math.sin(t * 1.3 + ph);
         g.rotation.x = 0; g.scale.y = sy0 * (1 + 0.01 * Math.sin(t * 2.2 + ph));
         if (gesto) {   // uno de cada dos habla con las manos: sube el antebrazo y gesticula a ratos
-          const talk = Math.max(0, Math.sin(t * 0.9 + ph * 3)), on = talker ? talk * talk : 0;
+          const talk = Math.max(0, noise(t0 * 0.45, ph * 17) * 1.4), on = talker ? Math.min(1, talk * talk) : 0;   // la conversación va y viene sin ritmo fijo
           gesto.rotation.x = -on * (0.9 + 0.25 * Math.sin(t * 5.3 + ph)); gesto.rotation.z = on * (0.25 + 0.12 * Math.sin(t * 3.7 + ph));
           if (act === "drink" || act === "eat") {   // se lo lleva a la boca cada pocos segundos
             const u = ((t + ph) % 3.4) / 3.4, up = u < 0.15 ? u / 0.15 : u < 0.45 ? 1 : u < 0.6 ? 1 - (u - 0.45) / 0.15 : 0, e = up * up * (3 - 2 * up);

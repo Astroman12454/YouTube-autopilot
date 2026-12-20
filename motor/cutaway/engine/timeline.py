@@ -68,6 +68,8 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
     dress(ep, scenes)
     from . import gags
     gags.apply(ep, scenes, fps)   # gags de dibujos que pide la propia frase (19-12-2026)
+    from . import gestures
+    gestures.apply(ep, scenes, fps)   # gestos que entienden la frase (20-12-2026)
     from .transitions import choose
     choose(ep, scenes)   # transiciones del humor (19-12-2026)
     if ep.get("format") == "humor":

@@ -295,7 +295,8 @@ const person3d = (gr: Record<string, unknown>[], bt: number) => {
   return { fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? ({ drink: "water", eat: "burger", throw: "ball", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
     path: g.path as [number, number][] | undefined, dur: g.move_s as number | undefined, fixed: !!mv,
     take: g.take as string | undefined, hat: g.hat as string | undefined, think: g.think as string | undefined, ride: g.ride as string | undefined, sign: g.sign as string | undefined,
-    pov: !!g.pov, sides: g.sides as { left: string; right: string; talk?: string } | undefined, glance: g.glance as string | undefined };
+    pov: !!g.pov, sides: g.sides as { left: string; right: string; talk?: string } | undefined, glance: g.glance as string | undefined,
+    cues: g.cues as [number, string][] | undefined, listen: g.listen as [number, string][] | undefined, pauses: g.pauses as number[] | undefined };   // gestos que entienden la frase (gestures.py, 20-12-2026)
 };
 // personaje secundario (cast: secondary, 14-12-2026): gráfico mascota con who "secondary", siempre en 3D
 export const CAST2 = ["secondary", "dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma", "mocker"];   // + reparto nuevo 19-12-2026, burlón 20-12-2026   // familia y mascotas: 18-12-2026
@@ -311,7 +312,7 @@ const person3d2 = (gr: Record<string, unknown>[], bt: number) => {
   // con una reacción extrema del protagonista (take) el acompañante reacciona a eso antes que a la pose (19-12-2026)
   const tk = hero?.take ? String(hero.take) : "";
   const r = tk ? (REACT_TAKE[tk] ?? ["recoil", "shock"]) : REACT[String(hero?.pose ?? "")];
-  return person3d(gr.filter((x) => CAST2.includes(String(x.who))).map((x) => ({ ...x, who: "earl", look: "3d",
+  return person3d(gr.filter((x) => CAST2.includes(String(x.who))).map((x) => ({ ...x, who: "earl", look: "3d", listen: hero?.cues,   // asiente en los golpes de la frase del protagonista
     ...(x.pose === undefined && r ? { pose: r[0], mood: x.mood ?? r[1] } : {}) })), x0(gr, bt));
 };
 const REACT_TAKE: Record<string, [string, string]> = { heart_eyes: ["facepalm", "disgust"], money_eyes: ["shrug", "smug"], steam: ["recoil", "scared"],

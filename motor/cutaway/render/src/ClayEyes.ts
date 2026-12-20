@@ -5,7 +5,7 @@ type Eyes = {
   x: number; y: number; rx: number; ry: number;
   iris: string; brow: string; thickness: number;
 };
-type Cue = { pose: string; mood: string; bt: number; fx: number; glance?: string };
+type Cue = { pose: string; mood: string; bt: number; fx: number; glance?: string; pauses?: number[] };
 
 /** Levanta dos casquetes en la misma superficie UV que ya sigue la cabeza.
  * Solo al construirla. La nariz, la boca y los límites de la cara quedan intactos. */
@@ -70,7 +70,10 @@ export function gaze({ pose, mood, bt, fx }: Cue, t: number) {
   // Cierre rápido y reapertura más suave. Proteger tanto la portada como la reacción al corte.
   // Parpadeo como en los Shorts de dibujos virales (estudio de 20 vídeos, claude-shorts-skills, 18-12-2026): cada 0,5–2,3 s,
   // 4 fotogramas (medio, cerrado, cerrado, medio). Nunca en el primer segundo del plano (portada y reacción al corte).
-  const blink = blinkAt(t, fx) * ease((bt - 1.0) / 0.06);
+  // 20-12-2026 (Luis: «naturalidad»): además, un parpadeo justo al acabar cada frase, como hace la gente en las pausas (gestures.py)
+  const ps = (arguments[0] as Cue).pauses;
+  const atPause = ps?.some((s) => { const f = Math.floor((bt - s - 0.05) * 30); return f >= 0 && f < 4; }) ? 1 : 0;
+  const blink = Math.max(blinkAt(t, fx), atPause) * ease((bt - 1.0) / 0.06);
   const reaction = 1 - ease(bt / 0.34);
   // Mirada viva (19-12-2026): el motor le dice a dónde mirar (al otro personaje, a lo que cae, a cámara en el remate)
   const g = (arguments[0] as Cue).glance;

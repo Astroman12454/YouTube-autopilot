@@ -50,9 +50,10 @@ export function envelope(u: number) {
   const a = (u - 0.6) / 0.4; return 1 - a * a * (3 - 2 * a);
 }
 /** Lo que el gesto al hablar suma a los brazos en el tiempo `bt` del beat. `talk` = cuánto habla ahora (0–1). */
-export function talkGesture(bt: number, seed: number, talk: number): Arms {
+export function talkGesture(bt: number, seed: number, talk: number, cues?: [number, string][]): Arms {
   const r: Arms = [0, 0, 0, 0, 0, 0]; if (talk <= 0.02) return r;
   for (const h of hits(bt, seed)) {
+    if (nearCue(h.at, cues)) continue;
     const e = envelope((bt - h.at) / h.dur) * h.amp * Math.min(1, talk * 2.5 + 0.25), g = GESTURES[h.kind];
     for (let i = 0; i < 6; i++) r[i] += g[i] * e;
   }
@@ -74,4 +75,45 @@ export const swell = (t: number, seed: number) => 0.92 + 0.23 * noise(t * 0.6, s
 /** Deriva del reposo con ruido (sustituye a los senos de frecuencia fija). */
 export function idle(t: number, seed: number): Arms {
   return [2.8 * noise(t * 0.55, seed + 1), 4.5 * noise(t * 0.7, seed + 2), 2.8 * noise(t * 0.5, seed + 3), 4.5 * noise(t * 0.75, seed + 4), 0, 0];
+}
+
+/** Gestos con significado (gestures.py los marca en la palabra exacta): postura completa a la que van los brazos. */
+export const CUE_POSE: Record<string, Arms> = {
+  you: [12, 20, 96, 8, -4, 0],       // brazo estirado hacia delante: «tú»
+  count: [10, 15, 72, 122, -4, 0],   // antebrazo arriba con la mano a la altura de la cara: contar con los dedos
+  big: [118, 18, 118, 18, -8, 0],    // brazos muy abiertos: algo enorme
+  small: [32, 104, 32, 104, 6, 0],   // manos juntas delante: algo diminuto
+  me: [10, 15, 40, 126, 4, 0],       // mano al pecho
+  bad: [142, 136, 142, 136, 12, 0],  // manos a la cabeza: mala noticia
+  ask: [62, 112, 62, 112, 9, 0],     // palmas arriba: pregunta
+  stop: [10, 15, 88, 58, -4, 0],     // palma delante: «espera»
+};
+export const CUE_LEAD = 0.14, CUE_DUR = 0.95;
+/** Cuánto pesa ahora el gesto con significado (0–1) y hacia qué postura. Entra un poco antes de la palabra, como hace la gente. */
+export function cueArms(bt: number, cues?: [number, string][]): { e: number; to: Arms } | null {
+  if (!cues?.length) return null;
+  let best: { e: number; to: Arms } | null = null;
+  for (const [at, kind] of cues) { const to = CUE_POSE[kind]; if (!to) continue; const e = envelope((bt - at + CUE_LEAD) / CUE_DUR); if (e > (best?.e ?? 0)) best = { e, to }; }
+  return best;
+}
+/** ¿Hay un gesto con significado cerca de este instante? Entonces no se pone uno al azar encima. */
+export const nearCue = (t: number, cues?: [number, string][]) => !!cues?.some(([at]) => Math.abs(at - t) < 1.1);
+
+/** Cara que acompaña al gesto con significado (solo cara y lenguaje corporal; el `mood` del beat, que mueve al público, no cambia):
+ *  sorpresa con algo enorme, susto con una mala noticia, duda en la pregunta, chulería con «me/you» o algo diminuto. Corta (0,85 s),
+ *  nunca en el primer 0,4 s del beat (ahí salta el símbolo de la cara del beat) y no pisa caras fuertes (llorar, amor, malvado). */
+export const CUE_MOOD: Record<string, string> = { big: "shock", bad: "scared", ask: "confused", stop: "shock", small: "smug", me: "smug", you: "smug" };
+const KEEP_MOOD = ["cry", "love", "evil", "sad"];
+export function cueMood(bt: number, cues: [number, string][] | undefined, base: string) {
+  if (!cues?.length || bt < 0.4 || KEEP_MOOD.includes(base)) return base;
+  for (const [at, kind] of cues) if (CUE_MOOD[kind] && bt >= at - 0.1 && bt <= at + 0.75) return CUE_MOOD[kind];
+  return base;
+}
+
+/** El que escucha asiente en los golpes de la frase del otro (sus gestos con significado), con un pelo de retraso. Radianes. */
+export function listenNod(bt: number, listen?: [number, string][]) {
+  if (!listen?.length) return 0;
+  let n = 0;
+  for (const [at] of listen) { const u = (bt - at - 0.12) / 0.45; if (u > 0 && u < 1) n += Math.sin(u * Math.PI) * 0.08; }
+  return n;
 }
