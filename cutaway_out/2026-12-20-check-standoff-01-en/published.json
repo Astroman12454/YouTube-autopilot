@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-20-check-standoff-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b284bc40a2e7b2b429be3a5",
+      "cover_s": 2.57
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b284bc51ade8fa540c6197c",
+      "cover_s": 2.57
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b284bc5e5e3a1422b2b76db",
+      "cover_s": 2.57
+    }
+  },
+  "due_at": "2026-12-20T21:58:25.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797802946/mayday/episodes/2026-12-20-check-standoff-01-en/bbe32fad45471241713f.mp4"
+}
