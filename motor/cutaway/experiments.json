@@ -398,6 +398,11 @@
       "ready": false,
       "since": "2026-12-20",
       "how": "Acabado de dibujos animados: contorno de tinta, sombras en 3 tonos planos y color más vivo. NORMA desde el 20-12-2026 (aprobado por Luis): el motor lo pone siempre en el humor 3D (validate.hook_upgrades); no se elige como experimento."
+    },
+    "tight_frame": {
+      "ready": false,
+      "since": "2026-12-20",
+      "how": "Plano un 19 % más cerrado en el 3D: el protagonista pasa de ~1/3 a ~0,39 del alto y queda menos suelo vacío. Cambia la norma de tamaño del personaje: NO usar hasta que Luis lo apruebe."
     }
    }
   },

@@ -47,3 +47,14 @@ def test_fine_detail_is_restored_before_the_background_blur():
     # el 3D se dibuja al 75 % y se amplía: se devuelve el detalle fino, acotado (sin halos) y antes del desenfoque de fondo
     assert "vec4 c = dof(crisp(fxaa()));" in TOON
     assert "clamp(C(vec2(0.)).rgb - m, -0.09, 0.09) * 0.65" in TOON
+
+
+def test_tight_frame_is_only_behind_its_name_until_luis_approves():
+    import json
+    root = Path(__file__).parents[1]
+    assert 'c.fov = d.fov * (has("tight_frame") ? 0.84 : 1)' in TOON
+    assert "tight_frame" in json.loads((root / "spec.json").read_text())["upgrades"]
+    opt = json.loads((root / "experiments.json").read_text())["dims"]["upgrade"]["options"]["tight_frame"]
+    assert opt["ready"] is False                                   # cambia la norma de tamaño: decide Luis
+    ep = {"format": "humor", "upgrades": [], "scenes": [{"narration": "word " * 30, "visual": {"bg": "toon_office"}}]}
+    assert "tight_frame" not in validate.hook_upgrades(ep)          # el motor nunca lo pone solo

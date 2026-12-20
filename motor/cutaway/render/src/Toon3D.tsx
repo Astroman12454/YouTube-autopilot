@@ -289,7 +289,9 @@ const camDef = (name: string) => CAMS[toonBase(name)] ?? CAMS.toon_suburb;
 const SHOTS: [number, number, number][] = [[0, 0, 0], [3.2, 1.0, 0], [-3.2, -1.0, 0], [1.6, 0.4, -0.5]];
 function poseCamera(c: THREE.PerspectiveCamera, d: CamDef, t: number, dy = 0, shot = 0) {
   const SH = d.shots ?? SHOTS, [sx, lx, sy] = SH[((shot % SH.length) + SH.length) % SH.length];
-  c.fov = d.fov; c.aspect = W / H; c.near = 0.1; c.far = 400;
+  // tight_frame (en prueba, 20-12-2026; pendiente de Luis): plano un 19 % más cerrado. El personaje pasa de ~1/3 a ~0,39 del alto y queda
+  // menos suelo vacío bajo los pies; la cabeza no sube (sigue bajo el titular). Cambia la norma de tamaño: solo con su nombre.
+  c.fov = d.fov * (has("tight_frame") ? 0.84 : 1); c.aspect = W / H; c.near = 0.1; c.far = 400;
   c.position.set(d.pos[0] + sx + (d.orbit ?? 2.2) * 0.5 * Math.sin(t * 0.35), Math.max(0.6, d.pos[1] + dy + sy) + 0.15 * Math.sin(t * 0.5), d.pos[2] - 1.2 * Math.min(1, t / 5));
   c.lookAt(new THREE.Vector3(d.look[0] + lx, d.look[1] + dy + sy * 0.5, d.look[2])); c.updateProjectionMatrix(); c.updateMatrixWorld();
 }
