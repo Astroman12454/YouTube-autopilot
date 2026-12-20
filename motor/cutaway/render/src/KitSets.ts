@@ -742,6 +742,20 @@ export const PROPS: Record<string, PropFn> = {
   pedestal(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pedestal"); k.box(0.6, 1.0, 0.6, 0xf2f0ea, 0, 0.5, 0, 0.03, g); const it = o.item ?? "vase";
     if (it === "vase") { k.cyl(0.1, 0.16, 0.35, 0x3a6ad6, 0, 1.18, 0, g, 16); k.cyl(0.06, 0.1, 0.12, 0x3a6ad6, 0, 1.4, 0, g, 16); } else if (it === "bust") { k.box(0.3, 0.2, 0.2, 0xd8d4cc, 0, 1.1, 0, 0.05, g); k.ball(0.14, 0xd8d4cc, 0, 1.36, 0, g); } else k.ball(0.22, 0xffd23a, 0, 1.22, 0, g);
     if (o.text) A.label(k, [o.text], 0.5, 0.14, "#f2f0ea", "#1d1d22", x + Math.sin(ry) * 0.31, 0.75, z + Math.cos(ry) * 0.31, ry); },
+  // ---- «el botón prohibido» (recreación viral 20-12-2026): pedestal con campana de cristal y botón rojo que brilla, escalera y muro alto con anillo en el cielo
+  red_button(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pedestal"); const s = o.s ?? 1;
+    k.cyl(0.5 * s, 0.58 * s, 0.9 * s, 0xb8b4aa, 0, 0.45 * s, 0, g, 24); k.cyl(0.58 * s, 0.58 * s, 0.08 * s, 0x8a867c, 0, 0.94 * s, 0, g, 24);
+    const btn = k.cyl(0.24 * s, 0.27 * s, 0.14 * s, 0xd6262e, 0, 1.05 * s, 0, g, 20); glow(A, btn, 0xff2a2a, 0.9);
+    const dome = new A.THREE.Mesh(new A.THREE.SphereGeometry(0.42 * s, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), new A.THREE.MeshStandardMaterial({ color: 0xdff4ff, transparent: true, opacity: 0.28, roughness: 0.1 }));
+    dome.position.y = 0.98 * s; g.add(dome);
+    A.label(k, [o.text ?? "DO NOT PRESS"], 0.9 * s, 0.18 * s, "#d6262e", "#ffffff", x + Math.sin(ry) * 0.6 * s, 0.62 * s, z + Math.cos(ry) * 0.6 * s, ry);
+    k.ups.push((t: number) => { if (btn.material && "emissiveIntensity" in btn.material) btn.material.emissiveIntensity = 0.6 + 0.3 * Math.sin(t * 3); }); },
+  wall_ladder(A, k, x, z, ry, o) { const h = o.h ?? 6, g = G(k, x, z, ry, "wallunit"); [-0.25, 0.25].forEach((xx) => k.box(0.06, h, 0.06, 0xc8a050, xx, h / 2, 0, 0.01, g));
+    for (let i = 0; i < Math.floor(h / 0.3); i++) k.box(0.5, 0.04, 0.05, 0xc8a050, 0, 0.3 + i * 0.3, 0, 0.01, g); },
+  tall_wall(A, k, x, z, ry, o) { const w = o.w ?? 30, h = o.h ?? 12, g = G(k, x, z, ry, "wallunit"); k.box(w, h, 1.2, C(o, "c", 0x8a8e96), 0, h / 2, 0, 0.05, g);
+    for (let r = 1; r < Math.floor(h / 1.5); r++) k.box(w, 0.05, 1.24, 0x6a6e76, 0, r * 1.5, 0, 0.01, g); k.box(w + 0.4, 0.4, 1.6, 0x6a6e76, 0, h + 0.2, 0, 0.03, g); },
+  sky_ring(A, k, x, z, ry, o) { const g = k.group(x, o.y ?? 26, z); g.userData.air = true; g.rotation.y = ry; const m = new A.THREE.Mesh(new A.THREE.TorusGeometry(o.r ?? 16, 0.9, 10, 64), A.T(0xffe08a, 0.95)); m.rotation.x = Math.PI / 2 - 0.35; g.add(m);
+    k.ups.push((t: number) => { m.rotation.z = t * 0.05; if (m.material && "emissiveIntensity" in m.material) m.material.emissiveIntensity = 0.55 + 0.35 * Math.sin(t * 0.9); }); },
   teller(A, k, x, z, ry, o) { const w = o.w ?? 4.0; const g = G(k, x, z, ry, "counter"); k.box(w, 1.1, 0.7, C(o, "c", 0x6a3a1e), 0, 0.55, 0, 0.04, g); k.box(w + 0.1, 0.06, 0.8, 0xe8e2d6, 0, 1.13, 0, 0.02, g);
     const gl = k.box(w, 0.9, 0.03, 0xdff4ff, 0, 1.62, -0.1, 0.01, g); gl.material = A.T(0xdff4ff, 0.2); for (let i = 0; i <= Math.round(w / 1.3); i++) k.box(0.06, 0.9, 0.06, 0xd8a838, -w / 2 + i * w / Math.round(w / 1.3), 1.62, -0.1, 0.01, g); },
   po_boxes(A, k, x, z, ry, o) { const w = o.w ?? 3.0; const g = G(k, x, z, ry, "wallunit"); k.box(w, 2.0, 0.3, 0xb8a888, 0, 1.0, 0, 0.02, g); for (let r = 0; r < 8; r++) for (let i = 0; i < Math.floor(w / 0.3); i++) { const xx = -w / 2 + 0.18 + i * 0.3; k.box(0.26, 0.2, 0.02, 0xd8b060, xx, 0.25 + r * 0.23, 0.16, 0.01, g); k.ball(0.015, 0x3a2a14, xx + 0.08, 0.25 + r * 0.23, 0.175, g); } void o; },

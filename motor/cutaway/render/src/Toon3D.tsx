@@ -11,6 +11,7 @@ import { buildParticles, type Burst } from "./Particles";
 import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { groundMaterial } from "./Ground";
 import { paintPlate } from "./Art";
+import { hash, headNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
 import { buildAtmos } from "./Atmos";
 import { buildParty } from "./Party";
 import { avoid, buildDoor, buildSeat, type DoorKind } from "./Actions3D";
@@ -2748,19 +2749,21 @@ export function rigFor(p: { pose: string; bt: number; from?: string }, t: number
  *  de la voz (sube con cada sílaba fuerte, como los presentadores de dibujos). */
 export function alive(r: [number, number, number, number, number, number], p: { pose: string; bt: number; fx?: number }, t: number, open: number) {
   if (BIG_POSES.includes(p.pose as never) || p.pose === "run" || p.pose === "walk") return r;
-  const ph = (p.fx ?? 0.5) * 7, talky = ["talk", "point", "shrug", "plead", "stand", "think", "wave", "cross_arms"].includes(p.pose);
-  const beat = talky ? Math.min(1, open * 1.8) : 0;
-  const cyc = ((t + ph) % 2.3) / 2.3, pal = talky && p.pose !== "cross_arms" ? Math.max(0, Math.sin(Math.min(1, cyc / 0.35) * Math.PI)) * Math.min(1, open * 3 + 0.3) : 0;   // palmas abiertas al remarcar
-  return [r[0] + 2.5 * Math.sin(t * 1.3 + ph) + 26 * pal, r[1] + 4 * Math.sin(t * 1.7 + ph) + 8 * beat + 34 * pal, r[2] + 2.5 * Math.sin(t * 1.1 + ph + 1) + 22 * beat + 30 * pal,
-    r[3] + 4 * Math.sin(t * 1.9 + ph + 2) + 30 * beat + 40 * pal, r[4] + 4 * beat * Math.sin(t * 9) + 5 * pal, r[5]] as [number, number, number, number, number, number];
+  // 20-12-2026 (Luis: «que no repitan el mismo gesto»): gestos al hablar a intervalos irregulares y distintos cada vez (Natural.ts)
+  const seed = seedOf(p.fx, t - p.bt), talky = ["talk", "point", "shrug", "plead", "stand", "think", "wave", "cross_arms"].includes(p.pose);
+  const beat = talky ? Math.min(1, open * 1.8) : 0, id = idle(t, seed);
+  const g = talky && p.pose !== "cross_arms" ? talkGesture(p.bt, seed, 0.35 + 0.65 * Math.min(1, open * 3)) : [0, 0, 0, 0, 0, 0];
+  return [r[0] + id[0] + g[0], r[1] + id[1] + 8 * beat + g[1], r[2] + id[2] + 22 * beat + g[2],
+    r[3] + id[3] + 30 * beat + g[3], r[4] + 4 * beat * noise(t * 9, seed) + g[4], r[5]] as [number, number, number, number, number, number];
 }
 /** Cuerpo vivo: balanceo del peso de un pie a otro, cabeza que asiente al hablar y, al llegar andando, las piernas se asientan en vez de
  *  quedarse rectas de golpe. */
 export function settle(p: { pose: string; bt: number; fx?: number; from?: string }, t: number, open: number, body: THREE.Object3D, head: THREE.Object3D, L?: Leg, R?: Leg) {
   if (BIG_POSES.includes(p.pose as never) || p.pose === "run" || p.pose === "walk") return;
-  const ph = (p.fx ?? 0.5) * 5;
-  body.rotation.z += 0.018 * Math.sin(t * 0.9 + ph);
-  head.rotation.x += 0.07 * Math.min(1, open * 1.6) * (0.6 + 0.4 * Math.sin(t * 7.3));
+  const seed = seedOf(p.fx, t - p.bt);
+  body.rotation.z += 0.02 * noise(t * 0.6, seed + 40);   // el peso pasa de un pie a otro sin ritmo fijo
+  head.rotation.x += headNod(p.bt, seed, Math.min(1, open * 1.6));   // asiente en los golpes de la frase, no en bucle
+  head.rotation.z += headTilt(p.bt, seed);
   if (L && R && (p.from === "walk" || p.from === "run") && p.bt < 0.35) {
     const a = (1 - p.bt / 0.35) ** 2 * (p.from === "run" ? 0.5 : 0.3), s1 = Math.sin(p.bt * 14);
     L.hip.rotation.x += a * s1; R.hip.rotation.x -= a * s1; L.knee.rotation.x += Math.max(0, -s1) * a; R.knee.rotation.x += Math.max(0, s1) * a;
@@ -2773,11 +2776,13 @@ export function settle(p: { pose: string; bt: number; fx?: number; from?: string
 export function faceTurn(dx: number, dz: number) { const a = Math.atan2(dx, Math.max(0.6, Math.abs(dz))); return Math.max(-0.65, Math.min(0.65, 0.75 * a)); }
 export function cheat3q(h: number) { const a = Math.atan2(Math.sin(h), Math.cos(h)); return Math.abs(a) < 1.75 ? a * 0.68 : a; }
 /** Brazos del baile (19-12-2026): tres coreografías que se turnan cada 2 s (brazos alternos, «disco» y manos arriba), fundidas 0,3 s. */
-function danceArms(t: number): [number, number, number, number, number, number] {
+function danceArms(t: number, sd = 0): [number, number, number, number, number, number] {
   const b = t * 7.5, rou = (k: number): number[] => k === 0 ? [95 + 55 * Math.sin(b), 70, 95 - 55 * Math.sin(b), 70, 9 * Math.sin(b)]
     : k === 1 ? [100 + 62 * Math.sin(b * 0.5), 12, 100 - 62 * Math.sin(b * 0.5), 12, -10 * Math.sin(b * 0.5)]
     : [150, 45 + 35 * Math.sin(b), 150, 45 - 35 * Math.sin(b), 7 * Math.sin(b)];
-  const seg = Math.floor(t / 2), u = t / 2 - seg, A = rou(seg % 3), B = rou((seg + 1) % 3), w = u > 0.85 ? (u - 0.85) / 0.15 : 0, ws = w * w * (3 - 2 * w);
+  // la coreografía siguiente se elige al azar (nunca la misma dos veces seguidas), no en el orden fijo 0-1-2
+  const pick = (s: number): number => { const a = Math.floor(hash(sd, s) * 3); return s > 0 && a === pick0(s - 1) ? (a + 1) % 3 : a; }, pick0 = (s: number) => Math.floor(hash(sd, s) * 3);
+  const seg = Math.floor(t / 2), u = t / 2 - seg, A = rou(pick(seg)), B = rou(pick(seg + 1)), w = u > 0.85 ? (u - 0.85) / 0.15 : 0, ws = w * w * (3 - 2 * w);
   const r = A.map((v, i) => v + (B[i] - v) * ws); return [r[0], r[1], r[2], r[3], r[4], 0];
 }
 /** Brazos del salto: atrás al coger impulso, arriba en el aire y abiertos al caer (mismo ciclo de 1 s que las piernas). */
@@ -2787,16 +2792,20 @@ function jumpArms(bt: number): [number, number, number, number, number, number] 
   if (u < 0.78) { const a = (u - 0.18) / 0.6, up = Math.min(1, a / 0.25); return [8 + 160 * up, 10, 8 + 160 * up, 10, -12 * up, 0]; }
   const c = (u - 0.78) / 0.22; return [168 - 80 * c, 10 + 30 * c, 168 - 80 * c, 10 + 30 * c, -12 + 16 * c, 0];
 }
-function rigBase(p0: { pose: string; bt: number }, t: number): [number, number, number, number, number, number] {
+function rigBase(p0: { pose: string; bt: number; fx?: number }, t0: number): [number, number, number, number, number, number] {
   const p = POSE_ALIAS[p0.pose] ? { ...p0, pose: POSE_ALIAS[p0.pose] } : p0;
-  if (p.pose === "dance") return danceArms(t);
+  // bucles con vida (20-12-2026): cada repetición a un ritmo y con una fuerza algo distintos, y distintos entre personajes
+  const sd = seedOf(p0.fx, t0 - p0.bt), t = warp(t0, sd), k = swell(t0, sd);
+  if (p.pose === "dance") return danceArms(t, sd);
   if (p0.bt < 8) {   // gestos que antes eran una foto fija (19-12-2026, Luis: «sigue mejorando cómo se mueven»); bt 9 = pose de la que viene
     const w = Math.min(1, Math.max(0, p.bt) / 0.3);   // entra suave desde la pose anterior
-    if (p.pose === "panic") { const f = t * 13; return [140 + 28 * Math.sin(f), 30 + 30 * Math.sin(f + 1.1), 140 + 28 * Math.sin(f + Math.PI), 30 + 30 * Math.sin(f + 2.3), 9 * Math.sin(t * 8), 6]; }   // brazos agitándose sin control
-    if (p.pose === "wave") return [8, 10, 140, -42 + 40 * Math.sin(t * 9) * w, 4 * Math.sin(t * 4.5), 0];   // la mano va y viene de verdad
-    if (p.pose === "cheer") { const s2 = Math.abs(Math.sin(t * 6.2)); return [142 + 24 * s2, 8 + 34 * (1 - s2), 142 + 24 * s2, 8 + 34 * (1 - s2), -8 - 4 * s2, 0]; }   // puños que bombean
-    if (p.pose === "shrug") { const u = (Math.max(0, p.bt) % 1.7) / 1.7, e = u < 0.18 ? u / 0.18 : u < 0.62 ? 1 : u < 0.8 ? 1 - (u - 0.62) / 0.18 : 0, ee = e * e * (3 - 2 * e);
-      return [42 + 26 * ee, 100 + 18 * ee, 42 + 26 * ee, 100 + 18 * ee, 4 + 10 * ee, 0]; }   // sube hombros y palmas, cabeza ladeada, y vuelve
+    if (p.pose === "panic") { const f = t * 13; return [140 + 28 * k * Math.sin(f), 30 + 30 * Math.sin(f + 1.1 + noise(t0, sd)), 140 + 28 * k * Math.sin(f + Math.PI + 0.6 * noise(t0 * 0.7, sd + 3)), 30 + 30 * Math.sin(f + 2.3), 9 * Math.sin(t * 8), 6]; }   // brazos agitándose sin control
+    if (p.pose === "wave") return [8 + 6 * noise(t0 * 0.5, sd), 10, 140 + 10 * noise(t0 * 0.4, sd + 1), -42 + 40 * k * Math.sin(t * 9) * w, 4 * Math.sin(t * 4.5), 0];   // la mano va y viene de verdad
+    if (p.pose === "cheer") { const s2 = Math.abs(Math.sin(t * 6.2)), s3 = Math.abs(Math.sin(t * 6.2 + 0.5 + 0.8 * noise(t0 * 0.5, sd + 5)));   // los dos puños no van siempre a la vez
+      return [142 + 24 * k * s2, 8 + 34 * (1 - s2), 142 + 24 * k * s3, 8 + 34 * (1 - s3), -8 - 4 * s2, 0]; }   // puños que bombean
+    if (p.pose === "shrug") { const u = (Math.max(0, warp(p.bt, sd)) % 1.7) / 1.7, e = u < 0.18 ? u / 0.18 : u < 0.62 ? 1 : u < 0.8 ? 1 - (u - 0.62) / 0.18 : 0, ee = e * e * (3 - 2 * e);
+      const lop = 0.75 + 0.25 * Math.max(0, noise(p.bt * 0.6, sd + 7));   // a veces un hombro más que el otro
+      return [42 + 26 * ee * k, 100 + 18 * ee, 42 + 26 * ee * lop, 100 + 18 * ee, 4 + 10 * ee, 0]; }   // sube hombros y palmas, cabeza ladeada, y vuelve
   }
   if (p.pose === "jump" && p0.bt < 8) return jumpArms(p.bt);
   if (p.pose === "sit") return [18, 62, 18, 62, 0, 0];

@@ -768,7 +768,10 @@
     "toon_courtroomtv",
     "toon_gameshow",
     "toon_buttonlift",
-    "toon_towerroof"
+    "toon_towerroof",
+    "toon_buttonplaza",
+    "toon_ringwall",
+    "toon_buttonfield"
   ],
   "info_tones": [
     "white",

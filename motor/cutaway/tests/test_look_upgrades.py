@@ -256,7 +256,9 @@ def test_living_gestures():
         assert f'if (p.pose === "{pose}")' in toon, pose          # brazos con movimiento (antes, foto fija)
     for pose in ("panic", "cheer", "shrug"):
         assert f'case "{pose}": {{' in toon, pose                  # y cuerpo
-    assert "pal = talky" in toon                                   # hablar: palmas abiertas al remarcar
+    # 20-12-2026: las palmas abiertas siguen, pero dentro del vocabulario de Natural.ts (golpes irregulares, sin repetir el mismo gesto)
+    nat = (Path(__file__).parents[1] / "render/src/Natural.ts").read_text(encoding="utf-8")
+    assert "// 0 palmas abiertas con las dos manos" in nat and "talkGesture(p.bt, seed," in toon   # hablar: palmas abiertas al remarcar
 
 
 def test_face_gestures_and_sign_guard():
