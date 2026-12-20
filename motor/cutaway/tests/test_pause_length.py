@@ -23,4 +23,5 @@ def test_pause_duration_includes_crossfade(tmp_path, sr):
         np.testing.assert_allclose(x[i:i + len(syllable)], original[:len(syllable)], atol=1 / 32768)
         i += len(syllable) + round(pauses.target(g) * sr)
     assert len(x) == i + len(syllable)
-    assert info["longest_gap_s"] == pauses.MAX
+    assert info["longest_gap_s"] == pauses.SENTENCE_MAX   # 20-12-2026: los huecos de punto se quedan en una respiración (antes pauses.MAX)
+    assert pauses.target(0.30) <= pauses.MAX              # las comas, como antes

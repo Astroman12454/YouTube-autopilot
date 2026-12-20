@@ -137,7 +137,9 @@ def test_humor_voice_breathes_between_sentences():
     """Luis (11-12-2026): «la voz va demasiado seguida, no hay espacio entre frases». Desde el 12-12-2026 («hay cortes malos, no suena
     natural») la voz no se trocea; desde las 18:50 («silencios después de los puntos y las comas») los huecos se acortan con pauses.py."""
     from cutaway.engine import run
-    assert "through commas without stopping" in run.HUMOR_STYLE and "no dramatic pauses" in run.HUMOR_STYLE
+    # 20-12-2026 (Luis: «los vídeos van demasiado rápido»): sigue sin pausas en las comas, pero respira al final de cada frase
+    assert "flow through commas" in run.HUMOR_STYLE and "so the punchline lands" in run.HUMOR_STYLE and "never rushed" in run.HUMOR_STYLE
+    assert run.HUMOR_WPS <= 2.9   # atempo no acelera la voz para comerse esas respiraciones
 
 
 @mayday_only

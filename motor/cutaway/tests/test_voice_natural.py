@@ -55,7 +55,9 @@ def test_humor_gaps_are_shortened_smoothly(tmp_path):
     src, dst = tmp_path / "a.wav", tmp_path / "b.wav"
     pauses.write(src, y.astype(np.float32), sr)
     info = pauses.compress(src, dst)
-    assert pauses.longest_gap(dst) <= pauses.MAX + 0.02, info
+    # 20-12-2026 (Luis: «van demasiado rápido»): el hueco de punto (0,6 s) queda en una respiración ≤ SENTENCE_MAX; el de coma (0,3 s), ≤ MAX
+    assert pauses.longest_gap(dst) <= pauses.SENTENCE_MAX + 0.02, info
+    assert pauses.target(0.3) <= pauses.MAX and pauses.target(0.6) >= pauses.SENTENCE_KEEP
     z, _ = pauses.read(dst)
     assert abs(len(y) / sr - len(z) / sr - info["removed_s"]) < 0.02
     assert np.abs(np.diff(z)).max() <= np.abs(np.diff(y)).max() * 1.2 + 1e-3, "chasquido en una unión"

@@ -34,14 +34,18 @@ STYLE = ("Gripping short-form documentary narrator in American English telling a
          "let the last words of a revelation land, and sound genuinely surprised at the twist.")
 # Humor de Earl (Luis, 11-12-2026, Short de referencia @elrizoloco): voz masculina muy animada, rapidísima y casi sin pausas
 # (medido: 96 % del tiempo hablando, una sola pausa de 0,28 s en 22,6 s), hablándole al espectador de tú y con remate en cada frase.
-HUMOR_STYLE = ("Fast, punchy comedic narrator talking straight to the viewer as 'you', in American English: animated and a bit sarcastic, "
-               "big pitch swings, quick energetic delivery that sounds like a real person riffing to a friend: keep talking through commas without stopping, "
-               "only the tiny gap a fast talker leaves between sentences, no dramatic pauses, every sentence ends on a punchline; "
-               "deadpan on the joke, then straight into the next line, like a viral TikTok 'what would you do' explainer.")
+# 20-12-2026 (Luis: «los vídeos van demasiado rápido»): misma energía, pero con el tempo de alguien que cuenta algo a un amigo y deja
+# caer cada remate (antes: «rapidísimo, sin pausas, directo a la siguiente frase»).
+HUMOR_STYLE = ("Punchy comedic narrator talking straight to the viewer as 'you', in American English: animated and a bit sarcastic, "
+               "big pitch swings, lively but relaxed conversational pace, like a real person telling a friend a crazy story: flow through commas, "
+               "take a quick breath at the end of each sentence so the punchline lands, never rushed and never dragging; "
+               "deadpan on the joke, then into the next line, like a viral TikTok storyteller.")
 HUMOR_VOICE = "Achird"   # elegida por Luis (12-12-2026, por orden: Achird, Fenrir, Algenib, Puck)
 # Voz natural (Luis, 12-12-2026: «la voz no me convence, hay cortes malos, no suena natural»): el humor ya no recorta las pausas a 0,12 s
 # ni le mete silencios digitales por frase (acting); se quedan las respiraciones de la propia voz (hasta 0,3 s) y se acelera poco.
-HUMOR_WPS = 3.1
+# 20-12-2026 (Luis: «los vídeos van demasiado rápido»): de 3,1 a 2,85 para que atempo no acelere y se coma la respiración que
+# ahora queda tras cada frase (pauses.SENTENCE_KEEP). La voz del Earl de las 19:00 queda en 3,1 palabras/s sin acelerar.
+HUMOR_WPS = 2.85
 HUMOR_KEEP_PAUSE = 0.30
 HUMOR_MAX_TEMPO = 1.10
 HUMOR_MIN_TEMPO = 1.0    # el humor nunca se frena: atempo < 1 suena arrastrado (muestras de voz 12-12: Puck/Fenrir a ×0,9)

@@ -57,7 +57,17 @@ def gaps(y: np.ndarray, sr: int) -> list[tuple[int, int]]:
     return out
 
 
+# Final de frase (Luis, 20-12-2026 19:36: «los vídeos van demasiado rápido»): medido en la voz del Earl de las 19:00, los huecos de
+# punto son de 0,5–0,7 s y los de coma de 0,2–0,4 s, pero todos se quedaban en ~0,2 s: un punto sonaba igual que una coma y el chiste
+# no tenía tiempo de caer. Los huecos de frase (≥ SENTENCE) se quedan en una respiración de 0,36–0,46 s; las comas, como antes.
+SENTENCE = 0.45
+SENTENCE_KEEP = 0.36
+SENTENCE_MAX = 0.46
+
+
 def target(g: float) -> float:
+    if g >= SENTENCE:
+        return min(SENTENCE_MAX, SENTENCE_KEEP + (g - SENTENCE) * 0.4)
     return g if g <= KEEP else min(MAX, KEEP + (g - KEEP) * RATIO)
 
 
