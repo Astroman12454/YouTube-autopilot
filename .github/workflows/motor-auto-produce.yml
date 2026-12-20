@@ -26,8 +26,11 @@ defaults:
   run:
     working-directory: motor
 
+env:
+  GH_TOKEN_AVISO: ${{ github.token }}
 permissions:
   contents: write
+  issues: write
 
 jobs:
   check:
