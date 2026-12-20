@@ -917,7 +917,7 @@
       "id": "2026-12-20-glowing-mushroom-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "scheduled",
+      "status": "published",
       "render_run": 50615419370,
       "render": {
         "qa": "passed",
@@ -934,7 +934,15 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-20T11:58:48.000Z",
-        "publish_run": 50615419370
+        "publish_run": 50615419370,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhK2ht6BTum/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7721354529362545953"
+        }
       },
       "note": "Producción automática (GitHub) 13:00. QA superado (16.57 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
