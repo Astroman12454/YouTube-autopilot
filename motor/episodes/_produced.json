@@ -980,10 +980,11 @@
    "id": "2026-12-20-calm-teal-dmv-01-en",
    "pillar": "comedy",
    "style": "infographic",
-   "status": "queued",
+   "status": "render_failed",
    "title": "POV: You Got Trapped In The Teal DMV",
    "slot": "20:30",
-   "note": "Producción 20:30 (Claude). Recreación de Baker-Miller Pink."
+   "note": "Render y QA OK (63,13 s, -14,1 LUFS, 43,6 MB) pero 'Guardar en la rama renders' falló con HTTP 422 en push_renders.py (blob); vídeo perdido. Sin tiempo para reintento antes de las 20:30 (render ~37 min). No programado.",
+   "render_run": 50657407127
   }
  ]
 }
