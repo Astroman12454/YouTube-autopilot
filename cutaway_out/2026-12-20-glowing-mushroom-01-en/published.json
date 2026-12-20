@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-20-glowing-mushroom-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b27bbf3cdca2b4c2a7d6771",
+      "cover_s": 3.77
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b27bbf38853afb10b298e12",
+      "cover_s": 3.77
+    }
+  },
+  "due_at": "2026-12-20T11:58:48.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797766129/mayday/episodes/2026-12-20-glowing-mushroom-01-en/3f31dcd41ebdc02bd618.mp4"
+}
