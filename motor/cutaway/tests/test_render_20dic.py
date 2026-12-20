@@ -75,3 +75,17 @@ def test_big_outdoor_grounds_get_a_detail_texture_by_kind():
     assert 'if (typeof c.ellipse !== "function") return null;' in g                 # sin lienzo de verdad: suelo liso, no falla
     assert "new THREE.PlaneGeometry(w, d), groundMat(c, w, d))" in TOON             # el suelo general
     assert "!road && w * d >= 400 ? groundMat(c, w, d) : T(c)" in TOON              # explanadas grandes sí; calzadas y alfombras no
+
+
+def test_plain_rooms_get_floor_wall_finish_and_painted_pictures():
+    src = Path(__file__).parents[1] / "render/src"
+    g, kit, art = ((src / f).read_text(encoding="utf-8") for f in ("Ground.ts", "KitSets.ts", "Art.ts"))
+    for kind in ("wood", "tile", "lino", "carpet"):
+        assert f'"{kind}"' in g
+    assert "export function finishPlainRoom(" in g and "const y0 = H - 1.0 * py;   // friso hasta 1 m" in g
+    assert "finishPlainRoom(back, fl, hex(p.floor, 0xd8c8a8)" in kit                  # salas del kit sin acabado propio
+    assert "!p.floorTex && p.size !== \"arena\"" in kit                              # las que ya tienen suelo propio, como estaban
+    for case in ("paisaje", "mar con velero", "ciudad de noche", "bodegón", "abstracto"):
+        assert case in art
+    assert 'if (typeof c.ellipse !== "function") return null;' in art                 # sin lienzo de verdad: el rótulo de antes
+    assert "paintPlate(pc," in kit and "paintPlate(pc," in TOON                         # pared del fondo del kit y paredes laterales

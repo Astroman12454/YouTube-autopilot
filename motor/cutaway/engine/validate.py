@@ -349,8 +349,9 @@ def _cam_rules(ep: dict, errs: list[str]) -> None:
                     errs.append(f"{sc.get('id')} beat {i}: cam '{b['cam']}' no existe ({', '.join(CAM_MOVES)})")
                 elif not (isinstance(bg, str) and bg.startswith("toon_")):
                     errs.append(f"{sc.get('id')} beat {i}: cam solo funciona sobre escenarios toon_*")
-                elif b["cam"] == "face" and (ep.get("lane") != "test" or (ep.get("exp") or {}).get("camera") != "closeup" or b.get("insert")):
-                    errs.append(f"{sc.get('id')} beat {i}: face solo en pruebas con exp.camera closeup y sin insert")
+                elif b["cam"] == "face" and ((ep.get("exp") or {}).get("camera") != "closeup" or b.get("insert")
+                                             or (ep.get("lane") != "test" and _exp.test_winner("camera") != "closeup")):
+                    errs.append(f"{sc.get('id')} beat {i}: face solo con exp.camera closeup (en YouTube, si ganó en pruebas) y sin insert")
                 elif b["cam"] in ("crash", "push") and not b.get("insert"):   # acercarse a Earl lo haría más grande que 1/3
                     errs.append(f"{sc.get('id')} beat {i}: cam '{b['cam']}' acerca la cámara a un objeto: necesita insert")
 
@@ -505,6 +506,46 @@ def _viral_rules(ep: dict, errs: list[str]) -> None:
     total = sum(len(words(s.get("narration", ""))) for s in sc)
     if total > MAX_WORDS:
         errs.append(f"viral c (duración): {total} palabras de narración; máximo {MAX_WORDS} (≈60 s)")
+
+
+def viral_ref_target(ep: dict) -> dict | None:
+    """Ficha del vídeo viral que recrea el episodio (`viral_ref`): palabras y planos que tocan. None si no hay o no se lee."""
+    ref = ep.get("viral_ref")
+    if not ref:
+        return None
+    root = Path(__file__).resolve().parents[2]
+    for base in (root, root.parent):
+        j = base / str(ref).replace(".md", ".json")
+        if j.exists():
+            try:
+                f = json.loads(j.read_text(encoding="utf-8"))
+                wps = float((f.get("pacing") or {}).get("words_per_second") or 0)
+                return {"words": round(float(f.get("duration_s") or 0) * wps), "shots": len(f.get("shots") or []),
+                        "duration_s": f.get("duration_s"), "wps": wps}
+            except (OSError, ValueError, TypeError):
+                return None
+    return None
+
+
+VIRAL_REF_FROM = "2026-12-21"
+VIRAL_REF_TOL = 0.25
+
+
+def _viral_ref_rules(ep: dict, errs: list[str]) -> None:
+    """Recreación de un viral (Luis, 20-12-2026: «copia el tiempo, los cambios de plano, todo»): el 20-12 dos recreaciones se fueron
+    un 37 % de palabras y el doble de planos. Desde el 21-12, palabras y planos (escenas + beats) a ±25 % de la ficha."""
+    if not ep.get("viral_ref") or str(ep.get("episode_id", ""))[:10] < VIRAL_REF_FROM:
+        return
+    t = viral_ref_target(ep)
+    if not t:
+        errs.append(f"viral_ref: no encuentro la ficha {ep['viral_ref']} (y su .json): analízala antes con viral-analyze.yml")
+        return
+    sc = ep.get("scenes") or []
+    n = sum(len(words(s.get("narration", ""))) for s in sc)
+    cuts = sum(max(1, len((s.get("visual") or {}).get("beats") or s.get("beats") or [])) for s in sc)
+    for what, have, want in (("palabras", n, t["words"]), ("planos (escenas + beats)", cuts, t["shots"])):
+        if want and abs(have - want) > VIRAL_REF_TOL * want:
+            errs.append(f"viral_ref: {have} {what}; la referencia tiene {want} (±25 %): recorta o junta para copiar su ritmo")
 
 
 def _story_rules(ep: dict, errs: list[str]) -> None:
@@ -1460,6 +1501,7 @@ def validate(ep: dict) -> list[str]:
     errs.extend(narrated_actions(ep))
     _path_rules(ep, errs)
     _humor_rules(ep, errs)
+    _viral_ref_rules(ep, errs)
     errs.extend(_exp.check(ep))
     ups = ep.get("upgrades", [])
     if not isinstance(ups, list) or any(u not in SPEC.get("upgrades", []) for u in ups):

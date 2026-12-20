@@ -148,6 +148,19 @@ def notify(title: str, text: str, url: str = "") -> list[str]:
         urllib.request.urlopen(urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=body,
                                                       headers={"Content-Type": "application/json"}), timeout=20).read()
         done.append("telegram")
+    if not done:
+        # Sin ntfy ni Telegram (20-12-2026: el fallo del QA de Earl 19:00 no le llegó a Luis): aviso como «issue» del repo, que
+        # GitHub manda al móvil a quien sigue el repo. Solo el id del vídeo y el enlace: el repo de Earl es público.
+        repo = (os.environ.get("GITHUB_REPOSITORY") or "").strip()
+        gh = (os.environ.get("GH_TOKEN") or os.environ.get("GH_TOKEN_AVISO") or "").strip()
+        if repo and gh:
+            try:
+                body = json.dumps({"title": title[:120], "body": text + (f"\n\n{url}" if url else ""), "labels": ["aviso"]}).encode()
+                urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/repos/{repo}/issues", data=body, method="POST",
+                                       headers={"Authorization": f"Bearer {gh}", "Accept": "application/vnd.github+json"}), timeout=20).read()
+                done.append("issue")
+            except Exception as ex:   # el aviso nunca tumba el flujo
+                print(f"aviso por issue no enviado: {ex}")
     return done
 
 

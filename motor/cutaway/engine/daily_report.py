@@ -135,6 +135,27 @@ def build(root: Path, today: datetime) -> tuple[str, str]:
             alerts.append(f"⭐ Destaca «{_short(best[1]['id'])}» ({best[0]:.2f}): candidato a rehacer para YouTube o repetir su fórmula.")
         if worst[0] < 0.5:
             alerts.append(f"🔎 Flojo «{_short(worst[1]['id'])}» ({worst[0]:.2f}): hacer autopsia (primer segundo, título, tema).")
+    # recreaciones de virales (Luis, 20-12-2026): ¿copiar la construcción de un viral rinde más que lo normal?
+    vir_rows, vir, norm = [], [], []
+    for t, v in aged:
+        if today - t > timedelta(days=14) or v.get("prueba"):
+            continue
+        try:
+            ref = json.loads((root / "episodes" / f"{v['id']}.json").read_text(encoding="utf-8")).get("viral_ref")
+        except (OSError, ValueError):
+            ref = None
+        sc = score(v)
+        if sc is None:
+            continue
+        (vir if ref else norm).append(sc)
+        if ref:
+            vir_rows.append(f"| {_short(v['id'])} | {sc:.2f} | {Path(str(ref)).stem[11:]} |")
+    if len(vir) >= 3 and len(norm) >= 3:
+        r = _med(vir) / (_med(norm) or 1)
+        if r >= 1.2:
+            alerts.append(f"🟢 Las recreaciones de virales rinden {r:.0%} de lo normal ({len(vir)} vídeos): seguir copiando estructuras.")
+        elif r <= 0.8:
+            alerts.append(f"🟠 Las recreaciones de virales rinden {r:.0%} de lo normal ({len(vir)} vídeos): no compensan.")
     # salud de la producción: últimas 48 h por id
     since = today - timedelta(days=2)
     last = [e for e in prod if (_date_of(e.get("id", "")) or datetime.min.replace(tzinfo=timezone.utc)) >= since.replace(hour=0, minute=0)]
@@ -167,6 +188,9 @@ def build(root: Path, today: datetime) -> tuple[str, str]:
           "|---|---|---|---|---|"] + lines + [
           "", "## Vídeos de los últimos 3 días (puntos: 1 = normal del canal)", "",
           "| Vídeo | Puntos | YouTube vis · % | Instagram vis · % | TikTok vis · % |", "|---|---|---|---|---|"] + (rows or ["| — | | | | |"]) + [
+          "", "## Recreaciones de virales (14 días)", "",
+          f"Mediana de puntos: recreaciones {f'{_med(vir):.2f}' if vir else '—'} ({len(vir)}) · resto {f'{_med(norm):.2f}' if norm else '—'} ({len(norm)})", "",
+          "| Vídeo | Puntos | Referencia |", "|---|---|---|"] + (vir_rows or ["| — | | |"]) + [
           "", "## Producción (48 h)", "", "- " + (" · ".join(f"{k}: {n}" for k, n in sorted(count.items())) or "sin vídeos")] + [
           f"- Sin salir por **{k}**: {', '.join(v)}" for k, v in sorted(why.items(), key=lambda kv: -len(kv[1]))] + [
           "", "## Experimentos", "", "```", exp[-6000:], "```", ""]

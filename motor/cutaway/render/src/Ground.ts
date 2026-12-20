@@ -57,3 +57,73 @@ export function groundMaterial(base: THREE.MeshStandardMaterial, color: number, 
   const tex = groundTexture(groundKind(raw)); if (!tex) return null;
   const m = base.clone(); m.color.set(color).multiplyScalar(1.12); const t = tex.clone(); t.needsUpdate = true; t.repeat.set(w / GROUND_TILE_M, d / GROUND_TILE_M); m.map = t; return m;
 }
+
+/** Interiores (20-12-2026): las salas del kit sin acabado propio tenían la pared del fondo y el suelo de un color liso. Suelo según su
+ *  color (madera en tonos marrones, baldosa en claros, linóleo en grises, moqueta en colores) y pared con pintura con matices, zócalo
+ *  y friso de madera. Igual que fuera, la textura solo aclara u oscurece el color del sitio. */
+export type FloorKind = "wood" | "tile" | "lino" | "carpet";
+export const floorKind = (c: number): FloorKind => {
+  const r = ((c >> 16) & 255) / 255, g = ((c >> 8) & 255) / 255, b = (c & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), sat = mx - mn;
+  if (r >= g && g >= b && sat > 0.14 && mx < 0.9) return "wood";
+  if (sat > 0.18) return "carpet";
+  return mx > 0.78 ? "tile" : "lino";
+};
+const icache = new Map<string, THREE.Texture>();
+function paint(key: string, W: number, H: number, draw: (c: CanvasRenderingContext2D, R: () => number) => void): THREE.Texture | null {
+  if (icache.has(key)) return icache.get(key)!;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d")!;
+  if (typeof c.ellipse !== "function") return null;
+  let seed = [...key].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 9);
+  const R = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  c.fillStyle = "#e9e9e9"; c.fillRect(0, 0, W, H); draw(c, R);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; icache.set(key, t); return t;
+}
+/** Textura de suelo de interior, una baldosa de 4 m que se repite. */
+export function floorTexture(kind: FloorKind) {
+  return paint(`floor-${kind}`, 512, 512, (c, R) => {
+    const S = 512;
+    if (kind === "wood") {   // tablas de 0,2 m con vetas y testas al tresbolillo
+      const n = 20, q = S / n;
+      for (let i = 0; i < n; i++) {
+        let x = -R() * 200; while (x < S) { const L = 140 + R() * 220; c.fillStyle = `rgba(${R() < 0.5 ? "0,0,0" : "255,255,255"},${(0.03 + R() * 0.07).toFixed(3)})`; c.fillRect(x, i * q, L, q);
+          c.fillStyle = "rgba(0,0,0,.22)"; c.fillRect(x, i * q, 1.5, q); x += L; }
+        c.fillStyle = "rgba(0,0,0,.2)"; c.fillRect(0, i * q, S, 1.4);
+        for (let k = 0; k < 3; k++) { c.strokeStyle = "rgba(60,30,0,.08)"; c.lineWidth = 1; c.beginPath(); const y = i * q + 4 + R() * (q - 8); c.moveTo(0, y); for (let x2 = 0; x2 <= S; x2 += 32) c.lineTo(x2, y + Math.sin(x2 * 0.02 + R()) * 2); c.stroke(); }
+      }
+    } else if (kind === "tile") {   // baldosas de 0,5 m con junta clara y algo de brillo
+      const n = 8, q = S / n;
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { c.fillStyle = `rgba(${R() < 0.5 ? "0,0,0" : "255,255,255"},${(0.02 + R() * 0.05).toFixed(3)})`; c.fillRect(i * q, j * q, q, q);
+        c.fillStyle = "rgba(255,255,255,.10)"; c.fillRect(i * q + 6, j * q + 6, q * 0.45, 3); }
+      c.fillStyle = "rgba(0,0,0,.16)"; for (let i = 0; i <= n; i++) { c.fillRect(i * q - 1.5, 0, 3, S); c.fillRect(0, i * q - 1.5, S, 3); }
+    } else if (kind === "lino") {   // linóleo: losetas grandes con motas y marcas de uso
+      const n = 4, q = S / n;
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { c.fillStyle = `rgba(${(i + j) % 2 ? "0,0,0" : "255,255,255"},0.04)`; c.fillRect(i * q, j * q, q, q); }
+      for (let i = 0; i < 1400; i++) { c.fillStyle = R() < 0.5 ? "rgba(0,0,0,.10)" : "rgba(255,255,255,.18)"; c.fillRect(R() * S, R() * S, 2, 2); }
+      c.fillStyle = "rgba(0,0,0,.12)"; for (let i = 0; i <= n; i++) { c.fillRect(i * q - 1, 0, 2, S); c.fillRect(0, i * q - 1, S, 2); }
+      for (let i = 0; i < 8; i++) { c.fillStyle = "rgba(0,0,0,.05)"; c.beginPath(); c.ellipse(R() * S, R() * S, 30 + R() * 60, 10 + R() * 20, R() * 3, 0, Math.PI * 2); c.fill(); }
+    } else {   // moqueta: fibra fina y un dibujo suave de rombos
+      for (let i = 0; i < 5000; i++) { c.fillStyle = R() < 0.5 ? "rgba(0,0,0,.07)" : "rgba(255,255,255,.09)"; c.fillRect(R() * S, R() * S, 1.5, 1.5); }
+      c.strokeStyle = "rgba(0,0,0,.06)"; c.lineWidth = 3; for (let i = -S; i < 2 * S; i += 64) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i + S, S); c.stroke(); c.beginPath(); c.moveTo(i, S); c.lineTo(i + S, 0); c.stroke(); }
+    }
+  });
+}
+/** Pared: pintura con matices (sin rayas que distraigan) y, abajo, friso de madera de 1 m con su moldura y rodapié. La textura cubre la
+ *  altura entera de la pared (`wallH` m) una sola vez; en horizontal se repite cada 4 m. */
+export function wallTexture(wallH: number) {
+  return paint(`wall-${wallH}`, 512, 1024, (c, R) => {
+    const W = 512, H = 1024, py = H / wallH;   // píxeles por metro
+    for (let i = 0; i < 60; i++) { c.fillStyle = R() < 0.5 ? "rgba(0,0,0,.035)" : "rgba(255,255,255,.06)"; c.beginPath(); c.ellipse(R() * W, R() * H, 40 + R() * 90, 30 + R() * 70, R() * 3, 0, Math.PI * 2); c.fill(); }
+    const y0 = H - 1.0 * py;   // friso hasta 1 m
+    c.fillStyle = "rgba(60,35,10,.30)"; c.fillRect(0, y0, W, H - y0);
+    for (let x = 0; x < W; x += W / 8) { c.fillStyle = "rgba(0,0,0,.18)"; c.fillRect(x, y0, 2, H - y0); c.fillStyle = "rgba(255,255,255,.10)"; c.fillRect(x + 3, y0, 1.5, H - y0); }
+    c.fillStyle = "rgba(0,0,0,.30)"; c.fillRect(0, y0 - 6, W, 4); c.fillStyle = "rgba(255,255,255,.35)"; c.fillRect(0, y0 - 10, W, 4);   // moldura
+    c.fillStyle = "rgba(0,0,0,.35)"; c.fillRect(0, H - 0.12 * py, W, 0.12 * py);   // rodapié
+  });
+}
+/** Aplica el acabado de interior a la pared del fondo y al suelo (copias del material, para no tocar el color compartido). */
+export function finishPlainRoom(back: THREE.Mesh, floor: THREE.Mesh, rawFloor: number, wallW: number, wallH: number, floorW: number, floorD: number) {
+  const ft = floorTexture(floorKind(rawFloor)), wt = wallTexture(wallH); if (!ft || !wt) return false;
+  const base = floor.material as THREE.MeshStandardMaterial, fm = base.clone(); if (!base.map) fm.color.multiplyScalar(1.12);   // el color ya viene apagado (mute) del material del sitio const f2 = ft.clone(); f2.needsUpdate = true; f2.repeat.set(floorW / 4, floorD / 4); fm.map = f2; floor.material = fm;
+  const wm = (back.material as THREE.MeshStandardMaterial).clone(); wm.color.multiplyScalar(1.1); const w2 = wt.clone(); w2.needsUpdate = true; w2.repeat.set(wallW / 4, 1); wm.map = w2; back.material = wm;
+  return true;
+}

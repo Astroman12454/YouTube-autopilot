@@ -231,7 +231,7 @@ def check(ep: dict) -> list[str]:
             continue   # pieza añadida después de este episodio
         if o not in spec["options"]:
             errs.append(f"exp.{d}: «{o}» no existe ({', '.join(spec['options'])})")
-        elif spec["options"][o].get("test_only") and ep.get("lane") != "test":
+        elif spec["options"][o].get("test_only") and ep.get("lane") != "test" and not (d in TEST_PRIORITY and test_winner(d) == o):
             errs.append(f"exp.{d} {o}: solo en el carril de pruebas (lane: test)")
         elif spec["options"][o].get("ready") is False:
             errs.append(f"exp.{d}: «{o}» aún no está construido en el motor (ready: false)")
@@ -459,6 +459,9 @@ def _eligible(st: dict, lane: str) -> tuple[dict, dict]:
     return ready, paused
 
 
+TEST_PRIORITY = ("opening", "captions", "camera")
+
+
 def plan(mode: str | None = None, seed: str | None = None, lane: str = "main") -> dict:
     eps, values = _sample(None, lane)
     B = bank()
@@ -492,8 +495,9 @@ def plan(mode: str | None = None, seed: str | None = None, lane: str = "main") -
             pick[d], why[d] = fixed[d], "fijada por el canal"
         elif mode == "exploit" and d in winners:
             pick[d], why[d] = winners[d], f"mejor mediana de {TARGET[lane]}"
-        elif lane == "main" and d == "opening" and (tw := test_winner("opening")) in ready[d]:
-            pick[d], why[d] = tw, "gancho ganador de las pruebas (TikTok, % visto)"
+        elif lane == "main" and d in TEST_PRIORITY and (tw := test_winner(d)) and tw in B[d]["options"]:
+            # lo que gana claro en pruebas pasa a YouTube aunque fuese «solo pruebas» (gancho, subtítulos, cámara)
+            pick[d], why[d] = tw, f"ganadora de las pruebas ({d}, TikTok)"
         elif last.get(d) in ready[d]:
             pick[d], why[d] = last[d], "igual que el vídeo anterior (control)"
         else:
@@ -509,8 +513,12 @@ def plan(mode: str | None = None, seed: str | None = None, lane: str = "main") -
         d = rnd.choice([d for d in free if need(d) == top])
         # Pruebas de gancho (19-12-2026, mejora 2 de 10): en el carril de pruebas el cambio va primero al gancho (opening) mientras
         # quede alguno con menos de MIN_SAMPLE vídeos medidos; se mide por el % visto de TikTok (el primer segundo es el problema).
-        if lane == "test" and "opening" in free and any(len(st["opening"][o]["scored"]) < MIN_SAMPLE for o in ready["opening"] if o != pick["opening"]):
-            d = "opening"
+        # 20-12-2026 (mejora 4 de 10): el gancho ya no acapara las pruebas: se reparte con los subtítulos de una palabra y el
+        # primer plano (lo que hacen los virales analizados), cada uno hasta tener MIN_SAMPLE medidos de cada opción.
+        if lane == "test":
+            pending = [x for x in TEST_PRIORITY if x in free and any(len(st[x][o]["scored"]) < MIN_SAMPLE for o in ready[x] if o != pick[x])]
+            if pending:
+                d = rnd.choice(pending)
         pick[d], why[d] = least(d, pick[d]), "EL ÚNICO CAMBIO de este vídeo"
         changed = d
     else:
