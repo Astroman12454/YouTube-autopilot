@@ -1,999 +1,1009 @@
 {
- "episodes": [
-  {
-   "id": "2026-12-13-raccoon-face-id-bin-01-en",
-   "case": "Rocco fools Gary's Face ID smart trash can with a paper-plate face; the bin calls the cops on the real Gary; sets: Gary's curb at night (smart bin scan/denied/welcome/cops), Rocco's attic hideout (plate workshop)",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "note": "Vídeo de prueba aprobado por Luis (13-12-2026 21:20); Buffer IG 6b1efe7b4e5641fbcce368ae, TT 6b1efe7bbee0e9daae0097ad, YT 6b1efe7cbee0e9daae0097af",
-   "scheduled_at": "2026-12-13T22:58+01:00",
-   "published_at": "2026-12-13T22:58+01:00",
-   "links": {
-    "youtube": "https://www.youtube.com/shorts/4lm6LbYQ3QY",
-    "instagram": "https://www.instagram.com/reel/Dg55gx3zW3a/",
-    "tiktok": "https://tiktok.com/@orynaxx/video/7718911437577407777"
-   }
-  },
-  {
-   "id": "2026-12-14-donut-war-01-en",
-   "lane": "test",
-   "prueba": true,
-   "status": "not_published",
-   "note": "Prueba no publicada: revisión visual: Frame 1 shows the character standing in the middle of the room, which contradicts the script and on-screen text stating he is hiding under a table. · Frames 4 and 5 show graphical glitches where the blue text highlight boxes for 'STEALING', 'THE', and 'MUG' are misaligned or overlapping incorrectly. · Frames 7 and 8 show a CAPTCHA screen with the word 'WRONG', which does not visua"
-  },
-  {
-   "id": "2026-12-14-steal-a-ufo-01-en",
-   "case": "What If You Steal a UFO? (fake tutorial, IRS taxes the stolen UFO, owner lands); sets: saucerlot (parked UFO, filming, mothership), stash (tax form, IRS raid)",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "render_run": 49314099045,
-   "render": {
-    "qa": "passed",
-    "duration_s": 16.33,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 75.0
-   },
-   "scheduled_at": "2026-12-14T18:00+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok",
-     "youtube"
-    ],
-    "youtube_via": "buffer",
-    "due_at": "2026-12-14T16:58:05.000Z",
-    "publish_run": 49314099045,
-    "status_check": {
-     "instagram": "sent",
-     "tiktok": "sent",
-     "youtube": "sent"
+  "episodes": [
+    {
+      "id": "2026-12-13-raccoon-face-id-bin-01-en",
+      "case": "Rocco fools Gary's Face ID smart trash can with a paper-plate face; the bin calls the cops on the real Gary; sets: Gary's curb at night (smart bin scan/denied/welcome/cops), Rocco's attic hideout (plate workshop)",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "note": "Vídeo de prueba aprobado por Luis (13-12-2026 21:20); Buffer IG 6b1efe7b4e5641fbcce368ae, TT 6b1efe7bbee0e9daae0097ad, YT 6b1efe7cbee0e9daae0097af",
+      "scheduled_at": "2026-12-13T22:58+01:00",
+      "published_at": "2026-12-13T22:58+01:00",
+      "links": {
+        "youtube": "https://www.youtube.com/shorts/4lm6LbYQ3QY",
+        "instagram": "https://www.instagram.com/reel/Dg55gx3zW3a/",
+        "tiktok": "https://tiktok.com/@orynaxx/video/7718911437577407777"
+      }
     },
-    "links": {
-     "instagram": "https://www.instagram.com/reel/Dg7795xvdqG/",
-     "tiktok": "https://tiktok.com/@orynaxx/video/7719205135854980385",
-     "youtube": "https://www.youtube.com/shorts/4-JQuriqNno"
+    {
+      "id": "2026-12-14-donut-war-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: revisión visual: Frame 1 shows the character standing in the middle of the room, which contradicts the script and on-screen text stating he is hiding under a table. · Frames 4 and 5 show graphical glitches where the blue text highlight boxes for 'STEALING', 'THE', and 'MUG' are misaligned or overlapping incorrectly. · Frames 7 and 8 show a CAPTCHA screen with the word 'WRONG', which does not visua"
+    },
+    {
+      "id": "2026-12-14-steal-a-ufo-01-en",
+      "case": "What If You Steal a UFO? (fake tutorial, IRS taxes the stolen UFO, owner lands); sets: saucerlot (parked UFO, filming, mothership), stash (tax form, IRS raid)",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "render_run": 49314099045,
+      "render": {
+        "qa": "passed",
+        "duration_s": 16.33,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 75.0
+      },
+      "scheduled_at": "2026-12-14T18:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-14T16:58:05.000Z",
+        "publish_run": 49314099045,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dg7795xvdqG/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7719205135854980385",
+          "youtube": "https://www.youtube.com/shorts/4-JQuriqNno"
+        }
+      },
+      "note": "Producción automática (GitHub) 18:00. QA superado (16.33 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2026-12-14-car-wash-god-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: el render falló"
+    },
+    {
+      "id": "2026-12-14-car-wash-god-r2-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: el render falló"
+    },
+    {
+      "id": "2026-12-14-snow-robot-war-01-en",
+      "case": "Rocco's snow war diary with neighbor Todd: literal snow robot (gift-wrapped snow, frozen pork shoulder, steamroller); sets: snow_duel, snow_dump, snow_gift, snow_ham, snow_roller, snow_rematch",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "note": "Producción 20:30 (Claude). Buffer IG 6b20334aeade056de171c28f, TT 6b20334a0e7abff5fdd82bad, YT 6b20334b092222675d453251",
+      "render_run": 49355010596,
+      "render": {
+        "qa": "passed",
+        "duration_s": 23.07,
+        "voice": "gemini-3.8-flash-tts"
+      },
+      "scheduled_at": "2026-12-14T20:29+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-14T19:28:50.000Z",
+        "publish_run": 49358634455
+      },
+      "published_at": "2026-12-14T20:30+0100",
+      "links": {
+        "youtube": "https://www.youtube.com/shorts/wW3rNJkVeyU",
+        "instagram": "https://www.instagram.com/reel/Dg8NMvYBHY8/",
+        "tiktok": "https://tiktok.com/@orynaxx/video/7719244003543207201"
+      }
+    },
+    {
+      "id": "2026-12-14-nachos-sell-me-01-en",
+      "case": "I Paid $19 for Stadium Nachos (POV spiral: lost since Sunday, horn moves stomach, nacho stand adopts Rocco and sells him); sets: nachostand, nachomaze, nachomenu, stadium",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "note": "Producción 23:00 (Claude). Buffer IG 6b205397348828615c89aae5, TT 6b2053988e6f34e58132225e, YT 6b2053980dd3df40c0c3d348",
+      "scheduled_at": "2026-12-14T22:58+0100",
+      "render_run": 49381665464,
+      "render": {
+        "qa": "passed",
+        "duration_s": 24.17
+      },
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-14T21:58:41.000Z",
+        "publish_run": 49386865970,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dg8eVPIh6z8/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7719282576006925607",
+          "youtube": "https://www.youtube.com/shorts/GbbTdFC9jCg"
+        }
+      }
+    },
+    {
+      "id": "2026-12-15-office-party-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: revisión visual: Frame 0:23 has two headline/caption text overlays drawn on top of each other ('$3 MILLION BUDGET' in red overlapping blue text), making it unreadable. · (revisado por gemini/gemini-3.5-flash)"
+    },
+    {
+      "id": "2026-12-15-office-party-r2-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: revisión visual: In frames 3, 7, 9, and 11, the text overlays/headlines are drawn on top of each other, making them difficult to read. · There is a contradiction between the script and the visuals in frames 11 and 12: the script and headline specify 'Taco Bell', but the building in the 3D scene is labeled 'BURGER BARN'. · (revisado por gemini/gemini-3-flash-preview)"
+    },
+    {
+      "id": "2026-12-15-alien-coach-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: revisión visual: Main character missing in frame 12. · (revisado por gemini/gemini-3.5-flash)"
+    },
+    {
+      "id": "2026-12-15-mom-vs-app-01-en",
+      "case": "POV: Mom and a dating app fight over Rocco's love life, age 16 to 80 (life story, wedding to a trash lid first); sets: lidwedding, promgym, swipehq, momchurch, ribsdate, porchhome",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "note": "Producción automática (GitHub) 18:00. QA superado (37.03 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
+      "render_run": 49575673522,
+      "render": {
+        "qa": "passed",
+        "duration_s": 37.03,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 83.3
+      },
+      "scheduled_at": "2026-12-15T18:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-15T16:58:32.000Z",
+        "publish_run": 49575673522,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/Dg-gy6XO-Zu/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7719576371848121639",
+          "youtube": "https://www.youtube.com/shorts/ceVKBRlgoys"
+        }
+      }
+    },
+    {
+      "id": "2026-12-15-alien-coach-r2-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 49567114633,
+      "render": {
+        "qa": "passed",
+        "duration_s": 31.9,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 80.0
+      },
+      "scheduled_at": null,
+      "published": {
+        "mode": "now",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": null,
+        "publish_run": 49567114633
+      },
+      "note": "Producción automática (GitHub) 15:00. QA superado (31.9 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-15-door-job-01-en",
+      "case": "I Held One Door Open and Now I Work at a Hotel (alt-life petty war with Gerald, revolving door 1888); sets: hoteldoor, hotelrevolve, hotelunion, hotelparty",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "note": "Producción automática (GitHub) 20:30. QA superado (15.0 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
+      "render_run": 49607702708,
+      "render": {
+        "qa": "passed",
+        "duration_s": 15.0,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 100.0
+      },
+      "scheduled_at": "2026-12-15T20:30+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-15T19:30:16.000Z",
+        "publish_run": 49607702708
+      },
+      "published_at": "2026-12-15T20:30+0100",
+      "links": {
+        "youtube": "https://www.youtube.com/shorts/JjsPol_2U18",
+        "instagram": "https://www.instagram.com/reel/Dg-yob1R3Su/",
+        "tiktok": "https://tiktok.com/@orynaxx/video/7719616114434624801"
+      }
+    },
+    {
+      "id": "2026-12-15-lost-bag-01-en",
+      "case": "Rocco escalation: your unclaimed suitcase gets sold in Alabama with Rocco inside; dentist buys him; you end up with a price tag; sets: bagbelt, bagstore, bagcheckout, toothoffice, bagaisle",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "note": "Producción 23:00 (Claude). Buffer IG 6b21aadf86bbc70fbb3df5d5, TT 6b21aae01392dd0f2a7e2473, YT 6b21aae08d48d31854045433",
+      "render_run": 49640402866,
+      "render": {
+        "qa": "passed",
+        "duration_s": 20.63,
+        "voice": "gemini-3.8-flash-tts"
+      },
+      "scheduled_at": "2026-12-15T22:59+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-15T21:59:21.000Z",
+        "publish_run": 49646303290,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        }
+      },
+      "published_at": "2026-12-15T23:00+0100",
+      "links": {
+        "instagram": "https://www.instagram.com/reel/Dg_DYKQMTgI/",
+        "tiktok": "https://tiktok.com/@orynaxx/video/7719654126677806375",
+        "youtube": "https://www.youtube.com/shorts/3HKn4C00BMs"
+      }
+    },
+    {
+      "id": "2026-12-16-gingerbread-date-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "render_run": 49778991968,
+      "render": {
+        "qa": "passed",
+        "duration_s": 19.0,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 80.0
+      },
+      "scheduled_at": "2026-12-16T13:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-16T11:58:14.000Z",
+        "publish_run": 49778991968,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhAjM55uQSJ/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7719870016258051361"
+        }
+      },
+      "note": "Producción automática (GitHub) 13:00. QA superado (19.0 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-16-lawn-paranoia-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: QA NO superado: duración 14.5s fuera de 15–180 s"
+    },
+    {
+      "id": "2026-12-16-lawn-paranoia-r2-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "render_run": 49804234030,
+      "render": {
+        "qa": "passed",
+        "duration_s": 16.7,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 75.0
+      },
+      "scheduled_at": "2026-12-16T15:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-16T13:58:58.000Z",
+        "publish_run": 49804234030,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhAxBUUgu8v/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7719901142557134119"
+        }
+      },
+      "note": "Producción automática (GitHub) 15:00. QA superado (16.7 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-16-fridge-ad-01-en",
+      "case": "Rocco fake ad: smart fridge improves your life three ways (locks, tells mom, sells your cheese); twist: Rocco is inside; sets: fridgead, fridgenight, fridgemom, fridgesale, fridgeinside",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "note": "Producción automática (GitHub) 18:00. QA superado (16.8 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
+      "render_run": 49828767860,
+      "render": {
+        "qa": "passed",
+        "duration_s": 16.8,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 60.0
+      },
+      "scheduled_at": "2026-12-16T18:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-16T16:59:00.000Z",
+        "publish_run": 49828767860,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhBFoLBgxt9/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7719947542955314471",
+          "youtube": "https://www.youtube.com/shorts/e27P2sBDYSY"
+        }
+      }
+    },
+    {
+      "id": "2026-12-16-stadium-nachos-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "render_run": 49824416286,
+      "render": {
+        "qa": "passed",
+        "duration_s": 29.97,
+        "voice": "gemini-3.8-flash-lite-tts",
+        "audio_sync_on_beat_pct": 80.0
+      },
+      "scheduled_at": "2026-12-16T17:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-16T15:59:09.000Z",
+        "publish_run": 49824416286,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhA-x8qvUWk/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7719932141987040545"
+        }
+      },
+      "note": "Producción automática (GitHub) 17:00. QA superado (29.97 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-16-thermostat-dad-01-en",
+      "case": "POV: meet the parents at Christmas, house rules (thermostat, good towels, ham, basement), dad on the stairs; sets: inlawporch, inlawden, inlawbath, inlawdining, inlawcellar, inlawnight, inlawstairs",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "queued",
+      "note": "Producción 20:30 (Claude)."
+    },
+    {
+      "id": "2026-12-17-dumpster-luxury-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 50082605428,
+      "render": {
+        "qa": "passed",
+        "duration_s": 20.17,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 80.0
+      },
+      "scheduled_at": null,
+      "published": {
+        "mode": "now",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": null,
+        "publish_run": 50082605428
+      },
+      "note": "Producción automática (GitHub) 15:00. QA superado (20.17 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-18-accidental-emperor-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: revisión visual: In frame 11 (penultimate frame), two overlay headlines ('GALACTIC OVERLORD' in white and yellow) are drawn directly on top of each other, making the text overlapping and hard to read. · (revisado por gemini/gemini-3.5-flash)"
+    },
+    {
+      "id": "2026-12-18-accidental-emperor-r2-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "render_run": 50283783247,
+      "render": {
+        "qa": "passed",
+        "duration_s": 21.23,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 80.0
+      },
+      "scheduled_at": "2026-12-18T13:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-18T11:59:16.000Z",
+        "publish_run": 50283783247,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhFs-s5tFBN/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7720612492019289383"
+        }
+      },
+      "note": "Producción automática (GitHub) 13:00. QA superado (21.23 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-18-failed-lives-rocco-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: revisión visual: The red barn building is floating in the air at an angle in frames 6 and 7. · (revisado por gemini/gemini-3.5-flash)"
+    },
+    {
+      "id": "2026-12-18-failed-lives-rocco-r2-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: revisión visual: Frames 9–11 show a modern gas station on Earth, which contradicts the script line about ruling the galaxy in the year 3000. · The main character Rocco is missing from Frame 6. · (revisado por gemini/gemini-3.5-flash)"
+    },
+    {
+      "id": "2026-12-18-failed-lives-rocco-r3-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 50306742470,
+      "render": {
+        "qa": "passed",
+        "duration_s": 20.83,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 100.0
+      },
+      "scheduled_at": null,
+      "published": {
+        "mode": "now",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": null,
+        "publish_run": 50306742470
+      },
+      "note": "Producción automática (GitHub) 15:00. QA superado (20.83 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-18-hammered-wedding-01-en",
+      "status": "published",
+      "title": "POV: You Got Hammered At A Wedding",
+      "render_run": 50323826831,
+      "render": {
+        "qa": "passed",
+        "duration_s": 16.07,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 100.0
+      },
+      "scheduled_at": "2026-12-18T18:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-18T16:59:28.000Z",
+        "publish_run": 50323826831,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhGPRHTSOdV/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7720689809903111463",
+          "youtube": "https://www.youtube.com/shorts/0qu8zBtBJAc"
+        }
+      },
+      "note": "Producción automática (GitHub) 18:00. QA superado (16.07 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
+    },
+    {
+      "id": "2026-12-18-whispering-empire-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "render_run": 50320653061,
+      "render": {
+        "qa": "passed",
+        "duration_s": 22.37,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 75.0
+      },
+      "scheduled_at": "2026-12-18T17:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-18T16:01:14.000Z",
+        "publish_run": 50320653061,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhGJ52_iJ-o/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7720677407698554151"
+        }
+      },
+      "note": "Producción automática (GitHub) 17:00. QA superado (22.37 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-18-zaza-airport-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "title": "POV: You Got Cooked On Zaza At The Airport",
+      "slot": "20:30",
+      "render_run": 50349607741,
+      "render": {
+        "qa": "passed",
+        "duration_s": 16.83
+      },
+      "scheduled_at": "2026-12-18T20:30+0100",
+      "published": {
+        "mode": "later",
+        "buffer_ids": {
+          "instagram": "6b2572ed44cf8408dad6ef19",
+          "tiktok": "6b2572ee582f23ac1bf8d9cd",
+          "youtube": "6b2572eee7c97fdf6b25bef2"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhGgij9OB_s/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7720728549014981927",
+          "youtube": "https://www.youtube.com/shorts/5T1YlIETHU4"
+        }
+      }
+    },
+    {
+      "id": "2026-12-18-office-party-copier-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "note": "Producción 23:00 (Claude). QA superado (17.1 s, -14.0 LUFS); Buffer IG 6b25986fbbeddcdd5048f97f, TT 6b25986f54df89886e5f789e, YT 6b259870a59049041a5d2fb1",
+      "render_run": 50377659801,
+      "render": {
+        "qa": "passed",
+        "duration_s": 17.1,
+        "lufs": -14.0
+      },
+      "scheduled_at": "2026-12-18T23:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-18T22:00:42.000Z",
+        "publish_run": 50382159076,
+        "post_ids": {
+          "instagram": "6b25986fbbeddcdd5048f97f",
+          "tiktok": "6b25986f54df89886e5f789e",
+          "youtube": "6b259870a59049041a5d2fb1"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhGydpiBHTE/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7720768362682256679",
+          "youtube": "https://www.youtube.com/shorts/rxcKcm4_Z9o"
+        }
+      }
+    },
+    {
+      "id": "2026-12-19-checkout-king-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "render_run": 50478199202,
+      "render": {
+        "qa": "passed",
+        "duration_s": 17.97,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 100.0
+      },
+      "scheduled_at": "2026-12-19T13:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-19T11:58:08.000Z",
+        "publish_run": 50478199202,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhIRlmozcVp/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7720983260108475687"
+        }
+      },
+      "note": "Producción automática (GitHub) 13:00. QA superado (17.97 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-19-banned-gyms-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "publish_failed",
+      "render_run": 50489379165,
+      "render": {
+        "qa": "passed",
+        "duration_s": 19.27,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 50.0
+      },
+      "scheduled_at": "2026-12-19T15:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-19T13:58:33.000Z",
+        "publish_run": 50489379165,
+        "status_check": {
+          "instagram": "error",
+          "tiktok": "sent"
+        },
+        "links": {
+          "tiktok": "https://tiktok.com/@orynaxx/video/7721014311400836391"
+        },
+        "failed": {
+          "instagram": "Uh-oh. It looks like this post is stuck processing. Retrying the post should work. If you still run into troubles, get in touch!"
+        }
+      },
+      "note": "Producción automática (GitHub) 15:00. QA superado (19.27 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-19-button-king-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "title": "POV: I Pressed Every Elevator Button",
+      "slot": "18:00",
+      "note": "Producción 18:00 (Claude). QA superado. IG, TikTok y YouTube programados en Buffer (YouTube reintentado con youtube_via=buffer: la cuenta premium lo admite).",
+      "scheduled_at": "2026-12-19T18:00+0100",
+      "render_run": 50502512032,
+      "render": {
+        "qa": "passed",
+        "duration_s": 21.17,
+        "lufs": -14.2
+      },
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-19T16:58:11.000Z",
+        "publish_run": 50502512032,
+        "post_ids": {
+          "instagram": "6b26a1dabd21f8f7dd284a92",
+          "tiktok": "6b26a1dbf5ecdd771cd11b5a",
+          "youtube": "6b26b318cdca2b4c2a2469f1"
+        },
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhIz6r2xKTk/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7721060564536970529",
+          "youtube": "https://www.youtube.com/shorts/ohoXj5BowDw"
+        }
+      }
+    },
+    {
+      "id": "2026-12-19-checkout-swat-01-en",
+      "lane": "test",
+      "prueba": true,
+      "status": "not_published",
+      "note": "Prueba no publicada: revisión visual: In scene 4, 'The manager approached Rocco like a final boss', the manager character is not visible in the corresponding frames (6 and 7), even though the setting is shown in third-person. · (revisado por gemini/gemini-3-flash-preview)"
+    },
+    {
+      "id": "2026-12-19-checkout-swat-r2-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 50507640139,
+      "render": {
+        "qa": "passed",
+        "duration_s": 16.53,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 83.3
+      },
+      "scheduled_at": null,
+      "published": {
+        "mode": "now",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": null,
+        "publish_run": 50507640139
+      },
+      "note": "Producción automática (GitHub) 17:00. QA superado (16.53 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-19-driveway-ticket-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "title": "POV: I Got A Ticket In My Own Driveway",
+      "slot": "20:30",
+      "scheduled_at": "2026-12-19T20:30+0100",
+      "note": "Producción 20:30 (Claude). QA superado. IG, TikTok y YouTube programados en Buffer. Experimento: cast recurring (Officer Bandit).",
+      "render_run": 50519850143,
+      "render": {
+        "qa": "passed",
+        "duration_s": 25.77,
+        "lufs": -14.1
+      },
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-19T19:28:53.000Z",
+        "publish_run": 50522450443,
+        "post_ids": {
+          "instagram": "6b26ca54cdca2b4c2a2dab4c",
+          "tiktok": "6b26ca54425e7504c44f34f5",
+          "youtube": "6b26ca55ba690c34a1eeefa9"
+        },
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhJFOLKhW1c/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7721099459039399201",
+          "youtube": "https://www.youtube.com/shorts/z4GyN6dvoVY"
+        }
+      }
+    },
+    {
+      "id": "2026-12-19-gas-station-hero-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "title": "POV: You Ate The 3 AM Gas Station Hot Dog",
+      "slot": "23:00",
+      "note": "Producción 23:00 (Claude). QA superado. IG, TikTok y YouTube programados en Buffer.",
+      "scheduled_at": "2026-12-19T23:00+0100",
+      "buffer_ids": {
+        "instagram": "6b26e6b08853afb10be5050c",
+        "tiktok": "6b26e6b1c7a6e541bde91866",
+        "youtube": "6b26e6b1425e7504c4595543"
+      },
+      "render_run": 50531743104,
+      "hashtag_set": "A",
+      "published": {
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhJWYbEhKew/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7721138077447523623",
+          "youtube": "https://www.youtube.com/shorts/UpXnVBRp_Hw"
+        }
+      },
+      "links": {
+        "instagram": "https://www.instagram.com/reel/DhJWYbEhKew/",
+        "tiktok": "https://tiktok.com/@orynaxx/video/7721138077447523623",
+        "youtube": "https://www.youtube.com/shorts/UpXnVBRp_Hw"
+      }
+    },
+    {
+      "id": "2026-12-20-glowing-mushroom-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "render_run": 50615419370,
+      "render": {
+        "qa": "passed",
+        "duration_s": 16.57,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 75.0
+      },
+      "scheduled_at": "2026-12-20T13:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-20T11:58:48.000Z",
+        "publish_run": 50615419370,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhK2ht6BTum/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7721354529362545953"
+        }
+      },
+      "note": "Producción automática (GitHub) 13:00. QA superado (16.57 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
+    },
+    {
+      "id": "2026-12-20-one-cookie-heist-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "published",
+      "title": "POV: I Steal One Cookie Every Night",
+      "slot": "18:00",
+      "note": "Producción automática (GitHub) 18:00. QA superado (44.77 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
+      "render_run": 50643949740,
+      "render": {
+        "qa": "passed",
+        "duration_s": 44.77,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 75.0
+      },
+      "scheduled_at": "2026-12-20T18:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-20T16:59:04.000Z",
+        "publish_run": 50643949740,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent",
+          "youtube": "sent"
+        },
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhLY1DRAwjF/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7721431927802105121",
+          "youtube": "https://www.youtube.com/shorts/hKn1kPudmW0"
+        }
+      }
+    },
+    {
+      "id": "2026-12-20-calm-teal-dmv-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "queued",
+      "title": "POV: You Got Trapped In The Teal DMV",
+      "slot": "20:30",
+      "note": "Reintento del día (Luis: 'tiene que salir'), salida 21:00.",
+      "render_run": 50657407127
+    },
+    {
+      "id": "2026-12-20-check-standoff-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "queued",
+      "title": "POV: You Accidentally Paid For Nine People",
+      "slot": "23:00",
+      "note": "Producción 23:00 (Claude). Recreación de The Fastest Gun in the West; exp: impact_particles. Sin reintento (el del día ya se gastó)."
     }
-   },
-   "note": "Producción automática (GitHub) 18:00. QA superado (16.33 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
-  },
-  {
-   "id": "2026-12-14-car-wash-god-01-en",
-   "lane": "test",
-   "prueba": true,
-   "status": "not_published",
-   "note": "Prueba no publicada: el render falló"
-  },
-  {
-   "id": "2026-12-14-car-wash-god-r2-01-en",
-   "lane": "test",
-   "prueba": true,
-   "status": "not_published",
-   "note": "Prueba no publicada: el render falló"
-  },
-  {
-   "id": "2026-12-14-snow-robot-war-01-en",
-   "case": "Rocco's snow war diary with neighbor Todd: literal snow robot (gift-wrapped snow, frozen pork shoulder, steamroller); sets: snow_duel, snow_dump, snow_gift, snow_ham, snow_roller, snow_rematch",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "note": "Producción 20:30 (Claude). Buffer IG 6b20334aeade056de171c28f, TT 6b20334a0e7abff5fdd82bad, YT 6b20334b092222675d453251",
-   "render_run": 49355010596,
-   "render": {
-    "qa": "passed",
-    "duration_s": 23.07,
-    "voice": "gemini-3.8-flash-tts"
-   },
-   "scheduled_at": "2026-12-14T20:29+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok",
-     "youtube"
-    ],
-    "youtube_via": "buffer",
-    "due_at": "2026-12-14T19:28:50.000Z",
-    "publish_run": 49358634455
-   },
-   "published_at": "2026-12-14T20:30+0100",
-   "links": {
-    "youtube": "https://www.youtube.com/shorts/wW3rNJkVeyU",
-    "instagram": "https://www.instagram.com/reel/Dg8NMvYBHY8/",
-    "tiktok": "https://tiktok.com/@orynaxx/video/7719244003543207201"
-   }
-  },
-  {
-   "id": "2026-12-14-nachos-sell-me-01-en",
-   "case": "I Paid $19 for Stadium Nachos (POV spiral: lost since Sunday, horn moves stomach, nacho stand adopts Rocco and sells him); sets: nachostand, nachomaze, nachomenu, stadium",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "note": "Producción 23:00 (Claude). Buffer IG 6b205397348828615c89aae5, TT 6b2053988e6f34e58132225e, YT 6b2053980dd3df40c0c3d348",
-   "scheduled_at": "2026-12-14T22:58+0100",
-   "render_run": 49381665464,
-   "render": {
-    "qa": "passed",
-    "duration_s": 24.17
-   },
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok",
-     "youtube"
-    ],
-    "youtube_via": "buffer",
-    "due_at": "2026-12-14T21:58:41.000Z",
-    "publish_run": 49386865970,
-    "links": {
-     "instagram": "https://www.instagram.com/reel/Dg8eVPIh6z8/",
-     "tiktok": "https://tiktok.com/@orynaxx/video/7719282576006925607",
-     "youtube": "https://www.youtube.com/shorts/GbbTdFC9jCg"
-    }
-   }
-  },
-  {
-   "id": "2026-12-15-office-party-01-en",
-   "lane": "test",
-   "prueba": true,
-   "status": "not_published",
-   "note": "Prueba no publicada: revisión visual: Frame 0:23 has two headline/caption text overlays drawn on top of each other ('$3 MILLION BUDGET' in red overlapping blue text), making it unreadable. · (revisado por gemini/gemini-3.5-flash)"
-  },
-  {
-   "id": "2026-12-15-office-party-r2-01-en",
-   "lane": "test",
-   "prueba": true,
-   "status": "not_published",
-   "note": "Prueba no publicada: revisión visual: In frames 3, 7, 9, and 11, the text overlays/headlines are drawn on top of each other, making them difficult to read. · There is a contradiction between the script and the visuals in frames 11 and 12: the script and headline specify 'Taco Bell', but the building in the 3D scene is labeled 'BURGER BARN'. · (revisado por gemini/gemini-3-flash-preview)"
-  },
-  {
-   "id": "2026-12-15-alien-coach-01-en",
-   "lane": "test",
-   "prueba": true,
-   "status": "not_published",
-   "note": "Prueba no publicada: revisión visual: Main character missing in frame 12. · (revisado por gemini/gemini-3.5-flash)"
-  },
-  {
-   "id": "2026-12-15-mom-vs-app-01-en",
-   "case": "POV: Mom and a dating app fight over Rocco's love life, age 16 to 80 (life story, wedding to a trash lid first); sets: lidwedding, promgym, swipehq, momchurch, ribsdate, porchhome",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "note": "Producción automática (GitHub) 18:00. QA superado (37.03 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
-   "render_run": 49575673522,
-   "render": {
-    "qa": "passed",
-    "duration_s": 37.03,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 83.3
-   },
-   "scheduled_at": "2026-12-15T18:00+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok",
-     "youtube"
-    ],
-    "youtube_via": "buffer",
-    "due_at": "2026-12-15T16:58:32.000Z",
-    "publish_run": 49575673522,
-    "status_check": {
-     "instagram": "sent",
-     "tiktok": "sent",
-     "youtube": "sent"
-    },
-    "links": {
-     "instagram": "https://www.instagram.com/reel/Dg-gy6XO-Zu/",
-     "tiktok": "https://tiktok.com/@orynaxx/video/7719576371848121639",
-     "youtube": "https://www.youtube.com/shorts/ceVKBRlgoys"
-    }
-   }
-  },
-  {
-   "id": "2026-12-15-alien-coach-r2-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "scheduled",
-   "render_run": 49567114633,
-   "render": {
-    "qa": "passed",
-    "duration_s": 31.9,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 80.0
-   },
-   "scheduled_at": null,
-   "published": {
-    "mode": "now",
-    "networks": [
-     "instagram",
-     "tiktok"
-    ],
-    "youtube_via": null,
-    "due_at": null,
-    "publish_run": 49567114633
-   },
-   "note": "Producción automática (GitHub) 15:00. QA superado (31.9 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
-   "lane": "test",
-   "prueba": true
-  },
-  {
-   "id": "2026-12-15-door-job-01-en",
-   "case": "I Held One Door Open and Now I Work at a Hotel (alt-life petty war with Gerald, revolving door 1888); sets: hoteldoor, hotelrevolve, hotelunion, hotelparty",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "note": "Producción automática (GitHub) 20:30. QA superado (15.0 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
-   "render_run": 49607702708,
-   "render": {
-    "qa": "passed",
-    "duration_s": 15.0,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 100.0
-   },
-   "scheduled_at": "2026-12-15T20:30+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok",
-     "youtube"
-    ],
-    "youtube_via": "buffer",
-    "due_at": "2026-12-15T19:30:16.000Z",
-    "publish_run": 49607702708
-   },
-   "published_at": "2026-12-15T20:30+0100",
-   "links": {
-    "youtube": "https://www.youtube.com/shorts/JjsPol_2U18",
-    "instagram": "https://www.instagram.com/reel/Dg-yob1R3Su/",
-    "tiktok": "https://tiktok.com/@orynaxx/video/7719616114434624801"
-   }
-  },
-  {
-   "id": "2026-12-15-lost-bag-01-en",
-   "case": "Rocco escalation: your unclaimed suitcase gets sold in Alabama with Rocco inside; dentist buys him; you end up with a price tag; sets: bagbelt, bagstore, bagcheckout, toothoffice, bagaisle",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "note": "Producción 23:00 (Claude). Buffer IG 6b21aadf86bbc70fbb3df5d5, TT 6b21aae01392dd0f2a7e2473, YT 6b21aae08d48d31854045433",
-   "render_run": 49640402866,
-   "render": {
-    "qa": "passed",
-    "duration_s": 20.63,
-    "voice": "gemini-3.8-flash-tts"
-   },
-   "scheduled_at": "2026-12-15T22:59+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok",
-     "youtube"
-    ],
-    "youtube_via": "buffer",
-    "due_at": "2026-12-15T21:59:21.000Z",
-    "publish_run": 49646303290,
-    "status_check": {
-     "instagram": "sent",
-     "tiktok": "sent",
-     "youtube": "sent"
-    }
-   },
-   "published_at": "2026-12-15T23:00+0100",
-   "links": {
-    "instagram": "https://www.instagram.com/reel/Dg_DYKQMTgI/",
-    "tiktok": "https://tiktok.com/@orynaxx/video/7719654126677806375",
-    "youtube": "https://www.youtube.com/shorts/3HKn4C00BMs"
-   }
-  },
-  {
-   "id": "2026-12-16-gingerbread-date-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "render_run": 49778991968,
-   "render": {
-    "qa": "passed",
-    "duration_s": 19.0,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 80.0
-   },
-   "scheduled_at": "2026-12-16T13:00+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok"
-    ],
-    "youtube_via": null,
-    "due_at": "2026-12-16T11:58:14.000Z",
-    "publish_run": 49778991968,
-    "status_check": {
-     "instagram": "sent",
-     "tiktok": "sent"
-    },
-    "links": {
-     "instagram": "https://www.instagram.com/reel/DhAjM55uQSJ/",
-     "tiktok": "https://tiktok.com/@orynaxx/video/7719870016258051361"
-    }
-   },
-   "note": "Producción automática (GitHub) 13:00. QA superado (19.0 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
-   "lane": "test",
-   "prueba": true
-  },
-  {
-   "id": "2026-12-16-lawn-paranoia-01-en",
-   "lane": "test",
-   "prueba": true,
-   "status": "not_published",
-   "note": "Prueba no publicada: QA NO superado: duración 14.5s fuera de 15–180 s"
-  },
-  {
-   "id": "2026-12-16-lawn-paranoia-r2-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "render_run": 49804234030,
-   "render": {
-    "qa": "passed",
-    "duration_s": 16.7,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 75.0
-   },
-   "scheduled_at": "2026-12-16T15:00+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok"
-    ],
-    "youtube_via": null,
-    "due_at": "2026-12-16T13:58:58.000Z",
-    "publish_run": 49804234030,
-    "status_check": {
-     "instagram": "sent",
-     "tiktok": "sent"
-    },
-    "links": {
-     "instagram": "https://www.instagram.com/reel/DhAxBUUgu8v/",
-     "tiktok": "https://tiktok.com/@orynaxx/video/7719901142557134119"
-    }
-   },
-   "note": "Producción automática (GitHub) 15:00. QA superado (16.7 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
-   "lane": "test",
-   "prueba": true
-  },
-  {
-   "id": "2026-12-16-fridge-ad-01-en",
-   "case": "Rocco fake ad: smart fridge improves your life three ways (locks, tells mom, sells your cheese); twist: Rocco is inside; sets: fridgead, fridgenight, fridgemom, fridgesale, fridgeinside",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "note": "Producción automática (GitHub) 18:00. QA superado (16.8 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
-   "render_run": 49828767860,
-   "render": {
-    "qa": "passed",
-    "duration_s": 16.8,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 60.0
-   },
-   "scheduled_at": "2026-12-16T18:00+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok",
-     "youtube"
-    ],
-    "youtube_via": "buffer",
-    "due_at": "2026-12-16T16:59:00.000Z",
-    "publish_run": 49828767860,
-    "status_check": {
-     "instagram": "sent",
-     "tiktok": "sent",
-     "youtube": "sent"
-    },
-    "links": {
-     "instagram": "https://www.instagram.com/reel/DhBFoLBgxt9/",
-     "tiktok": "https://tiktok.com/@orynaxx/video/7719947542955314471",
-     "youtube": "https://www.youtube.com/shorts/e27P2sBDYSY"
-    }
-   }
-  },
-  {
-   "id": "2026-12-16-stadium-nachos-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "render_run": 49824416286,
-   "render": {
-    "qa": "passed",
-    "duration_s": 29.97,
-    "voice": "gemini-3.8-flash-lite-tts",
-    "audio_sync_on_beat_pct": 80.0
-   },
-   "scheduled_at": "2026-12-16T17:00+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok"
-    ],
-    "youtube_via": null,
-    "due_at": "2026-12-16T15:59:09.000Z",
-    "publish_run": 49824416286,
-    "status_check": {
-     "instagram": "sent",
-     "tiktok": "sent"
-    },
-    "links": {
-     "instagram": "https://www.instagram.com/reel/DhA-x8qvUWk/",
-     "tiktok": "https://tiktok.com/@orynaxx/video/7719932141987040545"
-    }
-   },
-   "note": "Producción automática (GitHub) 17:00. QA superado (29.97 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
-   "lane": "test",
-   "prueba": true
-  },
-  {
-   "id": "2026-12-16-thermostat-dad-01-en",
-   "case": "POV: meet the parents at Christmas, house rules (thermostat, good towels, ham, basement), dad on the stairs; sets: inlawporch, inlawden, inlawbath, inlawdining, inlawcellar, inlawnight, inlawstairs",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "queued",
-   "note": "Producción 20:30 (Claude)."
-  },
-  {
-   "id": "2026-12-17-dumpster-luxury-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "scheduled",
-   "render_run": 50082605428,
-   "render": {
-    "qa": "passed",
-    "duration_s": 20.17,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 80.0
-   },
-   "scheduled_at": null,
-   "published": {
-    "mode": "now",
-    "networks": [
-     "instagram",
-     "tiktok"
-    ],
-    "youtube_via": null,
-    "due_at": null,
-    "publish_run": 50082605428
-   },
-   "note": "Producción automática (GitHub) 15:00. QA superado (20.17 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
-   "lane": "test",
-   "prueba": true
-  },
-  {
-   "id": "2026-12-18-accidental-emperor-01-en",
-   "lane": "test",
-   "prueba": true,
-   "status": "not_published",
-   "note": "Prueba no publicada: revisión visual: In frame 11 (penultimate frame), two overlay headlines ('GALACTIC OVERLORD' in white and yellow) are drawn directly on top of each other, making the text overlapping and hard to read. · (revisado por gemini/gemini-3.5-flash)"
-  },
-  {
-   "id": "2026-12-18-accidental-emperor-r2-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "render_run": 50283783247,
-   "render": {
-    "qa": "passed",
-    "duration_s": 21.23,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 80.0
-   },
-   "scheduled_at": "2026-12-18T13:00+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok"
-    ],
-    "youtube_via": null,
-    "due_at": "2026-12-18T11:59:16.000Z",
-    "publish_run": 50283783247,
-    "status_check": {
-     "instagram": "sent",
-     "tiktok": "sent"
-    },
-    "links": {
-     "instagram": "https://www.instagram.com/reel/DhFs-s5tFBN/",
-     "tiktok": "https://tiktok.com/@orynaxx/video/7720612492019289383"
-    }
-   },
-   "note": "Producción automática (GitHub) 13:00. QA superado (21.23 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
-   "lane": "test",
-   "prueba": true
-  },
-  {
-   "id": "2026-12-18-failed-lives-rocco-01-en",
-   "lane": "test",
-   "prueba": true,
-   "status": "not_published",
-   "note": "Prueba no publicada: revisión visual: The red barn building is floating in the air at an angle in frames 6 and 7. · (revisado por gemini/gemini-3.5-flash)"
-  },
-  {
-   "id": "2026-12-18-failed-lives-rocco-r2-01-en",
-   "lane": "test",
-   "prueba": true,
-   "status": "not_published",
-   "note": "Prueba no publicada: revisión visual: Frames 9–11 show a modern gas station on Earth, which contradicts the script line about ruling the galaxy in the year 3000. · The main character Rocco is missing from Frame 6. · (revisado por gemini/gemini-3.5-flash)"
-  },
-  {
-   "id": "2026-12-18-failed-lives-rocco-r3-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "scheduled",
-   "render_run": 50306742470,
-   "render": {
-    "qa": "passed",
-    "duration_s": 20.83,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 100.0
-   },
-   "scheduled_at": null,
-   "published": {
-    "mode": "now",
-    "networks": [
-     "instagram",
-     "tiktok"
-    ],
-    "youtube_via": null,
-    "due_at": null,
-    "publish_run": 50306742470
-   },
-   "note": "Producción automática (GitHub) 15:00. QA superado (20.83 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
-   "lane": "test",
-   "prueba": true
-  },
-  {
-   "id": "2026-12-18-hammered-wedding-01-en",
-   "status": "published",
-   "title": "POV: You Got Hammered At A Wedding",
-   "render_run": 50323826831,
-   "render": {
-    "qa": "passed",
-    "duration_s": 16.07,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 100.0
-   },
-   "scheduled_at": "2026-12-18T18:00+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok",
-     "youtube"
-    ],
-    "youtube_via": "buffer",
-    "due_at": "2026-12-18T16:59:28.000Z",
-    "publish_run": 50323826831,
-    "status_check": {
-     "instagram": "sent",
-     "tiktok": "sent",
-     "youtube": "sent"
-    },
-    "links": {
-     "instagram": "https://www.instagram.com/reel/DhGPRHTSOdV/",
-     "tiktok": "https://tiktok.com/@orynaxx/video/7720689809903111463",
-     "youtube": "https://www.youtube.com/shorts/0qu8zBtBJAc"
-    }
-   },
-   "note": "Producción automática (GitHub) 18:00. QA superado (16.07 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)"
-  },
-  {
-   "id": "2026-12-18-whispering-empire-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "render_run": 50320653061,
-   "render": {
-    "qa": "passed",
-    "duration_s": 22.37,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 75.0
-   },
-   "scheduled_at": "2026-12-18T17:00+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok"
-    ],
-    "youtube_via": null,
-    "due_at": "2026-12-18T16:01:14.000Z",
-    "publish_run": 50320653061,
-    "status_check": {
-     "instagram": "sent",
-     "tiktok": "sent"
-    },
-    "links": {
-     "instagram": "https://www.instagram.com/reel/DhGJ52_iJ-o/",
-     "tiktok": "https://tiktok.com/@orynaxx/video/7720677407698554151"
-    }
-   },
-   "note": "Producción automática (GitHub) 17:00. QA superado (22.37 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
-   "lane": "test",
-   "prueba": true
-  },
-  {
-   "id": "2026-12-18-zaza-airport-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "title": "POV: You Got Cooked On Zaza At The Airport",
-   "slot": "20:30",
-   "render_run": 50349607741,
-   "render": {
-    "qa": "passed",
-    "duration_s": 16.83
-   },
-   "scheduled_at": "2026-12-18T20:30+0100",
-   "published": {
-    "mode": "later",
-    "buffer_ids": {
-     "instagram": "6b2572ed44cf8408dad6ef19",
-     "tiktok": "6b2572ee582f23ac1bf8d9cd",
-     "youtube": "6b2572eee7c97fdf6b25bef2"
-    },
-    "links": {
-     "instagram": "https://www.instagram.com/reel/DhGgij9OB_s/",
-     "tiktok": "https://tiktok.com/@orynaxx/video/7720728549014981927",
-     "youtube": "https://www.youtube.com/shorts/5T1YlIETHU4"
-    }
-   }
-  },
-  {
-   "id": "2026-12-18-office-party-copier-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "note": "Producción 23:00 (Claude). QA superado (17.1 s, -14.0 LUFS); Buffer IG 6b25986fbbeddcdd5048f97f, TT 6b25986f54df89886e5f789e, YT 6b259870a59049041a5d2fb1",
-   "render_run": 50377659801,
-   "render": {
-    "qa": "passed",
-    "duration_s": 17.1,
-    "lufs": -14.0
-   },
-   "scheduled_at": "2026-12-18T23:00+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok",
-     "youtube"
-    ],
-    "youtube_via": "buffer",
-    "due_at": "2026-12-18T22:00:42.000Z",
-    "publish_run": 50382159076,
-    "post_ids": {
-     "instagram": "6b25986fbbeddcdd5048f97f",
-     "tiktok": "6b25986f54df89886e5f789e",
-     "youtube": "6b259870a59049041a5d2fb1"
-    },
-    "links": {
-     "instagram": "https://www.instagram.com/reel/DhGydpiBHTE/",
-     "tiktok": "https://tiktok.com/@orynaxx/video/7720768362682256679",
-     "youtube": "https://www.youtube.com/shorts/rxcKcm4_Z9o"
-    }
-   }
-  },
-  {
-   "id": "2026-12-19-checkout-king-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "render_run": 50478199202,
-   "render": {
-    "qa": "passed",
-    "duration_s": 17.97,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 100.0
-   },
-   "scheduled_at": "2026-12-19T13:00+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok"
-    ],
-    "youtube_via": null,
-    "due_at": "2026-12-19T11:58:08.000Z",
-    "publish_run": 50478199202,
-    "status_check": {
-     "instagram": "sent",
-     "tiktok": "sent"
-    },
-    "links": {
-     "instagram": "https://www.instagram.com/reel/DhIRlmozcVp/",
-     "tiktok": "https://tiktok.com/@orynaxx/video/7720983260108475687"
-    }
-   },
-   "note": "Producción automática (GitHub) 13:00. QA superado (17.97 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
-   "lane": "test",
-   "prueba": true
-  },
-  {
-   "id": "2026-12-19-banned-gyms-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "publish_failed",
-   "render_run": 50489379165,
-   "render": {
-    "qa": "passed",
-    "duration_s": 19.27,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 50.0
-   },
-   "scheduled_at": "2026-12-19T15:00+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok"
-    ],
-    "youtube_via": null,
-    "due_at": "2026-12-19T13:58:33.000Z",
-    "publish_run": 50489379165,
-    "status_check": {
-     "instagram": "error",
-     "tiktok": "sent"
-    },
-    "links": {
-     "tiktok": "https://tiktok.com/@orynaxx/video/7721014311400836391"
-    },
-    "failed": {
-     "instagram": "Uh-oh. It looks like this post is stuck processing. Retrying the post should work. If you still run into troubles, get in touch!"
-    }
-   },
-   "note": "Producción automática (GitHub) 15:00. QA superado (19.27 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
-   "lane": "test",
-   "prueba": true
-  },
-  {
-   "id": "2026-12-19-button-king-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "title": "POV: I Pressed Every Elevator Button",
-   "slot": "18:00",
-   "note": "Producción 18:00 (Claude). QA superado. IG, TikTok y YouTube programados en Buffer (YouTube reintentado con youtube_via=buffer: la cuenta premium lo admite).",
-   "scheduled_at": "2026-12-19T18:00+0100",
-   "render_run": 50502512032,
-   "render": {
-    "qa": "passed",
-    "duration_s": 21.17,
-    "lufs": -14.2
-   },
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok",
-     "youtube"
-    ],
-    "youtube_via": "buffer",
-    "due_at": "2026-12-19T16:58:11.000Z",
-    "publish_run": 50502512032,
-    "post_ids": {
-     "instagram": "6b26a1dabd21f8f7dd284a92",
-     "tiktok": "6b26a1dbf5ecdd771cd11b5a",
-     "youtube": "6b26b318cdca2b4c2a2469f1"
-    },
-    "status_check": {
-     "instagram": "sent",
-     "tiktok": "sent",
-     "youtube": "sent"
-    },
-    "links": {
-     "instagram": "https://www.instagram.com/reel/DhIz6r2xKTk/",
-     "tiktok": "https://tiktok.com/@orynaxx/video/7721060564536970529",
-     "youtube": "https://www.youtube.com/shorts/ohoXj5BowDw"
-    }
-   }
-  },
-  {
-   "id": "2026-12-19-checkout-swat-01-en",
-   "lane": "test",
-   "prueba": true,
-   "status": "not_published",
-   "note": "Prueba no publicada: revisión visual: In scene 4, 'The manager approached Rocco like a final boss', the manager character is not visible in the corresponding frames (6 and 7), even though the setting is shown in third-person. · (revisado por gemini/gemini-3-flash-preview)"
-  },
-  {
-   "id": "2026-12-19-checkout-swat-r2-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "scheduled",
-   "render_run": 50507640139,
-   "render": {
-    "qa": "passed",
-    "duration_s": 16.53,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 83.3
-   },
-   "scheduled_at": null,
-   "published": {
-    "mode": "now",
-    "networks": [
-     "instagram",
-     "tiktok"
-    ],
-    "youtube_via": null,
-    "due_at": null,
-    "publish_run": 50507640139
-   },
-   "note": "Producción automática (GitHub) 17:00. QA superado (16.53 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
-   "lane": "test",
-   "prueba": true
-  },
-  {
-   "id": "2026-12-19-driveway-ticket-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "title": "POV: I Got A Ticket In My Own Driveway",
-   "slot": "20:30",
-   "scheduled_at": "2026-12-19T20:30+0100",
-   "note": "Producción 20:30 (Claude). QA superado. IG, TikTok y YouTube programados en Buffer. Experimento: cast recurring (Officer Bandit).",
-   "render_run": 50519850143,
-   "render": {
-    "qa": "passed",
-    "duration_s": 25.77,
-    "lufs": -14.1
-   },
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok",
-     "youtube"
-    ],
-    "youtube_via": "buffer",
-    "due_at": "2026-12-19T19:28:53.000Z",
-    "publish_run": 50522450443,
-    "post_ids": {
-     "instagram": "6b26ca54cdca2b4c2a2dab4c",
-     "tiktok": "6b26ca54425e7504c44f34f5",
-     "youtube": "6b26ca55ba690c34a1eeefa9"
-    },
-    "status_check": {
-     "instagram": "sent",
-     "tiktok": "sent",
-     "youtube": "sent"
-    },
-    "links": {
-     "instagram": "https://www.instagram.com/reel/DhJFOLKhW1c/",
-     "tiktok": "https://tiktok.com/@orynaxx/video/7721099459039399201",
-     "youtube": "https://www.youtube.com/shorts/z4GyN6dvoVY"
-    }
-   }
-  },
-  {
-   "id": "2026-12-19-gas-station-hero-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "title": "POV: You Ate The 3 AM Gas Station Hot Dog",
-   "slot": "23:00",
-   "note": "Producción 23:00 (Claude). QA superado. IG, TikTok y YouTube programados en Buffer.",
-   "scheduled_at": "2026-12-19T23:00+0100",
-   "buffer_ids": {
-    "instagram": "6b26e6b08853afb10be5050c",
-    "tiktok": "6b26e6b1c7a6e541bde91866",
-    "youtube": "6b26e6b1425e7504c4595543"
-   },
-   "render_run": 50531743104,
-   "hashtag_set": "A",
-   "published": {
-    "status_check": {
-     "instagram": "sent",
-     "tiktok": "sent",
-     "youtube": "sent"
-    },
-    "links": {
-     "instagram": "https://www.instagram.com/reel/DhJWYbEhKew/",
-     "tiktok": "https://tiktok.com/@orynaxx/video/7721138077447523623",
-     "youtube": "https://www.youtube.com/shorts/UpXnVBRp_Hw"
-    }
-   },
-   "links": {
-    "instagram": "https://www.instagram.com/reel/DhJWYbEhKew/",
-    "tiktok": "https://tiktok.com/@orynaxx/video/7721138077447523623",
-    "youtube": "https://www.youtube.com/shorts/UpXnVBRp_Hw"
-   }
-  },
-  {
-   "id": "2026-12-20-glowing-mushroom-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "published",
-   "render_run": 50615419370,
-   "render": {
-    "qa": "passed",
-    "duration_s": 16.57,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 75.0
-   },
-   "scheduled_at": "2026-12-20T13:00+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok"
-    ],
-    "youtube_via": null,
-    "due_at": "2026-12-20T11:58:48.000Z",
-    "publish_run": 50615419370,
-    "status_check": {
-     "instagram": "sent",
-     "tiktok": "sent"
-    },
-    "links": {
-     "instagram": "https://www.instagram.com/reel/DhK2ht6BTum/",
-     "tiktok": "https://tiktok.com/@orynaxx/video/7721354529362545953"
-    }
-   },
-   "note": "Producción automática (GitHub) 13:00. QA superado (16.57 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
-   "lane": "test",
-   "prueba": true
-  },
-  {
-   "id": "2026-12-20-one-cookie-heist-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "scheduled",
-   "title": "POV: I Steal One Cookie Every Night",
-   "slot": "18:00",
-   "note": "Producción automática (GitHub) 18:00. QA superado (44.77 s, -14.3 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
-   "render_run": 50643949740,
-   "render": {
-    "qa": "passed",
-    "duration_s": 44.77,
-    "voice": "gemini-3.8-flash-tts",
-    "audio_sync_on_beat_pct": 75.0
-   },
-   "scheduled_at": "2026-12-20T18:00+0100",
-   "published": {
-    "mode": "later",
-    "networks": [
-     "instagram",
-     "tiktok",
-     "youtube"
-    ],
-    "youtube_via": "buffer",
-    "due_at": "2026-12-20T16:59:04.000Z",
-    "publish_run": 50643949740
-   }
-  },
-  {
-   "id": "2026-12-20-calm-teal-dmv-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "queued",
-   "title": "POV: You Got Trapped In The Teal DMV",
-   "slot": "20:30",
-   "note": "Reintento del día (Luis: 'tiene que salir'), salida 21:00.",
-   "render_run": 50657407127
-  },
-  {
-   "id": "2026-12-20-check-standoff-01-en",
-   "pillar": "comedy",
-   "style": "infographic",
-   "status": "queued",
-   "title": "POV: You Accidentally Paid For Nine People",
-   "slot": "23:00",
-   "note": "Producción 23:00 (Claude). Recreación de The Fastest Gun in the West; exp: impact_particles. Sin reintento (el del día ya se gastó)."
-  }
- ]
+  ]
 }
