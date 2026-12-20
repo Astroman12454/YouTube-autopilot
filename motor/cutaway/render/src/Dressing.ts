@@ -96,6 +96,22 @@ function groundDetail(A: O, k: O, stand: number, seed: number, sandy: boolean) {
   m.rotation.x = -Math.PI / 2; m.position.set(0, 0.014, stand - 4.5); m.receiveShadow = true; m.userData.plane = true; m.name = "camino"; k.s.add(m);
 }
 
+/** Suelo de los LADOS en exteriores (20-12-2026): manchas, grietas y matices suaves en gris/oscuro/claro que valen para cualquier suelo
+ *  (hierba, asfalto, arena), para que al girar la cámara no aparezca un plano liso de un solo color. Plano: no tapa nada. */
+function sideGround(A: O, k: O, stand: number, seed: number) {
+  for (const side of [-1, 1]) {
+    const m = canvasMesh(A, 9, 16, (c) => {
+      c.clearRect(0, 0, 256, 256);
+      for (let i = 0; i < 120; i++) { const x = (Math.sin(i * 12.9 + seed + side * 5) * .5 + .5) * 256, y = (Math.sin(i * 78.2 + seed - side * 3) * .5 + .5) * 256;
+        c.fillStyle = i % 3 === 0 ? `rgba(255,255,255,${.06 + (i % 4) * .02})` : `rgba(0,0,0,${.07 + (i % 5) * .025})`;
+        c.beginPath(); c.ellipse(x, y, 4 + (i % 7) * 3, 2 + (i % 4) * 1.5, i, 0, Math.PI * 2); c.fill(); }
+      c.strokeStyle = "rgba(0,0,0,.14)"; c.lineWidth = 2;
+      for (let j = 0; j < 6; j++) { c.beginPath(); let x = 30 + j * 40, y = 20 + (j * 37) % 200; c.moveTo(x, y); for (let q = 0; q < 5; q++) { x += 10 + (q * 7 + j) % 14 - 7; y += 14; c.lineTo(x, y); } c.stroke(); }
+    }, 256, 256);
+    m.rotation.x = -Math.PI / 2; m.position.set(side * 7.2, 0.013, stand - 6); m.receiveShadow = true; m.userData.plane = true; m.name = "suelo_lado"; k.s.add(m);
+  }
+}
+
 /** Pared del fondo: cuadros, pósteres y estantes donde está libre (una pared lisa se ve vacía en vertical). */
 function wallDecor(A: O, k: O, b: DressBounds, seed: number): number {
   const wallZ = b.z0 + 0.17, busy: THREE.Box3[] = [];
@@ -119,6 +135,81 @@ function wallDecor(A: O, k: O, b: DressBounds, seed: number): number {
     }, 256, 192);
     (pic.material as THREE.MeshStandardMaterial).transparent = false; pic.position.z = 0.025; g.add(pic);
     busy.push(me); n++;
+  }
+  return n;
+}
+
+/** Los LADOS del escenario (Luis, 20-12-2026: «cuando la cámara balancea a izquierda y derecha se ve que el escenario está más vacío que
+ *  en el centro; no se pueden ver vacíos en ningún momento»). El relleno de arriba solo miraba la franja de detrás del protagonista
+ *  (|x| < 3,2 m); aquí se rellenan las dos franjas laterales (de 3 m hasta la pared, o hasta 10 m en la calle), de la pared del fondo hasta
+ *  la altura del protagonista, con piezas del tema y gente, también altas. Mismas pruebas: nada choca, nada se sale, nada delante. */
+function sideFill(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, z: number, ry: number, o: O) => void>, b: DressBounds,
+                  seed: number, boxes: THREE.Box3[], th: Theme): number {
+  const inner = 2.9, outer = b.indoor ? b.hx - 0.55 : 10, zLo = b.indoor ? b.z0 + 0.6 : -13, zHi = b.stand - 0.35;
+  if (outer - inner < 0.8 || zHi - zLo < 1) return 0;
+  const want = b.indoor ? Math.max(3, Math.round((outer - inner) * (zHi - zLo) / 5)) : 9;
+  let added = 0;
+  // el público y la gente que se mueve ocupa más que su caja quieta: se reserva su zona con margen (concourse: planta atravesada por la cola)
+  k.s.traverse((o: THREE.Object3D) => { if (/crowd|fans|stands|walker|paseante/i.test(`${o.name} ${o.userData.kind ?? ""}`)) { o.updateMatrixWorld(true); const bx = new THREE.Box3().setFromObject(o); if (!bx.isEmpty()) { bx.expandByScalar(0.7); bx.min.z = -60; bx.max.z = 60; boxes.push(bx); } } });   // todo su carril, hacia delante y hacia atrás
+  for (const side of [-1, 1]) {
+    const band = new THREE.Box3(new THREE.Vector3(side < 0 ? -outer - 0.3 : inner, 0, zLo), new THREE.Vector3(side < 0 ? -inner : outer + 0.3, 3, zHi));
+    let have = boxes.filter((bx) => bx.intersectsBox(band)).length;
+    const queue: [string, O][] = [];
+    th.props.forEach((pr) => queue.push([pr, {}]));
+    th.figs.forEach((f, i) => queue.push(["figure", { ...f, phone: f.phone && i % 2 === 1 }]));
+    (b.indoor ? ["plant", "plant"] : th === GENERIC_OUT || /\b(bus|street|city|sidewalk|town|downtown|square|plaza|suburb)\b/.test(th.keys.source)
+      ? ["car", "tree", "hydrant", "bush", "sign_post", "lamp", "car", "trash_can", "bush", "tree"] : ["tree", "bush", "lamp", "bush", "tree", "rock"]).forEach((pr) => queue.push([pr, {}]));
+    let si = 0;
+    for (let qi = 0; have < want && qi < queue.length * 2; qi++) {
+      const [kind, o] = queue[qi % queue.length]; const f = PROPS[kind]; if (!f) continue;
+      if (!b.indoor && /^(store_shelf|bookshelf|desk_pc|water_cooler|vending|arcade|slot_machine|school_desk|armchair|food_shelf|display_case|bed|plant)$/.test(kind)) continue;
+      for (let tries = 0; tries < 5; tries++, si++) {
+        const u = rnd(seed + 900 + side * 77 + si * 3), v = rnd(seed + 901 + side * 77 + si * 3);
+        const x = side * (inner + 0.4 + u * (outer - inner - 0.6)), z = zLo + v * (zHi - zLo);
+        const n0 = k.s.children.length, u0 = k.ups.length;
+        const NAT = /^(tree|bush|pine|palm|cactus|rock|plant)$/;
+        const ry = kind === "figure" ? Math.atan2(-x, 6 - z) * 0.7 : NAT.test(kind) ? si % 3 : -side * Math.PI / 2 * (b.indoor ? 1 : 0.3);   // los muebles miran hacia el centro
+        try { f(A, k, x, z, ry, o); } catch { /* no encaja */ }
+        const fresh = k.s.children.slice(n0) as THREE.Object3D[];
+        const nb = new THREE.Box3(); fresh.forEach((c) => { c.updateMatrixWorld(true); nb.union(new THREE.Box3().setFromObject(c)); });
+        const ok = !nb.isEmpty() && nb.max.z < b.stand - 0.25 && Math.abs(side < 0 ? nb.max.x : nb.min.x) > inner - 0.3
+          && nb.min.x > -outer - 0.35 && nb.max.x < outer + 0.35 && (!b.indoor || nb.min.z > b.z0 + 0.15)
+          && !boxes.some((bx) => bx.clone().expandByScalar(0.12).intersectsBox(nb));
+        if (ok) { boxes.push(nb); have++; added++; si++; break; }
+        fresh.forEach((c) => c.removeFromParent()); k.ups.length = u0;
+      }
+    }
+  }
+  return added;
+}
+
+/** Paredes de los lados: cuadros y pósteres mirando hacia dentro (al balancear la cámara se veía la pared lisa). */
+function sideWallDecor(A: O, k: O, b: DressBounds, seed: number): number {
+  if (b.hx < 3.2) return 0;
+  const busy: THREE.Box3[] = [];
+  k.s.updateMatrixWorld(true);
+  k.s.traverse((o: THREE.Object3D) => { const me = o as THREE.Mesh; if (!me.isMesh) return; const bx = new THREE.Box3().setFromObject(me); const sz = bx.getSize(new THREE.Vector3());
+    if (sz.z > 5 || sz.y > 5 || (bx.max.x < b.hx - 1.2 && bx.min.x > -b.hx + 1.2)) return; busy.push(bx); });
+  const ART = [["#f2a65a", "#e85a4a", "#ffe2a8"], ["#5aa8e8", "#2a5aa8", "#dff1ff"], ["#9ad08a", "#3a8a4a", "#f4f2d8"], ["#c88ae8", "#6a3aa8", "#ffd6f0"]];
+  let n = 0;
+  for (const side of [-1, 1]) {
+    const wx = side * (b.hx - 0.17);
+    for (let i = 0, m = 0; i < 6 && m < 3; i++) {
+      const z = b.z0 + 1.0 + i * 1.15 + ((seed + i) % 3) * 0.15; if (z > b.stand - 0.8) break;
+      const y = 1.8 + ((seed + i + side) % 3) * 0.2, w = 0.7 + ((seed + i) % 3) * 0.12, h = w * 0.75;
+      const me = new THREE.Box3(new THREE.Vector3(Math.min(wx, wx - side * 0.6), y - h / 2 - 0.15, z - w / 2 - 0.15), new THREE.Vector3(Math.max(wx, wx - side * 0.6), y + h / 2 + 0.15, z + w / 2 + 0.15));
+      if (busy.some((bx) => bx.intersectsBox(me))) continue;
+      const pal = ART[(seed + i + (side > 0 ? 2 : 0)) % ART.length];
+      const g = k.group(wx, y, z); g.userData.air = true; g.name = "cuadro"; g.rotation.y = -side * Math.PI / 2;
+      k.box(w + 0.08, h + 0.08, 0.04, 0x3a2a1e, 0, 0, 0, 0.01, g);
+      const pic = canvasMesh(A, w, h, (c) => {
+        c.fillStyle = pal[2]; c.fillRect(0, 0, 256, 192);
+        if ((seed + i) % 2) { c.fillStyle = pal[0]; c.beginPath(); c.arc(128, 96, 64, 0, Math.PI * 2); c.fill(); c.fillStyle = pal[1]; c.fillRect(40, 140, 176, 30); }
+        else { for (let j = 0; j < 4; j++) { c.fillStyle = pal[j % 2]; c.fillRect(30 + j * 52, 50 + (j % 2) * 25, 40, 100 - (j % 2) * 25); } }
+      }, 256, 192);
+      (pic.material as THREE.MeshStandardMaterial).transparent = false; pic.position.z = 0.025; g.add(pic);
+      busy.push(me); n++; m++;
+    }
   }
   return n;
 }
@@ -200,6 +291,7 @@ export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, 
       }
     }
   }
+  added += sideFill(A, k, PROPS, b, seed, boxes, th);
   added += walkers(A, k, PROPS, b, seed, boxes, th);
   // suelo de delante (lo que más se ve vacío en vertical): alfombra, marcas pintadas o camino. Siempre plano (no tapa al personaje)
   const big = /concourse|stadium|arena|gym|court|garage|warehouse|parking|station|terminal|hangar|server|lab|factory|bowling|rink/i.test(text);
@@ -207,7 +299,8 @@ export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, 
     if (big || !th.rug) floorMarks(A, k, b.stand, seed, big);
     else rug(A, k, th.rug ?? GENERIC_IN.rug!, 0, b.stand - 0.2, 4.6, 3.2);
     added += wallDecor(A, k, b, seed);
-  } else groundDetail(A, k, b.stand, seed, /desert|beach|sand|dune/i.test(text));
+    added += sideWallDecor(A, k, b, seed);
+  } else { groundDetail(A, k, b.stand, seed, /desert|beach|sand|dune/i.test(text)); sideGround(A, k, b.stand, seed); }
   if ((globalThis as O).__DRESS_LOG) console.log(`dress ${p.name}: tenía ${have}, añade ${added}`);
   boxes = []; void boxes;
   return added;

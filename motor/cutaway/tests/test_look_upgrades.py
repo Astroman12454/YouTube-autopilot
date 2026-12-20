@@ -287,3 +287,10 @@ def test_cartoon_ink_is_the_norm():
     from cutaway.engine import validate as VV
     ep = {"format": "humor", "upgrades": []}
     assert VV.clay_on(ep) and VV.hook_upgrades(ep)[:2] == ["clay_depth", "cartoon_ink"]
+
+
+def test_sides_are_dressed():
+    dr = (SRC / "Dressing.ts").read_text()
+    assert "function sideFill" in dr and "added += sideFill(" in dr          # franjas laterales (antes solo |x| < 3,2 m)
+    assert "function sideWallDecor" in dr and "sideWallDecor(A, k, b, seed)" in dr   # cuadros en las paredes de los lados
+    assert "function sideGround" in dr and "sideGround(A, k, b.stand, seed)" in dr   # suelo de los lados con matices
