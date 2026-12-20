@@ -1000,10 +1000,29 @@
       "id": "2026-12-20-check-standoff-01-en",
       "pillar": "comedy",
       "style": "infographic",
-      "status": "queued",
+      "status": "scheduled",
       "title": "POV: You Accidentally Paid For Nine People",
       "slot": "23:00",
-      "note": "Producción 23:00 (Claude). Recreación de The Fastest Gun in the West; exp: impact_particles. Sin reintento (el del día ya se gastó)."
+      "note": "Producción automática (GitHub) 23:00. QA superado (40.4 s, -14.0 LUFS); redes: instagram ok (buffer), tiktok ok (buffer), youtube ok (buffer)",
+      "render_run": 50675512073,
+      "render": {
+        "qa": "passed",
+        "duration_s": 40.4,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 75.0
+      },
+      "scheduled_at": "2026-12-20T23:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "youtube_via": "buffer",
+        "due_at": "2026-12-20T21:58:25.000Z",
+        "publish_run": 50675512073
+      }
     }
   ]
 }
