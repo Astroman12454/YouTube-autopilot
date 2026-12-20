@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-20-one-cookie-heist-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b27fcb5cdca2b4c2a96f035",
+      "cover_s": 1.47
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b27fcb6ba690c34a1593575",
+      "cover_s": 1.47
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b27fcb61ade8fa540a78a69",
+      "cover_s": 1.47
+    }
+  },
+  "due_at": "2026-12-20T16:59:04.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797782706/mayday/episodes/2026-12-20-one-cookie-heist-01-en/9ee1b22f38cc2f701cb5.mp4"
+}
