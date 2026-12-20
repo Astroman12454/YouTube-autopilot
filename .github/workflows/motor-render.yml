@@ -35,8 +35,8 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: motor-render
+concurrency:   # 20-12-2026: uno por episodio (antes todos en fila: una producción esperaba a otra; y una 3.ª cancelaba la 2.ª en espera)
+  group: motor-render-${{ inputs.episode || github.run_id }}
   cancel-in-progress: false
 
 jobs:
