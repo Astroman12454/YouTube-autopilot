@@ -1,0 +1,474 @@
+{
+ "episode_id": "2026-12-20-check-standoff-01-en",
+ "title": "POV: You Accidentally Paid For Nine People",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": true,
+ "upgrades": [
+  "impact_particles"
+ ],
+ "experiment": "Recreación de «The Fastest Gun in the West» (viral, 56 s): nunca pagues primero; cambia solo la mejora impact_particles",
+ "exp": {
+  "opening": "action_open",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "woven",
+  "length": "free",
+  "pov": "second",
+  "joke": "two_sides",
+  "pace": "fast",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "solo",
+  "upgrade": "impact_particles",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "viral_ref": "ideas/virales/2026-12-20-rocco-23-00-the-fastest-gun-in-the-west.md",
+ "characters": [],
+ "claims": [
+  {
+   "id": "c1",
+   "text": "We found that execution times were quicker by an average of 21 ms when participants reacted to their opponent's movement",
+   "source_ids": [
+    "welchman2010"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "welchman2010",
+   "title": "Welchman et al. 2010, The quick and the dead: when reaction beats intention (Proc. R. Soc. B)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2871853"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You never reach for the check first. The fastest wallet in America learned that the hard way.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_fancyrest",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NEVER PAY FIRST",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "x": 0.5,
+       "mood": "smug",
+       "prop": "cash"
+      },
+      "bg": "toon_fancyrest"
+     },
+     {
+      "head": "THE RULE:",
+      "hi": "ONE RULE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "x": 0.5,
+       "mood": "scared"
+      },
+      "bg": "toon_fancyrest",
+      "on": "fastest"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Picture a steakhouse. Uncle Dale sips water, hands flat on the tablecloth. The check lands. He smiles: take your time.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_billroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "STEAKHOUSE:",
+      "hi": "UNCLE DALE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "x": 0.3,
+        "mood": "evil"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "pose": "stand",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "bg": "toon_billroom",
+      "on": "Dale"
+     },
+     {
+      "head": "THE CHECK:",
+      "hi": "LANDS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sneak",
+        "x": 0.3,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "pose": "shrug",
+        "x": 0.72,
+        "mood": "happy"
+       }
+      ],
+      "bg": "toon_billroom",
+      "cam": "orbit",
+      "stamp": "$214",
+      "on": "tablecloth"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You snatch the folder, pay for nine, and Dale orders dessert.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hibachi",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOU GRAB IT:",
+      "hi": "FASTEST HAND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "grab",
+        "x": 0.3,
+        "mood": "angry",
+        "prop": "cash"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "pose": "cheer",
+        "x": 0.72,
+        "mood": "happy"
+       }
+      ],
+      "bg": "toon_hibachi",
+      "receipt": [
+       [
+        "NINE DINNERS",
+        "$214"
+       ],
+       [
+        "DALE'S CAKE",
+        "$12"
+       ]
+      ],
+      "on": "snatch"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Your cousins sprint in and grab it first. Every cousin pays.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mallparking",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "COUSINS:",
+      "hi": "ALL PAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "run",
+        "x": 0.3,
+        "mood": "shock"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "pose": "clap",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "bg": "toon_mallparking",
+      "vs": [
+       "DALE",
+       "COUSINS"
+      ],
+      "on": "cousins"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Dale never looks at your face, only your wallet hand.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_diner",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "DALE WATCHES:",
+      "hi": "YOUR HAND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "hide",
+        "x": 0.3,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "pose": "think",
+        "x": 0.72,
+        "mood": "evil"
+       }
+      ],
+      "bg": "toon_diner",
+      "cam": "track",
+      "on": "stares"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Scientists proved reacting beats intending by twenty-one milliseconds, exactly how long Dale needs to say, oh, you've got it.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gamestop",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SCIENCE SAYS:",
+      "hi": "21 MS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "think",
+        "x": 0.3,
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "pose": "point",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "bg": "toon_gamestop",
+      "chart": "up"
+     },
+     {
+      "head": "DALE:",
+      "hi": "OH, YOU'VE GOT IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "facepalm",
+        "x": 0.3,
+        "mood": "angry"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "pose": "shrug",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "bg": "toon_gamestop",
+      "on": "exactly"
+     }
+    ]
+   },
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "id": "s7",
+   "narration": "Catching a falling phone? Deciding adds lag, and lag adds tips.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_techstore",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "FALLING PHONE:",
+      "hi": "CAUGHT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "grab",
+        "x": 0.3,
+        "mood": "shock",
+        "prop": "smartphone"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "pose": "clap",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "bg": "toon_techstore",
+      "cam": "whip",
+      "on": "phone"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Dale waits for your twitch. His hand reacts. He wins.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_callcenter",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "YOUR TWITCH:",
+      "hi": "HIS REACTION",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "x": 0.3,
+        "mood": "shock"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "pose": "punch",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "bg": "toon_callcenter",
+      "on": "twitch"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Last week everyone waited. The ice melted. The candle died. Then the manager reached first, and that's exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_acctdept",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "EVERYONE WAITS:",
+      "hi": "NOBODY MOVES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sit",
+        "x": 0.3,
+        "mood": "bored"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "pose": "lie",
+        "x": 0.72,
+        "mood": "bored"
+       }
+      ],
+      "bg": "toon_acctdept",
+      "timecard": "THREE HOURS LATER",
+      "on": "waited"
+     },
+     {
+      "head": "THE MANAGER:",
+      "hi": "REACHES FIRST",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "x": 0.3,
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "fall",
+        "x": 0.72,
+        "mood": "shock"
+       }
+      ],
+      "bg": "toon_acctdept",
+      "cam": "crane",
+      "on": "Then"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "POV: You Accidentally Paid For Nine People",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}

@@ -985,6 +985,15 @@
    "slot": "20:30",
    "note": "Reintento del día (Luis: 'tiene que salir'), salida 21:00.",
    "render_run": 50657407127
+  },
+  {
+   "id": "2026-12-20-check-standoff-01-en",
+   "pillar": "comedy",
+   "style": "infographic",
+   "status": "queued",
+   "title": "POV: You Accidentally Paid For Nine People",
+   "slot": "23:00",
+   "note": "Producción 23:00 (Claude). Recreación de The Fastest Gun in the West; exp: impact_particles. Sin reintento (el del día ya se gastó)."
   }
  ]
 }
