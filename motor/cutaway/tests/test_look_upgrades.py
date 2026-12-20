@@ -273,3 +273,11 @@ def test_partner_never_turns_its_back():
     toon = (SRC / "Toon3D.tsx").read_text()
     assert "export function faceTurn" in toon and toon.count("faceTurn(") >= 4
     assert "0.6 * Math.atan2(w1.X - w2.X" not in toon and "0.5 * Math.atan2(w2.X - w1.X" not in toon
+
+
+def test_cartoon_ink_behind_a_name():
+    toon = (SRC / "Toon3D.tsx").read_text()
+    assert "const INK_GLSL" in toon and 'has("cartoon_ink")' in toon and "vec3 cartoon(vec3 c)" in toon
+    assert "smoothstep(0.05, 0.22, wy(vUv))" in toon   # sin contorno a ras de suelo (la hierba se llenaba de puntos)
+    import json
+    assert "cartoon_ink" in json.loads((SRC.parent.parent / "spec.json").read_text())["upgrades"]

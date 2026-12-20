@@ -3702,6 +3702,7 @@ function makePost(w: number, h: number): Post {
   const opts = { type: THREE.HalfFloatType, samples: 0 } as const;
   const rtC = new THREE.WebGLRenderTarget(w, h, opts), rtN = new THREE.WebGLRenderTarget(w / 2, h / 2, { type: THREE.HalfFloatType, samples: 0 });   // normales a media resolución: la curvatura no necesita más
   const studio = has("clay_depth") ? studioUniforms(new THREE.DepthTexture(w, h, THREE.UnsignedIntType)) : undefined;
+  const ink = !!studio && has("cartoon_ink");   // acabado de dibujos animados (20-12-2026, en prueba hasta que Luis lo apruebe)
   if (studio) rtC.depthTexture = studio.depthMap.value;
   const mat = new THREE.ShaderMaterial({
     uniforms: { ...studio, tC: { value: rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) }, pn: { value: new THREE.Vector2(2 / w, 2 / h) }, ...lookUniforms() },
@@ -3730,8 +3731,10 @@ function makePost(w: number, h: number): Post {
         vec3 s = C(vec2(cos(a), sin(a)) * (5. + 26. * r)).rgb; float l = dot(s, vec3(0.2126, 0.7152, 0.0722));
         float mx = max(s.r, max(s.g, s.b)), sat = (mx - min(s.r, min(s.g, s.b))) / max(mx, 1e-3);
         acc += s * smoothstep(0.95, 1.5, l) * mix(0.25, 1.0, smoothstep(0.3, 0.65, sat)) * (1. - 0.6 * r); } return acc * (0.5 / 12.); }
+      ${ink ? INK_GLSL : ""}
       void main(){
         vec4 c = dof(fxaa()); float k = 1.0; c.rgb += glow();
+        ${ink ? "c.rgb = cartoon(c.rgb);" : ""}
         vec4 r = N(vec2(k,0.)), l = N(vec2(-k,0.)), u = N(vec2(0.,k)), d = N(vec2(0.,-k));
         float ok = step(0.5, min(min(r.a, l.a), min(u.a, d.a)));
         float cv = ((r.x - l.x) + (u.y - d.y)) * ok;               // >0 canto convexo, <0 hueco
@@ -3817,6 +3820,35 @@ const LOOK_GLSL_HEAD = `uniform float dofFocus; uniform float dofAmt; uniform ve
       rgb = vec3(impact > 1.5 ? 1. - v : v);
     }
     return rgb;
+  }`;
+/** Acabado de DIBUJOS ANIMADOS (Luis, 20-12-2026: «que se acabe viendo como si fuera dibujos animados explicando historias locas»):
+ *  1) contorno de tinta: donde salta la distancia (silueta de personas y objetos contra lo de detrás) o se dobla la superficie (cantos,
+ *     pliegues), línea oscura de ~2 px, más fina y suave a lo lejos para que el fondo no se llene de rayas;
+ *  2) sombreado por bandas (cel): la luz se queda en 3 tonos planos con borde suave en vez de un degradado de plastilina (el cielo no);
+ *  3) colores un poco más vivos. Va en el pase final: vale para personajes, fondos y objetos a la vez, sin tocar ningún modelo. */
+const INK_GLSL = `
+  float wy(vec2 uv){ float d = texture2D(depthMap, uv).x; vec4 q = toWorld * vec4(vec3(uv, d) * 2. - 1., 1.); return q.y / q.w; }
+  float inkEdge(float d0){
+    vec2 o[4]; o[0] = vec2(1.5, 0.); o[1] = vec2(-1.5, 0.); o[2] = vec2(0., 1.5); o[3] = vec2(0., -1.5);
+    float dr = dist3(vUv + o[0] * px), dl = dist3(vUv + o[1] * px), du = dist3(vUv + o[2] * px), dd = dist3(vUv + o[3] * px);
+    // salto de distancia con segunda derivada: un suelo o una pared en pendiente NO hacen raya, solo los bordes de verdad
+    float e = max(abs(dr + dl - 2. * d0), abs(du + dd - 2. * d0)) / max(min(d0, min(min(dr, dl), min(du, dd))), 0.4);
+    float de = smoothstep(0.05, 0.11, e);
+    vec4 n0 = N(vec2(0.)); float ne = 0.;
+    for (int i = 0; i < 4; i++) ne = max(ne, length(N(o[i] * 0.5).xyz - n0.xyz));
+    float nn = smoothstep(0.28, 0.5, ne) * step(0.5, n0.a);
+    float far = smoothstep(45., 14., min(d0, 999.));   // lejos, línea más tenue
+    float grass = d0 < 500. ? smoothstep(0.05, 0.22, wy(vUv)) : 1.;   // matas, piedrecitas y marcas a ras de suelo: sin contorno (se llenaba de puntos)
+    return max(de, nn * 0.75) * mix(0.25, 1., far) * grass;
+  }
+  vec3 cartoon(vec3 c){
+    float d0 = dist3(vUv), sky = step(500., d0);
+    float l = dot(c, vec3(0.2126, 0.7152, 0.0722)), p = sqrt(max(l, 0.));
+    float b = floor(p * 3.2) / 3.2, f = fract(p * 3.2), pq = b + smoothstep(0.35, 0.65, f) / 3.2;
+    vec3 q = c * ((pq * pq) / max(l, 1e-4));
+    q = mix(vec3(dot(q, vec3(0.2126, 0.7152, 0.0722))), q, 1.18);   // más color
+    c = mix(c, q, 0.55 * (1. - sky));
+    return mix(c, vec3(0.06, 0.045, 0.08), 0.88 * inkEdge(d0));
   }`;
 const LOOK_GLSL_DEPTH = `float dist3(vec2 uv){ float d = texture2D(depthMap, uv).x; if (d >= 1.) return 1000.; vec4 q = toWorld * vec4(vec3(uv, d) * 2. - 1., 1.); return length(q.xyz / q.w - eye); }
   vec4 dof(vec4 c){

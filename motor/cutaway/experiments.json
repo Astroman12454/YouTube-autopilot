@@ -393,6 +393,11 @@
      "boost": true,
      "since": "2026-12-18",
      "how": "Activa punch_sfx en upgrades: un efecto de dibujos en la palabra del remate de cada titular según el gesto (bocina al asustarse, frenazo de disco al flipar, silbato que cae al fallar, campanita al celebrar, muelle al presumir) y ba-dum-tss en la última frase. Bajo, nunca tapa la voz."
+    },
+    "cartoon_ink": {
+      "ready": false,
+      "since": "2026-12-20",
+      "how": "Acabado de dibujos animados: contorno de tinta, sombras en 3 tonos planos y color más vivo. NO se elige solo: espera a que Luis apruebe el aspecto (cambio de estilo)."
     }
    }
   },
