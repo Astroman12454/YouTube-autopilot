@@ -1,0 +1,90 @@
+{
+  "episode_id": "2026-12-20-one-cookie-heist-01-en",
+  "title": "POV: I Steal One Cookie Every Night",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 44.77,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.77
+    },
+    {
+      "id": "s2",
+      "start_s": 2.77,
+      "seconds": 4.63
+    },
+    {
+      "id": "s3",
+      "start_s": 7.4,
+      "seconds": 5.73
+    },
+    {
+      "id": "s4",
+      "start_s": 13.13,
+      "seconds": 5.53
+    },
+    {
+      "id": "s5",
+      "start_s": 18.67,
+      "seconds": 4.77
+    },
+    {
+      "id": "s6",
+      "start_s": 23.43,
+      "seconds": 5.6
+    },
+    {
+      "id": "s7",
+      "start_s": 29.03,
+      "seconds": 4.53
+    },
+    {
+      "id": "s8",
+      "start_s": 33.57,
+      "seconds": 4.53
+    },
+    {
+      "id": "s9",
+      "start_s": 38.1,
+      "seconds": 6.67
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "POV: I Steal One Cookie Every Night",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 1.47,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 77.9,
+      "local_moving_pct": 77.8,
+      "dead_pct": 22.1,
+      "longest_dead_s": 0.03,
+      "moving_area_pct": 14.2,
+      "composition_change_s": 2.35,
+      "hard_cuts": 5
+    },
+    "duration_s": 44.77,
+    "lufs": -14.3,
+    "size_mb": 31.2
+  },
+  "audio_sync": {
+    "cuts": 8,
+    "on_beat_pct": 75.0,
+    "median_offset_ms": 61
+  }
+}
