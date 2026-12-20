@@ -75,3 +75,10 @@ console.log(JSON.stringify({ before: listenNod(0.9, L), during: listenNod(1.35, 
     assert r["before"] == 0 and r["during"] > 0.05 and r["after"] == 0 and r["none"] == 0
     info = (SRC / "InfoScene.tsx").read_text(encoding="utf-8")
     assert "listen: hero?.cues" in info and "if (open < 0.05) head.rotation.x += listenNod(p.bt, p.listen);" in TOON
+
+
+def test_eyes_make_small_saccades_and_brief_look_aways():
+    eyes = (SRC / "ClayEyes.ts").read_text(encoding="utf-8")
+    assert "export function saccade(bt: number, seed = 0)" in eyes
+    assert "fear || point || think ? { x: 0, y: 0 } : saccade(bt, fx * 97)" in eyes   # no con miedo ni al señalar o pensar
+    assert "ease((bt - 0.6) / 0.1)" in eyes                                           # nunca en el primer medio segundo del plano

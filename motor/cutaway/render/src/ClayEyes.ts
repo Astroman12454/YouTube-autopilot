@@ -60,6 +60,18 @@ export function blinkAt(t: number, seed = 0) {
   return 0;
 }
 
+/** Mirada viva (20-12-2026, Luis: «naturalidad»): los ojos no se quedan clavados. Pequeños saltos de mirada cada 0,5–1,6 s (±2,5 px) y,
+ *  cada pocos segundos, una mirada breve a un lado o hacia arriba (0,35–0,6 s), como quien piensa lo que va a decir. Sin estado. */
+export function saccade(bt: number, seed = 0): { x: number; y: number } {
+  let s = 0.6 + 0.5 * hash(seed * 3.3 + 1), x = 0, y = 0;
+  for (let k = 0; s <= bt && k < 400; k++) {
+    const away = hash(k * 1.7 + seed * 5.9) < 0.16, dur = away ? 0.35 + 0.25 * hash(k + seed * 2.1) : 0;
+    if (away) { if (bt < s + dur) { const up = hash(k * 2.3 + seed) < 0.4; return { x: up ? 2 : (hash(k * 4.1 + seed) < 0.5 ? -6 : 6), y: up ? -4 : 0.5 }; } }
+    else { x = (hash(k * 3.1 + seed * 7.3) - 0.5) * 5; y = (hash(k * 5.7 + seed * 1.9) - 0.5) * 3; }
+    s += dur + 0.5 + 1.1 * hash(k * 9.1 + seed * 13.3);
+  }
+  return { x, y };
+}
 /** Los ojos se anticipan al brazo y vuelven al público. Sin estado entre fotogramas. */
 export function gaze({ pose, mood, bt, fx }: Cue, t: number) {
   const fear = mood === "scared" || mood === "shock";
@@ -75,16 +87,17 @@ export function gaze({ pose, mood, bt, fx }: Cue, t: number) {
   const atPause = ps?.some((s) => { const f = Math.floor((bt - s - 0.05) * 30); return f >= 0 && f < 4; }) ? 1 : 0;
   const blink = Math.max(blinkAt(t, fx), atPause) * ease((bt - 1.0) / 0.06);
   const reaction = 1 - ease(bt / 0.34);
+  const sc = fear || point || think ? { x: 0, y: 0 } : saccade(bt, fx * 97), sk = ease((bt - 0.6) / 0.1);   // nunca en el primer medio segundo
   // Mirada viva (19-12-2026): el motor le dice a dónde mirar (al otro personaje, a lo que cae, a cámara en el remate)
   const g = (arguments[0] as Cue).glance;
   if (g && !point && !think) {
     const gx = g === "left" ? -9 : g === "right" ? 9 : 0, gy = g === "up" ? -8 : g === "down" ? 6 : 0;
     const k = ease((bt - 0.12) / 0.14);
-    return { x: gx * k + (mood === "confused" ? 5 : 0), y: 1 + gy * k + (LOOK_Y[mood] ?? 0), aperture: (1 - blink) * (APERTURE[mood] ?? 1) * (g === "up" ? 1.12 : 1),
+    return { x: gx * k + (mood === "confused" ? 5 : 0) + 0.5 * sc.x * sk, y: 1 + gy * k + (LOOK_Y[mood] ?? 0) + 0.5 * sc.y * sk, aperture: (1 - blink) * (APERTURE[mood] ?? 1) * (g === "up" ? 1.12 : 1),
       iris: fear ? 11.6 - 2.2 * reaction : 14, lift: fear ? 5 + 4 * reaction : 3 * reaction };
   }
   return {
-    x: target * glance + (mood === "confused" ? 5 : 0), y: 1 - (think ? 7 : point ? 5 : 0) * glance + (LOOK_Y[mood] ?? 0),
+    x: target * glance + (mood === "confused" ? 5 : 0) + sc.x * sk, y: 1 - (think ? 7 : point ? 5 : 0) * glance + (LOOK_Y[mood] ?? 0) + sc.y * sk,
     aperture: (1 - blink) * (APERTURE[mood] ?? 1),
     iris: fear ? 11.6 - 2.2 * reaction : 14,
     lift: fear ? 5 + 4 * reaction : 3 * reaction,
