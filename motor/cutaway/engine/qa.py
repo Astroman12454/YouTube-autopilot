@@ -43,6 +43,10 @@ def is_tiled(g) -> bool:
     g = np.asarray(g, dtype=np.int16); h = g.shape[0] // 5
     if g.std() <= 5:
         return False
+    # Lo roto repite la MISMA franja con imagen en las tres; si alguna es casi lisa (negro de un parpadeo o de un cierre en círculo,
+    # destello, cielo) no es un fallo: el 20-12-2026 la transición «blink» (negro con el reloj arriba) tumbó un vídeo bueno de Earl dos veces.
+    if min(float(g[i * h:(i + 1) * h].std()) for i in range(3)) < 4:
+        return False
     return float(np.abs(g[0:h] - g[h:2 * h]).mean()) < 4 and float(np.abs(g[h:2 * h] - g[2 * h:3 * h]).mean()) < 4
 
 
