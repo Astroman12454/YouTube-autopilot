@@ -65,3 +65,13 @@ def test_outdoor_kit_sets_get_layered_far_backdrop_and_painted_sky():
     assert 'root.userData.decor = true; root.userData.air = true; root.userData.clouds = true;' in sky   # de noche se oculta con las nubes
     assert "A.skyDome(k, p.sky?.[0] ?? \"#5aa8e8\", p.sky?.[1] ?? \"#dff1ff\", true, { text:" in kit
     assert "farBackdrop(farKind(far.text), far.ground, bot, far.seed)" in TOON and "paintedSky(top, bot, far.seed)" in TOON
+
+
+def test_big_outdoor_grounds_get_a_detail_texture_by_kind():
+    g = (Path(__file__).parents[1] / "render/src/Ground.ts").read_text(encoding="utf-8")
+    for kind in ("grass", "paved", "sand", "snow", "dirt"):
+        assert f'"{kind}"' in g
+    assert "export const GROUND_TILE_M = 12" in g and "for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S])" in g   # casa en los bordes
+    assert 'if (typeof c.ellipse !== "function") return null;' in g                 # sin lienzo de verdad: suelo liso, no falla
+    assert "new THREE.PlaneGeometry(w, d), groundMat(c, w, d))" in TOON             # el suelo general
+    assert "!road && w * d >= 400 ? groundMat(c, w, d) : T(c)" in TOON              # explanadas grandes sí; calzadas y alfombras no

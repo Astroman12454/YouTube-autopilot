@@ -9,6 +9,7 @@ import { drawLips, shapeLips } from "./ClaySpeech";
 import { drawEyes, faceSurface } from "./ClayEyes";
 import { buildParticles, type Burst } from "./Particles";
 import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
+import { groundMaterial } from "./Ground";
 import { buildAtmos } from "./Atmos";
 import { buildParty } from "./Party";
 import { avoid, buildDoor, buildSeat, type DoorKind } from "./Actions3D";
@@ -48,6 +49,8 @@ const mats = new Map<string, THREE.Material>();
 const T = (c: number, emissive = 0) => { const k = `${c}-${emissive}`; if (!mats.has(k)) mats.set(k, LOOK === "clay"
   ? new THREE.MeshStandardMaterial({ color: mute(c), roughness: 0.62, metalness: 0, emissive: emissive ? c : 0x000000, emissiveIntensity: emissive })
   : new THREE.MeshToonMaterial({ color: c, gradientMap: grad(), emissive: emissive ? c : 0x000000, emissiveIntensity: emissive })); return mats.get(k)!; };
+/** Suelo grande con detalle (Ground.ts): solo con el acabado clay; si no hay lienzo de verdad (pruebas en Node), el material liso de siempre. */
+const groundMat = (c: number, w: number, d: number): THREE.Material => { const b = T(c); return (LOOK === "clay" && b instanceof THREE.MeshStandardMaterial && groundMaterial(b, mute(c), c, w, d)) || b; };
 /** Cristal de las ventanas de las casas: material propio (no el compartido del color) para que de noche se encienda solo él (Atmos.ts). */
 let WINM: THREE.Material | null = null;
 const WIN = () => { if (!WINM) { WINM = (T(0x9fd8ff) as THREE.Material).clone(); WINM.userData.nightLit = true; } return WINM; };
@@ -79,7 +82,7 @@ class Kit {
     try { fn(); } finally { this.s = real; } G.scale.setScalar(f); G.userData.zone = true; return G;
   }
   group(x = 0, y = 0, z = 0, p: THREE.Object3D = this.s) { const g = new THREE.Group(); g.position.set(x, y, z); p.add(g); return g; }
-  ground(c: number, y = 0, w = 1200, d = 1200, z = 0) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), T(c)); m.rotation.x = -Math.PI / 2; m.position.set(0, y, z); m.receiveShadow = true; m.userData.plane = true; m.userData.ground = c; this.s.add(m); return m; }
+  ground(c: number, y = 0, w = 1200, d = 1200, z = 0) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), groundMat(c, w, d)); m.rotation.x = -Math.PI / 2; m.position.set(0, y, z); m.receiveShadow = true; m.userData.plane = true; m.userData.ground = c; this.s.add(m); return m; }
   light(sun = 0xfff1d6, amb = 0xbcd6ff, gnd = 0x6a7a4a, x = 6, y = 10, z = 6, k = 2.2) {
     this.s.add(new THREE.HemisphereLight(amb, gnd, LOOK === "clay" ? 2.1 : 1.3));
     if (LOOK === "clay") { this.s.add(new THREE.AmbientLight(0xffffff, 0.35)); const f = new THREE.DirectionalLight(0xdfe8ff, 0.6); f.position.set(-x, y * 0.6, z); this.s.add(f); }
@@ -791,7 +794,7 @@ function tiles(kind: "check" | "planks" | "rug", a: string, b: string, rep: numb
   const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.colorSpace = THREE.SRGBColorSpace;
   return new THREE.MeshToonMaterial({ map: t, gradientMap: grad() });
 }
-const flat = (k: Kit, c: number, w: number, d: number, x: number, y: number, z: number, road = false) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), T(c)); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; m.userData.plane = true; if (road) m.userData.road = true; k.s.add(m); return m; };
+const flat = (k: Kit, c: number, w: number, d: number, x: number, y: number, z: number, road = false) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), !road && w * d >= 400 ? groundMat(c, w, d) : T(c)); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; m.userData.plane = true; if (road) m.userData.road = true; k.s.add(m); return m; };
 
 /** Paritorio: suelo de baldosa, pared con ventana (el río ardiendo fuera), cuna, monitor de latidos, fluorescente. */
 function nursery(): Built {

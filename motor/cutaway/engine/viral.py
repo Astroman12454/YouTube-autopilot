@@ -95,10 +95,20 @@ def ficha_md(d: dict, url: str, slot: str | None, modelo: str) -> str:
     return "\n".join(L) + "\n"
 
 
-def analizar(url: str, slot: str | None, fecha: str) -> Path:
-    txt, modelo, _ = free_ai.preguntar(PROMPT, video_url=url, solo=["gemini"],
-                                       gemini_modelos=["gemini-3.5-flash", "gemini-3-flash-preview", "gemini-2.5-flash"], timeout=600)
-    d = _json(txt)
+def analizar(url: str, slot: str | None, fecha: str, intentos: int = 4) -> Path:
+    import time
+    err: Exception | None = None
+    for i in range(intentos):   # Gemini a veces da 503 (saturado) o un JSON con una coma de menos: se repite (20-12-2026)
+        try:
+            txt, modelo, _ = free_ai.preguntar(PROMPT + ("\nReturn STRICTLY valid JSON." if i else ""), video_url=url, solo=["gemini"],
+                                               gemini_modelos=["gemini-3.5-flash", "gemini-3-flash-preview", "gemini-2.5-flash"], timeout=600)
+            d = _json(txt)
+            break
+        except Exception as e:
+            err = e
+            time.sleep(25 * (i + 1))
+    else:
+        raise RuntimeError(f"sin ficha tras {intentos} intentos: {err}")
     name = f"{fecha}-{slug(slot or '')}-{slug(d.get('title', 'viral'))}".replace("--", "-")
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{name}.json").write_text(json.dumps({"url": url, "slot": slot, "model": modelo, **d}, ensure_ascii=False, indent=2) + "\n")

@@ -1,0 +1,59 @@
+import * as THREE from "three";
+
+/** Suelos con detalle (Luis, 20-12-2026: «escenarios mucho más detallados y realistas»): el suelo de los exteriores era un plano de un
+ *  solo color. Ahora lleva una textura que se repite cada 12 m y solo aclara u oscurece el color del sitio (no lo cambia): hierba con
+ *  rodales y briznas, losas de hormigón con juntas, grietas y manchas, arena con ondas, nieve con ventisqueros, tierra con piedrecitas.
+ *  El tipo sale del color (`groundKind`). Una textura por tipo, compartida por todos los sitios. */
+export type GroundKind = "grass" | "paved" | "sand" | "snow" | "dirt";
+export const GROUND_TILE_M = 12;
+export const groundKind = (c: number): GroundKind => {
+  const r = ((c >> 16) & 255) / 255, g = ((c >> 8) & 255) / 255, b = (c & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), sat = mx - mn;
+  if (mn > 0.8) return "snow";
+  if (g >= r && g > b && sat > 0.12) return "grass";
+  if (sat < 0.12) return "paved";
+  if (r > g && g > b) return mx > 0.72 ? "sand" : "dirt";
+  return "paved";
+};
+const cache = new Map<GroundKind, THREE.Texture>();
+export function groundTexture(kind: GroundKind): THREE.Texture | null {
+  if (cache.has(kind)) return cache.get(kind)!;
+  const S = 512, cv = document.createElement("canvas"); cv.width = cv.height = S; const c = cv.getContext("2d")!;
+  if (typeof c.ellipse !== "function") return null;   // lienzo mínimo de las pruebas en Node
+  let seed = { grass: 11, paved: 23, sand: 37, snow: 41, dirt: 53 }[kind];
+  const R = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  // todo se pinta 9 veces desplazado para que la textura case en los bordes al repetirse
+  const wrap = (fn: (ox: number, oy: number) => void) => { for (const ox of [-S, 0, S]) for (const oy of [-S, 0, S]) fn(ox, oy); };
+  const blob = (x: number, y: number, rx: number, ry: number, rot: number, style: string) => wrap((ox, oy) => { c.fillStyle = style; c.beginPath(); c.ellipse(x + ox, y + oy, rx, ry, rot, 0, Math.PI * 2); c.fill(); });
+  const line = (pts: [number, number][], w: number, style: string) => wrap((ox, oy) => { c.strokeStyle = style; c.lineWidth = w; c.lineCap = "round"; c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(x + ox, y + oy) : c.moveTo(x + ox, y + oy))); c.stroke(); });
+  c.fillStyle = "#e9e9e9"; c.fillRect(0, 0, S, S);   // gris claro: multiplica el color del sitio sin apagarlo (el material lo compensa)
+  if (kind === "grass") {
+    for (let i = 0; i < 46; i++) blob(R() * S, R() * S, 30 + R() * 70, 18 + R() * 40, R() * 3, R() < 0.55 ? "rgba(0,0,0,.055)" : "rgba(255,255,255,.10)");   // rodales
+    for (let i = 0; i < 900; i++) { const x = R() * S, y = R() * S, h = 3 + R() * 5; line([[x, y], [x + (R() - 0.5) * 3, y - h]], 1.2, R() < 0.6 ? "rgba(0,0,0,.13)" : "rgba(255,255,255,.16)"); }   // briznas
+    for (let i = 0; i < 14; i++) blob(R() * S, R() * S, 5 + R() * 9, 3 + R() * 5, R() * 3, "rgba(60,40,10,.10)");   // calvas de tierra
+  } else if (kind === "paved") {
+    const N = 4, q = S / N;   // losas de 3 m
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { c.fillStyle = `rgba(${R() < 0.5 ? "0,0,0" : "255,255,255"},${(0.02 + R() * 0.05).toFixed(3)})`; c.fillRect(i * q, j * q, q, q); }
+    c.fillStyle = "rgba(0,0,0,.20)"; for (let i = 0; i < N; i++) { c.fillRect(i * q - 1, 0, 2.5, S); c.fillRect(0, i * q - 1, S, 2.5); }   // juntas
+    c.fillStyle = "rgba(255,255,255,.12)"; for (let i = 0; i < N; i++) { c.fillRect(i * q + 1.5, 0, 1.2, S); c.fillRect(0, i * q + 1.5, S, 1.2); }
+    for (let i = 0; i < 7; i++) { let x = R() * S, y = R() * S; const pts: [number, number][] = [[x, y]]; for (let k = 0; k < 5; k++) { x += (R() - 0.5) * 46; y += 8 + R() * 26; pts.push([x, y]); } line(pts, 1.1, "rgba(0,0,0,.24)"); }   // grietas
+    for (let i = 0; i < 16; i++) blob(R() * S, R() * S, 8 + R() * 30, 5 + R() * 16, R() * 3, R() < 0.7 ? "rgba(0,0,0,.05)" : "rgba(255,255,255,.07)");   // manchas
+    for (let i = 0; i < 260; i++) { c.fillStyle = "rgba(0,0,0,.10)"; c.fillRect(R() * S, R() * S, 1.5, 1.5); }   // grano
+  } else if (kind === "sand") {
+    for (let i = 0; i < 26; i++) { const y = (i / 26) * S + R() * 8, a = 4 + R() * 6, p = R() * 6; const pts: [number, number][] = []; for (let x = -20; x <= S + 20; x += 16) pts.push([x, y + Math.sin(x * 0.035 + p) * a]); line(pts, 2 + R() * 2, R() < 0.5 ? "rgba(0,0,0,.06)" : "rgba(255,255,255,.12)"); }   // ondas del viento
+    for (let i = 0; i < 300; i++) { c.fillStyle = `rgba(60,30,0,${(0.06 + R() * 0.1).toFixed(2)})`; c.fillRect(R() * S, R() * S, 1.6, 1.6); }
+    for (let i = 0; i < 10; i++) blob(R() * S, R() * S, 3 + R() * 4, 2 + R() * 3, R() * 3, "rgba(0,0,0,.14)");   // piedrecitas
+  } else if (kind === "snow") {
+    for (let i = 0; i < 30; i++) blob(R() * S, R() * S, 40 + R() * 80, 12 + R() * 26, (R() - 0.5) * 0.5, R() < 0.6 ? "rgba(90,120,180,.07)" : "rgba(255,255,255,.14)");   // ventisqueros
+    for (let i = 0; i < 160; i++) { c.fillStyle = "rgba(255,255,255,.5)"; c.fillRect(R() * S, R() * S, 1.4, 1.4); }   // brillos
+  } else {
+    for (let i = 0; i < 40; i++) blob(R() * S, R() * S, 24 + R() * 60, 14 + R() * 34, R() * 3, R() < 0.6 ? "rgba(0,0,0,.06)" : "rgba(255,255,255,.08)");
+    for (let i = 0; i < 60; i++) blob(R() * S, R() * S, 2 + R() * 5, 1.5 + R() * 3.5, R() * 3, R() < 0.5 ? "rgba(0,0,0,.16)" : "rgba(255,255,255,.14)");   // piedrecitas
+    for (let i = 0; i < 9; i++) { const y = R() * S; line([[-10, y], [S * 0.5, y + (R() - 0.5) * 30], [S + 10, y]], 3, "rgba(0,0,0,.05)"); }   // rodadas
+  }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; cache.set(kind, t); return t;
+}
+/** Material del suelo: el color del sitio × la textura de su tipo (el 1,12 compensa el gris claro de base para no oscurecer el sitio). */
+export function groundMaterial(base: THREE.MeshStandardMaterial, color: number, raw: number, w: number, d: number) {
+  const tex = groundTexture(groundKind(raw)); if (!tex) return null;
+  const m = base.clone(); m.color.set(color).multiplyScalar(1.12); const t = tex.clone(); t.needsUpdate = true; t.repeat.set(w / GROUND_TILE_M, d / GROUND_TILE_M); m.map = t; return m;
+}
