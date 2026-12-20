@@ -1,0 +1,9 @@
+{"ts": "2026-12-20T21:46:42", "event": "episode_valid", "episode": "2026-12-20-calm-teal-dmv-01-en", "scenes": 12, "words": 196}
+{"ts": "2026-12-20T21:46:42", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-20T21:46:59", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-20T21:46:59", "event": "voice_pauses", "before_s": 62.88, "after_s": 57.91, "removed_s": 4.97, "longest_gap_s": 0.46}
+{"ts": "2026-12-20T21:46:59", "event": "voice_paced", "raw_s": 62.88, "tight_s": 57.91, "tempo": 1.0, "wps": 3.38}
+{"ts": "2026-12-20T21:47:18", "event": "subtitles_forced", "match": 1.0, "words": 196}
+{"ts": "2026-12-20T21:47:18", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-20T21:47:18", "event": "timeline", "method": "forced", "duration_s": 59.7, "cuts": [6.13, 11.7, 14.8, 20.07, 22.9, 27.27, 29.03, 36.97, 40.03, 46.83, 51.1]}
+{"ts": "2026-12-20T21:47:19", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
