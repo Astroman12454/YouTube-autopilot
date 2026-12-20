@@ -131,6 +131,11 @@
         "name": "Granny Paws",
         "voice": "Gacrux",
         "style": "Sweet Southern grandma raccoon with savage one-liners, slow warm drawl."
+      },
+      "mocker": {
+        "name": "Dex",
+        "voice": "Fenrir",
+        "style": "Smug raccoon neighbor who laughs at every disaster, loud, smirking, never helps."
       }
     },
     "cast_note": "Reparto nuevo (19-12-2026): policía, jefe, doctora, cajera y abuela (mapaches). NO se usan hasta que Luis apruebe aspecto y voces (humor.cast_approved). Aprobados por Luis el 19-12-2026 (15:50).",
@@ -149,8 +154,10 @@
       "boss": "Let's circle back on that.",
       "cashier": "Paper or plastic, sweetie?",
       "dad": "Do you think money grows on trees?",
-      "mom": "I'm not mad. I'm disappointed."
+      "mom": "I'm not mad. I'm disappointed.",
+      "mocker": "Bro, I'm literally crying."
     },
-    "catchphrases_note": "Coletillas de los personajes fijos (19-12-2026, propuesta de Claude; Luis puede cambiarlas). Pieza cast: recurring."
+    "catchphrases_note": "Coletillas de los personajes fijos (19-12-2026, propuesta de Claude; Luis puede cambiarlas). Pieza cast: recurring.",
+    "mocker_approved": false
   }
 }
