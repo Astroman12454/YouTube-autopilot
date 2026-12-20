@@ -1,0 +1,280 @@
+{
+ "episode_id": "2026-12-20-glowing-mushroom-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-20T13:00:00+01:00",
+ "title": "I Ate A Glowing Mushroom On A Hike",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "upgrades": [
+  "pop_words"
+ ],
+ "frame": "rec",
+ "captions_style": "word",
+ "loop": true,
+ "experiment": "Sátira retro: Rocco entra en un juego 8-bit y lucha contra su casero; 2 sitios.",
+ "exp": {
+  "opening": "teaser",
+  "format": "story",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "dread",
+  "topic": "us_satire",
+  "title": "i_statement",
+  "cast": "solo",
+  "upgrade": "pop_words",
+  "camera": "closeup",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "word",
+  "mix": "loud",
+  "places": "few"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Rocco ate a glowing mushroom on a mountain trail.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mushroomwoods",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FORBIDDEN",
+      "hi": "SNACK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "mood": "shock",
+        "x": 0.5,
+        "prop": "mushroom"
+       },
+       {
+        "type": "mission",
+        "text": "MISSION: LUNCH"
+       }
+      ],
+      "bg": "toon_mushroomwoods"
+     },
+     {
+      "head": "BLUE TASTE",
+      "hi": "BAD IDEA",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "shock",
+       "x": 0.5,
+       "take": "eyes_pop"
+      },
+      "bg": "toon_mushroomwoods",
+      "cam": "face",
+      "on": "trail"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "His body flashed neon green as eight-bit glitches appeared.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mushroomwoods",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "LEVEL UP",
+      "hi": "PIXELATED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shiver",
+        "mood": "shock",
+        "x": 0.5
+       },
+       {
+        "type": "scan",
+        "text": "GLITCH DETECTED",
+        "color": "green",
+        "x": 0.5,
+        "y": 0.5
+       }
+      ],
+      "bg": "toon_mushroomwoods",
+      "stage": "powerup:glow"
+     },
+     {
+      "head": "SYSTEM",
+      "hi": "ERROR",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "jump",
+       "mood": "scared",
+       "x": 0.5,
+       "take": "soul"
+      },
+      "bg": "toon_mushroomwoods",
+      "cam": "orbit",
+      "on": "appeared"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "He woke up in a dungeon where the rent was overdue.",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bosslair",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "BOSS ROOM",
+      "hi": "DUNGEON",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_bosslair",
+      "cam": "whip"
+     },
+     {
+      "head": "RENT DUE",
+      "hi": "$3,500",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "plead",
+        "mood": "scared",
+        "x": 0.5
+       },
+       {
+        "type": "boss",
+        "name": "THE LANDLORD",
+        "sub": "UNPAID RENT",
+        "hp": 100,
+        "drain": 0
+       }
+      ],
+      "bg": "toon_bosslair",
+      "cam": "face",
+      "on": "overdue"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Rocco fought the final boss with a single coupon.",
+   "framing": true,
+   "reveal": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bosslair",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ULTIMATE",
+      "hi": "WEAPON",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "punch",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_bosslair",
+      "stage": "boss_fight:hit"
+     },
+     {
+      "head": "DENIED",
+      "hi": "STAMP",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "panic",
+       "x": 0.5
+      },
+      "bg": "toon_bosslair",
+      "cam": "spin",
+      "stamp": "EVICTED",
+      "on": "coupon"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "He spent his extra life to reset time and that's exactly why",
+   "framing": true,
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mushroomwoods",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "GAME OVER",
+      "hi": "RETRY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_mushroomwoods",
+      "stage": "boss_fight:win"
+     },
+     {
+      "head": "RESETTING",
+      "hi": "TIMELINE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_mushroomwoods",
+      "on": "why"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "I Ate A Glowing Mushroom On A Hike",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "written_by": "gemini/gemini-3.5-flash",
+ "prueba": true,
+ "idea": {
+  "key": "serie/2026-12-19-videojuego.json#0",
+  "title": "POV: You eat a glowing mushroom on a hike"
+ }
+}
