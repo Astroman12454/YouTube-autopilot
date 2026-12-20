@@ -990,11 +990,11 @@
    "id": "2026-12-20-calm-teal-dmv-01-en",
    "pillar": "comedy",
    "style": "infographic",
-   "status": "queued",
+   "status": "render_failed",
    "title": "POV: You Got Trapped In The Teal DMV",
    "slot": "20:30",
-   "note": "Reintento del día (Luis: 'tiene que salir'), salida 21:00.",
-   "render_run": 50657407127
+   "note": "4 renders el 20-12: 1) 422 al guardar (MP4 43 MB), 2) hoja de planos invalidada, 3) pruebas de motor desfasadas, 4) 422 'input too large' (corregido: push_renders usa git para >25 MB), 5) run 50678770918: runner lento, remotion render superó el límite de 60 min (TimeoutExpired). Sin vídeo; no programado.",
+   "render_run": 50678770918
   },
   {
    "id": "2026-12-20-check-standoff-01-en",
