@@ -41,3 +41,9 @@ def test_teaser_moves_in_slow_motion_and_stays_inside_its_scene():
     local = lambda at, f, n: max(0, min(n - 1, at - 4 + round(f * 0.5)))   # misma cuenta que teaserLocal
     assert local(14, 0, 200) == 10 and local(14, 23, 200) > local(14, 0, 200)   # avanza: no es una foto
     assert local(2, 0, 200) == 0 and local(198, 23, 200) == 199                  # nunca fuera de la escena
+
+
+def test_fine_detail_is_restored_before_the_background_blur():
+    # el 3D se dibuja al 75 % y se amplía: se devuelve el detalle fino, acotado (sin halos) y antes del desenfoque de fondo
+    assert "vec4 c = dof(crisp(fxaa()));" in TOON
+    assert "clamp(C(vec2(0.)).rgb - m, -0.09, 0.09) * 0.65" in TOON

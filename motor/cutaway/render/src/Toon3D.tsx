@@ -3740,10 +3740,14 @@ function makePost(w: number, h: number): Post {
         float lb = L(B); return (lb < lo || lb > hi) ? A : B;
       }
       ${studio ? LOOK_GLSL_DEPTH : "vec4 dof(vec4 c){ return c; } vec3 rayLight(){ return vec3(0.); }"}
+      // Nitidez (20-12-2026): el 3D se dibuja al 75 % y se amplía, y quedaba blando. Se devuelve el detalle fino que se pierde
+      // (diferencia con la media de los 4 vecinos, acotada para no hacer halos ni grano) ANTES del desenfoque de fondo, que lo respeta.
+      vec4 crisp(vec4 c){ vec3 m = (C(vec2(1., 0.)).rgb + C(vec2(-1., 0.)).rgb + C(vec2(0., 1.)).rgb + C(vec2(0., -1.)).rgb) * 0.25;
+        return vec4(max(c.rgb + clamp(C(vec2(0.)).rgb - m, -0.09, 0.09) * 0.65, 0.), c.a); }
       vec3 glow(){ return texture2D(tG, vUv).rgb; }   // calculado antes a un cuarto de resolución (gmat)
       ${ink ? INK_GLSL : ""}
       void main(){
-        vec4 c = dof(fxaa()); float k = 1.0; c.rgb += glow();
+        vec4 c = dof(crisp(fxaa())); float k = 1.0; c.rgb += glow();
         ${ink ? "c.rgb = cartoon(c.rgb);" : ""}
         vec4 r = N(vec2(k,0.)), l = N(vec2(-k,0.)), u = N(vec2(0.,k)), d = N(vec2(0.,-k));
         float ok = step(0.5, min(min(r.a, l.a), min(u.a, d.a)));
