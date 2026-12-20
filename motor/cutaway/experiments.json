@@ -397,7 +397,7 @@
     "cartoon_ink": {
       "ready": false,
       "since": "2026-12-20",
-      "how": "Acabado de dibujos animados: contorno de tinta, sombras en 3 tonos planos y color más vivo. NO se elige solo: espera a que Luis apruebe el aspecto (cambio de estilo)."
+      "how": "Acabado de dibujos animados: contorno de tinta, sombras en 3 tonos planos y color más vivo. NORMA desde el 20-12-2026 (aprobado por Luis): el motor lo pone siempre en el humor 3D (validate.hook_upgrades); no se elige como experimento."
     }
    }
   },

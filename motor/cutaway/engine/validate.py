@@ -410,6 +410,8 @@ def hook_upgrades(ep: dict) -> list:
     ups = list(ep.get("upgrades") or [])
     if clay_on(ep) and "clay_depth" not in ups:
         ups.append("clay_depth")
+    if clay_on(ep) and "cartoon_ink" not in ups:   # acabado de dibujos animados: norma desde el 20-12-2026 (aprobado por Luis)
+        ups.append("cartoon_ink")
     if action_open(ep) and ep.get("lane") == "test" and "hook_30" not in ups:
         ups.append("hook_30")
     if smooth_on(ep) and "smooth_30" not in ups:

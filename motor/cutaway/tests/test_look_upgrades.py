@@ -281,3 +281,9 @@ def test_cartoon_ink_behind_a_name():
     assert "smoothstep(0.05, 0.22, wy(vUv))" in toon   # sin contorno a ras de suelo (la hierba se llenaba de puntos)
     import json
     assert "cartoon_ink" in json.loads((SRC.parent.parent / "spec.json").read_text())["upgrades"]
+
+
+def test_cartoon_ink_is_the_norm():
+    from cutaway.engine import validate as VV
+    ep = {"format": "humor", "upgrades": []}
+    assert VV.clay_on(ep) and VV.hook_upgrades(ep)[:2] == ["clay_depth", "cartoon_ink"]
