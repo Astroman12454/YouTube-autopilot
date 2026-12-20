@@ -41,5 +41,7 @@ def test_short_humor_renders_on_ones():
     ups = validate.hook_upgrades(EP)                       # 50 palabras
     assert "smooth_30" in ups and "clay_depth" in ups
     long = copy.deepcopy(EP)
+    long["scenes"][0]["narration"] += " word" * 20                # 70 palabras: desde el 20-12-2026 también va a 30 (tope 80)
+    assert "smooth_30" in validate.hook_upgrades(long)
     long["scenes"][0]["narration"] += " word" * 20
     assert "smooth_30" not in validate.hook_upgrades(long)

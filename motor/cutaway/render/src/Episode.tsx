@@ -191,15 +191,18 @@ const Scene: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean; next?: S
   return body;
 };
 
-/** Avance del clímax (opening teaser, 19-12-2026): los primeros 0,8 s enseñan, congelado, el plano más loco del vídeo con «⏪ REWIND»;
+/** Avance del clímax (opening teaser, 19-12-2026): los primeros 0,8 s enseñan, a cámara lenta, el plano más loco del vídeo con «⏪ REWIND»;
  *  al final se rebobina (giro hacia atrás con rayas de vídeo) y empieza la historia. */
 type Teaser = { scene: number; frame: number; frames: number; hi?: string };
+export const teaserLocal = (at: number, f: number, sceneFrames: number) => Math.max(0, Math.min(sceneFrames - 1, at - 4 + Math.round(f * 0.5)));
 const TeaserOpen: React.FC<{ tz: Teaser; s: SceneProps; p: EpisodeProps }> = ({ tz, s, p }) => {
   const f = useCurrentFrame(), N = tz.frames, out = clamp((f - (N - 7)) / 7);
   const shake = f < 6 ? ((f % 2 ? 1 : -1) * 18 * (1 - f / 6)) : 0;
   return <AbsoluteFill style={{ background: "#000" }}>
     <AbsoluteFill style={{ transform: `translate(${shake}px, 0) scale(${(1.08 - 0.04 * clamp(f / N) + 0.35 * out * out).toFixed(3)}) rotate(${(-out * out * 160).toFixed(1)}deg)`, filter: out > 0 ? `blur(${(out * 16).toFixed(1)}px) saturate(1.3)` : "saturate(1.2) contrast(1.08)" }}>
-      <Freeze frame={Math.max(0, tz.frame - s.start)}><SceneBody s={s} p={p} first={false} /></Freeze>
+      {/* 20-12-2026: el avance ya no es una foto fija (0,7 s quietos en el primer segundo es justo donde TikTok se va): el plano sigue
+          vivo a cámara lenta (media velocidad, desde 4 fotogramas antes del momento elegido), sin salirse de su escena. */}
+      <Freeze frame={teaserLocal(tz.frame - s.start, f, s.frames)}><SceneBody s={s} p={p} first={false} /></Freeze>
     </AbsoluteFill>
     <AbsoluteFill style={{ background: "repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 2px, transparent 2px 6px)", pointerEvents: "none" }} />
     <div style={{ position: "absolute", left: 0, right: 0, top: 1240, textAlign: "center", fontFamily: "Montserrat", fontWeight: 900, fontSize: 92, color: "#fff",

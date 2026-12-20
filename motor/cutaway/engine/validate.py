@@ -420,12 +420,16 @@ def hook_upgrades(ep: dict) -> list:
 
 
 HUMOR_WORDS = (25, 500)   # duración libre (Luis, 19-12-2026): ≈ 8 s mínimo, ≈ 170 s máximo (Shorts ≤ 3 min)
-SMOOTH_MAX_WORDS = 55   # ≈ 20 s de voz rápida: el 3D a 30 imágenes cuesta ~2× y así el render sigue por debajo de 10 min
+# 20-12-2026: medido fotograma a fotograma, el 3D «a doses» ya se redibujaba entero en cada fotograma con cámara en movimiento
+# (el reloj del mundo y el del beat saltan en fotogramas alternos), así que ir a 30 solo cuesta más en los planos de cámara quieta
+# (~+23 %), y el resplandor a un cuarto de resolución quita ~14 % a todos. Con eso el tope sube de 55 a 80 palabras (≈ 34 s) sin pasar
+# de lo que ya cabía (~437 s el más largo medido). Subirlo más: medir antes con coste-visual.yml.
+SMOOTH_MAX_WORDS = 80
 
 
 def smooth_on(ep: dict) -> bool:
     """Luis, 18-12-2026: «que los gráficos y los renders sean los mejores, que se vea una mejora hoy». En el humor 3D corto
-    (≤ 55 palabras) todo el 3D va a 30 imágenes por segundo (personajes, cámara y boca en cada fotograma, como los virales
+    (≤ SMOOTH_MAX_WORDS palabras) todo el 3D va a 30 imágenes por segundo (personajes, cámara y boca en cada fotograma, como los virales
     medidos, que animan «on ones»); los largos siguen a 15 para no pasar de 10 min de render."""
     if not clay_on(ep):
         return False

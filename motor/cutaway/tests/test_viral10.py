@@ -19,7 +19,7 @@ def test_teaser_picks_the_wildest_shot_and_waits_for_the_voice():
     ep = {"exp": {"opening": "teaser"}, "scenes": [{}, {}]}
     assert timeline.teaser_on(ep) and not timeline.teaser_on({"exp": {"opening": "pov"}, "scenes": [{}, {}]})
     ep = (SRC / "Episode.tsx").read_text(encoding="utf-8")
-    assert "<TeaserOpen" in ep and "⏪ REWIND" in ep and "<Freeze frame={Math.max(0, tz.frame - s.start)}>" in ep
+    assert "<TeaserOpen" in ep and "⏪ REWIND" in ep and "<Freeze frame={teaserLocal(tz.frame - s.start, f, s.frames)}>" in ep   # 20-12-2026: ya no foto fija, cámara lenta
 
 
 def test_nudges_fill_long_beats_and_egg_goes_everywhere():

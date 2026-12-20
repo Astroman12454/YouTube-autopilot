@@ -275,10 +275,11 @@ def test_partner_never_turns_its_back():
     assert "0.6 * Math.atan2(w1.X - w2.X" not in toon and "0.5 * Math.atan2(w2.X - w1.X" not in toon
 
 
+# 20-12-2026: la altura sobre el suelo ya no se recalcula con wy(vUv): llega como y0 (se aprovecha la posición del píxel central).
 def test_cartoon_ink_behind_a_name():
     toon = (SRC / "Toon3D.tsx").read_text()
     assert "const INK_GLSL" in toon and 'has("cartoon_ink")' in toon and "vec3 cartoon(vec3 c)" in toon
-    assert "smoothstep(0.05, 0.22, wy(vUv))" in toon   # sin contorno a ras de suelo (la hierba se llenaba de puntos)
+    assert "smoothstep(0.05, 0.22, y0)" in toon   # sin contorno a ras de suelo (la hierba se llenaba de puntos)
     import json
     assert "cartoon_ink" in json.loads((SRC.parent.parent / "spec.json").read_text())["upgrades"]
 

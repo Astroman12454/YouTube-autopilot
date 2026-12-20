@@ -3697,17 +3697,31 @@ const buildSecondary = (k: Kit) => { const f = SECONDARIES[SECONDARY as keyof ty
 // ------------------------------------------------------------------ «cavity» (como el Workbench de Blender del taller de ChatGPT, 11-12-2026)
 // Pasada de normales + sombreador de curvatura: aclara los cantos convexos y oscurece los huecos, así cada forma se lee con volumen.
 export const CAVITY = LOOK === "clay";   // el acabado nuevo lleva cavity; el actual sigue igual hasta que Luis elija
-type Post = { studio?: ReturnType<typeof studioUniforms>; rtC: THREE.WebGLRenderTarget; rtN: THREE.WebGLRenderTarget; quad: THREE.Mesh; scene: THREE.Scene; cam: THREE.OrthographicCamera; nmat: THREE.MeshNormalMaterial };
+type Post = { studio?: ReturnType<typeof studioUniforms>; rtC: THREE.WebGLRenderTarget; rtN: THREE.WebGLRenderTarget; rtG: THREE.WebGLRenderTarget; gmat: THREE.ShaderMaterial; mat: THREE.ShaderMaterial; quad: THREE.Mesh; scene: THREE.Scene; cam: THREE.OrthographicCamera; nmat: THREE.MeshNormalMaterial };
 function makePost(w: number, h: number): Post {
   const opts = { type: THREE.HalfFloatType, samples: 0 } as const;
   const rtC = new THREE.WebGLRenderTarget(w, h, opts), rtN = new THREE.WebGLRenderTarget(w / 2, h / 2, { type: THREE.HalfFloatType, samples: 0 });   // normales a media resolución: la curvatura no necesita más
+  // Resplandor a un cuarto de resolución (20-12-2026): es una mancha ancha y suave, así que calcularla en 1/16 de los píxeles y
+  // ampliarla da la misma imagen (más limpia: sin el grano de las 12 muestras) y quita ~20 % del tiempo de cada fotograma 3D.
+  const rtG = new THREE.WebGLRenderTarget(Math.round(w / 4), Math.round(h / 4), opts);
+  const gmat = new THREE.ShaderMaterial({
+    uniforms: { tC: { value: rtC.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) } },
+    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+    fragmentShader: `uniform sampler2D tC; uniform vec2 px; varying vec2 vUv;
+      // lo que brilla (setas, gemas, neones, focos): 12 muestras en espiral de lo que pasa del umbral (19-12-2026)
+      void main(){ vec3 acc = vec3(0.); for (int i = 0; i < 12; i++) { float a = float(i) * 2.39996, r = (float(i) + 0.5) / 12.;
+        vec3 s = texture2D(tC, vUv + vec2(cos(a), sin(a)) * (5. + 26. * r) * px).rgb; float l = dot(s, vec3(0.2126, 0.7152, 0.0722));
+        float mx = max(s.r, max(s.g, s.b)), sat = (mx - min(s.r, min(s.g, s.b))) / max(mx, 1e-3);
+        acc += s * smoothstep(0.95, 1.5, l) * mix(0.25, 1.0, smoothstep(0.3, 0.65, sat)) * (1. - 0.6 * r); } gl_FragColor = vec4(acc * (0.5 / 12.), 1.); }`,
+    depthTest: false, depthWrite: false,
+  });
   const studio = has("clay_depth") ? studioUniforms(new THREE.DepthTexture(w, h, THREE.UnsignedIntType)) : undefined;
   const ink = !!studio && has("cartoon_ink");   // acabado de dibujos animados (20-12-2026, en prueba hasta que Luis lo apruebe)
   if (studio) rtC.depthTexture = studio.depthMap.value;
   const mat = new THREE.ShaderMaterial({
-    uniforms: { ...studio, tC: { value: rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) }, pn: { value: new THREE.Vector2(2 / w, 2 / h) }, ...lookUniforms() },
+    uniforms: { ...studio, tG: { value: rtG.texture }, tC: { value: rtC.texture }, tN: { value: rtN.texture }, px: { value: new THREE.Vector2(1 / w, 1 / h) }, pn: { value: new THREE.Vector2(2 / w, 2 / h) }, ...lookUniforms() },
     vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
-    fragmentShader: `uniform sampler2D tC; uniform sampler2D tN; uniform vec2 px; uniform vec2 pn; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tC; uniform sampler2D tN; uniform sampler2D tG; uniform vec2 px; uniform vec2 pn; varying vec2 vUv;
       ${studio ? studioShader : ""}
       ${LOOK_GLSL_HEAD}
       vec4 N(vec2 o){ return texture2D(tN, vUv + o * pn); }
@@ -3726,11 +3740,7 @@ function makePost(w: number, h: number): Post {
         float lb = L(B); return (lb < lo || lb > hi) ? A : B;
       }
       ${studio ? LOOK_GLSL_DEPTH : "vec4 dof(vec4 c){ return c; } vec3 rayLight(){ return vec3(0.); }"}
-      // resplandor de lo que brilla (setas, gemas, neones, focos): 12 muestras en espiral de lo que pasa del umbral (19-12-2026)
-      vec3 glow(){ vec3 acc = vec3(0.); for (int i = 0; i < 12; i++) { float a = float(i) * 2.39996, r = (float(i) + 0.5) / 12.;
-        vec3 s = C(vec2(cos(a), sin(a)) * (5. + 26. * r)).rgb; float l = dot(s, vec3(0.2126, 0.7152, 0.0722));
-        float mx = max(s.r, max(s.g, s.b)), sat = (mx - min(s.r, min(s.g, s.b))) / max(mx, 1e-3);
-        acc += s * smoothstep(0.95, 1.5, l) * mix(0.25, 1.0, smoothstep(0.3, 0.65, sat)) * (1. - 0.6 * r); } return acc * (0.5 / 12.); }
+      vec3 glow(){ return texture2D(tG, vUv).rgb; }   // calculado antes a un cuarto de resolución (gmat)
       ${ink ? INK_GLSL : ""}
       void main(){
         vec4 c = dof(fxaa()); float k = 1.0; c.rgb += glow();
@@ -3746,7 +3756,7 @@ function makePost(w: number, h: number): Post {
     depthTest: false, depthWrite: false, transparent: true,
   });
   const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); const scene = new THREE.Scene(); scene.add(quad);
-  return { studio, rtC, rtN, quad, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), nmat: new THREE.MeshNormalMaterial() };
+  return { studio, rtC, rtN, rtG, gmat, mat, quad, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), nmat: new THREE.MeshNormalMaterial() };
 }
 // Acabado de cine (19-12-2026, Luis: «haz las 10»): desenfoque de fondo en los primeros planos, color según el momento, rayos de luz
 // entre los huecos del cielo y fotograma de impacto (blanco y negro con rayos) en golpes, caídas y gritos. Todo en el mismo pase final.
@@ -3827,28 +3837,35 @@ const LOOK_GLSL_HEAD = `uniform float dofFocus; uniform float dofAmt; uniform ve
  *  2) sombreado por bandas (cel): la luz se queda en 3 tonos planos con borde suave en vez de un degradado de plastilina (el cielo no);
  *  3) colores un poco más vivos. Va en el pase final: vale para personajes, fondos y objetos a la vez, sin tocar ningún modelo. */
 const INK_GLSL = `
-  float wy(vec2 uv){ float d = texture2D(depthMap, uv).x; vec4 q = toWorld * vec4(vec3(uv, d) * 2. - 1., 1.); return q.y / q.w; }
-  float inkEdge(float d0){
-    vec2 o[4]; o[0] = vec2(1.5, 0.); o[1] = vec2(-1.5, 0.); o[2] = vec2(0., 1.5); o[3] = vec2(0., -1.5);
+  // 20-12-2026 (2.ª tanda, Luis: «llévalo más lejos: grosor de línea que varía, líneas interiores, sombreado cel más limpio, sombras
+  // de color»). La línea engorda cerca y en el lado en sombra (como el trazo de un pincel) y afina a lo lejos; la silueta va en tinta
+  // casi negra y los pliegues de dentro en el color de la pieza oscurecido (línea de color, como en las series); la sombra se va a violeta.
+  vec3 wp3(vec2 uv){ float d = texture2D(depthMap, uv).x; vec4 q = toWorld * vec4(vec3(uv, d) * 2. - 1., 1.); return d >= 1. ? eye + vec3(0., 0., 1000.) : q.xyz / q.w; }
+  vec2 inkEdge(float d0, float y0, float lum){
+    float w = mix(2.5, 1.15, smoothstep(5., 26., d0)) * mix(1.22, 0.86, smoothstep(0.08, 0.6, lum));   // grosor en píxeles
+    vec2 o[4]; o[0] = vec2(w, 0.); o[1] = vec2(-w, 0.); o[2] = vec2(0., w); o[3] = vec2(0., -w);
     float dr = dist3(vUv + o[0] * px), dl = dist3(vUv + o[1] * px), du = dist3(vUv + o[2] * px), dd = dist3(vUv + o[3] * px);
     // salto de distancia con segunda derivada: un suelo o una pared en pendiente NO hacen raya, solo los bordes de verdad
     float e = max(abs(dr + dl - 2. * d0), abs(du + dd - 2. * d0)) / max(min(d0, min(min(dr, dl), min(du, dd))), 0.4);
-    float de = smoothstep(0.05, 0.11, e);
+    float de = smoothstep(0.05, 0.1, e);
     vec4 n0 = N(vec2(0.)); float ne = 0.;
     for (int i = 0; i < 4; i++) ne = max(ne, length(N(o[i] * 0.5).xyz - n0.xyz));
-    float nn = smoothstep(0.28, 0.5, ne) * step(0.5, n0.a);
-    float far = smoothstep(45., 14., min(d0, 999.));   // lejos, línea más tenue
-    float grass = d0 < 500. ? smoothstep(0.05, 0.22, wy(vUv)) : 1.;   // matas, piedrecitas y marcas a ras de suelo: sin contorno (se llenaba de puntos)
-    return max(de, nn * 0.75) * mix(0.25, 1., far) * grass;
+    float nn = smoothstep(0.26, 0.46, ne) * step(0.5, n0.a);
+    float far = mix(0.25, 1., smoothstep(45., 14., min(d0, 999.)));   // lejos, línea más tenue
+    float grass = d0 < 500. ? smoothstep(0.05, 0.22, y0) : 1.;   // matas, piedrecitas y marcas a ras de suelo: sin contorno (se llenaba de puntos)
+    return vec2(de, nn * (1. - de)) * far * grass;   // x = silueta, y = pliegue interior
   }
   vec3 cartoon(vec3 c){
-    float d0 = dist3(vUv), sky = step(500., d0);
+    vec3 p0 = wp3(vUv); float d0 = min(length(p0 - eye), 1000.), sky = step(500., d0);
     float l = dot(c, vec3(0.2126, 0.7152, 0.0722)), p = sqrt(max(l, 0.));
-    float b = floor(p * 3.2) / 3.2, f = fract(p * 3.2), pq = b + smoothstep(0.35, 0.65, f) / 3.2;
+    float b = floor(p * 3.2) / 3.2, f = fract(p * 3.2), pq = b + smoothstep(0.4, 0.6, f) / 3.2;
     vec3 q = c * ((pq * pq) / max(l, 1e-4));
-    q = mix(vec3(dot(q, vec3(0.2126, 0.7152, 0.0722))), q, 1.18);   // más color
-    c = mix(c, q, 0.55 * (1. - sky));
-    return mix(c, vec3(0.06, 0.045, 0.08), 0.88 * inkEdge(d0));
+    q = mix(vec3(dot(q, vec3(0.2126, 0.7152, 0.0722))), q, 1.2);   // más color
+    q *= mix(vec3(0.9, 0.92, 1.12), vec3(1.), smoothstep(0.1, 0.42, pq));   // sombras de color (violeta frío), no gris
+    c = mix(c, q, 0.66 * (1. - sky));
+    vec2 k = inkEdge(d0, p0.y, l);
+    c = mix(c, c * vec3(0.24, 0.2, 0.3), 0.85 * k.y);
+    return mix(c, vec3(0.055, 0.04, 0.075), 0.92 * k.x);
   }`;
 const LOOK_GLSL_DEPTH = `float dist3(vec2 uv){ float d = texture2D(depthMap, uv).x; if (d >= 1.) return 1000.; vec4 q = toWorld * vec4(vec3(uv, d) * 2. - 1., 1.); return length(q.xyz / q.w - eye); }
   vec4 dof(vec4 c){
@@ -3881,6 +3898,7 @@ function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.
   // El color ya calcula las sombras. Repetir el mapa 2048² para las normales
   // no cambia un solo píxel (MeshNormalMaterial ignora las luces).
   r.setRenderTarget(p.rtC); r.render(s, c);
+  p.quad.material = p.gmat; r.setRenderTarget(p.rtG); r.render(p.scene, p.cam); p.quad.material = p.mat;
   // normales sin contornos, sin niebla y sin textos planos
   const hidden: THREE.Object3D[] = []; s.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (o.visible && m && OUTSET.has(m)) { o.visible = false; hidden.push(o); } });
   const fog = s.fog; s.fog = null; s.overrideMaterial = p.nmat;
