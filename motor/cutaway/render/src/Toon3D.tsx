@@ -678,6 +678,14 @@ function camera(k: Kit, name: string): Built {
     const gc = (gnd?.userData.ground as number) ?? 0x7cc95a;
     k.s.fog = new THREE.Fog(HORIZON[toonBase(name)] ?? 0xe2f3ff, 45, 230);
     horizon(k, gc, name);
+    // Cielo pintado también en los exteriores hechos a mano (Luis, 20-12-2026, mejora 6 de 10): antes solo los del kit lo llevaban y
+    // aquí se veía el degradado plano de detrás del lienzo. Franja luminosa en el horizonte y nubes altas, con el color de su horizonte.
+    if (has("clay_depth") && !k.s.children.some((o) => o.userData.dome)) {
+      const hz = new THREE.Color(HORIZON[toonBase(name)] ?? 0xe2f3ff), night = hz.r + hz.g + hz.b < 0.9;
+      const top = night ? `#${hz.clone().multiplyScalar(0.55).getHexString()}` : "#5aa8e8";
+      const m = new THREE.Mesh(new THREE.SphereGeometry(280, 32, 16), new THREE.MeshBasicMaterial({ map: paintedSky(top, `#${hz.getHexString()}`, name.length), side: THREE.BackSide, fog: false, toneMapped: false }));
+      m.userData.decor = true; m.userData.dome = true; m.userData.handSky = true; k.s.add(m);
+    }
     const free: THREE.Box3[] = [];
     k.s.traverse((o) => { if ((o.userData.plane && o.userData.ground === undefined) || (o.userData.kind && !o.userData.air)) free.push(new THREE.Box3().setFromObject(o)); });
     items.forEach((x) => free.push(x.b));
@@ -2656,7 +2664,7 @@ const RIG: Record<string, [number, number, number, number, number, number]> = { 
   hang: [172, 0, 172, 0, -6, 0], hide: [150, 110, 150, 110, 12, 0], bow: [20, 30, 30, 80, 14, 0], kiss: [15, 40, 15, 40, -6, 0],
   sneak: [70, 100, 70, 100, 6, 0], spin: [100, 10, 100, 10, 0, 0], lie: [30, 10, 30, 10, 0, 0], shiver: [12, 10, 12, 10, 6, 0],
   punch: [8, 10, 8, 10, -4, 0], hug: [8, 10, 8, 10, -4, 0], phone: [8, 10, 8, 10, 10, 0], cover: [8, 10, 8, 10, 12, 0], clap: [8, 10, 8, 10, -4, 0],
-  give: [8, 10, 8, 10, -2, 0], grab: [8, 10, 8, 10, -4, 0], write: [8, 10, 8, 10, 10, 0], pull: [8, 10, 8, 10, -6, 0], eat: [8, 10, 8, 10, 0, 0],
+  laugh: [8, 10, 8, 10, -12, 0], give: [8, 10, 8, 10, -2, 0], grab: [8, 10, 8, 10, -4, 0], write: [8, 10, 8, 10, 10, 0], pull: [8, 10, 8, 10, -6, 0], eat: [8, 10, 8, 10, 0, 0],
 };
 /** Poses de cuerpo entero de dibujos animados (18-12-2026): `jump` (salto con impulso, en bucle de 1 s), `fall` (resbalón: cae de lado
  *  y patalea en el suelo) y `dance` (baile de celebración). Las usan todos los humanos 3D (Earl, Rocco, Gary, la familia); los brazos
@@ -2668,7 +2676,7 @@ export const POSE_ALIAS: Record<string, string> = { dead: "lie", faint: "lie", s
   pay: "give", sign: "write", yawn: "stretch", duck: "hide", tiptoe: "sneak", twirl: "spin", hold: "give", steal: "grab", cold: "shiver" };
 export const POSES_3D = ["stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
   "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch", "hang", "hide",
-  "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write", "pull", "eat", "thumbs_up", "throw"] as const;
+  "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write", "pull", "eat", "thumbs_up", "throw", "laugh"] as const;
 /** Acciones de la vida diaria (19-12-2026, Luis: «que puedan estar sentados, que se levanten, abrir una puerta, beber agua…»).
  *  `sit` (sentado en una silla que aparece debajo: nunca flota), `stand_up` (se levanta de la silla en 0,7 s), `drink` (se lleva la
  *  botella o el vaso a la boca, echa la cabeza atrás y baja; en bucle de 2,2 s) y `open_door` (alarga el brazo y empuja la puerta del
@@ -2697,6 +2705,10 @@ export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPa
     case "pull": both((A, s) => { A.sh.rotation.set(-1.25 * e, 0, s * 0.1); A.el.rotation.set(-0.25 * e, 0, 0); }); return;
     case "lie": both((A, s) => { A.sh.rotation.set(0.2, 0, s * 0.5); A.el.rotation.set(0, 0, 0); }); return;
     // gestos que antes no se entendían (19-12-2026): la mano llega de verdad a la cara / a la barbilla, como al beber
+    // reírse de alguien (20-12-2026, personaje burlón): una mano en la barriga y la otra le señala, temblando de la risa
+    case "laugh": { const sh = 0.07 * Math.sin(bt * 15);
+      RA.sh.rotation.set(-1.35 * e + sh, 0, 0.18 * e); RA.el.rotation.set(-0.12 * e, 0, 0);
+      LA.sh.rotation.set(-0.45 * e, 0, -0.18 * e); LA.el.rotation.set(-1.6 * e + sh, 0, 0.5 * e); return; }
     case "facepalm": RA.sh.rotation.set(-1.12 * e - 0.12, 0, 0.3 * e); RA.el.rotation.set(-2.12 * e, 0, -0.32 * e);
       LA.sh.rotation.set(-0.1 * e, 0, -0.2); LA.el.rotation.set(-0.35 * e, 0, 0); return;   // la palma en la frente; el otro brazo cuelga
     case "think": RA.sh.rotation.set(-0.88 * e - 0.1, 0, 0.3 * e); RA.el.rotation.set(-2.2 * e + 0.06 * Math.sin(bt * 5), 0, -0.4 * e);   // la mano en la barbilla, dando golpecitos
@@ -2826,6 +2838,8 @@ function bigPose(pose0: string, bt: number, t: number, body: THREE.Object3D, tor
     case "cheer": { const s2 = Math.abs(Math.sin(t * 6.2)); body.position.y = 0.045 * s2; L.knee.rotation.x = R.knee.rotation.x = 0.18 * (1 - s2); L.hip.rotation.x = R.hip.rotation.x = -0.09 * (1 - s2); torso.rotation.x = -0.05 * s2; return; }
     case "shrug": { const u = (Math.max(0, bt) % 1.7) / 1.7, e2 = u < 0.18 ? u / 0.18 : u < 0.62 ? 1 : u < 0.8 ? 1 - (u - 0.62) / 0.18 : 0; body.position.y = 0.025 * e2; torso.rotation.x = -0.04 * e2; return; }
     case "phone": case "clap": case "cover": body.rotation.y += -0.4 * e; return;
+    case "laugh": { const k = Math.abs(Math.sin(t * 15)); torso.rotation.x = (-0.16 - 0.07 * k) * e;   // se echa atrás a carcajadas
+      body.position.y = 0.018 * k; L.knee.rotation.x = R.knee.rotation.x = 0.08 * (1 - k); return; }
     case "facepalm": body.rotation.y += -0.3 * e; torso.rotation.x = 0.14 * e; torso.rotation.y = 0.06 * Math.sin(t * 2.4) * e; return;   // se dobla un poco y niega
     case "think": body.rotation.y += -0.35 * e; torso.rotation.x = -0.04 * e; body.position.y = 0.006 * Math.sin(t * 1.6); return;
     case "plead": body.rotation.y += -0.3 * e; torso.rotation.x = 0.12 * e; body.position.y = -0.03 * e + 0.01 * Math.sin(bt * 13); L.knee.rotation.x = R.knee.rotation.x = 0.2 * e; return;   // encorvado, rodillas flojas
@@ -3114,6 +3128,7 @@ export const RACCOON_FAMILY: Record<string, RaccoonVar> = {
   boss: { fur: 0x8a8f98, hood: 0x3a3e46, scarf: 0xc8202a, glasses: true },
   doctor: { fur: 0x9a9ea6, hood: 0xf6f6f4, scarf: 0x6ac0d8, glasses: true, lashes: true, h: 0.96 },
   cashier: { hood: 0xd6262e, scarf: 0x2a6ad6, cap: 0xd6262e, lashes: true, h: 0.96 },
+  mocker: { fur: 0x9ca0a8, hood: 0x2ecc71, scarf: null, cap: 0xffd23a, glasses: true, h: 1.03 },
   grandma: { fur: 0xc4c6cc, hood: 0x8a5ab0, scarf: null, glasses: true, lashes: true, pearls: true, bow: 0xe8d8f0, h: 0.9 },
 };
 function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
@@ -3374,9 +3389,12 @@ export const FAMILY: Record<string, FamSpec> = {
   boss: { h: 1.8, skin: 0xf2c8a8, top: 0xf4f4f2, top2: 0x3a3e46, bottom: 0x3a3e46, shoes: 0x1d1d22, belly: 1.1, hair: "bald", hairC: 0x9a9a9a, glasses: true, tie: 0xc8202a, coat: 0x3a3e46 },
   doctor: { h: 1.72, skin: 0xc8946a, top: 0x6ac0d8, bottom: 0x6ac0d8, shoes: 0xf4f4f2, belly: 0.95, hair: "bun", hairC: 0x1d1414, glasses: true, lashes: true, coat: 0xf6f6f4, steth: true },
   cashier: { h: 1.74, skin: 0x8a5a3a, top: 0xd6262e, bottom: 0x2a2a35, shoes: 0x1d1d22, belly: 0.98, hair: "ponytail", hairC: 0x1d1414, lashes: true, apron: 0x2a6ad6, tag: true },
+  // personaje burlón (20-12-2026, mejora 7 de 10; patrón de los virales analizados): el vecino chulo que se ríe de cada desastre.
+  // Bloqueado hasta que Luis apruebe su aspecto y su voz (channel.json → humor.mocker_approved; validate._family_rules)
+  mocker: { h: 1.84, skin: 0xf2c09a, top: 0x2ecc71, top2: 0x1e9a52, bottom: 0x8a8f98, shoes: 0xf4f4f2, belly: 0.9, hair: "spiky", hairC: 0xe8c860, glasses: true, hoodie: true, earrings: 0xffd23a },
   grandma: { h: 1.6, skin: 0xf0c8b0, top: 0xe8d8f0, top2: 0x8a5ab0, bottom: 0x8a5ab0, skirt: true, shoes: 0x5a3a2a, belly: 1.05, hair: "bun", hairC: 0xe8e8e8, glasses: true, pearls: true, lips: "#c8607a" },
 };
-export const CAST_NEW = ["cop", "boss", "doctor", "cashier", "grandma"] as const;
+export const CAST_NEW = ["cop", "boss", "doctor", "cashier", "grandma", "mocker"] as const;
 const A_shade = (c: number) => shade(c, 0.8);
 function buildFamily3D(k: Kit, who: string) {
   const sp = FAMILY[who] ?? FAMILY.brother;
@@ -3572,7 +3590,7 @@ function buildPet3D(k: Kit, who: string) {
   root.visible = false;
   return { root, pose };
 }
-export const FAMILY_WHO = ["dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma"] as const;
+export const FAMILY_WHO = ["dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma", "mocker"] as const;
 const buildCast2 = (k: Kit, who: string) => who in PETS ? buildPet3D(k, who)
   : NARRATOR === "rocco" && who in RACCOON_FAMILY ? buildRocco3D(k, RACCOON_FAMILY[who])   // en ORYNAX la familia es de mapaches
   : who in FAMILY ? buildFamily3D(k, who) : null;

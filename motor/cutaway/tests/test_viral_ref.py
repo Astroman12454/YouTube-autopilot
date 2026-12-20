@@ -37,3 +37,9 @@ def test_viral_ref_reads_real_sheet():
 def test_test_lane_shares_changes_beyond_opening():
     from cutaway.engine import experiments as e
     assert e.TEST_PRIORITY == ("opening", "captions", "camera")
+
+
+def test_mocker_blocked_until_approved():
+    from cutaway.engine import validate as v, experiments as e
+    assert "mocker" in v.FAMILY_PEOPLE and "laugh" in v.POSES_3D
+    assert "mocker" not in e.catchphrases()   # sin aprobar no se ofrece como personaje fijo

@@ -61,6 +61,42 @@ def broken_frames(path: Path) -> list[int]:
     return [i for i in range(n) if is_tiled(a[i * w * h:(i + 1) * w * h].reshape(h, w))]
 
 
+SECOND_OPINION_MAX = 3   # con más fotogramas raros que esto el vídeo se rechaza sin preguntar (un fallo de verdad suele ser una racha)
+
+
+def _frame_jpeg(path: Path, idx: int) -> bytes:
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-vf", f"select=eq(n\\,{idx}),scale=540:-2", "-vframes", "1",
+                        "-f", "image2", "-c:v", "mjpeg", "-"], capture_output=True, timeout=120)
+    return r.stdout
+
+
+def second_opinion(path: Path, frames: list[int]) -> tuple[bool, str]:
+    """Segunda opinión visual (Luis, 20-12-2026, mejora 3 de 10): antes de tirar un vídeo por «fotograma roto», Gemini mira el
+    fotograma y uno de antes y de después. Solo libera si responde NORMAL en todos; sin Gemini, sin respuesta o con dudas, se
+    rechaza como siempre. El 20-12 el negro de la transición «blink» tumbó el vídeo de Earl de las 19:00 dos veces."""
+    if len(frames) > SECOND_OPINION_MAX:
+        return True, ""
+    try:
+        from . import free_ai
+        if "gemini" not in free_ai.disponibles():
+            return True, ""
+        verdicts = []
+        for f in frames:
+            imgs = [b for b in (_frame_jpeg(path, max(0, f - 3)), _frame_jpeg(path, f), _frame_jpeg(path, f + 3)) if b]
+            if len(imgs) < 2:
+                return True, ""
+            txt, _, _ = free_ai.preguntar(
+                "Son 3 fotogramas seguidos (antes, el sospechoso, después) de un Short de dibujos animados en 3D. Un control automático "
+                "cree que el del medio está ROTO: un fallo de render en el que la franja de arriba se repite en bandas o la imagen sale "
+                "corrupta. Puede ser también algo NORMAL: una transición (pantalla negra, destello, cierre en círculo, parpadeo, barrido), "
+                "un fundido o un plano liso. Responde SOLO con una palabra: ROTO o NORMAL.", imagenes=imgs, solo=["gemini"], timeout=120)
+            verdicts.append(txt.strip().upper())
+        ok = all(v.startswith("NORMAL") for v in verdicts)
+        return (not ok), ("revisión visual: " + ", ".join(v[:10] for v in verdicts))
+    except Exception as ex:   # noqa: BLE001 — ante cualquier fallo, se rechaza como antes
+        return True, f"sin segunda opinión ({type(ex).__name__})"
+
+
 MIN_S_HUMOR = 11
 
 
@@ -87,7 +123,11 @@ def check(path: Path, expected_s: float | None, voice_engine: str, alignment: st
         problems.append(f"tramos negros: {black[:3]}")
     broken = broken_frames(path)
     if broken:   # bloquea: fotogramas de «otra cosa» en medio del vídeo (Luis, 11-12-2026)
-        problems.append(f"fotogramas rotos (imagen repetida en bandas): {len(broken)}, p. ej. {broken[:5]}")
+        real, verdict = second_opinion(path, broken)
+        if real:
+            problems.append(f"fotogramas rotos (imagen repetida en bandas): {len(broken)}, p. ej. {broken[:5]}" + (f" · {verdict}" if verdict else ""))
+        else:
+            warnings.append(f"el control vio {len(broken)} fotograma(s) raro(s) {broken[:5]}, pero la revisión visual dice que son normales: {verdict}")
     frozen = _frozen(path)
     if frozen:
         warnings.append(f"imagen casi quieta ≥3 s ({len(frozen)} tramos)")

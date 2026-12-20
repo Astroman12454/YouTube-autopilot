@@ -58,7 +58,11 @@ NO_PAIR = {"toon_highway"}   # = Toon3D.tsx NO_PAIR: la acera no deja sitio a lo
 
 def catchphrases() -> dict[str, str]:
     try:
-        return json.loads((ROOT / "channel.json").read_text(encoding="utf-8")).get("humor", {}).get("catchphrases") or {}
+        h = json.loads((ROOT / "channel.json").read_text(encoding="utf-8")).get("humor", {})
+        cps = dict(h.get("catchphrases") or {})
+        if not h.get("mocker_approved"):   # el burlón no sale hasta que Luis apruebe su aspecto y voz (20-12-2026)
+            cps.pop("mocker", None)
+        return cps
     except (OSError, ValueError, NameError):
         return {}
 

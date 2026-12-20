@@ -90,7 +90,7 @@ def test_third_batch():
     toon = (SRC / "Toon3D.tsx").read_text()
     for k in ("dizzy.update(", "ema.update(", "crack.update(", "fireworks?.update(", "throwArc(from, to"):
         assert k in toon, k
-    assert "throw" in V.POSES_3D and '"throw"] as const' in toon
+    assert "throw" in V.POSES_3D and '"throw"' in toon
     e = lambda ep: (lambda errs: (V._look_rules(ep, errs), errs)[1])([])
     assert e(_ep({"fx": "fireworks"})) == [] and e(_ep({"fx": "lasers"}))
 

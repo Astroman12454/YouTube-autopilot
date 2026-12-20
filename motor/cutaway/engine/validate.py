@@ -949,7 +949,8 @@ FLAT_OBJECTS = {"fire_river", "rocket", "shark", "gull"}
 
 
 CAST_NEW = {"cop", "boss", "doctor", "cashier", "grandma"}   # reparto nuevo (19-12-2026): necesita humor.cast_approved
-FAMILY_PEOPLE = {"dad", "mom", "brother", "sister", "girlfriend"} | CAST_NEW   # familia de Toon3D.tsx (FAMILY; 18-12-2026)
+MOCKER = {"mocker"}   # personaje burlón (20-12-2026): necesita humor.mocker_approved
+FAMILY_PEOPLE = {"dad", "mom", "brother", "sister", "girlfriend"} | CAST_NEW | MOCKER   # familia de Toon3D.tsx (FAMILY; 18-12-2026)
 FAMILY_PETS = {"dog", "cat"}   # mascotas de Toon3D.tsx (PETS): salen pero no hablan
 FAMILY_WHO = FAMILY_PEOPLE | FAMILY_PETS
 SECONDARIES = {"gary"}   # personajes secundarios construidos en Toon3D.tsx (cast: secondary, 14-12-2026; channel.json → humor.secondary.character)
@@ -1058,7 +1059,7 @@ STAGE_FROM = "2026-12-19"
 POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
             "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write",
-            "pull", "eat", "thumbs_up", "throw")
+            "pull", "eat", "thumbs_up", "throw", "laugh")
 HUMOR_TR = ("cut", "auto", "whippan", "punch", "spin", "swipe", "glitch", "iris", "smash", "blink", "whipv", "star")   # transiciones del humor (19-12-2026)
 _KIT_INDOOR: dict[str, bool] | None = None
 
@@ -1352,8 +1353,10 @@ def _family_rules(ep: dict, errs: list[str], ch: dict | None = None) -> None:
         except FileNotFoundError:
             ch = {}
     h = ch.get("humor") or {}
-    if (used | spk) - CAST_NEW and not h.get("family_approved"):
-        errs.append(f"familia {sorted((used | spk) - CAST_NEW)}: falta que Luis apruebe su aspecto (channel.json → humor.family_approved)")
+    if (used | spk) - CAST_NEW - MOCKER and not h.get("family_approved"):
+        errs.append(f"familia {sorted((used | spk) - CAST_NEW - MOCKER)}: falta que Luis apruebe su aspecto (channel.json → humor.family_approved)")
+    if (used | spk) & MOCKER and not h.get("mocker_approved"):
+        errs.append("personaje burlón (mocker): falta que Luis apruebe su aspecto y voz (channel.json → humor.mocker_approved)")
     if (used | spk) & CAST_NEW and not h.get("cast_approved"):
         errs.append(f"reparto nuevo {sorted((used | spk) & CAST_NEW)}: falta que Luis apruebe su aspecto y voz (channel.json → humor.cast_approved)")
     for w in sorted(spk & FAMILY_PETS):

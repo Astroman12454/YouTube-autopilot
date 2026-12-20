@@ -21,3 +21,17 @@ def test_black_transition_with_timer_is_not_broken():
     g[5:15, 70:100] = 255          # reloj
     g[150:170, 20:90] = 230        # subtítulo
     assert not is_tiled(g)
+
+
+def test_second_opinion_only_frees_when_gemini_says_normal(monkeypatch):
+    from pathlib import Path
+    from cutaway.engine import qa, free_ai
+    monkeypatch.setattr(qa, "_frame_jpeg", lambda p, i: b"jpg")
+    monkeypatch.setattr(free_ai, "disponibles", lambda: ["gemini"])
+    monkeypatch.setattr(free_ai, "preguntar", lambda *a, **k: ("NORMAL", "gemini", {}))
+    assert qa.second_opinion(Path("x.mp4"), [644])[0] is False
+    monkeypatch.setattr(free_ai, "preguntar", lambda *a, **k: ("ROTO", "gemini", {}))
+    assert qa.second_opinion(Path("x.mp4"), [644])[0] is True
+    assert qa.second_opinion(Path("x.mp4"), [1, 2, 3, 4])[0] is True   # una racha: se rechaza sin preguntar
+    monkeypatch.setattr(free_ai, "disponibles", lambda: [])
+    assert qa.second_opinion(Path("x.mp4"), [644])[0] is True          # sin Gemini: como siempre
