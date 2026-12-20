@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-20",
+ "trends": [
+  "colts vs titans",
+  "who is mackenzie scott",
+  "charlton athletic women vs arsenal w.f.c. standings",
+  "knicks mikal bridges trade rumors",
+  "crystal palace",
+  "darío osorio",
+  "national weather service",
+  "santa barbara half marathon",
+  "cedric doumbe",
+  "noaa"
+ ],
+ "ideas": [
+  {
+   "title": "POV: You Try To Watch One Single Football Game",
+   "premise": "A man's attempt to check the score of a local NFL game spirals into an exhaustive 14-service streaming subscription labyrinth.",
+   "cold_open": "Where is my football game playing?!",
+   "beats": [
+    "Rocco realizes the game is on a channel that requires bundling his electricity provider.",
+    "To log in, he must correctly guess his third-grade teacher's maiden name.",
+    "He accidentally subscribes to a 1980s Bulgarian synchronized swimming archive instead.",
+    "The app forces him to watch a three-hour seminar on Northwest Indiana leaf collection policies to unlock the halftime show.",
+    "Rocco discovers the game ended yesterday and now he legally owns a bakery in Valparaiso."
+   ],
+   "trend": "colts vs titans",
+   "source": "google-trends-us · gemini/gemini-3.5-flash-lite"
+  },
+  {
+   "title": "POV: You Check Your Phone For The Northern Lights",
+   "premise": "A guy tries to catch a rare geomagnetic storm from his suburban backyard, leading to total municipal chaos.",
+   "cold_open": "Bro, the space clouds are coming!",
+   "beats": [
+    "Rocco sets up professional-grade cameras in his driveway while wearing a tinfoil astronaut helmet.",
+    "The alleged 'aurora borealis' turns out to be just his neighbor's poorly aimed Wi-Fi extender.",
+    "The flashing lights trigger local emergency services to mistake his patio for an active aircraft carrier landing strip.",
+    "He is accidentally recruited into a neighborhood watch group tasked with protecting mailboxes from solar flares.",
+    "Rocco ends up successfully guiding a lost FedEx truck using only a flashlight and pure unwarranted confidence."
+   ],
+   "trend": "noaa",
+   "source": "google-trends-us · gemini/gemini-3.5-flash-lite"
+  },
+  {
+   "title": "POV: You Try To Stay Updated On New York Sports",
+   "premise": "A Knicks fan tries to make sense of frantic trade rumors and ends up liquidating his entire life savings for a mediocre power forward.",
+   "cold_open": "Trade everyone! Sell the stadium!",
+   "beats": [
+    "Rocco aggressively yells trade machine scenarios at his toaster while eating cold pizza.",
+    "He decides to trade his own kitchen appliances to a guy on Facebook Marketplace for future draft picks.",
+    "A local deli owner accepts his living room couch in exchange for a half-eaten pastrami sandwich and a player-to-be-named-later.",
+    "He holds a full televised press conference in his bathtub to announce his own retirement from homeownership.",
+    "Rocco trades himself to the couch division and gets benched for the rest of the week."
+   ],
+   "trend": "knicks mikal bridges trade rumors",
+   "source": "google-trends-us · gemini/gemini-3.5-flash-lite"
+  },
+  {
+   "title": "POV: You Decide To Train For A Local Half-Marathon",
+   "premise": "An out-of-shape couch potato enters a scenic coastal race with zero preparation and a terrible nutrition strategy.",
+   "cold_open": "I am basically an Olympic athlete now.",
+   "beats": [
+    "Rocco buys $400 neon running shoes and immediately develops shin splints walking to his front door.",
+    "His pre-race diet consists solely of convenience store energy gummies found behind the counter.",
+    "Hallucinating from pure sugar, he accidentally joins a parallel local walking tour of historic plumbing fixtures.",
+    "He crosses the finish line backwards while being chased by an aggressive flock of seagulls.",
+    "Rocco receives a medal for winning a completely unrelated municipal leaf-raking competition."
+   ],
+   "trend": "santa barbara half marathon",
+   "source": "google-trends-us · gemini/gemini-3.5-flash-lite"
+  }
+ ]
+}
