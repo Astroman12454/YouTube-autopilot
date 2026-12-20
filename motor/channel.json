@@ -158,7 +158,8 @@
       "mocker": "Bro, I'm literally crying."
     },
     "catchphrases_note": "Coletillas de los personajes fijos (19-12-2026, propuesta de Claude; Luis puede cambiarlas). Pieza cast: recurring.",
-    "mocker_approved": false,
-    "hero_plus_approved": false
+    "mocker_approved": true,
+    "hero_plus_approved": true,
+    "mocker_note": "Personaje burlón y traje de héroe grande (hero_plus) aprobados por Luis el 20-12-2026 (20:04)."
   }
 }
