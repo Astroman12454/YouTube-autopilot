@@ -957,6 +957,13 @@ SECONDARIES = {"gary"}   # personajes secundarios construidos en Toon3D.tsx (cas
 NARRATORS = {"earl", "rocco"}   # personajes de humor construidos en Toon3D.tsx (motor común; cada canal elige el suyo en channel.json → humor.narrator)
 
 
+def _channel() -> dict:
+    try:
+        return json.loads((Path(__file__).resolve().parents[2] / "channel.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
 def _channel_humor_rules(ep: dict, errs: list[str], ch: dict | None = None) -> None:
     """Motor común para 2 canales (Luis, 13-12-2026): el humor solo se produce con el personaje del CANAL (channel.json →
     humor.narrator). Un canal sin personaje construido no puede renderizar humor (ORYNAX hasta que Luis elija el suyo)."""
@@ -1318,7 +1325,10 @@ def _outfit_rules(ep: dict, errs: list[str]) -> None:
                 o = m.get("outfit") if isinstance(m, dict) else None
                 if o is None:
                     continue
-                if isinstance(o, dict) and o.get("kind") == "hero":   # héroe de videojuego inventado (19-12-2026): capa y cinta
+                if isinstance(o, dict) and o.get("kind") == "hero_plus" and not _channel().get("humor", {}).get("hero_plus_approved"):
+                    errs.append(f"escena {s.get('id')}: outfit hero_plus (traje de héroe grande): falta que Luis apruebe su aspecto (channel.json → humor.hero_plus_approved)")
+                    continue
+                if isinstance(o, dict) and o.get("kind") in ("hero", "hero_plus"):   # héroe de videojuego inventado (19-12-2026): capa y cinta
                     if set(o) - {"kind", "c1", "c2"} or any(not _re.fullmatch(r"#[0-9a-fA-F]{6}", str(o.get(c, "#000000"))) for c in ("c1", "c2")):
                         errs.append(f"escena {s.get('id')}: outfit hero: solo kind, c1 (capa) y c2 (cinta) en #rrggbb")
                     elif m.get("who") not in (None, "earl"):

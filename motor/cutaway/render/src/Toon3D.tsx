@@ -2649,7 +2649,7 @@ export const TOON_SETS = Object.keys(SETS);
 // El mismo diseño (gorra USA, mullet, barba, camisa de cuadros sin mangas, vaqueros, botas) hecho con las piezas y el sombreado de los
 // escenarios: así le da la misma luz, el mismo contorno y proyecta sombra de verdad. Mide 1,8 m. Cara en una textura que se redibuja
 // (ojos, cejas y boca que habla con la voz).
-export type Outfit = { kind?: "jersey" | "hero"; c1?: string; c2?: string; num?: string; scarf?: boolean };
+export type Outfit = { kind?: "jersey" | "hero" | "hero_plus"; c1?: string; c2?: string; num?: string; scarf?: boolean };
 export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; size?: number; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; fixed?: boolean; turn?: number;
   from?: string; glance?: string; hat?: string; think?: string; take?: string; ride?: string; poof?: number; sign?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string } };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
@@ -2958,9 +2958,25 @@ function teamKit(k: Kit, torso: THREE.Group, r: number, y: number, sx: number, s
   const sash = new THREE.Mesh(new THREE.TorusGeometry(r * 1.02, 0.035, 8, 28), sashM); sash.rotation.x = Math.PI / 2; sash.scale.set(sx, sz, 1); sash.position.y = y - 0.2; hero.add(sash);
   const starS = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? 0.035 : 0.08; (i ? starS.lineTo : starS.moveTo).call(starS, Math.cos(a) * rr, -Math.sin(a) * rr); }
   const star = new THREE.Mesh(new THREE.ShapeGeometry(starS), new THREE.MeshBasicMaterial({ color: 0xffd23a })); star.position.set(0, y + 0.12, r * sz * 1.05 + 0.01); hero.add(star);
+  // traje de héroe GRANDE (20-12-2026, mejora 9 de 10: «la transformación casi no se nota»): mono del color de la capa encima de la
+  // ropa, emblema redondo grande en el pecho, cuello alto, cinturón con hebilla y la capa más larga y ancha. PROPUESTA: bloqueada hasta
+  // que Luis apruebe su aspecto (channel.json → humor.hero_plus_approved; validate._outfit_rules). Sigue siendo un héroe inventado.
+  const plus = new THREE.Group(); torso.add(plus); plus.visible = false;
+  const suitM = new THREE.MeshToonMaterial({ color: 0x8a2ad6, gradientMap: grad() }), embM = new THREE.MeshToonMaterial({ color: 0xffd23a, gradientMap: grad() });
+  const suit = new THREE.Mesh(new THREE.CapsuleGeometry(r * 1.05, 0.32, 6, 18), suitM); suit.position.y = y; suit.scale.set(sx, 1, sz); suit.castShadow = true;
+  suit.add(new THREE.Mesh(suit.geometry, OUT(0.035))); plus.add(suit);
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(r * 0.72, 0.06, 10, 24), suitM); collar.rotation.x = Math.PI / 2; collar.position.set(0, y + 0.3, 0); plus.add(collar);
+  const emb = new THREE.Mesh(new THREE.CircleGeometry(0.15, 28), embM); emb.position.set(0, y + 0.07, r * sz * 1.07 + 0.012); plus.add(emb);
+  const embStar = new THREE.Mesh(new THREE.ShapeGeometry(starS), suitM); embStar.scale.setScalar(1.45); embStar.position.set(0, y + 0.07, r * sz * 1.07 + 0.02); plus.add(embStar);
+  const belt = new THREE.Mesh(new THREE.TorusGeometry(r * 1.06, 0.05, 8, 28), embM); belt.rotation.x = Math.PI / 2; belt.scale.set(sx, sz, 1); belt.position.y = y - 0.22; plus.add(belt);
+  const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.09, 0.03), embM); buckle.position.set(0, y - 0.22, r * sz * 1.08 + 0.03); plus.add(buckle);
   let key = "";
   const set = (o?: Outfit, t = 0) => {
-    hero.visible = o?.kind === "hero";
+    const big = o?.kind === "hero_plus";
+    plus.visible = big; sash.visible = star.visible = !big;
+    if (big && o) { suitM.color.set(o.c1 ?? "#8a2ad6"); embM.color.set(o.c2 ?? "#ffd23a"); }
+    cape.scale.set(big ? 1.45 : 1, big ? 1.5 : 1, 1); cape.position.y = big ? y - 0.28 : y - 0.12;
+    hero.visible = o?.kind === "hero" || big;
     if (hero.visible && o) {
       capeM.color.set(o.c1 ?? "#8a2ad6"); sashM.color.set(o.c2 ?? "#ffd23a");
       for (let i = 0; i < capePos.count; i++) { const yy = cape0[i * 3 + 1], down = (0.39 - yy) / 0.78; capePos.setZ(i, cape0[i * 3 + 2] - 0.12 * down * down - 0.05 * down * Math.sin(t * 6 + cape0[i * 3] * 4)); }
