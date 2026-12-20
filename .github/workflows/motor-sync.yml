@@ -7,6 +7,10 @@ on:
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "true = actualizar aunque haya una producción en marcha"
+        default: "false"
 
 permissions:
   contents: write
@@ -21,24 +25,38 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      # 20-12-2026: una sincronización a mitad de una producción cambió los gráficos y su hoja de planos aprobada dejó de valer
+      - name: No actualizar con una producción en marcha
+        id: busy
+        run: |
+          if [ "${{ inputs.force }}" != "true" ] && [ -f motor/scripts/dev/prod_busy.py ] && ! python3 motor/scripts/dev/prod_busy.py motor/episodes/_produced.json; then
+            echo "skip=1" >> "$GITHUB_OUTPUT"; echo "::notice::Producción en marcha: el motor se actualiza en la siguiente pasada"
+          fi
       - name: Motor de Mayday Atlas (repo público)
+        if: steps.busy.outputs.skip != '1'
         run: git clone --depth 1 https://github.com/disaster-shorts-lab/disaster-autopilot /tmp/motor-src
       - uses: actions/setup-python@v5
+        if: steps.busy.outputs.skip != '1'
         with:
           python-version: "3.12"
       - name: FFmpeg
+        if: steps.busy.outputs.skip != '1'
         run: |
           sudo rm -f /var/lib/man-db/auto-update
           sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
       - name: Exportar el motor a motor/
+        if: steps.busy.outputs.skip != '1'
         run: python /tmp/motor-src/scripts/dev/install_motor.py "$GITHUB_WORKSPACE"
       - name: Dependencias
+        if: steps.busy.outputs.skip != '1'
         working-directory: motor
         run: pip install -q -r cutaway/requirements.txt
       - name: Tests del motor con los episodios de este canal
+        if: steps.busy.outputs.skip != '1'
         working-directory: motor
         run: python -m pytest cutaway/tests -q
       - name: Integrar en main
+        if: steps.busy.outputs.skip != '1'
         run: |
           git add -A motor
           # el token de Actions no puede cambiar flujos (15-12-2026: «refusing to allow a GitHub App to create or update workflow»):
