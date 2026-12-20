@@ -23,4 +23,5 @@ PERSON_M = 1.8
 MAX_PERSON_FRAC = 0.25
 SCREEN_H = 1920
 MAX_PERSON_PX = int(SCREEN_H * MAX_PERSON_FRAC)
-NARRATOR_FRAC = 0.33   # Earl en el humor (elegido por Luis entre 25, 33 y 40 %)
+NARRATOR_FRAC = 0.33   # Earl en el humor (elegido por Luis entre 25, 33 y 40 %). Desde el 20-12-2026 el 3D va además un 19 % más cerrado
+                       # (tight_frame, aprobado por Luis): en pantalla queda en ~0,39; el tamaño respecto al mundo no cambia.

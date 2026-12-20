@@ -8,7 +8,7 @@ import { expression, squash, moodBody } from "./Acting";
 import { drawLips, shapeLips } from "./ClaySpeech";
 import { drawEyes, faceSurface } from "./ClayEyes";
 import { buildParticles, type Burst } from "./Particles";
-import { cloudRing } from "./ClaySky";
+import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
 import { buildAtmos } from "./Atmos";
 import { buildParty } from "./Party";
 import { avoid, buildDoor, buildSeat, type DoorKind } from "./Actions3D";
@@ -289,11 +289,12 @@ const camDef = (name: string) => CAMS[toonBase(name)] ?? CAMS.toon_suburb;
 const SHOTS: [number, number, number][] = [[0, 0, 0], [3.2, 1.0, 0], [-3.2, -1.0, 0], [1.6, 0.4, -0.5]];
 function poseCamera(c: THREE.PerspectiveCamera, d: CamDef, t: number, dy = 0, shot = 0) {
   const SH = d.shots ?? SHOTS, [sx, lx, sy] = SH[((shot % SH.length) + SH.length) % SH.length];
-  // tight_frame (en prueba, 20-12-2026; pendiente de Luis): plano un 19 % más cerrado. El personaje pasa de ~1/3 a ~0,39 del alto y queda
+  // tight_frame (NORMA desde el 20-12-2026, aprobado por Luis 09:57; lo añade validate.hook_upgrades): plano un 19 % más cerrado. El personaje pasa de ~1/3 a ~0,39 del alto y queda
   // menos suelo vacío bajo los pies; la cabeza no sube (sigue bajo el titular). Cambia la norma de tamaño: solo con su nombre.
   c.fov = d.fov * (has("tight_frame") ? 0.84 : 1); c.aspect = W / H; c.near = 0.1; c.far = 400;
   c.position.set(d.pos[0] + sx + (d.orbit ?? 2.2) * 0.5 * Math.sin(t * 0.35), Math.max(0.6, d.pos[1] + dy + sy) + 0.15 * Math.sin(t * 0.5), d.pos[2] - 1.2 * Math.min(1, t / 5));
-  c.lookAt(new THREE.Vector3(d.look[0] + lx, d.look[1] + dy + sy * 0.5, d.look[2])); c.updateProjectionMatrix(); c.updateMatrixWorld();
+  // con el plano cerrado se mira 0,28 m más abajo: el mundo sube un 4 % y los pies no rozan los subtítulos (la cabeza sigue bajo el titular)
+  c.lookAt(new THREE.Vector3(d.look[0] + lx, d.look[1] + dy + sy * 0.5 - (has("tight_frame") ? 0.28 : 0), d.look[2])); c.updateProjectionMatrix(); c.updateMatrixWorld();
 }
 /** Personaje más grande (Luis, 11-12-2026: «lo veo muy pequeño»): se acerca a la cámara (sigue midiendo 1,8 m junto a casas y coches)
  *  y la cámara baja o sube para que sus pies sigan en y ≈ FEET_Y (encima de los subtítulos). Devuelve profundidad y ajuste de altura. */
@@ -433,9 +434,14 @@ const ROOMS: Record<string, RoomDef> = {
   toon_stash: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0x8a98a8, ceilC: 0x6a7484 },
   toon_attic: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 3.4, side: 0xb08a5a, ceilC: 0x8a6a44 },
 };
-function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff", outdoor = false) {
+function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff", outdoor = false, far?: { text: string; ground: number; seed: number }) {
   const clay = outdoor && has("clay_depth");
   if (clay) { const clouds = cloudRing(top, bot); if (clouds) { clouds.userData.clouds = true; k.s.add(clouds); } }
+  if (clay && far) {   // fondo lejano por capas + cielo pintado (20-12-2026)
+    const bd = farBackdrop(farKind(far.text), far.ground, bot, far.seed); if (bd) k.s.add(bd);
+    const m = new THREE.Mesh(new THREE.SphereGeometry(280, 32, 16), new THREE.MeshBasicMaterial({ map: paintedSky(top, bot, far.seed), side: THREE.BackSide, fog: false, toneMapped: false }));
+    m.userData.decor = true; m.userData.dome = true; k.s.add(m); return;
+  }
   const cv = document.createElement("canvas"); cv.width = 4; cv.height = 64; const c = cv.getContext("2d")!;
   const A = new THREE.Color(top), B = new THREE.Color(bot);
   for (let y = 0; y < 64; y++) { c.fillStyle = `#${A.clone().lerp(B, clay ? THREE.MathUtils.smoothstep(y, 22, 33) : Math.min(1, y / 35)).getHexString()}`; c.fillRect(0, y, 4, 1); }

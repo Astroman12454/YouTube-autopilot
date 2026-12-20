@@ -49,12 +49,19 @@ def test_fine_detail_is_restored_before_the_background_blur():
     assert "clamp(C(vec2(0.)).rgb - m, -0.09, 0.09) * 0.65" in TOON
 
 
-def test_tight_frame_is_only_behind_its_name_until_luis_approves():
-    import json
-    root = Path(__file__).parents[1]
+def test_tight_frame_is_the_norm_and_feet_stay_clear_of_captions():
     assert 'c.fov = d.fov * (has("tight_frame") ? 0.84 : 1)' in TOON
-    assert "tight_frame" in json.loads((root / "spec.json").read_text())["upgrades"]
-    opt = json.loads((root / "experiments.json").read_text())["dims"]["upgrade"]["options"]["tight_frame"]
-    assert opt["ready"] is False                                   # cambia la norma de tamaño: decide Luis
+    assert '- (has("tight_frame") ? 0.28 : 0)' in TOON               # el mundo sube: los pies no rozan los subtítulos
     ep = {"format": "humor", "upgrades": [], "scenes": [{"narration": "word " * 30, "visual": {"bg": "toon_office"}}]}
-    assert "tight_frame" not in validate.hook_upgrades(ep)          # el motor nunca lo pone solo
+    if validate.clay_on(ep):
+        assert "tight_frame" in validate.hook_upgrades(ep)           # aprobado por Luis el 20-12-2026 09:57
+
+
+def test_outdoor_kit_sets_get_layered_far_backdrop_and_painted_sky():
+    sky = (Path(__file__).parents[1] / "render/src/ClaySky.ts").read_text(encoding="utf-8")
+    kit = (Path(__file__).parents[1] / "render/src/KitSets.ts").read_text(encoding="utf-8")
+    assert "export function farBackdrop(" in sky and "export function paintedSky(" in sky and "export const farKind" in sky
+    assert "[[150, 0.42, 1.0], [185, 0.64, 1.25], [220, 0.82, 1.6]]" in sky        # tres capas que se aclaran con la distancia
+    assert 'root.userData.decor = true; root.userData.air = true; root.userData.clouds = true;' in sky   # de noche se oculta con las nubes
+    assert "A.skyDome(k, p.sky?.[0] ?? \"#5aa8e8\", p.sky?.[1] ?? \"#dff1ff\", true, { text:" in kit
+    assert "farBackdrop(farKind(far.text), far.ground, bot, far.seed)" in TOON and "paintedSky(top, bot, far.seed)" in TOON

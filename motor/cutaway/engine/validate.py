@@ -416,6 +416,8 @@ def hook_upgrades(ep: dict) -> list:
         ups.append("hook_30")
     if smooth_on(ep) and "smooth_30" not in ups:
         ups.append("smooth_30")
+    if clay_on(ep) and "tight_frame" not in ups:   # plano un 19 % más cerrado: norma desde el 20-12-2026 (aprobado por Luis, 09:57)
+        ups.append("tight_frame")
     return ups
 
 
