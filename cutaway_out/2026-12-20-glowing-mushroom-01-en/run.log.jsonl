@@ -1,0 +1,13 @@
+{"ts": "2026-12-20T11:05:49", "event": "episode_valid", "episode": "2026-12-20-glowing-mushroom-01-en", "scenes": 5, "words": 50}
+{"ts": "2026-12-20T11:05:49", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-20T11:05:56", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-20T11:05:56", "event": "voice_pauses", "before_s": 15.36, "after_s": 14.62, "removed_s": 0.74, "longest_gap_s": 0.16}
+{"ts": "2026-12-20T11:05:56", "event": "voice_paced", "raw_s": 15.36, "tight_s": 14.62, "tempo": 1.0, "wps": 3.42}
+{"ts": "2026-12-20T11:06:03", "event": "subtitles_forced", "match": 1.0, "words": 50}
+{"ts": "2026-12-20T11:06:03", "event": "voice_acted", "duration_s": 14.78}
+{"ts": "2026-12-20T11:06:03", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-20T11:06:03", "event": "timeline", "method": "forced", "duration_s": 16.57, "cuts": [3.27, 6.4, 9.37, 11.9]}
+{"ts": "2026-12-20T11:06:04", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-20T11:06:04", "event": "payoff", "at": [9.37]}
+{"ts": "2026-12-20T11:25:32", "event": "render_done", "seconds": 1168.4}
+{"ts": "2026-12-20T11:26:40", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 95.0, "local_moving_pct": 93.1, "dead_pct": 5.0, "longest_dead_s": 0.27, "moving_area_pct": 20.1, "composition_change_s": 1.5, "hard_cuts": 1}, "duration_s": 16.57, "lufs": -14.2, "size_mb": 15.6}

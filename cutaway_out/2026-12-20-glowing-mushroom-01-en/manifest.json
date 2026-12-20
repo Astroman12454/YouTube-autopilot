@@ -1,0 +1,70 @@
+{
+  "episode_id": "2026-12-20-glowing-mushroom-01-en",
+  "title": "I Ate A Glowing Mushroom On A Hike",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 16.57,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 3.27
+    },
+    {
+      "id": "s2",
+      "start_s": 3.27,
+      "seconds": 3.13
+    },
+    {
+      "id": "s3",
+      "start_s": 6.4,
+      "seconds": 2.97
+    },
+    {
+      "id": "s4",
+      "start_s": 9.37,
+      "seconds": 2.53
+    },
+    {
+      "id": "s5",
+      "start_s": 11.9,
+      "seconds": 4.67
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "I Ate A Glowing Mushroom On A Hike",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 3.77,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 95.0,
+      "local_moving_pct": 93.1,
+      "dead_pct": 5.0,
+      "longest_dead_s": 0.27,
+      "moving_area_pct": 20.1,
+      "composition_change_s": 1.5,
+      "hard_cuts": 1
+    },
+    "duration_s": 16.57,
+    "lufs": -14.2,
+    "size_mb": 15.6
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 75.0,
+    "median_offset_ms": 35
+  }
+}
