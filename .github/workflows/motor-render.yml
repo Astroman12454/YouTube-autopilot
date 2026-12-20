@@ -28,6 +28,9 @@ on:
       key:   # "pruebas": voz con la clave de Gemini de las pruebas (otra cuota): las pruebas nunca gastan la voz de los vídeos de verdad
         type: string
         default: ""
+      tests:   # 20-12-2026: motor-auto-produce pasa false y corre las MISMAS pruebas en otra máquina a la vez
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -109,6 +112,7 @@ jobs:
           key: models-v3
 
       - name: Pruebas del motor
+        if: inputs.tests != false
         run: python -m pytest cutaway/tests -q
 
       - name: Render
