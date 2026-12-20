@@ -424,7 +424,9 @@ HUMOR_WORDS = (25, 500)   # duración libre (Luis, 19-12-2026): ≈ 8 s mínimo,
 # (el reloj del mundo y el del beat saltan en fotogramas alternos), así que ir a 30 solo cuesta más en los planos de cámara quieta
 # (~+23 %), y el resplandor a un cuarto de resolución quita ~14 % a todos. Con eso el tope sube de 55 a 80 palabras (≈ 34 s) sin pasar
 # de lo que ya cabía (~437 s el más largo medido). Subirlo más: medir antes con coste-visual.yml.
-SMOOTH_MAX_WORDS = 80
+# Medido en el runner de GitHub (coste-visual.yml, 20-12-2026, toma zaza-date): 30 imágenes/s cuesta ×1,10, no ×2 (282 s → 311 s).
+# Con ~10 s de render por segundo de vídeo, 110 palabras (≈ 47 s) quedan en ≈ 520 s: dentro de los 10 min con margen.
+SMOOTH_MAX_WORDS = 110
 
 
 def smooth_on(ep: dict) -> bool:

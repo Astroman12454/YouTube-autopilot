@@ -26,9 +26,9 @@ def test_ink_line_varies_and_inner_lines_are_coloured():
     assert "(1. - sky)" in ink                                                 # (se conserva) el cielo no se parte en bandas
 
 
-def test_30_fps_covers_videos_up_to_80_words():
-    assert validate.SMOOTH_MAX_WORDS == 80
-    ep = {"format": "humor", "style": "toon3d", "scenes": [{"narration": "word " * 80, "visual": {"bg": "toon_office"}}]}
+def test_30_fps_covers_videos_up_to_110_words():
+    assert validate.SMOOTH_MAX_WORDS == 110   # ×1,10 medido en GitHub; subirlo más = medir antes
+    ep = {"format": "humor", "style": "toon3d", "scenes": [{"narration": "word " * 110, "visual": {"bg": "toon_office"}}]}
     if validate.clay_on(ep):
         assert validate.smooth_on(ep)
         ep["scenes"][0]["narration"] += "word"
