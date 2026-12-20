@@ -17,6 +17,12 @@ Responde a Luis en español. Proyecto: Shorts verticales de HUMOR en 3D con Rocc
   y, cuando lo apruebe, 3 vídeos al día con producciones programadas y aprobación por defecto. Normas del humor: las del motor
   (CLAUDE.md de disaster-autopilot), con Rocco (voz Puck) en lugar de Earl.
 
+## ⭐⭐⭐ HOY, 20-12-2026: RECREAR VÍDEOS VIRALES (Luis, 10:10; MANDA sobre la serie del videojuego en las 3 producciones de hoy)
+Cada salida de Rocco (18:00, 20:30, 23:00) recrea un vídeo viral ya analizado plano a plano: su ficha está en el repo del motor
+(disaster-autopilot) en `ideas/virales/2026-12-20-rocco-<hora>-*.md`. Se copia la construcción (duración, planos y sus tiempos, cámara,
+gancho, escaladas, giro, final, ritmo) con una historia, chistes y personajes NUESTROS con Rocco; nunca la narración ni los personajes de
+otro canal. Todo el detalle en «HOY, 20-12-2026: RECREAR VÍDEOS VIRALES» del CLAUDE.md del motor.
+
 ## ⭐⭐ SERIE «SE COME ALGO RARO → HÉROE DE VIDEOJUEGO INVENTADO» (Luis, 19-12-2026 18:43: «haz más vídeos de este estilo»)
 Vale para las producciones que quedan del 19-12 (ORYNAX 23:00, Earl 00:00) y TODAS las del 20-12, en los dos canales, salvo que Luis diga otra cosa
 (manda sobre la dirección del 18-12 de zaza/alcohol). Idea: la primera sin `usado_por` de `ideas/serie/*.json` del canal (márcala con
