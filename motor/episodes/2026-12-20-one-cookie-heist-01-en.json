@@ -1,0 +1,651 @@
+{
+ "episode_id": "2026-12-20-one-cookie-heist-01-en",
+ "title": "POV: I Steal One Cookie Every Night",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Recreación de «The One-Inch Burglary» (viral, 59 s): una galleta cada noche, mamá contra papá; cambia solo opening: teaser",
+ "exp": {
+  "opening": "teaser",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "first",
+  "joke": "two_sides",
+  "pace": "fast",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "solo",
+  "upgrade": "none",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "viral_ref": "ideas/virales/2026-12-20-rocco-18-00-the-one-inch-burglary.md",
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "I steal one cookie every night.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_darkporch",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "EVERY NIGHT:",
+      "hi": "ONE COOKIE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "x": 0.5,
+       "mood": "smug"
+      },
+      "bg": "toon_darkporch",
+      "hi_tone": "red"
+     },
+     {
+      "head": "BREAKING IN",
+      "hi": "THE WINDOW",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "hang",
+       "x": 0.5,
+       "mood": "evil"
+      },
+      "bg": "toon_darkporch",
+      "cam": "track",
+      "on": "steal"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Just one, from the same jar. The first night, the whole family watches TV and notices nothing.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cookiekitchen",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE JAR:",
+      "hi": "SAME JAR",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "x": 0.35,
+       "mood": "smug"
+      },
+      "bg": "toon_cookiekitchen"
+     },
+     {
+      "head": "FAMILY TV:",
+      "hi": "DAD AND MOM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "hide",
+        "x": 0.3,
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "pose": "sit",
+        "x": 0.72,
+        "mood": "bored"
+       }
+      ],
+      "bg": "toon_tvroom",
+      "on": "family"
+     },
+     {
+      "head": "NOTICED:",
+      "hi": "ZERO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sneak",
+        "x": 0.3,
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "pose": "sit",
+        "x": 0.72,
+        "mood": "bored"
+       }
+      ],
+      "bg": "toon_tvroom",
+      "on": "notices"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "By Friday, Mom swears Dad ate them. Dad swears Mom ate them. The cat looks suspiciously innocent.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cookiekitchen",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "MOM VS DAD:",
+      "hi": "WHO ATE THEM?",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sneak",
+        "x": 0.3,
+        "mood": "evil"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "pose": "point",
+        "x": 0.72,
+        "mood": "angry"
+       }
+      ],
+      "bg": "toon_cookiekitchen",
+      "vs": [
+       "MOM",
+       "DAD"
+      ],
+      "on": "Mom"
+     },
+     {
+      "head": "DAD VS MOM:",
+      "hi": "WHO ATE THEM",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "hide",
+        "x": 0.3,
+        "mood": "evil"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "pose": "point",
+        "x": 0.72,
+        "mood": "angry"
+       }
+      ],
+      "bg": "toon_tvroom",
+      "on": "Dad"
+     },
+     {
+      "head": "THE CAT:",
+      "hi": "INNOCENT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "hide",
+        "x": 0.3,
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "cat",
+        "pose": "stand",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "bg": "toon_tvroom",
+      "cam": "orbit",
+      "on": "cat"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "They call the police. Officer Doug inspects the jar, laughs, and says it is just a cookie, ma'am.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tvroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "CALLING:",
+      "hi": "THE POLICE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sneak",
+        "x": 0.3,
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "pose": "point",
+        "x": 0.72,
+        "mood": "smug",
+        "prop": "whistle"
+       }
+      ],
+      "bg": "toon_tvroom",
+      "cam": "whip",
+      "on": "police"
+     },
+     {
+      "head": "OFFICER DOUG:",
+      "hi": "JUST A COOKIE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "hide",
+        "x": 0.3,
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "pose": "shrug",
+        "x": 0.72,
+        "mood": "happy"
+       }
+      ],
+      "bg": "toon_tvroom",
+      "stamp": "CASE CLOSED",
+      "on": "laughs"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "So they lock every door and window. At three a.m., their daughter hears crunching and hides under her blanket.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_darkporch",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "LOCKED:",
+      "hi": "EVERYTHING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sneak",
+        "x": 0.3,
+        "mood": "evil"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "pose": "panic",
+        "x": 0.72,
+        "mood": "scared"
+       }
+      ],
+      "bg": "toon_darkporch",
+      "on": "lock"
+     },
+     {
+      "head": "3:00 A.M.",
+      "hi": "CRUNCH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "eat",
+        "x": 0.3,
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "sister",
+        "pose": "hide",
+        "x": 0.72,
+        "mood": "scared"
+       }
+      ],
+      "bg": "toon_kidroom",
+      "timecard": "3:00 AM",
+      "on": "daughter"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Dad waits on the sofa with a baseball bat. By morning, he is asleep, hugging the jar like a teddy bear.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tvroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "DAD'S PLAN:",
+      "hi": "BASEBALL BAT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sneak",
+        "x": 0.3,
+        "mood": "evil"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "pose": "punch",
+        "x": 0.72,
+        "mood": "angry"
+       }
+      ],
+      "bg": "toon_tvroom",
+      "time_of_day": "night",
+      "on": "bat"
+     },
+     {
+      "head": "BY MORNING:",
+      "hi": "TEDDY BEAR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "grab",
+        "x": 0.3,
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "pose": "lie",
+        "x": 0.72,
+        "mood": "love"
+       }
+      ],
+      "bg": "toon_tvroom",
+      "fx": "zzz",
+      "on": "morning"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "By the end of the month, they have spent fourteen thousand dollars on cameras, so they sell the house for half.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_cookiekitchen",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "END OF MONTH:",
+      "hi": "THE BREAKING POINT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sneak",
+        "x": 0.3,
+        "mood": "evil"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "pose": "panic",
+        "x": 0.72,
+        "mood": "scared"
+       }
+      ],
+      "bg": "toon_cookiekitchen",
+      "timecard": "DAY THIRTY"
+     },
+     {
+      "head": "CAMERAS:",
+      "hi": "$14,000",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "think",
+        "x": 0.3,
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "pose": "facepalm",
+        "x": 0.72,
+        "mood": "sad"
+       }
+      ],
+      "bg": "toon_cookiekitchen",
+      "receipt": [
+       [
+        "CAMERAS",
+        "$14,000"
+       ],
+       [
+        "COOKIES",
+        "$3"
+       ]
+      ],
+      "cam": "crane",
+      "on": "spent"
+     },
+     {
+      "head": "SOLD:",
+      "hi": "HALF PRICE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "x": 0.3,
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "pose": "cover",
+        "x": 0.72,
+        "mood": "cry"
+       }
+      ],
+      "bg": "toon_soldyard",
+      "stamp": "SOLD",
+      "on": "sell"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "The new owners arrive in a tiny moving truck. It's thirty raccoons, and I'm holding the spare key.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_soldyard",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "NEW OWNERS:",
+      "hi": "TINY TRUCK",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "x": 0.5,
+       "mood": "happy"
+      },
+      "bg": "toon_soldyard",
+      "cam": "whip",
+      "on": "owners"
+     },
+     {
+      "head": "30 RACCOONS:",
+      "hi": "MOVING IN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "dance",
+       "x": 0.5,
+       "mood": "happy"
+      },
+      "bg": "toon_soldyard",
+      "fx": "clones",
+      "on": "thirty"
+     },
+     {
+      "head": "THE KEY:",
+      "hi": "SPARE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "give",
+        "x": 0.3,
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "dad",
+        "pose": "recoil",
+        "x": 0.72,
+        "mood": "shock"
+       }
+      ],
+      "bg": "toon_soldyard",
+      "on": "key"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Mom and Dad were both right: it was neither of them. The new family asks why the jar is always lighter, and that's exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_tvroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "MOM AND DAD:",
+      "hi": "BOTH RIGHT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "hide",
+        "x": 0.3,
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "mom",
+        "pose": "shrug",
+        "x": 0.72,
+        "mood": "confused"
+       }
+      ],
+      "bg": "toon_tvroom"
+     },
+     {
+      "head": "THE NEW FAMILY:",
+      "hi": "ASKS WHY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "think",
+        "x": 0.3,
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "sister",
+        "pose": "point",
+        "x": 0.72,
+        "mood": "confused"
+       }
+      ],
+      "bg": "toon_tvroom",
+      "on": "them"
+     },
+     {
+      "head": "THE JAR:",
+      "hi": "ALWAYS LIGHTER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "eat",
+        "x": 0.3,
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "cat",
+        "pose": "stand",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "bg": "toon_cookiekitchen",
+      "cam": "orbit",
+      "on": "jar"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "POV: I Steal One Cookie Every Night",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal"
+}
