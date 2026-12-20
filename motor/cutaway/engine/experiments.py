@@ -28,7 +28,18 @@ EXP_EXEMPT = {"2026-12-14-car-wash-washed-earl-01-en"}    # producido antes de q
 EXPLORE_EVERY = 3                                         # 1 de cada 3 vídeos explora
 MIN_AGE_H = 24
 MIN_SAMPLE = 3
-TARGET = {"main": "youtube.views", "test": "tiktok.avg_view_pct"}
+# 21-12-2026: producción se puntuaba con las visitas de YouTube, que son casi iguales en todos los vídeos (~1.000: el reparto inicial
+# de Shorts) y no distinguen opciones. Ahora se puntúa con el % visto: cada red frente a SU mediana (sin mezclar unidades) y la media de
+# las redes que tenga el vídeo. YouTube entra solo cuando haya retención (token con yt-analytics). Sin % visto se vuelve a las visitas.
+TARGET = {"main": "retention", "test": "tiktok.avg_view_pct"}
+RETENTION = ("youtube.avg_view_pct", "instagram.avg_view_pct", "tiktok.avg_view_pct")
+# El % visto solo premia a los vídeos cortos por pura aritmética (en TikTok la gente ve 3–6 s dure lo que dure: 15 s → 25 %, 33 s → 10 %)
+# y los segundos vistos premian un poco a los largos: cada red puntúa con la media de los dos, cada uno frente a su mediana.
+RETENTION_S = {"instagram.avg_view_pct": "instagram.avg_view_s", "tiktok.avg_view_pct": "tiktok.avg_view_s"}
+FALLBACK = {"retention": "youtube.views"}
+RATIO_CAP = 2.0
+TARGET_NAMES = {"retention": "retención (% visto y segundos vistos, cada red frente a su mediana)"}
+FLAT_BAND = 0.3   # si la mitad central de los vídeos cabe en ±15 % de la mediana, la cifra apenas distingue un vídeo de otro
 
 
 def focus(lane: str = "main") -> dict:
@@ -409,11 +420,58 @@ def _sample(eps: list[dict] | None, lane: str) -> tuple[list[dict], dict[str, di
     return selected, values
 
 
+def _target_values(values: dict[str, dict], target: str) -> tuple[dict[str, float], str]:
+    """Cifra con la que se puntúa cada vídeo y cuál se ha usado. `retention` = media de (% visto / mediana de esa red) en las redes
+    con dato; si menos de la mitad de los vídeos medidos tiene % visto (canal solo con YouTube, datos viejos), se usan las visitas."""
+    if target not in FALLBACK:
+        return {eid: row[target] for eid, row in values.items() if target in row}, target
+    def med(m: str) -> float | None:
+        vals = [row[m] for row in values.values() if m in row]
+        return statistics.median(vals) if len(vals) >= MIN_SAMPLE and statistics.median(vals) > 0 else None
+    meds = {m: med(m) for m in (*RETENTION, *RETENTION_S.values())}
+    comp = {}
+    for eid, row in values.items():
+        nets = []
+        for m in RETENTION:
+            if not meds[m] or m not in row:
+                continue
+            parts = [min(row[m] / meds[m], RATIO_CAP)]   # un 100 % suelto de Instagram no decide solo
+            sec = RETENTION_S.get(m)
+            if sec and meds.get(sec) and sec in row:
+                parts.append(min(row[sec] / meds[sec], RATIO_CAP))
+            nets.append(sum(parts) / len(parts))
+        if nets:
+            comp[eid] = sum(nets) / len(nets)
+    fb = {eid: row[FALLBACK[target]] for eid, row in values.items() if FALLBACK[target] in row}
+    if len(comp) >= MIN_SAMPLE and len(comp) >= len(fb) / 2:
+        return comp, target
+    return fb, FALLBACK[target]
+
+
+def target_name(lane: str = "main", eps: list[dict] | None = None) -> str:
+    used = _target_values(_sample(eps, lane)[1], TARGET[lane])[1]
+    return TARGET_NAMES.get(used, used)
+
+
 def _relative(values: dict[str, dict], target: str) -> dict[str, float]:
     """La misma red y la misma unidad en el numerador y en la mediana."""
-    data = {eid: row[target] for eid, row in values.items() if target in row}
+    data = _target_values(values, target)[0]
     med = statistics.median(data.values()) if data else 0
     return {eid: v / med for eid, v in data.items()} if med else {}
+
+
+def spread(lane: str = "main", eps: list[dict] | None = None) -> dict | None:
+    """Cuánto varía de un vídeo a otro la cifra con la que se puntúa (20-12-2026: en YouTube casi todos los vídeos sacan las mismas
+    ~1.000 visitas, así que un índice de 0,9 o de 1,1 no dice nada). Devuelve la mediana, los cuartiles y la franja de índice que es ruido."""
+    data = sorted(_target_values(_sample(eps, lane)[1], TARGET[lane])[0].values())
+    if len(data) < 4:
+        return None
+    med = statistics.median(data)
+    q1, _, q3 = statistics.quantiles(data, n=4, method="inclusive")
+    if not med:
+        return None
+    return {"n": len(data), "median": med, "q1": q1, "q3": q3, "lo": round(q1 / med, 2), "hi": round(q3 / med, 2),
+            "flat": (q3 - q1) / med < FLAT_BAND}
 
 
 def scores(eps: list[dict] | None = None, lane: str = "main") -> dict[str, float]:
@@ -498,7 +556,7 @@ def plan(mode: str | None = None, seed: str | None = None, lane: str = "main") -
         if fixed.get(d) in ready[d]:
             pick[d], why[d] = fixed[d], "fijada por el canal"
         elif mode == "exploit" and d in winners:
-            pick[d], why[d] = winners[d], f"mejor mediana de {TARGET[lane]}"
+            pick[d], why[d] = winners[d], f"mejor mediana de {target_name(lane)}"
         elif lane == "main" and d in TEST_PRIORITY and (tw := test_winner(d)) and tw in B[d]["options"]:
             # lo que gana claro en pruebas pasa a YouTube aunque fuese «solo pruebas» (gancho, subtítulos, cámara)
             pick[d], why[d] = tw, f"ganadora de las pruebas ({d}, TikTok)"
@@ -569,7 +627,12 @@ def report() -> str:
     for lane, label in learn.LANES.items():
         st = option_stats(lane=lane)
         _, paused = _eligible(st, lane)
-        lines.append(f"\n{label} · medianas a partir de {MIN_AGE_H} h · índice 1 = mediana de {TARGET[lane]}")
+        lines.append(f"\n{label} · medianas a partir de {MIN_AGE_H} h · índice 1 = mediana de {target_name(lane)}")
+        sp = spread(lane)
+        if sp:
+            lines.append(f"  {target_name(lane)}: mediana {sp['median']:g}; la mitad de los {sp['n']} vídeos está entre {sp['q1']:g} y {sp['q3']:g}"
+                         f" → un índice entre {sp['lo']:.2f} y {sp['hi']:.2f} es ruido"
+                         + (" · ⚠ CIFRA PLANA: casi todos sacan lo mismo; solo cuentan las diferencias grandes y repetidas" if sp["flat"] else ""))
         for d, spec in bank().items():
             lines.append(f"\n{spec['label']} ({d})")
             for o, item in st[d].items():

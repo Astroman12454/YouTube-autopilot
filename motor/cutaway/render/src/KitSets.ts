@@ -23,6 +23,8 @@ import { noise } from "./Natural";
 type O = Record<string, any>;
 /** Hacia dónde mira la gente del escenario (lo rellena Toon3D en cada fotograma, antes de llamar a las ups marcadas `crowd`). */
 export const CROWD = { on: false, x: 0, z: 0, since: 0, strong: false };
+/** Clima del beat en un exterior (lo pone Toon3D antes de animar el sitio): la gente de fondo reacciona a la lluvia, la nieve y el viento. */
+export const WEATHER = { w: "" };
 export type CrowdUp = ((t: number) => void) & { crowd?: boolean };
 
 export type KitPlace = {
@@ -560,6 +562,33 @@ export const PROPS: Record<string, PropFn> = {
     if (o.phone) { if (!clay) k.box(0.1, 0.3, 0.1, shirt, -0.2, 1.3, 0.16, 0.04, g).rotation.x = -1.1; k.box(0.17, 0.29, 0.03, 0x1d1d22, -0.17, 1.42, 0.31, 0.008, g); k.ball(0.022, 0xff3b30, -0.12, 1.53, 0.33, g); }
     if (o.ketchup) { k.cyl(0.1, 0.11, 0.42, 0xd6262e, 0.42, 1.5, 0.14, g, 12); k.cyl(0.035, 0.065, 0.14, 0xf4f4f2, 0.42, 1.78, 0.14, g, 10); if (!clay) k.box(0.1, 0.45, 0.1, 0xe8b48a, 0.38, 1.22, 0.1, 0.04, g); }
     if (o.veil) { const v = k.box(0.42, 0.5, 0.06, 0xffffff, 0, 1.55, -0.2, 0.03, g); void v; k.box(0.3, 0.05, 0.2, 0xffffff, 0, 1.8, -0.02, 0.02, g); }
+    // Gente que reacciona al tiempo (20-12-2026, Luis: «naturalidad»): con lluvia o tormenta, unos sacan el paraguas (nunca dos
+    // paraguas a menos de 1,15 m: no se atraviesan) y los demás se encogen tapándose la cabeza con la mano; con nieve se encogen,
+    // se abrazan y tiritan; con viento se inclinan contra él. El paraguas se construye oculto y solo sale con lluvia.
+    const figs = ((k as unknown as { figs?: { x: number; z: number; want: boolean; umb?: boolean }[] }).figs ??= []);
+    const me = { x, z, want: !!gesto && clay && !act && !o.phone && !o.sit && rr(12) < 0.55 } as { x: number; z: number; want: boolean; umb?: boolean };
+    figs.push(me);
+    let umb: O | null = null;
+    const makeUmb = () => {   // se construye la primera vez que llueve: oculto en la construcción contaba para la altura y los choques
+      const u0: O = new A.THREE.Group(); umb = u0; u0.position.set(0.08, -0.45, 0.1); (gesto as unknown as O).add(u0);
+      const tilt = new A.THREE.Group(); tilt.rotation.x = -0.3; u0.add(tilt);
+      const ub = [0x1d1d22, 0xd6262e, 0x2a6ad6, 0xf2c84a, 0x2e9b5a, 0x8a4ad6][Math.floor(rr(13) * 6)];
+      k.cyl(0.014, 0.014, 1.05, 0x3a3a40, 0, 0.5, 0, tilt, 6);
+      const can = new A.THREE.Mesh(new A.THREE.ConeGeometry(0.56, 0.28, 8, 1, true), A.T(ub)); can.material.side = A.THREE.DoubleSide; can.position.y = 1.08; can.castShadow = true; tilt.add(can);
+      k.ball(0.022, 0x3a3a40, 0, 1.24, 0, tilt); return u0;
+    };
+    const umbOk = () => { if (me.umb !== undefined) return me.umb;   // se decide la primera vez que llueve, en orden de construcción
+      me.umb = me.want && !figs.some((f) => f !== me && f.umb === true && Math.hypot(f.x - x, f.z - z) < 1.15); return me.umb; };
+    const weather = (t: number, ph: number) => {
+      const w = WEATHER.w; if (umb) umb.visible = false; if (!w || o.sit) return;
+      const G2 = gesto as unknown as { rotation: { x: number; z: number } } | null;
+      if (w === "rain" || w === "storm") {
+        if (me.want && umbOk() && G2) { const u = umb ?? makeUmb(); u.visible = true; G2.rotation.x = -1.25 + 0.03 * Math.sin(t * 1.7 + ph); G2.rotation.z = 0.05; u.rotation.x = 1.25; return; }
+        g.rotation.x = 0.1; if (G2 && !act && !o.phone) { G2.rotation.x = -2.6; G2.rotation.z = -0.55; }   // se encoge y se tapa la cabeza
+      } else if (w === "snow") {
+        g.rotation.x = 0.07; g.rotation.z = 0.012 * Math.sin(t * 38 + ph * 9); if (G2 && !act && !o.phone) { G2.rotation.x = -1.15; G2.rotation.z = -0.85; }   // se abraza y tirita
+      } else if (w === "wind") g.rotation.z = -0.06 - 0.025 * Math.sin(t * 2.1 + ph);
+    };
     // Nadie quieto del todo (virales medidos, 18-12-2026): respira, se balancea y gira el cuerpo hacia otro lado cada ~2,5 s.
     // `still: true` lo deja fijo (maniquíes, estatuas). Determinista: cada figura con su fase según su sitio.
     fitSize();
@@ -576,7 +605,8 @@ export const PROPS: Record<string, PropFn> = {
             const u = ((t + ph) % 3.4) / 3.4, up = u < 0.15 ? u / 0.15 : u < 0.45 ? 1 : u < 0.6 ? 1 - (u - 0.45) / 0.15 : 0, e = up * up * (3 - 2 * up);
             gesto.rotation.x = -0.35 - 1.75 * e; gesto.rotation.z = -0.3 * e;
           } else if (act === "read") { gesto.rotation.x = -1.0 - 0.05 * Math.sin(t * 0.7 + ph); gesto.rotation.z = -0.25; }
-        } };
+        }
+        g.rotation.z = 0; weather(t, ph); };
       // El sitio reacciona (19-12-2026): cuando el protagonista hace algo gordo (caerse, bailar, saltar, gritar, lluvia de objetos)
       // la gente cercana se gira a mirarle con un retraso distinto cada uno y se echa un poco hacia atrás. Lo activa Toon3D (CROWD).
       const look = (t: number) => { idle(t);

@@ -289,7 +289,7 @@ const FreezeTag: React.FC<{ text: string; at: { x: number; y: number; h: number 
   </>;
 };
 const person3d = (gr: Record<string, unknown>[], bt: number) => {
-  const g = gr.find((x) => x.type === "mascot" && !CAST2.includes(String(x.who)) && (x.look === "3d" || (x.who === "earl" && x.look !== "2d"))); if (!g) return null;   // Earl en 3D por defecto en escenarios 3D (Luis, 11-12-2026)
+  const g = gr.find((x) => x.type === "mascot" && !isCast(x.who) && (x.look === "3d" || (x.who === "earl" && x.look !== "2d"))); if (!g) return null;   // Earl en 3D por defecto en escenarios 3D (Luis, 11-12-2026)
   const mv = g.move as [number, number] | undefined, md = (g.move_s as number) ?? 1.6, k = Math.min(1, Math.max(0, bt / md));
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2) : ((g.x as number) ?? 0.5);
   return { fx, pose: (g.pose as string) ?? "stand", mood: (g.mood as string) ?? "smug", prop: (g.prop as string | undefined) ?? ({ drink: "water", eat: "burger", throw: "ball", phone: "smartphone", call: "smartphone", give: "cash", pay: "cash" } as Record<string, string>)[String(g.pose)], bt, size: g.size as number | undefined, outfit: g.outfit as Outfit | undefined,
@@ -300,6 +300,11 @@ const person3d = (gr: Record<string, unknown>[], bt: number) => {
 };
 // personaje secundario (cast: secondary, 14-12-2026): gráfico mascota con who "secondary", siempre en 3D
 export const CAST2 = ["secondary", "dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma", "mocker"];   // + reparto nuevo 19-12-2026, burlón 20-12-2026   // familia y mascotas: 18-12-2026
+// 21-12-2026 (Luis: «aparecen dos personajes»): dos guiones escribieron `who: "gary"` en vez de `secondary`; al no estar en la lista salía
+// el muñeco plano 2D del canal antiguo al lado de Earl en plena escena 3D. El nombre propio es un alias del secundario.
+export const WHO_ALIAS: Record<string, string> = { gary: "secondary", neighbor: "secondary" };
+export const castWho = (w: unknown): string => WHO_ALIAS[String(w).toLowerCase()] ?? String(w);
+const isCast = (w: unknown): boolean => CAST2.includes(castWho(w));
 // Reacciones de fondo (18-12-2026): si el guion no da pose al acompañante (familia, Gary, mascotas), reacciona solo al gesto del
 // protagonista, un cuarto de segundo después (el tiempo de la reacción en los dibujos): se asusta con él, se tapa la cara, celebra…
 const REACT: Record<string, [string, string]> = {
@@ -308,17 +313,17 @@ const REACT: Record<string, [string, string]> = {
   shrug: ["facepalm", "angry"], plead: ["cross_arms", "smug"], run: ["panic", "shock"], think: ["look", "smug"], wave: ["wave", "happy"],
 };
 const person3d2 = (gr: Record<string, unknown>[], bt: number) => {
-  const hero = gr.find((x) => x.type === "mascot" && !CAST2.includes(String(x.who)));
+  const hero = gr.find((x) => x.type === "mascot" && !isCast(x.who));
   // con una reacción extrema del protagonista (take) el acompañante reacciona a eso antes que a la pose (19-12-2026)
   const tk = hero?.take ? String(hero.take) : "";
   const r = tk ? (REACT_TAKE[tk] ?? ["recoil", "shock"]) : REACT[String(hero?.pose ?? "")];
-  return person3d(gr.filter((x) => CAST2.includes(String(x.who))).map((x) => ({ ...x, who: "earl", look: "3d", listen: hero?.cues,   // asiente en los golpes de la frase del protagonista
+  return person3d(gr.filter((x) => isCast(x.who)).map((x) => ({ ...x, who: "earl", look: "3d", listen: hero?.cues,   // asiente en los golpes de la frase del protagonista
     ...(x.pose === undefined && r ? { pose: r[0], mood: x.mood ?? r[1] } : {}) })), x0(gr, bt));
 };
 const REACT_TAKE: Record<string, [string, string]> = { heart_eyes: ["facepalm", "disgust"], money_eyes: ["shrug", "smug"], steam: ["recoil", "scared"],
   angel: ["cheer", "happy"], devil: ["recoil", "scared"], tiny: ["point", "smug"], float: ["wave", "shock"] };
-const x0 = (gr: Record<string, unknown>[], bt: number) => gr.some((x) => CAST2.includes(String(x.who)) && x.pose === undefined) ? bt - 0.25 : bt;
-const who2Of = (gr: Record<string, unknown>[]) => { const g = gr.find((x) => x.type === "mascot" && CAST2.includes(String(x.who))); return g ? String(g.who) : undefined; };
+const x0 = (gr: Record<string, unknown>[], bt: number) => gr.some((x) => isCast(x.who) && x.pose === undefined) ? bt - 0.25 : bt;
+const who2Of = (gr: Record<string, unknown>[]) => { const g = gr.find((x) => x.type === "mascot" && isCast(x.who)); return g ? castWho(g.who) : undefined; };
 const personSize = (gr: Record<string, unknown>[]) => (gr.find((g) => g.type === "mascot")?.size as number | undefined) ?? EARL_SIZE;
 import { COMEDY_SETS } from "./ComedySets";
 import { Impact } from "./Impact";

@@ -55,3 +55,11 @@ def test_weather_sounds_follow_beats():
 def test_storm_flash_formula_matches_render():
     ts = (SRC / "Atmos.ts").read_text(encoding="utf-8")
     assert "Math.sin(n * 91.3458 + 17.17) * 47453.5453" in ts and "k * 2.6 + 0.6 + 1.2 * rnd(k + 77)" in ts
+
+
+def test_rain_splashes_and_wet_ground():
+    src = (Path(__file__).resolve().parents[1] / "render" / "src" / "Atmos.ts").read_text(encoding="utf-8")
+    assert "export function splashAt(i: number, t: number)" in src       # determinista: función del tiempo
+    assert "RingGeometry(0.7, 1, 18).rotateX(-Math.PI / 2)" in src        # plana sobre el suelo (no flota, no tapa)
+    assert "m.color.copy(c).multiply(WET)" in src                          # suelo mojado con lluvia y tormenta
+    assert "splashM]" in src                                               # fuera de la pasada de normales

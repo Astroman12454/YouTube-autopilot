@@ -24,6 +24,7 @@ METRICS = (
     ("tiktok", "avg_view_s", "TikTok s vistos", "s"),
     ("tiktok", "avg_view_pct", "TikTok % visto", "%"),
     ("instagram", "avg_view_pct", "Instagram % visto", "%"),
+    ("instagram", "avg_view_s", "Instagram s vistos", "s"),
     ("youtube", "avg_view_pct", "YouTube % visto", "%"),
     ("youtube", "views", "YouTube visitas", ""),
     ("instagram", "views", "Instagram visitas", ""),

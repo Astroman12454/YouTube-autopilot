@@ -23,7 +23,7 @@ import { sweep, SWEEP } from "./CutMotion";
 import { frameCast } from "./Framing";
 import { hatPass, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, throwArc, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
-import { installKitSets, kitPiece, CROWD, type CrowdUp } from "./KitSets";
+import { installKitSets, kitPiece, CROWD, WEATHER, type CrowdUp } from "./KitSets";
 import { animateStage, buildStage, fitStage, placeStage, stageFocus, stageStep, STAGES } from "./Stage3D";
 import { initPhysics, physicsDrop, usePhysics } from "./rapier3d";
 export { initPhysics };
@@ -370,6 +370,21 @@ export function personWorld(name: string, fx: number, frac?: number, t = 0, shot
 /** Dos personajes en el mismo plano (cast: secondary): se colocan con la cámara de ESE plano (no la del plano 0, que con los planos laterales
  *  los mandaba a los dos al mismo borde), a ≥ PAIR_GAP m, los dos enteros en pantalla y sin salir de la acera (walk). Fijos dentro del plano. */
 export const PAIR_GAP = 1.0;
+/** Dos personajes principales nunca se pisan: si quedan a menos de PAIR_GAP (misma fila), se separan a partes iguales manteniendo quién
+ *  va a la izquierda; si la pared no deja (`lim` = medio ancho útil de la sala), cede el otro, y si ni así cabe, el acompañante se echa
+ *  0,9 m atrás. Función pura: mismo resultado en cada fotograma. */
+export function keepApart<P extends { X: number; Z: number }>(a: P, b: P, aLeft: boolean, lim?: number): [P, P] {
+  const s = aLeft ? 1 : -1, gap = s * (b.X - a.X);
+  if (Math.abs(a.Z - b.Z) > 0.85 || gap >= PAIR_GAP) return [a, b];
+  const need = PAIR_GAP - gap; let ax = a.X - s * need / 2, bx = b.X + s * need / 2;
+  if (lim !== undefined) {
+    const cl = (v: number) => Math.min(lim, Math.max(-lim, v));
+    const a1 = cl(ax); bx += a1 - ax; ax = a1;          // lo que no pudo moverse uno lo cede el otro
+    const b1 = cl(bx); ax = cl(ax + (b1 - bx)); bx = b1;
+    if (s * (bx - ax) < PAIR_GAP - 1e-6) return [{ ...a, X: ax }, { ...b, X: bx, Z: b.Z - 0.9 }];   // sala más estrecha que los dos juntos
+  }
+  return [{ ...a, X: ax }, { ...b, X: bx }];
+}
 /** Escenarios donde la acera no deja sitio a los dos en todos los planos: ahí el secundario no sale (lo bloquea experiments.py, NO_PAIR). */
 export const NO_PAIR = new Set(["toon_highway"]);
 export function pairWorld(name: string, fa: number, fb: number, frac?: number, t = 0, shot = 0) {
@@ -2673,6 +2688,21 @@ const RIG: Record<string, [number, number, number, number, number, number]> = { 
 export const BIG_POSES = ["jump", "fall", "dance", "sit", "stand_up", "drink", "open_door", "kneel",
   "lie", "hang", "hide", "sneak", "spin", "bow", "kiss", "pull", "shiver", "scream", "stretch", "flex", "punch"] as const;
 /** Nombres que ya usan los guiones del canal (2D) y que en 3D eran «de pie»: ahora tienen su movimiento. */
+/** Figurantes del escenario (`person`/`seated`) que quedan pegados detrás de un personaje principal: a menos de ~0,6 m a los lados
+ *  (algo más cuanto más al fondo) y hasta 3,2 m por detrás. Son los que en pantalla parecen un segundo personaje encima del primero. */
+export const STACK = { side: 0.62, grow: 0.12, back: 3.2, front: 0.5 };
+export function stackedBehind(set: THREE.Object3D, mains: { X: number; Z: number }[]): THREE.Object3D[] {
+  if (!mains.length) return [];
+  const out: THREE.Object3D[] = [], bx = new THREE.Box3(), c = new THREE.Vector3();
+  set.updateMatrixWorld(true);
+  for (const o of set.children) {
+    if (!o.visible || (o.userData.kind !== "person" && o.userData.kind !== "seated")) continue;
+    bx.setFromObject(o); if (bx.isEmpty()) continue; bx.getCenter(c);
+    if (mains.some((p) => { const dz = p.Z - c.z; return dz > -STACK.front && dz < STACK.back && Math.abs(c.x - p.X) < STACK.side + STACK.grow * Math.max(0, dz); })) out.push(o);
+  }
+  return out;
+}
+
 export const POSE_ALIAS: Record<string, string> = { dead: "lie", faint: "lie", sleep: "lie", struggle: "pull", shock: "recoil", call: "phone",
   pay: "give", sign: "write", yawn: "stretch", duck: "hide", tiptoe: "sneak", twirl: "spin", hold: "give", steal: "grab", cold: "shiver" };
 export const POSES_3D = ["stand", "talk", "point", "think", "shrug", "jump", "fall", "dance", "panic", "cheer", "facepalm", "cross_arms", "wave",
@@ -4155,6 +4185,9 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   const stObj = useMemo(() => stKind && STAGES[stKind] ? buildStage(stKind, { newKit: () => new Kit() as unknown as never, piece: (kd, k, x, z, ry, o) => kitPiece(kd, k, x, z, ry, o), T },
     { outdoor: !INDOOR.has(toonBase(b.name)), partnerExt: !!person2 && !!STAGES[stKind].roles.partner, partnerProp: stage?.partner }) : null, [b, stKind, stage?.partner, !!person2]);   // eslint-disable-line react-hooks/exhaustive-deps
   const stHidden = useRef<{ key: string; objs: THREE.Object3D[] }>({ key: "", objs: [] });
+  // 21-12-2026 (Luis: «aparecen dos personajes uno encima de otro»): figurantes del escenario justo detrás de un personaje principal
+  const cwHidden = useRef<{ key: string; objs: THREE.Object3D[] }>({ key: "", objs: [] });
+  useLayoutEffect(() => () => { cwHidden.current.objs.forEach((o) => { o.visible = true; }); cwHidden.current = { key: "", objs: [] }; }, [b]);
   useLayoutEffect(() => { if (!stObj) return; b.s.add(stObj.root); return () => { stObj.root.removeFromParent(); stHidden.current.objs.forEach((o) => { o.visible = true; }); stHidden.current = { key: "", objs: [] }; }; }, [b, stObj]);
   const fx = useMemo(() => buildParticles(), [b]);   // impact_particles (18-12-2026)
   const atm = useMemo(() => { const a = buildAtmos(); a.mats.forEach((m) => OUTSET.add(m)); return a; }, [b]);   // clima y hora del día
@@ -4208,6 +4241,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       const r = new THREE.WebGLRenderer({ canvas: ref.current, antialias: false, alpha: true, preserveDrawingBuffer: true });
       r.setSize(W * Q, H * Q, false); r.setPixelRatio(1); r.setClearColor(0x000000, 0); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; rRef.current = r;
     }
+    WEATHER.w = weather && !INDOOR.has(toonBase(b.name)) && !insert ? weather : "";   // la gente de fondo reacciona al tiempo (20-12-2026)
     b.ups.forEach((u) => u(t));
     e3.root.visible = !!person;
     let pivot: THREE.Vector3 | null = null;
@@ -4267,6 +4301,21 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     const trav2 = person2 && pair && person2.path && !insert ? travelWorld(b.name, { ...person2, dur: person2.dur ?? bd }, person?.size ?? size, shot, roomT2, obst) : null;
     let mate = person2;
     if (person2 && trav2) { w2 = { X: trav2.X, Z: trav2.Z }; mate = { ...person2, heading: trav2.heading, dist: trav2.dist, pose: trav2.arrived ? "stand" : person2.pose === "run" ? "run" : "walk" }; }
+    // 21-12-2026 (Luis: «de repente aparecen dos personajes uno encima de otro»): al andar los dos (`walk`/`path`) los límites de la sala
+    // podían llevarlos al MISMO punto (pasillo: los dos acababan en el centro, fundidos). Nunca a menos de PAIR_GAP, anden o no.
+    if (w1 && w2 && person && person2 && !stOn) [w1, w2] = keepApart(w1, w2, person.fx <= person2.fx, roomT ? roomT.hx - 0.7 : undefined);
+    {
+      // Un figurante (de pie o sentado) pegado detrás de Earl o de su acompañante se lee en el móvil como «dos personajes encimados»
+      // (sala de juntas, 21-12-2026: el jefe tapaba a dos sentados). Se ocultan mientras el personaje está ahí; se decide una vez por
+      // colocación (no por fotograma: sin parpadeos) y mientras alguien anda no se toca nada.
+      const mains = stOn || insert ? [] : [trav && !trav.arrived ? null : w1, person2 ? (trav2 && !trav2.arrived ? null : w2) : null].filter((p): p is { X: number; Z: number } => !!p);
+      const ck = `${b.name}|` + mains.map((p) => `${p.X.toFixed(1)},${p.Z.toFixed(1)}`).join(";");
+      if (cwHidden.current.key !== ck && !(trav && !trav.arrived) && !(trav2 && !trav2.arrived)) {
+        cwHidden.current.objs.forEach((o) => { if (!stHidden.current.objs.includes(o)) o.visible = true; });
+        cwHidden.current = { key: ck, objs: stackedBehind(b.s, mains) };
+        cwHidden.current.objs.forEach((o) => { o.visible = false; });
+      }
+    }
     // Relacionarse (18-12-2026): con dos en plano se miran (3/4, la cara sigue de cara al público); el que anda va hacia el otro
     if (hero && w1 && w2 && !(hero.pose === "walk" || hero.pose === "run")) hero = { ...hero, turn: faceTurn(w2.X - w1.X, w2.Z - w1.Z) };
     // puerta: las automáticas se abren al acercarse; la de madera la abre él con la mano al llegar (o con pose open_door)

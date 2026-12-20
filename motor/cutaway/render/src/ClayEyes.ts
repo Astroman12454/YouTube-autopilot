@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { has } from "./upgrades";
+import { envelope, hits, seedOf } from "./Natural";
 
 type Eyes = {
   x: number; y: number; rx: number; ry: number;
@@ -60,6 +61,18 @@ export function blinkAt(t: number, seed = 0) {
   return 0;
 }
 
+/** Cejas que acompañan al gesto (20-12-2026, Luis: «naturalidad»): antes subían y bajaban con cada sílaba; ahora se levantan en los
+ *  mismos golpes de énfasis que los brazos (`Natural.hits`, misma semilla), a veces una más que la otra, y descansan en las pausas. */
+export function browAccent(p: Cue, t: number, speech: number, side: number) {
+  if (speech < 0.02) return 0;
+  const seed = seedOf(p.fx, t - p.bt); let v = 0;
+  for (const h of hits(p.bt, seed)) {
+    if (h.kind === 5) continue;   // el gesto «quieto» tampoco mueve las cejas
+    const lop = hash(h.at * 7.7 + seed) < 0.35 ? (side === (hash(h.at + seed) < 0.5 ? -1 : 1) ? 1.5 : 0.45) : 1;
+    v = Math.max(v, envelope((p.bt - h.at) / h.dur) * h.amp * 6 * lop);
+  }
+  return Math.min(1, speech * 3) * v;
+}
 /** Mirada viva (20-12-2026, Luis: «naturalidad»): los ojos no se quedan clavados. Pequeños saltos de mirada cada 0,5–1,6 s (±2,5 px) y,
  *  cada pocos segundos, una mirada breve a un lado o hacia arriba (0,35–0,6 s), como quien piensa lo que va a decir. Sin estado. */
 export function saccade(bt: number, seed = 0): { x: number; y: number } {
@@ -149,7 +162,7 @@ export function drawEyes(c: CanvasRenderingContext2D, eyes: Eyes, p: Cue, t: num
     }
     const B = BROW[mood] ?? { arch: 0, raise: 0 };
     const arch = B.arch, up = B.raise + (side === 1 ? B.side ?? 0 : mood === "confused" ? -5 : 0);
-    const browY = -eyes.ry - 6 - lift - speech * 3 - up + (mood === "angry" || mood === "evil" ? 3 : 0);
+    const browY = -eyes.ry - 6 - lift - speech * 1.2 - browAccent(p, t, speech, side) - up + (mood === "angry" || mood === "evil" ? 3 : 0);
     c.strokeStyle = eyes.brow; c.lineWidth = eyes.thickness * (mood === "angry" ? 1.25 : 1);
     c.beginPath(); c.moveTo(-20, browY - side * arch);
     c.quadraticCurveTo(0, browY - (B.flat ? 2 : 10), 20, browY + side * arch); c.stroke();

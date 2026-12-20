@@ -1343,6 +1343,30 @@ def _outfit_rules(ep: dict, errs: list[str]) -> None:
                     errs.append(f"escena {s.get('id')}: la equipación solo la lleva el personaje del canal")
 
 
+WHO_FROM = "2026-12-22"
+WHO_ALIAS = {"gary": "secondary", "neighbor": "secondary"}   # = InfoScene.WHO_ALIAS (el render los trata como el secundario)
+
+
+def _who_rules(ep: dict, errs: list[str]) -> None:
+    """21-12-2026 (Luis: «de repente aparecen dos personajes»): dos guiones escribieron `who: "gary"` en vez de `secondary`; el render
+    no lo conocía y dibujaba el muñeco plano 2D del canal antiguo junto a Earl en plena escena 3D (y para el resto del motor Gary no
+    era el secundario: ni reaccionaba ni contaba en `cast`). En un escenario 3D solo valen el protagonista y el reparto."""
+    if ep.get("format") != "humor" or str(ep.get("episode_id", ""))[:10] < WHO_FROM:
+        return
+    ok = {None, "earl", "secondary"} | FAMILY_WHO
+    for s in ep.get("scenes") or []:
+        v = s.get("visual") or {}
+        for b in v.get("beats") or []:
+            if not str(b.get("bg") or v.get("bg") or "").startswith("toon_"):
+                continue
+            g = b.get("graphic")
+            for m in (g if isinstance(g, list) else [g]):
+                if isinstance(m, dict) and m.get("type") == "mascot" and m.get("who") not in ok:
+                    w = str(m.get("who"))
+                    fix = f'usa "who": "{WHO_ALIAS[w.lower()]}"' if w.lower() in WHO_ALIAS else f"vale: earl (protagonista), secondary (Gary) o {', '.join(sorted(FAMILY_WHO))}"
+                    errs.append(f'escena {s.get("id")}: personaje "who": "{w}" no existe en 3D (saldría un muñeco plano encima de la escena): {fix}')
+
+
 def _family_rules(ep: dict, errs: list[str], ch: dict | None = None) -> None:
     """Familia y mascotas (Luis, 18-12-2026: «su padre, su madre, hermano y hermana, novia, un perrete y un gato … cuando sea
     necesario»). Salen en el hueco del secundario (uno por beat, solo en 3D) y solo con el aspecto aprobado por Luis
@@ -1503,6 +1527,7 @@ def validate(ep: dict) -> list[str]:
     _cam_rules(ep, errs)
     _toon_rules(ep, errs)
     _channel_humor_rules(ep, errs)
+    _who_rules(ep, errs)
     _family_rules(ep, errs)
     _outfit_rules(ep, errs)
     _drop_rules(ep, errs)

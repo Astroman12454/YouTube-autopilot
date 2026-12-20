@@ -65,7 +65,8 @@ def test_earl_boots_are_mirrored_not_deformed():
 def test_earl_is_3d_on_3d_sets():
     """Luis eligió (11-12-2026) Earl en 3D de dibujos en los escenarios 3D: misma luz, contorno y sombra que el escenario."""
     c = (SRC / "Comedy.tsx").read_text(encoding="utf-8")
-    assert 'gd0 && g.who === "earl" && g.look !== "2d"' in c   # el SVG no lo dibuja en 3D
+    # 21-12-2026: la regla es más amplia (antes solo `who === "earl"`; un `who` desconocido salía como muñeco plano junto a Earl)
+    assert 'gd0 && g.look !== "2d"' in c   # el SVG no dibuja a nadie en 3D salvo que se pida look "2d"
     t = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     assert "function buildEarl3D" in t and "SpeechCtx" in t   # el 3D lo dibuja y habla con la voz
 

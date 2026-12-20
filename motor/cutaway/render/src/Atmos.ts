@@ -12,7 +12,7 @@ export type Weather = (typeof WEATHERS)[number];
 export type TimeOfDay = (typeof TIMES)[number];
 
 const rnd = (n: number) => { const x = Math.sin(n * 91.3458 + 17.17) * 47453.5453; return x - Math.floor(x); };
-const N_RAIN = 1600, N_SNOW = 1100, N_LEAF = 90;
+const N_RAIN = 1600, N_SNOW = 1100, N_LEAF = 90, N_SPLASH = 220;
 const BOX = { w: 20, h: 11, d: 18 };   // volumen de lluvia que acompaña a la cámara (m)
 
 function gradient(top: string, bot: string) {
@@ -52,6 +52,12 @@ function save(s: THREE.Scene): Saved {
   s.userData.atmos = sv; return sv;
 }
 
+const WET = new THREE.Color(0.8, 0.83, 0.9);
+/** Salpicadura i en el tiempo t: cada una vive 0,3–0,55 s en un sitio nuevo del suelo (determinista), se abre de 2 a 17 cm y desaparece. */
+export function splashAt(i: number, t: number): { x: number; z: number; r: number } {
+  const per = 0.3 + 0.25 * rnd(i + 900), u0 = (t + per * rnd(i + 1700)) / per, k = Math.floor(u0), u = u0 - k;
+  return { x: rnd(i * 13.1 + k * 7.7), z: rnd(i * 5.3 + k * 3.1 + 40), r: u < 0.8 ? 0.02 + 0.15 * Math.sqrt(u / 0.8) : 0 };
+}
 export function buildAtmos() {
   const root = new THREE.Group(); root.userData.air = true; root.userData.atmos = true; root.visible = false;
   const mk = (c: number, op: number) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: op, depthWrite: false, side: THREE.DoubleSide });
@@ -62,7 +68,10 @@ export function buildAtmos() {
   const leaves = new THREE.InstancedMesh(new THREE.ShapeGeometry(leafShape), leafM, N_LEAF);
   const LEAF_C = [0xd8762a, 0xe6a33a, 0xb5482a, 0x8fb84a, 0xf0c64a].map((c) => new THREE.Color(c));
   for (let i = 0; i < N_LEAF; i++) leaves.setColorAt(i, LEAF_C[i % LEAF_C.length]);
-  [rain, snow, leaves].forEach((m) => { m.frustumCulled = false; m.renderOrder = 4; root.add(m); });
+  // salpicaduras de la lluvia (20-12-2026, Luis: «el tiempo… mucho más detallado»): anillos planos que se abren en el suelo y se apagan
+  const splashM = mk(0xe6eefa, 0.42);
+  const splash = new THREE.InstancedMesh(new THREE.RingGeometry(0.7, 1, 18).rotateX(-Math.PI / 2), splashM, N_SPLASH);
+  [rain, snow, leaves, splash].forEach((m) => { m.frustumCulled = false; m.renderOrder = 4; root.add(m); });
   // estrellas: puntos en la cúpula (solo de noche, encima del horizonte)
   const sp = new Float32Array(420 * 3);
   for (let i = 0; i < 420; i++) { const a = rnd(i) * Math.PI * 2, e = 0.12 + 0.85 * rnd(i + 500), r = 250;
@@ -75,7 +84,7 @@ export function buildAtmos() {
   const stars = new THREE.Points(sg, starM); stars.frustumCulled = false; stars.userData.air = true; stars.visible = false;
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(1, 1, 1), P = new THREE.Vector3(), E = new THREE.Euler();
   /** Materiales que no deben entrar en la pasada de normales (cavity): se esconden como los contornos. */
-  const mats: THREE.Material[] = [rainM, snowM, leafM, starM, domeM];
+  const mats: THREE.Material[] = [rainM, snowM, leafM, starM, domeM, splashM];
 
   /** Relámpago de la tormenta: destellos de 0,12 s cada ~2,6 s (deterministas). */
   const flash = (t: number) => { const k = Math.floor(t / 2.6), at = k * 2.6 + 0.6 + 1.2 * rnd(k + 77), d = t - at; return d >= 0 && d < 0.12 ? 1 - d / 0.12 : d >= 0.2 && d < 0.27 ? 0.6 : 0; };
@@ -106,6 +115,7 @@ export function buildAtmos() {
     let sky: string | undefined, fog: number | undefined;
     if (w === "rain") { tint(0xaab6c4, 0x4a5246, 0xdfe6ee, 0.55, 0.85); sky = "rain"; fog = 0xaeb8c3; }
     if (w === "storm") { tint(0x8a94a2, 0x3a4038, 0xc8d0dc, 0.35, 0.7); sky = "storm"; fog = 0x6d7681; }
+    if (w === "rain" || w === "storm") sv.grounds.forEach(({ m, c }) => m.color.copy(c).multiply(WET));   // suelo mojado: más oscuro y frío
     if (w === "snow") { tint(0xdfe8f4, 0xe8eef6, 0xf4f6fa, 0.7, 1.0); sky = "snow"; fog = 0xdfe6ee; sv.grounds.forEach(({ m }) => m.color.setHex(0xeef3f8)); }
     if (tod === "sunset") { tint(0xffc49a, 0x5a4a5a, 0xffa25a, 0.95, 0.85); sv.lights.forEach(({ l, p }) => { if (l instanceof THREE.DirectionalLight && p) l.position.set(p.x * 1.6, p.y * 0.4, p.z * 1.6); });
       if (!w || w === "wind") { sky = "sunset"; fog = 0xf2b38c; } }
@@ -117,7 +127,7 @@ export function buildAtmos() {
     if (sky) { domeM.map = skies()[sky]; domeM.needsUpdate = true; dome.visible = true; sv.clouds.forEach((o) => (o.visible = sky === "sunset")); }
     if (fog !== undefined && s.fog) (s.fog as THREE.Fog).color.setHex(fog);
     // 3) lo que cae o vuela, en un volumen que sigue a la cámara (por delante de ella)
-    rain.visible = snow.visible = leaves.visible = false;
+    rain.visible = snow.visible = leaves.visible = splash.visible = false;
     if (w) {
       root.visible = true;
       const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion).setY(0).normalize();
@@ -129,6 +139,10 @@ export function buildAtmos() {
         Q.setFromEuler(E.set(0, 0, tilt));
         for (let i = 0; i < n; i++) { const L = lane(i, 11); P.set(L.x + L.y * tilt, L.y + 0.2, L.z); M.compose(P, Q, S); rain.setMatrixAt(i, M); }
         rain.instanceMatrix.needsUpdate = true;
+        splash.visible = true; splash.count = w === "storm" ? N_SPLASH : Math.round(N_SPLASH * 0.7);
+        for (let i = 0; i < splash.count; i++) { const sp = splashAt(i, t);
+          P.set(cx + (sp.x - 0.5) * BOX.w, 0.025, cz + (sp.z - 0.5) * BOX.d); S.setScalar(sp.r); M.compose(P, Q.identity(), S); splash.setMatrixAt(i, M); }
+        S.setScalar(1); splash.instanceMatrix.needsUpdate = true;
       } else if (w === "snow") {
         snow.visible = true;
         for (let i = 0; i < N_SNOW; i++) { const L = lane(i, 0.9); P.set(L.x + 0.35 * Math.sin(t * 0.9 + i), L.y + 0.05, L.z + 0.25 * Math.cos(t * 0.7 + i * 1.3)); M.compose(P, Q.identity(), S); snow.setMatrixAt(i, M); }

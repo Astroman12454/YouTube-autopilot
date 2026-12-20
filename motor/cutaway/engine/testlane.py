@@ -503,9 +503,15 @@ def autofix(ep: dict, rel: dict) -> None:
         t = re.sub(r"#\w+", lambda m: "" if m.group(0).lower() in other else m.group(0), t)
         miss = [h for h in sets.get(hs, []) if h.lower() not in t.lower()]
         rel[net]["text"] = re.sub(r"[ \t]{2,}", " ", t).rstrip() + ((" " + " ".join(miss)) if miss else "")
+    from .validate import kit_indoor
     for sc in ep.get("scenes") or []:   # crash/push sin insert acercaría la cámara al personaje: se cambia por un giro (no toca el guion)
-        for b in (sc.get("visual") or {}).get("beats") or []:
+        vis = sc.get("visual") or {}
+        for b in vis.get("beats") or []:
             if b.get("cam") in ("crash", "push") and not b.get("insert"):
+                b["cam"] = "orbit"
+            # 19-12-2026 (granero «flotando»): la cámara inclinada en un exterior del kit hace que los edificios parezcan en el aire.
+            # Antes solo lo pedía el prompt; ahora se cambia por un giro (interiores y sitios hechos a mano, como estaban).
+            if b.get("cam") == "dutch" and kit_indoor(str(b.get("bg") or vis.get("bg") or "")) is False:
                 b["cam"] = "orbit"
     # Campos que dicta el plan y no tocan el guion (15-12-2026: la ronda de las 13:00 falló 7 veces por «exp.pace build»):
     # ritmo por escena, música, subtítulos, marco y como mucho 1 de cada 3 primeros planos.

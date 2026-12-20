@@ -82,3 +82,31 @@ def test_eyes_make_small_saccades_and_brief_look_aways():
     assert "export function saccade(bt: number, seed = 0)" in eyes
     assert "fear || point || think ? { x: 0, y: 0 } : saccade(bt, fx * 97)" in eyes   # no con miedo ni al señalar o pensar
     assert "ease((bt - 0.6) / 0.1)" in eyes                                           # nunca en el primer medio segundo del plano
+
+
+def test_brows_lift_on_emphasis_not_on_every_syllable():
+    eyes = (SRC / "ClayEyes.ts").read_text(encoding="utf-8")
+    assert "speech * 3 -" not in eyes and "browAccent(p, t, speech, side)" in eyes   # antes subían con cada sílaba
+    import re
+    fn = re.search(r"export function browAccent[\s\S]*?\n}\n", eyes).group(0)
+    hsh = re.search(r"const hash = \(n: number\).*\n", eyes).group(0).replace("const hash", "const hash1")
+    r = _run_ts("type Cue = any;\n" + hsh + fn.replace("hash(", "hash1(") + """
+const p = { pose: "talk", mood: "", bt: 0, fx: 0.5 }; const v: number[] = [];
+for (let bt = 0; bt < 12; bt += 0.04) v.push(browAccent({ ...p, bt }, 3 + bt, 0.6, 1));
+const quiet = browAccent({ ...p, bt: 2 }, 5, 0, 1);
+const up = v.filter((x) => x > 0.5).length, rest = v.filter((x) => x < 0.05).length;
+console.log(JSON.stringify({ quiet, up, rest, max: Math.max(...v), n: v.length }));
+""")
+    assert r["quiet"] == 0                    # callado, cejas en reposo
+    assert r["up"] > 15 and r["rest"] > 60    # se levantan a golpes y descansan entre medias
+    assert 2 < r["max"] < 10                  # unos píxeles, nada de cejas volando
+
+
+def test_background_people_react_to_the_weather():
+    kit = (SRC / "KitSets.ts").read_text(encoding="utf-8")
+    toon = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    assert 'export const WEATHER = { w: "" }' in kit
+    assert "const u = umb ?? makeUmb()" in kit             # el paraguas se construye al llover: no cuenta para la altura ni para check_sets
+    assert "Math.hypot(f.x - x, f.z - z) < 1.15" in kit      # nunca dos paraguas que se atraviesen
+    assert "weather(t, ph); };" in kit                       # cada fotograma, después del resto del gesto
+    assert '!INDOOR.has(toonBase(b.name)) && !insert ? weather : ""' in toon   # solo en exteriores

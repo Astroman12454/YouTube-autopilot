@@ -33,43 +33,31 @@ def call(method: str, path: str, body: dict | None = None) -> dict:
         except urllib.error.HTTPError as e:
             cuerpo = e.read()[:400]
             print(f"HTTP {e.code} en {method} {path} (intento {intento + 1}): {cuerpo!r}", flush=True)
-            if e.code in (404, 409) or intento == 3:
+            if e.code in (404, 409, 422) or intento == 3:
                 raise
             time.sleep(5 * (intento + 1))
             req = urllib.request.Request(req.full_url, method=method, data=req.data, headers=dict(req.header_items()))
-
-
-BIG = 25 * 1024 * 1024   # la API de blobs rechaza (422 «input too large») cuerpos de ~40 MB en base64: lo grande va por git
-
-
-def big_blob(f: Path) -> str:
-    """Sube un archivo grande con `git push` a una rama temporal (sin historia) y devuelve su sha de blob."""
-    import shutil, subprocess, tempfile
-    tmp = Path(tempfile.mkdtemp())
-    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_AUTHOR_NAME": "render", "GIT_AUTHOR_EMAIL": "render@example.com",
-           "GIT_COMMITTER_NAME": "render", "GIT_COMMITTER_EMAIL": "render@example.com"}
-    def g(*a):
-        return subprocess.run(["git", *a], cwd=tmp, env=env, check=True, capture_output=True, text=True).stdout.strip()
-    try:
-        g("init", "-q"); shutil.copy(f, tmp / "blob.bin")
-        g("add", "blob.bin"); g("commit", "-q", "-m", "blob")
-        sha = g("rev-parse", "HEAD:blob.bin")
-        url = f"https://x-access-token:{os.environ['GITHUB_TOKEN']}@github.com/{os.environ['GITHUB_REPOSITORY']}.git"
-        ref = f"refs/heads/tmp-blob-{sha[:12]}"
-        g("push", "-q", url, f"HEAD:{ref}")
-        TMP_REFS.append(ref)
-        return sha
-    finally:
-        shutil.rmtree(tmp, ignore_errors=True)
-
-
-TMP_REFS: list[str] = []
 
 
 def main(pub: Path) -> None:
     eps = sorted(d for d in pub.iterdir() if d.is_dir())
     if not eps:
         print("nada que guardar"); return
+    blobs: dict[str, str] = {}   # los archivos se suben una sola vez; si otro render movió la rama, se rehace solo el commit
+    for intento in range(6):
+        try:
+            commit, n = _commit(eps, blobs)
+            print(f"renders → {commit[:7]} ({n} cambios)"); return
+        except urllib.error.HTTPError as e:
+            # 20-12-2026: los renders ya no van en fila (uno por episodio a la vez): si otro guardó entre medias, la rama
+            # no avanza (422) y se repite sobre la nueva punta, sin perder lo de nadie
+            if e.code != 422 or intento == 5:
+                raise
+            import time
+            time.sleep(3 + 4 * intento)
+
+
+def _commit(eps: list[Path], blobs: dict[str, str]) -> tuple[str, int]:
     try:
         parent = call("GET", "/git/ref/heads/renders")["object"]["sha"]
         base = call("GET", f"/git/commits/{parent}")["tree"]["sha"]
@@ -84,12 +72,10 @@ def main(pub: Path) -> None:
         new = set()
         for f in sorted(p for p in d.rglob("*") if p.is_file()):
             rel = prefix + f.relative_to(d).as_posix(); new.add(rel)
-            print(f"subiendo {rel} ({f.stat().st_size / 1e6:.1f} MB)", flush=True)
-            if f.stat().st_size > BIG:
-                sha = big_blob(f)
-            else:
-                sha = call("POST", "/git/blobs", {"content": base64.b64encode(f.read_bytes()).decode(), "encoding": "base64"})["sha"]
-            entries.append({"path": rel, "mode": "100644", "type": "blob", "sha": sha})
+            if rel not in blobs:
+                print(f"subiendo {rel} ({f.stat().st_size / 1e6:.1f} MB)", flush=True)
+                blobs[rel] = call("POST", "/git/blobs", {"content": base64.b64encode(f.read_bytes()).decode(), "encoding": "base64"})["sha"]
+            entries.append({"path": rel, "mode": "100644", "type": "blob", "sha": blobs[rel]})
         entries += [{"path": t["path"], "mode": "100644", "type": "blob", "sha": None}
                     for t in old if t["type"] == "blob" and t["path"].startswith(prefix) and t["path"] not in new]
     tree = call("POST", "/git/trees", {**({"base_tree": base} if base else {}), "tree": entries})["sha"]
@@ -99,13 +85,7 @@ def main(pub: Path) -> None:
         call("PATCH", "/git/refs/heads/renders", {"sha": commit})
     else:
         call("POST", "/git/refs", {"ref": "refs/heads/renders", "sha": commit})
-    print(f"renders → {commit[:7]} ({len(entries)} cambios)")
-    for ref in TMP_REFS:
-        try:
-            call("DELETE", f"/git/{ref}")
-        except Exception as e:   # no es grave: es solo una rama temporal
-            print(f"no se pudo borrar {ref}: {e}")
-
+    return commit, len(entries)
 
 if __name__ == "__main__":
     main(Path(sys.argv[1]))

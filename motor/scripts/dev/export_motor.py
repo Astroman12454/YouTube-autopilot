@@ -19,7 +19,7 @@ FILES = [
     "video_engine/samples.py", "video_engine/subtitles.py", "video_engine/voice.py", "video_engine/channel.py",
     "publisher/mayday_publish.py", "publisher/buffer_check.py", "publisher/buffer_drafts.py", "publisher/buffer_preview.py",
     "publisher/cloudinary_upload.py", "publisher/youtube_upload.py", "publisher/buffer_delete.py", "publisher/buffer_status.py", "publisher/buffer_post_status.py", "publisher/youtube_check.py", "publisher/channel_info.py", "publisher/buffer_post_metrics.py", "publisher/metrics_to_performance.py", "publisher/auto_produce.py",
-    "scripts/dev/launch_render.sh", "scripts/dev/push_renders.py", "scripts/dev/export_motor.py", "scripts/dev/prod_busy.py",   # prod_busy: 20-12-2026 (sin él, test_prod_busy tumbaba la sincronización de ORYNAX)
+    "scripts/dev/launch_render.sh", "scripts/dev/push_renders.py", "scripts/dev/export_motor.py", "scripts/dev/prod_busy.py", "scripts/dev/git_save.sh", "scripts/dev/json_merge.py",   # prod_busy: 20-12-2026 (sin él, test_prod_busy tumbaba la sincronización de ORYNAX)
 ]
 CHANNEL_ONLY = {"channel.json", "episodes", "CLAUDE.md"}
 

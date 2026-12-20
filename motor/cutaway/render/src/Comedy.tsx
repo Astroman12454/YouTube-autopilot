@@ -285,7 +285,7 @@ export const Earl: React.FC<{ pose: MascotPose | string; mood: MascotMood; t: nu
 const MascotG: React.FC<GP> = ({ g, bt, t }) => {
   const gd0 = useContext(GroundCtx);
   // En escenario 3D Earl es 3D (elegido por Luis, 11-12-2026): lo dibuja Toon3D con la luz y la sombra del escenario. look "2d" lo fuerza en dibujo plano.
-  if (g.look === "3d" || ["secondary", "dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma", "mocker"].includes(String(g.who)) || (gd0 && g.who === "earl" && g.look !== "2d")) return null;   // el secundario solo existe en 3D
+  if (g.look === "3d" || ["secondary", "dad", "mom", "brother", "sister", "girlfriend", "dog", "cat", "cop", "boss", "doctor", "cashier", "grandma", "mocker"].includes(String(g.who)) || (gd0 && g.look !== "2d")) return null;   // el secundario solo existe en 3D; en un escenario 3D NUNCA sale un muñeco plano sin pedirlo (look "2d"): 21-12-2026, `who: "gary"` ponía al de casco amarillo junto a Earl
   const mv = g.move as [number, number] | undefined, md = (g.move_s as number) ?? 1.6;
   const gd = gd0;
   const fx = mv ? mv[0] + (mv[1] - mv[0]) * EASE.inOut(clamp(bt / md)) : (g.x as number ?? 0.5);
