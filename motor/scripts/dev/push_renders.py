@@ -25,8 +25,18 @@ def call(method: str, path: str, body: dict | None = None) -> dict:
                                  data=json.dumps(body).encode() if body is not None else None,
                                  headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
                                           "Accept": "application/vnd.github+json", "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=600) as r:
-        return json.loads(r.read() or b"{}")
+    import time
+    for intento in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=600) as r:
+                return json.loads(r.read() or b"{}")
+        except urllib.error.HTTPError as e:
+            cuerpo = e.read()[:400]
+            print(f"HTTP {e.code} en {method} {path} (intento {intento + 1}): {cuerpo!r}", flush=True)
+            if e.code in (404, 409) or intento == 3:
+                raise
+            time.sleep(5 * (intento + 1))
+            req = urllib.request.Request(req.full_url, method=method, data=req.data, headers=dict(req.header_items()))
 
 
 def main(pub: Path) -> None:
@@ -47,6 +57,7 @@ def main(pub: Path) -> None:
         new = set()
         for f in sorted(p for p in d.rglob("*") if p.is_file()):
             rel = prefix + f.relative_to(d).as_posix(); new.add(rel)
+            print(f"subiendo {rel} ({f.stat().st_size / 1e6:.1f} MB)", flush=True)
             sha = call("POST", "/git/blobs", {"content": base64.b64encode(f.read_bytes()).decode(), "encoding": "base64"})["sha"]
             entries.append({"path": rel, "mode": "100644", "type": "blob", "sha": sha})
         entries += [{"path": t["path"], "mode": "100644", "type": "blob", "sha": None}
