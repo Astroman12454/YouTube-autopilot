@@ -1,0 +1,844 @@
+{
+ "episode_id": "2026-12-20-calm-teal-dmv-01-en",
+ "title": "POV: You Got Trapped In The Teal DMV",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": true,
+ "experiment": "Recreación de «Why Jails Use Baker-Miller Pink» (viral 65 s); cambia solo upgrade: impact_particles",
+ "exp": {
+  "opening": "teaser",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "first",
+  "joke": "two_sides",
+  "pace": "fast",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "solo",
+  "upgrade": "impact_particles",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "viral_ref": "ideas/virales/2026-12-20-rocco-20-30-why-jails-use-baker-miller-pink.md",
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "I only visit the DMV with a stopwatch. They painted the waiting room a very specific teal.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dmvtest",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "DMV WALLS:",
+      "hi": "PAINTED TEAL",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "x": 0.5,
+       "mood": "shock"
+      },
+      "bg": "toon_dmvtest"
+     },
+     {
+      "head": "THEY PAINTED:",
+      "hi": "THE ROOM",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cover",
+       "x": 0.5,
+       "mood": "scared"
+      },
+      "bg": "toon_dmvtest",
+      "on": "painted"
+     },
+     {
+      "head": "THE RECIPE:",
+      "hi": "VERY SPECIFIC",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "think",
+       "x": 0.5,
+       "mood": "confused"
+      },
+      "bg": "toon_dmvtest",
+      "on": "specific",
+      "receipt": [
+       [
+        "WHITE PAINT",
+        "1 GALLON"
+       ],
+       [
+        "TEAL",
+        "1 PINT"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "A scientist mixes exactly one pint of teal into the white. Not a drop more, or it all goes wrong.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lab",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE SCIENTIST:",
+      "hi": "MIXING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "x": 0.28,
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "pose": "talk",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "bg": "toon_lab",
+      "on": "scientist"
+     },
+     {
+      "head": "EXACTLY:",
+      "hi": "ONE PINT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cover",
+        "x": 0.28,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "pose": "point",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "bg": "toon_lab",
+      "on": "pint",
+      "cam": "orbit"
+     },
+     {
+      "head": "ONE DROP MORE:",
+      "hi": "DISASTER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "x": 0.5,
+       "mood": "shock"
+      },
+      "bg": "toon_lab",
+      "on": "drop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "The clerks repaint the whole waiting room by Friday. They are thrilled.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_waitingroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "REPAINT:",
+      "hi": "BY FRIDAY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "x": 0.28,
+        "mood": "bored"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "pose": "cheer",
+        "x": 0.72,
+        "mood": "happy"
+       }
+      ],
+      "bg": "toon_waitingroom",
+      "on": "repaint"
+     },
+     {
+      "head": "THE CLERKS:",
+      "hi": "THRILLED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "x": 0.28,
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "pose": "dance",
+        "x": 0.72,
+        "mood": "happy"
+       }
+      ],
+      "bg": "toon_waitingroom",
+      "on": "thrilled"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Then the scientist adds one strange rule. Nobody may stay inside longer than fifteen minutes.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lab",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ONE RULE:",
+      "hi": "STRANGE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "think",
+        "x": 0.28,
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "pose": "point",
+        "x": 0.72,
+        "mood": "evil"
+       }
+      ],
+      "bg": "toon_lab",
+      "on": "strange"
+     },
+     {
+      "head": "NOBODY:",
+      "hi": "STAYS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "hide",
+       "x": 0.5,
+       "mood": "scared"
+      },
+      "bg": "toon_lab",
+      "on": "Nobody"
+     },
+     {
+      "head": "MAX STAY:",
+      "hi": "15 MINUTES",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "x": 0.5,
+       "mood": "shock"
+      },
+      "bg": "toon_lab",
+      "on": "fifteen",
+      "timecard": "15 MIN"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "He waits by the door with a stopwatch, just watching.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dmvtest",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE DOOR:",
+      "hi": "STOPWATCH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "x": 0.28,
+        "mood": "bored"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "pose": "stand",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "bg": "toon_dmvtest",
+      "on": "stopwatch",
+      "cam": "track"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "A giant guy walks in laughing at the walls, and the floor tiles crack under his boots.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dmvtest",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "GIANT GUY:",
+      "hi": "LAUGHING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cover",
+        "x": 0.28,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "flex",
+        "x": 0.72,
+        "mood": "evil"
+       }
+      ],
+      "bg": "toon_dmvtest",
+      "on": "giant"
+     },
+     {
+      "head": "THE WALLS:",
+      "hi": "HILARIOUS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sneak",
+        "x": 0.28,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "clap",
+        "x": 0.72,
+        "mood": "evil"
+       }
+      ],
+      "bg": "toon_dmvtest",
+      "on": "walls"
+     },
+     {
+      "head": "THE FLOOR:",
+      "hi": "CRACKING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "panic",
+        "x": 0.28,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "scream",
+        "x": 0.72,
+        "mood": "angry"
+       }
+      ],
+      "bg": "toon_dmvtest",
+      "on": "tiles",
+      "fx": "boom"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "At minute fifteen, they pull him out.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_waitingroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "MINUTE 15:",
+      "hi": "OUT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "x": 0.28,
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "shrug",
+        "x": 0.72,
+        "mood": "bored"
+       }
+      ],
+      "bg": "toon_waitingroom",
+      "on": "fifteen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Now the test. I arm wrestle the giant guy after sitting in teal. He cannot move my paw. I win in one second. Wait, what?",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dmvtest",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE TEST:",
+      "hi": "ARM WRESTLE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "pull",
+        "x": 0.3,
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "pull",
+        "x": 0.7,
+        "mood": "angry"
+       }
+      ],
+      "bg": "toon_dmvtest",
+      "on": "test"
+     },
+     {
+      "head": "AFTER TEAL:",
+      "hi": "I FEEL NOTHING",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "stand",
+       "x": 0.5,
+       "mood": "bored"
+      },
+      "bg": "toon_dmvtest",
+      "on": "after"
+     },
+     {
+      "head": "MY PAW:",
+      "hi": "UNMOVED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "flex",
+        "x": 0.3,
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "panic",
+        "x": 0.7,
+        "mood": "shock"
+       }
+      ],
+      "bg": "toon_dmvtest",
+      "on": "cannot"
+     },
+     {
+      "head": "HIS TURN:",
+      "hi": "NOTHING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "flex",
+        "x": 0.3,
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "panic",
+        "x": 0.7,
+        "mood": "shock"
+       }
+      ],
+      "bg": "toon_dmvtest",
+      "on": "win"
+     },
+     {
+      "head": "ONE SECOND:",
+      "hi": "WAIT WHAT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "x": 0.5,
+       "mood": "smug"
+      },
+      "bg": "toon_dmvtest",
+      "on": "what",
+      "stamp": "PINNED"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "narration": "Soon every DMV in America orders a truckload.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_downtown",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "AMERICA:",
+      "hi": "TRUCKLOAD",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "x": 0.5,
+       "mood": "happy"
+      },
+      "bg": "toon_downtown",
+      "on": "truckload",
+      "travel": [
+       "VEGAS",
+       "OHIO",
+       "TEXAS"
+      ],
+      "cam": "track"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "narration": "One night, a clerk forgets me inside. At fifteen minutes I'm calm. At twenty, I'm pacing. At twenty-five, I rip up the ticket machine.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_waitingroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ONE NIGHT:",
+      "hi": "FORGOTTEN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sit",
+        "x": 0.28,
+        "mood": "bored"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "pose": "phone",
+        "x": 0.72,
+        "mood": "happy"
+       }
+      ],
+      "bg": "toon_waitingroom",
+      "on": "forgets",
+      "time_of_day": "night"
+     },
+     {
+      "head": "15 MIN:",
+      "hi": "CALM",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "sit",
+       "x": 0.5,
+       "mood": "bored"
+      },
+      "bg": "toon_waitingroom",
+      "on": "calm",
+      "time_of_day": "night"
+     },
+     {
+      "head": "20 MIN:",
+      "hi": "PACING",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "walk",
+       "x": 0.5,
+       "mood": "scared",
+       "path": [
+        [
+         0.2,
+         -1.0
+        ],
+        [
+         0.8,
+         -1.0
+        ]
+       ]
+      },
+      "bg": "toon_waitingroom",
+      "on": "pacing",
+      "time_of_day": "night"
+     },
+     {
+      "head": "25 MIN:",
+      "hi": "TICKET MACHINE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "scream",
+       "x": 0.5,
+       "mood": "angry"
+      },
+      "bg": "toon_waitingroom",
+      "on": "rip",
+      "time_of_day": "night",
+      "fx": "boom"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s11",
+   "narration": "The scientist explains: the teal drains your fight, but only for fifteen minutes.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_lab",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE SCIENTIST:",
+      "hi": "EXPLAINS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "x": 0.28,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "pose": "talk",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "bg": "toon_lab",
+      "on": "explains"
+     },
+     {
+      "head": "TEAL:",
+      "hi": "DRAINS FIGHT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "facepalm",
+        "x": 0.28,
+        "mood": "bored"
+       },
+       {
+        "type": "mascot",
+        "who": "doctor",
+        "pose": "point",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "bg": "toon_lab",
+      "on": "drains"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s12",
+   "narration": "Now the giant guy knits scarves in line. Past fifteen minutes, it does the opposite. So every DMV has a sign: fifteen minutes max, and that's exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_dmvtest",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE GIANT:",
+      "hi": "KNITTING",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "clap",
+        "x": 0.28,
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "sit",
+        "x": 0.72,
+        "mood": "happy"
+       }
+      ],
+      "bg": "toon_dmvtest",
+      "on": "knits"
+     },
+     {
+      "head": "MEANWHILE:",
+      "hi": "SCARVES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "clap",
+        "x": 0.28,
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "sit",
+        "x": 0.72,
+        "mood": "happy"
+       }
+      ],
+      "bg": "toon_dmvtest",
+      "on": "scarves"
+     },
+     {
+      "head": "PAST 15:",
+      "hi": "THE OPPOSITE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "scream",
+        "x": 0.28,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "scream",
+        "x": 0.72,
+        "mood": "angry"
+       }
+      ],
+      "bg": "toon_dmvtest",
+      "on": "opposite",
+      "fx": "boom"
+     },
+     {
+      "head": "EVERY DMV:",
+      "hi": "HAS A SIGN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "x": 0.5,
+       "mood": "smug"
+      },
+      "bg": "toon_dmvtest",
+      "on": "every"
+     },
+     {
+      "head": "THE SIGN:",
+      "hi": "15 MIN MAX",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "point",
+       "x": 0.5,
+       "mood": "smug"
+      },
+      "bg": "toon_dmvtest",
+      "on": "sign",
+      "stamp": "15 MAX"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "POV: You Got Trapped In The Teal DMV",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "upgrades": [
+  "impact_particles"
+ ]
+}
