@@ -22,12 +22,12 @@ on:
         description: "commit aprobado (lo pone launch_render.sh): se renderiza EXACTAMENTE ese código"
         required: true
 
+env:
+  GH_TOKEN_AVISO: ${{ github.token }}
 defaults:
   run:
     working-directory: motor
 
-env:
-  GH_TOKEN_AVISO: ${{ github.token }}
 permissions:
   contents: write
   issues: write
@@ -59,15 +59,12 @@ jobs:
       tests: false   # las pruebas van en el job «pruebas», a la vez y en otra máquina: el render no espera 2,5–5 min
     secrets: inherit
 
-  # 20-12-2026 (Luis: «el render tarda demasiado»): las MISMAS pruebas del motor, en paralelo y con el mismo commit.
-  # Si fallan no se publica nada (gate las necesita) y llega el aviso.
+  # 20-12-2026 (Luis: «el render tarda demasiado»): las MISMAS pruebas del motor que antes iban delante del render, ahora en paralelo
+  # en otra máquina con el mismo commit. Si fallan no se publica nada (gate las necesita) y llega el aviso.
   pruebas:
     needs: check
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: motor
     steps:
       - uses: actions/checkout@v4
         with:
@@ -77,8 +74,8 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: |
-            motor/cutaway/requirements.txt
-            motor/cutaway/requirements-align.txt
+            cutaway/requirements.txt
+            cutaway/requirements-align.txt
       - name: FFmpeg
         run: |
           sudo rm -f /var/lib/man-db/auto-update
@@ -88,7 +85,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ env.pythonLocation }}
-          key: pyenv-${{ runner.os }}-${{ env.pythonLocation }}-${{ hashFiles('motor/cutaway/requirements.txt', 'motor/cutaway/requirements-align.txt') }}
+          key: pyenv-${{ runner.os }}-${{ env.pythonLocation }}-${{ hashFiles('cutaway/requirements.txt', 'cutaway/requirements-align.txt') }}
       - name: Dependencias Python
         if: steps.pycache.outputs.cache-hit != 'true'
         run: |
@@ -98,9 +95,9 @@ jobs:
         with:
           node-version: "20"
           cache: npm
-          cache-dependency-path: motor/cutaway/render/package-lock.json
+          cache-dependency-path: cutaway/render/package-lock.json
       - name: Dependencias del render
-        working-directory: motor/cutaway/render
+        working-directory: cutaway/render
         run: npm ci --no-audit --no-fund
       - name: Pruebas del motor
         run: python -m pytest cutaway/tests -q
@@ -190,7 +187,7 @@ jobs:
             git pull -q --rebase origin main
             python publisher/auto_produce.py record --episode "$EP" --manifest /tmp/manifest.json --published /tmp/published.json \
               --slot "${{ inputs.slot }}" --render-run "${{ github.run_id }}" --publish-run "${{ github.run_id }}" --mode "${{ needs.gate.outputs.mode }}"
-            git add episodes/_produced.json
+            git add episodes/_produced.json episodes/_buffer_channels.json 2>/dev/null
             git diff --cached --quiet && break
             git commit -qm "programado: $ID (${{ inputs.slot }}, producción automática)"
             git push -q origin HEAD:main && break

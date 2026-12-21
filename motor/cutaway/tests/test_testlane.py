@@ -20,6 +20,7 @@ def _sin_tendencias_reales(monkeypatch):
     monkeypatch.setattr(trends, "recent", lambda *a, **k: [])
     from cutaway.engine import testlane as _T
     monkeypatch.setattr(_T, "SERIE_DIR", Path("/nonexistent-serie"))
+    monkeypatch.setattr(_T, "TEST_WRITER", "free")   # este archivo prueba el camino antiguo (IAs gratuitas); el de Claude: test_testlane_claude.py
 
 
 def _now(h, m=0, d=15):
@@ -81,11 +82,11 @@ def test_pick_idea_skips_used(monkeypatch, tmp_path):
 def test_buffer_room_with_reserve(monkeypatch):
     monkeypatch.setattr(T, "channel", lambda: {"humor": {"buffer_limit": 10}})
     seq = iter([6, 5])
-    monkeypatch.setattr(T, "buffer_scheduled", lambda key: next(seq))
+    monkeypatch.setattr(T, "registry_scheduled", lambda *a: next(seq))
     monkeypatch.setattr(T._time, "sleep", lambda s: None)
     ok, msg = T.wait_room(datetime.now(MAD) + timedelta(hours=2), key="k")
     assert ok and "5 programadas" in msg                    # 6 + 2 + 3 > 10 → espera; 5 + 2 + 3 = 10 → sí
-    monkeypatch.setattr(T, "buffer_scheduled", lambda key: 9)
+    monkeypatch.setattr(T, "registry_scheduled", lambda *a: 9)
     ok, msg = T.wait_room(datetime.now(MAD) - T.LATE, key="k")
     assert not ok and "lleno" in msg
     assert not T.wait_room(datetime.now(MAD), key="")[0]   # sin clave no se programa
@@ -238,3 +239,17 @@ def test_pick_idea_serie_first(monkeypatch, tmp_path):
     monkeypatch.setattr(T, "nave_dir", lambda: tmp_path)
     monkeypatch.setattr(T, "_used", lambda: (set(), set()))
     assert T.pick_idea({"humor": {}})["key"] == "serie/a.json#0"
+
+
+def test_registry_scheduled_counts_only_pending_buffer_posts(monkeypatch, tmp_path):
+    """Sin llamar a Buffer: una por red de cada «scheduled» que aún no salió; YouTube directo y lo ya pasado no cuentan."""
+    now = datetime(2026, 12, 21, 12, 0, tzinfo=T.timezone.utc)
+    eps = [
+        {"id": "a", "status": "scheduled", "published": {"networks": ["instagram", "tiktok", "youtube"], "youtube_via": "buffer", "due_at": "2026-12-21T18:00:00.000Z"}},
+        {"id": "b", "status": "scheduled", "published": {"networks": ["instagram", "tiktok", "youtube"], "youtube_via": "direct", "due_at": "2026-12-21T20:00:00.000Z"}},
+        {"id": "c", "status": "scheduled", "published": {"networks": ["instagram", "tiktok"], "due_at": "2026-12-21T09:00:00.000Z"}},
+        {"id": "d", "status": "published", "published": {"networks": ["instagram"], "due_at": "2026-12-21T23:00:00.000Z"}},
+    ]
+    (tmp_path / "_produced.json").write_text(json.dumps({"episodes": eps}))
+    monkeypatch.setattr(T, "EP_DIR", tmp_path)
+    assert T.registry_scheduled(now) == 3 + 2

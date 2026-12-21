@@ -4,7 +4,12 @@ nuevos («somos muy repetitivos así nunca vamos a dar con la tecla»). Las idea
 - Horario (encargo de Luis, 14-12-2026): 13:00, 15:00 y 17:00 de Madrid en los dos canales (channel.json → humor.test_slots).
   Los crons de GitHub llegan tarde: cada hueco se empieza a producir hasta 2 h 50 min antes; si aun así llega tarde, sale en
   cuanto esté (solo esa prueba), hasta 1 h 40 min después de su hora.
-- Idea: una premisa o un borrador de la sala de guionistas de la nave (guiones/propuestos/<canal>/) que no se haya usado; si no
+- GUION (Luis, 21-12-2026: «a partir de ahora los guiones los generas tú; las IAs gratis no hacen buenos guiones»): los escribe
+  CLAUDE. Su tarea diaria deja los guiones en episodes/cola/<AAAA-MM-DD>-<slug>.json ({"episode": {...}, "release": {...}}) y cada
+  hueco coge el más antiguo (cola). Si el vídeo se rechaza, se coge el siguiente de la cola (por eso Claude deja uno de reserva).
+  Sin guion de Claude NO hay prueba (se avisa): las IAs gratuitas ya no escriben guiones (TEST_WRITER; lo de abajo solo queda
+  para un canal que ponga humor.test_writer = "free").
+- Idea (solo con test_writer "free"): una premisa o un borrador de la sala de guionistas de la nave (guiones/propuestos/<canal>/) que no se haya usado; si no
   queda ninguna, la IA propone una. Guion con las IAs gratuitas de nave/bots/ia.py (cadena Gemini, Groq…), con los escenarios YA
   construidos y un experimento en modo exploración. El validador del motor lo filtra; hasta 7 intentos con los errores por ronda y
   4 rondas por hueco.
@@ -17,7 +22,10 @@ nuevos («somos muy repetitivos así nunca vamos a dar con la tecla»). Las idea
 Uso:
   python -m cutaway.engine.testlane slots [AAAA-MM-DD]     horario de pruebas de ese día (hora de Madrid)
   python -m cutaway.engine.testlane due                    ¿toca producir ahora? (hueco en la ventana y sin producir)
-  python -m cutaway.engine.testlane write <ISO del slot>   escribe el episodio y su ficha (episodes/, lane "test")
+  python -m cutaway.engine.testlane write <ISO del slot>   saca de la cola el guion de Claude y deja el episodio y su ficha (episodes/, lane "test")
+  python -m cutaway.engine.testlane queue                  guiones de Claude en cola
+  python -m cutaway.engine.testlane next                   siguiente hueco de hoy sin episodio (cadena: se renderiza ya y sale a su hora)
+  python -m cutaway.engine.testlane queue-check <archivo> [--out <episodio.json>]   los mismos filtros que pasará al salir de la cola
   python -m cutaway.engine.testlane review <id> <contact.jpg>  revisión visual (sale 1 si hay algo roto)
   python -m cutaway.engine.testlane gate <id> <manifest> <contact.jpg> <ISO del slot>  QA + revisión + sitio en Buffer + modo
 """
@@ -50,6 +58,9 @@ RETRY_NEEDS = timedelta(minutes=40)        # un arreglo (guion + render + revisi
 BUFFER_LIMIT = 10                          # Buffer gratis: publicaciones programadas a la vez
 BUFFER_RESERVE = 3                         # sitio que se deja libre para un vídeo de verdad (3 redes)
 IDEA_DIRS = ["mayday-atlas-humor"]         # canal sin humor.ideas_dirs: las de Earl
+TEST_WRITER = "claude"                     # Luis, 21-12-2026: los guiones los escribe Claude; "free" = IAs gratuitas (ya no se usa)
+LAST_CALL = timedelta(minutes=75)          # sin guion en la cola no se da el hueco por perdido hasta 75 min antes de su hora
+NO_SCRIPT = "no hay guion de Claude en la cola (episodes/cola/)"
 
 
 def channel() -> dict:
@@ -70,6 +81,24 @@ def main_slots(d: date, ch: dict | None = None) -> list[datetime]:
 def slots(d: date, ch: dict | None = None) -> list[datetime]:
     """Huecos de prueba del día d (channel.json → humor.test_slots; por defecto 13:00, 15:00 y 17:00 de Madrid)."""
     return [_at(d, s) for s in ((ch or channel()).get("humor") or {}).get("test_slots") or TEST_SLOTS]
+
+
+def writer(ch: dict | None = None) -> str:
+    """Quién escribe los guiones de prueba: "claude" (norma de Luis desde el 21-12-2026) o "free" (IAs gratuitas)."""
+    try:
+        return ((ch or channel()).get("humor") or {}).get("test_writer") or TEST_WRITER
+    except (OSError, ValueError):
+        return TEST_WRITER
+
+
+def queue_dir() -> Path:
+    """episodes/cola/: guiones de prueba de Claude esperando hueco (un archivo por guion: {"episode": {...}, "release": {...}})."""
+    return EP_DIR / "cola"
+
+
+def queue() -> list[Path]:
+    """Guiones de Claude en cola, el más antiguo primero (el nombre empieza por la fecha en que se escribió)."""
+    return sorted(queue_dir().glob("*.json")) if queue_dir().is_dir() else []
 
 
 def _state() -> dict:
@@ -111,11 +140,30 @@ def due(now: datetime | None = None) -> datetime | None:
     now = (now or datetime.now(timezone.utc)).astimezone(MADRID)
     st = _state()
     done, rounds, fails = produced_slots(), st.get("rounds", {}), st.get("fails", {})
+    claude, waiting = writer() == "claude", bool(queue())
     for d in (now.date() - timedelta(days=1), now.date()):
         for s in slots(d):
             k = s.isoformat()
             if -LATE <= s - now <= LEAD and k not in done and rounds.get(k, 0) < MAX_ROUNDS and len(fails.get(k, [])) < MAX_RENDERS:
+                if claude and not waiting and s - now > LAST_CALL:
+                    continue   # Claude aún no ha dejado el guion: se espera (solo se avisa si falta poco y sigue sin haberlo)
                 return s
+    return None
+
+
+def next_slot(now: datetime | None = None) -> datetime | None:
+    """Cadena del día (Luis, 21-12-2026: «que lo cree todo y lo publique a las horas que hagan falta»): con guiones de Claude en la
+    cola, el siguiente hueco de HOY que aún no tiene episodio, sin esperar a la ventana de 2 h 50 min: se renderiza ya y Buffer lo
+    publica a su hora. Así las pruebas no dependen del reloj de GitHub ni de una tarea de Claude cada hora. None si no queda nada."""
+    now = (now or datetime.now(timezone.utc)).astimezone(MADRID)
+    if writer() != "claude" or not queue():
+        return None
+    st = _state()
+    done, rounds, fails = produced_slots(), st.get("rounds", {}), st.get("fails", {})
+    for s in slots(now.date()):
+        k = s.isoformat()
+        if s - now >= -LATE and k not in done and rounds.get(k, 0) < MAX_ROUNDS and len(fails.get(k, [])) < MAX_RENDERS:
+            return s
     return None
 
 
@@ -606,6 +654,8 @@ def fail(slot: datetime, episode: str, why: str, now: datetime | None = None) ->
     if not any(x["episode"] == episode for x in lst):
         lst.append({"episode": episode, "why": why[:600]})
     _save_state(st)
+    if writer() == "claude" and not queue():
+        return {"action": "none", "giveup": True}   # sin guion de reserva de Claude no hay con qué repetir el hueco
     if len(lst) < MAX_RENDERS and time_left:
         return {"action": "rewrite", "giveup": False}
     return {"action": "none", "giveup": True}
@@ -636,7 +686,60 @@ def fix_prompt(slot: datetime, plan: dict, fx: dict, errors: list[str] | None = 
     return base
 
 
+def _prepare(out: dict, slot: datetime) -> tuple[dict, dict, list[str]]:
+    """Un guion de la cola listo para su hueco: campos del carril, arreglos mecánicos (hashtags que tocan, normas de cámara) y los
+    mismos filtros que cualquier episodio. El experimento ("exp") es el que eligió Claude al escribirlo."""
+    ep, rel = out["episode"], out["release"]
+    if not isinstance(ep, dict) or not isinstance(rel, dict) or not isinstance(ep.get("scenes"), list):
+        raise ValueError("se esperan episode, release y una lista de escenas")
+    ep["lane"], ep["test_slot"], ep["prueba"] = "test", slot.isoformat(), True
+    if not str(ep.get("written_by") or "").startswith("claude"):
+        ep["written_by"] = "claude"
+    eid = str(ep.get("episode_id") or "")
+    if re.fullmatch(r"20\d\d-\d\d-\d\d-[a-z0-9-]+-01-en", eid):   # el id lleva el día en que sale, no el día en que se escribió
+        eid = slot.date().isoformat() + eid[10:]
+    n = 2
+    while not re.fullmatch(r"20\d\d-\d\d-\d\d-[a-z0-9-]+-01-en", eid) or (EP_DIR / f"{eid}.json").exists():
+        base = re.sub(r"(-\d+)?-01-en$", "", eid) if re.fullmatch(r"20\d\d-\d\d-\d\d-[a-z0-9-]+-01-en", eid) else f"{slot.date().isoformat()}-test-{slot.strftime('%H%M')}"
+        eid = f"{base}-{n}-01-en"; n += 1
+    ep["episode_id"] = eid
+    autofix(ep, rel)
+    return ep, rel, check(ep, rel)
+
+
+def take_queued(slot: datetime, fx: dict | None = None) -> Path | None:
+    """El guion de Claude más antiguo de la cola pasa a ser el episodio de este hueco. Uno que ya no pasa los filtros (el motor
+    cambió desde que se escribió) se aparta a cola/rechazados/ con sus errores y se prueba el siguiente. None si no queda ninguno."""
+    for f in queue():
+        try:
+            ep, rel, errors = _prepare(json.loads(f.read_text(encoding="utf-8")), slot)
+        except (ValueError, KeyError, TypeError, AttributeError, IndexError) as e:
+            ep, rel, errors = {}, {}, [f"JSON no válido: {e}"]
+        if errors:
+            print(f"cola: {f.name} no pasa los filtros ({len(errors)} errores)", *errors[:8], sep="\n  ")
+            bad = queue_dir() / "rechazados"
+            bad.mkdir(parents=True, exist_ok=True)
+            f.rename(bad / f.name)
+            (bad / f"{f.stem}.errores.txt").write_text("\n".join(errors[:60]) + "\n", encoding="utf-8")
+            continue
+        if fx:
+            ep["replaces"] = fx["episode"]   # el vídeo anterior de este hueco se rechazó: sale otro guion de Claude
+        p = EP_DIR / f"{ep['episode_id']}.json"
+        p.write_text(json.dumps(ep, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        (EP_DIR / "releases").mkdir(exist_ok=True)
+        (EP_DIR / "releases" / f"{ep['episode_id']}.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        f.unlink()
+        print(f"cola: {f.name} → {p.name} (guion de Claude; quedan {len(queue())} en cola)")
+        return p
+    return None
+
+
 def write(slot: datetime) -> Path:
+    if writer() == "claude":   # Luis, 21-12-2026: los guiones los escribe Claude; las IAs gratuitas ya no
+        p = take_queued(slot, _last_fail(slot))
+        if p:
+            return p
+        raise SystemExit(NO_SCRIPT)
     from . import experiments
     plan = experiments.plan(seed=slot.isoformat(), lane="test")
     B = experiments.bank()
@@ -754,6 +857,30 @@ def buffer_scheduled(key: str) -> int:
     return n
 
 
+def registry_scheduled(now: datetime | None = None) -> int:
+    """Publicaciones de Buffer que siguen pendientes de salir, contadas desde NUESTRO registro (`_produced.json`), sin preguntar a Buffer
+    (21-12-2026, Luis: «Buffer solo para subir los vídeos»: cada cuenta de cada pasada gastaba cupo de la API y lo agotó).
+    Cuenta una por red (YouTube directo no ocupa sitio en Buffer) de cada episodio «scheduled» cuya hora aún no llegó."""
+    now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    prod = json.loads((EP_DIR / "_produced.json").read_text(encoding="utf-8")).get("episodes") or []
+    n = 0
+    for e in prod:
+        pub = e.get("published") if isinstance(e.get("published"), dict) else {}
+        if e.get("status") != "scheduled" or not pub.get("networks"):
+            continue
+        due = pub.get("due_at") or e.get("scheduled_at")
+        try:
+            t = datetime.fromisoformat(str(due).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=MADRID)
+        if t.astimezone(timezone.utc) < now:
+            continue   # su hora ya pasó: ya no ocupa sitio
+        n += sum(1 for net in pub["networks"] if not (net == "youtube" and pub.get("youtube_via") == "direct"))
+    return n
+
+
 def wait_room(slot: datetime, need: int = 2, key: str | None = None, poll: int = 300) -> tuple[bool, str]:
     """Espera (como mucho hasta que el hueco caduque) a que el Buffer gratis tenga sitio para la prueba y la reserva."""
     key = (key or os.environ.get("BUFFER_API_KEY", "")).strip()   # el secreto puede traer un salto de línea al final
@@ -762,9 +889,9 @@ def wait_room(slot: datetime, need: int = 2, key: str | None = None, poll: int =
         return False, "falta el secreto BUFFER_API_KEY"
     while True:
         try:
-            n = buffer_scheduled(key)
+            n = registry_scheduled()
         except Exception as e:   # noqa: BLE001  (sin poder contar no se programa: el límite manda)
-            return False, f"no se pudo contar lo programado en Buffer: {e}"
+            return False, f"no se pudo contar lo programado: {e}"
         if n + need + BUFFER_RESERVE <= limit:
             return True, f"Buffer: {n} programadas + {need} de la prueba (límite {limit}, reserva {BUFFER_RESERVE})"
         if datetime.now(MADRID) + timedelta(seconds=poll) > slot + LATE:
@@ -808,6 +935,9 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("due")
     sub.add_parser("idea")
     w = sub.add_parser("write"); w.add_argument("slot")
+    sub.add_parser("queue")
+    sub.add_parser("next")
+    qc = sub.add_parser("queue-check"); qc.add_argument("file"); qc.add_argument("--out")
     r = sub.add_parser("review"); r.add_argument("episode"); r.add_argument("contact")
     fl = sub.add_parser("fail"); fl.add_argument("slot"); fl.add_argument("episode"); fl.add_argument("why")
     g = sub.add_parser("gate"); g.add_argument("episode"); g.add_argument("manifest"); g.add_argument("contact"); g.add_argument("slot")
@@ -831,11 +961,18 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(pick_idea(), ensure_ascii=False, indent=1))
     elif a.cmd == "write":
         slot = datetime.fromisoformat(a.slot)
+        if writer() == "claude" and slot.isoformat() in produced_slots():
+            # el reloj de GitHub y la tarea que lanza las pruebas pueden pedir el mismo hueco dos veces: no se gasta otro guion de la cola
+            print("este hueco ya tiene su episodio de prueba: no se saca otro guion de la cola")
+            put(episode="", failed="false", giveup="false", msg="", busy="false")
+            return 0
         try:
             p = write(slot)
         except SystemExit as e:   # ronda fallida: se apunta y el siguiente cron lo reintenta (hasta MAX_ROUNDS)
             st = _state()
             n = st.setdefault("rounds", {}).get(slot.isoformat(), 0) + 1
+            if str(e.code) == NO_SCRIPT:
+                n = MAX_ROUNDS   # repetir no escribe ningún guion: se avisa una vez y el hueco no se vuelve a intentar solo
             st["rounds"][slot.isoformat()] = n
             _save_state(st)
             why = _short_ai_errors(str(e.code))
@@ -843,6 +980,24 @@ def main(argv: list[str] | None = None) -> int:
                 busy=str(_ai_busy(str(e.code))).lower())
             return 0
         put(episode=p.relative_to(ROOT).as_posix(), failed="false", giveup="false", msg="")
+    elif a.cmd == "next":
+        s_ = next_slot() if main_voice_ok() else None
+        put(slot=s_.isoformat() if s_ else "", hhmm=f"{s_:%H:%M}" if s_ else "")
+    elif a.cmd == "queue":
+        q = queue()
+        print(f"{len(q)} guiones de Claude en cola" + (":" if q else ""), *[f"  {f.name}" for f in q], sep="\n")
+        put(queued=len(q))
+    elif a.cmd == "queue-check":
+        d = datetime.now(MADRID).date()
+        nxt = next((s_ for s_ in slots(d) + slots(d + timedelta(days=1)) if s_ > datetime.now(MADRID)), slots(d + timedelta(days=1))[0])
+        try:
+            ep, rel, errs = _prepare(json.loads(Path(a.file).read_text(encoding="utf-8")), nxt)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError) as e:
+            ep, errs = {}, [f"JSON no válido: {e}"]
+        print("guion de cola:", "OK" if not errs else f"{len(errs)} errores", *errs[:40], sep="\n  ")
+        if a.out and ep:
+            Path(a.out).write_text(json.dumps(ep, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        return 1 if errs else 0
     elif a.cmd == "review":
         ok, probs = review(a.episode, Path(a.contact))
         print("revisión visual:", "OK" if ok else "NO", *probs, sep="\n  ")

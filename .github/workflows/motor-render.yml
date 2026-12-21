@@ -31,14 +31,14 @@ on:
       key:   # "pruebas": voz con la clave de Gemini de las pruebas (otra cuota): las pruebas nunca gastan la voz de los vídeos de verdad
         type: string
         default: ""
-      tests:   # 20-12-2026: motor-auto-produce pasa false y corre las MISMAS pruebas en otra máquina a la vez
+      tests:   # 20-12-2026: auto-produce pasa false y corre las MISMAS pruebas en otra máquina a la vez (antes 2,5–5 min antes del render)
         type: boolean
         default: true
 
 permissions:
   contents: write
 
-concurrency:   # 20-12-2026: uno por episodio (antes todos en fila: una producción esperaba a otra; y una 3.ª cancelaba la 2.ª en espera)
+concurrency:   # 20-12-2026: uno por episodio (antes todos en fila: una producción esperó 10 min a otra; y una 3.ª cancelaba la 2.ª en espera)
   group: motor-render-${{ inputs.episode || github.run_id }}
   cancel-in-progress: false
 

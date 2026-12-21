@@ -59,7 +59,7 @@ jobs:
         run: |
           ID="$(basename "${{ inputs.episode }}" .json)"
           mkdir -p /tmp/ep
-          # 20-12-2026: solo los 2 archivos por la API (antes se bajaba la rama renders entera). Si falla, como antes.
+          # 20-12-2026: solo los 2 archivos por la API (antes se bajaba la rama renders entera, >1 GB: 100–140 s). Si falla, como antes.
           raw() { gh api "repos/${{ github.repository }}/contents/cutaway_out/$ID/$1?ref=renders" -H "Accept: application/vnd.github.raw" > "/tmp/ep/$1"; }
           if ! { raw final.mp4 && raw manifest.json && [ -s /tmp/ep/final.mp4 ] && python3 -c "import json;json.load(open('/tmp/ep/manifest.json'))"; }; then
             echo "::warning::la API no dio el render: se baja la rama renders"
@@ -90,7 +90,7 @@ jobs:
           ID="$(basename "${{ inputs.episode }}" .json)"
           [ -f /tmp/ep/published.json ] || exit 0
           git config user.name "motor-bot"; git config user.email "actions@users.noreply.github.com"
-          git fetch -q origin renders --depth=1   # 21-12-2026: con la descarga por API no se traía la rama y este paso fallaba tras publicar
+          git fetch -q origin renders --depth=1   # 21-12-2026: con la descarga por API no se había traído la rama y este paso fallaba DESPUÉS de publicar (el registro creía que no salió)
           git checkout -q -B renders origin/renders
           mkdir -p "cutaway_out/$ID"
           # reintento de una sola red: conserva en published.json lo que ya publicaron las otras

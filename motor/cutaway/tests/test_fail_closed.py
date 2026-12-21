@@ -46,6 +46,7 @@ def test_malformed_script_reaches_the_correction_round(tmp_path, monkeypatch):
     monkeypatch.setattr(t, "EP_DIR", tmp_path)
     monkeypatch.setattr(t, "pick_idea", lambda: None)
     monkeypatch.setattr(t, "MAX_TRIES", 2)
+    monkeypatch.setattr(t, "TEST_WRITER", "free")   # camino antiguo (IAs gratuitas); desde el 21-12-2026 escribe Claude (cola)
     with pytest.raises(SystemExit, match="2 intentos"):
         t.write(datetime.fromisoformat("2026-12-19T13:00:00+01:00"))
     assert "lista de escenas" in answers[1]

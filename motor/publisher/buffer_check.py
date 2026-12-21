@@ -17,6 +17,26 @@ GET_CHANNELS = (
     '{ id name displayName service isQueuePaused } }'
 )
 REQUIRED = {"youtube", "instagram", "tiktok"}
+# 21-12-2026 (Luis: «Buffer solo debería usarse para subir los vídeos»): los ids de los canales no cambian; se guardan en el repo
+# (solo ids, ninguna clave) y se piden a Buffer una única vez. Para forzar otra consulta, borrar el archivo.
+CHANNELS_CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "episodes", "_buffer_channels.json")
+
+
+def cached_channel_ids():
+    try:
+        with open(CHANNELS_CACHE, encoding="utf-8") as f:
+            ids = json.load(f)
+    except (OSError, ValueError):
+        return None
+    if isinstance(ids, dict) and set(ids) == REQUIRED and all(isinstance(v, str) and v for v in ids.values()):
+        return ids
+    return None
+
+
+def save_channel_ids(ids):
+    with open(CHANNELS_CACHE, "w", encoding="utf-8") as f:
+        json.dump(ids, f, indent=1)
+        f.write("\n")
 
 
 def graphql(query, api_key):

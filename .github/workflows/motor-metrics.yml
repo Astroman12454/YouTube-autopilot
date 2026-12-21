@@ -43,7 +43,12 @@ jobs:
           YT_OAUTH_CLIENT_SECRET: ${{ secrets.YT_OAUTH_CLIENT_SECRET }}
           YT_OAUTH_REFRESH_TOKEN: ${{ secrets.YT_OAUTH_REFRESH_TOKEN }}
         run: |
-          python3 publisher/buffer_post_metrics.py /tmp/pub | tail -n 40
+          # 21-12-2026: Buffer refresca las cifras una vez al día y su API tiene cupo mensual: solo por la mañana y solo los últimos 2 días
+          if [ "$(date -u +%H)" -lt 12 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python3 publisher/buffer_post_metrics.py /tmp/pub | tail -n 40
+          else
+            echo "{}" > metrics.json; echo "Buffer: sin consulta en la pasada de la tarde (cupo de API)"
+          fi
           python3 publisher/metrics_to_performance.py metrics.json /tmp/pub episodes/_performance.json
           python3 -m cutaway.engine.experiments report || true
           python3 -m cutaway.engine.retention || true   # retención segundo a segundo (necesita yt-analytics.readonly)

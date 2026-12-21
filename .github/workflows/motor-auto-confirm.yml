@@ -8,12 +8,12 @@ on:
     - cron: "50 19 * * *"
   workflow_dispatch:
 
+env:
+  GH_TOKEN_AVISO: ${{ github.token }}
 defaults:
   run:
     working-directory: motor
 
-env:
-  GH_TOKEN_AVISO: ${{ github.token }}
 permissions:
   contents: write
   issues: write
@@ -45,12 +45,17 @@ jobs:
           git config user.name "motor-bot"; git config user.email "actions@users.noreply.github.com"
           for ID in ${{ steps.due.outputs.list }}; do
             gh api "repos/$R/contents/cutaway_out/$ID/published.json?ref=renders" -H "Accept: application/vnd.github.raw" > /tmp/pub.json || continue
+            # 21-12-2026: solo se pregunta por las redes que aún no se han confirmado (el cupo de la API de Buffer es limitado)
+            export NETS="$(python publisher/auto_produce.py pending "$ID" | sed -n 's/^nets=//p')"
             python3 - /tmp/pub.json /tmp/st.json <<'PY'
           import json, os, sys
           sys.path.insert(0, "publisher")
           from buffer_post_status import status
           pub = json.load(open(sys.argv[1])); key = os.environ["BUFFER_API_KEY"].strip(); out = {}
+          nets = os.environ.get("NETS", "").split()
           for net, p in (pub.get("posts") or {}).items():
+              if nets and net not in nets:
+                  continue
               # subida directa a YouTube (19-12-2026): post_id es el id del vídeo, no de Buffer; antes se preguntaba a Buffer → «fallo»
               direct = p.get("via") == "direct"
               out[net] = (status(p["post_id"], key) or {}) if p.get("post_id") and not direct else {"via": p.get("via") or "direct", "externalLink": p.get("url") or (f"https://youtube.com/shorts/{p['post_id']}" if direct and p.get("post_id") else None)}
@@ -64,11 +69,14 @@ jobs:
               git diff --cached --quiet && break
               git commit -qm "estado de salida: $ID"
               git push -q origin HEAD:main && break
+              if [ "$i" = 5 ]; then echo "::error::No se guardó el estado de salida de $ID (se reintenta en la siguiente pasada)"; exit 1; fi
               git reset -q --hard HEAD~1; sleep $((i * 7))
             done
             if grep -q "sent=true" /tmp/c.txt; then
               LINKS=$(python3 -c "import json;print(' '.join(f'{n}: {s.get(\"externalLink\")}' for n,s in json.load(open('/tmp/st.json')).items()))")
               python publisher/auto_produce.py notify "publicado $ID" "$LINKS"
+            elif grep -q "gaveup=true" /tmp/c.txt; then
+              python publisher/auto_produce.py notify "No se pudo confirmar la salida de $ID" "Buffer no la dio por enviada tras 3 comprobaciones; revísala a mano (buffer-post-status.yml)."
             elif grep -q "failed=true" /tmp/c.txt; then
               python publisher/auto_produce.py notify "FALLÓ la salida de $ID" "$(head -c 600 /tmp/st.json)"
             fi

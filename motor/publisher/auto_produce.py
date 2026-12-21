@@ -88,7 +88,22 @@ def record(ep_id: str, manifest: dict, published: dict, slot: str, render_run: s
     except (OSError, ValueError):
         pass
     _save(d)
+    ch = published.get("buffer_channels")
+    if isinstance(ch, dict) and ch:   # ids de los canales de Buffer: se guardan una vez (publisher/buffer_check.cached_channel_ids)
+        f = ROOT / "episodes" / "_buffer_channels.json"
+        f.write_text(json.dumps(ch, indent=1) + "\n", encoding="utf-8")
     return e
+
+
+CONFIRM_TRIES = 3   # 21-12-2026: antes se preguntaba a Buffer cada 30 min durante 2 días por cada episodio que no acababa de salir
+
+
+def pending_networks(ep_id: str) -> list[str]:
+    """Redes de este episodio que aún no están confirmadas (así no se vuelve a preguntar por las que ya salieron)."""
+    e = next((x for x in _load()["episodes"] if x.get("id") == ep_id), {}) or {}
+    pub = e.get("published") if isinstance(e.get("published"), dict) else {}
+    sc = pub.get("status_check") or {}
+    return [n for n in (pub.get("networks") or []) if str(sc.get(n) or "").lower() not in ("sent", "direct")]
 
 
 def confirm(ep_id: str, statuses: dict[str, dict]) -> tuple[bool, dict]:
@@ -96,10 +111,13 @@ def confirm(ep_id: str, statuses: dict[str, dict]) -> tuple[bool, dict]:
     d = _load()
     e = _entry(d, ep_id)
     links = {n: s.get("externalLink") for n, s in statuses.items() if s.get("externalLink")}
-    sent = all((s.get("status") or "").lower() == "sent" or s.get("via") == "direct" for s in statuses.values())
     if not isinstance(e.get("published"), dict):
         e["published"] = {}
-    e["published"]["status_check"] = {n: s.get("status") or s.get("via") for n, s in statuses.items()}
+    sc = dict(e["published"].get("status_check") or {})
+    sc.update({n: s.get("status") or s.get("via") for n, s in statuses.items()})
+    e["published"]["status_check"] = sc
+    e["published"]["confirm_tries"] = int(e["published"].get("confirm_tries") or 0) + 1
+    sent = bool(sc) and all(str(v or "").lower() in ("sent", "direct") for v in sc.values())
     if links:
         e["published"]["links"] = links
     failed = [n for n, s in statuses.items() if (s.get("status") or "").lower() in ("error", "failed") or s.get("query_error")]
@@ -122,6 +140,8 @@ def due_unconfirmed(now: datetime | None = None) -> list[str]:
         due = due or e.get("scheduled_at")   # 19-12-2026: entradas escritas a mano sin due_at no se confirmaban nunca
         if e.get("status") != "scheduled" or not due:
             continue
+        if isinstance(pub, dict) and int(pub.get("confirm_tries") or 0) >= CONFIRM_TRIES:
+            continue   # ya se preguntó 3 veces: no se sigue gastando cupo de Buffer; se revisa a mano
         t = datetime.fromisoformat(due.replace("Z", "+00:00"))
         if timedelta(minutes=10) <= now - t <= timedelta(days=2):
             out.append(e["id"])
@@ -174,6 +194,7 @@ def main(argv: list[str] | None = None) -> int:
         r.add_argument("--" + a.replace("_", "-"), dest=a, required=True)
     c = sub.add_parser("confirm"); c.add_argument("episode"); c.add_argument("statuses", help="json red → estado de Buffer")
     sub.add_parser("due")
+    pn = sub.add_parser("pending"); pn.add_argument("episode")
     n = sub.add_parser("notify"); n.add_argument("title"); n.add_argument("text"); n.add_argument("--url", default="")
     a = ap.parse_args(argv)
     out = os.environ.get("GITHUB_OUTPUT")
@@ -198,7 +219,11 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(e, ensure_ascii=False)[:400])
     elif a.cmd == "confirm":
         sent, e = confirm(a.episode, json.loads(Path(a.statuses).read_text()))
-        put(sent=str(sent).lower(), failed=str(e.get("status") == "publish_failed").lower())
+        tries = int((e.get("published") or {}).get("confirm_tries") or 0)
+        put(sent=str(sent).lower(), failed=str(e.get("status") == "publish_failed").lower(),
+            gaveup=str(not sent and e.get("status") == "scheduled" and tries >= CONFIRM_TRIES).lower())
+    elif a.cmd == "pending":
+        put(nets=" ".join(pending_networks(a.episode)))
     elif a.cmd == "due":
         put(list=" ".join(due_unconfirmed()))
     elif a.cmd == "notify":

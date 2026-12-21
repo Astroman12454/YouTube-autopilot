@@ -1286,8 +1286,9 @@ def _already_out(eid: str) -> bool:
 
 def _stage_alt(alt: dict, b: dict, s: dict) -> bool:
     g = b.get("graphic") or {}
+    gl = [x for x in (g if isinstance(g, list) else [g]) if isinstance(x, dict)]  # el gráfico puede ser una lista (varios personajes)
     bg = str(b.get("bg") or (s.get("visual") or {}).get("bg") or "")
-    return all((bg and re.search(v, bg)) if k == "bg_re" else (g.get(k) == v if k in ("pose", "prop") else b.get(k) == v) for k, v in alt.items())
+    return all((bg and re.search(v, bg)) if k == "bg_re" else (any(x.get(k) == v for x in gl) if k in ("pose", "prop") else b.get(k) == v) for k, v in alt.items())
 
 
 def narrated_actions(ep: dict) -> list[str]:

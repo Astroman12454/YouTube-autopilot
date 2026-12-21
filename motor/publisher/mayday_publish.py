@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from buffer_check import get_channels                     # noqa: E402
+from buffer_check import get_channels, cached_channel_ids, save_channel_ids                     # noqa: E402
 from buffer_drafts import graphql, identify_accounts      # noqa: E402
 from buffer_preview import video_post_query                # noqa: E402
 import cloudinary_upload                                    # noqa: E402
@@ -183,8 +183,18 @@ def main():
                                   os.getenv("CLOUDINARY_API_SECRET", ""), execute=True, prefix="mayday")
     out["video_url"] = up["secure_url"]
     key = os.getenv("BUFFER_API_KEY", "").strip()
-    ids = identify_accounts(get_channels(key))
     nets = [n.strip() for n in a.networks.split(",") if n.strip()]
+    ids = cached_channel_ids()   # sin llamadas a Buffer si ya conocemos los canales
+    if ids is None:
+        try:
+            ids = identify_accounts(get_channels(key))
+            save_channel_ids(ids)
+            out["buffer_channels"] = ids   # el flujo lo guarda en main (auto_produce record) para no volver a preguntar
+        except Exception as err:   # noqa: BLE001 — 21-12-2026: Buffer agotó su cuota de API (429, ~3 días); YouTube directo no necesita Buffer
+            if "youtube" not in nets or a.youtube_via == "buffer":
+                raise
+            print("AVISO: Buffer no responde (", err, ") — YouTube sigue por la API directa; las demás redes fallarán")
+            ids = {}
     bad = [n for n in nets if n not in ("instagram", "tiktok", "youtube")]
     if bad or not nets:
         ap.error(f"--networks no válido: {a.networks}")

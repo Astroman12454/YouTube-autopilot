@@ -17,13 +17,27 @@ Q = 'query P {{ post(input: {{ id: "{id}" }}) {{ id status sentAt externalLink m
 COLS = ["views", "reach", "impressions", "reactions", "comments", "shares", "saves", "follows", "averageTimeWatched", "engagementRate"]
 
 
+def recent(ep_id, days):
+    """21-12-2026: antes se preguntaba por TODOS los vídeos publicados (≈ 75 × 3 redes, dos veces al día = ~450 llamadas diarias
+    de un cupo de ~100/día). Las cifras de un vídeo de hace más de `days` días ya casi no cambian: se quedan las guardadas."""
+    import datetime as dt
+    try:
+        d = dt.date.fromisoformat(ep_id[:10])
+    except ValueError:
+        return True
+    return (dt.date.today() - d).days <= days
+
+
 def main():
+    days = int(os.environ.get("METRICS_DAYS") or 2)
     key = (os.environ.get("BUFFER_API_KEY") or "").strip()
     if not key:
         sys.exit("Falta BUFFER_API_KEY")
     out = {}
     for f in sorted(glob.glob(os.path.join(sys.argv[1], "*", "published.json"))):
         ep = os.path.basename(os.path.dirname(f))
+        if not recent(ep, days):
+            continue
         for net, p in json.load(open(f)).get("posts", {}).items():
             if not p.get("post_id") or p.get("via") == "direct":   # directo por la API de YouTube: su id no es de Buffer (y gasta cupo)
                 continue

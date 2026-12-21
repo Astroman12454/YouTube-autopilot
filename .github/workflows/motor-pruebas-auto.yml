@@ -2,14 +2,16 @@ name: Motor - Pruebas automáticas (IG + TikTok, sin Claude)
 
 # Encargo de Luis (14-12-2026, nave/bandeja/claude/pruebas-tiktok-ig.md): vídeos de PRUEBA solo en Instagram y TikTok
 # (nunca YouTube) a las 13:00, 15:00 y 17:00 de Madrid, igual en los dos canales; las salidas normales no se tocan.
-# Todo lo hace GitHub con IAs gratuitas, sin gastar uso de Claude (cutaway/engine/testlane.py):
+# GUION (Luis, 21-12-2026: «a partir de ahora los guiones los generas tú»): lo escribe CLAUDE. Su tarea diaria deja los guiones en
+# episodes/cola/ y este flujo coge el más antiguo; las IAs gratuitas ya no escriben guiones. Sin guion en la cola no hay prueba (aviso).
+# El resto lo hace GitHub (cutaway/engine/testlane.py):
 #   1. ¿toca? hueco de prueba entre 2 h 50 min antes y 1 h 40 min después de su hora, sin producir (los crons llegan tarde)
-#   2. idea de la nave (borrador de la sala de guionistas o premisa sin usar) → guion con nave/bots/ia.py → validador del motor
+#   2. el guion de Claude más antiguo de episodes/cola/ → arreglos mecánicos → validador del motor
 #   3. el MISMO render y QA de siempre (sin voz de reserva) → revisión visual con Gemini → sitio en el Buffer gratis (10 a la vez)
 #   4. Buffer solo Instagram + TikTok a su hora; si llega tarde, en cuanto esté (solo esa)
 #   5. "prueba": true en _produced.json (y en _performance.json al medir)
-#   6. si algo falla se arregla SOLO (Luis, 14-12-2026: «que el motor arregle los fallos y lo suba él»): vídeo rechazado → la IA
-#      corrige ese guion con los fallos concretos y se vuelve a renderizar (3 vídeos por hueco); Buffer → se reintenta la publicación.
+#   6. si algo falla se arregla SOLO (Luis, 14-12-2026: «que el motor arregle los fallos y lo suba él»): vídeo rechazado → sale el
+#      siguiente guion de la cola de Claude (por eso deja uno de reserva; 3 vídeos por hueco); Buffer → se reintenta la publicación.
 #      Solo si el hueco se pierde del todo llega un aviso al móvil.
 # Pausa: crea el archivo PAUSA_PRUEBAS junto a channel.json (o desactiva este flujo en Actions).
 on:
@@ -24,12 +26,12 @@ on:
         description: "retomar un episodio de prueba YA renderizado (episodes/<id>.json): solo revisión y publicación"
         required: false
 
+env:
+  GH_TOKEN_AVISO: ${{ github.token }}
 defaults:
   run:
     working-directory: motor
 
-env:
-  GH_TOKEN_AVISO: ${{ github.token }}
 permissions:
   contents: write
   issues: write
@@ -78,13 +80,13 @@ jobs:
           else
             python -m cutaway.engine.testlane due
           fi
-      - name: Ideas e IAs gratuitas de la nave (repo público)
+      - name: La nave (repo público; solo la usa un canal con humor.test_writer = free)
         if: steps.d.outputs.slot != ''
         uses: actions/checkout@v4
         with:
           repository: Astroman12454/nave
           path: nave_src
-      - name: Guion con IA gratuita (validado por el motor)
+      - name: Guion de Claude (el siguiente de episodes/cola/, validado por el motor)
         id: w
         if: steps.d.outputs.slot != ''
         env:
@@ -104,15 +106,14 @@ jobs:
           EP="${{ steps.w.outputs.episode }}"
           if [ -n "$EP" ]; then
             ID="$(basename "$EP" .json)"; git add "$EP" "episodes/releases/$ID.json"
-            git commit -qm "prueba: $ID (IA gratuita, ${{ steps.d.outputs.hhmm }})"
+            git add -A episodes/cola 2>/dev/null || true   # el guion sale de la cola (y los que no pasaron, a cola/rechazados/)
+            git commit -qm "prueba: $ID (guion de $(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('written_by','?'))" "$EP"), ${{ steps.d.outputs.hhmm }})"
           else
-            git add episodes/_testlane.json; git commit -qm "prueba ${{ steps.d.outputs.hhmm }}: ronda de guion fallida" || true
+            git add episodes/_testlane.json; git add -A episodes/cola 2>/dev/null || true
+            git commit -qm "prueba ${{ steps.d.outputs.hhmm }}: sin guion" || true
           fi
-          for i in 1 2 3 4 5; do
-            git pull -q --rebase origin main && git push -q origin HEAD:main && break
-            if [ "$i" = 5 ]; then echo "::error::No se guardó el guion o su estado en main"; exit 1; fi
-            sleep $((i * 7))
-          done
+          # 19-12-2026: el bucle de «pull --rebase» se atascaba con un conflicto en _testlane.json; git_save.sh lo mezcla por estructura
+          bash scripts/dev/git_save.sh "No se guardó el guion o su estado en main"
           [ -n "$EP" ] && echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT" || true
       - name: Ronda de guion fallida → otra ronda ya (sin esperar al cron, que llega con horas de retraso)
         # 15-12-2026: Gemini dio 503 (saturado) en la ronda 1 de la prueba de las 17:00 y la ronda 2 dependía del cron.
@@ -125,7 +126,7 @@ jobs:
           WF=$(echo "${{ github.workflow_ref }}" | sed 's#.*/\.github/workflows/##; s#@.*##')
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/$WF/dispatches" -f ref=main -f "inputs[slot]=${{ steps.d.outputs.slot }}"
           echo "- Ronda de guion fallida: se lanza la siguiente ya" >> "$GITHUB_STEP_SUMMARY"
-      - name: Aviso si la IA no consiguió el guion (tras todas las rondas)
+      - name: Aviso si no hay guion (cola de Claude vacía, o las rondas agotadas)
         if: steps.w.outputs.giveup == 'true'
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -133,7 +134,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           python publisher/auto_produce.py notify "Prueba de las ${{ steps.d.outputs.hhmm }}: NO sale" \
-            "Las IAs gratuitas no lograron un guion válido. ${{ steps.w.outputs.msg }}" \
+            "No hay guion para este hueco. ${{ steps.w.outputs.msg }}" \
             --url "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
   render:
@@ -196,6 +197,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Apuntar en _produced.json (y avisar solo si falló)
+        id: rec
         env:
           GH_TOKEN: ${{ github.token }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
@@ -232,17 +234,18 @@ jobs:
               [ -z "$ACT" ] && { python -m cutaway.engine.testlane fail "${{ needs.write.outputs.slot }}" "$ID" "$WHY" | tee /tmp/fix.txt; \
                 ACT=$(sed -n 's/^action=//p' /tmp/fix.txt); GIVE=$(sed -n 's/^giveup=//p' /tmp/fix.txt); }
             fi
-            git add episodes/_produced.json episodes/_testlane.json 2>/dev/null; git diff --cached --quiet && break
+            git add episodes/_produced.json episodes/_testlane.json episodes/_buffer_channels.json 2>/dev/null; git diff --cached --quiet && break
             git commit -qm "prueba: $ID ($([ -n "$OK" ] && echo programada || echo "rechazada: $ACT"))"
             git push -q origin HEAD:main && break
             if [ "$i" = 5 ]; then echo "::error::No se guardó el estado de $ID. Comprueba el registro antes de reintentar"; exit 1; fi
             git reset -q --hard HEAD~1; ACT=""; sleep $((i * 7))   # se repite la decisión sobre el main nuevo
           done
+          echo "act=$ACT" >> "$GITHUB_OUTPUT"
           if [ -z "$OK" ]; then
             WF=$(echo "${{ github.workflow_ref }}" | sed 's#.*/\.github/workflows/##; s#@.*##')
             if [ "$ACT" = "rewrite" ]; then
               gh api -X POST "repos/$R/actions/workflows/$WF/dispatches" -f ref=main -f "inputs[slot]=${{ needs.write.outputs.slot }}"
-              echo "- Prueba $HH rechazada ($WHY): la IA la corrige y se vuelve a renderizar sola" >> "$GITHUB_STEP_SUMMARY"
+              echo "- Prueba $HH rechazada ($WHY): sale el siguiente guion de la cola y se renderiza sola" >> "$GITHUB_STEP_SUMMARY"
             elif [ "$ACT" = "republish" ]; then
               gh api -X POST "repos/$R/actions/workflows/$WF/dispatches" -f ref=main -f "inputs[episode]=$EP"
               echo "- Prueba $HH: Buffer falló, se reintenta la publicación" >> "$GITHUB_STEP_SUMMARY"
@@ -255,3 +258,20 @@ jobs:
             exit 0
           fi
           echo "- Prueba $ID · $HH (${{ needs.gate.outputs.mode }}) · solo IG + TikTok · [vídeo](https://github.com/$R/blob/renders/cutaway_out/$ID/final.mp4)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Siguiente prueba del día (cadena con los guiones de Claude)
+        # Luis, 21-12-2026: «que lo cree todo y lo publique a las horas que hagan falta». Con guiones en la cola, al acabar una prueba
+        # se lanza ya la siguiente de hoy: se renderiza por la mañana y Buffer la publica a su hora. No depende del reloj de GitHub
+        # (llega con horas de retraso) ni de una tarea de Claude cada hora. Si esta prueba se repite o reintenta Buffer, la cadena
+        # sigue al acabar ese arreglo (dos lanzamientos a la vez se pisarían en la cola del flujo).
+        if: always() && steps.rec.outputs.act != 'rewrite' && steps.rec.outputs.act != 'republish'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull -q --rebase origin main || true
+          pip install -q pyyaml numpy
+          NEXT=$(python -m cutaway.engine.testlane next | sed -n 's/^slot=//p')
+          if [ -n "$NEXT" ] && [ "$NEXT" != "${{ needs.write.outputs.slot }}" ]; then
+            WF=$(echo "${{ github.workflow_ref }}" | sed 's#.*/\.github/workflows/##; s#@.*##')
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/$WF/dispatches" -f ref=main -f "inputs[slot]=$NEXT"
+            echo "- Cadena: se lanza la prueba de $NEXT" >> "$GITHUB_STEP_SUMMARY"
+          fi
