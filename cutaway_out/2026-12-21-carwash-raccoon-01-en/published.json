@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-21-carwash-raccoon-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b295a5f187740d85a34dfcc",
+      "cover_s": 0.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b295a5f4dfb42af070cc457",
+      "cover_s": 0.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b295a6085150c57a8fc7619",
+      "cover_s": 0.5
+    }
+  },
+  "due_at": "2026-12-21T19:28:00.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797872220/mayday/episodes/2026-12-21-carwash-raccoon-01-en/97047ea19345a3eaf1c8.mp4"
+}
