@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-21-elevator-leader-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2949788af02cd4f30dc48c",
+      "cover_s": 0.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2949789adc5e355802eece",
+      "cover_s": 0.5
+    },
+    "youtube": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2949786b5cd7cf8328632e",
+      "cover_s": 0.5
+    }
+  },
+  "due_at": "2026-12-21T16:57:50.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797867892/mayday/episodes/2026-12-21-elevator-leader-01-en/d7c19b6603de79b58134.mp4"
+}
