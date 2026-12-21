@@ -1,0 +1,11 @@
+{"ts": "2026-12-21T16:30:43", "event": "episode_valid", "episode": "2026-12-21-carwash-raccoon-01-en", "scenes": 6, "words": 77}
+{"ts": "2026-12-21T16:30:43", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-21T16:30:52", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-21T16:30:52", "event": "voice_pauses", "before_s": 25.28, "after_s": 22.93, "removed_s": 2.35, "longest_gap_s": 0.38}
+{"ts": "2026-12-21T16:30:53", "event": "voice_paced", "raw_s": 25.28, "tight_s": 22.93, "tempo": 1.0, "wps": 3.36}
+{"ts": "2026-12-21T16:30:59", "event": "subtitles_forced", "match": 0.987, "words": 77}
+{"ts": "2026-12-21T16:30:59", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-21T16:30:59", "event": "timeline", "method": "forced", "duration_s": 23.67, "cuts": [2.8, 7.07, 12.4, 16.3, 19.07]}
+{"ts": "2026-12-21T16:31:00", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-21T16:47:48", "event": "render_done", "seconds": 1008.1}
+{"ts": "2026-12-21T16:48:52", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 75.5, "local_moving_pct": 75.2, "dead_pct": 24.5, "longest_dead_s": 0.43, "moving_area_pct": 10.2, "composition_change_s": 2.63, "hard_cuts": 0}, "duration_s": 23.67, "lufs": -14.0, "size_mb": 16.0}

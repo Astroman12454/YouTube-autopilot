@@ -1,0 +1,89 @@
+{
+  "episode_id": "2026-12-21-carwash-raccoon-01-en",
+  "title": "POV: The Car Wash Thinks You're A Car",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.987,
+  "duration_s": 23.67,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.8
+    },
+    {
+      "id": "s2",
+      "start_s": 2.8,
+      "seconds": 4.27
+    },
+    {
+      "id": "s3",
+      "start_s": 7.07,
+      "seconds": 5.33
+    },
+    {
+      "id": "s4",
+      "start_s": 12.4,
+      "seconds": 3.9
+    },
+    {
+      "id": "s5",
+      "start_s": 16.3,
+      "seconds": 2.77
+    },
+    {
+      "id": "s6",
+      "start_s": 19.07,
+      "seconds": 4.6
+    }
+  ],
+  "sources": [
+    {
+      "id": "nbc2014",
+      "title": "NBC News: Car Wash: 100 Years of Brushes, Soap, Wax Shine and Elbow Grease",
+      "url": "https://www.nbcnews.com/business/autos/car-wash-100-years-brushes-soap-wax-shine-elbow-grease-n70876"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "the first car wash is credited to the Automobile Laundry, opened in Detroit in 1914",
+      "source_ids": [
+        "nbc2014"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "POV: The Car Wash Thinks You're A Car",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 0.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 75.5,
+      "local_moving_pct": 75.2,
+      "dead_pct": 24.5,
+      "longest_dead_s": 0.43,
+      "moving_area_pct": 10.2,
+      "composition_change_s": 2.63,
+      "hard_cuts": 0
+    },
+    "duration_s": 23.67,
+    "lufs": -14.0,
+    "size_mb": 16.0
+  },
+  "audio_sync": {
+    "cuts": 5,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 61
+  }
+}
