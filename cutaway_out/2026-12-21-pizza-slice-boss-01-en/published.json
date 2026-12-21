@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-21-pizza-slice-boss-01-en",
+  "mode": "now",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b294c25da5a922489777887",
+      "cover_s": 4.83
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b294c2f6b5cd7cf832932c7",
+      "cover_s": 4.83
+    }
+  },
+  "due_at": null,
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797868579/mayday/episodes/2026-12-21-pizza-slice-boss-01-en/6b6b9592e9073a1159cb.mp4"
+}
