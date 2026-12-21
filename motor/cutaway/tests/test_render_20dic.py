@@ -100,3 +100,13 @@ def test_camera_never_sits_inside_a_piece_or_outside_the_room():
     assert "camTop: 2.7" in t and "r.camTop ?? r.ceil - 0.25" in t            # ático: por debajo de las vigas
     assert "export function camBlockers(" in t and "camBlockers(b.s, c.position" in t   # lo que envuelve la cámara no sale en ese fotograma
     assert "la cámara queda dentro o pegada a una pieza" in t                 # y check_sets lo vigila en todos los escenarios
+
+
+def test_ground_in_front_of_the_character_is_never_a_flat_colour():
+    """21-12-2026 (auditoría de los 406 escenarios): el 40 % de abajo del vertical era asfalto, pista o suelo liso."""
+    dr = (Path(__file__).parents[1] / "render/src/Dressing.ts").read_text(encoding="utf-8")
+    assert "export function foreGround(" in dr and 'm.name = "suelo_delante"' in dr and "m.userData.plane = true" in dr   # plano: no tapa
+    for kind in ('"paved"', '"court"', '"grass"', '"sand"', '"snow"'):
+        assert f"kind === {kind}" in dr
+    assert 'foreGround(A, k, b.stand, seed, surfaceOf(' in dr                         # escenarios del kit
+    assert '!k.s.children.some((o) => o.name === "suelo_delante")' in TOON            # y los hechos a mano

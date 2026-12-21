@@ -5,6 +5,7 @@
  *  las sigue comprobando `camera()` como siempre. En interiores pone además una alfombra o marcas en el suelo de delante (plana: no tapa).
  *  Determinista (semilla = nombre del sitio). El sitio puede pedir `"dress": false` para quedarse como está. */
 import * as THREE from "three";
+import { groundKind } from "./Ground";
 
 type O = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 type Theme = { keys: RegExp; props: string[]; figs: O[]; rug?: string[] | null };
@@ -41,7 +42,7 @@ const THEMES: Theme[] = [
 const GENERIC_IN: Theme = { keys: /./, props: ["plant", "bench", "plant", "water_cooler"], figs: [{}, { phone: true }, { act: "drink" }, { sit: true, act: "read" }], rug: null };
 const GENERIC_OUT: Theme = { keys: /./, props: ["tree", "bush", "lamp", "park_bench", "trash_can"], figs: [{}, { phone: true }, { act: "drink" }, { act: "eat" }], rug: null };
 
-const rnd = (i: number) => { const v = Math.sin(i * 91.7 + 17.3) * 43758.5453; return v - Math.floor(v); };
+export const rnd = (i: number) => { const v = Math.sin(i * 91.7 + 17.3) * 43758.5453; return v - Math.floor(v); };
 const seedOf = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 
 /** Caja de todo lo que ya hay (sólidos marcados con `kind`), sin suelos ni planos. */
@@ -110,6 +111,57 @@ function sideGround(A: O, k: O, stand: number, seed: number) {
     }, 256, 256);
     m.rotation.x = -Math.PI / 2; m.position.set(side * 7.2, 0.013, stand - 6); m.receiveShadow = true; m.userData.plane = true; m.name = "suelo_lado"; k.s.add(m);
   }
+}
+
+/** Suelo de DELANTE del protagonista (21-12-2026, auditoría de los 406 escenarios: el 40 % de abajo del vertical era un color liso
+ *  —asfalto, pista, suelo— entre los pies y los subtítulos). Una calcomanía plana de 8 × 4,6 m desde sus pies hacia la cámara con lo que
+ *  hay en ese suelo de verdad: grietas, manchas de aceite, una tapa de alcantarilla y una raya pintada en el asfalto; tréboles, flores y
+ *  hojas en la hierba; huellas y conchas en la arena; pisadas en la nieve; rozaduras, un papel caído y un charco de luz en un interior.
+ *  Sutil (no compite con el personaje) y plana (no tapa nada). Determinista por sitio. */
+export type SurfaceKind = "paved" | "grass" | "sand" | "snow" | "dirt" | "court" | "floor";
+export function surfaceOf(text: string, indoor: boolean, ground?: number, floor?: number): SurfaceKind {
+  if (/court|pickleball|tennis|gym|rink|arena|stadium field/i.test(text)) return "court";
+  if (indoor) return "floor";
+  const g = groundKind(floor ?? ground ?? 0x7cc95a);
+  return g === "paved" ? "paved" : g;
+}
+export function foreGround(A: O, k: O, stand: number, seed: number, kind: SurfaceKind) {
+  const R = (i: number) => rnd(seed * 7 + i * 13.37);
+  const m = canvasMesh(A, 8, 4.6, (c) => {
+    c.clearRect(0, 0, 512, 296);
+    const dot = (x: number, y: number, rx: number, ry: number, col: string, a = 0) => { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry, a, 0, Math.PI * 2); c.fill(); };
+    const crack = (x: number, y: number, n: number, col: string) => { c.strokeStyle = col; c.lineWidth = 4; c.beginPath(); c.moveTo(x, y); for (let q = 0; q < n; q++) { x += 14 + R(x + q) * 18; y += (R(y + q * 3) - 0.5) * 26; c.lineTo(x, y); } c.stroke(); };
+    if (kind === "paved") {
+      for (let i = 0; i < 5; i++) crack(R(i) * 400, 40 + R(i + 9) * 220, 7, "rgba(0,0,0,.32)");
+      for (let i = 0; i < 4; i++) dot(60 + R(i + 20) * 390, 50 + R(i + 30) * 200, 40 + R(i + 40) * 40, 18 + R(i + 50) * 14, "rgba(20,20,30,.2)", R(i));   // manchas de aceite
+      for (let i = 0; i < 30; i++) dot(R(i + 100) * 512, R(i + 110) * 296, 8 + R(i + 120) * 16, 5 + R(i + 130) * 8, i % 2 ? "rgba(255,255,255,.08)" : "rgba(0,0,0,.09)", R(i));   // matices del asfalto
+      { dot(400, 210, 34, 34, "rgba(40,40,46,.55)"); c.strokeStyle = "rgba(120,120,128,.55)"; c.lineWidth = 3; for (let j = -2; j <= 2; j++) { c.beginPath(); c.moveTo(370, 210 + j * 11); c.lineTo(430, 210 + j * 11); c.stroke(); } }   // alcantarilla
+      c.fillStyle = seed % 3 ? "rgba(255,255,255,.34)" : "rgba(255,214,58,.38)"; c.fillRect(20, 244, 200, 16);   // raya pintada
+      for (let i = 0; i < 8; i++) dot(R(i + 60) * 512, R(i + 70) * 296, 6, 4, ["rgba(255,255,255,.6)", "rgba(214,38,46,.6)", "rgba(240,200,60,.6)"][i % 3], R(i));   // chapitas y papelitos
+    } else if (kind === "court") {
+      c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = 8; c.beginPath(); c.moveTo(0, 230); c.lineTo(512, 230); c.stroke();
+      c.lineWidth = 6; c.beginPath(); c.arc(256, 296, 120, Math.PI, Math.PI * 2); c.stroke();
+      for (let i = 0; i < 14; i++) dot(R(i) * 512, R(i + 9) * 296, 18 + R(i + 3) * 20, 3, "rgba(0,0,0,.08)", R(i + 5) * 3);   // rozaduras de zapatillas
+    } else if (kind === "grass") {
+      for (let i = 0; i < 30; i++) dot(R(i) * 512, R(i + 9) * 296, 22 + R(i + 3) * 30, 12 + R(i + 4) * 14, i % 2 ? "rgba(30,90,30,.24)" : "rgba(190,240,120,.2)", R(i + 5) * 3);   // rodales
+      for (let i = 0; i < 9; i++) { const cx = R(i + 30) * 512, cy = R(i + 40) * 296, col = ["#ffffff", "#ffe25a", "#ff9ad0"][i % 3];   // matas de florecillas
+        for (let f = 0; f < 5; f++) { const x = cx + (R(i * 7 + f) - 0.5) * 40, y = cy + (R(i * 7 + f + 3) - 0.5) * 24;
+          for (let p = 0; p < 5; p++) dot(x + 6 * Math.cos(p * 1.26), y + 4.5 * Math.sin(p * 1.26), 5, 3.6, col); dot(x, y, 3.5, 2.6, "#f2a21a"); } }
+      for (let i = 0; i < 10; i++) dot(R(i + 60) * 512, R(i + 70) * 296, 12, 5.5, ["rgba(196,120,40,.8)", "rgba(220,170,50,.8)"][i % 2], R(i + 80) * 3);   // hojas caídas
+    } else if (kind === "sand" || kind === "dirt") {
+      for (let i = 0; i < 10; i++) { const y = 296 - i * 30, x = 230 + (i % 2 ? 22 : -22) + i * 6; dot(x, y, 9, 15, "rgba(80,55,25,.2)"); }   // pisadas
+      for (let i = 0; i < 40; i++) dot(R(i) * 512, R(i + 9) * 296, 2 + R(i + 3) * 4, 1.5 + R(i + 4) * 3, kind === "sand" ? "rgba(255,245,220,.5)" : "rgba(90,70,50,.4)", R(i));
+      if (kind === "sand") for (let i = 0; i < 4; i++) dot(80 + R(i + 50) * 360, 60 + R(i + 60) * 180, 7, 5, "rgba(255,200,190,.8)");   // conchas
+    } else if (kind === "snow") {
+      for (let i = 0; i < 12; i++) { const y = 296 - i * 26, x = 200 + (i % 2 ? 18 : -18) + i * 9; dot(x, y, 8, 13, "rgba(120,140,180,.22)"); }
+      for (let i = 0; i < 20; i++) dot(R(i) * 512, R(i + 9) * 296, 10 + R(i + 3) * 20, 4, "rgba(150,170,210,.12)", R(i));
+    } else {   // interior
+      for (let i = 0; i < 10; i++) dot(R(i) * 512, R(i + 9) * 296, 20 + R(i + 3) * 26, 3, "rgba(0,0,0,.08)", R(i + 5) * 3);   // rozaduras
+      const g = c.createRadialGradient?.(256, 150, 10, 256, 150, 230); if (g?.addColorStop) { g.addColorStop(0, "rgba(255,236,190,.16)"); g.addColorStop(1, "rgba(255,236,190,0)"); c.fillStyle = g; c.fillRect(0, 0, 512, 296); }   // charco de luz (sin canvas de verdad, nada)
+      c.save(); c.translate(120 + R(90) * 260, 70 + R(91) * 150); c.rotate(R(92) * 3); c.fillStyle = "rgba(255,255,250,.85)"; c.fillRect(-18, -24, 36, 48); c.fillStyle = "rgba(60,60,70,.35)"; for (let j = 0; j < 6; j++) c.fillRect(-12, -16 + j * 6, 24 - (j % 3) * 4, 2); c.restore();   // papel caído
+    }
+  }, 512, 296);
+  m.rotation.x = -Math.PI / 2; m.position.set(0, 0.016, stand + 2.3); m.receiveShadow = true; m.userData.plane = true; m.name = "suelo_delante"; k.s.add(m);
 }
 
 /** Pared del fondo: cuadros, pósteres y estantes donde está libre (una pared lisa se ve vacía en vertical). */
@@ -245,7 +297,7 @@ function walkers(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, z: nu
 export type DressBounds = { indoor: boolean; hx: number; z0: number; stand: number };
 
 export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, z: number, ry: number, o: O) => void>,
-                      p: { name: string; desc: string; dress?: boolean; props: unknown[] }, b: DressBounds): number {
+                      p: { name: string; desc: string; dress?: boolean; props: unknown[]; ground?: string; floor?: string }, b: DressBounds): number {
   if (p.dress === false || !k.s || !k.ups) return 0;   // kits de prueba sin escena: nada que rellenar
   const text = `${p.name} ${p.desc}`;
   const th = THEMES.find((t) => t.keys.test(text)) ?? (b.indoor ? GENERIC_IN : GENERIC_OUT);
@@ -301,6 +353,8 @@ export function dress(A: O, k: O, PROPS: Record<string, (A: O, k: O, x: number, 
     added += wallDecor(A, k, b, seed);
     added += sideWallDecor(A, k, b, seed);
   } else { groundDetail(A, k, b.stand, seed, /desert|beach|sand|dune/i.test(text)); sideGround(A, k, b.stand, seed); }
+  const hx2 = (v?: string) => (v && /^#?[0-9a-f]{6}$/i.test(v) ? parseInt(v.replace("#", ""), 16) : undefined);
+  foreGround(A, k, b.stand, seed, surfaceOf(text, b.indoor, hx2(p.ground), hx2(p.floor)));
   if ((globalThis as O).__DRESS_LOG) console.log(`dress ${p.name}: tenía ${have}, añade ${added}`);
   boxes = []; void boxes;
   return added;

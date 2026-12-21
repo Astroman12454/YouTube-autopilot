@@ -9,6 +9,7 @@ import { drawLips, shapeLips } from "./ClaySpeech";
 import { drawEyes, faceSurface } from "./ClayEyes";
 import { buildParticles, type Burst } from "./Particles";
 import { cloudRing, farBackdrop, farKind, paintedSky } from "./ClaySky";
+import { foreGround, surfaceOf } from "./Dressing";
 import { groundMaterial } from "./Ground";
 import { paintPlate } from "./Art";
 import { cueArms, cueMood, hash, headNod, listenNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
@@ -637,6 +638,11 @@ function camera(k: Kit, name: string): Built {
   const d = camDef(name);
   const indoor = INDOOR.has(toonBase(name));
   if (TIP) tipStand(k, d, name);
+  // suelo de delante también en los escenarios hechos a mano (21-12-2026; los del kit ya lo traen de dress): con el acabado del humor
+  if (has("clay_depth") && !k.s.children.some((o) => o.name === "suelo_delante")) {
+    let gc: number | undefined; k.s.traverse((o) => { if (gc === undefined && typeof o.userData.ground === "number") gc = o.userData.ground; });
+    foreGround({ THREE }, k, d.stand, [...name].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) % 9973, surfaceOf(name, indoor, gc));
+  }
   // Norma común: todo lo que se apoya toca el suelo. Cada pieza suelta del escenario debe tener su punto más bajo en y ≈ 0
   // (las que van sobre otra cosa o vuelan se marcan con userData.air). Si no, el render se para aquí con el nombre del escenario.
   k.s.updateMatrixWorld(true);
