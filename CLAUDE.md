@@ -13,7 +13,10 @@ Responde a Luis en español. Proyecto: Shorts verticales de HUMOR en 3D con Rocc
   da por red `status` (`sent`) y `externalLink`; las producciones lo lanzan con una comprobación `send_later` unos minutos después de la hora,
   pasan el episodio a `published` en `_produced.json` con los enlaces y se los mandan a Luis. Borrar lo programado: `motor-buffer-delete.yml`.
 - **Reparto (Luis, 13-12-2026): Claude PRODUCE ORYNAX** (idea, episodio, escenarios, render, QA, publicación, aviso a Luis), igual que
-  Mayday Atlas; ChatGPT solo PROPONE ideas y guiones en la nave (`guiones/propuestos/orynax/`). Arranque: un vídeo de prueba para Luis
+  Mayday Atlas. **Guiones (Luis, 21-12-2026: «a partir de ahora los guiones los generas tú; las IAs gratis no hacen buenos guiones»):
+  idea y guion los escribe Claude**, en los vídeos de verdad y en las pruebas de TikTok e Instagram (cola en `motor/episodes/cola/`;
+  norma completa al principio del CLAUDE.md del motor). ChatGPT ya no propone ideas ni guiones y `guiones/propuestos/orynax/` de la nave
+  ya no es el punto de partida. Arranque: un vídeo de prueba para Luis
   y, cuando lo apruebe, 3 vídeos al día con producciones programadas y aprobación por defecto. Normas del humor: las del motor
   (CLAUDE.md de disaster-autopilot), con Rocco (voz Puck) en lugar de Earl.
 

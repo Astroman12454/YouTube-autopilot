@@ -7,12 +7,12 @@ historias y escenarios propios. El estándar de terror de más abajo queda ARCHI
 ## Tu papel (Codex) desde el 13-12-2026 (Luis): PROPONES, Claude PRODUCE
 - **Claude produce ORYNAX** (igual que Mayday Atlas): elige la idea, escribe el episodio en `motor/episodes/`, construye los
   escenarios, renderiza, revisa el QA, publica y avisa a Luis. Luis aprueba.
-- **Tú propones** ideas y guiones de humor con Rocco en el repo de la nave: `Astroman12454/nave` → `guiones/propuestos/orynax/`
-  (formato en `mac/subjefe_prompt.md`, punto 2, y normas en `manuales/orynax.md`). Claude los lee y elige.
+- **Guiones (Luis, 21-12-2026): los escribe Claude**, los de YouTube y los de prueba de TikTok e Instagram. Tú ya no propones ideas
+  ni guiones (ni en la nave ni aquí).
 - Si necesitas algo nuevo del motor para una idea (escenario, objeto, pose, efecto), apúntalo en `peticiones_motor.md`.
 - **No** escribas episodios en `motor/episodes/`, no edites nada de `motor/`, no crees ramas de producción (la rama
   `orynax/margo-…` queda parada), no lances renders ni flujos de publicación y no cambies `motor/channel.json`.
-- La sección «Cómo se hace un vídeo» de abajo es la que sigue Claude; léela para que tus guiones encajen en el motor.
+- La sección «Cómo se hace un vídeo» de abajo es la que sigue Claude; léela solo como referencia.
 
 ## Cómo se hace un vídeo (desde la carpeta `motor/`)
 1. Idea: situación absurda y cotidiana en EE. UU. llevada al extremo (formato «What if…», temas de actualidad: Navidad, Super Bowl, Hacienda…).
