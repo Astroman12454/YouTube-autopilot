@@ -1028,6 +1028,15 @@
     "tiktok": "https://tiktok.com/@orynaxx/video/7721509055147150631",
     "youtube": "https://www.youtube.com/shorts/UDFd-SLFsKg"
    }
+  },
+  {
+   "id": "2026-12-21-elevator-leader-01-en",
+   "pillar": "comedy",
+   "style": "infographic",
+   "status": "queued",
+   "title": "POV: You Pressed Every Elevator Button",
+   "slot": "18:00",
+   "note": "Producción automática 18:00 (Claude)"
   }
  ]
 }

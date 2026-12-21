@@ -1,0 +1,423 @@
+{
+ "episode_id": "2026-12-21-elevator-leader-01-en",
+ "title": "POV: You Pressed Every Elevator Button",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": true,
+ "upgrades": [
+  "squash_stretch"
+ ],
+ "experiment": "Un solo cambio: squash_stretch; espiral de ascensor con dos bandos (ego vs cartera)",
+ "exp": {
+  "opening": "action_open",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "woven",
+  "length": "free",
+  "pov": "second",
+  "joke": "two_sides",
+  "pace": "fast",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "squash_stretch",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "metadata": {
+  "youtube_title": "POV: You Accidentally Paid For Nine People",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "variety_exception": "Luis 12-12-2026: solo v\u00eddeos de humor (mismo estilo y pilar); 3 al d\u00eda por canal",
+ "claims": [
+  {
+   "id": "c1",
+   "text": "functional close-door buttons have been phased out since the passage of the Americans With Disabilities Act in 1990",
+   "source_ids": [
+    "cbs2016"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "cbs2016",
+   "title": "CBS Boston 2016: 'Door Close' Buttons On Most Elevators Don't Actually Work",
+   "url": "https://www.cbsnews.com/boston/news/door-close-elevator-button-dont-work-placebo/"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You never press every button in an elevator. Forty lights, one paw, zero regrets.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_elevator",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ALL 40 BUTTONS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "x": 0.5,
+       "mood": "evil",
+       "prop": "smartphone"
+      },
+      "on": "never",
+      "bg": "toon_elevator"
+     },
+     {
+      "head": "ZERO",
+      "hi": "REGRETS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "x": 0.5,
+       "mood": "smug"
+      },
+      "on": "Forty",
+      "bg": "toon_elevator"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Floor three. Nobody speaks. A man loosens his tie, and Doug breathes in.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_hotellobby",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "FLOOR THREE:",
+      "hi": "DOUG BREATHES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "sneak",
+        "x": 0.3,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "stand",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "on": "Doug",
+      "bg": "toon_hotellobby"
+     },
+     {
+      "head": "THE TIE:",
+      "hi": "LOOSENS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "scream",
+        "x": 0.3,
+        "mood": "shock"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "stand",
+        "x": 0.72,
+        "mood": "evil"
+       }
+      ],
+      "on": "loosens",
+      "bg": "toon_hotellobby"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Floor nine. We have laws now. Your ego wants a speech, your wallet wants the stairs.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_officeparty",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "FLOOR NINE:",
+      "hi": "LAWS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "plead",
+        "x": 0.3,
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "point",
+        "x": 0.72,
+        "mood": "angry"
+       }
+      ],
+      "vs": [
+       "EGO",
+       "WALLET"
+      ],
+      "on": "laws",
+      "bg": "toon_officeparty"
+     },
+     {
+      "head": "WALLET:",
+      "hi": "STAIRS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "facepalm",
+        "x": 0.3,
+        "mood": "angry"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "clap",
+        "x": 0.72,
+        "mood": "happy"
+       }
+      ],
+      "on": "ego",
+      "bg": "toon_officeparty"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Floor twenty. There's a flag, and it's Doug's tie.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_boardroom",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "FLOOR TWENTY:",
+      "hi": "THE FLAG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "x": 0.3,
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "shrug",
+        "x": 0.72,
+        "mood": "shock"
+       }
+      ],
+      "on": "tie",
+      "bg": "toon_boardroom"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Fun fact: working close-door buttons were phased out after nineteen ninety. Every press was a prayer.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_ceooffice",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "CLOSE-DOOR BUTTON:",
+      "hi": "FAKE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "think",
+        "x": 0.3,
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "think",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "chart": "crash",
+      "on": "phased",
+      "bg": "toon_ceooffice"
+     },
+     {
+      "head": "EVERY PRESS:",
+      "hi": "A PRAYER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "plead",
+        "x": 0.3,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "shrug",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "on": "ninety",
+      "bg": "toon_ceooffice"
+     }
+    ]
+   },
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "id": "s6",
+   "narration": "Floor forty. The doors open on an empty rooftop. Nobody leaves.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_rooftop",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "FLOOR FORTY:",
+      "hi": "NOBODY LEAVES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "jump",
+        "x": 0.3,
+        "mood": "shock"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "lie",
+        "x": 0.72,
+        "mood": "bored"
+       }
+      ],
+      "on": "rooftop",
+      "bg": "toon_rooftop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "narration": "Everyone votes. You're mayor. Doug demands a recount.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_towerroof",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE VOTE:",
+      "hi": "YOU'RE MAYOR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "x": 0.3,
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "facepalm",
+        "x": 0.72,
+        "mood": "angry"
+       }
+      ],
+      "stamp": "MAYOR",
+      "on": "mayor",
+      "bg": "toon_towerroof"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "narration": "Doug never forgave you, and that's exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_startuphq",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "DOUG:",
+      "hi": "NEVER FORGAVE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "x": 0.3,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "punch",
+        "x": 0.72,
+        "mood": "evil"
+       }
+      ],
+      "on": "forgave",
+      "bg": "toon_startuphq"
+     }
+    ]
+   }
+  }
+ ]
+}
