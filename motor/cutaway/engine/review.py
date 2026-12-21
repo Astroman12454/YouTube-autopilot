@@ -187,6 +187,8 @@ def run(ep: dict, tl: dict, props_path: Path, out: Path, render_dir: Path) -> di
     from .locations import check_props as check_locs   # ≥8 escenarios distintos por vídeo (bloquea)
     errors += check_locs({"scenes": tl["scenes"]})
     warnings = check_numbers(ep)
+    from .validate import advice   # avisos de guion que no bloquean (cámara quieta en la mitad de los beats…)
+    warnings += advice(ep)
     if mismatch := opening_staging(ep):
         warnings.append(mismatch)  # conservar la revisión de guiones anteriores al control
     prev_head = None

@@ -426,6 +426,8 @@ Desde el fotograma 0, protagonista en plena acción absurda y titular head de 2�
 Primer beat sin insert ni whip. graphic de tipo mascot con pose activa (run, point, cheer) y mood expresivo
 (shock, scared, angry). Arranque hablado de 4–8 palabras. Cada escena con transition "auto" (el motor elige la transición según el movimiento: barrido, zoom, giro, franjas, glitch, iris, impacto).
 Cada beat cambia la composición al pronunciar una palabra clave ("on" literal y en orden desde el segundo beat).
+Cámara: deja la cámara QUIETA (beat sin "cam") en la mitad de los beats, sobre todo donde el personaje ya hace algo grande (corre,
+cae, baila, stage, drop, take); usa "cam" solo en los beats que la necesitan y nunca en más del 60 % (los virales la dejan fija la mitad).
 Poses del personaje (pose del gráfico mascota): {", ".join(POSES_3D)}; elige la que haga literalmente lo que dice la frase (llama → phone,
 paga → give, firma → write, se desmaya/duerme → lie, se esconde → hide, abraza → hug, besa → kiss, grita → scream, tiene frío → shiver,
 roba → grab, tira de algo → pull, come → eat, saluda militar → salute, presume → flex, aplaude → clap, de puntillas → sneak, aprueba → thumbs_up).

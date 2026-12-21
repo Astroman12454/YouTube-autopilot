@@ -110,3 +110,14 @@ def test_ground_in_front_of_the_character_is_never_a_flat_colour():
         assert f"kind === {kind}" in dr
     assert 'foreGround(A, k, b.stand, seed, surfaceOf(' in dr                         # escenarios del kit
     assert '!k.s.children.some((o) => o.name === "suelo_delante")' in TOON            # y los hechos a mano
+
+
+def test_smoke_has_no_ink_outline_and_ground_decal_matches_real_ground():
+    """21-12-2026: el humo de la parrilla salía como globos con borde de tinta; el aparcamiento sobre hierba llevaba flores en el asfalto;
+    en el rodeo la calcomanía quedaba bajo la arena y salían conchas."""
+    dr = (Path(__file__).parents[1] / "render/src/Dressing.ts").read_text(encoding="utf-8")
+    assert "transparent: true, depthWrite: false })); m.userData.air = true" in TOON          # humo sin profundidad
+    assert "(m.transparent && m.opacity < 0.9)" in TOON                                         # ni en el pase de normales
+    assert "new THREE.Raycaster(new THREE.Vector3(0, 6, d.stand + 2.3)" in TOON                 # suelo real bajo la calcomanía
+    assert "(hit?.point.y ?? 0) + 0.008" in TOON                                                # y encima de él
+    assert 'if (g === "sand" && !/beach' in dr                                                  # conchas solo en la playa

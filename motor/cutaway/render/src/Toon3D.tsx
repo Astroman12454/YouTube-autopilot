@@ -225,7 +225,7 @@ class Kit {
     return g;
   }
   smoke(x: number, y: number, z: number, c = 0x8a8a8a, i = 0) {
-    const puffs = [0, 1, 2, 3, 4].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.5, 14, 10), new THREE.MeshToonMaterial({ color: c, gradientMap: grad(), transparent: true })); m.userData.air = true; this.s.add(m); return m; });
+    const puffs = [0, 1, 2, 3, 4].map(() => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.5, 14, 10), new THREE.MeshToonMaterial({ color: c, gradientMap: grad(), transparent: true, depthWrite: false })); m.userData.air = true; this.s.add(m); return m; });   // sin profundidad: la tinta no le dibuja borde
     this.ups.push((t) => puffs.forEach((m, k) => { const p = (t * 0.25 + k / 5 + i * 0.13) % 1; m.position.set(x + 1.2 * p, y + 3.2 * p, z); m.scale.setScalar(0.4 + 1.3 * p); (m.material as THREE.MeshToonMaterial).opacity = 0.85 * (1 - p); }));
   }
 }
@@ -640,8 +640,14 @@ function camera(k: Kit, name: string): Built {
   if (TIP) tipStand(k, d, name);
   // suelo de delante también en los escenarios hechos a mano (21-12-2026; los del kit ya lo traen de dress): con el acabado del humor
   if (has("clay_depth") && !k.s.children.some((o) => o.name === "suelo_delante")) {
-    let gc: number | undefined; k.s.traverse((o) => { if (gc === undefined && typeof o.userData.ground === "number") gc = o.userData.ground; });
-    foreGround({ THREE }, k, d.stand, [...name].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) % 9973, surfaceOf(name, indoor, gc));
+    // el suelo que de verdad hay delante (rayo hacia abajo: un aparcamiento sobre hierba es asfalto, no hierba)
+    let gc: number | undefined; k.s.updateMatrixWorld(true);
+    const ray = new THREE.Raycaster(new THREE.Vector3(0, 6, d.stand + 2.3), new THREE.Vector3(0, -1, 0), 0, 6.3);
+    const hit = ray.intersectObjects(k.s.children, true).find((h) => (h.object as THREE.Mesh).isMesh && h.point.y < 0.12);
+    const hm = hit && ((hit.object as THREE.Mesh).material as THREE.MeshStandardMaterial);
+    if (hm && hm.color) gc = hm.color.getHex();
+    if (gc === undefined) k.s.traverse((o) => { if (gc === undefined && typeof o.userData.ground === "number") gc = o.userData.ground; });
+    foreGround({ THREE }, k, d.stand, [...name].reduce((a, ch) => a * 31 + ch.charCodeAt(0), 7) % 9973, surfaceOf(name, indoor, gc), Math.max(0.016, (hit?.point.y ?? 0) + 0.008));   // encima del suelo que haya (arena del rodeo)
   }
   // Norma común: todo lo que se apoya toca el suelo. Cada pieza suelta del escenario debe tener su punto más bajo en y ≈ 0
   // (las que van sobre otra cosa o vuelan se marcan con userData.air). Si no, el render se para aquí con el nombre del escenario.
@@ -4014,7 +4020,7 @@ function renderCavity(r: THREE.WebGLRenderer, p: Post, s: THREE.Scene, c: THREE.
   r.setRenderTarget(p.rtC); r.render(s, c);
   p.quad.material = p.gmat; r.setRenderTarget(p.rtG); r.render(p.scene, p.cam); p.quad.material = p.mat;
   // normales sin contornos, sin niebla y sin textos planos
-  const hidden: THREE.Object3D[] = []; s.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (o.visible && m && OUTSET.has(m)) { o.visible = false; hidden.push(o); } });
+  const hidden: THREE.Object3D[] = []; s.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (o.visible && m && (OUTSET.has(m) || (m.transparent && m.opacity < 0.9))) { o.visible = false; hidden.push(o); } });   // 21-12-2026: humo, vapor y cristales sin contorno de tinta (el humo de la parrilla salía como globos con borde)
   const fog = s.fog; s.fog = null; s.overrideMaterial = p.nmat;
   const shadows = r.shadowMap.enabled;
   try {

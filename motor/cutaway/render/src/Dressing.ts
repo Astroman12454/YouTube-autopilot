@@ -123,9 +123,10 @@ export function surfaceOf(text: string, indoor: boolean, ground?: number, floor?
   if (/court|pickleball|tennis|gym|rink|arena|stadium field/i.test(text)) return "court";
   if (indoor) return "floor";
   const g = groundKind(floor ?? ground ?? 0x7cc95a);
+  if (g === "sand" && !/beach|sea|coast|island|ocean|shore|lake|pool|spring/i.test(text)) return "dirt";   // arena de rodeo o desierto: sin conchas
   return g === "paved" ? "paved" : g;
 }
-export function foreGround(A: O, k: O, stand: number, seed: number, kind: SurfaceKind) {
+export function foreGround(A: O, k: O, stand: number, seed: number, kind: SurfaceKind, y = 0.016) {
   const R = (i: number) => rnd(seed * 7 + i * 13.37);
   const m = canvasMesh(A, 8, 4.6, (c) => {
     c.clearRect(0, 0, 512, 296);
@@ -152,6 +153,11 @@ export function foreGround(A: O, k: O, stand: number, seed: number, kind: Surfac
       for (let i = 0; i < 10; i++) { const y = 296 - i * 30, x = 230 + (i % 2 ? 22 : -22) + i * 6; dot(x, y, 9, 15, "rgba(80,55,25,.2)"); }   // pisadas
       for (let i = 0; i < 40; i++) dot(R(i) * 512, R(i + 9) * 296, 2 + R(i + 3) * 4, 1.5 + R(i + 4) * 3, kind === "sand" ? "rgba(255,245,220,.5)" : "rgba(90,70,50,.4)", R(i));
       if (kind === "sand") for (let i = 0; i < 4; i++) dot(80 + R(i + 50) * 360, 60 + R(i + 60) * 180, 7, 5, "rgba(255,200,190,.8)");   // conchas
+      else {   // tierra: surcos de rastrillo, huellas de herradura y briznas de paja
+        c.strokeStyle = "rgba(70,45,20,.22)"; c.lineWidth = 3; for (let j = 0; j < 7; j++) { c.beginPath(); c.arc(256, 560, 300 + j * 26, Math.PI * 1.15, Math.PI * 1.85); c.stroke(); }
+        for (let i = 0; i < 9; i++) { const x = 70 + R(i + 150) * 380, y = 30 + R(i + 160) * 240; c.strokeStyle = "rgba(60,38,18,.4)"; c.lineWidth = 4; c.beginPath(); c.arc(x, y, 9, Math.PI * 0.15, Math.PI * 0.85, true); c.stroke(); }
+        c.strokeStyle = "rgba(232,200,90,.85)"; c.lineWidth = 2.5; for (let i = 0; i < 26; i++) { const x = R(i + 170) * 512, y = R(i + 180) * 296, a = R(i + 190) * 3; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 16 * Math.cos(a), y + 16 * Math.sin(a)); c.stroke(); }
+      }
     } else if (kind === "snow") {
       for (let i = 0; i < 12; i++) { const y = 296 - i * 26, x = 200 + (i % 2 ? 18 : -18) + i * 9; dot(x, y, 8, 13, "rgba(120,140,180,.22)"); }
       for (let i = 0; i < 20; i++) dot(R(i) * 512, R(i + 9) * 296, 10 + R(i + 3) * 20, 4, "rgba(150,170,210,.12)", R(i));
@@ -161,7 +167,7 @@ export function foreGround(A: O, k: O, stand: number, seed: number, kind: Surfac
       c.save(); c.translate(120 + R(90) * 260, 70 + R(91) * 150); c.rotate(R(92) * 3); c.fillStyle = "rgba(255,255,250,.85)"; c.fillRect(-18, -24, 36, 48); c.fillStyle = "rgba(60,60,70,.35)"; for (let j = 0; j < 6; j++) c.fillRect(-12, -16 + j * 6, 24 - (j % 3) * 4, 2); c.restore();   // papel caído
     }
   }, 512, 296);
-  m.rotation.x = -Math.PI / 2; m.position.set(0, 0.016, stand + 2.3); m.receiveShadow = true; m.userData.plane = true; m.name = "suelo_delante"; k.s.add(m);
+  m.rotation.x = -Math.PI / 2; m.position.set(0, y, stand + 2.3); m.receiveShadow = true; m.userData.plane = true; m.name = "suelo_delante"; k.s.add(m);
 }
 
 /** Pared del fondo: cuadros, pósteres y estantes donde está libre (una pared lisa se ve vacía en vertical). */

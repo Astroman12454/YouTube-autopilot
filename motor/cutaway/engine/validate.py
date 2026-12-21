@@ -1670,6 +1670,128 @@ def validate(ep: dict) -> list[str]:
     return errs
 
 
+STILL_CAM_MAX = 0.60        # parte de los beats 3D que puede llevar `cam`; por encima, aviso (los virales contados: 50 % de planos quietos)
+_SELF_MOVING = ("stage", "drop", "smash", "fx", "slowmo", "freeze", "panels", "door")   # el beat ya se mueve solo: ahí sobra la cámara
+_MOVING_POSES = ("walk", "run", "jump", "fall", "dance", "panic", "spin", "throw", "punch", "sneak", "cheer")
+
+
+def _mascots(b: dict) -> list[dict]:
+    """Gráficos mascota del beat. El campo es `graphic` (uno o lista); `graphics` se acepta por si acaso (el aviso de cámara
+    leía solo `graphics`, que ningún guion usa: no veía las poses de movimiento; arreglado el 21-12-2026)."""
+    out: list[dict] = []
+    for key in ("graphic", "graphics"):
+        g = b.get(key)
+        out += [x for x in (g if isinstance(g, list) else [g] if g else []) if isinstance(x, dict) and x.get("type", "mascot") == "mascot"]
+    return out
+
+
+def _beat_moves_alone(b: dict) -> bool:
+    if any(b.get(k) for k in _SELF_MOVING):
+        return True
+    return any(g.get("pose") in _MOVING_POSES or g.get("take") or g.get("path") or g.get("ride") for g in _mascots(b))
+
+
+def advice(ep: dict) -> list[str]:
+    """Avisos que NO bloquean (B4, 21-12-2026): lo que nos separa de los virales y se arregla al escribir el guion.
+
+    Cámara quieta (`viral_gap`): los virales contados dejan la cámara fija en la mitad de los planos; nosotros la movíamos en el 97 %
+    de los beats. Con más del 60 % de los beats 3D con `cam`, se dice cuántos sobran y en cuáles quitarla primero (donde la acción
+    ya mueve el plano). Las recreaciones (`viral_ref`) copian la cámara de su ficha: no se avisa.
+    """
+    out: list[str] = []
+    if ep.get("format") != "humor":
+        return out
+    if ep.get("viral_ref"):
+        return _unseen_actions(ep)
+    beats: list[tuple[str, int, dict]] = []
+    for sc in ep.get("scenes") or []:
+        v = sc.get("visual") or {}
+        bg = v.get("bg")
+        for i, b in enumerate(v.get("beats") or []):
+            bg = b.get("bg", bg)
+            if isinstance(bg, str) and bg.startswith("toon_"):
+                beats.append((str(sc.get("id")), i, b))
+    moving = [(sid, i, b) for sid, i, b in beats if b.get("cam")]
+    if len(beats) >= 4 and len(moving) / len(beats) > STILL_CAM_MAX:
+        spare = len(moving) - int(len(beats) * STILL_CAM_MAX)
+        first = [f"{sid} beat {i}" for sid, i, b in moving if _beat_moves_alone(b) and b["cam"] != "whip"]
+        rest = [f"{sid} beat {i}" for sid, i, b in moving if not _beat_moves_alone(b) and b["cam"] in ("orbit", "track", "dutch")]
+        where = (first + rest)[:spare]
+        out.append(f"cámara: {len(moving)} de {len(beats)} beats llevan `cam` ({len(moving) / len(beats):.0%}); los virales dejan la cámara "
+                   f"quieta en la mitad. Quita `cam` en {spare} beat(s) (máx. {STILL_CAM_MAX:.0%})"
+                   + (f", primero donde la acción ya mueve el plano: {', '.join(where)}" if where else ""))
+    out += _unseen_actions(ep)
+    return out
+
+
+# Lo que se narra se ve, 2.ª parte (B5, 21-12-2026): verbos de acción de la vida diaria que el motor ya sabe enseñar con una pose, un
+# gag o un campo del beat. `narrated_actions` (bloquea) cubre las acciones grandes del catálogo `stages`; esto avisa de las pequeñas.
+# (nombre, patrón en la narración, poses que la enseñan, campos del beat que la enseñan, campos de la mascota, stages, arreglo)
+_SEEN = (
+    ("correr", r"\b(?:runs?|ran|running|sprint(?:s|ed)?|chas(?:e|es|ed|ing)|flee|flees|fled|escap(?:e|es|ed))\b(?! out of| a | an | the (?:show|company|business|numbers))",
+     ("run",), (), ("path", "ride"), (), '"pose": "run" (con "path" si va a un sitio)'),
+    ("andar / entrar", r"\b(?:walk(?:s|ed)?|stroll(?:s|ed)?|march(?:es|ed)?|wander(?:s|ed)?|storm(?:s|ed)?|burst(?:s)?) (?:in|into|to|out|up|over|through|across|away|back|past|down)\b|\benter(?:s|ed)?\b",
+     ("walk", "run", "sneak", "open_door"), ("door",), ("path", "ride"), (), '"pose": "walk" (+ "door": "slide"|"swing" si entra en un sitio)'),
+    ("saltar", r"\b(?:jump(?:s|ed)?|leap(?:s|ed|t)?|hop(?:s|ped)?)\b", ("jump",), (), (), (), '"pose": "jump"'),
+    ("caerse", r"\b(?:falls?|fell|slip(?:s|ped)?|trip(?:s|ped)?|face-?plant(?:s|ed)?|collaps(?:e|es|ed))\b(?! in love| asleep| for | behind| apart| short)",
+     ("fall", "lie", "dead", "faint"), (), (), (), '"pose": "fall"'),
+    ("bailar", r"\b(?:danc(?:e|es|ed|ing)|twerk(?:s|ed|ing)?)\b", ("dance",), ("lights",), (), ("party", "concert", "wedding"), '"pose": "dance"'),
+    ("gritar", r"\b(?:scream(?:s|ed|ing)?|yell(?:s|ed|ing)?|shriek(?:s|ed)?)\b", ("scream", "panic"), (), (), (), '"pose": "scream"'),
+    ("esconderse", r"\b(?:hides?|hid|hiding|sneak(?:s|ed)?|snuck|tiptoe(?:s|d)?|creeps?|crept)\b", ("hide", "sneak"), (), (), (), '"pose": "hide" o "sneak"'),
+    ("comer", r"\b(?:eats?|ate|eating|bites?|bit|swallow(?:s|ed)?|devour(?:s|ed)?|chew(?:s|ed)?)\b",
+     ("eat",), (), (), ("powerup", "eating_contest", "bbq", "date"), '"pose": "eat" (lleva hamburguesa; otro objeto con "prop")'),
+    ("beber", r"\b(?:drinks?|drank|drinking|sip(?:s|ped)?|chug(?:s|ged)?)\b", ("drink",), (), (), ("party", "bbq", "date"), '"pose": "drink" (botella; vaso con "prop": "cup")'),
+    ("sentarse", r"\b(?:sits?|sat) (?:down|on|in|at|next|there|here)\b", ("sit", "stand_up"), (), ("ride",), ("date", "flight", "trial", "doctor"), '"pose": "sit" (aparece su silla)'),
+    ("dormir / desmayarse", r"\b(?:sleeps?|slept|naps?|napped|pass(?:es|ed)? out|faint(?:s|ed)?|fall(?:s)? asleep|fell asleep|wakes? up|woke up|knocked out)\b",
+     ("lie", "sleep", "faint", "dead", "stand_up", "stretch"), ("dream",), (), (), '"pose": "lie" (y "fx": "zzz"); al despertar, "stretch" o "stand_up"'),
+    ("llorar", r"\b(?:cry|cries|cried|crying|sob(?:s|bed|bing)?|weep(?:s|ing)?|wept)\b", ("cover", "plead"), (), (), ("funeral",), '"mood": "cry"'),
+    ("reírse", r"\b(?:laugh(?:s|ed|ing)?|cackl(?:e|es|ed))\b", ("laugh",), (), (), (), '"pose": "laugh"'),
+    ("abrazar / besar", r"\b(?:hug(?:s|ged)?|kiss(?:es|ed)?)\b", ("hug", "kiss"), (), (), ("wedding", "proposal", "date"), '"pose": "hug" o "kiss"'),
+    ("pegar", r"\b(?:punch(?:es|ed)?|fights?|fought|slap(?:s|ped)?|kick(?:s|ed)?)\b", ("punch",), ("vs",), (), ("boss_fight",), '"pose": "punch" (o "stage": "boss_fight")'),
+    ("lanzar", r"\b(?:throws?|threw|toss(?:es|ed)?|yeet(?:s|ed)?)\b", ("throw",), ("drop", "smash"), (), ("dunk", "touchdown"), '"pose": "throw" (el "prop" vuela hasta el otro personaje)'),
+    ("llamar / escribir al móvil", r"\b(?:calls?|called|texts?|texted|dial(?:s|ed)?|facetime(?:s|d)?) (?:you|your|his|her|my|the|him|me|mom|dad|911|them|a|an)\b",
+     ("phone", "call"), ("call", "texts", "typing"), (), (), '"pose": "phone" o el rótulo "call"/"texts"'),
+    ("pagar / dar", r"\b(?:pays?|paid|tip(?:s|ped)?|venmo(?:s|ed)?|hand(?:s|ed)? (?:over|you|him|her|them))\b", ("give", "pay"), ("receipt",), (), ("checkout",), '"pose": "give" (billetes en la mano) o "receipt"'),
+    ("coger / robar", r"\b(?:grab(?:s|bed)?|steals?|stole|snatch(?:es|ed)?)\b", ("grab", "pull", "run"), (), (), (), '"pose": "grab"'),
+    ("firmar / escribir", r"\b(?:signs?|signed|writes?|wrote)\b", ("write", "sign"), ("stamp",), (), ("hired", "wedding"), '"pose": "write"'),
+    ("trepar / colgarse", r"\b(?:climb(?:s|ed)?|hang(?:s)? (?:from|off|on)|dangl(?:e|es|ed))\b", ("hang", "jump"), (), (), (), '"pose": "hang"'),
+    ("arrodillarse / suplicar", r"\b(?:kneel(?:s|ed)?|knelt|beg(?:s|ged)?|plead(?:s|ed)?)\b", ("kneel", "plead"), (), (), ("proposal",), '"pose": "kneel" o "plead"'),
+    ("aplaudir / celebrar", r"\b(?:clap(?:s|ped)?|applaud(?:s|ed)?|celebrat(?:e|es|ed)|cheer(?:s|ed)?)\b", ("clap", "cheer", "dance", "jump"), (), (), ("award", "graduation", "party"), '"pose": "cheer" o "clap"'),
+    ("conducir / ir montado", r"\b(?:driv(?:e|es|ing)|drove|rides?|rode)\b", (), (), ("ride",), (), '"ride": "cart|scooter|bumper|golf" en la mascota'),
+)
+UNSEEN_MAX = 4          # avisos de acción sin verse por guion, como mucho (los primeros: el gancho pesa más)
+
+
+def _action_seen(row: tuple, beats: list[dict]) -> bool:
+    _, _, poses, bkeys, mkeys, stages, _ = row
+    for b in beats:
+        if any(b.get(k) for k in bkeys) or str(b.get("stage") or b.get("shows") or "").split(":")[0] in stages:
+            return True
+        for g in _mascots(b):
+            if g.get("pose") in poses or any(g.get(k) for k in mkeys) or (row[0] == "llorar" and g.get("mood") in ("cry", "sad")):
+                return True
+    return False
+
+
+def _unseen_actions(ep: dict) -> list[str]:
+    """Una frase de una escena 3D con un verbo de acción que ninguna pose, gag ni campo de esa escena enseña → aviso con el arreglo.
+    No bloquea (los verbos se usan también en sentido figurado). Vale también para las recreaciones: lo narrado se tiene que ver."""
+    out: list[str] = []
+    for sc in ep.get("scenes") or []:
+        v = sc.get("visual") or {}
+        beats = [b for b in v.get("beats") or [] if isinstance(b, dict)]
+        if not any(str(b.get("bg") or v.get("bg") or "").startswith("toon_") for b in beats):
+            continue
+        text = str(sc.get("narration", "")).lower().replace("’", "'")
+        for row in _SEEN:
+            m = re.search(row[1], text)
+            if m and not _action_seen(row, beats):
+                out.append(f"escena {sc.get('id')}: se narra «{m.group(0).strip()}» ({row[0]}) y ningún beat lo enseña: {row[6]}")
+    if len(out) > UNSEEN_MAX:
+        out = out[:UNSEEN_MAX] + [f"… y {len(out) - UNSEEN_MAX} acción(es) narrada(s) más sin verse"]
+    return out
+
+
 def load_and_validate(path: Path) -> dict:
     ep = json.loads(Path(path).read_text(encoding="utf-8"))
     errs = validate(ep)
