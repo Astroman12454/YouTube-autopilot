@@ -1,0 +1,70 @@
+{
+  "episode_id": "2026-12-21-burrito-boss-01-en",
+  "title": "I Ate A Burrito That Took Eleven Minutes",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 0.981,
+  "duration_s": 20.1,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 5.1
+    },
+    {
+      "id": "s2",
+      "start_s": 5.1,
+      "seconds": 3.53
+    },
+    {
+      "id": "s3",
+      "start_s": 8.63,
+      "seconds": 3.2
+    },
+    {
+      "id": "s4",
+      "start_s": 11.83,
+      "seconds": 3.2
+    },
+    {
+      "id": "s5",
+      "start_s": 15.03,
+      "seconds": 5.07
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "I Ate A Burrito That Took Eleven Minutes",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 2.87,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 83.4,
+      "local_moving_pct": 83.1,
+      "dead_pct": 16.6,
+      "longest_dead_s": 0.27,
+      "moving_area_pct": 17.0,
+      "composition_change_s": 2.01,
+      "hard_cuts": 3
+    },
+    "duration_s": 20.1,
+    "lufs": -14.2,
+    "size_mb": 14.4
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 75.0,
+    "median_offset_ms": 60
+  }
+}

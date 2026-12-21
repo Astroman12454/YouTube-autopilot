@@ -1,0 +1,13 @@
+{"ts": "2026-12-21T14:45:17", "event": "episode_valid", "episode": "2026-12-21-burrito-boss-01-en", "scenes": 5, "words": 52}
+{"ts": "2026-12-21T14:45:17", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-21T14:45:25", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-21T14:45:25", "event": "voice_pauses", "before_s": 18.96, "after_s": 18.17, "removed_s": 0.79, "longest_gap_s": 0.41}
+{"ts": "2026-12-21T14:45:25", "event": "voice_paced", "raw_s": 18.96, "tight_s": 18.17, "tempo": 1.0, "wps": 2.86}
+{"ts": "2026-12-21T14:45:33", "event": "subtitles_forced", "match": 0.981, "words": 52}
+{"ts": "2026-12-21T14:45:33", "event": "voice_acted", "duration_s": 18.31}
+{"ts": "2026-12-21T14:45:33", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-21T14:45:33", "event": "timeline", "method": "forced", "duration_s": 20.1, "cuts": [5.1, 8.63, 11.83, 15.03]}
+{"ts": "2026-12-21T14:45:33", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-21T14:45:33", "event": "payoff", "at": [11.83]}
+{"ts": "2026-12-21T15:11:02", "event": "render_done", "seconds": 1529.0}
+{"ts": "2026-12-21T15:12:28", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 83.4, "local_moving_pct": 83.1, "dead_pct": 16.6, "longest_dead_s": 0.27, "moving_area_pct": 17.0, "composition_change_s": 2.01, "hard_cuts": 3}, "duration_s": 20.1, "lufs": -14.2, "size_mb": 14.4}
