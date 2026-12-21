@@ -454,6 +454,8 @@ def hook_upgrades(ep: dict) -> list:
         ups.append("tight_frame")
     if clay_on(ep) and "cast_v2" not in ups:   # aspecto del reparto (ojos, pelo, ropa redondeada): norma desde el 21-12-2026 (aprobado por Luis, 14:32)
         ups.append("cast_v2")
+    if clay_on(ep) and "body_v2" not in ups:   # cuerpos con forma (torso, hombros, piernas, manos, zapatos): norma desde el 21-12-2026 (aprobado por Luis, 15:09)
+        ups.append("body_v2")
     return ups
 
 
