@@ -1,0 +1,11 @@
+{"ts": "2026-12-21T15:11:24", "event": "episode_valid", "episode": "2026-12-21-elevator-leader-01-en", "scenes": 8, "words": 95}
+{"ts": "2026-12-21T15:11:24", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-21T15:11:35", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-21T15:11:35", "event": "voice_pauses", "before_s": 36.37, "after_s": 33.32, "removed_s": 3.05, "longest_gap_s": 0.43}
+{"ts": "2026-12-21T15:11:36", "event": "voice_paced", "raw_s": 36.37, "tight_s": 33.32, "tempo": 1.0, "wps": 2.85}
+{"ts": "2026-12-21T15:11:45", "event": "subtitles_forced", "match": 1.0, "words": 95}
+{"ts": "2026-12-21T15:11:45", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-21T15:11:45", "event": "timeline", "method": "forced", "duration_s": 34.23, "cuts": [6.13, 10.73, 15.6, 18.67, 23.93, 27.47, 30.5]}
+{"ts": "2026-12-21T15:11:45", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-21T15:42:20", "event": "render_done", "seconds": 1834.9}
+{"ts": "2026-12-21T15:44:08", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 91.6, "local_moving_pct": 91.5, "dead_pct": 8.4, "longest_dead_s": 0.2, "moving_area_pct": 14.0, "composition_change_s": 1.9, "hard_cuts": 0}, "duration_s": 34.23, "lufs": -14.3, "size_mb": 24.3}

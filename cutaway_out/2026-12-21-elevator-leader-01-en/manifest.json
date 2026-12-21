@@ -1,0 +1,99 @@
+{
+  "episode_id": "2026-12-21-elevator-leader-01-en",
+  "title": "POV: You Pressed Every Elevator Button",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 34.23,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 6.13
+    },
+    {
+      "id": "s2",
+      "start_s": 6.13,
+      "seconds": 4.6
+    },
+    {
+      "id": "s3",
+      "start_s": 10.73,
+      "seconds": 4.87
+    },
+    {
+      "id": "s4",
+      "start_s": 15.6,
+      "seconds": 3.07
+    },
+    {
+      "id": "s5",
+      "start_s": 18.67,
+      "seconds": 5.27
+    },
+    {
+      "id": "s6",
+      "start_s": 23.93,
+      "seconds": 3.53
+    },
+    {
+      "id": "s7",
+      "start_s": 27.47,
+      "seconds": 3.03
+    },
+    {
+      "id": "s8",
+      "start_s": 30.5,
+      "seconds": 3.73
+    }
+  ],
+  "sources": [
+    {
+      "id": "cbs2016",
+      "title": "CBS Boston 2016: 'Door Close' Buttons On Most Elevators Don't Actually Work",
+      "url": "https://www.cbsnews.com/boston/news/door-close-elevator-button-dont-work-placebo/"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "functional close-door buttons have been phased out since the passage of the Americans With Disabilities Act in 1990",
+      "source_ids": [
+        "cbs2016"
+      ]
+    }
+  ],
+  "metadata": {
+    "youtube_title": "POV: You Accidentally Paid For Nine People",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 0.5,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 91.6,
+      "local_moving_pct": 91.5,
+      "dead_pct": 8.4,
+      "longest_dead_s": 0.2,
+      "moving_area_pct": 14.0,
+      "composition_change_s": 1.9,
+      "hard_cuts": 0
+    },
+    "duration_s": 34.23,
+    "lufs": -14.3,
+    "size_mb": 24.3
+  },
+  "audio_sync": {
+    "cuts": 7,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 53
+  }
+}
