@@ -57,6 +57,35 @@ def main(pub: Path) -> None:
             time.sleep(3 + 4 * intento)
 
 
+# 21-12-2026: con la calidad nueva (3D en HD, CRF 16) final.mp4 pasa de ~32 a ~45 MB y la API de blobs lo rechaza («input too large»,
+# 422): el vídeo de la discoteca pasó el QA y no se guardó. Los archivos grandes se suben con git en un repositorio vacío de un solo
+# archivo (rama temporal tmp/blob-<sha>, sin descargar la rama renders); el blob queda en GitHub con el mismo sha y el commit de la API lo usa.
+BIG = 25_000_000
+
+
+def _git_blob(f: Path) -> str:
+    import subprocess
+    import tempfile
+    run = lambda *a, **k: subprocess.run(a, check=True, capture_output=True, text=True, **k).stdout.strip()
+    with tempfile.TemporaryDirectory() as d:
+        g = lambda *a: run("git", "-C", d, *a)
+        g("init", "-q"); sha = g("hash-object", "-w", str(f))
+        g("update-index", "--add", "--cacheinfo", f"100644,{sha},{f.name}")
+        tree = g("write-tree")
+        env = {**os.environ, "GIT_AUTHOR_NAME": "mayday-bot", "GIT_AUTHOR_EMAIL": "actions@users.noreply.github.com",
+               "GIT_COMMITTER_NAME": "mayday-bot", "GIT_COMMITTER_EMAIL": "actions@users.noreply.github.com"}
+        commit = run("git", "-C", d, "commit-tree", tree, "-m", f"blob {f.name}", env=env)
+        url = f"https://x-access-token:{os.environ['GITHUB_TOKEN']}@github.com/{os.environ['GITHUB_REPOSITORY']}.git"
+        ref = f"refs/heads/tmp/blob-{sha[:12]}"
+        run("git", "-C", d, "push", "-q", "-f", url, f"{commit}:{ref}")
+    try:
+        call("DELETE", f"/git/{ref.removeprefix('refs/')}")
+    except urllib.error.HTTPError:
+        pass   # la rama temporal sobra pero no estorba
+    print(f"  {f.name}: subido con git ({sha[:7]})", flush=True)
+    return sha
+
+
 def _commit(eps: list[Path], blobs: dict[str, str]) -> tuple[str, int]:
     try:
         parent = call("GET", "/git/ref/heads/renders")["object"]["sha"]
@@ -74,7 +103,8 @@ def _commit(eps: list[Path], blobs: dict[str, str]) -> tuple[str, int]:
             rel = prefix + f.relative_to(d).as_posix(); new.add(rel)
             if rel not in blobs:
                 print(f"subiendo {rel} ({f.stat().st_size / 1e6:.1f} MB)", flush=True)
-                blobs[rel] = call("POST", "/git/blobs", {"content": base64.b64encode(f.read_bytes()).decode(), "encoding": "base64"})["sha"]
+                blobs[rel] = (_git_blob(f) if f.stat().st_size > BIG else
+                              call("POST", "/git/blobs", {"content": base64.b64encode(f.read_bytes()).decode(), "encoding": "base64"})["sha"])
             entries.append({"path": rel, "mode": "100644", "type": "blob", "sha": blobs[rel]})
         entries += [{"path": t["path"], "mode": "100644", "type": "blob", "sha": None}
                     for t in old if t["type"] == "blob" and t["path"].startswith(prefix) and t["path"] not in new]

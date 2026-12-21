@@ -1628,6 +1628,8 @@ def validate(ep: dict) -> list[str]:
     _who_rules(ep, errs)
     _family_rules(ep, errs)
     _says_rules(ep, errs)
+    _seen_rules(ep, errs)
+    _no_facts(ep, errs)
     _outfit_rules(ep, errs)
     _drop_rules(ep, errs)
     _atmos_rules(ep, errs)
@@ -1882,13 +1884,56 @@ def _unseen_actions(ep: dict) -> list[str]:
         if not any(str(b.get("bg") or v.get("bg") or "").startswith("toon_") for b in beats):
             continue
         text = str(sc.get("narration", "")).lower().replace("’", "'")
+        fig = {str(w).lower() for w in sc.get("figurative") or []}   # verbos en sentido figurado («she fights back» = se venga)
         for row in _SEEN:
             m = re.search(row[1], text)
-            if m and not _action_seen(row, beats):
+            if m and m.group(0).strip() not in fig and not _action_seen(row, beats):
                 out.append(f"escena {sc.get('id')}: se narra «{m.group(0).strip()}» ({row[0]}) y ningún beat lo enseña: {row[6]}")
     if len(out) > UNSEEN_MAX:
         out = out[:UNSEEN_MAX] + [f"… y {len(out) - UNSEEN_MAX} acción(es) narrada(s) más sin verse"]
     return out
+
+
+# Todo lo que se narra se ve (Luis, 21-12-2026 19:03: «cada cosa que se diga en el guion se vea representada; eso es lo que le da la
+# viralidad»). Desde SEEN_FROM bloquea: (1) un verbo de acción narrado que ningún beat de su escena enseña (`_SEEN`; un uso figurado se
+# declara en la escena con "figurative": ["fights"]) y (2) una escena 3D con más frases que beats: cada frase lleva su propio plano
+# con lo que cuenta (pose, gag, rótulo, objeto o viñeta). Los vídeos de antes no cambian.
+SEEN_FROM = "2026-12-22"
+
+
+def _seen_rules(ep: dict, errs: list[str]) -> None:
+    if ep.get("format") != "humor" or str(ep.get("episode_id", ""))[:10] < SEEN_FROM:
+        return
+    for msg in _unseen_actions(ep):
+        if not msg.startswith("…"):
+            errs.append("lo que se narra se ve: " + msg)
+    for sc in ep.get("scenes") or []:
+        v = sc.get("visual") or {}
+        beats = [b for b in v.get("beats") or [] if isinstance(b, dict)]
+        if not any(str(b.get("bg") or v.get("bg") or "").startswith("toon_") for b in beats):
+            continue
+        sents = [x for x in re.split(r"(?<=[.!?])\s+", str(sc.get("narration", "")).strip()) if len(x.split()) >= 3]
+        if len(beats) < len(sents):
+            errs.append(f"lo que se narra se ve: escena {sc.get('id')} tiene {len(sents)} frases y {len(beats)} beat(s); cada frase "
+                        "necesita su beat (on = una palabra de esa frase) que enseñe lo que cuenta")
+
+
+# Sin datos reales (Luis, 21-12-2026 19:03: «cortan el rollo de humor y no hacen nada; no usarlos nunca más»): desde SEEN_FROM un vídeo
+# de humor no lleva dato real, ni claims, ni «Real fact» en la voz. La pieza `fact` queda fijada en none en los dos canales.
+FACT_WORDS = re.compile(r"\b(real fact|fun fact|true fact|true story|according to (a |the )?(study|survey|data))\b", re.I)
+
+
+def _no_facts(ep: dict, errs: list[str]) -> None:
+    if ep.get("format") != "humor" or str(ep.get("episode_id", ""))[:10] < SEEN_FROM:
+        return
+    if (ep.get("exp") or {}).get("fact", "none") != "none":
+        errs.append("sin datos reales (norma de Luis, 21-12-2026): exp.fact tiene que ser none")
+    if ep.get("claims"):
+        errs.append("sin datos reales (norma de Luis, 21-12-2026): el humor no lleva claims")
+    for sc in ep.get("scenes") or []:
+        m = FACT_WORDS.search(str(sc.get("narration", "")))
+        if m:
+            errs.append(f"sin datos reales: escena {sc.get('id')} dice «{m.group(0)}»; todo es humor")
 
 
 def load_and_validate(path: Path) -> dict:

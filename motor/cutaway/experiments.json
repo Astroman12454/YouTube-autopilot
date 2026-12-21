@@ -120,16 +120,19 @@
    "label": "Dato real",
    "options": {
     "none": {
-     "how": "Sin dato real: todo es humor (escenas con framing: true, sin claims)."
+     "how": "Sin dato real: todo es humor (escenas con framing: true, sin claims). NORMA desde el 21-12-2026 (Luis): fijada en los dos canales."
     },
     "end": {
-     "how": "«Real fact: …» al final, con su claim y fuente."
+     "how": "«Real fact: …» al final, con su claim y fuente. RETIRADA el 21-12-2026 (Luis: «los datos reales cortan el rollo de humor; no usarlos nunca más»)",
+     "retired": true
     },
     "start": {
-     "how": "El dato real abre el vídeo y la locura sale de él."
+     "how": "El dato real abre el vídeo y la locura sale de él. RETIRADA el 21-12-2026 (Luis: «los datos reales cortan el rollo de humor; no usarlos nunca más»)",
+     "retired": true
     },
     "woven": {
-     "how": "El dato real dentro de un chiste a mitad del vídeo, sin anunciarlo."
+     "how": "El dato real dentro de un chiste a mitad del vídeo, sin anunciarlo. RETIRADA el 21-12-2026 (Luis: «los datos reales cortan el rollo de humor; no usarlos nunca más»)",
+     "retired": true
     }
    }
   },

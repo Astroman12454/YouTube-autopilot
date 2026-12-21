@@ -1,0 +1,377 @@
+{
+ "episode_id": "2026-12-21-tree-thief-sides-01-en",
+ "title": "POV: You Accidentally Steal A Christmas Tree",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": true,
+ "upgrades": [
+  "squash_stretch"
+ ],
+ "experiment": "Un solo cambio: places many (un sitio nuevo en cada escena) con joke two_sides (MANNERS contra RACCOON) y fact none",
+ "exp": {
+  "opening": "action_open",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "second",
+  "joke": "two_sides",
+  "pace": "fast",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "squash_stretch",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "many"
+ },
+ "characters": [],
+ "metadata": {
+  "youtube_title": "POV: You Accidentally Steal A Christmas Tree",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You sprint off with a Christmas tree. Your manners say pay. Your raccoon says keep running.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_xmaslot",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FREE TREE?",
+      "hi": "RUN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "x": 0.5,
+       "mood": "shock",
+       "path": [
+        [
+         0.2,
+         0
+        ],
+        [
+         0.8,
+         -3
+        ]
+       ],
+       "prop": "bag"
+      },
+      "on": "sprint",
+      "bg": "toon_xmaslot"
+     },
+     {
+      "head": "MANNERS:",
+      "hi": "PAY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "give",
+       "x": 0.5,
+       "mood": "happy",
+       "prop": "cash",
+       "sides": {
+        "left": "MANNERS",
+        "right": "RACCOON",
+        "talk": "left"
+       }
+      },
+      "on": "pay",
+      "bg": "toon_xmaslot"
+     },
+     {
+      "head": "RACCOON:",
+      "hi": "RUN",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "x": 0.5,
+       "mood": "evil",
+       "path": [
+        [
+         0.8,
+         -3
+        ],
+        [
+         0.2,
+         -5
+        ]
+       ],
+       "sides": {
+        "left": "MANNERS",
+        "right": "RACCOON",
+        "talk": "right"
+       }
+      },
+      "on": "running",
+      "bg": "toon_xmaslot"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "So you mail the tree to yourself. Shipping costs eighty bucks. Your raccoon licks the stamp.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_postoffice",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "MAIL IT",
+      "hi": "TO YOURSELF",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "give",
+       "x": 0.5,
+       "mood": "smug",
+       "prop": "bag"
+      },
+      "on": "mail",
+      "bg": "toon_postoffice"
+     },
+     {
+      "head": "SHIPPING:",
+      "hi": "$80",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "facepalm",
+       "x": 0.5,
+       "mood": "angry"
+      },
+      "on": "eighty",
+      "bg": "toon_postoffice",
+      "receipt": [
+       [
+        "TREE",
+        "$0"
+       ],
+       [
+        "SHIPPING",
+        "$80"
+       ]
+      ]
+     },
+     {
+      "head": "THE STAMP:",
+      "hi": "LICKED",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "kiss",
+       "x": 0.5,
+       "mood": "evil"
+      },
+      "on": "licks",
+      "bg": "toon_postoffice"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "You hide in a photo booth. Flash, flash, flash. Four photos of a tree.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_spellingbooth",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "NO ONE SEES",
+      "hi": "ME",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "hide",
+       "x": 0.5,
+       "mood": "scared"
+      },
+      "on": "hide",
+      "bg": "toon_spellingbooth"
+     },
+     {
+      "head": "FLASH.",
+      "hi": "FLASH. FLASH.",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cover",
+       "x": 0.5,
+       "mood": "shock"
+      },
+      "on": "Flash",
+      "bg": "toon_spellingbooth",
+      "freeze": "FLASH. FLASH. FLASH."
+     },
+     {
+      "head": "4 PHOTOS:",
+      "hi": "ALL TREE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "x": 0.5,
+       "mood": "confused"
+      },
+      "on": "Four",
+      "bg": "toon_spellingbooth",
+      "tv": "4 PHOTOS. ALL TREE."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Officer Doug arrests you. Your manners say sorry. Your raccoon tries to bribe him.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_police",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "BUSTED",
+      "hi": "BY DOUG",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "x": 0.5,
+       "mood": "shock"
+      },
+      "on": "arrests",
+      "bg": "toon_police",
+      "stage": "arrest"
+     },
+     {
+      "head": "MANNERS:",
+      "hi": "SORRY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "plead",
+        "x": 0.3,
+        "mood": "sad",
+        "sides": {
+         "left": "MANNERS",
+         "right": "RACCOON",
+         "talk": "left"
+        }
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "pose": "stand",
+        "x": 0.72,
+        "mood": "bored"
+       }
+      ],
+      "on": "sorry",
+      "bg": "toon_police"
+     },
+     {
+      "head": "RACCOON:",
+      "hi": "BRIBE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "give",
+        "x": 0.3,
+        "mood": "evil",
+        "prop": "cash",
+        "sides": {
+         "left": "MANNERS",
+         "right": "RACCOON",
+         "talk": "right"
+        }
+       },
+       {
+        "type": "mascot",
+        "who": "cop",
+        "pose": "shrug",
+        "x": 0.72,
+        "mood": "confused"
+       }
+      ],
+      "on": "bribe",
+      "bg": "toon_police"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Now the whole town is screaming. Your raccoon never learns, and that's why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_townsquare",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE TOWN:",
+      "hi": "SCREAMING",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "x": 0.5,
+       "mood": "scared"
+      },
+      "on": "screaming",
+      "bg": "toon_townsquare"
+     },
+     {
+      "head": "RACCOON:",
+      "hi": "NEVER LEARNS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "x": 0.5,
+       "mood": "smug",
+       "sides": {
+        "left": "MANNERS",
+        "right": "RACCOON",
+        "talk": "right"
+       }
+      },
+      "on": "never",
+      "bg": "toon_townsquare"
+     }
+    ]
+   }
+  }
+ ]
+}
