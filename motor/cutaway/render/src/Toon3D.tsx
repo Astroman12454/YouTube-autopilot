@@ -2885,6 +2885,15 @@ export function torsoShape(fem: boolean, k = 1) {
   const g = new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r, y * k + (1 - k) * 0.38)), 24); g.computeVertexNormals();
   TORSO.set(key, g); return g;
 }
+/** Cinturón que abraza la cintura (21-12-2026, Luis: «los cinturones se ven rarísimos, sobresalen del cuerpo»): antes era una caja plana más
+ *  ancha y más honda que el tronco, como una bandeja alrededor de la cintura. Ahora es un aro elíptico 4–6 mm más grande que el cuerpo a esa
+ *  altura (rx, rz = radios del tronco en la cintura), con la hebilla pegada delante. */
+export function waistBelt(k: { mesh: (g: THREE.BufferGeometry, c: number, x: number, y: number, z: number, line?: number, parent?: THREE.Object3D) => THREE.Mesh; box: (w: number, h: number, d: number, c: number, x: number, y: number, z: number, r?: number, p?: THREE.Object3D) => THREE.Mesh },
+  torso: THREE.Object3D, rx: number, rz: number, y: number, color: number, h = 0.06, buckle = 0xd8b23a) {
+  const ring = k.mesh(new THREE.CylinderGeometry(1, 1, h, 32), color, 0, y, 0, 0.02, torso); ring.scale.set(rx + 0.005, 1, rz + 0.005);
+  if (buckle >= 0) k.box(0.075, h + 0.012, 0.02, buckle, 0, y, rz + 0.01, 0.008, torso);
+  return ring;
+}
 /** Zapato (las piezas de la rodilla a la altura del pie) girado `ang` por el tobillo; ang = 0 lo deja como se construyó. */
 export function flatFoot(knee: THREE.Object3D, ang: number, S: number) {
   let parts = knee.userData.foot as { o: THREE.Object3D; p: THREE.Vector3; rx: number }[] | undefined;
@@ -3183,7 +3192,7 @@ function buildEarl3D(k: Kit) {
   const belly = k.mesh(new THREE.SphereGeometry(0.2, 20, 14), 0xffffff, 0, 0.2, 0.1, 0.03, torso); belly.scale.set(1.05, 1, 0.7); belly.userData.jig = "belly";   // barriga con camiseta blanca (con inercia, Cartoon.ts)
   if (has("cast_v2")) { const tee = new THREE.Mesh(new THREE.CapsuleGeometry(0.26, 0.32, 6, 16), T(0xffffff)); tee.position.set(0, 0.35, 0.025); tee.scale.set(0.4, 0.98, 0.83); torso.add(tee); }   // camiseta que asoma por la chaqueta, redondeada
   else k.box(0.26, 0.42, 0.06, 0xffffff, 0, 0.42, 0.2, 0.03, torso);
-  k.box(0.56, 0.07, 0.44, 0x5a3a1a, 0, 0.04, 0.02, 0.02, torso); k.box(0.1, 0.08, 0.05, 0xd8b23a, 0, 0.04, 0.24, 0.01, torso);
+  waistBelt(k, torso, 0.236, 0.2, 0.04, 0x5a3a1a, 0.07);   // cinturón pegado al cuerpo (antes una caja de 0,56 × 0,44 que sobresalía)
   const arm = (x: number) => {
     if (has("clay_depth")) return clayArm(k, torso, x, 0.6, .30, 0xc8282e, SK, SK);
     const sh = k.group(x, 0.6, 0, torso); k.cyl(0.06, 0.055, 0.3, SK, 0, -0.15, 0, sh);
@@ -3469,7 +3478,7 @@ function buildGary3D(k: Kit) {
   polo.add(new THREE.Mesh(polo.geometry, OUT(0.035))); torso.add(polo);
   [-1, 1].forEach((s) => { const c = k.box(0.12, 0.03, 0.07, COL, 0.065 * s, 0.6, 0.12, 0.01, torso); c.rotation.z = 0.35 * s; });   // cuello del polo
   [0.5, 0.44].forEach((y) => k.ball(0.012, 0xffffff, 0, y, 0.15, torso));   // botones
-  k.box(0.42, 0.055, 0.31, 0x3a2a1a, 0, 0.03, 0.0, 0.02, torso); k.box(0.07, 0.06, 0.04, 0xd8b23a, 0, 0.03, 0.16, 0.01, torso);   // cinturón con hebilla: polo por dentro
+  waistBelt(k, torso, 0.152, 0.11, 0.03, 0x3a2a1a, 0.055);   // cinturón con hebilla pegado al cuerpo: polo por dentro
   const arm = (x: number) => { const sh = k.group(x, 0.6, 0, torso); k.cyl(0.065, 0.06, 0.12, POLO, 0, -0.05, 0, sh); k.cyl(0.048, 0.046, 0.2, SK, 0, -0.18, 0, sh);
     const el = k.group(0, -0.29, 0, sh); k.cyl(0.046, 0.042, 0.27, SK, 0, -0.135, 0, el); const hand = k.ball(0.065, SK, 0, -0.29, 0, el);
     k.cyl(0.03, 0.03, 0.012, 0xc8c8cc, 0, -0.22, 0, el, 12); return { sh, el, hand }; };   // reloj
@@ -3606,7 +3615,7 @@ function buildFamily3D(k: Kit, who: string) {
   else { shirt.position.y = 0.34; shirt.scale.set(sp.belly, 1, 0.72 * sp.belly); shirt.castShadow = true; }
   shirt.add(new THREE.Mesh(shirt.geometry, OUT(0.035))); torso.add(shirt);
   if (sp.skirt) { const sk = k.cyl(0.2 * sp.belly, 0.3, 0.42, sp.bottom, 0, -0.12, 0, torso, 24); sk.scale.z = 0.8; }   // falda acampanada hasta la rodilla
-  else k.box(0.42 * sp.belly, 0.06, 0.31 * sp.belly, 0x3a2a1a, 0, 0.03, 0, 0.02, torso);   // cinturón
+  else waistBelt(k, torso, (BODY2 ? 0.185 * 1.14 : 0.152) * sp.belly, (BODY2 ? 0.185 * 0.78 : 0.152 * 0.72) * sp.belly, BODY2 ? 0.035 : 0.03, 0x3a2a1a);   // cinturón pegado al cuerpo
   const V2 = has("cast_v2");   // propuesta 21-12-2026 (Luis: «mejorar cómo se ven los personajes, las caras, los cuerpos… de todos»)
   // ropa encima de la camisa como una capa redondeada que se abre por delante (antes dos tablas planas pegadas al pecho)
   const overShell = (color: number, y: number, len: number, front: number) => {
@@ -3633,7 +3642,8 @@ function buildFamily3D(k: Kit, who: string) {
   if (sp.apron) { k.box(0.34 * sp.belly, 0.62, 0.02, sp.apron, 0, 0.18, 0.155 * sp.belly, 0.01, torso); k.box(0.2, 0.1, 0.022, A_shade(sp.apron), 0, 0.12, 0.17 * sp.belly, 0.005, torso); }
   if (sp.tag) { k.box(0.12, 0.05, 0.02, 0xf4f4f2, -0.1, 0.5, 0.17 * sp.belly, 0.005, torso); }
   if (sp.badge) { const b = k.mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.02, 6), 0xf2c84a, -0.1, 0.5, 0.15 * sp.belly, 0.005, torso); b.rotation.x = Math.PI / 2; b.material = T(0xf2c84a, 0.2);
-    k.box(0.46 * sp.belly, 0.07, 0.33 * sp.belly, 0x1d1d22, 0, 0.04, 0, 0.02, torso); k.box(0.1, 0.12, 0.06, 0x1d1d22, 0.2 * sp.belly, 0.02, 0.1, 0.02, torso); }   // cinturón de servicio
+    const bx = (BODY2 ? 0.185 * 1.14 : 0.152) * sp.belly, bz = (BODY2 ? 0.185 * 0.78 : 0.152 * 0.72) * sp.belly;
+    waistBelt(k, torso, bx + 0.008, bz + 0.008, 0.04, 0x1d1d22, 0.07, 0xb8bcc4); k.box(0.08, 0.12, 0.06, 0x1d1d22, bx * 0.85, 0.0, bz * 0.6, 0.02, torso); }   // cinturón de servicio y funda, pegados al cuerpo
   if (sp.steth) { const tb = k.mesh(new THREE.TorusGeometry(0.12, 0.012, 6, 20, Math.PI * 1.2), 0x1d1d22, 0, 0.56, 0.1, 0.004, torso); tb.rotation.z = Math.PI * 1.4; k.ball(0.03, 0xb8bcc4, 0.05, 0.42, 0.15 * sp.belly, torso); }
   if (sp.pearls) for (let i = 0; i < 9; i++) { const a = Math.PI * (0.15 + 0.7 * (i / 8)); k.ball(0.018, 0xf6f2e8, Math.cos(a) * 0.12, 0.62 - Math.sin(a) * 0.06, 0.12, torso); }
   const arm = (x: number) => { if (has("clay_depth")) return clayArm(k, torso, x * sp.belly, 0.6, .29, sp.top, sp.hoodie ? sp.top : SK, SK);   // acabado de Codex (norma)

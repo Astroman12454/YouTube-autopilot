@@ -225,3 +225,9 @@ def test_cast_v2_is_the_norm_and_body_v2_is_a_proposal():
     from cutaway.engine import validate
     assert '"cast_v2" not in ups' in (Path(validate.__file__)).read_text(encoding="utf-8")
     assert 'const BODY2 = has("body_v2")' in TOON and "export function torsoShape(" in TOON
+
+
+def test_belts_hug_the_waist():
+    """21-12-2026 (Luis: «los cinturones se ven rarísimos, sobresalen del cuerpo»): cinturón = aro pegado a la cintura, nunca una caja ancha."""
+    assert "export function waistBelt(" in TOON and TOON.count("waistBelt(k, torso,") == 4
+    assert "k.box(0.56, 0.07, 0.44, 0x5a3a1a" not in TOON and "k.box(0.42 * sp.belly, 0.06, 0.31 * sp.belly, 0x3a2a1a" not in TOON
