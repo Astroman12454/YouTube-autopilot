@@ -1,0 +1,70 @@
+{
+  "episode_id": "2026-12-21-pizza-slice-boss-01-en",
+  "title": "I Became A Pizza Slice And Fought A Chef",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 14.77,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.7
+    },
+    {
+      "id": "s2",
+      "start_s": 2.7,
+      "seconds": 3.03
+    },
+    {
+      "id": "s3",
+      "start_s": 5.73,
+      "seconds": 2.7
+    },
+    {
+      "id": "s4",
+      "start_s": 8.43,
+      "seconds": 2.27
+    },
+    {
+      "id": "s5",
+      "start_s": 10.7,
+      "seconds": 4.07
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "I Became A Pizza Slice And Fought A Chef",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 4.83,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 96.4,
+      "local_moving_pct": 96.2,
+      "dead_pct": 3.6,
+      "longest_dead_s": 0.07,
+      "moving_area_pct": 16.0,
+      "composition_change_s": 1.47,
+      "hard_cuts": 1
+    },
+    "duration_s": 14.77,
+    "lufs": -14.1,
+    "size_mb": 10.1
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 75.0,
+    "median_offset_ms": 62
+  }
+}

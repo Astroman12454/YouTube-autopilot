@@ -1,0 +1,13 @@
+{"ts": "2026-12-21T15:39:28", "event": "episode_valid", "episode": "2026-12-21-pizza-slice-boss-01-en", "scenes": 5, "words": 46}
+{"ts": "2026-12-21T15:39:28", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-21T15:39:35", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-21T15:39:35", "event": "voice_pauses", "before_s": 14.02, "after_s": 13.51, "removed_s": 0.51, "longest_gap_s": 0.12}
+{"ts": "2026-12-21T15:39:35", "event": "voice_paced", "raw_s": 14.02, "tight_s": 13.51, "tempo": 1.0, "wps": 3.4}
+{"ts": "2026-12-21T15:39:39", "event": "subtitles_forced", "match": 1.0, "words": 46}
+{"ts": "2026-12-21T15:39:39", "event": "voice_acted", "duration_s": 13.79}
+{"ts": "2026-12-21T15:39:39", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-21T15:39:39", "event": "timeline", "method": "forced", "duration_s": 14.77, "cuts": [2.7, 5.73, 8.43, 10.7]}
+{"ts": "2026-12-21T15:39:39", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-21T15:39:39", "event": "payoff", "at": [8.43]}
+{"ts": "2026-12-21T15:47:12", "event": "render_done", "seconds": 452.5}
+{"ts": "2026-12-21T15:47:54", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 96.4, "local_moving_pct": 96.2, "dead_pct": 3.6, "longest_dead_s": 0.07, "moving_area_pct": 16.0, "composition_change_s": 1.47, "hard_cuts": 1}, "duration_s": 14.77, "lufs": -14.1, "size_mb": 10.1}
