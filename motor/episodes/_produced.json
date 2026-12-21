@@ -1110,6 +1110,33 @@
       "note": "Producción automática (GitHub) 15:00. QA superado (16.43 s, -14.4 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-21-pizza-slice-boss-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 50839564745,
+      "render": {
+        "qa": "passed",
+        "duration_s": 14.77,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 75.0
+      },
+      "scheduled_at": null,
+      "published": {
+        "mode": "now",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": null,
+        "publish_run": 50839564745
+      },
+      "note": "Producción automática (GitHub) 13:00. QA superado (14.77 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ]
 }
