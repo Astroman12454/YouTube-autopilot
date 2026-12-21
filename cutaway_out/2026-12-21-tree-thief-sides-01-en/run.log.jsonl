@@ -1,0 +1,11 @@
+{"ts": "2026-12-21T19:03:40", "event": "episode_valid", "episode": "2026-12-21-tree-thief-sides-01-en", "scenes": 5, "words": 73}
+{"ts": "2026-12-21T19:03:40", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-21T19:03:49", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-21T19:03:49", "event": "voice_pauses", "before_s": 24.89, "after_s": 23.51, "removed_s": 1.38, "longest_gap_s": 0.46}
+{"ts": "2026-12-21T19:03:49", "event": "voice_paced", "raw_s": 24.89, "tight_s": 23.51, "tempo": 1.0, "wps": 3.11}
+{"ts": "2026-12-21T19:03:55", "event": "subtitles_forced", "match": 1.0, "words": 73}
+{"ts": "2026-12-21T19:03:55", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-21T19:03:55", "event": "timeline", "method": "forced", "duration_s": 24.47, "cuts": [4.6, 9.77, 14.47, 19.3]}
+{"ts": "2026-12-21T19:03:55", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-21T19:15:52", "event": "render_done", "seconds": 717.1}
+{"ts": "2026-12-21T19:16:52", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 71.5, "local_moving_pct": 71.5, "dead_pct": 28.5, "longest_dead_s": 0.37, "moving_area_pct": 12.8, "composition_change_s": 2.22, "hard_cuts": 1}, "duration_s": 24.47, "lufs": -14.2, "size_mb": 16.6}
