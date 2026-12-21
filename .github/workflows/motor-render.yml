@@ -13,6 +13,9 @@ on:
       voice:
         description: "Voz: auto (Gemini y, si falla, Kokoro) | gemini | kokoro"
         default: auto
+      key:
+        description: "pruebas = voz con la clave de Gemini de las pruebas (otra cuota)"
+        default: ""
   # 14-12-2026: también lo llama auto-produce.yml (producción automática tras el guion): el MISMO render, sin copias
   workflow_call:
     inputs:

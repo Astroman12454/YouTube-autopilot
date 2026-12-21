@@ -1,0 +1,285 @@
+{
+ "episode_id": "2026-12-21-free-sample-boss-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-21T15:00:00+01:00",
+ "title": "I Became A Free Sample At The Warehouse",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "upgrades": [
+  "pop_words"
+ ],
+ "frame": "rec",
+ "captions_style": "word",
+ "loop": true,
+ "experiment": "Serie del héroe: muestra gratis sin etiqueta; 2 sitios, plan bold_claim + closeup.",
+ "exp": {
+  "opening": "bold_claim",
+  "format": "story",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "dread",
+  "topic": "us_satire",
+  "title": "i_statement",
+  "cast": "solo",
+  "upgrade": "pop_words",
+  "camera": "closeup",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "word",
+  "mix": "loud",
+  "places": "few"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Rocco is legally a free sample now.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_warehouse",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FREE",
+      "hi": "SAMPLE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "mood": "smug",
+        "x": 0.5
+       },
+       {
+        "type": "mission",
+        "text": "MISSION: SAMPLE"
+       }
+      ],
+      "bg": "toon_warehouse"
+     },
+     {
+      "head": "LEGALLY",
+      "hi": "A SAMPLE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5,
+       "take": "eyes_pop"
+      },
+      "bg": "toon_warehouse",
+      "cam": "face",
+      "on": "legally"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "He ate it unlabeled and flashed neon purple.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_warehouse",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "NO LABEL",
+      "hi": "BAD IDEA",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shiver",
+        "mood": "shock",
+        "x": 0.5
+       },
+       {
+        "type": "scan",
+        "text": "GLITCH DETECTED",
+        "color": "green",
+        "x": 0.5,
+        "y": 0.5
+       }
+      ],
+      "bg": "toon_warehouse",
+      "stage": "powerup:glow"
+     },
+     {
+      "head": "NEON",
+      "hi": "PURPLE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "jump",
+       "mood": "scared",
+       "x": 0.5,
+       "take": "soul"
+      },
+      "bg": "toon_warehouse",
+      "cam": "orbit",
+      "on": "flashed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "A boss monster with a clipboard demanded his membership card.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bosslair",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "BOSS ROOM",
+      "hi": "CLIPBOARD",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_bosslair",
+      "cam": "whip"
+     },
+     {
+      "head": "NO CARD",
+      "hi": "NO ENTRY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "plead",
+        "mood": "scared",
+        "x": 0.5
+       },
+       {
+        "type": "boss",
+        "name": "THE MANAGER",
+        "sub": "NO CARD",
+        "hp": 100,
+        "drain": 0
+       }
+      ],
+      "bg": "toon_bosslair",
+      "cam": "face",
+      "on": "demanded"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Rocco defeated him with a coupon.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bosslair",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ULTIMATE",
+      "hi": "COUPON",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "punch",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_bosslair",
+      "stage": "boss_fight:hit"
+     },
+     {
+      "head": "DENIED",
+      "hi": "STAMP",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_bosslair",
+      "cam": "spin",
+      "stamp": "EXPIRED",
+      "on": "coupon"
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s5",
+   "narration": "Now every sample in town follows him and that is exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_warehouse",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SAMPLES",
+      "hi": "EVERYWHERE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_warehouse",
+      "stage": "boss_fight:win"
+     },
+     {
+      "head": "FOLLOWING",
+      "hi": "HIM",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_warehouse",
+      "cam": "face",
+      "on": "why"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "I Became A Free Sample At The Warehouse",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "written_by": "claude (a mano, a petición de Luis)",
+ "prueba": true,
+ "idea": {
+  "key": "manual/2026-12-21-sample",
+  "title": "POV: You eat a mystery sample at a warehouse store"
+ }
+}

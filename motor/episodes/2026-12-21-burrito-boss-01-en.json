@@ -1,0 +1,282 @@
+{
+ "episode_id": "2026-12-21-burrito-boss-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-21T17:00:00+01:00",
+ "title": "I Ate A Burrito That Took Eleven Minutes",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "upgrades": [
+  "pop_words"
+ ],
+ "frame": "rec",
+ "captions_style": "word",
+ "loop": true,
+ "experiment": "Serie del héroe: burrito de 11 minutos; plan teaser + camera normal.",
+ "exp": {
+  "opening": "teaser",
+  "format": "story",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "dread",
+  "topic": "us_satire",
+  "title": "i_statement",
+  "cast": "solo",
+  "upgrade": "pop_words",
+  "camera": "normal",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "word",
+  "mix": "loud",
+  "places": "few"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Rocco ate a gas station burrito that took eleven minutes.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gasstation",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ELEVEN",
+      "hi": "MINUTES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "mood": "smug",
+        "x": 0.5,
+        "prop": "burger"
+       },
+       {
+        "type": "mission",
+        "text": "MISSION: BURRITO"
+       }
+      ],
+      "bg": "toon_gasstation"
+     },
+     {
+      "head": "ONE BAD",
+      "hi": "BURRITO",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5,
+       "take": "eyes_pop"
+      },
+      "bg": "toon_gasstation",
+      "on": "burrito"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "His cape appeared and he flashed golden like a trophy.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gasstation",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "POWER",
+      "hi": "UP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "flex",
+        "mood": "shock",
+        "x": 0.5
+       },
+       {
+        "type": "scan",
+        "text": "POWER DETECTED",
+        "color": "green",
+        "x": 0.5,
+        "y": 0.5
+       }
+      ],
+      "bg": "toon_gasstation",
+      "stage": "powerup:glow"
+     },
+     {
+      "head": "GOLDEN",
+      "hi": "HERO",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "jump",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_gasstation",
+      "cam": "orbit",
+      "on": "flashed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "A final boss in a vest asked for his loyalty card.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bosslair",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FINAL BOSS",
+      "hi": "IN A VEST",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_bosslair",
+      "cam": "whip"
+     },
+     {
+      "head": "SHOW ME",
+      "hi": "THE CARD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "plead",
+        "mood": "scared",
+        "x": 0.5
+       },
+       {
+        "type": "boss",
+        "name": "THE CLERK",
+        "sub": "NO CARD",
+        "hp": 100,
+        "drain": 0
+       }
+      ],
+      "bg": "toon_bosslair",
+      "on": "asked"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Rocco won with exact change and a stern look.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bosslair",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "EXACT",
+      "hi": "CHANGE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "punch",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_bosslair",
+      "stage": "boss_fight:hit"
+     },
+     {
+      "head": "STERN",
+      "hi": "LOOK",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_bosslair",
+      "cam": "spin",
+      "stamp": "APPROVED",
+      "on": "stern"
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s5",
+   "narration": "The burrito now runs the gas station and that is exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_gasstation",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "BURRITO",
+      "hi": "IN CHARGE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_gasstation",
+      "stage": "boss_fight:win"
+     },
+     {
+      "head": "RUNS THE",
+      "hi": "STATION",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_gasstation",
+      "on": "why"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "I Ate A Burrito That Took Eleven Minutes",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "written_by": "claude (a mano, a petición de Luis)",
+ "prueba": true,
+ "idea": {
+  "key": "manual/2026-12-21-burrito",
+  "title": "POV: You eat a burrito that took 11 minutes"
+ }
+}
