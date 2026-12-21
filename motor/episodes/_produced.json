@@ -1150,7 +1150,7 @@
    "id": "2026-12-21-carwash-raccoon-01-en",
    "pillar": "comedy",
    "style": "infographic",
-   "status": "scheduled",
+   "status": "published",
    "title": "POV: The Car Wash Thinks You're A Car",
    "slot": "20:30",
    "note": "Producción automática (Claude) 20:30",
@@ -1167,6 +1167,11 @@
     "qa": "passed",
     "duration_s": 23.67,
     "lufs": -14.0
+   },
+   "links": {
+    "instagram": "https://www.instagram.com/reel/DhOOpqFMjB-/",
+    "tiktok": "https://tiktok.com/@orynaxx/video/7721841360734522657",
+    "youtube": "https://www.youtube.com/shorts/OTtfz69dL_s"
    }
   },
   {
