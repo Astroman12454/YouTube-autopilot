@@ -1,0 +1,13 @@
+{"ts": "2026-12-21T14:45:16", "event": "episode_valid", "episode": "2026-12-21-free-sample-boss-01-en", "scenes": 5, "words": 43}
+{"ts": "2026-12-21T14:45:16", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-21T14:45:24", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-21T14:45:24", "event": "voice_pauses", "before_s": 17.58, "after_s": 16.68, "removed_s": 0.9, "longest_gap_s": 0.39}
+{"ts": "2026-12-21T14:45:24", "event": "voice_paced", "raw_s": 17.58, "tight_s": 16.68, "tempo": 1.1, "wps": 2.84}
+{"ts": "2026-12-21T14:45:34", "event": "subtitles_forced", "match": 1.0, "words": 43}
+{"ts": "2026-12-21T14:45:34", "event": "voice_acted", "duration_s": 15.46}
+{"ts": "2026-12-21T14:45:34", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-21T14:45:34", "event": "timeline", "method": "forced", "duration_s": 16.43, "cuts": [2.77, 5.97, 9.27, 11.33]}
+{"ts": "2026-12-21T14:45:35", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-21T14:45:35", "event": "payoff", "at": [9.27]}
+{"ts": "2026-12-21T15:16:19", "event": "render_done", "seconds": 1844.4}
+{"ts": "2026-12-21T15:18:06", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 84.1, "local_moving_pct": 83.1, "dead_pct": 15.9, "longest_dead_s": 0.27, "moving_area_pct": 29.2, "composition_change_s": 1.49, "hard_cuts": 1}, "duration_s": 16.43, "lufs": -14.4, "size_mb": 15.1}

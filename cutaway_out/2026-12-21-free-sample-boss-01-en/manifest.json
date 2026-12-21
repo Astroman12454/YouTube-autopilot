@@ -1,0 +1,70 @@
+{
+  "episode_id": "2026-12-21-free-sample-boss-01-en",
+  "title": "I Became A Free Sample At The Warehouse",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 16.43,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.77
+    },
+    {
+      "id": "s2",
+      "start_s": 2.77,
+      "seconds": 3.2
+    },
+    {
+      "id": "s3",
+      "start_s": 5.97,
+      "seconds": 3.3
+    },
+    {
+      "id": "s4",
+      "start_s": 9.27,
+      "seconds": 2.07
+    },
+    {
+      "id": "s5",
+      "start_s": 11.33,
+      "seconds": 5.1
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "I Became A Free Sample At The Warehouse",
+    "hashtags": [
+      "#Funny",
+      "#ORYNAX"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 4.47,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 84.1,
+      "local_moving_pct": 83.1,
+      "dead_pct": 15.9,
+      "longest_dead_s": 0.27,
+      "moving_area_pct": 29.2,
+      "composition_change_s": 1.49,
+      "hard_cuts": 1
+    },
+    "duration_s": 16.43,
+    "lufs": -14.4,
+    "size_mb": 15.1
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 75.0,
+    "median_offset_ms": 54
+  }
+}
