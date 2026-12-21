@@ -403,6 +403,16 @@
       "ready": false,
       "since": "2026-12-20",
       "how": "Plano un 19 % más cerrado en el 3D: el protagonista pasa de ~1/3 a ~0,39 del alto y queda menos suelo vacío. NORMA desde el 20-12-2026 (aprobado por Luis): el motor lo pone siempre en el humor 3D (validate.hook_upgrades); no se elige como experimento."
+    },
+    "cast_v2": {
+      "ready": false,
+      "since": "2026-12-21",
+      "how": "Aspecto del reparto para los planos cercanos (Luis, 21-12-2026: «mejorar cómo se ven los personajes, las caras, los cuerpos… de todos»): ojos más grandes con brillo, flequillo con volumen y patillas, chaqueta, rebeca y bata redondeadas en vez de tablas planas y la camiseta de Earl sin la tabla del pecho. NORMA desde el 21-12-2026 (aprobado por Luis, 14:32): el motor lo pone siempre en el humor 3D (validate.hook_upgrades); no se elige como experimento."
+    },
+    "body_v2": {
+      "ready": false,
+      "since": "2026-12-21",
+      "how": "Cuerpo de la familia y el reparto (Luis, 21-12-2026: «ahora me gustaría que mejorara el cuerpo de los personajes»): torso con forma (pecho más ancho que la cintura, `torsoShape`), un 14 % más ancho, hombros redondeados, piernas con volumen, manos un 22 % más grandes y zapatos con puntera redonda y suela. PENDIENTE de que Luis lo apruebe; luego, norma en validate.hook_upgrades."
     }
    }
   },

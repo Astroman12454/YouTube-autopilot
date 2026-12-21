@@ -213,3 +213,15 @@ def test_dialogue_cuts_to_whoever_speaks():
     assert "const talkFocus = turn && w1 && w2 && person2" in TOON and "!talkFocus && move !== \"face\"" in TOON
     ep = (Path(__file__).parents[1] / "render/src/Episode.tsx").read_text(encoding="utf-8")
     assert "function turnAt(" in ep and "<TurnCtx.Provider value={turnAt(p.scenes, frame)}>" in ep
+
+
+def test_cast_v2_is_a_named_proposal():
+    """21-12-2026: propuesta de aspecto del reparto detrás de un nombre hasta que Luis la apruebe."""
+    assert 'const V2 = has("cast_v2")' in TOON and 'has("cast_v2")) { const tee' in TOON
+
+
+def test_cast_v2_is_the_norm_and_body_v2_is_a_proposal():
+    """21-12-2026: Luis aprueba las caras nuevas (cast_v2, norma) y pide mejorar los cuerpos (body_v2, propuesta)."""
+    from cutaway.engine import validate
+    assert '"cast_v2" not in ups' in (Path(validate.__file__)).read_text(encoding="utf-8")
+    assert 'const BODY2 = has("body_v2")' in TOON and "export function torsoShape(" in TOON

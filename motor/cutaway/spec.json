@@ -1085,5 +1085,5 @@
     "train",
     "person"
   ],
-  "upgrades": ["cam_sfx", "hook_freeze", "impact_frame", "squash_stretch", "cartoon_face", "hook_30", "smooth_30", "clay_depth", "rim_light", "pop_words", "impact_particles", "punch_sfx", "cartoon_ink", "tight_frame"]
+  "upgrades": ["cam_sfx", "hook_freeze", "impact_frame", "squash_stretch", "cartoon_face", "hook_30", "smooth_30", "clay_depth", "rim_light", "pop_words", "impact_particles", "punch_sfx", "cartoon_ink", "tight_frame", "cast_v2", "body_v2"]
 }
