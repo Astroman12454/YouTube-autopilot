@@ -2875,6 +2875,18 @@ export function relaxArms(LA: { sh: THREE.Object3D; el: THREE.Object3D }, RA: { 
   LA.sh.rotation.x = -0.07 * l; LA.el.rotation.x = -0.3 * l * Math.max(0.4, f(r[1]));
   RA.sh.rotation.x = -0.07 * rr; RA.el.rotation.x = -0.3 * rr * Math.max(0.4, f(r[3]));
 }
+/** Cuerpo de los protagonistas (`hero_body`, propuesta 21-12-2026): zapato redondo con suela y manos un 22 % más grandes, como `body_v2`. */
+function roundShoe(k: Kit, knee: THREE.Group, color: number, bottom: number, z: number, r = 0.072, len = 0.17) {   // `bottom` = suela a la misma altura que el zapato de antes
+  const sole = bottom + 0.0125, y = sole - 0.004 + 0.74 * r;
+  const sh = k.mesh(new THREE.CapsuleGeometry(r, len, 6, 12), color, 0, y, z, 0.03, knee); sh.rotation.x = Math.PI / 2; sh.scale.set(1.12, 1, 0.74);
+  k.box(0.16, 0.025, len + 2 * r - 0.01, A_shade(color), 0, sole, z, 0.01, knee);
+}
+/** Manos un 22 % más grandes y brazos con más volumen (manga y antebrazo más gruesos, mismo largo). `n` = piezas de manga del hombro. */
+function bigHands(arms: { sh?: THREE.Object3D; el?: THREE.Object3D; hand?: THREE.Object3D }[], f = 1.22, thick = 1.2, n = 1) {
+  arms.forEach((A) => { const h = A.hand; if (h) { h.scale.multiplyScalar(f); const r = HAND_RIG.get(h); if (r) { r.sx *= f; r.sy *= f; r.sz *= f; } }
+    A.sh?.children.slice(0, n).forEach((m) => { if ((m as THREE.Mesh).isMesh) { m.scale.x *= thick; m.scale.z *= thick; } });
+    const fa = A.el?.children[0]; if (fa && (fa as THREE.Mesh).isMesh) { fa.scale.x *= thick; fa.scale.z *= thick; } });
+}
 /** Torso con forma (body_v2, 21-12-2026): pecho más ancho que la cintura y hombros redondeados, en vez de una píldora recta. Perfil de
  *  revolución de y = 0 (cinturón) a 0,76; `fem` estrecha la cintura. Con `k` se alarga (capas de ropa más largas). */
 const TORSO = new Map<string, THREE.BufferGeometry>();
@@ -3183,8 +3195,10 @@ function buildEarl3D(k: Kit) {
   const body = k.group(0, 0, 0, root);
   const P = new THREE.MeshToonMaterial({ map: plaid(), gradientMap: grad() });
   const SK = 0xf2b88f, JE = 0x3d5f99, BO = 0x7a4a22, HA = 0x7a4a22;
-  const leg = (x: number) => { const hip = k.group(x, 0.7, 0, body); const th = k.cyl(0.095, 0.09, 0.34, JE, 0, -0.17, 0, hip); th.castShadow = true;
-    const knee = k.group(0, -0.34, 0, hip); k.cyl(0.09, 0.085, 0.3, JE, 0, -0.15, 0, knee); k.box(0.18, 0.1, 0.3, BO, 0, -0.31, 0.07, 0.05, knee); return { hip, knee }; };
+  const HB = has("hero_body");   // propuesta 21-12-2026: piernas con volumen, botas redondas, hombros y manos de dibujo
+  const leg = (x: number) => { const hip = k.group(x, 0.7, 0, body); const th = k.cyl(HB ? 0.118 : 0.095, HB ? 0.1 : 0.09, 0.34, JE, 0, -0.17, 0, hip); th.castShadow = true;
+    const knee = k.group(0, -0.34, 0, hip); k.cyl(HB ? 0.1 : 0.09, HB ? 0.088 : 0.085, 0.3, JE, 0, -0.15, 0, knee);
+    if (HB) roundShoe(k, knee, BO, -0.36, 0.07, 0.08, 0.17); else k.box(0.18, 0.1, 0.3, BO, 0, -0.31, 0.07, 0.05, knee); return { hip, knee }; };
   const L = leg(-0.11), R = leg(0.11);
   const torso = k.group(0, 0.7, 0, body);
   const shirt = new THREE.Mesh(new THREE.CapsuleGeometry(0.26, 0.32, 6, 16), P); shirt.position.y = 0.33; shirt.scale.set(1.05, 1, 0.8); shirt.castShadow = true; shirt.add(new THREE.Mesh(shirt.geometry, OUT(0.035))); torso.add(shirt);
@@ -3198,6 +3212,7 @@ function buildEarl3D(k: Kit) {
     const sh = k.group(x, 0.6, 0, torso); k.cyl(0.06, 0.055, 0.3, SK, 0, -0.15, 0, sh);
     const el = k.group(0, -0.3, 0, sh); k.cyl(0.055, 0.05, 0.28, SK, 0, -0.14, 0, el); const hand = k.ball(0.075, SK, 0, -0.31, 0, el); return { sh, el, hand }; };
   const LA = arm(-0.33), RA = arm(0.33);
+  if (HB) { bigHands([LA, RA]); [-1, 1].forEach((sd) => { const cap = k.ball(0.1, 0xc8282e, 0.29 * sd, 0.6, 0, torso); cap.scale.set(1, 0.85, 0.95); }); }   // hombros redondos
   // objetos en la mano del brazo más levantado (para que se vean)
   const mkProps = (A: { el: THREE.Group }) => {
     const beer = k.group(0, -0.36, 0.09, A.el); k.cyl(0.055, 0.055, 0.17, 0xc9d3dc, 0, 0, 0, beer); k.cyl(0.057, 0.057, 0.06, 0x2f6bd8, 0, -0.01, 0, beer);
@@ -3334,8 +3349,10 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
   const root = k.group(0, 0, 0); root.userData.air = true;
   const body = k.group(0, 0, 0, root);
   const FUR = v.fur ?? 0x8e939c, DARK = 0x3a3d44, LIGHT = 0xe6e3da, HOOD = v.hood ?? 0x22a39a, SCARF = v.scarf === undefined ? 0xff8a1a : v.scarf;
-  const leg = (x: number) => { const hip = k.group(x, 0.62, 0, body); const th = k.cyl(0.1, 0.095, 0.3, FUR, 0, -0.15, 0, hip); th.castShadow = true;
-    const knee = k.group(0, -0.3, 0, hip); k.cyl(0.095, 0.08, 0.26, FUR, 0, -0.13, 0, knee); k.box(0.17, 0.08, 0.26, DARK, 0, -0.27, 0.06, 0.04, knee); return { hip, knee }; };
+  const HB = has("hero_body");   // propuesta 21-12-2026
+  const leg = (x: number) => { const hip = k.group(x, 0.62, 0, body); const th = k.cyl(HB ? 0.115 : 0.1, HB ? 0.1 : 0.095, 0.3, FUR, 0, -0.15, 0, hip); th.castShadow = true;
+    const knee = k.group(0, -0.3, 0, hip); k.cyl(HB ? 0.1 : 0.095, HB ? 0.085 : 0.08, 0.26, FUR, 0, -0.13, 0, knee);
+    if (HB) roundShoe(k, knee, DARK, -0.31, 0.06, 0.068, 0.15); else k.box(0.17, 0.08, 0.26, DARK, 0, -0.27, 0.06, 0.04, knee); return { hip, knee }; };
   const L = leg(-0.12), R = leg(0.12);
   const torso = k.group(0, 0.62, 0, body);
   const hoodie = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.3, 6, 16), T(HOOD)); hoodie.position.y = 0.33; hoodie.scale.set(1.08, 1, 0.85); hoodie.castShadow = true;
@@ -3354,6 +3371,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     const sh = k.group(x, 0.55, 0, torso); k.cyl(0.07, 0.062, 0.28, HOOD, 0, -0.14, 0, sh);
     const el = k.group(0, -0.28, 0, sh); k.cyl(0.058, 0.05, 0.26, FUR, 0, -0.13, 0, el); const hand = k.ball(0.07, DARK, 0, -0.29, 0, el); return { sh, el, hand }; };
   const LA = arm(-0.34), RA = arm(0.34);
+  if (HB) { bigHands([LA, RA]); [-1, 1].forEach((sd) => { const cap = k.ball(0.1, HOOD, 0.29 * sd, 0.55, 0, torso); cap.scale.set(1, 0.85, 0.95); }); }   // hombros redondos
   const mkProps = (A: { el: THREE.Group }) => {
     const phone = k.group(0, -0.34, 0.06, A.el); k.box(0.075, 0.15, 0.01, 0x1d1d22, 0, 0, 0, 0.004, phone);
     const banana = k.group(0, -0.34, 0.07, A.el); const bb = k.mesh(new THREE.TorusGeometry(0.1, 0.026, 8, 12, 2.0), 0xffd23a, 0, 0.05, 0, 0.01, banana); bb.rotation.set(0, Math.PI / 2, 2.2); banana.scale.setScalar(1.7);
@@ -3469,20 +3487,25 @@ function buildGary3D(k: Kit) {
   const root = k.group(0, 0, 0); root.userData.air = true;
   const body = k.group(0, 0, 0, root);
   const SK = 0xf2c8a8, POLO = 0xf4a38c, COL = 0xf8c4b4, KH = 0xd8c08f, SH = 0xf6f6f2, HAIR = 0xc9b27a;
-  const leg = (x: number) => { const hip = k.group(x, 0.74, 0, body); const th = k.cyl(0.08, 0.075, 0.36, KH, 0, -0.18, 0, hip); th.castShadow = true;
-    const knee = k.group(0, -0.36, 0, hip); k.cyl(0.075, 0.07, 0.32, KH, 0, -0.16, 0, knee); k.box(0.15, 0.08, 0.28, SH, 0, -0.34, 0.06, 0.04, knee);
+  const HB = has("hero_body");   // propuesta 21-12-2026: torso con forma, piernas con volumen, zapatillas redondas, hombros y manos
+  const leg = (x: number) => { const hip = k.group(x, 0.74, 0, body); const th = k.cyl(HB ? 0.1 : 0.08, HB ? 0.084 : 0.075, 0.36, KH, 0, -0.18, 0, hip); th.castShadow = true;
+    const knee = k.group(0, -0.36, 0, hip); k.cyl(HB ? 0.084 : 0.075, HB ? 0.072 : 0.07, 0.32, KH, 0, -0.16, 0, knee);
+    if (HB) { roundShoe(k, knee, SH, -0.385, 0.065, 0.068, 0.16); return { hip, knee }; }
+    k.box(0.15, 0.08, 0.28, SH, 0, -0.34, 0.06, 0.04, knee);
     k.box(0.152, 0.02, 0.282, 0xbfbfbf, 0, -0.375, 0.06, 0.008, knee); return { hip, knee }; };   // suela gris de la zapatilla
   const L = leg(-0.09), R = leg(0.09);
   const torso = k.group(0, 0.74, 0, body);
-  const polo = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.36, 6, 16), T(POLO)); polo.position.y = 0.34; polo.scale.set(1.0, 1, 0.72); polo.castShadow = true;
+  const polo = HB ? new THREE.Mesh(torsoShape(false), T(POLO)) : new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.36, 6, 16), T(POLO));
+  if (HB) { polo.position.y = -0.04; polo.scale.set(1.08, 1, 0.76); } else { polo.position.y = 0.34; polo.scale.set(1.0, 1, 0.72); } polo.castShadow = true;
   polo.add(new THREE.Mesh(polo.geometry, OUT(0.035))); torso.add(polo);
   [-1, 1].forEach((s) => { const c = k.box(0.12, 0.03, 0.07, COL, 0.065 * s, 0.6, 0.12, 0.01, torso); c.rotation.z = 0.35 * s; });   // cuello del polo
-  [0.5, 0.44].forEach((y) => k.ball(0.012, 0xffffff, 0, y, 0.15, torso));   // botones
-  waistBelt(k, torso, 0.152, 0.11, 0.03, 0x3a2a1a, 0.055);   // cinturón con hebilla pegado al cuerpo: polo por dentro
+  [0.5, 0.44].forEach((y) => k.ball(0.012, 0xffffff, 0, y, HB ? 0.162 : 0.15, torso));   // botones
+  waistBelt(k, torso, HB ? 0.185 * 1.08 : 0.152, HB ? 0.185 * 0.76 : 0.11, HB ? 0.035 : 0.03, 0x3a2a1a, 0.055);   // cinturón con hebilla pegado al cuerpo: polo por dentro
   const arm = (x: number) => { const sh = k.group(x, 0.6, 0, torso); k.cyl(0.065, 0.06, 0.12, POLO, 0, -0.05, 0, sh); k.cyl(0.048, 0.046, 0.2, SK, 0, -0.18, 0, sh);
     const el = k.group(0, -0.29, 0, sh); k.cyl(0.046, 0.042, 0.27, SK, 0, -0.135, 0, el); const hand = k.ball(0.065, SK, 0, -0.29, 0, el);
     k.cyl(0.03, 0.03, 0.012, 0xc8c8cc, 0, -0.22, 0, el, 12); return { sh, el, hand }; };   // reloj
-  const LA = arm(-0.27), RA = arm(0.27);
+  const LA = arm(HB ? -0.29 : -0.27), RA = arm(HB ? 0.29 : 0.27);
+  if (HB) { bigHands([LA, RA], 1.22, 1.2, 2); [-1, 1].forEach((sd) => { const cap = k.ball(0.085, POLO, 0.25 * sd, 0.6, 0, torso); cap.scale.set(1, 0.85, 0.95); }); }   // hombros redondos
   const mkProps = (A: { el: THREE.Group }) => {
     const clipboard = k.group(0, -0.36, 0.07, A.el); k.box(0.24, 0.32, 0.014, 0x8a6a3a, 0, -0.08, 0, 0.004, clipboard);
     const sheet = label(k, ["VIOLATION", "#47", "_______", "_______"], 0.2, 0.26, "#ffffff", "#1d1d22", 0, 0, 0); sheet.removeFromParent(); sheet.position.set(0, -0.09, 0.009); sheet.rotation.z = Math.PI; clipboard.add(sheet);

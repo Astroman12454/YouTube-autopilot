@@ -413,6 +413,11 @@
       "ready": false,
       "since": "2026-12-21",
       "how": "Cuerpo de la familia y el reparto (Luis, 21-12-2026: «ahora me gustaría que mejorara el cuerpo de los personajes»): torso con forma (pecho más ancho que la cintura, `torsoShape`), un 14 % más ancho, hombros redondeados, piernas con volumen, manos un 22 % más grandes y zapatos con puntera redonda y suela. NORMA desde el 21-12-2026 (aprobado por Luis, 15:09): el motor lo pone siempre en el humor 3D (validate.hook_upgrades); no se elige como experimento."
+    },
+    "hero_body": {
+      "ready": false,
+      "since": "2026-12-21",
+      "how": "PROPUESTA (pendiente de Luis): el cuerpo de body_v2 en los protagonistas Earl, Rocco y Gary: piernas con más volumen, botas y zapatillas redondas con suela, hombros redondeados y manos un 22 % más grandes; Gary además con el torso con forma (torsoShape). Earl y Rocco conservan su silueta."
     }
    }
   },

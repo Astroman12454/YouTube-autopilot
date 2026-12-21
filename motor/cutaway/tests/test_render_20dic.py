@@ -231,3 +231,17 @@ def test_belts_hug_the_waist():
     """21-12-2026 (Luis: «los cinturones se ven rarísimos, sobresalen del cuerpo»): cinturón = aro pegado a la cintura, nunca una caja ancha."""
     assert "export function waistBelt(" in TOON and TOON.count("waistBelt(k, torso,") == 4
     assert "k.box(0.56, 0.07, 0.44, 0x5a3a1a" not in TOON and "k.box(0.42 * sp.belly, 0.06, 0.31 * sp.belly, 0x3a2a1a" not in TOON
+
+
+def test_hero_body_proposal_behind_its_name():
+    """Propuesta 21-12-2026 (cuerpo de Earl, Rocco y Gary): detrás de `hero_body`, sin activar hasta que Luis la apruebe."""
+    import json, pathlib
+    root = pathlib.Path(__file__).resolve().parents[1]
+    assert TOON.count('const HB = has("hero_body")') == 3
+    assert TOON.count("roundShoe(k, knee,") == 3 and "bigHands([LA, RA]" in TOON
+    exp = json.loads((root / "experiments.json").read_text())
+    assert '"hero_body"' in (root / "spec.json").read_text()
+    from cutaway.engine import validate
+    ups = validate.hook_upgrades({"format": "humor", "scenes": [{"id": "s1", "visual": {"bg": "toon_living"}}]}) if hasattr(validate, "hook_upgrades") else []
+    assert "hero_body" not in (ups or [])
+    assert "hero_body" in json.dumps(exp)
