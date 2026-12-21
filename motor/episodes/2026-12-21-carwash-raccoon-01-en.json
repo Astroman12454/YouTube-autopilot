@@ -1,0 +1,435 @@
+{
+ "episode_id": "2026-12-21-carwash-raccoon-01-en",
+ "title": "POV: The Car Wash Thinks You're A Car",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": true,
+ "upgrades": [
+  "squash_stretch"
+ ],
+ "experiment": "Un solo cambio: joke role_reversal (el lavadero trata a Rocco como un coche) + places few (2 sitios)",
+ "exp": {
+  "opening": "action_open",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "woven",
+  "length": "free",
+  "pov": "second",
+  "joke": "role_reversal",
+  "pace": "fast",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "squash_stretch",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "few"
+ },
+ "characters": [],
+ "metadata": {
+  "youtube_title": "POV: The Car Wash Thinks You're A Car",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "variety_exception": "Luis 12-12-2026: solo v\u00eddeos de humor (mismo estilo y pilar); 3 al d\u00eda por canal",
+ "claims": [
+  {
+   "id": "c1",
+   "text": "the first car wash is credited to the Automobile Laundry, opened in Detroit in 1914",
+   "source_ids": [
+    "nbc2014"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "nbc2014",
+   "title": "NBC News: Car Wash: 100 Years of Brushes, Soap, Wax Shine and Elbow Grease",
+   "url": "https://www.nbcnews.com/business/autos/car-wash-100-years-brushes-soap-wax-shine-elbow-grease-n70876"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "You're not a car. The brush thinks you're a Honda.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_carwashlot",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "ON FOOT?",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "x": 0.5,
+       "mood": "scared",
+       "prop": "coffee"
+      },
+      "on": "car",
+      "bg": "toon_carwashlot"
+     },
+     {
+      "head": "THE BRUSH:",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "x": 0.5,
+       "mood": "shock"
+      },
+      "on": "brush",
+      "bg": "toon_carwashlot"
+     },
+     {
+      "head": "YOU'RE A",
+      "hi": "HONDA",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "x": 0.5,
+       "mood": "confused"
+      },
+      "on": "Honda",
+      "bg": "toon_carwashlot"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "Soap. Wax. Undercarriage, forty bucks. Nobody asks if you're a raccoon.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_carwashlot",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SOAP. WAX.",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cover",
+        "x": 0.3,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "stand",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "on": "Soap",
+      "bg": "toon_carwashlot"
+     },
+     {
+      "head": "UNDERCARRIAGE:",
+      "hi": "$40",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "scream",
+        "x": 0.3,
+        "mood": "shock"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "point",
+        "x": 0.72,
+        "mood": "evil"
+       }
+      ],
+      "on": "Undercarriage",
+      "bg": "toon_carwashlot",
+      "receipt": [
+       [
+        "WASH",
+        "$12"
+       ],
+       [
+        "UNDERCARRIAGE",
+        "$40"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "Fun fact: Detroit opened the Automobile Laundry in nineteen fourteen. You're basically a historic car.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_carwashlot",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "DETROIT:",
+      "hi": "FUN FACT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "think",
+        "x": 0.3,
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "shrug",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "on": "Detroit",
+      "bg": "toon_carwashlot"
+     },
+     {
+      "head": "THE FIRST",
+      "hi": "CAR WASH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "think",
+        "x": 0.3,
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "shrug",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "on": "nineteen",
+      "bg": "toon_carwashlot"
+     },
+     {
+      "head": "YOU:",
+      "hi": "HISTORIC CAR",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "flex",
+        "x": 0.3,
+        "mood": "smug"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "clap",
+        "x": 0.72,
+        "mood": "happy"
+       }
+      ],
+      "on": "historic",
+      "bg": "toon_carwashlot"
+     }
+    ]
+   },
+   "claim_ids": [
+    "c1"
+   ]
+  },
+  {
+   "id": "s4",
+   "narration": "Then they lift you. The mechanic taps your tail and says it needs new tires.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_autoshop",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE LIFT:",
+      "hi": "UP YOU GO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "hang",
+        "x": 0.3,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "stand",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "on": "lift",
+      "bg": "toon_autoshop"
+     },
+     {
+      "head": "YOUR TAIL:",
+      "hi": "NEEDS TIRES",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "plead",
+        "x": 0.3,
+        "mood": "confused"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "point",
+        "x": 0.72,
+        "mood": "evil"
+       }
+      ],
+      "on": "tail",
+      "bg": "toon_autoshop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "He prices you by the pound, then sticks a label on you.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_autoshop",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "PRICED BY",
+      "hi": "THE POUND",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "facepalm",
+        "x": 0.3,
+        "mood": "angry"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "write",
+        "x": 0.72,
+        "mood": "smug"
+       }
+      ],
+      "on": "pound",
+      "bg": "toon_autoshop",
+      "chart": "up"
+     },
+     {
+      "head": "THE LABEL:",
+      "hi": "STUCK",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "shrug",
+        "x": 0.3,
+        "mood": "bored"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "grab",
+        "x": 0.72,
+        "mood": "evil"
+       }
+      ],
+      "on": "label",
+      "bg": "toon_autoshop"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Sold, to a man named Doug. He wanted a Honda, and that's exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_autoshop",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "SOLD TO DOUG",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "x": 0.3,
+        "mood": "shock"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "clap",
+        "x": 0.72,
+        "mood": "happy"
+       }
+      ],
+      "on": "Sold",
+      "bg": "toon_autoshop",
+      "stamp": "SOLD"
+     },
+     {
+      "head": "DOUG WANTED:",
+      "hi": "A HONDA",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "x": 0.3,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "punch",
+        "x": 0.72,
+        "mood": "evil"
+       }
+      ],
+      "on": "Honda",
+      "bg": "toon_autoshop"
+     }
+    ]
+   }
+  }
+ ]
+}
