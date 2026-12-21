@@ -154,7 +154,11 @@ class Kit {
     const g = this.group(x, 0, z); g.rotation.y = ry; g.scale.setScalar(s); g.userData.kind = "house";
     this.box(2.6, 0.12, 2.3, 0xb8b0a4, 0, 0.06, 0, 0.03, g);                    // zócalo
     this.box(2.6, 1.68, 2.2, wall, 0, 0.96, 0, 0.06, g);
-    for (let y = 0.3; y < 1.75; y += 0.22) this.box(2.62, 0.025, 2.22, shade(wall, 0.9), 0, y, 0, 0.01, g);   // tablas de la fachada
+    // tablas de la fachada: solo en la parte plana de cada cara (21-12-2026: el anillo de 2,62 × 2,22 sobresalía en las esquinas
+    // redondeadas de la pared y, girando la cámara, la casa parecía una torre con aros)
+    const rc = Math.min(Math.max(LOOK === "clay" ? 0.096 : 0.06, 0.16 * 1.68), 2.2 / 2.1), fw = 2.6 - 2 * rc, fd = 2.2 - 2 * rc;
+    for (let y = 0.3; y < 1.75; y += 0.22) for (const sd of [-1, 1]) {
+      this.box(fw, 0.025, 0.02, shade(wall, 0.9), 0, y, sd * 1.105, 0.005, g); this.box(0.02, 0.025, fd, shade(wall, 0.9), sd * 1.305, y, 0, 0.005, g); }
     const shape = new THREE.Shape(); shape.moveTo(-1.62, 0); shape.lineTo(0, 1.3); shape.lineTo(1.62, 0); shape.lineTo(-1.62, 0);
     const rg = new THREE.ExtrudeGeometry(shape, { depth: 2.7, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.06, bevelSegments: 2 }); rg.translate(0, 0, -1.35);
     this.mesh(rg, roof, 0, 1.78, 0, 0.03, g);

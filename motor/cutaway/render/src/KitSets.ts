@@ -169,6 +169,23 @@ const books = (k: O, g: O, x0: number, x1: number, y: number, z: number, seed: n
   for (let x = x0, i = 0; x < x1 - 0.06; i++) { const w = 0.05 + 0.04 * ((seed + i * 7) % 3) / 2, h = 0.22 + 0.06 * ((seed + i * 3) % 3); k.box(w, h, 0.2, cs[(seed + i) % cs.length], x + w / 2, y + h / 2, z, 0.008, g); x += w + 0.008; }
 };
 const glow = (A: O, m: O, c: number, e = 0.85) => { m.material = A.T(c, e); return m; };
+/** Fotograma de una peli de dibujos inventada en una pantalla (autocine): cielo, luna, montañas y un platillo volante con su rayo sobre
+ *  un coche. Sin texto ni personajes de nadie. Con canvas de verdad; sin él (comprobaciones en Node), la pantalla se queda lisa. */
+function moviePicture(A: O, scr: O, w: number, h: number, seed: number) {
+  if (typeof document === "undefined") return;
+  const cv = document.createElement("canvas"); cv.width = 512; cv.height = Math.round(512 * h / w); const c = cv.getContext("2d") as CanvasRenderingContext2D | null;
+  if (!c || !c.createLinearGradient) return;
+  const H = cv.height, sky = c.createLinearGradient(0, 0, 0, H); if (!sky?.addColorStop) return; sky.addColorStop(0, ["#3a1a6a", "#0e2a5a", "#5a1a3a"][seed % 3]); sky.addColorStop(1, "#ff8a4a"); c.fillStyle = sky; c.fillRect(0, 0, 512, H);
+  c.fillStyle = "#fff4c8"; c.beginPath(); c.arc(410, H * 0.22, 26, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "#2a1a3a"; c.beginPath(); c.moveTo(0, H); for (let x = 0; x <= 512; x += 64) c.lineTo(x, H * (0.62 + 0.12 * Math.sin(x * 0.02 + seed))); c.lineTo(512, H); c.fill();
+  c.fillStyle = "#1a0e26"; c.fillRect(0, H * 0.86, 512, H * 0.14);
+  c.fillStyle = "rgba(160,255,170,.35)"; c.beginPath(); c.moveTo(232, H * 0.34); c.lineTo(282, H * 0.34); c.lineTo(330, H * 0.86); c.lineTo(184, H * 0.86); c.fill();   // rayo
+  c.fillStyle = "#b8c4d4"; c.beginPath(); c.ellipse(257, H * 0.3, 70, 16, 0, 0, Math.PI * 2); c.fill(); c.fillStyle = "#7ad8ff"; c.beginPath(); c.ellipse(257, H * 0.25, 30, 18, 0, Math.PI, 0); c.fill();
+  ["#ffd23a", "#ff4ab4", "#3ad06a"].forEach((col, i) => { c.fillStyle = col; c.beginPath(); c.arc(207 + i * 50, H * 0.31, 5, 0, Math.PI * 2); c.fill(); });
+  c.fillStyle = "#d6262e"; c.fillRect(224, H * 0.74, 66, 20); c.fillRect(236, H * 0.68, 40, 10); c.fillStyle = "#111"; [238, 276].forEach((x) => { c.beginPath(); c.arc(x, H * 0.85, 7, 0, Math.PI * 2); c.fill(); });   // coche abducido
+  const tex = new A.THREE.CanvasTexture(cv); tex.colorSpace = A.THREE.SRGBColorSpace;
+  scr.material = new A.THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
+}
 
 
 // ------------------------------------------------------------------ público (Luis, 14-12-2026: sátira de EE. UU. → estadios, festivales, colas)
@@ -723,7 +740,9 @@ export const PROPS: Record<string, PropFn> = {
   stage(A, k, x, z, ry, o) { const w = o.w ?? 6, d = o.d ?? 2.2, h = o.h ?? 0.6, c = C(o, "c", 0x6a4a2a); const g = G(k, x, z, ry, "stage"); k.box(w, h, d, c, 0, h / 2, 0, 0.03, g); k.box(w + 0.05, 0.05, 0.05, A.shade(c, 1.3), 0, h, d / 2, 0.01, g);
     if (o.curtain !== false) { const cc = C(o, "curtain", 0xb8202a); for (let i = 0; i < 2; i++) { const s = i ? 1 : -1; for (let f = 0; f < 4; f++) k.box(0.32, 3.6, 0.2, A.shade(cc, f % 2 ? 0.85 : 1), s * (w / 2 - 0.2 - f * 0.3), h + 1.8, -d / 2 + 0.15, 0.1, g); } k.box(w, 0.6, 0.25, cc, 0, h + 3.4, -d / 2 + 0.15, 0.08, g); } },
   big_screen(A, k, x, z, ry, o) { const w = o.w ?? 6, h = o.h ?? 2.8; const g = G(k, x, z, ry, "screen"); k.box(w + 0.3, h + 0.3, 0.12, 0x1d1d22, 0, (o.y ?? 2.4), 0, 0.02, g); [-1, 1].forEach((s) => k.box(0.12, (o.y ?? 2.4) - h / 2 + 0.15, 0.12, 0x1d1d22, s * w / 2, ((o.y ?? 2.4) - h / 2 + 0.15) / 2, 0, 0.01, g));
-    glow(A, k.box(w, h, 0.02, C(o, "c", 0xdff0ff), 0, o.y ?? 2.4, 0.07, 0.005, g), C(o, "c", 0xdff0ff), 0.8); if (o.text) A.label(k, [o.text], w * 0.8, h * 0.4, o.bg ?? "#dff0ff", o.fg ?? "#1d3a6a", x, o.y ?? 2.4, z + 0.09, ry, true); },
+    const scr = glow(A, k.box(w, h, 0.02, C(o, "c", 0xdff0ff), 0, o.y ?? 2.4, 0.07, 0.005, g), C(o, "c", 0xdff0ff), 0.8);
+    if (o.movie) moviePicture(A, scr, w, h, o.seed ?? 0);   // 21-12-2026: la pantalla del autocine ya no está en blanco
+    if (o.text) A.label(k, [o.text], w * 0.8, h * 0.4, o.bg ?? "#dff0ff", o.fg ?? "#1d3a6a", x, o.y ?? 2.4, z + 0.09, ry, true); },
   arcade(A, k, x, z, ry, o) { const c = C(o, "c", 0x8a2ad6); const g = G(k, x, z, ry, "machine"); k.box(0.7, 1.8, 0.7, c, 0, 0.9, 0, 0.04, g); k.box(0.7, 0.3, 0.3, A.shade(c, 1.2), 0, 1.05, 0.45, 0.04, g);
     glow(A, k.box(0.5, 0.42, 0.02, 0x3ad0ff, 0, 1.45, 0.36, 0.01, g), [0x3ad0ff, 0xff4ab4, 0x3ad06a][(o.i ?? 0) % 3], 0.9); glow(A, k.box(0.66, 0.16, 0.02, 0xffd23a, 0, 1.72, 0.36, 0.01, g), 0xffd23a, 0.9); k.ball(0.04, 0xd6262e, -0.1, 1.22, 0.52, g); k.ball(0.03, 0xffd23a, 0.12, 1.22, 0.52, g); },
   slot_machine(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "machine"); k.box(0.65, 1.5, 0.6, C(o, "c", 0xd6262e), 0, 0.75, 0, 0.04, g); glow(A, k.box(0.5, 0.3, 0.02, 0xfff2c0, 0, 1.15, 0.31, 0.01, g), 0xfff2c0, 0.8); [-0.15, 0, 0.15].forEach((xx, i) => k.box(0.12, 0.2, 0.02, [0xffd23a, 0xd6262e, 0x3ad06a][i], xx, 1.15, 0.325, 0.01, g));

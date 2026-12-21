@@ -121,3 +121,12 @@ def test_smoke_has_no_ink_outline_and_ground_decal_matches_real_ground():
     assert "new THREE.Raycaster(new THREE.Vector3(0, 6, d.stand + 2.3)" in TOON                 # suelo real bajo la calcomanía
     assert "(hit?.point.y ?? 0) + 0.008" in TOON                                                # y encima de él
     assert 'if (g === "sand" && !/beach' in dr                                                  # conchas solo en la playa
+
+
+def test_house_planks_and_drive_in_movie():
+    """21-12-2026: las tablas de la casa sobresalían en las esquinas redondeadas (girando la cámara parecía una torre con aros) y la
+    pantalla del autocine estaba en blanco."""
+    kit = (Path(__file__).parents[1] / "render/src/KitSets.ts").read_text(encoding="utf-8")
+    assert "fw = 2.6 - 2 * rc, fd = 2.2 - 2 * rc" in TOON and "this.box(2.62, 0.025, 2.22" not in TOON
+    assert "function moviePicture(" in kit and "if (o.movie) moviePicture(" in kit
+    assert '"movie": true' in (Path(__file__).parents[1] / "render/src/kit_places.json").read_text(encoding="utf-8")
