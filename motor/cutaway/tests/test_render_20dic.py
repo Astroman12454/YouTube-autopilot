@@ -158,3 +158,18 @@ def test_trembles_move_the_torso_not_the_feet():
         assert "body.position.x" not in body[k:body.index("return", k)], pose
     assert "0.01 * Math.sin(bt * 13)" not in body
     assert "burst = keep ? 1 : Math.max(0, 1 - hero.bt / 0.7)" in TOON
+
+
+def test_feet_stay_planted_when_walking_and_running():
+    """21-12-2026: el pie apoyado resbalaba ~1,4 m/s andando a 1,3 y se hundía 7 cm (falso movimiento). gaitLegs: fase por pie + pierna de
+    dos huesos. Se mide de verdad con tools/foot_skate.mjs (Earl en Node)."""
+    import json, re, shutil, subprocess
+    import pytest
+    render = Path(__file__).parents[1] / "render"
+    if not shutil.which("node") or not (render / "node_modules" / "esbuild").exists():
+        pytest.skip("sin node/esbuild")
+    out = subprocess.run(["node", "tools/foot_skate.mjs"], cwd=render, capture_output=True, text=True, timeout=120).stdout
+    res = json.loads(out[out.index("{"):])
+    for k, v in res.items():
+        slide, sink = (float(x) for x in re.findall(r"([\d.]+) m/s resbala.*hunde ([\d.]+) cm", v)[0])
+        assert slide < 0.05 and sink < 1.0, (k, v)

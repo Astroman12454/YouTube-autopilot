@@ -2841,6 +2841,46 @@ export function settle(p: { pose: string; bt: number; fx?: number; from?: string
 /** Giro para mirar al otro personaje sin dar la espalda a la cámara (19-12-2026): si el otro estaba un poco más atrás o más delante,
  *  el atan2 daba hasta ±1,5 rad y el acompañante (Gary, la familia, el reparto) salía de espaldas. Como mucho 3/4 (±0,65 rad). */
 export function faceTurn(dx: number, dz: number) { const a = Math.atan2(dx, Math.max(0.6, Math.abs(dz))); return Math.max(-0.65, Math.min(0.65, 0.75 * a)); }
+/** Zapato (las piezas de la rodilla a la altura del pie) girado `ang` por el tobillo; ang = 0 lo deja como se construyó. */
+export function flatFoot(knee: THREE.Object3D, ang: number, S: number) {
+  let parts = knee.userData.foot as { o: THREE.Object3D; p: THREE.Vector3; rx: number }[] | undefined;
+  if (!parts) { parts = knee.children.filter((c) => (c as THREE.Mesh).isMesh && c.position.y < -0.6 * S).map((o) => ({ o, p: o.position.clone(), rx: o.rotation.x })); knee.userData.foot = parts; }
+  const ay = -S + 0.12 * S / 0.36, c = Math.cos(ang), sn = Math.sin(ang);
+  for (const f of parts) { const dy = f.p.y - ay, dz = f.p.z; f.o.position.set(f.p.x, ay + dy * c - dz * sn, dy * sn + dz * c); f.o.rotation.x = f.rx + ang; }
+}
+/** Cadencia al andar: radianes del ciclo por metro recorrido (ciclo de 1,05 m; 2,48 pasos/s a 1,3 m/s = sfx.STEP_HZ["walk"]). */
+export const WALK_K = 6.0;
+/** Piernas que PISAN (21-12-2026, Luis: «se mueve el suelo debajo… falso movimiento»): antes la cadera solo balanceaba con un seno y el pie
+ *  apoyado se deslizaba por el suelo casi a la velocidad del paso (medido: 1,4 m/s andando a 1,3) y se hundía 7 cm. Ahora cada pie tiene
+ *  su fase: apoyado (se queda quieto en el suelo mientras el cuerpo avanza) y en el aire (vuelve adelante en arco); la cadera y la rodilla
+ *  salen de resolver la pierna de dos huesos hasta ese punto, y la cadera va a la altura que deja llegar al pie en los extremos.
+ *  Devuelve body.position.y. Mide con tools/foot_skate.mjs. */
+export function gaitLegs(L: { hip: THREE.Object3D; knee: THREE.Object3D }, R: { hip: THREE.Object3D; knee: THREE.Object3D }, cyc: number, run: boolean, scale: number, travel: boolean) {
+  const T = -L.knee.position.y, hip0 = L.hip.position.y, S = hip0 - T, Lw = (T + S) * 0.995;
+  const k = run ? 3.5 : WALK_K, beta = run ? 0.38 : 0.55, D = travel ? (beta * (2 * Math.PI / k)) / Math.max(0.2, scale) : 0.36 * hip0;
+  const lift = (run ? 0.22 : 0.13) * hip0, H = Math.sqrt(Math.max(0.01, Lw * Lw - (D / 2) * (D / 2))) - (run ? 0.04 * hip0 : 0);
+  const ease = (x: number) => x * x * (3 - 2 * x);
+  ([[L, 0], [R, Math.PI]] as const).forEach(([leg, off]) => {
+    const q = ((((cyc + off + Math.PI / 2) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) / (2 * Math.PI);
+    let u: number, y = 0;
+    if (q < beta) u = D / 2 - (D * q) / beta;                                   // apoyado: de delante a atrás, a la velocidad del cuerpo
+    else { const r = (q - beta) / (1 - beta); u = -D / 2 + D * ease(r); y = lift * Math.sin(Math.PI * r); }   // en el aire: vuelve en arco
+    const V = H - y, d = Math.min(T + S - 1e-4, Math.max(Math.abs(T - S) + 1e-3, Math.hypot(u, V)));
+    const knee = Math.PI - Math.acos(Math.max(-1, Math.min(1, (T * T + S * S - d * d) / (2 * T * S))));
+    const alpha = Math.acos(Math.max(-1, Math.min(1, (T * T + d * d - S * S) / (2 * T * d))));
+    leg.hip.rotation.x = -(Math.atan2(u, V) + alpha); leg.knee.rotation.x = knee;
+    // el zapato plano en el suelo (es hijo de la rodilla: se giraba con la espinilla y la punta se clavaba hasta 7 cm); gira por el tobillo
+    flatFoot(leg.knee, -(leg.hip.rotation.x + knee), S);
+  });
+  return H - hip0;
+}
+/** Piernas en la dirección en que anda (21-12-2026, Luis: «falso movimiento»): el cuerpo va girado 3/4 hacia la cámara (`cheat3q`) pero
+ *  avanza hacia `heading`; si las piernas balanceaban en la dirección del cuerpo, cada pisada resbalaba de lado (hasta 29° de desvío).
+ *  Las caderas giran lo que falta (orden YXZ: primero el giro, luego el balanceo) y los pies pisan en la línea del recorrido. */
+export function legsToTravel(lh: THREE.Object3D, rh: THREE.Object3D, p: { heading?: number; dist?: number }) {
+  const tw = p.heading !== undefined && p.dist !== undefined ? Math.atan2(Math.sin(p.heading), Math.cos(p.heading)) - cheat3q(p.heading) : 0;
+  lh.rotation.order = rh.rotation.order = "YXZ"; lh.rotation.y = rh.rotation.y = tw;
+}
 export function cheat3q(h: number) { const a = Math.atan2(Math.sin(h), Math.cos(h)); return Math.abs(a) < 1.75 ? a * 0.68 : a; }
 /** Brazos del baile (19-12-2026): tres coreografías que se turnan cada 2 s (brazos alternos, «disco» y manos arriba), fundidas 0,3 s. */
 function danceArms(t: number, sd = 0): [number, number, number, number, number, number] {
@@ -2888,6 +2928,7 @@ type Leg = { hip: THREE.Object3D; knee: THREE.Object3D };
 export const SIT_DROP = 0.3;   // cuánto baja la cadera al sentarse (medidas de los personajes antes de escalarlos a 1,8 m)
 function bigPose(pose0: string, bt: number, t: number, body: THREE.Object3D, torso: THREE.Object3D, L: Leg, R: Leg, X = 0) {
   body.rotation.x = 0; body.rotation.z = 0; torso.rotation.y = 0; torso.rotation.z = 0;
+  for (const lg of [L, R]) if (lg.knee.userData.foot) flatFoot(lg.knee, 0, 0);   // el pie vuelve a su sitio al dejar de andar
   const pose = POSE_ALIAS[pose0] ?? pose0, e = spring(Math.max(0, bt) + 0.06), ez = Math.min(1, Math.max(0, bt / 0.35));
   switch (pose) {   // cuerpo y piernas de los movimientos nuevos (19-12-2026)
     case "lie": {   // tumbado boca arriba (desmayarse, dormir, «muerto»): cae hacia atrás y respira
@@ -3169,13 +3210,12 @@ function buildEarl3D(k: Kit) {
     const r = alive(rigFor(p, t), p, t, open);
     const kk = gesture(p.bt, t, p.from);
     if (run || walk) {
-      const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
-      L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1; L.knee.rotation.x = -Math.max(0, -s1) * (run ? 1.2 : 0.5) * -1 * -1; R.knee.rotation.x = -Math.max(0, s1) * (run ? 1.2 : 0.5) * -1 * -1;
-      L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.5 : 0.85); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.5 : 0.85);
+      const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : WALK_K) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
+      const gy = gaitLegs(L, R, cyc, run, root.scale.x, p.dist !== undefined); legsToTravel(L.hip, R.hip, p); void a;   // pies que pisan sin resbalar (21-12-2026)
       const aa = run ? 1.0 : 0.6; LA.sh.rotation.set(-aa * s1, 0, 0); RA.sh.rotation.set(aa * s1, 0, 0);
       if (has("clay_depth")) strideArms(LA, RA, run, s1);
       else LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
-      body.position.y = (run ? 0.09 : 0.035) * (1 - Math.abs(s1)) - 0.6 * (1 - Math.cos(a * s1)); body.rotation.z = (run ? 0.025 : 0.05) * Math.sin(cyc);   /* vaivén de cadera y vuelo en la carrera (19-12-2026) */ torso.rotation.x = (run ? 0.3 : 0.05) + 0.09 * Math.abs(Math.sin(cyc)); torso.rotation.y = (run ? 0.16 : 0.1) * s1;   /* hombros que giran contra las piernas (19-12-2026) */   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
+      body.position.y = gy; body.rotation.z = 0; torso.rotation.z = (run ? 0.025 : 0.05) * Math.sin(cyc);   /* vaivén de cadera y vuelo en la carrera (19-12-2026) */ torso.rotation.x = (run ? 0.3 : 0.05) + 0.09 * Math.abs(Math.sin(cyc)); torso.rotation.y = (run ? 0.16 : 0.1) * s1;   /* hombros que giran contra las piernas (19-12-2026) */   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
     } else {
       L.hip.rotation.set(0, 0, -0.04); R.hip.rotation.set(0, 0, 0.04); L.knee.rotation.x = R.knee.rotation.x = 0; body.position.y = 0; torso.rotation.x = 0;
       if (has("clay_depth")) {
@@ -3320,13 +3360,12 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     const r = alive(rigFor(p, t), p, t, open);
     const kk = gesture(p.bt, t, p.from);
     if (run || walk) {
-      const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
-      L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1;
-      L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.5 : 0.85); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.5 : 0.85);   // rodillas siempre hacia delante
+      const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : WALK_K) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
+      const gy = gaitLegs(L, R, cyc, run, root.scale.x, p.dist !== undefined); legsToTravel(L.hip, R.hip, p); void a;   // pies que pisan sin resbalar (21-12-2026)
       const aa = run ? 1.0 : 0.6; LA.sh.rotation.set(-aa * s1, 0, 0); RA.sh.rotation.set(aa * s1, 0, 0);
       if (has("clay_depth")) strideArms(LA, RA, run, s1);
       else LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
-      body.position.y = (run ? 0.09 : 0.035) * (1 - Math.abs(s1)) - 0.6 * (1 - Math.cos(a * s1)); body.rotation.z = (run ? 0.025 : 0.05) * Math.sin(cyc);   /* vaivén de cadera y vuelo en la carrera (19-12-2026) */ torso.rotation.x = (run ? 0.3 : 0.05) + 0.09 * Math.abs(Math.sin(cyc)); torso.rotation.y = (run ? 0.16 : 0.1) * s1;   /* hombros que giran contra las piernas (19-12-2026) */   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
+      body.position.y = gy; body.rotation.z = 0; torso.rotation.z = (run ? 0.025 : 0.05) * Math.sin(cyc);   /* vaivén de cadera y vuelo en la carrera (19-12-2026) */ torso.rotation.x = (run ? 0.3 : 0.05) + 0.09 * Math.abs(Math.sin(cyc)); torso.rotation.y = (run ? 0.16 : 0.1) * s1;   /* hombros que giran contra las piernas (19-12-2026) */   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
     } else {
       L.hip.rotation.set(0, 0, -0.04); R.hip.rotation.set(0, 0, 0.04); L.knee.rotation.x = R.knee.rotation.x = 0; body.position.y = 0; torso.rotation.x = 0;
       if (has("clay_depth")) {
@@ -3433,11 +3472,10 @@ function buildGary3D(k: Kit) {
     const r = alive(rigFor(p, t), p, t, open);
     const kk = gesture(p.bt, t, p.from);
     if (run || walk) {
-      const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
-      L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1;
-      L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.5 : 0.85); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.5 : 0.85);
+      const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : WALK_K) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
+      const gy = gaitLegs(L, R, cyc, run, root.scale.x, p.dist !== undefined); legsToTravel(L.hip, R.hip, p); void a;   // pies que pisan sin resbalar (21-12-2026)
       const aa = run ? 1.0 : 0.6; LA.sh.rotation.set(-aa * s1, 0, 0); RA.sh.rotation.set(aa * s1, 0, 0); LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
-      body.position.y = (run ? 0.09 : 0.035) * (1 - Math.abs(s1)) - 0.6 * (1 - Math.cos(a * s1)); body.rotation.z = (run ? 0.025 : 0.05) * Math.sin(cyc);   /* vaivén de cadera y vuelo en la carrera (19-12-2026) */ torso.rotation.x = (run ? 0.3 : 0.02) + 0.09 * Math.abs(Math.sin(cyc));   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
+      body.position.y = gy; body.rotation.z = 0; torso.rotation.z = (run ? 0.025 : 0.05) * Math.sin(cyc);   /* vaivén de cadera y vuelo en la carrera (19-12-2026) */ torso.rotation.x = (run ? 0.3 : 0.02) + 0.09 * Math.abs(Math.sin(cyc));   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
     } else {
       L.hip.rotation.set(0, 0, -0.02); R.hip.rotation.set(0, 0, 0.02); L.knee.rotation.x = R.knee.rotation.x = 0; body.position.y = 0; torso.rotation.x = 0;
       LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk);
@@ -3595,12 +3633,11 @@ function buildFamily3D(k: Kit, who: string) {
     body.rotation.y = run || walk || (p.pose === "fall" && p.heading !== undefined) ? cheat3q(p.heading ?? -Math.PI / 2.4) : (p.turn ?? -0.12) - 0.1 * Math.sin(t * 0.6 + who.length);   // mira un poco hacia Earl
     const r = alive(rigFor(p, t), p, t, open), kk = gesture(p.bt, t, p.from);
     if (run || walk) {
-      const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
-      L.hip.rotation.x = a * s1; R.hip.rotation.x = -a * s1;
-      L.knee.rotation.x = Math.max(0, -s1) * (run ? 1.5 : 0.85); R.knee.rotation.x = Math.max(0, s1) * (run ? 1.5 : 0.85);
+      const cyc = p.dist !== undefined ? p.dist * (run ? 3.5 : WALK_K) + 0.9 : run ? t * 11 + 0.9 : t * 8.5, a = run ? 0.8 : 0.45, s1 = Math.sin(cyc);
+      const gy = gaitLegs(L, R, cyc, run, root.scale.x, p.dist !== undefined); legsToTravel(L.hip, R.hip, p); void a;   // pies que pisan sin resbalar (21-12-2026)
       const aa = run ? 1.0 : 0.6; LA.sh.rotation.set(-aa * s1, 0, 0); RA.sh.rotation.set(aa * s1, 0, 0);
       if (has("clay_depth")) strideArms(LA, RA, run, s1); else LA.el.rotation.x = RA.el.rotation.x = -(run ? 1.4 : 0.3);
-      body.position.y = (run ? 0.09 : 0.035) * (1 - Math.abs(s1)) - 0.6 * (1 - Math.cos(a * s1)); body.rotation.z = (run ? 0.025 : 0.05) * Math.sin(cyc);   /* vaivén de cadera y vuelo en la carrera (19-12-2026) */ torso.rotation.x = (run ? 0.3 : 0.02) + 0.09 * Math.abs(Math.sin(cyc));   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
+      body.position.y = gy; body.rotation.z = 0; torso.rotation.z = (run ? 0.025 : 0.05) * Math.sin(cyc);   /* vaivén de cadera y vuelo en la carrera (19-12-2026) */ torso.rotation.x = (run ? 0.3 : 0.02) + 0.09 * Math.abs(Math.sin(cyc));   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
     } else {
       L.hip.rotation.set(0, 0, -0.02); R.hip.rotation.set(0, 0, 0.02); L.knee.rotation.x = R.knee.rotation.x = 0; torso.rotation.x = 0;
       body.position.y = 0;
@@ -4661,3 +4698,5 @@ export function checkAllSets(only?: string[]): { name: string; error: string }[]
     } catch (e) { return { name, error: String((e as Error).message) }; }
   });
 }
+/** Solo para pruebas en Node (tools/foot_skate.mjs): construir un personaje y posarlo sin navegador. */
+export const __rigTest = { Kit, buildEarl3D };

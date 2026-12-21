@@ -37,7 +37,7 @@ def test_walk_steps_fall_and_drop():
     buf = np.zeros((sfx.SR * 4, 2))
     done = sfx._toon_foley(buf, _scene({"type": "mascot", "who": "earl", "pose": "walk"}), 0, 30)
     steps = [t for t, n in done if n.startswith("step_")]
-    assert 5 <= len(steps) <= 7                             # 2,1 pasos/s en 3 s
+    assert 6 <= len(steps) <= 8                             # 2,5 pasos/s en 3 s (WALK_K, 21-12-2026)
     assert all(n in ("step_grass", "step_gravel") for _, n in done)   # exterior
     done = sfx._toon_foley(buf, _scene({"type": "mascot", "who": "earl", "pose": "fall"}, drop="boxes"), 0, 30)
     names = [n for _, n in done]

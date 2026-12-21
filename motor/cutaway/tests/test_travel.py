@@ -23,7 +23,7 @@ def test_path_rules():
 def test_render_wiring():
     ts = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
     assert "export function travelWorld" in ts and "la cámara le sigue" in ts
-    assert ts.count("p.dist !== undefined ? p.dist * (run ? 3.5 : 5.0)") == 4          # pasos sin patinar en los 4 humanos
+    assert ts.count("p.dist !== undefined ? p.dist * (run ? 3.5 : WALK_K)") == 4 and ts.count("gaitLegs(L, R, cyc") == 4   # pasos sin patinar en los 4 humanos (pie apoyado, 21-12-2026)
     assert ts.count("(p.heading ??") == 4                                               # mira hacia donde va
     assert "path: g.path" in (SRC / "InfoScene.tsx").read_text(encoding="utf-8")
 
