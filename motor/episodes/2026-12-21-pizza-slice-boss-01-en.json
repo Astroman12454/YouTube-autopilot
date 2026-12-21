@@ -1,0 +1,279 @@
+{
+ "episode_id": "2026-12-21-pizza-slice-boss-01-en",
+ "lane": "test",
+ "test_slot": "2026-12-21T13:00:00+01:00",
+ "title": "I Became A Pizza Slice And Fought A Chef",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "upgrades": [
+  "pop_words"
+ ],
+ "frame": "rec",
+ "captions_style": "word",
+ "loop": true,
+ "experiment": "Serie del héroe: porción del suelo; plan bold_claim + camera normal.",
+ "exp": {
+  "opening": "bold_claim",
+  "format": "story",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "dread",
+  "topic": "us_satire",
+  "title": "i_statement",
+  "cast": "solo",
+  "upgrade": "pop_words",
+  "camera": "normal",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "word",
+  "mix": "loud",
+  "places": "few"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Rocco is legally a pizza slice now.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pizzeria",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "LEGALLY",
+      "hi": "A SLICE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "mood": "smug",
+        "x": 0.5
+       },
+       {
+        "type": "mission",
+        "text": "MISSION: SLICE"
+       }
+      ],
+      "bg": "toon_pizzeria"
+     },
+     {
+      "head": "ONE SLICE",
+      "hi": "TOO MANY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5,
+       "take": "eyes_pop"
+      },
+      "bg": "toon_pizzeria",
+      "on": "legally"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "He ate the cold slice from the floor and flashed bright red.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pizzeria",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FLOOR",
+      "hi": "SLICE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "recoil",
+        "mood": "shock",
+        "x": 0.5
+       },
+       {
+        "type": "scan",
+        "text": "GLITCH DETECTED",
+        "color": "green",
+        "x": 0.5,
+        "y": 0.5
+       }
+      ],
+      "bg": "toon_pizzeria",
+      "stage": "powerup:glow"
+     },
+     {
+      "head": "BRIGHT",
+      "hi": "RED",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "jump",
+       "mood": "scared",
+       "x": 0.5,
+       "take": "soul"
+      },
+      "bg": "toon_pizzeria",
+      "on": "flashed"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "A boss with a pizza cutter demanded his tip.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bosslair",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FINAL BOSS",
+      "hi": "PIZZA CUTTER",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "mood": "scared",
+       "x": 0.5
+      },
+      "bg": "toon_bosslair"
+     },
+     {
+      "head": "WHERE IS",
+      "hi": "MY TIP",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "plead",
+        "mood": "scared",
+        "x": 0.5
+       },
+       {
+        "type": "boss",
+        "name": "THE CHEF",
+        "sub": "NO TIP",
+        "hp": 100,
+        "drain": 0
+       }
+      ],
+      "bg": "toon_bosslair",
+      "on": "demanded"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Rocco won by folding the boss in half.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bosslair",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "FOLD",
+      "hi": "IT",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "punch",
+       "mood": "angry",
+       "x": 0.5
+      },
+      "bg": "toon_bosslair",
+      "stage": "boss_fight:hit"
+     },
+     {
+      "head": "TIP",
+      "hi": "RECEIVED",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "mood": "shock",
+       "x": 0.5
+      },
+      "bg": "toon_bosslair",
+      "stamp": "FOLDED",
+      "on": "folding"
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s5",
+   "narration": "Now every box salutes him and that is exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_pizzeria",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "BOXES",
+      "hi": "SALUTE",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "cheer",
+       "mood": "happy",
+       "x": 0.5
+      },
+      "bg": "toon_pizzeria",
+      "stage": "boss_fight:win"
+     },
+     {
+      "head": "SALUTING",
+      "hi": "HIM",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "mood": "smug",
+       "x": 0.5
+      },
+      "bg": "toon_pizzeria",
+      "on": "why"
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "youtube_title": "I Became A Pizza Slice And Fought A Chef",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "written_by": "claude (a mano, a petición de Luis)",
+ "prueba": true,
+ "idea": {
+  "key": "manual/2026-12-21-pizza",
+  "title": "POV: You eat a slice off the floor"
+ }
+}
