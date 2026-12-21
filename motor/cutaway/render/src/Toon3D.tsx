@@ -2748,23 +2748,28 @@ type ArmPair = { sh: THREE.Object3D; el: THREE.Object3D };
 export function actArms(p0: { pose: string; bt: number }, LA: ArmPair, RA: ArmPair) {
   const p = POSE_ALIAS[p0.pose] ? { ...p0, pose: POSE_ALIAS[p0.pose] } : p0;
   const e = spring(Math.max(0, p.bt) + 0.06), bt = Math.max(0, p.bt), both = (f: (A: ArmPair, s: number) => void) => { f(LA, -1); f(RA, 1); };
+  // Gesto sostenido con vida (21-12-2026, Luis: «mejorar la forma de los movimientos»): un brazo quieto 3 s delante parecía de maniquí.
+  // Tras llegar, deriva suave sin ritmo fijo y, pasado ~1 s, baja un poco como si pesara (k = cuánto: menos si la mano está en la cara).
+  const hold = (A: ArmPair, sd: number, k = 1) => { const settle = 0.12 * Math.min(1, Math.max(0, (bt - 0.9) / 1.6));
+    A.sh.rotation.x += k * (0.07 * noise(bt * 0.7, 31 + sd) + settle); A.el.rotation.x += k * 0.08 * noise(bt * 1.05, 57 + sd); };
   switch (p.pose) {   // movimientos con los brazos hacia delante (19-12-2026)
     case "punch": { const c = (bt * 3.2) % 1, jab = c < 0.25 ? c / 0.25 : 1 - (c - 0.25) / 0.75;
       RA.sh.rotation.set(-1.5 * e, 0, 0.05); RA.el.rotation.set(-(1 - jab) * 1.7 * e, 0, 0); LA.sh.rotation.set(-0.95 * e, 0, -0.18); LA.el.rotation.set(-1.9 * e, 0, 0); return; }
-    case "hug": both((A, s) => { A.sh.rotation.set(-1.2 * e, 0, s * 0.42 * e); A.el.rotation.set(-0.55 * e, 0, -s * 0.6 * e); }); return;
+    case "hug": both((A, s) => { A.sh.rotation.set(-1.2 * e, 0, s * 0.42 * e); A.el.rotation.set(-0.55 * e, 0, -s * 0.6 * e); hold(A, s, 0.5); }); return;
     case "eat": { const u = (bt % 1.6) / 1.6, up = u < 0.25 ? u / 0.25 : u < 0.55 ? 1 : u < 0.75 ? 1 - (u - 0.55) / 0.2 : 0;
       RA.sh.rotation.set(-1.0 * up - 0.2, 0, 0.2); RA.el.rotation.set(-1.9 * up - 0.2, 0, -0.2 * up); return; }
-    case "give": RA.sh.rotation.set(-1.45 * e, 0, 0.1); RA.el.rotation.set(-0.15 * e, 0, 0); return;
+    case "give": { RA.sh.rotation.set(-1.45 * e, 0, 0.1); RA.el.rotation.set(-0.15 * e, 0, 0); hold(RA, 1);
+      const c = (((bt - 1.1) % 1.9) + 1.9) % 1.9; if (bt > 1.1 && c < 0.45) RA.sh.rotation.x -= 0.16 * Math.sin((Math.PI * c) / 0.45); return; }   // insiste: vuelve a ofrecerlo
     case "grab": { const c = (bt * 1.4) % 1, r = c < 0.3 ? c / 0.3 : 1 - (c - 0.3) / 0.7;
       RA.sh.rotation.set(-1.55 * r * e - 0.1, 0, 0.12); RA.el.rotation.set(-(1 - r) * 1.3, 0, 0); return; }
     case "write": RA.sh.rotation.set(-0.95 * e, 0, 0.12); RA.el.rotation.set(-1.15 * e + 0.09 * Math.sin(bt * 18), 0, 0.06 * Math.sin(bt * 11));
       LA.sh.rotation.set(-0.8 * e, 0, -0.1); LA.el.rotation.set(-1.3 * e, 0, 0); return;
     // como «beber» (probado): la mano a la cara por delante
-    case "phone": RA.sh.rotation.set(-1.0 * e - 0.1, 0, 0.42 * e); RA.el.rotation.set(-2.05 * e, 0, -0.35 * e); return;
+    case "phone": RA.sh.rotation.set(-1.0 * e - 0.1, 0, 0.42 * e); RA.el.rotation.set(-2.05 * e, 0, -0.35 * e); hold(RA, 1, 0.35); return;
     case "cover": both((A, s) => { A.sh.rotation.set(-1.05 * e - 0.1, 0, s * 0.22 * e); A.el.rotation.set(-1.95 * e, 0, -s * 0.32 * e); }); return;
     case "clap": { const k = Math.abs(Math.sin(bt * 11)); both((A, s) => { A.sh.rotation.set(-1.0 * e, 0, s * (0.12 + 0.18 * k) * e); A.el.rotation.set(-1.0 * e, 0, -s * (0.55 - 0.25 * k) * e); }); return; }
     case "shiver": both((A, s) => { A.sh.rotation.set(-0.75 * e, 0, s * 0.1); A.el.rotation.set(-1.7 * e, 0, -s * 0.75 * e); }); return;
-    case "pull": both((A, s) => { A.sh.rotation.set(-1.25 * e, 0, s * 0.1); A.el.rotation.set(-0.25 * e, 0, 0); }); return;
+    case "pull": both((A, s) => { A.sh.rotation.set(-1.25 * e, 0, s * 0.1); A.el.rotation.set(-0.25 * e, 0, 0); hold(A, s, 0.6); }); return;
     case "lie": both((A, s) => { A.sh.rotation.set(0.2, 0, s * 0.5); A.el.rotation.set(0, 0, 0); }); return;
     // gestos que antes no se entendían (19-12-2026): la mano llega de verdad a la cara / a la barbilla, como al beber
     // reírse de alguien (20-12-2026, personaje burlón): una mano en la barriga y la otra le señala, temblando de la risa
@@ -2926,7 +2931,15 @@ function rigBase(p0: { pose: string; bt: number; fx?: number }, t0: number): [nu
 }
 type Leg = { hip: THREE.Object3D; knee: THREE.Object3D };
 export const SIT_DROP = 0.3;   // cuánto baja la cadera al sentarse (medidas de los personajes antes de escalarlos a 1,8 m)
+/** El giro extra de los gestos hacia delante (dar, coger, abrazar, tirar…: el cuerpo se pone 3/4 para que se lean) va hacia donde ya
+ *  mira el personaje y nunca pasa de 0,95 rad (21-12-2026): el acompañante girado hacia Earl (faceTurn −0,65) sumaba −0,75 y enseñaba
+ *  la nuca a la cámara en toda la frase. Con el cuerpo de frente (protagonista) se queda como estaba. */
 function bigPose(pose0: string, bt: number, t: number, body: THREE.Object3D, torso: THREE.Object3D, L: Leg, R: Leg, X = 0) {
+  const y0 = body.rotation.y; bigPoseInner(pose0, bt, t, body, torso, L, R, X);
+  const d = body.rotation.y - y0, pose = POSE_ALIAS[pose0] ?? pose0;
+  if (Math.abs(y0) > 0.2 && d !== 0 && pose !== "spin") { const y = y0 + Math.sign(y0) * Math.abs(d); body.rotation.y = Math.max(-0.95, Math.min(0.95, y)); }
+}
+function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D, torso: THREE.Object3D, L: Leg, R: Leg, X = 0) {
   body.rotation.x = 0; body.rotation.z = 0; torso.rotation.y = 0; torso.rotation.z = 0;
   for (const lg of [L, R]) if (lg.knee.userData.foot) flatFoot(lg.knee, 0, 0);   // el pie vuelve a su sitio al dejar de andar
   const pose = POSE_ALIAS[pose0] ?? pose0, e = spring(Math.max(0, bt) + 0.06), ez = Math.min(1, Math.max(0, bt / 0.35));

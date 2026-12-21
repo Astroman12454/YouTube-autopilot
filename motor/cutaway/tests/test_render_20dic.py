@@ -150,7 +150,7 @@ def test_base_camera_is_still_without_cam():
 def test_trembles_move_the_torso_not_the_feet():
     """21-12-2026: los temblores (tiritar, gritar, tirar, esconderse, pánico, suplicar) movían el cuerpo entero y los pies resbalaban; y la
     cámara en mano temblaba todo el beat con el personaje quieto."""
-    i = TOON.index("function bigPose(")
+    i = TOON.index("function bigPoseInner(")
     body = TOON[i:TOON.index("\n}\n", i)]
     assert "torso.rotation.z = 0;" in body
     for pose in ("shiver", "scream", "pull", "hide", "panic"):
@@ -173,3 +173,10 @@ def test_feet_stay_planted_when_walking_and_running():
     for k, v in res.items():
         slide, sink = (float(x) for x in re.findall(r"([\d.]+) m/s resbala.*hunde ([\d.]+) cm", v)[0])
         assert slide < 0.05 and sink < 1.0, (k, v)
+
+
+def test_held_gestures_live_and_partner_never_shows_the_back_of_the_head():
+    """21-12-2026: el jefe con «give» sostenía el brazo 3 s como un maniquí y, girado hacia Earl + giro del gesto, enseñaba la nuca."""
+    assert "const hold = (A: ArmPair" in TOON and 'case "give": { RA.sh.rotation.set(-1.45 * e, 0, 0.1); RA.el.rotation.set(-0.15 * e, 0, 0); hold(RA, 1);' in TOON
+    i = TOON.index("function bigPose(")
+    assert "bigPoseInner(" in TOON[i:i + 900] and "Math.min(0.95, y)" in TOON[i:i + 900]
