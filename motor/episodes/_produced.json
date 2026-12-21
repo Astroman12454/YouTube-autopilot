@@ -1173,10 +1173,27 @@
    "id": "2026-12-21-tree-thief-sides-01-en",
    "pillar": "comedy",
    "style": "infographic",
-   "status": "queued",
+   "status": "scheduled",
    "title": "POV: You Accidentally Steal A Christmas Tree",
    "slot": "23:00",
-   "note": "Producción automática (Claude) 23:00"
+   "note": "Producción automática (Claude) 23:00",
+   "render_run": 50875790156,
+   "scheduled_at": "2026-12-21T23:00+0100",
+   "render": {
+    "qa": "passed",
+    "duration_s": 24.47
+   },
+   "published": {
+    "mode": "later",
+    "due_at": "2026-12-21T21:58:14Z",
+    "publish_run": 50879160638,
+    "buffer": {
+     "instagram": "6b297bf390c82cff0325421c",
+     "tiktok": "6b297bf3e908067196738426",
+     "youtube": "6b297bf4559f09b033cf2f8c"
+    }
+   },
+   "hashtag_set": "A"
   }
  ]
 }
