@@ -90,6 +90,7 @@ jobs:
           ID="$(basename "${{ inputs.episode }}" .json)"
           [ -f /tmp/ep/published.json ] || exit 0
           git config user.name "motor-bot"; git config user.email "actions@users.noreply.github.com"
+          git fetch -q origin renders --depth=1   # 21-12-2026: con la descarga por API no se traía la rama y este paso fallaba tras publicar
           git checkout -q -B renders origin/renders
           mkdir -p "cutaway_out/$ID"
           # reintento de una sola red: conserva en published.json lo que ya publicaron las otras
