@@ -194,6 +194,15 @@ const Scene: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean; next?: S
 /** Avance del clímax (opening teaser, 19-12-2026): los primeros 0,8 s enseñan, a cámara lenta, el plano más loco del vídeo con «⏪ REWIND»;
  *  al final se rebobina (giro hacia atrás con rayas de vídeo) y empieza la historia. */
 type Teaser = { scene: number; frame: number; frames: number; hi?: string };
+
+/** Quién habla en este fotograma: el turno de `says` (21-12-2026: cada personaje con su voz y su boca) o el hablante de la escena. */
+function speakerAt(scenes: Array<{ start: number; frames: number }>, frame: number): string {
+  const s = scenes.find((x) => frame >= x.start && frame < x.start + x.frames) as { speaker?: string; turns?: Array<{ from: number; who: string }> } | undefined;
+  const tr = s?.turns;
+  if (tr?.length) { const t = [...tr].reverse().find((x) => x.from <= frame) ?? tr[0]; return t.who; }
+  return s?.speaker ?? "main";
+}
+
 export const teaserLocal = (at: number, f: number, sceneFrames: number) => Math.max(0, Math.min(sceneFrames - 1, at - 4 + Math.round(f * 0.5)));
 const TeaserOpen: React.FC<{ tz: Teaser; s: SceneProps; p: EpisodeProps }> = ({ tz, s, p }) => {
   const f = useCurrentFrame(), N = tz.frames, out = clamp((f - (N - 7)) / 7);
@@ -308,7 +317,7 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
   setViseme(visemeAt(words, frame));   // forma de la boca del sonido que suena (19-12-2026)
   return (
     <SpeechCtx.Provider value={mouthAt(words, frame, p.voiceLevel?.[frame])}>
-    <SpeakerCtx.Provider value={((p.scenes.find((s) => frame >= s.start && frame < s.start + s.frames) as { speaker?: string } | undefined)?.speaker) ?? "main"}>
+    <SpeakerCtx.Provider value={speakerAt(p.scenes, frame)}>
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <TexDefs />
       {p.scenes.map((s, i) => (

@@ -47,6 +47,9 @@ def apply(ep: dict, scenes: list[dict], fps: int = 30) -> int:
         if vis.get("kind") != "info" or sc.get("speaker"):   # habla otro: el protagonista no gesticula su frase
             continue
         beats, ws, you_used = vis.get("beats") or [], sc.get("words") or [], False
+        if sc.get("turns"):   # las frases de otro (says, 21-12-2026) no las gesticula el protagonista
+            tr = sc["turns"]
+            ws = [w for w in ws if next((t["who"] for t in reversed(tr) if t["from"] <= w["s"]), tr[0]["who"]) == "main"]
         for k, b in enumerate(beats):
             m = _hero(b)
             if not m or not str(b.get("bg") or vis.get("bg") or "").startswith("toon_") or b.get("stage") or b.get("insert"):

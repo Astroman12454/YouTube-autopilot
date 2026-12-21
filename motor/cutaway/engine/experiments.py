@@ -85,7 +85,8 @@ def _recurring_errors(ep: dict) -> list[str]:
     for s in ep.get("scenes") or []:
         for who, phrase in cps.items():
             spk = s.get("speaker")
-            if norm(phrase) in norm(s.get("narration", "")) and spk == who:
+            said = [str(q.get("text", "")) for q in s.get("says") or [] if isinstance(q, dict) and q.get("who") == who]   # o con says (21-12-2026)
+            if (norm(phrase) in norm(s.get("narration", "")) and spk == who) or any(norm(phrase) in norm(t) for t in said):
                 shown = any(isinstance(m, dict) and m.get("who") == who for b in ((s.get("visual") or {}).get("beats") or [])
                             for m in (b.get("graphic") if isinstance(b.get("graphic"), list) else [b.get("graphic")]))
                 return [] if shown else [f"exp.cast recurring: {who} dice su coletilla en {s.get('id')} pero no sale en sus beats (gráfico who \"{who}\")"]
@@ -97,12 +98,12 @@ def _cast_errors(ep: dict, cast: str) -> list[str]:
     (escenas speaker "secondary"); con «solo»/«crowd» no aparece ni habla."""
     errs: list[str] = []
     sc = ep.get("scenes") or []
-    spk = [s for s in sc if s.get("speaker") == "secondary"]
+    spk = [s for s in sc if s.get("speaker") == "secondary" or any(isinstance(q, dict) and q.get("who") == "secondary" for q in s.get("says") or [])]
     from .validate import FAMILY_PEOPLE
     bad = [s.get("id") for s in sc if s.get("speaker") not in (None, "main", "secondary", *FAMILY_PEOPLE)]
     if bad:
         errs.append(f"speaker: «main», «secondary» o alguien de la familia {sorted(FAMILY_PEOPLE)} (escenas {bad})")
-    if cast == "solo" and any(s.get("speaker") in FAMILY_PEOPLE for s in sc):
+    if cast == "solo" and any(s.get("speaker") in FAMILY_PEOPLE or any(isinstance(q, dict) and q.get("who") in FAMILY_PEOPLE for q in s.get("says") or []) for s in sc):
         errs.append("exp.cast solo: la familia puede salir pero no hablar (solo habla el personaje del canal)")
     beats = [(s, b) for s in sc for b in ((s.get("visual") or {}).get("beats") or [])]
     def mascots(b: dict) -> list[dict]:

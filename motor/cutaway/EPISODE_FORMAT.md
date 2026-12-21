@@ -407,6 +407,14 @@ las pruebas (opciones `test_only` del banco):
   Canal sin secundario (ORYNAX hasta que Luis apruebe el suyo): `experiments plan` no propone `cast: secondary`.
 - Escena que dice él: `"speaker": "secondary"` (las demás las dice el personaje del canal). La voz se hace por tramos, cada uno con la suya,
   y se pegan con 0,18 s de cambio de turno; solo se le mueve la boca a quien habla.
+- **Conversaciones con voces distintas** (Luis, 21-12-2026: «si el policía le dice algo, que responda el policía con su voz»): dentro
+  de una escena, la frase de otro personaje en estilo DIRECTO y `"says": [{"who": "cop", "text": "License and registration."}]`. `text`
+  es un trozo EXACTO de `narration` en palabras enteras (con su puntuación); lo dice ese personaje con su voz (`humor.family.<who>.voice`
+  o el secundario) y el resto, el narrador. Vale `secondary` y todo el reparto con voz (familia, cop, boss, doctor, cashier, grandma,
+  mocker; nunca mascotas), que tiene que salir en esa escena (mascota `who`). Ejemplo: `"narration": "Officer Doug leans in: License and
+  registration. I hand him a taco."`. Su boca se mueve solo en su frase y Earl no gesticula esa parte. **Desde el 22-12 se rechaza** el
+  diálogo contado de alguien que está en plano («the cashier asks how I am»): se escribe su frase y va en `says`. «Your wallet says» y
+  los demás bandos no son personajes: siguen con el narrador.
 - Que salga: en los beats, `"graphic": [{"type": "mascot", "who": "earl", "x": 0.3, …}, {"type": "mascot", "who": "secondary", "x": 0.72,
   "pose", "mood", "prop": clipboard (por defecto) | phone | tape | whistle | none}]`. Solo en escenarios 3D `toon_` y nunca en `NO_PAIR`
   (`toon_highway`). Se colocan con la cámara de cada plano, a ≥ 1 m, enteros en pantalla; con los dos en plano `orbit`/`spin` pasan a `track`.

@@ -64,7 +64,11 @@ def build(ep: dict, timed: list[tuple[float, float, str]], fps: int = 30) -> dic
                 vis = {**vis, "shots": _shots.planned(resolve_plan(s, ws, frames[i], fps), nf / fps, i)}
             else:
                 vis = {**vis, "shots": _shots.plan([b.get("at", 0.0) for b in vis.get("beats") or []], nf / fps, i)}
-        scenes.append({"id": s["id"], "start": frames[i], "frames": nf, "visual": vis, "words": ws, **({"speaker": s["speaker"]} if s.get("speaker") not in (None, "main") else {})})
+        turns = []
+        if s.get("says") and ws:   # turnos de voz dentro de la escena (21-12-2026): quién habla desde qué fotograma
+            from .validate import says_spans
+            turns = [{"from": ws[min(a0, len(ws) - 1)]["s"], "who": w} for w, a0, b0 in says_spans(s) if b0 > a0]
+        scenes.append({"id": s["id"], "start": frames[i], "frames": nf, "visual": vis, "words": ws, **({"speaker": s["speaker"]} if s.get("speaker") not in (None, "main") else {}), **({"turns": turns} if turns else {})})
     dress(ep, scenes)
     from . import gags
     gags.apply(ep, scenes, fps)   # gags de dibujos que pide la propia frase (19-12-2026)

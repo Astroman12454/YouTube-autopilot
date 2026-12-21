@@ -30,6 +30,39 @@ def words(text: str) -> list[str]:
     return text.split()
 
 
+def says_pieces(s: dict) -> list[tuple[str, str]]:
+    """Trozos de la narración de una escena con quién los dice (Luis, 21-12-2026: «cuando hay una conversación entre personajes, que
+    la voz no sea la misma: si el policía le dice algo, que responda el policía con su voz»). `"says": [{"who": "cop", "text": "…"}]`:
+    cada `text` es un trozo EXACTO de `narration` (palabras enteras) que dice ese personaje con su voz; el resto lo dice el hablante de
+    la escena (`speaker`, o el narrador). Las palabras de los trozos, en orden, son las mismas que las de la narración."""
+    text = s.get("narration") or ""
+    base = s.get("speaker") if s.get("speaker") not in (None, "main") else "main"
+    marks = []
+    for q in s.get("says") or []:
+        t = str((q or {}).get("text") or "").strip()
+        i = text.find(t) if t else -1
+        if i >= 0:
+            marks.append((i, i + len(t), str(q.get("who") or "main")))
+    out, pos = [], 0
+    for a, b, w in sorted(marks):
+        if a < pos:
+            continue
+        if text[pos:a].strip():
+            out.append((base, text[pos:a].strip()))
+        out.append((w, text[a:b].strip())); pos = b
+    if text[pos:].strip():
+        out.append((base, text[pos:].strip()))
+    return out or [(base, text.strip())]
+
+
+def says_spans(s: dict) -> list[tuple[str, int, int]]:
+    """Lo mismo en índices de palabra: [(quién, primera, última+1)]."""
+    out, i = [], 0
+    for w, t in says_pieces(s):
+        n = len(words(t)); out.append((w, i, i + n)); i += n
+    return out
+
+
 def _pt(p, where: str, errs: list[str]) -> None:
     if not (isinstance(p, (list, tuple)) and len(p) == 2 and all(isinstance(x, (int, float)) for x in p)):
         errs.append(f"{where}: punto inválido {p!r} (se espera [x, y] normalizado)")
@@ -1367,6 +1400,64 @@ def _who_rules(ep: dict, errs: list[str]) -> None:
                     errs.append(f'escena {s.get("id")}: personaje "who": "{w}" no existe en 3D (saldría un muñeco plano encima de la escena): {fix}')
 
 
+SAYS_ROLE = {   # cómo llama la narración a cada personaje con voz (en inglés), para ver diálogo contado con la voz del narrador
+    "cop": r"cop|officer|police(?:man|woman)?|sheriff|deputy|doug", "boss": r"boss|manager|supervisor|hargrove|ceo",
+    "doctor": r"doctor|doc|nurse|dr\.? reyes|reyes", "cashier": r"cashier|clerk|tasha|teller", "grandma": r"grandma|granny|grandmother|june",
+    "mom": r"mom|mother|mama|linda", "dad": r"dad|father|pops", "brother": r"brother|danny", "sister": r"sister|kayla",
+    "girlfriend": r"girlfriend|brittany|date", "mocker": r"brayden|dex", "secondary": r"gary|neighbou?r",
+}
+SAYS_VERB = r"says?|said|asks?|asked|yells?|screams?|shouts?|whispers?|tells? (?:you|me|him|earl|rocco)|goes|replies|snaps|mutters|sighs"
+
+
+def _says_rules(ep: dict, errs: list[str]) -> None:
+    """Voces distintas en las conversaciones (Luis, 21-12-2026). `says` bien escrito: trozo exacto de la narración en palabras enteras,
+    de alguien con voz (secundario o reparto con voz, nunca mascotas) que salga en esa escena. Y desde WHO_FROM, si la narración cuenta
+    que habla un personaje que está en plano («the cashier asks how I am») y su frase no va en `says`, se rechaza: en vez de
+    contarlo, se dice en estilo directo con su voz («Tasha leans in: How are you today?» + says)."""
+    if ep.get("format") != "humor":
+        return
+    for s in ep.get("scenes") or []:
+        text, sid = s.get("narration") or "", s.get("id")
+        shown = {m.get("who") for b in ((s.get("visual") or {}).get("beats") or []) for m in (b.get("graphic") if isinstance(b.get("graphic"), list) else [b.get("graphic")])
+                 if isinstance(m, dict) and m.get("type") == "mascot"}
+        for q in s.get("says") or []:
+            w, t = (q or {}).get("who"), str((q or {}).get("text") or "").strip()
+            if w not in FAMILY_PEOPLE | {"secondary"}:
+                errs.append(f"escena {sid}: says who «{w}»: solo hablan con su voz secondary o {', '.join(sorted(FAMILY_PEOPLE))} (las mascotas no hablan)")
+                continue
+            i = text.find(t) if t else -1
+            if i < 0:
+                errs.append(f"escena {sid}: says «{t[:40]}» no está tal cual en la narración de la escena (cópialo exacto)")
+            elif (i > 0 and not text[i - 1].isspace()) or (i + len(t) < len(text) and not text[i + len(t)].isspace()):
+                errs.append(f"escena {sid}: says «{t[:40]}» tiene que empezar y acabar en palabra entera (con su puntuación pegada)")
+            if w not in shown:
+                errs.append(f"escena {sid}: says de «{w}»: tiene que salir en la escena (mascota who «{w}») para que se le vea hablar")
+        if str(ep.get("episode_id", ""))[:10] < WHO_FROM:
+            continue
+        done = {str((q or {}).get("who")) for q in s.get("says") or []} | {str(s.get("speaker"))}
+        for w in sorted((shown - done) & set(SAYS_ROLE)):
+            m = re.search(rf"\b(?:{SAYS_ROLE[w]})\b[^.!?]{{0,30}}?\b(?:{SAYS_VERB})\b", text, re.I)
+            if m:
+                errs.append(f"escena {sid}: «{m.group(0)}…» cuenta lo que dice {w} con la voz del narrador: escribe su frase en estilo "
+                            f"directo y añade \"says\": [{{\"who\": \"{w}\", \"text\": \"<su frase exacta>\"}}] para que hable con su voz")
+    talk = {str(s.get("speaker")) for s in ep.get("scenes") or [] if s.get("speaker") not in (None, "main")}
+    talk |= {str(q.get("who")) for s in ep.get("scenes") or [] for q in s.get("says") or [] if isinstance(q, dict)}
+    if talk:   # dos que hablan en el mismo vídeo nunca con la misma voz (brother y mocker eran los dos Fenrir)
+        try:
+            h = json.loads((Path(__file__).resolve().parents[2] / "channel.json").read_text(encoding="utf-8")).get("humor") or {}
+        except FileNotFoundError:
+            h = {}
+        vo = {"main": ep.get("voice", {}).get("name") or h.get("voice"), "secondary": (h.get("secondary") or {}).get("voice")}
+        vo.update({k: (x or {}).get("voice") for k, x in (h.get("family") or {}).items() if isinstance(x, dict)})
+        seen: dict[str, str] = {}
+        for w in ["main", *sorted(talk)]:
+            v = vo.get(w)
+            if v and v in seen:
+                errs.append(f"voces: {seen[v]} y {w} hablan los dos con la voz {v} en el mismo vídeo (no se distinguirían): usa a otro personaje")
+            elif v:
+                seen[v] = w
+
+
 def _family_rules(ep: dict, errs: list[str], ch: dict | None = None) -> None:
     """Familia y mascotas (Luis, 18-12-2026: «su padre, su madre, hermano y hermana, novia, un perrete y un gato … cuando sea
     necesario»). Salen en el hueco del secundario (uno por beat, solo en 3D) y solo con el aspecto aprobado por Luis
@@ -1529,6 +1620,7 @@ def validate(ep: dict) -> list[str]:
     _channel_humor_rules(ep, errs)
     _who_rules(ep, errs)
     _family_rules(ep, errs)
+    _says_rules(ep, errs)
     _outfit_rules(ep, errs)
     _drop_rules(ep, errs)
     _atmos_rules(ep, errs)

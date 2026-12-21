@@ -103,16 +103,18 @@ def loop_music(wav: Path, duration: float, xf: float = 0.8) -> None:
 
 
 def speaker_runs(ep: dict) -> list[tuple[str, list[dict]]]:
-    """Tramos seguidos de escenas con la misma voz: [("main"|"secondary"|familia, escenas), …] (cast: secondary, 14-12-2026;
-    familia, 18-12-2026)."""
+    """Tramos seguidos con la misma voz: [("main"|"secondary"|familia/reparto, trozos), …] (cast: secondary, 14-12-2026; familia,
+    18-12-2026). Desde el 21-12-2026 el turno puede cambiar DENTRO de una escena con `says` (validate.says_pieces): cada trozo es
+    {"id", "narration"} y las palabras de todos los trozos, en orden, son las de la narración (la alineación no cambia)."""
+    from .validate import says_pieces
     runs: list[tuple[str, list[dict]]] = []
     for s in ep["scenes"]:
-        sp = s.get("speaker")
-        who = sp if sp and sp != "main" else "main"
-        if runs and runs[-1][0] == who:
-            runs[-1][1].append(s)
-        else:
-            runs.append((who, [s]))
+        for k, (who, text) in enumerate(says_pieces(s)):
+            piece = {"id": f"{s.get('id')}.{k}", "narration": text}
+            if runs and runs[-1][0] == who:
+                runs[-1][1].append(piece)
+            else:
+                runs.append((who, [piece]))
     return runs
 
 
