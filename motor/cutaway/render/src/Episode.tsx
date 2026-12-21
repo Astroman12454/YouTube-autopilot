@@ -4,7 +4,7 @@ import { setNarrator, setSecondary } from "./Toon3D";
 import { has, setUpgrades } from "./upgrades";
 import React from "react";
 import { CameraMotionBlur } from "@remotion/motion-blur";
-import { SpeechCtx, SpeakerCtx, mouthAt, visemeAt, NoTitlesCtx } from "./Speech";
+import { SpeechCtx, SpeakerCtx, TurnCtx, mouthAt, visemeAt, NoTitlesCtx } from "./Speech";
 import { setViseme } from "./ClaySpeech";
 import { AbsoluteFill, Freeze, Sequence, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { noise2D } from "@remotion/noise";
@@ -195,6 +195,13 @@ const Scene: React.FC<{ s: SceneProps; p: EpisodeProps; first: boolean; next?: S
  *  al final se rebobina (giro hacia atrás con rayas de vídeo) y empieza la historia. */
 type Teaser = { scene: number; frame: number; frames: number; hi?: string };
 
+/** Turno activo de la escena (plano y contraplano en las conversaciones, 21-12-2026). */
+function turnAt(scenes: Array<{ start: number; frames: number }>, frame: number): { who: string; idx: number } | null {
+  const s = scenes.find((x) => frame >= x.start && frame < x.start + x.frames) as { turns?: Array<{ from: number; who: string }> } | undefined;
+  const tr = s?.turns; if (!tr?.length) return null;
+  let idx = 0; tr.forEach((x, i) => { if (x.from <= frame) idx = i; });
+  return { who: tr[idx].who, idx };
+}
 /** Quién habla en este fotograma: el turno de `says` (21-12-2026: cada personaje con su voz y su boca) o el hablante de la escena. */
 function speakerAt(scenes: Array<{ start: number; frames: number }>, frame: number): string {
   const s = scenes.find((x) => frame >= x.start && frame < x.start + x.frames) as { speaker?: string; turns?: Array<{ from: number; who: string }> } | undefined;
@@ -318,6 +325,7 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
   return (
     <SpeechCtx.Provider value={mouthAt(words, frame, p.voiceLevel?.[frame])}>
     <SpeakerCtx.Provider value={speakerAt(p.scenes, frame)}>
+    <TurnCtx.Provider value={turnAt(p.scenes, frame)}>
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <TexDefs />
       {p.scenes.map((s, i) => (
@@ -342,6 +350,7 @@ export const Episode: React.FC<EpisodeProps> = (p) => {
       {p.header ? <Header text={p.header.text} label={p.header.label} /> : p.hookHeader ? <HookHeader text={p.hookHeader.text} hi={p.hookHeader.hi} /> : null}
       {p.watermark ? <div style={{ position: "absolute", top: 120, width: "100%", textAlign: "center", fontFamily: "Montserrat", fontWeight: 900, fontSize: 30, letterSpacing: 6, color: "rgba(255,255,255,.55)" }}>{p.watermark}</div> : null}
     </AbsoluteFill>
+    </TurnCtx.Provider>
     </SpeakerCtx.Provider>
     </SpeechCtx.Provider>
   );

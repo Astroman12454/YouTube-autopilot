@@ -7,6 +7,8 @@ export type Word = { w: string; s: number; e: number };
 export const SpeechCtx = createContext(0);
 /** Quién habla en este fotograma (pieza «cast: secondary»): "main" = el personaje del canal, "secondary" = el secundario. Solo a ese se le mueve la boca. */
 export const SpeakerCtx = createContext<string>("main");
+/** Turno de voz dentro de la escena (`says`, 21-12-2026): quién habla y qué turno es (0 = el primero); null si la escena no tiene turnos. */
+export const TurnCtx = createContext<{ who: string; idx: number } | null>(null);
 
 const syllables = (w: string) => Math.max(1, (w.toLowerCase().replace(/[^a-z]/g, "").replace(/e$/, "").match(/[aeiouy]+/g) ?? []).length);
 

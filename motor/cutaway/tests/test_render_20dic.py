@@ -206,3 +206,10 @@ def test_pair_margin_covers_track_and_raised_arms():
     """Revisión 21-12: Gary cortado por el borde en «YOUR WALLET SAYS YES» (plano lateral + track con los brazos en alto)."""
     i = TOON.index("export function pairWorld(")
     assert "mFull = 0.38 * h + 40 + 0.5 * Math.abs(k)" in TOON[i:i + 3000] and "se acercan el uno al otro" in TOON[i:i + 3000]
+
+
+def test_dialogue_cuts_to_whoever_speaks():
+    """21-12-2026 (Luis: «ponte a probar eso»): con `says`, plano medio del que habla y contraplano de Earl cuando contesta."""
+    assert "const talkFocus = turn && w1 && w2 && person2" in TOON and "!talkFocus && move !== \"face\"" in TOON
+    ep = (Path(__file__).parents[1] / "render/src/Episode.tsx").read_text(encoding="utf-8")
+    assert "function turnAt(" in ep and "<TurnCtx.Provider value={turnAt(p.scenes, frame)}>" in ep

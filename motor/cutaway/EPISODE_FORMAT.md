@@ -415,6 +415,7 @@ las pruebas (opciones `test_only` del banco):
   registration. I hand him a taco."`. Su boca se mueve solo en su frase y Earl no gesticula esa parte. **Desde el 22-12 se rechaza** el
   diálogo contado de alguien que está en plano («the cashier asks how I am»): se escribe su frase y va en `says`. «Your wallet says» y
   los demás bandos no son personajes: siguen con el narrador.
+  Con `says` la cámara hace sola plano y contraplano: plano medio del que dice su frase y, cuando Earl contesta, el suyo.
 - Que salga: en los beats, `"graphic": [{"type": "mascot", "who": "earl", "x": 0.3, …}, {"type": "mascot", "who": "secondary", "x": 0.72,
   "pose", "mood", "prop": clipboard (por defecto) | phone | tape | whistle | none}]`. Solo en escenarios 3D `toon_` y nunca en `NO_PAIR`
   (`toon_highway`). Se colocan con la cámara de cada plano, a ≥ 1 m, enteros en pantalla; con los dos en plano `orbit`/`spin` pasan a `track`.

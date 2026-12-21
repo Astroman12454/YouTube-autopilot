@@ -29,7 +29,7 @@ import { animateStage, buildStage, fitStage, placeStage, stageFocus, stageStep, 
 import { initPhysics, physicsDrop, usePhysics } from "./rapier3d";
 export { initPhysics };
 import * as THREE from "three";
-import { SpeechCtx, SpeakerCtx } from "./Speech";
+import { SpeechCtx, SpeakerCtx, TurnCtx } from "./Speech";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
@@ -4237,7 +4237,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   const fastSweep = cutFix() && move === "whip" && bt < SWEEP;
   const onTwos = ON_TWOS && !has("smooth_30") && !fastSweep;
   const t = onTwos ? Math.floor(tRaw * 15 + 1e-4) / 15 : tRaw;
-  const speech = useContext(SpeechCtx), speaker = useContext(SpeakerCtx);
+  const speech = useContext(SpeechCtx), speaker = useContext(SpeakerCtx); const turn = useContext(TurnCtx);
   const second = speaker === "secondary" || (!!speaker && speaker !== "main" && speaker === who2);   // la frase es del hueco 2
   const mouth = second ? 0 : speech, mouth2 = second ? speech : 0;   // solo habla quien tiene la frase
   const last = useRef("");
@@ -4592,6 +4592,19 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       const look = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion).multiplyScalar(c.position.distanceTo(pivot ?? new THREE.Vector3(0, 1, 0))).add(c.position);
       applyMove(c, move, btq, bd, pivot ?? look.clone(), look, false, room);
     }
+    // Plano y contraplano en las conversaciones (21-12-2026, Luis: «ponte a probar eso»): con `says`, mientras el otro dice su frase la cámara
+    // corta a un plano medio de él, un poco desde el lado de Earl (se le ve la cara y algo del hombro de Earl); cuando Earl contesta después,
+    // el contraplano es suyo. El primer turno de Earl (antes de que hable el otro) sigue en el plano general. No con detalle, acción o POV.
+    const talkFocus = turn && w1 && w2 && person2 && !insert && !stF && !stS && !hero?.pov ? (turn.who !== "main" && second ? [w2, w1] : turn.who === "main" && turn.idx > 0 ? [w1, w2] : null) : null;
+    if (talkFocus) {
+      const [me, other] = talkFocus, head = new THREE.Vector3(me.X, 1.55, me.Z);
+      const toCam = c.position.clone().sub(head).setY(0).normalize(), toOther = new THREE.Vector3(other.X - me.X, 0, other.Z - me.Z).normalize();
+      const dir = toCam.addScaledVector(toOther, 0.3).normalize();
+      // plano medio: cabeza y torso hasta el cinturón, con hueco arriba para el titular (las cabezas de dibujo miden ~0,6 m)
+      c.position.copy(head).addScaledVector(dir, 3.3); c.position.y = 1.5; confine(c.position, room);
+      c.fov = camDef(b.name).fov * (has("tight_frame") ? 0.84 : 1);   // el movimiento del beat (vértigo, cara) ya no manda en este plano
+      c.lookAt(head.x, 1.34, head.z); c.updateProjectionMatrix(); c.updateMatrixWorld();
+    }
     if (dropSet) { dropSet.g.visible = !!drop; if (drop) dropSet.step(drop.bt); }
     const cast = [w1, w2].flatMap(w => w ? [w] : []);
     if (sides && hero?.sides && w1 && !hero.pov) [-1, 1].forEach((sd) => cast.push({ X: w1.X + sd * 0.8, Z: w1.Z }));   // los dos bandos entran en plano
@@ -4604,7 +4617,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       const {x, z} = actor.root.position;
       cast.push({X: x, Z: z});
     }
-    if (!insert && !stF && move !== "face" && (cutFix() || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M);
+    if (!insert && !stF && !talkFocus && move !== "face" && (cutFix() || move !== "whip" || btq >= 0.25)) frameCast(c, cast, PERSON_M);   // en el plano del que habla no se abre para meter a los dos
     // cámara en mano: tiembla un poco con el pánico, al huir y con los sustos (19-12-2026)
     const boomShake = fxKind === "boom" && bt > BOOM_AT && bt < BOOM_AT + 0.6 ? 0.08 * (1 - (bt - BOOM_AT) / 0.6) : 0;
     if (hero && !insert && !stF && (boomShake > 0 || fxKind === "zap" || ["panic", "run", "scream", "shiver"].includes(String(hero.pose)) || ["scared", "shock"].includes(String(hero.mood)))) {
