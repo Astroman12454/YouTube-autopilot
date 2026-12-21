@@ -414,9 +414,12 @@ export function pairWorld(name: string, fa: number, fb: number, frac?: number, t
   // 21-12-2026 (revisión: Gary cortado en «YOUR WALLET SAYS YES»): con dos en plano la cámara suele ir en `track` (±0,5 m de lado) y los
   // brazos en alto (cheer, give) salen más allá del cuerpo: el margen cuenta el medio recorrido del track y un brazo extendido
   const h = toScreen(new THREE.Vector3(0, 0, Z)).y - toScreen(new THREE.Vector3(0, PERSON_M, Z)).y;
+  // si con ese margen no caben donde pide el guion, se acercan el uno al otro (nunca a menos de PAIR_GAP) antes que salirse por el borde
+  const m0 = 0.32 * h + 40, mFull = 0.38 * h + 40 + 0.5 * Math.abs(k);
+  { const sp = Math.abs(B - A) * Math.abs(k), room = W - 2 * mFull, minSp = PAIR_GAP * Math.abs(k);
+    if (sp > room && sp > minSp) { const s2 = Math.max(room, minSp) / Math.abs(k), mid = (A + B) / 2; A = mid - (side * s2) / 2; B = mid + (side * s2) / 2; } }
   const lo = Math.min(A, B), hi = Math.max(A, B), slo = a0 + lo * k, shi = a0 + hi * k;
-  // el margen extra solo hasta donde caben los dos con su hueco (en sitios estrechos se quedan con el de siempre)
-  const m0 = 0.32 * h + 40, m = Math.max(m0, Math.min(0.38 * h + 40 + 0.5 * Math.abs(k), (W - (shi - slo)) / 2));
+  const m = Math.max(m0, Math.min(mFull, (W - (shi - slo)) / 2));   // el margen extra solo hasta donde caben los dos con su hueco
   if (shi - slo > W - 2 * m) {   // no caben con ese hueco: cada uno en su borde
     const L = (m - a0) / k, R = (W - m - a0) / k; if (side > 0) { A = L; B = R; } else { A = R; B = L; }
   } else { const dx = slo < m ? (m - slo) / k : shi > W - m ? (W - m - shi) / k : 0; A += dx; B += dx; }

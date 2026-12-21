@@ -205,4 +205,4 @@ def test_person_is_placed_with_the_camera_of_its_own_shot():
 def test_pair_margin_covers_track_and_raised_arms():
     """Revisión 21-12: Gary cortado por el borde en «YOUR WALLET SAYS YES» (plano lateral + track con los brazos en alto)."""
     i = TOON.index("export function pairWorld(")
-    assert "Math.min(0.38 * h + 40 + 0.5 * Math.abs(k), (W - (shi - slo)) / 2)" in TOON[i:i + 2800]
+    assert "mFull = 0.38 * h + 40 + 0.5 * Math.abs(k)" in TOON[i:i + 3000] and "se acercan el uno al otro" in TOON[i:i + 3000]
