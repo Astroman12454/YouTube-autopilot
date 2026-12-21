@@ -1409,7 +1409,7 @@ SAYS_ROLE = {   # cómo llama la narración a cada personaje con voz (en inglés
 SAYS_VERB = r"says?|said|asks?|asked|yells?|screams?|shouts?|whispers?|tells? (?:you|me|him|earl|rocco)|goes|replies|snaps|mutters|sighs"
 
 
-def _says_rules(ep: dict, errs: list[str]) -> None:
+def _says_rules(ep: dict, errs: list[str], ch: dict | None = None) -> None:
     """Voces distintas en las conversaciones (Luis, 21-12-2026). `says` bien escrito: trozo exacto de la narración en palabras enteras,
     de alguien con voz (secundario o reparto con voz, nunca mascotas) que salga en esa escena. Y desde WHO_FROM, si la narración cuenta
     que habla un personaje que está en plano («the cashier asks how I am») y su frase no va en `says`, se rechaza: en vez de
@@ -1443,10 +1443,12 @@ def _says_rules(ep: dict, errs: list[str]) -> None:
     talk = {str(s.get("speaker")) for s in ep.get("scenes") or [] if s.get("speaker") not in (None, "main")}
     talk |= {str(q.get("who")) for s in ep.get("scenes") or [] for q in s.get("says") or [] if isinstance(q, dict)}
     if talk:   # dos que hablan en el mismo vídeo nunca con la misma voz (brother y mocker eran los dos Fenrir)
-        try:
-            h = json.loads((Path(__file__).resolve().parents[2] / "channel.json").read_text(encoding="utf-8")).get("humor") or {}
-        except FileNotFoundError:
-            h = {}
+        if ch is None:
+            try:
+                ch = json.loads((Path(__file__).resolve().parents[2] / "channel.json").read_text(encoding="utf-8"))
+            except FileNotFoundError:
+                ch = {}
+        h = ch.get("humor") or {}
         vo = {"main": ep.get("voice", {}).get("name") or h.get("voice"), "secondary": (h.get("secondary") or {}).get("voice")}
         vo.update({k: (x or {}).get("voice") for k, x in (h.get("family") or {}).items() if isinstance(x, dict)})
         seen: dict[str, str] = {}

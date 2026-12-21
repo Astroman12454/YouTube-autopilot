@@ -79,4 +79,11 @@ def test_two_speakers_never_share_a_voice():
     ep = {"format": "humor", "episode_id": "2026-12-22-x", "scenes": [
         _scene("Danny yells: Run! I run.", [{"who": "brother", "text": "Run!"}], who="brother", sid="a"),
         _scene("Brayden laughs: Bro! I cry.", [{"who": "mocker", "text": "Bro!"}], who="mocker", sid="b")]}
-    assert any("voces:" in x for x in _errs(ep))
+    ch = {"humor": {"voice": "Achird", "family": {"brother": {"voice": "Fenrir"}, "mocker": {"voice": "Fenrir"}}}}
+    e = []
+    validate._says_rules(ep, e, ch)
+    assert any("voces:" in x for x in e)
+    ch["humor"]["family"]["mocker"]["voice"] = "Sadachbia"
+    e = []
+    validate._says_rules(ep, e, ch)
+    assert not any("voces:" in x for x in e)
