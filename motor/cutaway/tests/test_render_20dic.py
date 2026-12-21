@@ -130,3 +130,10 @@ def test_house_planks_and_drive_in_movie():
     assert "fw = 2.6 - 2 * rc, fd = 2.2 - 2 * rc" in TOON and "this.box(2.62, 0.025, 2.22" not in TOON
     assert "function moviePicture(" in kit and "if (o.movie) moviePicture(" in kit
     assert '"movie": true' in (Path(__file__).parents[1] / "render/src/kit_places.json").read_text(encoding="utf-8")
+
+
+def test_parking_lots_get_their_own_dressing_theme():
+    dr = (Path(__file__).parents[1] / "render/src/Dressing.ts").read_text(encoding="utf-8")
+    i = dr.index("const THEMES: Theme[] = [")
+    first = dr[i:dr.index("\n  {", dr.index("\n  {", i) + 1)]
+    assert "parking|" in first and '"car"' in first     # primero de la lista: gana a «tienda» y a «estadio»

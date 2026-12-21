@@ -11,6 +11,8 @@ type O = Record<string, any>; // eslint-disable-line @typescript-eslint/no-expli
 type Theme = { keys: RegExp; props: string[]; figs: O[]; rug?: string[] | null };
 
 const THEMES: Theme[] = [
+  // aparcamientos (21-12-2026: el del centro comercial caía en «tienda» y el del estadio en «pasillo del estadio»: casi vacíos)
+  { keys: /parking|\blot\b|tailgate|drive-?in/i, props: ["car", "shopping_cart", "car", "lamp", "cone", "car", "trash_can"], figs: [{ phone: true }, { act: "drink" }, {}, { cap: true }], rug: null },
   { keys: /\b(bar|pub|beer|saloon|tavern|lounge|wine|cocktails?)s?\b/i, props: ["stool", "table", "plant", "stool", "bench"], figs: [{ act: "drink" }, { sit: true, act: "drink" }, { dress: true, act: "drink" }, { phone: true }], rug: null },
   { keys: /club|disco|rave|dance|party|prom/i, props: ["speaker", "plant", "velvet_rope", "speaker"], figs: [{ act: "drink" }, { dress: true, act: "drink" }, {}, { phone: true }], rug: null },
   { keys: /desert|canyon|dune|mesa/i, props: ["cactus", "rock", "cactus", "rock", "cactus"], figs: [{ cap: true }], rug: null },
