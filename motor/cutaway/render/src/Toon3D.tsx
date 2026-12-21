@@ -368,7 +368,9 @@ export function travelWorld(name: string, p: Person3D, frac: number | undefined,
 }
 export function personWorld(name: string, fx: number, frac?: number, t = 0, shot = 0) {
   const d = camDef(name), f = frac ? fitPerson(name, frac) : { Z: d.stand, dy: 0 };
-  poseCamera(PCAM, d, 0, f.dy);
+  // 21-12-2026 (revisión: Earl a medias en el borde en los planos laterales): el sitio en pantalla (fx) se toma con la cámara de ESE plano;
+  // antes se tomaba con la del plano central y en los laterales (±3,2 m) el personaje acababa pegado al borde, cortado
+  poseCamera(PCAM, d, 0, f.dy, shot);
   let a = toScreen(new THREE.Vector3(0, 0, f.Z)).x, b = toScreen(new THREE.Vector3(1, 0, f.Z)).x;
   let X = (fx * W - a) / (b - a);
   // nunca fuera del encuadre aunque la cámara gire (misma regla que el 2D): el cuerpo entero dentro de la pantalla
@@ -2973,7 +2975,10 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
     case "sneak": { const c = Math.sin(t * 3.2); body.position.y = -0.07 + 0.02 * Math.abs(c); torso.rotation.x = 0.22;
       L.hip.rotation.x = -0.35 - 0.45 * Math.max(0, c); R.hip.rotation.x = -0.35 - 0.45 * Math.max(0, -c); L.knee.rotation.x = 0.55 + 0.6 * Math.max(0, c); R.knee.rotation.x = 0.55 + 0.6 * Math.max(0, -c); return; }
     case "spin": body.rotation.y += Math.max(0, bt) * 9; body.position.y = 0.03 * Math.abs(Math.sin(t * 9)); return;
-    case "bow": torso.rotation.x = 0.75 * e; return;
+    case "bow": { const c = bt % 2.6, sm = (u: number) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); };
+      // 21-12-2026: se inclina y vuelve a subir (antes se quedaba doblado todo el beat y no se le veía la cara); repite cada 2,6 s
+      const k = c < 0.35 ? sm(c / 0.35) : c < 0.9 ? 1 : sm(1 - (c - 0.9) / 0.4);
+      torso.rotation.x = 0.75 * (bt < 0.35 ? e : k); return; }
     case "kiss": torso.rotation.x = 0.28 * e; body.position.y = 0.04 * e; return;
     case "pull": body.rotation.y += -0.75 * e; body.rotation.x = -0.28 * e; torso.rotation.z = 0.02 * Math.sin(t * 30); L.hip.rotation.x = -0.55 * e; L.knee.rotation.x = 0.3 * e; R.hip.rotation.x = 0.35 * e; return;
     // 21-12-2026 (Luis: «se mueven sin estar haciendo nada»): los temblores van en el tronco (torso), no en el cuerpo entero: los pies no resbalan

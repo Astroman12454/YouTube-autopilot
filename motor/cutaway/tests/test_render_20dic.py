@@ -188,3 +188,15 @@ def test_arrival_blends_from_the_stride_and_arms_relax():
     body = TOON[i:TOON.index("\n}\n", i)]
     assert "gaitLegs(L, R, pd.dist" in body and "body.rotation.x += (run ? 0.28 : 0.06) * (1 - w)" in body
     assert TOON.count("relaxArms(LA, RA, r, kk);") == 4
+
+
+def test_bow_comes_back_up():
+    """21-12-2026: la reverencia se quedaba doblada todo el beat (no se le veía la cara)."""
+    i = TOON.index('case "bow": {')
+    assert "bt % 2.6" in TOON[i:i + 400]
+
+
+def test_person_is_placed_with_the_camera_of_its_own_shot():
+    """Revisión 21-12: en los planos laterales Earl quedaba a medias en el borde (se colocaba con la cámara del plano central)."""
+    i = TOON.index("export function personWorld(")
+    assert "poseCamera(PCAM, d, 0, f.dy, shot);\n  let a = toScreen" in TOON[i:i + 900]
