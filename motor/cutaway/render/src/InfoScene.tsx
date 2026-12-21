@@ -28,10 +28,14 @@ const Newspaper: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
     {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={-370} y={170 + i * 22} width={i % 2 ? 720 : 610} height={10} fill="#9a958a" />)}
   </g></svg>;
 };
+/** 21-12-2026 (revisión de los vídeos del día, Luis: «ser más detallista»): el sello, el cartel VS y el logro caían sobre el cuerpo del
+ *  protagonista (piernas y torso tapados en los 3 vídeos). Norma: ningún rótulo sobre el personaje. La franja libre está entre el
+ *  titular y la cabeza (≈ y 610–860 de 1920, donde ya iba el reloj de `timecard`); el logro va arriba, como un aviso de consola. */
+export const OVER_BAND_Y = 835, OVER_TOP_Y = 250;
 /** Logro desbloqueado (`"achievement": "ATE THE MYSTERY SAMPLE"`): aviso que sube por abajo con trofeo y su sonido. */
 const Achievement: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
   const k = EASE.out(clamp((bt - 0.1) / 0.25)) * (1 - EASE.inOut(clamp((bt - 2.4) / 0.3)));
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},${1580 - 200 * k})`} opacity={k}>
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},${OVER_TOP_Y - 200 * (1 - k)}) scale(0.8)`} opacity={k}>
     <rect x={-440} y={-75} width={880} height={150} rx={75} fill="#1d1d22" opacity={0.92} stroke="#3ad06a" strokeWidth={5} />
     <circle cx={-365} cy={0} r={54} fill="#3ad06a" /><text x={-365} y={22} textAnchor="middle" fontSize={62}>🏆</text>
     <text x={-290} y={-14} fontFamily="Montserrat" fontWeight={700} fontSize={30} fill="#9ae8b0">ACHIEVEMENT UNLOCKED</text>
@@ -43,7 +47,7 @@ const Stamp: React.FC<{ text: string; bt: number }> = ({ text, bt }) => {
   const u = clamp((bt - 0.15) / 0.16), sc = u < 1 ? 2.6 - 1.6 * EASE.inOut(u) : 1 + 0.08 * Math.exp(-(bt - 0.31) * 9) * Math.cos((bt - 0.31) * 40);
   const ok = /approv|pass|ok|accept|hired|winner|legal/i.test(text), col = ok ? "#1f9a46" : "#d6262e", tx = text.toUpperCase().slice(0, 14);
   const w = Math.max(360, tx.length * 62 + 90);
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},1370) rotate(-12) scale(${sc})`} opacity={bt < 0.15 ? 0 : Math.min(1, u * 3) * 0.9}>
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${SW / 2},${OVER_BAND_Y - 12}) rotate(-12) scale(${sc * 0.8})`} opacity={bt < 0.15 ? 0 : Math.min(1, u * 3) * 0.9}>
     <rect x={-w / 2} y={-95} width={w} height={190} rx={22} fill="none" stroke={col} strokeWidth={16} strokeDasharray="70 6 40 5 90 7" />
     <rect x={-w / 2 + 20} y={-75} width={w - 40} height={150} rx={12} fill="none" stroke={col} strokeWidth={5} />
     <text y={42} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontSize={118} letterSpacing={6} fill={col}>{tx}</text>
@@ -118,7 +122,7 @@ const StockChart: React.FC<{ kind: string; bt: number }> = ({ kind, bt }) => {
 /** Cartel VS de juego de lucha inventado (`"vs": ["EGO", "WALLET"]`): dos franjas que entran por los lados y el «VS» de golpe. */
 const VersusCard: React.FC<{ a: string; b: string; bt: number }> = ({ a, b, bt }) => {
   const k = EASE.out(clamp(bt / 0.2)), v = clamp((bt - 0.22) / 0.12), sc = v < 1 ? 3 - 2 * v : 1 + 0.1 * Math.exp(-(bt - 0.34) * 8) * Math.cos((bt - 0.34) * 30);
-  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform="translate(0,1230)">
+  return <svg width={SW} height={SH} style={{ position: "absolute", inset: 0 }}><g transform={`translate(0,${OVER_BAND_Y - 110})`}>
     <g transform={`translate(${-SW * (1 - k)},0) skewY(-6)`}><rect x={0} y={-80} width={SW * 0.56} height={140} fill="#1f6bff" /><text x={60} y={22} fontFamily="Montserrat" fontWeight={900} fontSize={76} fill="#fff">{a.toUpperCase().slice(0, 9)}</text></g>
     <g transform={`translate(${SW * (1 - k)},120) skewY(-6)`}><rect x={SW * 0.44} y={-80} width={SW * 0.56} height={140} fill="#ff2a3d" /><text x={SW - 60} y={22} textAnchor="end" fontFamily="Montserrat" fontWeight={900} fontSize={76} fill="#fff">{b.toUpperCase().slice(0, 9)}</text></g>
     {bt >= 0.22 ? <text x={SW / 2} y={110} textAnchor="middle" fontFamily="Montserrat" fontWeight={900} fontStyle="italic" fontSize={170} fill="#ffd21a" stroke="#1d1d22" strokeWidth={10} paintOrder="stroke" transform={`translate(${SW / 2},60) scale(${sc}) translate(${-SW / 2},-60)`}>VS</text> : null}

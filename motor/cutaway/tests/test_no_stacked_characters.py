@@ -54,3 +54,32 @@ def test_set_extras_right_behind_a_main_character_are_hidden():
     assert "export function stackedBehind(" in toon and 'o.userData.kind !== "person" && o.userData.kind !== "seated"' in toon
     assert "cwHidden.current = { key: ck, objs: stackedBehind(b.s, mains) }" in toon
     assert "cwHidden.current.objs.forEach((o) => { o.visible = true; })" in toon   # al cambiar de escenario vuelven
+
+
+# --- Revisión plano a plano de los 3 vídeos del 20/21-12-2026 (Luis: «mira los fallos… que no se vuelvan a producir») ---
+def test_overlays_never_sit_on_the_character():
+    """El sello, el cartel VS y el logro caían sobre las piernas y el torso del protagonista en los 3 vídeos. Van en la franja libre
+    entre el titular y la cabeza (sello y VS) o arriba del todo (logro), nunca en la zona del cuerpo (y ≈ 900–1600 de 1920)."""
+    info = (SRC / "InfoScene.tsx").read_text(encoding="utf-8")
+    import re
+    band = int(re.search(r"export const OVER_BAND_Y = (\d+)", info).group(1)); top = int(re.search(r"OVER_TOP_Y = (\d+)", info).group(1))
+    assert 700 <= band <= 860 and top <= 300
+    assert "translate(${SW / 2},${OVER_BAND_Y - 12}) rotate(-12)" in info          # sello
+    assert "translate(0,${OVER_BAND_Y - 110})" in info                             # VS
+    assert "translate(${SW / 2},${OVER_TOP_Y - 200 * (1 - k)}) scale(0.8)" in info  # logro
+    for old in ("translate(${SW / 2},1370) rotate(-12)", '<g transform="translate(0,1230)">', "${1580 - 200 * k}"):
+        assert old not in info, f"rótulo otra vez sobre el personaje: {old}"
+
+
+def test_impact_frame_adapts_to_dark_scenes():
+    """De noche el fotograma de impacto salía negro o blanco LISO (umbral fijo 0,22): parecía un fallo del vídeo."""
+    toon = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    assert "float v = step(impThr, dot(rgb" in toon and "step(0.22, dot(rgb" not in toon
+    assert 'u.impThr.value = i.tod === "night" ? 0.055' in toon and "impThr: { value: 0.22 }" in toon
+
+
+def test_furniture_crossing_a_main_character_is_hidden_and_extras_keep_distance():
+    """El vecino quedaba metido en la estantería del cubículo; los figurantes a menos de 0,8 m rozaban el hombro del protagonista."""
+    toon = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    assert "export const STACK = { side: 0.8," in toon
+    assert "bx.max.x - bx.min.x > 6 || bx.max.z - bx.min.z > 6 || bx.max.y < 0.25" in toon   # nunca paredes, tarimas ni alfombras

@@ -89,3 +89,14 @@ def test_plain_rooms_get_floor_wall_finish_and_painted_pictures():
         assert case in art
     assert 'if (typeof c.ellipse !== "function") return null;' in art                 # sin lienzo de verdad: el rótulo de antes
     assert "paintPlate(pc," in kit and "paintPlate(pc," in TOON                         # pared del fondo del kit y paredes laterales
+
+
+def test_camera_never_sits_inside_a_piece_or_outside_the_room():
+    """21-12-2026: la cabina del avión salía negra 2/3 del beat con «orbit» (cámara bajo los portaequipajes) y los planos laterales
+    enseñaban el exterior (±3,2 m en una cabina de 3,8 m); un giro en la calle se metía en un árbol y la grúa del ático entre vigas."""
+    t = TOON
+    assert "if (room) confine(c.position, room);" in t                       # los planos laterales también se quedan dentro
+    assert "const mx = r.hx - (r.plane ? 1.0 : 0.3);" in t                   # lejos de los portaequipajes
+    assert "camTop: 2.7" in t and "r.camTop ?? r.ceil - 0.25" in t            # ático: por debajo de las vigas
+    assert "export function camBlockers(" in t and "camBlockers(b.s, c.position" in t   # lo que envuelve la cámara no sale en ese fotograma
+    assert "la cámara queda dentro o pegada a una pieza" in t                 # y check_sets lo vigila en todos los escenarios

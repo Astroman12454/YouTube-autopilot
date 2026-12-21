@@ -292,13 +292,16 @@ const camDef = (name: string) => CAMS[toonBase(name)] ?? CAMS.toon_suburb;
 // Plano por beat (norma de ritmo: composición nueva cada ≤ 4,5 s): cada cambio de titular mueve la cámara a otro sitio a la misma
 // distancia (de lado o más baja), así Earl sigue al 33 % y el fondo cambia de verdad. [desplazamiento x, desvío de la mirada x, altura]
 const SHOTS: [number, number, number][] = [[0, 0, 0], [3.2, 1.0, 0], [-3.2, -1.0, 0], [1.6, 0.4, -0.5]];
-function poseCamera(c: THREE.PerspectiveCamera, d: CamDef, t: number, dy = 0, shot = 0) {
+function poseCamera(c: THREE.PerspectiveCamera, d: CamDef, t: number, dy = 0, shot = 0, room?: RoomDef) {
   const SH = d.shots ?? SHOTS, [sx, lx, sy] = SH[((shot % SH.length) + SH.length) % SH.length];
   // tight_frame (NORMA desde el 20-12-2026, aprobado por Luis 09:57; lo añade validate.hook_upgrades): plano un 19 % más cerrado. El personaje pasa de ~1/3 a ~0,39 del alto y queda
   // menos suelo vacío bajo los pies; la cabeza no sube (sigue bajo el titular). Cambia la norma de tamaño: solo con su nombre.
   c.fov = d.fov * (has("tight_frame") ? 0.84 : 1); c.aspect = W / H; c.near = 0.1; c.far = 400;
   c.position.set(d.pos[0] + sx + (d.orbit ?? 2.2) * 0.5 * Math.sin(t * 0.35), Math.max(0.6, d.pos[1] + dy + sy) + 0.15 * Math.sin(t * 0.5), d.pos[2] - 1.2 * Math.min(1, t / 5));
   // con el plano cerrado se mira 0,28 m más abajo: el mundo sube un 4 % y los pies no rozan los subtítulos (la cabeza sigue bajo el titular)
+  // 21-12-2026: en una sala, el plano lateral (±3,2 m) tampoco saca la cámara fuera de las paredes (en la cabina del avión, de 3,8 m de
+  // ancho, los planos 1 y 2 enseñaban el exterior entre dos paredes); se queda dentro y sigue mirando al mismo punto
+  if (room) confine(c.position, room);
   c.lookAt(new THREE.Vector3(d.look[0] + lx, d.look[1] + dy + sy * 0.5 - (has("tight_frame") ? 0.28 : 0), d.look[2])); c.updateProjectionMatrix(); c.updateMatrixWorld();
 }
 /** Personaje más grande (Luis, 11-12-2026: «lo veo muy pequeño»): se acerca a la cámara (sigue midiendo 1,8 m junto a casas y coches)
@@ -438,7 +441,7 @@ const HORIZON: Record<string, number> = { toon_saucerlot: 0x26365e, toon_curb: 0
 /** Habitaciones completas (Luis, 12-12-2026: «si generas una habitación tienes que generar las 4 partes… desde el techo hasta los exteriores
  *  que se ven por la ventana»): paredes laterales hasta la pared de delante, pared de delante detrás de la cámara, techo con luces y, fuera,
  *  un patio con suelo, árboles, casas y cielo (cúpula) que se ve por las ventanas. La cámara nunca sale de la sala (camBounds). */
-type RoomDef = { hx: number; z0: number; z1: number; ceil: number; side: number; ceilC?: number; plane?: boolean };   // plane: cabina de avión (ventanillas ovaladas y portaequipajes en vez de cuadros)
+type RoomDef = { hx: number; z0: number; z1: number; ceil: number; side: number; ceilC?: number; plane?: boolean; camTop?: number };   // camTop: altura máxima de la cámara (vigas por debajo del techo)   // plane: cabina de avión (ventanillas ovaladas y portaequipajes en vez de cuadros)
 const ROOMS: Record<string, RoomDef> = {
   toon_nursery: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0xcfe6e0 }, toon_living: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0xd8c49a, ceilC: 0xf2e6cc },
   toon_coffee: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0x5a3a2a, ceilC: 0x3a2a20 }, toon_garage: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0xc8c2b4, ceilC: 0xb8b4aa },
@@ -452,7 +455,7 @@ const ROOMS: Record<string, RoomDef> = {
   toon_clubhouse: { hx: 6.5, z0: -12.2, z1: 9.4, ceil: 4.4, side: 0xe6dcc4, ceilC: 0xf4eee2 },
   toon_carwash: { hx: 5.5, z0: -12.2, z1: 9.4, ceil: 4.8, side: 0x2a4a7a, ceilC: 0x1d2a4a },
   toon_stash: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 4.0, side: 0x8a98a8, ceilC: 0x6a7484 },
-  toon_attic: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 3.4, side: 0xb08a5a, ceilC: 0x8a6a44 },
+  toon_attic: { hx: 5.5, z0: -3.2, z1: 9.4, ceil: 3.4, side: 0xb08a5a, ceilC: 0x8a6a44, camTop: 2.7 },   // vigas a 3,09 m: con la grúa la cámara se metía entre ellas (cuña negra, 21-12-2026)
 };
 function skyDome(k: Kit, top = "#5aa8e8", bot = "#dff1ff", outdoor = false, far?: { text: string; ground: number; seed: number }) {
   const clay = outdoor && has("clay_depth");
@@ -2690,14 +2693,21 @@ export const BIG_POSES = ["jump", "fall", "dance", "sit", "stand_up", "drink", "
 /** Nombres que ya usan los guiones del canal (2D) y que en 3D eran «de pie»: ahora tienen su movimiento. */
 /** Figurantes del escenario (`person`/`seated`) que quedan pegados detrás de un personaje principal: a menos de ~0,6 m a los lados
  *  (algo más cuanto más al fondo) y hasta 3,2 m por detrás. Son los que en pantalla parecen un segundo personaje encima del primero. */
-export const STACK = { side: 0.62, grow: 0.12, back: 3.2, front: 0.5 };
+export const STACK = { side: 0.8, grow: 0.12, back: 3.2, front: 0.5 };   // 0,62 dejaba figurantes rozando el hombro (revisión del 21-12)
 export function stackedBehind(set: THREE.Object3D, mains: { X: number; Z: number }[]): THREE.Object3D[] {
   if (!mains.length) return [];
   const out: THREE.Object3D[] = [], bx = new THREE.Box3(), c = new THREE.Vector3();
   set.updateMatrixWorld(true);
   for (const o of set.children) {
-    if (!o.visible || (o.userData.kind !== "person" && o.userData.kind !== "seated")) continue;
+    if (!o.visible || !o.userData.kind) continue;
     bx.setFromObject(o); if (bx.isEmpty()) continue; bx.getCenter(c);
+    if (o.userData.kind !== "person" && o.userData.kind !== "seated") {
+      // mueble u objeto del sitio que ATRAVIESA a un personaje principal (el vecino dentro de la estantería del cubículo, 21-12-2026):
+      // fuera mientras esté ahí; nunca piezas grandes (> 6 m: paredes, tarimas, suelos) ni lo que queda a ras de suelo.
+      if (bx.max.x - bx.min.x > 6 || bx.max.z - bx.min.z > 6 || bx.max.y < 0.25) continue;
+      if (mains.some((p) => bx.intersectsBox(new THREE.Box3(new THREE.Vector3(p.X - 0.34, 0.3, p.Z - 0.3), new THREE.Vector3(p.X + 0.34, 1.7, p.Z + 0.3))))) out.push(o);
+      continue;
+    }
     if (mains.some((p) => { const dz = p.Z - c.z; return dz > -STACK.front && dz < STACK.back && Math.abs(c.x - p.X) < STACK.side + STACK.grow * Math.max(0, dz); })) out.push(o);
   }
   return out;
@@ -3896,6 +3906,9 @@ function setLook(u: Record<string, THREE.IUniform>, c: THREE.PerspectiveCamera, 
   const ev = i.evBt ?? -1, eu = ev - (i.evAt ?? 0);   // explosión o algo que se rompe: también su fotograma de impacto
   const imp = i.hero ? (impactAt(i.hero.pose, i.hero.bt, i.stage) || (eu >= 0 && eu < 1 / 15 ? 1 : eu >= 1 / 15 && eu < 2 / 15 ? 2 : 0)) : 0;
   u.impact.value = imp;
+  // 21-12-2026: de noche casi todo queda por debajo del umbral fijo (0,22) y el fotograma de impacto salía negro o blanco LISO
+  // («NOTHING HAPPENS» del botón rojo: parecía un fallo del vídeo, y es lo que el QA marcaba como fotograma roto). El umbral baja con la luz.
+  u.impThr.value = i.tod === "night" ? 0.055 : i.spot || i.party ? 0.1 : i.tod === "sunset" ? 0.16 : 0.22;
   if (imp && head) { const q = head.clone().project(c); (u.impC.value as THREE.Vector2).set(q.x * 0.5 + 0.5, q.y * 0.5 + 0.5); }
   (u.spot.value as THREE.Vector3).set(0.5, 0.5, 0);
   if (i.spot && head) { const q = head.clone().project(c); (u.spot.value as THREE.Vector3).set(q.x * 0.5 + 0.5, q.y * 0.5 + 0.5 - 0.06, 1); }
@@ -3905,9 +3918,9 @@ function setLook(u: Record<string, THREE.IUniform>, c: THREE.PerspectiveCamera, 
 }
 function lookUniforms() {
   return { dofFocus: { value: 0 }, dofAmt: { value: 0 }, grade: { value: new THREE.Vector4(1, 0, 1, 1) }, tint: { value: new THREE.Vector3(1, 1, 1) },
-    impact: { value: 0 }, flare: { value: 0 }, spot: { value: new THREE.Vector3(0.5, 0.5, 0) }, impC: { value: new THREE.Vector2(0.5, 0.5) }, sunUv: { value: new THREE.Vector2(0.8, 0.95) }, rays: { value: 0 } };
+    impact: { value: 0 }, impThr: { value: 0.22 }, flare: { value: 0 }, spot: { value: new THREE.Vector3(0.5, 0.5, 0) }, impC: { value: new THREE.Vector2(0.5, 0.5) }, sunUv: { value: new THREE.Vector2(0.8, 0.95) }, rays: { value: 0 } };
 }
-const LOOK_GLSL_HEAD = `uniform float dofFocus; uniform float dofAmt; uniform vec4 grade; uniform vec3 tint; uniform float impact; uniform vec2 impC; uniform vec2 sunUv; uniform float rays; uniform vec3 spot; uniform float flare;
+const LOOK_GLSL_HEAD = `uniform float dofFocus; uniform float dofAmt; uniform vec4 grade; uniform vec3 tint; uniform float impact; uniform float impThr; uniform vec2 impC; uniform vec2 sunUv; uniform float rays; uniform vec3 spot; uniform float flare;
   vec3 look(vec3 rgb){
     rgb *= grade.w * tint;
     if (spot.z > 0.5) { float sd = length((vUv - spot.xy) * vec2(1., 1.78)); rgb *= mix(0.13, 1.08, smoothstep(0.42, 0.24, sd)); }   // foco de teatro
@@ -3919,7 +3932,7 @@ const LOOK_GLSL_HEAD = `uniform float dofFocus; uniform float dofAmt; uniform ve
     rgb *= mix(0.8, 1.0, smoothstep(0.98, 0.42, length((vUv - vec2(0.5, 0.52)) * vec2(1.0, 1.3))));   // viñeta suave: las esquinas bajan y la vista va al personaje
     if (impact > 0.5) {
       vec2 d = vUv - impC; float a = atan(d.y, d.x * 0.5625), r = length(d * vec2(1., 1.78));
-      float v = step(0.22, dot(rgb, vec3(0.2126, 0.7152, 0.0722)));
+      float v = step(impThr, dot(rgb, vec3(0.2126, 0.7152, 0.0722)));
       float line = step(0.82, fract(a * 6.3662 + 0.37 * fract(sin(floor(a * 6.3662) * 91.7) * 43758.5))) * smoothstep(0.18, 0.42, r);
       v = clamp(v - line, 0., 1.);
       rgb = vec3(impact > 1.5 ? 1. - v : v);
@@ -4025,10 +4038,30 @@ const drop_ = (o: { __nodes?: THREE.Object3D[] } | null) => o?.__nodes?.forEach(
 export const CAM_MOVES = ["orbit", "vertigo", "crane", "dutch", "whip", "crash", "push", "spin", "track", "face"] as const;
 const easeIO = (x: number) => { const v = Math.min(1, Math.max(0, x)); return v * v * (3 - 2 * v); };
 const easeOut = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+/** Piezas del escenario que envuelven o rozan la cámara (caja + 15 cm): se ocultan en ese fotograma. Paredes, suelos y techos (dos
+ *  lados de más de 6 m) nunca; las cajas de cada pieza se calculan una vez por escenario. */
+const BLOCK_BOXES = new WeakMap<THREE.Object3D, { o: THREE.Object3D; bx: THREE.Box3 }[]>();
+export function camBlockers(s: THREE.Object3D, cam: THREE.Vector3, skip: THREE.Object3D[] = []): THREE.Object3D[] {
+  let list = BLOCK_BOXES.get(s);
+  if (!list) {
+    s.updateMatrixWorld(true); list = [];
+    const walk = (o: THREE.Object3D, depth: number) => {
+      if (o.userData.plane || o.userData.ground !== undefined) return;
+      const bx = new THREE.Box3().setFromObject(o); if (bx.isEmpty()) return;
+      const z = bx.getSize(new THREE.Vector3());
+      if ([z.x, z.y, z.z].filter((v) => v > 6).length >= 2) { if (depth < 3 && !(o as THREE.Mesh).isMesh) o.children.forEach((ch) => walk(ch, depth + 1)); return; }   // grupos grandes (calle, zona): sus piezas una a una
+      list!.push({ o, bx: bx.expandByScalar(0.15) });
+    };
+    s.children.forEach((o) => walk(o, 0));
+    BLOCK_BOXES.set(s, list);
+  }
+  return list.filter(({ o, bx }) => !skip.includes(o) && bx.containsPoint(cam)).map(({ o }) => o);
+}
 /** La cámara nunca sale de una sala (Luis, 12-12-2026): se queda dentro de paredes, techo y suelo con 30 cm de margen. */
 function confine(p: THREE.Vector3, r?: RoomDef) {
   if (!r) { p.y = Math.max(0.45, p.y); return; }
-  p.x = Math.min(r.hx - 0.3, Math.max(-r.hx + 0.3, p.x)); p.y = Math.min(r.ceil - 0.25, Math.max(0.45, p.y)); p.z = Math.min(r.z1 - 0.35, Math.max(r.z0 + 0.4, p.z));
+  const mx = r.hx - (r.plane ? 1.0 : 0.3);   // cabina de avión: los portaequipajes bajan hasta 1,93 m a 1,2–1,7 m del centro; la cámara se metía bajo ellos y se veía su interior en negro (21-12-2026)
+  p.x = Math.min(mx, Math.max(-mx, p.x)); p.y = Math.min(r.camTop ?? r.ceil - 0.25, Math.max(0.45, p.y)); p.z = Math.min(r.z1 - 0.35, Math.max(r.z0 + 0.4, p.z));
 }
 function applyMove(c: THREE.PerspectiveCamera, move: string, u: number, d: number, pivot: THREE.Vector3, look: THREE.Vector3, insert: boolean, room?: RoomDef) {
   const q = Math.max(0.4, d), dir = look.clone().sub(c.position);
@@ -4419,7 +4452,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       pivot = pivot ? pivot.add(new THREE.Vector3(w2.X, 1.0, w2.Z)).multiplyScalar(0.5) : new THREE.Vector3(w2.X, 1.0, w2.Z);
     }
     // cámara: deriva lateral lenta y acercamiento; el punto de mira no se mueve (el suelo bajo Earl casi no se desliza)
-    const c = b.cam; poseCamera(c, camDef(b.name), t, size ? fitPerson(b.name, size).dy : 0, shot);
+    const c = b.cam; poseCamera(c, camDef(b.name), t, size ? fitPerson(b.name, size).dy : 0, shot, INDOOR.has(toonBase(b.name)) ? ROOMS[toonBase(b.name)] ?? ROOMS.toon_living : undefined);
     const room = INDOOR.has(toonBase(b.name)) ? ROOMS[toonBase(b.name)] ?? ROOMS.toon_living : undefined;
     if (trav) { c.position.x += 0.8 * (trav.X - trav.X0); c.position.z += 0.8 * (trav.Z - trav.Z0); confine(c.position, room); c.updateMatrixWorld(); }   // la cámara le sigue
     // Golpe de cámara al caer (virales medidos: 6–7 fotogramas, cambia de lado en CADA fotograma, se apaga solo)
@@ -4493,6 +4526,9 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
     party.update(b.s, (lights === "party" || stS?.step.lights === "party") && !insert, t, w1?.X ?? 0, w1?.Z ?? 0, room ? room.ceil : 7, room ? room.hx : 6, c, !!room);
     const sb = !burst && stS?.step.burst && !stF ? { kind: stS.step.burst as Burst, bt: stS.sbt, seed: 7 } : burst;
     fx.update(sb && w1 && !insert ? sb.kind : null, sb?.bt ?? 0, w1?.X ?? 0, w1?.Z ?? 0, c, sb?.seed ?? 0, PERSON_M);
+    // 21-12-2026: lo que la cámara tiene pegado o la envuelve (un árbol en un giro, una viga del ático con la grúa) no sale en este
+    // fotograma (truco de rodaje): si no, el plano cercano lo corta y media pantalla se ve negra. Nunca paredes, suelos ni personajes.
+    c.updateMatrixWorld(); for (const o of camBlockers(b.s, c.position, [e3.root, ...(e2 ? [e2.root] : [])])) if (o.visible) { o.visible = false; stOcc.push(o); }
     if (CAVITY) {
       const p = pRef.current ??= makePost(W * Q, H * Q);
       if (p.studio) {
@@ -4527,18 +4563,25 @@ function voidCheck(name: string, b: Built) {
   b.s.traverse((o) => { if ((o as THREE.Mesh).isMesh && !(o as THREE.InstancedMesh).isInstancedMesh && !o.userData.glass && !o.userData.merged) targets.push(o); });   // piezas sueltas (rápido: cada una con su esfera); sin las matas de hierba   // sin las matas de hierba (miles de instancias): el suelo ya está debajo
   b.s.updateMatrixWorld(true);
   const covered = coverage(targets);
+  // 21-12-2026: la cámara tampoco puede quedar metida en una pieza ni a menos de 12 cm (el plano cercano la corta y se ve su interior
+  // en negro: la cabina del avión con «orbit» quedaba bajo los portaequipajes). Piezas y barras corridas (portaequipajes, mostradores), no paredes ni suelos.
+  const solidOf = targets.map((o) => { const bx = new THREE.Box3().setFromObject(o), z = bx.getSize(new THREE.Vector3()); return !bx.isEmpty() && [z.x, z.y, z.z].filter((v) => v > 6).length < 2 && Math.min(z.x, z.y, z.z) > 0.08 ? bx : null; });   // paredes y suelos (2 lados grandes) no
+  const isAncestor = (a: THREE.Object3D, o: THREE.Object3D) => { for (let p = o.parent; p; p = p.parent) if (p === a) return true; return false; };
   const moves: [string | null, number][] = [[null, 0], ["orbit", 0], ["orbit", 2], ["spin", 2], ["crane", 2], ["vertigo", 2], ["track", 0], ["whip", 0]];
   const c = PCAM;
   for (let shot = 0; shot < SHOTS.length; shot++) for (const [mv, u] of moves) for (const ins of b.focus ? [false, true] : [false]) {
     if (ins && mv && !["crash", "push"].includes(mv) && mv !== null) continue;
     for (const im of ins ? [null, "crash", "push"] : [mv]) {
-      poseCamera(c, d, 2, f.dy, shot); const w = personWorld(name, 0.36, 0.33, 2, shot), pivot = new THREE.Vector3(w.X, 1.0, w.Z);
+      const w = personWorld(name, 0.36, 0.33, 2, shot), pivot = new THREE.Vector3(w.X, 1.0, w.Z); poseCamera(c, d, 2, f.dy, shot, room);   // personWorld mueve PCAM: antes, no después
       if (ins && b.focus) {
         const p = b.focus.getWorldPosition(new THREE.Vector3()), n = new THREE.Vector3(0, 0, 1).applyQuaternion(b.focus.getWorldQuaternion(new THREE.Quaternion()));
         const wd = new THREE.Box3().setFromObject(b.focus).getSize(new THREE.Vector3()).x; c.position.copy(p).addScaledVector(n, Math.max(1.6, wd * 2.9)); c.fov = 40; c.updateProjectionMatrix(); c.lookAt(p); c.updateMatrixWorld();
         if (im) applyMove(c, im, im === "crash" ? 0 : 2, 2, p.clone(), p.clone(), true, room); else { confine(c.position, room); c.lookAt(p); c.updateMatrixWorld(); }
       } else if (im) { const look = new THREE.Vector3(0, 0, -1).applyQuaternion(c.quaternion).multiplyScalar(c.position.distanceTo(pivot)).add(c.position); applyMove(c, im, u, 2, pivot, look, false, room); }
       c.updateMatrixWorld(); c.updateProjectionMatrix();
+      if (!ins) { const hidden = camBlockers(b.s, c.position), shown = targets.filter((o, i) => solidOf[i] && !hidden.some((h) => h === o || isAncestor(h, o)));
+        const hitBox = shown.map((o) => solidOf[targets.indexOf(o)]!).find((bx) => bx.clone().expandByScalar(0.12).containsPoint(c.position));
+        if (hitBox) throw new Error(`${name}: con la cámara ${mv ?? "fija"} (plano ${shot}) la cámara queda dentro o pegada a una pieza en ${hitBox.getCenter(new THREE.Vector3()).toArray().map((v) => v.toFixed(1)).join(", ")}: se vería su interior en negro`); }
       for (const nx of [-0.97, -0.35, 0.35, 0.97]) for (const ny of [-0.97, -0.45, 0.1, 0.55, 0.97]) {
         rc.setFromCamera(new THREE.Vector2(nx, ny), c); rc.far = indoor ? 320 : 800; rc.layers.enableAll();
         if (!indoor && rc.ray.direction.y > -0.03) continue;
