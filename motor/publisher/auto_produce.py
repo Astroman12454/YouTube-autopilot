@@ -117,7 +117,8 @@ def confirm(ep_id: str, statuses: dict[str, dict]) -> tuple[bool, dict]:
     sc.update({n: s.get("status") or s.get("via") for n, s in statuses.items()})
     e["published"]["status_check"] = sc
     e["published"]["confirm_tries"] = int(e["published"].get("confirm_tries") or 0) + 1
-    sent = bool(sc) and all(str(v or "").lower() in ("sent", "direct") for v in sc.values())
+    need = e["published"].get("networks") or list(sc)   # todas las redes del episodio, no solo las que se preguntaron esta vez
+    sent = bool(sc) and all(str(sc.get(n) or "").lower() in ("sent", "direct") for n in need)
     if links:
         e["published"]["links"] = links
     failed = [n for n, s in statuses.items() if (s.get("status") or "").lower() in ("error", "failed") or s.get("query_error")]

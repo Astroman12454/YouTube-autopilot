@@ -42,23 +42,37 @@ jobs:
         run: |
           set -e
           R="${{ github.repository }}"
+          # 21-12-2026: UNA consulta a Buffer (últimos 100 posts) para confirmar todos los episodios de esta pasada
+          python publisher/buffer_posts.py /tmp/bufposts.json || echo '{"ok": false}' > /tmp/bufposts.json
           git config user.name "motor-bot"; git config user.email "actions@users.noreply.github.com"
           for ID in ${{ steps.due.outputs.list }}; do
             gh api "repos/$R/contents/cutaway_out/$ID/published.json?ref=renders" -H "Accept: application/vnd.github.raw" > /tmp/pub.json || continue
             # 21-12-2026: solo se pregunta por las redes que aún no se han confirmado (el cupo de la API de Buffer es limitado)
             export NETS="$(python publisher/auto_produce.py pending "$ID" | sed -n 's/^nets=//p')"
-            python3 - /tmp/pub.json /tmp/st.json <<'PY'
+            python3 - /tmp/pub.json /tmp/st.json <<'PY' || { echo "sin cupo de Buffer: $ID se mira en la próxima pasada"; continue; }
           import json, os, sys
           sys.path.insert(0, "publisher")
           from buffer_post_status import status
           pub = json.load(open(sys.argv[1])); key = os.environ["BUFFER_API_KEY"].strip(); out = {}
           nets = os.environ.get("NETS", "").split()
+          try:
+              dump = json.load(open("/tmp/bufposts.json"))
+          except (OSError, ValueError):
+              dump = {"ok": False}
+          listed = dump.get("posts") if dump.get("ok") else None
           for net, p in (pub.get("posts") or {}).items():
               if nets and net not in nets:
                   continue
               # subida directa a YouTube (19-12-2026): post_id es el id del vídeo, no de Buffer; antes se preguntaba a Buffer → «fallo»
               direct = p.get("via") == "direct"
+              if listed is not None and p.get("post_id") and not direct:
+                  out[net] = listed.get(p["post_id"]) or {"status": "unknown"}   # no está en los últimos 100: se vuelve a mirar en la próxima pasada
+                  continue
+              if dump.get("rate_limited") and p.get("post_id") and not direct:
+                  continue   # sin cupo de API: no se insiste (cada llamada extra solo empeora)
               out[net] = (status(p["post_id"], key) or {}) if p.get("post_id") and not direct else {"via": p.get("via") or "direct", "externalLink": p.get("url") or (f"https://youtube.com/shorts/{p['post_id']}" if direct and p.get("post_id") else None)}
+          if not out and dump.get("rate_limited"):
+              sys.exit(3)   # sin cupo: ni se pregunta ni se cuenta como intento
           json.dump(out, open(sys.argv[2], "w"))
           print(json.dumps(out)[:600])
           PY

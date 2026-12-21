@@ -28,8 +28,8 @@ def cached_channel_ids():
             ids = json.load(f)
     except (OSError, ValueError):
         return None
-    if isinstance(ids, dict) and set(ids) == REQUIRED and all(isinstance(v, str) and v for v in ids.values()):
-        return ids
+    if isinstance(ids, dict) and {k for k in ids if not k.startswith("_")} == REQUIRED and all(isinstance(v, str) and v for v in ids.values()):
+        return ids   # «_org» (la organización) también se guarda: la consulta de posts la necesita
     return None
 
 
@@ -80,7 +80,7 @@ def get_channels(api_key):
             "ORG_ID", organization_id.replace("\\", "\\\\").replace('"', '\\"')
         )
         data = graphql(query, api_key)
-        channels.extend(data.get("channels", []))
+        channels.extend(dict(c, _org=organization_id) for c in data.get("channels", []))
     return channels
 
 

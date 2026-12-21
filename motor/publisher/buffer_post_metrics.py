@@ -34,6 +34,14 @@ def main():
     if not key:
         sys.exit("Falta BUFFER_API_KEY")
     out = {}
+    listed = None
+    try:   # una sola llamada para todos los posts recientes (antes: una por post y red)
+        from buffer_posts import recent_posts
+        listed = recent_posts(key)
+    except Exception as e:   # noqa: BLE001
+        print("Lista de posts no disponible:", str(e).replace(key, "[OCULTO]"))
+        if "429" in str(e):
+            sys.exit("Buffer sin cupo de API (429): se deja para la siguiente pasada")
     for f in sorted(glob.glob(os.path.join(sys.argv[1], "*", "published.json"))):
         ep = os.path.basename(os.path.dirname(f))
         if not recent(ep, days):
@@ -41,10 +49,15 @@ def main():
         for net, p in json.load(open(f)).get("posts", {}).items():
             if not p.get("post_id") or p.get("via") == "direct":   # directo por la API de YouTube: su id no es de Buffer (y gasta cupo)
                 continue
-            try:
-                post = graphql(Q.format(id=p["post_id"].replace('"', "")), key).get("post") or {}
-            except RuntimeError as e:
-                post = {"error": str(e)}
+            if listed is not None:
+                post = listed.get(p["post_id"]) or {}
+                if post.get("error"):
+                    post = dict(post, error=(post["error"] or {}).get("message"))
+            else:
+                try:
+                    post = graphql(Q.format(id=p["post_id"].replace('"', "")), key).get("post") or {}
+                except RuntimeError as e:
+                    post = {"error": str(e)}
             m = {x["type"]: x["value"] for x in (post.get("metrics") or [])}
             out.setdefault(ep, {})[net] = {"status": post.get("status"), "link": post.get("externalLink"),
                                            "updated": post.get("metricsUpdatedAt"), "metrics": m, "error": post.get("error")}

@@ -187,7 +187,11 @@ def main():
     ids = cached_channel_ids()   # sin llamadas a Buffer si ya conocemos los canales
     if ids is None:
         try:
-            ids = identify_accounts(get_channels(key))
+            chans = get_channels(key)
+            ids = identify_accounts(chans)
+            org = next((c["_org"] for c in chans if c.get("_org")), None)
+            if org:
+                ids["_org"] = org
             save_channel_ids(ids)
             out["buffer_channels"] = ids   # el flujo lo guarda en main (auto_produce record) para no volver a preguntar
         except Exception as err:   # noqa: BLE001 — 21-12-2026: Buffer agotó su cuota de API (429, ~3 días); YouTube directo no necesita Buffer
