@@ -179,7 +179,7 @@ def test_held_gestures_live_and_partner_never_shows_the_back_of_the_head():
     """21-12-2026: el jefe con «give» sostenía el brazo 3 s como un maniquí y, girado hacia Earl + giro del gesto, enseñaba la nuca."""
     assert "const hold = (A: ArmPair" in TOON and 'case "give": { RA.sh.rotation.set(-1.45 * e, 0, 0.1); RA.el.rotation.set(-0.15 * e, 0, 0); hold(RA, 1);' in TOON
     i = TOON.index("function bigPose(")
-    assert "bigPoseInner(" in TOON[i:i + 900] and "Math.min(0.95, y)" in TOON[i:i + 900]
+    assert "bigPoseInner(" in TOON[i:i + 900] and "Math.min(0.95, y0 + d)" in TOON[i:i + 1100]
 
 
 def test_arrival_blends_from_the_stride_and_arms_relax():
@@ -200,3 +200,9 @@ def test_person_is_placed_with_the_camera_of_its_own_shot():
     """Revisión 21-12: en los planos laterales Earl quedaba a medias en el borde (se colocaba con la cámara del plano central)."""
     i = TOON.index("export function personWorld(")
     assert "poseCamera(PCAM, d, 0, f.dy, shot);\n  let a = toScreen" in TOON[i:i + 900]
+
+
+def test_pair_margin_covers_track_and_raised_arms():
+    """Revisión 21-12: Gary cortado por el borde en «YOUR WALLET SAYS YES» (plano lateral + track con los brazos en alto)."""
+    i = TOON.index("export function pairWorld(")
+    assert "Math.min(0.38 * h + 40 + 0.5 * Math.abs(k), (W - (shi - slo)) / 2)" in TOON[i:i + 2800]

@@ -411,8 +411,12 @@ export function pairWorld(name: string, fa: number, fb: number, frac?: number, t
   const side = fb >= fa ? 1 : -1;
   if ((B - A) * side < PAIR_GAP) { const mid = (A + B) / 2; A = mid - (side * PAIR_GAP) / 2; B = mid + (side * PAIR_GAP) / 2; }
   poseCamera(PCAM, d, t, f.dy, shot); a0 = sx(0); k = sx(1) - a0;
-  const h = toScreen(new THREE.Vector3(0, 0, Z)).y - toScreen(new THREE.Vector3(0, PERSON_M, Z)).y, m = 0.32 * h + 40;
+  // 21-12-2026 (revisión: Gary cortado en «YOUR WALLET SAYS YES»): con dos en plano la cámara suele ir en `track` (±0,5 m de lado) y los
+  // brazos en alto (cheer, give) salen más allá del cuerpo: el margen cuenta el medio recorrido del track y un brazo extendido
+  const h = toScreen(new THREE.Vector3(0, 0, Z)).y - toScreen(new THREE.Vector3(0, PERSON_M, Z)).y;
   const lo = Math.min(A, B), hi = Math.max(A, B), slo = a0 + lo * k, shi = a0 + hi * k;
+  // el margen extra solo hasta donde caben los dos con su hueco (en sitios estrechos se quedan con el de siempre)
+  const m0 = 0.32 * h + 40, m = Math.max(m0, Math.min(0.38 * h + 40 + 0.5 * Math.abs(k), (W - (shi - slo)) / 2));
   if (shi - slo > W - 2 * m) {   // no caben con ese hueco: cada uno en su borde
     const L = (m - a0) / k, R = (W - m - a0) / k; if (side > 0) { A = L; B = R; } else { A = R; B = L; }
   } else { const dx = slo < m ? (m - slo) / k : shi > W - m ? (W - m - shi) / k : 0; A += dx; B += dx; }
@@ -2955,11 +2959,12 @@ type Leg = { hip: THREE.Object3D; knee: THREE.Object3D };
 export const SIT_DROP = 0.3;   // cuánto baja la cadera al sentarse (medidas de los personajes antes de escalarlos a 1,8 m)
 /** El giro extra de los gestos hacia delante (dar, coger, abrazar, tirar…: el cuerpo se pone 3/4 para que se lean) va hacia donde ya
  *  mira el personaje y nunca pasa de 0,95 rad (21-12-2026): el acompañante girado hacia Earl (faceTurn −0,65) sumaba −0,75 y enseñaba
- *  la nuca a la cámara en toda la frase. Con el cuerpo de frente (protagonista) se queda como estaba. */
+ *  la nuca a la cámara en toda la frase. Solo se pone un tope (el giro sigue siendo el mismo); antes forzarlo hacia donde miraba ponía de
+ *  espaldas al que miraba al otro lado (Earl con «flex» en el botón rojo). */
 function bigPose(pose0: string, bt: number, t: number, body: THREE.Object3D, torso: THREE.Object3D, L: Leg, R: Leg, X = 0) {
   const y0 = body.rotation.y; bigPoseInner(pose0, bt, t, body, torso, L, R, X);
   const d = body.rotation.y - y0, pose = POSE_ALIAS[pose0] ?? pose0;
-  if (Math.abs(y0) > 0.2 && d !== 0 && pose !== "spin") { const y = y0 + Math.sign(y0) * Math.abs(d); body.rotation.y = Math.max(-0.95, Math.min(0.95, y)); }
+  if (d !== 0 && pose !== "spin") body.rotation.y = Math.max(-0.95, Math.min(0.95, y0 + d));   // tope: nunca de espaldas
 }
 function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D, torso: THREE.Object3D, L: Leg, R: Leg, X = 0) {
   body.rotation.x = 0; body.rotation.z = 0; torso.rotation.y = 0; torso.rotation.z = 0;
