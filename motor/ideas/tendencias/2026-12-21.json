@@ -1,0 +1,72 @@
+{
+ "date": "2026-12-21",
+ "trends": [
+  "marshals",
+  "apple siri class action deadline",
+  "brittany mahomes",
+  "summer house trailer",
+  "hannah brown",
+  "isabel may",
+  "dungeon crawler carl production update",
+  "usc upstate vs miami fl",
+  "opus 5.6"
+ ],
+ "ideas": [
+  {
+   "title": "POV: You’ll do ANYTHING for that $95 Apple check",
+   "premise": "Rocco spends hundreds of dollars in gas and notary fees just to claim his tiny Siri privacy class-action payout before midnight.",
+   "cold_open": "I'm getting my ninety-five dollars, Tim!",
+   "beats": [
+    "Rocco hires a shady private investigator to prove Siri overheard him singing in the shower.",
+    "To legally verify his claim identity, he accidentally signs over the deed of his car to a fraudulent notary.",
+    "Siri detects suspicious activity and permanently locks Rocco out of all electronics.",
+    "He breaks into an Apple Store at 11:59 PM to hand-deliver a handwritten claim form to an employee.",
+    "Rocco ends up living off-grid on a tropical island running a manual coconut farm."
+   ],
+   "trend": "apple siri class action deadline",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "What if you refused to make ANY decision until Opus 5.6 drops?",
+   "premise": "Rocco completely freezes his daily life, waiting for a leaked AI model update to tell him what to order at a diner.",
+   "cold_open": "Don't breathe until Opus 5.6 drops!",
+   "beats": [
+    "Rocco holds up a diner counter line for seven hours waiting for the online server update.",
+    "He builds a makeshift tin-foil radio tower in the booth to catch server rollout signals faster.",
+    "The diner waitress mistakes his paranoid behavior for an underground doomsday movement and joins him.",
+    "A stray Wi-Fi glitch accidentally submits his diner order as a write-in vote for local mayor.",
+    "Rocco spends his golden years judging pig beauty pageants at the Ohio State Fair."
+   ],
+   "trend": "opus 5.6",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "POV: You turn your roomie dish fight into a Bravo trailer",
+   "premise": "Rocco edits a petty argument over an unwashed fork into an explosive, high-drama reality TV season trailer.",
+   "cold_open": "This summer, someone didn't rinse the bowl!",
+   "beats": [
+    "Rocco sets up dramatic slow-mo cameras and hires a live orchestra to play in his kitchen.",
+    "He holds a dramatic driveway press conference to announce his temporary departure from the apartment.",
+    "The neighborhood HOA mistakes the dramatic film crew for an illegal high-stakes gambling ring.",
+    "A SWAT team raids the kitchen right during the climactic showdown over a dirty sponge.",
+    "Rocco ends up becoming a world-champion competitive lawnmower racer in West Texas."
+   ],
+   "trend": "summer house trailer",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "POV: You act like a star spouse at a arcade holiday party",
+   "premise": "Rocco attends a low-budget arcade Christmas party acting like an elite sports VIP demanding red-carpet treatment.",
+   "cold_open": "Do you know who my imaginary quarterback is?",
+   "beats": [
+    "Rocco demands velvet ropes and bottle service surrounding a suburban skeeball machine.",
+    "He aggressively cuts the mall Santa line, claiming his VIP entourage needs prime photo placement.",
+    "When security tries to escort him out, he bribes them with fake sports merch signed in purple crayon.",
+    "He climbs into a giant prize claw machine to hide from security and gets stuck inside.",
+    "Rocco winds up working as a lonely lighthouse keeper on a foggy rock in Maine."
+   ],
+   "trend": "brittany mahomes",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  }
+ ]
+}
