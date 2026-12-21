@@ -2836,16 +2836,36 @@ export function settle(p: { pose: string; bt: number; fx?: number; from?: string
   head.rotation.x += headNod(p.bt, seed, Math.min(1, open * 1.6));   // asiente en los golpes de la frase, no en bucle
   if (open < 0.05) head.rotation.x += listenNod(p.bt, p.listen);       // y si escucha, asiente en los golpes de la frase del otro
   head.rotation.z += headTilt(p.bt, seed);
-  if (L && R && (p.from === "walk" || p.from === "run") && p.bt < 0.35) {
-    const a = (1 - p.bt / 0.35) ** 2 * (p.from === "run" ? 0.5 : 0.3), s1 = Math.sin(p.bt * 14);
-    L.hip.rotation.x += a * s1; R.hip.rotation.x -= a * s1; L.knee.rotation.x += Math.max(0, -s1) * a; R.knee.rotation.x += Math.max(0, s1) * a;
-    body.position.y -= 0.03 * a;
+  const pd = p as { dist?: number; heading?: number };
+  if (L && R && (p.from === "walk" || p.from === "run") && p.bt < 0.4 && pd.dist !== undefined) {
+    // 21-12-2026: al llegar ya no salta de la zancada a «de pie» en un fotograma; parte de la zancada en que iba (misma distancia) y se
+    // junta en 0,4 s con el cuerpo girando de su rumbo a la postura de quieto
+    const run = p.from === "run", w = (() => { const u = p.bt / 0.4; return u * u * (3 - 2 * u); })();
+    const rest = [L.hip.rotation.x, R.hip.rotation.x, L.knee.rotation.x, R.knee.rotation.x, body.position.y, body.rotation.y];
+    const gy = gaitLegs(L, R, pd.dist * (run ? 3.5 : WALK_K) + 0.9, run, body.parent?.scale.x ?? 1, true);
+    const g = [L.hip.rotation.x, R.hip.rotation.x, L.knee.rotation.x, R.knee.rotation.x];
+    const mix = (x: number, y: number) => x + (y - x) * w;
+    L.hip.rotation.x = mix(g[0], rest[0]); R.hip.rotation.x = mix(g[1], rest[1]); L.knee.rotation.x = mix(g[2], rest[2]); R.knee.rotation.x = mix(g[3], rest[3]);
+    for (const lg of [L, R]) { lg.hip.rotation.y = 0; flatFoot(lg.knee, -(lg.hip.rotation.x + lg.knee.rotation.x), lg.hip.position.y + lg.knee.position.y); }
+    body.position.y = mix(gy, rest[4]);
+    if (pd.heading !== undefined) body.rotation.y = mix(cheat3q(pd.heading), rest[5]);
+    body.rotation.x += (run ? 0.28 : 0.06) * (1 - w);   // la inclinación de la carrera se endereza, no de golpe
   }
 }
 /** Al andar o correr, el cuerpo se gira 3/4 hacia la cámara (como en los dibujos: se le ve la cara aunque cruce de lado). De espaldas no se toca. */
 /** Giro para mirar al otro personaje sin dar la espalda a la cámara (19-12-2026): si el otro estaba un poco más atrás o más delante,
  *  el atan2 daba hasta ±1,5 rad y el acompañante (Gary, la familia, el reparto) salía de espaldas. Como mucho 3/4 (±0,65 rad). */
 export function faceTurn(dx: number, dz: number) { const a = Math.atan2(dx, Math.max(0.6, Math.abs(dz))); return Math.max(-0.65, Math.min(0.65, 0.75 * a)); }
+/** Brazos relajados (21-12-2026, Luis: «mejorar la forma de los movimientos y cómo se ven los personajes»): el rig es de plano frontal y,
+ *  con el brazo abajo, colgaba recto como un palo. Un brazo de verdad en reposo dobla el codo hacia delante (~17°) y adelanta un poco la
+ *  mano; cuanto más levantado de lado está el brazo, menos (a 90° ya nada). Solo con los ángulos de RIG; los gestos hacia delante
+ *  (actArms) ponen los suyos después. */
+export function relaxArms(LA: { sh: THREE.Object3D; el: THREE.Object3D }, RA: { sh: THREE.Object3D; el: THREE.Object3D }, r: number[], kk = 1) {
+  const f = (a: number) => Math.max(0, 1 - Math.abs(a * kk) / 90);
+  const l = f(r[0]), rr = f(r[2]);
+  LA.sh.rotation.x = -0.07 * l; LA.el.rotation.x = -0.3 * l * Math.max(0.4, f(r[1]));
+  RA.sh.rotation.x = -0.07 * rr; RA.el.rotation.x = -0.3 * rr * Math.max(0.4, f(r[3]));
+}
 /** Zapato (las piezas de la rodilla a la altura del pie) girado `ang` por el tobillo; ang = 0 lo deja como se construyó. */
 export function flatFoot(knee: THREE.Object3D, ang: number, S: number) {
   let parts = knee.userData.foot as { o: THREE.Object3D; p: THREE.Vector3; rx: number }[] | undefined;
@@ -3235,7 +3255,7 @@ function buildEarl3D(k: Kit) {
         poseArm(LA, -1, r[0], r[1], kk);
         poseArm(RA, 1, r[2], r[3], kk);
       } else {
-        LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk);
+        LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk); relaxArms(LA, RA, r, kk);
       }
     }
     actArms(p, LA, RA);   // brazos hacia delante de las acciones (beber, abrir la puerta, sentado)
@@ -3385,7 +3405,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
         poseArm(LA, -1, r[0], r[1], kk);
         poseArm(RA, 1, r[2], r[3], kk);
       } else {
-        LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk);
+        LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk); relaxArms(LA, RA, r, kk);
       }
     }
     tail.rotation.set(0.15 * Math.sin(t * 2.4), 0.35 * Math.sin(t * (run ? 9 : 3.1)), 0);   // la cola no para
@@ -3491,7 +3511,7 @@ function buildGary3D(k: Kit) {
       body.position.y = gy; body.rotation.z = 0; torso.rotation.z = (run ? 0.025 : 0.05) * Math.sin(cyc);   /* vaivén de cadera y vuelo en la carrera (19-12-2026) */ torso.rotation.x = (run ? 0.3 : 0.02) + 0.09 * Math.abs(Math.sin(cyc));   // pie apoyado en el suelo (la cadera baja al abrir las piernas) + bote al pasar; inclinación al apoyar, como los virales
     } else {
       L.hip.rotation.set(0, 0, -0.02); R.hip.rotation.set(0, 0, 0.02); L.knee.rotation.x = R.knee.rotation.x = 0; body.position.y = 0; torso.rotation.x = 0;
-      LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk);
+      LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk); relaxArms(LA, RA, r, kk);
       if (r[0] < 25 && r[2] < 25 && (p.prop ?? "clipboard") === "clipboard") { LA.sh.rotation.set(-0.5, 0, -0.15); LA.el.rotation.set(-1.25, 0, 0); }   // de pie: la carpeta contra el pecho
     }
     actArms(p, LA, RA);   // brazos hacia delante de las acciones (beber, abrir la puerta, sentado)
@@ -3655,7 +3675,7 @@ function buildFamily3D(k: Kit, who: string) {
       L.hip.rotation.set(0, 0, -0.02); R.hip.rotation.set(0, 0, 0.02); L.knee.rotation.x = R.knee.rotation.x = 0; torso.rotation.x = 0;
       body.position.y = 0;
       if (has("clay_depth")) { poseArm(LA, -1, r[0], r[1], kk); poseArm(RA, 1, r[2], r[3], kk); }
-      else { LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk); }
+      else { LA.sh.rotation.set(0, 0, -deg(r[0]) * kk); LA.el.rotation.set(0, 0, -deg(r[1]) * kk); RA.sh.rotation.set(0, 0, deg(r[2]) * kk); RA.el.rotation.set(0, 0, deg(r[3]) * kk); relaxArms(LA, RA, r, kk); }
     }
     actArms(p, LA, RA);   // brazos hacia delante de las acciones (beber, abrir la puerta, sentado)
     head.rotation.z = deg(r[4]) * kk * 0.6 + 0.02 * Math.sin(t * 2.4); head.position.y = 0.62 + 0.006 * Math.sin(t * 2.0);

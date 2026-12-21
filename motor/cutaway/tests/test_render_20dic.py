@@ -180,3 +180,11 @@ def test_held_gestures_live_and_partner_never_shows_the_back_of_the_head():
     assert "const hold = (A: ArmPair" in TOON and 'case "give": { RA.sh.rotation.set(-1.45 * e, 0, 0.1); RA.el.rotation.set(-0.15 * e, 0, 0); hold(RA, 1);' in TOON
     i = TOON.index("function bigPose(")
     assert "bigPoseInner(" in TOON[i:i + 900] and "Math.min(0.95, y)" in TOON[i:i + 900]
+
+
+def test_arrival_blends_from_the_stride_and_arms_relax():
+    """21-12-2026: al llegar corriendo pasaba de la zancada a «de pie» en un fotograma; los brazos en reposo colgaban rectos."""
+    i = TOON.index("export function settle(")
+    body = TOON[i:TOON.index("\n}\n", i)]
+    assert "gaitLegs(L, R, pd.dist" in body and "body.rotation.x += (run ? 0.28 : 0.06) * (1 - w)" in body
+    assert TOON.count("relaxArms(LA, RA, r, kk);") == 4
