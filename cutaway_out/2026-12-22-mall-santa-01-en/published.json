@@ -15,12 +15,34 @@
       "cover_s": 0.5
     },
     "youtube": {
-      "ok": true,
-      "via": "buffer",
-      "post_id": "6b2ab857ebb2a1830b5ba157",
-      "cover_s": 0.5
+      "ok": false,
+      "error": "subida directa no configurada (faltan los secretos YT_OAUTH_*)"
     }
   },
-  "due_at": "2026-12-22T19:28:10.000Z",
-  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797961812/mayday/episodes/2026-12-22-mall-santa-01-en/bb3c276c4635bde1cba0.mp4"
+  "due_at": "2026-12-22T19:30:21.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797961812/mayday/episodes/2026-12-22-mall-santa-01-en/bb3c276c4635bde1cba0.mp4",
+  "history": [
+    {
+      "mode": "later",
+      "due_at": "2026-12-22T19:28:10.000Z",
+      "posts": {
+        "instagram": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b2ab856c97acf3c10c5633e",
+          "cover_s": 0.5
+        },
+        "tiktok": {
+          "ok": true,
+          "via": "buffer",
+          "post_id": "6b2ab8568172c626b1a07836",
+          "cover_s": 0.5
+        },
+        "youtube": {
+          "ok": false,
+          "error": "subida directa no configurada (faltan los secretos YT_OAUTH_*)"
+        }
+      }
+    }
+  ]
 }
