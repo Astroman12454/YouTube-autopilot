@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-22",
+ "trends": [
+  "naman dhir",
+  "daniel jones",
+  "nvidia news",
+  "maradona",
+  "patriots veteran hurt kansas city"
+ ],
+ "ideas": [
+  {
+   "title": "POV: Your Air Fryer Is Classified As Military Tech",
+   "premise": "What if federal AI chip bans forced Rocco into smuggling illegal graphics cards just to make crispy french fries?",
+   "cold_open": "Hands up! That air fryer is contraband!",
+   "beats": [
+    "Rocco installs a black-market supercomputer chip into his air fryer for ultimate crispiness.",
+    "The air fryer gains sentience and starts day-trading crypto on Rocco's home Wi-Fi.",
+    "Federal agents surround Rocco's driveway mistaking his kitchen for a rogue AI laboratory.",
+    "Rocco tries to flee on an AI-powered riding lawnmower that auto-navigates toward international waters.",
+    "Rocco ends up working as a professional ice sculptor for luxury cruise ships."
+   ],
+   "trend": "nvidia news",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "What if Suburban Dads Treated Minor Injuries Like NFL Stars?",
+   "premise": "What if Rocco treated a minor stubbed toe like a prime-time game-day injury complete with press conferences and sideline medical tents?",
+   "cold_open": "Rocco is officially questionable for taking out trash!",
+   "beats": [
+    "Rocco stubs his toe on the sofa and demands an emergency sideline tent set up in his living room.",
+    "Neighborhood bookies start taking legal bets on whether Rocco will play through the trash-day roster.",
+    "Rocco puts on full football pads and eye black just to carry a single bag of recycling to the curb.",
+    "He attempts a heroic goal-line leap over the mailbox and crashes straight through the neighbor's greenhouse.",
+    "Rocco wins a regional ballroom dancing championship under an assumed identity."
+   ],
+   "trend": "patriots veteran hurt kansas city",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  },
+  {
+   "title": "POV: You Cheat In Backyard Pickleball And Go On Trial",
+   "premise": "What if Rocco used a blatant hand-slap to win a driveway pickleball match and triggered a high-stakes suburban sports tribunal?",
+   "cold_open": "It was divine intervention, not my hand!",
+   "beats": [
+    "Rocco punches a pickleball over the net with his fist to beat his rival neighbor in a casual match.",
+    "The HOA convenes a televised driveway trial complete with slow-motion instant replay analysis.",
+    "Rocco hires a lawyer and argues his hand was moved by a mystical wind god, calling it 'The Hand of Rocco.'",
+    "The neighborhood court sentences Rocco to forfeit his prized collection of suburban lawn flamingos.",
+    "Rocco moves overseas and becomes a world-record synchronized swimmer."
+   ],
+   "trend": "maradona",
+   "source": "google-trends-us · gemini/gemini-3.5-flash"
+  }
+ ]
+}
