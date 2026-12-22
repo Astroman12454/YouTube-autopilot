@@ -1,0 +1,13 @@
+{"ts": "2026-12-22T13:45:46", "event": "episode_valid", "episode": "2026-12-22-hotdog-champ-01-en", "scenes": 6, "words": 69}
+{"ts": "2026-12-22T13:45:46", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-22T13:45:55", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-22T13:45:55", "event": "voice_pauses", "before_s": 25.62, "after_s": 23.34, "removed_s": 2.28, "longest_gap_s": 0.37}
+{"ts": "2026-12-22T13:45:55", "event": "voice_paced", "raw_s": 25.62, "tight_s": 23.34, "tempo": 1.0, "wps": 2.96}
+{"ts": "2026-12-22T13:46:02", "event": "subtitles_forced", "match": 1.0, "words": 69}
+{"ts": "2026-12-22T13:46:02", "event": "voice_acted", "duration_s": 23.62}
+{"ts": "2026-12-22T13:46:02", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-22T13:46:02", "event": "timeline", "method": "forced", "duration_s": 24.6, "cuts": [3.63, 7.97, 12.77, 17.1, 20.17]}
+{"ts": "2026-12-22T13:46:03", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-22T13:46:03", "event": "payoff", "at": [17.1]}
+{"ts": "2026-12-22T14:15:34", "event": "render_done", "seconds": 1771.7}
+{"ts": "2026-12-22T14:17:04", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 83.7, "local_moving_pct": 83.7, "dead_pct": 16.3, "longest_dead_s": 0.63, "moving_area_pct": 11.5, "composition_change_s": 2.05, "hard_cuts": 2}, "duration_s": 24.6, "lufs": -14.2, "size_mb": 29.9}
