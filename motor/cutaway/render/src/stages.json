@@ -2088,7 +2088,7 @@
       "steps": [
         {
           "n": "arrive",
-          "shot": "wide",
+          "shot": "two",
           "roles": {
             "rival": "eat",
             "host": "mic"
@@ -2096,7 +2096,7 @@
         },
         {
           "n": "eat",
-          "shot": "wide",
+          "shot": "two",
           "hero": {
             "pose": "drink",
             "mood": "evil",
@@ -2135,7 +2135,7 @@
         },
         {
           "n": "win",
-          "shot": "wide",
+          "shot": "two",
           "hero": {
             "pose": "cheer",
             "mood": "happy",
@@ -2727,7 +2727,7 @@
       ]
     },
     "microwave": {
-      "desc": "el microondas de la oficina: mueble con el microondas encendido y el pescado dando vueltas, compañeros al lado; lo calienta, el plato de cerca, el olor y todos se tapan la nariz",
+      "desc": "el microondas de la oficina: mueble con el microondas encendido y el pescado dando vueltas; la gente que lo huele la pone el guion con `crowd` (con `fx: stink` se tapan la nariz); lo calienta, el plato de cerca, el olor",
       "triggers": [
         "\\bheat(s|ed)? up (my|his|her|your) lunch\\b"
       ],
@@ -2740,32 +2740,11 @@
           {}
         ]
       ],
-      "roles": {
-        "nose1": {
-          "at": [
-            -1.15,
-            -0.7,
-            0.5
-          ],
-          "costume": "suit"
-        },
-        "nose2": {
-          "at": [
-            -1.8,
-            -1.3,
-            0.6
-          ],
-          "costume": "suit_dress"
-        }
-      },
+      "roles": {},
       "steps": [
         {
           "n": "heat",
-          "shot": "wide",
-          "roles": {
-            "nose1": "talk",
-            "nose2": "hold"
-          }
+          "shot": "wide"
         },
         {
           "n": "spin",
@@ -2782,11 +2761,160 @@
           "hero": {
             "pose": "recoil",
             "mood": "disgust"
+          }
+        }
+      ]
+    },
+    "email": {
+      "desc": "el correo a toda la empresa: su mesa con el monitor grande, el mensaje escrito y el botón REPLY ALL; escribe, la pantalla de cerca, lo manda",
+      "triggers": [
+        "\\bhit(s)? reply all\\b"
+      ],
+      "pieces": [
+        [
+          "email_desk",
+          1.15,
+          -0.45,
+          -0.45,
+          {}
+        ]
+      ],
+      "roles": {},
+      "steps": [
+        {
+          "n": "type",
+          "shot": "wide",
+          "hero": {
+            "pose": "write",
+            "mood": "angry"
+          }
+        },
+        {
+          "n": "screen",
+          "shot": "detail",
+          "focus": "piece:0"
+        },
+        {
+          "n": "sent",
+          "shot": "wide"
+        }
+      ]
+    },
+    "bank_teller": {
+      "desc": "la ventanilla del banco: mostrador de caja con quien atiende detrás (el acompañante del guion ocupa ese sitio); ingresa, sospecha, aprobado",
+      "triggers": [
+        "\\basked to deposit\\b"
+      ],
+      "pieces": [
+        [
+          "counter",
+          1.6,
+          -0.85,
+          -0.3,
+          {
+            "w": 2.2,
+            "c": "#6a3a1e"
+          }
+        ],
+        [
+          "score_sign",
+          2.9,
+          -1.6,
+          -0.3,
+          {
+            "text": [
+              "TELLER",
+              "1"
+            ]
+          }
+        ]
+      ],
+      "roles": {
+        "partner": {
+          "at": [
+            1.75,
+            -1.6,
+            -0.3
+          ],
+          "costume": "suit_dress"
+        }
+      },
+      "steps": [
+        {
+          "n": "deposit",
+          "shot": "two",
+          "roles": {
+            "partner": "gasp"
+          }
+        },
+        {
+          "n": "signal",
+          "shot": "two",
+          "roles": {
+            "partner": "hold"
+          }
+        },
+        {
+          "n": "approved",
+          "shot": "wide",
+          "roles": {
+            "partner": "clap"
+          },
+          "burst": "confetti"
+        }
+      ]
+    },
+    "sponsor": {
+      "desc": "el contrato de patrocinio: el cubo de la marca en su peana, la mesita con el contrato y el representante de traje con la carpeta; firma y posa como imagen de la marca",
+      "triggers": [
+        "\\bcompany signs (him|her|me|you)\\b"
+      ],
+      "pieces": [
+        [
+          "brand_can",
+          -0.8,
+          -0.3,
+          0.25,
+          {}
+        ],
+        [
+          "contract_table",
+          0.85,
+          -0.35,
+          -0.3,
+          {}
+        ]
+      ],
+      "roles": {
+        "agent": {
+          "at": [
+            1.75,
+            -0.8,
+            -0.7
+          ],
+          "costume": "suit",
+          "hold": "folder"
+        }
+      },
+      "steps": [
+        {
+          "n": "sign",
+          "shot": "two",
+          "hero": {
+            "pose": "write",
+            "mood": "smug"
           },
           "roles": {
-            "nose1": "facepalm",
-            "nose2": "gasp"
+            "agent": "point"
           }
+        },
+        {
+          "n": "face",
+          "shot": "wide",
+          "roles": {
+            "agent": "clap"
+          },
+          "burst": "confetti"
         }
       ]
     }

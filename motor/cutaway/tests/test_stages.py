@@ -124,3 +124,12 @@ def test_pickleball_court_is_regulation():
     assert 'if (/pickleball/i.test(text)) return "none"' in (SRC / "Dressing.ts").read_text(encoding="utf-8")
     assert STAGES["pickleball"]["roles"]["partner"]["at"][1] < -3          # la rival, al otro lado de la red
     assert set(STAGES["tip_screen"]["roles"]) == {"partner"}                # la cola la pone crowd (gente con detalle)
+
+
+def test_more_custom_stages_22_dec():
+    assert {"email", "bank_teller", "sponsor"} <= set(STAGES)
+    assert {"email_desk", "brand_can", "contract_table"} <= set(validate._kit_props())
+    assert STAGES["microwave"]["roles"] == {}                      # la gente la pone crowd (con detalle)
+    assert {s["n"]: s["shot"] for s in STAGES["eating_contest"]["steps"]}["eat"] == "two"
+    errs = validate.narrated_actions(_ep("And I hit reply all."))
+    assert len(errs) == 1 and '"stage": "email"' in errs[0]

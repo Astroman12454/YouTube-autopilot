@@ -1121,6 +1121,23 @@ export const PROPS: Record<string, PropFn> = {
   paddle_rack(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop");   // cesta de bolas amarillas y palas apoyadas junto a la pista
     k.cyl(0.26, 0.2, 0.42, 0x6a7a8a, 0, 0.21, 0, g, 14); for (let i = 0; i < 9; i++) k.ball(0.075, 0xf2f03a, 0.13 * Math.cos(i * 1.7), 0.42 + 0.03 * (i % 3), 0.13 * Math.sin(i * 1.7), g);
     [[0.42, 0x2ab8b8], [0.62, 0xd6262e]].forEach(([dx, c], i) => { const p = k.group(dx, 0, 0.05, g); p.rotation.z = -0.25 - i * 0.1; k.cyl(0.02, 0.02, 0.16, 0x1d1d22, 0, 0.08, 0, p, 8); const f = k.cyl(0.13, 0.13, 0.02, c, 0, 0.3, 0, p, 20); f.rotation.x = Math.PI / 2; f.scale.set(1, 1, 1.25); }); void o; },
+  email_desk(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "desk");   // mesa de oficina con el monitor grande y el correo a punto de salir (22-12-2026)
+    k.box(1.5, 0.05, 0.75, 0xe8dcc4, 0, 0.74, 0, 0.02, g); [-0.7, 0.7].forEach((dx) => k.box(0.05, 0.72, 0.7, 0xc8bca4, dx, 0.36, 0, 0.01, g));
+    k.box(0.5, 0.03, 0.18, 0x2a2e36, 0, 0.78, 0.2, 0.01, g); k.box(0.1, 0.03, 0.06, 0x2a2e36, 0.42, 0.78, 0.2, 0.01, g); k.cyl(0.045, 0.036, 0.11, 0xffffff, -0.5, 0.82, 0.15, g, 12);
+    k.box(0.3, 0.03, 0.2, 0x2a2e36, 0, 0.775, -0.15, 0.01, g); k.box(0.06, 0.3, 0.05, 0x2a2e36, 0, 0.92, -0.17, 0.01, g);
+    const scr = k.group(0, 1.4, -0.12, g); k.box(0.86, 0.6, 0.05, 0x1d1d22, 0, 0, 0, 0.03, scr);
+    k.box(0.8, 0.54, 0.01, 0xf4f6fa, 0, 0, 0.026, 0.005, scr);
+    const l = A.label(k, Array.isArray(o.text) ? o.text : ["TO: ALL STAFF (4,000)", "WHO KEEPS", "MICROWAVING", "FISH?"], 0.62, 0.36, "#f4f6fa", "#1d1d22", 0, 0, 0, 0, true); l.removeFromParent(); l.position.set(0, 0.07, 0.034); scr.add(l);
+    const b = A.label(k, [o.button ?? "REPLY ALL"], 0.3, 0.09, "#d6262e", "#ffffff", 0, 0, 0, 0, true); b.removeFromParent(); b.position.set(0, -0.2, 0.036); scr.add(b); k.focus = scr; },
+  brand_can(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop");   // el cubo de basura de la marca sobre su peana, con etiqueta y estrella
+    k.cyl(0.45, 0.5, 0.3, 0xf4f2ec, 0, 0.15, 0, g, 20); k.cyl(0.3, 0.26, 0.95, C(o, "c", 0xc8ccd4), 0, 0.78, 0, g, 18); k.cyl(0.33, 0.33, 0.07, 0x8a8e96, 0, 1.28, 0, g, 18); k.ball(0.05, 0x8a8e96, 0, 1.35, 0, g);
+    const l = A.label(k, Array.isArray(o.text) ? o.text : ["CANS", "BY ROCCO"], 0.42, 0.3, "#1d3a8a", "#ffd23a", 0, 0, 0, 0, true); l.removeFromParent(); l.position.set(0, 0.8, 0.3); g.add(l);
+    const st = k.group(0, 1.75, 0, g); for (let i = 0; i < 5; i++) { const p = k.box(0.07, 0.22, 0.04, 0xffd23a, 0, 0, 0, 0.01, st); p.rotation.z = i * Math.PI * 2 / 5; p.position.set(0.09 * Math.sin(-i * Math.PI * 2 / 5), 0.09 * Math.cos(i * Math.PI * 2 / 5), 0); }
+    k.ups.push((t: number) => { st.rotation.y = t * 1.4; }); k.focus = l; },
+  contract_table(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "table");   // mesita con el contrato y el boli
+    k.cyl(0.42, 0.42, 0.05, 0x6a4a2a, 0, 0.95, 0, g, 20); k.cyl(0.05, 0.05, 0.92, 0x4a3a2a, 0, 0.47, 0, g, 10); k.cyl(0.28, 0.3, 0.04, 0x4a3a2a, 0, 0.02, 0, g, 16);
+    k.box(0.34, 0.012, 0.44, 0xffffff, 0, 0.985, 0, 0.004, g); for (let i = 0; i < 5; i++) k.box(0.26, 0.004, 0.02, 0x8a8e96, 0, 0.993, -0.14 + i * 0.06, 0.001, g);
+    const pen = k.cyl(0.012, 0.012, 0.2, 0x1d3a8a, 0.24, 0.99, 0.05, g, 8); pen.rotation.z = Math.PI / 2; pen.rotation.y = 0.5; void o; },
   duck(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); const s = o.s ?? 1; const b = k.ball(0.26 * s, 0xffd23a, 0, 0.18 * s, 0, g); b.scale.set(1.25, 0.8, 1); k.ball(0.17 * s, 0xffd23a, 0.16 * s, 0.46 * s, 0, g); k.box(0.16 * s, 0.05 * s, 0.14 * s, 0xff7a1a, 0.34 * s, 0.43 * s, 0, 0.015, g); k.ball(0.028 * s, 0x1d1d22, 0.23 * s, 0.52 * s, 0.13 * s, g);
     k.ups.push((t: number) => { g.position.y = 0.03 * (1 + Math.sin(t * 2 + x)); }); },
   fry_coffin(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); [-0.7, 0.7].forEach((a) => k.box(0.12, 0.5, 0.6, 0x3a3a40, a, 0.25, 0, 0.02, g));
