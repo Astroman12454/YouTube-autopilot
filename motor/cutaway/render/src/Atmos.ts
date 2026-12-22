@@ -58,6 +58,22 @@ export function splashAt(i: number, t: number): { x: number; z: number; r: numbe
   const per = 0.3 + 0.25 * rnd(i + 900), u0 = (t + per * rnd(i + 1700)) / per, k = Math.floor(u0), u = u0 - k;
   return { x: rnd(i * 13.1 + k * 7.7), z: rnd(i * 5.3 + k * 3.1 + 40), r: u < 0.8 ? 0.02 + 0.15 * Math.sqrt(u / 0.8) : 0 };
 }
+/** Luz de cara de noche (Luis, 22-12-2026, revisión del vídeo del Super Bowl: «de noche las caras quedan casi negras»). De noche el
+ *  escenario baja a la mitad y los personajes se quedaban en silueta. Un foco suave desde el lado de la cámara, apuntando a los
+ *  protagonistas y con alcance corto, les devuelve la cara sin aclarar el resto del sitio (sigue siendo de noche). Solo está en la
+ *  escena mientras es de noche: de día no cuesta nada. */
+export function buildNightKey() {
+  const l = new THREE.SpotLight(0xcfdcff, 0, 8.5, 0.62, 0.95, 1.2); l.castShadow = false; l.userData.nightKey = true;
+  const update = (s: THREE.Scene, on: boolean, cx: number, cz: number, cam: THREE.Camera, indoor: boolean) => {
+    if (!on) { if (l.parent) { l.parent.remove(l); l.target.parent?.remove(l.target); } return; }
+    if (!l.parent) { s.add(l); s.add(l.target); }
+    const dx = cam.position.x - cx, dz = cam.position.z - cz, d = Math.hypot(dx, dz) || 1;
+    l.position.set(cx + (dx / d) * 3.4, 2.9, cz + (dz / d) * 3.4); l.target.position.set(cx, 1.15, cz); l.target.updateMatrixWorld();
+    l.color.setHex(indoor ? 0xffe6c4 : 0xcfdcff); l.intensity = indoor ? NIGHT_KEY.indoor : NIGHT_KEY.outdoor;
+  };
+  return { update };
+}
+export const NIGHT_KEY = { outdoor: 9, indoor: 3.4 };
 export function buildAtmos() {
   const root = new THREE.Group(); root.userData.air = true; root.userData.atmos = true; root.visible = false;
   const mk = (c: number, op: number) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: op, depthWrite: false, side: THREE.DoubleSide });

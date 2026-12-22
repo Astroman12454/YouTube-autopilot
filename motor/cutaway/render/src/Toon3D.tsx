@@ -14,7 +14,7 @@ import { foreGround, surfaceOf } from "./Dressing";
 import { groundMaterial } from "./Ground";
 import { paintPlate } from "./Art";
 import { cueArms, cueMood, hash, headNod, listenNod, headTilt, idle, noise, seedOf, swell, talkGesture, warp } from "./Natural";
-import { buildAtmos } from "./Atmos";
+import { buildAtmos, buildNightKey } from "./Atmos";
 import { buildParty } from "./Party";
 import { avoid, buildDoor, buildSeat, type DoorKind } from "./Actions3D";
 import { brickFinish, pastryParts, sunsetPrint } from "./ClayDecor";
@@ -4684,6 +4684,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   useLayoutEffect(() => { if (!stObj) return; b.s.add(stObj.root); return () => { stObj.root.removeFromParent(); stHidden.current.objs.forEach((o) => { o.visible = true; }); stHidden.current = { key: "", objs: [] }; }; }, [b, stObj]);
   const fx = useMemo(() => buildParticles(), [b]);   // impact_particles (18-12-2026)
   const atm = useMemo(() => { const a = buildAtmos(); a.mats.forEach((m) => OUTSET.add(m)); return a; }, [b]);   // clima y hora del día
+  const nightKey = useMemo(() => buildNightKey(), [b]);   // luz de cara de noche (22-12-2026)
   useLayoutEffect(() => () => { atm.root.removeFromParent(); atm.stars.removeFromParent(); atm.dome.removeFromParent(); }, [b, atm]);
   const party = useMemo(() => buildParty(), [b]);   // luces de fiesta
   useLayoutEffect(() => () => { party.root.removeFromParent(); }, [b, party]);
@@ -5008,6 +5009,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       pov.g.updateMatrixWorld(true);
     }
     const haze = atm.update(b.s, weather, tod, !!room, c, t);
+    nightKey.update(b.s, tod === "night" && !insert && cast.length > 0, cast.length ? cast.reduce((q, w) => q + w.X, 0) / cast.length : 0, cast.length ? cast.reduce((q, w) => q + w.Z, 0) / cast.length : 0, c, !!room);
     birds.update(!room && !insert && !weather && tod !== "night" && !NO_BIRDS.has(toonBase(b.name)), c, t);
     motes.update(c, t, !insert && !weather && (MOTE_SETS.has(toonBase(b.name)) || lights === "party" || tod === "night" && !!room));
     party.update(b.s, (lights === "party" || stS?.step.lights === "party") && !insert, t, w1?.X ?? 0, w1?.Z ?? 0, room ? room.ceil : 7, room ? room.hx : 6, c, !!room);

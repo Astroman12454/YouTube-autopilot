@@ -111,6 +111,52 @@ def buffer_youtube_busy(due_at, episode_id="", produced=None) -> bool:
     return n >= BUFFER_YT_PER_DAY
 
 
+BUFFER_YT_LIMIT = 3   # 22-12-2026: medido en los dos canales: Buffer deja 3 Shorts de YouTube por canal en 24 h MÓVILES; el 4.º rebota
+
+
+def buffer_youtube_window(yt_channel, key, due_at, posts=None):
+    """Horas (datetime) de los Shorts de YouTube que Buffer ya sacó o tiene programados en las 24 h antes de `due_at`, leídas de
+    Buffer EN VIVO (22-12-2026: _produced.json no veía los que se subieron a mano o tarde y Papá Noel de Earl rebotó). None si no se puede leer."""
+    from datetime import datetime, timedelta
+    try:
+        if posts is None:
+            from buffer_posts import recent_posts
+            posts = recent_posts(key)
+        me = datetime.fromisoformat(str(due_at).replace("Z", "+00:00"))
+    except Exception as err:   # noqa: BLE001
+        print("cupo de YouTube en Buffer: no se pudo leer:", err)
+        return None
+    out = []
+    for n in posts.values():
+        if n.get("channelId") != yt_channel or n.get("status") not in ("sent", "sending", "scheduled"):
+            continue
+        try:
+            when = datetime.fromisoformat(str(n.get("sentAt") or n.get("dueAt")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if me - timedelta(hours=24) < when <= me + timedelta(minutes=1):
+            out.append(when)
+    return sorted(out)
+
+
+def youtube_slot(yt_channel, key, due_at, has_api, posts=None):
+    """Decide cómo sale YouTube (norma de Luis 22-12-2026: ningún vídeo se queda sin subir). Devuelve (via, due_at):
+    con API y algo ya en Buffer en las 24 h → «direct»; sin API y cupo lleno → Buffer unos minutos después de que caduque el más antiguo."""
+    from datetime import timedelta
+    if not due_at:
+        return "buffer", due_at
+    win = buffer_youtube_window(yt_channel, key, due_at, posts)
+    if win is None:
+        return "buffer", due_at   # sin lectura: Buffer y, si rebota, la API (fallback de publish_one)
+    if has_api and len(win) >= BUFFER_YT_PER_DAY:
+        return "direct", due_at
+    if len(win) >= BUFFER_YT_LIMIT:
+        free = win[len(win) - BUFFER_YT_LIMIT] + timedelta(hours=24, minutes=6)
+        print(f"YouTube: cupo de Buffer lleno ({len(win)} en 24 h); sale a las {free.isoformat()} (cuando caduca el más antiguo)")
+        return "buffer", free.isoformat().replace("+00:00", "Z")
+    return "buffer", due_at
+
+
 def net_due(net: str, due_at):
     """Hora de cada red (19-12-2026, mejora 10): la del hueco + humor.network_offsets de channel.json (YouTube nunca se mueve)."""
     try:
@@ -130,6 +176,15 @@ def publish_one(p, a, rel, video_url, ids, key, due_at, cover_s=None):
     if p == "youtube" and (a.youtube_via == "direct" or (a.youtube_via == "auto" and due_at and youtube_upload.configured()
                                                          and buffer_youtube_busy(due_at, a.episode_id))):
         return direct_youtube(a, rel, due_at)
+    if p == "youtube" and a.youtube_via == "auto" and a.mode != "draft":   # cupo de Buffer leído en vivo (22-12-2026)
+        base = due_at or _now_iso()
+        via, new_due = youtube_slot(ids[p], key, base, youtube_upload.configured())
+        if via == "direct":
+            return direct_youtube(a, rel, due_at)
+        if new_due != base:
+            due_at = new_due
+            if a.mode == "now":
+                a = argparse.Namespace(**{**vars(a), "mode": "later"})
     kw = dict(save_to_draft=a.mode == "draft", share_now=a.mode == "now", due_at=due_at, category=str(rel["youtube"].get("category", "27")))
     thumb = dict(thumb_ms=None if cover_s is None else round(float(cover_s) * 1000), thumb_url=cover_url(video_url, cover_s))
     try:
@@ -147,6 +202,11 @@ def publish_one(p, a, rel, video_url, ids, key, due_at, cover_s=None):
         if p == "youtube" and a.youtube_via == "auto":
             return direct_youtube(a, rel, due_at, buffer_error=str(err))
         return {"ok": False, "error": str(err)}
+
+
+def _now_iso():
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
 
 def later_minutes(m: int) -> int:
@@ -184,6 +244,12 @@ def main():
     out["video_url"] = up["secure_url"]
     key = os.getenv("BUFFER_API_KEY", "").strip()
     nets = [n.strip() for n in a.networks.split(",") if n.strip()]
+    try:   # 22-12-2026: una prueba (solo IG + TikTok) se intentó subir a YouTube; las pruebas NUNCA van a YouTube
+        if json.loads((Path.cwd() / "episodes" / f"{a.episode_id}.json").read_text(encoding="utf-8")).get("prueba") and "youtube" in nets:
+            nets = [n for n in nets if n != "youtube"]
+            print("prueba: YouTube quitado (las pruebas solo van a Instagram y TikTok)")
+    except (OSError, ValueError):
+        pass
     ids = cached_channel_ids()   # sin llamadas a Buffer si ya conocemos los canales
     if ids is None:
         try:

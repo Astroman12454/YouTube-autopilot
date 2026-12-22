@@ -370,6 +370,23 @@ def _published_ids(root: Path) -> set[str]:
 CAM_MOVES = ("orbit", "vertigo", "crane", "dutch", "whip", "crash", "push", "spin", "track", "face")   # = Toon3D.CAM_MOVES (test)
 
 
+# Primer plano de reacción también en YouTube (Luis, 22-12-2026 19:13, al aprobar las 6 mejoras de imagen: «más variedad de plano:
+# primeros planos de reacción en el remate y planos del objeto»). Antes `cam: face` era solo de pruebas (15-12). Como mucho FACE_MAX por
+# vídeo y nunca dos seguidos: es el acento del remate, no el plano normal (el encuadre normal sigue siendo personaje ≈ 1/3 del alto).
+FACE_FROM = "2026-12-23"
+FACE_MAX = 3
+
+
+def _face_rules(ep: dict, errs: list[str]) -> None:
+    if ep.get("format") != "humor" or str(ep.get("episode_id", ""))[:10] < FACE_FROM or (ep.get("exp") or {}).get("camera") == "closeup":
+        return
+    seq = [b.get("cam") == "face" for sc in ep.get("scenes") or [] for b in (sc.get("visual") or {}).get("beats") or [] if isinstance(b, dict)]
+    if sum(seq) > FACE_MAX:
+        errs.append(f"cámara: {sum(seq)} primeros planos `cam: face`; como mucho {FACE_MAX} por vídeo (son para la reacción del remate)")
+    if any(a and b for a, b in zip(seq, seq[1:])):
+        errs.append("cámara: dos `cam: face` seguidos; el primer plano de la cara va suelto, entre planos normales")
+
+
 def _cam_rules(ep: dict, errs: list[str]) -> None:
     """Movimientos de cámara dentro del plano (Luis, 12-12-2026: «mucho dinamismo»): solo en escenarios 3D de dibujos y con nombre válido."""
     for sc in ep.get("scenes") or []:
@@ -382,8 +399,10 @@ def _cam_rules(ep: dict, errs: list[str]) -> None:
                     errs.append(f"{sc.get('id')} beat {i}: cam '{b['cam']}' no existe ({', '.join(CAM_MOVES)})")
                 elif not (isinstance(bg, str) and bg.startswith("toon_")):
                     errs.append(f"{sc.get('id')} beat {i}: cam solo funciona sobre escenarios toon_*")
-                elif b["cam"] == "face" and ((ep.get("exp") or {}).get("camera") != "closeup" or b.get("insert")
-                                             or (ep.get("lane") != "test" and _exp.test_winner("camera") != "closeup")):
+                elif b["cam"] == "face" and b.get("insert"):
+                    errs.append(f"{sc.get('id')} beat {i}: face (primer plano de la cara) no va con insert")
+                elif (b["cam"] == "face" and str(ep.get("episode_id", ""))[:10] < FACE_FROM
+                      and ((ep.get("exp") or {}).get("camera") != "closeup" or (ep.get("lane") != "test" and _exp.test_winner("camera") != "closeup"))):
                     errs.append(f"{sc.get('id')} beat {i}: face solo con exp.camera closeup (en YouTube, si ganó en pruebas) y sin insert")
                 elif b["cam"] in ("crash", "push") and not b.get("insert"):   # acercarse a Earl lo haría más grande que 1/3
                     errs.append(f"{sc.get('id')} beat {i}: cam '{b['cam']}' acerca la cámara a un objeto: necesita insert")
@@ -1672,6 +1691,8 @@ def validate(ep: dict) -> list[str]:
     _family_rules(ep, errs)
     _says_rules(ep, errs)
     _seen_rules(ep, errs)
+    _object_rules(ep, errs)
+    _face_rules(ep, errs)
     _crowd_rules(ep, errs)
     _no_facts(ep, errs)
     _outfit_rules(ep, errs)
@@ -1867,6 +1888,11 @@ def advice(ep: dict) -> list[str]:
                    f"quieta en la mitad. Quita `cam` en {spare} beat(s) (máx. {STILL_CAM_MAX:.0%})"
                    + (f", primero donde la acción ya mueve el plano: {', '.join(where)}" if where else ""))
     out += _unseen_actions(ep)
+    out += _unseen_objects(ep) + _cover_unseen(ep)
+    if (len(beats) >= 6 and str(ep.get("episode_id", ""))[:10] >= FACE_FROM
+            and not any(b.get("cam") == "face" or b.get("insert") for _, _, b in beats)):
+        out.append("variedad de plano: ningún primer plano en todo el vídeo. Pon `cam: face` en la reacción del remate (1–3 por vídeo) "
+                   "y un `insert` del objeto del que se habla cuando la frase va de un objeto")
     return out
 
 
@@ -2058,6 +2084,192 @@ def _crowd_rules(ep: dict, errs: list[str]) -> None:
 # Sin datos reales (Luis, 21-12-2026 19:03: «cortan el rollo de humor y no hacen nada; no usarlos nunca más»): desde SEEN_FROM un vídeo
 # de humor no lleva dato real, ni claims, ni «Real fact» en la voz. La pieza `fact` queda fijada en none en los dos canales.
 FACT_WORDS = re.compile(r"\b(real fact|fun fact|true fact|true story|according to (a |the )?(study|survey|data))\b", re.I)
+
+
+# Los OBJETOS que se narran se ven, y la portada enseña el chiste (Luis, 22-12-2026 19:13: «debería verse cada cosa que se narra, al
+# detalle en la pantalla, siempre»; revisión del vídeo del Super Bowl del 21-12: se hablaba de sillón reclinable, mando, proyector,
+# generador y jacuzzi y solo se veían dos personajes hablando; la portada era Earl solo delante de una pizarra en blanco).
+# `_seen_rules` cubre los VERBOS; esto cubre (1) el objeto que la frase mete en la historia («he brings his own recliner», «you hide
+# the remote», «he rolls in a generator and a hot tub») y (2) la persona con la que arranca el gancho («what if your brother…»), que
+# tiene que estar en el primer plano del vídeo. Un objeto «se ve» si su nombre está en la escena: objeto de mano (`prop`), `insert`,
+# rótulo/pieza del beat, pieza del sitio (`kit_places.json`) o de la acción (`stages.json`). Si lo enseña otra pieza se declara en la
+# escena: "seen": {"recliner": "armchair"} (y esa pieza tiene que estar de verdad). Sentido figurado: "figurative": ["recliner"].
+# Si el motor no tiene el objeto, se construye antes (norma del 22-12: cada guion, sus escenarios y sus acciones a medida).
+OBJ_FROM = "2026-12-23"
+_OBJ_VERB = (r"(?:brings?|brought|buys?|bought|builds?|built|(?:rolls?|rolled|wheels?|wheeled|drags?|dragged|hauls?|hauled) in|pulls? out|pulled out|"
+             r"carr(?:y|ies|ied)|rents?|rented|orders?|ordered|installs?|installed|wears?|wore|steals?|stole|hides?|hid|holds?|held|"
+             r"(?:shows?|showed) up with|(?:arrives?|arrived) with|(?:comes?|came) (?:back |home |in )?with|sets? up|parks?|parked|plugs? in|plugged in|"
+             r"unwraps?|unwrapped|microwaves?|microwaved|returns?|returned|sells?|sold|adopts?|adopted)")
+_OBJ_DET = r"(?:his own|her own|your own|their own|my own|a|an|the|his|her|your|my|their|its|some|every|all the|two|three|four|five|six|seven|eight|nine|ten|twelve|\d+)"
+_OBJ_STOP = {"in", "on", "at", "of", "for", "to", "from", "with", "into", "onto", "over", "under", "by", "and", "but", "or", "so", "then", "that",
+             "who", "which", "the", "a", "an", "size", "like", "as", "while", "when", "before", "after", "until", "because", "just", "too",
+             "again", "back", "home", "out", "off", "up", "down", "now", "instead", "anyway", "is", "was", "are", "he", "she", "you", "it", "they"}
+_OBJ_ABSTRACT = {"power", "time", "way", "day", "night", "chance", "idea", "plan", "job", "problem", "moment", "rest", "truth", "lead", "lot", "look",
+                 "score", "point", "deal", "fun", "nerve", "right", "word", "name", "life", "mind", "news", "peace", "war", "line", "record", "show",
+                 "game", "party", "thing", "things", "stuff", "one", "ones", "same", "place", "spot", "town", "county", "city", "state", "country",
+                 "world", "family", "friend", "friends", "crowd", "team", "people", "guy", "man", "woman", "kid", "kids", "brother", "sister", "mom",
+                 "dad", "boss", "neighbor", "neighbour", "wife", "husband", "girlfriend", "boyfriend", "grandma", "grandpa", "cousin", "uncle", "aunt",
+                 "energy", "vibe", "vibes", "attitude", "grudge", "breath", "tears", "feelings", "silence", "noise", "attention", "blame", "credit",
+                 "week", "month", "year", "hour", "minute", "second", "weekend", "morning", "evening", "lawyer", "cop", "cops", "police", "everyone",
+                 "everything", "nothing", "something", "anything", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "it", "him", "her", "them", "this", "that", "whole", "entire", "meeting", "class"}
+_OBJ_SKIP_KEYS = {"head", "hi", "on", "says", "caption", "sub", "note", "why"}
+_PLACES_FILE = STAGES_FILE.parent / "kit_places.json"
+_PLACE_WORDS: dict | None = None
+
+
+def _toks(x) -> set[str]:
+    return set(re.findall(r"[a-z]{3,}", str(x).lower().replace("_", " ")))
+
+
+def _place_words(bg: str) -> set[str]:
+    global _PLACE_WORDS
+    if _PLACE_WORDS is None:
+        _PLACE_WORDS = {}
+        try:
+            for pl in json.loads(_PLACES_FILE.read_text(encoding="utf-8")).get("places", []):
+                w = _toks(pl.get("name", "")) | _toks(pl.get("desc", "")) | _toks(pl.get("sign", ""))
+                for pr in pl.get("props") or []:
+                    w |= _toks(pr[0] if isinstance(pr, list) and pr else pr)
+                _PLACE_WORDS["toon_" + str(pl.get("name"))] = w
+        except (OSError, ValueError):
+            pass
+    return _PLACE_WORDS.get(bg, set())
+
+
+def _stage_words(name: str) -> set[str]:
+    try:
+        st = (json.loads(STAGES_FILE.read_text(encoding="utf-8")).get("stages") or {}).get(name) or {}
+    except (OSError, ValueError):
+        return set()
+    return _toks(json.dumps(st.get("pieces", []))) | _toks(json.dumps(st.get("roles", st.get("cast", [])))) | _toks(st.get("desc", "")) | _toks(name)
+
+
+def _visible_words(v: dict, beats: list[dict]) -> set[str]:
+    """Todo lo que la escena pone en pantalla, en palabras: campos y valores de los beats (menos titulares y voz), piezas del sitio y de la acción."""
+    out: set[str] = set()
+
+    def walk(x, key=""):
+        if isinstance(x, dict):
+            for kk, vv in x.items():
+                if kk in _OBJ_SKIP_KEYS:
+                    continue
+                if vv not in (None, False, "", [], {}):
+                    out.update(_toks(kk))
+                walk(vv, kk)
+        elif isinstance(x, list):
+            for y in x:
+                walk(y, key)
+        elif isinstance(x, str):
+            out.update(_toks(x))
+    for b in beats:
+        walk(b)
+        bg = str(b.get("bg") or v.get("bg") or "")
+        out |= _place_words(bg)
+        st = str(b.get("stage") or b.get("shows") or "").split(":")[0]
+        if st:
+            out |= _stage_words(st)
+    return out
+
+
+def _forms(w: str) -> set[str]:
+    w = w.lower().strip("'")
+    f = {w}
+    if w.endswith("ies"):
+        f.add(w[:-3] + "y")
+    if w.endswith("es"):
+        f.add(w[:-2])
+    if w.endswith("s"):
+        f.add(w[:-1])
+    f |= {w + "s"}
+    return {x for x in f if len(x) >= 3}
+
+
+def narrated_objects(text: str) -> list[tuple[str, str]]:
+    """(verbo, objeto) de cada cosa que la frase mete en la historia. El objeto es el núcleo del grupo nominal («hot tub» → 'hot tub')."""
+    t = re.sub(r"[’`]", "'", text.lower())
+    out: list[tuple[str, str]] = []
+    for m in re.finditer(rf"\b({_OBJ_VERB})\s+{_OBJ_DET}\s+", t):
+        pos, verb = m.end(), m.group(1)
+        while True:
+            np_: list[str] = []
+            for w in re.finditer(r"[a-z][a-z'\-]*|[.,;:!?]", t[pos:]):
+                if w.group(0) in ".,;:!?" or w.group(0) in _OBJ_STOP or len(np_) >= 4:
+                    break
+                np_.append(w.group(0)); end = pos + w.end()
+            if np_:
+                out.append((verb, " ".join(np_[-2:]) if len(np_) > 1 else np_[0]))
+            nxt = re.match(rf"\s*,?\s*and\s+{_OBJ_DET}\s+", t[end:]) if np_ else None   # «a generator and a hot tub»
+            if not nxt:
+                break
+            pos = end + nxt.end()
+    return out
+
+
+def _unseen_objects(ep: dict) -> list[str]:
+    out: list[str] = []
+    for sc in ep.get("scenes") or []:
+        v = sc.get("visual") or {}
+        beats = [b for b in v.get("beats") or [] if isinstance(b, dict)]
+        if not any(str(b.get("bg") or v.get("bg") or "").startswith("toon_") for b in beats):
+            continue
+        vis = _visible_words(v, beats)
+        fig = {str(w).lower() for w in sc.get("figurative") or []}
+        seen = {str(k).lower(): v2 for k, v2 in (sc.get("seen") or {}).items()} if isinstance(sc.get("seen"), dict) else {}
+        for verb, obj in narrated_objects(str(sc.get("narration", ""))):
+            head = obj.split()[-1]
+            if head in _OBJ_ABSTRACT or obj in fig or head in fig:
+                continue
+            if any(f in vis for w in obj.split() if w not in _OBJ_ABSTRACT for f in _forms(w)):
+                continue
+            decl = seen.get(obj) or seen.get(head)
+            if decl:
+                if all(_toks(d) & vis for d in ([decl] if isinstance(decl, str) else decl)):
+                    continue
+                out.append(f'escena {sc.get("id")}: "seen" dice que «{obj}» lo enseña «{decl}», pero eso no está en ningún beat ni en el sitio')
+                continue
+            out.append(f"escena {sc.get('id')}: se narra «{verb} … {obj}» y el objeto no se ve (ni objeto de mano, ni `insert`, ni pieza del "
+                       f"sitio o de la acción con ese nombre). Ponlo en pantalla; si el motor no lo tiene, constrúyelo (pieza en KitSets.ts "
+                       f'`PROPS` + sitio/`stage`); si lo enseña otra pieza: "seen": {{"{head}": "<pieza>"}}; si es figurado: "figurative": ["{head}"]')
+    return out
+
+
+_COVER_ROLE = (r"\b(?:your|my|his|her|the|a|an)\s+(brother|sister|mom|mother|dad|father|grandma|granny|grandpa|boss|manager|neighbou?r|wife|husband|"
+               r"girlfriend|boyfriend|ex|roommate|landlord|coworker|co-worker|teacher|coach|cousin|uncle|aunt|kid|son|daughter|date|cop|"
+               r"officer|doctor|dentist|barber|waiter|waitress|cashier|pastor|priest|dog|cat)\b")
+
+
+def _cover_unseen(ep: dict) -> list[str]:
+    """El primer plano (portada y primer segundo) enseña a la persona con la que arranca el gancho."""
+    scs = ep.get("scenes") or []
+    if not scs:
+        return []
+    v = scs[0].get("visual") or {}
+    beats = [b for b in v.get("beats") or [] if isinstance(b, dict)]
+    if not beats or not str(beats[0].get("bg") or v.get("bg") or "").startswith("toon_"):
+        return []
+    first = re.split(r"(?<=[.!?])\s+", str(scs[0].get("narration", "")).strip())[0].lower()
+    m = re.search(_COVER_ROLE, first)
+    if not m or m.group(1) in {str(w).lower() for w in scs[0].get("figurative") or []}:
+        return []
+    b0 = beats[0]
+    others = [g for g in _mascots(b0) if g.get("who") not in (None, "earl")]
+    g0 = b0.get("graphic")
+    figs = [g for g in (g0 if isinstance(g0, list) else [g0]) if isinstance(g, dict) and g.get("type") in ("figure", "caricature", "cast")]
+    if others or figs or b0.get("crowd") or b0.get("stage") or b0.get("shows"):
+        return []
+    return [f"portada: el gancho nombra a «{m.group(1)}» y en el primer plano (escena {scs[0].get('id')}, beat 0) el protagonista está solo: "
+            f"pon a ese personaje en el primer beat haciendo lo que dice la frase (el primer segundo se tiene que entender sin sonido)"]
+
+
+def _object_rules(ep: dict, errs: list[str]) -> None:
+    if ep.get("format") != "humor" or ep.get("viral_ref"):
+        return
+    if str(ep.get("episode_id", ""))[:10] < OBJ_FROM:
+        return
+    for msg in _unseen_objects(ep):
+        errs.append("lo que se narra se ve: " + msg)
+    for msg in _cover_unseen(ep):
+        errs.append("lo que se narra se ve: " + msg)
 
 
 def _no_facts(ep: dict, errs: list[str]) -> None:
