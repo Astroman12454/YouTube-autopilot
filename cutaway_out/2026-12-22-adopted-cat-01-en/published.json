@@ -1,0 +1,26 @@
+{
+  "episode_id": "2026-12-22-adopted-cat-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2a3c4f080fe2ef03b05ec6",
+      "cover_s": 3.5
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2a3c5183d86b2a4aee8652",
+      "cover_s": 3.5
+    }
+  },
+  "due_at": "2026-12-22T11:57:54.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797930055/mayday/episodes/2026-12-22-adopted-cat-01-en/9162eb12627f74d076f0.mp4",
+  "buffer_channels": {
+    "youtube": "6afddd1bece6dfde5f0e6190",
+    "tiktok": "6afddcdaece6dfde5f0e5dba",
+    "instagram": "6afddc85ece6dfde5f0e584c",
+    "_org": "6afdda6ddc23ad618472eaad"
+  }
+}
