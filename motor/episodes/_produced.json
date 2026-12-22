@@ -1242,6 +1242,33 @@
       "note": "Producción automática (GitHub) 13:00. QA superado (28.37 s, -14.4 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "lane": "test",
       "prueba": true
+    },
+    {
+      "id": "2026-12-22-doorbell-famous-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 51046843260,
+      "render": {
+        "qa": "passed",
+        "duration_s": 27.03,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 100.0
+      },
+      "scheduled_at": "2026-12-22T15:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-22T13:58:10.000Z",
+        "publish_run": 51046843260
+      },
+      "note": "Producción automática (GitHub) 15:00. QA superado (27.03 s, -14.1 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ]
 }
