@@ -1,0 +1,469 @@
+{
+ "episode_id": "2026-12-22-raccoon-bank-01-en",
+ "title": "I Opened A Bank Account With A Taco",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "dread",
+ "format": "humor",
+ "upgrades": [
+  "pop_words"
+ ],
+ "captions_style": "none",
+ "loop": true,
+ "experiment": "Paranoia de mostrador en tercera persona, sin subtítulos: Rocco ingresa un taco en el banco",
+ "exp": {
+  "opening": "bold_claim",
+  "format": "story",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "third",
+  "joke": "escalation",
+  "pace": "beat_pause",
+  "music": "dread",
+  "topic": "us_satire",
+  "title": "i_statement",
+  "cast": "solo",
+  "upgrade": "pop_words",
+  "camera": "normal",
+  "frame": "rec",
+  "hud": "game",
+  "captions": "none",
+  "mix": "loud",
+  "places": "few"
+ },
+ "characters": [],
+ "claims": [],
+ "sources": [],
+ "written_by": "claude",
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Rocco has a better credit score than you.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bank",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "BETTER CREDIT",
+      "hi": "THAN YOU",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "x": 0.5,
+        "mood": "smug"
+       }
+      ],
+      "on": "Rocco",
+      "achievement": "CREDIT SCORE 850",
+      "bg": "toon_bank"
+     },
+     {
+      "head": "A BETTER",
+      "hi": "CREDIT SCORE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "flex",
+        "x": 0.5,
+        "mood": "smug"
+       }
+      ],
+      "on": "credit",
+      "chart": "up",
+      "bg": "toon_bank"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "He walked into a bank with one half-eaten taco. He asked to deposit it.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bank",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "HE WALKED IN",
+      "hi": "WITH ONE TACO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "walk",
+        "x": 0.5,
+        "mood": "happy",
+        "prop": "taco"
+       },
+       {
+        "type": "mission",
+        "text": "MISSION: DEPOSIT TACO"
+       }
+      ],
+      "on": "He",
+      "bg": "toon_bank"
+     },
+     {
+      "head": "HALF",
+      "hi": "EATEN",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "x": 0.5,
+        "mood": "happy",
+        "prop": "taco",
+        "pov": true
+       }
+      ],
+      "on": "half-eaten",
+      "bg": "toon_bank"
+     },
+     {
+      "head": "DEPOSIT",
+      "hi": "IT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "give",
+        "x": 0.32,
+        "mood": "smug",
+        "prop": "taco"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "pose": "stand",
+        "x": 0.72,
+        "mood": "confused"
+       }
+      ],
+      "on": "deposit",
+      "stage": "bank_teller:deposit",
+      "bg": "toon_bank"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "The teller blinked twice. That is a signal. Rocco slid the taco closer.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bank",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE TELLER",
+      "hi": "BLINKED TWICE",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "stand",
+        "x": 0.32,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "pose": "stand",
+        "x": 0.72,
+        "mood": "shock"
+       },
+       {
+        "type": "scan",
+        "text": "SUSPECT",
+        "x": 0.72,
+        "y": 0.52,
+        "w": 300,
+        "h": 480,
+        "color": "red"
+       }
+      ],
+      "on": "The",
+      "stage": "bank_teller:signal",
+      "bg": "toon_bank"
+     },
+     {
+      "head": "THAT IS",
+      "hi": "A SIGNAL",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "think",
+        "x": 0.32,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "pose": "stand",
+        "x": 0.72,
+        "mood": "bored"
+       }
+      ],
+      "on": "signal.",
+      "stage": "bank_teller:signal",
+      "bg": "toon_bank"
+     },
+     {
+      "head": "TACO",
+      "hi": "CLOSER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "give",
+        "x": 0.32,
+        "mood": "evil",
+        "prop": "taco"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "pose": "recoil",
+        "x": 0.72,
+        "mood": "disgust"
+       }
+      ],
+      "on": "Rocco",
+      "stage": "bank_teller:deposit",
+      "bg": "toon_bank"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "The computer said approved. Now the taco earns four percent.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bank",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE COMPUTER SAID",
+      "hi": "APPROVED",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "x": 0.32,
+        "mood": "happy"
+       },
+       {
+        "type": "mascot",
+        "who": "cashier",
+        "pose": "clap",
+        "x": 0.72,
+        "mood": "shock"
+       }
+      ],
+      "on": "The",
+      "stage": "bank_teller:approved",
+      "stamp": "APPROVED",
+      "bg": "toon_bank"
+     },
+     {
+      "head": "THE TACO EARNS",
+      "hi": "FOUR PERCENT",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "thumbs_up",
+        "x": 0.5,
+        "mood": "smug",
+        "prop": "taco"
+       }
+      ],
+      "on": "Now",
+      "chart": "up",
+      "bg": "toon_bank"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "They gave him a gold card and a private vault for his trash.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bankvault",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "A GOLD",
+      "hi": "CARD",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "cheer",
+        "x": 0.5,
+        "mood": "happy"
+       }
+      ],
+      "on": "They",
+      "achievement": "GOLD CARD UNLOCKED",
+      "bg": "toon_bankvault"
+     },
+     {
+      "head": "A VAULT",
+      "hi": "FOR HIS TRASH",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "dance",
+        "x": 0.5,
+        "mood": "love"
+       }
+      ],
+      "on": "vault",
+      "drop": "cans",
+      "bg": "toon_bankvault"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "narration": "Then the loan officer saw the vault. Rocco offered him a nacho.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bankvault",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE LOAN",
+      "hi": "OFFICER",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "hide",
+        "x": 0.32,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "cross_arms",
+        "x": 0.74,
+        "mood": "angry"
+       },
+       {
+        "type": "boss",
+        "name": "FINAL BOSS",
+        "sub": "LOAN OFFICER",
+        "hp": 1,
+        "drain": 0.6
+       }
+      ],
+      "on": "Then",
+      "bg": "toon_bankvault"
+     },
+     {
+      "head": "ROCCO OFFERED",
+      "hi": "A NACHO",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "give",
+        "x": 0.32,
+        "mood": "scared"
+       },
+       {
+        "type": "mascot",
+        "who": "boss",
+        "pose": "eat",
+        "x": 0.74,
+        "mood": "happy"
+       }
+      ],
+      "on": "Rocco",
+      "bg": "toon_bankvault"
+     }
+    ]
+   },
+   "reveal": true
+  },
+  {
+   "id": "s7",
+   "narration": "Now the bank closes at dumpster hours, and that is exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_bank",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "THE BANK CLOSES",
+      "hi": "AT DUMPSTER HOURS",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "flex",
+        "x": 0.5,
+        "mood": "smug"
+       }
+      ],
+      "on": "Now",
+      "timecard": "OPEN 2 AM - 5 AM",
+      "time_of_day": "night",
+      "bg": "toon_bank"
+     },
+     {
+      "head": "AND THAT IS",
+      "hi": "EXACTLY WHY",
+      "graphic": [
+       {
+        "type": "mascot",
+        "who": "earl",
+        "pose": "point",
+        "x": 0.5,
+        "mood": "smug"
+       }
+      ],
+      "on": "exactly",
+      "time_of_day": "night",
+      "bg": "toon_bank"
+     }
+    ]
+   }
+  }
+ ],
+ "frame": "rec",
+ "lane": "test",
+ "test_slot": "2026-12-22T17:00:00+01:00",
+ "prueba": true,
+ "replaces": "2026-12-22-hotdog-contest-01-en"
+}
