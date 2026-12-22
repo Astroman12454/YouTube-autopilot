@@ -314,7 +314,8 @@
        ]
       },
       "on": "chase",
-      "bg": "toon_suburbstreet"
+      "bg": "toon_suburbstreet",
+      "crowd": "follow:30"
      },
      {
       "head": "RENT:",
