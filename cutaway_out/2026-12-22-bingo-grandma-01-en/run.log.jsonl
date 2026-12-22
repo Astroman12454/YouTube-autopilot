@@ -1,0 +1,12 @@
+{"ts": "2026-12-22T14:06:38", "event": "episode_valid", "episode": "2026-12-22-bingo-grandma-01-en", "scenes": 5, "words": 77}
+{"ts": "2026-12-22T14:06:38", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-22T14:06:55", "event": "voice_dialogue", "turns": 3, "voices": {"grandma": "Gacrux"}, "secondary_voice": null}
+{"ts": "2026-12-22T14:06:55", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-22T14:06:55", "event": "voice_pauses", "before_s": 31.48, "after_s": 29.51, "removed_s": 1.97, "longest_gap_s": 0.45}
+{"ts": "2026-12-22T14:06:55", "event": "voice_paced", "raw_s": 31.48, "tight_s": 29.51, "tempo": 1.092, "wps": 2.85}
+{"ts": "2026-12-22T14:07:01", "event": "subtitles_forced", "match": 1.0, "words": 77}
+{"ts": "2026-12-22T14:07:01", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-22T14:07:01", "event": "timeline", "method": "forced", "duration_s": 28.0, "cuts": [5.63, 14.03, 19.23, 24.6]}
+{"ts": "2026-12-22T14:07:02", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-22T14:21:47", "event": "render_done", "seconds": 885.8}
+{"ts": "2026-12-22T14:22:54", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 82.1, "local_moving_pct": 82.1, "dead_pct": 17.9, "longest_dead_s": 0.37, "moving_area_pct": 14.7, "composition_change_s": 2.0, "hard_cuts": 2}, "duration_s": 28.0, "lufs": -14.3, "size_mb": 19.7}
