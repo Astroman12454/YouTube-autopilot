@@ -1360,7 +1360,7 @@
       "id": "2026-12-22-hotdog-champ-01-en",
       "lane": "test",
       "prueba": true,
-      "status": "scheduled",
+      "status": "published",
       "note": "Producción automática (GitHub) 19:00. QA superado (24.6 s, -14.2 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
       "render_run": 51081379308,
       "render": {
@@ -1378,7 +1378,16 @@
         ],
         "youtube_via": null,
         "due_at": "2026-12-22T17:57:38.000Z",
-        "publish_run": 51081379308
+        "publish_run": 51081379308,
+        "status_check": {
+          "instagram": "sent",
+          "tiktok": "sent"
+        },
+        "confirm_tries": 1,
+        "links": {
+          "instagram": "https://www.instagram.com/reel/DhQpHUUhKG5/",
+          "tiktok": "https://tiktok.com/@orynaxx/video/7722189164355128615"
+        }
       }
     },
     {
