@@ -91,7 +91,7 @@ def test_custom_stages_22_dec():
     assert {"pb_ball", "tip_tablet", "doorbell_door", "parcel", "microwave_cart", "hotdog_tower", "score_sign"} <= kit
     assert [s["n"] for s in STAGES["eating_contest"]["steps"]][:1] == ["arrive"] and "stare" in [s["n"] for s in STAGES["eating_contest"]["steps"]]
     ts = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
-    assert '"mushroom", "paddle"]' in ts and 'famPaddle.visible = p.prop === "paddle"' in ts      # la pala también en la familia
+    assert '"mushroom", "paddle"' in ts and 'famPaddle.visible = p.prop === "paddle"' in ts      # la pala también en la familia
     assert "q.g !== stF && q.focus !== stF" in ts                                                # la pieza enfocada no se oculta a sí misma
     st = (SRC / "Stage3D.ts").read_text(encoding="utf-8")
     assert 'case "swing"' in st and 'case "stare"' in st and "focus: k.focus" in st

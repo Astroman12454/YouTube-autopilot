@@ -462,6 +462,20 @@ export const PROPS: Record<string, PropFn> = {
   net(A, k, x, z, ry, o) { const w = o.w ?? 6, g = G(k, x, z, ry, "fence"); [-1, 1].forEach((s) => k.cyl(0.04, 0.04, 0.95, 0x3a3e46, s * w / 2, 0.47, 0, g, 8)); k.box(w, 0.6, 0.02, 0x1d1d22, 0, 0.6, 0, 0.002, g); k.box(w, 0.06, 0.04, 0xf2f2ee, 0, 0.92, 0, 0.005, g); void o; },
   ring_light(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "lamp"); k.cyl(0.02, 0.02, 1.6, 0x1d1d22, 0, 0.8, 0, g, 8); [0, 2.1, 4.2].forEach((a) => k.box(0.03, 0.03, 0.5, 0x1d1d22, Math.sin(a) * 0.2, 0.08, Math.cos(a) * 0.2, 0.002, g).rotation.y = a);
     const r = new A.THREE.Mesh(new A.THREE.TorusGeometry(0.3, 0.04, 8, 28), A.T(0xffffff, 1.2)); r.position.y = 1.75; g.add(r); void o; },
+  // bola de Nochevieja (22-12-2026, vídeo de Times Square): mástil de acero sobre la azotea, bola de cristales que brilla con luces de
+  // colores y los números «2027» abajo. La bola baja por el mástil con el campo del beat `"ball": "drop"` (Toon3D: userData.nyeBall).
+  nye_ball(A, k, x, z, ry, o) { const H = o.h ?? 7.2, g = G(k, x, z, ry, "building"), T3 = A.THREE;
+    k.box(3.6, 0.5, 2.4, 0x2a2e36, 0, 0.25, 0, 0.05, g); k.cyl(0.16, 0.2, H, 0x9a9ea8, 0, H / 2, 0, g, 12); k.ball(0.22, 0xd8dce4, 0, H + 0.1, 0, g);
+    for (let i = 1; i < 9; i++) k.box(0.5, 0.04, 0.04, 0x6a6e76, 0, (H / 9) * i, 0, 0.01, g);   // peldaños del mástil
+    const nums = A.label(k, [o.text ?? "2027"], 3.2, 1.2, "#16161c", "#ffd23a", 0, 0, 0, 0, true); nums.removeFromParent(); nums.position.set(0, 1.15, 0.45); g.add(nums);
+    k.box(3.4, 1.4, 0.3, 0x16161c, 0, 1.15, 0.28, 0.04, g);
+    const y0 = H - 1.1, y1 = 3.0, bg = k.group(0, y0, 0, g); bg.userData.nyeBall = true; bg.userData.y0 = y0; bg.userData.y1 = y1;
+    const mat = A.T(0xd8e6ff, 0.5); mat.flatShading = true; mat.needsUpdate = true;
+    const sph = new T3.Mesh(new T3.IcosahedronGeometry(1.25, 2), mat); sph.castShadow = true; bg.add(sph);
+    const cols = [0xff3a5a, 0x3a8aff, 0x3ad06a, 0xffd23a, 0xd27aff, 0xffffff], sp: O[] = [];
+    for (let i = 0; i < 40; i++) { const a = i * 2.39996, yy = 1 - (2 * (i + 0.5)) / 40, rr = Math.sqrt(1 - yy * yy);
+      const m = k.ball(0.07, cols[i % cols.length], 1.27 * rr * Math.cos(a), 1.27 * yy, 1.27 * rr * Math.sin(a), bg); m.material = A.T(cols[i % cols.length], 0.95); sp.push(m); }
+    k.ups.push((t: number) => { sp.forEach((m: O, j: number) => { m.scale.setScalar(0.6 + 0.6 * Math.max(0, Math.sin(t * 5 + j * 1.7))); }); }); },
   billboard_tower(A, k, x, z, ry, o) { const w = o.w ?? 8, h = o.h ?? 24, g = G(k, x, z, ry, "building"); k.box(w, h, 6, C(o, "c", 0x3a3e4a), 0, h / 2, 0, 0.05, g);
     const ts = (o.screens as string[][] | undefined) ?? [["SALE"], ["NEW!"]]; const cols = ["#d6262e", "#2a6ad6", "#ffd23a", "#ff3ad0", "#3ad06a"];
     ts.forEach((t, i) => { const sh = Math.min(5, (h - 4) / ts.length - 0.6); const l = A.label(k, t, w - 0.6, sh, cols[(i + (o.seed ?? 0)) % 5], "#ffffff", 0, 0, 0, 0, true); l.removeFromParent(); l.position.set(0, (o.low === false ? h - 2 - i * (sh + 0.6) - sh / 2 : 3.2 + i * (sh + 0.6) + sh / 2), 3.02); g.add(l); });   // pantallas desde abajo: se ven en un plano vertical

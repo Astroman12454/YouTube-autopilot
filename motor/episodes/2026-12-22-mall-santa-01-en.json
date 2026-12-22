@@ -1,0 +1,282 @@
+{
+ "episode_id": "2026-12-22-mall-santa-01-en",
+ "title": "POV: Rocco Becomes The Mall Santa",
+ "style": "infographic",
+ "part": 1,
+ "parts": 1,
+ "pillar": "comedy",
+ "music": "stadium",
+ "format": "humor",
+ "captions_style": "karaoke",
+ "loop": true,
+ "upgrades": [
+  "squash_stretch"
+ ],
+ "experiment": "Un solo cambio: pov third («Rocco…»); dos bandos COOKIES vs KIDS, público de niños, 2 sitios",
+ "exp": {
+  "opening": "action_open",
+  "format": "spiral",
+  "ending": "loop",
+  "fact": "none",
+  "length": "free",
+  "pov": "third",
+  "joke": "two_sides",
+  "pace": "fast",
+  "music": "stadium",
+  "topic": "us_satire",
+  "title": "pov",
+  "cast": "crowd",
+  "upgrade": "squash_stretch",
+  "camera": "normal",
+  "frame": "none",
+  "hud": "none",
+  "captions": "karaoke",
+  "mix": "loud",
+  "places": "few"
+ },
+ "characters": [],
+ "metadata": {
+  "youtube_title": "POV: Rocco Becomes The Mall Santa",
+  "hashtags": [
+   "#Funny",
+   "#ORYNAX"
+  ]
+ },
+ "variety_exception": "Luis 12-12-2026: solo vídeos de humor (mismo estilo y pilar); 3 al día por canal",
+ "claims": [],
+ "sources": [],
+ "scenes": [
+  {
+   "id": "s1",
+   "narration": "Rocco panics when forty kids line up for the mall Santa.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mallsanta",
+    "transition": "cut",
+    "beats": [
+     {
+      "head": "SANTA RACCOON",
+      "hi": "PANICS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "panic",
+       "x": 0.5,
+       "mood": "scared",
+       "hat": "santa",
+       "prop": "bag"
+      },
+      "on": "panics",
+      "bg": "toon_mallsanta"
+     },
+     {
+      "head": "40 KIDS",
+      "hi": "LINE UP",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "recoil",
+       "x": 0.5,
+       "mood": "shock",
+       "hat": "santa"
+      },
+      "on": "kids",
+      "bg": "toon_mallsanta",
+      "crowd": "stare:30"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "narration": "His belly says eat the cookies. The kids demand ponies.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mallsanta",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "BELLY:",
+      "hi": "COOKIES",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "eat",
+       "x": 0.5,
+       "mood": "evil",
+       "hat": "santa",
+       "sides": {
+        "left": "COOKIES",
+        "right": "KIDS",
+        "talk": "left"
+       }
+      },
+      "on": "belly",
+      "bg": "toon_mallsanta"
+     },
+     {
+      "head": "KIDS:",
+      "hi": "PONIES",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "plead",
+       "x": 0.5,
+       "mood": "sad",
+       "hat": "santa",
+       "sides": {
+        "left": "COOKIES",
+        "right": "KIDS",
+        "talk": "right"
+       }
+      },
+      "on": "kids",
+      "bg": "toon_mallsanta",
+      "crowd": "chant:20"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "narration": "The first kid wants a pony. Rocco hands him a hot dog.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mallsanta",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "ONE KID",
+      "hi": "WANTS A PONY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "x": 0.5,
+       "mood": "confused",
+       "hat": "santa"
+      },
+      "on": "wants",
+      "bg": "toon_mallsanta",
+      "tv": "PONY PLEASE"
+     },
+     {
+      "head": "HERE:",
+      "hi": "HOT DOG",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "give",
+       "x": 0.5,
+       "mood": "evil",
+       "hat": "santa",
+       "prop": "hotdog"
+      },
+      "on": "hands",
+      "bg": "toon_mallsanta"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "narration": "Forty kids chase Rocco through the parking lot. He hides in a cart.",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mallparking",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "40 KIDS",
+      "hi": "CHASE HIM",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "run",
+       "x": 0.5,
+       "mood": "scared",
+       "hat": "santa",
+       "path": [
+        [
+         0.2,
+         0
+        ],
+        [
+         0.8,
+         -4
+        ]
+       ]
+      },
+      "on": "chase",
+      "bg": "toon_mallparking",
+      "crowd": "follow:30"
+     },
+     {
+      "head": "HIDING",
+      "hi": "IN A CART",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "hide",
+       "x": 0.5,
+       "mood": "scared",
+       "hat": "santa"
+      },
+      "on": "hides",
+      "bg": "toon_mallparking"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "narration": "Now the cookies sign his paychecks, and that's exactly why",
+   "framing": true,
+   "pace": "fast",
+   "visual": {
+    "kind": "info",
+    "bg": "toon_mallsanta",
+    "transition": "auto",
+    "beats": [
+     {
+      "head": "COOKIES",
+      "hi": "SIGN PAYCHECKS",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "write",
+       "x": 0.5,
+       "mood": "smug",
+       "hat": "santa"
+      },
+      "on": "sign",
+      "bg": "toon_mallsanta",
+      "tv": "COOKIES RUN HIM NOW"
+     },
+     {
+      "head": "EXACTLY",
+      "hi": "WHY",
+      "graphic": {
+       "type": "mascot",
+       "who": "earl",
+       "pose": "shrug",
+       "x": 0.5,
+       "mood": "smug",
+       "hat": "santa"
+      },
+      "on": "exactly",
+      "bg": "toon_mallsanta"
+     }
+    ]
+   }
+  }
+ ]
+}

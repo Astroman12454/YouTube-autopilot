@@ -335,6 +335,17 @@ def fly_buzz(dur: float, seed: int) -> np.ndarray:
     return x / (np.abs(x).max() + 1e-9)
 
 
+def leaf_blower(dur: float, seed: int) -> np.ndarray:
+    """Soplador de hojas a tope (22-12-2026, armadura casera que vuela): motor de dos tiempos ~118 Hz con armónicos ásperos y ruido
+    de aire. Se reconoce como «motor pequeño que zumba», no como reactor."""
+    n = _n(dur); t = np.arange(n) / S.SR; r = S._rng(seed)
+    f = 118 + 6 * np.sin(2 * np.pi * 0.7 * t + r.uniform(0, 6)) + 3 * np.sin(2 * np.pi * 9 * t)
+    ph = 2 * np.pi * np.cumsum(f) / S.SR
+    eng = sum(np.sign(np.sin(k * ph)) * (0.55 / k) for k in (1, 2, 3))
+    x = S._lp(eng, 1800) * 0.7 + S._band(n, 700, 5000, seed) * 0.35
+    return _fade(x / (np.abs(x).max() + 1e-9), 0.12)
+
+
 AIR = {"airliner", "small_plane", "jet", "jumbo", "trijet", "tanker_plane", "bomber", "electra"}
 SHIPS = {"ship", "liner", "steamer", "cargo_ship", "ferry", "cruise", "tanker", "sailing_ship", "submarine", "boat"}
 WALK = {"walk": 1.9, "carry": 1.7, "pull": 1.3, "push": 1.4, "run": 3.0}
@@ -382,6 +393,21 @@ def scene_extras(buf: np.ndarray, v: dict, si: int, start: float, dur: float) ->
                 end = float(beats[k + 1].get("at", dur)) if k + 1 < len(beats) else dur
                 place(_fade(fly_buzz(max(0.6, end - at), sd0 + 7), 0.2), at, 0.16)
             for g in gs:
+                fl = g.get("fly") if isinstance(g, dict) else None
+                if fl:   # = Flight.ts: el soplador zumba mientras vuela; sputter falla y cae a 1,7 s; crash se estampa a 0,75 s
+                    beats = v.get("beats") or []
+                    end = float(beats[k + 1].get("at", dur)) if k + 1 < len(beats) else dur
+                    run = max(0.5, end - at)
+                    if fl == "sputter":
+                        place(leaf_blower(min(run, 1.7), sd0 + 21), at, 0.3); place(sputter(min(run, 1.7), sd0 + 22), at + 0.3, 0.35)
+                        if run > 1.75:
+                            place(S.hit(sd0 + 23), at + 1.9, 0.6)
+                    elif fl == "crash":
+                        place(_fade(S.whoosh(sd0 + 24, 0.7)), at, 0.45); place(S.hit(sd0 + 25), at + 0.75, 0.7)
+                    elif fl == "land":
+                        place(leaf_blower(min(run, 1.1), sd0 + 21), at, 0.3)
+                    else:
+                        place(leaf_blower(run, sd0 + 21), at, 0.26 if fl == "hover" else 0.32)
                 if isinstance(g, dict) and g.get("pants") == "soiling":   # = soilPants: la mancha crece desde 0,15 s
                     place(fart(sd0 + 3), at + 0.1, 0.5); place(squelch(sd0 + 4), at + 0.55, 0.4)
             if b.get("fx") == "zap":

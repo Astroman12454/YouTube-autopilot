@@ -23,6 +23,7 @@ import { setStudio, studioShader, studioUniforms } from "./ClayDepth";
 import { coverage } from "./RayCoverage";
 import { sweep, SWEEP } from "./CutMotion";
 import { frameCast } from "./Framing";
+import { buildJets, flyLift, flyTilt } from "./Flight";
 import { hatPass, SMASH_AT, buildBirds, buildStepDust, buildClones, buildCostumes, BOOM_AT, buildBoom, buildShock, buildSoul, buildStream, buildStink, buildSweat, buildThink, buildZap, STREAMS, sweatOn, buildCrack, buildDizzy, buildEmanata, buildFireworks, buildMotes, buildPoof, buildRide, buildSmash, buildSpeed, cartoonPass, crackAt, dizzyOn, headWorld, popScale, takePass, throwArc, THROW_AT } from "./Cartoon";
 import { has, cutFix } from "./upgrades";
 import { installKitSets, kitPiece, CROWD, WEATHER, type CrowdUp } from "./KitSets";
@@ -2703,10 +2704,10 @@ export const TOON_SETS = Object.keys(SETS);
 // El mismo diseño (gorra USA, mullet, barba, camisa de cuadros sin mangas, vaqueros, botas) hecho con las piezas y el sombreado de los
 // escenarios: así le da la misma luz, el mismo contorno y proyecta sombra de verdad. Mide 1,8 m. Cara en una textura que se redibuja
 // (ojos, cejas y boca que habla con la voz).
-export type Outfit = { kind?: "jersey" | "hero" | "hero_plus"; c1?: string; c2?: string; num?: string; scarf?: boolean };
+export type Outfit = { kind?: "jersey" | "hero" | "hero_plus" | "armor"; c1?: string; c2?: string; num?: string; scarf?: boolean };
 export type Person3D = { fx: number; pose: string; mood: string; prop?: string; bt: number; size?: number; face?: number; outfit?: Outfit;
   path?: [number, number][]; dur?: number; heading?: number; dist?: number; fixed?: boolean; turn?: number;
-  from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; pauses?: number[]; hat?: string; think?: string; take?: string; ride?: string; poof?: number; sign?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string }; pants?: string; gait?: string };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
+  from?: string; glance?: string; cues?: [number, string][]; listen?: [number, string][]; pauses?: number[]; hat?: string; think?: string; take?: string; ride?: string; poof?: number; sign?: string; pov?: boolean; sides?: { left: string; right: string; talk?: string }; pants?: string; gait?: string; fly?: string };   // pose del beat anterior: la nueva se alcanza desde ella con un muelle (19-12-2026, movimiento de dibujos)
 const RIG: Record<string, [number, number, number, number, number, number]> = {   // brazo izq (hombro, codo), brazo der, inclinación cabeza, agacharse
   recoil: [71, 48, 85, 40, -17, 0], plead: [33, 86, 33, 86, 12, 0], look: [8, 10, 31, 75, -16, 0],
   clench: [14, 20, 14, 20, 6, 0],   // aguantarse (21-12-2026): las manos van atrás en actArms; piernas juntas en bigPose
@@ -3128,7 +3129,7 @@ function bigPoseInner(pose0: string, bt: number, t: number, body: THREE.Object3D
 // En un corte ya vemos la intención del gesto. Frenada suave sin depender del fotograma anterior.
 /** Objetos de mano comunes (18-12-2026) para Earl, Rocco y Gary: `prop` del gráfico mascota. Comida y cosas de la sátira de EE. UU.,
  *  a escala real (la mano mide ~15 cm) y hechos de piezas, como el resto. Cada personaje conserva además los suyos. */
-export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom", "paddle"] as const;
+export const COMMON_PROPS = ["burger", "hotdog", "coffee", "taco", "bag", "megaphone", "trophy", "cash", "popcorn", "foam_finger", "water", "cup", "ring", "diploma", "mic", "ball", "football", "smartphone", "mushroom", "paddle", "duct_tape"] as const;
 /** Pala de pickleball (22-12-2026): mango y cara redonda con borde; cuelga de la mano y sigue al brazo. */
 function paddleMesh(k: Kit, parent: THREE.Object3D, y: number) {
   const g = k.group(0, y, 0.08, parent); k.cyl(0.016, 0.016, 0.1, 0x1d1d22, 0, -0.02, 0, g, 8);
@@ -3171,8 +3172,10 @@ function commonProps(k: Kit, el: THREE.Object3D, y = -0.36) {
   const football = g(0.1); const fb = k.ball(0.1, 0x7a3e1a, 0, 0, 0, football); fb.scale.set(0.62, 1, 0.62); k.box(0.012, 0.09, 0.012, 0xffffff, 0, 0, 0.062, 0.002, football);
   const smartphone = g(0.09); k.box(0.075, 0.15, 0.012, 0x1d1d22, 0, 0, 0.0, 0.01, smartphone); k.box(0.064, 0.13, 0.004, 0x5ac8fa, 0, 0, 0.008, 0.002, smartphone);
   const mushroom = g(0.1); k.cyl(0.028, 0.035, 0.09, 0xf4ecd8, 0, -0.02, 0, mushroom, 10); const mc = new THREE.Mesh(new THREE.SphereGeometry(0.07, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), T(0x3ad6c8, 0.6)); mc.position.y = 0.025; mc.scale.y = 0.8; mushroom.add(mc);
+  const duct_tape = g(0.1); const tr = k.mesh(new THREE.TorusGeometry(0.06, 0.03, 10, 22), 0xa8adb5, 0, 0, 0, 0.01, duct_tape); tr.scale.z = 1.6;   // rollo de cinta americana (22-12-2026, armadura casera)
+  k.box(0.07, 0.006, 0.05, 0xa8adb5, 0.05, -0.08, 0, 0.002, duct_tape).rotation.z = -0.9;   // tira que cuelga
   const paddle = paddleMesh(k, el, y);
-  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle };
+  const out = { burger, hotdog, coffee, taco, bag, megaphone, trophy, cash, popcorn, foam_finger, water, cup: solo, ring, diploma, mic, ball, football, smartphone, mushroom, paddle, duct_tape };
   Object.values(out).forEach((o) => { o.visible = false; o.scale.multiplyScalar(1.7); });   // tamaño de dibujo animado (a escala real no se leían en el móvil)
   return out;
 }
@@ -3254,6 +3257,32 @@ function teamKit(k: Kit, torso: THREE.Group, r: number, y: number, sx: number, s
   };
   return set;
 }
+/** Armadura CASERA (22-12-2026, vídeo de Times Square: `"outfit": {"kind": "armor"}`). Original y de broma: caja de mudanza de
+ *  pecho con «HOMEMADE» a rotulador y cinta americana, solapas de la caja, hombreras de cartón, tubos de secadora en los brazos y dos
+ *  sopladores de hojas verdes a la espalda con las boquillas hacia abajo (son los propulsores de `fly`). Nada de rojo y dorado, ni
+ *  círculo brillante en el pecho, ni casco con máscara: el casco (`hat: armor`, Cartoon.ts) es otra caja con la cara al aire. */
+function armorKit(k: Kit, torso: THREE.Group, LA: { sh: THREE.Group; el: THREE.Group }, RA: { sh: THREE.Group; el: THREE.Group }, r: number, y: number, sx: number, sz: number) {
+  const g = new THREE.Group(); torso.add(g); g.visible = false;
+  const CB = 0xc49a62, CBD = 0x9a7444, TAPE = 0xa8adb5, GRN = 0x3f8f3a, BLK = 0x26262a, DUCT = 0xc8ccd2;
+  const W = r * sx * 2 * 1.2, D = r * sz * 2 * 1.3, H = 0.62, top = y + 0.04 + H / 2;
+  k.box(W, H, D, CB, 0, y + 0.04, 0, 0.03, g);
+  [top - 0.05, y + 0.04 - H / 2 + 0.06].forEach((yy) => k.box(W + 0.01, 0.07, D + 0.01, TAPE, 0, yy, 0, 0.01, g));   // cinta arriba y abajo
+  [-1, 1].forEach((sd) => k.box(0.06, H * 0.8, 0.012, TAPE, sd * W * 0.36, y + 0.04, D / 2 + 0.004, 0.003, g));   // tiras verticales delante
+  const txt = label(k, ["HOME", "MADE"], W * 0.56, 0.3, "#c49a62", "#1d1d22", 0, 0, 0); txt.removeFromParent(); txt.position.set(0, y + 0.06, D / 2 + 0.008); g.add(txt);
+  const nr = label(k, ["v2027"], 0.2, 0.07, "#c49a62", "#2a4ad6", 0, 0, 0); nr.removeFromParent(); nr.position.set(W * 0.16, y - 0.13, D / 2 + 0.008); nr.rotation.z = 0.12; g.add(nr);
+  [-1, 1].forEach((sd) => { const f = k.box(W * 0.9, 0.02, 0.2, CBD, 0, top + 0.06, sd * (D / 2 + 0.05), 0.005, g); f.rotation.x = sd * 0.75; });   // solapas de la caja abiertas
+  [-1, 1].forEach((sd) => { const pd = k.box(0.24, 0.09, D * 0.8, CB, sd * (W / 2 + 0.02), top + 0.02, 0, 0.03, g); pd.rotation.z = -sd * 0.28; k.box(0.06, 0.1, D * 0.82, TAPE, sd * (W / 2 + 0.02), top + 0.025, 0, 0.01, g).rotation.z = -sd * 0.28; });   // hombreras
+  // sopladores de hojas a la espalda: cuerpo verde, motor negro, tubo gris que baja y se abre hacia fuera; boquilla marcada (`nozzle`)
+  [-1, 1].forEach((sd) => { const b = k.group(sd * W * 0.26, top - 0.12, -D / 2 - 0.12, g);
+    k.box(0.2, 0.24, 0.17, GRN, 0, 0, 0, 0.05, b); k.cyl(0.07, 0.07, 0.12, BLK, 0, 0.02, -0.1, b, 14).rotation.x = Math.PI / 2; k.box(0.05, 0.05, 0.05, 0xf2c82a, 0, 0.14, 0.02, 0.01, b);
+    const tube = k.group(0, -0.08, 0, b); tube.rotation.z = sd * 0.22; k.cyl(0.05, 0.062, 0.62, 0x8a8e96, 0, -0.31, 0, tube, 14); k.cyl(0.068, 0.068, 0.06, BLK, 0, -0.62, 0, tube, 14);
+    const nz = k.group(0, -0.66, 0, tube); nz.userData.nozzle = sd; });
+  // tubos de secadora en los brazos (anillados), siguen al brazo
+  const sleeves: THREE.Group[] = [];
+  [LA, RA].forEach((A) => [A.sh, A.el].forEach((seg, j) => { const s0 = new THREE.Group(); s0.visible = false; seg.add(s0); sleeves.push(s0);
+    k.cyl(0.085, 0.085, 0.22, DUCT, 0, j ? -0.12 : -0.15, 0, s0, 14); for (let q = 0; q < 4; q++) k.mesh(new THREE.TorusGeometry(0.086, 0.012, 6, 16), 0x9aa0a8, 0, (j ? -0.03 : -0.06) - q * 0.06, 0, 0.003, s0).rotation.x = Math.PI / 2; }));
+  return (on: boolean) => { g.visible = on; sleeves.forEach((s0) => { s0.visible = on; }); };
+}
 function buildEarl3D(k: Kit) {
   const root = k.group(0, 0, 0); root.userData.air = true;   // se coloca en el suelo en cada fotograma
   const body = k.group(0, 0, 0, root);
@@ -3277,6 +3306,7 @@ function buildEarl3D(k: Kit) {
     const sh = k.group(x, 0.6, 0, torso); k.cyl(0.06, 0.055, 0.3, SK, 0, -0.15, 0, sh);
     const el = k.group(0, -0.3, 0, sh); k.cyl(0.055, 0.05, 0.28, SK, 0, -0.14, 0, el); const hand = k.ball(0.075, SK, 0, -0.31, 0, el); return { sh, el, hand }; };
   const LA = arm(-0.33), RA = arm(0.33);
+  const armor = armorKit(k, torso, LA, RA, 0.26, 0.33, 1.08, 0.98);   // armadura casera (22-12-2026)
   if (HB) { bigHands([LA, RA]); [-1, 1].forEach((sd) => { const cap = k.ball(0.1, 0xc8282e, 0.29 * sd, 0.6, 0, torso); cap.scale.set(1, 0.85, 0.95); }); }   // hombros redondos
   // objetos en la mano del brazo más levantado (para que se vean)
   const mkProps = (A: { el: THREE.Group }) => {
@@ -3380,7 +3410,7 @@ function buildEarl3D(k: Kit) {
     beard.position.y = 0.3 - 0.03 * open;
     const useL = (run || walk || p.pose === "dance" || p.pose === "jump") ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     crown.visible = p.prop === "crown"; halo.visible = p.prop === "halo"; Pp.beer.visible = p.prop === "beer"; Pp.flag.visible = p.prop === "flag"; Pp.phone.visible = p.prop === "phone"; Pp.pbank.visible = p.prop === "powerbank"; Pp.banana.visible = p.prop === "banana"; Pp.ruler.visible = p.prop === "ruler"; Po.beer.visible = Po.flag.visible = Po.phone.visible = Po.pbank.visible = Po.banana.visible = Po.ruler.visible = false; for (const n of COMMON_PROPS) { Pp[n].visible = p.prop === n; Po[n].visible = false; }
-    kit(p.outfit, t);
+    kit(p.outfit, t); armor(p.outfit?.kind === "armor");
     drawFace(faceOf(p), open, t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
@@ -3440,6 +3470,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     const sh = k.group(x, 0.55, 0, torso); k.cyl(0.07, 0.062, 0.28, HOOD, 0, -0.14, 0, sh);
     const el = k.group(0, -0.28, 0, sh); k.cyl(0.058, 0.05, 0.26, FUR, 0, -0.13, 0, el); const hand = k.ball(0.07, DARK, 0, -0.29, 0, el); return { sh, el, hand }; };
   const LA = arm(-0.34), RA = arm(0.34);
+  const armor = armorKit(k, torso, LA, RA, 0.27, 0.33, 1.1, 1.02);   // armadura casera (22-12-2026)
   if (HB) { bigHands([LA, RA]); [-1, 1].forEach((sd) => { const cap = k.ball(0.1, HOOD, 0.29 * sd, 0.55, 0, torso); cap.scale.set(1, 0.85, 0.95); }); }   // hombros redondos
   const mkProps = (A: { el: THREE.Group }) => {
     const phone = k.group(0, -0.34, 0.06, A.el); k.box(0.075, 0.15, 0.01, 0x1d1d22, 0, 0, 0, 0.004, phone);
@@ -3538,7 +3569,7 @@ function buildRocco3D(k: Kit, v: RaccoonVar = {}) {
     nose.position.y = 0.24 + 0.01 * open;
     const useL = (run || walk || p.pose === "dance" || p.pose === "jump") ? false : r[0] > r[2], Pp = useL ? PL : PR, Po = useL ? PR : PL;
     (Object.keys(Pp) as (keyof typeof Pp)[]).forEach((n) => { Pp[n].visible = p.prop === n; Po[n].visible = false; });
-    kit(p.outfit, t);
+    kit(p.outfit, t); armor(p.outfit?.kind === "armor");
     drawFace(faceOf(p), open, t);
     if (p.pose !== "run" && p.pose !== "walk") bigPose(p.pose, p.bt, t, body, torso, L, R, X);   // jump / fall / dance
     moodBody(faceOf(p).mood, t, head, torso);   // lenguaje corporal de la actitud
@@ -4548,10 +4579,10 @@ function buildDrop(k: Kit, kind: string, X: number, Z: number, seed: number) {
   return { g, step };
 }
 export const ON_TWOS = true;
-type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string; fx?: string; spotlight?: boolean; crowd?: string; crowdT?: number };
+type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string; fx?: string; spotlight?: boolean; crowd?: string; crowdT?: number; ball?: string };
 // Rapier (física 3D, rapier3d.ts) se carga antes de construir ningún escenario: así un escenario puede usar physicsDrop().
 export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner {...p} /> : null);
-const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, crowd: crowdSpec, crowdT, spotlight }) => {
+const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, crowd: crowdSpec, crowdT, spotlight, ball }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
   const fastSweep = cutFix() && move === "whip" && bt < SWEEP;
@@ -4587,6 +4618,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
   const soul = useMemo(() => e3 ? buildSoul(b.s, e3.root) : null, [b, e3]);
   const clones = useMemo(() => owned(b.s, () => e3 && fxKind === "clones" ? buildClones(b.s, e3.root) : null), [b, e3, fxKind]);
   const costumes = useMemo(() => e3 ? buildCostumes(b.s, e3.root) : null, [b, e3]);
+  const jets = useMemo(() => e3 ? buildJets(b.s, e3.root) : null, [b, e3]);
+  const nyeBalls = useMemo(() => { const out: THREE.Object3D[] = []; b.s.traverse((o) => { if (o.userData.nyeBall) out.push(o); }); return out; }, [b]);   // bola de Nochevieja   // chorros de los sopladores (vuelo, 22-12-2026)
   const thrown = useMemo(() => { const k = new Kit(); k.s = b.s; const g = k.group(0, 0, 0, b.s); g.visible = false; g.userData.air = true;
     const props = commonProps(k, g, 0) as Record<string, THREE.Object3D>; g.scale.setScalar(1.3); return { g, props }; }, [b]);
   const poof = useMemo(() => buildPoof(b.s), [b]);
@@ -4803,6 +4836,8 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       animateStage(stObj!, stS.step, t, stS.sbt, w1);
       if (stS.i === 0) stObj!.pieces.forEach((q) => { const s0 = (q.g.userData.s0 ??= q.g.scale.x) as number; q.g.scale.setScalar(s0 * Math.max(0.001, popScale(stage!.bt))); });   // las piezas aparecen con rebote
     }
+    nyeBalls.forEach((o) => { const u = ball === "drop" ? Math.min(1, Math.max(0, (bt - 0.3) / 2.4)) : ball === "down" ? 1 : 0, e = u * u * (3 - 2 * u);   // `"ball": "drop"`: baja por el mástil
+      o.position.y = (o.userData.y0 as number) + ((o.userData.y1 as number) - (o.userData.y0 as number)) * e; });
     if (hero && w1) {
       // mirada viva (19-12-2026): al otro personaje, a lo que cae del cielo
       if (!hero.glance) { if (drop) hero = { ...hero, glance: "up" }; else if (w2 && person2) hero = { ...hero, glance: w2.X > w1.X ? "right" : "left" }; }
@@ -4817,6 +4852,10 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       if (ride && !insert) { const c = Math.min(1, bt / 0.5); e3.root.position.y += ride.lift * (ride.climb ? c * c * (3 - 2 * c) : 1); }
       if (crowd && !insert) { crowd.update(true, w1.X, w1.Z, moving ? (hero.heading ?? 0) : 0, t, crowdT ?? bt, w2 ? [{ x: w2.X, z: w2.Z }] : [], !!drop || !!hero.take || ["fall", "scream", "panic", "punch", "throw"].includes(String(hero.pose)) ? bt : -1); e3.root.position.y += crowd.lift * Math.min(1, (crowdT ?? bt) / 0.4); }
       if (costumes && !insert) e3.root.position.y += costumes.lift(hero.take, hero.bt);   // globos: se lo llevan hacia arriba
+      const fly = !insert ? hero.fly : undefined;   // vuela con los sopladores (22-12-2026)
+      if (fly) e3.root.position.y += flyLift(fly, hero.bt, t);
+      { const [tz, tx] = flyTilt(fly, hero.bt, t); e3.root.rotation.z = tz; e3.root.rotation.x = tx; }
+      jets?.update(!!fly, fly, hero.bt, t);
       ride?.update(!insert, w1.X, w1.Z, moving ? (hero.heading ?? 0) : (posed.turn ?? 0), hero.dist ?? t * (moving ? 3 : 0));
       stepDust.update(!insert && !ride && moving, w1.X, w1.Z, hero.heading ?? Math.PI / 2, hero.pose === "run", t);
       speed?.update(!insert && !ride && hero.pose === "run", w1.X, w1.Z, hero.heading ?? Math.PI / 2, hero.bt, t);
@@ -4825,7 +4864,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       smashObj?.update(!insert, w1.X + (hero.fx > 0.5 ? -0.85 : 0.85), w1.Z - 0.1, bt);
       if (tvObj) { tvObj.visible = !insert; tvObj.position.set(w1.X + (hero.fx > 0.5 ? -1.1 : 1.1) * (smashObj ? -1 : 1), 0, w1.Z - 0.4); tvObj.rotation.y = (hero.fx > 0.5 ? 1 : -1) * (smashObj ? -0.35 : 0.35); }
       takePass(e3.root, hero.take, hero.bt, t);   // reacciones extremas y aplastado
-      hatPass(e3.root, insert ? undefined : hero.hat, hero.bt);   // sombrero o gafas
+      hatPass(e3.root, insert ? undefined : hero.hat ?? (hero.outfit?.kind === "armor" ? "armor" : undefined), hero.bt);   // con la armadura, su casco de caja   // sombrero o gafas
       const hw = headWorld(e3.root);
       dizzy.update(!insert && dizzyOn(String(hero.pose), hero.take, hero.bt), hw, t);
       ema.update(insert ? undefined : String(hero.mood), hw, hero.bt, hero.fx > 0.5 ? -1 : 1);

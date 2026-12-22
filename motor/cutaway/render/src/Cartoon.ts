@@ -601,7 +601,7 @@ export function buildStepDust(scene: THREE.Scene) {
 
 /** Sombreros y gafas (campo `hat` de la mascota, 19-12-2026): cowboy, chef, party, helmet (casco de astronauta), grad (birrete),
  *  sunglasses. Van pegados a la cabeza (siguen cada gesto); salvo las gafas, sustituyen a la gorra mientras duran. */
-export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa"] as const;
+export const HATS = ["cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor"] as const;
 export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: number) {
   const head = memo(root, "head", () => { let h: THREE.Object3D | null = null; root.traverse((o) => { if (!h && o.userData.head) h = o; }); return h as THREE.Object3D | null; });
   if (!head) return;
@@ -632,6 +632,18 @@ export function hatPass(root: THREE.Object3D, hat: string | undefined, bt: numbe
       const brim = new THREE.Mesh(new THREE.TorusGeometry(0.4 * R, 0.1 * R, 10, 26), w); brim.rotation.x = Math.PI / 2; g.add(brim);
       const cone = new THREE.Mesh(new THREE.ConeGeometry(0.4 * R, 1.0 * R, 22), red); cone.position.set(0.12 * R, 0.42 * R, -0.05 * R); cone.rotation.z = -0.5; g.add(cone);
       const pom = ball(0.14 * R, w); pom.position.set(0.55 * R, 0.72 * R, -0.08 * R); g.add(pom); out.santa = g; }
+    { const g = mk(); g.position.y = c.y; const cb = toon(0xc49a62), tp = toon(0xa8adb5);   // casco de la armadura casera (22-12-2026): caja con la cara al aire
+      const X = 1.08 * R, Y0 = -0.62 * R, Y1 = 1.0 * R, Z0 = -1.02 * R, Z1 = 1.04 * R, th = 0.05 * R, hy = Y1 - Y0, dz = Z1 - Z0;
+      const box = (w: number, h: number, d: number, x: number, y: number, z: number, m = cb) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); g.add(b); return b; };
+      box(2 * X, th, dz, 0, Y1, (Z0 + Z1) / 2); box(2 * X, hy, th, 0, (Y0 + Y1) / 2, Z0);   // techo y espalda
+      [-1, 1].forEach((sd) => box(th, hy, dz, sd * X, (Y0 + Y1) / 2, (Z0 + Z1) / 2));   // lados
+      box(2 * X, 0.3 * R, th, 0, Y1 - 0.15 * R, Z1);   // visera de cartón (la frente; la cara queda al aire)
+      [-1, 1].forEach((sd) => box(0.16 * R, hy * 0.75, th, sd * (X - 0.08 * R), Y0 + hy * 0.375, Z1));   // marcos de los lados
+      box(2 * X + 0.02 * R, 0.16 * R, 0.16 * R, 0, Y1 - 0.05 * R, Z1 - 0.02 * R, tp); box(0.16 * R, th * 1.4, dz + 0.02 * R, 0, Y1 + 0.01 * R, (Z0 + Z1) / 2, tp);   // cinta americana
+      const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.012 * R, 0.012 * R, 0.7 * R, 6), toon(0x8a8e96)); ant.position.set(0.55 * R, Y1 + 0.35 * R, -0.3 * R); ant.rotation.z = -0.2; g.add(ant);   // antena de percha
+      const tipB = ball(0.07 * R, toon(0x3ad06a)); tipB.position.set(0.62 * R, Y1 + 0.69 * R, -0.3 * R); g.add(tipB);
+      const lamp = new THREE.Mesh(new THREE.CylinderGeometry(0.1 * R, 0.08 * R, 0.4 * R, 12), toon(0x2a2a30)); lamp.rotation.x = Math.PI / 2; lamp.position.set(-X - 0.1 * R, 0.55 * R, 0.4 * R); g.add(lamp);   // linterna pegada con cinta
+      box(0.06 * R, 0.24 * R, 0.24 * R, -X - 0.03 * R, 0.55 * R, 0.4 * R, tp); out.armor = g; }
     return out;
   });
   if (cap) cap.visible = !hat || hat === "sunglasses";

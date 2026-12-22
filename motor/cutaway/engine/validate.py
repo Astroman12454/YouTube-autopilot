@@ -1108,7 +1108,8 @@ POSES_3D = ("stand", "talk", "point", "think", "shrug", "jump", "fall", "dance",
             "recoil", "plead", "look", "walk", "run", "sit", "stand_up", "drink", "open_door", "kneel", "flex", "scream", "salute", "stretch",
             "hang", "hide", "bow", "kiss", "sneak", "spin", "lie", "shiver", "punch", "hug", "phone", "cover", "clap", "give", "grab", "write",
             "pull", "eat", "thumbs_up", "throw", "laugh", "clench")
-PANTS = ("soiling", "soiled")   # pantalón manchado (21-12-2026): crece en el beat / ya está
+PANTS = ("soiling", "soiled")
+FLY = ("up", "hover", "launch", "land", "sputter", "crash")   # = Flight.FLY (22-12-2026): vuela con los sopladores de la armadura casera   # pantalón manchado (21-12-2026): crece en el beat / ya está
 GAITS = ("waddle",)   # andar de pato con pose walk (21-12-2026)
 HUMOR_TR = ("cut", "auto", "whippan", "punch", "spin", "swipe", "glitch", "iris", "smash", "blink", "whipv", "star")   # transiciones del humor (19-12-2026)
 _KIT_INDOOR: dict[str, bool] | None = None
@@ -1138,7 +1139,7 @@ GLANCES = ("left", "right", "up", "down", "cam")
 TAKES = ("eyes_pop", "jaw_drop", "steam", "heart_eyes", "money_eyes", "flat", "soul", "bighead", "frozen", "burnt", "float", "angel", "devil", "tiny")
 FX = ("fireworks", "boom", "zap", "hearts", "notes", "zzz", "cash", "clones", "stink")   # stink: peste con moscas (21-12-2026)   # fireworks/boom/zap + Cartoon.STREAMS
 LINES = ("speed", "focus")
-HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa")   # = Cartoon.HATS   # = Cartoon.TAKES
+HATS = ("cowboy", "chef", "party", "helmet", "grad", "sunglasses", "santa", "armor")   # = Cartoon.HATS   # = Cartoon.TAKES
 RIDES = ("cart", "scooter", "bumper", "golf", "truck", "bar", "table")   # = Cartoon.RIDES
 SMASHES = ("vase", "tv", "cake", "plate")   # = Cartoon.SMASHES
 
@@ -1219,6 +1220,8 @@ def _look_rules(ep: dict, errs: list[str]) -> None:
                 errs.append(f"{where}: lines «{b['lines']}» no existe (hay: speed, focus), solo 3D")
             if b.get("spotlight") is not None and (not isinstance(b["spotlight"], bool) or not in3d):
                 errs.append(f"{where}: spotlight es true/false, solo 3D")
+            if b.get("ball") is not None and (b["ball"] not in ("drop", "down") or "nyeroof" not in str(b.get("bg") or v.get("bg") or "")):
+                errs.append(f"{where}: ball = drop|down (la bola de Nochevieja baja por el mástil), solo en toon_nyeroof")
             if b.get("grade") is not None and b["grade"] not in LOOK_GRADES:
                 errs.append(f"{where}: grade «{b['grade']}» no existe (hay: {', '.join(LOOK_GRADES)})")
             gs = b.get("graphic") if isinstance(b.get("graphic"), list) else [b.get("graphic")]
@@ -1231,6 +1234,9 @@ def _look_rules(ep: dict, errs: list[str]) -> None:
                     errs.append(f"{where}: ride «{g['ride']}» no existe o no es 3D (hay: {', '.join(RIDES)})")
                 if g.get("pants") is not None and (g["pants"] not in PANTS or not in3d or g.get("who", "earl") not in ("earl", "rocco", "main")):
                     errs.append(f"{where}: pants «{g['pants']}»: solo {', '.join(PANTS)}, en 3D y en el protagonista")
+                if g.get("fly") is not None and (g["fly"] not in FLY or not in3d or g.get("who", "earl") not in ("earl", "rocco", "main")
+                                                 or not isinstance(g.get("outfit"), dict) or g["outfit"].get("kind") != "armor"):
+                    errs.append(f"{where}: fly «{g['fly']}»: {', '.join(FLY)}, en 3D, en el protagonista y con \"outfit\": {{\"kind\": \"armor\"}} (vuela con sus sopladores)")
                 if g.get("gait") is not None and (g["gait"] not in GAITS or g.get("pose") != "walk"):
                     errs.append(f"{where}: gait «{g['gait']}»: solo {', '.join(GAITS)} y con pose walk")
                 if g.get("hat") is not None and g["hat"] not in HATS:
@@ -1396,6 +1402,12 @@ def _outfit_rules(ep: dict, errs: list[str]) -> None:
                     continue
                 if isinstance(o, dict) and o.get("kind") == "hero_plus" and not _channel().get("humor", {}).get("hero_plus_approved"):
                     errs.append(f"escena {s.get('id')}: outfit hero_plus (traje de héroe grande): falta que Luis apruebe su aspecto (channel.json → humor.hero_plus_approved)")
+                    continue
+                if isinstance(o, dict) and o.get("kind") == "armor":   # armadura casera (22-12-2026): caja, cinta y sopladores; original, nada de Iron Man
+                    if set(o) != {"kind"}:
+                        errs.append(f"escena {s.get('id')}: outfit armor no lleva colores ni número: {{\"kind\": \"armor\"}}")
+                    elif m.get("who") not in (None, "earl", "rocco", "main"):
+                        errs.append(f"escena {s.get('id')}: la armadura casera solo la lleva el protagonista")
                     continue
                 if isinstance(o, dict) and o.get("kind") in ("hero", "hero_plus"):   # héroe de videojuego inventado (19-12-2026): capa y cinta
                     if set(o) - {"kind", "c1", "c2"} or any(not _re.fullmatch(r"#[0-9a-fA-F]{6}", str(o.get(c, "#000000"))) for c in ("c1", "c2")):
