@@ -1,0 +1,13 @@
+{"ts": "2026-12-22T12:22:31", "event": "episode_valid", "episode": "2026-12-22-hotdog-contest-01-en", "scenes": 6, "words": 69}
+{"ts": "2026-12-22T12:22:31", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-22T12:22:39", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-22T12:22:39", "event": "voice_pauses", "before_s": 25.01, "after_s": 23.11, "removed_s": 1.9, "longest_gap_s": 0.4}
+{"ts": "2026-12-22T12:22:39", "event": "voice_paced", "raw_s": 25.01, "tight_s": 23.11, "tempo": 1.0, "wps": 2.99}
+{"ts": "2026-12-22T12:22:46", "event": "subtitles_forced", "match": 1.0, "words": 69}
+{"ts": "2026-12-22T12:22:46", "event": "voice_acted", "duration_s": 23.37}
+{"ts": "2026-12-22T12:22:46", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-22T12:22:46", "event": "timeline", "method": "forced", "duration_s": 24.33, "cuts": [3.43, 7.47, 11.97, 16.23, 19.3]}
+{"ts": "2026-12-22T12:22:47", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-22T12:22:47", "event": "payoff", "at": [16.23]}
+{"ts": "2026-12-22T12:48:49", "event": "render_done", "seconds": 1562.0}
+{"ts": "2026-12-22T12:49:56", "event": "qa", "passed": false, "problems": ["movimiento: tramo quieto más largo s = 0.97 (objetivo <= 0.9)"], "warnings": [], "motion": {"any_moving_pct": 71.7, "local_moving_pct": 71.2, "dead_pct": 28.3, "longest_dead_s": 0.97, "moving_area_pct": 9.3, "composition_change_s": 2.02, "hard_cuts": 1}, "duration_s": 24.33, "lufs": -14.2, "size_mb": 27.4}
