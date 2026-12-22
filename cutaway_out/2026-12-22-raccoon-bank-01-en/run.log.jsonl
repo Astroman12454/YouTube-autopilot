@@ -1,0 +1,13 @@
+{"ts": "2026-12-22T12:57:44", "event": "episode_valid", "episode": "2026-12-22-raccoon-bank-01-en", "scenes": 7, "words": 82}
+{"ts": "2026-12-22T12:57:44", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-22T12:57:54", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-22T12:57:54", "event": "voice_pauses", "before_s": 29.12, "after_s": 26.41, "removed_s": 2.71, "longest_gap_s": 0.41}
+{"ts": "2026-12-22T12:57:55", "event": "voice_paced", "raw_s": 29.12, "tight_s": 26.41, "tempo": 1.0, "wps": 3.1}
+{"ts": "2026-12-22T12:58:04", "event": "subtitles_forced", "match": 1.0, "words": 82}
+{"ts": "2026-12-22T12:58:04", "event": "voice_acted", "duration_s": 26.69}
+{"ts": "2026-12-22T12:58:04", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-22T12:58:04", "event": "timeline", "method": "forced", "duration_s": 27.67, "cuts": [2.67, 7.27, 11.87, 16.1, 19.77, 22.97]}
+{"ts": "2026-12-22T12:58:05", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-22T12:58:05", "event": "payoff", "at": [19.77]}
+{"ts": "2026-12-22T13:34:17", "event": "render_done", "seconds": 2171.6}
+{"ts": "2026-12-22T13:35:40", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 85.5, "local_moving_pct": 85.5, "dead_pct": 14.5, "longest_dead_s": 0.2, "moving_area_pct": 12.0, "composition_change_s": 2.3, "hard_cuts": 1}, "duration_s": 27.67, "lufs": -14.0, "size_mb": 20.8}

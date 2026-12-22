@@ -1,0 +1,74 @@
+{
+  "episode_id": "2026-12-22-raccoon-bank-01-en",
+  "title": "I Opened A Bank Account With A Taco",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 27.67,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 2.67
+    },
+    {
+      "id": "s2",
+      "start_s": 2.67,
+      "seconds": 4.6
+    },
+    {
+      "id": "s3",
+      "start_s": 7.27,
+      "seconds": 4.6
+    },
+    {
+      "id": "s4",
+      "start_s": 11.87,
+      "seconds": 4.23
+    },
+    {
+      "id": "s5",
+      "start_s": 16.1,
+      "seconds": 3.67
+    },
+    {
+      "id": "s6",
+      "start_s": 19.77,
+      "seconds": 3.2
+    },
+    {
+      "id": "s7",
+      "start_s": 22.97,
+      "seconds": 4.7
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {},
+  "synthetic_media": true,
+  "cover_s": 18.47,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [],
+    "motion": {
+      "any_moving_pct": 85.5,
+      "local_moving_pct": 85.5,
+      "dead_pct": 14.5,
+      "longest_dead_s": 0.2,
+      "moving_area_pct": 12.0,
+      "composition_change_s": 2.3,
+      "hard_cuts": 1
+    },
+    "duration_s": 27.67,
+    "lufs": -14.0,
+    "size_mb": 20.8
+  },
+  "audio_sync": {
+    "cuts": 6,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 48
+  }
+}
