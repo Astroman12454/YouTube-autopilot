@@ -1,0 +1,20 @@
+{
+  "episode_id": "2026-12-22-doorbell-famous-01-en",
+  "mode": "later",
+  "posts": {
+    "instagram": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2a6994f8057d7efacd4190",
+      "cover_s": 9.97
+    },
+    "tiktok": {
+      "ok": true,
+      "via": "buffer",
+      "post_id": "6b2a6995f8057d7efacd41bc",
+      "cover_s": 9.97
+    }
+  },
+  "due_at": "2026-12-22T13:58:10.000Z",
+  "video_url": "https://res.cloudinary.com/vlekljo9/video/upload/v1797941650/mayday/episodes/2026-12-22-doorbell-famous-01-en/886e898ffb8cb2efc8cd.mp4"
+}
