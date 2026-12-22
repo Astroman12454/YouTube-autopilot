@@ -1,0 +1,11 @@
+{"ts": "2026-12-22T19:26:00", "event": "episode_valid", "episode": "2026-12-22-mattress-back-01-en", "scenes": 5, "words": 57}
+{"ts": "2026-12-22T19:26:00", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-22T19:26:07", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-22T19:26:07", "event": "voice_pauses", "before_s": 18.52, "after_s": 17.94, "removed_s": 0.58, "longest_gap_s": 0.43}
+{"ts": "2026-12-22T19:26:07", "event": "voice_paced", "raw_s": 18.52, "tight_s": 17.94, "tempo": 1.0, "wps": 3.18}
+{"ts": "2026-12-22T19:26:12", "event": "subtitles_forced", "match": 1.0, "words": 57}
+{"ts": "2026-12-22T19:26:12", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-22T19:26:12", "event": "timeline", "method": "forced", "duration_s": 19.53, "cuts": [6.73, 10.03, 12.57, 15.67]}
+{"ts": "2026-12-22T19:26:13", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-22T19:41:54", "event": "render_done", "seconds": 941.5}
+{"ts": "2026-12-22T19:42:51", "event": "qa", "passed": true, "problems": [], "warnings": ["movimiento: fotogramas con movimiento % = 57.9 (objetivo >= 60)", "movimiento: fotogramas muertos % = 42.1 (objetivo <= 40)"], "motion": {"any_moving_pct": 57.9, "local_moving_pct": 56.8, "dead_pct": 42.1, "longest_dead_s": 0.6, "moving_area_pct": 8.7, "composition_change_s": 2.44, "hard_cuts": 0}, "duration_s": 19.53, "lufs": -14.1, "size_mb": 15.3}

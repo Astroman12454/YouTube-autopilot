@@ -1,0 +1,73 @@
+{
+  "episode_id": "2026-12-22-mattress-back-01-en",
+  "title": "POV: You Accidentally Buy A Mattress Store",
+  "part": 1,
+  "brand": "ORYNAX",
+  "voice_engine": "gemini-3.8-flash-tts",
+  "alignment": "forced",
+  "alignment_match": 1.0,
+  "duration_s": 19.53,
+  "scenes": [
+    {
+      "id": "s1",
+      "start_s": 0.0,
+      "seconds": 6.73
+    },
+    {
+      "id": "s2",
+      "start_s": 6.73,
+      "seconds": 3.3
+    },
+    {
+      "id": "s3",
+      "start_s": 10.03,
+      "seconds": 2.53
+    },
+    {
+      "id": "s4",
+      "start_s": 12.57,
+      "seconds": 3.1
+    },
+    {
+      "id": "s5",
+      "start_s": 15.67,
+      "seconds": 3.87
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "metadata": {
+    "youtube_title": "POV: You Accidentally Buy A Mattress Store",
+    "hashtags": [
+      "#Comedy",
+      "#Animation"
+    ]
+  },
+  "synthetic_media": true,
+  "cover_s": 8.4,
+  "qa": {
+    "passed": true,
+    "problems": [],
+    "warnings": [
+      "movimiento: fotogramas con movimiento % = 57.9 (objetivo >= 60)",
+      "movimiento: fotogramas muertos % = 42.1 (objetivo <= 40)"
+    ],
+    "motion": {
+      "any_moving_pct": 57.9,
+      "local_moving_pct": 56.8,
+      "dead_pct": 42.1,
+      "longest_dead_s": 0.6,
+      "moving_area_pct": 8.7,
+      "composition_change_s": 2.44,
+      "hard_cuts": 0
+    },
+    "duration_s": 19.53,
+    "lufs": -14.1,
+    "size_mb": 15.3
+  },
+  "audio_sync": {
+    "cuts": 4,
+    "on_beat_pct": 100.0,
+    "median_offset_ms": 51
+  }
+}
