@@ -1381,15 +1381,15 @@
      "youtube": "6b2ab857ebb2a1830b5ba157"
     }
    }
+  },
+  {
+   "id": "2026-12-22-mattress-back-01-en",
+   "pillar": "comedy",
+   "style": "infographic",
+   "status": "queued",
+   "slot": "23:00",
+   "title": "POV: You Accidentally Buy A Mattress Store",
+   "note": "Producción Claude 23:00"
   }
- ],
- "2026-12-22-mattress-back-01-en": {
-  "id": "2026-12-22-mattress-back-01-en",
-  "pillar": "comedy",
-  "style": "infographic",
-  "status": "queued",
-  "slot": "23:00",
-  "title": "POV: You Accidentally Buy A Mattress Store",
-  "note": "Producción Claude 23:00"
- }
+ ]
 }
