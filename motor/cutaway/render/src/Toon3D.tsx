@@ -4046,16 +4046,17 @@ export const crowdMaker = (scene: THREE.Scene, kind: string, act = "") => (i: nu
   const MOOD: Record<string, string> = { eat: "happy", toast: "happy", book: "bored", dumbbell: "angry", raise_hand: "happy", laptop: "bored", notes: "confused", coffee: "bored", phone: "bored", papers: "confused", cup: "happy", hotdog: "happy", popcorn: "happy", sign: "happy", foam: "happy", flag: "happy", film: "smug" };
   const pose = (p: Person3D, t0: number, open: number, X: number, Z: number) => {
     const t = t0 * spd + ph, seated = p.pose === "sit";
-    const base = role in BASE ? (seated && BASE[role] === "stand" ? "sit" : BASE[role]) : role && role !== "stand" && !seated ? role : p.pose;
+    const jumpy = p.pose === "recoil";   // se sobresalta con lo gordo que le pasa a él (lo decide Crowd3D)
+    const base = jumpy ? "recoil" : role in BASE ? (seated && BASE[role] === "stand" ? "sit" : BASE[role]) : role && role !== "stand" && !seated ? role : p.pose;
     const bt = p.bt;
     const busy = role in BASE && !/dance|laugh|drop/.test(role);   // con algo en las manos: de cara, apenas girado hacia él (si no, se ve la espalda y no el objeto)
-    m.pose({ ...p, pose: base, mood: MOOD[role] ?? p.mood, fx: seed, turn: busy && !p.fixed ? (p.turn || 0) * 0.3 : p.turn }, t, open, X, Z);
+    m.pose({ ...p, pose: base, mood: jumpy ? p.mood : MOOD[role] ?? p.mood, fx: seed, turn: busy && !p.fixed ? (p.turn || 0) * 0.3 : p.turn }, t, open, X, Z);
     head.rotation.x = 0;
     if (laptop) { laptop.visible = true; laptop.position.set(0, seated ? (p.fixed ? 0.8 : 0.62) : 0.95, seated && p.fixed ? 0.4 : 0.28); }   // en la reunión, encima de la mesa
     if (sign) sign.position.y = 0.05 * Math.sin(t * 5);
     const up = (A: { sh: THREE.Object3D; el: THREE.Object3D }, s: number, sh: number, el: number, z = 0.12) => { A.sh.rotation.set(sh, 0, z * s); A.el.rotation.set(el, 0, 0); };
     const sipU = (() => { const u = (t * 0.27) % 1; return u < 0.18 ? Math.sin((u / 0.18) * Math.PI) : 0; })();   // de vez en cuando un sorbo
-    switch (role) {
+    switch (jumpy ? "" : role) {
       case "laptop": up(LA, -1, -0.85, -0.6 + 0.1 * Math.sin(t * 13), 0.1); up(RA, 1, -0.85, -0.6 + 0.1 * Math.sin(t * 13 + 1.7), 0.1); head.rotation.x = 0.3; break;   // teclea mirando la pantalla
       case "notes": up(LA, -1, -0.75, -1.0); up(RA, 1, -0.9, -1.05 + 0.08 * Math.sin(t * 16), 0.05 + 0.05 * Math.sin(t * 9)); head.rotation.x = 0.35; break;   // escribe en la libreta
       case "papers": up(LA, -1, -0.9, -0.9, 0.05); up(RA, 1, -0.9, -0.9, 0.05); head.rotation.x = 0.3; break;
@@ -4543,10 +4544,10 @@ function buildDrop(k: Kit, kind: string, X: number, Z: number, seed: number) {
   return { g, step };
 }
 export const ON_TWOS = true;
-type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string; fx?: string; spotlight?: boolean; crowd?: string };
+type Toon3DProps = { name: string; t: number; opacity?: number; size?: number; person?: Person3D | null; person2?: Person3D | null; shot?: number; insert?: string; move?: string; bt?: number; bd?: number; extras?: string[]; weather?: string; tod?: string; lights?: string; burst?: { kind: Burst; bt: number; seed: number }; who2?: string; drop?: { kind: string; bt: number; seed: number }; door?: string; stage?: { spec: string; bt: number; bd: number; partner?: string }; egg?: { kind: string; seed: number }; grade?: string; smash?: string; tv?: string; fx?: string; spotlight?: boolean; crowd?: string; crowdT?: number };
 // Rapier (física 3D, rapier3d.ts) se carga antes de construir ningún escenario: así un escenario puede usar physicsDrop().
 export const Toon3D: React.FC<Toon3DProps> = (p) => (usePhysics() ? <Toon3DInner {...p} /> : null);
-const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, crowd: crowdSpec, spotlight }) => {
+const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, person, person2, shot = 0, insert, move: move0, bt = 0, bd = 2, extras, burst, who2, drop, weather, tod, lights, door, stage, egg, grade, smash, tv, fx: fxKind, crowd: crowdSpec, crowdT, spotlight }) => {
   // con los dos personajes en plano, girar alrededor (orbit/spin) pone a uno detrás del otro: se cambia por un travelling lateral
   const move = person && person2 && (move0 === "orbit" || move0 === "spin") ? "track" : move0;
   const fastSweep = cutFix() && move === "whip" && bt < SWEEP;
@@ -4810,7 +4811,7 @@ const Toon3DInner: React.FC<Toon3DProps> = ({ name, t: tRaw, opacity = 1, size, 
       const posed = crowd?.act === "lift" && !insert ? { ...posed0, pose: "lie" } : posed0;   // en volandas: tumbado sobre las manos de la gente
       e3.pose(posed, t, mouth, w1.X, w1.Z); pivot = new THREE.Vector3(w1.X, 1.0, w1.Z);
       if (ride && !insert) { const c = Math.min(1, bt / 0.5); e3.root.position.y += ride.lift * (ride.climb ? c * c * (3 - 2 * c) : 1); }
-      if (crowd && !insert) { crowd.update(true, w1.X, w1.Z, moving ? (hero.heading ?? 0) : 0, t, bt, w2 ? [{ x: w2.X, z: w2.Z }] : []); e3.root.position.y += crowd.lift * Math.min(1, bt / 0.4); }
+      if (crowd && !insert) { crowd.update(true, w1.X, w1.Z, moving ? (hero.heading ?? 0) : 0, t, crowdT ?? bt, w2 ? [{ x: w2.X, z: w2.Z }] : [], !!drop || !!hero.take || ["fall", "scream", "panic", "punch", "throw"].includes(String(hero.pose)) ? bt : -1); e3.root.position.y += crowd.lift * Math.min(1, (crowdT ?? bt) / 0.4); }
       if (costumes && !insert) e3.root.position.y += costumes.lift(hero.take, hero.bt);   // globos: se lo llevan hacia arriba
       ride?.update(!insert, w1.X, w1.Z, moving ? (hero.heading ?? 0) : (posed.turn ?? 0), hero.dist ?? t * (moving ? 3 : 0));
       stepDust.update(!insert && !ride && moving, w1.X, w1.Z, hero.heading ?? Math.PI / 2, hero.pose === "run", t);

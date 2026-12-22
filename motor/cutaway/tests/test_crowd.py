@@ -105,3 +105,14 @@ def test_more_places_and_lineup_room():
     assert any("toon_lineup" in e for e in _errs(ep))
     ep = _ep("They line you up.", beat_extra={"crowd": "lineup"}, bg="toon_lineup")
     assert not any("toon_lineup" in e for e in _errs(ep))
+
+
+def test_crowd_stays_between_beats_and_flinches():
+    """22-12-2026: el grupo no vuelve a aparecer con rebote en cada beat (si está desde el principio de la escena, ya estaba allí) y se
+    sobresalta con lo gordo que le pasa a él."""
+    info = (SRC / "InfoScene.tsx").read_text(encoding="utf-8")
+    t3 = (SRC / "Toon3D.tsx").read_text(encoding="utf-8")
+    ts = (SRC / "Crowd3D.ts").read_text(encoding="utf-8")
+    assert "crowdT={crowdT}" in info and "st[j].at <= 0.001 ? 99" in info
+    assert "crowdT ?? bt" in t3
+    assert "jumpy ? \"recoil\"" in ts and "const jumpy = p.pose === \"recoil\"" in t3
