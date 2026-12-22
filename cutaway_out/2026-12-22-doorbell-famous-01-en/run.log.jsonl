@@ -1,0 +1,13 @@
+{"ts": "2026-12-22T11:39:35", "event": "episode_valid", "episode": "2026-12-22-doorbell-famous-01-en", "scenes": 6, "words": 72}
+{"ts": "2026-12-22T11:39:35", "event": "voice_models_list_error", "error": "No module named 'video_engine.diagnose'"}
+{"ts": "2026-12-22T11:39:44", "event": "voice_done", "engine": "gemini-3.8-flash-tts"}
+{"ts": "2026-12-22T11:39:44", "event": "voice_pauses", "before_s": 28.28, "after_s": 25.81, "removed_s": 2.47, "longest_gap_s": 0.46}
+{"ts": "2026-12-22T11:39:44", "event": "voice_paced", "raw_s": 28.28, "tight_s": 25.81, "tempo": 1.022, "wps": 2.85}
+{"ts": "2026-12-22T11:39:50", "event": "subtitles_forced", "match": 1.0, "words": 72}
+{"ts": "2026-12-22T11:39:50", "event": "voice_acted", "duration_s": 25.55}
+{"ts": "2026-12-22T11:39:50", "event": "photos", "available": 0, "requested": 0}
+{"ts": "2026-12-22T11:39:50", "event": "timeline", "method": "forced", "duration_s": 27.03, "cuts": [4.23, 8.23, 12.67, 18.33, 22.53]}
+{"ts": "2026-12-22T11:39:51", "event": "sfx_done", "cam_sfx": false, "punch_sfx": false}
+{"ts": "2026-12-22T11:39:51", "event": "payoff", "at": [18.33]}
+{"ts": "2026-12-22T12:11:46", "event": "render_done", "seconds": 1914.9}
+{"ts": "2026-12-22T12:13:08", "event": "qa", "passed": true, "problems": [], "warnings": [], "motion": {"any_moving_pct": 75.2, "local_moving_pct": 75.2, "dead_pct": 24.8, "longest_dead_s": 0.57, "moving_area_pct": 12.1, "composition_change_s": 1.93, "hard_cuts": 7}, "duration_s": 27.03, "lufs": -14.1, "size_mb": 21.9}
