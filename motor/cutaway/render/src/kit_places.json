@@ -9461,50 +9461,40 @@
   },
   {
    "name": "pickleball",
-   "desc": "neighborhood pickleball courts: blue court, net, seniors waiting their turn, fence",
+   "desc": "neighborhood pickleball club: two regulation blue courts with orange kitchens, white lines and nets, seniors waiting their turn, benches, ball basket, fence",
    "indoor": false,
    "bare": true,
    "ground": "#7cc95a",
-   "floor": "#3a6ac0",
+   "floor": "#2f8f5f",
    "props": [
     [
-     "court_lines",
+     "pickleball_court",
      0,
-     -2,
+     -1.6,
      0,
-     {
-      "w": 7,
-      "d": 7,
-      "circle": false
-     }
+     {}
     ],
     [
-     "net",
+     "pickleball_court",
+     -11.6,
+     -1.6,
      0,
-     -5.5,
-     0,
-     {
-      "w": 7
-     }
+     {}
     ],
     [
-     "court_lines",
+     "pickleball_court",
+     11.6,
+     -1.6,
      0,
-     -9,
-     0,
-     {
-      "w": 7,
-      "d": 0,
-      "circle": false
-     }
+     {}
     ],
     [
      "fans",
      0,
-     -12,
+     -10.6,
      0,
      {
-      "w": 6,
+      "w": 9,
       "r": 1,
       "anim": "idle",
       "colors": [
@@ -9517,29 +9507,111 @@
     ],
     [
      "park_bench",
-     -6,
-     -6,
-     1.2
+     -4.7,
+     -3.6,
+     1.5708
     ],
     [
-     "fence",
-     -6,
-     -15,
-     0,
+     "park_bench",
+     4.7,
+     -3.6,
+     -1.5708
+    ],
+    [
+     "figure",
+     -4.7,
+     -5.6,
+     1.2,
      {
-      "w": 12
+      "c": "#ff7ab4",
+      "style": "bun",
+      "hairC": "#e8e8e8",
+      "dress": true
+     }
+    ],
+    [
+     "figure",
+     4.8,
+     -5.8,
+     -1.2,
+     {
+      "c": "#ffd23a",
+      "hairC": "#d8d8dc",
+      "glasses": true
+     }
+    ],
+    [
+     "paddle_rack",
+     4.5,
+     -0.4,
+     0
+    ],
+    [
+     "cooler",
+     -4.6,
+     -0.6,
+     0
+    ],
+    [
+     "score_sign",
+     -5.6,
+     -8.6,
+     0.3,
+     {
+      "text": [
+       "COURT 3",
+       "SENIORS"
+      ]
      }
     ],
     [
      "fence",
-     6,
      -15,
+     -12.5,
      0,
      {
-      "w": 12
+      "w": 10
      }
+    ],
+    [
+     "fence",
+     -5,
+     -12.5,
+     0,
+     {
+      "w": 10
+     }
+    ],
+    [
+     "fence",
+     5,
+     -12.5,
+     0,
+     {
+      "w": 10
+     }
+    ],
+    [
+     "tree",
+     -9,
+     -15,
+     0
+    ],
+    [
+     "tree",
+     8,
+     -15.5,
+     0
+    ],
+    [
+     "tree",
+     0,
+     -16,
+     0
     ]
-   ]
+   ],
+   "fore": false,
+   "dress": false
   },
   {
    "name": "streamer",

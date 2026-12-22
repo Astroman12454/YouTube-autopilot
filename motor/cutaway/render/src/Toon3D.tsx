@@ -551,7 +551,7 @@ function completeRoom(k: Kit, r: RoomDef) {
     for (let z = r.z0 + 1.6, i = 0; z < r.z1 - 1.2; z += 2.6, i++) {
       if (neon) { const n = k.box(0.03, 0.06, 1.8, [0xff4ab4, 0x3ad0ff, 0xffd23a][i % 3], x, 2.6 + 0.4 * (i % 2), z, 0.005); n.material = T([0xff4ab4, 0x3ad0ff, 0xffd23a][i % 3], 0.95); continue; }
       const f = k.group(x, 1.85, z); f.rotation.y = ry; k.box(0.75, 0.55, 0.04, 0x5a3a24, 0, 0, 0, 0.01, f);
-      const pc = label(k, [""], 0.65, 0.45, ["#8ac0e0", "#f2c84a", "#e88a6a", "#9ad08a"][i % 4], "#000", 0, 0, 0); pc.removeFromParent(); pc.position.set(0, 0, 0.025); f.add(pc); if (has("clay_depth")) paintPlate(pc, ["#8ac0e0", "#f2c84a", "#e88a6a", "#9ad08a"][i % 4], i * 2 + (sgn > 0 ? 1 : 0) + (toonBaseOf(k)?.length ?? 0));
+      const pc = label(k, [""], 0.65, 0.45, ["#8ac0e0", "#f2c84a", "#e88a6a", "#9ad08a"][i % 4], "#000", 0, 0, 0); pc.removeFromParent(); pc.position.set(0, 0, 0.025); f.add(pc); if (has("clay_depth")) paintPlate(pc, ["#8ac0e0", "#f2c84a", "#e88a6a", "#9ad08a"][i % 4], i * 2 + (sgn > 0 ? 1 : 0) + (toonBaseOf(k)?.length ?? 0), String(toonBaseOf(k) ?? ""));
       k.ball(0.12, [0x3f8a3a, 0xd6262e, 0x2a6ad6, 0xffffff][(i + 1) % 4], 0, -0.06, 0.03, f).scale.set(2.2, 0.6, 0.1);
       if (i % 2) { const sc = k.group(x, 2.5, z + 1.3); sc.rotation.y = ry; k.box(0.12, 0.2, 0.08, 0x8a6a3a, 0, 0, 0.04, 0.01, sc); k.ball(0.08, 0xfff2b0, 0, 0.12, 0.1, sc).material = T(0xfff2b0, 0.9); }
     }

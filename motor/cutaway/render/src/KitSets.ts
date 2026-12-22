@@ -32,7 +32,7 @@ export type KitPlace = {
   finish?: RoomFinish | "plain";
   wall?: string; side?: string; ceil?: string; floor?: string; floorTex?: [string, string, string]; ground?: string;
   sky?: [string, string]; horizon?: string; light?: [string, string, string, number]; windows?: boolean; ceilH?: number;
-  sign?: [string, string, string]; signY?: number; signX?: number; bare?: boolean; props: [string, number, number, number?, O?][];
+  sign?: [string, string, string]; signY?: number; signX?: number; bare?: boolean; fore?: boolean; props: [string, number, number, number?, O?][];
 };
 export const KIT_PLACES: KitPlace[] = (placesData as unknown as { places: KitPlace[] }).places;
 const hex = (s: string | undefined, d: number) => (s ? parseInt(s.replace("#", ""), 16) : d);
@@ -123,7 +123,7 @@ function build(A: O, p: KitPlace, name: string, z0: number, hx: number) {
     if (!deep) {   // la pared nunca lisa: cuadros y un reloj donde no hay ventana ni mueble alto
       const pics = [-1.9, 1.9].filter((x) => free(x) && !(p.windows && winX.includes(x)));
       const art = ["#8ac0e0", "#f2c84a", "#e88a6a", "#9ad08a"];
-      pics.forEach((x, i) => { const f = k.box(1.0, 0.75, 0.05, 0x5a3a24, x, 2.05, z0 + 0.17, 0.01); void f; const pc = A.label(k, [""], 0.86, 0.6, art[(i + p.name.length) % 4], "#000", x, 2.05, z0 + 0.2); if (has("clay_depth")) paintPlate(pc, art[(i + p.name.length) % 4], p.name.length * 3 + i); });
+      pics.forEach((x, i) => { const f = k.box(1.0, 0.75, 0.05, 0x5a3a24, x, 2.05, z0 + 0.17, 0.01); void f; const pc = A.label(k, [""], 0.86, 0.6, art[(i + p.name.length) % 4], "#000", x, 2.05, z0 + 0.2); if (has("clay_depth")) paintPlate(pc, art[(i + p.name.length) % 4], p.name.length * 3 + i, `${p.name} ${p.desc ?? ""}`); });
       if (free(0) && !p.sign) { const ck = k.group(0, 2.35, z0 + 0.17); k.cyl(0.22, 0.22, 0.05, 0xffffff, 0, 0, 0, ck, 20).rotation.x = Math.PI / 2; k.box(0.02, 0.14, 0.01, 0x1d1d22, 0, 0.05, 0.03, 0.002, ck); k.box(0.1, 0.02, 0.01, 0x1d1d22, 0.04, 0, 0.03, 0.002, ck); }
     }
     if (p.sign) {
@@ -1099,6 +1099,28 @@ export const PROPS: Record<string, PropFn> = {
       const bun = k.cyl(0.045, 0.045, 0.36, 0xe0a860, 0, 0, 0, d, 10); bun.scale.set(1.2, 1, 0.8); k.cyl(0.026, 0.026, 0.4, 0xb8442a, 0, 0, -0.025, d, 8); } },
   score_sign(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "pole"); k.box(0.08, 2.3, 0.08, 0x8a8e96, 0, 1.15, 0, 0.01, g); k.box(0.5, 0.05, 0.5, 0x8a8e96, 0, 0.025, 0, 0.01, g);   // marcador del concurso en un poste
     k.box(1.3, 0.85, 0.08, 0x1d1d22, 0, 2.55, 0, 0.03, g); const l = A.label(k, Array.isArray(o.text) ? o.text : [o.text ?? "61"], 1.15, 0.7, "#14101c", "#ffd23a", 0, 0, 0, 0, true); l.removeFromParent(); l.position.set(0, 2.55, 0.045); g.add(l); },
+  pickleball_court(A, k, x, z, ry, o) {   // pista de pickleball reglamentaria (22-12-2026, Luis: «la pista no parece una pista de pickleball»): 13,4 × 6,1 m, zona de
+    // no volea («kitchen») de 2,13 m a cada lado de la red en otro color, líneas blancas (fondos, bandas, cocina y central) y red de banda a banda.
+    // Vista como en la tele: la red cruza de izquierda a derecha en z y el largo se aleja de la cámara (el jugador de cerca queda delante de la red).
+    const L = 13.41, W = 6.1, KZ = 2.13, lw = 0.07, white = 0xffffff, y = o.y ?? 0.012;
+    const F = (c: number, across: number, along: number, dx: number, dz: number, yy: number) => A.flat(k, c, across, along, x + dx, yy, z + dz);
+    F(C(o, "apron", 0x2f8f5f), W + 5, L + 6, 0, 0, y);                                   // corredor verde alrededor
+    F(C(o, "c", 0x2f6fd0), W, L, 0, 0, y + 0.003);                                        // pista azul
+    [-1, 1].forEach((s) => F(C(o, "kitchen", 0xe07a3a), W, KZ, 0, s * KZ / 2, y + 0.006));   // cocina naranja
+    const ly = y + 0.01;
+    [-1, 1].forEach((s) => { F(white, lw, L, s * W / 2, 0, ly);                           // bandas
+      F(white, W, lw, 0, s * L / 2, ly);                                                  // fondos
+      F(white, W, lw, 0, s * KZ, ly);                                                     // línea de la cocina
+      F(white, lw, L / 2 - KZ, 0, s * (KZ + (L / 2 - KZ) / 2), ly); });                   // línea central de los cuadros de saque
+    if (o.net === false) return;
+    const g = G(k, x, z, 0, "fence"); [-1, 1].forEach((s) => { k.cyl(0.05, 0.05, 0.98, 0x2a2e36, s * (W / 2 + 0.3), 0.49, 0, g, 10); k.ball(0.06, 0x2a2e36, s * (W / 2 + 0.3), 0.98, 0, g); });
+    k.box(W + 0.6, 0.72, 0.02, 0x1d2430, 0, 0.5, 0, 0.002, g); k.box(W + 0.6, 0.07, 0.05, white, 0, 0.89, 0, 0.01, g); k.box(W + 0.6, 0.04, 0.03, white, 0, 0.14, 0, 0.005, g);
+    k.box(0.06, 0.76, 0.035, white, 0, 0.5, 0, 0.005, g);                                 // cinta central
+    for (let i = -7; i <= 7; i++) if (i) k.box(0.012, 0.7, 0.026, 0x4a5466, i * 0.42, 0.5, 0, 0.002, g);   // malla
+    void ry; },
+  paddle_rack(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop");   // cesta de bolas amarillas y palas apoyadas junto a la pista
+    k.cyl(0.26, 0.2, 0.42, 0x6a7a8a, 0, 0.21, 0, g, 14); for (let i = 0; i < 9; i++) k.ball(0.075, 0xf2f03a, 0.13 * Math.cos(i * 1.7), 0.42 + 0.03 * (i % 3), 0.13 * Math.sin(i * 1.7), g);
+    [[0.42, 0x2ab8b8], [0.62, 0xd6262e]].forEach(([dx, c], i) => { const p = k.group(dx, 0, 0.05, g); p.rotation.z = -0.25 - i * 0.1; k.cyl(0.02, 0.02, 0.16, 0x1d1d22, 0, 0.08, 0, p, 8); const f = k.cyl(0.13, 0.13, 0.02, c, 0, 0.3, 0, p, 20); f.rotation.x = Math.PI / 2; f.scale.set(1, 1, 1.25); }); void o; },
   duck(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); const s = o.s ?? 1; const b = k.ball(0.26 * s, 0xffd23a, 0, 0.18 * s, 0, g); b.scale.set(1.25, 0.8, 1); k.ball(0.17 * s, 0xffd23a, 0.16 * s, 0.46 * s, 0, g); k.box(0.16 * s, 0.05 * s, 0.14 * s, 0xff7a1a, 0.34 * s, 0.43 * s, 0, 0.015, g); k.ball(0.028 * s, 0x1d1d22, 0.23 * s, 0.52 * s, 0.13 * s, g);
     k.ups.push((t: number) => { g.position.y = 0.03 * (1 + Math.sin(t * 2 + x)); }); },
   fry_coffin(A, k, x, z, ry, o) { const g = G(k, x, z, ry, "prop"); [-0.7, 0.7].forEach((a) => k.box(0.12, 0.5, 0.6, 0x3a3a40, a, 0.25, 0, 0.02, g));

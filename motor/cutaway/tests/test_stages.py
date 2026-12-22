@@ -110,3 +110,17 @@ def test_boss_sign_needs_a_boss():
         errs = []; validate._boss_rules(ok, errs); assert errs == []
     old = ep(graphic=[hero, sign]); old["episode_id"] = "2026-12-21-x-01-en"
     errs = []; validate._boss_rules(old, errs); assert errs == []
+
+
+def test_pickleball_court_is_regulation():
+    """Luis, 22-12-2026: «la pista de pickleball no parece una pista de pickleball»."""
+    ks = (SRC / "KitSets.ts").read_text(encoding="utf-8")
+    assert "pickleball_court(A, k" in ks and "L = 13.41, W = 6.1, KZ = 2.13" in ks
+    places = json.loads((SRC / "kit_places.json").read_text(encoding="utf-8"))
+    ps = places if isinstance(places, list) else places.get("places", places)
+    pb = next(p for p in (ps if isinstance(ps, list) else ps.values()) if isinstance(p, dict) and p.get("name") == "pickleball")
+    assert pb["dress"] is False and sum(1 for q in pb["props"] if q[0] == "pickleball_court") >= 2
+    assert not any(q[0] in ("court_lines", "net") for q in pb["props"])
+    assert 'if (/pickleball/i.test(text)) return "none"' in (SRC / "Dressing.ts").read_text(encoding="utf-8")
+    assert STAGES["pickleball"]["roles"]["partner"]["at"][1] < -3          # la rival, al otro lado de la red
+    assert set(STAGES["tip_screen"]["roles"]) == {"partner"}                # la cola la pone crowd (gente con detalle)

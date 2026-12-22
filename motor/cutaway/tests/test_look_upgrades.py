@@ -295,5 +295,5 @@ def test_cartoon_ink_is_the_norm():
 def test_sides_are_dressed():
     dr = (SRC / "Dressing.ts").read_text()
     assert "function sideFill" in dr and "added += sideFill(" in dr          # franjas laterales (antes solo |x| < 3,2 m)
-    assert "function sideWallDecor" in dr and "sideWallDecor(A, k, b, seed)" in dr   # cuadros en las paredes de los lados
+    assert "function sideWallDecor" in dr and "sideWallDecor(A, k, b, seed, posterTheme(text))" in dr   # cuadros en las paredes de los lados
     assert "function sideGround" in dr and "sideGround(A, k, b.stand, seed)" in dr   # suelo de los lados con matices

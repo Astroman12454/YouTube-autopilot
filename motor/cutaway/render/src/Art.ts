@@ -4,11 +4,12 @@ import * as THREE from "three";
  *  color, sin nada dentro. Ahora cada uno lleva una pintura sencilla de dibujos (paisaje con sol, mar con velero, ciudad de noche, bodegón
  *  o abstracto), con el color que tenía como tono principal para no romper la paleta de la sala. Plano: mismo tamaño y sitio que antes. */
 const cache = new Map<string, THREE.Texture>();
-export function artTexture(base: string, seed: number): THREE.Texture | null {
-  const key = `${base}-${seed % 5}-${seed % 7}`;
+export function artTexture(base: string, seed: number, theme = ""): THREE.Texture | null {
+  const key = `${base}-${seed % 5}-${seed % 7}-${theme}`;
   if (cache.has(key)) return cache.get(key)!;
   const W = 256, H = 192, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d")!;
   if (typeof c.ellipse !== "function") return null;
+  if (theme && drawPoster(c, theme, seed, [base, base, "#ffffff"])) { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; cache.set(key, t); return t; }   // el póster que tendría ese sitio
   const B = new THREE.Color(base), s = (k: number) => `#${B.clone().multiplyScalar(k).getHexString()}`, mix = (hex: number, k: number) => `#${B.clone().lerp(new THREE.Color(hex), k).getHexString()}`;
   let r = seed * 2654435761 >>> 0; const R = () => { r = (r * 1664525 + 1013904223) >>> 0; return r / 4294967296; };
   const sky = (top: string, bot: string, y1 = H) => { for (let y = 0; y < y1; y++) { c.fillStyle = new THREE.Color(top).lerp(new THREE.Color(bot), y / y1).getStyle(); c.fillRect(0, y, W, 1); } };
@@ -48,8 +49,63 @@ export function artTexture(base: string, seed: number): THREE.Texture | null {
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; cache.set(key, t); return t;
 }
 /** Pone la pintura en un rótulo ya hecho (el plano del cuadro). Si no hay lienzo de verdad (pruebas en Node), lo deja como estaba. */
-export function paintPlate(plate: THREE.Object3D, base: string, seed: number) {
-  const t = artTexture(base, seed); if (!t) return;
+export function paintPlate(plate: THREE.Object3D, base: string, seed: number, place = "") {
+  const t = artTexture(base, seed, posterTheme(place)); if (!t) return;
   plate.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
     if (m && "map" in m) { const n = m.clone(); n.map = t; n.color = new THREE.Color(0xffffff); n.needsUpdate = true; (o as THREE.Mesh).material = n; } });
+}
+
+/** Pósteres y cuadros que pegan con el sitio (22-12-2026, «que el mundo le acompañe con normalidad»): en las paredes salían cuadros de
+ *  barras de colores en todas partes (parecían gráficas en el gimnasio, la cafetería o la boda). Ahora cada sitio cuelga lo que tendría
+ *  de verdad: el gimnasio, carteles de motivación con pesas; la cafetería, su hamburguesa y sus batidos; la oficina, el «TEAMWORK» y la
+ *  gráfica; el colegio, el mapa y el abecedario; la boda, corazones y fotos; la comisaría, los «WANTED»; la discoteca, carteles de
+ *  conciertos inventados; el hospital, los avisos; la tienda, ofertas. Todo texto inventado, sin marcas. */
+export function posterTheme(text: string): string {
+  const t = text.toLowerCase();
+  if (/gym|fitness|crossfit|boxing|weights/.test(t)) return "gym";
+  if (/wedding|chapel|church|reception|banquet/.test(t)) return "wedding";
+  if (/police|lineup|jail|court|dmv|sheriff|precinct|interrogation/.test(t)) return "police";
+  if (/club|disco|concert|karaoke|rave|bar\b|pub|festival/.test(t)) return "club";
+  if (/diner|restaurant|kitchen|cafe|coffee|pizza|taco|burger|bbq|food|bakery|buffet/.test(t)) return "food";
+  if (/class|school|library|college|lecture|kindergarten/.test(t)) return "school";
+  if (/hospital|doctor|clinic|dental|dentist|pharmacy|er\b|waiting room/.test(t)) return "clinic";
+  if (/office|boardroom|cubicle|corporate|bank|meeting|hr\b|startup|accounting/.test(t)) return "office";
+  if (/store|shop|mall|market|costco|warehouse|black friday|outlet/.test(t)) return "store";
+  return "";
+}
+const POSTERS: Record<string, string[][]> = {
+  gym: [["NO PAIN", "NO GAIN"], ["BEAST", "MODE"], ["LEG DAY", "EVERY DAY"], ["ONE MORE", "REP"]],
+  food: [["TRY OUR", "BURGER"], ["THICK", "SHAKES"], ["TODAY:", "PIE"], ["HOT", "COFFEE"]],
+  office: [["TEAM", "WORK"], ["Q4", "GOALS"], ["SYNERGY", ""], ["SAFETY", "FIRST"]],
+  school: [["READ!", ""], ["A B C", "D E F"], ["WORLD", "MAP"], ["2+2=4", ""]],
+  wedding: [["J & M", "FOREVER"], ["LOVE", ""], ["JUST", "MARRIED"], ["J & M", "2026"]],
+  police: [["WANTED", ""], ["NOTICE", ""], ["MISSING", "CAT"], ["TAKE A", "NUMBER"]],
+  club: [["DJ", "NACHO"], ["THE LOUD", "RACCOONS"], ["LADIES", "NIGHT"], ["LIVE", "TONIGHT"]],
+  clinic: [["WASH", "HANDS"], ["SAY", "AHH"], ["FLU", "SHOTS"], ["STAY", "CALM"]],
+  store: [["SALE", "50%"], ["NEW!", ""], ["BUY 1", "GET 1"], ["LOW", "PRICES"]],
+};
+/** Dibuja en un lienzo de 256×192 el póster número `idx` del tema (con su dibujito); devuelve false si no hay tema. */
+export function drawPoster(c: CanvasRenderingContext2D, theme: string, idx: number, pal: string[]): boolean {
+  const L = POSTERS[theme]; if (!L) return false;
+  const [l1, l2] = L[idx % L.length], W = 256, H = 192;
+  const bgs: Record<string, string[]> = { gym: ["#1d1d22", "#d6262e", "#ffd23a"], food: ["#fff2d0", "#d6262e", "#2a6ad6"], office: ["#eaf2fa", "#2a4a8a", "#3a8a4a"],
+    school: ["#f4f2d8", "#2a6ad6", "#d6262e"], wedding: ["#fff0f6", "#e85a8a", "#c8a04a"], police: ["#f4ead0", "#1d1d22", "#8a2a1a"],
+    club: ["#2a1450", "#ff4ab4", "#3ad0ff"], clinic: ["#eaf8f6", "#2a8a7a", "#d6262e"], store: ["#ffd23a", "#d6262e", "#1d1d22"] };
+  const [bg, a, b2] = bgs[theme] ?? [pal[2], pal[0], pal[1]];
+  c.fillStyle = bg; c.fillRect(0, 0, W, H);
+  // dibujito propio del tema en la mitad de arriba
+  c.fillStyle = a; c.strokeStyle = a; c.lineWidth = 6;
+  if (theme === "gym") { c.fillRect(70, 40, 116, 12); c.fillRect(56, 24, 18, 44); c.fillRect(182, 24, 18, 44); }   // pesa
+  else if (theme === "food") { c.fillStyle = "#e8a050"; c.beginPath(); c.ellipse(128, 42, 46, 18, 0, Math.PI, 0); c.fill(); c.fillStyle = "#3a9a4a"; c.fillRect(82, 44, 92, 6); c.fillStyle = "#6a3a1e"; c.fillRect(84, 50, 88, 10); c.fillStyle = "#e8a050"; c.fillRect(84, 60, 88, 10); }   // hamburguesa
+  else if (theme === "office") { c.beginPath(); c.moveTo(60, 80); c.lineTo(100, 55); c.lineTo(140, 64); c.lineTo(196, 22); c.stroke(); c.fillStyle = b2; c.beginPath(); c.moveTo(196, 22); c.lineTo(182, 24); c.lineTo(194, 36); c.fill(); }   // gráfica que sube
+  else if (theme === "school") { c.fillStyle = "#5aa8e8"; c.fillRect(56, 18, 144, 66); c.fillStyle = "#3a9a4a"; c.beginPath(); c.ellipse(96, 50, 22, 16, 0.4, 0, Math.PI * 2); c.fill(); c.beginPath(); c.ellipse(160, 46, 26, 14, -0.3, 0, Math.PI * 2); c.fill(); }   // mapa
+  else if (theme === "wedding") { const hrt = (x: number, y: number, r: number) => { c.beginPath(); c.arc(x - r / 2, y, r / 2, Math.PI, 0); c.arc(x + r / 2, y, r / 2, Math.PI, 0); c.lineTo(x, y + r); c.closePath(); c.fill(); }; hrt(112, 40, 34); c.fillStyle = b2; hrt(146, 48, 26); }   // corazones
+  else if (theme === "police") { c.fillStyle = "#3a3a40"; c.beginPath(); c.arc(128, 44, 22, 0, Math.PI * 2); c.fill(); c.fillRect(100, 62, 56, 26); }   // silueta
+  else if (theme === "club") { for (let i = 0; i < 5; i++) { c.fillStyle = [a, b2, "#ffd23a"][i % 3]; c.beginPath(); c.arc(50 + i * 40, 50 + (i % 2) * 14, 14, 0, Math.PI * 2); c.fill(); } }   // luces
+  else if (theme === "clinic") { c.fillStyle = b2; c.fillRect(116, 18, 24, 66); c.fillRect(95, 39, 66, 24); }   // cruz
+  else if (theme === "store") { c.fillStyle = "#ffffff"; c.beginPath(); c.moveTo(70, 30); c.lineTo(186, 30); c.lineTo(200, 60); c.lineTo(186, 90); c.lineTo(70, 90); c.closePath(); c.fill(); c.fillStyle = a; c.font = "bold 40px Arial Black, Arial"; c.textAlign = "center"; c.fillText("%", 128, 76); }   // etiqueta
+  c.fillStyle = theme === "club" || theme === "gym" ? "#ffffff" : b2 === "#c8a04a" ? a : "#1d1d22";
+  c.textAlign = "center"; c.textBaseline = "middle"; c.font = "bold 34px Arial Black, Arial";
+  if (l2) { c.fillText(l1, W / 2, 124, 232); c.fillText(l2, W / 2, 162, 232); } else { c.font = "bold 46px Arial Black, Arial"; c.fillText(l1, W / 2, 140, 232); }
+  return true;
 }

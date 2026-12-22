@@ -2514,36 +2514,27 @@
       ]
     },
     "pickleball": {
-      "desc": "partido de pickleball: red, pelota que va y viene y la rival con su pala al otro lado; saque, peloteo, remate y derrota",
+      "desc": "partido de pickleball en la pista (toon_pickleball trae la pista reglamentaria con su red): él en el lado de cerca y la rival al otro lado de la red, de cara, con su pala; la pelota va y viene por encima de la red; saque, peloteo, remate y derrota",
       "triggers": [
         "\\bpickleball\\b"
       ],
       "pieces": [
         [
-          "net",
-          1.05,
-          -0.5,
+          "pb_ball",
+          0.95,
+          -1.7,
           1.5708,
           {
-            "w": 2.2
-          }
-        ],
-        [
-          "pb_ball",
-          1.05,
-          -0.2,
-          0,
-          {
-            "span": 1.5
+            "span": 2.9
           }
         ]
       ],
       "roles": {
         "partner": {
           "at": [
-            2.1,
-            -0.2,
-            -1.5708
+            1.9,
+            -3.4,
+            0
           ],
           "costume": "granny",
           "hold": "paddle"
@@ -2596,7 +2587,7 @@
       ]
     },
     "tip_screen": {
-      "desc": "la pantalla de la propina: mostrador con la tableta girada hacia él (25 %, 30 %, 50 %), la camarera detrás y la cola mirando; gira, elige, la cola mira, pulsa, le juzgan, le aplauden",
+      "desc": "la pantalla de la propina: mostrador con la tableta girada hacia él (25 %, 30 %, 50 %) y quien cobra detrás; la cola que mira, señala y aplaude la pone el guion con `crowd` (gente con detalle, cada uno a lo suyo); gira, elige, la cola mira, pulsa, le juzgan, le aplauden",
       "triggers": [
         "\\btip screen\\b",
         "\\btablet (turns|turned|spins|spun|flips|flipped) around\\b"
@@ -2604,8 +2595,8 @@
       "pieces": [
         [
           "tip_tablet",
-          1.0,
-          -0.5,
+          1.2,
+          -0.1,
           -0.45,
           {}
         ]
@@ -2613,36 +2604,12 @@
       "roles": {
         "partner": {
           "at": [
-            1.8,
-            -1.05,
+            2.05,
+            -0.75,
             -0.6
           ],
           "costume": "barista",
           "hold": "cup"
-        },
-        "line1": {
-          "at": [
-            -1.1,
-            -0.6,
-            0.5
-          ],
-          "costume": "guest"
-        },
-        "line2": {
-          "at": [
-            -1.75,
-            -1.15,
-            0.6
-          ],
-          "costume": "guest_dress"
-        },
-        "line3": {
-          "at": [
-            -1.15,
-            -1.65,
-            0.45
-          ],
-          "costume": "suit"
         }
       },
       "steps": [
@@ -2650,10 +2617,7 @@
           "n": "flip",
           "shot": "two",
           "roles": {
-            "partner": "point",
-            "line1": "hold",
-            "line2": "hold",
-            "line3": "hold"
+            "partner": "point"
           }
         },
         {
@@ -2672,40 +2636,28 @@
           "n": "watch",
           "shot": "wide",
           "roles": {
-            "partner": "hold",
-            "line1": "stare",
-            "line2": "stare",
-            "line3": "stare"
+            "partner": "hold"
           }
         },
         {
           "n": "zero",
           "shot": "two",
           "roles": {
-            "partner": "gasp",
-            "line1": "gasp",
-            "line2": "point",
-            "line3": "gasp"
+            "partner": "gasp"
           }
         },
         {
           "n": "judged",
           "shot": "wide",
           "roles": {
-            "partner": "facepalm",
-            "line1": "point",
-            "line2": "point",
-            "line3": "point"
+            "partner": "facepalm"
           }
         },
         {
           "n": "hero",
           "shot": "wide",
           "roles": {
-            "partner": "clap",
-            "line1": "cheer",
-            "line2": "cheer",
-            "line3": "clap"
+            "partner": "clap"
           },
           "burst": "confetti"
         }

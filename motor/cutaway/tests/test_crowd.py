@@ -124,3 +124,13 @@ def test_crowd_glances_and_chats():
     ts = (SRC / "Crowd3D.ts").read_text(encoding="utf-8")
     assert "lookYaw, lookW" in ts and "chatOpen" in ts and "(t + i * 1.37) / per" in ts
     assert "Math.max(-1.3 - by, Math.min(1.3 - by" in t3
+
+
+def test_wall_posters_fit_the_place():
+    """22-12-2026: las paredes llevaban cuadros de barras de colores en todas partes (parecían gráficas en el gimnasio o la boda)."""
+    art = (SRC / "Art.ts").read_text(encoding="utf-8")
+    dr = (SRC / "Dressing.ts").read_text(encoding="utf-8")
+    for th in ("gym", "food", "office", "school", "wedding", "police", "club", "clinic", "store"):
+        assert f"  {th}: [[" in art
+    assert "posterTheme(text)" in dr and "drawPoster(c, theme" in dr
+    assert "fillRect(20 + j * 45" not in dr and "fillRect(30 + j * 52" not in dr   # sin barras
