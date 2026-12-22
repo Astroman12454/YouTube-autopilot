@@ -1215,6 +1215,33 @@
         }
       },
       "hashtag_set": "A"
+    },
+    {
+      "id": "2026-12-22-adopted-cat-01-en",
+      "pillar": "comedy",
+      "style": "infographic",
+      "status": "scheduled",
+      "render_run": 51011396946,
+      "render": {
+        "qa": "passed",
+        "duration_s": 28.37,
+        "voice": "gemini-3.8-flash-tts",
+        "audio_sync_on_beat_pct": 83.3
+      },
+      "scheduled_at": "2026-12-22T13:00+0100",
+      "published": {
+        "mode": "later",
+        "networks": [
+          "instagram",
+          "tiktok"
+        ],
+        "youtube_via": null,
+        "due_at": "2026-12-22T11:57:54.000Z",
+        "publish_run": 51011396946
+      },
+      "note": "Producción automática (GitHub) 13:00. QA superado (28.37 s, -14.4 LUFS); redes: instagram ok (buffer), tiktok ok (buffer)",
+      "lane": "test",
+      "prueba": true
     }
   ]
 }
